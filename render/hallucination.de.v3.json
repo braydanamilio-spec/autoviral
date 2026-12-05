@@ -1,0 +1,236 @@
+{
+ "outro": {
+  "takeaway": "Flüssig ist nicht wahr.",
+  "action": "Lass die KI Weiß ich nicht sagen.",
+  "next": "Was ist MCP?"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 6",
+ "title": "Warum die KI Dinge erfindet",
+ "steps": [
+  "PROBLEM",
+  "URSACHE",
+  "DATEN",
+  "ABHILFE"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 Frage.",
+    "3 falsche Antworten?"
+   ],
+   "say": "1 Frage, 3 Antworten, alle falsch?",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "ERFUNDEN",
+   "sub": "und klang ganz sicher",
+   "say": "Alle drei waren erfunden und klangen sicher.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "PhD",
+   "label": "Titel der Arbeit eines Autors",
+   "sub": "3 Chatbots, Mai 2025",
+   "say": "Gefragt war der Titel einer Doktorarbeit.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "WARUM NICHT: WEISS ICH NICHT?",
+   "sub": "Schau auf die Bewertung",
+   "say": "Warum nicht einfach: Weiß ich nicht?",
+   "src": "https://openai.com/index/why-language-models-hallucinate/"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Ohne Abzug kann Raten punkten. Leer nie.",
+   "sub": "Raten lohnt sich",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "caption": "RATEN 1/365 > LEER 0",
+   "tone": "orange",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Geburtstag raten: 1/365"
+     },
+     {
+      "out": "Weiß ich nicht: 0 Punkte"
+     }
+    ]
+   }
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 75,
+   "color": "red",
+   "label": "o4-mini: FEHLER",
+   "sub": "passte nur bei 1 %",
+   "say": "Ein Test: Wer selten passte, lag zu 75 Prozent falsch.",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "layer": "expert"
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 26,
+   "color": "green",
+   "label": "PASST 52 %: FEHLER",
+   "sub": "neueres Modell, gleicher Anbieter",
+   "say": "Wer zu 52 Prozent passte: 26 Prozent Fehler.",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Die Trefferquote war ähnlich: 24 zu 22 Prozent.",
+   "sub": "Treffer allein täuschen",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "caption": "TREFFER: 24 % vs 22 %",
+   "tone": "yellow",
+   "visual": {
+    "kind": "bars",
+    "unit": "%",
+    "items": [
+     {
+      "label": "o4-mini",
+      "value": 24,
+      "color": "yellow"
+     },
+     {
+      "label": "thinking-mini",
+      "value": 22,
+      "color": "cyan"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 ABHILFEN",
+   "items": [
+    "Passen erlauben",
+    "Zitate verlangen",
+    "Seltenes prüfen"
+   ],
+   "sub": "Abhilfe 1",
+   "say": "Abhilfe eins: Erlaube ihr, Weiß ich nicht zu sagen.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Schreib das direkt in deinen Prompt, so.",
+   "sub": "Ein Beispiel",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "DIESE ZEILE ERGÄNZEN",
+   "tone": "green",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "Wenn unsicher: Weiß ich nicht.",
+    "events": [
+     {
+      "say": "Beispiel: Weiß ich nicht."
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 ABHILFEN",
+   "items": [
+    "Passen erlauben",
+    "Zitate verlangen",
+    "Seltenes prüfen"
+   ],
+   "sub": "Abhilfe 2",
+   "say": "Abhilfe zwei: Bei langen Texten wörtliche Zitate verlangen.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 ABHILFEN",
+   "items": [
+    "Passen erlauben",
+    "Zitate verlangen",
+    "Seltenes prüfen"
+   ],
+   "sub": "Abhilfe 3",
+   "say": "Abhilfe drei: Seltene Namen, Zahlen und Daten prüfen.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "Raten wird belohnt",
+    "Flüssig ist nicht wahr",
+    "Passen erlauben"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz gesagt: Flüssig heißt nicht wahr.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "JETZT TESTEN",
+   "hint": "Ergänze: Wenn unsicher, sag es",
+   "sub": "Nächstes Mal: MCP",
+   "say": "1 Frage, eine erfundene Antwort? Probier es jetzt: Erlaube ihr Weiß ich nicht.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "benchmark",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als Annahme markierte Zahlen dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-05",
+   "claim": "Training und Bewertung belohnen Raten; Test mit dem Titel einer Doktorarbeit"
+  },
+  {
+   "url": "https://openai.com/index/why-language-models-hallucinate/",
+   "verified": "2026-12-05",
+   "claim": "SimpleQA: o4-mini 1/24/75, gpt-5-thinking-mini 52/22/26; 1 zu 365"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-05",
+   "claim": "Passen erlauben; wörtliche Zitate"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

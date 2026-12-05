@@ -1,0 +1,230 @@
+{
+ "outro": {
+  "takeaway": "1 E-Mail kann zum Befehl werden.",
+  "action": "Automatisches Senden abschalten.",
+  "next": "Warum die KI Dinge erfindet"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 8",
+ "title": "Kann 1 E-Mail deine KI kapern?",
+ "steps": [
+  "ANGRIFF",
+  "TRIO",
+  "DATEN",
+  "ABWEHR"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 seltsame E-Mail",
+    "steuert deine KI?"
+   ],
+   "say": "Kann 1 seltsame E-Mail deine KI steuern?",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "SIE KANN",
+   "sub": "das ist Prompt Injection",
+   "say": "Ja. Das nennt man Prompt Injection.",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Versteckter Mailtext befiehlt dem Assistenten, Privates weiterzuleiten.",
+   "sub": "Ein Beispiel",
+   "src": "https://www.anthropic.com/research/prompt-injection-defenses",
+   "caption": "VERSTECKTER MAILTEXT",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "[weißer Text auf Weiß]"
+     },
+     {
+      "out": "Private Post weiterleiten"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "LLM01",
+   "label": "Risiko Nr. 1 der OWASP-Liste 2025",
+   "sub": "OWASP",
+   "say": "OWASP führt sie 2025 als Risiko Nummer 1.",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "WANN GEHEN DATEN VERLOREN?",
+   "sub": "Wenn 3 Dinge zusammenkommen",
+   "say": "Wann fließen Daten wirklich ab?",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 1,
+   "title": "TÖDLICHES TRIO",
+   "items": [
+    "Liest Privates",
+    "Liest Fremdtext",
+    "Kann Daten senden"
+   ],
+   "sub": "Eins",
+   "say": "Eins: Die KI liest private Daten.",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Die Falle: Du willst nur eine Übersicht, doch sie liest auch den Geheimbefehl.",
+   "sub": "Ein Beispiel",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+   "caption": "NUR UM EINE ÜBERSICHT GEBETEN",
+   "tone": "red",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "Fass mein Postfach zusammen",
+    "events": [
+     {
+      "say": "Beispiel: liest eine Mail mit verstecktem Text"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 2,
+   "title": "TÖDLICHES TRIO",
+   "items": [
+    "Liest Privates",
+    "Liest Fremdtext",
+    "Kann Daten senden"
+   ],
+   "sub": "Zwei",
+   "say": "Zwei: Sie liest nicht vertrauenswürdige Inhalte.",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 3,
+   "title": "TÖDLICHES TRIO",
+   "items": [
+    "Liest Privates",
+    "Liest Fremdtext",
+    "Kann Daten senden"
+   ],
+   "sub": "Drei",
+   "say": "Drei: Sie kann Daten nach außen senden.",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 8,
+   "color": "red",
+   "label": "OHNE ZUSATZSCHUTZ",
+   "sub": "Zahl des Modellherstellers",
+   "say": "Ein Hersteller testete sein Modell: 8 Prozent der Angriffe klappten.",
+   "src": "https://www.anthropic.com/research/prompt-injection-defenses",
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "1,4 %",
+   "label": "bleiben trotz besserem Schutz",
+   "sub": "100 Versuche je Umgebung",
+   "say": "Mit Schutz: 1,4 Prozent. Immer noch nicht null.",
+   "src": "https://www.anthropic.com/research/prompt-injection-defenses",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Lass sie nicht allein senden: Sie entwirft, du sendest.",
+   "sub": "Den Ausgang kappen",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "caption": "ENTWURF, PRÜFEN, SENDEN",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "KI: schreibt einen Entwurf"
+     },
+     {
+      "out": "Du: Empfänger prüfen, senden"
+     }
+    ]
+   }
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "Text kann befehlen",
+    "Alle 3 heißt Gefahr",
+    "Eins kappen, Leck zu"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz gesagt: Eine Bedingung weg, und der Leckweg bricht.",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "JETZT TESTEN",
+   "hint": "Automatisches Senden ausschalten",
+   "sub": "Nächstes Mal: KI erfindet Dinge",
+   "say": "1 E-Mail kann deine KI steuern. Probier es jetzt: Schalte automatisches Senden ab.",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+  }
+ ],
+ "format": "case_study",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als Annahme markierte Zahlen dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "verified": "2026-12-05",
+   "claim": "LLM01:2025 Prompt Injection; menschliche Freigabe"
+  },
+  {
+   "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+   "verified": "2026-12-05",
+   "claim": "Das tödliche Trio"
+  },
+  {
+   "url": "https://www.anthropic.com/research/prompt-injection-defenses",
+   "verified": "2026-12-05",
+   "claim": "Beispiel E-Mail mit verstecktem Text; Opus 4.5 8,0 % auf 1,4 %, 100 Versuche je Umgebung"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

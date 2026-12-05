@@ -1,0 +1,243 @@
+{
+ "outro": {
+  "takeaway": "MCP ist praktisch, Server führen Code aus.",
+  "action": "Erst Befehl und Ordner lesen.",
+  "next": "E-Mails, die KI steuern"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 7",
+ "title": "MCP: erst lesen, dann installieren",
+ "steps": [
+  "MCP",
+  "ABLAUF",
+  "RISIKO",
+  "CHECK"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 MCP-Server:",
+    "führt er Befehle aus?"
+   ],
+   "say": "1 MCP-Server installiert, und er führt Befehle aus?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "MCP",
+   "sub": "offener Standard seit Nov. 2024",
+   "say": "MCP ist ein offener Standard für KI und Tools.",
+   "src": "https://www.anthropic.com/news/model-context-protocol"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "USB-C",
+   "label": "der offizielle Vergleich",
+   "sub": "Ein Anschluss, viele Geräte",
+   "say": "Offiziell heißt es: ein USB-C-Anschluss für KI.",
+   "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "5 Apps und 5 Tools: 25 Links oder 10.",
+   "sub": "Ein angenommenes Beispiel",
+   "src": "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "caption": "25 LINKS ODER 10",
+   "tone": "green",
+   "visual": {
+    "kind": "bars",
+    "unit": "",
+    "items": [
+     {
+      "label": "Einzeln",
+      "value": 25,
+      "color": "red"
+     },
+     {
+      "label": "Standard",
+      "value": 10,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "tools/call",
+   "label": "KI bittet, App handelt",
+   "sub": "Eine JSON-RPC-Nachricht",
+   "say": "Die KI bittet um den Toolaufruf, die App führt ihn aus.",
+   "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+   "layer": "expert"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "WO IST DAS RISIKO?",
+   "sub": "Ein Server auf deinem Rechner",
+   "say": "Und wo liegt das Risiko?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Ein böser lokaler Server kann jeden Befehl mit App-Rechten ausführen.",
+   "sub": "Aus der Sicherheitsdoku",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "caption": "JEDER BEFEHL",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "fremder Server → App-Rechte"
+     },
+     {
+      "out": "→ Dateien lesen, ändern, löschen"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "ERLAUBNIS",
+   "label": "Hosts fragen vor jedem Tool",
+   "sub": "Von der Spec verlangt",
+   "say": "Die Spec verlangt: vor jedem Toolaufruf um Erlaubnis fragen.",
+   "src": "https://modelcontextprotocol.io/specification/latest",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 FRAGEN",
+   "items": [
+    "Wer baute ihn?",
+    "Welcher Befehl?",
+    "Welche Ordner?"
+   ],
+   "sub": "Frage 1",
+   "say": "Eins: Wer hat diesen Server geschrieben?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Typische Falle: ein Befehl öffnet deinen ganzen Home-Ordner.",
+   "sub": "Ein Beispiel",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "caption": "FALLE: GANZER HOME-ORDNER",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "npx some-mcp-server --root ~/"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 FRAGEN",
+   "items": [
+    "Wer baute ihn?",
+    "Welcher Befehl?",
+    "Welche Ordner?"
+   ],
+   "sub": "Frage 2",
+   "say": "Zwei: Welcher genaue Befehl läuft?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 FRAGEN",
+   "items": [
+    "Wer baute ihn?",
+    "Welcher Befehl?",
+    "Welche Ordner?"
+   ],
+   "sub": "Frage 3",
+   "say": "Drei: Welche Ordner darf er lesen?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "Verbindet KI und Tools",
+    "Lokal läuft echter Code",
+    "Vorher lesen"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz gesagt: praktisch, aber vorm Installieren den Befehl lesen.",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "JETZT TESTEN",
+   "hint": "Den ganzen Installationsbefehl lesen",
+   "sub": "Nächstes Mal: Prompt Injection",
+   "say": "Ein MCP-Server führt Befehle aus. Probier es jetzt: Lies erst den ganzen Befehl.",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als Annahme markierte Zahlen dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "verified": "2026-12-05",
+   "claim": "Quelloffener Standard; USB-C-Vergleich"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+   "verified": "2026-12-05",
+   "claim": "tools/call über JSON-RPC 2.0"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/specification/latest",
+   "verified": "2026-12-05",
+   "claim": "Ausdrückliche Zustimmung vor Toolaufrufen"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "verified": "2026-12-05",
+   "claim": "Lokale Server: beliebige Codeausführung; genauen Befehl zeigen"
+  },
+  {
+   "url": "https://www.anthropic.com/news/model-context-protocol",
+   "verified": "2026-12-05",
+   "claim": "MCP am 25.11.2024 als offener Standard angekündigt"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}

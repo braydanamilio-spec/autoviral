@@ -1,0 +1,562 @@
+{
+ "outro": {
+  "takeaway": "KI klingt sicher, weil Raten billig ist.",
+  "action": "Ergänze: Wenn unsicher, sag es.",
+  "next": "MCP: ein Standard für KI-Tools"
+ },
+ "lang": "de",
+ "tts": "auto",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "LANG 6",
+ "title": "Warum erfindet die KI Dinge und klingt sicher? (4 Gegenmittel)",
+ "thumb": {
+  "line1": "WARUM KI",
+  "line2": "ERFINDET",
+  "badge": "?",
+  "tag": "HALLUZINATIONEN"
+ },
+ "chapters": [
+  {
+   "title": "Einführung",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Warum erfindet die KI Dinge und klingt sicher? Eine Frage, drei Antworten, alle drei falsch. Am Ende kennst du 4 Wege dagegen.",
+     "lines": [
+      "KI ERFINDET",
+      "UND KLINGT SICHER"
+     ],
+     "tag": "1 FRAGE · 3 FALSCHE ANTWORTEN",
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "v": "points",
+     "say": "Forscher fragten drei Chatbots nach dem Titel der Doktorarbeit eines Autors. Sie bekamen drei verschiedene Titel. Keiner hatte den richtigen Titel oder das richtige Jahr.",
+     "title": "EIN TEST (MAI 2025)",
+     "items": [
+      "ChatGPT: ein Titel, 2002",
+      "DeepSeek: anderer, 2005",
+      "Llama: ein dritter, 2007",
+      "Alle drei: nicht korrekt"
+     ],
+     "beats": [
+      "drei verschiedene",
+      "Keiner"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    }
+   ]
+  },
+  {
+   "title": "Was ist eine Halluzination?",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Das nennt man Halluzination. OpenAI definiert sie als plausible, aber falsche Aussage, die ein Sprachmodell erzeugt.",
+     "tag": "DEFINITION",
+     "text": "Halluzination: plausibel, aber falsch.",
+     "beats": [
+      "plausible"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "compare",
+     "say": "Gefährlich ist der Ton. Ein wahrer und ein erfundener Satz lesen sich gleich glatt. Der Schreibstil allein verrät dir nicht, was echt ist.",
+     "title": "SIE SEHEN GLEICH AUS",
+     "left": {
+      "title": "Wahre Antwort",
+      "items": [
+       "Flüssig",
+       "Genaue Details",
+       "Sicherer Ton"
+      ]
+     },
+     "right": {
+      "title": "Erfundene Antwort",
+      "items": [
+       "Flüssig",
+       "Genaue Details",
+       "Sicherer Ton"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "glatt",
+      "Schreibstil"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Ein Modell schreibt, indem es den nächsten Text vorhersagt. Es wählt ein wahrscheinliches Stück, dann noch eins. Nichts zwingt es dabei, die Fakten nachzuschlagen.",
+     "title": "SO SCHREIBT ES",
+     "nodes": [
+      "Deine Frage",
+      "Stück vorhersagen",
+      "Wiederholen",
+      "Flüssige Antwort"
+     ],
+     "caption": "Wahrscheinlich ist nicht geprüft",
+     "beats": [
+      "vorhersagt",
+      "wahrscheinliches",
+      "nachzuschlagen"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "stat",
+     "say": "Frag nach dem Geburtstag einer wenig bekannten Person. Blind raten trifft immer noch mit 1 zu 365. Weiß ich nicht bringt sicher null Punkte.",
+     "value": "1 / 365",
+     "label": "Raten kann treffen; Weiß ich nicht = 0",
+     "beats": [
+      "Blind",
+      "Weiß ich"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    }
+   ]
+  },
+  {
+   "title": "Bewertung belohnt Raten",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Hier die Kernthese eines Papers von 2025. Modelle halluzinieren, weil Training und Bewertung Raten belohnen, statt Unsicherheit zuzugeben.",
+     "tag": "PAPER 2025 · KALAI ET AL.",
+     "text": "Unsere Tests belohnen Raten.",
+     "beats": [
+      "Raten"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "compare",
+     "say": "Denk an eine Multiple-Choice-Prüfung ohne Punktabzug. Ein leeres Feld bringt nichts. Wildes Raten kann punkten. Also beantwortet ein kluger Prüfling alles.",
+     "title": "PRÜFUNG OHNE ABZUG",
+     "left": {
+      "title": "Leer lassen",
+      "items": [
+       "Sicher 0 Punkte",
+       "Ehrlich"
+      ]
+     },
+     "right": {
+      "title": "Trotzdem raten",
+      "items": [
+       "Kann punkten",
+       "Im Schnitt mehr"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "leeres",
+      "Raten"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "stat",
+     "say": "Rechnen wir nach. Angenommen 100 schwere Fragen, jeder Tipp trifft zu 25 Prozent. Alles zu raten bringt 25 Punkte. Weiß ich nicht bringt 0.",
+     "value": "25 > 0",
+     "label": "Annahme: 100 Fragen, 25 % je Tipp",
+     "beats": [
+      "raten",
+      "Weiß ich"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "v": "stat",
+     "say": "Jetzt ändern wir die Regel: Eine falsche Antwort kostet 3 Punkte. 100-mal raten bringt 25 Punkte und verliert 225. Das ergibt minus 200. Plötzlich gewinnt Schweigen.",
+     "value": "25 − 225 = −200",
+     "label": "Annahme: richtig +1, falsch −3, passen 0",
+     "beats": [
+      "kostet",
+      "minus",
+      "Schweigen"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Das Paper schlägt vor, die geforderte Sicherheit direkt in die Frage zu schreiben. Etwa: Antworte nur, wenn du über 75 Prozent sicher bist, denn ein Fehler kostet 3.",
+     "title": "NENNE DIE REGEL",
+     "nodes": [
+      "Schwelle 75 %",
+      "Falsch: −3 Punkte",
+      "Darunter: passen"
+     ],
+     "caption": "75-%-Schwelle heißt 3 Punkte Strafe",
+     "beats": [
+      "75",
+      "kostet"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Echte Messungen",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "OpenAI hat einen Vergleich auf einem Fragensatz namens SimpleQA veröffentlicht. Er misst drei Dinge: Enthaltungsrate, Trefferquote und Fehlerrate.",
+     "title": "SIMPLEQA MISST 3 DINGE",
+     "items": [
+      "Enthaltungsrate",
+      "Trefferquote",
+      "Fehlerrate"
+     ],
+     "beats": [
+      "Enthaltungsrate",
+      "Trefferquote",
+      "Fehlerrate"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "meter",
+     "say": "Das ältere Modell o4-mini antwortete fast immer. Es enthielt sich nur bei 1 Prozent. Der Preis: Seine Fehlerrate erreichte 75 Prozent.",
+     "label": "o4-mini: FEHLERRATE",
+     "pct": 75,
+     "color": "red",
+     "caption": "Passt 1 % · richtig 24 % · falsch 75 %",
+     "beats": [
+      "Fehlerrate"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "meter",
+     "say": "Das Modell gpt-5-thinking-mini enthielt sich bei 52 Prozent der Fragen. Seine Trefferquote lag bei 22 Prozent, ähnlich hoch. Doch die Fehlerrate sank auf 26 Prozent.",
+     "label": "gpt-5-thinking-mini: FEHLERRATE",
+     "pct": 26,
+     "color": "green",
+     "caption": "Passt 52 % · richtig 22 % · falsch 26 %",
+     "beats": [
+      "Fehlerrate"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "compare",
+     "say": "Nach Trefferquote allein gewinnt das ältere o4-mini, mit 24 zu 22 Prozent. Nach Fehlern verliert es deutlich, 75 zu 26. Eine einzige Zahl führt dich in die Irre.",
+     "title": "WELCHE ZAHL ZÄHLT?",
+     "left": {
+      "title": "o4-mini",
+      "items": [
+       "Treffer 24 %",
+       "Fehler 75 %"
+      ]
+     },
+     "right": {
+      "title": "thinking-mini",
+      "items": [
+       "Treffer 22 %",
+       "Fehler 26 %"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "Trefferquote",
+      "Fehlern"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "quote",
+     "say": "Ehrlich gesagt: Das sind OpenAIs eigene Zahlen, auf nur einem Fragensatz. Nimm nicht an, dass ein Modell bei deiner Arbeit genau so oft irrt.",
+     "tag": "GRENZEN DER DATEN",
+     "text": "Ein Anbieter, ein Fragensatz. Miss selbst.",
+     "beats": [
+      "eigene",
+      "deiner"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "flow",
+     "say": "Verlass dich nicht auf Herstellerzahlen, miss selbst. Wähle 20 Fragen, deren Antworten du kennst. Frag die KI und zähle richtig, falsch und weiß nicht. Die falschen Antworten sind die echte Gefahr, also markiere sie.",
+     "title": "TESTE SELBST",
+     "nodes": [
+      "20 bekannte Fragen",
+      "KI einzeln fragen",
+      "Richtig, falsch, offen"
+     ],
+     "caption": "Zwei Modelle, dieselben 20 Fragen",
+     "beats": [
+      "20",
+      "Frag die",
+      "zähle"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "compare",
+     "say": "Wirf beim Zählen ein Passen nicht mit falsch in einen Topf. Ein weiß ich nicht schickt dich zum Prüfen. Eine selbstsichere falsche Antwort glaubst du einfach.",
+     "title": "ZWEIMAL NICHT RICHTIG",
+     "left": {
+      "title": "Sicher falsch",
+      "items": [
+       "Du glaubst es",
+       "Niemand prüft"
+      ]
+     },
+     "right": {
+      "title": "Weiß ich nicht",
+      "items": [
+       "Du prüfst nach",
+       "Weniger Risiko"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "weiß ich",
+      "falsche"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    }
+   ]
+  },
+  {
+   "title": "Tiefer: einmal gesehene Fakten",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Warum sind manche Fragen besonders riskant? Manche Fakten folgen Mustern, wie Grammatik. Andere nicht, wie Geburtstage. Kein Nachdenken führt dorthin. Man kann sie nur abrufen.",
+     "title": "ZWEI ARTEN VON FAKTEN",
+     "nodes": [
+      "Muster: Grammatik",
+      "Zufall: Geburtstage",
+      "Nur abrufbar"
+     ],
+     "caption": "Zufällige Fakten: nicht herleitbar",
+     "beats": [
+      "Grammatik",
+      "Geburtstage",
+      "abrufen"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    },
+    {
+     "v": "meter",
+     "say": "Das Paper gibt ein Beispiel: Tauchen 20 Prozent der Geburtstage genau einmal in den Trainingsdaten auf, halluziniert ein Basismodell bei mindestens 20 Prozent.",
+     "label": "FAKTEN NUR EINMAL GESEHEN",
+     "pct": 20,
+     "color": "yellow",
+     "caption": "Beispiel des Papers, für Basismodelle",
+     "beats": [
+      "Basismodell"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Fakten, die immer wieder vorkommen, sind dagegen selten falsch. Das Paper nennt Einsteins Geburtstag. Je seltener der Fakt, desto mehr musst du prüfen.",
+     "title": "WIE OFT KOMMT ES VOR?",
+     "left": {
+      "title": "Selten",
+      "items": [
+       "Unbekannte Leute",
+       "Nischenzahlen",
+       "Immer prüfen"
+      ]
+     },
+     "right": {
+      "title": "Häufig",
+      "items": [
+       "Einsteins Geburtstag",
+       "Oft wiederholt",
+       "Selten falsch"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "selten falsch",
+      "Einsteins"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "4 Wege dagegen",
+   "scenes": [
+    {
+     "v": "terminal",
+     "say": "Weg eins: Erlaube der KI, weiß ich nicht zu sagen. Ergänze einen Satz in deinem Prompt. Laut Anthropics Anleitung kann das falsche Angaben drastisch verringern.",
+     "title": "WEG 1 · PASSEN ERLAUBEN",
+     "nodes": [
+      "Erlauben",
+      "Weiß ich nicht",
+      "Weniger Falsches"
+     ],
+     "caption": "Eine Zeile mehr im Prompt",
+     "beats": [
+      "Satz",
+      "Anleitung"
+     ],
+     "term": {
+      "title": "prompt",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Wenn du unsicher bist, antworte:"
+       },
+       {
+        "out": "Weiß ich nicht."
+       },
+       {
+        "out": "Rate keine Namen, Zahlen oder Daten."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Weg zwei: Bei langen Dokumenten soll die KI zuerst wörtlich zitieren. Dann antwortet sie nur aus diesen Zitaten. Anthropic empfiehlt das ab mehr als 20000 Tokens.",
+     "title": "WEG 2 · ERST ZITIEREN",
+     "nodes": [
+      "Langes Dokument",
+      "Wörtliche Zitate",
+      "Antwort daraus"
+     ],
+     "caption": "Empfohlen ab über 20.000 Tokens",
+     "beats": [
+      "zitieren",
+      "antwortet"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Weg drei: Verlange für jede Behauptung ein stützendes Zitat. Ohne Zitat muss sie zurückgezogen werden. Weg vier: Beschränke die KI auf deine eigenen Dokumente.",
+     "title": "WEGE 3 UND 4",
+     "items": [
+      "Jede Aussage mit Zitat",
+      "Kein Zitat: streichen",
+      "Nur deine Dokumente"
+     ],
+     "beats": [
+      "Zitat",
+      "zurückgezogen",
+      "Beschränke"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "Ein schneller Test: Stell dieselbe Frage mehrmals und vergleiche. Liefern drei Läufe drei verschiedene Antworten, werte das als Zeichen für Raten.",
+     "value": "3 LÄUFE · 3 ANTWORTEN",
+     "label": "verschieden = vermutlich geraten",
+     "beats": [
+      "drei"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Aber trau dem nicht zu sehr. Eine oft wiederholte Antwort kann trotzdem falsch sein. Anthropic sagt klar: Diese Techniken verringern Fehler, beseitigen sie aber nicht.",
+     "title": "WENIGER, NICHT NULL",
+     "left": {
+      "title": "Irrtum",
+      "items": [
+       "Guter Prompt reicht",
+       "Gleich heißt wahr"
+      ]
+     },
+     "right": {
+      "title": "Fakt",
+      "items": [
+       "Er senkt nur",
+       "Quelle trotzdem prüfen"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "wiederholte",
+      "verringern"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Fazit",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Fazit. Die KI schreibt, indem sie Text vorhersagt. Übliche Bewertungen belohnen Raten. Je seltener der Fakt, desto höher das Risiko.",
+     "title": "FAZIT",
+     "nodes": [
+      "Sagt Text vorher",
+      "Raten wird belohnt",
+      "Selten = riskant"
+     ],
+     "caption": "Flüssig heißt nicht wahr",
+     "beats": [
+      "vorhersagt",
+      "seltener"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "points",
+     "say": "Warum also erfindet die KI Dinge und klingt sicher? Oft, weil selbstsicheres Raten nichts kostet. Probier es jetzt: Erlaube ihr zu passen und verlange Zitate.",
+     "title": "JETZT TESTEN",
+     "items": [
+      "Passen erlauben",
+      "Zitate verlangen",
+      "Erneut fragen, vergleichen",
+      "Seltenes selbst prüfen"
+     ],
+     "beats": [
+      "kostet",
+      "Zitate"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als Annahme markierte Zahlen dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-05",
+   "claim": "Training und Bewertung belohnen Raten statt eingestandener Unsicherheit"
+  },
+  {
+   "url": "https://arxiv.org/html/2509.04664v1",
+   "verified": "2026-12-05",
+   "claim": "Beispiel Doktorarbeit (Mai 2025), 20-%-Beispiel zu einmal gesehenen Fakten, Strafe t/(1−t)"
+  },
+  {
+   "url": "https://openai.com/index/why-language-models-hallucinate/",
+   "verified": "2026-12-05",
+   "claim": "SimpleQA-Tabelle für o4-mini und gpt-5-thinking-mini; Geburtstag 1 zu 365"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-05",
+   "claim": "Passen erlauben, wörtliche Zitate, Belege, Wissen begrenzen"
+  }
+ ],
+ "native_review": false
+}

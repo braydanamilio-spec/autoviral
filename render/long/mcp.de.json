@@ -1,0 +1,611 @@
+{
+ "outro": {
+  "takeaway": "MCP: einmal bauen, viele KI-Apps verbinden.",
+  "action": "Befehl und Zugriff vorher lesen.",
+  "next": "Prompt Injection: gekaperte KI"
+ },
+ "lang": "de",
+ "tts": "auto",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "LANG 7",
+ "title": "Was ist MCP? 25 Anschlüsse oder 10, und das Risiko vor dem Installieren",
+ "thumb": {
+  "line1": "MCP:",
+  "line2": "SICHER?",
+  "badge": "!",
+  "tag": "MODEL CONTEXT PROTOCOL"
+ },
+ "chapters": [
+  {
+   "title": "Einführung",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "5 KI-Apps, 5 Tools: 25 eigene Anschlüsse? Nicht, wenn 10 reichen. Am Ende weißt du, wann du MCP nutzt.",
+     "lines": [
+      "25 ANSCHLÜSSE",
+      "ODER NUR 10?"
+     ],
+     "tag": "MCP · 5 APPS × 5 TOOLS",
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "v": "compare",
+     "say": "Das ist ein Rechenbeispiel. Verdrahtest du jedes Paar einzeln, sind 5 mal 5 gleich 25 Aufgaben. Mit einem gemeinsamen Standard sind 5 plus 5 gleich 10.",
+     "title": "EIN ANGENOMMENES BEISPIEL",
+     "left": {
+      "title": "Paar für Paar",
+      "items": [
+       "5 × 5 = 25",
+       "Jedes Paar eigens"
+      ]
+     },
+     "right": {
+      "title": "Ein Standard",
+      "items": [
+       "5 + 5 = 10",
+       "Jede Seite einmal"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "25",
+      "10"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    }
+   ]
+  },
+  {
+   "title": "Was ist MCP?",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "MCP, kurz für Model Context Protocol, ist ein quelloffener Standard, der KI-Anwendungen mit externen Systemen verbindet.",
+     "tag": "OFFIZIELLE DEFINITION",
+     "text": "Offener Standard: KI-Apps mit externen Systemen verbinden.",
+     "beats": [
+      "Standard"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "v": "points",
+     "say": "Die offizielle Seite vergleicht es mit einem USB-C-Anschluss für KI. Dahinter können Dateien und Datenbanken liegen, Werkzeuge wie ein Taschenrechner oder fertige Workflows.",
+     "title": "USB-C FÜR DIE KI",
+     "items": [
+      "Daten: Dateien, Datenbank",
+      "Tools: Suche, Rechner",
+      "Workflows: fertige Prompts"
+     ],
+     "beats": [
+      "Dateien",
+      "Taschenrechner",
+      "Workflows"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "v": "stat",
+     "say": "Viele bekannte Apps unterstützen es. Die offizielle Seite nennt darunter Claude, ChatGPT, VS Code und Cursor.",
+     "value": "Claude · ChatGPT",
+     "label": "Auch VS Code und Cursor unterstützen MCP",
+     "beats": [
+      "Claude",
+      "VS Code"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    }
+   ]
+  },
+  {
+   "title": "Drei Rollen",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Es gibt drei Rollen. Der Host ist die KI-App, die du nutzt. Der Host erzeugt je Verbindung einen Client. Ein Server ist das Programm, das Daten oder Tools anbietet.",
+     "title": "HOST, CLIENT, SERVER",
+     "nodes": [
+      "Host: die KI-App",
+      "Client: hält Leitung",
+      "Server: bietet Tools"
+     ],
+     "caption": "Jeder Server hat seinen eigenen Client",
+     "beats": [
+      "Host",
+      "Client",
+      "Server"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "compare",
+     "say": "Das Beispiel der Doku: VS Code ist der Host. Er verbindet sich mit einem Dateiserver auf deinem Rechner und mit einem entfernten Sentry-Server.",
+     "title": "EIN HOST, ZWEI SERVER",
+     "left": {
+      "title": "Lokaler Server",
+      "items": [
+       "Liest deine Dateien",
+       "Auf deinem Rechner"
+      ]
+     },
+     "right": {
+      "title": "Remote-Server",
+      "items": [
+       "Beispiel: Sentry",
+       "Läuft woanders"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Dateiserver",
+      "entfernten"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "points",
+     "say": "Ein Server kann drei Dinge anbieten. Tools sind Funktionen, die die KI aufrufen kann. Resources sind Datenquellen zum Lesen. Prompts sind wiederverwendbare Vorlagen.",
+     "title": "3 ANGEBOTE EINES SERVERS",
+     "items": [
+      "Tools: Funktionen",
+      "Resources: Daten lesen",
+      "Prompts: Vorlagen"
+     ],
+     "beats": [
+      "Tools",
+      "Resources",
+      "Prompts"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "flow",
+     "say": "Jede Art beginnt mit dem Entdecken. Der Client fragt zuerst nach einer Liste, dann liest er oder ruft auf. So muss die App nicht vorab wissen, was ein Server hat.",
+     "title": "ERST DIE LISTE",
+     "nodes": [
+      "Liste anfragen",
+      "Passendes wählen",
+      "Lesen oder aufrufen"
+     ],
+     "caption": "Neues Tool am Server: Clients entdecken es",
+     "beats": [
+      "Liste",
+      "liest",
+      "Server"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "quote",
+     "say": "Es geht auch andersherum. Ein Server kann über die App weitere Angaben von dir anfordern. Die Dokumentation nennt das Elicitation.",
+     "tag": "ELICITATION",
+     "text": "Ein Server kann Angaben vom Nutzer anfordern.",
+     "beats": [
+      "Angaben"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    }
+   ]
+  },
+  {
+   "title": "Tiefer: ein echter Aufruf",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Unter der Haube spricht MCP JSON-RPC 2.0. Es gibt zwei Transportwege: stdio für Prozesse auf demselben Rechner und Streamable HTTP für entfernte Server.",
+     "title": "NACHRICHTEN, TRANSPORT",
+     "nodes": [
+      "JSON-RPC 2.0",
+      "stdio: selber Rechner",
+      "Streamable HTTP: fern"
+     ],
+     "caption": "Gleiche Nachrichten, zwei Wege",
+     "beats": [
+      "JSON",
+      "stdio",
+      "HTTP"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "Zuerst fragt der Client mit tools/list, welche Tools es gibt. Der Server antwortet mit Name, Beschreibung und Eingabeschema jedes Tools.",
+     "title": "tools/list",
+     "nodes": [
+      "Client fragt",
+      "Server listet",
+      "Name und Schema"
+     ],
+     "caption": "Gekürzt nach der Doku",
+     "beats": [
+      "Beschreibung"
+     ],
+     "term": {
+      "title": "JSON-RPC",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "→ {\"id\": 2, \"method\": \"tools/list\"}"
+       },
+       {
+        "out": "← \"name\": \"weather_current\""
+       },
+       {
+        "out": "   \"description\": \"Get current weather…\""
+       },
+       {
+        "out": "   \"inputSchema\": { … }"
+       }
+      ]
+     },
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "Bei Bedarf sendet der Client tools/call mit Toolname und Argumenten. Im Beispiel liefert die Wetterfrage für San Francisco 68 Grad Fahrenheit.",
+     "title": "tools/call · 68 °F",
+     "nodes": [
+      "Tool aufrufen",
+      "Argumente senden",
+      "Ergebnis erhalten"
+     ],
+     "caption": "Gekürzt: San Francisco, 68 °F",
+     "beats": [
+      "68"
+     ],
+     "term": {
+      "title": "JSON-RPC",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "→ {\"id\": 3, \"method\": \"tools/call\","
+       },
+       {
+        "out": "   \"name\": \"weather_current\","
+       },
+       {
+        "out": "   \"location\": \"San Francisco\"}"
+       },
+       {
+        "out": "← \"68°F, partly cloudy\""
+       }
+      ]
+     },
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Merke: Das Modell fasst deine Systeme nicht selbst an. Es bittet um einen Toolaufruf. Der Host führt ihn aus und braucht dafür deine Zustimmung.",
+     "tag": "WER DRÜCKT DEN KNOPF?",
+     "text": "Modell bittet. Host handelt, mit deinem Ja.",
+     "beats": [
+      "bittet",
+      "Host"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Laut aktueller Doku ist MCP außerdem ein zustandsloses Protokoll. Und zwei ältere Client-Funktionen, Roots und Sampling, gelten nun als veraltet.",
+     "title": "ALT vs AKTUELL",
+     "left": {
+      "title": "Alte Tutorials",
+      "items": [
+       "Lehren Roots",
+       "Lehren Sampling"
+      ]
+     },
+     "right": {
+      "title": "2026-07-28",
+      "items": [
+       "Zustandslos",
+       "Beide veraltet"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "zustandsloses",
+      "veraltet"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Sicher installieren",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Die Spezifikation ist deutlich: Nutzer müssen jedem Datenzugriff und jeder Aktion zustimmen und sie verstehen. Hosts brauchen vor jedem Toolaufruf eine ausdrückliche Zustimmung.",
+     "title": "REGELN ZUR ZUSTIMMUNG",
+     "items": [
+      "Erst stimmst du zu",
+      "Du verstehst die Aktion",
+      "Vor jedem Tool fragen"
+     ],
+     "beats": [
+      "zustimmen",
+      "verstehen",
+      "ausdrückliche"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest"
+    },
+    {
+     "v": "quote",
+     "say": "Und die Tool-Beschreibungen? Laut Spezifikation gelten Angaben zum Verhalten eines Tools, etwa Annotationen, als nicht vertrauenswürdig, außer der Server ist es.",
+     "tag": "DIE LEICHTE FALLE",
+     "text": "Eine Tool-Beschreibung kann unwahr sein.",
+     "beats": [
+      "Annotationen"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest"
+    },
+    {
+     "v": "stat",
+     "say": "Einen lokalen Server zu installieren heißt, ihn Befehle ausführen zu lassen. Die Doku warnt: Angreifer können jeden Befehl mit den Rechten des Clients ausführen.",
+     "value": "JEDER BEFEHL",
+     "label": "Schadserver läuft mit den Rechten der App",
+     "beats": [
+      "jeden"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "v": "terminal",
+     "say": "Installiert eine App einen Server per Klick, muss sie den genauen Befehl vorher ungekürzt zeigen. Lies diese ganze Zeile.",
+     "title": "LIES DEN BEFEHL",
+     "nodes": [
+      "Befehl zeigen",
+      "Nicht kürzen",
+      "Ganz lesen"
+     ],
+     "caption": "Weiter Zugriff? Dann stopp",
+     "beats": [
+      "Befehl",
+      "ganze"
+     ],
+     "term": {
+      "title": "Beispiel",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Dieser Server führt aus:"
+       },
+       {
+        "cmd": "npx some-mcp-server --root ~/"
+       },
+       {
+        "out": "--root ~/ : dein ganzer Home-Ordner"
+       }
+      ]
+     },
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "v": "points",
+     "say": "Fünf Fragen vor der Installation. Wer hat den Server geschrieben? Welcher Befehl läuft? Welche Ordner darf er lesen? Wohin kann er Daten senden? Wie entfernst du ihn?",
+     "title": "VOR DER INSTALLATION",
+     "items": [
+      "Wer hat ihn gebaut?",
+      "Welcher Befehl läuft?",
+      "Welche Ordner?",
+      "Wohin? Wie entfernen?"
+     ],
+     "beats": [
+      "geschrieben",
+      "Befehl",
+      "Ordner",
+      "senden"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "v": "quote",
+     "say": "Eine Regel für Server-Entwickler: Nimm nie ein Token an, das nicht für deinen Server ausgestellt wurde. Tokens einfach durchzureichen ist eine Sicherheitslücke.",
+     "tag": "TOKEN-REGEL",
+     "text": "Ein Server nimmt nur eigens ausgestellte Tokens.",
+     "beats": [
+      "Token",
+      "Sicherheitslücke"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "v": "compare",
+     "say": "Bedenke: Das Protokoll kann diese Sicherheitsprinzipien nicht selbst erzwingen. Die Spezifikation überlässt das den Implementierern. Das Etikett MCP beweist nicht, dass eine App es richtig macht.",
+     "title": "DAS PROTOKOLL REICHT NICHT",
+     "left": {
+      "title": "Der Standard",
+      "items": [
+       "Wie man spricht",
+       "Nennt Prinzipien"
+      ]
+     },
+     "right": {
+      "title": "Die App muss",
+      "items": [
+       "Zustimmung holen",
+       "Zugriff begrenzen"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Protokoll",
+      "Implementierern"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest"
+    }
+   ]
+  },
+  {
+   "title": "Wann nutzen?",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "So entscheidest du einfach. Frag zuerst: Muss dieses Tool in mehr als einer KI-App funktionieren? Wenn ja, lohnt sich MCP.",
+     "title": "FRAGE 1",
+     "nodes": [
+      "Mehrere KI-Apps?",
+      "Ja",
+      "MCP-Server bauen"
+     ],
+     "caption": "Einmal bauen, vielfach nutzen",
+     "beats": [
+      "mehr",
+      "MCP"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "v": "compare",
+     "say": "Ruft nur deine eigene App deine eigene Funktion auf, ist normales Function Calling meist einfacher. Weniger Prozesse und weniger zu schützen.",
+     "title": "WELCHER WEG?",
+     "left": {
+      "title": "Function Calling",
+      "items": [
+       "Eine App",
+       "Eigene Funktion",
+       "Weniger Teile"
+      ]
+     },
+     "right": {
+      "title": "MCP-Server",
+      "items": [
+       "Viele Apps",
+       "Geteilt",
+       "Braucht Prüfung"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "nur",
+      "schützen"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Und achte auf die Version. Die aktuelle Dokumentation trägt das Datum 2026 07 28. Der Standard ändert sich noch, alte Tutorials können also überholt sein.",
+     "value": "2026-07-28",
+     "label": "Spec-Stand für dieses Video",
+     "beats": [
+      "ändert"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Ein angenommener Fall. Dein Team teilt einen Dokumentenspeicher über 3 KI-Apps. Starte mit einem Server nur zum Lesen und prüfe Schreibrechte erst später.",
+     "title": "FALL: DOKUMENTENSPEICHER",
+     "items": [
+      "Von 3 Apps genutzt",
+      "Start: nur lesen",
+      "Schreiben erst später",
+      "Aufrufe protokollieren"
+     ],
+     "beats": [
+      "3",
+      "Lesen",
+      "Schreibrechte"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Und teste, bevor du vertraust. Richte den Server auf einen Testordner mit 2 Dummy-Dateien. Beobachte, was er liest und aufruft, bevor echte Daten kommen.",
+     "value": "2 DUMMY-DATEIEN",
+     "label": "Erst im Testordner prüfen, dann echte Daten",
+     "beats": [
+      "2",
+      "echte"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Fazit",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Fazit. Der Host erreicht Server über Clients. Server bieten Tools, Resources und Prompts. Du selbst erlaubst jede Aktion.",
+     "title": "FAZIT",
+     "nodes": [
+      "Host und Client",
+      "Server: Tools, Daten",
+      "Du erlaubst es"
+     ],
+     "caption": "Ein Standard, deine Verantwortung",
+     "beats": [
+      "Server",
+      "erlaubst"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "points",
+     "say": "Also 25 Anschlüsse oder nur 10? Mit gemeinsamem Standard baut jede Seite einmal. Probier es jetzt: Lies den Befehl eines Servers, den du installieren willst.",
+     "title": "JETZT TESTEN",
+     "items": [
+      "10 Aufgaben statt 25",
+      "Server-Befehl lesen",
+      "Ordner begrenzen",
+      "Nur Vertrautes laden"
+     ],
+     "beats": [
+      "baut",
+      "Lies"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    }
+   ]
+  }
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "runnable_code",
+  "decision_framework"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als Annahme markierte Zahlen dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "verified": "2026-12-05",
+   "claim": "MCP ist ein quelloffener Standard, Vergleich mit USB-C; nennt Claude, ChatGPT, VS Code, Cursor"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+   "verified": "2026-12-05",
+   "claim": "Host, Client, Server; Grundbausteine; JSON-RPC 2.0; stdio und Streamable HTTP; Beispiele tools/list und tools/call"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/specification/latest",
+   "verified": "2026-12-05",
+   "claim": "Zustimmung der Nutzer nötig; Tool-Beschreibungen nur bei vertrauenswürdigem Server vertrauenswürdig"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "verified": "2026-12-05",
+   "claim": "Lokale Server können beliebigen Code ausführen; genauer Befehl muss gezeigt werden"
+  },
+  {
+   "url": "https://www.anthropic.com/news/model-context-protocol",
+   "verified": "2026-12-05",
+   "claim": "MCP am 25.11.2024 als offener Standard angekündigt"
+  }
+ ],
+ "native_review": false
+}
