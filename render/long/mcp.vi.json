@@ -1,0 +1,594 @@
+{
+ "outro": {
+  "takeaway": "MCP: viết một lần, nối nhiều ứng dụng AI.",
+  "action": "Đọc lệnh và phạm vi trước khi cài.",
+  "next": "Prompt injection: AI bị dắt mũi"
+ },
+ "lang": "vi",
+ "tts": "auto",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "DÀI 7",
+ "title": "MCP là gì? 25 lần nối hay chỉ 10, và rủi ro trước khi cài",
+ "thumb": {
+  "line1": "MCP:",
+  "line2": "CÀI AN TOÀN?",
+  "badge": "!",
+  "tag": "MODEL CONTEXT PROTOCOL"
+ },
+ "chapters": [
+  {
+   "title": "Giới thiệu",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "5 ứng dụng AI, 5 công cụ: viết 25 lần nối riêng? Nhưng có cách chỉ cần 10. Cuối video, bạn biết khi nào nên dùng MCP.",
+     "lines": [
+      "25 LẦN NỐI",
+      "HAY CHỈ 10?"
+     ],
+     "tag": "MCP · 5 ỨNG DỤNG × 5 CÔNG CỤ",
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "v": "compare",
+     "say": "Đây là phép tính minh họa. Nối riêng từng cặp thì 5 nhân 5 là 25 lần. Dùng chung một chuẩn thì 5 cộng 5 là 10 phần việc.",
+     "title": "PHÉP TÍNH GIẢ ĐỊNH",
+     "left": {
+      "title": "Nối từng cặp",
+      "items": [
+       "5 × 5 = 25",
+       "Mỗi cặp viết riêng"
+      ]
+     },
+     "right": {
+      "title": "Một chuẩn chung",
+      "items": [
+       "5 + 5 = 10",
+       "Mỗi bên viết một lần"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "25",
+      "10"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    }
+   ]
+  },
+  {
+   "title": "MCP là gì",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "MCP, viết tắt của Model Context Protocol, là chuẩn mã nguồn mở để nối ứng dụng AI với hệ thống bên ngoài.",
+     "tag": "ĐỊNH NGHĨA CHÍNH THỨC",
+     "text": "Chuẩn mở nối ứng dụng AI với hệ thống ngoài.",
+     "beats": [],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "v": "points",
+     "say": "Trang chính thức ví nó như cổng USB-C cho AI. Bên kia cổng có thể là tệp và cơ sở dữ liệu, công cụ như máy tính, hoặc quy trình viết sẵn.",
+     "title": "CỔNG USB-C CHO AI",
+     "items": [
+      "Dữ liệu: tệp, cơ sở dữ liệu",
+      "Công cụ: tìm kiếm, máy tính",
+      "Quy trình: lời nhắc viết sẵn"
+     ],
+     "beats": [
+      "tệp",
+      "máy tính",
+      "quy trình"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "v": "stat",
+     "say": "Nhiều ứng dụng quen thuộc đã hỗ trợ, trong đó trang chính thức nêu Claude, ChatGPT, VS Code và Cursor.",
+     "value": "Claude · ChatGPT",
+     "label": "VS Code, Cursor cũng hỗ trợ MCP",
+     "beats": [
+      "Claude",
+      "VS Code"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    }
+   ]
+  },
+  {
+   "title": "Ba vai diễn",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Có ba vai. Host là ứng dụng AI bạn đang dùng. Host tạo một client cho mỗi kết nối. Server là chương trình cung cấp dữ liệu hay công cụ.",
+     "title": "HOST → CLIENT → SERVER",
+     "nodes": [
+      "Host: ứng dụng AI",
+      "Client: giữ kết nối",
+      "Server: cấp công cụ"
+     ],
+     "caption": "Mỗi server có một client riêng",
+     "beats": [
+      "Host",
+      "client",
+      "Server"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "compare",
+     "say": "Ví dụ trong tài liệu: VS Code là host. Nó nối tới server tệp chạy ngay trên máy bạn, và tới server Sentry ở xa.",
+     "title": "MỘT HOST, HAI SERVER",
+     "left": {
+      "title": "Server tại máy",
+      "items": [
+       "Đọc tệp của bạn",
+       "Chạy trên máy bạn"
+      ]
+     },
+     "right": {
+      "title": "Server ở xa",
+      "items": [
+       "Ví dụ: Sentry",
+       "Chạy trên máy khác"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "tệp",
+      "xa"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "points",
+     "say": "Server có thể đưa ra ba thứ. Tools là hàm mà AI gọi được. Resources là nguồn dữ liệu để đọc. Prompts là mẫu lời nhắc dùng lại.",
+     "title": "3 THỨ SERVER ĐƯA RA",
+     "items": [
+      "Tools: hàm gọi được",
+      "Resources: dữ liệu để đọc",
+      "Prompts: mẫu dùng lại"
+     ],
+     "beats": [
+      "Tools",
+      "Resources",
+      "Prompts"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "flow",
+     "say": "Mỗi loại đều có bước khám phá. Client hỏi danh sách trước, rồi mới đọc hoặc gọi. Nhờ vậy ứng dụng không cần biết trước server có gì.",
+     "title": "HỎI DANH SÁCH TRƯỚC",
+     "nodes": [
+      "Hỏi danh sách",
+      "Chọn mục cần",
+      "Đọc hoặc gọi"
+     ],
+     "caption": "Thêm công cụ ở server, client tự thấy",
+     "beats": [
+      "danh sách",
+      "đọc",
+      "server"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "quote",
+     "say": "Chiều ngược lại cũng có. Server có thể nhờ ứng dụng hỏi thêm thông tin từ bạn. Tài liệu gọi tính năng này là elicitation.",
+     "tag": "ELICITATION",
+     "text": "Server có thể xin thêm thông tin từ người dùng.",
+     "beats": [],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    }
+   ]
+  },
+  {
+   "title": "Bên trong: một lần gọi thật",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Bên dưới, MCP dùng JSON-RPC 2.0. Có hai đường truyền: stdio cho tiến trình trên cùng máy, và Streamable HTTP cho server ở xa.",
+     "title": "TIN NHẮN VÀ ĐƯỜNG TRUYỀN",
+     "nodes": [
+      "JSON-RPC 2.0",
+      "stdio: cùng máy",
+      "Streamable HTTP: ở xa"
+     ],
+     "caption": "Cùng một kiểu tin nhắn, hai đường đi",
+     "beats": [
+      "JSON",
+      "stdio",
+      "HTTP"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "Đầu tiên client hỏi server có công cụ gì, bằng lệnh tools/list. Server trả về tên, mô tả và khuôn tham số của từng công cụ.",
+     "title": "tools/list",
+     "nodes": [
+      "Client hỏi",
+      "Server liệt kê",
+      "Tên, mô tả, tham số"
+     ],
+     "caption": "Ví dụ rút gọn từ tài liệu",
+     "beats": [
+      "mô tả"
+     ],
+     "term": {
+      "title": "JSON-RPC",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "→ {\"id\": 2, \"method\": \"tools/list\"}"
+       },
+       {
+        "out": "← \"name\": \"weather_current\""
+       },
+       {
+        "out": "   \"description\": \"Get current weather…\""
+       },
+       {
+        "out": "   \"inputSchema\": { … }"
+       }
+      ]
+     },
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "Khi cần, client gửi tools/call kèm tên công cụ và tham số. Trong ví dụ, hỏi thời tiết San Francisco thì nhận về 68 độ F.",
+     "title": "tools/call · 68°F",
+     "nodes": [
+      "Gọi công cụ",
+      "Gửi tham số",
+      "Nhận kết quả"
+     ],
+     "caption": "Ví dụ rút gọn: San Francisco, 68°F",
+     "beats": [
+      "68"
+     ],
+     "term": {
+      "title": "JSON-RPC",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "→ {\"id\": 3, \"method\": \"tools/call\","
+       },
+       {
+        "out": "   \"name\": \"weather_current\","
+       },
+       {
+        "out": "   \"location\": \"San Francisco\"}"
+       },
+       {
+        "out": "← \"68°F, partly cloudy\""
+       }
+      ]
+     },
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Chú ý: mô hình không tự chạm vào hệ thống nào. Nó đề nghị gọi công cụ, còn host mới là bên thực hiện và phải xin phép bạn.",
+     "tag": "AI LÀ NGƯỜI BẤM NÚT?",
+     "text": "Mô hình đề nghị. Host thực hiện, sau khi bạn đồng ý.",
+     "beats": [],
+     "src": "https://modelcontextprotocol.io/specification/latest",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Tài liệu hiện hành còn ghi: MCP không giữ trạng thái. Và hai tính năng cũ phía client, roots và sampling, đã bị đánh dấu ngừng dùng.",
+     "title": "BẢN CŨ vs BẢN MỚI",
+     "left": {
+      "title": "Hướng dẫn cũ",
+      "items": [
+       "Dạy roots",
+       "Dạy sampling"
+      ]
+     },
+     "right": {
+      "title": "Bản 2026-07-28",
+      "items": [
+       "Không trạng thái",
+       "Hai mục đó ngừng dùng"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "trạng thái",
+      "ngừng"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "An toàn trước khi cài",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Đặc tả nêu rõ: người dùng phải đồng ý và hiểu mọi truy cập dữ liệu, mọi thao tác. Host phải xin phép rõ ràng trước khi gọi bất kỳ công cụ nào.",
+     "title": "LUẬT VỀ SỰ ĐỒNG Ý",
+     "items": [
+      "Bạn đồng ý trước",
+      "Bạn hiểu việc gì xảy ra",
+      "Xin phép trước khi gọi công cụ"
+     ],
+     "beats": [
+      "đồng ý",
+      "hiểu",
+      "xin phép"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest"
+    },
+    {
+     "v": "quote",
+     "say": "Còn mô tả công cụ thì sao? Đặc tả coi mô tả hành vi, như các chú thích, là không đáng tin, trừ khi đến từ server bạn tin tưởng.",
+     "tag": "BẪY DỄ BỎ QUA",
+     "text": "Mô tả công cụ chưa chắc nói thật.",
+     "beats": [],
+     "src": "https://modelcontextprotocol.io/specification/latest"
+    },
+    {
+     "v": "stat",
+     "say": "Cài một server chạy trên máy nghĩa là cho nó chạy lệnh. Tài liệu cảnh báo: kẻ tấn công có thể thực thi bất kỳ lệnh nào với quyền của ứng dụng.",
+     "value": "MỌI LỆNH",
+     "label": "server độc chạy với quyền của ứng dụng",
+     "beats": [
+      "bất kỳ"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "v": "terminal",
+     "say": "Vì vậy, nếu ứng dụng cài server bằng một cú bấm, nó phải hiện đúng lệnh sẽ chạy, không cắt bớt. Hãy đọc hết dòng đó.",
+     "title": "ĐỌC LỆNH TRƯỚC",
+     "nodes": [
+      "Hiện lệnh",
+      "Không cắt bớt",
+      "Đọc hết"
+     ],
+     "caption": "Phạm vi rộng là dấu hiệu cần dừng",
+     "beats": [
+      "lệnh",
+      "hết"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Server này sẽ chạy lệnh:"
+       },
+       {
+        "cmd": "npx some-mcp-server --root ~/"
+       },
+       {
+        "out": "--root ~/ : đụng cả thư mục nhà"
+       }
+      ]
+     },
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "v": "points",
+     "say": "Năm câu hỏi trước khi cài. Ai viết server? Nó chạy lệnh gì? Nó đọc được thư mục nào? Nó gửi dữ liệu đi đâu? Gỡ thế nào?",
+     "title": "CHECKLIST TRƯỚC KHI CÀI",
+     "items": [
+      "Ai viết?",
+      "Chạy lệnh gì?",
+      "Đọc thư mục nào?",
+      "Gửi đi đâu, gỡ sao?"
+     ],
+     "beats": [
+      "viết",
+      "lệnh",
+      "thư mục",
+      "gửi"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "v": "quote",
+     "say": "Một luật cho người viết server: không được nhận token không cấp riêng cho server đó. Chuyển tiếp token nguyên si là một lỗ hổng.",
+     "tag": "LUẬT VỀ TOKEN",
+     "text": "Server chỉ nhận token cấp cho chính nó.",
+     "beats": [],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "v": "compare",
+     "say": "Nhớ rằng giao thức không thể tự ép mọi quy tắc an toàn. Đặc tả giao việc đó cho người làm ứng dụng. Tên MCP không đảm bảo ứng dụng nào cũng làm đúng.",
+     "title": "GIAO THỨC KHÔNG LÀM HỘ",
+     "left": {
+      "title": "Chuẩn quy định",
+      "items": [
+       "Cách nói chuyện",
+       "Nguyên tắc nên theo"
+      ]
+     },
+     "right": {
+      "title": "Ứng dụng phải làm",
+      "items": [
+       "Hỏi đồng ý",
+       "Chặn truy cập thừa"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "giao thức",
+      "ứng dụng"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest"
+    }
+   ]
+  },
+  {
+   "title": "Khi nào nên dùng",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Cách quyết định đơn giản. Hỏi trước: công cụ này có cần dùng lại ở nhiều ứng dụng AI không? Nếu có, MCP đáng làm.",
+     "title": "CÂU HỎI 1",
+     "nodes": [
+      "Nhiều ứng dụng AI?",
+      "Có",
+      "Làm MCP server"
+     ],
+     "caption": "Viết một lần, dùng nhiều nơi",
+     "beats": [
+      "nhiều",
+      "MCP"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "v": "compare",
+     "say": "Nếu chỉ một ứng dụng của bạn gọi một hàm của chính bạn, thì gọi hàm trực tiếp thường gọn hơn. Ít tiến trình, ít thứ phải bảo vệ.",
+     "title": "CHỌN CÁCH NÀO",
+     "left": {
+      "title": "Gọi hàm trực tiếp",
+      "items": [
+       "Một ứng dụng",
+       "Hàm của bạn",
+       "Ít thành phần"
+      ]
+     },
+     "right": {
+      "title": "MCP server",
+      "items": [
+       "Nhiều ứng dụng",
+       "Dùng chung",
+       "Cần rà bảo mật"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "một",
+      "bảo"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Và nhớ ghi phiên bản. Tài liệu hiện hành mang mã 2026 07 28. Chuẩn này còn thay đổi, nên hướng dẫn cũ có thể đã lỗi thời.",
+     "value": "2026-07-28",
+     "label": "phiên bản tài liệu đang dùng khi làm video",
+     "beats": [
+      "thay đổi"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Ví dụ áp dụng, giả định. Nhóm bạn có kho tài liệu dùng chung cho 3 ứng dụng AI. Hãy làm server chỉ đọc trước, rồi mới tính tới quyền ghi.",
+     "title": "VÍ DỤ: KHO TÀI LIỆU",
+     "items": [
+      "3 ứng dụng dùng chung",
+      "Bắt đầu: chỉ đọc",
+      "Quyền ghi tính sau",
+      "Ghi lại ai được gọi"
+     ],
+     "beats": [
+      "3",
+      "đọc",
+      "ghi"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Và thử trước khi tin. Chạy server với một thư mục thử chỉ có 2 tệp giả. Xem nó đọc gì, gọi gì, rồi mới trỏ vào dữ liệu thật.",
+     "value": "2 TỆP GIẢ",
+     "label": "thử trong thư mục nháp trước dữ liệu thật",
+     "beats": [
+      "2",
+      "thật"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Tóm tắt",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Tóm lại. Host nối tới server qua client. Server đưa ra tools, resources và prompts. Bạn là người cho phép mỗi hành động.",
+     "title": "TÓM TẮT",
+     "nodes": [
+      "Host → Client",
+      "Server: tools, dữ liệu",
+      "Bạn cho phép"
+     ],
+     "caption": "Chuẩn chung, trách nhiệm vẫn của bạn",
+     "beats": [
+      "server",
+      "cho phép"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "points",
+     "say": "Vậy 25 hay 10 lần nối? Với chuẩn chung, mỗi bên chỉ viết một lần. Làm ngay: mở một server bạn định cài và đọc lệnh nó chạy.",
+     "title": "LÀM NGAY",
+     "items": [
+      "10 phần việc, không phải 25",
+      "Đọc lệnh server chạy",
+      "Giới hạn thư mục",
+      "Chỉ cài nguồn tin cậy"
+     ],
+     "beats": [
+      "viết",
+      "đọc"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    }
+   ]
+  }
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "runnable_code",
+  "decision_framework"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "verified": "2026-12-05",
+   "claim": "MCP là chuẩn mã nguồn mở, ví như cổng USB-C; nêu Claude, ChatGPT, VS Code, Cursor"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+   "verified": "2026-12-05",
+   "claim": "Host, client, server; tools, resources, prompts; JSON-RPC 2.0; stdio và Streamable HTTP; ví dụ tools/list, tools/call"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/specification/latest",
+   "verified": "2026-12-05",
+   "claim": "Phải có đồng ý của người dùng; mô tả công cụ coi là không đáng tin"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "verified": "2026-12-05",
+   "claim": "Server cục bộ có thể chạy lệnh tùy ý; phải hiện đúng lệnh"
+  }
+ ],
+ "native_review": false
+}
