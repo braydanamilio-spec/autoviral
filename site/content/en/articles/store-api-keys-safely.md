@@ -15,10 +15,11 @@ level: Beginner
 value: A stdlib scanner that never prints matched values, a tested Git sequence for a tracked .env, and a leak runbook.
 format: incident-runbook
 opening: situation
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-01-29
+publish_at: 2027-01-29T14:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 You are about to push a project and you notice an API key sitting in the code. To store API keys safely, **keep them out of source code, read them from the environment or a secrets manager, never commit the file that holds them, and give each key as little power as possible**. If a key has already reached a commit, a chat or a screenshot, revoke it first. Cleaning up comes second.

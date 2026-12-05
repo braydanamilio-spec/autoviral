@@ -16,10 +16,11 @@ level: Người mới
 value: Bảng chọn cách OCR miễn phí và đoạn Python chạy được, bắt chữ số sai bằng tỷ lệ lỗi ký tự, từ lẫn chữ số và phép cộng lại tổng tiền.
 format: troubleshooting
 opening: question
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-02-01
+publish_at: 2027-02-01T01:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Cần lấy chữ trong ảnh hay bản scan mà không muốn gõ lại? Hãy dùng thứ bạn đang có. Một tấm ảnh thì dùng công cụ đọc chữ trên điện thoại hoặc máy tính. Ảnh hay PDF nhỏ được phép tải lên mạng thì mở bằng Google Docs từ Google Drive. PDF scan cần giữ riêng tư và tìm kiếm được thì chạy **OCRmyPDF** ngay trên máy. Sau đó đối chiếu từng con số, từng tên riêng với bản gốc, vì OCR sai rất lặng lẽ.

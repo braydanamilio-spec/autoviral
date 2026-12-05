@@ -16,10 +16,11 @@ level: Người mới
 value: Một thí nghiệm chạy được đặt vector theo nghĩa cạnh vector theo mặt chữ, cho thấy trùng chữ không phải là trùng ý, kèm cách kiểm tra mô hình thật.
 format: experiment
 opening: definition-contrast
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-02-02
+publish_at: 2027-02-02T01:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 **Embedding** là một dãy số đại diện cho một đoạn văn bản (hoặc ảnh, hay thứ khác), do mô hình tạo ra sao cho những thứ liên quan về nghĩa có dãy số nằm gần nhau. Nó không phải bản tóm tắt, cũng không phải chính các từ. Bạn so hai dãy bằng vài phép tính, và điểm số cho biết mô hình coi chúng liên quan đến mức nào. Đó là động cơ của tìm kiếm theo ý nghĩa.

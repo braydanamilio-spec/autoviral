@@ -15,10 +15,11 @@ level: Intermediate
 value: A tested offline tool loop that handles parallel calls, unknown tools, failed lookups and refused write actions, plus a map of the field names in three APIs.
 format: explainer-deep
 opening: definition-contrast
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-01-26
+publish_at: 2027-01-26T14:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Function calling, also called tool use, lets a language model **ask** your program to run a function. It does not let the model run it. You describe the functions, the model replies with a name and arguments, your code decides whether to execute, and you send the result back so the model can finish its answer.

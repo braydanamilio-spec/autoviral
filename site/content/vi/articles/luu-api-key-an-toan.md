@@ -15,10 +15,11 @@ level: Người mới
 value: Script quét chỉ dùng thư viện chuẩn, không in giá trị khớp, chuỗi lệnh Git đã chạy thử cho .env bị theo dõi và quy trình xử lý lộ key.
 format: incident-runbook
 opening: situation
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-01-28
+publish_at: 2027-01-28T01:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Bạn sắp đẩy dự án lên thì thấy một API key nằm ngay trong mã. Muốn lưu API key an toàn, bạn **để key ngoài mã nguồn, đọc nó từ biến môi trường hoặc trình quản lý bí mật, không bao giờ commit tệp chứa key, và cấp cho mỗi key ít quyền nhất có thể**. Nếu key đã lọt vào commit, tin nhắn hay ảnh chụp màn hình, hãy thu hồi trước rồi mới dọn dẹp.

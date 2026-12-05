@@ -15,10 +15,11 @@ level: Người mới
 value: Script Python chuẩn chặn mô hình từ xa và đo tốc độ, kèm cách ước lượng bộ nhớ và phép thử chứng minh chạy không mạng.
 format: mini-project
 opening: direct-answer
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-01-27
+publish_at: 2027-01-27T01:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Muốn chạy mô hình AI offline, bạn **cài Ollama, tải một mô hình khi còn mạng, tắt các tính năng cloud, rồi trò chuyện với mô hình đó ngay trên máy mình**. Lúc tải thì cần internet. Theo [FAQ của Ollama](https://docs.ollama.com/faq), khi chạy cục bộ, Ollama không thấy câu hỏi hay dữ liệu của bạn. Phần dưới hướng dẫn từng bước, cách tự chứng minh máy chạy được khi ngắt mạng, và những chỗ mô hình cục bộ sẽ làm bạn thất vọng.

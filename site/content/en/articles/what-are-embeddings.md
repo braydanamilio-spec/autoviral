@@ -16,10 +16,11 @@ level: Beginner
 value: A runnable experiment contrasting meaning-style vectors with spelling-only vectors, showing why word overlap is not meaning, plus a method to test a real model.
 format: experiment
 opening: definition-contrast
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-02-03
+publish_at: 2027-02-03T14:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 An **embedding** is a list of numbers that stands for a piece of text (or an image, or another item), produced by a model so that items with related meaning get lists that are close together. It is not a summary, and not the words themselves. You compare two lists with a little arithmetic, and the score tells you how related the model considers them. That is the engine behind search by meaning.

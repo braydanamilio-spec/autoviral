@@ -15,10 +15,11 @@ level: Trung cấp
 value: Vòng lặp tool chạy offline đã thử, xử lý gọi song song, tên hàm lạ, tra cứu lỗi và thao tác ghi bị từ chối, kèm bảng tên trường của ba API.
 format: explainer-deep
 opening: definition-contrast
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-01-25
+publish_at: 2027-01-25T01:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Function calling, còn gọi là tool use, cho phép mô hình ngôn ngữ **đề nghị** chương trình của bạn chạy một hàm. Nó không cho mô hình tự chạy hàm đó. Bạn mô tả các hàm, mô hình trả về tên hàm và tham số, mã của bạn quyết định có chạy hay không, rồi gửi kết quả lại để mô hình trả lời nốt.

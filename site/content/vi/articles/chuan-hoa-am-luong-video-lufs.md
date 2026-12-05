@@ -16,10 +16,11 @@ level: Cơ bản
 value: Bộ đo độ lớn và tính mức khuếch đại bằng thư viện chuẩn đã chạy thử, cùng phép thử FFmpeg hai lượt có số đo, gồm cả lúc nó tự đổi chế độ hoặc tần số lấy mẫu.
 format: experiment
 opening: number-from-a-source
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-01-29
+publish_at: 2027-01-29T01:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Spotify cho biết họ phát nhạc ở mức [-14 LUFS](https://support.spotify.com/us/artists/article/loudness-normalization/), còn Apple đề nghị người làm podcast giữ [khoảng -16 LKFS](https://podcasters.apple.com/support/893-audio-requirements). Muốn tự chuẩn hóa video miễn phí: đo độ lớn tích hợp, chọn đúng mức mà nơi nhận file công bố, chạy bộ lọc `loudnorm` của FFmpeg hai lượt (hoặc dùng Loudness Normalization trong Audacity), giữ nguyên phần hình, rồi đo lại.
@@ -70,24 +71,30 @@ ffmpeg -hide_banner -i in.mp4 -af loudnorm=I=-16:TP=-1.5:LRA=11:print_format=jso
 [Tài liệu loudnorm](https://ffmpeg.org/ffmpeg-filters.html) mô tả cả cách một lượt và hai lượt. Với file đã dựng xong, nên chạy hai lượt: đưa các số vừa đo ngược lại vào lệnh.
 
 ```bash
-ffmpeg -i in.mp4 -af "loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=-24.86:measured_TP=-18.13:measured_LRA=7.60:measured_thresh=-34.86:offset=1.21:linear=true:print_format=summary" -c:v copy -c:a aac -b:a 192k -ar 48000 out.mp4
+ffmpeg -i in.mp4 -af "loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=-21.57:measured_TP=-17.88:measured_LRA=8.20:measured_thresh=-31.57:offset=0.17:linear=true:print_format=summary" -c:v copy -c:a aac -b:a 192k -ar 48000 out.mp4
 ```
 
 Hãy dùng số **của bạn**, đừng chép số trên. `-c:v copy` [chép nguyên luồng hình](https://ffmpeg.org/ffmpeg.html), không mã hóa lại, nên chỉ phần tiếng bị xử lý. `TP=-1.5` chừa khoảng dư hơn -1; đó là lựa chọn của chúng tôi. Nếu dùng biến trong zsh, hãy viết `${VAR}` bên trong ngoặc kép, vì `$VAR:l` ở đó mang nghĩa khác.
 
 ### Kết quả khi chúng tôi chạy thử
 
-Chúng tôi tạo một video thử dài 40 giây bằng âm tổng hợp, cứ 10 giây đổi mức một lần, và dùng FFmpeg 8.1.2. Đây là âm thử chứ không phải giọng nói, nên hãy xem như minh họa cách bộ lọc hành xử.
+Chúng tôi tạo một video thử dài 40 giây bằng âm tổng hợp 997 Hz, cứ 10 giây đổi mức một lần, và dùng FFmpeg 8.1.2. Lệnh này tạo ra file thử để bạn làm lại:
+
+```bash
+ffmpeg -f lavfi -i "testsrc2=size=640x360:rate=30:duration=40" -f lavfi -i "aevalsrc='if(lt(t,10),0.1,if(lt(t,20),0.18,if(lt(t,30),0.07,0.1)))*sin(2*PI*997*t)':s=48000:d=40" -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 192k -ac 2 in.mp4
+```
+
+Đây là âm thử chứ không phải giọng nói, nên hãy xem như minh họa cách bộ lọc hành xử. Mỗi file được đo bằng lệnh đo ở trên (`input_i` và `input_tp`), còn lượt hai chạy một lần cho mỗi mục tiêu, chỉ đổi `I=`. Phiên bản FFmpeg khác có thể cho số hơi khác.
 
 | Lượt | Chế độ được báo | Độ lớn đo lại | True peak đo lại |
 | --- | --- | --- | --- |
-| Trước khi sửa | không có | -24.86 LUFS | -18.13 dBTP |
-| Mục tiêu -16 | Linear | -16.02 LUFS | -9.27 dBTP |
-| Mục tiêu -5 (cố ý quá mức) | Dynamic | -7.15 LUFS | -0.96 dBTP |
+| Trước khi sửa | không có | -21.57 LUFS | -17.88 dBTP |
+| Mục tiêu -16 | Linear | -15.97 LUFS | -12.31 dBTP |
+| Mục tiêu -5 (cố ý quá mức) | Dynamic | -5.24 LUFS | -1.50 dBTP |
 
-Hai bài học. Một, hãy đọc dòng "Normalization Type". Tài liệu nói chế độ tuyến tính cần đủ bốn số đo, dải độ lớn mục tiêu không thấp hơn của file gốc, và mức tăng không đẩy true peak vượt giới hạn; không đạt thì nó chuyển sang chế độ **động**, tức thay đổi âm lượng theo thời gian. Hai, chế độ động còn không đạt được mục tiêu quá mức, và file AAC đầu ra có đỉnh cao hơn mức -1.5 đã yêu cầu. Luôn đo lại file kết quả.
+Hai bài học. Một, hãy đọc dòng "Normalization Type". Tài liệu nói chế độ tuyến tính cần đủ bốn số đo, dải độ lớn mục tiêu không thấp hơn của file gốc, và mức tăng không đẩy true peak vượt giới hạn; không đạt thì nó chuyển sang chế độ **động**, tức thay đổi âm lượng theo thời gian. Hai, chế độ động không đạt đúng mục tiêu quá mức: đầu ra đo được -5.24 LUFS so với mục tiêu -5, true peak nằm ngay giới hạn -1.5. Luôn đo lại file kết quả.
 
-Chúng tôi cũng chạy thử một lượt không có `-ar 48000`: âm thanh đầu ra thành **96000 Hz**. Tài liệu giải thích rằng chế độ động nâng tần số lên 192 kHz để dò true peak, và dặn đặt rõ tần số đầu ra.
+Chúng tôi cũng chạy thử một lượt với mục tiêu -16, không có `-ar 48000`: âm thanh đầu ra thành **96000 Hz**. Tài liệu giải thích rằng chế độ động nâng tần số lên 192 kHz để dò true peak, và dặn đặt rõ tần số đầu ra.
 
 ## Chuẩn hóa bằng Audacity
 
@@ -182,7 +189,7 @@ same + click: -26.0 LUFS, peak -0.9 dBFS, gain +10.0 dB, new peak 9.1 dBFS, TOO 
 
 Hai tín hiệu to như nhau, nhưng một cái không thể chỉ vặn lên: một tiếng "tách" đã nằm sát mức tối đa. Mức khuếch đại là phép trừ (mục tiêu trừ số đo), và mọi đỉnh đều dịch cùng một lượng. Khi không vừa, bạn phải sửa tiếng tách, dùng bộ hạn chế đỉnh, hoặc chấp nhận mục tiêu thấp hơn.
 
-Muốn đo file của mình, xuất WAV 48 kHz 16 bit (`ffmpeg -i in.mp4 -vn -ar 48000 -ac 2 -c:a pcm_s16le a.wav`), rồi gọi `lufs(read_wav("a.wav"))`. Trên một file âm thử tổng hợp của chúng tôi, đoạn mã cho -24.81 LUFS, còn bộ lọc `ebur128` của FFmpeg báo -24.8 với bản gốc AAC. File im lặng hoàn toàn thì `lufs` trả về `None`. Python thuần chạy chậm với file dài.
+Muốn đo file của mình, xuất WAV 48 kHz 16 bit (`ffmpeg -i in.mp4 -vn -ar 48000 -ac 2 -c:a pcm_s16le a.wav`), rồi gọi `lufs(read_wav("a.wav"))`. Trên file thử ở trên, đoạn mã cho -21.44 LUFS, còn bộ lọc `ebur128` của FFmpeg báo -21.4 với bản gốc AAC. File im lặng hoàn toàn thì `lufs` trả về `None`. Python thuần chạy chậm với file dài.
 
 ## Những lỗi chuẩn hóa không chữa được
 
@@ -203,7 +210,7 @@ Cho các khâu còn lại, đọc [AI làm video miễn phí](@guide:free-ai-vid
 
 **Số kênh.** Cùng một tín hiệu mono đặt trên hai kênh đo cao hơn một kênh khoảng 3 LU. Hãy rõ mình đang đo cái nào trước khi so hai công cụ.
 
-**Dải độ lớn.** LRA mô tả độ lớn dao động nhiều hay ít. Trong phép thử, một file tổng hợp có LRA đo được 0.00 vẫn ở chế độ động dù mục tiêu vừa phải. Gặp vậy, đừng mặc định là tuyến tính, hãy đọc bản tóm tắt.
+**Dải độ lớn.** LRA mô tả độ lớn dao động nhiều hay ít. Trong phép thử, một âm đều có LRA đo được 0.00 vẫn ở chế độ động dù mục tiêu là -16, đã đưa đủ số đo và `linear=true`. Chúng tôi tạo nó bằng `ffmpeg -f lavfi -i "sine=frequency=997:sample_rate=48000:duration=40" -ac 2 c.wav`. Gặp vậy, đừng mặc định là tuyến tính, hãy đọc bản tóm tắt.
 
 **Nền tảng chuẩn hóa khi phát không thay cho việc của bạn.** Spotify nói họ áp mức tăng giảm lúc phát, và có thể không nâng bài nhỏ lên hết vì vướng đỉnh. Dịch vụ khác có thể làm khác; chúng tôi không khẳng định gì về nơi chưa kiểm tra.
 

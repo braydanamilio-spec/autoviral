@@ -16,10 +16,11 @@ level: Beginner
 value: A tested stdlib loudness meter and gain planner, plus a two-pass FFmpeg run we measured, including the cases where it silently changes mode or sample rate.
 format: experiment
 opening: number-from-a-source
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-02-01
+publish_at: 2027-02-01T14:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Spotify says it plays tracks back at [-14 LUFS](https://support.spotify.com/us/artists/article/loudness-normalization/); Apple recommends that podcasters keep [about -16 LKFS](https://podcasters.apple.com/support/893-audio-requirements). To normalize your own video for free: measure its integrated loudness, choose the target your destination actually publishes, run FFmpeg's `loudnorm` filter twice (or Loudness Normalization in Audacity), keep the picture untouched, and measure the result again.
@@ -70,24 +71,30 @@ Here -16 is only an example target. Replace it with yours. At the end of the log
 The [loudnorm documentation](https://ffmpeg.org/ffmpeg-filters.html) describes single-pass and double-pass use. For a finished file, use two: feed the measured values back in.
 
 ```bash
-ffmpeg -i in.mp4 -af "loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=-24.86:measured_TP=-18.13:measured_LRA=7.60:measured_thresh=-34.86:offset=1.21:linear=true:print_format=summary" -c:v copy -c:a aac -b:a 192k -ar 48000 out.mp4
+ffmpeg -i in.mp4 -af "loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=-21.57:measured_TP=-17.88:measured_LRA=8.20:measured_thresh=-31.57:offset=0.17:linear=true:print_format=summary" -c:v copy -c:a aac -b:a 192k -ar 48000 out.mp4
 ```
 
 Use **your** measured numbers, not these. `-c:v copy` [copies the video stream](https://ffmpeg.org/ffmpeg.html) without re-encoding, so only the sound is processed. `TP=-1.5` leaves a little more room than -1; that margin is our choice. If you type this in zsh with shell variables, write `${VAR}` inside the quotes, because `$VAR:l` has a special meaning there.
 
 ### What happened when we ran it
 
-We built a 40-second test video with synthetic tones that change level every 10 seconds, and used FFmpeg 8.1.2. These are tones, not speech, so treat the results as a demonstration of behaviour.
+We built a 40-second test video with a synthetic 997 Hz tone that changes level every 10 seconds, and used FFmpeg 8.1.2. This command creates it, so you can repeat the test:
+
+```bash
+ffmpeg -f lavfi -i "testsrc2=size=640x360:rate=30:duration=40" -f lavfi -i "aevalsrc='if(lt(t,10),0.1,if(lt(t,20),0.18,if(lt(t,30),0.07,0.1)))*sin(2*PI*997*t)':s=48000:d=40" -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 192k -ac 2 in.mp4
+```
+
+It is a tone, not speech, so treat the results as a demonstration of behaviour. We measured each file with the measuring command above (`input_i` and `input_tp`) and ran the second pass once per target, changing only `I=`. Another FFmpeg version may give slightly different numbers.
 
 | Run | Mode reported | Re-measured loudness | Re-measured true peak |
 | --- | --- | --- | --- |
-| Before | none | -24.86 LUFS | -18.13 dBTP |
-| Target -16 | Linear | -16.02 LUFS | -9.27 dBTP |
-| Target -5 (deliberately extreme) | Dynamic | -7.15 LUFS | -0.96 dBTP |
+| Before | none | -21.57 LUFS | -17.88 dBTP |
+| Target -16 | Linear | -15.97 LUFS | -12.31 dBTP |
+| Target -5 (deliberately extreme) | Dynamic | -5.24 LUFS | -1.50 dBTP |
 
-Two lessons. First, read the "Normalization Type" line. The documentation says linear mode needs all four measured values, a target loudness range not lower than the source's, and a gain that does not push the true peak past your limit; otherwise it reverts to **dynamic** mode, which changes the level over time. Second, dynamic mode did not even reach the extreme target, and the AAC output peaked above the -1.5 we asked for. Always measure the output file.
+Two lessons. First, read the "Normalization Type" line. The documentation says linear mode needs all four measured values, a target loudness range not lower than the source's, and a gain that does not push the true peak past your limit; otherwise it reverts to **dynamic** mode, which changes the level over time. Second, dynamic mode did not land exactly on the extreme target: the output measured -5.24 LUFS for a target of -5, with its true peak at the -1.5 limit. Always measure the output file.
 
-We also ran a single pass without `-ar 48000`: the output audio came out at **96000 Hz**. The documentation explains that dynamic mode upsamples to 192 kHz to detect true peaks and tells you to set the output rate explicitly.
+We also ran a single pass at -16 without `-ar 48000`: the output audio came out at **96000 Hz**. The documentation explains that dynamic mode upsamples to 192 kHz to detect true peaks and tells you to set the output rate explicitly.
 
 ## Normalize with Audacity instead
 
@@ -182,7 +189,7 @@ same + click: -26.0 LUFS, peak -0.9 dBFS, gain +10.0 dB, new peak 9.1 dBFS, TOO 
 
 The two signals are equally loud, yet one cannot simply be turned up: a single click already sits near full scale. Gain is subtraction (target minus measured), and every peak moves by the same amount. When it does not fit, you must repair the click, limit the peaks, or accept a lower target.
 
-To measure your own file, export a 48 kHz 16-bit WAV (`ffmpeg -i in.mp4 -vn -ar 48000 -ac 2 -c:a pcm_s16le a.wav`), then call `lufs(read_wav("a.wav"))`. On a synthetic tone file of ours, this script gave -24.81 LUFS and FFmpeg's `ebur128` filter reported -24.8 for the AAC original. A silent file makes `lufs` return `None`. Pure Python is slow on long files.
+To measure your own file, export a 48 kHz 16-bit WAV (`ffmpeg -i in.mp4 -vn -ar 48000 -ac 2 -c:a pcm_s16le a.wav`), then call `lufs(read_wav("a.wav"))`. On the test file above, this script gave -21.44 LUFS and FFmpeg's `ebur128` filter reported -21.4 for the AAC original. A silent file makes `lufs` return `None`. Pure Python is slow on long files.
 
 ## Fix problems that normalizing cannot
 
@@ -203,7 +210,7 @@ For the rest of the workflow, read [free AI video tools](@guide:free-ai-video-to
 
 **Channels.** The same mono signal on two channels measures about 3 LU higher than on one. Decide which you are measuring before comparing tools.
 
-**Loudness range.** LRA describes how much loudness varies. In our test, one synthetic file with a measured LRA of 0.00 stayed in dynamic mode even with a modest target. If you see that, do not assume linear mode: read the summary.
+**Loudness range.** LRA describes how much loudness varies. In our test, a constant tone with a measured LRA of 0.00 stayed in dynamic mode even at a target of -16, with all measured values supplied and `linear=true`. We made it with `ffmpeg -f lavfi -i "sine=frequency=997:sample_rate=48000:duration=40" -ac 2 c.wav`. If you see that, do not assume linear mode: read the summary.
 
 **Playback normalization is not your normalization.** Spotify states it applies gain during playback and may limit how far it raises a quiet track because of headroom. Other services can behave differently, and we make no claim about ones we have not checked.
 

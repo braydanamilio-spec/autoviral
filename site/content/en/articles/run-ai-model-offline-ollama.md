@@ -15,10 +15,11 @@ level: Beginner
 value: A stdlib Python client that refuses remote models and measures speed, plus a memory estimate and an offline proof test.
 format: mini-project
 opening: direct-answer
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-01-28
+publish_at: 2027-01-28T14:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 To run an AI model offline, **install Ollama, download one model while you are online, turn its cloud features off, and then chat with that model on your own computer**. The download needs internet. Running a downloaded local model does not send your prompts to Ollama, according to its [FAQ](https://docs.ollama.com/faq). The rest of this page shows the steps, how to prove it works offline, and where a local model will disappoint you.

@@ -15,10 +15,11 @@ level: Intermediate
 value: A tested retry function with Retry-After parsing, jitter, a time budget and spend-limit detection, plus a table that separates the kinds of 429.
 format: decision-tree
 opening: question
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-01-27
+publish_at: 2027-01-27T14:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Got `429 Too Many Requests` from an API? **Wait, then retry a limited number of times.** If the response has a `Retry-After` header, wait at least that long. If it does not, double a base delay after each failure, add randomness and cap it. But read the error body first: some 429s mean a spending or quota limit, and no amount of retrying fixes those.

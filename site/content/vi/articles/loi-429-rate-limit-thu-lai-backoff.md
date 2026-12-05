@@ -15,10 +15,11 @@ level: Trung cấp
 value: Hàm thử lại đã chạy thử, đọc Retry-After, thêm ngẫu nhiên, có ngân sách thời gian và nhận ra lỗi hết hạn mức chi tiêu, kèm bảng phân loại các kiểu 429.
 format: decision-tree
 opening: question
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-01-26
+publish_at: 2027-01-26T01:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 API trả về `429 Too Many Requests` thì làm gì? **Chờ, rồi thử lại với số lần có hạn.** Nếu phản hồi có header `Retry-After`, hãy chờ ít nhất chừng đó. Nếu không có, nhân đôi thời gian chờ sau mỗi lần hỏng, thêm chút ngẫu nhiên và đặt mức trần. Nhưng hãy đọc nội dung lỗi trước: có loại 429 báo hết hạn mức chi tiêu hay quota, thử lại bao nhiêu cũng vô ích.

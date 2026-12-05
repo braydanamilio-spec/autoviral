@@ -16,10 +16,11 @@ level: Beginner
 value: A decision table for free OCR routes and a runnable Python check that finds wrong digits through character error rate, mixed tokens and re-added totals.
 format: troubleshooting
 opening: question
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-02-02
+publish_at: 2027-02-02T14:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Need the words from a picture or a scan without retyping them? Use what you already have. For one photo, use the text tool on your phone or computer. For an image or small PDF you are allowed to upload, open it with Google Docs from Google Drive. For a scanned PDF you want to keep private and searchable, run **OCRmyPDF** on your own computer. Then check every number and name against the original, because OCR makes quiet mistakes.
