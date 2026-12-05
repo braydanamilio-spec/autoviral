@@ -2,8 +2,8 @@
 id: chatgpt-vs-claude-coding
 title: コーディングはChatGPTかClaudeか｜自分で試す方法
 description: ChatGPTとClaudeのコーディング比較を1つのバグを例に解説。デバッグ、説明、リファクタリング、コーディングエージェントと自分で試す手順。
-date: 2026-12-10
-publish_at: 2099-01-01T00:00
+date: 2026-12-28
+publish_at: 2026-12-28T23:00
 order: 104
 category: agents-tools
 tags: コーディング|ChatGPT|Claude
@@ -18,6 +18,7 @@ value: 印象で決めるのではなく、アシスタントごとのブラン�
 format: story-case
 opening: myth
 verified: 2026-12-02
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 思い込み：どちらかのアシスタントが単純に「コーディングが上手」で、答えはランキングや掲示板を見ればわかる。実際には、**コーディングでChatGPTとClaudeのどちらがよいか**は、使う言語、コードベース、プロンプト、そして今月提供されているモデルのバージョンで決まり、そのすべてが頻繁に変わります。
