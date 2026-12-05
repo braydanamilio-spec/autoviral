@@ -16,10 +16,11 @@ level: Beginner
 value: A tested stdlib script that finds overlaps and hard-to-read cues and shifts timings, plus a symptom-by-symptom repair table.
 format: troubleshooting-walkthrough
 opening: direct-answer
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-23
+publish_at: 2026-12-23T14:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 To make SRT subtitles for free, open [Subtitle Studio](/apps/subtitle-studio/), add your video or audio under "Auto subtitles from audio or video", choose the spoken language, press **Create subtitles**, correct the text in the input box, and download the `.srt` file. Speech recognition (Whisper) runs in your browser: the model is downloaded, your recording is not uploaded. The draft will still need a human read.

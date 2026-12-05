@@ -15,10 +15,11 @@ level: Trung cấp
 value: Bộ kiểm tra và vòng thử lại chỉ dùng thư viện chuẩn, đã chạy thử, chặn được các giá trị Python mặc định vẫn nhận, kèm bảng triệu chứng và cách sửa.
 format: troubleshooting
 opening: answer-first
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-01-06
+publish_at: 2027-01-06T01:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Muốn AI trả về JSON ổn định, hãy làm ba việc. Một, bật tính năng **structured output** của nhà cung cấp kèm JSON Schema, đừng chỉ viết "trả lời bằng JSON". Hai, xem vì sao câu trả lời dừng lại. Ba, **tự kiểm tra kết quả bằng mã** và thử lại có giới hạn, gửi kèm đúng thông báo lỗi. Schema giữ được hình dạng của câu trả lời. Nó không chứng minh giá trị bên trong là đúng.

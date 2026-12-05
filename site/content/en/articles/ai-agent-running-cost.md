@@ -15,10 +15,11 @@ level: Intermediate
 value: A runnable cost model by step count, a table for three Claude models with and without caching, and levers ranked by effect.
 format: experiment
 opening: number-from-a-source
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-16
+publish_at: 2026-12-16T14:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Claude Sonnet 5.5 costs $2 per million input tokens and $10 per million output tokens ([pricing page](https://platform.claude.com/docs/en/about-claude/pricing), checked 5 December 2026). That sounds cheap. Yet a 20-step agent run under the assumptions below reads **595,000 input tokens** and costs about **$1.29** without caching, or **$0.29** with it. At a hundred runs a day the gap is about $100.

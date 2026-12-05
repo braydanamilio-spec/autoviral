@@ -15,10 +15,11 @@ level: Trung cấp
 value: Mô hình chi phí chạy được theo số bước, bảng tính cho ba mô hình Claude có và không có caching, và danh sách đòn bẩy xếp theo tác động.
 format: experiment
 opening: number-from-a-source
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-16
+publish_at: 2026-12-16T01:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Claude Sonnet 5.5 có giá 2 USD cho một triệu token đầu vào và 10 USD cho một triệu token đầu ra ([bảng giá](https://platform.claude.com/docs/en/about-claude/pricing), xem ngày 05/12/2026). Nghe rẻ. Nhưng một agent chạy 20 bước theo giả định bên dưới đọc **595.000 token đầu vào** và tốn khoảng **1,29 USD một lượt** nếu không dùng cache, hoặc **0,29 USD** nếu cache. Một trăm lượt mỗi ngày là chênh nhau khoảng 100 USD.

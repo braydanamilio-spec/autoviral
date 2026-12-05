@@ -15,10 +15,11 @@ level: Trung cấp
 value: Một cổng công cụ chạy được, dựa trên đánh dấu phiên đã đọc nội dung ngoài, kèm các phép thử và giới hạn của chính nó.
 format: explainer-deep
 opening: definition-contrast
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-09
+publish_at: 2026-12-09T01:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Prompt thường là bạn ra lệnh cho AI. **Prompt injection** là người khác ra lệnh cho AI của bạn, qua một văn bản mà nó đọc. [OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) định nghĩa đây là khi đầu vào làm đổi hành vi hay đầu ra của mô hình theo cách ngoài ý muốn. Cách phòng hữu hiệu nhất bạn tự làm được: **đừng để mô hình là người cuối cùng quyết định** việc nguy hiểm. Đặt một lớp mã giữa mô hình và công cụ.

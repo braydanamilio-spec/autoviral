@@ -16,10 +16,11 @@ level: Cơ bản
 value: Một đoạn mã thư viện chuẩn đã chạy thử, bắt lỗi chồng giờ, khó đọc và dời mốc, kèm bảng sửa lỗi theo triệu chứng.
 format: troubleshooting-walkthrough
 opening: direct-answer
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-23
+publish_at: 2026-12-23T01:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Để tạo phụ đề SRT miễn phí, mở [Xưởng phụ đề](/vi/apps/subtitle-studio/), thêm video hoặc âm thanh ở mục "Tự tạo phụ đề từ âm thanh hoặc video", chọn ngôn ngữ nói, bấm **Tạo phụ đề**, sửa chữ trong ô đầu vào rồi tải file `.srt` về. Phần nhận dạng giọng nói (Whisper) chạy ngay trong trình duyệt: máy chỉ tải mô hình về, bản ghi của bạn không bị tải lên. Bản nháp nào cũng cần người đọc lại.

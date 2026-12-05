@@ -16,10 +16,11 @@ level: Người mới
 value: Một bộ chấm Python chạy được trên dữ liệu mẫu, cho thấy bản mới điểm cao hơn vẫn phải bị chặn, kèm khoảng tin cậy và phép kiểm dấu được tính ra.
 format: mini-project-walkthrough
 opening: situation
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-01-13
+publish_at: 2027-01-13T01:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Muốn **đánh giá chất lượng prompt** trước khi đổi nó (hoặc đổi mô hình), hãy làm bốn việc. Gom một bộ câu hỏi nhỏ, cố định. Ghi trước thế nào là đạt. Chạy bản cũ và bản mới trên cùng bộ đó. So từng câu một, đừng chỉ nhìn tổng điểm. Nếu một ca quan trọng đang đúng bị thành sai, chưa đổi, dù tổng điểm tăng.
