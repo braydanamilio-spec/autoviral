@@ -2177,6 +2177,175 @@
     "e_stall": "Pemutaran macet, ekspor dihentikan.",
     "e_hidden": "Ekspor berhenti: tab disembunyikan. Biarkan terlihat lalu ekspor lagi."
    }
+  },
+  "video-checker": {
+   "lang": {
+    "name": "Pemeriksa Video: Kenyaringan (LUFS), Bingkai Hitam dan Beku",
+    "card": "Periksa video Anda sebelum terbit: kenyaringan terintegrasi, puncak sampel, bagian hitam dan beku, resolusi, serta panduan area aman. Gratis, tanpa unggah.",
+    "title": "Pemeriksa Video Gratis: LUFS, Bingkai Hitam dan Beku",
+    "h1": "Periksa video sebelum diterbitkan",
+    "desc": "Ukur kenyaringan terintegrasi dan puncak sampel, temukan bagian hitam atau beku, dan pratinjau area aman 16:9 serta 9:16. Gratis, di peramban.",
+    "intro": "Letakkan video untuk pemeriksaan teknis singkat: seberapa nyaring, apakah gambar menghitam atau diam, ukuran, durasi, dan posisi teks terhadap area aman perkiraan.",
+    "how": [
+     "Pilih atau letakkan video, atau coba contoh bawaan.",
+     "Tunggu selagi audio diukur dan bingkai diambil pada selang pilihan Anda.",
+     "Bandingkan kenyaringan dengan target Anda dan tinjau bagian hitam serta beku.",
+     "Geser waktu untuk mengecek area aman, lalu unduh laporan teks."
+    ],
+    "method": "Kenyaringan mengikuti ITU-R BS.1770-4: pembobotan K, blok 400 ms bertumpang 75%, gerbang absolut -70 LKFS dan gerbang relatif 10 LU di bawahnya. Peramban mendekode audio dan lebih dulu mengubahnya ke 48 kHz. Puncak sampel adalah sampel terbesar hasil dekode, bukan true peak dengan oversampling. Bingkai diambil dengan melompat di video lalu diperkecil ke 160 × 90: hitam berarti minimal 98% piksel sangat gelap, beku berarti sampel berurutan hampir sama.",
+    "faq": [
+     [
+      "Apakah video saya diunggah?",
+      "Tidak. Video dibaca dan dianalisis di perangkat Anda."
+     ],
+     [
+      "Apakah -14 LUFS aturan?",
+      "Bukan. Itu hanya acuan umum untuk video daring. Atur target sesuai permintaan platform atau klien."
+     ],
+     [
+      "Mengapa hasilnya beda dari aplikasi edit?",
+      "Alat ini mengukur hasil dekode peramban, melaporkan puncak sampel alih-alih true peak, dan hanya melihat bingkai sampel."
+     ]
+    ],
+    "kw": "periksa video ukur lufs kenyaringan bingkai hitam gambar beku area aman 16:9 9:16"
+   },
+   "ui": {
+    "f_file": "Berkas video atau audio",
+    "f_target": "Target kenyaringan (LUFS)",
+    "target_note": "-14 adalah acuan umum, bukan aturan. Sesuaikan dengan platform Anda.",
+    "f_step": "Periksa setiap",
+    "f_min": "Bagian terpendek yang dilaporkan",
+    "go": "Periksa lagi",
+    "cancel": "Batal",
+    "report_dl": "Unduh laporan",
+    "empty": "Pilih berkas atau coba contoh.",
+    "loading": "Membaca berkas…",
+    "analyzing": "Mengambil sampel bingkai: {p}%",
+    "done": "Pemeriksaan selesai.",
+    "cancelled": "Dibatalkan.",
+    "k_lufs": "Kenyaringan terintegrasi (LUFS)",
+    "k_peak": "Puncak sampel (dBFS), bukan true peak",
+    "k_res": "Resolusi",
+    "k_aspect": "Rasio aspek",
+    "k_dur": "Durasi",
+    "vs_target": "{d} LU dibanding target Anda {t} LUFS",
+    "h_black": "Bagian hitam",
+    "h_frozen": "Bagian beku",
+    "none_found": "Tidak ditemukan pada bingkai sampel.",
+    "seg": "{a} sampai {b} (sekitar {s} dtk)",
+    "sampled": "Bingkai sampel: {n}, satu tiap {s} dtk. Kejadian lebih pendek di antara sampel bisa terlewat, dan waktunya hanya seakurat selang itu.",
+    "h_guides": "Pratinjau area aman",
+    "f_guide": "Panduan",
+    "f_time": "Waktu pratinjau",
+    "g16": "16:9 (lanskap)",
+    "g9": "9:16 (vertikal)",
+    "canvas_label": "Bingkai video dengan panduan area aman",
+    "guide_note": "Panduan ini alat bantu tata letak perkiraan, bukan angka resmi platform.",
+    "no_demo": "Peramban ini tidak bisa merekam contoh (perlu MediaRecorder, tangkapan canvas, dan Web Audio). Berkas Anda tetap bisa diperiksa.",
+    "making": "Merekam contoh, sekitar 7 detik. Biarkan tab ini di depan.",
+    "e_load": "Peramban tidak bisa membaca berkas ini: codec atau kontainer mungkin tidak didukung. Coba salinan MP4 (H.264 dan AAC) atau WebM.",
+    "e_novideo": "Gambar tidak bisa dibaca (berkas hanya audio atau codec video tidak didukung), jadi tidak ada pemeriksaan bingkai.",
+    "e_noaudio": "Audio tidak bisa didekode: berkas tidak punya trek audio, atau peramban tidak bisa mendekodenya.",
+    "e_noapi": "Peramban ini tidak punya dekoder Web Audio, jadi kenyaringan tidak tersedia.",
+    "e_long": "Kenyaringan dilewati: demi menghemat memori, audio hanya diukur sampai 15 menit dan 500 MB.",
+    "e_quiet": "Tidak ada nilai kenyaringan: audio senyap, sangat pelan, atau kurang dari 0,4 dtk.",
+    "e_seek": "Pengambilan sampel berhenti di {t} karena peramban tidak bisa melompat lebih jauh.",
+    "e_fail": "Pemeriksaan gagal. Coba lagi atau pakai berkas lain.",
+    "rep_title": "Laporan pemeriksaan video",
+    "rep_file": "Berkas",
+    "limits": "Format yang terbaca bergantung pada dekoder peramban Anda. Audio diubah ke 48 kHz sebelum diukur, jadi puncak sampel bisa berbeda dari aslinya. Video panjang diambil sampelnya lebih jarang (maksimal 2400 bingkai). Berkas besar bisa kehabisan memori, terutama di ponsel.",
+    "privacy": "Berjalan di peramban Anda. Berkas tidak diunggah."
+   }
+  },
+  "audiogram-maker": {
+   "lang": {
+    "name": "Pembuat audiogram: audio jadi video gelombang",
+    "card": "Ubah file audio Anda menjadi video dengan batang atau gelombang bergerak, judul, teks, dan bilah kemajuan. Gratis, direkam di browser, tanpa unggah.",
+    "title": "Pembuat audiogram gratis dengan teks",
+    "h1": "Pembuat audiogram",
+    "desc": "Buat video gelombang 9:16, 1:1, atau 16:9 dari audio Anda dengan judul, teks SRT/VTT, dan bilah kemajuan. Gratis, tanpa unggah.",
+    "intro": "Beri tampilan pada cuplikan podcast, pesan suara, atau musik Anda sendiri: pilih tata letak, warna, dan teks, lalu rekam videonya di perangkat Anda.",
+    "how": [
+     "Pilih file audio dari perangkat atau tekan Coba contoh.",
+     "Pilih bentuk bingkai, animasi, warna atau gambar latar, lalu ketik judul.",
+     "Tambahkan file SRT atau WebVTT untuk teks, dan aktifkan sorotan kata bila perlu. Tekan Putar untuk memeriksa.",
+     "Tekan Rekam video, biarkan tab terlihat sampai selesai, lalu unduh filenya."
+    ],
+    "method": "Browser mendekode audio, menggambar setiap frame pada kanvas dari sampel suara, dan MediaRecorder merekam kanvas bersama audionya. Seluruh file direkam secara waktu nyata: satu menit audio memakan sekitar satu menit dan tab harus tetap terlihat. Waktu teks dihitung dari awal audio. Sorotan kata adalah perkiraan: durasi tiap teks dibagi menurut panjang kata, tidak diukur dari audio. Alat ini tidak mentranskripsi ucapan.",
+    "faq": [
+     [
+      "Apakah audio saya diunggah?",
+      "Tidak. Audio didekode, digambar, dan direkam di dalam tab ini."
+     ],
+     [
+      "Bisakah alat ini menulis teksnya?",
+      "Tidak. Siapkan file SRT atau WebVTT. Alat ucapan ke teks yang tercantum di bawah dapat membantu membuatnya."
+     ],
+     [
+      "Mengapa file saya WebM, bukan MP4?",
+      "Formatnya tergantung pada apa yang bisa direkam browser Anda. Pastikan tempat Anda mengunggahnya menerima format itu."
+     ]
+    ],
+    "kw": "pembuat audiogram audio jadi video video gelombang suara podcast mp3 ke video teks srt"
+   },
+   "ui": {
+    "f_audio": "File audio dari perangkat Anda",
+    "empty": "Belum ada audio. Pilih file atau coba contoh.",
+    "limits": "Perekaman berjalan waktu nyata dan berhenti jika tab disembunyikan atau layar dikunci. Maksimal 20 menit dan 100 MB per file. Format audio yang bisa dibuka, serta apakah videonya MP4 atau WebM, tergantung browser. Safari, iOS, dan Firefox mungkin berperilaku lain; putar setiap file unduhan untuk memeriksa gambar dan suara.",
+    "fmt_here": "Browser ini merekam: {f}.",
+    "unsupported": "Browser ini tidak bisa merekam video dari halaman (MediaRecorder, tangkapan kanvas, atau tangkapan audio tidak ada). Pratinjau bisa, ekspor tidak.",
+    "no_webaudio": "Browser ini tidak punya Web Audio, jadi alat ini tidak bisa membaca audio di sini. Coba browser terbaru.",
+    "loading": "Membaca audio…",
+    "ready": "Audio dimuat: {a}.",
+    "preview_l": "Pratinjau video",
+    "seek_l": "Posisi dalam audio",
+    "b_play": "Putar",
+    "b_pause": "Jeda",
+    "look_h": "Tampilan",
+    "f_aspect": "Bentuk bingkai",
+    "f_style": "Animasi",
+    "s_bars": "Batang frekuensi",
+    "s_wave": "Garis gelombang langsung",
+    "s_full": "Gelombang seluruh file",
+    "f_bg": "Warna latar",
+    "f_fg": "Warna aksen",
+    "f_img": "Gambar latar (opsional)",
+    "b_imgdel": "Hapus gambar",
+    "f_dim": "Gelapkan gambar",
+    "f_title": "Judul (opsional)",
+    "f_bar": "Tampilkan bilah kemajuan",
+    "subs_h": "Teks",
+    "f_sub": "File SRT atau WebVTT",
+    "sub_none": "Tidak ada teks.",
+    "sub_ok": "{f}: {n} baris teks.",
+    "b_subdel": "Hapus teks",
+    "f_off": "Geser waktu teks (detik)",
+    "f_size": "Ukuran teks",
+    "f_kar": "Sorot kata (waktu perkiraan)",
+    "export_h": "Ekspor",
+    "f_res": "Ukuran video",
+    "eta": "Perekaman memakan sekitar {a} dtk, sepanjang audionya.",
+    "b_export": "Rekam video",
+    "b_cancel": "Batal",
+    "recording": "Merekam secara waktu nyata. Biarkan tab ini terlihat.",
+    "done": "Video siap.",
+    "cancelled": "Perekaman dibatalkan.",
+    "result_l": "Video hasil rekaman",
+    "demo_ready": "Contoh siap: nada sepanjang {a} yang dibuat di halaman ini, dengan dua teks.",
+    "demo_title": "Audiogram contoh",
+    "demo_c1": "Teks ini menyatu dengan gambar",
+    "demo_c2": "Waktu per kata di sini hanya perkiraan",
+    "e_load": "Browser tidak bisa mendekode file ini. Format atau codec mungkin tidak didukung.",
+    "e_short": "Audio lebih pendek dari setengah detik.",
+    "e_long": "Audio lebih dari 20 menit. Potong dulu.",
+    "e_big": "File lebih besar dari 100 MB.",
+    "e_img": "Gambar ini tidak bisa dipakai. Coba PNG atau JPEG di bawah 20 MB.",
+    "e_sub": "Teks tidak ditemukan. Gunakan file SRT atau WebVTT di bawah 2 MB.",
+    "e_play": "Browser memblokir pemutaran audio. Tekan tombol lagi.",
+    "e_rec": "Perekaman gagal di browser ini. Coba 720p.",
+    "e_stall": "Jam audio macet, jadi perekaman dihentikan.",
+    "e_hidden": "Perekaman dihentikan: tab disembunyikan. Biarkan terlihat lalu rekam lagi."
+   }
   }
  }
 }

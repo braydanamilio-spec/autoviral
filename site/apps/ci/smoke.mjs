@@ -378,6 +378,95 @@ TESTS['thumbnail-maker'] = async (page) => {
     return '2 clips ' + out.map((o) => o.name + ' ' + o.size + ' B').join(', ');
   };
 
+/* paste into site/apps/ci/smoke.mjs (before the ONCE list). Runs the one-click example: record -> analyse -> report.
+   An engine without the recording APIs must show the message (and still handle an undecodable file). */
+TESTS['video-checker'] = async (page) => {
+  await page.setInputFiles('#file', { name: 'broken.mp4', mimeType: 'video/mp4', buffer: Buffer.from('not a video') });
+  await page.waitForFunction(() => !document.querySelector('#go').disabled, null, { timeout: 60000 });
+  if (!(await page.isHidden('#out')) || !(await page.textContent('#msg')).trim()) throw new Error('broken file not reported');
+  const can = await page.evaluate(() => typeof MediaRecorder === 'function' && !!HTMLCanvasElement.prototype.captureStream && !!(window.AudioContext || window.webkitAudioContext));
+  if (!can) {
+    if (!(await page.isVisible('#nodemo')) || (await page.$('[data-sample=file]'))) throw new Error('no unsupported message');
+    return 'unsupported engine: message shown, broken file reported';
+  }
+  await page.click('[data-sample=file]');
+  await page.waitForSelector('#out:not([hidden])', { timeout: 90000 });
+  const got = await page.evaluate(() => {
+    const q = (s) => document.querySelector(s).textContent;
+    return { lufs: parseFloat(q('#lufs')), peak: parseFloat(q('#peak')), res: q('#res'), asp: q('#asp'),
+      black: [...document.querySelectorAll('#black li')].map((e) => e.textContent), frozen: [...document.querySelectorAll('#frozen li')].map((e) => e.textContent), note: q('#aud') };
+  });
+  if (got.res !== '640×360' || got.asp !== '16:9') throw new Error('size ' + JSON.stringify(got));
+  if (!got.black.some((t) => /\d:\d\d/.test(t))) throw new Error('no black segment ' + JSON.stringify(got));
+  if (!got.frozen.some((t) => /\d:\d\d/.test(t))) throw new Error('no frozen segment ' + JSON.stringify(got));
+  // 997 Hz at -20 dBFS: mono reads -23 LUFS, up-mixed stereo -20; lossy codecs move it slightly
+  const chromium = page.context().browser().browserType().name() === 'chromium';
+  const heard = got.lufs > -26 && got.lufs < -17 && got.peak > -23 && got.peak < -17;
+  if (!heard && (chromium || !got.note.trim())) throw new Error('loudness ' + JSON.stringify(got));
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#dl')]);
+  const txt = fs.readFileSync(await dl.path(), 'utf8');
+  if (!/true peak/.test(txt) || !/640x360/.test(txt)) throw new Error('report ' + txt);
+  return (heard ? got.lufs + ' LUFS, ' : 'audio not decodable here, ') + 'black + frozen found';
+};
+
+/* Add to TESTS in site/apps/ci/smoke.mjs. Records in real time (4 s example, three shapes are previewed, two exported). */
+  TESTS['audiogram-maker'] = async (page) => {
+    const has = await page.evaluate(() => {
+      const C = window.AudioContext || window.webkitAudioContext;
+      return { audio: !!C, rec: !!C && !!window.MediaRecorder && !!document.createElement('canvas').captureStream && !!C.prototype.createMediaStreamDestination };
+    });
+    if (!has.audio) {
+      if (!(await page.isVisible('#unsup'))) throw new Error('no unsupported message');
+      return 'Web Audio missing: unsupported message shown';
+    }
+    await page.click('[data-sample="file"]');
+    await page.waitForFunction(() => /example\.srt/.test(document.querySelector('#subMsg').textContent), null, { timeout: 30000 }).catch(async () => {
+      throw new Error('example did not load: ' + await page.textContent('#msg'));
+    });
+    for (const [a, w, h] of [['16:9', 1280, 720], ['9:16', 720, 1280], ['1:1', 720, 720]]) {
+      await page.selectOption('#aspect', a);
+      const s = await page.evaluate(() => [document.querySelector('#cv').width, document.querySelector('#cv').height]);
+      if (s[0] !== w || s[1] !== h) throw new Error('canvas ' + a + ' ' + s);
+    }
+    if (!has.rec) {
+      if (!(await page.isVisible('#unsup')) || !(await page.isDisabled('#exp'))) throw new Error('no unsupported message');
+      return 'recording API missing: preview works, unsupported message shown';
+    }
+    const done = [];
+    for (const [a, style, w, h] of [['1:1', 'bars', 720, 720], ['16:9', 'wave', 1280, 720]]) {
+      await page.selectOption('#aspect', a);
+      await page.selectOption('#style', style);
+      await page.click('#exp');
+      await page.waitForFunction(() => document.querySelector('#out a[download]') && !document.querySelector('#ed').disabled, null, { timeout: 45000 }).catch(async () => {
+        throw new Error('export: ' + await page.textContent('#rmsg'));
+      });
+      const o = await page.evaluate(async () => {
+        const a = document.querySelector('#out a[download]'), v = document.querySelector('#out video');
+        const buf = await (await fetch(a.href)).arrayBuffer(), size = buf.byteLength;
+        if (v.readyState < 2) await new Promise((r, j) => { v.preload = 'auto'; v.onloadeddata = r; v.onerror = j; v.load(); setTimeout(r, 8000); });
+        const c = document.createElement('canvas'); c.width = v.videoWidth || 1; c.height = v.videoHeight || 1;
+        const g = c.getContext('2d'); g.drawImage(v, 0, 0);
+        const bg = Array.from(g.getImageData(4, 4, 1, 1).data);
+        let rms = null;
+        try {
+          const ac = new (window.AudioContext || window.webkitAudioContext)();
+          const d = (await ac.decodeAudioData(buf)).getChannelData(0);
+          rms = Math.sqrt(d.reduce((s, x) => s + x * x, 0) / d.length); ac.close();
+        } catch (e) { /* this engine cannot decode its own container */ }
+        return { size, name: a.download, w: v.videoWidth, h: v.videoHeight, bg, rms };
+      });
+      if (!(o.size > 10000)) throw new Error('file too small ' + o.size);
+      if (o.w !== w || o.h !== h) throw new Error('size ' + o.w + 'x' + o.h);
+      // default background #101a33, with room for codec colour shift
+      if (Math.abs(o.bg[0] - 16) > 20 || Math.abs(o.bg[2] - 51) > 25) throw new Error('background pixel ' + o.bg);
+      if (!new RegExp('audiogram-' + a.replace(':', 'x') + '\\.(mp4|webm)$').test(o.name)) throw new Error('name ' + o.name);
+      if (o.rms === null && page.context().browser().browserType().name() === 'chromium') throw new Error('audio track not decodable');
+      if (o.rms !== null && !(o.rms > 0.01)) throw new Error('silent audio ' + o.rms);
+      done.push(o.name + ' ' + o.size + ' B, audio ' + (o.rms === null ? 'not checkable in this engine' : 'rms ' + o.rms.toFixed(3)));
+    }
+    return done.join('; ');
+  };
+
 const ONCE = ['script-to-video-studio', 'background-remover', 'image-to-text', 'speech-to-text'];
 const PAGES = { en: '', vi: '/vi', ar: '/ar' };
 

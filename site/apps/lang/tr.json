@@ -2177,6 +2177,175 @@
     "e_stall": "Oynatma takıldı, dışa aktarma durduruldu.",
     "e_hidden": "Dışa aktarma durdu: sekme gizlendi. Görünür tutup yeniden aktarın."
    }
+  },
+  "video-checker": {
+   "lang": {
+    "name": "Video Denetleyici: Ses Yüksekliği (LUFS), Siyah ve Donmuş Kareler",
+    "card": "Videonuzu yayımlamadan önce denetleyin: bütünleşik ses yüksekliği, örnek tepe, siyah ve donmuş bölümler, çözünürlük ve güvenli alan kılavuzları. Ücretsiz, yükleme yok.",
+    "title": "Ücretsiz Video Denetleyici: LUFS, Siyah ve Donmuş Kare",
+    "h1": "Yayımlamadan önce videoyu denetleyin",
+    "desc": "Bütünleşik ses yüksekliğini ve örnek tepeyi ölçün, siyah veya donmuş bölümleri bulun, 16:9 ve 9:16 güvenli alanları önizleyin. Ücretsiz, tarayıcıda.",
+    "intro": "Bir video bırakın, kısa bir teknik denetim alın: ne kadar yüksek duyulduğu, görüntünün kararıp kararmadığı veya donup donmadığı, boyutu, süresi ve yazıların yaklaşık güvenli alanlara göre yeri.",
+    "how": [
+     "Bir video seçin veya bırakın ya da hazır örneği deneyin.",
+     "Ses ölçülürken ve seçtiğiniz aralıkla kare örneklenirken bekleyin.",
+     "Ses yüksekliğini hedefinizle karşılaştırın, siyah ve donmuş bölümleri inceleyin.",
+     "Güvenli alanlar için zaman sürgüsünü oynatın, sonra metin raporunu indirin."
+    ],
+    "method": "Ses yüksekliği ITU-R BS.1770-4'e göre hesaplanır: K ağırlıklandırma, %75 örtüşen 400 ms bloklar, -70 LKFS mutlak eşik ve 10 LU aşağıda göreli eşik. Tarayıcı sesi çözer ve önce 48 kHz'e dönüştürür. Örnek tepe, çözülen en büyük örnektir; aşırı örneklemeli true peak değildir. Kareler videoda atlanarak alınır ve 160 × 90'a küçültülür: siyah, piksellerin en az %98'inin çok koyu olması; donmuş, art arda örneklerin neredeyse aynı olmasıdır.",
+    "faq": [
+     [
+      "Videom yükleniyor mu?",
+      "Hayır. Cihazınızda okunur ve çözümlenir."
+     ],
+     [
+      "-14 LUFS kural mı?",
+      "Hayır. Yalnızca çevrim içi video için yaygın bir referanstır. Platformunuzun veya müşterinizin istediği hedefi girin."
+     ],
+     [
+      "Neden kurgu programımdan farklı?",
+      "Araç tarayıcınızın çözdüğü veriyi ölçer, true peak yerine örnek tepeyi verir ve yalnızca örneklenen karelere bakar."
+     ]
+    ],
+    "kw": "video denetleme lufs ölçme ses yüksekliği siyah kare donmuş görüntü güvenli alan 16:9 9:16"
+   },
+   "ui": {
+    "f_file": "Video veya ses dosyası",
+    "f_target": "Ses yüksekliği hedefi (LUFS)",
+    "target_note": "-14 yaygın bir referanstır, kural değildir. Platformunuza göre değiştirin.",
+    "f_step": "Denetim aralığı",
+    "f_min": "Bildirilecek en kısa bölüm",
+    "go": "Yeniden denetle",
+    "cancel": "İptal",
+    "report_dl": "Raporu indir",
+    "empty": "Bir dosya seçin veya örneği deneyin.",
+    "loading": "Dosya okunuyor…",
+    "analyzing": "Kareler örnekleniyor: {p}%",
+    "done": "Denetim tamamlandı.",
+    "cancelled": "İptal edildi.",
+    "k_lufs": "Bütünleşik ses yüksekliği (LUFS)",
+    "k_peak": "Örnek tepe (dBFS), true peak değil",
+    "k_res": "Çözünürlük",
+    "k_aspect": "En boy oranı",
+    "k_dur": "Süre",
+    "vs_target": "{t} LUFS hedefinize göre {d} LU",
+    "h_black": "Siyah bölümler",
+    "h_frozen": "Donmuş bölümler",
+    "none_found": "Örneklenen karelerde bulunamadı.",
+    "seg": "{a} ile {b} arası (yaklaşık {s} sn)",
+    "sampled": "Örneklenen kare: {n}, her {s} sn'de bir. Örnekler arasındaki daha kısa olaylar kaçabilir; zamanlar yalnızca bu aralık kadar hassastır.",
+    "h_guides": "Güvenli alan önizlemesi",
+    "f_guide": "Kılavuz",
+    "f_time": "Önizleme zamanı",
+    "g16": "16:9 (yatay)",
+    "g9": "9:16 (dikey)",
+    "canvas_label": "Güvenli alan kılavuzlu video karesi",
+    "guide_note": "Kılavuzlar yaklaşık yerleşim yardımcılarıdır, platformların resmi değerleri değildir.",
+    "no_demo": "Bu tarayıcı örneği kaydedemiyor (MediaRecorder, canvas yakalama ve Web Audio gerekir). Kendi dosyalarınızı yine denetleyebilirsiniz.",
+    "making": "Örnek kaydediliyor, yaklaşık 7 saniye. Bu sekmeyi önde tutun.",
+    "e_load": "Tarayıcı bu dosyayı okuyamadı: codec veya kapsayıcı desteklenmiyor olabilir. MP4 (H.264 ve AAC) veya WebM kopyası deneyin.",
+    "e_novideo": "Görüntü okunamadı (yalnızca ses dosyası veya desteklenmeyen video codec'i), bu yüzden kare denetimi yok.",
+    "e_noaudio": "Ses çözülemedi: dosyada ses izi yok ya da tarayıcı çözemiyor.",
+    "e_noapi": "Bu tarayıcıda Web Audio çözücü yok, ses yüksekliği ölçülemiyor.",
+    "e_long": "Ses yüksekliği atlandı: belleği korumak için yalnızca 15 dakika ve 500 MB'a kadar ses ölçülür.",
+    "e_quiet": "Ses yüksekliği değeri yok: ses sessiz, çok düşük veya 0,4 sn'den kısa.",
+    "e_seek": "Tarayıcı daha ileri atlayamadığı için örnekleme {t} noktasında durdu.",
+    "e_fail": "Denetim başarısız oldu. Yeniden deneyin veya başka dosya kullanın.",
+    "rep_title": "Video denetim raporu",
+    "rep_file": "Dosya",
+    "limits": "Hangi biçimlerin okunacağı tarayıcınızın çözücülerine bağlıdır. Ses ölçümden önce 48 kHz'e dönüştürülür, bu yüzden örnek tepe özgün dosyadan farklı olabilir. Uzun videolar daha seyrek örneklenir (en çok 2400 kare). Büyük dosyalar, özellikle telefonlarda belleği tüketebilir.",
+    "privacy": "Tarayıcınızda çalışır. Dosya yüklenmez."
+   }
+  },
+  "audiogram-maker": {
+   "lang": {
+    "name": "Audiogram oluşturucu: sesten dalga videosu",
+    "card": "Ses dosyanızı hareketli çubuklar veya dalga, başlık, altyazı ve ilerleme çubuğu olan bir videoya dönüştürün. Ücretsiz, tarayıcıda kaydedilir, yükleme yok.",
+    "title": "Ücretsiz audiogram oluşturucu, altyazılı",
+    "h1": "Audiogram oluşturucu",
+    "desc": "Sesinizden 9:16, 1:1 veya 16:9 dalga videosu yapın; başlık, SRT/VTT altyazı ve ilerleme çubuğu. Ücretsiz, yükleme yok.",
+    "intro": "Bir podcast kesitine, sesli nota veya kendi müziğinize görüntü verin: düzeni, renkleri ve altyazıyı seçin, videoyu cihazınızda kaydedin.",
+    "how": [
+     "Cihazınızdan bir ses dosyası seçin veya Örneği dene düğmesine basın.",
+     "Kare biçimini, animasyonu, renkleri veya arka plan resmini seçin ve bir başlık yazın.",
+     "Altyazı için SRT veya WebVTT dosyası ekleyin, isterseniz sözcük vurgulamayı açın. Oynat ile kontrol edin.",
+     "Videoyu kaydet düğmesine basın, bitene kadar sekmeyi görünür tutun, sonra dosyayı indirin."
+    ],
+    "method": "Tarayıcınız sesin kodunu çözer, ses örneklerinden her kareyi bir tuvale çizer ve MediaRecorder tuvali sesle birlikte kaydeder. Dosyanın tamamı gerçek zamanlı kaydedilir: bir dakikalık ses yaklaşık bir dakika sürer ve sekme görünür kalmalıdır. Altyazı süreleri sesin başından sayılır. Sözcük vurgulama bir tahmindir: her altyazının süresi sözcük uzunluğuna göre bölünür, sesten ölçülmez. Araç konuşmayı yazıya dökmez.",
+    "faq": [
+     [
+      "Sesim yükleniyor mu?",
+      "Hayır. Bu sekmenin içinde çözülür, çizilir ve kaydedilir."
+     ],
+     [
+      "Altyazıyı benim yerime yazabilir mi?",
+      "Hayır. Bir SRT veya WebVTT dosyası getirin. Aşağıda listelenen konuşmayı metne çevirme aracı dosyayı hazırlamanıza yardım edebilir."
+     ],
+     [
+      "Dosyam neden MP4 değil WebM?",
+      "Biçim, tarayıcınızın neyi kaydedebildiğine bağlıdır. Paylaşacağınız yerin bu biçimi kabul ettiğini kontrol edin."
+     ]
+    ],
+    "kw": "audiogram oluşturma sesi videoya çevirme dalga videosu podcast mp3 video altyazı srt"
+   },
+   "ui": {
+    "f_audio": "Cihazınızdaki ses dosyası",
+    "empty": "Henüz ses yok. Bir dosya seçin veya örneği deneyin.",
+    "limits": "Kayıt gerçek zamanlıdır; sekmeyi gizlerseniz veya ekranı kilitlerseniz durur. Dosya başına en çok 20 dakika ve 100 MB. Hangi ses biçimlerinin açıldığı ve videonun MP4 mü WebM mi olacağı tarayıcınıza bağlıdır. Safari, iOS ve Firefox farklı davranabilir; indirdiğiniz her dosyayı oynatıp görüntü ve sesi kontrol edin.",
+    "fmt_here": "Bu tarayıcının kayıt biçimi: {f}.",
+    "unsupported": "Bu tarayıcı sayfadan video kaydedemiyor (MediaRecorder, tuval yakalama veya ses yakalama yok). Önizleme çalışır, dışa aktarma çalışmaz.",
+    "no_webaudio": "Bu tarayıcıda Web Audio yok, bu yüzden araç burada ses okuyamaz. Güncel bir tarayıcı deneyin.",
+    "loading": "Ses okunuyor…",
+    "ready": "Ses yüklendi: {a}.",
+    "preview_l": "Video önizlemesi",
+    "seek_l": "Sesteki konum",
+    "b_play": "Oynat",
+    "b_pause": "Duraklat",
+    "look_h": "Görünüm",
+    "f_aspect": "Kare biçimi",
+    "f_style": "Animasyon",
+    "s_bars": "Frekans çubukları",
+    "s_wave": "Canlı dalga çizgisi",
+    "s_full": "Tüm dosyanın dalgası",
+    "f_bg": "Arka plan rengi",
+    "f_fg": "Vurgu rengi",
+    "f_img": "Arka plan resmi (isteğe bağlı)",
+    "b_imgdel": "Resmi kaldır",
+    "f_dim": "Resmi koyulaştır",
+    "f_title": "Başlık (isteğe bağlı)",
+    "f_bar": "İlerleme çubuğunu göster",
+    "subs_h": "Altyazı",
+    "f_sub": "SRT veya WebVTT dosyası",
+    "sub_none": "Altyazı yok.",
+    "sub_ok": "{f}: {n} altyazı satırı.",
+    "b_subdel": "Altyazıyı kaldır",
+    "f_off": "Altyazı kaydırma (saniye)",
+    "f_size": "Altyazı boyutu",
+    "f_kar": "Sözcükleri vurgula (tahmini zamanlama)",
+    "export_h": "Dışa aktar",
+    "f_res": "Video boyutu",
+    "eta": "Kayıt, sesin uzunluğu kadar, yaklaşık {a} sn sürer.",
+    "b_export": "Videoyu kaydet",
+    "b_cancel": "İptal",
+    "recording": "Gerçek zamanlı kaydediliyor. Bu sekmeyi görünür tutun.",
+    "done": "Video hazır.",
+    "cancelled": "Kayıt iptal edildi.",
+    "result_l": "Kaydedilen video",
+    "demo_ready": "Örnek hazır: bu sayfada üretilen {a} uzunluğunda sesler ve iki altyazı.",
+    "demo_title": "Örnek audiogram",
+    "demo_c1": "Bu altyazılar görüntüye işlenir",
+    "demo_c2": "Buradaki sözcük zamanlaması tahminidir",
+    "e_load": "Tarayıcı bu dosyayı çözemedi. Biçim veya kodek desteklenmiyor olabilir.",
+    "e_short": "Ses yarım saniyeden kısa.",
+    "e_long": "Ses 20 dakikadan uzun. Önce kısaltın.",
+    "e_big": "Dosya 100 MB'tan büyük.",
+    "e_img": "Bu resim kullanılamadı. 20 MB altında PNG veya JPEG deneyin.",
+    "e_sub": "Altyazı bulunamadı. 2 MB altında SRT veya WebVTT dosyası kullanın.",
+    "e_play": "Tarayıcı ses oynatmayı engelledi. Düğmeye tekrar basın.",
+    "e_rec": "Bu tarayıcıda kayıt başarısız oldu. 720p deneyin.",
+    "e_stall": "Ses saati takıldı, bu yüzden kayıt durduruldu.",
+    "e_hidden": "Kayıt durduruldu: sekme gizlendi. Görünür tutup yeniden kaydedin."
+   }
   }
  }
 }

@@ -2177,6 +2177,175 @@
     "e_stall": "La lecture s’est figée, l’export a été arrêté.",
     "e_hidden": "Export arrêté : l’onglet a été masqué. Gardez-le visible et recommencez."
    }
+  },
+  "video-checker": {
+   "lang": {
+    "name": "Contrôle vidéo : sonie (LUFS), images noires et figées",
+    "card": "Vérifiez votre vidéo avant publication : sonie intégrée, crête échantillon, passages noirs et figés, résolution et repères de zone sûre. Gratuit, sans envoi.",
+    "title": "Contrôle vidéo gratuit : LUFS, noirs et images figées",
+    "h1": "Vérifier une vidéo avant de la publier",
+    "desc": "Mesurez la sonie intégrée et la crête échantillon, repérez les passages noirs ou figés et prévisualisez les zones sûres 16:9 et 9:16. Gratuit, dans le navigateur.",
+    "intro": "Déposez une vidéo pour un court contrôle technique : son niveau sonore, les passages où l’image devient noire ou se fige, sa taille, sa durée et la place du texte par rapport à des zones sûres approximatives.",
+    "how": [
+     "Choisissez ou déposez une vidéo, ou essayez l’exemple intégré.",
+     "Patientez pendant la mesure du son et l’échantillonnage des images à l’intervalle choisi.",
+     "Comparez la sonie à votre objectif et consultez les passages noirs et figés.",
+     "Déplacez le curseur de temps pour voir les zones sûres, puis téléchargez le rapport texte."
+    ],
+    "method": "La sonie suit la norme ITU-R BS.1770-4 : pondération K, blocs de 400 ms avec 75 % de recouvrement, seuil absolu à -70 LKFS et seuil relatif 10 LU plus bas. Le navigateur décode d’abord le son et le rééchantillonne à 48 kHz. La crête échantillon est le plus grand échantillon décodé, et non une crête vraie (true peak) suréchantillonnée. Les images sont prélevées en se déplaçant dans la vidéo puis réduites à 160 × 90 : noir signifie au moins 98 % de pixels très sombres, figé signifie des échantillons successifs presque identiques.",
+    "faq": [
+     [
+      "Ma vidéo est-elle envoyée ?",
+      "Non. Elle est lue et analysée sur votre appareil."
+     ],
+     [
+      "-14 LUFS est-il une règle ?",
+      "Non. Ce n’est qu’une référence courante pour la vidéo en ligne. Réglez l’objectif demandé par votre plateforme ou votre client."
+     ],
+     [
+      "Pourquoi un écart avec mon logiciel de montage ?",
+      "L’outil mesure ce que décode votre navigateur, donne la crête échantillon et non la crête vraie, et n’examine que des images échantillonnées."
+     ]
+    ],
+    "kw": "contrôle vidéo mesurer lufs sonie images noires image figée zone sûre 16:9 9:16"
+   },
+   "ui": {
+    "f_file": "Fichier vidéo ou audio",
+    "f_target": "Objectif de sonie (LUFS)",
+    "target_note": "-14 est une référence courante, pas une règle. Adaptez-le à votre plateforme.",
+    "f_step": "Contrôler toutes les",
+    "f_min": "Durée minimale signalée",
+    "go": "Contrôler à nouveau",
+    "cancel": "Annuler",
+    "report_dl": "Télécharger le rapport",
+    "empty": "Choisissez un fichier ou essayez l’exemple.",
+    "loading": "Lecture du fichier…",
+    "analyzing": "Échantillonnage des images : {p}%",
+    "done": "Contrôle terminé.",
+    "cancelled": "Annulé.",
+    "k_lufs": "Sonie intégrée (LUFS)",
+    "k_peak": "Crête échantillon (dBFS), pas true peak",
+    "k_res": "Résolution",
+    "k_aspect": "Format d’image",
+    "k_dur": "Durée",
+    "vs_target": "{d} LU par rapport à votre objectif de {t} LUFS",
+    "h_black": "Passages noirs",
+    "h_frozen": "Passages figés",
+    "none_found": "Rien trouvé dans les images échantillonnées.",
+    "seg": "De {a} à {b} (environ {s} s)",
+    "sampled": "Images échantillonnées : {n}, une toutes les {s} s. Un événement plus court entre deux échantillons peut échapper, et les temps ne sont précis qu’à cet intervalle près.",
+    "h_guides": "Aperçu des zones sûres",
+    "f_guide": "Repère",
+    "f_time": "Instant affiché",
+    "g16": "16:9 (paysage)",
+    "g9": "9:16 (vertical)",
+    "canvas_label": "Image de la vidéo avec repères de zone sûre",
+    "guide_note": "Les repères sont des aides de mise en page approximatives, pas des chiffres officiels des plateformes.",
+    "no_demo": "Ce navigateur ne peut pas enregistrer l’exemple (il faut MediaRecorder, la capture de canvas et Web Audio). Vous pouvez tout de même contrôler vos fichiers.",
+    "making": "Enregistrement de l’exemple, environ 7 secondes. Gardez cet onglet au premier plan.",
+    "e_load": "Ce navigateur n’a pas pu lire le fichier : le codec ou le conteneur n’est peut-être pas pris en charge. Essayez une copie MP4 (H.264 et AAC) ou WebM.",
+    "e_novideo": "Image illisible (fichier audio seul ou codec vidéo non pris en charge) : aucun contrôle des images.",
+    "e_noaudio": "Aucun son décodable : le fichier n’a pas de piste audio ou ce navigateur ne peut pas la décoder.",
+    "e_noapi": "Ce navigateur n’a pas de décodeur Web Audio : la sonie n’est pas disponible.",
+    "e_long": "Sonie ignorée : pour limiter la mémoire, le son n’est mesuré que jusqu’à 15 minutes et 500 Mo.",
+    "e_quiet": "Pas de valeur de sonie : le son est muet, très faible ou dure moins de 0,4 s.",
+    "e_seek": "L’échantillonnage s’est arrêté à {t}, le navigateur ne pouvant pas aller plus loin.",
+    "e_fail": "Le contrôle a échoué. Réessayez ou utilisez un autre fichier.",
+    "rep_title": "Rapport de contrôle vidéo",
+    "rep_file": "Fichier",
+    "limits": "Les formats lisibles dépendent des décodeurs de votre navigateur. Le son est rééchantillonné à 48 kHz avant mesure : la crête échantillon peut différer de l’original. Les longues vidéos sont échantillonnées moins souvent (2400 images au plus). Les gros fichiers peuvent saturer la mémoire, surtout sur téléphone.",
+    "privacy": "Fonctionne dans votre navigateur. Le fichier n’est pas envoyé."
+   }
+  },
+  "audiogram-maker": {
+   "lang": {
+    "name": "Créateur d’audiogrammes : audio en vidéo",
+    "card": "Transformez votre fichier audio en vidéo avec barres ou forme d’onde animée, titre, sous-titres et barre de progression. Gratuit, enregistré dans le navigateur, sans envoi.",
+    "title": "Créateur d’audiogrammes gratuit avec sous-titres",
+    "h1": "Créateur d’audiogrammes",
+    "desc": "Créez une vidéo à forme d’onde en 9:16, 1:1 ou 16:9 à partir de votre audio, avec titre, sous-titres SRT/VTT et progression. Gratuit, sans envoi.",
+    "intro": "Donnez une image à un extrait de podcast, une note vocale ou votre musique : choisissez la mise en page, les couleurs et les sous-titres, puis enregistrez la vidéo sur votre appareil.",
+    "how": [
+     "Choisissez un fichier audio sur votre appareil ou cliquez sur Essayer un exemple.",
+     "Choisissez le format, l’animation, les couleurs ou une image de fond, puis saisissez un titre.",
+     "Ajoutez un fichier SRT ou WebVTT pour les sous-titres et activez la mise en évidence des mots si vous le souhaitez. Vérifiez avec Lire.",
+     "Cliquez sur Enregistrer la vidéo, gardez l’onglet visible jusqu’à la fin, puis téléchargez le fichier."
+    ],
+    "method": "Votre navigateur décode l’audio, dessine chaque image sur un canevas à partir des échantillons sonores, et MediaRecorder enregistre le canevas avec le son. Tout le fichier est enregistré en temps réel : une minute d’audio prend environ une minute et l’onglet doit rester visible. Les temps des sous-titres comptent depuis le début de l’audio. La mise en évidence des mots est une estimation : la durée de chaque sous-titre est répartie selon la longueur des mots, sans mesure sur le son. L’outil ne transcrit pas la parole.",
+    "faq": [
+     [
+      "Mon audio est-il envoyé ?",
+      "Non. Il est décodé, dessiné et enregistré dans cet onglet."
+     ],
+     [
+      "L’outil peut-il écrire les sous-titres ?",
+      "Non. Apportez un fichier SRT ou WebVTT. L’outil de reconnaissance vocale lié plus bas peut vous aider à le créer."
+     ],
+     [
+      "Pourquoi mon fichier est-il en WebM et non en MP4 ?",
+      "Le format dépend de ce que votre navigateur sait enregistrer. Vérifiez que le site de publication l’accepte."
+     ]
+    ],
+    "kw": "créer audiogramme audio en vidéo vidéo forme d’onde podcast mp3 en vidéo sous-titres srt"
+   },
+   "ui": {
+    "f_audio": "Fichier audio de votre appareil",
+    "empty": "Pas encore d’audio. Choisissez un fichier ou essayez l’exemple.",
+    "limits": "L’enregistrement se fait en temps réel et s’arrête si vous masquez l’onglet ou verrouillez l’écran. Jusqu’à 20 minutes et 100 Mo par fichier. Les formats audio lisibles et le format vidéo, MP4 ou WebM, dépendent du navigateur. Safari, iOS et Firefox peuvent se comporter autrement ; lisez chaque fichier téléchargé pour vérifier image et son.",
+    "fmt_here": "Ce navigateur enregistre en : {f}.",
+    "unsupported": "Ce navigateur ne peut pas enregistrer de vidéo depuis une page (MediaRecorder, capture du canevas ou du son absente). L’aperçu fonctionne, pas l’export.",
+    "no_webaudio": "Ce navigateur n’a pas Web Audio, l’outil ne peut donc pas lire l’audio ici. Essayez un navigateur récent.",
+    "loading": "Lecture de l’audio…",
+    "ready": "Audio chargé : {a}.",
+    "preview_l": "Aperçu de la vidéo",
+    "seek_l": "Position dans l’audio",
+    "b_play": "Lire",
+    "b_pause": "Pause",
+    "look_h": "Apparence",
+    "f_aspect": "Format",
+    "f_style": "Animation",
+    "s_bars": "Barres de fréquences",
+    "s_wave": "Ligne d’onde en direct",
+    "s_full": "Forme d’onde du fichier entier",
+    "f_bg": "Couleur de fond",
+    "f_fg": "Couleur d’accent",
+    "f_img": "Image de fond (facultative)",
+    "b_imgdel": "Retirer l’image",
+    "f_dim": "Assombrir l’image",
+    "f_title": "Titre (facultatif)",
+    "f_bar": "Afficher la barre de progression",
+    "subs_h": "Sous-titres",
+    "f_sub": "Fichier SRT ou WebVTT",
+    "sub_none": "Aucun sous-titre.",
+    "sub_ok": "{f} : {n} répliques.",
+    "b_subdel": "Retirer les sous-titres",
+    "f_off": "Décalage des sous-titres (secondes)",
+    "f_size": "Taille des sous-titres",
+    "f_kar": "Mettre les mots en évidence (temps estimés)",
+    "export_h": "Export",
+    "f_res": "Taille de la vidéo",
+    "eta": "L’enregistrement dure environ {a} s, soit la durée de l’audio.",
+    "b_export": "Enregistrer la vidéo",
+    "b_cancel": "Annuler",
+    "recording": "Enregistrement en temps réel. Gardez cet onglet visible.",
+    "done": "Vidéo prête.",
+    "cancelled": "Enregistrement annulé.",
+    "result_l": "Vidéo enregistrée",
+    "demo_ready": "Exemple prêt : {a} de notes générées dans cette page, avec deux sous-titres.",
+    "demo_title": "Audiogramme d’exemple",
+    "demo_c1": "Ces sous-titres sont incrustés dans l’image",
+    "demo_c2": "Ici, le temps de chaque mot est estimé",
+    "e_load": "Ce navigateur n’a pas pu décoder ce fichier. Le format ou le codec n’est peut-être pas pris en charge.",
+    "e_short": "L’audio dure moins d’une demi-seconde.",
+    "e_long": "L’audio dure plus de 20 minutes. Raccourcissez-le d’abord.",
+    "e_big": "Le fichier dépasse 100 Mo.",
+    "e_img": "Image inutilisable. Essayez un PNG ou JPEG de moins de 20 Mo.",
+    "e_sub": "Aucun sous-titre trouvé. Utilisez un fichier SRT ou WebVTT de moins de 2 Mo.",
+    "e_play": "Le navigateur a bloqué la lecture. Cliquez à nouveau.",
+    "e_rec": "L’enregistrement a échoué dans ce navigateur. Essayez 720p.",
+    "e_stall": "L’horloge audio s’est figée, l’enregistrement a été arrêté.",
+    "e_hidden": "Enregistrement arrêté : l’onglet était masqué. Gardez-le visible et recommencez."
+   }
   }
  }
 }

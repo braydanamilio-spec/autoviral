@@ -2177,6 +2177,175 @@
     "e_stall": "Die Wiedergabe hing, der Export wurde gestoppt.",
     "e_hidden": "Export gestoppt: Der Tab war verborgen. Sichtbar lassen und erneut exportieren."
    }
+  },
+  "video-checker": {
+   "lang": {
+    "name": "Video-Check: Lautheit (LUFS), Schwarz- und Standbilder",
+    "card": "Prüfe dein Video vor dem Veröffentlichen: integrierte Lautheit, Sample-Peak, Schwarz- und Standbilder, Auflösung und Sicherheitsbereiche. Kostenlos, ohne Upload.",
+    "title": "Kostenloser Video-Check: LUFS, Schwarz- und Standbilder",
+    "h1": "Video vor dem Veröffentlichen prüfen",
+    "desc": "Integrierte Lautheit und Sample-Peak messen, Schwarz- oder Standbilder finden und Sicherheitsbereiche für 16:9 und 9:16 ansehen. Kostenlos im Browser.",
+    "intro": "Lege ein Video ab und erhalte eine kurze technische Prüfung: wie laut es ist, ob das Bild schwarz wird oder stehen bleibt, Größe, Länge und die Lage von Text zu ungefähren Sicherheitsbereichen.",
+    "how": [
+     "Video wählen oder ablegen, oder das eingebaute Beispiel testen.",
+     "Warten, während der Ton gemessen und Bilder im gewählten Abstand geprüft werden.",
+     "Lautheit mit deinem Zielwert vergleichen und die gefundenen Schwarz- und Standbildabschnitte ansehen.",
+     "Mit dem Zeitregler die Sicherheitsbereiche prüfen und den Textbericht herunterladen."
+    ],
+    "method": "Die Lautheit folgt ITU-R BS.1770-4: K-Gewichtung, 400-ms-Blöcke mit 75 % Überlappung, absolutes Gate bei -70 LKFS und relatives Gate 10 LU darunter. Der Browser dekodiert den Ton und rechnet ihn zuerst auf 48 kHz um. Der Sample-Peak ist der größte dekodierte Abtastwert, kein überabgetasteter True Peak. Bilder werden durch Springen entnommen und auf 160 × 90 verkleinert: Schwarz heißt mindestens 98 % sehr dunkle Pixel, Standbild heißt fast identische aufeinanderfolgende Proben.",
+    "faq": [
+     [
+      "Wird mein Video hochgeladen?",
+      "Nein. Es wird auf deinem Gerät gelesen und analysiert."
+     ],
+     [
+      "Ist -14 LUFS eine Vorschrift?",
+      "Nein. Das ist nur ein gängiger Referenzwert für Online-Video. Stelle den Zielwert deiner Plattform oder deines Kunden ein."
+     ],
+     [
+      "Warum weichen die Werte von meinem Schnittprogramm ab?",
+      "Das Tool misst, was dein Browser dekodiert, nennt den Sample-Peak statt True Peak und prüft nur Stichproben der Bilder."
+     ]
+    ],
+    "kw": "video prüfen lufs lautheit messen schwarzbild standbild sicherheitsbereich 16:9 9:16"
+   },
+   "ui": {
+    "f_file": "Video- oder Audiodatei",
+    "f_target": "Lautheitsziel (LUFS)",
+    "target_note": "-14 ist ein gängiger Referenzwert, keine Vorschrift. Passe ihn an deine Plattform an.",
+    "f_step": "Prüfen alle",
+    "f_min": "Kürzester gemeldeter Abschnitt",
+    "go": "Erneut prüfen",
+    "cancel": "Abbrechen",
+    "report_dl": "Bericht herunterladen",
+    "empty": "Datei wählen oder Beispiel testen.",
+    "loading": "Datei wird gelesen…",
+    "analyzing": "Bilder werden geprüft: {p}%",
+    "done": "Prüfung abgeschlossen.",
+    "cancelled": "Abgebrochen.",
+    "k_lufs": "Integrierte Lautheit (LUFS)",
+    "k_peak": "Sample-Peak (dBFS), kein True Peak",
+    "k_res": "Auflösung",
+    "k_aspect": "Seitenverhältnis",
+    "k_dur": "Dauer",
+    "vs_target": "{d} LU gegenüber deinem Ziel von {t} LUFS",
+    "h_black": "Schwarze Abschnitte",
+    "h_frozen": "Standbild-Abschnitte",
+    "none_found": "In den geprüften Bildern nichts gefunden.",
+    "seg": "{a} bis {b} (etwa {s} s)",
+    "sampled": "Geprüfte Bilder: {n}, eines alle {s} s. Kürzere Ereignisse dazwischen können fehlen, die Zeiten sind nur auf etwa diesen Abstand genau.",
+    "h_guides": "Vorschau der Sicherheitsbereiche",
+    "f_guide": "Hilfslinien",
+    "f_time": "Vorschauzeit",
+    "g16": "16:9 (Querformat)",
+    "g9": "9:16 (Hochformat)",
+    "canvas_label": "Videobild mit Hilfslinien für Sicherheitsbereiche",
+    "guide_note": "Die Hilfslinien sind ungefähre Layouthilfen, keine offiziellen Plattformwerte.",
+    "no_demo": "Dieser Browser kann das Beispiel nicht aufnehmen (nötig sind MediaRecorder, Canvas-Aufnahme und Web Audio). Eigene Dateien kannst du trotzdem prüfen.",
+    "making": "Beispiel wird aufgenommen, etwa 7 Sekunden. Lass diesen Tab im Vordergrund.",
+    "e_load": "Dieser Browser konnte die Datei nicht lesen: Codec oder Container werden eventuell nicht unterstützt. Versuche eine MP4- (H.264 und AAC) oder WebM-Kopie.",
+    "e_novideo": "Das Bild konnte nicht gelesen werden (reine Audiodatei oder nicht unterstützter Videocodec), daher keine Bildprüfung.",
+    "e_noaudio": "Kein Ton dekodierbar: Die Datei hat keine Tonspur oder der Browser kann sie nicht dekodieren.",
+    "e_noapi": "Dieser Browser hat keinen Web-Audio-Decoder, daher ist keine Lautheit verfügbar.",
+    "e_long": "Lautheit übersprungen: Zur Speicherschonung wird Ton nur bis 15 Minuten und 500 MB gemessen.",
+    "e_quiet": "Kein Lautheitswert: Der Ton ist stumm, sehr leise oder kürzer als 0,4 s.",
+    "e_seek": "Die Bildprüfung endete bei {t}, weil der Browser nicht weiter springen konnte.",
+    "e_fail": "Die Prüfung ist fehlgeschlagen. Versuche es erneut oder nimm eine andere Datei.",
+    "rep_title": "Video-Prüfbericht",
+    "rep_file": "Datei",
+    "limits": "Welche Formate lesbar sind, hängt von den Decodern deines Browsers ab. Der Ton wird vor der Messung auf 48 kHz umgerechnet, daher kann der Sample-Peak vom Original abweichen. Lange Videos werden seltener geprüft (höchstens 2400 Bilder). Große Dateien können den Speicher sprengen, besonders auf Handys.",
+    "privacy": "Läuft in deinem Browser. Die Datei wird nicht hochgeladen."
+   }
+  },
+  "audiogram-maker": {
+   "lang": {
+    "name": "Audiogramm-Ersteller: Audio zu Wellenform-Video",
+    "card": "Mache aus deiner Audiodatei ein Video mit bewegten Balken oder Wellenform, Titel, Untertiteln und Fortschrittsbalken. Kostenlos, im Browser aufgenommen, ohne Upload.",
+    "title": "Kostenloser Audiogramm-Ersteller mit Untertiteln",
+    "h1": "Audiogramm-Ersteller",
+    "desc": "Erstelle aus Audio ein Wellenform-Video in 9:16, 1:1 oder 16:9 mit Titel, SRT/VTT-Untertiteln und Fortschrittsbalken. Kostenlos, ohne Upload.",
+    "intro": "Gib einem Podcast-Ausschnitt, einer Sprachnotiz oder eigener Musik ein Bild: Layout, Farben und Untertitel wählen und das Video auf deinem Gerät aufnehmen.",
+    "how": [
+     "Wähle eine Audiodatei von deinem Gerät oder klicke auf Beispiel ausprobieren.",
+     "Wähle Format, Animation, Farben oder ein Hintergrundbild und gib einen Titel ein.",
+     "Füge für Untertitel eine SRT- oder WebVTT-Datei hinzu und aktiviere bei Bedarf die Wort-Hervorhebung. Mit Abspielen prüfst du das Ergebnis.",
+     "Klicke auf Video aufnehmen, lass den Tab bis zum Ende sichtbar und lade dann die Datei herunter."
+    ],
+    "method": "Dein Browser dekodiert das Audio, zeichnet jedes Bild aus den Klangdaten auf ein Canvas, und MediaRecorder nimmt das Canvas zusammen mit dem Ton auf. Die ganze Datei wird in Echtzeit aufgenommen: Eine Minute Audio dauert etwa eine Minute, und der Tab muss sichtbar bleiben. Untertitelzeiten zählen ab Beginn des Audios. Die Wort-Hervorhebung ist eine Schätzung: Die Dauer jedes Untertitels wird nach Wortlänge aufgeteilt und nicht aus dem Ton gemessen. Das Werkzeug transkribiert keine Sprache.",
+    "faq": [
+     [
+      "Wird mein Audio hochgeladen?",
+      "Nein. Es wird in diesem Tab dekodiert, gezeichnet und aufgenommen."
+     ],
+     [
+      "Kann das Werkzeug die Untertitel schreiben?",
+      "Nein. Bring eine SRT- oder WebVTT-Datei mit. Das unten verlinkte Werkzeug Sprache zu Text kann beim Erstellen helfen."
+     ],
+     [
+      "Warum ist meine Datei WebM statt MP4?",
+      "Das Format hängt davon ab, was dein Browser aufnehmen kann. Prüfe, ob dein Zielort dieses Format annimmt."
+     ]
+    ],
+    "kw": "audiogramm erstellen audio zu video wellenform video podcast mp3 zu video untertitel srt"
+   },
+   "ui": {
+    "f_audio": "Audiodatei von deinem Gerät",
+    "empty": "Noch kein Audio. Wähle eine Datei oder probiere das Beispiel.",
+    "limits": "Die Aufnahme läuft in Echtzeit und bricht ab, wenn du den Tab verbirgst oder den Bildschirm sperrst. Bis zu 20 Minuten und 100 MB pro Datei. Welche Audioformate sich öffnen lassen und ob das Video MP4 oder WebM wird, hängt vom Browser ab. Safari, iOS und Firefox können sich anders verhalten; spiele jede heruntergeladene Datei ab, um Bild und Ton zu prüfen.",
+    "fmt_here": "Dieser Browser nimmt auf: {f}.",
+    "unsupported": "Dieser Browser kann kein Video von einer Seite aufnehmen (MediaRecorder, Canvas- oder Tonaufnahme fehlt). Die Vorschau geht, der Export nicht.",
+    "no_webaudio": "Dieser Browser hat kein Web Audio, daher kann das Werkzeug hier kein Audio lesen. Probiere einen aktuellen Browser.",
+    "loading": "Audio wird gelesen…",
+    "ready": "Audio geladen: {a}.",
+    "preview_l": "Videovorschau",
+    "seek_l": "Position im Audio",
+    "b_play": "Abspielen",
+    "b_pause": "Pause",
+    "look_h": "Aussehen",
+    "f_aspect": "Format",
+    "f_style": "Animation",
+    "s_bars": "Frequenzbalken",
+    "s_wave": "Live-Wellenlinie",
+    "s_full": "Wellenform der ganzen Datei",
+    "f_bg": "Hintergrundfarbe",
+    "f_fg": "Akzentfarbe",
+    "f_img": "Hintergrundbild (optional)",
+    "b_imgdel": "Bild entfernen",
+    "f_dim": "Bild abdunkeln",
+    "f_title": "Titel (optional)",
+    "f_bar": "Fortschrittsbalken anzeigen",
+    "subs_h": "Untertitel",
+    "f_sub": "SRT- oder WebVTT-Datei",
+    "sub_none": "Keine Untertitel.",
+    "sub_ok": "{f}: {n} Einträge.",
+    "b_subdel": "Untertitel entfernen",
+    "f_off": "Untertitel-Versatz (Sekunden)",
+    "f_size": "Untertitelgröße",
+    "f_kar": "Wörter hervorheben (geschätzte Zeiten)",
+    "export_h": "Export",
+    "f_res": "Videogröße",
+    "eta": "Die Aufnahme dauert etwa {a} s, so lang wie das Audio.",
+    "b_export": "Video aufnehmen",
+    "b_cancel": "Abbrechen",
+    "recording": "Aufnahme in Echtzeit. Lass diesen Tab sichtbar.",
+    "done": "Video fertig.",
+    "cancelled": "Aufnahme abgebrochen.",
+    "result_l": "Aufgenommenes Video",
+    "demo_ready": "Beispiel bereit: {a} auf dieser Seite erzeugte Töne mit zwei Untertiteln.",
+    "demo_title": "Beispiel-Audiogramm",
+    "demo_c1": "Diese Untertitel sind ins Bild eingebrannt",
+    "demo_c2": "Die Wortzeiten hier sind geschätzt",
+    "e_load": "Dieser Browser konnte die Datei nicht dekodieren. Format oder Codec wird möglicherweise nicht unterstützt.",
+    "e_short": "Das Audio ist kürzer als eine halbe Sekunde.",
+    "e_long": "Das Audio ist länger als 20 Minuten. Kürze es zuerst.",
+    "e_big": "Die Datei ist größer als 100 MB.",
+    "e_img": "Dieses Bild ließ sich nicht verwenden. Versuche PNG oder JPEG unter 20 MB.",
+    "e_sub": "Keine Untertitel gefunden. Nutze eine SRT- oder WebVTT-Datei unter 2 MB.",
+    "e_play": "Der Browser hat die Audiowiedergabe blockiert. Klicke erneut.",
+    "e_rec": "Die Aufnahme ist in diesem Browser fehlgeschlagen. Versuche 720p.",
+    "e_stall": "Die Audio-Uhr blieb stehen, die Aufnahme wurde beendet.",
+    "e_hidden": "Aufnahme beendet: Der Tab war verborgen. Lass ihn sichtbar und nimm erneut auf."
+   }
   }
  }
 }

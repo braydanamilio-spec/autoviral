@@ -1,0 +1,190 @@
+{
+ "cat": "video",
+ "data": [],
+ "related": [],
+ "see_also": [
+  "subtitle-studio",
+  "speech-to-text",
+  "vertical-clipper"
+ ],
+ "lang": {
+  "en": {
+   "name": "Audiogram Maker: audio to waveform video",
+   "card": "Turn your audio file into a video with moving bars or a waveform, a title, captions and a progress bar. Free, recorded in your browser, no upload.",
+   "title": "Free Audiogram Maker: Audio to Video with Captions",
+   "h1": "Audiogram Maker",
+   "desc": "Make a waveform video from your audio in 9:16, 1:1 or 16:9, with title, SRT/VTT captions and progress bar. Free, in your browser, no upload.",
+   "intro": "Give a podcast excerpt, voice note or music of your own a picture: choose a layout, colours and captions, then record the video on your device.",
+   "how": [
+    "Choose an audio file from your device, or press Try an example.",
+    "Pick the shape, the animation, colours or a background picture, and type a title.",
+    "Add an SRT or WebVTT file for captions, and turn on word highlight if you want it. Press Play to check.",
+    "Press Record video, keep the tab visible until it ends, then download the file."
+   ],
+   "method": "Your browser decodes the audio, draws each frame on a canvas from the sound samples, and MediaRecorder records the canvas together with the audio. The whole file is recorded in real time, so one minute of audio takes about one minute and the tab must stay visible. Caption times count from the start of the audio. Word highlight is an estimate: each cue's duration is shared between its words by length; it is not measured from the audio. This tool does not transcribe speech.",
+   "faq": [
+    [
+     "Is my audio uploaded?",
+     "No. It is decoded, drawn and recorded inside this tab."
+    ],
+    [
+     "Can it write the captions for me?",
+     "No. Bring an SRT or WebVTT file. The Speech to Text tool listed below can help you make one."
+    ],
+    [
+     "Why is my file WebM and not MP4?",
+     "The format depends on what your browser can record. Check that the place where you will post it accepts that format."
+    ]
+   ],
+   "kw": "audiogram maker audio to video waveform video podcast clip visualizer mp3 to video captions srt"
+  },
+  "vi": {
+   "name": "Tạo audiogram: âm thanh thành video sóng âm",
+   "card": "Biến file âm thanh của bạn thành video có cột hoặc sóng âm chuyển động, tiêu đề, phụ đề và thanh tiến trình. Miễn phí, ghi trong trình duyệt, không tải lên.",
+   "title": "Tạo audiogram miễn phí: video sóng âm có phụ đề",
+   "h1": "Tạo audiogram",
+   "desc": "Tạo video sóng âm từ file âm thanh theo tỉ lệ 9:16, 1:1 hoặc 16:9, có tiêu đề, phụ đề SRT/VTT và thanh tiến trình. Miễn phí, không tải lên.",
+   "intro": "Thêm phần hình cho đoạn podcast, lời nhắn thoại hoặc bản nhạc của bạn: chọn bố cục, màu và phụ đề rồi ghi video ngay trên máy.",
+   "how": [
+    "Chọn file âm thanh trên máy, hoặc bấm Thử ví dụ.",
+    "Chọn tỉ lệ khung, kiểu chuyển động, màu hoặc ảnh nền, và gõ tiêu đề.",
+    "Thêm file SRT hoặc WebVTT làm phụ đề, bật tô sáng từng từ nếu muốn. Bấm Phát để kiểm tra.",
+    "Bấm Ghi video, giữ thẻ hiển thị đến khi xong, rồi tải file về."
+   ],
+   "method": "Trình duyệt giải mã âm thanh, vẽ từng khung hình lên canvas từ các mẫu âm, và MediaRecorder ghi canvas cùng âm thanh. Cả file được ghi theo thời gian thực: một phút âm thanh mất khoảng một phút và thẻ phải luôn hiển thị. Thời gian phụ đề tính từ đầu file âm thanh. Tô sáng từng từ chỉ là ước tính: thời lượng mỗi câu được chia theo độ dài từ, không đo từ âm thanh. Công cụ không chép lời nói thành chữ.",
+   "faq": [
+    [
+     "Âm thanh của tôi có bị tải lên không?",
+     "Không. File được giải mã, vẽ và ghi ngay trong thẻ này."
+    ],
+    [
+     "Công cụ có tự viết phụ đề không?",
+     "Không. Bạn cần có file SRT hoặc WebVTT. Công cụ chuyển giọng nói thành văn bản ở danh sách bên dưới có thể giúp bạn tạo file."
+    ],
+    [
+     "Vì sao file là WebM mà không phải MP4?",
+     "Định dạng tuỳ vào khả năng ghi của trình duyệt. Hãy kiểm tra nơi bạn định đăng có nhận định dạng đó không."
+    ]
+   ],
+   "kw": "tạo audiogram chuyển âm thanh thành video sóng âm video podcast mp3 thành video phụ đề srt audiogram maker"
+  }
+ },
+ "ui": {
+  "en": {
+   "f_audio": "Audio file from your device",
+   "empty": "No audio yet. Choose a file or try the example.",
+   "limits": "Recording runs in real time and stops if you hide the tab or lock the screen. Up to 20 minutes and 100 MB per file. Which audio formats open, and whether the video is MP4 or WebM, depend on your browser. Safari, iOS and Firefox may behave differently; play each downloaded file to check picture and sound.",
+   "fmt_here": "This browser records: {f}.",
+   "unsupported": "This browser cannot record video from a page (MediaRecorder, canvas capture or audio capture is missing). You can preview, but not export.",
+   "no_webaudio": "This browser has no Web Audio support, so this tool cannot read audio here. Try a current browser.",
+   "loading": "Reading the audio…",
+   "ready": "Audio loaded: {a}.",
+   "preview_l": "Video preview",
+   "seek_l": "Position in the audio",
+   "b_play": "Play",
+   "b_pause": "Pause",
+   "look_h": "Look",
+   "f_aspect": "Shape",
+   "f_style": "Animation",
+   "s_bars": "Frequency bars",
+   "s_wave": "Live waveform line",
+   "s_full": "Whole-file waveform",
+   "f_bg": "Background colour",
+   "f_fg": "Accent colour",
+   "f_img": "Background picture (optional)",
+   "b_imgdel": "Remove picture",
+   "f_dim": "Darken picture",
+   "f_title": "Title (optional)",
+   "f_bar": "Show progress bar",
+   "subs_h": "Captions",
+   "f_sub": "SRT or WebVTT file",
+   "sub_none": "No captions.",
+   "sub_ok": "{f}: {n} cues.",
+   "b_subdel": "Remove captions",
+   "f_off": "Caption offset (seconds)",
+   "f_size": "Caption size",
+   "f_kar": "Highlight words (estimated timing)",
+   "export_h": "Export",
+   "f_res": "Video size",
+   "eta": "Recording takes about {a} s, the length of the audio.",
+   "b_export": "Record video",
+   "b_cancel": "Cancel",
+   "recording": "Recording in real time. Keep this tab visible.",
+   "done": "Video ready.",
+   "cancelled": "Recording cancelled.",
+   "result_l": "Recorded video",
+   "demo_ready": "Example ready: {a} of tones made in this page, with two captions.",
+   "demo_title": "Example audiogram",
+   "demo_c1": "These captions are burned in",
+   "demo_c2": "Word timing here is estimated",
+   "e_load": "This browser could not decode this file. The format or codec may not be supported.",
+   "e_short": "The audio is shorter than half a second.",
+   "e_long": "The audio is longer than 20 minutes. Cut it first.",
+   "e_big": "The file is larger than 100 MB.",
+   "e_img": "This picture could not be used. Try a PNG or JPEG under 20 MB.",
+   "e_sub": "No captions found. Use an SRT or WebVTT file under 2 MB.",
+   "e_play": "The browser blocked audio playback. Press the button again.",
+   "e_rec": "Recording failed in this browser. Try 720p.",
+   "e_stall": "The audio clock stalled, so recording was stopped.",
+   "e_hidden": "Recording stopped: the tab was hidden. Keep it visible and record again."
+  },
+  "vi": {
+   "f_audio": "File âm thanh trên máy bạn",
+   "empty": "Chưa có âm thanh. Chọn file hoặc thử ví dụ.",
+   "limits": "Việc ghi chạy theo thời gian thực và dừng nếu bạn ẩn thẻ hoặc khoá màn hình. Mỗi file tối đa 20 phút và 100 MB. Mở được định dạng âm thanh nào, video ra MP4 hay WebM, tuỳ trình duyệt. Safari, iOS và Firefox có thể hoạt động khác; hãy phát từng file tải về để kiểm tra hình và tiếng.",
+   "fmt_here": "Trình duyệt này ghi ra: {f}.",
+   "unsupported": "Trình duyệt này không ghi được video từ trang web (thiếu MediaRecorder, chụp canvas hoặc thu âm thanh). Bạn xem trước được nhưng không xuất được.",
+   "no_webaudio": "Trình duyệt này không có Web Audio nên công cụ không đọc được âm thanh. Hãy thử trình duyệt đời mới.",
+   "loading": "Đang đọc âm thanh…",
+   "ready": "Đã mở âm thanh: {a}.",
+   "preview_l": "Xem trước video",
+   "seek_l": "Vị trí trong âm thanh",
+   "b_play": "Phát",
+   "b_pause": "Tạm dừng",
+   "look_h": "Giao diện",
+   "f_aspect": "Tỉ lệ khung",
+   "f_style": "Kiểu chuyển động",
+   "s_bars": "Cột tần số",
+   "s_wave": "Đường sóng trực tiếp",
+   "s_full": "Sóng âm cả file",
+   "f_bg": "Màu nền",
+   "f_fg": "Màu nhấn",
+   "f_img": "Ảnh nền (không bắt buộc)",
+   "b_imgdel": "Bỏ ảnh",
+   "f_dim": "Làm tối ảnh",
+   "f_title": "Tiêu đề (không bắt buộc)",
+   "f_bar": "Hiện thanh tiến trình",
+   "subs_h": "Phụ đề",
+   "f_sub": "File SRT hoặc WebVTT",
+   "sub_none": "Chưa có phụ đề.",
+   "sub_ok": "{f}: {n} câu.",
+   "b_subdel": "Bỏ phụ đề",
+   "f_off": "Độ lệch phụ đề (giây)",
+   "f_size": "Cỡ chữ phụ đề",
+   "f_kar": "Tô sáng từng từ (thời gian ước tính)",
+   "export_h": "Xuất video",
+   "f_res": "Kích thước video",
+   "eta": "Ghi mất khoảng {a} giây, bằng độ dài âm thanh.",
+   "b_export": "Ghi video",
+   "b_cancel": "Huỷ",
+   "recording": "Đang ghi theo thời gian thực. Giữ thẻ này hiển thị.",
+   "done": "Video đã xong.",
+   "cancelled": "Đã huỷ ghi.",
+   "result_l": "Video đã ghi",
+   "demo_ready": "Ví dụ đã sẵn sàng: {a} âm điệu tạo ngay trong trang, kèm hai câu phụ đề.",
+   "demo_title": "Audiogram ví dụ",
+   "demo_c1": "Phụ đề được gắn vào hình",
+   "demo_c2": "Thời gian từng từ chỉ là ước tính",
+   "e_load": "Trình duyệt không giải mã được file này. Có thể định dạng hoặc codec không được hỗ trợ.",
+   "e_short": "Âm thanh ngắn hơn nửa giây.",
+   "e_long": "Âm thanh dài hơn 20 phút. Hãy cắt bớt trước.",
+   "e_big": "File lớn hơn 100 MB.",
+   "e_img": "Không dùng được ảnh này. Hãy thử PNG hoặc JPEG dưới 20 MB.",
+   "e_sub": "Không tìm thấy phụ đề. Dùng file SRT hoặc WebVTT dưới 2 MB.",
+   "e_play": "Trình duyệt chặn phát âm thanh. Hãy bấm lại.",
+   "e_rec": "Trình duyệt này ghi không thành công. Hãy thử 720p.",
+   "e_stall": "Đồng hồ âm thanh bị đứng nên đã dừng ghi.",
+   "e_hidden": "Đã dừng ghi vì thẻ bị ẩn. Giữ thẻ hiển thị rồi ghi lại."
+  }
+ }
+}

@@ -1,0 +1,167 @@
+{
+ "cat": "video",
+ "data": [],
+ "related": [],
+ "see_also": [
+  "subtitle-studio",
+  "script-to-video-studio"
+ ],
+ "lang": {
+  "en": {
+   "name": "Video Checker: Loudness (LUFS), Black and Frozen Frames",
+   "card": "Check your own video before publishing: integrated loudness, sample peak, black and frozen segments, resolution and safe-area guides. Free, nothing uploaded.",
+   "title": "Free Video Checker: LUFS, Black and Frozen Frames",
+   "h1": "Check a video before you publish it",
+   "desc": "Measure integrated loudness and sample peak, find black or frozen segments and preview safe-area guides for 16:9 and 9:16. Free, in your browser.",
+   "intro": "Drop a video and get a short technical check: how loud it is, whether the picture goes black or stands still, its size and length, and where text sits relative to approximate safe areas.",
+   "how": [
+    "Choose or drop a video, or try the built-in example.",
+    "Wait while the audio is measured and frames are sampled at your chosen interval.",
+    "Compare the loudness with your own target and review the listed black and frozen segments.",
+    "Move the time slider to check safe areas, then download the text report."
+   ],
+   "method": "Loudness follows ITU-R BS.1770-4: K-weighting, 400 ms blocks with 75% overlap, an absolute gate at -70 LKFS and a relative gate 10 LU lower. The browser decodes the audio and resamples it to 48 kHz first. Sample peak is the largest decoded sample, not an oversampled true peak. Frames are sampled by seeking and scaled to 160 × 90: black means at least 98% very dark pixels, frozen means consecutive samples are nearly identical.",
+   "faq": [
+    [
+     "Is my video uploaded?",
+     "No. It is read and analysed on your device."
+    ],
+    [
+     "Is -14 LUFS a rule?",
+     "No. It is only a common reference for online video. Set the target your platform or client asks for."
+    ],
+    [
+     "Why can results differ from my editing software?",
+     "This tool measures what your browser decodes, reports sample peak rather than true peak, and looks only at sampled frames."
+    ]
+   ],
+   "kw": "video checker lufs loudness meter black frames frozen frames safe area 16:9 9:16"
+  },
+  "vi": {
+   "name": "Kiểm tra video: độ lớn âm thanh (LUFS), khung đen và đứng hình",
+   "card": "Kiểm tra video của bạn trước khi đăng: độ lớn tích hợp, đỉnh mẫu, đoạn đen và đứng hình, độ phân giải, đường vùng an toàn. Miễn phí, không tải lên.",
+   "title": "Kiểm tra video miễn phí: LUFS, khung đen, đứng hình",
+   "h1": "Kiểm tra video trước khi đăng",
+   "desc": "Đo độ lớn âm thanh tích hợp và đỉnh mẫu, tìm đoạn đen hoặc đứng hình, xem trước vùng an toàn 16:9 và 9:16. Miễn phí, ngay trong trình duyệt.",
+   "intro": "Thả video vào để nhận bản kiểm tra kỹ thuật ngắn: âm lượng ra sao, hình có bị đen hay đứng yên không, kích thước, thời lượng và vị trí chữ so với vùng an toàn gần đúng.",
+   "how": [
+    "Chọn hoặc thả một video, hoặc thử ví dụ có sẵn.",
+    "Chờ công cụ đo âm thanh và lấy mẫu khung hình theo khoảng cách bạn chọn.",
+    "So độ lớn với mục tiêu của bạn và xem danh sách đoạn đen, đoạn đứng hình.",
+    "Kéo thanh thời gian để xem vùng an toàn, rồi tải báo cáo dạng văn bản."
+   ],
+   "method": "Độ lớn được tính theo ITU-R BS.1770-4: lọc trọng số K, khối 400 ms chồng nhau 75%, cổng tuyệt đối -70 LKFS và cổng tương đối thấp hơn 10 LU. Trình duyệt giải mã và đổi tần số lấy mẫu về 48 kHz trước. Đỉnh mẫu là mẫu lớn nhất sau giải mã, không phải đỉnh thực (true peak) có lấy mẫu vượt. Khung hình được lấy bằng cách tua và thu về 160 × 90: đen nghĩa là ít nhất 98% điểm ảnh rất tối, đứng hình nghĩa là các mẫu liên tiếp gần như giống hệt.",
+   "faq": [
+    [
+     "Video có bị tải lên không?",
+     "Không. Video được đọc và phân tích ngay trên máy bạn."
+    ],
+    [
+     "-14 LUFS có phải quy định không?",
+     "Không. Đó chỉ là mức tham chiếu phổ biến cho video trực tuyến. Hãy đặt mục tiêu theo yêu cầu của nền tảng hoặc khách hàng."
+    ],
+    [
+     "Sao kết quả khác phần mềm dựng phim?",
+     "Công cụ này đo dữ liệu do trình duyệt giải mã, báo đỉnh mẫu chứ không phải true peak, và chỉ xét các khung hình được lấy mẫu."
+    ]
+   ],
+   "kw": "kiểm tra video đo lufs độ lớn âm thanh khung đen đứng hình vùng an toàn video checker 16:9 9:16"
+  }
+ },
+ "ui": {
+  "en": {
+   "f_file": "Video or audio file",
+   "f_target": "Loudness target (LUFS)",
+   "target_note": "-14 is a common reference, not a rule. Change it to suit your platform.",
+   "f_step": "Check every",
+   "f_min": "Shortest segment to report",
+   "go": "Check again",
+   "cancel": "Cancel",
+   "report_dl": "Download report",
+   "empty": "Choose a file or try the example.",
+   "loading": "Reading the file…",
+   "analyzing": "Sampling frames: {p}%",
+   "done": "Check finished.",
+   "cancelled": "Cancelled.",
+   "k_lufs": "Integrated loudness (LUFS)",
+   "k_peak": "Sample peak (dBFS), not true peak",
+   "k_res": "Resolution",
+   "k_aspect": "Aspect ratio",
+   "k_dur": "Duration",
+   "vs_target": "{d} LU compared with your target of {t} LUFS",
+   "h_black": "Black segments",
+   "h_frozen": "Frozen segments",
+   "none_found": "None found in the sampled frames.",
+   "seg": "{a} to {b} (about {s} s)",
+   "sampled": "Frames sampled: {n}, one every {s} s. Shorter events between samples can be missed, and times are only accurate to about that interval.",
+   "h_guides": "Safe-area preview",
+   "f_guide": "Guide",
+   "f_time": "Preview time",
+   "g16": "16:9 (landscape)",
+   "g9": "9:16 (vertical)",
+   "canvas_label": "Video frame with safe-area guides",
+   "guide_note": "Guides are approximate layout aids, not official platform numbers.",
+   "no_demo": "This browser cannot record the built-in example (it needs MediaRecorder, canvas capture and Web Audio). You can still check your own files.",
+   "making": "Recording the example, about 7 seconds. Keep this tab in front.",
+   "e_load": "This browser could not read this file: the codec or container may not be supported. Try an MP4 (H.264 and AAC) or WebM copy.",
+   "e_novideo": "The picture could not be read (audio-only file or unsupported video codec), so there are no frame checks.",
+   "e_noaudio": "No audio could be decoded: the file has no audio track, or this browser cannot decode it.",
+   "e_noapi": "This browser has no Web Audio decoder, so loudness is not available.",
+   "e_long": "Loudness skipped: this tool measures audio only up to 15 minutes and 500 MB, to limit memory use.",
+   "e_quiet": "No loudness value: the audio is silent, very quiet or shorter than 0.4 s.",
+   "e_seek": "Frame sampling stopped at {t} because the browser could not seek further.",
+   "e_fail": "The check failed. Try again or use another file.",
+   "rep_title": "Video check report",
+   "rep_file": "File",
+   "limits": "Which formats can be read depends on your browser's own decoders. Audio is resampled to 48 kHz before measuring, so sample peak can differ from the original file. Long videos are sampled less often (at most 2400 frames). Large files may run out of memory, especially on phones.",
+   "privacy": "Runs in your browser. The file is not uploaded."
+  },
+  "vi": {
+   "f_file": "Tệp video hoặc âm thanh",
+   "f_target": "Mục tiêu độ lớn (LUFS)",
+   "target_note": "-14 là mức tham chiếu phổ biến, không phải quy định. Hãy chỉnh theo nền tảng của bạn.",
+   "f_step": "Kiểm tra mỗi",
+   "f_min": "Đoạn ngắn nhất cần báo",
+   "go": "Kiểm tra lại",
+   "cancel": "Huỷ",
+   "report_dl": "Tải báo cáo",
+   "empty": "Chọn một tệp hoặc thử ví dụ.",
+   "loading": "Đang đọc tệp…",
+   "analyzing": "Đang lấy mẫu khung hình: {p}%",
+   "done": "Đã kiểm tra xong.",
+   "cancelled": "Đã huỷ.",
+   "k_lufs": "Độ lớn tích hợp (LUFS)",
+   "k_peak": "Đỉnh mẫu (dBFS), không phải true peak",
+   "k_res": "Độ phân giải",
+   "k_aspect": "Tỉ lệ khung hình",
+   "k_dur": "Thời lượng",
+   "vs_target": "{d} LU so với mục tiêu {t} LUFS của bạn",
+   "h_black": "Đoạn đen",
+   "h_frozen": "Đoạn đứng hình",
+   "none_found": "Không thấy trong các khung hình đã lấy mẫu.",
+   "seg": "{a} đến {b} (khoảng {s} giây)",
+   "sampled": "Số khung đã lấy mẫu: {n}, cứ {s} giây một khung. Sự cố ngắn hơn giữa hai mẫu có thể bị bỏ sót, thời điểm chỉ chính xác cỡ khoảng đó.",
+   "h_guides": "Xem trước vùng an toàn",
+   "f_guide": "Đường dẫn",
+   "f_time": "Thời điểm xem",
+   "g16": "16:9 (ngang)",
+   "g9": "9:16 (dọc)",
+   "canvas_label": "Khung hình video kèm đường vùng an toàn",
+   "guide_note": "Các đường này chỉ hỗ trợ bố cục một cách gần đúng, không phải số liệu chính thức của nền tảng.",
+   "no_demo": "Trình duyệt này không ghi được ví dụ (cần MediaRecorder, ghi canvas và Web Audio). Bạn vẫn kiểm tra được tệp của mình.",
+   "making": "Đang ghi ví dụ, khoảng 7 giây. Hãy giữ thẻ này ở phía trước.",
+   "e_load": "Trình duyệt không đọc được tệp này: có thể không hỗ trợ codec hoặc định dạng. Hãy thử bản MP4 (H.264 và AAC) hoặc WebM.",
+   "e_novideo": "Không đọc được hình (tệp chỉ có âm thanh hoặc codec video không được hỗ trợ), nên không kiểm tra khung hình.",
+   "e_noaudio": "Không giải mã được âm thanh: tệp không có đường tiếng, hoặc trình duyệt không giải mã được.",
+   "e_noapi": "Trình duyệt này không có bộ giải mã Web Audio nên không đo được độ lớn.",
+   "e_long": "Bỏ qua đo độ lớn: công cụ chỉ đo âm thanh tối đa 15 phút và 500 MB để hạn chế dùng bộ nhớ.",
+   "e_quiet": "Không có giá trị độ lớn: âm thanh im lặng, quá nhỏ hoặc ngắn hơn 0,4 giây.",
+   "e_seek": "Lấy mẫu dừng ở {t} vì trình duyệt không tua tiếp được.",
+   "e_fail": "Kiểm tra thất bại. Hãy thử lại hoặc dùng tệp khác.",
+   "rep_title": "Báo cáo kiểm tra video",
+   "rep_file": "Tệp",
+   "limits": "Đọc được định dạng nào tuỳ vào bộ giải mã của trình duyệt. Âm thanh được đổi về 48 kHz trước khi đo nên đỉnh mẫu có thể khác tệp gốc. Video dài được lấy mẫu thưa hơn (tối đa 2400 khung). Tệp lớn có thể làm hết bộ nhớ, nhất là trên điện thoại.",
+   "privacy": "Chạy trong trình duyệt của bạn. Tệp không bị tải lên."
+  }
+ }
+}

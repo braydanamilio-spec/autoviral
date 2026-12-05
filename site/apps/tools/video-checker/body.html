@@ -1,0 +1,37 @@
+<section class="card tool">
+ <h2 class="sr">{{h1}}</h2>
+ <div><label for="file">{{f_file}}</label><input id="file" type="file" accept="video/*,audio/*,.mp4,.m4v,.mov,.webm,.mkv,.ogv"></div>
+ <p class="note" id="nodemo" hidden>{{no_demo}}</p>
+ <div class="grid g3">
+  <div><label for="target">{{f_target}}</label><input id="target" type="number" min="-40" max="-5" step="0.5" value="-14"><p class="small">{{target_note}}</p></div>
+  <div><label for="step">{{f_step}}</label><select id="step" dir="ltr"><option value="0.25">0.25 s</option><option value="0.5" selected>0.5 s</option><option value="1">1 s</option><option value="2">2 s</option></select></div>
+  <div><label for="minseg">{{f_min}}</label><select id="minseg" dir="ltr"><option value="0.5">0.5 s</option><option value="1" selected>1 s</option><option value="2">2 s</option><option value="5">5 s</option></select></div>
+ </div>
+ <div class="row"><button class="btn primary" id="go" type="button" disabled>{{go}}</button><button class="btn" id="cancel" type="button" disabled>{{cancel}}</button><button class="btn" id="dl" type="button" disabled>{{report_dl}}</button></div>
+ <p class="small" id="msg" role="status" aria-live="polite">{{empty}}</p>
+ <progress id="bar" class="mlbar" max="1" value="0" hidden></progress>
+ <div id="out" hidden>
+  <div class="kpis">
+   <div class="kpi"><div class="v" id="lufs" dir="ltr">–</div><div class="k">{{k_lufs}}</div></div>
+   <div class="kpi"><div class="v" id="peak" dir="ltr">–</div><div class="k">{{k_peak}}</div></div>
+   <div class="kpi"><div class="v" id="res" dir="ltr">–</div><div class="k">{{k_res}}</div></div>
+   <div class="kpi"><div class="v" id="asp" dir="ltr">–</div><div class="k">{{k_aspect}}</div></div>
+   <div class="kpi"><div class="v" id="dur" dir="ltr">–</div><div class="k">{{k_dur}}</div></div>
+  </div>
+  <p id="vst" class="small"></p><p id="aud" class="note" hidden></p>
+  <div id="vid">
+   <h3>{{h_black}}</h3><ul id="black"></ul>
+   <h3>{{h_frozen}}</h3><ul id="frozen"></ul>
+   <p class="small" id="sampled"></p>
+   <h3>{{h_guides}}</h3>
+   <div class="grid g3">
+    <div><label for="guide">{{f_guide}}</label><select id="guide"><option value="16">{{g16}}</option><option value="9">{{g9}}</option></select></div>
+    <div><label for="at">{{f_time}} <output id="atv" for="at" dir="ltr"></output></label><input id="at" type="range" min="0" max="0" step="0.1" value="0"></div>
+   </div>
+   <div class="bgr"><canvas id="prev" width="640" height="360" role="img" aria-label="{{canvas_label}}"></canvas></div>
+   <p class="small">{{guide_note}}</p>
+  </div>
+ </div>
+ <p class="note">{{limits}}</p>
+ <p class="note">{{privacy}}</p>
+</section>

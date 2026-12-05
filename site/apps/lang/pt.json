@@ -2177,6 +2177,175 @@
     "e_stall": "A reprodução travou e a exportação foi interrompida.",
     "e_hidden": "Exportação interrompida: a aba foi ocultada. Mantenha-a visível e exporte de novo."
    }
+  },
+  "video-checker": {
+   "lang": {
+    "name": "Verificador de vídeo: loudness (LUFS) e quadros pretos ou congelados",
+    "card": "Confira seu vídeo antes de publicar: loudness integrado, pico de amostra, trechos pretos e congelados, resolução e guias de área segura. Grátis, sem envio.",
+    "title": "Verificador de vídeo grátis: LUFS, pretos e congelados",
+    "h1": "Verifique um vídeo antes de publicar",
+    "desc": "Meça o loudness integrado e o pico de amostra, ache trechos pretos ou congelados e veja áreas seguras 16:9 e 9:16. Grátis, no navegador.",
+    "intro": "Solte um vídeo e receba uma checagem técnica curta: quão alto ele soa, se a imagem fica preta ou parada, tamanho, duração e onde o texto fica em relação a áreas seguras aproximadas.",
+    "how": [
+     "Escolha ou solte um vídeo, ou experimente o exemplo.",
+     "Aguarde a medição do áudio e a amostragem de quadros no intervalo escolhido.",
+     "Compare o loudness com sua meta e veja os trechos pretos e congelados.",
+     "Mova o controle de tempo para conferir as áreas seguras e baixe o relatório em texto."
+    ],
+    "method": "O loudness segue a ITU-R BS.1770-4: ponderação K, blocos de 400 ms com 75% de sobreposição, porta absoluta em -70 LKFS e porta relativa 10 LU abaixo. O navegador decodifica o áudio e antes o reamostra para 48 kHz. O pico de amostra é a maior amostra decodificada, não um true peak com sobreamostragem. Os quadros são obtidos saltando pelo vídeo e reduzidos a 160 × 90: preto significa ao menos 98% de pixels muito escuros; congelado, amostras seguidas quase idênticas.",
+    "faq": [
+     [
+      "Meu vídeo é enviado?",
+      "Não. Ele é lido e analisado no seu aparelho."
+     ],
+     [
+      "-14 LUFS é uma regra?",
+      "Não. É apenas uma referência comum para vídeo online. Defina a meta que sua plataforma ou cliente pedir."
+     ],
+     [
+      "Por que difere do meu editor?",
+      "A ferramenta mede o que o navegador decodifica, informa pico de amostra em vez de true peak e olha só os quadros amostrados."
+     ]
+    ],
+    "kw": "verificar vídeo medir lufs loudness quadros pretos imagem congelada área segura 16:9 9:16"
+   },
+   "ui": {
+    "f_file": "Arquivo de vídeo ou áudio",
+    "f_target": "Meta de loudness (LUFS)",
+    "target_note": "-14 é uma referência comum, não uma regra. Ajuste à sua plataforma.",
+    "f_step": "Checar a cada",
+    "f_min": "Menor trecho a relatar",
+    "go": "Verificar de novo",
+    "cancel": "Cancelar",
+    "report_dl": "Baixar relatório",
+    "empty": "Escolha um arquivo ou experimente o exemplo.",
+    "loading": "Lendo o arquivo…",
+    "analyzing": "Amostrando quadros: {p}%",
+    "done": "Verificação concluída.",
+    "cancelled": "Cancelado.",
+    "k_lufs": "Loudness integrado (LUFS)",
+    "k_peak": "Pico de amostra (dBFS), não é true peak",
+    "k_res": "Resolução",
+    "k_aspect": "Proporção",
+    "k_dur": "Duração",
+    "vs_target": "{d} LU em relação à sua meta de {t} LUFS",
+    "h_black": "Trechos pretos",
+    "h_frozen": "Trechos congelados",
+    "none_found": "Nada encontrado nos quadros amostrados.",
+    "seg": "De {a} a {b} (cerca de {s} s)",
+    "sampled": "Quadros amostrados: {n}, um a cada {s} s. Eventos mais curtos entre amostras podem passar, e os tempos só têm essa precisão aproximada.",
+    "h_guides": "Prévia de área segura",
+    "f_guide": "Guia",
+    "f_time": "Momento da prévia",
+    "g16": "16:9 (horizontal)",
+    "g9": "9:16 (vertical)",
+    "canvas_label": "Quadro do vídeo com guias de área segura",
+    "guide_note": "As guias são apoios de layout aproximados, não números oficiais das plataformas.",
+    "no_demo": "Este navegador não grava o exemplo (precisa de MediaRecorder, captura de canvas e Web Audio). Você ainda pode verificar seus arquivos.",
+    "making": "Gravando o exemplo, cerca de 7 segundos. Mantenha esta aba em primeiro plano.",
+    "e_load": "Este navegador não leu o arquivo: o codec ou o contêiner talvez não seja compatível. Tente uma cópia MP4 (H.264 e AAC) ou WebM.",
+    "e_novideo": "Não foi possível ler a imagem (arquivo só de áudio ou codec de vídeo sem suporte), então não há checagem de quadros.",
+    "e_noaudio": "Nenhum áudio decodificado: o arquivo não tem faixa de áudio ou este navegador não a decodifica.",
+    "e_noapi": "Este navegador não tem decodificador Web Audio, então não há loudness.",
+    "e_long": "Loudness ignorado: para poupar memória, só medimos áudio de até 15 minutos e 500 MB.",
+    "e_quiet": "Sem valor de loudness: o áudio está mudo, muito baixo ou tem menos de 0,4 s.",
+    "e_seek": "A amostragem parou em {t} porque o navegador não conseguiu avançar.",
+    "e_fail": "A verificação falhou. Tente de novo ou use outro arquivo.",
+    "rep_title": "Relatório de verificação de vídeo",
+    "rep_file": "Arquivo",
+    "limits": "Os formatos lidos dependem dos decodificadores do navegador. O áudio é reamostrado para 48 kHz antes da medição, então o pico de amostra pode diferir do original. Vídeos longos são amostrados com menos frequência (no máximo 2400 quadros). Arquivos grandes podem esgotar a memória, sobretudo em celulares.",
+    "privacy": "Roda no seu navegador. O arquivo não é enviado."
+   }
+  },
+  "audiogram-maker": {
+   "lang": {
+    "name": "Criador de audiogramas: áudio em vídeo",
+    "card": "Transforme seu arquivo de áudio em vídeo com barras ou onda animada, título, legendas e barra de progresso. Grátis, gravado no navegador, sem envio.",
+    "title": "Criador de audiogramas grátis com legendas",
+    "h1": "Criador de audiogramas",
+    "desc": "Crie um vídeo de onda sonora em 9:16, 1:1 ou 16:9 a partir do seu áudio, com título, legendas SRT/VTT e barra de progresso. Grátis, sem envio.",
+    "intro": "Dê imagem a um trecho de podcast, um áudio de voz ou sua própria música: escolha o formato, as cores e as legendas e grave o vídeo no seu aparelho.",
+    "how": [
+     "Escolha um arquivo de áudio do aparelho ou toque em Testar um exemplo.",
+     "Escolha o formato, a animação, as cores ou uma imagem de fundo e digite um título.",
+     "Adicione um arquivo SRT ou WebVTT para as legendas e ative o destaque de palavras se quiser. Toque em Reproduzir para conferir.",
+     "Toque em Gravar vídeo, mantenha a aba visível até terminar e baixe o arquivo."
+    ],
+    "method": "O navegador decodifica o áudio, desenha cada quadro em um canvas a partir das amostras de som, e o MediaRecorder grava o canvas junto com o áudio. O arquivo inteiro é gravado em tempo real: um minuto de áudio leva cerca de um minuto e a aba precisa ficar visível. Os tempos das legendas contam desde o início do áudio. O destaque de palavras é uma estimativa: a duração de cada legenda é dividida pelo tamanho das palavras; não é medida no áudio. A ferramenta não transcreve fala.",
+    "faq": [
+     [
+      "Meu áudio é enviado?",
+      "Não. Ele é decodificado, desenhado e gravado dentro desta aba."
+     ],
+     [
+      "Ela escreve as legendas para mim?",
+      "Não. Traga um arquivo SRT ou WebVTT. A ferramenta de fala para texto listada abaixo pode ajudar a criar um."
+     ],
+     [
+      "Por que meu arquivo é WebM e não MP4?",
+      "O formato depende do que o navegador consegue gravar. Confira se o lugar onde você vai publicar aceita esse formato."
+     ]
+    ],
+    "kw": "criar audiograma áudio para vídeo vídeo de onda sonora podcast mp3 em vídeo legendas srt"
+   },
+   "ui": {
+    "f_audio": "Arquivo de áudio do seu aparelho",
+    "empty": "Nenhum áudio ainda. Escolha um arquivo ou teste o exemplo.",
+    "limits": "A gravação é em tempo real e para se você ocultar a aba ou bloquear a tela. Até 20 minutos e 100 MB por arquivo. Quais formatos de áudio abrem e se o vídeo sai em MP4 ou WebM depende do navegador. Safari, iOS e Firefox podem se comportar de outro jeito; reproduza cada arquivo baixado para conferir imagem e som.",
+    "fmt_here": "Este navegador grava: {f}.",
+    "unsupported": "Este navegador não consegue gravar vídeo de uma página (falta MediaRecorder, captura do canvas ou do áudio). Dá para visualizar, mas não exportar.",
+    "no_webaudio": "Este navegador não tem Web Audio, então a ferramenta não consegue ler áudio aqui. Tente um navegador atual.",
+    "loading": "Lendo o áudio…",
+    "ready": "Áudio carregado: {a}.",
+    "preview_l": "Prévia do vídeo",
+    "seek_l": "Posição no áudio",
+    "b_play": "Reproduzir",
+    "b_pause": "Pausar",
+    "look_h": "Aparência",
+    "f_aspect": "Formato",
+    "f_style": "Animação",
+    "s_bars": "Barras de frequência",
+    "s_wave": "Linha de onda ao vivo",
+    "s_full": "Onda do arquivo inteiro",
+    "f_bg": "Cor de fundo",
+    "f_fg": "Cor de destaque",
+    "f_img": "Imagem de fundo (opcional)",
+    "b_imgdel": "Remover imagem",
+    "f_dim": "Escurecer imagem",
+    "f_title": "Título (opcional)",
+    "f_bar": "Mostrar barra de progresso",
+    "subs_h": "Legendas",
+    "f_sub": "Arquivo SRT ou WebVTT",
+    "sub_none": "Sem legendas.",
+    "sub_ok": "{f}: {n} legendas.",
+    "b_subdel": "Remover legendas",
+    "f_off": "Ajuste de tempo das legendas (segundos)",
+    "f_size": "Tamanho da legenda",
+    "f_kar": "Destacar palavras (tempo estimado)",
+    "export_h": "Exportar",
+    "f_res": "Tamanho do vídeo",
+    "eta": "A gravação leva cerca de {a} s, a duração do áudio.",
+    "b_export": "Gravar vídeo",
+    "b_cancel": "Cancelar",
+    "recording": "Gravando em tempo real. Mantenha esta aba visível.",
+    "done": "Vídeo pronto.",
+    "cancelled": "Gravação cancelada.",
+    "result_l": "Vídeo gravado",
+    "demo_ready": "Exemplo pronto: {a} de tons gerados nesta página, com duas legendas.",
+    "demo_title": "Audiograma de exemplo",
+    "demo_c1": "Estas legendas ficam gravadas na imagem",
+    "demo_c2": "Aqui o tempo de cada palavra é estimado",
+    "e_load": "Este navegador não conseguiu decodificar o arquivo. O formato ou codec pode não ser suportado.",
+    "e_short": "O áudio tem menos de meio segundo.",
+    "e_long": "O áudio tem mais de 20 minutos. Corte antes.",
+    "e_big": "O arquivo é maior que 100 MB.",
+    "e_img": "Não foi possível usar esta imagem. Tente PNG ou JPEG com menos de 20 MB.",
+    "e_sub": "Nenhuma legenda encontrada. Use um arquivo SRT ou WebVTT com menos de 2 MB.",
+    "e_play": "O navegador bloqueou a reprodução. Toque no botão de novo.",
+    "e_rec": "A gravação falhou neste navegador. Tente 720p.",
+    "e_stall": "O relógio de áudio travou, então a gravação foi interrompida.",
+    "e_hidden": "Gravação interrompida: a aba ficou oculta. Mantenha-a visível e grave de novo."
+   }
   }
  }
 }

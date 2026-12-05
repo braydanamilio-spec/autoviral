@@ -2177,6 +2177,175 @@
     "e_stall": "La reproducción se atascó y se detuvo la exportación.",
     "e_hidden": "Exportación detenida: la pestaña quedó oculta. Mantenla visible y repite."
    }
+  },
+  "video-checker": {
+   "lang": {
+    "name": "Revisor de vídeo: sonoridad (LUFS) y fotogramas negros o congelados",
+    "card": "Revisa tu vídeo antes de publicarlo: sonoridad integrada, pico de muestra, tramos negros y congelados, resolución y guías de zona segura. Gratis, sin subir nada.",
+    "title": "Revisor de vídeo gratis: LUFS, negros y congelados",
+    "h1": "Revisa un vídeo antes de publicarlo",
+    "desc": "Mide la sonoridad integrada y el pico de muestra, detecta tramos negros o congelados y previsualiza zonas seguras 16:9 y 9:16. Gratis, en tu navegador.",
+    "intro": "Suelta un vídeo y obtén una revisión técnica breve: lo alto que suena, si la imagen se queda negra o quieta, su tamaño y duración, y dónde cae el texto respecto a zonas seguras aproximadas.",
+    "how": [
+     "Elige o suelta un vídeo, o prueba el ejemplo incluido.",
+     "Espera mientras se mide el audio y se muestrean fotogramas con el intervalo elegido.",
+     "Compara la sonoridad con tu objetivo y revisa los tramos negros y congelados.",
+     "Mueve el control de tiempo para ver las zonas seguras y descarga el informe en texto."
+    ],
+    "method": "La sonoridad sigue ITU-R BS.1770-4: ponderación K, bloques de 400 ms con 75 % de solape, puerta absoluta a -70 LKFS y puerta relativa 10 LU por debajo. El navegador decodifica el audio y primero lo remuestrea a 48 kHz. El pico de muestra es la muestra decodificada más alta, no un pico real (true peak) sobremuestreado. Los fotogramas se toman saltando por el vídeo y se reducen a 160 × 90: negro significa al menos 98 % de píxeles muy oscuros; congelado, muestras consecutivas casi idénticas.",
+    "faq": [
+     [
+      "¿Se sube mi vídeo?",
+      "No. Se lee y analiza en tu dispositivo."
+     ],
+     [
+      "¿-14 LUFS es una norma?",
+      "No. Solo es una referencia habitual para vídeo en línea. Pon el objetivo que pida tu plataforma o cliente."
+     ],
+     [
+      "¿Por qué difiere de mi editor?",
+      "Esta herramienta mide lo que decodifica tu navegador, da el pico de muestra y no el true peak, y solo mira fotogramas muestreados."
+     ]
+    ],
+    "kw": "revisar vídeo medir lufs sonoridad fotogramas negros imagen congelada zona segura 16:9 9:16"
+   },
+   "ui": {
+    "f_file": "Archivo de vídeo o audio",
+    "f_target": "Objetivo de sonoridad (LUFS)",
+    "target_note": "-14 es una referencia habitual, no una norma. Cámbialo según tu plataforma.",
+    "f_step": "Comprobar cada",
+    "f_min": "Tramo mínimo a informar",
+    "go": "Revisar de nuevo",
+    "cancel": "Cancelar",
+    "report_dl": "Descargar informe",
+    "empty": "Elige un archivo o prueba el ejemplo.",
+    "loading": "Leyendo el archivo…",
+    "analyzing": "Muestreando fotogramas: {p}%",
+    "done": "Revisión terminada.",
+    "cancelled": "Cancelado.",
+    "k_lufs": "Sonoridad integrada (LUFS)",
+    "k_peak": "Pico de muestra (dBFS), no true peak",
+    "k_res": "Resolución",
+    "k_aspect": "Relación de aspecto",
+    "k_dur": "Duración",
+    "vs_target": "{d} LU respecto a tu objetivo de {t} LUFS",
+    "h_black": "Tramos negros",
+    "h_frozen": "Tramos congelados",
+    "none_found": "No se encontró nada en los fotogramas muestreados.",
+    "seg": "De {a} a {b} (unos {s} s)",
+    "sampled": "Fotogramas muestreados: {n}, uno cada {s} s. Pueden escaparse sucesos más cortos entre muestras, y los tiempos solo son precisos hasta ese intervalo.",
+    "h_guides": "Vista previa de zona segura",
+    "f_guide": "Guía",
+    "f_time": "Momento de la vista",
+    "g16": "16:9 (horizontal)",
+    "g9": "9:16 (vertical)",
+    "canvas_label": "Fotograma del vídeo con guías de zona segura",
+    "guide_note": "Las guías son ayudas de composición aproximadas, no cifras oficiales de las plataformas.",
+    "no_demo": "Este navegador no puede grabar el ejemplo (necesita MediaRecorder, captura de canvas y Web Audio). Aun así puedes revisar tus archivos.",
+    "making": "Grabando el ejemplo, unos 7 segundos. Mantén esta pestaña delante.",
+    "e_load": "Este navegador no pudo leer el archivo: quizá no admite el códec o el contenedor. Prueba una copia MP4 (H.264 y AAC) o WebM.",
+    "e_novideo": "No se pudo leer la imagen (archivo solo de audio o códec de vídeo no admitido), así que no hay revisión de fotogramas.",
+    "e_noaudio": "No se pudo decodificar audio: el archivo no tiene pista de audio o este navegador no puede decodificarla.",
+    "e_noapi": "Este navegador no tiene decodificador Web Audio, así que no hay sonoridad.",
+    "e_long": "Sonoridad omitida: para limitar la memoria, solo se mide audio de hasta 15 minutos y 500 MB.",
+    "e_quiet": "Sin valor de sonoridad: el audio está en silencio, es muy bajo o dura menos de 0,4 s.",
+    "e_seek": "El muestreo se detuvo en {t} porque el navegador no pudo avanzar más.",
+    "e_fail": "La revisión falló. Inténtalo de nuevo o usa otro archivo.",
+    "rep_title": "Informe de revisión de vídeo",
+    "rep_file": "Archivo",
+    "limits": "Los formatos legibles dependen de los decodificadores de tu navegador. El audio se remuestrea a 48 kHz antes de medir, por lo que el pico de muestra puede diferir del original. Los vídeos largos se muestrean con menos frecuencia (máximo 2400 fotogramas). Los archivos grandes pueden agotar la memoria, sobre todo en móviles.",
+    "privacy": "Funciona en tu navegador. El archivo no se sube."
+   }
+  },
+  "audiogram-maker": {
+   "lang": {
+    "name": "Creador de audiogramas: audio a video con ondas",
+    "card": "Convierte tu archivo de audio en un video con barras u ondas en movimiento, título, subtítulos y barra de progreso. Gratis, grabado en tu navegador, sin subir nada.",
+    "title": "Creador de audiogramas gratis con subtítulos",
+    "h1": "Creador de audiogramas",
+    "desc": "Crea un video de ondas a partir de tu audio en 9:16, 1:1 o 16:9, con título, subtítulos SRT/VTT y barra de progreso. Gratis y sin subir archivos.",
+    "intro": "Dale imagen a un fragmento de pódcast, una nota de voz o tu propia música: elige formato, colores y subtítulos y graba el video en tu dispositivo.",
+    "how": [
+     "Elige un archivo de audio de tu dispositivo o pulsa Probar un ejemplo.",
+     "Elige la forma, la animación, los colores o una imagen de fondo y escribe un título.",
+     "Añade un archivo SRT o WebVTT para los subtítulos y activa el resaltado de palabras si quieres. Pulsa Reproducir para revisar.",
+     "Pulsa Grabar video, mantén la pestaña visible hasta que termine y descarga el archivo."
+    ],
+    "method": "Tu navegador decodifica el audio, dibuja cada fotograma en un lienzo a partir de las muestras de sonido y MediaRecorder graba el lienzo junto con el audio. Todo el archivo se graba en tiempo real: un minuto de audio tarda alrededor de un minuto y la pestaña debe seguir visible. Los tiempos de los subtítulos cuentan desde el inicio del audio. El resaltado de palabras es una estimación: la duración de cada subtítulo se reparte según la longitud de las palabras; no se mide en el audio. La herramienta no transcribe la voz.",
+    "faq": [
+     [
+      "¿Se sube mi audio?",
+      "No. Se decodifica, se dibuja y se graba dentro de esta pestaña."
+     ],
+     [
+      "¿Puede escribir los subtítulos por mí?",
+      "No. Trae un archivo SRT o WebVTT. La herramienta de voz a texto enlazada abajo puede ayudarte a crearlo."
+     ],
+     [
+      "¿Por qué mi archivo es WebM y no MP4?",
+      "El formato depende de lo que tu navegador puede grabar. Comprueba que el sitio donde lo publicarás lo acepte."
+     ]
+    ],
+    "kw": "crear audiograma audio a video video de ondas pódcast mp3 a video subtítulos srt"
+   },
+   "ui": {
+    "f_audio": "Archivo de audio de tu dispositivo",
+    "empty": "Aún no hay audio. Elige un archivo o prueba el ejemplo.",
+    "limits": "La grabación es en tiempo real y se detiene si ocultas la pestaña o bloqueas la pantalla. Hasta 20 minutos y 100 MB por archivo. Qué formatos de audio se abren y si el video sale en MP4 o WebM depende del navegador. Safari, iOS y Firefox pueden comportarse de otro modo; reproduce cada archivo descargado para revisar imagen y sonido.",
+    "fmt_here": "Este navegador graba: {f}.",
+    "unsupported": "Este navegador no puede grabar video desde una página (falta MediaRecorder, la captura del lienzo o la del audio). Puedes previsualizar, pero no exportar.",
+    "no_webaudio": "Este navegador no tiene Web Audio, así que la herramienta no puede leer audio aquí. Prueba un navegador actual.",
+    "loading": "Leyendo el audio…",
+    "ready": "Audio cargado: {a}.",
+    "preview_l": "Vista previa del video",
+    "seek_l": "Posición en el audio",
+    "b_play": "Reproducir",
+    "b_pause": "Pausar",
+    "look_h": "Apariencia",
+    "f_aspect": "Forma",
+    "f_style": "Animación",
+    "s_bars": "Barras de frecuencia",
+    "s_wave": "Línea de onda en directo",
+    "s_full": "Onda del archivo completo",
+    "f_bg": "Color de fondo",
+    "f_fg": "Color de acento",
+    "f_img": "Imagen de fondo (opcional)",
+    "b_imgdel": "Quitar imagen",
+    "f_dim": "Oscurecer imagen",
+    "f_title": "Título (opcional)",
+    "f_bar": "Mostrar barra de progreso",
+    "subs_h": "Subtítulos",
+    "f_sub": "Archivo SRT o WebVTT",
+    "sub_none": "Sin subtítulos.",
+    "sub_ok": "{f}: {n} subtítulos.",
+    "b_subdel": "Quitar subtítulos",
+    "f_off": "Desfase de subtítulos (segundos)",
+    "f_size": "Tamaño de subtítulos",
+    "f_kar": "Resaltar palabras (tiempos estimados)",
+    "export_h": "Exportar",
+    "f_res": "Tamaño del video",
+    "eta": "La grabación tarda unos {a} s, lo que dura el audio.",
+    "b_export": "Grabar video",
+    "b_cancel": "Cancelar",
+    "recording": "Grabando en tiempo real. Mantén visible esta pestaña.",
+    "done": "Video listo.",
+    "cancelled": "Grabación cancelada.",
+    "result_l": "Video grabado",
+    "demo_ready": "Ejemplo listo: {a} de tonos generados en esta página, con dos subtítulos.",
+    "demo_title": "Audiograma de ejemplo",
+    "demo_c1": "Estos subtítulos quedan grabados en la imagen",
+    "demo_c2": "Aquí el tiempo de cada palabra es estimado",
+    "e_load": "Este navegador no pudo decodificar el archivo. Puede que el formato o códec no sea compatible.",
+    "e_short": "El audio dura menos de medio segundo.",
+    "e_long": "El audio dura más de 20 minutos. Recórtalo primero.",
+    "e_big": "El archivo supera los 100 MB.",
+    "e_img": "No se pudo usar esta imagen. Prueba un PNG o JPEG de menos de 20 MB.",
+    "e_sub": "No se encontraron subtítulos. Usa un archivo SRT o WebVTT de menos de 2 MB.",
+    "e_play": "El navegador bloqueó la reproducción. Pulsa el botón otra vez.",
+    "e_rec": "La grabación falló en este navegador. Prueba 720p.",
+    "e_stall": "El reloj de audio se detuvo, así que se paró la grabación.",
+    "e_hidden": "Grabación detenida: la pestaña estaba oculta. Mantenla visible y vuelve a grabar."
+   }
   }
  }
 }

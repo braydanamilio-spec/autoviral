@@ -2177,6 +2177,175 @@
     "e_stall": "La riproduzione si è bloccata, esportazione fermata.",
     "e_hidden": "Esportazione fermata: la scheda è stata nascosta. Tienila visibile e riprova."
    }
+  },
+  "video-checker": {
+   "lang": {
+    "name": "Controllo video: loudness (LUFS), fotogrammi neri e bloccati",
+    "card": "Controlla il tuo video prima di pubblicarlo: loudness integrato, picco di campione, tratti neri e bloccati, risoluzione e guide per l’area sicura. Gratis, senza caricamenti.",
+    "title": "Controllo video gratis: LUFS, neri e immagini bloccate",
+    "h1": "Controlla un video prima di pubblicarlo",
+    "desc": "Misura loudness integrato e picco di campione, trova tratti neri o bloccati e visualizza le aree sicure 16:9 e 9:16. Gratis, nel browser.",
+    "intro": "Trascina un video per un breve controllo tecnico: quanto suona forte, se l’immagine diventa nera o si blocca, dimensioni, durata e dove cade il testo rispetto ad aree sicure approssimative.",
+    "how": [
+     "Scegli o trascina un video, oppure prova l’esempio incluso.",
+     "Attendi la misura dell’audio e il campionamento dei fotogrammi all’intervallo scelto.",
+     "Confronta il loudness con il tuo obiettivo e controlla i tratti neri e bloccati.",
+     "Sposta il cursore del tempo per vedere le aree sicure, poi scarica il rapporto di testo."
+    ],
+    "method": "Il loudness segue ITU-R BS.1770-4: pesatura K, blocchi di 400 ms sovrapposti al 75%, soglia assoluta a -70 LKFS e soglia relativa 10 LU più in basso. Il browser decodifica l’audio e prima lo ricampiona a 48 kHz. Il picco di campione è il campione decodificato più alto, non un true peak sovracampionato. I fotogrammi sono presi spostandosi nel video e ridotti a 160 × 90: nero significa almeno il 98% di pixel molto scuri, bloccato significa campioni consecutivi quasi identici.",
+    "faq": [
+     [
+      "Il mio video viene caricato?",
+      "No. Viene letto e analizzato sul tuo dispositivo."
+     ],
+     [
+      "-14 LUFS è una regola?",
+      "No. È solo un riferimento comune per i video online. Imposta l’obiettivo richiesto dalla piattaforma o dal cliente."
+     ],
+     [
+      "Perché differisce dal mio software di montaggio?",
+      "Lo strumento misura ciò che decodifica il browser, indica il picco di campione e non il true peak, e guarda solo i fotogrammi campionati."
+     ]
+    ],
+    "kw": "controllo video misurare lufs loudness fotogrammi neri immagine bloccata area sicura 16:9 9:16"
+   },
+   "ui": {
+    "f_file": "File video o audio",
+    "f_target": "Obiettivo di loudness (LUFS)",
+    "target_note": "-14 è un riferimento comune, non una regola. Adattalo alla tua piattaforma.",
+    "f_step": "Controlla ogni",
+    "f_min": "Tratto minimo da segnalare",
+    "go": "Controlla di nuovo",
+    "cancel": "Annulla",
+    "report_dl": "Scarica il rapporto",
+    "empty": "Scegli un file o prova l’esempio.",
+    "loading": "Lettura del file…",
+    "analyzing": "Campionamento fotogrammi: {p}%",
+    "done": "Controllo completato.",
+    "cancelled": "Annullato.",
+    "k_lufs": "Loudness integrato (LUFS)",
+    "k_peak": "Picco di campione (dBFS), non true peak",
+    "k_res": "Risoluzione",
+    "k_aspect": "Proporzioni",
+    "k_dur": "Durata",
+    "vs_target": "{d} LU rispetto al tuo obiettivo di {t} LUFS",
+    "h_black": "Tratti neri",
+    "h_frozen": "Tratti bloccati",
+    "none_found": "Nulla trovato nei fotogrammi campionati.",
+    "seg": "Da {a} a {b} (circa {s} s)",
+    "sampled": "Fotogrammi campionati: {n}, uno ogni {s} s. Eventi più brevi tra due campioni possono sfuggire e i tempi sono precisi solo a quell’intervallo.",
+    "h_guides": "Anteprima area sicura",
+    "f_guide": "Guida",
+    "f_time": "Istante di anteprima",
+    "g16": "16:9 (orizzontale)",
+    "g9": "9:16 (verticale)",
+    "canvas_label": "Fotogramma del video con guide dell’area sicura",
+    "guide_note": "Le guide sono aiuti di impaginazione approssimativi, non valori ufficiali delle piattaforme.",
+    "no_demo": "Questo browser non può registrare l’esempio (servono MediaRecorder, cattura del canvas e Web Audio). Puoi comunque controllare i tuoi file.",
+    "making": "Registrazione dell’esempio, circa 7 secondi. Tieni questa scheda in primo piano.",
+    "e_load": "Il browser non ha potuto leggere il file: codec o contenitore forse non supportati. Prova una copia MP4 (H.264 e AAC) o WebM.",
+    "e_novideo": "Impossibile leggere l’immagine (file solo audio o codec video non supportato), quindi nessun controllo dei fotogrammi.",
+    "e_noaudio": "Nessun audio decodificabile: il file non ha traccia audio o il browser non riesce a decodificarla.",
+    "e_noapi": "Questo browser non ha un decodificatore Web Audio, quindi il loudness non è disponibile.",
+    "e_long": "Loudness saltato: per limitare la memoria si misura solo audio fino a 15 minuti e 500 MB.",
+    "e_quiet": "Nessun valore di loudness: audio muto, molto basso o più breve di 0,4 s.",
+    "e_seek": "Il campionamento si è fermato a {t} perché il browser non riusciva ad andare oltre.",
+    "e_fail": "Controllo non riuscito. Riprova o usa un altro file.",
+    "rep_title": "Rapporto di controllo video",
+    "rep_file": "File",
+    "limits": "I formati leggibili dipendono dai decodificatori del browser. L’audio viene ricampionato a 48 kHz prima della misura, quindi il picco di campione può differire dall’originale. I video lunghi sono campionati meno spesso (al massimo 2400 fotogrammi). I file grandi possono esaurire la memoria, soprattutto sui telefoni.",
+    "privacy": "Funziona nel tuo browser. Il file non viene caricato."
+   }
+  },
+  "audiogram-maker": {
+   "lang": {
+    "name": "Creatore di audiogrammi: audio in video",
+    "card": "Trasforma il tuo file audio in un video con barre o forma d’onda animata, titolo, sottotitoli e barra di avanzamento. Gratis, registrato nel browser, senza caricamenti.",
+    "title": "Creatore di audiogrammi gratis con sottotitoli",
+    "h1": "Creatore di audiogrammi",
+    "desc": "Crea dal tuo audio un video con forma d’onda in 9:16, 1:1 o 16:9, con titolo, sottotitoli SRT/VTT e avanzamento. Gratis, senza caricamenti.",
+    "intro": "Dai un’immagine a un estratto di podcast, a un messaggio vocale o alla tua musica: scegli formato, colori e sottotitoli e registra il video sul tuo dispositivo.",
+    "how": [
+     "Scegli un file audio dal dispositivo o premi Prova un esempio.",
+     "Scegli il formato, l’animazione, i colori o un’immagine di sfondo e scrivi un titolo.",
+     "Aggiungi un file SRT o WebVTT per i sottotitoli e, se vuoi, attiva l’evidenziazione delle parole. Premi Riproduci per controllare.",
+     "Premi Registra video, tieni la scheda visibile fino alla fine e scarica il file."
+    ],
+    "method": "Il browser decodifica l’audio, disegna ogni fotogramma su un canvas a partire dai campioni sonori e MediaRecorder registra il canvas insieme all’audio. L’intero file è registrato in tempo reale: un minuto di audio richiede circa un minuto e la scheda deve restare visibile. I tempi dei sottotitoli partono dall’inizio dell’audio. L’evidenziazione delle parole è una stima: la durata di ogni sottotitolo è divisa in base alla lunghezza delle parole, non misurata sull’audio. Lo strumento non trascrive il parlato.",
+    "faq": [
+     [
+      "Il mio audio viene caricato?",
+      "No. Viene decodificato, disegnato e registrato in questa scheda."
+     ],
+     [
+      "Può scrivere i sottotitoli per me?",
+      "No. Serve un file SRT o WebVTT. Lo strumento da voce a testo elencato sotto può aiutarti a crearlo."
+     ],
+     [
+      "Perché il file è WebM e non MP4?",
+      "Il formato dipende da ciò che il browser sa registrare. Verifica che il sito dove lo pubblicherai lo accetti."
+     ]
+    ],
+    "kw": "creare audiogramma audio in video video forma d’onda podcast mp3 in video sottotitoli srt"
+   },
+   "ui": {
+    "f_audio": "File audio dal tuo dispositivo",
+    "empty": "Ancora nessun audio. Scegli un file o prova l’esempio.",
+    "limits": "La registrazione è in tempo reale e si ferma se nascondi la scheda o blocchi lo schermo. Fino a 20 minuti e 100 MB per file. Quali formati audio si aprono e se il video è MP4 o WebM dipende dal browser. Safari, iOS e Firefox possono comportarsi diversamente; riproduci ogni file scaricato per controllare immagine e suono.",
+    "fmt_here": "Questo browser registra: {f}.",
+    "unsupported": "Questo browser non può registrare video da una pagina (manca MediaRecorder, la cattura del canvas o dell’audio). Puoi vedere l’anteprima ma non esportare.",
+    "no_webaudio": "Questo browser non ha Web Audio, quindi qui lo strumento non può leggere l’audio. Prova un browser aggiornato.",
+    "loading": "Lettura dell’audio…",
+    "ready": "Audio caricato: {a}.",
+    "preview_l": "Anteprima del video",
+    "seek_l": "Posizione nell’audio",
+    "b_play": "Riproduci",
+    "b_pause": "Pausa",
+    "look_h": "Aspetto",
+    "f_aspect": "Formato",
+    "f_style": "Animazione",
+    "s_bars": "Barre di frequenza",
+    "s_wave": "Linea d’onda in tempo reale",
+    "s_full": "Forma d’onda dell’intero file",
+    "f_bg": "Colore di sfondo",
+    "f_fg": "Colore in evidenza",
+    "f_img": "Immagine di sfondo (facoltativa)",
+    "b_imgdel": "Rimuovi immagine",
+    "f_dim": "Scurisci immagine",
+    "f_title": "Titolo (facoltativo)",
+    "f_bar": "Mostra barra di avanzamento",
+    "subs_h": "Sottotitoli",
+    "f_sub": "File SRT o WebVTT",
+    "sub_none": "Nessun sottotitolo.",
+    "sub_ok": "{f}: {n} battute.",
+    "b_subdel": "Rimuovi sottotitoli",
+    "f_off": "Scostamento sottotitoli (secondi)",
+    "f_size": "Dimensione sottotitoli",
+    "f_kar": "Evidenzia le parole (tempi stimati)",
+    "export_h": "Esporta",
+    "f_res": "Dimensione del video",
+    "eta": "La registrazione dura circa {a} s, quanto l’audio.",
+    "b_export": "Registra video",
+    "b_cancel": "Annulla",
+    "recording": "Registrazione in tempo reale. Tieni visibile questa scheda.",
+    "done": "Video pronto.",
+    "cancelled": "Registrazione annullata.",
+    "result_l": "Video registrato",
+    "demo_ready": "Esempio pronto: {a} di note generate in questa pagina, con due sottotitoli.",
+    "demo_title": "Audiogramma di esempio",
+    "demo_c1": "Questi sottotitoli sono impressi nell’immagine",
+    "demo_c2": "Qui i tempi delle parole sono stimati",
+    "e_load": "Il browser non è riuscito a decodificare il file. Formato o codec forse non supportato.",
+    "e_short": "L’audio dura meno di mezzo secondo.",
+    "e_long": "L’audio supera i 20 minuti. Accorcialo prima.",
+    "e_big": "Il file supera i 100 MB.",
+    "e_img": "Impossibile usare questa immagine. Prova PNG o JPEG sotto i 20 MB.",
+    "e_sub": "Nessun sottotitolo trovato. Usa un file SRT o WebVTT sotto i 2 MB.",
+    "e_play": "Il browser ha bloccato la riproduzione. Premi di nuovo.",
+    "e_rec": "Registrazione non riuscita in questo browser. Prova 720p.",
+    "e_stall": "L’orologio audio si è fermato, quindi la registrazione è stata interrotta.",
+    "e_hidden": "Registrazione interrotta: la scheda era nascosta. Tienila visibile e registra di nuovo."
+   }
   }
  }
 }
