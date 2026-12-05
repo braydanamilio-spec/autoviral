@@ -91,7 +91,7 @@ function el(tag,text,cls){var e=document.createElement(tag);if(text!=null)e.text
 var FIELDS=['mode','howmany','repeats','gby','gval','cols'];
 (function(){var s=load(SET);FIELDS.forEach(function(id){var e=$('#'+id);if(s[id]==null)return;if(e.type==='checkbox')e.checked=!!s[id];else{var old=e.value;e.value=s[id];if(e.value==='')e.value=old}})})();
 function saveSettings(){var s={};FIELDS.forEach(function(id){var e=$('#'+id);s[id]=e.type==='checkbox'?e.checked:e.value});try{localStorage.setItem(SET,JSON.stringify(s))}catch(e){}}
-function panels(){['pick','groups','order','seats'].forEach(function(m){$('#o_'+m).hidden=mode.value!==m});reset.hidden=mode.value!=='pick'||$('#repeats').checked;go.textContent=K.t('go_'+mode.value)}
+function panels(){['pick','groups','order','seats'].forEach(function(m){$('#o_'+m).hidden=mode.value!==m});reset.hidden=mode.value!=='pick'||$('#repeats').checked;var t=K.t('go_'+mode.value);if(go.textContent!==t)go.textContent=t}
 function clearResult(){clearTimeout(timer);result=null;out.textContent='';out.removeAttribute('data-done');go.disabled=!rnd;['#txtb','#csvb','#pngb','#full'].forEach(function(s){$(s).disabled=true})}
 function listChanged(){var l=N.names(names.value),u=new Set(l.map(function(x){return x.normalize('NFC').toLowerCase()}));picked.clear();clearResult();say('');
  count.textContent=l.length?K.t('n_names',{n:l.length})+(u.size<l.length?' · '+K.t('dupes',{n:l.length-u.size}):''):K.t('empty')}

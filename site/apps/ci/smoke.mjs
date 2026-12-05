@@ -621,7 +621,7 @@ TESTS['name-picker'] = async (page) => {
   if (png.data.subarray(1, 4).toString() !== 'PNG' || png.data.readUInt32BE(16) < 700) throw new Error('bad png');
   await page.click('#full');
   if (!(await page.isVisible('#stage')) || (await page.locator('#stage .npc').count()) !== 3) throw new Error('presentation view missing');
-  await page.click('#stageClose');
+  await page.click('#stageClose', { timeout: 10000 }).catch((e) => { throw new Error('close presentation: ' + e.message.split('\n').slice(0, 6).join(' ')); });
   await page.waitForSelector('#stage', { state: 'hidden' });
   // a request that cannot be met is called impossible
   await page.fill('#pairs', 'Alex | Binh\nAlex | Carla\nBinh | Carla');
