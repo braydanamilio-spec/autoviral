@@ -1,0 +1,554 @@
+{
+ "outro": {
+  "takeaway": "AI sounds sure because guessing is cheap.",
+  "action": "Add: if unsure, say I don't know.",
+  "next": "MCP: one standard for AI tools"
+ },
+ "lang": "en",
+ "tts": "auto",
+ "series": "AI STEP BY STEP",
+ "ep": "LONG 6",
+ "title": "Why AI makes things up and sounds sure (and 4 fixes)",
+ "thumb": {
+  "line1": "WHY AI",
+  "line2": "MAKES IT UP",
+  "badge": "?",
+  "tag": "HALLUCINATIONS"
+ },
+ "chapters": [
+  {
+   "title": "Intro",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Why does AI make things up, and sound sure? One question, three answers, all three wrong. By the end, you have 4 ways to stop it.",
+     "lines": [
+      "AI MAKES IT UP",
+      "AND SOUNDS SURE"
+     ],
+     "tag": "1 QUESTION · 3 WRONG ANSWERS",
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "v": "points",
+     "say": "Researchers asked three chatbots for the title of one author's PhD thesis. They got three different titles. None had the right title, or the right year.",
+     "title": "ONE TEST (MAY 2025)",
+     "items": [
+      "ChatGPT: one thesis title, 2002",
+      "DeepSeek: another title, 2005",
+      "Llama: a third title, 2007",
+      "All three: not correct"
+     ],
+     "beats": [
+      "three different",
+      "None"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    }
+   ]
+  },
+  {
+   "title": "What a hallucination is",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "This is called a hallucination. OpenAI defines it as a plausible but false statement produced by a language model.",
+     "tag": "DEFINITION",
+     "text": "Hallucination: plausible but false statements.",
+     "beats": [],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "compare",
+     "say": "The danger is the tone. A true sentence and an invented one read equally smooth. The writing style alone won't tell you which is real.",
+     "title": "THEY LOOK THE SAME",
+     "left": {
+      "title": "True answer",
+      "items": [
+       "Fluent",
+       "Specific details",
+       "Confident tone"
+      ]
+     },
+     "right": {
+      "title": "Invented answer",
+      "items": [
+       "Fluent",
+       "Specific details",
+       "Confident tone"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "smooth",
+      "writing"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "A model writes by predicting what text comes next. It picks a likely piece, then another. Nothing in that step forces it to look the fact up.",
+     "title": "HOW IT WRITES",
+     "nodes": [
+      "Your question",
+      "Predict next piece",
+      "Repeat",
+      "Fluent answer"
+     ],
+     "caption": "Likely text is not checked fact",
+     "beats": [
+      "predicting",
+      "likely",
+      "look"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "stat",
+     "say": "Ask for the birthday of a little-known person. A blind guess still has a 1 in 365 chance of being right. Saying I don't know scores zero for sure.",
+     "value": "1 / 365",
+     "label": "a birthday guess can win; I don't know = 0 points",
+     "beats": [
+      "blind",
+      "know"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    }
+   ]
+  },
+  {
+   "title": "Scoring rewards guessing",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Here is the core claim of a 2025 paper. Models hallucinate because training and evaluation reward guessing over admitting uncertainty.",
+     "tag": "2025 PAPER · KALAI ET AL.",
+     "text": "Our tests reward guessing.",
+     "beats": [],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "compare",
+     "say": "Think of a multiple choice exam with no penalty. A blank scores nothing. A wild guess might score. So a smart student answers everything.",
+     "title": "EXAM WITH NO PENALTY",
+     "left": {
+      "title": "Leave it blank",
+      "items": [
+       "Scores 0 for sure",
+       "Honest"
+      ]
+     },
+     "right": {
+      "title": "Guess anyway",
+      "items": [
+       "Might score",
+       "Higher average score"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "blank",
+      "guess"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "stat",
+     "say": "Let's do the math. Assume 100 hard questions, each guess right 25 percent of the time. Guessing all of them earns 25 points. I don't know earns 0.",
+     "value": "25 > 0",
+     "label": "assumed: 100 questions, 25% chance per guess",
+     "beats": [
+      "Guessing",
+      "know"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "v": "stat",
+     "say": "Now change the rule: a wrong answer costs 3 points. Guessing 100 questions wins 25 points and loses 225. That totals minus 200. Silence suddenly wins.",
+     "value": "25 − 225 = −200",
+     "label": "assumed: right +1, wrong −3, I don't know 0",
+     "beats": [
+      "costs",
+      "minus",
+      "Silence"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "The paper suggests stating the confidence target in the question itself. For example: answer only above 75 percent sure, since a wrong answer costs 3.",
+     "title": "STATE THE RULE",
+     "nodes": [
+      "Confidence bar 75%",
+      "Wrong: −3 points",
+      "Below the bar: abstain"
+     ],
+     "caption": "A 75% bar means a 3-point penalty",
+     "beats": [
+      "75",
+      "costs"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Real measurements",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "OpenAI published a comparison on a question set called SimpleQA. It measures three things: abstention rate, accuracy rate and error rate.",
+     "title": "SIMPLEQA MEASURES 3 THINGS",
+     "items": [
+      "Abstention rate",
+      "Accuracy rate",
+      "Error rate"
+     ],
+     "beats": [
+      "abstention",
+      "accuracy",
+      "error"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "meter",
+     "say": "The older model, o4-mini, almost always answered. It abstained only 1 percent of the time. The price: its error rate reached 75 percent.",
+     "label": "o4-mini: ERROR RATE",
+     "pct": 75,
+     "color": "red",
+     "caption": "Abstained 1% · accurate 24% · wrong 75%",
+     "beats": [
+      "error"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "meter",
+     "say": "The model gpt-5-thinking-mini abstained on 52 percent of questions. Its accuracy was 22 percent, about the same. But its error rate fell to 26 percent.",
+     "label": "gpt-5-thinking-mini: ERROR RATE",
+     "pct": 26,
+     "color": "green",
+     "caption": "Abstained 52% · accurate 22% · wrong 26%",
+     "beats": [
+      "error"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "compare",
+     "say": "Judge by accuracy alone and the older o4-mini wins, by 24 percent to 22. Judge by errors and it loses badly, 75 to 26. One single score misleads you.",
+     "title": "WHICH SCORE?",
+     "left": {
+      "title": "o4-mini",
+      "items": [
+       "Accuracy 24%",
+       "Errors 75%"
+      ]
+     },
+     "right": {
+      "title": "gpt-5-thinking-mini",
+      "items": [
+       "Accuracy 22%",
+       "Errors 26%"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "accuracy",
+      "errors"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "quote",
+     "say": "An honest caveat: these are OpenAI's own numbers, on one question set. Don't assume any model errs at those exact rates on your work.",
+     "tag": "LIMITS OF THE DATA",
+     "text": "One vendor, one question set. Measure your own.",
+     "beats": [],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "flow",
+     "say": "Don't rely on vendor numbers; measure yourself. Pick 20 questions you already know the answers to. Ask the AI, then count right, wrong and I don't know. The wrong ones are the real danger here, so mark them.",
+     "title": "TEST IT YOURSELF",
+     "nodes": [
+      "20 known questions",
+      "Ask the AI each one",
+      "Count right, wrong, unknown"
+     ],
+     "caption": "Compare two models on the same 20",
+     "beats": [
+      "20",
+      "Ask",
+      "count"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "compare",
+     "say": "When you count, don't lump I don't know with wrong. An I don't know sends you off to check. A confident wrong answer makes you stop and believe it.",
+     "title": "TWO KINDS OF NOT RIGHT",
+     "left": {
+      "title": "Confident wrong",
+      "items": [
+       "You believe it",
+       "Nobody checks"
+      ]
+     },
+     "right": {
+      "title": "I don't know",
+      "items": [
+       "You go and check",
+       "Lower risk"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "know",
+      "wrong"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    }
+   ]
+  },
+  {
+   "title": "Go deeper: facts seen once",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Why are some questions especially risky? Some facts follow patterns, like grammar. Others don't, like birthdays. No amount of reasoning gets you there. You can only recall them.",
+     "title": "TWO KINDS OF FACTS",
+     "nodes": [
+      "Patterned: grammar",
+      "Arbitrary: birthdays",
+      "Recall only"
+     ],
+     "caption": "Arbitrary facts can't be derived",
+     "beats": [
+      "grammar",
+      "birthdays",
+      "recall"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    },
+    {
+     "v": "meter",
+     "say": "The paper gives an example: if 20 percent of birthday facts appear exactly once in training data, expect a base model to hallucinate on at least 20 percent.",
+     "label": "FACTS SEEN ONCE",
+     "pct": 20,
+     "color": "yellow",
+     "caption": "The paper's example, about base models",
+     "beats": [
+      "expect"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "By contrast, facts that show up again and again are rarely wrong. The paper cites Einstein's birthday. The rarer the fact, the more you must check.",
+     "title": "HOW OFTEN IT APPEARS",
+     "left": {
+      "title": "Rare",
+      "items": [
+       "Little-known people",
+       "Niche numbers",
+       "Must check"
+      ]
+     },
+     "right": {
+      "title": "Common",
+      "items": [
+       "Einstein's birthday",
+       "Repeated often",
+       "Rarely wrong"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "rarely",
+      "Einstein"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "4 ways to reduce it",
+   "scenes": [
+    {
+     "v": "terminal",
+     "say": "Way one: let the AI say I don't know. Add one sentence to your prompt. Anthropic's guide says this can drastically reduce false information.",
+     "title": "WAY 1 · ALLOW I DON'T KNOW",
+     "nodes": [
+      "Allow",
+      "I don't know",
+      "Less false info"
+     ],
+     "caption": "One extra line in the prompt",
+     "beats": [
+      "sentence"
+     ],
+     "term": {
+      "title": "prompt",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "If you are not sure, answer:"
+       },
+       {
+        "out": "\"I don't know.\""
+       },
+       {
+        "out": "Do not guess names, numbers or dates."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Way two: for long documents, make the AI quote word for word first. Then answer only from those quotes. Anthropic suggests this above 20000 tokens.",
+     "title": "WAY 2 · QUOTE FIRST",
+     "nodes": [
+      "Long document",
+      "Exact quotes",
+      "Answer from quotes"
+     ],
+     "caption": "Suggested above 20,000 tokens",
+     "beats": [
+      "quote",
+      "answer"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Way three: require a supporting quote for every claim. A claim with no quote must be withdrawn. Way four: restrict the AI to the documents you provide.",
+     "title": "WAYS 3 AND 4",
+     "items": [
+      "Every claim has a quote",
+      "No quote: withdraw it",
+      "Use only your documents"
+     ],
+     "beats": [
+      "quote",
+      "withdrawn",
+      "restrict"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "A quick check: ask the same question several times and compare. If three runs give three different answers, treat it as a sign of guessing.",
+     "value": "3 RUNS · 3 ANSWERS",
+     "label": "different answers = likely guessing",
+     "beats": [
+      "three"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "But don't over-trust it. An answer repeated many times can still be wrong. Anthropic says it plainly: these techniques reduce errors but don't remove them.",
+     "title": "REDUCE, NOT REMOVE",
+     "left": {
+      "title": "Myth",
+      "items": [
+       "A good prompt ends it",
+       "Same answer means true"
+      ]
+     },
+     "right": {
+      "title": "Fact",
+      "items": [
+       "It only reduces",
+       "Still check the source"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "repeated",
+      "reduce"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "To recap. AI writes by predicting what comes next. Old-style scoring rewards guessing. The rarer the fact, the higher the risk.",
+     "title": "RECAP",
+     "nodes": [
+      "Predicts text",
+      "Scores reward guessing",
+      "Rare = risky"
+     ],
+     "caption": "Fluent does not mean true",
+     "beats": [
+      "predicting",
+      "rarer"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "points",
+     "say": "So why does AI make things up and sound sure? Often because a confident guess costs it nothing. Try this now: let it say I don't know, then demand quotes.",
+     "title": "TRY THIS NOW",
+     "items": [
+      "Let it say I don't know",
+      "Demand quotes",
+      "Ask again and compare",
+      "Check rare facts yourself"
+     ],
+     "beats": [
+      "know",
+      "quotes"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Figures marked as assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-05",
+   "claim": "Training and evaluation reward guessing over admitting uncertainty"
+  },
+  {
+   "url": "https://arxiv.org/html/2509.04664v1",
+   "verified": "2026-12-05",
+   "claim": "Thesis example (May 2025), 20% singleton example, penalty t/(1−t)"
+  },
+  {
+   "url": "https://openai.com/index/why-language-models-hallucinate/",
+   "verified": "2026-12-05",
+   "claim": "SimpleQA table for o4-mini and gpt-5-thinking-mini; 1-in-365 birthday"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-05",
+   "claim": "Allow I don't know, direct quotes, citations, restrict knowledge"
+  }
+ ],
+ "native_review": false
+}
