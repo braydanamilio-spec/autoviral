@@ -18,7 +18,9 @@ const fx = (f) => path.join(FX, f);
 
 const MEDIA = process.env.MEDIA_ROOT && path.resolve(process.env.MEDIA_ROOT);   // staged media host (build_apps.stage_vendor)
 const CSP = JSON.parse(fs.readFileSync(path.join(HERE, '..', '..', 'firebase.json'), 'utf8')).hosting.headers
-  .find((h) => h.source === '/apps/**').headers.find((h) => h.key === 'Content-Security-Policy').value;
+  .find((h) => h.source === '/apps/**').headers.find((h) => h.key === 'Content-Security-Policy').value
+  // the checks themselves read the produced file with fetch(blob:...); no tool code fetches blob: URLs
+  .replace('connect-src ', 'connect-src blob: ');
 async function serve(ctx) {
   if (MEDIA) await ctx.route('https://media.aistepguide.com/**', (route) => {
     const p = decodeURIComponent(new URL(route.request().url()).pathname), f = path.join(MEDIA, p);
