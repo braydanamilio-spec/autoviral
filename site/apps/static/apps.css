@@ -387,3 +387,7 @@ main.wrap .dgrid[data-view=list]{grid-template-columns:minmax(0,1fr)}
 main.wrap .dgrid[data-view=list] .tc{grid-template-columns:36px minmax(0,1fr) auto;align-items:center;padding-block:6px}
 main.wrap .dgrid[data-view=list] .tc .tb>p{display:none}
 main.wrap .dgrid[data-view=list] .tc .tf{grid-column:3;grid-row:1;padding:0;min-width:96px}
+main.wrap .xmeta kbd{font-size:.75rem}
+main.wrap .sum .sumk{font-size:.8rem;margin:0}main.wrap .sum .sumv{font-size:2rem;margin:2px 0}main.wrap .sum .sumn{font-size:1rem;margin:0}main.wrap .sum .sumv span{font-size:.85rem}
+@media(max-width:959px){.io.pc>.io-out{order:-1}}
+@media(max-width:640px){main.wrap .xhead h1{font-size:1.35rem}main.wrap .xhead p.sub{font-size:.875rem;line-height:1.45}main.wrap .xmeta .kbbtn{display:none}main.wrap .xhead .crumbs{font-size:.8rem;margin-top:8px}}

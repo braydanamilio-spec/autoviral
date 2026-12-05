@@ -11,7 +11,7 @@ function run(){if(!D)return;var r=rows();r.sort(function(a,b){var x=a[sort],y=b[
  K.state.set({i:wi.value,o:wo.value,c:wc.value,pv:pv,s:sort,a:asc?1:0,h:hid.checked?1:''});cur=r}
 K.models().then(function(d){D=d;setTimeout(aiChips);var s=K.state.get();if(s.i)wi.value=s.i;if(s.o)wo.value=s.o;if(s.c)wc.value=s.c;if(s.pv)pv=s.pv;if(s.s)sort=s.s;if(s.a)asc=s.a==='1';hid.checked=s.h==='1';
  K.$$('[data-pv]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-pv')===pv)});
- K.freshModels($('#upd'),d);K.ovPanel($('#upd').parentNode,d.models);$('#srcs').innerHTML=K.t('sources')+' '+Object.keys(d.providers).map(function(k){var p=d.providers[k];return '<a href="'+p.price_src+'" rel="noopener">'+p.name+' ('+K.t('price')+')</a> · <a href="'+p.limits_src+'" rel="noopener">'+K.t('limits')+'</a>'}).join(' | ');run()});
+ K.freshModels($('#upd'),d);K.ovPanel($('#upd'),d.models);$('#srcs').innerHTML=K.t('sources')+' '+Object.keys(d.providers).map(function(k){var p=d.providers[k];return '<a href="'+p.price_src+'" rel="noopener">'+p.name+' ('+K.t('price')+')</a> · <a href="'+p.limits_src+'" rel="noopener">'+K.t('limits')+'</a>'}).join(' | ');run()});
 window.addEventListener('apps:ov',run);
 [wi,wo,wc,hid,$('#fq')].forEach(function(e){e.addEventListener('input',run)});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-pv]');if(b){pv=b.getAttribute('data-pv');K.$$('[data-pv]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});run();return}

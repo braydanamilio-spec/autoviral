@@ -20,9 +20,8 @@ K.debounce=function(f,ms){var t;return function(){var a=arguments,s=this;clearTi
 /* ---- share card: 1200x630 PNG drawn on a canvas, nothing leaves the browser ---- */
 K.card=function(o){var W=1200,H=630,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0a0e1a');g.addColorStop(1,'#16213a');x.fillStyle=g;x.fillRect(0,0,W,H);
- x.strokeStyle='rgba(34,211,238,.07)';x.lineWidth=1;for(var i=0;i<W;i+=48){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}for(var j=0;j<H;j+=48){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}
  var F='system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif';x.textBaseline='top';
- x.fillStyle='#22d3ee';x.font='700 30px '+F;x.fillText(o.kicker||'AI Step Guide',60,52);
+ x.fillStyle='#6fb6cc';x.font='700 30px '+F;x.fillText(o.kicker||'AI Step Guide',60,52);
  x.fillStyle='#e8edf8';x.font='800 44px '+F;K.wrapText(x,o.title||'',60,100,W-120,52,2);
  x.fillStyle='#facc15';x.font='800 118px '+F;x.fillText(o.big||'',60,210);
  x.fillStyle='#a3b0cb';x.font='500 32px '+F;K.wrapText(x,o.sub||'',60,350,W-120,44,2);
