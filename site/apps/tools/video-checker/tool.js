@@ -89,7 +89,7 @@ function frames(v,dur,id){
   if(id!==run)return Promise.reject(new Error('stale'));
   if(i>=n)return Promise.resolve({samples:list,step:step,stopped:null});
   var t=i*step;
-  return seek(v,t).then(function(){x.drawImage(v,0,0,160,90);var l=V.luma(x.getImageData(0,0,160,90).data);
+  return seek(v,t).then(function(){if(id!==run)return Promise.reject(new Error('stale'));x.drawImage(v,0,0,160,90);var l=V.luma(x.getImageData(0,0,160,90).data);
    list.push({t:t,black:V.isBlack(l),same:!!last&&V.same(last,l)});last=l;i++;bar.value=i/n;say('analyzing',{p:Math.round(i/n*100)});return next()},
    function(){return {samples:list,step:step,stopped:t}})}
  return next()}
