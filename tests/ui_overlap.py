@@ -136,7 +136,8 @@ def pages_for(root_dir, lang):
 
 def svg_pass(pg, base, root, out, rep, shots):
     """every generated diagram (img/fig, img/hero): badge circles / labels overlapping text, labels spilling out of their box or the canvas."""
-    files = sorted("/img/%s/%s" % (d, f) for d in ("fig", "hero") for f in os.listdir(os.path.join(root, "img", d)) if f.endswith(".svg"))
+    files = sorted("/img/%s/%s" % (d, f) for d in ("fig", "hero") if os.path.isdir(os.path.join(root, "img", d)) for f in os.listdir(os.path.join(root, "img", d)) if f.endswith(".svg"))   # img/hero is not built any more
+    if not any(f.startswith("/img/fig/") for f in files): raise SystemExit("::error title=ui-overlap::no diagram SVGs in the built site (img/fig)")
     for path in files:
         try:
             pg.goto(base + path, wait_until="load", timeout=30000); issues = pg.evaluate(SVG_AUDIT)
