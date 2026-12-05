@@ -16,7 +16,7 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env: { PROJECT: aistepguide }   # no CF_ADMIN: Access path "admin" is bypassed on pages.dev with /admin%2F... (docs/HOSTING.md)
+    env: { PROJECT: aistepguide, CF_ADMIN: "1" }   # Access covers the WHOLE pages.dev hosts; see docs/HOSTING.md before narrowing it
     steps:
       - uses: actions/checkout@v4
       - name: Find the gated build

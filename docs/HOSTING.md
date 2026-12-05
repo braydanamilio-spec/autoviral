@@ -27,3 +27,8 @@ Remove the custom domain from the Pages project and restore the old DNS record (
 
 ## CF_ADMIN attempt, 2026-12-05 (reverted)
 With Access on `pages.dev/admin`, `/admin%2Fconfig.js`, `/admin%2Fjs/app/main.js` and `/admin%2F` still served the files without login (encoded slash: Access does not match the path, Pages decodes it). Delete deployment 9c4e7f0b (and the first one, 1e3c617). Before cut-over, test the same paths on aistepguide.com; protect the whole pages.dev hosts with Access, or keep /admin off Pages.
+
+### Fix (owner approved "Vá ngay", 2026-12-05; verified the same day)
+- Zone aistepguide.com, WAF custom rule `block-encoded-slash` (Block): raw URI path contains `%2f` or `%5c`. `/admin%2F...` now 403, `/admin/` still asks for Access login, normal pages 200. Keep this rule: without it `/admin` is open again on the custom domain, whatever the origin.
+- Access now covers the whole of `aistepguide.pages.dev` and `*.aistepguide.pages.dev` (zone WAF rules do not apply there), including old deployments. Do not narrow it back to the `admin` path.
+- `CF_ADMIN=1` is set again. The preview is therefore no longer publicly readable; the pages.dev `noindex` and the comparison above predate this.
