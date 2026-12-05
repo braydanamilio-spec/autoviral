@@ -84,11 +84,16 @@ jobs:
           if [ -n "$TTS_WORDS" ] && [ "$ALIGN" = ctc ] && [ "$LANG_" = vi ]; then   # CTC aligner (render/align_ctc.py): CPU torch + transformers
             [ "$TORCH" = 1 ] || pip install -q torch --index-url https://download.pytorch.org/whl/cpu
             PIP="$PIP transformers"; fi
-          pip install -q $PIP
+          pip install -q $PIP pillow numpy   # render_long.py imports the renderer (PIL) even with --audio-only
           if [ "$LANG_" = ja ]; then python3 -m unidic download; fi   # Japanese phonemizer dictionary
           echo "- $SLUG.$LANG_ shard $SHARD: install deps $(( $(date +%s)-t0 ))s" >> "$GITHUB_STEP_SUMMARY"
       - name: Voice (fails loudly on silence / missing audio)
-        run: cd render && python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long --audio-only --shard "$SHARD/$NSH"
+        run: |
+          set -o pipefail
+          cd render && python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long --audio-only --shard "$SHARD/$NSH" 2>&1 | tee "$RUNNER_TEMP/voice.log" || {
+            rc=$?   # last log lines go into the annotation: readable on the run page without downloading logs
+            msg="$(tail -n 15 "$RUNNER_TEMP/voice.log" | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+            echo "::error title=Voice failed: $SLUG.$LANG_ shard $SHARD::$msg"; exit $rc; }
       - uses: actions/cache/save@v4
         if: always()
         with: { path: out/audio-long, key: "audio-long-${{ matrix.slug }}-${{ matrix.lang }}-${{ matrix.shard }}-${{ github.run_id }}" }
