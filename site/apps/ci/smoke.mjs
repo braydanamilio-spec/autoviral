@@ -266,6 +266,118 @@ TESTS['speech-to-text'] = async (page) => {
   return out;
 };
 /* run once (Chromium, desktop): need a fake microphone or a large model download */
+/* paste into site/apps/ci/smoke.mjs (before the ONCE list). Runs the one-click example: canvas compositor + tone -> MediaRecorder.
+   No permission prompt, so it works in headless Chromium and WebKit; an engine without the APIs must show the message. */
+TESTS['screen-recorder'] = async (page) => {
+  const can = await page.evaluate(() => ({
+    demo: typeof MediaRecorder === 'function' && !!HTMLCanvasElement.prototype.captureStream,
+    screen: !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia),
+    audio: !!(window.AudioContext || window.webkitAudioContext),
+  }));
+  if (!can.screen || !can.demo) {   // the screen mode must say why it cannot run
+    await page.selectOption('#mode', 'screen');
+    if (!(await page.isVisible('#unsup')) || !(await page.textContent('#unsup')).trim()) throw new Error('no unsupported message');
+    if (!(await page.isDisabled('#start'))) throw new Error('Start enabled although unsupported');
+  }
+  if (!can.demo) {
+    if (!(await page.isDisabled('#demo'))) throw new Error('example enabled without MediaRecorder / captureStream');
+    return 'unsupported engine: message shown, buttons disabled';
+  }
+  await page.click('#demo');
+  await page.waitForFunction(() => !document.querySelector('#pause').disabled, null, { timeout: 15000 });
+  await page.waitForTimeout(800);
+  await page.click('#pause');
+  const t1 = await page.textContent('#time');
+  await page.waitForTimeout(1500);
+  if ((await page.textContent('#time')) !== t1) throw new Error('timer ran while paused');
+  await page.click('#pause');
+  await page.waitForSelector('#result:not([hidden]) #dl[href]', { timeout: 30000 });   // stops by itself after 4 s
+  const got = await page.evaluate(async () => {
+    const a = document.querySelector('#dl'), blob = await (await fetch(a.href)).blob();
+    const v = document.createElement('video'); v.muted = true; v.src = a.href;
+    await new Promise((res, rej) => { v.onloadeddata = res; v.onerror = () => rej(new Error('output does not play')); setTimeout(() => rej(new Error('load timeout')), 10000); v.load(); });
+    let peak = null;
+    try { const d = await new AudioContext().decodeAudioData(await blob.arrayBuffer()), s = d.getChannelData(0); peak = 0; for (let i = 0; i < s.length; i += 7) peak = Math.max(peak, Math.abs(s[i])); } catch (e) {}
+    return { size: blob.size, type: blob.type, name: a.download, w: v.videoWidth, h: v.videoHeight, peak };
+  });
+  if (!(got.size > 10000 && got.w === 1280 && got.h === 720)) throw new Error('bad recording ' + JSON.stringify(got));
+  if (!/^example-.*\.(webm|mp4)$/.test(got.name)) throw new Error('file name ' + got.name);
+  // decodeAudioData cannot read every container in every engine: require the tone where it is Chromium
+  const chromium = page.context().browser().browserType().name() === 'chromium';
+  if (chromium && can.audio && !(got.peak > 0.01)) throw new Error('no tone in the recording ' + JSON.stringify(got));
+  if (await page.isDisabled('#demo')) throw new Error('not reset after stop');
+  return got.name.split('.').pop() + ' ' + got.size + ' B 1280x720, audio peak ' + (got.peak == null ? 'not decodable here' : got.peak.toFixed(2));
+};
+
+/* paste into site/apps/ci/smoke.mjs after the other TESTS */
+TESTS['thumbnail-maker'] = async (page) => {
+  const png = (buf) => { if (buf.slice(1, 4).toString() !== 'PNG') throw new Error('not a PNG'); return [buf.readUInt32BE(16), buf.readUInt32BE(20)]; };
+  const save = async () => {
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#png')]);
+    await page.waitForFunction(() => !document.querySelector('#png').disabled, null, { timeout: 60000 });
+    return fs.readFileSync(await dl.path());
+  };
+  const seg = await page.evaluate(() => !!(window.Intl && Intl.Segmenter));
+  if ((await page.isVisible('#noseg')) === seg) throw new Error('segmenter note does not match the engine');
+  await page.click('[data-sample="bgfile"]');
+  await page.waitForFunction(() => document.querySelector('#bgt').value === 'image' && document.querySelector('#sel').options.length >= 2 && document.querySelector('#dark').value === '25', null, { timeout: 30000 });
+  const one = await save();
+  if (String(png(one)) !== '1280,720') throw new Error('size ' + png(one));
+  // keyboard nudge changes the picture and drops the stale download links
+  const before = await page.evaluate(() => document.querySelector('#cv').toDataURL());
+  await page.focus('#cv'); await page.keyboard.press('Shift+ArrowDown');
+  await page.waitForFunction((b) => document.querySelector('#cv').toDataURL() !== b && !document.querySelector('#out a'), before);
+  // noise cannot be compressed by PNG: the tool must also offer a JPEG under 2 MB
+  const b64 = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 1280; c.height = 720; const x = c.getContext('2d'), d = x.createImageData(1280, 720); let s = 7; for (let i = 0; i < d.data.length; i++) { s = (s * 48271) % 2147483647; d.data[i] = i % 4 === 3 ? 255 : s & 255; } x.putImageData(d, 0, 0); return c.toDataURL('image/png').split(',')[1]; });
+  const nudged = await page.evaluate(() => document.querySelector('#cv').toDataURL());
+  await page.setInputFiles('#bgfile', { name: 'noise.png', mimeType: 'image/png', buffer: Buffer.from(b64, 'base64') });
+  await page.waitForFunction((b) => document.querySelector('#cv').toDataURL() !== b, nudged, { timeout: 30000 });
+  const big = await save();
+  if (big.length < 2e6) throw new Error('noise PNG only ' + big.length);
+  const jpg = await page.evaluate(async () => { const a = document.querySelector('#out a[download$=".jpg"]'); const b = await (await fetch(a.href)).blob(); const im = await createImageBitmap(b); return { size: b.size, type: b.type, w: im.width, h: im.height }; });
+  if (jpg.type !== 'image/jpeg' || !(jpg.size < 2e6) || jpg.w !== 1280 || jpg.h !== 720) throw new Error('jpeg ' + JSON.stringify(jpg));
+  await page.selectOption('#mode', 'short');
+  const tall = await save();
+  if (String(png(tall)) !== '1080,1920') throw new Error('shorts size ' + png(tall));
+  // no canvas export: the tool must say so
+  await page.addInitScript(() => { delete HTMLCanvasElement.prototype.toBlob; });
+  await page.reload({ waitUntil: 'load' });
+  if (!(await page.isVisible('#unsup')) || !(await page.isDisabled('#png'))) throw new Error('unsupported state missing');
+  return 'PNG 1280x720 ' + one.length + ' B; JPEG ' + jpg.size + ' B; shorts 1080x1920; unsupported message ok';
+};
+
+/* Add to TESTS in site/apps/ci/smoke.mjs. Records in real time: allow about 20 s. */
+  TESTS['vertical-clipper'] = async (page) => {
+    const can = await page.evaluate(() => !!window.MediaRecorder && !!document.createElement('canvas').captureStream);
+    if (!can) {
+      if (!(await page.isVisible('#unsup'))) throw new Error('no unsupported message');
+      return 'recording API missing: unsupported message shown';
+    }
+    await page.click('[data-sample="file"]');
+    // either the example loads, or the page says why it cannot (some engines record but cannot replay)
+    await page.waitForFunction(() => /example\.srt/.test(document.querySelector('#subMsg').textContent), null, { timeout: 60000 }).catch(async () => {
+      throw new Error('example did not load: ' + await page.textContent('#msg'));
+    });
+    if (await page.locator('#clips li').count() !== 2) throw new Error('expected 2 clips');
+    await page.selectOption('#res', '720');
+    await page.click('#expAll');
+    await page.waitForFunction(() => document.querySelectorAll('#out a[download]').length === 2 && !document.querySelector('#ed').disabled, null, { timeout: 90000 }).catch(async () => {
+      throw new Error('export: ' + await page.textContent('#rmsg'));
+    });
+    const out = await page.evaluate(async () => Promise.all([...document.querySelectorAll('#out li')].map(async (li) => {
+      const a = li.querySelector('a'), v = li.querySelector('video');
+      const size = (await (await fetch(a.href)).blob()).size;
+      if (v.readyState < 1) await new Promise((r, j) => { v.onloadedmetadata = r; v.onerror = j; v.load(); });
+      return { size, name: a.download, w: v.videoWidth, h: v.videoHeight };
+    })));
+    for (const o of out) {
+      if (!(o.size > 10000)) throw new Error('file too small ' + o.size);
+      if (o.w !== 720 || o.h !== 1280) throw new Error('size ' + o.w + 'x' + o.h);
+      if (!/-9x16\.(mp4|webm)$/.test(o.name)) throw new Error('name ' + o.name);
+    }
+    return '2 clips ' + out.map((o) => o.name + ' ' + o.size + ' B').join(', ');
+  };
+
 const ONCE = ['script-to-video-studio', 'background-remover', 'image-to-text', 'speech-to-text'];
 const PAGES = { en: '', vi: '/vi', ar: '/ar' };
 

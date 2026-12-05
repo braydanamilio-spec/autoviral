@@ -1,0 +1,67 @@
+<section class="card tool vc" id="vc">
+ <h2 class="sr">{{h1}}</h2>
+ <p class="note" id="limits">{{limits}} <span id="fmtL"></span></p>
+ <p class="err" id="unsup" role="alert" hidden>{{unsupported}}</p>
+ <label for="file">{{f_video}}</label><input id="file" type="file" accept="video/*">
+ <p class="small" id="msg" role="status" aria-live="polite">{{empty}}</p>
+ <video id="vid" class="sr" playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+ <div class="vc-grid" id="work" hidden>
+  <div class="vc-side">
+   <div class="vc-stage"><canvas id="cv" width="720" height="1280" role="img" aria-label="{{preview_l}}"></canvas><div id="guide" aria-hidden="true"><i></i></div></div>
+   <div class="row vc-ctl"><button class="btn sm" type="button" id="play" aria-pressed="false">{{b_play}}</button><input id="seek" type="range" min="0" max="0" step="0.05" value="0" aria-label="{{seek_l}}"><output id="now" class="small">0:00.0</output></div>
+   <label class="vc-ck"><input type="checkbox" id="guides" checked> {{f_guides}}</label>
+   <p class="small">{{guide_note}}</p>
+  </div>
+  <fieldset class="vc-main" id="ed">
+   <legend class="sr">{{clips_h}}</legend>
+   <h3>{{clips_h}}</h3>
+   <ol class="vc-list" id="clips"></ol>
+   <div class="row"><button class="btn sm" type="button" id="add">{{b_add}}</button><button class="btn sm" type="button" id="del">{{b_del}}</button></div>
+   <div class="grid g2">
+    <div><label for="start">{{f_start}}</label><input id="start" type="number" min="0" step="0.1" inputmode="decimal"><button class="btn sm" type="button" id="setS">{{b_here_s}}</button></div>
+    <div><label for="end">{{f_end}}</label><input id="end" type="number" min="0" step="0.1" inputmode="decimal"><button class="btn sm" type="button" id="setE">{{b_here_e}}</button></div>
+   </div>
+   <label for="mode">{{f_mode}}</label><select id="mode"><option value="crop">{{m_crop}}</option><option value="fit">{{m_fit}}</option></select>
+   <div class="grid g3">
+    <div><label for="px">{{f_x}}</label><input id="px" type="range" min="0" max="100" value="50"></div>
+    <div><label for="py">{{f_y}}</label><input id="py" type="range" min="0" max="100" value="50"></div>
+    <div><label for="zoom">{{f_zoom}}</label><input id="zoom" type="range" min="1" max="4" step="0.05" value="1"></div>
+   </div>
+   <h3>{{subs_h}}</h3>
+   <label for="sub">{{f_sub}}</label><input id="sub" type="file" accept=".srt,.vtt,text/vtt,text/plain">
+   <p class="small" id="subMsg" role="status" aria-live="polite"></p>
+   <button class="btn sm" type="button" id="subDel" hidden>{{b_subdel}}</button>
+   <div class="grid g3">
+    <div><label for="off">{{f_off}}</label><input id="off" type="number" step="0.1" value="0"></div>
+    <div><label for="size">{{f_size}}</label><input id="size" type="range" min="3" max="9" step="0.5" value="5"></div>
+    <div><label for="vpos">{{f_vpos}}</label><input id="vpos" type="range" min="15" max="85" value="70"></div>
+   </div>
+   <label class="vc-ck"><input type="checkbox" id="kar"> {{f_kar}}</label>
+   <h3>{{export_h}}</h3>
+   <label for="res">{{f_res}}</label><select id="res"><option value="720">720 × 1280</option><option value="1080">1080 × 1920</option></select>
+   <p class="small" id="eta"></p>
+   <div class="row"><button class="btn primary" type="button" id="exp">{{b_export}}</button><button class="btn" type="button" id="expAll">{{b_export_all}}</button></div>
+  </fieldset>
+ </div>
+ <div id="rbox" hidden><progress id="prog" class="mlbar" max="1" value="0"></progress><button class="btn sm" type="button" id="cancel">{{b_cancel}}</button></div>
+ <p class="small" id="rmsg" role="status" aria-live="polite"></p>
+ <ul class="vc-out" id="out"></ul>
+</section>
+<style>
+main.wrap .vc-grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+main.wrap .vc-grid[hidden]{display:none}
+@media(min-width:800px){main.wrap .vc-grid{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}main.wrap .vc-side{position:sticky;top:76px;align-self:start}}
+main.wrap .vc-main{border:0;margin:0;padding:0;min-width:0}
+main.wrap .vc-stage{position:relative;width:100%;max-width:320px;margin:0 auto;aspect-ratio:9/16;background:var(--code);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+main.wrap .vc-stage canvas{display:block;width:100%;height:100%}
+main.wrap #guide{position:absolute;inset:0;pointer-events:none;direction:ltr}
+main.wrap #guide i{position:absolute;left:5%;right:14%;top:10%;bottom:20%;border:2px dashed var(--feat);border-radius:8px}
+main.wrap #guide[hidden]{display:none}
+main.wrap .vc-ctl{flex-wrap:nowrap;margin-top:8px;direction:ltr}main.wrap .vc-ctl input{flex:1;min-width:0}main.wrap .vc-ctl output{min-width:6ch;font-variant-numeric:tabular-nums}
+main.wrap .vc-ck{display:flex;gap:8px;align-items:center}
+main.wrap .vc-list{padding:0;margin:0 0 8px;list-style:none;display:grid;gap:6px}
+main.wrap .vc-list button{width:100%;justify-content:space-between}main.wrap .vc-list button[aria-pressed=true]{border-color:var(--acc)}
+main.wrap .vc-out{list-style:none;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+main.wrap .vc-out video{width:100%;aspect-ratio:9/16;background:var(--code);border-radius:10px}
+main.wrap .vc-out .btn{max-width:100%;overflow-wrap:anywhere}
+</style>

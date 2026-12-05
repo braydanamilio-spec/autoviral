@@ -1,0 +1,37 @@
+<section class="card tool">
+ <h2 class="sr">{{h1}}</h2>
+ <p class="note" id="unsup" role="alert" hidden></p>
+ <div class="grid g3">
+  <div><label for="mode">{{f_mode}}</label><select id="mode"><option value="screen">{{m_screen}}</option><option value="camera">{{m_camera}}</option><option value="mic">{{m_mic}}</option></select></div>
+  <div><label for="cd">{{f_count}}</label><select id="cd"><option value="0">{{cd_none}}</option><option value="3" selected>3</option><option value="5">5</option><option value="10">10</option></select></div>
+  <div id="audbox"><label class="small"><input id="mic" type="checkbox" checked> {{f_micon}}</label><label class="small" id="sysl"><input id="sys" type="checkbox" checked> {{f_sys}}</label></div>
+ </div>
+ <fieldset class="seg" id="pipbox"><legend class="sr">{{f_cam}}</legend>
+  <label><input id="cam" type="checkbox"> {{f_cam}}</label>
+  <div class="grid g3">
+   <div><label for="corner">{{f_corner}}</label><select id="corner"><option value="br">{{c_br}}</option><option value="bl">{{c_bl}}</option><option value="tr">{{c_tr}}</option><option value="tl">{{c_tl}}</option></select></div>
+   <div><label for="psize">{{f_size}}</label><select id="psize"><option value="15">{{s_s}}</option><option value="22" selected>{{s_m}}</option><option value="32">{{s_l}}</option></select></div>
+   <div><label for="shape">{{f_shape}}</label><select id="shape"><option value="circle">{{sh_circle}}</option><option value="rect">{{sh_rect}}</option></select></div>
+  </div>
+ </fieldset>
+ <div class="row">
+  <button class="btn primary" id="start" type="button">{{start}}</button>
+  <button class="btn" id="pause" type="button" disabled>{{pause}}</button>
+  <button class="btn" id="stop" type="button" disabled>{{stop}}</button>
+  <button class="chip" id="demo" type="button">{{demo}}</button>
+  <b id="time" role="timer" dir="ltr">00:00</b>
+ </div>
+ <p class="small" id="msg" role="status" aria-live="polite"></p>
+ <p class="small" id="warn" role="status" aria-live="polite"></p>
+ <canvas id="cv" role="img" aria-label="{{preview}}" style="display:none;max-width:100%;max-height:60vh;height:auto;margin:auto;background:#000"></canvas>
+ <video id="live" muted autoplay playsinline aria-label="{{preview}}" style="display:none;width:100%;max-height:60vh;background:#000"></video>
+ <div id="result" hidden>
+  <h3>{{result_h}}</h3>
+  <video id="play" controls playsinline style="display:none;width:100%;max-height:60vh;background:#000"></video>
+  <audio id="aplay" controls style="display:none;width:100%"></audio>
+  <p class="small" id="info"></p>
+  <div class="row"><a class="btn primary" id="dl" download>{{download}}</a></div>
+ </div>
+ <p class="note">{{limits}}</p>
+ <p class="note">{{privacy}}</p>
+</section>

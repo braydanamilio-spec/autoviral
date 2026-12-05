@@ -1,0 +1,72 @@
+<style>
+.tm-stage{display:flex;justify-content:center;background:var(--inp);border:1px solid var(--bd);border-radius:var(--r);padding:8px;margin:10px 0}
+.tm-stage canvas{display:block;max-width:100%;max-height:70vh;width:auto;height:auto;touch-action:none;cursor:move}
+.tm-pv{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:8px 0}
+.tm-pv figure{margin:0;max-width:100%}.tm-pv canvas{display:block;max-width:100%;border-radius:8px}
+main.wrap .tm-pv figcaption{font-size:.8rem;color:var(--muted)}
+main.wrap .tm-c input[type=color]{padding:4px;height:44px}
+main.wrap .tm-check{display:flex;gap:8px;align-items:center}
+.tm-c fieldset{border:1px solid var(--bd);border-radius:var(--r);padding:8px 12px 12px;margin:12px 0;min-width:0}
+.tm-c [hidden]{display:none!important}
+</style>
+<section class="card tool tm-c">
+ <h2 class="sr">{{h1}}</h2>
+ <p class="err" id="unsup" role="alert" hidden>{{unsupported}}</p>
+ <div class="grid g3">
+  <div><label for="mode">{{f_size}}</label><select id="mode"><option value="yt">{{size_yt}}</option><option value="short">{{size_short}}</option></select></div>
+  <div><label for="preset">{{f_preset}}</label><select id="preset"><option value="left">{{pr_left}}</option><option value="band">{{pr_band}}</option><option value="centre">{{pr_centre}}</option><option value="panel">{{pr_panel}}</option><option value="number">{{pr_number}}</option></select></div>
+  <div><span class="lbl" aria-hidden="true">&nbsp;</span><button class="btn" type="button" id="apply">{{apply}}</button></div>
+ </div>
+ <div class="tm-stage"><canvas id="cv" width="1280" height="720" tabindex="0" role="application" aria-label="{{canvas_label}}"></canvas></div>
+ <p class="small">{{keys_hint}}</p>
+ <div class="row"><button class="btn primary" type="button" id="png">{{dl_png}}</button><span class="small" id="st" role="status" aria-live="polite"></span></div>
+ <div class="row" id="out"></div>
+ <fieldset><legend class="lbl">{{pv_h}}</legend>
+  <label class="tm-check"><input type="checkbox" id="guide" checked> {{guide}}</label>
+  <div class="tm-pv">
+   <figure><canvas id="pv0"></canvas><figcaption id="pc0">{{pv_large}}</figcaption></figure>
+   <figure><canvas id="pv1"></canvas><figcaption id="pc1">{{pv_list}}</figcaption></figure>
+   <figure><canvas id="pv2"></canvas><figcaption id="pc2">{{pv_small}}</figcaption></figure>
+  </div></fieldset>
+ <fieldset><legend class="lbl">{{bg_h}}</legend>
+  <div class="grid g3">
+   <div><label for="bgt">{{f_bgtype}}</label><select id="bgt"><option value="solid">{{bg_solid}}</option><option value="grad">{{bg_grad}}</option><option value="image">{{bg_image}}</option></select></div>
+   <div><label for="c1">{{f_c1}}</label><input type="color" id="c1" value="#1e1b4b"></div>
+   <div><label for="c2">{{f_c2}}</label><input type="color" id="c2" value="#0e7490"></div>
+   <div><label for="ang">{{f_angle}}</label><input type="range" id="ang" min="0" max="360" value="30"></div>
+   <div><label for="zoom">{{f_zoom}}</label><input type="range" id="zoom" min="100" max="300" value="100"></div>
+   <div><label for="px">{{f_posx}}</label><input type="range" id="px" min="0" max="100" value="50"></div>
+   <div><label for="py">{{f_posy}}</label><input type="range" id="py" min="0" max="100" value="50"></div>
+   <div><label for="dark">{{f_dark}}</label><input type="range" id="dark" min="0" max="90" value="0"></div>
+  </div>
+  <label for="bgfile">{{f_bgfile}}</label><input type="file" id="bgfile" accept="image/*">
+ </fieldset>
+ <fieldset><legend class="lbl">{{layers_h}}</legend>
+  <div class="row"><button class="btn sm" type="button" data-add="text">{{add_text}}</button><button class="btn sm" type="button" data-add="rect">{{add_rect}}</button><button class="btn sm" type="button" data-add="ellipse">{{add_ellipse}}</button><button class="btn sm" type="button" data-add="arrow">{{add_arrow}}</button></div>
+  <label for="imfile">{{f_imfile}}</label><input type="file" id="imfile" accept="image/*">
+  <label for="sel">{{f_layer}}</label><select id="sel"></select>
+  <div class="row"><button class="btn sm" type="button" id="up">{{up}}</button><button class="btn sm" type="button" id="down">{{down}}</button><button class="btn sm" type="button" id="del">{{del}}</button></div>
+  <p class="small" id="empty" hidden>{{no_layers}}</p>
+  <div id="props">
+   <div data-for="text"><label for="p_text">{{f_text}}</label><textarea id="p_text" dir="auto" rows="2" style="min-height:80px"></textarea></div>
+   <div class="grid g3">
+    <div data-for="text"><label for="p_font">{{f_font}}</label><select id="p_font"><option value="sans">{{font_sans}}</option><option value="condensed">{{font_cond}}</option><option value="serif">{{font_serif}}</option><option value="rounded">{{font_round}}</option><option value="mono">{{font_mono}}</option></select></div>
+    <div data-for="text"><label for="p_size">{{f_maxsize}}</label><input type="range" id="p_size" min="3" max="60"></div>
+    <div data-for="text"><label for="p_align">{{f_align}}</label><select id="p_align"><option value="left">{{al_left}}</option><option value="center">{{al_center}}</option><option value="right">{{al_right}}</option></select></div>
+    <div data-for="text"><label for="p_dir">{{f_dir}}</label><select id="p_dir"><option value="auto">{{dir_auto}}</option><option value="ltr">{{dir_ltr}}</option><option value="rtl">{{dir_rtl}}</option></select></div>
+    <div data-for="text rect ellipse arrow"><label for="p_color">{{f_color}}</label><input type="color" id="p_color"></div>
+    <div data-for="text"><label for="p_ow">{{f_outline}}</label><input type="range" id="p_ow" min="0" max="30"></div>
+    <div data-for="text"><label for="p_oc">{{f_outcolor}}</label><input type="color" id="p_oc"></div>
+    <div data-for="text"><label class="tm-check"><input type="checkbox" id="p_shadow"> {{f_shadow}}</label><label class="tm-check"><input type="checkbox" id="p_box"> {{f_box}}</label></div>
+    <div data-for="text"><label for="p_bc">{{f_boxcolor}}</label><input type="color" id="p_bc"></div>
+    <div data-for="text image rect ellipse arrow"><label for="p_w">{{f_width}}</label><input type="range" id="p_w" min="3" max="100"></div>
+    <div data-for="text rect ellipse arrow"><label for="p_h">{{f_height}}</label><input type="range" id="p_h" min="2" max="100"></div>
+    <div data-for="rect ellipse image arrow"><label for="p_op">{{f_opacity}}</label><input type="range" id="p_op" min="10" max="100"></div>
+    <div data-for="rect ellipse image arrow"><label for="p_rot">{{f_rotate}}</label><input type="range" id="p_rot" min="-180" max="180"></div>
+   </div>
+  </div>
+ </fieldset>
+ <p class="note" id="lim">{{limits}}</p>
+ <p class="note" id="noseg" hidden>{{no_segmenter}}</p>
+ <p class="note">{{privacy}}</p>
+</section>

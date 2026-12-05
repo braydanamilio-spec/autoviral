@@ -1,0 +1,183 @@
+{
+ "cat": "video",
+ "data": [],
+ "related": [],
+ "see_also": [
+  "subtitle-studio",
+  "speech-to-text"
+ ],
+ "lang": {
+  "en": {
+   "name": "Screen Recorder with webcam overlay",
+   "card": "Record your screen, a window or a tab with a webcam bubble and microphone, or just camera or mic. Free, no upload.",
+   "title": "Free Online Screen Recorder with Webcam (No Upload)",
+   "h1": "Screen Recorder",
+   "desc": "Record screen, window or tab with webcam picture-in-picture and microphone, then download WebM or MP4. Free, in your browser, nothing uploaded.",
+   "intro": "Record what is on your screen, add yourself in a corner and talk over it. The recording is made and saved on your device. Press Try an example to test it without any permission.",
+   "how": [
+    "Choose what to record: screen, camera only or microphone only.",
+    "For a screen recording, tick Webcam overlay if you want yourself in a corner, then pick corner, size and shape.",
+    "Press Start recording, choose the screen, window or tab, and allow the camera or microphone if asked.",
+    "Pause and resume when you need to, then press Stop.",
+    "Play the result and download it."
+   ],
+   "method": "The browser's screen capture and camera interfaces provide the pictures, and MediaRecorder encodes them. With a webcam overlay both pictures are drawn onto a canvas about 30 times a second, driven by a timer in a background worker rather than by screen refresh. When there is both microphone and shared audio, Web Audio mixes them into one track. The tool uses the first format the browser reports as supported, trying WebM before MP4.",
+   "faq": [
+    [
+     "Is my recording uploaded?",
+     "No. It stays in this page's memory until you download it. Closing the page discards it."
+    ],
+    [
+     "Why is there no system sound?",
+     "It depends on the browser, the operating system and what you choose in the sharing window. Look for a share audio option there. The tool warns you when no shared audio arrives."
+    ],
+    [
+     "Can I record on an iPhone or iPad?",
+     "Not the screen: those browsers do not offer screen capture to web pages. Camera and microphone modes can work if the browser supports recording."
+    ]
+   ],
+   "kw": "screen recorder online record screen with webcam record tab window microphone voice recorder camera recorder no upload"
+  },
+  "vi": {
+   "name": "Quay màn hình kèm webcam",
+   "card": "Quay màn hình, cửa sổ hoặc thẻ kèm khung webcam và micro, hoặc chỉ camera, chỉ micro. Miễn phí, không tải lên.",
+   "title": "Quay màn hình online miễn phí kèm webcam (không tải lên)",
+   "h1": "Quay màn hình",
+   "desc": "Quay màn hình, cửa sổ hoặc thẻ, chèn webcam và micro, rồi tải WebM hoặc MP4. Miễn phí, ngay trong trình duyệt, không tải gì lên.",
+   "intro": "Quay những gì trên màn hình, đặt hình của bạn ở một góc và thuyết minh. Bản ghi được tạo và lưu trên máy bạn. Bấm Thử ví dụ để kiểm tra mà không cần cấp quyền nào.",
+   "how": [
+    "Chọn thứ cần ghi: màn hình, chỉ camera hoặc chỉ micro.",
+    "Khi quay màn hình, tích Chèn webcam nếu muốn hiện mình ở một góc, rồi chọn góc, kích thước và hình dạng.",
+    "Bấm Bắt đầu ghi, chọn màn hình, cửa sổ hoặc thẻ, và cho phép camera hoặc micro nếu được hỏi.",
+    "Tạm dừng và tiếp tục khi cần, xong thì bấm Dừng.",
+    "Phát lại và tải bản ghi về."
+   ],
+   "method": "Giao diện chụp màn hình và camera của trình duyệt cung cấp hình ảnh, còn MediaRecorder mã hoá. Khi chèn webcam, hai hình được vẽ lên canvas khoảng 30 lần mỗi giây, điều khiển bằng bộ hẹn giờ trong worker nền thay vì theo nhịp làm mới màn hình. Khi có cả micro và âm thanh được chia sẻ, Web Audio trộn thành một rãnh. Công cụ dùng định dạng đầu tiên mà trình duyệt báo hỗ trợ, thử WebM trước MP4.",
+   "faq": [
+    [
+     "Bản ghi có bị tải lên không?",
+     "Không. Nó nằm trong bộ nhớ của trang cho đến khi bạn tải về. Đóng trang là mất."
+    ],
+    [
+     "Vì sao không có âm thanh hệ thống?",
+     "Tuỳ trình duyệt, hệ điều hành và lựa chọn của bạn trong cửa sổ chia sẻ. Hãy tìm tuỳ chọn chia sẻ âm thanh ở đó. Công cụ sẽ cảnh báo khi không nhận được âm thanh chia sẻ."
+    ],
+    [
+     "Có quay được trên iPhone, iPad không?",
+     "Không quay được màn hình: các trình duyệt đó không cho trang web chụp màn hình. Chế độ camera và micro có thể dùng nếu trình duyệt hỗ trợ ghi."
+    ]
+   ],
+   "kw": "quay màn hình online quay màn hình kèm webcam quay thẻ trình duyệt ghi âm micro quay camera screen recorder"
+  }
+ },
+ "ui": {
+  "en": {
+   "f_mode": "What to record",
+   "m_screen": "Screen, window or tab",
+   "m_camera": "Camera only",
+   "m_mic": "Microphone only",
+   "f_count": "Countdown (seconds)",
+   "cd_none": "None",
+   "f_micon": "Record microphone",
+   "f_sys": "Record screen or tab audio",
+   "f_cam": "Webcam overlay",
+   "f_corner": "Corner",
+   "c_br": "Bottom right",
+   "c_bl": "Bottom left",
+   "c_tr": "Top right",
+   "c_tl": "Top left",
+   "f_size": "Size",
+   "s_s": "Small",
+   "s_m": "Medium",
+   "s_l": "Large",
+   "f_shape": "Shape",
+   "sh_circle": "Circle",
+   "sh_rect": "Rectangle",
+   "start": "Start recording",
+   "pause": "Pause",
+   "resume": "Resume",
+   "stop": "Stop",
+   "demo": "Try an example",
+   "preview": "Live preview",
+   "result_h": "Your recording",
+   "download": "Download",
+   "r_info": "{fmt} · {mb} MB · {time}",
+   "asking": "Waiting for your choice and permission…",
+   "countdown": "Recording starts in {n}…",
+   "recording": "Recording…",
+   "paused": "Paused.",
+   "done": "Recording ready below.",
+   "cancelled": "Cancelled. Nothing was recorded.",
+   "demo_rec": "Recording the example for 4 seconds…",
+   "demo_text": "Example recording",
+   "w_nosys": "No screen or tab audio was shared, so the recording will not include it.",
+   "w_nomix": "This browser cannot mix audio, so only the microphone is recorded.",
+   "e_screen": "Screen sharing was cancelled or blocked. Press Start to try again; your system settings may also need to allow screen recording for this browser.",
+   "e_denied": "Camera or microphone access was blocked. Allow it in the browser's site settings, or untick that option.",
+   "e_nodev": "No camera or microphone was found. Connect one or untick that option.",
+   "e_start": "The recording could not start in this browser. Close other apps using the camera or microphone and try again.",
+   "e_rec": "The recorder reported an error and stopped.",
+   "e_empty": "The recording is empty. Try again and record for a few seconds.",
+   "u_rec": "This browser cannot record media (MediaRecorder is missing). Try a current version of another browser.",
+   "u_screen": "This browser cannot capture the screen. iPhone and iPad browsers do not offer it to web pages. Camera only and Microphone only may still work.",
+   "u_media": "This browser gives this page no access to a camera or microphone.",
+   "u_canvas": "This browser cannot record the webcam overlay. Untick it to record the screen alone.",
+   "limits": "Browser limits: screen capture is not available in iPhone and iPad browsers or in many other mobile browsers. Screen or tab audio depends on browser, operating system and what you share; some give none. The file format (WebM or MP4) depends on the browser, and some players cannot seek in a freshly recorded file. With a webcam overlay, a hidden or minimised tab may drop frames, so make a short test first. The whole recording is held in memory until you download it.",
+   "privacy": "Runs entirely in your browser. Nothing is uploaded; only your settings are remembered on this device."
+  },
+  "vi": {
+   "f_mode": "Ghi gì",
+   "m_screen": "Màn hình, cửa sổ hoặc thẻ",
+   "m_camera": "Chỉ camera",
+   "m_mic": "Chỉ micro",
+   "f_count": "Đếm ngược (giây)",
+   "cd_none": "Không",
+   "f_micon": "Ghi micro",
+   "f_sys": "Ghi âm thanh màn hình hoặc thẻ",
+   "f_cam": "Chèn webcam",
+   "f_corner": "Góc",
+   "c_br": "Dưới bên phải",
+   "c_bl": "Dưới bên trái",
+   "c_tr": "Trên bên phải",
+   "c_tl": "Trên bên trái",
+   "f_size": "Kích thước",
+   "s_s": "Nhỏ",
+   "s_m": "Vừa",
+   "s_l": "Lớn",
+   "f_shape": "Hình dạng",
+   "sh_circle": "Tròn",
+   "sh_rect": "Chữ nhật",
+   "start": "Bắt đầu ghi",
+   "pause": "Tạm dừng",
+   "resume": "Tiếp tục",
+   "stop": "Dừng",
+   "demo": "Thử ví dụ",
+   "preview": "Xem trước trực tiếp",
+   "result_h": "Bản ghi của bạn",
+   "download": "Tải về",
+   "r_info": "{fmt} · {mb} MB · {time}",
+   "asking": "Đang chờ bạn chọn và cấp quyền…",
+   "countdown": "Bắt đầu ghi sau {n}…",
+   "recording": "Đang ghi…",
+   "paused": "Đã tạm dừng.",
+   "done": "Bản ghi đã sẵn sàng bên dưới.",
+   "cancelled": "Đã huỷ. Chưa ghi gì.",
+   "demo_rec": "Đang ghi ví dụ trong 4 giây…",
+   "demo_text": "Bản ghi ví dụ",
+   "w_nosys": "Không có âm thanh màn hình hoặc thẻ nào được chia sẻ nên bản ghi sẽ không có.",
+   "w_nomix": "Trình duyệt này không trộn được âm thanh nên chỉ ghi micro.",
+   "e_screen": "Việc chia sẻ màn hình đã bị huỷ hoặc chặn. Bấm Bắt đầu để thử lại; có thể cần cho phép trình duyệt quay màn hình trong cài đặt hệ thống.",
+   "e_denied": "Quyền camera hoặc micro bị chặn. Hãy cho phép trong cài đặt trang của trình duyệt, hoặc bỏ tích tuỳ chọn đó.",
+   "e_nodev": "Không tìm thấy camera hoặc micro. Hãy kết nối thiết bị hoặc bỏ tích tuỳ chọn đó.",
+   "e_start": "Không bắt đầu ghi được trong trình duyệt này. Đóng ứng dụng khác đang dùng camera hoặc micro rồi thử lại.",
+   "e_rec": "Trình ghi báo lỗi và đã dừng.",
+   "e_empty": "Bản ghi trống. Hãy thử lại và ghi vài giây.",
+   "u_rec": "Trình duyệt này không ghi được phương tiện (thiếu MediaRecorder). Hãy thử phiên bản mới của trình duyệt khác.",
+   "u_screen": "Trình duyệt này không chụp được màn hình. Trình duyệt trên iPhone và iPad không cho trang web làm việc này. Chế độ Chỉ camera và Chỉ micro có thể vẫn dùng được.",
+   "u_media": "Trình duyệt này không cho trang truy cập camera hoặc micro.",
+   "u_canvas": "Trình duyệt này không ghi được khung webcam chèn. Bỏ tích để chỉ quay màn hình.",
+   "limits": "Giới hạn trình duyệt: không quay được màn hình trên trình duyệt iPhone, iPad và nhiều trình duyệt di động khác. Âm thanh màn hình hoặc thẻ tuỳ trình duyệt, hệ điều hành và thứ bạn chia sẻ; có nơi không có. Định dạng file (WebM hoặc MP4) tuỳ trình duyệt, và một số trình phát không tua được file vừa ghi. Khi chèn webcam, thẻ bị ẩn hoặc thu nhỏ có thể rớt khung hình, nên hãy ghi thử ngắn trước. Toàn bộ bản ghi nằm trong bộ nhớ cho đến khi bạn tải về.",
+   "privacy": "Chạy hoàn toàn trong trình duyệt. Không tải gì lên; chỉ cài đặt của bạn được nhớ trên máy này."
+  }
+ }
+}

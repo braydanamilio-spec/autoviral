@@ -33,6 +33,9 @@
   {"id": "subtitle-studio", "cat": "video", "icon": "captions", "tags": ["subtitles", "srt", "vtt", "ass", "whisper"], "status": "new", "rank": 20, "added": "2026-12-03", "est": 20, "offline": true, "signup": false, "next": ["speech-to-text", "script-to-video-studio"]},
   {"id": "image-compressor", "cat": "create", "icon": "image-down", "tags": ["image", "compress", "webp", "jpeg", "png"], "status": "new", "rank": 21, "added": "2026-12-03", "est": 10, "offline": true, "signup": false, "next": ["background-remover", "image-to-text"]},
   {"id": "pdf-toolkit", "cat": "create", "icon": "files", "tags": ["pdf", "merge", "split", "sign"], "status": "new", "rank": 22, "added": "2026-12-03", "est": 15, "offline": true, "signup": false, "next": ["image-compressor", "image-to-text"]},
-  {"id": "qr-code", "cat": "create", "icon": "qr-code", "tags": ["qr", "barcode", "scanner", "wifi"], "status": "new", "rank": 23, "added": "2026-12-03", "est": 5, "offline": true, "signup": false, "next": ["image-compressor", "pdf-toolkit"]}
+  {"id": "qr-code", "cat": "create", "icon": "qr-code", "tags": ["qr", "barcode", "scanner", "wifi"], "status": "new", "rank": 23, "added": "2026-12-03", "est": 5, "offline": true, "signup": false, "next": ["image-compressor", "pdf-toolkit"]},
+  {"id": "screen-recorder", "cat": "video", "icon": "clapperboard", "tags": ["screen", "recorder", "webcam", "microphone"], "status": "new", "rank": 30, "added": "2026-12-05", "est": 20, "offline": true, "signup": false, "next": ["subtitle-studio", "speech-to-text"]},
+  {"id": "thumbnail-maker", "cat": "video", "icon": "layout-dashboard", "tags": ["thumbnail", "youtube", "shorts", "image"], "status": "new", "rank": 24, "added": "2026-12-05", "est": 10, "offline": true, "signup": false, "next": ["image-compressor", "background-remover"]},
+  {"id": "vertical-clipper", "cat": "video", "icon": "clapperboard", "tags": ["video", "clips", "9:16", "captions", "srt"], "status": "new", "rank": 24, "added": "2026-12-05", "est": 20, "offline": true, "signup": false, "next": ["subtitle-studio", "speech-to-text"]}
  ]
 }
