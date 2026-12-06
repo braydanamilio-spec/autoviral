@@ -1,0 +1,275 @@
+{
+ "outro": {
+  "takeaway": "भरी विंडो में AI भूलता है।",
+  "action": "नया काम, नई चैट।",
+  "next": "AI एजेंट कैसे काम करता है?"
+ },
+ "lang": "hi",
+ "voice": "Lekha",
+ "series": "AI कदम दर कदम",
+ "ep": "एपिसोड 1",
+ "title": "लंबी चैट में AI क्यों भूलता है",
+ "steps": [
+  "समस्या",
+  "नोटपैड",
+  "सीमा",
+  "उपाय"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 नियम दिया,",
+    "AI फिर भी भूला?"
+   ],
+   "say": "1 नियम दिया, फिर भी AI भूला?",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "sub": "1 नियम दिया, फिर भी AI भूला?"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "आलस नहीं",
+   "sub": "जगह की सीमा है",
+   "say": "आलस नहीं, जगह की सीमा है।",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "नोटपैड",
+   "label": "मॉडल के पास बस यही है",
+   "sub": "याददाश्त नहीं",
+   "say": "मॉडल के पास याददाश्त नहीं, बस नोटपैड है।",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "ऐप हर बार पूरी चैट दोबारा भेजता है।",
+   "sub": "हर बार शून्य से",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "caption": "हर बार सब दोबारा",
+   "tone": "cyan",
+   "visual": {
+    "kind": "flowicons",
+    "nodes": [
+     {
+      "icon": "chat",
+      "label": "आपके संदेश"
+     },
+     {
+      "icon": "doc",
+      "label": "पूरी चैट"
+     },
+     {
+      "icon": "brain",
+      "label": "मॉडल पढ़ता है"
+     },
+     {
+      "icon": "file",
+      "label": "जवाब"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "सीमा",
+   "label": "नोटपैड का आकार: कॉन्टेक्स्ट विंडो",
+   "sub": "इनपुट और आउटपुट मिलाकर",
+   "say": "इस नोटपैड का आकार ही कॉन्टेक्स्ट विंडो है।",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "चैट बढ़ती है, तो नोटपैड भरता जाता है।",
+   "sub": "एक उदाहरण",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "caption": "नोटपैड भर रहा है",
+   "tone": "yellow",
+   "visual": {
+    "kind": "ctxgrid",
+    "label": "विंडो (उदाहरण)",
+    "cells": 60,
+    "segments": [
+     {
+      "label": "आपके नियम",
+      "count": 6,
+      "color": "cyan"
+     },
+     {
+      "label": "अब तक की चैट",
+      "count": 48,
+      "color": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "माना 2 लाख में 80 हज़ार भर चुके।",
+   "sub": "माना हुआ हिसाब",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "caption": "जवाब के लिए 1.2 लाख बचे",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "python3 -c \"print(200000 - 50000 - 30000)\""
+     },
+     {
+      "out": "120000"
+     },
+     {
+      "out": "# बचे टोकन: जवाब के लिए"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "भर जाए, तो?",
+   "sub": "नोटपैड की सीमा",
+   "say": "भर जाए, तो?",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "तब पुराना हिस्सा बाहर करना पड़ता है।",
+   "sub": "एक उदाहरण",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "caption": "पुराना हिस्सा बाहर",
+   "tone": "red",
+   "visual": {
+    "kind": "ctxgrid",
+    "label": "विंडो (उदाहरण)",
+    "cells": 60,
+    "drop": 20,
+    "drop_label": "बाहर",
+    "segments": [
+     {
+      "label": "सबसे पुराने",
+      "count": 20,
+      "color": "yellow"
+     },
+     {
+      "label": "नए",
+      "count": 40,
+      "color": "green"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 उपाय",
+   "items": [
+    "नया काम, नई चैट",
+    "सारांश लेकर चलें",
+    "ज़रूरी बात ऊपर"
+   ],
+   "sub": "उपाय 1",
+   "say": "पहला: हर नए काम की नई चैट खोलें।",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "दूसरा: सारांश लिखवाकर चिपकाएँ।",
+   "sub": "उपाय 2",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "caption": "सारांश माँगें, चिपकाएँ",
+   "tone": "green",
+   "visual": {
+    "kind": "chatui",
+    "msgs": [
+     {
+      "who": "user",
+      "text": "इस चैट का सारांश लिखो।"
+     },
+     {
+      "who": "ai",
+      "text": "लक्ष्य, फ़ैसले, फ़ाइलें, बाक़ी काम।"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 उपाय",
+   "items": [
+    "नया काम, नई चैट",
+    "सारांश लेकर चलें",
+    "ज़रूरी बात ऊपर"
+   ],
+   "sub": "उपाय 3",
+   "say": "तीसरा: मुख्य निर्देश सबसे ऊपर रखें।",
+   "src": "https://arxiv.org/abs/2307.03172"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "सार",
+   "items": [
+    "मॉडल को याद नहीं रहता",
+    "नोटपैड की सीमा है",
+    "नई चैट, सारांश"
+   ],
+   "sub": "सार",
+   "say": "सार: AI आलसी नहीं, नोटपैड भर जाता है।",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "अभी आज़माएँ",
+   "hint": "सारांश लें, नई चैट खोलें",
+   "sub": "अगला: AI एजेंट",
+   "say": "1 नियम भूला, क्योंकि नोटपैड भरा था। अभी करें: नई चैट खोलें।",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "runnable_code",
+  "pitfalls"
+ ],
+ "disclosure": "इस वीडियो में AI से बनी आवाज़ और कोड से बने दृश्य हैं; तथ्य दिए गए स्रोतों से जाँचे गए। अनुवाद की अभी किसी मूल हिन्दी भाषी ने समीक्षा नहीं की है।",
+ "sources": [
+  {
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "कॉन्टेक्स्ट विंडो वह अधिकतम टेक्स्ट है जिसे मॉडल देख सकता है; इनपुट और आउटपुट इसे साझा करते हैं"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "हर बारी पिछला पूरा इतिहास इनपुट के रूप में भेजा जाता है"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-02",
+   "claim": "Lost in the Middle: मॉडल बीच की तुलना में शुरू और अंत की जानकारी बेहतर इस्तेमाल करते हैं"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}
