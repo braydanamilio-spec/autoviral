@@ -12,6 +12,9 @@ for r, _, fs in os.walk(PUB):
         if f.endswith(".html") and s > 150 * 1024: big.append((s, p))
         if f.endswith((".png", ".jpg", ".jpeg", ".webp", ".mp4")) and s > 1.5e6: err.append("heavy media %s %.1fMB" % (p, s / 1e6))
 for s, p in sorted(big, reverse=True)[:10]: err.append("page over 150KB: %s (%.0fKB)" % (p, s / 1024))
+# early warning (annotation only): 85% of the size budget, and 17,000 of the 20,000 files Cloudflare Pages accepts
+if PUBLIC_MB * 0.85e6 < tot <= PUBLIC_MB * 1e6: print("::warning title=size budget close::public/ %.1f MB is over 85%% of the %d MB budget; see docs/HOSTING.md 'If the budget runs out'" % (tot / 1e6, PUBLIC_MB))
+if 17000 < count <= 19000: print("::warning title=file count close::public/ has %d files; Cloudflare Pages stops at 20,000 per deployment (docs/HOSTING.md)" % count)
 if tot > PUBLIC_MB * 1e6: err.append("public/ %.1fMB > %dMB" % (tot / 1e6, PUBLIC_MB))
 # Cloudflare Pages free: 20,000 files a deployment. Stop at 19,000 to leave room for the Pagefind index added after CI builds.
 if count > 19000: err.append("public/ has %d files > 19000" % count)

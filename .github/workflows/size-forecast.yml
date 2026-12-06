@@ -1,0 +1,40 @@
+name: size-forecast
+# Weekly: build the site as it will look when everything scheduled for the next 120 days is published, add the Pagefind index
+# and run the same budget gate (tests/check_budget.py). Catches the size / file-count ceiling months before a deploy fails.
+# Red -> one tracking issue. Free runner; nothing is deployed.
+on:
+  schedule: [{ cron: '43 4 * * 1' }]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/size-forecast.yml', 'tests/check_budget.py', 'tests/budget_limits.py']
+permissions: { contents: read }
+concurrency: { group: size-forecast, cancel-in-progress: false }
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: { contents: read, issues: write }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with: { python-version: '3.11', cache: pip, cache-dependency-path: site/requirements.txt }
+      - uses: ./.github/actions/apt-pw
+        with: { packages: 'fonts-noto-cjk fonts-dejavu-core' }
+      - run: pip install -q -r site/requirements.txt
+      - name: Build as of today + 120 days
+        run: |
+          export BUILD_NOW="$(date -u -d '+120 days' +%Y-%m-%dT%H:%M)"
+          echo "BUILD_NOW=$BUILD_NOW" >> "$GITHUB_STEP_SUMMARY"
+          python3 site/build.py
+      - name: Pagefind index (same version as site-deploy)
+        run: npx -y pagefind@1.6.0 --site site/public --output-subdir pagefind
+      - name: Budget gate on the forecast build (size, files, 25 MiB per file)
+        run: python3 tests/check_budget.py site/public
+      - name: Open or update the tracking issue
+        if: failure() && github.event_name != 'push'
+        env: { GH_TOKEN: "${{ github.token }}", URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" }
+        run: |
+          t="Size forecast over budget (120 days ahead)"
+          n=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$t\" in:title" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" -R "$GITHUB_REPOSITORY" --body "Failed again: $URL"; else gh issue create -R "$GITHUB_REPOSITORY" --title "$t" --body "The site built for +120 days breaks the size or file budget: $URL. Plan in docs/HOSTING.md 'If the budget runs out'."; fi

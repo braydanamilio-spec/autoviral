@@ -53,3 +53,13 @@ DNS: replace the apex CNAME with the old record `A 199.36.158.100` (proxied), af
 - minify-html: not adopted. Built HTML has no comments and ~0.05 MB of removable whitespace out of 41 MB; the rest would be quote/closing-tag removal for a few percent at the risk of seo_audit and Pagefind changes. Revisit only if the budget gets tight again.
 - Pagefind 1.3.0 -> 1.6.0 (d7d95074): CI green, live search works (en `prompt` 46 hits, vi `token` 35 hits).
 - axe-core 4.14.1: `site/qa/axe_report.mjs`, report only, runs in site-qa after the QA step (first report appears in the next site-qa run).
+
+## If the budget runs out (size forecast, 2026-12-06)
+Facts: Cloudflare Pages (production) has **no total-size limit**; its hard limits are 20,000 files per deployment and 25 MiB per file (`cf-pages.yml` stops at 20,000; `check_budget.py` at 19,000 files, which leaves room for the ~0.9k Pagefind files). The 200 MB `PUBLIC_MB` is our own budget (`tests/budget_limits.py`), kept so the Firebase fallback and deploy times stay small. The full schedule (BUILD_NOW=+120 days) is about 172-186 MB and ~14.6k files, so size is the closer ceiling, files second.
+Where the bytes are (CI build 74.5 MB): HTML 50.3 (68%, 15 languages x every page; inline SVG 4.3, head 3.9), PNG 7.8, SVG 4.5, md 3.4, xml 2.9, js 1.6. HTML scales with every new article, media does not.
+Early warning: `check_budget.py` prints a `::warning::` over 170 MB (85%) or 17,000 files; `size-forecast.yml` builds today+120 days with Pagefind every Monday and runs the same gate, opening an issue when it fails.
+Order of retreat, cheapest first (all free, none needs an account):
+1. Shrink the HTML: one shared inline-SVG sprite instead of repeated icons, less repeated head markup, no duplicated per-page JSON (each saves a few MB at full schedule).
+2. Move heavy static media (`img/fig` PNG, apps assets, already done for vendor libraries) to the existing media host `media.aistepguide.com` (media-deploy; `APPS_VENDOR_HOST` is the model). Pages there are a separate project with their own file budget.
+3. Convert remaining PNG/illustrations to WebP/AVIF (the budget gate already refuses media over 1.5 MB).
+4. Only with the owner's say-so: raise `PUBLIC_MB` (Pages itself would accept it) or put media in Cloudflare R2. Do not create the account from an agent; the owner does it, then record it in docs/PRIVATE-ACCOUNTS.md.
