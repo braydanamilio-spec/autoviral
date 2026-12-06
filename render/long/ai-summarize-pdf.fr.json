@@ -113,29 +113,20 @@
      "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
     },
     {
-     "v": "compare",
-     "say": "Selon la documentation, une requête accepte au plus 600 pages avec un modèle à fenêtre d'un million de tokens, et 100 pages avec une fenêtre de 200 mille. Les pages ne sont qu'une limite : des PDF denses peuvent remplir la fenêtre avant.",
+     "v": "points",
      "title": "LIMITES D'UNE REQUÊTE",
-     "left": {
-      "title": "Fenêtre de 200 mille",
-      "items": [
-       "Maximum 100 pages",
-       "Se remplit plus vite"
-      ]
-     },
-     "right": {
-      "title": "Fenêtre de 1 million",
-      "items": [
-       "Maximum 600 pages",
-       "Un PDF dense la remplit"
-      ]
-     },
-     "bad_left": false,
+     "items": [
+      "Maximum 100 pages",
+      "Se remplit plus vite",
+      "Maximum 600 pages",
+      "Un PDF dense la remplit"
+     ],
+     "say": "Selon la documentation, une requête accepte au plus 600 pages avec un modèle à fenêtre d'un million de tokens, et 100 pages avec une fenêtre de 200 mille. Les pages ne sont qu'une limite : des PDF denses peuvent remplir la fenêtre avant.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
      "beats": [
       "600",
       "100"
-     ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+     ]
     },
     {
      "v": "quote",
@@ -454,29 +445,20 @@
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "compare",
-     "say": "Soyons honnêtes sur ce que valent trois contrôles. Ils repèrent vite les erreurs évidentes et montrent si les citations sont réelles. Ils ne prouvent pas que les autres affirmations sont justes. Pour un contrat ou une étude médicale, lisez vous-même les pages clés.",
+     "v": "points",
      "title": "3 CONTRÔLES : UN ÉCHANTILLON, PAS UNE PREUVE",
-     "left": {
-      "title": "Ce que ça montre",
-      "items": [
-       "Les erreurs évidentes, vite",
-       "Si les citations sont réelles"
-      ]
-     },
-     "right": {
-      "title": "Ce que ça ne montre pas",
-      "items": [
-       "Que le reste est juste",
-       "Que rien d'important n'a été omis"
-      ]
-     },
-     "bad_left": false,
+     "items": [
+      "Les erreurs évidentes, vite",
+      "Si les citations sont réelles",
+      "Que le reste est juste",
+      "Que rien d'important n'a été omis"
+     ],
+     "say": "Soyons honnêtes sur ce que valent trois contrôles. Ils repèrent vite les erreurs évidentes et montrent si les citations sont réelles. Ils ne prouvent pas que les autres affirmations sont justes. Pour un contrat ou une étude médicale, lisez vous-même les pages clés.",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
      "beats": [
       "réelles",
       "prouvent"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+     ]
     }
    ]
   },

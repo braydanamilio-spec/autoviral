@@ -429,41 +429,20 @@
      }
     },
     {
-     "v": "terminal",
-     "say": "Testez en quelques minutes. Envoyez deux fois le même long prompt, à quelques secondes d'écart. Regardez les tokens lus au second appel. Si c'est zéro, comparez le début des deux prompts.",
+     "v": "flow",
      "title": "VÉRIFICATION EXPRESS",
      "nodes": [
       "Envoyer 2 fois",
       "Lire les tokens en cache",
       "Zéro ? Comparer le début"
      ],
-     "caption": "Au 2e appel, des tokens doivent être lus",
+     "say": "Testez en quelques minutes. Envoyez deux fois le même long prompt, à quelques secondes d'écart. Regardez les tokens lus au second appel. Si c'est zéro, comparez le début des deux prompts.",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
      "beats": [
       "Regardez",
       "Si c'est"
      ],
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
-     "term": {
-      "title": "zsh — test (exemple fictif)",
-      "cwd": "~/app",
-      "lines": [
-       {
-        "cmd": "./ask.sh \"Q1\" | jq .usage.cache_creation_input_tokens"
-       },
-       {
-        "out": "10000"
-       },
-       {
-        "cmd": "./ask.sh \"Q2\" | jq .usage.cache_read_input_tokens"
-       },
-       {
-        "out": "10000"
-       },
-       {
-        "out": "# zéro au 2e appel ? comparer les débuts"
-       }
-      ]
-     }
+     "caption": "Au 2e appel, des tokens doivent être lus"
     },
     {
      "v": "compare",

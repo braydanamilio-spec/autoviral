@@ -113,29 +113,20 @@
      "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
     },
     {
-     "v": "compare",
-     "say": "Menurut dokumentasi, satu permintaan menampung hingga 600 halaman pada model berjendela satu juta token, dan 100 halaman pada yang berjendela 200 ribu. Halaman hanyalah salah satu batas. PDF yang padat bisa memenuhi jendela lebih dulu.",
+     "v": "points",
      "title": "BATAS SATU PERMINTAAN",
-     "left": {
-      "title": "Jendela 200 ribu",
-      "items": [
-       "Hingga 100 halaman",
-       "Lebih cepat penuh"
-      ]
-     },
-     "right": {
-      "title": "Jendela 1 juta",
-      "items": [
-       "Hingga 600 halaman",
-       "PDF padat tetap memenuhinya"
-      ]
-     },
-     "bad_left": false,
+     "items": [
+      "Hingga 100 halaman",
+      "Lebih cepat penuh",
+      "Hingga 600 halaman",
+      "PDF padat tetap memenuhinya"
+     ],
+     "say": "Menurut dokumentasi, satu permintaan menampung hingga 600 halaman pada model berjendela satu juta token, dan 100 halaman pada yang berjendela 200 ribu. Halaman hanyalah salah satu batas. PDF yang padat bisa memenuhi jendela lebih dulu.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
      "beats": [
       "600",
       "100"
-     ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+     ]
     },
     {
      "v": "quote",
@@ -496,29 +487,20 @@
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "compare",
-     "say": "Jujurlah soal arti tiga pengecekan itu. Ia menangkap masalah yang kentara dengan cepat, dan menunjukkan apakah kutipannya nyata. Ia tidak bisa membuktikan klaim lainnya benar. Untuk kontrak atau makalah medis, baca sendiri halaman kuncinya.",
+     "v": "points",
      "title": "3 PENGECEKAN ADALAH SAMPEL, BUKAN BUKTI",
-     "left": {
-      "title": "Yang diberitahukan",
-      "items": [
-       "Kesalahan kentara, cepat",
-       "Apakah kutipan nyata"
-      ]
-     },
-     "right": {
-      "title": "Yang tak bisa",
-      "items": [
-       "Klaim lain pasti benar",
-       "Tak ada yang terlewat"
-      ]
-     },
-     "bad_left": false,
+     "items": [
+      "Kesalahan kentara, cepat",
+      "Apakah kutipan nyata",
+      "Klaim lain pasti benar",
+      "Tak ada yang terlewat"
+     ],
+     "say": "Jujurlah soal arti tiga pengecekan itu. Ia menangkap masalah yang kentara dengan cepat, dan menunjukkan apakah kutipannya nyata. Ia tidak bisa membuktikan klaim lainnya benar. Untuk kontrak atau makalah medis, baca sendiri halaman kuncinya.",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
      "beats": [
       "nyata",
       "membuktikan"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+     ]
     }
    ]
   },

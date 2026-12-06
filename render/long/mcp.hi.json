@@ -241,38 +241,20 @@
      "layer": "expert"
     },
     {
-     "v": "terminal",
-     "say": "ज़रूरत पड़ने पर क्लाइंट टूल के नाम और मानों के साथ tools/call भेजता है। उदाहरण में San Francisco का मौसम पूछने पर 68 डिग्री Fahrenheit मिलता है।",
+     "v": "flow",
      "title": "tools/call · 68°F",
      "nodes": [
       "टूल बुलाएँ",
       "मान भेजें",
       "नतीजा पाएँ"
      ],
-     "caption": "छोटा किया गया: San Francisco, 68°F",
+     "say": "ज़रूरत पड़ने पर क्लाइंट टूल के नाम और मानों के साथ tools/call भेजता है। उदाहरण में San Francisco का मौसम पूछने पर 68 डिग्री Fahrenheit मिलता है।",
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
      "beats": [
       "68"
      ],
-     "term": {
-      "title": "JSON-RPC",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "-> {\"id\": 3, \"method\": \"tools/call\","
-       },
-       {
-        "out": "   \"name\": \"weather_current\","
-       },
-       {
-        "out": "   \"location\": \"San Francisco\"}"
-       },
-       {
-        "out": "<- \"68°F, partly cloudy\""
-       }
-      ]
-     },
-     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
-     "layer": "expert"
+     "layer": "expert",
+     "caption": "छोटा किया गया: San Francisco, 68°F"
     },
     {
      "v": "quote",

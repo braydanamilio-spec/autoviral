@@ -113,29 +113,20 @@
      "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
     },
     {
-     "v": "compare",
-     "say": "Segundo a documentação, uma requisição aceita até 600 páginas num modelo com janela de um milhão de tokens, e 100 páginas num de 200 mil. Páginas são só um limite. PDFs densos podem encher a janela antes.",
+     "v": "points",
      "title": "LIMITES DE UMA REQUISIÇÃO",
-     "left": {
-      "title": "Janela de 200 mil",
-      "items": [
-       "Até 100 páginas",
-       "Enche mais cedo"
-      ]
-     },
-     "right": {
-      "title": "Janela de 1 milhão",
-      "items": [
-       "Até 600 páginas",
-       "PDF denso ainda enche"
-      ]
-     },
-     "bad_left": false,
+     "items": [
+      "Até 100 páginas",
+      "Enche mais cedo",
+      "Até 600 páginas",
+      "PDF denso ainda enche"
+     ],
+     "say": "Segundo a documentação, uma requisição aceita até 600 páginas num modelo com janela de um milhão de tokens, e 100 páginas num de 200 mil. Páginas são só um limite. PDFs densos podem encher a janela antes.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
      "beats": [
       "600",
       "100"
-     ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+     ]
     },
     {
      "v": "quote",
@@ -492,29 +483,20 @@
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "compare",
-     "say": "Seja honesto sobre o que três conferências significam. Elas pegam problemas óbvios rápido e mostram se as citações são reais. Não provam que as outras afirmações estão certas. Para um contrato ou um artigo médico, leia você mesmo as páginas-chave.",
+     "v": "points",
      "title": "3 CONFERÊNCIAS SÃO AMOSTRA, NÃO PROVA",
-     "left": {
-      "title": "O que ela diz",
-      "items": [
-       "Erros óbvios, rápido",
-       "Se as citações são reais"
-      ]
-     },
-     "right": {
-      "title": "O que ela não diz",
-      "items": [
-       "Que as outras afirmações estão certas",
-       "Que nada importante ficou de fora"
-      ]
-     },
-     "bad_left": false,
+     "items": [
+      "Erros óbvios, rápido",
+      "Se as citações são reais",
+      "Que as outras afirmações estão certas",
+      "Que nada importante ficou de fora"
+     ],
+     "say": "Seja honesto sobre o que três conferências significam. Elas pegam problemas óbvios rápido e mostram se as citações são reais. Não provam que as outras afirmações estão certas. Para um contrato ou um artigo médico, leia você mesmo as páginas-chave.",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
      "beats": [
       "reais",
       "provam"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+     ]
     }
    ]
   },

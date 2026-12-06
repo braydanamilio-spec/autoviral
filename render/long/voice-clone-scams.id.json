@@ -417,21 +417,21 @@
      "src": "https://www.ic3.gov/PSA/2025/PSA250515"
     },
     {
-     "v": "points",
-     "say": "Penelepon yang mengaku dari bank Anda diperlakukan sama. FBI menyarankan menutup telepon, mencari kontak resminya, lalu menelepon langsung.",
+     "v": "flow",
      "title": "SAMA UNTUK BANK PALSU",
-     "items": [
+     "nodes": [
       "Tutup telepon",
       "Cari nomornya",
       "Telepon langsung",
       "Abaikan nomor mereka"
      ],
+     "say": "Penelepon yang mengaku dari bank Anda diperlakukan sama. FBI menyarankan menutup telepon, mencari kontak resminya, lalu menelepon langsung.",
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "beats": [
       "menutup",
       "mencari",
       "langsung"
      ],
-     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "layer": "expert"
     },
     {

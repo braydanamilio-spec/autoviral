@@ -417,21 +417,21 @@
      "src": "https://www.ic3.gov/PSA/2025/PSA250515"
     },
     {
-     "v": "points",
-     "say": "Quien llame diciendo ser tu banco recibe el mismo trato. El FBI aconseja colgar, buscar el contacto y llamar directamente.",
+     "v": "flow",
      "title": "IGUAL CON UN FALSO BANCO",
-     "items": [
+     "nodes": [
       "Cuelga",
       "Busca el número",
       "Marca directo",
       "Ignora su número"
      ],
+     "say": "Quien llame diciendo ser tu banco recibe el mismo trato. El FBI aconseja colgar, buscar el contacto y llamar directamente.",
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "beats": [
       "colgar",
       "buscar",
       "directamente"
      ],
-     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "layer": "expert"
     },
     {

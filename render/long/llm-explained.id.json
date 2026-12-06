@@ -140,35 +140,20 @@
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
     },
     {
-     "v": "terminal",
-     "say": "Hitungan dengan asumsi yang jelas. Misalkan satu balasan panjangnya 300 token. Artinya ada 300 pilihan terpisah, dan tiap pilihan menilai seluruh daftar potongan yang dikenal model. Tidak ada langkah membuka buku rujukan.",
+     "v": "flow",
      "title": "HITUNGAN BERASUMSI",
      "nodes": [
       "Asumsi 300 token",
       "300 pilihan terpisah",
       "Tiap pilihan menilai seluruh daftar"
      ],
-     "caption": "Angka 300 hanyalah asumsi",
+     "say": "Hitungan dengan asumsi yang jelas. Misalkan satu balasan panjangnya 300 token. Artinya ada 300 pilihan terpisah, dan tiap pilihan menilai seluruh daftar potongan yang dikenal model. Tidak ada langkah membuka buku rujukan.",
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
      "beats": [
       "300",
       "pilihan"
      ],
-     "term": {
-      "title": "asumsi",
-      "cwd": "~",
-      "lines": [
-       {
-        "cmd": "panjang balasan = 300 token"
-       },
-       {
-        "out": "→ 300 pilihan terpisah"
-       },
-       {
-        "out": "tiap pilihan: menilai seluruh daftar"
-       }
-      ]
-     },
-     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+     "caption": "Angka 300 hanyalah asumsi"
     },
     {
      "v": "points",
@@ -385,15 +370,15 @@
      "layer": "expert"
     },
     {
-     "v": "stat",
+     "v": "quote",
+     "tag": "makalah Transformer: hanya attention",
+     "text": "2017 · makalah Transformer: hanya attention",
      "say": "Gagasan ini berasal dari makalah 2017 berjudul Attention Is All You Need. Makalah itu membuang recurrence sepenuhnya dan hanya mengandalkan attention.",
-     "value": "2017",
-     "label": "makalah Transformer: hanya attention",
+     "src": "https://arxiv.org/abs/1706.03762",
      "beats": [
       "2017",
       "attention"
      ],
-     "src": "https://arxiv.org/abs/1706.03762",
      "layer": "expert"
     }
    ]
@@ -587,29 +572,20 @@
      "layer": "expert"
     },
     {
-     "v": "compare",
-     "say": "Pelatihan mengubah perilaku, bukan sekadar ukuran. Dalam satu studi, penilai lebih menyukai model 1,3 miliar parameter yang disetel dengan umpan balik manusia daripada model mentah 175 miliar parameter.",
+     "v": "points",
      "title": "UKURAN ATAU PENYETELAN",
-     "left": {
-      "title": "Model mentah lebih besar",
-      "items": [
-       "175 miliar parameter",
-       "Kurang disukai"
-      ]
-     },
-     "right": {
-      "title": "Model kecil yang disetel",
-      "items": [
-       "1,3 miliar parameter",
-       "Lebih disukai"
-      ]
-     },
-     "bad_left": true,
+     "items": [
+      "175 miliar parameter",
+      "Kurang disukai",
+      "1,3 miliar parameter",
+      "Lebih disukai"
+     ],
+     "say": "Pelatihan mengubah perilaku, bukan sekadar ukuran. Dalam satu studi, penilai lebih menyukai model 1,3 miliar parameter yang disetel dengan umpan balik manusia daripada model mentah 175 miliar parameter.",
+     "src": "https://arxiv.org/abs/2203.02155",
      "beats": [
       "1,3",
       "175"
      ],
-     "src": "https://arxiv.org/abs/2203.02155",
      "layer": "expert"
     },
     {
@@ -624,15 +600,15 @@
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
     },
     {
-     "v": "stat",
+     "v": "quote",
+     "tag": "model yang disetel tetap membuat",
+     "text": "MASIH SALAH · model yang disetel tetap membuat kesalahan sederhana",
      "say": "Namun para penulis juga mencatat dengan jujur bahwa model yang disetel tetap membuat kesalahan sederhana. Penyetelan membuatnya lebih membantu, tetapi tidak menjadikannya sumber kebenaran.",
-     "value": "MASIH SALAH",
-     "label": "model yang disetel tetap membuat kesalahan sederhana",
+     "src": "https://arxiv.org/abs/2203.02155",
      "beats": [
       "kesalahan sederhana",
       "kebenaran"
      ],
-     "src": "https://arxiv.org/abs/2203.02155",
      "layer": "expert"
     }
    ]

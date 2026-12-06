@@ -126,28 +126,19 @@
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
-     "v": "compare",
-     "say": "Da la razón, no solo la regla. En vez de prohibir los puntos suspensivos, di que la respuesta la leerá en voz alta un sintetizador de voz.",
+     "v": "points",
      "title": "DA LA RAZÓN",
-     "left": {
-      "title": "Solo la regla",
-      "items": [
-       "NUNCA uses puntos suspensivos"
-      ]
-     },
-     "right": {
-      "title": "Con la razón",
-      "items": [
-       "Se leerá en voz alta",
-       "Los puntos no se pronuncian"
-      ]
-     },
-     "bad_left": true,
+     "items": [
+      "NUNCA uses puntos suspensivos",
+      "Se leerá en voz alta",
+      "Los puntos no se pronuncian"
+     ],
+     "say": "Da la razón, no solo la regla. En vez de prohibir los puntos suspensivos, di que la respuesta la leerá en voz alta un sintetizador de voz.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
      "beats": [
       "regla",
       "sintetizador"
-     ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+     ]
     },
     {
      "v": "quote",
@@ -679,22 +670,22 @@
      "layer": "expert"
     },
     {
-     "v": "points",
-     "say": "Lleva un pequeño registro de tu prompt. Cada línea tiene la fecha, el cambio, la nota y lo que aún falla. La próxima vez no adivinarás.",
+     "v": "flow",
      "title": "BITÁCORA DEL PROMPT",
-     "items": [
+     "nodes": [
       "Fecha",
       "Cambio",
       "Nota",
       "Aún falla"
      ],
+     "say": "Lleva un pequeño registro de tu prompt. Cada línea tiene la fecha, el cambio, la nota y lo que aún falla. La próxima vez no adivinarás.",
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
      "beats": [
       "fecha",
       "cambio",
       "nota",
       "falla"
-     ],
-     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+     ]
     }
    ]
   },

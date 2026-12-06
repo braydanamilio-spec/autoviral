@@ -417,21 +417,21 @@
      "src": "https://www.ic3.gov/PSA/2025/PSA250515"
     },
     {
-     "v": "points",
-     "say": "Nếu cuộc gọi tự xưng ngân hàng, cũng làm y vậy. FBI khuyên cúp máy, tự tra số liên hệ rồi gọi trực tiếp.",
+     "v": "flow",
      "title": "GIẢ NGÂN HÀNG CŨNG VẬY",
-     "items": [
+     "nodes": [
       "Cúp máy",
       "Tự tra số",
       "Gọi trực tiếp",
       "Không dùng số họ đưa"
      ],
+     "say": "Nếu cuộc gọi tự xưng ngân hàng, cũng làm y vậy. FBI khuyên cúp máy, tự tra số liên hệ rồi gọi trực tiếp.",
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "beats": [
       "cúp",
       "tra số",
       "trực tiếp"
      ],
-     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "layer": "expert"
     },
     {

@@ -122,31 +122,20 @@
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
-     "v": "compare",
-     "say": "Je konkreter und knapper, desto zuverlässiger folgt die KI. Konkret heißt: Du kannst es prüfen. Schreib: zwei Leerzeichen einrücken, nicht: Code ordentlich formatieren.",
+     "v": "points",
      "title": "VAGE ODER PRÜFBAR",
-     "left": {
-      "title": "Vage",
-      "items": [
-       "Code ordentlich formatieren",
-       "Änderungen gut testen",
-       "Dateien sauber ordnen"
-      ]
-     },
-     "right": {
-      "title": "Prüfbar",
-      "items": [
-       "2 Leerzeichen einrücken",
-       "Vorm Commit npm test",
-       "Handler in src/api/handlers/"
-      ]
-     },
+     "items": [
+      "Code ordentlich formatieren",
+      "Änderungen gut testen",
+      "Dateien sauber ordnen",
+      "2 Leerzeichen einrücken"
+     ],
+     "say": "Je konkreter und knapper, desto zuverlässiger folgt die KI. Konkret heißt: Du kannst es prüfen. Schreib: zwei Leerzeichen einrücken, nicht: Code ordentlich formatieren.",
+     "src": "https://code.claude.com/docs/en/memory",
      "beats": [
       "konkreter",
       "prüfen"
-     ],
-     "bad_left": true,
-     "src": "https://code.claude.com/docs/en/memory"
+     ]
     }
    ]
   },
@@ -219,39 +208,21 @@
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
-     "v": "terminal",
-     "say": "Als Nächstes: wo der Code in die Irre führt und welche Entscheidungen nirgends stehen. Ein Ordner wirkt ungenutzt, aber ein Cronjob ruft ihn auf. Geld in ganzen Cent. Tests brauchen die Beispieldatenbank.",
+     "v": "flow",
      "title": "BEISPIELDATEI: FALLEN",
      "nodes": [
       "Ordner wirkt ungenutzt",
       "Ganze Cent",
       "Beispieldatenbank"
      ],
-     "caption": "Jede Zeile verhindert einen Fehler",
+     "say": "Als Nächstes: wo der Code in die Irre führt und welche Entscheidungen nirgends stehen. Ein Ordner wirkt ungenutzt, aber ein Cronjob ruft ihn auf. Geld in ganzen Cent. Tests brauchen die Beispieldatenbank.",
+     "src": "https://code.claude.com/docs/en/best-practices",
      "beats": [
       "Ordner",
       "Cent",
       "Beispieldatenbank"
      ],
-     "term": {
-      "title": "Beispiel",
-      "cwd": "~/rezept-box",
-      "lines": [
-       {
-        "out": "# Stolperfallen"
-       },
-       {
-        "out": "- old_import/ wirkt ungenutzt, Cronjob ruft es auf"
-       },
-       {
-        "out": "- Geld ist Ganzzahl in Cent, nie Fließkomma"
-       },
-       {
-        "out": "- Tests brauchen die Beispiel-DB: siehe docs/dev.md"
-       }
-      ]
-     },
-     "src": "https://code.claude.com/docs/en/best-practices"
+     "caption": "Jede Zeile verhindert einen Fehler"
     }
    ]
   },

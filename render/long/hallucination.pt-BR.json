@@ -179,10 +179,11 @@
      "src": "https://arxiv.org/html/2509.04664v1"
     },
     {
-     "v": "stat",
+     "v": "quote",
+     "tag": "suposição: certo +1, erro −3, não sei",
+     "text": "25 − 225 = −200 · suposição: certo +1, erro −3, não sei 0",
      "say": "Agora mude a regra: cada erro custa 3 pontos. Chutar 100 perguntas ganha 25 pontos e perde 225. O total é menos 200. Agora o silêncio vence.",
-     "value": "25 − 225 = −200",
-     "label": "suposição: certo +1, erro −3, não sei 0",
+     "src": "https://arxiv.org/html/2509.04664v1",
      "beats": [
       "custa",
       "ganha",
@@ -190,7 +191,6 @@
       "menos",
       "silêncio"
      ],
-     "src": "https://arxiv.org/html/2509.04664v1",
      "layer": "expert"
     },
     {

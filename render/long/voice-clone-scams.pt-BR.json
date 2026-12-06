@@ -417,21 +417,21 @@
      "src": "https://www.ic3.gov/PSA/2025/PSA250515"
     },
     {
-     "v": "points",
-     "say": "Quem liga dizendo ser do seu banco recebe o mesmo tratamento. O FBI aconselha desligar, buscar o contato e ligar diretamente.",
+     "v": "flow",
      "title": "IGUAL PARA FALSO BANCO",
-     "items": [
+     "nodes": [
       "Desligue",
       "Busque o número",
       "Ligue direto",
       "Ignore o número deles"
      ],
+     "say": "Quem liga dizendo ser do seu banco recebe o mesmo tratamento. O FBI aconselha desligar, buscar o contato e ligar diretamente.",
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "beats": [
       "desligar",
       "buscar",
       "diretamente"
      ],
-     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "layer": "expert"
     },
     {

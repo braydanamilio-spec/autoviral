@@ -453,22 +453,22 @@
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
-     "v": "points",
-     "say": "Dua: identitas dan uang. NIK, nomor paspor, nomor kartu, dan nomor rekening bank. Tugas menulis, membuat kode, atau merencanakan apa pun tidak membutuhkannya, jadi tak ada alasan bagus untuk membagikannya.",
+     "v": "flow",
      "title": "BUTIR 2: IDENTITAS DAN UANG",
-     "items": [
+     "nodes": [
       "NIK atau nomor KTP",
       "Nomor paspor",
       "Nomor kartu",
       "Nomor rekening bank"
      ],
+     "say": "Dua: identitas dan uang. NIK, nomor paspor, nomor kartu, dan nomor rekening bank. Tugas menulis, membuat kode, atau merencanakan apa pun tidak membutuhkannya, jadi tak ada alasan bagus untuk membagikannya.",
+     "src": "https://support.google.com/gemini/answer/13594961",
      "beats": [
       "NIK",
       "paspor",
       "kartu",
       "rekening"
-     ],
-     "src": "https://support.google.com/gemini/answer/13594961"
+     ]
     },
     {
      "v": "compare",

@@ -126,28 +126,19 @@
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
-     "v": "compare",
-     "say": "Nenne den Grund, nicht nur die Regel. Statt Auslassungspunkte zu verbieten, sag, dass eine Sprachausgabe die Antwort vorlesen wird.",
+     "v": "points",
      "title": "DEN GRUND NENNEN",
-     "left": {
-      "title": "Nur die Regel",
-      "items": [
-       "NIE Auslassungspunkte"
-      ]
-     },
-     "right": {
-      "title": "Mit Grund",
-      "items": [
-       "Wird laut vorgelesen",
-       "Punkte sind nicht sprechbar"
-      ]
-     },
-     "bad_left": true,
+     "items": [
+      "NIE Auslassungspunkte",
+      "Wird laut vorgelesen",
+      "Punkte sind nicht sprechbar"
+     ],
+     "say": "Nenne den Grund, nicht nur die Regel. Statt Auslassungspunkte zu verbieten, sag, dass eine Sprachausgabe die Antwort vorlesen wird.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
      "beats": [
       "Regel",
       "Sprachausgabe"
-     ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+     ]
     },
     {
      "v": "quote",
@@ -679,22 +670,22 @@
      "layer": "expert"
     },
     {
-     "v": "points",
-     "say": "Führe ein kleines Protokoll zu deinem Prompt. Jede Zeile enthält Datum, Änderung, Punktzahl und was noch scheitert. So musst du später nicht raten.",
+     "v": "flow",
      "title": "PROMPT-PROTOKOLL",
-     "items": [
+     "nodes": [
       "Datum",
       "Änderung",
       "Punktzahl",
       "Noch offen"
      ],
+     "say": "Führe ein kleines Protokoll zu deinem Prompt. Jede Zeile enthält Datum, Änderung, Punktzahl und was noch scheitert. So musst du später nicht raten.",
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
      "beats": [
       "Datum",
       "Änderung",
       "Punktzahl",
       "scheitert"
-     ],
-     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+     ]
     }
    ]
   },

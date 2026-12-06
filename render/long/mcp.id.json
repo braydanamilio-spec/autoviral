@@ -241,38 +241,20 @@
      "layer": "expert"
     },
     {
-     "v": "terminal",
-     "say": "Saat dibutuhkan, client mengirim tools/call berisi nama alat dan argumennya. Di contoh itu, permintaan cuaca San Francisco menghasilkan 68 derajat Fahrenheit.",
+     "v": "flow",
      "title": "tools/call · 68°F",
      "nodes": [
       "Panggil alat",
       "Kirim argumen",
       "Terima hasil"
      ],
-     "caption": "Dipersingkat: San Francisco, 68°F",
+     "say": "Saat dibutuhkan, client mengirim tools/call berisi nama alat dan argumennya. Di contoh itu, permintaan cuaca San Francisco menghasilkan 68 derajat Fahrenheit.",
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
      "beats": [
       "68"
      ],
-     "term": {
-      "title": "JSON-RPC",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "→ {\"id\": 3, \"method\": \"tools/call\","
-       },
-       {
-        "out": "   \"name\": \"weather_current\","
-       },
-       {
-        "out": "   \"location\": \"San Francisco\"}"
-       },
-       {
-        "out": "← \"68°F, partly cloudy\""
-       }
-      ]
-     },
-     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
-     "layer": "expert"
+     "layer": "expert",
+     "caption": "Dipersingkat: San Francisco, 68°F"
     },
     {
      "v": "quote",

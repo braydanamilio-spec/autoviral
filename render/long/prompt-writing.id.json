@@ -126,28 +126,19 @@
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
-     "v": "compare",
-     "say": "Tambahkan alasannya, bukan hanya aturan. Daripada melarang elipsis, katakan bahwa jawabannya akan dibacakan oleh mesin suara.",
+     "v": "points",
      "title": "BERI ALASANNYA",
-     "left": {
-      "title": "Hanya aturan",
-      "items": [
-       "JANGAN pakai elipsis"
-      ]
-     },
-     "right": {
-      "title": "Dengan alasan",
-      "items": [
-       "Akan dibacakan",
-       "Elipsis tak bisa dibunyikan"
-      ]
-     },
-     "bad_left": true,
+     "items": [
+      "JANGAN pakai elipsis",
+      "Akan dibacakan",
+      "Elipsis tak bisa dibunyikan"
+     ],
+     "say": "Tambahkan alasannya, bukan hanya aturan. Daripada melarang elipsis, katakan bahwa jawabannya akan dibacakan oleh mesin suara.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
      "beats": [
       "aturan",
       "mesin suara"
-     ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+     ]
     },
     {
      "v": "quote",
@@ -679,22 +670,22 @@
      "layer": "expert"
     },
     {
-     "v": "points",
-     "say": "Buat catatan kecil untuk prompt Anda. Tiap baris berisi tanggal, perubahan, skor, dan apa yang masih gagal. Lain kali, Anda tak perlu menebak.",
+     "v": "flow",
      "title": "CATATAN PROMPT",
-     "items": [
+     "nodes": [
       "Tanggal",
       "Perubahan",
       "Skor",
       "Masih gagal"
      ],
+     "say": "Buat catatan kecil untuk prompt Anda. Tiap baris berisi tanggal, perubahan, skor, dan apa yang masih gagal. Lain kali, Anda tak perlu menebak.",
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
      "beats": [
       "tanggal",
       "perubahan",
       "skor",
       "gagal"
-     ],
-     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+     ]
     }
    ]
   },

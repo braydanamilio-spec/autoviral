@@ -113,29 +113,20 @@
      "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
     },
     {
-     "v": "compare",
+     "v": "points",
      "title": "1回のリクエストの上限",
-     "left": {
-      "title": "20万トークンの窓",
-      "items": [
-       "最大100ページ",
-       "早く埋まる"
-      ]
-     },
-     "right": {
-      "title": "100万トークンの窓",
-      "items": [
-       "最大600ページ",
-       "密なPDFは埋まる"
-      ]
-     },
-     "bad_left": false,
+     "items": [
+      "最大100ページ",
+      "早く埋まる",
+      "最大600ページ",
+      "密なPDFは埋まる"
+     ],
      "say": "ドキュメントによると、1回のリクエストで扱えるのは、100万トークンの窓のモデルなら最大600ページ、20万トークンの窓なら100ページです。ただし、ページ数は上限の1つにすぎません。文字の詰まったPDFは、先に窓を埋めてしまいます。",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
      "beats": [
       "600ページ",
       "100ページ"
-     ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+     ]
     },
     {
      "v": "quote",
@@ -489,29 +480,20 @@
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "compare",
+     "v": "points",
      "title": "3つの確認は見本であって証明ではない",
-     "left": {
-      "title": "わかること",
-      "items": [
-       "明らかな誤りが早く見える",
-       "引用が本物か"
-      ]
-     },
-     "right": {
-      "title": "わからないこと",
-      "items": [
-       "ほかの主張が全部正しいか",
-       "大事な内容の漏れ"
-      ]
-     },
-     "bad_left": false,
+     "items": [
+      "明らかな誤りが早く見える",
+      "引用が本物か",
+      "ほかの主張が全部正しいか",
+      "大事な内容の漏れ"
+     ],
      "say": "3つの確認が何を意味するか、正直に言います。明らかな問題は早く見つかり、引用が本物かどうかもわかります。でも、残りの主張が正しいことは、証明できません。契約書や医学論文なら、重要なページは自分で読みましょう。",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
      "beats": [
       "明らかな問題",
       "証明"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+     ]
     }
    ]
   },

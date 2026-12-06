@@ -126,28 +126,19 @@
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
-     "v": "compare",
-     "say": "Thêm lý do, đừng chỉ ra lệnh. Thay vì cấm dấu ba chấm, hãy nói: câu trả lời sẽ được máy đọc thành tiếng.",
+     "v": "points",
      "title": "THÊM LÝ DO",
-     "left": {
-      "title": "Chỉ ra lệnh",
-      "items": [
-       "Cấm dấu ba chấm"
-      ]
-     },
-     "right": {
-      "title": "Kèm lý do",
-      "items": [
-       "Máy sẽ đọc thành tiếng",
-       "Nó không đọc được dấu đó"
-      ]
-     },
-     "bad_left": true,
+     "items": [
+      "Cấm dấu ba chấm",
+      "Máy sẽ đọc thành tiếng",
+      "Nó không đọc được dấu đó"
+     ],
+     "say": "Thêm lý do, đừng chỉ ra lệnh. Thay vì cấm dấu ba chấm, hãy nói: câu trả lời sẽ được máy đọc thành tiếng.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
      "beats": [
       "ra lệnh",
       "máy"
-     ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+     ]
     },
     {
      "v": "quote",
@@ -679,22 +670,22 @@
      "layer": "expert"
     },
     {
-     "v": "points",
-     "say": "Giữ một cuốn sổ nhỏ cho lời nhắc. Mỗi dòng ghi ngày, thay đổi, điểm số, và lỗi còn lại. Lần sau bạn không phải đoán.",
+     "v": "flow",
      "title": "SỔ THEO DÕI",
-     "items": [
+     "nodes": [
       "Ngày",
       "Thay đổi",
       "Điểm số",
       "Lỗi còn lại"
      ],
+     "say": "Giữ một cuốn sổ nhỏ cho lời nhắc. Mỗi dòng ghi ngày, thay đổi, điểm số, và lỗi còn lại. Lần sau bạn không phải đoán.",
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
      "beats": [
       "ngày",
       "thay đổi",
       "điểm",
       "lỗi"
-     ],
-     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+     ]
     }
    ]
   },

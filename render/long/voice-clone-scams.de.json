@@ -417,21 +417,21 @@
      "src": "https://www.ic3.gov/PSA/2025/PSA250515"
     },
     {
-     "v": "points",
-     "say": "Für angebliche Bankanrufe gilt dasselbe. Das FBI rät zum Auflegen, zum Nachschlagen des Kontakts und dazu, direkt anzurufen.",
+     "v": "flow",
      "title": "AUCH BEI FALSCHEN BANKEN",
-     "items": [
+     "nodes": [
       "Auflegen",
       "Nummer nachschlagen",
       "Direkt anrufen",
       "Ihre Nummer ignorieren"
      ],
+     "say": "Für angebliche Bankanrufe gilt dasselbe. Das FBI rät zum Auflegen, zum Nachschlagen des Kontakts und dazu, direkt anzurufen.",
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "beats": [
       "Auflegen",
       "Nachschlagen",
       "direkt"
      ],
-     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "layer": "expert"
     },
     {

@@ -122,31 +122,20 @@
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
-     "v": "compare",
-     "say": "The more specific and concise, the more consistently the AI follows it. Specific means you can check it. Say use two-space indentation, not format code properly.",
+     "v": "points",
      "title": "VAGUE VS CHECKABLE",
-     "left": {
-      "title": "Vague",
-      "items": [
-       "Format code properly",
-       "Test your changes",
-       "Keep files organized"
-      ]
-     },
-     "right": {
-      "title": "Checkable",
-      "items": [
-       "Use 2-space indentation",
-       "Run npm test before committing",
-       "API handlers live in src/api/handlers/"
-      ]
-     },
-     "bad_left": true,
+     "items": [
+      "Format code properly",
+      "Test your changes",
+      "Keep files organized",
+      "Use 2-space indentation"
+     ],
+     "say": "The more specific and concise, the more consistently the AI follows it. Specific means you can check it. Say use two-space indentation, not format code properly.",
+     "src": "https://code.claude.com/docs/en/memory",
      "beats": [
       "specific",
       "check"
-     ],
-     "src": "https://code.claude.com/docs/en/memory"
+     ]
     }
    ]
   },
@@ -219,39 +208,21 @@
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
-     "v": "terminal",
-     "say": "Next, where the code misleads, and decisions it never states. A folder that looks unused, but a cron job calls it. Money in whole cents. Tests need the sample database.",
+     "v": "flow",
      "title": "EXAMPLE FILE: TRAPS",
      "nodes": [
       "Unused-looking folder",
       "Whole cents",
       "Sample database"
      ],
-     "caption": "Each line avoids a mistake",
+     "say": "Next, where the code misleads, and decisions it never states. A folder that looks unused, but a cron job calls it. Money in whole cents. Tests need the sample database.",
+     "src": "https://code.claude.com/docs/en/best-practices",
      "beats": [
       "folder",
       "cents",
       "database"
      ],
-     "term": {
-      "title": "example",
-      "cwd": "~/recipe-box",
-      "lines": [
-       {
-        "out": "# Gotchas"
-       },
-       {
-        "out": "- old_import/ looks unused, cron calls it"
-       },
-       {
-        "out": "- Money is integer cents, never floats"
-       },
-       {
-        "out": "- Tests need the sample DB: see docs/dev.md"
-       }
-      ]
-     },
-     "src": "https://code.claude.com/docs/en/best-practices"
+     "caption": "Each line avoids a mistake"
     }
    ]
   },

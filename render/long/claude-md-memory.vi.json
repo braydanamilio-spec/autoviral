@@ -122,31 +122,20 @@
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
-     "v": "compare",
-     "say": "Càng cụ thể và ngắn gọn, AI càng làm theo đều đặn. Cụ thể nghĩa là kiểm tra được. Hãy viết thụt hai dấu cách, đừng viết định dạng cho đẹp.",
+     "v": "points",
      "title": "MƠ HỒ VÀ KIỂM TRA ĐƯỢC",
-     "left": {
-      "title": "Mơ hồ",
-      "items": [
-       "Định dạng mã cho đẹp",
-       "Hãy thử các thay đổi",
-       "Giữ tệp gọn gàng"
-      ]
-     },
-     "right": {
-      "title": "Kiểm tra được",
-      "items": [
-       "Thụt đầu dòng 2 dấu cách",
-       "Chạy kiểm thử trước khi gửi lên",
-       "Đoạn xử lý API nằm ở một thư mục riêng"
-      ]
-     },
-     "bad_left": true,
+     "items": [
+      "Định dạng mã cho đẹp",
+      "Hãy thử các thay đổi",
+      "Giữ tệp gọn gàng",
+      "Thụt đầu dòng 2 dấu cách"
+     ],
+     "say": "Càng cụ thể và ngắn gọn, AI càng làm theo đều đặn. Cụ thể nghĩa là kiểm tra được. Hãy viết thụt hai dấu cách, đừng viết định dạng cho đẹp.",
+     "src": "https://code.claude.com/docs/en/memory",
      "beats": [
       "cụ thể",
       "kiểm tra"
-     ],
-     "src": "https://code.claude.com/docs/en/memory"
+     ]
     }
    ]
   },
@@ -219,39 +208,21 @@
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
-     "v": "terminal",
-     "say": "Tiếp theo là chỗ mã gây hiểu nhầm, và quyết định mã không nói. Một thư mục trông bỏ đi nhưng tác vụ định kỳ vẫn gọi. Tiền lưu bằng số xu nguyên. Kiểm thử cần cơ sở dữ liệu mẫu.",
+     "v": "flow",
      "title": "TỆP MẪU: BẪY VÀ QUYẾT ĐỊNH",
      "nodes": [
       "Thư mục trông bỏ đi",
       "Số xu nguyên",
       "Cơ sở dữ liệu mẫu"
      ],
-     "caption": "Mỗi dòng tránh một lỗi",
+     "say": "Tiếp theo là chỗ mã gây hiểu nhầm, và quyết định mã không nói. Một thư mục trông bỏ đi nhưng tác vụ định kỳ vẫn gọi. Tiền lưu bằng số xu nguyên. Kiểm thử cần cơ sở dữ liệu mẫu.",
+     "src": "https://code.claude.com/docs/en/best-practices",
      "beats": [
       "thư mục",
       "xu",
       "cơ sở dữ liệu"
      ],
-     "term": {
-      "title": "ví dụ minh họa",
-      "cwd": "~/recipe-box",
-      "lines": [
-       {
-        "out": "# Gotchas"
-       },
-       {
-        "out": "- old_import/ trông bỏ đi, cron vẫn gọi"
-       },
-       {
-        "out": "- Tiền là số xu nguyên, không dùng số thực"
-       },
-       {
-        "out": "- Test cần DB mẫu: xem docs/dev.md"
-       }
-      ]
-     },
-     "src": "https://code.claude.com/docs/en/best-practices"
+     "caption": "Mỗi dòng tránh một lỗi"
     }
    ]
   },

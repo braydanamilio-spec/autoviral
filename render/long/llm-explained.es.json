@@ -187,35 +187,20 @@
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
     },
     {
-     "v": "terminal",
-     "say": "Un cálculo con supuesto declarado. Digamos que una respuesta mide 300 tokens. Son 300 elecciones separadas, y cada una puntúa toda la lista de piezas que el modelo conoce. En ese ciclo nadie abre un libro de consulta.",
+     "v": "flow",
      "title": "UN CÁLCULO SUPUESTO",
      "nodes": [
       "Supón 300 tokens",
       "300 elecciones",
       "Cada una puntúa la lista"
      ],
-     "caption": "El 300 es un supuesto",
+     "say": "Un cálculo con supuesto declarado. Digamos que una respuesta mide 300 tokens. Son 300 elecciones separadas, y cada una puntúa toda la lista de piezas que el modelo conoce. En ese ciclo nadie abre un libro de consulta.",
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
      "beats": [
       "300",
       "elecciones"
      ],
-     "term": {
-      "title": "supuesto",
-      "cwd": "~",
-      "lines": [
-       {
-        "cmd": "largo de la respuesta = 300 tokens"
-       },
-       {
-        "out": "→ 300 elecciones separadas"
-       },
-       {
-        "out": "cada una: puntúa toda la lista"
-       }
-      ]
-     },
-     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+     "caption": "El 300 es un supuesto"
     },
     {
      "v": "points",
@@ -432,15 +417,15 @@
      "layer": "expert"
     },
     {
-     "v": "stat",
+     "v": "quote",
+     "tag": "el artículo del Transformer: solo",
+     "text": "2017 · el artículo del Transformer: solo atención",
      "say": "La idea viene de un artículo de 2017 titulado Attention Is All You Need. Eliminó por completo la recurrencia y se apoyó solo en la atención.",
-     "value": "2017",
-     "label": "el artículo del Transformer: solo atención",
+     "src": "https://arxiv.org/abs/1706.03762",
      "beats": [
       "2017",
       "atención"
      ],
-     "src": "https://arxiv.org/abs/1706.03762",
      "layer": "expert"
     }
    ]
@@ -633,29 +618,20 @@
      "layer": "expert"
     },
     {
-     "v": "compare",
-     "say": "Entrenar cambia el comportamiento, no solo el tamaño. En un estudio, los evaluadores prefirieron un modelo de 1300 millones de parámetros afinado con retroalimentación humana antes que uno crudo de 175 mil millones.",
+     "v": "points",
      "title": "TAMAÑO O AFINADO",
-     "left": {
-      "title": "Modelo crudo más grande",
-      "items": [
-       "175 mil millones de parámetros",
-       "Menos preferido"
-      ]
-     },
-     "right": {
-      "title": "Modelo afinado más pequeño",
-      "items": [
-       "1300 millones de parámetros",
-       "Más preferido"
-      ]
-     },
-     "bad_left": true,
+     "items": [
+      "175 mil millones de parámetros",
+      "Menos preferido",
+      "1300 millones de parámetros",
+      "Más preferido"
+     ],
+     "say": "Entrenar cambia el comportamiento, no solo el tamaño. En un estudio, los evaluadores prefirieron un modelo de 1300 millones de parámetros afinado con retroalimentación humana antes que uno crudo de 175 mil millones.",
+     "src": "https://arxiv.org/abs/2203.02155",
      "beats": [
       "1300",
       "175"
      ],
-     "src": "https://arxiv.org/abs/2203.02155",
      "layer": "expert"
     },
     {
@@ -670,15 +646,15 @@
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
     },
     {
-     "v": "stat",
+     "v": "quote",
+     "tag": "los modelos afinados aún cometen",
+     "text": "SIGUE FALLANDO · los modelos afinados aún cometen errores simples",
      "say": "Aun así, los autores aclaran con honestidad que el modelo afinado todavía comete errores simples. Afinar lo hizo más útil, pero no lo convirtió en una fuente de verdad.",
-     "value": "SIGUE FALLANDO",
-     "label": "los modelos afinados aún cometen errores simples",
+     "src": "https://arxiv.org/abs/2203.02155",
      "beats": [
       "errores simples",
       "verdad"
      ],
-     "src": "https://arxiv.org/abs/2203.02155",
      "layer": "expert"
     }
    ]

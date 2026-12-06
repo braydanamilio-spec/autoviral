@@ -113,29 +113,20 @@
      "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
     },
     {
-     "v": "compare",
-     "say": "Theo tài liệu, một yêu cầu nhận tối đa 600 trang với mô hình cửa sổ một triệu token, và 100 trang với mô hình 200 nghìn. Trang chỉ là một giới hạn. PDF dày chữ có thể đầy cửa sổ trước.",
+     "v": "points",
      "title": "GIỚI HẠN CỦA MỘT YÊU CẦU",
-     "left": {
-      "title": "Cửa sổ 200 nghìn",
-      "items": [
-       "Tối đa 100 trang",
-       "Dễ đầy sớm"
-      ]
-     },
-     "right": {
-      "title": "Cửa sổ 1 triệu",
-      "items": [
-       "Tối đa 600 trang",
-       "PDF dày vẫn đầy"
-      ]
-     },
-     "bad_left": false,
+     "items": [
+      "Tối đa 100 trang",
+      "Dễ đầy sớm",
+      "Tối đa 600 trang",
+      "PDF dày vẫn đầy"
+     ],
+     "say": "Theo tài liệu, một yêu cầu nhận tối đa 600 trang với mô hình cửa sổ một triệu token, và 100 trang với mô hình 200 nghìn. Trang chỉ là một giới hạn. PDF dày chữ có thể đầy cửa sổ trước.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
      "beats": [
       "600",
       "100"
-     ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+     ]
     },
     {
      "v": "quote",
@@ -496,29 +487,20 @@
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "compare",
-     "say": "Hãy thật thà về ý nghĩa của ba lần kiểm. Chúng bắt lỗi rõ ràng nhanh, và cho biết trích dẫn có thật không. Chúng không chứng minh các ý còn lại đúng. Với hợp đồng hay bài y khoa, hãy tự đọc các trang chính.",
+     "v": "points",
      "title": "3 LẦN KIỂM LÀ MẪU, KHÔNG PHẢI BẰNG CHỨNG",
-     "left": {
-      "title": "Cho bạn biết",
-      "items": [
-       "Bắt lỗi rõ nhanh",
-       "Trích dẫn thật hay bịa"
-      ]
-     },
-     "right": {
-      "title": "Không cho biết",
-      "items": [
-       "Các ý còn lại đều đúng",
-       "Không sót ý quan trọng"
-      ]
-     },
-     "bad_left": false,
+     "items": [
+      "Bắt lỗi rõ nhanh",
+      "Trích dẫn thật hay bịa",
+      "Các ý còn lại đều đúng",
+      "Không sót ý quan trọng"
+     ],
+     "say": "Hãy thật thà về ý nghĩa của ba lần kiểm. Chúng bắt lỗi rõ ràng nhanh, và cho biết trích dẫn có thật không. Chúng không chứng minh các ý còn lại đúng. Với hợp đồng hay bài y khoa, hãy tự đọc các trang chính.",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
      "beats": [
       "thật",
       "chứng minh"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+     ]
     }
    ]
   },

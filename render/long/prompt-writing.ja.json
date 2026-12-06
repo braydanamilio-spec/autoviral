@@ -131,28 +131,19 @@
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
-     "v": "compare",
-     "say": "ルールだけでなく理由も添えます。省略記号を禁じる代わりに、回答は音声エンジンで読み上げられる、と伝えます。",
+     "v": "points",
      "title": "理由を伝える",
-     "left": {
-      "title": "ルールだけ",
-      "items": [
-       "省略記号は絶対禁止"
-      ]
-     },
-     "right": {
-      "title": "理由つき",
-      "items": [
-       "回答は読み上げられる",
-       "省略記号は発音できない"
-      ]
-     },
-     "bad_left": true,
+     "items": [
+      "省略記号は絶対禁止",
+      "回答は読み上げられる",
+      "省略記号は発音できない"
+     ],
+     "say": "ルールだけでなく理由も添えます。省略記号を禁じる代わりに、回答は音声エンジンで読み上げられる、と伝えます。",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
      "beats": [
       "ルールだけで",
       "音声エンジン"
-     ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+     ]
     },
     {
      "v": "quote",
@@ -684,22 +675,22 @@
      "layer": "expert"
     },
     {
-     "v": "points",
-     "say": "プロンプトの小さな記録をつけましょう。各行に日付、変更点、点数、まだ失敗する点を書けば、次は当て推量をせずに済みます。",
+     "v": "flow",
      "title": "プロンプトの記録",
-     "items": [
+     "nodes": [
       "日付",
       "変更点",
       "点数",
       "未解決の失敗"
      ],
+     "say": "プロンプトの小さな記録をつけましょう。各行に日付、変更点、点数、まだ失敗する点を書けば、次は当て推量をせずに済みます。",
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
      "beats": [
       "日付",
       "変更点",
       "点数",
       "失敗する"
-     ],
-     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+     ]
     }
    ]
   },

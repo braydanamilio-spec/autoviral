@@ -140,35 +140,20 @@
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
     },
     {
-     "v": "terminal",
-     "say": "Eine Rechnung mit offener Annahme. Eine Antwort habe 300 Tokens. Das sind 300 einzelne Auswahlschritte, und jeder bewertet die ganze Liste bekannter Stücke. Nirgends schlägt das Modell in einem Buch nach.",
+     "v": "flow",
      "title": "ANGENOMMENE RECHNUNG",
      "nodes": [
       "300 Tokens angenommen",
       "300 Einzelschritte",
       "Jeder bewertet alles"
      ],
-     "caption": "Die 300 sind angenommen",
+     "say": "Eine Rechnung mit offener Annahme. Eine Antwort habe 300 Tokens. Das sind 300 einzelne Auswahlschritte, und jeder bewertet die ganze Liste bekannter Stücke. Nirgends schlägt das Modell in einem Buch nach.",
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
      "beats": [
       "300",
       "Auswahl"
      ],
-     "term": {
-      "title": "Annahme",
-      "cwd": "~",
-      "lines": [
-       {
-        "cmd": "Antwortlänge = 300 Tokens"
-       },
-       {
-        "out": "→ 300 einzelne Auswahlschritte"
-       },
-       {
-        "out": "jeder: bewertet die ganze Liste"
-       }
-      ]
-     },
-     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+     "caption": "Die 300 sind angenommen"
     },
     {
      "v": "points",
@@ -385,15 +370,15 @@
      "layer": "expert"
     },
     {
-     "v": "stat",
+     "v": "quote",
+     "tag": "das Transformer-Paper: nur",
+     "text": "2017 · das Transformer-Paper: nur Aufmerksamkeit",
      "say": "Die Idee stammt aus einem Paper von 2017 mit dem Titel »Attention Is All You Need«. Es verzichtete ganz auf Rekurrenz und setzte allein auf Aufmerksamkeit.",
-     "value": "2017",
-     "label": "das Transformer-Paper: nur Aufmerksamkeit",
+     "src": "https://arxiv.org/abs/1706.03762",
      "beats": [
       "2017",
       "Aufmerksamkeit"
      ],
-     "src": "https://arxiv.org/abs/1706.03762",
      "layer": "expert"
     }
    ]
@@ -587,29 +572,20 @@
      "layer": "expert"
     },
     {
-     "v": "compare",
-     "say": "Training verändert das Verhalten, nicht nur die Größe. In einer Studie zogen Bewertende ein mit menschlichem Feedback abgestimmtes Modell mit 1,3 Milliarden Parametern einem rohen mit 175 Milliarden vor.",
+     "v": "points",
      "title": "GRÖSSE ODER ABSTIMMUNG",
-     "left": {
-      "title": "Größeres Rohmodell",
-      "items": [
-       "175 Milliarden Parameter",
-       "Weniger bevorzugt"
-      ]
-     },
-     "right": {
-      "title": "Kleineres, abgestimmtes",
-      "items": [
-       "1,3 Milliarden Parameter",
-       "Stärker bevorzugt"
-      ]
-     },
-     "bad_left": true,
+     "items": [
+      "175 Milliarden Parameter",
+      "Weniger bevorzugt",
+      "1,3 Milliarden Parameter",
+      "Stärker bevorzugt"
+     ],
+     "say": "Training verändert das Verhalten, nicht nur die Größe. In einer Studie zogen Bewertende ein mit menschlichem Feedback abgestimmtes Modell mit 1,3 Milliarden Parametern einem rohen mit 175 Milliarden vor.",
+     "src": "https://arxiv.org/abs/2203.02155",
      "beats": [
       "1,3",
       "175"
      ],
-     "src": "https://arxiv.org/abs/2203.02155",
      "layer": "expert"
     },
     {
@@ -624,15 +600,15 @@
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
     },
     {
-     "v": "stat",
+     "v": "quote",
+     "tag": "abgestimmte Modelle machen einfache",
+     "text": "NOCH IMMER FALSCH · abgestimmte Modelle machen einfache Fehler",
      "say": "Die Autoren räumen ehrlich ein: Auch das abgestimmte Modell macht noch einfache Fehler. Die Abstimmung machte es hilfreicher, aber nicht zu einer Quelle der Wahrheit.",
-     "value": "NOCH IMMER FALSCH",
-     "label": "abgestimmte Modelle machen einfache Fehler",
+     "src": "https://arxiv.org/abs/2203.02155",
      "beats": [
       "einfache Fehler",
       "Wahrheit"
      ],
-     "src": "https://arxiv.org/abs/2203.02155",
      "layer": "expert"
     }
    ]

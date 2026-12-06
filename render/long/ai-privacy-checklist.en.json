@@ -453,22 +453,22 @@
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
-     "v": "points",
-     "say": "Two: identity and money. National ID numbers, passport numbers, card numbers and bank account numbers. No writing, coding or planning task needs them, so there is no good reason to share them.",
+     "v": "flow",
      "title": "ITEM 2: IDS AND MONEY",
-     "items": [
+     "nodes": [
       "National ID number",
       "Passport number",
       "Card number",
       "Bank account number"
      ],
+     "say": "Two: identity and money. National ID numbers, passport numbers, card numbers and bank account numbers. No writing, coding or planning task needs them, so there is no good reason to share them.",
+     "src": "https://support.google.com/gemini/answer/13594961",
      "beats": [
       "ID",
       "Passport",
       "Card",
       "account"
-     ],
-     "src": "https://support.google.com/gemini/answer/13594961"
+     ]
     },
     {
      "v": "compare",

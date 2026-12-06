@@ -429,41 +429,20 @@
      }
     },
     {
-     "v": "terminal",
-     "say": "Try it in 10 minutes. Send the same long prompt twice, a few seconds apart. Look at the cached tokens on the second call. If it's zero, compare the two prompts to find what differs near the start.",
+     "v": "flow",
      "title": "10-MINUTE CHECK",
      "nodes": [
       "Send 1 prompt twice",
       "Read cached tokens",
       "Zero? Compare the start"
      ],
-     "caption": "The second call should show a cache read",
+     "say": "Try it in 10 minutes. Send the same long prompt twice, a few seconds apart. Look at the cached tokens on the second call. If it's zero, compare the two prompts to find what differs near the start.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
      "beats": [
       "Look",
       "zero"
      ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
-     "term": {
-      "title": "zsh — cache check (illustration)",
-      "cwd": "~/app",
-      "lines": [
-       {
-        "cmd": "./ask.sh \"Q1\" | jq .usage.cache_creation_input_tokens"
-       },
-       {
-        "out": "10000"
-       },
-       {
-        "cmd": "./ask.sh \"Q2\" | jq .usage.cache_read_input_tokens"
-       },
-       {
-        "out": "10000"
-       },
-       {
-        "out": "# second call zero? compare the prefixes"
-       }
-      ]
-     }
+     "caption": "The second call should show a cache read"
     },
     {
      "v": "compare",

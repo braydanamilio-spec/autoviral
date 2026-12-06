@@ -113,29 +113,20 @@
      "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
     },
     {
-     "v": "compare",
-     "say": "Per the docs, one request takes up to 600 pages on a model with a one million token window, and 100 pages on a 200 thousand one. Pages are only one limit. Dense PDFs can fill the window first.",
+     "v": "points",
      "title": "LIMITS OF ONE REQUEST",
-     "left": {
-      "title": "200 thousand window",
-      "items": [
-       "Up to 100 pages",
-       "Fills up sooner"
-      ]
-     },
-     "right": {
-      "title": "1 million window",
-      "items": [
-       "Up to 600 pages",
-       "Dense PDFs still fill it"
-      ]
-     },
-     "bad_left": false,
+     "items": [
+      "Up to 100 pages",
+      "Fills up sooner",
+      "Up to 600 pages",
+      "Dense PDFs still fill it"
+     ],
+     "say": "Per the docs, one request takes up to 600 pages on a model with a one million token window, and 100 pages on a 200 thousand one. Pages are only one limit. Dense PDFs can fill the window first.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
      "beats": [
       "600",
       "100"
-     ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+     ]
     },
     {
      "v": "quote",
@@ -496,29 +487,20 @@
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "compare",
-     "say": "Be honest about what three checks mean. They catch obvious problems fast, and show whether the quotes are real. They can't prove the other claims are right. For a contract or a medical paper, read the key pages yourself.",
+     "v": "points",
      "title": "3 CHECKS ARE A SAMPLE, NOT PROOF",
-     "left": {
-      "title": "It tells you",
-      "items": [
-       "Obvious errors, fast",
-       "If the quotes are real"
-      ]
-     },
-     "right": {
-      "title": "It can't tell you",
-      "items": [
-       "All other claims are right",
-       "Nothing important was missed"
-      ]
-     },
-     "bad_left": false,
+     "items": [
+      "Obvious errors, fast",
+      "If the quotes are real",
+      "All other claims are right",
+      "Nothing important was missed"
+     ],
+     "say": "Be honest about what three checks mean. They catch obvious problems fast, and show whether the quotes are real. They can't prove the other claims are right. For a contract or a medical paper, read the key pages yourself.",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
      "beats": [
       "real",
       "prove"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+     ]
     }
    ]
   },

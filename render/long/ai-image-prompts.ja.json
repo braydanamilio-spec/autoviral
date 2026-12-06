@@ -379,20 +379,20 @@
           "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
         },
         {
-          "v": "points",
-          "say": "手はどうでしょう。心配する人は多いですが、私たちが読んだページには、手についての決まりも、直し方も、見つかりませんでした。だから、何も断言しません。どの画像もよく見て、手が何をしているかを言葉で書きましょう。",
+          "v": "flow",
           "title": "手：正直に",
-          "items": [
+          "nodes": [
             "読んだページに決まりはない",
             "だから断言しない",
             "どの画像もよく見る",
             "手の動きを言葉で書く"
           ],
+          "say": "手はどうでしょう。心配する人は多いですが、私たちが読んだページには、手についての決まりも、直し方も、見つかりませんでした。だから、何も断言しません。どの画像もよく見て、手が何をしているかを言葉で書きましょう。",
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
           "beats": [
             "手",
             "断言"
-          ],
-          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+          ]
         }
       ]
     },

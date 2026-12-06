@@ -417,21 +417,21 @@
      "src": "https://www.ic3.gov/PSA/2025/PSA250515"
     },
     {
-     "v": "points",
-     "say": "Un appelant qui se dit de votre banque : même traitement. Le FBI conseille de raccrocher, de chercher le contact et d'appeler directement.",
+     "v": "flow",
      "title": "PAREIL POUR LA FAUSSE BANQUE",
-     "items": [
+     "nodes": [
       "Raccrocher",
       "Chercher le numéro",
       "Appeler directement",
       "Ignorer leur numéro"
      ],
+     "say": "Un appelant qui se dit de votre banque : même traitement. Le FBI conseille de raccrocher, de chercher le contact et d'appeler directement.",
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "beats": [
       "raccrocher",
       "chercher",
       "directement"
      ],
-     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "layer": "expert"
     },
     {

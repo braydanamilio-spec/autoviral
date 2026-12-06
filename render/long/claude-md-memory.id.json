@@ -122,31 +122,20 @@
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
-     "v": "compare",
-     "say": "Makin spesifik dan ringkas, makin konsisten AI mengikutinya. Spesifik artinya bisa diperiksa. Tulis pakai indentasi dua spasi, bukan rapikan kode dengan benar.",
+     "v": "points",
      "title": "KABUR VS BISA DIPERIKSA",
-     "left": {
-      "title": "Kabur",
-      "items": [
-       "Rapikan kode dengan benar",
-       "Uji perubahanmu",
-       "Jaga file tetap teratur"
-      ]
-     },
-     "right": {
-      "title": "Bisa diperiksa",
-      "items": [
-       "Pakai indentasi 2 spasi",
-       "Jalankan npm test sebelum commit",
-       "Handler API ada di src/api/handlers/"
-      ]
-     },
-     "bad_left": true,
+     "items": [
+      "Rapikan kode dengan benar",
+      "Uji perubahanmu",
+      "Jaga file tetap teratur",
+      "Pakai indentasi 2 spasi"
+     ],
+     "say": "Makin spesifik dan ringkas, makin konsisten AI mengikutinya. Spesifik artinya bisa diperiksa. Tulis pakai indentasi dua spasi, bukan rapikan kode dengan benar.",
+     "src": "https://code.claude.com/docs/en/memory",
      "beats": [
       "spesifik",
       "diperiksa"
-     ],
-     "src": "https://code.claude.com/docs/en/memory"
+     ]
     }
    ]
   },
@@ -219,39 +208,21 @@
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
-     "v": "terminal",
-     "say": "Berikutnya, tempat kode menyesatkan, dan keputusan yang tak pernah tertulis. Folder yang tampak tak terpakai, padahal dipanggil cron job. Uang dalam bilangan bulat sen. Tes butuh database contoh.",
+     "v": "flow",
      "title": "CONTOH FILE: JEBAKAN",
      "nodes": [
       "Folder tampak tak terpakai",
       "Sen bulat",
       "Database contoh"
      ],
-     "caption": "Tiap baris mencegah satu kesalahan",
+     "say": "Berikutnya, tempat kode menyesatkan, dan keputusan yang tak pernah tertulis. Folder yang tampak tak terpakai, padahal dipanggil cron job. Uang dalam bilangan bulat sen. Tes butuh database contoh.",
+     "src": "https://code.claude.com/docs/en/best-practices",
      "beats": [
       "Folder",
       "sen",
       "database"
      ],
-     "term": {
-      "title": "contoh",
-      "cwd": "~/recipe-box",
-      "lines": [
-       {
-        "out": "# Jebakan"
-       },
-       {
-        "out": "- old_import/ tampak tak terpakai, cron memanggilnya"
-       },
-       {
-        "out": "- Uang: sen bilangan bulat, bukan float"
-       },
-       {
-        "out": "- Tes butuh DB contoh: lihat docs/dev.md"
-       }
-      ]
-     },
-     "src": "https://code.claude.com/docs/en/best-practices"
+     "caption": "Tiap baris mencegah satu kesalahan"
     }
    ]
   },

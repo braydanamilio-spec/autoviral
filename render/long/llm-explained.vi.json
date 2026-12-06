@@ -140,35 +140,20 @@
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
     },
     {
-     "v": "terminal",
-     "say": "Một phép tính với giả định rõ ràng. Giả sử câu trả lời dài 300 token. Khi đó có 300 lần chọn riêng, và mỗi lần mô hình chấm điểm cả danh sách mảnh nó biết.",
+     "v": "flow",
      "title": "PHÉP TÍNH GIẢ ĐỊNH",
      "nodes": [
       "Giả sử 300 token",
       "300 lần chọn",
       "Mỗi lần chấm cả danh sách"
      ],
-     "caption": "Con số 300 là giả định",
+     "say": "Một phép tính với giả định rõ ràng. Giả sử câu trả lời dài 300 token. Khi đó có 300 lần chọn riêng, và mỗi lần mô hình chấm điểm cả danh sách mảnh nó biết.",
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
      "beats": [
       "300",
       "chọn"
      ],
-     "term": {
-      "title": "giả định",
-      "cwd": "~",
-      "lines": [
-       {
-        "cmd": "độ dài câu trả lời = 300 token"
-       },
-       {
-        "out": "→ 300 lần chọn riêng"
-       },
-       {
-        "out": "mỗi lần: chấm cả danh sách"
-       }
-      ]
-     },
-     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+     "caption": "Con số 300 là giả định"
     },
     {
      "v": "points",
@@ -385,15 +370,15 @@
      "layer": "expert"
     },
     {
-     "v": "stat",
+     "v": "quote",
+     "tag": "bài báo Transformer: chỉ dùng chú ý",
+     "text": "2017 · bài báo Transformer: chỉ dùng chú ý",
      "say": "Ý tưởng này đến từ bài báo năm 2017 mang tên Attention Is All You Need. Nó bỏ hẳn cấu trúc hồi quy và chỉ dùng cơ chế chú ý.",
-     "value": "2017",
-     "label": "bài báo Transformer: chỉ dùng chú ý",
+     "src": "https://arxiv.org/abs/1706.03762",
      "beats": [
       "2017",
       "chú ý"
      ],
-     "src": "https://arxiv.org/abs/1706.03762",
      "layer": "expert"
     }
    ]
@@ -586,29 +571,20 @@
      "layer": "expert"
     },
     {
-     "v": "compare",
-     "say": "Huấn luyện thay đổi cách cư xử, không chỉ kích thước. Trong một nghiên cứu, người đánh giá thích mô hình 1,3 tỉ tham số được tinh chỉnh bằng phản hồi của người hơn mô hình thô 175 tỉ.",
+     "v": "points",
      "title": "KÍCH THƯỚC hay HUẤN LUYỆN",
-     "left": {
-      "title": "Mô hình thô lớn hơn",
-      "items": [
-       "175 tỉ tham số",
-       "Ít được ưa hơn"
-      ]
-     },
-     "right": {
-      "title": "Mô hình nhỏ đã tinh chỉnh",
-      "items": [
-       "1,3 tỉ tham số",
-       "Được ưa hơn"
-      ]
-     },
-     "bad_left": true,
+     "items": [
+      "175 tỉ tham số",
+      "Ít được ưa hơn",
+      "1,3 tỉ tham số",
+      "Được ưa hơn"
+     ],
+     "say": "Huấn luyện thay đổi cách cư xử, không chỉ kích thước. Trong một nghiên cứu, người đánh giá thích mô hình 1,3 tỉ tham số được tinh chỉnh bằng phản hồi của người hơn mô hình thô 175 tỉ.",
+     "src": "https://arxiv.org/abs/2203.02155",
      "beats": [
       "1,3",
       "175"
      ],
-     "src": "https://arxiv.org/abs/2203.02155",
      "layer": "expert"
     },
     {
@@ -623,15 +599,15 @@
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
     },
     {
-     "v": "stat",
+     "v": "quote",
+     "tag": "mô hình đã tinh chỉnh vẫn mắc lỗi đơn",
+     "text": "VẪN SAI · mô hình đã tinh chỉnh vẫn mắc lỗi đơn giản",
      "say": "Nhưng tác giả cũng ghi chú rằng mô hình đã tinh chỉnh vẫn mắc những lỗi đơn giản. Tinh chỉnh làm nó hữu ích hơn, chưa làm nó thành nguồn sự thật.",
-     "value": "VẪN SAI",
-     "label": "mô hình đã tinh chỉnh vẫn mắc lỗi đơn giản",
+     "src": "https://arxiv.org/abs/2203.02155",
      "beats": [
       "lỗi đơn giản",
       "nguồn sự thật"
      ],
-     "src": "https://arxiv.org/abs/2203.02155",
      "layer": "expert"
     }
    ]

@@ -464,41 +464,20 @@
      }
     },
     {
-     "v": "terminal",
-     "say": "10 मिनट में आज़माइए। वही लंबा प्रॉम्प्ट कुछ सेकंड के अंतर से दो बार भेजें। दूसरी कॉल पर cache हुए टोकन देखें। शून्य हो, तो दोनों प्रॉम्प्ट मिलाकर देखें कि शुरुआत के पास क्या अलग है।",
+     "v": "flow",
      "title": "10 मिनट की जाँच",
      "nodes": [
       "1 प्रॉम्प्ट दो बार भेजें",
       "cache टोकन पढ़ें",
       "शून्य? शुरुआत मिलाएँ"
      ],
-     "caption": "दूसरी कॉल में cache पढ़ना दिखना चाहिए",
+     "say": "10 मिनट में आज़माइए। वही लंबा प्रॉम्प्ट कुछ सेकंड के अंतर से दो बार भेजें। दूसरी कॉल पर cache हुए टोकन देखें। शून्य हो, तो दोनों प्रॉम्प्ट मिलाकर देखें कि शुरुआत के पास क्या अलग है।",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
      "beats": [
       "देखें",
       "शून्य हो"
      ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
-     "term": {
-      "title": "zsh — cache जाँच (उदाहरण)",
-      "cwd": "~/app",
-      "lines": [
-       {
-        "cmd": "./ask.sh \"प्र1\" | jq .usage.cache_creation_input_tokens"
-       },
-       {
-        "out": "10000"
-       },
-       {
-        "cmd": "./ask.sh \"प्र2\" | jq .usage.cache_read_input_tokens"
-       },
-       {
-        "out": "10000"
-       },
-       {
-        "out": "# दूसरी कॉल शून्य? शुरुआतें मिलाएँ"
-       }
-      ]
-     }
+     "caption": "दूसरी कॉल में cache पढ़ना दिखना चाहिए"
     },
     {
      "v": "compare",

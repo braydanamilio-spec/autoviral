@@ -451,22 +451,22 @@
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
-     "v": "points",
-     "say": "Dois: identidade e dinheiro. CPF, RG, número de passaporte, número de cartão e de conta bancária. Nenhuma tarefa de escrever, programar ou planejar pede isso, então não há motivo bom para compartilhar.",
+     "v": "flow",
      "title": "ITEM 2: DOCUMENTOS E DINHEIRO",
-     "items": [
+     "nodes": [
       "CPF e RG",
       "Número do passaporte",
       "Número do cartão",
       "Número da conta bancária"
      ],
+     "say": "Dois: identidade e dinheiro. CPF, RG, número de passaporte, número de cartão e de conta bancária. Nenhuma tarefa de escrever, programar ou planejar pede isso, então não há motivo bom para compartilhar.",
+     "src": "https://support.google.com/gemini/answer/13594961",
      "beats": [
       "CPF",
       "passaporte",
       "cartão",
       "conta"
-     ],
-     "src": "https://support.google.com/gemini/answer/13594961"
+     ]
     },
     {
      "v": "compare",

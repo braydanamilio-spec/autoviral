@@ -484,22 +484,22 @@
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
-     "v": "points",
-     "say": "Dos: identidad y dinero. Números de documento de identidad, de pasaporte, de tarjeta y de cuenta bancaria. Ninguna tarea de redactar, programar o planear los necesita, así que no hay motivo para compartirlos.",
+     "v": "flow",
      "title": "PUNTO 2: IDENTIDAD Y DINERO",
-     "items": [
+     "nodes": [
       "Número de documento",
       "Número de pasaporte",
       "Número de tarjeta",
       "Número de cuenta bancaria"
      ],
+     "say": "Dos: identidad y dinero. Números de documento de identidad, de pasaporte, de tarjeta y de cuenta bancaria. Ninguna tarea de redactar, programar o planear los necesita, así que no hay motivo para compartirlos.",
+     "src": "https://support.google.com/gemini/answer/13594961",
      "beats": [
       "documento",
       "pasaporte",
       "tarjeta",
       "cuenta"
-     ],
-     "src": "https://support.google.com/gemini/answer/13594961"
+     ]
     },
     {
      "v": "compare",

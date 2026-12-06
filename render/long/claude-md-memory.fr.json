@@ -122,31 +122,20 @@
           "src": "https://code.claude.com/docs/en/best-practices"
         },
         {
-          "v": "compare",
-          "say": "Plus c'est précis et concis, mieux l'IA suit. Précis veut dire vérifiable : écrivez « indentation de deux espaces », pas « formate bien le code ».",
+          "v": "points",
           "title": "FLOU OU VÉRIFIABLE",
-          "left": {
-            "title": "Flou",
-            "items": [
-              "Formater correctement",
-              "Tester vos changements",
-              "Garder les fichiers rangés"
-            ]
-          },
-          "right": {
-            "title": "Vérifiable",
-            "items": [
-              "Indentation de 2 espaces",
-              "Lancer npm test avant commit",
-              "Handlers API : src/api/handlers/"
-            ]
-          },
-          "bad_left": true,
+          "items": [
+            "Formater correctement",
+            "Tester vos changements",
+            "Garder les fichiers rangés",
+            "Indentation de 2 espaces"
+          ],
+          "say": "Plus c'est précis et concis, mieux l'IA suit. Précis veut dire vérifiable : écrivez « indentation de deux espaces », pas « formate bien le code ».",
+          "src": "https://code.claude.com/docs/en/memory",
           "beats": [
             "précis",
             "vérifiable"
-          ],
-          "src": "https://code.claude.com/docs/en/memory"
+          ]
         }
       ]
     },
@@ -219,39 +208,21 @@
           "src": "https://code.claude.com/docs/en/best-practices"
         },
         {
-          "v": "terminal",
-          "say": "Ensuite, là où le code trompe. Un dossier qui semble inutilisé, mais qu'une tâche cron appelle. L'argent en centimes entiers. Des tests qui exigent la base d'exemple.",
+          "v": "flow",
           "title": "FICHIER D'EXEMPLE : PIÈGES",
           "nodes": [
             "Dossier d'allure inutile",
             "Centimes entiers",
             "Base d'exemple"
           ],
-          "caption": "Chaque ligne évite une erreur",
+          "say": "Ensuite, là où le code trompe. Un dossier qui semble inutilisé, mais qu'une tâche cron appelle. L'argent en centimes entiers. Des tests qui exigent la base d'exemple.",
+          "src": "https://code.claude.com/docs/en/best-practices",
           "beats": [
             "dossier",
             "centimes",
             "base"
           ],
-          "term": {
-            "title": "exemple",
-            "cwd": "~/recipe-box",
-            "lines": [
-              {
-                "out": "# Pièges"
-              },
-              {
-                "out": "- old_import/ semble inutilisé, cron l'appelle"
-              },
-              {
-                "out": "- L'argent : centimes entiers, jamais de flottants"
-              },
-              {
-                "out": "- Tests : base d'exemple requise, voir docs/dev.md"
-              }
-            ]
-          },
-          "src": "https://code.claude.com/docs/en/best-practices"
+          "caption": "Chaque ligne évite une erreur"
         }
       ]
     },

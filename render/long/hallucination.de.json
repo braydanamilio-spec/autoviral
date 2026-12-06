@@ -168,16 +168,16 @@
      "src": "https://arxiv.org/html/2509.04664v1"
     },
     {
-     "v": "stat",
+     "v": "quote",
+     "tag": "Annahme: richtig +1, falsch −3,",
+     "text": "25 − 225 = −200 · Annahme: richtig +1, falsch −3, passen 0",
      "say": "Jetzt ändern wir die Regel: Eine falsche Antwort kostet 3 Punkte. 100-mal raten bringt 25 Punkte und verliert 225. Das ergibt minus 200. Plötzlich gewinnt Schweigen.",
-     "value": "25 − 225 = −200",
-     "label": "Annahme: richtig +1, falsch −3, passen 0",
+     "src": "https://arxiv.org/html/2509.04664v1",
      "beats": [
       "kostet",
       "minus",
       "Schweigen"
      ],
-     "src": "https://arxiv.org/html/2509.04664v1",
      "layer": "expert"
     },
     {

@@ -155,29 +155,20 @@
      "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
     },
     {
-     "v": "compare",
-     "say": "Según la documentación, una solicitud admite hasta 600 páginas en un modelo con ventana de un millón de tokens, y 100 páginas en uno de 200 mil. Las páginas son solo un límite. Los PDF densos pueden llenar la ventana primero.",
+     "v": "points",
      "title": "LÍMITES DE UNA SOLICITUD",
-     "left": {
-      "title": "Ventana de 200 mil",
-      "items": [
-       "Hasta 100 páginas",
-       "Se llena antes"
-      ]
-     },
-     "right": {
-      "title": "Ventana de 1 millón",
-      "items": [
-       "Hasta 600 páginas",
-       "Los PDF densos igual la llenan"
-      ]
-     },
-     "bad_left": false,
+     "items": [
+      "Hasta 100 páginas",
+      "Se llena antes",
+      "Hasta 600 páginas",
+      "Los PDF densos igual la llenan"
+     ],
+     "say": "Según la documentación, una solicitud admite hasta 600 páginas en un modelo con ventana de un millón de tokens, y 100 páginas en uno de 200 mil. Las páginas son solo un límite. Los PDF densos pueden llenar la ventana primero.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
      "beats": [
       "600",
       "100"
-     ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+     ]
     },
     {
      "v": "quote",
@@ -538,29 +529,20 @@
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "compare",
-     "say": "Sé honesto con lo que significan tres comprobaciones. Detectan problemas evidentes rápido y muestran si las citas son reales. No pueden probar que las demás afirmaciones sean correctas. Con un contrato o un artículo médico, lee tú las páginas clave.",
+     "v": "points",
      "title": "3 COMPROBACIONES SON UNA MUESTRA, NO UNA PRUEBA",
-     "left": {
-      "title": "Te dice",
-      "items": [
-       "Errores evidentes, rápido",
-       "Si las citas son reales"
-      ]
-     },
-     "right": {
-      "title": "No te dice",
-      "items": [
-       "Que todo lo demás esté bien",
-       "Que nada importante faltó"
-      ]
-     },
-     "bad_left": false,
+     "items": [
+      "Errores evidentes, rápido",
+      "Si las citas son reales",
+      "Que todo lo demás esté bien",
+      "Que nada importante faltó"
+     ],
+     "say": "Sé honesto con lo que significan tres comprobaciones. Detectan problemas evidentes rápido y muestran si las citas son reales. No pueden probar que las demás afirmaciones sean correctas. Con un contrato o un artículo médico, lee tú las páginas clave.",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
      "beats": [
       "reales",
       "probar"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+     ]
     }
    ]
   },

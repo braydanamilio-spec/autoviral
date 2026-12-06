@@ -342,15 +342,15 @@
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
     },
     {
-     "v": "stat",
+     "v": "quote",
+     "tag": "l'article du Transformer :",
+     "text": "2017 · l'article du Transformer : l'attention seule",
      "say": "L'idée vient d'un article de 2017 intitulé « Attention Is All You Need ». Il abandonne complètement la récurrence et s'appuie sur la seule attention.",
-     "value": "2017",
-     "label": "l'article du Transformer : l'attention seule",
+     "src": "https://arxiv.org/abs/1706.03762",
      "beats": [
       "2017",
       "attention"
      ],
-     "src": "https://arxiv.org/abs/1706.03762",
      "layer": "expert"
     }
    ]
@@ -486,19 +486,19 @@
      "src": "https://arxiv.org/abs/2005.14165"
     },
     {
-     "v": "points",
-     "say": "Il est faible là où la précision compte : noms et dates rares, calcul exact, et tout ce qui sort de ce qu'il a appris. La documentation de Claude recommande de valider ces points avec soin.",
+     "v": "flow",
      "title": "SES POINTS FAIBLES",
-     "items": [
+     "nodes": [
       "Noms et dates rares",
       "Calcul exact",
       "Ce qu'il n'a jamais appris"
      ],
+     "say": "Il est faible là où la précision compte : noms et dates rares, calcul exact, et tout ce qui sort de ce qu'il a appris. La documentation de Claude recommande de valider ces points avec soin.",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
      "beats": [
       "rares",
       "exact"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+     ]
     },
     {
      "v": "compare",

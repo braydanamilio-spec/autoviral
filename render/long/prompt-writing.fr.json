@@ -126,28 +126,19 @@
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
-     "v": "compare",
-     "say": "Ajoutez la raison, pas seulement la règle. Au lieu d'interdire les points de suspension, dites que la réponse sera lue par une synthèse vocale.",
+     "v": "points",
      "title": "DONNER LA RAISON",
-     "left": {
-      "title": "Règle seule",
-      "items": [
-       "JAMAIS de « … »"
-      ]
-     },
-     "right": {
-      "title": "Avec la raison",
-      "items": [
-       "Sera lu à voix haute",
-       "Les « … » ne se disent pas"
-      ]
-     },
-     "bad_left": true,
+     "items": [
+      "JAMAIS de « … »",
+      "Sera lu à voix haute",
+      "Les « … » ne se disent pas"
+     ],
+     "say": "Ajoutez la raison, pas seulement la règle. Au lieu d'interdire les points de suspension, dites que la réponse sera lue par une synthèse vocale.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
      "beats": [
       "règle",
       "synthèse"
-     ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+     ]
     },
     {
      "v": "quote",
@@ -679,22 +670,22 @@
      "layer": "expert"
     },
     {
-     "v": "points",
-     "say": "Tenez un petit journal de votre prompt. Chaque ligne garde la date, le changement, le score et ce qui échoue encore. La prochaine fois, vous ne devinerez pas.",
+     "v": "flow",
      "title": "JOURNAL DU PROMPT",
-     "items": [
+     "nodes": [
       "Date",
       "Changement",
       "Score",
       "Échecs restants"
      ],
+     "say": "Tenez un petit journal de votre prompt. Chaque ligne garde la date, le changement, le score et ce qui échoue encore. La prochaine fois, vous ne devinerez pas.",
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
      "beats": [
       "date",
       "changement",
       "score",
       "échoue"
-     ],
-     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+     ]
     }
    ]
   },

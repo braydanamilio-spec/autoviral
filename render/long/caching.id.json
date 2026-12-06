@@ -429,41 +429,20 @@
      }
     },
     {
-     "v": "terminal",
-     "say": "Coba dalam 10 menit. Kirim prompt panjang yang sama dua kali, berjarak beberapa detik. Lihat token ter-cache pada panggilan kedua. Jika nol, bandingkan kedua prompt untuk mencari yang berbeda di dekat awal.",
+     "v": "flow",
      "title": "CEK 10 MENIT",
      "nodes": [
       "Kirim 1 prompt dua kali",
       "Baca token cache",
       "Nol? Bandingkan awalnya"
      ],
-     "caption": "Panggilan kedua harus menunjukkan bacaan cache",
+     "say": "Coba dalam 10 menit. Kirim prompt panjang yang sama dua kali, berjarak beberapa detik. Lihat token ter-cache pada panggilan kedua. Jika nol, bandingkan kedua prompt untuk mencari yang berbeda di dekat awal.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
      "beats": [
       "Lihat",
       "nol"
      ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
-     "term": {
-      "title": "zsh — cek cache (ilustrasi)",
-      "cwd": "~/app",
-      "lines": [
-       {
-        "cmd": "./ask.sh \"P1\" | jq .usage.cache_creation_input_tokens"
-       },
-       {
-        "out": "10000"
-       },
-       {
-        "cmd": "./ask.sh \"P2\" | jq .usage.cache_read_input_tokens"
-       },
-       {
-        "out": "10000"
-       },
-       {
-        "out": "# panggilan kedua nol? bandingkan awalannya"
-       }
-      ]
-     }
+     "caption": "Panggilan kedua harus menunjukkan bacaan cache"
     },
     {
      "v": "compare",

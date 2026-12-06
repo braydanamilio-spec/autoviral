@@ -140,35 +140,20 @@
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
     },
     {
-     "v": "terminal",
+     "v": "flow",
      "title": "仮定にもとづく計算",
      "nodes": [
       "300トークンと仮定",
       "選ぶ作業が300回",
       "毎回すべてに点数"
      ],
-     "caption": "300は仮定の数",
-     "term": {
-      "title": "仮定",
-      "cwd": "~",
-      "lines": [
-       {
-        "cmd": "返事の長さ = 300トークン"
-       },
-       {
-        "out": "→ 選ぶ作業が300回"
-       },
-       {
-        "out": "毎回：候補すべてに点数"
-       }
-      ]
-     },
      "say": "仮定つきの計算です。返事が300トークンの長さだとします。すると、選ぶ作業は300回。毎回、知っている候補すべてに点数をつけます。この流れのどこにも、辞書を引く工程はありません。",
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
      "beats": [
       "300トークン",
       "選ぶ作業"
      ],
-     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+     "caption": "300は仮定の数"
     },
     {
      "v": "points",
@@ -385,15 +370,15 @@
      "layer": "expert"
     },
     {
-     "v": "stat",
-     "value": "2017",
-     "label": "Transformerの論文：注意だけで構成",
+     "v": "quote",
+     "tag": "Transformerの論文：注意だけで構成",
+     "text": "2017 · Transformerの論文：注意だけで構成",
      "say": "この発想の出発点は、2017年の論文「Attention Is All You Need」です。再帰を完全にやめて、注意だけに頼る設計でした。",
+     "src": "https://arxiv.org/abs/1706.03762",
      "beats": [
       "2017",
       "注意"
      ],
-     "src": "https://arxiv.org/abs/1706.03762",
      "layer": "expert"
     }
    ]
@@ -585,29 +570,20 @@
      "layer": "expert"
     },
     {
-     "v": "compare",
+     "v": "points",
      "title": "大きさか、調整か",
-     "left": {
-      "title": "大きい素のモデル",
-      "items": [
-       "1750億パラメータ",
-       "好まれにくい"
-      ]
-     },
-     "right": {
-      "title": "小さい調整済み",
-      "items": [
-       "13億パラメータ",
-       "より好まれた"
-      ]
-     },
-     "bad_left": true,
+     "items": [
+      "1750億パラメータ",
+      "好まれにくい",
+      "13億パラメータ",
+      "より好まれた"
+     ],
      "say": "訓練は、大きさだけでなく振る舞いも変えます。ある研究では、評価者は、人の評価で調整した13億パラメータのモデルを、調整前の1750億パラメータのモデルより好みました。",
+     "src": "https://arxiv.org/abs/2203.02155",
      "beats": [
       "13億",
       "1750億"
      ],
-     "src": "https://arxiv.org/abs/2203.02155",
      "layer": "expert"
     },
     {
@@ -622,15 +598,15 @@
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
     },
     {
-     "v": "stat",
-     "value": "まだ誤る",
-     "label": "調整済みでも単純な間違いは残る",
+     "v": "quote",
+     "tag": "調整済みでも単純な間違いは残る",
+     "text": "まだ誤る · 調整済みでも単純な間違いは残る",
      "say": "それでも著者たちは、調整後のモデルも単純な間違いをすると、正直に書いています。調整で役に立つようにはなっても、真実の源になったわけではありません。",
+     "src": "https://arxiv.org/abs/2203.02155",
      "beats": [
       "単純な間違い",
       "真実"
      ],
-     "src": "https://arxiv.org/abs/2203.02155",
      "layer": "expert"
     }
    ]

@@ -159,27 +159,16 @@
      ]
     },
     {
-     "v": "compare",
-     "bad_left": true,
-     "src": "https://code.claude.com/docs/en/memory",
-     "say": "Cuanto más concreto y breve, con más constancia lo sigue la IA. Concreto significa que se puede comprobar. Di usa sangría de dos espacios, no di da buen formato al código.",
+     "v": "points",
      "title": "VAGO O COMPROBABLE",
-     "left": {
-      "title": "Vago",
-      "items": [
-       "Dar buen formato al código",
-       "Probar tus cambios",
-       "Mantener los archivos ordenados"
-      ]
-     },
-     "right": {
-      "title": "Comprobable",
-      "items": [
-       "Usa sangría de 2 espacios",
-       "Ejecuta npm test antes de confirmar",
-       "Los handlers de la API van en src/api/handlers/"
-      ]
-     },
+     "items": [
+      "Dar buen formato al código",
+      "Probar tus cambios",
+      "Mantener los archivos ordenados",
+      "Usa sangría de 2 espacios"
+     ],
+     "say": "Cuanto más concreto y breve, con más constancia lo sigue la IA. Concreto significa que se puede comprobar. Di usa sangría de dos espacios, no di da buen formato al código.",
+     "src": "https://code.claude.com/docs/en/memory",
      "beats": [
       "concreto",
       "comprobar"
@@ -256,39 +245,21 @@
      }
     },
     {
-     "v": "terminal",
-     "src": "https://code.claude.com/docs/en/best-practices",
-     "say": "Después, donde el código engaña, y las decisiones que nunca se dicen. Una carpeta que parece sin uso, pero que usa una tarea programada. El dinero, en centavos enteros. Y las pruebas necesitan la base de datos de ejemplo.",
+     "v": "flow",
      "title": "ARCHIVO DE EJEMPLO: TRAMPAS",
      "nodes": [
       "Carpeta que parece sin uso",
       "Centavos enteros",
       "Base de datos de ejemplo"
      ],
-     "caption": "Cada línea evita un error",
+     "say": "Después, donde el código engaña, y las decisiones que nunca se dicen. Una carpeta que parece sin uso, pero que usa una tarea programada. El dinero, en centavos enteros. Y las pruebas necesitan la base de datos de ejemplo.",
+     "src": "https://code.claude.com/docs/en/best-practices",
      "beats": [
       "carpeta",
       "centavos",
       "base de datos"
      ],
-     "term": {
-      "title": "ejemplo",
-      "cwd": "~/recetario",
-      "lines": [
-       {
-        "out": "# Trampas"
-       },
-       {
-        "out": "- old_import/ parece sin uso, pero lo usa cron"
-       },
-       {
-        "out": "- El dinero va en centavos enteros, nunca decimales"
-       },
-       {
-        "out": "- Las pruebas necesitan la BD de ejemplo: ver docs/dev.md"
-       }
-      ]
-     }
+     "caption": "Cada línea evita un error"
     }
    ]
   },

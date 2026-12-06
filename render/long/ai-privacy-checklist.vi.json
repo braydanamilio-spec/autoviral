@@ -453,22 +453,22 @@
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
-     "v": "points",
-     "say": "Hai: giấy tờ và tiền. Số căn cước, số hộ chiếu, số thẻ ngân hàng và số tài khoản. Không có việc nào ở đây cần chúng.",
+     "v": "flow",
      "title": "MỤC 2: GIẤY TỜ VÀ TIỀN",
-     "items": [
+     "nodes": [
       "Số căn cước",
       "Số hộ chiếu",
       "Số thẻ ngân hàng",
       "Số tài khoản"
      ],
+     "say": "Hai: giấy tờ và tiền. Số căn cước, số hộ chiếu, số thẻ ngân hàng và số tài khoản. Không có việc nào ở đây cần chúng.",
+     "src": "https://support.google.com/gemini/answer/13594961",
      "beats": [
       "căn cước",
       "hộ chiếu",
       "thẻ",
       "tài khoản"
-     ],
-     "src": "https://support.google.com/gemini/answer/13594961"
+     ]
     },
     {
      "v": "compare",

@@ -464,41 +464,20 @@
      }
     },
     {
-     "v": "terminal",
-     "say": "Pruébalo en 10 minutos. Envía el mismo prompt largo dos veces, con unos segundos de diferencia. Mira los tokens en caché de la segunda consulta. Si es cero, compara los dos prompts para encontrar qué cambia cerca del inicio.",
+     "v": "flow",
      "title": "PRUEBA DE 10 MINUTOS",
      "nodes": [
       "Envía 1 prompt dos veces",
       "Lee los tokens en caché",
       "¿Cero? Compara el inicio"
      ],
-     "caption": "La segunda consulta debe mostrar lectura de caché",
+     "say": "Pruébalo en 10 minutos. Envía el mismo prompt largo dos veces, con unos segundos de diferencia. Mira los tokens en caché de la segunda consulta. Si es cero, compara los dos prompts para encontrar qué cambia cerca del inicio.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
      "beats": [
       "Mira",
       "cero"
      ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
-     "term": {
-      "title": "zsh — prueba de caché (ilustración)",
-      "cwd": "~/app",
-      "lines": [
-       {
-        "cmd": "./ask.sh \"P1\" | jq .usage.cache_creation_input_tokens"
-       },
-       {
-        "out": "10000"
-       },
-       {
-        "cmd": "./ask.sh \"P2\" | jq .usage.cache_read_input_tokens"
-       },
-       {
-        "out": "10000"
-       },
-       {
-        "out": "# ¿la segunda en cero? compara los prefijos"
-       }
-      ]
-     }
+     "caption": "La segunda consulta debe mostrar lectura de caché"
     },
     {
      "v": "compare",

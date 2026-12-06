@@ -159,31 +159,20 @@
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
-     "v": "compare",
-     "say": "Quanto mais específica e curta a instrução, mais consistentemente a IA a segue. Específico quer dizer que dá para conferir. Diga use indentação de dois espaços, e não formate o código direito.",
+     "v": "points",
      "title": "VAGO OU CONFERÍVEL",
-     "left": {
-      "title": "Vago",
-      "items": [
-       "Formate o código direito",
-       "Teste suas mudanças",
-       "Mantenha os arquivos organizados"
-      ]
-     },
-     "right": {
-      "title": "Conferível",
-      "items": [
-       "Indentação de 2 espaços",
-       "npm test antes do commit",
-       "Handlers: src/api/handlers/"
-      ]
-     },
-     "bad_left": true,
+     "items": [
+      "Formate o código direito",
+      "Teste suas mudanças",
+      "Mantenha os arquivos organizados",
+      "Indentação de 2 espaços"
+     ],
+     "say": "Quanto mais específica e curta a instrução, mais consistentemente a IA a segue. Específico quer dizer que dá para conferir. Diga use indentação de dois espaços, e não formate o código direito.",
+     "src": "https://code.claude.com/docs/en/memory",
      "beats": [
       "específica",
       "conferir"
-     ],
-     "src": "https://code.claude.com/docs/en/memory"
+     ]
     }
    ]
   },
@@ -256,39 +245,21 @@
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
-     "v": "terminal",
-     "say": "Depois, onde o código engana e as decisões que ele nunca diz. Uma pasta que parece abandonada, mas um agendador chama. Dinheiro em centavos inteiros. Os testes precisam do banco de exemplo.",
+     "v": "flow",
      "title": "EXEMPLO: ARMADILHAS",
      "nodes": [
       "Pasta aparentemente inútil",
       "Centavos inteiros",
       "Banco de exemplo"
      ],
-     "caption": "Cada linha evita um erro",
+     "say": "Depois, onde o código engana e as decisões que ele nunca diz. Uma pasta que parece abandonada, mas um agendador chama. Dinheiro em centavos inteiros. Os testes precisam do banco de exemplo.",
+     "src": "https://code.claude.com/docs/en/best-practices",
      "beats": [
       "pasta",
       "centavos",
       "banco"
      ],
-     "term": {
-      "title": "exemplo",
-      "cwd": "~/caixa-de-receitas",
-      "lines": [
-       {
-        "out": "# Pegadinhas"
-       },
-       {
-        "out": "- old_import/ parece abandonada, o cron chama"
-       },
-       {
-        "out": "- Dinheiro é em centavos inteiros, nunca float"
-       },
-       {
-        "out": "- Testes precisam do banco de exemplo: veja docs/dev.md"
-       }
-      ]
-     },
-     "src": "https://code.claude.com/docs/en/best-practices"
+     "caption": "Cada linha evita um erro"
     }
    ]
   },

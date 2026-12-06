@@ -430,41 +430,20 @@
      ]
     },
     {
-     "v": "terminal",
-     "say": "Faça um teste. Envie o mesmo prompt longo 2 vezes, com poucos segundos de intervalo. Veja os tokens lidos do cache na segunda. Se der zero, compare os dois e ache a diferença no começo.",
+     "v": "flow",
      "title": "TESTE RÁPIDO",
      "nodes": [
       "Mesmo prompt 2 vezes",
       "Veja o cache lido",
       "Zero? Compare o começo"
      ],
-     "caption": "Na 2ª vez deve haver leitura de cache",
+     "say": "Faça um teste. Envie o mesmo prompt longo 2 vezes, com poucos segundos de intervalo. Veja os tokens lidos do cache na segunda. Se der zero, compare os dois e ache a diferença no começo.",
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
-     "term": {
-      "title": "zsh — teste de cache",
-      "cwd": "~/app",
-      "lines": [
-       {
-        "cmd": "./ask.sh \"P1\" | jq .usage.cache_creation_input_tokens"
-       },
-       {
-        "out": "10000"
-       },
-       {
-        "cmd": "./ask.sh \"P2\" | jq .usage.cache_read_input_tokens"
-       },
-       {
-        "out": "10000"
-       },
-       {
-        "out": "# deu zero? compare o começo dos prompts"
-       }
-      ]
-     },
      "beats": [
       "Veja",
       "Se der"
-     ]
+     ],
+     "caption": "Na 2ª vez deve haver leitura de cache"
     },
     {
      "v": "compare",

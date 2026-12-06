@@ -126,28 +126,19 @@
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
-     "v": "compare",
-     "say": "Dê o motivo, não só a regra. Em vez de proibir reticências, diga que a resposta será lida em voz alta por um sintetizador de voz.",
+     "v": "points",
      "title": "DÊ O MOTIVO",
-     "left": {
-      "title": "Só a regra",
-      "items": [
-       "NUNCA use reticências"
-      ]
-     },
-     "right": {
-      "title": "Com o motivo",
-      "items": [
-       "Será lido em voz alta",
-       "Reticências não têm som"
-      ]
-     },
-     "bad_left": true,
+     "items": [
+      "NUNCA use reticências",
+      "Será lido em voz alta",
+      "Reticências não têm som"
+     ],
+     "say": "Dê o motivo, não só a regra. Em vez de proibir reticências, diga que a resposta será lida em voz alta por um sintetizador de voz.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
      "beats": [
       "regra",
       "sintetizador"
-     ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+     ]
     },
     {
      "v": "quote",
@@ -679,22 +670,22 @@
      "layer": "expert"
     },
     {
-     "v": "points",
-     "say": "Mantenha um pequeno registro do seu prompt. Cada linha tem a data, a mudança, a nota e o que ainda falha. Na próxima vez, você não vai chutar.",
+     "v": "flow",
      "title": "DIÁRIO DO PROMPT",
-     "items": [
+     "nodes": [
       "Data",
       "Mudança",
       "Nota",
       "Ainda falha"
      ],
+     "say": "Mantenha um pequeno registro do seu prompt. Cada linha tem a data, a mudança, a nota e o que ainda falha. Na próxima vez, você não vai chutar.",
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
      "beats": [
       "data",
       "mudança",
       "nota",
       "falha"
-     ],
-     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+     ]
     }
    ]
   },

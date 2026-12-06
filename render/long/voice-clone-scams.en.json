@@ -417,21 +417,21 @@
      "src": "https://www.ic3.gov/PSA/2025/PSA250515"
     },
     {
-     "v": "points",
-     "say": "A caller claiming to be your bank gets the same treatment. The FBI advises hanging up, looking up the contact and calling directly.",
+     "v": "flow",
      "title": "SAME FOR FAKE BANKS",
-     "items": [
+     "nodes": [
       "Hang up",
       "Look up the number",
       "Call directly",
       "Ignore their number"
      ],
+     "say": "A caller claiming to be your bank gets the same treatment. The FBI advises hanging up, looking up the contact and calling directly.",
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "beats": [
       "hanging",
       "looking",
       "directly"
      ],
-     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "layer": "expert"
     },
     {

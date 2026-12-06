@@ -429,41 +429,20 @@
      }
     },
     {
-     "v": "terminal",
-     "say": "10分で試してみてください。同じ長いプロンプトを、数秒あけて2回送ります。2回目のキャッシュされたトークンを見ます。ゼロなら、2つのプロンプトを比べて、先頭近くで違う部分を探します。",
+     "v": "flow",
      "title": "10分でチェック",
      "nodes": [
       "同じものを2回送る",
       "キャッシュ分を読む",
       "ゼロ？冒頭を比べる"
      ],
-     "caption": "2回目に、キャッシュ読み出しが出るはず",
+     "say": "10分で試してみてください。同じ長いプロンプトを、数秒あけて2回送ります。2回目のキャッシュされたトークンを見ます。ゼロなら、2つのプロンプトを比べて、先頭近くで違う部分を探します。",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
      "beats": [
       "見ます",
       "ゼロなら"
      ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
-     "term": {
-      "title": "zsh — キャッシュ確認（イメージ）",
-      "cwd": "~/app",
-      "lines": [
-       {
-        "cmd": "./ask.sh \"Q1\" | jq .usage.cache_creation_input_tokens"
-       },
-       {
-        "out": "10000"
-       },
-       {
-        "cmd": "./ask.sh \"Q2\" | jq .usage.cache_read_input_tokens"
-       },
-       {
-        "out": "10000"
-       },
-       {
-        "out": "# 2回目がゼロ？冒頭を比べる"
-       }
-      ]
-     }
+     "caption": "2回目に、キャッシュ読み出しが出るはず"
     },
     {
      "v": "compare",

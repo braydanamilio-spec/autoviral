@@ -241,38 +241,20 @@
      "layer": "expert"
     },
     {
-     "v": "terminal",
-     "say": "When needed, the client sends tools/call with the tool name and arguments. In the example, asking for San Francisco weather returns 68 degrees Fahrenheit.",
+     "v": "flow",
      "title": "tools/call · 68°F",
      "nodes": [
       "Call the tool",
       "Send arguments",
       "Get the result"
      ],
-     "caption": "Shortened: San Francisco, 68°F",
+     "say": "When needed, the client sends tools/call with the tool name and arguments. In the example, asking for San Francisco weather returns 68 degrees Fahrenheit.",
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
      "beats": [
       "68"
      ],
-     "term": {
-      "title": "JSON-RPC",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "→ {\"id\": 3, \"method\": \"tools/call\","
-       },
-       {
-        "out": "   \"name\": \"weather_current\","
-       },
-       {
-        "out": "   \"location\": \"San Francisco\"}"
-       },
-       {
-        "out": "← \"68°F, partly cloudy\""
-       }
-      ]
-     },
-     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
-     "layer": "expert"
+     "layer": "expert",
+     "caption": "Shortened: San Francisco, 68°F"
     },
     {
      "v": "quote",

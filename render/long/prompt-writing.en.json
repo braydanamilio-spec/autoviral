@@ -126,28 +126,19 @@
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
-     "v": "compare",
-     "say": "Add the reason, not just the rule. Instead of banning ellipses, say the answer will be read aloud by a speech engine.",
+     "v": "points",
      "title": "GIVE THE REASON",
-     "left": {
-      "title": "Rule only",
-      "items": [
-       "NEVER use ellipses"
-      ]
-     },
-     "right": {
-      "title": "With reason",
-      "items": [
-       "It will be read aloud",
-       "Ellipses can't be voiced"
-      ]
-     },
-     "bad_left": true,
+     "items": [
+      "NEVER use ellipses",
+      "It will be read aloud",
+      "Ellipses can't be voiced"
+     ],
+     "say": "Add the reason, not just the rule. Instead of banning ellipses, say the answer will be read aloud by a speech engine.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
      "beats": [
       "rule",
       "speech"
-     ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+     ]
     },
     {
      "v": "quote",
@@ -679,22 +670,22 @@
      "layer": "expert"
     },
     {
-     "v": "points",
-     "say": "Keep a small log for your prompt. Each line holds the date, the change, the score and what still fails. Next time, you won't guess.",
+     "v": "flow",
      "title": "PROMPT LOG",
-     "items": [
+     "nodes": [
       "Date",
       "Change",
       "Score",
       "Still failing"
      ],
+     "say": "Keep a small log for your prompt. Each line holds the date, the change, the score and what still fails. Next time, you won't guess.",
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
      "beats": [
       "date",
       "change",
       "score",
       "fails"
-     ],
-     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+     ]
     }
    ]
   },

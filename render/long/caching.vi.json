@@ -429,41 +429,20 @@
      }
     },
     {
-     "v": "terminal",
-     "say": "Thử ngay trong 10 phút. Gửi cùng một prompt dài 2 lần, cách nhau vài giây. Xem số token đọc từ cache ở lần thứ hai. Nếu bằng 0, so hai prompt để tìm chỗ khác nhau ở phần đầu.",
+     "v": "flow",
      "title": "KIỂM TRA TRONG 10 PHÚT",
      "nodes": [
       "Gửi 1 prompt 2 lần",
       "Xem token đọc từ cache",
       "Bằng 0? So phần đầu"
      ],
-     "caption": "Lần thứ hai phải có token đọc từ cache",
+     "say": "Thử ngay trong 10 phút. Gửi cùng một prompt dài 2 lần, cách nhau vài giây. Xem số token đọc từ cache ở lần thứ hai. Nếu bằng 0, so hai prompt để tìm chỗ khác nhau ở phần đầu.",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
      "beats": [
       "xem",
       "nếu"
      ],
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
-     "term": {
-      "title": "zsh — kiểm tra cache",
-      "cwd": "~/app",
-      "lines": [
-       {
-        "cmd": "./ask.sh \"Câu 1\" | jq .usage.cache_creation_input_tokens"
-       },
-       {
-        "out": "10000"
-       },
-       {
-        "cmd": "./ask.sh \"Câu 2\" | jq .usage.cache_read_input_tokens"
-       },
-       {
-        "out": "10000"
-       },
-       {
-        "out": "# lần 2 bằng 0? so phần đầu hai prompt"
-       }
-      ]
-     }
+     "caption": "Lần thứ hai phải có token đọc từ cache"
     },
     {
      "v": "compare",

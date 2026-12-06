@@ -126,28 +126,19 @@
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
-     "v": "compare",
-     "say": "सिर्फ़ नियम नहीं, वजह भी बताएँ। एलिप्सिस पर रोक लगाने के बजाय कहें कि जवाब को आवाज़ वाला इंजन पढ़कर सुनाएगा।",
+     "v": "points",
      "title": "वजह बताएँ",
-     "left": {
-      "title": "सिर्फ़ नियम",
-      "items": [
-       "एलिप्सिस कभी नहीं"
-      ]
-     },
-     "right": {
-      "title": "वजह के साथ",
-      "items": [
-       "इसे पढ़कर सुनाया जाएगा",
-       "एलिप्सिस बोला नहीं जाता"
-      ]
-     },
-     "bad_left": true,
+     "items": [
+      "एलिप्सिस कभी नहीं",
+      "इसे पढ़कर सुनाया जाएगा",
+      "एलिप्सिस बोला नहीं जाता"
+     ],
+     "say": "सिर्फ़ नियम नहीं, वजह भी बताएँ। एलिप्सिस पर रोक लगाने के बजाय कहें कि जवाब को आवाज़ वाला इंजन पढ़कर सुनाएगा।",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
      "beats": [
       "नियम",
       "इंजन"
-     ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+     ]
     },
     {
      "v": "quote",
@@ -678,22 +669,22 @@
      "layer": "expert"
     },
     {
-     "v": "points",
-     "say": "अपने प्रॉम्प्ट का एक छोटा लॉग रखें। हर पंक्ति में तारीख, बदलाव, स्कोर और अब भी क्या विफल है। अगली बार अंदाज़ा नहीं लगाना पड़ेगा।",
+     "v": "flow",
      "title": "प्रॉम्प्ट लॉग",
-     "items": [
+     "nodes": [
       "तारीख",
       "बदलाव",
       "स्कोर",
       "अब भी विफल"
      ],
+     "say": "अपने प्रॉम्प्ट का एक छोटा लॉग रखें। हर पंक्ति में तारीख, बदलाव, स्कोर और अब भी क्या विफल है। अगली बार अंदाज़ा नहीं लगाना पड़ेगा।",
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
      "beats": [
       "तारीख",
       "बदलाव",
       "स्कोर",
       "विफल"
-     ],
-     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+     ]
     }
    ]
   },

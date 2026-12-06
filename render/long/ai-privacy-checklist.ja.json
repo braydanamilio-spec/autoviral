@@ -441,22 +441,22 @@
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
-     "v": "points",
+     "v": "flow",
      "title": "項目2：身元とお金",
-     "items": [
+     "nodes": [
       "マイナンバー",
       "パスポート番号",
       "カード番号",
       "口座番号"
      ],
      "say": "2つ目、身元とお金です。マイナンバー、パスポート番号、カード番号、銀行の口座番号。文章作成にも、コードにも、計画づくりにも、これらは要りません。共有する理由はありません。",
+     "src": "https://support.google.com/gemini/answer/13594961",
      "beats": [
       "マイナンバー",
       "パスポート",
       "カード",
       "口座"
-     ],
-     "src": "https://support.google.com/gemini/answer/13594961"
+     ]
     },
     {
      "v": "compare",

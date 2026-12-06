@@ -441,22 +441,22 @@
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
-     "v": "points",
-     "say": "Deux : identité et argent. Numéro de Sécurité sociale, passeport, carte bancaire, IBAN. Aucune tâche d'écriture, de code ou d'organisation ne les exige : il n'y a aucune bonne raison de les partager.",
+     "v": "flow",
      "title": "OBJET 2 : IDENTITÉ ET ARGENT",
-     "items": [
+     "nodes": [
       "Numéro de Sécurité sociale",
       "Numéro de passeport",
       "Numéro de carte bancaire",
       "IBAN"
      ],
+     "say": "Deux : identité et argent. Numéro de Sécurité sociale, passeport, carte bancaire, IBAN. Aucune tâche d'écriture, de code ou d'organisation ne les exige : il n'y a aucune bonne raison de les partager.",
+     "src": "https://support.google.com/gemini/answer/13594961",
      "beats": [
       "Sécurité sociale",
       "passeport",
       "carte",
       "IBAN"
-     ],
-     "src": "https://support.google.com/gemini/answer/13594961"
+     ]
     },
     {
      "v": "compare",

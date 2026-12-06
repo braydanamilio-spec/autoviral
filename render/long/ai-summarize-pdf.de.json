@@ -113,29 +113,20 @@
      "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
     },
     {
-     "v": "compare",
-     "say": "Laut Doku nimmt eine Anfrage bis zu 600 Seiten auf, bei einem Modell mit einer Million Tokens Fenster, und 100 Seiten bei 200 Tausend. Seiten sind nur eine Grenze. Dichte PDFs können das Fenster zuerst füllen.",
+     "v": "points",
      "title": "GRENZEN EINER ANFRAGE",
-     "left": {
-      "title": "Fenster mit 200 Tausend",
-      "items": [
-       "Bis zu 100 Seiten",
-       "Füllt sich früher"
-      ]
-     },
-     "right": {
-      "title": "Fenster mit 1 Million",
-      "items": [
-       "Bis zu 600 Seiten",
-       "Dichte PDFs füllen es trotzdem"
-      ]
-     },
-     "bad_left": false,
+     "items": [
+      "Bis zu 100 Seiten",
+      "Füllt sich früher",
+      "Bis zu 600 Seiten",
+      "Dichte PDFs füllen es trotzdem"
+     ],
+     "say": "Laut Doku nimmt eine Anfrage bis zu 600 Seiten auf, bei einem Modell mit einer Million Tokens Fenster, und 100 Seiten bei 200 Tausend. Seiten sind nur eine Grenze. Dichte PDFs können das Fenster zuerst füllen.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
      "beats": [
       "600",
       "100"
-     ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+     ]
     },
     {
      "v": "quote",
@@ -496,29 +487,20 @@
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "compare",
-     "say": "Sei ehrlich, was drei Prüfungen bedeuten. Sie fangen offensichtliche Probleme schnell ab und zeigen, ob die Zitate echt sind. Sie beweisen nicht, dass die anderen Aussagen stimmen. Bei einem Vertrag oder einer medizinischen Studie lies die Schlüsselseiten selbst.",
+     "v": "points",
      "title": "3 PRÜFUNGEN SIND EINE STICHPROBE",
-     "left": {
-      "title": "Das erfährst du",
-      "items": [
-       "Offensichtliche Fehler, schnell",
-       "Ob die Zitate echt sind"
-      ]
-     },
-     "right": {
-      "title": "Das nicht",
-      "items": [
-       "Dass alle anderen stimmen",
-       "Dass nichts Wichtiges fehlt"
-      ]
-     },
-     "bad_left": false,
+     "items": [
+      "Offensichtliche Fehler, schnell",
+      "Ob die Zitate echt sind",
+      "Dass alle anderen stimmen",
+      "Dass nichts Wichtiges fehlt"
+     ],
+     "say": "Sei ehrlich, was drei Prüfungen bedeuten. Sie fangen offensichtliche Probleme schnell ab und zeigen, ob die Zitate echt sind. Sie beweisen nicht, dass die anderen Aussagen stimmen. Bei einem Vertrag oder einer medizinischen Studie lies die Schlüsselseiten selbst.",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
      "beats": [
       "echt",
       "beweisen"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+     ]
     }
    ]
   },
