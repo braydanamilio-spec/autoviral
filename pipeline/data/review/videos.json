@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T04:15:41Z",
+ "updated": "2026-12-06T04:22:52Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -174,7 +174,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47596018357",
    "artifact": "long-caching-de",
    "drafted_at": "2026-12-04T10:28:34Z",
-   "updated": "2026-12-06T02:43:06Z",
+   "updated": "2026-12-06T04:22:52Z",
    "qc": {
     "pre": {
      "score": 99.9,
@@ -224,16 +224,19 @@
     "run": "47596018357",
     "since": "2026-12-06T02:01:08Z",
     "store_since": "2026-12-06T02:43:06Z",
-    "store_note": "Drive 429 d1-budget on run 47596018357 (adopted by hand: started before the pipeline existed)",
+    "store_note": "Drive upload_session -> 429 d1-budget",
     "scores": {
      "post": 92.9
     },
     "tries": 0,
     "alert": false,
-    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: Drive 429 d1-budget",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: Drive upload_session -> 429 d1-budget",
     "voiced": [
      "2026-12-06T02:01:08Z"
-    ]
+    ],
+    "store_at": "2026-12-06T04:22:51Z",
+    "stored": false,
+    "updated": "2026-12-06T04:22:52Z"
    }
   },
   {
