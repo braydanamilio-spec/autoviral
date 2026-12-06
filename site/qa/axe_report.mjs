@@ -7,8 +7,8 @@ const BASE = (process.argv[2] || 'https://aistepguide.com').replace(/\/$/, '');
 const paths = ['', '/vi', '/ar'].flatMap((p) => ['/', '/guides/', '/apps/', '/apps/qr-code/', '/tools/', '/search/'].map((x) => p + x));
 const browser = await chromium.launch();
 const rules = new Map(); const errors = []; let checked = 0;
-for (const [w, theme] of [[375, 'dark'], [1280, 'light']]) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
+for (const [w, theme] of [[375, 'dark'], [768, 'light'], [1280, 'light']]) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' });
   await ctx.addInitScript((t) => { try { localStorage.setItem('theme', t); localStorage.setItem('lang', 'en'); } catch (e) {} }, theme);
   const page = await ctx.newPage();
   for (const p of paths) {

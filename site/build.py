@@ -766,7 +766,7 @@ def header(lang, alt, active=""):
                  ("work", page_url(lang, "partnerships"), s["nav_work"]), ("search", PREFIX[lang] + "/search/", s["nav_search"])]
         nav = '<nav class="main" aria-label="Main">%s</nav>' % "".join(
             '<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if k == active else "", esc(t)) for k, u, t in items)
-    return ('<header class="site"><div class="wrap"><a class="brand" href="%s"><img class="lg-d" src="/img/logo-header-dark.svg" width="182" height="34" alt="AI Step Guide"><img class="lg-l" src="/img/logo-header-light.svg" width="182" height="34" alt="" aria-hidden="true" loading="lazy"></a>%s%s</div></header>'
+    return ('<header class="site"><div class="wrap"><a class="brand" href="%s" aria-label="AI Step Guide"><img class="lg-d" src="/img/logo-header-dark.svg" width="182" height="34" alt="AI Step Guide"><img class="lg-l" src="/img/logo-header-light.svg" width="182" height="34" alt="" aria-hidden="true" loading="lazy"></a>%s%s</div></header>'
             % (home_url(lang), nav, ('<span class="av-slot" data-av-nav></span>' if ACCT_ON and lang in FULL else "") + theme_btn(lang) + lang_switch(lang, alt) + '<button class="install" type="button" hidden>%s</button>' % esc(INSTALL.get(lang, INSTALL["en"]))))
 
 
