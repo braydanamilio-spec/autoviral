@@ -1,0 +1,27 @@
+name: expiry-watch
+# Weekly: TLS certificate expiry (apex, www, media), domain registration expiry (RDAP), DNS verification/SPF records. Free, no secrets.
+# A hard problem opens (or comments on) one tracking issue, like live-check.
+on:
+  schedule: [{ cron: '17 5 * * 1' }]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/expiry-watch.yml', 'tests/check_expiry.py']
+permissions: { contents: read }
+concurrency: { group: expiry-watch, cancel-in-progress: false }
+jobs:
+  expiry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: read, issues: write }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { sparse-checkout: tests }
+      - run: python3 tests/check_expiry.py
+      - name: Open or update the tracking issue
+        if: failure() && github.event_name != 'push'
+        env: { GH_TOKEN: "${{ github.token }}", URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" }
+        run: |
+          t="Expiry watch failed (certificate, domain or DNS)"
+          n=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$t\" in:title" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" -R "$GITHUB_REPOSITORY" --body "Failed again: $URL"; else gh issue create -R "$GITHUB_REPOSITORY" --title "$t" --body "tests/check_expiry.py failed on the weekly run: $URL (see the annotations for which item)"; fi

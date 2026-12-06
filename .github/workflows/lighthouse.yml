@@ -113,6 +113,23 @@ jobs:
             fi
             echo "::error::collect incomplete for $u - $msg"
           done
+      - name: Real metrics (median of the runs; readable as a public annotation)
+        if: always()
+        env: { FORM: '${{ matrix.form }}' }
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, statistics as st
+          by = {}
+          for f in glob.glob(".lighthouseci/lhr-*.json"):
+              r = json.load(open(f)); a = r.get("audits", {})
+              if r.get("runtimeError") or "largest-contentful-paint" not in a: continue
+              by.setdefault(r["requestedUrl"].replace("https://aistepguide.com", "") or "/", []).append([a[k].get("numericValue") or 0 for k in ("first-contentful-paint", "largest-contentful-paint", "total-blocking-time", "cumulative-layout-shift", "total-byte-weight")])
+          rows = []
+          for u, v in sorted(by.items()):
+              m = [st.median(c) for c in zip(*v)]
+              rows.append("%s FCP %d LCP %d TBT %d CLS %.3f %dKB" % (u, m[0], m[1], m[2], m[3], m[4] / 1024))
+          if rows: print("::notice title=%s metrics (ms, simulated throttling)::%s" % (os.environ["FORM"], "%0A".join(rows)))
+          PY
       - name: Scores table
         if: always()
         env: { FORM: '${{ matrix.form }}', LINKS: '${{ steps.lh.outputs.links }}', MANIFEST: '${{ steps.lh.outputs.manifest }}' }
