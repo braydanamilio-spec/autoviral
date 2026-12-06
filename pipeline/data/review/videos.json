@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T14:27:37Z",
+ "updated": "2026-12-06T14:27:48Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1296,6 +1296,29 @@
     ]
    },
    "updated": "2026-12-06T14:27:37Z"
+  },
+  {
+   "id": "context-windows.pt-BR.v3",
+   "slug": "context-windows",
+   "lang": "pt-BR.v3",
+   "kind": "short",
+   "title": "Por que o chat da IA piora quanto mais longo fica",
+   "stage": "draft_silent",
+   "script_sha": "ec62278e738b68b4",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 47660969921,
+    "since": "2026-12-06T14:27:48Z",
+    "sig": "8d180c70370bdeaf",
+    "script_sha": "ec62278e738b68b4",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-06T14:27:48Z"
+    ]
+   },
+   "updated": "2026-12-06T14:27:48Z"
   }
  ]
 }
