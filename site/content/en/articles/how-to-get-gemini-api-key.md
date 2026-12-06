@@ -5,7 +5,7 @@ seo_title: How to Get a Gemini API Key (and a Claude Key)
 description: How to get a Gemini API key in Google AI Studio or a Claude key in the Console: official steps, billing and data terms, limits and first-use checks.
 order: 239
 category: workflows
-tags: Gemini API|Claude API|API key
+tags: API key|AI security|Gemini API
 tagkeys: api-keys|ai-security
 flow: Choose provider>Read terms>Create key>Restrict it>Set the variable
 glance: Where=official console only|Claude chat plan=billed separately from the API|First rule=never paste the key in a chat

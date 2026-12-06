@@ -5,7 +5,7 @@ seo_title: Cách lấy API key Gemini và Claude an toàn
 description: Cách lấy API key Gemini trong Google AI Studio hoặc key Claude trong Console: các bước chính thức, thanh toán, điều khoản dữ liệu và giới hạn key.
 order: 239
 category: workflows
-tags: Gemini API|Claude API|API key
+tags: API key|bảo mật AI|Gemini API
 tagkeys: api-keys|ai-security
 flow: Chọn nhà cung cấp>Đọc điều khoản>Tạo key>Giới hạn key>Đặt biến
 glance: Nơi tạo=chỉ trang chính thức|Gói chat Claude=tính tiền riêng với API|Quy tắc đầu=không dán key vào chat
