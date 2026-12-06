@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""ci_sweeper.py: infrastructure detection, cron arithmetic and the never-re-run rule. Fail closed."""
+import datetime as dt, glob, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+from ci_sweeper import RERUN_OK, is_infra, last_due
+
+j = lambda steps, notes=(): {"failed_steps": list(steps), "annotations": list(notes)}
+assert is_infra([j(["Run actions/checkout@v4"])])
+assert is_infra([j(["Build"], ["The hosted runner lost communication with the server."])])
+assert not is_infra([j(["Build"], ["Process completed with exit code 1."])])
+assert not is_infra([j(["Run actions/setup-python@v5"]), j(["Tests"])])   # one real failure blocks the re-run
+assert not is_infra([])
+at = lambda *a: dt.datetime(*a, tzinfo=dt.timezone.utc)
+assert last_due("*/15 * * * *", at(2026, 12, 6, 10, 7)) == at(2026, 12, 6, 10, 0)
+assert last_due("10 */3 * * *", at(2026, 12, 6, 2, 0)) == at(2026, 12, 6, 0, 10)
+assert last_due("0 5 * * 1", at(2026, 12, 6, 12, 0)) == at(2026, 11, 30, 5, 0)   # 2026-12-06 is a Sunday
+assert last_due("40 0 * * 1-5", at(2026, 12, 6, 12, 0)) == at(2026, 12, 4, 0, 40)
+bad = ("publish", "video", "grabcast", "render", "news", "draft", "voice", "post", "deploy", "pipeline", "facebook", "listen")
+assert not [n for n in RERUN_OK if any(b in n for b in bad)], "publishing/render workflows must never be re-run"
+have = {os.path.basename(p)[:-4] for p in glob.glob(".github/workflows/*.yml")}
+assert RERUN_OK <= have, RERUN_OK - have
+print("check_ci_sweeper: ok")

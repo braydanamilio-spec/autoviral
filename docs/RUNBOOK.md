@@ -85,3 +85,7 @@ Thiếu secret: workflow tự bỏ qua, không báo đỏ. Cập nhật `docs/PR
 ### Secret chủ cần thêm (GitHub repo -> Settings -> Secrets and variables -> Actions)
 Chung: `REVIEW_FIREBASE_SA`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET`.
 Mỗi kênh, với `<K>` = VI, EN, PT_BR, DE, FR, ES, ID, HI, JA: `YT_REFRESH_TOKEN_<K>`, `FB_PAGE_ID_<K>`, `FB_PAGE_TOKEN_<K>` (Page access token có quyền `pages_manage_posts`, `pages_read_engagement`, `pages_show_list`). Dùng OAuth client riêng cho kênh thì thêm `YT_CLIENT_ID_<K>`, `YT_CLIENT_SECRET_<K>`.
+
+## CI sweeper (`ci-sweeper.yml`, every 15 min)
+- Open issues with label `ci-sweeper`: one per red workflow on main, closed automatically when green; the pinned "CI status (auto)" lists red workflows and overdue or disabled schedules.
+- Re-runs failed jobs once, only for the read-only workflows in `RERUN_OK` (`scripts/ci_sweeper.py`) and only when the failure looks like runner/network trouble. Publishing, video, GrabCast, render and deploy workflows are never re-run: look at the issue and decide.

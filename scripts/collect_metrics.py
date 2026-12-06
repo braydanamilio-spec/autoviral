@@ -301,8 +301,13 @@ def system(out):
             if not w["last"]: w["last"] = {"at": r["created_at"], "conclusion": r["conclusion"], "url": r["html_url"]}
         d["workflows_7d"] = sorted([{"name": w["name"], "runs": w["runs"], "failed": w["failed"], "avg_s": int(sum(w["dur"]) / len(w["dur"])) if w["dur"] else None, "last": w["last"]}
                                     for w in by.values() if w["runs"]], key=lambda x: (-x["failed"], x["name"]))
-        d["ci"] = {"failed_24h": sum(1 for r in runs if r.get("conclusion") == "failure" and r.get("head_branch") == "main" and pdt(r["created_at"]) > cut24),
-                   "runs_24h": sum(1 for r in runs if pdt(r["created_at"]) > cut24), "in_progress": sum(1 for r in runs if r.get("status") != "completed")}
+        # the last 100 runs can cover only a few hours: the 24 h counts come from filtered totals
+        def total(**q):
+            s2, j2, _ = gh(f"repos/{REPO}/actions/runs", dict(q, per_page=1, created=">" + iso(cut24)))
+            return j2.get("total_count") if s2 == 200 else None
+        failed, allruns = total(status="failure", branch="main"), total()
+        if failed is None or allruns is None: d["ci_error"] = "github: 24h totals unavailable"
+        else: d["ci"] = {"failed_24h": failed, "runs_24h": allruns, "in_progress": sum(1 for r in runs if r.get("status") != "completed")}
     else: d["ci_error"] = f"github http {st}"
     st, j, _ = gh(f"repos/{REPO}")
     if st == 200: d["repo"] = {"size_kb": j.get("size"), "stars": j.get("stargazers_count"), "open_issues": j.get("open_issues_count"), "default_branch": j.get("default_branch"), "pushed_at": j.get("pushed_at")}
