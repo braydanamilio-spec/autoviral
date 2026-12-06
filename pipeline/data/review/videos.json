@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T04:52:03Z",
+ "updated": "2026-12-06T05:00:10Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -33,7 +33,7 @@
     "example": false,
     "updated": "2026-12-03T11:29:41Z"
    },
-   "updated": "2026-12-06T04:23:17Z",
+   "updated": "2026-12-06T05:00:10Z",
    "kind": "long",
    "script_sha": "9d35cc38f25c1483",
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47259738035",
@@ -41,14 +41,19 @@
    "drafted_at": "2026-12-04T04:03:48Z",
    "pipe": {
     "voiced": [],
-    "state": "draft_running",
+    "state": "draft_ok",
     "step": "draft",
     "run": 47607951270,
     "since": "2026-12-06T04:23:17Z",
     "sig": "2e1ca9c09e61dca3",
     "script_sha": "a0da71a1b4cbe483",
     "reason": "",
-    "alert": false
+    "alert": false,
+    "tries": 0,
+    "scores": {
+     "draft": 93.9
+    },
+    "updated": "2026-12-06T05:00:10Z"
    }
   },
   {
