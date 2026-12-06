@@ -1,0 +1,215 @@
+{
+ "outro": {
+  "takeaway": "पहले स्रोत, पिक्सल बाद में।",
+  "action": "शेयर से पहले दस मिनट रुकें।",
+  "next": "प्रॉम्प्ट कैसे लिखें"
+ },
+ "lang": "hi",
+ "voice": "Lekha",
+ "series": "AI कदम दर कदम",
+ "ep": "एपिसोड 13",
+ "title": "असली या नक़ली क्लिप? पहले स्रोत देखें",
+ "steps": [
+  "क्लिप",
+  "स्रोत",
+  "लेबल",
+  "ठहराव"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 वायरल क्लिप।",
+    "क्या वह असली है?"
+   ],
+   "say": "1 वायरल क्लिप। क्या वह असली है?",
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "स्रोत",
+   "sub": "पहले, पिक्सल बाद में",
+   "say": "पिक्सल से परखना आम ग़लती है। स्रोत से शुरू कीजिए।",
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "कोई नहीं",
+   "label": "नक़ली का एक पक्का संकेत, MIT के अनुसार",
+   "sub": "पिक्सल के संकेत सिर्फ़ इशारे",
+   "say": "MIT कहता है, नक़ली का कोई एक पक्का संकेत नहीं।",
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "कैप्शन से नहीं, तस्वीर से खोजिए।",
+   "sub": "एक उदाहरण",
+   "src": "https://support.google.com/websearch/answer/1325808",
+   "caption": "तस्वीर से खोजें",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "खोज में तस्वीर वाला आइकन दबाएँ"
+     },
+     {
+      "out": "फ़ाइल डालें या लिंक चिपकाएँ"
+     },
+     {
+      "out": "सबसे पुरानी प्रति ढूँढें"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "कोई लेबल है?",
+   "sub": "Content Credentials",
+   "say": "क्या उस पर लेबल है?",
+   "src": "https://c2pa.org/"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "C2PA",
+   "label": "उत्पत्ति और संपादन का खुला मानक",
+   "sub": "पोषण-लेबल जैसा",
+   "say": "Content Credentials पोषण-लेबल जैसे हैं।",
+   "src": "https://c2pa.org/",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 जाँचें",
+   "items": [
+    "स्रोत खोजें",
+    "तस्वीर से खोजें",
+    "लेबल देखें"
+   ],
+   "sub": "जाँच 1",
+   "say": "एक: स्रोत खोजिए।",
+   "src": "https://support.google.com/websearch/answer/14177408"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 जाँचें",
+   "items": [
+    "स्रोत खोजें",
+    "तस्वीर से खोजें",
+    "लेबल देखें"
+   ],
+   "sub": "जाँच 2",
+   "say": "दो: तस्वीर से खोजिए।",
+   "src": "https://support.google.com/websearch/answer/1325808"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "पर लेबल हट सकते हैं, इसलिए लेबल न होना कुछ साबित नहीं करता।",
+   "sub": "C2PA FAQ से",
+   "src": "https://c2pa.org/faq",
+   "caption": "लेबल ग़ायब हो सकता है",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "लेबल हटा"
+     },
+     {
+      "out": "नतीजा: अज्ञात"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 जाँचें",
+   "items": [
+    "स्रोत खोजें",
+    "तस्वीर से खोजें",
+    "लेबल देखें"
+   ],
+   "sub": "जाँच 3",
+   "say": "तीन: लेबल देखिए।",
+   "src": "https://c2pa.org/",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "सार",
+   "items": [
+    "पहले स्रोत",
+    "तस्वीर से खोजें",
+    "लेबल सिर्फ़ इशारा"
+   ],
+   "sub": "सार",
+   "say": "सार: स्रोत, तस्वीर से खोज, लेबल, फिर ठहराव।",
+   "src": "https://support.google.com/websearch/answer/14177408"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "अभी आज़माएँ",
+   "hint": "शेयर से पहले दस मिनट रुकें",
+   "sub": "अगला: प्रॉम्प्ट लिखना",
+   "say": "तो क्या क्लिप असली है? अभी करें: शेयर से पहले रुकिए।",
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "इस वीडियो में AI से बनी आवाज़ और कोड से बने दृश्य हैं; तथ्य दिए गए स्रोतों से जाँचे गए। माने गए आँकड़े केवल उदाहरण हैं। अनुवाद की अभी किसी मूल हिन्दी भाषी ने समीक्षा नहीं की है।",
+ "sources": [
+  {
+   "url": "https://support.google.com/websearch/answer/14177408",
+   "verified": "2026-12-06",
+   "claim": "About this image"
+  },
+  {
+   "url": "https://support.google.com/websearch/answer/1325808",
+   "verified": "2026-12-06",
+   "claim": "तस्वीर से खोज"
+  },
+  {
+   "url": "https://c2pa.org/",
+   "verified": "2026-12-06",
+   "claim": "C2PA का परिचय"
+  },
+  {
+   "url": "https://c2pa.org/faq",
+   "verified": "2026-12-06",
+   "claim": "C2PA FAQ"
+  },
+  {
+   "url": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+   "verified": "2026-12-06",
+   "claim": "MIT Detect Fakes"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

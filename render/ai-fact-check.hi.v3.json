@@ -1,0 +1,207 @@
+{
+ "outro": {
+  "takeaway": "AI यक़ीन से बोलता है, जाँचना आपका काम है।",
+  "action": "आज एक दावे का स्रोत खोलें।",
+  "next": "AI आवाज़ वाली ठगी"
+ },
+ "lang": "hi",
+ "voice": "Lekha",
+ "series": "AI कदम दर कदम",
+ "ep": "एपिसोड 13",
+ "title": "AI पूरे यक़ीन से बोला: क्या सही है?",
+ "steps": [
+  "यक़ीन",
+  "मामला",
+  "स्रोत",
+  "3 क़दम"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI ने दिए 3 तथ्य।",
+    "क्या वे सच हैं?"
+   ],
+   "say": "AI ने 3 तथ्य दिए। क्या वे सच हैं?",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "स्रोत",
+   "sub": "AI का वादा नहीं",
+   "say": "वादा नहीं, स्रोत माँगिए।",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "2023 में एक वकील ने चैटबॉट से पूछा कि अदालती मामला असली है क्या। उसने हाँ कहा।",
+   "sub": "अदालत के आदेश से",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+   "caption": "सवाल",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "क्या वर्गीज़ असली मामला है?"
+     },
+     {
+      "out": "AI: हाँ, वह मौजूद है"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "$5,000",
+   "label": "जुर्माना: वे मामले थे ही नहीं",
+   "sub": "न्यूयॉर्क संघीय अदालत, 22 जून 2023",
+   "say": "वे मामले थे ही नहीं। अदालत ने वकीलों पर 5,000 डॉलर का जुर्माना लगाया।",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "AI पुष्टि करे?",
+   "sub": "वही AI नहीं",
+   "say": "तो पुष्टि कौन करे? वही AI नहीं।",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 क़दम",
+   "items": [
+    "3 दावे चुनें",
+    "स्रोत खोलें",
+    "नाम, तारीख़, संख्या मिलाएँ"
+   ],
+   "sub": "क़दम 1",
+   "say": "एक: वे तीन दावे चुनिए जो मायने रखते हैं।",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 क़दम",
+   "items": [
+    "3 दावे चुनें",
+    "स्रोत खोलें",
+    "नाम, तारीख़, संख्या मिलाएँ"
+   ],
+   "sub": "क़दम 2",
+   "say": "दो: प्राथमिक स्रोत खोलिए।",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "तीन: हर संख्या मिलाइए। एक गढ़ा उदाहरण: AI ने कहा दस गुना, स्रोत में दोगुनी संभावना।",
+   "sub": "एक गढ़ा उदाहरण",
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "caption": "ग़लत: 10 गुना बनाम 2 गुना",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "AI (गढ़ा): 10 गुना बेहतर"
+     },
+     {
+      "out": "स्रोत: दोगुनी संभावना, ग़लत"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "2 गुना",
+   "label": "स्रोत के अनुसार दोगुनी संभावना",
+   "sub": "Stanford का पन्ना",
+   "say": "स्रोत कहता है: दोगुनी संभावना।",
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 क़दम",
+   "items": [
+    "3 दावे चुनें",
+    "स्रोत खोलें",
+    "नाम, तारीख़, संख्या मिलाएँ"
+   ],
+   "sub": "क़दम 3",
+   "say": "तीन: नाम, तारीख़ और संख्या मिलाइए।",
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "सार",
+   "items": [
+    "तीन दावे चुनें",
+    "स्रोत खोलें",
+    "हर ब्योरा मिलाएँ"
+   ],
+   "sub": "सार",
+   "say": "सार: चुनिए, खोलिए, मिलाइए।",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "अभी आज़माएँ",
+   "hint": "एक दावे को उसके स्रोत पर जाँचें",
+   "sub": "अगला: AI से बनी ठगी",
+   "say": "तो क्या वे 3 तथ्य सच हैं? स्रोत खोलकर देखिए। एक दावे पर आज़माइए।",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "इस वीडियो में AI से बनी आवाज़ और कोड से बने दृश्य हैं; तथ्य दिए गए स्रोतों से जाँचे गए। माने गए आँकड़े केवल उदाहरण हैं। अनुवाद की अभी किसी मूल हिन्दी भाषी ने समीक्षा नहीं की है।",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "भ्रम घटाने की गाइड: \"पता नहीं\" कहने की छूट, सीधे उद्धरण, असमर्थित दावे वापस लेना, कई बार चलाकर मिलाना, फिर भी अहम जानकारी जाँचना"
+  },
+  {
+   "url": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "verified": "2026-12-06",
+   "claim": "लगभग 500 छात्रों पर यादृच्छिक प्रयोग, छह 50-मिनट के पाठ, संदिग्ध साइटें पहचानने में दोगुने सक्षम, फिर भी आधे अंक; तथ्य-जाँचकर्ता बनाम इतिहासकार और स्नातक छात्र; पार्श्व पठन"
+  },
+  {
+   "url": "https://cor.inquirygroup.org/",
+   "verified": "2026-12-06",
+   "claim": "Civic Online Reasoning मुफ़्त है; तीन सवाल: इसके पीछे कौन, प्रमाण क्या, दूसरे स्रोत क्या कहते हैं"
+  },
+  {
+   "url": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+   "verified": "2026-12-06",
+   "claim": "Mata v. Avianca का 22 जून 2023 का आदेश: वकील ने चैटबॉट से पूछा कि मामला असली है क्या, उसने हाँ कहा; 5,000 डॉलर जुर्माना; भरोसेमंद AI टूल इस्तेमाल करने में कुछ अनुचित नहीं, पर वकीलों को सटीकता पक्की करनी होती है"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

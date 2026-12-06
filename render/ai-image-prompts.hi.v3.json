@@ -1,0 +1,229 @@
+{
+ "outro": {
+  "takeaway": "हिस्सों के नाम दें, एक बार में एक बदलाव करें।",
+  "action": "सिर्फ़ रोशनी बदलें, फिर मिलाएँ।",
+  "next": "प्रॉम्प्ट कैसे लिखें"
+ },
+ "lang": "hi",
+ "voice": "Lekha",
+ "series": "AI कदम दर कदम",
+ "ep": "एपिसोड 13",
+ "title": "बिगड़ी AI तस्वीर: एक चीज़ बदलें",
+ "steps": [
+  "तस्वीर",
+  "हिस्से",
+  "एक",
+  "नियम"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI तस्वीर बिगड़ी?",
+    "1 आदत से सुधरेगी"
+   ],
+   "say": "AI तस्वीर बिगड़ी? 1 आदत से सुधरेगी।",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "एक",
+   "sub": "कोशिश में एक बदलाव",
+   "say": "ग़लती: सब कुछ बदल देना। एक बार में एक चीज़ बदलिए।",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "6",
+   "label": "हिस्सों के नाम दें",
+   "sub": "हमारी जाँच-सूची",
+   "say": "6 हिस्सों के नाम दीजिए।",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "विषय, जगह, शैली, रोशनी।",
+   "sub": "एक उदाहरण",
+   "src": "https://aistudio.google.com/docs/image-generation",
+   "caption": "नामित हिस्से",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "विषय: लाल केतली"
+     },
+     {
+      "out": "जगह: लकड़ी की मेज़"
+     },
+     {
+      "out": "शैली: जलरंग"
+     },
+     {
+      "out": "रोशनी: नरम खिड़की की रोशनी"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "क्या बदलें?",
+   "sub": "सिर्फ़ एक हिस्सा",
+   "say": "तस्वीर बिगड़ी है। क्या बदलेंगे?",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "1",
+   "label": "हिस्सा हर कोशिश में",
+   "sub": "आधिकारिक गाइड के अनुसार",
+   "say": "1 हिस्सा बदलिए, फिर मिलाइए।",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "सिर्फ़ रोशनी बदलिए और देखिए क्या होता है।",
+   "sub": "एक उदाहरण",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "caption": "सिर्फ़ रोशनी",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "रोशनी: सुबह की नरम खिड़की"
+     },
+     {
+      "out": "सिर्फ़ रोशनी बदली, सही"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 नियम",
+   "items": [
+    "विषय और जगह बताएँ",
+    "शैली, रोशनी, कैमरा जोड़ें",
+    "हर कोशिश में एक हिस्सा बदलें"
+   ],
+   "sub": "नियम 1",
+   "say": "एक: विषय और जगह बताइए।",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 नियम",
+   "items": [
+    "विषय और जगह बताएँ",
+    "शैली, रोशनी, कैमरा जोड़ें",
+    "हर कोशिश में एक हिस्सा बदलें"
+   ],
+   "sub": "नियम 2",
+   "say": "दो: शैली और रोशनी जोड़िए।",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "जो चाहिए वही बताइए: एक ख़ाली सड़क, न कि \"कोई कार नहीं\"।",
+   "sub": "एक उदाहरण",
+   "src": "https://aistudio.google.com/docs/image-generation",
+   "caption": "सकारात्मक ढंग से कहें",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "इसकी जगह: कोई कार नहीं"
+     },
+     {
+      "out": "कहें: एक ख़ाली शांत सड़क"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 नियम",
+   "items": [
+    "विषय और जगह बताएँ",
+    "शैली, रोशनी, कैमरा जोड़ें",
+    "हर कोशिश में एक हिस्सा बदलें"
+   ],
+   "sub": "नियम 3",
+   "say": "तीन: हर कोशिश में एक हिस्सा बदलिए।",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "सार",
+   "items": [
+    "हिस्सों के नाम दें",
+    "सकारात्मक ढंग से कहें",
+    "एक बार में एक बदलाव"
+   ],
+   "sub": "सार",
+   "say": "सार: नाम दीजिए, सकारात्मक कहिए, एक बदलिए।",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "अभी आज़माएँ",
+   "hint": "सिर्फ़ रोशनी बदलें, फिर मिलाएँ",
+   "sub": "अगला: प्रॉम्प्ट लिखना",
+   "say": "तस्वीर बिगड़ी? अभी करें: सिर्फ़ रोशनी बदलिए।",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+  }
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "इस वीडियो में AI से बनी आवाज़ और कोड से बने दृश्य हैं; तथ्य दिए गए स्रोतों से जाँचे गए। माने गए आँकड़े केवल उदाहरण हैं। अनुवाद की अभी किसी मूल हिन्दी भाषी ने समीक्षा नहीं की है।",
+ "sources": [
+  {
+   "url": "https://aistudio.google.com/docs/image-generation",
+   "verified": "2026-12-06",
+   "claim": "फ़ोटो जैसे चित्र का साँचा, सकारात्मक शब्दावली, दोहराकर सुधारना"
+  },
+  {
+   "url": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "verified": "2026-12-06",
+   "claim": "एक बदलाव प्रति संपादन; अपवर्जन साफ़ लिखें"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/image-generation",
+   "verified": "2026-12-06",
+   "claim": "सीमाएँ: लिखावट, एकरूपता, संयोजन"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "outro": {
+  "takeaway": "भेजने से पहले नाम, तारीख़, फ़ाइल जाँचें।",
+  "action": "भेजने से पहले 3 चीज़ें जाँचें।",
+  "next": "प्रॉम्प्ट कैसे लिखें"
+ },
+ "lang": "hi",
+ "voice": "Lekha",
+ "series": "AI कदम दर कदम",
+ "ep": "एपिसोड 13",
+ "title": "AI ने ईमेल लिखा: भेजें?",
+ "steps": [
+  "लिखें",
+  "ड्राफ़्ट",
+  "जाँचें",
+  "भेजें"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 ईमेल में 3 ग़लतियाँ।",
+    "क्या आप ढूँढेंगे?"
+   ],
+   "say": "1 ईमेल में 3 ग़लतियाँ। क्या आप ढूँढ सकते हैं?",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "जाँचिए",
+   "sub": "भेजने से पहले",
+   "say": "अभी मत भेजिए। पहले जाँचिए।",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "3",
+   "label": "चीज़ें जाँचनी हैं",
+   "sub": "भेजने से पहले",
+   "say": "बस तीन चीज़ें जाँचनी हैं।",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "गढ़ा हुआ ड्राफ़्ट। सहकर्मी नेहा है, समय-सीमा शुक्रवार, फिर भी ड्राफ़्ट ग़लत है।",
+   "sub": "एक उदाहरण",
+   "src": "https://support.google.com/mail/answer/14355636",
+   "caption": "ग़लत ड्राफ़्ट",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "प्रिय नीरज,"
+     },
+     {
+      "out": "गुरुवार तक भेजें।"
+     },
+     {
+      "out": "टेम्पलेट संलग्न है।"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "नाम सही है?",
+   "sub": "वर्तनी देखें",
+   "say": "एक: क्या नाम सही है?",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 1,
+   "title": "3 जाँचें",
+   "items": [
+    "नाम सही है?",
+    "तारीख़, रक़म सही?",
+    "फ़ाइल जुड़ी है?"
+   ],
+   "sub": "जाँच 1",
+   "say": "नाम नेहा होना चाहिए, नीरज नहीं।",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 2,
+   "title": "3 जाँचें",
+   "items": [
+    "नाम सही है?",
+    "तारीख़, रक़म सही?",
+    "फ़ाइल जुड़ी है?"
+   ],
+   "sub": "जाँच 2",
+   "say": "दो: क्या तारीख़ और रक़म सही हैं?",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "तीन: वाक्य नहीं, पेपरक्लिप देखिए।",
+   "sub": "एक उदाहरण",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "caption": "फ़ाइल असली",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "टेम्पलेट संलग्न है।"
+     },
+     {
+      "out": "पेपरक्लिप: हाँ"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 जाँचें",
+   "items": [
+    "नाम सही है?",
+    "तारीख़, रक़म सही?",
+    "फ़ाइल जुड़ी है?"
+   ],
+   "sub": "जाँच 3",
+   "say": "तीन: क्या फ़ाइल जुड़ी है?",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "layer": "expert"
+  },
+  {
+   "v": "stamp",
+   "step": 3,
+   "word": "[ग्राहक]",
+   "sub": "प्लेसहोल्डर रखें",
+   "say": "और राज़ कभी मत चिपकाइए। प्लेसहोल्डर रखिए।",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "सार",
+   "items": [
+    "संदर्भ, लक्ष्य, लहजा",
+    "ड्राफ़्ट सिर्फ़ शुरुआत है",
+    "नाम, तारीख़, फ़ाइल"
+   ],
+   "sub": "सार",
+   "say": "सार: संदर्भ दें, नाम, तारीख़, फ़ाइल जाँचें।",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "अभी आज़माएँ",
+   "hint": "भेजने से पहले 3 चीज़ें जाँचें",
+   "sub": "अगला: प्रॉम्प्ट लिखना",
+   "say": "तो क्या अब तीनों ग़लतियाँ दिखीं? अभी करें: तीन चीज़ें जाँचिए।",
+   "src": "https://support.google.com/mail/answer/13955415"
+  }
+ ],
+ "format": "teardown",
+ "value_types": [
+  "calculation",
+  "checklist",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "disclosure": "इस वीडियो में AI से बनी आवाज़ और कोड से बने दृश्य हैं; तथ्य दिए गए स्रोतों से जाँचे गए। माने गए आँकड़े केवल उदाहरण हैं। अनुवाद की अभी किसी मूल हिन्दी भाषी ने समीक्षा नहीं की है।",
+ "sources": [
+  {
+   "url": "https://support.google.com/mail/answer/14355636",
+   "verified": "2026-12-06",
+   "claim": "Gmail में Gemini ग़लत जानकारी सुझा सकता है"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "verified": "2026-12-06",
+   "claim": "Outlook में Copilot: भेजने से पहले ड्राफ़्ट जाँचें और संपादित करें"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "उपभोक्ता प्लान की सामग्री से मॉडल सीख सकते हैं जब तक ऑप्ट-आउट न करें"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}
