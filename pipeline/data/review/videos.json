@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T11:35:16Z",
+ "updated": "2026-12-06T11:36:17Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1009,6 +1009,27 @@
      "updated": "2026-12-06T11:19:57Z"
     }
    }
+  },
+  {
+   "id": "tokens.hi",
+   "slug": "tokens",
+   "lang": "hi",
+   "kind": "long",
+   "title": "टोकन: टेक्स्ट से पैसे तक। कुछ भाषाएँ महँगी क्यों पड़ती हैं और AI का बिल कैसे घटाएँ",
+   "stage": "draft_silent",
+   "script_sha": "4e5d9907ff23ebb7",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 47644688632,
+    "since": "2026-12-06T11:36:17Z",
+    "sig": "635d434544d4a06f",
+    "script_sha": "4e5d9907ff23ebb7",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-06T11:36:17Z"
   }
  ]
 }
