@@ -1,0 +1,755 @@
+{
+ "outro": {
+  "takeaway": "Obrolan bisa disimpan, dibaca, dan dipakai melatih.",
+  "action": "Matikan pelatihan, pakai obrolan sementara.",
+  "next": "Kenapa AI mengarang jawaban?"
+ },
+ "lang": "id",
+ "tts": "auto",
+ "series": "AI BERTAHAP",
+ "ep": "PANJANG 12",
+ "title": "Apa yang aman ditempel ke chatbot AI: ke mana obrolan pergi dan daftar periksa 5 butir",
+ "thumb": {
+  "line1": "TEMPEL APA?",
+  "line2": "5 BUTIR PERIKSA",
+  "badge": "!",
+  "tag": "PRIVASI AI"
+ },
+ "chapters": [
+  {
+   "title": "Pengantar",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Anda menempel 1 kontrak ke chatbot. Ke mana perginya? Di akhir video, Anda punya dua saklar untuk dicek dan daftar periksa 5 butir.",
+     "lines": [
+      "MENEMPEL KONTRAK",
+      "KE CHATBOT?"
+     ],
+     "tag": "DAFTAR PERIKSA PRIVASI AI",
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "terminal",
+     "say": "Contoh rekaan. Asisten meminta teks lengkap, jadi Anda menempel semuanya. Nama, harga, dan alamat rumah, semua dalam satu kotak obrolan. Rasanya seperti percakapan pribadi, padahal bukan catatan pribadi.",
+     "title": "SEKALI TEMPEL",
+     "nodes": [
+      "Nama",
+      "Harga",
+      "Alamat"
+     ],
+     "caption": "Satu klik pada Kirim",
+     "beats": [
+      "nama",
+      "harga",
+      "alamat"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "> Tempel seluruh kontrak di sini"
+       },
+       {
+        "out": "[nama kedua pihak]"
+       },
+       {
+        "out": "[harga, alamat rumah]"
+       },
+       {
+        "out": "→ Kirim"
+       }
+      ]
+     },
+     "src": "https://support.google.com/gemini/answer/13594961"
+    }
+   ]
+  },
+  {
+   "title": "Ke mana obrolan Anda bisa pergi",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Obrolan bukan catatan pribadi. Tergantung produk dan pengaturan Anda, penyedia bisa menyimpannya, membiarkan orang membaca sampelnya, atau memakainya untuk melatih model berikutnya.",
+     "title": "TIGA HAL BISA TERJADI",
+     "items": [
+      "Disimpan",
+      "Sampelnya dibaca",
+      "Melatih model"
+     ],
+     "beats": [
+      "menyimpannya",
+      "membaca",
+      "melatih"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "quote",
+     "say": "Halaman bantuan OpenAI menyebut bahwa pada paket individu, konten Anda bisa dipakai untuk melatih modelnya. Kalau tidak mau, Anda harus menolaknya sendiri. Itu bukan pilihan sekali saja saat mendaftar.",
+     "tag": "HALAMAN BANTUAN OPENAI",
+     "text": "Paket individu: bisa melatih, kecuali Anda menolak.",
+     "beats": [
+      "individu",
+      "menolak"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "compare",
+     "say": "Tidak semua paket sama. Halaman yang sama menyebut konten paket bisnis, enterprise, dan API tidak dipakai untuk meningkatkan model secara bawaan. Paket pribadi berbeda, jadi akun yang sedang Anda pakai itu penting.",
+     "title": "CHATBOT SAMA, ATURAN BEDA",
+     "left": {
+      "title": "Paket pribadi",
+      "items": [
+       "Bisa melatih model",
+       "Anda yang menolak",
+       "Cek pengaturannya"
+      ]
+     },
+     "right": {
+      "title": "Bisnis dan API",
+      "items": [
+       "Bawaan: tidak dipakai",
+       "Diatur kontrak",
+       "Tanya admin Anda"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "pribadi",
+      "bisnis"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "stat",
+     "say": "Halaman Google blak-blakan soal manusia. Peninjau, termasuk penyedia layanan terlatih, membaca sebagian obrolan. Jangan masukkan apa pun yang tak ingin mereka lihat.",
+     "value": "ORANG ASLI",
+     "label": "bisa membaca sebagian obrolan",
+     "beats": [
+      "peninjau",
+      "membaca"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "quote",
+     "say": "Pusat privasi Claude menyebut obrolan bisa dipakai untuk pelatihan jika pengaturan Model Improvement aktif, atau jika sebuah obrolan ditandai untuk ditinjau demi keamanan.",
+     "tag": "PUSAT PRIVASI CLAUDE",
+     "text": "Dua jalur masuk: pengaturan aktif, atau tanda keamanan.",
+     "beats": [
+      "pengaturan",
+      "ditandai"
+     ],
+     "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
+    },
+    {
+     "v": "flow",
+     "say": "Jadi perjalanan potongan yang Anda tempel begini. Anda menempel, ia disimpan, dan pengaturan Anda menentukan sisanya. Tiap penyedia menamai pengaturannya berbeda, dan tampilan layarnya sering berubah.",
+     "title": "PERJALANAN SEBUAH TEMPELAN",
+     "nodes": [
+      "Anda menempel",
+      "Disimpan",
+      "Pengaturan menentukan"
+     ],
+     "caption": "Buka halaman penyedia Anda",
+     "beats": [
+      "menempel",
+      "disimpan",
+      "pengaturan"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "terminal",
+     "say": "Untuk mengecek sendiri, buka halaman privasi penyedia yang Anda pakai. Cari tiga hal: pelatihan, riwayat, dan manusia. Tulis ketiga jawabannya di atas kertas.",
+     "title": "CEK DENGAN 3 KATA",
+     "nodes": [
+      "Pelatihan",
+      "Riwayat",
+      "Manusia"
+     ],
+     "caption": "Tiga pertanyaan, tiga jawaban",
+     "beats": [
+      "pelatihan",
+      "riwayat",
+      "manusia"
+     ],
+     "term": {
+      "title": "cari di halaman penyedia",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "1. pelatihan: aktif atau mati?"
+       },
+       {
+        "out": "2. riwayat: disimpan berapa lama?"
+       },
+       {
+        "out": "3. manusia: adakah yang membacanya?"
+       }
+      ]
+     },
+     "src": "https://support.google.com/gemini/answer/13594961"
+    }
+   ]
+  },
+  {
+   "title": "Dua saklar",
+   "scenes": [
+    {
+     "v": "terminal",
+     "say": "Saklar satu: matikan pelatihan. Di ChatGPT, buka Settings, lalu Data controls, dan matikan Improve the model for everyone. Nama menu bisa berubah, jadi cek halaman penyedianya.",
+     "title": "SAKLAR 1: PELATIHAN MATI",
+     "nodes": [
+      "Buka Settings",
+      "Data controls",
+      "Matikan"
+     ],
+     "caption": "Menu berubah: cek halamannya",
+     "beats": [
+      "Settings",
+      "Data controls",
+      "matikan"
+     ],
+     "term": {
+      "title": "jalur dari halaman bantuan",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Settings"
+       },
+       {
+        "out": "  → Data controls"
+       },
+       {
+        "out": "    Improve the model for everyone: Off"
+       }
+      ]
+     },
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "points",
+     "say": "Saklar dua adalah obrolan sementara, dan hanya butuh satu klik. OpenAI menyebut obrolan sementara tidak masuk riwayat, tidak membuat memori, dan tidak dipakai untuk meningkatkan model selama tetap sementara.",
+     "title": "SAKLAR 2: OBROLAN SEMENTARA",
+     "items": [
+      "Tidak masuk riwayat",
+      "Tanpa memori baru",
+      "Tidak dipakai melatih"
+     ],
+     "beats": [
+      "riwayat",
+      "memori",
+      "meningkatkan"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    },
+    {
+     "v": "compare",
+     "say": "Penyedia lain punya gagasan sama dengan nama berbeda, dan carilah sebelum obrolan sensitif. Claude menyebutnya obrolan incognito dan menyatakan tidak pernah dipakai untuk meningkatkan Claude. Gemini menyebut obrolan sementaranya tidak dipakai untuk pelatihan. Nama dan menu berbeda, jadi lihat di tiap aplikasi.",
+     "title": "GAGASAN SAMA, NAMA LAIN",
+     "left": {
+      "title": "Claude",
+      "items": [
+       "Obrolan incognito",
+       "Tak dipakai meningkatkan",
+       "Cari di aplikasinya"
+      ]
+     },
+     "right": {
+      "title": "Gemini",
+      "items": [
+       "Temporary Chat",
+       "Tak dipakai melatih",
+       "Cari di aplikasinya"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "incognito",
+      "sementara"
+     ],
+     "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
+    },
+    {
+     "v": "stat",
+     "say": "Tapi sementara bukan berarti tak terlihat. OpenAI menyebut bisa menyimpan salinan untuk waktu terbatas demi keamanan. Gemini juga menyimpan obrolan sementara bersama akun Anda untuk beberapa waktu.",
+     "value": "MASIH BISA TERLIHAT",
+     "label": "bisa tetap disimpan sebentar demi keamanan",
+     "beats": [
+      "terlihat",
+      "keamanan"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    },
+    {
+     "v": "flow",
+     "say": "Lalu bagaimana memilih? Tanya diri sendiri: apakah ini sensitif? Kalau ya, pakai obrolan sementara dan hapus nama-namanya. Kalau urusan kerja, tanya admin. Kalau teks publik, obrolan biasa tidak masalah.",
+     "title": "PILIHAN CEPAT 3 JALUR",
+     "nodes": [
+      "Sensitif: obrolan sementara",
+      "File kerja: tanya admin",
+      "Teks publik: obrolan biasa"
+     ],
+     "caption": "Aturan praktis dari kami sendiri",
+     "beats": [
+      "sensitif",
+      "kerja",
+      "publik"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    }
+   ]
+  },
+  {
+   "title": "Lebih dalam: huruf kecilnya",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Jempol naik dan turun menyimpan jebakan. OpenAI menyebut umpan balik tetap bisa mengirim seluruh percakapan untuk pelatihan, meski Anda sudah mematikan pengaturannya.",
+     "tag": "JEBAKAN UMPAN BALIK",
+     "text": "Satu klik jempol bisa menimpa pilihan Anda.",
+     "beats": [
+      "umpan balik",
+      "seluruh"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Halaman Claude menyebut umpan balik dilepas dari ID pengguna Anda tetapi masih bisa dipakai untuk pelatihan. Menekan tombol umpan balik adalah keputusan berbagi, jadi lakukan dengan sengaja.",
+     "value": "UMPAN BALIK",
+     "label": "dilepas dari ID Anda, masih bisa melatih",
+     "beats": [
+      "umpan balik",
+      "berbagi"
+     ],
+     "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Menyimpan obrolan sementara juga mengubah aturannya. OpenAI menyebut begitu Anda menyimpannya, ia jadi obrolan biasa dan pengaturan peningkatan model Anda berlaku lagi.",
+     "title": "MENYIMPAN MENGUBAH ATURAN",
+     "left": {
+      "title": "Selagi sementara",
+      "items": [
+       "Tidak di riwayat",
+       "Tidak dipakai melatih",
+       "Tanpa memori baru"
+      ]
+     },
+     "right": {
+      "title": "Setelah disimpan",
+      "items": [
+       "Jadi obrolan biasa",
+       "Pengaturan Anda berlaku",
+       "Muncul di riwayat"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "menyimpan",
+      "biasa"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Bagaimana dengan konektor? Halaman Claude menyebut konten mentah dari konektor dikecualikan, kecuali Anda menyalinnya sendiri ke obrolan. Tempelan itulah keputusannya.",
+     "title": "TEMPELAN ADALAH TITIK BOCOR",
+     "items": [
+      "Data konektor: dikecualikan",
+      "Disalin ke obrolan: dihitung",
+      "Tempelan Anda adalah pilihan"
+     ],
+     "beats": [
+      "konektor",
+      "menyalin",
+      "tempelan"
+     ],
+     "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Saklar bukan mesin waktu. Halaman Google menyebut mematikan pelatihan menghentikan obrolan mendatang dipakai. Untuk obrolan yang sudah terkirim, baca halaman penyedia.",
+     "value": "MENDATANG",
+     "label": "saklar hanya berlaku untuk obrolan baru",
+     "beats": [
+      "mendatang",
+      "terkirim"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Catatan jujur: ini bukan nasihat hukum, dan kebijakan berubah. Anggap setiap detail di sini sebagai alasan membuka halaman penyedia, bukan penggantinya. Periksa juga tanggal di halaman itu.",
+     "tag": "BATAS VIDEO INI",
+     "text": "Kebijakan berubah. Cek halaman penyedia.",
+     "beats": [
+      "hukum",
+      "berubah"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Soal retensi, halaman Google menyebut obrolan yang pernah ditinjau bisa tetap disimpan meski Anda menghapusnya. Mematikan riwayat juga tidak menghapus semuanya sekaligus.",
+     "value": "HAPUS BUKAN AKHIR",
+     "label": "obrolan yang ditinjau bisa melewati penghapusan Anda",
+     "beats": [
+      "menghapus",
+      "disimpan"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Daftar periksa 5 butir",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Ini daftar periksanya. Lima hal yang jangan masuk ke chatbot, plus satu kebiasaan: ganti detail asli dengan placeholder. Kita bahas satu per satu. Tiap butir cukup diingat sekitar sepuluh detik.",
+     "title": "5 BUTIR DAN 1 KEBIASAAN",
+     "nodes": [
+      "Rahasia dan kode",
+      "Identitas dan uang",
+      "Data orang lain"
+     ],
+     "caption": "Dua terakhir: file kerja, kesehatan",
+     "beats": [
+      "lima",
+      "kebiasaan"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "points",
+     "say": "Satu: rahasia. Kata sandi, kunci API, kode sekali pakai, dan frasa pemulihan dompet kripto. Chatbot tidak pernah butuh semua itu untuk membantu Anda. Kalau salah satunya telanjur masuk, anggap sudah bocor dan segera ganti.",
+     "title": "BUTIR 1: RAHASIA",
+     "items": [
+      "Kata sandi",
+      "Kunci API",
+      "Kode sekali pakai",
+      "Frasa pemulihan dompet"
+     ],
+     "beats": [
+      "sandi",
+      "kunci",
+      "kode",
+      "pemulihan"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "points",
+     "say": "Dua: identitas dan uang. NIK, nomor paspor, nomor kartu, dan nomor rekening bank. Tugas menulis, membuat kode, atau merencanakan apa pun tidak membutuhkannya, jadi tak ada alasan bagus untuk membagikannya.",
+     "title": "BUTIR 2: IDENTITAS DAN UANG",
+     "items": [
+      "NIK atau nomor KTP",
+      "Nomor paspor",
+      "Nomor kartu",
+      "Nomor rekening bank"
+     ],
+     "beats": [
+      "NIK",
+      "paspor",
+      "kartu",
+      "rekening"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "compare",
+     "say": "Tiga: data orang lain. Pesan teman, berkas klien, detail pasien. Mereka tidak menyetujuinya, jadi pakai contoh karangan saja.",
+     "title": "BUTIR 3: DATA ORANG LAIN",
+     "left": {
+      "title": "Boleh ditempel",
+      "items": [
+       "Teks Anda sendiri",
+       "Contoh karangan",
+       "Draf tanpa nama"
+      ]
+     },
+     "right": {
+      "title": "Jangan masuk",
+      "items": [
+       "Pesan teman",
+       "Berkas klien",
+       "Detail pasien"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "orang lain",
+      "karangan"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "terminal",
+     "say": "Empat: berkas kerja. Kontrak, kode yang belum dirilis, dokumen internal. Sebelum menempel, tanyakan tiga hal: sudah publik atau belum, apakah kantor mengizinkan alat ini, dan apakah nama sudah dihapus.",
+     "title": "BUTIR 4: BERKAS KERJA",
+     "nodes": [
+      "Sudah publik?",
+      "Diizinkan?",
+      "Nama dihapus?"
+     ],
+     "caption": "Satu jawaban tidak, berhenti",
+     "beats": [
+      "publik",
+      "mengizinkan",
+      "dihapus"
+     ],
+     "term": {
+      "title": "tiga pertanyaan sebelum menempel",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "1. Apakah berkas ini sudah publik?"
+       },
+       {
+        "out": "2. Apakah kantor mengizinkan alat ini?"
+       },
+       {
+        "out": "3. Sudah saya hapus nama-namanya?"
+       }
+      ]
+     },
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "points",
+     "say": "Lima: data kesehatan dan hukum yang terkait nama Anda. Kalau perlu bertanya, buang nama, tanggal lahir, dan alamat, dan ingat chatbot tidak menggantikan dokter atau pengacara.",
+     "title": "BUTIR 5: KESEHATAN DAN HUKUM",
+     "items": [
+      "Catatan medis dengan nama",
+      "Tanggal lahir",
+      "Detail perkara",
+      "Tanya tanpa nama"
+     ],
+     "beats": [
+      "kesehatan",
+      "hukum",
+      "nama"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "compare",
+     "say": "Sekarang kebiasaannya: ganti detail asli dengan placeholder sebelum menempel. Chatbot tetap bisa memperbaiki susunan dan kata-katanya, sementara nama asli tetap ada pada Anda.",
+     "title": "KEBIASAAN: PLACEHOLDER",
+     "left": {
+      "title": "Sebelum",
+      "items": [
+       "Yth. Ibu Sari",
+       "Faktur 4471",
+       "Alamat rumah asli"
+      ]
+     },
+     "right": {
+      "title": "Sesudah",
+      "items": [
+       "Yth. [KLIEN]",
+       "Faktur [NOMOR]",
+       "[ALAMAT]"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "placeholder",
+      "nama asli"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "points",
+     "say": "Tambahkan tes 10 detik buatan kami sendiri sebelum tiap tempelan. Ini kebiasaan, bukan aturan penyedia mana pun. Kalau orang asing membacanya, apakah saya tenang? Kalau bocor, siapa yang terkena? Bisakah placeholder dipakai?",
+     "title": "TES 10 DETIK",
+     "items": [
+      "Orang asing membaca: aman?",
+      "Kalau bocor, siapa terkena?",
+      "Cukupkah placeholder?"
+     ],
+     "beats": [
+      "orang asing",
+      "bocor",
+      "placeholder"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "terminal",
+     "say": "Ini contoh prompt yang sudah dibersihkan. Alih-alih menempel seluruh email, tulis: buat surat ini lebih sopan, lalu tempel versi dengan bagian kosong. Isi nama asli belakangan, di perangkat Anda sendiri.",
+     "title": "PROMPT YANG DIBERSIHKAN",
+     "nodes": [
+      "Tulis permintaannya",
+      "Tempel yang dikosongkan",
+      "Isi nama belakangan"
+     ],
+     "caption": "Bot memperbaiki kata, nama asli tetap pada Anda",
+     "beats": [
+      "surat",
+      "kosong"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "Buat surat ini lebih sopan:"
+       },
+       {
+        "out": "Yth. [KLIEN], faktur [NOMOR] dari [PERUSAHAAN]"
+       },
+       {
+        "out": "→ isi nama asli nanti, di perangkat Anda"
+       }
+      ]
+     },
+     "src": "https://support.google.com/gemini/answer/13594961"
+    }
+   ]
+  },
+  {
+   "title": "Lakukan hari ini",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Lakukan hari ini, anggap saja 10 menit. Buka pengaturan data, matikan pelatihan, dan pakai obrolan sementara untuk hal sensitif. Lalu minta satu teman atau rekan kerja melakukan hal yang sama.",
+     "title": "10 MENIT HARI INI",
+     "nodes": [
+      "Buka pengaturan data",
+      "Matikan pelatihan",
+      "Obrolan sementara untuk yang sensitif"
+     ],
+     "caption": "Menit-menit itu asumsi kami",
+     "beats": [
+      "pengaturan",
+      "matikan",
+      "sementara"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "compare",
+     "say": "Dua kelompok kebiasaan. Yang membantu: cek pengaturan, pakai obrolan sementara, ganti nama dengan kolom kosong. Yang berisiko: menempel dulu, berpikir belakangan, klik umpan balik sembarangan, dan memakai akun pribadi untuk kerja.",
+     "title": "KEBIASAAN BAIK DAN BERISIKO",
+     "left": {
+      "title": "Kebiasaan baik",
+      "items": [
+       "Cek pengaturan",
+       "Obrolan sementara",
+       "Nama diganti kolom kosong"
+      ]
+     },
+     "right": {
+      "title": "Kebiasaan berisiko",
+      "items": [
+       "Tempel dulu, pikir nanti",
+       "Klik umpan balik sembarangan",
+       "Akun pribadi untuk kerja"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "membantu",
+      "berisiko"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "points",
+     "say": "Dan akun kerja Anda? Paket bisnis punya pengaturan bawaan berbeda. Tanya admin sebelum menempel apa pun dari kantor. Kalau tak ada yang bisa menjawab, anggap obrolan itu publik.",
+     "title": "AKUN KERJA ANDA",
+     "items": [
+      "Bawaannya beda dari pribadi",
+      "Tanya admin Anda",
+      "Ragu berarti jangan tempel"
+     ],
+     "beats": [
+      "bisnis",
+      "admin"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "flow",
+     "say": "Ringkasnya. Obrolan bisa disimpan, dibaca sampelnya oleh peninjau, dan dipakai untuk pelatihan. Dua saklar membantu, dan lima hal harus tetap di luar kotak obrolan.",
+     "title": "RINGKASAN",
+     "nodes": [
+      "Disimpan, dibaca, dilatih",
+      "Dua saklar",
+      "Lima hal tetap di luar"
+     ],
+     "caption": "Cek halaman penyedia Anda",
+     "beats": [
+      "disimpan",
+      "saklar",
+      "lima"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "points",
+     "say": "Jadi, ke mana perginya kontrak tadi? Mungkin disimpan, mungkin dibaca, mungkin dipakai melatih. Sekarang Anda bisa mengecek. Coba sekarang: buka pengaturan data satu chatbot dan geser saklarnya.",
+     "title": "COBA SEKARANG",
+     "items": [
+      "Buka pengaturan data",
+      "Matikan pelatihan",
+      "Coba obrolan sementara",
+      "Ganti nama dengan placeholder"
+     ],
+     "beats": [
+      "kontrak",
+      "mengecek",
+      "saklar"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    }
+   ]
+  }
+ ],
+ "format": "teardown",
+ "value_types": [
+  "decision_framework",
+  "pitfalls",
+  "runnable_code",
+  "checklist"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Angka yang ditandai asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "OpenAI: paket individu bisa melatih, cara menolak, catatan umpan balik, bawaan bisnis dan API"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+   "verified": "2026-12-06",
+   "claim": "OpenAI: obrolan sementara tidak masuk riwayat atau pelatihan selama sementara; menyimpan memberlakukan pengaturan Anda"
+  },
+  {
+   "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+   "verified": "2026-12-06",
+   "claim": "Claude: pengaturan Model Improvement, obrolan incognito, tanda keamanan, umpan balik, konektor"
+  },
+  {
+   "url": "https://support.google.com/gemini/answer/13594961",
+   "verified": "2026-12-06",
+   "claim": "Gemini: peninjau membaca sebagian obrolan, obrolan sementara, mematikan pelatihan berlaku untuk obrolan mendatang"
+  }
+ ],
+ "native_review": false
+}

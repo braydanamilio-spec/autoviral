@@ -1,0 +1,840 @@
+{
+ "outro": {
+  "takeaway": "Model menebak kata berikutnya, bukan mencari.",
+  "action": "Cek satu fakta di jawaban AI mana pun.",
+  "next": "RAG: AI membaca dokumen asli"
+ },
+ "lang": "id",
+ "tts": "auto",
+ "series": "AI BERTAHAP",
+ "ep": "PANJANG 11",
+ "title": "Apa itu LLM? Menebak kata berikutnya, bukan mencari, dan kenapa lancar belum tentu benar",
+ "thumb": {
+  "line1": "AI BUKAN",
+  "line2": "MENCARI?",
+  "badge": "?",
+  "tag": "MODEL BAHASA BESAR"
+ },
+ "chapters": [
+  {
+   "title": "Pengantar",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "AI itu mencari jawaban di internet, atau menebak? Menebak, 1 potongan demi 1 potongan. Di akhir video, Anda paham apa itu model bahasa sebenarnya.",
+     "lines": [
+      "MENCARI JAWABAN",
+      "ATAU MENEBAK?"
+     ],
+     "tag": "LLM · APA ITU",
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "compare",
+     "say": "Ini ilustrasi. Mesin pencari menemukan halaman yang sudah ada. Model bahasa menulis balasan baru, satu potongan demi satu potongan.",
+     "title": "DUA PEKERJAAN BERBEDA",
+     "left": {
+      "title": "Mesin pencari",
+      "items": [
+       "Menemukan halaman jadi",
+       "Mengembalikan yang tersimpan"
+      ]
+     },
+     "right": {
+      "title": "Model bahasa",
+      "items": [
+       "Menulis teks baru",
+       "Satu potongan sekali jalan"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "halaman",
+      "menulis"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    }
+   ]
+  },
+  {
+   "title": "Menebak potongan berikutnya",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Pertama, tiga mitos umum. Satu: ia mencari di web setiap kali ditanya. Dua: ia menyimpan salinan semua halaman. Tiga: nada yakin berarti jawabannya benar. Ketiganya keliru.",
+     "title": "3 MITOS",
+     "items": [
+      "Ia mencari di web",
+      "Ia menyimpan salinan halaman",
+      "Nada yakin berarti benar"
+     ],
+     "beats": [
+      "web",
+      "salinan",
+      "yakin"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "stat",
+     "say": "Kursus machine learning dari Google menggambarkannya, pada intinya, sebagai mekanisme autocomplete. Kedengarannya sederhana, dan memang itu inti idenya. Semua bagian lain di video ini bertumpu pada itu.",
+     "value": "AUTOCOMPLETE",
+     "label": "cara kursus Google menyebut LLM",
+     "beats": [
+      "autocomplete",
+      "inti"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "flow",
+     "say": "Begini putarannya. Model membaca teks sejauh ini, memberi skor ke setiap potongan berikutnya yang mungkin, memilih satu, menambahkannya, lalu mengulang. Seluruh balasan dibuat begini, tanpa putaran kedua.",
+     "title": "PUTARAN, POTONGAN DEMI POTONGAN",
+     "nodes": [
+      "Baca teks sejauh ini",
+      "Beri skor tiap kandidat",
+      "Pilih satu, lalu ulangi"
+     ],
+     "caption": "Lanjut sampai balasan selesai",
+     "beats": [
+      "membaca",
+      "skor",
+      "memilih"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "terminal",
+     "say": "Contoh rekaan. Setelah kata kucing itu duduk di atas, model memberi skor ke tiap potongan, misalnya tikar, sofa atau atap. Angkanya hanya ilustrasi.",
+     "title": "SEBUAH ILUSTRASI",
+     "nodes": [
+      "Beri skor",
+      "Pilih satu",
+      "Tambah ke teks"
+     ],
+     "caption": "Skor dikarang untuk ilustrasi",
+     "beats": [
+      "tikar",
+      "sofa",
+      "atap"
+     ],
+     "term": {
+      "title": "skor ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "kucing itu duduk di atas ..."
+       },
+       {
+        "out": "tikar : 60 poin"
+       },
+       {
+        "out": "sofa  : 25 poin"
+       },
+       {
+        "out": "atap  : 15 poin"
+       }
+      ]
+     },
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "terminal",
+     "say": "Hitungan dengan asumsi yang jelas. Misalkan satu balasan panjangnya 300 token. Artinya ada 300 pilihan terpisah, dan tiap pilihan menilai seluruh daftar potongan yang dikenal model. Tidak ada langkah membuka buku rujukan.",
+     "title": "HITUNGAN BERASUMSI",
+     "nodes": [
+      "Asumsi 300 token",
+      "300 pilihan terpisah",
+      "Tiap pilihan menilai seluruh daftar"
+     ],
+     "caption": "Angka 300 hanyalah asumsi",
+     "beats": [
+      "300",
+      "pilihan"
+     ],
+     "term": {
+      "title": "asumsi",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "panjang balasan = 300 token"
+       },
+       {
+        "out": "→ 300 pilihan terpisah"
+       },
+       {
+        "out": "tiap pilihan: menilai seluruh daftar"
+       }
+      ]
+     },
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "points",
+     "say": "Tiap potongan itu disebut token. Kursus yang sama menyebut token bisa berupa satu kata, bagian dari kata, atau satu karakter saja. Video tentang token membahasnya lebih jauh.",
+     "title": "APA ITU TOKEN",
+     "items": [
+      "Satu kata utuh",
+      "Bagian dari kata",
+      "Satu karakter saja"
+     ],
+     "beats": [
+      "kata",
+      "bagian",
+      "karakter"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "stat",
+     "say": "Karena hanya melanjutkan teks, jawaban panjang adalah rantai pilihan kecil, 1 potongan demi 1 potongan. Tidak ada langkah membuka buku untuk mencari fakta.",
+     "value": "1 POTONGAN SEKALI",
+     "label": "jawaban adalah rantai pilihan",
+     "beats": [
+      "rantai",
+      "buku"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    }
+   ]
+  },
+  {
+   "title": "Dari mana polanya",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Lalu kenapa ia jago menebak? Ia dilatih awal dengan teks dalam jumlah sangat besar. Ia menebak potongan berikutnya, membandingkan dengan yang asli, lalu menyesuaikan angka di dalamnya. Setelah banyak putaran, tebakannya jauh membaik.",
+     "title": "PELATIHAN AWAL",
+     "nodes": [
+      "Teks masuk",
+      "Tebak potongan berikutnya",
+      "Sesuaikan agar tak salah lagi"
+     ],
+     "caption": "Diulang dalam skala raksasa",
+     "beats": [
+      "teks",
+      "menebak",
+      "menyesuaikan"
+     ],
+     "src": "https://arxiv.org/abs/2005.14165"
+    },
+    {
+     "v": "stat",
+     "say": "Angka-angka di dalamnya disebut parameter. Kursus Google menyebut model Transformer bisa punya ratusan miliar, bahkan triliunan parameter.",
+     "value": "RATUSAN MILIAR",
+     "label": "parameter pada model besar, hingga triliunan",
+     "beats": [
+      "parameter",
+      "triliunan"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "compare",
+     "say": "Pola yang dipelajari bukan perpustakaan. Riset Anthropic menyebut model ini mempelajari strateginya sendiri dari data, bukan diprogram baris demi baris.",
+     "title": "BASIS DATA ATAU MODEL",
+     "left": {
+      "title": "Basis data",
+      "items": [
+       "Menyimpan catatan persis",
+       "Mengambil satu baris tepat"
+      ]
+     },
+     "right": {
+      "title": "Model bahasa",
+      "items": [
+       "Menyimpan angka hasil belajar",
+       "Menyusun tiap balasan"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "perpustakaan",
+      "diprogram"
+     ],
+     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model"
+    },
+    {
+     "v": "flow",
+     "say": "Contoh dari Anthropic sendiri. Tanyakan ibu kota negara bagian yang memuat Dallas. Model mengaktifkan Dallas ada di Texas, lalu ibu kota Texas adalah Austin. Ia menggabungkan dua fakta, bukan menghafal.",
+     "title": "MENGGABUNGKAN DUA FAKTA",
+     "nodes": [
+      "Dallas ada di Texas",
+      "Ibu kota Texas: Austin",
+      "Jawaban: Austin"
+     ],
+     "caption": "Ganti Texas dengan California, jawabannya jadi Sacramento",
+     "beats": [
+      "Dallas",
+      "Austin",
+      "menggabungkan"
+     ],
+     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model"
+    },
+    {
+     "v": "compare",
+     "say": "Riset yang sama menemukan bahwa saat menulis sajak, model memilih kata penutup lebih dulu, misalnya rabbit. Lalu ia menulis menuju ke sana. Yang keluar sepotong demi sepotong hanyalah teks yang tercetak.",
+     "title": "LUARNYA VS DALAMNYA",
+     "left": {
+      "title": "Yang Anda lihat",
+      "items": [
+       "Teks muncul sepotong-sepotong",
+       "Satu potongan sekali jalan"
+      ]
+     },
+     "right": {
+      "title": "Temuan riset",
+      "items": [
+       "Memilih rima lebih dulu",
+       "Lalu menulis menuju ke sana"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "rabbit",
+      "sajak"
+     ],
+     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Lebih dalam: attention",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Di dalamnya, Transformer memakai self-attention. Untuk tiap token masukan, ia bertanya: seberapa besar pengaruh token lain terhadap makna token ini?",
+     "title": "SELF-ATTENTION",
+     "nodes": [
+      "Tiap token",
+      "Menengok yang lain",
+      "Menimbang hubungannya"
+     ],
+     "caption": "Kalimat sebelas kata: tiap kata menengok sepuluh kata lainnya",
+     "beats": [
+      "token",
+      "lain"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Tiap lapisan punya beberapa head, dan menumpuk banyak lapisan membangun pemahaman yang lebih abstrak. Saat menghasilkan teks, model hanya menengok satu arah: potongan yang sudah ada.",
+     "title": "LAPISAN DAN HEAD",
+     "items": [
+      "Beberapa head per lapisan",
+      "Banyak lapisan bertumpuk",
+      "Pembuatan teks satu arah"
+     ],
+     "beats": [
+      "head",
+      "lapisan",
+      "satu arah"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "Coba hitung dengan asumsi yang jelas. Dengan 1000 token, ada 1 juta pasangan untuk dibandingkan. Dengan 2000 token, 4 juta. Panjang dua kali lipat, kerja empat kali lipat.",
+     "title": "HITUNGAN BERASUMSI",
+     "nodes": [
+      "1000 token",
+      "2000 token",
+      "Kerja empat kali lipat"
+     ],
+     "caption": "Jumlah token hanya asumsi",
+     "beats": [
+      "1000",
+      "2000"
+     ],
+     "term": {
+      "title": "asumsi",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "1000 × 1000"
+       },
+       {
+        "out": "→ 1 juta pasangan"
+       },
+       {
+        "cmd": "2000 × 2000"
+       },
+       {
+        "out": "→ 4 juta pasangan"
+       }
+      ]
+     },
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Biayanya tumbuh mengikuti kuadrat panjang konteks. Buat teks dua kali lebih panjang, dan kerja attention naik sekitar empat kali. Video jendela konteks membahasnya lebih lanjut.",
+     "value": "N²",
+     "label": "biaya attention tumbuh dengan kuadrat jumlah token",
+     "beats": [
+      "kuadrat",
+      "empat"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Gagasan ini berasal dari makalah 2017 berjudul Attention Is All You Need. Makalah itu membuang recurrence sepenuhnya dan hanya mengandalkan attention.",
+     "value": "2017",
+     "label": "makalah Transformer: hanya attention",
+     "beats": [
+      "2017",
+      "attention"
+     ],
+     "src": "https://arxiv.org/abs/1706.03762",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Kenapa lancar belum tentu benar",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Nah, ini masalahnya. Model dilatih menghasilkan teks yang mungkin, bukan fakta yang sudah dicek. Keduanya sering cocok, makanya terasa sangat bisa diandalkan. Tapi tidak selalu cocok, dan model tidak bisa memberi tahu kapan tidak cocok.",
+     "title": "MUNGKIN VS BENAR",
+     "left": {
+      "title": "Mungkin",
+      "items": [
+       "Terdengar natural",
+       "Cocok dengan pola"
+      ]
+     },
+     "right": {
+      "title": "Benar",
+      "items": [
+       "Cocok dengan dunia nyata",
+       "Perlu dicek"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "mungkin",
+      "fakta"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "quote",
+     "say": "Makalah dari OpenAI menjelaskannya: halusinasi bermula sebagai kesalahan klasifikasi. Kalau pernyataan salah tak bisa dibedakan dari fakta, kekeliruan muncul dengan sendirinya.",
+     "tag": "AKAR HALUSINASI",
+     "text": "Sulit membedakan salah dan benar, jadi kekeliruan muncul.",
+     "beats": [
+      "OpenAI",
+      "klasifikasi"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "points",
+     "say": "Penilaian memperparah. Sebagian besar evaluasi memberi nilai pada tebakan saat model ragu, jadi model dioptimalkan menjadi peserta ujian yang pandai.",
+     "title": "KENAPA IA MENEBAK",
+     "items": [
+      "Tebakan bisa dapat nilai",
+      "Jawaban kosong dapat nol",
+      "Maka ia belajar menebak"
+     ],
+     "beats": [
+      "tebakan",
+      "peserta ujian"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "terminal",
+     "say": "Sebuah ilustrasi: tanyakan buku yang tidak ada. Model yang lancar tetap bisa menulis ringkasan yang yakin. Judul buku ini kami karang sendiri.",
+     "title": "SEBUAH ILUSTRASI",
+     "nodes": [
+      "Tanya buku palsu",
+      "Terdengar sangat yakin",
+      "Padahal tidak nyata"
+     ],
+     "caption": "Judul itu karangan kami",
+     "beats": [
+      "ringkasan",
+      "yakin"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "Ringkas buku 'Kebun Kaca di Mars'"
+       },
+       {
+        "out": "← Ringkasan lancar dan yakin..."
+       },
+       {
+        "out": "✗ Buku itu tidak ada"
+       }
+      ]
+     },
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "compare",
+     "say": "Jadi tidak ada pencarian tersembunyi yang mengecek tiap kalimat. Balasan itu disusun, bukan diambil, kecuali aplikasinya menambahkan dokumen atau pencarian. Video RAG membahas bagian itu.",
+     "title": "DISUSUN ATAU DIAMBIL",
+     "left": {
+      "title": "Model saja",
+      "items": [
+       "Disusun dari pola hasil belajar",
+       "Bisa salah tapi lancar"
+      ]
+     },
+     "right": {
+      "title": "Model plus dokumen",
+      "items": [
+       "Diberi teks aslinya",
+       "Bisa mengutipnya"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "disusun",
+      "dokumen"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Jago di mana, lemah di mana",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Ia bagus untuk pekerjaan yang draf masuk akalnya berguna dan bisa Anda periksa: menulis ulang, merangkum teks yang Anda berikan, menerjemahkan, membuat draf, menjelaskan, dan curah gagasan.",
+     "title": "JAGO DI",
+     "items": [
+      "Tulis ulang dan rangkum",
+      "Terjemah dan buat draf",
+      "Jelaskan dan curah gagasan"
+     ],
+     "beats": [
+      "merangkum",
+      "menerjemahkan",
+      "menjelaskan"
+     ],
+     "src": "https://arxiv.org/abs/2005.14165"
+    },
+    {
+     "v": "flow",
+     "say": "Menulis kode cocok karena alasan yang jelas. Anda bisa menjalankannya dan melihat apakah berhasil. Memeriksa itu murah, jadi draf cepat yang ternyata salah nyaris tidak merugikan.",
+     "title": "KENAPA KODE COCOK",
+     "nodes": [
+      "Jalankan untuk memeriksa",
+      "Tes memberi putusan",
+      "Draf salah itu murah"
+     ],
+     "caption": "Cek cepat menjaga risiko tetap kecil",
+     "beats": [
+      "menjalankannya",
+      "murah"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Ia lemah di tempat yang butuh ketepatan: nama dan tanggal yang jarang, hitungan eksak, dan apa pun di luar yang pernah dipelajari. Dokumentasi Claude mengimbau memvalidasinya dengan cermat.",
+     "title": "LEMAH DI",
+     "items": [
+      "Nama dan tanggal langka",
+      "Hitungan eksak",
+      "Yang tak pernah dipelajari"
+     ],
+     "beats": [
+      "jarang",
+      "eksak"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Bahkan penjelasannya sendiri bisa menyesatkan. Untuk akar kuadrat 0,64, langkahnya cocok. Untuk kosinus bilangan besar, ia mengaku menghitung, tetapi peneliti tidak menemukan bukti perhitungan itu.",
+     "title": "BISAKAH PENJELASANNYA DIPERCAYA",
+     "left": {
+      "title": "Akar kuadrat 0,64",
+      "items": [
+       "Langkah cocok",
+       "Penjelasan setia"
+      ]
+     },
+     "right": {
+      "title": "Kosinus bilangan besar",
+      "items": [
+       "Mengaku menghitung",
+       "Tak ada bukti"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "0,64",
+      "kosinus"
+     ],
+     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Pelatihan mengubah perilaku, bukan sekadar ukuran. Dalam satu studi, penilai lebih menyukai model 1,3 miliar parameter yang disetel dengan umpan balik manusia daripada model mentah 175 miliar parameter.",
+     "title": "UKURAN ATAU PENYETELAN",
+     "left": {
+      "title": "Model mentah lebih besar",
+      "items": [
+       "175 miliar parameter",
+       "Kurang disukai"
+      ]
+     },
+     "right": {
+      "title": "Model kecil yang disetel",
+      "items": [
+       "1,3 miliar parameter",
+       "Lebih disukai"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "1,3",
+      "175"
+     ],
+     "src": "https://arxiv.org/abs/2203.02155",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Ingat satu batas: model hanya melihat apa yang ada di konteksnya saat ini. Teks yang Anda berikan adalah yang bisa ia baca. Video jendela konteks menjelaskannya lebih jauh.",
+     "value": "KONTEKS",
+     "label": "yang bisa dilihatnya saat ini",
+     "beats": [
+      "konteks",
+      "berikan"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "stat",
+     "say": "Namun para penulis juga mencatat dengan jujur bahwa model yang disetel tetap membuat kesalahan sederhana. Penyetelan membuatnya lebih membantu, tetapi tidak menjadikannya sumber kebenaran.",
+     "value": "MASIH SALAH",
+     "label": "model yang disetel tetap membuat kesalahan sederhana",
+     "beats": [
+      "kesalahan sederhana",
+      "kebenaran"
+     ],
+     "src": "https://arxiv.org/abs/2203.02155",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Lalu apa yang dilakukan",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Aturan sederhana. Bisakah Anda mengecek jawabannya kurang dari semenit? Kalau ya, biarkan model membuat drafnya. Kalau tidak, sediakan dokumen asli atau verifikasi di tempat lain.",
+     "title": "POHON KEPUTUSAN",
+     "nodes": [
+      "Mudah dicek?",
+      "Ya: pakai drafnya",
+      "Tidak: tambah sumber, verifikasi"
+     ],
+     "caption": "Makin sulit dicek, makin perlu sumber",
+     "beats": [
+      "mengecek",
+      "dokumen"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Tanyakan pada diri sendiri: berapa harganya kalau jawabannya salah? Saran film yang keliru itu murah. Dosis obat, tenggat, atau klaim hukum yang keliru tidak murah. Sesuaikan ketatnya pengecekan dengan taruhannya.",
+     "title": "TARUHAN RENDAH VS TINGGI",
+     "left": {
+      "title": "Taruhan rendah",
+      "items": [
+       "Ide film, curah gagasan",
+       "Sekilas lihat sudah cukup"
+      ]
+     },
+     "right": {
+      "title": "Taruhan tinggi",
+      "items": [
+       "Dosis, tenggat, klaim hukum",
+       "Cek ke sumber aslinya"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "film",
+      "dosis"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Tiga kebiasaan dari dokumentasi Claude: izinkan jawaban tidak tahu, minta kutipan kata demi kata untuk dokumen panjang, dan verifikasi klaim dengan sitasi. Ini mengurangi kesalahan, tetapi tidak menghilangkannya.",
+     "title": "3 KEBIASAAN",
+     "items": [
+      "Izinkan jawaban tidak tahu",
+      "Minta kutipan persis",
+      "Verifikasi dengan sitasi"
+     ],
+     "beats": [
+      "tidak tahu",
+      "kutipan",
+      "sitasi"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "Tempel kira-kira seperti ini ke prompt Anda. Ini ilustrasi buatan kami sendiri: jawab hanya dari teks, dan kalau tidak ada di sana, katakan tidak tahu.",
+     "title": "TEMPLAT PROMPT",
+     "nodes": [
+      "Pakai hanya teks",
+      "Izinkan tidak tahu",
+      "Tempel dokumennya"
+     ],
+     "caption": "Kami tulis sendiri, sebagai ilustrasi",
+     "beats": [
+      "teks",
+      "tidak tahu"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "Jawab hanya dari teks di bawah."
+       },
+       {
+        "cmd": "Kalau tidak ada, katakan: saya tidak tahu."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Ringkasan",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Sekarang kita luruskan tiga mitos di awal, satu per satu. Ia tidak mencari tiap pertanyaan. Ia tidak menyimpan salinan tiap halaman. Dan nada yakin bukan bukti kebenaran.",
+     "title": "MITOS VS FAKTA",
+     "left": {
+      "title": "Mitos",
+      "items": [
+       "Mencari tiap pertanyaan",
+       "Menyimpan salinan halaman"
+      ]
+     },
+     "right": {
+      "title": "Fakta",
+      "items": [
+       "Menyusun dari pola",
+       "Nada yakin bukan bukti"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "mencari",
+      "salinan"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "flow",
+     "say": "Ringkasnya. Model bahasa memprediksi potongan berikutnya dari pola yang dipelajari dari teks. Ia tidak mencari fakta, dan lancar tidak berarti benar.",
+     "title": "RINGKASAN",
+     "nodes": [
+      "Baca, beri skor, pilih",
+      "Pola dipelajari dari teks",
+      "Lancar belum tentu benar"
+     ],
+     "caption": "Alat yang kuat, bukan ensiklopedia",
+     "beats": [
+      "memprediksi",
+      "mencari fakta"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "points",
+     "say": "Jadi, mencari jawaban atau menebak? Menebak, dari pola yang dipelajari. Coba sekarang: ambil satu jawaban chatbot dan cek satu faktanya.",
+     "title": "COBA SEKARANG",
+     "items": [
+      "Menebak, bukan mencari",
+      "Lancar belum tentu benar",
+      "Cek satu fakta hari ini",
+      "Minta kutipan"
+     ],
+     "beats": [
+      "menebak",
+      "cek"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  }
+ ],
+ "format": "qa",
+ "value_types": [
+  "calculation",
+  "analysis",
+  "comparison_table",
+  "decision_framework",
+  "pitfalls"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Angka yang ditandai asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+   "verified": "2026-12-06",
+   "claim": "LLM = autocomplete; token = kata, bagian kata atau karakter; self-attention; ratusan miliar hingga triliunan parameter; biaya O(N^2)"
+  },
+  {
+   "url": "https://arxiv.org/abs/1706.03762",
+   "verified": "2026-12-06",
+   "claim": "Transformer hanya berbasis attention, tanpa recurrence"
+  },
+  {
+   "url": "https://arxiv.org/abs/2005.14165",
+   "verified": "2026-12-06",
+   "claim": "Model autoregresif dilatih awal pada korpus teks besar; tugas ditentukan lewat teks, tanpa fine-tuning"
+  },
+  {
+   "url": "https://arxiv.org/abs/2203.02155",
+   "verified": "2026-12-06",
+   "claim": "Model 1,3 miliar yang disetel lebih disukai daripada GPT-3 175 miliar; masih membuat kesalahan sederhana"
+  },
+  {
+   "url": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+   "verified": "2026-12-06",
+   "claim": "Model mempelajari strategi dari data; Dallas ke Austin; perencanaan rima; klaim kosinus tanpa bukti"
+  },
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-06",
+   "claim": "Halusinasi sebagai kesalahan klasifikasi; evaluasi memberi nilai pada tebakan"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Izinkan tidak tahu; kutipan langsung; sitasi; teknik ini mengurangi, bukan menghilangkan"
+  }
+ ],
+ "native_review": false
+}

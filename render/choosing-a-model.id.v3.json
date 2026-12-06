@@ -1,0 +1,215 @@
+{
+ "outro": {
+  "takeaway": "Uji pekerjaan Anda, bukan peringkat.",
+  "action": "Jalankan 5 masukan pada 2 kandidat.",
+  "next": "Agen AI"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 12",
+ "title": "Memilih model AI: uji, jangan urutkan",
+ "steps": [
+  "MASALAH",
+  "5 MASUKAN",
+  "NILAI",
+  "3 SUMBU"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Model AI terbaik?",
+    "Tanya 5, dapat 5"
+   ],
+   "say": "Model AI terbaik? Tanya 5 orang, dapat 5 jawaban.",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "UJI",
+   "sub": "jangan hanya percaya peringkat",
+   "say": "Jangan hanya percaya peringkat. Uji pekerjaan Anda sendiri.",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "5",
+   "label": "masukan nyata dari pekerjaan Anda sendiri",
+   "sub": "Cerminkan tugas aslinya",
+   "say": "Ambil 5 masukan nyata dari pekerjaan Anda sendiri.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "5 SAMA, NILAI SAMA?",
+   "sub": "Perbandingan yang adil",
+   "say": "Jalankan 5 masukan yang sama, nilai dengan cara sama.",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Ilustrasi: satu model lulus 3 dari 5, lainnya lulus 4.",
+   "sub": "Angka karangan",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection",
+   "caption": "LEMBAR NILAI ILUSTRASI",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "5 masukan × 2 kandidat"
+     },
+     {
+      "out": "A: lulus 3/5"
+     },
+     {
+      "out": "B: lulus 4/5"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 PENGECEKAN",
+   "items": [
+    "Lulus 5 tes Anda?",
+    "Kecepatan dan biaya?",
+    "Privasi, konteks?"
+   ],
+   "sub": "Cek 1",
+   "say": "Satu: apakah ia lulus 5 masukan Anda?",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "CEK + SUNTING",
+   "label": "hitung waktu Anda juga",
+   "sub": "Bukan hanya tagihan",
+   "say": "Hitung juga waktu yang Anda habiskan untuk memeriksa dan menyunting.",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 PENGECEKAN",
+   "items": [
+    "Lulus 5 tes Anda?",
+    "Kecepatan dan biaya?",
+    "Privasi, konteks?"
+   ],
+   "sub": "Cek 2",
+   "say": "Dua: kecepatan dan biaya, sesuai seberapa sering jalan.",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Jebakannya: konteks lebih besar belum tentu lebih baik.",
+   "sub": "Dari dokumentasi resmi",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "caption": "LEBIH BANYAK ≠ LEBIH BAIK",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "lebih banyak token"
+     },
+     {
+      "out": "→ akurasi bisa menurun"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 PENGECEKAN",
+   "items": [
+    "Lulus 5 tes Anda?",
+    "Kecepatan dan biaya?",
+    "Privasi, konteks?"
+   ],
+   "sub": "Cek 3",
+   "say": "Tiga: privasi, dan ukuran konteks yang Anda butuhkan.",
+   "src": "https://developers.openai.com/api/docs/guides/your-data"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Uji pekerjaan sendiri",
+    "5 masukan, nilai sama",
+    "Pilih paling ringan yang lulus"
+   ],
+   "sub": "Ringkasan",
+   "say": "Singkatnya: uji pekerjaan Anda, lalu pilih yang paling ringan.",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Jalankan 5 masukan pada 2 kandidat",
+   "sub": "Berikutnya: agen AI",
+   "say": "Jadi, model mana yang terbaik? Yang menang di 5 masukan Anda. Coba ini: uji 2 kandidat.",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  }
+ ],
+ "format": "comparison",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Angka yang ditandai asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+   "verified": "2026-12-06",
+   "claim": "Kriteria; himpunan evaluasi terpenting; uji dengan prompt dan data sendiri"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/model-selection",
+   "verified": "2026-12-06",
+   "claim": "Masukan sama; hitung waktu memeriksa dan menyunting; pengaturan paling ringan yang memenuhi batas"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "verified": "2026-12-06",
+   "claim": "Cerminkan sebaran tugas nyata"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/your-data",
+   "verified": "2026-12-06",
+   "claim": "Halaman penyedia tentang penggunaan data API"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-06",
+   "claim": "Konteks lebih banyak belum tentu lebih baik"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

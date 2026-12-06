@@ -1,0 +1,774 @@
+{
+ "outro": {
+  "takeaway": "Uji pekerjaan Anda, bukan peringkat.",
+  "action": "Jalankan 5 masukan nyata pada 2 kandidat.",
+  "next": "Agen AI: AI yang bertindak"
+ },
+ "lang": "id",
+ "tts": "auto",
+ "series": "AI BERTAHAP",
+ "ep": "PANJANG 11",
+ "title": "Memilih model AI untuk pekerjaan Anda: tes 5 masukan, tanpa papan peringkat",
+ "thumb": {
+  "line1": "MODEL AI MANA?",
+  "line2": "UJI, JANGAN URUT",
+  "badge": "?",
+  "tag": "PILIH DENGAN MENGUJI"
+ },
+ "chapters": [
+  {
+   "title": "Pengantar",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Model AI mana yang terbaik? Tanya 5 orang, dapat 5 jawaban. Di akhir video, Anda punya tes 5 masukan untuk memilih model sesuai pekerjaan Anda.",
+     "lines": [
+      "MODEL AI TERBAIK?",
+      "TANYA 5, DAPAT 5"
+     ],
+     "tag": "MEMILIH DENGAN MENGUJI",
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "v": "compare",
+     "say": "Ada dua cara memilih. Peringkat memberi tahu siapa yang menang di ujian orang lain. Metode memberi tahu siapa yang menang di ujian Anda. Video ini mengajarkan metodenya, tanpa nama model dan tanpa skor. Keduanya berubah setiap kali ada model baru.",
+     "title": "PERINGKAT ATAU METODE",
+     "left": {
+      "title": "Peringkat",
+      "items": [
+       "Ujian orang lain",
+       "Cepat usang"
+      ]
+     },
+     "right": {
+      "title": "Metode",
+      "items": [
+       "Pekerjaan Anda sendiri",
+       "Tetap berguna"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "peringkat",
+      "metode"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    }
+   ]
+  },
+  {
+   "title": "Tentukan pekerjaannya",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Satu panduan resmi dimulai dari satu gagasan. Memiliki himpunan evaluasi yang baik adalah langkah terpenting dalam memilih model. Itu sebabnya video ini mulai dari tesnya, bukan dari modelnya.",
+     "tag": "DARI PANDUAN RESMI",
+     "text": "Himpunan evaluasi yang baik adalah langkah terpenting.",
+     "beats": [
+      "evaluasi",
+      "terpenting"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "v": "points",
+     "say": "Sebelum tes apa pun, tulis pekerjaannya di sebuah kartu. Apa yang masuk? Apa yang harus keluar? Apa batas cukup baik? Dan seberapa sering dijalankan? Empat baris pendek di kartu sudah cukup.",
+     "title": "KARTU PEKERJAAN",
+     "items": [
+      "Apa yang masuk?",
+      "Apa yang keluar?",
+      "Apa batas cukup baik?",
+      "Seberapa sering jalan?"
+     ],
+     "beats": [
+      "masuk",
+      "keluar",
+      "cukup baik"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "v": "terminal",
+     "say": "Ilustrasi sebuah kartu. Tugas: merangkum email dari pelanggan toko online. Masukan: teks yang ditempel. Cukup baik: 3 kalimat, tanpa karangan. Volume: sekitar 40 email sehari, sebagai asumsi.",
+     "title": "CONTOH KARTU",
+     "nodes": [
+      "Tugas",
+      "Cukup baik",
+      "Volume"
+     ],
+     "caption": "Angka asumsi untuk ilustrasi",
+     "beats": [
+      "email",
+      "3 kalimat",
+      "40"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Tugas: rangkum 1 email pelanggan"
+       },
+       {
+        "out": "Masuk: teks yang ditempel"
+       },
+       {
+        "out": "Cukup baik: 3 kalimat, tanpa karangan"
+       },
+       {
+        "out": "Jalan: sekitar 40 sehari"
+       }
+      ]
+     },
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "v": "compare",
+     "say": "Bandingkan pekerjaan yang kabur dengan yang jelas. Bantu saya menulis tidak bisa dinilai. Ubah 1 email jadi 3 kalimat bisa dinilai. Tugas yang bisa dinilai adalah tugas yang bisa dibandingkan.",
+     "title": "KABUR ATAU BISA DIUJI",
+     "left": {
+      "title": "Kabur",
+      "items": [
+       "Bantu saya menulis",
+       "Tak ada jawaban pasti",
+       "Model tak bisa dibandingkan"
+      ]
+     },
+     "right": {
+      "title": "Bisa diuji",
+      "items": [
+       "Rangkum 1 email jadi 3 kalimat",
+       "Jelas lulus atau gagal",
+       "Tugas sama untuk tiap model"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "kabur",
+      "dinilai"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "v": "stat",
+     "say": "1 pekerjaan per tes. Kalau butuh tiga pekerjaan, jalankan tiga tes kecil. Tulis tiap pekerjaan di kartunya sendiri. Model yang menang di satu pekerjaan belum tentu menang di pekerjaan lain.",
+     "value": "1 PEKERJAAN",
+     "label": "per tes, supaya hasilnya jelas",
+     "beats": [
+      "1",
+      "tiga"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "v": "points",
+     "say": "Tiga jebakan yang perlu dihindari sebelum mulai. Memilih dari demo yang dipoles. Memilih dari satu jawaban yang kebetulan bagus. Memilih dari skor headline, bukan data Anda sendiri. Semuanya terasa cepat, dan semuanya menyembunyikan cara model menangani pekerjaan asli Anda.",
+     "title": "3 JEBAKAN",
+     "items": [
+      "Demo yang dipoles",
+      "Satu jawaban beruntung",
+      "Skor headline"
+     ],
+     "beats": [
+      "demo",
+      "kebetulan",
+      "headline"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    }
+   ]
+  },
+  {
+   "title": "Uji dengan 5 masukan",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Seluruh metodenya hanya tiga langkah. Tulis kartu pekerjaan. Jalankan 5 masukan nyata yang sama pada tiap kandidat. Nilai setiap jawaban dengan cara yang sama.",
+     "title": "TIGA LANGKAH",
+     "nodes": [
+      "Kartu pekerjaan",
+      "5 masukan nyata",
+      "Penilaian sama"
+     ],
+     "caption": "Masukan sama, penilaian sama",
+     "beats": [
+      "kartu",
+      "5",
+      "nilai"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "v": "terminal",
+     "say": "Lalu jalankan dengan adil. Tempel teks yang sama ke tiap kandidat. Catat pengaturan yang Anda pakai. Simpan semua jawaban dalam satu berkas, supaya bisa dinilai belakangan tanpa mengandalkan ingatan.",
+     "title": "JALANKAN DENGAN ADIL",
+     "nodes": [
+      "Teks sama",
+      "Pengaturan sama",
+      "Satu berkas"
+     ],
+     "caption": "Ilustrasi menjalankan secara adil",
+     "beats": [
+      "teks",
+      "pengaturan",
+      "berkas"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Masukan 1 → kandidat A, B"
+       },
+       {
+        "out": "Teks sama, pengaturan sama"
+       },
+       {
+        "out": "Simpan semua jawaban di 1 berkas"
+       }
+      ]
+     },
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "v": "quote",
+     "say": "Pakai masukan nyata, bukan yang dipoles. Panduan itu meminta evaluasi yang mencerminkan sebaran tugas dunia nyata Anda. Contoh yang dibuat untuk memukau adalah contoh yang salah.",
+     "tag": "PANDUAN DESAIN TES",
+     "text": "Cerminkan sebaran tugas dunia nyata.",
+     "beats": [
+      "nyata",
+      "mencerminkan"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "v": "terminal",
+     "say": "Ilustrasi cara memilih 5 masukan. 3 kasus yang umum. 1 kasus tersulit yang Anda ingat. 1 kasus yang pernah salah.",
+     "title": "PILIH 5 MASUKAN",
+     "nodes": [
+      "3 umum",
+      "1 tersulit",
+      "1 pernah gagal"
+     ],
+     "caption": "Saran kami, sesuaikan dengan pekerjaan Anda",
+     "beats": [
+      "umum",
+      "tersulit",
+      "salah"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "1–3: kasus yang umum"
+       },
+       {
+        "out": "4: tersulit yang Anda ingat"
+       },
+       {
+        "out": "5: yang pernah salah"
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "v": "quote",
+     "say": "Jangan lewatkan kasus tepi. Panduan itu menyatakannya langsung: jangan lupa memasukkan kasus tepi. Menurut kami, masukan yang sulit adalah tempat pilihan biasanya terpisah.",
+     "tag": "KASUS TEPI",
+     "text": "Jangan lupa memasukkan kasus tepi.",
+     "beats": [
+      "tepi",
+      "sulit"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "v": "points",
+     "say": "Buat penilaian yang bisa diulang. Pilih pertanyaan dengan jawaban jelas: format benar, panjang pas, semua poin tercakup, tidak ada yang dikarang. Panduan itu menyarankan menyusun pertanyaan agar penilaian bisa diotomatisasi.",
+     "title": "PENILAIAN BERULANG",
+     "items": [
+      "Format benar?",
+      "Panjang pas?",
+      "Semua poin tercakup?",
+      "Ada yang dikarang?"
+     ],
+     "beats": [
+      "format",
+      "panjang",
+      "tercakup",
+      "dikarang"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "v": "compare",
+     "say": "Panduan itu bahkan lebih memilih lebih banyak pertanyaan dengan sinyal sedikit lebih lemah daripada sedikit yang dinilai manual. Untuk tahap awal, 5 masukan adalah permulaan, bukan bukti. Untuk pekerjaan besar, tambah lagi.",
+     "title": "5 ADALAH PERMULAAN",
+     "left": {
+      "title": "5 masukan",
+      "items": [
+       "Pandangan awal cepat",
+       "Menangkap celah besar",
+       "Bukan bukti"
+      ]
+     },
+     "right": {
+      "title": "Lebih banyak masukan",
+      "items": [
+       "Gambaran lebih stabil",
+       "Butuh waktu lebih",
+       "Layak untuk pekerjaan besar"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "5",
+      "tambah"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "v": "terminal",
+     "say": "Contoh lembar nilai ilustrasi. Kandidat A lulus 3 dari 5. B lulus 4. C juga lulus 4 tetapi lambat. Angkanya karangan, hanya untuk menunjukkan tata letak.",
+     "title": "LEMBAR NILAI",
+     "nodes": [
+      "A: 3",
+      "B: 4",
+      "C: 4, lambat"
+     ],
+     "caption": "Angka karangan, bukan pengukuran",
+     "beats": [
+      "3",
+      "4",
+      "lambat"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "A: lulus 3/5"
+       },
+       {
+        "out": "B: lulus 4/5"
+       },
+       {
+        "out": "C: lulus 4/5, lambat"
+       }
+      ]
+     },
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "v": "quote",
+     "say": "Simpan hasil pertama Anda sebagai baseline. Panduan penyetelan meminta menetapkan baseline sebelum mengubah prompt. Setiap perubahan berikutnya dibandingkan dengannya.",
+     "tag": "BASELINE DULU",
+     "text": "Tetapkan baseline sebelum mengubah.",
+     "beats": [
+      "baseline"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-optimization"
+    }
+   ]
+  },
+  {
+   "title": "Bandingkan pada empat sumbu",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Sekarang bandingkan pada empat sumbu: kualitas, kecepatan, biaya, dan privasi. Kemampuan, kecepatan, dan biaya adalah kriteria resmi. Privasi tambahan dari kami. Tulis keempatnya di samping kartu pekerjaan.",
+     "title": "EMPAT SUMBU",
+     "items": [
+      "Kualitas: tingkat lulus",
+      "Kecepatan: waktu tunggu",
+      "Biaya: per jalan",
+      "Privasi: data ke mana"
+     ],
+     "beats": [
+      "kualitas",
+      "kecepatan",
+      "biaya",
+      "privasi"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "v": "stat",
+     "say": "Hitung juga waktu Anda sendiri. Satu panduan menyarankan membandingkan waktu yang Anda habiskan untuk memeriksa dan menyunting. Jawaban murah yang harus ditulis ulang bisa lebih mahal. Waktu adalah biaya, walau tagihannya nol.",
+     "value": "CEK + SUNTING",
+     "label": "hitung waktu Anda, bukan hanya tagihan",
+     "beats": [
+      "waktu",
+      "memeriksa",
+      "menyunting"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "v": "compare",
+     "say": "Seberapa sering dijalankan juga penting. Panduan yang sama meminta menimbang seberapa sering alur kerja berjalan. Pekerjaan mingguan berbeda dari yang berjalan sepanjang hari.",
+     "title": "SEBERAPA SERING JALAN",
+     "left": {
+      "title": "Pekerjaan jarang",
+      "items": [
+       "Beberapa kali jalan",
+       "Kualitas dulu",
+       "Biaya nyaris tak terasa"
+      ]
+     },
+     "right": {
+      "title": "Pekerjaan terus-menerus",
+      "items": [
+       "Jalan sepanjang hari",
+       "Kecepatan dan biaya menumpuk",
+       "Pilihan lebih ringan bisa menang"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "mingguan",
+      "sepanjang hari"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "v": "terminal",
+     "say": "Sketsa biaya dengan asumsi. Misalkan pekerjaan berjalan 40 kali sehari. Cari harga per jalan di halaman penyedia, lalu kalikan. Perkaliannya mudah. Intinya melakukannya sebelum berkomitmen, dengan angka Anda sendiri.",
+     "title": "SKETSA BIAYA",
+     "nodes": [
+      "Jalan per hari",
+      "Harga per jalan",
+      "Kalikan"
+     ],
+     "caption": "Angka asumsi; harga berubah, jadi cari sendiri",
+     "beats": [
+      "40",
+      "kalikan",
+      "harga"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "jalan per hari: 40 (asumsi)"
+       },
+       {
+        "out": "harga per jalan: dari halaman penyedia"
+       },
+       {
+        "out": "biaya harian = jalan × harga"
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "v": "quote",
+     "say": "Privasi adalah sumbu yang nyata. Halaman satu penyedia menyebut data yang dikirim ke API-nya tidak dipakai melatih modelnya secara bawaan.",
+     "tag": "BACA HALAMAN PENYEDIA",
+     "text": "Baca halaman penyedia lebih dulu.",
+     "beats": [
+      "API",
+      "melatih"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+     "v": "points",
+     "say": "Halaman itu juga menjelaskan cara log disimpan. Tiap penyedia punya halaman dan aturan sendiri. Baca punya Anda sebelum menempel hal sensitif, dan catat tanggal Anda mengecek.",
+     "title": "DI HALAMAN PENYEDIA",
+     "items": [
+      "Dipakai melatih?",
+      "Log disimpan bagaimana?",
+      "Tanggal Anda mengecek"
+     ],
+     "beats": [
+      "log",
+      "sensitif",
+      "tanggal"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+     "v": "flow",
+     "say": "Cek juga ukuran konteks. Jendela konteks adalah memori kerja model. Ukurannya berbeda tiap model, jadi cari di halaman penyedia. Jendela besar itu batas, bukan janji kualitas.",
+     "title": "UKURAN KONTEKS",
+     "nodes": [
+      "Masukan terpanjang",
+      "Ukuran jendela",
+      "Muat? Lalu uji"
+     ],
+     "caption": "Cari ukurannya di halaman penyedia",
+     "beats": [
+      "memori",
+      "Ukurannya",
+      "cari"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    }
+   ]
+  },
+  {
+   "title": "Lebih dalam: alat, effort, pergeseran",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Tapi lebih besar belum tentu lebih baik. Dokumentasinya menyebut seiring bertambahnya token, akurasi dan daya ingat menurun, disebut context rot. Uji dengan masukan panjang asli Anda.",
+     "tag": "DARI DOKUMENTASI",
+     "text": "Konteks lebih banyak belum tentu lebih baik.",
+     "beats": [
+      "token",
+      "akurasi",
+      "rot"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Catat apa yang dibutuhkan pekerjaan selain teks. Gambar atau dokumen? Alat atau tindakan? Masukan yang sangat panjang? Mode yang lebih cepat? Fitur berbeda tiap model, jadi pastikan masing-masing di halaman penyedia.",
+     "title": "SELAIN TEKS",
+     "items": [
+      "Gambar atau dokumen?",
+      "Alat atau tindakan?",
+      "Masukan sangat panjang?",
+      "Mode lebih cepat?"
+     ],
+     "beats": [
+      "Gambar",
+      "Alat",
+      "panjang"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Ada dua cara memulai. Efisiensi dulu: mulai dari model yang lebih cepat dan murah, naik hanya saat celahnya terlihat. Kemampuan dulu: mulai dari yang terkuat, lalu optimalkan belakangan.",
+     "title": "DUA CARA MEMULAI",
+     "left": {
+      "title": "Efisiensi dulu",
+      "items": [
+       "Mulai ringan",
+       "Uji menyeluruh",
+       "Naik jika perlu"
+      ]
+     },
+     "right": {
+      "title": "Kemampuan dulu",
+      "items": [
+       "Mulai dari terkuat",
+       "Setel prompt",
+       "Optimalkan belakangan"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Efisiensi",
+      "Kemampuan"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Sebagian penyedia menambahkan pengaturan effort. Ia menukar kecerdasan dengan kecepatan dan biaya di dalam satu model. Coba itu sebelum Anda memikirkan ganti model.",
+     "tag": "PENGATURAN EFFORT",
+     "text": "Coba effort sebelum ganti model.",
+     "beats": [
+      "effort",
+      "kecepatan"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Satu panduan menyebut menyetel effort sering menjadi tuas yang lebih baik daripada ganti model. Ganti model adalah perubahan yang lebih besar. Effort lebih kecil, dan tes tersimpan Anda akan menunjukkan dampaknya.",
+     "title": "GANTI ATAU SETEL",
+     "left": {
+      "title": "Ganti model",
+      "items": [
+       "Perubahan lebih besar",
+       "Uji ulang semuanya"
+      ]
+     },
+     "right": {
+      "title": "Setel effort",
+      "items": [
+       "Perubahan lebih kecil",
+       "Jalankan ulang himpunan sama"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "ganti model",
+      "lebih kecil"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Panduan lainnya memberi aturan: pilih pengaturan paling ringan yang memenuhi batas kualitas Anda. Bukan yang terkuat. Yang paling ringan yang lulus tes Anda sendiri.",
+     "value": "PALING RINGAN",
+     "label": "pengaturan yang masih memenuhi batas Anda",
+     "beats": [
+      "paling ringan",
+      "kualitas"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Anda juga bisa menggabungkan model. Model lebih murah mengerjakan pekerjaan massal, dan yang lebih kuat menangani keputusan sulit. Panduan menjelaskan dua pola: eksekutor dan penasihat, atau orkestrator dan pekerja. Mulai dengan satu model, tambah yang kedua hanya saat lembar nilai menunjukkan celah.",
+     "title": "GABUNGKAN MODEL",
+     "nodes": [
+      "Lebih murah: kerja massal",
+      "Kasus sulit naik",
+      "Lebih kuat: memutuskan"
+     ],
+     "caption": "Sebagian besar token ditagih dengan tarif lebih rendah",
+     "beats": [
+      "murah",
+      "sulit",
+      "kuat"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Aturan sederhana untuk bertahan atau ganti. Bertahan kalau tes tersimpan Anda masih lulus dan biayanya cocok. Ganti hanya kalau kandidat mengalahkannya pada 5 masukan Anda, atau seri dengan biaya atau waktu tunggu lebih kecil. Selain itu, pertahankan yang berjalan.",
+     "title": "BERTAHAN ATAU GANTI",
+     "items": [
+      "Masih lulus? Bertahan",
+      "Menang di 5? Ganti",
+      "Seri tapi lebih murah? Ganti",
+      "Selain itu: pertahankan"
+     ],
+     "beats": [
+      "Bertahan",
+      "Ganti"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Hasil bisa bergeser saat model berubah. Panduan itu menyatakan: setiap kali ada model baru, tinjau ulang pengaturan sebelumnya. Jalankan ulang 5 masukan yang sama dan bandingkan dengan baseline Anda.",
+     "title": "SAAT MODEL BARU TIBA",
+     "left": {
+      "title": "Tanpa tes tersimpan",
+      "items": [
+       "Ingatan yang memutuskan",
+       "Hype yang memutuskan",
+       "Tak jelas apa yang berubah"
+      ]
+     },
+     "right": {
+      "title": "5 masukan Anda",
+      "items": [
+       "Jalankan ulang himpunan sama",
+       "Bandingkan dengan baseline",
+       "Keputusan berbukti"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "model baru",
+      "baseline"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Ringkasan",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Ringkasnya. Tulis kartu pekerjaan. Uji 5 masukan nyata pada tiap kandidat. Bandingkan kualitas, kecepatan, biaya, dan privasi. Lalu pilih opsi paling ringan yang lulus. Empat sumbu, satu baseline, satu tes tersimpan.",
+     "title": "RINGKASAN",
+     "nodes": [
+      "Kartu pekerjaan",
+      "5 masukan nyata",
+      "Paling ringan yang lulus"
+     ],
+     "caption": "Sebuah metode, bukan peringkat",
+     "beats": [
+      "kartu",
+      "5",
+      "ringan"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "v": "points",
+     "say": "Jadi, model AI mana yang terbaik? Yang menang pada 5 masukan Anda. Coba sekarang: tulis kartu pekerjaan Anda dan jalankan 5 masukan pada 2 kandidat. Lakukan sekali, dan bisa dipakai ulang. Saat model baru tiba, jalankan ulang himpunan yang sama.",
+     "title": "COBA SEKARANG",
+     "items": [
+      "Tulis kartu pekerjaan",
+      "Pilih 5 masukan nyata",
+      "Nilai dengan cara sama",
+      "Simpan untuk berikutnya"
+     ],
+     "beats": [
+      "kartu",
+      "5",
+      "2"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    }
+   ]
+  }
+ ],
+ "format": "benchmark",
+ "value_types": [
+  "comparison_table",
+  "decision_framework",
+  "calculation",
+  "checklist",
+  "pitfalls"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Angka yang ditandai asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+   "verified": "2026-12-06",
+   "claim": "Kriteria: kemampuan, kecepatan, biaya, effort; himpunan evaluasi adalah langkah terpenting; dua cara memulai; menggabungkan model"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/model-selection",
+   "verified": "2026-12-06",
+   "claim": "Masukan sama, hitung waktu memeriksa dan menyunting, pengaturan paling ringan yang memenuhi batas, tinjau ulang saat model baru"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "verified": "2026-12-06",
+   "claim": "Evaluasi mencerminkan sebaran tugas nyata, memuat kasus tepi, penilaian otomatis, utamakan jumlah"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/model-optimization",
+   "verified": "2026-12-06",
+   "claim": "Tetapkan baseline evaluasi sebelum mengubah prompt"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/your-data",
+   "verified": "2026-12-06",
+   "claim": "Data API penyedia ini tidak dipakai melatih secara bawaan; halaman menjelaskan retensi log"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-06",
+   "claim": "Jendela konteks adalah memori kerja, ukuran beda tiap model, akurasi menurun saat token bertambah"
+  }
+ ],
+ "native_review": false
+}

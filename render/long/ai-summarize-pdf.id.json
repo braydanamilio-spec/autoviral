@@ -1,0 +1,747 @@
+{
+ "outro": {
+  "takeaway": "Kutipan, bagian demi bagian, tiga pengecekan.",
+  "action": "Buka tiga halaman yang dikutip ringkasan Anda.",
+  "next": "Menulis prompt yang lebih baik"
+ },
+ "lang": "id",
+ "tts": "auto",
+ "series": "AI BERTAHAP",
+ "ep": "PANJANG 8",
+ "title": "Meringkas PDF panjang dengan AI tanpa kehilangan fakta: kutipan, bagian, 3 pengecekan",
+ "thumb": {
+  "line1": "RINGKAS PDF:",
+  "line2": "JAGA FAKTANYA",
+  "badge": "!",
+  "tag": "AI + DOKUMEN PANJANG"
+ },
+ "chapters": [
+  {
+   "title": "Pengantar",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Ringkasan AI terasa mulus, tetapi apakah faktanya utuh? Bacanya enak, namun sebuah angka bisa berubah. Di akhir video, Anda punya metode 3 langkah untuk mengeceknya.",
+     "lines": [
+      "RINGKASAN MULUS",
+      "FAKTA MASIH ADA?"
+     ],
+     "tag": "AI + PDF PANJANG",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Inilah masalahnya. Anda melihat kalimat yang mulus dan nada yang yakin. Anda tidak bisa melihat dari halaman mana sebuah gagasan berasal, atau apakah sebuah angka diam-diam berubah. Jadi suruh model menunjukkan buktinya.",
+     "title": "YANG TERLIHAT, YANG TIDAK",
+     "left": {
+      "title": "Anda lihat",
+      "items": [
+       "Kalimat mulus",
+       "Nada yakin"
+      ]
+     },
+     "right": {
+      "title": "Tidak terlihat",
+      "items": [
+       "Dari halaman mana",
+       "Angka berubah atau tidak"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "mulus",
+      "halaman"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Ini rencananya. Satu: minta kutipan beserta nomor halaman. Dua: rangkum satu bagian dalam satu waktu. Tiga: cek tiga klaim ke sumbernya sendiri. Lalu kita lihat batasannya, termasuk sebuah makalah terkenal.",
+     "title": "RENCANA 3 LANGKAH",
+     "items": [
+      "Kutipan plus nomor halaman",
+      "Satu bagian sekali jalan",
+      "Cek 3 klaim sendiri"
+     ],
+     "beats": [
+      "kutipan",
+      "bagian",
+      "cek"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Kenapa PDF panjang tergelincir",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Pertama, ukurannya. Dokumen PDF Anthropic menyebut tiap halaman biasanya memakai 1.500 sampai 3.000 token, untuk teksnya saja. Tiap halaman juga masuk sebagai gambar, menambah paling banyak 1.568 token.",
+     "value": "1.500–3.000",
+     "label": "token per halaman, teks saja",
+     "beats": [
+      "1.500",
+      "gambar"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+     "v": "compare",
+     "say": "Contoh asumsi: laporan 300 halaman. Pada 1.500 token per halaman, totalnya 450.000 token. Pada 3.000, jadi 900.000 token. Itu teks saja, dan Anda belum bertanya apa pun.",
+     "title": "ASUMSI: LAPORAN 300 HALAMAN",
+     "left": {
+      "title": "Pada 1.500 per halaman",
+      "items": [
+       "300 × 1.500",
+       "= 450.000 token"
+      ]
+     },
+     "right": {
+      "title": "Pada 3.000 per halaman",
+      "items": [
+       "300 × 3.000",
+       "= 900.000 token"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "450.000",
+      "900.000"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+     "v": "compare",
+     "say": "Menurut dokumentasi, satu permintaan menampung hingga 600 halaman pada model berjendela satu juta token, dan 100 halaman pada yang berjendela 200 ribu. Halaman hanyalah salah satu batas. PDF yang padat bisa memenuhi jendela lebih dulu.",
+     "title": "BATAS SATU PERMINTAAN",
+     "left": {
+      "title": "Jendela 200 ribu",
+      "items": [
+       "Hingga 100 halaman",
+       "Lebih cepat penuh"
+      ]
+     },
+     "right": {
+      "title": "Jendela 1 juta",
+      "items": [
+       "Hingga 600 halaman",
+       "PDF padat tetap memenuhinya"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "600",
+      "100"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+     "v": "quote",
+     "say": "Tetapi muat bukan berarti paham. Dokumentasi menyebut konteks lebih banyak belum tentu lebih baik: seiring bertambahnya token, akurasi dan daya ingat menurun. Mereka menyebutnya context rot.",
+     "tag": "DARI DOKUMENTASI",
+     "text": "Konteks lebih banyak belum tentu lebih baik.",
+     "beats": [
+      "token",
+      "context rot"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    },
+    {
+     "v": "flow",
+     "say": "Bayangkan begini. Ini ilustrasi, bukan pengukuran. Masukan yang panjang, ingatan yang makin kabur, dan celah diisi teks yang terdengar masuk akal.",
+     "title": "ILUSTRASI: CELAHNYA",
+     "nodes": [
+      "Dokumen panjang masuk",
+      "Ingatan makin kabur",
+      "Celah diisi karangan"
+     ],
+     "caption": "Sebuah ilustrasi, bukan pengukuran",
+     "beats": [
+      "panjang",
+      "kabur",
+      "celah"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Langkah 1: kutipan dengan halaman",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Langkah satu. Untuk dokumen panjang, panduan Anthropic meminta model mengutip bagian yang relevan lebih dulu, baru mengerjakan tugasnya. Itu menjaganya di teks asli dan membuatnya mengabaikan sisanya.",
+     "tag": "PANDUAN RESMI",
+     "text": "Kutip bagian relevan dulu, baru jawab.",
+     "beats": [
+      "mengutip",
+      "teks asli"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "terminal",
+     "say": "Ini prompt untuk disalin. Kutip bagian yang menjawab pertanyaan saya. Beri tiap kutipan nomor halamannya. Kalau tidak ada, katakan tidak ada kutipan yang relevan. Lalu jawab hanya dengan kutipan itu.",
+     "title": "PROMPT: KUTIPAN DULU",
+     "nodes": [
+      "Kutip dulu",
+      "Tambah nomor halaman",
+      "Jawab dari kutipan"
+     ],
+     "caption": "Templat yang kami tulis dari dokumentasi",
+     "beats": [
+      "Kutip",
+      "halaman",
+      "tidak ada"
+     ],
+     "term": {
+      "title": "templat kami sendiri",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "> Kutip bagian yang menjawab."
+       },
+       {
+        "out": "> Beri tiap kutipan nomor halamannya."
+       },
+       {
+        "out": "> Tak ada? Katakan \"Tidak ada kutipan\"."
+       },
+       {
+        "out": "> Lalu jawab hanya dari kutipan."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Kenapa menambah nomor halaman? Anda bisa membuka halaman persisnya dalam hitungan detik. Kutipan karangan tidak akan ditemukan di sana. Dan kalau model tidak bisa mengutipnya, klaim itu belum punya bukti.",
+     "title": "KENAPA NOMOR HALAMAN",
+     "items": [
+      "Buka halaman persisnya",
+      "Kutipan karangan tak cocok",
+      "Tanpa kutipan: belum terbukti"
+     ],
+     "beats": [
+      "buka",
+      "karangan",
+      "bukti"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "quote",
+     "say": "Satu baris lagi membantu: izin untuk berkata tidak tahu. Panduan Anthropic menyebut membolehkan ketidakpastian bisa menurunkan informasi palsu secara drastis. Tulis: kalau PDF tidak menyebutnya, jawab tidak ada di dokumen.",
+     "tag": "IZIN UNTUK BILANG TIDAK",
+     "text": "Kalau tidak ada di dokumen, katakan begitu.",
+     "beats": [
+      "tidak tahu",
+      "tidak ada"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Bandingkan keduanya. Ringkasan biasa memberi teks mulus tanpa apa pun untuk dicek. Kutipan dulu menaruh bukti di samping tiap klaim, sehingga pengecekan jauh lebih cepat.",
+     "title": "BIASA VS KUTIPAN DULU",
+     "left": {
+      "title": "Ringkasan biasa",
+      "items": [
+       "Teks mulus",
+       "Tak ada yang dicek"
+      ]
+     },
+     "right": {
+      "title": "Kutipan dulu",
+      "items": [
+       "Kutipan plus halaman",
+       "Cepat dicek"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "mulus",
+      "bukti"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Sebuah peringatan. Panduan Anthropic sendiri menyebut teknik ini mengurangi halusinasi secara signifikan tetapi tidak menghilangkannya. Jadi buka halamannya dan bandingkan kata-katanya.",
+     "title": "KUTIPAN BISA TETAP GAGAL",
+     "items": [
+      "Buka halamannya, jangan hanya percaya",
+      "Kutipan bisa sedikit berubah",
+      "Lebih sedikit salah, bukan nol"
+     ],
+     "beats": [
+      "mengurangi",
+      "tidak"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Langkah 2: satu bagian sekali jalan",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Langkah dua. Jangan masukkan seluruh PDF sekaligus. Pecah per bab atau judul. Rangkum tiap bagian, lengkap dengan kutipan dan halaman. Lalu gabungkan catatan singkatnya jadi satu ringkasan.",
+     "title": "BAGIAN DEMI BAGIAN",
+     "nodes": [
+      "Pecah per bab",
+      "Rangkum tiap bagian",
+      "Gabungkan catatan"
+     ],
+     "caption": "Dokumentasi juga menyarankan memecah PDF padat",
+     "beats": [
+      "Pecah",
+      "Rangkum",
+      "gabungkan"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+     "v": "terminal",
+     "say": "Prompt untuk tiap bagian itu pendek. Hanya bagian 3, halaman 41 sampai 58. Lima butir. Tiap butir punya satu kutipan dan halamannya. Tanpa pengetahuan dari luar.",
+     "title": "PROMPT UNTUK SATU BAGIAN",
+     "nodes": [
+      "Satu bagian",
+      "5 butir",
+      "Halaman disertakan"
+     ],
+     "caption": "Sebuah ilustrasi",
+     "beats": [
+      "bagian 3",
+      "halaman",
+      "luar"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Hanya bagian 3 (halaman 41–58)."
+       },
+       {
+        "out": "5 butir, masing-masing dengan:"
+       },
+       {
+        "out": "satu kutipan + nomor halaman."
+       },
+       {
+        "out": "Tanpa pengetahuan dari luar."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Untuk penggabungan, beri model hanya catatan singkat Anda, lengkap dengan kutipan dan nomor halamannya. Suruh ia mempertahankan setiap nomor halaman. Ringkasan akhir lalu ditulis dari catatan yang sudah dicek, bukan dari PDF mentah, dan tetap bisa Anda periksa.",
+     "title": "PENGGABUNGAN: NALAR KAMI",
+     "items": [
+      "Beri hanya catatan yang dicek",
+      "Pertahankan setiap nomor halaman",
+      "Salinan akhir tetap bisa dicek"
+     ],
+     "beats": [
+      "catatan",
+      "nomor halaman"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "Kenapa ini membantu? Ini nalar kami, bukan tolok ukur. Tiap bagian jauh lebih kecil, jadi model punya lebih sedikit hal untuk dicampuradukkan, dan tiap catatan cukup kecil untuk Anda cek.",
+     "title": "NALAR KAMI",
+     "left": {
+      "title": "Satu prompt besar",
+      "items": [
+       "Seluruh PDF sekaligus",
+       "Halaman padat memenuhi jendela"
+      ]
+     },
+     "right": {
+      "title": "Bagian demi bagian",
+      "items": [
+       "Satu bagian per jalan",
+       "Catatan kecil, bisa dicek"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "lebih kecil",
+      "cek"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Satu jebakan: fakta yang melintasi batas. Sebuah tabel bisa mulai di satu bagian dan berakhir di bagian berikutnya. Sisakan beberapa baris tumpang tindih, dan cek nama serta angka setelah penggabungan.",
+     "title": "AWASI SAMBUNGANNYA",
+     "items": [
+      "Fakta yang melintasi dua bagian",
+      "Tumpang tindih beberapa baris",
+      "Cek nama, angka setelah gabung"
+     ],
+     "beats": [
+      "tabel",
+      "tumpang tindih",
+      "angka"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    }
+   ]
+  },
+  {
+   "title": "Langkah 3: cek tiga klaim",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Langkah tiga. Pilih tiga klaim dari ringkasan. Satu angka atau tanggal. Satu nama atau kutipan. Dan satu klaim yang mengejutkan Anda. Yang mengejutkan layak dicek paling teliti.",
+     "title": "PILIH 3 KLAIM",
+     "items": [
+      "1 angka atau tanggal",
+      "1 nama atau kutipan",
+      "1 klaim yang mengejutkan"
+     ],
+     "beats": [
+      "angka",
+      "nama",
+      "mengejutkan"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "Agar model mengecek dirinya, pakai metode dari dokumentasi. Untuk tiap klaim, cari kutipan yang mendukungnya. Kalau tidak ada kutipan, hapus klaimnya, dan tandai dengan kurung kosong.",
+     "title": "PROMPT CEK MANDIRI",
+     "nodes": [
+      "Tiap klaim",
+      "Cari kutipan",
+      "Tanpa kutipan, hapus"
+     ],
+     "caption": "Mengurangi kesalahan, bukan semuanya",
+     "beats": [
+      "kutipan",
+      "hapus"
+     ],
+     "term": {
+      "title": "dari panduan resmi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Untuk tiap klaim di ringkasanmu:"
+       },
+       {
+        "out": "cari kutipan langsung yang mendukungnya."
+       },
+       {
+        "out": "Tak ada kutipan? Hapus klaimnya."
+       },
+       {
+        "out": "Tandai penghapusan dengan []."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Lalu bagian manusianya. Buka halaman yang dikutip, baca kutipannya dalam konteks, dan cocokkan angka atau namanya. Kalau satu klaim gagal, anggap seluruh bagian itu patut dicurigai dan jalankan lagi.",
+     "title": "PENGECEKAN 3 KLAIM",
+     "nodes": [
+      "Pilih 3 klaim",
+      "Buka halaman kutipan",
+      "Cocok, atau tandai salah"
+     ],
+     "caption": "Satu meleset: jalankan ulang bagian itu",
+     "beats": [
+      "Buka",
+      "cocokkan",
+      "lagi"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Contoh asumsi. Ringkasan menyebut uji coba berlangsung 12 minggu, mengutip halaman 14. Anda membuka halaman 14 dan tertulis 8 minggu. Itu meleset. Anda jalankan ulang bagian itu, dan cek klaim lainnya juga.",
+     "title": "ASUMSI: SATU KETIDAKCOCOKAN",
+     "left": {
+      "title": "Ringkasan bilang",
+      "items": [
+       "12 minggu",
+       "Mengutip halaman 14"
+      ]
+     },
+     "right": {
+      "title": "Halaman 14 bilang",
+      "items": [
+       "8 minggu",
+       "Tak cocok: jalankan ulang"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "12",
+      "halaman 14",
+      "8"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Jujurlah soal arti tiga pengecekan itu. Ia menangkap masalah yang kentara dengan cepat, dan menunjukkan apakah kutipannya nyata. Ia tidak bisa membuktikan klaim lainnya benar. Untuk kontrak atau makalah medis, baca sendiri halaman kuncinya.",
+     "title": "3 PENGECEKAN ADALAH SAMPEL, BUKAN BUKTI",
+     "left": {
+      "title": "Yang diberitahukan",
+      "items": [
+       "Kesalahan kentara, cepat",
+       "Apakah kutipan nyata"
+      ]
+     },
+     "right": {
+      "title": "Yang tak bisa",
+      "items": [
+       "Klaim lain pasti benar",
+       "Tak ada yang terlewat"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "nyata",
+      "membuktikan"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Lebih dalam: lost in the middle",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Sekarang lebih dalam. Tahun 2023, Nelson Liu dan kolega menerbitkan makalah berjudul Lost in the Middle, yang kemudian dimuat di jurnal TACL. Mereka mengukur bagaimana model bahasa memakai masukan panjang.",
+     "tag": "MAKALAH · TACL 2024",
+     "text": "Model tidak memakai masukan panjang secara andal.",
+     "beats": [
+      "2023",
+      "TACL"
+     ],
+     "src": "https://aclanthology.org/2024.tacl-1.9/",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Ujinya: beri model 10, 20, atau 30 dokumen, tetapi hanya satu yang berisi jawaban. Lalu pindahkan dokumen itu: awal, tengah, akhir. Dan ukur seberapa sering jawabannya benar.",
+     "title": "CARA MEREKA MENGUJI",
+     "nodes": [
+      "10, 20, atau 30 dokumen",
+      "Satu berisi jawaban",
+      "Pindahkan, ukur akurasi"
+     ],
+     "caption": "Tanya jawab, NaturalQuestions-Open",
+     "beats": [
+      "10",
+      "satu",
+      "ukur"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Hasilnya: kurva berbentuk U. Akurasi tertinggi saat jawaban ada di awal atau akhir, dan turun di tengah. Model berkonteks panjang pun tidak luput.",
+     "value": "BENTUK U",
+     "label": "tinggi di awal dan akhir, rendah di tengah",
+     "beats": [
+      "awal",
+      "tengah"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Ini angka nyata dari makalah itu, untuk satu model, GPT-3.5-Turbo, dengan 20 dokumen. Jawaban di dokumen pertama: 75,8 persen benar. Di dokumen kesepuluh: 53,8 persen.",
+     "title": "20 DOKUMEN, SATU MODEL",
+     "left": {
+      "title": "Jawaban di dokumen 1",
+      "items": [
+       "75,8% benar",
+       "Posisi terbaik"
+      ]
+     },
+     "right": {
+      "title": "Jawaban di dokumen 10",
+      "items": [
+       "53,8% benar",
+       "Dekat bagian tengah"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "75,8",
+      "53,8"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Dan inilah bagian yang mencolok. Tanpa dokumen sama sekali, model yang sama mencetak 56,1 persen. Jadi dengan jawaban di tengah, menambahkan dokumen menghasilkan skor lebih rendah daripada tanpa dokumen.",
+     "value": "56,1%",
+     "label": "akurasi tanpa dokumen sama sekali",
+     "beats": [
+      "56,1",
+      "tanpa"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Jaga lingkupnya tetap jujur. Itu model-model tahun 2023, diuji pada tanya jawab dan pencarian kunci-nilai. Sebagian model melakukan pencarian itu dengan sempurna. Makalah itu tidak menyebut perilaku model masa kini, atau bahwa PDF Anda akan gagal.",
+     "title": "LINGKUP YANG JUJUR",
+     "left": {
+      "title": "Makalah menunjukkan",
+      "items": [
+       "Model era 2023",
+       "Tanya jawab, pencarian kunci-nilai"
+      ]
+     },
+     "right": {
+      "title": "Tidak menunjukkan",
+      "items": [
+       "Perilaku model masa kini",
+       "PDF Anda pasti gagal"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "2023",
+      "masa kini"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Lalu apa yang dilakukan? Taruh materi terpenting di awal atau akhir prompt. Pilih bagian yang lebih kecil. Dan uji pengaturan Anda sendiri: sembunyikan satu fakta yang Anda tahu di tengah dokumen dan lihat apakah ringkasannya mempertahankannya.",
+     "title": "APA YANG DILAKUKAN",
+     "items": [
+      "Materi kunci di awal atau akhir",
+      "Pilih bagian lebih kecil",
+      "Uji: sembunyikan 1 fakta di tengah"
+     ],
+     "beats": [
+      "awal",
+      "lebih kecil",
+      "sembunyikan"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Anthropic juga menyarankan menaruh dokumen panjang di atas, sebelum pertanyaan Anda. Pertanyaan di akhir bisa meningkatkan kualitas hingga 30 persen dalam pengujian mereka.",
+     "value": "30%",
+     "label": "hingga, dalam uji Anthropic, dengan pertanyaan di akhir",
+     "beats": [
+      "30",
+      "akhir"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Ringkasan",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Ringkasnya. Minta kutipan beserta nomor halaman. Rangkum satu bagian dalam satu waktu. Cek tiga klaim ke sumbernya. Tiap langkah membuat kesalahan lebih mudah ditangkap, tak satu pun membuatnya mustahil. Dan makalah tadi mengingatkan: bagian tengah masukan panjang adalah titik terlemah dalam ujinya.",
+     "title": "RINGKASAN",
+     "nodes": [
+      "Kutipan plus halaman",
+      "Satu bagian sekali jalan",
+      "Cek 3 klaim"
+     ],
+     "caption": "Lalu buka halamannya sendiri",
+     "beats": [
+      "kutipan",
+      "bagian",
+      "tiga"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Jadi, apakah ringkasan yang mulus masih menyimpan faktanya? Sekarang Anda bisa mencari tahu. Coba sekarang: ambil PDF yang Anda kenal baik, jalankan prompt kutipan, dan buka tiga halaman yang dikutip. Kalau cocok, percayai sedikit lebih jauh.",
+     "title": "COBA SEKARANG",
+     "items": [
+      "Pilih PDF yang Anda kenal",
+      "Jalankan prompt kutipan",
+      "Buka 3 halaman kutipan",
+      "Cocok: percaya sedikit lebih"
+     ],
+     "beats": [
+      "PDF",
+      "tiga",
+      "cocok"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  }
+ ],
+ "format": "mini_project",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "runnable_code",
+  "decision_framework",
+  "pitfalls"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Angka yang ditandai asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-06",
+   "claim": "Lost in the Middle: akurasi turun saat informasi relevan di tengah; 20 dokumen GPT-3.5-Turbo 75,8% (pertama), 53,8% (kesepuluh), 56,1% tanpa dokumen; model 2023"
+  },
+  {
+   "url": "https://aclanthology.org/2024.tacl-1.9/",
+   "verified": "2026-12-06",
+   "claim": "Makalah dimuat di TACL volume 12, 2024"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "Dokumen panjang di atas; pertanyaan di akhir hingga 30%; kutip dulu"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Izinkan tidak tahu; kutipan langsung; verifikasi tiap klaim dengan kutipan; mengurangi, bukan menghilangkan"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-06",
+   "claim": "Konteks lebih banyak belum tentu lebih baik; context rot; 1 juta vs 200 ribu; 600 vs 100 halaman"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "verified": "2026-12-06",
+   "claim": "Batas 600/100 halaman; 1.500-3.000 token teks per halaman; paling banyak 1.568 token gambar; pecah PDF padat"
+  }
+ ],
+ "native_review": false
+}

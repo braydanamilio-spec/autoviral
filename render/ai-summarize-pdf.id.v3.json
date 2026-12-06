@@ -1,0 +1,220 @@
+{
+ "outro": {
+  "takeaway": "Mulus belum tentu lengkap.",
+  "action": "Minta kutipan beserta halaman.",
+  "next": "Menulis prompt"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 8",
+ "title": "Meringkas PDF dengan AI, jaga faktanya",
+ "steps": [
+  "MASALAH",
+  "KUTIPAN",
+  "BAGIAN",
+  "CEK"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Ringkasan AI mulus,",
+    "tapi faktanya ada?"
+   ],
+   "say": "Ringkasan AI terasa mulus, tetapi apakah faktanya ada?",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "KUTIP",
+   "sub": "suruh ia menunjukkan kata aslinya",
+   "say": "Solusinya: suruh model mengutip kata-kata aslinya.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "+ HALAMAN",
+   "label": "tiap kutipan diberi nomor halaman",
+   "sub": "Buka halamannya untuk mengecek",
+   "say": "Tambahkan nomor halaman pada setiap kutipan yang diminta.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Salin prompt ini: kutip, beri halaman, katakan jika tidak ada.",
+   "sub": "Templat buatan kami",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "SALIN PROMPT INI",
+   "tone": "green",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "Kutip yang menjawab, plus nomor halaman. Tak ada? Katakan.",
+    "events": [
+     {
+      "say": "Ilustrasi: kutipan + halaman 14"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "KENAPA TIDAK TEMPEL SEMUA?",
+   "sub": "Posisi dalam teks berpengaruh",
+   "say": "Lalu kenapa tidak menempel seluruh berkas? Itu jebakan.",
+   "src": "https://arxiv.org/abs/2307.03172"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Studi 2023: jawaban di dokumen satu 75,8 persen benar. Di dokumen sepuluh, 53,8.",
+   "sub": "Satu model, 20 dokumen",
+   "src": "https://arxiv.org/abs/2307.03172",
+   "caption": "POSISI JAWABAN BERPENGARUH",
+   "tone": "yellow",
+   "visual": {
+    "kind": "bars",
+    "unit": "%",
+    "items": [
+     {
+      "label": "Dok 1",
+      "value": 75.8,
+      "color": "green"
+     },
+     {
+      "label": "Dok 10",
+      "value": 53.8,
+      "color": "red"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 LANGKAH",
+   "items": [
+    "Kutipan plus halaman",
+    "Satu bagian sekali jalan",
+    "Cek 3 klaim"
+   ],
+   "sub": "Langkah 1",
+   "say": "Satu: minta kutipan lengkap dengan nomor halamannya.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Dua: kerjakan satu bagian per jalan, bukan seluruh berkas.",
+   "sub": "Sebuah ilustrasi",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "caption": "SATU BAGIAN PER JALAN",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Hanya bagian 3 (halaman 41–58)."
+     },
+     {
+      "out": "5 butir, satu kutipan tiap butir."
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 LANGKAH",
+   "items": [
+    "Kutipan plus halaman",
+    "Satu bagian sekali jalan",
+    "Cek 3 klaim"
+   ],
+   "sub": "Langkah 2",
+   "say": "Satu bagian sekali jalan membuat tiap catatan cukup kecil untuk dicek.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 LANGKAH",
+   "items": [
+    "Kutipan plus halaman",
+    "Satu bagian sekali jalan",
+    "Cek 3 klaim"
+   ],
+   "sub": "Langkah 3",
+   "say": "Tiga: pilih 3 klaim dan cek ke sumbernya.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Kutipan plus halaman",
+    "Satu bagian sekali jalan",
+    "Cek 3 klaim"
+   ],
+   "sub": "Ringkasan",
+   "say": "Singkatnya: kutipan, bagian demi bagian, lalu tiga pengecekan.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Buka 3 halaman yang dikutip ringkasan",
+   "sub": "Berikutnya: menulis prompt",
+   "say": "Jadi ringkasan mulus bisa melewatkan fakta. Coba ini: buka tiga halaman yang dikutip.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "analysis"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Angka yang ditandai asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-06",
+   "claim": "Lost in the Middle: 20 dokumen GPT-3.5-Turbo 75,8% pertama vs 53,8% kesepuluh; model 2023"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Kutipan dulu; verifikasi klaim dengan kutipan; mengurangi, bukan menghilangkan"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "Kutip bagian relevan dulu untuk dokumen panjang"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "verified": "2026-12-06",
+   "claim": "Pecah PDF padat menjadi beberapa bagian"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

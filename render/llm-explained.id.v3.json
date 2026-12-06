@@ -1,0 +1,199 @@
+{
+ "outro": {
+  "takeaway": "Ia menebak, bukan mencari.",
+  "action": "Cek satu fakta di jawabannya.",
+  "next": "Apa itu RAG?"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 12",
+ "title": "AI mencari jawaban atau menebak?",
+ "steps": [
+  "IDE",
+  "CARA",
+  "MASALAH",
+  "PAKAI"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI mencari jawaban",
+    "atau menebak 1 kata?"
+   ],
+   "say": "AI mencari jawaban, atau menebak 1 kata?",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "TEBAK",
+   "sub": "itulah ide intinya",
+   "say": "Pada intinya, AI hanya menebak kata berikutnya.",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "TOKEN",
+   "label": "satu kata, bagian kata, atau satu karakter",
+   "sub": "Sepotong demi sepotong",
+   "say": "Ia menulis satu potongan kecil bernama token setiap kali.",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Ia memberi skor ke tiap potongan berikutnya, lalu memilih satu.",
+   "sub": "Skor ilustrasi",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+   "caption": "SKOR, LALU PILIH",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "tikar: 60  sofa: 25"
+     },
+     {
+      "out": "→ memilih: tikar"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "JADI SELALU BENAR?",
+   "sub": "Lihat cara belajarnya",
+   "say": "Lalu, apakah jawabannya pasti benar setiap saat?",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "MUNGKIN",
+   "label": "tidak sama dengan benar",
+   "sub": "Lancar belum tentu benar",
+   "say": "Tidak. Ia belajar membuat teks yang mungkin, bukan mengecek fakta. Itu jebakannya.",
+   "src": "https://arxiv.org/abs/2509.04664",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 KEBIASAAN AMAN",
+   "items": [
+    "Cek fakta langka",
+    "Minta kutipan",
+    "Izinkan tidak tahu"
+   ],
+   "sub": "Kebiasaan 1",
+   "say": "Satu: cek nama, angka, dan tanggal yang jarang.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Contoh prompt: jawab hanya dari teks ini.",
+   "sub": "Sebuah ilustrasi",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "TEMPEL BARIS INI",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Jawab hanya dari teks ini."
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 KEBIASAAN AMAN",
+   "items": [
+    "Cek fakta langka",
+    "Minta kutipan",
+    "Izinkan tidak tahu"
+   ],
+   "sub": "Kebiasaan 2",
+   "say": "Dua: untuk dokumen panjang, minta kutipan persis.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 KEBIASAAN AMAN",
+   "items": [
+    "Cek fakta langka",
+    "Minta kutipan",
+    "Izinkan tidak tahu"
+   ],
+   "sub": "Kebiasaan 3",
+   "say": "Tiga: izinkan ia menjawab saya tidak tahu.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Menebak kata berikutnya",
+    "Tak ada pencarian tersembunyi",
+    "Lancar belum tentu benar"
+   ],
+   "sub": "Ringkasan",
+   "say": "Singkatnya: ia menebak kata berikutnya, bukan mencari.",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Cek satu fakta di jawabannya",
+   "sub": "Berikutnya: RAG",
+   "say": "Jadi AI menebak, bukan mencari. Coba ini: cek satu fakta.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "qa",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Angka yang ditandai asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+   "verified": "2026-12-06",
+   "claim": "LLM = autocomplete; token = kata, bagian kata atau karakter"
+  },
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-06",
+   "claim": "Halusinasi sebagai kesalahan klasifikasi; evaluasi memberi nilai pada tebakan"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Izinkan tidak tahu; kutipan langsung; sitasi; mengurangi, bukan menghilangkan"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

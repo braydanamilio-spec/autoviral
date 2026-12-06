@@ -1,0 +1,226 @@
+{
+ "outro": {
+  "takeaway": "AI memberi total, Anda yang mengecek.",
+  "action": "Jumlahkan 3 baris sebelum percaya.",
+  "next": "Cara menulis prompt"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 12",
+ "title": "Total dari AI: benarkah?",
+ "steps": [
+  "TOTAL",
+  "TAMBAH",
+  "COCOK",
+  "ATURAN"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI memberi 1 total.",
+    "Apakah benar?"
+   ],
+   "say": "AI memberi Anda 1 total. Apakah angkanya benar?",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "CEK",
+   "sub": "sebelum Anda percaya",
+   "say": "Jangan langsung percaya angkanya, cek dulu hasilnya.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "3",
+   "label": "baris yang bisa Anda jumlahkan manual",
+   "sub": "angka asumsi",
+   "say": "Coba pada 3 baris yang bisa Anda jumlahkan sendiri.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Tiga baris: Jakarta 120, Surabaya 80, Jakarta 50.",
+   "sub": "Sebuah ilustrasi",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "caption": "3 BARIS CONTOH",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Jakarta  Pulpen  120"
+     },
+     {
+      "out": "Surabaya Pulpen   80"
+     },
+     {
+      "out": "Jakarta  Pulpen   50"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "TOTAL JAKARTA?",
+   "sub": "Jumlahkan manual dulu",
+   "say": "Lalu, berapa total penjualan untuk kota Jakarta?",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "170",
+   "label": "120 + 50, hitung manual",
+   "sub": "angka asumsi",
+   "say": "Hitung manual: 120 ditambah 50 sama dengan 170.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Rumus yang benar harus menampilkan angka 170.",
+   "sub": "Sebuah ilustrasi",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "caption": "COCOK: 170",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "=SUMIFS(C2:C4,A2:A4,\"Jakarta\")"
+     },
+     {
+      "out": "170  ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 ATURAN",
+   "items": [
+    "Deskripsikan kolom, bukan data",
+    "Minta rumus plus alasan",
+    "Uji pada 3 baris"
+   ],
+   "sub": "Aturan 1",
+   "say": "Satu: deskripsikan kolomnya ke AI, bukan datanya.",
+   "src": "https://support.google.com/docs/answer/3238496"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 ATURAN",
+   "items": [
+    "Deskripsikan kolom, bukan data",
+    "Minta rumus plus alasan",
+    "Uji pada 3 baris"
+   ],
+   "sub": "Aturan 2",
+   "say": "Dua: minta rumus beserta alasannya, bukan angka.",
+   "src": "https://support.google.com/docs/answer/3238496"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Kalau muncul 250, itu keliru: baris Surabaya ikut terjumlah.",
+   "sub": "Sebuah ilustrasi",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "caption": "SALAH: 250",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "=SUM(C2:C4)"
+     },
+     {
+      "out": "250  ✗"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 ATURAN",
+   "items": [
+    "Deskripsikan kolom, bukan data",
+    "Minta rumus plus alasan",
+    "Uji pada 3 baris"
+   ],
+   "sub": "Aturan 3",
+   "say": "Tiga: uji dulu pada tiga baris yang bisa dicek.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Deskripsikan, jangan tempel",
+    "Rumus plus alasan",
+    "Jumlahkan 3 baris manual"
+   ],
+   "sub": "Ringkasan",
+   "say": "Singkatnya: deskripsikan kolom, minta alasan, lalu jumlahkan manual.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Jumlahkan 3 baris sebelum percaya total",
+   "sub": "Berikutnya: menulis prompt",
+   "say": "Jadi, apakah totalnya benar? Coba ini: jumlahkan 3 baris sendiri.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Angka yang ditandai asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "verified": "2026-12-06",
+   "claim": "Sintaks SUMIFS dan persyaratannya"
+  },
+  {
+   "url": "https://support.google.com/docs/answer/3238496",
+   "verified": "2026-12-06",
+   "claim": "Google Sheets SUMIFS: baris harus memenuhi semua kriteria"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+   "verified": "2026-12-06",
+   "claim": "XLOOKUP: cocok persis bawaan; tidak ditemukan"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

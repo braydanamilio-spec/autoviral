@@ -1,0 +1,228 @@
+{
+ "outro": {
+  "takeaway": "Obrolan bisa disimpan dan dibaca.",
+  "action": "Matikan pelatihan, pakai obrolan sementara.",
+  "next": "Kenapa AI mengarang"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 12",
+ "title": "Apa yang aman ditempel ke chatbot?",
+ "steps": [
+  "MASALAH",
+  "KE MANA",
+  "SAKLAR",
+  "DAFTAR"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 kontrak ditempel",
+    "ke chatbot: ke mana?"
+   ],
+   "say": "1 kontrak ditempel ke chatbot. Ke mana perginya?",
+   "src": "https://support.google.com/gemini/answer/13594961"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "DISIMPAN",
+   "sub": "dan mungkin dibaca",
+   "say": "Bisa disimpan, dan sampelnya mungkin dibaca orang.",
+   "src": "https://support.google.com/gemini/answer/13594961"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "LATIH",
+   "label": "sebagian paket memakai obrolan untuk melatih",
+   "sub": "Cek halaman penyedia",
+   "say": "Sebagian paket juga bisa melatih model, kecuali Anda menolak.",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "SAKLAR MANA?",
+   "sub": "Dua sudah cukup",
+   "say": "Lalu saklar mana yang penting untuk dimatikan?",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Satu: buka pengaturan data dan matikan pelatihan.",
+   "sub": "Nama menu bisa berubah",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "caption": "PELATIHAN MATI",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Settings → Data controls"
+     },
+     {
+      "out": "Improve the model: Off"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Dua: pakai obrolan sementara untuk hal sensitif.",
+   "sub": "Menurut halaman bantuan",
+   "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+   "caption": "OBROLAN SEMENTARA",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Tidak masuk riwayat"
+     },
+     {
+      "out": "Tidak dipakai melatih"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "UMPAN BALIK",
+   "label": "klik jempol bisa membagikan obrolan",
+   "sub": "Meski sudah menolak",
+   "say": "Awas jebakan: klik jempol tetap bisa membagikan obrolan itu.",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 JANGAN TEMPEL",
+   "items": [
+    "Sandi dan kunci",
+    "Nomor kartu dan NIK",
+    "Berkas orang lain"
+   ],
+   "sub": "Satu",
+   "say": "Satu: jangan pernah menempel kata sandi atau kunci.",
+   "src": "https://support.google.com/gemini/answer/13594961"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 JANGAN TEMPEL",
+   "items": [
+    "Sandi dan kunci",
+    "Nomor kartu dan NIK",
+    "Berkas orang lain"
+   ],
+   "sub": "Dua",
+   "say": "Dua: jangan pernah menempel nomor kartu atau NIK.",
+   "src": "https://support.google.com/gemini/answer/13594961"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Kalau harus bertanya, ganti nama asli dengan kolom kosong.",
+   "sub": "Sebuah ilustrasi",
+   "src": "https://support.google.com/gemini/answer/13594961",
+   "caption": "GANTI NAMA DENGAN KOLOM KOSONG",
+   "tone": "orange",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Perbaiki surat: Yth. [KLIEN]"
+     },
+     {
+      "out": "nama asli tetap pada Anda"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 JANGAN TEMPEL",
+   "items": [
+    "Sandi dan kunci",
+    "Nomor kartu dan NIK",
+    "Berkas orang lain"
+   ],
+   "sub": "Tiga",
+   "say": "Tiga: jangan pernah menempel berkas orang lain.",
+   "src": "https://support.google.com/gemini/answer/13594961"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Obrolan bisa disimpan",
+    "Matikan pelatihan",
+    "Pakai obrolan sementara"
+   ],
+   "sub": "Ringkasan",
+   "say": "Singkatnya: obrolan bisa disimpan, jadi matikan pelatihan.",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Buka pengaturan data, matikan pelatihan",
+   "sub": "Berikutnya: AI mengarang",
+   "say": "Jadi, ke mana kontrak tadi? Mungkin disimpan. Coba ini: buka pengaturan data.",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  }
+ ],
+ "format": "teardown",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Angka yang ditandai asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://support.google.com/gemini/answer/13594961",
+   "verified": "2026-12-06",
+   "claim": "Peninjau membaca sebagian obrolan; jangan masukkan informasi rahasia"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "Paket individu bisa melatih kecuali Anda menolak; catatan umpan balik"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+   "verified": "2026-12-06",
+   "claim": "Obrolan sementara tidak masuk riwayat atau pelatihan selama sementara"
+  },
+  {
+   "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+   "verified": "2026-12-06",
+   "claim": "Pengaturan Model Improvement; obrolan incognito"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}
