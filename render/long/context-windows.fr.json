@@ -30,10 +30,15 @@
      "tag": "POURQUOI VOTRE IA OUBLIE LE DÉBUT"
     },
     {
-     "v": "quote",
+     "v": "flow",
      "say": "Au programme : la fenêtre, les tokens, puis les astuces.",
-     "tag": "LE PARCOURS",
-     "text": "Fenêtre → Tokens → Coulisses → Astuces concrètes",
+     "title": "LE PARCOURS",
+     "nodes": [
+      "Fenêtre",
+      "Tokens",
+      "Coulisses",
+      "Astuces concrètes"
+     ],
      "beats": [
       "tokens",
       "astuces"
@@ -220,12 +225,11 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Et la fenêtre est partagée. Question, fichiers, historique et réponse en cours comptent dans le même total. Une réponse très longue laisse moins de place au reste.",
-     "label": "UN SEUL BUDGET",
-     "pct": 70,
-     "color": "cyan",
-     "caption": "Entrée + historique + sortie = fenêtre",
+     "title": "UN SEUL BUDGET",
+     "value": "70 %",
+     "label": "Entrée + historique + sortie = fenêtre",
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
      "beats": [
       "comptent"
@@ -288,12 +292,11 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Ce cache a un prix. Pour ne pas recalculer le passé, le modèle garde des valeurs intermédiaires pour chaque token. Cette mémoire grossit avec la conversation, souvent sur la carte graphique.",
-     "label": "CACHE CLÉ-VALEUR",
-     "pct": 55,
-     "color": "yellow",
-     "caption": "Plus de tokens, plus de mémoire par utilisateur",
+     "title": "CACHE CLÉ-VALEUR",
+     "value": "55 %",
+     "label": "Plus de tokens, plus de mémoire par utilisateur",
      "src": "https://arxiv.org/abs/2309.06180",
      "beats": [
       "token"
@@ -439,10 +442,10 @@
    "title": "Comment bien travailler avec",
    "scenes": [
     {
-     "v": "points",
+     "v": "flow",
      "say": "Premièrement, ouvrez un nouveau chat pour chaque nouvelle tâche. Un bloc propre vaut mieux qu'un bloc encombré, et l'ancien sujet ne peut plus interférer.",
      "title": "ASTUCE 1 · RESTER CIBLÉ",
-     "items": [
+     "nodes": [
       "Une tâche par chat",
       "Nouveau sujet, nouveau chat",
       "Ne collez pas l'inutile"

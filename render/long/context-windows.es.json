@@ -30,10 +30,15 @@
      "tag": "POR QUÉ TU CHAT DE IA OLVIDA"
     },
     {
-     "v": "quote",
+     "v": "flow",
      "say": "Vamos de la ventana de contexto a los tokens, y luego a los trucos.",
-     "tag": "LA RUTA",
-     "text": "Ventana → Tokens → Por dentro → Trucos prácticos",
+     "title": "LA RUTA",
+     "nodes": [
+      "Ventana",
+      "Tokens",
+      "Por dentro",
+      "Trucos prácticos"
+     ],
      "beats": [
       "tokens",
       "trucos"
@@ -221,12 +226,11 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Además, la ventana es compartida. Tu pregunta, los archivos, el historial y la respuesta en curso cuentan en el mismo total. Una respuesta muy larga deja menos espacio para todo lo demás.",
-     "label": "UN SOLO PRESUPUESTO",
-     "pct": 70,
-     "color": "cyan",
-     "caption": "Entrada + historial + salida = ventana",
+     "title": "UN SOLO PRESUPUESTO",
+     "value": "70%",
+     "label": "Entrada + historial + salida = ventana",
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
      "beats": [
       "cuentan"
@@ -289,12 +293,11 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "El caché también tiene un precio. Para no recalcular el pasado, el modelo guarda valores intermedios de cada token. Esa memoria crece con la conversación y debe vivir en la tarjeta gráfica.",
-     "label": "CACHÉ CLAVE-VALOR",
-     "pct": 55,
-     "color": "yellow",
-     "caption": "Más tokens, más memoria por usuario",
+     "title": "CACHÉ CLAVE-VALOR",
+     "value": "55%",
+     "label": "Más tokens, más memoria por usuario",
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
      "beats": [
       "token"
@@ -440,10 +443,10 @@
    "title": "Cómo trabajar con ella",
    "scenes": [
     {
-     "v": "points",
+     "v": "flow",
      "say": "Primero, abre un chat nuevo para cada tarea nueva. Un bloc limpio es mejor que uno saturado, y nada del tema anterior puede interferir.",
      "title": "TRUCO 1 · MANTÉN EL FOCO",
-     "items": [
+     "nodes": [
       "Una tarea por chat",
       "Tema nuevo, chat nuevo",
       "No pegues lo que no necesitas"

@@ -30,10 +30,15 @@
      "tag": "WARUM DIE KI IM CHAT VERGISST"
     },
     {
-     "v": "quote",
+     "v": "flow",
      "say": "Wir gehen vom Kontextfenster zu den Tokens und dann zu praktischen Tipps.",
-     "tag": "DER FAHRPLAN",
-     "text": "Fenster → Tokens → Im Modell → Praxistipps",
+     "title": "DER FAHRPLAN",
+     "nodes": [
+      "Fenster",
+      "Tokens",
+      "Im Modell",
+      "Praxistipps"
+     ],
      "beats": [
       "Tokens",
       "Tipps"
@@ -222,12 +227,11 @@
      "src": "https://arxiv.org/abs/2305.15425"
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Außerdem teilen sich alle Teile das Fenster. Frage, Dateien, Verlauf und die entstehende Antwort zählen in dieselbe Summe. Eine sehr lange Antwort lässt weniger Platz für den Rest.",
-     "label": "EIN GEMEINSAMES BUDGET",
-     "pct": 70,
-     "color": "cyan",
-     "caption": "Eingabe + Verlauf + Ausgabe = Fenster (Skizze)",
+     "title": "EIN GEMEINSAMES BUDGET",
+     "value": "70%",
+     "label": "Eingabe + Verlauf + Ausgabe = Fenster (Skizze)",
      "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
      "beats": [
       "zählen"
@@ -293,12 +297,11 @@
      "src": "https://arxiv.org/abs/2309.06180"
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Dieser Cache hat seinen Preis. Um Vergangenes nicht neu zu rechnen, speichert das System Zwischenwerte für jedes Token. Der Speicherbedarf wächst mit dem Gespräch und belegt Platz auf der Grafikkarte.",
-     "label": "KEY-VALUE-CACHE",
-     "pct": 55,
-     "color": "yellow",
-     "caption": "Mehr Tokens, mehr Speicher pro Anfrage (Skizze)",
+     "title": "KEY-VALUE-CACHE",
+     "value": "55%",
+     "label": "Mehr Tokens, mehr Speicher pro Anfrage (Skizze)",
      "src": "https://arxiv.org/abs/2309.06180",
      "beats": [
       "Token"
@@ -445,10 +448,10 @@
    "title": "So arbeitest du damit",
    "scenes": [
     {
-     "v": "points",
+     "v": "flow",
      "say": "Erstens: Starte für jede neue Aufgabe einen neuen Chat. Ein leerer Block ist besser als ein voller, und das alte Thema stört nicht mehr.",
      "title": "TIPP 1 · FOKUS HALTEN",
-     "items": [
+     "nodes": [
       "Ein Chat, eine Aufgabe",
       "Neues Thema, neuer Chat",
       "Nichts Unnötiges einfügen"

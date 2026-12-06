@@ -30,10 +30,15 @@
      "tag": "WHY YOUR CHAT FORGETS"
     },
     {
-     "v": "quote",
+     "v": "flow",
      "say": "We go from the context window, to tokens, then to practical tricks.",
-     "tag": "THE ROUTE",
-     "text": "Window → Tokens → Inside the model → Practical tricks",
+     "title": "THE ROUTE",
+     "nodes": [
+      "Window",
+      "Tokens",
+      "Inside the model",
+      "Practical tricks"
+     ],
      "beats": [
       "tokens",
       "tricks"
@@ -219,12 +224,11 @@
      "src": "https://arxiv.org/abs/2305.15425"
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "The window is also shared. Your question, files, history and the answer being written all count toward one total. A very long answer leaves less room for everything else.",
-     "label": "ONE SHARED BUDGET",
-     "pct": 70,
-     "color": "cyan",
-     "caption": "Input + history + output = window",
+     "title": "ONE SHARED BUDGET",
+     "value": "70%",
+     "label": "Input + history + output = window",
      "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
      "beats": [
       "count"
@@ -287,12 +291,11 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "The cache has a price too. To avoid recomputing the past, the model stores values for every token. That memory grows with the conversation, and it has to live on the graphics card.",
-     "label": "KEY-VALUE CACHE",
-     "pct": 55,
-     "color": "yellow",
-     "caption": "More tokens, more memory per user",
+     "title": "KEY-VALUE CACHE",
+     "value": "55%",
+     "label": "More tokens, more memory per user",
      "src": "https://arxiv.org/abs/2309.06180",
      "beats": [
       "token"
@@ -442,10 +445,10 @@
    "title": "How to work with it",
    "scenes": [
     {
-     "v": "points",
+     "v": "flow",
      "say": "First, open a new chat for each new task. A clean notepad beats a crowded one, and nothing from the old topic can interfere.",
      "title": "TRICK 1 · STAY FOCUSED",
-     "items": [
+     "nodes": [
       "One task per chat",
       "New topic, new chat",
       "Don't paste what you don't need"

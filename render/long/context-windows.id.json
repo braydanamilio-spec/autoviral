@@ -30,10 +30,15 @@
      "tag": "KENAPA AI LUPA DI CHAT PANJANG"
     },
     {
-     "v": "quote",
+     "v": "flow",
      "say": "Kita mulai dari jendela konteks, lalu token, lalu tips pemakaian.",
-     "tag": "PETA JALAN",
-     "text": "Jendela → Token → Di dalam model → Tips praktis",
+     "title": "PETA JALAN",
+     "nodes": [
+      "Jendela",
+      "Token",
+      "Di dalam model",
+      "Tips praktis"
+     ],
      "beats": [
       "token",
       "tips"
@@ -223,12 +228,11 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Dan jendela itu dipakai bersama. Pertanyaan, berkas, riwayat, dan jawaban yang sedang ditulis masuk ke total yang sama. Jawaban yang sangat panjang menyisakan sedikit ruang untuk yang lain.",
-     "label": "SATU ANGGARAN BERSAMA",
-     "pct": 70,
-     "color": "cyan",
-     "caption": "Masukan + riwayat + keluaran = jendela",
+     "title": "SATU ANGGARAN BERSAMA",
+     "value": "70%",
+     "label": "Masukan + riwayat + keluaran = jendela",
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
      "beats": [
       "masuk"
@@ -291,12 +295,11 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Cache juga ada harganya. Agar tidak menghitung ulang masa lalu, model menyimpan nilai antara untuk setiap token. Memori itu tumbuh seiring panjang percakapan dan harus berada di kartu grafis.",
-     "label": "CACHE KEY-VALUE",
-     "pct": 55,
-     "color": "yellow",
-     "caption": "Lebih banyak token berarti lebih banyak memori per pengguna",
+     "title": "CACHE KEY-VALUE",
+     "value": "55%",
+     "label": "Lebih banyak token berarti lebih banyak memori per pengguna",
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
      "beats": [
       "token"
@@ -442,10 +445,10 @@
    "title": "Cara bekerja dengannya",
    "scenes": [
     {
-     "v": "points",
+     "v": "flow",
      "say": "Pertama, buka chat baru untuk setiap tugas baru. Buku bersih lebih baik daripada buku yang sesak, dan topik lama tidak bisa mengganggu.",
      "title": "TIPS 1 · TETAP FOKUS",
-     "items": [
+     "nodes": [
       "Satu chat, satu tugas",
       "Ganti topik, buka chat baru",
       "Jangan tempel yang tak perlu"

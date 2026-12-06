@@ -30,10 +30,15 @@
      "tag": "VÌ SAO AI QUÊN KHI CHAT DÀI"
     },
     {
-     "v": "quote",
+     "v": "flow",
      "say": "Mình đi từ cửa sổ ngữ cảnh, đến token, rồi mẹo dùng.",
-     "tag": "LỘ TRÌNH",
-     "text": "Cửa sổ → Token → Bên trong mô hình → Mẹo thực tế",
+     "title": "LỘ TRÌNH",
+     "nodes": [
+      "Cửa sổ",
+      "Token",
+      "Bên trong mô hình",
+      "Mẹo thực tế"
+     ],
      "beats": [
       "token",
       "mẹo"
@@ -227,12 +232,11 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Và cửa sổ là dùng chung. Câu hỏi, tệp, lịch sử và câu trả lời đang viết đều tính vào cùng một tổng. Một câu trả lời rất dài sẽ để lại ít chỗ cho mọi thứ còn lại.",
-     "label": "MỘT NGÂN SÁCH CHUNG",
-     "pct": 70,
-     "color": "cyan",
-     "caption": "Đầu vào + lịch sử + đầu ra = cửa sổ",
+     "title": "MỘT NGÂN SÁCH CHUNG",
+     "value": "70%",
+     "label": "Đầu vào + lịch sử + đầu ra = cửa sổ",
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
      "beats": [
       "vào"
@@ -295,12 +299,11 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Bộ đệm cũng có giá. Để khỏi tính lại quá khứ, mô hình lưu giá trị trung gian cho từng token. Bộ nhớ đó tăng theo độ dài cuộc trò chuyện và phải nằm trên card đồ họa.",
-     "label": "BỘ ĐỆM KEY-VALUE",
-     "pct": 55,
-     "color": "yellow",
-     "caption": "Nhiều token hơn nghĩa là nhiều bộ nhớ hơn cho mỗi người dùng",
+     "title": "BỘ ĐỆM KEY-VALUE",
+     "value": "55%",
+     "label": "Nhiều token hơn nghĩa là nhiều bộ nhớ hơn cho mỗi người dùng",
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
      "beats": [
       "token"
@@ -446,10 +449,10 @@
    "title": "Cách làm việc cùng nó",
    "scenes": [
     {
-     "v": "points",
+     "v": "flow",
      "say": "Thứ nhất, hãy mở chat mới cho mỗi việc mới. Một cuốn sổ sạch tốt hơn một cuốn sổ chen chúc, và không gì từ chủ đề cũ can thiệp được.",
      "title": "MẸO 1 · GIỮ TẬP TRUNG",
-     "items": [
+     "nodes": [
       "Mỗi chat một việc",
       "Đổi chủ đề thì mở chat mới",
       "Đừng dán thứ không cần"

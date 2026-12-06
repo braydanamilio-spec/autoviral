@@ -30,10 +30,15 @@
      "tag": "POR QUE SEU CHAT DE IA ESQUECE"
     },
     {
-     "v": "quote",
+     "v": "flow",
      "say": "Vamos da janela de contexto aos tokens e depois às dicas.",
-     "tag": "O CAMINHO",
-     "text": "Janela → Tokens → Por dentro → Dicas práticas",
+     "title": "O CAMINHO",
+     "nodes": [
+      "Janela",
+      "Tokens",
+      "Por dentro",
+      "Dicas práticas"
+     ],
      "beats": [
       "tokens",
       "dicas"
@@ -225,12 +230,11 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Além disso, a janela é compartilhada. Sua pergunta, os arquivos, o histórico e a resposta em andamento contam no mesmo total. Uma resposta muito longa deixa menos espaço para o resto.",
-     "label": "UM SÓ ORÇAMENTO",
-     "pct": 70,
-     "color": "cyan",
-     "caption": "Entrada + histórico + saída = janela",
+     "title": "UM SÓ ORÇAMENTO",
+     "value": "70%",
+     "label": "Entrada + histórico + saída = janela",
      "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
      "beats": [
       "contam"
@@ -296,12 +300,11 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "O cache também tem um preço. Para não recalcular o passado, o sistema guarda valores intermediários de cada token. Essa memória cresce com a conversa e ocupa espaço no hardware que roda o modelo.",
-     "label": "CACHE CHAVE-VALOR",
-     "pct": 55,
-     "color": "yellow",
-     "caption": "Mais tokens, mais memória por usuário",
+     "title": "CACHE CHAVE-VALOR",
+     "value": "55%",
+     "label": "Mais tokens, mais memória por usuário",
      "src": "https://arxiv.org/abs/2309.06180",
      "beats": [
       "token"
@@ -452,10 +455,10 @@
    "title": "Como trabalhar com ela",
    "scenes": [
     {
-     "v": "points",
+     "v": "flow",
      "say": "Primeiro, abra um chat novo para cada tarefa nova. Um bloco limpo é melhor que um lotado, e o assunto anterior não atrapalha.",
      "title": "DICA 1 · MANTENHA O FOCO",
-     "items": [
+     "nodes": [
       "Uma tarefa por chat",
       "Assunto novo, chat novo",
       "Não cole o que não precisa"
