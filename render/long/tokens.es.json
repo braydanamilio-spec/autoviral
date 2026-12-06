@@ -167,8 +167,7 @@
      ]
     },
     {
-     "v": "logos",
-     "say": "Ojo: los tokenizadores cambian de un proveedor a otro. La misma frase enviada a Claude, GPT o Gemini puede dar conteos distintos. Así que no traslades el conteo de uno a otro.",
+     "v": "points",
      "title": "CADA PROVEEDOR CORTA DISTINTO",
      "items": [
       "Claude: tokenizador de Anthropic",
@@ -176,18 +175,13 @@
       "Gemini: tokenizador de Google",
       "Mismo texto, conteos distintos"
      ],
+     "say": "Ojo: los tokenizadores cambian de un proveedor a otro. La misma frase enviada a Claude, GPT o Gemini puede dar conteos distintos. Así que no traslades el conteo de uno a otro.",
      "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
      "beats": [
       "GPT",
       "Gemini",
       "no traslades"
-     ],
-     "brands": [
-      "claude",
-      "chatgpt",
-      "gemini"
-     ],
-     "caption": "Una frase, tres tokenizadores, conteos posiblemente distintos"
+     ]
     },
     {
      "v": "stat",
@@ -443,8 +437,7 @@
      }
     },
     {
-     "v": "logos",
-     "say": "Cada proveedor tiene su herramienta. Claude, una API de conteo de tokens. Gemini, una función count tokens. Para OpenAI, tiktoken. Y las respuestas de la API informan los tokens realmente usados, así que regístralos.",
+     "v": "points",
      "title": "4 FORMAS DE CONTAR",
      "items": [
       "Claude: API de conteo",
@@ -452,18 +445,13 @@
       "OpenAI: biblioteca tiktoken",
       "Uso en cada respuesta"
      ],
+     "say": "Cada proveedor tiene su herramienta. Claude, una API de conteo de tokens. Gemini, una función count tokens. Para OpenAI, tiktoken. Y las respuestas de la API informan los tokens realmente usados, así que regístralos.",
      "src": "https://aistudio.google.com/docs/tokens",
      "beats": [
       "Gemini",
       "OpenAI",
       "respuestas"
-     ],
-     "brands": [
-      "claude",
-      "gemini",
-      "openai"
-     ],
-     "caption": "Claude: API · Gemini: count_tokens · OpenAI: tiktoken"
+     ]
     },
     {
      "v": "stat",

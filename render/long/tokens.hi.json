@@ -167,8 +167,7 @@
      ]
     },
     {
-     "v": "logos",
-     "say": "ज़रूरी बात: हर कंपनी का tokenizer अलग है। वही वाक्य Claude, GPT या Gemini को भेजें, तो टोकन गिनती अलग आ सकती है। इसलिए एक कंपनी की गिनती दूसरी पर मत थोपिए।",
+     "v": "points",
      "title": "हर कंपनी अलग काटती है",
      "items": [
       "Claude: Anthropic का tokenizer",
@@ -176,18 +175,13 @@
       "Gemini: Google का tokenizer",
       "वही टेक्स्ट, अलग गिनती"
      ],
+     "say": "ज़रूरी बात: हर कंपनी का tokenizer अलग है। वही वाक्य Claude, GPT या Gemini को भेजें, तो टोकन गिनती अलग आ सकती है। इसलिए एक कंपनी की गिनती दूसरी पर मत थोपिए।",
      "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
      "beats": [
       "GPT",
       "Gemini",
       "मत थोपिए"
-     ],
-     "brands": [
-      "claude",
-      "chatgpt",
-      "gemini"
-     ],
-     "caption": "एक वाक्य, तीन tokenizer, शायद तीन गिनतियाँ"
+     ]
     },
     {
      "v": "stat",
@@ -443,8 +437,7 @@
      }
     },
     {
-     "v": "logos",
-     "say": "हर कंपनी का अपना औज़ार है। Claude में token गिनने वाली API है। Gemini की लाइब्रेरी में count tokens फ़ंक्शन है। OpenAI मॉडलों के लिए tiktoken लाइब्रेरी है। और हर जवाब असली इस्तेमाल हुए टोकन बताता है, उन्हें लॉग करें।",
+     "v": "points",
      "title": "गिनने के 4 तरीक़े",
      "items": [
       "Claude: count tokens API",
@@ -452,18 +445,13 @@
       "OpenAI: tiktoken लाइब्रेरी",
       "हर जवाब में usage"
      ],
+     "say": "हर कंपनी का अपना औज़ार है। Claude में token गिनने वाली API है। Gemini की लाइब्रेरी में count tokens फ़ंक्शन है। OpenAI मॉडलों के लिए tiktoken लाइब्रेरी है। और हर जवाब असली इस्तेमाल हुए टोकन बताता है, उन्हें लॉग करें।",
      "src": "https://aistudio.google.com/docs/tokens",
      "beats": [
       "Gemini की",
       "OpenAI मॉडलों",
       "हर जवाब"
-     ],
-     "brands": [
-      "claude",
-      "gemini",
-      "openai"
-     ],
-     "caption": "Claude: API · Gemini: count_tokens · OpenAI: tiktoken"
+     ]
     },
     {
      "v": "stat",

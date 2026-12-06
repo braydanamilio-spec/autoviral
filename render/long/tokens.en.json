@@ -167,8 +167,7 @@
      ]
     },
     {
-     "v": "logos",
-     "say": "Important: tokenizers differ between providers. The same sentence sent to Claude, GPT or Gemini can give different token counts. So don't carry one provider's count over to another.",
+     "v": "points",
      "title": "EACH PROVIDER CUTS DIFFERENTLY",
      "items": [
       "Claude: Anthropic's tokenizer",
@@ -176,18 +175,13 @@
       "Gemini: Google's tokenizer",
       "Same text, different counts"
      ],
+     "say": "Important: tokenizers differ between providers. The same sentence sent to Claude, GPT or Gemini can give different token counts. So don't carry one provider's count over to another.",
      "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
      "beats": [
       "GPT",
       "Gemini",
       "don't carry"
-     ],
-     "brands": [
-      "claude",
-      "chatgpt",
-      "gemini"
-     ],
-     "caption": "One sentence, three tokenizers, possibly three counts"
+     ]
     },
     {
      "v": "stat",
@@ -443,8 +437,7 @@
      }
     },
     {
-     "v": "logos",
-     "say": "Each provider has its own tool. Claude has a token counting API. Gemini has a count tokens function in its library. For OpenAI models there is the tiktoken library. And API responses report the real tokens used, so log them.",
+     "v": "points",
      "title": "4 WAYS TO COUNT",
      "items": [
       "Claude: count tokens API",
@@ -452,18 +445,13 @@
       "OpenAI: tiktoken library",
       "Usage in each response"
      ],
+     "say": "Each provider has its own tool. Claude has a token counting API. Gemini has a count tokens function in its library. For OpenAI models there is the tiktoken library. And API responses report the real tokens used, so log them.",
      "src": "https://aistudio.google.com/docs/tokens",
      "beats": [
       "Gemini",
       "OpenAI",
       "responses"
-     ],
-     "brands": [
-      "claude",
-      "gemini",
-      "openai"
-     ],
-     "caption": "Claude: API · Gemini: count_tokens · OpenAI: tiktoken"
+     ]
     },
     {
      "v": "stat",
@@ -504,7 +492,7 @@
    ]
   },
   {
-   "title": "Cutting tokens: tips and traps",
+   "title": "Cutting tokens: five tips and the common traps",
    "scenes": [
     {
      "v": "points",
@@ -575,7 +563,7 @@
    ]
   },
   {
-   "title": "Recap",
+   "title": "Recap: tokens are money, measure first then cut",
    "scenes": [
     {
      "v": "flow",

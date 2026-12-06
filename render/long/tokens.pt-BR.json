@@ -162,8 +162,7 @@
      ]
     },
     {
-     "v": "logos",
-     "say": "Importante: cada empresa tem o próprio tokenizador. A mesma frase no Claude, no ChatGPT ou no Gemini pode dar contagens diferentes. Então não leve o número de um para o outro.",
+     "v": "points",
      "title": "CADA UM COM SEU CORTE",
      "items": [
       "Claude: tokenizador da Anthropic",
@@ -171,13 +170,8 @@
       "Gemini: tokenizador do Google",
       "Mesma frase, contagens diferentes"
      ],
+     "say": "Importante: cada empresa tem o próprio tokenizador. A mesma frase no Claude, no ChatGPT ou no Gemini pode dar contagens diferentes. Então não leve o número de um para o outro.",
      "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
-     "brands": [
-      "claude",
-      "chatgpt",
-      "gemini"
-     ],
-     "caption": "Uma frase, três tokenizadores",
      "beats": [
       "ChatGPT",
       "Gemini",
@@ -438,8 +432,7 @@
      ]
     },
     {
-     "v": "logos",
-     "say": "Cada provedor tem sua ferramenta. O Claude tem a API de contagem. O Gemini tem a função count_tokens na biblioteca. E as respostas das APIs informam os tokens realmente usados. Registre esses números.",
+     "v": "points",
      "title": "COMO CONTAR",
      "items": [
       "Claude: API de contagem",
@@ -447,12 +440,8 @@
       "Campo de uso na resposta",
       "Registre o total real"
      ],
+     "say": "Cada provedor tem sua ferramenta. O Claude tem a API de contagem. O Gemini tem a função count_tokens na biblioteca. E as respostas das APIs informam os tokens realmente usados. Registre esses números.",
      "src": "https://aistudio.google.com/docs/tokens",
-     "brands": [
-      "claude",
-      "gemini"
-     ],
-     "caption": "Conte com o tokenizador do modelo que você usa",
      "beats": [
       "Gemini",
       "respostas",

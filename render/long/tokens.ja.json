@@ -167,8 +167,7 @@
      ]
     },
     {
-     "v": "logos",
-     "say": "大事な点です。トークナイザーは提供元ごとに違います。同じ文章でも、Claude、GPT、Gemini で数が変わることがあります。だから、ある会社の数をほかの会社にそのまま使わないでください。",
+     "v": "points",
      "title": "切り方は提供元ごとに違う",
      "items": [
       "Claude：Anthropicのトークナイザー",
@@ -176,18 +175,13 @@
       "Gemini：Googleのトークナイザー",
       "同じ文章でも数は別"
      ],
+     "say": "大事な点です。トークナイザーは提供元ごとに違います。同じ文章でも、Claude、GPT、Gemini で数が変わることがあります。だから、ある会社の数をほかの会社にそのまま使わないでください。",
      "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
      "beats": [
       "GPT",
       "Gemini",
       "そのまま使わ"
-     ],
-     "brands": [
-      "claude",
-      "chatgpt",
-      "gemini"
-     ],
-     "caption": "同じ一文でも、トークナイザー3つで数が3通りかも"
+     ]
     },
     {
      "v": "stat",
@@ -445,8 +439,7 @@
      }
     },
     {
-     "v": "logos",
-     "say": "提供元ごとに道具があります。Claude にはトークン数えAPI、Gemini にはライブラリの count_tokens 関数、OpenAI のモデルには tiktoken ライブラリがあります。APIの応答には実際の使用量も入るので、記録しておきましょう。",
+     "v": "points",
      "title": "数える方法4つ",
      "items": [
       "Claude：数えAPI",
@@ -454,18 +447,13 @@
       "OpenAI：tiktoken",
       "応答の使用量"
      ],
+     "say": "提供元ごとに道具があります。Claude にはトークン数えAPI、Gemini にはライブラリの count_tokens 関数、OpenAI のモデルには tiktoken ライブラリがあります。APIの応答には実際の使用量も入るので、記録しておきましょう。",
      "src": "https://aistudio.google.com/docs/tokens",
      "beats": [
       "Gemini",
       "OpenAI",
       "応答"
-     ],
-     "brands": [
-      "claude",
-      "gemini",
-      "openai"
-     ],
-     "caption": "Claude：API ・ Gemini：count_tokens ・ OpenAI：tiktoken"
+     ]
     },
     {
      "v": "stat",

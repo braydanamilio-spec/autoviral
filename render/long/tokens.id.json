@@ -116,8 +116,7 @@
      ]
     },
     {
-     "v": "logos",
-     "say": "Penting: tokenizer berbeda antar penyedia. Kalimat yang sama dikirim ke Claude, GPT, atau Gemini bisa menghasilkan jumlah token berbeda. Jadi jangan membawa hitungan satu penyedia ke penyedia lain.",
+     "v": "points",
      "title": "TIAP PENYEDIA MEMOTONG BERBEDA",
      "items": [
       "Claude: tokenizer Anthropic",
@@ -125,18 +124,13 @@
       "Gemini: tokenizer Google",
       "Teks sama, hitungan beda"
      ],
+     "say": "Penting: tokenizer berbeda antar penyedia. Kalimat yang sama dikirim ke Claude, GPT, atau Gemini bisa menghasilkan jumlah token berbeda. Jadi jangan membawa hitungan satu penyedia ke penyedia lain.",
      "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
      "beats": [
       "GPT",
       "Gemini",
       "jangan membawa"
-     ],
-     "brands": [
-      "claude",
-      "chatgpt",
-      "gemini"
-     ],
-     "caption": "Satu kalimat, tiga tokenizer, mungkin tiga hitungan"
+     ]
     },
     {
      "v": "stat",
@@ -392,8 +386,7 @@
      }
     },
     {
-     "v": "logos",
-     "say": "Tiap penyedia punya alatnya sendiri. Claude punya API penghitungan token. Gemini punya fungsi count tokens di pustakanya. Untuk model OpenAI ada pustaka tiktoken. Dan respons API melaporkan token yang benar-benar terpakai, jadi catatlah.",
+     "v": "points",
      "title": "4 CARA MENGHITUNG",
      "items": [
       "Claude: API hitung token",
@@ -401,18 +394,13 @@
       "OpenAI: pustaka tiktoken",
       "Usage di tiap respons"
      ],
+     "say": "Tiap penyedia punya alatnya sendiri. Claude punya API penghitungan token. Gemini punya fungsi count tokens di pustakanya. Untuk model OpenAI ada pustaka tiktoken. Dan respons API melaporkan token yang benar-benar terpakai, jadi catatlah.",
      "src": "https://aistudio.google.com/docs/tokens",
      "beats": [
       "Gemini",
       "OpenAI",
       "respons"
-     ],
-     "brands": [
-      "claude",
-      "gemini",
-      "openai"
-     ],
-     "caption": "Claude: API · Gemini: count_tokens · OpenAI: tiktoken"
+     ]
     },
     {
      "v": "stat",

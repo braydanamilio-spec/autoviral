@@ -167,8 +167,7 @@
      ]
     },
     {
-     "v": "logos",
-     "say": "Point important : chaque éditeur a son propre tokeniseur. La même phrase donne des totaux différents chez Claude, chez GPT ou chez Gemini. Ne transposez donc pas un comptage d'un éditeur à l'autre.",
+     "v": "points",
      "title": "UN TOKENISEUR CHACUN",
      "items": [
       "Claude : celui d'Anthropic",
@@ -176,18 +175,13 @@
       "Gemini : celui de Google",
       "Même phrase, autre total"
      ],
+     "say": "Point important : chaque éditeur a son propre tokeniseur. La même phrase donne des totaux différents chez Claude, chez GPT ou chez Gemini. Ne transposez donc pas un comptage d'un éditeur à l'autre.",
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/token-counting",
      "beats": [
       "GPT",
       "Gemini",
       "Ne transposez"
-     ],
-     "brands": [
-      "claude",
-      "chatgpt",
-      "gemini"
-     ],
-     "caption": "Trois tokeniseurs, trois totaux possibles"
+     ]
     },
     {
      "v": "stat",
@@ -443,8 +437,7 @@
      }
     },
     {
-     "v": "logos",
-     "say": "Chaque éditeur a son outil. Claude propose une API de comptage. Gemini a une fonction dans sa bibliothèque. OpenAI publie tiktoken, un tokeniseur libre. Et les réponses d'API indiquent les tokens réellement utilisés : notez-les.",
+     "v": "points",
      "title": "4 FAÇONS DE COMPTER",
      "items": [
       "API de comptage de Claude",
@@ -452,18 +445,13 @@
       "tiktoken d'OpenAI",
       "Le champ usage des réponses"
      ],
+     "say": "Chaque éditeur a son outil. Claude propose une API de comptage. Gemini a une fonction dans sa bibliothèque. OpenAI publie tiktoken, un tokeniseur libre. Et les réponses d'API indiquent les tokens réellement utilisés : notez-les.",
      "src": "https://github.com/openai/tiktoken",
      "beats": [
       "Gemini",
       "OpenAI",
       "réponses"
-     ],
-     "brands": [
-      "claude",
-      "gemini",
-      "openai"
-     ],
-     "caption": "Claude : API · Gemini : fonction · OpenAI : tiktoken"
+     ]
     },
     {
      "v": "stat",

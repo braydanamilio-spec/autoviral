@@ -167,8 +167,7 @@
      ]
     },
     {
-     "v": "logos",
-     "say": "Quan trọng: mỗi hãng có bộ tách riêng. Cùng một câu đưa vào Claude, GPT hay Gemini sẽ ra số token khác nhau. Nên đừng mang con số đếm của hãng này sang hãng khác.",
+     "v": "points",
      "title": "MỖI HÃNG MỘT BỘ TÁCH",
      "items": [
       "Claude: bộ tách của Anthropic",
@@ -176,18 +175,13 @@
       "Gemini: bộ tách của Google",
       "Cùng câu, số token khác"
      ],
+     "say": "Quan trọng: mỗi hãng có bộ tách riêng. Cùng một câu đưa vào Claude, GPT hay Gemini sẽ ra số token khác nhau. Nên đừng mang con số đếm của hãng này sang hãng khác.",
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/token-counting",
      "beats": [
       "GPT",
       "Gemini",
       "đừng mang"
-     ],
-     "brands": [
-      "claude",
-      "chatgpt",
-      "gemini"
-     ],
-     "caption": "Cùng một câu, ba bộ tách, ba con số token khác nhau"
+     ]
     },
     {
      "v": "stat",
@@ -446,8 +440,7 @@
      }
     },
     {
-     "v": "logos",
-     "say": "Mỗi hãng có công cụ riêng. Claude có API đếm token. Gemini có hàm đếm token trong thư viện. OpenAI có trang tách token để xem văn bản bị cắt thế nào. Và mỗi phản hồi đều trả về số token thật đã dùng, hãy ghi lại.",
+     "v": "points",
      "title": "4 CÁCH ĐẾM",
      "items": [
       "API đếm token của Claude",
@@ -455,18 +448,13 @@
       "Trang tách token của OpenAI",
       "Số token trong mỗi phản hồi"
      ],
+     "say": "Mỗi hãng có công cụ riêng. Claude có API đếm token. Gemini có hàm đếm token trong thư viện. OpenAI có trang tách token để xem văn bản bị cắt thế nào. Và mỗi phản hồi đều trả về số token thật đã dùng, hãy ghi lại.",
      "src": "https://ai.google.dev/gemini-api/docs/tokens",
      "beats": [
       "Gemini",
       "OpenAI",
       "mỗi phản hồi"
-     ],
-     "brands": [
-      "claude",
-      "gemini",
-      "openai"
-     ],
-     "caption": "Claude: API đếm token · Gemini: hàm đếm token · OpenAI: trang tách token"
+     ]
     },
     {
      "v": "stat",
@@ -507,7 +495,7 @@
    ]
   },
   {
-   "title": "Cắt token: mẹo và bẫy",
+   "title": "Cắt token: năm mẹo và những cái bẫy",
    "scenes": [
     {
      "v": "points",
@@ -578,7 +566,7 @@
    ]
   },
   {
-   "title": "Tóm tắt",
+   "title": "Tóm tắt: token là tiền, đo trước rồi cắt",
    "scenes": [
     {
      "v": "flow",
