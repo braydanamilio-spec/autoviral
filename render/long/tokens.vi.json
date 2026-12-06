@@ -1,5 +1,9 @@
 {
- "outro": {"takeaway": "Token là tiền. Đo trước, rồi mới cắt.", "action": "Đếm 10 prompt thật bằng API.", "next": "Cửa sổ ngữ cảnh: vì sao AI quên?"},
+ "outro": {
+  "takeaway": "Token là tiền. Đo trước, rồi mới cắt.",
+  "action": "Đếm 10 prompt thật bằng API.",
+  "next": "Cửa sổ ngữ cảnh: vì sao AI quên?"
+ },
  "lang": "vi",
  "tts": "auto",
  "series": "AI TỪNG BƯỚC",
@@ -88,7 +92,10 @@
       "Đếm",
       "Cắt giảm"
      ],
-     "beats": ["tính tiền", "cắt giảm"]
+     "beats": [
+      "tính tiền",
+      "cắt giảm"
+     ]
     }
    ]
   },
@@ -354,12 +361,10 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "Nhìn kỹ nhé. Đầu ra ít hơn 4 lần về số token, nhưng chiếm 56% hóa đơn. Muốn tiết kiệm, hãy cắt câu trả lời dài dòng trước, rồi mới tới prompt.",
-     "label": "PHẦN ĐẦU RA TRONG HÓA ĐƠN",
-     "pct": 56,
-     "color": "red",
-     "caption": "Ít token hơn 4 lần nhưng chiếm 56% chi phí",
+     "tag": "PHẦN ĐẦU RA TRONG HÓA ĐƠN",
+     "text": "Ít token hơn 4 lần nhưng chiếm 56% chi phí",
      "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
      "beats": [
       "Muốn tiết kiệm"
@@ -466,8 +471,8 @@
     {
      "v": "stat",
      "say": "Một mốc để ước lượng nhanh. Tài liệu của Anthropic ghi một trang web trung bình 10 KB vào khoảng 2500 token. Một bài báo PDF 500 KB có thể tới 125000 token.",
-     "value": "10 KB ≈ 2500 token",
-     "label": "Một trang web trung bình, theo tài liệu của Anthropic",
+     "value": "2500 token",
+     "label": "10 KB: Một trang web trung bình, theo tài liệu của Anthropic",
      "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
      "beats": [
       "bài báo"
@@ -563,8 +568,8 @@
     {
      "v": "stat",
      "say": "Áp vào ví dụ chatbot. Giả định 1500 trong 2000 token đầu vào là chỉ dẫn cố định, đọc từ cache với giá bằng một phần hai mươi. Phần đầu vào giảm từ 4 đô còn khoảng 1,15 đô mỗi ngày, chưa tính phí ghi cache. Không đổi một chữ nào trong câu trả lời.",
-     "value": "4 → ≈ 1,15 USD/ngày",
-     "label": "Giả định: 1500/2000 token đầu vào đọc từ cache, giá 0,05 lần",
+     "value": "4 → 1,15",
+     "label": "USD/ngày · Giả định: 1500/2000 token đầu vào đọc từ cache, giá 0,05 lần",
      "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
      "beats": [
       "Phần đầu vào"
@@ -609,7 +614,10 @@
      "value": "10 prompt thật",
      "label": "Làm ngay: đếm bằng API, so với cách chia 4 ký tự",
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/token-counting",
-     "beats": ["Việc làm ngay", "Vì sao chat"]
+     "beats": [
+      "Việc làm ngay",
+      "Vì sao chat"
+     ]
     }
    ]
   }

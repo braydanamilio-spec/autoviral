@@ -356,12 +356,10 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "Repare bem. A saída tem 4 vezes menos tokens, mas responde por 56% da conta. Para economizar, corte primeiro respostas prolixas e depois o prompt.",
-     "label": "PESO DA SAÍDA NA CONTA",
-     "pct": 56,
-     "color": "red",
-     "caption": "4 vezes menos tokens, 56% do custo",
+     "tag": "PESO DA SAÍDA NA CONTA",
+     "text": "4 vezes menos tokens, 56% do custo",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
       "Para economizar"
@@ -464,8 +462,8 @@
     {
      "v": "stat",
      "say": "Uma referência para estimar rápido. A Anthropic diz que uma página web média de 10 kB tem cerca de 2.500 tokens. Um artigo em PDF de 500 kB pode chegar a 125 mil tokens.",
-     "value": "10 kB ≈ 2.500 tokens",
-     "label": "Página web média, segundo a Anthropic",
+     "value": "2.500 tokens",
+     "label": "10 kB: Página web média, segundo a Anthropic",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
       "artigo"
@@ -561,8 +559,8 @@
     {
      "v": "stat",
      "say": "Voltando ao chatbot. Suponha que 1.500 dos 2.000 tokens de entrada sejam instruções fixas lidas do cache a um vigésimo do preço. A entrada cai de 4 dólares para cerca de 1 dólar e 15 por dia, sem contar a gravação do cache. A resposta não muda em nada.",
-     "value": "US$ 4 → ≈ US$ 1,15 por dia",
-     "label": "Suposição: 1.500 de 2.000 lidos do cache a 0,05×, sem gravação",
+     "value": "US$ 4 → US$ 1,15",
+     "label": "por dia · Suposição: 1.500 de 2.000 lidos do cache a 0,05×, sem gravação",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
       "A entrada"

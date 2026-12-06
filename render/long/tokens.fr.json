@@ -361,12 +361,10 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "Regardez bien. La sortie compte 4 fois moins de tokens, mais pèse environ 56 % de la facture. Pour économiser, raccourcissez d'abord les réponses bavardes, puis les prompts.",
-     "label": "PART DE LA SORTIE",
-     "pct": 56,
-     "color": "red",
-     "caption": "4 fois moins de tokens, 56 % du coût",
+     "tag": "PART DE LA SORTIE",
+     "text": "4 fois moins de tokens, 56 % du coût",
      "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
      "beats": [
       "Pour économiser"
@@ -470,8 +468,8 @@
     {
      "v": "stat",
      "say": "Quelques repères rapides. Selon Anthropic, une page web moyenne de 10 ko représente environ 2500 tokens. Un article de recherche en PDF de 500 ko, environ 125 000.",
-     "value": "10 ko ≈ 2500 tokens",
-     "label": "Page web moyenne, d'après la documentation d'Anthropic",
+     "value": "2500 tokens",
+     "label": "10 ko: Page web moyenne, d'après la documentation d'Anthropic",
      "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
      "beats": [
       "Un article"
@@ -567,8 +565,8 @@
     {
      "v": "stat",
      "say": "Revenons au chatbot. Supposons que 1500 des 2000 tokens d'entrée soient des consignes fixes lues en cache au vingtième du prix. Le coût d'entrée passe de 4 dollars à environ 1 dollar 15 par jour, hors frais d'écriture. La réponse ne change pas d'un mot.",
-     "value": "4 → ≈ 1,15 USD/jour",
-     "label": "Hypothèse : 1500/2000 tokens lus en cache à 0,05× le prix",
+     "value": "4 → 1,15",
+     "label": "USD/jour · Hypothèse : 1500/2000 tokens lus en cache à 0,05× le prix",
      "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
      "beats": [
       "coût d'entrée"

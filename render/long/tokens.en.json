@@ -361,12 +361,10 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "Look closely. Output has 4 times fewer tokens, yet it is 56 percent of the bill. To save money, trim wordy answers first, then the prompt.",
-     "label": "OUTPUT SHARE OF THE BILL",
-     "pct": 56,
-     "color": "red",
-     "caption": "4× fewer tokens, 56% of the cost",
+     "tag": "OUTPUT SHARE OF THE BILL",
+     "text": "4× fewer tokens, 56% of the cost",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
       "trim"
@@ -470,8 +468,8 @@
     {
      "v": "stat",
      "say": "A handy yardstick. Anthropic's docs put an average 10 kilobyte web page at about 2500 tokens. A 500 kilobyte research paper in PDF can reach about 125000 tokens.",
-     "value": "10 kB ≈ 2,500 tokens",
-     "label": "An average web page, per Anthropic's docs",
+     "value": "2,500 tokens",
+     "label": "10 kB: An average web page, per Anthropic's docs",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
       "research paper"
@@ -567,8 +565,8 @@
     {
      "v": "stat",
      "say": "Back to the chatbot. Assume 1500 of the 2000 input tokens are fixed instructions, read from cache at one twentieth of the price. Input drops from 4 dollars to about 1 dollar 15 a day, before cache write fees. The answers don't change at all.",
-     "value": "$4 → ≈ $1.15 a day",
-     "label": "Assumed: 1,500 of 2,000 input tokens read from cache at 0.05×",
+     "value": "$4 → $1.15",
+     "label": "a day · Assumed: 1,500 of 2,000 input tokens read from cache at 0.05×",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
       "Input drops"

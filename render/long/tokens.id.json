@@ -310,12 +310,10 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "Perhatikan baik-baik. Token keluaran 4 kali lebih sedikit, tetapi menyumbang 56 persen tagihan. Untuk berhemat, pangkas dulu jawaban yang bertele-tele, baru prompt-nya.",
-     "label": "PORSI KELUARAN DI TAGIHAN",
-     "pct": 56,
-     "color": "red",
-     "caption": "4× lebih sedikit token, 56% biaya",
+     "tag": "PORSI KELUARAN DI TAGIHAN",
+     "text": "4× lebih sedikit token, 56% biaya",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
       "pangkas"
@@ -419,8 +417,8 @@
     {
      "v": "stat",
      "say": "Patokan yang berguna. Dokumentasi Anthropic menyebut halaman web rata-rata 10 kilobyte sekitar 2500 token. Makalah riset PDF 500 kilobyte bisa mencapai sekitar 125000 token.",
-     "value": "10 kB ≈ 2.500 token",
-     "label": "Halaman web rata-rata, menurut dokumentasi Anthropic",
+     "value": "2.500 token",
+     "label": "10 kB: Halaman web rata-rata, menurut dokumentasi Anthropic",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
       "makalah riset"
@@ -516,8 +514,8 @@
     {
      "v": "stat",
      "say": "Kembali ke chatbot tadi. Misalkan 1500 dari 2000 token masukan adalah instruksi tetap, dibaca dari cache dengan harga seperduapuluh. Masukan turun dari 4 dolar menjadi sekitar 1 dolar 15 sen sehari, sebelum biaya tulis cache. Jawabannya sama sekali tidak berubah.",
-     "value": "$4 → ≈ $1,15 sehari",
-     "label": "Asumsi: 1.500 dari 2.000 token masukan dibaca dari cache pada 0,05×",
+     "value": "$4 → $1,15",
+     "label": "sehari · Asumsi: 1.500 dari 2.000 token masukan dibaca dari cache pada 0,05×",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
       "Masukan turun"

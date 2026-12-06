@@ -361,12 +361,10 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "Mira bien. La salida tiene 4 veces menos tokens, pero es el 56 por ciento de la factura. Para ahorrar, recorta primero las respuestas largas y luego el prompt.",
-     "label": "PESO DE LA SALIDA EN LA FACTURA",
-     "pct": 56,
-     "color": "red",
-     "caption": "4× menos tokens, 56% del costo",
+     "tag": "PESO DE LA SALIDA EN LA FACTURA",
+     "text": "4× menos tokens, 56% del costo",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
       "recorta"
@@ -470,8 +468,8 @@
     {
      "v": "stat",
      "say": "Una referencia útil. La documentación de Anthropic calcula que una página web promedio de 10 kilobytes equivale a unos 2500 tokens. Un artículo de investigación en PDF de 500 kilobytes puede llegar a unos 125000 tokens.",
-     "value": "10 kB ≈ 2500 tokens",
-     "label": "Una página web promedio, según la documentación de Anthropic",
+     "value": "2500 tokens",
+     "label": "10 kB: Una página web promedio, según la documentación de Anthropic",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
       "artículo de investigación"
@@ -567,8 +565,8 @@
     {
      "v": "stat",
      "say": "Volvamos al chatbot. Supón que 1500 de los 2000 tokens de entrada son instrucciones fijas, leídas de caché a una veinteava parte del precio. La entrada baja de 4 dólares a cerca de 1 dólar con 15 centavos al día, sin contar el costo de escritura en caché. Las respuestas no cambian en nada.",
-     "value": "$4 → ≈ $1,15 al día",
-     "label": "Supuesto: 1500 de 2000 tokens de entrada leídos de caché a 0,05×",
+     "value": "$4 → $1,15",
+     "label": "al día · Supuesto: 1500 de 2000 tokens de entrada leídos de caché a 0,05×",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
       "La entrada baja"
