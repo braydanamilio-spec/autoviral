@@ -192,26 +192,29 @@ def s_meter(c, sc, u):
     col = C[sc.get("color", "cyan")]; pct = sc["pct"] * (ease(sc["_mp"]) if "_mp" in sc else ease(u * 1.2))
     f = fit_font(c.d, sc["label"], 70, W - 2 * MX - 20, True, True)
     c.text(sc["label"], W / 2, 210, f, col, ease(u * 4), "c", name="label")
-    px0, px1, py0, py1 = 160, W - 160, 340, 700
+    px0, px1, py0, py1 = 160, W - 160, 345, 715
     c.box(px0, py0, px1, py1, col, 1, fill=(12, 20, 38), r=28, name="panel", ticks=True)
-    n = 40; sx0, sx1, sy0, sy1 = px0 + 40, px1 - 40, py0 + 60, py0 + 190
+    n = 40; sx0, sx1, sy0, sy1 = px0 + 40, px1 - 40, py0 + 40, py0 + 180
     sw = (sx1 - sx0 - (n - 1) * 8) / n
     for i in range(n):
         on = (i + 1) * 100 / n <= pct + 1.3; cc = C["green"] if i < 24 else (C["yellow"] if i < 34 else C["red"])
         x = sx0 + i * (sw + 8); c.d.rounded_rectangle((x, sy0, x + sw, sy1), 6, fill=mix(cc, .9) if on else (20, 30, 52))
     c.reg("meter", (sx0, sy0, sx1, sy1), "panel")
     for v, xx in ((0, sx0), (50, (sx0 + sx1) / 2), (100, sx1)):
-        c.text(str(v), xx, sy1 + 16, font(32, True, True), C["dim"], 1, "c", glow=False, name=f"tick{v}", parent="panel")
-    c.text(f"{int(pct)}%", W / 2, py0 + 235, font(96, True, True), col, 1, "c", name="pct", parent="panel")
+        c.text(str(v), xx, sy1 + 14, font(32, True, True), C["dim"], 1, "c", glow=False, name=f"tick{v}", parent="panel")
+    c.text(f"{int(pct)}%", W / 2, py0 + 232, font(120, True, True), col, 1, "c", name="pct", parent="panel")
     if sc.get("caption"):
         f, ls, _ = fit_wrap(c, sc["caption"], (46, 40, 36), W - 2 * MX - 100, 2)
         for j, l in enumerate(ls): c.text(l, W / 2, 740 + 58 * j, f, C["yellow"], A(sc, u, 1, 1), "c", name=f"cap{j}")
 
-QUOTE_SIZES = (116, 104, 92, 84, 76, 68, 60, 52)
+QUOTE_SIZES = (160, 144, 130, 116, 104, 92, 84, 76, 68, 60, 52)   # short quotes get big type: a one-line quote in a card reads as an empty card otherwise
 def s_quote(c, sc, u):
     a = A(sc, u, 0, 0)
-    f, ls, _ = fit_wrap(c, sc["text"], QUOTE_SIZES, W - 2 * 200 - 120, 4)
-    lh = int(f.size * 1.3); ch = max(330, 150 + lh * len(ls) + 50); top = int(505 - ch / 2)   # card hugs its text: never a big empty card
+    for si in range(len(QUOTE_SIZES)):   # biggest type whose card still fits the content zone (y 130-880)
+        f, ls, _ = fit_wrap(c, sc["text"], QUOTE_SIZES[si:], W - 2 * 200 - 120, 4)
+        lh = int(f.size * 1.3)
+        if 150 + lh * len(ls) + 50 <= 700 and all(tw(c.d, l, f)[0] <= W - 2 * 200 - 120 for l in ls): break   # and no long word (de) wider than the card
+    ch = max(300, 150 + lh * len(ls) + 50); top = int(505 - ch / 2)   # card hugs its text: never a big empty card
     c.box(200, top, W - 200, top + ch, C["yellow"], a, fill=(12, 20, 38), r=30, name="card", ticks=True)
     c.text(sc.get("tag", "KEY IDEA"), 250, top + 45, font(40, True, True), C["green"], a, glow=False, name="tag", parent="card")
     y = top + 130 + (ch - 180 - lh * len(ls)) / 2
