@@ -1,0 +1,207 @@
+{
+ "outro": {
+  "takeaway": "AI terdengar yakin, kamu yang harus cek.",
+  "action": "Buka sumber satu klaim hari ini.",
+  "next": "Penipuan suara AI"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 13",
+ "title": "AI terdengar yakin: benarkah?",
+ "steps": [
+  "YAKIN",
+  "KASUS",
+  "SUMBER",
+  "3 LANGKAH"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI memberi 3 fakta.",
+    "Benarkah semuanya?"
+   ],
+   "say": "AI memberi 3 fakta. Benarkah semuanya?",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "SUMBER",
+   "sub": "bukan janji AI",
+   "say": "Minta sumber, bukan janji.",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Tahun 2023, seorang pengacara bertanya ke chatbot apakah sebuah kasus pengadilan nyata. Jawabnya ya.",
+   "sub": "Dari putusan pengadilan",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+   "caption": "PERTANYAANNYA",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Apakah Varghese kasus nyata?"
+     },
+     {
+      "out": "AI: ya, kasusnya ada ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "$5.000",
+   "label": "denda: kasus-kasusnya tidak ada",
+   "sub": "Pengadilan federal New York, 22 Juni 2023",
+   "say": "Kasus-kasus itu tidak pernah ada. Pengadilan mendenda para pengacara 5.000 dolar.",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "AI BISA MEMASTIKAN?",
+   "sub": "Bukan AI yang sama",
+   "say": "Lalu siapa yang bisa memastikan? Bukan AI yang sama.",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 LANGKAH",
+   "items": [
+    "Pilih 3 klaim",
+    "Buka sumbernya",
+    "Cocokkan nama, tanggal, angka"
+   ],
+   "sub": "Langkah 1",
+   "say": "Satu: pilih tiga klaim yang penting.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 LANGKAH",
+   "items": [
+    "Pilih 3 klaim",
+    "Buka sumbernya",
+    "Cocokkan nama, tanggal, angka"
+   ],
+   "sub": "Langkah 2",
+   "say": "Dua: buka sumber primernya.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Tiga: cocokkan setiap angka. Kasus rekaan: kata AI sepuluh kali, kata sumber dua kali lebih mungkin.",
+   "sub": "Contoh rekaan",
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "caption": "SALAH: 10X VS 2X",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "AI (rekaan): 10x lebih baik"
+     },
+     {
+      "out": "Sumber: dua kali lebih mungkin ✗"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "2X",
+   "label": "dua kali lebih mungkin, menurut sumbernya",
+   "sub": "Halaman Stanford",
+   "say": "Sumbernya bilang dua kali lebih mungkin.",
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 LANGKAH",
+   "items": [
+    "Pilih 3 klaim",
+    "Buka sumbernya",
+    "Cocokkan nama, tanggal, angka"
+   ],
+   "sub": "Langkah 3",
+   "say": "Tiga: cocokkan nama, tanggal, dan angka.",
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Pilih tiga klaim",
+    "Buka sumbernya",
+    "Cocokkan setiap detail"
+   ],
+   "sub": "Ringkasan",
+   "say": "Singkatnya: pilih, buka, cocokkan.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Cek satu klaim di sumbernya",
+   "sub": "Berikutnya: penipuan buatan AI",
+   "say": "Jadi, benarkah 3 fakta tadi? Buka sumbernya dan lihat. Coba pada satu klaim.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Contoh yang ditandai rekaan atau asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Panduan mengurangi halusinasi: izinkan 'tidak tahu', kutipan langsung, tarik klaim tanpa dukungan, jalankan beberapa kali lalu bandingkan, tetap validasi informasi penting"
+  },
+  {
+   "url": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "verified": "2026-12-06",
+   "claim": "Eksperimen acak sekitar 500 siswa, enam pelajaran 50 menit, dua kali lebih mungkin mengenali situs meragukan, tetap separuh poin; pemeriksa fakta vs sejarawan dan mahasiswa; membaca lateral"
+  },
+  {
+   "url": "https://cor.inquirygroup.org/",
+   "verified": "2026-12-06",
+   "claim": "Civic Online Reasoning gratis; tiga pertanyaan: siapa di baliknya, apa buktinya, apa kata sumber lain"
+  },
+  {
+   "url": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+   "verified": "2026-12-06",
+   "claim": "Putusan Mata v. Avianca 22 Juni 2023: pengacara bertanya ke chatbot apakah kasus itu nyata, dijawab ya; denda $5.000; memakai AI andal tidak keliru tapi pengacara wajib memastikan akurasi"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

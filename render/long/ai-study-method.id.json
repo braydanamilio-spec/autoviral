@@ -1,0 +1,625 @@
+{
+ "outro": {
+  "takeaway": "Coba dulu, minta dikuis, jelaskan balik, beri jeda, cek buku.",
+  "action": "Malam ini, coba satu soal sendiri sebelum bertanya ke AI.",
+  "next": "Cara menulis prompt"
+ },
+ "lang": "id",
+ "tts": "auto",
+ "series": "AI BERTAHAP",
+ "ep": "PANJANG 13",
+ "title": "Belajar dengan AI tanpa merugikan diri sendiri: coba dulu, baru tanya",
+ "thumb": {
+  "line1": "BELAJAR PAKAI AI:",
+  "line2": "JANGAN RUGI SENDIRI",
+  "badge": "!",
+  "tag": "COBA DULU, BARU TANYA"
+ },
+ "chapters": [
+  {
+   "title": "Pengantar",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Latihan naik 48 persen, tapi nilai ujian turun 17. Kok bisa? Ini studi di baliknya, plus lima kebiasaan agar belajar dengan AI tidak merugikan dirimu sendiri, mulai malam ini.",
+     "lines": [
+      "LATIHAN NAIK 48%,",
+      "UJIAN TURUN 17%?"
+     ],
+     "tag": "BELAJAR DENGAN AI",
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "v": "stat",
+     "say": "Itu hasil uji coba pada hampir 1.000 siswa SMA pelajaran matematika di Turki. Kelompok yang memakai chatbot GPT-4 biasa nilainya 17 persen lebih rendah di ujian susulan. Di ujian itu, tak seorang pun boleh memakai AI.",
+     "value": "17% LEBIH RENDAH",
+     "label": "nilai ujian tanpa AI, kelompok chatbot biasa",
+     "beats": [
+      "17",
+      "ujian"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "v": "compare",
+     "say": "Lihat jarak antara dua momen itu. Saat AI ada di sebelah mereka, skor latihan kelompok chatbot biasa naik 48 persen. Begitu AI diambil, skor ujian anjlok. Dibantu saat itu juga bukan berarti sudah belajar.",
+     "title": "LATIHAN VS UJIAN",
+     "left": {
+      "title": "Saat AI membantu",
+      "items": [
+       "Skor latihan naik 48%",
+       "Jawaban datang cepat",
+       "AI di sampingmu"
+      ]
+     },
+     "right": {
+      "title": "Saat AI diambil",
+      "items": [
+       "Nilai ujian turun 17%",
+       "Tak ada sandaran",
+       "Kurang yang dipelajari"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "48",
+      "anjlok"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "v": "points",
+     "say": "Jadi ini lima kebiasaan agar belajarnya tetap tinggal di kepalamu. Coba dulu, baru tanya. Minta AI mengujimu. Jelaskan balik dengan kata-katamu sendiri. Beri jeda latihan antarhari. Dan cek jawaban dengan buku teks, sesuai aturan sekolahmu.",
+     "title": "5 KEBIASAAN",
+     "items": [
+      "Coba dulu, baru tanya",
+      "Minta AI mengujimu",
+      "Jelaskan balik",
+      "Beri jeda antarhari",
+      "Cek buku teks"
+     ],
+     "beats": [
+      "Coba",
+      "mengujimu",
+      "buku teks"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    }
+   ]
+  },
+  {
+   "title": "Apa temuan studinya",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Para penulisnya menyebut dengan lugas. AI generatif bisa menaikkan kinerja sambil sangat menghambat pembelajaran kalau tanpa pagar pengaman. Jawaban yang lebih bagus hari ini tidak sama dengan belajar.",
+     "tag": "GAGASAN KUNCI",
+     "text": "Jawaban bagus hari ini belum berarti belajar.",
+     "beats": [
+      "kinerja",
+      "pembelajaran"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "v": "flow",
+     "say": "Uji cobanya punya tiga kelompok. Satu hanya memakai buku pelajaran dan catatan. Satu diberi chatbot biasa berbasis GPT-4. Dan satu lagi diberi versi tutor, juga berbasis GPT-4, dengan pagar pengaman yang dirancang guru.",
+     "title": "TIGA KELOMPOK",
+     "nodes": [
+      "Buku dan catatan saja",
+      "Chatbot biasa",
+      "Tutor hanya petunjuk"
+     ],
+     "caption": "Tiga kelompok, sekitar 1.000 siswa",
+     "beats": [
+      "buku",
+      "chatbot",
+      "tutor"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "v": "stat",
+     "say": "Tutor itu dibekali solusi tulisan guru dan kesalahan umum, lalu disuruh memberi petunjuk tanpa membuka jawaban akhir. Skor latihan naik 127 persen. Di ujian, hasilnya tidak berbeda secara statistik dari kelompok yang hanya memakai buku.",
+     "value": "127%",
+     "label": "kenaikan skor latihan dengan tutor hanya petunjuk",
+     "beats": [
+      "127",
+      "petunjuk"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "v": "compare",
+     "say": "Bandingkan keduanya. Chatbot biasa mengangkat skor latihan tapi mengorbankan nilai ujian. Tutor petunjuk mengangkat skor latihan lebih tinggi dan membuat ujian kurang lebih sama. Modelnya sama, aturannya beda. Aturannyalah pembedanya.",
+     "title": "CHATBOT BIASA VS TUTOR PETUNJUK",
+     "left": {
+      "title": "Chatbot biasa",
+      "items": [
+       "Latihan naik 48%",
+       "Ujian turun 17%",
+       "Tanpa pagar pengaman"
+      ]
+     },
+     "right": {
+      "title": "Tutor hanya petunjuk",
+      "items": [
+       "Latihan naik 127%",
+       "Ujian: tak ada beda jelas",
+       "Petunjuk, bukan jawaban akhir"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "chatbot",
+      "petunjuk"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "v": "terminal",
+     "say": "Idenya bisa kamu tiru sendiri. Suruh chatbot apa pun berperan sebagai tutor, memberi satu petunjuk sekali jalan, tidak pernah memberi jawaban akhir, dan memintamu mencoba langkah berikutnya. Ini rumusan kami sendiri, sekadar ilustrasi, bukan prompt dari studinya.",
+     "title": "HANYA PETUNJUK",
+     "nodes": [
+      "Tetapkan peran",
+      "Satu petunjuk sekali jalan",
+      "Kamu yang melangkah"
+     ],
+     "caption": "Rumusan kami, bukan dari studi",
+     "beats": [
+      "tutor",
+      "petunjuk"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "Jadilah tutorku. Jangan beri jawaban akhir."
+       },
+       {
+        "out": "Beri satu petunjuk sekali jalan."
+       },
+       {
+        "out": "Setelah itu, suruh aku coba langkah berikutnya."
+       }
+      ]
+     },
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    }
+   ]
+  },
+  {
+   "title": "Kebiasaan 1: coba dulu",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Kebiasaan satu: coba dulu, baru tanya. Habiskan beberapa menit dengan soalnya sendirian, walau yakin akan gagal. Tulis tebakan terbaikmu sebelum membuka obrolan. Beberapa menit itulah proses belajarnya.",
+     "tag": "KEBIASAAN 1: COBA DULU",
+     "text": "Coba dulu. Baru tanya.",
+     "beats": [
+      "coba",
+      "tebakan"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "v": "stat",
+     "say": "Apakah tebakan yang salah membuang waktu? Kornell, Klein, dan Rawson menemukan bahwa tidak. Ketika jawaban benar muncul setelah percobaan yang gagal, manfaatnya setara dengan percobaan yang berhasil, seperti dilaporkan tinjauan Weinstein dan kawan-kawan.",
+     "value": "MANFAAT SAMA",
+     "label": "salah dulu lalu lihat jawaban, sama bergunanya dengan benar",
+     "beats": [
+      "salah",
+      "jawaban"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "v": "flow",
+     "say": "Jadi urutannya penting. Coba sendirian. Tulis tebakanmu, walau salah. Baru setelah itu tanya AI, dan mintalah petunjuk, bukan seluruh jawabannya.",
+     "title": "URUTAN YANG BENAR",
+     "nodes": [
+      "Coba sendirian",
+      "Tulis tebakanmu",
+      "Baru minta petunjuk"
+     ],
+     "caption": "Tebakan salah tetap berguna",
+     "beats": [
+      "sendirian",
+      "petunjuk"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "v": "terminal",
+     "say": "Ini pesan yang bisa kamu pakai ulang. Sebutkan apa yang sudah kamu coba, sebutkan di mana kamu macet, lalu minta petunjuk. Menulisnya singkat, dan pikiranmu tetap ikut bekerja.",
+     "title": "MINTA SEPERTI INI",
+     "nodes": [
+      "Yang sudah kucoba",
+      "Di mana aku macet",
+      "Petunjuk, bukan jawaban"
+     ],
+     "caption": "Ilustrasi",
+     "beats": [
+      "coba",
+      "macet"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "Aku sudah faktorkan persamaannya, macet di langkah 3."
+       },
+       {
+        "out": "Beri aku petunjuk, jangan jawabannya."
+       },
+       {
+        "out": "Lalu suruh aku ulang langkah 3."
+       }
+      ]
+     },
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    }
+   ]
+  },
+  {
+   "title": "Kebiasaan 2 dan 3: kuis dan jelaskan",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Kebiasaan dua: minta AI mengujimu. Learning Scientists menggambarkan latihan mengingat sebagai memanggil kembali apa yang dipelajari tanpa melihat catatan atau buku. Ini lebih sulit daripada membaca ulang, dan usaha itulah yang membuat ingatan awet.",
+     "tag": "KEBIASAAN 2: KUIS AKU",
+     "text": "Jangan sekadar baca ulang. Minta dikuis.",
+     "beats": [
+      "memanggil",
+      "catatan"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "stat",
+     "say": "Ada angka yang patut diketahui. Dalam satu eksperimen, siswa hanya berhasil mengingat 72 persen materi. Meski begitu, mereka lebih banyak ingat belakangan dibanding kelompok yang mempelajari ulang semuanya, 100 persen.",
+     "value": "72%",
+     "label": "yang diingat, tetap mengalahkan belajar ulang 100%",
+     "beats": [
+      "72",
+      "100"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "v": "terminal",
+     "say": "Pakai prompt seperti ini. Beri topik, minta satu pertanyaan sekali jalan, dan suruh dia menunggu jawabanmu sebelum bicara apa pun. Lalu suruh dia menandai yang kamu lewatkan.",
+     "title": "PROMPT KUIS",
+     "nodes": [
+      "Pilih topik",
+      "Satu pertanyaan",
+      "Tunggu, lalu nilai"
+     ],
+     "caption": "Tutup catatan dulu",
+     "beats": [
+      "pertanyaan",
+      "menunggu"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "Kuis aku soal fotosintesis. Satu pertanyaan sekali jalan."
+       },
+       {
+        "out": "Tunggu jawabanku sebelum membalas."
+       },
+       {
+        "out": "Lalu beri tahu apa yang kulewatkan."
+       }
+      ]
+     },
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "compare",
+     "say": "Bandingkan keduanya. Membaca ulang terasa lancar karena jawabannya ada di depan mata. Mengingat terasa berat karena kamu harus memunculkannya sendiri. Menurut Learning Scientists, mengingat membuat informasi lebih gampang diingat nanti dibanding membaca ulang catatan.",
+     "title": "BACA ULANG VS INGAT",
+     "left": {
+      "title": "Baca ulang catatan",
+      "items": [
+       "Jawaban terlihat",
+       "Terasa lancar",
+       "Ingatan lebih lemah nanti"
+      ]
+     },
+     "right": {
+      "title": "Ingat sendiri",
+      "items": [
+       "Tutup catatan",
+       "Tulis yang kamu tahu",
+       "Cek buku sesudahnya"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "Membaca ulang",
+      "Mengingat"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "quote",
+     "say": "Kebiasaan tiga: jelaskan balik, seolah kamu gurunya. Learning Center UNC menyebut bahwa mengucapkan materi dengan lantang menunjukkan bagian yang masih membingungkan. Kamu juga bisa menuliskannya, atau menggambar sketsanya dari ingatan.",
+     "tag": "KEBIASAAN 3: JELASKAN BALIK",
+     "text": "Jelaskan dengan kata-katamu sendiri.",
+     "beats": [
+      "gurunya",
+      "menuliskannya"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "flow",
+     "say": "Lalu berikan penjelasanmu ke AI sebagai draf. Minta dia menandai mana yang salah atau kurang, dan suruh dia jangan menulis ulang teksmu. Kamu yang menambal celahnya, lalu menjelaskan lagi.",
+     "title": "TEMUKAN CELAHMU",
+     "nodes": [
+      "Jelaskan dari ingatan",
+      "AI menandai celah",
+      "Tambal, jelaskan lagi"
+     ],
+     "caption": "Jangan biarkan dia menulis ulang",
+     "beats": [
+      "draf",
+      "celah"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    }
+   ]
+  },
+  {
+   "title": "Lebih dalam: jeda dan umpan balik",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Sekarang lapisan lanjutan. Ebbinghaus, pada 1885, menyebar pengulangan selama 3 hari. Dibanding mempelajari ulang dalam sehari, pengulangan yang dibutuhkan untuk mempelajari ulang daftar 12 suku kata nyaris berkurang separuh.",
+     "value": "3 HARI",
+     "label": "disebar: pengulangan nyaris separuh",
+     "beats": [
+      "3",
+      "separuh"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Jeda berarti menyebar waktu belajar. Tinjauan Cepeda dan kawan-kawan menemukan manfaat jelas di setiap studi yang jeda ingatannya lebih dari sebulan. Jeda terbaik tergantung kapan kamu perlu mengingat, jadi rencana ini hanya titik awal.",
+     "title": "KEBIASAAN 4: BERI JEDA",
+     "nodes": [
+      "Hari 1: pelajari",
+      "Hari 3: ingat lagi",
+      "Pekan depan: ingat lagi"
+     ],
+     "caption": "Contoh rencana kami; jeda terbaik bergantung pada lamanya kamu harus ingat",
+     "beats": [
+      "menyebar",
+      "sebulan"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Kenapa siswa masih suka belajar semalam suntuk? Karena itu manjur untuk lulus ujian besok. Belajar dengan jeda terasa lebih berat, yang oleh para penulis disebut kesulitan yang bermanfaat, jadi kamu mungkin merasa kurang yakin padahal sedang membangun ingatan.",
+     "title": "SKS VS JEDA",
+     "left": {
+      "title": "Sistem kebut semalam",
+      "items": [
+       "Manjur untuk besok",
+       "Terasa percaya diri",
+       "Lemah berbulan kemudian"
+      ]
+     },
+     "right": {
+      "title": "Dengan jeda",
+      "items": [
+       "Terasa lebih berat",
+       "Kesulitan yang bermanfaat",
+       "Lebih kuat sebulan kemudian"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "semalam",
+      "berat"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Satu catatan lagi. Keberhasilan yang sangat rendah tanpa umpan balik kecil kemungkinan membantu. Ketika kamu banyak salah, umpan balik menolong. Jadi setelah tiap kuis, buka buku teks atau catatanmu dan periksa setiap jawaban, bukan hanya yang terasa salah.",
+     "title": "KENAPA UMPAN BALIK PENTING",
+     "items": [
+      "Terlalu sulit, tanpa umpan balik: sedikit membantu",
+      "Umpan balik menolong saat banyak salah",
+      "Buku teksmu adalah umpan baliknya"
+     ],
+     "beats": [
+      "umpan balik",
+      "buku teks"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Jujurlah soal batasnya. Studi ini mencakup satu mata pelajaran di satu sekolah di Turki, pada musim gugur 2023, ketika AI generatif masih sangat baru, dan hanya mengukur hasil jangka pendek. Studi ini tidak membuktikan bahwa semua alat AI merusak pembelajaran.",
+     "tag": "BATAS YANG JUJUR",
+     "text": "Satu sekolah, satu pelajaran, jangka pendek.",
+     "beats": [
+      "satu",
+      "jangka pendek"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Kebiasaan 5: cek dan patuhi aturan",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Kebiasaan lima: cek jawaban dengan buku teks. Kalau AI dan buku berbeda, jangan pilih yang kamu suka. Cari halamannya, tanya gurumu, dan catat mana yang benar.",
+     "tag": "KEBIASAAN 5: CEK",
+     "text": "Kalau AI dan buku beda, periksa.",
+     "beats": [
+      "buku",
+      "gurumu"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "v": "flow",
+     "say": "Jadikan rutinitas. Ambil jawabannya, buka buku teks, temukan halamannya, lalu bandingkan. Kalau cocok, bagus. Kalau tidak, kamu baru saja menemukan hal yang pas untuk dipelajari. Bawa ke gurumu.",
+     "title": "PERIKSA",
+     "nodes": [
+      "AI memberi jawaban",
+      "Buka buku teks",
+      "Cocok, atau tanya guru"
+     ],
+     "caption": "Buku adalah kunci jawabanmu",
+     "beats": [
+      "buku teks",
+      "bandingkan"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "v": "stat",
+     "say": "Bagaimana dengan aturan? Dalam survei UNESCO terhadap lebih dari 450 sekolah dan universitas, kurang dari 10 persen yang punya kebijakan institusi atau panduan resmi soal AI generatif. Jadi aturan di sekolahmu mungkin baru, belum tertulis, atau masih berubah.",
+     "value": "DI BAWAH 10%",
+     "label": "dari 450+ sekolah punya panduan AI resmi (survei UNESCO)",
+     "beats": [
+      "450",
+      "10"
+     ],
+     "src": "https://www.unesco.org/en/articles/unesco-governments-must-quickly-regulate-generative-ai-schools"
+    },
+    {
+     "v": "points",
+     "say": "Karena itu, tanyalah dulu sebelum memakai AI untuk tugas yang dinilai. Boleh atau tidak untuk tugas ini? Bagaimana menyatakan bahwa kamu memakainya? Dan apakah boleh untuk petunjuk, atau juga jawaban? Ikuti yang dikatakan sekolahmu.",
+     "title": "TANYA GURUMU",
+     "items": [
+      "Bolehkah AI untuk tugas ini?",
+      "Bagaimana menyatakan pemakaiannya?",
+      "Petunjuk atau jawaban: mana yang boleh?"
+     ],
+     "beats": [
+      "Boleh",
+      "petunjuk"
+     ],
+     "src": "https://www.unesco.org/en/articles/unesco-governments-must-quickly-regulate-generative-ai-schools"
+    },
+    {
+     "v": "compare",
+     "say": "Ini seluruh video dalam satu gambar. Di satu sisi, kamu menempel soal, menyalin jawaban, dan melewati pergulatannya. Di sisi lain, kamu mencoba dulu, minta petunjuk, dikuis, dan menjelaskan balik. Alatnya sama, hasilnya berlawanan.",
+     "title": "DUA CARA PAKAI AI",
+     "left": {
+      "title": "Merugikan diri sendiri",
+      "items": [
+       "Tempel seluruh soal",
+       "Salin jawabannya",
+       "Lewati pergulatan"
+      ]
+     },
+     "right": {
+      "title": "Belajar",
+      "items": [
+       "Coba dulu",
+       "Minta petunjuk",
+       "Dikuis, jelaskan balik"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "menempel",
+      "mencoba dulu"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    }
+   ]
+  },
+  {
+   "title": "Ringkasan",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Ringkasnya. Coba dulu, baru tanya. Minta AI mengujimu. Jelaskan balik dan biarkan dia menandai celahnya. Beri jeda antarhari. Dan cek buku teks, dengan mengikuti aturan sekolahmu.",
+     "title": "5 KEBIASAAN",
+     "items": [
+      "Coba dulu, baru tanya",
+      "Minta AI mengujimu",
+      "Jelaskan balik",
+      "Beri jeda antarhari",
+      "Cek buku teks"
+     ],
+     "beats": [
+      "Coba",
+      "mengujimu",
+      "buku teks"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "title",
+     "say": "Jadi, latihan naik 48 persen dan ujian turun 17? Tidak kalau kamu mencoba dulu. Pakai AI untuk petunjuk, kuis, dan menemukan celah, dan biarkan pikirannya tetap milikmu. Coba satu soal malam ini.",
+     "lines": [
+      "LATIHAN NAIK,",
+      "UJIAN IKUT NAIK."
+     ],
+     "tag": "COBA DULU, BARU TANYA",
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    }
+   ]
+  }
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "analysis",
+  "runnable_code",
+  "decision_framework",
+  "pitfalls",
+  "comparison_table"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Angka yang ditandai asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
+   "verified": "2026-12-06",
+   "claim": "Uji acak hampir 1.000 siswa: chatbot biasa +48% latihan, -17% ujian; tutor petunjuk +127%, ujian tak berbeda; batasan studi"
+  },
+  {
+   "url": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "verified": "2026-12-06",
+   "claim": "Jeda (Ebbinghaus, Cepeda), mengingat (72%), percobaan gagal tetap berguna, umpan balik, belajar kebut terasa lebih mudah"
+  },
+  {
+   "url": "https://www.unesco.org/en/articles/unesco-governments-must-quickly-regulate-generative-ai-schools",
+   "verified": "2026-12-06",
+   "claim": "Survei UNESCO: kurang dari 10% dari 450+ sekolah punya kebijakan atau panduan resmi soal AI generatif"
+  },
+  {
+   "url": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+   "verified": "2026-12-06",
+   "claim": "Sebar waktu belajar antarhari (enam hari mengalahkan satu sesi 3 jam), uji diri, jelaskan dengan lantang"
+  },
+  {
+   "url": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "verified": "2026-12-06",
+   "claim": "Mengingat adalah memanggil kembali tanpa melihat; menulis, sketsa, peta konsep; cek dengan buku sesudahnya"
+  }
+ ],
+ "native_review": false
+}

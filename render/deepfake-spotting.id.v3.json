@@ -1,0 +1,218 @@
+{
+ "outro": {
+  "takeaway": "Sumber dulu, piksel terakhir.",
+  "action": "Tunggu sepuluh menit sebelum membagikan.",
+  "next": "Cara menulis prompt"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 13",
+ "title": "Klip asli atau palsu? Cek sumbernya dulu",
+ "steps": [
+  "KLIP",
+  "SUMBER",
+  "LABEL",
+  "JEDA"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 klip viral.",
+    "Asli atau palsu?"
+   ],
+   "say": "1 klip viral. Asli atau palsu?",
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "SUMBER",
+   "sub": "dulu, piksel belakangan",
+   "say": "Menilai dari piksel itu kesalahan umum. Mulai dari sumbernya.",
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "TAK ADA",
+   "label": "satu tanda pasti pemalsuan, kata MIT",
+   "sub": "isyarat piksel hanya petunjuk",
+   "say": "Kata MIT, tak ada satu tanda pasti yang membongkar pemalsuan.",
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Cari dengan gambarnya, bukan keterangannya.",
+   "sub": "Sebuah ilustrasi",
+   "src": "https://support.google.com/websearch/answer/1325808",
+   "caption": "CARI GAMBARNYA",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "buka mesin pencari"
+     },
+     {
+      "out": "Klik ikon cari lewat gambar"
+     },
+     {
+      "out": "Unggah file atau tempel tautan"
+     },
+     {
+      "out": "Temukan salinan paling awal"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "ADA LABELNYA?",
+   "sub": "Content Credentials",
+   "say": "Apakah ada labelnya?",
+   "src": "https://c2pa.org/"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "C2PA",
+   "label": "standar terbuka untuk asal dan suntingan",
+   "sub": "seperti label gizi",
+   "say": "Content Credentials bekerja seperti label gizi.",
+   "src": "https://c2pa.org/",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 PENGECEKAN",
+   "items": [
+    "Temukan sumbernya",
+    "Cari gambarnya",
+    "Cek labelnya"
+   ],
+   "sub": "Cek 1",
+   "say": "Satu: temukan sumbernya.",
+   "src": "https://support.google.com/websearch/answer/14177408"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 PENGECEKAN",
+   "items": [
+    "Temukan sumbernya",
+    "Cari gambarnya",
+    "Cek labelnya"
+   ],
+   "sub": "Cek 2",
+   "say": "Dua: cari gambarnya.",
+   "src": "https://support.google.com/websearch/answer/1325808"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Tapi label bisa dihapus, jadi tanpa label tidak membuktikan apa-apa.",
+   "sub": "Dari FAQ C2PA",
+   "src": "https://c2pa.org/faq",
+   "caption": "LABEL BISA HILANG",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Label terhapus"
+     },
+     {
+      "out": "Putusan: tak diketahui"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 PENGECEKAN",
+   "items": [
+    "Temukan sumbernya",
+    "Cari gambarnya",
+    "Cek labelnya"
+   ],
+   "sub": "Cek 3",
+   "say": "Tiga: cek labelnya.",
+   "src": "https://c2pa.org/",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Sumber dulu",
+    "Cari gambarnya",
+    "Label hanya petunjuk"
+   ],
+   "sub": "Ringkasan",
+   "say": "Singkatnya: sumber, cari gambar, label, lalu jeda.",
+   "src": "https://support.google.com/websearch/answer/14177408"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Tunggu sepuluh menit sebelum membagikan",
+   "sub": "Berikutnya: menulis prompt",
+   "say": "Jadi, 1 klip viral itu asli atau palsu? Coba ini: tunggu sebelum membagikan.",
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Angka yang ditandai asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://support.google.com/websearch/answer/14177408",
+   "verified": "2026-12-06",
+   "claim": "Tentang gambar ini (About this image)"
+  },
+  {
+   "url": "https://support.google.com/websearch/answer/1325808",
+   "verified": "2026-12-06",
+   "claim": "Cari lewat gambar"
+  },
+  {
+   "url": "https://c2pa.org/",
+   "verified": "2026-12-06",
+   "claim": "Ikhtisar C2PA"
+  },
+  {
+   "url": "https://c2pa.org/faq",
+   "verified": "2026-12-06",
+   "claim": "FAQ C2PA"
+  },
+  {
+   "url": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+   "verified": "2026-12-06",
+   "claim": "MIT Detect Fakes"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

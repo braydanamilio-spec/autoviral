@@ -1,0 +1,205 @@
+{
+ "outro": {
+  "takeaway": "Cek nama, tanggal, file sebelum kirim.",
+  "action": "Cek 3 hal sebelum menekan kirim.",
+  "next": "Cara menulis prompt"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 13",
+ "title": "Email dari AI: langsung kirim?",
+ "steps": [
+  "TULIS",
+  "DRAF",
+  "CEK",
+  "KIRIM"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "3 kesalahan di 1 email.",
+    "Bisa kamu temukan?"
+   ],
+   "say": "3 kesalahan di 1 email. Bisa kamu temukan?",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "CEK",
+   "sub": "sebelum kamu kirim",
+   "say": "Jangan kirim dulu. Cek dulu.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "3",
+   "label": "hal yang perlu dicek",
+   "sub": "sebelum menekan kirim",
+   "say": "Hanya tiga hal yang perlu dicek.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Draf rekaan. Rekannya bernama Rina dan tenggatnya Jumat, tapi drafnya keliru.",
+   "sub": "Sebuah ilustrasi",
+   "src": "https://support.google.com/mail/answer/14355636",
+   "caption": "DRAF YANG KELIRU",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Yth. Budi,"
+     },
+     {
+      "out": "Kirim paling lambat Kamis."
+     },
+     {
+      "out": "Templat terlampir."
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "NAMA BENAR?",
+   "sub": "Cek ejaannya",
+   "say": "Satu: apakah namanya benar?",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 1,
+   "title": "3 PENGECEKAN",
+   "items": [
+    "Namanya benar",
+    "Tanggal dan nominal benar",
+    "File sudah terlampir"
+   ],
+   "sub": "Cek 1",
+   "say": "Namanya harus Rina, bukan Budi.",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 2,
+   "title": "3 PENGECEKAN",
+   "items": [
+    "Namanya benar",
+    "Tanggal dan nominal benar",
+    "File sudah terlampir"
+   ],
+   "sub": "Cek 2",
+   "say": "Dua: apakah tanggal dan nominalnya benar?",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Tiga: cari ikon klip kertas, bukan kalimatnya.",
+   "sub": "Sebuah ilustrasi",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "caption": "FILE NYATA",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Templat terlampir."
+     },
+     {
+      "out": "klip kertas: ada"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 PENGECEKAN",
+   "items": [
+    "Namanya benar",
+    "Tanggal dan nominal benar",
+    "File sudah terlampir"
+   ],
+   "sub": "Cek 3",
+   "say": "Tiga: apakah filenya terlampir?",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "layer": "expert"
+  },
+  {
+   "v": "stamp",
+   "step": 3,
+   "word": "[KLIEN]",
+   "sub": "pakai penanda",
+   "say": "Dan jangan tempel rahasia. Pakai penanda tempat.",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Konteks, tujuan, nada",
+    "Draf tetaplah draf",
+    "Nama, tanggal, file"
+   ],
+   "sub": "Ringkasan",
+   "say": "Singkatnya: beri konteks, cek nama, tanggal, file.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Cek 3 hal sebelum mengirim",
+   "sub": "Berikutnya: menulis prompt",
+   "say": "Jadi, 3 kesalahan di 1 email tadi? Coba ini: cek tiga hal.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  }
+ ],
+ "format": "teardown",
+ "value_types": [
+  "calculation",
+  "checklist",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Angka yang ditandai asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://support.google.com/mail/answer/14355636",
+   "verified": "2026-12-06",
+   "claim": "Gemini di Gmail bisa menyarankan informasi yang tidak akurat"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "verified": "2026-12-06",
+   "claim": "Copilot di Outlook: tinjau dan sunting draf sebelum dikirim"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "Paket konsumen bisa melatih model dari konten kecuali pengguna menolak"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

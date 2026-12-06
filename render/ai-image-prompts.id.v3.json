@@ -1,0 +1,229 @@
+{
+ "outro": {
+  "takeaway": "Sebut bagian-bagiannya, ubah satu per satu.",
+  "action": "Ubah cahayanya saja, lalu bandingkan.",
+  "next": "Cara menulis prompt"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 13",
+ "title": "Gambar AI berantakan: ubah satu hal",
+ "steps": [
+  "GAMBAR",
+  "BAGIAN",
+  "SATU",
+  "ATURAN"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Gambar AI berantakan?",
+    "1 kebiasaan membereskannya"
+   ],
+   "say": "Gambar AI berantakan? 1 kebiasaan membereskannya.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "SATU",
+   "sub": "perubahan per percobaan",
+   "say": "Kesalahannya: mengubah semuanya. Ubah satu hal sekali jalan.",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "6",
+   "label": "bagian yang disebut",
+   "sub": "daftar kami",
+   "say": "Sebut 6 bagian.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Subjek, latar, gaya, cahaya.",
+   "sub": "Sebuah ilustrasi",
+   "src": "https://aistudio.google.com/docs/image-generation",
+   "caption": "BAGIAN BERLABEL",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Subjek: teko merah"
+     },
+     {
+      "out": "Latar: meja kayu"
+     },
+     {
+      "out": "Gaya: cat air"
+     },
+     {
+      "out": "Cahaya: cahaya jendela lembut"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "UBAH APA?",
+   "sub": "Hanya satu bagian",
+   "say": "Gambarnya melenceng. Apa yang diubah?",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "1",
+   "label": "bagian per percobaan",
+   "sub": "menurut panduan resmi",
+   "say": "Ubah 1 bagian, lalu bandingkan.",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Ubah cahayanya saja, dan lihat efeknya.",
+   "sub": "Sebuah ilustrasi",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "caption": "CAHAYANYA SAJA",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Cahaya: jendela pagi lembut"
+     },
+     {
+      "out": "hanya cahaya yang berubah  ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 ATURAN",
+   "items": [
+    "Sebut subjek dan latar",
+    "Tambah gaya, cahaya, kamera",
+    "Ubah satu bagian per coba"
+   ],
+   "sub": "Aturan 1",
+   "say": "Satu: sebut subjek dan latar.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 ATURAN",
+   "items": [
+    "Sebut subjek dan latar",
+    "Tambah gaya, cahaya, kamera",
+    "Ubah satu bagian per coba"
+   ],
+   "sub": "Aturan 2",
+   "say": "Dua: tambah gaya dan cahaya.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Sebut yang kamu mau: jalan yang kosong, bukan tanpa mobil.",
+   "sub": "Sebuah ilustrasi",
+   "src": "https://aistudio.google.com/docs/image-generation",
+   "caption": "UCAPKAN POSITIF",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Alih-alih: tanpa mobil"
+     },
+     {
+      "out": "Tulis: jalan sepi yang kosong  ✓"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 ATURAN",
+   "items": [
+    "Sebut subjek dan latar",
+    "Tambah gaya, cahaya, kamera",
+    "Ubah satu bagian per coba"
+   ],
+   "sub": "Aturan 3",
+   "say": "Tiga: ubah satu bagian per percobaan.",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Sebut bagiannya",
+    "Ucapkan positif",
+    "Ubah satu per satu"
+   ],
+   "sub": "Ringkasan",
+   "say": "Singkatnya: sebut, ucapkan positif, ubah satu.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Ubah cahayanya saja, lalu bandingkan",
+   "sub": "Berikutnya: menulis prompt",
+   "say": "Gambar AI berantakan? Kebiasaannya: ubah cahayanya saja.",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+  }
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Angka yang ditandai asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://aistudio.google.com/docs/image-generation",
+   "verified": "2026-12-06",
+   "claim": "Templat fotorealistis, kata positif, iterasi"
+  },
+  {
+   "url": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "verified": "2026-12-06",
+   "claim": "Satu perubahan per suntingan; sebut pengecualian"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/image-generation",
+   "verified": "2026-12-06",
+   "claim": "Batas: teks, konsistensi, komposisi"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

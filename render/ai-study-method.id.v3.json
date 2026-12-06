@@ -1,0 +1,205 @@
+{
+ "outro": {
+  "takeaway": "Coba dulu, baru tanya AI.",
+  "action": "Coba satu soal sebelum bertanya.",
+  "next": "Cara menulis prompt"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 13",
+ "title": "Belajar dengan AI: coba dulu, baru tanya",
+ "steps": [
+  "COBA",
+  "PETUNJUK",
+  "BUKU",
+  "RINGKAS"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Latihan naik 48%.",
+    "Ujian turun 17%?"
+   ],
+   "say": "Latihan naik 48 persen, ujian turun 17. Kenapa?",
+   "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "COBA DULU",
+   "sub": "baru tanya AI",
+   "say": "Solusinya: coba dulu, baru tanya.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "17%",
+   "label": "nilai ujian lebih rendah, kelompok chatbot biasa",
+   "sub": "uji coba PNAS 2025",
+   "say": "Dalam satu uji coba, pemakai chatbot biasa nilai ujiannya 17 persen lebih rendah.",
+   "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Tulis percobaanmu, sebut di mana macet, minta petunjuk, bukan jawaban.",
+   "sub": "Sebuah ilustrasi",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "caption": "COBA, LALU PETUNJUK",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Aku coba langkah 2. Macet di langkah 3."
+     },
+     {
+      "out": "Beri aku petunjuk, jangan jawabannya."
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "TEBAKAN SALAH?",
+   "sub": "Masih berguna?",
+   "say": "Apakah tebakan yang salah masih berguna?",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "stamp",
+   "step": 2,
+   "word": "YA",
+   "sub": "kalau jawaban benar menyusul",
+   "say": "Ya. Kalau jawaban benar menyusul, percobaan salah sama bergunanya dengan yang benar.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 LANGKAH",
+   "items": [
+    "Coba dulu",
+    "Minta AI mengujimu",
+    "Cek buku teks"
+   ],
+   "sub": "Langkah 1",
+   "say": "Satu: coba dulu.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 LANGKAH",
+   "items": [
+    "Coba dulu",
+    "Minta AI mengujimu",
+    "Cek buku teks"
+   ],
+   "sub": "Langkah 2",
+   "say": "Dua: minta AI mengujimu.",
+   "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Minta satu pertanyaan sekali jalan, dan suruh dia menunggumu.",
+   "sub": "Sebuah ilustrasi",
+   "src": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "caption": "UJI AKU",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Kuis aku bab 4. Satu pertanyaan sekali jalan."
+     },
+     {
+      "out": "Tunggu jawabanku dulu."
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 LANGKAH",
+   "items": [
+    "Coba dulu",
+    "Minta AI mengujimu",
+    "Cek buku teks"
+   ],
+   "sub": "Langkah 3",
+   "say": "Tiga: cek jawaban di buku teks.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Coba dulu, baru tanya",
+    "Diuji oleh AI",
+    "Cek dengan buku"
+   ],
+   "sub": "Ringkasan",
+   "say": "Singkatnya: coba dulu, diuji, cek buku.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Coba satu soal dulu sebelum tanya AI",
+   "sub": "Berikutnya: menulis prompt",
+   "say": "Jadi latihan naik 48 persen, ujian turun 17? Bukan kamu. Coba satu soal dulu.",
+   "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+  }
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Angka yang ditandai asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
+   "verified": "2026-12-06",
+   "claim": "Kelompok chatbot biasa nilai ujiannya 17% lebih rendah tanpa bantuan"
+  },
+  {
+   "url": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "verified": "2026-12-06",
+   "claim": "Percobaan gagal yang disusul jawaban sama bergunanya dengan yang berhasil"
+  },
+  {
+   "url": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "verified": "2026-12-06",
+   "claim": "Mengingat: memanggil kembali tanpa melihat, lalu cek"
+  },
+  {
+   "url": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+   "verified": "2026-12-06",
+   "claim": "Uji diri, jelaskan dengan lantang, sebar belajar antarhari"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

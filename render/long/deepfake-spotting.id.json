@@ -1,0 +1,643 @@
+{
+ "outro": {
+  "takeaway": "Telusuri sumbernya, cari gambarnya, cek labelnya.",
+  "action": "Tunggu sepuluh menit sebelum membagikan klip.",
+  "next": "Cara menulis prompt"
+ },
+ "lang": "id",
+ "tts": "auto",
+ "series": "AI BERTAHAP",
+ "ep": "PANJANG 12",
+ "title": "Mengenali gambar dan video palsu: sumber dulu, piksel terakhir",
+ "thumb": {
+  "line1": "CEK SEBELUM BAGIKAN:",
+  "line2": "ASLI ATAU PALSU?",
+  "badge": "?",
+  "tag": "SUMBER + LABEL"
+ },
+ "chapters": [
+  {
+   "title": "Pengantar",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Klip viral itu tampak asli, tapi siapa yang pertama mengunggahnya? Sebelum kamu membagikannya, ada 4 pertanyaan tenang yang bisa diajukan. Di akhir video ini, kamu punya rutinitas yang makan waktu sekitar dua menit.",
+     "lines": [
+      "SIAPA YANG",
+      "UNGGAH DULUAN?"
+     ],
+     "tag": "ASLI ATAU PALSU?",
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "compare",
+     "say": "Ini kesalahan yang lazim. Orang menatap piksel, mencari jari yang aneh, lalu tetap membagikannya. Kebiasaan yang lebih aman mulai dari tempat lain: temukan sumbernya, cari gambarnya, baru putuskan.",
+     "title": "DUA KEBIASAAN",
+     "left": {
+      "title": "Pola berisiko",
+      "items": [
+       "Menilai dari piksel",
+       "Langsung bagikan",
+       "Percaya keterangan"
+      ]
+     },
+     "right": {
+      "title": "Pola aman",
+      "items": [
+       "Temukan sumbernya",
+       "Cari gambarnya",
+       "Jeda, baru bagikan"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "piksel",
+      "sumbernya"
+     ],
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+    },
+    {
+     "v": "points",
+     "say": "Kita pakai empat pertanyaan. Dari mana asalnya? Adakah salinan yang lebih lama? Apakah ada label asal-usul? Dan bisakah ia menunggu sebelum kubagikan? Tiap pertanyaan punya contoh kecil yang bisa kamu coba hari ini.",
+     "title": "4 PERTANYAAN",
+     "items": [
+      "Dari mana asalnya?",
+      "Ada salinan lebih lama?",
+      "Ada labelnya?",
+      "Bisa menunggu sebelum dibagikan?"
+     ],
+     "beats": [
+      "asalnya",
+      "lebih lama",
+      "label"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    }
+   ]
+  },
+  {
+   "title": "Sumber dan konteks",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Pertanyaan satu: siapa yang pertama mengunggahnya, dan di mana? Sebelum menelaah satu piksel pun, telusuri klip itu sampai ke akun paling awal dan halaman paling awal yang bisa kamu temukan.",
+     "tag": "PERTANYAAN 1: SUMBER",
+     "text": "Siapa yang pertama mengunggah, dan di mana?",
+     "beats": [
+      "pertama",
+      "paling awal"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "flow",
+     "say": "Telusuri mundur selangkah demi selangkah. Mulai dari unggahan yang kamu lihat. Lalu lihat akun yang membagikannya. Lalu cari unggahan lebih awal dari klip yang sama. Tiap langkah hanyalah klik biasa, bukan alat khusus, dan tiap langkah mempersempit pertanyaannya.",
+     "title": "TELUSURI SUMBERNYA",
+     "nodes": [
+      "Unggahan yang kamu lihat",
+      "Akun di baliknya",
+      "Unggahan lebih awal"
+     ],
+     "caption": "Mundur selangkah demi selangkah",
+     "beats": [
+      "unggahan",
+      "akun",
+      "lebih awal"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "points",
+     "say": "Ajukan tiga pertanyaan dasar untuk klip apa pun. Siapa yang merekamnya? Kapan direkam? Dan di mana tepatnya? Kalau sebuah keterangan tidak bisa menjawabnya, perlakukan sebagai klaim, bukan fakta, dan terus mencari.",
+     "title": "SIAPA, KAPAN, DI MANA",
+     "items": [
+      "Siapa yang merekam?",
+      "Kapan direkam?",
+      "Di mana tepatnya?",
+      "Apakah sumber lain sepakat?"
+     ],
+     "beats": [
+      "siapa",
+      "kapan",
+      "di mana"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "terminal",
+     "say": "Ini contoh rekaan. Sebuah klip mengaku menunjukkan jalan yang banjir hari ini. Kamu mencari salinan lama dan menemukan rekaman yang sama diunggah tahun lalu. Keterangannya keliru, dan pikselnya tak pernah penting.",
+     "title": "CONTOH REKAAN",
+     "nodes": [
+      "Baca klaimnya",
+      "Cari salinan lama",
+      "Bandingkan tanggalnya"
+     ],
+     "caption": "Contoh asumsi, bukan klip nyata",
+     "beats": [
+      "lama",
+      "tahun lalu"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Klaim: jalan banjir, direkam hari ini"
+       },
+       {
+        "out": "Ditemukan: klip sama diunggah tahun lalu"
+       },
+       {
+        "out": "Putusan: klip lama, tanggal salah"
+       }
+      ]
+     },
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "compare",
+     "say": "Keterangan hanyalah kata-kata yang ditempelkan pada klip. Sandingkan apa yang dikatakannya dengan apa yang benar-benar bisa kamu cek. Tanggal, tempat, dan sebab adalah klaim. Salinan lebih awal, sudut lain, dan orang yang merekamnya adalah bukti.",
+     "title": "KETERANGAN ATAU BUKTI",
+     "left": {
+      "title": "Kata keterangannya",
+      "items": [
+       "Sebuah tanggal",
+       "Sebuah tempat",
+       "Sebuah sebab"
+      ]
+     },
+     "right": {
+      "title": "Yang bisa kamu cek",
+      "items": [
+       "Salinan lebih awal",
+       "Sudut lain",
+       "Siapa yang merekam"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "keterangan",
+      "bukti"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    }
+   ]
+  },
+  {
+   "title": "Cari gambarnya",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Pertanyaan dua: bisakah gambar ini ditemukan di tempat lain? Cari dengan gambarnya sendiri, bukan dengan kata-kata di sekitarnya. FBI juga menyarankan untuk mempertimbangkan mesin pencari gambar terbalik.",
+     "tag": "PERTANYAAN 2: CARI SALINAN",
+     "text": "Cari dengan gambarnya sendiri.",
+     "beats": [
+      "gambar",
+      "terbalik"
+     ],
+     "src": "https://www.ic3.gov/PSA/2023/PSA230605"
+    },
+    {
+     "v": "flow",
+     "say": "Halaman bantuan Google mendaftar cara masuk yang mudah di komputer. Unggah file. Seret gambar ke kotak pencarian. Atau tempel alamat gambarnya. Ketiganya menuju jenis daftar hasil yang sama.",
+     "title": "CARI LEWAT GAMBAR",
+     "nodes": [
+      "Unggah file",
+      "Seret ke dalam",
+      "Tempel tautannya"
+     ],
+     "caption": "Tiga jalan masuk di komputer",
+     "beats": [
+      "Unggah",
+      "Seret",
+      "tempel"
+     ],
+     "src": "https://support.google.com/websearch/answer/1325808"
+    },
+    {
+     "v": "terminal",
+     "say": "Membaca hasilnya seperti kerja detektif kecil. Cari halaman paling awal. Lihat apakah halaman yang lebih baru menyalin keterangan yang sama. Kalau halaman paling awal lebih tua dari klaimnya, klaim itu bukan yang pertama.",
+     "title": "BACA HASILNYA",
+     "nodes": [
+      "Temukan yang paling awal",
+      "Bandingkan keterangan",
+      "Nilai klaimnya"
+     ],
+     "caption": "Contoh asumsi, bukan pencarian nyata",
+     "beats": [
+      "paling awal",
+      "tua"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Halaman paling awal: bertanggal sebelum klaim"
+       },
+       {
+        "out": "Halaman lebih baru: menyalin keterangan sama"
+       },
+       {
+        "out": "Kliumu: bukan yang asli"
+       }
+      ]
+     },
+     "src": "https://support.google.com/websearch/answer/1325808"
+    },
+    {
+     "v": "compare",
+     "say": "Google juga punya About this image. Fitur itu bisa menampilkan kapan Google mungkin pertama kali melihat gambarnya, pemakaian awal, dan bagaimana situs lain memakainya. Fitur ini hanya tersedia di beberapa wilayah, jadi panel yang tidak muncul itu wajar.",
+     "title": "DUA PEMBANTU",
+     "left": {
+      "title": "Pencarian gambar",
+      "items": [
+       "Halaman dengan gambar itu",
+       "Gambar serupa",
+       "Kecocokan visual"
+      ]
+     },
+     "right": {
+      "title": "About this image",
+      "items": [
+       "Tanggal pertama terlihat",
+       "Pemakaian awal",
+       "Cara pembuatannya"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "pertama kali",
+      "pemakaian awal"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    }
+   ]
+  },
+  {
+   "title": "Label dan asal-usul",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Pertanyaan tiga: apakah filenya membawa label asal-usul? Sebagian gambar dan video membawa Content Credentials, standar dari C2PA. Itu catatan tentang di mana sebuah file bermula dan apa yang terjadi padanya.",
+     "tag": "PERTANYAAN 3: LABEL",
+     "text": "Apakah ada Content Credentials?",
+     "beats": [
+      "label",
+      "Content Credentials"
+     ],
+     "src": "https://c2pa.org/"
+    },
+    {
+     "v": "stat",
+     "say": "Situs C2PA menggambarkan Content Credentials bekerja seperti label gizi untuk konten digital. Label gizi tidak memberi tahu makanannya enak atau tidak. Ia memberi tahu apa isinya, supaya kamu bisa memutuskan sendiri.",
+     "value": "LABEL",
+     "label": "C2PA menyamakan Content Credentials dengan label gizi",
+     "beats": [
+      "gizi",
+      "isinya"
+     ],
+     "src": "https://c2pa.org/"
+    },
+    {
+     "v": "flow",
+     "say": "C2PA menyebutnya standar terbuka untuk menetapkan asal dan suntingan konten digital. Jadi sebuah label bisa menunjukkan di mana file bermula, suntingan apa yang menyusul, dan apakah catatan itu masih utuh.",
+     "title": "YANG DICATAT LABEL",
+     "nodes": [
+      "Di mana bermula",
+      "Suntingan apa saja",
+      "Catatan masih utuh?"
+     ],
+     "caption": "Asal, suntingan, keutuhan",
+     "beats": [
+      "asal",
+      "suntingan",
+      "utuh"
+     ],
+     "src": "https://c2pa.org/"
+    },
+    {
+     "v": "points",
+     "say": "Bagaimana mengecek satu label? Buka situs resmi C2PA. Pakai alat yang bisa membaca Content Credentials. Baca riwayat yang ditampilkannya. Dan lihat apakah catatannya menyatakan masih utuh. Kalau tak ada yang muncul, itu belum akhir ceritanya.",
+     "title": "CARA MENGECEK LABEL",
+     "items": [
+      "Mulai dari situs resmi C2PA",
+      "Pakai alat pembaca credentials",
+      "Baca riwayat yang tampil",
+      "Cek catatan masih utuh"
+     ],
+     "beats": [
+      "resmi",
+      "riwayat"
+     ],
+     "src": "https://c2pa.org/"
+    },
+    {
+     "v": "compare",
+     "say": "Pahami apa yang ditunjukkan label yang sah. Penjelasan C2PA menyebut verifikasi memeriksa bahwa catatan itu terbentuk dengan benar, tak diutak-atik, dan berasal dari penanda tangan yang dikenal. Verifikasi tidak menilai apakah pernyataannya benar.",
+     "title": "YANG DICEK",
+     "left": {
+      "title": "Label sah menunjukkan",
+      "items": [
+       "Catatan terbentuk benar",
+       "Tak diutak-atik",
+       "Penanda tangan dikenal"
+      ]
+     },
+     "right": {
+      "title": "Tidak bisa menjamin",
+      "items": [
+       "Klaimnya benar",
+       "Keterangan sesuai",
+       "Disinformasi selesai"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "terbentuk dengan benar",
+      "benar"
+     ],
+     "src": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf"
+    }
+   ]
+  },
+  {
+   "title": "Lebih dalam",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Sekarang batas yang paling penting. FAQ C2PA menyebut credentials biasanya tertanam di dalam file, tetapi bisa dipisahkan. Metadata bisa terhapus tak sengaja maupun sengaja.",
+     "value": "TERPISAH",
+     "label": "credentials bisa terhapus, sengaja atau tidak",
+     "beats": [
+      "dipisahkan",
+      "terhapus"
+     ],
+     "src": "https://c2pa.org/faq",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Lalu apa arti label yang hilang? Menurut pembacaan kami atas FAQ itu: hampir tidak ada. File tanpa label belum terbukti palsu, dan belum terbukti asli. Ia hanya tak berlabel.",
+     "tag": "PEMBACAAN KAMI",
+     "text": "Tanpa label tidak membuktikan apa-apa.",
+     "beats": [
+      "hilang",
+      "tak berlabel"
+     ],
+     "src": "https://c2pa.org/faq",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "FAQ itu menjelaskan jalan kembali. Soft binding, seperti tanda air tak kasatmata atau sidik jari, bisa membantu menemukan kembali credential setelah dihapus. Pemulihan bisa membantu, tapi jangan terlalu mengandalkannya.",
+     "title": "PULIHKAN LABEL HILANG",
+     "nodes": [
+      "Credential terhapus",
+      "Tanda air atau sidik jari",
+      "Catatan ditemukan lagi"
+     ],
+     "caption": "Pemulihan bisa membantu, tak selalu",
+     "beats": [
+      "dihapus",
+      "pemulihan"
+     ],
+     "src": "https://c2pa.org/faq",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Halaman bantuan Google sendiri menambahkan peringatan. Rincian kredit dan jenis sumber bisa diubah dengan alat pembuat dan penyunting gambar. Jadi bahkan label di dalam About this image perlu sumber kedua.",
+     "tag": "BANTUAN ABOUT THIS IMAGE",
+     "text": "Metadata bisa diubah dengan alat penyunting.",
+     "beats": [
+      "peringatan",
+      "diubah"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Bagaimana dengan wajah? Proyek Detect Fakes dari MIT mendaftar sejumlah isyarat. Apakah kedipannya tampak normal? Apakah silau pada kacamata bergerak dengan benar? Apakah bibir cocok dengan kata-katanya? Apakah bayangan di sekitar mata masuk akal?",
+     "title": "ISYARAT WAJAH DARI MIT",
+     "items": [
+      "Kedipan tampak normal?",
+      "Silau kacamata bergerak benar?",
+      "Bibir cocok dengan kata?",
+      "Bayangan mata masuk akal?"
+     ],
+     "beats": [
+      "kedipannya",
+      "silau",
+      "bibir"
+     ],
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Tapi halaman yang sama blak-blakan soal batasnya. Isinya menyatakan tidak ada satu tanda pasti pun dari sebuah pemalsuan, dan deepfake berkualitas tinggi tidak mudah dikenali. Isyarat hanyalah petunjuk, bukan ujian.",
+     "tag": "BATAS DARI MIT",
+     "text": "Tidak ada satu tanda pasti pun.",
+     "beats": [
+      "blak-blakan",
+      "petunjuk"
+     ],
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Ini ringkasan yang jujur. Tak satu pun alat di video ini pasti. Masing-masing memberi petunjuk, bukti kecil, atau catatan. Penjelasan C2PA sendiri menyebut standarnya tidak menyelesaikan disinformasi seorang diri.",
+     "value": "PETUNJUK",
+     "label": "tak ada alat yang pasti, jadi gabungkan",
+     "beats": [
+      "pasti",
+      "disinformasi"
+     ],
+     "src": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Jeda sebelum membagikan",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Pertanyaan empat: bisakah ini menunggu? Kecepatan membantu pemalsuan menyebar. Klip yang mengguncang perasaan justru klip yang perlu kamu tahan 10 menit sambil melakukan pengecekan. Sepuluh itu saran kami sendiri, bukan aturan.",
+     "value": "10 MENIT",
+     "label": "jeda yang kami sarankan: asumsi, bukan aturan",
+     "beats": [
+      "menunggu",
+      "Sepuluh"
+     ],
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+    },
+    {
+     "v": "flow",
+     "say": "Ini seluruh rutinitasnya, dan makan waktu sekitar dua menit. Telusuri sumbernya. Cari gambarnya. Cek labelnya. Lalu putuskan, dengan ketiga petunjuk di depanmu, bukan sekadar perasaan. Pengecekan tenang mengalahkan reaksi cepat.",
+     "title": "RUTINITAS 2 MENIT",
+     "nodes": [
+      "Telusuri sumbernya",
+      "Cari gambarnya",
+      "Cek labelnya"
+     ],
+     "caption": "Lalu putuskan",
+     "beats": [
+      "Telusuri",
+      "Cari",
+      "label"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "compare",
+     "say": "Kapan sebaiknya dibagikan, kapan ditahan? Bagikan kalau sumbernya jelas dan salinan awalnya sejalan. Tahan kalau tak ada sumber, muncul salinan yang lebih lama, atau hanya keterangan yang menopang klip itu.",
+     "title": "BAGIKAN ATAU TAHAN",
+     "left": {
+      "title": "Bagikan kalau",
+      "items": [
+       "Sumber jelas",
+       "Salinan awal sejalan",
+       "Label terverifikasi"
+      ]
+     },
+     "right": {
+      "title": "Tahan kalau",
+      "items": [
+       "Tak ada sumber",
+       "Muncul salinan lebih lama",
+       "Hanya keterangan yang menopang"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Bagikan",
+      "tahan"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "points",
+     "say": "Kamu tidak harus memilih antara membagikan dan diam. Minta tautan aslinya. Kirim klipnya secara pribadi ke teman yang paham topiknya. Katakan bahwa ini belum terverifikasi. Laporkan kalau berpotensi mencelakai seseorang.",
+     "title": "ALIH-ALIH MEMBAGIKAN",
+     "items": [
+      "Minta tautan aslinya",
+      "Tanya teman secara pribadi",
+      "Katakan: belum terverifikasi",
+      "Laporkan kalau merugikan"
+     ],
+     "beats": [
+      "tautan",
+      "pribadi",
+      "terverifikasi"
+     ],
+     "src": "https://www.ic3.gov/PSA/2023/PSA230605"
+    }
+   ]
+  },
+  {
+   "title": "Ringkasan",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Untuk merangkum. Telusuri sumber sebelum menelaah piksel. Cari dengan gambarnya sendiri. Carilah label asal-usul, tapi ketahuilah bahwa tak adanya label belum membuktikan banyak. Dan beri jeda sebelum membagikan.",
+     "title": "RINGKASAN",
+     "items": [
+      "Telusuri sumber dulu",
+      "Cari dengan gambarnya",
+      "Cek labelnya",
+      "Jeda sebelum membagikan"
+     ],
+     "beats": [
+      "sumber",
+      "label"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "flow",
+     "say": "Ingat urutannya, karena urutan itulah triknya. Konteks dulu, lalu pencarian gambar, lalu label, dan isyarat visual paling akhir. Piksel adalah petunjuk terlemah, jadi ditaruh di ujung.",
+     "title": "URUTAN PEMAKAIAN",
+     "nodes": [
+      "Konteks dan sumber",
+      "Cari gambar dan label",
+      "Isyarat visual terakhir"
+     ],
+     "caption": "Petunjuk terlemah paling akhir",
+     "beats": [
+      "urutan",
+      "akhir"
+     ],
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+    },
+    {
+     "v": "points",
+     "say": "Jadi, siapa yang pertama mengunggah klip itu? Sekarang kamu bisa mencari tahu, dan tak perlu keahlian khusus. Coba hari ini: pilih satu klip yang kamu lihat, cari lewat gambarnya, temukan salinan paling awal, dan tunggu sebelum membagikan.",
+     "title": "COBA SEKARANG",
+     "items": [
+      "Pilih satu klip yang kamu lihat",
+      "Cari lewat gambarnya",
+      "Temukan salinan paling awal",
+      "Tunggu sebelum membagikan"
+     ],
+     "beats": [
+      "klip",
+      "paling awal"
+     ],
+     "src": "https://support.google.com/websearch/answer/1325808"
+    }
+   ]
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "calculation",
+  "runnable_code",
+  "pitfalls",
+  "comparison_table",
+  "decision_framework"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Angka yang ditandai asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://support.google.com/websearch/answer/14177408",
+   "verified": "2026-12-06",
+   "claim": "About this image: pertama terlihat, pemakaian awal, cara dibuat atau disunting, metadata bisa diubah, hanya di beberapa wilayah"
+  },
+  {
+   "url": "https://support.google.com/websearch/answer/1325808",
+   "verified": "2026-12-06",
+   "claim": "Cari lewat gambar: unggah, seret, tempel tautan, klik kanan di Chrome; hasil menampilkan situs dengan gambar yang sama atau serupa"
+  },
+  {
+   "url": "https://c2pa.org/",
+   "verified": "2026-12-06",
+   "claim": "C2PA: standar terbuka untuk asal dan suntingan, Content Credentials seperti label gizi"
+  },
+  {
+   "url": "https://c2pa.org/faq",
+   "verified": "2026-12-06",
+   "claim": "FAQ C2PA: credentials bisa dipisahkan, soft binding bisa memulihkannya, modifikasi apa pun memutus tautan, tanpa atribusi ke orang dalam spesifikasi inti"
+  },
+  {
+   "url": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf",
+   "verified": "2026-12-06",
+   "claim": "Penjelasan C2PA: memeriksa terbentuk benar, tak diutak-atik, penanda tangan terpercaya; tanpa penilaian nilai; bukan obat mujarab disinformasi"
+  },
+  {
+   "url": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+   "verified": "2026-12-06",
+   "claim": "MIT Media Lab Detect Fakes: tak ada satu tanda pasti, delapan isyarat, deepfake berkualitas tinggi sulit dikenali"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2023/PSA230605",
+   "verified": "2026-12-06",
+   "claim": "PSA FBI: pertimbangkan mesin pencari gambar terbalik"
+  }
+ ],
+ "native_review": false
+}
