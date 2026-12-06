@@ -119,9 +119,14 @@ def s_stat(c, sc, u):
     a = A(sc, u, 0, 0); x0, x1, y0, y1 = 360, W - 360, 230, 620
     c.box(x0, y0, x1, y1, C["cyan"], a, fill=(12, 20, 38), r=30, name="card", ticks=True)
     c.text("● LIVE", x0 + 36, y0 + 28, font(34, True, True), C["green"], a, glow=False, name="live", parent="card")
-    f = fit_font(c.d, sc["value"], int(120 + 120 * a), x1 - x0 - 80, True, True)
+    top = y0 + 28 + 44                                   # below the LIVE chip: tall Devanagari ink (CI fonts) used to be pushed up into it
+    size = int(120 + 120 * a)
+    while True:
+        f = fit_font(c.d, sc["value"], size, x1 - x0 - 80, True, True); bb = c.d.textbbox((0, 0), sc["value"], font=f)
+        if bb[3] - bb[1] <= y1 - 12 - top or size <= 48: break
+        size -= 8
     h = tw(c.d, sc["value"], f)[1]
-    vy = min(y0 + (y1 - y0) / 2 - h / 2 + 6, y1 - 12 - c.d.textbbox((0, 0), sc["value"], font=f)[3])   # tall script faces (CJK) sit low: keep the ink inside the card
+    vy = max(top - bb[1], min(y0 + (y1 - y0) / 2 - h / 2 + 6, y1 - 12 - bb[3]))   # tall script faces (CJK) sit low: keep the ink inside the card
     c.text(sc["value"], W / 2, vy, f, C["cyan"], min(1, a * 1.5), "c", name="value", parent="card")
     f, ls, _ = fit_wrap(c, sc["label"], (48, 42, 36), W - 2 * MX - 300, 2)
     h = 36 + 58 * len(ls); a2 = A(sc, u, 1, 1)
