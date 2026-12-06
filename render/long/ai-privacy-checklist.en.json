@@ -1,0 +1,755 @@
+{
+ "outro": {
+  "takeaway": "Chats can be stored, read and trained on.",
+  "action": "Switch training off, use temporary chat.",
+  "next": "Why does AI make things up?"
+ },
+ "lang": "en",
+ "tts": "auto",
+ "series": "AI STEP BY STEP",
+ "ep": "LONG 12",
+ "title": "What to paste into an AI chatbot: where chats go and a 5 item checklist",
+ "thumb": {
+  "line1": "PASTE WHAT?",
+  "line2": "5 ITEM CHECKLIST",
+  "badge": "!",
+  "tag": "AI PRIVACY"
+ },
+ "chapters": [
+  {
+   "title": "Intro",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "You pasted 1 contract into a chatbot. Where did it go? By the end, you'll have two switches to check and a 5 item checklist.",
+     "lines": [
+      "PASTED A CONTRACT",
+      "INTO A CHATBOT?"
+     ],
+     "tag": "AI PRIVACY CHECKLIST",
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "terminal",
+     "say": "An assumed example. The assistant asks for the full text, so you paste all of it. Names, prices and a home address, all in one chat box. It feels like a private conversation, but it is not a private note.",
+     "title": "ONE PASTE",
+     "nodes": [
+      "Names",
+      "Prices",
+      "Address"
+     ],
+     "caption": "One click on Send",
+     "beats": [
+      "names",
+      "prices",
+      "address"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "> Paste the whole contract here"
+       },
+       {
+        "out": "[names of both parties]"
+       },
+       {
+        "out": "[prices, home address]"
+       },
+       {
+        "out": "→ Send"
+       }
+      ]
+     },
+     "src": "https://support.google.com/gemini/answer/13594961"
+    }
+   ]
+  },
+  {
+   "title": "Where your chats can go",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "A chat is not a private note. Depending on the product and your settings, the provider may store it, let people read a sample, or use it to train future models.",
+     "title": "THREE THINGS CAN HAPPEN",
+     "items": [
+      "It is stored",
+      "A sample gets read",
+      "It trains models"
+     ],
+     "beats": [
+      "stored",
+      "read",
+      "train"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "quote",
+     "say": "OpenAI's help page says that on individual plans, your content may be used to train its models. If you don't want that, you need to opt out yourself. It is not a one time choice you make at signup.",
+     "tag": "OPENAI HELP PAGE",
+     "text": "Individual plans: may train, unless you opt out.",
+     "beats": [
+      "individual",
+      "opt out"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "compare",
+     "say": "Not every plan is the same. The same page says business, enterprise and API content is not used to improve models by default. Personal plans work differently, so the account you are logged into matters.",
+     "title": "SAME CHATBOT, DIFFERENT RULES",
+     "left": {
+      "title": "Personal plans",
+      "items": [
+       "May train models",
+       "You opt out",
+       "Check the setting"
+      ]
+     },
+     "right": {
+      "title": "Business and API",
+      "items": [
+       "Not used by default",
+       "Set by the contract",
+       "Ask your admin"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Personal",
+      "Business"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "stat",
+     "say": "Google's page is blunt about humans. Reviewers, including trained service providers, read a subset of chats. Don't enter anything you wouldn't want them to see.",
+     "value": "REAL PEOPLE",
+     "label": "may read a subset of chats",
+     "beats": [
+      "Reviewers",
+      "read"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "quote",
+     "say": "Claude's privacy center says chats may be used for training if the Model Improvement setting is on, or if a chat is flagged for safety review.",
+     "tag": "CLAUDE PRIVACY CENTER",
+     "text": "Two paths in: the setting is on, or a safety flag.",
+     "beats": [
+      "setting",
+      "flagged"
+     ],
+     "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
+    },
+    {
+     "v": "flow",
+     "say": "So the path of a pasted chunk looks like this. You paste, it is stored, and your settings decide the rest. Each provider names its settings differently, and the screens change often.",
+     "title": "THE PATH OF A PASTE",
+     "nodes": [
+      "You paste",
+      "It is stored",
+      "Settings decide"
+     ],
+     "caption": "Open your provider's page",
+     "beats": [
+      "paste",
+      "stored",
+      "settings"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "terminal",
+     "say": "To check for yourself, open the privacy page of the provider you use. Search for three words: training, history and retention. Write the three answers down on paper.",
+     "title": "CHECK IT WITH 3 WORDS",
+     "nodes": [
+      "Training",
+      "History",
+      "Humans"
+     ],
+     "caption": "Three questions, three answers",
+     "beats": [
+      "training",
+      "history",
+      "humans"
+     ],
+     "term": {
+      "title": "search the provider page",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "1. training: on or off?"
+       },
+       {
+        "out": "2. history: kept for how long?"
+       },
+       {
+        "out": "3. humans: does anyone read it?"
+       }
+      ]
+     },
+     "src": "https://support.google.com/gemini/answer/13594961"
+    }
+   ]
+  },
+  {
+   "title": "The two switches",
+   "scenes": [
+    {
+     "v": "terminal",
+     "say": "Switch one: turn training off. In ChatGPT, open Settings, then Data controls, and turn off Improve the model for everyone. Menu names can change, so check the provider page.",
+     "title": "SWITCH 1: TRAINING OFF",
+     "nodes": [
+      "Open Settings",
+      "Data controls",
+      "Turn it off"
+     ],
+     "caption": "Menus change: check the page",
+     "beats": [
+      "Settings",
+      "Data controls",
+      "off"
+     ],
+     "term": {
+      "title": "path from the help page",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Settings"
+       },
+       {
+        "out": "  → Data controls"
+       },
+       {
+        "out": "    Improve the model for everyone: Off"
+       }
+      ]
+     },
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "points",
+     "say": "Switch two is the temporary chat, and it takes one click. OpenAI says a temporary chat stays out of your history, creates no memories, and is not used to improve models while it stays temporary.",
+     "title": "SWITCH 2: TEMPORARY CHAT",
+     "items": [
+      "Not in history",
+      "No new memories",
+      "Not used to train"
+     ],
+     "beats": [
+      "history",
+      "memories",
+      "train"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    },
+    {
+     "v": "compare",
+     "say": "Other providers have the same idea under other names, and you should look for it before a sensitive chat. Claude calls it an incognito chat and says it is never used to improve Claude. Gemini says its temporary chats are not used for training. Names and menus differ, so look in each app.",
+     "title": "SAME IDEA, OTHER NAMES",
+     "left": {
+      "title": "Claude",
+      "items": [
+       "Incognito chat",
+       "Not used to improve",
+       "Find it in the app"
+      ]
+     },
+     "right": {
+      "title": "Gemini",
+      "items": [
+       "Temporary Chat",
+       "Not used to train",
+       "Find it in the app"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "incognito",
+      "temporary"
+     ],
+     "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
+    },
+    {
+     "v": "stat",
+     "say": "But temporary does not mean invisible. OpenAI says it may keep a copy for a limited time for safety reasons. Gemini also keeps temporary chats with your account for a while.",
+     "value": "TEMPORARY IS NOT INVISIBLE",
+     "label": "may still be kept a while for safety",
+     "beats": [
+      "invisible",
+      "safety"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    },
+    {
+     "v": "flow",
+     "say": "So how do you choose? First ask yourself: is this sensitive? If yes, use a temporary chat and remove the names. If it is work, ask your admin. If it is public text, a normal chat is fine.",
+     "title": "A QUICK 3 WAY CHOICE",
+     "nodes": [
+      "Sensitive: temporary chat",
+      "Work file: ask your admin",
+      "Public text: normal chat"
+     ],
+     "caption": "Our own rule of thumb",
+     "beats": [
+      "sensitive",
+      "work",
+      "public"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    }
+   ]
+  },
+  {
+   "title": "Go deeper: the fine print",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Thumbs up and down hide a catch. OpenAI says feedback can still send the whole conversation for training, even if you turned the setting off.",
+     "tag": "THE FEEDBACK CATCH",
+     "text": "One thumbs click can override your choice.",
+     "beats": [
+      "feedback",
+      "whole"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Claude's page says feedback is de-linked from your user ID but may still be used for training. Pressing a feedback button is a sharing decision, so make it on purpose.",
+     "value": "FEEDBACK",
+     "label": "de-linked from your ID, may still train",
+     "beats": [
+      "feedback",
+      "sharing"
+     ],
+     "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Saving a temporary chat changes the rules too. OpenAI says that once you save it, your model improvement setting applies again.",
+     "title": "SAVING CHANGES THE RULES",
+     "left": {
+      "title": "While temporary",
+      "items": [
+       "Not in history",
+       "Not used to train",
+       "No new memories"
+      ]
+     },
+     "right": {
+      "title": "After you save",
+      "items": [
+       "Becomes a normal chat",
+       "Your setting applies",
+       "Shows in history"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "save",
+      "normal"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "What about connectors? Claude's page says raw content from connectors is excluded, unless you copy it into your chat yourself. The paste is the decision.",
+     "title": "THE PASTE IS THE LEAK POINT",
+     "items": [
+      "Connector data: excluded",
+      "Copied into chat: counts",
+      "Your paste is the choice"
+     ],
+     "beats": [
+      "connectors",
+      "copy",
+      "paste"
+     ],
+     "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "A switch is not a time machine. Google's page says turning training off stops future chats from being used. For chats already sent, read the provider page.",
+     "value": "FUTURE",
+     "label": "a switch covers new chats only",
+     "beats": [
+      "future",
+      "sent"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "An honest note: this is not legal advice, and policies change. Treat every detail here as a reason to open the provider page, not a replacement for it. Check the date on the page, too.",
+     "tag": "LIMITS OF THIS VIDEO",
+     "text": "Policies change. Check the provider page.",
+     "beats": [
+      "legal",
+      "change"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "On retention, Google's page says chats that reviewers looked at can be kept even after you delete them. Turning history off does not erase everything at once either.",
+     "value": "DELETE IS NOT THE END",
+     "label": "a reviewed chat can outlive your delete",
+     "beats": [
+      "delete",
+      "kept"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "The 5 item checklist",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Here is the checklist. Five things to keep out of a chatbot, plus one habit: swap real details for placeholders. Let's go one by one, and keep it simple. Each item takes about ten seconds to remember.",
+     "title": "5 ITEMS AND 1 HABIT",
+     "nodes": [
+      "Secrets and codes",
+      "IDs and money",
+      "Other people's data"
+     ],
+     "caption": "Last two: work files, health",
+     "beats": [
+      "Five",
+      "habit"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "points",
+     "say": "One: secrets. Passwords, API keys, one time codes and wallet recovery phrases. A chatbot never needs them to help you. If one lands in a chat anyway, treat it as exposed and change it right away.",
+     "title": "ITEM 1: SECRETS",
+     "items": [
+      "Passwords",
+      "API keys",
+      "One time codes",
+      "Wallet recovery phrases"
+     ],
+     "beats": [
+      "Passwords",
+      "keys",
+      "codes",
+      "recovery"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "points",
+     "say": "Two: identity and money. National ID numbers, passport numbers, card numbers and bank account numbers. No writing, coding or planning task needs them, so there is no good reason to share them.",
+     "title": "ITEM 2: IDS AND MONEY",
+     "items": [
+      "National ID number",
+      "Passport number",
+      "Card number",
+      "Bank account number"
+     ],
+     "beats": [
+      "ID",
+      "Passport",
+      "Card",
+      "account"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "compare",
+     "say": "Three: other people's data. A friend's message, a client file, a patient detail. They did not agree to it, so use a made up example instead.",
+     "title": "ITEM 3: OTHER PEOPLE'S DATA",
+     "left": {
+      "title": "Fine to paste",
+      "items": [
+       "Your own text",
+       "A made up example",
+       "A draft, names removed"
+      ]
+     },
+     "right": {
+      "title": "Keep out",
+      "items": [
+       "A friend's message",
+       "A client file",
+       "A patient detail"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "other",
+      "made up"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "terminal",
+     "say": "Four: work files. Contracts, unreleased code, internal documents. Before you paste, ask yourself three questions, and check which tool your employer allows.",
+     "title": "ITEM 4: WORK FILES",
+     "nodes": [
+      "Public?",
+      "Allowed?",
+      "Names out?"
+     ],
+     "caption": "One 'no' means stop",
+     "beats": [
+      "public",
+      "allows",
+      "remove"
+     ],
+     "term": {
+      "title": "three questions before pasting",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "1. Is this file already public?"
+       },
+       {
+        "out": "2. Does my employer allow this tool?"
+       },
+       {
+        "out": "3. Did I remove the names?"
+       }
+      ]
+     },
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "points",
+     "say": "Five: health and legal details tied to your name. If you need to ask, drop the name, the birth date and the address, and remember a chatbot does not replace a doctor or a lawyer.",
+     "title": "ITEM 5: HEALTH AND LEGAL",
+     "items": [
+      "Records with your name",
+      "Birth date",
+      "Case details",
+      "Ask with names removed"
+     ],
+     "beats": [
+      "health",
+      "legal",
+      "name"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "compare",
+     "say": "Now the habit: swap real details for placeholders before you paste. The chatbot can still fix the structure and wording, and the real names stay with you.",
+     "title": "THE HABIT: PLACEHOLDERS",
+     "left": {
+      "title": "Before",
+      "items": [
+       "Dear Ms. Tran",
+       "Invoice 4471",
+       "A real home address"
+      ]
+     },
+     "right": {
+      "title": "After",
+      "items": [
+       "Dear [CLIENT]",
+       "Invoice [NUMBER]",
+       "[ADDRESS]"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "Before",
+      "After"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "points",
+     "say": "Add our own 10 second test before every paste. It is a habit, not a rule from any provider. If a stranger read this, would I be fine? If it got out, who would be affected? Could I use a placeholder instead?",
+     "title": "THE 10 SECOND TEST",
+     "items": [
+      "Stranger reads it: am I fine?",
+      "If it got out, who is hit?",
+      "Could a placeholder do it?"
+     ],
+     "beats": [
+      "stranger",
+      "got out",
+      "placeholder"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "terminal",
+     "say": "Here is a cleaned up prompt. Instead of pasting the whole email, you write: make this letter more polite, then paste the version with blanks. Fill the real names back in afterwards, on your own machine.",
+     "title": "A CLEANED PROMPT",
+     "nodes": [
+      "Write the ask",
+      "Paste the blanks",
+      "Fill names later"
+     ],
+     "caption": "The bot fixes wording, real names stay with you",
+     "beats": [
+      "letter",
+      "blanks"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "Make this letter more polite:"
+       },
+       {
+        "out": "Dear [CLIENT], invoice [NUMBER] from [COMPANY]"
+       },
+       {
+        "out": "→ fill real names in later, on your device"
+       }
+      ]
+     },
+     "src": "https://support.google.com/gemini/answer/13594961"
+    }
+   ]
+  },
+  {
+   "title": "Do this today",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Do this today, an assumed 10 minutes. Open your data settings, turn training off, and use a temporary chat for anything sensitive. Then tell one friend or coworker to do the same.",
+     "title": "10 MINUTES TODAY",
+     "nodes": [
+      "Open data settings",
+      "Turn training off",
+      "Temporary chat for sensitive things"
+     ],
+     "caption": "The minutes are our assumption",
+     "beats": [
+      "settings",
+      "off",
+      "temporary"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "compare",
+     "say": "Two groups of habits. The helpful ones: check your settings, use temporary chat, swap names for blanks. The risky ones: paste first and think later, click feedback freely, and use a personal account for work.",
+     "title": "HELPFUL AND RISKY HABITS",
+     "left": {
+      "title": "Helpful habits",
+      "items": [
+       "Check your settings",
+       "Temporary chat",
+       "Names swapped for blanks"
+      ]
+     },
+     "right": {
+      "title": "Risky habits",
+      "items": [
+       "Paste first, think later",
+       "Free feedback clicks",
+       "Personal account for work"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "helpful",
+      "risky"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "points",
+     "say": "And your work account? Business plans have different defaults. Ask your admin before you paste anything from work. If nobody can answer, treat the chat as public.",
+     "title": "YOUR WORK ACCOUNT",
+     "items": [
+      "Defaults differ from personal",
+      "Ask your admin",
+      "Unsure means don't paste"
+     ],
+     "beats": [
+      "Business",
+      "admin"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "flow",
+     "say": "To recap. Chats can be stored, sampled by reviewers and used for training. Two switches help, and five things stay out of the chat box.",
+     "title": "RECAP",
+     "nodes": [
+      "Stored, read, trained on",
+      "Two switches",
+      "Five things stay out"
+     ],
+     "caption": "Check your provider's page",
+     "beats": [
+      "stored",
+      "switches",
+      "five"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "points",
+     "say": "So where did that contract go? Maybe stored, maybe read, maybe trained on. Now you can check. Try this now: open one chatbot's data settings and flip the switch.",
+     "title": "TRY THIS NOW",
+     "items": [
+      "Open data settings",
+      "Turn training off",
+      "Try a temporary chat",
+      "Swap names for placeholders"
+     ],
+     "beats": [
+      "contract",
+      "check",
+      "switch"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    }
+   ]
+  }
+ ],
+ "format": "teardown",
+ "value_types": [
+  "decision_framework",
+  "pitfalls",
+  "runnable_code",
+  "checklist"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Figures marked as assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "OpenAI: individual plans may train, how to opt out, feedback caveat, business and API defaults"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+   "verified": "2026-12-06",
+   "claim": "OpenAI: temporary chats not in history or training while temporary; saving applies your setting"
+  },
+  {
+   "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+   "verified": "2026-12-06",
+   "claim": "Claude: Model Improvement setting, incognito chats, safety flags, feedback, connectors"
+  },
+  {
+   "url": "https://support.google.com/gemini/answer/13594961",
+   "verified": "2026-12-06",
+   "claim": "Gemini: reviewers read a subset, temporary chats, turning training off covers future chats"
+  }
+ ],
+ "native_review": false
+}

@@ -1,0 +1,755 @@
+{
+ "outro": {
+  "takeaway": "Chat có thể được lưu, đọc và dùng huấn luyện.",
+  "action": "Tắt huấn luyện, dùng chat tạm thời.",
+  "next": "Hỏi 1 chatbot: vì sao AI bịa?"
+ },
+ "lang": "vi",
+ "tts": "auto",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "DÀI 12",
+ "title": "Dán gì vào chatbot AI? Chat đi đâu và danh sách 5 mục",
+ "thumb": {
+  "line1": "DÁN GÌ VÀO AI?",
+  "line2": "5 MỤC CẦN NHỚ",
+  "badge": "!",
+  "tag": "QUYỀN RIÊNG TƯ AI"
+ },
+ "chapters": [
+  {
+   "title": "Mở đầu",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Bạn vừa dán 1 hợp đồng vào chatbot. Nó đã đi đâu? Cuối video, bạn có hai công tắc cần bật và một danh sách 5 mục.",
+     "lines": [
+      "DÁN HỢP ĐỒNG",
+      "VÀO CHATBOT?"
+     ],
+     "tag": "QUYỀN RIÊNG TƯ KHI DÙNG AI",
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "terminal",
+     "say": "Một ví dụ giả định. Trợ lý hỏi bạn văn bản đầy đủ, và bạn dán hết. Có tên người, giá tiền, địa chỉ nhà, tất cả trong một khung chat.",
+     "title": "MỘT LẦN DÁN",
+     "nodes": [
+      "Tên",
+      "Giá tiền",
+      "Địa chỉ"
+     ],
+     "caption": "Một cú bấm Gửi là xong",
+     "beats": [
+      "tên",
+      "giá",
+      "địa chỉ"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "> Dán toàn bộ hợp đồng vào đây"
+       },
+       {
+        "out": "[tên hai bên ký]"
+       },
+       {
+        "out": "[giá tiền, địa chỉ nhà]"
+       },
+       {
+        "out": "→ Gửi"
+       }
+      ]
+     },
+     "src": "https://support.google.com/gemini/answer/13594961"
+    }
+   ]
+  },
+  {
+   "title": "Cuộc trò chuyện đi đâu",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Một cuộc trò chuyện không phải ghi chú riêng tư. Tùy sản phẩm và cài đặt, nhà cung cấp có thể lưu nó. Họ có thể cho người đọc một phần mẫu. Hoặc dùng nó để huấn luyện mô hình sau này.",
+     "title": "BA ĐIỀU CÓ THỂ XẢY RA",
+     "items": [
+      "Được lưu lại",
+      "Người đọc một phần mẫu",
+      "Dùng để huấn luyện"
+     ],
+     "beats": [
+      "lưu",
+      "đọc",
+      "huấn luyện"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "quote",
+     "say": "Trang trợ giúp của OpenAI nói: với gói cá nhân, nội dung của bạn có thể được dùng để huấn luyện mô hình. Nếu không muốn, bạn phải tự tắt. Đây không phải lựa chọn một lần lúc đăng ký.",
+     "tag": "TRANG TRỢ GIÚP OPENAI",
+     "text": "Gói cá nhân: có thể huấn luyện, trừ khi bạn tắt.",
+     "beats": [
+      "gói cá nhân",
+      "tắt"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "compare",
+     "say": "Không phải gói nào cũng giống nhau. Cũng trang đó nói nội dung từ gói doanh nghiệp và API không được dùng để cải thiện mô hình theo mặc định. Gói cá nhân thì khác.",
+     "title": "CÙNG MỘT CHATBOT, KHÁC LUẬT",
+     "left": {
+      "title": "Gói cá nhân",
+      "items": [
+       "Có thể huấn luyện",
+       "Bạn tự tắt",
+       "Phải xem cài đặt"
+      ]
+     },
+     "right": {
+      "title": "Gói doanh nghiệp, API",
+      "items": [
+       "Mặc định không dùng",
+       "Theo hợp đồng",
+       "Hỏi quản trị viên"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "cá nhân",
+      "doanh nghiệp"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "stat",
+     "say": "Trang của Google thẳng thắn về con người. Người đánh giá, gồm cả nhà cung cấp dịch vụ, đọc một phần các cuộc chat. Đừng nhập thứ bạn không muốn họ thấy.",
+     "value": "NGƯỜI THẬT",
+     "label": "có thể đọc một phần các cuộc chat",
+     "beats": [
+      "người",
+      "đọc"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "quote",
+     "say": "Trung tâm quyền riêng tư của Claude nói: chat có thể dùng để huấn luyện nếu cài đặt Model Improvement đang bật, hoặc nếu cuộc chat bị gắn cờ để xem xét an toàn.",
+     "tag": "TRUNG TÂM QUYỀN RIÊNG TƯ CLAUDE",
+     "text": "Có hai đường vào: cài đặt bật, hoặc bị gắn cờ an toàn.",
+     "beats": [
+      "cài đặt",
+      "gắn cờ"
+     ],
+     "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
+    },
+    {
+     "v": "flow",
+     "say": "Vậy đường đi của một đoạn dán là thế này. Bạn dán, nó được lưu, và cài đặt của bạn quyết định phần còn lại. Mỗi hãng gọi tên cài đặt khác nhau.",
+     "title": "ĐƯỜNG ĐI CỦA MỘT ĐOẠN DÁN",
+     "nodes": [
+      "Bạn dán",
+      "Được lưu lại",
+      "Cài đặt quyết định"
+     ],
+     "caption": "Hãy mở trang của hãng bạn dùng",
+     "beats": [
+      "dán",
+      "lưu",
+      "cài đặt"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "terminal",
+     "say": "Muốn tự kiểm tra, hãy mở trang quyền riêng tư của hãng bạn dùng. Tìm ba từ khóa: huấn luyện, lịch sử và thời gian lưu giữ. Ghi lại ba câu trả lời ra giấy.",
+     "title": "TỰ KIỂM TRA TRONG 3 TỪ",
+     "nodes": [
+      "Huấn luyện",
+      "Lịch sử",
+      "Con người"
+     ],
+     "caption": "Ba câu hỏi, ba dòng trả lời",
+     "beats": [
+      "huấn luyện",
+      "lịch sử",
+      "người"
+     ],
+     "term": {
+      "title": "tìm trên trang của hãng",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "1. huấn luyện: bật hay tắt?"
+       },
+       {
+        "out": "2. lịch sử: lưu bao lâu?"
+       },
+       {
+        "out": "3. con người: có ai đọc không?"
+       }
+      ]
+     },
+     "src": "https://support.google.com/gemini/answer/13594961"
+    }
+   ]
+  },
+  {
+   "title": "Hai công tắc",
+   "scenes": [
+    {
+     "v": "terminal",
+     "say": "Công tắc một: tắt huấn luyện. Trong ChatGPT, vào Settings, rồi Data controls, và tắt mục Improve the model for everyone. Tên mục có thể đổi, nên hãy xem trang của hãng.",
+     "title": "CÔNG TẮC 1: TẮT HUẤN LUYỆN",
+     "nodes": [
+      "Mở Settings",
+      "Data controls",
+      "Tắt mục đó"
+     ],
+     "caption": "Xem trang hãng, vì tên mục hay đổi",
+     "beats": [
+      "Settings",
+      "Data controls",
+      "tắt"
+     ],
+     "term": {
+      "title": "đường dẫn theo trang trợ giúp",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Settings"
+       },
+       {
+        "out": "  → Data controls"
+       },
+       {
+        "out": "    Improve the model for everyone: Off"
+       }
+      ]
+     },
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "points",
+     "say": "Công tắc hai là chat tạm thời. OpenAI nói chat tạm thời không vào lịch sử và không tạo ký ức. Nó cũng không dùng để cải thiện mô hình khi nó vẫn còn là chat tạm thời.",
+     "title": "CÔNG TẮC 2: CHAT TẠM THỜI",
+     "items": [
+      "Không vào lịch sử",
+      "Không tạo ký ức",
+      "Không dùng để huấn luyện"
+     ],
+     "beats": [
+      "lịch sử",
+      "ký ức",
+      "huấn luyện"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    },
+    {
+     "v": "compare",
+     "say": "Hãng khác có ý tương tự, tên khác. Claude gọi là chat ẩn danh và nói không bao giờ dùng để cải thiện Claude. Gemini nói chat tạm thời không dùng để huấn luyện.",
+     "title": "CÙNG Ý, KHÁC TÊN",
+     "left": {
+      "title": "Claude",
+      "items": [
+       "Chat ẩn danh",
+       "Không dùng để cải thiện",
+       "Tìm trong ứng dụng"
+      ]
+     },
+     "right": {
+      "title": "Gemini",
+      "items": [
+       "Chat tạm thời",
+       "Không dùng để huấn luyện",
+       "Tìm trong ứng dụng"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "ẩn danh",
+      "tạm thời"
+     ],
+     "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
+    },
+    {
+     "v": "stat",
+     "say": "Nhưng tạm thời không có nghĩa là vô hình. OpenAI nói nó có thể giữ một bản sao trong một thời gian giới hạn vì lý do an toàn. Gemini cũng giữ chat tạm thời một thời gian.",
+     "value": "TẠM THỜI KHÔNG PHẢI VÔ HÌNH",
+     "label": "vẫn có thể được giữ một thời gian vì an toàn",
+     "beats": [
+      "vô hình",
+      "an toàn"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    },
+    {
+     "v": "flow",
+     "say": "Vậy chọn thế nào? Hỏi trước: đây có phải thứ nhạy cảm không? Nếu có, dùng chat tạm thời và xóa tên. Nếu là việc công ty, hỏi quản trị viên. Nếu là chữ công khai, chat thường là đủ.",
+     "title": "CHỌN NHANH BẰNG 3 CÂU",
+     "nodes": [
+      "Nhạy cảm: chat tạm thời",
+      "Việc công ty: hỏi quản trị viên",
+      "Chữ công khai: chat thường"
+     ],
+     "caption": "Cách chọn do chúng tôi đề xuất",
+     "beats": [
+      "nhạy cảm",
+      "công ty",
+      "công khai"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    }
+   ]
+  },
+  {
+   "title": "Đi sâu: chi tiết nhỏ",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Nút thích và không thích có một cái bẫy. OpenAI nói phản hồi vẫn có thể gửi cả cuộc trò chuyện để huấn luyện, dù bạn đã tắt cài đặt.",
+     "tag": "CÁI BẪY CỦA NÚT PHẢN HỒI",
+     "text": "Một cú bấm thích có thể ghi đè lựa chọn của bạn.",
+     "beats": [
+      "phản hồi",
+      "cả cuộc"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Trang của Claude cũng nói phản hồi được tách khỏi mã người dùng, nhưng vẫn có thể dùng để huấn luyện. Bấm phản hồi là một quyết định chia sẻ.",
+     "value": "PHẢN HỒI",
+     "label": "tách khỏi mã người dùng, vẫn có thể dùng huấn luyện",
+     "beats": [
+      "phản hồi",
+      "chia sẻ"
+     ],
+     "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Lưu một chat tạm thời cũng đổi luật. OpenAI nói nếu bạn lưu nó, cài đặt cải thiện mô hình của bạn lại có hiệu lực.",
+     "title": "LƯU LÀ ĐỔI LUẬT",
+     "left": {
+      "title": "Khi còn tạm thời",
+      "items": [
+       "Không vào lịch sử",
+       "Không dùng để huấn luyện",
+       "Chưa có ký ức mới"
+      ]
+     },
+     "right": {
+      "title": "Sau khi bạn lưu",
+      "items": [
+       "Thành chat thường",
+       "Cài đặt của bạn áp dụng",
+       "Hiện trong lịch sử"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "lưu",
+      "thường"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Còn kết nối ngoài thì sao? Claude nói nội dung thô từ các connector bị loại ra, trừ khi bạn tự sao chép vào cuộc chat. Chính việc dán là quyết định.",
+     "title": "DÁN LÀ ĐIỂM RÒ",
+     "items": [
+      "Dữ liệu connector: bị loại",
+      "Tự sao chép vào chat: tính",
+      "Việc dán là lựa chọn của bạn"
+     ],
+     "beats": [
+      "connector",
+      "sao chép",
+      "dán"
+     ],
+     "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Công tắc không phải cỗ máy thời gian. Trang của Google nói tắt huấn luyện chỉ dừng các cuộc chat sau này. Với chat đã gửi, hãy đọc trang của hãng.",
+     "value": "TƯƠNG LAI",
+     "label": "công tắc chỉ bảo vệ các chat sau này",
+     "beats": [
+      "tương lai",
+      "đã gửi"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Một lời nói thật: đây không phải tư vấn pháp lý, và chính sách thay đổi. Mọi chi tiết ở đây là lý do để mở trang của hãng, không thay thế nó.",
+     "tag": "GIỚI HẠN CỦA VIDEO NÀY",
+     "text": "Chính sách đổi. Hãy xem trang hãng.",
+     "beats": [
+      "pháp lý",
+      "đổi"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Về thời gian lưu, trang của Google nói chat đã được người đánh giá xem có thể bị giữ lại, kể cả khi bạn đã xóa. Tắt lịch sử cũng không xóa ngay mọi thứ.",
+     "value": "XÓA KHÔNG PHẢI LÀ HẾT",
+     "label": "chat đã được xem có thể được giữ lại",
+     "beats": [
+      "xóa",
+      "giữ"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Danh sách 5 mục",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Đây là danh sách. Năm thứ không nên dán vào chatbot, cộng thêm một thói quen: thay chi tiết thật bằng chỗ trống. Ta đi từng mục.",
+     "title": "5 MỤC VÀ 1 THÓI QUEN",
+     "nodes": [
+      "Bí mật và mã",
+      "Giấy tờ và tiền",
+      "Dữ liệu người khác"
+     ],
+     "caption": "Hai mục cuối: tệp công việc, sức khỏe",
+     "beats": [
+      "năm",
+      "thói quen"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "points",
+     "say": "Một: bí mật. Mật khẩu, khóa API, mã dùng một lần và cụm khôi phục ví. Nếu lỡ dán, hãy coi nó đã lộ và đổi ngay.",
+     "title": "MỤC 1: MÃ TRUY CẬP",
+     "items": [
+      "Mật khẩu",
+      "Khóa API",
+      "Mã dùng một lần",
+      "Cụm khôi phục ví"
+     ],
+     "beats": [
+      "mật khẩu",
+      "khóa",
+      "mã",
+      "cụm"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "points",
+     "say": "Hai: giấy tờ và tiền. Số căn cước, số hộ chiếu, số thẻ ngân hàng và số tài khoản. Không có việc nào ở đây cần chúng.",
+     "title": "MỤC 2: GIẤY TỜ VÀ TIỀN",
+     "items": [
+      "Số căn cước",
+      "Số hộ chiếu",
+      "Số thẻ ngân hàng",
+      "Số tài khoản"
+     ],
+     "beats": [
+      "căn cước",
+      "hộ chiếu",
+      "thẻ",
+      "tài khoản"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "compare",
+     "say": "Ba: dữ liệu của người khác. Tin nhắn của bạn bè, hồ sơ khách hàng, thông tin bệnh nhân. Họ chưa đồng ý, nên hãy thay bằng ví dụ giả.",
+     "title": "MỤC 3: DỮ LIỆU NGƯỜI KHÁC",
+     "left": {
+      "title": "Có thể dán",
+      "items": [
+       "Văn bản của chính bạn",
+       "Ví dụ bịa ra",
+       "Bản đã xóa tên"
+      ]
+     },
+     "right": {
+      "title": "Giữ lại, đừng dán",
+      "items": [
+       "Tin nhắn của bạn bè",
+       "Hồ sơ khách hàng",
+       "Chi tiết bệnh nhân"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "người khác",
+      "ví dụ"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "terminal",
+     "say": "Bốn: tệp công việc. Hợp đồng, mã nguồn chưa công bố, tài liệu nội bộ. Trước khi dán, hãy tự hỏi ba câu, và xem công ty cho phép công cụ nào.",
+     "title": "MỤC 4: TỆP CÔNG VIỆC",
+     "nodes": [
+      "Công khai?",
+      "Được phép?",
+      "Đã xóa tên?"
+     ],
+     "caption": "Một câu 'không' là dừng lại",
+     "beats": [
+      "công khai",
+      "cho phép",
+      "xóa"
+     ],
+     "term": {
+      "title": "ba câu hỏi trước khi dán",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "1. Tệp này đã công khai chưa?"
+       },
+       {
+        "out": "2. Công ty cho phép công cụ này?"
+       },
+       {
+        "out": "3. Tôi đã xóa tên chưa?"
+       }
+      ]
+     },
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "points",
+     "say": "Năm: chi tiết sức khỏe và pháp lý gắn với tên bạn. Nếu cần hỏi, hãy bỏ tên và ngày sinh, và nhớ rằng chatbot không thay thế bác sĩ hay luật sư.",
+     "title": "MỤC 5: SỨC KHỎE VÀ PHÁP LÝ",
+     "items": [
+      "Bệnh án có tên",
+      "Ngày sinh",
+      "Chi tiết vụ kiện",
+      "Hỏi mà bỏ tên"
+     ],
+     "beats": [
+      "sức khỏe",
+      "pháp lý",
+      "tên"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "compare",
+     "say": "Còn thói quen: thay chi tiết thật bằng chỗ trống trước khi dán. Chatbot vẫn giúp được bố cục và lời văn, mà bạn không đưa tên thật đi.",
+     "title": "THÓI QUEN: CHỖ TRỐNG",
+     "left": {
+      "title": "Trước khi dán",
+      "items": [
+       "Kính gửi bà Trần",
+       "Hóa đơn số 4471",
+       "Địa chỉ nhà thật"
+      ]
+     },
+     "right": {
+      "title": "Sau khi thay",
+      "items": [
+       "Kính gửi [KHÁCH]",
+       "Hóa đơn số [SỐ]",
+       "[ĐỊA CHỈ]"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "trước",
+      "sau"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "points",
+     "say": "Thêm một bài thử 10 giây của chúng tôi trước mỗi lần dán. Nếu một người lạ đọc được đoạn này, tôi có ổn không? Nếu nó lộ ra, ai bị ảnh hưởng? Tôi có thể thay bằng chỗ trống không?",
+     "title": "BÀI THỬ 10 GIÂY",
+     "items": [
+      "Người lạ đọc, tôi ổn không?",
+      "Nó lộ thì ai bị ảnh hưởng?",
+      "Thay được bằng chỗ trống?"
+     ],
+     "beats": [
+      "người lạ",
+      "lộ",
+      "chỗ trống"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "terminal",
+     "say": "Đây là lời nhắc đã làm sạch. Thay vì dán cả email, bạn viết: hãy sửa lại thư này cho lịch sự hơn, rồi dán bản có chỗ trống. Điền tên thật vào sau, trên máy của bạn.",
+     "title": "LỜI NHẮC ĐÃ LÀM SẠCH",
+     "nodes": [
+      "Viết yêu cầu",
+      "Dán bản trống",
+      "Điền tên sau"
+     ],
+     "caption": "Chatbot sửa lời, tên thật ở lại với bạn",
+     "beats": [
+      "thư",
+      "trống"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "Sửa thư sau cho lịch sự hơn:"
+       },
+       {
+        "out": "Kính gửi [KHÁCH], hóa đơn [SỐ] của [CÔNG TY]"
+       },
+       {
+        "out": "→ điền tên thật sau, trên máy bạn"
+       }
+      ]
+     },
+     "src": "https://support.google.com/gemini/answer/13594961"
+    }
+   ]
+  },
+  {
+   "title": "Làm ngay hôm nay",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Làm ngay hôm nay, giả định mất 10 phút. Mở cài đặt dữ liệu, tắt huấn luyện, và dùng chat tạm thời cho mọi thứ nhạy cảm.",
+     "title": "10 PHÚT HÔM NAY",
+     "nodes": [
+      "Mở cài đặt dữ liệu",
+      "Tắt huấn luyện",
+      "Chat tạm thời cho việc nhạy cảm"
+     ],
+     "caption": "Số phút là giả định của chúng tôi",
+     "beats": [
+      "cài đặt",
+      "tắt",
+      "tạm thời"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "compare",
+     "say": "Hai nhóm thói quen. Nhóm tốt: kiểm tra cài đặt, dùng chat tạm thời, thay tên bằng chỗ trống. Nhóm xấu: dán trước rồi mới nghĩ, bấm phản hồi vô tư, và dùng tài khoản cá nhân cho việc công ty.",
+     "title": "THÓI QUEN TỐT VÀ XẤU",
+     "left": {
+      "title": "Thói quen tốt",
+      "items": [
+       "Kiểm tra cài đặt",
+       "Chat tạm thời",
+       "Thay tên bằng chỗ trống"
+      ]
+     },
+     "right": {
+      "title": "Thói quen xấu",
+      "items": [
+       "Dán rồi mới nghĩ",
+       "Bấm phản hồi vô tư",
+       "Tài khoản cá nhân cho việc công ty"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "tốt",
+      "xấu"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "points",
+     "say": "Còn tài khoản công việc thì sao? Gói doanh nghiệp có mặc định khác. Hãy hỏi quản trị viên trước khi dán bất cứ gì từ chỗ làm.",
+     "title": "TÀI KHOẢN CÔNG VIỆC",
+     "items": [
+      "Mặc định khác gói cá nhân",
+      "Hỏi quản trị viên",
+      "Chưa chắc thì đừng dán"
+     ],
+     "beats": [
+      "doanh nghiệp",
+      "quản trị viên"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "flow",
+     "say": "Tóm lại. Chat có thể được lưu, được đọc một phần mẫu, và được dùng để huấn luyện. Hai công tắc giúp ích, và năm thứ nên ở ngoài khung chat.",
+     "title": "TÓM TẮT",
+     "nodes": [
+      "Lưu, đọc, huấn luyện",
+      "Hai công tắc",
+      "Năm thứ giữ ngoài"
+     ],
+     "caption": "Xem trang của hãng bạn dùng",
+     "beats": [
+      "lưu",
+      "công tắc",
+      "năm"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "points",
+     "say": "Vậy hợp đồng kia đã đi đâu? Có thể được lưu, có thể bị đọc, có thể dùng để huấn luyện. Giờ bạn kiểm tra được. Làm ngay: mở cài đặt dữ liệu của một chatbot và bật công tắc.",
+     "title": "LÀM NGAY",
+     "items": [
+      "Mở cài đặt dữ liệu",
+      "Tắt huấn luyện",
+      "Thử chat tạm thời",
+      "Thay tên bằng chỗ trống"
+     ],
+     "beats": [
+      "hợp đồng",
+      "kiểm tra",
+      "công tắc"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    }
+   ]
+  }
+ ],
+ "format": "teardown",
+ "value_types": [
+  "decision_framework",
+  "pitfalls",
+  "runnable_code",
+  "checklist"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "OpenAI: gói cá nhân có thể huấn luyện, cách tắt, phản hồi, gói doanh nghiệp và API"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+   "verified": "2026-12-06",
+   "claim": "OpenAI: chat tạm thời không vào lịch sử, không huấn luyện khi còn tạm thời; lưu thì áp dụng cài đặt"
+  },
+  {
+   "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+   "verified": "2026-12-06",
+   "claim": "Claude: cài đặt Model Improvement, chat ẩn danh, gắn cờ an toàn, phản hồi, connector"
+  },
+  {
+   "url": "https://support.google.com/gemini/answer/13594961",
+   "verified": "2026-12-06",
+   "claim": "Gemini: người đánh giá đọc một phần chat, chat tạm thời, tắt huấn luyện chỉ áp dụng cho chat sau"
+  }
+ ],
+ "native_review": false
+}

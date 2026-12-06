@@ -1,0 +1,226 @@
+{
+ "outro": {
+  "takeaway": "Chat có thể được lưu và đọc.",
+  "action": "Tắt huấn luyện, dùng chat tạm thời.",
+  "next": "Vì sao AI bịa?"
+ },
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 12",
+ "title": "Dán gì vào chatbot thì an toàn?",
+ "steps": [
+  "VẤN ĐỀ",
+  "CHAT ĐI ĐÂU",
+  "CÔNG TẮC",
+  "DANH SÁCH"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 hợp đồng đã dán",
+    "vào chatbot: đi đâu?"
+   ],
+   "say": "1 hợp đồng đã dán vào chatbot. Nó đi đâu?",
+   "src": "https://support.google.com/gemini/answer/13594961"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "ĐƯỢC LƯU",
+   "sub": "và có thể bị đọc",
+   "say": "Nó có thể được lưu, và một phần có thể bị người đọc.",
+   "src": "https://support.google.com/gemini/answer/13594961"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "HUẤN LUYỆN",
+   "label": "có gói cho chat huấn luyện mô hình",
+   "sub": "Xem trang của hãng",
+   "say": "Có gói còn dùng nó để huấn luyện, trừ khi bạn tắt.",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "CÔNG TẮC NÀO?",
+   "sub": "Hai cái là đủ",
+   "say": "Vậy công tắc nào quan trọng?",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Một: vào cài đặt dữ liệu và tắt huấn luyện.",
+   "sub": "Tên mục có thể đổi",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "caption": "TẮT HUẤN LUYỆN",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Cài đặt → Điều khiển dữ liệu"
+     },
+     {
+      "out": "Cải thiện mô hình: Tắt"
+     }
+    ]
+   }
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Hai: dùng chat tạm thời cho việc nhạy cảm.",
+   "sub": "Theo trang trợ giúp",
+   "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+   "caption": "CHAT TẠM THỜI",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Không vào lịch sử"
+     },
+     {
+      "out": "Không dùng để huấn luyện"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "PHẢN HỒI",
+   "label": "một cú bấm thích có thể chia sẻ chat",
+   "sub": "Dù bạn đã tắt",
+   "say": "Bẫy đây: nút thích vẫn có thể chia sẻ cả chat.",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 THỨ ĐỪNG DÁN",
+   "items": [
+    "Không mật khẩu, khóa",
+    "Không số thẻ, căn cước",
+    "Không hồ sơ người khác"
+   ],
+   "sub": "Một",
+   "say": "Một: không dán mật khẩu hay khóa.",
+   "src": "https://support.google.com/gemini/answer/13594961"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 THỨ ĐỪNG DÁN",
+   "items": [
+    "Không mật khẩu, khóa",
+    "Không số thẻ, căn cước",
+    "Không hồ sơ người khác"
+   ],
+   "sub": "Hai",
+   "say": "Hai: không dán số thẻ hay căn cước.",
+   "src": "https://support.google.com/gemini/answer/13594961"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Cần hỏi gì, hãy thay tên thật bằng chỗ trống.",
+   "sub": "Ví dụ minh họa",
+   "src": "https://support.google.com/gemini/answer/13594961",
+   "caption": "THAY TÊN BẰNG CHỖ TRỐNG",
+   "tone": "orange",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Sửa thư này: Kính gửi [KHÁCH]"
+     },
+     {
+      "out": "tên thật ở lại với bạn"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 THỨ ĐỪNG DÁN",
+   "items": [
+    "Không mật khẩu, khóa",
+    "Không số thẻ, căn cước",
+    "Không hồ sơ người khác"
+   ],
+   "sub": "Ba",
+   "say": "Ba: không dán hồ sơ của người khác.",
+   "src": "https://support.google.com/gemini/answer/13594961"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "TÓM TẮT",
+   "items": [
+    "Chat có thể được lưu",
+    "Tắt huấn luyện",
+    "Chat tạm thời"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại: chat có thể được lưu, nên hãy tắt huấn luyện.",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "LÀM NGAY",
+   "hint": "Mở cài đặt dữ liệu và tắt huấn luyện",
+   "sub": "Tập sau: AI bịa",
+   "say": "Vậy 1 hợp đồng kia đã đi đâu? Có thể đã được lưu. Làm ngay: mở cài đặt dữ liệu.",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  }
+ ],
+ "format": "teardown",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://support.google.com/gemini/answer/13594961",
+   "verified": "2026-12-06",
+   "claim": "Reviewers read a subset of chats; do not enter confidential information"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "Individual plans may train unless opt out; feedback caveat"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+   "verified": "2026-12-06",
+   "claim": "Temporary chats not in history or used for training while temporary"
+  },
+  {
+   "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+   "verified": "2026-12-06",
+   "claim": "Model Improvement setting; incognito chats"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}
