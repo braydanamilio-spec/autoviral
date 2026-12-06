@@ -336,12 +336,11 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Noch eine Rechnung. Bei einem Fenster von 200.000 Tokens belegen 16.000 nur 8 Prozent. Der Rest bleibt für Verlauf, Anweisungen und Antwort.",
-     "label": "20 STÜCKE IM FENSTER",
-     "pct": 8,
-     "color": "green",
-     "caption": "16K von 200K Fenster (Annahme)",
+     "title": "20 STÜCKE IM FENSTER",
+     "value": "8%",
+     "label": "16K von 200K Fenster (Annahme)",
      "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
      "beats": [
       "Der Rest"
@@ -369,12 +368,11 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Anthropic hat das auf mehreren Datensätzen gemessen. Mit normalen Embeddings und 20 Treffern ging die Suche in 5,7 Prozent der Fälle daneben. Also fehlt bei knapp 6 von 100 Versuchen Wichtiges.",
-     "label": "TREFFER BEI 20 STÜCKEN",
-     "pct": 94.3,
-     "color": "yellow",
-     "caption": "Basis-Embeddings: 5,7 % Fehlschläge (Anthropic)",
+     "title": "TREFFER BEI 20 STÜCKEN",
+     "value": "94,3%",
+     "label": "Basis-Embeddings: 5,7 % Fehlschläge (Anthropic)",
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
       "Also"

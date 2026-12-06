@@ -284,17 +284,14 @@
      "layer": "expert"
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "Pour Claude Opus 4.5 sans protection supplémentaire, le taux de réussite des attaques était de 8 %.",
-     "label": "MODÈLE SEUL",
-     "pct": 8,
-     "color": "red",
-     "caption": "Claude Opus 4.5 · chiffre de l'éditeur",
+     "tag": "MODÈLE SEUL",
+     "text": "8 % · Claude Opus 4.5 · chiffre de l'éditeur",
+     "src": "https://www.anthropic.com/research/prompt-injection-defenses",
      "beats": [
       "8"
-     ],
-     "src": "https://www.anthropic.com/research/prompt-injection-defenses",
-     "layer": "expert"
+     ]
     },
     {
      "v": "stat",

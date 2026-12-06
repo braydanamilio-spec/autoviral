@@ -216,16 +216,15 @@
      }
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Ada satu detail penting. Hasil tiap langkah masuk kembali ke riwayat. Jadi setelah beberapa putaran, jendela konteks cepat penuh. Makin lama agent berjalan, makin berat tiap panggilan.",
-     "label": "KONTEKS SETELAH BANYAK PUTARAN",
-     "pct": 75,
-     "color": "yellow",
-     "caption": "Ilustrasi: hasil alat tetap di riwayat",
+     "title": "KONTEKS SETELAH BANYAK PUTARAN",
+     "value": "75%",
+     "label": "Ilustrasi: hasil alat tetap di riwayat",
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
      "beats": [
       "berat"
-     ],
-     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+     ]
     },
     {
      "v": "points",
@@ -268,16 +267,14 @@
      "src": "https://www.anthropic.com/engineering/building-effective-agents"
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "Panjangkan rantainya jadi 20 langkah dengan asumsi sama, dan peluang satu putaran benar seluruhnya hanya sekitar 36 persen. Karena itu agent yang baik memeriksa dan mengoreksi diri di sepanjang jalan, bukannya menerjang lurus.",
-     "label": "20 LANGKAH, MASING-MASING 95%",
-     "pct": 36,
-     "color": "red",
-     "caption": "0,95^20 ≈ 36%: periksa di sepanjang jalan",
+     "tag": "20 LANGKAH, MASING-MASING 95%",
+     "text": "0,95^20 ≈ 36%: periksa di sepanjang jalan",
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
      "beats": [
       "memeriksa"
-     ],
-     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+     ]
     },
     {
      "v": "flow",

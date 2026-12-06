@@ -346,16 +346,14 @@
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "31500 contra 200000. Ahorras cerca de 84 por ciento en el prefijo. Las preguntas nuevas y las respuestas se cobran a tarifa normal.",
-     "label": "AHORRO ≈ 84%",
-     "pct": 84,
-     "color": "green",
-     "caption": "Solo aplica al prefijo guardado",
+     "tag": "AHORRO ≈ 84%",
+     "text": "84% · Solo aplica al prefijo guardado",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
      "beats": [
       "preguntas nuevas"
-     ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+     ]
     },
     {
      "v": "stat",

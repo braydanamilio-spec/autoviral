@@ -215,28 +215,25 @@
      "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "古いモデルのo4-miniは、ほぼ毎回答えました。回答を控えたのは1%だけです。その代償として、誤答率は75%に達しました。",
-     "label": "o4-mini：誤答率",
-     "pct": 75,
-     "color": "red",
-     "caption": "控えた1% · 正答24% · 誤答75%",
+     "title": "o4-mini：誤答率",
+     "value": "75%",
+     "label": "控えた1% · 正答24% · 誤答75%",
+     "src": "https://openai.com/index/why-language-models-hallucinate/",
      "beats": [
       "誤答率は"
-     ],
-     "src": "https://openai.com/index/why-language-models-hallucinate/"
+     ]
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "gpt-5-thinking-miniは、52%の質問で回答を控えました。正答率は22%で、ほぼ同じです。しかし誤答率は26%まで下がりました。",
-     "label": "gpt-5-thinking-mini：誤答率",
-     "pct": 26,
-     "color": "green",
-     "caption": "控えた52% · 正答22% · 誤答26%",
+     "tag": "gpt-5-thinking-mini：誤答率",
+     "text": "控えた52% · 正答22% · 誤答26%",
+     "src": "https://openai.com/index/why-language-models-hallucinate/",
      "beats": [
       "誤答率は"
-     ],
-     "src": "https://openai.com/index/why-language-models-hallucinate/"
+     ]
     },
     {
      "v": "compare",
@@ -337,17 +334,15 @@
      "layer": "expert"
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "論文には例があります。誕生日の事実の20%が訓練データに一度しか現れない場合です。基盤モデルは、少なくとも20%で作り話をすると予想されます。",
-     "label": "一度だけ現れる事実",
-     "pct": 20,
-     "color": "yellow",
-     "caption": "論文の例。基盤モデルについての話",
+     "title": "一度だけ現れる事実",
+     "value": "20%",
+     "label": "論文の例。基盤モデルについての話",
+     "src": "https://arxiv.org/html/2509.04664v1",
      "beats": [
       "予想されます"
-     ],
-     "src": "https://arxiv.org/html/2509.04664v1",
-     "layer": "expert"
+     ]
     },
     {
      "v": "compare",

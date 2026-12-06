@@ -219,28 +219,25 @@
      "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Das ältere Modell o4-mini antwortete fast immer. Es enthielt sich nur bei 1 Prozent. Der Preis: Seine Fehlerrate erreichte 75 Prozent.",
-     "label": "o4-mini: FEHLERRATE",
-     "pct": 75,
-     "color": "red",
-     "caption": "Passt 1 % · richtig 24 % · falsch 75 %",
+     "title": "o4-mini: FEHLERRATE",
+     "value": "75%",
+     "label": "Passt 1 % · richtig 24 % · falsch 75 %",
+     "src": "https://openai.com/index/why-language-models-hallucinate/",
      "beats": [
       "Fehlerrate"
-     ],
-     "src": "https://openai.com/index/why-language-models-hallucinate/"
+     ]
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "Das Modell gpt-5-thinking-mini enthielt sich bei 52 Prozent der Fragen. Seine Trefferquote lag bei 22 Prozent, ähnlich hoch. Doch die Fehlerrate sank auf 26 Prozent.",
-     "label": "gpt-5-thinking-mini: FEHLERRATE",
-     "pct": 26,
-     "color": "green",
-     "caption": "Passt 52 % · richtig 22 % · falsch 26 %",
+     "tag": "gpt-5-thinking-mini: FEHLERRATE",
+     "text": "Passt 52 % · richtig 22 % · falsch 26 %",
+     "src": "https://openai.com/index/why-language-models-hallucinate/",
      "beats": [
       "Fehlerrate"
-     ],
-     "src": "https://openai.com/index/why-language-models-hallucinate/"
+     ]
     },
     {
      "v": "compare",
@@ -344,17 +341,15 @@
      "layer": "expert"
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Das Paper gibt ein Beispiel: Tauchen 20 Prozent der Geburtstage genau einmal in den Trainingsdaten auf, halluziniert ein Basismodell bei mindestens 20 Prozent.",
-     "label": "FAKTEN NUR EINMAL GESEHEN",
-     "pct": 20,
-     "color": "yellow",
-     "caption": "Beispiel des Papers, für Basismodelle",
+     "title": "FAKTEN NUR EINMAL GESEHEN",
+     "value": "20%",
+     "label": "Beispiel des Papers, für Basismodelle",
+     "src": "https://arxiv.org/html/2509.04664v1",
      "beats": [
       "Basismodell"
-     ],
-     "src": "https://arxiv.org/html/2509.04664v1",
-     "layer": "expert"
+     ]
     },
     {
      "v": "compare",

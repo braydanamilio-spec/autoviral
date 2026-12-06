@@ -331,12 +331,11 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Autre calcul. Dans une fenêtre supposée de 200 000 tokens, ces 16 000 tokens occupent 8 %. Le reste sert à l'historique, aux consignes et à la réponse.",
-     "label": "20 BLOCS DANS LA FENÊTRE",
-     "pct": 8,
-     "color": "green",
-     "caption": "16K sur une fenêtre de 200K (hypothèse)",
+     "title": "20 BLOCS DANS LA FENÊTRE",
+     "value": "8 %",
+     "label": "16K sur une fenêtre de 200K (hypothèse)",
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
      "beats": [
       "Le reste"
@@ -365,12 +364,11 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Anthropic a mesuré cela sur plusieurs jeux de données. Avec des embeddings classiques et 20 blocs, la recherche échoue dans 5,7 % des cas. Cela semble faible, mais touche près de 6 questions sur 100.",
-     "label": "RÉUSSITE AVEC 20 BLOCS",
-     "pct": 94.3,
-     "color": "yellow",
-     "caption": "Embeddings classiques : 5,7 % d'échecs",
+     "title": "RÉUSSITE AVEC 20 BLOCS",
+     "value": "94,3 %",
+     "label": "Embeddings classiques : 5,7 % d'échecs",
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
       "Cela semble"

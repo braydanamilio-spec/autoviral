@@ -1,5 +1,9 @@
 {
- "outro": {"takeaway": "95% mỗi bước → khoảng 60% sau 10 bước.", "action": "Thử agent nhỏ, giới hạn 5 vòng.", "next": "Prompt caching: agent rẻ hơn"},
+ "outro": {
+  "takeaway": "95% mỗi bước → khoảng 60% sau 10 bước.",
+  "action": "Thử agent nhỏ, giới hạn 5 vòng.",
+  "next": "Prompt caching: agent rẻ hơn"
+ },
  "lang": "vi",
  "tts": "auto",
  "series": "AI TỪNG BƯỚC",
@@ -31,7 +35,10 @@
      "say": "Mình xem một lượt chạy, chi phí, rồi các bẫy.",
      "tag": "LỘ TRÌNH",
      "text": "Khác biệt → Một lượt chạy → Chi phí → Bẫy → Khi nào dùng",
-     "beats": ["chi phí", "bẫy"]
+     "beats": [
+      "chi phí",
+      "bẫy"
+     ]
     }
    ]
   },
@@ -209,16 +216,15 @@
      }
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Có một chi tiết quan trọng. Kết quả mỗi bước được gửi lại vào lịch sử. Nên sau vài vòng, cửa sổ ngữ cảnh đầy lên rất nhanh. Agent chạy càng lâu, mỗi lượt gọi càng nặng.",
-     "label": "NGỮ CẢNH SAU NHIỀU VÒNG",
-     "pct": 75,
-     "color": "yellow",
-     "caption": "Minh họa: mọi kết quả công cụ nằm lại trong lịch sử",
+     "title": "NGỮ CẢNH SAU NHIỀU VÒNG",
+     "value": "75%",
+     "label": "Minh họa: mọi kết quả công cụ nằm lại trong lịch sử",
+     "src": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview",
      "beats": [
       "nặng"
-     ],
-     "src": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
+     ]
     },
     {
      "v": "points",
@@ -261,16 +267,14 @@
      "src": "https://www.anthropic.com/engineering/building-effective-agents"
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "Kéo dài chuỗi ra 20 bước với cùng giả định, xác suất đúng hết chỉ còn khoảng 36%. Đó là lý do agent tốt luôn tự kiểm tra và sửa sai giữa chừng, thay vì chạy thẳng một mạch.",
-     "label": "20 BƯỚC, 95% MỖI BƯỚC",
-     "pct": 36,
-     "color": "red",
-     "caption": "0,95^20 ≈ 36%: cần kiểm tra giữa chừng",
+     "tag": "20 BƯỚC, 95% MỖI BƯỚC",
+     "text": "0,95^20 ≈ 36%: cần kiểm tra giữa chừng",
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
      "beats": [
       "kiểm"
-     ],
-     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+     ]
     },
     {
      "v": "flow",
@@ -569,7 +573,10 @@
      "say": "Quay lại con số đầu video: 95% mỗi bước chỉ còn khoảng 60% sau 10 bước. Cách chặn: làm đơn giản, giới hạn số vòng, kiểm tra từng bước. Việc làm ngay: thử một agent nhỏ với giới hạn 5 vòng. Tập sau, prompt caching giúp agent rẻ hơn. Đăng ký kênh để không lỡ.",
      "value": "95% → 60%",
      "label": "Đơn giản trước · Giới hạn vòng · Kiểm tra mỗi bước",
-     "beats": ["Cách chặn", "Việc làm ngay"],
+     "beats": [
+      "Cách chặn",
+      "Việc làm ngay"
+     ],
      "src": "https://www.anthropic.com/engineering/building-effective-agents"
     }
    ]

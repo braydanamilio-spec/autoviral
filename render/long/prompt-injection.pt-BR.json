@@ -313,19 +313,16 @@
      "layer": "expert"
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "No Claude Opus 4.5, sem salvaguardas extras, a taxa de sucesso dos ataques foi de 8 por cento.",
-     "label": "SÓ O MODELO",
-     "pct": 8,
-     "color": "red",
-     "caption": "Claude Opus 4.5 · número do fornecedor",
+     "tag": "SÓ O MODELO",
+     "text": "8% · Claude Opus 4.5 · número do fornecedor",
+     "src": "https://www.anthropic.com/research/prompt-injection-defenses",
      "beats": [
       "salvaguardas",
       "sucesso",
       "8"
-     ],
-     "src": "https://www.anthropic.com/research/prompt-injection-defenses",
-     "layer": "expert"
+     ]
     },
     {
      "v": "stat",

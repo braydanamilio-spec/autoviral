@@ -256,16 +256,15 @@
      }
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "एक अहम बात। हर क़दम का नतीजा इतिहास में वापस जुड़ता है। इसलिए कुछ चक्करों के बाद कॉन्टेक्स्ट विंडो तेज़ी से भरती है। एजेंट जितना देर चलता है, हर कॉल उतनी भारी होती जाती है।",
-     "label": "कई चक्करों के बाद कॉन्टेक्स्ट",
-     "pct": 75,
-     "color": "yellow",
-     "caption": "उदाहरण: टूल के नतीजे इतिहास में रहते हैं",
+     "title": "कई चक्करों के बाद कॉन्टेक्स्ट",
+     "value": "75%",
+     "label": "उदाहरण: टूल के नतीजे इतिहास में रहते हैं",
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
      "beats": [
       "भारी"
-     ],
-     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+     ]
     },
     {
      "v": "points",
@@ -308,16 +307,14 @@
      "src": "https://www.anthropic.com/engineering/building-effective-agents"
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "यही श्रृंखला 20 क़दम की कर दें, उसी मान्यता के साथ, तो पूरी तरह सही दौड़ की संभावना सिर्फ़ लगभग 36 प्रतिशत रह जाती है। इसीलिए अच्छे एजेंट रास्ते में खुद जाँचते और सुधारते हैं, सीधे दौड़ते नहीं जाते।",
-     "label": "20 क़दम, हर एक 95%",
-     "pct": 36,
-     "color": "red",
-     "caption": "0.95^20 ≈ 36%: रास्ते में जाँचें",
+     "tag": "20 क़दम, हर एक 95%",
+     "text": "0.95^20 ≈ 36%: रास्ते में जाँचें",
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
      "beats": [
       "जाँचते"
-     ],
-     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+     ]
     },
     {
      "v": "flow",

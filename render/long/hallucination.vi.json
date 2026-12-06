@@ -215,28 +215,25 @@
      "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Mô hình cũ o4-mini gần như luôn trả lời. Nó chỉ từ chối 1 phần trăm. Đổi lại, tỉ lệ sai lên tới 75 phần trăm.",
-     "label": "o4-mini: TỈ LỆ SAI",
-     "pct": 75,
-     "color": "red",
-     "caption": "Từ chối 1% · đúng 24% · sai 75%",
+     "title": "o4-mini: TỈ LỆ SAI",
+     "value": "75%",
+     "label": "Từ chối 1% · đúng 24% · sai 75%",
+     "src": "https://openai.com/index/why-language-models-hallucinate/",
      "beats": [
       "sai"
-     ],
-     "src": "https://openai.com/index/why-language-models-hallucinate/"
+     ]
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "Mô hình gpt-5-thinking-mini từ chối 52 phần trăm câu hỏi. Tỉ lệ đúng 22 phần trăm, gần bằng mô hình kia. Nhưng tỉ lệ sai chỉ còn 26 phần trăm.",
-     "label": "gpt-5-thinking-mini: TỈ LỆ SAI",
-     "pct": 26,
-     "color": "green",
-     "caption": "Từ chối 52% · đúng 22% · sai 26%",
+     "tag": "gpt-5-thinking-mini: TỈ LỆ SAI",
+     "text": "Từ chối 52% · đúng 22% · sai 26%",
+     "src": "https://openai.com/index/why-language-models-hallucinate/",
      "beats": [
       "Nhưng"
-     ],
-     "src": "https://openai.com/index/why-language-models-hallucinate/"
+     ]
     },
     {
      "v": "compare",
@@ -337,17 +334,15 @@
      "layer": "expert"
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Bài báo đưa ví dụ: nếu 20 phần trăm ngày sinh chỉ gặp một lần khi huấn luyện. Khi đó mô hình gốc được dự đoán sẽ bịa ít nhất 20 phần trăm.",
-     "label": "DỮ KIỆN CHỈ GẶP 1 LẦN",
-     "pct": 20,
-     "color": "yellow",
-     "caption": "Ví dụ của bài báo, nói về mô hình gốc",
+     "title": "DỮ KIỆN CHỈ GẶP 1 LẦN",
+     "value": "20%",
+     "label": "Ví dụ của bài báo, nói về mô hình gốc",
+     "src": "https://arxiv.org/html/2509.04664v1",
      "beats": [
       "mô hình gốc"
-     ],
-     "src": "https://arxiv.org/html/2509.04664v1",
-     "layer": "expert"
+     ]
     },
     {
      "v": "compare",

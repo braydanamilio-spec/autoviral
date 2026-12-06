@@ -216,12 +216,11 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Um detalhe importante. O resultado de cada passo volta para o histórico. Depois de várias voltas, a janela de contexto enche. Quanto mais o agente roda, mais pesada fica cada chamada.",
-     "label": "CONTEXTO APÓS VÁRIAS VOLTAS",
-     "pct": 75,
-     "color": "yellow",
-     "caption": "Ilustração: resultados se acumulam no histórico",
+     "title": "CONTEXTO APÓS VÁRIAS VOLTAS",
+     "value": "75%",
+     "label": "Ilustração: resultados se acumulam no histórico",
      "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
      "beats": [
       "pesada"
@@ -268,12 +267,10 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "Com 20 passos e a mesma suposição, a chance de acertar tudo cai para cerca de 36%. Por isso, um bom agente confere o trabalho no meio do caminho, em vez de seguir direto.",
-     "label": "20 PASSOS, 95% CADA",
-     "pct": 36,
-     "color": "red",
-     "caption": "0,95^20 ≈ 36%: cheque no meio do caminho",
+     "tag": "20 PASSOS, 95% CADA",
+     "text": "0,95^20 ≈ 36%: cheque no meio do caminho",
      "src": "https://www.anthropic.com/engineering/building-effective-agents",
      "beats": [
       "confere"

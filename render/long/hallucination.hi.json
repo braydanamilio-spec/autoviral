@@ -215,28 +215,25 @@
      "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "पुराना मॉडल o4-mini लगभग हर बार जवाब देता था। उसने सिर्फ़ 1 प्रतिशत बार इनकार किया। कीमत: उसकी गलती दर 75 प्रतिशत तक पहुँची।",
-     "label": "o4-mini: गलती दर",
-     "pct": 75,
-     "color": "red",
-     "caption": "इनकार 1% · सही 24% · गलत 75%",
+     "title": "o4-mini: गलती दर",
+     "value": "75%",
+     "label": "इनकार 1% · सही 24% · गलत 75%",
+     "src": "https://openai.com/index/why-language-models-hallucinate/",
      "beats": [
       "गलती"
-     ],
-     "src": "https://openai.com/index/why-language-models-hallucinate/"
+     ]
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "मॉडल gpt-5-thinking-mini ने 52 प्रतिशत सवालों पर इनकार किया। उसकी सही दर 22 प्रतिशत थी, लगभग बराबर। पर गलती दर घटकर 26 प्रतिशत रह गई।",
-     "label": "gpt-5-thinking-mini: गलती दर",
-     "pct": 26,
-     "color": "green",
-     "caption": "इनकार 52% · सही 22% · गलत 26%",
+     "tag": "gpt-5-thinking-mini: गलती दर",
+     "text": "इनकार 52% · सही 22% · गलत 26%",
+     "src": "https://openai.com/index/why-language-models-hallucinate/",
      "beats": [
       "गलती"
-     ],
-     "src": "https://openai.com/index/why-language-models-hallucinate/"
+     ]
     },
     {
      "v": "compare",
@@ -337,17 +334,15 @@
      "layer": "expert"
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "शोध-पत्र का उदाहरण: अगर जन्मदिन के 20 प्रतिशत तथ्य ट्रेनिंग डेटा में ठीक एक बार आए हों, तो बेस मॉडल से कम से कम 20 प्रतिशत पर गढ़ने की उम्मीद करें।",
-     "label": "सिर्फ़ एक बार दिखे तथ्य",
-     "pct": 20,
-     "color": "yellow",
-     "caption": "शोध-पत्र का उदाहरण, बेस मॉडल के बारे में",
+     "title": "सिर्फ़ एक बार दिखे तथ्य",
+     "value": "20%",
+     "label": "शोध-पत्र का उदाहरण, बेस मॉडल के बारे में",
+     "src": "https://arxiv.org/html/2509.04664v1",
      "beats": [
       "उम्मीद"
-     ],
-     "src": "https://arxiv.org/html/2509.04664v1",
-     "layer": "expert"
+     ]
     },
     {
      "v": "compare",

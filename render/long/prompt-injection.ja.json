@@ -284,17 +284,14 @@
      "layer": "expert"
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "追加の安全対策がないClaude Opus 4.5では、攻撃の成功率は8%でした。",
-     "label": "モデルのみ",
-     "pct": 8,
-     "color": "red",
-     "caption": "Claude Opus 4.5 · 開発元の公表値",
+     "tag": "モデルのみ",
+     "text": "8% · Claude Opus 4.5 · 開発元の公表値",
+     "src": "https://www.anthropic.com/research/prompt-injection-defenses",
      "beats": [
       "8%でした"
-     ],
-     "src": "https://www.anthropic.com/research/prompt-injection-defenses",
-     "layer": "expert"
+     ]
     },
     {
      "v": "stat",

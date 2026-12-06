@@ -311,16 +311,14 @@
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "31500 dibanding 200000. Itu menghemat sekitar 84 persen pada awalan. Pertanyaan baru dan jawabannya tetap ditagih dengan tarif normal.",
-     "label": "HEMAT ≈ 84%",
-     "pct": 84,
-     "color": "green",
-     "caption": "Berlaku hanya untuk awalan yang di-cache",
+     "tag": "HEMAT ≈ 84%",
+     "text": "84% · Berlaku hanya untuk awalan yang di-cache",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
      "beats": [
       "pertanyaan baru"
-     ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+     ]
     },
     {
      "v": "stat",

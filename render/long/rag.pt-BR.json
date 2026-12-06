@@ -336,12 +336,11 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Mais uma conta. Numa janela de 200 mil tokens, os 16 mil ocupam só 8%. O resto fica para o histórico, as instruções e a resposta.",
-     "label": "20 TRECHOS NA JANELA",
-     "pct": 8,
-     "color": "green",
-     "caption": "16K numa janela de 200K (suposição)",
+     "title": "20 TRECHOS NA JANELA",
+     "value": "8%",
+     "label": "16K numa janela de 200K (suposição)",
      "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
      "beats": [
       "O resto"
@@ -368,12 +367,11 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "A Anthropic mediu em várias bases de teste. Com embeddings comuns e 20 trechos, a busca ainda falhou 5,7% das vezes na métrica usada. Parece pouco, mas é conteúdo relevante que o modelo nem chega a ler.",
-     "label": "RECUPERADO COM 20 TRECHOS",
-     "pct": 94.3,
-     "color": "yellow",
-     "caption": "Embeddings comuns: falha de 5,7%",
+     "title": "RECUPERADO COM 20 TRECHOS",
+     "value": "94,3%",
+     "label": "Embeddings comuns: falha de 5,7%",
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
       "Parece pouco"

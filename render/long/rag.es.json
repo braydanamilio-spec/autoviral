@@ -336,12 +336,11 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Una cuenta más. Supón una ventana de 200000 tokens. Entonces 16000 tokens ocupan solo el 8 por ciento. El resto queda para el historial, las instrucciones y la respuesta.",
-     "label": "20 FRAGMENTOS EN LA VENTANA",
-     "pct": 8,
-     "color": "green",
-     "caption": "16K de una ventana supuesta de 200K",
+     "title": "20 FRAGMENTOS EN LA VENTANA",
+     "value": "8%",
+     "label": "16K de una ventana supuesta de 200K",
      "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
      "beats": [
       "El resto"

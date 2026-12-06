@@ -346,16 +346,14 @@
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "31500 बनाम 200000। शुरुआती हिस्से पर लगभग 84 प्रतिशत की बचत। नए सवाल और जवाब का बिल फिर भी सामान्य दर पर ही बनता है।",
-     "label": "बचत ≈ 84%",
-     "pct": 84,
-     "color": "green",
-     "caption": "सिर्फ़ cache हुए शुरुआती हिस्से पर",
+     "tag": "बचत ≈ 84%",
+     "text": "84% · सिर्फ़ cache हुए शुरुआती हिस्से पर",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
      "beats": [
       "नए सवाल"
-     ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+     ]
     },
     {
      "v": "stat",

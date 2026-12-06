@@ -215,28 +215,25 @@
      "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "The older model, o4-mini, almost always answered. It abstained only 1 percent of the time. The price: its error rate reached 75 percent.",
-     "label": "o4-mini: ERROR RATE",
-     "pct": 75,
-     "color": "red",
-     "caption": "Abstained 1% · accurate 24% · wrong 75%",
+     "title": "o4-mini: ERROR RATE",
+     "value": "75%",
+     "label": "Abstained 1% · accurate 24% · wrong 75%",
+     "src": "https://openai.com/index/why-language-models-hallucinate/",
      "beats": [
       "error"
-     ],
-     "src": "https://openai.com/index/why-language-models-hallucinate/"
+     ]
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "The model gpt-5-thinking-mini abstained on 52 percent of questions. Its accuracy was 22 percent, about the same. But its error rate fell to 26 percent.",
-     "label": "gpt-5-thinking-mini: ERROR RATE",
-     "pct": 26,
-     "color": "green",
-     "caption": "Abstained 52% · accurate 22% · wrong 26%",
+     "tag": "gpt-5-thinking-mini: ERROR RATE",
+     "text": "Abstained 52% · accurate 22% · wrong 26%",
+     "src": "https://openai.com/index/why-language-models-hallucinate/",
      "beats": [
       "error"
-     ],
-     "src": "https://openai.com/index/why-language-models-hallucinate/"
+     ]
     },
     {
      "v": "compare",
@@ -337,17 +334,15 @@
      "layer": "expert"
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "The paper gives an example: if 20 percent of birthday facts appear exactly once in training data, expect a base model to hallucinate on at least 20 percent.",
-     "label": "FACTS SEEN ONCE",
-     "pct": 20,
-     "color": "yellow",
-     "caption": "The paper's example, about base models",
+     "title": "FACTS SEEN ONCE",
+     "value": "20%",
+     "label": "The paper's example, about base models",
+     "src": "https://arxiv.org/html/2509.04664v1",
      "beats": [
       "expect"
-     ],
-     "src": "https://arxiv.org/html/2509.04664v1",
-     "layer": "expert"
+     ]
     },
     {
      "v": "compare",

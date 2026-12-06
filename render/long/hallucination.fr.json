@@ -215,28 +215,25 @@
      "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "L'ancien modèle, o4-mini, répondait presque toujours. Il ne s'abstenait que dans 1 % des cas. Le prix : son taux d'erreur atteignait 75 %.",
-     "label": "o4-mini : TAUX D'ERREUR",
-     "pct": 75,
-     "color": "red",
-     "caption": "Abstention 1 % · juste 24 % · faux 75 %",
+     "title": "o4-mini : TAUX D'ERREUR",
+     "value": "75 %",
+     "label": "Abstention 1 % · juste 24 % · faux 75 %",
+     "src": "https://openai.com/index/why-language-models-hallucinate/",
      "beats": [
       "erreur"
-     ],
-     "src": "https://openai.com/index/why-language-models-hallucinate/"
+     ]
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "Le modèle gpt-5-thinking-mini s'est abstenu sur 52 % des questions. Sa réussite était de 22 %, à peu près pareil. Mais son taux d'erreur est tombé à 26 %.",
-     "label": "gpt-5-thinking-mini : ERREURS",
-     "pct": 26,
-     "color": "green",
-     "caption": "Abstention 52 % · juste 22 % · faux 26 %",
+     "tag": "gpt-5-thinking-mini : ERREURS",
+     "text": "Abstention 52 % · juste 22 % · faux 26 %",
+     "src": "https://openai.com/index/why-language-models-hallucinate/",
      "beats": [
       "erreur"
-     ],
-     "src": "https://openai.com/index/why-language-models-hallucinate/"
+     ]
     },
     {
      "v": "compare",
@@ -337,17 +334,15 @@
      "layer": "expert"
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "L'article donne un exemple : si 20 % des anniversaires n'apparaissent qu'une fois dans les données d'entraînement, attendez-vous à ce qu'un modèle de base hallucine sur au moins 20 %.",
-     "label": "FAITS VUS UNE FOIS",
-     "pct": 20,
-     "color": "yellow",
-     "caption": "Exemple de l'article, modèles de base",
+     "title": "FAITS VUS UNE FOIS",
+     "value": "20 %",
+     "label": "Exemple de l'article, modèles de base",
+     "src": "https://arxiv.org/html/2509.04664v1",
      "beats": [
       "attendez"
-     ],
-     "src": "https://arxiv.org/html/2509.04664v1",
-     "layer": "expert"
+     ]
     },
     {
      "v": "compare",

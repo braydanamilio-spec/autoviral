@@ -216,16 +216,15 @@
      }
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "大事な点があります。各ステップの結果は履歴に戻ります。だから数周すると、コンテキストウィンドウはすぐ埋まります。エージェントが長く動くほど、1回の呼び出しは重くなります。",
-     "label": "何周もしたあとの窓",
-     "pct": 75,
-     "color": "yellow",
-     "caption": "イメージ：道具の結果が履歴に残る",
+     "title": "何周もしたあとの窓",
+     "value": "75%",
+     "label": "イメージ：道具の結果が履歴に残る",
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
      "beats": [
       "重く"
-     ],
-     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+     ]
     },
     {
      "v": "points",
@@ -268,16 +267,14 @@
      "src": "https://www.anthropic.com/engineering/building-effective-agents"
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "同じ仮定でステップを20に伸ばすと、すべて正しい確率は約36%まで下がります。優れたエージェントが途中で確認し、自分で直すのは、そのためです。ただ突き進むことはしません。",
-     "label": "20ステップ、各95%",
-     "pct": 36,
-     "color": "red",
-     "caption": "0.95の20乗 ≈ 36%：途中で確認する",
+     "tag": "20ステップ、各95%",
+     "text": "0.95の20乗 ≈ 36%：途中で確認する",
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
      "beats": [
       "確認"
-     ],
-     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+     ]
     },
     {
      "v": "flow",

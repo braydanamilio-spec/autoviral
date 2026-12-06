@@ -234,34 +234,31 @@
      "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "O modelo mais antigo, o4-mini, quase sempre respondia. Só se absteve em 1 por cento das vezes. O preço: a taxa de erro chegou a 75 por cento.",
-     "label": "o4-mini: TAXA DE ERRO",
-     "pct": 75,
-     "color": "red",
-     "caption": "Absteve 1% · acertou 24% · errou 75%",
+     "title": "o4-mini: TAXA DE ERRO",
+     "value": "75%",
+     "label": "Absteve 1% · acertou 24% · errou 75%",
+     "src": "https://openai.com/index/why-language-models-hallucinate/",
      "beats": [
       "respondia",
       "absteve",
       "preço",
       "erro"
-     ],
-     "src": "https://openai.com/index/why-language-models-hallucinate/"
+     ]
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "O modelo gpt-5-thinking-mini se absteve em 52 por cento das perguntas. O acerto foi de 22 por cento, quase igual. Mas o erro caiu para 26 por cento.",
-     "label": "gpt-5-thinking-mini: TAXA DE ERRO",
-     "pct": 26,
-     "color": "green",
-     "caption": "Absteve 52% · acertou 22% · errou 26%",
+     "tag": "gpt-5-thinking-mini: TAXA DE ERRO",
+     "text": "Absteve 52% · acertou 22% · errou 26%",
+     "src": "https://openai.com/index/why-language-models-hallucinate/",
      "beats": [
       "52",
       "acerto",
       "erro",
       "26"
-     ],
-     "src": "https://openai.com/index/why-language-models-hallucinate/"
+     ]
     },
     {
      "v": "compare",
@@ -372,20 +369,18 @@
      "layer": "expert"
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "O artigo dá um exemplo: se 20 por cento dos aniversários aparecem exatamente uma vez no treino, espere que um modelo base alucine em pelo menos 20 por cento.",
-     "label": "FATOS VISTOS UMA VEZ",
-     "pct": 20,
-     "color": "yellow",
-     "caption": "Exemplo do artigo, sobre modelos base",
+     "title": "FATOS VISTOS UMA VEZ",
+     "value": "20%",
+     "label": "Exemplo do artigo, sobre modelos base",
+     "src": "https://arxiv.org/html/2509.04664v1",
      "beats": [
       "exemplo",
       "uma vez",
       "espere",
       "pelo menos"
-     ],
-     "src": "https://arxiv.org/html/2509.04664v1",
-     "layer": "expert"
+     ]
     },
     {
      "v": "compare",

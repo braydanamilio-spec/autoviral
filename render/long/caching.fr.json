@@ -311,16 +311,14 @@
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "31 500 contre 200 000, soit environ 84 % d'économie sur ce début. La nouvelle question et la réponse restent au tarif normal.",
-     "label": "ÉCONOMIE ≈ 84 %",
-     "pct": 84,
-     "color": "green",
-     "caption": "Seulement sur le début mis en cache",
+     "tag": "ÉCONOMIE ≈ 84 %",
+     "text": "84 % · Seulement sur le début mis en cache",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
      "beats": [
       "La nouvelle"
-     ],
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+     ]
     },
     {
      "v": "stat",

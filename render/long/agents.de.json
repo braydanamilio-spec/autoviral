@@ -216,16 +216,15 @@
      }
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Ein wichtiges Detail: Jedes Ergebnis landet im Verlauf und wird wieder mitgeschickt. Nach einigen Runden ist das Kontextfenster deutlich voller. Je länger der Agent läuft, desto schwerer wird jeder Aufruf.",
-     "label": "KONTEXT NACH VIELEN RUNDEN",
-     "pct": 75,
-     "color": "yellow",
-     "caption": "Skizze: Ergebnisse bleiben im Verlauf",
+     "title": "KONTEXT NACH VIELEN RUNDEN",
+     "value": "75%",
+     "label": "Skizze: Ergebnisse bleiben im Verlauf",
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
      "beats": [
       "schwerer"
-     ],
-     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+     ]
     },
     {
      "v": "points",
@@ -268,16 +267,14 @@
      "src": "https://www.anthropic.com/engineering/building-effective-agents"
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "Bei 20 Schritten und derselben Annahme bleiben nur etwa 36 Prozent. Deshalb prüfen gute Agenten unterwegs ihre Ergebnisse und korrigieren Fehler, statt blind durchzulaufen.",
-     "label": "20 SCHRITTE, JE 95 %",
-     "pct": 36,
-     "color": "red",
-     "caption": "0,95^20 ≈ 36 %: unterwegs prüfen",
+     "tag": "20 SCHRITTE, JE 95 %",
+     "text": "0,95^20 ≈ 36 %: unterwegs prüfen",
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
      "beats": [
       "prüfen"
-     ],
-     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+     ]
     },
     {
      "v": "flow",

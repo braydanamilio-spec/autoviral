@@ -292,17 +292,14 @@
      "layer": "expert"
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "Bei Claude Opus 4.5 ohne zusätzlichen Schutz lag die Erfolgsquote der Angriffe bei 8 Prozent.",
-     "label": "NUR DAS MODELL",
-     "pct": 8,
-     "color": "red",
-     "caption": "Claude Opus 4.5 · Zahl des Herstellers",
+     "tag": "NUR DAS MODELL",
+     "text": "8% · Claude Opus 4.5 · Zahl des Herstellers",
+     "src": "https://www.anthropic.com/research/prompt-injection-defenses",
      "beats": [
       "8"
-     ],
-     "src": "https://www.anthropic.com/research/prompt-injection-defenses",
-     "layer": "expert"
+     ]
     },
     {
      "v": "stat",

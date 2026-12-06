@@ -216,16 +216,15 @@
      }
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Détail important. Le résultat de chaque étape rejoint l'historique. Après quelques tours, la fenêtre de contexte se remplit vite. Plus l'agent tourne, plus chaque appel est lourd.",
-     "label": "CONTEXTE APRÈS PLUSIEURS TOURS",
-     "pct": 75,
-     "color": "yellow",
-     "caption": "Illustration : les résultats d'outils restent dans l'historique",
+     "title": "CONTEXTE APRÈS PLUSIEURS TOURS",
+     "value": "75 %",
+     "label": "Illustration : les résultats d'outils restent dans l'historique",
+     "src": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview",
      "beats": [
       "lourd"
-     ],
-     "src": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
+     ]
     },
     {
      "v": "points",
@@ -268,16 +267,14 @@
      "src": "https://www.anthropic.com/engineering/building-effective-agents"
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "Allongez à 20 étapes, même hypothèse : il ne reste qu'environ 36 % de sans-faute. C'est pourquoi un bon agent vérifie et corrige en route, au lieu de foncer.",
-     "label": "20 ÉTAPES À 95 %",
-     "pct": 36,
-     "color": "red",
-     "caption": "0,95^20 ≈ 36 % : vérifier en route",
+     "tag": "20 ÉTAPES À 95 %",
+     "text": "0,95^20 ≈ 36 % : vérifier en route",
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
      "beats": [
       "vérifie"
-     ],
-     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+     ]
     },
     {
      "v": "flow",

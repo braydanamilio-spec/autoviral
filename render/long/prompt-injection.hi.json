@@ -284,17 +284,14 @@
      "layer": "expert"
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "बिना अतिरिक्त सुरक्षा के Claude Opus 4.5 पर हमले की सफलता दर 8 प्रतिशत थी।",
-     "label": "सिर्फ़ मॉडल",
-     "pct": 8,
-     "color": "red",
-     "caption": "Claude Opus 4.5 · कंपनी का अपना आँकड़ा",
+     "tag": "सिर्फ़ मॉडल",
+     "text": "8% · Claude Opus 4.5 · कंपनी का अपना आँकड़ा",
+     "src": "https://www.anthropic.com/research/prompt-injection-defenses",
      "beats": [
       "8"
-     ],
-     "src": "https://www.anthropic.com/research/prompt-injection-defenses",
-     "layer": "expert"
+     ]
     },
     {
      "v": "stat",

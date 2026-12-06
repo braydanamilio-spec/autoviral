@@ -312,12 +312,10 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "31.500 contra 200 mil. É uma economia de cerca de 84% no trecho repetido. A pergunta nova e a resposta continuam com preço normal.",
-     "label": "ECONOMIA ≈ 84%",
-     "pct": 84,
-     "color": "green",
-     "caption": "Vale só para o começo em cache",
+     "tag": "ECONOMIA ≈ 84%",
+     "text": "84% · Vale só para o começo em cache",
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
      "beats": [
       "A pergunta"

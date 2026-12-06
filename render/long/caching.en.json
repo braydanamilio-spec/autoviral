@@ -311,16 +311,14 @@
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "31500 against 200000. That saves about 84 percent on the prefix. The new questions and the answers are still billed at normal rates.",
-     "label": "SAVING ≈ 84%",
-     "pct": 84,
-     "color": "green",
-     "caption": "Applies only to the cached prefix",
+     "tag": "SAVING ≈ 84%",
+     "text": "84% · Applies only to the cached prefix",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
      "beats": [
       "new questions"
-     ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+     ]
     },
     {
      "v": "stat",

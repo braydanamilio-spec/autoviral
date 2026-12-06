@@ -1,5 +1,9 @@
 {
- "outro": {"takeaway": "Phần đầu giống hệt: đọc lại thường chỉ 10% giá.", "action": "Dời phần hay đổi xuống cuối, rồi đo.", "next": "RAG: cho AI đọc tài liệu của bạn"},
+ "outro": {
+  "takeaway": "Phần đầu giống hệt: đọc lại thường chỉ 10% giá.",
+  "action": "Dời phần hay đổi xuống cuối, rồi đo.",
+  "next": "RAG: cho AI đọc tài liệu của bạn"
+ },
  "lang": "vi",
  "tts": "auto",
  "series": "AI TỪNG BƯỚC",
@@ -9,7 +13,8 @@
   "line1": "RẺ HƠN 90%",
   "line2": "NHỜ CACHE",
   "badge": "%",
-  "note": "PHẦN ĐỌC LẠI TỪ CACHE", "tag": "PROMPT CACHING"
+  "note": "PHẦN ĐỌC LẠI TỪ CACHE",
+  "tag": "PROMPT CACHING"
  },
  "chapters": [
   {
@@ -38,7 +43,10 @@
       "Tính tiền",
       "Bẫy"
      ],
-     "beats": ["tính tiền", "né bẫy"],
+     "beats": [
+      "tính tiền",
+      "né bẫy"
+     ],
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
     }
    ]
@@ -303,16 +311,14 @@
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "31500 so với 200000. Tức là tiết kiệm khoảng 84% cho phần đầu prompt. Phần câu hỏi mới và câu trả lời vẫn tính giá bình thường.",
-     "label": "TIẾT KIỆM ≈ 84%",
-     "pct": 84,
-     "color": "green",
-     "caption": "Chỉ áp dụng cho phần đầu được cache",
+     "tag": "TIẾT KIỆM ≈ 84%",
+     "text": "84% · Chỉ áp dụng cho phần đầu được cache",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
      "beats": [
       "phần câu"
-     ],
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+     ]
     },
     {
      "v": "stat",
@@ -530,7 +536,10 @@
      "say": "Vậy vì sao rẻ khoảng 90%? Vì trên đa số model Anthropic, phần đầu giống hệt được đọc lại với 10% giá, còn ghi cache tốn thêm 25%. Trong ví dụ 20 câu hỏi, bạn tiết kiệm khoảng 84%. Đặt phần cố định lên trước, rồi đo. Tập sau, mình cho AI đọc tài liệu của bạn bằng RAG. Đăng ký kênh để không lỡ.",
      "value": "10% · 84%",
      "label": "Đọc cache thường = 10% giá · Ví dụ 20 câu: tiết kiệm 84%",
-     "beats": ["Trong ví dụ", "Đặt phần"],
+     "beats": [
+      "Trong ví dụ",
+      "Đặt phần"
+     ],
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
     }
    ]

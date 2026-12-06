@@ -215,28 +215,25 @@
      "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "El modelo anterior, o4-mini, casi siempre respondía. Se abstuvo solo el 1 por ciento de las veces. El precio: su tasa de error llegó al 75 por ciento.",
-     "label": "o4-mini: TASA DE ERROR",
-     "pct": 75,
-     "color": "red",
-     "caption": "Abstención 1% · acierto 24% · error 75%",
+     "title": "o4-mini: TASA DE ERROR",
+     "value": "75%",
+     "label": "Abstención 1% · acierto 24% · error 75%",
+     "src": "https://openai.com/index/why-language-models-hallucinate/",
      "beats": [
       "error"
-     ],
-     "src": "https://openai.com/index/why-language-models-hallucinate/"
+     ]
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "El modelo gpt-5-thinking-mini se abstuvo en el 52 por ciento de las preguntas. Su acierto fue 22 por ciento, parecido. Pero su tasa de error bajó al 26 por ciento.",
-     "label": "gpt-5-thinking-mini: TASA DE ERROR",
-     "pct": 26,
-     "color": "green",
-     "caption": "Abstención 52% · acierto 22% · error 26%",
+     "tag": "gpt-5-thinking-mini: TASA DE ERROR",
+     "text": "Abstención 52% · acierto 22% · error 26%",
+     "src": "https://openai.com/index/why-language-models-hallucinate/",
      "beats": [
       "error"
-     ],
-     "src": "https://openai.com/index/why-language-models-hallucinate/"
+     ]
     },
     {
      "v": "compare",
@@ -337,17 +334,15 @@
      "layer": "expert"
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "El artículo da un ejemplo: si el 20 por ciento de los cumpleaños aparece una sola vez en los datos de entrenamiento, espera que un modelo base alucine al menos en el 20 por ciento.",
-     "label": "DATOS VISTOS UNA VEZ",
-     "pct": 20,
-     "color": "yellow",
-     "caption": "Ejemplo del artículo, sobre modelos base",
+     "title": "DATOS VISTOS UNA VEZ",
+     "value": "20%",
+     "label": "Ejemplo del artículo, sobre modelos base",
+     "src": "https://arxiv.org/html/2509.04664v1",
      "beats": [
       "espera"
-     ],
-     "src": "https://arxiv.org/html/2509.04664v1",
-     "layer": "expert"
+     ]
     },
     {
      "v": "compare",

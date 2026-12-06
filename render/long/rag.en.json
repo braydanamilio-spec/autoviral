@@ -336,12 +336,11 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "One more sum. Assume a 200000 token window. Then 16000 tokens take only 8 percent. The rest is left for chat history, instructions and the answer.",
-     "label": "20 CHUNKS IN THE WINDOW",
-     "pct": 8,
-     "color": "green",
-     "caption": "16K of an assumed 200K window",
+     "title": "20 CHUNKS IN THE WINDOW",
+     "value": "8%",
+     "label": "16K of an assumed 200K window",
      "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
      "beats": [
       "The rest"
@@ -370,12 +369,11 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Anthropic measured this across several knowledge domains. With plain embeddings and the top 20 chunks, retrieval still failed 5.7 percent of the time. It sounds small, but out of 100 questions, almost 6 lack the right passage.",
-     "label": "RETRIEVAL SUCCESS AT TOP 20",
-     "pct": 94.3,
-     "color": "yellow",
-     "caption": "Plain embeddings: 5.7% failure rate",
+     "title": "RETRIEVAL SUCCESS AT TOP 20",
+     "value": "94.3%",
+     "label": "Plain embeddings: 5.7% failure rate",
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
       "sounds small"

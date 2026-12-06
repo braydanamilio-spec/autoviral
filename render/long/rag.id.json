@@ -291,12 +291,11 @@
      ]
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Satu hitungan lagi. Misalkan jendela 200000 token. Maka 16000 token hanya memakai 8 persen. Sisanya tersedia untuk riwayat chat, instruksi, dan jawaban.",
-     "label": "20 POTONGAN DI JENDELA",
-     "pct": 8,
-     "color": "green",
-     "caption": "16K dari jendela 200K (asumsi)",
+     "title": "20 POTONGAN DI JENDELA",
+     "value": "8%",
+     "label": "16K dari jendela 200K (asumsi)",
      "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
      "beats": [
       "Sisanya"

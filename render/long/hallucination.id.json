@@ -215,28 +215,25 @@
      "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Model lama, o4-mini, hampir selalu menjawab. Ia hanya abstain 1 persen. Akibatnya: tingkat salahnya mencapai 75 persen.",
-     "label": "o4-mini: TINGKAT SALAH",
-     "pct": 75,
-     "color": "red",
-     "caption": "Abstain 1% · akurat 24% · salah 75%",
+     "title": "o4-mini: TINGKAT SALAH",
+     "value": "75%",
+     "label": "Abstain 1% · akurat 24% · salah 75%",
+     "src": "https://openai.com/index/why-language-models-hallucinate/",
      "beats": [
       "salahnya"
-     ],
-     "src": "https://openai.com/index/why-language-models-hallucinate/"
+     ]
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "Model gpt-5-thinking-mini abstain pada 52 persen soal. Akurasinya 22 persen, hampir sama. Tetapi tingkat salahnya turun ke 26 persen.",
-     "label": "gpt-5-thinking-mini: SALAH",
-     "pct": 26,
-     "color": "green",
-     "caption": "Abstain 52% · akurat 22% · salah 26%",
+     "tag": "gpt-5-thinking-mini: SALAH",
+     "text": "Abstain 52% · akurat 22% · salah 26%",
+     "src": "https://openai.com/index/why-language-models-hallucinate/",
      "beats": [
       "salahnya"
-     ],
-     "src": "https://openai.com/index/why-language-models-hallucinate/"
+     ]
     },
     {
      "v": "compare",
@@ -337,17 +334,15 @@
      "layer": "expert"
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Makalah itu memberi contoh: jika 20 persen fakta tanggal lahir muncul tepat sekali di data latih, model dasar diperkirakan berhalusinasi pada minimal 20 persen.",
-     "label": "FAKTA MUNCUL SEKALI",
-     "pct": 20,
-     "color": "yellow",
-     "caption": "Contoh dari makalah, tentang model dasar",
+     "title": "FAKTA MUNCUL SEKALI",
+     "value": "20%",
+     "label": "Contoh dari makalah, tentang model dasar",
+     "src": "https://arxiv.org/html/2509.04664v1",
      "beats": [
       "diperkirakan"
-     ],
-     "src": "https://arxiv.org/html/2509.04664v1",
-     "layer": "expert"
+     ]
     },
     {
      "v": "compare",

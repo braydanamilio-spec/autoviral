@@ -311,16 +311,14 @@
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "20万に対して3万1500。冒頭部分で、約84%の節約です。新しい質問と答えには、通常の料金がかかります。",
-     "label": "節約 ≈ 84%",
-     "pct": 84,
-     "color": "green",
-     "caption": "キャッシュされた冒頭部分にだけ当てはまる",
+     "tag": "節約 ≈ 84%",
+     "text": "84% · キャッシュされた冒頭部分にだけ当てはまる",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
      "beats": [
       "新しい質問"
-     ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+     ]
     },
     {
      "v": "stat",

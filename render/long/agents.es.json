@@ -256,16 +256,15 @@
      }
     },
     {
-     "v": "meter",
+     "v": "stat",
      "say": "Hay un detalle importante. El resultado de cada paso vuelve al historial. Así, tras unas vueltas, la ventana de contexto se llena rápido. Mientras más corre un agente, más pesada es cada solicitud.",
-     "label": "CONTEXTO TRAS MUCHAS VUELTAS",
-     "pct": 75,
-     "color": "yellow",
-     "caption": "Ilustración: los resultados quedan en el historial",
+     "title": "CONTEXTO TRAS MUCHAS VUELTAS",
+     "value": "75%",
+     "label": "Ilustración: los resultados quedan en el historial",
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
      "beats": [
       "más pesada"
-     ],
-     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+     ]
     },
     {
      "v": "points",
@@ -308,16 +307,14 @@
      "src": "https://www.anthropic.com/engineering/building-effective-agents"
     },
     {
-     "v": "meter",
+     "v": "quote",
      "say": "Alarga la cadena a 20 pasos con el mismo supuesto, y la probabilidad de una ejecución totalmente correcta baja a cerca de 36 por ciento. Por eso los buenos agentes verifican y se corrigen en el camino, en vez de avanzar a ciegas.",
-     "label": "20 PASOS, 95% CADA UNO",
-     "pct": 36,
-     "color": "red",
-     "caption": "0,95^20 ≈ 36%: verifica en el camino",
+     "tag": "20 PASOS, 95% CADA UNO",
+     "text": "0,95^20 ≈ 36%: verifica en el camino",
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
      "beats": [
       "verifican"
-     ],
-     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+     ]
     },
     {
      "v": "flow",
