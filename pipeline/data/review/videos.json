@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T01:09:57Z",
+ "updated": "2026-12-06T01:39:26Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -505,6 +505,118 @@
      "pacing": 7.54,
      "run_id": "47541540563",
      "updated": "2026-12-05T16:47:21Z"
+    }
+   }
+  },
+  {
+   "id": "prompt-writing.hi",
+   "slug": "prompt-writing",
+   "lang": "hi",
+   "kind": "long",
+   "title": "कारगर प्रॉम्प्ट लिखना: एक ढाँचा और एक परीक्षण",
+   "stage": "draft_silent",
+   "script_sha": "1863479e103ebb05",
+   "run_id": "47590829679",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47590829679",
+   "artifact": "long-prompt-writing-hi",
+   "drafted_at": "2026-12-06T01:39:26Z",
+   "updated": "2026-12-06T01:39:26Z",
+   "qc": {
+    "pre": {
+     "score": 98.9,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 64.4,
+     "visual": 24.1,
+     "pacing": 8.0,
+     "run_id": "47590829679",
+     "updated": "2026-12-06T01:39:26Z"
+    }
+   }
+  },
+  {
+   "id": "prompt-writing.id",
+   "slug": "prompt-writing",
+   "lang": "id",
+   "kind": "long",
+   "title": "Menulis prompt yang berhasil: satu kerangka dan satu tes",
+   "stage": "draft_silent",
+   "script_sha": "0caefcf11eea5f0b",
+   "run_id": "47590844734",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47590844734",
+   "artifact": "long-prompt-writing-id",
+   "drafted_at": "2026-12-06T01:39:26Z",
+   "updated": "2026-12-06T01:39:26Z",
+   "qc": {
+    "pre": {
+     "score": 98.7,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 65.1,
+     "visual": 25.05,
+     "pacing": 7.69,
+     "run_id": "47590844734",
+     "updated": "2026-12-06T01:39:26Z"
+    }
+   }
+  },
+  {
+   "id": "prompt-writing.ja",
+   "slug": "prompt-writing",
+   "lang": "ja",
+   "kind": "long",
+   "title": "伝わるプロンプトの書き方：1つの型と1つのテスト",
+   "stage": "draft_silent",
+   "script_sha": "104ede512729d46c",
+   "run_id": "47590859095",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47590859095",
+   "artifact": "long-prompt-writing-ja",
+   "drafted_at": "2026-12-06T01:39:26Z",
+   "updated": "2026-12-06T01:39:26Z",
+   "qc": {
+    "pre": {
+     "score": 98.3,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 65.5,
+     "visual": 25.64,
+     "pacing": 8.0,
+     "run_id": "47590859095",
+     "updated": "2026-12-06T01:39:26Z"
+    }
+   }
+  },
+  {
+   "id": "caching.pt-BR",
+   "slug": "caching",
+   "lang": "pt-BR",
+   "kind": "long",
+   "title": "Prompt caching: pague menos pelo mesmo prompt (Anthropic, OpenAI, Gemini)",
+   "stage": "draft_silent",
+   "script_sha": "54be0e6e8ee13b29",
+   "run_id": "47590873361",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47590873361",
+   "artifact": "long-caching-pt-BR",
+   "drafted_at": "2026-12-06T01:39:26Z",
+   "updated": "2026-12-06T01:39:26Z",
+   "qc": {
+    "pre": {
+     "score": 99.9,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 63.6,
+     "visual": 23.78,
+     "pacing": 7.46,
+     "run_id": "47590873361",
+     "updated": "2026-12-06T01:39:26Z"
     }
    }
   }
