@@ -214,10 +214,10 @@ def s_quote(c, sc, u):
         f, ls, _ = fit_wrap(c, sc["text"], QUOTE_SIZES[si:], W - 2 * 200 - 120, 4)
         lh = max(int(f.size * 1.3), int(max(c.d.textbbox((0, 0), l, font=f)[3] - c.d.textbbox((0, 0), l, font=f)[1] for l in ls) * 1.1), int(c.d.textbbox((0, 0), "Ağ|ेंQy", font=f)[3] * 1.12))   # line pitch from the real ink height of these very lines (stacked Devanagari marks on CI fonts)
         if 150 + lh * len(ls) + 50 <= 700 and all(tw(c.d, l, f)[0] <= W - 2 * 200 - 120 for l in ls): break   # and no long word (de) wider than the card
-    ch = max(300, 150 + lh * len(ls) + 50); top = int(505 - ch / 2)   # card hugs its text: never a big empty card
+    ch = max(250, 130 + lh * len(ls) + 40); top = int(505 - ch / 2)   # card hugs its text: never a big empty card
     c.box(200, top, W - 200, top + ch, C["yellow"], a, fill=(12, 20, 38), r=30, name="card", ticks=True)
     c.text(sc.get("tag", "KEY IDEA"), 250, top + 45, font(40, True, True), C["green"], a, glow=False, name="tag", parent="card")
-    y = top + 130 + (ch - 180 - lh * len(ls)) / 2
+    y = top + 100 + (ch - 140 - lh * len(ls)) / 2
     for j, l in enumerate(ls): c.text(l, W / 2, y + lh * j, f, C["white"], A(sc, u, 1 + j, .3 + j * .25), "c", name=f"q{j}", parent="card")
 
 def s_chapter(c, sc, u):    # auto-generated chapter card
@@ -424,7 +424,7 @@ def render_full(src, outdir, audio_only=False):
                 pl = beats.plan(sc, wt or [], dur, probe); ccache = {}
                 for t_, k_, _ in pl["ev"]: beatlog.append((round(starts[i] + t_, 2), k_))
             ng = len(guard.events)
-            guarded = bool(HF_VIDEO) or (tm and langs.script(S.get("lang", "en")) != "latin")   # PIL path in CJK / Devanagari: the focus plate alone moves too few pixels
+            guarded = bool(HF_VIDEO) or tm   # safety net for every script: where the focus plate alone moves too few pixels (CJK, Devanagari, and Latin scenes with one beat) a camera step breaks a still > 2.4 s
             for fr in range(nfr):
                 T = (f0 + fr) / FPS; t = max(0.0, T - starts[i])
                 if HF_VIDEO: bim = guard.frame(hf_base(T / total, ticks), T, dur - t)   # HyperFrames frame + camera step when it holds still > 2.6 s

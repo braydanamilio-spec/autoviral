@@ -422,7 +422,8 @@ def install_long(RL):
         pr = T.get("cwd", "~/my-app") + " ❯ "; longest = max([len(r.get("prompt", pr)) + len(r["cmd"]) if "cmd" in r else len(r.get("out", "")) for r in rows if isinstance(r, dict)] + [20])
         k = min(k, max(1.3, (1680 - 70 * k) / (longest * mono(int(30 * k)).getlength("M")) * k))   # shrink before the panel's own fit loop would
         w = min(w, max(900, longest * mono(int(30 * k)).getlength("M") + 110 * k))                   # panel hugs the longest line: text mass stays centred
-        terminal(c.im, (cx - w / 2, y0, cx + w / 2, y1), dict(T, _border=(34, 211, 238), _bw=4), u, a=RL.ease(u * 4), scale=k); c.reg("term", (cx - w / 2, y0, cx + w / 2, y1))
+        hh = min(y1 - y0, int((88 + 46.5 * n) * k * 1.12)); ty0 = int(y0 + (y1 - y0 - hh) / 2)   # the panel hugs its lines (a few lines in a tall panel scored as an empty card)
+        terminal(c.im, (cx - w / 2, ty0, cx + w / 2, ty0 + hh), dict(T, _border=(34, 211, 238), _bw=4), u, a=RL.ease(u * 4), scale=k); c.reg("term", (cx - w / 2, ty0, cx + w / 2, ty0 + hh))
 
     def s_claudecode(c, sc, u):
         A = area(c, sc, u); x0, y0, x1, y1 = A; cx = (x0 + x1) / 2; w = min(x1 - x0, 1380)
