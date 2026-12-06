@@ -17,6 +17,12 @@ else:
 j = re.search(r"def listen_button\(.*?\n(.*?)\n    st = ", src, re.S)
 if not j or "if not ag" not in j.group(1) or 'return "", ""' not in j.group(1):
     fails.append("listen_button must return no button and no script when there is no pre-built audio")
+# resources can carry a pre-built voice (files res-<slug>) and the hash cache covers voice + render parameters
+bsrc = src
+if "(guides|resources)" not in bsrc or '"res-"' not in bsrc: fails.append("build.py listen_audio must map /resources/<slug>/ to listen_audio/<lang>/res-<slug>.json")
+ts = open(os.path.join(ROOT, "site", "listen_tts.py"), encoding="utf-8").read()
+if '"--kind"' not in ts or '"res-" + raw_slug' not in ts: fails.append("listen_tts.py needs --kind resources (res-<slug> file keys)")
+if "render_params()" not in ts.split("def text_hash")[1].split("\n\n")[0]: fails.append("text_hash must include render_params() (voice + parameters)")
 n = bad = 0
 if len(sys.argv) > 1:
     for f in glob.glob(os.path.join(sys.argv[1], "**", "*.html"), recursive=True):

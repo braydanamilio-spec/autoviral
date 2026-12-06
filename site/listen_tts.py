@@ -281,9 +281,15 @@ def voice_page_edge(page, lang, slug, outdir, cache, voice):
     return mp3, {"v": 1, "lang": lang, "dur": round(dur, 2), "voice": "edge:" + used, "blocks": meta, "words": words}
 
 
+def render_params():
+    """everything besides the text that changes how the audio sounds: a change here must re-voice every page (hash cache)."""
+    g = globals()
+    return json.dumps({k: g.get(k) for k in ("CHUNK_CHARS", "CHUNK_GAP", "SENT_GAP", "BLOCK_GAP", "TRIM", "EDGE_FALLBACK")}, sort_keys=True, default=str)
+
+
 def text_hash(page, lang, voice):
     blocks = blocks_of(open(page, encoding="utf-8").read(), lang)
-    return hashlib.sha1((voice + "\n" + "\n".join(t for _, t in blocks)).encode()).hexdigest()[:16]
+    return hashlib.sha1((voice + "\n" + render_params() + "\n" + "\n".join(t for _, t in blocks)).encode()).hexdigest()[:16]
 
 
 SENT_GAP, BLOCK_GAP = 0.22, 0.45     # natural pauses: between sentences of one block / between blocks (headings, paragraphs)
@@ -402,6 +408,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pub", default=os.path.join(ROOT, "public"))
     ap.add_argument("--lang", required=True)
+    ap.add_argument("--kind", default="guides", choices=["guides", "resources"], help="guides = content/<lang>/articles; resources = content/<lang>/resources (cheat sheets, checklists). Resource files are named res-<slug>.")
     ap.add_argument("--ids", required=True, help="comma list of article ids or slugs")
     ap.add_argument("--out", default=os.path.join(REPO, "out", "listen"))
     ap.add_argument("--words", action="store_true")
@@ -412,16 +419,18 @@ def main():
     ap.add_argument("--release-url", default="https://github.com/braydanamilio-spec/autoviral/releases/download/listen-audio")
     a = ap.parse_args()
     lang = a.lang; pre = "" if lang == "en" else "/" + lang
-    adir = os.path.join(ROOT, "content", lang, "articles")
+    adir = os.path.join(ROOT, "content", lang, "articles" if a.kind == "guides" else "resources")
     want = [x.strip() for x in a.ids.split(",") if x.strip()]
     done, seen, failed = [], 0, []
     si, sn = (int(x) for x in a.shard.split("/"))
     for fn in sorted(os.listdir(adir)):
-        slug = fn[:-3]; m = re.search(r"^id:\s*(\S+)", open(os.path.join(adir, fn), encoding="utf-8").read(), re.M)
-        if want != ["all"] and slug not in want and not (m and m.group(1) in want): continue
+        if not fn.endswith(".md"): continue
+        raw_slug = fn[:-3]; slug = raw_slug if a.kind == "guides" else "res-" + raw_slug   # slug = file key for mp3/timing/cache (resources get a prefix: a guide and a resource can share a name)
+        m = re.search(r"^id:\s*(\S+)", open(os.path.join(adir, fn), encoding="utf-8").read(), re.M)
+        if want != ["all"] and raw_slug not in want and slug not in want and not (m and m.group(1) in want): continue
         seen += 1
         if (seen - 1) % sn != si: continue
-        page = os.path.join(a.pub, pre.strip("/"), "guides", slug, "index.html")
+        page = os.path.join(a.pub, pre.strip("/"), a.kind, raw_slug, "index.html")
         if not os.path.exists(page): print("skip (not built / scheduled):", lang, slug); continue
         if a.ab:
             ab_samples(page, lang, slug, a.ab.split(",")); done.append("ab " + slug); break

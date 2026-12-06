@@ -483,8 +483,9 @@ LISTEN_AUDIO_DIR = os.path.join(ROOT, "listen_audio")   # CI timings (site/liste
 
 def listen_audio(lang, url):
     """(mp3 url, served timing url, seconds) when the page has a pre-rendered site voice, else None."""
-    m = re.search(r"/guides/([^/]+)/$", url)
-    f = m and os.path.join(LISTEN_AUDIO_DIR, lang, m.group(1) + ".json")
+    m = re.search(r"/(guides|resources)/([^/]+)/$", url)
+    key = m and (m.group(2) if m.group(1) == "guides" else "res-" + m.group(2))   # resources: site/listen_audio/<lang>/res-<slug>.json
+    f = m and os.path.join(LISTEN_AUDIO_DIR, lang, key + ".json")
     if not f or not os.path.exists(f):
         return None
     J = json.load(open(f, encoding="utf-8"))
@@ -497,7 +498,7 @@ def listen_audio(lang, url):
             s, e = round(s * 100), round(e * 100); r += [s - prev, e - s]; prev = e
         b.append(r)
     pub = json.dumps({"v": 2, "d": J["dur"], "b": b}, ensure_ascii=False, separators=(",", ":"))
-    path = "assets/listen/%s-%s-%s.json" % (lang, m.group(1), hashlib.md5(pub.encode()).hexdigest()[:8])
+    path = "assets/listen/%s-%s-%s.json" % (lang, key, hashlib.md5(pub.encode()).hexdigest()[:8])
     write(path, pub)
     return J["src"], "/" + path, J["dur"]
 

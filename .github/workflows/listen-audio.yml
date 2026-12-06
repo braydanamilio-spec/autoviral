@@ -8,6 +8,7 @@ on:
     inputs:
       langs: { description: 'space-separated site langs (en vi pt de fr es id hi ja ko ru tr it ar th)', default: 'vi en' }
       ids: { description: 'comma list of article ids or slugs, or "all"', default: 'agents' }
+      kind: { description: 'guides (articles) or resources (cheat sheets, checklists; files are res-<slug>)', default: 'guides' }
       words: { description: 'word timestamps in the repo JSON (faster-whisper; engine auto only; the site highlights by sentence)', default: 'false' }
       shards: { description: 'split each language over N parallel jobs (slow local voices, e.g. vi VieNeu: 4)', default: '1' }
       engine: { description: 'auto = local voices (VieNeu/Kokoro/Qwen3/Supertonic) | edge = unofficial Microsoft endpoint, no licence grant (opt-in only)', default: 'auto' }
@@ -39,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350   # Qwen3 on CPU: some pt/de shards need more than 2 h
     strategy: { fail-fast: false, max-parallel: 6, matrix: { include: '${{ fromJSON(needs.plan.outputs.matrix) }}' } }
-    env: { IN_WORDS: "${{ inputs.words }}", LANG_: '${{ matrix.lang }}', IDS: '${{ inputs.ids }}', TTS_NO_ELEVENLABS: '1', SITE_OUT: '${{ github.workspace }}/out/pub', SHARD: '${{ matrix.shard }}', ENGINE: '${{ inputs.engine }}', VOICE: '${{ inputs.voice }}', AB: '${{ inputs.ab }}' }
+    env: { IN_WORDS: "${{ inputs.words }}", LANG_: '${{ matrix.lang }}', IDS: '${{ inputs.ids }}', KIND: '${{ inputs.kind }}', TTS_NO_ELEVENLABS: '1', SITE_OUT: '${{ github.workspace }}/out/pub', SHARD: '${{ matrix.shard }}', ENGINE: '${{ inputs.engine }}', VOICE: '${{ inputs.voice }}', AB: '${{ inputs.ab }}' }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
@@ -74,7 +75,7 @@ jobs:
         run: |
           W=""; [ "$IN_WORDS" = true ] && W="--words"
           X=(--engine "$ENGINE"); [ -n "$VOICE" ] && X+=(--voice "$VOICE"); [ -n "$AB" ] && X+=(--ab "$AB")
-          python3 site/listen_tts.py --pub "$SITE_OUT" --lang "$LANG_" --ids "$IDS" --shard "$SHARD" $W "${X[@]}"
+          python3 site/listen_tts.py --pub "$SITE_OUT" --lang "$LANG_" --ids "$IDS" --kind "${KIND:-guides}" --shard "$SHARD" $W "${X[@]}"
           mkdir -p out/listen && ls out/listen out/listen-ab 2>/dev/null || true
           python3 -c "import sys; sys.path.insert(0,'render'); import tts; tts.write_summary()" || true
       - name: Keep only the timing JSON this job wrote (publish merges all shards; old copies would overwrite new ones)
