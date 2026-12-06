@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T02:00:27Z",
+ "updated": "2026-12-06T02:43:06Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -168,13 +168,13 @@
    "lang": "de",
    "kind": "long",
    "title": "Prompt Caching: weniger zahlen für denselben Prompt (Anthropic, OpenAI, Gemini)",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "06bee2d49c8c30a3",
-   "run_id": "47311157721",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47311157721",
+   "run_id": "47596018357",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47596018357",
    "artifact": "long-caching-de",
    "drafted_at": "2026-12-04T10:28:34Z",
-   "updated": "2026-12-04T10:28:34Z",
+   "updated": "2026-12-06T02:43:06Z",
    "qc": {
     "pre": {
      "score": 99.9,
@@ -187,8 +187,37 @@
      "pacing": 7.9,
      "run_id": "47594302351",
      "updated": "2026-12-06T02:00:27Z"
+    },
+    "post": {
+     "score": 92.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.978,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.9,
+      "pacing": 0.485
+     }
     }
-   }
+   },
+   "auto_voice": {
+    "result": "passed",
+    "voiced": true,
+    "note": "POST 92.9",
+    "sig": "36fe8febd8a4548a",
+    "at": "2026-12-06T02:43:06Z",
+    "run_id": "47596018357"
+   },
+   "voiced_sha": "06bee2d49c8c30a3",
+   "voiced_at": "2026-12-06T02:43:06Z"
   },
   {
    "id": "context-windows.es",
