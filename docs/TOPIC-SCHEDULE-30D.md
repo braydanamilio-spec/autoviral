@@ -2,7 +2,7 @@
 
 Per day, per channel: 1 long + 1 Short (2nd Short only when a second angle exists). One topic per day, shared slug in all languages; facts/sources identical, examples, tone and the "local angle" are written natively per language (not word-for-word translation). All evergreen: no prices, model versions or news baked in. Every script: QC PRE >= 92, `native_review:false`, AI-voice disclosure, sources with verified date. Nothing here claims a person reviewed anything.
 
-Pipeline order = table order (day 1 first). READY means long + Short exist in all 9 languages and pass QC PRE >= 92 (deterministic only; no native review, no LLM judge). Config slugs, in order, for the video session: tokens, context-windows, caching, agents, rag, hallucination, mcp, prompt-injection, prompt-writing, voice-clone-scams, llm-explained, ai-privacy-checklist, choosing-a-model, ai-for-excel, ai-summarize-pdf.
+Pipeline order = table order (day 1 first). READY means long + Short exist in all 9 languages and pass QC PRE >= 92 (deterministic only; no native review, no LLM judge). Config slugs, in order, for the video session: tokens, context-windows, caching, agents, rag, hallucination, mcp, prompt-injection, prompt-writing, voice-clone-scams, llm-explained, ai-privacy-checklist, choosing-a-model, ai-for-excel, ai-summarize-pdf, ai-email-writer, ai-study-method, ai-fact-check, ai-image-prompts, deepfake-spotting.
 
 Status (2026-12-06): days 1-10 scripted in all 9 languages, long + Short, QC PRE >= 92 each (lowest: Short context-windows.id 92.2). Origin: day 1-5 originals are vi/en; every other language is a translation/adaptation from en (not independent originals), reviewed only by deterministic QC PRE; no native review, no LLM judge. Days 6-10 (hallucination, mcp, prompt-injection, prompt-writing, voice-clone-scams): vi/en originals, 7 languages translated from en.
 
@@ -23,11 +23,11 @@ Status (2026-12-06): days 1-10 scripted in all 9 languages, long + Short, QC PRE
 | 13 | choosing-a-model | Which AI model for which job (method, no rankings) | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
 | 14 | ai-for-excel | AI with spreadsheets: formulas you can verify | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
 | 15 | ai-summarize-pdf | Summarize a long document without losing facts | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
-| 16 | ai-email-writer | Professional email in 3 steps (local politeness norms) | vi+en done; 7 languages in progress |
-| 17 | ai-study-method | Study with AI without cheating yourself | vi+en done; 7 languages in progress |
-| 18 | ai-fact-check | Check an AI answer in 5 minutes | vi+en done; 7 languages in progress |
-| 19 | ai-image-prompts | Image prompts: subject, style, light, limits (copyright basics) | vi+en done; 7 languages in progress |
-| 20 | deepfake-spotting | Spot a deepfake image/video | vi+en done; 7 languages in progress |
+| 16 | ai-email-writer | Professional email in 3 steps (local politeness norms) | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
+| 17 | ai-study-method | Study with AI without cheating yourself | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
+| 18 | ai-fact-check | Check an AI answer in 5 minutes | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
+| 19 | ai-image-prompts | Image prompts: subject, style, light, limits (copyright basics) | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
+| 20 | deepfake-spotting | Spot a deepfake image/video | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
 | 21 | automation-basics | Automate one boring task: trigger, action, check | to write |
 | 22 | claude-md-memory | Give your AI project a memory (CLAUDE.md, rules files) | to write |
 | 23 | ai-small-business | AI for a small shop: 3 safe uses | to write (local angle per market) |
