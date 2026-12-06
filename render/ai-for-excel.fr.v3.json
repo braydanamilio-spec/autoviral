@@ -1,0 +1,226 @@
+{
+ "outro": {
+  "takeaway": "L'IA donne un total, à vous de vérifier.",
+  "action": "Additionnez 3 lignes avant de croire.",
+  "next": "Comment écrire une consigne"
+ },
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉPISODE 12",
+ "title": "Le total de l'IA est-il juste ?",
+ "steps": [
+  "TOTAL",
+  "ADDITION",
+  "ÉCART",
+  "RÈGLES"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "L'IA donne 1 total.",
+    "Est-il juste ?"
+   ],
+   "say": "L'IA donne 1 total. Est-il juste ?",
+   "src": "https://support.microsoft.com/fr-fr/office/fonction-somme-si-ens-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "VÉRIFIEZ",
+   "sub": "avant de croire",
+   "say": "Ne le croyez pas : vérifiez-le.",
+   "src": "https://support.microsoft.com/fr-fr/office/fonction-somme-si-ens-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "3",
+   "label": "lignes qu'on additionne à la main",
+   "sub": "chiffres supposés",
+   "say": "Essayez sur 3 lignes qu'on additionne à la main.",
+   "src": "https://support.microsoft.com/fr-fr/office/fonction-somme-si-ens-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Trois lignes : Nord 120, Sud 80, Nord 50.",
+   "sub": "Une illustration",
+   "src": "https://support.microsoft.com/fr-fr/office/fonction-somme-si-ens-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "caption": "3 LIGNES D'ESSAI",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Nord  Stylos  120"
+     },
+     {
+      "out": "Sud   Stylos   80"
+     },
+     {
+      "out": "Nord  Stylos   50"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "TOTAL DU NORD ?",
+   "sub": "D'abord à la main",
+   "say": "Quel est le total du Nord ?",
+   "src": "https://support.microsoft.com/fr-fr/office/fonction-somme-si-ens-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "170",
+   "label": "120 + 50, à la main",
+   "sub": "chiffres supposés",
+   "say": "120 plus 50 font 170.",
+   "src": "https://support.microsoft.com/fr-fr/office/fonction-somme-si-ens-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Une formule juste doit afficher 170.",
+   "sub": "Une illustration",
+   "src": "https://support.microsoft.com/fr-fr/office/fonction-somme-si-ens-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "caption": "IL FAUT 170",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "=SOMME.SI.ENS(C2:C4;A2:A4;\"Nord\")"
+     },
+     {
+      "out": "170  ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 RÈGLES",
+   "items": [
+    "Décrire les colonnes",
+    "Formule et raison",
+    "Tester sur 3 lignes"
+   ],
+   "sub": "Règle 1",
+   "say": "Un : décrivez les colonnes, pas les données.",
+   "src": "https://support.google.com/docs/answer/3238496?hl=fr"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 RÈGLES",
+   "items": [
+    "Décrire les colonnes",
+    "Formule et raison",
+    "Tester sur 3 lignes"
+   ],
+   "sub": "Règle 2",
+   "say": "Deux : demandez la formule, et pourquoi.",
+   "src": "https://support.google.com/docs/answer/3238496?hl=fr"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Si vous voyez 250, Sud a été ajouté par erreur.",
+   "sub": "Une illustration",
+   "src": "https://support.microsoft.com/fr-fr/office/fonction-somme-si-ens-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "caption": "FAUX : 250",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "=SOMME(C2:C4)"
+     },
+     {
+      "out": "250  ✗"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 RÈGLES",
+   "items": [
+    "Décrire les colonnes",
+    "Formule et raison",
+    "Tester sur 3 lignes"
+   ],
+   "sub": "Règle 3",
+   "say": "Trois : testez sur trois lignes.",
+   "src": "https://support.microsoft.com/fr-fr/office/fonction-somme-si-ens-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RÉCAP",
+   "items": [
+    "Décrire, ne pas coller",
+    "Formule et raison",
+    "3 lignes à la main"
+   ],
+   "sub": "Récap",
+   "say": "En bref : décrivez, demandez pourquoi, additionnez à la main.",
+   "src": "https://support.microsoft.com/fr-fr/office/fonction-somme-si-ens-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "À ESSAYER",
+   "hint": "Additionnez 3 lignes avant de croire",
+   "sub": "Ensuite : écrire une consigne",
+   "say": "Alors, le total était-il juste ? Conseil : essayez ceci, additionnez 3 lignes.",
+   "src": "https://support.microsoft.com/fr-fr/office/fonction-somme-si-ens-c9e748f5-7ea7-455d-9406-611cebce642b"
+  }
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://support.microsoft.com/fr-fr/office/fonction-somme-si-ens-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "verified": "2026-12-06",
+   "claim": "SOMME.SI.ENS : syntaxe et conditions"
+  },
+  {
+   "url": "https://support.google.com/docs/answer/3238496?hl=fr",
+   "verified": "2026-12-06",
+   "claim": "Google Sheets en français : SOMME.SI.ENS, une ligne doit remplir tous les critères"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "verified": "2026-12-06",
+   "claim": "SUMIFS : syntaxe et exigences"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

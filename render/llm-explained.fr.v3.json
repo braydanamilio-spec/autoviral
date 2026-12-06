@@ -1,0 +1,197 @@
+{
+ "outro": {
+  "takeaway": "Elle prédit, elle ne cherche pas.",
+  "action": "Vérifiez un fait dans la réponse.",
+  "next": "C'est quoi, le RAG ?"
+ },
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉPISODE 12",
+ "title": "L'IA cherche-t-elle ou devine-t-elle ?",
+ "steps": [
+  "IDÉE",
+  "COMMENT",
+  "PROBLÈME",
+  "À FAIRE"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "L'IA cherche",
+    "ou devine 1 mot ?"
+   ],
+   "say": "L'IA cherche, ou devine 1 mot ?",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "MOT SUIVANT",
+   "sub": "c'est l'idée de base",
+   "say": "À la base, elle prédit le mot suivant.",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "TOKEN",
+   "label": "un mot, un bout de mot ou 1 caractère",
+   "sub": "Un petit morceau à la fois",
+   "say": "Elle écrit un petit morceau à la fois : un token.",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Elle note chaque suite possible, puis en choisit une.",
+   "sub": "Scores pour l'exemple",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+   "caption": "NOTER, PUIS CHOISIR",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "tapis : 60  toit : 25"
+     },
+     {
+      "out": "→ choisit : tapis"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "ALORS, C'EST TOUJOURS VRAI ?",
+   "sub": "Regardons son apprentissage",
+   "say": "Alors, est-ce toujours vrai ?",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "PROBABLE",
+   "label": "n'est pas synonyme de vrai",
+   "sub": "Fluide n'est pas vrai",
+   "say": "Non. Elle apprend à produire du probable, pas à vérifier des faits.",
+   "src": "https://arxiv.org/abs/2509.04664",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 BONS RÉFLEXES",
+   "items": [
+    "Vérifier les faits rares",
+    "Demander des citations",
+    "Autoriser « je ne sais pas »"
+   ],
+   "sub": "Réflexe 1",
+   "say": "Un : vérifiez les noms, chiffres et dates rares.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Un exemple de consigne : répondre uniquement à partir de ce texte.",
+   "sub": "Une illustration",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "COLLEZ CETTE LIGNE",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Réponds à partir de ce texte seul."
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 BONS RÉFLEXES",
+   "items": [
+    "Vérifier les faits rares",
+    "Demander des citations",
+    "Autoriser « je ne sais pas »"
+   ],
+   "sub": "Réflexe 2",
+   "say": "Deux : sur un long document, demandez des citations exactes.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 BONS RÉFLEXES",
+   "items": [
+    "Vérifier les faits rares",
+    "Demander des citations",
+    "Autoriser « je ne sais pas »"
+   ],
+   "sub": "Réflexe 3",
+   "say": "Trois : autorisez-la à dire « je ne sais pas ».",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RÉCAP",
+   "items": [
+    "Prédit le mot suivant",
+    "Aucune recherche cachée",
+    "Fluide n'est pas vrai"
+   ],
+   "sub": "Récap",
+   "say": "En bref : elle prédit le mot suivant, elle ne cherche pas.",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "À ESSAYER",
+   "hint": "Vérifiez un fait dans la réponse",
+   "sub": "Ensuite : le RAG",
+   "say": "Alors, recherche ou devinette ? Elle devine. Conseil : essayez ceci, vérifiez un fait.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "qa",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+   "verified": "2026-12-06",
+   "claim": "LLM = autocomplétion ; token = mot, morceau de mot ou caractère"
+  },
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-06",
+   "claim": "Hallucination comme erreur de classification ; évaluations qui récompensent la devinette"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Autoriser « je ne sais pas » ; citations ; références ; réduit sans supprimer"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

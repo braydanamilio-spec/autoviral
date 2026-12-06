@@ -1,0 +1,221 @@
+{
+ "outro": {
+  "takeaway": "Fluide ne veut pas dire complet.",
+  "action": "Exigez des citations avec les pages.",
+  "next": "Écrire ses consignes"
+ },
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉPISODE 8",
+ "title": "Résumer un PDF avec l'IA sans perdre les faits",
+ "steps": [
+  "PROBLÈME",
+  "CITATIONS",
+  "SECTIONS",
+  "CONTRÔLE"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 résumé d'IA fluide :",
+    "les faits sont-ils là ?"
+   ],
+   "say": "1 résumé d'IA fluide : les faits sont-ils là ?",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "CITEZ",
+   "sub": "les mots exacts, avec la page",
+   "say": "La parade : exigez les mots exacts.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "+ PAGE",
+   "label": "chaque citation a son numéro",
+   "sub": "Ouvrez la page pour vérifier",
+   "say": "Ajoutez un numéro de page à chaque citation.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Copiez cette consigne : cite, donne la page, dis-le s'il n'y en a pas.",
+   "sub": "Un modèle de notre cru",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "COPIEZ CETTE CONSIGNE",
+   "tone": "green",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "Cite ce qui répond, avec les pages. Rien ? Dis-le.",
+    "events": [
+     {
+      "say": "Exemple : citation + page 14"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "POURQUOI PAS TOUT COLLER ?",
+   "sub": "La position dans le texte compte",
+   "say": "Pourquoi ne pas coller tout le fichier d'un coup ?",
+   "src": "https://arxiv.org/abs/2307.03172"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Une étude de 2023 : réponse dans le document un, 75,8 pour cent de réussite. Dans le dixième, 53,8.",
+   "sub": "Un modèle, 20 documents",
+   "src": "https://arxiv.org/abs/2307.03172",
+   "caption": "LA POSITION DE LA RÉPONSE COMPTE",
+   "tone": "yellow",
+   "visual": {
+    "kind": "bars",
+    "unit": "%",
+    "items": [
+     {
+      "label": "Doc 1",
+      "value": 75.8,
+      "color": "green"
+     },
+     {
+      "label": "Doc 10",
+      "value": 53.8,
+      "color": "red"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 ÉTAPES",
+   "items": [
+    "Citations et pages",
+    "Une section à la fois",
+    "Contrôler 3 points"
+   ],
+   "sub": "Étape 1",
+   "say": "Un : demandez des citations avec numéros de page.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Deux : une section à la fois, pas le fichier entier.",
+   "sub": "Une illustration",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "caption": "UNE PARTIE PAR PASSAGE",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Partie 3 seulement (p. 41–58)."
+     },
+     {
+      "out": "5 puces, une citation chacune."
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 ÉTAPES",
+   "items": [
+    "Citations et pages",
+    "Une section à la fois",
+    "Contrôler 3 points"
+   ],
+   "sub": "Étape 2",
+   "say": "Une section à la fois garde chaque note assez petite pour la contrôler.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 ÉTAPES",
+   "items": [
+    "Citations et pages",
+    "Une section à la fois",
+    "Contrôler 3 points"
+   ],
+   "sub": "Étape 3",
+   "say": "Trois : choisissez 3 affirmations et comparez-les à la source.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RÉCAP",
+   "items": [
+    "Citations et pages",
+    "Une section à la fois",
+    "3 contrôles"
+   ],
+   "sub": "Récap",
+   "say": "En bref : citations, sections, puis trois contrôles.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "À ESSAYER",
+   "hint": "Ouvrez 3 pages citées",
+   "sub": "Ensuite : écrire ses consignes",
+   "say": "Alors, un résumé fluide peut manquer des faits. Conseil : essayez ceci, ouvrez trois pages citées.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-06",
+   "claim": "Lost in the Middle : 20 documents, GPT-3.5-Turbo 75,8 % (premier) contre 53,8 % (dixième) ; modèles de 2023"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Citations d'abord ; vérifier les affirmations par des citations ; réduit sans supprimer"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "Citer d'abord les passages pertinents pour les longs documents"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "verified": "2026-12-06",
+   "claim": "Découper les PDF denses en sections"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

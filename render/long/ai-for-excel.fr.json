@@ -1,0 +1,733 @@
+{
+ "outro": {
+  "takeaway": "Décrivez, demandez une formule, testez 3 lignes.",
+  "action": "Additionnez 3 lignes avant de croire un total.",
+  "next": "Comment écrire une bonne consigne ?"
+ },
+ "lang": "fr",
+ "tts": "auto",
+ "series": "L'IA PAS À PAS",
+ "ep": "LONG 11",
+ "title": "L'IA et Excel en sécurité : vérifiez chaque nombre",
+ "thumb": {
+  "line1": "L'IA ET EXCEL :",
+  "line2": "LE TOTAL EST JUSTE ?",
+  "badge": "!",
+  "tag": "FORMULE + CONTRÔLE"
+ },
+ "chapters": [
+  {
+   "title": "Introduction",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "L'IA vous donne 1 total. Est-il juste ? Ne le croyez pas encore. À la fin de cette vidéo, vous saurez vérifier en trois étapes n'importe quel résultat de tableur donné par une IA.",
+     "lines": [
+      "L'IA VOUS DONNE",
+      "UN TOTAL ?"
+     ],
+     "tag": "L'IA ET LES TABLEURS",
+     "src": "https://support.microsoft.com/fr-fr/office/fonction-somme-si-ens-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "compare",
+     "say": "Voici l'erreur courante : on colle tout le tableau dans un chat, on prend le nombre renvoyé et on passe à autre chose. Une habitude plus sûre : décrire les colonnes, puis tester soi-même la réponse.",
+     "title": "DEUX HABITUDES",
+     "left": {
+      "title": "Habitude risquée",
+      "items": [
+       "Coller tout le tableau",
+       "Croire le nombre",
+       "Ne jamais tester"
+      ]
+     },
+     "right": {
+      "title": "Habitude plus sûre",
+      "items": [
+       "Décrire les colonnes",
+       "Demander une formule",
+       "Tester sur 3 lignes"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "colle",
+      "décrire"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "points",
+     "say": "Nous allons voir quatre règles. Décrire les colonnes, pas les données. Demander une formule avec son explication. La tester sur trois lignes qu'on peut additionner de tête. Et garder les données privées hors du chat. Chaque règle a son petit exemple à tenter en deux minutes.",
+     "title": "4 RÈGLES",
+     "items": [
+      "Décrire les colonnes",
+      "Formule et explication",
+      "Tester 3 lignes à la main",
+      "Garder le privé dehors"
+     ],
+     "beats": [
+      "colonnes",
+      "formule",
+      "trois lignes"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    }
+   ]
+  },
+  {
+   "title": "Décrire, ne pas coller",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Règle un : décrivez les colonnes, pas les données. Il suffit de dire que la colonne A est la région, la colonne B le produit, et la colonne C le montant en euros.",
+     "tag": "RÈGLE 1 : DÉCRIRE",
+     "text": "Colonne A : Région. Colonne B : Produit. Colonne C : Montant.",
+     "beats": [
+      "colonne A",
+      "produit",
+      "euros"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "terminal",
+     "say": "Une bonne consigne nomme les colonnes, donne l'objectif et demande une explication. Elle ne contient ni nom de client, ni vraie ligne, ni rien de privé.",
+     "title": "UNE BONNE CONSIGNE",
+     "nodes": [
+      "Nommer les colonnes",
+      "Donner l'objectif",
+      "Demander l'explication"
+     ],
+     "caption": "Aucune vraie ligne dedans",
+     "beats": [
+      "colonnes",
+      "explication"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Colonnes : A Région, B Produit, C Montant"
+       },
+       {
+        "out": "But : total pour Nord et Stylos"
+       },
+       {
+        "out": "Écris une formule, explique chaque partie"
+       }
+      ]
+     },
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "stat",
+     "say": "Pourquoi cette prudence ? Pour les offres grand public de ChatGPT, la page d'aide d'OpenAI indique que votre contenu peut servir à entraîner ses modèles, sauf refus de votre part. Un tableau collé est un contenu aussi.",
+     "value": "SAUF REFUS",
+     "label": "les offres grand public peuvent s'entraîner sur le contenu",
+     "beats": [
+      "entraîner",
+      "refus"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "points",
+     "say": "Que peut-on dire sans risque à l'IA ? Les noms de colonnes et leur sens. L'objectif en mots simples. Et quelle appli, quelle version : les fonctions disponibles changent d'une version à l'autre.",
+     "title": "CE QU'IL FAUT LUI DIRE",
+     "items": [
+      "Noms de colonnes et sens",
+      "L'objectif en mots simples",
+      "Quelle appli, quelle version"
+     ],
+     "beats": [
+      "noms de colonnes",
+      "version"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
+    },
+    {
+     "v": "flow",
+     "say": "Même après un refus, gardez les vraies lignes sur votre machine. Remplacez les noms de personnes par des étiquettes, retirez les identifiants, et essayez la formule sur quelques lignes inventées.",
+     "title": "LES DONNÉES RESTENT CHEZ VOUS",
+     "nodes": [
+      "Le vrai tableau reste chez vous",
+      "Décrire les colonnes seulement",
+      "Essayer sur des lignes inventées"
+     ],
+     "caption": "Les vraies lignes ne sortent pas",
+     "beats": [
+      "noms",
+      "inventées"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    }
+   ]
+  },
+  {
+   "title": "Formule et explication",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Règle deux : demandez une formule avec son explication, pas seulement un nombre. Un nombre seul ne donne rien à contrôler, alors qu'une formule se lit morceau par morceau.",
+     "tag": "RÈGLE 2 : DEMANDER POURQUOI",
+     "text": "Écris la formule et explique chaque partie.",
+     "beats": [
+      "formule",
+      "explication"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "title",
+     "say": "Passons à un exemple, avec des chiffres inventés. Trois lignes seulement, assez petites pour être additionnées de tête. L'objectif : le total des stylos vendus dans la région Nord.",
+     "lines": [
+      "EXEMPLE",
+      "PAS À PAS"
+     ],
+     "tag": "DONNÉES SUPPOSÉES",
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "points",
+     "say": "Voici les trois lignes d'essai. Nord, Stylos, 120. Sud, Stylos, 80. Nord, Stylos, 50. Seules deux lignes concernent le Nord, et ce sont toutes deux des stylos.",
+     "title": "3 LIGNES D'ESSAI (SUPPOSÉES)",
+     "items": [
+      "Nord · Stylos · 120",
+      "Sud · Stylos · 80",
+      "Nord · Stylos · 50"
+     ],
+     "beats": [
+      "120",
+      "80",
+      "50"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "terminal",
+     "say": "L'IA propose la fonction SOMME.SI.ENS. La page de Microsoft en français donne la syntaxe : d'abord la plage à additionner, puis des paires formées d'une plage de critères et d'un critère.",
+     "title": "LA FORMULE DE L'IA",
+     "nodes": [
+      "Plage à additionner",
+      "Critère 1",
+      "Critère 2"
+     ],
+     "caption": "La plage à additionner vient en premier",
+     "beats": [
+      "SOMME.SI.ENS",
+      "plage",
+      "critère"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "=SOMME.SI.ENS(C2:C4;A2:A4;\"Nord\";B2:B4;\"Stylos\")"
+       },
+       {
+        "out": "additionne C où A = Nord et B = Stylos"
+       }
+      ]
+     },
+     "src": "https://support.microsoft.com/fr-fr/office/fonction-somme-si-ens-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "flow",
+     "say": "Lisez l'explication morceau par morceau. C2 à C4 est la plage à additionner. La première paire teste si la région vaut Nord. La seconde teste si le produit vaut Stylos.",
+     "title": "LIRE PAR MORCEAUX",
+     "nodes": [
+      "Additionner C2 à C4",
+      "A égale Nord",
+      "B égale Stylos"
+     ],
+     "caption": "Seules les lignes qui passent les deux tests comptent",
+     "beats": [
+      "additionner",
+      "Nord",
+      "Stylos"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "compare",
+     "say": "La page de Google Sheets décrit le même ordre : la plage à additionner d'abord, puis des paires plage et critère. Une ligne compte seulement si elle remplit toutes les conditions.",
+     "title": "DEUX PAGES D'AIDE",
+     "left": {
+      "title": "Page d'Excel",
+      "items": [
+       "Plage à additionner d'abord",
+       "Paires : plage, critères",
+       "Plages de même taille"
+      ]
+     },
+     "right": {
+      "title": "Page de Sheets",
+      "items": [
+       "Plage à additionner d'abord",
+       "Paires : plage, critère",
+       "Toutes les conditions"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "ordre",
+      "conditions"
+     ],
+     "src": "https://support.google.com/docs/answer/3238496?hl=fr"
+    },
+    {
+     "v": "stat",
+     "say": "Vérifions à la main. Les lignes Nord et Stylos valent 120 et 50. Cent vingt plus cinquante font 170. La formule doit renvoyer exactement 170.",
+     "value": "170",
+     "label": "120 + 50, additionnés à la main (données supposées)",
+     "beats": [
+      "120",
+      "50"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "terminal",
+     "say": "Collez la formule dans une cellule et regardez le résultat. 170 : ça correspond. Si vous voyez 250, la formule a aussi additionné la ligne Sud : il manque une condition.",
+     "title": "COMPARER AVEC VOTRE SOMME",
+     "nodes": [
+      "La coller",
+      "Comparer à 170",
+      "Repérer le 250"
+     ],
+     "caption": "Une condition manquante suffit",
+     "beats": [
+      "170",
+      "250"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "=SOMME.SI.ENS(C2:C4;A2:A4;\"Nord\";B2:B4;\"Stylos\")"
+       },
+       {
+        "out": "170  correspond à la somme à la main"
+       },
+       {
+        "cmd": "=SOMME.SI.ENS(C2:C4;B2:B4;\"Stylos\")"
+       },
+       {
+        "out": "250  faux : Sud a été ajouté"
+       }
+      ]
+     },
+     "src": "https://support.microsoft.com/fr-fr/office/fonction-somme-si-ens-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "compare",
+     "say": "Une réponse fiable contient une formule qu'on peut lire, pas seulement un nombre. Avec une formule, on peut l'auditer, la réutiliser, et voir exactement où elle déraille.",
+     "title": "NOMBRE SEUL OU FORMULE",
+     "left": {
+      "title": "Nombre seul",
+      "items": [
+       "Rien à lire",
+       "Impossible à auditer",
+       "Impossible à réutiliser"
+      ]
+     },
+     "right": {
+      "title": "Formule et raison",
+      "items": [
+       "Lisible par morceaux",
+       "Auditable",
+       "Réutilisable"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "formule",
+      "auditer"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "stat",
+     "say": "Un test de plus : changez le 50 en 60. Le total Nord et Stylos doit passer à 180. S'il ne bouge pas, la formule ne lit pas la plage que vous croyez.",
+     "value": "180",
+     "label": "50 devient 60, le total doit suivre (supposé)",
+     "beats": [
+      "60",
+      "180"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    }
+   ]
+  },
+  {
+   "title": "Tester sur trois lignes",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Règle trois : testez toujours sur trois lignes que vous pouvez vérifier à la main, avant de lancer sur des milliers. Trois lignes sont assez petites pour repérer l'erreur tout de suite.",
+     "value": "3",
+     "label": "lignes d'essai, vérifiables à la main",
+     "beats": [
+      "trois",
+      "milliers"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "points",
+     "say": "Le deuxième exemple est une recherche de prix. Une liste de prix comporte deux articles : P1 est un stylo à 3, P2 un cahier à 5. Chiffres supposés. On veut le prix de P2.",
+     "title": "LISTE DE PRIX (SUPPOSÉE)",
+     "items": [
+      "P1 · Stylos · 3",
+      "P2 · Cahiers · 5"
+     ],
+     "beats": [
+      "P1",
+      "P2"
+     ],
+     "src": "https://support.microsoft.com/fr-fr/office/fonction-recherchex-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
+    },
+    {
+     "v": "quote",
+     "say": "Les deux éditeurs documentent RECHERCHEX. Les arguments sont : ce qu'on cherche, où chercher, quoi renvoyer, et un texte facultatif à afficher si rien ne correspond.",
+     "tag": "RECHERCHEX",
+     "text": "=RECHERCHEX(\"P2\"; A2:A3; C2:C3; \"Absent\")",
+     "beats": [
+      "RECHERCHEX",
+      "cherche",
+      "renvoyer"
+     ],
+     "src": "https://support.microsoft.com/fr-fr/office/fonction-recherchex-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
+    },
+    {
+     "v": "compare",
+     "say": "Testez deux cas. La clé P2 existe et doit renvoyer 5. La clé P9 n'existe pas et doit renvoyer le texte Absent, pas un nombre bizarre.",
+     "title": "DEUX TESTS",
+     "left": {
+      "title": "Test A : P2",
+      "items": [
+       "La formule trouve P2",
+       "Renvoie 5",
+       "Colle à la liste"
+      ]
+     },
+     "right": {
+      "title": "Test B : P9",
+      "items": [
+       "Aucune clé de ce nom",
+       "Renvoie Absent",
+       "Aucune erreur cachée"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "P2",
+      "P9"
+     ],
+     "src": "https://support.google.com/docs/answer/12405947?hl=fr"
+    },
+    {
+     "v": "flow",
+     "say": "Les deux pages disent que le mode de correspondance par défaut est 0, c'est-à-dire exact. Un caractère mal tapé donne « non trouvé », au lieu de saisir une ligne voisine. Pour de l'argent, c'est le comportement le plus sûr.",
+     "title": "CORRESPONDANCE EXACTE",
+     "nodes": [
+      "Taper P2",
+      "Correspondance exacte",
+      "Prix 5"
+     ],
+     "caption": "Le mode par défaut est 0",
+     "beats": [
+      "défaut",
+      "exacte"
+     ],
+     "src": "https://support.google.com/docs/answer/12405947?hl=fr"
+    },
+    {
+     "v": "points",
+     "say": "Le troisième test consiste à ajouter des lignes qui doivent rester dehors. Ajoutez Ouest, Stylos, 40 : le total Nord doit rester 170. Ajoutez Nord, Cahiers, 30 : il doit rester 170. Les lignes qui ne conviennent pas restent exclues. Une bonne formule passe tous ces contrôles.",
+     "title": "LIGNES QUI DOIVENT RESTER DEHORS",
+     "items": [
+      "Ajouter Ouest · Stylos · 40",
+      "Le total reste 170",
+      "Ajouter Nord · Cahiers · 30",
+      "Le total reste 170"
+     ],
+     "beats": [
+      "Ouest",
+      "170"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    }
+   ]
+  },
+  {
+   "title": "Aller plus loin",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Une limite à connaître. La page de Microsoft précise que RECHERCHEX n'est pas disponible dans Excel 2016 ni Excel 2019. Si l'IA vous donne cette fonction sur une version plus ancienne, vous verrez une erreur.",
+     "value": "2016 · 2019",
+     "label": "pas de RECHERCHEX, selon la note de Microsoft",
+     "beats": [
+      "2016",
+      "2019"
+     ],
+     "src": "https://support.microsoft.com/fr-fr/office/fonction-recherchex-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "La page de Google Sheets pour SOMME.SI.ENS indique une limite : il n'est pas possible de renvoyer la somme de plusieurs colonnes. Si vous devez additionner plusieurs colonnes, la formule de l'IA devra s'y prendre autrement.",
+     "tag": "PAGE DE GOOGLE SHEETS",
+     "text": "Impossible de renvoyer la somme de plusieurs colonnes.",
+     "beats": [
+      "limite",
+      "plusieurs colonnes"
+     ],
+     "src": "https://support.google.com/docs/answer/3238496?hl=fr",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Une erreur fréquente de l'IA : intervertir l'ordre des arguments. Dans SOMME.SI.ENS, la plage à additionner vient en premier. Dans SOMME.SI, elle vient en troisième. Contrôlez toujours l'ordre dans la documentation.",
+     "title": "SOMME.SI.ENS OU SOMME.SI",
+     "left": {
+      "title": "SOMME.SI.ENS",
+      "items": [
+       "Plage à additionner : 1re",
+       "Plusieurs conditions",
+       "Les paires suivent"
+      ]
+     },
+     "right": {
+      "title": "SOMME.SI",
+      "items": [
+       "Plage à additionner : 3e",
+       "Une seule condition",
+       "Plage, puis critère"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "troisième",
+      "premier"
+     ],
+     "src": "https://support.microsoft.com/fr-fr/office/fonction-somme-si-169b8c99-c05c-4483-a712-1697a653039b",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "L'exemple officiel des caractères génériques : une étoile après la lettre A attrape à la fois Apples et Artichokes. Pour Tom, 5 plus 15 font 20. L'étoile est pratique, mais elle attrape facilement trop.",
+     "title": "L'ÉTOILE ATTRAPE PLUS",
+     "nodes": [
+      "L'étoile",
+      "Apples",
+      "Artichokes"
+     ],
+     "caption": "Comparez avec l'exemple officiel",
+     "beats": [
+      "20",
+      "étoile"
+     ],
+     "term": {
+      "title": "exemple de la page Microsoft",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "=SOMME.SI.ENS(A2:A9;B2:B9;\"=A*\";C2:C9;\"Tom\")"
+       },
+       {
+        "out": "20  Apples 5 + Artichokes 15"
+       }
+      ]
+     },
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Même travail, noms d'arguments différents. Excel appelle l'un si_non_trouvé, Google Sheets l'appelle valeur_manquante. Tous deux renvoient #N/A par défaut. Dites toujours à l'IA quelle appli et quelle version vous utilisez, pour qu'elle choisisse une fonction qui existe chez vous.",
+     "title": "MÊME TRAVAIL, AUTRES NOMS",
+     "left": {
+      "title": "RECHERCHEX dans Excel",
+      "items": [
+       "valeur_cherchée",
+       "tableau_recherche",
+       "si_non_trouvé"
+      ]
+     },
+     "right": {
+      "title": "RECHERCHEX dans Sheets",
+      "items": [
+       "clé_recherche",
+       "plage_recherche",
+       "valeur_manquante"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "#N/A",
+      "appli"
+     ],
+     "src": "https://support.google.com/docs/answer/12405947?hl=fr",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "La page de Microsoft sur Copilot dans Excel décrit un mode plan qui permet de relire et confirmer l'approche avant de commencer. Intégrez la même pause dans chacune de vos demandes à l'IA.",
+     "tag": "PAGE COPILOT DE MICROSOFT",
+     "text": "Relire et confirmer l'approche avant de commencer.",
+     "beats": [
+      "mode plan",
+      "confirmer",
+      "pause"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Une routine à retenir. Décrivez les colonnes et demandez une formule. Testez sur trois lignes que vous avez additionnées vous-même. Quand tout correspond seulement, lancez sur tout le tableau, toujours sans données privées.",
+     "title": "LA ROUTINE EN 3 ÉTAPES",
+     "nodes": [
+      "Décrire et demander",
+      "Tester sur 3 lignes",
+      "Tout lancer si ça colle"
+     ],
+     "caption": "Seulement trois étapes",
+     "beats": [
+      "trois",
+      "correspond"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Récapitulatif",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "En résumé. Décrivez les colonnes, pas les données. Demandez une formule avec explication. Testez sur trois lignes vérifiables. Ne croyez pas un total avant de l'avoir comparé, et gardez le privé dehors.",
+     "title": "RÉCAP",
+     "items": [
+      "Décrire les colonnes",
+      "Formule et explication",
+      "Tester sur trois lignes",
+      "Garder le privé dehors"
+     ],
+     "beats": [
+      "colonnes",
+      "trois lignes"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "flow",
+     "say": "Retenez les trois tests. Un : les lignes d'essai doivent correspondre à votre somme à la main. Deux : si vous changez une valeur, le total doit suivre. Trois : si vous ajoutez des lignes à exclure, le total ne doit pas bouger.",
+     "title": "LES TROIS TESTS",
+     "nodes": [
+      "Essai = somme à la main",
+      "Valeur changée, total suit",
+      "Lignes exclues, total fixe"
+     ],
+     "caption": "Les trois réussis : alors croyez-le",
+     "beats": [
+      "trois",
+      "total"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "points",
+     "say": "Alors, le total de l'IA était-il juste ? Vous pouvez maintenant le prouver. Conseil, essayez ceci dès ce soir : prenez trois lignes, additionnez-les à la main et comparez avec la formule de l'IA.",
+     "title": "À ESSAYER CE SOIR",
+     "items": [
+      "Prendre 3 lignes d'essai",
+      "Les additionner à la main",
+      "Comparer avec la formule",
+      "Écart : corriger"
+     ],
+     "beats": [
+      "total",
+      "trois lignes"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    }
+   ]
+  }
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "runnable_code",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "verified": "2026-12-06",
+   "claim": "SUMIFS : syntaxe, plage à additionner en premier, plages de même taille, caractères génériques, exemple à 20"
+  },
+  {
+   "url": "https://support.microsoft.com/fr-fr/office/fonction-somme-si-ens-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "verified": "2026-12-06",
+   "claim": "Nom français SOMME.SI.ENS et syntaxe, page Microsoft en français"
+  },
+  {
+   "url": "https://support.microsoft.com/fr-fr/office/fonction-somme-si-169b8c99-c05c-4483-a712-1697a653039b",
+   "verified": "2026-12-06",
+   "claim": "Nom français SOMME.SI ; somme_plage en troisième position"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+   "verified": "2026-12-06",
+   "claim": "XLOOKUP : syntaxe, correspondance 0 par défaut, #N/A, absent d'Excel 2016 et 2019"
+  },
+  {
+   "url": "https://support.microsoft.com/fr-fr/office/fonction-recherchex-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+   "verified": "2026-12-06",
+   "claim": "Nom français RECHERCHEX ; non disponible dans Excel 2016 et 2019 ; mode 0 par défaut"
+  },
+  {
+   "url": "https://support.google.com/docs/answer/3238496",
+   "verified": "2026-12-06",
+   "claim": "Google Sheets SUMIFS : ordre des arguments, une ligne doit remplir tous les critères"
+  },
+  {
+   "url": "https://support.google.com/docs/answer/3238496?hl=fr",
+   "verified": "2026-12-06",
+   "claim": "Google Sheets en français : SOMME.SI.ENS ; somme de plusieurs colonnes impossible"
+  },
+  {
+   "url": "https://support.google.com/docs/answer/12405947",
+   "verified": "2026-12-06",
+   "claim": "Google Sheets XLOOKUP : missing_value #N/A par défaut, match_mode 0"
+  },
+  {
+   "url": "https://support.google.com/docs/answer/12405947?hl=fr",
+   "verified": "2026-12-06",
+   "claim": "Google Sheets en français : RECHERCHEX, valeur_manquante, mode_correspondance 0"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "Offres grand public : entraînement possible sauf refus"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
+   "verified": "2026-12-06",
+   "claim": "Le mode plan permet de relire et confirmer avant de commencer"
+  }
+ ],
+ "native_review": false
+}

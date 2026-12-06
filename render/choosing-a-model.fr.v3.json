@@ -1,0 +1,212 @@
+{
+ "outro": {
+  "takeaway": "Testez votre travail, pas un classement.",
+  "action": "Passez 5 cas sur 2 candidats.",
+  "next": "Les agents IA"
+ },
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉPISODE 12",
+ "title": "Choisir un modèle : testez, ne classez pas",
+ "steps": [
+  "PROBLÈME",
+  "5 CAS",
+  "NOTE",
+  "3 AXES"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Le meilleur modèle ?",
+    "5 avis, 5 réponses"
+   ],
+   "say": "Le meilleur modèle d'IA ? 5 avis, 5 réponses.",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "TESTEZ",
+   "sub": "pas seulement un classement",
+   "say": "Ne vous fiez pas qu'à un classement. Testez votre travail.",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "5",
+   "label": "cas réels de votre propre travail",
+   "sub": "Imitez la vraie tâche",
+   "say": "Prenez 5 cas réels de votre propre travail.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "LES MÊMES 5, MÊME NOTE ?",
+   "sub": "Une comparaison équitable",
+   "say": "Mêmes 5 cas, même façon de noter.",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Exemple : un modèle réussit 3 cas sur 5, un autre en réussit 4.",
+   "sub": "Chiffres inventés",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection",
+   "caption": "UNE FEUILLE DE NOTES D'EXEMPLE",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "A : réussit 3/5"
+     },
+     {
+      "out": "B : réussit 4/5"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 VÉRIFICATIONS",
+   "items": [
+    "Réussit vos 5 cas ?",
+    "Vitesse et coût ?",
+    "Vie privée, contexte ?"
+   ],
+   "sub": "Contrôle 1",
+   "say": "Un : a-t-il réussi vos 5 cas ?",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "VÉRIF. + CORRECTION",
+   "label": "comptez aussi votre temps",
+   "sub": "Pas seulement la facture",
+   "say": "Comptez le temps passé à vérifier et corriger.",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 VÉRIFICATIONS",
+   "items": [
+    "Réussit vos 5 cas ?",
+    "Vitesse et coût ?",
+    "Vie privée, contexte ?"
+   ],
+   "sub": "Contrôle 2",
+   "say": "Deux : vitesse et coût, selon la fréquence d'usage.",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Le piège : un plus grand contexte n'est pas forcément meilleur.",
+   "sub": "Dans la doc officielle",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "caption": "PLUS ≠ MIEUX",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "plus de tokens"
+     },
+     {
+      "out": "→ la précision peut baisser"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 VÉRIFICATIONS",
+   "items": [
+    "Réussit vos 5 cas ?",
+    "Vitesse et coût ?",
+    "Vie privée, contexte ?"
+   ],
+   "sub": "Contrôle 3",
+   "say": "Trois : confidentialité, et taille de contexte utile.",
+   "src": "https://developers.openai.com/api/docs/guides/your-data"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RÉCAP",
+   "items": [
+    "Testez votre travail",
+    "5 cas, même notation",
+    "Le plus léger qui réussit"
+   ],
+   "sub": "Récap",
+   "say": "En bref : testez votre travail, prenez le plus léger qui réussit.",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "À ESSAYER",
+   "hint": "Passez 5 cas sur 2 candidats",
+   "sub": "Ensuite : les agents IA",
+   "say": "Alors, quel modèle choisir ? Celui qui gagne sur vos 5 cas. Conseil : essayez ceci, testez 2 candidats.",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  }
+ ],
+ "format": "comparison",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+   "verified": "2026-12-06",
+   "claim": "Critères ; le jeu d'évaluation est le plus important ; tester avec ses propres consignes et données"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/model-selection",
+   "verified": "2026-12-06",
+   "claim": "Mêmes cas ; compter le temps de vérification et correction ; réglage le plus léger"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "verified": "2026-12-06",
+   "claim": "Refléter la répartition réelle des tâches"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/your-data",
+   "verified": "2026-12-06",
+   "claim": "Page du fournisseur sur l'usage des données de l'API"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-06",
+   "claim": "Plus de contexte n'est pas automatiquement mieux"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}
