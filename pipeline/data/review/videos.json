@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T09:57:25Z",
+ "updated": "2026-12-06T09:58:43Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -793,22 +793,16 @@
    "script_sha": "61a4c53ff1a51e09",
    "pipe": {
     "voiced": [],
-    "state": "qc_failed",
+    "state": "draft_running",
     "step": "draft",
-    "run": 47632676177,
-    "since": "2026-12-06T09:21:35Z",
-    "sig": "600d2e8fce1be6b7",
+    "run": 47635927505,
+    "since": "2026-12-06T09:58:43Z",
+    "sig": "f954466811cf7647",
     "script_sha": "61a4c53ff1a51e09",
-    "reason": "draft: visual 23.1/28",
-    "alert": false,
-    "tries": 0,
-    "scores": {
-     "draft": 91.9
-    },
-    "fails": 1,
-    "updated": "2026-12-06T09:57:25Z"
+    "reason": "",
+    "alert": false
    },
-   "updated": "2026-12-06T09:57:25Z",
+   "updated": "2026-12-06T09:58:43Z",
    "qc": {
     "draft": {
      "total": 63.5,
