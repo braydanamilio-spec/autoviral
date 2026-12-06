@@ -1,0 +1,7 @@
+{
+ "_note": "Automatic voiced renders (scripts/auto_voice.py, job auto in voice-approved.yml). Renders and stores to Drive only: nothing is published. languages = voices the owner has listened to and chosen (docs/VOICE-LAB.md); add es / id / hi / ja only after the owner listens.",
+ "enabled": true,
+ "languages": ["vi", "en", "pt-BR", "de", "fr"],
+ "max_voiced_per_day": 2,
+ "max_drafts_per_run": 3
+}
