@@ -1,0 +1,218 @@
+{
+ "outro": {
+  "takeaway": "Primero la fuente, los píxeles al final.",
+  "action": "Espera diez minutos antes de compartir.",
+  "next": "Cómo escribir un prompt"
+ },
+ "lang": "es",
+ "series": "IA PASO A PASO",
+ "ep": "EP 13",
+ "title": "¿Video real o falso? Revisa primero la fuente",
+ "steps": [
+  "VIDEO",
+  "FUENTE",
+  "ETIQUETA",
+  "PAUSA"
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ },
+ "voice": "Monica",
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Las cifras supuestas son ilustrativas. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://support.google.com/websearch/answer/14177408",
+   "verified": "2026-12-06",
+   "claim": "About this image"
+  },
+  {
+   "url": "https://support.google.com/websearch/answer/1325808",
+   "verified": "2026-12-06",
+   "claim": "Search by image"
+  },
+  {
+   "url": "https://c2pa.org/",
+   "verified": "2026-12-06",
+   "claim": "C2PA overview"
+  },
+  {
+   "url": "https://c2pa.org/faq",
+   "verified": "2026-12-06",
+   "claim": "C2PA FAQ"
+  },
+  {
+   "url": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+   "verified": "2026-12-06",
+   "claim": "MIT Detect Fakes"
+  }
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+   "lines": [
+    "1 video viral.",
+    "¿Es real?"
+   ],
+   "say": "1 video viral. ¿Es real?"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+   "word": "FUENTE",
+   "sub": "primero, los píxeles después",
+   "say": "Juzgar por los píxeles es el error de siempre. Empieza por la fuente."
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+   "value": "NINGUNA",
+   "label": "señal única que delata un falso, dice el MIT",
+   "sub": "las pistas de píxeles son solo indicios",
+   "say": "El MIT dice que ninguna señal por sí sola delata un falso."
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "src": "https://support.google.com/websearch/answer/1325808",
+   "tone": "cyan",
+   "say": "Busca con la imagen, no con el texto al pie.",
+   "sub": "Una ilustración",
+   "caption": "BUSCA LA IMAGEN",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "abre el buscador"
+     },
+     {
+      "out": "Toca el ícono de búsqueda por imagen"
+     },
+     {
+      "out": "Sube un archivo o pega un enlace"
+     },
+     {
+      "out": "Halla la copia más antigua"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "src": "https://c2pa.org/",
+   "text": "¿TIENE ETIQUETA?",
+   "sub": "Content Credentials",
+   "say": "¿Lleva una etiqueta?"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "src": "https://c2pa.org/",
+   "layer": "expert",
+   "value": "C2PA",
+   "label": "un estándar abierto para origen y ediciones",
+   "sub": "como una etiqueta nutricional",
+   "say": "Las Content Credentials funcionan como una etiqueta nutricional."
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "src": "https://support.google.com/websearch/answer/14177408",
+   "title": "3 REVISIONES",
+   "items": [
+    "Halla la fuente",
+    "Busca la imagen",
+    "Revisa si hay etiqueta"
+   ],
+   "sub": "Revisión 1",
+   "say": "Uno: halla la fuente."
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "src": "https://support.google.com/websearch/answer/1325808",
+   "title": "3 REVISIONES",
+   "items": [
+    "Halla la fuente",
+    "Busca la imagen",
+    "Revisa si hay etiqueta"
+   ],
+   "sub": "Revisión 2",
+   "say": "Dos: busca la imagen."
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "src": "https://c2pa.org/faq",
+   "tone": "red",
+   "layer": "expert",
+   "say": "Pero las etiquetas pueden quitarse, así que sin etiqueta no se prueba nada.",
+   "sub": "De las preguntas frecuentes de la C2PA",
+   "caption": "UNA ETIQUETA PUEDE DESAPARECER",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Etiqueta eliminada"
+     },
+     {
+      "out": "Veredicto: desconocido"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "src": "https://c2pa.org/",
+   "layer": "expert",
+   "title": "3 REVISIONES",
+   "items": [
+    "Halla la fuente",
+    "Busca la imagen",
+    "Revisa si hay etiqueta"
+   ],
+   "sub": "Revisión 3",
+   "say": "Tres: revisa si hay etiqueta."
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "src": "https://support.google.com/websearch/answer/14177408",
+   "title": "RESUMEN",
+   "items": [
+    "Primero la fuente",
+    "Busca la imagen",
+    "Las etiquetas son indicios"
+   ],
+   "sub": "Resumen",
+   "say": "En resumen: fuente, búsqueda de imagen, etiqueta y luego pausa."
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+   "title": "PRUEBA ESTO",
+   "hint": "Espera diez minutos antes de compartir",
+   "sub": "Sigue: escribir prompts",
+   "say": "¿Es real el video? Prueba esto: espera antes de compartir."
+  }
+ ]
+}

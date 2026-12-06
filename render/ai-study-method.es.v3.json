@@ -1,0 +1,205 @@
+{
+ "outro": {
+  "takeaway": "Intenta primero y luego pregunta a la IA.",
+  "action": "Intenta un problema antes de preguntar.",
+  "next": "Cómo escribir un prompt"
+ },
+ "lang": "es",
+ "series": "IA PASO A PASO",
+ "ep": "EP 13",
+ "title": "Estudia con IA: primero intenta, luego pregunta",
+ "steps": [
+  "INTENTA",
+  "PISTA",
+  "LIBRO",
+  "RESUMEN"
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ },
+ "voice": "Monica",
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Las cifras supuestas son ilustrativas. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
+   "verified": "2026-12-06",
+   "claim": "Plain chatbot group scored 17% lower on the unassisted exam"
+  },
+  {
+   "url": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "verified": "2026-12-06",
+   "claim": "A failed attempt followed by the answer helped like a successful one"
+  },
+  {
+   "url": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "verified": "2026-12-06",
+   "claim": "Retrieval: recall without looking, then check"
+  },
+  {
+   "url": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+   "verified": "2026-12-06",
+   "claim": "Quiz yourself, explain aloud, space study over days"
+  }
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
+   "lines": [
+    "Práctica: +48 %.",
+    "¿Examen: −17 %?"
+   ],
+   "say": "Práctica sube 48 por ciento, examen baja 17. ¿Por qué?"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "word": "INTENTA PRIMERO",
+   "sub": "luego pregunta a la IA",
+   "say": "La solución: intenta primero, luego pregunta."
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
+   "value": "17 %",
+   "label": "menos nota en el examen, grupo del chatbot común",
+   "sub": "Ensayo PNAS 2025",
+   "say": "En un ensayo, quienes usaron un chatbot común sacaron 17 por ciento menos en el examen."
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "tone": "cyan",
+   "say": "Escribe tu intento, di dónde te trabaste y pide una pista, no la respuesta.",
+   "sub": "Una ilustración",
+   "caption": "INTENTA, LUEGO PISTA",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Intenté el paso 2. Me trabé en el 3."
+     },
+     {
+      "out": "Dame una pista, no la respuesta."
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "text": "¿SIRVE UN ERROR?",
+   "sub": "¿Aun así ayuda?",
+   "say": "¿Sirve de algo cometer un error al intentar?"
+  },
+  {
+   "v": "stamp",
+   "step": 2,
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "word": "SÍ",
+   "sub": "si luego llega la respuesta correcta",
+   "say": "Sí. Si después llega la respuesta correcta, intentar y fallar ayudó tanto como acertar."
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "title": "3 PASOS",
+   "items": [
+    "Intenta primero",
+    "Que la IA te examine",
+    "Revisa el libro"
+   ],
+   "sub": "Paso 1",
+   "say": "Uno: intenta primero."
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "src": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "title": "3 PASOS",
+   "items": [
+    "Intenta primero",
+    "Que la IA te examine",
+    "Revisa el libro"
+   ],
+   "sub": "Paso 2",
+   "say": "Dos: pide que la IA te examine."
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "src": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "tone": "green",
+   "layer": "expert",
+   "say": "Pídele una pregunta a la vez, y que te espere.",
+   "sub": "Una ilustración",
+   "caption": "EXÁMINAME",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Examíname sobre el capítulo 4. Una pregunta a la vez."
+     },
+     {
+      "out": "Espera primero mi respuesta."
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "layer": "expert",
+   "title": "3 PASOS",
+   "items": [
+    "Intenta primero",
+    "Que la IA te examine",
+    "Revisa el libro"
+   ],
+   "sub": "Paso 3",
+   "say": "Tres: revisa las respuestas en tu libro."
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "title": "RESUMEN",
+   "items": [
+    "Intenta primero, luego pregunta",
+    "Que la IA te examine",
+    "Revisa con el libro"
+   ],
+   "sub": "Resumen",
+   "say": "En resumen: intenta primero, hazte examinar y revisa el libro."
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
+   "title": "PRUEBA ESTO",
+   "hint": "Intenta un problema antes de preguntar a la IA",
+   "sub": "Sigue: escribir prompts",
+   "say": "¿Práctica arriba y examen abajo? Tú no. Prueba esto: intenta un problema primero."
+  }
+ ]
+}

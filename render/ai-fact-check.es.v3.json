@@ -1,0 +1,207 @@
+{
+ "outro": {
+  "takeaway": "La IA suena segura, tú compruebas.",
+  "action": "Abre hoy la fuente de una afirmación.",
+  "next": "Estafas de voz con IA"
+ },
+ "lang": "es",
+ "series": "IA PASO A PASO",
+ "ep": "EP 13",
+ "title": "La IA suena segura: ¿tiene razón?",
+ "steps": [
+  "SEGURA",
+  "CASO",
+  "FUENTE",
+  "3 PASOS"
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ },
+ "voice": "Monica",
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Las cifras supuestas son ilustrativas. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Reduce-hallucinations guide: allow I don't know, direct quotes, retract unsupported claims, run several times and compare, still validate critical information"
+  },
+  {
+   "url": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "verified": "2026-12-06",
+   "claim": "Randomized experiment with about 500 students, six 50-minute lessons, twice as likely to spot questionable sites, still half the possible points; fact checkers vs historians and undergraduates; lateral reading"
+  },
+  {
+   "url": "https://cor.inquirygroup.org/",
+   "verified": "2026-12-06",
+   "claim": "Civic Online Reasoning is free; three questions: who is behind it, what is the evidence, what do other sources say"
+  },
+  {
+   "url": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+   "verified": "2026-12-06",
+   "claim": "Mata v. Avianca opinion of June 22, 2023: lawyer asked a chatbot whether a case was real, it said yes; $5,000 penalty; nothing improper in using a reliable AI tool but lawyers must ensure accuracy"
+  }
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+   "lines": [
+    "La IA dio 3 datos.",
+    "¿Son ciertos?"
+   ],
+   "say": "La IA dio 3 datos. ¿Son ciertos?"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+   "word": "FUENTE",
+   "sub": "no la promesa de la IA",
+   "say": "Pide una fuente, no una promesa."
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+   "tone": "yellow",
+   "say": "En 2023, un abogado le preguntó a un chatbot si un caso judicial era real. Dijo que sí.",
+   "sub": "De la resolución judicial",
+   "caption": "LA PREGUNTA",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "¿Varghese es un caso real?"
+     },
+     {
+      "out": "IA: sí, existe ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+   "value": "5000 US$",
+   "label": "sanción: los casos no existían",
+   "sub": "Tribunal federal de Nueva York, 22 de junio de 2023",
+   "say": "Los casos no existían. El tribunal multó a los abogados con 5000 dólares."
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+   "text": "¿LA IA PUEDE CONFIRMARLO?",
+   "sub": "No la misma IA",
+   "say": "Entonces, ¿quién puede confirmarlo? La misma IA, no."
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "title": "3 PASOS",
+   "items": [
+    "Elige 3 afirmaciones",
+    "Abre la fuente",
+    "Compara nombres, fechas, cifras"
+   ],
+   "sub": "Paso 1",
+   "say": "Uno: elige las tres afirmaciones que importan."
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "title": "3 PASOS",
+   "items": [
+    "Elige 3 afirmaciones",
+    "Abre la fuente",
+    "Compara nombres, fechas, cifras"
+   ],
+   "sub": "Paso 2",
+   "say": "Dos: abre la fuente primaria."
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "tone": "red",
+   "layer": "expert",
+   "say": "Tres: compara cada cifra. Un caso inventado: la IA dijo diez veces, la fuente decía el doble de probabilidad.",
+   "sub": "Un ejemplo inventado",
+   "caption": "MAL: 10X VS. 2X",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "IA (inventado): 10 veces mejor"
+     },
+     {
+      "out": "Fuente: el doble de probabilidad ✗"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "layer": "expert",
+   "value": "2X",
+   "label": "el doble de probabilidad, según la fuente",
+   "sub": "La página de Stanford",
+   "say": "La fuente dice el doble de probabilidad."
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "layer": "expert",
+   "title": "3 PASOS",
+   "items": [
+    "Elige 3 afirmaciones",
+    "Abre la fuente",
+    "Compara nombres, fechas, cifras"
+   ],
+   "sub": "Paso 3",
+   "say": "Tres: compara nombres, fechas y cifras."
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "title": "RESUMEN",
+   "items": [
+    "Elige tres afirmaciones",
+    "Abre la fuente",
+    "Compara cada detalle"
+   ],
+   "sub": "Resumen",
+   "say": "En resumen: elige, abre y compara."
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "title": "PRUEBA ESTO",
+   "hint": "Comprueba una afirmación en su fuente",
+   "sub": "Sigue: estafas hechas con IA",
+   "say": "¿Son ciertos esos 3 datos? Abre la fuente y míralo. Prueba esto con una afirmación."
+  }
+ ]
+}

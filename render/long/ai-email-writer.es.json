@@ -1,0 +1,748 @@
+{
+ "outro": {
+  "takeaway": "Da contexto, trata el borrador como borrador y revisa antes de enviar.",
+  "action": "Revisa nombres, datos y adjuntos antes de enviar.",
+  "next": "Cómo escribir un prompt"
+ },
+ "lang": "es",
+ "tts": "auto",
+ "series": "IA PASO A PASO",
+ "ep": "LARGO 13",
+ "title": "Escribe un correo profesional con IA: 3 pasos, 3 revisiones",
+ "thumb": {
+  "line1": "CORREO CON IA:",
+  "line2": "¿LO ENVÍAS YA?",
+  "badge": "!",
+  "tag": "3 PASOS + REVISIÓN"
+ },
+ "format": "teardown",
+ "value_types": [
+  "decision_framework",
+  "pitfalls",
+  "checklist",
+  "comparison_table",
+  "calculation"
+ ],
+ "native_review": false,
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Las cifras supuestas son ilustrativas. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://support.google.com/mail/answer/13955415",
+   "verified": "2026-12-06",
+   "claim": "Gmail Help me write: specific prompt, recipient, tone words, Formalize/Friendly/Shorten, Undo/Redo, Sources"
+  },
+  {
+   "url": "https://support.google.com/mail/answer/14355636",
+   "verified": "2026-12-06",
+   "claim": "Gemini in Gmail may suggest inaccurate or inappropriate information"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "verified": "2026-12-06",
+   "claim": "Copilot in Outlook: draft, change length and tone, keep and edit before sending"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "Consumer plans may train on content unless you opt out; business plans excluded by default"
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Introducción",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "src": "https://support.google.com/mail/answer/13955415",
+     "say": "Este correo tan cortés, escrito por una IA, esconde 3 errores. ¿Los ves? Al final del video tendrás tres pasos para escribir un correo profesional con IA y tres revisiones antes de enviarlo.",
+     "lines": [
+      "3 ERRORES",
+      "EN UN CORREO DE IA"
+     ],
+     "tag": "REVISA ANTES DE ENVIAR"
+    },
+    {
+     "v": "compare",
+     "bad_left": true,
+     "src": "https://support.google.com/mail/answer/13955415",
+     "say": "Este es el error de siempre: escribes una sola línea vaga, la IA devuelve un borrador pulido y lo mandas sin leerlo. El hábito más seguro es dar contexto primero y leer después cada línea.",
+     "title": "DOS HÁBITOS",
+     "left": {
+      "title": "Hábito riesgoso",
+      "items": [
+       "Una línea vaga",
+       "Enviarlo sin leer",
+       "Confiar y ya"
+      ]
+     },
+     "right": {
+      "title": "Hábito seguro",
+      "items": [
+       "Contexto, meta, tono",
+       "Leer cada línea",
+       "Comprobar los datos"
+      ]
+     },
+     "beats": [
+      "vaga",
+      "sin leerlo"
+     ]
+    },
+    {
+     "v": "points",
+     "src": "https://support.google.com/mail/answer/13955415",
+     "say": "Son tres pasos. Uno: da el contexto, la meta y el tono. Dos: pide un borrador. Tres: edítalo y revisa datos, nombres y adjuntos. Cada paso trae un ejemplo pequeño que puedes seguir.",
+     "title": "3 PASOS",
+     "items": [
+      "Contexto, meta, tono",
+      "Pide un borrador",
+      "Edita y revisa"
+     ],
+     "beats": [
+      "tres pasos",
+      "borrador"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Paso 1: contexto, meta y tono",
+   "scenes": [
+    {
+     "v": "quote",
+     "src": "https://support.google.com/mail/answer/13955415",
+     "say": "Paso uno. Dile a la IA tres cosas: el contexto, la meta y el tono. El contexto es a quién le escribes y qué pasó. La meta es lo que quieres que haga esa persona. El tono es cómo debe sonar.",
+     "tag": "PASO 1",
+     "text": "Contexto. Meta. Tono.",
+     "beats": [
+      "contexto",
+      "meta",
+      "tono"
+     ]
+    },
+    {
+     "v": "flow",
+     "src": "https://support.google.com/mail/answer/13955415",
+     "say": "Piensa que le das instrucciones a un asistente nuevo. ¿Para quién es? ¿Qué pasó? ¿Qué debe hacer el lector después? ¿Qué tan formal debe sonar? Son cuatro preguntas y te toman un minuto. Usa palabras sencillas, como si hablaras con alguien amable que no sabe nada de tu situación.",
+     "title": "INSTRUYE A UN ASISTENTE NUEVO",
+     "nodes": [
+      "Para quién es",
+      "Qué pasó",
+      "Qué sigue"
+     ],
+     "caption": "Cuatro preguntas, un minuto",
+     "beats": [
+      "para quién",
+      "qué debe hacer"
+     ]
+    },
+    {
+     "v": "terminal",
+     "src": "https://support.google.com/mail/answer/13955415",
+     "say": "Este es un prompt para un caso inventado. Escribe un correo a Mai, una colega. Contexto: el informe mensual vence el viernes. Meta: pedirle que lo envíe antes de las cinco de la tarde. Tono: cortés, breve y amable.",
+     "title": "UN BUEN PROMPT",
+     "nodes": [
+      "Contexto",
+      "Meta",
+      "Tono"
+     ],
+     "caption": "Un caso inventado",
+     "beats": [
+      "Contexto",
+      "Meta",
+      "Tono"
+     ],
+     "term": {
+      "title": "ilustración",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Escribe un correo para Mai, una colega."
+       },
+       {
+        "out": "Contexto: el informe mensual vence el viernes."
+       },
+       {
+        "out": "Meta: pedirle que lo envíe antes de las 5 p. m."
+       },
+       {
+        "out": "Tono: cortés, breve y amable."
+       }
+      ]
+     }
+    },
+    {
+     "v": "quote",
+     "src": "https://support.google.com/mail/answer/13955415",
+     "say": "La página de ayuda de Gmail da el mismo consejo. Haz el prompt lo más específico y detallado que puedas. Nombra al destinatario y la acción que necesitas. Usa palabras de tono como formal o informal.",
+     "tag": "AYUDA DE GMAIL",
+     "text": "Lo más específico y detallado posible.",
+     "beats": [
+      "específico",
+      "destinatario",
+      "tono"
+     ]
+    },
+    {
+     "v": "compare",
+     "bad_left": false,
+     "src": "https://support.google.com/mail/answer/13955415",
+     "say": "El tono cambia el mismo mensaje. Lo formal va bien con un cliente o un primer contacto. Lo informal, con un compañero con quien hablas a diario. Si dudas, elige un tono cortés intermedio y pide frases cortas.",
+     "title": "ELIGE UN TONO",
+     "left": {
+      "title": "Formal",
+      "items": [
+       "Cliente o primer contacto",
+       "Saludo completo",
+       "Sin jerga"
+      ]
+     },
+     "right": {
+      "title": "Informal",
+      "items": [
+       "Compañero conocido",
+       "Saludo breve",
+       "Palabras simples"
+      ]
+     },
+     "beats": [
+      "formal",
+      "informal"
+     ]
+    },
+    {
+     "v": "points",
+     "src": "https://support.google.com/mail/answer/14355636",
+     "say": "Agrega algo más: los datos que la IA no puede adivinar. Nombres, fechas, montos y lo que ya acordaron. Complétalos tú, porque un modelo no tiene forma de saberlos.",
+     "title": "DATOS QUE DEBES APORTAR",
+     "items": [
+      "Nombres y cargos",
+      "Fechas y horas",
+      "Montos y cifras",
+      "Lo que se acordó"
+     ],
+     "beats": [
+      "nombres",
+      "fechas"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Paso 2: pide un borrador",
+   "scenes": [
+    {
+     "v": "quote",
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+     "say": "Paso dos: deja que la IA escriba un primer borrador. Tómalo como borrador, no como respuesta final. Su trabajo es darte un punto de partida, y el tuyo es responder por cada frase.",
+     "tag": "PASO 2",
+     "text": "Un borrador, no la versión final.",
+     "beats": [
+      "borrador",
+      "cada frase"
+     ]
+    },
+    {
+     "v": "terminal",
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+     "say": "Este es un borrador que podría devolver, también inventado. Míralo con atención. El asunto está bien. Pero dice Minh, y la colega es Mai. Menciona un adjunto, y no adjuntamos nada. Y dice jueves, cuando pedimos viernes.",
+     "title": "EL BORRADOR QUE DEVOLVIÓ LA IA",
+     "nodes": [
+      "Nombre erróneo",
+      "Día erróneo",
+      "Sin archivo"
+     ],
+     "caption": "Suena cortés, pero tiene fallas",
+     "beats": [
+      "Minh",
+      "jueves",
+      "adjunto"
+     ],
+     "term": {
+      "title": "ilustración",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Asunto: Informe mensual"
+       },
+       {
+        "out": "Estimado Minh:"
+       },
+       {
+        "out": "Envíame el informe el jueves."
+       },
+       {
+        "out": "Adjunto la plantilla del mes pasado."
+       },
+       {
+        "out": "Saludos"
+       }
+      ]
+     }
+    },
+    {
+     "v": "stat",
+     "src": "https://support.google.com/mail/answer/14355636",
+     "say": "Tres fallas en cinco líneas, y el texto sigue sonando muy cortés. Esa es la trampa: un tono pulido hace que los errores pasen desapercibidos.",
+     "value": "3",
+     "label": "fallas en un borrador de 5 líneas (ejemplo inventado)",
+     "beats": [
+      "tres fallas",
+      "cinco líneas"
+     ]
+    },
+    {
+     "v": "quote",
+     "src": "https://support.google.com/mail/answer/14355636",
+     "say": "La página de ayuda de Google advierte que las funciones de Gemini pueden sugerir información inexacta o inapropiada. Uses la herramienta que uses, asume que el borrador puede estar mal.",
+     "tag": "UNA ADVERTENCIA DE GOOGLE",
+     "text": "Puede sugerir información inexacta.",
+     "beats": [
+      "inexacta",
+      "mal"
+     ]
+    },
+    {
+     "v": "compare",
+     "bad_left": false,
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+     "say": "Las dos herramientas te dejan guiar el borrador. Gmail ofrece Formalize, Friendly y Shorten, además de Undo y Redo. Outlook permite cambiar la extensión y el tono, o regenerar. En ambas la edición final es tuya. Los nombres de los botones pueden cambiar; esta es nuestra revisión de diciembre de 2026.",
+     "title": "DOS PÁGINAS DE AYUDA",
+     "left": {
+      "title": "Página de Gmail",
+      "items": [
+       "Formalize, Friendly, Shorten",
+       "Undo y Redo entre borradores",
+       "Sources muestra lo usado"
+      ]
+     },
+     "right": {
+      "title": "Página de Outlook",
+      "items": [
+       "Cambiar extensión y tono",
+       "Regenerar el borrador",
+       "Conservarlo y editarlo"
+      ]
+     },
+     "beats": [
+      "Gmail",
+      "Outlook"
+     ]
+    },
+    {
+     "v": "flow",
+     "src": "https://support.google.com/mail/answer/13955415",
+     "say": "Si el borrador no te convence, no lo reescribas a mano todavía. Pide un cambio a la vez: más corto, más cálido, más formal. Los cambios pequeños son mucho más fáciles de comparar.",
+     "title": "UN CAMBIO A LA VEZ",
+     "nodes": [
+      "Lee el borrador",
+      "Pide un cambio",
+      "Compara los dos"
+     ],
+     "caption": "Lo pequeño se compara fácil",
+     "beats": [
+      "más corto",
+      "más cálido"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Paso 3: edita y revisa",
+   "scenes": [
+    {
+     "v": "quote",
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+     "say": "El paso tres es el que te protege. Edita, y antes de enviar revisa tres cosas: nombres, datos y adjuntos.",
+     "tag": "PASO 3",
+     "text": "Nombres. Datos. Adjuntos.",
+     "beats": [
+      "nombres",
+      "datos",
+      "adjuntos"
+     ]
+    },
+    {
+     "v": "points",
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+     "say": "Esta es la lista. Nombres: el destinatario, la ortografía, el cargo. Datos: fechas, montos, promesas. Adjunto: que el archivo esté de verdad. Tono: que lo dirías en voz alta.",
+     "title": "ANTES DE ENVIAR",
+     "items": [
+      "Nombres: destinatario, ortografía",
+      "Datos: fechas, dinero, promesas",
+      "Adjunto: que esté de verdad",
+      "Tono: que lo dirías en voz alta"
+     ],
+     "beats": [
+      "nombres",
+      "adjunto"
+     ]
+    },
+    {
+     "v": "terminal",
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+     "say": "Esta es la versión corregida. El nombre es Mai. El día es viernes. Y la plantilla sí está adjunta, algo que compruebas buscando el clip, no confiando en la frase.",
+     "title": "LA VERSIÓN CORREGIDA",
+     "nodes": [
+      "El nombre es Mai",
+      "El día es viernes",
+      "El archivo existe"
+     ],
+     "caption": "Editado y revisado",
+     "beats": [
+      "Mai",
+      "viernes",
+      "clip"
+     ],
+     "term": {
+      "title": "ilustración",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Asunto: Informe mensual, entrega el viernes"
+       },
+       {
+        "out": "Hola, Mai:"
+       },
+       {
+        "out": "¿Puedes enviarme el informe el viernes antes de las 5 p. m.?"
+       },
+       {
+        "out": "Adjunto la plantilla del mes pasado."
+       },
+       {
+        "out": "Gracias."
+       }
+      ]
+     }
+    },
+    {
+     "v": "flow",
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+     "say": "Un hábito que ayuda, y es sugerencia nuestra: llena el destinatario al final. Lee el borrador en voz alta, revisa los datos, adjunta el archivo y recién entonces agrega el destinatario. Así un correo a medias no sale por accidente.",
+     "title": "EL DESTINATARIO, AL FINAL",
+     "nodes": [
+      "Lee en voz alta",
+      "Revisa los datos",
+      "Adjunta el archivo",
+      "Agrega el destinatario"
+     ],
+     "caption": "Sugerencia propia",
+     "beats": [
+      "en voz alta",
+      "destinatario"
+     ]
+    },
+    {
+     "v": "compare",
+     "bad_left": false,
+     "src": "https://support.google.com/mail/answer/13955415",
+     "say": "¿Quién hace qué? La IA es buena para dar estructura, redactar con cortesía y producir varias versiones rápido. Los nombres, los datos, las decisiones y el adjunto siguen siendo tu trabajo.",
+     "title": "LA IA Y TÚ",
+     "left": {
+      "title": "La IA lo hace bien",
+      "items": [
+       "Estructura del correo",
+       "Redacción cortés",
+       "Versiones rápidas"
+      ]
+     },
+     "right": {
+      "title": "Te toca a ti",
+      "items": [
+       "Nombres y datos",
+       "Decisiones y promesas",
+       "El adjunto"
+      ]
+     },
+     "beats": [
+      "estructura",
+      "decisiones"
+     ]
+    },
+    {
+     "v": "quote",
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+     "say": "Una regla que no cuesta nada: nunca dejes que la IA prometa por ti. Si el borrador dice que vas a pagar, entregar o reunirte en cierta fecha, esa decisión es tuya. Bórralo o confírmalo tú.",
+     "tag": "PROMESAS",
+     "text": "Una promesa es tuya, no de la IA.",
+     "beats": [
+      "prometa",
+      "decisión"
+     ]
+    },
+    {
+     "v": "points",
+     "src": "https://support.google.com/mail/answer/14355636",
+     "say": "Después del borrador, un truco: pide a la IA que liste cada nombre, fecha, cifra y promesa del correo. Obtienes una lista para verificar, pero igual la comparas con tus propios registros.",
+     "title": "PROMPT DE AUTOREVISIÓN",
+     "items": [
+      "Lista cada nombre",
+      "Lista fechas y cifras",
+      "Lista cada promesa",
+      "Tú verificas tus registros"
+     ],
+     "beats": [
+      "liste",
+      "registros"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Los secretos se quedan fuera",
+   "scenes": [
+    {
+     "v": "stat",
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+     "say": "¿Por qué tanto cuidado? La página de ayuda de OpenAI dice que, en los planes de consumo, puede usar tu contenido para entrenar sus modelos, y que puedes desactivarlo en los ajustes. Un correo también es contenido.",
+     "value": "DESACTÍVALO",
+     "label": "los planes de consumo pueden entrenar con tu contenido si no lo desactivas",
+     "beats": [
+      "entrenar",
+      "desactivarlo"
+     ]
+    },
+    {
+     "v": "compare",
+     "bad_left": false,
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+     "say": "La misma página dice que el contenido de Business, Enterprise, Edu y la API queda excluido por defecto. Las reglas cambian según el servicio y el plan, así que lee la página de la herramienta que usas de verdad.",
+     "title": "PERSONAL O EMPRESARIAL",
+     "left": {
+      "title": "Planes de consumo",
+      "items": [
+       "Pueden entrenar",
+       "Se desactiva en ajustes",
+       "Los comentarios son excepción"
+      ]
+     },
+     "right": {
+      "title": "Planes de empresa",
+      "items": [
+       "Excluido por defecto",
+       "Sin entrenar con tu contenido",
+       "Revisa tu plan"
+      ]
+     },
+     "beats": [
+      "plan",
+      "por defecto"
+     ]
+    },
+    {
+     "v": "points",
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+     "say": "Lo que nunca va en un prompt: contraseñas y códigos, números de documento o de banco, datos privados de otras personas, y nombres de clientes o términos de contratos.",
+     "title": "FUERA DEL PROMPT",
+     "items": [
+      "Contraseñas y códigos",
+      "Documentos y cuentas",
+      "Datos privados de personas",
+      "Clientes y contratos"
+     ],
+     "beats": [
+      "contraseñas",
+      "clientes"
+     ]
+    },
+    {
+     "v": "terminal",
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+     "say": "Usa marcadores en su lugar. Escribe a CLIENTE por una factura atrasada, y deja MONTO y FECHA en blanco. Cuando llegue el borrador, tú completas los espacios en tu propio correo.",
+     "title": "USA MARCADORES",
+     "nodes": [
+      "Espacios en blanco",
+      "Borrador",
+      "Tú completas"
+     ],
+     "caption": "Los valores reales se quedan contigo",
+     "beats": [
+      "CLIENTE",
+      "MONTO",
+      "FECHA"
+     ],
+     "term": {
+      "title": "ilustración",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Escribe a [CLIENTE] por una factura atrasada."
+       },
+       {
+        "out": "Contexto: [MONTO] vencía el [FECHA]."
+       },
+       {
+        "out": "Meta: pedir el pago con cortesía."
+       },
+       {
+        "out": "Tono: firme pero amable."
+       }
+      ]
+     }
+    },
+    {
+     "v": "flow",
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+     "say": "Si dudas, revisa las normas de tu trabajo sobre herramientas de IA. Si no hay ninguna, usa marcadores, y todo lo que no escribirías en una postal déjalo fuera.",
+     "title": "EN CASO DE DUDA",
+     "nodes": [
+      "Revisa las normas del trabajo",
+      "Usa marcadores",
+      "Completa tú"
+     ],
+     "caption": "La prueba de la postal",
+     "beats": [
+      "normas",
+      "postal"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Profundiza",
+   "scenes": [
+    {
+     "v": "quote",
+     "src": "https://support.google.com/mail/answer/13955415",
+     "layer": "expert",
+     "say": "La página de ayuda de Gmail dice que Help me write puede tomar detalles de tus otros correos y archivos de Drive, incluso sin que se lo pidas. Un botón, Sources, muestra lo que usó. Si lo usas, abre Sources y compara.",
+     "tag": "PÁGINA DE GMAIL (PARÁFRASIS)",
+     "text": "Sources muestra lo que usó el borrador.",
+     "beats": [
+      "Sources",
+      "compara"
+     ]
+    },
+    {
+     "v": "points",
+     "src": "https://support.google.com/mail/answer/13955415",
+     "layer": "expert",
+     "say": "La cortesía cambia entre idiomas. Algunos tienen formas formales e informales de decir tú, otros muestran respeto con las palabras o los títulos. Es una guía general, no una regla de un país en particular.",
+     "title": "REVISA EL REGISTRO",
+     "items": [
+      "Pregunta: ¿qué registro usaste?",
+      "Ajústalo a la relación",
+      "Correo clave: pide a un nativo",
+      "No copies hábitos de otro idioma"
+     ],
+     "beats": [
+      "formales e informales",
+      "respeto"
+     ]
+    },
+    {
+     "v": "flow",
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+     "layer": "expert",
+     "say": "Al responder en un hilo, pega solo las líneas que necesitas. Quita firmas y teléfonos. Luego pide una respuesta que conteste cada pregunta en orden.",
+     "title": "RESPONDER EN UN HILO",
+     "nodes": [
+      "Pega lo necesario",
+      "Quita firmas y teléfonos",
+      "Contesta cada pregunta"
+     ],
+     "caption": "Menos datos, menos riesgo",
+     "beats": [
+      "firmas",
+      "cada pregunta"
+     ]
+    },
+    {
+     "v": "compare",
+     "bad_left": true,
+     "src": "https://support.google.com/mail/answer/13955415",
+     "layer": "expert",
+     "say": "Desarmemos el prompt débil. Una línea vaga no nombra destinatario, meta ni tono. El prompt específico nombra a Mai, el plazo del viernes, un tono cortés y marcadores para lo secreto.",
+     "title": "UN PEDIDO DESARMADO",
+     "left": {
+      "title": "Prompt débil",
+      "items": [
+       "Escribe sobre el retraso",
+       "Sin destinatario",
+       "Sin meta"
+      ]
+     },
+     "right": {
+      "title": "Prompt mejor",
+      "items": [
+       "Para Mai, vence el viernes",
+       "Tono cortés y breve",
+       "Marcadores para lo secreto"
+      ]
+     },
+     "beats": [
+      "vaga",
+      "específico"
+     ]
+    },
+    {
+     "v": "quote",
+     "src": "https://support.google.com/mail/answer/14355636",
+     "layer": "expert",
+     "say": "Un límite honesto. Una ventana de chat no ve tu bandeja de entrada. Incluso las herramientas que sí pueden leerla pueden elegir mal los detalles. Esa parte sigue siendo tuya.",
+     "tag": "UN LÍMITE",
+     "text": "Puede elegir los detalles equivocados.",
+     "beats": [
+      "bandeja de entrada",
+      "mal"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Resumen",
+   "scenes": [
+    {
+     "v": "points",
+     "src": "https://support.google.com/mail/answer/13955415",
+     "say": "Repasemos. Da contexto, meta y tono. Pide un borrador y responde por cada frase. Revisa nombres, datos y adjuntos. Y deja los secretos fuera del prompt.",
+     "title": "RESUMEN",
+     "items": [
+      "Contexto, meta, tono",
+      "Borrador: tú respondes",
+      "Nombres, datos, adjunto",
+      "Los secretos, fuera"
+     ],
+     "beats": [
+      "contexto",
+      "nombres"
+     ]
+    },
+    {
+     "v": "flow",
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+     "say": "Recuerda las tres revisiones. ¿El nombre es correcto? ¿Los datos son correctos? ¿El archivo está adjunto? Si pasas las tres, ahí sí presionas enviar.",
+     "title": "LAS TRES REVISIONES",
+     "nodes": [
+      "¿Nombre correcto?",
+      "¿Datos correctos?",
+      "¿Archivo adjunto?"
+     ],
+     "caption": "Pasa las tres y luego envía",
+     "beats": [
+      "nombre",
+      "archivo"
+     ]
+    },
+    {
+     "v": "points",
+     "src": "https://support.google.com/mail/answer/13955415",
+     "say": "Entonces, los 3 errores de ese correo de IA, ¿ya los ves? Sabes qué revisar antes de enviar. Pruébalo hoy: escribe un prompt para un correo real, lee el borrador en voz alta y corrige una cosa antes de enviarlo.",
+     "title": "PRUÉBALO AHORA",
+     "items": [
+      "Prompt para un correo real",
+      "Marcadores para los secretos",
+      "Lee el borrador en voz alta",
+      "Corrige algo y envía"
+     ],
+     "beats": [
+      "correo",
+      "enviar"
+     ]
+    }
+   ]
+  }
+ ]
+}

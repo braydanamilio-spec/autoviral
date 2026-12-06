@@ -1,0 +1,643 @@
+{
+ "outro": {
+  "takeaway": "Rastrea la fuente, busca la imagen y revisa si tiene etiqueta.",
+  "action": "Espera diez minutos antes de compartir un video.",
+  "next": "Cómo escribir un prompt"
+ },
+ "lang": "es",
+ "tts": "auto",
+ "series": "IA PASO A PASO",
+ "ep": "LARGO 12",
+ "title": "Cómo detectar imágenes y videos falsos: primero la fuente, los píxeles al final",
+ "thumb": {
+  "line1": "REVISA ANTES DE COMPARTIR:",
+  "line2": "¿ES REAL?",
+  "badge": "?",
+  "tag": "FUENTE + ETIQUETA"
+ },
+ "format": "myth_vs_fact",
+ "value_types": [
+  "calculation",
+  "runnable_code",
+  "pitfalls",
+  "comparison_table",
+  "decision_framework"
+ ],
+ "native_review": false,
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Las cifras supuestas son ilustrativas. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://support.google.com/websearch/answer/14177408",
+   "verified": "2026-12-06",
+   "claim": "About this image: first seen, early uses, how made or edited, metadata can be modified, only some regions"
+  },
+  {
+   "url": "https://support.google.com/websearch/answer/1325808",
+   "verified": "2026-12-06",
+   "claim": "Search by image: upload, drag, paste a link, right-click in Chrome; results show sites hosting the same or similar image"
+  },
+  {
+   "url": "https://c2pa.org/",
+   "verified": "2026-12-06",
+   "claim": "C2PA: open standard for origin and edits, Content Credentials like a nutrition label"
+  },
+  {
+   "url": "https://c2pa.org/faq",
+   "verified": "2026-12-06",
+   "claim": "C2PA FAQ: credentials can be separated, soft bindings can recover them, any modification breaks the link, no attribution to people in core spec"
+  },
+  {
+   "url": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf",
+   "verified": "2026-12-06",
+   "claim": "C2PA explainer: checks well-formed, untampered, trusted signer; no value judgments; not a cure-all for misinformation"
+  },
+  {
+   "url": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+   "verified": "2026-12-06",
+   "claim": "MIT Media Lab Detect Fakes: no single tell-tale sign, eight cues, high-quality fakes not easy to discern"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2023/PSA230605",
+   "verified": "2026-12-06",
+   "claim": "FBI PSA: consider using reverse image search engines"
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Introducción",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "src": "https://support.google.com/websearch/answer/14177408",
+     "say": "Ese video viral parece real, pero ¿quién lo publicó primero? Antes de compartirlo, hay cuatro preguntas que puedes hacerte con calma. Al final del video tendrás una rutina de unos dos minutos.",
+     "lines": [
+      "¿QUIÉN LO",
+      "PUBLICÓ PRIMERO?"
+     ],
+     "tag": "¿ES REAL?"
+    },
+    {
+     "v": "compare",
+     "bad_left": true,
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+     "say": "Este es el error de siempre. La gente se queda mirando los píxeles, busca un dedo raro y comparte igual. Un hábito más seguro empieza por otro lado: encuentra la fuente, busca la imagen y recién entonces decide.",
+     "title": "DOS HÁBITOS",
+     "left": {
+      "title": "Hábito riesgoso",
+      "items": [
+       "Juzgar por los píxeles",
+       "Compartir de inmediato",
+       "Creerle al texto"
+      ]
+     },
+     "right": {
+      "title": "Hábito seguro",
+      "items": [
+       "Hallar la fuente",
+       "Buscar la imagen",
+       "Pausar y luego compartir"
+      ]
+     },
+     "beats": [
+      "píxeles",
+      "fuente"
+     ]
+    },
+    {
+     "v": "points",
+     "src": "https://support.google.com/websearch/answer/14177408",
+     "say": "Usaremos cuatro preguntas. ¿De dónde salió? ¿Existe una copia más antigua? ¿Lleva una etiqueta de procedencia? ¿Y puede esperar antes de que lo comparta? Cada una trae un ejemplo pequeño que puedes probar hoy.",
+     "title": "4 PREGUNTAS",
+     "items": [
+      "¿De dónde salió?",
+      "¿Hay una copia más antigua?",
+      "¿Lleva una etiqueta?",
+      "¿Puede esperar antes de compartirlo?"
+     ],
+     "beats": [
+      "dónde",
+      "antigua",
+      "etiqueta"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fuente y contexto",
+   "scenes": [
+    {
+     "v": "quote",
+     "src": "https://support.google.com/websearch/answer/14177408",
+     "say": "Pregunta uno: ¿quién lo publicó primero, y dónde? Antes de estudiar un solo píxel, rastrea el video hasta la cuenta más antigua y la página más antigua que encuentres.",
+     "tag": "PREGUNTA 1: FUENTE",
+     "text": "¿Quién lo publicó primero, y dónde?",
+     "beats": [
+      "primero",
+      "más antigua"
+     ]
+    },
+    {
+     "v": "flow",
+     "src": "https://support.google.com/websearch/answer/14177408",
+     "say": "Retrocede un paso a la vez. Empieza por la publicación que viste. Luego mira la cuenta que la compartió. Después busca publicaciones anteriores del mismo video. Cada paso es un simple clic, sin herramientas especiales, y cada uno acota la pregunta.",
+     "title": "RASTREA LA FUENTE",
+     "nodes": [
+      "La publicación que viste",
+      "La cuenta detrás",
+      "Publicaciones anteriores"
+     ],
+     "caption": "Retrocede un paso a la vez",
+     "beats": [
+      "publicación",
+      "cuenta",
+      "anteriores"
+     ]
+    },
+    {
+     "v": "points",
+     "src": "https://support.google.com/websearch/answer/14177408",
+     "say": "Hazle tres preguntas básicas a cualquier video. ¿Quién lo filmó? ¿Cuándo se filmó? ¿Y dónde, exactamente? Si el texto no responde, tómalo como una afirmación, no como un hecho, y sigue buscando.",
+     "title": "QUIÉN, CUÁNDO, DÓNDE",
+     "items": [
+      "¿Quién lo filmó?",
+      "¿Cuándo se filmó?",
+      "¿Dónde exactamente?",
+      "¿Otras fuentes coinciden?"
+     ],
+     "beats": [
+      "quién",
+      "cuándo",
+      "dónde"
+     ]
+    },
+    {
+     "v": "terminal",
+     "src": "https://support.google.com/websearch/answer/14177408",
+     "say": "Este es un ejemplo inventado. Un video dice mostrar una calle inundada hoy. Buscas copias anteriores y encuentras las mismas imágenes publicadas el año pasado. El texto estaba mal, y los píxeles nunca importaron.",
+     "title": "UN EJEMPLO INVENTADO",
+     "nodes": [
+      "Lee la afirmación",
+      "Halla copias anteriores",
+      "Compara las fechas"
+     ],
+     "caption": "Ejemplo supuesto, no un video real",
+     "beats": [
+      "anteriores",
+      "el año pasado"
+     ],
+     "term": {
+      "title": "ilustración",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Afirmación: calle inundada, filmada hoy"
+       },
+       {
+        "out": "Hallado: el mismo video publicado el año pasado"
+       },
+       {
+        "out": "Veredicto: video viejo, fecha falsa"
+       }
+      ]
+     }
+    },
+    {
+     "v": "compare",
+     "bad_left": false,
+     "src": "https://support.google.com/websearch/answer/14177408",
+     "say": "Un texto al pie son solo palabras pegadas a un video. Pon lo que dice junto a lo que realmente puedes comprobar. Una fecha, un lugar y una causa son afirmaciones. Las copias anteriores, otros ángulos y quien lo filmó son evidencia.",
+     "title": "TEXTO O EVIDENCIA",
+     "left": {
+      "title": "Lo que dice el texto",
+      "items": [
+       "Una fecha",
+       "Un lugar",
+       "Una causa"
+      ]
+     },
+     "right": {
+      "title": "Lo que puedes comprobar",
+      "items": [
+       "Copias anteriores",
+       "Otros ángulos",
+       "Quién lo filmó"
+      ]
+     },
+     "beats": [
+      "texto",
+      "evidencia"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Busca la imagen",
+   "scenes": [
+    {
+     "v": "quote",
+     "src": "https://www.ic3.gov/PSA/2023/PSA230605",
+     "say": "Pregunta dos: ¿encuentras esta imagen en otro lugar? Busca con la imagen misma, no con las palabras que la acompañan. El FBI también sugiere considerar los buscadores de imágenes inversos.",
+     "tag": "PREGUNTA 2: HALLA COPIAS",
+     "text": "Busca con la imagen misma.",
+     "beats": [
+      "imagen",
+      "inversos"
+     ]
+    },
+    {
+     "v": "flow",
+     "src": "https://support.google.com/websearch/answer/1325808",
+     "say": "La página de ayuda de Google enumera formas fáciles de entrar desde una computadora. Sube un archivo. Arrastra la imagen al cuadro de búsqueda. O pega la dirección de la imagen. Las tres llevan a la misma clase de lista de resultados.",
+     "title": "BUSCA POR IMAGEN",
+     "nodes": [
+      "Sube un archivo",
+      "Arrástralo",
+      "Pega su enlace"
+     ],
+     "caption": "Tres formas de entrar desde una computadora",
+     "beats": [
+      "sube",
+      "arrastra",
+      "pega"
+     ]
+    },
+    {
+     "v": "terminal",
+     "src": "https://support.google.com/websearch/answer/1325808",
+     "say": "Leer los resultados es un pequeño trabajo de detective. Busca la página más antigua. Fíjate si las páginas posteriores copian el mismo texto. Si la página más antigua es anterior a la afirmación, la afirmación no fue la primera.",
+     "title": "LEE LOS RESULTADOS",
+     "nodes": [
+      "Halla la más antigua",
+      "Compara los textos",
+      "Juzga la afirmación"
+     ],
+     "caption": "Ejemplo supuesto, no una búsqueda real",
+     "beats": [
+      "más antigua",
+      "anterior"
+     ],
+     "term": {
+      "title": "ilustración",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Página más antigua: con fecha anterior a la afirmación"
+       },
+       {
+        "out": "Páginas posteriores: copian el mismo texto"
+       },
+       {
+        "out": "Tu video: no es el original"
+       }
+      ]
+     }
+    },
+    {
+     "v": "compare",
+     "bad_left": false,
+     "src": "https://support.google.com/websearch/answer/14177408",
+     "say": "Google también tiene About this image. Puede mostrar cuándo Google pudo ver la imagen por primera vez, usos tempranos y cómo la usan otros sitios. Solo está disponible en algunas regiones, así que no te extrañe si el panel no aparece.",
+     "title": "DOS AYUDAS",
+     "left": {
+      "title": "Búsqueda por imagen",
+      "items": [
+       "Páginas con la imagen",
+       "Imágenes similares",
+       "Coincidencias visuales"
+      ]
+     },
+     "right": {
+      "title": "About this image",
+      "items": [
+       "Fecha de primera vez",
+       "Usos tempranos",
+       "Cómo se creó"
+      ]
+     },
+     "beats": [
+      "primera vez",
+      "usos tempranos"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Etiquetas y procedencia",
+   "scenes": [
+    {
+     "v": "quote",
+     "src": "https://c2pa.org/",
+     "say": "Pregunta tres: ¿el archivo lleva una etiqueta de procedencia? Algunas imágenes y videos incluyen Content Credentials, un estándar de la C2PA. Es un registro de dónde empezó un archivo y qué le pasó.",
+     "tag": "PREGUNTA 3: ETIQUETA",
+     "text": "¿Lleva Content Credentials?",
+     "beats": [
+      "etiqueta",
+      "Content Credentials"
+     ]
+    },
+    {
+     "v": "stat",
+     "src": "https://c2pa.org/",
+     "say": "El sitio de la C2PA describe las Content Credentials como una etiqueta nutricional del contenido digital. Una etiqueta nutricional no dice si la comida está rica. Dice qué contiene, para que decidas tú.",
+     "value": "ETIQUETA",
+     "label": "la C2PA compara las Content Credentials con una etiqueta nutricional",
+     "beats": [
+      "nutricional",
+      "contiene"
+     ]
+    },
+    {
+     "v": "flow",
+     "src": "https://c2pa.org/",
+     "say": "La C2PA lo define como un estándar abierto para establecer el origen y las ediciones del contenido digital. Así, una etiqueta puede mostrar dónde empezó un archivo, qué ediciones siguieron y si ese registro sigue intacto.",
+     "title": "QUÉ REGISTRA UNA ETIQUETA",
+     "nodes": [
+      "Dónde empezó",
+      "Qué ediciones siguieron",
+      "Si el registro está intacto"
+     ],
+     "caption": "Origen, ediciones, integridad",
+     "beats": [
+      "origen",
+      "ediciones",
+      "intacto"
+     ]
+    },
+    {
+     "v": "points",
+     "src": "https://c2pa.org/",
+     "say": "¿Cómo se comprueba una? Entra al sitio oficial de la C2PA. Usa una herramienta que lea Content Credentials. Lee el historial que muestra. Y fíjate si el registro dice que está intacto. Si no aparece nada, ahí no termina la historia.",
+     "title": "CÓMO REVISAR UNA ETIQUETA",
+     "items": [
+      "Empieza en el sitio oficial de la C2PA",
+      "Usa una herramienta que lea credenciales",
+      "Lee el historial que muestra",
+      "Verifica que el registro esté intacto"
+     ],
+     "beats": [
+      "oficial",
+      "historial"
+     ]
+    },
+    {
+     "v": "compare",
+     "bad_left": false,
+     "src": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf",
+     "say": "Ten claro qué muestra una etiqueta válida. El documento explicativo de la C2PA dice que la verificación comprueba que el registro esté bien formado, sin alteraciones y de un firmante conocido. No emite ningún juicio sobre si lo afirmado es cierto.",
+     "title": "QUÉ COMPRUEBA",
+     "left": {
+      "title": "Una etiqueta válida muestra",
+      "items": [
+       "Un registro bien formado",
+       "Sin alteraciones",
+       "Un firmante conocido"
+      ]
+     },
+     "right": {
+      "title": "No puede decirte",
+      "items": [
+       "Que las afirmaciones sean ciertas",
+       "Que el texto corresponda",
+       "Que la desinformación esté resuelta"
+      ]
+     },
+     "beats": [
+      "bien formado",
+      "cierto"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Profundiza",
+   "scenes": [
+    {
+     "v": "stat",
+     "src": "https://c2pa.org/faq",
+     "layer": "expert",
+     "say": "Ahora, el límite que más importa. Las preguntas frecuentes de la C2PA dicen que las credenciales suelen incrustarse en un archivo, pero pueden separarse. Los metadatos se pueden quitar por accidente o a propósito.",
+     "value": "SEPARADAS",
+     "label": "las credenciales pueden quitarse, por accidente o a propósito",
+     "beats": [
+      "separarse",
+      "quitar"
+     ]
+    },
+    {
+     "v": "quote",
+     "src": "https://c2pa.org/faq",
+     "layer": "expert",
+     "say": "¿Y qué significa que falte la etiqueta? Según nuestra lectura de esas preguntas frecuentes: muy poco. Un archivo sin etiqueta no está probado como falso ni como real. Simplemente no tiene etiqueta.",
+     "tag": "NUESTRA LECTURA",
+     "text": "Sin etiqueta no se prueba nada, en ningún sentido.",
+     "beats": [
+      "falte",
+      "sin etiqueta"
+     ]
+    },
+    {
+     "v": "flow",
+     "src": "https://c2pa.org/faq",
+     "layer": "expert",
+     "say": "Las preguntas frecuentes describen un camino de regreso. Los enlaces blandos, como las marcas de agua invisibles o las huellas digitales, pueden ayudar a redescubrir una credencial después de quitarla. La recuperación puede ayudar, pero no cuentes con ella.",
+     "title": "RECUPERA UNA ETIQUETA PERDIDA",
+     "nodes": [
+      "Credencial eliminada",
+      "Marca de agua o huella",
+      "Registro hallado de nuevo"
+     ],
+     "caption": "Recuperar puede ayudar, no siempre",
+     "beats": [
+      "quitarla",
+      "recuperación"
+     ]
+    },
+    {
+     "v": "quote",
+     "src": "https://support.google.com/websearch/answer/14177408",
+     "layer": "expert",
+     "say": "La propia página de ayuda de Google agrega una advertencia. Los datos de crédito y tipo de fuente pueden modificarse con herramientas de generación y edición de imágenes. Hasta una etiqueta dentro de About this image merece una segunda fuente.",
+     "tag": "AYUDA DE ABOUT THIS IMAGE",
+     "text": "Los metadatos pueden modificarse con herramientas de edición.",
+     "beats": [
+      "advertencia",
+      "modificarse"
+     ]
+    },
+    {
+     "v": "points",
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+     "layer": "expert",
+     "say": "¿Y los rostros? El proyecto Detect Fakes del MIT enumera pistas. ¿El parpadeo parece normal? ¿El reflejo en los lentes se mueve bien? ¿Los labios coinciden con las palabras? ¿Las sombras junto a los ojos tienen sentido?",
+     "title": "PISTAS DEL MIT PARA ROSTROS",
+     "items": [
+      "¿El parpadeo parece normal?",
+      "¿El reflejo en lentes se mueve bien?",
+      "¿Los labios coinciden con las palabras?",
+      "¿Las sombras de los ojos son plausibles?"
+     ],
+     "beats": [
+      "parpadeo",
+      "reflejo",
+      "labios"
+     ]
+    },
+    {
+     "v": "quote",
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+     "layer": "expert",
+     "say": "Pero la misma página es tajante con los límites. Dice que no existe una señal única que delate un falso, y que los deepfakes de alta calidad no son fáciles de distinguir. Las pistas son indicios, no una prueba.",
+     "tag": "EL LÍMITE SEGÚN EL MIT",
+     "text": "No existe una señal única que lo delate.",
+     "beats": [
+      "tajante",
+      "indicios"
+     ]
+    },
+    {
+     "v": "stat",
+     "src": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf",
+     "layer": "expert",
+     "say": "Este es el resumen honesto. Ninguna herramienta de este video es segura. Cada una da un indicio, una pista o un registro. El propio documento de la C2PA dice que su estándar, por sí solo, no resuelve la desinformación.",
+     "value": "INDICIOS",
+     "label": "ninguna herramienta es segura, así que combínalas",
+     "beats": [
+      "segura",
+      "desinformación"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Pausa antes de compartir",
+   "scenes": [
+    {
+     "v": "stat",
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+     "say": "Pregunta cuatro: ¿esto puede esperar? La velocidad ayuda a que un falso se propague. Un video que despierta emociones fuertes es justo el que conviene retener 10 minutos mientras haces las revisiones. Diez es sugerencia nuestra, no una regla.",
+     "value": "10 MIN",
+     "label": "nuestra pausa sugerida: una suposición, no una regla",
+     "beats": [
+      "esperar",
+      "diez"
+     ]
+    },
+    {
+     "v": "flow",
+     "src": "https://support.google.com/websearch/answer/14177408",
+     "say": "Esta es la rutina completa, y toma unos dos minutos. Rastrea la fuente. Busca la imagen. Revisa si tiene etiqueta. Y luego decide, con las tres pistas delante y no solo una sensación. Las revisiones tranquilas ganan a las reacciones rápidas.",
+     "title": "LA RUTINA DE 2 MINUTOS",
+     "nodes": [
+      "Rastrea la fuente",
+      "Busca la imagen",
+      "Revisa la etiqueta"
+     ],
+     "caption": "Y luego decide",
+     "beats": [
+      "rastrea",
+      "busca",
+      "etiqueta"
+     ]
+    },
+    {
+     "v": "compare",
+     "bad_left": false,
+     "src": "https://support.google.com/websearch/answer/14177408",
+     "say": "¿Cuándo compartir y cuándo esperar? Comparte cuando la fuente es clara y las copias anteriores coinciden. Espera cuando no hay fuente, aparece una copia más antigua o solo un texto respalda el video.",
+     "title": "COMPARTIR O ESPERAR",
+     "left": {
+      "title": "Comparte si",
+      "items": [
+       "La fuente es clara",
+       "Las copias anteriores coinciden",
+       "La etiqueta se verifica"
+      ]
+     },
+     "right": {
+      "title": "Espera si",
+      "items": [
+       "No hay fuente",
+       "Aparece una copia antigua",
+       "Solo un texto lo respalda"
+      ]
+     },
+     "beats": [
+      "comparte",
+      "espera"
+     ]
+    },
+    {
+     "v": "points",
+     "src": "https://www.ic3.gov/PSA/2023/PSA230605",
+     "say": "No tienes que elegir entre compartir y callar. Pide el enlace original. Envía el video en privado a un amigo que sepa del tema. Di que aún no está verificado. Y repórtalo si podría dañar a alguien.",
+     "title": "EN VEZ DE COMPARTIR",
+     "items": [
+      "Pide el enlace original",
+      "Consulta en privado a un amigo",
+      "Di: aún no verificado",
+      "Repórtalo si causa daño"
+     ],
+     "beats": [
+      "enlace",
+      "en privado",
+      "verificado"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Resumen",
+   "scenes": [
+    {
+     "v": "points",
+     "src": "https://support.google.com/websearch/answer/14177408",
+     "say": "Repasemos. Rastrea la fuente antes de estudiar los píxeles. Busca con la imagen misma. Busca una etiqueta de procedencia, pero sabe que sin etiqueta se prueba poco. Y haz una pausa antes de compartir.",
+     "title": "RESUMEN",
+     "items": [
+      "Primero rastrea la fuente",
+      "Busca con la imagen",
+      "Revisa si hay etiqueta",
+      "Pausa antes de compartir"
+     ],
+     "beats": [
+      "fuente",
+      "etiqueta"
+     ]
+    },
+    {
+     "v": "flow",
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+     "say": "Recuerda el orden, porque el orden es el truco. Primero el contexto, luego la búsqueda de imagen, luego las etiquetas, y las pistas visuales al final. Los píxeles son la pista más débil, por eso van al final.",
+     "title": "EL ORDEN A SEGUIR",
+     "nodes": [
+      "Contexto y fuente",
+      "Búsqueda de imagen y etiquetas",
+      "Pistas visuales al final"
+     ],
+     "caption": "La pista más débil va al final",
+     "beats": [
+      "orden",
+      "al final"
+     ]
+    },
+    {
+     "v": "points",
+     "src": "https://support.google.com/websearch/answer/1325808",
+     "say": "Entonces, ¿quién publicó primero ese video? Ahora puedes averiguarlo, y no necesitas ninguna destreza especial. Prueba esto hoy: elige un video que viste, búscalo con su imagen, halla la copia más antigua y espera antes de compartirlo.",
+     "title": "PRUÉBALO AHORA",
+     "items": [
+      "Elige un video que viste",
+      "Búscalo con su imagen",
+      "Halla la copia más antigua",
+      "Espera antes de compartir"
+     ],
+     "beats": [
+      "video",
+      "más antigua"
+     ]
+    }
+   ]
+  }
+ ]
+}

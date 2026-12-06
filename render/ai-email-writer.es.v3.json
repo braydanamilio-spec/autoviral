@@ -1,0 +1,204 @@
+{
+ "outro": {
+  "takeaway": "Revisa nombre, fecha y archivo antes de enviar.",
+  "action": "Revisa 3 cosas antes de enviar.",
+  "next": "Cómo escribir un prompt"
+ },
+ "lang": "es",
+ "series": "IA PASO A PASO",
+ "ep": "EP 13",
+ "title": "La IA escribió el correo: ¿lo envío?",
+ "steps": [
+  "ESCRIBE",
+  "BORRADOR",
+  "REVISA",
+  "ENVÍA"
+ ],
+ "format": "teardown",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ },
+ "voice": "Monica",
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Las cifras supuestas son ilustrativas. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://support.google.com/mail/answer/14355636",
+   "verified": "2026-12-06",
+   "claim": "Gemini in Gmail may suggest inaccurate information"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "verified": "2026-12-06",
+   "claim": "Copilot in Outlook: review and edit the draft before sending"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "Consumer plans may train on content unless you opt out"
+  }
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "src": "https://support.google.com/mail/answer/13955415",
+   "lines": [
+    "3 errores en 1 correo.",
+    "¿Los ves?"
+   ],
+   "say": "3 errores en 1 correo. ¿Los ves?"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "src": "https://support.google.com/mail/answer/13955415",
+   "word": "REVISA",
+   "sub": "antes de enviar",
+   "say": "No lo envíes todavía. Revisa antes de enviar."
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "src": "https://support.google.com/mail/answer/13955415",
+   "value": "3",
+   "label": "cosas que revisar",
+   "sub": "antes de enviar",
+   "say": "Solo tres cosas que revisar."
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "src": "https://support.google.com/mail/answer/14355636",
+   "tone": "cyan",
+   "say": "Un borrador inventado. La colega es Mai y el plazo es el viernes, pero el borrador falla.",
+   "sub": "Una ilustración",
+   "caption": "BORRADOR CON FALLAS",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Estimado Minh:"
+     },
+     {
+      "out": "Envíalo el jueves."
+     },
+     {
+      "out": "Plantilla adjunta."
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "text": "¿NOMBRE CORRECTO?",
+   "sub": "Revisa la ortografía",
+   "say": "Uno: ¿el nombre es correcto?"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 1,
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "title": "3 REVISIONES",
+   "items": [
+    "¿El nombre es correcto?",
+    "¿Fecha y monto correctos?",
+    "¿El archivo está adjunto?"
+   ],
+   "sub": "Revisión 1",
+   "say": "El nombre debe ser Mai, no Minh."
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 2,
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "title": "3 REVISIONES",
+   "items": [
+    "¿El nombre es correcto?",
+    "¿Fecha y monto correctos?",
+    "¿El archivo está adjunto?"
+   ],
+   "sub": "Revisión 2",
+   "say": "Dos: ¿la fecha y el monto son correctos?"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "tone": "cyan",
+   "layer": "expert",
+   "say": "Tres: busca el clip, no la frase.",
+   "sub": "Una ilustración",
+   "caption": "EL ARCHIVO EXISTE",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Plantilla adjunta."
+     },
+     {
+      "out": "clip: sí"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "layer": "expert",
+   "title": "3 REVISIONES",
+   "items": [
+    "¿El nombre es correcto?",
+    "¿Fecha y monto correctos?",
+    "¿El archivo está adjunto?"
+   ],
+   "sub": "Revisión 3",
+   "say": "Tres: ¿el archivo está adjunto?"
+  },
+  {
+   "v": "stamp",
+   "step": 3,
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "layer": "expert",
+   "word": "[CLIENTE]",
+   "sub": "usa marcadores",
+   "say": "Y nunca pegues secretos. Usa marcadores."
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "src": "https://support.google.com/mail/answer/13955415",
+   "title": "RESUMEN",
+   "items": [
+    "Contexto, meta, tono",
+    "Un borrador es borrador",
+    "Nombre, fecha, archivo"
+   ],
+   "sub": "Resumen",
+   "say": "En resumen: da contexto y revisa nombre, fecha y archivo."
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "src": "https://support.google.com/mail/answer/13955415",
+   "title": "PRUEBA ESTO",
+   "hint": "Revisa 3 cosas antes de enviar",
+   "sub": "Sigue: escribir prompts",
+   "say": "¿Ya ves los tres errores? Prueba esto: revisa tres cosas."
+  }
+ ]
+}
