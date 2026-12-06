@@ -212,7 +212,7 @@ def s_quote(c, sc, u):
     a = A(sc, u, 0, 0)
     for si in range(len(QUOTE_SIZES)):   # biggest type whose card still fits the content zone (y 130-880)
         f, ls, _ = fit_wrap(c, sc["text"], QUOTE_SIZES[si:], W - 2 * 200 - 120, 4)
-        lh = max(int(f.size * 1.3), int(c.d.textbbox((0, 0), "Ağ|ेंQy", font=f)[3] * 1.12))   # line pitch from real ink height (Devanagari/CJK on CI fonts)
+        lh = max(int(f.size * 1.3), int(max(c.d.textbbox((0, 0), l, font=f)[3] - c.d.textbbox((0, 0), l, font=f)[1] for l in ls) * 1.1), int(c.d.textbbox((0, 0), "Ağ|ेंQy", font=f)[3] * 1.12))   # line pitch from the real ink height of these very lines (stacked Devanagari marks on CI fonts)
         if 150 + lh * len(ls) + 50 <= 700 and all(tw(c.d, l, f)[0] <= W - 2 * 200 - 120 for l in ls): break   # and no long word (de) wider than the card
     ch = max(300, 150 + lh * len(ls) + 50); top = int(505 - ch / 2)   # card hugs its text: never a big empty card
     c.box(200, top, W - 200, top + ch, C["yellow"], a, fill=(12, 20, 38), r=30, name="card", ticks=True)
