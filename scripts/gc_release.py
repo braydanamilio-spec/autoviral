@@ -95,6 +95,7 @@ def post_one(it, slot, account, meta, video, platform="youtube"):
     media = GP.upload(video, "long", 0, "up-" + key, "video/mp4")
     # a Page post cannot carry the YouTube link yet (unknown at scheduling time): drop that placeholder line
     caption = "\n".join(x for x in meta["fb_caption"].split("\n") if not x.startswith("▶ YouTube:")) if fb else meta["description"]
+    # NOTE: this always posts public. Use it only on the owner-approved public branch; never dispatch it for private tests.
     options = {} if fb else {"privacy_status": "public", "made_for_kids": False, "contains_synthetic_media": True, "category_id": "27"}
     body = {"title": meta["title"][:100], "caption": caption[:4900], "media_ids": [media], "timezone": "UTC",
             "targets": [{"account_id": account, "kind": "video", "options": options}]}

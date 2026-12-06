@@ -226,8 +226,8 @@ html,body{margin:0;background:#0a0e1a}
  background:radial-gradient(ellipse 60% 50% at 50% 35%,#0e283e 0%,transparent 70%),radial-gradient(ellipse 40% 45% at 85% 85%,#221438 0%,transparent 70%),#0a0e1a}
 #stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#121a2e 2px,transparent 2px),linear-gradient(90deg,#121a2e 2px,transparent 2px);background-size:60px 60px}
 .slot{position:absolute;inset:0}
-.hud{position:absolute;left:90px;right:90px;top:26px;display:flex;justify-content:space-between;align-items:baseline;font:800 30px BVP,sans-serif;letter-spacing:1px}
-.hs{color:#facc15;opacity:.85}.hch{color:#22d3ee;max-width:1100px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:BVP,sans-serif;font-weight:700;font-size:28px}
+.hud{position:absolute;left:90px;right:90px;top:26px;display:flex;justify-content:space-between;align-items:baseline;font:800 34px BVP,sans-serif;letter-spacing:1px}
+.hs{color:#facc15;opacity:.85}.hch{color:#22d3ee;max-width:1100px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:BVP,sans-serif;font-weight:700;font-size:34px}
 .hl{position:absolute;left:90px;right:90px;top:90px;height:2px;background:#1a2640}
 .big{position:absolute;left:0;right:0;text-align:center;font-weight:900;line-height:1.05;padding:0 130px}.w{color:#e6edf7}.y{color:#facc15}
 .tag{position:absolute;left:0;right:0;text-align:center;font:800 46px BVP,sans-serif;color:#22d3ee;letter-spacing:2px}
@@ -238,9 +238,9 @@ html,body{margin:0;background:#0a0e1a}
 .cht{text-wrap:balance;position:absolute;left:0;right:0;top:480px;text-align:center;font-weight:900;line-height:1.1;padding:0 160px;color:#e6edf7;text-shadow:0 0 40px #22d3ee44}
 .dots{position:absolute;left:0;right:0;top:726px;display:flex;justify-content:center;gap:18px}
 .rmap{position:absolute;left:100px;right:100px;top:128px;display:flex;gap:18px;align-items:stretch}
-.rnode{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 12px 20px;border-radius:20px;border:3px solid #1f2d4d;background:#0b1122}.rnode>*{opacity:.55}
+.rnode{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 12px 20px;border-radius:20px;border:3px solid #1f2d4d;background:#0b1122}.rnode>*{opacity:.8}
 .rnode b{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 36px BVP,sans-serif;color:#0b1122;background:#5a6987}
-.rnode span{font:700 30px/1.15 BVP,sans-serif;color:#9aa8c4;text-align:center;text-wrap:balance}
+.rnode span{font:700 34px/1.15 BVP,sans-serif;color:#aab6d0;text-align:center;text-wrap:balance}
 .rnode.done>*{opacity:.85}.rnode.done b{background:var(--c)}
 .rnode.now>*{opacity:1}.rnode.now{border-color:var(--c);box-shadow:0 0 40px color-mix(in srgb,var(--c) 35%,transparent)}.rnode.now b{background:var(--c)}.rnode.now span{color:#e6edf7}.dots i{width:60px;height:40px;border-radius:14px;display:block}
 .qcard{position:absolute;left:170px;right:170px;top:230px;height:580px;border:4px solid #facc15;border-radius:34px;background:linear-gradient(160deg,#facc1522,#0c1426 55%);box-shadow:0 0 60px #facc1522}
@@ -404,7 +404,7 @@ def main():
         else:
             h = body(dict(sc, _titles=[c_["title"] for c_ in S["chapters"] if not c_.get("intro")]) if sc["v"] == "chapter" else sc); kinds.append({"v": sc["v"]})
         slots += f'<div class="slot clip" id="s{i}" data-start="{t0:.4f}" data-duration="{durs[i]:.4f}" data-track-index="0">{hud(S, sc)}<div class="cam">{h}</div></div>'
-    page = f"""<!doctype html><html lang="{e(S['lang'])}"><head><meta charset="utf-8"><style>@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-Medium.ttf");font-weight:500}}@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-Bold.ttf");font-weight:600 700}}@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-ExtraBold.ttf");font-weight:800}}@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-Black.ttf");font-weight:900}}@font-face{{font-family:"PlexMono";src:url("assets/fonts/IBMPlexMono-Bold.ttf");font-weight:700}}{CSS}{X.CSS.split('/* chart */', 1)[1]}.cam{{position:absolute;inset:0;transform-origin:50% 47%}}.src{{position:absolute;left:130px;top:254px;font:600 30px BVP,sans-serif;color:#66748f}}</style></head><body>
+    page = f"""<!doctype html><html lang="{e(S['lang'])}"><head><meta charset="utf-8"><style>@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-Medium.ttf");font-weight:500}}@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-Bold.ttf");font-weight:600 700}}@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-ExtraBold.ttf");font-weight:800}}@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-Black.ttf");font-weight:900}}@font-face{{font-family:"PlexMono";src:url("assets/fonts/IBMPlexMono-Bold.ttf");font-weight:700}}{CSS}{X.CSS.split('/* chart */', 1)[1]}.cam{{position:absolute;inset:0;transform-origin:50% 47%}}.src{{position:absolute;left:130px;top:254px;font:600 34px BVP,sans-serif;color:#9aa8c4}}</style></head><body>
 <div id="stage" data-composition-id="hero" data-start="0" data-duration="{sum(durs):.4f}" data-width="1920" data-height="1080">{slots}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script>const STARTS={json.dumps(starts)},DURS={json.dumps(durs)};const fmt=v=>v>=1e6?(v/1e6).toFixed(v%1e6?1:0)+'M':v>=1e3?Math.round(v/1e3)+'K':Math.round(v)+'';

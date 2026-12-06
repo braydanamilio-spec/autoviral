@@ -19,7 +19,7 @@
 ## Plan (config `ramp`, moves up only while the last 7 days are stable)
 | from | longs/day | Shorts/day | in flight |
 |---|---|---|---|
-| 2026-12-06 | 3 | 3 | 3 |
+| 2026-12-06 | 6 | 3 | 4 |
 | 2026-12-13 | 6 | 9 | 4 |
 | 2026-12-20 | 9 | 18 | 6 |
 
