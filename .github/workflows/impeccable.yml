@@ -1,0 +1,68 @@
+name: impeccable
+# TRIAL, report-only: runs only `impeccable detect` (pbakaus/impeccable, Apache-2.0) on a fresh site build. Not a gate:
+# nothing depends on it. Third-party binary: no secrets, contents: read only, exact versions, no install scripts,
+# never `impeccable install` (no skills, no hooks).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/impeccable.yml']
+permissions: { contents: read }
+concurrency: { group: impeccable, cancel-in-progress: true }
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: ./.github/actions/apt-pw
+        with: { packages: 'fonts-noto-cjk fonts-dejavu-core' }
+      - run: pip install -q -r site/requirements.txt
+      - name: Build
+        run: python3 site/build.py
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install the detector (exact version, outside the repo)
+        run: npm install --prefix "$RUNNER_TEMP/imp" --ignore-scripts --no-audit --no-fund --save-exact impeccable@4.13.2
+      - name: Detect (report only)
+        env: { IMPECCABLE_DOWNLOAD_BASE: 'https://invalid.invalid' }   # engine comes from the pinned npm package, never a runtime download
+        run: |
+          code=0
+          "$RUNNER_TEMP/imp/node_modules/.bin/impeccable" detect --json site/public > impeccable.json 2> impeccable.err || code=$?
+          tail -20 impeccable.err
+          echo "::notice title=impeccable exit::$code (0 clean, 2 findings, 1 or other = could not scan)"
+          [ "$code" = 0 ] || [ "$code" = 2 ]
+      - name: Summary per rule (public annotations)
+        run: |
+          python3 - <<'PY'
+          import collections, json, os, re
+          data = json.load(open("impeccable.json"))
+          rows = data if isinstance(data, list) else data.get("findings", [])
+          pick = lambda r, *k: next((str(r[x]) for x in k if r.get(x) not in (None, "")), "")
+          groups = collections.defaultdict(list)
+          for r in rows:
+              groups[(pick(r, "antipattern", "id", "ruleId", "rule"), pick(r, "severity", "level"))].append(r)
+          out = ["%d findings, %d rules, %d html files; keys: %s" % (len(rows), len(groups), sum(f.endswith(".html") for _, _, fs in os.walk("site/public") for f in fs), ",".join(sorted(rows[0])) if rows else "-")]
+          for (rule, sev), g in sorted(groups.items(), key=lambda x: -len(x[1])):
+              files = [re.sub(r"^.*?site/public", "", pick(r, "file", "path")) for r in g]
+              out.append("## %s [%s] n=%d files=%d" % (rule, sev, len(g), len(set(files))))
+              snips = collections.Counter(pick(r, "snippet", "message", "detail")[:160].replace("\n", " ") for r in g)
+              out += ["  %dx %s" % (n, s) for s, n in snips.most_common(4)]
+              out += ["  at " + " ".join(list(dict.fromkeys("%s:%s" % (f, pick(r, "line")) for f, r in zip(files, g)))[:4])]
+          text = "\n".join(out)
+          open(os.environ["GITHUB_STEP_SUMMARY"], "a").write("```\n" + text + "\n```\n")
+          chunks, cur = [], ""
+          for line in out:
+              if len(cur) + len(line) > 3500:
+                  chunks.append(cur); cur = ""
+              cur += line + "\n"
+          chunks.append(cur)
+          for i, c in enumerate(chunks[:9]):
+              print("::notice title=impeccable %d/%d::%s" % (i + 1, len(chunks), c.replace("%", "%25").replace("\n", "%0A")))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: impeccable, path: "impeccable.json\nimpeccable.err", retention-days: 14 }
