@@ -101,9 +101,11 @@ def finalize(raw, lang, fmt, cache_dir):
     """atempo + loudnorm(-16) for every provider -> cached mp3; raw stays untouched (retime for free)."""
     t = tempo_for(lang, fmt); c = _cfg().get("loudnorm") or {}
     ln = f"loudnorm=I={c.get('I', -16)}:TP={c.get('TP', -1.5)}:LRA={c.get('LRA', 11)}"
-    out = os.path.join(cache_dir, "final", _key(raw, t, ln) + ".mp3"); os.makedirs(os.path.dirname(out), exist_ok=True)
+    out = os.path.join(cache_dir, "final", _key(raw, t, ln + ":2pass") + ".mp3"); os.makedirs(os.path.dirname(out), exist_ok=True)
     if not os.path.exists(out):
-        sh("ffmpeg", "-v", "error", "-y", "-i", raw, "-af", f"atempo={t:.3f},{ln}", "-ar", "44100", "-ac", "1", "-b:a", "128k", out)
+        import loud
+        af = loud.filter_chain(["-i", raw], f"atempo={t:.3f}", c.get("I", -16), c.get("TP", -1.5), c.get("LRA", 11))   # two passes: measured, then linear gain
+        sh("ffmpeg", "-v", "error", "-y", "-i", raw, "-af", af, "-ar", "44100", "-ac", "1", "-b:a", "128k", out)
     return out
 
 # ---------------------------------------------------------------- providers: fn(text, lang, dest_mp3, voice) -> bool

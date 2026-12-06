@@ -18,6 +18,7 @@ from html.parser import HTMLParser
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(ROOT)
 sys.path.insert(0, os.path.join(REPO, "render"))
+import loud       # two-pass loudness (render/loud.py)
 import textnorm   # spoken form of numbers, prices, dates, units, URLs, versions (render/textnorm.py); the page text itself is not changed
 
 # site lang -> tts.CHAINS key. en vi pt de fr = owner-approved; es id hi ja it ko ru tr ar = proposed, render only after approval; th has no free commercial voice
@@ -170,7 +171,7 @@ def ffdur(p):
 
 
 def norm_mp3(src, dst):
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "24000", "-ac", "1", "-b:a", "48k", dst], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", loud.filter_chain(["-i", src]), "-ar", "24000", "-ac", "1", "-b:a", "48k", dst], check=True)
 
 
 def speakable(blocks, lang):
@@ -323,7 +324,7 @@ TRIM = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.04,
 
 def voice_page(page, lang, slug, outdir, cache, words):
     """channel voice (vi VieNeu, en Kokoro, ...) sentence by sentence, joined into ONE continuous file: trimmed silences,
-    short natural pauses, faded edges, one loudnorm pass at the end. Sentence timings are exact (measured while joining)."""
+    short natural pauses, faded edges, two-pass loudnorm at the end. Sentence timings are exact (measured while joining)."""
     import tts
     os.environ.setdefault("TTS_NO_ELEVENLABS", "1")
     blocks = blocks_of(open(page, encoding="utf-8").read(), lang)
@@ -367,7 +368,8 @@ def voice_page(page, lang, slug, outdir, cache, words):
     open(lst, "w").write("".join("file '%s'\n" % os.path.abspath(p) for p in parts))
     mp3 = os.path.join(outdir, "%s-%s.mp3" % (lang, slug))
     # all parts are 24 kHz mono PCM -> sample-exact concat; loudnorm in linear mode keeps the measured timings valid
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+    cat = ["-f", "concat", "-safe", "0", "-i", lst]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *cat, "-af", loud.filter_chain(cat),
                     "-ar", "24000", "-ac", "1", "-b:a", "48k", mp3], check=True)
     doc = {"v": 1, "lang": lang, "dur": round(ffdur(mp3), 2), "voice": "+".join(sorted(used)), "blocks": meta}
     if words:     # optional, repo only (the site highlights by sentence, whose timings above are exact)
