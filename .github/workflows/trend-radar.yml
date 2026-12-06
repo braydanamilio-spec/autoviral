@@ -3,7 +3,7 @@ name: trend-radar
 # Manual run with `pick` (comma separated idea ids copied from the admin Trends page) adds them to the review queue and writes their briefs. Publishes nothing.
 # Pause: set repo variable TRENDS_PAUSED=true. Sources: pipeline/trend_sources.json. Docs: docs/TREND-RADAR.md.
 on:
-  schedule: [{ cron: "23 4 * * *" }]
+  schedule: [{ cron: "53 4 * * *" }]
   workflow_dispatch:
     inputs:
       pick: { description: "idea ids to queue for review + brief (e.g. t-1a2b3c4d,t-5e6f7a8b); empty = normal daily run", default: "" }
