@@ -17,7 +17,7 @@ updates:
     ignore: [{ dependency-name: "*", update-types: ["version-update:semver-major"] }]
     labels: [security, dependencies]
   - package-ecosystem: pip
-    directory: /
+    directories: ["/site", "/config/render"]
     schedule: { interval: weekly, day: monday }
     open-pull-requests-limit: 1
     groups: { pip: { patterns: ["*"], update-types: [minor, patch] } }

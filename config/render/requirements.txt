@@ -1,0 +1,20 @@
+# Versions of the render stack, used as pip CONSTRAINTS (PIP_CONSTRAINT) by render, render-long and video-draft-check:
+# a line here pins the version only when a job installs that package. Taken 2026-12-06: the releases that unpinned
+# installs were resolving while renders passed QC. Change one line, let render-deps and a draft render pass, then merge.
+# transformers is left out on purpose (qwen-tts pins its own).
+edge-tts==7.4.2
+faster-whisper==1.2.1
+kokoro==0.9.4
+misaki==0.9.4
+numpy==2.4.6
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+piper-tts==1.9.0
+playwright==1.65.3
+qwen-tts==0.1.1
+scenedetect==0.7.3
+soundfile==0.14.0
+supertonic==1.3.1
+torch==2.15.0
+torchaudio==2.11.1
+vieneu==3.8.6

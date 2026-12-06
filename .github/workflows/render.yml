@@ -15,6 +15,8 @@ permissions: { contents: read }
 # Finals share ONE group (ElevenLabs budget/concurrency). GitHub keeps only 1 running + 1 pending per group and cancels the rest,
 # so batch several slugs in ONE dispatch (slug list) instead of several dispatches. Silent drafts (0 TTS chars) get their own group: never cancelled.
 concurrency: { group: "render-${{ inputs.stage == 'final' && inputs.voice != 'free' && 'el' || github.run_id }}", cancel-in-progress: false }
+env:
+  PIP_CONSTRAINT: config/render/requirements.txt   # render stack versions (render-deps checks them)
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -37,6 +39,8 @@ jobs:
     strategy: { fail-fast: false, max-parallel: "${{ fromJSON(inputs.stage == 'final' && inputs.voice != 'free' && '1' || '6') }}", matrix: { slug: "${{ fromJSON(needs.plan.outputs.slugs) }}" } }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with: { path: ~/.cache/pip, key: "pip-render-${{ hashFiles('config/render/requirements.txt') }}" }
       - uses: ./.github/actions/apt
         with: { pkgs: "ffmpeg fonts-dejavu fonts-liberation python3-pil fonts-freefont-ttf fonts-noto-cjk libraqm0 libfribidi0 espeak-ng sox libsox-fmt-all" }
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830    # v4.3.0# RESTORE before rendering (QA P0): keep generated voice mp3s -> no repeated ElevenLabs characters
@@ -107,7 +111,7 @@ jobs:
           if [ "$STAGE" = "draft" ] && [ "$(printf '%s\n' $LANGS | wc -l)" -gt 1 ]; then echo "draft is made for ONE language first (vi), then multiplied"; exit 1; fi
           if [ "$STAGE" = "final" ] && [ "$APPROVED" != "true" ]; then echo "final needs approved_visual=true (approve the silent draft first)"; exit 1; fi
           FLAGS="--stage $STAGE"
-          if [ "$FALLBACK_FREE" = "true" ]; then pip install --quiet edge-tts && FLAGS="$FLAGS --fallback-free"; fi
+          if [ "$FALLBACK_FREE" = "true" ]; then PIP_CONSTRAINT="$GITHUB_WORKSPACE/config/render/requirements.txt" pip install --quiet edge-tts && FLAGS="$FLAGS --fallback-free"; fi
           if [ "$VOICE" = "free" ]; then FLAGS="--stage $STAGE --free-voice"; fi
           # never publish a silent video: render.py exits non-zero on missing audio / ElevenLabs quota / empty budget (add --silent-ok only by hand)
           for l in $LANGS; do
