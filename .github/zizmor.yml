@@ -5,6 +5,7 @@ rules:
       - cf-pages.yml
       - lighthouse.yml
       - live-check.yml
+      - seo-watch.yml   # same shape as live-check: sparse checkout of tests/, reads nothing from the triggering run
       - site-qa.yml
       - video-post.yml
       - security.yml
