@@ -2865,8 +2865,11 @@ def main():
         build_mine(l)
         build_feed(l)
     build_app_pages()
-    for _f in FX_FILES:   # pixelfx effects + site player, loaded lazily by mine.js (MIT, NOTICE.md alongside)
-        write(FX_BASE.lstrip("/") + "/" + _f.replace(os.sep, "/"), open(os.path.join(FX_DIR, _f), encoding="utf-8").read())
+    for _f in FX_FILES:   # pixelfx effects + site player, loaded lazily by mine.js (MIT, NOTICE.txt alongside)
+        _t = _f.replace(os.sep, "/")
+        if _t.endswith(".md"):   # licence notes ship as .txt: a .md in public/ needs a canonical Link header rule (seo_audit), and there is no page to point at
+            _t = _t[:-3] + ".txt"
+        write(FX_BASE.lstrip("/") + "/" + _t, open(os.path.join(FX_DIR, _f), encoding="utf-8").read())
     for _l, (_u, _j) in MINE_SRC.items():
         write(_u.lstrip("/"), _j)
     build_account()
