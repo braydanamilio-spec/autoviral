@@ -33,7 +33,7 @@ AUDIT = """(function(){var o=[],seen={};
  while(n=w.nextNode()){if(!n.nodeValue.trim())continue;var e=n.parentElement;if(!e||e.closest('[hidden]'))continue;var r=e.getBoundingClientRect();if(!r.width||!r.height)continue;var cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')continue;
   var fg=rgba(cs.color),b=bg(e);if(!fg||!b)continue;var op=parseFloat(cs.opacity)||1;var a=fg[3]*op;var f=[0,1,2].map(function(i){return fg[i]*a+b[i]*(1-a)});var L1=lum(f),L2=lum(b),cr=(Math.max(L1,L2)+.05)/(Math.min(L1,L2)+.05);
   var sz=parseFloat(cs.fontSize),big=sz>=24||(sz>=18.66&&+cs.fontWeight>=700);if(cr<(big?3:4.5)){var k=e.tagName+'.'+(e.className||'')+' '+cr.toFixed(1);if(!seen[k]){seen[k]=1;o.push('contrast '+cr.toFixed(1)+' '+e.tagName.toLowerCase()+'.'+String(e.className).slice(0,24)+' "'+n.nodeValue.trim().slice(0,22)+'"')}}}
- if(window.innerWidth<800)v.querySelectorAll('button,a[href],input,select,[role=button],[role=tab]').forEach(function(e){var r=e.getBoundingClientRect();if(r.width&&r.height&&(r.height<40||r.width<40)&&!e.closest('[hidden]')){var k='tap '+e.tagName+(e.className||'');if(!seen[k]){seen[k]=1;o.push('tap '+Math.round(r.width)+'x'+Math.round(r.height)+' '+e.tagName.toLowerCase()+'.'+String(e.className).slice(0,24)+' "'+(e.textContent||e.getAttribute('aria-label')||'').trim().slice(0,18)+'"')}}});
+ if(window.innerWidth<800)v.querySelectorAll('button,a[href],input,select,[role=button],[role=tab]').forEach(function(e){var r=e.getBoundingClientRect();if(r.width&&r.height&&(r.height<40||r.width<40)&&!e.closest('[hidden]')&&!(e.tagName==='A'&&e.closest('p,.sub')&&!e.classList.contains('btn'))){var k='tap '+e.tagName+(e.className||'');if(!seen[k]){seen[k]=1;o.push('tap '+Math.round(r.width)+'x'+Math.round(r.height)+' '+e.tagName.toLowerCase()+'.'+String(e.className).slice(0,24)+' "'+(e.textContent||e.getAttribute('aria-label')||'').trim().slice(0,18)+'"')}}});
  var em=v.querySelectorAll('.empty').length;if(em)o.push('empty-states '+em);
  v.querySelectorAll('*').forEach(function(e){if(e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).overflowX==='visible'&&e.clientWidth>0&&!e.closest('.fl-scroll,table,pre,code')){var k='ovf'+e.tagName+e.className;if(!seen[k]){seen[k]=1;o.push('overflow '+e.tagName.toLowerCase()+'.'+String(e.className).slice(0,24)+' '+e.scrollWidth+'>'+e.clientWidth)}}});
  return o.slice(0,14)})()"""
@@ -97,8 +97,12 @@ def run():
 try: run()
 except Exception as e: bad.append("exception: %r" % (e,))
 srv.shutdown(); shutil.rmtree(tmp, ignore_errors=True)
-open(os.path.join(OUT, "audit.txt"), "w").write("\n".join(audit))
-if audit: print("::warning title=admin-audit (%d)::" % len(audit) + "%0A".join(a.replace("\n", " ")[:160] for a in audit)[:12000])
+grp = {}
+for a in audit:
+    tag, _, f = a.partition(": "); pg_, vw_, th_, lg_ = tag.split("-"); grp.setdefault("%s-%s: %s" % (pg_, vw_, f), set()).add(th_[0] + lg_)
+lines = ["%s [%s]" % (k, ",".join(sorted(v))) for k, v in grp.items()]
+open(os.path.join(OUT, "audit.txt"), "w").write("\n".join(lines))
+for i in range(0, len(lines), 40): print("::warning title=admin-audit %d (%d unique)::" % (i // 40, len(lines)) + "%0A".join(l[:150] for l in lines[i:i + 40]))
 if bad:
     for b in bad: print("::error title=admin-shots::" + b.replace("\n", " ")[:900])   # annotations are readable without a log download
     sys.exit(1)

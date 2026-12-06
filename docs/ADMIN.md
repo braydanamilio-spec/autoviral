@@ -251,3 +251,19 @@ Checks: `tests/check_admin.cjs` renders it with stuck/failed data in vi and en; 
 - Live check 2026-12-06: `/admin` → 302 (Access), `/admin%2Fconfig.js` → 403 (WAF). Still guarded in CI by `tests/check_live.py`.
 - Licence review of open-source dashboards (ideas only, **no code copied**): Tabler MIT, CoreUI MIT, AdminLTE MIT (all fine to borrow layout ideas); axe-core is MPL-2.0 (not added; our own a11y checks cover the basics, and we could run it in CI later without bundling it).
 - **v22b (Today, daily operations):** "Needs attention" is now three groups (waiting review, QC failed/stuck, waiting for Drive), each row with slug, language, state, full reason, next store retry, run link, "open review page" (in-app link) and "copy slug". A Drive line shows `429` (quota/`d1-budget`) with a note that the pipeline retries by itself. Nothing switches publishing on or changes data. Traffic and indexed pages stay empty with a note (no token created).
+
+## v22c (2026-12-06): UI audit + licence review
+- `tests/admin_shots.py` now audits 8 pages × 375/768/1280 × light/dark (vi; en for Today/Growth): WCAG contrast, tap targets < 40 px (inline text links exempt), element overflow, empty states, JS errors. Findings are grouped into `::warning title=admin-audit::` annotations (readable without a download) and `audit.txt` + 100+ screenshots in the `admin-shots` artifact. First run: no contrast failures; tap targets < 44 px on phones/tablets and one overflow (`.fl-sw`, en, 375) → fixed with theme-variable CSS only (no new colours).
+- Candidate open-source pieces, licences checked on GitHub 2026-12-06 (nothing added; each would be a new runtime file):
+  | Repo | Licence | Use |
+  |---|---|---|
+  | leeoniya/uPlot | MIT | tiny time-series chart (~45 KB) if the Growth page needs a real chart |
+  | tristen/tablesort | MIT | ~1 KB table sorting |
+  | grid-js/gridjs | MIT | heavier table widget; not needed |
+  | picocss/pico, argyleink/open-props | MIT | ideas for tokens/reset only |
+  | tabler/tabler-icons | MIT | icon source if our inline SVGs run out |
+  | GoogleChrome/lighthouse | Apache-2.0 | already in CI |
+  | dequelabs/axe-core | MPL-2.0 | CI-only a11y run possible; never bundled |
+  | pa11y/pa11y | LGPL-3.0 | avoid |
+  | fiduswriter/simple-datatables | NOASSERTION | avoid (licence unclear) |
+  Rule: only add if it is small, MIT/Apache/BSD, loaded after sign-in, and lint-licenses stays green.
