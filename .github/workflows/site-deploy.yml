@@ -35,9 +35,13 @@ jobs:
       - name: Videos that just turned public count as due
         run: python3 scripts/publish_queue.py video-due
       - name: SEO audit (must be FAIL=0)
-        run: python3 site/seo_audit.py
+        run: |
+          set -o pipefail
+          python3 site/seo_audit.py | tee /tmp/seo.txt || { echo "::error title=seo-audit failed::$(grep -E 'FAIL|Traceback|Error' /tmp/seo.txt | head -14 | cut -c1-240 | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
       - name: SEO policy (hidden text, stuffing, thin/duplicate, trust signals; must be FAIL=0)
-        run: python3 site/seo_policy.py
+        run: |
+          set -o pipefail
+          python3 site/seo_policy.py | tee /tmp/policy.txt || { echo "::error title=seo-policy failed::$(grep -E 'FAIL|Traceback|Error' /tmp/policy.txt | head -14 | cut -c1-240 | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
       - name: Search index (Pagefind, MIT; per-language indexes from <html lang>)
         run: |
           npx -y pagefind@1.6.0 --site site/public --output-subdir pagefind
