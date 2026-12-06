@@ -27,23 +27,31 @@ H.log_message = lambda *a, **k: None
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H); threading.Thread(target=srv.serve_forever, daemon=True).start()
 base = "http://127.0.0.1:%d/index.html?demo=1" % srv.server_address[1]
 os.makedirs(OUT, exist_ok=True); bad = []
-with sync_playwright() as pw:
-    br = pw.chromium.launch()
-    for lang in ("vi", "en"):
-        for name, (w, h) in (("desktop", (1400, 900)), ("mobile", (390, 844))):
-            ctx = br.new_context(viewport={"width": w, "height": h}, device_scale_factor=1); pg = ctx.new_page(); errs = []
-            pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and "favicon" not in m.text and "Failed to load resource" not in m.text else None)
-            pg.add_init_script("localStorage.setItem('av2lang','%s')" % lang)
-            pg.goto(base + "#flow"); pg.wait_for_selector(".fl-t", timeout=15000); pg.wait_for_timeout(300)
-            if pg.evaluate("window.LANG") != lang: pg.evaluate("window.setLang&&window.setLang('%s')" % lang); pg.wait_for_timeout(300)
-            txt = pg.inner_text("#view")
-            if "fl_" in txt: bad.append("%s %s: untranslated key" % (lang, name))
-            if not pg.query_selector(".alert.bad"): bad.append("%s %s: no red alert for stuck/failed video" % (lang, name))
-            ov = pg.evaluate("document.documentElement.scrollWidth-window.innerWidth")
-            if ov > 1: bad.append("%s %s: page overflows horizontally by %dpx" % (lang, name, ov))
-            if errs: bad.append("%s %s: console errors %s" % (lang, name, errs[:3]))
-            pg.screenshot(path=os.path.join(OUT, "pipeline-%s-%s.png" % (name, lang)), full_page=True); ctx.close()
-    br.close()
+def run():
+  with sync_playwright() as pw:
+      br = pw.chromium.launch()
+      for lang in ("vi", "en"):
+          for name, (w, h) in (("desktop", (1400, 900)), ("mobile", (390, 844))):
+              ctx = br.new_context(viewport={"width": w, "height": h}, device_scale_factor=1); pg = ctx.new_page(); errs = []
+              pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and "favicon" not in m.text and "Failed to load resource" not in m.text else None)
+              pg.add_init_script("localStorage.setItem('av2lang','%s')" % lang)
+              pg.goto(base + "#flow")
+              try: pg.wait_for_selector(".fl-t", timeout=15000)
+              except Exception: bad.append("%s %s: page did not render; errors=%s body=%s" % (lang, name, errs[:3], pg.inner_text("body")[:300])); pg.screenshot(path=os.path.join(OUT, "fail-%s-%s.png" % (name, lang))); ctx.close(); continue
+              pg.wait_for_timeout(300)
+              if pg.evaluate("window.LANG") != lang: pg.evaluate("window.setLang&&window.setLang('%s')" % lang); pg.wait_for_timeout(300)
+              txt = pg.inner_text("#view")
+              if "fl_" in txt: bad.append("%s %s: untranslated key" % (lang, name))
+              if not pg.query_selector(".alert.bad"): bad.append("%s %s: no red alert for stuck/failed video" % (lang, name))
+              ov = pg.evaluate("document.documentElement.scrollWidth-window.innerWidth")
+              if ov > 1: bad.append("%s %s: page overflows horizontally by %dpx" % (lang, name, ov))
+              if errs: bad.append("%s %s: console errors %s" % (lang, name, errs[:3]))
+              pg.screenshot(path=os.path.join(OUT, "pipeline-%s-%s.png" % (name, lang)), full_page=True); ctx.close()
+      br.close()
+try: run()
+except Exception as e: bad.append("exception: %r" % (e,))
 srv.shutdown(); shutil.rmtree(tmp, ignore_errors=True)
-if bad: print("\n".join(bad)); sys.exit(1)
+if bad:
+    for b in bad: print("::error title=admin-shots::" + b.replace("\n", " ")[:900])   # annotations are readable without a log download
+    sys.exit(1)
 print("admin shots OK ->", OUT)
