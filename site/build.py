@@ -601,6 +601,14 @@ def write(rel, content):
     ALL_FILES.add("/" + rel.lstrip("/"))
 
 
+def shared_js(name, js):
+    """A script that is identical on many pages: one hashed file under /assets/js, loaded where the inline copy used to run."""
+    rel = "assets/js/%s-%s.js" % (name, hashlib.md5(js.encode("utf-8")).hexdigest()[:12])
+    if "/" + rel not in ALL_FILES:
+        write(rel, js)
+    return '<script src="/%s"></script>' % rel
+
+
 def jsonld(objs):
     return "".join('<script type="application/ld+json">%s</script>' % json.dumps(o, ensure_ascii=False).replace("</", "<\\/") for o in objs)
 
@@ -720,7 +728,8 @@ def lang_switch(cur, alt):
             % (esc(S(cur, "lang_switch")), STR[cur]["label"], esc(S(cur, "lang_search_ph")), esc(S(cur, "lang_search_ph")), groups))
 
 
-LANG_JS = ("(function(){var A=%s,S=%s,cur=document.documentElement.lang.split('-')[0];"
+# Same text on every page (the per-language URLs are read from the hreflang links above it), so it ships as one cached file.
+LANG_JS = ("(function(){var A={},S=%s,cur=document.documentElement.lang.split('-')[0];"
            "function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}"
            "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)ls('lang',a.getAttribute('data-lang'))});"
            "document.addEventListener('input',function(e){var i=e.target;if(!i.classList||!i.classList.contains('lsearch'))return;var q=i.value.trim().toLowerCase(),ul=i.parentNode.querySelector('ul');ul.querySelectorAll('li:not(.lh)').forEach(function(li){var a=li.firstChild;li.hidden=!!q&&(a.textContent+' '+a.getAttribute('hreflang')+' '+a.getAttribute('data-lang')).toLowerCase().indexOf(q)<0});ul.querySelectorAll('.lh').forEach(function(h){var n=h.nextElementSibling,v=false;while(n&&!n.classList.contains('lh')){if(!n.hidden)v=true;n=n.nextElementSibling}h.hidden=!v})});"
@@ -731,6 +740,7 @@ LANG_JS = ("(function(){var A=%s,S=%s,cur=document.documentElement.lang.split('-
            "try{if(document.referrer&&new URL(document.referrer).host===location.host)return}catch(e){}"
            "var t=null;for(var i=0;i<L.length;i++){var p=String(L[i]).toLowerCase().split('-')[0];if(p==='in')p='id';if(S.indexOf(p)>-1){t=p;break}}"
            "if(!t){try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'',Z={'Asia/Ho_Chi_Minh':'vi','Asia/Saigon':'vi','America/Sao_Paulo':'pt','Europe/Lisbon':'pt','Europe/Berlin':'de','Europe/Vienna':'de','Europe/Zurich':'de','Europe/Paris':'fr','Europe/Madrid':'es','America/Mexico_City':'es','America/Bogota':'es','America/Argentina/Buenos_Aires':'es','Asia/Jakarta':'id','Asia/Kolkata':'hi','Asia/Calcutta':'hi','Asia/Tokyo':'ja','Asia/Seoul':'ko','Europe/Moscow':'ru','Europe/Istanbul':'tr','Europe/Rome':'it','Asia/Riyadh':'ar','Africa/Cairo':'ar','Asia/Dubai':'ar','Asia/Bangkok':'th'};t=Z[z]||null;if(S.indexOf(t)<0)t=null}catch(e){}}"
+           "document.querySelectorAll('link[rel=alternate][hreflang]').forEach(function(l){var h=l.getAttribute('hreflang').split('-')[0];if(h!=='x')A[h]=new URL(l.href).pathname});"
            "if(t&&t!=='en'&&A[t])location.replace(A[t])})();")
 
 
@@ -920,7 +930,7 @@ def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", a
            '<meta name="theme-color" content="#0a0e1a"><meta name="color-scheme" content="dark"><script>(function(){var t=\'dark\';try{if(localStorage.getItem(\'theme\')===\'light\')t=\'light\'}catch(e){}var d=document.documentElement;d.setAttribute(\'data-theme\',t);d.style.colorScheme=t;d.style.background=t===\'light\'?\'#f6f8fc\':\'#0a0e1a\';var m=document.querySelector(\'meta[name=theme-color]\');if(m)m.setAttribute(\'content\',t===\'light\'?\'#f6f8fc\':\'#0a0e1a\')})();</script><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">'
            '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#00f3ff"><link rel="manifest" href="/site.webmanifest"><meta name="msapplication-config" content="/browserconfig.xml">%s%s%s%s%s</head>'
            '<body><a class="skip" href="#main">%s</a>%s<main id="main"><div class="wrap">%s</div></main>%s%s%s<script>%s</script>%s</body></html>'
-           % (s["html_lang"], (' dir="rtl"' if DIR.get(lang) == "rtl" else "") + ((' data-av-privacy="%s" data-av-cookies="%s" data-av-account="%s/account/"' % (page_url(lang, "privacy"), page_url(lang, "cookies"), PREFIX[lang])) if ACCT_ON else ""), esc(ft), esc(desc), canon, robots, hl, og, tw, CSS_LINK, ("<style>%s</style>" % extra_css) if extra_css else "", feedl, jsonld(ld or []), ('<script>%s</script>' % (LANG_JS % (json.dumps({k: v for k, v in alt.items()}), json.dumps(FULL)))) if not noindex else '',
+           % (s["html_lang"], (' dir="rtl"' if DIR.get(lang) == "rtl" else "") + ((' data-av-privacy="%s" data-av-cookies="%s" data-av-account="%s/account/"' % (page_url(lang, "privacy"), page_url(lang, "cookies"), PREFIX[lang])) if ACCT_ON else ""), esc(ft), esc(desc), canon, robots, hl, og, tw, CSS_LINK, ("<style>%s</style>" % extra_css) if extra_css else "", feedl, jsonld(ld or []), shared_js("lang", LANG_JS % json.dumps(FULL)) if not noindex else '',
               esc(S(lang, "skip")), header(lang, full_alt, active), body, footer(lang), bottom_nav(lang, active or ("home" if url == home_url(lang) else "")), scripts + (ACCT_TAG if ACCT_ON else ""), PWA_JS, BEACON + (consent_html(lang) if not noindex else "")))
     doc = re.sub(r'href="(/(?:favicon\.ico|favicon\.svg|favicon-\d+\.png|apple-touch-icon\.png|safari-pinned-tab\.svg|site\.webmanifest))"', lambda m: 'href="%s?v=%s"' % (m.group(1), ICON_V), doc)   # cache-busting for icons
     write(url.rstrip("/") + "/index.html" if url.endswith("/") else url, doc)
@@ -2440,7 +2450,7 @@ def build_apps_hub():
     ba = importlib.import_module("build_apps")
     css_name = CSS_FILE[len("assets/"):]
     alt = {l: PREFIX[l] + "/apps/" for l in APPS_LANGS}
-    head_extra = '<link rel="stylesheet" href="/assets/%s"><script>%s</script>%s' % (css_name, PWA_JS, BEACON)
+    head_extra = '<link rel="stylesheet" href="/assets/%s">%s%s' % (css_name, shared_js("pwa", PWA_JS), BEACON)
     built = ba.build(out_dir=OUT, base=BASE, header_fn=lambda lang, ui: header(lang, alt, active="tools"), footer_fn=lambda lang, ui: footer(lang) + bottom_nav(lang, "tools"), head_extra=head_extra)
     for base_ in [os.path.join(OUT, (PREFIX[l_] + "/apps").lstrip("/")) for l_ in APPS_LANGS]:   # links from tools to guides that are still scheduled -> plain text until they publish
         for root, _, fs in os.walk(base_):
