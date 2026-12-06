@@ -11,7 +11,7 @@ tagkeys: claude-code|claude-md|project-setup
 flow: 파일 만들기>빌드 명령 적기>규칙 적기>길이 줄이기>계속 갱신
 glance: 위치=프로젝트 루트의 CLAUDE.md|시작=/init 명령으로 초안 생성|기준=짧고 구체적으로 200줄 안팎 이하
 anchors: CLAUDE.md|Claude Code CLAUDE.md|CLAUDE.md 설정|프로젝트 메모 파일|Claude Code 설정
-sources: Claude Code 메모리 문서|https://code.claude.com/docs/en/memory;;Claude 프롬프트 작성 모범 사례|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;Anthropic 프롬프트 엔지니어링 모범 사례 글|https://claude.com/blog/best-practices-for-prompt-engineering
+sources: Claude Code 메모리 문서|https://code.claude.com/docs/en/memory;;Claude 프롬프트 작성 모범 사례|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;Anthropic 프롬프트 엔지니어링 모범 사례 글|https://claude.com/resources/articles/best-practices-for-prompt-engineering
 related: claude-code, context, claude-code-vs-codex-copilot, agents, prompts
 level: 중급
 verified: 2026-12-02
@@ -118,7 +118,7 @@ paths:
 5. 시험해요. 새 세션에서 "이 프로젝트에서 아는 명령이 뭐야?"라고 묻고, 규칙 하나를 건드릴 일을 시켜 보세요(예: generated 폴더 수정). Claude가 거절하거나 되묻는지 보세요. 규칙이 무시되면 강조를 더하기 전에 더 짧고 구체적으로 고쳐요.
 6. 파일을 커밋해요. 개인 메모는 로컬 파일에 두고 `.gitignore`에 추가해요.
 
-관리 요령도 있어요. 같은 일로 Claude를 두 번 바로잡았다면 줄을 추가하고, 한 달에 한 번은 더 이상 맞지 않는 규칙을 지우세요. `/memory`를 열면 메모리 설정을 관리할 수 있어요. CLAUDE.md와 자동 메모리도 달라요. CLAUDE.md는 내가 쓴 것이고, 자동 메모리는 Claude가 배운 것이에요. 파일은 [프롬프트 작성법](@guide:prompts)의 습관과 함께 써야 효과가 커요. [Claude 프롬프트 작성 모범 사례](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)와 [Anthropic 블로그 글](https://claude.com/blog/best-practices-for-prompt-engineering)도 함께 보세요.
+관리 요령도 있어요. 같은 일로 Claude를 두 번 바로잡았다면 줄을 추가하고, 한 달에 한 번은 더 이상 맞지 않는 규칙을 지우세요. `/memory`를 열면 메모리 설정을 관리할 수 있어요. CLAUDE.md와 자동 메모리도 달라요. CLAUDE.md는 내가 쓴 것이고, 자동 메모리는 Claude가 배운 것이에요. 파일은 [프롬프트 작성법](@guide:prompts)의 습관과 함께 써야 효과가 커요. [Claude 프롬프트 작성 모범 사례](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)와 [Anthropic 블로그 글](https://claude.com/resources/articles/best-practices-for-prompt-engineering)도 함께 보세요.
 
 ## 더 깊이 보기: 에이전트, AGENTS.md, 한계
 

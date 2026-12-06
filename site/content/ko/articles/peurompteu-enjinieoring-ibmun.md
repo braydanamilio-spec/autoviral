@@ -11,7 +11,7 @@ tagkeys: prompts|beginners|writing
 flow: 목표 정하기>맥락 담기>형식 지정>결과 확인>고쳐 쓰기
 glance: 핵심=구체적인 목표와 맥락|방법=예시와 형식을 함께 제시|습관=결과를 읽고 한 번 더 고치기
 anchors: 프롬프트 엔지니어링|프롬프트 엔지니어링 입문|프롬프트 작성 요령|프롬프트를 잘 쓰는 법
-sources: Claude 프롬프트 작성 모범 사례|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI 프롬프트 엔지니어링 가이드|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic 프롬프트 엔지니어링 모범 사례 글|https://claude.com/blog/best-practices-for-prompt-engineering
+sources: Claude 프롬프트 작성 모범 사례|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI 프롬프트 엔지니어링 가이드|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic 프롬프트 엔지니어링 모범 사례 글|https://claude.com/resources/articles/best-practices-for-prompt-engineering
 related: prompts, tokens, hallucination, context
 level: 입문
 verified: 2026-12-02
@@ -74,7 +74,7 @@ P5  [P4 문장] 일차, 연습, 시간 열이 있는 14일 표로 만들어 줘.
 
 ## 더 깊이 보기: 실험 한 번에서 검증된 프롬프트로
 
-입문자는 문구를 다듬고 숙련자는 동작을 시험해요. Anthropic 개요는 명확한 성공 기준과 그것을 시험할 방법에서 출발하라고 하고, OpenAI 가이드는 평가를 하고 운영 앱은 특정 모델 스냅샷에 고정해 동작이 흔들리지 않게 하라고 권해요([Anthropic 모범 사례 글](https://claude.com/blog/best-practices-for-prompt-engineering)도 참고하세요). 같은 생각을 개인 프롬프트에도 쓸 수 있어요.
+입문자는 문구를 다듬고 숙련자는 동작을 시험해요. Anthropic 개요는 명확한 성공 기준과 그것을 시험할 방법에서 출발하라고 하고, OpenAI 가이드는 평가를 하고 운영 앱은 특정 모델 스냅샷에 고정해 동작이 흔들리지 않게 하라고 권해요([Anthropic 모범 사례 글](https://claude.com/resources/articles/best-practices-for-prompt-engineering)도 참고하세요). 같은 생각을 개인 프롬프트에도 쓸 수 있어요.
 
 ### 재사용 템플릿
 
