@@ -43,6 +43,8 @@ def full_track(S, lang, voice):
         segs, _ = m.transcribe(wav, language=lang, word_timestamps=True, beam_size=beam, **{"vad_filter": False, **kw})
         h = q.norm(" ".join(w.word.strip() for g in segs for w in (g.words or [])))
         rows.insert(1, "%s: CER %.1f%%, heard %d chars" % (label, 100 * q.edit_distance(ref, h) / len(ref), len(h)))
+    h = q.norm(" ".join(w[0] for w in q.asr_chunked(m, wav, lang, beam)))
+    rows.insert(1, "chunked at pauses: CER %.1f%%, heard %d chars" % (100 * q.edit_distance(ref, h) / len(ref), len(h)))
     note("ASR full " + lang, "\n".join(rows))
     print("\n".join(rows))
 

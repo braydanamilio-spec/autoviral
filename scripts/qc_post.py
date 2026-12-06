@@ -202,6 +202,25 @@ def listener(lang, model_name):
     return ASR_LISTENER.get(lang, (model_name, 1)) if model_name == "small" else (model_name, 1)
 
 
+def cut_points(x, sr, lo=18.0, hi=28.0):
+    """Sample offsets that split a long track at its quietest 50 ms between lo and hi seconds: [0, ..., len(x)]."""
+    f = int(sr * 0.05); pts = [0]
+    while len(x) - pts[-1] > hi * sr:
+        a = pts[-1] + int(lo * sr); b = pts[-1] + int(hi * sr)
+        pts.append(min(range(a, b - f, f), key=lambda i: float((x[i:i + f] ** 2).sum())) + f // 2)
+    return pts + [len(x)]
+
+
+def asr_chunked(m, wav, language, beam):
+    """Hear a long track piece by piece, cut in pauses: whole-file decoding can drop passages. Every sample is still heard once."""
+    from faster_whisper.audio import decode_audio
+    x = decode_audio(wav, sampling_rate=16000); pts = cut_points(x, 16000); out = []
+    for a, b in zip(pts, pts[1:]):
+        segs, _ = m.transcribe(x[a:b], language=language, word_timestamps=True, vad_filter=False, beam_size=beam, condition_on_previous_text=False)
+        out += [(w.word.strip(), w.start + a / 16000.0, w.end + a / 16000.0) for s in segs for w in (s.words or [])]
+    return out
+
+
 def asr(path, lang, model_name):
     """faster-whisper on CPU. Returns list of (word, start, end) or None if not installed."""
     try: from faster_whisper import WhisperModel
