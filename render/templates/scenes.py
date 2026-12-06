@@ -127,14 +127,20 @@ def install(R):
             d.line([(cx + r0 * math.cos(ang), cyc + r0 * math.sin(ang)), (cx + r1 * math.cos(ang), cyc + r1 * math.sin(ang))], fill=mix(col, .10 * a), width=3)
         dx = int(7 * math.sin(t * 38) * max(0, 1 - t * 2.2))
         if word:
-            f = fit_font(d, word, 210 if land else 190, cw - 60, True); h = tw(d, word, f)[1]
+            size = 210 if land else 190
+            while True:
+                f = fit_font(d, word, size, cw - 60, True); h = tw(d, word, f)[1]
+                if not sub or size <= 70: break
+                hs = tw(d, sub, fit_font(d, sub, 38, cw - 120, True))[1]   # word ink + gap + sub chip must end inside the zone (tall CJK ink used to push the chip out)
+                if cyc - h / 2 - 8 + d.textbbox((0, 0), word, font=f)[3] + 46 + hs + 36 <= y1: break
+                size -= 10
             bottom = text_c(d, word, cyc - h / 2 - 8, f, col, min(1, a * 1.4), cx=cx + dx, name="shock:main")[3]
         else:
             f, ls, lh = lines_fit(d, " ".join(sc.get("lines", [])), 88 if land else 84, cw - 40, ch * .62, k=1.3)
             ty = cyc - len(ls) * lh / 2
             bottom = block(d, "shock:l", ls, f, lh, ty, col, min(1, a * 1.4), cx=cx + dx)
         if sub:
-            sf = fit_font(d, sub, 38, cw - 120, True); w, h = tw(d, sub, sf); by = min(bottom + 46, y1 - h - 36 - 8)   # the chip never leaves the content zone (tall CJK ink pushed it past y1)
+            sf = fit_font(d, sub, 38, cw - 120, True); w, h = tw(d, sub, sf); by = bottom + 46
             box(d, cx - w / 2 - 28, by, cx + w / 2 + 28, by + h + 36, C["yellow"], ease((t - .4) * 3), fill=C["yellow"], r=16, name="shock:subbox")
             text_c(d, sub, by + 14, sf, C["yellow"], ease((t - .4) * 3), glow=False, cx=cx, name="shock:sub", parent="shock:subbox")
 
