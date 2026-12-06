@@ -1,0 +1,708 @@
+{
+ "outro": {
+  "takeaway": "小さく、毎日、確かめる。",
+  "action": "今日、1日目をやる。質問、確認、メモ。",
+  "next": "AI用語集"
+ },
+ "lang": "ja",
+ "tts": "auto",
+ "series": "一歩ずつAI",
+ "ep": "長編15",
+ "title": "AIを30日で学ぶ：1日15分の入門プラン",
+ "thumb": {
+  "line1": "1日15分、",
+  "line2": "30日で学ぶAI。",
+  "badge": "30",
+  "tag": "はじめてのAIプラン"
+ },
+ "chapters": [
+  {
+   "title": "はじめに",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "1日15分で、30日後に何が変わるのか？ゼロからAIを学ぶプランを、1週間ずつ紹介します。第1週は、基本。第2週は、プロンプト。第3週は、小さな制作。第4週は、安全です。",
+     "lines": [
+      "1日15分、",
+      "30日で学ぶ。"
+     ],
+     "tag": "30日のAIプラン",
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+     "beats": [
+      "1日15分",
+      "30日",
+      "第1週",
+      "第4週"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "考え方はこうです。多くの人は、一夜漬けをしがちです。ある大学の学習センターは、その逆を勧めています。1、2回の長時間ではなく、短い学習を何日にも分けて、何週間も続けること。間隔をあけることは、もっとも効果の大きい方法の1つだと述べています。",
+     "title": "一夜漬けか、間隔をあけるか",
+     "left": {
+      "title": "長時間まとめて",
+      "items": [
+       "1、2回の長い学習",
+       "一度に全部",
+       "あとで消える"
+      ]
+     },
+     "right": {
+      "title": "短く、間をあけて",
+      "items": [
+       "短い学習を何回も",
+       "何日、何週間も",
+       "内容が戻ってくる"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "長時間",
+      "短い学習"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "points",
+     "say": "全体の地図です。第1週は、基本と、毎日の習慣。第2週は、プロンプトと、答えの確認。第3週は、小さな制作を1つ。第4週は、安全の見直しと、成果のメモ。これは計画で、約束ではありません。",
+     "title": "30日の地図",
+     "items": [
+      "第1週：基本と習慣",
+      "第2週：プロンプトと確認",
+      "第3週：小さな制作",
+      "第4週：安全とメモ"
+     ],
+     "beats": [
+      "基本",
+      "プロンプト",
+      "制作",
+      "安全"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    }
+   ]
+  },
+  {
+   "title": "第1週：基本と習慣",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "第1週は、1日目から7日目まで。目的は、続けることです。何かをマスターしようとはしません。習慣を、休むのが気恥ずかしいくらい小さくします。",
+     "tag": "1〜7日目",
+     "text": "小さく、毎日。",
+     "beats": [
+      "1日目から7日目",
+      "習慣"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "flow",
+     "say": "毎日の習慣はこうです。5分で、小さな質問を1つする。5分で、答えを本物の資料で確かめる。5分で、メモに1行書く。合わせて15分です。",
+     "title": "15分の習慣",
+     "nodes": [
+      "5分：質問",
+      "5分：確認",
+      "5分：メモ"
+     ],
+     "caption": "毎日、同じ3ステップ",
+     "beats": [
+      "小さな質問",
+      "確かめる",
+      "1行"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "points",
+     "say": "第1週は、基本に出会う時間にします。1、2日目は、チャットのモデルとは何か。3日目は、トークン。4日目は、コンテキストウィンドウ。5日目は、ハルシネーション、つまり、AIが自信ありげに間違える理由。6、7日目は、ノートの見直しです。",
+     "title": "第1週の内容",
+     "items": [
+      "1〜2日目：モデルとは",
+      "3日目：トークン",
+      "4日目：コンテキストウィンドウ",
+      "5日目：ハルシネーション",
+      "6〜7日目：見直し"
+     ],
+     "beats": [
+      "トークン",
+      "コンテキストウィンドウ",
+      "ハルシネーション",
+      "見直し"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "1日目の記録は、ごく短くて構いません。質問は、トークンとは何か。確認は、公式ドキュメントのトークンのページを読む。メモは、自分の言葉で1行。これは架空の例です。",
+     "title": "1日目の記録（例）",
+     "nodes": [
+      "質問",
+      "確認",
+      "メモ"
+     ],
+     "caption": "架空の記録の例",
+     "term": {
+      "title": "例",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "質問：トークンとは？"
+       },
+       {
+        "out": "確認：公式のトークンのページを読む"
+       },
+       {
+        "out": "メモ：自分の言葉で1行"
+       }
+      ]
+     },
+     "beats": [
+      "トークン",
+      "公式"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "stat",
+     "say": "なぜ、こんなに小さいのか。実際にできる短い学習は、できずに終わる長い学習に勝つからです。ある大学の学習センターは、授業ノートに毎日15分から20分、という例を挙げています。15分は、私たちなりの版です。",
+     "value": "15〜20分",
+     "label": "授業ノートに毎日、ある大学の例",
+     "beats": [
+      "15分から20分",
+      "私たちなり"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    }
+   ]
+  },
+  {
+   "title": "第2週：プロンプトと確認",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "第2週は、8日目から14日目。2つの技を一緒に練習します。はっきり頼むことと、返ってきたものを確かめること。確かめずに頼むのは、技の半分だけです。",
+     "tag": "8〜14日目",
+     "text": "はっきり頼む。必ず確かめる。",
+     "beats": [
+      "8日目から14日目",
+      "確かめる"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "簡単な型を使います。目的は、何をしてほしいか。状況は、自分が誰か。形式は、答えの見た目。限界は、分からないときは分からないと言うこと。これは私たちの型なので、自由に変えてください。",
+     "title": "プロンプトの型（私たちの案）",
+     "nodes": [
+      "目的",
+      "状況",
+      "形式"
+     ],
+     "caption": "私たちの型。自由に調整",
+     "term": {
+      "title": "型",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "目的：トークンを説明して"
+       },
+       {
+        "out": "状況：初心者です"
+       },
+       {
+        "out": "形式：短い5行で"
+       },
+       {
+        "out": "限界：不確かなら、そう言って"
+       }
+      ]
+     },
+     "beats": [
+      "目的",
+      "状況",
+      "形式",
+      "分からない"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "比べてみましょう。あいまいな頼み方は、「トークンについて教えて」。はっきりした頼み方は、「トークンを5行で説明して。初心者です。自信がないところは、そう言って」。同じ話題でも、役立ち方がまるで違います。プロンプトの書き方の回で、理由を説明しています。",
+     "title": "あいまいか、はっきりか",
+     "left": {
+      "title": "あいまい",
+      "items": [
+       "トークンについて教えて",
+       "読み手が不明",
+       "形を指定しない"
+      ]
+     },
+     "right": {
+      "title": "はっきり",
+      "items": [
+       "5行で説明して",
+       "初心者です",
+       "自信がなければ言って"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "あいまい",
+      "はっきり",
+      "自信がない"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "次は確認です。AIに、主張ごとに、裏づけになる引用を出させます。出典は、自分で開きます。引用がなければ、その主張は外します。これは、ハルシネーションを減らすための公式ガイドに書かれている方法です。",
+     "title": "確認のループ",
+     "nodes": [
+      "引用を求める",
+      "出典を開く",
+      "なければ外す"
+     ],
+     "caption": "裏づけがない＝未確認",
+     "beats": [
+      "引用",
+      "出典",
+      "外します"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "5分で収まる確認は4つです。分からない、と言える余地を与える。引用を求める。同じプロンプトを2回実行して比べる。違いは、作り話のしるしかもしれないからです。そして、大事なことは必ず確かめる。ファクトチェックの回で、やり方を紹介しています。",
+     "title": "5分の確認",
+     "items": [
+      "分からない、と言える余地",
+      "引用を求める",
+      "2回実行して比べる",
+      "大事な点は検証する"
+     ],
+     "beats": [
+      "分からない",
+      "引用",
+      "2回",
+      "確かめる"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "それでも、ガイドによると、これらの方法はハルシネーションを減らせるが、なくせません。ですから、危険がゼロになることはありません。大事なことは、必ず確認してください。",
+     "value": "ゼロではない",
+     "label": "対策しても、ハルシネーションは残る",
+     "beats": [
+      "なくせません",
+      "ゼロ"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "第3週：小さな制作",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "第3週は、15日目から21日目。自分にとって本物の、小さな制作を1つ選びます。アプリでも、ビジネスでもありません。実際に使う、1ページ、1つのチェックリスト、1つのきれいな要約です。",
+     "tag": "15〜21日目",
+     "text": "小さくて、本物の制作を1つ。",
+     "beats": [
+      "15日目から21日目",
+      "本物"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "compare",
+     "say": "大きさを合わせます。大きすぎる例は、アプリ丸ごと。何週間もかかり、終わりが見えません。ちょうどいい大きさは、1ページか1つのリストで、短い学習の数回で終わり、いつ完成か分かるものです。",
+     "title": "どのくらいの大きさ？",
+     "left": {
+      "title": "大きすぎる",
+      "items": [
+       "アプリ丸ごと",
+       "何週間もかかる",
+       "終わりが見えない"
+      ]
+     },
+     "right": {
+      "title": "ちょうどいい",
+      "items": [
+       "1ページか1つのリスト",
+       "短い学習の数回",
+       "終わりが分かる"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "大きすぎる",
+      "ちょうどいい"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "terminal",
+     "say": "先に、制作カードを書きます。目標は、旅行用の1ページの持ち物リスト。材料は、自分のメモだけ。完成の条件は、全項目を確認したこと。これは架空の例です。",
+     "title": "制作カード（例）",
+     "nodes": [
+      "目標",
+      "材料",
+      "完成の条件"
+     ],
+     "caption": "架空の例。自分の目標で",
+     "term": {
+      "title": "制作",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "目標：1ページの持ち物リスト"
+       },
+       {
+        "out": "材料：自分のメモだけ"
+       },
+       {
+        "out": "完成の条件：全項目を確認"
+       }
+      ]
+     },
+     "beats": [
+      "目標",
+      "材料",
+      "完成の条件"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "1週間のあいだに、短い学習を重ねます。まず、自分で最初の版を作る。次に、AIに改善を頼む。そして、確認して直す。先に自分でやるのは、思い出す練習です。調べる前に、知っていることを引き出します。",
+     "title": "制作のループ",
+     "nodes": [
+      "先に自分で",
+      "AIに頼む",
+      "確認して直す"
+     ],
+     "caption": "短い学習を3回",
+     "beats": [
+      "最初の版",
+      "AIに改善",
+      "確認して直す"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "points",
+     "say": "アイデアが欲しいときは。勉強や旅行のチェックリスト。自分のノートの1ページ要約。送る前に直す、返信のひな形。簡単な1週間の予定表。小さくて、役に立って、完成するものです。",
+     "title": "最初の制作の例",
+     "items": [
+      "勉強か旅行のチェックリスト",
+      "自分のノートの要約",
+      "直して使う返信のひな形",
+      "簡単な週間予定"
+     ],
+     "beats": [
+      "チェックリスト",
+      "要約",
+      "ひな形",
+      "予定表"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    }
+   ]
+  },
+  {
+   "title": "第4週：安全とメモ",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "第4週は、22日目から30日目。まず安全の見直しです。制作で、自分のデータを扱ったかもしれないからです。そのあとで、成果のメモを書きます。",
+     "tag": "22〜30日目",
+     "text": "見直してから、見せる。",
+     "beats": [
+      "22日目から30日目",
+      "安全"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    },
+    {
+     "v": "points",
+     "say": "自分のチャットを、プライバシーの面で見直します。何を貼ったか。名前、番号、秘密はなかったか。履歴や学習の設定はオンか。そして、一時チャットという手段があることも知っておきます。プライバシーのチェックリストの回に、全項目があります。",
+     "title": "プライバシーの見直し",
+     "items": [
+      "何を貼った？",
+      "名前、番号、秘密は？",
+      "履歴と学習の設定は？",
+      "一時チャットにできた？"
+     ],
+     "beats": [
+      "貼った",
+      "秘密",
+      "学習",
+      "一時チャット"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    },
+    {
+     "v": "stat",
+     "say": "ある提供元のヘルプページから、1つ。一時チャットは、履歴に残りません。一時のあいだは、学習にも使われません。ただし、安全のために、コピーが最大30日間保管されることがあります。一時チャットは、秘密と同じではありません。",
+     "value": "最大30日",
+     "label": "一時チャットの安全用コピーが残りうる期間",
+     "beats": [
+      "30日間",
+      "秘密と同じではありません"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    },
+    {
+     "v": "terminal",
+     "say": "次は、成果のメモです。何を作ったか。どう確認したか。AIがどこで間違えたか。そして、学んだこと1つ。これは架空の例で、まず自分のためのものです。",
+     "title": "成果のメモ（例）",
+     "nodes": [
+      "作ったもの",
+      "確認の方法",
+      "AIの間違い"
+     ],
+     "caption": "1ページ、正直に、架空の例",
+     "term": {
+      "title": "メモ",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "作った：1ページの持ち物リスト"
+       },
+       {
+        "out": "確認：各項目を自分のメモと照合"
+       },
+       {
+        "out": "AIの間違い：持っていないコート"
+       },
+       {
+        "out": "学び：出典を聞くこと"
+       }
+      ]
+     },
+     "beats": [
+      "何を作った",
+      "確認",
+      "間違えた"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "いいメモは、正直です。自分の確認を示し、AIの間違いを認め、自分の成果がどこかを書きます。誇張したメモは、それを隠します。主張は控えめに。どんなメモも、仕事や収入を約束はできません。",
+     "title": "2種類のメモ",
+     "left": {
+      "title": "正直なメモ",
+      "items": [
+       "確認を示す",
+       "AIの間違いを認める",
+       "自分の成果を書く"
+      ]
+     },
+     "right": {
+      "title": "誇張したメモ",
+      "items": [
+       "確認を隠す",
+       "完璧だと言う",
+       "AI利用を隠す"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "正直",
+      "確認",
+      "誇張"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "深掘り",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "ここからは深掘りです。なぜ、短い学習を何日にも分けるのか。学習科学から、2つの考えを紹介します。1つ目は、間隔をあけること。ある大学の学習センターは、もっとも効果の大きい方法の1つと呼んでいます。2つ目は、思い出す練習。見ないで思い出すことです。",
+     "lines": [
+      "間隔をあけて、",
+      "思い出す。"
+     ],
+     "tag": "深掘り",
+     "layer": "expert",
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+     "beats": [
+      "短い学習",
+      "間隔をあける",
+      "思い出す"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "思い出す練習とは、資料を見ないで、記憶から引き出すことです。Learning Scientistsは、ノートを読み返すより効果的だと述べています。そのあと、ノートで確認して、間違いを直し、抜けを埋めます。この確認が、フィードバックです。",
+     "title": "読み返すか、思い出すか",
+     "left": {
+      "title": "読み返す",
+      "items": [
+       "ノートを開く",
+       "もう一度読む",
+       "テストなし"
+      ]
+     },
+     "right": {
+      "title": "先に思い出す",
+      "items": [
+       "ノートを閉じる",
+       "知っていることを書く",
+       "あとで確認して直す"
+      ]
+     },
+     "bad_left": true,
+     "layer": "expert",
+     "beats": [
+      "見ないで",
+      "読み返す",
+      "フィードバック"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "flow",
+     "say": "タイミングも大切です。出典によると、思い出す練習が効くには、少し忘れる必要があります。情報が薄れ始めてから、思い出してみてください。私たちの読み方では、1日あけてから、もう一度自分をテストする、ということです。",
+     "title": "間隔をあけた想起",
+     "nodes": [
+      "少し忘れる",
+      "もう一度思い出す",
+      "ノートで確認"
+     ],
+     "caption": "待つ時間も練習のうち",
+     "layer": "expert",
+     "beats": [
+      "少し忘れる",
+      "1日"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "points",
+     "say": "私たちの当てはめ方です。1日目に、トークンとは何か書く。3日目に、見ないで思い出して、確認する。8日目に、プロンプトの型を思い出す。15日目に、確認のループを思い出す。これは私たちのスケジュールで、検証されたものではありません。",
+     "title": "私たちの想起スケジュール",
+     "items": [
+      "1日目：トークンとは何か書く",
+      "3日目：思い出して、確認",
+      "8日目：型を思い出す",
+      "15日目：確認のループを思い出す"
+     ],
+     "layer": "expert",
+     "beats": [
+      "1日目",
+      "3日目",
+      "8日目",
+      "15日目"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "quote",
+     "say": "限界も正直に言います。この30日プランそのものを調べた研究は、見つかっていません。これは、間隔をあけることと、思い出す練習という、一般的な2つの考えを当てはめたものです。無料で、時代に左右されず、仕事も収入も約束しません。",
+     "tag": "限界",
+     "text": "計画であって、約束ではない。",
+     "layer": "expert",
+     "beats": [
+      "限界",
+      "間隔をあける"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    }
+   ]
+  },
+  {
+   "title": "まとめ",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "ロードマップです。第1週は、基本。トークン、コンテキスト、ハルシネーション。第2週は、プロンプトの書き方と、ファクトチェック。第3週は、小さな制作。第4週は、プライバシーと、成果のメモです。",
+     "title": "ロードマップ",
+     "items": [
+      "第1週：トークン、文脈、ハルシネーション",
+      "第2週：プロンプト、ファクトチェック",
+      "第3週：小さな制作",
+      "第4週：プライバシーとメモ"
+     ],
+     "beats": [
+      "トークン",
+      "プロンプト",
+      "制作",
+      "プライバシー"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "すべての土台に、1つの流れがあります。質問する。確かめる。メモする。1日休んでも、やり直さなくて大丈夫です。次の日を、やるだけです。",
+     "title": "毎日の流れ",
+     "nodes": [
+      "質問",
+      "確認",
+      "メモ"
+     ],
+     "caption": "毎日15分",
+     "beats": [
+      "質問",
+      "確かめる",
+      "メモ"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "quote",
+     "say": "では、1日15分で、30日後に何が変わるのか。今日、1日目を試してください。メモのファイルを開く。小さな質問を1つする。確かめる。1行書く。それで、もう地図の上にいます。",
+     "tag": "今日、試す",
+     "text": "1日目は、今日から。",
+     "beats": [
+      "1日目",
+      "メモ",
+      "1行"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    }
+   ]
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "decision_framework",
+  "checklist",
+  "comparison_table",
+  "pitfalls",
+  "runnable_code",
+  "calculation"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。作り話や仮定の例はイメージです。",
+ "sources": [
+  {
+   "url": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+   "verified": "2026-12-06",
+   "claim": "UNC Learning Center, Studying 101: spacing study is one of the most impactful strategies; several short sessions over days and weeks instead of one or two marathon sessions; example of 15 to 20 minutes per day on class notes; intensive self-test sessions of 30 or 45 minutes; shorter sessions work better than long ones; quiz yourself on what you do not know"
+  },
+  {
+   "url": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "verified": "2026-12-06",
+   "claim": "Learning Scientists, retrieval practice: recall from memory without looking at materials; you need to forget a little for retrieval to work; beats re-reading notes; check notes afterwards to correct errors and fill gaps; retrieve again later and it gets easier; write or draw everything you know"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Claude reduce-hallucinations guide: allow I don't know, ground in direct quotes, cite and retract claims with no supporting quote, run the same prompt several times and compare, restrict to provided documents; techniques reduce but do not eliminate hallucinations so validate critical information"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+   "verified": "2026-12-06",
+   "claim": "OpenAI help, temporary chat FAQ: temporary chat stays out of history and is not used to improve models while temporary; a copy may be kept up to 30 days for safety; once saved your model-improvement setting applies"
+  }
+ ],
+ "native_review": false
+}

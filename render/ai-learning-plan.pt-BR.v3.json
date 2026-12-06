@@ -1,0 +1,190 @@
+{
+ "outro": {
+  "takeaway": "Pergunte, confira, anote.",
+  "action": "Faça o dia um hoje.",
+  "next": "Glossário de IA"
+ },
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA PASSO A PASSO",
+ "ep": "EP 15",
+ "title": "Aprender IA em 15 minutos por dia?",
+ "steps": [
+  "PLANO",
+  "HÁBITO",
+  "CONFERIR",
+  "3 PASSOS"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Aprender IA com",
+    "15 minutos por dia?"
+   ],
+   "say": "15 minutos por dia ensinam IA?",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "15 MIN",
+   "sub": "pergunte, confira, anote",
+   "say": "Divida em três: cinco minutos para perguntar, cinco para conferir, cinco para anotar.",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 PASSOS",
+   "items": [
+    "Faça uma pergunta",
+    "Confira uma resposta",
+    "Escreva uma nota"
+   ],
+   "sub": "Passo 1",
+   "say": "Um: faça à IA uma pergunta pequena.",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "sub": "Um exemplo inventado",
+   "caption": "PERGUNTE E CONFIRA",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Pergunta: o que é token?"
+     },
+     {
+      "out": "Conferido na documentação ✓"
+     }
+    ]
+   },
+   "say": "Exemplo: pergunte o que é um token e confira a resposta numa fonte de verdade.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 PASSOS",
+   "items": [
+    "Faça uma pergunta",
+    "Confira uma resposta",
+    "Escreva uma nota"
+   ],
+   "sub": "Passo 2",
+   "say": "Dois: confira numa fonte que você consiga abrir.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "sub": "Um exemplo inventado",
+   "caption": "SEM FONTE: SEM CONFERIR",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "IA: um estudo diz isso"
+     },
+     {
+      "out": "Sem página para abrir ✗"
+     }
+    ]
+   },
+   "say": "Sem fonte que você possa abrir? Então a resposta continua sem conferir.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 PASSOS",
+   "items": [
+    "Faça uma pergunta",
+    "Confira uma resposta",
+    "Escreva uma nota"
+   ],
+   "sub": "Passo 3",
+   "say": "Três: escreva uma linha com as suas palavras.",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "15-20 MIN",
+   "label": "por dia com anotações, um exemplo",
+   "sub": "Centro de aprendizagem universitário",
+   "say": "Um centro de aprendizagem universitário cita quinze a vinte minutos por dia como exemplo.",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMO",
+   "items": [
+    "Pergunte pouco",
+    "Confira",
+    "Anote"
+   ],
+   "sub": "Resumo",
+   "say": "Em resumo: pergunte, confira, anote.",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "EXPERIMENTE",
+   "hint": "Faça o dia um hoje",
+   "sub": "Próximo: glossário de IA",
+   "say": "Então, 15 minutos por dia ensinam IA? Experimente o dia um hoje.",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Exemplos marcados como inventados ou supostos são ilustrações. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+   "verified": "2026-12-06",
+   "claim": "Centro de Aprendizagem da UNC, Studying 101: espaçar o estudo é uma das estratégias de maior impacto; várias sessões curtas ao longo de dias e semanas em vez de uma ou duas sessões maratona; exemplo de 15 a 20 minutos por dia com as anotações de aula; sessões intensivas de autoteste de 30 ou 45 minutos; sessões mais curtas funcionam melhor que as longas; teste-se no que você não sabe"
+  },
+  {
+   "url": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "verified": "2026-12-06",
+   "claim": "Learning Scientists, prática de recuperação: lembrar de memória sem olhar o material; é preciso esquecer um pouco para a recuperação funcionar; supera reler as anotações; confira as anotações depois para corrigir erros e preencher lacunas; recuperar de novo mais tarde fica mais fácil; escreva ou desenhe tudo o que você sabe"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Guia da Anthropic para reduzir alucinações: permitir o não sei, basear-se em citações diretas, citar e retirar afirmações sem citação de apoio, rodar o mesmo prompt várias vezes e comparar, restringir-se aos documentos fornecidos; as técnicas reduzem mas não eliminam as alucinações, então valide as informações críticas"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+   "verified": "2026-12-06",
+   "claim": "Ajuda da OpenAI, FAQ do chat temporário: o chat temporário fica fora do histórico e não é usado para melhorar os modelos enquanto for temporário; uma cópia pode ser guardada por até 30 dias por segurança; depois de salvo, vale a sua configuração de melhoria do modelo"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

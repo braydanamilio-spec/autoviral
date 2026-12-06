@@ -1,0 +1,190 @@
+{
+ "outro": {
+  "takeaway": "Fragen, prüfen, notieren.",
+  "action": "Starte heute mit Tag eins.",
+  "next": "KI-Glossar"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 15",
+ "title": "KI lernen in 15 Minuten am Tag?",
+ "steps": [
+  "PLAN",
+  "GEWOHNHEIT",
+  "PRÜFEN",
+  "3 SCHRITTE"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "KI lernen in",
+    "15 Minuten am Tag?"
+   ],
+   "say": "Reichen 15 Minuten am Tag, um KI zu lernen?",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "15 MIN",
+   "sub": "fragen, prüfen, notieren",
+   "say": "Teil es in drei: fünf Minuten fragen, fünf prüfen, fünf notieren.",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 SCHRITTE",
+   "items": [
+    "Eine Frage stellen",
+    "Eine Antwort prüfen",
+    "Eine Notiz schreiben"
+   ],
+   "sub": "Schritt 1",
+   "say": "Eins: Stell der KI eine kleine Frage.",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Beispiel: Frag, was ein Token ist, und prüfe die Antwort in einer echten Quelle.",
+   "sub": "Ein erfundenes Beispiel",
+   "caption": "FRAGEN UND PRÜFEN",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Frage: Was ist ein Token?"
+     },
+     {
+      "out": "In der Doku geprüft ✓"
+     }
+    ]
+   },
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 SCHRITTE",
+   "items": [
+    "Eine Frage stellen",
+    "Eine Antwort prüfen",
+    "Eine Notiz schreiben"
+   ],
+   "sub": "Schritt 2",
+   "say": "Zwei: Prüfe sie in einer Quelle, die du öffnen kannst.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Keine Quelle zum Öffnen? Dann bleibt die Antwort ungeprüft.",
+   "sub": "Ein erfundenes Beispiel",
+   "caption": "KEINE QUELLE: UNGEPRÜFT",
+   "tone": "red",
+   "layer": "expert",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "KI: Eine Studie sagt das"
+     },
+     {
+      "out": "Keine Seite zum Öffnen ✗"
+     }
+    ]
+   },
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 SCHRITTE",
+   "items": [
+    "Eine Frage stellen",
+    "Eine Antwort prüfen",
+    "Eine Notiz schreiben"
+   ],
+   "sub": "Schritt 3",
+   "say": "Drei: Schreib eine Zeile in eigenen Worten.",
+   "layer": "expert",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "15-20 MIN",
+   "label": "am Tag mit Notizen, ein Beispiel",
+   "sub": "Lernzentrum einer Uni",
+   "say": "Ein Lernzentrum einer Universität nennt fünfzehn bis zwanzig Minuten am Tag als Beispiel.",
+   "layer": "expert",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "Klein fragen",
+    "Prüfen",
+    "Notieren"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz: fragen, prüfen, notieren.",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PROBIER ES",
+   "hint": "Starte heute mit Tag eins",
+   "sub": "Nächstes Mal: KI-Glossar",
+   "say": "Reichen 15 Minuten am Tag? Probier es: Starte heute mit Tag eins.",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als erfunden oder angenommen markierte Beispiele dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+   "verified": "2026-12-06",
+   "claim": "Lernzentrum der UNC, Studying 101: Verteiltes Lernen ist eine der wirksamsten Strategien; mehrere kurze Einheiten über Tage und Wochen statt ein oder zwei Marathon-Sitzungen; Beispiel von 15 bis 20 Minuten pro Tag mit den Vorlesungsnotizen; intensive Selbsttests von 30 oder 45 Minuten; kürzere Einheiten wirken besser als lange; sich selbst zu dem abfragen, was man nicht weiß"
+  },
+  {
+   "url": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "verified": "2026-12-06",
+   "claim": "Learning Scientists zum Abrufen aus dem Gedächtnis: aus dem Gedächtnis erinnern, ohne ins Material zu sehen; man muss ein wenig vergessen, damit das Abrufen wirkt; schlägt erneutes Lesen der Notizen; danach Notizen prüfen, um Fehler zu korrigieren und Lücken zu füllen; später erneut abrufen, dann wird es leichter; alles aufschreiben oder zeichnen, was man weiß"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Anthropic-Leitfaden zum Verringern von Halluzinationen: Modelle können faktisch falschen Text erzeugen; „Ich weiß nicht“ erlauben, wörtliche Zitate nutzen, mehrfach ausführen und vergleichen, auf vorgelegte Dokumente beschränken; die Techniken verringern Halluzinationen, beseitigen sie aber nicht, also kritische Angaben immer prüfen"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+   "verified": "2026-12-06",
+   "claim": "OpenAI-Hilfe, FAQ zum temporären Chat: bleibt aus dem Verlauf und wird, solange er temporär ist, nicht zur Verbesserung der Modelle genutzt; eine Kopie kann aus Sicherheitsgründen bis zu 30 Tage aufbewahrt werden; nach dem Speichern gilt die eigene Einstellung zur Modellverbesserung"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

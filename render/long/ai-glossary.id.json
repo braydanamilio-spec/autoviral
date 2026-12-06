@@ -1,0 +1,729 @@
+{
+ "outro": {
+  "takeaway": "Satu istilah, satu gambar, satu kalimat.",
+  "action": "Jelaskan satu istilah AI ke temanmu hari ini.",
+  "next": "Jendela konteks"
+ },
+ "lang": "id",
+ "tts": "auto",
+ "series": "AI BERTAHAP",
+ "ep": "PANJANG 16",
+ "title": "12 istilah AI, masing-masing satu gambar",
+ "thumb": {
+  "line1": "12 ISTILAH AI",
+  "line2": "SATU GAMBAR TIAP ISTILAH",
+  "badge": "?",
+  "tag": "TUR SINGKAT"
+ },
+ "chapters": [
+  {
+   "title": "Pengantar",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "12 istilah AI, satu gambar untuk masing-masing. Hampir tiap hari kamu mendengarnya, tapi bisakah kamu menjelaskan separuhnya? Yuk kita beresin, satu gambar demi satu gambar.",
+     "lines": [
+      "12 ISTILAH AI",
+      "SATU GAMBAR TIAP ISTILAH"
+     ],
+     "tag": "TUR KOSAKATA SINGKAT",
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Kenapa repot? Karena tanpa istilahnya, menu dan judul berita terdengar seperti noise. Setiap definisi di sini berasal dari glosarium yang diterbitkan, jadi kamu bisa mengeceknya sendiri.",
+     "title": "KENAPA PELAJARI ISTILAHNYA",
+     "left": {
+      "title": "Tanpa istilahnya",
+      "items": [
+       "Menu terasa seperti noise",
+       "Kamu mengangguk dan menebak",
+       "Klaim terdengar seperti sihir"
+      ]
+     },
+     "right": {
+      "title": "Dengan istilahnya",
+      "items": [
+       "Menu jadi masuk akal",
+       "Pertanyaanmu lebih tajam",
+       "Klaim bisa dicek"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "noise",
+      "glosarium yang diterbitkan",
+      "mengeceknya sendiri"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Ini petanya, dalam empat kelompok. Teks yang masuk: token, prompt, jendela konteks. Otaknya: model, parameter, pelatihan. Kerjanya: inferensi, halusinasi, embedding. Dan peningkatan: fine-tuning, agen, RAG.",
+     "title": "4 KELOMPOK, 12 ISTILAH",
+     "items": [
+      "Masuk: token, prompt, jendela",
+      "Otak: model, parameter, pelatihan",
+      "Kerja: inferensi, halusinasi, embedding",
+      "Peningkatan: fine-tuning, agen, RAG"
+     ],
+     "beats": [
+      "Teks yang masuk",
+      "Otaknya",
+      "Kerjanya",
+      "peningkatan"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Teks yang masuk",
+   "scenes": [
+    {
+     "v": "terminal",
+     "say": "Satu: token. Glosarium Google menyebutnya unit terkecil yang dibaca dan diprediksi model bahasa. Frasa anjing suka kucing adalah tiga token kata, dan kata bermain bisa dipotong jadi ber dan main, sebagai ilustrasi.",
+     "title": "1. TOKEN",
+     "nodes": [
+      "Kata",
+      "Karakter",
+      "Subkata"
+     ],
+     "caption": "Tiga cara memotong teks",
+     "beats": [
+      "unit terkecil",
+      "tiga token kata",
+      "ber dan main"
+     ],
+     "term": {
+      "title": "token",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "anjing suka kucing"
+       },
+       {
+        "out": "3 token kata: anjing | suka | kucing"
+       },
+       {
+        "out": "subkata (ilustrasi): ber | main"
+       }
+      ]
+     },
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "stat",
+     "say": "Potong dengan cara lain. Glosarium memberi contoh dua kata berbahasa Inggris yang jadi sembilan token karakter, karena spasi dihitung satu. Padanan kita, buku ilmu, juga sembilan. Teks sama, potongan beda, jumlah beda.",
+     "value": "9 TOKEN",
+     "label": "buku ilmu, dipotong per karakter",
+     "beats": [
+      "sembilan token karakter",
+      "spasi dihitung satu",
+      "jumlah beda"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Dua: prompt. Google mendefinisikannya sebagai teks apa pun yang dimasukkan ke model bahasa besar untuk mengarahkan perilakunya. Bisa sependek satu frasa, bisa sepanjang novel utuh.",
+     "tag": "2. PROMPT",
+     "text": "Teks yang mengarahkan model.",
+     "beats": [
+      "teks apa pun",
+      "satu frasa",
+      "novel utuh"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Glosarium memilah prompt jadi beberapa jenis. Pertanyaan, seperti seberapa cepat merpati terbang. Instruksi, seperti tulis puisi lucu. Peran, seperti jelaskan untuk doktor fisika. Atau setengah kalimat untuk dilengkapi.",
+     "title": "JENIS PROMPT",
+     "items": [
+      "Pertanyaan: seberapa cepat merpati terbang?",
+      "Instruksi: tulis puisi lucu",
+      "Peran: jelaskan untuk doktor fisika",
+      "Sebagian: Perdana Menteri tinggal di"
+     ],
+     "beats": [
+      "Pertanyaan",
+      "Instruksi",
+      "Peran",
+      "setengah kalimat"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Tiga: jendela konteks. Jumlah token yang bisa diproses model dalam satu prompt. Anthropic menyebutnya memori kerja model. Makin besar jendelanya, makin banyak yang bisa dipakai model.",
+     "title": "3. JENDELA KONTEKS",
+     "nodes": [
+      "Prompt dalam token",
+      "Muat di jendela",
+      "Model bisa memakainya"
+     ],
+     "caption": "Jendela besar muat lebih banyak",
+     "beats": [
+      "Jumlah token",
+      "memori kerja",
+      "Makin besar jendelanya"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Jangan tertukar dengan data pelatihan. Jendela adalah yang bisa dilihat ulang model saat menulis. Korpus tempat ia belajar adalah hal lain.",
+     "title": "JENDELA VS KORPUS PELATIHAN",
+     "left": {
+      "title": "Korpus pelatihan",
+      "items": [
+       "Tumpukan teks raksasa",
+       "Dilihat saat pelatihan",
+       "Bukan memori kerja"
+      ]
+     },
+     "right": {
+      "title": "Jendela konteks",
+      "items": [
+       "Memori kerja",
+       "Teks yang dilihat ulang",
+       "Dihitung dalam token"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "dilihat ulang",
+      "korpus"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Otaknya",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Empat: model. Menurut Google, konstruksi matematis apa pun yang menerima masukan dan memberi keluaran. Sederhananya, itu perangkat parameter dan struktur yang diperlukan untuk membuat prediksi.",
+     "title": "4. MODEL",
+     "nodes": [
+      "Masukan",
+      "Model",
+      "Keluaran"
+     ],
+     "caption": "Parameter plus struktur",
+     "beats": [
+      "menerima masukan",
+      "memberi keluaran",
+      "parameter dan struktur"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Model itu benda yang bisa kamu pegang. Kata glosarium, kamu bisa menyimpannya, memulihkannya, atau membuat salinannya. Ia sebuah objek, bukan sihir.",
+     "tag": "MODEL ADALAH OBJEK",
+     "text": "Simpan. Pulihkan. Salin.",
+     "beats": [
+      "menyimpannya",
+      "memulihkannya",
+      "salinannya"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Lima: parameter. Bobot dan bias yang dipelajari model selama pelatihan. Tiga fakta. Dipelajari, bukan diketik. Berupa bobot dan bias. Dan model bahasa besar punya jumlahnya yang sangat banyak.",
+     "title": "5. PARAMETER",
+     "items": [
+      "Bobot dan bias",
+      "Dipelajari saat pelatihan",
+      "Sangat banyak di LLM"
+     ],
+     "beats": [
+      "Bobot dan bias",
+      "bukan diketik",
+      "sangat banyak"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "terminal",
+     "say": "Ini gambar dari glosarium sendiri, model regresi linear. Keluaran y sama dengan bias b, ditambah bobot kali masukan. Angka b dan angka w itulah parameternya.",
+     "title": "MODEL MUNGIL",
+     "nodes": [
+      "Bias b",
+      "Bobot w",
+      "Keluaran y"
+     ],
+     "caption": "b dan tiap w adalah parameter",
+     "beats": [
+      "bias b",
+      "bobot kali masukan",
+      "parameternya"
+     ],
+     "term": {
+      "title": "rumus",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "y' = b + w1*x1 + w2*x2"
+       },
+       {
+        "out": "b, w1, w2 = parameter"
+       }
+      ]
+     },
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Enam: pelatihan, atau training. Proses mencari parameter yang tepat. Sistem membaca satu contoh, menyesuaikan parameternya sedikit, lalu lanjut ke contoh berikutnya.",
+     "title": "6. PELATIHAN",
+     "nodes": [
+      "Baca satu contoh",
+      "Sesuaikan parameter",
+      "Contoh berikutnya"
+     ],
+     "caption": "Bertahap, contoh demi contoh",
+     "beats": [
+      "parameter yang tepat",
+      "membaca satu contoh",
+      "menyesuaikan"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "stat",
+     "say": "Berapa kali? Glosarium bilang tiap contoh dipakai dari beberapa kali sampai miliaran kali. Itu pengulangan yang banyak sekali.",
+     "value": "MILIARAN",
+     "label": "kali satu contoh bisa dipakai",
+     "beats": [
+      "beberapa kali",
+      "miliaran kali"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Kerjanya",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Tujuh: inferensi. Pada model bahasa besar, artinya memakai model yang sudah dilatih untuk menghasilkan jawaban atas prompt-mu. Pelatihan membangun model. Inferensi adalah model saat bekerja.",
+     "tag": "7. INFERENSI",
+     "text": "Model terlatih, menjawab.",
+     "beats": [
+      "model yang sudah dilatih",
+      "prompt-mu",
+      "saat bekerja"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Berdampingan. Pelatihan menyesuaikan parameter memakai banyak contoh. Inferensi mengambil prompt-mu lalu memakai model jadi untuk menulis jawaban. Model sama, dua pekerjaan berbeda.",
+     "title": "PELATIHAN VS INFERENSI",
+     "left": {
+      "title": "Pelatihan",
+      "items": [
+       "Membaca banyak contoh",
+       "Menyesuaikan parameter",
+       "Membangun model"
+      ]
+     },
+     "right": {
+      "title": "Inferensi",
+      "items": [
+       "Menerima prompt-mu",
+       "Memakai model terlatih",
+       "Menghasilkan jawaban"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "menyesuaikan parameter",
+      "prompt-mu",
+      "dua pekerjaan berbeda"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Delapan: halusinasi. Keluaran yang tampak masuk akal tapi salah secara fakta, dari model yang terdengar seperti sedang menggambarkan dunia nyata. Contoh glosarium: model mengklaim seorang presiden terkenal wafat tahun 1865.",
+     "tag": "8. HALUSINASI",
+     "text": "Terdengar benar. Ternyata salah.",
+     "beats": [
+      "tampak masuk akal",
+      "salah secara fakta",
+      "1865"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Bisakah dihentikan? Tidak sepenuhnya. Panduan Anthropic bilang tekniknya mengurangi halusinasi tapi tidak menghapusnya. Izinkan model bilang tidak tahu. Minta kutipan langsung. Dan selalu validasi fakta penting.",
+     "title": "KURANGI, JANGAN HARAP HILANG",
+     "items": [
+      "Izinkan bilang tidak tahu",
+      "Minta kutipan kata demi kata",
+      "Validasi fakta penting"
+     ],
+     "beats": [
+      "tidak menghapusnya",
+      "tidak tahu",
+      "kutipan langsung"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "Sembilan: embedding. Larik angka yang menggambarkan sebuah masukan. Glosarium membayangkan satu larik untuk tiap dari 73.000 spesies pohon, jadi baobab pun punya larik sendiri.",
+     "value": "73.000",
+     "label": "spesies pohon, satu daftar angka masing-masing",
+     "beats": [
+      "Larik angka",
+      "73.000 spesies pohon",
+      "baobab"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Inilah pentingnya. Benda yang mirip mendapat angka yang mirip. Redwood dan sequoia berdekatan. Redwood dan kelapa kurang mirip. Dan angkanya berubah tiap kali model dilatih ulang.",
+     "title": "ANGKA DEKAT, BENDA DEKAT",
+     "left": {
+      "title": "Mirip",
+      "items": [
+       "Redwood",
+       "Sequoia",
+       "Angka berdekatan"
+      ]
+     },
+     "right": {
+      "title": "Kurang mirip",
+      "items": [
+       "Redwood",
+       "Kelapa",
+       "Angka berjauhan"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "angka yang mirip",
+      "kelapa",
+      "dilatih ulang"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Peningkatan",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Sepuluh: fine-tuning. Putaran pelatihan kedua yang khusus tugas, pada model yang sudah dilatih awal. Pertama ada pelatihan awal dengan data umum yang luas. Lalu satu putaran untuk satu pekerjaan, misalnya menjawab pertanyaan medis.",
+     "title": "10. FINE-TUNING",
+     "nodes": [
+      "Pelatihan awal",
+      "Fine-tuning",
+      "Satu tugas khusus"
+     ],
+     "caption": "Putaran kedua untuk satu pekerjaan",
+     "beats": [
+      "kedua yang khusus tugas",
+      "pelatihan awal",
+      "pertanyaan medis"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Sebesar apa putaran itu? Yang pertama memakai dataset umum yang luas. Fine-tuning biasanya memakai ratusan atau ribuan contoh yang berfokus pada tugas. Kecil dan terarah.",
+     "tag": "UKURAN SEBUAH PENYETELAN",
+     "text": "Ratusan atau ribuan contoh.",
+     "beats": [
+      "dataset umum yang luas",
+      "ratusan atau ribuan"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Sebelas: agen. Perangkat lunak yang bisa bernalar tentang permintaanmu, lalu merencanakan dan menjalankan tindakan untukmu. Chatbot menjawab. Agen juga bisa bertindak.",
+     "title": "11. AGEN",
+     "nodes": [
+      "Menalar permintaan",
+      "Merencanakan langkah",
+      "Bertindak untukmu"
+     ],
+     "caption": "Perangkat lunak yang bertindak atas namamu",
+     "beats": [
+      "bernalar",
+      "merencanakan",
+      "menjalankan tindakan"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Perhatikan pergeserannya. Prompt meminta kata-kata. Agen diberi tujuan lalu mengambil langkah. Tip dari kami: periksa tindakannya lebih ketat daripada kata-katanya.",
+     "tag": "AGEN, SINGKATNYA",
+     "text": "Rencanakan. Kerjakan. Untukmu.",
+     "beats": [
+      "meminta kata-kata",
+      "mengambil langkah",
+      "Tip dari kami"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Dua belas: RAG, singkatan dari retrieval-augmented generation. Cara memperbaiki jawaban model dengan mendasarkannya pada pengetahuan yang diambil setelah model dilatih, dari dokumen tepercaya.",
+     "title": "12. RAG",
+     "nodes": [
+      "Ajukan pertanyaan",
+      "Ambil sumber tepercaya",
+      "Jawab memakai sumber itu"
+     ],
+     "caption": "Pengetahuan ditambah setelah pelatihan",
+     "beats": [
+      "mendasarkannya",
+      "diambil setelah",
+      "dokumen tepercaya"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Kenapa dipakai? Google mencantumkan empat alasan. Jawaban lebih faktual. Pengetahuan yang tak ada saat pelatihan. Pengetahuan yang bisa kamu ubah. Dan jawaban yang bisa mengutip sumber.",
+     "title": "KENAPA RAG",
+     "items": [
+      "Jawaban lebih faktual",
+      "Pengetahuan di luar pelatihan",
+      "Pengetahuan yang bisa diubah",
+      "Jawaban yang mengutip sumber"
+     ],
+     "beats": [
+      "empat alasan",
+      "tak ada saat pelatihan",
+      "mengutip sumber"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Lebih dalam",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Salah kaprah satu: prompt versus fine-tuning. Prompt memberi instruksi atau contoh dan tidak menyentuh parameter. Fine-tuning melatih dengan data tugas, jadi parameter berubah dan ukuran model tetap.",
+     "title": "PROMPT VS FINE-TUNING",
+     "left": {
+      "title": "Prompt",
+      "items": [
+       "Beri contoh atau instruksi",
+       "Parameter tetap sama",
+       "Memakai kemampuan yang ada"
+      ]
+     },
+     "right": {
+      "title": "Fine-tuning",
+      "items": [
+       "Latih dengan data tugas",
+       "Parameter diperhalus",
+       "Ukuran model sama"
+      ]
+     },
+     "bad_left": false,
+     "layer": "expert",
+     "beats": [
+      "tidak menyentuh parameter",
+      "parameter berubah",
+      "ukuran model tetap"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/tuning"
+    },
+    {
+     "v": "flow",
+     "say": "Salah kaprah dua: kapan tiap istilah muncul? Model dilatih awal pada korpus teks besar tanpa label untuk memprediksi kata berikutnya. Lalu disetel. Baru setelah itu inferensi dimulai, dengan prompt-mu.",
+     "title": "RIWAYAT SEBUAH MODEL",
+     "nodes": [
+      "Latih awal: tebak kata berikutnya",
+      "Fine-tune: satu tugas",
+      "Inferensi: prompt-mu"
+     ],
+     "caption": "Belajar dulu, menjawab belakangan",
+     "layer": "expert",
+     "beats": [
+      "dilatih awal",
+      "memprediksi kata berikutnya",
+      "inferensi dimulai"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Salah kaprah tiga: RAG versus fine-tuning. RAG mengambil dokumen saat kamu bertanya dan memasukkannya ke jendela konteks. Fine-tuning melatih model lebih lanjut. Yang satu menambah fakta saat menjawab, yang lain mengubah modelnya.",
+     "title": "RAG VS FINE-TUNING",
+     "left": {
+      "title": "RAG",
+      "items": [
+       "Ambil dokumen saat jalan",
+       "Masukkan ke jendela",
+       "Bisa mengutip sumber"
+      ]
+     },
+     "right": {
+      "title": "Fine-tuning",
+      "items": [
+       "Latih dengan lebih banyak contoh",
+       "Perhalus parameter",
+       "Butuh ratusan atau lebih"
+      ]
+     },
+     "bad_left": false,
+     "layer": "expert",
+     "beats": [
+      "mengambil dokumen",
+      "melatih model lebih lanjut",
+      "saat menjawab"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Batas yang jujur. Istilah bergeser antarbidang. Inferensi juga punya arti lain dalam statistika. Agen punya arti lain dalam reinforcement learning. Angka embedding berubah tiap dilatih ulang. Dan halusinasi bisa dikurangi, tapi tak pernah hilang sepenuhnya.",
+     "title": "DI MANA ISTILAH BERGESER",
+     "items": [
+      "Inferensi: juga istilah statistika",
+      "Agen: juga istilah reinforcement learning",
+      "Angka embedding berubah saat dilatih ulang",
+      "Halusinasi: dikurangi, tak pernah nol"
+     ],
+     "layer": "expert",
+     "beats": [
+      "Istilah bergeser",
+      "statistika",
+      "reinforcement learning",
+      "tak pernah hilang sepenuhnya"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Satu batas terakhir. Glosarium memberi definisi singkat, dan tiap vendor bisa merumuskannya berbeda. Kami membaca glosarium Google dan Anthropic plus dua panduan, dan hanya memakai yang mereka tulis. Kalau penting, cek sendiri.",
+     "tag": "BATAS VIDEO INI",
+     "text": "Definisi singkat, bukan seluruh cerita.",
+     "layer": "expert",
+     "beats": [
+      "definisi singkat",
+      "hanya memakai",
+      "cek sendiri"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Ringkasan",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Rekap singkat, dalam empat kelompok. Masuk: token, prompt, jendela konteks. Otak: model, parameter, pelatihan. Kerja: inferensi, halusinasi, embedding. Peningkatan: fine-tuning, agen, RAG.",
+     "title": "REKAP: 12 ISTILAH",
+     "items": [
+      "Teks: token, prompt, jendela",
+      "Otak: model, parameter, pelatihan",
+      "Kerja: inferensi, halusinasi, embedding",
+      "Peningkatan: fine-tuning, agen, RAG"
+     ],
+     "beats": [
+      "Masuk",
+      "Otak",
+      "Kerja",
+      "Peningkatan"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Sekarang rangkai semuanya. Prompt-mu menjadi token di dalam jendela konteks. Model terlatih menjalankan inferensi. Jawabannya bisa salah, jadi kamu mengeceknya. Itu tujuh dari dua belas istilah dalam satu tarikan napas.",
+     "title": "TUJUH ISTILAH, SATU KALIMAT",
+     "nodes": [
+      "Prompt jadi token",
+      "Model terlatih menyimpulkan",
+      "Cek jawabannya"
+     ],
+     "caption": "Prompt, token, jendela, model, pelatihan, inferensi, halusinasi",
+     "beats": [
+      "jadi token",
+      "menjalankan inferensi",
+      "kamu mengeceknya"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "stat",
+     "say": "Itu dua belas istilah, dua belas gambar. Separuhnya saja sudah awal yang bagus, dan kalau semuanya, itu awal yang hebat.",
+     "value": "12 ISTILAH",
+     "label": "satu gambar tiap istilah, sekarang milikmu",
+     "beats": [
+      "dua belas istilah",
+      "Separuhnya"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Jadi, dua belas istilah AI, satu gambar untuk masing-masing. Bisakah kamu menjelaskan setidaknya separuhnya sekarang? Coba hari ini: pilih satu istilah, lalu jelaskan ke temanmu dalam satu kalimat.",
+     "tag": "COBA HARI INI",
+     "text": "Jelaskan satu istilah hari ini.",
+     "beats": [
+      "pilih satu istilah",
+      "temanmu"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  }
+ ],
+ "format": "glossary",
+ "value_types": [
+  "comparison_table",
+  "decision_framework",
+  "pitfalls",
+  "runnable_code",
+  "calculation",
+  "analysis"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Contoh yang ditandai sebagai contoh glosarium diambil dari sumber; padanan berbahasa Indonesia ditandai ilustrasi.",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/glossary",
+   "verified": "2026-12-06",
+   "claim": "Glosarium Machine Learning Google: token (unit terkecil; kata, karakter, atau subkata; dogs like cats = 3 token kata; bike fish = 9 token karakter), prompt (teks apa pun yang dimasukkan ke LLM untuk mengarahkannya; frasa sampai novel; pertanyaan, instruksi, contoh, peran, masukan sebagian), jendela konteks (jumlah token yang bisa diproses model dalam satu prompt), model (parameter dan struktur; bisa disimpan, dipulihkan, disalin), parameter (bobot dan bias yang dipelajari saat pelatihan), pelatihan (membaca contoh, menyesuaikan parameter bertahap, tiap contoh beberapa kali sampai miliaran kali), inferensi (memakai model terlatih untuk menghasilkan jawaban atas prompt; arti lain dalam statistika), halusinasi (keluaran yang tampak masuk akal tapi salah fakta), vektor embedding (larik angka; benda mirip angka mirip; 73.000 spesies pohon; berubah saat dilatih ulang), fine-tuning (putaran kedua khusus tugas pada model yang sudah dilatih awal; ratusan atau ribuan contoh), agen (perangkat lunak yang bernalar, merencanakan, dan menjalankan tindakan untuk pengguna; arti lain dalam reinforcement learning), RAG (mendasarkan jawaban pada pengetahuan yang diambil setelah pelatihan; empat motivasi). Padanan Indonesia (anjing suka kucing, buku ilmu, ber|main) adalah ilustrasi penulis, bukan kutipan sumber."
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+   "verified": "2026-12-06",
+   "claim": "Glosarium Anthropic: jendela konteks adalah memori kerja model, berbeda dari korpus pelatihan; token adalah unit terkecil (kata, subkata, karakter, byte); pelatihan awal pada korpus besar tanpa label untuk memprediksi kata berikutnya; fine-tuning adalah pelatihan lanjutan model yang sudah dilatih awal; RAG mengambil data saat dijalankan dan memasukkannya ke jendela konteks"
+  },
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+   "verified": "2026-12-06",
+   "claim": "Google ML Crash Course, LLM: fine-tuning, distilasi, dan rekayasa prompt: fine-tuning melatih LLM fondasi dengan data khusus tugas dan mempertahankan ukuran model asli; rekayasa prompt menyesuaikan keluaran dengan contoh atau instruksi tanpa mengubah parameter model"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Panduan Anthropic mengurangi halusinasi: model bisa menghasilkan teks yang salah fakta; izinkan jawaban tidak tahu, pakai kutipan langsung; teknik ini mengurangi tetapi tidak menghapus halusinasi, jadi selalu validasi informasi penting"
+  }
+ ],
+ "native_review": false
+}

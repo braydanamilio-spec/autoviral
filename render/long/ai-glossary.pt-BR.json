@@ -1,0 +1,729 @@
+{
+ "outro": {
+  "takeaway": "Uma palavra, uma imagem, uma frase.",
+  "action": "Explique hoje uma palavra de IA a um amigo.",
+  "next": "Janelas de contexto"
+ },
+ "lang": "pt-BR",
+ "tts": "auto",
+ "series": "IA PASSO A PASSO",
+ "ep": "LONGO 16",
+ "title": "12 palavras de IA, uma imagem para cada",
+ "thumb": {
+  "line1": "12 PALAVRAS DE IA",
+  "line2": "UMA IMAGEM CADA",
+  "badge": "?",
+  "tag": "UM PASSEIO RÁPIDO"
+ },
+ "format": "glossary",
+ "value_types": [
+  "comparison_table",
+  "decision_framework",
+  "pitfalls",
+  "runnable_code",
+  "calculation",
+  "analysis"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Exemplos marcados como inventados ou supostos são ilustrações. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/glossary",
+   "verified": "2026-12-06",
+   "claim": "Glossário de Machine Learning do Google: token (unidade atômica; palavra, caractere ou subpalavra; dogs like cats = 3 tokens de palavra; bike fish = 9 tokens de caractere), prompt (qualquer texto de entrada para condicionar um LLM; de uma frase a um romance; pergunta, instrução, exemplo, papel, entrada parcial), janela de contexto (número de tokens que um modelo processa em um prompt), modelo (parâmetros e estrutura; pode ser salvo, restaurado, copiado), parâmetro (pesos e vieses aprendidos no treinamento), treinamento (lê exemplos, ajusta os parâmetros aos poucos, cada exemplo de poucas vezes a bilhões de vezes), inferência (usar um modelo treinado para gerar uma resposta a um prompt; sentido diferente em estatística), alucinação (saída plausível, mas factualmente incorreta), vetor de embedding (lista de números; itens parecidos têm números parecidos; 73.000 espécies de árvores; muda a cada novo treinamento), ajuste fino (segunda passagem específica para uma tarefa sobre um modelo pré-treinado; centenas ou milhares de exemplos), agente (software que raciocina, planeja e executa ações para o usuário; outro sentido em aprendizado por reforço), RAG (ancoragem com conhecimento recuperado depois do treinamento; quatro motivações)"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+   "verified": "2026-12-06",
+   "claim": "Glossário da Anthropic: a janela de contexto é a memória de trabalho do modelo, distinta do corpus de treinamento; tokens são as menores unidades (palavras, subpalavras, caracteres, bytes); pré-treinamento em um grande corpus sem rótulos para prever a próxima palavra; o ajuste fino é treinamento adicional de um modelo pré-treinado; o RAG recupera dados em tempo de execução e os passa para a janela de contexto"
+  },
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+   "verified": "2026-12-06",
+   "claim": "Curso intensivo de ML do Google, ajuste fino, destilação e engenharia de prompt: o ajuste fino treina um LLM de base com dados de uma tarefa e mantém o tamanho original do modelo; a engenharia de prompt personaliza a saída com exemplos ou instruções sem mudar os parâmetros do modelo"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Guia da Anthropic para reduzir alucinações: modelos podem gerar texto factualmente incorreto; permitir o não sei, usar citações diretas; as técnicas reduzem mas não eliminam as alucinações, então valide sempre as informações críticas"
+  }
+ ],
+ "native_review": false,
+ "chapters": [
+  {
+   "title": "Introdução",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Doze palavras de IA, uma imagem para cada. Você ouve esses termos todo dia, mas consegue explicar ao menos metade? Vamos resolver isso, uma imagem por vez.",
+     "lines": [
+      "12 PALAVRAS DE IA",
+      "UMA IMAGEM CADA"
+     ],
+     "tag": "UM PASSEIO RÁPIDO PELO VOCABULÁRIO",
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Por que se dar ao trabalho? Porque sem as palavras, menus e manchetes soam como barulho. Cada definição aqui vem de um glossário publicado, então você mesmo pode conferir.",
+     "title": "POR QUE APRENDER AS PALAVRAS",
+     "left": {
+      "title": "Sem as palavras",
+      "items": [
+       "Menus viram barulho",
+       "Você assente e chuta",
+       "Promessa soa como mágica"
+      ]
+     },
+     "right": {
+      "title": "Com as palavras",
+      "items": [
+       "Menus fazem sentido",
+       "Você pergunta melhor",
+       "Dá para conferir"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "barulho",
+      "glossário publicado",
+      "conferir"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Este é o mapa, em quatro grupos. O texto que entra: token, prompt e janela de contexto. O cérebro: modelo, parâmetro e treinamento. O trabalho: inferência, alucinação e embedding. E os upgrades: ajuste fino, agente e RAG.",
+     "title": "4 GRUPOS, 12 PALAVRAS",
+     "items": [
+      "Entrada: token, prompt, janela",
+      "O cérebro: modelo, parâmetro, treino",
+      "O trabalho: inferência, alucinação, embedding",
+      "Upgrades: ajuste fino, agente, RAG"
+     ],
+     "beats": [
+      "texto que entra",
+      "cérebro",
+      "trabalho",
+      "upgrades"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "O texto que entra",
+   "scenes": [
+    {
+     "v": "terminal",
+     "say": "Um: token. O glossário do Google o chama de unidade atômica que um modelo de linguagem lê e prevê. A frase gatos amam peixe tem três tokens de palavra, e gatos também pode se dividir em gato e s.",
+     "title": "1. TOKEN",
+     "nodes": [
+      "Palavra",
+      "Caractere",
+      "Subpalavra"
+     ],
+     "caption": "Três jeitos de cortar um texto",
+     "term": {
+      "title": "tokens",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "gatos amam peixe"
+       },
+       {
+        "out": "3 tokens de palavra: gatos | amam | peixe"
+       },
+       {
+        "out": "subpalavras: gato | s"
+       }
+      ]
+     },
+     "beats": [
+      "unidade atômica",
+      "três tokens de palavra",
+      "gato e s"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "stat",
+     "say": "Corte de outro jeito. O glossário usa um exemplo em inglês; no nosso, gato rato dá nove tokens de caractere, porque o espaço em branco conta como um. Mesmo texto, cortes diferentes, contagens diferentes.",
+     "value": "9 TOKENS",
+     "label": "gato rato, cortado em caracteres",
+     "beats": [
+      "nove tokens de caractere",
+      "espaço em branco",
+      "contagens diferentes"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Dois: prompt. O Google o define como qualquer texto digitado num modelo de linguagem grande para orientar o seu comportamento. Pode ser curto como uma frase ou longo como um romance inteiro.",
+     "tag": "2. PROMPT",
+     "text": "Texto que orienta o modelo.",
+     "beats": [
+      "qualquer texto",
+      "uma frase",
+      "romance inteiro"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "O glossário separa os prompts em tipos. Uma pergunta, como quanto pesa um tucano. Uma instrução, como escreva um poema divertido. Um papel, como explique como um físico. Ou meia frase para completar.",
+     "title": "TIPOS DE PROMPT",
+     "items": [
+      "Pergunta: quanto pesa um tucano?",
+      "Instrução: escreva um poema divertido",
+      "Papel: explique como um físico",
+      "Parcial: A capital do Brasil é"
+     ],
+     "beats": [
+      "pergunta",
+      "instrução",
+      "papel",
+      "meia frase"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Três: janela de contexto. É o número de tokens que um modelo processa em um prompt. A Anthropic a chama de memória de trabalho do modelo. Quanto maior a janela, mais o modelo consegue usar.",
+     "title": "3. JANELA DE CONTEXTO",
+     "nodes": [
+      "Prompt em tokens",
+      "Cabe na janela",
+      "O modelo usa"
+     ],
+     "caption": "Janela maior comporta mais",
+     "beats": [
+      "número de tokens",
+      "memória de trabalho",
+      "maior a janela"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Não confunda com os dados de treinamento. A janela é o que o modelo consegue consultar enquanto escreve. O corpus em que ele aprendeu é outra coisa.",
+     "title": "O QUE CADA UM É",
+     "left": {
+      "title": "Corpus de treino",
+      "items": [
+       "Montanha de texto",
+       "Visto no treinamento",
+       "Outra coisa"
+      ]
+     },
+     "right": {
+      "title": "Janela de contexto",
+      "items": [
+       "Memória de trabalho",
+       "Texto que ele consulta",
+       "Contada em tokens"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "consultar",
+      "corpus"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    }
+   ]
+  },
+  {
+   "title": "O cérebro",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Quatro: modelo. Nas palavras do Google, qualquer construção matemática que recebe uma entrada e devolve uma saída. Em termos simples, é o conjunto de parâmetros e a estrutura necessários para fazer previsões.",
+     "title": "4. MODELO",
+     "nodes": [
+      "Entrada",
+      "Modelo",
+      "Saída"
+     ],
+     "caption": "Parâmetros mais estrutura",
+     "beats": [
+      "recebe uma entrada",
+      "devolve uma saída",
+      "conjunto de parâmetros"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Um modelo é algo que você manipula. O glossário diz que dá para salvá-lo, restaurá-lo ou fazer cópias dele. É um objeto, não mágica.",
+     "tag": "UM MODELO É UM OBJETO",
+     "text": "Salve. Restaure. Copie.",
+     "beats": [
+      "salvá-lo",
+      "restaurá-lo",
+      "cópias"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Cinco: parâmetro. São os pesos e vieses que o modelo aprende durante o treinamento. Três fatos. Eles são aprendidos, não digitados. Vêm como pesos e vieses. E um modelo de linguagem grande tem um número altíssimo deles.",
+     "title": "5. PARÂMETRO",
+     "items": [
+      "Pesos e vieses",
+      "Aprendidos no treinamento",
+      "Número altíssimo num LLM"
+     ],
+     "beats": [
+      "pesos e vieses",
+      "não digitados",
+      "número altíssimo"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "terminal",
+     "say": "Esta é a imagem do próprio glossário, um modelo de regressão linear. A saída y é igual a um viés b, mais os pesos vezes as entradas. O b e os números w são os parâmetros dele.",
+     "title": "UM MODELO MINÚSCULO",
+     "nodes": [
+      "Viés b",
+      "Pesos w",
+      "Saída y"
+     ],
+     "caption": "b e cada w são parâmetros",
+     "term": {
+      "title": "fórmula",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "y' = b + w1*x1 + w2*x2"
+       },
+       {
+        "out": "b, w1, w2 = parâmetros"
+       }
+      ]
+     },
+     "beats": [
+      "viés b",
+      "pesos vezes as entradas",
+      "parâmetros"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Seis: treinamento. É o processo de encontrar os parâmetros certos. O sistema lê um exemplo, ajusta um pouco os parâmetros e passa para o seguinte.",
+     "title": "6. TREINAMENTO",
+     "nodes": [
+      "Lê um exemplo",
+      "Ajusta parâmetros",
+      "Próximo exemplo"
+     ],
+     "caption": "Aos poucos, exemplo por exemplo",
+     "beats": [
+      "parâmetros certos",
+      "lê um exemplo",
+      "ajusta"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "stat",
+     "say": "Quantas vezes? O glossário diz que cada exemplo é usado de poucas vezes a bilhões de vezes. É muita repetição.",
+     "value": "BILHÕES",
+     "label": "de vezes um exemplo pode ser usado",
+     "beats": [
+      "poucas vezes",
+      "bilhões de vezes"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "O trabalho",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Sete: inferência. Num modelo de linguagem grande, é usar um modelo treinado para gerar uma resposta ao seu prompt. O treinamento constrói o modelo. A inferência é o modelo trabalhando.",
+     "tag": "7. INFERÊNCIA",
+     "text": "Um modelo treinado, respondendo.",
+     "beats": [
+      "modelo treinado",
+      "seu prompt",
+      "trabalhando"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Lado a lado. O treinamento ajusta parâmetros com exemplos. A inferência pega o seu prompt e usa o modelo pronto para escrever uma resposta. Mesmo modelo, dois trabalhos diferentes.",
+     "title": "TREINAMENTO X INFERÊNCIA",
+     "left": {
+      "title": "Treinamento",
+      "items": [
+       "Lê muitos exemplos",
+       "Ajusta parâmetros",
+       "Constrói o modelo"
+      ]
+     },
+     "right": {
+      "title": "Inferência",
+      "items": [
+       "Recebe o seu prompt",
+       "Usa o modelo pronto",
+       "Gera uma resposta"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "ajusta parâmetros",
+      "seu prompt",
+      "dois trabalhos"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Oito: alucinação. É uma saída com ar de verdade, mas factualmente errada, vinda de um modelo que soa como se descrevesse o mundo real. O exemplo do glossário é um modelo afirmando que um presidente famoso morreu em 1865.",
+     "tag": "8. ALUCINAÇÃO",
+     "text": "Parece certo. Está errado.",
+     "beats": [
+      "ar de verdade",
+      "factualmente errada",
+      "1865"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Dá para impedir? Não totalmente. O guia da Anthropic diz que as técnicas reduzem as alucinações, mas não as eliminam. Deixe o modelo dizer que não sabe. Peça citações diretas. E sempre valide os fatos críticos.",
+     "title": "REDUZIR, NUNCA ELIMINAR",
+     "items": [
+      "Deixe dizer não sei",
+      "Peça citações literais",
+      "Valide fatos críticos"
+     ],
+     "beats": [
+      "não as eliminam",
+      "não sabe",
+      "citações diretas"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "Nove: embedding. É uma lista de números que descreve uma entrada. O glossário imagina uma lista para cada uma das 73.000 espécies de árvores, então até um baobá ganha a sua.",
+     "value": "73.000",
+     "label": "espécies de árvores, uma lista cada",
+     "beats": [
+      "lista de números",
+      "73.000 espécies",
+      "baobá"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Veja por que importa. Coisas parecidas ganham números parecidos. A sequoia-vermelha e a sequoia-gigante são próximas. A sequoia-vermelha e o coqueiro se parecem menos. E os números mudam toda vez que você treina o modelo de novo.",
+     "title": "NÚMEROS PRÓXIMOS, COISAS PRÓXIMAS",
+     "left": {
+      "title": "Parecidas",
+      "items": [
+       "Sequoia-vermelha",
+       "Sequoia-gigante",
+       "Números próximos"
+      ]
+     },
+     "right": {
+      "title": "Diferentes",
+      "items": [
+       "Sequoia-vermelha",
+       "Coqueiro",
+       "Números distantes"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "números parecidos",
+      "coqueiro",
+      "treina"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Os upgrades",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Dez: ajuste fino, ou fine-tuning. É uma segunda passagem de treinamento, voltada a uma tarefa, sobre um modelo pré-treinado. Primeiro vem o pré-treinamento em dados gerais enormes. Depois, uma passada para um trabalho, como responder perguntas médicas.",
+     "title": "10. AJUSTE FINO",
+     "nodes": [
+      "Pré-treinamento",
+      "Ajuste fino",
+      "Uma tarefa específica"
+     ],
+     "caption": "Segunda passada para um trabalho",
+     "beats": [
+      "segunda passagem",
+      "pré-treinamento",
+      "perguntas médicas"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Qual o tamanho dessa passada? A primeira usou um conjunto geral enorme. O ajuste fino costuma usar centenas ou milhares de exemplos focados na tarefa. Pequeno e focado.",
+     "tag": "O TAMANHO DO AJUSTE",
+     "text": "Centenas ou milhares de exemplos.",
+     "beats": [
+      "conjunto geral enorme",
+      "centenas ou milhares"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Onze: agente. É um software que raciocina sobre o que você pede e depois planeja e executa ações por você. Um chatbot responde. Um agente também age.",
+     "title": "11. AGENTE",
+     "nodes": [
+      "Raciocina",
+      "Planeja os passos",
+      "Age por você"
+     ],
+     "caption": "Software agindo em seu nome",
+     "beats": [
+      "raciocina",
+      "planeja",
+      "executa ações"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Repare na mudança. Um prompt pede palavras. Um agente recebe uma meta e dá os passos. Nossa dica: revise ações com mais cuidado do que palavras.",
+     "tag": "AGENTE, EM RESUMO",
+     "text": "Planeja. Faz. Por você.",
+     "beats": [
+      "pede palavras",
+      "dá os passos",
+      "Nossa dica"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Doze: RAG, de geração aumentada por recuperação. Melhora a resposta do modelo ancorando-a em conhecimento buscado depois do treinamento, em documentos confiáveis.",
+     "title": "12. RAG",
+     "nodes": [
+      "Faça a pergunta",
+      "Busque fontes confiáveis",
+      "Responda com elas"
+     ],
+     "caption": "Conhecimento somado após o treino",
+     "beats": [
+      "ancorando",
+      "buscado depois",
+      "documentos confiáveis"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Por que usar? O Google lista quatro motivos. Respostas mais factuais. Conhecimento que o modelo não viu no treino. Conhecimento que você pode trocar. E respostas que citam fontes.",
+     "title": "POR QUE USAR RAG",
+     "items": [
+      "Respostas mais factuais",
+      "Conhecimento fora do treino",
+      "Conhecimento que você muda",
+      "Respostas que citam fontes"
+     ],
+     "beats": [
+      "quatro motivos",
+      "não viu",
+      "citam fontes"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Aprofundando",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Confusão um: prompt versus ajuste fino. O prompt dá instruções ou exemplos e deixa os parâmetros em paz. O ajuste fino treina com dados da tarefa, então os parâmetros mudam e o modelo mantém o tamanho.",
+     "title": "PROMPT X AJUSTE FINO",
+     "left": {
+      "title": "Use um prompt",
+      "items": [
+       "Dê exemplos ou instruções",
+       "Parâmetros ficam iguais",
+       "Usa habilidades existentes"
+      ]
+     },
+     "right": {
+      "title": "Faça o ajuste fino",
+      "items": [
+       "Treine com dados da tarefa",
+       "Parâmetros são refinados",
+       "Mesmo tamanho de modelo"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "deixa os parâmetros em paz",
+      "parâmetros mudam",
+      "mantém o tamanho"
+     ],
+     "layer": "expert",
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/tuning"
+    },
+    {
+     "v": "flow",
+     "say": "Confusão dois: onde cada palavra cai no tempo? Um modelo é pré-treinado num enorme corpus sem rótulos para prever a próxima palavra. Depois é ajustado. Só então a inferência começa, com o seu prompt.",
+     "title": "A VIDA DE UM MODELO",
+     "nodes": [
+      "Pré-treino: prever a próxima palavra",
+      "Ajuste fino: uma tarefa",
+      "Inferência: seu prompt"
+     ],
+     "caption": "Aprende primeiro, responde depois",
+     "beats": [
+      "pré-treinado",
+      "prever a próxima palavra",
+      "inferência começa"
+     ],
+     "layer": "expert",
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Confusão três: RAG versus ajuste fino. O RAG busca documentos quando você pergunta e os passa para a janela de contexto. O ajuste fino treina mais o modelo. Um soma fatos na hora da resposta, o outro muda o modelo.",
+     "title": "RAG X AJUSTE FINO",
+     "left": {
+      "title": "RAG",
+      "items": [
+       "Busca documentos na hora",
+       "Passa para a janela",
+       "Pode citar fontes"
+      ]
+     },
+     "right": {
+      "title": "Ajuste fino",
+      "items": [
+       "Treina com mais exemplos",
+       "Refina os parâmetros",
+       "Exige centenas ou mais"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "busca documentos",
+      "treina mais o modelo",
+      "hora da resposta"
+     ],
+     "layer": "expert",
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Limites sinceros. As palavras mudam de campo para campo. Inferência também tem outro sentido em estatística. Agente tem outro em aprendizado por reforço. Os números do embedding mudam a cada novo treinamento. E alucinações podem ser reduzidas, mas nunca removidas por completo.",
+     "title": "ONDE AS PALAVRAS MUDAM",
+     "items": [
+      "Inferência: também termo de estatística",
+      "Agente: também termo de aprendizado por reforço",
+      "Números do embedding mudam no retreino",
+      "Alucinação: reduz, nunca zera"
+     ],
+     "beats": [
+      "palavras mudam",
+      "estatística",
+      "aprendizado por reforço",
+      "removidas por completo"
+     ],
+     "layer": "expert",
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Um último limite. Um glossário traz definições curtas, e cada empresa pode redigi-las de outro jeito. Lemos os glossários do Google e da Anthropic mais dois guias, e ficamos só com o que dizem. Quando importar, confira você mesmo.",
+     "tag": "LIMITE DESTE VÍDEO",
+     "text": "Definições curtas, não a história toda.",
+     "beats": [
+      "definições curtas",
+      "ficamos só",
+      "confira você mesmo"
+     ],
+     "layer": "expert",
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Resumo",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Resumo rápido, em quatro grupos. Entrada: token, prompt e janela de contexto. O cérebro: modelo, parâmetro e treinamento. O trabalho: inferência, alucinação e embedding. Upgrades: ajuste fino, agente e RAG.",
+     "title": "RESUMO: 12 PALAVRAS",
+     "items": [
+      "Texto: token, prompt, janela",
+      "Cérebro: modelo, parâmetro, treino",
+      "Trabalho: inferência, alucinação, embedding",
+      "Upgrades: ajuste fino, agente, RAG"
+     ],
+     "beats": [
+      "Entrada",
+      "cérebro",
+      "trabalho",
+      "Upgrades"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Agora encadeie. O seu prompt vira tokens dentro da janela de contexto. O modelo treinado faz a inferência. A resposta pode estar errada, então você confere. São sete das doze num fôlego só.",
+     "title": "SETE PALAVRAS, UMA FRASE",
+     "nodes": [
+      "Prompt vira tokens",
+      "Modelo treinado infere",
+      "Confira a resposta"
+     ],
+     "caption": "Prompt, token, janela, modelo, treinamento, inferência, alucinação",
+     "beats": [
+      "vira tokens",
+      "faz a inferência",
+      "você confere"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "stat",
+     "say": "Doze palavras, doze imagens. Mesmo metade já é um bom começo, e as doze são um ótimo.",
+     "value": "12 PALAVRAS",
+     "label": "uma imagem cada, agora suas",
+     "beats": [
+      "doze palavras",
+      "metade"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Então, doze palavras de IA, uma imagem para cada. Você explicaria ao menos metade agora? Experimente hoje: escolha uma palavra e explique a um amigo em uma frase.",
+     "tag": "EXPERIMENTE HOJE",
+     "text": "Explique uma palavra hoje.",
+     "beats": [
+      "escolha uma palavra",
+      "um amigo"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  }
+ ]
+}

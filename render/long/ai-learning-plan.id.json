@@ -1,0 +1,696 @@
+{
+ "outro": {
+  "takeaway": "Kecil, harian, dicek.",
+  "action": "Jalani hari pertama hari ini: tanya, cek, catat.",
+  "next": "Glosarium AI"
+ },
+ "lang": "id",
+ "tts": "auto",
+ "series": "AI BERTAHAP",
+ "ep": "PANJANG 15",
+ "title": "Belajar AI dalam 30 hari: rencana pemula, 15 menit sehari",
+ "thumb": {
+  "line1": "15 MENIT SEHARI",
+  "line2": "30 HARI.",
+  "badge": "30",
+  "tag": "RENCANA AI UNTUK PEMULA"
+ },
+ "chapters": [
+  {
+   "title": "Pengantar",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Apa yang bisa dilakukan 15 menit sehari dalam 30 hari? Ini rencana untuk belajar AI dari nol, satu minggu demi satu minggu. Minggu pertama, dasar. Minggu kedua, prompt. Minggu ketiga, proyek kecil. Minggu keempat, keamanan.",
+     "lines": [
+      "15 MENIT SEHARI",
+      "30 HARI"
+     ],
+     "tag": "RENCANA AI 30 HARI",
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "compare",
+     "say": "Idenya begini. Banyak pelajar belajar dengan sistem kebut semalam. Sebuah pusat belajar universitas menyarankan kebalikannya: beberapa sesi singkat selama berhari-hari dan berminggu-minggu, bukan satu atau dua sesi maraton. Mereka menyebut pengaturan jarak belajar sebagai salah satu strategi paling berdampak.",
+     "title": "KEBUT ATAU DIBERI JARAK?",
+     "left": {
+      "title": "Maraton",
+      "items": [
+       "Satu atau dua sesi panjang",
+       "Semuanya sekaligus",
+       "Tak ada yang tersisa"
+      ]
+     },
+     "right": {
+      "title": "Singkat dan berjarak",
+      "items": [
+       "Beberapa sesi singkat",
+       "Selama berhari-hari",
+       "Materi kembali lagi"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "kebut semalam",
+      "beberapa sesi singkat"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "points",
+     "say": "Ini petanya. Minggu pertama, dasar dan kebiasaan harian. Minggu kedua, prompt dan mengecek jawaban. Minggu ketiga, satu proyek kecil. Minggu keempat, tinjauan keamanan dan catatan portofolio. Ini rencana, bukan janji.",
+     "title": "PETA 30 HARI",
+     "items": [
+      "Minggu 1: dasar dan kebiasaan",
+      "Minggu 2: prompt dan pengecekan",
+      "Minggu 3: satu proyek kecil",
+      "Minggu 4: keamanan dan catatan"
+     ],
+     "beats": [
+      "dasar",
+      "prompt",
+      "proyek",
+      "keamanan"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    }
+   ]
+  },
+  {
+   "title": "Minggu 1: dasar dan kebiasaan",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Minggu pertama soal hadir tiap hari, hari satu sampai tujuh. Kamu belum perlu menguasai apa pun. Kamu sedang membuat kebiasaan yang begitu kecil sampai melewatkannya terasa konyol.",
+     "tag": "HARI 1 SAMPAI 7",
+     "text": "Kecil dan harian.",
+     "beats": [
+      "hari satu sampai tujuh",
+      "kebiasaan"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "flow",
+     "say": "Ini kebiasaan hariannya. Lima menit: ajukan satu pertanyaan kecil. Lima menit: cek jawabannya di sumber yang nyata. Lima menit: tulis satu baris di berkas catatan. Totalnya lima belas menit.",
+     "title": "KEBIASAAN 15 MENIT",
+     "nodes": [
+      "5 mnt: tanya",
+      "5 mnt: cek",
+      "5 mnt: catat"
+     ],
+     "caption": "Tiga langkah sama tiap hari",
+     "beats": [
+      "satu pertanyaan kecil",
+      "cek jawabannya",
+      "satu baris"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "points",
+     "say": "Pakai minggu pertama untuk mengenal dasarnya. Hari satu dan dua, apa itu model obrolan. Hari tiga, token. Hari empat, jendela konteks. Hari lima, halusinasi: kenapa AI terdengar yakin padahal salah. Hari enam dan tujuh, ulangi catatanmu.",
+     "title": "TOPIK MINGGU 1",
+     "items": [
+      "Hari 1-2: apa itu model",
+      "Hari 3: token",
+      "Hari 4: jendela konteks",
+      "Hari 5: halusinasi",
+      "Hari 6-7: ulangi"
+     ],
+     "beats": [
+      "token",
+      "jendela konteks",
+      "halusinasi",
+      "ulangi"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "Catatan hari pertama bisa mungil. Pertanyaan: apa itu token? Cek: baca halaman token di dokumentasi resmi. Catatan: satu baris, dengan kata-katamu sendiri. Ini contoh rekaan.",
+     "title": "CATATAN HARI 1 (CONTOH)",
+     "nodes": [
+      "Pertanyaan",
+      "Cek",
+      "Catatan"
+     ],
+     "caption": "Contoh catatan rekaan",
+     "term": {
+      "title": "contoh",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "T: Apa itu token?"
+       },
+       {
+        "out": "Cek: baca halaman token resmi"
+       },
+       {
+        "out": "Catatan: satu baris, kataku sendiri"
+       }
+      ]
+     },
+     "beats": [
+      "token",
+      "dokumentasi resmi"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "stat",
+     "say": "Kenapa sekecil itu? Sesi singkat yang benar-benar kamu jalani mengalahkan sesi panjang yang kamu lewatkan. Sebuah pusat belajar universitas memberi contoh lima belas sampai dua puluh menit sehari untuk catatan kuliah. Lima belas menit adalah versi kami.",
+     "value": "15-20 MENIT",
+     "label": "sehari untuk catatan kuliah, satu contoh universitas",
+     "beats": [
+      "lima belas sampai dua puluh menit",
+      "Lima belas menit"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    }
+   ]
+  },
+  {
+   "title": "Minggu 2: prompt dan pengecekan",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Minggu kedua, hari delapan sampai empat belas. Sekarang kamu melatih dua keterampilan sekaligus: bertanya dengan jelas, dan memeriksa apa yang kembali. Bertanya tanpa memeriksa baru separuh keterampilan.",
+     "tag": "HARI 8 SAMPAI 14",
+     "text": "Tanya jelas. Cek selalu.",
+     "beats": [
+      "hari delapan sampai empat belas",
+      "memeriksa"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "Pakai kerangka sederhana. Tugas: apa yang kamu mau. Konteks: siapa kamu. Format: bentuk jawabannya. Batas: bilang tidak yakin kalau memang tidak tahu. Ini templat buatan kami, jadi sesuaikan.",
+     "title": "KERANGKA PROMPT (BUATAN KAMI)",
+     "nodes": [
+      "Tugas",
+      "Konteks",
+      "Format"
+     ],
+     "caption": "Templat kami, silakan disesuaikan",
+     "term": {
+      "title": "templat",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Tugas: jelaskan token"
+       },
+       {
+        "out": "Konteks: aku pemula"
+       },
+       {
+        "out": "Format: lima baris pendek"
+       },
+       {
+        "out": "Batas: bilang tak yakin jika ragu"
+       }
+      ]
+     },
+     "beats": [
+      "Tugas",
+      "Konteks",
+      "Format",
+      "tidak yakin"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Bandingkan. Kabur: ceritakan soal token. Jelas: jelaskan token dalam lima baris, aku pemula, dan bilang kalau kamu tidak yakin. Topik sama, jauh lebih berguna. Episode penulisan prompt kami menjelaskan sebabnya.",
+     "title": "KABUR ATAU JELAS?",
+     "left": {
+      "title": "Kabur",
+      "items": [
+       "Ceritakan soal token",
+       "Pembaca tak disebut",
+       "Bentuk tak diminta"
+      ]
+     },
+     "right": {
+      "title": "Jelas",
+      "items": [
+       "Jelaskan dalam lima baris",
+       "Aku pemula",
+       "Bilang jika tak yakin"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "Kabur",
+      "Jelas",
+      "tidak yakin"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Sekarang periksa. Minta AI memberi kutipan pendukung untuk tiap klaim. Buka sumbernya sendiri. Kalau tak ada kutipan, klaimnya dibuang. Itu berasal dari panduan resmi untuk mengurangi halusinasi.",
+     "title": "PUTARAN PENGECEKAN",
+     "nodes": [
+      "Minta kutipan",
+      "Buka sumbernya",
+      "Tak ada kutipan, buang"
+     ],
+     "caption": "Tanpa dukungan berarti belum dicek",
+     "beats": [
+      "kutipan",
+      "sumbernya",
+      "tak ada kutipan"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Empat pengecekan muat dalam lima menit. Izinkan AI bilang tidak tahu. Minta kutipan. Jalankan prompt yang sama dua kali dan bandingkan, karena selisihnya bisa jadi tanda detail karangan. Dan selalu validasi yang penting. Episode cek fakta kami menunjukkan caranya.",
+     "title": "PENGECEKAN 5 MENIT",
+     "items": [
+      "Izinkan bilang tidak tahu",
+      "Minta kutipan",
+      "Jalankan dua kali, bandingkan",
+      "Validasi yang penting"
+     ],
+     "beats": [
+      "tidak tahu",
+      "kutipan",
+      "dua kali",
+      "validasi"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "Meski begitu, panduannya bilang teknik ini mengurangi halusinasi tapi tidak menghapusnya. Jadi risikonya tak pernah nol. Untuk hal penting, kamu yang mengecek.",
+     "value": "BUKAN NOL",
+     "label": "halusinasi tetap ada setelah trik ini",
+     "beats": [
+      "tidak menghapusnya",
+      "tak pernah nol"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Minggu 3: satu proyek kecil",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Minggu ketiga, hari lima belas sampai dua puluh satu. Pilih satu proyek kecil yang nyata bagimu. Bukan aplikasi. Bukan bisnis. Satu halaman, satu daftar periksa, atau satu rangkuman rapi yang benar-benar akan kamu pakai.",
+     "tag": "HARI 15 SAMPAI 21",
+     "text": "Satu proyek kecil yang nyata.",
+     "beats": [
+      "hari lima belas sampai dua puluh satu",
+      "nyata"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "compare",
+     "say": "Ukur dengan pas. Terlalu besar: satu aplikasi utuh, kerja berminggu-minggu, tak ada garis akhir. Ukuran pas: satu halaman atau satu daftar, selesai dalam beberapa sesi singkat, dan kamu tahu kapan selesainya.",
+     "title": "SEBESAR APA?",
+     "left": {
+      "title": "Terlalu besar",
+      "items": [
+       "Satu aplikasi utuh",
+       "Kerja berminggu-minggu",
+       "Tak ada garis akhir"
+      ]
+     },
+     "right": {
+      "title": "Ukuran pas",
+      "items": [
+       "Satu halaman atau daftar",
+       "Beberapa sesi singkat",
+       "Kamu tahu kapan selesai"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "Terlalu besar",
+      "Ukuran pas"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "terminal",
+     "say": "Tulis kartu proyek dulu. Tujuan: daftar bawaan satu halaman untuk sebuah perjalanan. Bahan: hanya catatanmu sendiri. Selesai bila: kamu sudah mengecek tiap butir. Ini contoh rekaan.",
+     "title": "KARTU PROYEK (CONTOH)",
+     "nodes": [
+      "Tujuan",
+      "Bahan",
+      "Selesai bila"
+     ],
+     "caption": "Contoh rekaan, pakai tujuanmu sendiri",
+     "term": {
+      "title": "proyek",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Tujuan: daftar bawaan satu halaman"
+       },
+       {
+        "out": "Bahan: hanya catatanku sendiri"
+       },
+       {
+        "out": "Selesai bila: tiap butir sudah kucek"
+       }
+      ]
+     },
+     "beats": [
+      "Tujuan",
+      "Bahan",
+      "Selesai bila"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Kerjakan dalam sesi-sesi singkat sepanjang minggu. Coba versi pertama sendiri. Lalu minta AI memperbaikinya. Lalu cek dan benahi. Mencoba dulu itu pengambilan ingatan: mengingat apa yang kamu tahu sebelum membuka referensi.",
+     "title": "PUTARAN PROYEK",
+     "nodes": [
+      "Coba dulu",
+      "Minta AI",
+      "Cek dan benahi"
+     ],
+     "caption": "Tiga sesi singkat",
+     "beats": [
+      "Coba versi pertama",
+      "minta AI",
+      "cek dan benahi"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "points",
+     "say": "Butuh ide? Daftar periksa untuk belajar atau bepergian. Rangkuman satu halaman dari catatanmu sendiri. Templat balasan yang kamu sunting sebelum dikirim. Atau rencana mingguan sederhana. Kecil, berguna, dan selesai.",
+     "title": "PROYEK PERTAMA YANG BAIK",
+     "items": [
+      "Daftar periksa belajar atau jalan",
+      "Rangkuman catatanmu",
+      "Templat balasan untuk disunting",
+      "Rencana mingguan sederhana"
+     ],
+     "beats": [
+      "daftar periksa",
+      "rangkuman",
+      "templat",
+      "rencana mingguan"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    }
+   ]
+  },
+  {
+   "title": "Minggu 4: keamanan dan catatan",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Minggu keempat, hari dua puluh dua sampai tiga puluh. Mulai dengan tinjauan keamanan, karena proyekmu mungkin menyentuh datamu sendiri. Lalu catatan portofolio.",
+     "tag": "HARI 22 SAMPAI 30",
+     "text": "Tinjau, lalu tunjukkan.",
+     "beats": [
+      "hari dua puluh dua sampai tiga puluh",
+      "keamanan"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    },
+    {
+     "v": "points",
+     "say": "Jalankan tinjauan privasi pada obrolanmu sendiri. Apa yang kamu tempel? Ada nama, nomor identitas, atau rahasia? Cek apakah pengaturan riwayat dan pelatihan menyala. Dan ketahuilah bahwa obrolan sementara itu ada. Episode daftar periksa privasi kami punya daftar lengkapnya.",
+     "title": "TINJAUAN PRIVASI",
+     "items": [
+      "Apa yang kutempel?",
+      "Nama, nomor identitas, rahasia?",
+      "Riwayat dan pelatihan menyala?",
+      "Bisakah ini obrolan sementara?"
+     ],
+     "beats": [
+      "tempel",
+      "rahasia",
+      "pelatihan",
+      "obrolan sementara"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    },
+    {
+     "v": "stat",
+     "say": "Satu fakta dari halaman bantuan sebuah penyedia: obrolan sementara tidak masuk riwayat. Selama sementara, ia tidak dipakai untuk pelatihan. Tapi salinannya mungkin disimpan sampai tiga puluh hari demi keamanan. Sementara tidak sama dengan rahasia.",
+     "value": "SAMPAI 30 HARI",
+     "label": "salinan keamanan obrolan sementara mungkin disimpan",
+     "beats": [
+      "sampai tiga puluh hari",
+      "tidak sama dengan rahasia"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    },
+    {
+     "v": "terminal",
+     "say": "Lalu tulis catatan portofolio. Apa yang kamu buat. Bagaimana kamu mengeceknya. Apa yang salah dari AI. Dan satu hal yang kamu pelajari. Ini contoh rekaan, dan untukmu dulu.",
+     "title": "CATATAN PORTOFOLIO (CONTOH)",
+     "nodes": [
+      "Yang kubuat",
+      "Cara kucek",
+      "Kesalahan AI"
+     ],
+     "caption": "Satu halaman, jujur, contoh rekaan",
+     "term": {
+      "title": "contoh",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Dibuat: daftar bawaan satu halaman"
+       },
+       {
+        "out": "Dicek: tiap butir vs catatanku"
+       },
+       {
+        "out": "AI keliru: sebuah mantel yang tak kupunya"
+       },
+       {
+        "out": "Belajar: minta sumbernya"
+       }
+      ]
+     },
+     "beats": [
+      "Apa yang kamu buat",
+      "Bagaimana kamu mengeceknya",
+      "salah dari AI"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Catatan yang baik itu jujur. Ia menunjukkan pengecekanmu, mengakui kesalahan AI, dan menyebut mana yang milikmu. Catatan penuh hype menyembunyikan semua itu. Jaga klaim tetap sederhana: tak ada catatan yang bisa menjanjikan pekerjaan atau gaji.",
+     "title": "JUJUR ATAU PAMER",
+     "left": {
+      "title": "Catatan jujur",
+      "items": [
+       "Menunjukkan pengecekanmu",
+       "Mengakui kesalahan AI",
+       "Menyebut yang milikmu"
+      ]
+     },
+     "right": {
+      "title": "Catatan hype",
+      "items": [
+       "Menyembunyikan pengecekan",
+       "Mengklaim sempurna",
+       "Menyembunyikan pemakaian AI"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "jujur",
+      "pengecekanmu",
+      "hype"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Lebih dalam",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Lebih dalam. Kenapa sesi singkat berhari-hari? Dua gagasan dari ilmu belajar. Pertama, pengaturan jarak, yang disebut sebuah pusat belajar universitas sebagai salah satu strategi paling berdampak. Kedua, pengambilan ingatan: mengingat tanpa melihat.",
+     "lines": [
+      "KENAPA JARAK",
+      "DAN MENGINGAT"
+     ],
+     "tag": "LEBIH DALAM",
+     "layer": "expert",
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "compare",
+     "say": "Pengambilan ingatan berarti mengingat dari kepala, tanpa melihat. Para Learning Scientists bilang ini mengalahkan membaca ulang catatan. Lalu kamu mengecek catatanmu untuk membetulkan salah dan menambal celah. Pengecekan itu umpan baliknya.",
+     "title": "BACA ULANG ATAU INGAT DULU?",
+     "left": {
+      "title": "Baca ulang",
+      "items": [
+       "Buka catatan",
+       "Baca lagi",
+       "Tanpa uji"
+      ]
+     },
+     "right": {
+      "title": "Ingat dulu",
+      "items": [
+       "Tutup catatan",
+       "Tulis yang kamu tahu",
+       "Lalu cek dan benahi"
+      ]
+     },
+     "bad_left": true,
+     "layer": "expert",
+     "beats": [
+      "tanpa melihat",
+      "membaca ulang",
+      "umpan baliknya"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "flow",
+     "say": "Waktunya penting. Sumbernya bilang kamu perlu sedikit lupa agar pengambilan ingatan berhasil, jadi coba mengingat setelah informasinya mulai pudar. Menurut bacaan kami, artinya biarkan sehari lewat sebelum menguji diri lagi.",
+     "title": "MENGINGAT BERJARAK",
+     "nodes": [
+      "Lupa sedikit",
+      "Ingat lagi",
+      "Cek catatanmu"
+     ],
+     "caption": "Menunggu adalah bagian dari caranya",
+     "layer": "expert",
+     "beats": [
+      "sedikit lupa",
+      "sehari lewat"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "points",
+     "say": "Begini penerapan kami. Hari satu, tulis apa itu token. Hari tiga, ingat tanpa melihat, lalu cek. Hari delapan, ingat kerangka prompt. Hari lima belas, ingat putaran pengecekan. Ini jadwal kami, bukan yang sudah teruji.",
+     "title": "JADWAL INGAT KAMI",
+     "items": [
+      "Hari 1: tulis apa itu token",
+      "Hari 3: ingat, lalu cek",
+      "Hari 8: ingat kerangkanya",
+      "Hari 15: ingat putaran cek"
+     ],
+     "layer": "expert",
+     "beats": [
+      "Hari satu",
+      "Hari tiga",
+      "Hari delapan",
+      "Hari lima belas"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "quote",
+     "say": "Jujur soal batasnya. Kami tak menemukan studi tentang rencana tiga puluh hari persis ini. Rencana ini menerapkan dua gagasan umum, pengaturan jarak dan pengambilan ingatan. Gratis, awet, dan tak menjanjikan pekerjaan maupun gaji.",
+     "tag": "BATAS",
+     "text": "Rencana, bukan janji.",
+     "layer": "expert",
+     "beats": [
+      "batasnya",
+      "pengaturan jarak"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    }
+   ]
+  },
+  {
+   "title": "Ringkasan",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Ini peta jalannya. Minggu pertama, dasar: token, konteks, halusinasi. Minggu kedua, menulis prompt dan cek fakta. Minggu ketiga, satu proyek kecil. Minggu keempat, privasi dan catatan portofolio.",
+     "title": "PETA JALAN",
+     "items": [
+      "Minggu 1: token, konteks, halusinasi",
+      "Minggu 2: menulis prompt, cek fakta",
+      "Minggu 3: satu proyek kecil",
+      "Minggu 4: privasi dan catatan"
+     ],
+     "beats": [
+      "token",
+      "menulis prompt",
+      "proyek",
+      "privasi"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Di bawah semuanya ada satu putaran. Tanya. Cek. Catat. Kalau bolong sehari, jangan mulai dari awal. Cukup lanjut ke hari berikutnya.",
+     "title": "PUTARAN HARIAN",
+     "nodes": [
+      "Tanya",
+      "Cek",
+      "Catat"
+     ],
+     "caption": "15 menit, tiap hari",
+     "beats": [
+      "Tanya",
+      "Cek",
+      "Catat"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "quote",
+     "say": "Jadi, apa yang bisa dilakukan 15 menit sehari dalam 30 hari? Coba hari pertama hari ini. Buka berkas catatan. Ajukan satu pertanyaan kecil. Cek. Tulis satu baris. Maka kamu sudah ada di peta.",
+     "tag": "COBA HARI INI",
+     "text": "Hari pertama mulai sekarang.",
+     "beats": [
+      "berkas catatan",
+      "satu baris"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    }
+   ]
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "decision_framework",
+  "checklist",
+  "comparison_table",
+  "pitfalls",
+  "runnable_code",
+  "calculation"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Contoh yang ditandai rekaan atau asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+   "verified": "2026-12-06",
+   "claim": "UNC Learning Center, Studying 101: belajar berjarak adalah salah satu strategi paling berdampak; beberapa sesi singkat selama berhari-hari dan berminggu-minggu alih-alih satu atau dua sesi maraton; contoh 15 sampai 20 menit per hari untuk catatan kuliah; sesi uji mandiri intensif 30 atau 45 menit; sesi lebih pendek bekerja lebih baik daripada yang panjang; uji diri pada apa yang belum kamu ketahui"
+  },
+  {
+   "url": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "verified": "2026-12-06",
+   "claim": "Learning Scientists, pengambilan ingatan: mengingat dari memori tanpa melihat materi; perlu sedikit lupa agar pengambilan berhasil; lebih baik daripada membaca ulang catatan; cek catatan sesudahnya untuk membetulkan salah dan menambal celah; ingat lagi nanti dan jadi lebih mudah; tulis atau gambar semua yang kamu tahu"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Panduan mengurangi halusinasi Claude: izinkan tidak tahu, dasarkan pada kutipan langsung, kutip dan tarik klaim tanpa kutipan pendukung, jalankan prompt yang sama beberapa kali dan bandingkan, batasi pada dokumen yang diberikan; teknik ini mengurangi tetapi tidak menghapus halusinasi sehingga informasi penting harus divalidasi"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+   "verified": "2026-12-06",
+   "claim": "Bantuan OpenAI, FAQ obrolan sementara: obrolan sementara tidak masuk riwayat dan tidak dipakai meningkatkan model selama masih sementara; salinan mungkin disimpan hingga 30 hari demi keamanan; setelah disimpan, pengaturan peningkatan model milikmu berlaku"
+  }
+ ],
+ "native_review": false
+}

@@ -1,0 +1,163 @@
+{
+ "outro": {
+  "takeaway": "Sebut konteks, minta sudut pandang, verifikasi.",
+  "action": "Ajukan satu pertanyaan dua kali dan bandingkan.",
+  "next": "Cek fakta AI"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 19",
+ "title": "Apakah AI itu netral?",
+ "steps": [
+  "TANYA",
+  "BIAS",
+  "UJI",
+  "3 KEBIASAAN"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI itu netral?",
+    "5 model, 107 negara"
+   ],
+   "say": "AI itu netral? Lima model, 107 negara.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "stamp",
+   "step": 1,
+   "word": "TAK NETRAL",
+   "sub": "bias tak butuh niat buruk",
+   "say": "Tidak juga. Menurut NIST, bias bisa muncul tanpa niat buruk.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 KEBIASAAN",
+   "items": [
+    "Sebut konteksmu",
+    "Minta beberapa sudut pandang",
+    "Verifikasi jawabannya"
+   ],
+   "sub": "Langkah 1",
+   "say": "Satu: sebut konteksmu.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Peneliti menanyai lima model dengan pertanyaan survei dari 107 negara. Menambahkan negara sebagai konteks membantu.",
+   "sub": "Studi nyata",
+   "caption": "TAMBAH KONTEKS",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Tambah: aku tinggal di negara ini"
+     },
+     {
+      "out": "Jawaban bergeser lebih dekat ✓"
+     }
+    ]
+   },
+   "src": "https://arxiv.org/abs/2311.14096"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 KEBIASAAN",
+   "items": [
+    "Sebut konteksmu",
+    "Minta beberapa sudut pandang",
+    "Verifikasi jawabannya"
+   ],
+   "sub": "Langkah 2",
+   "say": "Dua: minta beberapa sudut pandang.",
+   "src": "https://arxiv.org/abs/2311.14096"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "71-81%",
+   "label": "negara bergeser lebih dekat",
+   "sub": "Konteks membantu, tak selalu",
+   "say": "Dengan konteks negara, jawaban bergeser lebih dekat untuk 71 sampai 81 persen negara. Tidak untuk semuanya.",
+   "src": "https://arxiv.org/abs/2311.14096",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 KEBIASAAN",
+   "items": [
+    "Sebut konteksmu",
+    "Minta beberapa sudut pandang",
+    "Verifikasi jawabannya"
+   ],
+   "sub": "Langkah 3",
+   "say": "Tiga: verifikasi, jangan anggap netral.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Sebut konteks",
+    "Minta sudut pandang",
+    "Verifikasi jawaban"
+   ],
+   "sub": "Ringkasan",
+   "say": "Singkatnya: konteks, sudut pandang, verifikasi.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Ajukan satu pertanyaan dua kali",
+   "sub": "Berikutnya: cek fakta AI",
+   "say": "Jadi, AI itu netral? Tidak juga. Lima model, 107 negara. Coba hari ini: ajukan satu pertanyaan dua kali dan bandingkan.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Contoh yang ditandai rekaan atau asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+   "verified": "2026-12-06",
+   "claim": "NIST AI RMF 1.0, Adil dengan bias berbahaya terkelola: tiga kategori bias (sistemik, komputasional dan statistik, kognitif manusia), masing-masing bisa terjadi tanpa prasangka atau niat diskriminatif, bias lebih luas daripada keseimbangan demografis dan keterwakilan data, sampel yang tidak representatif, AI dapat menambah kecepatan dan skala bias"
+  },
+  {
+   "url": "https://arxiv.org/abs/2311.14096",
+   "verified": "2026-12-06",
+   "claim": "Tao dkk., Cultural Bias and Cultural Alignment of Large Language Models: lima model OpenAI dibandingkan dengan Integrated Values Surveys di 107 negara dan wilayah; jawaban bawaan paling dekat dengan negara berbahasa Inggris dan Eropa Protestan; prompt budaya memperbaiki 71,0 sampai 81,3 persen negara, 19 sampai 29 persen tanpa perbaikan atau memburuk, mengurangi tetapi tidak menghapus selisih; batas: prompt berbahasa Inggris, jawaban gaya survei, data pelatihan model terbaru tidak dibuka"
+  },
+  {
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html",
+   "verified": "2026-12-06",
+   "claim": "Petrov dkk., Language Model Tokenizers Introduce Unfairness Between Languages (NeurIPS 2023), abstrak: jumlah token untuk isi yang sama berbeda antarbahasa hingga 15 kali pada sebagian kasus; memengaruhi ongkos layanan komersial, latensi, dan konteks yang tersedia"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

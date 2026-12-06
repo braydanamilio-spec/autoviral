@@ -1,0 +1,647 @@
+{
+ "outro": {
+  "takeaway": "モデルは、自分のパソコンの中のファイル。",
+  "action": "ランナー1つの説明書とライセンスを読む。",
+  "next": "モデルの選び方"
+ },
+ "lang": "ja",
+ "tts": "auto",
+ "series": "一歩ずつAI",
+ "ep": "長編15",
+ "title": "自分のパソコンでAIモデルを動かす",
+ "thumb": {
+  "line1": "Wi-Fiを切っても",
+  "line2": "AIは動く？",
+  "badge": "？",
+  "tag": "ローカルAI"
+ },
+ "chapters": [
+  {
+   "title": "はじめに",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Wi-Fiを切っても、AIとおしゃべりできるのか？答えは、できます。ただし、一部のやり方に限ります。この動画では、自分のパソコンでモデルを動かすとはどういうことか、何を引きかえにするのか、初心者はどう始めるのかを、順番に見ていきます。",
+     "lines": [
+      "Wi-Fiを切っても",
+      "AIは動く？"
+     ],
+     "tag": "自分のパソコンでモデルを動かす",
+     "src": "https://lmstudio.ai/docs/app/offline",
+     "beats": [
+      "Wi-Fi",
+      "自分のパソコン"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "ふだんは、サイトやアプリに入力して、モデルは提供元のコンピューターで動いています。ローカルでは、これが逆になります。モデルのファイルが自分のディスクにあり、処理も自分のパソコンがします。この処理に、提供元は関わりません。",
+     "title": "モデルが動く場所",
+     "left": {
+      "title": "ホスト型",
+      "items": [
+       "相手の機械で動く",
+       "ネットが必要",
+       "更新は提供元が行う"
+      ]
+     },
+     "right": {
+      "title": "ローカル",
+      "items": [
+       "自分のパソコンで動く",
+       "ファイルはディスクに",
+       "更新は自分で行う"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "サイト",
+      "ディスク"
+     ],
+     "src": "https://docs.ollama.com/"
+    },
+    {
+     "v": "points",
+     "say": "流れはこうです。まず、ローカルとは本当は何か。次に、プライバシーの話が何を指しているか。3つ目に、引きかえにするもの。4つ目に、初心者の道筋。最後に、ライセンスの確認と限界、そしてまとめです。",
+     "title": "5つの立ち寄り先",
+     "items": [
+      "ローカルとは",
+      "プライバシーの範囲",
+      "トレードオフ",
+      "初心者の道筋",
+      "ライセンスと限界"
+     ],
+     "beats": [
+      "ローカル",
+      "プライバシー",
+      "引きかえ",
+      "初心者"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    }
+   ]
+  },
+  {
+   "title": "ローカルとは",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "まず1つの考え方から。モデルは、ファイルです。LM Studioのドキュメントによると、モデルをローカルで動かすには、重みにアクセスできる必要があり、重みは、1つか複数のファイルで配られることが多いそうです。",
+     "tag": "ステップ1：ファイル",
+     "text": "モデルは、ファイル。",
+     "beats": [
+      "モデルは、ファイル",
+      "重み"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "flow",
+     "say": "次に、そのファイルを読み込む必要があります。同じドキュメントでは、読み込みとは、重みなどのパラメータのために、パソコンのRAMに場所を確保することだと説明しています。メモリがなければ、モデルは動きません。小さなノートパソコンと大きなデスクトップで、これだけ差が出るのは、そのためです。",
+     "title": "ディスクからチャットまで",
+     "nodes": [
+      "ファイルを取得",
+      "RAMに読み込む",
+      "チャットする"
+     ],
+     "caption": "読み込みはメモリを使う",
+     "beats": [
+      "読み込む",
+      "RAM"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "terminal",
+     "say": "害のない例を見ましょう。モデル名は架空です。ランナーのコマンドで、モデルの名前を指定すると、初回だけ取得して、チャットが始まります。ここに実際の出力はありません。何もダウンロードされません。",
+     "title": "説明用の例で、実物ではありません",
+     "nodes": [
+      "モデルを指定",
+      "初回だけ取得",
+      "チャット開始"
+     ],
+     "caption": "架空のモデル名、例だけ",
+     "beats": [
+      "架空",
+      "チャット"
+     ],
+     "term": {
+      "title": "例",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "ollama run example-model"
+       },
+       {
+        "out": "（例）example-model を取得中 ..."
+       },
+       {
+        "out": ">>> 一言であいさつして。"
+       },
+       {
+        "out": "こんにちは！（例の返答）"
+       }
+      ]
+     },
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "stat",
+     "say": "Ollamaのクイックスタートには、もう1つ大事な点があります。ローカルのモデルには、APIキーが要らないのです。キーが必要なのはクラウドの道で、これはすぐあとで出てきます。この2つは、頭の中で分けておいてください。",
+     "value": "キー不要",
+     "label": "ローカルのモデルには不要（ドキュメントより）",
+     "beats": [
+      "APIキー",
+      "クラウド"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    }
+   ]
+  },
+  {
+   "title": "プライバシーの範囲",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "ここで、プライバシーの主張を、ドキュメントどおりに見ます。LM Studioのオフラインのページには、ダウンロード済みのモデルとのチャットで入力した内容は、端末の外に出ない、とあります。これは提供元の説明であり、私たちは引用しているだけで、証明はしていません。通信の中身も、私たちは確かめていません。",
+     "tag": "ステップ2：主張",
+     "text": "内容は、端末の外に出ない。",
+     "beats": [
+      "プライバシーの主張",
+      "端末の外"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "compare",
+     "say": "同じページには、ネットが必要なものも書かれています。モデルの検索、モデルや実行環境のダウンロード、アプリの更新確認です。ダウンロード済みのモデルとのチャットは、ネットが要りません。",
+     "title": "オフラインとオンライン",
+     "left": {
+      "title": "オフラインで動く",
+      "items": [
+       "入れたモデルとチャット",
+       "自分の文書とチャット",
+       "ローカルサーバーを動かす"
+      ]
+     },
+     "right": {
+      "title": "ネットが必要",
+      "items": [
+       "モデルを検索",
+       "モデルや実行環境を取得",
+       "アプリの更新確認"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "検索",
+      "チャット"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "points",
+     "say": "1つ落とし穴があります。Ollamaには、クラウドモデルもあって、手元のGPUなしで動かせるものだと説明されています。それは、自分のパソコンではありません。ローカルのモデルを選んで、設定の画面の表示も読んでください。",
+     "title": "クラウドはローカルではない",
+     "items": [
+      "クラウド：手元のGPU不要",
+      "ローカル：自分のパソコンで動く",
+      "ローカルを意識して選ぶ",
+      "設定の表示を読む"
+     ],
+     "beats": [
+      "クラウドモデル",
+      "ローカルのモデル"
+     ],
+     "src": "https://docs.ollama.com/"
+    },
+    {
+     "v": "stat",
+     "say": "もう1つ、正直なことを。Ollamaのクイックスタートのページには、プライバシーについての記述が見つかりませんでした。ですから、Ollamaについてプライバシーの主張はしません。道具ごとに、その道具の文書を確かめてください。1つの道具の約束が、別の道具にも当てはまるとは限りません。",
+     "value": "主張なし",
+     "label": "ドキュメントが何も言っていないところ",
+     "beats": [
+      "記述が見つかりません",
+      "道具の文書"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    }
+   ]
+  },
+  {
+   "title": "トレードオフ",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "トレードオフの1つ目は、大きさです。LM Studioのシステム要件のページによると、メモリの少ないMacでも動くかもしれませんが、小さめのモデルと、控えめなコンテキストサイズに絞るべきです。コンテキストサイズとは、モデルが一度に抱えられる文章の量のことです。",
+     "tag": "トレードオフ1：大きさ",
+     "text": "小さめのモデル、控えめな文脈。",
+     "beats": [
+      "大きさ",
+      "小さめのモデル"
+     ],
+     "src": "https://lmstudio.ai/docs/app/system-requirements"
+    },
+    {
+     "v": "flow",
+     "say": "2つ目は、メモリです。Ollamaのページによると、コンテキストウィンドウが大きいほど、メモリが必要になります。ビデオメモリが足りないときは、システムのRAMを使えますが、返事が遅くなることがあります。",
+     "title": "メモリを使うもの",
+     "nodes": [
+      "モデルの重み",
+      "文脈の大きさ",
+      "RAMとVRAM"
+     ],
+     "caption": "メモリが少ないと、返事が遅い",
+     "beats": [
+      "メモリ",
+      "遅く"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "flow",
+     "say": "3つ目は、品質です。LM Studioの説明では、ダウンロードの選択肢は、同じモデルを量子化の度合いで分けたものです。ファイルを圧縮して小さくする代わりに、品質がある程度落ちます。",
+     "title": "小さいほど、品質は落ちる",
+     "nodes": [
+      "元のモデル",
+      "圧縮する",
+      "小さく、少し弱く"
+     ],
+     "caption": "量子化は、品質を大きさと交換する",
+     "beats": [
+      "量子化",
+      "品質"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics/download-model"
+    },
+    {
+     "v": "points",
+     "say": "4つ目は、ディスクと時間です。モデルは大きなダウンロードです。Ollamaのページでは、コマンドの横にダウンロードサイズが書かれています。始める前に、そのサイズと、空き容量を確かめてください。",
+     "title": "ダウンロードの前に",
+     "items": [
+      "ファイルサイズを確認",
+      "ディスクの空きを確認",
+      "メモリを確認",
+      "ライセンスを確認"
+     ],
+     "beats": [
+      "ダウンロードサイズ",
+      "空き容量"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "quote",
+     "say": "5つ目は、手間です。実行環境は別のダウンロードで、アプリは更新を確認し、モデルはファイルで届きます。ホスト型のサービスなら、これを黙って全部やってくれます。ローカルでは、動かし続けるのは自分です。",
+     "tag": "トレードオフ5：手間",
+     "text": "動かし続けるのは、自分。",
+     "beats": [
+      "実行環境",
+      "動かし続ける"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "compare",
+     "say": "並べてみましょう。ホスト型は手軽で、いつでもつながります。ローカルは、自分で制御できて、オフラインでも使えますが、その代わりに、ハードウェアと手間を引き受けます。私たちの考えでは、どの用途でも勝つ方式はないので、仕事に合わせて選びます。",
+     "title": "ホスト型とローカル",
+     "left": {
+      "title": "ホスト型が強い点",
+      "items": [
+       "機材が要らない",
+       "保守が要らない",
+       "どこでも使える"
+      ]
+     },
+     "right": {
+      "title": "ローカルが強い点",
+      "items": [
+       "オフラインで使える",
+       "ファイルが手元に",
+       "手入れは自分次第"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "並べて",
+      "制御"
+     ],
+     "src": "https://docs.ollama.com/"
+    },
+    {
+     "v": "points",
+     "say": "ローカルが向くのはどんなときか。これは私たちの見方で、ドキュメントの決まりではありません。オフラインで作業したいとき。特定のファイルをアップロードしたくないとき。いじるのが好きなとき。いちばん手軽に始めたいなら、ホスト型です。",
+     "title": "ローカルが向くとき（私たちの見方）",
+     "items": [
+      "オフライン作業が大事",
+      "ファイルを手元に置きたい",
+      "いじるのが好き",
+      "それ以外はホスト型が楽"
+     ],
+     "beats": [
+      "オフライン",
+      "いじる"
+     ],
+     "src": "https://docs.ollama.com/"
+    }
+   ]
+  },
+  {
+   "title": "初心者の始め方",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "では、初心者の道筋です。ランナーを1つ選びます。たとえば、OllamaかLM Studio。まず説明書を読み、システム要件を確かめ、次にライセンスを確かめます。インストールはそのあとです。10分読んでおくと、あとの片づけが何時間も減ります。",
+     "title": "入れる前に",
+     "items": [
+      "ランナーの説明書を読む",
+      "システム要件を確認",
+      "ソフトのライセンスを確認",
+      "モデルのライセンスを確認"
+     ],
+     "beats": [
+      "説明書",
+      "要件",
+      "ライセンス"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "stat",
+     "say": "ライセンスは、2つ別々にあります。GitHubにあるOllamaのコードは、MITライセンスです。これが指すのは、ソフトウェア、つまりランナーだけで、それ以上ではありません。",
+     "value": "MIT",
+     "label": "Ollamaのソフトのライセンス",
+     "beats": [
+      "MIT",
+      "ソフトウェア"
+     ],
+     "src": "https://github.com/ollama/ollama/blob/main/LICENSE"
+    },
+    {
+     "v": "compare",
+     "say": "モデルには、モデル自身のライセンスがあります。LM Studioは、モデルごとに別のライセンスで公開され、オープンさの度合いもまちまちだ、と説明しています。ですから、ダウンロードの前に、毎回、両方を読んでください。",
+     "title": "ライセンスは2つ",
+     "left": {
+      "title": "ランナー",
+      "items": [
+       "ソフトに固有の条件",
+       "Ollama：MIT",
+       "ライセンスの文書を読む"
+      ]
+     },
+     "right": {
+      "title": "モデル",
+      "items": [
+       "重みに別の条件",
+       "モデルごとに違う",
+       "使う前に読む"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "自身のライセンス",
+      "まちまち"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "flow",
+     "say": "Ollamaの場合は、macOS、Windows、Linux向けのアプリをダウンロードします。そして、run のコマンドを1つ実行すると、モデルが取得されて、自分のパソコンでチャットが始まります。終わるときは、スラッシュ、バイと入力します。",
+     "title": "Ollamaの場合",
+     "nodes": [
+      "アプリを入れる",
+      "モデルを1つ実行",
+      "/byeで終了"
+     ],
+     "caption": "公式のクイックスタートより",
+     "beats": [
+      "アプリをダウンロード",
+      "スラッシュ"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "points",
+     "say": "LM Studioは、3つの画面です。ディスカバーのタブで、モデルをダウンロード。チャットのタブで、モデルを読み込む。そして、チャットします。始める前に、システム要件のページを確認してください。システムごとに必要なものが書いてあります。",
+     "title": "LM Studioの場合",
+     "items": [
+      "ディスカバー：ダウンロード",
+      "チャット：モデルを読み込む",
+      "チャットする",
+      "先に要件を確認"
+     ],
+     "beats": [
+      "ディスカバー",
+      "チャットのタブ",
+      "要件"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "quote",
+     "say": "最初のテストは簡単です。モデルをダウンロードしたら、Wi-Fiを切って、答えを知っている質問をしてみます。返事が来れば、そのモデルは、本当に自分のパソコンで動いています。",
+     "tag": "ステップ3：試す",
+     "text": "Wi-Fiを切って、試す。",
+     "beats": [
+      "Wi-Fi",
+      "答えを知っている"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    }
+   ]
+  },
+  {
+   "title": "深掘り",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "ここからは深掘りです。何を言えて、何を言えないのか。初心者がつまずく失敗はどれか。どの話がどの情報源かは、すべて示すので、ご自身で確かめられます。",
+     "lines": [
+      "深掘り：",
+      "信じて、確かめる"
+     ],
+     "tag": "言えることと限界",
+     "layer": "expert",
+     "src": "https://docs.ollama.com/quickstart",
+     "beats": [
+      "深掘り",
+      "情報源"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "正直な一覧です。私たちが読んだドキュメントには、オフラインでのチャット、手元の文書とのチャット、ローカルモデルにAPIキーが要らないことが書かれています。一方、速さ、品質、Ollamaのプライバシーについては、書かれていません。",
+     "title": "言えること",
+     "left": {
+      "title": "書かれている",
+      "items": [
+       "LM Studio：チャットは端末内",
+       "入れたモデルはオフラインで動く",
+       "Ollamaローカル：キー不要"
+      ]
+     },
+     "right": {
+      "title": "ここでは書かれていない",
+      "items": [
+       "自分の機械での速さ",
+       "ホスト型との品質比較",
+       "Ollamaのプライバシー主張"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "一覧",
+      "プライバシー"
+     ],
+     "layer": "expert",
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "points",
+     "say": "私たちがよく見る失敗です。クラウドの選択肢を、うっかり選んでしまう。メモリに対して大きすぎるモデルを取得する。ライセンスを読まない。そして、これは私たちの見方ですが、答えをすべて信じてしまう。ローカルのモデルも、間違うことがあります。",
+     "title": "よくある失敗4つ",
+     "items": [
+      "うっかりクラウドを選ぶ",
+      "メモリに対して大きすぎる",
+      "ライセンスを読まない",
+      "答えを確かめない"
+     ],
+     "beats": [
+      "クラウド",
+      "ライセンス",
+      "間違う"
+     ],
+     "layer": "expert",
+     "src": "https://docs.ollama.com/"
+    },
+    {
+     "v": "flow",
+     "say": "私たちの経験からの、慎重な選び方です。自分のパソコンの限界を調べる。まず小さいモデルを選ぶ。実際の仕事で試す。それから、必要なら大きくする。私たちの意見ですが、小さく始めて、測るのがいちばんです。",
+     "title": "小さく始める",
+     "nodes": [
+      "限界を知る",
+      "小さいモデルで試す",
+      "必要なら大きく"
+     ],
+     "caption": "私たちの意見で、ドキュメントの決まりではありません",
+     "beats": [
+      "限界",
+      "小さく始めて"
+     ],
+     "layer": "expert",
+     "src": "https://lmstudio.ai/docs/app/system-requirements"
+    },
+    {
+     "v": "quote",
+     "say": "最後の限界です。モデルの名前やバージョンはすぐ変わるので、1つも挙げていません。速さや大きさの数字も出していません。結果は機材で決まるので、意味のある数字は、自分で試した数字だけです。",
+     "tag": "いつまでも通じる限界",
+     "text": "あなたの試した数字が答え。",
+     "beats": [
+      "名前やバージョン",
+      "自分で試した"
+     ],
+     "layer": "expert",
+     "src": "https://lmstudio.ai/docs/app/basics"
+    }
+   ]
+  },
+  {
+   "title": "まとめ",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "まとめです。モデルは、ディスクの上のファイル。それをメモリに読み込む。ランナーとモデル、両方のライセンスを確かめる。小さく、遅く、手間が増えることを覚悟する。",
+     "title": "まとめ",
+     "items": [
+      "モデルはファイル",
+      "メモリに読み込む",
+      "ライセンスは両方確認",
+      "手間は増える"
+     ],
+     "beats": [
+      "ファイル",
+      "メモリ",
+      "ライセンス",
+      "手間"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "flow",
+     "say": "引きかえのことを覚えておいてください。得るのは、制御と、オフラインでの利用。払うのは、メモリ、ディスク、時間、そして手間。ローカルは、うっかりではなく、自分で選んで、何を選んだか書き留めましょう。",
+     "title": "引きかえるもの",
+     "nodes": [
+      "制御を得る",
+      "メモリで払う",
+      "自分で選ぶ"
+     ],
+     "caption": "制御を得て、手間で払う",
+     "beats": [
+      "制御",
+      "払う"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "quote",
+     "say": "では、Wi-Fiを切っても、AIはおしゃべりできるのか。できます。モデルのファイルが手元にあって、ローカルのモデルを選んだなら。ライセンスを確認して、メモリを確認して、Wi-Fiを切って試してみてください。",
+     "tag": "今日、試す",
+     "text": "Wi-Fiを切っても、会話できる。",
+     "beats": [
+      "Wi-Fi",
+      "ライセンス",
+      "試して"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    }
+   ]
+  }
+ ],
+ "format": "comparison",
+ "value_types": [
+  "decision_framework",
+  "comparison_table",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。作り話や仮定の例はイメージです。",
+ "sources": [
+  {
+   "url": "https://docs.ollama.com/quickstart",
+   "verified": "2026-12-06",
+   "claim": "Ollama quickstart: download for macOS, Windows or Linux; cloud models need sign-in and an API key, local models need no API key; local model download size is stated next to the command; recommended video or unified memory, larger context needs more memory, with less VRAM system RAM can be used but may be slower; ollama run downloads a model and starts a chat on your computer, /bye leaves"
+  },
+  {
+   "url": "https://docs.ollama.com/",
+   "verified": "2026-12-06",
+   "claim": "Ollama docs home: cloud models run models without a local GPU; local models download Ollama and run a model on your computer; the page makes no privacy statement"
+  },
+  {
+   "url": "https://github.com/ollama/ollama/blob/main/LICENSE",
+   "verified": "2026-12-06",
+   "claim": "Ollama repository LICENSE file: MIT License, copyright Ollama (covers the software, not the licences of individual models)"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/offline",
+   "verified": "2026-12-06",
+   "claim": "LM Studio offline page: operates entirely offline once model files are downloaded; nothing entered when chatting with downloaded models leaves your device; documents and local server stay local; searching and downloading models, downloading runtimes and checking app updates need network"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/basics",
+   "verified": "2026-12-06",
+   "claim": "LM Studio get-started page: different models are released under different licenses and varying degrees of openness; running locally needs the weights, often one or more files; loading a model allocates RAM for weights and parameters; Discover tab downloads, Chat tab loads"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/system-requirements",
+   "verified": "2026-12-06",
+   "claim": "LM Studio system requirements: check per-OS requirements; low-memory machines should stick to smaller models and modest context sizes"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/basics/download-model",
+   "verified": "2026-12-06",
+   "claim": "LM Studio download-model page: download options are the same model at different levels of quantization; quantization compresses model files and reduces quality to some degree"
+  }
+ ],
+ "native_review": false
+}

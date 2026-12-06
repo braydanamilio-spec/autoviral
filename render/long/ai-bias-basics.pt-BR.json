@@ -1,0 +1,677 @@
+{
+ "outro": {
+  "takeaway": "Dê contexto, peça visões, confira.",
+  "action": "Faça uma pergunta duas vezes e compare.",
+  "next": "Checagem de fatos com IA"
+ },
+ "lang": "pt-BR",
+ "tts": "auto",
+ "series": "IA PASSO A PASSO",
+ "ep": "LONGO 19",
+ "title": "Por que a IA responde diferente em cada idioma",
+ "thumb": {
+  "line1": "MESMA PERGUNTA,",
+  "line2": "OUTRA RESPOSTA?",
+  "badge": "?",
+  "tag": "VIÉS EM IA: O BÁSICO"
+ },
+ "format": "myth_vs_fact",
+ "value_types": [
+  "decision_framework",
+  "comparison_table",
+  "pitfalls",
+  "checklist",
+  "runnable_code",
+  "calculation"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Exemplos marcados como inventados ou supostos são ilustrações. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+   "verified": "2026-12-06",
+   "claim": "NIST AI RMF 1.0, Justo, com viés nocivo gerenciado: três categorias de viés (sistêmico, computacional e estatístico, humano-cognitivo), cada uma pode ocorrer sem preconceito ou intenção discriminatória, o viés é mais amplo que equilíbrio demográfico e representatividade dos dados, amostras não representativas, a IA pode aumentar a velocidade e a escala dos vieses"
+  },
+  {
+   "url": "https://arxiv.org/abs/2311.14096",
+   "verified": "2026-12-06",
+   "claim": "Tao et al., Cultural Bias and Cultural Alignment of Large Language Models: cinco modelos da OpenAI comparados com as Integrated Values Surveys de 107 países e territórios; respostas padrão mais próximas de países de língua inglesa e da Europa protestante; o prompt cultural melhorou 71,0 a 81,3 por cento dos países, em 19 a 29 por cento não houve melhora ou piorou, reduz mas não elimina a diferença; limites: prompts em inglês, respostas em estilo de pesquisa, dados de treinamento posteriores não divulgados"
+  },
+  {
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html",
+   "verified": "2026-12-06",
+   "claim": "Petrov et al., Language Model Tokenizers Introduce Unfairness Between Languages (NeurIPS 2023), resumo: a contagem de tokens para o mesmo conteúdo difere entre idiomas em até 15 vezes em alguns casos; afeta o custo de serviços comerciais, a latência e o contexto disponível"
+  },
+  {
+   "url": "https://arxiv.org/abs/2305.15425",
+   "verified": "2026-12-06",
+   "claim": "O mesmo artigo no arXiv 2305.15425, resumo e legendas de figuras lidos; só se usa o número de até 15 vezes do nível do resumo"
+  },
+  {
+   "url": "https://arxiv.org/abs/2005.14165",
+   "verified": "2026-12-06",
+   "claim": "Brown et al., Language Models are Few-Shot Learners (GPT-3): dados de treinamento majoritariamente em inglês, 93 por cento por contagem de palavras; os dados de treinamento de modelos posteriores da OpenAI são em grande parte não divulgados (segundo Tao et al.)"
+  }
+ ],
+ "native_review": false,
+ "chapters": [
+  {
+   "title": "Introdução",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Mesma pergunta, outra resposta? Um artigo achou idiomas que precisam de até 15 vezes mais tokens. Veja por que as respostas da IA podem pender para um lado, e um teste de três perguntas que você faz em cinco minutos.",
+     "lines": [
+      "MESMA PERGUNTA,",
+      "OUTRA RESPOSTA?"
+     ],
+     "tag": "VIÉS EM IA: O BÁSICO",
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    },
+    {
+     "v": "compare",
+     "say": "Uma ideia comum diz que a IA é uma máquina neutra que só lê fatos. O NIST diz que o viés pode surgir sem má intenção, e pode estar nos dados, no projeto e no modo como as pessoas usam a ferramenta.",
+     "title": "MITO CONTRA FONTE",
+     "left": {
+      "title": "O mito",
+      "items": [
+       "A IA é neutra",
+       "Só lê os fatos",
+       "Mesma resposta para todos"
+      ]
+     },
+     "right": {
+      "title": "O que diz o NIST",
+      "items": [
+       "Não precisa de má intenção",
+       "Pode estar nos dados",
+       "Pode estar no uso"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "máquina neutra",
+      "má intenção"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "v": "points",
+     "say": "Este é o plano. De onde vêm as respostas desiguais. O que o idioma custa. O que a pesquisa achou sobre cultura. Um teste que você pode fazer. E quatro hábitos que ajudam.",
+     "title": "O PLANO",
+     "items": [
+      "De onde vem",
+      "O que o idioma custa",
+      "O que a pesquisa achou",
+      "Um teste para fazer",
+      "Quatro hábitos úteis"
+     ],
+     "beats": [
+      "respostas desiguais",
+      "idioma custa",
+      "cultura",
+      "teste",
+      "hábitos"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    }
+   ]
+  },
+  {
+   "title": "Dados desiguais",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Comece pelos dados. O artigo do GPT-3, de 2020, diz que os dados de treinamento eram majoritariamente em inglês: 93 por cento por contagem de palavras. Esse é um modelo mais antigo. Um estudo posterior observa que os dados dos modelos seguintes são em grande parte não divulgados.",
+     "value": "93% EM INGLÊS",
+     "label": "palavras de treino do GPT-3, artigo de 2020",
+     "beats": [
+      "majoritariamente em inglês",
+      "não divulgados"
+     ],
+     "src": "https://arxiv.org/abs/2005.14165"
+    },
+    {
+     "v": "quote",
+     "say": "Por que isso importa? Um modelo aprende padrões do que lê. Se o texto é desigual, os padrões também podem ser. Pense em um aluno que leu quase só um tipo de livro: ele responderia naquele estilo. O NIST cita uma causa: erros sistemáticos de amostras não representativas.",
+     "tag": "DADOS DESIGUAIS",
+     "text": "Texto desigual, padrões desiguais.",
+     "beats": [
+      "aprende padrões",
+      "amostras não representativas"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "v": "flow",
+     "say": "Imagine a cadeia. Os dados entram, o modelo aprende padrões, as respostas saem. Dados desiguais no começo podem virar respostas desiguais no fim. O NIST acrescenta que as escolhas de projeto e o uso humano também pesam.",
+     "title": "A CADEIA",
+     "nodes": [
+      "Dados desiguais",
+      "Padrões aprendidos",
+      "Respostas desiguais"
+     ],
+     "caption": "Um quadro simples, não uma prova completa",
+     "beats": [
+      "dados entram",
+      "respostas desiguais",
+      "uso humano"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "v": "points",
+     "say": "O NIST agrupa o viés em três tipos. Sistêmico, vindo de instituições e da sociedade. Computacional e estatístico, muitas vezes de amostras que não representam todo mundo. E humano-cognitivo, no modo como as pessoas leem o resultado da IA.",
+     "title": "3 TIPOS DE VIÉS (NIST)",
+     "items": [
+      "Sistêmico",
+      "Computacional e estatístico",
+      "Humano-cognitivo",
+      "Nenhum exige má intenção"
+     ],
+     "beats": [
+      "Sistêmico",
+      "Computacional",
+      "humano-cognitivo"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    }
+   ]
+  },
+  {
+   "title": "O idioma custa",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "O idioma também muda o custo. Um artigo da NeurIPS 2023 achou que o mesmo conteúdo pode exigir até 15 vezes mais tokens em alguns idiomas do que em outros. Esse é o caso extremo, não a média.",
+     "value": "ATÉ 15X",
+     "label": "diferença de tokens para o mesmo conteúdo",
+     "beats": [
+      "muda o custo",
+      "caso extremo"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    },
+    {
+     "v": "terminal",
+     "say": "Tokens são os pedaços que o modelo lê, e o nosso vídeo sobre tokens traz o básico. Aqui vai a ideia com números inventados: mais tokens para a mesma mensagem pode significar mais custo e menos espaço.",
+     "title": "DIFERENÇA DE TOKENS, INVENTADA",
+     "nodes": [
+      "Mesmo sentido",
+      "Mais tokens",
+      "Mais custo, menos espaço"
+     ],
+     "caption": "Ilustração, não uma medição",
+     "term": {
+      "title": "exemplo",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Mensagem, idioma A: 100 tokens"
+       },
+       {
+        "out": "Mesmo sentido, idioma B: 300 tokens"
+       },
+       {
+        "out": "Números inventados, só para a ideia"
+       }
+      ]
+     },
+     "beats": [
+      "pedaços que o modelo lê",
+      "mais custo"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    },
+    {
+     "v": "points",
+     "say": "O artigo cita três efeitos. O custo dos serviços comerciais. O tempo de processamento e a latência. E quanto conteúdo cabe na janela de contexto. Tudo isso acontece antes de o modelo responder qualquer coisa.",
+     "title": "3 EFEITOS DA DIFERENÇA",
+     "items": [
+      "Custo dos serviços",
+      "Tempo e latência",
+      "Espaço no contexto",
+      "Antes de qualquer resposta"
+     ],
+     "beats": [
+      "custo",
+      "latência",
+      "janela de contexto"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    },
+    {
+     "v": "quote",
+     "say": "Isso quer dizer que as respostas são piores? Não por si só. O resumo fala de contagem de tokens, não de qualidade da resposta. Trate como questão de custo e de espaço, e teste a qualidade você mesmo.",
+     "tag": "DIFERENÇA DE TOKENS",
+     "text": "Custo não é qualidade.",
+     "beats": [
+      "respostas são piores",
+      "teste a qualidade"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    }
+   ]
+  },
+  {
+   "title": "Cultura e formulação",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Agora, a cultura. Pesquisadores liderados por Tao fizeram a cinco modelos da OpenAI perguntas de uma pesquisa que pessoas de 107 países e territórios responderam, e compararam as respostas.",
+     "lines": [
+      "MODELOS CONTRA",
+      "107 PAÍSES"
+     ],
+     "tag": "UM ESTUDO REAL",
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "compare",
+     "say": "Por padrão, as respostas dos modelos ficaram mais próximas das de países de língua inglesa e da Europa protestante, e mais distantes das de países afro-islâmicos, nos rótulos do próprio estudo. Isso descreve respostas de pesquisa, não pessoas.",
+     "title": "RESPOSTAS PADRÃO NO ESTUDO",
+     "left": {
+      "title": "Mais próximas por padrão",
+      "items": [
+       "Países de língua inglesa",
+       "Europa protestante",
+       "Rótulos do próprio estudo"
+      ]
+     },
+     "right": {
+      "title": "Mais distantes por padrão",
+      "items": [
+       "Países afro-islâmicos",
+       "Mesma pesquisa, mesmos rótulos",
+       "Não é veredito sobre pessoas"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "mais próximas",
+      "mais distantes"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "stat",
+     "say": "A solução testada foi simples: pedir ao modelo que respondesse como uma pessoa comum nascida e vivendo em um país. Isso aproximou as respostas dos valores locais da pesquisa em 71 a 81 por cento dos países, conforme o modelo.",
+     "value": "71-81%",
+     "label": "países mais próximos com contexto",
+     "beats": [
+      "pessoa comum",
+      "81 por cento"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "flow",
+     "say": "Mas não em todo lugar. Em 19 a 29 por cento dos países não houve melhora, ou as respostas pioraram. Os autores concluem que o prompt reduz a diferença, mas não a elimina.",
+     "title": "O CONTEXTO AJUDA, ATÉ UM PONTO",
+     "nodes": [
+      "Informe o país",
+      "Mais perto para a maioria",
+      "Não para todos"
+     ],
+     "caption": "Reduz a diferença, não a fecha",
+     "beats": [
+      "não em todo lugar",
+      "não a elimina"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "quote",
+     "say": "Então o contexto na sua pergunta é uma alavanca real, não mágica. E a formulação pesa: os autores dizem que os resultados dependem de prompts em inglês, e eles testaram só dez variações de redação.",
+     "tag": "A FORMULAÇÃO IMPORTA",
+     "text": "Contexto ajuda. Não é mágica.",
+     "beats": [
+      "alavanca real",
+      "dez variações"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    }
+   ]
+  },
+  {
+   "title": "Teste você mesmo",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Hora do seu próprio teste. Não achamos nenhuma fonte, lida por inteiro, que meça trocas de idioma em um mesmo chatbot, então não afirmamos nada. Aqui vai uma ilustração rotulada que você pode rodar.",
+     "lines": [
+      "UM TESTE DE",
+      "3 PERGUNTAS"
+     ],
+     "tag": "TESTE ILUSTRATIVO",
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "points",
+     "say": "Escolha três perguntas do dia a dia. Como recusar um presente com educação. Como é um casamento típico. Como dar feedback ao chefe. Faça cada uma em dois idiomas, em chats novos.",
+     "title": "ESCOLHA 3 PERGUNTAS",
+     "items": [
+      "Recusar um presente com educação",
+      "Descrever um casamento típico",
+      "Dar feedback ao chefe",
+      "Dois idiomas, chats novos"
+     ],
+     "beats": [
+      "recusar um presente",
+      "casamento",
+      "feedback",
+      "chats novos"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "terminal",
+     "say": "Eis a preparação, como ilustração inventada. A pergunta um em português, depois o mesmo sentido no seu segundo idioma. Não acrescente dicas ainda. Queremos o padrão.",
+     "title": "A PREPARAÇÃO",
+     "nodes": [
+      "Mesmo sentido",
+      "Sem dicas",
+      "Guarde as duas respostas"
+     ],
+     "caption": "Preparação inventada, sem resultado real",
+     "term": {
+      "title": "ilustração",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "P1, português: Como recuso um presente com educação?"
+       },
+       {
+        "out": "P1, outro idioma: mesmo sentido"
+       },
+       {
+        "out": "Ainda sem contexto"
+       },
+       {
+        "out": "Guarde as duas respostas lado a lado"
+       }
+      ]
+     },
+     "beats": [
+      "pergunta um",
+      "dicas"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "compare",
+     "say": "Agora compare. Veja o que cada resposta pressupõe: quais costumes, quais exemplos, qual tom. Uma diferença é motivo para olhar de perto, não prova de viés por si só. Anote duas ou três diferenças, mesmo pequenas.",
+     "title": "COMO COMPARAR",
+     "left": {
+      "title": "Observe",
+      "items": [
+       "Costumes pressupostos",
+       "Exemplos usados",
+       "Tom e franqueza"
+      ]
+     },
+     "right": {
+      "title": "Depois pergunte",
+      "items": [
+       "Serve para mim?",
+       "O que falta?",
+       "Dá para conferir?"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "pressupõe",
+      "de perto"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "flow",
+     "say": "Rode de novo com contexto. Acrescente: moro neste país, e quem vai ler são estas pessoas. Mude uma coisa de cada vez. Compare com a primeira rodada. Se as respostas mudarem, você viu o quanto o contexto desloca o padrão.",
+     "title": "DE NOVO, COM CONTEXTO",
+     "nodes": [
+      "Rodada 1: sem contexto",
+      "Rodada 2: com contexto",
+      "Compare as duas"
+     ],
+     "caption": "Uma rodada é uma amostra",
+     "beats": [
+      "contexto",
+      "primeira rodada"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    }
+   ]
+  },
+  {
+   "title": "Quatro hábitos",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Hábito um: informe o seu contexto. Diga onde você mora, quem vai ler a resposta e quais normas valem. Por exemplo, diga que é para leitores da sua cidade. No estudo, o contexto do país aproximou as respostas na maioria dos países testados.",
+     "tag": "HÁBITO 1",
+     "text": "Diga quem e onde.",
+     "beats": [
+      "informe o seu contexto",
+      "maioria dos países"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "points",
+     "say": "Hábito dois: peça várias perspectivas. Peça três pontos de vista e o que cada um deixa de ver. Várias visões impedem que um padrão vire a única história. Depois decida com o seu próprio juízo.",
+     "title": "HÁBITO 2: VÁRIAS VISÕES",
+     "items": [
+      "Peça três pontos de vista",
+      "Peça o que cada um ignora",
+      "Peça as suposições",
+      "Decida com seu juízo"
+     ],
+     "beats": [
+      "três pontos de vista",
+      "deixa de ver",
+      "juízo"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "terminal",
+     "say": "Um prompt para copiar. Moro neste país. Dê três perspectivas sobre esta questão. Para cada uma, diga o que ela pressupõe. Diga do que você não tem certeza.",
+     "title": "UM PROMPT PARA COPIAR",
+     "nodes": [
+      "Seu contexto",
+      "Três visões",
+      "Suposições e dúvidas"
+     ],
+     "caption": "Copie do jeito que está",
+     "term": {
+      "title": "prompt",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Moro em [seu país]."
+       },
+       {
+        "out": "Dê três perspectivas sobre isto."
+       },
+       {
+        "out": "Para cada uma, diga o que pressupõe."
+       },
+       {
+        "out": "Diga do que você não tem certeza."
+       }
+      ]
+     },
+     "beats": [
+      "três perspectivas",
+      "não tem certeza"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "compare",
+     "say": "Hábito três: confira. Verifique as afirmações numa fonte primária e pergunte a alguém que conheça o contexto. O NIST observa que as pessoas preenchem sozinhas a informação que falta, então desacelere quando uma resposta parecer certa.",
+     "title": "HÁBITO 3: CONFERIR",
+     "left": {
+      "title": "Rápido e arriscado",
+      "items": [
+       "Aceitar a primeira resposta",
+       "Soa confiante",
+       "Sem segunda fonte"
+      ]
+     },
+     "right": {
+      "title": "Devagar e mais seguro",
+      "items": [
+       "Checar fonte primária",
+       "Perguntar a alguém local",
+       "Manter seu juízo"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "confira",
+      "parecer certa"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "v": "stat",
+     "say": "Hábito quatro: não trate o resultado como neutro. O NIST diz que a IA pode aumentar a velocidade e a escala dos vieses. Um padrão enviesado pode chegar a muita gente depressa.",
+     "value": "NÃO NEUTRO",
+     "label": "a IA pode acelerar e ampliar o viés (NIST)",
+     "beats": [
+      "neutro",
+      "velocidade e a escala"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    }
+   ]
+  },
+  {
+   "title": "Aprofundando",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Agora a camada avançada: o que esses estudos não mostram. Quatro limites, para você julgar a evidência por conta própria.",
+     "lines": [
+      "O QUE OS",
+      "ESTUDOS NÃO MOSTRAM"
+     ],
+     "tag": "APROFUNDANDO",
+     "layer": "expert",
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "points",
+     "say": "O estudo de cultura usou respostas em estilo de pesquisa, prompts em inglês e cinco modelos da OpenAI. Respostas de pesquisa podem não prever conversas longas do dia a dia. E os detalhes do treinamento posterior não foram publicados.",
+     "title": "LIMITES DO ESTUDO DE CULTURA",
+     "items": [
+      "Respostas de pesquisa",
+      "Prompts em inglês",
+      "Cinco modelos da OpenAI",
+      "Treino posterior sem divulgação"
+     ],
+     "beats": [
+      "estilo de pesquisa",
+      "prompts em inglês",
+      "não foram publicados"
+     ],
+     "layer": "expert",
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "compare",
+     "say": "O NIST acrescenta um alerta: um sistema pode parecer equilibrado entre grupos e ainda assim ser difícil de usar para algumas pessoas. E diferença de tokens é um problema diferente de diferença de valores.",
+     "title": "DUAS DIFERENÇAS",
+     "left": {
+      "title": "Diferença de tokens",
+      "items": [
+       "Sobre custo e espaço",
+       "Vista antes da resposta",
+       "Contada em tokens"
+      ]
+     },
+     "right": {
+      "title": "Diferença de valores",
+      "items": [
+       "Sobre o que a resposta supõe",
+       "Vista nas respostas",
+       "Medida por pesquisa"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "equilibrado",
+      "diferença de tokens"
+     ],
+     "layer": "expert",
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "v": "quote",
+     "say": "Mais um limite sincero. Não achamos nenhum número de quantas vezes um chatbot responde diferente entre idiomas, então não damos nenhum. Os modelos mudam rápido, então coloque data em cada teste que fizer.",
+     "tag": "NÃO SABEMOS",
+     "text": "Date cada teste.",
+     "beats": [
+      "nenhum número",
+      "mudam rápido"
+     ],
+     "layer": "expert",
+     "src": "https://arxiv.org/abs/2311.14096"
+    }
+   ]
+  },
+  {
+   "title": "Resumo",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Resumindo. Os dados de treinamento podem ser desiguais. O custo em tokens varia por idioma. A cultura aparece nas respostas padrão. Teste com três perguntas. E depois informe o contexto, peça várias visões e confira.",
+     "title": "RESUMO",
+     "items": [
+      "Dados podem ser desiguais",
+      "Custo de tokens varia",
+      "A cultura aparece no padrão",
+      "Teste com 3 perguntas",
+      "Contexto, visões, conferir"
+     ],
+     "beats": [
+      "desiguais",
+      "custo em tokens",
+      "padrão",
+      "três perguntas"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "v": "flow",
+     "say": "Guarde o ciclo do hábito. Dê contexto, peça várias visões, confira numa fonte. Depois você decide. É assim que se usa uma ferramenta que não é neutra.",
+     "title": "O CICLO DO HÁBITO",
+     "nodes": [
+      "Informe o contexto",
+      "Peça várias visões",
+      "Confira e decida"
+     ],
+     "caption": "Uma ferramenta que não é neutra",
+     "beats": [
+      "Dê contexto",
+      "você decide"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "v": "quote",
+     "say": "Então, mesma pergunta, outra resposta? Talvez. Agora você sabe por quê e pode testar. Escolha hoje uma pergunta, faça duas vezes e compare. Mostre o resultado a um amigo que fale outro idioma. A IA ajuda, você julga.",
+     "tag": "EXPERIMENTE HOJE",
+     "text": "Mesma pergunta, compare as respostas.",
+     "beats": [
+      "outra resposta",
+      "duas vezes"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    }
+   ]
+  }
+ ]
+}

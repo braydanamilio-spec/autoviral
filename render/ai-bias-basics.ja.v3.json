@@ -1,0 +1,163 @@
+{
+  "outro": {
+    "takeaway": "状況を伝え、複数の見方を聞き、確かめる。",
+    "action": "1つの質問を2回聞いて、比べる。",
+    "next": "AIのファクトチェック"
+  },
+  "lang": "ja",
+  "voice": "Kyoko",
+  "series": "一歩ずつわかるAI",
+  "ep": "第19回",
+  "title": "AIは中立？",
+  "steps": [
+    "質問",
+    "偏り",
+    "テスト",
+    "3つの習慣"
+  ],
+  "scenes": [
+    {
+      "v": "hook",
+      "step": 0,
+      "lines": [
+        "AIは中立？",
+        "107の国で検証"
+      ],
+      "say": "AIは中立？5モデル、107の国。",
+      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+      "v": "stamp",
+      "step": 1,
+      "word": "中立ではない",
+      "sub": "偏りに悪意は要らない",
+      "say": "そうとは限りません。NISTは、悪意がなくても偏りは生まれると述べています。",
+      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+      "v": "checklist",
+      "step": 3,
+      "show": 1,
+      "title": "3つの習慣",
+      "items": [
+        "状況を伝える",
+        "複数の見方を聞く",
+        "答えを確かめる"
+      ],
+      "sub": "習慣1",
+      "say": "1つ目、状況を伝える。",
+      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+      "v": "vis",
+      "step": 1,
+      "say": "研究者は、5つのモデルに107の国の調査の質問をしました。国を伝えると、改善しました。",
+      "sub": "実際の研究",
+      "caption": "状況を足す",
+      "tone": "yellow",
+      "visual": {
+        "kind": "terminal",
+        "cwd": "~",
+        "lines": [
+          {
+            "cmd": "追加：私はこの国に住んでいます"
+          },
+          {
+            "out": "答えが近づいた ✓"
+          }
+        ]
+      },
+      "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+      "v": "checklist",
+      "step": 3,
+      "show": 2,
+      "title": "3つの習慣",
+      "items": [
+        "状況を伝える",
+        "複数の見方を聞く",
+        "答えを確かめる"
+      ],
+      "sub": "習慣2",
+      "say": "2つ目、複数の見方を聞く。",
+      "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+      "v": "big",
+      "step": 2,
+      "value": "71〜81%",
+      "label": "状況で近づいた国",
+      "sub": "効くが、万能ではない",
+      "say": "国の状況を伝えると、71から81パーセントの国で、答えが近づきました。全部ではありません。",
+      "src": "https://arxiv.org/abs/2311.14096",
+      "layer": "expert"
+    },
+    {
+      "v": "checklist",
+      "step": 3,
+      "show": 3,
+      "title": "3つの習慣",
+      "items": [
+        "状況を伝える",
+        "複数の見方を聞く",
+        "答えを確かめる"
+      ],
+      "sub": "習慣3",
+      "say": "3つ目、確かめる。中立だと思い込まない。",
+      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+      "layer": "expert"
+    },
+    {
+      "v": "recap",
+      "step": 4,
+      "title": "まとめ",
+      "items": [
+        "状況を伝える",
+        "複数の見方",
+        "確かめる"
+      ],
+      "sub": "まとめ",
+      "say": "まとめ。状況、複数の見方、確認。",
+      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+      "v": "next",
+      "step": 4,
+      "title": "試してみよう",
+      "hint": "1つの質問を2回聞く",
+      "sub": "次回：AIのファクトチェック",
+      "say": "AIは中立か。そうとは限りません。5つのモデル、107の国。今日、1つの質問を2回聞いて、試してみてください。",
+      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    }
+  ],
+  "format": "mistakes",
+  "value_types": [
+    "runnable_code",
+    "pitfalls",
+    "analysis"
+  ],
+  "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+  "sources": [
+    {
+      "url": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+      "verified": "2026-12-06",
+      "claim": "NIST AI RMF 1.0, Fair with harmful bias managed: three bias categories (systemic, computational and statistical, human-cognitive), each can occur without prejudice or discriminatory intent, bias is broader than demographic balance and data representativeness, non-representative samples, AI can increase the speed and scale of biases"
+    },
+    {
+      "url": "https://arxiv.org/abs/2311.14096",
+      "verified": "2026-12-06",
+      "claim": "Tao et al., Cultural Bias and Cultural Alignment of Large Language Models: five OpenAI models vs Integrated Values Surveys of 107 countries and territories; default answers closest to English-speaking and Protestant European countries; cultural prompting improved 71.0 to 81.3 percent of countries, 19 to 29 percent no improvement or worse, reduces but does not eliminate the gap; limits: English prompts, survey-style answers, later training data undisclosed"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html",
+      "verified": "2026-12-06",
+      "claim": "Petrov et al., Language Model Tokenizers Introduce Unfairness Between Languages (NeurIPS 2023), abstract: token counts for the same content differ across languages by up to 15 times in some cases; affects cost of commercial services, latency and context available"
+    }
+  ],
+  "native_review": false,
+  "style": {
+    "hook": "hookq",
+    "theme": "neon"
+  }
+}

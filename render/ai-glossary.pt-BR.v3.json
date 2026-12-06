@@ -1,0 +1,163 @@
+{
+ "outro": {
+  "takeaway": "Treina, ajusta, responde.",
+  "action": "Diga a um amigo qual é qual.",
+  "next": "Janelas de contexto"
+ },
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA PASSO A PASSO",
+ "ep": "EP 16",
+ "title": "3 palavras de IA que todo mundo confunde",
+ "steps": [
+  "TREINAR",
+  "AJUSTAR",
+  "RESPONDER",
+  "3 PALAVRAS"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "3 palavras de IA",
+    "que todo mundo confunde."
+   ],
+   "say": "3 palavras de IA que todo mundo confunde. Qual é qual?",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "3 TRABALHOS",
+   "sub": "aprender, adaptar, responder",
+   "say": "São três trabalhos diferentes. Aprender, adaptar, responder.",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "sub": "Definição do glossário",
+   "caption": "TREINAMENTO = APRENDER",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "treinamento"
+     },
+     {
+      "out": "lê exemplos, ajusta parâmetros ✓"
+     }
+    ]
+   },
+   "say": "Treinamento: um modelo lê exemplos e ajusta os parâmetros aos poucos.",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "sub": "Definição do glossário",
+   "caption": "AJUSTE FINO = ADAPTAR",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "ajuste fino"
+     },
+     {
+      "out": "segunda passada, uma tarefa ✓"
+     }
+    ]
+   },
+   "say": "Ajuste fino: uma segunda passada de treinamento num modelo pré-treinado, para uma tarefa específica.",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "PARÂMETROS",
+   "label": "treino e ajuste fino mudam",
+   "sub": "O prompt não mexe neles",
+   "say": "O prompt deixa os parâmetros em paz. Treinamento e ajuste fino mudam os parâmetros.",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "sub": "Definição do glossário",
+   "caption": "INFERÊNCIA = RESPONDER",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "inferência"
+     },
+     {
+      "out": "modelo treinado responde ao prompt ✓"
+     }
+    ]
+   },
+   "say": "Inferência: usar o modelo treinado para gerar uma resposta ao seu prompt.",
+   "src": "https://developers.google.com/machine-learning/glossary",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMO",
+   "items": [
+    "Treinamento: aprende",
+    "Ajuste fino: adapta",
+    "Inferência: responde"
+   ],
+   "sub": "Resumo",
+   "say": "Em resumo: treinamento aprende, ajuste fino adapta, inferência responde.",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "EXPERIMENTE",
+   "hint": "Diga a um amigo qual é qual",
+   "sub": "Próximo: janelas de contexto",
+   "say": "Agora você não confunde mais essas 3 palavras. Experimente hoje: diga a um amigo qual é qual.",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  }
+ ],
+ "format": "glossary",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Exemplos marcados como inventados ou supostos são ilustrações. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/glossary",
+   "verified": "2026-12-06",
+   "claim": "Glossário de Machine Learning do Google: token (unidade atômica; palavra, caractere ou subpalavra; dogs like cats = 3 tokens de palavra; bike fish = 9 tokens de caractere), prompt (qualquer texto de entrada para condicionar um LLM; de uma frase a um romance; pergunta, instrução, exemplo, papel, entrada parcial), janela de contexto (número de tokens que um modelo processa em um prompt), modelo (parâmetros e estrutura; pode ser salvo, restaurado, copiado), parâmetro (pesos e vieses aprendidos no treinamento), treinamento (lê exemplos, ajusta os parâmetros aos poucos, cada exemplo de poucas vezes a bilhões de vezes), inferência (usar um modelo treinado para gerar uma resposta a um prompt; sentido diferente em estatística), alucinação (saída plausível, mas factualmente incorreta), vetor de embedding (lista de números; itens parecidos têm números parecidos; 73.000 espécies de árvores; muda a cada novo treinamento), ajuste fino (segunda passagem específica para uma tarefa sobre um modelo pré-treinado; centenas ou milhares de exemplos), agente (software que raciocina, planeja e executa ações para o usuário; outro sentido em aprendizado por reforço), RAG (ancoragem com conhecimento recuperado depois do treinamento; quatro motivações)"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+   "verified": "2026-12-06",
+   "claim": "Glossário da Anthropic: a janela de contexto é a memória de trabalho do modelo, distinta do corpus de treinamento; tokens são as menores unidades (palavras, subpalavras, caracteres, bytes); pré-treinamento em um grande corpus sem rótulos para prever a próxima palavra; o ajuste fino é treinamento adicional de um modelo pré-treinado; o RAG recupera dados em tempo de execução e os passa para a janela de contexto"
+  },
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+   "verified": "2026-12-06",
+   "claim": "Curso intensivo de ML do Google, ajuste fino, destilação e engenharia de prompt: o ajuste fino treina um LLM de base com dados de uma tarefa e mantém o tamanho original do modelo; a engenharia de prompt personaliza a saída com exemplos ou instruções sem mudar os parâmetros do modelo"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

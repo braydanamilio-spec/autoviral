@@ -1,0 +1,205 @@
+{
+ "outro": {
+  "takeaway": "Eine Datei, eine Lizenz, ein WLAN-Test.",
+  "action": "Lies heute die Lizenzseite eines Programms.",
+  "next": "Modell wählen"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 15",
+ "title": "KI-Chat ohne WLAN?",
+ "steps": [
+  "WLAN",
+  "DATEI",
+  "PRÜFEN",
+  "3 SCHRITTE"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "KI-Chat",
+    "ohne WLAN?"
+   ],
+   "say": "Chattet eine KI ohne WLAN? Ja, aber nur manche Setups.",
+   "src": "https://lmstudio.ai/docs/app/offline"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "EINE DATEI",
+   "sub": "das Modell liegt auf deiner Platte",
+   "say": "Ein lokales Modell ist eine Datei auf deiner Festplatte. Dein Rechner rechnet selbst.",
+   "src": "https://lmstudio.ai/docs/app/basics"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 SCHRITTE",
+   "items": [
+    "Modelldatei holen",
+    "Lizenz, Speicher prüfen",
+    "Mit WLAN aus testen"
+   ],
+   "sub": "Schritt 1",
+   "say": "Eins: Hol dir eine Modelldatei, aus der Doku eines Programms.",
+   "src": "https://lmstudio.ai/docs/app/basics"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Ein erfundenes Beispiel: Ein Befehl nennt ein ausgedachtes Modell und öffnet einen Chat.",
+   "sub": "Nur ein Beispiel",
+   "caption": "AUSGEDACHTES MODELL",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "starte beispiel-modell"
+     },
+     {
+      "out": "Hallo! (Beispiel) ✓"
+     }
+    ]
+   },
+   "src": "https://docs.ollama.com/quickstart"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 SCHRITTE",
+   "items": [
+    "Modelldatei holen",
+    "Lizenz, Speicher prüfen",
+    "Mit WLAN aus testen"
+   ],
+   "sub": "Schritt 2",
+   "say": "Zwei: Prüfe vorher Lizenz und Arbeitsspeicher.",
+   "src": "https://lmstudio.ai/docs/app/basics"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Achte auf den Modus. Ein Cloud-Modell läuft nicht auf deinem Rechner. Wähle ein lokales.",
+   "sub": "Setup-Hinweise lesen",
+   "caption": "CLOUD: NICHT LOKAL",
+   "tone": "red",
+   "layer": "expert",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Modus: Cloud"
+     },
+     {
+      "out": "Nicht auf deinem Rechner ✗"
+     }
+    ]
+   },
+   "src": "https://docs.ollama.com/"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 SCHRITTE",
+   "items": [
+    "Modelldatei holen",
+    "Lizenz, Speicher prüfen",
+    "Mit WLAN aus testen"
+   ],
+   "sub": "Schritt 3",
+   "say": "Drei: Schalte das WLAN aus und teste es.",
+   "layer": "expert",
+   "src": "https://lmstudio.ai/docs/app/offline"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "WLAN AUS",
+   "label": "und es antwortet noch",
+   "sub": "Der einfache Test",
+   "say": "WLAN aus, und es antwortet weiter. Das ist der Test.",
+   "layer": "expert",
+   "src": "https://lmstudio.ai/docs/app/offline"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "Ein Modell ist eine Datei",
+    "Lizenz, Speicher prüfen",
+    "Mit WLAN aus testen"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz: eine Datei, ein Lizenz-Check, ein WLAN-Test.",
+   "src": "https://lmstudio.ai/docs/app/basics"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PROBIER ES",
+   "hint": "Lizenzseite eines Programms lesen",
+   "sub": "Nächstes Mal: Modell wählen",
+   "say": "Also, WLAN aus? Probier es: Lies heute die Lizenzseite eines Programms.",
+   "src": "https://lmstudio.ai/docs/app/offline"
+  }
+ ],
+ "format": "comparison",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als erfunden oder angenommen markierte Beispiele dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://docs.ollama.com/quickstart",
+   "verified": "2026-12-06",
+   "claim": "Ollama-Schnellstart: Download für macOS, Windows oder Linux; Cloud-Modelle brauchen Anmeldung und API-Schlüssel, lokale Modelle keinen API-Schlüssel; die Download-Größe lokaler Modelle steht neben dem Befehl; empfohlen wird Video- oder einheitlicher Speicher, größerer Kontext braucht mehr Speicher, bei weniger VRAM kann der Arbeitsspeicher genutzt werden, aber langsamer; ollama run lädt ein Modell herunter und startet einen Chat auf dem eigenen Rechner, /bye beendet"
+  },
+  {
+   "url": "https://docs.ollama.com/",
+   "verified": "2026-12-06",
+   "claim": "Startseite der Ollama-Dokumentation: Cloud-Modelle laufen ohne lokale GPU; bei lokalen Modellen lädt man Ollama herunter und führt ein Modell auf dem eigenen Rechner aus; die Seite macht keine Aussage zum Datenschutz"
+  },
+  {
+   "url": "https://github.com/ollama/ollama/blob/main/LICENSE",
+   "verified": "2026-12-06",
+   "claim": "LICENSE-Datei des Ollama-Repositorys: MIT-Lizenz, Copyright Ollama (gilt für die Software, nicht für die Lizenzen einzelner Modelle)"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/offline",
+   "verified": "2026-12-06",
+   "claim": "LM-Studio-Seite zum Offline-Betrieb: arbeitet vollständig offline, sobald die Modelldateien geladen sind; nichts, was man im Chat mit heruntergeladenen Modellen eingibt, verlässt das Gerät; Dokumente und lokaler Server bleiben lokal; Modellsuche, Download von Modellen und Laufzeiten sowie Update-Prüfung brauchen das Netz"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/basics",
+   "verified": "2026-12-06",
+   "claim": "LM-Studio-Einstiegsseite: Verschiedene Modelle erscheinen unter verschiedenen Lizenzen mit unterschiedlicher Offenheit; lokal braucht man die Gewichte, oft eine oder mehrere Dateien; Laden reserviert Arbeitsspeicher für Gewichte und Parameter; Reiter „Discover“ lädt herunter, Reiter „Chat“ lädt das Modell"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/system-requirements",
+   "verified": "2026-12-06",
+   "claim": "Systemanforderungen von LM Studio: Anforderungen je Betriebssystem prüfen; Rechner mit wenig Speicher sollten bei kleineren Modellen und mäßigen Kontextgrößen bleiben"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/basics/download-model",
+   "verified": "2026-12-06",
+   "claim": "LM-Studio-Seite zum Modell-Download: Die Download-Optionen sind dasselbe Modell in verschiedenen Quantisierungsstufen; Quantisierung komprimiert Modelldateien und senkt die Qualität in gewissem Maß"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

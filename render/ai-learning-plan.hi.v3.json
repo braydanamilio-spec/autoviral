@@ -1,0 +1,190 @@
+{
+ "outro": {
+  "takeaway": "पूछें, जाँचें, लिखें।",
+  "action": "आज दिन एक करें।",
+  "next": "AI शब्दावली"
+ },
+ "lang": "hi",
+ "voice": "Lekha",
+ "series": "AI कदम दर कदम",
+ "ep": "एपिसोड 15",
+ "title": "रोज़ 15 मिनट में AI सीखें?",
+ "steps": [
+  "प्लान",
+  "आदत",
+  "जाँच",
+  "3 क़दम"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "15 मिनट रोज़,",
+    "क्या AI आ जाएगा?"
+   ],
+   "say": "क्या रोज़ 15 मिनट में AI सीखा जा सकता है?",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "15 मिनट",
+   "sub": "पूछें, जाँचें, लिखें",
+   "say": "इसे तीन में बाँटिए: पाँच मिनट पूछना, पाँच जाँचना, पाँच नोट लिखना।",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 क़दम",
+   "items": [
+    "एक सवाल पूछें",
+    "एक जवाब जाँचें",
+    "एक नोट लिखें"
+   ],
+   "sub": "क़दम 1",
+   "say": "एक: AI से एक छोटा सवाल पूछिए।",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "उदाहरण: पूछिए कि टोकन क्या है, फिर जवाब को असली स्रोत में जाँचिए।",
+   "sub": "एक गढ़ा उदाहरण",
+   "caption": "पूछें और जाँचें",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "पूछा: टोकन क्या है?"
+     },
+     {
+      "out": "दस्तावेज़ों में जाँचा"
+     }
+    ]
+   },
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 क़दम",
+   "items": [
+    "एक सवाल पूछें",
+    "एक जवाब जाँचें",
+    "एक नोट लिखें"
+   ],
+   "sub": "क़दम 2",
+   "say": "दो: जवाब को ऐसे स्रोत में जाँचिए जिसे आप खोल सकें।",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "खोलने लायक़ स्रोत नहीं? तो जवाब अनजाँचा ही रहेगा।",
+   "sub": "एक गढ़ा उदाहरण",
+   "caption": "स्रोत नहीं: अनजाँचा",
+   "tone": "red",
+   "layer": "expert",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "AI: एक अध्ययन कहता है"
+     },
+     {
+      "out": "कोई पन्ना नहीं खुला"
+     }
+    ]
+   },
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 क़दम",
+   "items": [
+    "एक सवाल पूछें",
+    "एक जवाब जाँचें",
+    "एक नोट लिखें"
+   ],
+   "sub": "क़दम 3",
+   "say": "तीन: एक नोट लिखिए, अपने शब्दों में।",
+   "layer": "expert",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "15-20 मिनट",
+   "label": "रोज़ नोट्स पर, एक मिसाल",
+   "sub": "विश्वविद्यालय का लर्निंग सेंटर",
+   "say": "एक विश्वविद्यालय का लर्निंग सेंटर रोज़ 15 से 20 मिनट की मिसाल देता है।",
+   "layer": "expert",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "सार",
+   "items": [
+    "छोटा पूछें",
+    "जाँचें",
+    "नोट लिखें"
+   ],
+   "sub": "सार",
+   "say": "सार: पूछिए, जाँचिए, लिखिए।",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "आज़माएँ",
+   "hint": "आज दिन एक करें",
+   "sub": "अगला: AI शब्दावली",
+   "say": "क्या 15 मिनट रोज़ से AI आ सकता है? आज़माइए: आज दिन एक कीजिए।",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "इस वीडियो में AI से बनी आवाज़ और कोड से बने दृश्य हैं; तथ्य दिए गए स्रोतों से जाँचे गए। गढ़े या माने गए उदाहरण केवल समझाने के लिए हैं। इस स्क्रिप्ट की अभी किसी मूल हिन्दी भाषी ने समीक्षा नहीं की है।",
+ "sources": [
+  {
+   "url": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+   "verified": "2026-12-06",
+   "claim": "UNC लर्निंग सेंटर, Studying 101: अंतराल देकर पढ़ना सबसे असरदार रणनीतियों में है; एक-दो मैराथन सत्रों की जगह दिनों और हफ़्तों में कई छोटे सत्र; क्लास-नोट्स पर रोज़ 15 से 20 मिनट की मिसाल; 30 या 45 मिनट के गहन स्व-परीक्षण सत्र; छोटे सत्र लंबे सत्रों से बेहतर; जो नहीं आता उसी पर ख़ुद को परखें"
+  },
+  {
+   "url": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "verified": "2026-12-06",
+   "claim": "Learning Scientists, रिट्रीवल प्रैक्टिस: सामग्री देखे बिना याद से निकालना; रिट्रीवल के लिए थोड़ा भूलना ज़रूरी है; नोट्स दोबारा पढ़ने से बेहतर; बाद में नोट्स देखकर ग़लतियाँ सुधारें और कमी भरें; बाद में फिर याद करें तो आसान होता है; जो जानते हैं वह सब लिखें या बनाएँ"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Claude की भ्रम घटाने की गाइड: \"पता नहीं\" की छूट दें, सीधे उद्धरण पर टिकें, बिना उद्धरण वाले दावे वापस लें, एक ही प्रॉम्प्ट कई बार चलाकर मिलाएँ, दिए गए दस्तावेज़ों तक सीमित रखें; तरीक़े भ्रम घटाते हैं, मिटाते नहीं, इसलिए अहम जानकारी जाँचें"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+   "verified": "2026-12-06",
+   "claim": "OpenAI हेल्प, टेम्परेरी चैट FAQ: टेम्परेरी चैट हिस्ट्री से बाहर रहती है और टेम्परेरी रहते मॉडल सुधारने में इस्तेमाल नहीं होती; सुरक्षा के लिए एक कॉपी 30 दिन तक रखी जा सकती है; एक बार सेव हो जाए तो आपकी मॉडल-सुधार सेटिंग लागू होती है"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

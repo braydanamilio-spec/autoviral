@@ -1,0 +1,163 @@
+{
+ "outro": {
+  "takeaway": "Donnez le contexte, demandez des points de vue, vérifiez.",
+  "action": "Posez une question deux fois et comparez.",
+  "next": "Vérifier les faits avec l'IA"
+ },
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉPISODE 19",
+ "title": "L'IA est-elle neutre ?",
+ "steps": [
+  "QUESTION",
+  "BIAIS",
+  "TEST",
+  "3 HABITUDES"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "L'IA est-elle neutre ?",
+    "5 modèles, 107 pays"
+   ],
+   "say": "L'IA est-elle neutre ? Cinq modèles, 107 pays.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "stamp",
+   "step": 1,
+   "word": "PAS NEUTRE",
+   "sub": "un biais sans mauvaise intention",
+   "say": "Pas tout à fait. Le NIST dit qu'un biais peut exister sans mauvaise intention.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 HABITUDES",
+   "items": [
+    "Donner le contexte",
+    "Demander plusieurs points de vue",
+    "Vérifier la réponse"
+   ],
+   "sub": "Étape 1",
+   "say": "Un : donnez votre contexte.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Des chercheurs ont posé à cinq modèles des questions d'enquête de 107 pays. Ajouter le pays comme contexte a aidé.",
+   "sub": "Une vraie étude",
+   "caption": "AJOUTER LE CONTEXTE",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Ajouter : je vis dans ce pays"
+     },
+     {
+      "out": "Réponses plus proches ✓"
+     }
+    ]
+   },
+   "src": "https://arxiv.org/abs/2311.14096"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 HABITUDES",
+   "items": [
+    "Donner le contexte",
+    "Demander plusieurs points de vue",
+    "Vérifier la réponse"
+   ],
+   "sub": "Étape 2",
+   "say": "Deux : demandez plusieurs points de vue.",
+   "src": "https://arxiv.org/abs/2311.14096"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "71-81 %",
+   "label": "des pays plus proches",
+   "sub": "Le contexte aide, pas toujours",
+   "say": "Avec le contexte du pays, les réponses se sont rapprochées pour 71 à 81 pour cent des pays. Pas pour tous.",
+   "src": "https://arxiv.org/abs/2311.14096",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 HABITUDES",
+   "items": [
+    "Donner le contexte",
+    "Demander plusieurs points de vue",
+    "Vérifier la réponse"
+   ],
+   "sub": "Étape 3",
+   "say": "Trois : vérifiez, ne croyez jamais à la neutralité.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RÉSUMÉ",
+   "items": [
+    "Donner le contexte",
+    "Plusieurs points de vue",
+    "Vérifier la réponse"
+   ],
+   "sub": "Résumé",
+   "say": "En bref : contexte, points de vue, vérification.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "À ESSAYER",
+   "hint": "Posez une question deux fois",
+   "sub": "Prochaine vidéo : vérifier les faits avec l'IA",
+   "say": "Alors, l'IA est-elle neutre ? Pas tout à fait. Cinq modèles, 107 pays. Essayez : posez une question deux fois et comparez.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+   "verified": "2026-12-06",
+   "claim": "NIST AI RMF 1.0, « Fair with harmful bias managed » : trois catégories de biais (systémique, computationnel et statistique, humain-cognitif), chacune peut exister sans préjugé ni intention discriminatoire, le biais dépasse l'équilibre démographique et la représentativité des données, échantillons non représentatifs, l'IA peut accroître la vitesse et l'échelle des biais"
+  },
+  {
+   "url": "https://arxiv.org/abs/2311.14096",
+   "verified": "2026-12-06",
+   "claim": "Tao et al., Cultural Bias and Cultural Alignment of Large Language Models : cinq modèles d'OpenAI comparés aux enquêtes Integrated Values Surveys de 107 pays et territoires ; réponses par défaut les plus proches des pays anglophones et de l'Europe protestante ; l'incitation culturelle a amélioré 71,0 à 81,3 pour cent des pays, 19 à 29 pour cent sans amélioration ou en dégradation, réduit sans éliminer l'écart ; limites : consignes en anglais, réponses de type enquête, données d'entraînement ultérieures non divulguées"
+  },
+  {
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html",
+   "verified": "2026-12-06",
+   "claim": "Petrov et al., Language Model Tokenizers Introduce Unfairness Between Languages (NeurIPS 2023), résumé : le nombre de tokens pour un même contenu diffère selon les langues jusqu'à 15 fois dans certains cas ; cela touche le coût des services commerciaux, la latence et le contexte disponible"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

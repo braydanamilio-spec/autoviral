@@ -1,0 +1,205 @@
+{
+  "outro": {
+    "takeaway": "ファイル、ライセンス、Wi-Fiテスト。",
+    "action": "ランナーのライセンスのページを読む。",
+    "next": "モデルの選び方"
+  },
+  "lang": "ja",
+  "voice": "Kyoko",
+  "series": "一歩ずつわかるAI",
+  "ep": "第15回",
+  "title": "Wi-FiなしでAIと話せる？",
+  "steps": [
+    "Wi-Fi",
+    "ファイル",
+    "確認",
+    "3ステップ"
+  ],
+  "scenes": [
+    {
+      "v": "hook",
+      "step": 0,
+      "lines": [
+        "Wi-Fiを切って",
+        "AIと話せる？"
+      ],
+      "say": "Wi-Fiなしで話せる？条件は3つ。",
+      "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+      "v": "stamp",
+      "step": 0,
+      "word": "ファイル",
+      "sub": "モデルは手元のディスクに",
+      "say": "ローカルのモデルは、自分のディスクにあるファイルです。処理も自分のパソコンです。",
+      "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+      "v": "checklist",
+      "step": 3,
+      "show": 1,
+      "title": "3ステップ",
+      "items": [
+        "モデルのファイルを取得",
+        "ライセンスとメモリを確認",
+        "Wi-Fiを切って試す"
+      ],
+      "sub": "ステップ1",
+      "say": "1つ目、公式のドキュメントから、モデルのファイルを取得。",
+      "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+      "v": "vis",
+      "step": 1,
+      "say": "架空の例です。コマンド1つで、架空のモデルを指定して、チャットが始まります。",
+      "sub": "例だけ",
+      "caption": "架空のモデル",
+      "tone": "yellow",
+      "visual": {
+        "kind": "terminal",
+        "cwd": "~",
+        "lines": [
+          {
+            "cmd": "実行 example-model"
+          },
+          {
+            "out": "こんにちは！（例）✓"
+          }
+        ]
+      },
+      "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+      "v": "checklist",
+      "step": 3,
+      "show": 2,
+      "title": "3ステップ",
+      "items": [
+        "モデルのファイルを取得",
+        "ライセンスとメモリを確認",
+        "Wi-Fiを切って試す"
+      ],
+      "sub": "ステップ2",
+      "say": "2つ目、先にライセンスとメモリを確認。",
+      "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+      "v": "vis",
+      "step": 2,
+      "say": "モードに注意。クラウドのモデルは、自分のパソコンでは動きません。ローカルを選びます。",
+      "sub": "設定の表示を読む",
+      "caption": "クラウドはローカルではない",
+      "tone": "red",
+      "layer": "expert",
+      "visual": {
+        "kind": "terminal",
+        "cwd": "~",
+        "lines": [
+          {
+            "cmd": "モード：クラウド"
+          },
+          {
+            "out": "自分のパソコンではない ✗"
+          }
+        ]
+      },
+      "src": "https://docs.ollama.com/"
+    },
+    {
+      "v": "checklist",
+      "step": 3,
+      "show": 3,
+      "title": "3ステップ",
+      "items": [
+        "モデルのファイルを取得",
+        "ライセンスとメモリを確認",
+        "Wi-Fiを切って試す"
+      ],
+      "sub": "ステップ3",
+      "say": "3つ目、Wi-Fiを切って、試す。",
+      "layer": "expert",
+      "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+      "v": "big",
+      "step": 2,
+      "value": "Wi-Fiオフ",
+      "label": "それでも会話できる",
+      "sub": "いちばん簡単なテスト",
+      "say": "Wi-Fiを切っても、会話できる。それがテストです。",
+      "layer": "expert",
+      "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+      "v": "recap",
+      "step": 4,
+      "title": "まとめ",
+      "items": [
+        "モデルはファイル",
+        "ライセンスとメモリ",
+        "Wi-Fiを切って試す"
+      ],
+      "sub": "まとめ",
+      "say": "まとめ。ファイル、ライセンスの確認、Wi-Fiテスト。",
+      "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+      "v": "next",
+      "step": 4,
+      "title": "試してみよう",
+      "hint": "ランナーのライセンスのページを読む",
+      "sub": "次回：モデルの選び方",
+      "say": "Wi-Fiなしで話せる？条件は3つ。今日、ランナーのライセンスのページを読んで、試してみてください。",
+      "src": "https://lmstudio.ai/docs/app/offline"
+    }
+  ],
+  "format": "comparison",
+  "value_types": [
+    "runnable_code",
+    "pitfalls",
+    "analysis"
+  ],
+  "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+  "sources": [
+    {
+      "url": "https://docs.ollama.com/quickstart",
+      "verified": "2026-12-06",
+      "claim": "Ollama quickstart: download for macOS, Windows or Linux; cloud models need sign-in and an API key, local models need no API key; local model download size is stated next to the command; recommended video or unified memory, larger context needs more memory, with less VRAM system RAM can be used but may be slower; ollama run downloads a model and starts a chat on your computer, /bye leaves"
+    },
+    {
+      "url": "https://docs.ollama.com/",
+      "verified": "2026-12-06",
+      "claim": "Ollama docs home: cloud models run models without a local GPU; local models download Ollama and run a model on your computer; the page makes no privacy statement"
+    },
+    {
+      "url": "https://github.com/ollama/ollama/blob/main/LICENSE",
+      "verified": "2026-12-06",
+      "claim": "Ollama repository LICENSE file: MIT License, copyright Ollama (covers the software, not the licences of individual models)"
+    },
+    {
+      "url": "https://lmstudio.ai/docs/app/offline",
+      "verified": "2026-12-06",
+      "claim": "LM Studio offline page: operates entirely offline once model files are downloaded; nothing entered when chatting with downloaded models leaves your device; documents and local server stay local; searching and downloading models, downloading runtimes and checking app updates need network"
+    },
+    {
+      "url": "https://lmstudio.ai/docs/app/basics",
+      "verified": "2026-12-06",
+      "claim": "LM Studio get-started page: different models are released under different licenses and varying degrees of openness; running locally needs the weights, often one or more files; loading a model allocates RAM for weights and parameters; Discover tab downloads, Chat tab loads"
+    },
+    {
+      "url": "https://lmstudio.ai/docs/app/system-requirements",
+      "verified": "2026-12-06",
+      "claim": "LM Studio system requirements: check per-OS requirements; low-memory machines should stick to smaller models and modest context sizes"
+    },
+    {
+      "url": "https://lmstudio.ai/docs/app/basics/download-model",
+      "verified": "2026-12-06",
+      "claim": "LM Studio download-model page: download options are the same model at different levels of quantization; quantization compresses model files and reduces quality to some degree"
+    }
+  ],
+  "native_review": false,
+  "style": {
+    "hook": "hookq",
+    "theme": "ember"
+  }
+}

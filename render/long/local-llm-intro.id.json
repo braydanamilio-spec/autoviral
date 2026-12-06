@@ -1,0 +1,638 @@
+{
+ "outro": {
+  "takeaway": "Modelnya cuma file di mesinmu.",
+  "action": "Baca dokumentasi dan lisensi satu runner hari ini.",
+  "next": "Memilih model"
+ },
+ "lang": "id",
+ "tts": "auto",
+ "series": "AI BERTAHAP",
+ "ep": "PANJANG 15",
+ "title": "Menjalankan model AI di komputermu sendiri",
+ "thumb": {
+  "line1": "AI TANPA",
+  "line2": "WIFI?",
+  "badge": "?",
+  "tag": "AI LOKAL"
+ },
+ "chapters": [
+  {
+   "title": "Pengantar",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Bisakah AI ngobrol saat WiFi-mu dimatikan? Bisa, tapi hanya pada sebagian setelan, dan ada 5 hal yang perlu kamu tahu. Hari ini kamu belajar, selangkah demi selangkah, apa artinya menjalankan model di komputer sendiri, apa ongkosnya, dan bagaimana pemula bisa memulai.",
+     "lines": [
+      "AI TANPA",
+      "WIFI?"
+     ],
+     "tag": "MODEL DI KOMPUTERMU SENDIRI",
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "compare",
+     "say": "Biasanya kamu mengetik di situs atau aplikasi, dan modelnya berjalan di mesin penyedia. Menjalankan secara lokal membaliknya. File model ada di disk-mu, dan komputermu sendiri yang bekerja, tanpa penyedia di tengah untuk langkah itu.",
+     "title": "DI MANA MODEL BERJALAN",
+     "left": {
+      "title": "Hosted",
+      "items": [
+       "Jalan di mesin mereka",
+       "Butuh internet",
+       "Mereka yang memperbarui"
+      ]
+     },
+     "right": {
+      "title": "Lokal",
+      "items": [
+       "Jalan di komputermu",
+       "File ada di disk-mu",
+       "Kamu yang memperbarui"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "situs",
+      "disk"
+     ],
+     "src": "https://docs.ollama.com/"
+    },
+    {
+     "v": "points",
+     "say": "Ini rencananya. Pertama, apa arti lokal sebenarnya. Kedua, apa yang dicakup klaim privasi. Ketiga, untung ruginya. Keempat, jalur untuk pemula. Lalu cek lisensi, batas yang jujur, dan rekap.",
+     "title": "5 PEMBERHENTIAN",
+     "items": [
+      "Apa arti lokal",
+      "Apa yang dicakup privasi",
+      "Untung dan ruginya",
+      "Jalur untuk pemula",
+      "Lisensi dan batas"
+     ],
+     "beats": [
+      "lokal",
+      "privasi",
+      "untung ruginya",
+      "pemula"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    }
+   ]
+  },
+  {
+   "title": "Apa arti lokal",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Mulai dari satu gagasan. Model itu sebuah file. Dokumentasi LM Studio bilang untuk menjalankan model secara lokal, kamu butuh akses ke bobotnya, yang biasanya dibagikan sebagai satu file atau lebih.",
+     "tag": "LANGKAH 1: FILE-NYA",
+     "text": "Modelnya adalah file.",
+     "beats": [
+      "Model itu sebuah file",
+      "bobotnya"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "flow",
+     "say": "Lalu file itu harus dimuat. Dokumentasi yang sama menjelaskan bahwa memuat berarti menyisihkan memori di RAM komputermu untuk bobot dan parameter lainnya. Tak ada memori, tak ada model. Inilah sebabnya laptop kecil dan desktop besar berperilaku sangat beda.",
+     "title": "DARI DISK KE OBROLAN",
+     "nodes": [
+      "Unduh file",
+      "Muat ke RAM",
+      "Ngobrol dengannya"
+     ],
+     "caption": "Memuat memakai memorimu",
+     "beats": [
+      "dimuat",
+      "RAM"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "terminal",
+     "say": "Ini ilustrasi yang tak berbahaya, dengan nama model rekaan. Satu perintah runner menyebut sebuah model, mengambilnya sekali, lalu membuka obrolan. Tak ada keluaran nyata di sini, dan tak ada yang diunduh.",
+     "title": "ILUSTRASI, BUKAN NYATA",
+     "nodes": [
+      "Sebut model",
+      "Ambil sekali",
+      "Buka obrolan"
+     ],
+     "caption": "Nama model fiktif, hanya contoh",
+     "beats": [
+      "rekaan",
+      "obrolan"
+     ],
+     "term": {
+      "title": "contoh",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "ollama run example-model"
+       },
+       {
+        "out": "(contoh) mengambil example-model ..."
+       },
+       {
+        "out": ">>> Sapa aku dalam satu kalimat."
+       },
+       {
+        "out": "Halo! (balasan contoh)"
+       }
+      ]
+     },
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "stat",
+     "say": "Panduan memulai Ollama menambahkan satu detail. Untuk model lokal, tak perlu kunci API. Kunci itu milik jalur cloud, yang kita bahas sebentar lagi, jadi pisahkan keduanya di kepalamu.",
+     "value": "TANPA KUNCI",
+     "label": "untuk model lokal, menurut dokumentasi",
+     "beats": [
+      "kunci API",
+      "cloud"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    }
+   ]
+  },
+  {
+   "title": "Apa yang dicakup privasi",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Sekarang klaim privasi, persis seperti yang didokumentasikan. Halaman offline LM Studio bilang tak ada yang kamu masukkan saat mengobrol dengan model terunduh yang keluar dari perangkatmu. Itu pernyataan vendor, jadi kami mengutipnya, bukan membuktikannya. Kami belum menguji lalu lintas jaringan sendiri.",
+     "tag": "LANGKAH 2: KLAIMNYA",
+     "text": "Tetap di perangkatmu.",
+     "beats": [
+      "klaim privasi",
+      "keluar dari perangkatmu"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "compare",
+     "say": "Halaman yang sama mendaftar apa yang tetap butuh internet. Mencari model, mengunduhnya beserta runtime-nya, dan memeriksa pembaruan aplikasi. Mengobrol dengan model yang sudah diunduh tidak butuh.",
+     "title": "OFFLINE VS ONLINE",
+     "left": {
+      "title": "Jalan offline",
+      "items": [
+       "Ngobrol dengan model terunduh",
+       "Ngobrol dengan dokumenmu",
+       "Menjalankan server lokal"
+      ]
+     },
+     "right": {
+      "title": "Butuh internet",
+      "items": [
+       "Mencari model",
+       "Mengunduh model, runtime",
+       "Cek pembaruan aplikasi"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Mencari model",
+      "Mengobrol"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "points",
+     "say": "Waspadai satu jebakan. Ollama juga menawarkan model cloud, yang digambarkan berjalan tanpa GPU lokal. Itu bukan komputermu. Pilih model lokal, dan baca pesan-pesan pengaturannya.",
+     "title": "CLOUD BUKAN LOKAL",
+     "items": [
+      "Cloud: tanpa GPU di rumah",
+      "Lokal: jalan di komputermu",
+      "Pilih lokal dengan sengaja",
+      "Baca pesan pengaturan"
+     ],
+     "beats": [
+      "model cloud",
+      "model lokal"
+     ],
+     "src": "https://docs.ollama.com/"
+    },
+    {
+     "v": "stat",
+     "say": "Satu catatan jujur lagi. Kami tak menemukan pernyataan privasi di halaman panduan memulai Ollama, jadi kami tak membuat klaim privasi untuknya. Cek dokumen tiap alat, dan jangan kira janji satu alat berlaku untuk yang lain.",
+     "value": "TANPA KLAIM",
+     "label": "di mana dokumentasi diam",
+     "beats": [
+      "pernyataan privasi",
+      "dokumen tiap alat"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    }
+   ]
+  },
+  {
+   "title": "Untung dan ruginya",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Untung rugi satu: ukuran. Halaman persyaratan LM Studio bilang Mac dengan memori kecil mungkin masih bisa, tapi pakailah model yang lebih kecil dan ukuran konteks yang sedang. Ukuran konteks adalah seberapa banyak teks yang bisa dipegang model sekaligus.",
+     "tag": "UNTUNG RUGI 1: UKURAN",
+     "text": "Model kecil, konteks kecil.",
+     "beats": [
+      "ukuran",
+      "model yang lebih kecil"
+     ],
+     "src": "https://lmstudio.ai/docs/app/system-requirements"
+    },
+    {
+     "v": "flow",
+     "say": "Untung rugi dua: memori. Halaman Ollama bilang jendela konteks yang lebih besar butuh lebih banyak memori. Dengan memori video yang kurang, RAM sistem bisa dipakai, tapi respons mungkin lebih lambat.",
+     "title": "APA YANG MEMAKAI MEMORI",
+     "nodes": [
+      "Bobot model",
+      "Jendela konteks",
+      "RAM dan VRAM-mu"
+     ],
+     "caption": "Memori kurang, jawaban lebih lambat",
+     "beats": [
+      "memori",
+      "lebih lambat"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "flow",
+     "say": "Untung rugi tiga: mutu. LM Studio menjelaskan pilihan unduhan adalah model yang sama pada tingkat kuantisasi berbeda. Memampatkan file membuatnya mengecil, tapi menurunkan mutu sampai batas tertentu.",
+     "title": "FILE KECIL, MUTU TURUN",
+     "nodes": [
+      "Model penuh",
+      "Dimampatkan",
+      "Lebih kecil, agak lemah"
+     ],
+     "caption": "Kuantisasi menukar mutu dengan ukuran",
+     "beats": [
+      "kuantisasi",
+      "menurunkan mutu"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics/download-model"
+    },
+    {
+     "v": "points",
+     "say": "Untung rugi empat: disk dan waktu. Model itu unduhan besar. Halaman Ollama mencantumkan ukuran unduhan di samping perintahnya, jadi cek itu, dan ruang kosongmu, sebelum mulai.",
+     "title": "SEBELUM MENGUNDUH",
+     "items": [
+      "Cek ukuran file",
+      "Cek sisa disk",
+      "Cek memorimu",
+      "Cek lisensinya"
+     ],
+     "beats": [
+      "ukuran unduhan",
+      "ruang kosong"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "quote",
+     "say": "Untung rugi lima: perawatan. Runtime diunduh terpisah, aplikasi mengecek pembaruan, dan model datang sebagai file. Layanan hosted mengurus semua ini diam-diam untukmu. Kalau lokal, kamulah yang menjaganya tetap jalan.",
+     "tag": "UNTUNG RUGI 5: PERAWATAN",
+     "text": "Kamu yang menjaganya jalan.",
+     "beats": [
+      "Runtime",
+      "menjaganya tetap jalan"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "compare",
+     "say": "Taruh berdampingan. Hosted mudah dan selalu online. Lokal memberimu kendali dan pemakaian offline, dan sebagai gantinya kamu mengurus perangkat keras dan perawatan. Menurut kami, tak ada yang menang untuk semua pekerjaan, jadi cocokkan alat dengan tugasnya.",
+     "title": "HOSTED VS LOKAL",
+     "left": {
+      "title": "Hosted unggul di",
+      "items": [
+       "Tak butuh perangkat keras",
+       "Tak ada yang dirawat",
+       "Jalan di mana saja"
+      ]
+     },
+     "right": {
+      "title": "Lokal unggul di",
+      "items": [
+       "Pemakaian offline",
+       "File di diskmu",
+       "Kamu pegang perawatan"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "berdampingan",
+      "kendali"
+     ],
+     "src": "https://docs.ollama.com/"
+    },
+    {
+     "v": "points",
+     "say": "Kapan lokal cocok? Ini pendapat kami, bukan aturan dokumentasi. Cocok saat kerja offline penting, saat kamu memang lebih suka file tertentu tak diunggah, dan saat kamu senang utak-atik. Hosted cocok kalau kamu butuh awal yang paling mudah.",
+     "title": "KAPAN LOKAL COCOK (PENDAPAT KAMI)",
+     "items": [
+      "Kerja offline penting",
+      "File lebih nyaman di rumah",
+      "Kamu suka utak-atik",
+      "Selain itu, hosted lebih mudah"
+     ],
+     "beats": [
+      "kerja offline",
+      "utak-atik"
+     ],
+     "src": "https://docs.ollama.com/"
+    }
+   ]
+  },
+  {
+   "title": "Jalur untuk pemula",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Sekarang jalur pemula. Pilih satu runner, seperti Ollama atau LM Studio. Baca dokumentasinya dulu, cek persyaratan sistem, lalu cek lisensinya. Baru setelah itu pasang apa pun. Sepuluh menit membaca menghemat berjam-jam beres-beres.",
+     "title": "SEBELUM MEMASANG",
+     "items": [
+      "Baca dokumentasi runner",
+      "Cek persyaratan sistem",
+      "Cek lisensi perangkat lunak",
+      "Cek lisensi model"
+     ],
+     "beats": [
+      "dokumentasinya",
+      "persyaratan",
+      "lisensinya"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "stat",
+     "say": "Lisensi itu dua hal yang terpisah. Kode Ollama di GitHub memakai lisensi MIT. Itu mencakup perangkat lunaknya, si runner, dan tidak lebih.",
+     "value": "MIT",
+     "label": "lisensi perangkat lunak Ollama",
+     "beats": [
+      "MIT",
+      "perangkat lunaknya"
+     ],
+     "src": "https://github.com/ollama/ollama/blob/main/LICENSE"
+    },
+    {
+     "v": "compare",
+     "say": "Modelnya punya lisensi sendiri. LM Studio mencatat bahwa model berbeda dirilis dengan lisensi berbeda, dengan tingkat keterbukaan yang bervariasi. Jadi baca keduanya, setiap kali, sebelum mengunduh apa pun.",
+     "title": "DUA LISENSI",
+     "left": {
+      "title": "Runner-nya",
+      "items": [
+       "Perangkat lunak, lisensi sendiri",
+       "Ollama: MIT",
+       "Baca file lisensinya"
+      ]
+     },
+     "right": {
+      "title": "Modelnya",
+      "items": [
+       "Bobot, lisensi terpisah",
+       "Beda tiap model",
+       "Baca sebelum memakai"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "lisensi sendiri",
+      "tingkat keterbukaan"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "flow",
+     "say": "Dengan Ollama, kamu mengunduh aplikasinya untuk macOS, Windows, atau Linux. Satu perintah run lalu mengambil model dan memulai obrolan di komputermu. Ketik slash bye untuk keluar.",
+     "title": "JALUR OLLAMA",
+     "nodes": [
+      "Unduh aplikasinya",
+      "Jalankan satu model",
+      "Ketik slash bye untuk keluar"
+     ],
+     "caption": "Dari panduan memulai resmi",
+     "beats": [
+      "mengunduh aplikasinya",
+      "slash bye"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "points",
+     "say": "Dengan LM Studio, ada tiga layar. Tab Discover mengunduh model. Tab Chat memuatnya. Lalu kamu ngobrol. Cek halaman persyaratan sistem sebelum mulai, karena di sana tercantum kebutuhan tiap sistem.",
+     "title": "JALUR LM STUDIO",
+     "items": [
+      "Tab Discover: unduh",
+      "Tab Chat: muat model",
+      "Ngobrol",
+      "Cek persyaratan dulu"
+     ],
+     "beats": [
+      "Discover",
+      "Tab Chat",
+      "persyaratan"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "quote",
+     "say": "Uji pertamamu sederhana. Setelah model terunduh, matikan WiFi, lalu ajukan pertanyaan yang jawabannya sudah kamu tahu. Kalau ia membalas, modelnya benar-benar berjalan di mesinmu.",
+     "tag": "LANGKAH 3: UJI",
+     "text": "Coba dengan WiFi mati.",
+     "beats": [
+      "matikan WiFi",
+      "sudah kamu tahu"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    }
+   ]
+  },
+  {
+   "title": "Lebih dalam",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Sekarang lapisan pakar. Apa yang bisa kami klaim, apa yang tidak, dan kesalahan apa yang menjebak pemula? Semua di sini menandai sumber mana mengatakan apa, supaya kamu bisa mengeceknya sendiri.",
+     "lines": [
+      "LEBIH DALAM:",
+      "PERCAYA, LALU CEK"
+     ],
+     "tag": "KLAIM DAN BATAS",
+     "layer": "expert",
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "compare",
+     "say": "Ini buku besar yang jujur. Dokumentasi yang kami baca mencatat obrolan offline, dokumen lokal, dan tanpa kunci API untuk model lokal. Dokumentasi itu tak memberi kecepatan, mutu, atau klaim privasi Ollama.",
+     "title": "YANG BISA KAMI KLAIM",
+     "left": {
+      "title": "Terdokumentasi",
+      "items": [
+       "LM Studio: obrolan tetap di perangkat",
+       "Model terunduh jalan offline",
+       "Ollama lokal: tanpa kunci API"
+      ]
+     },
+     "right": {
+      "title": "Tak terdokumentasi di sini",
+      "items": [
+       "Kecepatan di komputermu",
+       "Mutu dibanding hosted",
+       "Klaim privasi Ollama"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "buku besar",
+      "klaim privasi"
+     ],
+     "layer": "expert",
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "points",
+     "say": "Kesalahan yang sering kami lihat. Memilih opsi cloud tanpa sengaja. Mengambil model yang terlalu besar untuk memorimu. Melewatkan lisensi. Dan, menurut kami, memercayai semua jawaban. Model lokal pun bisa salah.",
+     "title": "4 KESALAHAN UMUM",
+     "items": [
+      "Tak sengaja pilih cloud",
+      "Model terlalu besar untuk memori",
+      "Lisensi tak pernah dibaca",
+      "Jawaban tak pernah dicek"
+     ],
+     "beats": [
+      "opsi cloud",
+      "lisensi",
+      "bisa salah"
+     ],
+     "layer": "expert",
+     "src": "https://docs.ollama.com/"
+    },
+    {
+     "v": "flow",
+     "say": "Ini cara memilih yang hati-hati, dari praktik kami sendiri. Baca batas komputermu, pilih model yang lebih kecil dulu, uji pada tugas nyatamu, dan baru setelah itu naik ke yang lebih besar. Pendapat kami: mulai kecil dan ukur.",
+     "title": "MULAI DARI YANG KECIL",
+     "nodes": [
+      "Kenali batasmu",
+      "Uji model kecil",
+      "Naik jika perlu"
+     ],
+     "caption": "Pendapat kami, bukan aturan dokumentasi",
+     "beats": [
+      "batas komputermu",
+      "mulai kecil"
+     ],
+     "layer": "expert",
+     "src": "https://lmstudio.ai/docs/app/system-requirements"
+    },
+    {
+     "v": "quote",
+     "say": "Satu batas lagi. Nama dan versi model berubah cepat, jadi kami tak menyebut satu pun, dan tak memberi angka kecepatan atau ukuran. Perangkatmu yang menentukan, jadi satu-satunya angka yang berarti adalah hasil ujimu sendiri.",
+     "tag": "BATAS YANG AWET",
+     "text": "Ujimu adalah angkanya.",
+     "beats": [
+      "Nama dan versi",
+      "ujimu sendiri"
+     ],
+     "layer": "expert",
+     "src": "https://lmstudio.ai/docs/app/basics"
+    }
+   ]
+  },
+  {
+   "title": "Ringkasan",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Rekapnya. Model adalah file di disk-mu. Ia dimuat ke memorimu. Cek lisensi runner dan lisensi model. Bersiaplah untuk yang lebih kecil, lebih lambat, dan lebih repot dirawat.",
+     "title": "RINGKASAN",
+     "items": [
+      "Model adalah file",
+      "Dimuat ke memori",
+      "Cek kedua lisensi",
+      "Siap dengan perawatan"
+     ],
+     "beats": [
+      "file",
+      "memorimu",
+      "lisensi",
+      "dirawat"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "flow",
+     "say": "Ingat pertukarannya. Kamu mendapat kendali dan pemakaian offline. Kamu membayar dengan memori, ruang disk, waktu, dan perawatan. Pilih lokal dengan sengaja, bukan tak sengaja, dan tulis apa yang kamu pilih.",
+     "title": "PERTUKARANNYA",
+     "nodes": [
+      "Kamu dapat kendali",
+      "Kamu bayar dengan memori",
+      "Pilih lokal dengan sengaja"
+     ],
+     "caption": "Dapat kendali, bayar dengan perawatan",
+     "beats": [
+      "kendali",
+      "membayar"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "quote",
+     "say": "Jadi, bisakah AI ngobrol saat WiFi dimatikan? Bisa, begitu file modelnya ada di mesinmu dan kamu memilih model lokal. Cek lisensi, cek memorimu, lalu coba dengan WiFi mati.",
+     "tag": "COBA HARI INI",
+     "text": "WiFi mati. Tetap ngobrol.",
+     "beats": [
+      "WiFi dimatikan",
+      "lisensi"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    }
+   ]
+  }
+ ],
+ "format": "comparison",
+ "value_types": [
+  "decision_framework",
+  "comparison_table",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Contoh yang ditandai rekaan atau asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://docs.ollama.com/quickstart",
+   "verified": "2026-12-06",
+   "claim": "Panduan memulai Ollama: unduh untuk macOS, Windows, atau Linux; model cloud butuh masuk akun dan kunci API, model lokal tak butuh kunci API; ukuran unduhan model lokal tertera di samping perintah; disarankan memori video atau memori terpadu, konteks lebih besar butuh lebih banyak memori, dengan VRAM kurang RAM sistem bisa dipakai tetapi mungkin lebih lambat; ollama run mengunduh model dan memulai obrolan di komputermu, /bye untuk keluar"
+  },
+  {
+   "url": "https://docs.ollama.com/",
+   "verified": "2026-12-06",
+   "claim": "Beranda dokumentasi Ollama: model cloud menjalankan model tanpa GPU lokal; model lokal mengunduh Ollama dan menjalankan model di komputermu; halaman itu tak memuat pernyataan privasi"
+  },
+  {
+   "url": "https://github.com/ollama/ollama/blob/main/LICENSE",
+   "verified": "2026-12-06",
+   "claim": "Berkas LICENSE repositori Ollama: Lisensi MIT, hak cipta Ollama (mencakup perangkat lunaknya, bukan lisensi tiap model)"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/offline",
+   "verified": "2026-12-06",
+   "claim": "Halaman offline LM Studio: beroperasi sepenuhnya offline setelah file model diunduh; apa pun yang dimasukkan saat mengobrol dengan model terunduh tak keluar dari perangkat; dokumen dan server lokal tetap lokal; mencari dan mengunduh model, mengunduh runtime, dan mengecek pembaruan aplikasi butuh jaringan"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/basics",
+   "verified": "2026-12-06",
+   "claim": "Halaman memulai LM Studio: model berbeda dirilis dengan lisensi berbeda dan tingkat keterbukaan bervariasi; menjalankan lokal butuh bobot, sering satu file atau lebih; memuat model mengalokasikan RAM untuk bobot dan parameter; tab Discover mengunduh, tab Chat memuat"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/system-requirements",
+   "verified": "2026-12-06",
+   "claim": "Persyaratan sistem LM Studio: cek persyaratan per sistem operasi; mesin bermemori kecil sebaiknya memakai model lebih kecil dan ukuran konteks sedang"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/basics/download-model",
+   "verified": "2026-12-06",
+   "claim": "Halaman unduh model LM Studio: pilihan unduhan adalah model yang sama pada tingkat kuantisasi berbeda; kuantisasi memampatkan file model dan menurunkan mutu sampai batas tertentu"
+  }
+ ],
+ "native_review": false
+}

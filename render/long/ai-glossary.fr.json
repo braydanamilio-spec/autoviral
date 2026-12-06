@@ -1,0 +1,729 @@
+{
+ "outro": {
+  "takeaway": "Un mot, une image, une phrase.",
+  "action": "Expliquez un mot d'IA à un ami, dès maintenant.",
+  "next": "Les fenêtres de contexte"
+ },
+ "lang": "fr",
+ "tts": "auto",
+ "series": "L'IA PAS À PAS",
+ "ep": "LONG 16",
+ "title": "12 mots de l'IA, une image chacun",
+ "thumb": {
+  "line1": "12 MOTS DE L'IA",
+  "line2": "UNE IMAGE CHACUN",
+  "badge": "?",
+  "tag": "TOUR RAPIDE"
+ },
+ "chapters": [
+  {
+   "title": "Introduction",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "12 mots de l'IA, une image chacun. Vous les entendez tous les jours, mais sauriez-vous en expliquer six ? Réglons ça, une image à la fois.",
+     "lines": [
+      "12 MOTS DE L'IA",
+      "UNE IMAGE CHACUN"
+     ],
+     "tag": "TOUR RAPIDE DU VOCABULAIRE",
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Pourquoi s'y mettre ? Sans les mots, menus et gros titres ressemblent à du bruit. Chaque définition vient d'un glossaire publié : vous pouvez vérifier vous-même.",
+     "title": "POURQUOI APPRENDRE CES MOTS",
+     "left": {
+      "title": "Sans les mots",
+      "items": [
+       "Les menus font du bruit",
+       "Vous hochez la tête",
+       "Tout semble magique"
+      ]
+     },
+     "right": {
+      "title": "Avec les mots",
+      "items": [
+       "Les menus s'éclairent",
+       "Vos questions gagnent en précision",
+       "Les promesses se vérifient"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "bruit",
+      "glossaire publié",
+      "vérifier vous-même"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Voici la carte, en quatre groupes. Ce qui entre : jeton, prompt, fenêtre de contexte. Le cerveau : modèle, paramètre, entraînement. Le travail : inférence, hallucination, embedding. Et les améliorations : fine-tuning, agent, RAG.",
+     "title": "4 GROUPES, 12 MOTS",
+     "items": [
+      "Entrée : jeton, prompt, fenêtre",
+      "Cerveau : modèle, paramètre, entraînement",
+      "Travail : inférence, hallucination, embedding",
+      "Plus : fine-tuning, agent, RAG"
+     ],
+     "beats": [
+      "Ce qui entre",
+      "Le cerveau",
+      "Le travail",
+      "améliorations"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Ce qui entre",
+   "scenes": [
+    {
+     "v": "terminal",
+     "say": "Un : le jeton, ou token. Le glossaire de Google en fait l'unité de base lue et prédite par un modèle de langage. La phrase anglaise « dogs like cats » compte trois jetons de mots, et « dogs » peut aussi se couper en « dog » et « s ».",
+     "title": "1. JETON (TOKEN)",
+     "nodes": [
+      "Mot",
+      "Caractère",
+      "Sous-mot"
+     ],
+     "caption": "Trois façons de découper un texte",
+     "beats": [
+      "unité de base",
+      "trois jetons",
+      "dog"
+     ],
+     "term": {
+      "title": "jetons",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "dogs like cats"
+       },
+       {
+        "out": "3 jetons de mots : dogs | like | cats"
+       },
+       {
+        "out": "sous-mots : dog | s"
+       }
+      ]
+     },
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "stat",
+     "say": "Selon le glossaire, « bike fish » fait neuf jetons de caractères, car l'espace compte pour un. Même texte, autre découpe, autre total.",
+     "value": "9 JETONS",
+     "label": "« bike fish », coupé en caractères",
+     "beats": [
+      "neuf jetons",
+      "espace",
+      "autre total"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Deux : le prompt, que l'on appelle aussi requête. Google le définit comme tout texte donné à un grand modèle de langage pour orienter son comportement. Une expression suffit, un roman entier aussi.",
+     "tag": "2. PROMPT (REQUÊTE)",
+     "text": "Le texte qui oriente le modèle.",
+     "beats": [
+      "tout texte",
+      "une expression",
+      "roman entier"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Le glossaire distingue plusieurs types. Une question. Une consigne. Un rôle. Ou une demi-phrase à compléter.",
+     "title": "TYPES DE PROMPT",
+     "items": [
+      "Question : à quelle vitesse vole un pigeon ?",
+      "Consigne : écris un poème drôle",
+      "Rôle : explique-le à un docteur en physique",
+      "Partiel : Le Premier ministre habite à"
+     ],
+     "beats": [
+      "Une question",
+      "Une consigne",
+      "Un rôle",
+      "demi-phrase"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Trois : la fenêtre de contexte. C'est le nombre de jetons qu'un modèle peut traiter dans un seul prompt. Anthropic parle de mémoire de travail. Plus la fenêtre est grande, plus le modèle peut en exploiter.",
+     "title": "3. FENÊTRE DE CONTEXTE",
+     "nodes": [
+      "Prompt en jetons",
+      "Tient dans la fenêtre",
+      "Le modèle l'exploite"
+     ],
+     "caption": "Plus grande, elle contient plus",
+     "beats": [
+      "nombre de jetons",
+      "mémoire de travail",
+      "plus la fenêtre est grande"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Ne la confondez pas avec les données d'entraînement : la fenêtre, c'est ce que le modèle peut relire en écrivant. Le corpus où il a appris, c'est autre chose.",
+     "title": "TEXTE RELU OU TEXTE APPRIS",
+     "left": {
+      "title": "Corpus d'entraînement",
+      "items": [
+       "Énorme masse de textes",
+       "Vue pendant l'entraînement",
+       "Un autre sujet"
+      ]
+     },
+     "right": {
+      "title": "Fenêtre de contexte",
+      "items": [
+       "Mémoire de travail",
+       "Texte qu'il relit",
+       "Comptée en jetons"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "relire",
+      "corpus"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Le cerveau",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Quatre : le modèle. Pour Google, une construction mathématique qui reçoit une entrée et renvoie une sortie : les paramètres et la structure nécessaires pour prédire.",
+     "title": "4. MODÈLE",
+     "nodes": [
+      "Entrée",
+      "Modèle",
+      "Sortie"
+     ],
+     "caption": "Des paramètres et une structure",
+     "beats": [
+      "reçoit une entrée",
+      "renvoie une sortie",
+      "les paramètres"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Un modèle, ça se manipule. Le glossaire dit qu'on peut l'enregistrer, le restaurer ou en faire des copies. C'est un objet, pas de la magie.",
+     "tag": "UN MODÈLE EST UN OBJET",
+     "text": "Enregistrer. Restaurer. Copier.",
+     "beats": [
+      "enregistrer",
+      "restaurer",
+      "copies"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Cinq : le paramètre. Les poids et les biais qu'un modèle apprend pendant l'entraînement. Ils sont appris, pas saisis à la main, et un grand modèle de langage en possède un nombre très élevé.",
+     "title": "5. PARAMÈTRE",
+     "items": [
+      "Poids et biais",
+      "Appris à l'entraînement",
+      "Un nombre très élevé dans un LLM"
+     ],
+     "beats": [
+      "poids et les biais",
+      "pas saisis",
+      "très élevé"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "terminal",
+     "say": "L'image du glossaire : une régression linéaire. La sortie y égale un biais b, plus des poids multipliés par les entrées. Les nombres b et w sont ses paramètres.",
+     "title": "UN PETIT MODÈLE",
+     "nodes": [
+      "Biais b",
+      "Poids w",
+      "Sortie y"
+     ],
+     "caption": "b et chaque w sont des paramètres",
+     "beats": [
+      "biais b",
+      "poids multipliés",
+      "paramètres"
+     ],
+     "term": {
+      "title": "formule",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "y' = b + w1*x1 + w2*x2"
+       },
+       {
+        "out": "b, w1, w2 = paramètres"
+       }
+      ]
+     },
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Six : l'entraînement. Le processus qui cherche les bons paramètres. Le système lit un exemple, ajuste un peu ses paramètres, puis passe au suivant.",
+     "title": "6. ENTRAÎNEMENT",
+     "nodes": [
+      "Lire un exemple",
+      "Ajuster les paramètres",
+      "Exemple suivant"
+     ],
+     "caption": "Peu à peu, exemple après exemple",
+     "beats": [
+      "bons paramètres",
+      "lit un exemple",
+      "ajuste"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "stat",
+     "say": "Combien de fois ? Le glossaire dit qu'un même exemple sert de quelques fois à des milliards de fois.",
+     "value": "MILLIARDS",
+     "label": "d'usages possibles d'un exemple",
+     "beats": [
+      "quelques fois",
+      "milliards de fois"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Le travail",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Sept : l'inférence. Pour un grand modèle de langage, c'est utiliser un modèle entraîné pour produire une réponse à votre prompt. L'inférence, c'est le modèle au travail.",
+     "tag": "7. INFÉRENCE",
+     "text": "Un modèle entraîné qui répond.",
+     "beats": [
+      "modèle entraîné",
+      "votre prompt",
+      "au travail"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "L'entraînement ajuste les paramètres à partir d'exemples. L'inférence prend votre prompt et utilise le modèle terminé pour répondre. Même modèle, deux métiers différents.",
+     "title": "ENTRAÎNEMENT OU INFÉRENCE",
+     "left": {
+      "title": "Entraînement",
+      "items": [
+       "Lit beaucoup d'exemples",
+       "Ajuste les paramètres",
+       "Construit le modèle"
+      ]
+     },
+     "right": {
+      "title": "Inférence",
+      "items": [
+       "Prend votre prompt",
+       "Utilise le modèle entraîné",
+       "Génère une réponse"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "ajuste les paramètres",
+      "votre prompt",
+      "deux métiers"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Huit : l'hallucination. Une sortie plausible mais factuellement fausse, venant d'un modèle qui a l'air de décrire le monde réel. Exemple du glossaire : un modèle affirme qu'un président célèbre est mort en 1865.",
+     "tag": "8. HALLUCINATION",
+     "text": "Ça sonne juste. C'est faux.",
+     "beats": [
+      "plausible",
+      "factuellement fausse",
+      "1865"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Peut-on l'éviter ? Pas totalement : le guide d'Anthropic dit que les techniques réduisent les hallucinations sans les éliminer. Autorisez « je ne sais pas », demandez des citations directes, validez les faits critiques.",
+     "title": "RÉDUIRE, JAMAIS ÉLIMINER",
+     "items": [
+      "Autoriser « je ne sais pas »",
+      "Demander des citations mot pour mot",
+      "Valider les faits critiques"
+     ],
+     "beats": [
+      "sans les éliminer",
+      "je ne sais pas",
+      "citations directes"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "Neuf : l'embedding, ou plongement. Une suite de nombres qui décrit une donnée. Le glossaire imagine une suite pour chacune des 73 000 espèces d'arbres, même le baobab a la sienne.",
+     "value": "73 000",
+     "label": "espèces d'arbres, une liste de nombres chacune",
+     "beats": [
+      "suite de nombres",
+      "73 000 espèces",
+      "baobab"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Des choses proches reçoivent des nombres proches : deux séquoias sont voisins, un séquoia et un cocotier moins. Et les nombres changent à chaque réentraînement du modèle.",
+     "title": "UNE LOGIQUE DE VOISINAGE",
+     "left": {
+      "title": "Proches",
+      "items": [
+       "Séquoia toujours vert",
+       "Séquoia géant",
+       "Nombres proches"
+      ]
+     },
+     "right": {
+      "title": "Moins proches",
+      "items": [
+       "Séquoia toujours vert",
+       "Cocotier",
+       "Nombres éloignés"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "nombres proches",
+      "cocotier",
+      "réentraînement"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Les améliorations",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Dix : le fine-tuning, ou ajustement fin. Une seconde passe d'entraînement, propre à une tâche, sur un modèle déjà préentraîné. D'abord le préentraînement sur de vastes données générales, puis une passe pour un seul métier, comme répondre à des questions médicales.",
+     "title": "10. FINE-TUNING (AJUSTEMENT FIN)",
+     "nodes": [
+      "Préentraînement",
+      "Ajustement fin",
+      "Une tâche précise"
+     ],
+     "caption": "Une seconde passe pour un métier",
+     "beats": [
+      "seconde passe",
+      "préentraînement",
+      "questions médicales"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Quelle taille ? La première passe utilise un vaste jeu de données général. L'ajustement fin emploie en général des centaines ou des milliers d'exemples centrés sur la tâche.",
+     "tag": "LA TAILLE D'UN AJUSTEMENT",
+     "text": "Des centaines ou des milliers d'exemples.",
+     "beats": [
+      "vaste jeu de données",
+      "centaines ou des milliers"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Onze : l'agent. Un logiciel capable de raisonner sur votre demande, puis de planifier et d'exécuter des actions pour vous. Un chatbot répond. Un agent peut aussi agir.",
+     "title": "11. AGENT",
+     "nodes": [
+      "Raisonner",
+      "Planifier les étapes",
+      "Agir pour vous"
+     ],
+     "caption": "Un logiciel qui agit en votre nom",
+     "beats": [
+      "raisonner",
+      "planifier",
+      "exécuter des actions"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Un prompt demande des mots. À un agent, on confie un objectif, et il enchaîne les étapes. Notre conseil : relisez ses actions de plus près que ses mots.",
+     "tag": "L'AGENT EN BREF",
+     "text": "Planifier. Faire. Pour vous.",
+     "beats": [
+      "demande des mots",
+      "enchaîne les étapes",
+      "Notre conseil"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Douze : le RAG, pour génération augmentée par récupération. Il améliore la réponse d'un modèle en l'ancrant dans des connaissances récupérées après son entraînement, dans des documents fiables.",
+     "title": "12. RAG (GÉNÉRATION AUGMENTÉE)",
+     "nodes": [
+      "Poser une question",
+      "Récupérer des sources fiables",
+      "Répondre avec elles"
+     ],
+     "caption": "Des connaissances ajoutées après l'entraînement",
+     "beats": [
+      "ancrant",
+      "récupérées après",
+      "documents fiables"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Pourquoi l'utiliser ? Google donne quatre raisons : des réponses plus factuelles, des connaissances que le modèle n'a pas apprises, des connaissances modifiables, et des réponses qui peuvent citer leurs sources.",
+     "title": "POURQUOI LE RAG",
+     "items": [
+      "Réponses plus factuelles",
+      "Connaissances absentes de l'entraînement",
+      "Connaissances modifiables",
+      "Réponses qui citent leurs sources"
+     ],
+     "beats": [
+      "quatre raisons",
+      "n'a pas apprises",
+      "citer leurs sources"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Aller plus loin",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Confusion un : prompt contre fine-tuning. Un prompt donne des consignes ou des exemples et ne touche pas aux paramètres. L'ajustement fin entraîne sur des données de tâche : les paramètres changent, la taille du modèle reste la même.",
+     "title": "PROMPT OU FINE-TUNING",
+     "left": {
+      "title": "Le prompt",
+      "items": [
+       "Donne consignes ou exemples",
+       "Paramètres inchangés",
+       "Exploite ses compétences"
+      ]
+     },
+     "right": {
+      "title": "Le fine-tuning",
+      "items": [
+       "Entraîne sur des données de tâche",
+       "Paramètres affinés",
+       "Même taille de modèle"
+      ]
+     },
+     "bad_left": false,
+     "layer": "expert",
+     "beats": [
+      "ne touche pas aux paramètres",
+      "paramètres changent",
+      "reste la même"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/tuning"
+    },
+    {
+     "v": "flow",
+     "say": "Confusion deux : où se place chaque mot dans le temps ? Un modèle est préentraîné sur un énorme corpus de textes non étiquetés pour prédire le mot suivant. Puis il est ajusté. L'inférence ne commence qu'ensuite, avec votre prompt.",
+     "title": "LA VIE D'UN MODÈLE",
+     "nodes": [
+      "Préentraîner : prédire le mot suivant",
+      "Ajuster : une tâche",
+      "Inférence : votre prompt"
+     ],
+     "caption": "D'abord apprendre, répondre ensuite",
+     "layer": "expert",
+     "beats": [
+      "préentraîné",
+      "prédire le mot suivant",
+      "l'inférence ne commence"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Confusion trois : RAG contre fine-tuning. Le RAG va chercher des documents au moment de la question et les passe dans la fenêtre de contexte. L'ajustement fin entraîne davantage le modèle. L'un apporte des faits à la réponse, l'autre change le modèle.",
+     "title": "RAG OU FINE-TUNING",
+     "left": {
+      "title": "RAG",
+      "items": [
+       "Cherche des documents à l'exécution",
+       "Les passe dans la fenêtre",
+       "Peut citer ses sources"
+      ]
+     },
+     "right": {
+      "title": "Fine-tuning",
+      "items": [
+       "Entraîne sur plus d'exemples",
+       "Affine les paramètres",
+       "Demande des centaines d'exemples"
+      ]
+     },
+     "bad_left": false,
+     "layer": "expert",
+     "beats": [
+      "chercher des documents",
+      "entraîne davantage",
+      "la réponse"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Les limites, honnêtement. Les mots changent de sens selon les domaines : l'inférence a aussi un sens en statistique, l'agent un autre en apprentissage par renforcement. Et on réduit les hallucinations sans jamais les supprimer tout à fait.",
+     "title": "QUAND LES MOTS CHANGENT DE SENS",
+     "items": [
+      "Inférence : aussi un terme de statistique",
+      "Agent : aussi un terme de l'apprentissage par renforcement",
+      "Embedding : nombres changeants au réentraînement",
+      "Hallucination : réduite, jamais nulle"
+     ],
+     "layer": "expert",
+     "beats": [
+      "changent de sens",
+      "statistique",
+      "apprentissage par renforcement",
+      "jamais les supprimer"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Dernière limite : un glossaire donne des définitions courtes, que chaque éditeur formule à sa façon. Nous avons gardé seulement ce que disent Google et Anthropic. Quand ça compte, vérifiez-les vous-même.",
+     "tag": "LIMITE DE CETTE VIDÉO",
+     "text": "Des définitions courtes, pas toute l'histoire.",
+     "layer": "expert",
+     "beats": [
+      "définitions courtes",
+      "gardé seulement",
+      "vérifiez-les vous-même"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Résumé",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Résumé, en quatre groupes. Ce qui entre : jeton, prompt, fenêtre. Le cerveau : modèle, paramètre, entraînement. Le travail : inférence, hallucination, embedding. Les améliorations : fine-tuning, agent, RAG.",
+     "title": "RÉSUMÉ : 12 MOTS",
+     "items": [
+      "Texte : jeton, prompt, fenêtre",
+      "Cerveau : modèle, paramètre, entraînement",
+      "Travail : inférence, hallucination, embedding",
+      "Plus : fine-tuning, agent, RAG"
+     ],
+     "beats": [
+      "Ce qui entre",
+      "Le cerveau",
+      "Le travail",
+      "améliorations"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Enchaînons-les. Votre prompt devient des jetons dans la fenêtre de contexte. Le modèle entraîné fait de l'inférence. La réponse peut être fausse, donc vous la vérifiez. Sept mots, une phrase.",
+     "title": "SEPT MOTS, UNE PHRASE",
+     "nodes": [
+      "Le prompt devient jetons",
+      "Le modèle infère",
+      "Vérifier la réponse"
+     ],
+     "caption": "Prompt, jeton, fenêtre, modèle, entraînement, inférence, hallucination",
+     "beats": [
+      "devient des jetons",
+      "fait de l'inférence",
+      "vous la vérifiez"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "stat",
+     "say": "Voilà douze mots, douze images. Même la moitié est un bon début, et les douze, un excellent.",
+     "value": "12 MOTS",
+     "label": "une image chacun, désormais à vous",
+     "beats": [
+      "douze mots",
+      "moitié"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Alors, 12 mots de l'IA, une image chacun. Sauriez-vous en expliquer six ? Essayez dès maintenant : choisissez un mot et expliquez-le à un ami en une phrase.",
+     "tag": "À ESSAYER MAINTENANT",
+     "text": "Expliquez un mot, maintenant.",
+     "beats": [
+      "choisissez un mot",
+      "un ami"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  }
+ ],
+ "format": "glossary",
+ "value_types": [
+  "comparison_table",
+  "decision_framework",
+  "pitfalls",
+  "runnable_code",
+  "calculation",
+  "analysis"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/glossary",
+   "verified": "2026-12-06",
+   "claim": "Glossaire de machine learning de Google : jeton (unité de base ; mot, caractère ou sous-mot ; « dogs like cats » = 3 jetons de mots ; « bike fish » = 9 jetons de caractères), prompt (tout texte donné à un LLM pour l'orienter ; d'une expression à un roman ; question, consigne, exemple, rôle, entrée partielle), fenêtre de contexte (nombre de jetons qu'un modèle peut traiter dans un prompt), modèle (paramètres et structure ; peut être enregistré, restauré, copié), paramètre (poids et biais appris à l'entraînement), entraînement (lit des exemples, ajuste peu à peu les paramètres, chaque exemple de quelques fois à des milliards de fois), inférence (utiliser un modèle entraîné pour répondre à un prompt ; sens différent en statistique), hallucination (sortie plausible mais factuellement fausse), vecteur d'embedding (suite de nombres ; éléments proches, nombres proches ; 73 000 espèces d'arbres ; change au réentraînement), fine-tuning (seconde passe propre à une tâche sur un modèle préentraîné ; centaines ou milliers d'exemples), agent (logiciel qui raisonne, planifie et exécute des actions pour l'utilisateur ; autre sens en apprentissage par renforcement), RAG (ancrage dans des connaissances récupérées après l'entraînement ; quatre motivations)"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+   "verified": "2026-12-06",
+   "claim": "Glossaire d'Anthropic : la fenêtre de contexte est la mémoire de travail du modèle, distincte du corpus d'entraînement ; les jetons sont les plus petites unités (mots, sous-mots, caractères, octets) ; préentraînement sur un grand corpus non étiqueté pour prédire le mot suivant ; le fine-tuning est un entraînement supplémentaire d'un modèle préentraîné ; le RAG récupère des données à l'exécution et les passe dans la fenêtre de contexte"
+  },
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+   "verified": "2026-12-06",
+   "claim": "Cours accéléré de ML de Google, LLM : fine-tuning, distillation et prompt engineering : le fine-tuning entraîne un LLM de base sur des données propres à une tâche et garde la taille du modèle d'origine ; le prompt engineering personnalise la sortie avec des exemples ou des consignes sans changer les paramètres du modèle"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Guide d'Anthropic pour réduire les hallucinations : les modèles peuvent produire un texte factuellement faux ; autoriser « je ne sais pas », utiliser des citations directes ; les techniques réduisent sans éliminer les hallucinations, donc toujours valider les informations critiques"
+  }
+ ],
+ "native_review": false
+}

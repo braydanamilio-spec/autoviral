@@ -1,0 +1,642 @@
+{
+ "outro": {
+  "takeaway": "Le modèle est un fichier sur votre machine.",
+  "action": "Lisez dès maintenant la licence d'un logiciel d'exécution.",
+  "next": "Choisir un modèle"
+ },
+ "lang": "fr",
+ "tts": "auto",
+ "series": "L'IA PAS À PAS",
+ "ep": "LONG 15",
+ "title": "Faire tourner une IA sur votre propre ordinateur",
+ "thumb": {
+  "line1": "UNE IA SANS",
+  "line2": "WI-FI ?",
+  "badge": "?",
+  "tag": "IA EN LOCAL"
+ },
+ "chapters": [
+  {
+   "title": "Introduction",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Une IA peut-elle discuter avec le Wi-Fi coupé ? Oui, mais seulement avec certaines configurations. Voyons ce que signifie faire tourner un modèle sur votre ordinateur, ce que ça coûte, et comment débuter.",
+     "lines": [
+      "UNE IA SANS",
+      "WI-FI ?"
+     ],
+     "tag": "UN MODÈLE SUR VOTRE ORDINATEUR",
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "compare",
+     "say": "D'habitude, vous tapez dans un site ou une application, et le modèle tourne chez le fournisseur. En local, c'est l'inverse : le fichier du modèle est sur votre disque, et votre ordinateur fait le travail.",
+     "title": "OÙ TOURNE LE MODÈLE",
+     "left": {
+      "title": "Hébergé",
+      "items": [
+       "Tourne chez eux",
+       "Exige Internet",
+       "Ils le mettent à jour"
+      ]
+     },
+     "right": {
+      "title": "Local",
+      "items": [
+       "Tourne chez vous",
+       "Fichier sur votre disque",
+       "Vous le mettez à jour"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "site",
+      "disque"
+     ],
+     "src": "https://docs.ollama.com/"
+    },
+    {
+     "v": "points",
+     "say": "Le plan : ce que « local » veut dire, ce que couvre la confidentialité, les compromis, un parcours pour débuter, puis licences et limites.",
+     "title": "5 ÉTAPES",
+     "items": [
+      "Ce que veut dire local",
+      "Ce que couvre la confidentialité",
+      "Les compromis",
+      "Un parcours pour débuter",
+      "Licences et limites"
+     ],
+     "beats": [
+      "local",
+      "confidentialité",
+      "compromis",
+      "débuter"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    }
+   ]
+  },
+  {
+   "title": "Ce que veut dire « local »",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Une idée pour commencer : un modèle est un fichier. La documentation de LM Studio explique que, pour exécuter un modèle en local, il faut accéder à ses poids, souvent fournis en un ou plusieurs fichiers.",
+     "tag": "ÉTAPE 1 : LE FICHIER",
+     "text": "Le modèle est un fichier.",
+     "beats": [
+      "un modèle est un fichier",
+      "poids"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "flow",
+     "say": "Ensuite, il faut charger le fichier. La même documentation précise que charger, c'est réserver de la mémoire vive pour les poids et les autres paramètres. Pas de mémoire, pas de modèle : d'où la différence entre un petit portable et un gros ordinateur.",
+     "title": "DU DISQUE AU CHAT",
+     "nodes": [
+      "Télécharger le fichier",
+      "Le charger en RAM",
+      "Discuter avec lui"
+     ],
+     "caption": "Le chargement consomme votre mémoire",
+     "beats": [
+      "charger",
+      "mémoire vive"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "terminal",
+     "say": "Une illustration inoffensive, avec un nom de modèle inventé. Une commande nomme un modèle, le récupère une fois, puis ouvre une discussion. Rien n'est réel, rien n'est téléchargé.",
+     "title": "ILLUSTRATION, PAS RÉEL",
+     "nodes": [
+      "Nommer un modèle",
+      "Récupérer une fois",
+      "Ouvrir un chat"
+     ],
+     "caption": "Nom de modèle fictif, exemple seulement",
+     "beats": [
+      "inventé",
+      "discussion"
+     ],
+     "term": {
+      "title": "exemple",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "ollama run example-model"
+       },
+       {
+        "out": "(exemple) récupération de example-model ..."
+       },
+       {
+        "out": ">>> Dis bonjour en une phrase."
+       },
+       {
+        "out": "Bonjour ! (réponse d'exemple)"
+       }
+      ]
+     },
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "stat",
+     "say": "Le guide de démarrage d'Ollama ajoute un détail : pour les modèles locaux, aucune clé d'API n'est nécessaire. La clé relève de la voie cloud, vue dans un instant : gardez les deux séparées.",
+     "value": "SANS CLÉ",
+     "label": "pour les modèles locaux, selon la doc",
+     "beats": [
+      "clé d'API",
+      "cloud"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    }
+   ]
+  },
+  {
+   "title": "Ce que couvre la confidentialité",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Voyons l'affirmation sur la confidentialité, telle que documentée. La page hors ligne de LM Studio dit que rien de ce que vous saisissez avec un modèle téléchargé ne quitte votre appareil. C'est la déclaration de l'éditeur : nous la citons sans la prouver, car nous n'avons pas testé le trafic réseau.",
+     "tag": "ÉTAPE 2 : L'AFFIRMATION",
+     "text": "Reste sur votre appareil.",
+     "beats": [
+      "confidentialité",
+      "quitte votre appareil"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "compare",
+     "say": "La même page liste ce qui exige encore Internet : chercher des modèles, les télécharger avec leurs moteurs d'exécution, vérifier les mises à jour. Discuter avec un modèle déjà téléchargé, non.",
+     "title": "HORS LIGNE OU EN LIGNE",
+     "left": {
+      "title": "Marche hors ligne",
+      "items": [
+       "Discuter avec un modèle téléchargé",
+       "Discuter avec vos documents",
+       "Lancer un serveur local"
+      ]
+     },
+     "right": {
+      "title": "Exige Internet",
+      "items": [
+       "Chercher des modèles",
+       "Télécharger modèles, moteurs",
+       "Vérifier les mises à jour"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "chercher des modèles",
+      "discuter"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "points",
+     "say": "Un piège : Ollama propose aussi des modèles cloud, décrits comme tournant sans GPU local. Ce n'est pas votre ordinateur. Choisissez un modèle local, et lisez les invites de configuration.",
+     "title": "LE CLOUD N'EST PAS LOCAL",
+     "items": [
+      "Cloud : pas de GPU local requis",
+      "Local : tourne sur votre machine",
+      "Choisir local volontairement",
+      "Lire les invites de configuration"
+     ],
+     "beats": [
+      "modèles cloud",
+      "modèle local"
+     ],
+     "src": "https://docs.ollama.com/"
+    },
+    {
+     "v": "stat",
+     "say": "Une réserve honnête. Nous n'avons trouvé aucune déclaration de confidentialité sur le guide de démarrage d'Ollama, donc nous n'en faisons aucune pour lui. Consultez les documents de chaque outil : la promesse de l'un ne couvre pas l'autre.",
+     "value": "AUCUNE AFFIRMATION",
+     "label": "là où la doc ne dit rien",
+     "beats": [
+      "aucune déclaration",
+      "documents de chaque outil"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    }
+   ]
+  },
+  {
+   "title": "Les compromis",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Premier compromis : la taille. La page de configuration requise de LM Studio dit qu'un Mac avec peu de mémoire peut fonctionner, mais qu'il vaut mieux s'en tenir à de petits modèles et à des contextes modestes. Le contexte, c'est le texte que le modèle retient d'un coup.",
+     "tag": "COMPROMIS 1 : LA TAILLE",
+     "text": "Modèles plus petits, contextes plus petits.",
+     "beats": [
+      "taille",
+      "petits modèles"
+     ],
+     "src": "https://lmstudio.ai/docs/app/system-requirements"
+    },
+    {
+     "v": "flow",
+     "say": "Deuxième compromis : la mémoire. La page d'Ollama indique qu'une plus grande fenêtre de contexte demande plus de mémoire. Avec moins de mémoire vidéo, le système peut utiliser la RAM, mais les réponses risquent d'être plus lentes.",
+     "title": "CE QUI CONSOMME LA MÉMOIRE",
+     "nodes": [
+      "Les poids du modèle",
+      "La fenêtre de contexte",
+      "Votre RAM et votre VRAM"
+     ],
+     "caption": "Moins de mémoire, réponses plus lentes",
+     "beats": [
+      "mémoire",
+      "plus lentes"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "flow",
+     "say": "Troisième compromis : la qualité. LM Studio explique que les options de téléchargement sont le même modèle à différents niveaux de quantification. Compresser le fichier le rétrécit, mais dégrade un peu la qualité.",
+     "title": "FICHIER PLUS PETIT, QUALITÉ MOINDRE",
+     "nodes": [
+      "Modèle complet",
+      "Le compresser",
+      "Plus petit, un peu moins bon"
+     ],
+     "caption": "La quantification échange qualité contre taille",
+     "beats": [
+      "quantification",
+      "dégrade un peu la qualité"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics/download-model"
+    },
+    {
+     "v": "points",
+     "say": "Quatrième compromis : disque et temps. La page d'Ollama indique la taille du téléchargement à côté de la commande : vérifiez-la, et votre espace libre, avant de commencer.",
+     "title": "AVANT DE TÉLÉCHARGER",
+     "items": [
+      "Vérifier la taille du fichier",
+      "Vérifier votre disque libre",
+      "Vérifier votre mémoire",
+      "Vérifier la licence"
+     ],
+     "beats": [
+      "taille",
+      "espace libre"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "quote",
+     "say": "Cinquième compromis : l'entretien. Les moteurs d'exécution se téléchargent à part, l'application cherche des mises à jour. Un service hébergé fait tout cela en silence. En local, c'est vous qui faites tourner l'ensemble.",
+     "tag": "COMPROMIS 5 : L'ENTRETIEN",
+     "text": "C'est vous qui faites tourner.",
+     "beats": [
+      "moteurs d'exécution",
+      "faites tourner"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "compare",
+     "say": "Côte à côte : l'hébergé est simple et toujours en ligne. Le local offre le contrôle et le hors ligne, contre du matériel et de l'entretien. Notre avis : aucun ne gagne à tous les coups.",
+     "title": "HÉBERGÉ OU LOCAL",
+     "left": {
+      "title": "L'hébergé gagne sur",
+      "items": [
+       "Aucun matériel requis",
+       "Rien à entretenir",
+       "Marche partout"
+      ]
+     },
+     "right": {
+      "title": "Le local gagne sur",
+      "items": [
+       "Usage hors ligne",
+       "Fichiers sur votre disque",
+       "Vous gérez l'entretien"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "côte à côte",
+      "contrôle"
+     ],
+     "src": "https://docs.ollama.com/"
+    },
+    {
+     "v": "points",
+     "say": "Quand le local convient-il ? Notre avis, pas une règle de la doc : quand le travail hors ligne compte, quand vous préférez ne pas envoyer certains fichiers, ou quand vous aimez bricoler. L'hébergé, pour le démarrage le plus simple.",
+     "title": "QUAND LE LOCAL CONVIENT (NOTRE AVIS)",
+     "items": [
+      "Le hors ligne compte",
+      "Vos fichiers restent chez vous",
+      "Le bricolage vous plaît",
+      "Sinon, l'hébergé est plus simple"
+     ],
+     "beats": [
+      "hors ligne",
+      "bricoler"
+     ],
+     "src": "https://docs.ollama.com/"
+    }
+   ]
+  },
+  {
+   "title": "Un parcours pour débuter",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Le parcours pour débuter. Choisissez un logiciel d'exécution, comme Ollama ou LM Studio. Lisez d'abord sa documentation, vérifiez la configuration requise, puis les licences. N'installez qu'ensuite : dix minutes de lecture épargnent des heures de ménage.",
+     "title": "AVANT D'INSTALLER",
+     "items": [
+      "Lire la doc du logiciel",
+      "Vérifier la configuration requise",
+      "Vérifier la licence du logiciel",
+      "Vérifier la licence du modèle"
+     ],
+     "beats": [
+      "documentation",
+      "configuration requise",
+      "licences"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "stat",
+     "say": "Il y a deux licences distinctes. Le code d'Ollama sur GitHub porte la licence MIT. Elle couvre le logiciel, l'outil d'exécution, et rien de plus.",
+     "value": "MIT",
+     "label": "licence du logiciel d'Ollama",
+     "beats": [
+      "MIT",
+      "logiciel"
+     ],
+     "src": "https://github.com/ollama/ollama/blob/main/LICENSE"
+    },
+    {
+     "v": "compare",
+     "say": "Le modèle a sa propre licence. LM Studio note que les modèles sont publiés sous des licences différentes, avec plus ou moins d'ouverture. Lisez donc les deux, à chaque fois, avant de télécharger.",
+     "title": "DEUX LICENCES",
+     "left": {
+      "title": "Le logiciel",
+      "items": [
+       "Sa propre licence",
+       "Ollama : MIT",
+       "Lire son fichier de licence"
+      ]
+     },
+     "right": {
+      "title": "Le modèle",
+      "items": [
+       "Poids, licence distincte",
+       "Varie selon le modèle",
+       "À lire avant usage"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "sa propre licence",
+      "plus ou moins d'ouverture"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "flow",
+     "say": "Avec Ollama, vous téléchargez l'application pour macOS, Windows ou Linux. Une commande récupère ensuite un modèle et lance une discussion sur votre ordinateur. Tapez slash bye pour quitter.",
+     "title": "LE PARCOURS OLLAMA",
+     "nodes": [
+      "Télécharger l'application",
+      "Lancer un modèle",
+      "Taper slash bye pour quitter"
+     ],
+     "caption": "Tiré du guide de démarrage officiel",
+     "beats": [
+      "téléchargez",
+      "slash bye"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "points",
+     "say": "Avec LM Studio, trois écrans. L'onglet Discover télécharge un modèle. L'onglet Chat le charge. Puis vous discutez. Consultez d'abord la page de configuration requise, qui liste ce que chaque système demande.",
+     "title": "LE PARCOURS LM STUDIO",
+     "items": [
+      "Onglet Discover : télécharger",
+      "Onglet Chat : charger le modèle",
+      "Discuter",
+      "Vérifier la configuration d'abord"
+     ],
+     "beats": [
+      "Discover",
+      "onglet Chat",
+      "configuration requise"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "quote",
+     "say": "Votre premier test est simple. Une fois le modèle téléchargé, coupez le Wi-Fi et posez une question dont vous connaissez la réponse. S'il répond, le modèle tourne vraiment sur votre machine.",
+     "tag": "ÉTAPE 3 : LE TEST",
+     "text": "Testez avec le Wi-Fi coupé.",
+     "beats": [
+      "coupez le Wi-Fi",
+      "connaissez la réponse"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    }
+   ]
+  },
+  {
+   "title": "Aller plus loin",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Place à la couche experte. Qu'est-ce qu'on peut affirmer, qu'est-ce qu'on ne peut pas, et quelles erreurs piègent les débutants ? Chaque point indique quelle source dit quoi, pour que vous vérifiiez vous-même.",
+     "lines": [
+      "ALLER PLUS LOIN :",
+      "FAIRE CONFIANCE, VÉRIFIER"
+     ],
+     "tag": "AFFIRMATIONS ET LIMITES",
+     "layer": "expert",
+     "src": "https://docs.ollama.com/quickstart",
+     "beats": [
+      "couche experte",
+      "vérifiiez"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Le bilan honnête. Les documents lus décrivent la discussion hors ligne, les documents locaux et l'absence de clé d'API en local. Ils ne donnent ni vitesse, ni qualité, ni affirmation de confidentialité pour Ollama.",
+     "title": "CE QUE NOUS POUVONS AFFIRMER",
+     "left": {
+      "title": "Documenté",
+      "items": [
+       "LM Studio : chats sur l'appareil",
+       "Modèles téléchargés : hors ligne",
+       "Ollama local : sans clé d'API"
+      ]
+     },
+     "right": {
+      "title": "Non documenté ici",
+      "items": [
+       "Vitesse sur votre machine",
+       "Qualité face à l'hébergé",
+       "Confidentialité d'Ollama"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "bilan",
+      "affirmation de confidentialité"
+     ],
+     "layer": "expert",
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "points",
+     "say": "Les erreurs que nous voyons. Choisir l'option cloud par accident. Récupérer un modèle trop gros pour votre mémoire. Sauter la licence. Et, notre avis, croire toutes les réponses : un modèle local peut aussi se tromper.",
+     "title": "4 ERREURS COURANTES",
+     "items": [
+      "Cloud choisi par accident",
+      "Modèle trop gros pour la mémoire",
+      "Licence jamais lue",
+      "Réponses jamais vérifiées"
+     ],
+     "beats": [
+      "option cloud",
+      "licence",
+      "se tromper"
+     ],
+     "layer": "expert",
+     "src": "https://docs.ollama.com/"
+    },
+    {
+     "v": "flow",
+     "say": "Notre méthode prudente : lisez les limites de votre ordinateur, prenez d'abord un petit modèle, testez-le sur votre vraie tâche, puis montez en taille. Notre opinion : commencez petit et mesurez.",
+     "title": "COMMENCER PETIT",
+     "nodes": [
+      "Connaître vos limites",
+      "Tester un petit modèle",
+      "Monter en taille si besoin"
+     ],
+     "caption": "Notre opinion, pas une règle de la doc",
+     "beats": [
+      "limites",
+      "commencez petit"
+     ],
+     "layer": "expert",
+     "src": "https://lmstudio.ai/docs/app/system-requirements"
+    },
+    {
+     "v": "quote",
+     "say": "Une dernière limite. Les noms et les versions de modèles changent vite : nous n'en citons aucun, ni vitesse, ni taille. Votre matériel décide, donc le seul chiffre qui compte, c'est votre propre test.",
+     "tag": "LIMITES DURABLES",
+     "text": "Votre test fait foi.",
+     "beats": [
+      "noms et les versions",
+      "votre propre test"
+     ],
+     "layer": "expert",
+     "src": "https://lmstudio.ai/docs/app/basics"
+    }
+   ]
+  },
+  {
+   "title": "Résumé",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "En résumé. Un modèle est un fichier sur votre disque. Il se charge dans votre mémoire. Vérifiez la licence du logiciel et celle du modèle. Attendez-vous à plus petit, plus lent et à plus d'entretien.",
+     "title": "RÉSUMÉ",
+     "items": [
+      "Un modèle est un fichier",
+      "Il se charge en mémoire",
+      "Vérifier les deux licences",
+      "Prévoir l'entretien"
+     ],
+     "beats": [
+      "fichier",
+      "mémoire",
+      "licence",
+      "entretien"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "flow",
+     "say": "L'échange : vous gagnez le contrôle et le hors ligne. Vous payez en mémoire, en espace disque, en temps et en entretien. Choisissez le local volontairement, pas par accident.",
+     "title": "L'ÉCHANGE",
+     "nodes": [
+      "Vous gagnez le contrôle",
+      "Vous payez en mémoire",
+      "Local par choix"
+     ],
+     "caption": "Gagner le contrôle, payer en entretien",
+     "beats": [
+      "contrôle",
+      "payez"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "quote",
+     "say": "Alors, une IA peut-elle discuter avec le Wi-Fi coupé ? Oui, une fois le fichier du modèle sur votre machine et un modèle local choisi. Vérifiez la licence, votre mémoire, puis testez avec le Wi-Fi coupé.",
+     "tag": "À ESSAYER MAINTENANT",
+     "text": "Wi-Fi coupé. Toujours en discussion.",
+     "beats": [
+      "Wi-Fi coupé",
+      "licence"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    }
+   ]
+  }
+ ],
+ "format": "comparison",
+ "value_types": [
+  "decision_framework",
+  "comparison_table",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://docs.ollama.com/quickstart",
+   "verified": "2026-12-06",
+   "claim": "Guide de démarrage d'Ollama : téléchargement pour macOS, Windows ou Linux ; les modèles cloud exigent une connexion et une clé d'API, les modèles locaux n'ont pas besoin de clé d'API ; la taille de téléchargement d'un modèle local est indiquée à côté de la commande ; mémoire vidéo ou unifiée recommandée, un contexte plus grand demande plus de mémoire, avec moins de VRAM la RAM système peut servir mais peut être plus lente ; ollama run télécharge un modèle et lance une discussion sur votre ordinateur, /bye pour quitter"
+  },
+  {
+   "url": "https://docs.ollama.com/",
+   "verified": "2026-12-06",
+   "claim": "Accueil de la documentation d'Ollama : les modèles cloud tournent sans GPU local ; pour les modèles locaux, on télécharge Ollama et on exécute un modèle sur son ordinateur ; la page ne fait aucune déclaration de confidentialité"
+  },
+  {
+   "url": "https://github.com/ollama/ollama/blob/main/LICENSE",
+   "verified": "2026-12-06",
+   "claim": "Fichier LICENSE du dépôt d'Ollama : licence MIT, copyright Ollama (couvre le logiciel, pas les licences de chaque modèle)"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/offline",
+   "verified": "2026-12-06",
+   "claim": "Page hors ligne de LM Studio : fonctionne entièrement hors ligne une fois les fichiers de modèle téléchargés ; rien de ce qui est saisi avec les modèles téléchargés ne quitte l'appareil ; documents et serveur local restent locaux ; chercher et télécharger des modèles, télécharger des moteurs d'exécution et vérifier les mises à jour de l'application exigent le réseau"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/basics",
+   "verified": "2026-12-06",
+   "claim": "Page de prise en main de LM Studio : les modèles sont publiés sous des licences différentes et avec divers degrés d'ouverture ; l'exécution locale exige les poids, souvent un ou plusieurs fichiers ; charger un modèle réserve de la RAM pour les poids et paramètres ; l'onglet Discover télécharge, l'onglet Chat charge"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/system-requirements",
+   "verified": "2026-12-06",
+   "claim": "Configuration requise de LM Studio : vérifier les exigences par système ; les machines à peu de mémoire devraient s'en tenir à de petits modèles et à des tailles de contexte modestes"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/basics/download-model",
+   "verified": "2026-12-06",
+   "claim": "Page de téléchargement de modèle de LM Studio : les options de téléchargement sont le même modèle à différents niveaux de quantification ; la quantification compresse les fichiers de modèle et réduit la qualité dans une certaine mesure"
+  }
+ ],
+ "native_review": false
+}

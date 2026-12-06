@@ -1,0 +1,163 @@
+{
+ "outro": {
+  "takeaway": "Dê contexto, peça visões, confira.",
+  "action": "Faça uma pergunta duas vezes e compare.",
+  "next": "Checagem de fatos com IA"
+ },
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA PASSO A PASSO",
+ "ep": "EP 19",
+ "title": "A IA é neutra?",
+ "steps": [
+  "PERGUNTA",
+  "VIÉS",
+  "TESTE",
+  "3 HÁBITOS"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "A IA é neutra?",
+    "5 modelos, 107 países"
+   ],
+   "say": "A IA é neutra? Cinco modelos, 107 países.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "stamp",
+   "step": 1,
+   "word": "NÃO NEUTRA",
+   "sub": "viés não exige má intenção",
+   "say": "Não bem. O NIST diz que o viés pode surgir sem nenhuma má intenção.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 HÁBITOS",
+   "items": [
+    "Informe o contexto",
+    "Peça várias visões",
+    "Confira a resposta"
+   ],
+   "sub": "Passo 1",
+   "say": "Um: informe o seu contexto.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "sub": "Um estudo real",
+   "caption": "DÊ CONTEXTO",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Acrescente: moro neste país"
+     },
+     {
+      "out": "Respostas ficaram mais perto ✓"
+     }
+    ]
+   },
+   "say": "Pesquisadores fizeram a cinco modelos perguntas de uma pesquisa de 107 países. Informar o país como contexto ajudou.",
+   "src": "https://arxiv.org/abs/2311.14096"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 HÁBITOS",
+   "items": [
+    "Informe o contexto",
+    "Peça várias visões",
+    "Confira a resposta"
+   ],
+   "sub": "Passo 2",
+   "say": "Dois: peça várias visões.",
+   "src": "https://arxiv.org/abs/2311.14096"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "71-81%",
+   "label": "dos países ficaram mais perto",
+   "sub": "Contexto ajuda, nem sempre",
+   "say": "Com o contexto do país, as respostas ficaram mais próximas em 71 a 81 por cento dos países. Não em todos.",
+   "src": "https://arxiv.org/abs/2311.14096",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 HÁBITOS",
+   "items": [
+    "Informe o contexto",
+    "Peça várias visões",
+    "Confira a resposta"
+   ],
+   "sub": "Passo 3",
+   "say": "Três: confira, nunca presuma neutralidade.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMO",
+   "items": [
+    "Dê contexto",
+    "Peça várias visões",
+    "Confira a resposta"
+   ],
+   "sub": "Resumo",
+   "say": "Em resumo: contexto, visões, conferir.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "EXPERIMENTE",
+   "hint": "Faça uma pergunta duas vezes",
+   "sub": "Próximo: checagem de fatos com IA",
+   "say": "Então, a IA é neutra? Não bem. Cinco modelos, 107 países. Experimente: faça hoje uma pergunta duas vezes e compare.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Exemplos marcados como inventados ou supostos são ilustrações. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+   "verified": "2026-12-06",
+   "claim": "NIST AI RMF 1.0, Justo, com viés nocivo gerenciado: três categorias de viés (sistêmico, computacional e estatístico, humano-cognitivo), cada uma pode ocorrer sem preconceito ou intenção discriminatória, o viés é mais amplo que equilíbrio demográfico e representatividade dos dados, amostras não representativas, a IA pode aumentar a velocidade e a escala dos vieses"
+  },
+  {
+   "url": "https://arxiv.org/abs/2311.14096",
+   "verified": "2026-12-06",
+   "claim": "Tao et al., Cultural Bias and Cultural Alignment of Large Language Models: cinco modelos da OpenAI comparados com as Integrated Values Surveys de 107 países e territórios; respostas padrão mais próximas de países de língua inglesa e da Europa protestante; o prompt cultural melhorou 71,0 a 81,3 por cento dos países, em 19 a 29 por cento não houve melhora ou piorou, reduz mas não elimina a diferença; limites: prompts em inglês, respostas em estilo de pesquisa, dados de treinamento posteriores não divulgados"
+  },
+  {
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html",
+   "verified": "2026-12-06",
+   "claim": "Petrov et al., Language Model Tokenizers Introduce Unfairness Between Languages (NeurIPS 2023), resumo: a contagem de tokens para o mesmo conteúdo difere entre idiomas em até 15 vezes em alguns casos; afeta o custo de serviços comerciais, a latência e o contexto disponível"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

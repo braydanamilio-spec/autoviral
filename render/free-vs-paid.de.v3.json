@@ -1,0 +1,195 @@
+{
+ "outro": {
+  "takeaway": "Erst gratis testen.",
+  "action": "Teste fünf eigene Aufgaben im Gratis-Tarif.",
+  "next": "Modell wählen"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 15",
+ "title": "Für KI zahlen? Noch nicht.",
+ "steps": [
+  "AUFGABEN",
+  "TEST",
+  "LIMITS",
+  "3 SCHRITTE"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Für KI zahlen?",
+    "Teste 5 Aufgaben."
+   ],
+   "say": "Für KI zahlen? Teste erst 5 Aufgaben gratis.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "TESTEN",
+   "sub": "erst der Gratis-Tarif",
+   "say": "Teste den Gratis-Tarif mit fünf eigenen Aufgaben.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 SCHRITTE",
+   "items": [
+    "5 Aufgaben gratis testen",
+    "Tarifseite lesen",
+    "Zahlen, wenn Limit stoppt"
+   ],
+   "sub": "Schritt 1",
+   "say": "Eins: Probier fünf eigene Aufgaben im Gratis-Tarif aus.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Sam Beispiel, eine erfundene Person, testete fünf Notizen gratis. Vier klappten.",
+   "sub": "Ein erfundenes Beispiel",
+   "caption": "GRATIS TESTEN",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Aufgabe: 5 Notizen"
+     },
+     {
+      "out": "Gratis: 4 von 5 okay ✓"
+     }
+    ]
+   },
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 SCHRITTE",
+   "items": [
+    "5 Aufgaben gratis testen",
+    "Tarifseite lesen",
+    "Zahlen, wenn Limit stoppt"
+   ],
+   "sub": "Schritt 2",
+   "say": "Zwei: Lies Limits und Datenschutz auf der Seite des Anbieters.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Dann stoppte ein Limit eine echte Deadline. Erst jetzt lohnt sich Bezahlen.",
+   "sub": "Ein erfundenes Beispiel",
+   "caption": "BLOCKIERT: JETZT ZAHLEN",
+   "tone": "red",
+   "layer": "expert",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Limit erreicht: Deadline"
+     },
+     {
+      "out": "Echte Arbeit blockiert ✗"
+     }
+    ]
+   },
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 SCHRITTE",
+   "items": [
+    "5 Aufgaben gratis testen",
+    "Tarifseite lesen",
+    "Zahlen, wenn Limit stoppt"
+   ],
+   "sub": "Schritt 3",
+   "say": "Drei: Zahle nur, wenn ein Limit echte Arbeit blockiert.",
+   "layer": "expert",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "KEIN STOPP",
+   "label": "noch nicht zahlen",
+   "sub": "Echte Arbeit entscheidet",
+   "say": "Stoppt nichts deine echte Arbeit, zahlst du nichts.",
+   "layer": "expert",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "Erst gratis testen",
+    "Tarifseite lesen",
+    "Bei Blockade zahlen"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz: gratis testen, Seite lesen, bei Blockade zahlen.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PROBIER ES",
+   "hint": "5 Aufgaben gratis testen",
+   "sub": "Nächstes Mal: Modell wählen",
+   "say": "Also, für KI zahlen? Probier es: Teste heute fünf Aufgaben gratis.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  }
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "decision_framework",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als erfunden oder angenommen markierte Beispiele dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+   "verified": "2026-12-06",
+   "claim": "FAQ zum kostenlosen ChatGPT-Tarif: getrennte Limits je Werkzeug (Bilderstellung, Datenanalyse, Uploads), ChatGPT zeigt an, wann man es erneut versuchen kann, das Limit eines Werkzeugs sperrt die anderen nicht, ein volles Gespräch lässt sich in einem neuen Chat fortsetzen, höhere Limits im Bezahltarif"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "OpenAI-Hilfe: In Einzeltarifen (Free, Plus, Pro) dürfen Inhalte für das Training genutzt werden, über eine Einstellung oder das Datenschutzportal kann man widersprechen; Business, Enterprise, Edu und API sind standardmäßig ausgenommen; temporäre Chats werden nicht zur Verbesserung der Modelle genutzt; Daumen-Feedback kann die Nutzung des ganzen Gesprächs erlauben, auch nach dem Widerspruch"
+  },
+  {
+   "url": "https://support.google.com/gemini/answer/16275805",
+   "verified": "2026-12-06",
+   "claim": "Seite zu den Limits der Gemini-Apps: Limits hängen von Komplexität der Eingabe, Funktionen und Chat-Länge ab; Bezahltarife haben höhere Limits; manche Funktionen brauchen einen Bezahltarif; kostenlose Nutzer werden bei knapper Kapazität zuerst begrenzt; Limits können sich ohne Ankündigung ändern; ein neuer Chat pro Thema spart Nutzung; am Limit kann man auf die Erneuerung warten oder upgraden; die Nutzung wird in den Einstellungen angezeigt"
+  },
+  {
+   "url": "https://support.google.com/gemini/answer/13594961",
+   "verified": "2026-12-06",
+   "claim": "Datenschutz-Hub der Gemini-Apps: Eingaben, Dateien und erzeugte Inhalte werden erfasst; ein Teil der Chats wird von geschulten Prüfern gelesen und bis zu drei Jahre gespeichert, auch nach dem Löschen; eine Verlaufseinstellung steuert das Speichern; Google rät, nichts einzugeben, was kein menschlicher Prüfer sehen soll"
+  },
+  {
+   "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+   "verified": "2026-12-06",
+   "claim": "Datenschutz-Center von Anthropic: Bei Free, Pro und Max dürfen Chats nur auf Wunsch der Nutzer, zur Sicherheitsprüfung oder bei ausdrücklicher Zustimmung fürs Training genutzt werden; Inkognito-Chats werden nie zur Verbesserung von Claude genutzt; Daumen-Feedback speichert das Gespräch bis zu 5 Jahre"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

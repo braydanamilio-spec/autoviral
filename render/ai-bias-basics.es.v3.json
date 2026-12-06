@@ -1,0 +1,163 @@
+{
+ "outro": {
+  "takeaway": "Da contexto, pide varias miradas, verifica.",
+  "action": "Haz una pregunta dos veces y compara.",
+  "next": "Verificar datos con IA"
+ },
+ "lang": "es",
+ "voice": "Monica",
+ "series": "IA PASO A PASO",
+ "ep": "EP 19",
+ "title": "¿Es neutral la IA?",
+ "steps": [
+  "PREGUNTA",
+  "SESGO",
+  "PRUEBA",
+  "3 HÁBITOS"
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Los ejemplos marcados como inventados o supuestos son ilustrativos. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+   "verified": "2026-12-06",
+   "claim": "NIST AI RMF 1.0, Fair with harmful bias managed: three bias categories (systemic, computational and statistical, human-cognitive), each can occur without prejudice or discriminatory intent, bias is broader than demographic balance and data representativeness, non-representative samples, AI can increase the speed and scale of biases"
+  },
+  {
+   "url": "https://arxiv.org/abs/2311.14096",
+   "verified": "2026-12-06",
+   "claim": "Tao et al., Cultural Bias and Cultural Alignment of Large Language Models: five OpenAI models vs Integrated Values Surveys of 107 countries and territories; default answers closest to English-speaking and Protestant European countries; cultural prompting improved 71.0 to 81.3 percent of countries, 19 to 29 percent no improvement or worse, reduces but does not eliminate the gap; limits: English prompts, survey-style answers, later training data undisclosed"
+  },
+  {
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html",
+   "verified": "2026-12-06",
+   "claim": "Petrov et al., Language Model Tokenizers Introduce Unfairness Between Languages (NeurIPS 2023), abstract: token counts for the same content differ across languages by up to 15 times in some cases; affects cost of commercial services, latency and context available"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ },
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "¿Es neutral la IA?",
+    "5 modelos, 107 países"
+   ],
+   "say": "¿Es neutral la IA? Cinco modelos, 107 países.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "stamp",
+   "step": 1,
+   "word": "NO NEUTRAL",
+   "sub": "el sesgo no exige mala intención",
+   "say": "No del todo. El NIST dice que el sesgo puede aparecer sin mala intención.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 HÁBITOS",
+   "items": [
+    "Da tu contexto",
+    "Pide varias miradas",
+    "Verifica la respuesta"
+   ],
+   "sub": "Paso 1",
+   "say": "Uno: da tu contexto.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Investigadores hicieron a cinco modelos preguntas de encuesta de 107 países. Añadir el país como contexto ayudó.",
+   "sub": "Un estudio real",
+   "caption": "AÑADE CONTEXTO",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Añade: vivo en este país"
+     },
+     {
+      "out": "Respuestas más cercanas ✓"
+     }
+    ]
+   },
+   "src": "https://arxiv.org/abs/2311.14096"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 HÁBITOS",
+   "items": [
+    "Da tu contexto",
+    "Pide varias miradas",
+    "Verifica la respuesta"
+   ],
+   "sub": "Paso 2",
+   "say": "Dos: pide varias miradas.",
+   "src": "https://arxiv.org/abs/2311.14096"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "71-81%",
+   "label": "países más cerca",
+   "sub": "El contexto ayuda, no siempre",
+   "say": "Con el país como contexto, las respuestas se acercaron en 71 a 81 por ciento de los países. No en todos.",
+   "src": "https://arxiv.org/abs/2311.14096",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 HÁBITOS",
+   "items": [
+    "Da tu contexto",
+    "Pide varias miradas",
+    "Verifica la respuesta"
+   ],
+   "sub": "Paso 3",
+   "say": "Tres: verifica, y nunca des por hecho que es neutral.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMEN",
+   "items": [
+    "Da contexto",
+    "Pide miradas",
+    "Verifica"
+   ],
+   "sub": "Resumen",
+   "say": "En corto: contexto, miradas, verificar.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PRUEBA ESTO",
+   "hint": "Haz una pregunta dos veces",
+   "sub": "Sigue: verificar datos con IA",
+   "say": "Entonces, ¿es neutral la IA? No del todo. Cinco modelos, 107 países. Pruébalo: hoy haz una pregunta dos veces y compara.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  }
+ ]
+}

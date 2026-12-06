@@ -1,0 +1,164 @@
+{
+ "outro": {
+  "takeaway": "Entraîner, ajuster, répondre.",
+  "action": "Dites à un ami qui est qui.",
+  "next": "Les fenêtres de contexte"
+ },
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉPISODE 15",
+ "title": "3 mots de l'IA qu'on confond",
+ "steps": [
+  "ENTRAÎNER",
+  "AJUSTER",
+  "RÉPONDRE",
+  "3 MOTS"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "3 mots d'IA",
+    "qu'on confond."
+   ],
+   "say": "3 mots d'IA qu'on confond. Lequel est lequel ?",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "stamp",
+   "step": 3,
+   "word": "3 MÉTIERS",
+   "sub": "apprendre, adapter, répondre",
+   "say": "Ce sont trois métiers différents : apprendre, adapter, répondre.",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "vis",
+   "step": 0,
+   "say": "L'entraînement : un modèle lit des exemples et ajuste peu à peu ses paramètres.",
+   "sub": "Définition du glossaire",
+   "caption": "ENTRAÎNEMENT = APPRENDRE",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "entraînement"
+     },
+     {
+      "out": "lit des exemples, ajuste ✓"
+     }
+    ]
+   },
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Le fine-tuning : une seconde passe sur un modèle préentraîné, pour une tâche précise.",
+   "sub": "Définition du glossaire",
+   "caption": "FINE-TUNING = ADAPTER",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "fine-tuning"
+     },
+     {
+      "out": "seconde passe, une tâche ✓"
+     }
+    ]
+   },
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "PARAMÈTRES",
+   "label": "l'entraînement les change",
+   "sub": "Un prompt n'y touche pas",
+   "say": "Un prompt ne touche pas aux paramètres. L'entraînement et le fine-tuning les changent.",
+   "layer": "expert",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/tuning"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "L'inférence : le modèle entraîné produit une réponse à votre prompt.",
+   "sub": "Définition du glossaire",
+   "caption": "INFÉRENCE = RÉPONDRE",
+   "tone": "green",
+   "layer": "expert",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "inférence"
+     },
+     {
+      "out": "le modèle répond au prompt ✓"
+     }
+    ]
+   },
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "layer": "expert",
+   "title": "RÉSUMÉ",
+   "items": [
+    "Entraînement : apprendre",
+    "Fine-tuning : adapter",
+    "Inférence : répondre"
+   ],
+   "sub": "Résumé",
+   "say": "En bref : l'entraînement apprend, le fine-tuning adapte, l'inférence répond.",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "À ESSAYER",
+   "hint": "Dites à un ami qui est qui",
+   "sub": "Prochaine vidéo : les fenêtres de contexte",
+   "say": "Fini la confusion entre ces 3 mots. Essayez : dites à un ami qui est qui.",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  }
+ ],
+ "format": "glossary",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/glossary",
+   "verified": "2026-12-06",
+   "claim": "Glossaire de machine learning de Google : jeton (unité de base ; mot, caractère ou sous-mot ; « dogs like cats » = 3 jetons de mots ; « bike fish » = 9 jetons de caractères), prompt (tout texte donné à un LLM pour l'orienter ; d'une expression à un roman ; question, consigne, exemple, rôle, entrée partielle), fenêtre de contexte (nombre de jetons qu'un modèle peut traiter dans un prompt), modèle (paramètres et structure ; peut être enregistré, restauré, copié), paramètre (poids et biais appris à l'entraînement), entraînement (lit des exemples, ajuste peu à peu les paramètres, chaque exemple de quelques fois à des milliards de fois), inférence (utiliser un modèle entraîné pour répondre à un prompt ; sens différent en statistique), hallucination (sortie plausible mais factuellement fausse), vecteur d'embedding (suite de nombres ; éléments proches, nombres proches ; 73 000 espèces d'arbres ; change au réentraînement), fine-tuning (seconde passe propre à une tâche sur un modèle préentraîné ; centaines ou milliers d'exemples), agent (logiciel qui raisonne, planifie et exécute des actions pour l'utilisateur ; autre sens en apprentissage par renforcement), RAG (ancrage dans des connaissances récupérées après l'entraînement ; quatre motivations)"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+   "verified": "2026-12-06",
+   "claim": "Glossaire d'Anthropic : la fenêtre de contexte est la mémoire de travail du modèle, distincte du corpus d'entraînement ; les jetons sont les plus petites unités (mots, sous-mots, caractères, octets) ; préentraînement sur un grand corpus non étiqueté pour prédire le mot suivant ; le fine-tuning est un entraînement supplémentaire d'un modèle préentraîné ; le RAG récupère des données à l'exécution et les passe dans la fenêtre de contexte"
+  },
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+   "verified": "2026-12-06",
+   "claim": "Cours accéléré de ML de Google, LLM : fine-tuning, distillation et prompt engineering : le fine-tuning entraîne un LLM de base sur des données propres à une tâche et garde la taille du modèle d'origine ; le prompt engineering personnalise la sortie avec des exemples ou des consignes sans changer les paramètres du modèle"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

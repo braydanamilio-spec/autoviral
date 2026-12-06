@@ -1,0 +1,646 @@
+{
+ "outro": {
+  "takeaway": "Tugasmu dulu, harga belakangan.",
+  "action": "Uji versi gratis dengan lima bahan kerjamu sendiri.",
+  "next": "Memilih model"
+ },
+ "lang": "id",
+ "tts": "auto",
+ "series": "AI BERTAHAP",
+ "ep": "PANJANG 15",
+ "title": "AI gratis atau berbayar: putuskan tanpa lihat harga",
+ "thumb": {
+  "line1": "AI GRATIS ATAU BERBAYAR?",
+  "line2": "PUTUSKAN TANPA HARGA.",
+  "badge": "?",
+  "tag": "KEPUTUSAN DUIT"
+ },
+ "chapters": [
+  {
+   "title": "Pengantar",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "AI gratis atau berbayar? Lewati harganya, uji dulu 5 tugasmu sendiri. Kebanyakan orang memilih paket cuma dengan menebak. Ada cara yang lebih waras, dan mulainya dari daftar kerjamu. Ini uji lima langkah tanpa satu pun harga.",
+     "lines": [
+      "AI GRATIS ATAU BERBAYAR?",
+      "PUTUSKAN TANPA HARGA."
+     ],
+     "tag": "KEPUTUSAN DUIT DAN BATAS PAKAI",
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "compare",
+     "say": "Ada dua cara memutuskan. Menebak berarti termakan hype, bayar jaga-jaga, lalu lupa. Menguji berarti mendata tugas, mencoba versi gratis, dan bayar hanya saat ada yang menghambat.",
+     "title": "DUA CARA MEMUTUSKAN",
+     "left": {
+      "title": "Menebak",
+      "items": [
+       "Termakan hype",
+       "Bayar jaga-jaga",
+       "Lalu lupa"
+      ]
+     },
+     "right": {
+      "title": "Menguji",
+      "items": [
+       "Data tugasmu",
+       "Coba versi gratis",
+       "Bayar saat terhambat"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "hype",
+      "mendata tugas"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "points",
+     "say": "Ini rencananya. Data tugasmu. Uji versi gratis dengan bahan kerjamu sendiri. Baca batas, fitur, dan privasi di halaman paket. Bayar hanya kalau batas menghambat kerja nyata. Lalu tinjau tiap bulan.",
+     "title": "5 LANGKAH",
+     "items": [
+      "Data tugasmu",
+      "Uji gratis, 5 bahan",
+      "Baca halaman paket",
+      "Bayar jika terhambat",
+      "Tinjau tiap bulan"
+     ],
+     "beats": [
+      "Data tugasmu",
+      "versi gratis",
+      "halaman paket",
+      "tiap bulan"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    }
+   ]
+  },
+  {
+   "title": "Daftar tugasmu",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Langkah satu terjadi sebelum kamu buka halaman paket mana pun. Tulis apa yang benar-benar kamu kerjakan dengan AI dalam seminggu biasa. Bukan yang kedengaran keren. Tugas dulu, alat belakangan.",
+     "tag": "LANGKAH 1: MINGGUMU",
+     "text": "Tugas dulu, alat belakangan.",
+     "beats": [
+      "seminggu biasa",
+      "alat belakangan"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "terminal",
+     "say": "Kenalkan Dimas Contoh, tokoh rekaan. Dimas mendata tiga tugas. Merangkum catatan rapat, tiap minggu, risiko rendah. Menulis draf email klien, tiap hari, risiko sedang. Mengecek pasal kontrak, jarang, risiko tinggi.",
+     "title": "DAFTAR TUGAS DIMAS (CONTOH)",
+     "nodes": [
+      "Tugas",
+      "Seberapa sering",
+      "Risiko jika salah"
+     ],
+     "caption": "Contoh rekaan, setia pada kisah Dimas",
+     "beats": [
+      "catatan rapat",
+      "email klien",
+      "pasal kontrak"
+     ],
+     "term": {
+      "title": "contoh",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Catatan rapat: mingguan, risiko rendah"
+       },
+       {
+        "out": "Email klien: harian, risiko sedang"
+       },
+       {
+        "out": "Pasal kontrak: jarang, risiko tinggi"
+       }
+      ]
+     },
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "points",
+     "say": "Di samping tiap tugas, tulis empat catatan. Seberapa sering kamu mengerjakannya. Apakah ada data pribadi. Berapa harga kalau jawabannya salah. Dan apakah tenggat bikin menunggu terasa menyiksa.",
+     "title": "CATAT DI SAMPING TIAP TUGAS",
+     "items": [
+      "Seberapa sering",
+      "Ada data pribadi?",
+      "Harga jawaban salah",
+      "Tekanan tenggat"
+     ],
+     "beats": [
+      "Seberapa sering",
+      "data pribadi",
+      "jawabannya salah",
+      "tenggat"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "stat",
+     "say": "Sekarang pilih lima bahan kerja nyata dari daftar itu. Email asli, catatan asli, bagian pribadinya dihapus. Lima itu patokan kami, bukan hukum. Cukup kecil untuk selesai hari ini, cukup nyata untuk mengajarimu sesuatu.",
+     "value": "5 BAHAN",
+     "label": "dari kerjamu sendiri",
+     "beats": [
+      "Email asli",
+      "patokan kami"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    }
+   ]
+  },
+  {
+   "title": "Uji versi gratis",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Langkah dua: jalankan lima bahan itu di versi gratis. Lewatkan demo dari video dan pertanyaan uji yang terkenal. Pakai kerjamu sendiri, karena hanya itu yang menunjukkan apakah gratis sudah cukup buatmu.",
+     "tag": "LANGKAH 2: UJINYA",
+     "text": "Versi gratis, bahanmu.",
+     "beats": [
+      "kerjamu sendiri",
+      "sudah cukup"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "flow",
+     "say": "Jalankan kelimanya. Nilai tiap jawaban: bagus, bisa diperbaiki, atau tak berguna. Catat juga apa yang menghambat, misalnya pesan batas atau fitur yang terkunci. Pakai lima yang sama di setiap alat yang kamu bandingkan, supaya adil.",
+     "title": "UJI GRATISNYA",
+     "nodes": [
+      "Jalankan 5 bahan",
+      "Nilai tiap jawaban",
+      "Catat yang menghambat"
+     ],
+     "caption": "Lima yang sama, tiap alat",
+     "beats": [
+      "Jalankan kelimanya",
+      "bisa diperbaiki",
+      "menghambat"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "terminal",
+     "say": "Hasil Dimas, semuanya rekaan. Kedua rangkuman catatan: bagus. Satu email: bisa diperbaiki. Email kedua: bagus, tapi muncul pesan batas. Pasal kontrak: tak berguna, dan terlalu berisiko untuk dipercaya. Tiga bagus ditambah satu bisa diperbaiki, jadi empat dari lima terpakai.",
+     "title": "NILAI DIMAS (CONTOH)",
+     "nodes": [
+      "Bahan",
+      "Nilai",
+      "Terhambat?"
+     ],
+     "caption": "Nilai rekaan",
+     "beats": [
+      "rangkuman catatan",
+      "pesan batas",
+      "Pasal kontrak"
+     ],
+     "term": {
+      "title": "nilai",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Catatan 1, 2: bagus"
+       },
+       {
+        "out": "Email 3: bisa diperbaiki"
+       },
+       {
+        "out": "Email 4: bagus, ada pesan batas"
+       },
+       {
+        "out": "Pasal 5: tak berguna"
+       },
+       {
+        "out": "Cek: 3 bagus + 1 perbaikan = 4 dari 5"
+       }
+      ]
+     },
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "compare",
+     "say": "Bedanya penting. Uji yang baik memakai bahanmu sendiri, lima yang sama tiap kali, dan nilai tertulis. Uji malas memakai satu prompt terkenal, berganti tiap putaran, dan mengandalkan perasaan.",
+     "title": "UJI BAIK ATAU UJI MALAS",
+     "left": {
+      "title": "Uji baik",
+      "items": [
+       "Bahanmu sendiri",
+       "Lima yang sama",
+       "Nilai tertulis"
+      ]
+     },
+     "right": {
+      "title": "Uji malas",
+      "items": [
+       "Satu prompt terkenal",
+       "Berganti tiap putaran",
+       "Cuma perasaan"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "bahanmu sendiri",
+      "prompt terkenal"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "stat",
+     "say": "Seperti apa batas pemakaian itu? Halaman versi gratis dari satu penyedia bilang tiap alat punya batasnya sendiri, dan aplikasinya menunjukkan kapan kamu bisa coba lagi. Jadi batas itu jeda, bukan macet total. Hitung seberapa sering kamu dijeda.",
+     "value": "SEBUAH JEDA",
+     "label": "batas memberi tahu kapan coba lagi",
+     "beats": [
+      "batasnya sendiri",
+      "coba lagi"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    }
+   ]
+  },
+  {
+   "title": "Baca halaman paket",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Langkah tiga: baca halaman paket resmi penyedia, hari ini juga. Bukan video, bukan forum, bukan blog tahun lalu. Paket dan batas berubah, jadi satu-satunya halaman yang layak dipercaya ya yang resmi.",
+     "tag": "LANGKAH 3: SUMBERNYA",
+     "text": "Halaman resmi penyedia.",
+     "beats": [
+      "halaman paket resmi",
+      "berubah"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "points",
+     "say": "Cari tiga hal. Batas: apa yang terjadi saat jatahmu habis. Fitur: apa yang tidak ada di versi gratis. Dan syarat privasi: apa yang terjadi pada obrolanmu. Baca seluruh halamannya, jangan cuma judulnya.",
+     "title": "TIGA HAL YANG DICARI",
+     "items": [
+      "Batas",
+      "Fitur",
+      "Syarat privasi"
+     ],
+     "beats": [
+      "Batas",
+      "Fitur",
+      "syarat privasi"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "stat",
+     "say": "Halaman bantuan satu penyedia menyebut batas bisa berubah tanpa pemberitahuan, dan pengguna gratis dibatasi lebih dulu saat kapasitas sempit. Karena itu kami tidak menyebut angka. Cek halaman paketnya hari ini.",
+     "value": "TANPA KABAR",
+     "label": "batas bisa berubah mendadak",
+     "beats": [
+      "tanpa pemberitahuan",
+      "pengguna gratis"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "compare",
+     "say": "Menurut halaman itu, beginilah yang biasanya berbeda. Versi gratis punya batas standar, dan beberapa fitur butuh paket berbayar. Paket berbayar dapat batas lebih tinggi, meski itu pun bisa berubah. Lima bahanmu menunjukkan apakah selisihnya berarti.",
+     "title": "YANG MUNGKIN BEDA",
+     "left": {
+      "title": "Versi gratis",
+      "items": [
+       "Batas standar",
+       "Sebagian fitur terkunci",
+       "Dibatasi dulu saat ramai"
+      ]
+     },
+     "right": {
+      "title": "Versi berbayar",
+      "items": [
+       "Batas lebih tinggi",
+       "Fitur lebih lengkap",
+       "Bisa tetap berubah"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "batas standar",
+      "batas lebih tinggi"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "flow",
+     "say": "Saat kena batas, kamu bisa menunggu jatah diperbarui atau upgrade. Sebelum upgrade, coba perubahan kecil. Mulai obrolan baru untuk tiap topik, karena halaman itu bilang cara ini menghemat pemakaian, dan simpan file raksasa sampai kamu memang butuh.",
+     "title": "SAAT KENA BATAS",
+     "nodes": [
+      "Tunggu jatah baru",
+      "Perubahan kecil dulu",
+      "Upgrade jika terhambat"
+     ],
+     "caption": "Pilihan di halaman paket",
+     "beats": [
+      "menunggu",
+      "obrolan baru",
+      "upgrade"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    }
+   ]
+  },
+  {
+   "title": "Gratis pun ada syaratnya",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Gratis bukan berarti tanpa syarat. Alat gratis tetap punya aturan data. Baca dulu apa yang terjadi pada obrolanmu sebelum menempel sesuatu yang pribadi. Gratis bisa memakan ongkos berupa data, bukan cuma batas.",
+     "tag": "TANGKAPANNYA",
+     "text": "Gratis pun punya aturan data.",
+     "beats": [
+      "aturan data",
+      "pribadi"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "compare",
+     "say": "Contoh nyata dari halaman bantuan satu penyedia. Di paket personal, isi obrolan bisa dipakai melatih model, dan ada pengaturan untuk menolaknya. Paket bisnis dikecualikan secara bawaan. Perusahaan sama, syarat beda.",
+     "title": "PENYEDIA SAMA, DUA SYARAT",
+     "left": {
+      "title": "Paket personal",
+      "items": [
+       "Obrolan bisa melatih model",
+       "Ada pengaturan untuk menolak",
+       "Baca di halamannya"
+      ]
+     },
+     "right": {
+      "title": "Paket bisnis",
+      "items": [
+       "Dikecualikan secara bawaan",
+       "Syarat data sendiri",
+       "Admin mengelola pengaturan"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "paket personal",
+      "paket bisnis"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "points",
+     "say": "Cari sakelar-sakelar kecil. Pengaturan pelatihan. Obrolan sementara atau mode penyamaran, yang menurut dua penyedia tidak dipakai untuk meningkatkan model. Umpan balik jempol, yang bisa membuat satu obrolan utuh dipakai. Dan peninjau manusia.",
+     "title": "SAKELAR PRIVASI KECIL",
+     "items": [
+      "Pengaturan pelatihan",
+      "Obrolan sementara",
+      "Umpan balik jempol",
+      "Peninjau manusia"
+     ],
+     "beats": [
+      "pengaturan pelatihan",
+      "sementara",
+      "jempol",
+      "peninjau manusia"
+     ],
+     "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
+    },
+    {
+     "v": "quote",
+     "say": "Satu aturan sederhana untuk semua tingkat. Jangan tempel kata sandi, nomor identitas, rahasia klien, atau data medis. Halaman satu penyedia menyarankan jangan masukkan apa pun yang tak ingin dilihat peninjau manusia.",
+     "tag": "SEMUA TINGKAT",
+     "text": "Tanpa rahasia, gratis atau berbayar.",
+     "beats": [
+      "kata sandi",
+      "tak ingin dilihat"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    }
+   ]
+  },
+  {
+   "title": "Bayar hanya saat terhambat",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Langkah empat: bayar hanya saat batas menghambat kerja nyata. Bukan saat fitur terlihat mengilap. Bukan karena semua orang sudah bayar. Tanyakan: apakah batas menghalangiku menyelesaikan sesuatu yang penting minggu ini?",
+     "tag": "LANGKAH 4: PEMICUNYA",
+     "text": "Bayar saat batas menghambat kerja nyata.",
+     "beats": [
+      "kerja nyata",
+      "mengilap"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "compare",
+     "say": "Bayar sekarang kalau batas menabrak tenggat, terjadi hampir tiap minggu, dan perbaikan kecil tak membantu. Belum perlu kalau kamu cuma tergiur fitur mengilap, atau sekali kena batas. Satu sore buruk bukan pola.",
+     "title": "BAYAR SEKARANG ATAU BELUM",
+     "left": {
+      "title": "Bayar sekarang",
+      "items": [
+       "Batas menabrak tenggat",
+       "Terjadi hampir tiap minggu",
+       "Perbaikan kecil gagal"
+      ]
+     },
+     "right": {
+      "title": "Belum perlu",
+      "items": [
+       "Fitur mengilap",
+       "Sekali kena batas",
+       "Orang lain bayar"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "tenggat",
+      "mengilap"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "flow",
+     "say": "Satu cek lagi. Saat ada yang menghambat, tanya dulu: batas atau mutu jawaban? Batas bisa jadi alasan membayar. Mutu yang buruk mungkin butuh alat lain, dan paket lebih besar tidak memperbaikinya.",
+     "title": "BATAS ATAU MUTU?",
+     "nodes": [
+      "Apa yang menghambat?",
+      "Batas: pertimbangkan bayar",
+      "Mutu: coba alat lain"
+     ],
+     "caption": "Nalar kami sendiri, bukan aturan",
+     "beats": [
+      "batas atau mutu jawaban",
+      "alat lain"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "terminal",
+     "say": "Langkah lima: tinjau tiap bulan. Dimas menghitung berapa kali kena batas, tenggat yang lewat, dan apakah gratis masih cukup. Angka rekaan: empat kali kena batas, dua tenggat lewat. Jadi Dimas bayar sebulan lagi, lalu cek ulang. Kalau jadi nol, balik ke gratis.",
+     "title": "TINJAUAN BULANAN (CONTOH)",
+     "nodes": [
+      "Kena batas",
+      "Tenggat lewat",
+      "Masih cukup?"
+     ],
+     "caption": "Angka rekaan, kebiasaan nyata",
+     "beats": [
+      "tiap bulan",
+      "tenggat yang lewat",
+      "balik ke gratis"
+     ],
+     "term": {
+      "title": "tinjauan",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Kena batas: 4 kali bulan ini"
+       },
+       {
+        "out": "Tenggat lewat: 2"
+       },
+       {
+        "out": "Gratis masih cukup? Tidak"
+       },
+       {
+        "out": "Putusan: bayar sebulan lagi"
+       }
+      ]
+     },
+     "src": "https://support.google.com/gemini/answer/16275805"
+    }
+   ]
+  },
+  {
+   "title": "Lebih dalam",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Batas yang jujur. Kami tak menyebut harga, kuota, atau nama model, karena semua itu berubah dan kami tak bisa menjamin masih terbaru. Tugasmu beda dari tugas Dimas. Dan akun kantor punya syarat sendiri, jadi tanyakan adminmu.",
+     "title": "BATAS YANG JUJUR",
+     "items": [
+      "Tanpa harga di sini",
+      "Paket terus berubah",
+      "Tugasmu berbeda",
+      "Akun kantor lain lagi"
+     ],
+     "beats": [
+      "harga",
+      "berubah",
+      "Tugasmu beda",
+      "adminmu"
+     ],
+     "layer": "expert",
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "stat",
+     "say": "Perhatikan juga apa yang bukan batas. Satu halaman bantuan bilang percakapan yang penuh itu terpisah dari batas pemakaianmu. Kamu bisa mulai obrolan baru, tapi ringkasan bisa menghilangkan kata-kata persis, jadi tempel kutipan yang kamu perlukan.",
+     "value": "OBROLAN BARU",
+     "label": "obrolan penuh bukan batas pakai",
+     "beats": [
+      "percakapan yang penuh",
+      "kata-kata persis"
+     ],
+     "layer": "expert",
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    }
+   ]
+  },
+  {
+   "title": "Ringkasan",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Rangkumannya. Data tugasmu. Uji versi gratis dengan lima bahan kerjamu sendiri. Baca batas, fitur, dan privasi di halaman paket. Bayar hanya saat batas menghambat kerja nyata. Tinjau tiap bulan.",
+     "title": "RINGKASAN",
+     "items": [
+      "Data tugasmu",
+      "Uji gratis, 5 bahan",
+      "Baca halaman paket",
+      "Bayar jika terhambat",
+      "Tinjau tiap bulan"
+     ],
+     "beats": [
+      "Data tugasmu",
+      "lima bahan kerjamu",
+      "privasi",
+      "tiap bulan"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "flow",
+     "say": "Ingat putarannya. Tugas masuk, uji gratis jalan, halaman paket memberi aturannya. Kalau benar-benar terhambat, bayar sebulan, dan tinjauan menentukan kamu lanjut atau tidak.",
+     "title": "PUTARANNYA",
+     "nodes": [
+      "Tugas dan uji gratis",
+      "Aturan halaman paket",
+      "Bayar jika terhambat, tinjau"
+     ],
+     "caption": "Gratis dulu, bayar saat terhambat",
+     "beats": [
+      "Tugas masuk",
+      "terhambat"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "quote",
+     "say": "Jadi, AI gratis atau berbayar? Jangan lihat harganya dulu. Lihat tugasmu sendiri. Uji versi gratis dengan lima di antaranya, baca halaman paket hari ini, dan bayar hanya saat kerja nyata terhambat. Coba ujinya minggu ini.",
+     "tag": "COBA MINGGU INI",
+     "text": "Harga belakangan. Tugasmu dulu.",
+     "beats": [
+      "tugasmu sendiri",
+      "kerja nyata"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    }
+   ]
+  }
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "decision_framework",
+  "checklist",
+  "comparison_table",
+  "pitfalls",
+  "calculation",
+  "runnable_code"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Contoh yang ditandai rekaan atau asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+   "verified": "2026-12-06",
+   "claim": "FAQ paket gratis ChatGPT: batas terpisah per alat (pembuatan gambar, analisis data, unggahan), ChatGPT menunjukkan kapan bisa mencoba lagi, batas satu alat tidak memblokir yang lain, percakapan penuh bisa dilanjutkan di obrolan baru, batas lebih tinggi di paket berbayar"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "Bantuan OpenAI: di paket individu (Free, Plus, Pro) isi obrolan bisa dipakai untuk pelatihan dan ada pengaturan atau portal privasi untuk menolak; Business, Enterprise, Edu, dan API dikecualikan secara bawaan; obrolan sementara tidak dipakai meningkatkan model; umpan balik jempol bisa membuat seluruh percakapan dipakai meski sudah menolak"
+  },
+  {
+   "url": "https://support.google.com/gemini/answer/16275805",
+   "verified": "2026-12-06",
+   "claim": "Halaman batas Gemini Apps: batas bergantung pada kerumitan prompt, fitur, dan panjang obrolan; paket berbayar mendapat batas lebih tinggi; sebagian fitur butuh paket berbayar; pengguna gratis dibatasi lebih dulu saat kapasitas sempit; batas bisa berubah tanpa pemberitahuan; obrolan baru per topik menghemat pemakaian; saat kena batas bisa menunggu pembaruan atau upgrade; pemakaian terlihat di pengaturan"
+  },
+  {
+   "url": "https://support.google.com/gemini/answer/13594961",
+   "verified": "2026-12-06",
+   "claim": "Pusat Privasi Gemini Apps: prompt, file, dan konten buatan dikumpulkan; sebagian obrolan ditinjau peninjau terlatih dan disimpan hingga tiga tahun meski dihapus; pengaturan riwayat mengatur penyimpanan; Google menyarankan tak memasukkan informasi yang tak ingin dilihat peninjau manusia"
+  },
+  {
+   "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+   "verified": "2026-12-06",
+   "claim": "Pusat privasi Anthropic: untuk Free, Pro, dan Max, obrolan hanya bisa dipakai untuk pelatihan lewat pilihan pengguna, tinjauan keamanan, atau persetujuan eksplisit; obrolan penyamaran tidak pernah dipakai meningkatkan Claude; umpan balik jempol menyimpan percakapan hingga 5 tahun"
+  }
+ ],
+ "native_review": false
+}

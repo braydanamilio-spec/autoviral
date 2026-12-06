@@ -1,0 +1,195 @@
+{
+  "outro": {
+    "takeaway": "まず無料で試す。",
+    "action": "自分の用事5つを、無料版で試す。",
+    "next": "モデルの選び方"
+  },
+  "lang": "ja",
+  "voice": "Kyoko",
+  "series": "一歩ずつわかるAI",
+  "ep": "第15回",
+  "title": "AIに課金？まだ早いかも",
+  "steps": [
+    "用事",
+    "試す",
+    "上限",
+    "3ステップ"
+  ],
+  "scenes": [
+    {
+      "v": "hook",
+      "step": 0,
+      "lines": [
+        "AIに課金？",
+        "まず5つ試す。"
+      ],
+      "say": "AIに課金？まず5つ試して。",
+      "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+      "v": "stamp",
+      "step": 0,
+      "word": "無料で試す",
+      "sub": "まず無料版から",
+      "say": "自分の用事5つを、無料版で試します。",
+      "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+      "v": "checklist",
+      "step": 3,
+      "show": 1,
+      "title": "3ステップ",
+      "items": [
+        "用事5つを無料で試す",
+        "プランのページを読む",
+        "止まったら払う"
+      ],
+      "sub": "ステップ1",
+      "say": "1つ目、自分の用事5つを無料版で動かす。",
+      "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+      "v": "vis",
+      "step": 1,
+      "say": "架空のハルカさんは、メモ5件を無料版で試しました。4件は使えました。",
+      "sub": "架空の例",
+      "caption": "無料で試す",
+      "tone": "yellow",
+      "visual": {
+        "kind": "terminal",
+        "cwd": "~",
+        "lines": [
+          {
+            "cmd": "用事：メモ5件"
+          },
+          {
+            "out": "無料版：5件中4件OK ✓"
+          }
+        ]
+      },
+      "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+      "v": "checklist",
+      "step": 3,
+      "show": 2,
+      "title": "3ステップ",
+      "items": [
+        "用事5つを無料で試す",
+        "プランのページを読む",
+        "止まったら払う"
+      ],
+      "sub": "ステップ2",
+      "say": "2つ目、上限と条件は、提供元の公式ページで確認。",
+      "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+      "v": "vis",
+      "step": 2,
+      "say": "そのあと、上限が本当の締め切りを止めました。ここで初めて、払う意味が出ます。",
+      "sub": "架空の例",
+      "caption": "止まった：有料を検討",
+      "tone": "red",
+      "layer": "expert",
+      "visual": {
+        "kind": "terminal",
+        "cwd": "~",
+        "lines": [
+          {
+            "cmd": "上限：締め切りに響いた"
+          },
+          {
+            "out": "本当の仕事が止まった ✗"
+          }
+        ]
+      },
+      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+      "v": "checklist",
+      "step": 3,
+      "show": 3,
+      "title": "3ステップ",
+      "items": [
+        "用事5つを無料で試す",
+        "プランのページを読む",
+        "止まったら払う"
+      ],
+      "sub": "ステップ3",
+      "say": "3つ目、上限が本当の仕事を止めたときだけ払う。",
+      "layer": "expert",
+      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+      "v": "big",
+      "step": 2,
+      "value": "止まらない",
+      "label": "まだ払わない",
+      "sub": "本当の仕事が決める",
+      "say": "本当の仕事が止まらないなら、まだ払いません。",
+      "layer": "expert",
+      "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+      "v": "recap",
+      "step": 4,
+      "title": "まとめ",
+      "items": [
+        "まず無料で試す",
+        "公式ページを読む",
+        "止まったら払う"
+      ],
+      "sub": "まとめ",
+      "say": "まとめ。無料で試し、公式ページを読み、止まったら払う。",
+      "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+      "v": "next",
+      "step": 4,
+      "title": "試してみよう",
+      "hint": "用事5つを無料版で試す",
+      "sub": "次回：モデルの選び方",
+      "say": "AIに課金？まず今日、用事5つを無料版で試してみてください。",
+      "src": "https://support.google.com/gemini/answer/16275805"
+    }
+  ],
+  "format": "decision_tree",
+  "value_types": [
+    "decision_framework",
+    "pitfalls",
+    "runnable_code"
+  ],
+  "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+  "sources": [
+    {
+      "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+      "verified": "2026-12-06",
+      "claim": "ChatGPT Free tier FAQ: separate limits per tool (image creation, data analysis, uploads), ChatGPT shows when you can try again, limits on one tool do not block others, a full conversation can continue in a new chat, higher rate limits on a paid plan"
+    },
+    {
+      "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+      "verified": "2026-12-06",
+      "claim": "OpenAI help: on individual plans (Free, Plus, Pro) content may be used for training and a setting or privacy portal lets you opt out; Business, Enterprise, Edu and API are excluded by default; temporary chats are not used to improve models; thumbs feedback may allow the whole conversation to be used even after opting out"
+    },
+    {
+      "url": "https://support.google.com/gemini/answer/16275805",
+      "verified": "2026-12-06",
+      "claim": "Gemini Apps limits page: limits depend on prompt complexity, features and chat length; paid tiers get higher limits; some features need a paid plan; free users limited first when capacity is tight; limits can change without notice; new chat per topic conserves usage; at a limit you can wait for the refresh or upgrade; usage is shown in settings"
+    },
+    {
+      "url": "https://support.google.com/gemini/answer/13594961",
+      "verified": "2026-12-06",
+      "claim": "Gemini Apps Privacy Hub: prompts, files and generated content are collected; a subset of chats is reviewed by trained reviewers, kept up to three years even if deleted; history setting controls saving; Google advises not entering information you would not want a human reviewer to see"
+    },
+    {
+      "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+      "verified": "2026-12-06",
+      "claim": "Anthropic privacy centre: for Free, Pro and Max chats may be used for training only by user choice, safety review or explicit opt-in; incognito chats are never used to improve Claude; thumbs feedback stores the conversation up to 5 years"
+    }
+  ],
+  "native_review": false,
+  "style": {
+    "hook": "hookq",
+    "theme": "ember"
+  }
+}

@@ -1,0 +1,205 @@
+{
+ "outro": {
+  "takeaway": "Satu file, satu lisensi, satu uji WiFi.",
+  "action": "Baca halaman lisensi satu runner hari ini.",
+  "next": "Memilih model"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 15",
+ "title": "Bisakah AI ngobrol tanpa WiFi?",
+ "steps": [
+  "WIFI",
+  "FILE",
+  "CEK",
+  "3 LANGKAH"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI bisa ngobrol",
+    "tanpa WiFi?"
+   ],
+   "say": "Bisakah AI ngobrol saat WiFi-mu dimatikan? Bisa, tapi hanya pada sebagian setelan.",
+   "src": "https://lmstudio.ai/docs/app/offline"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "SEBUAH FILE",
+   "sub": "model ada di disk-mu",
+   "say": "Model lokal itu file di disk-mu sendiri. Komputermu yang bekerja.",
+   "src": "https://lmstudio.ai/docs/app/basics"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 LANGKAH",
+   "items": [
+    "Ambil file model",
+    "Cek lisensi, memori",
+    "Uji dengan WiFi mati"
+   ],
+   "sub": "Langkah 1",
+   "say": "Satu: ambil file model, dari dokumentasi resmi runner-nya.",
+   "src": "https://lmstudio.ai/docs/app/basics"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Contoh rekaan: satu perintah menyebut model fiktif dan membuka obrolan.",
+   "sub": "Hanya contoh",
+   "caption": "MODEL FIKTIF",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "run example-model"
+     },
+     {
+      "out": "Halo! (ilustrasi) ✓"
+     }
+    ]
+   },
+   "src": "https://docs.ollama.com/quickstart"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 LANGKAH",
+   "items": [
+    "Ambil file model",
+    "Cek lisensi, memori",
+    "Uji dengan WiFi mati"
+   ],
+   "sub": "Langkah 2",
+   "say": "Dua: cek lisensi dan memorimu dulu.",
+   "src": "https://lmstudio.ai/docs/app/basics"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Waspadai modenya. Model cloud tidak berjalan di komputermu. Pilih yang lokal.",
+   "sub": "Baca pesan pengaturan",
+   "caption": "CLOUD: BUKAN LOKAL",
+   "tone": "red",
+   "layer": "expert",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "mode: cloud"
+     },
+     {
+      "out": "Bukan di komputermu ✗"
+     }
+    ]
+   },
+   "src": "https://docs.ollama.com/"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 LANGKAH",
+   "items": [
+    "Ambil file model",
+    "Cek lisensi, memori",
+    "Uji dengan WiFi mati"
+   ],
+   "sub": "Langkah 3",
+   "say": "Tiga: matikan WiFi dan uji.",
+   "layer": "expert",
+   "src": "https://lmstudio.ai/docs/app/offline"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "WIFI MATI",
+   "label": "tetap ngobrol",
+   "sub": "Ujinya sederhana",
+   "say": "WiFi mati, tetap ngobrol. Itulah ujinya.",
+   "layer": "expert",
+   "src": "https://lmstudio.ai/docs/app/offline"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Model adalah file",
+    "Cek lisensi, memori",
+    "Uji dengan WiFi mati"
+   ],
+   "sub": "Ringkasan",
+   "say": "Singkatnya: satu file, cek lisensi, uji WiFi.",
+   "src": "https://lmstudio.ai/docs/app/basics"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Baca halaman lisensi satu runner",
+   "sub": "Berikutnya: memilih model",
+   "say": "Jadi, tanpa WiFi? Coba: baca halaman lisensi satu runner hari ini.",
+   "src": "https://lmstudio.ai/docs/app/offline"
+  }
+ ],
+ "format": "comparison",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Contoh yang ditandai rekaan atau asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://docs.ollama.com/quickstart",
+   "verified": "2026-12-06",
+   "claim": "Panduan memulai Ollama: unduh untuk macOS, Windows, atau Linux; model cloud butuh masuk akun dan kunci API, model lokal tak butuh kunci API; ukuran unduhan model lokal tertera di samping perintah; disarankan memori video atau memori terpadu, konteks lebih besar butuh lebih banyak memori, dengan VRAM kurang RAM sistem bisa dipakai tetapi mungkin lebih lambat; ollama run mengunduh model dan memulai obrolan di komputermu, /bye untuk keluar"
+  },
+  {
+   "url": "https://docs.ollama.com/",
+   "verified": "2026-12-06",
+   "claim": "Beranda dokumentasi Ollama: model cloud menjalankan model tanpa GPU lokal; model lokal mengunduh Ollama dan menjalankan model di komputermu; halaman itu tak memuat pernyataan privasi"
+  },
+  {
+   "url": "https://github.com/ollama/ollama/blob/main/LICENSE",
+   "verified": "2026-12-06",
+   "claim": "Berkas LICENSE repositori Ollama: Lisensi MIT, hak cipta Ollama (mencakup perangkat lunaknya, bukan lisensi tiap model)"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/offline",
+   "verified": "2026-12-06",
+   "claim": "Halaman offline LM Studio: beroperasi sepenuhnya offline setelah file model diunduh; apa pun yang dimasukkan saat mengobrol dengan model terunduh tak keluar dari perangkat; dokumen dan server lokal tetap lokal; mencari dan mengunduh model, mengunduh runtime, dan mengecek pembaruan aplikasi butuh jaringan"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/basics",
+   "verified": "2026-12-06",
+   "claim": "Halaman memulai LM Studio: model berbeda dirilis dengan lisensi berbeda dan tingkat keterbukaan bervariasi; menjalankan lokal butuh bobot, sering satu file atau lebih; memuat model mengalokasikan RAM untuk bobot dan parameter; tab Discover mengunduh, tab Chat memuat"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/system-requirements",
+   "verified": "2026-12-06",
+   "claim": "Persyaratan sistem LM Studio: cek persyaratan per sistem operasi; mesin bermemori kecil sebaiknya memakai model lebih kecil dan ukuran konteks sedang"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/basics/download-model",
+   "verified": "2026-12-06",
+   "claim": "Halaman unduh model LM Studio: pilihan unduhan adalah model yang sama pada tingkat kuantisasi berbeda; kuantisasi memampatkan file model dan menurunkan mutu sampai batas tertentu"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "outro": {
+  "takeaway": "Kontext nennen, Sichtweisen erfragen, prüfen.",
+  "action": "Stelle eine Frage zweimal und vergleiche.",
+  "next": "KI-Faktencheck"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 19",
+ "title": "Ist KI neutral?",
+ "steps": [
+  "FRAGE",
+  "VERZERRUNG",
+  "TEST",
+  "3 GEWOHNHEITEN"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Ist KI neutral?",
+    "5 Modelle, 107 Länder"
+   ],
+   "say": "Ist KI neutral? Fünf Modelle, 107 Länder.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "stamp",
+   "step": 1,
+   "word": "NICHT NEUTRAL",
+   "sub": "Verzerrung braucht keine Absicht",
+   "say": "Nicht ganz. Laut NIST entsteht Verzerrung auch ohne böse Absicht.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 GEWOHNHEITEN",
+   "items": [
+    "Kontext nennen",
+    "Mehrere Sichtweisen",
+    "Antwort prüfen"
+   ],
+   "sub": "Schritt 1",
+   "say": "Eins: Nenne deinen Kontext.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Forschende stellten fünf Modellen Umfragefragen aus 107 Ländern. Der Kontext Land half.",
+   "sub": "Eine echte Studie",
+   "caption": "KONTEXT NENNEN",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Dazu: Ich lebe in diesem Land"
+     },
+     {
+      "out": "Antworten rückten näher ✓"
+     }
+    ]
+   },
+   "src": "https://arxiv.org/abs/2311.14096"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 GEWOHNHEITEN",
+   "items": [
+    "Kontext nennen",
+    "Mehrere Sichtweisen",
+    "Antwort prüfen"
+   ],
+   "sub": "Schritt 2",
+   "say": "Zwei: Frag nach mehreren Sichtweisen.",
+   "src": "https://arxiv.org/abs/2311.14096"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "71-81%",
+   "label": "Länder rückten näher",
+   "sub": "Kontext hilft, nicht immer",
+   "say": "Mit Länderkontext rückten die Antworten bei 71 bis 81 Prozent der Länder näher. Nicht bei allen.",
+   "src": "https://arxiv.org/abs/2311.14096",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 GEWOHNHEITEN",
+   "items": [
+    "Kontext nennen",
+    "Mehrere Sichtweisen",
+    "Antwort prüfen"
+   ],
+   "sub": "Schritt 3",
+   "say": "Drei: Prüfe nach, und halte KI nie für neutral.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "Kontext nennen",
+    "Mehrere Sichtweisen",
+    "Antwort prüfen"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz: Kontext, Sichtweisen, prüfen.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PROBIER ES",
+   "hint": "Eine Frage zweimal stellen",
+   "sub": "Nächstes Mal: KI-Faktencheck",
+   "say": "Also, ist KI neutral? Nicht ganz. Fünf Modelle, 107 Länder. Probier es: Stell heute eine Frage zweimal und vergleiche.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als erfunden oder angenommen markierte Beispiele dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+   "verified": "2026-12-06",
+   "claim": "NIST AI RMF 1.0, Abschnitt „Fair, mit gemanagter schädlicher Verzerrung“: drei Verzerrungskategorien (systemisch, rechnerisch und statistisch, menschlich-kognitiv), jede kann ohne Vorurteil oder Diskriminierungsabsicht auftreten, Verzerrung ist mehr als demografische Ausgewogenheit und Datenrepräsentativität, nicht repräsentative Stichproben, KI kann Tempo und Ausmaß von Verzerrungen erhöhen"
+  },
+  {
+   "url": "https://arxiv.org/abs/2311.14096",
+   "verified": "2026-12-06",
+   "claim": "Tao et al., Cultural Bias and Cultural Alignment of Large Language Models: fünf OpenAI-Modelle gegen die Integrated Values Surveys aus 107 Ländern und Gebieten; Standardantworten am nächsten bei englischsprachigen und protestantisch-europäischen Ländern; kulturelles Prompting verbesserte 71,0 bis 81,3 Prozent der Länder, bei 19 bis 29 Prozent keine Verbesserung oder schlechter, verringert die Lücke, schließt sie aber nicht; Grenzen: englische Prompts, Antworten im Umfragestil, Trainingsdaten späterer Modelle nicht veröffentlicht"
+  },
+  {
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html",
+   "verified": "2026-12-06",
+   "claim": "Petrov et al., Language Model Tokenizers Introduce Unfairness Between Languages (NeurIPS 2023), Zusammenfassung: Die Token-Zahl für denselben Inhalt unterscheidet sich zwischen Sprachen in manchen Fällen um bis zum 15-Fachen; betrifft Kosten kommerzieller Dienste, Latenz und verfügbaren Kontext"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

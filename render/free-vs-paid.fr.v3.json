@@ -1,0 +1,195 @@
+{
+ "outro": {
+  "takeaway": "Testez le gratuit d'abord.",
+  "action": "Passez cinq de vos tâches dans l'offre gratuite.",
+  "next": "Choisir un modèle"
+ },
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉPISODE 15",
+ "title": "Payer pour l'IA ? Pas encore.",
+ "steps": [
+  "TÂCHES",
+  "TEST",
+  "LIMITES",
+  "3 ÉTAPES"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Payer pour l'IA ?",
+    "Testez 5 tâches."
+   ],
+   "say": "Payer pour l'IA ? Testez d'abord 5 tâches en gratuit.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "TEST",
+   "sub": "le gratuit d'abord",
+   "say": "Testez l'offre gratuite sur cinq de vos propres tâches.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 ÉTAPES",
+   "items": [
+    "Tester le gratuit sur 5 tâches",
+    "Lire la page de l'offre",
+    "Payer si une limite bloque"
+   ],
+   "sub": "Étape 1",
+   "say": "Un : passez cinq de vos tâches dans l'offre gratuite.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Sam Exemple, personnage inventé, a testé cinq notes en gratuit. Quatre ont marché.",
+   "sub": "Exemple inventé",
+   "caption": "TESTER LE GRATUIT",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Tâche : 5 notes"
+     },
+     {
+      "out": "Gratuit : 4 sur 5 ok ✓"
+     }
+    ]
+   },
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 ÉTAPES",
+   "items": [
+    "Tester le gratuit sur 5 tâches",
+    "Lire la page de l'offre",
+    "Payer si une limite bloque"
+   ],
+   "sub": "Étape 2",
+   "say": "Deux : lisez limites et confidentialité sur la page du fournisseur.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Puis une limite a touché une vraie échéance. Là seulement, payer se justifie.",
+   "sub": "Exemple inventé",
+   "caption": "BLOQUÉ : ON PAYE",
+   "tone": "red",
+   "layer": "expert",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Limite : échéance"
+     },
+     {
+      "out": "Vrai travail bloqué ✗"
+     }
+    ]
+   },
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 ÉTAPES",
+   "items": [
+    "Tester le gratuit sur 5 tâches",
+    "Lire la page de l'offre",
+    "Payer si une limite bloque"
+   ],
+   "sub": "Étape 3",
+   "say": "Trois : ne payez que si une limite bloque un vrai travail.",
+   "layer": "expert",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "SANS BLOCAGE",
+   "label": "pas de paiement",
+   "sub": "Le vrai travail décide",
+   "say": "Aucun blocage sur un vrai travail, aucun paiement.",
+   "layer": "expert",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RÉCAP",
+   "items": [
+    "Tester le gratuit d'abord",
+    "Lire la page de l'offre",
+    "Payer si bloqué"
+   ],
+   "sub": "Récap",
+   "say": "En bref : testez le gratuit, lisez la page, payez si bloqué.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "À ESSAYER",
+   "hint": "Passez 5 tâches en gratuit",
+   "sub": "Prochaine vidéo : choisir un modèle",
+   "say": "Alors, payer pour l'IA ? Essayez : testez cinq tâches en gratuit.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  }
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "decision_framework",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+   "verified": "2026-12-06",
+   "claim": "FAQ de l'offre gratuite de ChatGPT : limites séparées par outil (création d'images, analyse de données, fichiers envoyés), ChatGPT indique quand réessayer, la limite d'un outil ne bloque pas les autres, une conversation pleine peut continuer dans un nouveau chat, limites plus hautes avec une offre payante"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "Aide OpenAI : sur les offres individuelles (Free, Plus, Pro) le contenu peut servir à l'entraînement, et un réglage ou un portail de confidentialité permet de refuser ; Business, Enterprise, Edu et l'API sont exclus par défaut ; les chats temporaires ne servent pas à améliorer les modèles ; un pouce de retour peut autoriser l'usage de toute la conversation même après refus"
+  },
+  {
+   "url": "https://support.google.com/gemini/answer/16275805",
+   "verified": "2026-12-06",
+   "claim": "Page des limites des applications Gemini : les limites dépendent de la complexité des requêtes, des fonctions et de la longueur du chat ; les offres payantes ont des limites plus hautes ; certaines fonctions exigent une offre payante ; les utilisateurs gratuits sont limités en premier quand les capacités sont tendues ; les limites peuvent changer sans préavis ; un nouveau chat par sujet économise l'usage ; à la limite on peut attendre le renouvellement ou passer au payant ; l'usage s'affiche dans les réglages"
+  },
+  {
+   "url": "https://support.google.com/gemini/answer/13594961",
+   "verified": "2026-12-06",
+   "claim": "Centre de confidentialité des applications Gemini : requêtes, fichiers et contenus générés sont collectés ; une partie des chats est relue par des relecteurs formés et conservée jusqu'à trois ans même si elle est supprimée ; le réglage d'historique contrôle l'enregistrement ; Google déconseille d'entrer des informations que vous ne voudriez pas qu'un relecteur humain voie"
+  },
+  {
+   "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+   "verified": "2026-12-06",
+   "claim": "Centre de confidentialité d'Anthropic : pour Free, Pro et Max, les chats ne peuvent servir à l'entraînement que par choix de l'utilisateur, examen de sécurité ou accord explicite ; les chats en navigation privée ne servent jamais à améliorer Claude ; un pouce de retour conserve la conversation jusqu'à 5 ans"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

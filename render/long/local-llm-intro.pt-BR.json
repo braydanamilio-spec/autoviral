@@ -1,0 +1,638 @@
+{
+ "outro": {
+  "takeaway": "O modelo é um arquivo na sua máquina.",
+  "action": "Leia hoje a documentação e a licença de um executor.",
+  "next": "Como escolher um modelo"
+ },
+ "lang": "pt-BR",
+ "tts": "auto",
+ "series": "IA PASSO A PASSO",
+ "ep": "LONGO 15",
+ "title": "Rodando um modelo de IA no seu próprio computador",
+ "thumb": {
+  "line1": "IA COM O",
+  "line2": "WI-FI DESLIGADO?",
+  "badge": "?",
+  "tag": "IA LOCAL"
+ },
+ "format": "comparison",
+ "value_types": [
+  "decision_framework",
+  "comparison_table",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Exemplos marcados como inventados ou supostos são ilustrações. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://docs.ollama.com/quickstart",
+   "verified": "2026-12-06",
+   "claim": "Início rápido do Ollama: baixe para macOS, Windows ou Linux; modelos na nuvem exigem login e chave de API, modelos locais não precisam de chave de API; o tamanho do download do modelo local aparece ao lado do comando; recomenda-se memória de vídeo ou unificada, contexto maior exige mais memória, com menos VRAM dá para usar a RAM do sistema, mas pode ficar mais lento; ollama run baixa um modelo e inicia um chat no seu computador, /bye sai"
+  },
+  {
+   "url": "https://docs.ollama.com/",
+   "verified": "2026-12-06",
+   "claim": "Página inicial da documentação do Ollama: modelos na nuvem rodam sem GPU local; modelos locais: baixe o Ollama e rode um modelo no seu computador; a página não traz nenhuma declaração de privacidade"
+  },
+  {
+   "url": "https://github.com/ollama/ollama/blob/main/LICENSE",
+   "verified": "2026-12-06",
+   "claim": "Arquivo LICENSE do repositório do Ollama: licença MIT, copyright Ollama (cobre o software, não as licenças de cada modelo)"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/offline",
+   "verified": "2026-12-06",
+   "claim": "Página offline do LM Studio: funciona totalmente offline depois que os arquivos do modelo são baixados; nada digitado no chat com modelos baixados sai do seu dispositivo; documentos e servidor local ficam locais; buscar e baixar modelos, baixar runtimes e verificar atualizações do app exigem rede"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/basics",
+   "verified": "2026-12-06",
+   "claim": "Página de primeiros passos do LM Studio: modelos diferentes são lançados com licenças diferentes e graus variados de abertura; rodar localmente exige os pesos, muitas vezes um ou mais arquivos; carregar um modelo reserva RAM para pesos e parâmetros; a aba Discover baixa, a aba Chat carrega"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/system-requirements",
+   "verified": "2026-12-06",
+   "claim": "Requisitos de sistema do LM Studio: confira os requisitos de cada sistema; máquinas com pouca memória devem usar modelos menores e tamanhos de contexto modestos"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/basics/download-model",
+   "verified": "2026-12-06",
+   "claim": "Página de download de modelos do LM Studio: as opções de download são o mesmo modelo em diferentes níveis de quantização; a quantização comprime os arquivos do modelo e reduz a qualidade em algum grau"
+  }
+ ],
+ "native_review": false,
+ "chapters": [
+  {
+   "title": "Introdução",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Dá para conversar com uma IA com o Wi-Fi desligado? Dá, mas só em alguns casos. Hoje você aprende, passo a passo, o que é rodar um modelo no seu computador, quanto isso custa e como um iniciante começa.",
+     "lines": [
+      "IA COM O",
+      "WI-FI DESLIGADO?"
+     ],
+     "tag": "UM MODELO NO SEU PRÓPRIO COMPUTADOR",
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "compare",
+     "say": "Normalmente você digita num site ou aplicativo, e o modelo roda nas máquinas do provedor. Rodar localmente inverte isso. O arquivo do modelo fica no seu disco e o seu computador faz o trabalho, sem provedor no meio nessa etapa.",
+     "title": "ONDE O MODELO RODA",
+     "left": {
+      "title": "Hospedado",
+      "items": [
+       "Roda nas máquinas deles",
+       "Precisa de internet",
+       "Eles atualizam"
+      ]
+     },
+     "right": {
+      "title": "Local",
+      "items": [
+       "Roda no seu computador",
+       "O arquivo fica no disco",
+       "Você atualiza"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "site",
+      "disco"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "points",
+     "say": "Este é o roteiro. Primeiro, o que local significa de verdade. Segundo, o que a promessa de privacidade cobre. Terceiro, as trocas. Quarto, um caminho para iniciantes. Depois, a checagem de licenças, os limites sinceros e um resumo.",
+     "title": "5 PARADAS",
+     "items": [
+      "O que é local",
+      "O que a privacidade cobre",
+      "As trocas",
+      "Um caminho para iniciantes",
+      "Licença e limites"
+     ],
+     "beats": [
+      "local",
+      "privacidade",
+      "trocas",
+      "iniciantes"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    }
+   ]
+  },
+  {
+   "title": "O que é local",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Comece por uma ideia. Um modelo é um arquivo. A documentação do LM Studio diz que, para rodar um modelo localmente, você precisa ter acesso aos pesos dele, muitas vezes distribuídos em um ou mais arquivos.",
+     "tag": "PASSO 1: O ARQUIVO",
+     "text": "O modelo é um arquivo.",
+     "beats": [
+      "modelo é um arquivo",
+      "pesos"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "flow",
+     "say": "Depois o arquivo precisa ser carregado. A mesma documentação explica que carregar é reservar memória na RAM do computador para os pesos e outros parâmetros. Sem memória, sem modelo. Por isso um notebook modesto e um desktop potente se comportam de jeitos tão diferentes.",
+     "title": "DO DISCO AO CHAT",
+     "nodes": [
+      "Baixe o arquivo",
+      "Carregue na RAM",
+      "Converse com ele"
+     ],
+     "caption": "Carregar usa a sua memória",
+     "beats": [
+      "carregado",
+      "RAM"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "terminal",
+     "say": "Esta é uma ilustração inofensiva, com um nome de modelo inventado. Um comando do executor nomeia um modelo, busca uma vez e abre um chat. Nada aqui é saída real, e nada é baixado.",
+     "title": "ILUSTRAÇÃO, NÃO É REAL",
+     "nodes": [
+      "Nomeie um modelo",
+      "Busque uma vez",
+      "Abra um chat"
+     ],
+     "caption": "Nome de modelo fictício, só exemplo",
+     "term": {
+      "title": "exemplo",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "ollama run example-model"
+       },
+       {
+        "out": "(exemplo) baixando example-model ..."
+       },
+       {
+        "out": ">>> Diga olá em uma frase."
+       },
+       {
+        "out": "Olá! (resposta de exemplo)"
+       }
+      ]
+     },
+     "beats": [
+      "inventado",
+      "chat"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "stat",
+     "say": "O início rápido do Ollama traz um detalhe. Para modelos locais, não é preciso chave de API. A chave pertence ao caminho da nuvem, que já vamos ver, então mantenha os dois separados na cabeça.",
+     "value": "SEM CHAVE",
+     "label": "para modelos locais, segundo a documentação",
+     "beats": [
+      "chave de API",
+      "nuvem"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    }
+   ]
+  },
+  {
+   "title": "O que a privacidade cobre",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Agora a promessa de privacidade, exatamente como documentada. A página offline do LM Studio diz que nada do que você digita ao conversar com modelos baixados sai do seu dispositivo. É a declaração do fabricante, então a citamos, não a provamos. Não testamos o tráfego de rede por conta própria.",
+     "tag": "PASSO 2: A PROMESSA",
+     "text": "Fica no seu dispositivo.",
+     "beats": [
+      "privacidade",
+      "sai do seu dispositivo"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "compare",
+     "say": "A mesma página lista o que ainda precisa de internet. Buscar modelos, baixá-los junto com os runtimes e verificar atualizações do aplicativo. Conversar com um modelo já baixado, não.",
+     "title": "OFFLINE X ONLINE",
+     "left": {
+      "title": "Funciona offline",
+      "items": [
+       "Chat com modelo baixado",
+       "Chat com seus documentos",
+       "Servidor local"
+      ]
+     },
+     "right": {
+      "title": "Precisa de internet",
+      "items": [
+       "Buscar modelos",
+       "Baixar modelos e runtimes",
+       "Verificar atualizações"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "buscar",
+      "conversar"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "points",
+     "say": "Cuidado com uma armadilha. O Ollama também oferece modelos na nuvem, descritos como rodando sem GPU local. Isso não é o seu computador. Escolha um modelo local e leia as telas de configuração.",
+     "title": "NUVEM OU SEU COMPUTADOR?",
+     "items": [
+      "Nuvem: sem GPU local",
+      "Aqui: roda no seu computador",
+      "Escolha local de propósito",
+      "Leia as telas de configuração"
+     ],
+     "beats": [
+      "modelos na nuvem",
+      "modelo local"
+     ],
+     "src": "https://docs.ollama.com/"
+    },
+    {
+     "v": "stat",
+     "say": "Mais uma observação sincera. Não achamos nenhuma declaração de privacidade no início rápido do Ollama, então não fazemos promessa de privacidade sobre ele. Confira os documentos de cada ferramenta e não presuma que a promessa de uma vale para outra.",
+     "value": "SEM PROMESSA",
+     "label": "onde a documentação é silenciosa",
+     "beats": [
+      "declaração de privacidade",
+      "documentos de cada"
+     ],
+     "src": "https://docs.ollama.com/"
+    }
+   ]
+  },
+  {
+   "title": "As trocas",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Troca um: tamanho. A página de requisitos do LM Studio diz que um Mac com pouca memória ainda pode funcionar, mas é melhor ficar com modelos menores e tamanhos de contexto modestos. Tamanho de contexto é quanto texto o modelo segura de uma vez.",
+     "tag": "TROCA 1: TAMANHO",
+     "text": "Modelos menores, contextos menores.",
+     "beats": [
+      "tamanho",
+      "modelos menores"
+     ],
+     "src": "https://lmstudio.ai/docs/app/system-requirements"
+    },
+    {
+     "v": "flow",
+     "say": "Troca dois: memória. A página do Ollama diz que janelas de contexto maiores exigem mais memória. Com menos memória de vídeo, ele pode usar a RAM do sistema, mas as respostas podem ficar mais lentas.",
+     "title": "O QUE USA MEMÓRIA",
+     "nodes": [
+      "Os pesos do modelo",
+      "A janela de contexto",
+      "Sua RAM e VRAM"
+     ],
+     "caption": "Menos memória, respostas mais lentas",
+     "beats": [
+      "memória",
+      "lentas"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "flow",
+     "say": "Troca três: qualidade. O LM Studio explica que as opções de download são o mesmo modelo em níveis diferentes de quantização. Comprimir o arquivo o encolhe, mas reduz a qualidade em algum grau.",
+     "title": "ARQUIVO MENOR, QUALIDADE MENOR",
+     "nodes": [
+      "Modelo completo",
+      "Comprima",
+      "Menor e um pouco mais fraco"
+     ],
+     "caption": "A quantização troca qualidade por tamanho",
+     "beats": [
+      "quantização",
+      "reduz a qualidade"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics/download-model"
+    },
+    {
+     "v": "points",
+     "say": "Troca quatro: disco e tempo. Modelos são downloads grandes. A página do Ollama informa o tamanho do download ao lado do comando, então confira isso, e o seu espaço livre, antes de começar.",
+     "title": "ANTES DE BAIXAR",
+     "items": [
+      "Veja o tamanho do arquivo",
+      "Veja o espaço livre",
+      "Veja a sua memória",
+      "Veja a licença"
+     ],
+     "beats": [
+      "tamanho do download",
+      "espaço livre"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "quote",
+     "say": "Troca cinco: manutenção. Os runtimes são downloads separados, o aplicativo verifica atualizações e os modelos chegam como arquivos. Um serviço hospedado faz tudo isso por você, em silêncio. Localmente, quem mantém tudo funcionando é você.",
+     "tag": "TROCA 5: MANUTENÇÃO",
+     "text": "Você mantém funcionando.",
+     "beats": [
+      "runtimes",
+      "mantém tudo funcionando"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "compare",
+     "say": "Lado a lado. O hospedado é fácil e está sempre online. O local dá controle e uso offline, e em troca você cuida do hardware e da manutenção. Nossa opinião: nenhum vence em tudo, então escolha a ferramenta pela tarefa.",
+     "title": "HOSPEDADO X LOCAL",
+     "left": {
+      "title": "Hospedado ganha em",
+      "items": [
+       "Sem hardware",
+       "Nada a manter",
+       "Funciona em qualquer lugar"
+      ]
+     },
+     "right": {
+      "title": "Local ganha em",
+      "items": [
+       "Uso offline",
+       "Arquivos no seu disco",
+       "Você controla a manutenção"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "lado a lado",
+      "controle"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "points",
+     "say": "Quando o local serve? Esta é a nossa opinião, não uma regra da documentação. Serve quando o trabalho offline importa, quando você prefere não enviar certos arquivos e quando gosta de mexer. O hospedado serve para quem quer o começo mais fácil.",
+     "title": "QUANDO O LOCAL SERVE (NOSSA OPINIÃO)",
+     "items": [
+      "Trabalho offline importa",
+      "Prefere arquivos em casa",
+      "Gosta de mexer",
+      "Senão, hospedado é mais fácil"
+     ],
+     "beats": [
+      "trabalho offline",
+      "mexer"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    }
+   ]
+  },
+  {
+   "title": "Um caminho para iniciantes",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Agora o caminho para iniciantes. Escolha um executor, como o Ollama ou o LM Studio. Leia a documentação primeiro, confira os requisitos do sistema e depois as licenças. Só então instale qualquer coisa. Dez minutos de leitura poupam horas de limpeza.",
+     "title": "ANTES DE INSTALAR",
+     "items": [
+      "Leia a documentação",
+      "Veja os requisitos do sistema",
+      "Veja a licença do software",
+      "Veja a licença do modelo"
+     ],
+     "beats": [
+      "documentação",
+      "requisitos",
+      "licenças"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "stat",
+     "say": "Licenças são duas coisas separadas. O código do Ollama no GitHub tem a licença MIT. Ela cobre o software, o executor, e nada além disso.",
+     "value": "MIT",
+     "label": "licença do software do Ollama",
+     "beats": [
+      "MIT",
+      "software"
+     ],
+     "src": "https://github.com/ollama/ollama/blob/main/LICENSE"
+    },
+    {
+     "v": "compare",
+     "say": "O modelo tem a sua própria licença. O LM Studio observa que modelos diferentes são lançados com licenças diferentes, com graus variados de abertura. Então leia as duas, sempre, antes de baixar qualquer coisa.",
+     "title": "DUAS LICENÇAS",
+     "left": {
+      "title": "O executor",
+      "items": [
+       "Software, licença própria",
+       "Ollama: MIT",
+       "Leia o arquivo de licença"
+      ]
+     },
+     "right": {
+      "title": "O modelo",
+      "items": [
+       "Pesos, licença à parte",
+       "Muda por modelo",
+       "Leia antes de usar"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "sua própria licença",
+      "graus variados"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "flow",
+     "say": "Com o Ollama, você baixa o aplicativo para macOS, Windows ou Linux. Um comando de execução busca um modelo e inicia um chat no seu computador. Digite barra bye para sair.",
+     "title": "O CAMINHO DO OLLAMA",
+     "nodes": [
+      "Baixe o aplicativo",
+      "Rode um modelo",
+      "Digite barra bye para sair"
+     ],
+     "caption": "Do início rápido oficial",
+     "beats": [
+      "baixa o aplicativo",
+      "barra bye"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "points",
+     "say": "No LM Studio são três telas. A aba Discover baixa um modelo. A aba Chat o carrega. Depois você conversa. Confira a página de requisitos do sistema antes de começar, porque ela lista o que cada sistema exige.",
+     "title": "O CAMINHO DO LM STUDIO",
+     "items": [
+      "Aba Discover: baixar",
+      "Aba Chat: carregar o modelo",
+      "Conversar",
+      "Veja os requisitos antes"
+     ],
+     "beats": [
+      "Discover",
+      "aba Chat",
+      "requisitos"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "quote",
+     "say": "Seu primeiro teste é simples. Com o modelo já baixado, desligue o Wi-Fi e faça uma pergunta cuja resposta você já conhece. Se ele responder, o modelo roda mesmo na sua máquina.",
+     "tag": "PASSO 3: VERIFIQUE",
+     "text": "Teste com o Wi-Fi desligado.",
+     "beats": [
+      "Wi-Fi",
+      "já conhece"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    }
+   ]
+  },
+  {
+   "title": "Aprofundando",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Agora a camada avançada. O que podemos afirmar, o que não podemos e quais erros pegam os iniciantes? Tudo aqui indica qual fonte diz o quê, para você conferir por conta própria.",
+     "lines": [
+      "APROFUNDANDO:",
+      "CONFIE, DEPOIS CONFIRA"
+     ],
+     "tag": "AFIRMAÇÕES E LIMITES",
+     "layer": "expert",
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "compare",
+     "say": "Eis o balanço sincero. A documentação que lemos trata de chat offline, documentos locais e ausência de chave de API para modelos locais. Ela não informa velocidade, qualidade nem qualquer promessa de privacidade do Ollama.",
+     "title": "O QUE PODEMOS AFIRMAR",
+     "left": {
+      "title": "Documentado",
+      "items": [
+       "Chats ficam no aparelho",
+       "Modelo baixado roda offline",
+       "Ollama local: sem chave"
+      ]
+     },
+     "right": {
+      "title": "Não documentado aqui",
+      "items": [
+       "Velocidade no seu computador",
+       "Qualidade frente ao hospedado",
+       "Privacidade do Ollama"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "balanço",
+      "privacidade"
+     ],
+     "layer": "expert",
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "points",
+     "say": "Erros que a gente vê. Escolher a opção de nuvem sem querer. Baixar um modelo grande demais para a sua memória. Pular a licença. E, na nossa opinião, confiar em toda resposta. Um modelo local também pode errar.",
+     "title": "4 ERROS COMUNS",
+     "items": [
+      "Nuvem escolhida sem querer",
+      "Modelo grande demais",
+      "Licença nunca lida",
+      "Respostas nunca conferidas"
+     ],
+     "beats": [
+      "opção de nuvem",
+      "licença",
+      "errar"
+     ],
+     "layer": "expert",
+     "src": "https://docs.ollama.com/"
+    },
+    {
+     "v": "flow",
+     "say": "Eis um jeito cuidadoso de escolher, da nossa prática. Leia os limites do seu computador, escolha primeiro o modelo menor, teste na sua tarefa real e só depois suba. Nossa opinião: comece pequeno e meça.",
+     "title": "COMECE PEQUENO",
+     "nodes": [
+      "Conheça seus limites",
+      "Teste um modelo pequeno",
+      "Suba se precisar"
+     ],
+     "caption": "Nossa opinião, não regra da documentação",
+     "beats": [
+      "limites",
+      "comece pequeno"
+     ],
+     "layer": "expert",
+     "src": "https://lmstudio.ai/docs/app/system-requirements"
+    },
+    {
+     "v": "quote",
+     "say": "Mais um limite. Nomes e versões de modelos mudam depressa, então não citamos nenhum e não damos números de velocidade nem de tamanho. Quem decide é o seu hardware, e o único número que vale é o do seu próprio teste.",
+     "tag": "LIMITES QUE DURAM",
+     "text": "O seu teste é o número.",
+     "beats": [
+      "nomes e versões",
+      "seu próprio teste"
+     ],
+     "layer": "expert",
+     "src": "https://lmstudio.ai/docs/app/system-requirements"
+    }
+   ]
+  },
+  {
+   "title": "Resumo",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Resumindo. Um modelo é um arquivo no seu disco. Ele é carregado na sua memória. Confira a licença do executor e a do modelo. E espere modelos menores, mais lentos e mais manutenção.",
+     "title": "RESUMO",
+     "items": [
+      "Um modelo é um arquivo",
+      "Carrega na memória",
+      "Veja as duas licenças",
+      "Conte com manutenção"
+     ],
+     "beats": [
+      "arquivo",
+      "memória",
+      "licença",
+      "manutenção"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "flow",
+     "say": "Guarde a troca. Você ganha controle e uso offline. Paga com memória, espaço em disco, tempo e manutenção. Escolha o local de propósito, não por acidente, e anote o que escolheu.",
+     "title": "A TROCA",
+     "nodes": [
+      "Você ganha controle",
+      "Você paga em memória",
+      "Escolha local de propósito"
+     ],
+     "caption": "Ganha controle, paga em manutenção",
+     "beats": [
+      "controle",
+      "paga"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "quote",
+     "say": "Então, dá para conversar com uma IA com o Wi-Fi desligado? Dá, quando o arquivo do modelo está na sua máquina e você escolheu um modelo local. Confira a licença, confira a memória e teste com o Wi-Fi desligado.",
+     "tag": "EXPERIMENTE HOJE",
+     "text": "Wi-Fi desligado. Ainda conversando.",
+     "beats": [
+      "Wi-Fi desligado",
+      "licença"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    }
+   ]
+  }
+ ]
+}

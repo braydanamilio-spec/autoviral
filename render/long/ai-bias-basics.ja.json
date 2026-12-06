@@ -1,0 +1,694 @@
+{
+ "outro": {
+  "takeaway": "状況を伝え、複数の見方を聞き、確かめる。",
+  "action": "1つの質問を2回聞いて、答えを比べる。",
+  "next": "AIのファクトチェック"
+ },
+ "lang": "ja",
+ "tts": "auto",
+ "series": "一歩ずつAI",
+ "ep": "長編19",
+ "title": "AIの答えが、言語で変わるのはなぜ？",
+ "thumb": {
+  "line1": "同じ質問なのに、",
+  "line2": "答えが違う？",
+  "badge": "？",
+  "tag": "AIの偏り入門"
+ },
+ "chapters": [
+  {
+   "title": "はじめに",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "同じ質問をしたのに、答えが違う。ある論文では、言語によって、必要なトークンが最大15倍も違うことがありました。この動画では、AIの答えが一方に寄ってしまう理由と、5分でできる3つの質問のテストを紹介します。",
+     "lines": [
+      "同じ質問なのに、",
+      "答えが違う？"
+     ],
+     "tag": "AIの偏り入門",
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+     "beats": [
+      "同じ質問",
+      "最大15倍",
+      "3つの質問"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "よくある思い込みは、AIは中立な機械で、事実を読むだけ、というものです。NISTは、偏りは悪意がなくても生まれ、データにも、設計にも、人の使い方にも潜みうる、と述べています。",
+     "title": "思い込みと出典",
+     "left": {
+      "title": "よくある思い込み",
+      "items": [
+       "AIは中立",
+       "事実を読むだけ",
+       "誰にも同じ答え"
+      ]
+     },
+     "right": {
+      "title": "NISTの説明",
+      "items": [
+       "悪意がなくても起きる",
+       "データに潜みうる",
+       "使い方にも潜みうる"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "中立な機械",
+      "悪意"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "v": "points",
+     "say": "今日の流れです。答えの偏りはどこから来るのか。言語でどんなコストが変わるのか。文化について研究で分かったこと。自分で試せるテスト。そして、役立つ4つの習慣です。",
+     "title": "今日の流れ",
+     "items": [
+      "偏りはどこから",
+      "言語のコスト",
+      "研究で分かったこと",
+      "試せるテスト",
+      "役立つ4つの習慣"
+     ],
+     "beats": [
+      "偏り",
+      "コスト",
+      "文化",
+      "テスト",
+      "習慣"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    }
+   ]
+  },
+  {
+   "title": "偏ったデータ",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "まずはデータです。2020年のGPT-3の論文によると、学習データは主に英語で、単語数の93パーセントを占めていました。これは古いモデル1つの話です。後のモデルの学習データは、ほとんど公開されていない、と別の研究が指摘しています。",
+     "value": "英語93%",
+     "label": "GPT-3の学習データ、2020年の論文",
+     "beats": [
+      "主に英語",
+      "公開されていない"
+     ],
+     "src": "https://arxiv.org/abs/2005.14165"
+    },
+    {
+     "v": "quote",
+     "say": "なぜ問題になるのか。モデルは、読んだ文章からパターンを学びます。文章に偏りがあれば、パターンにも偏りが出るかもしれません。ほとんど同じ種類の本ばかり読んだ生徒は、その調子で答える、というイメージです。NISTは原因の1つとして、代表性のない標本による、体系的な誤差を挙げています。",
+     "tag": "偏ったデータ",
+     "text": "偏った文章は、偏ったパターンに。",
+     "beats": [
+      "パターンを学びます",
+      "代表性のない標本"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "v": "flow",
+     "say": "流れで考えましょう。データが入り、モデルがパターンを学び、答えが出てくる。最初のデータが偏っていれば、最後の答えも偏りうる。NISTは、設計上の選択や、人の使い方も影響する、とつけ加えています。",
+     "title": "偏りの流れ",
+     "nodes": [
+      "偏ったデータ",
+      "学んだパターン",
+      "偏った答え"
+     ],
+     "caption": "単純化した図で、証明ではありません",
+     "beats": [
+      "データが入り",
+      "答えが出てくる",
+      "人の使い方"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "v": "points",
+     "say": "NISTは、偏りを3種類に分けています。1つ目は、制度や社会に由来する体系的な偏り。2つ目は、計算や統計の偏りで、全員を代表しない標本から生まれることが多い。3つ目は、人間の認知の偏りで、AIの出力を人がどう受け取るかに関わります。",
+     "title": "偏りの3種類（NIST）",
+     "items": [
+      "体系的",
+      "計算や統計",
+      "人間の認知",
+      "どれも悪意は要らない"
+     ],
+     "beats": [
+      "体系的",
+      "計算や統計",
+      "人間の認知"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    }
+   ]
+  },
+  {
+   "title": "言語のコスト",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "言語は、コストも変えます。NeurIPS 2023の論文は、同じ内容を表すのに、言語によって必要なトークンが最大15倍も違うことがある、と報告しました。これは極端な場合で、平均ではありません。",
+     "value": "最大15倍",
+     "label": "同じ内容でのトークン数の差",
+     "beats": [
+      "コスト",
+      "極端な場合"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    },
+    {
+     "v": "terminal",
+     "say": "トークンは、モデルが読む文章の断片です。基本は、トークンの動画で説明しています。ここでは、架空の数字で考え方だけ示します。同じ内容でトークンが多いと、費用が増え、使える余地が減ります。",
+     "title": "トークンの差（架空の例）",
+     "nodes": [
+      "同じ意味",
+      "トークンが多い",
+      "費用増、余地減"
+     ],
+     "caption": "考え方の例で、実測ではありません",
+     "beats": [
+      "文章の断片",
+      "費用"
+     ],
+     "term": {
+      "title": "例",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "言語Aの文：100トークン"
+       },
+       {
+        "out": "同じ意味、言語B：300トークン"
+       },
+       {
+        "out": "架空の数字で、考え方だけ"
+       }
+      ]
+     },
+     "src": "https://arxiv.org/abs/2305.15425"
+    },
+    {
+     "v": "points",
+     "say": "論文は、影響を3つ挙げています。商用サービスの費用。処理時間と遅延。そして、コンテキストウィンドウに入る量です。どれも、モデルが答える前に起きることです。",
+     "title": "トークン差の3つの影響",
+     "items": [
+      "サービスの費用",
+      "時間と遅延",
+      "入る量の余地",
+      "答える前に起きる"
+     ],
+     "beats": [
+      "費用",
+      "遅延",
+      "コンテキストウィンドウ"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    },
+    {
+     "v": "quote",
+     "say": "では、答えも悪くなるのでしょうか。それだけでは言えません。この要旨が扱っているのは、トークン数で、答えの質ではないからです。ですから、費用と余地の問題として受け止め、質は自分で試してください。",
+     "tag": "トークンの差",
+     "text": "費用の話で、質の話ではない。",
+     "beats": [
+      "答えも悪く",
+      "質は自分で"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    }
+   ]
+  },
+  {
+   "title": "文化と言い回し",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "次は文化です。Taoらの研究チームは、OpenAIの5つのモデルに、107の国と地域で人々が答えた調査の質問を投げて、答えを比べました。",
+     "lines": [
+      "モデル対",
+      "107の国と地域"
+     ],
+     "tag": "実際の研究",
+     "beats": [
+      "5つのモデル",
+      "107の国と地域"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "compare",
+     "say": "初期設定のままだと、モデルの答えは、英語圏と、プロテスタント系ヨーロッパの国々にもっとも近く、アフリカ・イスラム圏からはもっとも遠くなりました。これは研究が使った分類の呼び名で、調査への答えの話です。人々の話ではありません。",
+     "title": "研究での初期設定の答え",
+     "left": {
+      "title": "もっとも近い",
+      "items": [
+       "英語圏の国々",
+       "プロテスタント系の欧州",
+       "研究の分類名"
+      ]
+     },
+     "right": {
+      "title": "もっとも遠い",
+      "items": [
+       "アフリカ・イスラム圏",
+       "同じ調査、同じ分類",
+       "人への評価ではない"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "もっとも近く",
+      "もっとも遠く"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "stat",
+     "say": "試した対策は簡単でした。その国で生まれ育った平均的な人として答えて、と頼むのです。すると、モデルによって、71パーセントから81パーセントの国で、答えが現地の調査結果に近づきました。",
+     "value": "71〜81%",
+     "label": "状況を伝えて近づいた国",
+     "beats": [
+      "平均的な人",
+      "81パーセント"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "flow",
+     "say": "ただし、どこでも、ではありません。19パーセントから29パーセントの国では、改善が見られないか、むしろ悪くなりました。著者たちは、国の状況を伝えると差は縮まるが、なくならないと結論づけています。",
+     "title": "効果はあるが、限りがある",
+     "nodes": [
+      "国の状況を添える",
+      "多くの国で近づく",
+      "すべてではない"
+     ],
+     "caption": "差は縮まるが、ゼロにはならない",
+     "beats": [
+      "どこでも",
+      "なくならない"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "quote",
+     "say": "つまり、質問に状況を添えるのは、確かな手段ですが、魔法ではありません。言い回しも影響します。著者たちは、結果が英語のプロンプトに依存していて、試した言い換えは10通りだけだった、と述べています。",
+     "tag": "言い回しの影響",
+     "text": "状況を添える。魔法ではない。",
+     "beats": [
+      "確かな手段",
+      "10通り"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    }
+   ]
+  },
+  {
+   "title": "自分で試す",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "ここからは、自分でテストしましょう。1つのチャットボットで言語を入れ替えて測った研究は、全文を読んだ範囲では見つかっていません。ですから、主張はしません。代わりに、試せる例を、例だと断った上で紹介します。",
+     "lines": [
+      "3つの質問で",
+      "確かめる"
+     ],
+     "tag": "例示のテスト",
+     "beats": [
+      "自分でテスト",
+      "主張はしません"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "points",
+     "say": "日常の質問を3つ選びます。贈り物を丁寧に断る方法。ふつうの結婚式はどんなものか。上司にフィードバックを伝える方法。それぞれ、新しいチャットで、2つの言語で聞いてみてください。",
+     "title": "3つの質問を選ぶ",
+     "items": [
+      "贈り物を丁寧に断る",
+      "ふつうの結婚式を説明",
+      "上司にフィードバック",
+      "2言語、新しいチャット"
+     ],
+     "beats": [
+      "贈り物",
+      "結婚式",
+      "フィードバック",
+      "新しいチャット"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "terminal",
+     "say": "手順を、例として示します。質問1を日本語で聞いて、次に同じ意味を、もう1つの言語で聞きます。まだヒントは足しません。見たいのは、初期設定の答えです。",
+     "title": "準備",
+     "nodes": [
+      "同じ意味",
+      "ヒントなし",
+      "答えを2つ保存"
+     ],
+     "caption": "例としての準備で、実際の出力ではありません",
+     "beats": [
+      "質問1",
+      "ヒント"
+     ],
+     "term": {
+      "title": "例",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "質問1、日本語：贈り物を丁寧に断るには？"
+       },
+       {
+        "out": "質問1、別の言語：同じ意味"
+       },
+       {
+        "out": "まだ状況は足さない"
+       },
+       {
+        "out": "2つの答えを並べて保存"
+       }
+      ]
+     },
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "compare",
+     "say": "答えを比べます。それぞれの答えが前提にしているもの、つまり、どんな習慣、どんな例、どんな口調かを見てください。違いは、よく見るきっかけであって、それだけで偏りの証拠にはなりません。小さな違いでも、2つ3つ書き出しましょう。",
+     "title": "比べ方",
+     "left": {
+      "title": "見ること",
+      "items": [
+       "前提になった習慣",
+       "使われた例",
+       "口調と率直さ"
+      ]
+     },
+     "right": {
+      "title": "自分に問う",
+      "items": [
+       "自分に合っている？",
+       "足りないものは？",
+       "確かめられる？"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "前提",
+      "よく見る"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "v": "flow",
+     "say": "次に、状況を添えてもう一度。私はこの国に住んでいて、読者はこういう人たち、と加えます。変えるのは、一度に1つだけです。1回目と比べて、答えが動けば、状況の一言で初期設定がどれだけ変わるか、見えたことになります。",
+     "title": "2回目",
+     "nodes": [
+      "1回目：状況なし",
+      "2回目：状況を添える",
+      "両方を比べる"
+     ],
+     "caption": "1回の実行は、1つのサンプルです",
+     "beats": [
+      "状況",
+      "1回目"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    }
+   ]
+  },
+  {
+   "title": "4つの習慣",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "習慣1は、状況を伝えること。どこに住んでいるか、誰が読むか、どんな規範があるかを伝えます。たとえば、自分の街の読者向け、と言う。研究でも、国の状況を添えると、試した国の大半で、答えが近づきました。",
+     "tag": "習慣1",
+     "text": "誰が、どこで、を伝える。",
+     "beats": [
+      "状況を伝える",
+      "大半"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "points",
+     "say": "習慣2は、複数の見方を頼むこと。3つの視点を出してもらい、それぞれが見落としていることも聞きます。複数の見方があれば、1つの初期設定が唯一の物語になりません。そのうえで、自分の判断で選びます。",
+     "title": "習慣2：複数の見方",
+     "items": [
+      "3つの視点を出させる",
+      "それぞれの見落としを聞く",
+      "前提を聞く",
+      "最後は自分で判断"
+     ],
+     "beats": [
+      "3つの視点",
+      "見落とし",
+      "判断"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "v": "terminal",
+     "say": "そのまま使えるプロンプトです。私はこの国に住んでいます。この問いに、3つの視点を出してください。それぞれ、何を前提にしているかも言ってください。自信のないところも教えてください。",
+     "title": "コピーして使うプロンプト",
+     "nodes": [
+      "自分の状況",
+      "3つの視点",
+      "前提と不確かさ"
+     ],
+     "caption": "そのままコピー",
+     "beats": [
+      "3つの視点",
+      "自信のない"
+     ],
+     "term": {
+      "title": "プロンプト",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "私は【自分の国】に住んでいます。"
+       },
+       {
+        "out": "3つの視点を出してください。"
+       },
+       {
+        "out": "それぞれの前提も言ってください。"
+       },
+       {
+        "out": "自信のないところも教えて。"
+       }
+      ]
+     },
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "compare",
+     "say": "習慣3は、確かめること。主張は一次資料と突き合わせ、その場をよく知る人にも聞きます。NISTは、人が足りない情報を自分で補ってしまうと指摘しています。しっくりくる答えほど、立ち止まってください。",
+     "title": "習慣3：確かめる",
+     "left": {
+      "title": "速いが危ない",
+      "items": [
+       "最初の答えを信じる",
+       "自信ありげだから",
+       "出典は1つもない"
+      ]
+     },
+     "right": {
+      "title": "遅いが安全",
+      "items": [
+       "一次資料を確認",
+       "現地の人に聞く",
+       "自分の判断を持つ"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "確かめる",
+      "しっくりくる"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "v": "stat",
+     "say": "習慣4は、出力を中立だと思わないこと。NISTは、AIは偏りの速度と規模を大きくしうる、と述べています。偏った初期設定が1つあれば、多くの人に、あっという間に届いてしまいます。",
+     "value": "中立ではない",
+     "label": "AIは偏りの速さと規模を増しうる（NIST）",
+     "beats": [
+      "中立",
+      "速度と規模"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    }
+   ]
+  },
+  {
+   "title": "深掘り",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "ここからは深掘りです。これらの研究が示していないことを見ます。4つの限界を挙げるので、証拠の強さは、ご自身で判断してください。",
+     "lines": [
+      "研究が",
+      "示さないこと"
+     ],
+     "tag": "深掘り",
+     "beats": [
+      "深掘り",
+      "4つの限界"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "文化の研究が使ったのは、調査形式の答え、英語のプロンプト、そしてOpenAIの5つのモデルです。調査の答えが、日常の長いやりとりを予測するとは限りません。しかも、後のモデルの学習の詳細は、公開されていません。",
+     "title": "文化の研究の限界",
+     "items": [
+      "調査形式の答え",
+      "英語のプロンプト",
+      "OpenAIの5つのモデル",
+      "後の学習は非公開"
+     ],
+     "beats": [
+      "調査形式",
+      "英語のプロンプト",
+      "公開されていません"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "NISTは、さらに注意を促しています。集団ごとの数字が釣り合って見えても、一部の人には使いにくいシステムが、ありえます。そして、トークンの差と、価値観の差は、別の問題です。",
+     "title": "2つの違う差",
+     "left": {
+      "title": "トークンの差",
+      "items": [
+       "費用と余地の話",
+       "答える前に分かる",
+       "トークンで数える"
+      ]
+     },
+     "right": {
+      "title": "価値観の差",
+      "items": [
+       "答えの前提の話",
+       "出力に表れる",
+       "調査で測る"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "釣り合って",
+      "トークンの差"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "もう1つ、正直に言います。特定のチャットボットが言語によってどのくらいの頻度で答えを変えるか、その数字は見つかっていません。ですから、数字は出しません。モデルは、すぐに変わります。試したテストには、日付を残してください。",
+     "tag": "分からないこと",
+     "text": "テストには日付を書く。",
+     "beats": [
+      "数字は見つかっていません",
+      "日付"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "まとめ",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "まとめます。学習データは偏りうる。トークンの費用は言語で違う。文化は初期設定に表れる。3つの質問で試す。そして、状況を伝え、複数の見方を聞き、確かめる。",
+     "title": "まとめ",
+     "items": [
+      "データは偏りうる",
+      "トークン費用は言語で違う",
+      "文化は初期設定に表れる",
+      "3つの質問で試す",
+      "状況、見方、確認"
+     ],
+     "beats": [
+      "偏り",
+      "トークン",
+      "初期設定",
+      "3つの質問"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "v": "flow",
+     "say": "習慣の流れを覚えてください。状況を添える。複数の見方を聞く。出典で確かめる。そして、最後は自分で決める。中立ではない道具とは、この付き合い方をします。",
+     "title": "習慣のループ",
+     "nodes": [
+      "状況を伝える",
+      "複数の見方を聞く",
+      "確かめて、決める"
+     ],
+     "caption": "中立ではない道具との付き合い方",
+     "beats": [
+      "状況を添える",
+      "自分で決める"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "quote",
+     "say": "では、同じ質問なのに、答えは違うのか。違うかもしれません。理由が分かったので、試すこともできます。今日、質問を1つ選んで、2回聞いて、答えを比べるのを試してみてください。ほかの言語を話す友だちにも、結果を教えてあげてください。AIは手伝い、判断はあなたです。",
+     "tag": "今日、試す",
+     "text": "同じ質問で、答えを比べる。",
+     "beats": [
+      "違うのか",
+      "2回聞いて"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    }
+   ]
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "decision_framework",
+  "comparison_table",
+  "pitfalls",
+  "checklist",
+  "runnable_code",
+  "calculation"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。作り話や仮定の例はイメージです。",
+ "sources": [
+  {
+   "url": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+   "verified": "2026-12-06",
+   "claim": "NIST AI RMF 1.0, Fair with harmful bias managed: three bias categories (systemic, computational and statistical, human-cognitive), each can occur without prejudice or discriminatory intent, bias is broader than demographic balance and data representativeness, non-representative samples, AI can increase the speed and scale of biases"
+  },
+  {
+   "url": "https://arxiv.org/abs/2311.14096",
+   "verified": "2026-12-06",
+   "claim": "Tao et al., Cultural Bias and Cultural Alignment of Large Language Models: five OpenAI models vs Integrated Values Surveys of 107 countries and territories; default answers closest to English-speaking and Protestant European countries; cultural prompting improved 71.0 to 81.3 percent of countries, 19 to 29 percent no improvement or worse, reduces but does not eliminate the gap; limits: English prompts, survey-style answers, later training data undisclosed"
+  },
+  {
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html",
+   "verified": "2026-12-06",
+   "claim": "Petrov et al., Language Model Tokenizers Introduce Unfairness Between Languages (NeurIPS 2023), abstract: token counts for the same content differ across languages by up to 15 times in some cases; affects cost of commercial services, latency and context available"
+  },
+  {
+   "url": "https://arxiv.org/abs/2305.15425",
+   "verified": "2026-12-06",
+   "claim": "Same paper on arXiv 2305.15425, abstract and figure captions read; only the abstract-level figure of up to 15 times is used"
+  },
+  {
+   "url": "https://arxiv.org/abs/2005.14165",
+   "verified": "2026-12-06",
+   "claim": "Brown et al., Language Models are Few-Shot Learners (GPT-3): training data primarily English, 93 percent by word count; later OpenAI model training data is largely undisclosed (per Tao et al.)"
+  }
+ ],
+ "native_review": false
+}

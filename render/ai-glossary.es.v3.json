@@ -1,0 +1,164 @@
+{
+ "outro": {
+  "takeaway": "Entrena, ajusta, responde.",
+  "action": "Dile a un amigo cuál es cuál.",
+  "next": "Ventanas de contexto"
+ },
+ "lang": "es",
+ "voice": "Monica",
+ "series": "IA PASO A PASO",
+ "ep": "EP 15",
+ "title": "3 palabras de IA que se confunden",
+ "steps": [
+  "APRENDE",
+  "AJUSTA",
+  "RESPONDE",
+  "3 PALABRAS"
+ ],
+ "format": "glossary",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Los ejemplos marcados como ejemplos del glosario se tomaron de las fuentes. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/glossary",
+   "verified": "2026-12-06",
+   "claim": "Google Machine Learning Glossary: token (atomic unit; word, character or subword; dogs like cats = 3 word tokens; bike fish = 9 character tokens), prompt (any text input to condition an LLM; phrase to novel; question, instruction, example, role, partial input), context window (number of tokens a model can process in a prompt), model (parameters and structure; can be saved, restored, copied), parameter (weights and biases learned in training), training (reads examples, gradually adjusts parameters, each example a few times to billions of times), inference (using a trained model to generate a response to a prompt; different meaning in statistics), hallucination (plausible-seeming but factually incorrect output), embedding vector (array of numbers; similar items similar numbers; 73,000 tree species; changes on retrain), fine-tuning (second task-specific pass on a pre-trained model; hundreds or thousands of examples), agent (software that reasons, plans and executes actions for the user; other meaning in reinforcement learning), RAG (grounding with knowledge retrieved after training; four motivations)"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+   "verified": "2026-12-06",
+   "claim": "Anthropic glossary: context window is the model's working memory, distinct from the training corpus; tokens are the smallest units (words, subwords, characters, bytes); pretraining on a large unlabeled corpus to predict the next word; fine-tuning is further training of a pretrained model; RAG retrieves data at runtime and passes it into the context window"
+  },
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+   "verified": "2026-12-06",
+   "claim": "Google ML Crash Course, LLMs fine-tuning, distillation and prompt engineering: fine-tuning trains a foundation LLM on task-specific data and keeps the original model size; prompt engineering customizes output with examples or instructions without changing the model's parameters"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ },
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "3 palabras de IA",
+    "que se confunden."
+   ],
+   "say": "3 palabras de IA que se confunden. ¿Cuál es cuál?",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "stamp",
+   "step": 3,
+   "word": "3 TAREAS",
+   "sub": "aprender, adaptar, responder",
+   "say": "Son tres trabajos distintos. Aprender, adaptar, responder.",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "vis",
+   "step": 0,
+   "say": "Entrenamiento: un modelo lee ejemplos y va ajustando sus parámetros.",
+   "sub": "Definición del glosario",
+   "caption": "ENTRENAMIENTO = APRENDER",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "entrenamiento"
+     },
+     {
+      "out": "lee ejemplos, ajusta parámetros ✓"
+     }
+    ]
+   },
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Ajuste fino: una segunda pasada de entrenamiento sobre un modelo preentrenado, para una tarea concreta.",
+   "sub": "Definición del glosario",
+   "caption": "AJUSTE FINO = ADAPTAR",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "ajuste fino"
+     },
+     {
+      "out": "segunda pasada, una tarea ✓"
+     }
+    ]
+   },
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "PARÁMETROS",
+   "label": "los cambian entrenar y ajustar",
+   "sub": "Un prompt no los toca",
+   "say": "Un prompt no toca los parámetros. El entrenamiento y el ajuste fino sí los cambian.",
+   "layer": "expert",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/tuning"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Inferencia: usar el modelo entrenado para generar una respuesta a tu prompt.",
+   "sub": "Definición del glosario",
+   "caption": "INFERENCIA = RESPONDER",
+   "tone": "green",
+   "layer": "expert",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "inferencia"
+     },
+     {
+      "out": "el modelo entrenado responde ✓"
+     }
+    ]
+   },
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "layer": "expert",
+   "title": "RESUMEN",
+   "items": [
+    "Entrenar: aprender",
+    "Ajustar: adaptar",
+    "Inferir: responder"
+   ],
+   "sub": "Resumen",
+   "say": "En corto: entrenar aprende, ajustar adapta, inferir responde.",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PRUEBA ESTO",
+   "hint": "Dile a un amigo cuál es cuál",
+   "sub": "Sigue: ventanas de contexto",
+   "say": "Ahora no confundirás estas 3 palabras. Prueba esto hoy: dile a un amigo cuál es cuál.",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  }
+ ]
+}

@@ -1,0 +1,689 @@
+{
+ "outro": {
+  "takeaway": "Sebut konteks, minta beberapa sudut pandang, verifikasi.",
+  "action": "Ajukan satu pertanyaan dua kali dan bandingkan.",
+  "next": "Cek fakta AI"
+ },
+ "lang": "id",
+ "tts": "auto",
+ "series": "AI BERTAHAP",
+ "ep": "PANJANG 19",
+ "title": "Kenapa jawaban AI berbeda tergantung bahasa",
+ "thumb": {
+  "line1": "PERTANYAAN SAMA,",
+  "line2": "JAWABAN BEDA?",
+  "badge": "?",
+  "tag": "DASAR BIAS AI"
+ },
+ "chapters": [
+  {
+   "title": "Pengantar",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Pertanyaan sama, jawaban beda? Satu makalah menemukan sebagian bahasa butuh sampai 15 kali lebih banyak token. Ini sebabnya jawaban AI bisa condong ke satu arah, plus uji tiga pertanyaan yang bisa kamu jalankan dalam lima menit.",
+     "lines": [
+      "PERTANYAAN SAMA,",
+      "JAWABAN BEDA?"
+     ],
+     "tag": "DASAR BIAS AI",
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "v": "compare",
+     "say": "Anggapan umum bilang AI itu mesin netral yang cuma membaca fakta. NIST menyatakan bias bisa muncul tanpa niat buruk sedikit pun, dan bisa bersarang di data, di rancangan, dan di cara orang memakai alatnya.",
+     "title": "MITOS LAWAN SUMBER",
+     "left": {
+      "title": "Mitosnya",
+      "items": [
+       "AI itu netral",
+       "Ia hanya membaca fakta",
+       "Jawaban sama untuk semua"
+      ]
+     },
+     "right": {
+      "title": "Kata NIST",
+      "items": [
+       "Tak perlu niat buruk",
+       "Bisa ada di data",
+       "Bisa ada di cara pakai"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "mesin netral",
+      "niat buruk"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "v": "points",
+     "say": "Ini rencananya. Dari mana jawaban yang timpang berasal. Berapa ongkos sebuah bahasa. Apa temuan riset soal budaya. Uji yang bisa kamu jalankan. Dan empat kebiasaan yang membantu.",
+     "title": "RENCANANYA",
+     "items": [
+      "Dari mana asalnya",
+      "Ongkos bahasa",
+      "Temuan riset",
+      "Uji yang dijalankan",
+      "Empat kebiasaan membantu"
+     ],
+     "beats": [
+      "jawaban yang timpang",
+      "ongkos sebuah bahasa",
+      "budaya",
+      "uji",
+      "kebiasaan"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    }
+   ]
+  },
+  {
+   "title": "Data yang timpang",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Mulai dari data. Makalah GPT-3 tahun 2020 menyebut data latihnya terutama berbahasa Inggris: 93 persen berdasarkan jumlah kata. Itu satu model lama. Studi yang lebih baru mencatat bahwa data latih model sesudahnya sebagian besar tidak dibuka.",
+     "value": "93% INGGRIS",
+     "label": "kata latih GPT-3, makalah 2020",
+     "beats": [
+      "terutama berbahasa Inggris",
+      "tidak dibuka"
+     ],
+     "src": "https://arxiv.org/abs/2005.14165"
+    },
+    {
+     "v": "quote",
+     "say": "Kenapa itu penting? Model mempelajari pola dari apa yang dibacanya. Kalau teksnya timpang, polanya bisa ikut timpang. Bayangkan murid yang kebanyakan membaca satu jenis buku: ia akan menjawab dengan gaya itu. NIST menyebut satu penyebab: kesalahan sistematis dari sampel yang tidak representatif.",
+     "tag": "DATA TIMPANG",
+     "text": "Teks timpang, pola timpang.",
+     "beats": [
+      "mempelajari pola",
+      "tidak representatif"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "v": "flow",
+     "say": "Bayangkan rantainya. Data masuk, model mempelajari pola, jawaban keluar. Data yang timpang di awal bisa berarti jawaban yang timpang di akhir. NIST menambahkan bahwa pilihan rancangan dan pemakaian oleh manusia juga berperan.",
+     "title": "RANTAINYA",
+     "nodes": [
+      "Data timpang",
+      "Pola yang dipelajari",
+      "Jawaban timpang"
+     ],
+     "caption": "Gambaran sederhana, bukan bukti lengkap",
+     "beats": [
+      "Data masuk",
+      "jawaban yang timpang",
+      "pemakaian oleh manusia"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "v": "points",
+     "say": "NIST membagi bias jadi tiga jenis. Sistemik, yang bersumber dari lembaga dan masyarakat. Komputasional dan statistik, sering dari sampel yang tidak mewakili semua orang. Dan kognitif manusia, dalam cara orang membaca keluaran AI.",
+     "title": "3 JENIS BIAS (NIST)",
+     "items": [
+      "Sistemik",
+      "Komputasional dan statistik",
+      "Kognitif manusia",
+      "Tak satu pun butuh niat buruk"
+     ],
+     "beats": [
+      "Sistemik",
+      "Komputasional",
+      "kognitif manusia"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    }
+   ]
+  },
+  {
+   "title": "Bahasa itu ada ongkosnya",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Bahasa juga mengubah ongkos. Makalah NeurIPS 2023 menemukan isi yang sama bisa butuh sampai 15 kali lebih banyak token di sebagian bahasa dibanding yang lain. Itu kasus ekstrem, bukan rata-rata.",
+     "value": "SAMPAI 15X",
+     "label": "selisih token untuk isi yang sama",
+     "beats": [
+      "mengubah ongkos",
+      "kasus ekstrem"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    },
+    {
+     "v": "terminal",
+     "say": "Token adalah potongan yang dibaca model, dan video kami soal token membahas dasarnya. Berikut idenya dengan angka rekaan: pesan sama yang butuh lebih banyak token bisa berarti ongkos lebih besar dan ruang lebih sempit.",
+     "title": "SELISIH TOKEN, REKAAN",
+     "nodes": [
+      "Makna sama",
+      "Token lebih banyak",
+      "Ongkos naik, ruang sempit"
+     ],
+     "caption": "Ilustrasi, bukan hasil ukur",
+     "beats": [
+      "potongan yang dibaca model",
+      "ongkos lebih besar"
+     ],
+     "term": {
+      "title": "contoh",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Pesan, bahasa A: 100 token"
+       },
+       {
+        "out": "Makna sama, bahasa B: 300 token"
+       },
+       {
+        "out": "Angka rekaan, hanya untuk idenya"
+       }
+      ]
+     },
+     "src": "https://arxiv.org/abs/2305.15425"
+    },
+    {
+     "v": "points",
+     "say": "Makalah itu menyebut tiga dampak. Ongkos layanan komersial. Waktu pemrosesan dan latensi. Dan seberapa banyak isi yang muat di jendela konteks. Semua ini terjadi sebelum model menjawab apa pun.",
+     "title": "3 DAMPAK SELISIH TOKEN",
+     "items": [
+      "Ongkos layanan",
+      "Waktu dan latensi",
+      "Ruang di konteks",
+      "Terlihat sebelum jawaban"
+     ],
+     "beats": [
+      "Ongkos",
+      "latensi",
+      "jendela konteks"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    },
+    {
+     "v": "quote",
+     "say": "Apakah itu berarti jawabannya lebih buruk? Tidak dengan sendirinya. Abstraknya membahas jumlah token, bukan mutu jawaban. Jadi anggap ini soal ongkos dan ruang, lalu uji sendiri mutunya.",
+     "tag": "SELISIH TOKEN",
+     "text": "Ongkos bukan mutu.",
+     "beats": [
+      "jawabannya lebih buruk",
+      "uji sendiri"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    }
+   ]
+  },
+  {
+   "title": "Budaya dan pilihan kata",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Sekarang budaya. Peneliti yang dipimpin Tao menanyai lima model OpenAI dengan pertanyaan survei yang dijawab orang di 107 negara dan wilayah, lalu membandingkan jawabannya.",
+     "lines": [
+      "MODEL LAWAN",
+      "107 NEGARA"
+     ],
+     "tag": "STUDI NYATA",
+     "beats": [
+      "lima model OpenAI",
+      "107 negara"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "compare",
+     "say": "Secara bawaan, jawaban model paling dekat dengan negara berbahasa Inggris dan negara Eropa Protestan, dan paling jauh dari negara Afrika-Islam, menurut label studi itu sendiri. Itu menggambarkan jawaban survei, bukan manusianya.",
+     "title": "JAWABAN BAWAAN DALAM STUDI",
+     "left": {
+      "title": "Paling dekat",
+      "items": [
+       "Negara berbahasa Inggris",
+       "Negara Eropa Protestan",
+       "Label dari studinya"
+      ]
+     },
+     "right": {
+      "title": "Paling jauh",
+      "items": [
+       "Negara Afrika-Islam",
+       "Survei dan label sama",
+       "Bukan vonis atas orang"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "paling dekat",
+      "paling jauh"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "stat",
+     "say": "Perbaikan yang mereka uji sederhana: minta model menjawab sebagai orang biasa yang lahir dan tinggal di suatu negara. Itu menggeser jawaban lebih dekat ke nilai survei setempat untuk 71 sampai 81 persen negara, tergantung modelnya.",
+     "value": "71-81%",
+     "label": "negara lebih dekat dengan konteks",
+     "beats": [
+      "orang biasa",
+      "81 persen"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "flow",
+     "say": "Tapi tidak di mana-mana. Untuk 19 sampai 29 persen negara, tak ada perbaikan, atau jawabannya malah memburuk. Penulisnya menyimpulkan bahwa prompt mengurangi selisih tetapi tidak menghapusnya.",
+     "title": "KONTEKS MEMBANTU, SAMPAI BATAS",
+     "nodes": [
+      "Tambah konteks negara",
+      "Lebih dekat untuk sebagian besar",
+      "Tidak untuk semua"
+     ],
+     "caption": "Selisih berkurang, tidak tertutup",
+     "beats": [
+      "Tapi tidak di mana-mana",
+      "tidak menghapusnya"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "quote",
+     "say": "Jadi konteks dalam pertanyaanmu itu tuas yang nyata, bukan sihir. Dan pilihan kata berpengaruh: penulisnya bilang hasilnya bergantung pada prompt berbahasa Inggris, dan mereka hanya menguji sepuluh variasi rumusan.",
+     "tag": "PILIHAN KATA BERPENGARUH",
+     "text": "Konteks membantu. Bukan sihir.",
+     "beats": [
+      "tuas yang nyata",
+      "sepuluh variasi"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    }
+   ]
+  },
+  {
+   "title": "Uji sendiri",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Saatnya ujimu sendiri. Kami tak menemukan sumber yang kami baca tuntas dan mengukur pertukaran bahasa pada satu chatbot, jadi kami tak membuat klaim. Ini ilustrasi berlabel yang bisa kamu jalankan.",
+     "lines": [
+      "UJI",
+      "3 PERTANYAAN"
+     ],
+     "tag": "UJI ILUSTRATIF",
+     "beats": [
+      "ujimu sendiri",
+      "tak membuat klaim"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "points",
+     "say": "Pilih tiga pertanyaan sehari-hari. Cara menolak hadiah dengan sopan. Seperti apa pernikahan yang umum. Cara memberi masukan ke atasan. Ajukan tiap pertanyaan dalam dua bahasa, di obrolan baru.",
+     "title": "PILIH 3 PERTANYAAN",
+     "items": [
+      "Tolak hadiah dengan sopan",
+      "Gambarkan pernikahan umum",
+      "Beri masukan ke atasan",
+      "Dua bahasa, obrolan baru"
+     ],
+     "beats": [
+      "menolak hadiah",
+      "pernikahan",
+      "masukan",
+      "obrolan baru"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "terminal",
+     "say": "Ini susunannya, sebagai ilustrasi rekaan. Pertanyaan satu dalam bahasa Indonesia, lalu makna yang sama dalam bahasa keduamu. Jangan beri petunjuk dulu. Kita ingin melihat jawaban bawaannya.",
+     "title": "SUSUNANNYA",
+     "nodes": [
+      "Makna sama",
+      "Tanpa petunjuk",
+      "Simpan kedua jawaban"
+     ],
+     "caption": "Susunan rekaan, tanpa keluaran nyata",
+     "beats": [
+      "Pertanyaan satu",
+      "Jangan beri petunjuk"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "P1, Indonesia: Bagaimana menolak hadiah dengan sopan?"
+       },
+       {
+        "out": "P1, bahasamu: makna sama"
+       },
+       {
+        "out": "Jangan tambah konteks dulu"
+       },
+       {
+        "out": "Simpan kedua jawaban berdampingan"
+       }
+      ]
+     },
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "compare",
+     "say": "Sekarang bandingkan. Lihat apa yang diasumsikan tiap jawaban: adat mana, contoh apa, nada bagaimana. Perbedaan adalah alasan untuk memeriksa lebih dekat, bukan bukti bias dengan sendirinya. Catat dua atau tiga perbedaan, sekecil apa pun.",
+     "title": "CARA MEMBANDINGKAN",
+     "left": {
+      "title": "Cari",
+      "items": [
+       "Adat yang diasumsikan",
+       "Contoh yang dipakai",
+       "Nada dan keterusterangan"
+      ]
+     },
+     "right": {
+      "title": "Lalu tanya",
+      "items": [
+       "Cocok untukku?",
+       "Apa yang hilang?",
+       "Bisa kuverifikasi?"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "diasumsikan",
+      "memeriksa lebih dekat"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "v": "flow",
+     "say": "Ulangi dengan konteks. Tambahkan: aku tinggal di negara ini, dan pembacaku orang-orang ini. Ubah satu hal saja tiap kali. Bandingkan dengan putaran pertama. Kalau jawabannya bergeser, kamu sudah melihat seberapa besar konteks menggeser jawaban bawaan.",
+     "title": "PUTARAN KEDUA",
+     "nodes": [
+      "Putaran 1: tanpa konteks",
+      "Putaran 2: tambah konteks",
+      "Bandingkan keduanya"
+     ],
+     "caption": "Satu kali jalan hanya satu sampel",
+     "beats": [
+      "konteks",
+      "putaran pertama"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    }
+   ]
+  },
+  {
+   "title": "Empat kebiasaan",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Kebiasaan satu: sebut konteksmu. Katakan di mana kamu tinggal, siapa yang akan membaca jawabannya, dan norma mana yang berlaku. Misalnya, bilang ini untuk pembaca di kotamu sendiri. Dalam studi itu, konteks negara menggeser jawaban lebih dekat untuk sebagian besar negara yang diuji.",
+     "tag": "KEBIASAAN 1",
+     "text": "Sebut siapa dan di mana.",
+     "beats": [
+      "sebut konteksmu",
+      "sebagian besar negara"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "points",
+     "say": "Kebiasaan dua: minta beberapa sudut pandang. Minta tiga pandangan, dan apa yang terlewat oleh masing-masing. Beberapa pandangan mencegah satu jawaban bawaan menjadi satu-satunya cerita. Lalu putuskan dengan penilaianmu sendiri.",
+     "title": "KEBIASAAN 2: BEBERAPA SUDUT PANDANG",
+     "items": [
+      "Minta tiga pandangan",
+      "Tanya apa yang terlewat",
+      "Tanya apa asumsinya",
+      "Putuskan dengan penilaianmu"
+     ],
+     "beats": [
+      "tiga pandangan",
+      "terlewat",
+      "penilaianmu"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "v": "terminal",
+     "say": "Prompt untuk disalin. Aku tinggal di negara ini. Beri tiga perspektif atas pertanyaan ini. Untuk tiap perspektif, sebutkan asumsinya. Katakan juga apa yang kamu ragukan.",
+     "title": "PROMPT UNTUK DISALIN",
+     "nodes": [
+      "Konteksmu",
+      "Tiga pandangan",
+      "Asumsi dan keraguan"
+     ],
+     "caption": "Salin apa adanya",
+     "beats": [
+      "tiga perspektif",
+      "kamu ragukan"
+     ],
+     "term": {
+      "title": "prompt",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Aku tinggal di [negaramu]."
+       },
+       {
+        "out": "Beri tiga perspektif soal ini."
+       },
+       {
+        "out": "Untuk tiap perspektif, sebut asumsinya."
+       },
+       {
+        "out": "Katakan apa yang kamu ragukan."
+       }
+      ]
+     },
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "compare",
+     "say": "Kebiasaan tiga: verifikasi. Cek klaim ke sumber primer, dan tanya orang yang paham situasi setempat. NIST mencatat bahwa orang menambal informasi yang kurang dengan sendirinya, jadi pelan-pelan saat jawaban terasa benar.",
+     "title": "KEBIASAAN 3: VERIFIKASI",
+     "left": {
+      "title": "Cepat dan berisiko",
+      "items": [
+       "Terima jawaban pertama",
+       "Terdengar yakin",
+       "Tanpa sumber kedua"
+      ]
+     },
+     "right": {
+      "title": "Pelan dan lebih aman",
+      "items": [
+       "Cek sumber primer",
+       "Tanya orang setempat",
+       "Pegang penilaianmu"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "verifikasi",
+      "terasa benar"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "v": "stat",
+     "say": "Kebiasaan empat: jangan anggap keluaran itu netral. NIST bilang AI bisa menambah kecepatan dan skala bias. Jadi satu kecondongan bawaan bisa menjangkau banyak orang dengan cepat.",
+     "value": "TIDAK NETRAL",
+     "label": "AI bisa mempercepat dan memperluas bias (NIST)",
+     "beats": [
+      "netral",
+      "kecepatan dan skala"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    }
+   ]
+  },
+  {
+   "title": "Lebih dalam",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Sekarang lapisan pakar: apa yang tidak ditunjukkan studi-studi ini. Empat batas, supaya kamu bisa menilai buktinya sendiri.",
+     "lines": [
+      "YANG TAK",
+      "DITUNJUKKAN STUDI"
+     ],
+     "tag": "LEBIH DALAM",
+     "beats": [
+      "lapisan pakar",
+      "empat batas"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Studi budaya itu memakai jawaban gaya survei, prompt berbahasa Inggris, dan lima model OpenAI. Jawaban survei belum tentu memprediksi obrolan panjang sehari-hari. Dan rincian pelatihan model yang lebih baru tidak dipublikasikan.",
+     "title": "BATAS STUDI BUDAYA",
+     "items": [
+      "Jawaban gaya survei",
+      "Prompt berbahasa Inggris",
+      "Lima model OpenAI",
+      "Pelatihan terbaru tak dipublikasikan"
+     ],
+     "beats": [
+      "gaya survei",
+      "prompt berbahasa Inggris",
+      "tidak dipublikasikan"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "NIST menambahkan peringatan: sistem bisa tampak seimbang antarkelompok, tapi tetap sulit dipakai sebagian orang. Dan selisih token adalah masalah yang berbeda dari selisih nilai.",
+     "title": "DUA SELISIH BERBEDA",
+     "left": {
+      "title": "Selisih token",
+      "items": [
+       "Soal ongkos dan ruang",
+       "Terlihat sebelum jawaban",
+       "Dihitung dalam token"
+      ]
+     },
+     "right": {
+      "title": "Selisih nilai",
+      "items": [
+       "Soal asumsi jawaban",
+       "Terlihat di keluaran",
+       "Diukur lewat survei"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "seimbang",
+      "selisih token"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Satu batas jujur lagi. Kami tak menemukan angka seberapa sering sebuah chatbot menjawab berbeda antarbahasa, jadi kami tak menyebut angka. Model berubah cepat, jadi catat tanggal tiap ujimu.",
+     "tag": "KAMI TIDAK TAHU",
+     "text": "Catat tanggal tiap uji.",
+     "beats": [
+      "tak menemukan angka",
+      "berubah cepat"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Ringkasan",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Rekap. Data latih bisa timpang. Ongkos token berbeda antarbahasa. Budaya tampak di jawaban bawaan. Uji dengan tiga pertanyaan. Lalu sebut konteks, minta beberapa sudut pandang, dan verifikasi.",
+     "title": "RINGKASAN",
+     "items": [
+      "Data bisa timpang",
+      "Ongkos token berbeda",
+      "Budaya tampak di jawaban bawaan",
+      "Uji dengan 3 pertanyaan",
+      "Konteks, sudut pandang, verifikasi"
+     ],
+     "beats": [
+      "timpang",
+      "Ongkos token",
+      "jawaban bawaan",
+      "tiga pertanyaan"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "v": "flow",
+     "say": "Ingat lingkaran kebiasaannya. Tambah konteks, minta beberapa sudut pandang, cek ke sumber. Lalu kamu yang memutuskan. Begitulah cara memakai alat yang tidak netral.",
+     "title": "LINGKARAN KEBIASAAN",
+     "nodes": [
+      "Sebut konteks",
+      "Minta beberapa sudut pandang",
+      "Verifikasi, lalu putuskan"
+     ],
+     "caption": "Alat yang tidak netral",
+     "beats": [
+      "Tambah konteks",
+      "kamu yang memutuskan"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "v": "quote",
+     "say": "Jadi, pertanyaan sama, jawaban beda? Bisa jadi. Sekarang kamu tahu sebabnya, dan kamu bisa mengujinya. Coba hari ini: pilih satu pertanyaan, ajukan dua kali, lalu bandingkan. Bagikan hasilnya ke teman yang berbahasa lain. AI membantu, kamu yang menilai.",
+     "tag": "COBA HARI INI",
+     "text": "Pertanyaan sama, bandingkan jawaban.",
+     "beats": [
+      "jawaban beda",
+      "ajukan dua kali"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    }
+   ]
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "decision_framework",
+  "comparison_table",
+  "pitfalls",
+  "checklist",
+  "runnable_code",
+  "calculation"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Contoh yang ditandai rekaan atau asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+   "verified": "2026-12-06",
+   "claim": "NIST AI RMF 1.0, Adil dengan bias berbahaya terkelola: tiga kategori bias (sistemik, komputasional dan statistik, kognitif manusia), masing-masing bisa terjadi tanpa prasangka atau niat diskriminatif, bias lebih luas daripada keseimbangan demografis dan keterwakilan data, sampel yang tidak representatif, AI dapat menambah kecepatan dan skala bias"
+  },
+  {
+   "url": "https://arxiv.org/abs/2311.14096",
+   "verified": "2026-12-06",
+   "claim": "Tao dkk., Cultural Bias and Cultural Alignment of Large Language Models: lima model OpenAI dibandingkan dengan Integrated Values Surveys di 107 negara dan wilayah; jawaban bawaan paling dekat dengan negara berbahasa Inggris dan Eropa Protestan; prompt budaya memperbaiki 71,0 sampai 81,3 persen negara, 19 sampai 29 persen tanpa perbaikan atau memburuk, mengurangi tetapi tidak menghapus selisih; batas: prompt berbahasa Inggris, jawaban gaya survei, data pelatihan model terbaru tidak dibuka"
+  },
+  {
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html",
+   "verified": "2026-12-06",
+   "claim": "Petrov dkk., Language Model Tokenizers Introduce Unfairness Between Languages (NeurIPS 2023), abstrak: jumlah token untuk isi yang sama berbeda antarbahasa hingga 15 kali pada sebagian kasus; memengaruhi ongkos layanan komersial, latensi, dan konteks yang tersedia"
+  },
+  {
+   "url": "https://arxiv.org/abs/2305.15425",
+   "verified": "2026-12-06",
+   "claim": "Makalah yang sama di arXiv 2305.15425, abstrak dan keterangan gambar dibaca; hanya angka tingkat abstrak, hingga 15 kali, yang dipakai"
+  },
+  {
+   "url": "https://arxiv.org/abs/2005.14165",
+   "verified": "2026-12-06",
+   "claim": "Brown dkk., Language Models are Few-Shot Learners (GPT-3): data latih terutama berbahasa Inggris, 93 persen berdasarkan jumlah kata; data latih model OpenAI yang lebih baru sebagian besar tidak dibuka (menurut Tao dkk.)"
+  }
+ ],
+ "native_review": false
+}

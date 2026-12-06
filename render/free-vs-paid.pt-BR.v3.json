@@ -1,0 +1,195 @@
+{
+ "outro": {
+  "takeaway": "Teste o grátis primeiro.",
+  "action": "Rode cinco tarefas suas no plano grátis.",
+  "next": "Como escolher um modelo"
+ },
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA PASSO A PASSO",
+ "ep": "EP 15",
+ "title": "Pagar por IA? Ainda não.",
+ "steps": [
+  "TAREFAS",
+  "TESTE",
+  "LIMITES",
+  "3 PASSOS"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Pagar por IA?",
+    "Teste 5 tarefas."
+   ],
+   "say": "Pagar por IA? Teste 5 tarefas no grátis antes.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "TESTE",
+   "sub": "o plano grátis primeiro",
+   "say": "Teste o plano grátis com cinco tarefas suas.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 PASSOS",
+   "items": [
+    "Teste 5 tarefas no grátis",
+    "Leia a página do plano",
+    "Pague se um limite travar"
+   ],
+   "sub": "Passo 1",
+   "say": "Um: rode cinco tarefas suas no plano grátis.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "sub": "Um exemplo inventado",
+   "caption": "TESTE GRÁTIS",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Tarefa: 5 atas"
+     },
+     {
+      "out": "Grátis: 4 de 5 ok ✓"
+     }
+    ]
+   },
+   "say": "O Rafael Exemplo, uma pessoa inventada, testou cinco atas no grátis. Quatro deram certo.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 PASSOS",
+   "items": [
+    "Teste 5 tarefas no grátis",
+    "Leia a página do plano",
+    "Pague se um limite travar"
+   ],
+   "sub": "Passo 2",
+   "say": "Dois: leia limites e privacidade na página do próprio provedor.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "sub": "Um exemplo inventado",
+   "caption": "TRAVOU: PAGUE",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Limite: prazo perdido"
+     },
+     {
+      "out": "Trabalho real travado ✗"
+     }
+    ]
+   },
+   "say": "Aí um limite pegou um prazo de verdade. Só agora pagar faz sentido.",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 PASSOS",
+   "items": [
+    "Teste 5 tarefas no grátis",
+    "Leia a página do plano",
+    "Pague se um limite travar"
+   ],
+   "sub": "Passo 3",
+   "say": "Três: pague só se um limite travar trabalho real.",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "SEM TRAVA",
+   "label": "sem pagar por enquanto",
+   "sub": "O trabalho real decide",
+   "say": "Sem trava no trabalho real, sem pagamento.",
+   "src": "https://support.google.com/gemini/answer/16275805",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMO",
+   "items": [
+    "Teste o grátis primeiro",
+    "Leia a página do plano",
+    "Pague ao travar"
+   ],
+   "sub": "Resumo",
+   "say": "Em resumo: teste o grátis, leia a página, pague ao travar.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "EXPERIMENTE",
+   "hint": "Rode 5 tarefas no plano grátis",
+   "sub": "Próximo: como escolher um modelo",
+   "say": "Então, pagar por IA? Experimente: teste cinco tarefas no grátis hoje.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  }
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "decision_framework",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Exemplos marcados como inventados ou supostos são ilustrações. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+   "verified": "2026-12-06",
+   "claim": "FAQ do plano gratuito do ChatGPT: limites separados por ferramenta (criação de imagens, análise de dados, envio de arquivos), o ChatGPT mostra quando você pode tentar de novo, o limite de uma ferramenta não bloqueia as outras, uma conversa cheia pode continuar em um chat novo, limites maiores em um plano pago"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "Ajuda da OpenAI: nos planos individuais (Free, Plus, Pro) o conteúdo pode ser usado para treinamento e uma configuração ou o portal de privacidade permite recusar; Business, Enterprise, Edu e API ficam de fora por padrão; chats temporários não são usados para melhorar os modelos; o feedback com polegar pode permitir o uso da conversa inteira mesmo depois de recusar"
+  },
+  {
+   "url": "https://support.google.com/gemini/answer/16275805",
+   "verified": "2026-12-06",
+   "claim": "Página de limites dos Apps do Gemini: os limites dependem da complexidade do prompt, dos recursos e do tamanho do chat; planos pagos têm limites maiores; alguns recursos exigem plano pago; usuários gratuitos são limitados primeiro quando a capacidade aperta; os limites podem mudar sem aviso; um chat novo por assunto economiza o uso; no limite dá para esperar a renovação ou assinar; o uso aparece nas configurações"
+  },
+  {
+   "url": "https://support.google.com/gemini/answer/13594961",
+   "verified": "2026-12-06",
+   "claim": "Central de privacidade dos Apps do Gemini: prompts, arquivos e conteúdo gerado são coletados; uma parte dos chats é revisada por revisores treinados e guardada por até três anos mesmo se apagada; a configuração de histórico controla o salvamento; o Google recomenda não informar o que você não gostaria que um revisor humano visse"
+  },
+  {
+   "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+   "verified": "2026-12-06",
+   "claim": "Central de privacidade da Anthropic: em Free, Pro e Max os chats só podem ser usados em treinamento por escolha do usuário, revisão de segurança ou adesão explícita; chats anônimos nunca são usados para melhorar o Claude; o feedback com polegar guarda a conversa por até 5 anos"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

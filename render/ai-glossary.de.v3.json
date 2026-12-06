@@ -1,0 +1,164 @@
+{
+ "outro": {
+  "takeaway": "Trainieren, anpassen, antworten.",
+  "action": "Erkläre einer Freundin den Unterschied.",
+  "next": "Kontextfenster"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 15",
+ "title": "3 KI-Begriffe, die alle verwechseln",
+ "steps": [
+  "TRAINING",
+  "FEINTUNING",
+  "ANTWORT",
+  "3 BEGRIFFE"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "3 KI-Begriffe,",
+    "die alle verwechseln."
+   ],
+   "say": "3 KI-Begriffe, die alle verwechseln. Welcher ist welcher?",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "stamp",
+   "step": 3,
+   "word": "3 AUFGABEN",
+   "sub": "lernen, anpassen, antworten",
+   "say": "Es sind drei verschiedene Aufgaben: lernen, anpassen, antworten.",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "vis",
+   "step": 0,
+   "say": "Training: Ein Modell liest Beispiele und passt seine Parameter schrittweise an.",
+   "sub": "Definition aus dem Glossar",
+   "caption": "TRAINING = LERNEN",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Training"
+     },
+     {
+      "out": "liest Beispiele, passt Parameter an ✓"
+     }
+    ]
+   },
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Feintuning: ein zweiter Trainingsdurchgang für ein vortrainiertes Modell, für genau eine Aufgabe.",
+   "sub": "Definition aus dem Glossar",
+   "caption": "FEINTUNING = ANPASSEN",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Feintuning"
+     },
+     {
+      "out": "zweiter Durchgang, eine Aufgabe ✓"
+     }
+    ]
+   },
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "PARAMETER",
+   "label": "Training und Feintuning ändern sie",
+   "sub": "Ein Prompt lässt sie in Ruhe",
+   "say": "Ein Prompt lässt die Parameter in Ruhe. Training und Feintuning ändern sie.",
+   "layer": "expert",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/tuning"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Inferenz: Das trainierte Modell erzeugt eine Antwort auf deinen Prompt.",
+   "sub": "Definition aus dem Glossar",
+   "caption": "INFERENZ = ANTWORTEN",
+   "tone": "green",
+   "layer": "expert",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Inferenz"
+     },
+     {
+      "out": "trainiertes Modell antwortet ✓"
+     }
+    ]
+   },
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "layer": "expert",
+   "title": "FAZIT",
+   "items": [
+    "Training: lernen",
+    "Feintuning: anpassen",
+    "Inferenz: antworten"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz: Training lernt, Feintuning passt an, Inferenz antwortet.",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PROBIER ES",
+   "hint": "Erkläre den Unterschied einer Freundin",
+   "sub": "Nächstes Mal: Kontextfenster",
+   "say": "Jetzt verwechselst du die 3 Begriffe nicht mehr. Probier es heute: Erkläre einer Freundin den Unterschied.",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  }
+ ],
+ "format": "glossary",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als erfunden oder angenommen markierte Beispiele dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/glossary",
+   "verified": "2026-12-06",
+   "claim": "Google-Glossar zum maschinellen Lernen: Token (kleinste Einheit; Wort, Zeichen oder Teilwort; dogs like cats = 3 Wort-Tokens; bike fish = 9 Zeichen-Tokens), Prompt (jeder Text, der ein Sprachmodell steuert; von der Wendung bis zum Roman; Frage, Anweisung, Beispiel, Rolle, Teileingabe), Kontextfenster (Zahl der Tokens, die ein Modell in einem Prompt verarbeiten kann), Modell (Parameter und Struktur; lässt sich speichern, wiederherstellen, kopieren), Parameter (im Training gelernte Gewichte und Biases), Training (liest Beispiele, passt Parameter schrittweise an, jedes Beispiel von wenigen bis Milliarden Malen), Inferenz (ein trainiertes Modell erzeugt eine Antwort auf einen Prompt; in der Statistik andere Bedeutung), Halluzination (plausibel wirkende, aber faktisch falsche Ausgabe), Embedding-Vektor (Zahlenfeld; ähnliche Dinge, ähnliche Zahlen; 73.000 Baumarten; ändert sich beim erneuten Training), Feintuning (zweiter aufgabenspezifischer Durchgang auf einem vortrainierten Modell; Hunderte oder Tausende Beispiele), Agent (Software, die nachdenkt, plant und Aktionen für den Nutzer ausführt; im Reinforcement Learning andere Bedeutung), RAG (Verankerung in Wissen, das nach dem Training abgerufen wird; vier Beweggründe)"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+   "verified": "2026-12-06",
+   "claim": "Anthropic-Glossar: Das Kontextfenster ist das Arbeitsgedächtnis des Modells, getrennt vom Trainingskorpus; Tokens sind die kleinsten Einheiten (Wörter, Teilwörter, Zeichen, Bytes); Vortraining auf einem großen unbeschrifteten Korpus, um das nächste Wort vorherzusagen; Feintuning ist weiteres Training eines vortrainierten Modells; RAG ruft Daten zur Laufzeit ab und gibt sie ins Kontextfenster"
+  },
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+   "verified": "2026-12-06",
+   "claim": "Google Machine Learning Crash Course, LLMs, Feintuning, Destillation und Prompt-Engineering: Feintuning trainiert ein Basismodell mit aufgabenspezifischen Daten und behält die ursprüngliche Modellgröße; Prompt-Engineering passt die Ausgabe mit Beispielen oder Anweisungen an, ohne die Parameter des Modells zu ändern"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

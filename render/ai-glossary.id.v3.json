@@ -1,0 +1,164 @@
+{
+ "outro": {
+  "takeaway": "Latih, setel, jawab.",
+  "action": "Ceritakan ke temanmu mana yang mana.",
+  "next": "Jendela konteks"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 15",
+ "title": "3 istilah AI yang sering tertukar",
+ "steps": [
+  "LATIH",
+  "SETEL",
+  "JAWAB",
+  "3 ISTILAH"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "3 istilah AI",
+    "yang sering tertukar."
+   ],
+   "say": "3 istilah AI yang sering tertukar. Mana yang mana?",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "stamp",
+   "step": 3,
+   "word": "3 TUGAS",
+   "sub": "belajar, menyesuaikan, menjawab",
+   "say": "Ketiganya tiga pekerjaan berbeda. Belajar, menyesuaikan, menjawab.",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "vis",
+   "step": 0,
+   "say": "Pelatihan: model membaca contoh dan menyesuaikan parameternya secara bertahap.",
+   "sub": "Definisi glosarium",
+   "caption": "PELATIHAN = BELAJAR",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "pelatihan"
+     },
+     {
+      "out": "baca contoh, sesuaikan parameter ✓"
+     }
+    ]
+   },
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Fine-tuning: putaran pelatihan kedua pada model yang sudah dilatih awal, untuk satu tugas khusus.",
+   "sub": "Definisi glosarium",
+   "caption": "FINE-TUNING = MENYESUAIKAN",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "fine-tuning"
+     },
+     {
+      "out": "putaran kedua, satu tugas khusus ✓"
+     }
+    ]
+   },
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "PARAMETER",
+   "label": "diubah oleh pelatihan dan fine-tuning",
+   "sub": "Prompt tidak mengubahnya",
+   "say": "Prompt tidak mengubah parameter. Pelatihan dan fine-tuning yang mengubahnya.",
+   "layer": "expert",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/tuning"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Inferensi: memakai model terlatih untuk menghasilkan jawaban atas prompt-mu.",
+   "sub": "Definisi glosarium",
+   "caption": "INFERENSI = MENJAWAB",
+   "tone": "green",
+   "layer": "expert",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "inferensi"
+     },
+     {
+      "out": "model terlatih menjawab prompt ✓"
+     }
+    ]
+   },
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "layer": "expert",
+   "title": "RINGKASAN",
+   "items": [
+    "Pelatihan: belajar",
+    "Fine-tuning: menyesuaikan",
+    "Inferensi: menjawab"
+   ],
+   "sub": "Ringkasan",
+   "say": "Singkatnya: pelatihan belajar, fine-tuning menyesuaikan, inferensi menjawab.",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Ceritakan ke temanmu mana yang mana",
+   "sub": "Berikutnya: jendela konteks",
+   "say": "Sekarang 3 istilah ini tak akan tertukar lagi. Coba hari ini: ceritakan ke temanmu mana yang mana.",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  }
+ ],
+ "format": "glossary",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Contoh yang ditandai sebagai contoh glosarium diambil dari sumber; padanan berbahasa Indonesia ditandai ilustrasi.",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/glossary",
+   "verified": "2026-12-06",
+   "claim": "Glosarium Machine Learning Google: token (unit terkecil; kata, karakter, atau subkata; dogs like cats = 3 token kata; bike fish = 9 token karakter), prompt (teks apa pun yang dimasukkan ke LLM untuk mengarahkannya; frasa sampai novel; pertanyaan, instruksi, contoh, peran, masukan sebagian), jendela konteks (jumlah token yang bisa diproses model dalam satu prompt), model (parameter dan struktur; bisa disimpan, dipulihkan, disalin), parameter (bobot dan bias yang dipelajari saat pelatihan), pelatihan (membaca contoh, menyesuaikan parameter bertahap, tiap contoh beberapa kali sampai miliaran kali), inferensi (memakai model terlatih untuk menghasilkan jawaban atas prompt; arti lain dalam statistika), halusinasi (keluaran yang tampak masuk akal tapi salah fakta), vektor embedding (larik angka; benda mirip angka mirip; 73.000 spesies pohon; berubah saat dilatih ulang), fine-tuning (putaran kedua khusus tugas pada model yang sudah dilatih awal; ratusan atau ribuan contoh), agen (perangkat lunak yang bernalar, merencanakan, dan menjalankan tindakan untuk pengguna; arti lain dalam reinforcement learning), RAG (mendasarkan jawaban pada pengetahuan yang diambil setelah pelatihan; empat motivasi). Padanan Indonesia (anjing suka kucing, buku ilmu, ber|main) adalah ilustrasi penulis, bukan kutipan sumber."
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+   "verified": "2026-12-06",
+   "claim": "Glosarium Anthropic: jendela konteks adalah memori kerja model, berbeda dari korpus pelatihan; token adalah unit terkecil (kata, subkata, karakter, byte); pelatihan awal pada korpus besar tanpa label untuk memprediksi kata berikutnya; fine-tuning adalah pelatihan lanjutan model yang sudah dilatih awal; RAG mengambil data saat dijalankan dan memasukkannya ke jendela konteks"
+  },
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+   "verified": "2026-12-06",
+   "claim": "Google ML Crash Course, LLM: fine-tuning, distilasi, dan rekayasa prompt: fine-tuning melatih LLM fondasi dengan data khusus tugas dan mempertahankan ukuran model asli; rekayasa prompt menyesuaikan keluaran dengan contoh atau instruksi tanpa mengubah parameter model"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

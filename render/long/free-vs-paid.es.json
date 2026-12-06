@@ -1,0 +1,646 @@
+{
+ "outro": {
+  "takeaway": "Primero tus tareas, el precio al final.",
+  "action": "Prueba el plan gratis con cinco tareas tuyas.",
+  "next": "Elegir un modelo"
+ },
+ "lang": "es",
+ "tts": "auto",
+ "series": "IA PASO A PASO",
+ "ep": "LARGO 15",
+ "title": "¿IA gratis o de pago? Decide sin mirar precios",
+ "thumb": {
+  "line1": "¿IA GRATIS O DE PAGO?",
+  "line2": "DECIDE SIN PRECIOS.",
+  "badge": "?",
+  "tag": "LA DECISIÓN DEL DINERO"
+ },
+ "format": "decision_tree",
+ "value_types": [
+  "decision_framework",
+  "checklist",
+  "comparison_table",
+  "pitfalls",
+  "calculation",
+  "runnable_code"
+ ],
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Los ejemplos marcados como inventados o supuestos son ilustrativos. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+   "verified": "2026-12-06",
+   "claim": "ChatGPT Free tier FAQ: separate limits per tool (image creation, data analysis, uploads), ChatGPT shows when you can try again, limits on one tool do not block others, a full conversation can continue in a new chat, higher rate limits on a paid plan"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "OpenAI help: on individual plans (Free, Plus, Pro) content may be used for training and a setting or privacy portal lets you opt out; Business, Enterprise, Edu and API are excluded by default; temporary chats are not used to improve models; thumbs feedback may allow the whole conversation to be used even after opting out"
+  },
+  {
+   "url": "https://support.google.com/gemini/answer/16275805",
+   "verified": "2026-12-06",
+   "claim": "Gemini Apps limits page: limits depend on prompt complexity, features and chat length; paid tiers get higher limits; some features need a paid plan; free users limited first when capacity is tight; limits can change without notice; new chat per topic conserves usage; at a limit you can wait for the refresh or upgrade; usage is shown in settings"
+  },
+  {
+   "url": "https://support.google.com/gemini/answer/13594961",
+   "verified": "2026-12-06",
+   "claim": "Gemini Apps Privacy Hub: prompts, files and generated content are collected; a subset of chats is reviewed by trained reviewers, kept up to three years even if deleted; history setting controls saving; Google advises not entering information you would not want a human reviewer to see"
+  },
+  {
+   "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+   "verified": "2026-12-06",
+   "claim": "Anthropic privacy centre: for Free, Pro and Max chats may be used for training only by user choice, safety review or explicit opt-in; incognito chats are never used to improve Claude; thumbs feedback stores the conversation up to 5 years"
+  }
+ ],
+ "native_review": false,
+ "chapters": [
+  {
+   "title": "Introducción",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "¿IA gratis o de pago? Antes del precio, prueba 5 tareas tuyas. Casi todos eligen plan a ojo. Hay una forma mejor, y empieza con tu lista de pendientes. Es una prueba de cinco pasos, sin un solo precio.",
+     "lines": [
+      "¿IA GRATIS O DE PAGO?",
+      "DECIDE SIN PRECIOS."
+     ],
+     "tag": "LA DECISIÓN DEL DINERO Y LOS LÍMITES",
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "compare",
+     "say": "Dos formas de decidir. Adivinar es leer el bombo publicitario, pagar por si acaso y olvidarte. Probar es listar tus tareas, usar el plan gratis y pagar solo cuando algo te frene.",
+     "title": "DOS FORMAS DE DECIDIR",
+     "left": {
+      "title": "Adivinar",
+      "items": [
+       "Leer el bombo",
+       "Pagar por si acaso",
+       "Olvidarte del cobro"
+      ]
+     },
+     "right": {
+      "title": "Probar",
+      "items": [
+       "Lista tus tareas",
+       "Prueba el plan gratis",
+       "Paga si te frena"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "bombo",
+      "listar tus tareas"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "points",
+     "say": "Este es el plan. Lista tus tareas. Prueba el plan gratis con tus propios datos. Revisa límites, funciones y privacidad en la página del plan. Paga solo si un límite frena trabajo real. Y revisa cada mes.",
+     "title": "5 PASOS",
+     "items": [
+      "Lista tus tareas",
+      "Prueba gratis con 5 casos",
+      "Lee la página del plan",
+      "Paga solo si te frena",
+      "Revisa cada mes"
+     ],
+     "beats": [
+      "Lista tus tareas",
+      "plan gratis",
+      "página del plan",
+      "cada mes"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    }
+   ]
+  },
+  {
+   "title": "Lista tus tareas",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "El paso uno va antes de abrir cualquier página de planes. Anota para qué usas la IA en una semana normal. No lo que suena impresionante. Primero las tareas, después las herramientas.",
+     "tag": "PASO 1: TU SEMANA",
+     "text": "Primero tareas, luego herramientas.",
+     "beats": [
+      "semana normal",
+      "después las herramientas"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "terminal",
+     "say": "Te presento a Sam Ejemplo, una persona inventada. Sam anota tres tareas. Resumir notas de reuniones: cada semana, riesgo bajo. Redactar correos a clientes: a diario, riesgo medio. Revisar una cláusula de contrato: rara vez, riesgo alto.",
+     "title": "LISTA DE TAREAS DE SAM (EJEMPLO)",
+     "nodes": [
+      "Tarea",
+      "Frecuencia",
+      "Riesgo si falla"
+     ],
+     "caption": "Ejemplo inventado, fiel a Sam",
+     "beats": [
+      "notas de reuniones",
+      "correos a clientes",
+      "cláusula de contrato"
+     ],
+     "term": {
+      "title": "ejemplo",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Notas de reuniones: semanal, riesgo bajo"
+       },
+       {
+        "out": "Correos a clientes: a diario, riesgo medio"
+       },
+       {
+        "out": "Cláusula de contrato: rara vez, riesgo alto"
+       }
+      ]
+     },
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "points",
+     "say": "Junto a cada tarea, escribe cuatro datos. Con qué frecuencia la haces. Si lleva datos privados. Cuánto costaría una respuesta errónea. Y si un plazo hace dolorosa la espera.",
+     "title": "ANOTA JUNTO A CADA TAREA",
+     "items": [
+      "Con qué frecuencia",
+      "¿Datos privados?",
+      "Costo de un error",
+      "Presión del plazo"
+     ],
+     "beats": [
+      "frecuencia",
+      "datos privados",
+      "respuesta errónea",
+      "plazo"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "stat",
+     "say": "Ahora elige cinco casos reales de esa lista. Correos y notas reales, sin los datos privados. Cinco es nuestra regla práctica, no una ley. Basta para terminar hoy y para aprender algo de verdad.",
+     "value": "5 CASOS",
+     "label": "de tu propio trabajo real",
+     "beats": [
+      "correos y notas reales",
+      "regla práctica"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    }
+   ]
+  },
+  {
+   "title": "Prueba el plan gratis",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Paso dos: pasa esos cinco casos por el plan gratis. Olvida la demo de un video y la pregunta famosa de las pruebas. Usa tu trabajo, porque solo él te dice si lo gratis te alcanza.",
+     "tag": "PASO 2: LA PRUEBA",
+     "text": "Plan gratis, tus casos.",
+     "beats": [
+      "tu trabajo",
+      "te alcanza"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "flow",
+     "say": "Ejecuta los cinco. Califica cada respuesta: buena, arreglable o inútil. Y anota qué te frenó, como un aviso de límite o una función bloqueada. Usa los mismos cinco en cada herramienta, para que la prueba sea justa.",
+     "title": "LA PRUEBA GRATIS",
+     "nodes": [
+      "Pasa los 5 casos",
+      "Califica cada uno",
+      "Anota lo que frenó"
+     ],
+     "caption": "Los mismos cinco, en cada herramienta",
+     "beats": [
+      "los cinco",
+      "arreglable",
+      "frenó"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "terminal",
+     "say": "Los resultados de Sam, todos inventados. Las dos notas: buenas. Un correo: arreglable. Otro correo: bueno, pero apareció un aviso de límite. La cláusula: inútil, y demasiado riesgosa para confiar. Tres buenas más una arreglable son cuatro de cinco.",
+     "title": "RESULTADOS DE SAM (EJEMPLO)",
+     "nodes": [
+      "Caso",
+      "Nota",
+      "¿Frenó?"
+     ],
+     "caption": "Resultados inventados",
+     "beats": [
+      "dos notas",
+      "aviso de límite",
+      "cláusula"
+     ],
+     "term": {
+      "title": "resultados",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Notas 1 y 2: buenas"
+       },
+       {
+        "out": "Correo 3: arreglable"
+       },
+       {
+        "out": "Correo 4: bueno, aviso de límite"
+       },
+       {
+        "out": "Cláusula 5: inútil"
+       },
+       {
+        "out": "Cuenta: 3 buenas + 1 arreglable = 4 de 5"
+       }
+      ]
+     },
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "compare",
+     "say": "La diferencia importa. Una buena prueba usa tus casos, los mismos cinco cada vez y notas escritas. Una prueba floja usa una sola consigna famosa, cambia en cada intento y se fía de la intuición.",
+     "title": "PRUEBA BUENA O FLOJA",
+     "left": {
+      "title": "Prueba buena",
+      "items": [
+       "Tus propios casos",
+       "Los mismos cinco",
+       "Notas escritas"
+      ]
+     },
+     "right": {
+      "title": "Prueba floja",
+      "items": [
+       "Una consigna famosa",
+       "Distinta cada vez",
+       "Pura intuición"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "tus casos",
+      "consigna famosa"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "stat",
+     "say": "¿Cómo se ve un límite? La página gratuita de un proveedor dice que cada herramienta tiene su propio límite y la app indica cuándo puedes volver a intentarlo. O sea, un límite es una pausa, no un fallo. Cuenta cuántas veces te frena.",
+     "value": "UNA PAUSA",
+     "label": "un límite dice cuándo reintentar",
+     "beats": [
+      "propio límite",
+      "volver a intentarlo"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    }
+   ]
+  },
+  {
+   "title": "Lee la página del plan",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Paso tres: lee hoy la página de planes del propio proveedor. No un video, ni un foro, ni un blog del año pasado. Los planes y límites cambian, así que solo vale la página oficial.",
+     "tag": "PASO 3: LA FUENTE",
+     "text": "La página del proveedor.",
+     "beats": [
+      "página de planes",
+      "cambian"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "points",
+     "say": "Busca tres cosas. Límites: qué pasa cuando se acaban. Funciones: qué deja fuera el plan gratis. Y condiciones de privacidad: qué pasa con tus chats. Lee la página entera, no solo el titular.",
+     "title": "TRES COSAS QUE BUSCAR",
+     "items": [
+      "Límites",
+      "Funciones",
+      "Privacidad"
+     ],
+     "beats": [
+      "límites",
+      "funciones",
+      "privacidad"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "stat",
+     "say": "La página de ayuda de un proveedor dice que los límites pueden cambiar sin aviso y que los usuarios gratuitos se limitan primero cuando falta capacidad. Por eso aquí no damos cifras. Revisa la página del plan hoy.",
+     "value": "SIN AVISO",
+     "label": "los límites pueden cambiar sin avisar",
+     "beats": [
+      "sin aviso",
+      "usuarios gratuitos"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "compare",
+     "say": "Esto suele diferir, según esa página. El plan gratis tiene límites estándar y algunas funciones piden pago. Los planes de pago dan límites más altos, aunque también pueden cambiar. Tus cinco casos muestran si la brecha te importa.",
+     "title": "QUÉ PUEDE CAMBIAR",
+     "left": {
+      "title": "Plan gratis",
+      "items": [
+       "Límites estándar",
+       "Funciones bloqueadas",
+       "Primero en recortarse"
+      ]
+     },
+     "right": {
+      "title": "Plan de pago",
+      "items": [
+       "Límites más altos",
+       "Más funciones",
+       "También pueden cambiar"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "límites estándar",
+      "límites más altos"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "flow",
+     "say": "Si llegas al límite, puedes esperar a que se renueve o mejorar el plan. Antes de pagar, prueba cambios pequeños. Abre un chat nuevo por tema, porque esa página dice que ahorra uso, y deja los archivos enormes para cuando los necesites.",
+     "title": "AL LLEGAR AL LÍMITE",
+     "nodes": [
+      "Espera la renovación",
+      "Cambios pequeños",
+      "Paga si te frena"
+     ],
+     "caption": "Opciones de la página del plan",
+     "beats": [
+      "esperar",
+      "chat nuevo",
+      "mejorar el plan"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    }
+   ]
+  },
+  {
+   "title": "Lo gratis también tiene condiciones",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Gratis no significa sin condiciones. Una herramienta gratuita también tiene términos sobre datos. Lee qué pasa con tus chats antes de pegar algo privado. Lo gratis puede costarte en datos, no solo en límites.",
+     "tag": "LA LETRA CHICA",
+     "text": "Lo gratis también tiene condiciones.",
+     "beats": [
+      "términos sobre datos",
+      "privado"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "compare",
+     "say": "Un ejemplo real, de la página de ayuda de un proveedor. En los planes personales, el contenido puede usarse para entrenar modelos, y un ajuste permite excluirte. Los planes de empresa quedan excluidos por defecto. La misma compañía, condiciones distintas.",
+     "title": "MISMO PROVEEDOR, DOS CONDICIONES",
+     "left": {
+      "title": "Planes personales",
+      "items": [
+       "Pueden entrenar modelos",
+       "Un ajuste para excluirte",
+       "Léelo en la página"
+      ]
+     },
+     "right": {
+      "title": "Planes de empresa",
+      "items": [
+       "Excluidos por defecto",
+       "Condiciones propias",
+       "Los admins configuran"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "planes personales",
+      "planes de empresa"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "points",
+     "say": "Busca los interruptores pequeños. Un ajuste de entrenamiento. Chats temporales o incógnito, que dos proveedores dicen que no se usan para mejorar modelos. Los pulgares de opinión, que pueden permitir usar todo el chat. Y los revisores humanos.",
+     "title": "PEQUEÑOS INTERRUPTORES DE PRIVACIDAD",
+     "items": [
+      "Ajuste de entrenamiento",
+      "Chats temporales",
+      "Pulgares de opinión",
+      "Revisores humanos"
+     ],
+     "beats": [
+      "entrenamiento",
+      "temporales",
+      "pulgares",
+      "revisores"
+     ],
+     "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
+    },
+    {
+     "v": "quote",
+     "say": "Una regla simple para cualquier plan. No pegues contraseñas, números de identificación, secretos de clientes ni datos médicos. La página de un proveedor aconseja no escribir nada que no quisieras que viera un revisor humano.",
+     "tag": "EN CUALQUIER PLAN",
+     "text": "Sin secretos, gratis o de pago.",
+     "beats": [
+      "contraseñas",
+      "no quisieras"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    }
+   ]
+  },
+  {
+   "title": "Paga solo si te frena",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Paso cuatro: paga solo cuando un límite frene trabajo real. No cuando una función brille. No porque todos lo hicieron. Pregúntate: ¿un límite me impidió terminar algo importante esta semana?",
+     "tag": "PASO 4: EL DETONANTE",
+     "text": "Paga cuando un límite frene trabajo real.",
+     "beats": [
+      "trabajo real",
+      "brille"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "compare",
+     "say": "Paga ya si un límite chocó con un plazo, pasa casi cada semana y los arreglos pequeños no bastaron. Todavía no, si solo viste una función vistosa o chocaste una vez. Una mala tarde no es un patrón.",
+     "title": "¿PAGAR YA O TODAVÍA NO?",
+     "left": {
+      "title": "Paga ya",
+      "items": [
+       "Un límite chocó con un plazo",
+       "Pasa casi cada semana",
+       "Los arreglos fallaron"
+      ]
+     },
+     "right": {
+      "title": "Todavía no",
+      "items": [
+       "Una función vistosa",
+       "Chocaste una sola vez",
+       "Otros pagan por ella"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "plazo",
+      "vistosa"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "flow",
+     "say": "Una comprobación más. Cuando algo te frene, pregunta si fue un límite o la calidad de la respuesta. Un límite puede justificar pagar. Una calidad pobre quizá pida otra herramienta, y un plan mayor no la arregla.",
+     "title": "¿LÍMITE O CALIDAD?",
+     "nodes": [
+      "¿Qué me frenó?",
+      "Límite: valora pagar",
+      "Calidad: otra herramienta"
+     ],
+     "caption": "Razonamiento nuestro, no una regla",
+     "beats": [
+      "límite o la calidad",
+      "otra herramienta"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "terminal",
+     "say": "Paso cinco: revisa cada mes. Sam cuenta los límites alcanzados, los plazos perdidos y si lo gratis aún alcanza. Cifras inventadas: cuatro límites, dos plazos perdidos. Así que Sam paga un mes más y vuelve a revisar. Si los límites bajan a cero, regresa al plan gratis.",
+     "title": "REVISIÓN MENSUAL (EJEMPLO)",
+     "nodes": [
+      "Límites alcanzados",
+      "Plazos perdidos",
+      "¿Aún alcanza?"
+     ],
+     "caption": "Cifras inventadas, hábito real",
+     "beats": [
+      "cada mes",
+      "plazos perdidos",
+      "plan gratis"
+     ],
+     "term": {
+      "title": "revisión",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Límites alcanzados: 4 este mes"
+       },
+       {
+        "out": "Plazos perdidos: 2"
+       },
+       {
+        "out": "¿Lo gratis aún alcanza? No"
+       },
+       {
+        "out": "Decisión: pagar un mes más"
+       }
+      ]
+     },
+     "src": "https://support.google.com/gemini/answer/16275805"
+    }
+   ]
+  },
+  {
+   "title": "Más a fondo",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Límites honestos. No damos precios, cuotas ni nombres de modelos, porque cambian y no podemos prometer que estén vigentes. Tus tareas son distintas a las de Sam. Y una cuenta de trabajo tiene sus propios términos: pregunta a tu administrador.",
+     "title": "LÍMITES HONESTOS",
+     "items": [
+      "Sin precios aquí",
+      "Los planes cambian",
+      "Tus tareas difieren",
+      "Las cuentas de trabajo difieren"
+     ],
+     "beats": [
+      "precios",
+      "cambian",
+      "tareas son distintas",
+      "administrador"
+     ],
+     "layer": "expert",
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "stat",
+     "say": "Fíjate también en lo que un límite no es. Una página de ayuda dice que una conversación llena es algo distinto de tu límite de uso. Puedes abrir un chat nuevo, aunque un resumen pierda palabras exactas, así que pega el pasaje que necesitas.",
+     "value": "CHAT NUEVO",
+     "label": "un chat lleno no es un límite de uso",
+     "beats": [
+      "conversación llena",
+      "palabras exactas"
+     ],
+     "layer": "expert",
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    }
+   ]
+  },
+  {
+   "title": "Resumen",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Repasemos. Lista tus tareas. Prueba el plan gratis con cinco casos tuyos. Lee límites, funciones y privacidad en la página del plan. Paga solo cuando un límite frene trabajo real. Revisa cada mes.",
+     "title": "RESUMEN",
+     "items": [
+      "Lista tus tareas",
+      "Prueba gratis con 5 casos",
+      "Lee la página del plan",
+      "Paga solo si te frena",
+      "Revisa cada mes"
+     ],
+     "beats": [
+      "Lista tus tareas",
+      "cinco casos",
+      "privacidad",
+      "cada mes"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "flow",
+     "say": "Recuerda el ciclo. Entran tus tareas, corre la prueba gratis y la página del plan fija las reglas. Un bloqueo real significa pagar un mes, y la revisión decide si te quedas.",
+     "title": "EL CICLO",
+     "nodes": [
+      "Tareas y prueba gratis",
+      "Reglas de la página",
+      "Si frena, paga y revisa"
+     ],
+     "caption": "Primero lo gratis, paga si te frena",
+     "beats": [
+      "entran tus tareas",
+      "bloqueo real"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "quote",
+     "say": "Entonces, ¿IA gratis o de pago? No mires el precio todavía. Mira tus tareas. Prueba lo gratis con cinco, lee hoy la página del plan y paga solo si frena trabajo real. Haz la prueba esta semana.",
+     "tag": "PRUÉBALO ESTA SEMANA",
+     "text": "El precio al final. Tus tareas primero.",
+     "beats": [
+      "tus tareas",
+      "trabajo real"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    }
+   ]
+  }
+ ]
+}

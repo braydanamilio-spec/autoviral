@@ -1,0 +1,734 @@
+{
+ "outro": {
+  "takeaway": "1つの言葉に、1つの絵、1つの説明。",
+  "action": "AIの言葉を1つ、友だちに説明してみる。",
+  "next": "コンテキストウィンドウ"
+ },
+ "lang": "ja",
+ "tts": "auto",
+ "series": "一歩ずつAI",
+ "ep": "長編16",
+ "title": "AIの12の用語を、絵で1つずつ",
+ "thumb": {
+  "line1": "AI用語12個",
+  "line2": "絵で1つずつ",
+  "badge": "？",
+  "tag": "ざっくり一周"
+ },
+ "chapters": [
+  {
+   "title": "はじめに",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "AIの用語を12個、絵で1つずつ見ていきます。毎日のように耳にするのに、半分でも説明できますか。この動画で、1つずつ絵にして整理しましょう。",
+     "lines": [
+      "AI用語12個",
+      "絵で1つずつ"
+     ],
+     "tag": "用語をざっくり一周",
+     "src": "https://developers.google.com/machine-learning/glossary",
+     "beats": [
+      "12個",
+      "絵で1つずつ"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "なぜ覚えるのか。言葉を知らないと、設定画面もニュースの見出しも、ただの雑音になってしまうからです。ここで紹介する定義は、すべて公開されている用語集のものなので、自分で確かめられます。",
+     "title": "用語を知る理由",
+     "left": {
+      "title": "知らないと",
+      "items": [
+       "設定画面が雑音に",
+       "うなずくだけ",
+       "魔法に聞こえる"
+      ]
+     },
+     "right": {
+      "title": "知っていると",
+      "items": [
+       "画面が読める",
+       "質問が的確に",
+       "主張を確かめられる"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "雑音",
+      "用語集",
+      "確かめ"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "全体の地図です。12個を4つのグループに分けます。入力側が、トークン、プロンプト、コンテキストウィンドウ。頭脳が、モデル、パラメータ、学習。はたらきが、推論、ハルシネーション、埋め込み。強化が、ファインチューニング、エージェント、RAGです。",
+     "title": "4グループ、12個",
+     "items": [
+      "入力：トークン、プロンプト、ウィンドウ",
+      "頭脳：モデル、パラメータ、学習",
+      "はたらき：推論、ハルシネーション、埋め込み",
+      "強化：ファインチューニング、エージェント、RAG"
+     ],
+     "beats": [
+      "入力",
+      "頭脳",
+      "はたらき",
+      "強化"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "入力のことば",
+   "scenes": [
+    {
+     "v": "terminal",
+     "say": "1つ目は、トークン。Googleの用語集では、言語モデルが読んで予測する、いちばん小さな単位とされています。「dogs like cats」は、単語で切ると3トークン。dogsを「dog」と「s」に分ける切り方もあります。",
+     "title": "1. トークン",
+     "nodes": [
+      "単語",
+      "文字",
+      "サブワード"
+     ],
+     "caption": "文章の切り方は3通り",
+     "beats": [
+      "いちばん小さな単位",
+      "3トークン",
+      "dog"
+     ],
+     "term": {
+      "title": "トークン",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "dogs like cats"
+       },
+       {
+        "out": "単語で3トークン：dogs | like | cats"
+       },
+       {
+        "out": "サブワード：dog | s"
+       }
+      ]
+     },
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "stat",
+     "say": "切り方を変えてみましょう。用語集によると、「bike fish」は、文字で切ると9トークンです。空白も1つと数えるからです。同じ文章でも、切り方が違えば、数も変わります。",
+     "value": "9トークン",
+     "label": "bike fishを文字で切ると",
+     "beats": [
+      "9トークン",
+      "空白",
+      "数も変わります"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "2つ目は、プロンプト。Googleの定義では、大規模言語モデルに入力して、ふるまいを方向づけるあらゆる文章のことです。短いひとことでも、小説1冊分でも構いません。",
+     "tag": "2. プロンプト",
+     "text": "モデルを導く文章。",
+     "beats": [
+      "あらゆる文章",
+      "ひとこと",
+      "小説1冊分"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "用語集は、プロンプトを種類に分けています。質問、たとえば「ハトはどのくらい速く飛べる？」。指示、たとえば「面白い詩を書いて」。役割、たとえば「物理学の博士に説明するつもりで」。そして、書きかけの文の続きを頼むもの。",
+     "title": "プロンプトの種類",
+     "items": [
+      "質問：ハトはどのくらい速く飛べる？",
+      "指示：面白い詩を書いて",
+      "役割：物理学の博士に説明するつもりで",
+      "書きかけ：首相が住んでいるのは"
+     ],
+     "beats": [
+      "質問",
+      "指示",
+      "役割",
+      "書きかけ"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "3つ目は、コンテキストウィンドウ。モデルが1回のプロンプトで処理できる、トークンの数です。Anthropicは、モデルの作業記憶と呼んでいます。窓が大きいほど、モデルが使える情報も増えます。",
+     "title": "3. コンテキストウィンドウ",
+     "nodes": [
+      "プロンプトをトークンに",
+      "窓におさまる",
+      "モデルが使える"
+     ],
+     "caption": "窓が大きいほど多く入る",
+     "beats": [
+      "トークンの数",
+      "作業記憶",
+      "窓が大きい"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "学習データと混同しないでください。ウィンドウは、モデルが文章を書きながら見返せる範囲です。モデルが学習に使った大量の文章、つまりコーパスとは別のものです。",
+     "title": "ウィンドウと学習データ",
+     "left": {
+      "title": "学習データ",
+      "items": [
+       "膨大な文章",
+       "学習のときに見た",
+       "ウィンドウではない"
+      ]
+     },
+     "right": {
+      "title": "ウィンドウ",
+      "items": [
+       "作業記憶",
+       "見返せる文章",
+       "トークンで数える"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "見返せる",
+      "コーパス"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    }
+   ]
+  },
+  {
+   "title": "頭脳のことば",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "4つ目は、モデル。Googleの言葉では、入力を受け取って出力を返す、数学的なしくみのことです。言いかえると、予測に必要な、パラメータと構造のセットです。",
+     "title": "4. モデル",
+     "nodes": [
+      "入力",
+      "モデル",
+      "出力"
+     ],
+     "caption": "パラメータと構造",
+     "beats": [
+      "入力を受け取って",
+      "出力を返す",
+      "パラメータと構造"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "モデルは、手で扱えるものです。用語集によると、保存することも、復元することも、コピーすることもできます。魔法ではなく、ひとつのものです。",
+     "tag": "モデルは「もの」",
+     "text": "保存、復元、コピーできる。",
+     "beats": [
+      "保存",
+      "復元",
+      "コピー"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "5つ目は、パラメータ。学習のあいだに、モデルが身につける重みとバイアスです。ポイントは3つ。人が入力するのではなく、学習で決まる。重みとバイアスの2種類がある。そして、大規模言語モデルでは、その数がとても多い。",
+     "title": "5. パラメータ",
+     "items": [
+      "重みとバイアス",
+      "学習のあいだに決まる",
+      "大規模モデルは数が膨大"
+     ],
+     "beats": [
+      "重みとバイアス",
+      "学習で決まる",
+      "数がとても多い"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "terminal",
+     "say": "用語集にある、いちばん小さな例を見ましょう。線形回帰モデルです。出力yは、バイアスbに、重みと入力をかけたものを足したもの。このbと重みの数字が、パラメータです。",
+     "title": "小さなモデル",
+     "nodes": [
+      "バイアスb",
+      "重みw",
+      "出力y"
+     ],
+     "caption": "bと、すべてのwがパラメータ",
+     "beats": [
+      "バイアスb",
+      "重みと入力",
+      "パラメータ"
+     ],
+     "term": {
+      "title": "式",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "y' = b + w1*x1 + w2*x2"
+       },
+       {
+        "out": "b、w1、w2がパラメータ"
+       }
+      ]
+     },
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "6つ目は、学習。ちょうどいいパラメータを見つける過程です。例を1つ読んで、パラメータを少し調整して、次の例へ進む。これを繰り返します。",
+     "title": "6. 学習",
+     "nodes": [
+      "例を読む",
+      "パラメータを調整",
+      "次の例へ"
+     ],
+     "caption": "例ごとに、少しずつ",
+     "beats": [
+      "ちょうどいい",
+      "例を1つ読んで",
+      "少し調整"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "stat",
+     "say": "何回くり返すのか。用語集によると、1つの例が使われる回数は、数回から数十億回まで幅があります。ものすごい反復です。",
+     "value": "数十億回",
+     "label": "1つの例が使われうる回数",
+     "beats": [
+      "数回",
+      "数十億回"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "はたらきのことば",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "7つ目は、推論。大規模言語モデルでは、学習ずみのモデルを使って、プロンプトへの答えを作ることです。学習がモデルを作る作業なら、推論は、そのモデルが働いている状態です。",
+     "tag": "7. 推論",
+     "text": "学習ずみモデルが、答える。",
+     "beats": [
+      "学習ずみのモデル",
+      "プロンプト",
+      "働いている"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "並べてみましょう。学習は、たくさんの例を使って、パラメータを調整します。推論は、あなたのプロンプトを受けて、完成したモデルで答えを書きます。同じモデルでも、仕事は別です。",
+     "title": "学習と推論",
+     "left": {
+      "title": "学習",
+      "items": [
+       "多くの例を読む",
+       "パラメータを調整",
+       "モデルを作る"
+      ]
+     },
+     "right": {
+      "title": "推論",
+      "items": [
+       "プロンプトを受ける",
+       "学習ずみモデルを使う",
+       "答えを生成する"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "パラメータを調整",
+      "プロンプト",
+      "仕事は別"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "8つ目は、ハルシネーション。もっともらしく見えるのに、事実としては間違っている出力です。現実を説明しているような口ぶりで出てきます。用語集の例は、有名な大統領が1865年に亡くなった、と言い張るモデルです。",
+     "tag": "8. ハルシネーション",
+     "text": "それらしいが、間違い。",
+     "beats": [
+      "もっともらしく",
+      "間違っている",
+      "1865年"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "防げるのでしょうか。完全には無理です。Anthropicのガイドは、対策で減らせるが、なくせないと述べています。分からないと言える余地を与える。原文の引用を求める。大事な事実は、必ず確かめる。",
+     "title": "減らせても、ゼロにならない",
+     "items": [
+      "分からないと言わせる",
+      "原文の引用を求める",
+      "大事な事実は確かめる"
+     ],
+     "beats": [
+      "なくせない",
+      "分からない",
+      "引用"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "9つ目は、埋め込み。入力を数字の並びで表したものです。用語集は、7万3000種の樹木それぞれに数字の並びを割り当てる例を挙げています。バオバブにも、専用の並びがあります。",
+     "value": "7万3000",
+     "label": "樹木の種類、1つずつ数字の並び",
+     "beats": [
+      "数字の並び",
+      "7万3000種",
+      "バオバブ"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "なぜ役立つのか。似たものには、似た数字が付くからです。レッドウッドとセコイアは近い。レッドウッドとココヤシは、あまり似ていません。モデルを学習し直すたびに、この数字は変わります。",
+     "title": "数字が近ければ、ものも近い",
+     "left": {
+      "title": "似ている",
+      "items": [
+       "レッドウッド",
+       "セコイア",
+       "数字が近い"
+      ]
+     },
+     "right": {
+      "title": "あまり似ていない",
+      "items": [
+       "レッドウッド",
+       "ココヤシ",
+       "数字が遠い"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "似た数字",
+      "ココヤシ",
+      "学習し直す"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "強化のことば",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "10個目は、ファインチューニング。学習ずみのモデルに、特定の仕事のために行う、2回目の学習です。最初に、膨大な一般的データで事前学習をします。そのあと、たとえば医療の質問に答える、といった1つの仕事に絞って仕上げます。",
+     "title": "10. ファインチューニング",
+     "nodes": [
+      "事前学習",
+      "ファインチューニング",
+      "特定の仕事"
+     ],
+     "caption": "1つの仕事のための2回目",
+     "beats": [
+      "2回目の学習",
+      "事前学習",
+      "医療の質問"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "その2回目は、どのくらいの規模でしょう。最初は膨大な一般的データを使いました。ファインチューニングは、その仕事に絞った、数百から数千の例を使うのが一般的です。小さくて、的が絞られています。",
+     "tag": "調整の規模",
+     "text": "数百から数千の例。",
+     "beats": [
+      "膨大",
+      "数百から数千"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "11個目は、エージェント。あなたの依頼について考え、手順を計画し、あなたの代わりに行動できるソフトウェアです。チャットボットは答えるだけ。エージェントは、動くこともできます。",
+     "title": "11. エージェント",
+     "nodes": [
+      "依頼を考える",
+      "手順を計画",
+      "代わりに動く"
+     ],
+     "caption": "あなたの代理で動くソフト",
+     "beats": [
+      "計画",
+      "代わりに行動",
+      "答えるだけ"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "変化に注目してください。プロンプトは、言葉を頼むもの。エージェントは、目標を渡されて、手順を踏みます。ここは私たちの考えですが、言葉より、行動のほうを念入りに確認してください。",
+     "tag": "エージェントをひとこと",
+     "text": "計画して、代わりにやる。",
+     "beats": [
+      "言葉を頼む",
+      "手順を踏みます",
+      "私たちの考え"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "12個目は、RAG、日本語では検索拡張生成です。モデルの学習のあとに集めた知識、たとえば信頼できる文書を取り出して、それを根拠に答えを改善するしくみです。",
+     "title": "12. RAG",
+     "nodes": [
+      "質問する",
+      "信頼できる資料を検索",
+      "それを使って答える"
+     ],
+     "caption": "学習後に足す知識",
+     "beats": [
+      "検索拡張生成",
+      "学習のあと",
+      "信頼できる文書"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "なぜ使うのか。Googleは4つの動機を挙げています。答えがより事実に沿う。学習していない知識を使える。知識を入れ替えられる。そして、出典を示せる。",
+     "title": "RAGを使う理由",
+     "items": [
+      "答えが事実に沿う",
+      "学習にない知識を使える",
+      "知識を入れ替えられる",
+      "出典を示せる"
+     ],
+     "beats": [
+      "4つ",
+      "学習していない",
+      "出典"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "深掘り",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "取り違えやすい点の1つ目。プロンプトとファインチューニングです。プロンプトは、指示や例を与えるだけで、パラメータには触れません。ファインチューニングは、その仕事のデータで学習するので、パラメータが変わります。モデルの大きさは同じままです。",
+     "title": "プロンプトとファインチューニング",
+     "left": {
+      "title": "プロンプトで頼む",
+      "items": [
+       "指示や例を渡す",
+       "パラメータはそのまま",
+       "もとの力を使う"
+      ]
+     },
+     "right": {
+      "title": "ファインチューニング",
+      "items": [
+       "仕事のデータで学習",
+       "パラメータが磨かれる",
+       "モデルの大きさは同じ"
+      ]
+     },
+     "bad_left": false,
+     "layer": "expert",
+     "beats": [
+      "パラメータには触れません",
+      "パラメータが変わります",
+      "大きさ"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/tuning"
+    },
+    {
+     "v": "flow",
+     "say": "2つ目は、時間の順番です。モデルはまず、ラベルのない膨大な文章で事前学習をして、次の単語を予測する力をつけます。そのあと調整を受けます。推論が始まるのは、そこからで、あなたのプロンプトを受けたときです。",
+     "title": "モデルの一生",
+     "nodes": [
+      "事前学習：次の単語を予測",
+      "調整：1つの仕事",
+      "推論：あなたのプロンプト"
+     ],
+     "caption": "先に学び、あとで答える",
+     "layer": "expert",
+     "beats": [
+      "事前学習",
+      "次の単語",
+      "推論が始まる"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "3つ目は、RAGとファインチューニングです。RAGは、質問されたときに文書を探して、コンテキストウィンドウに渡します。ファインチューニングは、モデルをさらに学習させます。前者は答えるときに事実を足し、後者はモデルそのものを変えます。",
+     "title": "RAGとファインチューニング",
+     "left": {
+      "title": "RAG",
+      "items": [
+       "実行時に文書を検索",
+       "ウィンドウに渡す",
+       "出典を示せる"
+      ]
+     },
+     "right": {
+      "title": "ファインチューニング",
+      "items": [
+       "追加の例で学習",
+       "パラメータを磨く",
+       "数百以上の例が必要"
+      ]
+     },
+     "bad_left": false,
+     "layer": "expert",
+     "beats": [
+      "質問されたとき",
+      "さらに学習",
+      "モデルそのもの"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    },
+    {
+     "v": "points",
+     "say": "正直な限界です。言葉の意味は、分野によって変わります。推論は、統計では別の意味を持ちます。エージェントも、強化学習では別の意味です。埋め込みの数字は、学習し直すたびに変わります。そしてハルシネーションは、減らせても、完全にはなくせません。",
+     "title": "言葉が揺れるところ",
+     "items": [
+      "推論：統計でも別の意味",
+      "エージェント：強化学習でも別の意味",
+      "埋め込みは学習し直しで変わる",
+      "ハルシネーションは減らせても残る"
+     ],
+     "layer": "expert",
+     "beats": [
+      "分野",
+      "統計",
+      "強化学習",
+      "完全にはなくせません"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "最後にもう1つ、限界です。用語集の定義は短く、提供元によって言い方も違います。この動画では、GoogleとAnthropicの用語集、それに2つのガイドを読んで、そこに書いてあることだけを使いました。大事な場面では、ご自身でも確認してください。",
+     "tag": "この動画の限界",
+     "text": "短い定義で、全体ではない。",
+     "layer": "expert",
+     "beats": [
+      "定義は短く",
+      "書いてあることだけ",
+      "確認"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    }
+   ]
+  },
+  {
+   "title": "まとめ",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "復習です。4つのグループで言います。入力が、トークン、プロンプト、コンテキストウィンドウ。頭脳が、モデル、パラメータ、学習。はたらきが、推論、ハルシネーション、埋め込み。強化が、ファインチューニング、エージェント、RAGです。",
+     "title": "まとめ：12の用語",
+     "items": [
+      "文章：トークン、プロンプト、ウィンドウ",
+      "頭脳：モデル、パラメータ、学習",
+      "はたらき：推論、ハルシネーション、埋め込み",
+      "強化：ファインチューニング、エージェント、RAG"
+     ],
+     "beats": [
+      "入力",
+      "頭脳",
+      "はたらき",
+      "強化"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "つなげてみましょう。プロンプトは、コンテキストウィンドウの中でトークンになる。学習ずみのモデルが推論をする。答えは間違うこともあるので、確かめる。これで12個のうち7個が、ひと息で言えました。",
+     "title": "7つの言葉を1文で",
+     "nodes": [
+      "プロンプトがトークンに",
+      "学習ずみモデルが推論",
+      "答えを確かめる"
+     ],
+     "caption": "プロンプト、トークン、ウィンドウ、モデル、学習、推論、ハルシネーション",
+     "beats": [
+      "トークン",
+      "推論",
+      "確かめる"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "stat",
+     "say": "12個の言葉を、12枚の絵で見てきました。半分覚えただけでも十分な第一歩で、全部なら、かなりの前進です。",
+     "value": "12個",
+     "label": "絵で1つずつ、あなたのものに",
+     "beats": [
+      "12個",
+      "半分"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "では、AIの12の用語を、絵で1つずつ。半分は説明できそうでしょうか。今日、言葉を1つ選んで、友だちに1文で説明するのを、試してみてください。",
+     "tag": "今日、試す",
+     "text": "今日、1つ説明する。",
+     "beats": [
+      "半分",
+      "1つ選んで",
+      "友だち"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  }
+ ],
+ "format": "glossary",
+ "value_types": [
+  "comparison_table",
+  "decision_framework",
+  "pitfalls",
+  "runnable_code",
+  "calculation",
+  "analysis"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。用語集の例は、情報源から引用しています。",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/glossary",
+   "verified": "2026-12-06",
+   "claim": "Google Machine Learning Glossary: token (atomic unit; word, character or subword; dogs like cats = 3 word tokens; bike fish = 9 character tokens), prompt (any text input to condition an LLM; phrase to novel; question, instruction, example, role, partial input), context window (number of tokens a model can process in a prompt), model (parameters and structure; can be saved, restored, copied), parameter (weights and biases learned in training), training (reads examples, gradually adjusts parameters, each example a few times to billions of times), inference (using a trained model to generate a response to a prompt; different meaning in statistics), hallucination (plausible-seeming but factually incorrect output), embedding vector (array of numbers; similar items similar numbers; 73,000 tree species; changes on retrain), fine-tuning (second task-specific pass on a pre-trained model; hundreds or thousands of examples), agent (software that reasons, plans and executes actions for the user; other meaning in reinforcement learning), RAG (grounding with knowledge retrieved after training; four motivations)"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+   "verified": "2026-12-06",
+   "claim": "Anthropic glossary: context window is the model's working memory, distinct from the training corpus; tokens are the smallest units (words, subwords, characters, bytes); pretraining on a large unlabeled corpus to predict the next word; fine-tuning is further training of a pretrained model; RAG retrieves data at runtime and passes it into the context window"
+  },
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+   "verified": "2026-12-06",
+   "claim": "Google ML Crash Course, LLMs fine-tuning, distillation and prompt engineering: fine-tuning trains a foundation LLM on task-specific data and keeps the original model size; prompt engineering customizes output with examples or instructions without changing the model's parameters"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Anthropic reduce-hallucinations guide: models can generate factually incorrect text; allow I don't know, use direct quotes; techniques reduce but do not eliminate hallucinations, so always validate critical information"
+  }
+ ],
+ "native_review": false
+}

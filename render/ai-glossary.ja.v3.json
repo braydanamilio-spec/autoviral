@@ -1,0 +1,164 @@
+{
+  "outro": {
+    "takeaway": "学ぶ、合わせる、答える。",
+    "action": "どれがどれか、友だちに話す。",
+    "next": "コンテキストウィンドウ"
+  },
+  "lang": "ja",
+  "voice": "Kyoko",
+  "series": "一歩ずつわかるAI",
+  "ep": "第16回",
+  "title": "混ざりがちなAI用語3つ",
+  "steps": [
+    "学ぶ",
+    "合わせる",
+    "答える",
+    "3つの言葉"
+  ],
+  "scenes": [
+    {
+      "v": "hook",
+      "step": 0,
+      "lines": [
+        "AIの言葉3つ",
+        "混ざってない？"
+      ],
+      "say": "AIの言葉3つ。違い、言えますか？",
+      "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+      "v": "stamp",
+      "step": 3,
+      "word": "3つの役目",
+      "sub": "学ぶ、合わせる、答える",
+      "say": "3つは、別々の役目です。学ぶ、合わせる、答える。ここを分けると、すっきりします。",
+      "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+      "v": "vis",
+      "step": 0,
+      "say": "1つ目、学習。モデルが例をたくさん読んで、パラメータを少しずつ調整することです。",
+      "sub": "用語集の定義",
+      "caption": "学習＝学ぶ",
+      "tone": "yellow",
+      "visual": {
+        "kind": "terminal",
+        "cwd": "~",
+        "lines": [
+          {
+            "cmd": "学習"
+          },
+          {
+            "out": "例を読み、調整 ✓"
+          }
+        ]
+      },
+      "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+      "v": "vis",
+      "step": 1,
+      "say": "2つ目、ファインチューニング。学習ずみのモデルに、特定の仕事のために行う、2回目の学習です。",
+      "sub": "用語集の定義",
+      "caption": "調整＝合わせる",
+      "tone": "cyan",
+      "visual": {
+        "kind": "terminal",
+        "cwd": "~",
+        "lines": [
+          {
+            "cmd": "ファインチューニング"
+          },
+          {
+            "out": "2回目、特定の仕事 ✓"
+          }
+        ]
+      },
+      "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+      "v": "big",
+      "step": 2,
+      "value": "パラメータ",
+      "label": "学習と調整は変える",
+      "sub": "プロンプトは変えない",
+      "say": "プロンプトは、パラメータに触れません。学習と調整は変えます。",
+      "layer": "expert",
+      "src": "https://developers.google.com/machine-learning/crash-course/llm/tuning"
+    },
+    {
+      "v": "vis",
+      "step": 2,
+      "say": "3つ目、推論。学習ずみのモデルが、あなたのプロンプトに、答えることです。",
+      "sub": "用語集の定義",
+      "caption": "推論＝答える",
+      "tone": "green",
+      "layer": "expert",
+      "visual": {
+        "kind": "terminal",
+        "cwd": "~",
+        "lines": [
+          {
+            "cmd": "推論"
+          },
+          {
+            "out": "学習ずみモデルが答える ✓"
+          }
+        ]
+      },
+      "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+      "v": "recap",
+      "step": 4,
+      "layer": "expert",
+      "title": "まとめ",
+      "items": [
+        "学習：学ぶ",
+        "調整：合わせる",
+        "推論：答える"
+      ],
+      "sub": "まとめ",
+      "say": "まとめ。学習は学ぶ、調整は合わせる、推論は答える。",
+      "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+      "v": "next",
+      "step": 4,
+      "title": "試してみよう",
+      "hint": "どれがどれか友だちに話す",
+      "sub": "次回：コンテキストウィンドウ",
+      "say": "AIの言葉3つ、もう混ざりません。今日、友だちに話して、試してみてください。",
+      "src": "https://developers.google.com/machine-learning/glossary"
+    }
+  ],
+  "format": "glossary",
+  "value_types": [
+    "runnable_code",
+    "pitfalls",
+    "analysis"
+  ],
+  "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。用語集の例は、情報源から引用しています。",
+  "sources": [
+    {
+      "url": "https://developers.google.com/machine-learning/glossary",
+      "verified": "2026-12-06",
+      "claim": "Google Machine Learning Glossary: token (atomic unit; word, character or subword; dogs like cats = 3 word tokens; bike fish = 9 character tokens), prompt (any text input to condition an LLM; phrase to novel; question, instruction, example, role, partial input), context window (number of tokens a model can process in a prompt), model (parameters and structure; can be saved, restored, copied), parameter (weights and biases learned in training), training (reads examples, gradually adjusts parameters, each example a few times to billions of times), inference (using a trained model to generate a response to a prompt; different meaning in statistics), hallucination (plausible-seeming but factually incorrect output), embedding vector (array of numbers; similar items similar numbers; 73,000 tree species; changes on retrain), fine-tuning (second task-specific pass on a pre-trained model; hundreds or thousands of examples), agent (software that reasons, plans and executes actions for the user; other meaning in reinforcement learning), RAG (grounding with knowledge retrieved after training; four motivations)"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+      "verified": "2026-12-06",
+      "claim": "Anthropic glossary: context window is the model's working memory, distinct from the training corpus; tokens are the smallest units (words, subwords, characters, bytes); pretraining on a large unlabeled corpus to predict the next word; fine-tuning is further training of a pretrained model; RAG retrieves data at runtime and passes it into the context window"
+    },
+    {
+      "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+      "verified": "2026-12-06",
+      "claim": "Google ML Crash Course, LLMs fine-tuning, distillation and prompt engineering: fine-tuning trains a foundation LLM on task-specific data and keeps the original model size; prompt engineering customizes output with examples or instructions without changing the model's parameters"
+    }
+  ],
+  "native_review": false,
+  "style": {
+    "hook": "hookq",
+    "theme": "neon"
+  }
+}

@@ -1,0 +1,195 @@
+{
+ "outro": {
+  "takeaway": "Uji gratis dulu.",
+  "action": "Jalankan lima tugasmu sendiri di versi gratis.",
+  "next": "Memilih model"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 15",
+ "title": "Bayar AI? Belum tentu.",
+ "steps": [
+  "TUGAS",
+  "UJI",
+  "BATAS",
+  "3 LANGKAH"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Bayar AI?",
+    "Uji 5 tugas dulu."
+   ],
+   "say": "Bayar AI? Uji dulu 5 tugasmu secara gratis.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "UJI",
+   "sub": "versi gratis dulu",
+   "say": "Uji versi gratis dengan lima tugasmu sendiri.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 LANGKAH",
+   "items": [
+    "Uji gratis, 5 tugas",
+    "Baca halaman paket",
+    "Bayar jika batas menghambat"
+   ],
+   "sub": "Langkah 1",
+   "say": "Satu: jalankan lima tugasmu sendiri di versi gratis.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Dimas Contoh, tokoh rekaan, mencoba lima catatan di versi gratis. Empat berhasil.",
+   "sub": "Contoh rekaan",
+   "caption": "UJI GRATIS",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Tugas: 5 catatan"
+     },
+     {
+      "out": "Gratis: 4 dari 5 oke ✓"
+     }
+    ]
+   },
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 LANGKAH",
+   "items": [
+    "Uji gratis, 5 tugas",
+    "Baca halaman paket",
+    "Bayar jika batas menghambat"
+   ],
+   "sub": "Langkah 2",
+   "say": "Dua: baca batas dan syarat privasi di halaman resmi penyedia.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Lalu satu batas menabrak tenggat nyata. Baru sekarang membayar masuk akal.",
+   "sub": "Contoh rekaan",
+   "caption": "TERHAMBAT: BARU BAYAR",
+   "tone": "red",
+   "layer": "expert",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Kena batas: tenggat"
+     },
+     {
+      "out": "Kerja nyata terhambat ✗"
+     }
+    ]
+   },
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 LANGKAH",
+   "items": [
+    "Uji gratis, 5 tugas",
+    "Baca halaman paket",
+    "Bayar jika batas menghambat"
+   ],
+   "sub": "Langkah 3",
+   "say": "Tiga: bayar hanya kalau batas menghambat kerja nyata.",
+   "layer": "expert",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "TAK TERHAMBAT",
+   "label": "belum perlu bayar",
+   "sub": "Kerja nyata yang menentukan",
+   "say": "Kerja nyata tak terhambat, belum perlu bayar.",
+   "layer": "expert",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Uji gratis dulu",
+    "Baca halaman paket",
+    "Bayar saat terhambat"
+   ],
+   "sub": "Ringkasan",
+   "say": "Singkatnya: uji gratis, baca halamannya, bayar saat terhambat.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Uji 5 tugas di versi gratis",
+   "sub": "Berikutnya: memilih model",
+   "say": "Jadi, bayar AI? Coba dulu: uji lima tugas di versi gratis hari ini.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  }
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "decision_framework",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Contoh yang ditandai rekaan atau asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+   "verified": "2026-12-06",
+   "claim": "FAQ paket gratis ChatGPT: batas terpisah per alat (pembuatan gambar, analisis data, unggahan), ChatGPT menunjukkan kapan bisa mencoba lagi, batas satu alat tidak memblokir yang lain, percakapan penuh bisa dilanjutkan di obrolan baru, batas lebih tinggi di paket berbayar"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "Bantuan OpenAI: di paket individu (Free, Plus, Pro) isi obrolan bisa dipakai untuk pelatihan dan ada pengaturan atau portal privasi untuk menolak; Business, Enterprise, Edu, dan API dikecualikan secara bawaan; obrolan sementara tidak dipakai meningkatkan model; umpan balik jempol bisa membuat seluruh percakapan dipakai meski sudah menolak"
+  },
+  {
+   "url": "https://support.google.com/gemini/answer/16275805",
+   "verified": "2026-12-06",
+   "claim": "Halaman batas Gemini Apps: batas bergantung pada kerumitan prompt, fitur, dan panjang obrolan; paket berbayar mendapat batas lebih tinggi; sebagian fitur butuh paket berbayar; pengguna gratis dibatasi lebih dulu saat kapasitas sempit; batas bisa berubah tanpa pemberitahuan; obrolan baru per topik menghemat pemakaian; saat kena batas bisa menunggu pembaruan atau upgrade; pemakaian terlihat di pengaturan"
+  },
+  {
+   "url": "https://support.google.com/gemini/answer/13594961",
+   "verified": "2026-12-06",
+   "claim": "Pusat Privasi Gemini Apps: prompt, file, dan konten buatan dikumpulkan; sebagian obrolan ditinjau peninjau terlatih dan disimpan hingga tiga tahun meski dihapus; pengaturan riwayat mengatur penyimpanan; Google menyarankan tak memasukkan informasi yang tak ingin dilihat peninjau manusia"
+  },
+  {
+   "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+   "verified": "2026-12-06",
+   "claim": "Pusat privasi Anthropic: untuk Free, Pro, dan Max, obrolan hanya bisa dipakai untuk pelatihan lewat pilihan pengguna, tinjauan keamanan, atau persetujuan eksplisit; obrolan penyamaran tidak pernah dipakai meningkatkan Claude; umpan balik jempol menyimpan percakapan hingga 5 tahun"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

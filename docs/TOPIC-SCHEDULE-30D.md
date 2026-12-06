@@ -2,9 +2,11 @@
 
 Per day, per channel: 1 long + 1 Short (2nd Short only when a second angle exists). One topic per day, shared slug in all languages; facts/sources identical, examples, tone and the "local angle" are written natively per language (not word-for-word translation). All evergreen: no prices, model versions or news baked in. Every script: QC PRE >= 92, `native_review:false`, AI-voice disclosure, sources with verified date. Nothing here claims a person reviewed anything.
 
-Pipeline order = table order (day 1 first). READY means long + Short exist in all 9 languages and pass QC PRE >= 92 (deterministic only; no native review, no LLM judge). Config slugs, in order, for the video session: tokens, context-windows, caching, agents, rag, hallucination, mcp, prompt-injection, prompt-writing, voice-clone-scams, llm-explained, ai-privacy-checklist, choosing-a-model, ai-for-excel, ai-summarize-pdf, ai-email-writer, ai-study-method, ai-fact-check, ai-image-prompts, deepfake-spotting, automation-basics, claude-md-memory, ai-small-business, ai-meeting-notes, ai-resume.
+Pipeline order = table order (day 1 first). READY means long + Short exist in all 9 languages and pass QC PRE >= 92 (deterministic only; no native review, no LLM judge). Config slugs, in order, for the video session: tokens, context-windows, caching, agents, rag, hallucination, mcp, prompt-injection, prompt-writing, voice-clone-scams, llm-explained, ai-privacy-checklist, choosing-a-model, ai-for-excel, ai-summarize-pdf, ai-email-writer, ai-study-method, ai-fact-check, ai-image-prompts, deepfake-spotting, automation-basics, claude-md-memory, ai-small-business, ai-meeting-notes, ai-resume, free-vs-paid, ai-glossary, ai-bias-basics, local-llm-intro, ai-learning-plan.
 
-Status (2026-12-06): days 1-10 scripted in all 9 languages, long + Short, QC PRE >= 92 each (lowest: Short context-windows.id 92.2). Origin: day 1-5 originals are vi/en; every other language is a translation/adaptation from en (not independent originals), reviewed only by deterministic QC PRE; no native review, no LLM judge. Days 6-10 (hallucination, mcp, prompt-injection, prompt-writing, voice-clone-scams): vi/en originals, 7 languages translated from en.
+ALL 30 DAYS READY (2026-12-06). Total 270 longs + 270 Shorts, QC PRE >= 92 each (lowest Shorts 92.2-93); none native-reviewed; longs 5.3-7.5 min est. (a few early fr/vi up to 9). Known renderer issues not in scripts: meter shows int(pct); Hindi matra shaping unverified without raqm.
+
+Status (2026-12-06, earlier): days 1-10 scripted in all 9 languages, long + Short, QC PRE >= 92 each (lowest: Short context-windows.id 92.2). Origin: day 1-5 originals are vi/en; every other language is a translation/adaptation from en (not independent originals), reviewed only by deterministic QC PRE; no native review, no LLM judge. Days 6-10 (hallucination, mcp, prompt-injection, prompt-writing, voice-clone-scams): vi/en originals, 7 languages translated from en.
 
 | Day | slug | working title | status |
 |---|---|---|---|
@@ -33,11 +35,11 @@ Status (2026-12-06): days 1-10 scripted in all 9 languages, long + Short, QC PRE
 | 23 | ai-small-business | AI for a small shop: 3 safe uses | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
 | 24 | ai-meeting-notes | Meeting notes with AI, consent and privacy | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
 | 25 | ai-resume | CV with AI: truthful, per local format | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
-| 26 | free-vs-paid | Free vs paid AI: how to decide | to write |
-| 27 | ai-glossary | 12 AI words explained with one picture each | to write |
-| 28 | ai-bias-basics | Why AI answers differ by language and culture | to write |
-| 29 | local-llm-intro | Run a small model on your own computer | to write |
-| 30 | ai-learning-plan | A 30-day AI learning plan | to write |
+| 26 | free-vs-paid | Free vs paid AI: how to decide | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
+| 27 | ai-glossary | 12 AI words explained with one picture each | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
+| 28 | ai-bias-basics | Why AI answers differ by language and culture | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
+| 29 | local-llm-intro | Run a small model on your own computer | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
+| 30 | ai-learning-plan | A 30-day AI learning plan | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
 
 Local angle examples (use real, sourced, general facts only): pt-BR small business/MEI-style shops and Pix scam awareness; de data protection (link official source, no legal advice); ja polite business email and form-heavy workplaces; hi mobile-first, low-bandwidth use; id online-shop sellers; es freelancers; fr administration paperwork; vi students and online sellers; en general.
 
