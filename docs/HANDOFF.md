@@ -217,3 +217,10 @@ Not built: an agent that fixes red CI by itself (`anthropics/claude-code-action`
 1. Choose the billing: API key (console.anthropic.com, paid per use) or a subscription token (`claude setup-token` in a terminal). Free-tier-only rule: the API key costs money, so decide first.
 2. In the repo: Settings > Secrets and variables > Actions > New repository secret, `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN`. Type it only there.
 3. Ask a session to add a workflow triggered by the `ci-sweeper` issues only (never by issues or comments from other people: the repo is public), that opens a pull request, never pushes to main, never touches publishing, render or security workflows, with a run-time limit.
+
+## 13. Growth plan: owner-only steps (2026-12-06; nothing waits on them)
+Plan: `docs/GROWTH-PLAN.md`. Needs the owner (account/ownership proof, not automatable):
+1. **Google Search Console**: add `aistepguide.com` as a Domain property (DNS TXT in Cloudflare), submit `https://aistepguide.com/sitemap_index.xml`. Steps in `docs/SEO-LAUNCH.md`.
+2. **Bing Webmaster Tools**: import the site from Search Console (one click) or verify by DNS; submit the same sitemap index. IndexNow already pings Bing/Yandex with the public key file.
+3. Optional: Cloudflare Analytics token (see `docs/GROWTH.md`) so the weekly table in the plan can be filled automatically.
+Automated meanwhile: IndexNow on changed URLs, per-language sitemaps + hreflang test, JSON-LD live report (site-qa, report only), tool boxes in 74 guides.

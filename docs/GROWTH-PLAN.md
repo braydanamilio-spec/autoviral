@@ -1,0 +1,56 @@
+# GROWTH-PLAN — 90 days to scale aistepguide.com (written 2026-12-06)
+
+Free tier only. Content must add new value (our own test, calculation or tool), never copy or rewrite. Gates stay: `seo_gate` ≥ 85, `article_qa`, `web_gate` (fail-closed), CI green for real.
+
+## 1. Targets (visits per day, all languages)
+| Day | Target | What has to be true |
+|---|---|---|
+| 30 (≈ 2027-01-05) | ~1,000 | ≥ 70% of the 3,205 sitemap URLs indexed; first 22 en/vi gate articles live; Search Console + Bing verified |
+| 60 (≈ 2027-02-04) | ~10,000 | 13 weeks × 5 articles × 15 languages rolling out (≈ 650 new pages by day 60); Shorts feeding the site; tools ranking for tool queries |
+| 90 (≈ 2027-03-06) | 50,000–100,000 | long-tail pages mature (new pages need 2–4 months to rank); 3–5 evergreen tools bring return visits |
+| stretch | 1,000,000 | **not a forecast.** See assumptions |
+
+**Honest assumptions.** 1M/day needs about 10–20M organic impressions/day at 5–10% CTR, i.e. top-3 rankings for many head terms in several languages. A new domain with AI-assisted content and no backlinks does not get there in 90 days; typical new sites reach hundreds to a few thousand visits/day in that time, and the 50–100k target already needs the content, video and tool flywheel to work together. We keep 1M as a direction (capacity is built for it, section 7), but judge progress only against the day 30/60/90 rows, measured from Search Console, not from guesses. If a milestone is missed by 2×, we do not add volume; we look at which pages get impressions without clicks and fix titles/snippets first.
+
+## 2. Six pillars
+1. **Fast indexing.** Sitemap index + per-language sitemaps with hreflang (tested by `site/seo_audit.py` on every build); IndexNow ping of only the changed URLs after a deploy (cf-pages, `site/indexnow.py --diff`, public key file, no secret); every page reachable in ≤ 3 clicks (topic hubs, related, keep-reading); Search Console and Bing Webmaster submitted by the owner (see `docs/HANDOFF.md`).
+2. **Content.** Calendar: 5 articles/week per language × 15 languages through 2027-03-17 (65 per language in the first 13 weeks; checked 2026-12-06), plus 22 en/vi articles through the web-publish gate (`docs/WEB-AUTO-PUBLISH.md`). Upgrade existing weak pages before adding new ones. Tools × languages: 33 tools in `/apps` in all 15 languages.
+3. **Distribution.** 9 YouTube channels + 9 Facebook pages (cadence in `docs/PUBLISH-PLAN.md`); each long video embedded in its article; each Short links to a page on the site (description + pinned comment). Nothing public is automated beyond what the video pipeline gates already allow.
+4. **Retention.** Evergreen tools in `/apps` (linked from 74 guides by `config/article_tools.json`, one box per article), related + keep-reading blocks, topic hubs (`/topics/<category>/`), tag pages, RSS, PWA/offline.
+5. **Technical.** Core Web Vitals (Lighthouse workflow, lean pages, hashed immutable CSS, SVG/WebP, no layout shift); Cloudflare cache (static HTML on Pages, long cache for hashed assets); size ceiling 200 MB (full-schedule build 172 MB).
+6. **Measurement.** `metrics` workflow → `pipeline/data/metrics`, nightly `growth` report, weekly review (section 5), site-qa nightly (+ JSON-LD report, report only).
+
+## 3. Automation shipped for this plan
+| Item | State |
+|---|---|
+| IndexNow after deploy, changed URLs only | existing: cf-pages, `site/indexnow.py --diff`; key is public by the standard; no token |
+| Per-language sitemaps + hreflang test | existing: `site/seo_audit.py` (sitemap = pages, hreflang reciprocity, noindex excluded) runs in site-deploy |
+| JSON-LD check (Article, FAQ, HowTo, VideoObject) | new: `site/qa/jsonld_report.py`, report-only step in `site-qa` (live sample; counts every type; flags Article/Breadcrumb/FAQ gaps). The build gate for Article/Breadcrumb/FAQ stays in `seo_audit.py` |
+| Third-party SEO audit | evaluated, not wired: `seo-analyzer` 3.2.0 is MIT (maddevsio/seo-analyzer) but its last release is 2024 and it would run third-party npm code in CI; our own `seo_audit.py` already covers titles, descriptions, canonical, hreflang, JSON-LD. Revisit only if the owner wants it |
+| Automatic internal links + related | existing: related + category fill + "keep reading" top-up so each article has ≥ 3 guide links; new: tool box per article |
+| Topic hubs | existing: `/topics/<category>/` and tag pages (≥ 2 articles) |
+
+## 4. Content rules that protect rankings
+- One new fact per article (own run, calculation, comparison or a primary-source finding). Thin or duplicate pages are noindexed or merged, not multiplied.
+- No translation farm output without the translation QA gates; language mix checked by `lang_mix`.
+- Do not publish more than the calendar (5/week/language); quality first, rate second.
+
+## 5. Weekly loop (15 minutes)
+1. Search Console: queries with impressions but CTR < 2% → rewrite title/description of those pages.
+2. Pages at position 8–20 → add the missing section, our own number or a tool link.
+3. `growth.md`: lowest SEO-score pages, translation gaps.
+4. site-qa summary: JSON-LD and seo-analyzer findings.
+5. Update the day-30/60/90 table below with real numbers.
+
+| Date | Indexed pages | Impressions/day | Visits/day | Note |
+|---|---|---|---|---|
+| (fill from Search Console once verified) | | | | |
+
+## 6. Risks
+- AI-written content at scale can trigger quality filters: keep the gates fail-closed and do not loosen them for volume.
+- Rankings take months; the first 30 days mostly show indexing, not traffic.
+- Social traffic is volatile; the site must stand on search + tools.
+- Single point of failure: owner-only steps (verification, tokens). They are listed in `docs/HANDOFF.md` and nothing waits on them.
+
+## 7. Capacity for 1M visits/day
+1M visits/day ≈ 12 visits/s average (~60/s peak), roughly 400 requests/s average with assets. The site is static files on Cloudflare Pages behind the CDN (`docs/HOSTING.md`): static requests and bandwidth are unlimited on the free plan. The limits that matter are 20,000 files per deployment (gate: 19,000; full schedule today ≈ 9,100 files before Pagefind) and 25 MiB per file (largest page raw ≈ 96 KB). Deploys are direct uploads by wrangler, which do not count as the 500 builds/month. No server-side code runs per page view. Forms and accounts run on Firebase free tier and would need a paid plan long before that traffic. Re-check the file count when adding pages; `tests/check_budget.py` and `tests/budget_limits.py` guard it.

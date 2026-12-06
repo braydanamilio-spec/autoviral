@@ -68,6 +68,13 @@ jobs:
         working-directory: site/qa
         env: { OUT: "${{ github.workspace }}/qa-out" }
         run: node axe_report.mjs https://aistepguide.com
+      - name: JSON-LD report (live sample, report only)
+        if: always()
+        continue-on-error: true
+        working-directory: site/qa
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/qa-out"
+          python3 jsonld_report.py https://aistepguide.com 150 | tee -a "$GITHUB_STEP_SUMMARY" "$GITHUB_WORKSPACE/qa-out/jsonld.md"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with: { name: site-qa, path: qa-out, retention-days: 14 }
