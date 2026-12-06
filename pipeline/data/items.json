@@ -1,6 +1,166 @@
 {
  "items": [
   {
+   "category": "release_notes",
+   "first_seen": "2026-12-06T02:12:42Z",
+   "id": "237daf5d852d",
+   "lang": "en",
+   "org": "google",
+   "published": "2026-12-06T01:17:42Z",
+   "source": "gemini-cli",
+   "summary": "Full Changelog : v0.73.0-nightly.20261205.g8ba1fdb29...v0.73.0-nightly.20261206.g8ba1fdb29",
+   "title": "Release v0.73.0-nightly.20261206.g8ba1fdb29",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261206.g8ba1fdb29"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-06T02:12:42Z",
+   "hn": {
+    "comments": 25,
+    "id": 50779419,
+    "points": 100
+   },
+   "id": "36849f99a074",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-06T00:06:28Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "The bitter lesson for agent memory",
+   "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-06T02:12:42Z",
+   "hn": {
+    "comments": 0,
+    "id": 50779417,
+    "points": 0
+   },
+   "id": "3a2a3965dc4c",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-06T00:06:27Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Claude Coke: Would Al agents buy cocaine from the dark web?",
+   "url": "https://ghollbeck.github.io/claude-coke-blog/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-06T02:12:42Z",
+   "hn": {
+    "comments": 0,
+    "id": 50778976,
+    "points": 10
+   },
+   "id": "6cb99989f752",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-05T23:13:03Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "I gave Claude a $100 drone and some instructions",
+   "url": "https://oleksgorpynich.com/blog/claude-drone"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-06T02:12:42Z",
+   "id": "665a96e0c000",
+   "lang": "en",
+   "org": "theverge",
+   "published": "2026-12-05T22:46:47Z",
+   "source": "verge-ai",
+   "summary": "Pioneer Works, a non-profit arts venue in Red Hook, Brooklyn, is facing intense backlash and has been forced to apologize after hosting Palantir's holiday party. Dozens of artists, including residents like DJ Haram, have spoken out against Pioneer Works. And it was forced to cancel its Press Play literary arts festival, and a security guard […]",
+   "title": "Brooklyn art space faces backlash after hosting Palantir holiday party",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-06T02:12:42Z",
+   "hn": {
+    "comments": 0,
+    "id": 50778581,
+    "points": 30
+   },
+   "id": "b8f24a0c5149",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-05T22:28:18Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "\"I Know Better Than You\": Evaluating Silent Instruction Overrides – 15 Models",
+   "url": "https://www.roboticscenter.ai/research/papers/i-know-better-than-you-evaluating-silent-instruction-overrides-across-15-frontier-and-open-2612"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-06T02:12:42Z",
+   "hn": {
+    "comments": 0,
+    "id": 50778122,
+    "points": 20
+   },
+   "id": "fe15592423c3",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-05T21:38:56Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Show HN: D20 Bench – Code-Graded Benchmark for LLMs as 5E Game Masters",
+   "url": "https://d20bench.com"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-06T02:12:42Z",
+   "hn": {
+    "comments": 50,
+    "id": 50777949,
+    "points": 150
+   },
+   "id": "f6b73f2c3559",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-05T21:20:56Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Brazil Sends Google the Bill for YouTube's Fake AI Doctors",
+   "url": "https://latinamericanpost.com/business-and-finance/brazil-sends-google-the-bill-for-youtubes-fake-ai-doctors/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-06T02:12:42Z",
+   "hn": {
+    "comments": 0,
+    "id": 50777717,
+    "points": 30
+   },
+   "id": "cd956d45efe0",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-05T20:52:00Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "All-Attention Transformer",
+   "url": "https://arxiv.org/abs/1907.01470"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-06T02:12:42Z",
+   "hn": {
+    "comments": 175,
+    "id": 50777628,
+    "points": 275
+   },
+   "id": "4d0ece739994",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-05T20:43:01Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Anthropic is not living up to its ideals",
+   "url": "https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals"
+  },
+  {
    "category": "media",
    "first_seen": "2026-12-05T20:49:36Z",
    "id": "7e6b9e971dbd",
@@ -64,9 +224,9 @@
    "category": "community",
    "first_seen": "2026-12-05T20:49:36Z",
    "hn": {
-    "comments": 425,
+    "comments": 650,
     "id": 50775641,
-    "points": 525
+    "points": 900
    },
    "id": "e8cf9e1cc563",
    "lang": "en",
@@ -110,9 +270,9 @@
    "category": "community",
    "first_seen": "2026-12-05T20:49:36Z",
    "hn": {
-    "comments": 50,
+    "comments": 100,
     "id": 50774578,
-    "points": 200
+    "points": 325
    },
    "id": "d5a232def9b3",
    "lang": "en",
@@ -175,7 +335,7 @@
    "hn": {
     "comments": 25,
     "id": 50773867,
-    "points": 75
+    "points": 100
    },
    "id": "7df01ceebb3e",
    "lang": "en",
@@ -202,9 +362,9 @@
    "category": "community",
    "first_seen": "2026-12-05T20:49:36Z",
    "hn": {
-    "comments": 25,
+    "comments": 50,
     "id": 50773105,
-    "points": 75
+    "points": 100
    },
    "id": "5cd4f5c9077c",
    "lang": "en",
@@ -1064,7 +1224,7 @@
    "hn": {
     "comments": 450,
     "id": 50757517,
-    "points": 650
+    "points": 675
    },
    "id": "7d6236d6470e",
    "lang": "en",
@@ -8116,18 +8276,6 @@
    "summary": "",
    "title": "Neural Amp Modeler (Nam) Architecture 2 (A2)",
    "url": "https://www.tone3000.com/blog/introducing-neural-amp-modeler-nam-architecture-2-a2"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-02T03:15:06Z",
-   "id": "d181175870dc",
-   "lang": "en",
-   "org": "ollama",
-   "published": "2026-11-28T23:06:39Z",
-   "source": "ollama",
-   "summary": "What's Changed bump llama-server by @pdevine in #19953 Full Changelog : v0.40.19...v0.40.20-rc0",
-   "title": "v0.40.20",
-   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.20-rc0"
   }
  ]
 }
