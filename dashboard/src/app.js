@@ -1,5 +1,5 @@
 (function(){
-var $=function(i){return document.getElementById(i)},PAGES=['today','growth','overview','analytics','users','inbox','reports','send','pipeline','calendar','review','radar','flow','content','channels','alerts','health','keys','quota','settings'],CUR='today',P=new URLSearchParams(location.search);
+var $=function(i){return document.getElementById(i)},PAGES=['today','growth','overview','analytics','users','inbox','reports','send','pipeline','calendar','review','radar','flow','content','channels','alerts','health','keys','quota','settings','trends'],CUR='today',P=new URLSearchParams(location.search);
 function toast(m,undo){if(undo){var u=document.createElement('div');u.className='toast';u.setAttribute('role','status');u.innerHTML='<span></span> <button class="btn sm" style="margin-left:10px">'+t('x001')+'</button>';u.firstChild.textContent=m;u.querySelector('button').onclick=function(){u.remove();undo()};document.body.appendChild(u);setTimeout(function(){u.remove()},6000);return}
  var e0=0;function _t(){}var e=document.createElement('div');e.className='toast';e.textContent=m;e.setAttribute('role','status');document.body.appendChild(e);setTimeout(function(){e.remove()},2600)}
 function buildNav(){var rv=S.vid.filter(function(v){return v.stage==='review'}).length;
@@ -11,7 +11,7 @@ function banner(){var d=Object.keys(S.demo).filter(function(k){return S.demo[k]}
  if(!d.length||CUR!=='overview'){b.classList.add('hide');return}
  b.classList.remove('hide');b.innerHTML='<span><b>'+t('x004')+'</b> · '+d.length+' '+t('x005')+'</span>'+(S.live?'<button class="btn sm" id="seedbtn">'+t('seed')+'</button>':'')}
 function render(){buildNav();banner();if(window.sysBanner)window.sysBanner();
- var el=$('view');el.innerHTML=VIEWS[CUR]();el.dataset.sec=({analytics:'traffic',users:'traffic',inbox:'traffic',reports:'sys',send:'traffic',pipeline:'video',calendar:'video',review:'video',flow:'video',content:'content',channels:'dist',alerts:'sys',health:'sys',keys:'sys',quota:'money',settings:'sys',overview:'home',today:'home',growth:'traffic'})[CUR]||'home';el.classList.remove('vin');void el.offsetWidth;el.classList.add('vin');$('title').textContent=t('nav_'+CUR);
+ var el=$('view');el.innerHTML=VIEWS[CUR]();el.dataset.sec=({analytics:'traffic',users:'traffic',inbox:'traffic',reports:'sys',send:'traffic',pipeline:'video',calendar:'video',review:'video',flow:'video',content:'content',channels:'dist',alerts:'sys',health:'sys',keys:'sys',quota:'money',trends:'content',settings:'sys',overview:'home',today:'home',growth:'traffic'})[CUR]||'home';el.classList.remove('vin');void el.offsetWidth;el.classList.add('vin');$('title').textContent=t('nav_'+CUR);
  var c=el.querySelector('script[type="x/cov"]');if(c){var cv=$('calcov');if(cv)cv.textContent=t('cal_coverage')+': '+c.dataset.f+'/'+c.dataset.t+' '+t('cal_fill')}
  $('mode').textContent=(S.live?t('mode_live')+' · '+(S.user||''):t('mode_demo'));
  $('age').textContent=S.live?(S.fromCache?t('cache_age')+' · ':'')+t('reads_today')+': '+counter('r'):''}

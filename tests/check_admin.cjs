@@ -10,9 +10,9 @@ global.setTimeout=()=>0;global.setInterval=()=>0;
 const review=JSON.parse(fs.readFileSync(path.join(D,'..','pipeline','data','review','videos.json'),'utf8'));
 global.fetch=()=>new Promise(()=>{});
 const never=()=>new Promise(()=>{});window.__fb={db:{},F:new Proxy({Timestamp:{fromDate:d=>d}},{get:(o,k)=>k in o?o[k]:never})};
-for(const m of ['i18n','vault','core','views','views2','views3','views4','views5','icons','views6','views7','views8','views9'])(0,eval)(fs.readFileSync(path.join(D,'src',m+'.js'),'utf8'));
+for(const m of ['i18n','vault','core','views','views2','views3','views4','views5','icons','views6','views7','views8','views9','views10'])(0,eval)(fs.readFileSync(path.join(D,'src',m+'.js'),'utf8'));
 window.rerender=()=>{};window.CURPAGE=()=>'overview';window.go=()=>{};
-const PAGES=['today','growth','overview','analytics','users','inbox','reports','send','pipeline','calendar','review','radar','flow','content','channels','alerts','health','keys','quota','settings'];
+const PAGES=['today','growth','overview','analytics','users','inbox','reports','send','pipeline','calendar','review','radar','flow','content','channels','alerts','health','keys','quota','settings','trends'];
 S.live=true;S.user='owner@example.com';window.applyRaw({});
 function renderAll(){for(const lang of ['vi','en']){window.LANG=lang;for(const p of PAGES){const h=window.VIEWS[p]();assert(h&&h.length>20,p+' empty');assert(!/>undefined<|\[object Object\]|NaN%/.test(h),p+' ('+lang+') shows junk')}}}
 renderAll();
@@ -55,6 +55,26 @@ rad.items.unshift({id:'s-x',type:'news',title:'<img src=x onerror=1>',url:'javas
 window.RADAR.d=rad;window.RADAR.sel='s-x';
 for(const lang of ['vi','en']){window.LANG=lang;const h=window.VIEWS.radar();assert(!h.includes('<img src=x')&&!h.includes('href="javascript'),'unescaped');assert(!h.includes('data-rdmake'),'single source must not draft');assert(!/>undefined<|NaN%/.test(h))}
 const repo=rad.items.find(x=>x.type==='repo');if(repo){window.RADAR.sel=repo.id;assert(window.VIEWS.radar().includes('data-rdmake="article"'));assert(window.draftCmd(repo,'article').includes('story_id='+repo.id+' -f kinds=article'));window.RADAR.type='repo';assert(window.radarRows().every(x=>x.type==='repo'))}
+/* trends: real data renders, filters work, hostile text is escaped, safe actions only, a11y basics (labels, pressed state, unique ids, no junk) */
+const tr=JSON.parse(fs.readFileSync(path.join(D,'..','pipeline','data','trends','latest.json'),'utf8'));
+assert(tr.ideas.length>=10&&tr.ideas.length<=20,'trends: 10-20 ideas expected, got '+tr.ideas.length);
+for(const i of tr.ideas){assert(i.title&&i.angle&&i.keyword&&i.priority_langs.length&&['short','long','both'].includes(i.video)&&i.hook.en&&i.hook.vi,'trends: idea '+i.id+' incomplete');assert(i.signals.every(s=>/^https:\/\//.test(s.url)),'trends: non-https source in '+i.id)}
+tr.ideas.unshift({id:'t-x',title:'<img src=x onerror=1>',angle:'<script>1</script>',keyword:'k"><b>',keywords_secondary:['<i>'],priority_langs:['en'],video:'short',pattern:'release',hook:{en:'<b>',vi:'x'},score:99,scores:{heat:.5,fit:.5,competition:.5},signals:[{title:'<u>',url:'javascript:alert(1)',source:'s'}]});
+window.TRENDS.d=tr;window.TRENDS.q={items:[]};window.TRENDS.sel='t-x';window.CURPAGE=()=>'trends';
+for(const lang of ['vi','en']){window.LANG=lang;const h=window.VIEWS.trends();
+ assert(!h.includes('<img src=x')&&!h.includes('<script>1')&&!h.includes('href="javascript')&&!h.includes('<b>"'),'trends: unescaped ('+lang+')');
+ assert(!/>undefined<|\[object Object\]|NaN/.test(h)&&!/>tr_[a-z0-9_]+</.test(h),'trends ('+lang+') junk or untranslated key');
+ assert(h.includes('data-trqueue')&&h.includes('data-trcopy'),'trends: safe actions missing');assert(!/data-(publish|post|approve)/.test(h),'trends must not publish');
+ for(const m of h.match(/<(input|select)\b[^>]*>/g)||[])assert(/aria-label="[^"]+"/.test(m),'trends a11y: control without label '+m.slice(0,60));
+ for(const m of h.match(/<button\b[^>]*>[\s\S]*?<\/button>/g)||[])assert(m.replace(/<[^>]+>/g,'').trim().length>0,'trends a11y: empty button');
+ assert(/aria-pressed="(true|false)"/.test(h)&&h.includes('role="group"'),'trends a11y: toggle state missing');
+ const ids=(h.match(/\bid="[^"]+"/g)||[]);assert.strictEqual(new Set(ids).size,ids.length,'trends a11y: duplicate ids')}
+window.LANG='en';window.TRENDS.sel=tr.ideas[1].id;assert(window.trendPickCmd({id:'t-a1; rm -rf /'})==='gh workflow run trend-radar.yml -f pick=t-a1rm-rf','trends: pick command not sanitised');
+window.TRENDS.vid='long';assert(window.trendRows().every(x=>x.video==='long'||x.video==='both'));window.TRENDS.vid='';window.TRENDS.lang='vi';assert(window.trendRows().every(x=>x.priority_langs.includes('vi')));window.TRENDS.lang='';
+assert(window.trendMd(tr.ideas[1]).includes(tr.ideas[1].keyword));
+window.TRENDS.q={items:[{id:tr.ideas[1].id,brief:'pipeline/data/trends/briefs/x.md'}]};assert(window.VIEWS.trends().includes('tr_queued')===false&&window.VIEWS.trends().includes('/blob/main/pipeline/data/trends/briefs/x.md'),'trends: queued brief link missing');
+window.CURPAGE=()=>'overview';
+window.TRENDS.d={ideas:[],sources:{ok:0,total:0,failed:[]}};window.TRENDS.q={items:[]};window.TRENDS.sel='';
 /* language mixing: the English UI shows no Vietnamese (content titles/channel names excluded: no content loaded here) */
 window.REVIEW4.vid=[];S.vid=[];window.RADAR.d={items:[],channels:[]};
 const VI=/[ăắằẳẵặâấầẩẫậđêếềểễệôốồổỗộơớờởỡợưứừửữựảạẻẽẹỉĩịỏọủũụỳỷỹỵ]|>\s*Xem\b/i;

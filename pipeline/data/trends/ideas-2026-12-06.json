@@ -1,0 +1,1352 @@
+{
+ "date": "2026-12-06",
+ "ideas": [
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "What actually changed in Mistral, who it affects, and the 3 checks a beginner should run before switching (limits, price, data use)",
+   "hook": {
+    "en": "Mistral just changed. One thing in it affects your bill.",
+    "vi": "Mistral vừa thay đổi. Có một điểm ảnh hưởng đến chi phí của bạn."
+   },
+   "id": "t-1b03c368",
+   "keyword": "mistral",
+   "keywords_secondary": [
+    "mistral ai",
+    "mistral meaning",
+    "mistral student",
+    "mistral là gì",
+    "mistral 7b",
+    "mistral plans"
+   ],
+   "newest": "2026-12-05T15:38:36Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "release",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 91,
+   "scores": {
+    "breadth": 3,
+    "competition": 0.12,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 1.0,
+    "heat": 0.72,
+    "recent_24h": 1,
+    "score": 91,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 400,
+     "published": "2026-12-05T15:38:36Z",
+     "source": "hn-top",
+     "title": "Mistral Vibe: The coding agent for chonky codebases",
+     "url": "https://mistral.ai/products/vibe/"
+    },
+    {
+     "kind": "media",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-04T16:37:31Z",
+     "source": "marktechpost",
+     "title": "Mistral AI Releases Crashtral, a 1.5B Crash Simulation Foundation Model",
+     "url": "https://www.marktechpost.com/2026/12/04/mistral-crashtral-crash-simulation-foundation-model/"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 150,
+     "published": "2026-12-03T14:02:25Z",
+     "source": "hn-top",
+     "title": "Mistral Crash Dynamics, aka Crashtral",
+     "url": "https://mistral.ai/news/mistral-crash-dynamics/"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-11-30T14:13:10Z",
+     "source": "producthunt-ai",
+     "title": "Mistral Clipstral",
+     "url": "https://www.producthunt.com/products/mistral-7b"
+    }
+   ],
+   "sources_n": 3,
+   "status": "new",
+   "title": "Mistral: what changed and what to check before you switch",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "The Agent Memory argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
+   "hook": {
+    "en": "Everyone is arguing about Agent Memory. Here is the test that settles it.",
+    "vi": "Ai cũng đang tranh luận về Agent Memory. Đây là bài thử để phân xử."
+   },
+   "id": "t-24a0dd8f",
+   "keyword": "agent memory",
+   "keywords_secondary": [
+    "agent memory github",
+    "agent memory architecture",
+    "agent memory systems",
+    "agent memory leaderboard",
+    "agent memory benchmark",
+    "agent memory management"
+   ],
+   "newest": "2026-12-06T00:06:28Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "debate",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 84,
+   "scores": {
+    "breadth": 2,
+    "competition": 0.42,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 1.0,
+    "heat": 0.69,
+    "recent_24h": 1,
+    "score": 84,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 325,
+     "published": "2026-12-06T00:06:28Z",
+     "source": "hn-top",
+     "title": "The bitter lesson for agent memory",
+     "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
+    },
+    {
+     "kind": "competitor",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-03T12:00:00Z",
+     "source": "towards-ds",
+     "title": "AI Agent Memory Explained: Trimming vs. Summarization With the OpenAI API",
+     "url": "https://towardsdatascience.com/ai-agent-memory-explained-trimming-vs-summarization-with-the-openai-api/"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Agent Memory explained: the two sides and a test you can run",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Run Deepseek in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "hook": {
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+   },
+   "id": "t-61e7a9a4",
+   "keyword": "deepseek",
+   "keywords_secondary": [
+    "deepseek chat",
+    "deepseek harness github",
+    "deepseek pricing",
+    "deepseek api cost",
+    "deepseek platform api",
+    "deepseek api pricing"
+   ],
+   "newest": "2026-12-03T20:30:54Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "repo",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 81,
+   "scores": {
+    "breadth": 2,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.8,
+    "heat": 0.53,
+    "recent_24h": 0,
+    "score": 81,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 375,
+     "published": "2026-12-03T20:30:54Z",
+     "source": "hn-top",
+     "title": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
+     "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090"
+    },
+    {
+     "kind": "repo",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-08-13T11:56:32Z",
+     "source": "github",
+     "title": "deepseek harness agents models",
+     "url": "https://github.com/deepseek-ai/deepseek-harness"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Deepseek: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "What actually changed in Token, who it affects, and the 3 checks a beginner should run before switching (limits, price, data use)",
+   "hook": {
+    "en": "Token just changed. One thing in it affects your bill.",
+    "vi": "Token vừa thay đổi. Có một điểm ảnh hưởng đến chi phí của bạn."
+   },
+   "id": "t-ee977806",
+   "keyword": "token",
+   "keywords_secondary": [
+    "token là gì",
+    "tokenizer",
+    "token 2049 singapore",
+    "token counter llm",
+    "token decode online",
+    "token bucket"
+   ],
+   "newest": "2026-12-06T13:36:58Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "release",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 76,
+   "scores": {
+    "breadth": 4,
+    "competition": 0.65,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 1.0,
+    "heat": 0.46,
+    "recent_24h": 1,
+    "score": 76,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "competitor",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-06T13:36:58Z",
+     "source": "devto-prompt",
+     "title": "Count tokens before you paste: where a \"4 characters per token\" guess breaks (with numbers)",
+     "url": "https://dev.to/pctools_online/count-tokens-before-you-paste-where-a-4-characters-per-token-guess-breaks-with-numbers-lgd"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-04T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "A Token Rendering Perspective on Large Language Model Unlearning",
+     "url": "https://arxiv.org/abs/2612.04837"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-04T04:04:20Z",
+     "source": "google-dev",
+     "title": "Catch token misuse with Agent Anomaly Detection",
+     "url": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-02T18:22:05Z",
+     "source": "github-changelog",
+     "title": "Per-model token breakdown in the AI usage REST API",
+     "url": "https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/"
+    }
+   ],
+   "sources_n": 4,
+   "status": "new",
+   "title": "Token: what changed and what to check before you switch",
+   "video": "both"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Run Dsh Our Free Model in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "hook": {
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+   },
+   "id": "t-18a09be7",
+   "keyword": "dsh our free model",
+   "keywords_secondary": [],
+   "newest": "2026-09-24T16:17:19Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "repo",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 69,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 1.0,
+    "heat": 0.41,
+    "recent_24h": 0,
+    "score": 69,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "repo",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-09-24T16:17:19Z",
+     "source": "github",
+     "title": "dsh our free model agents models coding",
+     "url": "https://github.com/Ebony-Vinyl/dsh-our-free-model"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Dsh Our Free Model: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Run Opengame in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "hook": {
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+   },
+   "id": "t-0b58e270",
+   "keyword": "opengame",
+   "keywords_secondary": [],
+   "newest": "2026-11-25T10:35:45Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "repo",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 66,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 0.95,
+    "heat": 0.34,
+    "recent_24h": 0,
+    "score": 66,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "repo",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-11-25T10:35:45Z",
+     "source": "github",
+     "title": "opengame agents models coding local",
+     "url": "https://github.com/nexu-io/opengame"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Opengame: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "The Openai Dot argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
+   "hook": {
+    "en": "Everyone is arguing about Openai Dot. Here is the test that settles it.",
+    "vi": "Ai cũng đang tranh luận về Openai Dot. Đây là bài thử để phân xử."
+   },
+   "id": "t-8e7fd2b1",
+   "keyword": "openai dot",
+   "keywords_secondary": [
+    "openai dots",
+    "openai dots là gì",
+    "openai dots pricing",
+    "openai dota",
+    "openai dots vs muse",
+    "openai dots uk"
+   ],
+   "newest": "2026-12-05T00:32:42Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "debate",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 66,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.45,
+    "heat": 0.56,
+    "recent_24h": 0,
+    "score": 66,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 775,
+     "published": "2026-12-05T00:32:42Z",
+     "source": "hn-top",
+     "title": "My OpenAI Dot made a discovery without me asking",
+     "url": "https://echo.ls/dots-cwc/"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Openai Dot explained: the two sides and a test you can run",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Run Caveman in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "hook": {
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+   },
+   "id": "t-31fc2df2",
+   "keyword": "caveman",
+   "keywords_secondary": [],
+   "newest": "2026-04-04T10:03:00Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "repo",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 65,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 0.95,
+    "heat": 0.34,
+    "recent_24h": 0,
+    "score": 65,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "repo",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-04-04T10:03:00Z",
+     "source": "github",
+     "title": "caveman agents models coding local",
+     "url": "https://github.com/JuliusBrussee/caveman"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Caveman: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Run Omniroute in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "hook": {
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+   },
+   "id": "t-d2f877fc",
+   "keyword": "omniroute",
+   "keywords_secondary": [],
+   "newest": "2026-02-13T12:38:31Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "repo",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 65,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 0.95,
+    "heat": 0.34,
+    "recent_24h": 0,
+    "score": 65,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "repo",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-02-13T12:38:31Z",
+     "source": "github",
+     "title": "OmniRoute agents models coding local",
+     "url": "https://github.com/cheaper-inference/OmniRoute"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Omniroute: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Agent Writes in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "hook": {
+    "en": "Agent Writes in plain words. One idea, one example.",
+    "vi": "Agent Writes nói đơn giản: một ý, một ví dụ."
+   },
+   "id": "t-40037c8d",
+   "keyword": "agent writes",
+   "keywords_secondary": [
+    "ai agent writes hit piece",
+    "ai agent writes blog post"
+   ],
+   "newest": "2026-12-01T11:29:50Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "default",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 62,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 2,
+    "fit": 0.7,
+    "heat": 0.4,
+    "recent_24h": 0,
+    "score": 62,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 175,
+     "published": "2026-12-01T11:29:50Z",
+     "source": "hn-top",
+     "title": "Show HN: A GUI for polishing the text your coding agent writes",
+     "url": "https://draftmux.raine.dev/"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Agent Writes in plain words, with a worked example",
+   "video": "long"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "What actually changed in Copilot, who it affects, and the 3 checks a beginner should run before switching (limits, price, data use)",
+   "hook": {
+    "en": "Copilot just changed. One thing in it affects your bill.",
+    "vi": "Copilot vừa thay đổi. Có một điểm ảnh hưởng đến chi phí của bạn."
+   },
+   "id": "t-9b794bcc",
+   "keyword": "copilot",
+   "keywords_secondary": [
+    "copilot ai",
+    "copilot 365",
+    "copilot studio",
+    "copilot cli",
+    "copilot fusion",
+    "copilot pricing"
+   ],
+   "newest": "2026-12-04T22:38:42Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "release",
+   "priority_langs": [
+    "de",
+    "en",
+    "vi"
+   ],
+   "score": 62,
+   "scores": {
+    "breadth": 4,
+    "competition": 0.77,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 1.0,
+    "heat": 0.28,
+    "recent_24h": 0,
+    "score": 62,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-04T22:38:42Z",
+     "source": "github-changelog",
+     "title": "Copilot usage metrics API adds user pull request activity",
+     "url": "https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-04T20:53:47Z",
+     "source": "github-changelog",
+     "title": "GitHub Copilot in VS Code, November 2026 releases",
+     "url": "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-04T01:29:34Z",
+     "source": "github-changelog",
+     "title": "GitHub Copilot server-to-server authentication is now generally available",
+     "url": "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-03T23:47:58Z",
+     "source": "github-changelog",
+     "title": "Copilot code review: Dependency vulnerability and license compliance scans",
+     "url": "https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-03T20:05:47Z",
+     "source": "github-changelog",
+     "title": "Connect Azure DevOps, Trello, Cypress, and more to Copilot",
+     "url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/"
+    },
+    {
+     "kind": "news",
+     "lang": "de",
+     "points": 0,
+     "published": "2026-12-03T13:00:00Z",
+     "source": "heise-ki",
+     "title": "heise-Angebot: iX-Workshop: Microsoft 365 Copilot für IT-Administratoren",
+     "url": "https://www.heise.de/news/iX-Workshop-Microsoft-365-Copilot-fuer-IT-Administratoren-11533400.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+    }
+   ],
+   "sources_n": 4,
+   "status": "new",
+   "title": "Copilot: what changed and what to check before you switch",
+   "video": "both"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Openai Math in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "hook": {
+    "en": "Openai Math in plain words. One idea, one example.",
+    "vi": "Openai Math nói đơn giản: một ý, một ví dụ."
+   },
+   "id": "t-b282c752",
+   "keyword": "openai math",
+   "keywords_secondary": [
+    "openai math breakthrough",
+    "openai math problem",
+    "openai maths",
+    "openai math github",
+    "openai math proofs",
+    "openai mathematics advisory group"
+   ],
+   "newest": "2026-12-05T01:08:51Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "default",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 62,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.45,
+    "heat": 0.44,
+    "recent_24h": 0,
+    "score": 62,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 75,
+     "published": "2026-12-05T01:08:51Z",
+     "source": "hn-top",
+     "title": "OpenAI math papers: exotic four-spheres, smooth Poincaré conjecture false",
+     "url": "https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Openai Math in plain words, with a worked example",
+   "video": "long"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Openai Smooth in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "hook": {
+    "en": "Openai Smooth in plain words. One idea, one example.",
+    "vi": "Openai Smooth nói đơn giản: một ý, một ví dụ."
+   },
+   "id": "t-dcef5c28",
+   "keyword": "openai smooth",
+   "keywords_secondary": [
+    "openai local smoothing",
+    "openai examples",
+    "openai how to use",
+    "openai price",
+    "openai cost",
+    "what does openai do"
+   ],
+   "newest": "2026-12-05T01:56:13Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "default",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 62,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 6,
+    "fit": 0.45,
+    "heat": 0.51,
+    "recent_24h": 0,
+    "score": 62,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 200,
+     "published": "2026-12-05T01:56:13Z",
+     "source": "hn-top",
+     "title": "OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]",
+     "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Openai Smooth in plain words, with a worked example",
+   "video": "long"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Cursor in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "hook": {
+    "en": "Cursor in plain words. One idea, one example.",
+    "vi": "Cursor nói đơn giản: một ý, một ví dụ."
+   },
+   "id": "t-7c501e0d",
+   "keyword": "cursor",
+   "keywords_secondary": [
+    "cursor pricing",
+    "cursor ide",
+    "cursor cli",
+    "cursor download free",
+    "cursor vs claude",
+    "cursor student discount"
+   ],
+   "newest": "2026-12-03T02:10:36Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "default",
+   "priority_langs": [
+    "de",
+    "en",
+    "vi"
+   ],
+   "score": 61,
+   "scores": {
+    "breadth": 3,
+    "competition": 0.35,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.8,
+    "heat": 0.17,
+    "recent_24h": 0,
+    "score": 61,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-03T02:10:36Z",
+     "source": "techcrunch-ai",
+     "title": "OpenAI reverses Cursor cutoff after new deal with SpaceX",
+     "url": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/"
+    },
+    {
+     "kind": "news",
+     "lang": "de",
+     "points": 0,
+     "published": "2026-12-01T10:56:00Z",
+     "source": "heise-ki",
+     "title": "KI-Coding: Cursor geht in Grok Build auf",
+     "url": "https://www.heise.de/news/KI-Coding-Cursor-geht-in-Grok-Build-auf-11544237.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+    },
+    {
+     "kind": "media",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-11-30T19:43:38Z",
+     "source": "zdnet-ai",
+     "title": "Amazon’s Microsoft Office rival lets AI edit alongside you – with its own cursor",
+     "url": "https://www.zdnet.com/tech/aws-quick-agentic-ai-microsoft-office-rival/"
+    }
+   ],
+   "sources_n": 3,
+   "status": "new",
+   "title": "Cursor in plain words, with a worked example",
+   "video": "long"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Prompt in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "hook": {
+    "en": "Prompt in plain words. One idea, one example.",
+    "vi": "Prompt nói đơn giản: một ý, một ví dụ."
+   },
+   "id": "t-9c7e05e5",
+   "keyword": "prompt",
+   "keywords_secondary": [
+    "prompt ai",
+    "prompt engineer",
+    "prompt master",
+    "promptfoo",
+    "prompt library",
+    "prompt master github"
+   ],
+   "newest": "2026-12-06T12:24:00Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "default",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 61,
+   "scores": {
+    "breadth": 4,
+    "competition": 0.42,
+    "covered_by_us": true,
+    "demand_suggestions": 8,
+    "fit": 1.0,
+    "heat": 0.9,
+    "recent_24h": 5,
+    "score": 61,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "competitor",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-06T12:24:00Z",
+     "source": "devto-prompt",
+     "title": "OCI AI Prompt Engineering Lab 2: Parameters, Structured Output, Hallucination Control",
+     "url": "https://dev.to/sangwan70/oci-ai-prompt-engineering-lab-2-parameters-structured-output-hallucination-control-2jaf"
+    },
+    {
+     "kind": "competitor",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-06T05:11:47Z",
+     "source": "devto-prompt",
+     "title": "Prompt caching for coding agents: why your prompt prefix must stay identical",
+     "url": "https://dev.to/vacuumprompts/prompt-caching-for-coding-agents-why-your-prompt-prefix-must-stay-identical-1f5n"
+    },
+    {
+     "kind": "competitor",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-06T02:35:39Z",
+     "source": "devto-prompt",
+     "title": "Prompt Engineering From First Principles: The Mechanics They Don't Teach You - Part 2",
+     "url": "https://dev.to/programmerraja/prompt-engineering-from-first-principles-the-mechanics-they-dont-teach-you-part-2-541c"
+    },
+    {
+     "kind": "competitor",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-06T02:31:54Z",
+     "source": "devto-prompt",
+     "title": "Prompt Engineering From First Principles: The Mechanics They Don't Teach You - Part 3",
+     "url": "https://dev.to/programmerraja/prompt-engineering-from-first-principles-the-mechanics-they-dont-teach-you-part-3-5kh"
+    },
+    {
+     "kind": "competitor",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-05T20:09:04Z",
+     "source": "devto-prompt",
+     "title": "Building Cinematic Prompt Director for AI Generation",
+     "url": "https://dev.to/itsevilduck/building-cinematic-prompt-director-for-ai-generation-2ea7"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 225,
+     "published": "2026-12-04T13:52:04Z",
+     "source": "hn-top",
+     "title": "Fears over OpenAI missing revenue targets prompt tech sell-off",
+     "url": "https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off"
+    }
+   ],
+   "sources_n": 4,
+   "status": "new",
+   "title": "Prompt in plain words, with a worked example",
+   "video": "both"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Agentic from zero: the shortest working path, the 3 mistakes beginners make, and a checklist to confirm it works",
+   "hook": {
+    "en": "Set up Agentic in under 5 minutes. Three mistakes first.",
+    "vi": "Cài Agentic dưới 5 phút. Ba lỗi cần tránh trước."
+   },
+   "id": "t-93c83c59",
+   "keyword": "agentic",
+   "keywords_secondary": [
+    "agentic ai",
+    "agentic commerce",
+    "agentic ai vs generative ai",
+    "agentic ide",
+    "agentic ai build week",
+    "agentic search"
+   ],
+   "newest": "2026-12-04T05:00:00Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "howto",
+   "priority_langs": [
+    "de",
+    "en",
+    "vi"
+   ],
+   "score": 60,
+   "scores": {
+    "breadth": 8,
+    "competition": 1.0,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.9,
+    "heat": 0.28,
+    "recent_24h": 0,
+    "score": 60,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-04T05:00:00Z",
+     "source": "arxiv-cs-ai",
+     "title": "Agentic Aerospace Engineering Design Case Study Using GenAI Workbench",
+     "url": "https://arxiv.org/abs/2612.04639"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-03T05:00:00Z",
+     "source": "arxiv-cs-ai",
+     "title": "Guardrailing in Context: How Agentic Behavior with Policy Design Protects Users in Context",
+     "url": "https://arxiv.org/abs/2612.02844"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-02T05:00:00Z",
+     "source": "arxiv-cs-ai",
+     "title": "Physical Coding for Brownfield Laboratory Automation with Multi-Modal Agentic Mobile AI Robot",
+     "url": "https://arxiv.org/abs/2612.00384"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-02T03:15:06Z",
+     "source": "google-dev",
+     "title": "Multi-Turn Agentic Reinforcement Learning with Tunix and Gemma 4 on Google TPUs",
+     "url": "https://developers.googleblog.com/multi-turn-agentic-reinforcement-learning-with-tunix-and-gemma-4-on-google-tpus/"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-01T19:00:00Z",
+     "source": "nvidia-dev",
+     "title": "Scaling Data Processing for Agentic Workloads with NVIDIA Reference Architecture",
+     "url": "https://developer.nvidia.com/blog/scaling-data-processing-for-agentic-workloads-with-nvidia-reference-architecture/"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-01T18:00:22Z",
+     "source": "nvidia-blog",
+     "title": "NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI",
+     "url": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/"
+    }
+   ],
+   "sources_n": 8,
+   "status": "new",
+   "title": "Agentic for beginners: the shortest working path",
+   "video": "long"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "The Cost-effective Open-weights argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
+   "hook": {
+    "en": "Everyone is arguing about Cost-effective Open-weights. Here is the test that settles it.",
+    "vi": "Ai cũng đang tranh luận về Cost-effective Open-weights. Đây là bài thử để phân xử."
+   },
+   "id": "t-dea33d93",
+   "keyword": "cost-effective open-weights",
+   "keywords_secondary": [
+    "fast cost-effective"
+   ],
+   "newest": "2026-12-01T17:52:30Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "debate",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 58,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 0.55,
+    "heat": 0.47,
+    "recent_24h": 0,
+    "score": 58,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 1075,
+     "published": "2026-12-01T17:52:30Z",
+     "source": "hn-top",
+     "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+     "url": "https://www.aboutamazon.com/amazon-ergo"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Cost-effective Open-weights explained: the two sides and a test you can run",
+   "video": "short"
+  }
+ ]
+}

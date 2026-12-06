@@ -1,0 +1,38 @@
+name: trend-radar
+# Daily (free): public signals -> keyword clusters -> 10-20 scored guide/video ideas -> pipeline/data/trends/*.json (read by admin > Trends).
+# Manual run with `pick` (comma separated idea ids copied from the admin Trends page) adds them to the review queue and writes their briefs. Publishes nothing.
+# Pause: set repo variable TRENDS_PAUSED=true. Sources: pipeline/trend_sources.json. Docs: docs/TREND-RADAR.md.
+on:
+  schedule: [{ cron: "23 4 * * *" }]
+  workflow_dispatch:
+    inputs:
+      pick: { description: "idea ids to queue for review + brief (e.g. t-1a2b3c4d,t-5e6f7a8b); empty = normal daily run", default: "" }
+permissions: { contents: write }
+concurrency: { group: news-data, cancel-in-progress: false }
+jobs:
+  trends:
+    if: ${{ vars.TRENDS_PAUSED != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: { GITHUB_TOKEN: "${{ github.token }}", PICK: "${{ inputs.pick }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache@v4            # ETags / robots.txt / autosuggest cache: never committed
+        with: { path: pipeline/.cache, key: "trend-cache-${{ github.run_id }}", restore-keys: "trend-cache-" }
+      - name: Offline self-test
+        run: python3 pipeline/trends.py --selftest
+      - name: Collect, cluster, score
+        if: ${{ inputs.pick == '' }}
+        run: python3 pipeline/trends.py run
+      - name: Queue picked ideas and write briefs
+        if: ${{ inputs.pick != '' }}
+        run: python3 pipeline/trends.py pick "$PICK"
+      - name: Commit only if JSON/briefs changed
+        run: |
+          git config user.name "autoviral-news-bot"; git config user.email "news-bot@users.noreply.github.com"
+          git add pipeline/data/trends
+          if git diff --cached --quiet; then echo "no changes"; else
+            git commit -m "trends: radar $(date -u +%FT%H:%MZ)"
+            for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep $((i*5)); done; fi

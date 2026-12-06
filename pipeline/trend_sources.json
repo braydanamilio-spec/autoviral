@@ -1,0 +1,135 @@
+{
+ "version": 1,
+ "_doc": "Extra PUBLIC feeds/sitemaps for trends.py. role: competitor = guide/how-to site or channel (counts toward competition), media = news. kind rss|atom|sitemap. must_match = regex on the title. Add a source = add one object here (docs/TREND-RADAR.md). robots.txt is honoured; a dead feed only shows up in the health list. YouTube: add {kind:'atom', url:'https://www.youtube.com/feeds/videos.xml?channel_id=UC...', role:'competitor'} for each big channel.",
+ "max_age_days": 10,
+ "hn_queries": [
+  "claude",
+  "prompt engineering",
+  "mcp",
+  "cursor",
+  "llm cost",
+  "ai agents",
+  "open source llm"
+ ],
+ "feeds": [
+  {
+   "id": "zapier-blog",
+   "url": "https://zapier.com/blog/feeds/latest/",
+   "kind": "rss",
+   "role": "competitor",
+   "lang": "en",
+   "must_match": "ai|chatgpt|claude|gpt|gemini|llm|prompt|agent|copilot|cursor|openai|anthropic|mcp|automation|n8n|token|rag|deepseek|llama|ollama|coding"
+  },
+  {
+   "id": "devto-ai",
+   "url": "https://dev.to/feed/tag/ai",
+   "kind": "rss",
+   "role": "competitor",
+   "lang": "en"
+  },
+  {
+   "id": "devto-prompt",
+   "url": "https://dev.to/feed/tag/promptengineering",
+   "kind": "rss",
+   "role": "competitor",
+   "lang": "en"
+  },
+  {
+   "id": "devto-mcp",
+   "url": "https://dev.to/feed/tag/mcp",
+   "kind": "rss",
+   "role": "competitor",
+   "lang": "en"
+  },
+  {
+   "id": "devto-llm",
+   "url": "https://dev.to/feed/tag/llm",
+   "kind": "rss",
+   "role": "competitor",
+   "lang": "en"
+  },
+  {
+   "id": "freecodecamp",
+   "url": "https://www.freecodecamp.org/news/rss/",
+   "kind": "rss",
+   "role": "competitor",
+   "lang": "en",
+   "must_match": "ai|chatgpt|claude|gpt|gemini|llm|prompt|agent|copilot|cursor|openai|anthropic|mcp|automation|n8n|token|rag|deepseek|llama|ollama|coding"
+  },
+  {
+   "id": "towards-ds",
+   "url": "https://towardsdatascience.com/feed",
+   "kind": "rss",
+   "role": "competitor",
+   "lang": "en",
+   "must_match": "ai|chatgpt|claude|gpt|gemini|llm|prompt|agent|copilot|cursor|openai|anthropic|mcp|automation|n8n|token|rag|deepseek|llama|ollama|coding"
+  },
+  {
+   "id": "one-useful-thing",
+   "url": "https://www.oneusefulthing.org/feed",
+   "kind": "rss",
+   "role": "media",
+   "lang": "en"
+  },
+  {
+   "id": "marktechpost",
+   "url": "https://www.marktechpost.com/feed/",
+   "kind": "rss",
+   "role": "media",
+   "lang": "en"
+  },
+  {
+   "id": "venturebeat-ai",
+   "url": "https://venturebeat.com/category/ai/feed/",
+   "kind": "rss",
+   "role": "media",
+   "lang": "en"
+  },
+  {
+   "id": "wired-ai",
+   "url": "https://www.wired.com/feed/tag/ai/latest/rss",
+   "kind": "rss",
+   "role": "media",
+   "lang": "en"
+  },
+  {
+   "id": "zdnet-ai",
+   "url": "https://www.zdnet.com/topic/artificial-intelligence/rss.xml",
+   "kind": "rss",
+   "role": "media",
+   "lang": "en"
+  },
+  {
+   "id": "ai-news",
+   "url": "https://www.artificialintelligence-news.com/feed/",
+   "kind": "rss",
+   "role": "media",
+   "lang": "en"
+  },
+  {
+   "id": "unite-ai",
+   "url": "https://www.unite.ai/feed/",
+   "kind": "rss",
+   "role": "media",
+   "lang": "en"
+  },
+  {
+   "id": "anthropic-sitemap",
+   "url": "https://www.anthropic.com/sitemap.xml",
+   "kind": "sitemap",
+   "role": "media",
+   "lang": "en",
+   "days": 10,
+   "max_items": 20
+  },
+  {
+   "id": "learnprompting-sitemap",
+   "url": "https://learnprompting.org/sitemap.xml",
+   "kind": "sitemap",
+   "role": "competitor",
+   "lang": "en",
+   "days": 30,
+   "max_items": 20
+  }
+ ]
+}
