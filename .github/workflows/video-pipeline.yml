@@ -9,6 +9,9 @@ on:
     workflows: [auto-draft, render-long]
     types: [completed]
     branches: [main]
+  push:   # a change to the pipeline itself: tests + plan only (DRY), never starts renders, so a push cannot be used to dispatch them
+    branches: [main]
+    paths: ['scripts/video_pipeline.py', 'config/video_pipeline.json', '.github/workflows/video-pipeline.yml']
   workflow_dispatch:
     inputs:
       dry_run: { description: 'true = only show the plan and the table', default: 'true' }
@@ -20,7 +23,7 @@ jobs:
     timeout-minutes: 20
     env:
       GH_TOKEN: ${{ github.token }}
-      DRY: ${{ inputs.dry_run }}
+      DRY: ${{ github.event_name == 'push' && 'true' || inputs.dry_run }}
       REVIEW_FIREBASE_SA: ${{ secrets.REVIEW_FIREBASE_SA }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
