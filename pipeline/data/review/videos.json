@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T05:00:14Z",
+ "updated": "2026-12-06T05:00:52Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -33,18 +33,20 @@
     "example": false,
     "updated": "2026-12-03T11:29:41Z"
    },
-   "updated": "2026-12-06T05:00:10Z",
+   "updated": "2026-12-06T05:00:52Z",
    "kind": "long",
    "script_sha": "9d35cc38f25c1483",
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47259738035",
    "artifact": "long-context-windows-vi",
    "drafted_at": "2026-12-04T04:03:48Z",
    "pipe": {
-    "voiced": [],
-    "state": "draft_ok",
-    "step": "draft",
-    "run": 47607951270,
-    "since": "2026-12-06T04:23:17Z",
+    "voiced": [
+     "2026-12-06T05:00:52Z"
+    ],
+    "state": "voice_running",
+    "step": "voice",
+    "run": 47610945832,
+    "since": "2026-12-06T05:00:52Z",
     "sig": "2e1ca9c09e61dca3",
     "script_sha": "a0da71a1b4cbe483",
     "reason": "",
