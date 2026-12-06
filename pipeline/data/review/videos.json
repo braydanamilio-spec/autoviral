@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T14:45:04Z",
+ "updated": "2026-12-06T14:51:11Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1266,13 +1266,13 @@
    "stage": "draft_silent",
    "script_sha": "c8c5f67f156fb955",
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 47662689365,
     "since": "2026-12-06T14:45:04Z",
     "sig": "eb54c448de9861d4",
     "script_sha": "c8c5f67f156fb955",
-    "reason": "",
+    "reason": "POST 58.3: [visual] 5/40 scenes are mostly empty cards (t=[3.6, 4.6, 5.5, 6.5, 37.8] s): fill the card (bigger type, add a diagram/number/example) or merge scenes; [visual] lopsided scenes (content crammed in one half) at t=[7.4, 8.4, 9.3, 13.1, 14.0, 15.0, 15.9] s; [visual] text smaller than 20 px at t=[0.8, 1.7, 6.5, 7.4, 8.4, 9.3, 13.1, 14.0, 15.0, 15.9] s; [visual] 5 consecutive scenes share one layout n",
     "alert": false,
     "voiced": [
      "2026-12-06T14:21:49Z",
@@ -1280,12 +1280,12 @@
     ],
     "tries": 0,
     "scores": {
-     "post": 45.4
+     "post": 58.3
     },
-    "fails": 1,
-    "updated": "2026-12-06T14:33:01Z"
+    "fails": 2,
+    "updated": "2026-12-06T14:51:11Z"
    },
-   "updated": "2026-12-06T14:45:04Z"
+   "updated": "2026-12-06T14:51:11Z"
   },
   {
    "id": "context-windows.en.v3",
