@@ -91,19 +91,46 @@ class T(unittest.TestCase):
         self.assertAlmostEqual(V.SCREEN, 0.8917, places=3)
         self.assertEqual(V.PASS, 92)
 
-    def test_renderer_fix_after_a_voiced_failure_does_not_go_back_to_draft(self):
-        f = {"state": "qc_failed", "step": "voice", "sig": "old", "script_sha": "A", "scores": {"draft": 95.0}, "fails": 1, "updated": NOW}
-        self.assertEqual(V.next_action({"pipe": f}, "new", "A", CFG, NOW), "voice")                    # renderer/QC code changed, script did not
-        self.assertEqual(V.next_action({"pipe": f}, "new", "B", CFG, NOW), "draft")                    # the script changed: draw it again
-        self.assertEqual(V.next_action({"pipe": dict(f, scores={})}, "new", "A", CFG, NOW), "draft")  # never screened: screen first
+    def test_failure_kind_decides_draft_or_voice(self):
+        f = {"state": "qc_failed", "step": "voice", "sig": "old", "script_sha": "A", "fail_kind": "audio", "fails": 1, "updated": NOW}
+        self.assertEqual(V.next_action({"pipe": f}, "new", "A", CFG, NOW), "voice")                     # only the sound failed: new voice
+        self.assertEqual(V.next_action({"pipe": f}, "new", "B", CFG, NOW), "draft")                     # the script changed: draw it again
+        self.assertEqual(V.next_action({"pipe": dict(f, fail_kind="visual")}, "new", "A", CFG, NOW), "draft")   # picture/pace/layout: silent draft first
         self.assertEqual(V.next_action({"pipe": dict(f, sig="new")}, "new", "A", CFG, NOW), None)
-        self.assertEqual(V.next_action({"lang": "vi.v3", "pipe": dict(f, scores={})}, "new", "A", CFG, NOW), "voice")   # Shorts have no silent draft
+        self.assertEqual(V.next_action({"lang": "vi.v3", "pipe": dict(f, fail_kind="visual")}, "new", "A", CFG, NOW), "voice")   # Shorts have no silent draft
         locked = dict(f, fails=CFG.get("max_fails", 3))
         self.assertIsNone(V.next_action({"pipe": locked}, "new", "A", CFG, NOW))                       # the max_fails lock still wins
+        aud = {"criteria": {"loudness": {"score": 2, "max": 10}, "visual": {"score": 27, "max": 28}, "layout": {"score": 4, "max": 4}}, "critical": []}
+        vis = {"criteria": {"loudness": {"score": 10, "max": 10}, "visual": {"score": 21, "max": 28}}, "critical": []}
+        self.assertEqual((V.fail_kind(aud), V.fail_kind(vis)), ("audio", "visual"))
+
+    def test_overlay_edit_changes_only_that_videos_signature(self):
+        vids = V.videos(CFG); long_ = [v for v in vids if not v[3].endswith(".v3")]
+        a, b = long_[0][3], long_[1][3]
+        pa, pb = V.signature_parts(a), V.signature_parts(b)
+        ov = V.overlay_path(a); had = os.path.exists(ov)
+        old = open(ov, "rb").read() if had else None
+        try:
+            open(ov, "wb").write((old or b"{}") + b" ")
+            self.assertNotEqual(V.signature_parts(a)["visual"], pa["visual"])
+            self.assertEqual(V.signature_parts(b)["visual"], pb["visual"])
+            self.assertNotEqual(V.signature(a), V.combine(pa))
+        finally:
+            if had: open(ov, "wb").write(old)
+            else: os.remove(ov)
+
+    def test_draft_screen_checks_each_picture_criterion(self):
+        rows = {"technical": (6, 6), "layout": (4, 4), "frames": (4, 4), "brand": (6, 6), "thumbnail": (4, 4), "visual": (28, 28), "pacing": (8, 8)}
+        mk = lambda **kw: {"criteria": {k: {"score": kw.get(k, a), "max": b} for k, (a, b) in rows.items()}, "critical": []}
+        self.assertTrue(V.draft_screen(mk())[0])
+        ok, share, _ = V.draft_screen(mk(visual=21.7))
+        self.assertFalse(ok); self.assertGreater(share, 89.2)       # the total alone would let it through
+        self.assertFalse(V.draft_screen(mk(pacing=7.0))[0])
+        self.assertTrue(V.draft_screen(mk(visual=26, pacing=7.5))[0])
 
     def test_signature_parts_are_separate(self):
         parts = V.signature_parts(V.videos(CFG)[0][3])
-        self.assertEqual(sorted(parts), ["qc", "render", "script"])
+        self.assertEqual(sorted(parts), ["qc", "render", "script", "visual"])
 
     def test_ramp_goes_up_only_when_stable(self):
         late = "2026-12-21T12:00:00Z"

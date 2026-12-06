@@ -7,6 +7,7 @@ marked incomplete and CANNOT pass (publish needs a complete run) unless --allow-
 import json, os, re, subprocess, sys, tempfile, statistics
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "render"))
 import langs
+import qc_standards as STD
 
 W_LONG, H_LONG = 1920, 1080
 MX = 90                                              # render_long.py margin; content zone y130-880, subtitle y900-1040, progress bar y>=1072
@@ -667,7 +668,7 @@ def evaluate(mp4, script=None, srt=None, thumb=None, words_file=None, model="sma
         dev = abs(dur - est) / max(1, est); meas["script_est_s"] = round(est)
         c.add("duration vs script estimate (+-25%)", 2, lin(dev, 0.25, 0.6), "%.0f s vs est %.0f s" % (dur, est))
     else: c.skip("duration vs script estimate", 2, "no --script")
-    lo, hi = (20, 95) if short else (270, 520)
+    lo, hi = tuple(STD.load()["short" if short else "long"]["duration_s"])
     c.add("duration in %d-%d s" % (lo, hi), 2, 1 if lo <= dur <= hi else lin(abs(dur - (lo if dur < lo else hi)), 0, 60), "%.0f s" % dur)
     if not a: critical.append("no audio stream"); fix("technical", "mp4 has no audio stream")
     if not v: critical.append("no video stream")

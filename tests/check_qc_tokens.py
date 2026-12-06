@@ -14,5 +14,5 @@ src = open(os.path.join(R, "scripts/qc_post.py"), encoding="utf-8").read()
 assert 'titles and hud and "/" in hud or' not in src
 assert callable(Q.ctc_words)
 pre = open(os.path.join(R, "scripts/qc_pre.py"), encoding="utf-8").read()
-assert "SCENE_WORDS_HARD = 25" in pre and "def is_protected" in pre and "a concrete number in the first sentence" in pre
+assert "SCENE_WORDS_HARD = STDS" in pre and "def is_protected" in pre and "a concrete number in the first sentence" in pre
 print("ok: qc token check, hook/word-cap rules")

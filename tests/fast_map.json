@@ -5,6 +5,7 @@
     {"name": "json", "cmd": "python3 tests/check_json.py"},
     {"name": "secrets", "cmd": "bash tests/scan_secrets.sh"},
     {"name": "grabcast-private", "cmd": "python3 tests/check_private_test.py", "paths": ["^scripts/grabcast_post\\.py$", "^\\.github/workflows/publish-grabcast", "^pipeline/", "^config/publish_schedule", "^tests/check_private_test\\.py$"]},
+    {"name": "qc-standards", "cmd": "python3 tests/check_standards.py", "paths": ["^scripts/(qc_data|qc_standards|qc_pre|qc_post)", "^tests/check_standards\\.py$"]},
     {"name": "voiced-scripts", "cmd": "python3 tests/check_voiced_scripts.py", "paths": ["^render/", "^pipeline/", "^scripts/", "^tests/check_voiced_scripts\\.py$"]},
     {"name": "video-pipeline", "cmd": "python3 tests/check_video_pipeline.py && python3 tests/check_qc_pace.py && python3 tests/check_qc_norm.py", "paths": ["^scripts/(video_pipeline|qc)", "^pipeline/", "^tests/check_(video_pipeline|qc_pace|qc_norm)\\.py$"]},
     {"name": "video-embed", "cmd": "python3 tests/check_video_embed.py", "paths": ["^site/video_block\\.py$", "^scripts/attach_video\\.py$", "^tests/check_video_embed\\.py$"]},

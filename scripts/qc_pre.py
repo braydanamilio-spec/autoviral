@@ -10,6 +10,8 @@ REPO = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(REPO, "pipeline"))
 sys.path.insert(0, os.path.join(REPO, "render"))
 import langs
+import qc_standards as STD
+STDS = STD.load()
 try:
     import common as C
 except Exception:                                    # keep the gate runnable even without pipeline/
@@ -37,9 +39,9 @@ WEIGHTS = {"new_value": 13, "depth": 10, "sources": 14, "hook": 10, "structure":
 assert sum(WEIGHTS.values()) == 100
 THRESHOLD = 92
 HARD_SCENE_WORDS = os.environ.get("QC_HARD_SCENE_WORDS") == "1"   # off until the scripts are rewritten to the shorter scenes (scripts/qc_data/standards.json): then a >25-word scene fails
-SCENE_WORDS_HARD = 25
+SCENE_WORDS_HARD = STDS["long"]["scene_words_max"]
 PROTECTED = False   # set by main(): the script is already voiced / in review, so it keeps the old rules
-WPM = {"en": 150, "vi": 165, "pt-BR": 160, "de": 140, "fr": 150, "es": 160, "id": 145, "hi": 145, "ja": 145}   # spoken words/min for duration estimates (tempo 1.15 already in voice chain)
+WPM = STDS["wpm"]   # spoken words/min for duration estimates (scripts/qc_data/standards.json; tempo 1.15 already in voice chain)
 LONG_TEMPLATES = {"title", "stat", "flow", "points", "compare", "meter", "quote"}
 STOCK_KEYS = {"stock", "bg_video", "broll", "b_roll", "pexels", "pixabay", "video_url", "keyword_video"}
 DEEP_RE = re.compile(r"(?i)(go deeper|deep dive|under the hood|expert|inside|internals|bên trong|chuyên sâu|nâng cao|por dentro|aprofund|expert|tiefer|innen|en profondeur|dans les coulisses|coulisses|profundiza|por dentro|lebih dalam|अंदर से|गहराई|深掘り|仕組みの中)")
@@ -387,9 +389,11 @@ def evaluate(path, hist_base=None, judge=None):
 
     # ---- structure / pacing (10)
     c = C_("structure")
-    target = (5, 8) if kind == "long" else (0.4, 1.6)
+    kd = STDS["long" if kind == "long" else "short"]
+    target = (kd["duration_s"][0] / 60.0, kd["duration_s"][1] / 60.0)
+    est_min = STD.estimate_s(nw, len(scenes), sum(1 for ch in chaps if not ch.get("intro")), lang, "long" if kind == "long" else "short", STDS) / 60.0   # speech + chapter cards + pauses
     c.add("estimated duration %.1f min in %s" % (est_min, target), 3, 1 if target[0] <= est_min <= target[1] else max(0, 1 - abs(est_min - (target[0] if est_min < target[0] else target[1])) / target[0]))
-    nsc = len(scenes); lo, hi = (28, 45) if kind == "long" else (5, 14)
+    nsc = len(scenes); lo, hi = (tuple(STDS["long"]["scene_count_legacy" if PROTECTED else "scene_count"]) if kind == "long" else tuple(STDS["short"]["scene_count"]))
     c.add("scene count %d in %d-%d" % (nsc, lo, hi), 2, 1 if lo <= nsc <= hi else max(0, 1 - abs(nsc - (lo if nsc < lo else hi)) / hi))
     wl = [nwords(s) / (WPM.get(lang, 150) / 60) for s in says if s]
     longest = max(wl) if wl else 0; shortest = min(wl) if wl else 0
@@ -441,7 +445,7 @@ def evaluate(path, hist_base=None, judge=None):
         nostat = [ch.get("title", i) for i, ch in enumerate(chaps) if not ch.get("intro") and not any(x.get("v") in ("stat", "flow") for x in ch.get("scenes", []))]
         c.add("each chapter has a stat or flow scene", 1, 1 - len(nostat) / float(max(1, len(chaps))), "missing: %s" % nostat[:3])
         if nostat: fix("variety", "chapters without a stat/flow scene: %s" % nostat)
-        cap = SCENE_WORDS_HARD if (HARD_SCENE_WORDS and not PROTECTED) else 35   # protected scripts (voiced / in review) keep the old cap
+        cap = SCENE_WORDS_HARD if (HARD_SCENE_WORDS and not PROTECTED) else STDS["long"]["scene_words_max_legacy"]   # protected scripts (voiced / in review) keep the old cap
         longsay = [i for i, t in enumerate(says) if nwords(t) > cap]
         c.add("narration <= %d words per scene" % cap, 3 if cap < 35 else 1, 1 - len(longsay) / float(max(1, len(says))) if cap == 35 else (0 if longsay else 1), "%d scenes over %d words" % (len(longsay), cap))
         if longsay: fix("pace", "%d scenes have more than %d words of narration (scene index %s): split or trim" % (len(longsay), cap, longsay[:6]))

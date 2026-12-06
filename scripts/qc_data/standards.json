@@ -1,0 +1,51 @@
+{
+ "_doc": "One source for the numbers qc_pre, qc_post and the script-writing prompts agree on. Duration estimate = words / wpm * 60 + chapter cards * card_s + scenes * pause_s. wpm are the spoken words/min the QC tables already used (uncalibrated except by real runs: Vietnamese counts syllables, a real vi render ran ~276/min, so vi estimates are conservative); card_s and pause_s are defaults to calibrate from the first POST reports.",
+ "long": {
+  "duration_s": [
+   270,
+   520
+  ],
+  "scene_count": [
+   48,
+   70
+  ],
+  "scene_words_target": [
+   15,
+   17
+  ],
+  "scene_words_max": 25,
+  "scene_words_max_legacy": 35,
+  "beat_every_s_of_speech": 3,
+  "chapter_card_s": 3.0,
+  "pause_s_per_scene": 0.25,
+  "silent_s_max": 1.2,
+  "scene_count_legacy": [
+   28,
+   45
+  ]
+ },
+ "short": {
+  "duration_s": [
+   20,
+   95
+  ],
+  "scene_count": [
+   5,
+   14
+  ],
+  "scene_words_max": 14,
+  "chapter_card_s": 0,
+  "pause_s_per_scene": 0.2
+ },
+ "wpm": {
+  "en": 150,
+  "vi": 165,
+  "pt-BR": 160,
+  "de": 140,
+  "fr": 150,
+  "es": 160,
+  "id": 145,
+  "hi": 145,
+  "ja": 145
+ }
+}

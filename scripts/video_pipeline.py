@@ -16,6 +16,7 @@ CFG = os.path.join(AD.ROOT, "config/video_pipeline.json")
 AUDIO = ("loudness", "silence", "voice_asr", "sync")            # cannot be measured on a silent draft
 AUDIO_CRITICAL = ("loudness", "voice missing", "ASR", "mixed true peak", "abrupt ending", "ending not verifiable")
 PASS = 92
+SCREEN_EACH = ("visual", "pacing", "layout")                      # the picture criteria a silent draft can show: none may be below 92% of its maximum
 AUDIO_PTS, TOTAL_PTS, MARGIN = 40, 100, 1.5   # POST weights: audio criteria 40 of 100
 SCREEN = (PASS + MARGIN - AUDIO_PTS) / (TOTAL_PTS - AUDIO_PTS)   # draft must reach the POST gate with perfect audio and a 1.5-point margin (0.892); the 92 POST threshold itself is unchanged
 RUNNING = ("draft_running", "voice_running")
@@ -31,22 +32,58 @@ def config(path=None):
         return {}                     # unreadable: off
 
 
+def _hash_files(paths):
+    h = hashlib.sha256()
+    for p in sorted(paths):
+        if os.path.isfile(p):
+            h.update(os.path.relpath(p, AD.ROOT).encode()); h.update(open(p, "rb").read())
+    return h.hexdigest()[:16]
+
+
+def _tree(*dirs, exts=None):
+    out = []
+    for d in dirs:
+        for root, _dn, fn in os.walk(os.path.join(AD.ROOT, d)):
+            if "__pycache__" in root: continue
+            out += [os.path.join(root, f) for f in fn if not exts or f.endswith(exts)]
+    return out
+
+
+_SHARED = {}
+
+
+def _shared():
+    """Hashes that do not depend on the video (cached per process): renderer code, visual building blocks, QC code."""
+    if not _SHARED:
+        r = [p for p in glob.glob(os.path.join(AD.ROOT, "render/*.py")) + glob.glob(os.path.join(AD.ROOT, "render/hf_scenes/*.py"))]
+        v = _tree("render/templates", "render/assets", "render/sound") + [os.path.join(AD.ROOT, "config/render/requirements.txt")]
+        q = [os.path.join(AD.ROOT, "scripts/qc_post.py"), os.path.join(AD.ROOT, "scripts/qc_scenes.py")]
+        _SHARED.update(render=_hash_files(r), visual=_hash_files(v), qc=_hash_files(q))
+    return _SHARED
+
+
+def overlay_path(script):
+    """render/hf_scenes/visuals/<slug>.<lang>.json: the hand-made scene overlay of exactly this video (long scripts only)."""
+    return os.path.join(AD.ROOT, "render/hf_scenes/visuals", os.path.basename(script))
+
+
 def signature_parts(script):
-    """{"script", "render", "qc"} hashes: the script text, the renderer code (render/*.py, hf_scenes) and the QC code (scripts/qc_post.py) apart."""
-    r = hashlib.sha256()
-    for p in sorted(glob.glob(os.path.join(AD.ROOT, "render/*.py")) + glob.glob(os.path.join(AD.ROOT, "render/hf_scenes/*.py"))):
-        r.update(open(p, "rb").read())
-    q = hashlib.sha256(open(os.path.join(AD.ROOT, "scripts/qc_post.py"), "rb").read())
-    return {"script": hashlib.sha256(open(script, "rb").read()).hexdigest()[:16], "render": r.hexdigest()[:16], "qc": q.hexdigest()[:16]}
+    """{"script", "render", "visual", "qc"} hashes apart: the script text; the renderer code (render/*.py, hf_scenes); the visual inputs
+    (this video's overlay, templates, assets, sound, requirements); the QC code (qc_post, qc_scenes). Editing an overlay changes only
+    this video's "visual" part, so a failed video of it gets another try and no other video does."""
+    sh = _shared()
+    ov = overlay_path(script)
+    return {"script": hashlib.sha256(open(script, "rb").read()).hexdigest()[:16], "render": sh["render"], "qc": sh["qc"],
+            "visual": hashlib.sha256((sh["visual"] + (_hash_files([ov]) if os.path.exists(ov) else "")).encode()).hexdigest()[:16]}
+
+
+def combine(parts):
+    return hashlib.sha256("|".join("%s=%s" % (k, parts[k]) for k in sorted(parts)).encode()).hexdigest()[:16]
 
 
 def signature(script):
-    """Script text + renderer code + QC code: only a change here is worth another try after a QC failure. (The three parts: signature_parts;
-    next_action decides by the script part alone whether a video that was already screened has to be drawn again.)"""
-    h = hashlib.sha256(open(script, "rb").read())
-    for p in sorted(glob.glob(os.path.join(AD.ROOT, "render/*.py")) + glob.glob(os.path.join(AD.ROOT, "render/hf_scenes/*.py")) + [os.path.join(AD.ROOT, "scripts/qc_post.py")]):
-        h.update(open(p, "rb").read())
-    return h.hexdigest()[:16]
+    """One string for the four parts of signature_parts: only a change in one of them is worth another try after a QC failure."""
+    return combine(signature_parts(script))
 
 
 def next_action(item, sig, sha=None, cfg=None, now=None):
@@ -70,9 +107,11 @@ def next_action(item, sig, sha=None, cfg=None, now=None):
         c = cfg or {}
         if p.get("fails", 0) >= c.get("max_fails", 3) and sha and p.get("script_sha") == sha and now and hours(p.get("updated") or p.get("since"), now) < c.get("fail_lock_hours", 12):
             return None                                 # failed max_fails times: only a new script, or the lock running out, earns another try (a renderer push alone does not)
-        if is_short(it) or (p.get("step") == "voice" and sha and p.get("script_sha") == sha and (p.get("scores") or {}).get("draft", 0) >= SCREEN * 100):
-            return "voice"                              # same script, already screened (or a Short, which has no silent draft): a renderer/QC fix needs a new voiced render, not another draft
-        return "draft"                                  # the script changed since the failure
+        if is_short(it):
+            return "voice"                              # Shorts have no silent draft: the POST QC is the gate
+        if p.get("fail_kind") == "audio" and sha and p.get("script_sha") == sha:
+            return "voice"                              # only the sound failed (same script): a new voice, no new picture
+        return "draft"                                  # a picture/pace/layout failure or a changed script: silent draft first, it costs no voice slot
     return None
 
 
@@ -100,6 +139,14 @@ def day_limits(cfg, items, now):
     return {"long": s.get("longs_per_day", 0), "short": s.get("shorts_per_day", 0), "in_flight": s.get("in_flight", cfg.get("max_in_flight", 2)), "step": i}
 
 
+def fail_kind(report):
+    """"audio" when only audio criteria (loudness, silence, ASR, sync) missed their marks, else "visual" (picture, pace, layout...)."""
+    crit = report.get("criteria") or {}
+    soft = [k for k, v in crit.items() if k not in AUDIO and v.get("max") and v.get("score", 0) < 0.92 * v["max"]]
+    hard = [c for c in report.get("critical", []) if not str(c).startswith(AUDIO_CRITICAL)]
+    return "visual" if (soft or hard or not crit) else "audio"
+
+
 def draft_screen(q):
     """(ok, share %, reason) from a draft QC report: the criteria a silent render can show."""
     crit = q.get("criteria") or {}
@@ -110,7 +157,8 @@ def draft_screen(q):
     share = sum(v.get("score", 0) for v in rows) / top
     bad = [str(c) for c in q.get("critical", []) if not str(c).startswith(AUDIO_CRITICAL)]
     low = ["%s %.1f/%g" % (k, v["score"], v["max"]) for k, v in crit.items() if k not in AUDIO and v.get("max") and v["score"] < 0.92 * v["max"]]
-    return share >= SCREEN and not bad, round(share * 100, 1), "; ".join(bad + low)
+    weak = [k for k in SCREEN_EACH if k in crit and crit[k].get("max") and crit[k]["score"] < 0.92 * crit[k]["max"]]   # each of these must reach 92% of its own maximum
+    return share >= SCREEN and not bad and not weak, round(share * 100, 1), "; ".join(bad + low)
 
 
 def transition(pipe, run, report, now, cfg, stored=True):
@@ -139,6 +187,7 @@ def transition(pipe, run, report, now, cfg, stored=True):
     ok = report.get("status") == "pass" and (report.get("score") or 0) >= PASS and not report.get("critical")
     scores["post"] = report.get("score")
     if not ok:
+        p["fail_kind"] = fail_kind(report)
         why = "; ".join([str(c) for c in report.get("critical", [])] + [str(f) for f in report.get("fixes", [])])
         p.update(state="qc_failed", step=step, tries=0, scores=scores, reason="POST %s: %s" % (report.get("score"), why[:400]), alert=False, fails=p.get("fails", 0) + 1)
     elif not stored:                                    # a passed video is kept; only the Drive copy is retried (never a re-render)
@@ -407,7 +456,7 @@ def main(argv=None):
             p = dict(x.get("pipe") or {})
             if act == "draft" and p.get("sig") != sig:
                 p = {"voiced": p.get("voiced", [])}
-            p.update(state=act + "_running", step=act, run=run, since=AD.now(), sig=sig, script_sha=sha, reason="", alert=False)
+            p.update(state=act + "_running", step=act, run=run, since=AD.now(), sig=sig, sig_parts=signature_parts(path), script_sha=sha, reason="", alert=False)
             if act == "voice":
                 p["voiced"] = (p.get("voiced", []) + [AD.now()])[-10:]
             x["pipe"] = p
