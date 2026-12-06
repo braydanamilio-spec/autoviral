@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T06:47:35Z",
+ "updated": "2026-12-06T06:47:47Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -780,6 +780,27 @@
      "updated": "2026-12-06T05:30:11Z"
     }
    }
+  },
+  {
+   "id": "tokens.en",
+   "slug": "tokens",
+   "lang": "en",
+   "kind": "long",
+   "title": "Tokens, from text to money: why some languages cost more and how to cut your AI bill",
+   "stage": "draft_silent",
+   "script_sha": "61a4c53ff1a51e09",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 47619684775,
+    "since": "2026-12-06T06:47:47Z",
+    "sig": "75066371766260c5",
+    "script_sha": "61a4c53ff1a51e09",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-06T06:47:47Z"
   }
  ]
 }
