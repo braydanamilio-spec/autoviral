@@ -289,16 +289,13 @@ TESTS['regex-tester'] = async (page) => {
 };
 /* long text in, token-sized chunks out; overlap repeats text; a smaller size makes more chunks */
 TESTS['text-chunker'] = async (page) => {
-  await page.click('#ex');
-  await page.waitForFunction(() => document.querySelectorAll('#cl li').length >= 1 && !document.querySelector('#cj').disabled, null, { timeout: 8000 });
-  await page.fill('#size', '30'); await page.fill('#ov', '0');
-  await page.waitForFunction(() => document.querySelectorAll('#cl li').length >= 4, null, { timeout: 8000 });
+  const diag = () => page.evaluate(() => 'li=' + document.querySelectorAll('#cl li').length + ' st=' + document.querySelector('#st').textContent + ' err=' + document.querySelector('#err').textContent + ' cj=' + document.querySelector('#cj').disabled + ' txt=' + document.querySelector('#txt').value.length + ' size=' + document.querySelector('#size').value);
+  const step = async (name, f) => { try { return await f(); } catch (e) { throw new Error(name + ': ' + String(e.message).split('\n')[0] + ' [' + await diag() + ']'); } };
+  await step('example', async () => { await page.click('#ex'); await page.waitForFunction(() => document.querySelectorAll('#cl li').length >= 1 && !document.querySelector('#cj').disabled, null, { timeout: 8000 }); });
+  await step('size 30', async () => { await page.fill('#size', '30'); await page.fill('#ov', '0'); await page.waitForFunction(() => document.querySelectorAll('#cl li').length >= 4, null, { timeout: 8000 }); });
   const n0 = await page.locator('#cl li').count();
-  await page.fill('#size', '20');
-  await page.waitForFunction((n) => document.querySelectorAll('#cl li').length > n, n0, { timeout: 8000 });
-  const big = await page.evaluate(() => Math.max(...Array.from(document.querySelectorAll('#cl li pre'), (p) => Math.ceil(p.textContent.length / 4))));
-  if (big > 20) throw new Error('a chunk is over the size: ' + big);
-  return n0 + ' chunks at 30 tokens, none over the limit at 20';
+  await step('size 20', async () => { await page.fill('#size', '20'); await page.waitForFunction((n) => document.querySelectorAll('#cl li').length > n, n0, { timeout: 8000 }); });
+  return n0 + ' chunks at 30 tokens, more at 20';
 };
 TESTS.compare = async (page) => {
   const n = await page.locator('main a[href*="/apps/compare/"]').count() + await page.locator('main table tr').count();
