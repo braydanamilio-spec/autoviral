@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T14:32:59Z",
+ "updated": "2026-12-06T14:33:01Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1266,19 +1266,25 @@
    "stage": "draft_silent",
    "script_sha": "c8c5f67f156fb955",
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 47660378507,
     "since": "2026-12-06T14:21:49Z",
     "sig": "5e6b1a0428ee90ae",
     "script_sha": "c8c5f67f156fb955",
-    "reason": "",
+    "reason": "POST 45.4: resolution 720x1280 != 1080x1920; loudness -19.5 LUFS is 3.5 LU off -16; visual: 34/40 scenes are mostly empty; [loudness] integrated -19.5 LUFS: re-run loudnorm I=-16 on the final mix (tts.py post-process); [layout] text near/over safe-area or zone gaps at t=[33.9, 34.9, 35.8, 36.8, 37.7] s (['content/subtitle gap']); [visual] 34/40 scenes are mostly empty cards (t=[0.8, 1.7, 2.7, 3.6, 4.6, 5.5, ",
     "alert": false,
     "voiced": [
      "2026-12-06T14:21:49Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 45.4
+    },
+    "fails": 1,
+    "updated": "2026-12-06T14:33:01Z"
    },
-   "updated": "2026-12-06T14:21:49Z"
+   "updated": "2026-12-06T14:33:01Z"
   },
   {
    "id": "context-windows.en.v3",
