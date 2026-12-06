@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths: ['render/beats.py', 'render/render_long.py', 'render/hf_scenes/**', '.github/workflows/video-draft-check.yml']
 permissions: { contents: read }
-concurrency: { group: video-draft-check, cancel-in-progress: ${{ github.ref != 'refs/heads/main' }} }
+concurrency: { group: video-draft-check, cancel-in-progress: "${{ github.ref != 'refs/heads/main' }}" }
 jobs:
   draft:
     runs-on: ubuntu-latest
