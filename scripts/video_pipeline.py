@@ -31,8 +31,18 @@ def config(path=None):
         return {}                     # unreadable: off
 
 
+def signature_parts(script):
+    """{"script", "render", "qc"} hashes: the script text, the renderer code (render/*.py, hf_scenes) and the QC code (scripts/qc_post.py) apart."""
+    r = hashlib.sha256()
+    for p in sorted(glob.glob(os.path.join(AD.ROOT, "render/*.py")) + glob.glob(os.path.join(AD.ROOT, "render/hf_scenes/*.py"))):
+        r.update(open(p, "rb").read())
+    q = hashlib.sha256(open(os.path.join(AD.ROOT, "scripts/qc_post.py"), "rb").read())
+    return {"script": hashlib.sha256(open(script, "rb").read()).hexdigest()[:16], "render": r.hexdigest()[:16], "qc": q.hexdigest()[:16]}
+
+
 def signature(script):
-    """Script text + renderer code: only a change here is worth another try after a QC failure."""
+    """Script text + renderer code + QC code: only a change here is worth another try after a QC failure. (The three parts: signature_parts;
+    next_action decides by the script part alone whether a video that was already screened has to be drawn again.)"""
     h = hashlib.sha256(open(script, "rb").read())
     for p in sorted(glob.glob(os.path.join(AD.ROOT, "render/*.py")) + glob.glob(os.path.join(AD.ROOT, "render/hf_scenes/*.py")) + [os.path.join(AD.ROOT, "scripts/qc_post.py")]):
         h.update(open(p, "rb").read())
@@ -60,7 +70,9 @@ def next_action(item, sig, sha=None, cfg=None, now=None):
         c = cfg or {}
         if p.get("fails", 0) >= c.get("max_fails", 3) and sha and p.get("script_sha") == sha and now and hours(p.get("updated") or p.get("since"), now) < c.get("fail_lock_hours", 12):
             return None                                 # failed max_fails times: only a new script, or the lock running out, earns another try (a renderer push alone does not)
-        return "draft"                                  # script or renderer changed since the failure
+        if is_short(it) or (p.get("step") == "voice" and sha and p.get("script_sha") == sha and (p.get("scores") or {}).get("draft", 0) >= SCREEN * 100):
+            return "voice"                              # same script, already screened (or a Short, which has no silent draft): a renderer/QC fix needs a new voiced render, not another draft
+        return "draft"                                  # the script changed since the failure
     return None
 
 

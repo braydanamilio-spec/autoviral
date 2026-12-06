@@ -14,6 +14,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from templates import themes as TH
 
 W, H, FPS = 720, 1280, 30
+OUT_W, OUT_H = 1080, 1920                       # delivered size of a 9:16 render
+LOUDNORM = "loudnorm=I=-16:TP=-1.5:LRA=11"      # final mix (voice + music) at -16 LUFS / -1.5 dBTP, same target as the long videos
 BG = (10, 14, 26)
 C = {"cyan": (34, 211, 238), "yellow": (250, 204, 21), "green": (74, 222, 128),
      "red": (248, 80, 80), "orange": (251, 146, 60), "white": (230, 237, 247), "dim": (90, 105, 135)}
@@ -1222,8 +1224,10 @@ def encode_video(S, st, durs, voice, out, work, draft=False):
         cmd += ["-stream_loop", "-1", "-i", music, "-af", "volume=0.18", "-c:a", "aac", "-b:a", "128k", "-t", f"{total:.3f}"]
     if voice:
         cmd += ["-i", voice]
-        if os.path.exists(music): cmd += ["-stream_loop", "-1", "-i", music, "-filter_complex", "[2:a]volume=0.10[m];[1:a][m]amix=inputs=2:duration=first:normalize=0[a]", "-map", "0:v", "-map", "[a]"]
+        if os.path.exists(music): cmd += ["-stream_loop", "-1", "-i", music, "-filter_complex", f"[2:a]volume=0.10[m];[1:a][m]amix=inputs=2:duration=first:normalize=0[a0];[a0]{LOUDNORM}[a]", "-map", "0:v", "-map", "[a]"]
+        else: cmd += ["-af", LOUDNORM]
         cmd += ["-c:a", "aac", "-b:a", "160k", "-shortest"]
+    if W < H: cmd += ["-vf", f"scale={OUT_W}:{OUT_H}:flags=lanczos"]   # Shorts are delivered at 1080x1920 (POST QC resolution), drawn at 720x1280
     cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out]
     enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     starts, _ = scene_timeline(durs); cache = {}

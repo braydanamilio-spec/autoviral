@@ -91,6 +91,20 @@ class T(unittest.TestCase):
         self.assertAlmostEqual(V.SCREEN, 0.8917, places=3)
         self.assertEqual(V.PASS, 92)
 
+    def test_renderer_fix_after_a_voiced_failure_does_not_go_back_to_draft(self):
+        f = {"state": "qc_failed", "step": "voice", "sig": "old", "script_sha": "A", "scores": {"draft": 95.0}, "fails": 1, "updated": NOW}
+        self.assertEqual(V.next_action({"pipe": f}, "new", "A", CFG, NOW), "voice")                    # renderer/QC code changed, script did not
+        self.assertEqual(V.next_action({"pipe": f}, "new", "B", CFG, NOW), "draft")                    # the script changed: draw it again
+        self.assertEqual(V.next_action({"pipe": dict(f, scores={})}, "new", "A", CFG, NOW), "draft")  # never screened: screen first
+        self.assertEqual(V.next_action({"pipe": dict(f, sig="new")}, "new", "A", CFG, NOW), None)
+        self.assertEqual(V.next_action({"lang": "vi.v3", "pipe": dict(f, scores={})}, "new", "A", CFG, NOW), "voice")   # Shorts have no silent draft
+        locked = dict(f, fails=CFG.get("max_fails", 3))
+        self.assertIsNone(V.next_action({"pipe": locked}, "new", "A", CFG, NOW))                       # the max_fails lock still wins
+
+    def test_signature_parts_are_separate(self):
+        parts = V.signature_parts(V.videos(CFG)[0][3])
+        self.assertEqual(sorted(parts), ["qc", "render", "script"])
+
     def test_ramp_goes_up_only_when_stable(self):
         late = "2026-12-21T12:00:00Z"
         self.assertEqual(V.day_limits(CFG, [], NOW)["step"], 0)

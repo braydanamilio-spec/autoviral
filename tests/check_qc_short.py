@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""QC measures a 9:16 Short in its own content zone (not the 16:9 one), and render.py delivers Shorts at 1080x1920 / -16 LUFS."""
+import os, sys
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+sys.path.insert(0, os.path.join(R, "scripts"))
+import qc_post as Q
+
+sx, zone = Q.zone_scale(1080, 1920)
+assert (sx, zone) == (1.0, Q.ZONE_SHORT), (sx, zone)
+sx, zone = Q.zone_scale(1920, 1080)
+assert (sx, zone) == (1.0, Q.ZONE_LONG), (sx, zone)
+assert Q.zone_scale(1280, 720)[0] == 1280 / 1920.0
+
+rs = open(os.path.join(R, "render/render.py"), encoding="utf-8").read()
+assert "OUT_W, OUT_H = 1080, 1920" in rs and "loudnorm=I=-16:TP=-1.5" in rs and "scale={OUT_W}:{OUT_H}" in rs, "render.py must deliver 1080x1920 at -16 LUFS"
+
+try:
+    from PIL import Image, ImageDraw
+except ImportError:
+    print("ok (zone + render checks; PIL missing, frame check skipped)"); sys.exit(0)
+im = Image.new("RGB", (1080, 1920), (11, 18, 38)); d = ImageDraw.Draw(im)
+x0, y0, x1, y1 = Q.ZONE_SHORT
+for k in range(11):                      # eleven text-like lines inside the Shorts content zone
+    y = y0 + 40 + k * 110
+    d.rectangle((x0 + 120, y, x0 + 320, y + 60), fill=(240, 240, 240)); d.rectangle((x0 + 500, y, x0 + 700, y + 60), fill=(240, 240, 240))
+m = Q.frame_visual(im, 1.0, Q.ZONE_SHORT)
+assert m["fill"] >= 0.36 and not m["dots"], "a full Shorts frame must not read as an empty card: %r" % m["fill"]
+print("ok: Shorts are measured in the 9:16 zone; render.py delivers 1080x1920 at -16 LUFS")

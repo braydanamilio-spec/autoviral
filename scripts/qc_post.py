@@ -378,10 +378,18 @@ def _runs(vals, thr, gap=0):
     return out
 
 
-def frame_visual(im, sx=1.0):
+ZONE_LONG, ZONE_SHORT = (90, 130, 1830, 880), (60, 255, 1020, 1500)   # content zone in 1920x1080 / 1080x1920 pixels (render_long / render.py 9:16: HUD above, subtitles below)
+
+def zone_scale(w, h):
+    """(scale to the zone's own pixel units, zone box). A 9:16 Shorts frame has its content zone elsewhere than the 16:9 long video."""
+    return (w / 1080.0, ZONE_SHORT) if h > w else (w / 1920.0, ZONE_LONG)
+
+
+def frame_visual(im, sx=1.0, zone=None):
     """Metrics of one 1080p-normalised frame. Content zone y130-880 x90-1830. Outline rows/cols (card borders) are separated from text ink."""
     from PIL import ImageFilter
-    X0, Y0, X1, Y1 = [int(v * sx) for v in (90, 130, 1830, 880)]
+    X0, Y0, X1, Y1 = [int(v * sx) for v in (zone or ZONE_LONG)]
+    zone_box = zone
     zone = im.crop((X0, Y0, X1, Y1)).convert("RGB"); W, H = zone.size
     L = zone.convert("L"); ink = L.point(lambda v: 255 if v >= 140 else 0)
     row, col = _proj(ink, W, H)
@@ -394,7 +402,7 @@ def frame_visual(im, sx=1.0):
     # chapter card = row of coloured progress dots at y740-752 (render_long s_chapter)
     dots = zone.crop((int(W * 0.25), max(0, int(740 * sx) - Y0), int(W * 0.75), min(H, int(752 * sx) - Y0)))
     sat = sum(1 for px in _gd(dots) if max(px) - min(px) > 90 and max(px) > 150)
-    m["dots"] = sat > 300 * sx
+    m["dots"] = sat > 300 * sx and zone_box is None   # chapter cards (dots row) exist in the long format only
     if not rr or not cc:
         m.update(tb=1.0, lr=1.0, contrast_l=(0, 0), text_h=0, text_w=0, fill=0.0, bslack=1.0, cx=0.5, cy=0.5, minline=99, maxline=0, sat=0.0, cells=0.0); return m
     t0, t1, c0, c1 = rr[0][0], rr[-1][1], cc[0][0], cc[-1][1]
@@ -429,7 +437,7 @@ def scene_segments(path, dur):
 
 def visual_checks(path, dur, w, h, max_scenes=60):
     from PIL import Image
-    sx = w / 1920.0; segs = scene_segments(path, dur)
+    sx, zb = zone_scale(w, h); segs = scene_segments(path, dur)
     if len(segs) < 12: segs = [(dur * i / 40.0, dur * (i + 1) / 40.0) for i in range(40)]
     rows = []
     with tempfile.TemporaryDirectory() as td:
@@ -439,10 +447,10 @@ def visual_checks(path, dur, w, h, max_scenes=60):
                 k += 1; p = grab(path, t, os.path.join(td, "v%03d.png" % k))
                 if not p: continue
                 # fingerprint = coarse 8x4 ink layout, for the "no 3 identical layouts in a row" rule
-                im = Image.open(p).convert("L").crop((int(90 * sx), int(130 * sx), int(1830 * sx), int(880 * sx))).point(lambda v: 255 if v >= 140 else 0).resize((8, 4), 2)
+                im = Image.open(p).convert("L").crop(tuple(int(v * sx) for v in zb)).point(lambda v: 255 if v >= 140 else 0).resize((8, 4), 2)
                 fp = tuple(1 if v > 8 else 0 for v in _gd(im))
                 if j and rows and rows[-1]["fp"] == fp: continue   # sub-sample shows the same layout = same scene, already measured
-                m = frame_visual(Image.open(p).convert("RGB"), sx); m["t"] = round(t, 1); m["seg"] = (round(a, 1), round(b, 1)); m["fp"] = fp; rows.append(m)
+                m = frame_visual(Image.open(p).convert("RGB"), sx, zb if h > w else None); m["t"] = round(t, 1); m["seg"] = (round(a, 1), round(b, 1)); m["fp"] = fp; rows.append(m)
     return rows
 
 def _gd(im):
@@ -474,6 +482,9 @@ def pacing(path, w, h):
     Returns dict(beats=[t...], static=[(start, length)...] sorted longest first, cuts=[t...], dur)."""
     sx, sy = w / 1920.0, h / 1080.0
     crop = "crop=%d:%d:%d:%d" % (int(1740 * sx) // 2 * 2, int(790 * sy) // 2 * 2, int(90 * sx), int(90 * sy))
+    if h > w:                                                    # 9:16: the same content zone as frame_visual
+        k = w / 1080.0; zx0, zy0, zx1, zy1 = ZONE_SHORT
+        crop = "crop=%d:%d:%d:%d" % (int((zx1 - zx0) * k) // 2 * 2, int((zy1 - zy0) * k) // 2 * 2, int(zx0 * k), int(zy0 * k))
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-loglevel", "error", "-i", path, "-an", "-vf",
                         "%s,fps=%d,scale=%d:%d:flags=area,format=gray" % (crop, PACE_FPS, PACE_W, PACE_H), "-f", "rawvideo", "-"], capture_output=True)
     n = PACE_W * PACE_H; raw = r.stdout; fr = [raw[i:i + n] for i in range(0, len(raw) - n + 1, n)]
