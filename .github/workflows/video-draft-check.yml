@@ -31,8 +31,16 @@ jobs:
           if [ -z "$HF" ]; then (cd render && python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long --allow-silent) | tee render/render.log; exit 0; fi
           (cd render && HF_DURS_OUT=../out/hf-durs.json python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long --audio-only --allow-silent)
           python3 render/hf_scenes/build.py "render/long/$SLUG.$LANG_.json" out/hf-proj --durs out/hf-durs.json
-          (cd out/hf-proj && npx --yes hyperframes@latest render --output hero.mp4)
+          (cd out/hf-proj && npx --yes hyperframes@0.10.15 render --output hero.mp4)
           (cd render && GUARD_DEBUG=1 HF_VIDEO="$GITHUB_WORKSPACE/out/hf-proj/hero.mp4" python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long --allow-silent) | tee render.log
+      - name: HyperFrames check (report only)
+        if: ${{ matrix.lang == 'es' }}
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          cd out/hf-proj && npx --yes hyperframes@0.10.15 check > ../hf-check.txt 2>&1 || true
+          msg=$(tail -c 3200 ../hf-check.txt | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          echo "::notice title=hyperframes check $SLUG.$LANG_::$msg"
       - name: QC report
         run: |
           mkdir -p out/qc

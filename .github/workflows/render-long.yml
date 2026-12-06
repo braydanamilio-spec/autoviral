@@ -145,7 +145,7 @@ jobs:
           (cd render && HF_DURS_OUT=../out/hf-durs.json python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long --audio-only $DRAFT)
           python3 render/hf_scenes/textcheck.py "render/long/$SLUG.$LANG_.json"
           python3 render/hf_scenes/build.py "render/long/$SLUG.$LANG_.json" out/hf-proj --durs out/hf-durs.json
-          (cd out/hf-proj && npx --yes hyperframes@latest render --output hero.mp4)
+          (cd out/hf-proj && npx --yes hyperframes@0.10.15 render --output hero.mp4)
           test -s out/hf-proj/hero.mp4 || { echo "::error::HyperFrames render missing"; exit 1; }
           echo "HF_VIDEO=$GITHUB_WORKSPACE/out/hf-proj/hero.mp4" >> "$GITHUB_ENV"
           echo "- $SLUG.$LANG_ HyperFrames durations+textcheck+build+render: $(( $(date +%s)-t0 ))s" >> "$GITHUB_STEP_SUMMARY"
