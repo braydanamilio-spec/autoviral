@@ -1,0 +1,695 @@
+{
+ "outro": {
+  "takeaway": "Three safe jobs, four rules, you always check first.",
+  "action": "Pick one job and test it on one product today.",
+  "next": "More AI tools for small shops"
+ },
+ "lang": "en",
+ "tts": "auto",
+ "series": "AI STEP BY STEP",
+ "ep": "LONG 14",
+ "title": "3 safe ways to use AI in a small shop",
+ "thumb": {
+  "line1": "AI FOR YOUR SHOP:",
+  "line2": "IS IT SAFE?",
+  "badge": "3",
+  "tag": "SAFE USES"
+ },
+ "chapters": [
+  {
+   "title": "Intro",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Is AI safe for your small shop? Yes, for 3 jobs, and with 4 rules. By the end of this video, you will have a short plan you can start this week. Nothing here needs a big budget, only a little care, and every step is easy to check.",
+     "lines": [
+      "AI FOR YOUR SHOP:",
+      "IS IT SAFE?"
+     ],
+     "tag": "3 SAFE USES",
+     "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+    },
+    {
+     "v": "compare",
+     "say": "There are two ways to use AI. Treat it as an oracle, and you trust every answer and paste it live. Treat it as an assistant, and you ask for a draft, check each detail, then edit it in your own voice.",
+     "title": "TWO WAYS TO USE AI",
+     "left": {
+      "title": "Oracle",
+      "items": [
+       "Trust every answer",
+       "Paste it live",
+       "Skip the check",
+       "Share customer data"
+      ]
+     },
+     "right": {
+      "title": "Assistant",
+      "items": [
+       "Ask for a draft",
+       "Check each detail",
+       "Edit in your voice",
+       "Use only your own text"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "oracle",
+      "assistant"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "The three safe uses are these. Draft product descriptions and customer replies. Summarize feedback you already own. And plan a weekly content calendar. Each one starts with your own material, and each one ends with you checking the result.",
+     "title": "3 SAFE USES",
+     "items": [
+      "Draft descriptions and replies",
+      "Summarize your feedback",
+      "Plan a weekly calendar"
+     ],
+     "beats": [
+      "descriptions",
+      "feedback",
+      "calendar"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Use 1: drafts",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Use one: drafts. You bring the facts, the AI brings the words. It is good at turning a few rough notes into a tidy product description or a polite reply. That saves time, as long as the facts come from you.",
+     "tag": "USE 1: DRAFTS",
+     "text": "You bring facts, AI brings words.",
+     "beats": [
+      "facts",
+      "words"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "Here is a prompt you can copy. Give your own facts, name the tone, and tell it not to add any other claims.",
+     "title": "A PROMPT TO COPY",
+     "nodes": [
+      "Your facts",
+      "The tone",
+      "Nothing extra"
+     ],
+     "caption": "Copy it, swap in your product",
+     "beats": [
+      "facts",
+      "claims"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Write a short, warm description of a soy wax candle."
+       },
+       {
+        "out": "Facts: hand poured, cedar scent."
+       },
+       {
+        "out": "Do not add any other claims."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "A vague prompt like make it sound amazing invites the AI to fill gaps, and it may invent promises. A prompt with facts is much easier to check.",
+     "title": "FACTS IN, FACTS OUT",
+     "left": {
+      "title": "Vague prompt",
+      "items": [
+       "Make it amazing",
+       "AI fills the gaps",
+       "May invent promises"
+      ]
+     },
+     "right": {
+      "title": "With facts",
+      "items": [
+       "Your own details",
+       "Tone and length",
+       "No extra promises"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "vague",
+      "facts"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Customer messages work the same way. A customer asks about delivery or returns. The AI drafts a reply. You check it against your own shop policy, and only then send it. If the draft promises something your shop does not do, fix it before it leaves your hands.",
+     "title": "DRAFTING REPLIES",
+     "nodes": [
+      "Customer asks",
+      "AI drafts a reply",
+      "You check and send"
+     ],
+     "caption": "You always press send",
+     "beats": [
+      "delivery",
+      "policy"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Before you publish, run four checks. Match every detail to the real product. Check the price and stock yourself. Read it aloud to hear if it sounds like you. And delete any promise you cannot prove.",
+     "title": "BEFORE YOU PUBLISH",
+     "items": [
+      "Match the real product",
+      "Check price and stock",
+      "Read it aloud",
+      "Delete unprovable promises"
+     ],
+     "beats": [
+      "real product",
+      "price",
+      "promise"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "quote",
+     "say": "The AI does not know your prices, your stock or your delivery times. Those live in your shop, not in the model. You are the price list.",
+     "tag": "IT DOES NOT KNOW",
+     "text": "You are the price list.",
+     "beats": [
+      "prices",
+      "price list"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Use 2: summaries",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Use two: summarize feedback you already own. That means messages, comments and emails from your own customers, not material taken from somewhere else.",
+     "tag": "USE 2: SUMMARIES",
+     "text": "Your own feedback, in minutes.",
+     "beats": [
+      "feedback",
+      "emails"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "The flow has four steps. Gather the messages you own. Remove names and contact details. Ask the AI to group them into themes. Then check the themes against the originals. If a theme looks surprising, go and read the real comments behind it.",
+     "title": "FROM FEEDBACK TO ACTION",
+     "nodes": [
+      "Gather your messages",
+      "Remove names, contacts",
+      "Ask for themes",
+      "Check the originals"
+     ],
+     "caption": "Strip personal data first",
+     "beats": [
+      "Remove",
+      "themes"
+     ],
+     "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+    },
+    {
+     "v": "terminal",
+     "say": "Here is the prompt. Paste the comments with names removed. Ask for themes, with exact quotes. And tell it to say unclear when it is not sure. That one sentence helps the answer stay honest.",
+     "title": "A SUMMARY PROMPT",
+     "nodes": [
+      "Names removed",
+      "Group themes",
+      "Say unclear"
+     ],
+     "caption": "Copy it as it is",
+     "beats": [
+      "names removed",
+      "quotes"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Here are customer comments, names removed."
+       },
+       {
+        "out": "Group them into themes. Quote exact words."
+       },
+       {
+        "out": "If you are not sure, say: unclear."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Know the limit. A summary is good at spotting repeated themes, but it is not proof. Every count and every quote, you must find again in the real comments.",
+     "title": "SUMMARY OR PROOF",
+     "left": {
+      "title": "Good for",
+      "items": [
+       "Spotting repeated themes",
+       "Grouping comments",
+       "Suggesting questions"
+      ]
+     },
+     "right": {
+      "title": "Not proof",
+      "items": [
+       "Counts you did not check",
+       "Guesses about why",
+       "Quotes not found again"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "themes",
+      "proof"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "What about personal data? The FTC's guide to protecting personal information says that if you have no legitimate business need for sensitive personal information, do not keep it. Keep it out of your prompts too. A comment is just as useful without the name attached.",
+     "value": "LESS",
+     "label": "personal data: if you do not need it, do not keep it",
+     "beats": [
+      "FTC",
+      "legitimate business need"
+     ],
+     "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+    }
+   ]
+  },
+  {
+   "title": "Use 3: calendar",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Use three: plan a weekly content calendar. You get stuck on what to post this week. The AI can give you a list of ideas in a few minutes, so the blank page stops being the hard part.",
+     "tag": "USE 3: CALENDAR",
+     "text": "What do I post this week?",
+     "beats": [
+      "week",
+      "ideas"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "flow",
+     "say": "You give your goal and your products. The AI drafts a plan. You pick what fits and adjust it. Only then do you schedule the posts. Keep the plan short, so you can actually follow it.",
+     "title": "THE WEEKLY PLAN",
+     "nodes": [
+      "Goal and products",
+      "AI drafts a plan",
+      "You pick and edit",
+      "Schedule the posts"
+     ],
+     "caption": "The plan stays yours",
+     "beats": [
+      "goal",
+      "plan"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "terminal",
+     "say": "A sample prompt. Ask for one week of posts. Use only the products you list. And no offers, no prices.",
+     "title": "A CALENDAR PROMPT",
+     "nodes": [
+      "One week",
+      "Mixed post types",
+      "Real products only"
+     ],
+     "caption": "Copy it, swap in your shop",
+     "beats": [
+      "Plan",
+      "products"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Plan one week of posts for a candle shop."
+       },
+       {
+        "out": "Mix: how-to, behind the scenes, customer question."
+       },
+       {
+        "out": "Use only products I list. No prices."
+       }
+      ]
+     },
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "points",
+     "say": "Keep the content yours. Use real photos of your products. Tell your real stories. Check the posting dates against your stock. And never promise what you cannot deliver.",
+     "title": "KEEP IT YOURS",
+     "items": [
+      "Real product photos",
+      "Your real stories",
+      "Dates match your stock",
+      "No overpromising"
+     ],
+     "beats": [
+      "real photos",
+      "stock"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "compare",
+     "say": "Split the work clearly. The AI suggests topics, post types and posting days. Offers, prices and delivery dates are your decision alone. A post that promises a date you cannot meet will cost you more than an empty slot.",
+     "title": "PLAN OR PROMISE",
+     "left": {
+      "title": "AI suggests",
+      "items": [
+       "Post topics",
+       "Post types",
+       "Posting days"
+      ]
+     },
+     "right": {
+      "title": "You decide",
+      "items": [
+       "Offers",
+       "Prices",
+       "Delivery dates"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Offers",
+      "prices"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    }
+   ]
+  },
+  {
+   "title": "Four rules",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Rule one: never invent. No made-up reviews, no made-up testimonials, no claim you cannot prove. If a sentence would embarrass you in front of a customer, cut it.",
+     "tag": "RULE 1: NEVER INVENT",
+     "text": "No invented reviews. No invented claims.",
+     "beats": [
+      "reviews",
+      "testimonials"
+     ],
+     "src": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+    },
+    {
+     "v": "stat",
+     "say": "This is not only ethics. The US Federal Trade Commission has a rule covering anyone who writes, creates or sells a fake review. Its announcement says it aims to deter AI-generated fake reviews.",
+     "value": "NO FAKES",
+     "label": "invented reviews, AI-written included, fall under the FTC rule",
+     "beats": [
+      "Federal Trade",
+      "fake"
+     ],
+     "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+    },
+    {
+     "v": "compare",
+     "say": "A real review was written by a customer, quoted as written. A fake one was written by AI, comes from a customer who does not exist, or was rewarded only for praise.",
+     "title": "REAL OR FAKE",
+     "left": {
+      "title": "Real",
+      "items": [
+       "A customer wrote it",
+       "Quoted as written",
+       "Includes the bad too"
+      ]
+     },
+     "right": {
+      "title": "Fake",
+      "items": [
+       "AI wrote it",
+       "A customer who is not real",
+       "Rewarded only for praise"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "customer wrote",
+      "AI wrote"
+     ],
+     "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+    },
+    {
+     "v": "quote",
+     "say": "Rule two: check facts and prices yourself. The guide to reducing hallucinations says its techniques reduce but do not eliminate them, so always validate critical information. For a shop, that means prices, ingredients, sizes and delivery times.",
+     "tag": "RULE 2: CHECK IT",
+     "text": "Facts and prices: you check them.",
+     "beats": [
+      "hallucinations",
+      "validate"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Rule three: no customer personal data in prompts. No names or emails. No addresses or phone numbers. No payment details. Use only cleaned text.",
+     "title": "RULE 3: PRIVACY",
+     "items": [
+      "No names or emails",
+      "No address or phone",
+      "No payment details",
+      "Cleaned text only"
+     ],
+     "beats": [
+      "names",
+      "payment"
+     ],
+     "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+    },
+    {
+     "v": "quote",
+     "say": "Rule four: disclose AI where the platform requires it. Every platform has its own rules, so read the official help page of the place you post. Rules change, and the page is the source.",
+     "tag": "RULE 4: DISCLOSE",
+     "text": "Read the rules of where you post.",
+     "beats": [
+      "platform",
+      "rules"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "compare",
+     "say": "An example from YouTube. Disclose if realistic content makes a real person seem to say or do something, alters a real place, or shows a scene that never happened. But using AI for ideas, scripts or titles does not need it. Other platforms differ, so check each one.",
+     "title": "YOUTUBE: DISCLOSE",
+     "left": {
+      "title": "Must disclose",
+      "items": [
+       "A real person misquoted",
+       "A real place altered",
+       "A scene that never happened"
+      ]
+     },
+     "right": {
+      "title": "Not needed",
+      "items": [
+       "Brainstorming ideas",
+       "Drafting a script",
+       "Titles and thumbnails"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "Disclose",
+      "script"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    }
+   ]
+  },
+  {
+   "title": "Go deeper",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Now a worked example. Suppose a small candle shop asks an AI for a description. The shop and the draft are both made up for this illustration.",
+     "lines": [
+      "A WORKED",
+      "EXAMPLE"
+     ],
+     "tag": "A MADE-UP SHOP",
+     "src": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "The AI draft says burns forever, allergy safe, and best in town. None of it is in the owner's facts. The owner keeps the real details from the label and the supplier, and uses only real reviews. That is the whole difference between a draft and an ad.",
+     "title": "AI DRAFT VS REAL FACTS",
+     "left": {
+      "title": "AI draft (made up)",
+      "items": [
+       "Burns forever",
+       "Allergy safe",
+       "Best in town"
+      ]
+     },
+     "right": {
+      "title": "Your facts",
+      "items": [
+       "Burn time from label",
+       "Ingredients from supplier",
+       "Real reviews only"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "burns forever",
+      "facts"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "A weekly routine. Draft with AI. Check facts and prices. Remove personal data before you paste. Disclose where it is needed. And note what you edited.",
+     "title": "A WEEKLY ROUTINE",
+     "items": [
+      "Draft with AI",
+      "Check facts and prices",
+      "Remove personal data first",
+      "Disclose where needed"
+     ],
+     "beats": [
+      "routine",
+      "personal data"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Honest limits. For health or safety claims, and for legal or tax advice, AI does not replace a qualified person. Ask one too.",
+     "title": "WHEN TO ASK A PRO",
+     "nodes": [
+      "Health or safety claims",
+      "Legal or tax advice",
+      "Ask a qualified person"
+     ],
+     "caption": "High stakes: ask a person",
+     "beats": [
+      "Health",
+      "legal"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "To recap. Three jobs: drafts, summaries of your own feedback, and a content calendar. Four rules: never invent, check it yourself, keep customer data out of prompts, and disclose where needed.",
+     "title": "RECAP",
+     "items": [
+      "Drafts",
+      "Summaries of your feedback",
+      "A content calendar",
+      "Four rules, always"
+     ],
+     "beats": [
+      "Three jobs",
+      "Four rules"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "A simple starter week, which is our own suggestion, not a study. Draft one description. Summarize your cleaned feedback. Then plan the next week.",
+     "title": "A STARTER WEEK (SUGGESTED)",
+     "nodes": [
+      "Draft one description",
+      "Summarize cleaned feedback",
+      "Plan next week"
+     ],
+     "caption": "Our suggestion, adjust it",
+     "beats": [
+      "description",
+      "next week"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "So is AI safe for your small shop? For these three jobs, yes, when you check it first. Try this today: pick one job and test it on one product.",
+     "title": "TRY THIS NOW",
+     "items": [
+      "Pick one of the three",
+      "Give your own facts",
+      "Check every detail",
+      "Then publish"
+     ],
+     "beats": [
+      "AI",
+      "safe"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  }
+ ],
+ "format": "qa",
+ "value_types": [
+  "decision_framework",
+  "checklist",
+  "comparison_table",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Examples marked made-up or assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+   "verified": "2026-12-06",
+   "claim": "FTC Q&A on the consumer reviews and testimonials rule: anyone who writes, creates or sells a fake or false review can be liable; no blanket ban on AI-generated avatars, but fake testimonials stay prohibited"
+  },
+  {
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "verified": "2026-12-06",
+   "claim": "FTC press release on the final rule banning fake reviews: aims to deter AI-generated fake reviews; bans creating or selling fake reviews, paying for sentiment, undisclosed insider reviews"
+  },
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business",
+   "verified": "2026-12-06",
+   "claim": "FTC guide to protecting personal information: five principles; if you have no legitimate business need for sensitive personal information, do not keep it"
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/14328491",
+   "verified": "2026-12-06",
+   "claim": "YouTube Help on altered or synthetic content: disclose realistic content that makes a real person appear to say or do something, alters a real place, or shows a realistic scene that did not occur; not needed for ideas, scripts, titles, thumbnails"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Reduce-hallucinations guide: techniques significantly reduce but do not eliminate hallucinations, so always validate critical information"
+  }
+ ],
+ "native_review": false
+}

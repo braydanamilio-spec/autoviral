@@ -1,0 +1,204 @@
+{
+ "outro": {
+  "takeaway": "AI drafts, you check.",
+  "action": "Try one safe job today.",
+  "next": "AI for shops"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 14",
+ "title": "AI wrote a review: can you post it?",
+ "steps": [
+  "TRAP",
+  "RULE",
+  "3 JOBS",
+  "RECAP"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI wrote 3 reviews.",
+    "Can you post them?"
+   ],
+   "say": "AI wrote 3 reviews. Can you post them?",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "NO",
+   "sub": "never invent a review",
+   "say": "No. Never invent a review.",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "You ask AI for glowing reviews of your shop. It does it at once, but no customer wrote them.",
+   "sub": "A made-up example",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "caption": "THE TRAP",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Write glowing reviews for my shop"
+     },
+     {
+      "out": "AI: done ✓ but no customer wrote them"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "FAKE",
+   "label": "invented reviews fall under the FTC rule",
+   "sub": "AI-written ones included",
+   "say": "The US FTC has a rule on fake reviews. Its announcement names AI-generated fake reviews.",
+   "src": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "WHAT CAN AI DO?",
+   "sub": "Safe jobs",
+   "say": "So what can AI do? Three safe jobs.",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 JOBS",
+   "items": [
+    "Draft your replies",
+    "Summarize real feedback",
+    "Plan your posts"
+   ],
+   "sub": "Job 1",
+   "say": "One: draft your replies, then you check and send.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 JOBS",
+   "items": [
+    "Draft your replies",
+    "Summarize real feedback",
+    "Plan your posts"
+   ],
+   "sub": "Job 2",
+   "say": "Two: summarize real customer feedback, with names removed.",
+   "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Tip: give it your facts and tell it to add no other claims.",
+   "sub": "An illustration",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "THE TIP",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Use only these facts. Add nothing."
+     },
+     {
+      "out": "AI: description, no extra promises ✓"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 JOBS",
+   "items": [
+    "Draft your replies",
+    "Summarize real feedback",
+    "Plan your posts"
+   ],
+   "sub": "Job 3",
+   "say": "Three: plan your posts, and you set the prices.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "Draft, you check",
+    "Use only real text",
+    "Never invent reviews"
+   ],
+   "sub": "Recap",
+   "say": "In short: AI drafts, you check, and no invented reviews.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TRY THIS",
+   "hint": "Try one job on one product",
+   "sub": "Next: AI for shops",
+   "say": "So can you post an AI-written review? No. Try one safe job today.",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  }
+ ],
+ "format": "qa",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "checklist",
+  "analysis"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Examples marked made-up or assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+   "verified": "2026-12-06",
+   "claim": "FTC Q&A on the consumer reviews and testimonials rule: anyone who writes, creates or sells a fake or false review can be liable; no blanket ban on AI-generated avatars, but fake testimonials stay prohibited"
+  },
+  {
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "verified": "2026-12-06",
+   "claim": "FTC press release on the final rule banning fake reviews: aims to deter AI-generated fake reviews; bans creating or selling fake reviews, paying for sentiment, undisclosed insider reviews"
+  },
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business",
+   "verified": "2026-12-06",
+   "claim": "FTC guide to protecting personal information: five principles; if you have no legitimate business need for sensitive personal information, do not keep it"
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/14328491",
+   "verified": "2026-12-06",
+   "claim": "YouTube Help on altered or synthetic content: disclose realistic content that makes a real person appear to say or do something, alters a real place, or shows a realistic scene that did not occur; not needed for ideas, scripts, titles, thumbnails"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Reduce-hallucinations guide: techniques significantly reduce but do not eliminate hallucinations, so always validate critical information"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}

@@ -1,0 +1,204 @@
+{
+ "outro": {
+  "takeaway": "AI soạn nháp, bạn kiểm.",
+  "action": "Thử một việc an toàn hôm nay.",
+  "next": "AI cho cửa hàng"
+ },
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 14",
+ "title": "AI viết đánh giá: đăng được không?",
+ "steps": [
+  "BẪY",
+  "LUẬT",
+  "3 VIỆC",
+  "TÓM TẮT"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI viết 3 đánh giá.",
+    "Đăng được không?"
+   ],
+   "say": "AI viết 3 đánh giá. Bạn đăng được không?",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "KHÔNG",
+   "sub": "đừng bịa đánh giá",
+   "say": "Không. Đừng bao giờ bịa đánh giá.",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Bạn nhờ AI viết lời khen cho cửa hàng. Nó làm ngay, nhưng không khách nào viết chúng.",
+   "sub": "Ví dụ bịa để minh họa",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "caption": "CÁI BẪY",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Viết lời khen cho cửa hàng tôi"
+     },
+     {
+      "out": "AI: xong ✓ nhưng không khách nào viết"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "GIẢ",
+   "label": "đánh giá bịa nằm trong quy tắc của FTC",
+   "sub": "Kể cả đánh giá do AI viết",
+   "say": "Cục Thương mại Liên bang Mỹ có quy tắc về đánh giá giả. Thông cáo nói rõ muốn ngăn đánh giá giả do AI tạo.",
+   "src": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "AI LÀM GÌ ĐƯỢC?",
+   "sub": "Việc an toàn",
+   "say": "Vậy AI làm được gì? Ba việc an toàn.",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 VIỆC",
+   "items": [
+    "Viết nháp trả lời",
+    "Tóm tắt phản hồi thật",
+    "Lên lịch bài đăng"
+   ],
+   "sub": "Việc 1",
+   "say": "Một: viết nháp câu trả lời, rồi bạn kiểm và gửi.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 VIỆC",
+   "items": [
+    "Viết nháp trả lời",
+    "Tóm tắt phản hồi thật",
+    "Lên lịch bài đăng"
+   ],
+   "sub": "Việc 2",
+   "say": "Hai: tóm tắt phản hồi thật của khách, đã xóa tên.",
+   "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Mẹo: đưa sự thật của bạn và dặn nó đừng thêm lời khẳng định nào khác.",
+   "sub": "Lời nhắc minh họa",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "MẸO",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Chỉ dùng sự thật này. Không thêm gì."
+     },
+     {
+      "out": "AI: mô tả, không thêm lời hứa ✓"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 VIỆC",
+   "items": [
+    "Viết nháp trả lời",
+    "Tóm tắt phản hồi thật",
+    "Lên lịch bài đăng"
+   ],
+   "sub": "Việc 3",
+   "say": "Ba: lên kế hoạch bài đăng, còn giá do bạn quyết.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "TÓM TẮT",
+   "items": [
+    "Soạn nháp, bạn kiểm",
+    "Chỉ dùng chữ thật",
+    "Không bịa đánh giá"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại: AI soạn nháp, bạn kiểm, và không bịa đánh giá.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "LÀM NGAY",
+   "hint": "Thử một việc với một sản phẩm",
+   "sub": "Tập sau: AI cho cửa hàng",
+   "say": "Vậy đăng đánh giá AI viết được không? Không. Hãy thử một việc an toàn hôm nay.",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  }
+ ],
+ "format": "qa",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "checklist",
+  "analysis"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Ví dụ ghi là bịa hoặc giả định chỉ để minh họa.",
+ "sources": [
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+   "verified": "2026-12-06",
+   "claim": "FTC, hỏi đáp về quy tắc đánh giá và lời chứng thực: bên viết, tạo hoặc bán đánh giá giả hay sai có thể chịu trách nhiệm; không cấm chung việc dùng người đại diện do AI tạo, nhưng lời chứng thực giả vẫn bị cấm"
+  },
+  {
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "verified": "2026-12-06",
+   "claim": "Thông cáo của FTC về quy tắc cuối cùng cấm đánh giá giả: nhắm tới việc ngăn đánh giá giả do AI tạo, cấm tạo hoặc bán đánh giá giả, trả tiền theo cảm xúc của đánh giá, đánh giá nội bộ không công khai"
+  },
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business",
+   "verified": "2026-12-06",
+   "claim": "Hướng dẫn của FTC về bảo vệ thông tin cá nhân: năm nguyên tắc; nếu không có nhu cầu kinh doanh chính đáng với thông tin nhạy cảm thì đừng giữ"
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/14328491",
+   "verified": "2026-12-06",
+   "claim": "Trợ giúp của YouTube về nội dung bị thay đổi hoặc tổng hợp: phải công khai nội dung chân thực khiến người thật như nói hay làm điều không có, đổi cảnh thật, hoặc dựng cảnh chân thực chưa từng xảy ra; không cần với ý tưởng, kịch bản, tiêu đề, hình thu nhỏ"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Hướng dẫn giảm ảo giác: các kỹ thuật giảm đáng kể nhưng không loại bỏ ảo giác, nên luôn kiểm tra thông tin quan trọng"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

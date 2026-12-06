@@ -1,0 +1,695 @@
+{
+ "outro": {
+  "takeaway": "Ba việc an toàn, bốn quy tắc, bạn luôn kiểm trước.",
+  "action": "Chọn một việc và thử với một sản phẩm hôm nay.",
+  "next": "Công cụ AI cho cửa hàng nhỏ"
+ },
+ "lang": "vi",
+ "tts": "auto",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "DÀI 14",
+ "title": "3 cách dùng AI an toàn cho cửa hàng nhỏ",
+ "thumb": {
+  "line1": "AI CHO CỬA HÀNG:",
+  "line2": "AN TOÀN KHÔNG?",
+  "badge": "3",
+  "tag": "VIỆC AN TOÀN"
+ },
+ "chapters": [
+  {
+   "title": "Giới thiệu",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "AI có an toàn cho cửa hàng nhỏ của bạn không? Có, với 3 việc, cùng 4 quy tắc. Cuối video, bạn sẽ có một kế hoạch ngắn để bắt đầu ngay tuần này.",
+     "lines": [
+      "AI CHO CỬA HÀNG:",
+      "AN TOÀN KHÔNG?"
+     ],
+     "tag": "3 VIỆC AN TOÀN",
+     "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+    },
+    {
+     "v": "compare",
+     "say": "Có hai cách dùng AI. Coi nó là nhà tiên tri thì bạn tin mọi câu và dán ngay. Coi nó là trợ lý thì bạn xin bản nháp, kiểm từng chi tiết, rồi sửa theo giọng của mình.",
+     "title": "HAI CÁCH DÙNG AI",
+     "left": {
+      "title": "Nhà tiên tri",
+      "items": [
+       "Tin mọi câu",
+       "Dán ngay",
+       "Bỏ qua kiểm tra",
+       "Đưa cả dữ liệu khách"
+      ]
+     },
+     "right": {
+      "title": "Trợ lý",
+      "items": [
+       "Xin bản nháp",
+       "Kiểm từng chi tiết",
+       "Sửa theo giọng bạn",
+       "Chỉ dùng chữ của mình"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "nhà tiên tri",
+      "trợ lý"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Ba việc an toàn là: viết nháp mô tả sản phẩm và câu trả lời khách, tóm tắt phản hồi mà bạn đã có, và lên lịch nội dung cho cả tuần.",
+     "title": "3 VIỆC AN TOÀN",
+     "items": [
+      "Viết nháp mô tả và trả lời",
+      "Tóm tắt phản hồi của bạn",
+      "Lên lịch nội dung tuần"
+     ],
+     "beats": [
+      "mô tả",
+      "phản hồi",
+      "lịch nội dung"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Việc 1: bản nháp",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Việc một: bản nháp. Bạn đưa sự thật, AI đưa chữ. Nó rất giỏi biến vài ý rời rạc thành một đoạn mô tả gọn gàng hoặc một câu trả lời lịch sự.",
+     "tag": "VIỆC 1: BẢN NHÁP",
+     "text": "Bạn đưa sự thật, AI đưa chữ.",
+     "beats": [
+      "sự thật",
+      "chữ"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "Đây là lời nhắc để chép. Hãy đưa sự thật của bạn, nói rõ giọng điệu, và dặn nó đừng thêm lời khẳng định nào khác.",
+     "title": "LỜI NHẮC ĐỂ CHÉP",
+     "nodes": [
+      "Sự thật của bạn",
+      "Giọng điệu",
+      "Không thêm gì"
+     ],
+     "caption": "Chép và đổi sản phẩm của bạn",
+     "beats": [
+      "sự thật",
+      "khẳng định"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Viết mô tả ngắn, ấm áp cho nến sáp đậu nành."
+       },
+       {
+        "out": "Sự thật: rót tay, hương tuyết tùng."
+       },
+       {
+        "out": "Không thêm lời khẳng định nào khác."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Lời nhắc mơ hồ như hãy viết thật hay là mời AI tự lấp chỗ trống, và nó có thể bịa lời hứa. Lời nhắc có sự thật thì dễ kiểm hơn nhiều.",
+     "title": "SỰ THẬT VÀO, SỰ THẬT RA",
+     "left": {
+      "title": "Lời nhắc mơ hồ",
+      "items": [
+       "Hãy viết thật hay",
+       "AI tự lấp chỗ trống",
+       "Có thể bịa lời hứa"
+      ]
+     },
+     "right": {
+      "title": "Có sự thật",
+      "items": [
+       "Dữ kiện của bạn",
+       "Giọng và độ dài",
+       "Không thêm lời hứa"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "mơ hồ",
+      "sự thật"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Với tin nhắn của khách, quy trình cũng vậy. Khách hỏi về giao hàng hay đổi trả. AI soạn nháp. Bạn đối chiếu chính sách của cửa hàng rồi mới gửi.",
+     "title": "SOẠN TRẢ LỜI",
+     "nodes": [
+      "Khách hỏi giao hàng",
+      "AI soạn nháp",
+      "Bạn đối chiếu và gửi"
+     ],
+     "caption": "Người gửi luôn là bạn",
+     "beats": [
+      "giao hàng",
+      "chính sách"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Trước khi đăng, hãy đi qua bốn bước. Khớp từng chi tiết với sản phẩm thật. Tự kiểm giá và hàng còn. Đọc to xem có giống giọng bạn. Và xóa mọi lời hứa bạn không chứng minh được.",
+     "title": "TRƯỚC KHI ĐĂNG",
+     "items": [
+      "Khớp với sản phẩm thật",
+      "Tự kiểm giá và hàng",
+      "Đọc to cho giống giọng bạn",
+      "Xóa lời hứa không chứng minh được"
+     ],
+     "beats": [
+      "sản phẩm thật",
+      "giá",
+      "lời hứa"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "quote",
+     "say": "AI không biết giá, kho hàng hay thời gian giao của bạn. Những thứ đó nằm trong cửa hàng, không nằm trong mô hình. Bạn mới là bảng giá.",
+     "tag": "NÓ KHÔNG BIẾT",
+     "text": "Bạn mới là bảng giá.",
+     "beats": [
+      "giá",
+      "bảng giá"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Việc 2: tóm tắt",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Việc hai: tóm tắt phản hồi mà bạn đã có. Đó là tin nhắn, bình luận và email của chính khách hàng của bạn, không phải thứ lấy từ nơi khác.",
+     "tag": "VIỆC 2: TÓM TẮT",
+     "text": "Phản hồi của bạn, trong vài phút.",
+     "beats": [
+      "phản hồi",
+      "email"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Quy trình gồm bốn bước. Gom tin nhắn của bạn. Xóa tên và thông tin liên lạc. Nhờ AI nhóm thành chủ đề. Rồi đối chiếu với bản gốc.",
+     "title": "TỪ PHẢN HỒI ĐẾN VIỆC LÀM",
+     "nodes": [
+      "Gom tin nhắn của bạn",
+      "Xóa tên và liên lạc",
+      "Nhờ AI nhóm chủ đề",
+      "Đối chiếu với bản gốc"
+     ],
+     "caption": "Xóa thông tin cá nhân trước",
+     "beats": [
+      "Xóa",
+      "chủ đề"
+     ],
+     "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+    },
+    {
+     "v": "terminal",
+     "say": "Đây là lời nhắc. Dán các bình luận đã xóa tên. Xin các chủ đề, kèm trích nguyên văn. Và dặn nó ghi chưa rõ khi không chắc.",
+     "title": "LỜI NHẮC TÓM TẮT",
+     "nodes": [
+      "Đã xóa tên",
+      "Nhóm chủ đề",
+      "Ghi chưa rõ"
+     ],
+     "caption": "Chép nguyên văn lời nhắc",
+     "beats": [
+      "xóa tên",
+      "trích"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Đây là bình luận của khách, đã xóa tên."
+       },
+       {
+        "out": "Nhóm theo chủ đề. Trích nguyên văn."
+       },
+       {
+        "out": "Không chắc thì ghi: chưa rõ."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Hãy nhớ giới hạn. Bản tóm tắt giỏi tìm chủ đề lặp lại, nhưng chưa phải bằng chứng. Mọi con số và trích dẫn, bạn phải tìm lại trong bình luận thật.",
+     "title": "TÓM TẮT HAY BẰNG CHỨNG",
+     "left": {
+      "title": "Làm tốt",
+      "items": [
+       "Tìm chủ đề lặp lại",
+       "Nhóm các bình luận",
+       "Gợi ý câu hỏi mới"
+      ]
+     },
+     "right": {
+      "title": "Chưa là bằng chứng",
+      "items": [
+       "Số đếm chưa kiểm",
+       "Đoán lý do khách nói",
+       "Trích dẫn chưa tìm lại"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "chủ đề",
+      "bằng chứng"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "Còn dữ liệu cá nhân thì sao? Hướng dẫn của FTC nói: nếu bạn không có nhu cầu kinh doanh chính đáng với thông tin nhạy cảm, thì đừng giữ nó. Đừng đưa nó vào lời nhắc.",
+     "value": "ÍT HƠN",
+     "label": "dữ liệu cá nhân: không cần thì đừng giữ",
+     "beats": [
+      "FTC",
+      "nhu cầu"
+     ],
+     "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+    }
+   ]
+  },
+  {
+   "title": "Việc 3: lịch nội dung",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Việc ba: lên lịch nội dung cho tuần. Bạn bị kẹt ở câu hỏi tuần này đăng gì. AI giúp bạn có danh sách ý tưởng trong vài phút.",
+     "tag": "VIỆC 3: LỊCH NỘI DUNG",
+     "text": "Tuần này đăng gì?",
+     "beats": [
+      "tuần",
+      "ý tưởng"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "flow",
+     "say": "Bạn đưa mục tiêu và sản phẩm. AI soạn một kế hoạch. Bạn chọn ý hợp và sửa lại. Rồi mới đặt lịch đăng.",
+     "title": "LỊCH CHO CẢ TUẦN",
+     "nodes": [
+      "Mục tiêu và sản phẩm",
+      "AI soạn kế hoạch",
+      "Bạn chọn và sửa",
+      "Đặt lịch đăng"
+     ],
+     "caption": "Kế hoạch là của bạn",
+     "beats": [
+      "mục tiêu",
+      "kế hoạch"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "terminal",
+     "say": "Một lời nhắc mẫu. Nhờ nó lên kế hoạch một tuần bài đăng. Chỉ dùng sản phẩm bạn liệt kê. Và không được hứa giá hay khuyến mãi.",
+     "title": "LỜI NHẮC LẬP LỊCH",
+     "nodes": [
+      "Một tuần",
+      "Nhiều kiểu bài",
+      "Chỉ sản phẩm thật"
+     ],
+     "caption": "Chép và đổi sang cửa hàng bạn",
+     "beats": [
+      "kế hoạch",
+      "sản phẩm"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Lên kế hoạch bài đăng một tuần cho tiệm nến."
+       },
+       {
+        "out": "Trộn: hướng dẫn, hậu trường, câu hỏi của khách."
+       },
+       {
+        "out": "Chỉ dùng sản phẩm tôi liệt kê. Không giá."
+       }
+      ]
+     },
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "points",
+     "say": "Giữ nội dung là của bạn. Dùng ảnh thật của sản phẩm. Kể câu chuyện thật của bạn. Đối chiếu ngày đăng với kho hàng. Và đừng hứa điều bạn không giao được.",
+     "title": "GIỮ NÓ LÀ CỦA BẠN",
+     "items": [
+      "Ảnh thật sản phẩm",
+      "Câu chuyện thật của bạn",
+      "Ngày đăng khớp kho hàng",
+      "Không hứa quá khả năng"
+     ],
+     "beats": [
+      "ảnh thật",
+      "kho hàng"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "compare",
+     "say": "Hãy chia việc cho rõ. AI đề xuất chủ đề, kiểu bài và ngày đăng. Còn ưu đãi, giá và ngày giao hàng, chỉ bạn quyết định.",
+     "title": "KẾ HOẠCH HAY LỜI HỨA",
+     "left": {
+      "title": "AI đề xuất",
+      "items": [
+       "Chủ đề bài đăng",
+       "Kiểu bài đăng",
+       "Ngày đăng gợi ý"
+      ]
+     },
+     "right": {
+      "title": "Bạn quyết định",
+      "items": [
+       "Ưu đãi",
+       "Giá bán",
+       "Ngày giao hàng"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "ưu đãi",
+      "giá"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    }
+   ]
+  },
+  {
+   "title": "Bốn quy tắc",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Quy tắc một: không bao giờ bịa. Không đánh giá bịa, không lời chứng thực bịa, không lời khẳng định bạn không chứng minh được.",
+     "tag": "QUY TẮC 1: KHÔNG BỊA",
+     "text": "Không bịa đánh giá. Không bịa lời hứa.",
+     "beats": [
+      "đánh giá",
+      "lời chứng thực"
+     ],
+     "src": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+    },
+    {
+     "v": "stat",
+     "say": "Đây không chỉ là đạo đức. Cục Thương mại Liên bang Mỹ có quy tắc cấm viết, tạo hoặc bán đánh giá giả. Thông cáo của họ nói rõ muốn ngăn các đánh giá giả do AI tạo ra.",
+     "value": "CẤM GIẢ",
+     "label": "đánh giá bịa, kể cả do AI viết, nằm trong quy tắc của FTC",
+     "beats": [
+      "Cục Thương mại",
+      "giả"
+     ],
+     "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+    },
+    {
+     "v": "compare",
+     "say": "Đánh giá thật là do khách viết, trích đúng như họ viết. Đánh giá giả là do AI viết, hoặc từ một khách không tồn tại, hoặc được thưởng chỉ khi khen.",
+     "title": "THẬT HAY GIẢ",
+     "left": {
+      "title": "Thật",
+      "items": [
+       "Khách tự viết",
+       "Trích đúng nguyên văn",
+       "Có cả lời chê"
+      ]
+     },
+     "right": {
+      "title": "Giả",
+      "items": [
+       "AI viết ra",
+       "Khách không tồn tại",
+       "Thưởng chỉ khi khen"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "khách viết",
+      "AI viết"
+     ],
+     "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+    },
+    {
+     "v": "quote",
+     "say": "Quy tắc hai: tự kiểm sự thật và giá. Hướng dẫn giảm ảo giác nói các kỹ thuật chỉ giảm chứ không loại bỏ hoàn toàn ảo giác, nên hãy luôn kiểm thông tin quan trọng.",
+     "tag": "QUY TẮC 2: TỰ KIỂM",
+     "text": "Sự thật và giá: bạn tự kiểm.",
+     "beats": [
+      "ảo giác",
+      "kiểm"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Quy tắc ba: không đưa dữ liệu cá nhân của khách vào lời nhắc. Không tên hay email. Không địa chỉ hay số điện thoại. Không chi tiết thanh toán. Chỉ dùng chữ đã làm sạch.",
+     "title": "QUY TẮC 3: RIÊNG TƯ",
+     "items": [
+      "Không tên hay email",
+      "Không địa chỉ, số điện thoại",
+      "Không chi tiết thanh toán",
+      "Chỉ dùng chữ đã làm sạch"
+     ],
+     "beats": [
+      "tên",
+      "thanh toán"
+     ],
+     "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+    },
+    {
+     "v": "quote",
+     "say": "Quy tắc bốn: nói rõ khi nền tảng yêu cầu. Mỗi nền tảng có luật riêng, nên hãy đọc trang trợ giúp chính thức của nơi bạn đăng.",
+     "tag": "QUY TẮC 4: CÔNG KHAI",
+     "text": "Đọc luật của nền tảng bạn đăng.",
+     "beats": [
+      "nền tảng",
+      "luật"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "compare",
+     "say": "Ví dụ từ YouTube. Phải công khai nếu nội dung chân thực làm người thật như nói hay làm điều không có, đổi một nơi thật, hoặc dựng cảnh chưa từng xảy ra. Nhưng dùng AI để nghĩ ý tưởng, kịch bản hay tiêu đề thì không cần.",
+     "title": "YOUTUBE: CÔNG KHAI",
+     "left": {
+      "title": "Cần công khai",
+      "items": [
+       "Người thật nói điều không có",
+       "Đổi nơi chốn thật",
+       "Cảnh chưa từng xảy ra"
+      ]
+     },
+     "right": {
+      "title": "Không cần",
+      "items": [
+       "Nghĩ ý tưởng",
+       "Viết nháp kịch bản",
+       "Tiêu đề, hình thu nhỏ"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "công khai",
+      "kịch bản"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    }
+   ]
+  },
+  {
+   "title": "Đi sâu hơn",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Giờ là một ví dụ làm thử. Giả sử một tiệm nến nhỏ nhờ AI viết mô tả. Cả tiệm lẫn bản nháp đều do tôi bịa ra để minh họa.",
+     "lines": [
+      "MỘT VÍ DỤ",
+      "LÀM THỬ"
+     ],
+     "tag": "TIỆM NẾN BỊA RA",
+     "src": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Bản nháp của AI viết cháy không bao giờ tắt, an toàn cho người dị ứng, và ngon nhất thành phố. Không câu nào có trong sự thật của chủ tiệm. Chủ tiệm giữ các dữ kiện thật từ nhãn và nhà cung cấp, và chỉ dùng đánh giá thật.",
+     "title": "NHÁP CỦA AI VÀ SỰ THẬT",
+     "left": {
+      "title": "Nháp AI (bịa)",
+      "items": [
+       "Cháy không bao giờ tắt",
+       "An toàn cho dị ứng",
+       "Ngon nhất thành phố"
+      ]
+     },
+     "right": {
+      "title": "Sự thật của bạn",
+      "items": [
+       "Thời gian cháy từ nhãn",
+       "Thành phần từ nhà cung cấp",
+       "Chỉ đánh giá thật"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "cháy không bao giờ tắt",
+      "sự thật"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Một thói quen hằng tuần. Soạn nháp bằng AI. Kiểm sự thật và giá. Xóa dữ liệu cá nhân trước khi dán. Công khai nơi cần. Và ghi lại những gì bạn đã sửa.",
+     "title": "THÓI QUEN HẰNG TUẦN",
+     "items": [
+      "Soạn nháp bằng AI",
+      "Kiểm sự thật và giá",
+      "Xóa dữ liệu cá nhân trước",
+      "Công khai nơi cần"
+     ],
+     "beats": [
+      "thói quen",
+      "dữ liệu cá nhân"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Giới hạn trung thực. Với lời khẳng định về sức khỏe hay an toàn, với tư vấn pháp lý hay thuế, AI không thay được người có chuyên môn. Hãy hỏi thêm họ.",
+     "title": "KHI NÀO HỎI CHUYÊN GIA",
+     "nodes": [
+      "Lời khẳng định sức khỏe, an toàn",
+      "Tư vấn pháp lý, thuế",
+      "Hỏi người có chuyên môn"
+     ],
+     "caption": "Rủi ro cao: hỏi thêm người",
+     "beats": [
+      "sức khỏe",
+      "pháp lý"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Tóm tắt",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Tóm lại. Ba việc: viết nháp, tóm tắt phản hồi của bạn, lên lịch nội dung. Bốn quy tắc: không bịa, tự kiểm, giữ dữ liệu khách ngoài lời nhắc, và công khai khi cần.",
+     "title": "TÓM TẮT",
+     "items": [
+      "Viết nháp",
+      "Tóm tắt phản hồi của bạn",
+      "Lên lịch nội dung",
+      "Bốn quy tắc luôn đi kèm"
+     ],
+     "beats": [
+      "Ba việc",
+      "Bốn quy tắc"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Một tuần thử đơn giản, là gợi ý của chúng tôi chứ không phải nghiên cứu. Viết nháp một mô tả. Tóm tắt phản hồi đã xóa tên. Rồi lên kế hoạch cho tuần sau.",
+     "title": "TUẦN THỬ (GỢI Ý)",
+     "nodes": [
+      "Viết nháp một mô tả",
+      "Tóm tắt phản hồi đã xóa tên",
+      "Lên kế hoạch tuần sau"
+     ],
+     "caption": "Gợi ý của chúng tôi, hãy chỉnh lại",
+     "beats": [
+      "mô tả",
+      "tuần sau"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Vậy AI có an toàn cho cửa hàng nhỏ không? Có, cho ba việc này, khi bạn kiểm trước. Hãy làm ngay hôm nay: chọn một việc và thử nó với một sản phẩm.",
+     "title": "LÀM NGAY",
+     "items": [
+      "Chọn một trong ba việc",
+      "Đưa sự thật của bạn",
+      "Kiểm từng chi tiết",
+      "Rồi mới đăng"
+     ],
+     "beats": [
+      "AI",
+      "an toàn"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  }
+ ],
+ "format": "qa",
+ "value_types": [
+  "decision_framework",
+  "checklist",
+  "comparison_table",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Ví dụ ghi là bịa hoặc giả định chỉ để minh họa.",
+ "sources": [
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+   "verified": "2026-12-06",
+   "claim": "FTC, hỏi đáp về quy tắc đánh giá và lời chứng thực: bên viết, tạo hoặc bán đánh giá giả hay sai có thể chịu trách nhiệm; không cấm chung việc dùng người đại diện do AI tạo, nhưng lời chứng thực giả vẫn bị cấm"
+  },
+  {
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "verified": "2026-12-06",
+   "claim": "Thông cáo của FTC về quy tắc cuối cùng cấm đánh giá giả: nhắm tới việc ngăn đánh giá giả do AI tạo, cấm tạo hoặc bán đánh giá giả, trả tiền theo cảm xúc của đánh giá, đánh giá nội bộ không công khai"
+  },
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business",
+   "verified": "2026-12-06",
+   "claim": "Hướng dẫn của FTC về bảo vệ thông tin cá nhân: năm nguyên tắc; nếu không có nhu cầu kinh doanh chính đáng với thông tin nhạy cảm thì đừng giữ"
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/14328491",
+   "verified": "2026-12-06",
+   "claim": "Trợ giúp của YouTube về nội dung bị thay đổi hoặc tổng hợp: phải công khai nội dung chân thực khiến người thật như nói hay làm điều không có, đổi cảnh thật, hoặc dựng cảnh chân thực chưa từng xảy ra; không cần với ý tưởng, kịch bản, tiêu đề, hình thu nhỏ"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Hướng dẫn giảm ảo giác: các kỹ thuật giảm đáng kể nhưng không loại bỏ ảo giác, nên luôn kiểm tra thông tin quan trọng"
+  }
+ ],
+ "native_review": false
+}
