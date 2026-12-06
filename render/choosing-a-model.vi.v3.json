@@ -1,0 +1,212 @@
+{
+ "outro": {
+  "takeaway": "Thử việc của bạn, đừng chỉ tin xếp hạng.",
+  "action": "Chạy 5 đầu vào trên 2 ứng viên.",
+  "next": "Tác nhân AI"
+ },
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 12",
+ "title": "Chọn mô hình AI: thử, đừng xếp hạng",
+ "steps": [
+  "VẤN ĐỀ",
+  "5 ĐẦU VÀO",
+  "CHẤM",
+  "3 TRỤC"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Mô hình AI nào",
+    "tốt nhất? Hỏi 5 người"
+   ],
+   "say": "Mô hình AI nào tốt nhất? Hỏi 5 người, ra 5 đáp án.",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "THỬ",
+   "sub": "đừng chỉ tin bảng xếp hạng",
+   "say": "Đừng chỉ tin bảng xếp hạng. Hãy thử việc của bạn.",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "5",
+   "label": "đầu vào thật từ việc của bạn",
+   "sub": "Phản ánh việc thực tế",
+   "say": "Lấy 5 đầu vào thật từ chính công việc của bạn.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "CÙNG 5, CÙNG CÁCH CHẤM?",
+   "sub": "So sánh công bằng",
+   "say": "Chạy cùng 5 đầu vào, chấm cùng một cách.",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Ví dụ minh họa: một mô hình đạt 3 trên 5, mô hình khác đạt 4.",
+   "sub": "Số bịa ra để minh họa",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection",
+   "caption": "BẢNG ĐIỂM MINH HỌA",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "A: đạt 3/5"
+     },
+     {
+      "out": "B: đạt 4/5"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 KIỂM TRA",
+   "items": [
+    "Có qua 5 đầu vào?",
+    "Tốc độ và chi phí?",
+    "Riêng tư, ngữ cảnh?"
+   ],
+   "sub": "Kiểm tra 1",
+   "say": "Một: nó có qua 5 đầu vào của bạn không?",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "KIỂM + SỬA",
+   "label": "tính cả thời gian của bạn",
+   "sub": "Không chỉ hóa đơn",
+   "say": "Hãy tính cả thời gian bạn kiểm tra và sửa.",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 KIỂM TRA",
+   "items": [
+    "Có qua 5 đầu vào?",
+    "Tốc độ và chi phí?",
+    "Riêng tư, ngữ cảnh?"
+   ],
+   "sub": "Kiểm tra 2",
+   "say": "Hai: tốc độ và chi phí, theo số lần bạn chạy.",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Bẫy: ngữ cảnh lớn hơn chưa chắc tốt hơn.",
+   "sub": "Theo tài liệu chính thức",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "caption": "NHIỀU HƠN ≠ TỐT HƠN",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "nhiều token hơn"
+     },
+     {
+      "out": "→ độ chính xác có thể giảm"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 KIỂM TRA",
+   "items": [
+    "Có qua 5 đầu vào?",
+    "Tốc độ và chi phí?",
+    "Riêng tư, ngữ cảnh?"
+   ],
+   "sub": "Kiểm tra 3",
+   "say": "Ba: quyền riêng tư và kích thước ngữ cảnh cần có.",
+   "src": "https://developers.openai.com/api/docs/guides/your-data"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "TÓM TẮT",
+   "items": [
+    "Thử việc của bạn",
+    "5 đầu vào, chấm giống nhau",
+    "Chọn bản nhẹ nhất mà đạt"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại: thử việc của bạn, rồi chọn bản nhẹ nhất vẫn đạt.",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "LÀM NGAY",
+   "hint": "Chạy 5 đầu vào trên 2 ứng viên",
+   "sub": "Tập sau: tác nhân AI",
+   "say": "Vậy mô hình nào tốt nhất? Mô hình thắng trên 5 đầu vào của bạn. Làm ngay: thử 2 ứng viên.",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  }
+ ],
+ "format": "comparison",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+   "verified": "2026-12-06",
+   "claim": "Criteria; eval set most important; test with your own prompts and data"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/model-selection",
+   "verified": "2026-12-06",
+   "claim": "Same inputs; count checking and editing time; lightest setting that meets the bar"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "verified": "2026-12-06",
+   "claim": "Mirror the real task distribution"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/your-data",
+   "verified": "2026-12-06",
+   "claim": "Provider page on API data use"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-06",
+   "claim": "More context isn't automatically better"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

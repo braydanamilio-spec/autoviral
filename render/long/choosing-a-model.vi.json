@@ -1,0 +1,773 @@
+{
+ "outro": {
+  "takeaway": "Thử đúng việc của bạn, đừng tin bảng xếp hạng.",
+  "action": "Chạy 5 đầu vào thật trên 2 ứng viên.",
+  "next": "Tác nhân AI: AI tự hành động"
+ },
+ "lang": "vi",
+ "tts": "auto",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "DÀI 11",
+ "title": "Chọn mô hình AI cho đúng việc: bài thử 5 đầu vào, không cần bảng xếp hạng",
+ "thumb": {
+  "line1": "MÔ HÌNH AI NÀO?",
+  "line2": "THỬ, ĐỪNG XẾP HẠNG",
+  "badge": "?",
+  "tag": "CHỌN BẰNG CÁCH THỬ"
+ },
+ "chapters": [
+  {
+   "title": "Mở đầu",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Mô hình AI nào tốt nhất? Hỏi 5 người, ra 5 đáp án. Cuối video, bạn có bài thử 5 đầu vào để chọn mô hình cho đúng việc của mình.",
+     "lines": [
+      "MÔ HÌNH AI NÀO",
+      "TỐT NHẤT?"
+     ],
+     "tag": "CHỌN BẰNG CÁCH THỬ",
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "v": "compare",
+     "say": "Có hai cách chọn. Bảng xếp hạng cho biết ai thắng trong bài thi của người khác. Phương pháp cho biết ai thắng trong bài thi của bạn. Video này dạy phương pháp, không nêu tên mô hình hay điểm số.",
+     "title": "XẾP HẠNG HAY PHƯƠNG PHÁP",
+     "left": {
+      "title": "Bảng xếp hạng",
+      "items": [
+       "Bài thi của người khác",
+       "Nhanh lỗi thời"
+      ]
+     },
+     "right": {
+      "title": "Phương pháp",
+      "items": [
+       "Việc của chính bạn",
+       "Dùng được lâu"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "xếp hạng",
+      "phương pháp"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    }
+   ]
+  },
+  {
+   "title": "Xác định công việc",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Hướng dẫn chính thức của một hãng mở đầu bằng một ý. Có bộ đánh giá tốt là bước quan trọng nhất khi chọn mô hình. Vì vậy video này bắt đầu từ bài thử, không bắt đầu từ mô hình.",
+     "tag": "HƯỚNG DẪN CHÍNH THỨC",
+     "text": "Bộ đánh giá tốt là bước quan trọng nhất.",
+     "beats": [
+      "đánh giá",
+      "quan trọng"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "v": "points",
+     "say": "Trước khi thử, hãy viết việc ra một tấm thẻ. Đầu vào là gì? Đầu ra mong muốn là gì? Thế nào là đủ tốt? Và việc này chạy bao nhiêu lần?",
+     "title": "THẺ CÔNG VIỆC",
+     "items": [
+      "Đầu vào là gì?",
+      "Đầu ra mong muốn?",
+      "Thế nào là đủ tốt?",
+      "Chạy bao nhiêu lần?"
+     ],
+     "beats": [
+      "đầu vào",
+      "đầu ra",
+      "đủ tốt"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "v": "terminal",
+     "say": "Ví dụ minh họa một tấm thẻ. Việc: tóm tắt email hỗ trợ. Đầu vào: văn bản dán vào. Đủ tốt: 3 câu, không bịa. Tần suất: khoảng 40 email mỗi ngày, giả định.",
+     "title": "VÍ DỤ MỘT TẤM THẺ",
+     "nodes": [
+      "Việc",
+      "Đủ tốt",
+      "Tần suất"
+     ],
+     "caption": "Số liệu giả định để minh họa",
+     "beats": [
+      "email",
+      "3 câu",
+      "40"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Việc: tóm tắt 1 email"
+       },
+       {
+        "out": "Vào: văn bản dán vào"
+       },
+       {
+        "out": "Đủ tốt: 3 câu, không bịa"
+       },
+       {
+        "out": "Chạy: khoảng 40 lần mỗi ngày"
+       }
+      ]
+     },
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "v": "compare",
+     "say": "So sánh một việc mơ hồ với một việc rõ. Giúp tôi viết lách thì không thể chấm điểm. Biến 1 email thành 3 câu thì chấm được.",
+     "title": "MƠ HỒ HAY CHẤM ĐƯỢC",
+     "left": {
+      "title": "Mơ hồ",
+      "items": [
+       "Giúp tôi viết lách",
+       "Không có đáp án đúng",
+       "Không so sánh được"
+      ]
+     },
+     "right": {
+      "title": "Rõ ràng",
+      "items": [
+       "Tóm tắt 1 email thành 3 câu",
+       "Đạt hoặc không đạt",
+       "Cùng việc cho mọi mô hình"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "mơ hồ",
+      "chấm"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "v": "stat",
+     "say": "Mỗi bài thử chỉ 1 việc. Cần ba việc thì chạy ba bài nhỏ. Mô hình thắng ở việc này chưa chắc thắng ở việc khác.",
+     "value": "1 VIỆC",
+     "label": "mỗi bài thử, để kết quả rõ ràng",
+     "beats": [
+      "1",
+      "ba"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "v": "points",
+     "say": "Ba cái bẫy cần tránh trước khi bắt đầu. Chọn theo một buổi trình diễn bóng bẩy. Chọn theo một câu trả lời may mắn. Chọn theo điểm số trên tiêu đề thay vì dữ liệu của bạn. Cái nào cũng nhanh, và cái nào cũng che đi cách mô hình xử lý việc thật.",
+     "title": "3 BẪY CẦN TRÁNH",
+     "items": [
+      "Buổi trình diễn bóng bẩy",
+      "Một câu trả lời may",
+      "Điểm số trên tiêu đề"
+     ],
+     "beats": [
+      "trình diễn",
+      "may mắn",
+      "tiêu đề"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    }
+   ]
+  },
+  {
+   "title": "Thử với 5 đầu vào",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Cả phương pháp gồm ba bước. Viết thẻ công việc. Chạy cùng 5 đầu vào thật cho từng ứng viên. Chấm mọi câu trả lời theo cùng một cách.",
+     "title": "BA BƯỚC",
+     "nodes": [
+      "Thẻ công việc",
+      "5 đầu vào thật",
+      "Chấm giống nhau"
+     ],
+     "caption": "Cùng đầu vào, cùng cách chấm",
+     "beats": [
+      "thẻ",
+      "5",
+      "chấm"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "v": "terminal",
+     "say": "Rồi chạy cho công bằng. Dán cùng một đoạn văn bản vào từng ứng viên. Ghi lại thiết lập bạn dùng. Lưu mọi câu trả lời vào một tệp, để chấm sau mà không phải dựa vào trí nhớ.",
+     "title": "CHẠY CHO CÔNG BẰNG",
+     "nodes": [
+      "Cùng văn bản",
+      "Cùng thiết lập",
+      "Một tệp"
+     ],
+     "caption": "Minh họa một lượt chạy công bằng",
+     "beats": [
+      "cùng một đoạn",
+      "thiết lập",
+      "một tệp"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Đầu vào 1 → ứng viên A, B"
+       },
+       {
+        "out": "Cùng văn bản, cùng thiết lập"
+       },
+       {
+        "out": "Lưu mọi câu trả lời vào 1 tệp"
+       }
+      ]
+     },
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "v": "quote",
+     "say": "Hãy dùng đầu vào thật, đừng dùng mẫu đẹp. Hướng dẫn nói: thiết kế bộ đánh giá phản ánh đúng phân bố công việc thực tế của bạn.",
+     "tag": "HƯỚNG DẪN KIỂM THỬ",
+     "text": "Phản ánh đúng công việc thực tế.",
+     "beats": [
+      "thật",
+      "thực tế"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "v": "terminal",
+     "say": "Ví dụ minh họa cách chọn 5 đầu vào. 3 ca điển hình. 1 ca khó nhất bạn nhớ. 1 ca từng làm hỏng kết quả.",
+     "title": "CHỌN 5 ĐẦU VÀO",
+     "nodes": [
+      "3 điển hình",
+      "1 ca khó",
+      "1 ca từng hỏng"
+     ],
+     "caption": "Gợi ý của chúng tôi, hãy chỉnh theo việc của bạn",
+     "beats": [
+      "điển hình",
+      "khó",
+      "hỏng"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "1–3: ca điển hình"
+       },
+       {
+        "out": "4: ca khó nhất bạn nhớ"
+       },
+       {
+        "out": "5: ca từng làm hỏng"
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "v": "quote",
+     "say": "Đừng bỏ qua ca biên. Hướng dẫn nhắc thẳng: đừng quên tính đến các trường hợp biên. Theo chúng tôi, ca khó thường là nơi các lựa chọn tách nhau ra.",
+     "tag": "CA BIÊN",
+     "text": "Đừng quên các trường hợp biên.",
+     "beats": [
+      "ca biên",
+      "khó"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "v": "points",
+     "say": "Làm cho việc chấm điểm lặp lại được. Ưu tiên câu hỏi có đáp án rõ: đúng định dạng, đúng độ dài, đủ ý, không bịa. Hướng dẫn nói nên cấu trúc câu hỏi để chấm tự động.",
+     "title": "CHẤM ĐIỂM DỄ LẶP LẠI",
+     "items": [
+      "Đúng định dạng?",
+      "Đúng độ dài?",
+      "Đủ ý chưa?",
+      "Có bịa không?"
+     ],
+     "beats": [
+      "định dạng",
+      "độ dài",
+      "đủ ý",
+      "bịa"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "v": "compare",
+     "say": "Hướng dẫn thậm chí ưu tiên nhiều câu hỏi, tín hiệu hơi yếu, hơn ít câu chấm tay. Với lần đầu, 5 đầu vào là điểm khởi đầu, chưa phải bằng chứng. Việc lớn thì thêm nữa.",
+     "title": "5 LÀ ĐIỂM KHỞI ĐẦU",
+     "left": {
+      "title": "5 đầu vào",
+      "items": [
+       "Nhìn nhanh lần đầu",
+       "Thấy khoảng cách lớn",
+       "Chưa phải bằng chứng"
+      ]
+     },
+     "right": {
+      "title": "Nhiều hơn",
+      "items": [
+       "Bức tranh vững hơn",
+       "Mất thêm thời gian",
+       "Đáng với việc lớn"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "5",
+      "nhiều"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "v": "terminal",
+     "say": "Ví dụ minh họa một bảng điểm. Ứng viên A đạt 3 trên 5. B đạt 4. C cũng đạt 4 nhưng chậm. Số liệu bịa ra để minh họa bố cục.",
+     "title": "BẢNG ĐIỂM",
+     "nodes": [
+      "A: 3",
+      "B: 4",
+      "C: 4, chậm"
+     ],
+     "caption": "Số bịa ra để minh họa, không phải kết quả đo",
+     "beats": [
+      "3",
+      "4",
+      "chậm"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "A: đạt 3/5"
+       },
+       {
+        "out": "B: đạt 4/5"
+       },
+       {
+        "out": "C: đạt 4/5, chậm"
+       }
+      ]
+     },
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "v": "quote",
+     "say": "Hãy giữ kết quả đầu tiên làm mốc. Hướng dẫn tinh chỉnh nói: lập mốc cơ sở trước khi đổi lời nhắc.",
+     "tag": "LẬP MỐC TRƯỚC",
+     "text": "Lập mốc trước khi thay đổi.",
+     "beats": [
+      "mốc"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-optimization"
+    }
+   ]
+  },
+  {
+   "title": "So sánh theo bốn trục",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Giờ so sánh theo bốn trục: chất lượng, tốc độ, chi phí và quyền riêng tư. Khả năng, tốc độ và chi phí là tiêu chí chính thức. Riêng tư là phần chúng tôi thêm. Hãy ghi cả bốn trục cạnh tấm thẻ công việc.",
+     "title": "BỐN TRỤC",
+     "items": [
+      "Chất lượng: tỉ lệ đạt",
+      "Tốc độ: thời gian chờ",
+      "Chi phí: mỗi lượt chạy",
+      "Riêng tư: dữ liệu đi đâu"
+     ],
+     "beats": [
+      "chất lượng",
+      "tốc độ",
+      "chi phí",
+      "riêng tư"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "v": "stat",
+     "say": "Hãy tính cả thời gian của bạn. Một hướng dẫn nói nên so cả thời gian bạn dùng để kiểm tra và sửa. Câu trả lời rẻ mà phải viết lại có thể đắt hơn. Thời gian vẫn là chi phí, kể cả khi hóa đơn bằng 0.",
+     "value": "KIỂM + SỬA",
+     "label": "tính thời gian của bạn, không chỉ hóa đơn",
+     "beats": [
+      "thời gian",
+      "kiểm tra",
+      "sửa"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "v": "compare",
+     "say": "Tần suất chạy cũng quan trọng. Cùng hướng dẫn đó bảo cân nhắc việc chạy bao nhiêu lần. Việc làm mỗi tuần một lần khác với việc chạy suốt ngày.",
+     "title": "CHẠY BAO NHIÊU LẦN",
+     "left": {
+      "title": "Việc hiếm",
+      "items": [
+       "Chạy vài lần",
+       "Ưu tiên chất lượng",
+       "Chi phí ít lộ ra"
+      ]
+     },
+     "right": {
+      "title": "Việc liên tục",
+      "items": [
+       "Chạy suốt ngày",
+       "Tốc độ, chi phí cộng dồn",
+       "Lựa chọn nhẹ có thể thắng"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "tuần",
+      "suốt ngày"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "v": "terminal",
+     "say": "Một phép tính chi phí giả định. Giả sử việc chạy 40 lần mỗi ngày. Hãy tra giá mỗi lượt trên trang của nhà cung cấp rồi nhân lên. Phép nhân rất đơn giản. Điều quan trọng là làm nó trước khi cam kết, bằng số của chính bạn.",
+     "title": "PHÉP TÍNH CHI PHÍ",
+     "nodes": [
+      "Số lần chạy",
+      "Giá mỗi lượt",
+      "Nhân lên"
+     ],
+     "caption": "Số giả định; giá thay đổi nên hãy tra lại",
+     "beats": [
+      "40",
+      "nhân",
+      "giá"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "lượt chạy mỗi ngày: 40 (giả định)"
+       },
+       {
+        "out": "giá mỗi lượt: tra trên trang nhà cung cấp"
+       },
+       {
+        "out": "chi phí ngày = lượt × giá"
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "v": "quote",
+     "say": "Riêng tư là một trục thật. Trang của một nhà cung cấp ghi rằng dữ liệu gửi qua API của họ mặc định không dùng để huấn luyện mô hình.",
+     "tag": "ĐỌC TRANG NHÀ CUNG CẤP",
+     "text": "Đọc trang của nhà cung cấp trước.",
+     "beats": [
+      "API",
+      "huấn luyện"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+     "v": "points",
+     "say": "Trang đó cũng nêu cách lưu nhật ký. Mỗi nhà cung cấp có trang và quy định riêng. Hãy đọc trang của bạn trước khi dán dữ liệu nhạy cảm, và ghi lại ngày bạn đã kiểm tra.",
+     "title": "TRÊN TRANG NHÀ CUNG CẤP",
+     "items": [
+      "Có dùng để huấn luyện?",
+      "Nhật ký lưu thế nào?",
+      "Ngày bạn đã kiểm tra"
+     ],
+     "beats": [
+      "nhật ký",
+      "nhạy cảm",
+      "ngày"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+     "v": "flow",
+     "say": "Kiểm tra cả kích thước ngữ cảnh. Cửa sổ ngữ cảnh là bộ nhớ làm việc của mô hình. Kích thước khác nhau theo mô hình, nên hãy tra trên trang của nhà cung cấp. Cửa sổ lớn là giới hạn, không phải lời hứa về chất lượng.",
+     "title": "KÍCH THƯỚC NGỮ CẢNH",
+     "nodes": [
+      "Đầu vào dài nhất",
+      "Kích thước cửa sổ",
+      "Vừa chưa? Thử"
+     ],
+     "caption": "Tra kích thước trên trang nhà cung cấp",
+     "beats": [
+      "bộ nhớ",
+      "kích thước",
+      "tra"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    }
+   ]
+  },
+  {
+   "title": "Đi sâu: công cụ, mức nỗ lực, trôi kết quả",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Nhưng lớn hơn chưa chắc tốt hơn. Tài liệu nói khi số token tăng, độ chính xác và khả năng nhớ giảm. Hãy thử bằng đầu vào dài thật của bạn.",
+     "tag": "TÀI LIỆU CHÍNH THỨC",
+     "text": "Nhiều ngữ cảnh hơn chưa chắc tốt hơn.",
+     "beats": [
+      "token",
+      "chính xác"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Liệt kê thứ việc cần ngoài chữ. Ảnh hoặc tài liệu? Công cụ hay hành động? Đầu vào rất dài? Chế độ nhanh hơn? Tính năng khác nhau theo mô hình, nên hãy xác nhận trên trang nhà cung cấp.",
+     "title": "NGOÀI CHỮ, CẦN GÌ",
+     "items": [
+      "Ảnh hoặc tài liệu?",
+      "Công cụ hoặc hành động?",
+      "Đầu vào rất dài?",
+      "Chế độ nhanh hơn?"
+     ],
+     "beats": [
+      "ảnh",
+      "công cụ",
+      "dài"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Có hai cách khởi đầu. Ưu tiên hiệu quả: bắt đầu với mô hình nhanh, rẻ hơn, chỉ nâng cấp khi thấy khoảng trống. Ưu tiên năng lực: bắt đầu với mô hình mạnh nhất rồi tối ưu dần.",
+     "title": "HAI CÁCH KHỞI ĐẦU",
+     "left": {
+      "title": "Hiệu quả trước",
+      "items": [
+       "Bắt đầu nhẹ",
+       "Thử kỹ",
+       "Nâng cấp khi cần"
+      ]
+     },
+     "right": {
+      "title": "Năng lực trước",
+      "items": [
+       "Bắt đầu mạnh",
+       "Chỉnh lời nhắc",
+       "Tối ưu dần"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "hiệu quả",
+      "năng lực"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Một số nhà cung cấp có thêm mức nỗ lực. Nó đổi trí tuệ lấy tốc độ và chi phí ngay trong một mô hình. Hãy thử nó trước khi nghĩ đến chuyện đổi.",
+     "tag": "MỨC NỖ LỰC",
+     "text": "Thử mức nỗ lực trước khi đổi mô hình.",
+     "beats": [
+      "nỗ lực",
+      "tốc độ"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Một hướng dẫn nói chỉnh mức nỗ lực thường tốt hơn là đổi mô hình. Đổi mô hình là thay đổi lớn. Mức nỗ lực là thay đổi nhỏ, và bài thử đã lưu sẽ cho thấy nó tác động ra sao.",
+     "title": "ĐỔI MÔ HÌNH HAY CHỈNH MỨC",
+     "left": {
+      "title": "Đổi mô hình",
+      "items": [
+       "Thay đổi lớn",
+       "Phải thử lại hết"
+      ]
+     },
+     "right": {
+      "title": "Chỉnh mức nỗ lực",
+      "items": [
+       "Thay đổi nhỏ",
+       "Chạy lại cùng bộ"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "đổi mô hình",
+      "nhỏ"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Hướng dẫn kia cho một quy tắc: chọn thiết lập nhẹ nhất vẫn đạt chuẩn chất lượng của bạn. Không phải mạnh nhất. Nhẹ nhất mà vẫn qua bài thử của bạn.",
+     "value": "NHẸ NHẤT",
+     "label": "thiết lập vẫn đạt chuẩn của bạn",
+     "beats": [
+      "nhẹ nhất",
+      "chuẩn"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Bạn cũng có thể kết hợp mô hình. Mô hình rẻ làm việc số lượng lớn, mô hình mạnh lo quyết định khó. Hướng dẫn mô tả hai kiểu: người thực thi và cố vấn, hoặc người điều phối và thợ. Hãy bắt đầu với một mô hình, chỉ thêm mô hình thứ hai khi bảng điểm cho thấy khoảng trống.",
+     "title": "KẾT HỢP MÔ HÌNH",
+     "nodes": [
+      "Mô hình rẻ: việc nhiều",
+      "Ca khó chuyển lên",
+      "Mô hình mạnh: quyết định"
+     ],
+     "caption": "Phần lớn token tính giá thấp hơn",
+     "beats": [
+      "rẻ",
+      "khó",
+      "mạnh"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Một quy tắc đơn giản để ở lại hay chuyển. Ở lại nếu bài thử đã lưu vẫn đạt và chi phí vừa. Chỉ chuyển nếu ứng viên mới thắng trên 5 đầu vào, hoặc ngang điểm mà rẻ hơn hay nhanh hơn. Còn lại thì giữ cái đang chạy tốt.",
+     "title": "Ở LẠI HAY CHUYỂN",
+     "items": [
+      "Vẫn đạt? Ở lại",
+      "Thắng trên 5? Chuyển",
+      "Ngang điểm, rẻ hơn? Chuyển",
+      "Còn lại: giữ nguyên"
+     ],
+     "beats": [
+      "Ở lại",
+      "chuyển"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Kết quả trôi khi mô hình đổi. Hướng dẫn nói: khi có mô hình mới, hãy xem lại thiết lập cũ. Chạy lại cùng 5 đầu vào và so với mốc của bạn.",
+     "title": "KHI CÓ MÔ HÌNH MỚI",
+     "left": {
+      "title": "Không lưu bài thử",
+      "items": [
+       "Dựa vào trí nhớ",
+       "Quảng cáo quyết định",
+       "Không rõ khác ở đâu"
+      ]
+     },
+     "right": {
+      "title": "Có 5 đầu vào",
+      "items": [
+       "Chạy lại cùng bộ",
+       "So với mốc",
+       "Quyết định có căn cứ"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "mô hình mới",
+      "mốc"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Tóm tắt",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Tóm lại. Viết thẻ công việc. Thử 5 đầu vào thật trên mỗi ứng viên. So chất lượng, tốc độ, chi phí và quyền riêng tư. Rồi chọn phương án nhẹ nhất vẫn đạt.",
+     "title": "TÓM TẮT",
+     "nodes": [
+      "Thẻ công việc",
+      "5 đầu vào thật",
+      "Nhẹ nhất mà đạt"
+     ],
+     "caption": "Phương pháp, không phải bảng xếp hạng",
+     "beats": [
+      "thẻ",
+      "5",
+      "nhẹ nhất"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "v": "points",
+     "say": "Vậy mô hình AI nào tốt nhất? Là mô hình thắng trên 5 đầu vào của bạn. Làm ngay: viết thẻ công việc và chạy 5 đầu vào trên 2 ứng viên. Khi có mô hình mới, chạy lại đúng bộ đó.",
+     "title": "LÀM NGAY",
+     "items": [
+      "Viết thẻ công việc",
+      "Chọn 5 đầu vào thật",
+      "Chấm giống nhau",
+      "Lưu lại cho lần sau"
+     ],
+     "beats": [
+      "thẻ",
+      "5",
+      "2"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    }
+   ]
+  }
+ ],
+ "format": "benchmark",
+ "value_types": [
+  "comparison_table",
+  "decision_framework",
+  "calculation",
+  "checklist",
+  "pitfalls"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+   "verified": "2026-12-06",
+   "claim": "Tiêu chí: khả năng, tốc độ, chi phí, mức nỗ lực; bộ đánh giá là bước quan trọng nhất; hai cách khởi đầu; kết hợp mô hình"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/model-selection",
+   "verified": "2026-12-06",
+   "claim": "Thử cùng đầu vào, tính cả thời gian kiểm tra và sửa, chọn thiết lập nhẹ nhất đạt chuẩn, xem lại khi có mô hình mới"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "verified": "2026-12-06",
+   "claim": "Đánh giá phản ánh phân bố công việc thật, có ca biên, chấm tự động, nhiều câu hỏi hơn"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/model-optimization",
+   "verified": "2026-12-06",
+   "claim": "Lập mốc cơ sở bằng đánh giá trước khi đổi lời nhắc"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/your-data",
+   "verified": "2026-12-06",
+   "claim": "Dữ liệu gửi qua API của nhà cung cấp này mặc định không dùng để huấn luyện; trang nêu cách lưu nhật ký"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-06",
+   "claim": "Cửa sổ ngữ cảnh là bộ nhớ làm việc, kích thước khác nhau theo mô hình, nhiều token hơn thì độ chính xác giảm"
+  }
+ ],
+ "native_review": false
+}

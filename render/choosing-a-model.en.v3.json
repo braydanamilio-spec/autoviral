@@ -1,0 +1,212 @@
+{
+ "outro": {
+  "takeaway": "Test your job, not a ranking.",
+  "action": "Run 5 inputs on 2 candidates.",
+  "next": "AI agents"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 12",
+ "title": "Choose an AI model: test, don't rank",
+ "steps": [
+  "PROBLEM",
+  "5 INPUTS",
+  "SCORE",
+  "3 AXES"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Best AI model?",
+    "Ask 5 people, get 5"
+   ],
+   "say": "Best AI model? Ask 5 people, get 5 answers.",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "TEST",
+   "sub": "don't just trust a ranking",
+   "say": "Don't just trust a ranking. Test your own job.",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "5",
+   "label": "real inputs from your own job",
+   "sub": "Mirror the real task",
+   "say": "Take 5 real inputs from your own work.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "SAME 5, SAME SCORING?",
+   "sub": "A fair comparison",
+   "say": "Run the same 5 inputs, score them the same way.",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "An illustration: one model passes 3 of 5, another passes 4.",
+   "sub": "Made-up numbers",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection",
+   "caption": "AN ILLUSTRATIVE SCORESHEET",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "A: passes 3/5"
+     },
+     {
+      "out": "B: passes 4/5"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 CHECKS",
+   "items": [
+    "Passed your 5?",
+    "Speed and cost?",
+    "Privacy, context?"
+   ],
+   "sub": "Check 1",
+   "say": "One: did it pass your 5 inputs?",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "CHECK + EDIT",
+   "label": "count your time too",
+   "sub": "Not only the bill",
+   "say": "Count the time you spend checking and editing.",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 CHECKS",
+   "items": [
+    "Passed your 5?",
+    "Speed and cost?",
+    "Privacy, context?"
+   ],
+   "sub": "Check 2",
+   "say": "Two: speed and cost, for how often you run it.",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "The trap: a bigger context isn't automatically better.",
+   "sub": "From the official docs",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "caption": "MORE ≠ BETTER",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "more tokens"
+     },
+     {
+      "out": "→ accuracy can degrade"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 CHECKS",
+   "items": [
+    "Passed your 5?",
+    "Speed and cost?",
+    "Privacy, context?"
+   ],
+   "sub": "Check 3",
+   "say": "Three: privacy, and the context size you need.",
+   "src": "https://developers.openai.com/api/docs/guides/your-data"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "Test your own job",
+    "5 inputs, same scoring",
+    "Pick the lightest that passes"
+   ],
+   "sub": "Recap",
+   "say": "In short: test your job, then pick the lightest that passes.",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TRY THIS",
+   "hint": "Run 5 inputs on 2 candidates",
+   "sub": "Next: AI agents",
+   "say": "So which model is best? The one that wins on your 5 inputs. Try this: test 2 candidates.",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  }
+ ],
+ "format": "comparison",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Figures marked as assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+   "verified": "2026-12-06",
+   "claim": "Criteria; eval set most important; test with your own prompts and data"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/model-selection",
+   "verified": "2026-12-06",
+   "claim": "Same inputs; count checking and editing time; lightest setting that meets the bar"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "verified": "2026-12-06",
+   "claim": "Mirror the real task distribution"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/your-data",
+   "verified": "2026-12-06",
+   "claim": "Provider page on API data use"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-06",
+   "claim": "More context isn't automatically better"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}
