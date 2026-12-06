@@ -80,6 +80,11 @@ def err(st, d):
     e = d.get("error") if isinstance(d, dict) else None
     return f"{st} {(e.get('code') if isinstance(e, dict) else e) or ''}".strip()
 
+def detail(d, n=3000):
+    """The whole response body (errors / issues / warnings included) for a failed validate: err() alone only shows an error code."""
+    try: return json.dumps(d, ensure_ascii=False)[:n]
+    except Exception: return str(d)[:n]
+
 def accounts():
     st, d = gc("GET", "accounts")
     if st >= 400: sys.exit("accounts: " + err(st, d))
@@ -226,7 +231,7 @@ def main():
     if sched:
         st, d = gc("POST", "validate", {"post_id": pid, "scheduled_at": a.schedule_at})
         if st == 403: print("validate skipped (not allowed for API keys)")   # field report: validate/storage → 403 api_key_not_allowed
-        elif st >= 400 or d.get("ok") is False: sys.exit("validate failed: " + err(st, d) + " (post stays draft)")
+        elif st >= 400 or d.get("ok") is False: sys.exit("validate failed: " + err(st, d) + " (post stays draft); response body: " + detail(d))
         st, d = gc("POST", f"posts/{pid}/schedule", {"scheduled_at": a.schedule_at, "consent": True})
         if st >= 400: sys.exit("schedule: " + err(st, d))
         print("scheduled", pid, a.schedule_at)

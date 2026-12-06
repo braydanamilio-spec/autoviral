@@ -78,3 +78,4 @@ Không đăng public nếu chưa `approved` trong admin; nháp → duyệt → l
 1. Nối OAuth 4 kênh mới trong GrabCast (Connect accounts): `@iapasoapaso-tech` (es), `@aibertahap-tech` (id), `@aikadam-tech` (hi), `@aiippo-tech` (ja); `grabcast_post.py --list` để lấy id.
 2. GitHub Secrets: `GRABCAST_API_KEY`, `GRABCAST_WORKSPACE`, `GRABCAST_API_BASE` (tuỳ chọn), `GRABCAST_ACC_YT_<K>` với K = VI, EN, PT_BR, DE, FR, ES, ID, HI, JA; `REVIEW_FIREBASE_SA`. Facebook: `FB_PAGE_ID_<K>`, `FB_PAGE_TOKEN_<K>`.
 3. Hỏi GrabCast xác nhận trần ngày và thử một bài private để kiểm dạng trả lời.
+- `private_test` always sets `schedule_at` (+20 min), so it has no dry-run: `send=false` stops with `--schedule-at needs --send`. A failed `validate` prints the whole response body in the log (`response body: ...`); the draft post stays and the fixed Idempotency-Key (`-p`) makes a re-run reuse it.
