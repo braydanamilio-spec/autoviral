@@ -355,10 +355,12 @@
      ]
     },
     {
-     "v": "quote",
+     "v": "meter",
      "say": "Nhìn kỹ nhé. Đầu ra ít hơn 4 lần về số token, nhưng chiếm 56% hóa đơn. Muốn tiết kiệm, hãy cắt câu trả lời dài dòng trước, rồi mới tới prompt.",
-     "tag": "PHẦN ĐẦU RA TRONG HÓA ĐƠN",
-     "text": "Ít token hơn 4 lần nhưng chiếm 56% chi phí",
+     "label": "PHẦN ĐẦU RA TRONG HÓA ĐƠN",
+     "pct": 56,
+     "color": "red",
+     "caption": "Ít token hơn 4 lần nhưng chiếm 56% chi phí",
      "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
      "beats": [
       "Muốn tiết kiệm"

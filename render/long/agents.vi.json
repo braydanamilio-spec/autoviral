@@ -216,15 +216,16 @@
      }
     },
     {
-     "v": "stat",
+     "v": "meter",
      "say": "Có một chi tiết quan trọng. Kết quả mỗi bước được gửi lại vào lịch sử. Nên sau vài vòng, cửa sổ ngữ cảnh đầy lên rất nhanh. Agent chạy càng lâu, mỗi lượt gọi càng nặng.",
-     "title": "NGỮ CẢNH SAU NHIỀU VÒNG",
-     "value": "75%",
-     "label": "Minh họa: mọi kết quả công cụ nằm lại trong lịch sử",
-     "src": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview",
+     "label": "NGỮ CẢNH SAU NHIỀU VÒNG",
+     "pct": 75,
+     "color": "yellow",
+     "caption": "Minh họa: mọi kết quả công cụ nằm lại trong lịch sử",
      "beats": [
       "nặng"
-     ]
+     ],
+     "src": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
     },
     {
      "v": "points",
@@ -267,14 +268,16 @@
      "src": "https://www.anthropic.com/engineering/building-effective-agents"
     },
     {
-     "v": "quote",
+     "v": "meter",
      "say": "Kéo dài chuỗi ra 20 bước với cùng giả định, xác suất đúng hết chỉ còn khoảng 36%. Đó là lý do agent tốt luôn tự kiểm tra và sửa sai giữa chừng, thay vì chạy thẳng một mạch.",
-     "tag": "20 BƯỚC, 95% MỖI BƯỚC",
-     "text": "0,95^20 ≈ 36%: cần kiểm tra giữa chừng",
-     "src": "https://www.anthropic.com/engineering/building-effective-agents",
+     "label": "20 BƯỚC, 95% MỖI BƯỚC",
+     "pct": 36,
+     "color": "red",
+     "caption": "0,95^20 ≈ 36%: cần kiểm tra giữa chừng",
      "beats": [
       "kiểm"
-     ]
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
     },
     {
      "v": "flow",

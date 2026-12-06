@@ -336,11 +336,12 @@
      ]
     },
     {
-     "v": "stat",
+     "v": "meter",
      "say": "Thêm một phép tính. Giả định cửa sổ 200000 token, thì 16000 token chỉ chiếm 8%. Phần còn lại dành cho lịch sử chat, chỉ dẫn và câu trả lời.",
-     "title": "20 ĐOẠN TRONG CỬA SỔ",
-     "value": "8%",
-     "label": "16K trên cửa sổ 200K (giả định)",
+     "label": "20 ĐOẠN TRONG CỬA SỔ",
+     "pct": 8,
+     "color": "green",
+     "caption": "16K trên cửa sổ 200K (giả định)",
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
      "beats": [
       "Phần còn lại"
@@ -369,11 +370,12 @@
      ]
     },
     {
-     "v": "stat",
+     "v": "meter",
      "say": "Anthropic đo trên nhiều bộ dữ liệu. Với cách nhúng thông thường và lấy 20 đoạn, việc tìm vẫn trượt 5,7% số lần. Nghe nhỏ, nhưng cứ 100 câu hỏi thì gần 6 câu mô hình không có đoạn đúng để đọc.",
-     "title": "TÌM TRÚNG KHI LẤY 20 ĐOẠN",
-     "value": "94,3%",
-     "label": "Cách nhúng thông thường: trượt 5,7% số lần",
+     "label": "TÌM TRÚNG KHI LẤY 20 ĐOẠN",
+     "pct": 94.3,
+     "color": "yellow",
+     "caption": "Cách nhúng thông thường: trượt 5,7% số lần",
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
       "Nghe nhỏ"

@@ -311,14 +311,16 @@
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
     },
     {
-     "v": "quote",
+     "v": "meter",
      "say": "31500 so với 200000. Tức là tiết kiệm khoảng 84% cho phần đầu prompt. Phần câu hỏi mới và câu trả lời vẫn tính giá bình thường.",
-     "tag": "TIẾT KIỆM ≈ 84%",
-     "text": "84% · Chỉ áp dụng cho phần đầu được cache",
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
+     "label": "TIẾT KIỆM ≈ 84%",
+     "pct": 84,
+     "color": "green",
+     "caption": "Chỉ áp dụng cho phần đầu được cache",
      "beats": [
       "phần câu"
-     ]
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
     },
     {
      "v": "stat",
