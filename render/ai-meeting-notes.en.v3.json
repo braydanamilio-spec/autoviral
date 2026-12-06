@@ -1,0 +1,222 @@
+{
+ "outro": {
+  "takeaway": "Ask before AI listens.",
+  "action": "Write your opening line today.",
+  "next": "Choosing a model"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 14",
+ "title": "AI in your meeting: who agreed?",
+ "steps": [
+  "LISTEN",
+  "ASK",
+  "CHECK",
+  "SHARE"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "WHO AGREED",
+    "TO AI NOTES?"
+   ],
+   "say": "Who agreed to AI notes? Never assume.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "ASK FIRST",
+   "sub": "then let the AI listen",
+   "say": "Ask before the AI listens.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Say it at the start: I would like AI notes today. Does anyone object?",
+   "sub": "Our suggested wording",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+   "caption": "SAY IT OUT LOUD",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "I would like AI notes today."
+     },
+     {
+      "out": "Does anyone object? ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "ABOUT 11",
+   "label": "US states need all-party consent",
+   "sub": "Laws differ by place, not legal advice",
+   "say": "In the US, about 11 states need everyone to agree. Laws differ by place.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "CAN AI SPEAK FOR THEM?",
+   "sub": "No, they must say yes",
+   "say": "Can AI speak for them? No. When unsure, follow the stricter rule.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "4 STEPS",
+   "items": [
+    "Ask everyone first",
+    "Prompt with owners, dates",
+    "Check the transcript",
+    "Share only what was agreed"
+   ],
+   "sub": "Step 1",
+   "say": "One: ask everyone first.",
+   "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "4 STEPS",
+   "items": [
+    "Ask everyone first",
+    "Prompt with owners, dates",
+    "Check the transcript",
+    "Share only what was agreed"
+   ],
+   "sub": "Step 2",
+   "say": "Two: name owners and dates.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Three: check. A made-up case: notes say Friday, the transcript has no date.",
+   "sub": "A made-up example",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "WRONG DATE",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Notes: due Friday"
+     },
+     {
+      "out": "Transcript: no date said ✗"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "4 STEPS",
+   "items": [
+    "Ask everyone first",
+    "Prompt with owners, dates",
+    "Check the transcript",
+    "Share only what was agreed"
+   ],
+   "sub": "Step 3",
+   "say": "Three: check the transcript.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 4,
+   "title": "4 STEPS",
+   "items": [
+    "Ask everyone first",
+    "Prompt with owners, dates",
+    "Check the transcript",
+    "Share only what was agreed"
+   ],
+   "sub": "Step 4",
+   "say": "Four: share only what was agreed.",
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "Ask first",
+    "Prompt clearly",
+    "Check",
+    "Share with care"
+   ],
+   "sub": "Recap",
+   "say": "In short: ask, prompt, check, share.",
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TRY THIS",
+   "hint": "Write your opening line for the next meeting",
+   "sub": "Next: choosing a model",
+   "say": "So who agreed to let the AI listen? Try it: ask first, in your next meeting.",
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "runnable_code",
+  "checklist",
+  "pitfalls"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Examples marked made-up or assumed are illustrations. This is not legal advice; laws differ by place.",
+ "sources": [
+  {
+   "url": "https://www.law.cornell.edu/uscode/text/18/2511",
+   "verified": "2026-12-06",
+   "claim": "US federal law 18 U.S.C. 2511(2)(d): interception is not unlawful if the person is a party or has prior consent of one party, unless done for a criminal or tortious purpose"
+  },
+  {
+   "url": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+   "verified": "2026-12-06",
+   "claim": "Reporters Committee recording guide: federal law needs consent of at least one party; about 11 states primarily require all-party consent; calls across states, assume the stricter law; courts disagree on which law governs"
+  },
+  {
+   "url": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+   "verified": "2026-12-06",
+   "claim": "State of Georgia guidance for state organizations: generative AI tools for regular use need prior authorization, AI note-taking tools prohibited in state video meetings, recordings and transcripts become public records with retention rules, AI only supplements human judgment"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "Prompting best practices: colleague test with little context, long documents at the top, separate tags per part, quote first"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Reduce-hallucinations guide: allow I don't know, direct quotes, retract unsupported claims, run several times and compare, still validate critical information"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

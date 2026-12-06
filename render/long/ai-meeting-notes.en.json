@@ -1,0 +1,705 @@
+{
+ "outro": {
+  "takeaway": "Ask first, prompt clearly, check, share with care.",
+  "action": "Write your opening line for the next meeting.",
+  "next": "Choosing the right AI model"
+ },
+ "lang": "en",
+ "tts": "auto",
+ "series": "AI STEP BY STEP",
+ "ep": "LONG 14",
+ "title": "AI meeting notes: ask, prompt, check, share",
+ "thumb": {
+  "line1": "AI IS LISTENING:",
+  "line2": "DID YOU ASK?",
+  "badge": "?",
+  "tag": "MEETING NOTES"
+ },
+ "chapters": [
+  {
+   "title": "Intro",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Who agreed to let the AI listen? Never assume it is fine. Meeting notes from AI help a lot, but only if you ask first, write a clear prompt, and check the result. Here is the four step routine.",
+     "lines": [
+      "WHO AGREED",
+      "TO LET AI LISTEN?"
+     ],
+     "tag": "AI MEETING NOTES",
+     "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+    },
+    {
+     "v": "compare",
+     "say": "Most people do this: press record, hope for the best, and forward whatever the AI wrote. A better habit is to treat the notes as a draft that needs consent before and a check after.",
+     "title": "TWO HABITS",
+     "left": {
+      "title": "Record and hope",
+      "items": [
+       "Press record",
+       "Hope it is fine",
+       "Forward the notes"
+      ]
+     },
+     "right": {
+      "title": "Ask, then check",
+      "items": [
+       "Ask first",
+       "Treat as a draft",
+       "Check, then send"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "press record",
+      "draft"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "The routine has four steps. Ask everyone before the AI listens. Put the agenda, decisions, owners and deadlines in the prompt. Check names and numbers against the transcript. Share only what attendees agreed to.",
+     "title": "4 STEPS",
+     "items": [
+      "Ask everyone first",
+      "Prompt with the details",
+      "Check the transcript",
+      "Share only what was agreed"
+     ],
+     "beats": [
+      "agenda",
+      "transcript",
+      "Share"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    }
+   ]
+  },
+  {
+   "title": "Ask first",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Step one: ask before the AI listens. Tell people it is recording and transcribing, and why. Then wait for an answer. Silence in a busy meeting is not a clear yes.",
+     "tag": "STEP 1: ASK FIRST",
+     "text": "Tell them. Then wait for a yes.",
+     "beats": [
+      "recording",
+      "wait"
+     ],
+     "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+    },
+    {
+     "v": "stat",
+     "say": "Why does this matter? In the United States, federal law needs the consent of at least one party. But according to one press freedom guide, about 11 states primarily require every party to agree.",
+     "value": "ABOUT 11",
+     "label": "US states that mostly need all-party consent",
+     "beats": [
+      "federal",
+      "11 states"
+     ],
+     "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+    },
+    {
+     "v": "flow",
+     "say": "Meetings cross borders. People dial in from different states and countries. One legal guide advises that when in doubt, assume the stricter rule applies, and courts even disagree about which place's law governs.",
+     "title": "LAWS DIFFER BY PLACE",
+     "nodes": [
+      "People join from many places",
+      "Rules can differ",
+      "Follow the stricter rule"
+     ],
+     "caption": "Laws differ by place. Not legal advice",
+     "beats": [
+      "states",
+      "stricter"
+     ],
+     "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+    },
+    {
+     "v": "compare",
+     "say": "Compare two openings. Starting the AI without a word leaves people guessing. A short line in the invitation and a line at the start lets everyone say yes or no.",
+     "title": "TWO OPENINGS",
+     "left": {
+      "title": "Silent start",
+      "items": [
+       "AI joins quietly",
+       "Nobody told",
+       "Some find out later"
+      ]
+     },
+     "right": {
+      "title": "Clear start",
+      "items": [
+       "A line in the invite",
+       "Say it out loud",
+       "Invite objections"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "guessing",
+      "invitation"
+     ],
+     "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+    },
+    {
+     "v": "terminal",
+     "say": "Here is a line you can say. I would like to use an AI note taker today. It will record and transcribe the call, and I will share the notes with you. Does anyone object?",
+     "title": "A SAMPLE LINE",
+     "nodes": [
+      "Say AI is on",
+      "Say what it records",
+      "Ask if anyone objects"
+     ],
+     "caption": "The wording is our suggestion",
+     "beats": [
+      "object",
+      "transcribe"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "I would like to use an AI note taker today."
+       },
+       {
+        "out": "It will record and transcribe the call."
+       },
+       {
+        "out": "I will share the notes. Does anyone object?"
+       }
+      ]
+     },
+     "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+    },
+    {
+     "v": "points",
+     "say": "If someone says no, respect it. Switch the tool off, and take notes by hand. Do not pressure the person. If a rule says everyone must agree, one no ends the recording. When in doubt, ask your legal or HR team.",
+     "title": "IF SOMEONE SAYS NO",
+     "items": [
+      "Stop the recording",
+      "Take notes by hand",
+      "Do not pressure anyone",
+      "Unsure? Ask legal or HR"
+     ],
+     "beats": [
+      "no",
+      "hand",
+      "legal"
+     ],
+     "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+    }
+   ]
+  },
+  {
+   "title": "Write the prompt",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Step two: write the prompt. The notes are only as good as what you ask for. Anthropic's guide offers a test: show your prompt to a colleague with little context. If they would be confused, the AI will be too.",
+     "tag": "STEP 2: THE PROMPT",
+     "text": "Would a new colleague understand this?",
+     "beats": [
+      "colleague",
+      "confused"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "points",
+     "say": "Give four things. The agenda, so topics are named. Decisions, what was agreed. Owners, who does what. And deadlines, by when.",
+     "title": "WHAT GOES IN",
+     "items": [
+      "Agenda: the topics",
+      "Decisions: what was agreed",
+      "Owners: who does what",
+      "Deadlines: by when"
+     ],
+     "beats": [
+      "agenda",
+      "deadlines"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "terminal",
+     "say": "Here is a prompt to copy. Agenda first. Then ask for decisions, then actions with an owner and a date. And tell it to write not stated when nobody said it.",
+     "title": "A PROMPT TO COPY",
+     "nodes": [
+      "Agenda first",
+      "Actions with owner, date",
+      "Not stated"
+     ],
+     "caption": "Copy it, then adjust it",
+     "beats": [
+      "not stated",
+      "quote"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Agenda: budget, launch date, hiring."
+       },
+       {
+        "out": "List: 1) decisions 2) actions with owner and deadline."
+       },
+       {
+        "out": "Quote the line that backs each item."
+       },
+       {
+        "out": "If an owner or date was not said, write: not stated."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Structure helps too. Put the transcript at the top of the prompt and your question below it. Wrap each part in its own tag, so the AI does not mix up the transcript with your instructions.",
+     "title": "PROMPT LAYOUT",
+     "nodes": [
+      "Transcript in tags, on top",
+      "Agenda and rules below",
+      "Question last"
+     ],
+     "caption": "One tag per part",
+     "beats": [
+      "top",
+      "own tag"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "Compare a vague ask with a clear one. Summarize this meeting gets a loose summary. A clear prompt names the agenda, the format and the rule for missing facts.",
+     "title": "VAGUE OR CLEAR",
+     "left": {
+      "title": "Vague ask",
+      "items": [
+       "Summarize this",
+       "No agenda given",
+       "Guesses the gaps"
+      ]
+     },
+     "right": {
+      "title": "Clear ask",
+      "items": [
+       "Agenda named",
+       "Format asked for",
+       "Gaps: not stated"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "vague",
+      "format"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "quote",
+     "say": "Give it permission to say it does not know. Anthropic's guide says allowing an I don't know can drastically reduce false information. So a missing deadline should read not stated, not a guess.",
+     "tag": "ALLOW NOT STATED",
+     "text": "Missing? Write: not stated.",
+     "beats": [
+      "permission",
+      "guess"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Check",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Step three: check the notes against the transcript. The AI can mishear a name, move a date, or give a task to the wrong person. These are small errors, and they are the ones that slip through.",
+     "tag": "STEP 3: CHECK",
+     "text": "Same name. Same number. Same date.",
+     "beats": [
+      "name",
+      "wrong person"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Here is a made-up example. The notes say Minh owns the report, due Friday, and the budget is approved. The transcript says Minh Anh, no date, and the budget was only discussed. Three small errors.",
+     "title": "MADE-UP ILLUSTRATION",
+     "left": {
+      "title": "Notes say",
+      "items": [
+       "Minh owns it",
+       "Due Friday",
+       "Budget approved"
+      ]
+     },
+     "right": {
+      "title": "Transcript says",
+      "items": [
+       "Minh Anh owns it",
+       "No date said",
+       "Budget only discussed"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "Minh Anh",
+      "Friday"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "A quick method. For each action item, search the transcript for the line behind it. Found: keep it. Not found: fix it or delete it. Anthropic's guide describes the same idea: find a supporting quote, or retract the claim.",
+     "title": "HOW TO CHECK",
+     "nodes": [
+      "Pick an action item",
+      "Search the transcript",
+      "Found? Keep. Not? Fix or drop"
+     ],
+     "caption": "No backing line, no item",
+     "beats": [
+      "search",
+      "retract"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "You can ask the AI to help. Paste the notes, ask it to quote the transcript line for each action and mark any it cannot find. Then still open the lines yourself.",
+     "title": "LET AI HELP CHECK",
+     "nodes": [
+      "Quote each line",
+      "Mark the gaps",
+      "Open them yourself"
+     ],
+     "caption": "AI helps, you decide",
+     "beats": [
+      "quote",
+      "mark"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "For each action item, quote the transcript line."
+       },
+       {
+        "out": "Mark any item you cannot find a line for."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Spend your checking time where mistakes hurt. Names of people and companies. Numbers and amounts. Dates and deadlines. And who owns each action.",
+     "title": "WHAT TO CHECK",
+     "items": [
+      "Names of people, companies",
+      "Numbers and amounts",
+      "Dates and deadlines",
+      "Who owns each action"
+     ],
+     "beats": [
+      "Names",
+      "amounts",
+      "deadlines"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "Even the best prompt does not remove the risk. Anthropic's guide says these techniques significantly reduce hallucinations but do not eliminate them, so always validate critical information.",
+     "value": "VALIDATE",
+     "label": "critical information, even with a good prompt",
+     "beats": [
+      "risk",
+      "eliminate"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Share",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Step four: share only what attendees agreed to. People said yes to notes, not to everything they said. A joke, a health detail, or a side chat may not belong in the summary.",
+     "tag": "STEP 4: SHARE",
+     "text": "Only what was agreed. Not everything said.",
+     "beats": [
+      "agreed",
+      "health"
+     ],
+     "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+    },
+    {
+     "v": "points",
+     "say": "Before you send, read the draft for four things. Anything said off the record. Personal details about people. Anything a client or partner told you in confidence. And any item marked not stated. You are the editor.",
+     "title": "READ BEFORE SENDING",
+     "items": [
+      "Said off the record",
+      "Personal details",
+      "Told in confidence",
+      "Items marked not stated"
+     ],
+     "beats": [
+      "four things",
+      "editor"
+     ],
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+    },
+    {
+     "v": "compare",
+     "say": "Compare what goes out. The full transcript holds everything, including side chats and mistakes. The checked summary holds decisions, owners and deadlines, which the group agreed to share.",
+     "title": "WHAT GOES OUT",
+     "left": {
+      "title": "Full transcript",
+      "items": [
+       "Side chats included",
+       "Raw AI mistakes",
+       "Names of everyone"
+      ]
+     },
+     "right": {
+      "title": "Checked summary",
+      "items": [
+       "Decisions only",
+       "Owners and dates",
+       "Reviewed by a person"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "side chats",
+      "summary"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "A safe sending flow. Draft the notes. Check them against the transcript. Ask the attendees to confirm anything sensitive. Then send to the attendees only.",
+     "title": "A SAFE FLOW",
+     "nodes": [
+      "Draft and check",
+      "Confirm sensitive parts",
+      "Send to attendees only"
+     ],
+     "caption": "Right people, right content",
+     "beats": [
+      "confirm",
+      "attendees"
+     ],
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+    }
+   ]
+  },
+  {
+   "title": "Go deeper",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Now the expert layer, for work meetings. Two more questions: is this tool approved by your workplace, and what happens to the recording afterward?",
+     "lines": [
+      "WORK MEETINGS",
+      "GO DEEPER"
+     ],
+     "tag": "EXPERT LAYER",
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Many workplaces control this. The State of Georgia's guidance requires prior authorization for generative AI tools meant for regular use, and says unauthorized use is strictly prohibited. It even bars AI note taking tools in its state video meetings. That is one government's example, not a rule everywhere.",
+     "title": "APPROVED OR NOT",
+     "left": {
+      "title": "Approved tool",
+      "items": [
+       "Workplace allowed it",
+       "Rules are known",
+       "Data terms reviewed"
+      ]
+     },
+     "right": {
+      "title": "Unapproved tool",
+      "items": [
+       "Nobody reviewed it",
+       "Rules unknown",
+       "Not for confidential talks"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "Georgia",
+      "prohibited"
+     ],
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "So keep confidential meetings out of tools your workplace has not approved. That includes legal, personnel, client secrets, and unreleased plans. If you are unsure, ask your IT or security team first.",
+     "title": "CONFIDENTIAL MEETINGS",
+     "items": [
+      "Legal and HR matters",
+      "Client secrets",
+      "Unreleased plans",
+      "Unsure? Ask IT or security"
+     ],
+     "beats": [
+      "confidential",
+      "security"
+     ],
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Recordings can also become records. Georgia's guidance tells state organizations that once created, meeting recordings and transcripts become public records and are subject to retention rules. Know what your workplace does with yours.",
+     "value": "RECORDS",
+     "label": "recordings and transcripts may have to be kept by rule",
+     "beats": [
+      "public records",
+      "retention"
+     ],
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Questions to ask about any tool. Where is the audio stored? For how long? Is it used to train a model? And can you delete it?",
+     "title": "ASK ABOUT ANY TOOL",
+     "nodes": [
+      "Where is it stored?",
+      "For how long?",
+      "Used to train? Can I delete it?"
+     ],
+     "caption": "Read the terms before use",
+     "beats": [
+      "stored",
+      "train"
+     ],
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Honest limits. This is not legal advice, and laws differ by place. Rules about workers, health, or customers can be stricter. And an AI summary supplements human judgment, it does not replace it.",
+     "title": "HONEST LIMITS",
+     "items": [
+      "Not legal advice",
+      "Laws differ by place",
+      "Stricter rules may apply",
+      "AI supplements, not replaces"
+     ],
+     "beats": [
+      "legal advice",
+      "replace"
+     ],
+     "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "To recap. Ask everyone before the AI listens. Put the agenda, decisions, owners and deadlines in the prompt. Check names and numbers against the transcript. Share only what attendees agreed to.",
+     "title": "RECAP",
+     "items": [
+      "Ask everyone first",
+      "Agenda, owners, deadlines",
+      "Check the transcript",
+      "Share only what was agreed"
+     ],
+     "beats": [
+      "Ask everyone",
+      "Share"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Think of it as before, during and after. Before: ask, and check the tool is approved. During: say it out loud. After: check, then share.",
+     "title": "BEFORE, DURING, AFTER",
+     "nodes": [
+      "Before: ask, check tool approval",
+      "During: say it out loud",
+      "After: check, then share"
+     ],
+     "caption": "Confidential: approved tools only",
+     "beats": [
+      "Before",
+      "After"
+     ],
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+    },
+    {
+     "v": "points",
+     "say": "So, who agreed to let the AI listen? Now the answer is everyone, and you checked. Try this before your next meeting: write your opening line, and save the prompt.",
+     "title": "TRY THIS NOW",
+     "items": [
+      "Write your opening line",
+      "Save the prompt",
+      "Pick the tool your workplace approved",
+      "Check the notes before sending"
+     ],
+     "beats": [
+      "AI listen",
+      "everyone"
+     ],
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+    }
+   ]
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "decision_framework",
+  "checklist",
+  "comparison_table",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Examples marked made-up or assumed are illustrations. This is not legal advice; laws differ by place.",
+ "sources": [
+  {
+   "url": "https://www.law.cornell.edu/uscode/text/18/2511",
+   "verified": "2026-12-06",
+   "claim": "US federal law 18 U.S.C. 2511(2)(d): interception is not unlawful if the person is a party or has prior consent of one party, unless done for a criminal or tortious purpose"
+  },
+  {
+   "url": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+   "verified": "2026-12-06",
+   "claim": "Reporters Committee recording guide: federal law needs consent of at least one party; about 11 states primarily require all-party consent; calls across states, assume the stricter law; courts disagree on which law governs"
+  },
+  {
+   "url": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+   "verified": "2026-12-06",
+   "claim": "State of Georgia guidance for state organizations: generative AI tools for regular use need prior authorization, AI note-taking tools prohibited in state video meetings, recordings and transcripts become public records with retention rules, AI only supplements human judgment"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "Prompting best practices: colleague test with little context, long documents at the top, separate tags per part, quote first"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Reduce-hallucinations guide: allow I don't know, direct quotes, retract unsupported claims, run several times and compare, still validate critical information"
+  }
+ ],
+ "native_review": false
+}

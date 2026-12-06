@@ -1,0 +1,618 @@
+{
+ "outro": {
+  "takeaway": "Một việc, một cú kích hoạt, một hành động, một bước kiểm tra.",
+  "action": "Viết một việc nhàm chán thành một câu hôm nay.",
+  "next": "Phòng tránh lừa đảo do AI tạo ra"
+ },
+ "lang": "vi",
+ "tts": "auto",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "DÀI 14",
+ "title": "Tự động hóa một việc nhàm chán, an toàn",
+ "thumb": {
+  "line1": "MỘT VIỆC NHÀM CHÁN:",
+  "line2": "BA PHẦN",
+  "badge": "!",
+  "tag": "TỰ ĐỘNG HÓA"
+ },
+ "chapters": [
+  {
+   "title": "Giới thiệu",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Mỗi tuần một việc nhàm chán lặp lại. Nhưng nếu nó tự chạy, và chạy an toàn thì sao? Trong video này, bạn sẽ vẽ ra một tự động hóa nhỏ: một cú kích hoạt, một hành động, một bước kiểm tra.",
+     "lines": [
+      "MỘT VIỆC NHÀM CHÁN.",
+      "BA PHẦN."
+     ],
+     "tag": "CƠ BẢN VỀ TỰ ĐỘNG HÓA",
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "compare",
+     "say": "Đây là điểm khác nhau. Làm tay thì bạn phải nhớ, tự làm từng bước, và mong không sót gì. Làm bằng quy trình tự động thì có cú kích hoạt, các hành động làm việc, và một bước kiểm tra báo lại kết quả.",
+     "title": "LÀM TAY HAY TỰ ĐỘNG",
+     "left": {
+      "title": "Làm tay",
+      "items": [
+       "Bạn phải nhớ",
+       "Bạn làm từng bước",
+       "Mong không sót gì"
+      ]
+     },
+     "right": {
+      "title": "Tự động",
+      "items": [
+       "Kích hoạt bắt đầu",
+       "Hành động làm việc",
+       "Kiểm tra báo lại"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "nhớ",
+      "báo lại"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "points",
+     "say": "Đây là kế hoạch. Chọn một việc nhỏ. Chọn cú kích hoạt. Thêm hành động và bước kiểm tra. Thử với dữ liệu giả. Rồi nhờ một người duyệt trước mọi việc gửi đi, tiêu tiền hay xóa.",
+     "title": "KẾ HOẠCH",
+     "items": [
+      "Chọn một việc nhỏ",
+      "Chọn cú kích hoạt",
+      "Thêm hành động, bước kiểm tra",
+      "Thử với dữ liệu giả",
+      "Việc rủi ro: người duyệt"
+     ],
+     "beats": [
+      "việc nhỏ",
+      "dữ liệu giả"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    }
+   ]
+  },
+  {
+   "title": "Chọn một việc",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Bước một: bắt đầu nhỏ. Chọn một việc nhàm chán, lặp lại, và mô tả được trong một câu. Nếu không nói gọn được trong một câu, nó còn quá lớn cho lần thử đầu.",
+     "tag": "BƯỚC 1: BẮT ĐẦU NHỎ",
+     "text": "Một việc. Một câu.",
+     "beats": [
+      "nhỏ",
+      "một câu"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "points",
+     "say": "Việc đầu tiên tốt có ba dấu hiệu. Nó lặp lại đều đặn. Các bước luôn giống nhau. Và nếu làm sai, sửa lại rất rẻ. Chép dòng dữ liệu, nộp báo cáo, hay dọn danh sách đều hợp.",
+     "title": "VIỆC ĐẦU TIÊN TỐT",
+     "items": [
+      "Lặp lại thường xuyên",
+      "Các bước luôn giống nhau",
+      "Làm sai, sửa rất rẻ"
+     ],
+     "beats": [
+      "lặp lại",
+      "giống nhau",
+      "rẻ"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "compare",
+     "say": "So sánh hai ý tưởng, cả hai là ví dụ bịa. Chép câu trả lời mới của biểu mẫu vào bảng tính mỗi thứ Hai thì nhỏ và an toàn. Để phần mềm trả lời mọi khách và hoàn tiền đơn hàng thì quá lớn, và nó tiêu tiền. Hãy bắt đầu với ý đầu.",
+     "title": "NHỎ HAY QUÁ LỚN",
+     "left": {
+      "title": "Bắt đầu từ đây",
+      "items": [
+       "Chép câu trả lời mới",
+       "Chạy mỗi thứ Hai",
+       "Dễ hoàn tác"
+      ]
+     },
+     "right": {
+      "title": "Còn quá lớn",
+      "items": [
+       "Trả lời khách hàng",
+       "Hoàn tiền đơn hàng",
+       "Khó hoàn tác"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "thứ Hai",
+      "hoàn tiền"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "flow",
+     "say": "Hãy viết nó thành một câu có ba chỗ trống. Khi việc này xảy ra, làm việc kia, và báo kết quả cho tôi. Ví dụ: mỗi thứ Hai, chép câu trả lời mới vào bảng tính, và ghi lại đã chép mấy dòng.",
+     "title": "BÀI KIỂM TRA MỘT CÂU",
+     "nodes": [
+      "Khi việc này xảy ra",
+      "Làm việc kia",
+      "Báo kết quả cho tôi"
+     ],
+     "caption": "Mẫu của chúng tôi, hãy chỉnh lại",
+     "beats": [
+      "thứ Hai",
+      "bao nhiêu dòng"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    }
+   ]
+  },
+  {
+   "title": "Kích hoạt và hành động",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Bước hai: cú kích hoạt. Đó là thứ khởi động quy trình. Tài liệu của n8n nói trigger bắt đầu một quy trình khi có sự kiện hoặc điều kiện cụ thể trong các dịch vụ của bạn.",
+     "tag": "BƯỚC 2: KÍCH HOẠT",
+     "text": "Cái gì khởi động nó?",
+     "beats": [
+      "khởi động",
+      "sự kiện"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/"
+    },
+    {
+     "v": "stat",
+     "say": "Có một quy tắc trong tài liệu n8n. Mọi quy trình chạy thật cần ít nhất một trigger để biết khi nào chạy. Không có trigger thì không có lần chạy tự động.",
+     "value": "ÍT NHẤT MỘT",
+     "label": "trigger trong mọi quy trình chạy thật",
+     "beats": [
+      "ít nhất một",
+      "trigger"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/"
+    },
+    {
+     "v": "points",
+     "say": "Tài liệu n8n về các lần chạy nhắc ba kiểu kích hoạt phổ biến. Lịch, chạy vào giờ đã đặt. Webhook, chạy khi một dịch vụ khác gửi yêu cầu tới. Và polling, tức là định kỳ xem có dữ liệu mới không.",
+     "title": "3 KIỂU KÍCH HOẠT",
+     "items": [
+      "Lịch: giờ đã đặt",
+      "Webhook: có yêu cầu tới",
+      "Polling: xem dữ liệu mới"
+     ],
+     "beats": [
+      "Lịch",
+      "Webhook",
+      "Polling"
+     ],
+     "src": "https://docs.n8n.io/workflows/executions/"
+    },
+    {
+     "v": "quote",
+     "say": "Bước ba: hành động. Hành động là thao tác làm một việc cụ thể, như lấy dữ liệu, sửa nó, hay gửi nó đi. Hãy giữ quy trình đầu tiên ở hai hay ba hành động.",
+     "tag": "BƯỚC 3: HÀNH ĐỘNG",
+     "text": "Mỗi bước một việc.",
+     "beats": [
+      "cụ thể",
+      "hai hay ba"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/"
+    },
+    {
+     "v": "flow",
+     "say": "Hãy nghĩ theo một đường thẳng. Lấy dữ liệu. Làm sạch nó. Đặt nó vào đúng chỗ. Mỗi bước là một node, mỗi node làm một việc nhỏ, nên bạn thấy ngay lỗi bắt đầu từ đâu.",
+     "title": "MỘT ĐƯỜNG THẲNG",
+     "nodes": [
+      "Lấy các dòng mới",
+      "Làm sạch giá trị",
+      "Ghi vào bảng tính"
+     ],
+     "caption": "Mỗi node một việc",
+     "beats": [
+      "Lấy",
+      "node"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/"
+    },
+    {
+     "v": "compare",
+     "say": "Các bước chỉ đọc là an toàn nhất. Đọc và chép không làm hại ai. Gửi đi, trả tiền và xóa thì thay đổi thế giới bên ngoài, và không phải lúc nào cũng lấy lại được. Hãy đánh dấu các bước đó ngay bây giờ.",
+     "title": "HÀNH ĐỘNG AN TOÀN HAY RỦI RO",
+     "left": {
+      "title": "An toàn",
+      "items": [
+       "Đọc một danh sách",
+       "Chép một giá trị",
+       "Ghi chú cho chính mình"
+      ]
+     },
+     "right": {
+      "title": "Rủi ro",
+      "items": [
+       "Gửi một tin nhắn",
+       "Tiêu tiền",
+       "Xóa bất cứ thứ gì"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "chỉ đọc",
+      "xóa"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/"
+    }
+   ]
+  },
+  {
+   "title": "Kiểm tra và ghi lại",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Bước bốn: kiểm tra. Một tự động hóa mà bạn không nhìn thấy thì bạn khó lòng an tâm. Sau mỗi lần chạy, bạn cần biết: nó có bắt đầu không, nó đã làm gì, và nó có xong không.",
+     "tag": "BƯỚC 4: KIỂM TRA, GHI LẠI",
+     "text": "Cái gì đã chạy? Có ổn không?",
+     "beats": [
+      "nhìn thấy",
+      "xong"
+     ],
+     "src": "https://docs.n8n.io/workflows/executions/"
+    },
+    {
+     "v": "stat",
+     "say": "Trong n8n, một lần chạy của quy trình gọi là một execution. Tài liệu định nghĩa nó là một lần chạy đơn lẻ, và danh sách execution cho thấy từng lần.",
+     "value": "LẦN CHẠY",
+     "label": "một lần chạy của một quy trình",
+     "beats": [
+      "lần chạy",
+      "một lần chạy"
+     ],
+     "src": "https://docs.n8n.io/glossary/"
+    },
+    {
+     "v": "points",
+     "say": "Vậy hãy ghi lại những gì đã chạy. Với mỗi lần, ghi lúc bắt đầu, kết thúc ra sao, và đã đụng tới bao nhiêu mục. Danh sách execution của n8n cho xem các lần chạy của một quy trình hoặc của tất cả.",
+     "title": "NÊN GHI GÌ",
+     "items": [
+      "Lúc bắt đầu",
+      "Kết thúc ra sao",
+      "Đã đụng tới bao nhiêu mục",
+      "Đã thay đổi gì"
+     ],
+     "beats": [
+      "bắt đầu",
+      "kết thúc"
+     ],
+     "src": "https://docs.n8n.io/workflows/executions/"
+    },
+    {
+     "v": "flow",
+     "say": "Khi nó lỗi, bạn muốn được báo. Trong n8n có thể đặt một quy trình báo lỗi. Nó bắt đầu bằng Error Trigger, và một quy trình báo lỗi có thể phục vụ nhiều quy trình. Cách dùng phổ biến là gửi cảnh báo.",
+     "title": "KHI NÓ LỖI",
+     "nodes": [
+      "Một lần chạy lỗi",
+      "Báo lỗi bắt đầu",
+      "Bạn nhận cảnh báo"
+     ],
+     "caption": "Theo tài liệu n8n",
+     "beats": [
+      "lỗi",
+      "cảnh báo"
+     ],
+     "src": "https://docs.n8n.io/flow-logic/error-handling/"
+    }
+   ]
+  },
+  {
+   "title": "Dữ liệu giả",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Bước năm: thử với dữ liệu giả. Đừng bao giờ hướng một tự động hóa mới vào khách hàng thật hay tiền thật. Hãy làm vài dòng giả trước, kèm các trường hợp lạ như giá trị trống hoặc một cái tên rất dài.",
+     "tag": "BƯỚC 5: DỮ LIỆU GIẢ",
+     "text": "Làm dòng giả trước.",
+     "beats": [
+      "giả",
+      "trống"
+     ],
+     "src": "https://docs.n8n.io/data/data-pinning/"
+    },
+    {
+     "v": "stat",
+     "say": "n8n có tính năng cho việc này, gọi là ghim dữ liệu. Nó lưu đầu ra của một node để các lần chạy sau dùng lại thay vì lấy dữ liệu mới, và tránh tốn giới hạn của dịch vụ bên ngoài.",
+     "value": "GHIM LẠI",
+     "label": "dùng lại dữ liệu đã lưu khi đang xây",
+     "beats": [
+      "ghim",
+      "giới hạn"
+     ],
+     "src": "https://docs.n8n.io/data/data-pinning/"
+    },
+    {
+     "v": "terminal",
+     "say": "Đây là minh họa một tệp thử giả. Ba dòng giả, trong đó một dòng cố tình hỏng. Chạy quy trình, rồi đọc kết quả trước khi lại gần dữ liệu thật. Mong đợi hai dòng được ghi và một dòng bị gắn cờ.",
+     "title": "MỘT LẦN THỬ GIẢ",
+     "nodes": [
+      "Dòng giả",
+      "Chạy",
+      "Đọc kết quả"
+     ],
+     "caption": "Dữ liệu bịa",
+     "beats": [
+      "dòng",
+      "gắn cờ"
+     ],
+     "term": {
+      "title": "minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "dòng thử: an, (trống), an"
+       },
+       {
+        "out": "mong đợi: ghi 2, gắn cờ 1"
+       }
+      ]
+     },
+     "src": "https://docs.n8n.io/data/data-pinning/"
+    },
+    {
+     "v": "compare",
+     "say": "Chạy thử và chạy thật khác nhau. Trong n8n, chạy thủ công là lần bạn tự bấm từ trình soạn thảo. Chạy thật bắt đầu khi trigger kích hoạt trên một quy trình đã xuất bản. Hãy thử bằng tay trước.",
+     "title": "THỬ HAY CHẠY THẬT",
+     "left": {
+      "title": "Chạy thủ công",
+      "items": [
+       "Bạn tự bấm nút",
+       "Cho phép dữ liệu ghim",
+       "Lặp lại an toàn"
+      ]
+     },
+     "right": {
+      "title": "Chạy thật",
+      "items": [
+       "Trigger kích hoạt",
+       "Bỏ qua dữ liệu ghim",
+       "Tác động thật"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "thủ công",
+      "chạy thật"
+     ],
+     "src": "https://docs.n8n.io/glossary/"
+    }
+   ]
+  },
+  {
+   "title": "Con người gật đầu",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Bước sáu: một con người gật đầu. Mọi việc gửi đi, tiêu tiền hay xóa nên chờ một người, nhất là lúc đầu. Hướng dẫn duyệt của n8n cho công cụ AI cũng khuyên: bắt đầu với duyệt bật, rồi giảm dần khi đã tin cậy.",
+     "tag": "BƯỚC 6: NGƯỜI GẬT ĐẦU",
+     "text": "Gửi, tiêu, xóa: hỏi trước.",
+     "beats": [
+      "người",
+      "tin cậy"
+     ],
+     "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+    },
+    {
+     "v": "flow",
+     "say": "Theo hướng dẫn đó, việc duyệt chạy như sau. Quy trình tạm dừng. Một yêu cầu gửi tới một người, cho thấy việc sắp làm. Người đó chấp nhận hoặc từ chối. Nếu từ chối, hành động bị hủy.",
+     "title": "VÒNG DUYỆT",
+     "nodes": [
+      "Quy trình tạm dừng",
+      "Người xem trước",
+      "Chấp nhận hoặc từ chối"
+     ],
+     "caption": "Từ chối nghĩa là hủy",
+     "beats": [
+      "tạm dừng",
+      "từ chối"
+     ],
+     "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+    },
+    {
+     "v": "points",
+     "say": "Bước nào cần duyệt? Gửi tin cho người khác. Tiêu bất cứ thứ gì. Xóa hoặc ghi đè dữ liệu. Đổi ai được truy cập. Nếu bạn còn do dự, hãy thêm bước duyệt.",
+     "title": "HỎI NGƯỜI TRƯỚC",
+     "items": [
+      "Gửi cho người khác",
+      "Tiêu bất cứ thứ gì",
+      "Xóa hoặc ghi đè",
+      "Đổi quyền truy cập"
+     ],
+     "beats": [
+      "Gửi",
+      "Xóa"
+     ],
+     "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+    }
+   ]
+  },
+  {
+   "title": "Đi sâu hơn",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Giờ nhìn sâu hơn vào chỗ hay hỏng. Ba cái bẫy bắt gặp phần lớn người mới: thử trên dữ liệu thật, lỗi âm thầm, và cho tự động hóa nhiều quyền hơn việc cần.",
+     "lines": [
+      "ĐI SÂU HƠN:",
+      "3 CÁI BẪY"
+     ],
+     "tag": "DÀNH CHO NGƯỜI CÓ KINH NGHIỆM",
+     "src": "https://docs.n8n.io/glossary/",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Bẫy một: dữ liệu ghim che mất thay đổi. Tài liệu nói quy trình chạy thật bỏ qua dữ liệu ghim và lấy dữ liệu mới mỗi lần. Vậy một bài thử qua được trên dữ liệu ghim vẫn có thể hỏng khi chạy thật. Hãy bỏ ghim và thử lại với mẫu thật nhỏ, chỉ đọc.",
+     "title": "BẪY 1: DỮ LIỆU GHIM",
+     "items": [
+      "Dữ liệu ghim qua bài thử",
+      "Chạy thật bỏ qua nó",
+      "Bỏ ghim, thử lại, chỉ đọc"
+     ],
+     "beats": [
+      "bỏ qua",
+      "bỏ ghim"
+     ],
+     "src": "https://docs.n8n.io/glossary/",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Bẫy hai: thử lại không phải là sửa. n8n có cài đặt Retry On Fail chạy lại node đến khi thành công, và On Error để dừng hoặc tiếp tục. Thử lại một lần đọc thì ổn. Thử lại một lần gửi có thể gửi hai lần. Đó là suy luận của chúng tôi, hãy chọn theo từng bước.",
+     "title": "THỬ LẠI HAY DỪNG",
+     "left": {
+      "title": "Thử lại thì ổn",
+      "items": [
+       "Đọc một danh sách",
+       "Lấy một trang",
+       "Kiểm tra trạng thái"
+      ]
+     },
+     "right": {
+      "title": "Thử lại rủi ro",
+      "items": [
+       "Gửi một tin nhắn",
+       "Tạo một bản ghi",
+       "Trả một khoản tiền"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Thử lại",
+      "gửi hai lần"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Bẫy ba: quá nhiều quyền. Credential là thông tin xác thực đã lưu, cho phép một node vào một dịch vụ. Hãy cấp cho mỗi quy trình quyền hẹp nhất đủ làm việc, và đừng dán bí mật vào ghi chú hay khung chat.",
+     "title": "QUYỀN TỐI THIỂU",
+     "nodes": [
+      "Gọi tên việc",
+      "Quyền vừa đủ",
+      "Giấu bí mật"
+     ],
+     "caption": "Quyền hẹp nhất đủ dùng",
+     "beats": [
+      "credential",
+      "bí mật"
+     ],
+     "src": "https://docs.n8n.io/glossary/",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Tóm tắt",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Tóm lại. Chọn một việc nhỏ. Chọn một cú kích hoạt. Thêm một hành động. Thêm bước kiểm tra có ghi lại lần chạy. Thử với dữ liệu giả. Và nhờ một người duyệt trước mọi việc gửi đi, tiêu tiền hay xóa.",
+     "title": "TÓM TẮT",
+     "items": [
+      "Chọn một việc nhỏ",
+      "Chọn một cú kích hoạt",
+      "Thêm hành động, kiểm tra",
+      "Thử bằng dữ liệu giả",
+      "Người duyệt việc rủi ro"
+     ],
+     "beats": [
+      "việc nhỏ",
+      "dữ liệu giả"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "flow",
+     "say": "Bài tập hôm nay rất nhỏ. Hãy thử ngay: viết một việc nhàm chán thành một câu, khi việc này xảy ra, làm việc kia, báo kết quả cho tôi. Chưa cần xây gì. Chỉ cần đánh dấu bước nào rủi ro.",
+     "title": "LÀM NGAY HÔM NAY",
+     "nodes": [
+      "Viết một câu",
+      "Đánh dấu rủi ro",
+      "Thêm người duyệt"
+     ],
+     "caption": "Mười phút là đủ",
+     "beats": [
+      "một câu",
+      "rủi ro"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "points",
+     "say": "Vậy một việc nhàm chán, ba phần: cú kích hoạt, hành động, và bước kiểm tra. Thế là đủ để bắt đầu, và bắt đầu an toàn. Hãy thử ngay hôm nay. Lần sau, cách nhận ra lừa đảo do AI tạo ra.",
+     "title": "MỘT VIỆC, BA PHẦN",
+     "items": [
+      "Kích hoạt: cái khởi động",
+      "Hành động: cái làm việc",
+      "Kiểm tra: chuyện đã xảy ra"
+     ],
+     "beats": [
+      "một việc",
+      "ba phần"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    }
+   ]
+  }
+ ],
+ "format": "mini_project",
+ "value_types": [
+  "runnable_code",
+  "decision_framework",
+  "checklist",
+  "comparison_table",
+  "pitfalls"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Ví dụ ghi là bịa hoặc giả định chỉ để minh họa.",
+ "sources": [
+  {
+   "url": "https://docs.n8n.io/workflows/",
+   "verified": "2026-12-06",
+   "claim": "Quy trình là tập hợp các node nối với nhau để tự động hóa một việc; bắt đầu khi điều kiện kích hoạt xảy ra"
+  },
+  {
+   "url": "https://docs.n8n.io/glossary/",
+   "verified": "2026-12-06",
+   "claim": "Thuật ngữ: execution là một lần chạy; trigger node khởi động quy trình; credential là thông tin xác thực đã lưu; pinned data bị bỏ qua khi chạy thật; chạy thủ công và chạy thật"
+  },
+  {
+   "url": "https://docs.n8n.io/workflows/executions/",
+   "verified": "2026-12-06",
+   "claim": "Hai kiểu chạy (thủ công, thật); lịch, webhook và polling là các cách kích hoạt; danh sách execution của từng quy trình hoặc tất cả"
+  },
+  {
+   "url": "https://docs.n8n.io/data/data-pinning/",
+   "verified": "2026-12-06",
+   "claim": "Ghim dữ liệu lưu đầu ra của node để dùng lại khi phát triển, tránh tốn giới hạn của dịch vụ ngoài; không dùng khi chạy thật; có thể tự dựng dữ liệu giả"
+  },
+  {
+   "url": "https://docs.n8n.io/flow-logic/error-handling/",
+   "verified": "2026-12-06",
+   "claim": "Quy trình báo lỗi bắt đầu bằng Error Trigger, một quy trình báo lỗi dùng cho nhiều quy trình, ví dụ gửi cảnh báo; node Stop and Error"
+  },
+  {
+   "url": "https://docs.n8n.io/workflows/components/nodes/",
+   "verified": "2026-12-06",
+   "claim": "Node là khối xây dựng; trigger bắt đầu khi có sự kiện; mọi quy trình chạy thật cần ít nhất một trigger; action là thao tác cụ thể; cài đặt Retry On Fail và On Error"
+  },
+  {
+   "url": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+   "verified": "2026-12-06",
+   "claim": "Duyệt của con người trước khi công cụ AI chạy: quy trình tạm dừng, người duyệt thấy thao tác và chấp nhận hoặc từ chối; nên dùng cho thao tác không hoàn tác được; bắt đầu bằng duyệt bật, giảm dần khi tin cậy"
+  }
+ ],
+ "native_review": false
+}

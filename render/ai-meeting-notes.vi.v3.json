@@ -1,0 +1,222 @@
+{
+ "outro": {
+  "takeaway": "Hỏi trước khi AI nghe.",
+  "action": "Viết câu mở đầu cho họp tới.",
+  "next": "Chọn mô hình AI"
+ },
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 14",
+ "title": "AI nghe họp: ai đã đồng ý?",
+ "steps": [
+  "NGHE",
+  "HỎI",
+  "KIỂM",
+  "GỬI"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI đang nghe họp.",
+    "Ai đã đồng ý?"
+   ],
+   "say": "Ai đã đồng ý cho AI nghe? Đừng mặc định.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "HỎI TRƯỚC",
+   "sub": "rồi mới cho AI nghe",
+   "say": "Hãy hỏi trước khi AI nghe.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Nói ngay từ đầu: tôi muốn dùng AI ghi chú. Ai phản đối không?",
+   "sub": "Câu gợi ý của chúng tôi",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+   "caption": "NÓI THÀNH TIẾNG",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Tôi muốn dùng AI ghi chú."
+     },
+     {
+      "out": "Có ai phản đối không? ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "KHOẢNG 11",
+   "label": "bang của Mỹ cần mọi bên đồng ý",
+   "sub": "Luật khác nhau theo nơi, không phải tư vấn pháp lý",
+   "say": "Ở Mỹ, khoảng 11 bang cần mọi bên đồng ý. Luật khác nhau theo nơi.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "AI CÓ THỂ THAY MỌI NGƯỜI?",
+   "sub": "Không, họ phải tự nói",
+   "say": "AI có thể thay mọi người nói có không? Không. Chưa chắc thì theo quy tắc chặt hơn.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "4 BƯỚC",
+   "items": [
+    "Hỏi mọi người trước",
+    "Nhắc có người và hạn",
+    "Đối chiếu bản chép lời",
+    "Chỉ chia sẻ điều đã đồng ý"
+   ],
+   "sub": "Bước 1",
+   "say": "Một: hỏi mọi người trước.",
+   "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "4 BƯỚC",
+   "items": [
+    "Hỏi mọi người trước",
+    "Nhắc có người và hạn",
+    "Đối chiếu bản chép lời",
+    "Chỉ chia sẻ điều đã đồng ý"
+   ],
+   "sub": "Bước 2",
+   "say": "Hai: nhắc có người và hạn.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Ba: đối chiếu. Ví dụ bịa: ghi chú nói thứ Sáu, bản chép lời không có ngày.",
+   "sub": "Ví dụ bịa để minh họa",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "GHI CHÚ SAI NGÀY",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Ghi chú: hạn thứ Sáu"
+     },
+     {
+      "out": "Bản chép lời: không nói ngày ✗"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "4 BƯỚC",
+   "items": [
+    "Hỏi mọi người trước",
+    "Nhắc có người và hạn",
+    "Đối chiếu bản chép lời",
+    "Chỉ chia sẻ điều đã đồng ý"
+   ],
+   "sub": "Bước 3",
+   "say": "Ba: đối chiếu bản chép lời.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 4,
+   "title": "4 BƯỚC",
+   "items": [
+    "Hỏi mọi người trước",
+    "Nhắc có người và hạn",
+    "Đối chiếu bản chép lời",
+    "Chỉ chia sẻ điều đã đồng ý"
+   ],
+   "sub": "Bước 4",
+   "say": "Bốn: chỉ chia sẻ điều đã đồng ý.",
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "TÓM TẮT",
+   "items": [
+    "Hỏi trước",
+    "Nhắc rõ",
+    "Đối chiếu",
+    "Chia sẻ có chọn lọc"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại: hỏi, nhắc, kiểm, chia sẻ.",
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "LÀM NGAY",
+   "hint": "Viết câu mở đầu cho cuộc họp tới",
+   "sub": "Tập sau: chọn mô hình AI",
+   "say": "Vậy ai đã đồng ý cho AI nghe? Hãy làm ngay: hỏi trước, trong cuộc họp tới.",
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "runnable_code",
+  "checklist",
+  "pitfalls"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Ví dụ ghi là bịa hoặc giả định chỉ để minh họa. Đây không phải tư vấn pháp lý; luật khác nhau theo từng nơi.",
+ "sources": [
+  {
+   "url": "https://www.law.cornell.edu/uscode/text/18/2511",
+   "verified": "2026-12-06",
+   "claim": "Luật liên bang Mỹ 18 U.S.C. 2511(2)(d): không trái luật nếu người ghi là một bên của cuộc trò chuyện hoặc có sự đồng ý trước của một bên, trừ khi nhằm mục đích phạm pháp hoặc gây hại"
+  },
+  {
+   "url": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+   "verified": "2026-12-06",
+   "claim": "Hướng dẫn ghi âm của Ủy ban Báo chí: luật liên bang cần sự đồng ý của ít nhất một bên; khoảng 11 bang chủ yếu yêu cầu mọi bên đồng ý; cuộc gọi giữa nhiều bang nên theo luật chặt hơn; tòa án không thống nhất luật nơi nào áp dụng"
+  },
+  {
+   "url": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+   "verified": "2026-12-06",
+   "claim": "Hướng dẫn cho cơ quan bang Georgia: công cụ AI tạo sinh dùng thường xuyên cần được cho phép trước, cấm dùng công cụ ghi chú AI trong họp video của bang, bản ghi và bản chép lời thành hồ sơ công và chịu quy định lưu trữ, AI chỉ bổ sung cho phán đoán của con người"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "Hướng dẫn viết lời nhắc: kiểm tra bằng đồng nghiệp ít ngữ cảnh, đặt tài liệu dài lên đầu, bọc từng phần trong thẻ riêng, yêu cầu trích dẫn trước"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Hướng dẫn giảm ảo giác: cho phép nói không biết, trích dẫn nguyên văn, rút lại ý không có trích dẫn, chạy nhiều lần để so sánh, vẫn phải kiểm tra thông tin quan trọng"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}

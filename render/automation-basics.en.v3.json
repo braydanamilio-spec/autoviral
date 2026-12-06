@@ -1,0 +1,208 @@
+{
+ "outro": {
+  "takeaway": "One task, three parts, a human check.",
+  "action": "Write one task as a sentence today.",
+  "next": "AI-made scams"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 14",
+ "title": "Automate one boring task, safely",
+ "steps": [
+  "TASK",
+  "PARTS",
+  "SAFE",
+  "RECAP"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "One boring task?",
+    "Just 3 parts."
+   ],
+   "say": "One boring task? Just 3 parts.",
+   "src": "https://docs.n8n.io/workflows/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "CHECK",
+   "sub": "not just run it",
+   "say": "Automate it, then check it.",
+   "src": "https://docs.n8n.io/workflows/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Start small. Every Monday, copy new answers into a sheet.",
+   "sub": "A made-up example",
+   "src": "https://docs.n8n.io/workflows/",
+   "caption": "THE TASK",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "when: every Monday"
+     },
+     {
+      "out": "do: copy new rows ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "1+",
+   "label": "trigger to run on its own",
+   "sub": "The official docs",
+   "say": "Every production workflow needs at least one trigger.",
+   "src": "https://docs.n8n.io/workflows/components/nodes/"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 1,
+   "title": "3 PARTS",
+   "items": [
+    "Trigger: what starts it",
+    "Action: what it does",
+    "Check: what happened"
+   ],
+   "sub": "Part 1",
+   "say": "One: a trigger starts it.",
+   "src": "https://docs.n8n.io/workflows/components/nodes/"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 2,
+   "title": "3 PARTS",
+   "items": [
+    "Trigger: what starts it",
+    "Action: what it does",
+    "Check: what happened"
+   ],
+   "sub": "Part 2",
+   "say": "Two: an action does the job.",
+   "src": "https://docs.n8n.io/workflows/components/nodes/"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Test with fake data first, so a mistake costs nothing. Pinned data is for testing only, live runs ignore it.",
+   "sub": "A made-up example",
+   "src": "https://docs.n8n.io/data/data-pinning/",
+   "caption": "FAKE DATA",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "test: fake rows only"
+     },
+     {
+      "out": "real data untouched ✓"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 3,
+   "title": "3 PARTS",
+   "items": [
+    "Trigger: what starts it",
+    "Action: what it does",
+    "Check: what happened"
+   ],
+   "sub": "Part 3",
+   "say": "Three: a check says what ran.",
+   "src": "https://docs.n8n.io/workflows/executions/",
+   "layer": "expert"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "SEND, SPEND, DELETE?",
+   "sub": "Ask a person first",
+   "say": "And sending, spending or deleting? Ask a person first.",
+   "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 3,
+   "title": "RECAP",
+   "items": [
+    "One small task",
+    "Trigger, action, check",
+    "A human OKs risky steps"
+   ],
+   "sub": "Recap",
+   "say": "In short: one small task, three parts, one human check.",
+   "src": "https://docs.n8n.io/workflows/"
+  },
+  {
+   "v": "next",
+   "step": 3,
+   "title": "TRY THIS",
+   "hint": "Write one boring task as a sentence",
+   "sub": "Next: AI-made scams",
+   "say": "So that boring task, what are its three parts? Try it: write it as one sentence.",
+   "src": "https://docs.n8n.io/workflows/"
+  }
+ ],
+ "format": "mini_project",
+ "value_types": [
+  "runnable_code",
+  "checklist",
+  "pitfalls"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Examples marked made-up or assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://docs.n8n.io/workflows/",
+   "verified": "2026-12-06",
+   "claim": "A workflow is a collection of nodes connected together to automate a process; it begins when a trigger condition occurs"
+  },
+  {
+   "url": "https://docs.n8n.io/glossary/",
+   "verified": "2026-12-06",
+   "claim": "Glossary: execution is a single run; trigger node starts a workflow; credential is stored authentication details; pinned data is ignored in production; manual vs production execution"
+  },
+  {
+   "url": "https://docs.n8n.io/workflows/executions/",
+   "verified": "2026-12-06",
+   "claim": "Two execution modes (manual, production); schedule, webhook and polling triggers; executions lists per workflow or for all workflows"
+  },
+  {
+   "url": "https://docs.n8n.io/data/data-pinning/",
+   "verified": "2026-12-06",
+   "claim": "Data pinning saves a node's output for reuse during development, avoids consuming external resource limits; not available in production; mock data can be built with Code or Edit Fields nodes"
+  },
+  {
+   "url": "https://docs.n8n.io/flow-logic/error-handling/",
+   "verified": "2026-12-06",
+   "claim": "Error workflow starts with an Error Trigger, one error workflow can serve several workflows, example alerts; Stop and Error node"
+  },
+  {
+   "url": "https://docs.n8n.io/workflows/components/nodes/",
+   "verified": "2026-12-06",
+   "claim": "Nodes are building blocks; triggers start on events; all production workflows need at least one trigger; actions are specific operations; Retry On Fail and On Error settings"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}
