@@ -8,7 +8,7 @@ category: agents-tools
 tags: token mỗi giây|độ trễ LLM|streaming
 tagkeys: tokens-per-second|latency|streaming
 flow: Chọn một endpoint>Cố định prompt và max tokens>Đo token đầu tiên>Đo phần còn lại>Lấy trung vị 5 lần chạy
-glance: Hai con số=TTFT và tốc độ sinh|Cách đếm tốt nhất=trường usage của máy chủ|Lần chạy của chúng tôi=chỉ kiểm bộ đo, không đo mô hình
+glance: Hai con số=TTFT và tốc độ sinh|Cách đếm tốt nhất=trường usage của máy chủ|Lần chạy của chúng tôi=chỉ kiểm tra bộ đo, không đo mô hình
 anchors: token mỗi giây LLM|thời gian ra token đầu tiên|đo tốc độ LLM|script đo tokens per second
 sources: Claude: giảm độ trễ (TTFT)|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency;;Claude: streaming messages|https://platform.claude.com/docs/en/build-with-claude/streaming;;Ollama API: generate|https://docs.ollama.com/api/generate;;Ollama: tương thích OpenAI|https://docs.ollama.com/api/openai-compatibility;;OpenAI API: create chat completion|https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create;;Bảng giá Claude API (fast mode)|https://platform.claude.com/docs/en/about-claude/pricing
 related: local-llm, tokens, choosing-an-ai-model, llm-eval
@@ -23,7 +23,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; new original guide reviewed by a separate AI agent (original piece, independently reviewed by a separate AI agent with sources re-fetched)
 ---
 
-Bạn hỏi hai mô hình cùng một câu. Mô hình A im lặng hai giây rồi tuôn chữ ào ào. Mô hình B trả lời ngay nhưng chữ hiện ra chậm như gõ phím một ngón. Vậy cái nào nhanh hơn? Câu trả lời tuỳ bạn cần gì, và một con số "token mỗi giây" duy nhất che mất điều đó.
+Bạn hỏi hai mô hình cùng một câu. Mô hình A im lặng hai giây rồi tuôn chữ ào ào. Mô hình B trả lời ngay nhưng chữ hiện ra chậm như gõ phím một ngón. Vậy cái nào nhanh hơn? Câu trả lời tùy bạn cần gì, và một con số "token mỗi giây" duy nhất che mất điều đó.
 
 Bài này tách con số ấy thành hai phần mà người dùng thật sự cảm nhận được. Sau đó là một script Python chỉ dùng thư viện chuẩn, đo cả hai phần trên bất kỳ endpoint nào có streaming: mô hình chạy trên máy bằng [Ollama](@guide:local-llm), một máy chủ kiểu OpenAI, hoặc Claude API. Bạn tự chạy trên máy của mình. Chúng tôi chỉ đưa phương pháp, không đưa bảng xếp hạng tốc độ.
 
@@ -36,7 +36,7 @@ Mô hình viết câu trả lời từng [token](@guide:tokens) một. Khi bật
 
 Còn một con số dễ lấy nhưng dễ hiểu sai: **tốc độ trọn gói**, tức tổng token chia tổng thời gian. Nó trộn hai phần trên. Một câu trả lời ngắn mà khởi động chậm sẽ trông rất tệ theo con số này, dù sinh chữ nhanh.
 
-Phần nào quan trọng tuỳ vào việc bạn làm:
+Phần nào quan trọng tùy vào việc bạn làm:
 
 | Việc của bạn | Nhìn vào | Vì sao |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ Nếu không có số token nào được gửi về, script chuyển sang đế
 
 ## Script đo
 
-Lưu thành `tps.py`. Chỉ dùng thư viện chuẩn. Khoá API lấy từ biến môi trường, không gõ trên dòng lệnh, để nó không nằm lại trong lịch sử shell. Xem thêm bài [lưu API key an toàn](@guide:api-key-safety).
+Lưu thành `tps.py`. Chỉ dùng thư viện chuẩn. Khóa API lấy từ biến môi trường, không gõ trên dòng lệnh, để nó không nằm lại trong lịch sử shell. Xem thêm bài [lưu API key an toàn](@guide:api-key-safety).
 
 ```python
 import argparse, json, os, statistics, sys, time, urllib.request
@@ -168,7 +168,7 @@ Cách nó đo, nói đơn giản:
 3. Tốc độ sinh là số token sau token đầu, chia cho khoảng thời gian từ chữ đầu đến chữ cuối. Vì thế mới có `n - 1`.
 4. Mặc định chạy 5 lần và in trung vị. Một lần chạy nói lên rất ít.
 
-## Lần kiểm bộ đo của chúng tôi (không phải đo mô hình)
+## Lần kiểm tra bộ đo của chúng tôi (không phải đo mô hình)
 
 Môi trường viết bài này không gọi được mô hình nào, và còn chặn việc mở cổng mạng cục bộ, nên chúng tôi không dựng được máy chủ HTTP giả. Thay vào đó, chúng tôi đưa cho `measure()` một stream giả ngay trong cùng tiến trình. Nó chờ đúng 0,30 giây, rồi gửi 21 mảnh, dự định cách nhau 20 ms, cho cả ba định dạng. Cách này kiểm tra bộ phân tích và đồng hồ. **Nó không nói gì về tốc độ của bất kỳ mô hình nào.**
 
@@ -204,7 +204,7 @@ for fmt in ("openai", "claude", "ollama"):
           f"harness {'PASS' if ok else 'FAIL'}")
 ```
 
-Kết quả của chúng tôi (macOS 26.5.2, Python 3.15.2, ngày 06/12/2026). Mỗi lần chạy, số của bạn sẽ lệch một chút:
+Kết quả của chúng tôi (macOS 26.5.2, Python 3.15.2, ngày 2026-12-06). Mỗi lần chạy, số của bạn sẽ lệch một chút:
 
 ```text
 openai  TTFT 0.301 s  21 tokens  decode 43.1/s  real gap 23.2 ms  harness PASS
@@ -216,7 +216,7 @@ TTFT khớp với 0,30 giây đã định. Tốc độ sinh ra khoảng 43 mỗi
 
 ## Chạy với endpoint thật
 
-Phần gọi mạng bên dưới chưa được chạy ở đây vì môi trường viết bài không có mô hình hay khoá API. Đây là lệnh để bạn chạy trên máy mình. Thay tên mô hình bằng mô hình bạn thật sự có.
+Phần gọi mạng bên dưới chưa được chạy ở đây vì môi trường viết bài không có mô hình hay API key. Đây là lệnh để bạn chạy trên máy mình. Thay tên mô hình bằng mô hình bạn thật sự có.
 
 ```sh
 # Local Ollama, native API
@@ -229,7 +229,7 @@ python3 tps.py --format openai --url http://127.0.0.1:11434/v1/chat/completions 
 python3 tps.py --format claude --url https://api.anthropic.com/v1/messages --model claude-haiku-5-5
 ```
 
-Giá trị `anthropic-version` trong script là giá trị hiện trên các trang tài liệu của Anthropic ngày 06/12/2026. Nếu API từ chối, hãy chép giá trị mới nhất từ [trang streaming](https://platform.claude.com/docs/en/build-with-claude/streaming). Thêm một điểm cần để ý với dòng lệnh Claude: trang giảm độ trễ của Anthropic chạy Claude Haiku 5.5 với tham số `effort` và chừa chỗ trong `max_tokens` cho phần suy nghĩ, nên một phần ngân sách 400 token có thể bị phần suy nghĩ dùng mất. Đọc mục token ẩn bên dưới trước khi tin tốc độ sinh của nó.
+Giá trị `anthropic-version` trong script là giá trị hiện trên các trang tài liệu của Anthropic ngày 2026-12-06. Nếu API từ chối, hãy chép giá trị mới nhất từ [trang streaming](https://platform.claude.com/docs/en/build-with-claude/streaming). Thêm một điểm cần để ý với dòng lệnh Claude: trang giảm độ trễ của Anthropic chạy Claude Haiku 5.5 với tham số `effort` và chừa chỗ trong `max_tokens` cho phần suy nghĩ, nên một phần ngân sách 400 token có thể bị phần suy nghĩ dùng mất. Đọc mục token ẩn bên dưới trước khi tin tốc độ sinh của nó.
 
 Năm quy tắc cho một phép đo công bằng:
 
@@ -237,7 +237,7 @@ Năm quy tắc cho một phép đo công bằng:
 - Với mô hình chạy trên máy, bỏ lần chạy đầu. Ollama báo riêng `load_duration`, tức thời gian nạp mô hình, và lần chạy "nguội" đầu tiên phải trả khoản này.
 - Yêu cầu câu trả lời dài ít nhất 200 đến 400 token, để khoảng sinh chữ đủ dài mà đo.
 - Nếu đo API trên mây, chạy vào cùng khung giờ, vì dịch vụ dùng chung có giờ cao điểm.
-- Ghi ngày, mô hình, máy và thiết lập cạnh con số. Một con số tốc độ thiếu những thứ đó thì không ai kiểm lại được.
+- Ghi ngày, mô hình, máy và thiết lập cạnh con số. Một con số tốc độ thiếu những thứ đó thì không ai kiểm tra lại được.
 
 ## Đi sâu hơn
 
@@ -247,7 +247,7 @@ Năm quy tắc cho một phép đo công bằng:
 
 **Đo phía máy khách mới là con số thật với người dùng.** `eval_count / eval_duration` của Ollama được đo bên trong máy chủ, nên bỏ qua mạng và code của bạn. Nó hữu ích để so phần cứng. Con số phía máy khách từ script này mới là thứ người dùng ứng dụng của bạn phải chờ. Nếu được, hãy báo cả hai và ghi rõ cái nào là cái nào.
 
-**Trả tiền để nhanh hơn.** Một số nhà cung cấp bán tốc độ cao hơn. [Bảng giá](https://platform.claude.com/docs/en/about-claude/pricing) của Anthropic, xem ngày 06/12/2026, mô tả fast mode với "up to 2.5x higher output tokens per second" (tối đa gấp 2,5 lần số token đầu ra mỗi giây) với giá cao hơn, cho một số mô hình. "Tối đa" là trần của nhà cung cấp, không phải lời hứa cho prompt của bạn. Đo bằng script này trước khi trả tiền.
+**Trả tiền để nhanh hơn.** Một số nhà cung cấp bán tốc độ cao hơn. [Bảng giá](https://platform.claude.com/docs/en/about-claude/pricing) của Anthropic, xem ngày 2026-12-06, mô tả fast mode với "up to 2.5x higher output tokens per second" (tối đa gấp 2,5 lần số token đầu ra mỗi giây) với giá cao hơn, cho một số mô hình. "Tối đa" là trần của nhà cung cấp, không phải lời hứa cho prompt của bạn. Đo bằng script này trước khi trả tiền.
 
 **Ý kiến của chúng tôi.** Chọn mô hình theo chất lượng trước, rồi mới xét tốc độ. Một mô hình nhanh gấp đôi nhưng nửa số lần phải hỏi lại thì thực tế chậm hơn. Hãy làm một bộ câu hỏi nhỏ như trong bài [kiểm thử câu trả lời AI](@guide:llm-eval), rồi đo thời gian trên đúng những câu bạn chấm điểm. Khi phân vân giữa các mô hình, bài [chọn mô hình AI](@guide:choosing-an-ai-model) bàn các đánh đổi khác.
 
@@ -257,9 +257,9 @@ Năm quy tắc cho một phép đo công bằng:
 - **Lỗi nằm trong stream trả mã 200.** Claude API có thể gửi sự kiện `error` sau khi stream đã bắt đầu. Script ném lỗi đó ra chứ không báo một tốc độ giả. Lỗi HTTP xảy ra trước stream, như 401 hay 429, sẽ dừng script kèm traceback; xem bài [lỗi 429](@guide:rate-limit-429) để thử lại đúng cách.
 - **Giới hạn tốc độ và tải chung.** Tốc độ trên mây thay đổi theo tải mà bạn không thấy. Coi trung vị của một ngày là một mẫu, không phải đặc tính cố định của mô hình.
 - **Không dùng cho lời gọi không streaming.** Không có streaming thì không có token đầu tiên để đo, chỉ có tổng thời gian.
-- **Không áp dụng cho ứng dụng chat.** Trang web và app điện thoại có thêm các lớp riêng. Script này đo API, không đo app ChatGPT hay app Claude.
+- **Không áp dụng cho ứng dụng chat.** Trang web và app điện thọai có thêm các lớp riêng. Script này đo API, không đo app ChatGPT hay app Claude.
 
-**Nguồn (kiểm tra ngày 06/12/2026)**
+**Nguồn (kiểm tra ngày 2026-12-06)**
 
 - Anthropic: [Reducing latency](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency), [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming), [Pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 - Ollama: [Generate API](https://docs.ollama.com/api/generate), [OpenAI compatibility](https://docs.ollama.com/api/openai-compatibility)

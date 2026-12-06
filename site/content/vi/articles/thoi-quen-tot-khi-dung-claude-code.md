@@ -13,7 +13,7 @@ anchors: thói quen tốt khi dùng Claude Code|Claude Code best practice|cách 
 sources: Claude Code - Best practices|https://code.claude.com/docs/en/best-practices;;Claude Code - Quản lý chi phí|https://code.claude.com/docs/en/costs;;Claude Code - Commands|https://code.claude.com/docs/en/commands;;Claude Code - CLI reference|https://code.claude.com/docs/en/cli-reference;;Claude Code - Overview|https://code.claude.com/docs/en/overview
 related: claude-code, claude-md-project-setup, claude-api-errors-and-cost, claude-code-vs-codex-copilot, context, agent-cost
 level: Trung cấp
-value: Đối chiếu từng phần trang best practices chính thức với các bài sẵn có, thêm script soát CLAUDE.md bằng thư viện chuẩn có kết quả chạy thật, và bảng lệnh đã so với tài liệu CLI ngày 6/12/2026.
+value: Đối chiếu từng phần trang best practices chính thức với các bài sẵn có, thêm script soát CLAUDE.md bằng thư viện chuẩn có kết quả chạy thật, và bảng lệnh đã so với tài liệu CLI ngày 2026-12-06.
 format: myth-vs-fact
 opening: quote-from-docs
 date: 2027-03-18
@@ -24,7 +24,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 ---
 Trang [best practices](https://code.claude.com/docs/en/best-practices) của Anthropic mở đầu bằng một ý đáng để bạn đọc lại mọi mẹo cũ: trong đa số trường hợp, câu lệnh đơn giản đầu tiên ở một phiên mới "already does the right thing", tức là đã làm đúng. Vậy mà nhiều người vẫn gõ "think hard", viết IMPORTANT in hoa, và dán nguyên cây thư mục vào `CLAUDE.md`. Những thói quen đó từng hợp lý. Tài liệu hiện nay nói vài cái trong số đó tốn token mà ít tác dụng.
 
-Bài này chia thói quen thành hai nhóm giữ và bỏ, chỉ dựa trên tài liệu chính thức xem ngày 6/12/2026. Bài không nhắc lại phần cơ bản. Cài đặt và buổi đầu tiên có trong [Claude Code cho người mới](@guide:claude-code). Sửa từng dòng `CLAUDE.md` có trong bài [mổ xẻ CLAUDE.md](@guide:claude-md-project-setup). Ở đây là lớp phía trên: thói quen, lệnh và cách xem token đi đâu.
+Bài này chia thói quen thành hai nhóm giữ và bỏ, chỉ dựa trên tài liệu chính thức xem ngày 2026-12-06. Bài không nhắc lại phần cơ bản. Cài đặt và buổi đầu tiên có trong [Claude Code cho người mới](@guide:claude-code). Sửa từng dòng `CLAUDE.md` có trong bài [mổ xẻ CLAUDE.md](@guide:claude-md-project-setup). Ở đây là lớp phía trên: thói quen, lệnh và cách xem token đi đâu.
 
 ## Huyền thoại và sự thật: bảy thói quen nên bỏ
 
@@ -136,11 +136,11 @@ Soát tệp của bạn bằng `python3 lint.py CLAUDE.md`. Các mẫu tìm ki�
 - **`/insights`**. Tạo báo cáo HTML về cách bạn làm việc qua các phiên gần đây trên máy này. Lệnh này cũng tốn token.
 - **Cấp tổ chức.** Người dùng API xem chi tiêu ở trang Cost trong Console; quản trị viên Team và Enterprise dùng báo cáo chi tiêu trong org analytics.
 
-Có hai giới hạn. Số liệu theo gói là ước lượng từ lịch sử trên máy, nên lượt dùng ở máy khác hay trên claude.ai không được tính. Và con số USD là ước tính, không phải hoá đơn.
+Có hai giới hạn. Số liệu theo gói là ước lượng từ lịch sử trên máy, nên lượt dùng ở máy khác hay trên claude.ai không được tính. Và con số USD là ước tính, không phải hóa đơn.
 
 ## Danh sách lệnh, đã đối chiếu tài liệu
 
-Chúng tôi muốn kiểm từng lệnh bằng `claude --help`. Nhưng CLI không được cài trong sandbox nơi viết bài này:
+Chúng tôi muốn kiểm tra từng lệnh bằng `claude --help`. Nhưng CLI không được cài trong sandbox nơi viết bài này:
 
 ```sh
 command -v claude || echo "claude: not installed in this sandbox"
@@ -150,7 +150,7 @@ command -v claude || echo "claude: not installed in this sandbox"
 claude: not installed in this sandbox
 ```
 
-Vì vậy mỗi dòng dưới đây được đối chiếu với [CLI reference](https://code.claude.com/docs/en/cli-reference) và [trang lệnh](https://code.claude.com/docs/en/commands) chính thức ngày 6/12/2026. Hãy chạy `claude --help` trên máy bạn để xác nhận, vì mỗi phiên bản có thể khác.
+Vì vậy mỗi dòng dưới đây được đối chiếu với [CLI reference](https://code.claude.com/docs/en/cli-reference) và [trang lệnh](https://code.claude.com/docs/en/commands) chính thức ngày 2026-12-06. Hãy chạy `claude --help` trên máy bạn để xác nhận, vì mỗi phiên bản có thể khác.
 
 | Lệnh | Tác dụng (theo tài liệu) |
 | --- | --- |
@@ -174,18 +174,18 @@ Vì vậy mỗi dòng dưới đây được đối chiếu với [CLI reference
 
 **Mặc định.** Theo tài liệu, phiên mới chạy Claude Opus 5.5 ở effort medium trên đa số gói, tự giao việc cho subagent khi thấy cần, và tự nén khi hội thoại dài ra. Tăng effort khi sửa lỗi trong mã bạn không viết hoặc test chập chờn. Giảm khi trao đổi nhanh qua lại. Tài liệu cảnh báo mức `max` hay nghĩ quá nhiều với việc thường.
 
-**Vì sao phiên dài tốn hơn.** Mỗi yêu cầu gửi lại cả hội thoại, nên một phiên còn giữ ba việc cũ sẽ đọc lại chúng ở mọi lượt của việc thứ tư. Phần đọc lại được giảm giá khi [prompt cache](@guide:caching) còn ấm. Tài liệu ghi cache sống khoảng một giờ với gói thuê bao và năm phút với khoá API. `/clear` không tốn gì, còn `/compact` tự nó là một yêu cầu lớn. Cơ chế chi tiết có trong bài [cửa sổ ngữ cảnh](@guide:context).
+**Vì sao phiên dài tốn hơn.** Mỗi yêu cầu gửi lại cả hội thoại, nên một phiên còn giữ ba việc cũ sẽ đọc lại chúng ở mọi lượt của việc thứ tư. Phần đọc lại được giảm giá khi [prompt cache](@guide:caching) còn ấm. Tài liệu ghi cache sống khoảng một giờ với gói thuê bao và năm phút với API key. `/clear` không tốn gì, còn `/compact` tự nó là một yêu cầu lớn. Cơ chế chi tiết có trong bài [cửa sổ ngữ cảnh](@guide:context).
 
 **Giới hạn cứng hơn lời nói mạnh.** Nếu một dòng trong `CLAUDE.md` vẫn bị bỏ qua sau khi đã nhấn mạnh, tài liệu nói nó nên chuyển thành hook. Deny rule giữ hiệu lực ở mọi chế độ quyền, kể cả auto. Quy tắc khớp với lệnh gọi công cụ chứ không khớp ý định: chặn đọc `.env` không ngăn được một script tự mở tệp đó. Bật sandbox nếu cần giới hạn ở cấp hệ điều hành.
 
-**Trước khi để Claude chạy một mình**, tài liệu đặt năm câu hỏi: nó có biết thế nào là xong, có tự kiểm được không, được đụng vào đâu, cái gì dừng nó, và ai duyệt kết quả. Ý kiến của chúng tôi: nếu câu thứ tư bạn không trả lời bằng một con số (`--max-turns 20`, một giới hạn chi tiêu), đừng để nó chạy qua đêm.
+**Trước khi để Claude chạy một mình**, tài liệu đặt năm câu hỏi: nó có biết thế nào là xong, có tự kiểm tra được không, được đụng vào đâu, cái gì dừng nó, và ai duyệt kết quả. Ý kiến của chúng tôi: nếu câu thứ tư bạn không trả lời bằng một con số (`--max-turns 20`, một giới hạn chi tiêu), đừng để nó chạy qua đêm.
 
 ## Bẫy thường gặp và khi nào bài này không áp dụng
 
 - **Chép mẹo cũ.** Lời khuyên từ thời mô hình trước có thể giờ chỉ phí token. Xem ngày của mọi mẹo, kể cả mẹo của chúng tôi.
 - **Ép luật quá nhiều.** Tài liệu cảnh báo hook và deny rule nào cũng có lúc chặn nhầm. Có tới bốn mươi luật thì phần lớn chỉ là sở thích.
 - **Tin chữ "xong".** Đòi lệnh đã chạy và kết quả. Checkpoint không theo dõi tệp chỉ bị lệnh Bash sửa, nên vẫn cần git.
-- **Đọc `/usage` như hoá đơn.** Đó là ước tính trên máy. Trang gói hoặc Console mới là số chính thức.
+- **Đọc `/usage` như hóa đơn.** Đó là ước tính trên máy. Trang gói hoặc Console mới là số chính thức.
 - **Managed settings.** Ở công ty, chính sách của quản trị viên có thể ghi đè cài đặt của bạn, và auto mode có thể bị tắt. Khi đó một phần bài này không áp dụng.
 - **Giao diện khác.** Ứng dụng desktop, web và IDE dùng chung lõi, nhưng vài lệnh khác nhau. Xem tài liệu cho giao diện bạn dùng.
 

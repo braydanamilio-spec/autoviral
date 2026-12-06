@@ -2,18 +2,18 @@
 id: system-vs-user-prompt
 title: System prompt và user prompt: cùng một đoạn chat trong ba API
 seo_title: System prompt và user prompt: API Claude, OpenAI, Gemini
-description: System prompt và user prompt nằm ở đâu trong API Claude, OpenAI và Gemini, đặt cạnh nhau, kèm script Python chạy được để kiểm thứ tự vai trò.
+description: System prompt và user prompt nằm ở đâu trong API Claude, OpenAI và Gemini, đặt cạnh nhau, kèm script Python chạy được để kiểm tra thứ tự vai trò.
 order: 247
 category: prompting
 tags: system prompt|API|viết prompt
 tagkeys: system-prompt|api|prompting
-flow: Tách quy tắc khỏi yêu cầu>Chọn đúng ô trong API>Dựng mảng messages>Kiểm thứ tự vai trò>Thêm quy tắc giữa chừng
+flow: Tách quy tắc khỏi yêu cầu>Chọn đúng ô trong API>Dựng mảng messages>Kiểm tra thứ tự vai trò>Thêm quy tắc giữa chừng
 glance: System prompt=quy tắc của bạn, mọi lượt|User prompt=yêu cầu lần này|Dạng API=khác nhau theo hãng
 anchors: system prompt và user prompt khác nhau|system prompt trong API|developer message là gì|system instruction Gemini
 sources: Claude API: Messages reference|https://platform.claude.com/docs/en/api/messages;;Claude: mid-conversation system messages|https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages;;Claude: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI API reference: Chat Completions|https://developers.openai.com/api/reference/resources/chat;;OpenAI: text generation guide|https://developers.openai.com/api/docs/guides/text;;Gemini API reference: generateContent|https://aistudio.google.com/api-reference/generate-content;;Gemini API: text generation|https://aistudio.google.com/docs/text-generation
 related: system-prompts, prompts, caching, prompt-injection, what-is-api
 level: Trung cấp
-value: Một đoạn hội thoại viết theo đúng định dạng request của ba nhà cung cấp, lấy từ tài liệu của chính họ ngày 6/12/2026, script kiểm thứ tự vai trò bằng thư viện chuẩn có kết quả thật, và quy tắc đặt chỉ dẫn thêm vào giữa cuộc chat.
+value: Một đoạn hội thoại viết theo đúng định dạng request của ba nhà cung cấp, lấy từ tài liệu của chính họ ngày 2026-12-06, script kiểm tra thứ tự vai trò bằng thư viện chuẩn có kết quả thật, và quy tắc đặt chỉ dẫn thêm vào giữa cuộc chat.
 format: head-to-head
 opening: mistake
 date: 2027-03-17
@@ -23,7 +23,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; new original guide reviewed by a separate AI agent (original piece, independently reviewed by a separate AI agent with sources re-fetched)
 ---
 
-Một lỗi rất hay gặp: bot chăm sóc khách hàng đã chạy ngon với một nhà cung cấp, bạn chép request sang nhà khác, đổi URL và khóa API, rồi chờ câu trả lời y như cũ. Kết quả là bot quên quy tắc, hoặc request bị từ chối. Câu chữ không sai. **Ô chứa** mới sai. Mỗi API đặt quy tắc cố định của bạn (system prompt) và câu hỏi của người dùng (user prompt) ở một chỗ khác nhau.
+Một lỗi rất hay gặp: bot chăm sóc khách hàng đã chạy ngon với một nhà cung cấp, bạn chép request sang nhà khác, đổi URL và API key, rồi chờ câu trả lời y như cũ. Kết quả là bot quên quy tắc, hoặc request bị từ chối. Câu chữ không sai. **Ô chứa** mới sai. Mỗi API đặt quy tắc cố định của bạn (system prompt) và câu hỏi của người dùng (user prompt) ở một chỗ khác nhau.
 
 Nếu bạn cần phần nền trước, tức system prompt là gì và viết sao cho tốt, hãy đọc [bài mổ xẻ system prompt](@guide:system-prompts). Bài này đi tiếp từ chỗ đó: hình dạng JSON chính xác trong ba API, thứ tự vai trò mỗi bên chờ đợi, và nên đặt một quy tắc thêm vào giữa chừng ở đâu.
 
@@ -35,7 +35,7 @@ Quy tắc dễ nhớ: thứ gì đúng cho cả cuộc chat thì vào ô system.
 
 ## Đặt cạnh nhau: mỗi phần nằm ở đâu
 
-Mọi dữ kiện dưới đây lấy từ tài liệu tham chiếu của từng nhà cung cấp, đọc ngày 6/12/2026. API thay đổi theo thời gian, nên hãy xem lại trang gốc trước khi đưa lên production.
+Mọi dữ kiện dưới đây lấy từ tài liệu tham chiếu của từng nhà cung cấp, đọc ngày 2026-12-06. API thay đổi theo thời gian, nên hãy xem lại trang gốc trước khi đưa lên production.
 
 | | Claude Messages API | OpenAI Chat Completions | Gemini generateContent |
 | --- | --- | --- | --- |
@@ -173,7 +173,7 @@ note: turn 4: moved a later system rule into systemInstruction (our choice)
 rejected: turn 3: system must follow a user turn and end the list or precede an assistant turn
 ```
 
-Đọc ba khối từ trên xuống là thấy ngay khác biệt. Claude để quy tắc đầu ở ngoài danh sách, quy tắc muộn ở trong. OpenAI để cả hai quy tắc trong danh sách, đổi tên thành `developer`. Gemini đổi `assistant` thành `model` và không có chỗ cho quy tắc muộn trong `contents`, nên script dời nó lên trên và in ghi chú. Dòng cuối là phép kiểm thứ tự: một lượt system đặt ngay sau assistant bị chặn trước khi request kịp gửi đi.
+Đọc ba khối từ trên xuống là thấy ngay khác biệt. Claude để quy tắc đầu ở ngoài danh sách, quy tắc muộn ở trong. OpenAI để cả hai quy tắc trong danh sách, đổi tên thành `developer`. Gemini đổi `assistant` thành `model` và không có chỗ cho quy tắc muộn trong `contents`, nên script dời nó lên trên và in ghi chú. Dòng cuối là phép kiểm tra thứ tự: một lượt system đặt ngay sau assistant bị chặn trước khi request kịp gửi đi.
 
 ## Quy tắc thêm giữa chừng: ba nhà, ba cách
 
@@ -194,7 +194,7 @@ rejected: turn 3: system must follow a user turn and end the list or precede an 
 - **Văn bản không tin cậy không bao giờ vào ô system.** Trang của Anthropic nói message `system` được coi là đến từ bạn, bên vận hành, còn message `user` đến từ người dùng cuối. Đặt một trang web cào về vào ô system là trao cho nó quyền của bạn. Đó đúng là kẽ hở mà [prompt injection](@guide:prompt-injection) cần.
 - **Quy tắc muộn: nối thêm, đừng viết lại.** Với Claude, dùng system message giữa cuộc hội thoại nếu mô hình hỗ trợ. Với OpenAI, thêm message `developer`. Với Gemini, chấp nhận system instruction thay đổi, hoặc nhắc lại quy tắc trong lượt user kế tiếp nếu nó chỉ cần một lần.
 
-Cái giá là thêm chút code: một hàm dựng request như trên thay vì viết JSON tay cho từng nhà. Cái được là đổi nhà cung cấp trở thành bài toán ánh xạ mà bạn kiểm được offline.
+Cái giá là thêm chút code: một hàm dựng request như trên thay vì viết JSON tay cho từng nhà. Cái được là đổi nhà cung cấp trở thành bài toán ánh xạ mà bạn kiểm tra được offline.
 
 ## Đi sâu hơn: các trường hợp biên đáng biết
 
@@ -220,7 +220,7 @@ Cái giá là thêm chút code: một hàm dựng request như trên thay vì vi
 
 ### System prompt có mạnh hơn user prompt không?
 
-Theo thiết kế thì nặng ký hơn. Hướng dẫn của OpenAI nói developer message được ưu tiên trước message của người dùng, còn Anthropic coi văn bản system là đến từ bên vận hành. Dù vậy nó vẫn chỉ là chỉ dẫn, không phải bảo đảm, nên quy tắc sống còn phải kiểm bằng code.
+Theo thiết kế thì nặng ký hơn. Hướng dẫn của OpenAI nói developer message được ưu tiên trước message của người dùng, còn Anthropic coi văn bản system là đến từ bên vận hành. Dù vậy nó vẫn chỉ là chỉ dẫn, không phải bảo đảm, nên quy tắc sống còn phải kiểm tra bằng code.
 
 ### Viết system prompt vào message user đầu tiên được không?
 

@@ -25,7 +25,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Shop online của chị Lan vừa chạy được workflow n8n đầu tiên. Giờ chị muốn thêm ba cái nữa: báo cáo doanh số mỗi giờ, kiểm tra hộp thư năm phút một lần, và một form đặt hàng gửi thẳng vào webhook. Bản dùng thử đang đếm ngược, trang giá thì ghi 2.5K, 10K. Vậy có đủ không, hay nên tự cài n8n lên máy chủ riêng?
 
-Bài này trả lời bằng phép tính, không đoán. Bạn sẽ có bảng gói lấy từ chính trang của n8n (kiểm tra ngày 6/12/2026), một script Python ngắn đếm lượt chạy đúng như tài liệu n8n mô tả, và một client nhỏ để kích hoạt webhook và đọc lịch sử chạy qua n8n API.
+Bài này trả lời bằng phép tính, không đoán. Bạn sẽ có bảng gói lấy từ chính trang của n8n (kiểm tra ngày 2026-12-06), một script Python ngắn đếm lượt chạy đúng như tài liệu n8n mô tả, và một client nhỏ để kích hoạt webhook và đọc lịch sử chạy qua n8n API.
 
 Chưa từng dùng n8n? Hãy làm một workflow theo [bài n8n cho người mới](@guide:n8n-tutorial-beginners) trước. Còn đang phân vân công cụ? Đọc [n8n, Zapier hay Make](@guide:n8n-vs-zapier-make). Bài này đi tiếp từ chỗ hai bài kia dừng lại.
 
@@ -287,7 +287,7 @@ bad key -> API returned 401: {'message': 'Unauthorized'}
 
 **Kích thước payload.** [Tài liệu Webhook node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook) ghi tối đa 16 MB. Khi tự host, `N8N_PAYLOAD_SIZE_MAX` đổi được mức này. Với tệp, hãy gửi đường link chứ đừng gửi cả tệp.
 
-**Bảo vệ webhook.** Node có Basic auth, Header auth, JWT auth, n8n User Auth và None, cùng ô "IP(s) Allowlist" trả 403 cho địa chỉ khác. Nếu bên gửi có ký request, hãy kiểm chữ ký trong workflow, như bài [webhook là gì](@guide:webhook) hướng dẫn.
+**Bảo vệ webhook.** Node có Basic auth, Header auth, JWT auth, n8n User Auth và None, cùng ô "IP(s) Allowlist" trả 403 cho địa chỉ khác. Nếu bên gửi có ký request, hãy kiểm tra chữ ký trong workflow, như bài [webhook là gì](@guide:webhook) hướng dẫn.
 
 **Giới hạn tốc độ API.** Từ n8n 2.47.0, admin có thể bật giới hạn theo từng API key. Mặc định đang tắt. Khi bật, mức mặc định là 1.200 lần đọc và 600 lần ghi mỗi 60 giây cho mọi endpoint, và 1.000 đọc, 500 ghi cho mỗi endpoint ([tài liệu rate limit](https://docs.n8n.io/connect/n8n-api/rate-limits)). Vượt mức sẽ nhận 429 kèm `Retry-After`. Cách xử lý chung có trong bài [lỗi 429 và thử lại](@guide:rate-limit-429).
 

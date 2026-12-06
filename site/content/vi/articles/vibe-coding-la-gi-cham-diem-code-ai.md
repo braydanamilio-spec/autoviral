@@ -25,13 +25,13 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Tháng 2/2025, Andrej Karpathy đặt tên cho một thói quen mới: viết code mà "forget that the code even exists", tức quên luôn là có code, cứ để AI lái. Simon Willison, người [trích lại bài đó](https://simonwillison.net/2025/Mar/19/vibe-coding/), nói gọn hơn: làm phần mềm với mô hình **mà không review code nó viết**. Đó là **vibe coding**. Nó vui, và với việc nhỏ thì chạy được. Khoảnh khắc nguy hiểm không phải lúc AI viết, mà là lúc bạn dán kết quả vào dự án thật rồi bấm chạy.
 
-Ví dụ quen thuộc: bạn nhờ chatbot viết script tải dữ liệu đơn hàng từ API về Excel. Ba mươi dòng code hiện ra, chạy được ngay lần đầu. Trong đó có thể có khóa API viết cứng, một thư viện lạ, và không có dòng test nào. Bài này cho bạn sáu câu hỏi và một script Python **chấm điểm đoạn code mà không chạy nó**, mất khoảng hai phút mỗi đoạn. Script không làm code an toàn hơn. Nó cho biết bạn đã đủ cơ sở để chạy thử hay chưa.
+Ví dụ quen thuộc: bạn nhờ chatbot viết script tải dữ liệu đơn hàng từ API về Excel. Ba mươi dòng code hiện ra, chạy được ngay lần đầu. Trong đó có thể có API key viết cứng, một thư viện lạ, và không có dòng test nào. Bài này cho bạn sáu câu hỏi và một script Python **chấm điểm đoạn code mà không chạy nó**, mất khoảng hai phút mỗi đoạn. Script không làm code an toàn hơn. Nó cho biết bạn đã đủ cơ sở để chạy thử hay chưa.
 
 ## Vibe coding khác gì lập trình có AI hỗ trợ?
 
 Khác biệt không nằm ở công cụ, mà ở việc bạn làm sau đó. Willison phân định rõ: nếu bạn review, test và giải thích được code, thì phần việc của mô hình là "immaterial", không còn quan trọng. Đó là lập trình bình thường. Còn nhận code mà không đọc thì là vibe coding.
 
-Vibe coding ổn khi rủi ro thấp; lời khuyên của Willison là giữ nó cho các dự án ít hệ trọng. Ông cũng kể những chỗ dễ bị cắn: lộ khóa API, dữ liệu riêng rời khỏi máy, hóa đơn API không có trần. Quan điểm của chúng tôi: cứ vibe coding, nhưng đặt một cổng chặn giữa "chatbot vừa viết" và "nó chạy trên máy tôi, với khóa của tôi". Bài này là cổng chặn cho **một đoạn code**. Với thay đổi chạm nhiều tệp, hãy dùng [quy trình review code AI viết](@guide:review-ai-code) dựa trên diff.
+Vibe coding ổn khi rủi ro thấp; lời khuyên của Willison là giữ nó cho các dự án ít hệ trọng. Ông cũng kể những chỗ dễ bị cắn: lộ API key, dữ liệu riêng rời khỏi máy, hóa đơn API không có trần. Quan điểm của chúng tôi: cứ vibe coding, nhưng đặt một cổng chặn giữa "chatbot vừa viết" và "nó chạy trên máy tôi, với khóa của tôi". Bài này là cổng chặn cho **một đoạn code**. Với thay đổi chạm nhiều tệp, hãy dùng [quy trình review code AI viết](@guide:review-ai-code) dựa trên diff.
 
 ## Sáu câu hỏi trước khi tin
 

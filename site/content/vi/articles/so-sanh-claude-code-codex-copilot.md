@@ -2,7 +2,7 @@
 id: claude-code-vs-codex-copilot
 title: So sánh Claude Code, Codex và GitHub Copilot theo tài liệu gốc
 seo_title: So sánh Claude Code, Codex và Copilot: chọn cái nào?
-description: So sánh Claude Code, OpenAI Codex và GitHub Copilot chỉ dựa trên tài liệu và trang giá của chính hãng (xem ngày 6/12/2026), kèm script Python giúp chọn.
+description: So sánh Claude Code, OpenAI Codex và GitHub Copilot chỉ dựa trên tài liệu và trang giá của chính hãng (xem ngày 2026-12-06), kèm script Python giúp chọn.
 order: 248
 category: agents-tools
 tags: Claude Code|code với AI|so sánh
@@ -13,7 +13,7 @@ anchors: so sánh Claude Code|Claude Code hay Codex|Claude Code hay GitHub Copil
 sources: Claude Code - Overview|https://code.claude.com/docs/en/overview;;Claude - Bảng giá|https://claude.com/pricing;;Claude Code - Quản lý chi phí|https://code.claude.com/docs/en/costs;;OpenAI Codex - Tài liệu|https://learn.chatgpt.com/docs;;OpenAI Codex - Bảng giá|https://learn.chatgpt.com/docs/pricing;;Codex CLI|https://learn.chatgpt.com/docs/codex/cli;;GitHub Copilot - Các gói|https://github.com/features/copilot/plans;;GitHub Docs - Các gói Copilot|https://docs.github.com/en/copilot/get-started/plans;;GitHub Docs - Copilot cloud agent|https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent;;GitHub Docs - Cài Copilot CLI|https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli
 related: chatgpt-vs-claude-coding, claude-code, ai-changelog-2026-12, claude-code-best-practices, review-ai-code
 level: Trung cấp
-value: Bảng so sánh chỉ lấy từ tài liệu và trang giá của ba hãng (truy cập ngày 6/12/2026) và một script Python sửa được để xếp hạng theo hoàn cảnh của bạn.
+value: Bảng so sánh chỉ lấy từ tài liệu và trang giá của ba hãng (truy cập ngày 2026-12-06) và một script Python sửa được để xếp hạng theo hoàn cảnh của bạn.
 format: decision-tree
 opening: question
 date: 2027-03-19
@@ -22,7 +22,7 @@ verified: 2026-12-06
 code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; new original guide reviewed by a separate AI agent (original piece, independently reviewed by a separate AI agent with sources re-fetched)
 ---
-Nhóm bạn ba người, đang trả tiền ChatGPT, sếp hỏi: "Có nên chuyển sang Claude Code hay mua GitHub Copilot không?" Tìm trên mạng, bạn gặp toàn bảng xếp hạng, video demo và cảm nhận cá nhân. Bài này không dùng thứ nào trong số đó. Mọi thông tin bên dưới lấy từ tài liệu và trang giá của chính ba hãng, chúng tôi truy cập ngày 6/12/2026. Cuối bài có một script ngắn để bạn tự xếp hạng theo hoàn cảnh của mình.
+Nhóm bạn ba người, đang trả tiền ChatGPT, sếp hỏi: "Có nên chuyển sang Claude Code hay mua GitHub Copilot không?" Tìm trên mạng, bạn gặp toàn bảng xếp hạng, video demo và cảm nhận cá nhân. Bài này không dùng thứ nào trong số đó. Mọi thông tin bên dưới lấy từ tài liệu và trang giá của chính ba hãng, chúng tôi truy cập ngày 2026-12-06. Cuối bài có một script ngắn để bạn tự xếp hạng theo hoàn cảnh của mình.
 
 Chúng tôi không chấm chất lượng mã do từng công cụ viết. Chuyện đó phụ thuộc ngôn ngữ, dự án của bạn và phiên bản mô hình đang chạy tháng này. Muốn tự thử chất lượng trên lỗi thật, xem bài [ChatGPT hay Claude để lập trình](@guide:chatgpt-vs-claude-coding). Bài này lo nửa còn lại của quyết định: giá, gói, công cụ chạy ở đâu và được phép đụng vào những gì.
 
@@ -34,7 +34,7 @@ Chúng tôi không chấm chất lượng mã do từng công cụ viết. Chuy�
 
 Cả ba đều có thể làm việc như một [AI agent](@guide:agents): đọc tệp, chạy lệnh, lặp lại cho tới khi việc trông như đã xong. Khác biệt quan trọng với người mua nằm trong bảng dưới.
 
-## Bảng quyết định (chỉ từ trang của hãng, xem ngày 6/12/2026)
+## Bảng quyết định (chỉ từ trang của hãng, xem ngày 2026-12-06)
 
 Giá tính bằng USD mỗi người mỗi tháng, chưa gồm thuế. Cả ba hãng đều nói giá và gói có thể đổi, nên hãy xem lại trang của hãng trước khi mua. Thanh toán bằng thẻ quốc tế có thể phát sinh phí từ ngân hàng của bạn; phần đó nằm ngoài bảng.
 
@@ -46,7 +46,7 @@ Giá tính bằng USD mỗi người mỗi tháng, chưa gồm thuế. Cả ba h
 | Ghế cho nhóm | Team Standard 20 USD trả năm / 25 USD trả tháng; Premium 100 / 125 USD | Business 20 USD/người trả năm (từ 2 người), 25 USD trả tháng | Business 19 USD mỗi ghế được cấp |
 | Doanh nghiệp | 20 USD/ghế cộng phí dùng theo giá API, trả năm, tối thiểu 20 ghế | Liên hệ bộ phận bán hàng | 39 USD mỗi ghế, thiết kế cho GitHub Enterprise Cloud |
 | Cách giới hạn lượt dùng | Giới hạn theo 5 giờ và theo tuần trên gói trả phí | Plus, Business: ước tính theo mỗi 5 giờ, có thể thêm giới hạn tuần; Pro: không giới hạn 5 giờ | AI credits mỗi tháng (1 credit = 0,01 USD): Pro 1.500, Pro+ 7.000, Max 20.000, Business 1.900, Enterprise 3.900 |
-| Trả theo token thay vì gói | Tài khoản Claude Console (API), hoặc Amazon Bedrock, Google Cloud, Microsoft Foundry | Khoá API: tính giá API riêng, không trừ vào hạn mức ChatGPT | CLI dùng được nhà cung cấp mô hình của riêng bạn |
+| Trả theo token thay vì gói | Tài khoản Claude Console (API), hoặc Amazon Bedrock, Google Cloud, Microsoft Foundry | Khóa API: tính giá API riêng, không trừ vào hạn mức ChatGPT | CLI dùng được nhà cung cấp mô hình của riêng bạn |
 | Agent chạy trên đám mây | Phiên trên web, GitHub Actions, tác vụ hẹn giờ trên cloud | Codex Cloud | Copilot in the cloud; không có ở gói Free |
 | Tệp chỉ dẫn dự án | `CLAUDE.md` (đọc được `AGENTS.md`) | `AGENTS.md` (lệnh `/init` của CLI tạo ra) | Tệp custom instructions cấp kho mã và cấp cá nhân |
 
@@ -134,9 +134,9 @@ Hãy đọc lý do, đừng chỉ nhìn điểm. Ở ví dụ này nhóm đã tr
 
 ## Đi sâu hơn: những gì giá niêm yết không nói
 
-**Gói thuê bao và tính tiền theo API.** Claude Code chạy được bằng gói thuê bao hoặc bằng API trả theo token. [Trang chi phí](https://code.claude.com/docs/en/costs) của Anthropic cho biết ở các doanh nghiệp, trung bình khoảng 13 USD mỗi lập trình viên mỗi ngày làm việc và 150 đến 250 USD mỗi tháng, với 90% người dùng dưới 30 USD mỗi ngày. Đó là số của hãng về khách hàng của hãng, không phải cam kết cho bạn. Muốn tự ước tính hoá đơn API, dùng bài [chi phí chạy AI agent](@guide:agent-cost).
+**Gói thuê bao và tính tiền theo API.** Claude Code chạy được bằng gói thuê bao hoặc bằng API trả theo token. [Trang chi phí](https://code.claude.com/docs/en/costs) của Anthropic cho biết ở các doanh nghiệp, trung bình khoảng 13 USD mỗi lập trình viên mỗi ngày làm việc và 150 đến 250 USD mỗi tháng, với 90% người dùng dưới 30 USD mỗi ngày. Đó là số của hãng về khách hàng của hãng, không phải cam kết cho bạn. Muốn tự ước tính hóa đơn API, dùng bài [chi phí chạy AI agent](@guide:agent-cost).
 
-**Codex dùng khoá API là một hoá đơn riêng.** [Bảng giá Codex](https://learn.chatgpt.com/docs/pricing) ghi phiên dùng khoá API tính theo giá API, không trừ vào hạn mức ChatGPT. Gói ChatGPT rẻ và khoá API là hai ngân sách khác nhau.
+**Codex dùng API key là một hóa đơn riêng.** [Bảng giá Codex](https://learn.chatgpt.com/docs/pricing) ghi phiên dùng API key tính theo giá API, không trừ vào hạn mức ChatGPT. Gói ChatGPT rẻ và API key là hai ngân sách khác nhau.
 
 **Credit của Copilot là tiền thật.** Một AI credit bằng 0,01 USD, và trang CLI nói credit bị trừ theo số token được xử lý. Cửa sổ ngữ cảnh lớn hơn và mức suy luận cao hơn tốn nhiều hơn. Tài nguyên tính toán của cloud agent lấy từ hạn mức GitHub Actions riêng.
 
@@ -165,7 +165,7 @@ Có. Bảng giá Codex ghi Codex có trong ChatGPT Free, Go, Plus, Pro, Business
 
 ### GitHub Copilot có dùng được Claude hay Codex không?
 
-Trang các gói của GitHub ghi agent bên thứ ba, nêu tên Claude và Codex, là tính năng Preview có trong Copilot Pro+ và Max. Với gói Pro, các trang của GitHub nói ngược nhau (xem ngày 6/12/2026), nên hãy kiểm tra trang hiện tại trước khi trông vào nó.
+Trang các gói của GitHub ghi agent bên thứ ba, nêu tên Claude và Codex, là tính năng Preview có trong Copilot Pro+ và Max. Với gói Pro, các trang của GitHub nói ngược nhau (xem ngày 2026-12-06), nên hãy kiểm tra trang hiện tại trước khi trông vào nó.
 
 ### Người mới nên chọn cái nào?
 

@@ -1,21 +1,21 @@
 ---
 id: gemini-beginner-guide
 title: Gemini là gì? Cách dùng Gemini cho người mới bắt đầu
-description: Gemini là gì và dùng thế nào cho người mới? Thử bằng tài khoản miễn phí qua các việc hằng ngày: hỏi đáp, tóm tắt, viết, học, kèm lưu ý về giới hạn.
+description: Hướng dẫn Gemini cho người mới với các việc hằng ngày trên tài khoản miễn phí: viết, tệp, Gems và giới hạn, kèm mẹo thực tế để kiểm tra câu trả lời.
 date: 2026-12-31
 publish_at: 2026-12-31T01:00
 order: 117
 category: basics
 tags: Gemini|người mới|tài khoản miễn phí
 tagkeys: gemini|beginners|free-account
-flow: Đăng nhập Google>Thử việc hằng ngày>Tải tệp lên>Kiểm tra kết quả>Chọn việc hợp nhất
-glance: Là gì=Trợ lý AI của Google, dùng với tài khoản Google|Thử miễn phí=Hỏi đáp, tóm tắt, viết, tải tệp (giới hạn đổi theo thời gian)|Cần nhớ=Kiểm chứng thông tin và đọc cài đặt dữ liệu
+flow: Đăng nhập>Thử việc hằng ngày>Thêm tệp>Tạo một Gem>Kiểm tra câu trả lời
+glance: Hợp nhất với=Viết hằng ngày và ứng dụng Google|Cần có=Một tài khoản Google|Lưu ý=Kiểm tra dữ kiện và giới hạn
 anchors: Gemini là gì|cách dùng Gemini|Gemini cho người mới|hướng dẫn Gemini|dùng Gemini miễn phí
-sources: Gemini - Các gói và tính năng|https://gemini.google/plans/;;Gemini Apps Help - Dùng Gemini Apps trên máy tính (có chat tạm thời)|https://support.google.com/gemini/answer/13275745;;Gemini API Docs|https://aistudio.google.com/docs;;Google Help - Gemini Apps|https://support.google.com/gemini
-related: compare, context, markdown-for-ai, chatgpt-vs-claude-coding, best-free-ai-tools
+sources: Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;Use Gems in Gemini Apps|https://support.google.com/gemini/answer/15146780;;File upload limits in Gemini Apps|https://support.google.com/gemini/answer/14903178;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
+related: compare, context, markdown-for-ai, best-free-ai-tools, chatgpt-vs-claude-coding
 level: Người mới bắt đầu
 verified: 2026-12-02
-value: Cách thử song song dùng lại được để so Gemini với trợ lý khác trên chính việc của bạn, quy trình kiểm chứng câu trả lời của AI, và quy tắc dễ nhớ về những gì không bao giờ nên dán vào chatbot.
+value: Bản đồ dễ hiểu về giới hạn của tài khoản Gemini miễn phí và việc Gems chuyển thành skills, một prompt hỏi về tệp để sao chép dùng ngay, và quy trình kiểm tra số liệu, trích dẫn trước khi tin.
 format: qa-interview
 opening: definition-contrast
 ---
@@ -27,7 +27,7 @@ Phần còn lại là một buổi hỏi đáp, gồm những câu mà một đ�
 ## Những câu cơ bản
 
 **H: Gemini thật ra làm được gì?**
-Theo [trang trợ giúp Gemini Apps](https://support.google.com/gemini/answer/13275745), nó giúp lên ý tưởng, soạn dàn ý và email, tóm tắt các chủ đề phức tạp và lập kế hoạch. Bạn gõ hoặc nói yêu cầu, nó trả lời bằng văn bản, kế hoạch, mã hoặc nội dung khác. Bạn có thể dùng trên trình duyệt (gemini.google.com), ứng dụng điện thoại và một số sản phẩm Google có tích hợp.
+Theo [trang trợ giúp Gemini Apps](https://support.google.com/gemini/answer/13275745), nó giúp lên ý tưởng, soạn dàn ý và email, tóm tắt các chủ đề phức tạp và lập kế hoạch. Bạn gõ hoặc nói yêu cầu, nó trả lời bằng văn bản, kế hoạch, mã hoặc nội dung khác.
 
 **H: Tôi đang nói chuyện với mô hình nào?**
 Cũng trang đó cho biết Gemini tự chọn mô hình cho từng yêu cầu, và người đã đăng nhập có thể tự đổi mô hình.
@@ -36,7 +36,7 @@ Cũng trang đó cho biết Gemini tự chọn mô hình cho từng yêu cầu, 
 Không nên tin mù quáng. Nó dự đoán đoạn văn có vẻ hữu ích chứ không tra cứu sự thật, nên có thể nói rất tự tin mà vẫn sai. Chính trang trợ giúp của Google nhắc người dùng kiểm tra lại câu trả lời và đừng dựa vào nó để lấy lời khuyên chuyên môn.
 
 **H: Tôi có cần tài khoản không?**
-Nếu muốn làm gì hơn ngoài chat bằng chữ, thì có. Trang trợ giúp nói người chưa đăng nhập chủ yếu chỉ chat bằng chữ được; tải tệp, Gems, lịch sử chat và cá nhân hóa đều cần đăng nhập. Tính năng còn khác nhau theo quốc gia, độ tuổi và gói, nên màn hình của bạn có thể không giống ảnh chụp trên mạng. Xem [trang các gói của Gemini](https://gemini.google/plans/) để biết gói hiện hành.
+Nếu muốn làm gì hơn ngoài chat bằng chữ, thì có. Trang trợ giúp nói người chưa đăng nhập chủ yếu chỉ chat bằng chữ được; tải tệp, Gems, lịch sử chat và cá nhân hóa đều cần đăng nhập. Tính năng còn khác nhau theo quốc gia, độ tuổi và gói, nên màn hình của bạn có thể không giống ảnh chụp trên mạng.
 
 ## Nên thử gì đầu tiên
 
@@ -68,7 +68,7 @@ Hãy hỏi câu hẹp trước, ví dụ "liệt kê các hạn chót trong tài
 Trang trợ giúp nói Gemini tạo được tệp ở nhiều định dạng như Docs, Sheets, PDF, DOCX và CSV, và phần lớn có thể tải xuống hoặc xuất sang Google Drive. Bạn có dùng được tính năng này hay không còn tùy tài khoản và gói của bạn.
 
 **H: Có gì tuyệt đối không nên tải lên?**
-Mật khẩu, số thẻ, giấy tờ tùy thân và dữ liệu riêng tư của người khác, trừ khi bạn đã kiểm tra cài đặt quyền riêng tư và điều khoản. Với việc cần kín đáo, [trang trợ giúp](https://support.google.com/gemini/answer/13275745) cho biết có chế độ chat tạm thời không hiện trong hoạt động Gemini Apps; ở chế độ đó bạn cũng không dùng được Gems hay cá nhân hóa, và nó không phải là bảo đảm tuyệt đối.
+Thông tin bí mật, và dữ liệu riêng tư của người khác, trừ khi bạn đã kiểm tra cài đặt quyền riêng tư và điều khoản.
 
 ## Gems và một thay đổi cần biết
 
@@ -87,18 +87,11 @@ Có ba mẫu để bắt đầu. Trợ lý trau chuốt email: "Viết lại b�
 Ba bước. Xin nguồn rồi mở ra xem; nếu nguồn không tồn tại hoặc không nói như vậy thì bỏ khẳng định đó. Đối chiếu số liệu, ngày tháng và trích dẫn với trang gốc. Yêu cầu nó liệt kê những điều nó không chắc trước khi bạn dựa vào câu trả lời. Bài [AI bịa thông tin](@guide:hallucination) giải thích vì sao lỗi xảy ra. Với sức khỏe, pháp lý, tiền bạc, hãy dùng nguồn chính thức và hỏi người có chuyên môn; [Khung quản lý rủi ro AI của NIST](https://www.nist.gov/itl/ai-risk-management-framework) là tài liệu tham khảo công khai, miễn phí về rủi ro.
 
 **H: Gemini, ChatGPT hay Claude?**
-Ba trợ lý này có nhiều điểm giống nhau, khác nhau về phong cách và liên tục thay đổi. Gemini tiện nếu bạn vốn dùng các ứng dụng Google hằng ngày. Hãy chạy cùng ba việc thật trên hai trợ lý rồi so sánh; bài [chọn ChatGPT, Claude hay Gemini](@guide:compare) chỉ cách làm. Cho lập trình, xem [ChatGPT và Claude cho lập trình](@guide:chatgpt-vs-claude-coding); muốn thử không tốn tiền, xem [danh sách công cụ AI miễn phí](@guide:best-free-ai-tools). Lập trình viên có thể xem thêm [tài liệu Gemini API](https://aistudio.google.com/docs); ứng dụng Gemini và API là hai nơi với giới hạn và điều khoản khác nhau.
+Ba trợ lý này có nhiều điểm giống nhau, khác nhau về phong cách và liên tục thay đổi. Gemini tiện nếu bạn vốn dùng các ứng dụng Google hằng ngày. Hãy chạy cùng ba việc thật trên hai trợ lý rồi so sánh; bài [chọn ChatGPT, Claude hay Gemini](@guide:compare) chỉ cách làm. Cho lập trình, xem [ChatGPT và Claude cho lập trình](@guide:chatgpt-vs-claude-coding); muốn thử không tốn tiền, xem [danh sách công cụ AI miễn phí](@guide:best-free-ai-tools).
 
-## Đi sâu hơn: tự chạy bài kiểm tra, và khi nào Gemini không phải lựa chọn phù hợp
+## Đi sâu hơn: mẫu prompt hỏi về tệp, và khi nào Gemini không phải lựa chọn phù hợp
 
-Đọc so sánh của người khác không có giá trị bằng tự chạy một bài thử nhỏ trên công việc của chính bạn, mất khoảng mười lăm phút:
-
-1. Chọn ba việc thật bạn làm hằng tuần: soạn email, tóm tắt một tài liệu, lập kế hoạch.
-2. Viết mỗi việc thành một prompt theo khung: bối cảnh, nhiệm vụ, ràng buộc, dữ liệu thật. Dùng nguyên văn prompt đó cho mọi công cụ.
-3. Chạy trên Gemini và một trợ lý khác, mỗi lần mở một cuộc chat mới để ngữ cảnh cũ không ảnh hưởng.
-4. Chấm từ 0 đến 2 điểm cho bốn tiêu chí: đúng sự thật, tiếng Việt tự nhiên, đúng định dạng, và mức độ bạn phải sửa. Ghi lại ngày chạy.
-
-Khi kết quả có vẻ sai, đừng chỉ hỏi lại "chắc chưa?". Phần lớn câu trả lời tệ về tài liệu đến từ câu hỏi mơ hồ, nên hãy dùng mẫu sau để buộc nó đưa bằng chứng. Dán mẫu sau khi đính kèm tệp (thay phần trong ngoặc nhọn):
+Phần lớn câu trả lời tệ về tài liệu đến từ câu hỏi mơ hồ. Mẫu sau buộc nó đưa bằng chứng. Dán mẫu sau khi đính kèm tệp và thay phần trong ngoặc nhọn.
 
 ```text
 Chỉ dùng tệp đính kèm. Câu hỏi: <câu hỏi của bạn>.
@@ -107,20 +100,20 @@ Nếu tệp không nói, trả lời "không có trong tệp". Không đoán.
 Cuối cùng, liệt kê những chỗ bạn không chắc.
 ```
 
-Hãy thử mẫu này bằng một câu bạn đã biết đáp án, để xem nó có thừa nhận khi tệp không đề cập hay không. Mô hình tự đánh giá độ chắc chắn không hoàn hảo, nên danh sách những chỗ không chắc chỉ cho bạn biết nên kiểm tra chỗ nào trước.
+Hãy thử mẫu này bằng một câu bạn đã biết đáp án, để xem nó có thừa nhận khi tệp không đề cập hay không.
 
 | Tình huống | Lựa chọn tốt hơn | Lý do |
 | --- | --- | --- |
 | Soạn hoặc viết lại văn bản mà đằng nào bạn cũng sẽ chỉnh | Gemini với tài khoản miễn phí | Rủi ro thấp, phản hồi nhanh |
 | Tệp của bạn vốn nằm trong Drive hoặc Docs | Gemini | Đỡ phải chép qua lại |
-| Nhiều nguồn dài phải trích chính xác | Công cụ bám nguồn như [NotebookLM](@guide:notebooklm-guide) | Câu trả lời gắn với tệp bạn tải lên |
+| Nhiều nguồn dài phải trích chính xác | Công cụ bám nguồn như [Gemini Notebook](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/) (trước đây là NotebookLM) | Câu trả lời gắn với tệp bạn tải lên |
 | Dữ liệu riêng tư hoặc có quy định | Hỏi quy định của tổ chức trước | Tài khoản cá nhân miễn phí có thể không phải chỗ phù hợp |
 
-Những lỗi hay gặp: giới hạn khác nhau theo gói và thay đổi theo thời gian, còn giới hạn theo chu kỳ không công bố con số, nên nếu một việc dài bị dừng giữa chừng thì hãy chờ hoặc chia nhỏ. Bản tóm tắt PDF scan có thể sót những chữ bị mờ, nên hãy kiểm tra ngẫu nhiên ba dữ kiện. Với việc không liên quan, hãy mở cuộc chat mới để ngữ cảnh cũ không lẫn vào. Và hãy xem tài khoản đang lưu những gì trong phần cá nhân hóa của cài đặt Google.
+Những lỗi hay gặp: giới hạn khác nhau theo gói và thay đổi theo thời gian, còn giới hạn theo chu kỳ không công bố con số, nên nếu một việc dài bị dừng giữa chừng thì hãy chờ hoặc chia nhỏ. Bản tóm tắt PDF quét có thể sót những chữ bị mất do bản quét kém, nên hãy kiểm tra ngẫu nhiên ba dữ kiện. Với việc không liên quan, hãy mở cuộc chat mới để ngữ cảnh cũ không lẫn vào. Và hãy xem tài khoản đang lưu những gì trong phần cá nhân hóa của cài đặt Google.
 
-**Khi nào lời khuyên này không áp dụng:** Nếu bạn dùng tài khoản cơ quan hoặc trường học, quản trị viên có thể bật tính năng và giới hạn khác. Nếu việc có hệ quả về pháp lý, y tế hay tài chính, Gemini nhiều lắm chỉ giúp bạn chuẩn bị câu hỏi cho chuyên gia. Còn nếu bạn chỉ thỉnh thoảng hỏi vài câu vặt thì không cần chấm điểm; chỉ cần nhớ kiểm chứng số liệu.
+**Khi nào lời khuyên này không áp dụng.** Nếu bạn dùng tài khoản cơ quan hoặc trường học, quản trị viên có thể bật tính năng và giới hạn khác. Nếu việc có hệ quả về pháp lý, y tế hay tài chính, Gemini nhiều lắm chỉ giúp bạn chuẩn bị câu hỏi cho chuyên gia.
 
-Muốn có bảng chấm điểm so sánh cho việc của riêng bạn? Hãy tải [checklist quy trình AI miễn phí](@res:free-workflow) và thử hai trợ lý với cùng các prompt. Nếu cần mẫu viết sẵn, hãy dùng [bộ mẫu prompt](@res:prompts).
+Muốn có bảng chấm điểm so sánh cho việc của riêng bạn? Hãy tải [checklist so sánh](@res:free-workflow) miễn phí của chúng tôi và thử hai trợ lý với cùng các prompt.
 
 ## Những điều cần nhớ
 
@@ -133,22 +126,22 @@ Muốn có bảng chấm điểm so sánh cho việc của riêng bạn? Hãy t�
 
 ## Câu hỏi thường gặp
 
-### Gemini là gì và có miễn phí không?
+### Gemini có miễn phí không?
 
-Gemini là trợ lý AI của Google. Bạn dùng được miễn phí với tài khoản Google, dù một số tính năng bị giới hạn hoặc khác nhau tùy gói, quốc gia và độ tuổi; gói trả phí mở rộng giới hạn và tính năng. Google hay đổi tên gói và quyền lợi, nên hãy xem trang các gói hiện hành trước khi nâng cấp.
+Bạn dùng được ứng dụng Gemini với tài khoản Google miễn phí, dù một số tính năng bị giới hạn hoặc khác nhau tùy gói, quốc gia và độ tuổi. Google cũng có gói trả phí với giới hạn mở rộng. Hãy xem trang trợ giúp và trang giá hiện hành của Google để biết tài khoản của bạn có gì.
 
-### Gemini khác ChatGPT ở điểm nào?
+### Người mới có thể làm gì với Gemini?
 
-Cả hai đều là trợ lý trò chuyện, khác nhau ở mô hình, giao diện, cách tích hợp và giới hạn. Gemini gắn chặt với các dịch vụ của Google. Cách chắc chắn nhất là thử cùng một yêu cầu trên cả hai rồi so kết quả.
-
-### Gemini có dùng tiếng Việt tốt không?
-
-Nó hiểu và trả lời tiếng Việt khá tự nhiên trong nhiều tình huống, nhưng chất lượng thay đổi theo chủ đề. Hãy đọc kỹ kết quả, nhất là thuật ngữ chuyên ngành, và yêu cầu viết lại nếu giọng chưa tự nhiên.
+Bắt đầu với việc viết, viết lại, lập kế hoạch và giải thích. Sau đó thử tải một tài liệu lên và hỏi câu hẹp, cuối cùng tạo một Gem cho việc bạn hay lặp lại. Luôn tự kiểm tra các dữ kiện quan trọng.
 
 ### Gemini có đọc được PDF và các tệp khác không?
 
 Khi đã đăng nhập, bạn có thể thêm tệp vào yêu cầu. Google công bố giới hạn về số tệp, dung lượng, độ dài âm thanh hoặc video và mức dùng theo chu kỳ, nên hãy đọc trang trợ giúp hiện hành. Hãy hỏi cụ thể và yêu cầu nó chỉ ra mỗi đáp án lấy từ đâu.
 
-### Dữ liệu tôi nhập vào Gemini có riêng tư không?
+### Gem trong Gemini là gì?
 
-Điều này phụ thuộc vào cài đặt tài khoản và chính sách của Google. Bạn có thể dùng chat tạm thời và đọc thông báo quyền riêng tư của Gemini Apps. Dù vậy, đừng nhập những thông tin quá nhạy cảm.
+Gem là một phiên bản Gemini được lưu và tùy chỉnh bằng chỉ dẫn của riêng bạn cho một mục đích cụ thể, như trau chuốt email hay hỏi bài bạn về một chủ đề. Trang trợ giúp của Google cho biết Gems trên tài khoản cá nhân đang chuyển thành skills từ tháng 11 năm 2026, nên hãy xem tài khoản của bạn hiện hiển thị gì.
+
+### Gemini có chính xác không?
+
+Nó thường hữu ích, nhưng có thể sai mà vẫn nói rất tự tin. Chính Google khuyên nên kiểm tra lại câu trả lời. Hãy đối chiếu số liệu, ngày tháng và trích dẫn, và dùng nguồn chính thức cho các quyết định về sức khỏe, pháp lý hay tài chính.

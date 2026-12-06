@@ -5,9 +5,9 @@ description: Chọn trợ lý AI theo tiêu chí: tác vụ, ngữ cảnh, quy�
 date: 2026-11-26
 order: 9
 related: context, prompts, free-workflow
-sources: Anthropic - Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Liu et al. - Lost in the Middle|https://arxiv.org/abs/2307.03172;;Anthropic Privacy Center - Is my data used for model training?|https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training;;OpenAI Help - Data controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;Google Gemini Help - Gemini Apps Activity|https://support.google.com/gemini/answer/13594961;;Model Context Protocol|https://modelcontextprotocol.io/;;Anthropic - Models overview và giá|https://platform.claude.com/docs/en/about-claude/models/overview;;OpenAI - Models (API docs)|https://developers.openai.com/api/docs/models;;Gemini models|https://aistudio.google.com/docs/models;;NIST - AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Claude - gói và giá|https://claude.com/pricing;;Claude API - bảng giá|https://platform.claude.com/docs/en/about-claude/pricing;;ChatGPT - các gói|https://chatgpt.com/pricing;;Google AI - các gói Gemini|https://gemini.google/us/subscriptions/?hl=en
+sources: Claude models overview and pricing (Anthropic docs)|https://platform.claude.com/docs/en/about-claude/models/overview;;OpenAI models (API docs)|https://developers.openai.com/api/docs/models;;Gemini models|https://aistudio.google.com/docs/models;;Data controls FAQ (OpenAI Help)|https://help.openai.com/en/articles/7730893-data-controls-faq;;Is my data used for model training? (Anthropic privacy center)|https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Claude plans and pricing|https://claude.com/pricing;;Claude API pricing|https://platform.claude.com/docs/en/about-claude/pricing;;ChatGPT plans|https://chatgpt.com/pricing;;Google AI plans (Gemini)|https://gemini.google/us/subscriptions/?hl=en
 verified: 2026-12-06
-value: Bảng chấm điểm có trọng số kèm ví dụ thực hành, checklist chép dùng ngay về xử lý dữ liệu cho trang quyền riêng tư của từng hãng, và danh sách những cách bài thử trợ lý cá nhân đi sai.
+value: Bảng định hướng, một ví dụ tính chi phí token có nêu rõ giả định và danh sách những cái bẫy, giúp bài thử 3 tác vụ nhanh hơn và khó bị thiên lệch hơn.
 format: head-to-head
 opening: question
 ---
@@ -20,7 +20,7 @@ Khi cả ba trợ lý đều trả lời trôi chảy, bạn đang so sánh cái
 | --- | --- | --- | --- |
 | Độ phù hợp với tác vụ | Giọng văn, cấu trúc, mức làm đúng hướng dẫn trên việc của bạn | Bài thử song song của bạn | Bạn |
 | Ngữ cảnh và tệp | Dung lượng đầu vào, quy tắc tệp, hành vi khi vượt giới hạn | Trang mô hình của [Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview), [OpenAI](https://developers.openai.com/api/docs/models), [Gemini](https://aistudio.google.com/docs/models) | Tài liệu của bạn |
-| Riêng tư và dữ liệu | Công tắc huấn luyện, thời hạn lưu, chat tạm thời, khác biệt giữa các gói | [OpenAI data controls](https://help.openai.com/en/articles/7730893-data-controls-faq), [Anthropic](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training), [Gemini Apps Activity](https://support.google.com/gemini/answer/13594961) | Dữ liệu của bạn và nơi làm việc |
+| Riêng tư và dữ liệu | Công tắc huấn luyện, thời hạn lưu, chat tạm thời, khác biệt giữa các gói | [OpenAI data controls](https://help.openai.com/en/articles/7730893-data-controls-faq), [bài của Anthropic về dữ liệu huấn luyện](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training) | Dữ liệu của bạn và nơi làm việc |
 | Mô hình giá | Giới hạn gói miễn phí, thuê bao hay theo mức dùng, chat và API tính riêng | Trang giá hiện hành | Khối lượng dùng của bạn |
 | Hệ sinh thái | Connector, ứng dụng, API, bộ công cụ bạn đang dùng hằng ngày | Tài liệu tích hợp của từng sản phẩm | Công cụ hằng ngày của bạn |
 
@@ -55,16 +55,16 @@ Dùng nhiều hơn một trợ lý là hợp lý. Nhiều người giữ một t
 
 ## Khuyến nghị theo nhu cầu
 
-Nhiều bạn chỉ muốn một câu trả lời rõ ràng, nên phần này đưa ra lựa chọn cụ thể. Nhưng hãy đọc nhãn trước: **chúng tôi KHÔNG chạy bài thử đối đầu giữa ba trợ lý.** Mỗi lựa chọn dưới đây chỉ dựa trên trang gói và trang giá chính thức của từng hãng, đọc ngày 6/12/2026, cộng với các dữ kiện đã có nguồn trong bài. "Chọn" ở đây nghĩa là "gói được công bố khớp nhu cầu nhất trên giấy", không phải "trả lời hay hơn". Giá và nội dung gói đổi thường xuyên, hãy mở trang gốc trước khi trả tiền.
+Nhiều bạn chỉ muốn một câu trả lời rõ ràng, nên phần này đưa ra lựa chọn cụ thể. Nhưng hãy đọc nhãn trước: **chúng tôi không chạy bài thử đối đầu giữa ba trợ lý.** Mỗi lựa chọn dưới đây chỉ dựa trên trang gói và trang giá chính thức của từng hãng, đọc ngày 2026-12-06, cộng với các dữ kiện đã có nguồn trong bài. "Chọn" ở đây nghĩa là "gói được công bố khớp nhu cầu nhất trên giấy", không phải "trả lời hay hơn". Giá và nội dung gói đổi thường xuyên, hãy mở trang gốc trước khi trả tiền.
 
-| Nhu cầu | Chọn | Lý do (trang của hãng, kiểm 6/12/2026) | Đánh đổi |
+| Nhu cầu | Chọn | Lý do (trang của hãng, kiểm tra 2026-12-06) | Đánh đổi |
 | --- | --- | --- | --- |
 | Gói miễn phí | Trên giấy chưa có lựa chọn rõ: cứ thử cả ba | [Trang gói Gemini](https://gemini.google/us/subscriptions/?hl=en) chỉ ghi gói Free có "Access to Gemini" và 15 GB lưu trữ, không nêu tên mô hình. [Claude Free](https://claude.com/pricing) không có Opus, không có Claude Code và ghi "limited usage" theo mỗi 5 giờ và mỗi tuần; [ChatGPT Free](https://chatgpt.com/pricing) ghi GPT-6 Luna với ngữ cảnh 27K cho chế độ Instant và Codex giới hạn. | Không hãng nào công bố trần tin nhắn của gói Free, bạn chỉ biết khi chạm giới hạn. |
 | Lập trình | Claude Pro | [Claude Pro](https://claude.com/pricing) (20 USD trả theo tháng) có Claude Code; Claude Free thì không. ChatGPT Plus cũng có Codex, nhưng giá không hiện trên trang chúng tôi tải về. | ChatGPT (Codex, giới hạn ở gói Free) và Google (Antigravity, giới hạn ở gói Free và AI Plus) cũng kèm agent lập trình; hãy chọn theo trình soạn thảo và repo của bạn. Xem [ChatGPT hay Claude để lập trình](@guide:chatgpt-vs-claude-coding). |
-| Tài liệu dài | Claude | [Trang gói Claude](https://claude.com/pricing) ghi cửa sổ ngữ cảnh tới 1M (tùy mô hình) ở mọi gói, kể cả gói Free. ChatGPT ghi 256K (Plus) đến 400K (Pro) cho chế độ suy luận; trang gói Gemini có ghi cửa sổ ngữ cảnh 1 triệu token nhưng không nói rõ gói nào được dùng. | Cửa sổ lớn vẫn tốn token; hãy cắt bớt phần không cần dán vào. |
+| Tài liệu dài | Claude | [Trang gói Claude](https://claude.com/pricing) ghi cửa sổ ngữ cảnh tới 1M (tùy mô hình) ở mọi gói, kể cả gói Free. ChatGPT ghi 256K (Plus) đến 400K (Pro) cho chế độ suy luận; trang gói Gemini có ghi cửa sổ ngữ cảnh 1 triệu token nhưng không nói rõ gói nào được dùng. | Cửa sổ lớn vẫn tốn token và sự chú ý của mô hình; hãy cắt bớt phần không cần dán vào. |
 | Riêng tư và kiểm soát dữ liệu | Claude Team, hoặc gói mà công ty bạn đã duyệt | [Trang gói Claude](https://claude.com/pricing) ghi gói Team và Enterprise mặc định không dùng dữ liệu để huấn luyện. Gói cá nhân của Claude và ChatGPT đều theo kiểu tự tắt (opt-out). | Gói cá nhân cần bạn tự tắt huấn luyện; gói doanh nghiệp đắt hơn mỗi người dùng. |
 | Hệ sinh thái | Gemini nếu bạn sống trong Google Workspace | [Google AI Pro](https://gemini.google/us/subscriptions/?hl=en) ghi có Gemini trong Docs, Sheets, Drive và Slides. Claude Pro ghi tích hợp Microsoft 365, nên công ty dùng Microsoft nên thử cả Claude. | Tích hợp sâu thì gắn chặt vào một hãng. |
-| Giá | Google AI Plus nếu muốn gói trả phí rẻ nhất; Claude Pro hoặc Google AI Pro ở mức khoảng 20 USD | Trang Mỹ của Google ghi AI Plus 4,99 USD và AI Pro 19,99 USD mỗi tháng; [trang gói không chọn vùng](https://gemini.google/subscriptions/) khi chúng tôi mở thì hiện AI Plus 132.000 ₫ và AI Pro 489.000 ₫. Claude ghi Pro 20 USD theo tháng hoặc 17 USD/tháng khi trả theo năm. | Giá ChatGPT không hiện trong lần tải của chúng tôi nên không xếp hạng được; giá theo vùng khác nhau. |
+| Giá | Google AI Plus nếu muốn gói trả phí rẻ nhất; Claude Pro hoặc Google AI Pro ở mức khoảng 20 USD | Google ghi AI Plus 4,99 USD và AI Pro 19,99 USD mỗi tháng (trang Mỹ); Claude ghi Pro 20 USD theo tháng hoặc 17 USD mỗi tháng khi trả theo năm. | Giá ChatGPT không hiện trong lần tải của chúng tôi nên không xếp hạng được theo giá; giá theo vùng khác nhau (trang gói của Google không chọn vùng, [gemini.google/subscriptions](https://gemini.google/subscriptions/), hiện giá bằng VND khi chúng tôi mở). |
 
 Cách dùng bảng: tìm nhu cầu quan trọng nhất, mở gói miễn phí hoặc gói tháng của lựa chọn đó, rồi chạy bài thử 3 tác vụ bên dưới trước khi mua gói năm. Nếu hai nhu cầu kéo về hai phía, hàng hệ sinh thái thường thắng trong dùng hằng ngày.
 
@@ -94,11 +94,9 @@ Hãy kiểm tra dữ kiện ở mọi kết quả. Câu trả lời tự tin ch�
 
 ### Ví dụ tính tiền (nêu rõ giả định)
 
-Giả sử bạn tóm tắt báo cáo qua API. Giả định: mỗi báo cáo 15.000 token đầu vào và 1.000 token đầu ra, 100 báo cáo mỗi tháng, giá 2 USD cho mỗi triệu token vào và 10 USD cho mỗi triệu token ra, đúng với mức [trang giá của Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) ghi cho Claude Sonnet 5.5 (kiểm ngày 6/12/2026). Đầu vào: 15.000 × 100 = 1,5 triệu token = 3,00 USD. Đầu ra: 1.000 × 100 = 0,1 triệu token = 1,00 USD. Tổng khoảng 4 USD mỗi tháng. Hãy thay bằng giá hiện hành của từng ứng viên và số token thật của bạn (xem [token là gì](@guide:tokens)). Với việc nhẹ, API có thể rẻ hơn thuê bao; với việc tương tác nhiều, gói cố định có thể lợi hơn.
+Giả sử bạn tóm tắt báo cáo qua API. Giả định: mỗi báo cáo 15.000 token đầu vào và 1.000 token đầu ra, 100 báo cáo mỗi tháng, giá 2 USD cho mỗi triệu token vào và 10 USD cho mỗi triệu token ra, đúng với mức [trang giá của Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) ghi cho Claude Sonnet 5.5 (kiểm tra ngày 2026-12-06). Đầu vào: 15.000 × 100 = 1,5 triệu token = 3,00 USD. Đầu ra: 1.000 × 100 = 0,1 triệu token = 1,00 USD. Tổng khoảng 4 USD mỗi tháng. Hãy thay bằng giá hiện hành của từng ứng viên và số token thật của bạn (xem [token là gì](@guide:tokens)). Với việc nhẹ, API có thể rẻ hơn thuê bao; với việc tương tác nhiều, gói cố định có thể lợi hơn.
 
 ### Điểm làm lệch kết quả khi so sánh
-
-Tài liệu của [Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows) nói cửa sổ lớn hơn không tự động tốt hơn, và nghiên cứu [Lost in the Middle](https://arxiv.org/abs/2307.03172) thấy mô hình thường dùng tốt thông tin ở đầu hoặc cuối đầu vào hơn ở giữa. Vì vậy khi thử tài liệu dài, hãy đặt thông tin quan trọng ở đầu hoặc cuối. Ngoài ra:
 
 - Dùng prompt khác nhau, hoặc hạng mô hình khác nhau, cho mỗi trợ lý.
 - Chỉ xét câu trả lời đầu tiên, bỏ qua bước yêu cầu chỉnh sửa.
@@ -106,18 +104,9 @@ Tài liệu của [Anthropic](https://platform.claude.com/docs/en/build-with-cla
 - So gói miễn phí của hãng này với gói trả phí của hãng kia.
 - Quên rằng sản phẩm đổi: ghi ngày và gói bên cạnh mỗi điểm số.
 
-Trước khi dán tài liệu thật vào bất kỳ trợ lý nào, hãy ghi lại câu trả lời cho từng nhà cung cấp, kèm ngày kiểm tra:
-
-```
-Nhà cung cấp: {tên}   Gói: {miễn phí/trả phí/công việc}   Ngày kiểm: {YYYY-MM-DD}
-- Tắt huấn luyện ở đâu? {đường dẫn trong Settings}
-- Chat tạm thời: có/không, lưu bao lâu? {...}
-- Có người xem lại hội thoại không, xóa rồi có còn không? {...}
-```
-
 Nếu nơi làm việc hỏi vì sao bạn chọn công cụ này, [khung quản lý rủi ro AI của NIST](https://www.nist.gov/itl/ai-risk-management-framework) (tự nguyện) cho bạn bộ từ vựng để trình bày.
 
-**Khi nào lời khuyên này không áp dụng.** Nếu tổ chức đã quy định một công cụ được duyệt, hoặc chỉ một sản phẩm được phép dùng với dữ liệu của bạn, việc so sánh không còn ý nghĩa. Nếu bạn chỉ chat vài lần mỗi tuần, bỏ ra một giờ thử nghiệm là quá công; hãy dùng gói miễn phí và đổi khi thấy vướng.
+**Khi nào lời khuyên này không áp dụng:** Nếu nơi làm việc đã bắt buộc dùng một công cụ, hoặc chỉ một sản phẩm được phép dùng với dữ liệu của bạn, việc so sánh không còn ý nghĩa. Nếu bạn chỉ chat vài lần mỗi tuần, bỏ ra một giờ thử nghiệm là nhiều công sức hơn mức lựa chọn này đáng bỏ ra.
 
 Muốn có bảng chấm điểm dùng lại được? Hãy tải [checklist so sánh](@res:free-workflow) miễn phí và thử hai trợ lý với cùng một bộ prompt.
 
@@ -137,15 +126,11 @@ Kiểm tra lần cuối: 2026-12-06 (trang gói và giá), 2026-12-02 (các ngu�
 - [Claude API - bảng giá](https://platform.claude.com/docs/en/about-claude/pricing)
 - [ChatGPT - các gói](https://chatgpt.com/pricing)
 - [Google AI - các gói Gemini](https://gemini.google/us/subscriptions/?hl=en)
-- [Anthropic - Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 - [Anthropic - Models overview và giá](https://platform.claude.com/docs/en/about-claude/models/overview)
 - [OpenAI - Models (API docs)](https://developers.openai.com/api/docs/models)
 - [Gemini models](https://aistudio.google.com/docs/models)
-- [Liu et al. - Lost in the Middle](https://arxiv.org/abs/2307.03172)
-- [Anthropic Privacy Center - Is my data used for model training?](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training)
 - [OpenAI Help - Data controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-faq)
-- [Google Gemini Help - Gemini Apps Activity](https://support.google.com/gemini/answer/13594961)
-- [Model Context Protocol](https://modelcontextprotocol.io/)
+- [Anthropic Privacy Center - Is my data used for model training?](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training)
 - [NIST - AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## Câu hỏi thường gặp
