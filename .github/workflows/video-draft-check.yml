@@ -9,7 +9,7 @@ on:
 permissions: { contents: read }
 concurrency: { group: video-draft-check, cancel-in-progress: "${{ github.ref != 'refs/heads/main' }}" }
 env:
-  PIP_CONSTRAINT: config/render/requirements.txt   # render stack versions (render-deps checks them)
+  PIP_CONSTRAINT: ${{ github.workspace }}/config/render/requirements.txt   # render stack versions (render-deps checks them)
 jobs:
   draft:
     runs-on: ubuntu-latest

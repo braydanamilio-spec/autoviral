@@ -17,7 +17,7 @@ permissions: { contents: read }
 # so batch several slugs in ONE dispatch (slug list) instead of several dispatches. Silent drafts (0 TTS chars) get their own group: never cancelled.
 concurrency: { group: "render-${{ inputs.stage == 'final' && inputs.voice != 'free' && 'el' || github.run_id }}", cancel-in-progress: false }
 env:
-  PIP_CONSTRAINT: config/render/requirements.txt   # render stack versions (render-deps checks them)
+  PIP_CONSTRAINT: ${{ github.workspace }}/config/render/requirements.txt   # render stack versions (render-deps checks them)
 jobs:
   plan:
     runs-on: ubuntu-latest

@@ -19,7 +19,7 @@ permissions: { contents: read }
 # Never cancels a running run; only an identical request waiting in the queue replaces its older twin.
 concurrency: { group: "render-long-${{ inputs.draft }}-${{ inputs.slug }}-${{ inputs.langs }}", cancel-in-progress: false }
 env:
-  PIP_CONSTRAINT: config/render/requirements.txt   # render stack versions (render-deps checks them)
+  PIP_CONSTRAINT: ${{ github.workspace }}/config/render/requirements.txt   # render stack versions (render-deps checks them)
 jobs:
   plan:
     runs-on: ubuntu-latest
