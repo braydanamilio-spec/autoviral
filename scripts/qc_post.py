@@ -196,6 +196,9 @@ def script_text(S):
 # Listener per language (default: --model, beam 1). Whisper small mishears Hindi: asr-probe run 47530965293 read 5 voices / 2 engines
 # at 19-22% CER with small and 10-13% with large-v3-turbo, so the instrument was the limit, not the narration. Thresholds unchanged.
 ASR_LISTENER = {"hi": ("large-v3-turbo", 5)}
+# asr-probe run 47599367466 (the whole hi narration in one file): whole-file decoding dropped passages, CER 29% (heard 4327 of 5453 chars);
+# the same audio heard in pieces cut at pauses: CER 14.2%. Same thresholds, same audio; a missing passage still counts as missing.
+ASR_CHUNKED = {"hi"}
 
 
 def listener(lang, model_name):
@@ -229,6 +232,7 @@ def asr(path, lang, model_name):
         wav = os.path.join(td, "a.wav"); run(["ffmpeg", "-v", "error", "-y", "-i", path, "-vn", "-ac", "1", "-ar", "16000", wav])
         name, beam = listener(lang, model_name)
         m = WhisperModel(name, device="cpu", compute_type="int8")
+        if lang in ASR_CHUNKED: return asr_chunked(m, wav, WHISPER_LANG.get(lang, lang), beam)
         segs, _ = m.transcribe(wav, language=WHISPER_LANG.get(lang, lang), word_timestamps=True, vad_filter=False, beam_size=beam)
         return [(w.word.strip(), w.start, w.end) for s in segs for w in (s.words or [])]
 
