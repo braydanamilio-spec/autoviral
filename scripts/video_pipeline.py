@@ -299,7 +299,7 @@ def store(run, slug, lang):
     r = subprocess.run([sys.executable, os.path.join(AD.ROOT, "scripts/drive_upload.py"), lang.split(".")[0], slug + ("-short" if short else ""), *files], capture_output=True, text=True)
     if r.returncode == 0 and glob.glob(os.path.join(d, "**", "drive-links.json"), recursive=True):
         return True, "stored"
-    m = re.search(r"::error[^:]*::(.*)", r.stdout or "")
+    m = re.search(r"::(?:error|warning)[^:]*::(.*)", r.stdout or "")
     return False, (m.group(1) if m else "upload failed")[:200]
 
 

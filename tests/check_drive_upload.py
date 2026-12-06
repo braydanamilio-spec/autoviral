@@ -36,6 +36,20 @@ class T(unittest.TestCase):
         self.assertIn("::error title=Drive upload failed::", out)
         self.assertNotIn("SECRET", out)
 
+    def test_daily_quota_is_a_deferral_not_a_failure(self):
+        ns = {"__name__": "x"}
+        exec(src.replace("\nmain()\n", "\n"), ns)
+        def boom(req, timeout=0):
+            raise urllib.error.HTTPError("u", 429, "x", {}, io.BytesIO(b'{"error": "d1-budget"}'))
+        ns["urllib"].request.urlopen = boom
+        out, code = io.StringIO(), "unset"
+        try:
+            with contextlib.redirect_stdout(out): ns["api"]("k" * 32, "upload_session", name="v.mp4")
+        except SystemExit as e:
+            code = e.code
+        self.assertEqual(code, 0)                                    # run stays green, no drive-links.json: the pipeline stores it again later
+        self.assertIn("::warning title=Drive quota, will retry later::", out.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

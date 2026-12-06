@@ -13,6 +13,11 @@ def note(msg):
         try: open(f, "a").write(msg + "\n")
         except OSError: pass
 
+def defer(msg):
+    """Daily Drive quota (Lexkite d1-budget / quota-guard): not a failure of the video. Exit 0 without drive-links.json; the pipeline keeps
+    the render and stores it again later (scripts/video_pipeline.py store_pending), so the run does not turn red."""
+    print("::warning title=Drive quota, will retry later::" + msg.replace("\n", " ")[:400]); sys.exit(0)
+
 def fail(msg):
     """Readable on the public run page (job logs need a sign-in). Never pass keys or upload URLs in msg."""
     print("::error title=Drive upload failed::" + msg.replace("\n", " ")[:400]); sys.exit(msg)
@@ -31,6 +36,7 @@ def api(key, op, **body):
             try: j = json.loads(e.read().decode() or "{}")
             except Exception: pass
             if (e.code == 429 or e.code >= 500) and i < 4 and not any(x in str(j.get("error", "")) for x in ("quota-guard", "d1-budget")): time.sleep(15 * (i + 1)); continue
+            if e.code == 429 and any(x in str(j.get("error", "")) for x in ("quota-guard", "d1-budget")): defer(f"Drive {op} -> {e.code} {str(j.get('error', ''))[:200]}")
             fail(f"Drive {op} -> {e.code} {str(j.get('error', ''))[:200]}")
 
 def sha256(path):
