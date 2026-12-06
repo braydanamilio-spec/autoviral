@@ -1,0 +1,185 @@
+{
+ "outro": {
+  "takeaway": "Sự thật trước, AI sau.",
+  "action": "Ghi năm sự thật về một việc hôm nay.",
+  "next": "AI viết email"
+ },
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 14",
+ "title": "AI cho tôi một việc chưa bao giờ làm",
+ "steps": [
+  "VIỆC",
+  "SỰ THẬT",
+  "KIỂM",
+  "3 BƯỚC"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI cho tôi một việc",
+    "tôi chưa bao giờ làm."
+   ],
+   "say": "AI cho tôi một việc tôi chưa bao giờ làm. Bạn có gửi không?",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "SỰ THẬT",
+   "sub": "trước, rồi mới đến AI",
+   "say": "Hãy mang sự thật đến trước. AI chỉ làm câu gọn hơn.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 BƯỚC",
+   "items": [
+    "Ghi sự thật",
+    "AI làm gọn câu",
+    "Kiểm từng dòng"
+   ],
+   "sub": "Bước 1",
+   "say": "Một: hãy ghi lại những sự thật của bạn.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Minh Ví Dụ, một người bịa ra, điều hành câu lạc bộ đọc sách. AI làm nó thành một dòng rõ ràng.",
+   "sub": "Ví dụ bịa để minh họa",
+   "caption": "LÀM GỌN",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Sự thật: điều hành câu lạc bộ"
+     },
+     {
+      "out": "AI: Điều hành CLB thứ Bảy ✓"
+     }
+    ]
+   },
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 BƯỚC",
+   "items": [
+    "Ghi sự thật",
+    "AI làm gọn câu",
+    "Kiểm từng dòng"
+   ],
+   "sub": "Bước 2",
+   "say": "Hai: nhờ AI làm câu gọn hơn, đừng nhờ thêm.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Rồi AI thêm một nhóm mười người. Sai rồi: Minh chưa từng dẫn nhóm nào. Hãy xóa nó.",
+   "sub": "Ví dụ bịa để minh họa",
+   "caption": "BỊA: XÓA",
+   "tone": "red",
+   "layer": "expert",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "AI: dẫn dắt nhóm 10 người"
+     },
+     {
+      "out": "Không có trong danh sách ✗"
+     }
+    ]
+   },
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 BƯỚC",
+   "items": [
+    "Ghi sự thật",
+    "AI làm gọn câu",
+    "Kiểm từng dòng"
+   ],
+   "sub": "Bước 3",
+   "say": "Ba: kiểm từng dòng, đối chiếu tên, ngày và con số.",
+   "layer": "expert",
+   "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "KHÔNG CÓ",
+   "label": "không có dòng trong CV",
+   "sub": "Danh sách sự thật quyết định",
+   "say": "Không có sự thật trong danh sách, không có dòng trong CV.",
+   "layer": "expert",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "TÓM TẮT",
+   "items": [
+    "Ghi sự thật",
+    "Làm gọn, đừng thêm",
+    "Kiểm từng dòng"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại: ghi sự thật, làm gọn câu, kiểm từng dòng.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "LÀM NGAY",
+   "hint": "Ghi năm sự thật về một việc",
+   "sub": "Tập sau: AI viết email",
+   "say": "Vậy bạn có gửi một việc chưa bao giờ làm không? Hãy thử ngay: ghi năm sự thật hôm nay.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  }
+ ],
+ "format": "case_study",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Ví dụ ghi là bịa hoặc giả định chỉ để minh họa.",
+ "sources": [
+  {
+   "url": "https://careers.unc.edu/unc-resume-guide-for-students",
+   "verified": "2026-12-06",
+   "claim": "Hướng dẫn CV của Đại học North Carolina: một trang là chuẩn cho sinh viên, tránh bảng/cột/hình/hộp văn bản và đầu/chân trang, dùng thuật ngữ của tin tuyển dụng một cách tự nhiên, động từ hành động, định lượng bằng kết quả thật, hồ sơ gốc rồi các bản chỉnh riêng, kiểm tên công ty, AI có thể viết lại gạch đầu dòng và soát lỗi nhưng bạn phải xem lại mọi gợi ý"
+  },
+  {
+   "url": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+   "verified": "2026-12-06",
+   "claim": "Trang CV của Dịch vụ Nghề nghiệp Quốc gia Anh: phông chữ rõ như Arial hoặc Calibri cỡ 11 trở lên, tiêu đề và gạch đầu dòng, nhờ người khác kiểm lỗi, chỉnh theo tin tuyển dụng, kinh nghiệm gần nhất trước thường 2 đến 3 dòng theo phương pháp STAR, bỏ tuổi và ngày sinh"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Hướng dẫn giảm ảo giác: cho phép nói không biết, dùng trích dẫn trực tiếp, rút lại điều không có trích dẫn hỗ trợ, các kỹ thuật không loại bỏ hoàn toàn nên cần kiểm chứng thông tin quan trọng"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "outro": {
+  "takeaway": "Facts first, AI second.",
+  "action": "Write five true facts for one job today.",
+  "next": "AI email writer"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 14",
+ "title": "AI gave me a job I never had",
+ "steps": [
+  "JOB",
+  "FACTS",
+  "CHECK",
+  "3 STEPS"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI gave me a job",
+    "I never had."
+   ],
+   "say": "AI gave me a job I never had. Would you send it?",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "FACTS",
+   "sub": "first, then AI",
+   "say": "Bring the facts first. AI only tightens words.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 STEPS",
+   "items": [
+    "Write real facts",
+    "AI tightens words",
+    "Check every line"
+   ],
+   "sub": "Step 1",
+   "say": "One: write down your real facts first.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Sam Example, a made-up person, ran a reading club. AI tightened it into one clear line.",
+   "sub": "A made-up example",
+   "caption": "TIGHTEN",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Fact: ran a reading club"
+     },
+     {
+      "out": "AI: Ran a Saturday club ✓"
+     }
+    ]
+   },
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 STEPS",
+   "items": [
+    "Write real facts",
+    "AI tightens words",
+    "Check every line"
+   ],
+   "sub": "Step 2",
+   "say": "Two: let AI tighten the wording, never add.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Then AI added a team of ten. That is wrong: Sam never led one. Delete it.",
+   "sub": "A made-up example",
+   "caption": "INVENTED: DELETE",
+   "tone": "red",
+   "layer": "expert",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "AI: led a team of 10"
+     },
+     {
+      "out": "Not on my fact list ✗"
+     }
+    ]
+   },
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 STEPS",
+   "items": [
+    "Write real facts",
+    "AI tightens words",
+    "Check every line"
+   ],
+   "sub": "Step 3",
+   "say": "Three: check names, dates and numbers against your list.",
+   "layer": "expert",
+   "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "NO FACT",
+   "label": "no line on your CV",
+   "sub": "Your fact list decides",
+   "say": "No fact on your list, no line on your CV.",
+   "layer": "expert",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "Write real facts",
+    "Tighten, never add",
+    "Check every line"
+   ],
+   "sub": "Recap",
+   "say": "In short: write facts, tighten words, check lines.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TRY THIS",
+   "hint": "Write five true facts for one job",
+   "sub": "Next: AI email writer",
+   "say": "So would you send a job you never had? Try it: write five true facts today.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  }
+ ],
+ "format": "case_study",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Examples marked made-up or assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://careers.unc.edu/unc-resume-guide-for-students",
+   "verified": "2026-12-06",
+   "claim": "University of North Carolina resume guide: one page standard for students, avoid tables/columns/graphics/text boxes and headers/footers, exact job-post terms woven in naturally, action verbs, quantify with real results, master resume then tailored copies, verify company names, AI may rewrite bullets and proofread but you review all suggestions for accuracy and authenticity"
+  },
+  {
+   "url": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+   "verified": "2026-12-06",
+   "claim": "UK National Careers Service CV page: clear font such as Arial or Calibri size 11 or bigger, headings and bullets, have someone else check spelling and grammar, tailor to the job advert, work history most recent first usually 2 to 3 lines using the STAR method, omit age and date of birth"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Reduce-hallucinations guide: allow I don't know, ground in direct quotes, retract claims without a supporting quote, techniques do not eliminate hallucinations so validate critical information"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}
