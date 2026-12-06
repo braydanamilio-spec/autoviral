@@ -79,7 +79,7 @@ class T(unittest.TestCase):
         vids = V.videos(CFG)
         items = [{"id": vids[0][0], "pipe": {"state": "qc_failed", "sig": "s1"}}, {"id": vids[1][0], "pipe": {"state": "draft_running"}}]
         nxt = V.plan(CFG, items, None, NOW, pre=PRE, sig=SIG)
-        self.assertEqual([x[1] for x in nxt], [vids[2][0], vids[3][0]][:lim["in_flight"] - 1])   # the failed one does not block, the running one takes a slot
+        self.assertEqual([x[1] for x in nxt], [v[0] for v in vids[2:2 + lim["in_flight"] - 1]])   # the failed one does not block, the running one takes a slot
         full = [{"id": "x%d" % i, "pipe": {"voiced": [NOW]}} for i in range(lim["long"])]
         full.append({"id": vids[0][0], "pipe": {"state": "draft_ok", "sig": "s1"}})
         self.assertNotIn("voice", [x[0] for x in V.plan(CFG, full, None, NOW, pre=PRE, sig=SIG)])
