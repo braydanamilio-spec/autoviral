@@ -1,0 +1,643 @@
+{
+ "outro": {
+  "takeaway": "Trace the source, search the image, check for a label.",
+  "action": "Wait ten minutes before you share a clip.",
+  "next": "How to write a prompt"
+ },
+ "lang": "en",
+ "tts": "auto",
+ "series": "AI STEP BY STEP",
+ "ep": "LONG 12",
+ "title": "Spotting fake images and videos: source first, pixels last",
+ "thumb": {
+  "line1": "CHECK BEFORE SHARING:",
+  "line2": "IS IT REAL?",
+  "badge": "?",
+  "tag": "SOURCE + LABEL"
+ },
+ "chapters": [
+  {
+   "title": "Intro",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "That viral clip looks real, but who posted it first? Before you share it, there are four calm questions you can ask. By the end of this video, you will have a routine that takes about two minutes.",
+     "lines": [
+      "WHO POSTED",
+      "IT FIRST?"
+     ],
+     "tag": "IS IT REAL?",
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "compare",
+     "say": "Here is the usual mistake. People stare at the pixels, hunt for a strange finger, and then share anyway. A safer habit starts somewhere else: find the source, search the picture, and only then decide.",
+     "title": "TWO HABITS",
+     "left": {
+      "title": "Risky habit",
+      "items": [
+       "Judge by pixels",
+       "Share at once",
+       "Trust the caption"
+      ]
+     },
+     "right": {
+      "title": "Safer habit",
+      "items": [
+       "Find the source",
+       "Search the image",
+       "Pause, then share"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "pixels",
+      "source"
+     ],
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+    },
+    {
+     "v": "points",
+     "say": "We will use four questions. Where did it come from? Is an older copy out there? Does it carry a provenance label? And can it wait before I share it? Each one comes with a small example you can try today.",
+     "title": "4 QUESTIONS",
+     "items": [
+      "Where did it come from?",
+      "Is an older copy out there?",
+      "Does it carry a label?",
+      "Can it wait before I share?"
+     ],
+     "beats": [
+      "where",
+      "older",
+      "label"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    }
+   ]
+  },
+  {
+   "title": "Source and context",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Question one: who posted it first, and where? Before you study a single pixel, trace the clip back to the earliest account and the earliest page you can find.",
+     "tag": "QUESTION 1: SOURCE",
+     "text": "Who posted it first, and where?",
+     "beats": [
+      "first",
+      "earliest"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "flow",
+     "say": "Work backwards one step at a time. Start with the post you saw. Then look at the account that shared it. Then look for earlier posts of the same clip. Each step is a plain click, not a special tool, and each one narrows the question.",
+     "title": "TRACE THE SOURCE",
+     "nodes": [
+      "The post you saw",
+      "The account behind it",
+      "Earlier posts"
+     ],
+     "caption": "Go back one step at a time",
+     "beats": [
+      "post",
+      "account",
+      "earlier"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "points",
+     "say": "Ask the three basic questions of any clip. Who filmed it? When was it filmed? And where, exactly? If a caption cannot answer them, treat it as a claim, not a fact, and keep looking.",
+     "title": "WHO, WHEN, WHERE",
+     "items": [
+      "Who filmed it?",
+      "When was it filmed?",
+      "Where exactly?",
+      "Do other sources agree?"
+     ],
+     "beats": [
+      "who",
+      "when",
+      "where"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "terminal",
+     "say": "Here is a made-up example. A clip claims to show a flooded street today. You look for older copies and find the same footage posted last year. The caption was wrong, and the pixels never mattered.",
+     "title": "A MADE-UP EXAMPLE",
+     "nodes": [
+      "Read the claim",
+      "Find older copies",
+      "Compare the dates"
+     ],
+     "caption": "Assumed example, not a real clip",
+     "beats": [
+      "older",
+      "last year"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Claim: flooded street, filmed today"
+       },
+       {
+        "out": "Found: same clip posted last year"
+       },
+       {
+        "out": "Verdict: old clip, wrong date"
+       }
+      ]
+     },
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "compare",
+     "say": "A caption is just words attached to a clip. Set what it says next to what you can actually check. A date, a place, and a cause are claims. Earlier copies, other angles, and the person who filmed it are evidence.",
+     "title": "CAPTION OR EVIDENCE",
+     "left": {
+      "title": "What the caption says",
+      "items": [
+       "A date",
+       "A place",
+       "A cause"
+      ]
+     },
+     "right": {
+      "title": "What you can check",
+      "items": [
+       "Earlier copies",
+       "Other angles",
+       "Who filmed it"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "caption",
+      "evidence"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    }
+   ]
+  },
+  {
+   "title": "Search the image",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Question two: can you find this picture somewhere else? Search with the picture itself, not with the words around it. The FBI also suggests considering reverse image search engines.",
+     "tag": "QUESTION 2: FIND COPIES",
+     "text": "Search with the picture itself.",
+     "beats": [
+      "picture",
+      "reverse"
+     ],
+     "src": "https://www.ic3.gov/PSA/2023/PSA230605"
+    },
+    {
+     "v": "flow",
+     "say": "Google's help page lists easy ways in on a computer. Upload a file. Drag the image into the search box. Or paste the image address. All three lead to the same kind of result list.",
+     "title": "SEARCH BY IMAGE",
+     "nodes": [
+      "Upload a file",
+      "Drag it in",
+      "Paste its link"
+     ],
+     "caption": "Three ways in on a computer",
+     "beats": [
+      "upload",
+      "drag",
+      "paste"
+     ],
+     "src": "https://support.google.com/websearch/answer/1325808"
+    },
+    {
+     "v": "terminal",
+     "say": "Reading the results is a small detective job. Look for the earliest page. Look at whether later pages copy the same caption. If the earliest page is older than the claim, the claim was not first.",
+     "title": "READ THE RESULTS",
+     "nodes": [
+      "Find the earliest",
+      "Compare captions",
+      "Judge the claim"
+     ],
+     "caption": "Assumed example, not a real search",
+     "beats": [
+      "earliest",
+      "older"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Earliest page: dated before the claim"
+       },
+       {
+        "out": "Later pages: copy the same caption"
+       },
+       {
+        "out": "Your clip: not the original"
+       }
+      ]
+     },
+     "src": "https://support.google.com/websearch/answer/1325808"
+    },
+    {
+     "v": "compare",
+     "say": "Google also has About this image. It can show when Google may first have seen the picture, early uses, and how other sites use it. It is only available in some regions, so treat a missing panel as normal.",
+     "title": "TWO HELPERS",
+     "left": {
+      "title": "Image search",
+      "items": [
+       "Pages with the image",
+       "Similar images",
+       "Visual matches"
+      ]
+     },
+     "right": {
+      "title": "About this image",
+      "items": [
+       "First seen date",
+       "Early uses",
+       "How it was made"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "first seen",
+      "early uses"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    }
+   ]
+  },
+  {
+   "title": "Labels and provenance",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Question three: does the file carry a provenance label? Some images and videos carry Content Credentials, a standard from the C2PA. It is a record of where a file began and what happened to it.",
+     "tag": "QUESTION 3: LABEL",
+     "text": "Does it carry Content Credentials?",
+     "beats": [
+      "label",
+      "Content Credentials"
+     ],
+     "src": "https://c2pa.org/"
+    },
+    {
+     "v": "stat",
+     "say": "The C2PA site describes Content Credentials as working like a nutrition label for digital content. A nutrition label does not tell you if food is tasty. It tells you what is inside, so you can decide for yourself.",
+     "value": "LABEL",
+     "label": "C2PA compares Content Credentials to a nutrition label",
+     "beats": [
+      "nutrition",
+      "inside"
+     ],
+     "src": "https://c2pa.org/"
+    },
+    {
+     "v": "flow",
+     "say": "The C2PA calls it an open standard to establish the origin and edits of digital content. So a label can show where a file began, what edits followed, and whether that record is still intact.",
+     "title": "WHAT A LABEL RECORDS",
+     "nodes": [
+      "Where it began",
+      "What edits followed",
+      "Is the record intact"
+     ],
+     "caption": "Origin, edits, integrity",
+     "beats": [
+      "origin",
+      "edits",
+      "intact"
+     ],
+     "src": "https://c2pa.org/"
+    },
+    {
+     "v": "points",
+     "say": "How do you check one? Go to the official C2PA site. Use a tool that reads Content Credentials. Read the history it shows. And look at whether the record says it is intact. If nothing shows up, that is not the end of the story.",
+     "title": "HOW TO CHECK A LABEL",
+     "items": [
+      "Start at the official C2PA site",
+      "Use a tool that reads credentials",
+      "Read the history it shows",
+      "Check the record is intact"
+     ],
+     "beats": [
+      "official",
+      "history"
+     ],
+     "src": "https://c2pa.org/"
+    },
+    {
+     "v": "compare",
+     "say": "Be clear about what a valid label shows. The C2PA explainer says verification checks that the record is well-formed, untampered, and from a known signer. It makes no value judgment on whether the statements are true.",
+     "title": "WHAT IT CHECKS",
+     "left": {
+      "title": "A valid label shows",
+      "items": [
+       "A well-formed record",
+       "No tampering",
+       "A known signer"
+      ]
+     },
+     "right": {
+      "title": "It cannot tell you",
+      "items": [
+       "That claims are true",
+       "That the caption fits",
+       "Misinformation is solved"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "well-formed",
+      "true"
+     ],
+     "src": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf"
+    }
+   ]
+  },
+  {
+   "title": "Go deeper",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Now the limit that matters most. The C2PA FAQ says credentials are typically embedded in a file, but they can be separated. Metadata can be removed by accident or on purpose.",
+     "value": "SEPARATED",
+     "label": "credentials can be removed, by accident or on purpose",
+     "beats": [
+      "separated",
+      "removed"
+     ],
+     "src": "https://c2pa.org/faq",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "So what does a missing label mean? Our reading of that FAQ: very little. A file with no label is not proven fake, and it is not proven real. It is simply unlabelled.",
+     "tag": "OUR READING",
+     "text": "No label proves nothing, either way.",
+     "beats": [
+      "missing",
+      "unlabelled"
+     ],
+     "src": "https://c2pa.org/faq",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "The FAQ describes a way back. Soft bindings, such as invisible watermarks or fingerprints, can help rediscover a credential after it was removed. Recovery can help, but you should not count on it.",
+     "title": "RECOVER A LOST LABEL",
+     "nodes": [
+      "Credential stripped",
+      "Watermark or fingerprint",
+      "Record found again"
+     ],
+     "caption": "Recovery can help, not always",
+     "beats": [
+      "stripped",
+      "recover"
+     ],
+     "src": "https://c2pa.org/faq",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Google's own help page adds a warning. Credit and source-type details can be modified with image generation and editing tools. So even a label inside About this image deserves a second source.",
+     "tag": "ABOUT THIS IMAGE HELP",
+     "text": "Metadata can be modified with editing tools.",
+     "beats": [
+      "warning",
+      "modified"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "What about faces? MIT's Detect Fakes project lists cues. Does the blinking look normal? Does glare on glasses move correctly? Do lips match the words? Do shadows around the eyes make sense?",
+     "title": "MIT'S FACE CUES",
+     "items": [
+      "Does blinking look normal?",
+      "Does glasses glare move right?",
+      "Do lips match the words?",
+      "Are eye shadows plausible?"
+     ],
+     "beats": [
+      "blinking",
+      "glare",
+      "lips"
+     ],
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "But the same page is blunt about limits. It says there is no single tell-tale sign of a fake, and that high-quality deepfakes are not easy to discern. Cues are hints, not a test.",
+     "tag": "MIT'S LIMIT",
+     "text": "There is no single tell-tale sign.",
+     "beats": [
+      "blunt",
+      "hints"
+     ],
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Here is the honest summary. No tool in this video is certain. Each gives a hint, a clue, or a record. The C2PA explainer itself says its standard does not solve misinformation alone.",
+     "value": "HINTS",
+     "label": "no tool is certain, so combine them",
+     "beats": [
+      "certain",
+      "misinformation"
+     ],
+     "src": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Pause before sharing",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Question four: can this wait? Speed helps a fake spread. A clip that stirs strong feelings is exactly the clip to hold for 10 minutes while you do the checks. Ten is our own suggestion, not a rule.",
+     "value": "10 MIN",
+     "label": "our suggested pause: an assumption, not a rule",
+     "beats": [
+      "wait",
+      "ten"
+     ],
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+    },
+    {
+     "v": "flow",
+     "say": "Here is the whole routine, and it takes about two minutes. Trace the source. Search the image. Check for a label. Then decide, with all three clues in front of you instead of just a feeling. Calm checks beat quick reactions.",
+     "title": "THE 2-MINUTE ROUTINE",
+     "nodes": [
+      "Trace the source",
+      "Search the image",
+      "Check for a label"
+     ],
+     "caption": "Then decide",
+     "beats": [
+      "trace",
+      "search",
+      "label"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "compare",
+     "say": "When should you share, and when should you hold? Share when the source is clear and earlier copies agree. Hold when there is no source, an older copy appears, or only a caption backs the clip.",
+     "title": "SHARE OR HOLD",
+     "left": {
+      "title": "Share when",
+      "items": [
+       "The source is clear",
+       "Earlier copies agree",
+       "A label checks out"
+      ]
+     },
+     "right": {
+      "title": "Hold when",
+      "items": [
+       "There is no source",
+       "An older copy appears",
+       "Only a caption backs it"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "share",
+      "hold"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "points",
+     "say": "You do not have to choose between sharing and silence. Ask for the original link. Send the clip privately to a friend who knows the topic. Say that it is not verified yet. Report it if it could harm someone.",
+     "title": "INSTEAD OF SHARING",
+     "items": [
+      "Ask for the original link",
+      "Ask a friend privately",
+      "Say: not verified yet",
+      "Report it if it harms"
+     ],
+     "beats": [
+      "link",
+      "privately",
+      "verified"
+     ],
+     "src": "https://www.ic3.gov/PSA/2023/PSA230605"
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "To recap. Trace the source before you study pixels. Search with the picture itself. Look for a provenance label, but know that no label proves little. And pause before you share.",
+     "title": "RECAP",
+     "items": [
+      "Trace the source first",
+      "Search with the picture",
+      "Check for a label",
+      "Pause before sharing"
+     ],
+     "beats": [
+      "source",
+      "label"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "flow",
+     "say": "Remember the order, because the order is the trick. Context first, then image search, then labels, and visual cues last. Pixels are the weakest clue, so they come at the end.",
+     "title": "THE ORDER TO USE",
+     "nodes": [
+      "Context and source",
+      "Image search and labels",
+      "Visual cues last"
+     ],
+     "caption": "Weakest clue goes last",
+     "beats": [
+      "order",
+      "last"
+     ],
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+    },
+    {
+     "v": "points",
+     "say": "So, who posted that clip first? Now you can find out, and you do not need any special skill to do it. Try this today: pick one clip you saw, search it with its image, find the earliest copy, and wait before you share.",
+     "title": "TRY THIS NOW",
+     "items": [
+      "Pick one clip you saw",
+      "Search it with its image",
+      "Find the earliest copy",
+      "Wait before you share"
+     ],
+     "beats": [
+      "clip",
+      "earliest"
+     ],
+     "src": "https://support.google.com/websearch/answer/1325808"
+    }
+   ]
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "calculation",
+  "runnable_code",
+  "pitfalls",
+  "comparison_table",
+  "decision_framework"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Figures marked as assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://support.google.com/websearch/answer/14177408",
+   "verified": "2026-12-06",
+   "claim": "About this image: first seen, early uses, how made or edited, metadata can be modified, only some regions"
+  },
+  {
+   "url": "https://support.google.com/websearch/answer/1325808",
+   "verified": "2026-12-06",
+   "claim": "Search by image: upload, drag, paste a link, right-click in Chrome; results show sites hosting the same or similar image"
+  },
+  {
+   "url": "https://c2pa.org/",
+   "verified": "2026-12-06",
+   "claim": "C2PA: open standard for origin and edits, Content Credentials like a nutrition label"
+  },
+  {
+   "url": "https://c2pa.org/faq",
+   "verified": "2026-12-06",
+   "claim": "C2PA FAQ: credentials can be separated, soft bindings can recover them, any modification breaks the link, no attribution to people in core spec"
+  },
+  {
+   "url": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf",
+   "verified": "2026-12-06",
+   "claim": "C2PA explainer: checks well-formed, untampered, trusted signer; no value judgments; not a cure-all for misinformation"
+  },
+  {
+   "url": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+   "verified": "2026-12-06",
+   "claim": "MIT Media Lab Detect Fakes: no single tell-tale sign, eight cues, high-quality fakes not easy to discern"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2023/PSA230605",
+   "verified": "2026-12-06",
+   "claim": "FBI PSA: consider using reverse image search engines"
+  }
+ ],
+ "native_review": false
+}

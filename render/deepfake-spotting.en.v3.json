@@ -1,0 +1,218 @@
+{
+ "outro": {
+  "takeaway": "Source first, pixels last.",
+  "action": "Wait ten minutes before sharing.",
+  "next": "How to write a prompt"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 13",
+ "title": "Real or fake clip? Check the source first",
+ "steps": [
+  "CLIP",
+  "SOURCE",
+  "LABEL",
+  "PAUSE"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 viral clip.",
+    "Is it real?"
+   ],
+   "say": "1 viral clip. Is it real?",
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "SOURCE",
+   "sub": "first, pixels later",
+   "say": "Judging by pixels is the usual mistake. Start with the source.",
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "NONE",
+   "label": "single tell-tale sign of a fake, says MIT",
+   "sub": "pixel cues are only hints",
+   "say": "MIT says no single sign gives a fake away.",
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Search with the picture, not the caption.",
+   "sub": "An illustration",
+   "src": "https://support.google.com/websearch/answer/1325808",
+   "caption": "SEARCH THE IMAGE",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "open google.com"
+     },
+     {
+      "out": "Click the search by image icon"
+     },
+     {
+      "out": "Upload a file or paste a link"
+     },
+     {
+      "out": "Find the earliest copy"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "ANY LABEL ON IT?",
+   "sub": "Content Credentials",
+   "say": "Does it carry a label?",
+   "src": "https://c2pa.org/"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "C2PA",
+   "label": "an open standard for origin and edits",
+   "sub": "like a nutrition label",
+   "say": "Content Credentials work like a nutrition label.",
+   "src": "https://c2pa.org/",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 CHECKS",
+   "items": [
+    "Find the source",
+    "Search the image",
+    "Check for a label"
+   ],
+   "sub": "Check 1",
+   "say": "One: find the source.",
+   "src": "https://support.google.com/websearch/answer/14177408"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 CHECKS",
+   "items": [
+    "Find the source",
+    "Search the image",
+    "Check for a label"
+   ],
+   "sub": "Check 2",
+   "say": "Two: search the image.",
+   "src": "https://support.google.com/websearch/answer/1325808"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "But labels can be stripped, so no label proves nothing.",
+   "sub": "From the C2PA FAQ",
+   "src": "https://c2pa.org/faq",
+   "caption": "A LABEL CAN VANISH",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Label stripped"
+     },
+     {
+      "out": "Verdict: unknown"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 CHECKS",
+   "items": [
+    "Find the source",
+    "Search the image",
+    "Check for a label"
+   ],
+   "sub": "Check 3",
+   "say": "Three: check for a label.",
+   "src": "https://c2pa.org/",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "Source first",
+    "Search the image",
+    "Labels are hints"
+   ],
+   "sub": "Recap",
+   "say": "In short: source, image search, label, then pause.",
+   "src": "https://support.google.com/websearch/answer/14177408"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TRY THIS",
+   "hint": "Wait ten minutes before sharing",
+   "sub": "Next: writing prompts",
+   "say": "So is the clip real? Try this: wait before you share.",
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Figures marked as assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://support.google.com/websearch/answer/14177408",
+   "verified": "2026-12-06",
+   "claim": "About this image"
+  },
+  {
+   "url": "https://support.google.com/websearch/answer/1325808",
+   "verified": "2026-12-06",
+   "claim": "Search by image"
+  },
+  {
+   "url": "https://c2pa.org/",
+   "verified": "2026-12-06",
+   "claim": "C2PA overview"
+  },
+  {
+   "url": "https://c2pa.org/faq",
+   "verified": "2026-12-06",
+   "claim": "C2PA FAQ"
+  },
+  {
+   "url": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+   "verified": "2026-12-06",
+   "claim": "MIT Detect Fakes"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

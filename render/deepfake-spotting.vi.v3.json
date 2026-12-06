@@ -1,0 +1,218 @@
+{
+ "outro": {
+  "takeaway": "Nguồn trước, điểm ảnh sau.",
+  "action": "Chờ mười phút trước khi chia sẻ.",
+  "next": "Cách viết lời nhắc"
+ },
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 13",
+ "title": "Video thật hay giả? Kiểm tra nguồn trước",
+ "steps": [
+  "VIDEO",
+  "NGUỒN",
+  "NHÃN",
+  "DỪNG"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 video lan truyền.",
+    "Nó có thật?"
+   ],
+   "say": "1 video lan truyền. Nó có thật không?",
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "NGUỒN",
+   "sub": "trước, điểm ảnh sau",
+   "say": "Soi từng điểm ảnh là sai lầm hay gặp. Hãy bắt đầu từ nguồn.",
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "KHÔNG",
+   "label": "dấu hiệu đơn lẻ chắc chắn của đồ giả, theo MIT",
+   "sub": "dấu hiệu ảnh chỉ là gợi ý",
+   "say": "MIT nói không có dấu hiệu nào đơn lẻ vạch trần đồ giả.",
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Hãy tìm bằng bức ảnh, không phải chú thích.",
+   "sub": "Ví dụ minh họa",
+   "src": "https://support.google.com/websearch/answer/1325808",
+   "caption": "TÌM BẰNG ẢNH",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "open google.com"
+     },
+     {
+      "out": "Bấm biểu tượng tìm bằng ảnh"
+     },
+     {
+      "out": "Tải tệp lên hoặc dán đường dẫn"
+     },
+     {
+      "out": "Tìm bản sớm nhất"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "CÓ NHÃN XUẤT XỨ?",
+   "sub": "nhãn xuất xứ",
+   "say": "Nó có mang nhãn không?",
+   "src": "https://c2pa.org/"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "C2PA",
+   "label": "chuẩn mở cho nguồn gốc và chỉnh sửa",
+   "sub": "như nhãn dinh dưỡng",
+   "say": "Nhãn xuất xứ hoạt động như nhãn dinh dưỡng.",
+   "src": "https://c2pa.org/",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 BƯỚC KIỂM",
+   "items": [
+    "Tìm nguồn",
+    "Tìm bằng ảnh",
+    "Kiểm tra nhãn"
+   ],
+   "sub": "Bước 1",
+   "say": "Một: tìm nguồn.",
+   "src": "https://support.google.com/websearch/answer/14177408"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 BƯỚC KIỂM",
+   "items": [
+    "Tìm nguồn",
+    "Tìm bằng ảnh",
+    "Kiểm tra nhãn"
+   ],
+   "sub": "Bước 2",
+   "say": "Hai: tìm bằng ảnh.",
+   "src": "https://support.google.com/websearch/answer/1325808"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Nhưng nhãn có thể bị gỡ, nên không nhãn thì chẳng chứng minh gì.",
+   "sub": "Theo hỏi đáp của C2PA",
+   "src": "https://c2pa.org/faq",
+   "caption": "NHÃN CÓ THỂ BIẾN MẤT",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Nhãn bị gỡ"
+     },
+     {
+      "out": "Kết luận: chưa biết"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 BƯỚC KIỂM",
+   "items": [
+    "Tìm nguồn",
+    "Tìm bằng ảnh",
+    "Kiểm tra nhãn"
+   ],
+   "sub": "Bước 3",
+   "say": "Ba: kiểm tra nhãn.",
+   "src": "https://c2pa.org/",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "TÓM TẮT",
+   "items": [
+    "Nguồn trước",
+    "Tìm bằng ảnh",
+    "Nhãn chỉ là gợi ý"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại: nguồn, tìm ảnh, nhãn, rồi dừng lại.",
+   "src": "https://support.google.com/websearch/answer/14177408"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "THỬ NGAY",
+   "hint": "Chờ mười phút trước khi chia sẻ",
+   "sub": "Tiếp theo: viết lời nhắc",
+   "say": "Vậy video có thật không? Hãy thử: chờ rồi mới chia sẻ.",
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://support.google.com/websearch/answer/14177408",
+   "verified": "2026-12-06",
+   "claim": "About this image"
+  },
+  {
+   "url": "https://support.google.com/websearch/answer/1325808",
+   "verified": "2026-12-06",
+   "claim": "Search by image"
+  },
+  {
+   "url": "https://c2pa.org/",
+   "verified": "2026-12-06",
+   "claim": "C2PA overview"
+  },
+  {
+   "url": "https://c2pa.org/faq",
+   "verified": "2026-12-06",
+   "claim": "C2PA FAQ"
+  },
+  {
+   "url": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+   "verified": "2026-12-06",
+   "claim": "MIT Detect Fakes"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}
