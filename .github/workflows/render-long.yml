@@ -80,14 +80,15 @@ jobs:
       - name: Install voice deps
         run: |
           t0=$(date +%s)
+          pipq() { pip install -q "$@" > "$RUNNER_TEMP/pip.log" 2>&1 || { msg="$(tail -n 12 "$RUNNER_TEMP/pip.log" | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; echo "::error title=pip install failed ($*)::$msg"; exit 1; }; }   # the reason on the run page, no sign-in needed
           D="$(python3 render/tts.py --deps "render/long/$SLUG.$LANG_.json")"
           PIP="$(printf '%s\n' "$D" | sed -n "s/^PIP=//p" | tr -d "'")"; TORCH="$(printf '%s\n' "$D" | sed -n 's/^TORCH=//p')"
-          if [ "$TORCH" = 1 ]; then pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; fi
+          if [ "$TORCH" = 1 ]; then pipq torch torchaudio --index-url https://download.pytorch.org/whl/cpu; fi
           if [ -n "$TTS_WORDS" ]; then PIP="$PIP faster-whisper"; fi
           if [ -n "$TTS_WORDS" ] && [ "$ALIGN" = ctc ] && [ "$LANG_" = vi ]; then   # CTC aligner (render/align_ctc.py): CPU torch + transformers
             [ "$TORCH" = 1 ] || pip install -q torch --index-url https://download.pytorch.org/whl/cpu
             PIP="$PIP transformers"; fi
-          pip install -q $PIP pillow numpy   # render_long.py imports the renderer (PIL) even with --audio-only
+          pipq $PIP pillow numpy   # render_long.py imports the renderer (PIL) even with --audio-only
           if [ "$LANG_" = ja ]; then python3 -m unidic download; fi   # Japanese phonemizer dictionary
           echo "- $SLUG.$LANG_ shard $SHARD: install deps $(( $(date +%s)-t0 ))s" >> "$GITHUB_STEP_SUMMARY"
       - name: Voice (fails loudly on silence / missing audio)
