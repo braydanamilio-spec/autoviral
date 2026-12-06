@@ -10,8 +10,8 @@ function soft(p){return p.catch(function(){return null})}
 window.loadFlow=function(){if(window.__DEV_FLOW){F.d=window.__DEV_FLOW;F.loading=false;F.at=Date.now();return}
  if(F.loading)return;F.loading=true;F.err=null;
  Promise.all([getJ('pipeline/data/review/videos.json'),soft(getJ('config/video_pipeline.json')),soft(getJ('pipeline/data/schedule/plan.json')),soft(getJ('config/auto_publish.json')),soft(getJ('config/web_publish.json')),
-  soft(getJ('/admin/flow.json',1)),soft(getJ('/admin/build-stats.json',1)),soft(getJ('https://api.github.com/repos/'+GHR+'/issues?labels=ci-failure&state=open&per_page=30',1))
- ]).then(function(a){F.d={videos:(a[0]&&a[0].items)||[],vp:a[1]||{},plan:a[2]||{},ap:a[3]||{},wp:a[4]||{},flow:a[5],bs:a[6],issues:Array.isArray(a[7])?a[7].filter(function(i){return !i.pull_request}):null}}).catch(function(e){F.err=String(e.message||e)}).then(function(){F.loading=false;F.at=Date.now();if(window.CURPAGE&&window.CURPAGE()==='flow')window.rerender()})};
+  soft(getJ('pipeline/data/review/pipeline-status.json')),soft(getJ('/admin/flow.json',1)),soft(getJ('/admin/build-stats.json',1)),soft(getJ('https://api.github.com/repos/'+GHR+'/issues?labels=ci-failure&state=open&per_page=30',1))
+ ]).then(function(a){F.d={videos:(a[0]&&a[0].items)||[],vp:a[1]||{},plan:a[2]||{},ap:a[3]||{},wp:a[4]||{},st:a[5],flow:a[6],bs:a[7],issues:Array.isArray(a[8])?a[8].filter(function(i){return !i.pull_request}):null}}).catch(function(e){F.err=String(e.message||e)}).then(function(){F.loading=false;F.at=Date.now();if(window.CURPAGE&&window.CURPAGE()==='flow')window.rerender()})};
 function hrs(iso){var d=Date.parse(iso||'');return isNaN(d)?null:(Date.now()-d)/36e5}
 function pill(tone,txt,title){return '<span class="pill '+tone+'"'+(title?' title="'+esc(title)+'"':'')+'>'+esc(txt)+'</span>'}
 function sc(v){return v==null||v===''?'—':(+v).toFixed(1)}
@@ -62,6 +62,10 @@ function videoTable(){var d=F.d,all=d.videos.slice().sort(function(a,b){var ia=v
  var body=rows.length?'<div class="fl-scroll"><table class="fl-t"><thead><tr><th>'+t('fl_video')+'</th><th>'+t('fl_lang')+'</th><th>'+t('fl_step')+'</th><th>QC</th><th>'+t('fl_reason')+'</th><th>Run</th></tr></thead><tbody>'+rows.map(function(x){var i=vInfo(x);
   return '<tr class="'+(i.tone==='bad'?'fl-bad':'')+'"><td><b>'+esc(x.slug||x.id)+'</b></td><td class="mono">'+esc(x.lang)+'</td><td>'+pill(i.tone,stLabel(i),i.p.step||'')+(i.p.tries?' <span class="sub">×'+i.p.tries+'</span>':'')+'</td><td>'+scoreCell(x,i)+'</td><td>'+reasonCell(i)+'</td><td>'+runCell(x,i)+'</td></tr>'}).join('')+'</tbody></table></div>':'<div class="empty">'+t('fl_none')+'</div>';
  return '<section class="card"><div class="ch"><h3>'+t('fl_videos')+'</h3>'+chips+'</div>'+body+'</section>'}
+/* ---- counters per kind written by the pipeline tick (pipeline-status.json) ---- */
+function kinds(){var s=F.d.st;if(!s||!s.kinds)return '<section class="card"><h3>'+t('fl_kinds')+'</h3><div class="empty">'+t('fl_kinds_none')+'</div></section>';
+ var K=['in_scope','running','passed_qc','stored','store_pending','qc_failed','blocked','scheduled','voiced_today'],lim=s.limits_today||{};
+ return '<section class="card"><h3>'+t('fl_kinds')+'</h3><p class="sub">'+t('fl_kinds_sub')+(s.updated?' · '+window.fmtDT(s.updated):'')+' · <a target="_blank" rel="noopener" href="'+GH+'/blob/main/docs/CAPACITY.md">'+t('fl_cap')+'</a></p><div class="fl-scroll"><table class="fl-t fl-grid"><thead><tr><th>'+t('fl_kind')+'</th>'+K.map(function(k){return '<th>'+t('fl_c_'+k)+'</th>'}).join('')+'</tr></thead><tbody>'+['long','short'].map(function(k){var o=s.kinds[k]||{};return '<tr><td><b>'+t('fl_k_'+k)+'</b></td>'+K.map(function(c){var v=o[c]||0,tone=(c==='qc_failed'||c==='blocked')&&v?'bad':c==='store_pending'&&v?'warn':(c==='stored'||c==='passed_qc')&&v?'ok':'';return '<td class="mono '+tone+'">'+v+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'+(Object.keys(lim).length?'<p class="sub mono">'+t('fl_limits')+': '+esc(JSON.stringify(lim))+'</p>':'')+'</section>'}
 /* ---- 30-day progress per language ---- */
 function progress(){var d=F.d,cut=Date.now()-30*864e5,pl=d.plan||{},sl=pl.slots||[],rows=LN.map(function(l){
   var v=d.videos.filter(function(x){return x.lang===l&&(Date.parse(x.updated||x.drafted_at||'')||0)>=cut}),inf=v.map(vInfo);
@@ -96,7 +100,7 @@ R.flow=function(){
  var head='<div class="ch"><span class="sub">'+t('fl_sub')+(F.at?' · '+window.fmtDT(new Date(F.at).toISOString()):'')+'</span><button class="btn sm" data-flreload="1">'+t('x076')+'</button></div>';
  if(F.err)return head+'<div class="alert bad"><b>✕</b><span>'+t('fl_err')+' <span class="mono">'+esc(F.err)+'</span></span></div>';
  if(!F.d)return head+'<div class="card"><div class="empty">'+t('fl_loading')+'</div></div>';
- return head+alertBox()+kpis()+videoTable()+'<div class="fl-two">'+progress()+switches()+'</div>'+queue()+webCal()+'<div class="fl-two">'+issues()+build()+'</div>'};
+ return head+alertBox()+kpis()+kinds()+videoTable()+'<div class="fl-two">'+progress()+switches()+'</div>'+queue()+webCal()+'<div class="fl-two">'+issues()+build()+'</div>'};
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-flang],[data-flreload]');if(!b)return;
  if(b.dataset.flreload){F.d=null;F.err=null}else F.lang=b.dataset.flang;window.rerender()});
 })();

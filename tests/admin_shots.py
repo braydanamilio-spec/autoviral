@@ -17,7 +17,7 @@ flow = {"built_at": iso(1), "start": day(0), "span_days": 90, "langs": {}}
 for i, l in enumerate(["vi", "en", "de", "fr", "es", "pt", "ja", "ko", "hi", "id", "it", "ru", "th", "tr", "ar"]):
     d = {day(k): 1 for k in range(63) if (l in ("vi", "en") and k % 7 in (0, 1, 3, 4, 5)) or (l not in ("vi", "en") and k % 21 == i % 21)}
     flow["langs"][l] = {"published": 100 + i, "days": d, "later": 0}
-data = {"videos": vids, "vp": L("config/video_pipeline.json"), "plan": L("pipeline/data/schedule/plan.json"), "ap": L("config/auto_publish.json"), "wp": L("config/web_publish.json"), "flow": flow,
+data = {"videos": vids, "vp": L("config/video_pipeline.json"), "plan": L("pipeline/data/schedule/plan.json"), "ap": L("config/auto_publish.json"), "wp": L("config/web_publish.json"), "flow": flow, "st": {"updated": iso(1), "limits_today": {"longs": 3}, "kinds": {"long": {"in_scope": 9, "running": 1, "passed_qc": 2, "stored": 1, "store_pending": 1, "qc_failed": 1, "blocked": 0, "scheduled": 0, "voiced_today": 1}, "short": {}}},
         "bs": {"public_bytes": 182400000, "budget_mb": 200, "files": 8200, "html_pages": 1518},
         "issues": [{"number": 412, "title": "security: secret scan failed on main", "html_url": "https://github.com/x/y/issues/412", "updated_at": iso(2)}]}
 tmp = tempfile.mkdtemp(); dash = os.path.join(tmp, "dashboard"); shutil.copytree(os.path.join(ROOT, "dashboard"), dash)
