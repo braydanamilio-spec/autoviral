@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T06:47:47Z",
+ "updated": "2026-12-06T06:47:59Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -801,6 +801,27 @@
     "alert": false
    },
    "updated": "2026-12-06T06:47:47Z"
+  },
+  {
+   "id": "tokens.pt-BR",
+   "slug": "tokens",
+   "lang": "pt-BR",
+   "kind": "long",
+   "title": "Tokens, do texto ao dinheiro: quanto pesa o português e como cortar a conta da IA",
+   "stage": "draft_silent",
+   "script_sha": "2c60c98b2d010d0d",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 47619700125,
+    "since": "2026-12-06T06:47:59Z",
+    "sig": "239f0841e9a9b7a4",
+    "script_sha": "2c60c98b2d010d0d",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-06T06:47:59Z"
   }
  ]
 }
