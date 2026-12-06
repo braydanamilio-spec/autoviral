@@ -1,0 +1,218 @@
+{
+ "outro": {
+  "takeaway": "Origem primeiro, pixels por último.",
+  "action": "Espere dez minutos antes de compartilhar.",
+  "next": "Como escrever um prompt"
+ },
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA PASSO A PASSO",
+ "ep": "EP 13",
+ "title": "Vídeo real ou falso? Veja a origem primeiro",
+ "steps": [
+  "VÍDEO",
+  "ORIGEM",
+  "SELO",
+  "PAUSA"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 vídeo viral.",
+    "É real?"
+   ],
+   "say": "1 vídeo viral. É real?",
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "ORIGEM",
+   "sub": "primeiro, pixels depois",
+   "say": "Julgar pelos pixels é o erro de sempre. Comece pela origem.",
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "NENHUM",
+   "label": "sinal único que entrega uma farsa, diz o MIT",
+   "sub": "sinais nos pixels são só indícios",
+   "say": "O MIT diz que nenhum sinal sozinho entrega uma farsa.",
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "sub": "Uma ilustração",
+   "caption": "PESQUISE A IMAGEM",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "abra o buscador"
+     },
+     {
+      "out": "Clique no ícone de busca por imagem"
+     },
+     {
+      "out": "Envie o arquivo ou cole o link"
+     },
+     {
+      "out": "Ache a cópia mais antiga"
+     }
+    ]
+   },
+   "say": "Pesquise com a imagem, não com a legenda.",
+   "src": "https://support.google.com/websearch/answer/1325808"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "TEM SELO?",
+   "sub": "Content Credentials",
+   "say": "O arquivo traz um selo?",
+   "src": "https://c2pa.org/"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "C2PA",
+   "label": "padrão aberto para origem e edições",
+   "sub": "como uma tabela nutricional",
+   "say": "As Content Credentials funcionam como uma tabela nutricional.",
+   "src": "https://c2pa.org/",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 CONFERÊNCIAS",
+   "items": [
+    "Ache a origem",
+    "Pesquise a imagem",
+    "Busque um selo"
+   ],
+   "sub": "Conferência 1",
+   "say": "Um: ache a origem.",
+   "src": "https://support.google.com/websearch/answer/14177408"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 CONFERÊNCIAS",
+   "items": [
+    "Ache a origem",
+    "Pesquise a imagem",
+    "Busque um selo"
+   ],
+   "sub": "Conferência 2",
+   "say": "Dois: pesquise a imagem.",
+   "src": "https://support.google.com/websearch/answer/1325808"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "sub": "Do FAQ da C2PA",
+   "caption": "UM SELO PODE SUMIR",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Selo removido"
+     },
+     {
+      "out": "Veredito: desconhecido"
+     }
+    ]
+   },
+   "say": "Mas selos podem ser removidos, então a falta de selo não prova nada.",
+   "src": "https://c2pa.org/faq",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 CONFERÊNCIAS",
+   "items": [
+    "Ache a origem",
+    "Pesquise a imagem",
+    "Busque um selo"
+   ],
+   "sub": "Conferência 3",
+   "say": "Três: busque um selo.",
+   "src": "https://c2pa.org/",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMO",
+   "items": [
+    "Origem primeiro",
+    "Pesquise a imagem",
+    "Selo é só indício"
+   ],
+   "sub": "Resumo",
+   "say": "Resumindo: origem, pesquisa de imagem, selo e depois uma pausa.",
+   "src": "https://support.google.com/websearch/answer/14177408"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "EXPERIMENTE",
+   "hint": "Espere dez minutos antes de compartilhar",
+   "sub": "Próximo: escrever prompts",
+   "say": "Então, o vídeo é real? Experimente: espere antes de compartilhar.",
+   "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Valores marcados como supostos são ilustrações. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+   "verified": "2026-12-06",
+   "claim": "Detect Fakes do MIT: nenhum sinal único de farsa"
+  },
+  {
+   "url": "https://support.google.com/websearch/answer/1325808",
+   "verified": "2026-12-06",
+   "claim": "Pesquisa por imagem: enviar, arrastar, colar um link"
+  },
+  {
+   "url": "https://support.google.com/websearch/answer/14177408",
+   "verified": "2026-12-06",
+   "claim": "Sobre esta imagem: primeira vez vista, primeiros usos"
+  },
+  {
+   "url": "https://c2pa.org/",
+   "verified": "2026-12-06",
+   "claim": "C2PA: padrão aberto para origem e edições"
+  },
+  {
+   "url": "https://c2pa.org/faq",
+   "verified": "2026-12-06",
+   "claim": "FAQ da C2PA: credenciais podem ser separadas"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

@@ -1,0 +1,209 @@
+{
+ "outro": {
+  "takeaway": "Confira nome, data e arquivo antes de enviar.",
+  "action": "Confira 3 coisas antes de apertar enviar.",
+  "next": "Como escrever um prompt"
+ },
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA PASSO A PASSO",
+ "ep": "EP 13",
+ "title": "A IA escreveu o e-mail: pode enviar?",
+ "steps": [
+  "REDIJA",
+  "RASCUNHO",
+  "CONFIRA",
+  "ENVIE"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "3 erros",
+    "em 1 e-mail."
+   ],
+   "say": "3 erros em 1 e-mail. Você acha?",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "CONFIRA",
+   "sub": "antes de enviar",
+   "say": "Calma, não envie ainda. Confira antes.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "3",
+   "label": "coisas para conferir",
+   "sub": "antes de apertar enviar",
+   "say": "São só três coisas para conferir.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "sub": "Uma ilustração",
+   "caption": "RASCUNHO COM FALHAS",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Prezada Marta,"
+     },
+     {
+      "out": "Envie até quinta."
+     },
+     {
+      "out": "Modelo em anexo."
+     }
+    ]
+   },
+   "say": "Um rascunho inventado. A colega é a Marina e o prazo é sexta, mas o texto está errado.",
+   "src": "https://support.google.com/mail/answer/14355636"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "NOME CERTO?",
+   "sub": "Confira a grafia",
+   "say": "Um: o nome está certo?",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 CONFERÊNCIAS",
+   "items": [
+    "O nome está certo",
+    "Data e valor certos",
+    "O arquivo foi anexado"
+   ],
+   "sub": "Conferência 1",
+   "say": "O nome tem que ser Marina, e não Marta.",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 CONFERÊNCIAS",
+   "items": [
+    "O nome está certo",
+    "Data e valor certos",
+    "O arquivo foi anexado"
+   ],
+   "sub": "Conferência 2",
+   "say": "Dois: data e valor estão certos?",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "sub": "Uma ilustração",
+   "caption": "O ARQUIVO EXISTE",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Modelo em anexo."
+     },
+     {
+      "out": "clipe: sim"
+     }
+    ]
+   },
+   "say": "Três: olhe o clipe de papel, não a frase.",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 CONFERÊNCIAS",
+   "items": [
+    "O nome está certo",
+    "Data e valor certos",
+    "O arquivo foi anexado"
+   ],
+   "sub": "Conferência 3",
+   "say": "Três: o arquivo foi mesmo anexado?",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "layer": "expert"
+  },
+  {
+   "v": "stamp",
+   "step": 3,
+   "word": "[CLIENTE]",
+   "sub": "use marcadores",
+   "say": "E não cole dados sigilosos. Use marcadores.",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMO",
+   "items": [
+    "Contexto, meta, tom",
+    "Rascunho é rascunho",
+    "Nome, data, arquivo"
+   ],
+   "sub": "Resumo",
+   "say": "Resumindo: dê contexto e confira nome, data e arquivo.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "EXPERIMENTE",
+   "hint": "Confira 3 coisas antes de enviar",
+   "sub": "Próximo: escrever prompts",
+   "say": "Então, achou os 3 erros daquele e-mail? Experimente: confira 3 coisas antes de enviar.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  }
+ ],
+ "format": "teardown",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Valores marcados como supostos são ilustrações. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://support.google.com/mail/answer/14355636",
+   "verified": "2026-12-06",
+   "claim": "O Gemini no Gmail pode sugerir informações incorretas"
+  },
+  {
+   "url": "https://support.google.com/mail/answer/13955415",
+   "verified": "2026-12-06",
+   "claim": "Ajude-me a escrever no Gmail: pedido específico, destinatário, tom"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "verified": "2026-12-06",
+   "claim": "Copilot no Outlook: revisar e editar o rascunho antes de enviar"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "Planos de consumidor podem treinar com o conteúdo, a menos que você desative"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

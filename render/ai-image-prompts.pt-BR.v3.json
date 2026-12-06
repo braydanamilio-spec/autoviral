@@ -1,0 +1,229 @@
+{
+ "outro": {
+  "takeaway": "Nomeie as partes, mude uma por vez.",
+  "action": "Mude só a luz e compare.",
+  "next": "Como escrever um prompt"
+ },
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA PASSO A PASSO",
+ "ep": "EP 13",
+ "title": "Imagem de IA bagunçada: mude uma coisa",
+ "steps": [
+  "IMAGEM",
+  "PARTES",
+  "UMA",
+  "REGRAS"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Imagem de IA",
+    "bagunçada? 1 hábito"
+   ],
+   "say": "Imagem de IA bagunçada? 1 hábito resolve.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "UMA",
+   "sub": "mudança por tentativa",
+   "say": "O erro é mudar tudo. Mude uma coisa por vez.",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "6",
+   "label": "partes para nomear",
+   "sub": "nossa lista",
+   "say": "Nomeie 6 partes.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "sub": "Uma ilustração",
+   "caption": "PARTES ROTULADAS",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Assunto: bule vermelho"
+     },
+     {
+      "out": "Cenário: mesa de madeira"
+     },
+     {
+      "out": "Estilo: aquarela"
+     },
+     {
+      "out": "Luz: janela suave"
+     }
+    ]
+   },
+   "say": "Assunto, cenário, estilo, luz.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "MUDAR O QUÊ?",
+   "sub": "Só uma parte",
+   "say": "A imagem saiu esquisita. O que mudar?",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "1",
+   "label": "parte por tentativa",
+   "sub": "segundo o guia oficial",
+   "say": "Mude 1 parte e compare.",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "sub": "Uma ilustração",
+   "caption": "SÓ A LUZ",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Luz: janela suave, de manhã"
+     },
+     {
+      "out": "só a luz mudou  ✓"
+     }
+    ]
+   },
+   "say": "Mude só a luz e veja o que acontece.",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 REGRAS",
+   "items": [
+    "Nomeie assunto e cenário",
+    "Some estilo, luz, câmera",
+    "Mude 1 parte por tentativa"
+   ],
+   "sub": "Regra 1",
+   "say": "Um: nomeie assunto e cenário.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 REGRAS",
+   "items": [
+    "Nomeie assunto e cenário",
+    "Some estilo, luz, câmera",
+    "Mude 1 parte por tentativa"
+   ],
+   "sub": "Regra 2",
+   "say": "Dois: some estilo e luz.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "sub": "Uma ilustração",
+   "caption": "DIGA DE FORMA POSITIVA",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Em vez de: sem carros"
+     },
+     {
+      "out": "Diga: uma rua vazia e tranquila  ✓"
+     }
+    ]
+   },
+   "say": "Diga o que quer: uma rua vazia, não sem carros.",
+   "src": "https://aistudio.google.com/docs/image-generation",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 REGRAS",
+   "items": [
+    "Nomeie assunto e cenário",
+    "Some estilo, luz, câmera",
+    "Mude 1 parte por tentativa"
+   ],
+   "sub": "Regra 3",
+   "say": "Três: mude uma parte por tentativa.",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMO",
+   "items": [
+    "Nomeie as partes",
+    "Diga de forma positiva",
+    "Mude uma por vez"
+   ],
+   "sub": "Resumo",
+   "say": "Resumindo: nomeie, diga de forma positiva, mude uma.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "EXPERIMENTE",
+   "hint": "Mude só a luz e compare",
+   "sub": "Próximo: escrever prompts",
+   "say": "Imagem de IA bagunçada? Experimente o hábito: mude só a luz e compare.",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+  }
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Valores marcados como supostos são ilustrações. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://aistudio.google.com/docs/image-generation",
+   "verified": "2026-12-06",
+   "claim": "Modelo fotorrealista, descrição positiva, iterar"
+  },
+  {
+   "url": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "verified": "2026-12-06",
+   "claim": "Uma mudança por edição; declarar exclusões"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/image-generation",
+   "verified": "2026-12-06",
+   "claim": "Limites: texto, consistência, composição"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

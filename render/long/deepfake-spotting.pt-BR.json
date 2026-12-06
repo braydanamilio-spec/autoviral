@@ -1,0 +1,645 @@
+{
+ "outro": {
+  "takeaway": "Rastreie a origem, pesquise a imagem, busque um selo.",
+  "action": "Espere dez minutos antes de compartilhar um vídeo.",
+  "next": "Como escrever um prompt"
+ },
+ "lang": "pt-BR",
+ "tts": "auto",
+ "series": "IA PASSO A PASSO",
+ "ep": "LONGO 12",
+ "title": "Como saber se imagem ou vídeo é falso: origem primeiro, pixels por último",
+ "thumb": {
+  "line1": "CONFIRA ANTES DE COMPARTILHAR:",
+  "line2": "É REAL?",
+  "badge": "?",
+  "tag": "ORIGEM + SELO"
+ },
+ "format": "myth_vs_fact",
+ "value_types": [
+  "calculation",
+  "runnable_code",
+  "pitfalls",
+  "comparison_table",
+  "decision_framework"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Valores marcados como supostos são ilustrações. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://support.google.com/websearch/answer/14177408",
+   "verified": "2026-12-06",
+   "claim": "Sobre esta imagem: primeira vez vista, primeiros usos, como foi feita ou editada, metadados podem ser modificados, só em algumas regiões"
+  },
+  {
+   "url": "https://support.google.com/websearch/answer/1325808",
+   "verified": "2026-12-06",
+   "claim": "Pesquisa por imagem: enviar, arrastar, colar um link, clique direito no Chrome; os resultados mostram sites com a mesma imagem ou parecidas"
+  },
+  {
+   "url": "https://c2pa.org/",
+   "verified": "2026-12-06",
+   "claim": "C2PA: padrão aberto para origem e edições, Content Credentials como uma tabela nutricional"
+  },
+  {
+   "url": "https://c2pa.org/faq",
+   "verified": "2026-12-06",
+   "claim": "FAQ da C2PA: credenciais podem ser separadas, ligações suaves podem recuperá-las, qualquer modificação rompe o vínculo, sem atribuição a pessoas no padrão central"
+  },
+  {
+   "url": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf",
+   "verified": "2026-12-06",
+   "claim": "Documento explicativo da C2PA: confere se está bem formado, sem adulteração e com assinante conhecido; sem juízo de valor; não é solução para a desinformação"
+  },
+  {
+   "url": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+   "verified": "2026-12-06",
+   "claim": "Detect Fakes do MIT Media Lab: nenhum sinal único, oito sinais, farsas de alta qualidade não são fáceis de distinguir"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2023/PSA230605",
+   "verified": "2026-12-06",
+   "claim": "Alerta do FBI: considere usar buscadores de imagem reversa"
+  }
+ ],
+ "native_review": false,
+ "chapters": [
+  {
+   "title": "Introdução",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Aquele vídeo viral parece real, mas quem postou primeiro? Antes de compartilhar, há quatro perguntas calmas que você pode fazer. No fim deste vídeo, você terá uma rotina que leva uns dois minutos.",
+     "lines": [
+      "QUEM POSTOU",
+      "PRIMEIRO?"
+     ],
+     "tag": "É REAL?",
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "compare",
+     "say": "O erro de sempre é este: a pessoa fica olhando os pixels, caçando um dedo esquisito, e compartilha mesmo assim. O hábito mais seguro começa em outro lugar: achar a origem, pesquisar a imagem e só então decidir.",
+     "title": "DOIS HÁBITOS",
+     "left": {
+      "title": "Hábito de risco",
+      "items": [
+       "Julgar pelos pixels",
+       "Compartilhar na hora",
+       "Confiar na legenda"
+      ]
+     },
+     "right": {
+      "title": "Hábito seguro",
+      "items": [
+       "Achar a origem",
+       "Pesquisar a imagem",
+       "Esperar, depois decidir"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "pixels",
+      "origem"
+     ],
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+    },
+    {
+     "v": "points",
+     "say": "Vamos usar quatro perguntas. De onde veio? Existe uma cópia mais antiga? Tem um selo de procedência? E dá para esperar antes de compartilhar? Cada uma vem com um exemplo pequeno para você testar hoje.",
+     "title": "4 PERGUNTAS",
+     "items": [
+      "De onde veio?",
+      "Existe uma cópia mais antiga?",
+      "Tem selo de procedência?",
+      "Dá para esperar antes de compartilhar?"
+     ],
+     "beats": [
+      "onde",
+      "antiga",
+      "selo"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    }
+   ]
+  },
+  {
+   "title": "Origem e contexto",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Pergunta um: quem postou primeiro, e onde? Antes de analisar um único pixel, siga o vídeo de volta até a conta mais antiga e a página mais antiga que você achar.",
+     "tag": "PERGUNTA 1: ORIGEM",
+     "text": "Quem postou primeiro, e onde?",
+     "beats": [
+      "primeiro",
+      "antiga"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "flow",
+     "say": "Volte um passo de cada vez. Comece pela postagem que você viu. Depois olhe a conta que compartilhou. Depois busque postagens anteriores do mesmo vídeo. Cada passo é um clique comum, sem ferramenta especial, e cada um estreita a pergunta.",
+     "title": "RASTREIE A ORIGEM",
+     "nodes": [
+      "A postagem que você viu",
+      "A conta por trás",
+      "Postagens anteriores"
+     ],
+     "caption": "Volte um passo de cada vez",
+     "beats": [
+      "postagem",
+      "conta",
+      "anteriores"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "points",
+     "say": "Faça as três perguntas básicas para qualquer vídeo. Quem gravou? Quando foi gravado? E onde, exatamente? Se a legenda não responde, trate como uma alegação, não como fato, e continue procurando.",
+     "title": "QUEM, QUANDO, ONDE",
+     "items": [
+      "Quem gravou?",
+      "Quando foi gravado?",
+      "Onde, exatamente?",
+      "Outras fontes concordam?"
+     ],
+     "beats": [
+      "Quem",
+      "Quando",
+      "onde"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "terminal",
+     "say": "Veja um exemplo inventado. Um vídeo diz mostrar uma rua alagada hoje. Você busca cópias mais antigas e acha as mesmas imagens postadas no ano passado. A legenda estava errada, e os pixels nunca importaram.",
+     "title": "UM EXEMPLO INVENTADO",
+     "nodes": [
+      "Leia a alegação",
+      "Ache cópias antigas",
+      "Compare as datas"
+     ],
+     "caption": "Exemplo suposto, não é um vídeo real",
+     "term": {
+      "title": "ilustração",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Alegação: rua alagada, gravado hoje"
+       },
+       {
+        "out": "Achado: o mesmo vídeo postado ano passado"
+       },
+       {
+        "out": "Veredito: vídeo antigo, data errada"
+       }
+      ]
+     },
+     "beats": [
+      "antigas",
+      "ano passado"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "compare",
+     "say": "Uma legenda é só texto colado num vídeo. Ponha lado a lado o que ela diz e o que você realmente consegue conferir. Data, lugar e causa são alegações. Cópias anteriores, outros ângulos e quem gravou são evidências.",
+     "title": "LEGENDA OU EVIDÊNCIA",
+     "left": {
+      "title": "O que a legenda diz",
+      "items": [
+       "Uma data",
+       "Um lugar",
+       "Uma causa"
+      ]
+     },
+     "right": {
+      "title": "O que você pode conferir",
+      "items": [
+       "Cópias anteriores",
+       "Outros ângulos",
+       "Quem gravou"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "legenda",
+      "evidências"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    }
+   ]
+  },
+  {
+   "title": "Pesquise a imagem",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Pergunta dois: dá para achar essa imagem em outro lugar? Pesquise com a própria imagem, e não com as palavras ao redor. O FBI também sugere considerar buscadores de imagem reversa.",
+     "tag": "PERGUNTA 2: ACHE CÓPIAS",
+     "text": "Pesquise com a própria imagem.",
+     "beats": [
+      "imagem",
+      "FBI"
+     ],
+     "src": "https://www.ic3.gov/PSA/2023/PSA230605"
+    },
+    {
+     "v": "flow",
+     "say": "A página de ajuda do Google lista caminhos fáceis no computador. Enviar um arquivo. Arrastar a imagem para a caixa de busca. Ou colar o endereço da imagem. Os três levam a uma lista de resultados parecida.",
+     "title": "PESQUISA POR IMAGEM",
+     "nodes": [
+      "Envie um arquivo",
+      "Arraste para dentro",
+      "Cole o endereço"
+     ],
+     "caption": "Três entradas no computador",
+     "beats": [
+      "arquivo",
+      "arrastar",
+      "colar"
+     ],
+     "src": "https://support.google.com/websearch/answer/1325808"
+    },
+    {
+     "v": "terminal",
+     "say": "Ler os resultados é um pequeno trabalho de detetive. Busque a página mais antiga. Veja se as páginas mais novas copiam a mesma legenda. Se a página mais antiga é anterior à alegação, a alegação não foi a primeira.",
+     "title": "LEIA OS RESULTADOS",
+     "nodes": [
+      "Ache o mais antigo",
+      "Compare as legendas",
+      "Julgue a alegação"
+     ],
+     "caption": "Exemplo suposto, não é uma busca real",
+     "term": {
+      "title": "ilustração",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Página mais antiga: datada antes da alegação"
+       },
+       {
+        "out": "Páginas mais novas: repetem a mesma legenda"
+       },
+       {
+        "out": "Seu vídeo: não é o original"
+       }
+      ]
+     },
+     "beats": [
+      "mais antiga",
+      "legenda"
+     ],
+     "src": "https://support.google.com/websearch/answer/1325808"
+    },
+    {
+     "v": "compare",
+     "say": "O Google tem também o Sobre esta imagem. Ele pode mostrar quando o Google viu a imagem pela primeira vez, os primeiros usos e como outros sites a usam. Só está disponível em algumas regiões, então um painel ausente é normal.",
+     "title": "DOIS AJUDANTES",
+     "left": {
+      "title": "Pesquisa por imagem",
+      "items": [
+       "Páginas com a imagem",
+       "Imagens parecidas",
+       "Correspondências visuais"
+      ]
+     },
+     "right": {
+      "title": "Sobre esta imagem",
+      "items": [
+       "Data da primeira vez vista",
+       "Primeiros usos",
+       "Como foi feita"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "primeira vez",
+      "primeiros usos"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    }
+   ]
+  },
+  {
+   "title": "Selos e procedência",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Pergunta três: o arquivo traz um selo de procedência? Algumas imagens e vídeos carregam as Content Credentials, um padrão da C2PA. É um registro de onde o arquivo começou e do que aconteceu com ele.",
+     "tag": "PERGUNTA 3: SELO",
+     "text": "Tem Content Credentials?",
+     "beats": [
+      "selo",
+      "Content Credentials"
+     ],
+     "src": "https://c2pa.org/"
+    },
+    {
+     "v": "stat",
+     "say": "O site da C2PA descreve as Content Credentials como uma tabela nutricional do conteúdo digital. A tabela nutricional não diz se a comida é gostosa. Ela diz o que tem dentro, para você decidir por conta própria.",
+     "value": "SELO",
+     "label": "a C2PA compara as Content Credentials a uma tabela nutricional",
+     "beats": [
+      "nutricional",
+      "dentro"
+     ],
+     "src": "https://c2pa.org/"
+    },
+    {
+     "v": "flow",
+     "say": "A C2PA fala em um padrão aberto para estabelecer a origem e as edições do conteúdo digital. Então um selo pode mostrar onde o arquivo começou, que edições vieram depois e se esse registro ainda está intacto.",
+     "title": "O QUE UM SELO REGISTRA",
+     "nodes": [
+      "Onde começou",
+      "Quais edições vieram",
+      "O registro está intacto"
+     ],
+     "caption": "Origem, edições, integridade",
+     "beats": [
+      "origem",
+      "edições",
+      "intacto"
+     ],
+     "src": "https://c2pa.org/"
+    },
+    {
+     "v": "points",
+     "say": "Como conferir? Vá ao site oficial da C2PA. Use uma ferramenta que leia as Content Credentials. Leia o histórico que ela mostra. E veja se o registro diz que está intacto. Se nada aparecer, a história não termina ali.",
+     "title": "COMO CONFERIR UM SELO",
+     "items": [
+      "Comece no site oficial da C2PA",
+      "Use uma ferramenta que leia as credenciais",
+      "Leia o histórico mostrado",
+      "Veja se o registro está intacto"
+     ],
+     "beats": [
+      "oficial",
+      "histórico"
+     ],
+     "src": "https://c2pa.org/"
+    },
+    {
+     "v": "compare",
+     "say": "Seja claro sobre o que um selo válido mostra. O documento explicativo da C2PA diz que a verificação confere se o registro está bem formado, sem adulteração e feito por um assinante conhecido. Não faz juízo de valor sobre se o que está declarado é verdade.",
+     "title": "O QUE ELE CONFERE",
+     "left": {
+      "title": "Um selo válido mostra",
+      "items": [
+       "Um registro bem formado",
+       "Sem adulteração",
+       "Um assinante conhecido"
+      ]
+     },
+     "right": {
+      "title": "Ele não diz",
+      "items": [
+       "Que as alegações são verdadeiras",
+       "Que a legenda combina",
+       "Que a desinformação acabou"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "bem formado",
+      "verdade"
+     ],
+     "src": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf"
+    }
+   ]
+  },
+  {
+   "title": "Aprofundando",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Agora o limite que mais importa. O FAQ da C2PA diz que as credenciais costumam vir embutidas no arquivo, mas podem ser separadas. Os metadados podem ser removidos por acidente ou de propósito.",
+     "value": "SEPARADAS",
+     "label": "as credenciais podem ser removidas, por acidente ou de propósito",
+     "beats": [
+      "separadas",
+      "removidos"
+     ],
+     "src": "https://c2pa.org/faq",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Então o que significa a falta de selo? Na nossa leitura desse FAQ: muito pouco. Um arquivo sem selo não está provado como falso nem como real. Está só sem rótulo.",
+     "tag": "NOSSA LEITURA",
+     "text": "Sem selo não prova nada, para nenhum lado.",
+     "beats": [
+      "falta",
+      "rótulo"
+     ],
+     "src": "https://c2pa.org/faq",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "O FAQ descreve um caminho de volta. Ligações suaves, como marcas d'água invisíveis ou impressões digitais, podem ajudar a reencontrar uma credencial depois que ela foi removida. Recuperar pode ajudar, mas não conte com isso.",
+     "title": "RECUPERE UM SELO PERDIDO",
+     "nodes": [
+      "Credencial removida",
+      "Marca d'água ou impressão digital",
+      "Registro achado de novo"
+     ],
+     "caption": "Recuperar pode ajudar, nem sempre",
+     "beats": [
+      "removida",
+      "recuperar"
+     ],
+     "src": "https://c2pa.org/faq",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "A própria página de ajuda do Google traz um aviso. Detalhes de crédito e de tipo de fonte podem ser modificados com ferramentas de geração e edição de imagens. Então, até um selo dentro do Sobre esta imagem merece uma segunda fonte.",
+     "tag": "AJUDA DO SOBRE ESTA IMAGEM",
+     "text": "Metadados podem ser modificados com ferramentas de edição.",
+     "beats": [
+      "aviso",
+      "modificados",
+      "segunda fonte"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "E os rostos? O projeto Detect Fakes, do MIT, lista sinais. O piscar parece normal? O reflexo nos óculos se move corretamente? Os lábios acompanham as palavras? As sombras em volta dos olhos fazem sentido?",
+     "title": "SINAIS DE ROSTO DO MIT",
+     "items": [
+      "O piscar parece normal?",
+      "O reflexo nos óculos se move direito?",
+      "Os lábios batem com as palavras?",
+      "As sombras nos olhos fazem sentido?"
+     ],
+     "beats": [
+      "piscar",
+      "reflexo",
+      "lábios"
+     ],
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Mas a mesma página é direta sobre os limites. Ela diz que não existe um único sinal que denuncie uma farsa, e que deepfakes de alta qualidade não são fáceis de distinguir. Os sinais são indícios, não um teste.",
+     "tag": "O LIMITE DO MIT",
+     "text": "Não existe um único sinal que denuncie a farsa.",
+     "beats": [
+      "direta",
+      "indícios"
+     ],
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Este é o resumo honesto. Nenhuma ferramenta deste vídeo dá certeza. Cada uma dá um indício, uma pista ou um registro. O próprio documento da C2PA diz que o padrão sozinho não resolve a desinformação.",
+     "value": "INDÍCIOS",
+     "label": "nenhuma ferramenta é certeza, então combine",
+     "beats": [
+      "certeza",
+      "desinformação"
+     ],
+     "src": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Pause antes de compartilhar",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Pergunta quatro: dá para esperar? A pressa ajuda uma farsa a se espalhar. Um vídeo que mexe com a emoção é justamente o que vale segurar por 10 minutos enquanto você faz as conferências. Dez é uma sugestão nossa, não uma regra.",
+     "value": "10 MIN",
+     "label": "nossa pausa sugerida: uma suposição, não uma regra",
+     "beats": [
+      "esperar",
+      "10",
+      "dez"
+     ],
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+    },
+    {
+     "v": "flow",
+     "say": "Esta é a rotina inteira, e leva uns dois minutos. Rastreie a origem. Pesquise a imagem. Busque um selo. Então decida, com as três pistas na mão em vez de só uma sensação. Conferência calma ganha de reação rápida.",
+     "title": "A ROTINA DE 2 MINUTOS",
+     "nodes": [
+      "Rastreie a origem",
+      "Pesquise a imagem",
+      "Busque um selo"
+     ],
+     "caption": "Só então decida",
+     "beats": [
+      "Rastreie",
+      "Pesquise",
+      "selo"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "compare",
+     "say": "Quando compartilhar e quando segurar? Compartilhe quando a origem é clara e as cópias anteriores concordam. Segure quando não há origem, aparece uma cópia mais antiga ou só a legenda sustenta o vídeo.",
+     "title": "COMPARTILHAR OU SEGURAR",
+     "left": {
+      "title": "Compartilhe quando",
+      "items": [
+       "A origem é clara",
+       "Cópias anteriores concordam",
+       "Um selo confere"
+      ]
+     },
+     "right": {
+      "title": "Segure quando",
+      "items": [
+       "Não há origem",
+       "Aparece uma cópia mais antiga",
+       "Só a legenda sustenta"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "compartilhe",
+      "segure"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "points",
+     "say": "Você não precisa escolher entre compartilhar e ficar calado. Peça o link original. Mande o vídeo em particular para um amigo que entenda do assunto. Diga que ainda não foi verificado. E denuncie se puder prejudicar alguém.",
+     "title": "EM VEZ DE COMPARTILHAR",
+     "items": [
+      "Peça o link original",
+      "Pergunte em particular a um amigo",
+      "Diga: ainda não verificado",
+      "Denuncie se causar dano"
+     ],
+     "beats": [
+      "link",
+      "particular",
+      "verificado"
+     ],
+     "src": "https://www.ic3.gov/PSA/2023/PSA230605"
+    }
+   ]
+  },
+  {
+   "title": "Resumo",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Resumindo. Rastreie a origem antes de analisar pixels. Pesquise com a própria imagem. Busque um selo de procedência, sabendo que a falta de selo prova pouco. E pause antes de compartilhar.",
+     "title": "RESUMO",
+     "items": [
+      "Rastreie a origem primeiro",
+      "Pesquise com a imagem",
+      "Busque um selo",
+      "Pause antes de compartilhar"
+     ],
+     "beats": [
+      "origem",
+      "selo"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "v": "flow",
+     "say": "Guarde a ordem, porque a ordem é o truque. Primeiro contexto, depois pesquisa de imagem, depois selos, e os sinais visuais por último. Os pixels são a pista mais fraca, por isso ficam no fim.",
+     "title": "A ORDEM DE USO",
+     "nodes": [
+      "Contexto e origem",
+      "Pesquisa de imagem e selos",
+      "Sinais visuais por último"
+     ],
+     "caption": "A pista mais fraca vai por último",
+     "beats": [
+      "ordem",
+      "último"
+     ],
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+    },
+    {
+     "v": "points",
+     "say": "Então, quem postou aquele vídeo primeiro? Agora você consegue descobrir, e não precisa de nenhuma habilidade especial. Faça isto hoje: escolha um vídeo que você viu, pesquise com a imagem, ache a cópia mais antiga e espere antes de compartilhar.",
+     "title": "FAÇA AGORA",
+     "items": [
+      "Escolha um vídeo que viu",
+      "Pesquise com a imagem",
+      "Ache a cópia mais antiga",
+      "Espere antes de compartilhar"
+     ],
+     "beats": [
+      "vídeo",
+      "antiga"
+     ],
+     "src": "https://support.google.com/websearch/answer/1325808"
+    }
+   ]
+  }
+ ]
+}

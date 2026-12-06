@@ -1,0 +1,202 @@
+{
+ "outro": {
+  "takeaway": "A IA tem certeza, você precisa conferir.",
+  "action": "Abra hoje a fonte de uma afirmação.",
+  "next": "Golpes de voz com IA"
+ },
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA PASSO A PASSO",
+ "ep": "EP 13",
+ "title": "A IA fala com certeza: está certa?",
+ "steps": [
+  "CERTEZA",
+  "CASO",
+  "FONTE",
+  "3 PASSOS"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "A IA deu 3 fatos.",
+    "São verdade?"
+   ],
+   "say": "A IA deu 3 fatos. São verdade?",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "FONTE",
+   "sub": "não a promessa da IA",
+   "say": "Peça uma fonte, não uma promessa.",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "sub": "Da decisão judicial",
+   "caption": "A PERGUNTA",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Varghese é um caso real?"
+     },
+     {
+      "out": "IA: sim, existe ✓"
+     }
+    ]
+   },
+   "say": "Em 2023, um advogado perguntou a um chatbot se um caso era real. Ele disse que sim.",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "US$ 5.000",
+   "label": "de multa: os casos não existiam",
+   "sub": "Tribunal federal de Nova York, 22/06/2023",
+   "say": "Os casos não existiam. O tribunal multou os advogados em 5 mil dólares.",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "A IA PODE CONFIRMAR?",
+   "sub": "Não a mesma IA",
+   "say": "Então quem confirma? A mesma IA é que não.",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 PASSOS",
+   "items": [
+    "Escolha 3 afirmações",
+    "Abra a fonte",
+    "Iguale nomes, datas, números"
+   ],
+   "sub": "Passo 1",
+   "say": "Um: escolha as três afirmações que importam.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 PASSOS",
+   "items": [
+    "Escolha 3 afirmações",
+    "Abra a fonte",
+    "Iguale nomes, datas, números"
+   ],
+   "sub": "Passo 2",
+   "say": "Dois: abra a fonte primária.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "sub": "Um exemplo inventado",
+   "caption": "ERRADO: 10X E 2X",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "IA (inventado): 10x melhor"
+     },
+     {
+      "out": "Fonte: o dobro de chance ✗"
+     }
+    ]
+   },
+   "say": "Três: confira cada número. Num caso inventado, a IA disse dez vezes e a fonte, o dobro.",
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "2X",
+   "label": "o dobro de chance, segundo a fonte",
+   "sub": "A página de Stanford",
+   "say": "A fonte diz o dobro de chance.",
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 PASSOS",
+   "items": [
+    "Escolha 3 afirmações",
+    "Abra a fonte",
+    "Iguale nomes, datas, números"
+   ],
+   "sub": "Passo 3",
+   "say": "Três: confira nomes, datas e números.",
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMO",
+   "items": [
+    "Escolha três afirmações",
+    "Abra a fonte",
+    "Confira cada detalhe"
+   ],
+   "sub": "Resumo",
+   "say": "Resumindo: escolha, abra, confira.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "EXPERIMENTE",
+   "hint": "Confira uma afirmação na fonte",
+   "sub": "Próximo: golpes feitos com IA",
+   "say": "Então, os 3 fatos são verdade? Abra a fonte e veja. Teste numa afirmação.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Exemplos marcados como inventados ou supostos são ilustrações. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+   "verified": "2026-12-06",
+   "claim": "Decisão de Mata v. Avianca, de 22/06/2023: perguntou-se a um chatbot se um caso era real; multa de 5 mil dólares"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Guia para reduzir alucinações: permitir o não sei, citações diretas, validar informações críticas"
+  },
+  {
+   "url": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "verified": "2026-12-06",
+   "claim": "Experimento aleatório: seis aulas de 50 minutos, o dobro de chance de identificar sites questionáveis"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

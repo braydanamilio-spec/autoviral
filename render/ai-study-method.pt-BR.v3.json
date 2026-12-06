@@ -1,0 +1,205 @@
+{
+ "outro": {
+  "takeaway": "Tente antes, depois pergunte à IA.",
+  "action": "Tente um problema antes de perguntar.",
+  "next": "Como escrever um prompt"
+ },
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA PASSO A PASSO",
+ "ep": "EP 13",
+ "title": "Estudar com IA: tente antes, depois pergunte",
+ "steps": [
+  "TENTE",
+  "DICA",
+  "LIVRO",
+  "RESUMO"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Treino +48%.",
+    "Prova -17%?"
+   ],
+   "say": "Treino 48 por cento melhor, prova 17 por cento pior. Por quê?",
+   "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "TENTE ANTES",
+   "sub": "depois pergunte à IA",
+   "say": "O erro é pedir antes de tentar. Tente antes, depois pergunte.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "17%",
+   "label": "menos na prova, no grupo do chatbot comum",
+   "sub": "Ensaio de 2025",
+   "say": "Quem usou um chatbot comum tirou 17 por cento a menos na prova.",
+   "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "sub": "Uma ilustração",
+   "caption": "TENTE, DEPOIS A DICA",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Tentei o passo 2. Travei no 3."
+     },
+     {
+      "out": "Me dê uma dica, não a resposta."
+     }
+    ]
+   },
+   "say": "Escreva o que tentou, onde travou, e peça uma dica.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "PALPITE ERRADO?",
+   "sub": "Ainda ajuda?",
+   "say": "Palpite errado ainda ajuda?",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "stamp",
+   "step": 2,
+   "word": "AJUDA",
+   "sub": "se a resposta certa vem depois",
+   "say": "Ajuda. Errar e ver a resposta certa ajuda tanto quanto acertar.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 PASSOS",
+   "items": [
+    "Tente primeiro",
+    "A IA te testa",
+    "Confira no livro"
+   ],
+   "sub": "Passo 1",
+   "say": "Um: tente primeiro.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 PASSOS",
+   "items": [
+    "Tente primeiro",
+    "A IA te testa",
+    "Confira no livro"
+   ],
+   "sub": "Passo 2",
+   "say": "Dois: a IA te testa. Peça uma pergunta por vez.",
+   "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "sub": "Uma ilustração",
+   "caption": "ME TESTE",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Me teste no capítulo 4. Uma pergunta por vez."
+     },
+     {
+      "out": "Espere minha resposta primeiro."
+     }
+    ]
+   },
+   "say": "Uma pergunta por vez, esperando a sua resposta.",
+   "src": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 PASSOS",
+   "items": [
+    "Tente primeiro",
+    "A IA te testa",
+    "Confira no livro"
+   ],
+   "sub": "Passo 3",
+   "say": "Três: confira as respostas no livro.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMO",
+   "items": [
+    "Tente antes, depois pergunte",
+    "Seja testado pela IA",
+    "Confira no livro"
+   ],
+   "sub": "Resumo",
+   "say": "Resumindo: tente antes, seja testado e confira o livro.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "EXPERIMENTE",
+   "hint": "Tente um problema antes de pedir à IA",
+   "sub": "Próximo: escrever prompts",
+   "say": "Treino 48 por cento melhor e prova 17 pior? Com você, não. Experimente: tente antes.",
+   "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+  }
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Valores marcados como supostos são ilustrações. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
+   "verified": "2026-12-06",
+   "claim": "O grupo do chatbot comum tirou 17% a menos na prova sem ajuda"
+  },
+  {
+   "url": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "verified": "2026-12-06",
+   "claim": "Uma tentativa errada seguida da resposta ajudou como uma certa"
+  },
+  {
+   "url": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "verified": "2026-12-06",
+   "claim": "Recuperação: lembrar sem olhar, depois conferir"
+  },
+  {
+   "url": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+   "verified": "2026-12-06",
+   "claim": "Teste a si mesmo, explique em voz alta, espalhe o estudo pelos dias"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}
