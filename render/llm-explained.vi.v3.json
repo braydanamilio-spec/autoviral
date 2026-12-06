@@ -1,0 +1,197 @@
+{
+ "outro": {
+  "takeaway": "Đoán từ kế tiếp, không tra cứu.",
+  "action": "Kiểm tra một sự kiện trong câu trả lời.",
+  "next": "RAG là gì?"
+ },
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 12",
+ "title": "AI tra cứu hay chỉ đoán?",
+ "steps": [
+  "Ý CHÍNH",
+  "CÁCH CHẠY",
+  "VẤN ĐỀ",
+  "CÁCH DÙNG"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI tra cứu đáp án",
+    "hay đoán 1 từ?"
+   ],
+   "say": "AI tra cứu đáp án, hay đoán từng 1 từ?",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "TỪ KẾ TIẾP",
+   "sub": "đó là lõi của ý tưởng",
+   "say": "Phần lớn là đoán từ kế tiếp.",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "TOKEN",
+   "label": "một từ, một phần từ, hoặc một ký tự",
+   "sub": "Mỗi lần một mảnh",
+   "say": "Nó viết từng mảnh nhỏ, gọi là token.",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Nó chấm điểm mọi mảnh có thể đứng tiếp, rồi chọn một.",
+   "sub": "Điểm chỉ để minh họa",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+   "caption": "CHẤM ĐIỂM RỒI CHỌN",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "thảm: 60  ghế: 25"
+     },
+     {
+      "out": "→ chọn: thảm"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "VẬY CÓ LUÔN ĐÚNG?",
+   "sub": "Hãy nhìn cách nó học",
+   "say": "Vậy có luôn đúng không?",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "KHẢ DĨ",
+   "label": "không phải là đúng",
+   "sub": "Trôi chảy chưa chắc đúng",
+   "say": "Không. Nó học để tạo chữ khả dĩ, không phải kiểm sự thật.",
+   "src": "https://arxiv.org/abs/2509.04664",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 CÁCH AN TOÀN HƠN",
+   "items": [
+    "Kiểm tra sự kiện hiếm",
+    "Yêu cầu trích dẫn",
+    "Cho phép nói không biết"
+   ],
+   "sub": "Cách 1",
+   "say": "Một: kiểm tra tên, số và ngày hiếm.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Ví dụ lời nhắc: chỉ trả lời từ văn bản này.",
+   "sub": "Ví dụ minh họa",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "DÁN CÂU NÀY",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Chỉ trả lời từ văn bản này."
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 CÁCH AN TOÀN HƠN",
+   "items": [
+    "Kiểm tra sự kiện hiếm",
+    "Yêu cầu trích dẫn",
+    "Cho phép nói không biết"
+   ],
+   "sub": "Cách 2",
+   "say": "Hai: với tài liệu dài, bắt nó trích nguyên văn.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 CÁCH AN TOÀN HƠN",
+   "items": [
+    "Kiểm tra sự kiện hiếm",
+    "Yêu cầu trích dẫn",
+    "Cho phép nói không biết"
+   ],
+   "sub": "Cách 3",
+   "say": "Ba: cho phép nó nói không biết.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "TÓM TẮT",
+   "items": [
+    "Đoán từ kế tiếp",
+    "Không tra cứu ngầm",
+    "Trôi chảy chưa chắc đúng"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại: nó đoán từ kế tiếp, không tra cứu.",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "LÀM NGAY",
+   "hint": "Kiểm tra một sự kiện trong câu trả lời",
+   "sub": "Tập sau: RAG",
+   "say": "Vậy AI đoán chứ không tra. Làm ngay: kiểm tra một sự kiện.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "qa",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+   "verified": "2026-12-06",
+   "claim": "LLM = autocomplete; token = word, part of word or character; self-attention; hundreds of billions to trillions of parameters; cost O(N^2...)"
+  },
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-06",
+   "claim": "Hallucination as classification errors; evaluations reward guessing"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Allow I don't know; direct quotes; citations; techniques reduce not eliminate"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

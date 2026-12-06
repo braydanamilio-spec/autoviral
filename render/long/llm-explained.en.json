@@ -1,0 +1,839 @@
+{
+ "outro": {
+  "takeaway": "A model predicts the next word, not lookup.",
+  "action": "Check one fact in any answer.",
+  "next": "RAG: let AI read real documents"
+ },
+ "lang": "en",
+ "tts": "auto",
+ "series": "AI STEP BY STEP",
+ "ep": "LONG 11",
+ "title": "What is an LLM? It predicts the next word, it doesn't look up, and why fluent isn't true",
+ "thumb": {
+  "line1": "AI IS NOT",
+  "line2": "LOOKING UP?",
+  "badge": "?",
+  "tag": "LARGE LANGUAGE MODEL"
+ },
+ "chapters": [
+  {
+   "title": "Intro",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Does AI look it up, or guess? It guesses, 1 piece at a time. By the end, you'll know what a language model really is.",
+     "lines": [
+      "LOOKUP OR GUESS",
+      "1 PIECE AT A TIME?"
+     ],
+     "tag": "LLM · WHAT IT IS",
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "compare",
+     "say": "This is an illustration. A search engine finds a page that already exists. A language model writes a new reply, one piece at a time.",
+     "title": "TWO DIFFERENT JOBS",
+     "left": {
+      "title": "Search engine",
+      "items": [
+       "Finds an existing page",
+       "Returns what is stored"
+      ]
+     },
+     "right": {
+      "title": "Language model",
+      "items": [
+       "Writes new text",
+       "One piece at a time"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "page",
+      "writes"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    }
+   ]
+  },
+  {
+   "title": "Guessing the next piece",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "First, three common myths. Myth one: it searches the web for every question. Myth two: it keeps a copy of every page. Myth three: a sure tone means it is right. None of the three holds up.",
+     "title": "3 MYTHS",
+     "items": [
+      "It searches the web",
+      "It keeps copies of pages",
+      "A sure tone is right"
+     ],
+     "beats": [
+      "web",
+      "copy",
+      "sure"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "stat",
+     "say": "Google's machine learning course describes it as, in essence, an autocomplete mechanism. That sounds simple, and it really is the core of the idea. Everything else in this video builds on it.",
+     "value": "AUTOCOMPLETE",
+     "label": "how Google's course describes an LLM",
+     "beats": [
+      "autocomplete",
+      "core"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "flow",
+     "say": "Here is the loop. The model reads the text so far, scores every possible next piece, picks one, adds it, and repeats. Your whole reply is made this way, with no second pass.",
+     "title": "THE LOOP, PIECE BY PIECE",
+     "nodes": [
+      "Read the text so far",
+      "Score each next piece",
+      "Pick one, then repeat"
+     ],
+     "caption": "Continue until the reply is complete",
+     "beats": [
+      "reads",
+      "scores",
+      "picks"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "terminal",
+     "say": "A made-up example. After the words the cat sat on the, the model gives every piece a score, such as mat, sofa or roof. The numbers are only illustrative.",
+     "title": "AN ILLUSTRATION",
+     "nodes": [
+      "Give scores",
+      "Pick one",
+      "Add to the text"
+     ],
+     "caption": "Scores are made up for illustration",
+     "beats": [
+      "mat",
+      "sofa",
+      "roof"
+     ],
+     "term": {
+      "title": "illustrative scores",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "the cat sat on the ..."
+       },
+       {
+        "out": "mat   : 60 points"
+       },
+       {
+        "out": "sofa  : 25 points"
+       },
+       {
+        "out": "roof  : 15 points"
+       }
+      ]
+     },
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "terminal",
+     "say": "A calculation with a stated assumption. Say a reply is 300 tokens long. That means 300 separate picks, and each pick scores the whole list of pieces the model knows. Nothing in that loop opens a reference book.",
+     "title": "AN ASSUMED CALCULATION",
+     "nodes": [
+      "Assume 300 tokens",
+      "300 separate picks",
+      "Each scores the whole list"
+     ],
+     "caption": "The 300 is an assumption",
+     "beats": [
+      "300",
+      "picks"
+     ],
+     "term": {
+      "title": "assumption",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "reply length = 300 tokens"
+       },
+       {
+        "out": "→ 300 separate picks"
+       },
+       {
+        "out": "each pick: scores the whole list"
+       }
+      ]
+     },
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "points",
+     "say": "Each piece is called a token. The same course says a token can be a word, part of a word, or even a single character. The tokens video goes deeper.",
+     "title": "WHAT IS A TOKEN",
+     "items": [
+      "A whole word",
+      "Part of a word",
+      "A single character"
+     ],
+     "beats": [
+      "word",
+      "part",
+      "character"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "stat",
+     "say": "Since it only continues text, a long answer is a long chain of small picks, 1 piece at a time. There is no step where it opens a book to look something up.",
+     "value": "1 PIECE AT A TIME",
+     "label": "an answer is a chain of picks",
+     "beats": [
+      "chain",
+      "book"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    }
+   ]
+  },
+  {
+   "title": "Where the patterns come from",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "So why is it good at guessing? It is pre-trained on a very large body of text. It guesses the next piece, compares with the real one, then adjusts the numbers inside. After many rounds, the guesses get much better.",
+     "title": "PRE-TRAINING",
+     "nodes": [
+      "Text goes in",
+      "Guess next piece",
+      "Adjust to be less wrong"
+     ],
+     "caption": "Repeated at enormous scale",
+     "beats": [
+      "text",
+      "guess",
+      "adjust"
+     ],
+     "src": "https://arxiv.org/abs/2005.14165"
+    },
+    {
+     "v": "stat",
+     "say": "Those numbers are called parameters. Google's course says Transformer models can have hundreds of billions, even trillions, of parameters.",
+     "value": "HUNDREDS OF BILLIONS",
+     "label": "parameters in a large model, up to trillions",
+     "beats": [
+      "parameters",
+      "trillions"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "compare",
+     "say": "Learned patterns are not a library. Anthropic's research says these models learn their own strategies from data, rather than being programmed line by line.",
+     "title": "DATABASE or MODEL",
+     "left": {
+      "title": "A database",
+      "items": [
+       "Stores exact records",
+       "Looks up one exact row"
+      ]
+     },
+     "right": {
+      "title": "A language model",
+      "items": [
+       "Stores learned numbers",
+       "Builds each reply"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "records",
+      "builds"
+     ],
+     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model"
+    },
+    {
+     "v": "flow",
+     "say": "Anthropic's own example: ask for the capital of the state containing Dallas. The model activates Dallas is in Texas, then the capital of Texas is Austin. It combines facts, rather than reciting.",
+     "title": "COMBINING TWO FACTS",
+     "nodes": [
+      "Dallas is in Texas",
+      "Capital of Texas is Austin",
+      "Answer: Austin"
+     ],
+     "caption": "Swap Texas for California, the answer becomes Sacramento",
+     "beats": [
+      "Dallas",
+      "Austin",
+      "Answer"
+     ],
+     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model"
+    },
+    {
+     "v": "compare",
+     "say": "The same research found that when writing a rhyme, the model picks the ending word first, such as rabbit, then writes toward it. Only the printed text comes out piece by piece.",
+     "title": "OUTSIDE vs INSIDE",
+     "left": {
+      "title": "What you see",
+      "items": [
+       "Text appears piece by piece",
+       "One piece at a time"
+      ]
+     },
+     "right": {
+      "title": "What research found",
+      "items": [
+       "Picks the rhyme first",
+       "Then writes toward it"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "rabbit",
+      "rhyme"
+     ],
+     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Go deeper: attention",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Inside, a Transformer uses self-attention. For each input token it asks: how much does every other token affect the meaning of this one?",
+     "title": "SELF-ATTENTION",
+     "nodes": [
+      "Each token",
+      "Looks at the others",
+      "Weighs the relations"
+     ],
+     "caption": "An eleven-word sentence: each word looks at the other ten",
+     "beats": [
+      "token",
+      "others"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Each layer has several heads, and stacking layers builds more abstract understanding. When generating text, the model looks one way only: at the pieces already there.",
+     "title": "LAYERS AND HEADS",
+     "items": [
+      "Several heads per layer",
+      "Many stacked layers",
+      "Generation looks one way"
+     ],
+     "beats": [
+      "heads",
+      "layers",
+      "one way"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "Try a calculation with stated assumptions. With 1000 tokens, there are 1 million pairs to compare. With 2000 tokens, 4 million. Twice the length, four times the work.",
+     "title": "AN ASSUMED CALCULATION",
+     "nodes": [
+      "1000 tokens",
+      "2000 tokens",
+      "Four times the work"
+     ],
+     "caption": "Token counts are assumed",
+     "beats": [
+      "1000",
+      "2000"
+     ],
+     "term": {
+      "title": "assumption",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "1000 × 1000"
+       },
+       {
+        "out": "→ 1 million pairs"
+       },
+       {
+        "cmd": "2000 × 2000"
+       },
+       {
+        "out": "→ 4 million pairs"
+       }
+      ]
+     },
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "The cost grows with the square of the context length. Make the text twice as long and attention work grows about four times. The context windows video says more.",
+     "value": "N²",
+     "label": "attention cost grows with the square of the token count",
+     "beats": [
+      "square",
+      "four"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "The idea comes from a 2017 paper titled Attention Is All You Need. It dropped recurrence entirely and relied on attention alone.",
+     "value": "2017",
+     "label": "the Transformer paper: attention only",
+     "beats": [
+      "2017",
+      "attention"
+     ],
+     "src": "https://arxiv.org/abs/1706.03762",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Why fluent is not true",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Here is the catch. The model is trained to produce likely text, not checked facts. The two often match, which is why it feels so reliable. But they do not always match, and the model cannot tell you when they do not.",
+     "title": "LIKELY vs TRUE",
+     "left": {
+      "title": "Likely",
+      "items": [
+       "Sounds natural",
+       "Matches the patterns"
+      ]
+     },
+     "right": {
+      "title": "True",
+      "items": [
+       "Matches the world",
+       "Needs a check"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "likely",
+      "facts"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "quote",
+     "say": "A paper from OpenAI explains it: hallucinations start as classification errors. If wrong statements can't be told apart from facts, errors appear naturally.",
+     "tag": "ROOT OF HALLUCINATION",
+     "text": "Hard to tell wrong from right, so errors appear.",
+     "beats": [
+      "OpenAI"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "points",
+     "say": "Scoring makes it worse. Most evaluations reward guessing when unsure, so models are optimized to be good test-takers.",
+     "title": "WHY IT GUESSES",
+     "items": [
+      "A guess might score",
+      "A blank scores nothing",
+      "So it learns to guess"
+     ],
+     "beats": [
+      "guessing",
+      "test-takers"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "terminal",
+     "say": "An illustration: ask about a book that does not exist. A fluent model may still write a confident summary. We invented this book title.",
+     "title": "AN ILLUSTRATION",
+     "nodes": [
+      "Ask about a fake book",
+      "Sounds very sure",
+      "But it is not real"
+     ],
+     "caption": "The title is our own invention",
+     "beats": [
+      "summary",
+      "confident"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "Summarize 'The Glass Orchard of Mars'"
+       },
+       {
+        "out": "← A fluent, confident summary..."
+       },
+       {
+        "out": "✗ That book does not exist"
+       }
+      ]
+     },
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "compare",
+     "say": "So there is no hidden lookup checking each sentence. The reply is built, not retrieved, unless the app adds documents or search. The RAG video covers that.",
+     "title": "BUILT or RETRIEVED",
+     "left": {
+      "title": "Model alone",
+      "items": [
+       "Built from learned patterns",
+       "Can be wrong yet fluent"
+      ]
+     },
+     "right": {
+      "title": "Model plus documents",
+      "items": [
+       "Given the real text",
+       "Can quote it"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "built",
+      "documents"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Good at, bad at",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "It is good at jobs where a plausible draft is useful and you can check it: rewriting, summarizing text you provide, translating, drafting, explaining and brainstorming.",
+     "title": "GOOD AT",
+     "items": [
+      "Rewrite and summarize",
+      "Translate and draft",
+      "Explain and brainstorm"
+     ],
+     "beats": [
+      "summarizing",
+      "translating",
+      "explaining"
+     ],
+     "src": "https://arxiv.org/abs/2005.14165"
+    },
+    {
+     "v": "flow",
+     "say": "Writing code is a good fit for a clear reason. You can run it and see whether it works. Checking is cheap, so a fast draft that turns out wrong costs you very little.",
+     "title": "WHY CODE FITS",
+     "nodes": [
+      "Run it to check",
+      "Tests give a verdict",
+      "A wrong draft is cheap"
+     ],
+     "caption": "Quick checks keep the risk low",
+     "beats": [
+      "run",
+      "cheap"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "It is weak where precision matters: rare names and dates, exact arithmetic, and anything outside what it learned from. The Claude documentation urges validating those with care.",
+     "title": "BAD AT",
+     "items": [
+      "Rare names and dates",
+      "Exact arithmetic",
+      "What it never learned"
+     ],
+     "beats": [
+      "rare",
+      "exact"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Even its own explanation can mislead. For the square root of 0.64, the steps matched. For the cosine of a large number, it claimed a calculation, but researchers found no evidence of one.",
+     "title": "CAN YOU TRUST THE EXPLANATION",
+     "left": {
+      "title": "Square root of 0.64",
+      "items": [
+       "Steps matched",
+       "Explanation faithful"
+      ]
+     },
+     "right": {
+      "title": "Cosine of a large number",
+      "items": [
+       "Claimed a calculation",
+       "No evidence found"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "0.64",
+      "cosine"
+     ],
+     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Training changes behavior, not just size. In one study, evaluators preferred a 1.3 billion parameter model tuned with human feedback over a raw 175 billion parameter one.",
+     "title": "SIZE or TUNING",
+     "left": {
+      "title": "Larger raw model",
+      "items": [
+       "175 billion parameters",
+       "Less preferred"
+      ]
+     },
+     "right": {
+      "title": "Smaller tuned model",
+      "items": [
+       "1.3 billion parameters",
+       "More preferred"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "1.3",
+      "175"
+     ],
+     "src": "https://arxiv.org/abs/2203.02155",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "And remember a limit: it only sees what sits in its context right now. The text you give it is what it can read. The context windows video explains more.",
+     "value": "CONTEXT",
+     "label": "what it can see right now",
+     "beats": [
+      "context",
+      "give"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "stat",
+     "say": "Yet the authors also note, honestly, that the tuned model still makes simple mistakes. Tuning made it more helpful, but it did not turn it into a source of truth.",
+     "value": "STILL WRONG",
+     "label": "tuned models still make simple mistakes",
+     "beats": [
+      "simple mistakes",
+      "truth"
+     ],
+     "src": "https://arxiv.org/abs/2203.02155",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "What to do",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "A simple rule. Can you check the answer in under a minute? If yes, let the model draft it. If not, supply real documents or verify somewhere else.",
+     "title": "DECISION TREE",
+     "nodes": [
+      "Easy to check?",
+      "Yes: use the draft",
+      "No: add sources, verify"
+     ],
+     "caption": "The harder to check, the more you need sources",
+     "beats": [
+      "check",
+      "documents"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Ask yourself what a wrong answer would cost. A wrong movie suggestion is cheap. A wrong medicine dose, deadline or legal claim is not. Match how hard you check to what is at stake.",
+     "title": "LOW vs HIGH STAKES",
+     "left": {
+      "title": "Low stakes",
+      "items": [
+       "Movie ideas, brainstorms",
+       "A quick glance is enough"
+      ]
+     },
+     "right": {
+      "title": "High stakes",
+      "items": [
+       "Doses, deadlines, legal claims",
+       "Check against the source"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "movie",
+      "dose"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Three habits from the Claude documentation: allow I don't know, ask for word-for-word quotes on long documents, and verify claims with citations. They reduce errors, but do not eliminate them.",
+     "title": "3 HABITS",
+     "items": [
+      "Allow I don't know",
+      "Ask for exact quotes",
+      "Verify with citations"
+     ],
+     "beats": [
+      "I don't know",
+      "quotes",
+      "citations"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "Paste something like this into your prompt. This is our own illustration: answer only from the text, and if it is not there, say I don't know.",
+     "title": "A PROMPT TEMPLATE",
+     "nodes": [
+      "Use only the text",
+      "Allow not knowing",
+      "Paste the document"
+     ],
+     "caption": "Written by us, as an illustration",
+     "beats": [
+      "text",
+      "don't know"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "Answer only from the text below."
+       },
+       {
+        "cmd": "If it is not there, say: I don't know."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Now fix the three myths from the start, one by one. It does not look up each question. It does not keep a copy of every page. And a sure tone is not proof of truth.",
+     "title": "MYTH vs FACT",
+     "left": {
+      "title": "Myth",
+      "items": [
+       "Looks up each question",
+       "Keeps copies of pages"
+      ]
+     },
+     "right": {
+      "title": "Fact",
+      "items": [
+       "Builds from patterns",
+       "A sure tone is no proof"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "look up",
+      "copies"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "flow",
+     "say": "To recap. A language model predicts the next piece from patterns learned on text. It does not look facts up, and fluent does not mean true.",
+     "title": "RECAP",
+     "nodes": [
+      "Read, score, pick",
+      "Patterns learned from text",
+      "Fluent is not true"
+     ],
+     "caption": "A strong tool, not an encyclopedia",
+     "beats": [
+      "predicts",
+      "look facts up"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "points",
+     "say": "So lookup or next word? Next word, built from patterns. Try this now: take one chatbot answer and check one fact in it.",
+     "title": "TRY THIS NOW",
+     "items": [
+      "Next word, not lookup",
+      "Fluent is not true",
+      "Check one fact today",
+      "Ask for quotes"
+     ],
+     "beats": [
+      "Next word",
+      "check"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  }
+ ],
+ "format": "qa",
+ "value_types": [
+  "calculation",
+  "analysis",
+  "comparison_table",
+  "decision_framework",
+  "pitfalls"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Figures marked as assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+   "verified": "2026-12-06",
+   "claim": "LLM = autocomplete; token = word, part of word or character; self-attention; hundreds of billions to trillions of parameters; cost O(N^2...)"
+  },
+  {
+   "url": "https://arxiv.org/abs/1706.03762",
+   "verified": "2026-12-06",
+   "claim": "Transformer based solely on attention, dispensing with recurrence"
+  },
+  {
+   "url": "https://arxiv.org/abs/2005.14165",
+   "verified": "2026-12-06",
+   "claim": "Autoregressive model pre-trained on large text corpus; tasks specified purely via text, no fine-tuning"
+  },
+  {
+   "url": "https://arxiv.org/abs/2203.02155",
+   "verified": "2026-12-06",
+   "claim": "1.3B tuned model preferred over 175B GPT-3; still makes simple mistakes"
+  },
+  {
+   "url": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+   "verified": "2026-12-06",
+   "claim": "Models learn strategies from data; Dallas to Austin; rhyme planning; cosine claim without evidence"
+  },
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-06",
+   "claim": "Hallucination as classification errors; evaluations reward guessing"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Allow I don't know; direct quotes; citations; techniques reduce not eliminate"
+  }
+ ],
+ "native_review": false
+}

@@ -1,0 +1,839 @@
+{
+ "outro": {
+  "takeaway": "Mô hình đoán từ kế tiếp, không tra cứu.",
+  "action": "Kiểm tra một sự kiện trong câu trả lời.",
+  "next": "RAG: cho AI đọc tài liệu thật"
+ },
+ "lang": "vi",
+ "tts": "auto",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "DÀI 11",
+ "title": "Mô hình ngôn ngữ là gì? Đoán từ kế tiếp, không tra cứu, và vì sao trôi chảy chưa chắc đúng",
+ "thumb": {
+  "line1": "AI KHÔNG",
+  "line2": "TRA CỨU?",
+  "badge": "?",
+  "tag": "MÔ HÌNH NGÔN NGỮ"
+ },
+ "chapters": [
+  {
+   "title": "Giới thiệu",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "AI tra cứu, hay đoán? Nó đoán, mỗi lần 1 mảnh. Cuối video, bạn sẽ hiểu mô hình ngôn ngữ thật sự là gì.",
+     "lines": [
+      "TRA CỨU HAY",
+      "ĐOÁN 1 MẢNH?"
+     ],
+     "tag": "MÔ HÌNH NGÔN NGỮ · LÀ GÌ",
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "compare",
+     "say": "Đây là hình minh họa. Công cụ tìm kiếm tìm một trang đã có sẵn. Mô hình ngôn ngữ thì viết một câu trả lời mới, từng mảnh một.",
+     "title": "HAI VIỆC KHÁC NHAU",
+     "left": {
+      "title": "Công cụ tìm kiếm",
+      "items": [
+       "Tìm trang có sẵn",
+       "Trả lại thứ đã lưu"
+      ]
+     },
+     "right": {
+      "title": "Mô hình ngôn ngữ",
+      "items": [
+       "Viết văn bản mới",
+       "Từng mảnh một"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "trang",
+      "viết"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    }
+   ]
+  },
+  {
+   "title": "Đoán mảnh kế tiếp",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Trước hết, ba hiểu lầm hay gặp. Một: nó tìm trên mạng cho mỗi câu hỏi. Hai: nó giữ bản sao mọi trang. Ba: giọng chắc chắn nghĩa là đúng. Cả ba đều không đứng vững.",
+     "title": "3 HIỂU LẦM",
+     "items": [
+      "Nó tìm mạng mỗi lần",
+      "Nó giữ bản sao trang",
+      "Giọng chắc là đúng"
+     ],
+     "beats": [
+      "mạng",
+      "bản sao",
+      "chắc"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "stat",
+     "say": "Khóa học của Google mô tả nó, về bản chất, là cơ chế tự động hoàn thành câu. Nghe đơn giản, và đúng là lõi của vấn đề.",
+     "value": "TỰ HOÀN THÀNH",
+     "label": "cách khóa học của Google gọi một LLM",
+     "beats": [
+      "hoàn thành",
+      "lõi"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "flow",
+     "say": "Vòng lặp như sau. Mô hình đọc phần văn bản đến lúc này, chấm điểm mọi mảnh có thể đứng tiếp theo, chọn một mảnh, thêm vào, rồi lặp lại.",
+     "title": "VÒNG LẶP MỖI MẢNH",
+     "nodes": [
+      "Đọc văn bản đến giờ",
+      "Chấm điểm mảnh kế",
+      "Chọn một, rồi lặp"
+     ],
+     "caption": "Tiếp tục cho đến khi đủ câu trả lời",
+     "beats": [
+      "đọc",
+      "chấm",
+      "chọn"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "terminal",
+     "say": "Một ví dụ tự đặt. Sau cụm mèo ngồi trên, mô hình cho điểm từng mảnh, như thảm, ghế hay mái nhà. Con số chỉ để minh họa.",
+     "title": "VÍ DỤ MINH HỌA",
+     "nodes": [
+      "Cho điểm",
+      "Chọn một",
+      "Thêm vào câu"
+     ],
+     "caption": "Điểm chỉ để minh họa",
+     "beats": [
+      "thảm",
+      "ghế",
+      "mái"
+     ],
+     "term": {
+      "title": "điểm minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "mèo ngồi trên ..."
+       },
+       {
+        "out": "thảm  : 60 điểm"
+       },
+       {
+        "out": "ghế   : 25 điểm"
+       },
+       {
+        "out": "mái   : 15 điểm"
+       }
+      ]
+     },
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "terminal",
+     "say": "Một phép tính với giả định rõ ràng. Giả sử câu trả lời dài 300 token. Khi đó có 300 lần chọn riêng, và mỗi lần mô hình chấm điểm cả danh sách mảnh nó biết.",
+     "title": "PHÉP TÍNH GIẢ ĐỊNH",
+     "nodes": [
+      "Giả sử 300 token",
+      "300 lần chọn",
+      "Mỗi lần chấm cả danh sách"
+     ],
+     "caption": "Con số 300 là giả định",
+     "beats": [
+      "300",
+      "chọn"
+     ],
+     "term": {
+      "title": "giả định",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "độ dài câu trả lời = 300 token"
+       },
+       {
+        "out": "→ 300 lần chọn riêng"
+       },
+       {
+        "out": "mỗi lần: chấm cả danh sách"
+       }
+      ]
+     },
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "points",
+     "say": "Mỗi mảnh gọi là một token. Theo cùng khóa học, token có thể là một từ, một phần của từ, hoặc chỉ một ký tự. Video về token đi sâu hơn.",
+     "title": "TOKEN LÀ GÌ",
+     "items": [
+      "Cả một từ",
+      "Một phần của từ",
+      "Chỉ một ký tự"
+     ],
+     "beats": [
+      "từ",
+      "phần",
+      "ký tự"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "stat",
+     "say": "Vì chỉ nối tiếp văn bản, một câu trả lời dài là cả chuỗi lựa chọn nhỏ nối nhau, mỗi lần 1 mảnh. Không có bước nào mở sách ra tra.",
+     "value": "1 MẢNH MỖI LẦN",
+     "label": "câu trả lời là một chuỗi lựa chọn",
+     "beats": [
+      "chuỗi",
+      "sách"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    }
+   ]
+  },
+  {
+   "title": "Mẫu hình đến từ đâu",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Vậy sao nó đoán giỏi? Nó được huấn luyện trước trên một kho văn bản rất lớn: đoán mảnh kế, so với đáp án thật, rồi chỉnh các con số bên trong.",
+     "title": "HUẤN LUYỆN TRƯỚC",
+     "nodes": [
+      "Văn bản đi vào",
+      "Đoán mảnh kế",
+      "Chỉnh cho bớt sai"
+     ],
+     "caption": "Lặp lại ở quy mô rất lớn",
+     "beats": [
+      "văn bản",
+      "đoán",
+      "chỉnh"
+     ],
+     "src": "https://arxiv.org/abs/2005.14165"
+    },
+    {
+     "v": "stat",
+     "say": "Những con số đó gọi là tham số. Khóa học của Google nói các mô hình Transformer có thể có hàng trăm tỉ, thậm chí hàng nghìn tỉ tham số.",
+     "value": "HÀNG TRĂM TỈ",
+     "label": "tham số trong một mô hình lớn, có thể tới hàng nghìn tỉ",
+     "beats": [
+      "tham số",
+      "nghìn tỉ"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "compare",
+     "say": "Mẫu đã học không phải một thư viện. Nghiên cứu của Anthropic nói các mô hình tự học chiến lược từ dữ liệu, không ai lập trình từng dòng.",
+     "title": "CƠ SỞ DỮ LIỆU hay MÔ HÌNH",
+     "left": {
+      "title": "Cơ sở dữ liệu",
+      "items": [
+       "Lưu bản ghi chính xác",
+       "Tra ra đúng một dòng"
+      ]
+     },
+     "right": {
+      "title": "Mô hình ngôn ngữ",
+      "items": [
+       "Lưu các con số đã học",
+       "Dựng từng câu trả lời"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "bản ghi",
+      "dựng"
+     ],
+     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model"
+    },
+    {
+     "v": "flow",
+     "say": "Ví dụ của chính Anthropic: hỏi thủ phủ của bang chứa Dallas. Mô hình kích hoạt Dallas thuộc Texas, rồi thủ phủ Texas là Austin. Nó ghép hai sự kiện, không đọc thuộc lòng.",
+     "title": "GHÉP HAI SỰ KIỆN",
+     "nodes": [
+      "Dallas thuộc Texas",
+      "Thủ phủ Texas là Austin",
+      "Đáp án: Austin"
+     ],
+     "caption": "Đổi Texas thành California, đáp án thành Sacramento",
+     "beats": [
+      "Dallas",
+      "Austin",
+      "đáp án"
+     ],
+     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model"
+    },
+    {
+     "v": "compare",
+     "say": "Nghiên cứu đó còn thấy: khi viết thơ vần, mô hình chọn trước từ cuối câu, như rabbit, rồi viết hướng tới nó. Chỉ phần chữ in ra mới là từng mảnh một.",
+     "title": "BÊN NGOÀI vs BÊN TRONG",
+     "left": {
+      "title": "Điều bạn thấy",
+      "items": [
+       "Chữ hiện từng mảnh",
+       "Một mảnh mỗi lần"
+      ]
+     },
+     "right": {
+      "title": "Điều nghiên cứu thấy",
+      "items": [
+       "Chọn trước từ vần",
+       "Rồi viết hướng tới nó"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "rabbit",
+      "vần"
+     ],
+     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Bên trong: sự chú ý",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Bên trong, Transformer dùng tự chú ý. Với mỗi token đầu vào, nó hỏi: các token khác ảnh hưởng thế nào tới nghĩa của token này?",
+     "title": "TỰ CHÚ Ý",
+     "nodes": [
+      "Mỗi token",
+      "Nhìn các token khác",
+      "Cân mức liên quan"
+     ],
+     "caption": "Câu mười một từ: mỗi từ nhìn mười từ còn lại",
+     "beats": [
+      "token",
+      "khác"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Có nhiều đầu chú ý trong mỗi lớp, và nhiều lớp xếp chồng giúp hiểu trừu tượng hơn. Khi sinh chữ, mô hình chỉ nhìn về một phía: các mảnh đã có.",
+     "title": "LỚP VÀ ĐẦU",
+     "items": [
+      "Nhiều đầu mỗi lớp",
+      "Nhiều lớp xếp chồng",
+      "Sinh chữ nhìn một phía"
+     ],
+     "beats": [
+      "đầu",
+      "lớp",
+      "một phía"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "Thử tính với giả định rõ ràng. Với 1000 token, số cặp phải so sánh là 1 triệu. Với 2000 token, nó là 4 triệu. Gấp đôi độ dài, gấp bốn công việc.",
+     "title": "PHÉP TÍNH GIẢ ĐỊNH",
+     "nodes": [
+      "1000 token",
+      "2000 token",
+      "Gấp bốn việc"
+     ],
+     "caption": "Số token là giả định",
+     "beats": [
+      "1000",
+      "2000"
+     ],
+     "term": {
+      "title": "giả định",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "1000 × 1000"
+       },
+       {
+        "out": "→ 1 triệu cặp"
+       },
+       {
+        "cmd": "2000 × 2000"
+       },
+       {
+        "out": "→ 4 triệu cặp"
+       }
+      ]
+     },
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Chi phí tăng theo bình phương độ dài ngữ cảnh. Văn bản dài gấp đôi thì phần chú ý tốn khoảng gấp bốn. Video về cửa sổ ngữ cảnh nói thêm.",
+     "value": "GẤP 4",
+     "label": "chi phí chú ý tăng theo bình phương số token",
+     "beats": [
+      "bình phương",
+      "bốn"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Ý tưởng này đến từ bài báo năm 2017 mang tên Attention Is All You Need. Nó bỏ hẳn cấu trúc hồi quy và chỉ dùng cơ chế chú ý.",
+     "value": "2017",
+     "label": "bài báo Transformer: chỉ dùng chú ý",
+     "beats": [
+      "2017",
+      "chú ý"
+     ],
+     "src": "https://arxiv.org/abs/1706.03762",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Vì sao trôi chảy chưa chắc đúng",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Đây là điểm vướng. Mô hình được huấn luyện để tạo văn bản có khả năng cao, không phải sự thật đã kiểm chứng. Hai thứ này hay trùng nhau, nhưng không luôn luôn.",
+     "title": "KHẢ DĨ vs ĐÚNG",
+     "left": {
+      "title": "Khả dĩ",
+      "items": [
+       "Nghe tự nhiên",
+       "Khớp với mẫu hình"
+      ]
+     },
+     "right": {
+      "title": "Đúng",
+      "items": [
+       "Khớp với thế giới",
+       "Cần được kiểm tra"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "khả năng",
+      "sự thật"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "quote",
+     "say": "Bài nghiên cứu của OpenAI giải thích: ảo giác bắt đầu như lỗi phân loại. Nếu câu sai không phân biệt được với sự thật, lỗi sẽ tự nhiên xuất hiện.",
+     "tag": "GỐC CỦA ẢO GIÁC",
+     "text": "Sai và đúng khó tách, nên lỗi tự xuất hiện.",
+     "beats": [
+      "OpenAI"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "points",
+     "say": "Cách chấm điểm làm tệ hơn. Hầu hết bài đánh giá thưởng cho việc đoán khi không chắc, nên mô hình được tối ưu để thành người làm bài giỏi.",
+     "title": "VÌ SAO NÓ ĐOÁN",
+     "items": [
+      "Đoán sai: có thể trúng",
+      "Bỏ trống: không điểm",
+      "Nên học cách đoán"
+     ],
+     "beats": [
+      "đoán",
+      "bỏ trống"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "terminal",
+     "say": "Một minh họa: hỏi về một cuốn sách không hề tồn tại. Mô hình trôi chảy vẫn có thể viết tóm tắt đầy tự tin. Tên sách này do chúng tôi bịa ra.",
+     "title": "VÍ DỤ MINH HỌA",
+     "nodes": [
+      "Hỏi về sách bịa",
+      "Nghe rất tự tin",
+      "Nhưng không có thật"
+     ],
+     "caption": "Tên sách do chúng tôi bịa",
+     "beats": [
+      "tóm tắt",
+      "tự tin"
+     ],
+     "term": {
+      "title": "minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "Tóm tắt sách 'Vườn kính trên sao Hỏa'"
+       },
+       {
+        "out": "← Một bản tóm tắt trôi chảy, tự tin..."
+       },
+       {
+        "out": "✗ Cuốn sách này không tồn tại"
+       }
+      ]
+     },
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "compare",
+     "say": "Vậy không có bước tra cứu ngầm nào kiểm từng câu. Câu trả lời được dựng, không được lấy ra, trừ khi ứng dụng thêm tài liệu hoặc tìm kiếm. Video RAG nói về chuyện đó.",
+     "title": "DỰNG hay LẤY RA",
+     "left": {
+      "title": "Chỉ mô hình",
+      "items": [
+       "Dựng từ mẫu đã học",
+       "Có thể sai mà vẫn trôi chảy"
+      ]
+     },
+     "right": {
+      "title": "Mô hình và tài liệu",
+      "items": [
+       "Được đưa văn bản thật",
+       "Có thể trích dẫn"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "dựng",
+      "tài liệu"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Giỏi gì, yếu gì",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Nó giỏi những việc mà bản nháp hợp lý là đủ hữu ích, và bạn kiểm tra được. Ví dụ: viết lại, tóm tắt văn bản bạn đưa, dịch, soạn thảo, giải thích, gợi ý ý tưởng.",
+     "title": "GIỎI VIỆC",
+     "items": [
+      "Viết lại, tóm tắt",
+      "Dịch và soạn thảo",
+      "Giải thích, gợi ý"
+     ],
+     "beats": [
+      "tóm tắt",
+      "dịch",
+      "giải thích"
+     ],
+     "src": "https://arxiv.org/abs/2005.14165"
+    },
+    {
+     "v": "flow",
+     "say": "Viết mã là một ví dụ hợp lý. Bạn chạy thử là biết đúng hay sai. Việc kiểm tra rẻ, nên một bản nháp sai nhanh chỉ tốn ít công.",
+     "title": "VÌ SAO MÃ HỢP",
+     "nodes": [
+      "Chạy thử để kiểm tra",
+      "Kiểm thử cho phán quyết",
+      "Bản nháp sai rất rẻ"
+     ],
+     "caption": "Kiểm tra rẻ thì rủi ro thấp",
+     "beats": [
+      "chạy",
+      "rẻ"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Nó yếu ở chỗ cần độ chính xác: tên và ngày hiếm gặp, phép tính chính xác, và mọi thứ nằm ngoài dữ liệu nó từng học. Tài liệu của Claude khuyên kiểm tra kỹ những chỗ này.",
+     "title": "YẾU VIỆC",
+     "items": [
+      "Tên và ngày hiếm",
+      "Phép tính chính xác",
+      "Thứ nó chưa từng học"
+     ],
+     "beats": [
+      "hiếm",
+      "chính xác"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Ngay cả lời giải thích của nó cũng có thể đánh lừa. Với căn bậc hai của 0,64, các bước khớp. Với cosin của một số lớn, nó nói đã tính, nhưng nhà nghiên cứu không thấy bằng chứng.",
+     "title": "LỜI GIẢI THÍCH CÓ ĐÁNG TIN",
+     "left": {
+      "title": "Căn bậc hai của 0,64",
+      "items": [
+       "Các bước khớp",
+       "Giải thích trung thực"
+      ]
+     },
+     "right": {
+      "title": "Cosin của số lớn",
+      "items": [
+       "Nói đã tính",
+       "Không thấy bằng chứng"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "0,64",
+      "cosin"
+     ],
+     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Huấn luyện thay đổi cách cư xử, không chỉ kích thước. Trong một nghiên cứu, người đánh giá thích mô hình 1,3 tỉ tham số được tinh chỉnh bằng phản hồi của người hơn mô hình thô 175 tỉ.",
+     "title": "KÍCH THƯỚC hay HUẤN LUYỆN",
+     "left": {
+      "title": "Mô hình thô lớn hơn",
+      "items": [
+       "175 tỉ tham số",
+       "Ít được ưa hơn"
+      ]
+     },
+     "right": {
+      "title": "Mô hình nhỏ đã tinh chỉnh",
+      "items": [
+       "1,3 tỉ tham số",
+       "Được ưa hơn"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "1,3",
+      "175"
+     ],
+     "src": "https://arxiv.org/abs/2203.02155",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Và nhớ giới hạn: nó chỉ thấy những gì nằm trong ngữ cảnh lúc này. Văn bản bạn đưa vào là thứ nó đọc được. Video về cửa sổ ngữ cảnh nói rõ hơn.",
+     "value": "NGỮ CẢNH",
+     "label": "thứ nó thấy ngay lúc này",
+     "beats": [
+      "ngữ cảnh",
+      "đưa vào"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "stat",
+     "say": "Nhưng tác giả cũng ghi chú rằng mô hình đã tinh chỉnh vẫn mắc những lỗi đơn giản. Tinh chỉnh làm nó hữu ích hơn, chưa làm nó thành nguồn sự thật.",
+     "value": "VẪN SAI",
+     "label": "mô hình đã tinh chỉnh vẫn mắc lỗi đơn giản",
+     "beats": [
+      "lỗi đơn giản",
+      "nguồn sự thật"
+     ],
+     "src": "https://arxiv.org/abs/2203.02155",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Nên làm gì",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Một quy tắc đơn giản. Bạn kiểm tra được câu trả lời trong một phút không? Nếu được, cứ để mô hình soạn nháp. Nếu không, đưa tài liệu thật hoặc kiểm tra ở nơi khác.",
+     "title": "CÂY QUYẾT ĐỊNH",
+     "nodes": [
+      "Kiểm tra được nhanh?",
+      "Được: dùng bản nháp",
+      "Không: thêm nguồn, kiểm lại"
+     ],
+     "caption": "Việc càng khó kiểm, càng cần nguồn",
+     "beats": [
+      "kiểm tra",
+      "tài liệu"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Hãy tự hỏi: nếu sai thì mất gì? Gợi ý một bộ phim sai thì rẻ. Sai về liều thuốc, ngày hạn hay điều khoản pháp lý thì không. Mức kiểm tra phải theo mức rủi ro.",
+     "title": "RỦI RO THẤP vs CAO",
+     "left": {
+      "title": "Rủi ro thấp",
+      "items": [
+       "Gợi ý phim, ý tưởng",
+       "Liếc qua là đủ"
+      ]
+     },
+     "right": {
+      "title": "Rủi ro cao",
+      "items": [
+       "Liều thuốc, ngày hạn, luật",
+       "Kiểm tra bằng nguồn gốc"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "phim",
+      "liều"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Ba thói quen từ tài liệu của Claude: cho phép nói không biết, với tài liệu dài thì yêu cầu trích nguyên văn, và kiểm từng khẳng định bằng trích dẫn. Chúng giảm lỗi, không xóa hẳn.",
+     "title": "3 THÓI QUEN",
+     "items": [
+      "Cho phép nói không biết",
+      "Yêu cầu trích nguyên văn",
+      "Kiểm bằng trích dẫn"
+     ],
+     "beats": [
+      "không biết",
+      "nguyên văn",
+      "trích dẫn"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "Bạn dán đoạn này vào lời nhắc. Đây là ví dụ minh họa do chúng tôi viết: chỉ trả lời từ văn bản, và nếu không có thì nói không biết.",
+     "title": "MẪU LỜI NHẮC",
+     "nodes": [
+      "Chỉ dùng văn bản",
+      "Cho phép không biết",
+      "Dán tài liệu vào"
+     ],
+     "caption": "Do chúng tôi viết, để minh họa",
+     "beats": [
+      "văn bản",
+      "không biết"
+     ],
+     "term": {
+      "title": "minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "Chỉ trả lời từ văn bản dưới đây."
+       },
+       {
+        "cmd": "Nếu không có, hãy nói: tôi không biết."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Tóm tắt",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Ba hiểu lầm lúc đầu, giờ sửa lại. Nó không tra cứu từng câu hỏi. Nó không giữ bản sao các trang. Và giọng chắc chắn không phải bằng chứng của sự thật.",
+     "title": "HIỂU LẦM vs SỰ THẬT",
+     "left": {
+      "title": "Hiểu lầm",
+      "items": [
+       "Tra cứu từng câu",
+       "Giữ bản sao trang"
+      ]
+     },
+     "right": {
+      "title": "Sự thật",
+      "items": [
+       "Dựng từ mẫu hình",
+       "Giọng chắc không phải bằng chứng"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "tra cứu",
+      "bản sao"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "flow",
+     "say": "Tóm lại. Mô hình ngôn ngữ đoán mảnh kế tiếp từ các mẫu đã học trên văn bản. Nó không tra cứu sự thật, và trôi chảy không có nghĩa là đúng.",
+     "title": "TÓM TẮT",
+     "nodes": [
+      "Đọc, chấm điểm, chọn",
+      "Mẫu học từ văn bản",
+      "Trôi chảy chưa chắc đúng"
+     ],
+     "caption": "Một công cụ mạnh, không phải một cuốn từ điển",
+     "beats": [
+      "đoán",
+      "tra cứu"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "v": "points",
+     "say": "Vậy tra cứu hay đoán từ kế tiếp? Đoán, dựng từ mẫu hình. Làm ngay: lấy một câu trả lời của chatbot và kiểm tra một sự kiện trong đó.",
+     "title": "LÀM NGAY",
+     "items": [
+      "Đoán từ kế, không tra cứu",
+      "Trôi chảy chưa chắc đúng",
+      "Kiểm tra một sự kiện hôm nay",
+      "Yêu cầu trích nguyên văn"
+     ],
+     "beats": [
+      "đoán",
+      "kiểm tra"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  }
+ ],
+ "format": "qa",
+ "value_types": [
+  "calculation",
+  "analysis",
+  "comparison_table",
+  "decision_framework",
+  "pitfalls"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+   "verified": "2026-12-06",
+   "claim": "LLM = autocomplete; token = word, part of word or character; self-attention; hundreds of billions to trillions of parameters; cost O(N^2...)"
+  },
+  {
+   "url": "https://arxiv.org/abs/1706.03762",
+   "verified": "2026-12-06",
+   "claim": "Transformer based solely on attention, dispensing with recurrence"
+  },
+  {
+   "url": "https://arxiv.org/abs/2005.14165",
+   "verified": "2026-12-06",
+   "claim": "Autoregressive model pre-trained on large text corpus; tasks specified purely via text, no fine-tuning"
+  },
+  {
+   "url": "https://arxiv.org/abs/2203.02155",
+   "verified": "2026-12-06",
+   "claim": "1.3B tuned model preferred over 175B GPT-3; still makes simple mistakes"
+  },
+  {
+   "url": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+   "verified": "2026-12-06",
+   "claim": "Models learn strategies from data; Dallas to Austin; rhyme planning; cosine claim without evidence"
+  },
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-06",
+   "claim": "Hallucination as classification errors; evaluations reward guessing"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Allow I don't know; direct quotes; citations; techniques reduce not eliminate"
+  }
+ ],
+ "native_review": false
+}

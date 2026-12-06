@@ -1,0 +1,197 @@
+{
+ "outro": {
+  "takeaway": "It predicts, it does not look up.",
+  "action": "Check one fact in the answer.",
+  "next": "What is RAG?"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 12",
+ "title": "Does AI look up or guess?",
+ "steps": [
+  "IDEA",
+  "HOW",
+  "PROBLEM",
+  "USE IT"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Does AI look it up",
+    "or guess 1 word?"
+   ],
+   "say": "Does AI look it up, or guess 1 word?",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "NEXT WORD",
+   "sub": "that is the core idea",
+   "say": "At its core, it predicts the next word.",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "TOKEN",
+   "label": "a word, part of a word, or one character",
+   "sub": "One piece at a time",
+   "say": "It writes one small piece, called a token, at a time.",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "It scores every possible next piece, then picks one.",
+   "sub": "Illustrative scores",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+   "caption": "SCORE, THEN PICK",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "mat: 60  sofa: 25"
+     },
+     {
+      "out": "→ picks: mat"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "SO IS IT ALWAYS TRUE?",
+   "sub": "Look at how it learns",
+   "say": "So is it always true?",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "LIKELY",
+   "label": "is not the same as true",
+   "sub": "Fluent is not true",
+   "say": "No. It learns to produce likely text, not to check facts.",
+   "src": "https://arxiv.org/abs/2509.04664",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 SAFER HABITS",
+   "items": [
+    "Check rare facts",
+    "Ask for quotes",
+    "Allow I don't know"
+   ],
+   "sub": "Habit 1",
+   "say": "One: check rare names, numbers and dates.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "A sample prompt: answer only from this text.",
+   "sub": "An illustration",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "PASTE THIS LINE",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Answer only from this text."
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 SAFER HABITS",
+   "items": [
+    "Check rare facts",
+    "Ask for quotes",
+    "Allow I don't know"
+   ],
+   "sub": "Habit 2",
+   "say": "Two: for long documents, ask for exact quotes.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 SAFER HABITS",
+   "items": [
+    "Check rare facts",
+    "Ask for quotes",
+    "Allow I don't know"
+   ],
+   "sub": "Habit 3",
+   "say": "Three: allow it to say I don't know.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "Predicts next word",
+    "No hidden lookup",
+    "Fluent is not true"
+   ],
+   "sub": "Recap",
+   "say": "In short: it predicts the next word, it does not look up.",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TRY THIS",
+   "hint": "Check one fact in the answer",
+   "sub": "Next: RAG",
+   "say": "So AI guesses, it does not look up. Try this: check one fact.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "qa",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Figures marked as assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+   "verified": "2026-12-06",
+   "claim": "LLM = autocomplete; token = word, part of word or character; self-attention; hundreds of billions to trillions of parameters; cost O(N^2...)"
+  },
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-06",
+   "claim": "Hallucination as classification errors; evaluations reward guessing"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Allow I don't know; direct quotes; citations; techniques reduce not eliminate"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}
