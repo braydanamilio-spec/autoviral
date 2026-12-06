@@ -1,0 +1,799 @@
+{
+ "outro": {
+  "takeaway": "Write little, be specific. Lock hard rules.",
+  "action": "Trim one instruction file in ten minutes.",
+  "next": "How AI agents work"
+ },
+ "lang": "en",
+ "tts": "auto",
+ "series": "AI STEP BY STEP",
+ "ep": "LONG 14",
+ "title": "Give your AI a project memory",
+ "thumb": {
+  "line1": "WHY AI FORGETS",
+  "line2": "YOUR RULES?",
+  "badge": "?",
+  "tag": "PROJECT MEMORY"
+ },
+ "chapters": [
+  {
+   "title": "Intro",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Why does your AI forget the same rules every morning? Each new session starts from zero, but a short memory file fixes that. By the end, you will know how to write one, and what never goes in it.",
+     "lines": [
+      "WHY DOES AI FORGET",
+      "THE SAME RULES?"
+     ],
+     "tag": "PROJECT MEMORY",
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "v": "compare",
+     "say": "Here is the problem. Without a memory file, you repeat the same correction every day. With one, the AI reads your notes first, and the whole team shares them through the repo.",
+     "title": "EVERY MORNING",
+     "left": {
+      "title": "No memory file",
+      "items": [
+       "Repeat the correction",
+       "Re-explain the setup",
+       "Hope it remembers"
+      ]
+     },
+     "right": {
+      "title": "With a memory file",
+      "items": [
+       "Read at every start",
+       "Shared by the team",
+       "Edited like any file"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "correction",
+      "notes",
+      "repo"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "v": "points",
+     "say": "The plan has four moves. Write only what earns a line. Lock hard rules with a tool. Keep the file short. Then share it across tools. My example is a small made-up file.",
+     "title": "4 MOVES",
+     "items": [
+      "Make every line earn it",
+      "Hard rules: lock them",
+      "Keep the file short",
+      "Share it across tools"
+     ],
+     "beats": [
+      "earns",
+      "Lock",
+      "short",
+      "share"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    }
+   ]
+  },
+  {
+   "title": "Context, not a lock",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "First, what it is. The official docs say the AI treats this file as context, not enforced configuration. It arrives as a message after the system prompt, so there is no guarantee of strict compliance.",
+     "tag": "FIRST: WHAT IT IS",
+     "text": "Context the AI reads. Not a setting it must obey.",
+     "beats": [
+      "context",
+      "message",
+      "guarantee"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "v": "compare",
+     "say": "Think of the file as a note on the fridge, and a hook as a lock on the door. The note shapes what the AI decides. The lock applies every time, whatever the AI decides.",
+     "title": "A NOTE AND A LOCK",
+     "left": {
+      "title": "A memory file",
+      "items": [
+       "The AI reads this",
+       "It can be misread",
+       "It shapes behavior"
+      ]
+     },
+     "right": {
+      "title": "A hook or deny rule",
+      "items": [
+       "The tool runs it",
+       "Every time, no exceptions",
+       "It blocks actions"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "note",
+      "lock",
+      "every time"
+     ],
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "The more specific and concise, the more consistently the AI follows it. Specific means you can check it. Say use two-space indentation, not format code properly.",
+     "title": "VAGUE VS CHECKABLE",
+     "left": {
+      "title": "Vague",
+      "items": [
+       "Format code properly",
+       "Test your changes",
+       "Keep files organized"
+      ]
+     },
+     "right": {
+      "title": "Checkable",
+      "items": [
+       "Use 2-space indentation",
+       "Run npm test before committing",
+       "API handlers live in src/api/handlers/"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "specific",
+      "check"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    }
+   ]
+  },
+  {
+   "title": "What earns a line",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "So what earns a line? There is a test. Could the AI find this by reading the code? Would it actually go and look? If both are yes, leave the line out.",
+     "tag": "THE TWO-QUESTION TEST",
+     "text": "Could it find this in the code? Would it look?",
+     "beats": [
+      "reading the code",
+      "look",
+      "out"
+     ],
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "v": "points",
+     "say": "The docs name four moments to add a line. The AI makes the same mistake a second time. A code review catches something it should have known. You type yesterday's correction again. Or a new teammate needs the same context.",
+     "title": "WHEN TO ADD A LINE",
+     "items": [
+      "Same mistake, second time",
+      "Review catches a miss",
+      "Same correction again",
+      "New teammate needs it"
+     ],
+     "beats": [
+      "second time",
+      "code review",
+      "correction",
+      "teammate"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "v": "terminal",
+     "say": "Here is a made-up example for a recipe app. First, the commands: all tests, one test file, and the linter. The AI cannot guess your exact commands, and with them it can check its own work.",
+     "title": "EXAMPLE FILE: COMMANDS",
+     "nodes": [
+      "All tests",
+      "One file",
+      "Linter"
+     ],
+     "caption": "Made-up example, not a real repo",
+     "beats": [
+      "commands",
+      "one test file",
+      "check"
+     ],
+     "term": {
+      "title": "example",
+      "cwd": "~/recipe-box",
+      "lines": [
+       {
+        "out": "# Commands"
+       },
+       {
+        "out": "- All tests: pytest -q"
+       },
+       {
+        "out": "- One file: pytest tests/test_cart.py -q"
+       },
+       {
+        "out": "- Lint: ruff check"
+       }
+      ]
+     },
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "v": "terminal",
+     "say": "Next, where the code misleads, and decisions it never states. A folder that looks unused, but a cron job calls it. Money in whole cents. Tests need the sample database.",
+     "title": "EXAMPLE FILE: TRAPS",
+     "nodes": [
+      "Unused-looking folder",
+      "Whole cents",
+      "Sample database"
+     ],
+     "caption": "Each line avoids a mistake",
+     "beats": [
+      "folder",
+      "cents",
+      "database"
+     ],
+     "term": {
+      "title": "example",
+      "cwd": "~/recipe-box",
+      "lines": [
+       {
+        "out": "# Gotchas"
+       },
+       {
+        "out": "- old_import/ looks unused, cron calls it"
+       },
+       {
+        "out": "- Money is integer cents, never floats"
+       },
+       {
+        "out": "- Tests need the sample DB: see docs/dev.md"
+       }
+      ]
+     },
+     "src": "https://code.claude.com/docs/en/best-practices"
+    }
+   ]
+  },
+  {
+   "title": "What goes elsewhere",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "What stays out of the file? The docs say multi-step procedures, and rules for one part of the code, move to a skill or a path-scoped rule. A long skill does not weigh on an unrelated bug fix.",
+     "title": "FILE OR ELSEWHERE",
+     "left": {
+      "title": "Keep in the file",
+      "items": [
+       "Build and test commands",
+       "Traps in the code",
+       "Decisions not in the repo"
+      ]
+     },
+     "right": {
+      "title": "Put elsewhere",
+      "items": [
+       "Multi-step procedure: skill",
+       "One folder only: scoped rule",
+       "Never-rule: a hook"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "procedures",
+      "skill",
+      "rule"
+     ],
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "v": "flow",
+     "say": "A path-scoped rule is a small markdown file in the rules folder, with a paths filter. It loads only when the AI works on matching files, so the rest of the time it costs no context.",
+     "title": "PATH-SCOPED RULE",
+     "nodes": [
+      "A small rule file",
+      "A paths filter",
+      "Loads only on a match"
+     ],
+     "caption": "Loaded on demand",
+     "beats": [
+      "markdown",
+      "paths",
+      "matching"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "v": "terminal",
+     "say": "Here is one, made up. The paths line picks Python files under src api. Below it, one rule: new endpoints need a test. It only appears when the AI touches those files.",
+     "title": "A SCOPED RULE",
+     "nodes": [
+      "Paths",
+      "One rule",
+      "On demand"
+     ],
+     "caption": "A made-up example",
+     "beats": [
+      "paths",
+      "endpoints",
+      "touches"
+     ],
+     "term": {
+      "title": "example",
+      "cwd": "~/recipe-box/.claude/rules",
+      "lines": [
+       {
+        "out": "---"
+       },
+       {
+        "out": "paths:"
+       },
+       {
+        "out": "  - \"src/api/**/*.py\""
+       },
+       {
+        "out": "---"
+       },
+       {
+        "out": "- New endpoints need a test in tests/api/"
+       }
+      ]
+     },
+     "src": "https://code.claude.com/docs/en/memory"
+    }
+   ]
+  },
+  {
+   "title": "Hard rules need a lock",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Now the trap. You write: never read the env file. Bold, capitals, even the word important. The AI follows it almost every time. Almost.",
+     "tag": "THE TRAP",
+     "text": "Never read the env file, it obeys almost every time",
+     "beats": [
+      "capitals",
+      "almost"
+     ],
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "v": "stat",
+     "say": "The best practices page gives a test. A hook is for a rule with zero exceptions. Prefer named exports has plenty, so it stays in the file. Never edit the generated client has none, so it earns a hook.",
+     "value": "0",
+     "label": "exceptions: that is the test for a hook",
+     "beats": [
+      "zero exceptions",
+      "stays",
+      "hook"
+     ],
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "v": "terminal",
+     "say": "Here is how a hook works, shortened from the official guide. Before every edit, a small script checks the file path. If it matches a protected pattern, it prints a reason and exits with code 2. The edit is blocked, and the AI sees why.",
+     "title": "A HOOK THAT BLOCKS",
+     "nodes": [
+      "Before the edit",
+      "Check the path",
+      "Exit 2: blocked"
+     ],
+     "caption": "Blocks for real, every time",
+     "beats": [
+      "script",
+      "code 2",
+      "why"
+     ],
+     "term": {
+      "title": "protect-files.sh (shortened from the docs)",
+      "cwd": "~/recipe-box/.claude/hooks",
+      "lines": [
+       {
+        "out": "for pattern in \"${PROTECTED[@]}\"; do"
+       },
+       {
+        "out": "  if [[ \"$FILE_PATH\" == *\"$pattern\"* ]]; then"
+       },
+       {
+        "out": "    echo \"Blocked: $FILE_PATH matches '$pattern'\" >&2"
+       },
+       {
+        "out": "    exit 2"
+       }
+      ]
+     },
+     "src": "https://code.claude.com/docs/en/hooks-guide"
+    },
+    {
+     "v": "terminal",
+     "say": "For the env rule, the docs suggest a deny rule in the settings file. Deny rules hold in every permission mode, so the result no longer depends on what the AI remembers.",
+     "title": "A DENY RULE",
+     "nodes": [
+      "Settings file",
+      "deny: Read(./.env)",
+      "Blocked every time"
+     ],
+     "caption": "Not up to the AI's memory",
+     "beats": [
+      "deny",
+      "every permission mode",
+      "depends"
+     ],
+     "term": {
+      "title": "settings.json (shortened from the docs)",
+      "cwd": "~/recipe-box/.claude",
+      "lines": [
+       {
+        "out": "{"
+       },
+       {
+        "out": "  \"permissions\": {"
+       },
+       {
+        "out": "    \"deny\": [\"Read(./.env)\"]"
+       },
+       {
+        "out": "  }"
+       },
+       {
+        "out": "}"
+       }
+      ]
+     },
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "v": "flow",
+     "say": "So sort every rule with one question. Does it ever have exceptions? If never, lock it with a hook or deny rule. If sometimes, keep it as a line in the file, and let the AI use judgment.",
+     "title": "SORT A RULE",
+     "nodes": [
+      "A new rule",
+      "Any exceptions?",
+      "No: hook or deny",
+      "Yes: a line in the file"
+     ],
+     "caption": "One question, two bins",
+     "beats": [
+      "exceptions",
+      "hook",
+      "line"
+     ],
+     "src": "https://code.claude.com/docs/en/best-practices"
+    }
+   ]
+  },
+  {
+   "title": "Short and healthy",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Now size. The memory docs target under 200 lines per file. Longer files use more context and reduce adherence. Every line takes a little of the AI's attention on every task.",
+     "value": "200",
+     "label": "lines per file: the target in the docs",
+     "beats": [
+      "200 lines",
+      "context",
+      "attention"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "v": "points",
+     "say": "You do not start from blank. Run init for a first draft, then mostly delete lines. The doctor command suggests cuts for what the AI can work out from the code, and context all confirms the file loaded.",
+     "title": "KEEP IT HEALTHY",
+     "items": [
+      "init: a first draft",
+      "Then mostly delete",
+      "doctor: suggests cuts",
+      "context all: did it load"
+     ],
+     "beats": [
+      "init",
+      "delete",
+      "doctor",
+      "context all"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "v": "terminal",
+     "say": "Contradictions are the quiet killer. If two lines disagree, the docs warn the AI may pick one arbitrarily. Imagine one file says tabs and another says two spaces. Review them from time to time.",
+     "title": "TWO LINES THAT DISAGREE",
+     "nodes": [
+      "Line A: tabs",
+      "Line B: 2 spaces",
+      "Pick either"
+     ],
+     "caption": "A made-up example",
+     "beats": [
+      "Contradictions",
+      "arbitrarily",
+      "Review"
+     ],
+     "term": {
+      "title": "example",
+      "cwd": "~/recipe-box",
+      "lines": [
+       {
+        "out": "- Indent with tabs"
+       },
+       {
+        "out": "- Indent with 2 spaces"
+       },
+       {
+        "out": "=> the AI may pick either"
+       }
+      ]
+     },
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "v": "quote",
+     "say": "Why write rules down at all? After a long chat is compacted, the project-root file is read again from disk. An instruction you only gave in conversation may be gone.",
+     "tag": "WHY WRITE IT DOWN",
+     "text": "A rule said only in chat can vanish.",
+     "beats": [
+      "compacted",
+      "disk",
+      "conversation"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    }
+   ]
+  },
+  {
+   "title": "Go deeper",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Go deeper. Four points for teams: sharing the file across tools, what to keep private, the edges of locks, and the limits of this advice.",
+     "lines": [
+      "GO DEEPER:",
+      "SHARE AND LOCK"
+     ],
+     "tag": "EXPERT LAYER",
+     "src": "https://code.claude.com/docs/en/memory",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Many tools read instruction files, so there is a shared format. AGENTS.md is an open, simple format: plain Markdown, no required fields. Its site says over 60,000 open-source projects use it.",
+     "value": "60,000+",
+     "label": "open-source projects use AGENTS.md, per its site",
+     "beats": [
+      "shared format",
+      "no required fields",
+      "60,000"
+     ],
+     "src": "https://agents.md",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Using another tool? The docs say Claude Code reads AGENTS.md when there is no CLAUDE.md. With both files, it reads CLAUDE.md only. To share one source, add an import line for AGENTS.md in CLAUDE.md.",
+     "title": "ONE FILE FOR ALL TOOLS",
+     "left": {
+      "title": "Only AGENTS.md",
+      "items": [
+       "Claude Code reads AGENTS.md",
+       "Other tools read it too",
+       "Nothing else to do"
+      ]
+     },
+     "right": {
+      "title": "Both files",
+      "items": [
+       "Only CLAUDE.md is read",
+       "Add a line: @AGENTS.md",
+       "Then both are loaded"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "no CLAUDE.md",
+      "both files",
+      "import"
+     ],
+     "src": "https://code.claude.com/docs/en/memory",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "Here is the import, made-up details. The first line pulls in AGENTS.md. Below it, anything only this tool needs. Imports organize a file but do not cut its context cost, because imported files load with it.",
+     "title": "THE IMPORT LINE",
+     "nodes": [
+      "Import",
+      "Tool-specific lines",
+      "Same context cost"
+     ],
+     "caption": "A made-up example",
+     "beats": [
+      "AGENTS.md",
+      "Imports",
+      "cost"
+     ],
+     "term": {
+      "title": "CLAUDE.md (example)",
+      "cwd": "~/recipe-box",
+      "lines": [
+       {
+        "out": "@AGENTS.md"
+       },
+       {
+        "out": ""
+       },
+       {
+        "out": "## Claude Code"
+       },
+       {
+        "out": "Use plan mode for changes under src/payments/."
+       }
+      ]
+     },
+     "src": "https://code.claude.com/docs/en/memory",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "What never goes in? Secrets. That is our advice: the file is plain text shared through the repo, so anything in it is shared. Keep API keys in your environment. Personal habits go in a git-ignored local file.",
+     "title": "NEVER GOES IN",
+     "items": [
+      "Passwords and API keys",
+      "Private customer data",
+      "Personal habits: local file",
+      "Hard rules: hook or deny"
+     ],
+     "beats": [
+      "Secrets",
+      "API keys",
+      "local"
+     ],
+     "src": "https://code.claude.com/docs/en/memory",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Know the edges of the lock. Rules match tool calls, not intent. The read rule also covers some shell commands like cat env, but not a script that opens the file. For a real limit, add the sandbox.",
+     "title": "KNOW THE EDGES",
+     "items": [
+      "Read rule covers shell reads",
+      "Not a script that opens it",
+      "Sandbox adds an OS limit",
+      "Security: use both"
+     ],
+     "beats": [
+      "intent",
+      "script",
+      "sandbox"
+     ],
+     "src": "https://code.claude.com/docs/en/best-practices",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "One warning. Keep the number of locks small. Every hook and deny rule will sometimes fire when it should not. The docs say at forty of them, most are probably preferences the AI could weigh itself.",
+     "value": "40",
+     "label": "hooks and deny rules: most are probably preferences",
+     "beats": [
+      "small",
+      "fire",
+      "forty"
+     ],
+     "src": "https://code.claude.com/docs/en/best-practices",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Honest limits. Even a well-written file has no guarantee. Some tools need a setting to read AGENTS.md. Docs change, so check the verified date. And our example is made up.",
+     "title": "WHERE THIS STOPS",
+     "items": [
+      "No guarantee, even well written",
+      "Some tools need a setting",
+      "Docs change: check the date",
+      "Our example is made up"
+     ],
+     "beats": [
+      "guarantee",
+      "setting",
+      "date",
+      "made up"
+     ],
+     "src": "https://code.claude.com/docs/en/memory",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "To recap. Write only what the AI cannot find itself. Add a line after the second mistake. Lock zero-exception rules. Stay under 200 lines. And never store secrets.",
+     "title": "RECAP",
+     "items": [
+      "Only what it cannot find",
+      "Add a line after mistake two",
+      "Hard rules: lock them",
+      "Under 200 lines",
+      "No secrets"
+     ],
+     "beats": [
+      "cannot find",
+      "second mistake",
+      "200 lines",
+      "secrets"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "v": "flow",
+     "say": "Try this in ten minutes. Open your memory file, or create one. Delete every line the code already answers. Pick one hard rule and turn it into a deny rule or hook. Then check the file loads.",
+     "title": "TRY THIS NOW",
+     "nodes": [
+      "Open or create the file",
+      "Delete what code answers",
+      "One hard rule into a lock",
+      "Check that it loads"
+     ],
+     "caption": "Ten minutes is enough",
+     "beats": [
+      "Open",
+      "Delete",
+      "lock",
+      "check"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "v": "quote",
+     "say": "So why does your AI forget the same rules? Because a new session starts from zero. Now you can give it a short memory, with no secrets, and a lock for the rules that cannot bend.",
+     "tag": "BACK TO THE START",
+     "text": "Short memory. Locks for hard rules.",
+     "beats": [
+      "forget",
+      "zero",
+      "lock"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    }
+   ]
+  }
+ ],
+ "format": "teardown",
+ "value_types": [
+  "decision_framework",
+  "runnable_code",
+  "pitfalls",
+  "checklist",
+  "comparison_table"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Examples marked made-up or assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://code.claude.com/docs/en/memory",
+   "verified": "2026-12-06",
+   "claim": "Memory docs: the instruction file is context, not enforced configuration; when to add a line (second mistake, review catch, repeated correction, new teammate); under 200 lines per file; contradicting lines may be picked arbitrarily; multi-step procedures go to skills or path-scoped rules; AGENTS.md; @ imports; project-root file survives compaction; local file kept out of git"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "verified": "2026-12-06",
+   "claim": "Best practices: write only what the AI cannot find itself; the two-question test; a short example file; zero-exception rules belong in a hook or deny rule; deny rules hold in every permission mode; rules match tool calls, not intent; keep the enforced set small, at forty most are preferences"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/hooks-guide",
+   "verified": "2026-12-06",
+   "claim": "Hooks guide: a PreToolUse hook can block edits to protected files by exiting with code 2; the AI receives the reason and adjusts"
+  },
+  {
+   "url": "https://agents.md",
+   "verified": "2026-12-06",
+   "claim": "AGENTS.md site: an open format, plain Markdown, no required fields, described as a README for agents, over 60,000 open-source projects use it, closest file wins, many tools supported"
+  },
+  {
+   "url": "https://github.com/agentsmd/agents.md",
+   "verified": "2026-12-06",
+   "claim": "AGENTS.md repository on GitHub: a simple, open format for guiding coding agents, MIT license"
+  }
+ ],
+ "native_review": false
+}

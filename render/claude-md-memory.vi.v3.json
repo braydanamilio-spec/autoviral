@@ -1,0 +1,201 @@
+{
+ "outro": {
+  "takeaway": "Ghi chú để hướng dẫn, ổ khóa để ép buộc.",
+  "action": "Chuyển một luật cứng thành quy tắc cấm hôm nay.",
+  "next": "AI agent"
+ },
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 14",
+ "title": "AI phá quy tắc: ghi chú hay ổ khóa?",
+ "steps": [
+  "GHI CHÚ",
+  "QUY TẮC",
+  "Ổ KHÓA",
+  "3 QUY TẮC"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI phá quy tắc số 1.",
+    "Lại nữa?"
+   ],
+   "say": "AI lại phá quy tắc số 1. Lại nữa sao?",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "GHI CHÚ",
+   "sub": "không phải ổ khóa",
+   "say": "Tệp trí nhớ là ghi chú, không phải ổ khóa.",
+   "src": "https://code.claude.com/docs/en/memory"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Bạn viết: không bao giờ đọc tệp bí mật. AI coi đó là lời khuyên.",
+   "sub": "Theo trang thực hành tốt nhất",
+   "src": "https://code.claude.com/docs/en/best-practices",
+   "caption": "QUY TẮC",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Không bao giờ đọc .env"
+     },
+     {
+      "out": "AI: thường làm theo ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "GẦN NHƯ",
+   "label": "mọi lần, chứ chưa chắc mọi lúc",
+   "sub": "Trang thực hành tốt nhất",
+   "say": "Gần như mọi lần. Nhưng gần như chưa phải mọi lúc.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "CẦN MỌI LÚC?",
+   "sub": "Hãy khóa nó",
+   "say": "Vậy nếu bạn cần chắc chắn? Hãy dùng ổ khóa.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 QUY TẮC",
+   "items": [
+    "Chỉ ghi điều AI không tự tìm ra",
+    "Luật cứng: chốt chặn hoặc cấm",
+    "Dưới 200 dòng"
+   ],
+   "sub": "Quy tắc 1",
+   "say": "Một: chỉ ghi điều AI không tự tìm ra trong mã.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 QUY TẮC",
+   "items": [
+    "Chỉ ghi điều AI không tự tìm ra",
+    "Luật cứng: chốt chặn hoặc cấm",
+    "Dưới 200 dòng"
+   ],
+   "sub": "Quy tắc 2",
+   "say": "Hai: luật không ngoại lệ thì dùng chốt chặn hoặc quy tắc cấm.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Chốt chặn là đoạn mã lệnh. Nếu đường dẫn bị bảo vệ, nó thoát với mã 2: bị chặn.",
+   "sub": "Rút gọn từ tài liệu",
+   "src": "https://code.claude.com/docs/en/hooks-guide",
+   "caption": "MÃ THOÁT 2",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "exit 2"
+     },
+     {
+      "out": "Bị chặn: .env được bảo vệ ✗"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "200",
+   "label": "dòng mỗi tệp, mục tiêu trong tài liệu",
+   "sub": "Tài liệu bộ nhớ",
+   "say": "Ba: giữ tệp dưới 200 dòng.",
+   "src": "https://code.claude.com/docs/en/memory",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 QUY TẮC",
+   "items": [
+    "Chỉ ghi điều AI không tự tìm ra",
+    "Luật cứng: chốt chặn hoặc cấm",
+    "Dưới 200 dòng"
+   ],
+   "sub": "Quy tắc 3",
+   "say": "Ba: dưới 200 dòng, mỗi dòng đều được chú ý.",
+   "src": "https://code.claude.com/docs/en/memory",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 3,
+   "title": "TÓM TẮT",
+   "items": [
+    "Ghi chú để hướng dẫn",
+    "Ổ khóa cho luật cứng",
+    "Giữ tệp ngắn"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại: ghi chú để hướng dẫn, ổ khóa cho luật cứng, và tệp luôn ngắn.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "next",
+   "step": 3,
+   "title": "LÀM NGAY",
+   "hint": "Chuyển một luật cứng thành quy tắc cấm",
+   "sub": "Tập sau: AI agent",
+   "say": "Vậy AI có phá quy tắc nữa không? Khóa luật cứng. Làm ngay với một quy tắc.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "runnable_code",
+  "analysis"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Ví dụ ghi là bịa hoặc giả định chỉ để minh họa.",
+ "sources": [
+  {
+   "url": "https://code.claude.com/docs/en/memory",
+   "verified": "2026-12-06",
+   "claim": "Tài liệu bộ nhớ: tệp hướng dẫn là ngữ cảnh chứ không phải cấu hình bắt buộc; khi nào thêm một dòng (lỗi lần hai, review bắt được, gõ lại cùng lời sửa, đồng đội mới cần); dưới 200 dòng mỗi tệp; hai dòng mâu thuẫn thì có thể chọn tùy ý; quy trình nhiều bước chuyển sang skill hoặc quy tắc theo đường dẫn; AGENTS.md; import bằng @; tệp gốc dự án sống sót sau nén hội thoại; tệp cục bộ nằm ngoài git"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "verified": "2026-12-06",
+   "claim": "Thực hành tốt nhất: chỉ ghi điều AI không tự tìm được; bài kiểm tra hai câu hỏi; ví dụ tệp ngắn; quy tắc không có ngoại lệ thì dùng hook hoặc quy tắc deny; deny giữ hiệu lực ở mọi chế độ quyền; quy tắc khớp lệnh gọi công cụ chứ không khớp ý định; giữ tập quy tắc cứng nhỏ, bốn mươi thì phần lớn là sở thích"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/hooks-guide",
+   "verified": "2026-12-06",
+   "claim": "Hướng dẫn hook: một hook PreToolUse có thể chặn sửa tệp được bảo vệ bằng cách thoát với mã 2; AI nhận lý do để điều chỉnh"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

@@ -1,0 +1,201 @@
+{
+ "outro": {
+  "takeaway": "Notes guide, locks enforce.",
+  "action": "Turn one hard rule into a deny today.",
+  "next": "AI agents"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 14",
+ "title": "AI broke your rule: note or lock?",
+ "steps": [
+  "NOTE",
+  "THE RULE",
+  "LOCK",
+  "3 RULES"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI broke rule 1.",
+    "Again?"
+   ],
+   "say": "Your AI broke rule number 1. Again?",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "NOTE",
+   "sub": "not a lock",
+   "say": "A memory file is a note, not a lock.",
+   "src": "https://code.claude.com/docs/en/memory"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "You write: never read the secrets file. The AI treats it as advice.",
+   "sub": "From the best practices page",
+   "src": "https://code.claude.com/docs/en/best-practices",
+   "caption": "THE RULE",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Never read .env"
+     },
+     {
+      "out": "AI: usually obeys ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "ALMOST",
+   "label": "every time, not always",
+   "sub": "The best practices page",
+   "say": "Almost every time. But almost is not always.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "NEED ALWAYS?",
+   "sub": "Use a lock",
+   "say": "So what if you need always? Use a lock.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 RULES",
+   "items": [
+    "Only what it cannot find",
+    "Hard rule: hook or deny",
+    "Under 200 lines"
+   ],
+   "sub": "Rule 1",
+   "say": "One: write only what the AI cannot find.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 RULES",
+   "items": [
+    "Only what it cannot find",
+    "Hard rule: hook or deny",
+    "Under 200 lines"
+   ],
+   "sub": "Rule 2",
+   "say": "Two: a rule with no exceptions needs a hook or deny rule.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "A hook is a script. If the path is protected, it exits with code 2: blocked.",
+   "sub": "Shortened from the docs",
+   "src": "https://code.claude.com/docs/en/hooks-guide",
+   "caption": "EXIT CODE 2",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "exit 2"
+     },
+     {
+      "out": "Blocked: .env is protected ✗"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "200",
+   "label": "lines per file, the docs' target",
+   "sub": "The memory docs",
+   "say": "Three: keep the file under 200 lines.",
+   "src": "https://code.claude.com/docs/en/memory",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 RULES",
+   "items": [
+    "Only what it cannot find",
+    "Hard rule: hook or deny",
+    "Under 200 lines"
+   ],
+   "sub": "Rule 3",
+   "say": "Three: under 200 lines, so each line counts.",
+   "src": "https://code.claude.com/docs/en/memory",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 3,
+   "title": "RECAP",
+   "items": [
+    "Notes to guide",
+    "Locks for hard rules",
+    "Keep it short"
+   ],
+   "sub": "Recap",
+   "say": "In short: notes guide, locks enforce, keep it short.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "next",
+   "step": 3,
+   "title": "TRY THIS",
+   "hint": "Turn one hard rule into a deny rule",
+   "sub": "Next: AI agents",
+   "say": "Will it break the rule again? Lock the hard ones. Try it on one.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "runnable_code",
+  "analysis"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Examples marked made-up or assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://code.claude.com/docs/en/memory",
+   "verified": "2026-12-06",
+   "claim": "Memory docs: the instruction file is context, not enforced configuration; when to add a line (second mistake, review catch, repeated correction, new teammate); under 200 lines per file; contradicting lines may be picked arbitrarily; multi-step procedures go to skills or path-scoped rules; AGENTS.md; @ imports; project-root file survives compaction; local file kept out of git"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "verified": "2026-12-06",
+   "claim": "Best practices: write only what the AI cannot find itself; the two-question test; a short example file; zero-exception rules belong in a hook or deny rule; deny rules hold in every permission mode; rules match tool calls, not intent; keep the enforced set small, at forty most are preferences"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/hooks-guide",
+   "verified": "2026-12-06",
+   "claim": "Hooks guide: a PreToolUse hook can block edits to protected files by exiting with code 2; the AI receives the reason and adjusts"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}
