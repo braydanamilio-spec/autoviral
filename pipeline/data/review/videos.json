@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T12:11:46Z",
+ "updated": "2026-12-06T12:11:52Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -885,7 +885,7 @@
     "since": "2026-12-06T11:23:58Z",
     "sig": "91002467e40fc5b3",
     "script_sha": "6ba63109756068eb",
-    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: Drive upload_session -> 429 d1-budget | body {\"error\": \"d1-budget\"} | retry-after None | reset None",
     "alert": false,
     "tries": 0,
     "scores": {
@@ -893,11 +893,13 @@
      "post": 96.0
     },
     "fails": 0,
-    "updated": "2026-12-06T12:05:24Z",
+    "updated": "2026-12-06T12:11:52Z",
     "stored": false,
-    "store_since": "2026-12-06T12:05:24Z"
+    "store_since": "2026-12-06T12:05:24Z",
+    "store_at": "2026-12-06T12:11:51Z",
+    "store_note": "Drive upload_session -> 429 d1-budget | body {\"error\": \"d1-budget\"} | retry-after None | reset None"
    },
-   "updated": "2026-12-06T12:05:24Z",
+   "updated": "2026-12-06T12:11:52Z",
    "qc": {
     "draft": {
      "total": 64.1,
@@ -927,7 +929,7 @@
     }
    },
    "voiced_sha": "6ba63109756068eb",
-   "voiced_at": "2026-12-06T12:05:24Z",
+   "voiced_at": "2026-12-06T12:11:52Z",
    "run_id": "47643594247",
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47643594247",
    "artifact": "long-tokens-de"
