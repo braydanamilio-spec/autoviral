@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T14:51:11Z",
+ "updated": "2026-12-06T16:17:42Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -52,7 +52,7 @@
     "example": false,
     "updated": "2026-12-03T11:29:41Z"
    },
-   "updated": "2026-12-06T12:58:12Z",
+   "updated": "2026-12-06T16:17:42Z",
    "kind": "long",
    "script_sha": "a0da71a1b4cbe483",
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47610945832",
@@ -68,18 +68,18 @@
     "since": "2026-12-06T05:00:52Z",
     "sig": "2e1ca9c09e61dca3",
     "script_sha": "a0da71a1b4cbe483",
-    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: Drive upload_session -> 429 d1-budget | body {\"error\": \"d1-budget\"} | retry-after None | reset None",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: Drive upload_session -> 429 quota-guard | body {\"error\": \"quota-guard\", \"account\": \"main\", \"pct\": 104, \"kind\": \"reads\", \"source\": \"own\"} | retry-after None | reset None",
     "alert": false,
     "tries": 0,
     "scores": {
      "draft": 93.9,
      "post": 95.9
     },
-    "updated": "2026-12-06T12:58:12Z",
+    "updated": "2026-12-06T16:17:42Z",
     "stored": false,
     "store_since": "2026-12-06T06:46:18Z",
-    "store_at": "2026-12-06T12:58:10Z",
-    "store_note": "Drive upload_session -> 429 d1-budget | body {\"error\": \"d1-budget\"} | retry-after None | reset None"
+    "store_at": "2026-12-06T16:17:40Z",
+    "store_note": "Drive upload_session -> 429 quota-guard | body {\"error\": \"quota-guard\", \"account\": \"main\", \"pct\": 104, \"kind\": \"reads\", \"source\": \"own\"} | retry-after None | reset None"
    },
    "voiced_sha": "a0da71a1b4cbe483",
    "voiced_at": "2026-12-06T12:58:12Z"
