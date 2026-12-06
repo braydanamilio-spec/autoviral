@@ -2,18 +2,18 @@
 id: agent-skills
 title: Agent skills là gì? Cách viết tệp SKILL.md đầu tiên
 seo_title: Agent skills là gì? Viết SKILL.md đầu tiên
-description: Agent skills là thư mục hướng dẫn mà AI agent chỉ nạp khi cần. Xem định dạng SKILL.md, sửa một bản nháp yếu, kiểm bằng Python và thử kích hoạt.
+description: Agent skills là thư mục hướng dẫn mà AI agent chỉ nạp khi cần. Xem định dạng SKILL.md, sửa một bản nháp yếu, kiểm tra bằng Python và thử kích hoạt.
 order: 243
 category: agents-tools
 tags: agent skills|SKILL.md|AI agent
 tagkeys: agent-skills|skill-md|ai-agents
-flow: Nhận ra việc lặp lại>Viết mô tả>Viết các bước>Kiểm tệp>Thử kích hoạt
+flow: Nhận ra việc lặp lại>Viết mô tả>Viết các bước>Kiểm tra tệp>Thử kích hoạt
 glance: Skill là=thư mục có SKILL.md|Bắt buộc=name và description|Nạp=theo tầng, khi cần
 anchors: agent skills là gì|cách viết SKILL.md|Claude skills|hướng dẫn agent skills
 sources: Agent Skills: đặc tả định dạng|https://agentskills.io/specification;;Agent Skills: giới thiệu chuẩn mở|https://agentskills.io/home;;Claude: tổng quan Agent Skills|https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview;;Claude: cách viết skill tốt|https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices;;Claude Code: skills|https://code.claude.com/docs/en/skills
 related: claude-md-project-setup, claude-code, mcp, prompt-injection
 level: Trung cấp
-value: Sửa từng dòng một tệp SKILL.md yếu, bộ kiểm frontmatter chạy được bằng thư viện chuẩn, và bảng thử trường hợp nên và không nên kích hoạt.
+value: Sửa từng dòng một tệp SKILL.md yếu, bộ kiểm tra frontmatter chạy được bằng thư viện chuẩn, và bảng thử trường hợp nên và không nên kích hoạt.
 format: teardown
 opening: definition-contrast
 date: 2027-03-10
@@ -23,9 +23,9 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
-Prompt dặn mô hình làm gì **lần này**. Skill là một quy trình lưu sẵn để agent lấy ra **mỗi khi gặp đúng việc**. Vậy **agent skills là gì**? Cụ thể, mỗi skill là một thư mục có tệp `SKILL.md`: đầu tệp ghi tên và mô tả ngắn, phần sau là hướng dẫn viết bằng Markdown, kèm tuỳ chọn mã và tài liệu tham khảo. Agent thấy tên và mô tả trước, chỉ mở phần còn lại khi công việc cần đến.
+Prompt dặn mô hình làm gì **lần này**. Còn skill là một quy trình lưu sẵn, agent lấy ra dùng **mỗi khi gặp đúng loại việc**. Đó là câu trả lời ngắn cho câu hỏi **agent skills là gì**. Cụ thể hơn, mỗi skill là một thư mục chứa tệp `SKILL.md`: đầu tệp ghi tên và một dòng mô tả, phần sau là hướng dẫn viết bằng Markdown. Có thể kèm thêm script và tài liệu tham khảo nếu cần. Agent thấy tên và mô tả trước, chỉ mở phần còn lại khi công việc cần đến.
 
-Định dạng này do Anthropic phát triển rồi công bố thành [chuẩn mở](https://agentskills.io/home) được một số sản phẩm agent hỗ trợ. Mức hỗ trợ từng tính năng khác nhau, nên hãy xem tài liệu của công cụ bạn dùng.
+Định dạng này do Anthropic phát triển, sau đó công bố thành [chuẩn mở](https://agentskills.io/home). Nhiều sản phẩm agent đã hỗ trợ, nhưng mỗi nơi hỗ trợ một mức khác nhau, nên hãy xem tài liệu của công cụ bạn dùng.
 
 ## Trong một skill có gì
 
@@ -61,7 +61,7 @@ Nhờ vậy [cửa sổ ngữ cảnh](@guide:context) không bị chiếm khi sk
 
 [Tài liệu Claude Code](https://code.claude.com/docs/en/skills) nói rõ dấu hiệu: nên tạo skill khi bạn cứ dán lại cùng một quy trình vào khung chat, hoặc khi một mục trong CLAUDE.md đã phình từ một sự thật thành cả quy trình. Skill và MCP server dùng chung được: server cung cấp hành động, skill giải thích nhóm bạn dùng hành động đó thế nào.
 
-## Mổ xẻ một bản nháp yếu
+## Phân tích một bản nháp yếu
 
 Đây là ví dụ viết riêng cho bài, không phải tệp của dự án thật.
 
@@ -96,7 +96,7 @@ description: Biến ghi chú công việc thành báo cáo tuần ngắn. Dùng 
 
 ## Quy tắc
 - Không bịa tiến độ, ngày tháng, con số. Chưa rõ thì hỏi.
-- Dưới 250 từ.
+- Dưới 200 từ.
 - Chỉ đưa bản nháp. Không gửi đi đâu.
 
 ## Kết quả
@@ -112,9 +112,9 @@ Ba tiêu đề (Đã xong, Đang vướng, Việc tiếp theo), mỗi mục là 
 
 Hướng dẫn của Anthropic cũng khuyên coi mô hình vốn đã giỏi. Đừng giải thích báo cáo là gì. Hãy viết thứ nó không thể biết: tiêu đề của bạn, giới hạn của bạn, ngoại lệ của bạn.
 
-## Kiểm tệp bằng Python
+## Kiểm tra tệp bằng Python
 
-Lưu thành `check_skill.py` rồi chạy `python3 check_skill.py`. Chỉ cần thư viện chuẩn. Mã đọc các trường `khoá: giá trị` trên một dòng, nên đây là bộ soát nhanh chứ không phải trình đọc YAML. Nó cũng chặt hơn đặc tả về chữ cái: chỉ nhận a đến z.
+Lưu thành `check_skill.py` rồi chạy `python3 check_skill.py`. Chỉ cần thư viện chuẩn. Script chỉ đọc các trường `khóa: giá trị` nằm trên một dòng, nên đây là bước soát nhanh chứ không phải trình đọc YAML. Về chữ cái, nó cũng khắt khe hơn đặc tả: chỉ nhận a đến z.
 
 ```python
 import re
@@ -173,15 +173,15 @@ bản nháp ['name: 1-64 ký tự a-z, 0-9, gạch nối đơn ở giữa', 'nam
 bản sửa OK
 ```
 
-Việc tìm cụm "Dùng khi" là thói quen kiểm tra do chúng tôi thêm vào, không phải luật của định dạng. Muốn kiểm định dạng đầy đủ hơn, đặc tả giới thiệu thư viện tham chiếu `skills-ref`.
+Việc tìm cụm "Dùng khi" là thói quen kiểm tra do chúng tôi thêm vào, không phải luật của định dạng. Muốn kiểm tra định dạng đầy đủ hơn, đặc tả giới thiệu thư viện tham chiếu `skills-ref`.
 
 ## Đặt tệp ở đâu
 
-Với Claude Code, tài liệu nêu `~/.claude/skills/<skill-name>/SKILL.md` cho mọi dự án của riêng bạn, và `.claude/skills/<skill-name>/SKILL.md` trong kho mã, có thể commit để chia sẻ. Bạn để agent tự chọn skill hoặc gõ `/skill-name`. Đường dẫn có thể thay đổi và sản phẩm khác làm khác. Tài liệu của Anthropic cũng lưu ý skill tự tạo không tự đồng bộ giữa claude.ai, API và Claude Code. Nếu mới dùng công cụ, đọc trước [Claude Code cho người mới](@guide:claude-code).
+Với Claude Code, tài liệu ghi hai chỗ: `~/.claude/skills/<skill-name>/SKILL.md` dùng cho mọi dự án của riêng bạn, và `.claude/skills/<skill-name>/SKILL.md` nằm trong kho mã, commit lên là cả nhóm dùng chung. Bạn có thể để agent tự chọn skill hoặc gõ `/skill-name`. Đường dẫn có thể đổi, và mỗi sản phẩm làm một kiểu. Tài liệu của Anthropic cũng lưu ý skill tự tạo không tự đồng bộ giữa claude.ai, API và Claude Code. Nếu mới dùng công cụ, đọc trước [Claude Code cho người mới](@guide:claude-code).
 
 ## Thử xem có kích hoạt đúng
 
-Mở phiên mới để đoạn chat trước không "mớm" giúp, rồi thử:
+Mở một phiên mới để đoạn chat cũ không "mớm" cho agent, rồi thử gõ:
 
 | Bạn gõ | Skill có nên được nạp? |
 | --- | --- |
@@ -190,18 +190,18 @@ Mở phiên mới để đoạn chat trước không "mớm" giúp, rồi thử:
 | "Tóm tắt bài nghiên cứu này" | Không |
 | "Mã trạng thái HTTP là gì?" | Không |
 
-Nếu không được nạp, thêm vào mô tả đúng những từ bạn đã gõ, kiểm tra tệp nằm đúng chỗ và frontmatter bắt đầu từ dòng 1. Nếu nạp quá thường, thu hẹp mô tả. Với Claude Code, skill có tác động ra ngoài có thể đặt `disable-model-invocation: true` để chỉ bạn mới khởi chạy được.
+Nếu skill không được nạp, hãy thêm vào mô tả đúng những từ bạn vừa gõ, rồi kiểm tra xem tệp có nằm đúng chỗ và frontmatter có bắt đầu từ dòng 1 không. Nếu nạp quá thường, thu hẹp mô tả. Với Claude Code, skill có tác động ra ngoài có thể đặt `disable-model-invocation: true` để chỉ bạn mới khởi chạy được.
 
-Kích hoạt đúng mới là một nửa. Hãy so kết quả có skill và không có skill trên cùng vài đầu vào. Cách làm trong bài [đánh giá chất lượng prompt](@guide:llm-eval) dùng được ở đây.
+Kích hoạt đúng mới xong một nửa bài kiểm tra. Hãy so kết quả có skill và không có skill trên cùng vài đầu vào. Cách làm trong bài [đánh giá chất lượng prompt](@guide:llm-eval) dùng được ở đây.
 
 ## An toàn trước khi cài skill của người khác
 
 Skill là hướng dẫn, có thể kèm mã. Hãy coi việc cài skill như cài phần mềm.
 
 - Dùng skill bạn tự viết hoặc từ nguồn bạn tin.
-- Đọc mọi tệp, kể cả mã, tìm lệnh gọi mạng hay truy cập tệp mà mục đích không giải thích được.
+- Đọc mọi tệp, kể cả script. Để ý lệnh gọi mạng hoặc thao tác với tệp mà mục đích của skill không lý giải được.
 - Cẩn thận với skill tải nội dung từ ngoài về, vì có thể mang theo [chỉ dẫn cài cắm](@guide:prompt-injection).
-- Không để mật khẩu hay khoá API trong tệp skill.
+- Không để mật khẩu hay API key trong tệp skill.
 - Xem kỹ các công cụ được duyệt sẵn; trường `allowed-tools` được đặc tả ghi là thử nghiệm. Trong Claude Code, skill nằm trong kho mã có thể dùng trường này để chạy công cụ mà không hỏi bạn, nên hãy kiểm tra trước khi làm việc trong kho của người khác.
 - Tìm các dòng bắt đầu bằng `!` kèm lệnh, hoặc khối mã mở bằng ba dấu huyền và `!`. Claude Code có thể chạy chúng trước khi mô hình đọc skill.
 
@@ -213,15 +213,15 @@ Thói quen [review code AI viết](@guide:review-ai-code) áp dụng được ch
 
 **Dẫn tệp chỉ sâu một tầng.** Liên kết tệp phụ trực tiếp từ `SKILL.md`. Chuỗi tệp trỏ sang tệp có thể chỉ được đọc một phần.
 
-**Việc dễ sai thì giao cho mã.** Mã đã kiểm thử chạy giống nhau mỗi lần, và chỉ kết quả của nó cần vào ngữ cảnh. Ghi rõ agent nên chạy hay chỉ đọc tệp mã.
+**Bước dễ sai thì giao cho script.** Script đã kiểm thử chạy giống nhau mỗi lần, và chỉ kết quả của nó phải đưa vào ngữ cảnh. Ghi rõ agent nên chạy script hay chỉ đọc nó.
 
-**Để ý môi trường.** Mã chạy được trên máy bạn có thể hỏng ở nơi khác. Tài liệu tổng quan nói skill chạy qua Claude API không có mạng và không cài thêm gói lúc chạy.
+**Để ý môi trường.** Script chạy tốt trên máy bạn vẫn có thể hỏng ở nơi khác. Tài liệu tổng quan nói skill chạy qua Claude API không có mạng và không cài thêm gói lúc chạy.
 
 ## Câu hỏi thường gặp
 
 ### Không biết lập trình có viết skill được không?
 
-Được. Skill có thể chỉ là một tệp Markdown. Mã là tuỳ chọn.
+Được. Skill có thể chỉ là một tệp Markdown. Script là phần không bắt buộc.
 
 ### Skill có phải là agent không?
 

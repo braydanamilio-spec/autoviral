@@ -13,7 +13,7 @@ anchors: chuyển ảnh thành chữ|OCR miễn phí|chuyển PDF scan thành v�
 sources: Google Drive Help: convert PDF and photo files to text|https://support.google.com/drive/answer/176692?hl=en;;Apple: copy text from a photo with Live Text|https://support.apple.com/guide/iphone/interact-with-content-in-a-photo-or-video-iph37fdd714b/ios;;Microsoft: use Snipping Tool|https://support.microsoft.com/en-us/windows/use-snipping-tool-to-capture-screenshots-00246869-1843-655f-f220-97299b865f6b;;Microsoft: copy text from pictures in OneNote|https://support.microsoft.com/en-us/office/copy-text-from-pictures-and-file-printouts-using-ocr-in-onenote-93a70a2f-ebcd-42dc-9f0b-19b09fd775b4;;Tesseract: improving the quality of the output|https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html;;Tesseract: command line usage|https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html;;Tesseract: language data files|https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions.html;;OCRmyPDF: introduction|https://ocrmypdf.readthedocs.io/en/latest/introduction.html;;OCRmyPDF: cookbook|https://ocrmypdf.readthedocs.io/en/latest/cookbook.html
 related: ai-summarize-documents, ai-for-excel, canva-ai-slides, hallucination, ai-privacy-checklist
 level: Người mới
-value: Bảng chọn cách OCR miễn phí và đoạn Python chạy được, bắt chữ số sai bằng tỷ lệ lỗi ký tự, từ lẫn chữ số và phép cộng lại tổng tiền.
+value: Bảng chọn cách OCR miễn phí và đoạn Python chạy được, bắt lỗi con số bằng tỷ lệ lỗi ký tự, từ lẫn cả chữ lẫn số, và phép cộng lại tổng tiền.
 format: troubleshooting
 opening: question
 date: 2027-02-01
@@ -23,96 +23,96 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
-Cần lấy chữ trong ảnh hay bản scan mà không muốn gõ lại? Hãy dùng thứ bạn đang có. Một tấm ảnh thì dùng công cụ đọc chữ trên điện thoại hoặc máy tính. Ảnh hay PDF nhỏ được phép tải lên mạng thì mở bằng Google Docs từ Google Drive. PDF scan cần giữ riêng tư và tìm kiếm được thì chạy **OCRmyPDF** ngay trên máy. Sau đó đối chiếu từng con số, từng tên riêng với bản gốc, vì OCR sai rất lặng lẽ.
+Cần lấy chữ trong ảnh hay bản scan mà không muốn gõ lại? Hãy dùng thứ bạn đang có sẵn. Với một tấm ảnh, dùng công cụ đọc chữ trên điện thoại hoặc máy tính. Với ảnh hay PDF nhỏ mà bạn được phép tải lên mạng, mở bằng Google Docs từ Google Drive. Với PDF scan cần giữ riêng tư và muốn tìm kiếm được, chạy **OCRmyPDF** ngay trên máy. Sau đó đối chiếu từng con số, từng tên riêng với bản gốc, vì OCR thường sai mà không báo gì.
 
-OCR là nhận dạng ký tự quang học: phần mềm nhìn ảnh chụp các con chữ rồi đoán đó là ký tự gì. Chữ "đoán" rất quan trọng. Bản scan mắt bạn thấy đẹp vẫn có thể biến số 7 thành số 1.
+OCR là nhận dạng ký tự quang học: phần mềm nhìn ảnh chụp các con chữ rồi đoán đó là ký tự gì. Hãy để ý chữ "đoán". Một bản scan bạn nhìn thấy rất đẹp vẫn có thể bị đọc số 7 thành số 1.
 
-## Chọn cách làm trong một bảng
+## Chọn cách làm qua một bảng
 
-| Tài liệu của bạn | Cách miễn phí | Có ở lại trên máy? | Cần để ý |
+| Tài liệu của bạn | Cách miễn phí | Tệp có ở lại trên máy? | Cần để ý |
 | --- | --- | --- | --- |
 | Ảnh đã lưu trên iPhone | Live Text | Xem điều khoản riêng tư của Apple | Không phải ngôn ngữ, vùng nào cũng có |
-| Nội dung trên màn hình Windows 11 | Snipping Tool, mục Text actions | Có, theo Microsoft | Dán ra rồi soát |
-| Ảnh nằm trong sổ ghi chú | OneNote, Copy Text from Picture | Tuỳ cách bạn đồng bộ | Có thể phải đợi xử lý |
-| Ảnh hoặc PDF nhỏ | Google Drive, mở bằng Google Docs | Không, file được tải lên | Bảng và cột hay mất |
-| PDF scan nhiều trang | OCRmyPDF | Có | Phải cài đặt và dùng dòng lệnh |
-| Từng ảnh trong một script | Tesseract | Có | Phụ thuộc nhiều vào chất lượng ảnh |
+| Nội dung trên màn hình Windows 11 | Snipping Tool, mục Text actions | Có, theo Microsoft | Sao chép, dán ra rồi soát lại |
+| Ảnh nằm trong sổ ghi chú | OneNote, Copy Text from Picture | Tùy cách bạn đồng bộ | Có thể phải đợi xử lý |
+| Ảnh hoặc PDF nhỏ | Google Drive, mở bằng Google Docs | Không, tệp được tải lên | Bảng và cột hay mất |
+| PDF scan nhiều trang | OCRmyPDF | Có | Phải cài đặt và gõ lệnh trong terminal |
+| Xử lý từng ảnh bằng script | Tesseract | Có | Phụ thuộc nhiều vào chất lượng ảnh |
 
-Trước khi tải giấy tờ tuỳ thân, hồ sơ bệnh án hay hợp đồng lên đâu đó, hãy xem [bảo mật dữ liệu khi dùng AI](@guide:ai-privacy-checklist). Tài liệu không phải của bạn thì nên xử lý ngay trên máy.
+Trước khi tải giấy tờ tùy thân, hồ sơ bệnh án hay hợp đồng lên đâu đó, hãy xem [bảo mật dữ liệu khi dùng AI](@guide:ai-privacy-checklist). Nếu tài liệu không phải của bạn, đừng chia sẻ đi đâu mà hãy xử lý ngay trên máy.
 
 ## Cách 1: công cụ có sẵn
 
-**iPhone.** [Hướng dẫn của Apple](https://support.apple.com/guide/iphone/interact-with-content-in-a-photo-or-video-iph37fdd714b/ios) mô tả: bật Live Text trong phần Ngôn ngữ & Vùng, mở ảnh, chạm nút phát hiện văn bản, chọn đoạn chữ rồi sao chép. Dán vào Ghi chú. Live Text không có cho mọi ngôn ngữ và khu vực, nên hãy kiểm tra tiếng bạn cần có được hỗ trợ không.
+**iPhone.** [Hướng dẫn của Apple](https://support.apple.com/guide/iphone/interact-with-content-in-a-photo-or-video-iph37fdd714b/ios) mô tả cách làm: kiểm tra Live Text đã bật trong phần Ngôn ngữ & Vùng, mở ảnh, chạm nút phát hiện văn bản, chọn đoạn chữ rồi sao chép. Sau đó dán vào Ghi chú. Live Text không có cho mọi ngôn ngữ và khu vực, nên hãy kiểm tra xem ngôn ngữ bạn cần có được hỗ trợ không.
 
-**Windows 11.** [Trang Snipping Tool của Microsoft](https://support.microsoft.com/en-us/windows/use-snipping-tool-to-capture-screenshots-00246869-1843-655f-f220-97299b865f6b) hướng dẫn chụp vùng màn hình, chọn **Text actions**, rồi sao chép một phần hoặc toàn bộ chữ. Microsoft cho biết việc nhận dạng này chạy ngay trên máy bạn. Trang đó không liệt kê ngôn ngữ hỗ trợ, nên hãy thử với tiếng Việt trước khi tin.
+**Windows 11.** [Trang Snipping Tool của Microsoft](https://support.microsoft.com/en-us/windows/use-snipping-tool-to-capture-screenshots-00246869-1843-655f-f220-97299b865f6b) hướng dẫn chụp một vùng màn hình, chọn **Text actions**, rồi sao chép một phần hoặc toàn bộ chữ. Microsoft cho biết việc nhận dạng này chạy ngay trên máy bạn. Trang đó không liệt kê các ngôn ngữ được hỗ trợ, nên hãy thử với tiếng Việt trước khi dựa vào nó.
 
-**OneNote.** Chèn ảnh, bấm chuột phải và chọn **Copy Text from Picture**. Với bản in nhiều trang, OneNote cho chép một trang hoặc tất cả. [Microsoft lưu ý](https://support.microsoft.com/en-us/office/copy-text-from-pictures-and-file-printouts-using-ocr-in-onenote-93a70a2f-ebcd-42dc-9f0b-19b09fd775b4) lệnh này có thể chưa hiện ngay khi ảnh còn đang được xử lý.
+**OneNote.** Chèn ảnh, bấm chuột phải và chọn **Copy Text from Picture**. Với bản in nhiều trang, OneNote cho phép chép một trang hoặc tất cả các trang. [Microsoft lưu ý](https://support.microsoft.com/en-us/office/copy-text-from-pictures-and-file-printouts-using-ocr-in-onenote-93a70a2f-ebcd-42dc-9f0b-19b09fd775b4) lệnh này có thể chưa hiện ra ngay khi ảnh còn đang được xử lý.
 
 ## Cách 2: Google Drive sang Google Docs
 
-Trên máy tính, tải file lên Drive, bấm chuột phải, chọn **Mở bằng**, rồi **Google Tài liệu**. Bạn sẽ có một tài liệu mới chứa chữ đã nhận dạng.
+Trên máy tính, tải tệp lên Drive, bấm chuột phải, chọn **Mở bằng**, rồi **Google Tài liệu**. Bạn sẽ có một tài liệu mới chứa chữ đã nhận dạng.
 
-[Trang trợ giúp của Google](https://support.google.com/drive/answer/176692?hl=en) nêu vài điều kiện, nên đọc trước khi trách công cụ:
+[Trang trợ giúp của Google](https://support.google.com/drive/answer/176692?hl=en) nêu vài điều kiện mà bạn nên biết trước khi trách công cụ:
 
-- File nên từ 2 MB trở xuống.
+- Tệp nên từ 2 MB trở xuống.
 - Chữ nên cao ít nhất 10 pixel.
-- Trang phải quay đúng chiều, nên hãy xoay trước.
-- Ảnh nét, sáng đều, tương phản rõ và phông chữ phổ biến cho kết quả tốt hơn.
-- In đậm, in nghiêng, ngắt dòng thường được giữ. Danh sách, bảng, cột, chú thích cuối trang thường không.
+- Trang phải đúng chiều, nên hãy xoay lại trước.
+- Ảnh nét, sáng đều, tương phản rõ và dùng phông chữ phổ biến sẽ cho kết quả tốt nhất.
+- In đậm, in nghiêng và ngắt dòng thường được giữ lại. Danh sách, bảng, cột và chú thích cuối trang thường bị mất.
 
-PDF lớn hơn thì tách nhỏ, hoặc dùng cách chạy trên máy bên dưới.
+Nếu PDF lớn hơn, hãy tách nhỏ, hoặc dùng cách chạy trên máy ở bên dưới.
 
 ## Cách 3: chạy trên máy, riêng tư, cho PDF scan
 
-[OCRmyPDF](https://ocrmypdf.readthedocs.io/en/latest/introduction.html) là phần mềm mã nguồn mở. Nó dùng bộ máy Tesseract và thêm một lớp chữ vào PDF scan. Bạn tìm kiếm và sao chép được, còn trang vẫn trông như bản scan. Cài theo tài liệu của dự án cho hệ điều hành của bạn, rồi chạy:
+[OCRmyPDF](https://ocrmypdf.readthedocs.io/en/latest/introduction.html) là phần mềm mã nguồn mở. Nó dùng công cụ nhận dạng Tesseract và thêm một lớp chữ vào PDF scan, nhờ đó bạn tìm kiếm và sao chép được chữ mà trang vẫn trông y như bản scan. Cài đặt theo tài liệu của dự án cho hệ điều hành của bạn, rồi chạy lệnh cơ bản:
 
 ```bash
 ocrmypdf -l vie input.pdf output.pdf
 ```
 
-Vài tuỳ chọn hữu ích trong [sổ tay công thức](https://ocrmypdf.readthedocs.io/en/latest/cookbook.html):
+Vài tùy chọn hữu ích trong [trang cookbook](https://ocrmypdf.readthedocs.io/en/latest/cookbook.html):
 
-- `-l vie+eng` cho tài liệu trộn hai thứ tiếng; mỗi gói ngôn ngữ phải được cài. Không ghi `-l` thì mặc định là tiếng Anh.
+- `-l vie+eng` cho tài liệu có cả hai thứ tiếng; gói ngôn ngữ nào cũng phải được cài sẵn. Không ghi `-l` thì chương trình mặc định là tiếng Anh.
 - `--deskew` nắn thẳng trang hơi nghiêng.
-- `--rotate-pages` sửa trang bị quay ngang hoặc lộn ngược.
-- `--sidecar output.txt` ghi thêm phần chữ nhận dạng ra file văn bản.
+- `--rotate-pages` xoay lại trang bị nằm ngang hoặc lộn ngược.
+- `--sidecar output.txt` ghi thêm phần chữ nhận dạng ra tệp văn bản.
 
-Nếu PDF đã có sẵn chữ, chương trình mặc định dừng và báo lỗi. Đó là gợi ý rằng có thể bạn không cần OCR: hãy thử bôi đen chữ trong trình đọc PDF trước.
+Nếu PDF đã có sẵn lớp chữ, theo mặc định chương trình sẽ dừng và báo lỗi. Đó là dấu hiệu có thể bạn không cần OCR: hãy thử bôi đen chữ trong trình đọc PDF trước.
 
-Với một ảnh đơn lẻ, [dòng lệnh Tesseract](https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html) in chữ ra màn hình khi tên đầu ra là `-`:
+Với một ảnh đơn lẻ, [dòng lệnh Tesseract](https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html) in chữ ra màn hình nếu bạn đặt tên đầu ra là `-`:
 
 ```bash
 tesseract trang.png - -l vie
 ```
 
-[Danh sách ngôn ngữ](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions.html) ghi tiếng Việt có mã `vie`. Thêm `tsv` vào cuối lệnh, bạn nhận được bảng có cột `conf`, là độ tin cậy cho từng từ. Từ có điểm thấp nên soát trước. Điểm cao không chứng minh là đúng.
+[Danh sách ngôn ngữ](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions.html) ghi tiếng Việt có mã `vie`. Thêm `tsv` vào cuối lệnh, bạn sẽ nhận được một bảng có cột `conf`, tức độ tin cậy của từng từ. Hãy soát những từ có điểm thấp trước. Điểm cao cũng không chứng minh được là từ đó đúng.
 
-## Khi kết quả toàn rác
+## Khi kết quả toàn chữ vô nghĩa
 
-Hãy sửa ảnh trước khi đổi công cụ. [Hướng dẫn chất lượng của Tesseract](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html) nêu các nguyên nhân quen thuộc:
+Hãy cải thiện ảnh trước khi đổi công cụ. [Hướng dẫn chất lượng của Tesseract](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html) nêu các nguyên nhân quen thuộc:
 
-| Triệu chứng | Nguyên nhân dễ gặp | Nên thử |
+| Biểu hiện | Nguyên nhân thường gặp | Nên thử |
 | --- | --- | --- |
 | Sai chữ khắp nơi | Độ phân giải thấp | Scan lại từ 300 DPI trở lên |
 | Dòng bị dính hoặc lộn xộn | Trang nghiêng | Nắn thẳng hoặc chụp lại chính diện |
 | Ký hiệu lạ ở mép | Viền đen của máy scan | Cắt bỏ viền |
-| Cắt sát chữ thì đọc kém | Không có lề, hoặc lề quá rộng | Chừa một viền nhỏ |
+| Cắt ảnh sát chữ thì không ra gì hoặc đọc kém | Không có lề, hoặc lề quá rộng | Chừa một viền nhỏ |
 | Chấm bụi thành dấu câu | Nhiễu | Chiếu sáng tốt hơn, scan sạch hơn |
 | Số trong bảng bị xáo | Không hiểu bố cục | Cắt từng cột, hoặc gõ tay |
 
-Chụp bằng điện thoại thì giữ máy song song với giấy, để đèn chiếu xiên cho đỡ loá, và cho trang giấy lấp đầy khung hình. Với tiếng Việt, hãy phóng to xem dấu có rõ không: dấu mờ thì máy chỉ còn cách đoán.
+Khi chụp bằng điện thoại, hãy giữ máy song song với tờ giấy, chiếu đèn từ bên cạnh cho đỡ lóa, và để trang giấy lấp đầy khung hình. Với tiếng Việt, hãy phóng to xem dấu có rõ không: dấu mờ thì máy chỉ còn cách đoán.
 
-Chữ viết tay là chuyện khác. Tài liệu của OCRmyPDF nói nó không nhận được chữ viết tay. Họ cũng cảnh báo thứ tự đọc ở trang nhiều cột có thể sai, và đôi khi trả về chuỗi vô nghĩa.
+Chữ viết tay là chuyện khác. Tài liệu của OCRmyPDF nói nó không nhận dạng được chữ viết tay. Tài liệu cũng cảnh báo rằng thứ tự đọc ở trang nhiều cột có thể bị sai, và đôi khi kết quả là chuỗi ký tự vô nghĩa.
 
 ## Soát lỗi, đừng chỉ đọc lướt
 
-Đọc lướt bỏ sót đúng những lỗi làm mất tiền. Có ba phép kiểm rẻ:
+Đọc lướt sẽ bỏ sót đúng những lỗi khiến bạn mất tiền. Có ba cách kiểm tra đơn giản:
 
-1. **Đo** trên mẫu: gõ tay vài dòng rồi so.
-2. **Gắn cờ từ đáng ngờ** vừa có chữ vừa có số, như `12O00`.
-3. **Tính lại** mọi chỗ có phép tính: thành tiền và tổng cộng.
+1. **Đo** trên một mẫu nhỏ: gõ tay vài dòng rồi so.
+2. **Đánh dấu từ đáng ngờ** vừa có chữ vừa có số, như `12O00`.
+3. **Tính lại** mọi chỗ có phép tính: thành tiền từng dòng và tổng cộng.
 
-Lưu thành `soat_ocr.py` rồi chạy `python3 soat_ocr.py`. Mã chỉ dùng thư viện chuẩn. Hoá đơn trong mã là **mẫu bịa bằng tay** để minh hoạ, không công cụ OCR nào tạo ra nó.
+Lưu thành `soat_ocr.py` rồi chạy `python3 soat_ocr.py`. Mã chỉ dùng thư viện chuẩn. Hóa đơn trong mã là **mẫu do chúng tôi tự đặt ra** để minh họa, không phải do công cụ OCR nào tạo ra.
 
 ```python
 import re
@@ -187,43 +187,43 @@ dòng 3: 1 x 12000 bằng 12000, bản chữ ghi 12O00
 dòng 4: các món cộng lại 57000, bản chữ ghi 51000
 ```
 
-Chỉ ba ký tự sai, tỷ lệ lỗi 3,4 phần trăm, nghe có vẻ ổn. Thế mà tổng tiền sai. Lỗi 57000 thành 51000 không lẫn chữ với số, nên chỉ phép cộng lại mới bắt được. Vì vậy một con số điểm là không đủ.
+Chỉ có ba ký tự sai, tỷ lệ lỗi 3,4%, nghe có vẻ ổn. Thế nhưng tổng tiền lại sai. Lỗi thứ ba, 57000 bị đọc thành 51000, không lẫn chữ với số, nên chỉ phép cộng lại mới phát hiện được. Vì vậy chỉ nhìn một con số điểm là không đủ.
 
-Hãy sửa mẫu trong `check_sums` cho khớp bố cục của bạn, thay `TRUTH` và `OCR` bằng văn bản thật. Nhớ sửa hoặc xoá các dòng `assert`, vì chúng khoá kết quả của mẫu.
+Hãy sửa các biểu thức mẫu trong `check_sums` cho khớp với bố cục tài liệu của bạn, và thay `TRUTH`, `OCR` bằng văn bản thật. Nhớ sửa hoặc xóa các dòng `assert`, vì chúng chỉ đúng với kết quả của ví dụ mẫu.
 
 ## Nhờ trợ lý AI dọn dẹp
 
-Trợ lý chat có thể nối lại dòng bị gãy hoặc xếp thành bảng. Nó cũng có thể âm thầm "sửa" một con số hay bịa ra từ còn thiếu, đúng kiểu [AI bịa thông tin](@guide:hallucination). Hãy yêu cầu giữ nguyên mọi ký tự trừ khi bạn đồng ý, đánh dấu chỗ không đọc được bằng `[?]`, rồi so đầu ra của nó với bản OCR chứ đừng so bằng trí nhớ.
+Trợ lý chat có thể nối lại những dòng bị ngắt sai hoặc xếp các dòng thành bảng. Nhưng nó cũng có thể âm thầm "sửa" một con số hay tự thêm từ còn thiếu, đúng kiểu [AI bịa thông tin](@guide:hallucination). Hãy yêu cầu nó giữ nguyên mọi ký tự trừ khi bạn đồng ý, đánh dấu chỗ không đọc được bằng `[?]`, rồi so kết quả của nó với bản OCR, đừng chỉ so bằng trí nhớ.
 
-Tài liệu dài thì xem [dùng AI tóm tắt PDF](@guide:ai-summarize-documents), nhớ OCR trước. Muốn đưa bảng vào bảng tính, đọc [AI làm việc với Excel và Google Sheets](@guide:ai-for-excel). Số liệu bạn định trích dẫn thì giữ [checklist kiểm tra thông tin](@res:hallucination) bên cạnh.
+Với tài liệu dài, xem [dùng AI tóm tắt PDF](@guide:ai-summarize-documents), và nhớ chạy OCR trước. Muốn đưa bảng vào bảng tính, hãy đọc [AI làm việc với Excel và Google Sheets](@guide:ai-for-excel). Với số liệu bạn định trích dẫn, hãy để sẵn [checklist kiểm tra thông tin](@res:hallucination) bên cạnh.
 
 ## Đi sâu hơn
 
-**Tỷ lệ lỗi ký tự và lỗi từ.** Mã tính khoảng cách sửa (thêm, xoá, thay) chia cho độ dài bản chuẩn. Tỷ lệ lỗi từ làm tương tự trên từng từ và khắt khe hơn, vì sai một chữ là hỏng cả từ. Cả hai đều cần bản chuẩn do người gõ cẩn thận.
+**Tỷ lệ lỗi ký tự và lỗi từ.** Đoạn mã tính khoảng cách chỉnh sửa (số lần thêm, xóa, thay ký tự) rồi chia cho độ dài bản chuẩn. Tỷ lệ lỗi từ tính tương tự nhưng theo từng từ, nên khắt khe hơn, vì sai một chữ cái là hỏng cả từ. Cả hai đều cần một bản chuẩn đáng tin do người gõ.
 
-**Unicode với tiếng Việt.** Cùng một chữ có dấu có thể lưu thành một mã hoặc thành chữ cái cộng dấu rời. Mã chuẩn hoá cả hai văn bản về một dạng trước, để hai đoạn trông giống nhau không bị tính là lỗi.
+**Unicode với tiếng Việt.** Cùng một chữ có dấu có thể được lưu thành một mã duy nhất, hoặc thành chữ cái cộng với dấu rời. Đoạn mã chuẩn hóa cả hai văn bản về cùng một dạng trước, để hai đoạn trông giống hệt nhau không bị tính là lỗi.
 
-**Soát chỗ dễ đau.** Với kho tài liệu dài, hãy kiểm cả những trang scan xấu nhất, đừng chỉ trang đầu. Giấy tờ pháp lý, y tế, tài chính thì soát mọi con số, bất kể tỷ lệ lỗi.
+**Kiểm tra ở chỗ dễ sai nhất.** Với kho tài liệu dài, hãy lấy mẫu từ những trang scan xấu nhất, đừng chỉ xem trang đầu. Với giấy tờ pháp lý, y tế, tài chính, hãy soát mọi con số, bất kể tỷ lệ lỗi là bao nhiêu.
 
-**Giữ bản gốc.** Bản chữ chỉ là bản tiện dụng. Bản scan mới là bằng chứng, nên lưu cả hai với tên giống nhau.
+**Giữ bản gốc.** Bản chữ chỉ là bản sao cho tiện dùng. Bản scan mới là bằng chứng, nên hãy lưu cả hai và đặt tên giống nhau.
 
-## Khi cách này không ổn
+## Khi nào cách này không hiệu quả
 
-Phông chữ cách điệu, con dấu đè lên chữ, giấy in nhiệt đã mờ, chữ viết tay và trang nhiều cột dày đặc thường làm công cụ miễn phí bó tay. Lúc đó gõ tay có thể nhanh hơn sửa. Phép tính lại chỉ giúp ở chỗ các số phải khớp nhau; nó không phát hiện được số tài khoản hay tên người bị đọc sai.
+Phông chữ cách điệu, con dấu đè lên chữ, giấy in nhiệt đã mờ, chữ viết tay và trang nhiều cột dày đặc thường khiến công cụ miễn phí bó tay. Khi đó, gõ tay có khi còn nhanh hơn ngồi sửa. Phép tính lại chỉ giúp ở chỗ các con số phải khớp nhau; nó không phát hiện được số tài khoản hay tên người bị đọc sai.
 
-## Những điểm chính
+## Những điều cần nhớ
 
 - Một tấm ảnh thì dùng công cụ sẵn trên điện thoại hoặc Windows.
 - PDF scan cần giữ trên máy thì dùng OCRmyPDF.
 - Cải thiện ảnh trước khi đổi công cụ.
-- Đối chiếu số và tên, tính lại tổng.
+- Đối chiếu số và tên, rồi tính lại tổng.
 - Giữ bản scan gốc cạnh bản chữ.
 
 ## Câu hỏi thường gặp
 
-### OCR miễn phí có dùng được cho hoá đơn không?
+### OCR miễn phí có dùng được cho hóa đơn không?
 
-Dùng làm bản nháp thì thường được, nhưng không bao giờ bỏ qua khâu soát. Tính lại tổng và so mã số từng ký tự.
+Dùng làm bản nháp thì thường được, nhưng đừng bao giờ bỏ qua khâu soát. Hãy tính lại tổng và so từng ký tự của các mã số.
 
 ### Làm sao biết PDF là bản scan?
 
@@ -231,10 +231,10 @@ Thử bôi đen một câu trong trình đọc. Nếu chỉ chọn được cả
 
 ### OCR có giữ được bố cục bảng không?
 
-Đừng trông cậy. Google nói bảng và cột thường không được nhận ra, còn hướng dẫn của Tesseract nói bảng rất khó nếu không xử lý bố cục thêm.
+Đừng trông cậy vào điều đó. Google cho biết bảng và cột thường không được nhận ra, còn hướng dẫn của Tesseract nói bảng rất khó nếu không xử lý bố cục thêm.
 
 ### Tải tài liệu lên mạng để OCR có an toàn không?
 
-Tuỳ tài liệu và dịch vụ. Với nội dung nhạy cảm, ưu tiên công cụ chạy trên máy và đọc điều khoản dữ liệu.
+Còn tùy tài liệu và dịch vụ. Với nội dung nhạy cảm, hãy ưu tiên công cụ chạy trên máy và đọc điều khoản dữ liệu của dịch vụ.
 
 Tiếp theo: [dùng AI tóm tắt phần chữ vừa trích](@guide:ai-summarize-documents).

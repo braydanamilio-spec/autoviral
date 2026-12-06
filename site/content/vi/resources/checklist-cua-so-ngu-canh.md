@@ -12,58 +12,58 @@ image: /img/resources/checklist-cua-so-ngu-canh.svg
 image_alt: Bảng nối năm triệu chứng của cuộc chat AI dài, như bỏ qua quy tắc hoặc câu trả lời bị cắt, với nguyên nhân có thể và cách sửa.
 ---
 
-Cuộc chat đang rất tốt trong mười phút đầu. Rồi AI bỏ định dạng bạn yêu cầu, nói lặp, hoặc lờ trang cuối của tài liệu. Người ta thường đoán "cửa sổ đầy rồi". Nhiều khi không phải. Một cuộc chat 20 lượt chỉ khoảng 9.000 token (phép tính ở dưới), thấp hơn nhiều so với giới hạn của phần lớn mô hình hiện nay. Nguyên nhân thường là rối ngữ cảnh, vị trí hoặc lạc đề, và mỗi thứ có cách sửa khác nhau.
+Mười phút đầu, cuộc chat diễn ra rất suôn sẻ. Rồi AI bắt đầu bỏ định dạng bạn yêu cầu, nói lặp, hoặc lờ đi trang cuối của tài liệu. Phản xạ thường gặp là đoán "cửa sổ đầy rồi". Nhiều khi không phải vậy. Một cuộc chat 20 lượt chỉ khoảng 9.000 token (phép tính ở bên dưới), thấp hơn nhiều so với giới hạn của phần lớn mô hình hiện nay. Nguyên nhân thường là ngữ cảnh quá rối, thông tin nằm sai vị trí hoặc cuộc chat trôi dần sang chủ đề khác, và mỗi nguyên nhân có cách sửa riêng.
 
 ![Triệu chứng của chat dài, nguyên nhân và cách sửa|Năm triệu chứng nối với nguyên nhân và cách sửa](/img/resources/checklist-cua-so-ngu-canh.svg)
 
-Hãy dùng trang này như sổ tay sửa chữa: tìm triệu chứng, kiểm tra nguyên nhân, áp dụng cách sửa, rồi xác nhận. Muốn hiểu nền tảng, đọc [cửa sổ ngữ cảnh là gì](@guide:context).
+Hãy dùng trang này như một cuốn sổ tay sửa chữa: tìm triệu chứng, xác định nguyên nhân, áp dụng cách sửa, rồi kiểm tra lại. Muốn hiểu phần nền tảng, hãy đọc [cửa sổ ngữ cảnh là gì](@guide:context).
 
 ## Trước hết: trong cửa sổ có gì
 
-Cửa sổ ngữ cảnh là mọi thứ mô hình đọc cho một lần trả lời. Mọi phần trong bảng đều được tính, và cả câu trả lời bạn đang chờ cũng chiếm chỗ.
+Cửa sổ ngữ cảnh là mọi thứ mô hình đọc để đưa ra một câu trả lời. Mọi phần trong bảng dưới đây đều được tính, kể cả câu trả lời bạn đang chờ cũng chiếm chỗ.
 
 | Thành phần | Có được tính? |
 | --- | --- |
-| Chỉ dẫn hệ thống | Có |
+| System prompt (chỉ dẫn hệ thống) | Có |
 | Mọi tin nhắn trước đó | Có |
 | Tệp dán vào hoặc đính kèm | Có |
 | Kết quả công cụ và tìm kiếm | Có |
 | Câu trả lời đang được viết | Có |
 
-Kích thước cửa sổ khác nhau theo mô hình và gói dịch vụ, và thay đổi thường xuyên. [Tài liệu về cửa sổ ngữ cảnh của Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows) nêu giới hạn khác nhau cho từng mô hình, nên hãy kiểm tra đúng mô hình bạn dùng. Một số ứng dụng còn tự cắt hoặc tóm tắt tin nhắn cũ mà không báo; nếu hành vi đổi đột ngột, hãy nghĩ tới khả năng này.
+Kích thước cửa sổ khác nhau tùy mô hình và gói dịch vụ, và thay đổi thường xuyên. [Tài liệu về cửa sổ ngữ cảnh của Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows) nêu giới hạn riêng cho từng mô hình, nên hãy kiểm tra đúng mô hình bạn đang dùng. Một số ứng dụng còn tự cắt bớt hoặc tóm tắt tin nhắn cũ mà không báo; nếu AI đột nhiên cư xử khác hẳn, hãy nghĩ đến khả năng này.
 
 ## Triệu chứng 1: "Nó bỏ qua phần cuối tài liệu của tôi"
 
-**Nguyên nhân có thể.** Bạn dán quá nhiều so với nhu cầu, nên phần hữu ích nằm giữa một đầu vào dài. Liu và cộng sự ([Lost in the Middle](https://arxiv.org/abs/2307.03172)) thấy rằng mô hình dùng thông tin kém ổn định hơn khi nó nằm giữa đầu vào dài so với ở đầu hoặc cuối.
+**Nguyên nhân có thể:** Bạn dán nhiều hơn hẳn mức công việc cần, nên phần hữu ích bị kẹt giữa một đầu vào dài. Liu và cộng sự ([Lost in the Middle](https://arxiv.org/abs/2307.03172)) nhận thấy mô hình dùng thông tin kém ổn định hơn khi thông tin nằm ở giữa một đầu vào dài so với khi nằm ở đầu hoặc cuối.
 
-**Cách sửa.**
+**Cách sửa:**
 
-- Tự hỏi: tôi cần cả tài liệu hay chỉ một phần? Hãy dán đúng phần đó.
-- Bỏ phần thừa: tiêu đề, chữ ký, văn bản lặp lại.
+- Tự hỏi: tôi cần cả tài liệu hay chỉ một phần? Nếu chỉ một phần, hãy dán đúng phần đó.
+- Bỏ phần thừa: đầu trang, chữ ký, văn bản lặp lại.
 - Nêu mục tiêu và định dạng đầu ra trong một hai câu.
-- Đặt câu hỏi cạnh tài liệu, hoặc nhắc lại sau đó. [Hướng dẫn viết prompt của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) gợi ý với đầu vào dài thì đặt tài liệu trước, câu hỏi ở cuối, và nói điều này có thể cải thiện chất lượng trong các thử nghiệm của họ. Hãy coi đó là gợi ý cần tự kiểm chứng trên bài của bạn.
+- Đặt câu hỏi ngay cạnh tài liệu, hoặc nhắc lại câu hỏi sau tài liệu. [Hướng dẫn viết prompt của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) gợi ý với đầu vào dài thì đặt tài liệu lên trước, câu hỏi ở cuối, và cho biết cách này có thể cải thiện chất lượng trong các thử nghiệm của họ. Hãy coi đó là gợi ý cần tự kiểm chứng với công việc của bạn.
 
-**Kiểm tra.** Hỏi một câu mà đáp án chỉ nằm ở phần giữa. Nếu vẫn trượt, hãy tách tài liệu và hỏi từng phần.
+**Kiểm tra:** Hỏi một câu mà đáp án chỉ nằm ở phần giữa. Nếu vẫn trượt, hãy tách tài liệu ra và hỏi từng phần một.
 
 ## Triệu chứng 2: "Nó thôi làm theo chỉ dẫn ban đầu"
 
-**Nguyên nhân có thể.** Chỉ dẫn ở lượt 1 phải cạnh tranh với mọi thứ nói sau đó. Một quy tắc chỉ nói một lần, từ xa, rất dễ bị bỏ sót.
+**Nguyên nhân có thể:** Chỉ dẫn ở lượt 1 phải cạnh tranh với mọi thứ được nói sau đó. Một quy tắc chỉ nêu một lần, từ rất lâu trước, rất dễ bị bỏ sót.
 
-**Cách sửa.** Nhắc lại quy tắc bằng một dòng ngắn ở đầu tin nhắn kế tiếp. Với quy tắc cần luôn đúng, hãy đặt vào chỉ dẫn hệ thống hoặc chỉ dẫn dự án thay vì trong chat. Xem [system prompt là gì](@guide:system-prompts).
+**Cách sửa:** Nhắc lại quy tắc bằng một dòng ngắn ở đầu tin nhắn tiếp theo. Với quy tắc phải luôn được tuân theo, hãy đặt vào system prompt hoặc chỉ dẫn dự án thay vì nói trong chat. Xem [system prompt là gì](@guide:system-prompts).
 
-**Kiểm tra.** Sau khi nhắc lại, yêu cầu một kết quả thử và kiểm tra. Nếu quy tắc có hiệu lực trở lại trong vài lượt, nguyên nhân là lạc hướng dần.
+**Kiểm tra:** Sau khi nhắc lại, yêu cầu một kết quả thử và xem lại. Nếu quy tắc có hiệu lực trở lại trong vài lượt, nguyên nhân là cuộc chat đã trôi dần khỏi chỉ dẫn ban đầu.
 
 ## Triệu chứng 3: "Chat càng dài, chất lượng càng tệ"
 
-**Nguyên nhân có thể.** Lạc đề. Cuộc chat chứa ba chủ đề, và chi tiết cũ kéo câu trả lời lệch đi.
+**Nguyên nhân có thể:** Lạc đề. Cuộc chat chứa tới ba chủ đề, và các chi tiết cũ kéo câu trả lời đi lệch hướng.
 
-**Cách sửa.**
+**Cách sửa:**
 
 - Chủ đề vẫn như cũ chứ? Nếu không, hãy mở chat mới.
-- Đã quá khoảng 20 lượt? Nhờ tóm tắt rồi tiếp tục trong chat mới. Con số 20 là kinh nghiệm của chúng tôi, không phải giới hạn có trong tài liệu.
+- Đã quá khoảng 20 lượt? Nhờ AI tóm tắt rồi tiếp tục trong một chat mới. Con số 20 là kinh nghiệm của chúng tôi, không phải giới hạn ghi trong tài liệu nào.
 - Dùng prompt bàn giao bên dưới.
 
-**Kiểm tra.** Trong chat mới, hỏi một câu cần dùng các quyết định cũ. Nếu bản tóm tắt tốt, câu trả lời sẽ khớp.
+**Kiểm tra:** Trong chat mới, hỏi một câu cần dùng các quyết định cũ. Nếu bản tóm tắt tốt, câu trả lời sẽ khớp.
 
 ### Bản tóm tắt bàn giao 200 từ
 
@@ -76,69 +76,69 @@ Tóm tắt cuộc trò chuyện của chúng ta trong dưới 200 từ:
 5. Bước tiếp theo
 ```
 
-Dán kết quả làm tin nhắn đầu tiên của một cuộc chat mới. Hãy đọc lại trước khi dán: một bản tóm tắt sai sẽ mang dữ kiện sai sang chat mới.
+Dán kết quả làm tin nhắn đầu tiên của một cuộc chat mới. Hãy đọc lại trước khi dán: bản tóm tắt sai sẽ mang dữ kiện sai sang chat mới.
 
 ## Triệu chứng 4: "Câu trả lời dừng giữa chừng"
 
-**Nguyên nhân có thể.** Đầu vào và đầu ra dùng chung một cửa sổ. Một lần dán khổng lồ chừa rất ít chỗ cho câu trả lời dài.
+**Nguyên nhân có thể:** Đầu vào và đầu ra dùng chung một cửa sổ. Một lần dán khổng lồ chỉ chừa lại rất ít chỗ cho câu trả lời dài.
 
-**Cách sửa.** Chừa chỗ cho câu trả lời dài: rút gọn đầu vào, hoặc yêu cầu trả lời theo phần ("viết mục 1 đến 3 trước"). **Kiểm tra:** câu trả lời giờ kết thúc bình thường, không đứt giữa câu.
+**Cách sửa:** Chừa chỗ cho câu trả lời dài: rút gọn đầu vào, hoặc yêu cầu trả lời từng phần ("viết mục 1 đến 3 trước"). **Kiểm tra:** câu trả lời giờ kết thúc bình thường, không còn đứt giữa câu.
 
 ## Triệu chứng 5: "Nó lặp lại hoặc tự mâu thuẫn"
 
-**Nguyên nhân có thể.** Các tin nhắn trước chứa cả hai phiên bản của một quyết định (bản nháp một và bản nháp hai), và mô hình không có lý do để ưu tiên bản mới nhất.
+**Nguyên nhân có thể:** Các tin nhắn trước chứa cả hai phiên bản của cùng một quyết định (bản nháp một và bản nháp hai), và mô hình không có lý do gì để ưu tiên bản mới nhất.
 
-**Cách sửa.** Nói rõ bản nào là chốt: "Bỏ qua bản nháp 1. Bản 3 là bản hiện hành." Hoặc mở chat mới chỉ với văn bản cuối.
+**Cách sửa:** Nói rõ bản nào là bản chốt: "Bỏ qua bản nháp 1. Bản 3 là bản hiện hành." Hoặc mở chat mới chỉ với văn bản cuối cùng.
 
 ## Ví dụ tính toán: chat 20 lượt lớn cỡ nào?
 
-Giả định (của chúng tôi, để minh họa): tin nhắn của bạn trung bình 80 từ, câu trả lời trung bình 250 từ, bạn dán một tài liệu 6.000 từ, và 100 token tương đương khoảng 75 từ tiếng Anh (theo [bài hỗ trợ của OpenAI](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)). Tỷ lệ này tính cho tiếng Anh; bộ tách token mỗi nơi một khác và văn bản tiếng Việt có thể cho tỷ lệ khác, nên hãy coi đây là ước lượng.
+Giả định (của chúng tôi, để minh họa): tin nhắn của bạn trung bình 80 từ, câu trả lời trung bình 250 từ, bạn dán một tài liệu 6.000 từ, và 100 token tương đương khoảng 75 từ tiếng Anh (theo [bài hỗ trợ của OpenAI](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)). Tỷ lệ này tính cho tiếng Anh; mỗi tokenizer một khác và văn bản tiếng Việt có thể cho tỷ lệ khác, nên hãy coi đây là ước lượng.
 
 - Số từ mỗi lượt: 80 + 250 = 330, vậy 20 lượt là 6.600 từ.
 - Cộng tài liệu: 6.600 + 6.000 = 12.600 từ.
 - Token: 12.600 / 0,75 = **16.800 token**.
 
-Nếu cửa sổ của mô hình là 200.000 token thì đó là 8,4 phần trăm. Chưa có gì rơi khỏi cửa sổ. Vậy "nó quên" ở đây là chuyện chú ý và rối ngữ cảnh, không phải dung lượng. Nếu cắt tài liệu còn đúng một phần liên quan dài 1.500 từ, tổng giảm còn 8.100 từ, khoảng 10.800 token.
+Nếu cửa sổ của mô hình là 200.000 token thì con số đó chỉ chiếm 8,4%. Chưa có gì rơi ra khỏi cửa sổ. Vậy "nó quên" ở đây là chuyện chú ý và ngữ cảnh bị rối, không phải chuyện dung lượng. Nếu cắt tài liệu xuống chỉ còn một phần liên quan dài 1.500 từ, tổng sẽ giảm còn 8.100 từ, khoảng 10.800 token.
 
 ## Lỗi thường gặp
 
-- Kết luận ngay "cửa sổ đầy" trước khi đo.
-- Tiếp tục một cuộc chat trộn nhiều công việc.
-- Dán cả báo cáo để hỏi về một bảng.
-- Tin bản tóm tắt bàn giao mà không đọc lại.
-- Nghĩ rằng cửa sổ lớn được quảng cáo nghĩa là chất lượng đều trên toàn bộ.
+- Vội kết luận "cửa sổ đầy rồi" trước khi đo.
+- Tiếp tục một cuộc chat trộn lẫn nhiều việc khác nhau.
+- Dán cả bản báo cáo chỉ để hỏi về một bảng.
+- Tin vào bản tóm tắt bàn giao mà không đọc lại.
+- Nghĩ rằng cửa sổ lớn như quảng cáo nghĩa là chất lượng đồng đều trên toàn bộ cửa sổ.
 
-## Đào sâu cho người có kinh nghiệm
+## Đi sâu hơn
 
-**Chi phí và tốc độ.** Mỗi lượt đều gửi lại toàn bộ lịch sử, nên chat dài tốn hơn và chậm hơn qua từng lượt. Nếu phần mở đầu giống hệt giữa các yêu cầu, [prompt caching](@guide:caching) có thể làm phần tiền tố lặp lại rẻ hơn.
+**Chi phí và tốc độ.** Lượt nào cũng gửi lại toàn bộ lịch sử, nên chat càng dài thì mỗi lượt càng tốn hơn và phản hồi càng chậm hơn. Nếu phần mở đầu giống hệt nhau giữa các yêu cầu, [prompt caching](@guide:caching) có thể giúp phần tiền tố lặp lại đó rẻ hơn.
 
-**Kết quả công cụ và tìm kiếm.** Agent làm đầy cửa sổ bằng đầu ra của công cụ. Hãy yêu cầu công cụ trả kết quả nhỏ, và xóa hoặc tóm tắt kết quả cũ.
+**Kết quả công cụ và tìm kiếm.** Agent làm đầy cửa sổ bằng đầu ra của công cụ. Hãy yêu cầu công cụ trả về kết quả gọn, và xóa hoặc tóm tắt các kết quả cũ.
 
-**Truy xuất thay vì dán.** Nếu bạn cứ cần từng phần của một kho tài liệu lớn, [RAG](@guide:rag) chỉ gửi các đoạn liên quan mỗi lần.
+**Truy xuất thay vì dán.** Nếu bạn liên tục cần những phần khác nhau của một kho tài liệu lớn, [RAG](@guide:rag) mỗi lần chỉ gửi các đoạn liên quan.
 
-**Khi lời khuyên của chúng tôi không áp dụng.** Nếu công cụ của bạn tự quản lý ngữ cảnh (tóm tắt tự động, tính năng bộ nhớ), một số bước đã được làm sẵn. Hãy xem tài liệu của nó. Con số 20 lượt và giới hạn 200 từ là thói quen hiệu quả với chúng tôi, không phải đặc tả.
+**Khi nào lời khuyên này không áp dụng.** Nếu công cụ của bạn tự quản lý ngữ cảnh (tóm tắt tự động, tính năng bộ nhớ), một số bước đã được làm sẵn. Hãy xem tài liệu của công cụ đó. Con số 20 lượt và giới hạn 200 từ là thói quen hiệu quả với chúng tôi, không phải quy chuẩn kỹ thuật.
 
 ## Câu hỏi thường gặp
 
 ### Làm sao biết tôi đã dùng bao nhiêu token?
 
-Dùng bộ đếm token của nhà cung cấp hoặc trường usage trong phản hồi API. Ứng dụng chat thường không hiện gì, nên hãy ước lượng: 100 token khoảng 75 từ tiếng Anh.
+Dùng công cụ đếm token của nhà cung cấp hoặc trường usage trong phản hồi API. Ứng dụng chat thường không hiển thị gì, nên hãy ước lượng: 100 token khoảng 75 từ tiếng Anh.
 
 ### Có nên luôn mở chat mới cho mỗi việc không?
 
-Với các việc không liên quan, có. Với một việc liên tục, giữ một chat và tóm tắt khi nó dài.
+Với các việc không liên quan đến nhau thì có. Với một việc liền mạch, hãy giữ một chat và tóm tắt lại khi nó quá dài.
 
 ### Cửa sổ lớn hơn có hết quên không?
 
-Nó bỏ giới hạn cứng, nhưng không bỏ vấn đề về chú ý. Vị trí và độ rối vẫn quan trọng, nên hãy giữ đầu vào tập trung.
+Cửa sổ lớn hơn gỡ được giới hạn cứng, nhưng không giải quyết được vấn đề về sự chú ý. Vị trí thông tin và độ rối vẫn quan trọng, nên hãy giữ đầu vào thật tập trung.
 
 ### Nên đặt câu hỏi ở đâu trong prompt dài?
 
-Cạnh tài liệu, hoặc nhắc lại sau đó. Hãy kiểm tra cách nào hiệu quả hơn trên bài của bạn.
+Ngay cạnh tài liệu, hoặc nhắc lại sau tài liệu. Hãy thử xem cách nào hiệu quả hơn với công việc của bạn.
 
 ### Bản tóm tắt bàn giao có an toàn với dữ liệu riêng tư không?
 
-Nó sao chép mọi thứ có trong chat. Hãy xóa những gì bạn không muốn dán vào công cụ mới. Xem [dùng AI an toàn](@guide:safety).
+Bản tóm tắt chép lại mọi thứ có trong chat. Hãy xóa những gì bạn không muốn dán vào một công cụ mới. Xem [dùng AI an toàn](@guide:safety).
 
 ## Nguồn
 
@@ -164,7 +164,7 @@ Phép tính token là ước lượng của chúng tôi từ các giả định 
 ### Trước khi dán
 
 - [ ] Tôi cần cả tài liệu hay chỉ một phần?
-- [ ] Tôi đã bỏ phần thừa (tiêu đề, chữ ký, văn bản lặp lại) chưa?
+- [ ] Tôi đã bỏ phần thừa (đầu trang, chữ ký, văn bản lặp lại) chưa?
 - [ ] Tôi đã viết mục tiêu và định dạng đầu ra trong một hai câu chưa?
 - [ ] Câu hỏi có nằm cạnh, hoặc được nhắc lại sau, phần tài liệu không?
 

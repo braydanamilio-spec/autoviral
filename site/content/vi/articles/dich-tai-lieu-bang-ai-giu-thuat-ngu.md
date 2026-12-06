@@ -1,18 +1,18 @@
 ---
 id: ai-translation
 title: Dịch tài liệu bằng AI, giữ thuật ngữ nhất quán
-description: Chốt bảng thuật ngữ trước, dịch từng phần kèm bảng đó, rồi kiểm tra thuật ngữ và con số bằng mã. Có script Python chạy ngoại tuyến.
+description: Chốt bảng thuật ngữ trước, dịch từng phần kèm bảng đó, rồi kiểm tra thuật ngữ và con số bằng mã. Có script Python chạy offline.
 order: 222
 category: workflows
 tags: dịch tài liệu|thuật ngữ|AI
 tagkeys: ai-translation|glossary|documents
 flow: Lấy văn bản>Chốt thuật ngữ>Dịch từng phần>Kiểm tra bằng mã>Người đọc duyệt
-glance: Cốt lõi=bảng thuật ngữ đã duyệt|Kiểm tra=thuật ngữ, con số, chỗ giữ chỗ|Vẫn cần=người đọc được ngôn ngữ đích
+glance: Cốt lõi=bảng thuật ngữ đã duyệt|Kiểm tra=thuật ngữ, con số, biến giữ chỗ|Vẫn cần=người đọc được ngôn ngữ đích
 anchors: dịch tài liệu bằng AI|dịch AI giữ thuật ngữ|bảng thuật ngữ dịch thuật|AI dịch văn bản dài
 sources: DeepL API: glossaries|https://developers.deepl.com/api-reference/multilingual-glossaries;;Google Cloud Translation: glossaries|https://docs.cloud.google.com/translate/docs/advanced/glossary;;Claude: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;Python: unicodedata|https://docs.python.org/3/library/unicodedata.html
 related: prompts, ai-summarize-documents, hallucination, safety
 level: Người mới
-value: Quy trình lấy bảng thuật ngữ làm gốc và bộ kiểm tra chỉ dùng thư viện chuẩn, đã chạy thử, xử lý được thuật ngữ lồng nhau, con số và chỗ giữ chỗ.
+value: Quy trình lấy bảng thuật ngữ làm gốc, kèm script kiểm tra chỉ dùng thư viện chuẩn, đã chạy thử, xử lý được thuật ngữ lồng nhau, con số và biến giữ chỗ.
 format: mistakes
 opening: mistake
 date: 2027-02-12
@@ -22,18 +22,18 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
-Lỗi hay gặp nhất là dán cả tài liệu dài vào khung chat và bảo AI dịch mà không đưa danh sách từ. Muốn **dịch tài liệu bằng AI** mà thuật ngữ vẫn nhất quán, hãy làm bốn việc: chốt bảng thuật ngữ trước khi dịch, gửi phần thuật ngữ liên quan cùng mỗi đoạn, dùng mã kiểm tra thuật ngữ và con số, rồi nhờ người đọc được ngôn ngữ đích duyệt lại. Bảng thuật ngữ là bước hay bị bỏ qua, và cũng là thứ giữ cho một tính năng không mang ba tên khác nhau.
+Lỗi thường gặp nhất là dán cả một tài liệu dài vào khung chat rồi bảo AI dịch, mà không kèm danh sách thuật ngữ nào. Muốn **dịch tài liệu bằng AI** mà thuật ngữ vẫn nhất quán, hãy làm bốn việc: chốt bảng thuật ngữ trước khi dịch, gửi phần thuật ngữ liên quan cùng mỗi đoạn, dùng mã để kiểm tra thuật ngữ và con số, rồi nhờ người đọc được ngôn ngữ đích duyệt lại. Bảng thuật ngữ là bước người ta hay bỏ qua, nhưng chính nó giữ cho một tính năng không bị gọi bằng ba tên khác nhau.
 
 ## Lỗi 1: dịch khi chưa có bảng thuật ngữ
 
-Mỗi lần dịch, mô hình chọn một từ nghe hợp lý. Hợp lý chưa chắc đã giống nhau, nhất là khi tài liệu được dịch qua nhiều lượt. Hãy ghi ra những từ không được phép đổi:
+Mỗi lần dịch, mô hình chọn một từ nghe hợp lý. Nhưng hợp lý không có nghĩa là lần nào cũng giống nhau, nhất là khi tài liệu được dịch qua nhiều lượt. Hãy ghi ra những từ không được phép thay đổi:
 
 - tên sản phẩm, tính năng, mục trong menu, kể cả tên phải giữ nguyên tiếng gốc;
 - chức danh và vai trò, ví dụ "chủ sở hữu" khác "quản trị viên";
-- từ pháp lý, y khoa, kỹ thuật đã có cách dịch thống nhất ở nơi bạn làm;
+- thuật ngữ pháp lý, y khoa, kỹ thuật đã có cách dịch thống nhất ở nơi bạn làm việc;
 - từ nhiều nghĩa, kèm nghĩa bạn muốn dùng.
 
-Chỉ cần hai cột: từ gốc và từ đích. Lưu dạng CSV để cả người lẫn chương trình đều đọc được. Bạn có thể nhờ AI gợi ý danh sách từ tài liệu gốc, nhưng người hiểu chuyên môn phải duyệt từng dòng. Một dòng sai sẽ bị lặp lại đúng y như vậy ở mọi chỗ.
+Chỉ cần hai cột: từ gốc và từ dịch. Lưu tệp dạng CSV để cả người lẫn chương trình đều đọc được. Bạn có thể nhờ AI gợi ý danh sách thuật ngữ từ tài liệu gốc, nhưng người hiểu chuyên môn phải duyệt từng dòng. Một dòng sai sẽ bị lặp lại y nguyên ở mọi chỗ.
 
 | Từ tiếng Anh | Cách dịch đã chốt | Ghi chú |
 | --- | --- | --- |
@@ -43,9 +43,9 @@ Chỉ cần hai cột: từ gốc và từ đích. Lưu dạng CSV để cả ng
 
 ## Lỗi 2: gửi một khối quá lớn, hoặc từng câu rời
 
-Khối quá lớn khó kiểm tra và có thể chạm giới hạn đầu ra; xem [token là gì](@guide:tokens) và [cửa sổ ngữ cảnh](@guide:context). Câu rời lại mất ngữ cảnh để biết "it" hay "charge" nghĩa là gì. Hãy cắt theo tiêu đề hoặc theo mục, giữ nguyên ngắt đoạn và đánh số các phần.
+Một khối quá lớn thì khó kiểm tra và có thể chạm giới hạn đầu ra; xem [token là gì](@guide:tokens) và [cửa sổ ngữ cảnh](@guide:context). Còn từng câu rời lại thiếu ngữ cảnh để biết "it" hay "charge" mang nghĩa gì. Hãy chia theo tiêu đề hoặc theo mục, giữ nguyên chỗ ngắt đoạn và đánh số các phần.
 
-Mẫu prompt để chỉnh theo việc của bạn:
+Prompt mẫu để bạn chỉnh theo việc của mình:
 
 ```text
 <glossary>
@@ -61,29 +61,29 @@ Giữ nguyên ngắt đoạn, con số, ngày tháng và phần trong {ngoặc n
 Nếu câu nào mơ hồ hoặc thiếu thuật ngữ, liệt kê sau bản dịch.
 ```
 
-[Hướng dẫn viết prompt của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) khuyên dùng thẻ kiểu XML để tách chỉ dẫn khỏi nội dung, đặt tài liệu dài gần đầu prompt và giải thích lý do của yêu cầu. Xem thêm [cách viết prompt tốt hơn](@guide:prompts). Nếu gọi mô hình qua API, hãy đặt quy tắc cố định vào [system prompt](@guide:system-prompts).
+[Hướng dẫn viết prompt của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) khuyên dùng thẻ kiểu XML để tách chỉ dẫn khỏi nội dung, đặt tài liệu dài ở gần đầu prompt và giải thích lý do đằng sau mỗi yêu cầu. Xem thêm [cách viết prompt tốt hơn](@guide:prompts). Nếu gọi mô hình qua API, hãy đặt quy tắc cố định vào [system prompt](@guide:system-prompts).
 
-## Lỗi 3: tưởng chức năng glossary chạy đúng như mình nghĩ
+## Lỗi 3: cho rằng tính năng glossary của dịch vụ chạy đúng như bạn nghĩ
 
-Các dịch vụ dịch chuyên dụng có chức năng bảng thuật ngữ, kèm những quy tắc nên đọc trước. Các điểm sau có trên trang chính thức ngày 2026-12-05.
+Các dịch vụ dịch chuyên dụng có tính năng bảng thuật ngữ (glossary), kèm những quy tắc nên đọc trước. Các điểm dưới đây có trên trang chính thức vào ngày 2026-12-05.
 
 | Dịch vụ | Trang chính thức ghi gì |
 | --- | --- |
-| [DeepL API](https://developers.deepl.com/api-reference/multilingual-glossaries) | Một glossary gồm các từ điển theo từng cặp ngôn ngữ, chọn bằng `glossary_id`. Dịch tệp tài liệu kèm glossary bắt buộc có `source_lang`. Tối đa 10 MiB; glossary chưa hỗ trợ tiếng Thái. |
-| [Google Cloud Translation](https://docs.cloud.google.com/translate/docs/advanced/glossary) | Mặc định phân biệt chữ hoa chữ thường, có thể tắt. Glossary một chiều dạng CSV hoặc TSV gồm hai cột, không có dòng tiêu đề. Từ dài hơn 1024 byte bị bỏ qua, một số từ dừng cũng bị bỏ qua. |
+| [DeepL API](https://developers.deepl.com/api-reference/multilingual-glossaries) | Một glossary gồm các từ điển theo từng cặp ngôn ngữ, chọn bằng `glossary_id`. Dịch tệp tài liệu kèm glossary thì bắt buộc phải có `source_lang`. Dung lượng tối đa 10 MiB; glossary chưa hỗ trợ tiếng Thái. |
+| [Google Cloud Translation](https://docs.cloud.google.com/translate/docs/advanced/glossary) | Theo mặc định có phân biệt chữ hoa chữ thường, và có thể tắt. Glossary một chiều dạng CSV hoặc TSV gồm hai cột, không có dòng tiêu đề. Thuật ngữ dài hơn 1024 byte bị bỏ qua, một số từ dừng (stopword) cũng bị bỏ qua. |
 
-Đây là API cho lập trình viên. Ứng dụng hay trang web phổ thông của cùng công ty có thể có tính năng khác, nên hãy xem trang trợ giúp của đúng sản phẩm bạn dùng. Gói cước, giá và ngôn ngữ hỗ trợ có thể thay đổi.
+Đây là API dành cho lập trình viên. Ứng dụng hay trang web dành cho người dùng phổ thông của cùng công ty có thể có tính năng khác, nên hãy xem trang trợ giúp của đúng sản phẩm bạn đang dùng. Gói cước, giá và ngôn ngữ hỗ trợ có thể thay đổi.
 
 ## Lỗi 4: chỉ kiểm tra bằng cách đọc lướt
 
-Bản dịch trôi chảy vẫn có thể mất một câu, biến 30 ngày thành 60, hoặc đổi tên vai trò. Mã không chấm được văn phong, nhưng so được những thứ đếm được. Script dưới đây cần Python 3.9 trở lên, không cần mạng, không cần khóa API. Nó làm bốn việc:
+Một bản dịch trôi chảy vẫn có thể làm mất một câu, biến 30 ngày thành 60, hoặc đổi tên một vai trò. Mã không chấm được văn phong, nhưng so được những thứ đếm được. Script dưới đây chỉ cần Python 3.9 trở lên, không cần mạng, không cần API key. Nó làm bốn việc:
 
 1. nạp bảng thuật ngữ hai cột, từ chối dòng trùng hoặc ô trống;
-2. đếm từ dài trước, để "workspace" nằm trong "workspace owner" không bị tính hai lần;
-3. so các con số và `{chỗ giữ chỗ}`;
-4. so từng đoạn, sau khi chắc chắn số đoạn bằng nhau.
+2. đếm thuật ngữ dài trước, để "workspace" nằm trong "workspace owner" không bị tính hai lần;
+3. so các con số và biến giữ chỗ dạng `{placeholder}`;
+4. so từng đoạn một, sau khi chắc chắn số đoạn hai bên bằng nhau.
 
-Văn bản được chuẩn hóa trước, vì một chữ có dấu tiếng Việt có thể lưu thành một ký tự hoặc thành chữ cái cộng dấu rời. Hai cách nhìn giống hệt nhau nhưng so sánh thì khác. [Trang unicodedata của Python](https://docs.python.org/3/library/unicodedata.html) giải thích dạng NFC được dùng ở đây.
+Văn bản được chuẩn hóa trước, vì một chữ tiếng Việt có dấu có thể được lưu thành một ký tự hoặc thành chữ cái cộng dấu rời. Hai cách này trông giống hệt nhau nhưng máy so sánh thì thấy khác. [Trang unicodedata của Python](https://docs.python.org/3/library/unicodedata.html) giải thích dạng NFC được dùng ở đây.
 
 ```python
 import csv, io, re, unicodedata
@@ -180,42 +180,42 @@ bad: paragraph 2: term 'chủ không gian làm việc': expected 1, found 0
 bad: paragraph 2: numbers differ
 ```
 
-Muốn dùng cho tệp của bạn, thay ba chuỗi ví dụ bằng bảng thuật ngữ, đoạn gốc và đoạn dịch, rồi xóa hai dòng `assert` vốn chỉ để thử dữ liệu mẫu.
+Muốn dùng cho tệp của bạn, hãy thay ba chuỗi ví dụ bằng nội dung bảng thuật ngữ, phần gốc và phần dịch của bạn, rồi xóa hai dòng `assert` vốn chỉ dùng để thử dữ liệu mẫu.
 
 ### Những gì script không bắt được
 
-Nó khớp đúng dạng từ đã ghi. Với ngôn ngữ biến đổi hình thái, như số nhiều trong tiếng Anh, dạng khác sẽ bị báo thiếu dù dịch đúng; hãy coi báo cáo là danh sách cần xem lại. Nó cũng không hiểu nghĩa: từ đúng đặt sai chỗ trong cùng đoạn vẫn lọt. Không dùng được cho ngôn ngữ viết liền không có dấu cách như tiếng Nhật, Trung, Thái. Khi so số, dấu chấm và phẩy bị bỏ qua để 1,000.5 khớp 1.000,5, nên 1.5 và 15 cũng bị coi như nhau. Số viết bằng chữ, đơn vị đã quy đổi và ngày đổi định dạng cần người kiểm tra.
+Script chỉ khớp đúng dạng từ đã ghi. Với ngôn ngữ có biến đổi hình thái, như số nhiều trong tiếng Anh, dạng khác sẽ bị báo thiếu dù dịch đúng; vì vậy hãy liệt kê thêm các dạng bạn dự kiến, hoặc coi báo cáo là danh sách cần xem lại. Nó cũng không hiểu nghĩa: từ đúng nhưng đặt sai chỗ trong cùng đoạn vẫn lọt qua. Script không dùng được cho ngôn ngữ viết liền không có dấu cách giữa các từ, như tiếng Nhật, Trung, Thái. Khi so số, dấu chấm và dấu phẩy bị bỏ qua để 1,000.5 khớp với 1.000,5, nên 1.5 và 15 cũng bị coi là như nhau. Số viết bằng chữ, đơn vị đã quy đổi và ngày tháng đổi định dạng thì cần người kiểm tra.
 
 ## Lỗi 5: bỏ qua bước người duyệt và chuyện bảo mật
 
-Nhờ người duyệt xem kỹ chỗ sai là trả giá đắt: câu phủ định, số tiền, thời hạn, nghĩa vụ ("có thể" khác "phải"), tên riêng và tiêu đề. Bảo AI dịch ngược có thể làm lộ một chữ "không" bị mất, nhưng bản dịch ngược nghe ổn không chứng minh bản dịch đúng. Mô hình cũng có thể thêm hoặc làm mượt nội dung, đúng kiểu [AI bịa thông tin](@guide:hallucination). Bạn có thể dùng [checklist kiểm tra thông tin](@res:hallucination) cho bước này.
+Hãy nhờ người duyệt xem kỹ những chỗ mà sai sót gây hậu quả lớn nhất: câu phủ định, số tiền, thời hạn, nghĩa vụ ("có thể" khác "phải"), tên riêng và tiêu đề. Bảo AI dịch ngược lại có thể giúp phát hiện một chữ "không" bị mất, nhưng bản dịch ngược nghe ổn không chứng minh được bản dịch đúng. Mô hình cũng có thể thêm hoặc làm mượt nội dung, đúng kiểu [AI bịa thông tin](@guide:hallucination). Bạn có thể dùng [checklist kiểm tra thông tin](@res:hallucination) cho bước này.
 
-Trước khi tải tài liệu lên, hãy hỏi nó có được phép rời khỏi tổ chức không. Hợp đồng, hồ sơ nhân sự, thông tin bệnh nhân thường không được. Xem [dùng AI an toàn](@guide:safety) và giữ [checklist an toàn](@res:safety) bên cạnh.
+Trước khi tải bất cứ thứ gì lên, hãy tự hỏi tài liệu đó có được phép đưa ra khỏi tổ chức không. Hợp đồng, hồ sơ nhân sự, thông tin bệnh nhân thường là không. Xem [dùng AI an toàn](@guide:safety) và giữ [checklist an toàn](@res:safety) bên cạnh.
 
-Nếu tài liệu là bản quét, hãy [chuyển ảnh thành chữ](@guide:ocr-text) và soát chữ trước. Nếu chỉ cần ý chính chứ không cần bản dịch, [tóm tắt tài liệu](@guide:ai-summarize-documents) là việc khác và nhẹ hơn.
+Nếu tài liệu là bản quét, hãy [chuyển ảnh thành chữ](@guide:ocr-text) và soát chữ trước. Nếu chỉ cần nắm ý chính chứ không cần bản dịch, [tóm tắt tài liệu](@guide:ai-summarize-documents) là một việc khác và nhẹ nhàng hơn.
 
 ## Đi sâu hơn: giữ nhất quán qua nhiều phiên bản
 
-Hãy quản lý bảng thuật ngữ như mã nguồn. Đánh số phiên bản, ghi ai duyệt mỗi thay đổi, và lưu mỗi tệp dịch đã dùng phiên bản nào. Khi tài liệu gốc được sửa, chỉ cần dịch phần thay đổi, nhưng nên chạy kiểm tra trên toàn bộ để các phần cũ được so với bảng mới.
+Hãy quản lý bảng thuật ngữ như mã nguồn. Đánh số phiên bản, ghi lại ai duyệt từng thay đổi, và lưu lại mỗi tệp dịch đã dùng phiên bản nào. Khi tài liệu gốc được sửa, chỉ cần dịch phần thay đổi, nhưng nên chạy kiểm tra trên toàn bộ tài liệu để các phần cũ cũng được so với bảng mới.
 
-Khi có nhiều tệp, mỗi lượt chỉ gửi những dòng thuật ngữ có xuất hiện trong phần đang dịch. Prompt sẽ ngắn hơn và người duyệt dễ biết quy tắc nào được áp dụng. Giữ vài đoạn khó cùng bản dịch đã duyệt, chạy lại mỗi khi đổi mô hình hoặc prompt, theo cách làm ở bài [kiểm thử câu trả lời của AI](@guide:llm-eval).
+Khi có nhiều tệp, mỗi lượt chỉ gửi những dòng thuật ngữ có xuất hiện trong phần đang dịch. Prompt sẽ ngắn hơn và người duyệt dễ thấy quy tắc nào đã được áp dụng. Hãy giữ vài đoạn khó cùng bản dịch đã duyệt, rồi chạy lại mỗi khi đổi mô hình hoặc prompt, theo cách làm trong bài [kiểm thử câu trả lời của AI](@guide:llm-eval).
 
-Khi nào cách này chưa đủ: bản dịch công chứng, dịch tuyên thệ hay hồ sơ chịu quy định riêng có yêu cầu của nó, bản nháp AI tự nó không đáp ứng. Hãy hỏi nơi nhận hồ sơ chấp nhận loại nào.
+Khi nào cách này chưa đủ: bản dịch công chứng, bản dịch có tuyên thệ hay hồ sơ chịu quy định riêng đều có yêu cầu của chúng, và bản nháp AI tự nó không đáp ứng được. Hãy hỏi nơi nhận hồ sơ xem họ chấp nhận loại bản dịch nào.
 
 ## Câu hỏi thường gặp
 
 ### AI có dịch cả tệp PDF mà giữ nguyên bố cục không?
 
-Một số dịch vụ dịch trực tiếp tệp tài liệu, nhưng kết quả tùy định dạng và sản phẩm. Hãy thử vài trang có bảng, chú thích và đầu trang trước khi tin dùng, rồi so con số với bản gốc.
+Một số dịch vụ dịch trực tiếp tệp tài liệu, nhưng kết quả tùy định dạng và sản phẩm. Hãy thử vài trang có bảng, chú thích và đầu trang trước khi dựa vào nó, rồi so các con số với bản gốc.
 
 ### Bảng thuật ngữ nên dài bao nhiêu?
 
-Bắt đầu bằng những từ mà dịch lệch sẽ gây hiểu nhầm thật sự. Danh sách ngắn được duyệt và cập nhật có ích hơn danh sách dài không ai kiểm tra.
+Hãy bắt đầu với những từ mà nếu dịch không thống nhất sẽ gây hiểu nhầm thật sự. Một danh sách ngắn đã duyệt và được cập nhật đều đặn có ích hơn một danh sách dài mà không ai kiểm tra.
 
 ### Vì sao AI bỏ qua một thuật ngữ?
 
-Có thể bảng bị chìm trong prompt dài, từ xuất hiện ở dạng khác, hoặc hai dòng mâu thuẫn nhau. Hãy gửi ít dòng hơn và đúng phần liên quan, nói rõ là bắt buộc, rồi kiểm tra bằng mã.
+Có thể bảng thuật ngữ bị chìm trong một prompt dài, từ đó xuất hiện ở dạng khác, hoặc hai dòng mâu thuẫn nhau. Hãy gửi ít dòng hơn, chỉ những dòng liên quan, nói rõ là bắt buộc, rồi kiểm tra kết quả bằng mã.
 
 ### Nên dùng chatbot hay dịch vụ dịch chuyên dụng?
 
-Tùy cặp ngôn ngữ và loại văn bản. Dịch cùng một trang tiêu biểu bằng cả hai, rồi nhờ người đọc được ngôn ngữ đích so mà không biết bản nào của ai.
+Còn tùy cặp ngôn ngữ và loại văn bản. Hãy dịch cùng một trang tiêu biểu bằng cả hai, rồi nhờ người đọc được ngôn ngữ đích so sánh mà không cho họ biết bản nào do công cụ nào dịch.

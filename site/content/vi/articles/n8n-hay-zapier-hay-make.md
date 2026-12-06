@@ -13,7 +13,7 @@ glance: Dễ nhất cho người mới=Zapier|Linh hoạt, tự lưu trữ=n8n|T
 anchors: n8n hay Zapier hay Make|n8n vs Zapier|so sánh n8n Zapier Make|chọn công cụ tự động hóa
 sources: n8n Docs|https://docs.n8n.io/;;n8n Docs: Sustainable Use License|https://docs.n8n.io/n8n-community-license/sustainable-use-license;;Zapier: Pricing và cách tính task|https://zapier.com/pricing;;Make Help Center: Credits|https://help.make.com/credits
 related: automation, free-workflow, ai-changelog-2026-12, n8n-docker, n8n-tutorial-beginners, best-free-ai-tools
-value: A stated-assumption task/credit cost estimate for the same three-step workflow on all three platforms, a reusable platform-neutral workflow spec, and a failure-mode list (duplicate runs, retries) with a rule for when not to automate.
+value: Ước tính chi phí task/credit với giả định nêu rõ cho cùng một workflow ba bước trên cả ba nền tảng, bản đặc tả workflow trung lập nền tảng dùng lại được, và danh sách kiểu lỗi (chạy trùng, thử lại) kèm quy tắc khi nào không nên tự động hóa.
 level: Người mới
 verified: 2026-12-02
 format: head-to-head
@@ -25,9 +25,9 @@ số lần chạy mỗi tháng x số bước mỗi lần = đơn vị tính ph�
 200 x 3 = 600   (là 600 task của Zapier, 600 thao tác của Make hay 200 lần thực thi của n8n?)
 ```
 
-Phép nhân thì quá dễ. Câu hỏi trong ngoặc mới là chỗ quyết định phần lớn cuộc tranh luận **n8n hay Zapier hay Make**. Cả ba đều nối ứng dụng bằng trình chỉnh sửa trực quan, nhưng mỗi nền tảng đếm mức dùng bằng một đơn vị khác nhau, nên chỉ nhìn bảng giá thì chưa biết cái nào rẻ hơn cho việc của bạn.
+Phép nhân thì dễ. Câu hỏi trong ngoặc mới là thứ quyết định phần lớn cuộc tranh luận **n8n hay Zapier hay Make**. Cả ba đều nối ứng dụng bằng trình chỉnh sửa trực quan, nhưng mỗi nền tảng đếm mức dùng bằng một đơn vị khác nhau, nên chỉ nhìn bảng giá thì chưa biết cái nào rẻ hơn cho việc của bạn.
 
-Đây là bài so sánh đối đầu. Bài đi từ bảng tiêu chí, kết luận theo từng tiêu chí, rồi chốt bằng các luật "chọn cái này nếu". Để công bằng, ta dùng một việc mẫu có đủ các khối cơ bản của hầu hết quy trình: một phản hồi biểu mẫu đến, thêm một dòng vào bảng tính, một mô hình AI tóm tắt tin nhắn trong hai câu và gắn nhãn bán hàng, hỗ trợ hoặc khác, rồi đăng bản tóm tắt vào nhóm chat. Chúng tôi mô tả cách mỗi công cụ được thiết kế để xử lý việc này dựa trên tài liệu của nhà cung cấp, không phải một bài đo thực nghiệm do chúng tôi chạy. Giao diện, giới hạn và giá thay đổi thường xuyên, nên hãy xác nhận lại trên trang của từng hãng.
+Bài này so sánh trực tiếp ba công cụ: trước hết là bảng tiêu chí, sau đó là kết luận cho từng tiêu chí, cuối cùng là các gợi ý "chọn cái này nếu". Để công bằng, chúng tôi dùng một việc mẫu có đủ các khối cơ bản của hầu hết quy trình: một phản hồi biểu mẫu đến, thêm một dòng vào bảng tính, một mô hình AI tóm tắt tin nhắn trong hai câu và gắn nhãn bán hàng, hỗ trợ hoặc khác, rồi đăng bản tóm tắt vào nhóm chat. Chúng tôi mô tả cách mỗi công cụ được thiết kế để xử lý việc này dựa trên tài liệu của nhà cung cấp, không phải một bài đo thực nghiệm do chúng tôi chạy. Giao diện, giới hạn và giá thay đổi thường xuyên, nên hãy xác nhận lại trên trang của từng hãng.
 
 ## Bảng tiêu chí
 
@@ -37,10 +37,10 @@ Phép nhân thì quá dễ. Câu hỏi trong ngoặc mới là chỗ quyết đ�
 | Đơn vị tính mức dùng (xem trang giá hiện hành) | Task | Operation hoặc credit | Tùy bản và gói |
 | Chạy ở đâu | Zapier lưu trữ | Make lưu trữ | n8n Cloud hoặc tự lưu trữ |
 | Kiểu giao diện | Danh sách từng bước có hướng dẫn | Sơ đồ các vòng tròn nối nhau | Sơ đồ node, có node mã và HTTP |
-| Mức quen kỹ thuật cần có | Thấp nhất | Trung bình | Cao nhất |
+| Mức am hiểu kỹ thuật cần có | Thấp nhất | Trung bình | Cao nhất |
 | Ai bảo trì | Nhà cung cấp | Nhà cung cấp | Nhà cung cấp nếu dùng Cloud, bạn nếu tự lưu trữ |
 
-Về định nghĩa, [trang giá của Zapier](https://zapier.com/pricing) tính theo task, tức mỗi bước hành động chạy thành công, và bước kích hoạt không tính task tại thời điểm viết bài. Phần giải thích đơn vị tính của Make nằm ở [trang trợ giúp về credit](https://help.make.com/credits): đơn vị hiện là credit (trước đây gọi là operation), thường một thao tác dùng một credit, còn tính năng AI có thể tính khác. Với n8n, [tài liệu giấy phép Sustainable Use](https://docs.n8n.io/n8n-community-license/sustainable-use-license) cho biết bản Community tự lưu trữ không theo giấy phép mã nguồn mở chuẩn, và [tài liệu n8n](https://docs.n8n.io/) so sánh Cloud với tự lưu trữ.
+Về cách tính, [trang giá của Zapier](https://zapier.com/pricing) tính theo task, tức mỗi bước hành động chạy thành công, và bước kích hoạt không tính task tại thời điểm viết bài. Phần giải thích đơn vị tính của Make nằm ở [trang trợ giúp về credit](https://help.make.com/credits): đơn vị hiện là credit (trước đây gọi là operation), thường một thao tác dùng một credit, còn tính năng AI có thể tính khác. Với n8n, [tài liệu giấy phép Sustainable Use](https://docs.n8n.io/n8n-community-license/sustainable-use-license) cho biết bản Community tự lưu trữ không theo giấy phép mã nguồn mở chuẩn, và [tài liệu n8n](https://docs.n8n.io/) so sánh Cloud với tự lưu trữ.
 
 Nếu các khối của một quy trình còn mới với bạn, bài [tự động hóa AI cho người mới](@guide:automation) và [hướng dẫn n8n](@guide:n8n-tutorial-beginners) giải thích chậm rãi hơn.
 
@@ -48,15 +48,15 @@ Nếu các khối của một quy trình còn mới với bạn, bài [tự đ�
 
 ### Tốc độ có kết quả đầu tiên
 
-**Zapier thắng.** Trình chỉnh sửa gần với việc điền biểu mẫu nhất: chọn ứng dụng biểu mẫu làm trigger, chọn hành động bảng tính, ánh xạ trường từ danh sách thả xuống, thêm bước AI, kết thúc bằng tin nhắn chat. Dữ liệu thử hiện sau mỗi bước nên lỗi dễ thấy. Với Make bạn phải nghĩ nhiều hơn một chút lúc đầu, còn n8n đòi hỏi nhiều nhất ở lần đầu. Danh mục ứng dụng của Zapier cũng rất rộng, nên với dịch vụ phổ biến hiếm khi phải cấu hình tay.
+**Zapier thắng.** Trình chỉnh sửa gần với việc điền biểu mẫu nhất: chọn ứng dụng biểu mẫu làm trigger, chọn hành động bảng tính, ghép các trường bằng danh sách thả xuống, thêm bước AI, kết thúc bằng tin nhắn chat. Dữ liệu thử hiện sau mỗi bước nên lỗi dễ thấy. Với Make bạn phải nghĩ nhiều hơn một chút lúc đầu, còn n8n đòi hỏi nhiều nhất ở lần đầu. Danh mục ứng dụng của Zapier cũng rất rộng, nên với các dịch vụ phổ biến, bạn hiếm khi phải cấu hình tay.
 
 ### Nhìn thấy quy trình đang làm gì
 
-**Make và n8n thắng.** Sơ đồ giúp hình dung nhánh, bộ lọc và các mục lặp dễ hơn danh sách tuyến tính. Với Make, bạn thấy dữ liệu chảy qua từng khối, rẽ nhánh, lặp qua danh sách và có đường xử lý lỗi riêng. Zapier cũng có nhánh và vòng lặp nhưng cảm giác chật hơn. Đổi lại, người mới cần thêm thời gian làm quen cách dữ liệu được đặt tên và chuyển đổi giữa các khối.
+**Make và n8n thắng.** Nhìn trên sơ đồ, bạn dễ hình dung nhánh, bộ lọc và các mục lặp hơn so với một danh sách thẳng. Với Make, bạn thấy dữ liệu chảy qua từng khối, rẽ nhánh, lặp qua danh sách và có đường xử lý lỗi riêng. Zapier cũng có nhánh và vòng lặp nhưng giao diện gò bó hơn. Đổi lại, người mới cần thêm thời gian làm quen cách dữ liệu được đặt tên và chuyển đổi giữa các khối.
 
 ### Linh hoạt cho yêu cầu lạ
 
-**n8n thắng.** Bạn thả một node mã, gọi bất kỳ dịch vụ web nào bằng node HTTP và nối nhiều bước AI với nhau. Các tính năng hướng AI của n8n hợp với quy trình kiểu tác tử, phần ý tưởng nằm trong [bài tác tử AI](@guide:agents). Make có công cụ dữ liệu mạnh để lặp danh sách và biến đổi văn bản. Zapier có danh mục kết nối lớn nhưng ít điều khiển cấp thấp hơn.
+**n8n thắng.** Bạn thả một node mã, gọi bất kỳ dịch vụ web nào bằng node HTTP và nối nhiều bước AI với nhau. Các tính năng AI của n8n hợp với quy trình kiểu agent; bạn có thể tham khảo ý tưởng trong [bài AI agent](@guide:agents). Make có công cụ dữ liệu mạnh để lặp danh sách và biến đổi văn bản. Zapier có danh mục kết nối rất lớn nhưng ít cho can thiệp sâu hơn.
 
 ### Mô hình chi phí
 
@@ -64,7 +64,7 @@ Nếu các khối của một quy trình còn mới với bạn, bài [tự đ�
 
 ### Bảo trì và kiểm soát dữ liệu
 
-**Bản lưu trữ sẵn thắng về công sức, n8n tự lưu trữ thắng về kiểm soát.** Với Zapier, Make hay n8n Cloud, người khác lo máy chủ. Với n8n tự lưu trữ, bạn lo cài đặt, cập nhật, sao lưu, bảo mật và thời gian hoạt động. Giấy phép Sustainable Use cho dùng nội bộ miễn phí nhưng hạn chế việc bán lại hay cho người khác trả tiền để dùng bản bạn lưu trữ, nên cần đọc kỹ trước khi dùng thương mại. "Miễn phí" không có nghĩa là không tốn công. Với dữ liệu nhạy cảm, hãy đọc trang bảo mật của từng nhà cung cấp và [danh sách kiểm tra dùng AI an toàn](@res:safety).
+**Bản do nhà cung cấp vận hành đỡ tốn công hơn, n8n tự lưu trữ cho nhiều quyền kiểm soát hơn.** Với Zapier, Make hay n8n Cloud, người khác lo máy chủ. Với n8n tự lưu trữ, bạn lo cài đặt, cập nhật, sao lưu, bảo mật và thời gian hoạt động. Giấy phép Sustainable Use cho dùng nội bộ miễn phí nhưng hạn chế việc bán lại hay cho người khác trả tiền để dùng bản bạn lưu trữ, nên cần đọc kỹ trước khi dùng thương mại. "Miễn phí" không có nghĩa là không tốn công. Với dữ liệu nhạy cảm, hãy đọc trang bảo mật của từng nhà cung cấp và [checklist dùng AI an toàn](@res:safety).
 
 ## Đi sâu hơn: đếm trước khi so giá
 
@@ -78,7 +78,7 @@ Các trang giá khó so sánh vì đơn vị khác nhau. Hãy tự đếm, với
 | Make | 4 module mỗi lần nếu tính cả trigger | khoảng 4 x 200 = 800 credit |
 | n8n | So với giới hạn thực thi của gói Cloud, hoặc tính tiền máy chủ cộng công của bạn | tùy gói |
 
-Nếu sau này quy trình lặp qua danh sách 20 mục, số đếm của Zapier và Make nhân lên khoảng 20 lần ở các bước nằm trong vòng lặp. Một quyết định thiết kế đó thường quan trọng hơn logo của công cụ. Trigger kiểu thăm dò mỗi vài phút cũng có thể tốn thao tác khi không có gì mới, nên ưu tiên trigger tức thời (webhook) nếu có.
+Nếu sau này quy trình lặp qua danh sách 20 mục, số đếm của Zapier và Make nhân lên khoảng 20 lần ở các bước nằm trong vòng lặp. Riêng quyết định thiết kế này thường quan trọng hơn việc bạn chọn công cụ nào. Trigger kiểu thăm dò mỗi vài phút cũng có thể tốn thao tác khi không có gì mới, nên ưu tiên trigger tức thời (webhook) nếu có.
 
 **Đoạn mã dùng được ở bước AI của bất kỳ nền tảng nào.** Nhãn do AI trả về hay lộn xộn: "Sales.", "sales", "Bán hàng". Hãy chuẩn hóa trước khi rẽ nhánh. Trong n8n, node Code ở chế độ "Run Once for All Items" làm được việc này (Zapier và Make có bước định dạng văn bản cho cùng mục đích):
 
@@ -95,9 +95,9 @@ return $input.all().map((item) => {
 
 **Lỗi chung của cả ba:** webhook hỏng âm thầm, đăng nhập ứng dụng hết hạn, bước AI trả văn bản mà bước sau không đọc được, chạy trùng làm khách nhận hai email, vòng lặp khi bước cuối ghi vào chính bảng làm trigger, và không có cảnh báo khi một lần chạy lỗi. Hãy luôn đặt thông báo lỗi, dùng mã đơn làm khóa chống trùng, và để bước cuối chỉ lưu nháp để người duyệt trước khi gửi cho khách. Bài [quy trình AI miễn phí](@guide:free-workflow) nhắc thêm về bước duyệt của con người.
 
-**Khi lời khuyên này không phù hợp.** Tổ chức lớn có yêu cầu quản trị, kiểm toán hay tuân thủ nên đánh giá tài liệu bảo mật và gói doanh nghiệp của từng hãng, không dựa vào một phép so sánh ba bước. Các đường ống khối lượng lớn có thể rẻ hơn và dễ kiểm thử hơn bằng một đoạn mã nhỏ cộng hàng đợi. Còn nếu quy trình chỉ chạy vài lần mỗi tuần, làm tay hoặc dùng mẫu email có sẵn có thể thắng cả ba, vì thời gian dựng có thể lớn hơn thời gian tiết kiệm. Quy trình chạm đến thanh toán hoặc dữ liệu y tế thì hỏi người phụ trách pháp lý và bảo mật trước khi so giá.
+**Khi nào lời khuyên này không áp dụng:** Tổ chức lớn có yêu cầu quản trị, kiểm toán hay tuân thủ nên đánh giá tài liệu bảo mật và gói doanh nghiệp của từng hãng, không dựa vào một phép so sánh ba bước. Các quy trình xử lý khối lượng lớn có thể rẻ hơn và dễ kiểm thử hơn bằng một đoạn mã nhỏ cộng hàng đợi. Còn nếu quy trình chỉ chạy vài lần mỗi tuần, làm tay hoặc dùng mẫu email có sẵn có thể thắng cả ba, vì thời gian dựng có thể lớn hơn thời gian tiết kiệm. Quy trình chạm đến thanh toán hoặc dữ liệu y tế thì hỏi người phụ trách pháp lý và bảo mật trước khi so giá.
 
-## Chọn cái nào nếu
+## Nên chọn cái nào
 
 Hãy hỏi bốn điều: ai sẽ bảo trì, logic phức tạp đến đâu, chạy bao nhiêu lần (số lần nhân số bước, đem so với từng mô hình tính phí), và ứng dụng của bạn có kết nối làm đúng hành động cần không. Rồi áp dụng:
 
@@ -105,11 +105,11 @@ Hãy hỏi bốn điều: ai sẽ bảo trì, logic phức tạp đến đâu, c
 | --- | --- |
 | Không rành kỹ thuật, vài quy trình đơn giản theo đường thẳng, muốn có kết quả ngay | Zapier, chấp nhận trả theo bước khi khối lượng lớn |
 | Quy trình rẽ nhánh, lặp danh sách, biến đổi dữ liệu, bạn thích thấy dữ liệu chạy trên sơ đồ | Make |
-| Cần mã tùy biến, gọi HTTP, quy trình kiểu tác tử, hoặc dữ liệu phải nằm trên máy chủ của bạn | n8n, kèm trách nhiệm cập nhật, sao lưu, bảo mật (hoặc trả tiền cho Cloud) |
+| Cần mã tùy biến, gọi HTTP, quy trình kiểu agent, hoặc dữ liệu phải nằm trên máy chủ của bạn | n8n, kèm trách nhiệm cập nhật, sao lưu, bảo mật (hoặc trả tiền cho Cloud) |
 | Dữ liệu nhạy cảm và có người quản trị máy chủ | n8n tự lưu trữ |
 | Không ai bảo trì máy chủ | Bản đám mây, đừng tự lưu trữ |
 
-Nếu hai cái hòa nhau, hãy dựng đúng quy trình ba bước của bạn trên cả hai bản miễn phí và giữ cái bạn hiểu nhanh hơn. Chất lượng prompt bên trong quy trình quan trọng không kém nền tảng, xem [hướng dẫn viết prompt](@guide:prompt-engineering-guide) và [công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools). Lưu ý các nền tảng này đều không có định dạng nhập xuất chung, nên chuyển đổi thường phải dựng lại; hãy ghi sẵn sơ đồ logic bằng lời để dựng lại dễ.
+Nếu hai công cụ ngang nhau, hãy dựng đúng quy trình ba bước của bạn trên cả hai bản miễn phí và giữ cái bạn hiểu nhanh hơn. Chất lượng prompt bên trong quy trình quan trọng không kém nền tảng, xem [hướng dẫn viết prompt](@guide:prompt-engineering-guide) và [công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools). Lưu ý là các nền tảng này không có định dạng nhập xuất chung, nên muốn chuyển thì thường phải dựng lại. Hãy ghi sẵn logic của quy trình bằng lời để lúc đó đỡ vất vả.
 
 Mẫu mô tả quy trình dùng chung, dán vào ghi chú rồi dựng trên bất kỳ nền tảng nào (phần trong ngoặc vuông bạn tự điền):
 
@@ -126,7 +126,7 @@ Khi lỗi: báo [người phụ trách], không thử lại vô hạn
 
 Dù chọn nền tảng nào, hãy viết quy trình ra giấy trước: trigger, đầu vào, từng bước, kết quả mong đợi, điều gì xảy ra khi lỗi và ai nhận thông báo. Thử bằng dữ liệu giả, thêm bước duyệt thủ công trước mọi thứ gửi cho khách, và xem lịch sử chạy trong tuần đầu. [Kế hoạch tự động hóa đầu tiên](@res:automation) là một trang giấy làm việc miễn phí cho đúng việc này, dùng được với cả ba công cụ. Hãy tải về trước khi mở trình chỉnh sửa.
 
-## Tóm tắt nhanh
+## Những điều cần nhớ
 
 - Zapier, Make và n8n đều dựng quy trình bằng giao diện trực quan, nhưng khác về thuật ngữ, mức kiểm soát và cách tính phí.
 - Zapier đếm task, Make đếm credit, n8n tùy bản; luôn xác nhận trên trang giá hiện hành.
@@ -138,7 +138,7 @@ Dù chọn nền tảng nào, hãy viết quy trình ra giấy trước: trigger
 
 ### n8n hay Zapier hay Make dễ dùng nhất cho người mới?
 
-Thông thường Zapier được xem là dễ làm quen nhất vì quy trình là danh sách bước tuần tự. Make và n8n dùng sơ đồ, mạnh hơn khi có nhiều nhánh nhưng cần thêm thời gian học. Trải nghiệm còn tùy từng người, nên hãy thử miễn phí trước.
+Zapier thường được xem là dễ làm quen nhất, vì quy trình chỉ là một danh sách các bước nối tiếp nhau. Make và n8n dùng sơ đồ, mạnh hơn khi có nhiều nhánh nhưng cần thêm thời gian học. Trải nghiệm còn tùy từng người, nên hãy thử miễn phí trước.
 
 ### n8n có thật sự miễn phí không?
 
@@ -150,7 +150,7 @@ Task của Zapier là đơn vị mức dùng, phần lớn hành động tính m
 
 ### Nền tảng nào tốt nhất cho tự động hóa có AI?
 
-Cả ba đều gửi được văn bản cho mô hình AI và dùng kết quả. n8n hay được chọn khi cần quy trình linh hoạt kiểu tác tử, còn Zapier và Make phổ biến cho việc nối nhanh các ứng dụng thường ngày. Tính năng đổi nhanh, hãy thử đúng trường hợp của bạn.
+Cả ba đều gửi được văn bản cho mô hình AI và dùng kết quả. n8n hay được chọn khi cần quy trình linh hoạt kiểu agent, còn Zapier và Make phổ biến cho việc nối nhanh các ứng dụng thường ngày. Tính năng đổi nhanh, hãy thử đúng trường hợp của bạn.
 
 ### Có thể chuyển quy trình sang nền tảng khác sau này không?
 

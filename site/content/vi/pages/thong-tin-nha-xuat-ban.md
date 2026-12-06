@@ -31,7 +31,7 @@ Nội dung từ website này cũng xuất hiện trên các kênh sau:
 
 {{channels}}
 
-Các nền tảng đó do bên thứ ba vận hành và có điều khoản, thực tiễn quyền riêng tư riêng. Kênh chính thức là những kênh được liệt kê ở đây.
+Các nền tảng đó do bên thứ ba vận hành và có điều khoản, cách xử lý quyền riêng tư riêng. Kênh chính thức là những kênh được liệt kê ở đây.
 
 ## 5. Chính sách biên tập tóm tắt
 
@@ -40,7 +40,7 @@ Các nền tảng đó do bên thứ ba vận hành và có điều khoản, th�
 - **Độc lập:** chúng tôi không bán đánh giá. Mọi quan hệ thương mại đều được công khai (xem [Công khai Affiliate và Thu nhập](/vi/cong-khai-affiliate/)).
 - **Chính xác:** chúng tôi xác minh tính năng và giới hạn khi viết, nhưng công cụ thay đổi; xem [Miễn trừ trách nhiệm](/vi/mien-tru-trach-nhiem/).
 - **Không tư vấn:** chúng tôi không đưa ra tư vấn đầu tư, y tế, pháp lý hay an ninh.
-- **Quyền riêng tư:** chúng tôi thu thập rất ít dữ liệu. Xem [Chính sách quyền riêng tư](/vi/chinh-sach-rieng-tu/).
+- **Quyền riêng tư:** chúng tôi thu thập rất ít dữ liệu. Xem [Chính sách riêng tư](/vi/chinh-sach-rieng-tu/).
 
 ## 6. Đính chính
 
@@ -48,13 +48,13 @@ Nếu chúng tôi sai, chúng tôi muốn sửa. Hãy gửi địa chỉ trang v
 
 ## 7. Các trang pháp lý
 
-- [Chính sách quyền riêng tư](/vi/chinh-sach-rieng-tu/)
+- [Chính sách riêng tư](/vi/chinh-sach-rieng-tu/)
 - [Điều khoản sử dụng](/vi/dieu-khoan/)
 - [Miễn trừ trách nhiệm](/vi/mien-tru-trach-nhiem/)
 - [Công khai Affiliate và Thu nhập](/vi/cong-khai-affiliate/)
 - [Công khai nội dung AI](/vi/cong-khai-noi-dung-ai/)
 - [Bản quyền, DMCA và gỡ bỏ nội dung](/vi/ban-quyen-va-go-bo/)
-- [Tuyên bố về tiếp cận](/vi/tiep-can/)
+- [Tuyên bố về khả năng tiếp cận](/vi/tiep-can/)
 - [Chính sách cookie](/vi/chinh-sach-cookie/)
 - [Giới thiệu](/vi/gioi-thieu/)
 

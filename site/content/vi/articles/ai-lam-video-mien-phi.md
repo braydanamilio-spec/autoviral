@@ -9,27 +9,27 @@ category: workflows
 tags: video AI|công cụ miễn phí|người sáng tạo nội dung
 tagkeys: ai-video|free-tools|creators
 flow: Viết kịch bản>Làm hình và cảnh>Thêm giọng đọc>Dựng và phụ đề>Kiểm tra và đăng
-glance: Sản phẩm mẫu=Video giải thích 60 giây|Chi phí tối thiểu=Có thể bắt đầu bằng gói miễn phí|Điểm cần canh=Giới hạn gói free và bản quyền
+glance: Sản phẩm mẫu=Video giải thích 60 giây|Chi phí tối thiểu=Có thể bắt đầu bằng gói miễn phí|Điểm cần canh=Giới hạn gói miễn phí và bản quyền
 anchors: AI làm video miễn phí|làm video bằng AI miễn phí|công cụ AI làm video|video giải thích bằng AI
 sources: YouTube - Disclosing use of altered or synthetic content|https://support.google.com/youtube/answer/14328491;;US Copyright Office - Copyright and AI|https://www.copyright.gov/ai/;;Google Search - Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
 related: free-workflow, prompts, safety, compare
 level: Người mới bắt đầu
-value: A quota-budget formula with stated assumptions, a clip-vs-still decision table, and a provenance log template for free AI video work.
+value: Công thức tính ngân sách hạn mức kèm giả định nêu rõ, bảng quyết định giữa clip và ảnh tĩnh, và mẫu nhật ký nguồn gốc cho việc làm video AI miễn phí.
 verified: 2026-12-02
 format: head-to-head
 opening: myth
 ---
 
-Có một niềm tin phổ biến: "chỉ cần một câu lệnh là công cụ AI miễn phí làm ra cả video giải thích". Thực tế, gói miễn phí giới hạn điểm tạo, thời lượng, độ phân giải và số lần xuất, còn clip do AI sinh ra thường là phần yếu nhất của video. Cách **AI làm video miễn phí** hiệu quả là chỉ dùng clip AI cho vài cảnh, còn lại dùng thứ đơn giản hơn. Bài này đặt ba nguồn hình ảnh cạnh nhau cho video giải thích 60 đến 90 giây, chấm từng tiêu chí rồi cho lời khuyên chọn.
+Nhiều người tin rằng "chỉ cần một prompt là công cụ AI miễn phí làm ra cả video giải thích". Thực tế, gói miễn phí giới hạn điểm tạo (credit), thời lượng, độ phân giải và số lần xuất, còn clip do AI tạo thường là phần yếu nhất của video. Cách dùng **AI làm video miễn phí** hiệu quả là chỉ tạo clip AI cho vài cảnh, phần còn lại dùng cách đơn giản hơn. Bài này đặt cạnh nhau ba nguồn hình ảnh bạn thực sự sẽ phải chọn khi làm video giải thích dài 60 đến 90 giây, chấm theo từng tiêu chí rồi đưa ra kết luận.
 
-Ba ứng viên: **A, clip AI tạo từ văn bản** (gói miễn phí), **B, quay màn hình và slide động** (làm bằng phần mềm dựng hoặc ứng dụng trình chiếu miễn phí), **C, cảnh bạn tự quay hoặc kho ảnh, clip có giấy phép**. Giới hạn cụ thể khác nhau theo sản phẩm và đổi rất nhanh, vì vậy hãy xem trang giá và điều khoản hiện hành của từng công cụ thay vì tin một bài viết, kể cả bài này.
+Ba ứng viên: **A, clip AI tạo từ văn bản** (gói miễn phí), **B, quay màn hình và slide động** (làm bằng phần mềm dựng hoặc ứng dụng trình chiếu miễn phí), **C, cảnh bạn tự quay hoặc kho ảnh, clip có giấy phép**. Giới hạn cụ thể mỗi sản phẩm một khác và thay đổi rất nhanh, nên hãy xem trang giá và điều khoản hiện hành của từng công cụ, đừng chỉ tin một bài viết nào, kể cả bài này.
 
 ## Bảng tiêu chí
 
 | Tiêu chí | A: Clip AI | B: Quay màn hình / slide | C: Tự quay / kho clip |
 | --- | --- | --- | --- |
 | Chi phí ở gói miễn phí | Tính theo điểm hoặc lượt mỗi ngày | Miễn phí | Miễn phí đến thấp, giấy phép kho khác nhau |
-| Nguy cơ watermark | Thường gặp ở gói free | Không | Không |
+| Nguy cơ watermark | Thường gặp ở gói miễn phí | Không | Không |
 | Độ chính xác của điều được hiển thị | Thấp đến trung bình | Cao | Cao |
 | Chữ trên màn hình | Hay bị méo, sai dấu | Chuẩn | Chuẩn, nếu thêm chữ trong phần mềm dựng |
 | Làm lại được y hệt | Cùng prompt ra clip khác nhau | Làm lại hoàn toàn | Cố định sau khi quay |
@@ -37,31 +37,31 @@ Ba ứng viên: **A, clip AI tạo từ văn bản** (gói miễn phí), **B, qu
 | Thời gian cho mỗi giây dùng được | Cao nhất (phải thử nhiều lần) | Thấp | Trung bình |
 | Người, bàn tay, địa điểm thật | Dễ lệch, dễ gây hiểu sai | Không áp dụng | Tốt nhất |
 
-## Phán quyết theo từng tiêu chí
+## Kết luận theo từng tiêu chí
 
-- **Chi phí và hạn mức:** B thắng. Gói miễn phí được thiết kế để bạn thử, không phải để hoàn thành cả dự án.
-- **Độ chính xác:** B và C hòa. Clip AI có thể hiển thị điều sai tinh vi, rất đáng ngại khi bạn đang giải thích một quy trình hay sản phẩm.
+- **Chi phí và hạn mức:** B thắng. Gói miễn phí sinh ra để bạn dùng thử, không phải để làm trọn một dự án.
+- **Độ chính xác:** B và C hòa. Clip AI có thể chứa những chi tiết sai khó nhận ra, rất đáng ngại khi bạn đang giải thích một quy trình hay một sản phẩm.
 - **Chữ trên màn hình:** B thắng. Công cụ tạo clip hay làm méo chữ, nhất là tiếng Việt có dấu, nên hãy thêm chữ trong phần mềm dựng bất kể nguồn nào.
-- **Cảnh gợi không khí, minh họa ý niệm:** A chấp nhận được, vì lỗi nhỏ không làm ai hiểu sai.
+- **Cảnh gợi không khí, minh họa ý tưởng:** A dùng được, vì lỗi nhỏ không khiến ai hiểu sai.
 - **Giấy phép:** B thắng, C sát nút. Với A, quyền thương mại phụ thuộc gói bạn đang dùng, nên đọc trước khi đăng.
-- **Tốc độ:** B thắng. Tạo clip nghĩa là xếp hàng và thử lại.
+- **Tốc độ:** B thắng. Tạo clip AI đồng nghĩa với xếp hàng chờ và thử đi thử lại.
 
 ## Chọn A khi nào, chọn B khi nào, chọn C khi nào
 
-- **Chọn A** khi cảnh chỉ để gợi không khí hoặc ý niệm và một lỗi nhỏ không đổi nghĩa.
+- **Chọn A** khi cảnh chỉ để gợi không khí hoặc minh họa ý tưởng, và một lỗi nhỏ không làm đổi nghĩa.
 - **Chọn B** khi bạn giải thích cách một thứ vận hành, cho xem phần mềm hoặc trình bày số liệu.
 - **Chọn C** khi cảnh cần người thật, bàn tay hoặc địa điểm thật. Hãy tự quay bằng điện thoại ở phòng yên tĩnh; cách này cũng tránh được câu hỏi giấy phép về giọng tổng hợp.
 
-Phần lớn video giải thích miễn phí tốt là B nhiều, C một ít, A như gia vị. Nếu bạn đang chọn công cụ nói chung, hãy xem [công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools) và [quy trình công cụ AI miễn phí](@guide:free-workflow). Muốn làm ảnh minh họa, xem [công cụ tạo ảnh AI miễn phí](@guide:free-ai-image-generators).
+Phần lớn video giải thích miễn phí làm tốt đều dùng B là chính, thêm một ít C, còn A chỉ như gia vị. Nếu bạn đang chọn công cụ nói chung, hãy xem [công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools) và [quy trình công cụ AI miễn phí](@guide:free-workflow). Muốn làm ảnh minh họa, xem [công cụ tạo ảnh AI miễn phí](@guide:free-ai-image-generators).
 
-## Bộ khung năm khâu quanh phần hình ảnh
+## Năm khâu xung quanh phần hình ảnh
 
-Làm video là năm việc chứ không phải một công cụ: kịch bản, giọng đọc, hình ảnh, dựng và đăng.
+Làm video là năm việc, không phải một công cụ: kịch bản, giọng đọc, hình ảnh, dựng và đăng.
 
-1. **Kịch bản.** Nhờ chatbot viết bản nháp, nêu rõ người xem, điều duy nhất họ cần nhớ và số chữ tối đa. Dùng [prompt mẫu cho công việc](@guide:prompt-templates-for-work) làm khung. Hãy đọc to và bấm giờ để biết độ dài thật.
-2. **Kiểm tra thông tin.** Chatbot có thể nói sai. Đối chiếu từng con số và tên riêng trước khi thu âm, xem [AI bịa thông tin](@guide:hallucination). Làm bước này lúc này thì rẻ, sau khi dựng xong thì đắt.
+1. **Kịch bản.** Nhờ chatbot viết bản nháp, nêu rõ người xem, điều duy nhất họ cần nhớ và số chữ tối đa. Dùng [prompt mẫu cho công việc](@guide:prompt-templates-for-work) làm khung. Hãy đọc to và bấm giờ để biết độ dài thực tế.
+2. **Kiểm tra thông tin.** Chatbot có thể nói sai. Đối chiếu từng con số và tên riêng trước khi thu âm, xem [AI bịa thông tin](@guide:hallucination). Sửa ở bước này thì nhẹ, đợi dựng xong mới sửa thì rất mất công.
 3. **Giọng đọc.** Tự thu âm, hoặc dùng công cụ chuyển văn bản thành giọng nói mà điều khoản cho phép bạn dùng. Không nhái giọng người khác khi chưa có sự đồng ý.
-4. **Dựng và phụ đề.** Có phần mềm dựng miễn phí trên máy tính và điện thoại, hãy xem gói hiện hành. Thêm phụ đề vì nhiều người xem không bật tiếng, rồi tự sửa dấu tiếng Việt vì phụ đề tự động hay nhầm.
+4. **Dựng và phụ đề.** Có nhiều phần mềm dựng miễn phí trên máy tính và điện thoại, ví dụ DaVinci Resolve và CapCut có bản miễn phí vào thời điểm viết bài; hãy xem gói hiện hành. Thêm phụ đề vì nhiều người xem không bật tiếng, rồi tự sửa dấu tiếng Việt vì phụ đề tự động hay nhầm.
 5. **Xem lại.** Xem một lần có tiếng, một lần tắt tiếng, trên điện thoại. Kiểm tra chữ bị che, âm lượng và watermark.
 
 ## Công khai, bản quyền và lòng tin
@@ -70,19 +70,19 @@ Làm video là năm việc chứ không phải một công cụ: kịch bản, g
 - **Bản quyền.** [Cơ quan Bản quyền Hoa Kỳ](https://www.copyright.gov/ai/) cho biết sản phẩm thuần túy do AI tạo thường thiếu tác giả là con người, còn phần đóng góp sáng tạo của con người có thể được bảo hộ. Đó là quy định của Hoa Kỳ, không phải của Việt Nam, nên bạn cần tìm hiểu quy định nơi mình sinh sống và hỏi chuyên gia với dự án quan trọng.
 - **Tìm kiếm.** [Google nêu](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) rằng nội dung do AI tạo được đánh giá như nội dung khác, và việc sản xuất hàng loạt nội dung kém giá trị có thể vi phạm chính sách spam.
 - **Nguồn gốc nội dung.** [Chuẩn C2PA](https://c2pa.org/) mô tả "thông tin xác thực nội dung" ghi lại cách một sản phẩm được tạo. Mức hỗ trợ khác nhau theo công cụ.
-- **Hình ảnh người thật.** Không dùng gương mặt hoặc giọng nói của người khác khi chưa được phép. Thêm thói quen này vào [danh sách dùng AI an toàn](@guide:safety).
+- **Hình ảnh người thật.** Không dùng gương mặt hoặc giọng nói của người khác khi chưa được phép. Xem thêm các thói quen trong bài [dùng AI an toàn](@guide:safety).
 
 Nếu bạn làm kênh lâu dài, bài [AI cho người làm YouTube](@guide:ai-for-youtube-creators) có thêm gợi ý về kế hoạch nội dung.
 
 ## Đi sâu hơn: tính theo hạn mức, không theo mong muốn
 
-Hãy lập kế hoạch ngược từ số giây clip AI dùng được mà bạn có thể tạo ra. Công thức:
+Hãy lên kế hoạch ngược, bắt đầu từ số giây clip AI dùng được mà bạn có thể tạo ra. Công thức:
 
 `lượt cần = số cảnh AI x số lần thử trung bình mỗi cảnh`
 
-Ví dụ với giả định của riêng mình, không phải giới hạn thật của công cụ nào: video 7 cảnh, trong đó 3 cảnh là clip AI, mỗi cảnh thử khoảng 4 lần mới dùng được. Khi đó cần 3 x 4 = 12 lượt. Nếu hạn mức miễn phí chỉ cho vài lượt mỗi ngày, hãy chia dự án ra nhiều ngày, hoặc đổi hai cảnh sang ảnh tĩnh có chuyển động phóng to thu nhỏ trong phần mềm dựng. Giảm số cảnh AI thường hiệu quả hơn nghĩ ra prompt cao tay hơn.
+Ví dụ với số giả định, không phải giới hạn thật của công cụ nào: video 60 giây gồm khoảng mười cảnh, mỗi cảnh sáu giây. Giả sử chỉ một nửa số cảnh dùng clip AI, tức năm clip. Giả sử gói miễn phí cho 5 lượt tạo mỗi ngày và mỗi clip dùng được cần khoảng 3 lần thử. Khi đó cần 5 x 3 = 15 lượt, tức hết hạn mức của 3 ngày. Giảm xuống còn hai cảnh AI thì cả dự án vừa trong một ngày; các cảnh kia có thể đổi sang ảnh tĩnh với hiệu ứng phóng to, thu nhỏ trong phần mềm dựng. Cách sửa thường là bớt cảnh AI, không phải nghĩ ra prompt cao tay hơn.
 
-Trước khi tạo bất cứ thứ gì, hãy điền mỗi cảnh một dòng. Bảng này đồng thời là sổ ghi giấy phép của bạn:
+Trước khi tạo bất cứ thứ gì, hãy điền mỗi cảnh một dòng. Bảng này cũng chính là sổ ghi giấy phép của bạn:
 
 ```text
 cảnh | giây | câu thoại            | nguồn hình           | đã ghi giấy phép? | chữ thêm trong phần mềm dựng
@@ -97,17 +97,25 @@ cảnh | giây | câu thoại            | nguồn hình           | đã ghi gi
 | Cảnh sản phẩm thật | Tự quay hoặc chụp | Tránh khách hiểu sai sản phẩm |
 | Người nói trước máy | Tự quay | Tránh rủi ro mô phỏng người thật |
 
-Các lỗi hay gặp: nhạc nền có thể bị hệ thống tự động báo bản quyền, hãy dùng bản nhạc có giấy phép ghi lại được; giọng tổng hợp đọc sai tên và từ viết tắt, hãy ghi cách đọc rồi nghe hết cả đoạn; phụ đề nhúng cứng vào hình không sửa lại được, nên giữ file phụ đề riêng; xuất thử một đoạn ngắn để kiểm tra watermark trước khi dựng cả video; lưu kịch bản, file dự án và bản xuất phòng khi công cụ đổi điều khoản. Đừng cố xóa watermark bằng thủ thuật vì có thể vi phạm điều khoản.
+Lỗi hay gặp khi làm thật:
 
-**Khi nào lời khuyên này không áp dụng:** nếu bạn cần nhân vật nhất quán trên màn hình, người thật trông chân thực hoặc chất lượng ở mức quảng cáo, clip miễn phí sẽ làm bạn nản. Với quảng cáo trả tiền hoặc nội dung nhạy cảm như y tế, tài chính, hãy tự quay hoặc dùng gói có điều khoản thương mại rõ ràng sau khi đọc kỹ.
+- Nhạc nền có thể bị hệ thống tự động báo vi phạm bản quyền. Hãy dùng bản nhạc mà bạn lưu được giấy phép.
+- Giọng đọc tổng hợp hay đọc sai tên riêng và từ viết tắt. Hãy viết lại theo cách đọc rồi nghe hết cả đoạn.
+- Phụ đề nhúng cứng vào hình thì không sửa lại được, nên giữ một tệp phụ đề riêng.
+- Xuất thử một đoạn ngắn để kiểm tra watermark trước khi dựng cả video.
+- Lưu lại kịch bản, tệp dự án và bản xuất, phòng khi công cụ đổi điều khoản.
+
+Đừng tìm mẹo xóa watermark, vì việc đó có thể vi phạm điều khoản.
+
+**Khi nào lời khuyên này không áp dụng:** nếu bạn cần nhân vật nhất quán trên màn hình, người thật trông chân thực hoặc chất lượng ở mức quảng cáo, clip AI miễn phí sẽ khiến bạn nản. Với quảng cáo trả tiền hoặc nội dung nhạy cảm như y tế, tài chính, hãy tự quay hoặc dùng gói có điều khoản thương mại rõ ràng sau khi đọc kỹ.
 
 ## Lập kế hoạch cho video miễn phí đầu tiên
 
-Tải [quy trình AI miễn phí](@res:free-workflow), chọn một nguồn hình cho mỗi cảnh theo bảng ở trên và đặt mục tiêu bản nháp 60 giây trước khi chỉnh sửa tỉ mỉ.
+Tải [checklist quy trình AI](@res:free-workflow) miễn phí, chọn nguồn hình cho từng cảnh theo bảng ở trên, và đặt mục tiêu có bản nháp 60 giây trước khi chỉnh sửa tỉ mỉ.
 
-## Tóm tắt nhanh
+## Những điều cần nhớ
 
-- Clip AI là ngoại lệ trong video giải thích miễn phí, quay màn hình và slide gánh phần lớn công việc.
+- Trong video giải thích miễn phí, clip AI chỉ là ngoại lệ; quay màn hình và slide gánh phần lớn công việc.
 - Gói miễn phí thường có hạn mức, watermark, giới hạn thời lượng và điều khoản giấy phép, nên xem điều khoản hiện hành.
 - Kiểm tra thông tin trong kịch bản trước khi tạo hình.
 - Ghi lại nguồn và giấy phép của từng tài sản trong video.
@@ -121,11 +129,11 @@ Có, cho clip ngắn và video giải thích đơn giản. Hãy chuẩn bị g�
 
 ### Video làm bằng AI có đăng kiếm tiền được không?
 
-Điều này phụ thuộc điều khoản của công cụ bạn dùng và chính sách của nền tảng đăng. Với YouTube, bạn vẫn có thể kiếm tiền nếu tuân thủ chính sách, và theo trang trợ giúp của họ, việc khai báo nội dung AI không làm giảm khả năng kiếm tiền. Hãy đọc điều khoản trước.
+Điều này tùy vào điều khoản của công cụ bạn dùng và chính sách của nền tảng bạn đăng. Với YouTube, bạn vẫn có thể kiếm tiền nếu tuân thủ chính sách, và theo trang trợ giúp của họ, việc khai báo nội dung AI không làm giảm khả năng kiếm tiền. Hãy đọc điều khoản trước.
 
 ### Vì sao clip AI nhìn thiếu nhất quán?
 
-Công cụ hiện nay có thể cho kết quả khác nhau từ cùng một prompt, và chi tiết như bàn tay, gương mặt, chữ trên màn hình là điểm yếu quen thuộc. Dùng clip ngắn và xen quay màn hình hoặc slide sẽ cải thiện rõ.
+Công cụ hiện nay có thể cho kết quả khác nhau từ cùng một prompt, và chi tiết như bàn tay, gương mặt, chữ trên màn hình là điểm yếu quen thuộc. Dùng clip ngắn và xen kẽ quay màn hình hoặc slide sẽ đỡ hơn nhiều.
 
 ### Có cần khai báo khi dùng AI làm video không?
 

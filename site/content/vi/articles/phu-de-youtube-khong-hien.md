@@ -22,7 +22,7 @@ verified: 2026-12-05
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
-Khi **phụ đề YouTube không hiện**, việc đầu tiên là tìm nút CC (phụ đề) trên trình phát. Có nút thì bật lên và chọn ngôn ngữ. Không có nút thì thường video đó không có phụ đề, và không cài đặt nào phía người xem tạo ra được. Nếu là video của bạn, hãy mở trang Phụ đề trong YouTube Studio xem đã có bản phụ đề và đã xuất bản chưa.
+Khi **phụ đề YouTube không hiện**, việc đầu tiên là tìm nút CC (phụ đề) trên trình phát. Có nút thì bật lên và chọn ngôn ngữ. Không có nút thì thường video đó không có phụ đề, và không cài đặt nào ở phía người xem tạo ra phụ đề được. Nếu là video của bạn, hãy mở trang Phụ đề trong YouTube Studio xem đã có bản phụ đề và đã xuất bản chưa.
 
 ## Bạn đang gặp trường hợp nào?
 
@@ -38,7 +38,7 @@ Khi **phụ đề YouTube không hiện**, việc đầu tiên là tìm nút CC 
 
 [Trang cài đặt phụ đề của YouTube](https://support.google.com/youtube/answer/100078) cho biết nút này xuất hiện khi video có phụ đề. [Trang dành cho TV và máy chơi game](https://support.google.com/youtube/answer/15921047) nói thêm: có thể người đăng không cung cấp phụ đề, và YouTube cũng không tạo tự động.
 
-Hãy mở một video khác mà bạn biết chắc có phụ đề. Nếu nút hiện ở đó, trình phát của bạn vẫn ổn, vấn đề nằm ở video đầu. Bạn có thể nhắn người đăng bổ sung phụ đề. Chờ thêm chỉ có ích khi video vừa mới đăng.
+Hãy mở một video khác mà bạn biết chắc có phụ đề. Nếu nút hiện ở đó thì trình phát của bạn vẫn ổn, và vấn đề nằm ở video đầu tiên. Bạn có thể nhắn người đăng bổ sung phụ đề. Chờ thêm chỉ có ích khi video vừa mới đăng.
 
 ## Cho người xem: trên máy tính
 
@@ -53,9 +53,9 @@ Bước 4 đến 6 là cách xử lý chung, không phải hướng dẫn chính
 
 ## Cho người xem: trên điện thoại, máy tính bảng
 
-Trên Android, trang trợ giúp hướng dẫn chạm vào trình phát để hiện nút điều khiển, rồi chạm biểu tượng phụ đề. Muốn chọn ngôn ngữ, mở cài đặt của trình phát rồi vào mục phụ đề. Nếu không thấy tiếng Việt, chạm **Auto-translate** (tự động dịch) và chọn ở đó. Tên nút trong bài để theo trang tiếng Anh.
+Trên Android, trang trợ giúp hướng dẫn chạm vào trình phát để hiện nút điều khiển, rồi chạm biểu tượng phụ đề. Muốn chọn ngôn ngữ, mở cài đặt của trình phát rồi vào mục phụ đề. Nếu không thấy tiếng Việt, chạm **Auto-translate** (tự động dịch) và chọn ở đó. Tên nút trong bài giữ theo giao diện tiếng Anh.
 
-Muốn phụ đề luôn bật, chạm ảnh hồ sơ, vào Cài đặt, mục phụ đề, rồi bật **Show captions**. Trang đó cũng nhắc công tắc **Show when muted** (hiện khi tắt tiếng). Vì thế có lúc phụ đề chỉ hiện khi video không có tiếng. Mục chỉnh cỡ và kiểu chữ sẽ mở cài đặt phụ đề của chính thiết bị, nên hãy xem cả ở đó.
+Muốn phụ đề luôn bật, chạm ảnh hồ sơ, vào Cài đặt, mục phụ đề, rồi bật **Show captions**. Trang đó cũng nhắc công tắc **Show when muted** (hiện khi tắt tiếng). Công tắc này giải thích vì sao có lúc phụ đề chỉ hiện khi tắt tiếng. Mục chỉnh cỡ và kiểu chữ sẽ mở cài đặt phụ đề của chính thiết bị, nên hãy xem cả ở đó.
 
 Menu trên iPhone, iPad có thể khác Android. Hãy chọn đúng thiết bị trên trang trợ giúp. Nếu ứng dụng chạy bất thường, cập nhật, khởi động lại máy rồi thử lại.
 
@@ -96,7 +96,7 @@ Về tệp, [danh sách định dạng được hỗ trợ](https://support.goog
 
 [Trang chỉnh sửa phụ đề](https://support.google.com/youtube/answer/2734705) mô tả cách mở **Subtitles**, chọn video và sửa bản của ngôn ngữ cần sửa. Với phụ đề tự động, chọn **Duplicate and edit** rồi tiếp tục. Thao tác này ghi đè bản nháp đang có, nên hãy chắc bạn không cần nó. Sửa chữ hoặc mốc thời gian, sau đó chọn **Publish**. Khi người xem vẫn thấy bản cũ, hãy kiểm tra trước tiên xem bản sửa đã xuất bản chưa.
 
-Mặc định, phụ đề tự động còn thay một số từ có thể không phù hợp bằng ký hiệu để trống. Trang phụ đề tự động mô tả cài đặt của kênh điều khiển việc này.
+Mặc định, phụ đề tự động còn thay một số từ có thể không phù hợp bằng một dấu để trống. Trang về phụ đề tự động có mô tả cài đặt của kênh dùng để điều chỉnh việc này.
 
 Nếu cả video bị lệch dần hoặc thiếu đoạn, có thể tệp được làm theo bản dựng cũ. Hãy làm lại từ video cuối cùng.
 
@@ -120,7 +120,7 @@ Người xem nên gửi liên kết video, thiết bị, ứng dụng hay trình
 
 Nếu muốn đưa phụ đề thành bước cố định, xem [AI cho người làm YouTube](@guide:ai-for-youtube-creators) và để [checklist quy trình AI miễn phí](@res:free-workflow) cạnh các bước đăng video. Khi nhờ AI sửa phụ đề, hãy tự soát tên riêng và con số, vì công cụ có thể [bịa ra nội dung](@guide:hallucination).
 
-## Điểm cần nhớ
+## Những điều cần nhớ
 
 - Nút CC cho biết video có phụ đề hay không.
 - Kiểm tra ngôn ngữ, kiểu chữ và cài đặt mặc định trước khi cài lại ứng dụng.
@@ -135,7 +135,7 @@ Thường vì video không có phụ đề: người đăng không thêm và You
 
 ### Phụ đề tự động mất bao lâu mới có?
 
-Trang chúng tôi đã đọc không nêu thời gian cố định. Nó tùy độ phức tạp của âm thanh, và có thể chưa sẵn sàng ngay sau khi tải lên.
+Trang trợ giúp chúng tôi đã đọc không nêu thời gian cố định. Thời gian tùy vào độ phức tạp của âm thanh, và có thể chưa sẵn sàng ngay sau khi tải lên.
 
 ### Có xem được phụ đề tiếng Việt cho video tiếng nước ngoài không?
 

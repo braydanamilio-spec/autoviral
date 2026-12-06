@@ -12,7 +12,7 @@ AI Step Guide dạy mọi người dùng công cụ AI, vì vậy chúng tôi mi
 ## 1. AI được dùng ở đâu
 
 - **Soạn thảo văn bản:** chúng tôi dùng mô hình ngôn ngữ AI để hỗ trợ lập dàn ý, soạn bản nháp giải thích và chỉnh câu chữ. Bản nháp không được đăng nguyên trạng.
-- **Hình ảnh và sơ đồ:** nhiều sơ đồ, biểu đồ và hình minh họa được tạo bằng mã (ví dụ đồ họa SVG sinh ra từ tập lệnh) thay vì chụp hay vẽ tay. Một số hình có thể được tạo bằng công cụ ảnh AI. Chúng tôi không trình bày hình do máy tạo như ảnh chụp sự kiện hay người thật.
+- **Hình ảnh và sơ đồ:** nhiều sơ đồ, biểu đồ và hình minh họa được tạo bằng mã (ví dụ đồ họa SVG sinh ra từ script) thay vì chụp hay vẽ tay. Một số hình có thể được tạo bằng công cụ ảnh AI. Chúng tôi không trình bày hình do máy tạo như ảnh chụp sự kiện hay người thật.
 - **Lồng tiếng video:** giọng đọc trong video do AI chuyển văn bản thành giọng nói tạo ra, không phải bản ghi âm của người thật.
 - **Dịch thuật:** các bản ngôn ngữ (15 ngôn ngữ) của các trang được tạo với sự hỗ trợ của AI và được một AI thứ hai cùng các bài kiểm tra tự động kiểm tra, không có người bản ngữ rà soát.
 
@@ -36,11 +36,11 @@ Hệ thống AI có thể tạo ra văn bản nghe tự tin nhưng sai, lỗi th
 
 ## 5. Không phải tư vấn chuyên môn
 
-Không nội dung nào ở đây là tư vấn đầu tư, tài chính, y tế, pháp lý, thuế hay an ninh, và không nên dựa vào nội dung có AI hỗ trợ như vậy. Nếu cần tư vấn các lĩnh vực này, hãy hỏi chuyên gia có trình độ. Nếu bạn xử lý dữ liệu cá nhân hoặc bảo mật bằng công cụ AI, hãy kiểm tra điều khoản riêng tư của công cụ và nghĩa vụ pháp lý của bạn.
+Không nội dung nào ở đây là tư vấn đầu tư, tài chính, y tế, pháp lý, thuế hay an ninh, và không nên dựa vào nội dung có AI hỗ trợ như vậy. Nếu cần tư vấn các lĩnh vực này, hãy hỏi chuyên gia có trình độ. Nếu bạn xử lý dữ liệu cá nhân hoặc dữ liệu mật bằng công cụ AI, hãy kiểm tra điều khoản về quyền riêng tư của công cụ và nghĩa vụ pháp lý của bạn.
 
 ## 6. Dữ liệu của bạn và AI
 
-Trang tìm kiếm và công cụ ước tính token trên website chạy ngay trong trình duyệt của bạn và không gửi những gì bạn nhập đi đâu. Chúng tôi không đưa thông tin của khách truy cập vào hệ thống AI. Chi tiết xem [Chính sách quyền riêng tư](/vi/chinh-sach-rieng-tu/).
+Trang tìm kiếm và công cụ ước tính token trên website chạy ngay trong trình duyệt của bạn và không gửi những gì bạn nhập đi đâu. Chúng tôi không đưa thông tin của khách truy cập vào hệ thống AI. Chi tiết xem [Chính sách riêng tư](/vi/chinh-sach-rieng-tu/).
 
 ## 7. Sản phẩm AI của bên thứ ba
 
@@ -48,4 +48,4 @@ Tên sản phẩm AI thuộc về chủ sở hữu. Việc xuất hiện trong n
 
 ## 8. Cách báo lỗi
 
-Nếu bạn thấy lỗi sự kiện, bước đã lỗi thời, phương tiện gắn nhãn sai hoặc nội dung gây hại, hãy báo cho chúng tôi qua {{contact}}, kèm địa chỉ trang và nội dung sai. Chúng tôi sẽ xem xét, sửa hoặc gỡ nội dung, và ghi chú trên trang với các chỉnh sửa quan trọng. Vấn đề bản quyền được xử lý theo [Bản quyền, DMCA và gỡ bỏ nội dung](/vi/ban-quyen-va-go-bo/).
+Nếu bạn thấy sai sót về dữ kiện, bước lỗi thời, phương tiện gắn nhãn sai hoặc nội dung gây hại, hãy báo cho chúng tôi qua {{contact}}, kèm địa chỉ trang và nội dung sai. Chúng tôi sẽ xem xét, sửa hoặc gỡ nội dung, và với các chỉnh sửa quan trọng, chúng tôi ghi chú trên trang. Vấn đề bản quyền được xử lý theo [Bản quyền, DMCA và gỡ bỏ nội dung](/vi/ban-quyen-va-go-bo/).

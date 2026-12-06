@@ -14,7 +14,7 @@ anchors: NotebookLM là gì|NotebookLM|Gemini Notebook|công cụ đọc tài li
 sources: Google - NotebookLM is now Gemini Notebook|https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/;;Google - NotebookLM adds Deep Research and more source types|https://blog.google/innovation-and-ai/models-and-research/google-labs/notebooklm-deep-research-file-types/;;Google - AI plans|https://aistudio.google.com/docs/google-ai-plans
 related: rag, context, hallucination, ai-tools-for-students
 level: Người mới
-value: A source-hygiene checklist and three copy-paste audit prompts that force quote-level verification of every citation, plus a decision rule for chat vs source notebook vs custom RAG.
+value: Mẫu sổ cái khẳng định và danh sách lỗi lệch trích dẫn giúp kiểm chứng được câu trả lời dựa trên nguồn, thay vì chỉ có trích dẫn cho có.
 format: story-case
 opening: definition-contrast
 verified: 2026-12-02
@@ -22,21 +22,21 @@ verified: 2026-12-02
 
 NotebookLM không phải là một chatbot biết mọi thứ. Nó là một người đọc chỉ biết đúng những gì bạn đưa cho nó. Sự khác biệt đó quyết định bạn nên dùng nó thế nào, tin nó đến đâu và lỗi nào vẫn có thể xảy ra. Bài này trả lời câu hỏi **NotebookLM là gì** qua một tình huống minh họa, rồi phân tích từng bước của tình huống đó.
 
-Về tên gọi: theo thông báo ngày 16 tháng 7 năm 2026, Google đổi NotebookLM thành **Gemini Notebook** và cho biết đây vẫn là cùng một sản phẩm. Nhiều bài viết, video và trang trợ giúp vẫn dùng tên cũ, nên bài này dùng cả hai tên. Tính năng và hạn mức thay đổi theo thời gian, hãy xem trang chính thức của Google cho thông tin mới nhất.
+Về tên gọi: theo thông báo vào tháng 7 năm 2026, Google đổi NotebookLM thành **Gemini Notebook** và cho biết đây vẫn là cùng một sản phẩm. Nhiều bài viết, video và trang trợ giúp vẫn dùng tên cũ, nên bài này dùng cả hai tên. Tính năng và hạn mức thay đổi theo thời gian, hãy xem trang chính thức của Google cho thông tin mới nhất.
 
 ## NotebookLM là gì, và không phải là gì
 
-Một trợ lý chat thông thường trả lời dựa trên những gì nó đã học khi huấn luyện, cộng với nội dung bạn dán vào cuộc trò chuyện. NotebookLM xây quanh ý tưởng "sổ tay": bạn tạo một sổ tay, thêm nguồn vào đó, và câu trả lời được tạo từ chính những nguồn này, thường kèm trích dẫn để bạn mở lại đoạn gốc.
+Một trợ lý chat thông thường trả lời dựa trên những gì nó đã học khi huấn luyện, cộng với nội dung bạn dán vào cuộc trò chuyện. NotebookLM được xây dựng quanh ý tưởng "sổ tay": bạn tạo một sổ tay, thêm nguồn vào đó, và câu trả lời được tạo từ chính những nguồn này, thường kèm trích dẫn để bạn mở lại đoạn gốc.
 
-Kỹ thuật bên dưới gần với thứ mà giới kỹ thuật gọi là RAG: tìm đoạn liên quan trong tài liệu rồi để mô hình dựa vào đó trả lời. Nếu muốn hiểu nền tảng, hãy đọc bài [RAG cho người mới](@guide:rag). Còn lý do mô hình không thể đọc một lượng chữ vô hạn trong một lần được giải thích ở bài [cửa sổ ngữ cảnh](@guide:context).
+Kỹ thuật bên dưới gần với thứ mà giới kỹ thuật gọi là RAG: tìm đoạn liên quan trong tài liệu rồi để mô hình dựa vào đó trả lời. Nếu muốn hiểu nền tảng, hãy đọc bài [RAG cho người mới](@guide:rag). Còn bài [cửa sổ ngữ cảnh](@guide:context) giải thích vì sao mô hình không thể đọc một lượng chữ vô hạn trong một lần.
 
-Theo thông báo của Google, ngoài việc đổi tên, sản phẩm được tích hợp sâu hơn với ứng dụng Gemini và có thêm một "máy tính đám mây an toàn" để viết và chạy mã phân tích dữ liệu từ nguồn của bạn. Tính năng chạy mã được nói là có ở một số gói cao cấp và khách hàng doanh nghiệp, đang triển khai dần, nên đừng mặc định mình đã có.
+Theo thông báo của Google, ngoài việc đổi tên, sản phẩm được tích hợp sâu hơn với ứng dụng Gemini và có thêm một "máy tính đám mây an toàn" để viết và chạy mã phân tích dữ liệu từ nguồn của bạn. Theo Google, tính năng chạy mã chỉ có ở một số gói cao cấp và cho khách hàng doanh nghiệp, và đang được triển khai dần, nên đừng mặc định là bạn đã có.
 
-Các loại nguồn được hỗ trợ đã mở rộng dần: PDF, Google Docs, Google Slides, trang web, video YouTube công khai có phụ đề, tệp âm thanh và văn bản dán trực tiếp, và Google cũng đã thông báo thêm vài loại tệp khác. Số nguồn tối đa mỗi sổ tay và dung lượng mỗi nguồn khác nhau theo gói. Bài không nêu con số vì các trang bên thứ ba mâu thuẫn nhau, hãy xem trang trợ giúp hiện hành.
+Các loại nguồn được hỗ trợ đã mở rộng dần: PDF, Google Docs, Google Slides, trang web, video YouTube công khai có phụ đề, tệp âm thanh và văn bản dán trực tiếp, và Google cũng đã thông báo thêm vài loại tệp khác. Số nguồn tối đa mỗi sổ tay và dung lượng mỗi nguồn khác nhau theo gói. Chúng tôi không nêu con số vì các trang bên thứ ba đưa số liệu mâu thuẫn nhau; hãy xem trang trợ giúp hiện hành.
 
 ## Tình huống minh họa: mười hai tệp PDF cho một bài tổng quan
 
-Đây là tình huống minh họa do chúng tôi dựng, không phải báo cáo về một lần thử thật. Một sinh viên cao học phải viết phần tổng quan tài liệu cho luận văn. Cô có mười hai tệp: ba bài báo khoa học, một báo cáo chính sách, slide bài giảng và vài tập tài liệu photo rồi quét lại. Cô mới đọc kỹ hai tệp. Lật lại mười tệp còn lại chỉ để tìm một con số nhớ máng thì mất cả buổi.
+Đây là tình huống minh họa do chúng tôi dựng, không phải báo cáo về một lần thử thật. Một sinh viên cao học phải viết phần tổng quan tài liệu cho luận văn. Cô có mười hai tệp: ba bài báo khoa học, một báo cáo chính sách, slide bài giảng và vài tập tài liệu photo rồi quét lại. Cô mới đọc kỹ hai tệp. Lật lại mười tệp còn lại chỉ để tìm một con số nhớ mang máng thì mất cả buổi.
 
 Diễn biến theo từng bước:
 
@@ -51,7 +51,7 @@ Diễn biến theo từng bước:
    phản bác."
 6. Hỏi:       "Mỗi nguồn định nghĩa thuật ngữ <X> thế nào? Trích nguyên văn."
    -> hai tác giả dùng cùng một thuật ngữ với nghĩa khác nhau. Đó thành một đoạn trong bài.
-7. Cô tự viết phần phân tích và trích dẫn công trình gốc. Công cụ chỉ chỉ chỗ cần đọc,
+7. Cô tự viết phần phân tích và trích dẫn công trình gốc. Công cụ chỉ cho biết chỗ cần đọc,
    không viết hộ bài.
 ```
 
@@ -59,17 +59,17 @@ Diễn biến theo từng bước:
 
 Có ba điều áp dụng được cho việc của bạn.
 
-**Câu trả lời đầu tiên là tấm bản đồ, chưa phải kết luận.** Bước 4 là bài học chính: có chú thích bên cạnh một câu không chứng minh câu đó đúng. Hãy coi câu trả lời đầu là danh sách những chỗ cần đọc.
+**Câu trả lời đầu tiên là tấm bản đồ, chưa phải kết luận.** Bước 4 là bài học chính: một trích dẫn nằm cạnh một câu không chứng minh được câu đó đúng. Hãy coi câu trả lời đầu là danh sách những chỗ cần đọc.
 
-**Thu hẹp hiệu quả hơn hỏi lại y nguyên.** Bước 5 đổi chỉ dẫn, không chỉ đổi cách diễn đạt. Yêu cầu liệt kê cả nguồn phản bác buộc công cụ phải lộ ra những gì nó đã bỏ qua. Ba kiểu hỏi tìm bằng chứng nên dùng:
+**Thu hẹp câu hỏi hiệu quả hơn hỏi lại.** Bước 5 đổi chỉ dẫn, không chỉ đổi cách diễn đạt. Yêu cầu liệt kê cả nguồn phản bác buộc công cụ phải lộ ra những gì nó đã bỏ qua. Ba kiểu hỏi tìm bằng chứng nên dùng:
 
 - "Liệt kê mọi khẳng định về X, kèm nguồn của từng khẳng định."
 - "So sánh cách nguồn A và nguồn B định nghĩa Y. Trích nguyên văn."
 - "Tài liệu này nói gì về Z? Nếu không nói, hãy cho tôi biết là không có."
 
-Kiểu thứ ba quan trọng nhất. Trả lời dựa trên nguồn làm giảm nguy cơ bịa, nhưng không xóa được. Để viết yêu cầu sắc hơn, xem [hướng dẫn viết prompt](@guide:prompt-engineering-guide).
+Kiểu thứ ba quan trọng nhất. Trả lời dựa trên nguồn làm giảm nguy cơ bịa, nhưng không xóa được. Để viết yêu cầu rõ và trúng hơn, xem [hướng dẫn viết prompt](@guide:prompt-engineering-guide).
 
-**Tài liệu do công cụ tạo ra chỉ là bản nháp.** Các đầu ra như hướng dẫn học, bản tóm lược, tóm tắt âm thanh hay sơ đồ tư duy có thể thay đổi theo thời điểm, hãy xem lựa chọn có trong sổ tay của bạn.
+**Tài liệu do công cụ tạo ra chỉ là bản nháp.** Các đầu ra như hướng dẫn học, bản tóm lược, tóm tắt âm thanh hay sơ đồ tư duy có thể thay đổi theo thời gian, nên hãy xem những lựa chọn đang có trong sổ tay của bạn.
 
 | Đầu ra | Cần kiểm tra trước khi tin |
 | --- | --- |
@@ -81,7 +81,7 @@ Kiểu thứ ba quan trọng nhất. Trả lời dựa trên nguồn làm giảm
 
 ## Chỗ tình huống này có thể đã đi sai
 
-Nếu một trong các điều kiện sau xảy ra với cô sinh viên, quy trình y hệt vẫn sẽ hỏng một cách lặng lẽ.
+Nếu một trong các điều kiện sau xảy ra với cô sinh viên, cùng quy trình đó vẫn có thể hỏng mà không ai hay.
 
 - Nguồn thiếu, cũ hoặc sai thì câu trả lời cũng thiếu, cũ hoặc sai. Công cụ không biết có ấn bản mới hơn.
 - Tài liệu quét có nhiều cột, bảng hoặc chú thích cuối trang có thể bị trích xuất lỗi. Hãy đối chiếu một bảng với bản PDF.
@@ -90,7 +90,7 @@ Nếu một trong các điều kiện sau xảy ra với cô sinh viên, quy tr�
 
 ## Đi sâu hơn: sổ cái khẳng định và hiện tượng lệch trích dẫn
 
-Đừng chép thẳng kết quả của công cụ vào bài của bạn. Hãy ghi lại từng khẳng định bạn thật sự dùng.
+Đừng bao giờ chép thẳng kết quả của công cụ vào bài. Hãy ghi lại từng khẳng định bạn thật sự dùng.
 
 ```text
 | Khẳng định (lời của tôi) | Tệp nguồn | Trang / mục | Đã mở đoạn gốc kiểm tra? | Ghi chú |
@@ -121,12 +121,12 @@ Chọn công cụ theo hoàn cảnh:
 
 Thông tin gốc nằm ở [thông báo đổi tên của Google](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/), bài về [Deep Research và các loại nguồn mới](https://blog.google/innovation-and-ai/models-and-research/google-labs/notebooklm-deep-research-file-types/) và trang [các gói Google AI](https://aistudio.google.com/docs/google-ai-plans). Cách thêm nguồn và các loại đầu ra hiện hành được mô tả ở [trang trợ giúp NotebookLM](https://support.google.com/notebooklm/answer/16164461), còn việc giữ nguyên sổ tay và liên kết đã chia sẻ sau khi đổi tên được nêu ở [bản tin Workspace Updates](https://workspaceupdates.googleblog.com/2026/07/notebooklm-now-gemini-notebook.html).
 
-Trước khi dựa vào bất kỳ câu trả lời nào, hãy tải [danh sách kiểm tra chống AI bịa thông tin](@res:hallucination) và dùng nó mỗi lần bạn kiểm tra một câu trả lời từ tài liệu của mình.
+Trước khi dựa vào bất kỳ câu trả lời nào, hãy tải [checklist chống AI bịa thông tin](@res:hallucination) và dùng nó mỗi lần bạn kiểm tra một câu trả lời từ tài liệu của mình.
 
-## Tóm tắt nhanh
+## Những điều cần nhớ
 
-- NotebookLM (nay là Gemini Notebook từ tháng 7 năm 2026) trả lời dựa trên nguồn bạn tải lên và thường kèm trích dẫn.
-- Mỗi chủ đề một sổ tay cho câu trả lời rõ hơn một đống tệp trộn lẫn.
+- NotebookLM (từ tháng 7 năm 2026 đổi tên thành Gemini Notebook) trả lời dựa trên nguồn bạn tải lên và thường kèm trích dẫn.
+- Mỗi chủ đề một sổ tay sẽ cho câu trả lời rõ hơn là dồn mọi tệp vào một chỗ.
 - Hãy hỏi cả bằng chứng lẫn những gì còn thiếu, rồi tự mở từng trích dẫn.
 - Hướng dẫn học, câu hỏi và tóm tắt âm thanh là bản nháp cần kiểm tra, không phải sự thật đã xác nhận.
 - Giới hạn, tính năng và tên gọi thay đổi, hãy xem trang trợ giúp hiện hành của Google.

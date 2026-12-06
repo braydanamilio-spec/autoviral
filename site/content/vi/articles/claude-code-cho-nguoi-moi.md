@@ -6,7 +6,7 @@ date: 2026-11-24
 order: 7
 resource: claude-code
 related: agents, context, prompts
-value: A copy-paste CLAUDE.md template, a deny-rule settings snippet for secrets, and a safe first-session runbook with failure modes.
+value: Mẫu CLAUDE.md chép dùng ngay, đoạn cấu hình quy tắc deny bảo vệ bí mật, và quy trình chạy an toàn cho phiên đầu tiên kèm các kiểu lỗi.
 verified: 2026-12-02
 format: mini-project
 opening: generic-you-situation
@@ -16,7 +16,7 @@ Bạn đang mở một cửa sổ terminal trước một thư mục mã nguồn
 
 **Bạn sẽ làm ra:** một thay đổi nhỏ đã kiểm thử trong một kho Git dùng thử, cùng một CLAUDE.md ngắn và hai quy tắc phân quyền.
 
-**Thời gian:** 30 đến 60 phút. **Bạn cần:** một terminal (macOS, Linux, hoặc Windows với cách thiết lập được hỗ trợ), Git và một tài khoản có bao gồm Claude Code. Theo [trang quickstart](https://code.claude.com/docs/en/quickstart), đó là gói đăng ký Claude (Pro, Max, Ultra, Team hoặc Enterprise), tài khoản Claude Console hoặc một nhà cung cấp đám mây được hỗ trợ. Gói và giới hạn có thể đổi, hãy xem trang hiện hành.
+**Thời gian:** 30 đến 60 phút. **Bạn cần:** một terminal (macOS, Linux, hoặc Windows với cách thiết lập được hỗ trợ), Git và một tài khoản có bao gồm Claude Code. Theo [trang quickstart](https://code.claude.com/docs/en/quickstart), đó là gói trả phí Claude (Pro, Max, Ultra, Team hoặc Enterprise), tài khoản Claude Console hoặc một nhà cung cấp đám mây được hỗ trợ. Gói và giới hạn có thể đổi, hãy xem trang hiện hành.
 
 ## Từng cột mốc một
 
@@ -45,13 +45,13 @@ claude
 
 ### Cột mốc 2: tham quan chỉ đọc (5 phút)
 
-Hãy hỏi: "Cho tôi tổng quan về dự án này: nó làm gì, được tổ chức ra sao và chạy như thế nào." Bạn đang kiểm tra xem nó có hiểu codebase không, đồng thời xem nó đọc tệp thế nào. Không có gì trên đĩa được thay đổi.
+Hãy hỏi: "Cho tôi tổng quan về dự án này: nó làm gì, được tổ chức ra sao và chạy như thế nào." Bạn đang kiểm tra xem nó có hiểu mã nguồn của dự án không, đồng thời xem nó đọc tệp thế nào. Không có gì trên đĩa được thay đổi.
 
 **Kết quả mong đợi:** một bản tóm tắt dễ hiểu. Chạy `git status` để chắc cây vẫn sạch.
 
 ### Cột mốc 3: tạo CLAUDE.md (5 phút)
 
-Chạy `/init`. Lệnh này phân tích dự án và viết một tệp **CLAUDE.md** gồm lệnh build, kiểm thử, quy ước và các thư mục quan trọng. Hãy mở ra và cắt phần sai hoặc mơ hồ. [Tài liệu về bộ nhớ](https://code.claude.com/docs/en/memory) của Anthropic nói tệp này được coi là ngữ cảnh chứ không phải cưỡng chế, và khuyên giữ mỗi tệp dưới khoảng 200 dòng. Dáng khởi đầu (phần trong ngoặc vuông là chỗ giữ chỗ):
+Chạy `/init`. Lệnh này phân tích dự án và viết một tệp **CLAUDE.md** gồm lệnh build, kiểm thử, quy ước và các thư mục quan trọng. Hãy mở ra và cắt phần sai hoặc mơ hồ. [Tài liệu về bộ nhớ](https://code.claude.com/docs/en/memory) của Anthropic nói tệp này được nạp như ngữ cảnh chứ không phải quy tắc bắt buộc, và khuyên giữ mỗi tệp dưới khoảng 200 dòng. Một bản khởi đầu (phần trong ngoặc vuông là chỗ bạn thay bằng thông tin thật):
 
 ```markdown
 # Ghi chú dự án
@@ -82,7 +82,7 @@ git diff
 [lệnh test của bạn]
 ```
 
-Đọc diff. Tự chạy kiểm thử thay vì tin câu "test đã qua". Nhờ Claude giải thích chỗ bạn chưa hiểu. Nếu sai, nói cụ thể sai ở đâu.
+Đọc diff. Tự chạy kiểm thử thay vì tin câu "kiểm thử đã qua". Nhờ Claude giải thích chỗ bạn chưa hiểu. Nếu sai, nói cụ thể sai ở đâu.
 
 **Kết quả mong đợi:** kiểm thử qua trong terminal của chính bạn và bạn giải thích được từng dòng đã đổi. Sau đó `git commit` trên nhánh thử.
 
@@ -107,21 +107,21 @@ git diff
 
 - **Không tìm thấy lệnh `claude` sau khi cài.** Mở terminal mới để đường dẫn được cập nhật, rồi kiểm tra lại `claude --version` theo quickstart.
 - **Nó sửa nhiều tệp hơn bạn yêu cầu.** Từ chối, nhắc lại ranh giới ("chỉ động vào `src/billing`") và yêu cầu kế hoạch trước.
-- **Nó nói test đã qua nhưng bạn chạy thì hỏng.** Tin terminal của bạn. Dán lỗi lại và nhờ sửa.
-- **Câu trả lời trôi dạt trong phiên dài.** Dùng `/clear` cho việc mới hoặc `/compact` để tóm tắt việc dài, theo thói quen về [cửa sổ ngữ cảnh](@guide:context).
+- **Nó nói kiểm thử đã qua nhưng bạn chạy thì hỏng.** Tin terminal của bạn. Dán lỗi lại và nhờ sửa.
+- **Câu trả lời lạc hướng dần trong phiên dài.** Dùng `/clear` cho việc mới hoặc `/compact` để tóm tắt việc dài, theo thói quen về [cửa sổ ngữ cảnh](@guide:context).
 - **Yêu cầu cấp quyền không dứt.** Đừng vì thế mà đặt quy tắc quá rộng như `Bash(git *)`: nó cho phép mọi lệnh con của git.
 
-## Đi sâu: bộ nhớ, chi phí và giới hạn
+## Đi sâu hơn: bộ nhớ, chi phí và giới hạn
 
 Claude Code làm việc trong một cửa sổ ngữ cảnh mà các phiên dài lấp đầy bằng nội dung tệp và kết quả lệnh, và mức dùng được tính bằng [token](@guide:tokens) trên gói hoặc hóa đơn API của bạn. Hãy giữ CLAUDE.md gọn vì nó được nạp thường xuyên; các hệ thống phía sau những công cụ này dựa vào [prompt caching](@guide:caching) để giữ chi phí ngữ cảnh lặp lại ở mức chấp nhận được. Tài liệu nói mỗi phiên bắt đầu với một cửa sổ ngữ cảnh mới, nên quy tắc lâu dài phải nằm trong CLAUDE.md chứ không phải trong cuộc chat. Claude Code là một [AI agent](@guide:agents) chuyên cho phần mềm; muốn đi hết chuyện CLAUDE.md, xem [thiết lập CLAUDE.md](@guide:claude-md-project-setup), còn để nối công cụ ngoài, xem [bài về MCP](@guide:mcp).
 
-**Thói quen an toàn:** đừng để bí mật trong tệp mà công cụ đọc được; dùng biến môi trường và danh sách bỏ qua. Cẩn thận với nội dung không đáng tin như issue hoặc trang web, vì chúng có thể chứa văn bản cố điều khiển công cụ. Thử nghiệm rủi ro trên một nhánh riêng.
+**Thói quen an toàn:** đừng để bí mật trong tệp mà công cụ đọc được; dùng biến môi trường và danh sách bỏ qua. Cẩn thận với nội dung không đáng tin như issue hoặc trang web, vì chúng có thể chứa văn bản tìm cách điều khiển công cụ. Thử nghiệm rủi ro trên một nhánh riêng.
 
-**Khi nào KHÔNG áp dụng.** Nếu bạn không dùng terminal, Claude Code cũng có trong ứng dụng desktop, web và các tích hợp IDE, nơi các bước sẽ khác. Nếu nhóm của bạn có cài đặt được quản lý tập trung, quy tắc của quản trị viên có thể ghi đè quy tắc của bạn. Hãy đối xử với kết quả như việc của một đồng nghiệp junior làm rất nhanh: hữu ích, thường đúng, luôn đáng xem lại.
+**Khi nào lời khuyên này không áp dụng.** Nếu bạn không dùng terminal, Claude Code cũng có trong ứng dụng desktop, web và các tích hợp IDE, nơi các bước sẽ khác. Nếu nhóm của bạn có cài đặt được quản lý tập trung, quy tắc của quản trị viên có thể ghi đè quy tắc của bạn. Hãy đối xử với kết quả như việc của một đồng nghiệp mới vào nghề nhưng làm rất nhanh: hữu ích, thường đúng, luôn đáng xem lại.
 
-Hãy tải cheat-sheet miễn phí bên dưới (@res:claude-code) để có những điều cốt lõi ngay cạnh terminal.
+Hãy tải [cheat sheet miễn phí](@res:claude-code) để luôn có những điều cốt lõi ngay cạnh terminal.
 
-## Những điểm cần nhớ
+## Những điều cần nhớ
 
 - Làm trên một nhánh Git, bắt đầu chỉ đọc, chạy `/init`, rồi mới thực hiện một thay đổi nhỏ.
 - Yêu cầu kế hoạch trước khi sửa và đọc mọi yêu cầu cấp quyền.
@@ -129,7 +129,9 @@ Hãy tải cheat-sheet miễn phí bên dưới (@res:claude-code) để có nh�
 - Quy tắc deny thắng; đừng đặt quy tắc allow quá rộng chỉ để đỡ bị hỏi.
 - Giữ phiên tập trung: `/clear` giữa các việc, `/compact` cho việc dài.
 
-**Nguồn (đã kiểm tra 2026-12-02)**
+## Nguồn
+
+Kiểm tra lần cuối: 2026-12-02.
 
 - [Claude Code: Quickstart](https://code.claude.com/docs/en/quickstart)
 - [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)

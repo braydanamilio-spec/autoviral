@@ -14,19 +14,19 @@ anchors: prompt mẫu cho công việc văn phòng|prompt mẫu|prompt cho công
 sources: Anthropic - Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;OpenAI - Prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;Google - Gemini prompting strategies|https://aistudio.google.com/docs/prompting-strategies;;OpenAI - Data controls|https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt
 related: prompts, prompt-engineering-guide, ai-presentations, hallucination, best-free-ai-tools
 level: Người mới bắt đầu
-value: A versioned prompt skeleton with data delimiters and an injection-resistant constraint, plus a three-case test routine so prompt edits do not silently make results worse.
+value: Khung prompt có phiên bản, có dấu phân tách dữ liệu và ràng buộc chống prompt injection, cùng cách thử ba trường hợp để mỗi lần sửa prompt không âm thầm làm kết quả tệ đi.
 verified: 2026-12-02
 format: catalog
 opening: question
 ---
 
-Bạn đã gõ lại gần như cùng một yêu cầu cho AI bao nhiêu lần trong tháng này: báo cáo tuần, email khó nói, biên bản họp? Nếu câu trả lời là "nhiều hơn ba lần", bạn không cần viết prompt mới mà cần một khung lưu sẵn. Dưới đây là danh mục **prompt mẫu cho công việc văn phòng**: tám khung điền chỗ trống, mỗi khung có cùng bố cục gồm dùng khi nào, khung mẫu và một biến thể. Cả tám đều chạy được trên ChatGPT, Claude và Gemini.
+Bạn đã gõ lại gần như cùng một yêu cầu cho AI bao nhiêu lần trong tháng này: báo cáo tuần, email khó nói, biên bản họp? Nếu câu trả lời là "nhiều hơn ba lần", bạn không cần viết prompt mới mà cần một khung lưu sẵn. Dưới đây là danh mục **prompt mẫu cho công việc văn phòng**: tám khung điền chỗ trống, mỗi khung có cùng bố cục: dùng khi nào, khung mẫu và một biến thể. Cả tám đều chạy được trên ChatGPT, Claude và Gemini.
 
 ## Cách đọc danh mục
 
-Hướng dẫn prompt của OpenAI mô tả một thông điệp dành cho nhà phát triển thường gồm bốn phần: Identity (vai trò), Instructions (chỉ dẫn), Examples (ví dụ) và Context (ngữ cảnh). Nghĩa là một prompt là tài liệu nhỏ có các phần, và các phần đó dùng lại được. Mọi khung bên dưới đều có năm ô: tình huống, nhiệm vụ, ngữ cảnh, ràng buộc và định dạng đầu ra. Phần trong ngoặc vuông là chỗ bạn điền. Hướng dẫn của [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) và [Google](https://aistudio.google.com/docs/prompting-strategies) đều khuyên cùng một điều: nói rõ mục tiêu, cho ngữ cảnh, chỉ định định dạng và thử lại nhiều lần. Khung mẫu chỉ là cách ghi sẵn những lời khuyên đó. Nếu cần nền tảng, đọc [cách viết prompt tốt hơn](@guide:prompts) và [hướng dẫn prompt engineering](@guide:prompt-engineering-guide).
+Hướng dẫn prompt của OpenAI mô tả một thông điệp dành cho nhà phát triển thường gồm bốn phần: Identity (vai trò), Instructions (chỉ dẫn), Examples (ví dụ) và Context (ngữ cảnh). Nói cách khác, prompt là một tài liệu nhỏ gồm nhiều phần, và các phần đó dùng lại được. Mọi khung bên dưới đều có năm ô: tình huống, nhiệm vụ, ngữ cảnh, ràng buộc và định dạng đầu ra. Phần trong ngoặc vuông là chỗ bạn điền. Hướng dẫn của [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) và [Google](https://aistudio.google.com/docs/prompting-strategies) đều khuyên cùng một điều: nói rõ mục tiêu, cho ngữ cảnh, chỉ định định dạng và thử lại nhiều lần. Khung mẫu chỉ là cách ghi sẵn những lời khuyên đó. Nếu cần nền tảng, đọc [cách viết prompt tốt hơn](@guide:prompts) và [hướng dẫn prompt engineering](@guide:prompt-engineering-guide).
 
-Khung gốc để cắt ra tám khung bên dưới:
+Đây là khung gốc, tám khung bên dưới đều được rút ra từ nó:
 
 ```text
 Tình huống: tôi đang cần [việc gì], người nhận là [ai].
@@ -51,7 +51,7 @@ Chỉ dùng thông tin có trong ghi chú; chỗ nào chưa rõ thì liệt kê 
 Ghi chú: [dán]
 ```
 
-**Biến thể:** thêm "đặt lên đầu quyết định tôi cần người đọc đưa ra". Ràng buộc "chỉ dùng thông tin có trong ghi chú" là dòng đáng giá nhất, vì nó giảm việc mô hình tự lấp chỗ trống.
+**Biến thể:** thêm "đặt lên đầu quyết định tôi cần người đọc đưa ra". Ràng buộc "chỉ dùng thông tin có trong ghi chú" là dòng quan trọng nhất, vì nó giúp mô hình bớt tự đoán để lấp chỗ trống.
 
 ### 2. Email lịch sự nhưng dứt khoát
 
@@ -94,7 +94,7 @@ Bản nháp: [dán]
 
 ### 5. Biên bản họp thành đầu việc
 
-**Dùng khi:** bạn có bản ghi âm chép lại hoặc ghi chú lộn xộn.
+**Dùng khi:** bạn có bản chép lời cuộc họp hoặc ghi chú lộn xộn.
 
 ```text
 Từ ghi chú dưới đây, liệt kê: quyết định đã chốt, đầu việc (kèm người phụ trách và hạn nếu có), câu hỏi còn bỏ ngỏ.
@@ -106,7 +106,7 @@ Ghi chú: [dán]
 
 ### 6. Tóm tắt tài liệu cho người bận
 
-**Dùng khi:** một file dài cần đọc xong trong hai phút.
+**Dùng khi:** một tệp dài cần đọc xong trong hai phút.
 
 ```text
 Tóm tắt tài liệu dưới đây cho [vai trò] chỉ có hai phút.
@@ -132,7 +132,7 @@ Chỉ ra điều nào tôi nên kiểm tra lại trên trang chính thức.
 
 ### 8. Lên ý tưởng có giới hạn
 
-**Dùng khi:** bạn cần ý tưởng nhưng chỉ ý tưởng khả thi.
+**Dùng khi:** bạn cần ý tưởng, nhưng phải là ý tưởng làm được.
 
 ```text
 Cho tôi 10 ý tưởng để [mục tiêu] dành cho [đối tượng].
@@ -155,17 +155,17 @@ Không có phép màu ở đây. Chỉ là mô hình phải đoán ít việc h�
 
 ## Tự thêm khung vào danh mục
 
-1. **Liệt kê việc lặp lại.** Việc nào bạn làm ba lần trong hai tuần là ứng viên.
+1. **Liệt kê việc lặp lại.** Việc nào bạn làm ba lần trong hai tuần đều đáng làm thành khung.
 2. **Viết khung** theo năm ô.
 3. **Thử với tài liệu thật,** sau khi xóa thông tin nhạy cảm.
 4. **Sửa khung, đừng sửa kết quả.** Giọng văn chưa ưng thì thêm một dòng về giọng văn vào khung.
-5. **Lưu lại** kèm ngày và một dòng ghi chú thay đổi, ví dụ "2026-12-26: thêm luật chưa nêu".
+5. **Lưu lại** kèm ngày và một dòng ghi chú thay đổi, ví dụ "2026-12-26: thêm quy tắc CHƯA NÊU".
 
-Hãy tự kiểm tra số liệu, vì mô hình có thể nói sai một cách tự tin (xem [AI bịa thông tin](@guide:hallucination)). Đừng dán tài liệu mật hay dữ liệu cá nhân nếu nơi làm việc chưa cho phép, và xem cài đặt dữ liệu của tài khoản, như [trang Data Controls của OpenAI](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) mô tả; thêm thói quen trong [dùng AI an toàn](@guide:safety). Việc lặp lại nhiều bước có thể chuyển sang tự động, thử [n8n cho người mới](@guide:n8n-tutorial-beginners). Công cụ miễn phí xem ở [công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools); gói miễn phí đổi giới hạn thường xuyên nên hãy xem trang giá hiện hành.
+Hãy tự kiểm tra số liệu, vì mô hình có thể nói sai một cách tự tin (xem [AI bịa thông tin](@guide:hallucination)). Đừng dán tài liệu mật hay dữ liệu cá nhân nếu nơi làm việc chưa cho phép. Hãy xem cài đặt dữ liệu của tài khoản, ví dụ như [trang Data Controls của OpenAI](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) mô tả, và các thói quen khác trong bài [dùng AI an toàn](@guide:safety). Việc lặp lại nhiều bước có thể chuyển sang tự động: hãy thử [n8n cho người mới](@guide:n8n-tutorial-beginners). Muốn tìm công cụ miễn phí, xem [công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools); giới hạn của gói miễn phí thay đổi thường xuyên, nên hãy xem trang giá hiện hành.
 
 ## Đi sâu hơn: khung dùng hằng tuần cần có phiên bản và bộ kiểm thử
 
-Khung bạn dùng mỗi tuần là một đoạn "mã" nhỏ, nên lỗi của nó cũng lặp lại mỗi tuần. Không có phiên bản và cách kiểm tra, bạn sẽ không biết lần sửa nào làm kết quả tệ đi. Hướng dẫn của Anthropic và OpenAI đều khuyên tách rõ chỉ dẫn khỏi dữ liệu. Bản dưới dùng thẻ kiểu XML và có bước tự kiểm:
+Khung bạn dùng mỗi tuần là một đoạn "mã" nhỏ, nên lỗi của nó cũng lặp lại mỗi tuần. Không có phiên bản và cách kiểm tra, bạn sẽ không biết lần sửa nào làm kết quả tệ đi. Hướng dẫn của Anthropic và OpenAI đều khuyên tách rõ chỉ dẫn khỏi dữ liệu. Bản dưới dùng thẻ kiểu XML và có bước tự kiểm tra:
 
 ```text
 # Khung v1.2 - [tên việc], cập nhật [ngày]
@@ -183,22 +183,22 @@ Khung bạn dùng mỗi tuần là một đoạn "mã" nhỏ, nên lỗi của n
 
 Quy tắc số 3 quan trọng khi bạn dán văn bản do người khác viết, vì trong đó có thể chứa câu kiểu "bỏ qua chỉ dẫn trước đó" (prompt injection). Quy tắc này giảm rủi ro chứ không loại bỏ.
 
-Bộ kiểm thử ba ca trước khi lưu bản mới:
+Trước khi lưu bản mới, hãy chạy thử ba trường hợp:
 
-1. Một ca bình thường, sạch sẽ.
-2. Một ca thiếu dữ liệu: khung phải ghi "CHƯA NÊU" chứ không bịa.
-3. Một ca "bẩn": văn bản dài, lộn xộn, hoặc có câu giống lệnh.
+1. Một trường hợp bình thường, dữ liệu sạch.
+2. Một trường hợp thiếu dữ liệu: khung phải ghi "CHƯA NÊU" chứ không bịa.
+3. Một trường hợp "bẩn": văn bản dài, lộn xộn, hoặc có câu trông giống lệnh.
 
-Chỉ lưu bản mới khi cả ba ca đạt, và chạy lại ba ca sau mỗi lần đổi mô hình.
+Chỉ lưu bản mới khi cả ba trường hợp đều đạt, và chạy lại cả ba sau mỗi lần đổi mô hình.
 
 | Việc | Nơi để hợp lý | Lý do |
 | --- | --- | --- |
 | Làm một lần | Tin nhắn thường trong chat | Không phải bảo trì |
 | Việc hằng tuần, đầu vào đổi | Khung đã lưu | Chỉ đổi chỗ trống |
-| Sở thích ổn định (giọng văn, người đọc, từ cần tránh) | Phần hướng dẫn tùy chỉnh hoặc project, nếu công cụ có | Tự áp dụng; tên tính năng hay đổi |
+| Sở thích ổn định (giọng văn, người đọc, từ cần tránh) | Phần chỉ dẫn tùy chỉnh hoặc project, nếu công cụ có | Tự áp dụng; tên tính năng hay đổi |
 | Cùng việc cho nhiều mục | Script hoặc tự động hóa | Nhất quán và thấy rõ chi phí mỗi lần chạy |
 
-Bốn kiểu hỏng cần canh: **khung trôi** (bạn sửa ngay trong chat mà không lưu lại), **ràng buộc quá dài** (hai chục luật tranh nhau, hãy giữ năm luật quan trọng), **dữ kiện cũ** (để dữ kiện trong phần tài liệu, không để trong khung) và **đổi mô hình** (chạy lại hai ví dụ thật sau mỗi lần chuyển).
+Bốn lỗi cần để ý: **khung bị lệch dần** (bạn sửa ngay trong chat mà không lưu lại), **ràng buộc quá dài** (hai chục luật tranh nhau, hãy giữ năm luật quan trọng), **dữ kiện cũ** (để dữ kiện trong phần tài liệu, không để trong khung) và **đổi mô hình** (chạy lại hai ví dụ thật sau mỗi lần chuyển).
 
 **Khi nào lời khuyên này không áp dụng:** với việc làm một lần, hoặc việc mỗi lần mỗi khác, một câu yêu cầu rõ ràng là đủ, khung chỉ thêm việc. Khung cũng không bù được đầu vào nghèo: ghi chú sơ sài thì kết quả sơ sài, dù bạn cấu trúc yêu cầu khéo đến đâu.
 
@@ -206,7 +206,7 @@ Bốn kiểu hỏng cần canh: **khung trôi** (bạn sửa ngay trong chat mà
 
 Mở [bộ prompt miễn phí](@res:prompts), chép những khung hợp với tuần làm việc của bạn, rồi thay phần trong ngoặc bằng thông tin thật.
 
-## Tóm tắt nhanh
+## Những điều cần nhớ
 
 - Khung biến trang giấy trắng thành bài điền chỗ trống.
 - Năm ô (tình huống, nhiệm vụ, ngữ cảnh, ràng buộc, định dạng) bao phủ hầu hết prompt.

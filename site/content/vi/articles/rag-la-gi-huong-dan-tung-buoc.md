@@ -15,14 +15,14 @@ sources: Lewis và cộng sự: Retrieval-Augmented Generation (arXiv)|https://a
 code_test: run
 code_data: so_tay.md
 related: rag, context, embeddings, mcp-server-tutorial, prompt-engineering-guide
-value: A tested, dependency-free Python mini-RAG (heading-based chunking, retrieval, prompt builder, retrieval hit-rate test) that shows the whole pipeline end to end, plus a debugging order and a rule for when RAG is the wrong tool.
+value: Mini-RAG bằng Python đã chạy thử, không phụ thuộc thư viện ngoài (chia đoạn theo tiêu đề, truy xuất, dựng prompt, kiểm tra tỷ lệ trúng khi truy xuất) cho thấy toàn bộ quy trình từ đầu đến cuối, cùng thứ tự gỡ lỗi và quy tắc khi nào RAG là công cụ sai.
 level: Trung cấp
 verified: 2026-12-02
 format: mini-project
 opening: quote-from-docs
 ---
 
-Bài nghiên cứu đã đặt tên cho RAG, của [Lewis và cộng sự](https://arxiv.org/abs/2005.11401), ghép một bộ sinh văn bản đã huấn luyện sẵn với một "bộ nhớ" tài liệu có thể tra cứu, để mô hình tìm thông tin thay vì chỉ dựa vào những gì nó đã học thuộc (đây là cách chúng tôi diễn đạt lại phần tóm tắt của bài báo). Đó là toàn bộ ý tưởng của **RAG**, và bạn có thể dựng một bản thu nhỏ chạy được trong chưa đến một giờ. Bài này là một dự án nhỏ: năm cột mốc, mỗi cột mốc có kết quả để bạn tự kiểm tra.
+Trong bài báo đặt ra tên gọi RAG, [Lewis và cộng sự](https://arxiv.org/abs/2005.11401) ghép một bộ sinh văn bản đã huấn luyện sẵn với một "bộ nhớ" tài liệu có thể tra cứu, để mô hình tìm thông tin thay vì chỉ dựa vào những gì nó đã học thuộc (đây là cách chúng tôi diễn đạt lại phần tóm tắt của bài báo). Đó là toàn bộ ý tưởng của **RAG**, và bạn có thể dựng một bản thu nhỏ chạy được trong chưa đến một giờ. Bài này là một dự án nhỏ: năm cột mốc, mỗi cột mốc có kết quả để bạn tự kiểm tra.
 
 Nếu bạn muốn nắm khái niệm trước, hãy đọc [RAG cho người mới](@guide:rag).
 
@@ -135,7 +135,7 @@ print("recall@1", recall_at_k(tests, chunks, vectors, 1))
 print("recall@3", recall_at_k(tests, chunks, vectors, 3))
 ```
 
-Kết quả mong đợi (chúng tôi đã thấy): `recall@1 0.8` và `recall@3 0.8`. Một câu trượt hẳn: sổ tay viết "laptop" còn câu hỏi viết "máy tính xách tay", hai cách nói không có từ nào chung, nên bản đếm từ không nối được chúng, kể cả khi lấy ba đoạn đầu. Đó chính là bài học, không phải lỗi trong bản chép của bạn. Mô hình embedding thật nắm được nghĩa nên đáng kỳ vọng xử lý tốt hơn, nhưng hãy đo thay vì giả định. Với tài liệu của mình, hãy dùng 15 đến 30 câu hỏi thật, và thêm vài câu hoàn toàn không có đáp án. Kiểm tra cả việc truy xuất, độ bám nguồn, việc từ chối, việc dẫn nguồn, và cách cập nhật chỉ mục khi quy định đổi.
+Kết quả mong đợi (chúng tôi đã thấy): `recall@1 0.8` và `recall@3 0.8`. Một câu trượt hẳn: sổ tay viết "laptop" còn câu hỏi viết "máy tính xách tay", hai cách nói không có từ nào chung, nên bản đếm từ không nối được chúng, kể cả khi lấy ba đoạn đầu. Đó chính là điều cần học ở bước này, không phải lỗi do bạn chép sai. Mô hình embedding thật nắm được nghĩa nên có thể kỳ vọng xử lý tốt hơn, nhưng hãy đo thay vì giả định. Với tài liệu của mình, hãy dùng 15 đến 30 câu hỏi thật, và thêm vài câu hoàn toàn không có đáp án. Kiểm tra cả việc truy xuất, độ bám nguồn, việc từ chối, việc dẫn nguồn, và cách cập nhật chỉ mục khi quy định đổi.
 
 ### Cột mốc 5: ghép prompt trả lời
 
@@ -171,17 +171,17 @@ Chỉ thêm tìm kết hợp hoặc xếp hạng lại sau khi bản cơ bản �
 
 **Mất ngữ cảnh.** Một đoạn có thể mất bối cảnh của tài liệu mà nó thuộc về. Bài về [contextual retrieval của Anthropic](https://www.anthropic.com/news/contextual-retrieval) thêm một lời giải thích ngắn về vị trí của đoạn trước khi lập chỉ mục. Bài này báo cáo rằng thêm ngữ cảnh và kết hợp tìm theo từ khóa với embedding làm giảm số lần truy xuất thất bại trong thử nghiệm của chính Anthropic (ví dụ từ 5,7% xuống 2,9% với 20 đoạn đầu, và thấp hơn khi có xếp hạng lại). Hãy coi đó là kết quả của hãng trên dữ liệu của họ và tự đo trên dữ liệu của bạn.
 
-**Bảo mật.** Coi văn bản truy xuất được là không đáng tin: tài liệu có thể chứa chỉ dẫn nhắm vào mô hình (prompt injection). Hãy kiểm soát quyền truy cập ngay lúc truy xuất để mỗi người chỉ nhận các đoạn họ được phép đọc, và ghi log đoạn nào đã được dùng cho từng câu trả lời. Nội dung các đoạn cũng được gửi cho nhà cung cấp mô hình, nên đọc chính sách dữ liệu của họ trước khi đưa tài liệu nhạy cảm vào.
+**Bảo mật.** Coi văn bản truy xuất được là không đáng tin: tài liệu có thể chứa chỉ dẫn nhắm vào mô hình (prompt injection). Hãy kiểm soát quyền truy cập ngay lúc truy xuất để mỗi người chỉ nhận các đoạn họ được phép đọc, và ghi nhật ký đoạn nào đã được dùng cho từng câu trả lời. Nội dung các đoạn cũng được gửi cho nhà cung cấp mô hình, nên đọc chính sách dữ liệu của họ trước khi đưa tài liệu nhạy cảm vào.
 
 **Chi phí là một phép tính.** Chi phí embedding xấp xỉ (tổng token của mọi đoạn) nhân (giá mỗi token của nhà cung cấp), tính một lần, cộng thêm phần lập lại khi tài liệu đổi. Hãy đếm token (xem [token là gì](@guide:tokens)) và xem giá hiện hành. Chi phí trả lời tăng theo k nhân kích thước đoạn cho mỗi câu hỏi, và các đoạn chiếm chỗ trong [cửa sổ ngữ cảnh](@guide:context).
 
-**Dữ liệu sống.** Nếu muốn trợ lý lấy dữ liệu từ công cụ thay vì một thư mục tĩnh, xem [hướng dẫn MCP server](@guide:mcp-server-tutorial). RAG giảm chứ không xóa hẳn hiện tượng bịa, xem [ảo giác AI](@guide:hallucination) và [tài liệu giảm ảo giác của Anthropic](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations).
+**Dữ liệu sống.** Nếu muốn trợ lý lấy dữ liệu từ công cụ thay vì một thư mục tĩnh, xem [hướng dẫn MCP server](@guide:mcp-server-tutorial). RAG giảm chứ không xóa hẳn hiện tượng bịa thông tin, xem [AI bịa thông tin](@guide:hallucination) và [tài liệu của Anthropic về giảm bịa thông tin](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations).
 
-**Khi nào điều này KHÔNG phù hợp.** Nếu cả sổ tay vừa vặn trong cửa sổ ngữ cảnh và hiếm khi đổi, dán thẳng vào chat có thể tốt hơn là dựng cả đường ống. Nếu cần câu trả lời chính xác, có cấu trúc như tổng số tiền, truy vấn cơ sở dữ liệu là công cụ đúng. Cách không cần mã, như tải tệp lên một trợ lý có dẫn nguồn, hợp để thử cá nhân nhưng bạn ít kiểm soát việc chia đoạn và truy xuất hơn; giá và giới hạn thay đổi nên hãy xem trang giá, và tham khảo thêm [công cụ AI miễn phí](@guide:best-free-ai-tools).
+**Khi nào lời khuyên này không áp dụng.** Nếu cả sổ tay vừa vặn trong cửa sổ ngữ cảnh và hiếm khi đổi, dán thẳng vào chat có thể tốt hơn là dựng cả đường ống. Nếu cần câu trả lời chính xác, có cấu trúc như tổng số tiền, truy vấn cơ sở dữ liệu là công cụ đúng. Cách không cần mã, như tải tệp lên một trợ lý có dẫn nguồn, hợp để thử cá nhân nhưng bạn ít kiểm soát việc chia đoạn và truy xuất hơn; giá và giới hạn thay đổi nên hãy xem trang giá, và tham khảo thêm [công cụ AI miễn phí](@guide:best-free-ai-tools).
 
-## Bắt đầu bằng một danh sách kiểm tra
+## Bắt đầu bằng một checklist
 
-Trước khi trỏ hệ thống này vào tài liệu thật, hãy chạy qua [danh sách kiểm tra RAG khởi đầu](@res:rag) miễn phí. Nó gói các cột mốc ở trên thành kế hoạch một trang về tài liệu, chia đoạn, kiểm thử và an toàn, để bạn bắt lỗi trên giấy thay vì trước mặt đồng nghiệp.
+Trước khi trỏ hệ thống này vào tài liệu thật, hãy đi qua [checklist RAG khởi đầu](@res:rag) miễn phí. Nó gói các cột mốc ở trên thành kế hoạch một trang về tài liệu, chia đoạn, kiểm thử và an toàn, để bạn bắt lỗi trên giấy thay vì trước mặt đồng nghiệp.
 
 ## Tóm tắt nhanh
 
@@ -189,7 +189,7 @@ Trước khi trỏ hệ thống này vào tài liệu thật, hãy chạy qua [d
 - Chuỗi việc: làm sạch tài liệu, chia đoạn, embedding, tìm kiếm, prompt có dẫn nguồn, kiểm thử.
 - Đo truy xuất bằng recall trước khi sửa prompt.
 - Dặn mô hình chỉ dựa vào đoạn trích và nói rõ khi không tìm thấy.
-- Thử cả câu hỏi không có đáp án; RAG giảm ảo giác nhưng không xóa hẳn.
+- Thử cả câu hỏi không có đáp án; RAG giảm hiện tượng bịa thông tin nhưng không xóa hẳn.
 
 ## Câu hỏi thường gặp
 
@@ -199,7 +199,7 @@ RAG đưa tài liệu liên quan vào prompt ngay lúc trả lời, nên cập n
 
 ### Tôi có cần biết lập trình để làm RAG không?
 
-Với thử nghiệm đầu tiên thì không nhất thiết. Một số trợ lý cho tải tệp lên và hỏi đáp có dẫn nguồn. Muốn kiểm soát nhiều hơn về chia đoạn, tìm kiếm và chi phí, bước tiếp theo là một đoạn mã nhỏ hoặc luồng low-code.
+Với thử nghiệm đầu tiên thì không nhất thiết. Một số trợ lý cho tải tệp lên và hỏi đáp có dẫn nguồn. Muốn kiểm soát nhiều hơn về chia đoạn, tìm kiếm và chi phí, bước tiếp theo là một đoạn mã nhỏ hoặc một quy trình low-code.
 
 ### RAG có hết hiện tượng AI bịa thông tin không?
 

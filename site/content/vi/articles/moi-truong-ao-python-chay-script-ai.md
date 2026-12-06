@@ -22,7 +22,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
-Lỗi hay gặp là gõ `pip install` cho một script AI thẳng vào bản Python mà máy tính đang dùng. Cách sửa: **mỗi dự án một môi trường ảo riêng**. Trong thư mục dự án, tạo bằng `python3 -m venv .venv`, kích hoạt bằng `source .venv/bin/activate` (Windows: `.venv\Scripts\activate`), rồi cài bằng `python -m pip install`. Nếu hỏng, xóa `.venv` và dựng lại.
+Lỗi thường gặp là gõ `pip install` cho một script AI thẳng vào bản Python mà máy tính đang dùng. Cách sửa: **mỗi dự án một môi trường ảo riêng**. Trong thư mục dự án, tạo bằng `python3 -m venv .venv`, kích hoạt bằng `source .venv/bin/activate` (Windows: `.venv\Scripts\activate`), rồi cài bằng `python -m pip install`. Nếu hỏng, xóa `.venv` và dựng lại.
 
 Môi trường ảo là một thư mục có chỗ chứa gói thư viện của riêng nó. [Tài liệu venv của Python](https://docs.python.org/3/library/venv.html) nói rằng mặc định nó được cách ly khỏi các gói của bản Python gốc. Nhờ vậy, một dự án có thể dùng đúng phiên bản thư viện nó cần mà không đổi những gì dự án khác nhìn thấy.
 
@@ -100,7 +100,7 @@ Trên Windows, đường dẫn là `.venv\Scripts\python.exe`. Cách này hợp 
 
 ## Kiểm tra bạn đang dùng Python nào
 
-Phần lớn lỗi "không tìm thấy module" là do cài bằng trình thông dịch này nhưng chạy bằng trình khác. Cách kiểm tra được tài liệu nêu: trong môi trường ảo, `sys.prefix` khác `sys.base_prefix`.
+Phần lớn lỗi "không tìm thấy module" xảy ra vì bạn cài gói bằng một trình thông dịch nhưng lại chạy script bằng trình khác. Tài liệu đưa ra một cách kiểm tra: bên trong môi trường ảo, `sys.prefix` khác `sys.base_prefix`.
 
 Chương trình dưới đây chỉ dùng thư viện chuẩn và chạy không cần mạng. Nó cho biết trình thông dịch hiện tại có nằm trong venv không, dựng một venv tạm không kèm pip, hỏi trình thông dịch trong đó cùng câu hỏi, rồi xóa đi. Lưu thành `venv_check.py`.
 
@@ -140,7 +140,7 @@ def demo():
 demo()
 ```
 
-Chạy `python3 venv_check.py`. Nếu khởi chạy từ Python thường, chưa kích hoạt gì, kết quả là:
+Chạy `python3 venv_check.py`. Nếu chạy bằng Python thường, chưa kích hoạt môi trường nào, bạn sẽ thấy:
 
 ```text
 current interpreter in a venv: False
@@ -169,7 +169,7 @@ Script AI thường cần API key. Đừng ghi key vào code hay `requirements.t
 
 ## Khi pip báo hệ thống được quản lý từ bên ngoài
 
-Một số hệ điều hành đánh dấu bản Python của họ để pip không cài vào đó nếu bạn không ở trong môi trường ảo. [Đặc tả đóng gói](https://packaging.python.org/en/latest/specifications/externally-managed-environments/) giải thích rằng một công cụ khác, thường là trình quản lý gói của hệ thống, đang quản các gói ấy.
+Một số hệ điều hành đánh dấu bản Python của họ để pip không cài vào đó nếu bạn không ở trong môi trường ảo. [Đặc tả đóng gói](https://packaging.python.org/en/latest/specifications/externally-managed-environments/) giải thích rằng một công cụ khác, thường là trình quản lý gói của hệ thống, đang quản lý các gói ấy.
 
 Đừng vội dùng `--break-system-packages`. Đặc tả coi đây là tùy chọn ghi đè có rủi ro, và cảnh báo rằng trộn nhiều công cụ trong trường hợp xấu nhất có thể làm hỏng hệ điều hành. Hãy tạo venv. Với ứng dụng dòng lệnh, dùng pipx.
 
@@ -181,7 +181,7 @@ Cũng đừng dùng `sudo pip install` để vượt qua lỗi quyền. Lệnh �
 | --- | --- | --- |
 | Cài rồi vẫn `ModuleNotFoundError` | Cài vào trình thông dịch khác | Chạy script kiểm tra, cài lại bằng `python -m pip` |
 | Đổi tên thư mục xong môi trường hỏng | Môi trường ảo không di chuyển được | Xóa `.venv`, tạo lại, cài từ danh sách |
-| Nâng cấp Python xong không chạy | Nó còn trỏ tới Python gốc cũ | Tạo lại |
+| Nâng cấp Python xong không chạy | Môi trường vẫn trỏ tới bản Python gốc cũ | Tạo lại |
 | Không có lệnh `python` trên macOS, Linux | Lệnh là `python3` | Tạo bằng `python3`; kích hoạt xong thì có `python` |
 | Cài lỗi khi đang build gói | Phiên bản Python hoặc thiếu công cụ build | Đọc dòng lỗi đầu tiên và yêu cầu của gói |
 
@@ -197,7 +197,7 @@ Thứ hai, xem kỹ từng tên gói trước khi cài. Một tên gõ sai hoặ
 
 Thứ ba, tạo môi trường, chỉ cài những gì script cần, và chạy trên bản sao dữ liệu. Nếu chạy được, lưu danh sách gói cạnh code, kèm ghi chú ngắn về phiên bản Python đã dùng. Người sau, kể cả bạn sáu tháng nữa, sẽ không phải đoán.
 
-## Điểm cần nhớ
+## Những điều cần nhớ
 
 - Mỗi dự án một thư mục `.venv`, tạo trước lần cài đầu tiên.
 - Cài bằng `python -m pip` để biết gói vào trình thông dịch nào.

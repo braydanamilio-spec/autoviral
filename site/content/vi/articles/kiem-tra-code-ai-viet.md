@@ -6,8 +6,8 @@ order: 221
 category: workflows
 tags: review code|code với AI|kiểm thử
 tagkeys: code-review|coding
-flow: Soát phạm vi>Soát test>Soát thư viện>Đọc dòng code>Chạy thử
-glance: Đọc đầu tiên=danh sách tệp đổi|Cờ đỏ=test bị xoá|Bằng chứng=bạn tự chạy
+flow: Xem phạm vi>Xem kiểm thử>Xem thư viện>Đọc từng dòng>Tự chạy thử
+glance: Đọc đầu tiên=danh sách tệp bị đổi|Cờ đỏ=kiểm thử bị xóa|Bằng chứng=chính bạn chạy
 anchors: review code AI viết|kiểm tra code do AI tạo|có nên tin code AI|checklist review code AI
 sources: Google: What to look for in a code review|https://google.github.io/eng-practices/review/reviewer/looking-for.html;;GitHub Docs: Review AI-generated code|https://docs.github.com/en/copilot/tutorials/review-ai-generated-code;;Claude Code: Best practices|https://code.claude.com/docs/en/best-practices;;git-diff|https://git-scm.com/docs/git-diff
 related: git-for-ai-coding, claude-code, chatgpt-vs-claude-coding, prompt-injection
@@ -22,45 +22,45 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
-Công cụ AI vừa sửa vài tệp và báo rằng mọi thứ đã chạy. Trước khi tin, **hãy kiểm tra năm thứ theo thứ tự: phạm vi thay đổi, kiểm thử, thư viện mới, các dòng rủi ro, và hành vi khi bạn tự chạy**. Một mục không đạt thì dừng lại và trả về. Đừng nhận đoạn code mà bạn không giải thích được.
+Công cụ AI vừa sửa vài tệp và báo rằng mọi thứ đã chạy. Trước khi tin, **hãy kiểm tra năm thứ theo thứ tự: phạm vi thay đổi, kiểm thử, thư viện mới, các dòng rủi ro, và hành vi khi bạn tự chạy**. Chỉ cần một mục không đạt là dừng lại và trả về. Đừng nhận đoạn code mà bạn không giải thích được.
 
 Bài này nói về cách đánh giá một thay đổi, không phụ thuộc công cụ nào viết ra nó. Nếu cần đường lui trước, hãy tạo [checkpoint bằng Git](@guide:git-for-ai-coding).
 
 ## Checklist review
 
-- Các tệp bị đổi khớp với nhiệm vụ, không có phần thừa khó hiểu.
-- Không test nào bị xoá, bỏ qua hay nới lỏng.
+- Các tệp bị đổi khớp với việc được giao, không có phần thừa không rõ lý do.
+- Không bài kiểm thử nào bị xóa, bỏ qua hay nới lỏng.
 - Mỗi thư viện mới đều có thật, đúng thứ bạn cần và thật sự cần thiết.
-- Không có khoá bí mật, không tắt kiểm tra bảo mật, không nuốt lỗi âm thầm.
+- Không có khóa bí mật, không tắt kiểm tra bảo mật, không nuốt lỗi âm thầm.
 - Bạn giải thích được từng dòng thay đổi bằng lời của mình.
-- Bạn đã tự chạy test và dùng thử tính năng, kể cả với dữ liệu sai.
+- Bạn đã tự chạy kiểm thử và dùng thử tính năng, kể cả với dữ liệu sai.
 
 Thứ tự này có chủ ý. Các bước đầu làm nhanh và có thể loại một thay đổi trước khi bạn tốn công đọc kỹ.
 
-## 1. Soát phạm vi
+## 1. Xem phạm vi thay đổi
 
 ```bash
 git status --short
 git diff HEAD --stat
 ```
 
-Tệp chưa theo dõi có trong `git status` nhưng không có trong `git diff`, vì [git diff](https://git-scm.com/docs/git-diff) chỉ so các commit, vùng chờ và tệp đang theo dõi. Chạy `git add -N .` để tệp mới hiện trong diff, đọc xong thì chạy `git reset -q`. Lệnh reset này gỡ mọi thứ khỏi vùng chờ và giữ nguyên tệp của bạn. Đừng bỏ qua: khi tệp mới còn đang được đánh dấu kiểu này, `git restore --staged --worktree` và `git reset --hard` sẽ xoá nó, còn `git stash` báo lỗi. Nếu công cụ đã commit, dùng `git diff <checkpoint>..HEAD --stat`.
+Tệp chưa theo dõi có trong `git status` nhưng không có trong `git diff`, vì [git diff](https://git-scm.com/docs/git-diff) chỉ so các commit, vùng chờ và tệp đang theo dõi. Chạy `git add -N .` để tệp mới hiện trong diff, đọc xong thì chạy `git reset -q`. Lệnh reset này gỡ mọi thứ khỏi vùng chờ và giữ nguyên tệp của bạn. Đừng bỏ qua: khi tệp mới còn đang được đánh dấu kiểu này, `git restore --staged --worktree` và `git reset --hard` sẽ xóa nó, còn `git stash` báo lỗi. Nếu công cụ đã commit, dùng `git diff <checkpoint>..HEAD --stat`.
 
-Với mỗi tệp, hãy hỏi: vì sao nó phải đổi? Một lần sửa lỗi mà viết lại cấu hình, định dạng lại cả thư mục hay sửa script build thì cần hỏi lại. Thay đổi lớn và trộn nhiều việc rất khó review. Yêu cầu bỏ phần không liên quan, hoặc tách thành các commit riêng.
+Với mỗi tệp, hãy hỏi: vì sao nó phải đổi? Một lần sửa lỗi mà kéo theo viết lại cấu hình, định dạng lại cả thư mục hay sửa script build thì đáng hỏi lại. Thay đổi lớn, trộn nhiều việc rất khó review. Hãy yêu cầu bỏ phần không liên quan, hoặc tách thành các commit riêng.
 
-## 2. Soát kiểm thử trước khi soát code
+## 2. Xem kiểm thử trước khi xem code
 
-Mở phần thay đổi của test trước. [Hướng dẫn của GitHub về review code do AI tạo](https://docs.github.com/en/copilot/tutorials/review-ai-generated-code) cảnh báo riêng về test bị xoá hoặc bị bỏ qua để bản build đạt. Cũng để ý giá trị mong đợi bị sửa cho khớp kết quả sai, và mock thay luôn chính phần đang được kiểm tra.
+Mở phần thay đổi trong kiểm thử ra xem trước. [Hướng dẫn của GitHub về review code do AI tạo](https://docs.github.com/en/copilot/tutorials/review-ai-generated-code) cảnh báo riêng về kiểm thử bị xóa hoặc bị bỏ qua chỉ để bản build qua được. Hãy để ý cả giá trị mong đợi bị sửa cho khớp với kết quả sai, và mock thay thế luôn chính phần đang cần kiểm tra.
 
-[Hướng dẫn review của Google](https://google.github.io/eng-practices/review/reviewer/looking-for.html) đặt câu hỏi: nếu code hỏng thì test có thật sự thất bại không? Bạn kiểm tra trực tiếp được: bỏ phần sửa, giữ test mới rồi chạy. Test vẫn đạt nghĩa là nó không chứng minh được gì về phần sửa.
+[Hướng dẫn review của Google](https://google.github.io/eng-practices/review/reviewer/looking-for.html) đặt câu hỏi: nếu code hỏng thì kiểm thử có thật sự báo lỗi không? Bạn kiểm tra trực tiếp được: bỏ phần sửa, giữ bài kiểm thử mới rồi chạy. Nếu nó vẫn đạt, nó không chứng minh được gì về phần sửa.
 
-Test đạt chỉ cho biết các trường hợp đã viết là đạt. Nếu cùng một công cụ viết cả code lẫn test, hai bên có thể hiểu sai giống nhau. Hãy tự thêm ít nhất một trường hợp, lấy từ yêu cầu chứ không phải từ code.
+Kiểm thử đạt chỉ cho biết các trường hợp đã viết là đạt. Nếu cùng một công cụ viết cả code lẫn kiểm thử, hai bên có thể hiểu sai giống nhau. Hãy tự thêm ít nhất một trường hợp, lấy từ yêu cầu chứ không phải từ code.
 
-## 3. Soát từng thư viện mới
+## 3. Xem từng thư viện mới
 
-Xem `requirements.txt`, `pyproject.toml`, `package.json` hoặc tệp tương đương, cùng các dòng import mới. Code sinh ra có thể gọi một gói hay một hàm không tồn tại. Hướng dẫn của GitHub còn nhắc tới slopsquatting, được họ gọi là kiểu tấn công trên lý thuyết dùng gói giả hoặc độc hại. Điều đáng lo là có người đăng gói dưới đúng cái tên mà mô hình hay bịa ra.
+Xem `requirements.txt`, `pyproject.toml`, `package.json` hoặc tệp tương đương, cùng các dòng import mới. Code sinh ra có thể gọi một gói hay một hàm không tồn tại. Hướng dẫn của GitHub còn nhắc tới slopsquatting, mà họ mô tả là một kiểu tấn công còn trên lý thuyết, dùng gói giả hoặc gói độc hại. Điều đáng lo là có kẻ đăng gói đúng dưới cái tên mà mô hình hay bịa ra.
 
-Trước khi cài, tìm gói trên kho phát hành chính thức. Xác nhận chính tả, đường dẫn mã nguồn, tình trạng bảo trì và giấy phép. Có tồn tại chưa đủ, vì gói độc hại cũng tồn tại. Hỏi thêm xem thư viện chuẩn hoặc gói đang dùng có làm được không.
+Trước khi cài, hãy tìm gói trên kho phát hành chính thức. Kiểm tra chính tả, đường dẫn mã nguồn, tình trạng bảo trì và giấy phép. Gói có tồn tại thôi thì chưa đủ, vì gói độc hại cũng tồn tại. Hãy hỏi thêm: thư viện chuẩn hoặc gói đang dùng có làm được việc này không?
 
 ## 4. Quét trước, rồi đọc các dòng rủi ro
 
@@ -175,9 +175,9 @@ git reset -q
 python3 diff_scan.py ../change.diff
 ```
 
-Với dòng bị xoá, số dòng tính theo tệp cũ; dòng thêm mới thì theo tệp mới. Mục `dependency-file` ghi số 0 vì nó đánh dấu cả tệp.
+Với dòng bị xóa, số dòng tính theo tệp cũ; dòng thêm mới thì theo tệp mới. Mục `dependency-file` ghi số 0 vì nó đánh dấu cả tệp.
 
-Đây chỉ là dò mẫu chữ, không phải công cụ bảo mật. Nó bỏ sót lỗi logic, phần lớn khoá bí mật và nhiều ngôn ngữ, đôi khi còn báo nhầm. Một dòng assert được sửa vẫn hiện là `test-removed` dù bản mới ổn. **Báo cáo trống không có nghĩa là code an toàn.** Xoá tệp diff sau đó nếu nó có thể chứa dữ liệu riêng.
+Đây chỉ là dò theo mẫu chữ, không phải công cụ bảo mật. Nó bỏ sót lỗi logic, phần lớn khóa bí mật và nhiều ngôn ngữ lập trình, đôi khi còn báo nhầm dòng vô hại. Một dòng assert được sửa vẫn hiện là `test-removed` dù bản mới ổn. **Báo cáo trống không có nghĩa là code an toàn.** Xóa tệp diff sau đó nếu nó có thể chứa dữ liệu riêng.
 
 ### Đọc phần script không đánh giá được
 
@@ -186,24 +186,24 @@ Giờ hãy đọc toàn bộ diff. Với mỗi đoạn logic mới, hỏi:
 - Dữ liệu rỗng, thiếu, rất lớn hoặc cố ý phá thì sao?
 - Dữ liệu người dùng đi tới truy vấn cơ sở dữ liệu, lệnh shell, đường dẫn tệp hay trang web ở đâu?
 - Ai được phép gọi chức năng này, và kiểm tra quyền ở đâu?
-- Lệnh gọi mạng hoặc ghi tệp hỏng giữa chừng thì chuyện gì xảy ra?
-- Dự án đã có sẵn phần tương tự chưa?
+- Lệnh gọi mạng hoặc lệnh ghi tệp hỏng giữa chừng thì sao?
+- Trong dự án đã có sẵn phần tương tự chưa?
 
-Độ phức tạp cũng là một lỗi cần nêu. Hướng dẫn của Google coi code mà người đọc không hiểu nhanh được là quá phức tạp, và khuyên đừng xây cho nhu cầu chưa có. Hãy yêu cầu bản đơn giản hơn.
+Code quá phức tạp cũng là một điểm cần nêu. Hướng dẫn của Google coi code mà người đọc không hiểu nhanh được là quá phức tạp, và khuyên đừng xây cho nhu cầu chưa có. Hãy yêu cầu bản đơn giản hơn.
 
 ## 5. Tự chạy thử
 
-Chạy test trong terminal của chính bạn. Sau đó dùng tính năng như người dùng thật: trường hợp bình thường, dữ liệu rỗng, sai kiểu và thao tác lặp lại. Dùng dữ liệu thử và khoá thử, không bao giờ dùng bản thật.
+Chạy kiểm thử trong terminal của chính bạn. Sau đó dùng tính năng như người dùng thật: trường hợp bình thường, dữ liệu rỗng, sai kiểu và thao tác lặp lại. Dùng dữ liệu thử và khóa thử, không bao giờ dùng bản thật.
 
-Câu "mọi test đều đạt" chỉ là lời khẳng định. Kết quả trên màn hình của bạn mới là bằng chứng. Nếu dự án chưa có test, ghi lại các bước đã thử và kết quả để lặp lại sau lần sửa tới. Với tính năng có gọi mô hình, một bộ ví dụ cố định rất có ích, xem [đánh giá chất lượng prompt](@guide:llm-eval).
+Câu "mọi kiểm thử đều đạt" chỉ là lời khẳng định. Kết quả trên màn hình của bạn mới là bằng chứng. Nếu dự án chưa có kiểm thử, hãy ghi lại các bước đã thử và kết quả để lặp lại sau lần sửa tới. Với tính năng có gọi mô hình, một bộ ví dụ cố định rất có ích, xem [đánh giá chất lượng prompt](@guide:llm-eval).
 
-Chạy code lạ cũng có rủi ro riêng. Đọc script cài đặt và lệnh shell mới trước khi chạy, và nên dùng môi trường cách ly không có khoá thật.
+Chạy code lạ cũng có rủi ro riêng. Đọc script cài đặt và lệnh shell mới trước khi chạy, và nên dùng môi trường cách ly không có khóa thật.
 
 ## Khi nào nên bỏ thay vì sửa
 
-Trả lại hoặc làm lại từ đầu khi bạn không giải thích được, khi thay đổi lan rộng hơn nhiệm vụ, khi test bị nới lỏng không lý do, hoặc khi sửa lâu hơn viết lại. Nêu lý do cụ thể: "test số tiền âm đã bị xoá, khôi phục nó và sửa hàm".
+Trả lại hoặc làm lại từ đầu khi bạn không giải thích được thay đổi, khi nó đụng tới nhiều thứ hơn hẳn việc được giao, khi kiểm thử bị nới lỏng không lý do, hoặc khi sửa lâu hơn viết lại. Nêu lý do cụ thể, ví dụ: "bài kiểm thử số tiền âm đã bị xóa, hãy khôi phục nó và sửa hàm".
 
-Công sức nên tương xứng với rủi ro. Script dùng một lần trên dữ liệu sao chép có thể xem nhẹ tay hơn. Đăng nhập, thanh toán, phân quyền, xoá dữ liệu và chuyển đổi cơ sở dữ liệu cần người am hiểu mảng đó. Nếu bạn không phải người ấy, hãy nói rõ và nhờ người khác.
+Công sức nên tương xứng với rủi ro. Script dùng một lần trên bản sao dữ liệu thì xem nhẹ tay hơn được. Đăng nhập, thanh toán, phân quyền, xóa dữ liệu và chuyển đổi cơ sở dữ liệu cần người am hiểu mảng đó. Nếu bạn không phải người ấy, hãy nói rõ và nhờ người khác.
 
 ## Đi sâu hơn: người review thứ hai
 
@@ -217,16 +217,16 @@ Muốn chọn trợ lý, hãy chạy [cùng một bài thử lập trình](@guid
 
 ### Người mới có review được code AI không?
 
-Bạn kiểm tra được phạm vi, test bị xoá, gói mới và hành vi. Nhờ công cụ giải thích từng dòng, rồi đối chiếu với tài liệu chính thức. Với bảo mật hay tiền bạc, hãy nhờ người có kinh nghiệm.
+Bạn kiểm tra được phạm vi, kiểm thử bị xóa, gói mới và hành vi. Nhờ công cụ giải thích từng dòng, rồi đối chiếu với tài liệu chính thức. Với bảo mật hay tiền bạc, hãy nhờ người có kinh nghiệm.
 
 ### Test đạt hết đã đủ chưa?
 
-Chưa. Test chỉ bao các trường hợp đã viết vào đó. Hãy đọc chúng khẳng định điều gì, thêm trường hợp của bạn và dùng thử bằng tay.
+Chưa. Kiểm thử chỉ bao được các trường hợp đã viết vào đó. Hãy đọc chúng khẳng định điều gì, thêm trường hợp của bạn và dùng thử bằng tay.
 
 ### Có nên để AI tự review code của nó?
 
-Nó có thể bắt được một số lỗi, nhất là trong phiên mới. Hãy coi kết quả là gợi ý. Việc đó không thay thế được việc bạn tự đọc và tự chạy test.
+Nó có thể bắt được một số lỗi, nhất là trong phiên mới. Hãy coi kết quả là gợi ý. Nó không thay được việc bạn tự đọc và tự chạy kiểm thử.
 
 ### Mỗi lần nên review bao nhiêu code?
 
-Đủ ít để bạn hiểu trọn vẹn. Nếu bắt đầu lơ đãng, hãy yêu cầu thay đổi nhỏ hơn. Vài commit nhỏ dễ kiểm tra và dễ hoàn tác hơn một commit lớn.
+Đủ ít để bạn hiểu trọn vẹn. Nếu thấy mình bắt đầu đọc lướt, hãy yêu cầu thay đổi nhỏ hơn. Vài commit nhỏ dễ kiểm tra và dễ hoàn tác hơn một commit lớn.

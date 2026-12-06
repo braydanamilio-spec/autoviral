@@ -23,9 +23,9 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
-AI có biến được xấp ghi chép thành bộ flashcard đáng tin không? Được, nếu bạn coi đầu ra là bản nháp. Cách ngắn gọn để **tạo flashcard bằng AI**: chỉ đưa cho nó ghi chép của bạn, xin mỗi thẻ một ý kèm nguyên văn câu làm chỗ dựa, loại mọi thẻ có câu trích không nằm trong ghi chép, tự đọc phần còn lại, rồi rải lịch ôn ra nhiều ngày trước kỳ thi. AI giúp đỡ phải gõ. Việc nhớ vẫn là của bạn.
+AI có biến được xấp ghi chép thành bộ flashcard đáng tin không? Được, nếu bạn coi đầu ra là bản nháp. Cách ngắn gọn để **tạo flashcard bằng AI**: chỉ đưa cho nó ghi chép của bạn, xin mỗi thẻ một ý kèm nguyên văn câu làm chỗ dựa, loại mọi thẻ có câu trích không nằm trong ghi chép, tự đọc phần còn lại, rồi rải lịch ôn ra nhiều ngày trước kỳ thi. AI giúp bạn đỡ phải gõ. Còn việc nhớ thì vẫn là của bạn.
 
-Bài này chỉ nói về thẻ và lịch ôn. Chuyện trường cho phép gì và phần nào không nên để AI nghĩ thay, hãy đọc [công cụ AI cho sinh viên](@guide:ai-tools-for-students) trước.
+Bài này chỉ nói về thẻ và lịch ôn. Muốn biết trường cho phép những gì và phần nào không nên để AI nghĩ thay, hãy đọc [công cụ AI cho sinh viên](@guide:ai-tools-for-students) trước.
 
 ## Nghiên cứu nói gì về việc học bằng thẻ
 
@@ -35,7 +35,7 @@ Các nghiên cứu này nói về cách con người học. Chúng không nói v
 
 ## Bước 1: chọn nguồn nhỏ
 
-Lấy một buổi giảng hoặc một mục trong chương. Nguồn ngắn thì dễ soát, mà soát mới là phần tốn thời gian. Dùng ghi chép của bạn hoặc tài liệu bạn được phép tải lên. Xoá tên, mã sinh viên và thông tin của người khác, theo [checklist dùng AI an toàn](@res:safety). Mỗi dịch vụ xử lý dữ liệu theo chính sách riêng; của trang này nằm ở [chính sách riêng tư](@page:privacy).
+Lấy một buổi giảng hoặc một mục trong chương. Nguồn ngắn thì dễ soát, mà soát lại chính là phần tốn thời gian nhất. Dùng ghi chép của bạn hoặc tài liệu bạn được phép tải lên. Xóa tên, mã sinh viên và thông tin của người khác, theo [checklist dùng AI an toàn](@res:safety). Mỗi trang web xử lý dữ liệu cá nhân theo chính sách riêng. Chính sách của chúng tôi nằm ở trang [quyền riêng tư](@page:privacy).
 
 Nếu nguồn là một tệp PDF dài, [tóm tắt tài liệu bằng AI](@guide:ai-summarize-documents) giúp bạn chọn phần đáng học. Nhưng hãy làm thẻ từ văn bản gốc, đừng từ bản tóm tắt, để lỗi không chồng lên nhau.
 
@@ -53,13 +53,13 @@ BẮT ĐẦU GHI CHÉP
 HẾT GHI CHÉP
 ```
 
-Câu trích là phần quan trọng nhất. Nó đổi câu hỏi "cái này đúng không?" thành "câu này có trong ghi chép không, và nó có nói đúng vậy không?". Nửa đầu máy kiểm được. Nửa sau cần bạn.
+Câu trích là phần quan trọng nhất. Nhờ nó, câu hỏi "cái này có đúng không?" trở thành "câu này có trong ghi chép không, và nó có nói đúng như vậy không?". Nửa đầu thì script kiểm tra được. Nửa sau phải do bạn.
 
-Cũng có thể dùng công cụ trả lời theo nguồn. Theo [trang trợ giúp của Google](https://support.google.com/gemininotebook/answer/16958963?hl=en), Gemini Notebook (trước đây là NotebookLM) tạo được flashcard từ nguồn bạn tải lên, cho chỉnh độ khó, xoá thẻ và tải về dạng CSV. Một số nguồn bị hạn chế có thể không cho tải. Xem [hướng dẫn NotebookLM](@guide:notebooklm-guide). Bám nguồn làm giảm nguy cơ [AI bịa thông tin](@guide:hallucination), chứ không thay được việc bạn soát.
+Một cách khác là dùng công cụ chỉ trả lời dựa trên nguồn bạn đưa. Theo [trang trợ giúp của Google](https://support.google.com/gemininotebook/answer/16958963?hl=en), Gemini Notebook (trước đây là NotebookLM) tạo được flashcard từ nguồn bạn tải lên, cho chỉnh độ khó, xóa thẻ và tải về dạng CSV. Một số nguồn bị hạn chế có thể không cho tải. Xem [hướng dẫn NotebookLM](@guide:notebooklm-guide). Bám nguồn giúp giảm nguy cơ [AI bịa thông tin](@guide:hallucination), nhưng không thay được việc bạn tự soát.
 
 ## Bước 3: soát thẻ, xuất tệp, lập lịch
 
-Lưu thành `cards.py`, chạy `python3 cards.py`. Chỉ dùng thư viện chuẩn. Ghi chép và sáu thẻ nháp là **dữ liệu mẫu tôi viết tay**, không mô hình nào sinh ra. Hãy chép câu trả lời của bạn vào `DRAFT` theo bộ ba câu hỏi, đáp án, trích dẫn.
+Lưu thành `cards.py`, chạy `python3 cards.py`. Chỉ dùng thư viện chuẩn. Ghi chép và sáu thẻ nháp là **dữ liệu mẫu do chúng tôi viết tay**, không mô hình nào sinh ra. Hãy chép câu trả lời của AI vào `DRAFT` dưới dạng các bộ ba câu hỏi, đáp án, trích dẫn.
 
 ```python
 import csv
@@ -175,11 +175,11 @@ Embedding là gì?    Dãy số biểu diễn đoạn văn bản
 does not fit: []
 ```
 
-Còn lại ba thẻ. Thẻ 4 trích một câu không hề có trong ghi chép. Thẻ 5 lặp câu hỏi. Thẻ 6 nhồi quá nhiều vào một đáp án.
+Ba thẻ được giữ lại. Thẻ 4 trích một câu không hề có trong ghi chép. Thẻ 5 lặp câu hỏi. Thẻ 6 nhồi quá nhiều vào một đáp án.
 
-## Điều mã không bắt được
+## Những lỗi đoạn mã không bắt được
 
-Một thẻ có thể trích đúng nguyên văn mà vẫn sai: câu trích không đỡ được đáp án, câu hỏi mơ hồ, hoặc chính ghi chép của bạn chép nhầm. Hãy đọc từng thẻ được giữ và tự hỏi:
+Một thẻ có thể trích đúng nguyên văn mà vẫn sai: câu trích không chứng minh được đáp án, câu hỏi mơ hồ, hoặc chính ghi chép của bạn chép nhầm. Hãy đọc từng thẻ được giữ và tự hỏi:
 
 - Câu trích có thật sự trả lời câu hỏi này không?
 - Có đúng một đáp án hợp lý không?
@@ -195,21 +195,21 @@ Một thẻ có thể trích đúng nguyên văn mà vẫn sai: câu trích khô
 
 ## Bước 4: nhập vào ứng dụng thẻ
 
-Đầu ra của mã là văn bản ngăn cách bằng tab, mở đầu bằng hai dòng khai báo. Để ghi ra đĩa, lưu kết quả `to_anki(good)` với mã hoá UTF-8, ví dụ `open("cards.txt", "w", encoding="utf-8").write(to_anki(good))`. UTF-8 giữ nguyên dấu tiếng Việt.
+Đoạn mã in ra văn bản ngăn cách bằng tab, mở đầu bằng hai dòng khai báo. Để ghi ra đĩa, lưu kết quả `to_anki(good)` với mã hóa UTF-8, ví dụ `open("cards.txt", "w", encoding="utf-8").write(to_anki(good))`. UTF-8 giữ nguyên dấu tiếng Việt.
 
-[Sổ tay Anki về nhập tệp văn bản](https://docs.ankiweb.net/importing/text-files.html) yêu cầu tệp văn bản thuần mã UTF-8, và mô tả các dòng khai báo như `#separator`, `#html` cho Anki 2.1.54 trở lên. Sổ tay cũng cho biết Anki dùng trường đầu tiên để tìm trùng lặp, và mặc định sẽ cập nhật ghi chú trùng cùng loại. Hãy xem các tuỳ chọn trước khi xác nhận, nhất là khi bạn đã có sẵn bộ thẻ.
+[Sổ tay Anki về nhập tệp văn bản](https://docs.ankiweb.net/importing/text-files.html) yêu cầu tệp văn bản thuần mã UTF-8, và mô tả các dòng khai báo như `#separator`, `#html` cho Anki 2.1.54 trở lên. Sổ tay cũng cho biết Anki dùng trường đầu tiên để phát hiện thẻ trùng, và mặc định sẽ cập nhật ghi chú trùng có cùng loại. Hãy xem các tùy chọn trước khi xác nhận, nhất là khi bạn đã có sẵn bộ thẻ.
 
-Dùng giấy cũng được: một mặt câu hỏi, một mặt đáp án.
+Dùng giấy cũng được: một mặt ghi câu hỏi, mặt kia ghi đáp án.
 
 ## Bước 5: lập kế hoạch ôn tập
 
-Hàm `plan` cho mỗi chủ đề bốn vòng. Vòng sau cách vòng trước ít nhất 1, rồi 3, rồi 7 ngày, mỗi ngày tối đa ba mục. **Các khoảng cách này là ví dụ tôi chọn, không phải kết quả nghiên cứu.** Bạn chỉnh theo lịch của mình. Điều các nguồn ở trên ủng hộ là việc ôn được rải ra và có tự nhớ lại.
+Hàm `plan` cho mỗi chủ đề bốn vòng. Vòng sau cách vòng trước ít nhất 1, rồi 3, rồi 7 ngày, mỗi ngày tối đa ba mục. **Các khoảng cách này là ví dụ do chúng tôi chọn, không phải kết quả nghiên cứu.** Hãy chỉnh cho hợp lịch của bạn. Điều các nguồn ở trên thật sự ủng hộ là: rải việc ôn ra nhiều ngày và mỗi lần ôn đều phải tự nhớ lại.
 
-Nếu ngày thi quá gần, hàm liệt kê phần không xếp được thay vì giấu đi. Lúc đó bạn chọn: bớt chủ đề, bớt vòng, hoặc tăng số mục mỗi ngày. Hàm xếp theo thứ tự danh sách, nên đặt chủ đề khó hoặc nhiều điểm lên đầu.
+Nếu ngày thi quá gần, hàm liệt kê phần không xếp được thay vì giấu đi. Lúc đó bạn chọn: bớt chủ đề, bớt vòng, hoặc tăng số mục mỗi ngày. Hàm xếp lịch theo thứ tự trong danh sách, nên hãy đặt chủ đề khó hoặc chiếm nhiều điểm lên đầu.
 
-Nếu ứng dụng của bạn đã có bộ lập lịch ngắt quãng, để nó lo từng thẻ. Lịch này chỉ dùng cho bài mới và đề cũ.
+Nếu ứng dụng của bạn đã có sẵn bộ lập lịch ôn ngắt quãng, hãy để nó lo thời điểm ôn từng thẻ. Chỉ dùng lịch này cho bài mới và đề thi cũ.
 
-Bạn cũng có thể nhờ trợ lý phác kế hoạch, nhưng hãy đưa dữ kiện rồi tự cộng lại:
+Bạn cũng có thể nhờ trợ lý AI phác kế hoạch, nhưng hãy đưa dữ kiện cụ thể rồi tự kiểm tra lại phép tính:
 
 ```text
 Ngày thi: <ngày>. Ngày học được và số phút: <danh sách>.
@@ -226,26 +226,25 @@ Nêu phần không xếp được. Không tự giả định tôi có thêm th�
 4. Thẻ gây rối thì viết lại, đừng học thuộc câu chữ của nó.
 5. Kết thúc bằng một bài tập hoặc một lần giảng lại không cần thẻ.
 
-Bước cuối cần thiết vì thẻ chỉ phủ các mẩu kiến thức nhỏ. Viết luận, chứng minh và giải bài phải được luyện đúng theo dạng của chúng.
+Bước cuối quan trọng vì thẻ chỉ phủ những mẩu kiến thức nhỏ. Viết luận, chứng minh hay giải bài tập thì phải luyện đúng dạng bài đó.
 
 ## Đi sâu hơn
 
-**Dấu và khoảng trắng.** Mã chuẩn hoá Unicode, bỏ qua hoa thường và khoảng trắng lặp trước khi so câu trích. Nó vẫn loại câu bị đổi dấu câu. Đó là chủ ý: hãy xem lại thẻ thay vì nới phép kiểm.
+**Dấu và khoảng trắng.** Mã chuẩn hóa Unicode, bỏ qua hoa thường và khoảng trắng lặp trước khi so câu trích. Nó vẫn loại câu bị đổi dấu câu. Đó là chủ ý: hãy xem lại thẻ thay vì nới lỏng phép kiểm tra.
 
-**Dấu `#` đầu dòng.** Sổ tay Anki cho biết dòng bắt đầu bằng `#` bị coi là chú thích. Câu hỏi nào mở đầu bằng ký tự đó thì viết lại trước khi xuất.
+**Dấu `#` đầu dòng.** Sổ tay Anki cho biết dòng bắt đầu bằng `#` bị coi là chú thích. Câu hỏi nào mở đầu bằng ký tự này thì viết lại trước khi xuất.
 
-**Trích dẫn quá ngắn.** Trích một chữ vẫn qua được mà chẳng chứng minh gì. Gặp nhiều thì đặt độ dài tối thiểu.
+**Trích dẫn quá ngắn.** Câu trích chỉ một chữ vẫn qua được phép kiểm tra nhưng chẳng chứng minh được gì. Nếu gặp nhiều, hãy đặt độ dài tối thiểu.
 
-**Hai chiều.** Với từ vựng, bạn có thể muốn cả thuật ngữ sang định nghĩa và ngược lại. Soát xong rồi mới thêm chiều đảo, và bảo đảm câu đảo vẫn chỉ có một đáp án.
+**Hai chiều.** Với từ vựng, bạn có thể muốn cả thuật ngữ sang định nghĩa và ngược lại. Soát xong rồi mới thêm chiều đảo, và kiểm tra để mỗi câu đảo vẫn chỉ có một đáp án.
 
 **Gắn nguồn.** Ghi số chương hoặc trang vào thẻ để sau này tìm lại đoạn gốc.
 
 **Quy định môn học.** Có môn hạn chế đưa tài liệu giảng lên dịch vụ trực tuyến. Hỏi trước khi tải lên. Cách chúng tôi ghi nhãn việc dùng AI nằm ở [trang công khai nội dung AI](@page:ai).
 
-## Điểm chính cần nhớ
-
+## Những điều cần nhớ
 - Chỉ đưa AI ghi chép của bạn và xin câu trích cho từng thẻ.
-- Dùng mã loại thẻ không có chỗ dựa, rồi tự đọc phần còn lại.
+- Dùng đoạn mã để loại thẻ không có chỗ dựa, rồi tự đọc phần còn lại.
 - Mỗi thẻ một ý, một đáp án rõ ràng.
 - Rải lịch ôn ra nhiều ngày và trả lời trước khi xem.
 - Khoảng cách giữa các vòng là thứ chỉnh được, không phải luật.
@@ -254,18 +253,18 @@ Bước cuối cần thiết vì thẻ chỉ phủ các mẩu kiến thức nh�
 
 ### Flashcard do AI làm có chính xác không?
 
-Không mặc nhiên. Nó có thể diễn đạt sai nguồn hoặc thêm điều nguồn không nói. Phép kiểm trích dẫn bắt thẻ không có nguồn, còn bạn đọc để bắt thẻ sai.
+Không phải lúc nào cũng vậy. AI có thể diễn đạt sai nguồn hoặc thêm điều nguồn không hề nói. Phép kiểm tra trích dẫn bắt được thẻ không có nguồn, còn việc bạn tự đọc sẽ bắt được thẻ sai.
 
 ### Nên làm bao nhiêu thẻ?
 
-Không có con số chung. Làm đúng số bạn soát và ôn được. Xoá thẻ hỏi chi tiết vụn mà môn học không cần.
+Không có con số chung. Hãy làm vừa đủ số thẻ bạn soát được và thật sự ôn được. Xóa những thẻ hỏi chi tiết vụn vặt mà môn học không cần.
 
 ### Có bắt buộc dùng Anki không?
 
-Không. Ứng dụng thẻ nào, bảng tính hay giấy đều được. Tệp ở đây theo định dạng nhập mà Anki công bố.
+Không. Ứng dụng flashcard nào, bảng tính hay giấy đều được. Tệp văn bản trong bài theo định dạng nhập mà Anki công bố.
 
 ### AI lập được toàn bộ kế hoạch ôn không?
 
-Nó phác được. Bạn mới biết giờ học thật và chỗ yếu của mình, nên hãy sửa, và điều chỉnh sau mỗi lần làm đề thử.
+AI phác được bản nháp. Nhưng chỉ bạn mới biết mình thật sự học được bao nhiêu giờ và yếu ở đâu, nên hãy sửa lại, và điều chỉnh tiếp sau mỗi lần làm đề thử.
 
 Việc tiếp theo: lấy mười câu từ ghi chép mới nhất và làm năm thẻ. Muốn có thêm bản in, [công cụ làm phiếu bài tập](/vi/apps/worksheet-maker/) cho bạn gõ các câu đã soát thành tài liệu.

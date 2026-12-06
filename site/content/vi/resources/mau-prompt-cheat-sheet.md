@@ -1,6 +1,6 @@
 ---
 id: prompts
-title: Mẫu prompt và mổ xẻ prompt: từ yếu đến mạnh
+title: Mẫu prompt và phân tích prompt: từ yếu đến mạnh
 description: Mổ xẻ một prompt yếu, viết lại bằng mẫu sáu dòng và bảy thói quen, rồi học cách chẩn đoán câu trả lời AI yếu bằng bảng triệu chứng và cách sửa.
 date: 2026-11-21
 updated: 2026-12-02
@@ -12,11 +12,11 @@ image: /img/resources/mau-prompt-cheat-sheet.svg
 image_alt: So sánh song song một prompt một dòng yếu và bản cải thiện, kèm bốn thay đổi quan trọng nhất.
 ---
 
-Phần lớn câu trả lời AI yếu đến từ prompt mỏng, không phải từ mô hình yếu. "Viết bài giới thiệu app mới" chỉ có vài từ, và mô hình phải tự đoán đối tượng, độ dài, giọng điệu và tính năng. Bài này mổ xẻ đúng một prompt đó, viết lại qua bốn bước và chỉ ra mỗi bước sửa được gì.
+Phần lớn câu trả lời AI kém là do prompt sơ sài, không phải do mô hình kém. "Viết bài giới thiệu app mới" chỉ có vài chữ, và mô hình phải tự đoán đối tượng, độ dài, giọng điệu lẫn tính năng. Trang này mổ xẻ đúng prompt đó, viết lại qua bốn bước và chỉ ra mỗi bước sửa được điều gì.
 
 ![Một prompt một dòng, sửa lại bằng bốn bước|Trước và sau. Prompt bên phải cấp dữ kiện, đối tượng, định dạng và lối thoát khi thiếu thông tin.](/img/resources/mau-prompt-cheat-sheet.svg)
 
-## Mổ xẻ
+## Phân tích một prompt yếu
 
 ### Trước
 
@@ -24,7 +24,7 @@ Phần lớn câu trả lời AI yếu đến từ prompt mỏng, không phải 
 Viết bài giới thiệu app mới của chúng tôi.
 ```
 
-Mô hình phải đoán: ai đọc, app làm gì, bài dài bao nhiêu, giọng nào, được nói những gì. Mô hình buộc phải đoán thường cho ra bài dài, chung chung, kèm tính năng bạn chưa từng làm. Đó là lỗi của prompt, và bạn sửa được mà không cần đổi công cụ.
+Những gì mô hình phải đoán: ai sẽ đọc, app làm được gì, bài dài bao nhiêu, dùng giọng nào, được phép nói những gì. Khi buộc phải đoán, mô hình thường viết ra một bài dài, chung chung, kèm cả những tính năng bạn chưa từng làm. Đó là lỗi của prompt, và bạn sửa được mà không cần đổi công cụ.
 
 ### Sau
 
@@ -43,18 +43,18 @@ Tiêu chuẩn chất lượng: Chỉ dùng dữ kiện ở trên. Nếu thiếu 
 cần thiết, hãy ghi KHÔNG RÕ thay vì đoán.
 ```
 
-Đây là ví dụ do chúng tôi viết cho bài này. Prompt dài khoảng 100 từ, nên tốn thêm vài trăm token so với bản một dòng. Xem [bài về token](@res:tokens) để biết cách đếm.
+Đây là ví dụ do chúng tôi tự viết cho trang này. Prompt dài khoảng 100 từ, nên tốn thêm vài trăm token so với bản một dòng. Xem [bài về token](@res:tokens) để biết cách đếm.
 
 ### Đã đổi gì và vì sao
 
 | Thay đổi | Thể hiện ở đâu | Vì sao hiệu quả |
 | --- | --- | --- |
-| Cấp dữ kiện | khối "Dữ kiện" | Mô hình không thể biết sản phẩm của bạn. Thiếu dữ kiện, nó sẽ bịa. |
-| Nêu đối tượng | "chủ cửa hàng nhỏ, không rành kỹ thuật" | Từ ngữ, độ dài và mức chi tiết theo người đọc. |
-| Định dạng và giới hạn | "90 từ, ba gạch đầu dòng" | Bạn kiểm tra kết quả được trong vài giây. |
+| Cung cấp dữ kiện | khối "Dữ kiện" | Mô hình không thể biết sản phẩm của bạn. Thiếu dữ kiện, nó sẽ tự bịa ra. |
+| Nêu rõ đối tượng | "chủ cửa hàng nhỏ, không rành kỹ thuật" | Từ ngữ, độ dài và mức chi tiết sẽ bám theo người đọc. |
+| Định dạng và giới hạn | "90 từ, ba gạch đầu dòng" | Bạn nhận được thứ có thể kiểm tra trong vài giây. |
 | Lối thoát khi thiếu dữ kiện | "ghi KHÔNG RÕ" | Mô hình có lựa chọn an toàn thay vì bịa. |
 
-Dòng vai trò là thay đổi nhỏ nhất trong danh sách. Nó giúp giọng văn đôi chút. Dữ kiện và lối thoát mới là phần làm nên khác biệt.
+Dòng vai trò là thay đổi nhỏ nhất trong danh sách, chỉ giúp giọng văn khá lên đôi chút. Dữ kiện và lối thoát mới là phần gánh phần lớn hiệu quả.
 
 ## Mẫu, từng dòng một
 
@@ -67,22 +67,22 @@ Nhiệm vụ: [việc cụ thể cần làm].
 Tiêu chuẩn chất lượng: [quy tắc cần theo; nói rõ nếu không chắc].
 ```
 
-- **Vai trò.** Là gì: mô tả ngắn mô hình nên đóng vai ai. Vì sao: nó đặt từ vựng và mức độ. Cách kiểm tra: đọc hai câu đầu của câu trả lời; có giống giọng người đó không?
-- **Mục tiêu.** Là gì: mục đích của kết quả. Vì sao: "để thông báo" và "để thuyết phục" cho ra hai bản nháp khác nhau. Cách kiểm tra: bạn có nói được trong một câu kết quả dùng để làm gì không?
-- **Ngữ cảnh.** Là gì: dữ kiện và tài liệu mà mô hình không thể biết. Vì sao: nó thay phỏng đoán bằng dữ liệu của bạn. Cách kiểm tra: đánh dấu từng nhận định trong câu trả lời và tìm nó trong ngữ cảnh.
-- **Nhiệm vụ.** Là gì: một việc duy nhất cần làm. Vì sao: nhiều việc lẫn lộn cho kết quả lẫn lộn. Cách kiểm tra: câu trả lời có làm đúng một việc không?
-- **Định dạng.** Là gì: cấu trúc, độ dài, giọng điệu. Vì sao: kết quả dễ kiểm tra và dùng lại. Cách kiểm tra: đếm từ và gạch đầu dòng.
-- **Tiêu chuẩn chất lượng.** Là gì: các quy tắc, kèm quyền nói "không rõ". Vì sao: giảm dữ kiện bịa. Cách kiểm tra: thử bỏ cố ý một dữ kiện và xem câu trả lời có ghi KHÔNG RÕ không.
+- **Vai trò:** mô tả ngắn mô hình nên đóng vai ai. Dòng này định ra vốn từ và mức độ chuyên sâu. Cách kiểm tra: đọc hai câu đầu của câu trả lời; nghe có giống giọng người đó không?
+- **Mục tiêu:** kết quả dùng để làm gì. "Để thông báo" và "để thuyết phục" sẽ cho ra hai bản nháp khác nhau. Cách kiểm tra: bạn có nói được trong một câu kết quả dùng vào việc gì không?
+- **Ngữ cảnh:** dữ kiện và tài liệu mà mô hình không thể tự biết. Phần này thay phỏng đoán bằng dữ liệu của bạn. Cách kiểm tra: đánh dấu từng nhận định trong câu trả lời và tìm nó trong phần ngữ cảnh.
+- **Nhiệm vụ:** một việc duy nhất cần làm. Giao nhiều việc lẫn lộn thì kết quả cũng lẫn lộn. Cách kiểm tra: câu trả lời có làm đúng một việc không?
+- **Định dạng:** cấu trúc, độ dài, giọng điệu. Nhờ đó kết quả dễ kiểm tra và dễ dùng lại. Cách kiểm tra: đếm số từ và số gạch đầu dòng.
+- **Tiêu chuẩn chất lượng:** các quy tắc, kèm quyền được nói "không rõ". Dòng này giúp giảm dữ kiện bịa. Cách kiểm tra: cố ý bỏ đi một dữ kiện và xem câu trả lời có ghi KHÔNG RÕ không.
 
 ## Bảy thói quen
 
-1. **Nêu mục tiêu và đối tượng.** Thiếu chúng, mô hình viết cho một người vô định.
+1. **Nêu mục tiêu và đối tượng.** Thiếu hai thứ này, mô hình sẽ viết cho một người đọc chung chung không rõ là ai.
 2. **Thêm ngữ cảnh mà mô hình không thể biết.** Tên, con số, chính sách, nguồn bạn dán vào.
 3. **Mô tả chính xác định dạng và độ dài đầu ra.** "Bảng ba cột", "150 từ".
-4. **Đưa một hai ví dụ khi phong cách quan trọng.** Một câu mẫu dạy giọng điệu nhanh hơn các tính từ.
-5. **Chia việc lớn thành các bước.** Dàn ý trước, rồi bản nháp, rồi biên tập. Kiểm tra từng bước trước khi sang bước sau.
-6. **Định nghĩa thế nào là tốt.** Gồm cả "nói rõ nếu không chắc".
-7. **Chỉnh sửa bằng phản hồi cụ thể.** "Rút ngắn gạch đầu dòng thứ hai và bỏ chữ 'đột phá'" tốt hơn "thử lại". [Hướng dẫn prompt engineering](@guide:prompt-engineering-guide) đi xa hơn.
+4. **Đưa một hai ví dụ khi phong cách là quan trọng.** Một câu mẫu dạy giọng điệu nhanh hơn cả tràng tính từ.
+5. **Chia việc lớn thành nhiều bước.** Dàn ý trước, rồi bản nháp, rồi biên tập. Kiểm tra từng bước trước khi sang bước sau.
+6. **Định nghĩa thế nào là tốt.** Kể cả câu "nói rõ nếu không chắc".
+7. **Chỉnh sửa bằng phản hồi cụ thể.** "Rút ngắn gạch đầu dòng thứ hai và bỏ chữ 'đột phá'" tốt hơn "thử lại". [Hướng dẫn prompt engineering](@guide:prompt-engineering-guide) đi sâu hơn vào phần này.
 
 ## Chẩn đoán câu trả lời yếu
 
@@ -92,33 +92,33 @@ Tiêu chuẩn chất lượng: [quy tắc cần theo; nói rõ nếu không ch�
 | Sai định dạng | Chỉ rõ cấu trúc và độ dài |
 | Quá dài | Đặt số từ hoặc số mục |
 | Bịa dữ kiện | Cung cấp văn bản nguồn; cho phép trả lời "không rõ" |
-| Bỏ qua một quy tắc | Đặt nó ở cuối, ngắn và rõ ràng |
-| Không nhất quán | Thêm ví dụ và checklist |
+| Bỏ qua một quy tắc | Đặt quy tắc đó ở cuối, viết ngắn và rõ ràng |
+| Không nhất quán | Thêm một ví dụ và một checklist |
 
 ## Lỗi thường gặp
 
-- Dán một tài liệu dài rồi hỏi điều mơ hồ về nó.
-- Đưa năm mục tiêu trong một prompt.
+- Dán một tài liệu dài rồi hỏi một câu mơ hồ về nó.
+- Nhồi năm mục tiêu vào một prompt.
 - Mô tả phong cách chỉ bằng tính từ ("chuyên nghiệp nhưng vui") mà không có ví dụ.
-- Hỏi dữ kiện mà mô hình không thể biết rồi tin câu trả lời.
-- Thử lại cùng một prompt nhiều lần thay vì sửa nó.
-- Coi một lần may mắn là bằng chứng. Hãy chạy prompt vài lần trước khi dựa vào nó.
+- Hỏi những dữ kiện mà mô hình không thể biết rồi tin luôn câu trả lời.
+- Thử đi thử lại cùng một prompt thay vì sửa nó.
+- Coi một lần trả lời may mắn là bằng chứng. Hãy chạy prompt vài lần trước khi dựa vào nó.
 
-## Đào sâu cho người có kinh nghiệm
+## Đi sâu hơn
 
-**Thứ tự có ý nghĩa.** Đặt văn bản nguồn dài trước và câu hỏi sau thường hiệu quả hơn chiều ngược lại. [Tổng quan prompt engineering của Anthropic](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview) là tài liệu gốc cho các kỹ thuật như chỉ dẫn rõ ràng, ví dụ và thẻ có cấu trúc.
+**Thứ tự có ý nghĩa.** Đặt văn bản nguồn dài lên trước và câu hỏi ở sau thường hiệu quả hơn làm ngược lại. [Tổng quan prompt engineering của Anthropic](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview) là tài liệu gốc cho các kỹ thuật như chỉ dẫn rõ ràng, ví dụ và thẻ có cấu trúc.
 
 **Chỉ dẫn dùng lại nên nằm trong system prompt.** Nếu lần nào bạn cũng dán cùng vai trò và quy tắc, hãy chuyển chúng vào system prompt. Xem [system prompt giải thích](@guide:system-prompts). Phần văn bản ổn định cũng có thể được cache; xem [prompt caching](@guide:caching).
 
-**Kiểm thử prompt như kiểm thử mã.** Giữ năm đầu vào thật và kết quả bạn mong đợi. Chạy lại sau mỗi lần sửa prompt. Một thay đổi sửa được ca này có thể làm hỏng ca khác, và bạn chỉ thấy điều đó với bộ kiểm thử cố định.
+**Kiểm thử prompt như kiểm thử mã.** Giữ năm đầu vào thật cùng kết quả bạn mong đợi, và chạy lại sau mỗi lần sửa prompt. Một thay đổi sửa được trường hợp này có thể làm hỏng trường hợp khác, và bạn chỉ thấy điều đó khi có một bộ kiểm thử cố định.
 
-**Khi lời khuyên này không áp dụng.** Câu hỏi thực tế ngắn không cần mẫu. Với "lỗi này nghĩa là gì?", một câu bình thường là đủ. Quy định quá chặt cũng có thể làm kết quả cứng, nên hãy bỏ những dòng không giúp ích.
+**Khi nào lời khuyên này không áp dụng.** Câu hỏi tra cứu ngắn không cần mẫu. Với câu kiểu "lỗi này nghĩa là gì?", một câu hỏi bình thường là đủ. Quy định quá chi tiết cũng có thể khiến kết quả cứng nhắc, nên hãy bỏ những dòng không giúp ích.
 
 ## Câu hỏi thường gặp
 
 ### Lần nào cũng cần dòng vai trò không?
 
-Không. Nó thường giúp giọng văn, nhưng dữ kiện, định dạng và lối thoát khi thiếu thông tin thường quan trọng hơn.
+Không. Dòng này thường giúp giọng văn tốt hơn, nhưng dữ kiện, định dạng và lối thoát khi thiếu thông tin thường quan trọng hơn.
 
 ### Prompt nên dài bao nhiêu?
 
@@ -126,15 +126,15 @@ Không. Nó thường giúp giọng văn, nhưng dữ kiện, định dạng và
 
 ### Vì sao mô hình vẫn thêm dữ kiện tôi không đưa?
 
-Mặc định mô hình lấp chỗ trống. Hãy ghi "chỉ dùng dữ kiện ở trên" và cho phép KHÔNG RÕ. Rồi tự kiểm chứng các nhận định quan trọng. [Bài về ảo giác AI](@guide:hallucination) giải thích vì sao điều này xảy ra.
+Theo mặc định, mô hình sẽ tự lấp chỗ trống. Hãy ghi "chỉ dùng dữ kiện ở trên" và cho phép trả lời KHÔNG RÕ. Sau đó tự kiểm chứng các nhận định quan trọng. [Bài về hiện tượng AI bịa thông tin](@guide:hallucination) giải thích vì sao điều này xảy ra.
 
 ### Có dùng cùng một mẫu cho mọi công cụ AI được không?
 
-Được, vì nó là văn bản thuần. Các công cụ xử lý đầu vào dài và chỉ dẫn hơi khác nhau, nên hãy thử với một ví dụ thật.
+Được, vì mẫu chỉ là văn bản thuần. Mỗi công cụ xử lý đầu vào dài và chỉ dẫn hơi khác nhau, nên hãy thử với một ví dụ thật.
 
 ### Dán dữ liệu công ty vào prompt có an toàn không?
 
-Không phải lúc nào cũng vậy. Hãy kiểm tra công cụ dùng cuộc trò chuyện của bạn thế nào trước khi dán thông tin riêng tư. [Hướng dẫn an toàn](@guide:safety) nói về những điều cơ bản.
+Không phải lúc nào cũng an toàn. Hãy kiểm tra công cụ dùng các cuộc trò chuyện của bạn thế nào trước khi dán bất kỳ thông tin riêng tư nào. [Hướng dẫn an toàn](@guide:safety) nói về những điều cơ bản.
 
 ## Nguồn
 
@@ -151,9 +151,9 @@ Kiểm tra lần cuối: 2026-12-02.
 - [Hướng dẫn prompt engineering](@guide:prompt-engineering-guide)
 - [System prompt giải thích](@guide:system-prompts)
 - [Token: lầm tưởng và cách đếm](@res:tokens)
-- [Ảo giác AI là gì](@guide:hallucination)
+- [AI bịa thông tin là gì](@guide:hallucination)
 
-## Checklist in được {#print}
+## Checklist để in {#print}
 
 ### Mẫu điền vào
 

@@ -13,7 +13,7 @@ anchors: chuyển video ngang sang dọc|đổi 16:9 sang 9:16|làm Shorts từ 
 sources: YouTube Help: three-minute Shorts|https://support.google.com/youtube/answer/15424877;;YouTube Help: get started with Shorts|https://support.google.com/youtube/answer/10059070;;TikTok Ads: auction in-feed ad specifications|https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads;;Instagram Platform: IG User Media (Reels specifications)|https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media;;FFmpeg filters: crop, scale, pad, overlay, boxblur|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html
 related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, srt-subtitles, audio-loudness
 level: Cơ bản
-value: Bảng quyết định cắt cúp, nền mờ hay dựng lại, lệnh FFmpeg đã chạy thử, và đoạn mã tính khung cắt cùng phần hình bị mất.
+value: Bảng giúp chọn cắt cúp, nền mờ hay dựng lại, các lệnh FFmpeg đã chạy thử, và đoạn mã tính khung cắt cùng phần hình bị mất.
 format: decision-tree
 opening: generic-you-situation
 date: 2027-02-04
@@ -23,59 +23,59 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
-Bạn có một video ngang ưng ý và muốn xem dọc trên điện thoại. Có hai cách miễn phí: **cắt cúp** theo khung 9:16 nếu chủ thể ở yên một vùng, hoặc **giữ trọn hình** trên nền mờ nếu phần rìa quan trọng. [Công cụ cắt video dọc](/vi/apps/vertical-clipper/) làm được cả hai ngay trong trình duyệt mà không tải file lên; FFmpeg làm cả hai bằng dòng lệnh. Kích thước đầu ra hay dùng là 1080 x 1920.
+Bạn có một video ngang ưng ý và muốn đưa lên điện thoại ở dạng dọc. Có hai cách miễn phí: **cắt cúp** theo khung 9:16 nếu chủ thể chỉ ở yên một vùng, hoặc **giữ trọn hình** trên nền mờ nếu phần rìa cũng quan trọng. [Công cụ cắt video dọc](/vi/apps/vertical-clipper/) làm được cả hai ngay trong trình duyệt mà không tải tệp lên; còn FFmpeg làm cả hai bằng dòng lệnh. Kích thước đầu ra hay dùng là 1080 x 1920.
 
 ## Chọn kiểu khung trước
 
-Đổi sang khung dọc không phải chỉ là đổi kích cỡ. Giữ nguyên chiều cao khung 16:9 rồi cắt thành 9:16 thì chỉ còn khoảng 31,6% bề ngang. Hãy quyết định mình chịu mất gì.
+Đổi sang khung dọc không đơn giản là đổi kích thước. Nếu giữ nguyên chiều cao khung 16:9 rồi cắt thành 9:16, bạn chỉ giữ lại khoảng 31,6% bề ngang. Hãy quyết định trước bạn chấp nhận mất phần nào.
 
 | Cảnh quay của bạn | Nên dùng | Lý do |
 | --- | --- | --- |
 | Một người, ít di chuyển | Cắt cúp | Khuôn mặt lấp đầy màn hình |
-| Người nói đi giữa hai vị trí | Cắt cúp, chia thành nhiều clip | Mỗi clip đặt vị trí riêng |
+| Người nói đi lại giữa hai vị trí | Cắt cúp, chia thành nhiều clip | Mỗi clip có vị trí khung riêng |
 | Quay màn hình, slide, biểu đồ | Giữ trọn hình, nền mờ | Cắt sẽ mất chữ |
-| Hai người đứng xa nhau | Giữ trọn hình, hoặc tách clip theo người | Một cửa sổ hẹp không chứa đủ |
-| Chữ nhỏ bắt buộc phải đọc | Quay lại hoặc dựng lại theo khung dọc | Chữ thu nhỏ có thể không đọc nổi |
+| Hai người đứng xa nhau | Giữ trọn hình, hoặc tách clip theo từng người | Một khung hẹp không chứa đủ cả hai |
+| Chữ nhỏ mà người xem bắt buộc phải đọc | Quay lại hoặc dựng lại theo khung dọc | Chữ bị thu nhỏ có thể không đọc nổi trên điện thoại |
 
-Đường quyết định nhanh:
+Cách quyết định nhanh:
 
-1. Dừng ở vài thời điểm. Hình dung một cửa sổ hẹp bằng một phần ba bề ngang.
-2. Mọi thứ quan trọng có nằm trong một vị trí cửa sổ không? Cắt cúp.
-3. Chỉ vừa khi cửa sổ nhảy ở vài thời điểm? Chia video tại đó.
-4. Còn lại thì giữ trọn hình, dùng khoảng trống cho tiêu đề hoặc phụ đề.
+1. Dừng video ở vài thời điểm. Vẽ (hoặc hình dung) một khung hẹp rộng bằng một phần ba bề ngang.
+2. Mọi thứ quan trọng đều nằm gọn trong khung ở một vị trí cố định? Hãy cắt cúp.
+3. Chỉ vừa nếu khung phải nhảy sang chỗ khác ở vài thời điểm? Hãy chia video tại những thời điểm đó.
+4. Nếu không, hãy giữ trọn hình và dùng khoảng trống cho tiêu đề hoặc phụ đề.
 
 ## Nền tảng nói gì
 
-Kiểm tra ngày 2026-12-05, và các trang này có thể thay đổi:
+Chúng tôi kiểm tra ngày 2026-12-05; các trang này có thể thay đổi:
 
-- **YouTube:** [trang trợ giúp Shorts](https://support.google.com/youtube/answer/15424877) cho biết video tải lên sau các mốc ngày nêu ở đó, tỉ lệ **vuông hoặc dọc**, dài tối đa **ba phút**, được xếp là Shorts. Một [trang khác](https://support.google.com/youtube/answer/10059070) ghi độ phân giải tối đa của Shorts là 1080p.
-- **Quảng cáo TikTok:** [thông số quảng cáo in-feed đấu giá](https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads) khuyến nghị dọc 9:16, tối thiểu 540 x 960 với quảng cáo không phải Spark. Đây là thông số quảng cáo, không phải quy định cho bài đăng thường.
-- **Instagram Reels qua API:** [tài liệu đăng bài](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media) khuyến nghị 9:16 để không bị cắt hay thừa khoảng trống, tốc độ 23 đến 60 FPS. Đăng trong ứng dụng có thể có giới hạn khác.
+- **YouTube:** [trang trợ giúp Shorts](https://support.google.com/youtube/answer/15424877) cho biết video tải lên sau các mốc ngày nêu trong trang, có tỉ lệ **vuông hoặc dọc** và dài tối đa **ba phút**, sẽ được xếp vào Shorts. Một [trang khác](https://support.google.com/youtube/answer/10059070) ghi độ phân giải tối đa của Shorts là 1080p.
+- **Quảng cáo TikTok:** [thông số quảng cáo in-feed đấu giá](https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads) khuyến nghị khung dọc 9:16, tối thiểu 540 x 960 với quảng cáo không phải Spark. Đây là thông số cho quảng cáo, không phải quy định cho bài đăng thông thường.
+- **Instagram Reels qua API:** [tài liệu đăng bài](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media) khuyến nghị 9:16 để hình không bị cắt hay thừa khoảng trống, tốc độ khung hình từ 23 đến 60 FPS. Đăng trực tiếp trong ứng dụng có thể theo giới hạn khác.
 
-Chúng tôi không đưa số pixel "vùng an toàn". Nút bấm và chú thích che màn hình mỗi ứng dụng một khác, nên hãy xem thử trên điện thoại thật.
+Chúng tôi không đưa ra số pixel cho "vùng an toàn". Nút bấm và chú thích che màn hình ở những chỗ khác nhau tùy ứng dụng và định dạng, nên hãy xem thử trên điện thoại thật.
 
 ## Cách 1: làm trong trình duyệt
 
-1. Mở [Cắt video dọc](/vi/apps/vertical-clipper/) và chọn file video trên máy. Công cụ không nhận link YouTube hay mạng xã hội.
-2. Đặt **Bắt đầu** và **Kết thúc** cho clip. Mặc định là 30 giây đầu; tối đa 20 clip.
+1. Mở [Cắt video dọc](/vi/apps/vertical-clipper/) và chọn một tệp video trên máy. Công cụ không nhận đường link YouTube hay bài đăng mạng xã hội.
+2. Đặt **Bắt đầu** và **Kết thúc** cho clip. Mặc định là 30 giây đầu; bạn có thể tạo tối đa 20 clip.
 3. Ở mục **Căn khung**, chọn **Cắt cho đầy khung** rồi chỉnh vị trí ngang, vị trí dọc, phóng to (tối đa 4 lần), hoặc chọn **Giữ trọn hình, nền mờ**.
-4. Có thể gắn file SRT hoặc WebVTT. Thời gian phụ đề tính từ đầu clip, nên dùng độ lệch nếu file của bạn tính theo cả video.
+4. Nếu muốn, gắn thêm tệp SRT hoặc WebVTT. Thời gian phụ đề được tính từ đầu clip, nên hãy dùng ô độ lệch nếu tệp của bạn tính thời gian theo cả video.
 5. Chọn kích thước 720 x 1280 (mặc định) hoặc 1080 x 1920, rồi bấm **Xuất clip này** hoặc **Xuất tất cả**.
-6. Tải về và xem lại từng file.
+6. Tải về và xem lại từng tệp.
 
-Cần biết trước:
+Những điều cần biết trước:
 
-- xuất theo **thời gian thực**: clip một phút mất khoảng một phút, thẻ trình duyệt phải luôn hiển thị;
-- vị trí cắt cố định cho mỗi clip, không tự bám theo khuôn mặt;
-- video bị mã hóa lại nên giảm một phần chất lượng;
-- kết quả là MP4 hay WebM tùy trình duyệt; kiểm tra nơi đăng có nhận không;
-- khung nét đứt chỉ là gợi ý của công cụ, không phải thông số nền tảng, và không xuất vào video.
+- xuất theo **thời gian thực**: clip một phút mất khoảng một phút, và thẻ trình duyệt phải luôn hiển thị;
+- vị trí cắt cố định cho từng clip, không tự bám theo khuôn mặt;
+- video bị mã hóa lại nên chất lượng giảm đi phần nào;
+- kết quả là MP4 hay WebM tùy trình duyệt; hãy kiểm tra nơi đăng có nhận định dạng đó không;
+- khung vùng an toàn nét đứt chỉ là gợi ý ước lượng của công cụ, không phải thông số của nền tảng, và không bị xuất vào video.
 
 ## Cách 2: dùng FFmpeg
 
-Ba lệnh sau đã chạy trên FFmpeg 8.1.2 với video thử tổng hợp 1920 x 1080, lệnh nào cũng cho file 1080 x 1920. [Tài liệu bộ lọc](https://ffmpeg.org/ffmpeg-filters.html) giải thích từng bộ lọc.
+Ba lệnh sau đã được chạy trên FFmpeg 8.1.2 với một video thử tổng hợp 1920 x 1080, và lệnh nào cũng cho ra tệp 1080 x 1920. [Tài liệu bộ lọc](https://ffmpeg.org/ffmpeg-filters.html) giải thích từng bộ lọc được dùng.
 
-**Cắt giữa:**
+**Cắt phần giữa:**
 
 ```bash
 ffmpeg -i in.mp4 -vf "crop=ih*9/16:ih,scale=1080:1920,setsar=1" -c:v libx264 -c:a copy crop.mp4
@@ -93,11 +93,11 @@ ffmpeg -i in.mp4 -vf "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1
 ffmpeg -i in.mp4 -vf "split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=20:2[bg];[b]scale=1080:1920:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1" -c:v libx264 -c:a copy blur.mp4
 ```
 
-Phần hình buộc phải mã hóa lại; `-c:a copy` giữ [nguyên luồng tiếng](https://ffmpeg.org/ffmpeg.html). Nếu định dạng tiếng không nhét được vào MP4, đổi thành `-c:a aac`. Thêm `-ss 60 -t 30` trước tên file đầu ra để xuất 30 giây tính từ phút thứ nhất.
+Phần hình buộc phải mã hóa lại; còn `-c:a copy` giữ [nguyên luồng tiếng](https://ffmpeg.org/ffmpeg.html). Nếu định dạng tiếng của bạn không đưa được vào MP4, hãy đổi thành `-c:a aac`. Thêm `-ss 60 -t 30` trước tên tệp đầu ra để xuất 30 giây bắt đầu từ mốc một phút.
 
 ## Tính khung cắt khi chủ thể lệch tâm
 
-Nếu người nói đứng lệch trái, hãy ghi vị trí của họ bằng số từ 0 (mép trái) đến 1 (mép phải). Đoạn mã thư viện chuẩn này tính cửa sổ cắt và in ra lệnh. Chạy nó không cần FFmpeg và nó không mở video nào.
+Nếu người nói đứng lệch sang trái, hãy ghi vị trí của họ bằng một số từ 0 (mép trái) đến 1 (mép phải). Đoạn mã dưới đây chỉ dùng thư viện chuẩn, tính khung cắt và in ra lệnh tương ứng. Nó chạy không cần FFmpeg và không mở video nào.
 
 ```python
 def even(x):
@@ -153,39 +153,39 @@ fit 1920x1080: (1080, 606, 31.6)
 ffmpeg -i in.mp4 -vf crop=606:1080:272:0,scale=1080:1920,setsar=1 -c:v libx264 -c:a copy vertical.mp4
 ```
 
-Hãy đọc các số này như lời cảnh báo chất lượng. Cắt từ 720p phải phóng 2,67 lần, từ 1080p là 1,78 lần, còn 4K thì được thu xuống. Phóng to không thêm chi tiết. Với kiểu giữ trọn hình, bức hình chỉ chiếm 31,6% khung dọc, nên chữ trong đó rất nhỏ.
+Hãy coi các con số này là lời cảnh báo về chất lượng. Cắt từ video 720p phải phóng to 2,67 lần, từ 1080p là 1,78 lần, còn video 4K thì được thu nhỏ lại. Phóng to không tạo thêm chi tiết. Với kiểu giữ trọn hình, cả bức hình chỉ chiếm 31,6% khung dọc, nên chữ trong đó trở nên rất nhỏ.
 
-## Những bẫy cần soát
+## Những lỗi cần kiểm tra
 
-- **Phụ đề đã in cứng** trong bản gốc có thể bị cắt mất. Hãy làm từ bản sạch và thêm phụ đề sau khi đổi khung. Xem [cách tạo phụ đề SRT](@guide:srt-subtitles).
-- **Logo và bảng tên** ở rìa sẽ mất hoặc còn một nửa.
-- **Chuyển động nhanh** có thể ra khỏi khung. Xem trọn clip, đừng chỉ nhìn ảnh bìa.
-- **Âm thanh** không tự tốt lên khi đổi khung. Kiểm tra theo [bài về độ lớn âm thanh](@guide:audio-loudness).
+- **Phụ đề đã in cứng** vào bản gốc có thể bị cắt mất. Hãy làm từ bản gốc chưa có phụ đề và thêm phụ đề sau khi đổi khung. Xem [cách tạo phụ đề SRT](@guide:srt-subtitles).
+- **Logo và bảng tên** ở rìa sẽ biến mất hoặc chỉ còn một nửa.
+- **Chuyển động nhanh** có thể ra khỏi khung. Hãy xem hết clip, đừng chỉ nhìn ảnh bìa.
+- **Âm thanh** không tự tốt lên khi đổi khung. Hãy kiểm tra theo [bài về độ lớn âm thanh](@guide:audio-loudness).
 - **Bản quyền.** Chỉ dùng lại hình và nhạc bạn sở hữu hoặc được phép dùng.
 
-Một clip hay còn cần đoạn mở đầu hiểu được khi đứng riêng. Để lên kế hoạch, đọc [AI cho người làm YouTube](@guide:ai-for-youtube-creators), [AI làm video miễn phí](@guide:free-ai-video-tools) và [checklist quy trình AI miễn phí](@res:free-workflow). Trước khi đăng nội dung có giọng hoặc hình tổng hợp, xem [cách chúng tôi công khai nội dung AI](@page:ai).
+Một clip hay còn cần đoạn mở đầu mà người xem hiểu được ngay cả khi không xem video gốc. Để lên kế hoạch, hãy đọc [AI cho người làm YouTube](@guide:ai-for-youtube-creators), [AI làm video miễn phí](@guide:free-ai-video-tools) và [checklist quy trình AI miễn phí](@res:free-workflow). Trước khi đăng nội dung có giọng nói hoặc hình ảnh tổng hợp, xem [cách chúng tôi công khai nội dung AI](@page:ai).
 
 ## Đi sâu hơn
 
-**Vì sao dùng số chẵn.** Đoạn mã làm tròn kích thước và tọa độ xuống số chẵn, lựa chọn an toàn cho định dạng điểm ảnh 4:2:0 phổ biến. Vì thế cửa sổ rộng 606 thay vì đúng 607,5, hình bị kéo giãn rất nhẹ khi phóng lên 1080 x 1920.
+**Vì sao dùng số chẵn.** Đoạn mã làm tròn kích thước và tọa độ xuống số chẵn, một lựa chọn an toàn với định dạng điểm ảnh 4:2:0 phổ biến. Vì thế khung cắt rộng 606 pixel thay vì đúng 607,5, và hình bị kéo giãn rất nhẹ khi phóng lên 1080 x 1920.
 
-**Tỉ lệ điểm ảnh.** `setsar=1` đánh dấu điểm ảnh là vuông để trình phát không kéo méo kết quả. Trong phép thử cắt, công cụ đọc file báo tỉ lệ hiển thị 9:16.
+**Tỉ lệ điểm ảnh.** `setsar=1` đánh dấu điểm ảnh là vuông để trình phát không kéo méo kết quả. Trong phép thử cắt của chúng tôi, công cụ đọc thông tin tệp báo tỉ lệ hiển thị là 9:16.
 
-**Công cụ trên trình duyệt ghi thế nào.** Nó phát file, vẽ từng khung lên canvas và dùng MediaRecorder ghi canvas cùng âm thanh, yêu cầu 8 Mbps cho 1080p và 5 Mbps cho 720p. Mã hóa thực tế do trình duyệt quyết định.
+**Công cụ trên trình duyệt ghi thế nào.** Công cụ phát tệp của bạn, vẽ từng khung hình lên canvas rồi dùng MediaRecorder ghi canvas đó cùng âm thanh, với mức yêu cầu 8 Mbps cho 1080p và 5 Mbps cho 720p. Cách mã hóa thực tế do trình duyệt quyết định.
 
-**Chủ thể di chuyển.** Cả hai cách ở đây đều không bám theo khuôn mặt. Chia thành nhiều clip là cách thủ công thay thế. Nếu chuyển động liên tục, hãy dùng phần mềm dựng có keyframe.
+**Chủ thể di chuyển.** Cả hai cách ở đây đều không bám theo khuôn mặt. Chia thành nhiều clip là cách thay thế thủ công. Nếu chủ thể di chuyển liên tục, hãy dùng phần mềm dựng video có keyframe.
 
-**Giới hạn phép thử.** Chúng tôi chỉ kiểm kích thước đầu ra trên hình tổng hợp. Chúng tôi không so chất lượng hình, không thử file điện thoại có cờ xoay hay nguồn HDR, và không tải kết quả lên nền tảng nào.
+**Giới hạn của phép thử.** Chúng tôi chỉ kiểm tra kích thước đầu ra trên video tổng hợp. Chúng tôi không so chất lượng hình, không thử tệp quay bằng điện thoại có thông tin xoay hay nguồn HDR, và không tải kết quả lên nền tảng nào.
 
 ## Câu hỏi thường gặp
 
 ### Video vuông 1:1 có làm Shorts được không?
 
-Trang của YouTube tính cả video vuông hoặc dọc dài tối đa ba phút. Nhưng khung vuông không lấp đầy màn hình điện thoại.
+Trang của YouTube tính cả video vuông hoặc dọc dài tối đa ba phút. Nhưng khung vuông không lấp đầy màn hình dọc của điện thoại.
 
 ### Nên xuất 720 x 1280 hay 1080 x 1920?
 
-Dùng 1080 x 1920 khi nguồn đủ chi tiết và máy ghi mượt; nếu không thì thử 720 x 1280.
+Dùng 1080 x 1920 khi video gốc đủ chi tiết và máy của bạn ghi được mượt; nếu không, hãy thử 720 x 1280.
 
 ### Công cụ cắt video dọc có tải video của tôi lên không?
 
@@ -193,8 +193,8 @@ Không. Video được đọc, phát và ghi ngay trong thẻ trình duyệt.
 
 ### Xoay video 90 độ có được không?
 
-Người xem sẽ thấy mọi thứ nằm ngang. Chỉ xoay khi cảnh vốn được quay dọc mà bị lưu nằm.
+Cách đó khiến người xem thấy mọi thứ bị nằm nghiêng. Chỉ xoay khi cảnh vốn được quay dọc nhưng bị lưu thành nằm ngang.
 
 ### Có làm phụ đề mà không phải gõ tay không?
 
-[Xưởng phụ đề](/vi/apps/subtitle-studio/) tạo được bản nháp từ giọng nói ngay trong trình duyệt. Hãy đọc lại trước khi in vào hình.
+[Xưởng phụ đề](/vi/apps/subtitle-studio/) tạo được bản nháp phụ đề từ giọng nói ngay trong trình duyệt. Hãy đọc lại trước khi in phụ đề vào hình.

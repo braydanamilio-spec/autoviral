@@ -6,13 +6,13 @@ date: 2026-11-27
 updated: 2026-12-02
 verified: 2026-12-02
 format: case-study
-tags: ảo giác ai | kiểm chứng thông tin | xác minh câu trả lời ai | trích dẫn | prompt chính xác
-value: Một tình huống minh họa cho thấy cách sáu khẳng định trong một câu trả lời AI được kiểm tra, sửa hoặc bỏ, cùng các loại thông tin lúc nào cũng cần kiểm.
+tags: ai bịa thông tin | kiểm chứng thông tin | xác minh câu trả lời ai | trích dẫn | prompt chính xác
+value: Một tình huống minh họa cho thấy cách sáu khẳng định trong một câu trả lời AI được kiểm tra, sửa hoặc bỏ, cùng các loại thông tin lúc nào cũng cần kiểm tra.
 image: /img/resources/checklist-kiem-tra-thong-tin-ai.svg
 image_alt: Bảng sáu khẳng định từ một câu trả lời AI, mỗi dòng có việc đã kiểm tra và kết quả: giữ hai, sửa hai, bỏ hai.
 ---
 
-Một câu trả lời AI chứa sáu thông tin thường có khoảng hai thông tin sai hoặc không tìm thấy nguồn. Đây không phải lời hứa về một mô hình cụ thể. Đây là lý do để kiểm tra trước khi dùng. Dưới đây là một tình huống minh họa, rồi đến checklist đứng sau nó.
+Một câu trả lời AI có sáu thông tin thì thường có khoảng hai thông tin sai hoặc không tìm ra nguồn. Đây không phải nhận định về một mô hình cụ thể nào, mà là lý do để kiểm tra trước khi công bố. Dưới đây là một tình huống minh họa, tiếp theo là checklist được dùng trong tình huống đó.
 
 ![Sáu khẳng định trong một câu trả lời AI và kết quả kiểm tra|Tình huống minh họa: số liệu tự đặt, cách làm là thật.](/img/resources/checklist-kiem-tra-thong-tin-ai.svg)
 
@@ -22,7 +22,7 @@ Một câu trả lời AI chứa sáu thông tin thường có khoảng hai thô
 
 Mai có một cửa hàng bán xe đạp điện. Thứ Sáu cô họp với ngân hàng. Tối thứ Tư cô hỏi trợ lý AI: "Cho tôi tổng quan ngắn về thị trường xe đạp điện, có số liệu, một nguồn học thuật và một câu trích của chuyên gia."
 
-Vài giây sau câu trả lời hiện ra. Nhìn rất chỉn chu. Trong đó có sáu khẳng định kiểm tra được:
+Chỉ vài giây sau, câu trả lời hiện ra, trông rất chỉn chu. Trong đó có sáu khẳng định kiểm tra được:
 
 1. Thị trường xe đạp điện tăng 38% năm 2023.
 2. Một bài báo năm 2022 của "Chen và Ruiz" cho thấy xe đạp điện làm giảm số chuyến đi làm bằng ô tô.
@@ -31,7 +31,7 @@ Vài giây sau câu trả lời hiện ra. Nhìn rất chỉn chu. Trong đó c�
 5. Hãng dẫn đầu thành lập năm 2015.
 6. Pin thông thường đi được 80 km.
 
-Mai không tin vào giọng văn trôi chảy. Cô làm đúng theo checklist: đánh dấu mọi khẳng định kiểm tra được, rồi mở từng nguồn.
+Mai không tin vào giọng văn trôi chảy đó. Cô làm đúng theo checklist: đánh dấu mọi khẳng định kiểm tra được, rồi mở từng nguồn ra xem.
 
 ### Cô tìm thấy gì (khoảng 20 phút)
 
@@ -40,45 +40,45 @@ Mai không tin vào giọng văn trôi chảy. Cô làm đúng theo checklist: �
 | 1 | Tăng 38% | Tìm báo cáo thị trường gốc | Báo cáo ghi 12%. **Sửa lại.** |
 | 2 | Chen và Ruiz, 2022 | Tìm tiêu đề và tác giả trong cơ sở dữ liệu bài báo | Không có bài nào như vậy. **Bỏ.** |
 | 3 | Lời CEO | Tìm trong bản ghi bài phỏng vấn | Không có. **Bỏ.** |
-| 4 | Link báo cáo ngành | Mở ra, đọc trang tương ứng | Link chạy, nội dung khớp. **Giữ.** |
+| 4 | Link báo cáo ngành | Mở ra, đọc trang tương ứng | Link mở được, nội dung khớp với câu trả lời. **Giữ.** |
 | 5 | Thành lập năm 2015 | Xem trang chính thức của hãng | Đúng. **Giữ.** |
 | 6 | Pin 80 km | Đọc bảng thông số của nhà sản xuất | Mẫu đó ghi 60 km. **Sửa lại.** |
 
-Giữ hai, sửa hai, bỏ hai. Hãy để ý quy luật. Câu trả lời đúng ở những chỗ *chung chung* (năm thành lập, một đường link dễ tìm). Nó sai ở những chỗ *rất cụ thể và khó tra*: một tỷ lệ phần trăm, một bài báo, một câu trích.
+Giữ hai, sửa hai, bỏ hai. Hãy để ý quy luật ở đây. Câu trả lời đúng ở những chỗ *chung chung* (một năm thành lập, một đường link dễ tìm). Nó sai ở những chỗ *rất cụ thể và khó tra*: một tỷ lệ phần trăm, một bài báo, một câu trích.
 
-Mai gửi một bản tóm tắt gọn hơn với ba sự thật vững và ghi chú nguồn của từng cái. Ngân hàng hỏi về con số 12%. Báo cáo đang mở sẵn trên máy cô.
+Mai gửi đi một bản tóm tắt gọn gàng hơn, gồm ba thông tin chắc chắn, mỗi thông tin đều ghi rõ nguồn. Ngân hàng hỏi về con số 12%. Bản báo cáo đã mở sẵn trên máy cô.
 
 ## Vì sao chuyện này cứ lặp lại
 
-Mô hình ngôn ngữ viết ra những từ có khả năng xuất hiện tiếp theo cao nhất. Nó không tra cứu sự thật, trừ khi bạn cho nó công cụ tìm kiếm hoặc văn bản của bạn. Khi không biết, việc đoán trôi chảy dễ như nói điều đúng. Vì vậy câu sai nghe y hệt câu đúng. Đó là lý do ta nói: trôi chảy không có nghĩa là đúng.
+Mô hình ngôn ngữ viết ra những từ có khả năng xuất hiện tiếp theo cao nhất. Nó không tra cứu dữ kiện, trừ khi bạn cho nó công cụ tìm kiếm hoặc văn bản của chính bạn. Khi không biết, mô hình đưa ra một câu đoán trôi chảy cũng dễ như nói một điều đúng. Vì vậy câu sai nghe y hệt câu đúng. Đó là lý do chúng tôi luôn nhắc: trôi chảy không có nghĩa là đúng.
 
 ## Bước 1: trước khi hỏi
 
-Bốn thói quen này loại bỏ nhiều lỗi ngay từ đầu.
+Bốn thói quen sau chặn được nhiều lỗi ngay từ trước khi chúng xuất hiện.
 
-- **Dán văn bản nguồn** khi câu trả lời phải lấy từ một tài liệu. Mô hình sẽ tóm tắt văn bản của bạn thay vì trí nhớ của nó. Cách kiểm: hỏi "Câu nào hỗ trợ điều này?" và tự tìm câu đó.
-- **Dặn "Nếu không chắc, hãy nói rõ."** Việc này cho mô hình một lối thoát an toàn. Cách kiểm: thử với một câu hỏi bạn biết là không có đáp án; câu trả lời tốt sẽ thừa nhận.
-- **Yêu cầu không bịa nguồn, link hay câu trích.** Không chặn hết được, nhưng số mục giả giảm đi. Cách kiểm: mở từng link.
-- **Giữ nhiệm vụ hẹp.** "Tóm tắt trang này trong năm ý" an toàn hơn "kể mọi thứ về xe đạp điện." Cách kiểm: đếm số khẳng định bạn phải kiểm; càng ít càng tốt.
+- **Dán văn bản nguồn** khi câu trả lời phải lấy từ một tài liệu. Khi đó mô hình tóm tắt văn bản của bạn thay vì dựa vào trí nhớ của nó. Cách kiểm tra: hỏi "Câu nào hỗ trợ điều này?" và tự tìm câu đó.
+- **Dặn "Nếu không chắc, hãy nói rõ."** Việc này cho mô hình một lối thoát an toàn. Cách kiểm tra: thử với một câu hỏi bạn biết là không có đáp án; câu trả lời tốt sẽ thừa nhận.
+- **Yêu cầu không bịa nguồn, link hay câu trích.** Cách này không chặn được hết, nhưng số mục giả sẽ giảm. Cách kiểm tra: mở thử từng link.
+- **Giữ yêu cầu thật hẹp.** "Tóm tắt trang này trong năm ý" an toàn hơn "kể cho tôi mọi thứ về xe đạp điện." Cách kiểm tra: đếm số khẳng định bạn phải kiểm tra; càng ít càng tốt.
 
-## Bước 2: tám loại thông tin luôn phải kiểm
+## Bước 2: tám loại thông tin luôn phải kiểm tra
 
 | Loại khẳng định | Vì sao dễ sai | Cách xác minh |
 | --- | --- | --- |
-| Tên, chức danh, vai trò | Người đổi vai trò; tên bị lẫn | Website chính thức hoặc danh bạ đáng tin |
-| Con số và thống kê | Con số nghe hợp lý rất dễ bịa | Báo cáo hoặc bộ dữ liệu gốc |
+| Tên, chức danh, vai trò | Người ta đổi vị trí; tên dễ bị lẫn | Website chính thức hoặc danh bạ đáng tin |
+| Con số và thống kê | Con số nghe hợp lý rất dễ bịa ra | Báo cáo hoặc bộ dữ liệu gốc |
 | Ngày tháng và sự kiện gần đây | Dữ liệu huấn luyện có mốc dừng | Tin tức đáng tin hoặc thông báo chính thức |
 | Trích dẫn và bài báo | Tiêu đề có thể ghép từ những từ có thật | Tìm tiêu đề và tác giả trong thư viện hoặc cơ sở dữ liệu |
 | Link | Địa chỉ nhìn đúng nhưng không dẫn đến đâu | Mở ra và đọc đúng đoạn liên quan |
 | Câu trích | Mô hình diễn đạt lại rồi thêm dấu ngoặc kép | Tìm văn bản gốc |
-| Code, lệnh, cài đặt | Tùy chọn đổi theo phiên bản | Tài liệu chính thức và chạy thử |
+| Mã, lệnh, cài đặt | Tùy chọn đổi theo phiên bản | Tài liệu chính thức và chạy thử |
 | Vấn đề pháp lý, y tế, tài chính | Quy định phụ thuộc nơi và người | Chuyên gia có chuyên môn hoặc nguồn chính thức |
 
 ## Bước 3: sau khi có câu trả lời
 
 Làm theo thứ tự này. Mai cũng làm như vậy.
 
-1. **Đánh dấu mọi khẳng định kiểm tra được.** Nếu bạn không nói được điều gì sẽ chứng minh nó sai, đó là ý kiến chứ không phải sự thật.
+1. **Đánh dấu mọi khẳng định kiểm tra được.** Nếu bạn không nói được điều gì sẽ chứng minh nó sai, đó là ý kiến chứ không phải dữ kiện.
 2. **Mở từng nguồn và xác nhận nguồn nói đúng điều câu trả lời khẳng định.** Nguồn thật vẫn có thể bị trích sai.
 3. **Đối chiếu ý quan trọng với một nguồn thứ hai, độc lập.** Hai trang sao chép nhau chỉ là một nguồn.
 4. **Với câu trả lời dựa trên tài liệu, hỏi "Đoạn nào trong văn bản của tôi hỗ trợ điều này?"** Rồi tự tìm đoạn đó.
@@ -89,32 +89,32 @@ Làm theo thứ tự này. Mai cũng làm như vậy.
 
 ## Lỗi thường gặp
 
-- **Chỉ kiểm cái nhìn lạ.** Ảo giác thường trông rất bình thường.
-- **Hỏi chính mô hình đó "bạn chắc không?"** Nó có thể đồng ý hoặc đổi ý mà không có bằng chứng mới. Hãy dùng nguồn bên ngoài.
-- **Tin một nguồn vì nó tồn tại.** Hãy đọc trang đó; nhiều khẳng định sai trích dẫn tài liệu có thật.
-- **Bỏ qua kiểm tra vì công cụ có tìm kiếm web.** Tìm kiếm giúp ích, nhưng phần tóm tắt những gì nó tìm được vẫn có thể sai.
+- **Chỉ kiểm tra những khẳng định trông lạ.** Thông tin bịa thường trông rất bình thường.
+- **Hỏi lại chính mô hình đó "bạn chắc không?"** Nó có thể đồng ý hoặc đổi ý mà chẳng có bằng chứng mới nào. Hãy dùng nguồn bên ngoài.
+- **Tin một nguồn chỉ vì nguồn đó có thật.** Hãy đọc trang đó; nhiều khẳng định sai vẫn trích dẫn tài liệu có thật.
+- **Bỏ qua bước kiểm tra vì công cụ có tìm kiếm web.** Tìm kiếm có giúp ích, nhưng phần tóm tắt những gì nó tìm được vẫn có thể sai.
 
-## Đào sâu cho người có kinh nghiệm
+## Đi sâu hơn
 
-Giới nghiên cứu chia ảo giác thành hai nhóm lớn: đầu ra mâu thuẫn với nguồn được cung cấp, và đầu ra không có nguồn nào hỗ trợ được. Cách sửa đầu tiên khác nhau. Với nhóm thứ nhất, siết chặt ngữ cảnh và chỉ dẫn. Với nhóm thứ hai, thêm truy xuất hoặc bước xác minh. Một bài khảo sát trong lĩnh vực này đưa ra cách phân loại, và OpenAI đã công bố phân tích lập luận rằng cách huấn luyện và đánh giá thưởng cho việc đoán hơn là thừa nhận không chắc, điều giúp giải thích vì sao mô hình đoán rất tự tin.
+Giới nghiên cứu chia hiện tượng bịa thông tin (hallucination) thành hai nhóm lớn: đầu ra mâu thuẫn với nguồn được cung cấp, và đầu ra không có nguồn nào chứng minh được. Cách xử lý đầu tiên cho mỗi nhóm khác nhau. Với nhóm thứ nhất, hãy siết chặt ngữ cảnh và chỉ dẫn. Với nhóm thứ hai, hãy thêm bước truy xuất hoặc bước xác minh. Một bài khảo sát trong lĩnh vực này đưa ra cách phân loại đó, còn OpenAI đã công bố một phân tích lập luận rằng cách huấn luyện và đánh giá hiện nay thưởng cho việc đoán hơn là thừa nhận không chắc chắn, phần nào giải thích vì sao mô hình đoán rất tự tin.
 
-Retrieval-augmented generation (xem [RAG cho người mới](@guide:rag)) giảm câu trả lời không có căn cứ nhưng không xóa hết: mô hình vẫn có thể bỏ qua, đọc sai hoặc tin quá mức văn bản được truy xuất. Trong hệ thống của bạn, hãy ghi lại từng khẳng định cùng nguồn và chạy một bộ câu hỏi cố định sau mỗi thay đổi.
+Sinh nội dung có truy xuất (RAG, xem [RAG cho người mới](@guide:rag)) giảm bớt câu trả lời thiếu căn cứ nhưng không xóa hết được: mô hình vẫn có thể bỏ qua, đọc sai hoặc quá tin vào văn bản được truy xuất. Trong hệ thống của bạn, hãy ghi lại từng khẳng định cùng nguồn của nó và chạy một bộ câu hỏi cố định sau mỗi lần thay đổi.
 
-**Khi nào lời khuyên này không áp dụng.** Với động não, đặt tên hay bản nháp đầu, kiểm chứng đầy đủ là phí thời gian. Hãy cân công sức theo mức rủi ro. Một câu đùa sai thì rẻ; một liều thuốc sai thì không.
+**Khi nào lời khuyên này không áp dụng.** Với việc động não, đặt tên hay viết bản nháp đầu, kiểm chứng đầy đủ chỉ tốn thời gian. Hãy cân công sức theo mức độ hệ trọng. Một câu đùa sai thì chẳng mất gì; một liều thuốc sai thì khác.
 
 ## Câu hỏi thường gặp
 
-### Có cách nào để AI ngừng ảo giác không?
+### Có cách nào khiến AI thôi bịa thông tin không?
 
-Không. Bạn có thể giảm bằng văn bản nguồn, nhiệm vụ hẹp và cho phép nó nói "tôi không biết", nhưng không loại bỏ hoàn toàn. Hãy kiểm chứng mọi thứ quan trọng.
+Không. Bạn có thể giảm bớt bằng cách đưa văn bản nguồn, giữ yêu cầu hẹp và cho phép nó nói "tôi không biết", nhưng không loại bỏ hoàn toàn được. Hãy luôn kiểm chứng những gì quan trọng.
 
 ### AI có tìm kiếm web thì trích dẫn có tính là đã xác minh không?
 
-Không. Hãy mở link và đọc đoạn tương ứng. Trích dẫn cho biết công cụ đã xem ở đâu, không cho biết phần tóm tắt có đúng.
+Không. Hãy mở link và đọc đoạn tương ứng. Trích dẫn chỉ cho biết công cụ đã xem ở đâu, không bảo đảm phần tóm tắt là đúng.
 
 ### Việc kiểm tra nên mất bao lâu?
 
-Tùy mức rủi ro. Trong tình huống trên, sáu khẳng định mất khoảng 20 phút. Một bản nháp thường có thể chỉ cần hai phút đọc lướt.
+Tùy mức độ hệ trọng. Trong tình huống trên, sáu khẳng định mất khoảng 20 phút. Một bản nháp thông thường có khi chỉ cần hai phút đọc lướt.
 
 ## Nguồn
 
@@ -127,7 +127,7 @@ Kiểm tra lần cuối: 2026-12-02.
 
 ## Xem thêm
 
-- [Ảo giác AI là gì](@guide:hallucination)
+- [AI bịa thông tin là gì](@guide:hallucination)
 - [Dùng AI an toàn](@guide:safety)
 - [RAG cho người mới](@guide:rag)
 - [Checklist dùng AI an toàn](@res:safety)
@@ -140,7 +140,7 @@ Kiểm tra lần cuối: 2026-12-02.
 - [ ] Tôi đã dán văn bản nguồn khi câu trả lời phải lấy từ một tài liệu.
 - [ ] Tôi đã dặn mô hình: "Nếu không chắc, hãy nói rõ."
 - [ ] Tôi đã yêu cầu không bịa nguồn, link hay câu trích.
-- [ ] Tôi giữ nhiệm vụ hẹp và cụ thể.
+- [ ] Tôi giữ yêu cầu hẹp và cụ thể.
 
 ### Khẳng định rủi ro cao: luôn kiểm tra
 
@@ -152,7 +152,7 @@ Kiểm tra lần cuối: 2026-12-02.
 | Trích dẫn và bài báo | Tìm tiêu đề và tác giả trong thư viện hoặc cơ sở dữ liệu |
 | Link | Mở ra và đọc đúng đoạn liên quan |
 | Câu trích | Tìm văn bản gốc |
-| Code, lệnh, cài đặt | Tài liệu chính thức và chạy thử |
+| Mã, lệnh, cài đặt | Tài liệu chính thức và chạy thử |
 | Vấn đề pháp lý, y tế, tài chính | Chuyên gia có chuyên môn hoặc nguồn chính thức |
 
 ### Sau khi có câu trả lời
@@ -173,6 +173,6 @@ Kiểm tra lần cuối: 2026-12-02.
 - Câu trả lời đổi khi bạn hỏi lại
 - Giọng tự tin nhưng không nêu căn cứ
 
-### Ghi nhớ
+### Những điều cần nhớ
 
 Đầu ra của AI là bản nháp. Trôi chảy không có nghĩa là đúng.

@@ -9,7 +9,7 @@ AI Step Guide là trang chủ của hệ thống kênh giáo dục **AI Step by 
 
 ## Chúng tôi xuất bản gì
 
-- **Bài hướng dẫn** trên trang này, bằng 15 ngôn ngữ, về token, cửa sổ ngữ cảnh, prompt caching, cách viết prompt, RAG, AI agent và trợ lý lập trình.
+- **Bài hướng dẫn** trên trang này, bằng 15 ngôn ngữ, về token, cửa sổ ngữ cảnh, prompt caching, cách viết prompt, truy xuất (RAG), AI agent và trợ lý lập trình.
 - **Tài liệu miễn phí**: checklist và cheat-sheet in được đi kèm mỗi bài.
 - **Video ngắn** khoảng 60 giây trên YouTube và Facebook, bằng năm ngôn ngữ.
 

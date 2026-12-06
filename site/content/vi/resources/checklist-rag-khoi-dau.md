@@ -12,27 +12,27 @@ image: /img/resources/checklist-rag-khoi-dau.svg
 image_alt: Luồng từ tài liệu qua chunk, chỉ mục đến kết quả hàng đầu, kèm điểm kiểm thử 11/12 cho câu dùng đúng từ và 0/5 cho câu diễn đạt lại.
 ---
 
-Chúng tôi dựng một RAG nhỏ trên ba tài liệu ngắn rồi hỏi 17 câu. Với 12 câu dùng đúng từ trong tài liệu, đoạn đúng đứng đầu 11 lần. Với 5 câu cùng ý nhưng khác từ, đoạn đúng đứng đầu **0 lần**. Khoảng cách đó là bài học thật của RAG: dựng pipeline thì dễ, còn bộ kiểm thử mới cho bạn biết nó có chạy tốt không.
+Chúng tôi dựng một hệ thống RAG nhỏ trên ba tài liệu ngắn rồi hỏi nó 17 câu. Với 12 câu dùng lại đúng từ ngữ trong tài liệu, chunk đúng đứng đầu 11 lần. Với 5 câu cùng ý nhưng diễn đạt bằng từ khác, chunk đúng đứng đầu **0 lần**. Khoảng cách đó chính là bài học thật về RAG: dựng pipeline thì dễ, còn bộ kiểm thử mới cho bạn biết nó có chạy tốt hay không.
 
 ![Pipeline RAG nhỏ và kết quả kiểm thử|Tài liệu, chunk, chỉ mục, kết quả hàng đầu và điểm của 17 câu hỏi](/img/resources/checklist-rag-khoi-dau.svg)
 
-Đây là một mini-project. Bạn sẽ xây bộ truy xuất, viết bộ câu hỏi kiểm thử, đọc kết quả rồi quyết định sửa gì. Nếu muốn nắm khái niệm trước, hãy đọc [RAG cho người mới](@guide:rag). Nếu muốn một bài hướng dẫn đầy đủ với cuốn sổ tay mẫu, xem [hướng dẫn RAG từng bước](@guide:rag-hands-on-tutorial).
+Đây là một dự án nhỏ để thực hành. Bạn sẽ xây bộ truy xuất, viết bộ câu hỏi kiểm thử, đọc kết quả rồi quyết định cần sửa gì. Nếu muốn nắm khái niệm trước, hãy đọc [RAG cho người mới](@guide:rag). Nếu muốn một bài hướng dẫn đầy đủ với cuốn sổ tay mẫu, xem [hướng dẫn RAG từng bước](@guide:rag-hands-on-tutorial).
 
 ## Vì sao nên bắt đầu bằng bản nhỏ
 
-RAG nghĩa là: trước khi mô hình trả lời, code của bạn tìm đoạn văn liên quan nhất và đưa vào prompt. Phần lớn lỗi xảy ra ở bước tìm này, không phải ở mô hình. Bản nhỏ cho bạn nhìn thấy bước tìm hỏng, trên dữ liệu đủ nhỏ để tự đọc hết.
+RAG nghĩa là: trước khi mô hình trả lời, mã của bạn tìm đoạn văn bản liên quan nhất và đưa vào prompt. Phần lớn lỗi xảy ra ở bước tìm kiếm này, không phải ở mô hình. Bản nhỏ cho bạn tận mắt thấy bước tìm kiếm hỏng ra sao, trên lượng dữ liệu đủ nhỏ để tự đọc hết.
 
-**Bộ tài liệu của chúng tôi.** Ba checklist gốc của họ tài nguyên này (RAG, cửa sổ ngữ cảnh, prompt caching), đúng như trước khi viết lại. Sau khi tách theo tiêu đề `##` và bỏ các phần dưới 8 từ, còn **16 chunk** và khoảng 450 từ có nghĩa. Bộ này nhỏ, nhưng là văn bản thật, các chủ đề chồng lấn nhau (cả ba đều nhắc "prompt", "câu hỏi", "câu trả lời"), và chính điều đó làm việc truy xuất trở nên khó.
+**Bộ tài liệu của chúng tôi.** Ba checklist gốc trong loạt tài liệu này (RAG, cửa sổ ngữ cảnh, prompt caching), đúng như bản trước khi được viết lại. Sau khi tách theo tiêu đề `##` và bỏ các phần dưới 8 từ, còn lại **16 chunk** với khoảng 450 từ mang nội dung. Bộ này nhỏ, nhưng là văn bản thật, các chủ đề chồng lấn nhau thật (cả ba đều nhắc đến "prompt", "câu hỏi", "câu trả lời"), và chính điều đó khiến việc truy xuất trở nên khó.
 
 ## Bước 1: Quyết định có cần RAG không
 
-- **Tài liệu quá lớn để dán vào mọi prompt.** Vì sao: dán thẳng đơn giản hơn và thường tốt hơn. Kiểm tra: đếm token (khoảng 100 token cho 75 từ tiếng Anh, theo [bài hỗ trợ của OpenAI](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)). Nếu toàn bộ vừa cửa sổ của mô hình và còn chỗ cho câu trả lời, hãy dán và dừng ở đó. Xem [prompt, RAG hay fine-tuning](@guide:choose-approach).
-- **Một trường hợp nhỏ nhưng có thật.** Vì sao: "chat với mọi tài liệu của công ty" thì không kiểm thử được. Kiểm tra: bạn viết được 20 câu hỏi cho nó.
-- **Ai được xem tài liệu nào.** Vì sao: truy xuất không biết quyền truy cập nếu bạn không thêm vào. Kiểm tra: lấy hai người dùng khác quyền và chắc chắn chunk của tệp hạn chế không bao giờ lọt vào prompt của người kia.
+- **Tài liệu quá lớn để dán vào mọi prompt.** Vì sao: dán thẳng đơn giản hơn và thường cho kết quả tốt hơn. Kiểm tra: đếm token (khoảng 100 token cho 75 từ tiếng Anh, theo [bài hỗ trợ của OpenAI](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)). Nếu toàn bộ tài liệu vừa cửa sổ của mô hình mà vẫn còn chỗ cho câu trả lời, hãy dán vào và dừng ở đó. Xem [prompt, RAG hay fine-tuning](@guide:choose-approach).
+- **Một trường hợp sử dụng nhỏ nhưng có thật.** Vì sao: "chat với mọi tài liệu của công ty" thì không kiểm thử được. Kiểm tra: bạn viết được 20 câu hỏi cho trường hợp đó.
+- **Ai được xem tài liệu nào.** Vì sao: bước truy xuất bỏ qua quyền truy cập nếu bạn không tự thêm vào. Kiểm tra: lấy hai người dùng có quyền khác nhau và đảm bảo chunk từ tệp bị hạn chế không bao giờ lọt vào prompt của người kia.
 
 ## Bước 2: Chuẩn bị và chia nhỏ
 
-Làm sạch trước: bỏ menu, nội dung trùng và phiên bản cũ. Sau đó chia theo tiêu đề và đoạn văn, chồng lấn một chút nếu phần dài. Mỗi chunk giữ tên tệp và tiêu đề để câu trả lời có thể trích dẫn. Đoạn script dưới đây làm việc đó trong vài dòng.
+Làm sạch trước: bỏ menu, nội dung trùng lặp và phiên bản cũ. Sau đó chia theo tiêu đề và đoạn văn, cho chồng lấn một chút nếu phần đó dài. Mỗi chunk giữ tên tệp và tiêu đề để câu trả lời có thể trích dẫn. Đoạn script dưới đây làm việc đó chỉ trong vài dòng.
 
 ```python
 import re, math, glob, os, sys
@@ -63,15 +63,15 @@ def retrieve(question, k=3):
     return [(f, h) for f, h, _ in ranked[:k]]
 ```
 
-Chúng tôi chạy đoạn này ngày 2026-12-02 bằng Python 3. Nó chấm điểm chunk theo số từ chung, có trọng số theo độ hiếm (kiểu TF-IDF). Nó **không dùng embedding**, tức là bộ truy xuất theo từ khóa. Đây là cố ý: đó là mốc mà một mô hình embedding phải vượt qua. Script xử lý văn bản tiếng Anh; với tiếng Việt, bạn cần bộ tách từ phù hợp hoặc chuyển thẳng sang embedding.
+Chúng tôi chạy đoạn mã này ngày 2026-12-02 bằng Python 3. Nó chấm điểm chunk theo các từ chung với câu hỏi, có trọng số theo độ hiếm của từ (kiểu TF-IDF). Nó **không dùng embedding**, tức là một bộ truy xuất theo từ khóa. Điều này là cố ý: đây là mốc mà một mô hình embedding phải vượt qua. Script xử lý văn bản tiếng Anh; với tiếng Việt, bạn cần bộ tách từ phù hợp hoặc chuyển thẳng sang embedding.
 
 ## Bước 3: Embed và lưu (bản thật)
 
-Trong RAG thật, bạn thay `score` bằng cách này: embed từng chunk một lần bằng một mô hình embedding, lưu vector vào chỉ mục, embed mỗi câu hỏi bằng **đúng mô hình đó** rồi lấy các chunk gần nhất. Trộn hai mô hình thì khoảng cách vô nghĩa. Kiểm tra: lưu tên mô hình cạnh chỉ mục và từ chối truy vấn bằng mô hình khác.
+Trong một hệ thống RAG chạy thật, bạn thay `score` bằng cách sau: embed từng chunk một lần bằng một mô hình embedding, lưu các vector vào chỉ mục, embed mỗi câu hỏi bằng **đúng mô hình đó** rồi lấy các chunk gần nhất. Trộn hai mô hình thì khoảng cách giữa các vector sẽ vô nghĩa. Kiểm tra: lưu tên mô hình cạnh chỉ mục và từ chối mọi truy vấn dùng mô hình khác.
 
 ## Bước 4: Trả lời từ các đoạn tìm được
 
-Gửi 3 đến 5 chunk hàng đầu cho mô hình cùng chỉ dẫn chặt. Dùng tìm kiếm lai (từ khóa cộng vector) nếu các thuật ngữ chính xác như mã sản phẩm quan trọng. Prompt:
+Gửi 3 đến 5 chunk đứng đầu cho mô hình kèm chỉ dẫn chặt chẽ. Dùng tìm kiếm lai (từ khóa cộng vector) nếu các thuật ngữ chính xác như mã sản phẩm là quan trọng. Prompt:
 
 ```text
 Hãy trả lời câu hỏi chỉ dựa trên các đoạn bên dưới.
@@ -79,18 +79,18 @@ Nếu các đoạn không chứa câu trả lời, hãy nói rằng bạn không
 Sau mỗi nhận định, ghi số thứ tự đoạn dạng [2].
 ```
 
-Kiểm tra: hỏi một câu mà đáp án không có trong tài liệu. Câu trả lời đúng là "tôi không tìm thấy". Nếu mô hình vẫn trả lời, hãy siết prompt trước khi động vào thứ khác.
+Kiểm tra: hỏi một câu mà đáp án không có trong tài liệu. Câu trả lời đúng phải là "tôi không tìm thấy". Nếu mô hình vẫn trả lời, hãy siết prompt lại trước khi động vào thứ khác.
 
 ## Bước 5: Bộ kiểm thử và kết quả của chúng tôi
 
-Viết 20 câu hỏi có đáp án và nguồn đã biết. Chúng tôi viết 17 câu: 12 câu dùng đúng từ trong tài liệu và 5 câu diễn đạt lại. Với mỗi câu, chúng tôi ghi thứ hạng của chunk đúng.
+Viết 20 câu hỏi đã biết trước đáp án và nguồn. Chúng tôi viết 17 câu: 12 câu dùng lại đúng từ trong tài liệu và 5 câu diễn đạt lại. Với mỗi câu, chúng tôi ghi lại thứ hạng của chunk đúng.
 
 | Nhóm câu hỏi | Số câu | Chunk đúng xếp thứ 1 | Chunk đúng trong top 3 |
 | --- | --- | --- | --- |
 | Dùng đúng từ trong tài liệu | 12 | 11 | 12 |
 | Diễn đạt lại (cùng ý, khác từ) | 5 | 0 | 1 |
 
-Bốn câu diễn đạt lại và vị trí chúng rơi vào:
+Bốn trong số các câu diễn đạt lại và thứ hạng chúng nhận được:
 
 | Câu hỏi (dịch) | Chunk đúng | Hạng thực tế (trên 16) |
 | --- | --- | --- |
@@ -99,65 +99,65 @@ Bốn câu diễn đạt lại và vị trí chúng rơi vào:
 | Làm sao để bot không bịa? | Prompt cho bước sinh câu trả lời | 16 |
 | Đưa cái này cho khách hàng có an toàn không? | Ra mắt | 15 |
 
-Hạng 16 trên 16: chunk đúng đứng cuối. Đây là **lỗi truy xuất**: đoạn đúng chưa bao giờ tới được mô hình, nên sửa prompt không cứu được. Hãy đánh dấu mỗi lần trượt là lỗi truy xuất (sai chunk) hay lỗi sinh (đúng chunk, trả lời tệ). Cách sửa phụ thuộc vào điều đó. Các câu hỏi gốc của chúng tôi bằng tiếng Anh, vì tài liệu bằng tiếng Anh.
+Hạng 16 trên 16 nghĩa là chunk đúng đứng chót. Đây là **lỗi truy xuất**: đoạn đúng chưa bao giờ đến được mô hình, nên sửa prompt kiểu gì cũng không cứu được. Hãy đánh dấu mỗi lần trượt là lỗi truy xuất (lấy sai chunk) hay lỗi sinh câu trả lời (đúng chunk nhưng trả lời kém). Cách sửa tùy vào loại lỗi. Các câu hỏi gốc của chúng tôi viết bằng tiếng Anh, vì tài liệu bằng tiếng Anh.
 
-**Lưu ý.** Chúng tôi viết 12 câu dùng đúng từ sau khi đã đọc các chunk, nên điểm đó hơi lạc quan. Người dùng thật nói giống các câu diễn đạt lại hơn.
+**Lưu ý.** Chúng tôi viết 12 câu dùng đúng từ sau khi đã đọc các chunk, nên điểm của nhóm này hơi lạc quan. Người dùng thật thường hỏi giống các câu diễn đạt lại hơn.
 
 ## Bước 6: Mỗi lần chỉ đổi một thứ
 
-Các thí nghiệm tiếp theo, theo thứ tự này, mỗi lần chạy lại đúng 17 câu:
+Các thí nghiệm tiếp theo, làm theo thứ tự này, mỗi lần đều chạy lại đúng 17 câu đó:
 
-1. Đổi điểm từ khóa sang embedding. Các câu diễn đạt lại nên khá hơn.
-2. Thêm tìm kiếm lai để thuật ngữ chính xác vẫn khớp.
-3. Thử kích thước chunk. Quá nhỏ mất ngữ cảnh; quá lớn làm loãng độ khớp.
-4. Thêm bước xếp hạng lại trên top 10 để chọn ra 3 đoạn tốt nhất.
-5. Cuối cùng mới sửa prompt.
+1. Thay điểm từ khóa bằng embedding. Các câu diễn đạt lại nhiều khả năng sẽ khá lên.
+2. Thêm tìm kiếm lai để các thuật ngữ chính xác vẫn khớp.
+3. Thử các kích thước chunk khác nhau. Quá nhỏ thì mất ngữ cảnh; quá lớn thì độ khớp bị loãng.
+4. Thêm bước xếp hạng lại (re-ranker) trên top 10 để chọn ra 3 đoạn tốt nhất.
+5. Chỉ đến lúc đó mới sửa prompt.
 
-Nếu một thay đổi giúp nhóm này nhưng hại nhóm kia, hãy giữ cài đặt cũ. Đổi hai thứ cùng lúc thì bạn không biết cái nào có tác dụng.
+Nếu một thay đổi giúp nhóm câu này nhưng làm hại nhóm kia, hãy giữ cài đặt cũ. Đổi hai thứ cùng lúc thì bạn sẽ không biết thay đổi nào có tác dụng.
 
 ## Trước khi ra mắt
 
-Hiển thị nguồn cho người dùng, cho họ cách báo câu trả lời sai, gỡ hoặc gắn nhãn phiên bản tài liệu cũ, và kiểm tra chính sách quyền riêng tư của mọi nhà cung cấp liên quan. Danh sách in bên dưới có đủ các mục.
+Hiển thị nguồn cho người dùng, cho họ cách báo câu trả lời sai, gỡ hoặc gắn nhãn các phiên bản tài liệu cũ, và kiểm tra chính sách quyền riêng tư của mọi nhà cung cấp liên quan. Checklist để in bên dưới có đủ các mục.
 
 ## Lỗi thường gặp
 
-- Kiểm thử bằng câu hỏi chép từ tài liệu rồi tin vào điểm số.
-- Đổi cách chia chunk và prompt trong cùng một lần chạy.
-- Để phiên bản tài liệu cũ nằm trong chỉ mục.
+- Kiểm thử bằng câu hỏi chép nguyên từ tài liệu rồi tin vào điểm số.
+- Đổi cả cách chia chunk lẫn prompt trong cùng một lần chạy.
+- Để các phiên bản tài liệu cũ nằm lại trong chỉ mục.
 - Giấu nguồn: không có trích dẫn thì không ai kiểm tra được câu trả lời.
-- Bỏ qua bài thử "không tìm thấy", khiến bot tự bịa.
+- Bỏ qua bài thử "không tìm thấy", nên bot tự bịa ra câu trả lời.
 
-## Đào sâu cho người có kinh nghiệm
+## Đi sâu hơn
 
-**Chỉ số.** Con số ở trên là tỷ lệ trúng ở top k (chunk đúng có nằm trong k đầu không). Khi một câu hỏi có nhiều chunk liên quan, hãy thêm recall ở k và một điểm có xét thứ hạng. Tách riêng chúng khỏi chất lượng câu trả lời, vốn cần người hoặc rubric chấm.
+**Chỉ số.** Các con số ở trên là tỷ lệ trúng ở top k (chunk đúng có nằm trong k kết quả đầu hay không). Khi một câu hỏi có nhiều chunk liên quan, hãy thêm recall ở k và một chỉ số có xét đến thứ hạng. Hãy tách riêng các chỉ số này khỏi chất lượng câu trả lời, vốn cần người chấm hoặc chấm theo thang tiêu chí (rubric).
 
-**Contextual retrieval.** [Bài về contextual retrieval của Anthropic](https://www.anthropic.com/news/contextual-retrieval) mô tả việc thêm một đoạn ngữ cảnh ngắn riêng cho từng chunk trước khi embed để giảm lỗi mất ngữ cảnh. Hãy thử trên bộ kiểm thử của bạn; đừng mặc định mức cải thiện sẽ chuyển sang dữ liệu của bạn.
+**Contextual retrieval.** [Bài viết về contextual retrieval của Anthropic](https://www.anthropic.com/news/contextual-retrieval) mô tả cách thêm một đoạn ngữ cảnh ngắn riêng cho từng chunk trước khi embed, để giảm lỗi do chunk mất ngữ cảnh. Hãy thử trên bộ kiểm thử của bạn; đừng mặc định rằng mức cải thiện trong bài cũng sẽ có trên dữ liệu của bạn.
 
-**Bảo mật.** Văn bản truy xuất được là đầu vào không đáng tin. Một tài liệu có thể chứa chỉ dẫn nhắm vào mô hình, và chunk của tệp hạn chế phải được lọc trước khi vào prompt.
+**Bảo mật.** Văn bản được truy xuất là đầu vào không đáng tin. Một tài liệu có thể chứa chỉ dẫn nhắm vào mô hình, và chunk từ các tệp bị hạn chế phải được lọc bỏ trước khi đưa vào prompt.
 
-**Khi lời khuyên của chúng tôi không áp dụng.** Nếu dữ liệu của bạn vừa cửa sổ ngữ cảnh, nếu bạn cần câu trả lời chính xác từ cơ sở dữ liệu (hãy dùng SQL), hoặc nếu bạn cần một kỹ năng mới chứ không phải dữ kiện mới, RAG nhiều khả năng không phải công cụ phù hợp.
+**Khi nào lời khuyên này không áp dụng.** Nếu dữ liệu của bạn vừa với cửa sổ ngữ cảnh, nếu bạn cần câu trả lời chính xác từ cơ sở dữ liệu (hãy dùng SQL), hoặc nếu bạn cần mô hình học một kỹ năng mới chứ không phải dữ kiện mới, thì nhiều khả năng RAG không phải công cụ phù hợp.
 
 ## Câu hỏi thường gặp
 
 ### Cần bao nhiêu câu hỏi kiểm thử?
 
-Bắt đầu với 20 câu: đủ để thấy quy luật, đủ ít để tự chấm tay. Sau này thêm mọi lỗi thật của người dùng vào bộ này.
+Bắt đầu với 20 câu: đủ để thấy quy luật, mà cũng đủ ít để tự chấm bằng tay. Về sau, hãy thêm mọi lỗi thật mà người dùng gặp vào bộ này.
 
 ### Bộ truy xuất theo từ khóa có phải RAG "thật" không?
 
-Bước truy xuất có thể theo từ khóa, vector hoặc kết hợp. Bản từ khóa của chúng tôi là mốc để vượt qua, không phải lời khuyên dùng.
+Bước truy xuất có thể dựa trên từ khóa, vector hoặc kết hợp cả hai. Bản dùng từ khóa của chúng tôi là mốc để vượt qua, không phải lời khuyên nên dùng.
 
 ### Vì sao truy xuất hỏng dù đáp án có trong tài liệu?
 
-Câu hỏi và đoạn văn cùng nghĩa nhưng khác từ. Embedding, tìm kiếm lai và tiêu đề chunk tốt hơn thường giúp ích. Hãy đo thay vì đoán.
+Câu hỏi và đoạn văn cùng nghĩa nhưng khác từ ngữ. Embedding, tìm kiếm lai và tiêu đề chunk rõ ràng hơn thường giúp ích. Hãy đo thay vì đoán.
 
 ### Có cần cơ sở dữ liệu vector không?
 
-Với vài trăm chunk, một tệp và chỉ mục trong bộ nhớ là đủ. Chuyển sang kho vector khi quy mô hoặc tốc độ buộc bạn phải làm vậy.
+Với vài trăm chunk, một tệp và một chỉ mục trong bộ nhớ là đủ. Hãy chuyển sang cơ sở dữ liệu vector khi quy mô hoặc tốc độ buộc bạn phải làm vậy.
 
 ### RAG có chặn hoàn toàn việc bịa không?
 
-Không. Nó giảm bịa nhờ đưa nguồn cho mô hình, nhưng mô hình vẫn có thể đọc sai đoạn văn. Trích dẫn giúp người đọc kiểm tra. Xem [ảo giác AI là gì](@guide:hallucination).
+Không. RAG giảm việc bịa thông tin nhờ cung cấp nguồn cho mô hình, nhưng mô hình vẫn có thể đọc sai đoạn văn. Trích dẫn giúp người đọc tự kiểm tra. Xem [AI bịa thông tin là gì](@guide:hallucination).
 
 ## Nguồn
 
@@ -192,7 +192,7 @@ Số liệu kiểm thử là kết quả chạy script trên của chúng tôi n
 - [ ] Đã chia thành chunk theo tiêu đề và đoạn văn, có chồng lấn một chút.
 - [ ] Mỗi chunk giữ tiêu đề và nguồn để có thể trích dẫn.
 - [ ] Embedding được tạo bằng một mô hình embedding, dùng cho cả chunk lẫn câu hỏi.
-- [ ] Chunk và embedding được lưu trong chỉ mục (kho vector hoặc cơ sở dữ liệu có tìm kiếm vector).
+- [ ] Chunk và embedding được lưu trong chỉ mục (cơ sở dữ liệu vector hoặc cơ sở dữ liệu có tìm kiếm vector).
 
 ### Trả lời
 

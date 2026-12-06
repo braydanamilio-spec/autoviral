@@ -1,7 +1,7 @@
 ---
 id: api-key-safety
 title: Cách lưu API key an toàn và xử lý khi bị lộ
-description: Lưu API key an toàn: biến môi trường, tệp .env, kiểm tra Git, xoay khoá và xử lý khi lộ, kèm script Python chuẩn để quét dự án của bạn.
+description: Lưu API key an toàn: biến môi trường, tệp .env, kiểm tra Git, xoay vòng key và xử lý khi lộ, kèm script Python chuẩn để quét dự án của bạn.
 order: 211
 category: workflows
 tags: API key|bảo mật|Git
@@ -22,9 +22,9 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
-Bạn sắp đẩy dự án lên thì thấy một API key nằm ngay trong mã. Muốn lưu API key an toàn, bạn **để key ngoài mã nguồn, đọc nó từ biến môi trường hoặc trình quản lý bí mật, không bao giờ commit tệp chứa key, và cấp cho mỗi key ít quyền nhất có thể**. Nếu key đã lọt vào commit, tin nhắn hay ảnh chụp màn hình, hãy thu hồi trước rồi mới dọn dẹp.
+Bạn sắp đẩy dự án lên thì thấy một API key nằm ngay trong mã. Muốn lưu API key an toàn, bạn **để key ngoài mã nguồn, đọc nó từ biến môi trường hoặc trình quản lý bí mật, không bao giờ commit tệp chứa key, và cấp cho mỗi key ít quyền nhất có thể**. Nếu key đã lọt vào commit, tin nhắn hay ảnh chụp màn hình, hãy thu hồi nó trước. Dọn dẹp là việc sau.
 
-API key giống mật khẩu dành cho chương trình. Ai cầm nó đều hành động thay bạn trong phạm vi quyền của key. Hậu quả có thể là hoá đơn tăng hoặc dữ liệu bị truy cập.
+API key giống như mật khẩu dành cho chương trình. Ai có được nó đều có thể nhân danh bạn mà làm mọi việc trong phạm vi quyền của key. Hậu quả có thể là hóa đơn tăng vọt hoặc dữ liệu bị truy cập trái phép.
 
 ## Chọn chỗ để key
 
@@ -46,7 +46,7 @@ read -rs DEMO_API_KEY
 export DEMO_API_KEY
 ```
 
-Dán key sau khi chạy dòng đầu rồi nhấn Enter. Biến tồn tại trong phiên shell đó. Trong PowerShell, `$env:DEMO_API_KEY = "YOUR_KEY_HERE"` làm việc tương tự, nhưng lịch sử lệnh có thể giữ lại dòng này.
+Dán key vào sau khi chạy dòng đầu rồi nhấn Enter. Biến này tồn tại trong suốt phiên shell đó. Trong PowerShell, `$env:DEMO_API_KEY = "YOUR_KEY_HERE"` làm việc tương tự, nhưng lịch sử lệnh có thể giữ lại dòng này.
 
 Trong Python, đọc biến và dừng sớm nếu thiếu:
 
@@ -59,7 +59,7 @@ if not key:
 
 Python chụp lại `os.environ` lúc trình thông dịch khởi động, theo [tài liệu module os](https://docs.python.org/3/library/os.html). Biến bạn đặt sau đó ở cửa sổ khác sẽ không xuất hiện trong chương trình đang chạy.
 
-Đừng in key ra để kiểm tra. Chỉ in việc nó có tồn tại hay không.
+Đừng in key ra để kiểm tra. Chỉ in ra là nó có tồn tại hay không.
 
 ## Dùng tệp .env mà không commit nó
 
@@ -82,7 +82,7 @@ Sau đó hãy bảo vệ tệp trước commit đầu tiên:
 !.env.example
 ```
 
-Hãy commit một tệp `.env.example` chỉ có tên biến và giá trị giả, ví dụ `DEMO_API_KEY=YOUR_KEY_HERE`. Đồng đội biết cần khai báo gì mà không có bí mật nào đi theo.
+Hãy commit một tệp `.env.example` chỉ có tên biến và giá trị giả, ví dụ `DEMO_API_KEY=YOUR_KEY_HERE`. Nhờ đó đồng đội biết cần khai báo những biến nào, mà không có bí mật nào bị lộ theo.
 
 ### Cái bẫy: tệp Git đã theo dõi
 
@@ -95,7 +95,7 @@ git check-ignore -v .env
 git log --all --oneline -- .env
 ```
 
-Chúng tôi đã chạy chuỗi này trong một kho thử với key giả. Lần kiểm tra đầu không in gì vì tệp đang được theo dõi. Sau `git rm --cached`, lần thứ hai in ra luật khớp. Lệnh log vẫn hiện commit cũ. **Ngừng theo dõi tệp không xoá nó khỏi lịch sử.** Hãy commit thay đổi này, và coi mọi key trong lịch sử là đã lộ nếu kho từng được chia sẻ. Báo trước cho đồng đội: khi họ kéo commit đó về, Git có thể xoá luôn tệp `.env` trên máy họ, nên họ cần sao lưu.
+Chúng tôi đã chạy chuỗi này trong một kho thử với key giả. Lần kiểm tra đầu không in gì vì tệp đang được theo dõi. Sau `git rm --cached`, lần thứ hai in ra luật khớp. Lệnh log vẫn hiện commit cũ. **Ngừng theo dõi tệp không xóa nó khỏi lịch sử.** Hãy commit thay đổi này, và coi mọi key trong lịch sử là đã lộ nếu kho từng được chia sẻ. Báo trước cho đồng đội: khi họ kéo commit đó về, Git có thể xóa luôn tệp `.env` trên máy họ, nên họ cần sao lưu.
 
 ## Quét tệp trước khi đẩy
 
@@ -210,46 +210,46 @@ Sau đó quét một dự án:
 python3 keyscan.py duong/dan/du-an
 ```
 
-Mã thoát 1 nghĩa là có dòng cần xem lại. Sẽ có cả báo nhầm lẫn bỏ sót. Script chỉ biết vài dạng key, bỏ qua tệp lớn và cố ý không đọc các tệp `.env` thật. Nó đọc thư mục đang làm việc, không đọc lịch sử Git. Nếu đặt script trong thư mục được quét, nó sẽ báo chính key giả dùng để thử.
+Mã thoát 1 nghĩa là có dòng cần xem lại. Hãy chuẩn bị cho cả báo nhầm lẫn bỏ sót. Script chỉ biết vài dạng key, bỏ qua tệp lớn và cố ý không đọc các tệp `.env` thật. Nó đọc thư mục đang làm việc, không đọc lịch sử Git. Nếu đặt script trong thư mục được quét, nó sẽ báo chính key giả dùng để thử.
 
-Muốn tìm một chuỗi trong lịch sử, Git có tuỳ chọn `-S`. Nó tìm các commit làm thay đổi số lần chuỗi đó xuất hiện:
+Muốn tìm một chuỗi trong lịch sử, Git có tùy chọn `-S`. Nó tìm các commit làm thay đổi số lần chuỗi đó xuất hiện:
 
 ```bash
 git log --all --oneline -S"sk-FAKE"
 ```
 
-Chỉ tìm bằng một tiền tố ngắn không bí mật. Gõ nguyên key thật vào lệnh sẽ lưu nó vào lịch sử shell.
+Chỉ tìm bằng một đoạn đầu ngắn, không có gì bí mật. Gõ nguyên key thật vào lệnh sẽ lưu nó vào lịch sử shell.
 
 ## Nếu key đã lộ, làm đúng thứ tự này
 
-- **Thu hồi hoặc xoay key** trong trang quản trị của nhà cung cấp. [Hướng dẫn của GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) đặt bước này trước việc dọn lịch sử.
+- **Thu hồi hoặc xoay vòng key** trong trang quản trị của nhà cung cấp. [Hướng dẫn của GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) đặt bước này trước việc dọn lịch sử.
 - **Tạo key mới** chỉ với quyền cần thiết, rồi cập nhật những nơi đang dùng.
 - **Kiểm tra mức sử dụng và log** xem có yêu cầu nào bạn không gửi. Nếu có, liên hệ nhà cung cấp.
-- **Xoá bí mật** khỏi tệp hiện tại, log, phiếu công việc và tin nhắn.
-- **Cân nhắc việc sửa lịch sử.** Việc này gây xáo trộn và có thể không cần khi key cũ đã chết.
+- **Xóa bí mật** khỏi tệp hiện tại, log, phiếu công việc và tin nhắn.
+- **Cân nhắc việc sửa lịch sử.** Việc này gây xáo trộn và không bắt buộc khi key cũ đã bị vô hiệu.
 - **Thêm rào chắn** để không lộ lại theo cùng một đường.
 
-Để viết lại lịch sử, GitHub hướng dẫn dùng công cụ riêng `git-filter-repo`. Hãy đọc hết trang trước khi chạy. Mã commit sẽ đổi, và một bản clone cũ có thể đẩy dữ liệu trở lại. Bản sao còn có thể nằm trong fork, clone và trang lưu đệm. Vì vậy xoá tệp hay commit không bao giờ thay được việc thu hồi key.
+Để viết lại lịch sử, GitHub hướng dẫn dùng công cụ riêng `git-filter-repo`. Hãy đọc hết trang trước khi chạy. Mã commit sẽ đổi, và một bản clone cũ có thể đẩy dữ liệu trở lại. Bản sao còn có thể nằm lại trong fork, clone và các bản lưu cache. Vì vậy xóa tệp hay commit không bao giờ thay được việc thu hồi key.
 
-## Lên kế hoạch xoay key trước khi cần
+## Lên kế hoạch thay key trước khi cần
 
-Xoay key là chủ động thay key mới. Quy trình bình thường gồm: tạo key mới, triển khai, xác nhận yêu cầu chạy tốt, rồi thu hồi key cũ. Nếu nghi ngờ đã lộ, bỏ giai đoạn dùng song song và thu hồi ngay, kể cả khi có thứ ngừng chạy.
+Xoay key là chủ động thay key mới. Khi không có gì gấp, quy trình gồm: tạo key mới, triển khai, xác nhận các yêu cầu chạy tốt, rồi thu hồi key cũ. Nếu nghi đã lộ, hãy bỏ giai đoạn dùng song song và thu hồi ngay, kể cả khi có thứ ngừng chạy.
 
-Với mỗi key, hãy ghi lại tên, dịch vụ đang dùng, người chịu trách nhiệm và nơi lưu. Không bao giờ ghi giá trị. Sau đó chọn ngày rà soát theo mức rủi ro. OWASP khuyên tần suất xoay phải tương ứng với quyền hạn và mức phơi lộ của key.
+Với mỗi key, hãy ghi lại tên, dịch vụ đang dùng, người chịu trách nhiệm và nơi lưu. Không bao giờ ghi giá trị. Sau đó chọn ngày rà soát theo mức rủi ro. OWASP khuyên chọn tần suất xoay vòng theo quyền hạn và mức độ phơi nhiễm của key.
 
 ## Đi sâu hơn
 
 **Thu hẹp thiệt hại.** Mỗi dự án và mỗi người dùng một key riêng. Đặt hạn mức chi tiêu nếu nhà cung cấp có, và xem hạn mức đó chặn yêu cầu hay chỉ gửi cảnh báo. [Khuyến nghị của OpenAI](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety) còn nêu ngày hết hạn và danh sách IP được phép.
 
-**Không đưa key xuống phía người dùng.** Mọi thứ gửi tới trình duyệt hay ứng dụng di động đều có thể bị trích ra. Hãy đặt máy chủ của bạn ở giữa ứng dụng và nhà cung cấp.
+**Không để key nằm phía người dùng.** Mọi thứ gửi tới trình duyệt hay ứng dụng di động đều có thể bị trích ra. Hãy đặt máy chủ của bạn ở giữa ứng dụng và nhà cung cấp.
 
 **Để nền tảng canh giúp.** GitHub cho biết [secret scanning](https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning) quét toàn bộ lịch sử của kho công khai miễn phí. [Push protection](https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection) có thể chặn lần đẩy chứa loại bí mật được hỗ trợ. Nó không nhận ra mọi bí mật, và lệnh chặn có thể bị bỏ qua.
 
-**Cẩn thận với công cụ AI.** Trợ lý lập trình có thể đọc tệp trong dự án. Với [Claude Code](@guide:claude-code), một luật deny có thể chặn việc đọc `.env`; xem thêm [cấu hình CLAUDE.md](@guide:claude-md-project-setup) và [cheat sheet Claude Code](@res:claude-code). Luật đó giới hạn việc đọc của công cụ, không giới hạn mọi chương trình bạn cho nó chạy. Với server công cụ, bài [lỗi cấu hình MCP](@guide:mcp-config-errors) chỉ cách chia sẻ cấu hình mà không lộ giá trị. Nội dung agent đọc vào có thể chứa lệnh độc hại, nên hãy đọc cả về [prompt injection](@guide:prompt-injection).
+**Cẩn thận với công cụ AI.** Trợ lý lập trình có thể đọc tệp trong dự án. Với [Claude Code](@guide:claude-code), một luật deny có thể chặn việc đọc `.env`; xem thêm [cấu hình CLAUDE.md](@guide:claude-md-project-setup) và [cheat sheet Claude Code](@res:claude-code). Luật đó giới hạn việc đọc của công cụ, không giới hạn mọi chương trình bạn cho nó chạy. Với MCP server, bài [lỗi cấu hình MCP](@guide:mcp-config-errors) chỉ cách chia sẻ cấu hình mà không lộ giá trị. Nội dung agent đọc vào có thể chứa chỉ dẫn độc hại, nên hãy đọc cả về [prompt injection](@guide:prompt-injection).
 
 ## Khi nào lời khuyên này không áp dụng
 
-Bài này phù hợp với cá nhân và nhóm nhỏ. Tổ chức lớn hoặc chịu quy định chặt thường bắt buộc cách lưu bí mật, xoay khoá và báo cáo sự cố. Hãy theo quy định đó và báo sớm cho bộ phận bảo mật khi lộ key. Script ở đây để học, không thay thế công cụ quét được bảo trì. Thói quen rộng hơn nằm ở bài [dùng AI an toàn](@guide:safety) và [checklist dùng AI an toàn](@res:safety).
+Bài này phù hợp với cá nhân và nhóm nhỏ. Tổ chức lớn hoặc chịu quy định chặt thường bắt buộc cách lưu bí mật, xoay vòng key và báo cáo sự cố. Hãy theo quy định đó và báo sớm cho bộ phận bảo mật khi lộ key. Script ở đây để học, không thay thế công cụ quét được bảo trì. Thói quen rộng hơn nằm ở bài [dùng AI an toàn](@guide:safety) và [checklist dùng AI an toàn](@res:safety).
 
 ## Câu hỏi thường gặp
 
@@ -257,13 +257,13 @@ Bài này phù hợp với cá nhân và nhóm nhỏ. Tổ chức lớn hoặc c
 
 Không. Cộng tác viên, dịch vụ tích hợp và bản clone đều có một bản. Kho cũng có thể chuyển thành công khai về sau.
 
-### Tôi đã xoá commit ngay, có cần xoay key không?
+### Đã xóa commit ngay lập tức thì có cần thay key không?
 
-Có. Bạn không biết ai đã kịp chép trong khoảng đó. Thu hồi mới làm bản chép thành vô dụng.
+Có. Bạn không thể biết ai đã kịp chép nó trong khoảng thời gian đó. Chỉ có thu hồi mới làm bản chép trở nên vô dụng.
 
-### Mã hoá tệp .env là đủ chưa?
+### Mã hóa tệp .env là đủ chưa?
 
-Nó giúp khi mất ổ đĩa hoặc chia sẻ thư mục. Chương trình vẫn cần giá trị gốc, và khoá giải mã cũng phải có chỗ cất an toàn.
+Nó giúp ích khi mất ổ đĩa hoặc khi chia sẻ thư mục. Chương trình vẫn cần giá trị gốc, và khóa giải mã cũng phải có chỗ cất an toàn.
 
 ### Gửi key cho đồng nghiệp qua chat được không?
 

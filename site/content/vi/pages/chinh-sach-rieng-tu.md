@@ -9,7 +9,7 @@ updated: 2026-12-02
 
 Chính sách riêng tư này giải thích cách {{operator}} ("chúng tôi") xử lý dữ liệu cá nhân khi bạn truy cập AI Step Guide ("Website"). Website là một trang giáo dục tĩnh, đồng thời là trung tâm dẫn tới các kênh YouTube và Facebook của chúng tôi. Chúng tôi thiết kế Website để thu thập ít dữ liệu cá nhân nhất có thể, và chính sách này mô tả bằng ngôn ngữ dễ hiểu điều đó có nghĩa là gì trong thực tế.
 
-Tóm lại: chúng tôi không có tài khoản người dùng, bình luận, quảng cáo hay theo dõi quảng cáo, không dùng cookie theo dõi, và không bán hay chia sẻ thông tin cá nhân của bạn. Dữ liệu duy nhất chúng tôi xử lý là dữ liệu kỹ thuật cần thiết để cung cấp Website, một tùy chọn ngôn ngữ nhỏ lưu trong chính trình duyệt của bạn, và các tin nhắn bạn chủ động gửi cho chúng tôi. Chúng tôi chỉ đo lượt truy cập bằng Cloudflare Web Analytics thân thiện quyền riêng tư (không cookie, không theo dõi chéo trang).
+Tóm lại: chúng tôi không có tài khoản người dùng, bình luận, quảng cáo hay theo dõi quảng cáo, không dùng cookie theo dõi, và không bán hay chia sẻ thông tin cá nhân của bạn. Dữ liệu duy nhất chúng tôi xử lý là dữ liệu kỹ thuật cần thiết để cung cấp Website, một tùy chọn ngôn ngữ nhỏ lưu trong chính trình duyệt của bạn, và các tin nhắn bạn chủ động gửi cho chúng tôi. Chúng tôi chỉ đo lượt truy cập bằng Cloudflare Web Analytics thân thiện với quyền riêng tư (không cookie, không theo dõi chéo trang).
 
 Các công cụ tại /apps/ chạy hoàn toàn trong trình duyệt của bạn. Nội dung bạn nhập không được gửi cho chúng tôi. Liên kết chia sẻ lưu cài đặt trong phần fragment của URL (sau dấu #), trình duyệt không gửi phần này tới máy chủ.
 
@@ -36,7 +36,7 @@ Website được lưu trữ trên Firebase Hosting, một dịch vụ của Goog
 
 ### 2.2 Thư từ liên hệ
 
-Nếu bạn liên hệ với chúng tôi, ví dụ qua email hoặc biểu mẫu liên hệ, chúng tôi nhận nội dung tin nhắn và các thông tin bạn tự nguyện cung cấp. Biểu mẫu liên hệ ở các trang [Liên hệ](/vi/lien-he/) và [Hợp tác](/vi/hop-tac/) thu thập tên, địa chỉ email, chủ đề, tiêu đề, nội dung tin nhắn và ngôn ngữ giao diện của trang. Chúng tôi chỉ dùng các thông tin này để trả lời bạn: không dùng cho tiếp thị hay bản tin, không lập hồ sơ, và không bán hay chia sẻ chúng. Để bảo vệ biểu mẫu khỏi bot và lạm dụng, địa chỉ IP của bạn được xử lý về mặt kỹ thuật (chúng tôi không lưu) bởi Cloudflare Turnstile (chống bot, không có cookie quảng cáo) và bởi một Cloudflare Worker để giới hạn tần suất truy cập. Tin nhắn của bạn được gửi bằng email tới hộp thư của người vận hành website (thư Google) qua Cloudflare Email Routing. Chúng tôi không có cơ sở dữ liệu và không giữ bản sao tin nhắn trên máy chủ của mình. Cloudflare và Google là bên xử lý hoặc bên nhận dữ liệu (xem mục 7).
+Nếu bạn liên hệ với chúng tôi, ví dụ qua email hoặc biểu mẫu liên hệ, chúng tôi nhận nội dung tin nhắn và các thông tin bạn tự nguyện cung cấp. Biểu mẫu liên hệ ở các trang [Liên hệ](/vi/lien-he/) và [Hợp tác](/vi/hop-tac/) thu thập tên, địa chỉ email, chủ đề, tiêu đề, nội dung tin nhắn và ngôn ngữ giao diện của trang. Chúng tôi chỉ dùng các thông tin này để trả lời bạn: không dùng cho tiếp thị hay bản tin, không lập hồ sơ, và không bán hay chia sẻ chúng. Để bảo vệ biểu mẫu khỏi bot và lạm dụng, địa chỉ IP của bạn được xử lý về mặt kỹ thuật (chúng tôi không lưu) bởi Cloudflare Turnstile (chống bot, không có cookie quảng cáo) và bởi một Cloudflare Worker để giới hạn tốc độ truy cập. Tin nhắn của bạn được gửi bằng email tới hộp thư của người vận hành website (Google Mail) qua Cloudflare Email Routing. Chúng tôi không có cơ sở dữ liệu và không giữ bản sao tin nhắn trên máy chủ của mình. Cloudflare và Google là bên xử lý hoặc bên nhận dữ liệu (xem mục 7).
 
 ### 2.3 Khu vực quản trị chỉ dành cho chủ sở hữu
 
@@ -65,7 +65,7 @@ Chúng tôi không thu thập dữ liệu cá nhân nào khác của khách truy
 - **không có bình luận**, diễn đàn hay nội dung do người dùng tạo;
 - **không có biểu mẫu** thu thập dữ liệu cá nhân, ngoài biểu mẫu liên hệ được mô tả ở mục 2.2;
 - **không có quảng cáo** và không có cookie hay mã định danh quảng cáo;
-- chỉ dùng Cloudflare Web Analytics thân thiện quyền riêng tư (không cookie, không theo dõi chéo trang) và không có cookie hay pixel theo dõi khác;
+- chỉ dùng Cloudflare Web Analytics thân thiện với quyền riêng tư (không cookie, không theo dõi chéo trang) và không có cookie hay pixel theo dõi khác;
 - **không dùng kỹ thuật nhận dạng thiết bị (fingerprinting)** hay theo dõi chéo giữa các website;
 - **không dùng dịch vụ định vị địa lý theo IP**;
 - **không cố ý thu thập dữ liệu cá nhân nhạy cảm** (như sức khỏe, sinh trắc học, tài chính) hay dữ liệu của trẻ em.
@@ -105,8 +105,8 @@ Hiện nay Website không đặt cookie nào của riêng mình và không dùng
 Chúng tôi không bán hay cho thuê dữ liệu cá nhân. Dữ liệu có thể được các bên sau xử lý:
 
 - **Google (Firebase Hosting và hạ tầng liên quan):** lưu trữ Website và xử lý nhật ký máy chủ, CDN với vai trò nhà cung cấp dịch vụ của chúng tôi. Đăng nhập Google dùng cho khu vực quản trị cũng do Google cung cấp. Google xử lý dữ liệu theo điều khoản và chính sách riêng tư của họ.
-- **Cloudflare:** cung cấp Turnstile (chống bot cho biểu mẫu liên hệ), một Worker xử lý biểu mẫu và giới hạn tần suất truy cập, cùng Email Routing để chuyển tiếp tin nhắn của bạn. Cloudflare xử lý địa chỉ IP và nội dung tin nhắn của bạn thay mặt chúng tôi, với vai trò bên xử lý dữ liệu.
-- **Google (thư):** nhận tin nhắn của bạn trong hộp thư của người vận hành website, với vai trò nhà cung cấp dịch vụ email và bên nhận.
+- **Cloudflare:** cung cấp Turnstile (chống bot cho biểu mẫu liên hệ), một Worker xử lý biểu mẫu và giới hạn tốc độ truy cập, cùng Email Routing để chuyển tiếp tin nhắn của bạn. Cloudflare xử lý địa chỉ IP và nội dung tin nhắn của bạn thay mặt chúng tôi, với vai trò bên xử lý dữ liệu.
+- **Google (Mail):** nhận tin nhắn của bạn trong hộp thư của người vận hành website, với vai trò nhà cung cấp dịch vụ email và bên nhận.
 - **YouTube (Google) và Meta (Facebook):** Website có liên kết tới các kênh của chúng tôi. Khi bạn nhấp liên kết và rời Website, YouTube hoặc Meta nhận dữ liệu của bạn theo chính sách của họ và có thể đặt cookie (xem mục 11). Hiện chúng tôi không nhúng trình phát hay tiện ích của họ vào Website.
 - **Các website được liên kết khác:** bài viết và tài nguyên có thể liên kết tới các website bên ngoài như nhà cung cấp công cụ AI. Khi bạn rời Website, chính sách riêng tư của website đó được áp dụng.
 - **Cố vấn chuyên môn và cơ quan có thẩm quyền:** khi cần thiết để tuân thủ pháp luật, bảo vệ quyền của chúng tôi hoặc đáp ứng yêu cầu hợp pháp.
@@ -114,14 +114,14 @@ Chúng tôi không bán hay cho thuê dữ liệu cá nhân. Dữ liệu có th�
 
 ## 8. Chuyển dữ liệu ra nước ngoài
 
-Nhà cung cấp lưu trữ vận hành hạ tầng toàn cầu, nên nhật ký về lượt truy cập của bạn có thể được xử lý ở quốc gia khác với nơi bạn sống, kể cả Hoa Kỳ. Khi GDPR, UK GDPR hoặc luật tương tự được áp dụng, việc chuyển dữ liệu dựa trên các biện pháp bảo vệ do nhà cung cấp thiết lập, như quyết định về mức độ bảo vệ tương xứng, Các điều khoản hợp đồng tiêu chuẩn (SCC) của Ủy ban châu Âu (kèm phụ lục của Vương quốc Anh hoặc IDTA nếu phù hợp) hoặc cơ chế chuyển dữ liệu hợp pháp khác. Bạn có thể yêu cầu chúng tôi cung cấp thông tin về các biện pháp này qua phương thức liên hệ ở trên. Biểu mẫu liên hệ dùng Cloudflare và thư Google, cũng vận hành toàn cầu, nên những gì bạn gửi qua biểu mẫu có thể được xử lý tại Hoa Kỳ hoặc quốc gia khác. Khi GDPR, UK GDPR hoặc luật tương tự được áp dụng, chúng tôi dựa vào các loại biện pháp bảo vệ như đã nêu ở trên đối với các nhà cung cấp này.
+Nhà cung cấp lưu trữ vận hành hạ tầng toàn cầu, nên nhật ký về lượt truy cập của bạn có thể được xử lý ở quốc gia khác với nơi bạn sống, kể cả Hoa Kỳ. Khi GDPR, UK GDPR hoặc luật tương tự được áp dụng, việc chuyển dữ liệu dựa trên các biện pháp bảo vệ do nhà cung cấp thiết lập, như quyết định về mức độ bảo vệ tương xứng, các điều khoản hợp đồng tiêu chuẩn (SCC) của Ủy ban châu Âu (kèm phụ lục của Vương quốc Anh hoặc IDTA nếu phù hợp) hoặc cơ chế chuyển dữ liệu hợp pháp khác. Bạn có thể yêu cầu chúng tôi cung cấp thông tin về các biện pháp này qua phương thức liên hệ ở trên. Biểu mẫu liên hệ dùng Cloudflare và Google Mail, cũng vận hành toàn cầu, nên những gì bạn gửi qua biểu mẫu có thể được xử lý tại Hoa Kỳ hoặc quốc gia khác. Khi GDPR, UK GDPR hoặc luật tương tự được áp dụng, chúng tôi dựa vào các loại biện pháp bảo vệ như đã nêu ở trên đối với các nhà cung cấp này.
 
 ## 9. Thời gian lưu trữ
 
 - **Nhật ký máy chủ:** do nhà cung cấp lưu trữ giữ trong thời hạn quy định tại chính sách của họ. Chúng tôi không kiểm soát hay kéo dài thời hạn đó.
 - **Tùy chọn ngôn ngữ:** nằm trong trình duyệt của bạn cho đến khi bạn xóa; chúng tôi không thể xem hay xóa thay bạn.
 - **Thư từ liên hệ:** chỉ được giữ trong thời gian cần thiết để xử lý yêu cầu của bạn và các việc tiếp theo, sau đó bị xóa. Tin nhắn từ biểu mẫu liên hệ không được lưu trong cơ sở dữ liệu hay sao chép trên máy chủ của chúng tôi; chúng chỉ nằm trong hộp thư của người vận hành. Bạn có thể yêu cầu xóa tin nhắn bất cứ lúc nào bằng cách viết tới {{contact}}. Chúng tôi có thể giữ lâu hơn khi pháp luật yêu cầu hoặc để bảo vệ trước các khiếu kiện pháp lý.
-- **Dữ liệu kỹ thuật của biểu mẫu liên hệ:** địa chỉ IP của bạn được Cloudflare (Turnstile và Worker giới hạn tần suất) xử lý chỉ để thực hiện kiểm tra và chúng tôi không lưu; áp dụng quy tắc lưu giữ riêng của Cloudflare.
+- **Dữ liệu kỹ thuật của biểu mẫu liên hệ:** địa chỉ IP của bạn được Cloudflare (Turnstile và Worker giới hạn tốc độ) xử lý chỉ để thực hiện kiểm tra và chúng tôi không lưu; áp dụng quy tắc lưu giữ riêng của Cloudflare.
 - **Dữ liệu khác:** chúng tôi không lưu dữ liệu cá nhân nào khác của khách truy cập.
 
 ## 10. Bảo mật
@@ -130,7 +130,7 @@ Chúng tôi dựa vào các biện pháp bảo mật của nhà cung cấp lưu 
 
 ## 11. Liên kết và nền tảng bên thứ ba
 
-Website chứa liên kết tới YouTube, Facebook và các website bên ngoài khác. Chúng tôi không kiểm soát các website đó, nội dung, cookie hay thực tiễn xử lý dữ liệu của họ. Việc nhấp liên kết, xem video trên YouTube hay theo dõi trang Facebook của chúng tôi tuân theo chính sách của nền tảng đó. Chúng tôi khuyến khích bạn đọc các chính sách ấy. Mọi quan hệ affiliate, nếu được sử dụng, sẽ được ghi nhãn và giải thích trong [Công khai affiliate](/vi/cong-khai-affiliate/).
+Website chứa liên kết tới YouTube, Facebook và các website bên ngoài khác. Chúng tôi không kiểm soát các website đó, nội dung, cookie hay cách xử lý dữ liệu của họ. Việc nhấp liên kết, xem video trên YouTube hay theo dõi trang Facebook của chúng tôi tuân theo chính sách của nền tảng đó. Chúng tôi khuyến khích bạn đọc các chính sách ấy. Mọi quan hệ affiliate, nếu được sử dụng, sẽ được ghi nhãn và giải thích trong [Công khai affiliate](/vi/cong-khai-affiliate/).
 
 ## 12. Quyền của bạn
 
@@ -142,7 +142,7 @@ Bạn có quyền truy cập dữ liệu cá nhân, yêu cầu chỉnh sửa, x�
 
 ### 12.2 California (CCPA/CPRA)
 
-Cư dân California có quyền biết thông tin cá nhân nào được thu thập, sử dụng và tiết lộ; yêu cầu xóa; yêu cầu chỉnh sửa thông tin không chính xác; từ chối việc "bán" hoặc "chia sẻ" thông tin cá nhân; và không bị phân biệt đối xử khi thực hiện các quyền này. **Chúng tôi không bán hay chia sẻ thông tin cá nhân** theo định nghĩa của luật California, và không dùng thông tin đó cho quảng cáo hành vi xuyên ngữ cảnh.
+Cư dân California có quyền biết thông tin cá nhân nào được thu thập, sử dụng và tiết lộ; yêu cầu xóa; yêu cầu chỉnh sửa thông tin không chính xác; từ chối việc "bán" hoặc "chia sẻ" thông tin cá nhân; và không bị phân biệt đối xử khi thực hiện các quyền này. **Chúng tôi không bán hay chia sẻ thông tin cá nhân** theo định nghĩa của luật California, và không dùng thông tin đó cho quảng cáo theo hành vi xuyên ngữ cảnh.
 
 ### 12.3 Brazil (LGPD)
 

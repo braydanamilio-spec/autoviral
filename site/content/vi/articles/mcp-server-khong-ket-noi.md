@@ -34,7 +34,7 @@ Bài này chỉ nói về sửa lỗi. Nếu chưa rõ khái niệm, đọc [MCP
 | `Failed to connect` | Lệnh chạy lỗi hoặc URL không trả lời | `claude mcp get <name>`, rồi tự chạy lệnh |
 | `Pending approval` | Server của dự án chưa được duyệt | Chạy `claude` và bấm duyệt |
 | `has a "url" but no "type"` | Server từ xa thiếu kiểu | Thêm `"type": "http"` (hoặc `sse`, `ws`) |
-| Hết giờ lúc khởi động | Lần chạy đầu chậm, ví dụ đang tải gói | Thử lại, hoặc tăng `MCP_TIMEOUT` |
+| Quá thời gian chờ khi khởi động | Lần chạy đầu chậm, ví dụ đang tải gói | Thử lại, hoặc tăng `MCP_TIMEOUT` |
 | Đã kết nối nhưng không có công cụ | Thường do thiếu biến môi trường | Đọc tài liệu của server, điền `env` |
 | Claude Desktop không hiện server | Sai cú pháp, sai đường dẫn, chưa thoát hẳn | Soát cú pháp, thoát hoàn toàn, đọc log |
 
@@ -49,9 +49,9 @@ Các dòng về Claude Code dựa theo [mục xử lý sự cố chính thức](
 | Claude Desktop, Linux | `~/.config/Claude/claude_desktop_config.json` |
 | Claude Code, local (mặc định) | `~/.claude.json`, trong mục của dự án |
 | Claude Code, project | `.mcp.json` ở thư mục gốc dự án |
-| Claude Code, user | `~/.claude.json`, khoá `mcpServers` ở cấp cao nhất |
+| Claude Code, user | `~/.claude.json`, khóa `mcpServers` ở cấp cao nhất |
 
-Claude Desktop và Claude Code không dùng chung các tệp này. Tài liệu Claude Code còn nêu những đường dẫn nó **không** đọc, như `~/.claude/mcp.json` và `~/.claude/.mcp.json`. Server ở phạm vi local gắn với dự án nơi bạn thêm nó, nên sang thư mục khác sẽ như biến mất. Hãy thêm lại tại đó, hoặc dùng `--scope user`.
+Claude Desktop và Claude Code không dùng chung các tệp này. Tài liệu Claude Code còn nêu những đường dẫn nó **không** đọc, như `~/.claude/mcp.json` và `~/.claude/.mcp.json`. Server ở phạm vi local gắn với dự án nơi bạn thêm nó, nên khi mở thư mục khác, bạn sẽ thấy nó như đã biến mất. Hãy thêm lại tại đó, hoặc dùng `--scope user`.
 
 Chưa quen công cụ này? Xem [buổi đầu với Claude Code](@guide:claude-code). Lưu ý là [CLAUDE.md](@guide:claude-md-project-setup) chứa chỉ dẫn cho trợ lý, không phải nơi khai báo server.
 
@@ -75,7 +75,7 @@ Tệp `.mcp.json` sau lấy từ hướng dẫn nhanh chính thức, gồm một
 }
 ```
 
-Server từ xa cần `type` và `url`. Server cục bộ (stdio) cần `command`, thường kèm `args`, và có thể có `env`. Claude Code coi mục không có `type` là stdio, nên một mục chỉ có `url` sẽ lỗi. Hướng dẫn chính thức cho Claude Desktop minh hoạ server cục bộ với `command` và `args`. Đừng mặc định rằng mục từ xa chép từ Claude Code sang sẽ chạy.
+Server từ xa cần `type` và `url`. Server cục bộ (stdio) cần `command`, thường kèm `args`, và có thể có `env`. Claude Code coi mục không có `type` là stdio, nên một mục chỉ có `url` sẽ lỗi. Hướng dẫn chính thức cho Claude Desktop minh họa server cục bộ với `command` và `args`. Vì vậy, đừng cho rằng một mục server từ xa chép từ Claude Code sang sẽ chạy được ở đó.
 
 Những lỗi nên soát:
 
@@ -83,7 +83,7 @@ Những lỗi nên soát:
 - Đường dẫn Windows dùng một dấu gạch chéo ngược. Trong JSON phải viết `C:\\Users\\ten\\data`.
 - Nhét cả dòng lệnh vào `command`. Chỉ để tên chương trình ở đó, mỗi đối số là một phần tử của `args`.
 - Dùng đường dẫn tương đối như `./data`. [Tài liệu gỡ lỗi](https://modelcontextprotocol.io/docs/tools/debugging) lưu ý thư mục làm việc có thể không xác định, nên hãy dùng đường dẫn tuyệt đối.
-- Một khoá xuất hiện hai lần. Trình đọc JSON của Python chỉ giữ cái sau cùng, và không báo gì.
+- Một khóa xuất hiện hai lần. Trình đọc JSON của Python chỉ giữ khóa sau cùng mà không báo gì, và trình đọc khác cũng có thể lặng lẽ làm vậy.
 
 Không muốn gõ tay? [Trình tạo cấu hình MCP](/vi/apps/mcp-config-generator/) sinh sẵn khối cấu hình cho ứng dụng bạn chọn.
 
@@ -221,7 +221,7 @@ Mã thoát là 1 khi có dòng `ERROR`. Dòng `WARN` chỉ là gợi ý và có 
 | Thông báo chứa | Cách sửa |
 | --- | --- |
 | `json: line` | Mở đúng dòng và cột, tìm dấu phẩy thừa hoặc thiếu ngoặc |
-| `duplicate key` | Gộp hai khoá trùng tên làm một |
+| `duplicate key` | Gộp hai khóa trùng tên làm một |
 | `has 'url'` | Thêm đúng `type` cho server từ xa |
 | `'args' must be` | Đổi `args` thành danh sách chuỗi |
 | `not an absolute path` | Viết đường dẫn đầy đủ |
@@ -237,15 +237,15 @@ Chép `command` và `args` ra terminal rồi chạy. [Hướng dẫn kết nối
 
 Nếu terminal chạy được mà ứng dụng thì không, hãy so sánh môi trường:
 
-- Server stdio chỉ thừa hưởng một phần biến môi trường. Biến nào server cần thì khai trong `env`.
+- Server stdio chỉ kế thừa một phần biến môi trường. Biến nào server cần thì khai trong `env`.
 - Ứng dụng có thể không tìm thấy chương trình. Chạy `which npx` (macOS, Linux) rồi ghi đường dẫn đầy đủ vào `command`.
-- Xem lệnh mà `claude mcp get <name>` hiện ra có đúng ý bạn không. Khi thêm bằng dòng lệnh, `--` phải ngăn giữa tuỳ chọn của Claude và lệnh của server.
+- Xem lệnh mà `claude mcp get <name>` hiện ra có đúng ý bạn không. Khi thêm bằng dòng lệnh, `--` phải ngăn giữa tùy chọn của Claude và lệnh của server.
 
 ```bash
 claude mcp add --env API_KEY=YOUR_KEY --transport stdio myserver -- npx -y your-server-package
 ```
 
-`your-server-package` và `YOUR_KEY` chỉ là chỗ giữ chỗ, hãy thay bằng thông tin của bạn. Với server từ xa, `curl -I` kèm URL cho biết nó có trả lời không. Mã `401` hoặc `403` nghĩa là cần xác thực. Mã `404` hoặc `405` vẫn có thể là server đang sống, vì nhiều điểm cuối chỉ nhận POST. Trong PowerShell, dùng `curl.exe`.
+`your-server-package` và `YOUR_KEY` chỉ là giá trị mẫu, hãy thay bằng thông tin của bạn. Với server từ xa, `curl -I` kèm URL cho biết nó có trả lời không. Mã `401` hoặc `403` nghĩa là cần xác thực. Mã `404` hoặc `405` vẫn có thể có nghĩa là server đang chạy, vì nhiều điểm cuối chỉ nhận POST. Trong PowerShell, dùng `curl.exe`.
 
 ## Áp dụng thay đổi và đọc log
 
@@ -275,7 +275,7 @@ Tệp `mcp.log` ghi sự kiện và lỗi kết nối. Tệp `mcp-server-TÊN.lo
 
 ## Đi sâu hơn
 
-**stdout dành riêng cho giao thức.** Server stdio không được ghi log ra stdout. Chỉ một lệnh `print()` lạc vào cũng có thể làm nhiễu thông điệp. Hãy ghi log ra stderr.
+**stdout dành riêng cho giao thức.** Server stdio không được ghi log ra stdout. Chỉ một lệnh `print()` lạc vào cũng đủ làm hỏng các thông điệp. Hãy ghi log ra stderr.
 
 **Thử mà không cần ứng dụng.** [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector) kết nối thẳng tới server:
 
@@ -283,7 +283,7 @@ Tệp `mcp.log` ghi sự kiện và lỗi kết nối. Tệp `mcp-server-TÊN.lo
 npx @modelcontextprotocol/inspector node /absolute/path/to/server.js
 ```
 
-Tại thời điểm kiểm tra, công cụ này yêu cầu Node.js 22.23.4+, 24.22.1+ hoặc 26.12.1+. Nếu Inspector kết nối được còn ứng dụng thì không, hãy xem lại cấu hình, môi trường và log của ứng dụng. Nếu cả hai đều hỏng, lỗi nhiều khả năng ở server. Tài liệu cũng cảnh báo Inspector có thể lưu giá trị bí mật trong `env`, nên đọc phần đó trước.
+Lúc chúng tôi kiểm tra, công cụ này yêu cầu Node.js 22.23.4+, 24.22.1+ hoặc 26.12.1+. Nếu Inspector kết nối được còn ứng dụng thì không, hãy xem lại cấu hình, môi trường và log của ứng dụng. Nếu cả hai đều hỏng, lỗi nhiều khả năng ở server. Tài liệu cũng cảnh báo Inspector có thể lưu giá trị bí mật trong `env`, nên đọc phần đó trước.
 
 **Biến trong `.mcp.json`.** Claude Code thay `${VAR}` và `${VAR:-default}` trong `command`, `args`, `env`, `url` và `headers`. Nhờ vậy cả nhóm commit được tệp cấu hình mà không commit token. Biến chưa đặt và không có giá trị mặc định sẽ giữ nguyên dạng chữ và kèm cảnh báo. Xem [tài liệu tham khảo MCP](https://code.claude.com/docs/en/mcp).
 
@@ -305,4 +305,4 @@ Không. Script chỉ đọc văn bản. Lỗi thông tin đăng nhập, gói cà
 
 ### Nên để API key ở đâu?
 
-Với tệp chỉ mình bạn đọc, đặt trong `env`. Với Claude Code, nhất là `.mcp.json` dùng chung, hãy dùng tham chiếu `${VAR}`. Không commit khoá thật. Nếu lỡ chia sẻ, hãy thu hồi khoá đó ngay.
+Với tệp chỉ mình bạn đọc, đặt trong `env`. Với Claude Code, nhất là `.mcp.json` dùng chung, hãy dùng tham chiếu `${VAR}`. Không commit API key thật. Nếu lỡ chia sẻ, hãy thu hồi key đó ngay.

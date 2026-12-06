@@ -7,12 +7,12 @@ order: 11
 resource: automation
 related: agents, prompts, free-workflow
 verified: 2026-12-02
-value: An error-handling and idempotency table for AI workflows, a payback calculation with stated assumptions, and a pre-launch runbook that separates drafts from irreversible actions.
+value: Bảng xử lý lỗi và tính idempotent cho quy trình tự động có AI, phép tính hoàn vốn với giả định nêu rõ, và quy trình trước khi chạy tách bản nháp khỏi các hành động không thể hoàn tác.
 format: explainer-deep
 opening: question
 ---
 
-Tại sao một tự động hóa chạy ngon suốt tuần đầu rồi bỗng gửi trùng, bỏ sót hoặc im lặng hỏng? Vì người ta thường nhìn nó như một phép màu, trong khi nó là một dây chuyền có các bộ phận rất cụ thể. Hiểu dây chuyền đó thì bạn dựng được, và sửa được khi nó trục trặc.
+Tại sao một quy trình tự động chạy trơn tru suốt tuần đầu rồi bỗng gửi trùng, bỏ sót hoặc hỏng mà không báo gì? Vì người ta thường nhìn nó như một phép màu, trong khi nó là một dây chuyền có các bộ phận rất cụ thể. Hiểu dây chuyền đó thì bạn dựng được, và sửa được khi nó trục trặc.
 
 **Tự động hóa** là phần mềm làm thay các bước lặp lại. **Bước AI** là một bước trong đó mô hình đọc, gắn nhãn, tóm tắt hoặc soạn nháp văn bản, việc trước đây cần người làm. Không cần biết lập trình để bắt đầu.
 
@@ -56,7 +56,7 @@ Ba bước giữa là chỗ phần lớn kỹ thuật nằm. Phần dưới đi 
 | Dữ liệu giữa các bước | Mỗi bước nhận kết quả bước trước và truyền tiếp | Bước sau phụ thuộc đúng tên trường và định dạng của bước trước |
 | Bước AI | Sinh văn bản từ chỉ dẫn và đầu vào | Kết quả có thể khác giữa các lần chạy, và có thể tự tin mà sai |
 | Mã kiểm tra | Xác minh đầu ra AI trước khi đi tiếp | Chỉ dặn AI "trả JSON" là chưa đủ, phải kiểm tra bằng mã |
-| Hành động | Tạo tác động thật ngoài workflow | Hành động không hoàn tác được (gửi mail, xóa, trả tiền) cần người duyệt |
+| Hành động | Tạo tác động thật ra bên ngoài quy trình | Hành động không hoàn tác được (gửi email, xóa, trả tiền) cần người duyệt |
 
 ### Bước AI là mảnh không đoán trước được
 
@@ -68,38 +68,38 @@ Bạn gắn nhãn tin nhắn của khách. Chỉ trả về JSON:
 Nếu không chắc, dùng "cau_hoi". Không bao giờ hứa hoàn tiền hay giảm giá.
 ```
 
-Rồi để một đoạn mã kiểm tra: nhãn có thuộc danh sách không, câu trả lời có dưới 60 từ không. Sai thì chuyển sang "cần xử lý", đừng bỏ rơi. AI có thể sai một cách tự tin, như giải thích trong bài [AI bịa thông tin](@guide:hallucination), nên người duyệt là lưới an toàn tốt nhất, gọi là **human-in-the-loop**. Giai đoạn đầu chỉ để workflow soạn nháp, chưa nối bước gửi.
+Rồi để một đoạn mã kiểm tra: nhãn có thuộc danh sách không, câu trả lời có dưới 60 từ không. Sai thì chuyển sang "cần xử lý", đừng bỏ rơi. AI có thể sai một cách tự tin, như giải thích trong bài [AI bịa thông tin](@guide:hallucination), nên người duyệt là lưới an toàn tốt nhất, gọi là **human-in-the-loop**. Giai đoạn đầu chỉ để quy trình soạn nháp, chưa nối bước gửi.
 
 ### Lỗi và thử lại
 
-| Bạn thấy | Nguyên nhân có khả năng | Hướng xử lý |
+| Bạn thấy | Nguyên nhân có thể | Hướng xử lý |
 | --- | --- | --- |
 | Lỗi một lần rồi chạy lại được | Mạng chập chờn, dịch vụ tạm ngừng | Thử lại vài lần có khoảng nghỉ |
 | Lỗi mọi lần | Đầu vào xấu hoặc định dạng đã đổi | Đẩy mục vào "cần xử lý", báo người phụ trách |
 | Báo vượt giới hạn tốc độ (rate limit) | Gọi quá nhiều cùng lúc | Chậm lại, gom lô, thử lại với khoảng chờ tăng dần và giới hạn số lần |
 | Một mục xuất hiện hai lần | Thử lại sau khi đã thành công một phần, hoặc trigger chạy hai lần | Làm bước đó idempotent (xem dưới) |
 
-**Idempotency** nghĩa là chạy một bước hai lần cho cùng kết quả như chạy một lần. Trước khi tạo dòng hay lưu bản nháp, kiểm tra một khóa duy nhất (như mã tin nhắn) và bỏ qua nếu đã có. Nhờ vậy thử lại không tạo bản sao. Đặt thêm giới hạn dùng để một vòng lặp không đội chi phí hoặc gửi tràn tin.
+**Idempotency** nghĩa là chạy một bước hai lần cho cùng kết quả như chạy một lần. Trước khi tạo dòng hay lưu bản nháp, kiểm tra một khóa duy nhất (như mã tin nhắn) và bỏ qua nếu đã có. Nhờ vậy thử lại không tạo bản sao. Đặt thêm giới hạn sử dụng để một vòng lặp lỗi không đẩy chi phí lên hay gửi tin tràn lan.
 
 ### Cảnh báo khi hỏng
 
-Một dây chuyền im lặng hỏng là loại tệ nhất. Ở n8n, tạo một workflow riêng có node đầu tiên là [Error Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/), rồi mở workflow chính, vào Options, Settings và chọn workflow đó làm Error workflow, sau đó nối một bước thông báo. Giao diện đổi theo thời gian, nên xem [xử lý lỗi trong n8n](https://docs.n8n.io/flow-logic/error-handling/). Error workflow chỉ chạy ở các lần thực thi tự động, nên chạy thử thủ công sẽ không kích hoạt nó.
+Dây chuyền hỏng mà không báo gì là loại tệ nhất. Ở n8n, tạo một workflow riêng có node đầu tiên là [Error Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/), rồi mở workflow chính, vào Options, Settings và chọn workflow đó làm Error workflow, sau đó nối một bước thông báo. Giao diện đổi theo thời gian, nên xem [xử lý lỗi trong n8n](https://docs.n8n.io/flow-logic/error-handling/). Error workflow chỉ chạy ở các lần thực thi tự động, nên chạy thử thủ công sẽ không kích hoạt nó.
 
 ### Bảo mật: dữ liệu vào là không đáng tin
 
-Tự động hóa chuyển dữ liệu giữa các dịch vụ. Chỉ gửi dữ liệu bước AI cần, cấp mỗi kết nối quyền tối thiểu, giữ mật khẩu và khóa trong phần cài đặt bảo mật của nền tảng, không để trong prompt hay tài liệu chung. Văn bản từ email hay biểu mẫu có thể chứa chỉ dẫn nhằm đánh lừa AI. [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) khuyên quyền tối thiểu, kiểm tra đầu ra bằng mã và người duyệt cho hành động rủi ro cao, nên hãy cho workflow chỉ quyền soạn nháp. Với quy trình rủi ro rộng hơn, xem [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework). Tuân theo quy định nơi làm việc trước khi nối tài khoản công ty.
+Tự động hóa chuyển dữ liệu giữa các dịch vụ. Chỉ gửi dữ liệu bước AI cần, cấp mỗi kết nối quyền tối thiểu, giữ mật khẩu và khóa trong phần cài đặt bảo mật của nền tảng, không để trong prompt hay tài liệu chung. Văn bản từ email hay biểu mẫu có thể chứa chỉ dẫn nhằm đánh lừa AI. [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) khuyên quyền tối thiểu, kiểm tra đầu ra bằng mã và người duyệt cho hành động rủi ro cao, nên hãy chỉ cấp cho quy trình quyền soạn nháp. Với quy trình rủi ro rộng hơn, xem [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework). Tuân theo quy định nơi làm việc trước khi nối tài khoản công ty.
 
-## Workflow hay agent: hai kiểu dây chuyền
+## Quy trình cố định hay agent: hai kiểu dây chuyền
 
-Workflow cố định giống bếp có công thức: mỗi phiếu đi cùng một đường. [AI agent](@guide:agents) giống đầu bếp tự quyết định bước kế tiếp: linh hoạt hơn nhưng khó đoán hơn. Anthropic khuyên dùng "giải pháp đơn giản nhất có thể" và chỉ thêm độ phức tạp khi nó cải thiện kết quả đo được ([Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)). Với dự án đầu, chọn workflow cố định. Công cụ để dựng: nền tảng no-code như n8n, Zapier, Make (so sánh ở [n8n, Zapier hay Make](@guide:n8n-vs-zapier-make)), tính năng có sẵn trong ứng dụng, hoặc script nhỏ gọi API. Giá và giới hạn thay đổi, hãy xem tài liệu hiện hành như [tài liệu n8n](https://docs.n8n.io/).
+Quy trình cố định giống bếp có công thức: mỗi phiếu đi cùng một đường. [AI agent](@guide:agents) giống đầu bếp tự quyết định bước kế tiếp: linh hoạt hơn nhưng khó đoán hơn. Anthropic khuyên dùng "giải pháp đơn giản nhất có thể" và chỉ thêm độ phức tạp khi nó cải thiện kết quả đo được ([Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)). Với dự án đầu, hãy chọn quy trình cố định. Công cụ để dựng: nền tảng no-code như n8n, Zapier, Make (so sánh ở [n8n, Zapier hay Make](@guide:n8n-vs-zapier-make)), tính năng có sẵn trong ứng dụng, hoặc script nhỏ gọi API. Giá và giới hạn thay đổi, hãy xem tài liệu hiện hành như [tài liệu n8n](https://docs.n8n.io/).
 
 ## Có đáng làm không: một phép tính có giả định
 
 Giả sử mỗi ngày bạn xử lý 20 tin, mỗi tin soạn tay mất 3 phút, còn với bản nháp AI bạn chỉ cần 1 phút duyệt. Tiết kiệm khoảng 20 x 2 = 40 phút mỗi ngày, tức khoảng 3 giờ mỗi tuần làm việc 5 ngày. Nếu dựng và thử mất 6 giờ, hoàn vốn sau khoảng hai tuần, chưa tính phí nền tảng, phí mô hình và thời gian bảo trì. Hãy thay bằng số thật của bạn; nếu duyệt tốn gần bằng tự làm thì đừng tự động hóa.
 
-Trước khi bật chạy thật: một người phụ trách và một kênh cảnh báo, một khóa duy nhất cho mỗi mục, đầu ra đã được kiểm tra, mức trần chi phí hằng tháng, và mười mục mẫu (tự bịa hoặc đã ẩn danh, gồm một mục trống) đã qua. Chạy trên ít mục thật trước, ghi lại những gì đã đổi để hoàn tác, giữ quy trình thủ công cũ cho đến khi tự động hóa chứng tỏ được mình.
+Trước khi bật chạy thật: một người phụ trách và một kênh cảnh báo, một khóa duy nhất cho mỗi mục, đầu ra đã được kiểm tra, mức trần chi phí hằng tháng, và mười mục mẫu (tự bịa hoặc đã ẩn danh, gồm một mục trống) đã qua. Chạy trên ít mục thật trước, ghi lại những gì đã đổi để hoàn tác, giữ quy trình thủ công cũ cho đến khi bản tự động chứng minh được là chạy ổn.
 
-**Khi lời khuyên này KHÔNG áp dụng.** Việc chỉ xảy ra vài lần mỗi năm thì làm tay thường rẻ hơn. Việc đòi phán đoán cao, hậu quả lớn hoặc dữ liệu rất nhạy cảm (y tế, pháp lý, tài chính) thì chỉ dùng AI hỗ trợ người, đừng để nó tự chạy. Mục tiêu mở, không có bước cố định hợp với agent hơn: xem [ví dụ AI agent thực tế](@guide:ai-agents-examples). Muốn dựng dài hơn với email, xem [tự động hóa email với n8n và AI](@guide:automate-email-with-n8n) và [n8n cho người mới](@guide:n8n-tutorial-beginners).
+**Khi nào lời khuyên này không áp dụng.** Việc chỉ xảy ra vài lần mỗi năm thì làm tay thường rẻ hơn. Việc đòi phán đoán cao, hậu quả lớn hoặc dữ liệu rất nhạy cảm (y tế, pháp lý, tài chính) thì chỉ dùng AI hỗ trợ người, đừng để nó tự chạy. Mục tiêu mở, không có bước cố định hợp với agent hơn: xem [ví dụ AI agent thực tế](@guide:ai-agents-examples). Muốn dựng dài hơn với email, xem [tự động hóa email với n8n và AI](@guide:automate-email-with-n8n) và [n8n cho người mới](@guide:n8n-tutorial-beginners).
 
 Muốn tự dựng dây chuyền đầu tiên? Hãy tải [phiếu lập kế hoạch tự động hóa đầu tiên miễn phí](@res:automation), điền trigger, đầu vào, bước AI, đầu ra, người phụ trách và kế hoạch khi lỗi trước khi mở bất kỳ công cụ nào.
 
@@ -111,7 +111,9 @@ Muốn tự dựng dây chuyền đầu tiên? Hãy tải [phiếu lập kế ho
 - Bật cảnh báo lỗi và nhớ error workflow chỉ chạy ở lần chạy tự động.
 - Bắt đầu bằng bản nháp có người duyệt, chỉ gửi dữ liệu cần thiết.
 
-**Nguồn (đã kiểm tra 2026-12-02)**
+## Nguồn
+
+Kiểm tra lần cuối: 2026-12-02.
 
 - [Anthropic: Building effective agents (workflow so với agent)](https://www.anthropic.com/engineering/building-effective-agents)
 - [n8n Docs: Error Trigger node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/)
@@ -124,7 +126,7 @@ Muốn tự dựng dây chuyền đầu tiên? Hãy tải [phiếu lập kế ho
 
 ### Tôi có cần biết lập trình không?
 
-Không. Nhiều nền tảng no-code cho phép bạn xây workflow bằng giao diện trực quan. Code cho thêm quyền kiểm soát về sau, nhưng không bắt buộc với dự án đầu tiên.
+Không. Nhiều nền tảng no-code cho phép bạn xây workflow bằng giao diện trực quan. Viết mã cho bạn thêm quyền kiểm soát về sau, nhưng không bắt buộc với dự án đầu tiên.
 
 ### Tự động hóa tốn bao nhiêu?
 

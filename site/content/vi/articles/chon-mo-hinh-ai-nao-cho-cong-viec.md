@@ -9,24 +9,24 @@ category: basics
 tags: chọn mô hình AI|so sánh|chi phí
 tagkeys: choose-model|comparison|cost
 flow: Mô tả nhiệm vụ>Xác định ràng buộc>Thử trên 3 ví dụ thật>So sánh kết quả và chi phí>Chốt và xem lại định kỳ
-glance: Câu hỏi đầu tiên=Nhiệm vụ của bạn là gì|Cách kiểm tra=Thử 3 ví dụ thật của bạn|Tần suất xem lại=Vài tháng một lần
+glance: Câu hỏi đầu tiên=Nhiệm vụ của bạn là gì|Cách kiểm tra=Thử 3 ví dụ thật của bạn|Tần suất xem lại=Mỗi tháng hoặc mỗi quý
 anchors: chọn mô hình AI nào cho công việc|chọn mô hình AI|nên dùng mô hình AI nào|chọn AI phù hợp công việc
 sources: Anthropic - Models overview|https://platform.claude.com/docs/en/models/overview;;OpenAI - Models|https://developers.openai.com/api/docs/models;;Google - Gemini API models|https://aistudio.google.com/docs/models;;NIST - AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 related: compare, tokens, caching, context
 level: Trung cấp
-value: A scoring sheet, an explicit-assumption cost formula and a small-first routing pattern for choosing a model from real tasks instead of release news.
+value: Bảng chấm điểm, công thức chi phí với giả định nêu rõ và mẫu định tuyến ưu tiên mô hình nhỏ để chọn mô hình từ tác vụ thật thay vì tin tức ra mắt.
 verified: 2026-12-02
 format: decision-tree
 opening: definition-contrast
 ---
 
-Chọn mô hình không phải là chọn thương hiệu. Thương hiệu là một logo và một gói đăng ký. Mô hình là một tổ hợp cụ thể của chất lượng, tốc độ, giá, lượng văn bản nó xử lý được cùng lúc, công cụ nó dùng được và chính sách dữ liệu đi kèm, và các thứ này khác nhau theo từng nhóm mô hình ngay trong một hãng. Hỏi "mô hình nào tốt nhất?" là gộp hai thứ làm một, và không bảng xếp hạng nào trả lời được cho việc của bạn chiều thứ Ba tuần này.
+Chọn mô hình không phải là chọn thương hiệu. Thương hiệu là một logo và một gói trả phí. Mô hình là một tổ hợp cụ thể của chất lượng, tốc độ, giá, lượng văn bản nó xử lý được cùng lúc, công cụ nó dùng được và chính sách dữ liệu đi kèm, và các thứ này khác nhau theo từng nhóm mô hình ngay trong một hãng. Hỏi "mô hình nào tốt nhất?" là đang gộp hai thứ làm một, và không bảng xếp hạng nào trả lời được câu đó cho đúng việc bạn cần làm chiều thứ Ba tuần này.
 
 Vì vậy bài này đi từ tình huống của bạn. Trả lời các câu hỏi theo thứ tự, đi theo nhánh, và bạn sẽ dừng ở một nhóm mô hình cùng một bài thử nhỏ, không phải một tên sản phẩm. Tên đổi mỗi vài tuần, nên danh sách hiện hành hãy xem ở trang của nhà cung cấp: [tổng quan mô hình của Anthropic](https://platform.claude.com/docs/en/models/overview), [trang mô hình của OpenAI](https://developers.openai.com/api/docs/models) và [trang mô hình Gemini của Google](https://aistudio.google.com/docs/models). Benchmark công khai hữu ích để lập danh sách rút gọn, nhưng chúng đo những thứ cụ thể trong điều kiện cụ thể, ít khi giống tài liệu, giọng văn và mức chịu rủi ro của bạn.
 
 ## Cây quyết định
 
-Đọc từ trên xuống. Dừng ở nhánh đầu tiên khớp.
+Đọc từ trên xuống và dừng ở nhánh đầu tiên khớp với bạn.
 
 ```text
 H1  Đầu vào có dữ liệu riêng tư hoặc mật không?
@@ -56,7 +56,7 @@ H5  Cần tìm web, tệp, ảnh, bảng tính hoặc chạy mã không?
 
 ### H1: dữ liệu nhạy cảm đi trước
 
-Chất lượng có tốt đến đâu cũng vô ích nếu loại tài khoản hay điều khoản dữ liệu đã loại công cụ ra. Hãy xử lý chuyện này trước mọi thứ. Bài [danh sách kiểm tra quyền riêng tư](@guide:ai-privacy-checklist) và [thói quen dùng AI an toàn](@guide:safety) nói rõ cần xem những gì. Nếu không xác nhận được điều khoản, hãy bỏ chi tiết nhạy cảm hoặc đổi sang công cụ đã được duyệt.
+Chất lượng có tốt đến đâu cũng vô ích nếu loại tài khoản hay điều khoản dữ liệu đã loại công cụ ra. Hãy xử lý chuyện này trước mọi thứ. Bài [checklist quyền riêng tư](@guide:ai-privacy-checklist) và [thói quen dùng AI an toàn](@guide:safety) nói rõ cần xem những gì. Nếu không xác nhận được điều khoản, hãy bỏ chi tiết nhạy cảm hoặc đổi sang công cụ đã được duyệt.
 
 ### H2: chi phí kỳ vọng của một lỗi
 
@@ -68,11 +68,11 @@ Mô hình phải giữ bao nhiêu văn bản cùng lúc? Hãy đọc về [cửa
 
 ### H4: khối lượng
 
-Mỗi ngày một câu hỏi hay mỗi tháng mười nghìn lượt? Ở khối lượng lớn, chi phí và bộ nhớ đệm quyết định, xem [prompt caching](@guide:caching).
+Mỗi ngày một câu hỏi hay mỗi tháng mười nghìn lượt? Ở khối lượng lớn, chi phí và cache là yếu tố quyết định, xem [prompt caching](@guide:caching).
 
 ### H5: công cụ và phần còn lại
 
-Không phải mô hình hay ứng dụng nào cũng có đủ công cụ. Tốc độ và ngân sách (miễn phí, thuê bao hay trả theo lượng dùng, hãy xem trang giá hiện hành) sẽ phân định khi còn lưỡng lự. Một số ứng dụng tự chọn mô hình cho bạn, khi đó các nhãn nhóm bên dưới vẫn mô tả đúng quy luật.
+Không phải mô hình hay ứng dụng nào cũng có đủ công cụ. Tốc độ và ngân sách (miễn phí, thuê bao hay trả theo lượng dùng, hãy xem trang giá hiện hành) sẽ phân định khi còn lưỡng lự. Một số ứng dụng tự chọn mô hình cho bạn; khi đó các nhóm mô tả bên dưới vẫn đúng về mặt nguyên tắc.
 
 ## Các lá: bạn chọn gì và đánh đổi gì
 
@@ -90,7 +90,7 @@ Những việc thường rơi vào đâu: viết lại một đoạn cho thân t
 
 ## Thử trước khi chốt
 
-Cây cho bạn một ứng viên. Bài thử mười phút xác nhận nó.
+Cây quyết định cho bạn một ứng viên, còn bài thử mười phút sẽ xác nhận ứng viên đó.
 
 1. Gom **ba đến năm ví dụ thật** của việc bạn, đã bỏ chi tiết nhạy cảm.
 2. Viết **một prompt rõ ràng**, giữ nguyên chữ cho mọi mô hình. Xem [prompt engineering cho người mới](@guide:prompt-engineering-guide).
@@ -126,7 +126,7 @@ ví_dụ | mô_hình/nhóm | đúng? (0-2) | giọng ổn? (0-2) | phút sửa |
 
 Dùng cùng một prompt cho mọi dòng. Vi phạm quy tắc loại trực tiếp thì mô hình bị loại, dù các điểm khác ra sao.
 
-### Cạm bẫy từ thực tế
+### Lỗi hay gặp khi làm thật
 
 - **Đánh giá trên một ví dụ:** dùng ít nhất ba đến năm.
 - **Prompt chỉnh riêng cho một mô hình:** dành một giờ tối ưu prompt cho A rồi so với B chưa chỉnh là so sánh thiên vị.

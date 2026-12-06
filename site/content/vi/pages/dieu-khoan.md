@@ -11,7 +11,7 @@ Các Điều khoản sử dụng này ("Điều khoản") điều chỉnh việc
 
 ## 1. Phạm vi và chấp nhận
 
-Các Điều khoản này áp dụng cho Website và các hướng dẫn, bài viết, mẫu, danh sách kiểm tra cùng tài nguyên khác chúng tôi đăng trên đó ("Nội dung" và "Tài nguyên miễn phí"). Chúng không điều chỉnh các nền tảng bên thứ ba mà chúng tôi liên kết, như YouTube hay Facebook, vốn có điều khoản riêng.
+Các Điều khoản này áp dụng cho Website và các hướng dẫn miễn phí, bài viết, mẫu, checklist cùng tài nguyên khác chúng tôi đăng trên đó ("Nội dung" và "Tài nguyên miễn phí"). Chúng không điều chỉnh các nền tảng bên thứ ba mà chúng tôi liên kết, như YouTube hay Facebook, vốn có điều khoản riêng.
 
 Khi truy cập hoặc sử dụng Website, bạn đồng ý với các Điều khoản này, [Chính sách riêng tư](/vi/chinh-sach-rieng-tu/) và [Chính sách cookie](/vi/chinh-sach-cookie/). Nếu không đồng ý, vui lòng không sử dụng Website. Nếu bạn dùng Website thay mặt một tổ chức, bạn xác nhận mình có thẩm quyền ràng buộc tổ chức đó.
 
@@ -40,9 +40,9 @@ Khi chưa có văn bản cho phép của chúng tôi, bạn không được:
 - bán, bán lại, cấp phép lại, cho thuê hoặc thương mại hóa Tài nguyên miễn phí, hay đưa chúng vào sản phẩm hoặc dịch vụ trả phí cung cấp cho người khác;
 - đăng lại hoặc phân phối lại như của riêng bạn, hoặc xóa ghi công và thông báo của chúng tôi;
 - sao chép hàng loạt hoặc tạo bản sao (mirror) của Website;
-- dùng Nội dung để huấn luyện dịch vụ cạnh tranh vi phạm pháp luật hoặc quyền của chúng tôi.
+- dùng Nội dung để huấn luyện một dịch vụ cạnh tranh, nếu việc đó vi phạm pháp luật hoặc quyền của chúng tôi.
 
-Chúng tôi hoan nghênh việc trích dẫn ngắn kèm liên kết về nguồn, trong giới hạn sử dụng hợp lý theo luật. Tài nguyên có giấy phép riêng thì tuân theo giấy phép đó. Chúng tôi có thể thay đổi hoặc gỡ bất kỳ tài nguyên nào vào bất cứ lúc nào.
+Chúng tôi hoan nghênh việc trích dẫn ngắn kèm liên kết về nguồn, trong giới hạn sử dụng hợp lý (fair use) hoặc ngoại lệ tương đương theo luật. Tài nguyên có giấy phép riêng thì tuân theo giấy phép đó. Chúng tôi có thể thay đổi hoặc gỡ bất kỳ tài nguyên nào vào bất cứ lúc nào.
 
 ## 6. Sử dụng được phép và hành vi bị cấm
 
@@ -60,7 +60,7 @@ Nếu phát hiện lỗ hổng bảo mật, vui lòng thông báo có trách nhi
 
 ## 7. Liên kết, nền tảng và nhãn hiệu bên thứ ba
 
-Website có liên kết tới các website và nền tảng bên thứ ba, gồm YouTube, Facebook và nhà cung cấp công cụ AI. Chúng tôi không kiểm soát và không chịu trách nhiệm về nội dung, tính khả dụng, điều khoản, giá cả hay thực tiễn của họ. Liên kết không phải là sự bảo chứng. Bạn tự chịu rủi ro khi sử dụng website bên thứ ba và tuân theo điều khoản, chính sách của họ.
+Website có liên kết tới các website và nền tảng bên thứ ba, gồm YouTube, Facebook và nhà cung cấp công cụ AI. Chúng tôi không kiểm soát và không chịu trách nhiệm về nội dung, tính khả dụng, điều khoản, giá cả hay cách làm của họ. Liên kết không phải là sự bảo chứng. Bạn tự chịu rủi ro khi sử dụng website bên thứ ba và tuân theo điều khoản, chính sách của họ.
 
 Nếu dùng liên kết affiliate, chúng tôi sẽ ghi nhãn và gắn rel="sponsored", như giải thích trong [Công khai affiliate](/vi/cong-khai-affiliate/). Hiện chưa có liên kết nào đang hoạt động. Chúng tôi tuân thủ pháp luật quảng cáo và quy định về bảo chứng hiện hành.
 

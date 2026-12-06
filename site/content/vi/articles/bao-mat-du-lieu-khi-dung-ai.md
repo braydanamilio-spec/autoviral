@@ -14,15 +14,15 @@ anchors: bảo mật dữ liệu khi dùng AI|quyền riêng tư khi dùng AI|b�
 sources: OpenAI - Data controls in ChatGPT|https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt;;Anthropic - How do I change my privacy settings|https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-privacy-settings;;Google - Gemini Apps Activity|https://support.google.com/gemini/answer/13278892;;NIST - AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 related: safety, hallucination, is-chatgpt-safe, best-free-ai-tools
 level: Người mới bắt đầu
-value: A risk table separating account takeover, training use, retention and injection, plus a runnable local redaction script for Vietnamese phone numbers, emails and 12-digit IDs.
+value: Bảng rủi ro phân biệt chiếm tài khoản, dùng dữ liệu để huấn luyện, lưu giữ dữ liệu và injection, cùng script che dữ liệu cục bộ chạy được cho số điện thoại, email và số định danh 12 chữ số của Việt Nam.
 verified: 2026-12-02
 format: checklist
 opening: myth
 ---
 
-Có một niềm tin quen thuộc: "mình tắt huấn luyện rồi nên cuộc trò chuyện là riêng tư." Tắt công tắc cải thiện mô hình chỉ thay đổi cách các cuộc trò chuyện *sau này* có thể được dùng. Nó không xóa những cuộc đã lưu, không ẩn chúng khỏi mọi hệ thống và không bảo vệ tài khoản khi người khác đăng nhập được. Bài này là danh sách **bảo mật dữ liệu khi dùng AI** để rà soát trong khoảng mười phút cho những tài khoản bạn đã có, chia nhóm để bạn đánh dấu từng mục. Giao diện thay đổi thường xuyên, vì vậy hãy coi tên mục là từ khóa để tìm, và đối chiếu với trang trợ giúp hiện hành của nhà cung cấp.
+Có một niềm tin quen thuộc: "mình tắt huấn luyện rồi nên cuộc trò chuyện là riêng tư." Tắt công tắc cải thiện mô hình chỉ ảnh hưởng đến việc các cuộc trò chuyện *sau này* có được dùng hay không. Nó không xóa những cuộc đã lưu, không ẩn chúng khỏi mọi hệ thống và không bảo vệ tài khoản khi người khác đăng nhập được. Bài này là checklist **bảo mật dữ liệu khi dùng AI** để rà soát trong khoảng mười phút cho những tài khoản bạn đã có, chia nhóm để bạn đánh dấu từng mục. Giao diện thay đổi thường xuyên, vì vậy hãy coi tên mục là từ khóa để tìm, và đối chiếu với trang trợ giúp hiện hành của nhà cung cấp.
 
-Không cài đặt nào khiến việc chia sẻ dữ liệu nhạy cảm hết rủi ro. Cách bảo vệ riêng tư tốt nhất vẫn là không dán thứ mà bạn không chịu nổi nếu bị lộ. Tư duy này nằm trong [dùng AI an toàn](@guide:safety) và bài [ChatGPT có an toàn không](@guide:is-chatgpt-safe).
+Không cài đặt nào khiến việc chia sẻ dữ liệu nhạy cảm hết rủi ro. Cách bảo vệ quyền riêng tư tốt nhất vẫn là đừng dán thứ gì mà bạn không chấp nhận được nếu bị lộ. Tư duy này nằm trong [dùng AI an toàn](@guide:safety) và bài [ChatGPT có an toàn không](@guide:is-chatgpt-safe).
 
 ## Danh sách rà soát
 
@@ -47,20 +47,20 @@ Hẹn giờ mười phút và đi qua từng nhóm cho mọi trợ lý bạn dù
 
 - [ ] Tôi đã quyết định lịch sử giữ bao lâu và bật tự động xóa nếu dịch vụ có.
 - [ ] Tôi đã xóa các cuộc trò chuyện cũ chứa thông tin cá nhân.
-- [ ] Tôi đã xem mục quản lý tệp để xóa các file từng tải lên.
+- [ ] Tôi đã xem mục quản lý tệp để xóa các tệp từng tải lên.
 - [ ] Tôi hiểu xóa một cuộc trò chuyện nghĩa là nó biến mất khỏi tầm nhìn của tôi, chưa chắc biến mất khỏi mọi nơi cùng lúc.
 
 ### Nhóm 4: Thói quen
 
-- [ ] Tôi đã viết danh sách "không dán": mật khẩu, mã OTP, số thẻ, số căn cước, khóa API, dữ liệu sức khỏe của người khác, hợp đồng có điều khoản bảo mật.
+- [ ] Tôi đã viết danh sách "không dán": mật khẩu, mã OTP, số thẻ, số căn cước, API key, dữ liệu sức khỏe của người khác, hợp đồng có điều khoản bảo mật.
 - [ ] Tôi ẩn danh tên, số điện thoại, địa chỉ, mã đơn hàng trước khi dán (script ở phần dưới).
-- [ ] Tôi chỉ dán đoạn cần thiết, không dán cả file.
+- [ ] Tôi chỉ dán đoạn cần thiết, không dán cả tệp.
 - [ ] Với việc ở công ty, tôi làm theo chính sách dùng AI của công ty trước.
 - [ ] Tôi đặt nhắc nhở ba tháng một lần để rà lại.
 
 ## Cài đặt nằm ở đâu theo từng dịch vụ
 
-Tên mục lấy từ trang trợ giúp của các hãng tại thời điểm viết và từng bị đổi tên.
+Tên mục lấy từ trang trợ giúp của các hãng tại thời điểm viết; các mục này từng bị đổi tên.
 
 | Dịch vụ | Mục cần tìm | Trang trợ giúp nói gì | Nguồn |
 | --- | --- | --- | --- |
@@ -135,7 +135,7 @@ Tải [checklist dùng AI an toàn](@res:safety) bản in sẵn, mở cài đặ
 
 ## Tóm tắt nhanh
 
-- Riêng tư có hai nửa: cài đặt của nhà cung cấp và những gì bạn chọn dán vào.
+- Quyền riêng tư có hai phần: cài đặt của nhà cung cấp và những gì bạn chọn dán vào.
 - Tìm công tắc huấn luyện, bộ nhớ, lịch sử và chế độ tạm thời ở mỗi trợ lý.
 - Tắt huấn luyện chỉ tác động đến việc dùng về sau, không xóa mọi thứ.
 - Loại tài khoản quan trọng: tài khoản công việc và trường học theo quy tắc khác.

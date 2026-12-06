@@ -11,7 +11,7 @@ AI Step Guide là website giáo dục về cách sử dụng công cụ AI. Tran
 
 ## 1. Tình trạng hiện tại
 
-Tại ngày của trang này, **chưa có liên kết affiliate nào đang hoạt động** trên website hoặc trên các kênh mà website hỗ trợ. Chúng tôi hiện không nhận hoa hồng, phí giới thiệu, tiền tài trợ hay bất kỳ khoản bồi hoàn nào cho những gì chúng tôi nhắc đến. Website không hiển thị quảng cáo.
+Tính đến ngày của trang này, **chưa có liên kết affiliate nào đang hoạt động** trên website hoặc trên các kênh mà website hỗ trợ. Chúng tôi hiện không nhận hoa hồng, phí giới thiệu, tiền tài trợ hay bất kỳ khoản bồi hoàn nào cho những gì chúng tôi nhắc đến. Website không hiển thị quảng cáo.
 
 Nếu điều này thay đổi, chúng tôi sẽ cập nhật trang này trước hoặc cùng lúc, và các quy tắc dưới đây sẽ áp dụng ngay từ ngày đầu tiên.
 
@@ -36,7 +36,7 @@ Nếu chúng tôi thêm liên kết affiliate:
 
 ## 4. Nội dung được tài trợ và quyền truy cập miễn phí
 
-Chúng tôi chưa đăng nội dung được tài trợ. Nếu một công ty trả tiền cho chúng tôi, hoặc cho chúng tôi dùng miễn phí gói trả phí, tín dụng, bản dùng thử, thiết bị hay vé sự kiện liên quan đến nội dung chúng tôi viết hoặc trình bày, chúng tôi sẽ nói rõ ngay trong nội dung đó và nêu đã nhận gì.
+Chúng tôi chưa đăng nội dung được tài trợ. Nếu một công ty trả tiền cho chúng tôi, hoặc cho chúng tôi dùng miễn phí gói trả phí, tín dụng, bản dùng thử, thiết bị hay vé sự kiện liên quan đến nội dung chúng tôi viết hoặc trình bày, chúng tôi sẽ nói rõ ngay trong nội dung đó, tại chính nơi nội dung xuất hiện, và nêu đã nhận gì.
 
 Việc được cấp quyền truy cập miễn phí không buộc chúng tôi phải đăng bất cứ điều gì và không mua được ý kiến thiện cảm. Nếu một công cụ không hoạt động như quảng cáo, chúng tôi sẽ nói như vậy.
 
@@ -44,13 +44,13 @@ Việc được cấp quyền truy cập miễn phí không buộc chúng tôi p
 
 Chúng tôi không bán đánh giá tích cực, xếp hạng hay vị trí "tốt nhất". Mọi so sánh trên website phản ánh việc thử nghiệm và nhận định của chúng tôi tại thời điểm viết, dựa trên tiêu chí nêu trong bài. Quan hệ thương mại, nếu có, sẽ không bao giờ thay đổi một đánh giá, và chúng tôi sẽ không xóa lời phê bình vì lý do đó. Phương pháp biên tập được tóm tắt tại [Thông tin nhà xuất bản](/vi/thong-tin-nha-xuat-ban/).
 
-## 6. Thu nhập: không cam kết
+## 6. Thu nhập: không có tuyên bố nào
 
 Website này hướng dẫn cách dùng công cụ AI. Chúng tôi **không hứa hẹn hay khẳng định** rằng bạn sẽ kiếm được tiền, tiết kiệm một lượng thời gian nhất định hoặc đạt kết quả nào đó khi làm theo nội dung. Các ví dụ chỉ minh họa phương pháp, không phải kết quả điển hình hay đảm bảo. Kết quả phụ thuộc vào kỹ năng, nỗ lực, thị trường, công cụ và nhiều yếu tố chúng tôi không kiểm soát được. Đừng xem bất kỳ nội dung nào ở đây là cơ hội kinh doanh, đầu tư hay thu nhập. Xem [Miễn trừ trách nhiệm](/vi/mien-tru-trach-nhiem/).
 
 Nếu chúng tôi từng nhắc đến thu nhập của chính mình, chúng tôi sẽ nêu rõ giai đoạn, nguồn và việc đó không phải là điển hình.
 
-## 7. Cách để nhận biết
+## 7. Cách nhận biết
 
 - Xem trang này: trang nêu tình trạng hiện tại và sẽ được cập nhật.
 - Tìm thông báo ở đầu trang, nhãn "sponsored" cạnh liên kết và nhãn quảng bá trả phí của nền tảng trên video.

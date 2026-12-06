@@ -32,11 +32,11 @@ Bài này chỉ nói về cách làm trong Canva. Nếu bạn dùng PowerPoint, 
 - Các số liệu của bạn, kèm nguồn của từng số.
 - Logo và ảnh mà bạn có quyền dùng.
 
-Menu, giới hạn theo gói và tên tính năng hay thay đổi. Các bước dưới đây theo trang trợ giúp của Canva vào đầu tháng 12/2026, nên màn hình của bạn có thể khác đôi chút.
+Menu, giới hạn theo gói và tên tính năng hay thay đổi. Các bước dưới đây theo trang trợ giúp của Canva vào đầu tháng 12 năm 2026, nên màn hình của bạn có thể khác đôi chút.
 
 ## Bước 1: viết đề bài
 
-Chỉ gõ một chủ đề như "marketing" thì slide sẽ chung chung. Đề bài đầy đủ cho công cụ chất liệu để làm. Chép mẫu sau và thay phần trong ngoặc nhọn:
+Chỉ gõ một chủ đề như "marketing" thì slide sẽ chung chung. Một đề bài đầy đủ mới cho công cụ đủ chất liệu để làm việc. Chép mẫu sau và thay phần trong ngoặc nhọn:
 
 ```text
 Tạo bài thuyết trình cho <người nghe>.
@@ -50,7 +50,7 @@ Chỗ nào thiếu thông tin thì ghi "cần nguồn". Không tự đặt số 
 
 Hai dòng cuối không bảo đảm công cụ làm theo. Chúng giúp bạn dễ thấy chỗ còn thiếu. Xem thêm [cách viết prompt rõ ràng](@guide:prompts).
 
-Đừng đưa họ tên, dữ liệu khách hàng hay tài liệu mật vào nếu cơ quan chưa cho phép. Bài [dùng AI an toàn](@guide:safety) chỉ ra những gì nên bỏ trước khi dán.
+Đừng đưa họ tên, dữ liệu khách hàng hay tài liệu mật vào nếu tổ chức của bạn chưa cho phép. Bài [dùng AI an toàn](@guide:safety) chỉ ra những gì nên bỏ trước khi dán.
 
 ## Bước 2: nhờ Canva AI và soát dàn ý
 
@@ -61,37 +61,37 @@ Hai dòng cuối không bảo đảm công cụ làm theo. Chúng giúp bạn d�
 3. Gửi đề bài. Canva AI có thể đề xuất một dàn ý.
 4. Chỉnh dàn ý, rồi chọn **Generate presentation**.
 
-Nếu thấy dàn ý, hãy dừng lại và chỉ đọc các tiêu đề từ trên xuống. Chúng phải kể được câu chuyện của bạn. Đổi chỗ, gộp hoặc xóa ngay lúc này, vì sửa thứ tự trước khi dàn trang đỡ tốn công hơn. Nếu không thấy dàn ý, bạn soát y như vậy trên các trang đã tạo.
+Nếu thấy dàn ý, hãy dừng lại và chỉ đọc các tiêu đề từ trên xuống. Chúng phải kể được câu chuyện của bạn. Hãy đổi chỗ, gộp hoặc xóa ngay lúc này, vì sửa thứ tự trước khi dàn trang đỡ tốn công hơn nhiều. Nếu không thấy dàn ý, hãy soát y như vậy trên các trang đã tạo.
 
-Canva cũng có hạn mức dùng AI tùy theo gói. Hãy đọc [trang về mức sử dụng AI](https://www.canva.com/help/ai-access-variantb/) trước khi bấm tạo lại nhiều lần. Bài không ghi con số cụ thể vì chúng thay đổi.
+Canva cũng có hạn mức dùng AI tùy theo gói. Hãy đọc [trang về mức sử dụng AI](https://www.canva.com/help/ai-access-variantb/) trước khi bấm tạo lại nhiều lần. Chúng tôi không ghi con số cụ thể vì chúng hay thay đổi.
 
 ## Bước 3: hoặc bắt đầu từ mẫu có sẵn
 
-Nếu trường hay nhóm của bạn yêu cầu một kiểu trình bày cố định, bạn có thể chọn mẫu trước. Tài liệu trợ giúp của Canva cũng nhắc tới tùy chọn **Edit with AI** để chỉnh mẫu theo yêu cầu của bạn. Bạn có thấy nút này hay không còn tùy tài khoản.
+Nếu trường hay nhóm của bạn yêu cầu một kiểu trình bày cố định, bạn có thể chọn mẫu trước. Tài liệu trợ giúp của Canva cũng nhắc tới tùy chọn **Edit with AI** để điều chỉnh mẫu đã chọn theo prompt của bạn. Bạn có thấy nút này hay không còn tùy tài khoản.
 
 | Tình huống của bạn | Nên bắt đầu thế nào | Cần để ý |
 | --- | --- | --- |
-| Mới có ý tưởng sơ sài | Mô tả cho Canva AI | Ý chung chung, slide thừa |
-| Phải theo nhận diện thương hiệu | Chọn mẫu thương hiệu trước | Chữ tràn khỏi khung |
-| Đã có dàn ý | Dán dàn ý vào đề bài | Trang tự thêm ngoài yêu cầu |
+| Mới có ý tưởng sơ sài | Mô tả cho Canva AI | Nhận định chung chung, slide độn |
+| Phải theo nhận diện thương hiệu | Chọn mẫu hoặc mẫu thương hiệu trước | Chữ tràn khỏi khung |
+| Đã có dàn ý | Dán dàn ý vào đề bài | Trang được thêm vào dù bạn không yêu cầu |
 | Có sẵn tệp PowerPoint | Nhập vào rồi sửa | Phông chữ bị thay khi nhập |
-| Câu chữ pháp lý, tài chính phải chính xác | Tự gõ | Mọi câu viết lại làm lệch nghĩa |
+| Câu chữ pháp lý, tài chính phải chính xác | Tự gõ | Câu bị viết lại làm lệch nghĩa |
 
 ## Bước 4: sửa bản nháp qua bốn lượt
 
 Mỗi lượt chỉ soát một loại lỗi. Làm lẫn lộn dễ bỏ sót.
 
-**Lượt thông điệp.** Mỗi slide có tiêu đề nêu ý chính. "Doanh số" chỉ là nhãn. "Hàng trả lại tăng sau khi đổi bao bì" mới là ý, với điều kiện dữ liệu của bạn cho thấy thế.
+**Lượt thông điệp.** Đặt cho mỗi slide một tiêu đề nêu ý chính. "Doanh số" chỉ là nhãn. "Hàng trả lại tăng sau khi đổi bao bì" mới là một ý, với điều kiện dữ liệu của bạn cho thấy đúng như vậy.
 
-**Lượt cắt.** Xóa slide trùng ý. Rút gạch đầu dòng còn vài chữ chính. Phần giải thích chuyển sang ghi chú người nói. Đọc lại dấu tiếng Việt trên từng trang.
+**Lượt cắt.** Xóa slide trùng ý. Rút gọn gạch đầu dòng: chỉ giữ những gì bạn sẽ không nói ra miệng. Phần giải thích chuyển sang ghi chú của người nói. Đọc lại dấu tiếng Việt trên từng trang.
 
-**Lượt số liệu.** Đối chiếu mọi con số, ngày tháng, tên riêng và câu trích với nguồn của bạn. Công cụ viết bằng AI có thể nói sai rất tự tin. Canva cho biết chữ do [Magic Write](https://www.canva.com/help/about-magic-write/) tạo ra có thể không chính xác hoặc không độc nhất. Bài [AI bịa thông tin](@guide:hallucination) chỉ ra dấu hiệu cần soi.
+**Lượt số liệu.** Đối chiếu mọi con số, ngày tháng, tên riêng và câu trích với nguồn của bạn. Công cụ viết bằng AI có thể nói sai rất tự tin. Canva cho biết chữ do [Magic Write](https://www.canva.com/help/about-magic-write/) tạo ra có thể không chính xác hoặc không độc nhất. Bài [AI bịa thông tin](@guide:hallucination) chỉ ra những dấu hiệu cần để ý.
 
 **Lượt hình thức.** Dùng thống nhất phông và màu. Chữ phải đọc được từ cuối phòng và đủ tương phản với nền. Phông đẹp mà lỗi dấu thì đổi phông khác. Bỏ ảnh chỉ để trang trí.
 
 ### Biểu đồ và hình ảnh
 
-Dựng lại biểu đồ từ bảng số của bạn. Đừng giữ biểu đồ có giá trị mà bạn không tự nhập hoặc kiểm tra. Với ảnh do AI tạo, hãy nhìn kỹ bàn tay, chữ trong ảnh, logo và bản đồ. Sơ đồ gọn gàng vẫn có thể sai. Bài [công cụ AI tạo ảnh miễn phí](@guide:free-ai-image-generators) nêu các câu hỏi về giấy phép cần xem trước khi dùng ảnh.
+Dựng lại biểu đồ từ bảng số của bạn. Đừng giữ biểu đồ nào có giá trị mà bạn không tự nhập hoặc tự kiểm tra. Với ảnh do AI tạo, hãy nhìn kỹ bàn tay, chữ trong ảnh, logo và bản đồ. Sơ đồ gọn gàng vẫn có thể sai. Bài [công cụ AI tạo ảnh miễn phí](@guide:free-ai-image-generators) nêu các câu hỏi về giấy phép cần xem trước khi dùng ảnh.
 
 ## Bước 5: tập nói và xuất tệp
 
@@ -99,7 +99,7 @@ Nói thử cả bài một lần, có bấm giờ. Nếu quá giờ, bỏ bớt 
 
 Nếu người nhận cần tệp PowerPoint, hãy tải bài về dạng PPTX. Xem [trang trợ giúp về định dạng tệp](https://www.canva.com/help/download-file-types/) để biết tùy chọn hiện tại. Canva lưu ý tệp có thể trông khác khi mở trong PowerPoint, và bạn có thể phải sửa tay hoặc cài phông đã dùng. Vì vậy hãy mở tệp tải về trên đúng máy sẽ trình chiếu và bấm qua từng slide.
 
-Nên giữ thêm một bản PDF dự phòng nếu bài không cần hiệu ứng động. Bản này cũng phải mở thử.
+Nếu bài không cần hiệu ứng động, hãy giữ thêm một bản PDF dự phòng. Bản này cũng phải mở thử.
 
 ## Khi bản nháp không ổn
 
@@ -109,7 +109,7 @@ Nên giữ thêm một bản PDF dự phòng nếu bài không cần hiệu ứn
 | Quá nhiều slide | Không giới hạn số lượng | Ghi rõ số slide hoặc xóa bớt |
 | Số liệu lạ | Công cụ tự lấp chỗ trống | Xóa hoặc thay bằng số có nguồn |
 | Chữ tràn khung | Câu dài trong khung cố định | Cắt chữ trước khi thu nhỏ cỡ chữ |
-| Lẫn tiếng Anh | Chưa ghi rõ ngôn ngữ | Yêu cầu tiếng Việt và đọc soát mọi trang |
+| Sai ngôn ngữ hoặc giọng văn lẫn lộn | Chưa ghi rõ ngôn ngữ | Ghi rõ ngôn ngữ (ví dụ tiếng Việt) và đọc soát mọi trang |
 | Không thấy tính năng | Khác gói, khu vực, tài khoản hoặc đợt triển khai | Xem trang trợ giúp hoặc hỏi quản trị nhóm |
 | Tệp PowerPoint bị xô lệch | Thiếu hoặc bị thay phông | Cài phông hoặc đổi sang phông phổ biến |
 
@@ -117,7 +117,7 @@ Nên giữ thêm một bản PDF dự phòng nếu bài không cần hiệu ứn
 
 Nếu bài dùng cho công việc có thu phí hoặc công bố ra ngoài, hãy đọc [điều khoản sản phẩm AI của Canva](https://www.canva.com/policies/ai-product-terms/). Tại thời điểm viết, trang này nói kết quả bạn nhận có thể không độc nhất và người khác có thể nhận kết quả tương tự. Bạn cũng chịu trách nhiệm đánh giá kết quả có đúng và phù hợp không, và phải có quyền với những gì mình tải lên. Một số trường hợp bị loại khỏi quyền sở hữu của bạn, chẳng hạn khi chỉnh sửa nội dung trong thư viện.
 
-Đây là phần thuật lại nội dung trang, không phải tư vấn pháp lý. Điều khoản có thể khác theo khu vực và thay đổi theo thời gian. Trường hoặc công ty của bạn có thể có quy định riêng về việc ghi rõ đã dùng AI.
+Đây là phần tóm lược nội dung trang, không phải tư vấn pháp lý. Điều khoản có thể khác theo khu vực và thay đổi theo thời gian. Trường hoặc công ty của bạn có thể có quy định riêng về việc ghi rõ đã dùng AI.
 
 ## Soát lần cuối trước khi gửi
 
@@ -127,10 +127,9 @@ Nếu bài dùng cho công việc có thu phí hoặc công bố ra ngoài, hãy
 4. Tệp tải về mở được và hiển thị đúng.
 5. Bạn giải thích được từng slide mà không cần đọc chữ.
 
-Bạn có thể dùng lại quy trình này bằng [checklist quy trình AI miễn phí](@res:free-workflow). Nếu slide được làm từ một báo cáo dài, bài [tóm tắt tài liệu PDF bằng AI](@guide:ai-summarize-documents) giúp bạn rút ý để kiểm chứng trước.
+Muốn có bản in để dùng lại nhiều lần, hãy lấy [checklist quy trình AI miễn phí](@res:free-workflow). Nếu slide được làm từ một báo cáo dài, bài [tóm tắt tài liệu PDF bằng AI](@guide:ai-summarize-documents) giúp bạn rút ý để kiểm chứng trước.
 
-## Điểm cần nhớ
-
+## Những điều cần nhớ
 - Viết đề bài trước: người nghe, mục tiêu, độ dài, dữ kiện.
 - Soát dàn ý hoặc tiêu đề trước khi trau chuốt hình thức.
 - Coi mọi thông tin do AI viết là chưa kiểm chứng.
@@ -140,7 +139,7 @@ Bạn có thể dùng lại quy trình này bằng [checklist quy trình AI mi�
 
 ### Tạo slide bằng AI trong Canva có miễn phí không?
 
-Tùy gói của bạn và hạn mức sử dụng hiện hành. Canva có giới hạn cho các công cụ AI và giới hạn đó thay đổi. Hãy xem trang giá và trang mức sử dụng trước khi trông cậy vào nó cho một hạn nộp.
+Tùy gói của bạn và hạn mức sử dụng hiện hành. Canva có giới hạn cho các công cụ AI và giới hạn đó thay đổi. Hãy xem trang giá và trang mức sử dụng AI của tài khoản trước khi trông cậy vào nó để kịp hạn nộp.
 
 ### Xuất bài Canva sang PowerPoint được không?
 
@@ -148,7 +147,7 @@ Theo trang trợ giúp của Canva, bài thuyết trình tải được dạng P
 
 ### Vì sao slide Canva AI tạo ra nhìn rất chung chung?
 
-Thường là do yêu cầu chỉ nêu chủ đề, thiếu người nghe, mục tiêu và dữ kiện. Bổ sung rồi tự sửa tiêu đề và ví dụ.
+Thường là do yêu cầu chỉ nêu chủ đề, thiếu người nghe, mục tiêu và dữ kiện. Hãy bổ sung những thứ đó, rồi tự sửa tiêu đề và ví dụ.
 
 ### Có tin được số liệu do Canva AI viết không?
 

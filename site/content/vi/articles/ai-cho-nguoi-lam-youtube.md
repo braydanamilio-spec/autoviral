@@ -17,20 +17,20 @@ level: Người mới bắt đầu
 verified: 2026-12-02
 format: mistakes
 opening: generic-you-situation
-value: A voice-matching script prompt with a built-in 'my own story goes here' slot, a pre-publish checklist covering facts, AI disclosure and licensing, and a decision table for which AI uses need YouTube disclosure.
+value: Prompt viết kịch bản giữ đúng giọng của bạn, có sẵn chỗ trống "câu chuyện của riêng tôi", checklist trước khi đăng về sự thật, công bố dùng AI và bản quyền, cùng bảng quyết định việc dùng AI nào cần công bố với YouTube.
 ---
 
-Bạn có một cuốn sổ đầy ý tưởng dang dở, một kênh chỉ đăng khi có hứng, và một trợ lý AI đang mở ở tab bên cạnh. Rất dễ gõ "viết cho tôi video về chuyện cái laptop cũ chạy dựng phim mượt hơn máy mới" rồi quay luôn những gì nó trả về. Phần lớn các lần **AI cho người làm YouTube** đi chệch đều bắt đầu từ đó. Bài này liệt kê những lỗi người ta hay mắc, theo đúng thứ tự bạn gặp từ ý tưởng đến lúc bấm đăng: chuyện gì xảy ra, vì sao, và cách sửa.
+Bạn có một cuốn sổ đầy ý tưởng dang dở, một kênh chỉ đăng khi có hứng, và một trợ lý AI đang mở ở tab bên cạnh. Rất dễ gõ "viết cho tôi video về chuyện cái laptop cũ chạy dựng phim mượt hơn máy mới" rồi quay luôn những gì nó trả về. Phần lớn các lần **AI cho người làm YouTube** đi chệch đều bắt đầu từ đó. Bài này liệt kê những lỗi hay gặp, theo đúng thứ tự bạn đi qua từ ý tưởng đến lúc bấm đăng: biểu hiện, nguyên nhân và cách sửa.
 
-Cách sửa nghe na ná nhau ở mọi lỗi: để AI rút ngắn phần nhàm (cấu trúc, bản nháp, checklist), còn quan điểm, sự thật và giọng nói cuối cùng vẫn là của bạn.
+Cách sửa của mọi lỗi đều xoay quanh một ý: để AI rút ngắn phần nhàm (cấu trúc, bản nháp, checklist), còn quan điểm, sự thật và giọng nói cuối cùng vẫn là của bạn.
 
 ## Lỗi trước khi viết
 
 ### Lỗi 1: Nhờ AI "làm một video" thay vì chốt lời hứa với khán giả
 
-**Chuyện gì xảy ra.** Bạn nhận về một kịch bản chung chung, kênh nào dùng cũng được.
-**Vì sao.** Mô hình không biết bạn đã thử gì, tin gì, ai đang xem, nên nó lấy trung bình của cả internet.
-**Cách sửa.** Lúc đầu chỉ xin cách đặt vấn đề, và nói rõ khán giả:
+**Biểu hiện:** Bạn nhận về một kịch bản chung chung, kênh nào dùng cũng được.
+**Vì sao:** Mô hình không biết bạn đã thử gì, tin gì, ai đang xem, nên nó lấy trung bình của cả internet.
+**Cách sửa:** Lúc đầu chỉ xin cách đặt vấn đề, và nói rõ khán giả:
 
 > Tôi làm video cho người mới về dựng phim tại nhà. Ý tưởng: "vì sao laptop cũ của tôi dựng phim tốt hơn máy mới". Hãy đưa năm cách diễn đạt thành một lời hứa rõ ràng với người xem, mỗi cách một câu. Sau đó liệt kê ba câu hỏi mà một người xem hay hoài nghi sẽ đặt ra.
 
@@ -38,37 +38,37 @@ Chọn một cách, ghi lên đầu ghi chú. Mọi thứ sau đó phục vụ l
 
 ### Lỗi 2: Để mô hình tự bịa chất liệu
 
-**Chuyện gì xảy ra.** Dàn ý có những "thử nghiệm" và "kết quả" bạn chưa từng làm.
-**Vì sao.** Mô hình lấp chỗ trống rất tự tin, hiện tượng được giải thích trong bài [AI bịa thông tin](@guide:hallucination).
-**Cách sửa.** Dán ghi chú của chính bạn, số liệu đo thật, hoặc bản phiên âm hai phút bạn nói to, rồi xin dàn ý năm đến bảy phần kèm thời lượng nói ước tính. Kết bằng câu: "Phần nào yếu nhất hoặc dễ làm người xem bỏ đi nhất?". Muốn đi xa hơn, xem [hướng dẫn prompt engineering](@guide:prompt-engineering-guide).
+**Biểu hiện:** Dàn ý có những "thử nghiệm" và "kết quả" bạn chưa từng làm.
+**Vì sao:** Mô hình lấp chỗ trống rất tự tin, hiện tượng được giải thích trong bài [AI bịa thông tin](@guide:hallucination).
+**Cách sửa:** Dán ghi chú của chính bạn, số liệu đo thật, hoặc bản chép lời hai phút bạn nói to, rồi xin dàn ý năm đến bảy phần kèm thời lượng nói ước tính. Kết bằng câu: "Phần nào yếu nhất hoặc dễ làm người xem bỏ đi nhất?". Muốn đi xa hơn, xem [hướng dẫn prompt engineering](@guide:prompt-engineering-guide).
 
 ## Lỗi khi viết kịch bản
 
 ### Lỗi 3: Quay luôn bản nháp đầu tiên
 
-**Chuyện gì xảy ra.** Video nào cũng nghe giống nhau, và không giống bạn.
-**Vì sao.** Viết nháp nhiều lần khiến giọng bị dàn phẳng về một kiểu mặc định.
-**Cách sửa.** Đưa một đoạn mẫu giọng (phiên âm từ video cũ) và xin bản nháp theo từng mảnh: mở đầu, các phần chính, kết. Rồi tự sửa: cắt câu bạn sẽ không nói thành lời, thay ví dụ chung chung bằng chuyện của bạn, thêm chi tiết chỉ bạn biết (tên máy, thiết lập, lỗi bạn từng mắc), và giữ ít nhất một phần mỗi video hoàn toàn bằng lời của bạn. Đọc to; chỗ nào vấp hoặc nghe giả là chỗ cần viết lại.
+**Biểu hiện:** Video nào cũng nghe giống nhau, và không giống bạn.
+**Vì sao:** Để AI viết nháp lặp đi lặp lại thì giọng văn bị mài phẳng về một kiểu mặc định.
+**Cách sửa:** Đưa một đoạn mẫu giọng (bản chép lời từ video cũ) và xin bản nháp theo từng mảnh: mở đầu, các phần chính, kết. Rồi tự sửa: cắt câu bạn sẽ không nói thành lời, thay ví dụ chung chung bằng chuyện của bạn, thêm chi tiết chỉ bạn biết (tên máy, thiết lập, lỗi bạn từng mắc), và giữ ít nhất một phần mỗi video hoàn toàn bằng lời của bạn. Đọc to; chỗ nào vấp hoặc nghe giả là chỗ cần viết lại.
 
 ### Lỗi 4: Đọc lên những nhận định chưa ai kiểm tra
 
-**Chuyện gì xảy ra.** Một thông số, mức giá hay lời khuyên sức khỏe sai lên hình và nằm lại trong phần bình luận mãi mãi.
-**Vì sao.** Câu văn trôi chảy nghe như thật. Thông số và giá cũng đổi sau thời điểm mô hình được huấn luyện.
-**Cách sửa.** Dùng "sổ nhận định" (xem mục "Đi sâu" bên dưới), và nói thẳng trên hình kiểu "tại thời điểm quay" hoặc "bạn nhớ xem lại giá hiện tại".
+**Biểu hiện:** Một thông số, mức giá hay lời khuyên sức khỏe sai lên hình và nằm lại trong phần bình luận mãi mãi.
+**Vì sao:** Câu văn trôi chảy nghe như thật. Thông số và giá cũng đổi sau thời điểm mô hình được huấn luyện.
+**Cách sửa:** Dùng "sổ nhận định" (xem mục "Đi sâu hơn" bên dưới), và nói thẳng trên hình kiểu "tại thời điểm quay" hoặc "bạn nhớ xem lại giá hiện tại".
 
 ### Lỗi 5: Tin vào mốc thời gian AI tự bịa
 
-**Chuyện gì xảy ra.** Chương video trỏ sai chỗ.
-**Vì sao.** Mô hình chưa từng thấy bản dựng cuối của bạn, nên nó đoán.
-**Cách sửa.** Chỉ nhờ AI viết phần mô tả tóm tắt, rồi tự dựng lại mọi mốc thời gian từ bản dựng hoàn chỉnh. YouTube khuyên mỗi video nên có mô tả riêng, theo [trang trợ giúp về mô tả video](https://support.google.com/youtube/answer/12948449).
+**Biểu hiện:** Chương video trỏ sai chỗ.
+**Vì sao:** Mô hình chưa từng thấy bản dựng cuối của bạn, nên nó đoán.
+**Cách sửa:** Chỉ nhờ AI viết phần mô tả tóm tắt, rồi tự dựng lại mọi mốc thời gian từ bản dựng hoàn chỉnh. YouTube khuyên mỗi video nên có mô tả riêng, theo [trang trợ giúp về mô tả video](https://support.google.com/youtube/answer/12948449).
 
 ## Lỗi lúc đăng
 
 ### Lỗi 6: Chọn tiêu đề giật nhất
 
-**Chuyện gì xảy ra.** Bạn có thêm một lượt nhấp, rồi mất lòng tin khi video không giống lời hứa.
-**Vì sao.** Xin hai mươi phương án thì AI nghiêng về giật gân, nếu bạn không chấm lại.
-**Cách sửa.** Tạo hai mươi, chọn hai ba cái, rồi thử từng cái:
+**Biểu hiện:** Bạn có thêm một lượt nhấp, rồi mất lòng tin khi video không giống lời hứa.
+**Vì sao:** Khi bạn xin hai mươi phương án mà không tự chấm lại, AI thường nghiêng về kiểu giật gân.
+**Cách sửa:** Tạo hai mươi, chọn hai ba cái, rồi thử từng cái:
 
 | Phép thử | Câu hỏi |
 | --- | --- |
@@ -79,17 +79,17 @@ Chọn một cách, ghi lên đầu ghi chú. Mọi thứ sau đó phục vụ l
 
 ### Lỗi 7: Đoán quy định khai báo nội dung AI
 
-**Chuyện gì xảy ra.** Một cảnh tổng hợp trông như thật được đăng mà không gắn nhãn, và bạn có nguy cơ bị YouTube gắn nhãn thay hoặc chịu hình phạt.
-**Vì sao.** Quy định xét nội dung mô tả điều gì, không xét việc AI có nằm trong quy trình làm việc của bạn hay không; hai chuyện này dễ lẫn.
-**Cách sửa.** Đọc lại trang hiện hành trước mỗi lần đăng. Trang [khai báo nội dung bị chỉnh sửa hoặc tổng hợp](https://support.google.com/youtube/answer/14328491) nói rõ trường hợp nào cần nhãn và đặt ở đâu trong YouTube Studio. [Bài trên YouTube Blog](https://blog.youtube/news-and-events/disclosing-ai-generated-content) cho thêm bối cảnh, còn [trang về lời giải thích "Nội dung này được tạo như thế nào"](https://support.google.com/youtube/answer/15447836) cho biết khán giả nhìn thấy nhãn ra sao. Đừng bao giờ mô phỏng giọng hay gương mặt người thật khi chưa được họ đồng ý.
+**Biểu hiện:** Một cảnh tổng hợp trông như thật được đăng mà không gắn nhãn, và bạn có nguy cơ bị YouTube gắn nhãn thay hoặc chịu hình phạt.
+**Vì sao:** Quy định xét nội dung mô tả điều gì, không xét việc AI có nằm trong quy trình làm việc của bạn hay không; hai chuyện này dễ lẫn.
+**Cách sửa:** Đọc lại trang hiện hành trước mỗi lần đăng. Trang [khai báo nội dung bị chỉnh sửa hoặc tổng hợp](https://support.google.com/youtube/answer/14328491) nói rõ trường hợp nào cần nhãn và đặt ở đâu trong YouTube Studio. [Bài trên YouTube Blog](https://blog.youtube/news-and-events/disclosing-ai-generated-content) cho thêm bối cảnh, còn [trang về lời giải thích "Nội dung này được tạo như thế nào"](https://support.google.com/youtube/answer/15447836) cho biết khán giả nhìn thấy nhãn ra sao. Đừng bao giờ mô phỏng giọng hay gương mặt người thật khi chưa được họ đồng ý.
 
 ### Lỗi 8: Dán tài liệu riêng tư vào công cụ chưa đọc điều khoản
 
-**Chuyện gì xảy ra.** Điều khoản nhà tài trợ chưa công bố, hay tin nhắn riêng, nằm trong một công cụ dành cho người dùng phổ thông.
-**Vì sao.** Đó là cách nhanh nhất để có bản tóm tắt.
-**Cách sửa.** Xem cài đặt dữ liệu của công cụ trước. Bài [dùng AI an toàn](@guide:safety) liệt kê các thói quen hằng ngày, và [danh sách công cụ AI miễn phí](@guide:best-free-ai-tools) giúp bạn thử mà không phải trả tiền. Muốn tự động hóa việc lặp như chuyển ghi chú vào mẫu, bài [n8n cho người mới](@guide:n8n-tutorial-beginners) là điểm khởi đầu nhẹ nhàng (xem thêm [tài liệu n8n](https://docs.n8n.io/)). Đừng tự động đăng video hay trả lời bình luận: [bài về xây dựng agent của Anthropic](https://www.anthropic.com/engineering/building-effective-agents) khuyên bắt đầu đơn giản và chỉ thêm độ phức tạp khi nó thật sự cải thiện kết quả.
+**Biểu hiện:** Điều khoản nhà tài trợ chưa công bố, hay tin nhắn riêng, nằm trong một công cụ dành cho người dùng phổ thông.
+**Vì sao:** Đó là cách nhanh nhất để có bản tóm tắt.
+**Cách sửa:** Xem cài đặt dữ liệu của công cụ trước. Bài [dùng AI an toàn](@guide:safety) liệt kê các thói quen hằng ngày, và [danh sách công cụ AI miễn phí](@guide:best-free-ai-tools) giúp bạn thử mà không phải trả tiền. Muốn tự động hóa việc lặp như chuyển ghi chú vào mẫu, bài [n8n cho người mới](@guide:n8n-tutorial-beginners) là điểm khởi đầu nhẹ nhàng (xem thêm [tài liệu n8n](https://docs.n8n.io/)). Đừng tự động đăng video hay trả lời bình luận: [bài về xây dựng agent của Anthropic](https://www.anthropic.com/engineering/building-effective-agents) khuyên bắt đầu đơn giản và chỉ thêm độ phức tạp khi nó thật sự cải thiện kết quả.
 
-## Đi sâu: sổ nhận định và bảng khai báo
+## Đi sâu hơn: sổ nhận định và bảng khai báo
 
 Lỗi đắt nhất trên một kênh là đọc lên một nhận định sai nhưng nghe rất chắc chắn. Sau khi có bản nháp kịch bản, dán prompt sau và thay phần trong dấu ngoặc nhọn.
 
@@ -114,16 +114,16 @@ Về khai báo, tóm tắt như sau. Chúng tôi đã kiểm tra [trang trợ gi
 
 Trang này cũng nêu rằng nếu liên tục không khai báo, nhãn có thể bị gắn thay bạn và có thể có hình phạt như gỡ nội dung hoặc đình chỉ khỏi Chương trình Đối tác YouTube. Quy định đổi theo thời gian, nên bảng này chỉ là tóm tắt, không phải tư vấn pháp lý.
 
-Một phép tính đáng làm: tạo 20 tiêu đề rồi thử 3 cái chỉ mất vài phút, nhưng một tiêu đề gây hiểu lầm có thể làm mất lòng tin của khán giả trong nhiều tháng. Hai cái bẫy nữa: dàn ý bám sát video của đối thủ từng nhịp (hãy thêm thử nghiệm hay câu chuyện của riêng bạn), và lịch đăng không có nhịp. Một nhịp cho kênh làm một mình: thứ Hai chọn lời hứa, thứ Ba lập dàn ý và gom bằng chứng, thứ Tư viết nháp và sửa theo giọng, thứ Năm quay và dựng, thứ Sáu tiêu đề, mô tả, checklist rồi đăng.
+Một phép tính đáng làm: tạo 20 tiêu đề rồi thử 3 cái chỉ mất vài phút, nhưng một tiêu đề gây hiểu lầm có thể làm mất lòng tin của khán giả trong nhiều tháng. Thêm hai cái bẫy nữa: dàn ý bám sát video của đối thủ từng nhịp (hãy thêm thử nghiệm hay câu chuyện của riêng bạn), và lịch đăng không có nhịp. Một nhịp cho kênh làm một mình: thứ Hai chọn lời hứa, thứ Ba lập dàn ý và gom bằng chứng, thứ Tư viết nháp và sửa theo giọng, thứ Năm quay và dựng, thứ Sáu tiêu đề, mô tả, checklist rồi đăng.
 
-**Khi điều này KHÔNG áp dụng.** Nếu kênh của bạn chủ yếu là nội dung tổng hợp, tin tức hay sức khỏe, chuẩn khai báo và độ chính xác cao hơn nhiều, và chi tiết chính sách quan trọng hơn mọi mẹo ở đây. Nếu giọng ngẫu hứng chính là thương hiệu (vlog, livestream), kịch bản viết sẵn có thể làm mất tự nhiên; khi đó chỉ nên dùng AI cho tiêu đề, mô tả và checklist. Còn nếu bạn đã có quy trình viết kịch bản chặt chẽ, chỉ thêm AI vào đúng bước đang làm bạn chậm.
+**Khi nào lời khuyên này không áp dụng.** Nếu kênh của bạn chủ yếu là nội dung tổng hợp, tin tức hay sức khỏe, chuẩn khai báo và độ chính xác cao hơn nhiều, và chi tiết chính sách quan trọng hơn mọi mẹo ở đây. Nếu giọng ngẫu hứng chính là thương hiệu (vlog, livestream), kịch bản viết sẵn có thể làm mất tự nhiên; khi đó chỉ nên dùng AI cho tiêu đề, mô tả và checklist. Còn nếu bạn đã có quy trình viết kịch bản chặt chẽ, chỉ thêm AI vào đúng bước đang làm bạn chậm.
 
 Muốn biến những bài học này thành thói quen, hãy tải [quy trình AI miễn phí](@res:free-workflow) và chỉnh lại cho kênh của bạn.
 
 ## Tóm tắt nhanh
 
 - Dùng AI cho ý tưởng, cấu trúc, bản nháp và checklist; quan điểm và sự thật vẫn do bạn giữ.
-- Đưa ghi chú của chính bạn hoặc bản phiên âm để kịch bản nghe giống bạn.
+- Đưa ghi chú của chính bạn hoặc bản chép lời để kịch bản nghe giống bạn.
 - Tạo nhiều tiêu đề, rồi chọn theo tiêu chí trung thực, rõ ràng, cụ thể.
 - Kiểm chứng từng nhận định về sự kiện; đừng đọc lên mức giá chưa kiểm tra.
 - Đọc quy định khai báo hiện hành của YouTube trước khi đăng nội dung tổng hợp trông như thật.

@@ -13,38 +13,38 @@ glance: Cần đưa cho AI=Mục đích, người nhận, sự thật|Giữ gi�
 anchors: AI viết email chuyên nghiệp|viết email bằng AI|AI viết email|nhờ AI soạn email
 sources: Claude Docs: Prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI Help: Data controls in ChatGPT|https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt;;NCSC: ChatGPT và các mô hình ngôn ngữ lớn, rủi ro là gì|https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk
 related: prompts, safety, ai-resume-builder, prompt-engineering-guide
-value: A reusable voice-profile plus email-brief template with hard guardrails against invented promises, a decision table for when to draft by AI versus by hand, and a pre-send checklist built around the failure modes AI emails actually have.
+value: Mẫu hồ sơ giọng văn kết hợp bản tóm tắt email dùng lại được, có rào chắn cứng chống lời hứa bịa, bảng quyết định khi nào để AI soạn hay tự viết tay, và checklist trước khi gửi xoay quanh các lỗi email AI thực sự hay mắc.
 level: Người mới
 verified: 2026-12-02
 format: teardown
 opening: quote-from-docs
 ---
 
-Hướng dẫn viết prompt của Anthropic rút nghề này về một thói quen bạn đã có sẵn: giao việc cho mô hình như giao cho một đồng nghiệp giỏi nhưng mới vào, chưa từng thấy dự án của bạn, với chỉ dẫn rõ ràng và phần bối cảnh mà họ đang thiếu ([Anthropic: prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), diễn đạt lại). Phần lớn những lần **dùng AI viết email chuyên nghiệp** mà thấy thất vọng là do bản giao việc thiếu, không phải do mô hình yếu.
+Hướng dẫn viết prompt của Anthropic gói gọn cả kỹ năng này vào một thói quen bạn vốn đã có: giao việc cho mô hình như giao cho một đồng nghiệp giỏi nhưng mới vào, chưa từng biết gì về dự án của bạn, kèm chỉ dẫn rõ ràng và phần bối cảnh họ còn thiếu ([Anthropic: prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), diễn đạt lại). Phần lớn những lần thất vọng khi **dùng AI viết email chuyên nghiệp** là do giao việc thiếu thông tin, không phải do mô hình kém.
 
-Cách nhanh nhất để thấy điều đó là mổ xẻ một yêu cầu thực tế. Dưới đây là lần thử đầu điển hình, gắn nhãn là ví dụ, và chúng tôi phân tích từng dòng: nó yêu cầu gì, mô hình buộc phải đoán gì, và bản viết lại vá từng lỗ hổng ra sao.
+Cách nhanh nhất để thấy điều đó là mổ xẻ một yêu cầu thực tế. Dưới đây là một lần thử đầu tiên điển hình (có ghi rõ là ví dụ), và chúng tôi phân tích từng dòng: nó yêu cầu gì, mô hình buộc phải đoán những gì, và bản viết lại lấp từng chỗ hổng ra sao.
 
-## Mẫu vật: email báo trễ, lần thử đầu
+## Ví dụ mẫu: email báo trễ, lần thử đầu
 
-Ví dụ minh họa (dựng riêng cho bài mổ xẻ này; tình huống điển hình, không phải ca có thật). Một nhà thiết kế làm tự do phải báo với một khách quen lâu năm rằng bàn giao sẽ trễ hai tuần. Prompt đầu tiên:
+Ví dụ minh họa (dựng riêng cho bài này; tình huống thường gặp, không phải chuyện có thật). Một nhà thiết kế làm tự do phải báo với một khách quen lâu năm rằng sản phẩm sẽ bàn giao trễ hai tuần. Prompt đầu tiên:
 
 ```text
 Viết email gửi khách hàng báo dự án bị trễ. Viết cho chuyên nghiệp.
 ```
 
-Mô hình chỉ có thể lấp chỗ trống bằng những lựa chọn trung bình nhất. Hãy chờ một bản nháp có "Kính gửi Quý khách", câu "do một số lý do khách quan" mơ hồ, lời xin lỗi to hơn sự việc, và thường là một ngày giao mới hoặc một ưu đãi mà bạn chưa từng đưa ra. Mô hình không có lỗi gì ở đây. Prompt bỏ ngỏ bốn quyết định, và mô hình quyết định thay bạn.
+Mô hình chỉ có thể lấp chỗ trống bằng những lựa chọn tầm thường nhất. Bạn sẽ nhận được một bản nháp mở đầu bằng "Kính gửi Quý khách", một câu mơ hồ kiểu "do một số lý do khách quan", lời xin lỗi nặng nề hơn mức cần, và thường kèm một ngày giao mới hoặc một ưu đãi mà bạn chưa hề hứa. Mô hình không có lỗi gì ở đây. Prompt bỏ ngỏ bốn quyết định, và mô hình đã quyết thay bạn.
 
-## Mổ xẻ từng dòng
+## Phân tích từng dòng
 
-| Mảnh của prompt | Điều mô hình buộc phải đoán | Lỗi bạn sẽ thấy |
+| Cụm trong prompt | Điều mô hình buộc phải đoán | Lỗi bạn sẽ thấy |
 | --- | --- | --- |
 | "Viết email" | Độ dài, cấu trúc, tiêu đề | Năm đoạn trong khi ba câu là đủ |
 | "gửi khách hàng" | Quan hệ, vai vế, xưng hô anh, chị hay quý khách | Mở đầu cứng nhắc với người đã quen |
 | "báo dự án bị trễ" | Vì sao, trễ bao lâu, bước tiếp theo | Bịa lý do, bịa ngày |
 | "Viết cho chuyên nghiệp" | Ấm hay lạnh, xin lỗi hay dứt khoát | Sáo ngữ công sở |
-| (thiếu) | Điều KHÔNG được thêm | Lời hứa, giảm giá, nhận lỗi |
+| (thiếu) | Điều **không** được thêm vào | Lời hứa, giảm giá, nhận lỗi |
 
-Mỗi hàng ứng với một trong năm phần của một bản giao việc tốt: ai viết và ai đọc, mục đích, sự thật và chỉ sự thật, giọng và độ dài, và các luật. Chỉ có vậy. Phần còn lại của trang là viết lại có chú thích.
+Mỗi hàng ứng với một trong năm phần của một yêu cầu giao việc tốt: ai viết và ai đọc, mục đích, sự thật và chỉ sự thật, giọng văn và độ dài, và các luật. Chỉ cần vậy thôi. Phần còn lại của bài là bản viết lại kèm chú thích.
 
 ## Bản viết lại, có chú thích
 
@@ -61,7 +61,7 @@ Nếu thiếu thông tin, hãy hỏi tôi. Cho hai phương án tiêu đề.
 
 (Xóa các chú thích sau mũi tên trước khi gửi prompt; chúng chỉ để chú giải trên trang này.)
 
-Trước và sau, dạng diff về điều đã đổi trong cách mô hình ứng xử:
+So sánh trước và sau dưới dạng diff, cho thấy những gì đã thay đổi trong cách mô hình xử lý:
 
 ```diff
 - Viết email gửi khách hàng báo dự án bị trễ. Viết cho chuyên nghiệp.
@@ -71,11 +71,11 @@ Trước và sau, dạng diff về điều đã đổi trong cách mô hình ứ
 + Giọng ấm, thẳng, dưới 150 từ. Chỉ dùng các sự thật này; thiếu thì hỏi.
 ```
 
-Hai dòng cuối mang phần lớn giá trị. "Chỉ dùng các sự thật trên" chặn việc bịa, còn "hãy hỏi tôi" biến một lần đoán âm thầm thành câu hỏi để bạn trả lời. Muốn nắm nghề này rộng hơn, xem [hướng dẫn viết prompt tốt hơn](@guide:prompts) và [hướng dẫn prompt toàn diện](@guide:prompt-engineering-guide).
+Hai dòng cuối có giá trị nhất. "Chỉ dùng các sự thật trên" chặn việc bịa, còn "hãy hỏi tôi" biến một lần đoán lặng lẽ thành câu hỏi để bạn trả lời. Muốn nắm kỹ năng này rộng hơn, xem [hướng dẫn viết prompt tốt hơn](@guide:prompts) và [hướng dẫn prompt toàn diện](@guide:prompt-engineering-guide).
 
-## Mổ xẻ vấn đề giọng văn
+## Phân tích vấn đề giọng văn
 
-Ngay cả bản giao việc đã viết lại vẫn có thể cho ra bản nháp nghe như người lạ. Ba triệu chứng điển hình trong bản nháp và cách vá một dòng cho từng cái:
+Ngay cả với prompt đã viết lại, bản nháp vẫn có thể nghe như do người lạ viết. Dưới đây là ba triệu chứng điển hình và một dòng cần thêm để sửa từng cái:
 
 | Trong bản nháp | Vì sao có | Dòng cần thêm vào prompt |
 | --- | --- | --- |
@@ -83,11 +83,11 @@ Ngay cả bản giao việc đã viết lại vẫn có thể cho ra bản nháp
 | Câu dài, đều đều | Không có mẫu giọng | Dán hai email ngắn bạn từng viết: "Bắt chước độ dài câu và độ ấm" |
 | Xin lỗi nặng nề | Mô hình nghiêng về chiều lòng | "Nêu sự việc, không nhận lỗi" (và nếu quan trọng, nhờ người có chuyên môn duyệt lời lẽ pháp lý) |
 
-Sau đó hãy tự sửa hai ba chữ bằng tay để email mang dấu vân tay của bạn. Nếu bản nháp cứ trôi đi sau nhiều lần sửa, hãy làm lại từ các gạch đầu dòng của bạn thay vì vá tiếp.
+Sau đó hãy tự tay sửa vài chữ để email mang dấu ấn của bạn. Nếu bản nháp càng sửa càng lệch, hãy làm lại từ các gạch đầu dòng của chính bạn thay vì vá tiếp.
 
-## Giọng là một tham số, không phải canh bạc
+## Giọng văn là thứ bạn chọn được, không phải chuyện may rủi
 
-Khi sự thật đã cố định, bạn có thể xin vài giọng khác nhau trong vài giây rồi chọn. Bảng khởi đầu:
+Khi các sự thật đã cố định, bạn có thể xin vài giọng văn khác nhau chỉ trong vài giây rồi chọn. Bảng gợi ý để bắt đầu:
 
 | Tình huống | Yêu cầu về giọng | Coi chừng |
 | --- | --- | --- |
@@ -101,7 +101,7 @@ Với bất cứ việc gì có hệ quả pháp lý, tài chính hay nhân sự
 
 ## Đi sâu hơn: prompt kiểm tra, quy tắc theo mức rủi ro và rò rỉ
 
-Một prompt thứ hai riêng biệt sẽ bắt những gì prompt viết đã bịa ra. Chạy nó trong một cuộc trò chuyện mới, chỉ dán bản nháp và danh sách sự thật:
+Một prompt thứ hai, chạy riêng, sẽ bắt được những gì prompt viết đã bịa ra. Hãy chạy nó trong một cuộc trò chuyện mới, chỉ dán bản nháp và danh sách sự thật:
 
 ```text
 SỰ THẬT: [các sự thật của bạn]
@@ -110,34 +110,34 @@ Liệt kê mọi ngày, số tiền, tên, cam kết và yêu cầu có trong b�
 Sau đó liệt kê mọi điều người đọc có thể hiểu là lời hứa. Không viết lại.
 ```
 
-Hãy lưu thêm một ghi chú phong cách dùng lại được và dán vào đầu mỗi cuộc trò chuyện: vai trò của bạn, phong cách, cụm bạn không bao giờ dùng, lời chào kết, và luật "chỉ dùng sự thật tôi đưa; thiếu thì hỏi tôi". Áp dụng bao nhiêu tùy mức rủi ro:
+Hãy lưu thêm một ghi chú phong cách dùng lại được và dán vào đầu mỗi cuộc trò chuyện: vai trò của bạn, phong cách, cụm bạn không bao giờ dùng, lời chào kết, và luật "chỉ dùng sự thật tôi đưa; thiếu thì hỏi tôi". Áp dụng đến đâu thì tùy mức rủi ro:
 
 | Mức rủi ro | Ví dụ | Cách làm |
 | --- | --- | --- |
 | Thấp | Dời lịch họp | Soạn, đọc lướt, gửi |
 | Trung bình | Báo trễ hạn | Gạch đầu dòng của bạn, AI chỉnh câu chữ, prompt kiểm tra, bạn tự gửi |
-| Cao | Tranh chấp hợp đồng, nhân sự, thông báo pháp lý hoặc thuộc lĩnh vực có quản lý | Tự viết; AI chỉ soát giọng; nhờ người duyệt |
+| Cao | Tranh chấp hợp đồng, nhân sự, thông báo pháp lý hoặc thuộc ngành bị quản lý chặt | Tự viết; AI chỉ soát giọng văn; nhờ người duyệt |
 | Cảm xúc | Chia buồn, xin lỗi bạn bè | Lời của chính bạn |
 
-**Quyền riêng tư.** Email chứa thông tin của người khác. Hãy thay mật khẩu, thông tin ngân hàng hay thẻ, số định danh, thông tin sức khỏe và điều khoản bảo mật bằng chỗ giữ chỗ như [KHÁCH] và [SỐ TIỀN], và chỉ dán thư cuối của chuỗi, không dán cả chuỗi, vì phần trích dẫn cũ và thông tin người khác đi kèm theo. Cơ quan an ninh mạng [NCSC của Anh](https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk) khuyên đừng đưa thông tin nhạy cảm vào các công cụ ngôn ngữ công khai, và trang [Data controls của OpenAI](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) mô tả các tùy chọn về dữ liệu. Hãy theo chính sách AI của nơi làm việc, và xem [dùng AI an toàn](@guide:safety).
+**Quyền riêng tư.** Email chứa thông tin của người khác. Hãy thay mật khẩu, thông tin ngân hàng hay thẻ, số định danh, thông tin sức khỏe và điều khoản bảo mật bằng nhãn thay thế như [KHÁCH] và [SỐ TIỀN]. Chỉ dán thư cuối cùng của chuỗi, đừng dán cả chuỗi, vì phần trích dẫn cũ và thông tin của người khác sẽ đi kèm theo. Cơ quan an ninh mạng [NCSC của Anh](https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk) khuyên đừng đưa thông tin nhạy cảm vào các công cụ ngôn ngữ công khai, và trang [Data controls của OpenAI](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) mô tả các tùy chọn về dữ liệu. Hãy theo chính sách AI của nơi làm việc, và xem [dùng AI an toàn](@guide:safety).
 
 **Trợ lý có sẵn trong ứng dụng.** Gmail có [Help me write](https://support.google.com/mail/answer/13955415) và Outlook có [Copilot](https://support.microsoft.com/en-us/copilot-outlook). Trang trợ giúp của Google nêu rằng Help me write cần gói Google Workspace hoặc Google AI đủ điều kiện và tài khoản cá nhân bị giới hạn ở một số khu vực (kiểm tra ngày 2026-12-02), nên hãy đọc trang của nhà cung cấp để biết điều gì áp dụng cho bạn.
 
-**Các bẫy khác.** Gửi nhầm người hoặc trả lời tất cả không được vá bằng câu chữ hay hơn, nên hãy kiểm tra ô Đến và Cc sau cùng. Với ngôn ngữ thứ hai, hãy xin bản dịch ngược về tiếng Việt để kiểm tra nghĩa. Những điều mô hình không thể biết, như hợp đồng hay tiến độ dự án của bạn, là chỗ nó bịa; xem [ảo giác AI](@guide:hallucination).
+**Lỗi khác hay gặp.** Câu chữ hay đến đâu cũng không cứu được lỗi gửi nhầm người hay bấm trả lời tất cả, nên hãy kiểm tra ô Đến và Cc vào bước cuối cùng. Với ngôn ngữ thứ hai, hãy xin bản dịch ngược về tiếng Việt để kiểm tra nghĩa. Những điều mô hình không thể biết, như hợp đồng hay tiến độ dự án của bạn, là chỗ nó bịa; xem [AI bịa thông tin](@guide:hallucination).
 
-**Khi nào điều này KHÔNG phù hợp.** Những thư trả lời thường lệ rất ngắn ("Cảm ơn, em đã nhận") không cần hệ thống gì. Các nhóm có quy định truyền thông nghiêm ngặt, như tài chính hay y tế có quản lý, chỉ nên dùng mẫu và công cụ đã được duyệt.
+**Khi nào lời khuyên này không áp dụng.** Những thư trả lời thường lệ rất ngắn ("Cảm ơn, em đã nhận") không cần hệ thống gì. Các nhóm có quy định truyền thông nghiêm ngặt, như tài chính hay y tế, chỉ nên dùng mẫu và công cụ đã được duyệt.
 
 ## Mang mẫu đi cùng
 
-[Mẫu prompt cheat sheet](@res:prompts) miễn phí của chúng tôi có sẵn các cấu trúc để bạn chỉnh cho email, tóm tắt và thư trả lời. Nếu đang chuẩn bị bộ công cụ tìm việc, hãy ghép với bài [viết CV bằng AI](@guide:ai-resume-builder), và xem [công cụ AI miễn phí](@guide:best-free-ai-tools) để chọn trợ lý.
+[Cheat sheet mẫu prompt](@res:prompts) miễn phí của chúng tôi có sẵn các khung để bạn chỉnh cho email, tóm tắt và thư trả lời. Nếu đang chuẩn bị bộ công cụ tìm việc, hãy ghép với bài [viết CV bằng AI](@guide:ai-resume-builder), và xem [công cụ AI miễn phí](@guide:best-free-ai-tools) để chọn trợ lý.
 
-## Tóm tắt nhanh
+## Những điều cần nhớ
 
-- Email AI tệ thường là do bản giao việc tệ: mỗi cụm mơ hồ buộc mô hình phải đoán.
+- Email AI viết dở thường là do giao việc sơ sài: mỗi cụm mơ hồ buộc mô hình phải đoán.
 - Dùng năm phần: ai, mục đích, sự thật, giọng và độ dài, và các luật như "chỉ dùng các sự thật này".
-- Vá giọng chung chung bằng mẫu văn của bạn và danh sách cụm cấm.
+- Sửa giọng văn chung chung bằng mẫu văn của bạn và danh sách cụm từ cấm dùng.
 - Chạy một prompt kiểm tra riêng trên bản nháp, rồi đọc, kiểm tra ô Đến và Cc, và tự bấm gửi.
-- Công sức tương xứng với mức rủi ro, và đừng dán thông tin riêng tư mà bạn không muốn chia sẻ.
+- Bỏ công sức tương xứng với mức rủi ro, và đừng dán thông tin riêng tư mà bạn không muốn chia sẻ.
 
 ## Câu hỏi thường gặp
 

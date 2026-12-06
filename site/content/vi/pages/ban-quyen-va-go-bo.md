@@ -7,7 +7,7 @@ effective: 2026-12-02
 updated: 2026-12-02
 ---
 
-Chúng tôi tôn trọng quyền của người sáng tạo và mong người khác cũng vậy. Trang này giải thích cách chúng tôi bảo đảm tính nguyên gốc, cách gửi thông báo bản quyền, điều gì xảy ra sau đó và cách báo cáo nội dung sai hoặc gây hại.
+Chúng tôi tôn trọng quyền của người sáng tạo và mong người khác cũng vậy. Trang này giải thích cách chúng tôi tiếp cận tính nguyên gốc, cách gửi thông báo bản quyền, điều gì xảy ra sau đó và cách báo cáo nội dung sai hoặc gây hại.
 
 ## 1. Nội dung của chúng tôi
 
@@ -33,7 +33,7 @@ Thông báo thiếu các yếu tố này có thể không đủ điều kiện x
 3. Khi có thể, chúng tôi thông báo cho người chịu trách nhiệm về tài liệu và có thể chia sẻ thông báo với họ, gồm thông tin liên hệ của bạn.
 4. Chúng tôi lưu hồ sơ về thông báo và cách xử lý.
 
-Việc gỡ nội dung không phải là kết luận về nội dung vụ việc. Đó là bước được thực hiện trong khi vụ việc được giải quyết.
+Việc gỡ nội dung không phải là kết luận về thực chất vụ việc. Đó là bước được thực hiện trong khi vụ việc được giải quyết.
 
 ## 4. Thông báo phản đối (counter-notice)
 
@@ -41,7 +41,7 @@ Nếu bạn cho rằng tài liệu bị gỡ do nhầm lẫn hoặc xác định
 
 ## 5. Người vi phạm nhiều lần
 
-Trong các trường hợp thích hợp, chúng tôi sẽ chấm dứt quyền truy cập của người vi phạm nhiều lần. Vì website hiện không nhận tải lên hay tài khoản người dùng, nội dung này chủ yếu liên quan tới các nguồn chúng tôi liên kết hoặc nhúng.
+Trong các trường hợp thích hợp, chúng tôi sẽ chấm dứt quyền truy cập của người vi phạm nhiều lần. Vì website hiện không nhận tải lên hay tài khoản người dùng, điều này chủ yếu liên quan tới các nguồn chúng tôi liên kết hoặc nhúng.
 
 ## 6. Đại diện được chỉ định
 

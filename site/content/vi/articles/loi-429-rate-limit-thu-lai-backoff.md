@@ -7,7 +7,7 @@ category: agents-tools
 tags: rate limit|HTTP 429|thử lại
 tagkeys: rate-limit|http-429|retry
 flow: Đọc mã và nội dung lỗi>Có nên thử lại?>Theo Retry-After>Không có thì backoff>Dừng khi hết ngân sách
-glance: Ưu tiên=làm theo Retry-After|Dự phòng=backoff luỹ thừa kèm ngẫu nhiên|Đừng thử lại=lỗi chi tiêu hay hạn mức
+glance: Ưu tiên=làm theo Retry-After|Dự phòng=backoff lũy thừa kèm ngẫu nhiên|Đừng thử lại=lỗi chi tiêu hay hạn mức
 anchors: lỗi 429|429 Too Many Requests|rate limit API là gì|exponential backoff Python
 sources: Claude: rate limits|https://platform.claude.com/docs/en/api/rate-limits;;Claude: errors and retries|https://platform.claude.com/docs/en/api/errors;;OpenAI: rate limits|https://developers.openai.com/api/docs/guides/rate-limits;;Gemini API: rate limits|https://aistudio.google.com/docs/rate-limits;;RFC 6585: status 429|https://www.rfc-editor.org/rfc/rfc6585#section-4;;RFC 9110: Retry-After|https://www.rfc-editor.org/rfc/rfc9110.html;;Python: urllib.error|https://docs.python.org/3/library/urllib.error.html
 related: function-calling, caching, llm-tokens-per-second, agent-skills, tokens, agent-cost
@@ -22,11 +22,11 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
-API trả về `429 Too Many Requests` thì làm gì? **Chờ, rồi thử lại với số lần có hạn.** Nếu phản hồi có header `Retry-After`, hãy chờ ít nhất chừng đó. Nếu không có, nhân đôi thời gian chờ sau mỗi lần hỏng, thêm chút ngẫu nhiên và đặt mức trần. Nhưng hãy đọc nội dung lỗi trước: có loại 429 báo hết hạn mức chi tiêu hay quota, thử lại bao nhiêu cũng vô ích.
+API trả về `429 Too Many Requests` thì làm gì? **Chờ, rồi thử lại với số lần có hạn.** Nếu phản hồi có header `Retry-After`, hãy chờ ít nhất chừng đó. Nếu không có, hãy nhân đôi thời gian chờ sau mỗi lần hỏng, thêm chút ngẫu nhiên và đặt mức trần. Nhưng hãy đọc nội dung lỗi trước: có loại 429 báo đã chạm trần chi tiêu hay hết hạn mức (quota), và thử lại bao nhiêu cũng vô ích.
 
 ## Mã 429 thực sự nói gì
 
-[RFC 6585](https://www.rfc-editor.org/rfc/rfc6585#section-4) định nghĩa 429 là người dùng đã gửi quá nhiều yêu cầu trong một khoảng thời gian. Phản hồi có thể kèm `Retry-After`. Chuẩn không quy định máy chủ đếm yêu cầu hay nhận diện bạn thế nào, nên mỗi API có luật riêng.
+[RFC 6585](https://www.rfc-editor.org/rfc/rfc6585#section-4) định nghĩa 429 là người dùng đã gửi quá nhiều yêu cầu trong một khoảng thời gian, tức là chạm giới hạn tốc độ (rate limit). Phản hồi có thể kèm `Retry-After`. Chuẩn không quy định máy chủ đếm yêu cầu hay nhận diện bạn thế nào, nên mỗi API có luật riêng.
 
 Với API mô hình ngôn ngữ, "quá nhiều" thường không chỉ là số lượt gọi. [Claude API](https://platform.claude.com/docs/en/api/rate-limits) đo số yêu cầu, token đầu vào và token đầu ra mỗi phút. [OpenAI](https://developers.openai.com/api/docs/guides/rate-limits) liệt kê yêu cầu và token theo phút, theo ngày, cùng vài loại khác. [Gemini](https://aistudio.google.com/docs/rate-limits) thường đo yêu cầu mỗi phút, token đầu vào mỗi phút và yêu cầu mỗi ngày, tính theo dự án chứ không theo từng API key. Chạm giới hạn nào trước thì bị chặn ở đó.
 
@@ -36,26 +36,26 @@ Vì vậy mười yêu cầu rất dài có thể bị chặn trong khi một tr
 
 Đi từ trên xuống và dừng ở dòng đầu tiên khớp.
 
-1. **Nội dung lỗi nói về chi tiêu, quota hay thanh toán?** Dừng và báo cho người phụ trách.
+1. **Nội dung lỗi nói về chi tiêu, hạn mức hay thanh toán?** Dừng lại và báo cho người phụ trách.
 2. **Phản hồi có `Retry-After`?** Chờ ít nhất chừng đó.
 3. **Lỗi tạm thời (429, 500, 502, 503, 504, hoặc 529 của Claude)?** Backoff kèm ngẫu nhiên.
-4. **Lỗi khác như 400, 401, 403?** Sửa yêu cầu hoặc khoá. Thử lại chỉ lặp lại cái sai.
+4. **Lỗi khác như 400, 401, 403?** Sửa yêu cầu hoặc API key. Thử lại chỉ lặp lại đúng cái sai đó.
 5. **Hết số lần hoặc hết thời gian?** Dừng gọn gàng và giữ công việc lại để làm sau.
 
 | Bạn thấy gì | Ý nghĩa | Việc cần làm |
 | --- | --- | --- |
 | 429 kèm `Retry-After` | Giới hạn tốc độ tạm thời | Chờ rồi thử lại |
 | Claude `enforced_spend_limit_reached` | Chạm trần chi tiêu tháng của bậc | Dừng; phản hồi không có `retry-after` |
-| OpenAI `insufficient_quota` hoặc `billing_hard_limit_reached` | Quota hoặc thanh toán | Cần người xử lý |
-| Claude `ramp_limit_exceeded` | Lưu lượng tăng quá gấp | Chờ, rồi tăng từ từ |
+| OpenAI `insufficient_quota` hoặc `billing_hard_limit_reached` | Hạn mức hoặc thanh toán | Cần người xử lý |
+| Claude `ramp_limit_exceeded` | Lưu lượng tăng quá đột ngột | Chờ, rồi tăng từ từ |
 | OpenAI `slow_down` | Tốc độ gửi tăng quá nhanh | Giảm tải, tăng dần |
-| Claude 529 `overloaded_error` | Dịch vụ quá tải | Backoff; không phải do quota của bạn |
+| Claude 529 `overloaded_error` | Dịch vụ quá tải | Backoff; không phải do hạn mức của bạn |
 
 Các tên này đọc từ trang chính thức ngày 2026-12-05. Lưu ý trần chi tiêu và giới hạn tốc độ thông thường của Claude cùng có kiểu lỗi `rate_limit_error`; trên Messages API, `error.details.error_code` giúp phân biệt.
 
 ## Hàm thử lại chạy được
 
-Chỉ dùng thư viện chuẩn. Phần giả lập ném ra đối tượng `urllib.error.HTTPError` thật và đồng hồ cũng giả, nên chạy offline và xong ngay. Chuỗi trong mã để tiếng Anh.
+Chỉ dùng thư viện chuẩn. Phần giả lập ném ra đối tượng `urllib.error.HTTPError` thật, còn đồng hồ là giả, nên mã chạy offline và xong ngay. Chuỗi trong mã để nguyên tiếng Anh.
 
 ```python
 import io
@@ -178,49 +178,49 @@ Muốn gọi API thật, hãy viết `send` là hàm thực hiện một lần `
 ## Vì sao có từng chi tiết đó
 
 - **`Retry-After` có hai dạng.** [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) cho phép số giây hoặc ngày giờ kiểu HTTP. Bộ đọc xử lý cả hai và bỏ qua giá trị rác.
-- **Gợi ý của máy chủ đứng trên công thức của bạn.** Mã mẫu chờ đúng thời gian được gợi ý cộng chút ngẫu nhiên, không bao giờ ít hơn.
-- **Ngẫu nhiên (jitter) giúp các máy khách lệch nhau.** Nếu nhiều tiến trình cùng hỏng và cùng ngủ đúng hai giây, chúng sẽ lại đụng nhau.
+- **Gợi ý của máy chủ được ưu tiên hơn công thức của bạn.** Mã mẫu chờ đúng thời gian được gợi ý cộng chút ngẫu nhiên, không bao giờ ít hơn.
+- **Độ ngẫu nhiên (jitter) giúp các máy khách gửi lệch giờ nhau.** Nếu nhiều tiến trình cùng hỏng và cùng chờ đúng hai giây, chúng sẽ lại cùng đụng giới hạn.
 - **Hai giới hạn chứ không phải một.** Số lần tối đa và tổng ngân sách thời gian. Máy chủ bảo chờ một giờ thì một yêu cầu web không nên treo một giờ.
-- **Lỗi cuối được ném lại.** Nơi gọi thấy đúng mã trạng thái thay vì một câu "thất bại" mơ hồ. Lúc đó nội dung lỗi đã bị đọc mất, nên muốn ghi log thì lưu nó ngay trong `error_codes`.
+- **Lỗi cuối được ném lại.** Nơi gọi thấy đúng mã trạng thái thay vì một câu "thất bại" mơ hồ. Lúc đó nội dung lỗi đã được đọc xong, nên muốn ghi log thì hãy lưu nó ngay trong `error_codes`.
 
 ## Xem SDK trước khi tự viết vòng lặp
 
-Nhiều SDK đã tự thử lại. Anthropic ghi rằng SDK của họ mặc định thử lại hai lần, gồm lỗi kết nối, hết thời gian chờ, 408, 409, 429 và từ 500 trở lên, đồng thời làm theo `retry-after` và `x-should-retry`. Nếu bạn bọc thêm vòng năm lần, một yêu cầu có thể thành mười lăm lượt gửi. Hướng dẫn của OpenAI cũng khuyên: tắt thử lại của SDK hoặc tính cả chúng vào giới hạn của bạn.
+Nhiều SDK đã tự thử lại. Anthropic ghi rằng SDK của họ mặc định thử lại hai lần, gồm lỗi kết nối, hết thời gian chờ, 408, 409, 429 và từ 500 trở lên, đồng thời làm theo `retry-after` và `x-should-retry`. Nếu bạn bọc thêm một vòng lặp năm lần, một yêu cầu có thể thành mười lăm lượt gửi. Hướng dẫn của OpenAI cũng khuyên tương tự: tắt cơ chế thử lại của SDK, hoặc tính cả chúng vào giới hạn của bạn.
 
-Thử lại còn chồng lên nhau qua nhiều tầng. Hàng đợi thử lại một worker, worker lại thử lại SDK, thì ba con số nhân với nhau. Hãy chọn một tầng chịu trách nhiệm.
+Thử lại còn chồng lên nhau qua nhiều tầng. Hàng đợi thử lại worker, worker lại thử lại SDK, thế là số lần của cả ba tầng nhân với nhau. Hãy chọn một tầng duy nhất lo việc thử lại.
 
 ## Để ít chạm giới hạn hơn
 
-Backoff là cách hồi phục, không phải cách tăng công suất.
+Backoff là cách phục hồi sau lỗi, không phải cách tăng công suất.
 
-- **Giãn nhịp gửi.** Trang của Claude cho biết giới hạn theo phút có thể được áp trên khoảng ngắn hơn, nên gửi dồn vẫn hỏng.
-- **Giới hạn số luồng song song.** Dùng số worker nhỏ, cố định, và chia sẻ chung thời điểm được gửi lại.
-- **Đọc header báo dung lượng còn lại.** Claude gửi `anthropic-ratelimit-*`, OpenAI gửi `x-ratelimit-*`. Chậm lại trước khi về không.
+- **Giãn nhịp gửi.** Trang của Claude cho biết giới hạn theo phút có thể được áp trên khoảng thời gian ngắn hơn, nên gửi dồn một lúc vẫn có thể hỏng. Hãy dàn đều công việc.
+- **Giới hạn số luồng song song.** Dùng số worker nhỏ, cố định, và để chúng dùng chung một mốc thời gian được phép gửi lại.
+- **Đọc header báo dung lượng còn lại.** Claude gửi `anthropic-ratelimit-*`, OpenAI gửi `x-ratelimit-*`. Hãy chậm lại trước khi dung lượng về không.
 - **Gửi ít token hơn.** Cắt bớt lịch sử và tài liệu không dùng. Với giới hạn mặc định của Claude API, token đọc từ cache không tính vào giới hạn token đầu vào; xem [prompt caching](@guide:caching) và [checklist caching](@res:caching).
-- **Chuyển việc hàng loạt khỏi đường xử lý trực tiếp.** Batch API có giới hạn riêng.
+- **Tách việc chạy hàng loạt khỏi luồng phục vụ trực tiếp.** Batch API có giới hạn riêng.
 - **Xin nâng giới hạn** khi lưu lượng là có thật và đã đều.
 
-Yêu cầu hỏng không phải miễn phí: OpenAI nói rõ yêu cầu không thành công vẫn tính vào giới hạn mỗi phút, nên gửi dồn dập chỉ làm tình hình tệ hơn.
+Yêu cầu hỏng không phải là miễn phí: OpenAI nói rõ yêu cầu không thành công vẫn bị tính vào giới hạn mỗi phút, nên gửi dồn dập chỉ làm tình hình tệ hơn.
 
 ## Thử lại và tác dụng phụ
 
 Đọc lại thì vô hại. Làm lại một hành động thì chưa chắc. RFC 9110 xếp PUT, DELETE và các phương thức an toàn vào nhóm idempotent; POST không nằm trong đó. 429 thường nghĩa là yêu cầu bị từ chối, nhưng hết thời gian chờ thì bạn không biết việc đã diễn ra chưa.
 
-Điều này đáng chú ý trong vòng lặp agent. Nếu [agent dùng công cụ](@guide:function-calling) đã gửi email rồi yêu cầu mô hình kế tiếp nhận 429, chỉ thử lại yêu cầu mô hình. Đừng chạy lại cả vòng và gửi email lần nữa. Ghi lại việc đã làm, và dùng khoá idempotency nếu dịch vụ đích hỗ trợ.
+Điều này đáng chú ý trong vòng lặp agent. Nếu [agent dùng công cụ](@guide:function-calling) đã gửi email rồi yêu cầu mô hình kế tiếp nhận 429, chỉ thử lại yêu cầu mô hình. Đừng chạy lại cả vòng và gửi email lần nữa. Ghi lại việc đã làm, và dùng khóa idempotency nếu dịch vụ đích hỗ trợ.
 
-## Khi nào lời khuyên này không hợp
+## Khi nào lời khuyên này không áp dụng
 
-Nếu người dùng đang ngồi chờ trước màn hình, bắt họ đợi lâu là trải nghiệm kém. Hãy báo dịch vụ đang bận và cho họ bấm thử lại. Với việc chạy không người trông, ví dụ một [quy trình tự động hoá](@guide:automation) đầu tay, đưa mục lỗi vào hàng đợi và cảnh báo khi nó hỏng liên tục.
+Nếu người dùng đang ngồi chờ trước màn hình, bắt họ đợi lâu là trải nghiệm tệ. Hãy báo là dịch vụ đang bận và cho họ bấm thử lại. Với việc chạy không người trông, ví dụ một [quy trình tự động hóa](@guide:automation) đầu tay, đưa mục lỗi vào hàng đợi và cảnh báo khi nó hỏng liên tục.
 
 ## Đi sâu hơn
 
-Tài liệu Claude cho biết API dùng thuật toán **token bucket**: dung lượng được nạp lại liên tục cho đến mức tối đa, không phải đặt lại vào thời điểm cố định. Cách nạp này có lợi cho lưu lượng đều và bất lợi cho gửi dồn.
+Tài liệu Claude cho biết API dùng thuật toán **token bucket**: dung lượng được nạp lại liên tục cho đến mức tối đa, không phải đặt lại vào thời điểm cố định. Cách nạp này có lợi cho lưu lượng đều đặn và bất lợi cho kiểu gửi dồn.
 
-Claude còn mô tả **ramp limit**: bạn có thể nhận 429 dù chưa vượt giới hạn mỗi phút, vì mức dùng tăng quá gấp. Lời khuyên là giữ ở mức đang thành công rồi tăng từng bước.
+Claude còn mô tả **ramp limit**: bạn có thể nhận 429 dù chưa vượt giới hạn mỗi phút, vì mức dùng tăng quá đột ngột. Lời khuyên là giữ ở mức đang chạy ổn rồi tăng từng bước.
 
 Về token đầu ra, cũng trang đó nói `max_tokens` không tính vào giới hạn đầu ra của Claude, chỉ token thực sự sinh ra mới tính. Đừng cho rằng nhà cung cấp khác tính giống vậy.
 
-Cuối cùng, ghi log mỗi lần 429 gồm thời điểm, mô hình, mã lỗi, thời gian chờ đã chọn và mã yêu cầu nếu có. Đếm theo giờ. Thỉnh thoảng một lần là bình thường; xảy ra đều đặn nghĩa là thiết kế cần giãn nhịp, không phải thêm lượt thử. Agent chạy dài dễ gặp hơn vì lịch sử phình ra, như phân tích trong bài [chi phí chạy AI agent](@guide:agent-cost).
+Cuối cùng, ghi log mỗi lần 429 gồm thời điểm, mô hình, mã lỗi, thời gian chờ đã chọn và mã yêu cầu nếu có. Đếm số lần theo giờ. Thỉnh thoảng gặp một lần là bình thường; gặp đều đặn nghĩa là thiết kế cần giãn nhịp gửi, chứ không phải thêm lượt thử. Agent chạy dài dễ gặp hơn vì lịch sử phình ra, như phân tích trong bài [chi phí chạy AI agent](@guide:agent-cost).
 
 ## Câu hỏi thường gặp
 

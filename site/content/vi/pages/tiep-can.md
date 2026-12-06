@@ -21,13 +21,13 @@ Mục tiêu của chúng tôi là đáp ứng Hướng dẫn Khả năng tiếp 
 - **Độ tương phản màu:** màu chữ và giao diện được chọn để đạt tỷ lệ tương phản mức AA ở cả giao diện sáng và tối, và thông tin không chỉ truyền đạt bằng màu.
 - **Văn bản thay thế:** hình ảnh và sơ đồ có văn bản thay thế. Sơ đồ SVG được mô tả trong thuộc tính alt, giải thích các bước và mối quan hệ chúng thể hiện.
 - **Bố cục đáp ứng:** trang thích ứng màn hình nhỏ và phóng to đến 200% mà không mất nội dung, và có thể đổi cỡ chữ.
-- **Không tự phát:** âm thanh và video không bao giờ tự chạy, và chúng tôi không dùng nội dung nhấp nháy.
+- **Không tự động phát:** âm thanh và video không bao giờ tự chạy, và chúng tôi không dùng nội dung nhấp nháy.
 - **Giảm chuyển động:** nếu thiết bị của bạn đặt ưu tiên giảm chuyển động (`prefers-reduced-motion`), chúng tôi giảm thiểu hiệu ứng và chuyển cảnh.
 - **Ngôn ngữ:** mỗi trang khai báo ngôn ngữ, và có bản bằng 15 ngôn ngữ.
 
 ## 3. Hạn chế đã biết
 
-- Video được lưu trên **YouTube** và một số nội dung ở Facebook. Các trang và trình phát của bên thứ ba nằm ngoài tầm kiểm soát của chúng tôi, và khả năng tiếp cận phụ thuộc vào nền tảng. Chúng tôi cố cung cấp phụ đề và bản văn bản các ý chính khi có thể, nhưng phụ đề có thể do máy tạo và chưa hoàn hảo.
+- Video được lưu trên **YouTube** và một số nội dung ở Facebook. Các trang và trình phát của bên thứ ba nằm ngoài tầm kiểm soát của chúng tôi, và khả năng tiếp cận phụ thuộc vào nền tảng. Chúng tôi cố cung cấp phụ đề và bản tóm tắt các ý chính bằng văn bản khi có thể, nhưng phụ đề có thể do máy tạo và chưa hoàn hảo.
 - Giọng đọc trong video do AI tạo (xem [Công khai nội dung AI](/vi/cong-khai-noi-dung-ai/)) và có thể đọc sai thuật ngữ kỹ thuật.
 - Sơ đồ phức tạp khó diễn đạt trong một đoạn alt ngắn. Nếu mô tả chưa đủ, hãy báo và chúng tôi sẽ cải thiện.
 - Các trang cũ có thể chưa được rà soát theo từng tiêu chí thành công của WCAG 2.2.
@@ -42,4 +42,4 @@ Bạn có thể có quyền khiếu nại với cơ quan chịu trách nhiệm t
 
 ## 6. Thay đổi
 
-Chúng tôi rà soát tuyên bố này khi website thay đổi đáng kể. Trang liên quan: [Chính sách quyền riêng tư](/vi/chinh-sach-rieng-tu/) và [Điều khoản sử dụng](/vi/dieu-khoan/).
+Chúng tôi rà soát tuyên bố này khi website thay đổi đáng kể. Trang liên quan: [Chính sách riêng tư](/vi/chinh-sach-rieng-tu/) và [Điều khoản sử dụng](/vi/dieu-khoan/).

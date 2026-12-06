@@ -3,6 +3,7 @@
 
   article_qa.py code                    every ```python / ```json block parses; articles with `code_test: run` are executed
   article_qa.py html site/public        built article pages: images have alt, JSON-LD parses, gzip page size <= 40 KB
+  article_qa.py lang vi                 Vietnamese lint (docs/GLOSSARY-vi.md): English prose left in vi front matter is an error; glossary variants are warnings (--strict makes them errors)
   article_qa.py links [--only vi/x]     external links answer (404/410/unknown host fail; 401/403/429/timeouts are only reported)
 Mobile layout overflow is covered by the ui-overlap and site-qa workflows."""
 import argparse, ast, gzip, json, os, re, subprocess, sys, tempfile, textwrap, urllib.error, urllib.parse, urllib.request
@@ -107,6 +108,50 @@ def check_html(arts, root):
     return bad if n else ["no built article pages under " + root]
 
 
+EN_WORDS = re.compile(r"\b(the|and|of|with|your|you|for|how|what|is|are|to|in|on|that|this|from|not|can|use|when)\b", re.I)
+VI_FM_TEXT = ("title", "seo_title", "description", "value", "glance", "flow", "tags", "anchors")
+
+
+def vi_rules():
+    """The JSON block at the end of docs/GLOSSARY-vi.md: [{discouraged: regex, preferred: str}]."""
+    f = os.path.join(R, "docs", "GLOSSARY-vi.md")
+    if not os.path.exists(f):
+        return []
+    m = re.findall(r"(?s)```json\s*(\[.*?\])\s*```", open(f, encoding="utf-8").read())
+    return [(re.compile(r["discouraged"]), r["preferred"]) for r in json.loads(m[-1])] if m else []
+
+
+def vi_prose(a):
+    body = re.sub(r"(?s)```.*?```", "", a["body"])
+    body = re.sub(r"`[^`\n]*`", "", body)
+    body = re.sub(r"\]\([^)]*\)", "]", body)
+    return re.sub(r"https?://\S+", "", body)
+
+
+def check_lang_vi(arts, strict=False):
+    """Vietnamese lint: English sentences in front-matter text fields are errors; glossary variants are warnings (errors with --strict)."""
+    bad, warn, rules = [], 0, vi_rules()
+    for a in arts:
+        if a["lang"] != "vi":
+            continue
+        for k in VI_FM_TEXT:
+            v = str(a["meta"].get(k, ""))
+            if v and len(EN_WORDS.findall(v)) >= 3 and not re.search(r"[À-ỹà-ỹ]", v):
+                bad.append("%s: English text in front matter '%s': %s" % (a["key"], k, v[:70]))
+        text = vi_prose(a)
+        for rx, pref in rules:
+            hits = rx.findall(text)
+            if hits:
+                msg = "%s: glossary '%s' x%d -> %s" % (a["key"], rx.pattern[:40], len(hits), pref)
+                if strict:
+                    bad.append(msg)
+                else:
+                    warn += 1
+                    print("::warning title=vi-glossary::" + msg)
+    print("vi-lint: %d article(s), %d glossary warning(s)" % (sum(a["lang"] == "vi" for a in arts), warn))
+    return bad
+
+
 def urls_of(a):
     text = FENCE.sub("", a["body"]) + " " + a["meta"].get("sources", "")
     found = re.findall(r"https?://[^\s)\]|;\"'<>`]+", text)
@@ -194,15 +239,23 @@ def check_parity():
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("cmd", choices=["code", "html", "links", "parity"])
+    p.add_argument("cmd", choices=["code", "html", "links", "parity", "lang"])
     p.add_argument("root", nargs="?", default=os.path.join(R, "site", "public"))
     p.add_argument("--only", default="")
     p.add_argument("--no-run", action="store_true")
+    p.add_argument("--strict", action="store_true")
     o = p.parse_args()
     if o.cmd == "parity":
         bad = check_parity()
         for b in bad: print("::error title=article-qa::" + b)
         print("article-qa parity: %d problem(s)" % len(bad)); sys.exit(1 if bad else 0)
+    if o.cmd == "lang":   # `article_qa.py lang vi`: the positional is the language
+        arts = [a for a in G.load() if a["lang"] == o.root and o.only in a["key"]]
+        bad = check_lang_vi(arts, o.strict) if o.root == "vi" else ["lang lint exists only for vi (docs/GLOSSARY-vi.md)"]
+        for b in bad:
+            print("::error title=article-qa::" + b)
+        print("article-qa lang: %d problem(s)" % len(bad))
+        sys.exit(1 if bad else 0)
     drafts = [dict(a, key="draft:" + a["key"]) for a in G.load_drafts()] if o.cmd != "html" else []
     arts = [a for a in G.load() + drafts if o.only in a["key"]]
     bad = (check_code(arts, not o.no_run) + check_quiz(arts)) if o.cmd == "code" else check_html(arts, o.root) if o.cmd == "html" else check_links(arts)

@@ -12,22 +12,22 @@ image: /img/resources/cheat-sheet-claude-code.svg
 image_alt: Phiên terminal có chú thích gồm claude, câu hỏi tổng quan, kế hoạch, xem diff và dọn ngữ cảnh
 ---
 
-Buổi Claude Code đầu tiên làm được trong khoảng mười phút, và phần lớn giá trị đến từ năm động tác: bắt đầu trong kho Git sạch, hỏi một câu chỉ-đọc, lập kế hoạch trước khi sửa, thực hiện một thay đổi nhỏ, rồi đọc diff. Bài này đi qua một buổi ví dụ từng dòng, sau đó gom lệnh và thói quen vào cheat-sheet. Lệnh và tính năng hay đổi, nên mọi lệnh ở đây đã được đối chiếu với tài liệu chính thức ngày 2026-12-02.
+Buổi làm việc đầu tiên với Claude Code chỉ mất khoảng mười phút, và phần lớn giá trị nằm ở năm động tác: bắt đầu trong một kho Git sạch, hỏi một câu chỉ đọc (chưa sửa gì), lập kế hoạch trước khi sửa, thực hiện một thay đổi nhỏ, rồi đọc diff. Trang này đi qua từng dòng của một buổi ví dụ, sau đó gom các lệnh và thói quen vào một cheat-sheet. Lệnh và tính năng hay thay đổi, nên mọi lệnh ở đây đã được đối chiếu với tài liệu chính thức ngày 2026-12-02.
 
 ![Buổi đầu có chú thích: claude, câu hỏi tổng quan, /init, kế hoạch, thay đổi nhỏ, /diff, commit|Một buổi làm việc trong sáu động tác, mỗi động tác được giải thích bên dưới.](/img/resources/cheat-sheet-claude-code.svg)
 
 ## Trước khi bắt đầu
 
-Bạn cần một terminal, một dự án, và một gói đăng ký Claude, tài khoản Console hoặc nhà cung cấp đám mây được hỗ trợ. Phần quickstart trong tài liệu liệt kê lệnh cài đặt cho từng hệ điều hành. Trên macOS, Linux và WSL, trình cài đặt gốc là:
+Bạn cần một terminal, một dự án, và một gói trả phí của Claude, một tài khoản Console hoặc một nhà cung cấp đám mây được hỗ trợ. Phần quickstart trong tài liệu liệt kê lệnh cài đặt cho từng hệ điều hành. Trên macOS, Linux và WSL, trình cài đặt gốc là:
 
 ```bash
 curl -fsSL https://claude.ai/install.sh | bash
 claude --version
 ```
 
-Nếu `claude --version` in ra số phiên bản và `(Claude Code)`, bạn đã cài xong. Nếu shell báo không tìm thấy lệnh, thư mục cài chưa nằm trong PATH; tài liệu có hướng dẫn sửa. Luôn ưu tiên hướng dẫn chính thức hiện hành hơn mọi bản sao, kể cả bài này.
+Nếu `claude --version` in ra số phiên bản kèm `(Claude Code)`, bạn đã cài xong. Nếu shell báo không tìm thấy lệnh, thư mục cài đặt chưa nằm trong PATH; tài liệu có hướng dẫn cách sửa. Hãy luôn ưu tiên hướng dẫn chính thức hiện hành hơn mọi bản chép lại, kể cả trang này.
 
-Sau đó hãy chắc dự án là kho Git và đã commit sạch. Đó là nút hoàn tác của bạn.
+Sau đó, hãy chắc chắn dự án là một kho Git và mọi thay đổi đã được commit. Đó là nút hoàn tác của bạn.
 
 ```bash
 cd ~/projects/shop-api
@@ -36,7 +36,7 @@ git status
 
 ## Buổi làm việc có chú thích
 
-Đây là buổi **minh họa**. Phản hồi được tóm lược, không phải bản ghi thật, và kết quả của bạn sẽ khác. Còn các lệnh thì là thật. Dòng bắt đầu bằng `>` là thứ bạn gõ trong Claude Code. Dòng bắt đầu bằng `#` là ghi chú của chúng tôi.
+Đây là một buổi **minh họa**. Các phản hồi đã được tóm lược, không phải bản ghi lại thật, và kết quả của bạn sẽ khác. Còn các lệnh thì là thật. Dòng bắt đầu bằng `>` là thứ bạn gõ trong Claude Code. Dòng bắt đầu bằng `#` là ghi chú của chúng tôi.
 
 ```text
 $ claude
@@ -80,12 +80,12 @@ $ claude
 
 Mỗi động tác mang lại gì:
 
-1. **`claude`**. Mở phiên trong thư mục hiện tại. Biến thể trong tài liệu: `claude "task"` bắt đầu kèm một prompt, `claude -p "query"` chạy một lần rồi thoát, `claude -c` tiếp tục cuộc trò chuyện gần nhất trong thư mục này, `claude -r` mở lại một cuộc trò chuyện cũ.
-2. **Câu hỏi chỉ-đọc.** Các ví dụ đầu tiên của tài liệu là "what does this project do?" và "explain the folder structure". Nếu trả lời sai, vấn đề thật nằm ở CLAUDE.md hoặc cấu trúc thư mục của bạn.
-3. **`/init`.** Theo tài liệu lệnh, nó khởi tạo dự án với một hướng dẫn CLAUDE.md. CLAUDE.md là chỉ dẫn bạn viết cho Claude và được nạp mỗi phiên. Giữ nó ngắn và chính xác.
-4. **`/plan`.** Vào chế độ lập kế hoạch từ dòng nhắc, có thể kèm mô tả. Dùng cho việc lớn hoặc rủi ro.
-5. **Mẫu prompt.** Năm dòng có nhãn loại bỏ phần lớn chuyện phải đoán.
-6. **`/diff` và test.** Claude nói "xong" chưa phải bằng chứng. Trang best practices của tài liệu nói thẳng: hãy cho Claude một phép kiểm để chạy. Test của bạn chính là phép kiểm đó.
+1. **`claude`**. Mở một phiên trong thư mục hiện tại. Các biến thể trong tài liệu: `claude "task"` bắt đầu kèm một prompt, `claude -p "query"` chạy một lần rồi thoát, `claude -c` tiếp tục cuộc trò chuyện gần nhất trong thư mục này, `claude -r` mở lại một cuộc trò chuyện trước đó.
+2. **Câu hỏi chỉ đọc.** Chính tài liệu cũng mở đầu bằng các ví dụ "what does this project do?" và "explain the folder structure". Nếu câu trả lời sai, vấn đề thật nằm ở CLAUDE.md hoặc cấu trúc thư mục của bạn.
+3. **`/init`.** Theo tài liệu lệnh, lệnh này khởi tạo dự án với một tệp hướng dẫn CLAUDE.md. CLAUDE.md là chỉ dẫn bạn viết cho Claude và được nạp ở mỗi phiên. Hãy giữ nó ngắn gọn và chính xác.
+4. **`/plan`.** Vào chế độ lập kế hoạch ngay từ ô nhập prompt, có thể kèm mô tả. Dùng cho việc lớn hoặc nhiều rủi ro.
+5. **Mẫu prompt.** Năm dòng có nhãn giúp Claude gần như không phải đoán.
+6. **`/diff` và kiểm thử.** Claude nói "xong" chưa phải là bằng chứng. Trang best practices trong tài liệu nói thẳng: hãy cho Claude một phép kiểm tra để chạy. Bộ kiểm thử của bạn chính là phép kiểm tra đó.
 
 ## Mẫu prompt
 
@@ -97,7 +97,7 @@ Boundaries: [what not to touch]
 Verify: [which tests or commands to run]
 ```
 
-Với việc lớn, thêm: "Propose a plan first. Do not edit anything yet." (Hãy đề xuất kế hoạch trước, chưa sửa gì.) Lời khuyên của tài liệu cùng tinh thần: hãy cụ thể. "Fix the login bug where users see a blank screen after entering wrong credentials" tốt hơn "fix the bug". Bạn có thể viết các nhãn bằng tiếng Việt; Claude hiểu cả hai.
+Với việc lớn, thêm câu: "Propose a plan first. Do not edit anything yet." (Hãy đề xuất kế hoạch trước, chưa sửa gì cả.) Lời khuyên trong tài liệu cũng cùng tinh thần: hãy cụ thể. "Fix the login bug where users see a blank screen after entering wrong credentials" tốt hơn "fix the bug". Bạn có thể viết các nhãn bằng tiếng Việt; Claude hiểu cả hai.
 
 ## Bảng lệnh
 
@@ -116,54 +116,54 @@ Với việc lớn, thêm: "Propose a plan first. Do not edit anything yet." (H�
 | `/memory` | Sửa các tệp CLAUDE.md và cài đặt auto memory |
 | `/permissions` | Quản lý quy tắc cho phép, hỏi và chặn đối với công cụ |
 
-Gõ `/` để xem mọi thứ bạn có; danh sách tùy phiên bản, plugin và skill. Phím tắt từ quickstart: Tab để hoàn thành, mũi tên lên gọi lại lịch sử, `Shift+Tab` chuyển chế độ quyền.
+Gõ `/` để xem mọi lệnh bạn dùng được; danh sách tùy vào phiên bản, plugin và skill. Phím tắt theo quickstart: Tab để tự hoàn thành, mũi tên lên để gọi lại lịch sử, `Shift+Tab` để chuyển qua lại các chế độ quyền.
 
 ## Thói quen an toàn
 
-- **Commit trước, tạo nhánh cho thử nghiệm.** Khi đó sửa sai chỉ cách một lệnh `git restore`. `/rewind` cũng có thể tua lại cuộc trò chuyện và mã theo các điểm lưu.
-- **Biết chế độ quyền của bạn.** Trang best practices nói phiên terminal mới bắt đầu ở chế độ auto, nơi một bộ phân loại tự duyệt các hành động thường lệ và chặn hành động rủi ro; tổ chức của bạn có thể đổi điều này. Nhấn `Shift+Tab` để xem hoặc đổi chế độ. Đặt quy tắc "không bao giờ" vào quy tắc chặn, đừng chỉ hy vọng: dùng `/permissions`.
-- **Đọc lệnh trước khi duyệt**, nhất là xóa, `sudo` và cài đặt, khi bạn được hỏi.
-- **Không để bí mật trong tệp Claude đọc được.** Dùng biến môi trường và giữ khóa thật ngoài repo.
-- **Cẩn thận với văn bản không đáng tin.** Issue, trang web và log dán vào có thể chứa chỉ dẫn nhắm vào AI. Hãy coi chúng là dữ liệu.
-- **Chạy test và đọc `git diff` trước khi commit.**
+- **Commit trước, tạo nhánh riêng khi thử nghiệm.** Khi đó, mọi chỉnh sửa hỏng chỉ cần một lệnh `git restore` là quay lại được. `/rewind` cũng có thể tua cuộc trò chuyện và mã về các điểm lưu trước đó.
+- **Nắm rõ chế độ quyền của bạn.** Trang best practices cho biết phiên terminal mới bắt đầu ở chế độ auto, trong đó một bộ phân loại tự duyệt các thao tác thông thường và chặn thao tác rủi ro; tổ chức của bạn có thể thay đổi điều này. Nhấn `Shift+Tab` để xem hoặc đổi chế độ. Những điều "không bao giờ được làm" phải nằm trong quy tắc chặn, đừng chỉ trông chờ vào may mắn: hãy dùng `/permissions`.
+- **Đọc lệnh trước khi duyệt** mỗi khi được hỏi, nhất là lệnh xóa, `sudo` và lệnh cài đặt.
+- **Không để thông tin bí mật trong tệp mà Claude đọc được.** Dùng biến môi trường và giữ API key thật ngoài repo.
+- **Cẩn thận với văn bản không đáng tin.** Issue, trang web và log bạn dán vào có thể chứa chỉ dẫn nhắm vào AI. Hãy coi chúng là dữ liệu.
+- **Chạy kiểm thử và đọc `git diff` trước khi commit.**
 
 ## Lỗi thường gặp
 
-- Bắt đầu trong repo đang bẩn, rồi không biết thay đổi nào của Claude.
-- Chỉnh một CLAUDE.md khổng lồ mà không ai giữ cho chính xác.
-- Yêu cầu "sửa hết" thay vì một thay đổi nhỏ.
-- Không bao giờ xóa ngữ cảnh giữa các việc không liên quan, nên chi tiết cũ lọt vào câu trả lời mới.
+- Bắt đầu khi repo còn thay đổi chưa commit, rồi không biết thay đổi nào là của Claude.
+- Duy trì một CLAUDE.md khổng lồ mà không ai cập nhật cho đúng.
+- Yêu cầu "sửa hết mọi thứ" thay vì một thay đổi nhỏ.
+- Không bao giờ dọn ngữ cảnh giữa các việc không liên quan, nên chi tiết cũ lọt vào câu trả lời mới.
 
-## Đào sâu cho người có kinh nghiệm
+## Đi sâu hơn
 
-**Ngữ cảnh là ngân sách.** Mỗi phiên bắt đầu với cửa sổ ngữ cảnh mới. Dùng `/context` để xem mức dùng, `/compact` để tóm tắt việc dài (có thể truyền chỉ dẫn về trọng tâm), và `/clear` giữa các việc không liên quan. Tài liệu nói cuộc trò chuyện cũng được tự động nén trước khi cửa sổ đầy, nên nén thủ công là để điều hướng thứ được giữ lại.
+**Ngữ cảnh là ngân sách.** Mỗi phiên bắt đầu với một cửa sổ ngữ cảnh mới. Dùng `/context` để xem mức dùng, `/compact` để tóm tắt một việc dài (có thể kèm chỉ dẫn về phần cần tập trung), và `/clear` giữa các việc không liên quan. Tài liệu cho biết cuộc trò chuyện cũng được tự động nén trước khi cửa sổ đầy, nên nén thủ công là để bạn chủ động chọn những gì được giữ lại.
 
-**CLAUDE.md và auto memory.** CLAUDE.md là của bạn: chuẩn mã, quy trình, kiến trúc. Auto memory là ghi chú Claude tự viết từ những lần bạn chỉnh. Xem tài liệu memory về phạm vi và giới hạn nạp, và [hướng dẫn thiết lập CLAUDE.md](@guide:claude-md-project-setup) của chúng tôi.
+**CLAUDE.md và auto memory.** CLAUDE.md là phần của bạn: chuẩn viết mã, quy trình, kiến trúc. Auto memory là ghi chú Claude tự viết ra từ những lần bạn sửa nó. Xem tài liệu memory về phạm vi và giới hạn nạp, và [hướng dẫn thiết lập CLAUDE.md](@guide:claude-md-project-setup) của chúng tôi.
 
-**Quy tắc không được phép có ngoại lệ** thuộc về quy tắc chặn, sandbox hoặc hook, không phải prompt. Phán đoán của mô hình có thể sai; tài liệu nói điều đó về chính chế độ auto.
+**Quy tắc không được có ngoại lệ** phải nằm trong quy tắc chặn, sandbox hoặc hook, không phải trong prompt. Phán đoán của mô hình có thể sai; chính tài liệu cũng nói vậy về chế độ auto.
 
-**Khi lời khuyên này không áp dụng.** Bài này nói về CLI trong terminal. Bản desktop, web và IDE khác bố cục. Ngoài ra gói, khả năng cung cấp và mặc định khác nhau theo tài khoản và tổ chức.
+**Khi nào lời khuyên này không áp dụng.** Trang này nói về CLI trong terminal. Bản desktop, web và IDE có bố cục khác. Ngoài ra, gói dịch vụ, tính năng được cung cấp và cài đặt mặc định khác nhau tùy tài khoản và tổ chức.
 
 ## Câu hỏi thường gặp
 
 ### Tôi có cần biết Git trước không?
-Đủ để commit và xem diff. Hãy commit trước khi bắt đầu để hoàn tác được, và nhờ Claude giải thích mọi lệnh Git bạn chưa hiểu.
+Chỉ cần đủ để commit và xem diff. Hãy commit trước khi bắt đầu để còn hoàn tác được, và nhờ Claude giải thích bất kỳ lệnh Git nào bạn chưa hiểu.
 
 ### `/clear` khác `/compact` thế nào?
-`/clear` bắt đầu cuộc trò chuyện mới với ngữ cảnh trống. `/compact` giữ cùng cuộc trò chuyện nhưng tóm tắt để giải phóng chỗ. Dùng `/clear` giữa các việc không liên quan, `/compact` trong một việc dài.
+`/clear` bắt đầu cuộc trò chuyện mới với ngữ cảnh trống. `/compact` giữ nguyên cuộc trò chuyện nhưng tóm tắt lại để giải phóng chỗ. Dùng `/clear` giữa các việc không liên quan, `/compact` trong một việc dài.
 
 ### Làm sao lấy lại cuộc trò chuyện đã xóa?
 Dùng `/resume`, hoặc khởi động bằng `claude -r`. `claude -c` tiếp tục cuộc trò chuyện gần nhất trong thư mục hiện tại.
 
 ### Cho nó chạy lệnh có an toàn không?
-Tùy chế độ quyền và quy tắc chặn của bạn. Đọc thứ bạn được hỏi duyệt, giữ bí mật ngoài tầm với, và xem diff cùng test trước khi commit.
+Còn tùy chế độ quyền và quy tắc chặn của bạn. Đọc kỹ những gì bạn được yêu cầu duyệt, giữ thông tin bí mật ngoài tầm với của nó, và xem diff cùng kết quả kiểm thử trước khi commit.
 
 ### Vì sao danh sách lệnh của tôi khác bài này?
 Lệnh thay đổi theo phiên bản, nền tảng, gói, plugin và skill. Gõ `/help` hoặc `/` trong phiên của bạn để xem danh sách thật.
 
 ## Nguồn
 
-Kiểm chứng lần cuối: 2026-12-02.
+Kiểm tra lần cuối: 2026-12-02.
 
 - [Tài liệu Claude Code: Quickstart](https://code.claude.com/docs/en/quickstart)
 - [Tài liệu Claude Code: Commands reference](https://code.claude.com/docs/en/commands.md)
@@ -178,14 +178,14 @@ Kiểm chứng lần cuối: 2026-12-02.
 - [Chọn mô hình AI](@guide:choosing-an-ai-model)
 - [MCP là gì](@guide:mcp)
 
-## Checklist in được {#print}
+## Checklist để in {#print}
 
 ### Buổi làm việc đầu tiên
 
 - [ ] Dự án nằm trong kho Git và đã commit.
 - [ ] Tôi cài Claude Code theo hướng dẫn chính thức, hiện hành.
 - [ ] Tôi khởi động nó từ thư mục dự án bằng `claude`.
-- [ ] Tôi hỏi một bản tổng quan chỉ-đọc về dự án trước.
+- [ ] Tôi hỏi tổng quan về dự án trước, ở chế độ chỉ đọc.
 - [ ] Tôi chạy `/init` và chỉnh CLAUDE.md được tạo ra.
 - [ ] Tôi thực hiện một thay đổi nhỏ và xem diff.
 
@@ -195,7 +195,7 @@ Kiểm chứng lần cuối: 2026-12-02.
 | --- | --- |
 | `/help` | Liệt kê lệnh |
 | `/init` | Tạo CLAUDE.md khởi đầu |
-| `/clear` | Bắt đầu mới cho tác vụ mới |
+| `/clear` | Bắt đầu lại từ đầu cho tác vụ mới |
 | `/compact` | Tóm tắt phiên dài |
 | `/model` | Chọn mô hình |
 
@@ -213,10 +213,10 @@ Với việc lớn, thêm: "Propose a plan first. Do not edit anything yet."
 
 ### An toàn
 
-- [ ] Commit trước khi thay đổi lớn; dùng nhánh cho thử nghiệm.
-- [ ] Đọc mọi lệnh trước khi duyệt, nhất là xóa, sudo và cài đặt.
-- [ ] Không để bí mật trong tệp công cụ đọc được; dùng biến môi trường.
-- [ ] Chạy test và đọc `git diff` trước khi commit.
+- [ ] Commit trước khi thay đổi lớn; tạo nhánh riêng khi thử nghiệm.
+- [ ] Đọc mọi lệnh trước khi duyệt, nhất là lệnh xóa, sudo và cài đặt.
+- [ ] Không để thông tin bí mật trong tệp mà công cụ đọc được; dùng biến môi trường.
+- [ ] Chạy kiểm thử và đọc `git diff` trước khi commit.
 - [ ] Cẩn thận với văn bản không đáng tin từ issue và trang web.
 
 ### Giữ ngữ cảnh gọn

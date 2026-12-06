@@ -14,23 +14,23 @@ anchors: quy trình viết content bằng AI|viết content bằng AI|viết bà
 sources: Google Search - Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content;;Google - Creating helpful, reliable, people-first content|https://developers.google.com/search/docs/fundamentals/creating-helpful-content;;US Copyright Office - Copyright and AI|https://www.copyright.gov/ai/;;OpenAI - Prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering
 related: prompts, hallucination, free-workflow, prompt-engineering-guide
 level: Trung cấp
-value: A claim-ledger table and an extraction prompt that turn fact-checking into a repeatable step, plus a decision table for whether the AI or the human drafts first.
+value: Bảng sổ cái nhận định và prompt trích xuất biến việc kiểm chứng thông tin thành bước lặp lại được, cùng bảng quyết định AI hay người viết nháp trước.
 verified: 2026-12-02
 format: mistakes
 opening: mistake
 ---
 
-Sai lầm phổ biến nhất khi viết content bằng AI cũng là sai lầm nhanh nhất: gõ "viết bài blog về X", dán kết quả, đổi tiêu đề rồi đăng. Trong chuỗi thao tác đó không có bước nào kiểm tra một con số, một cái tên hay một đường link. Khi một chi tiết sai, độc giả thấy trước bạn, và thứ mất đi là thứ mà mọi trang nội dung sống nhờ: lòng tin.
+Sai lầm phổ biến nhất khi viết content bằng AI cũng là cách làm nhanh nhất: gõ "viết bài blog về X", dán kết quả, đổi tiêu đề rồi đăng. Trong chuỗi thao tác đó không có bước nào kiểm tra một con số, một cái tên hay một đường link. Khi một chi tiết sai, độc giả thấy trước bạn, và thứ mất đi là thứ mà mọi trang nội dung sống nhờ: lòng tin.
 
-Bài này đi theo những sai lầm mà người ta hay mắc trong **quy trình viết content bằng AI**, theo đúng thứ tự chúng xảy ra. Mỗi sai lầm có ba phần: chuyện gì xảy ra, vì sao, và cách sửa. Gộp các cách sửa lại, bạn có một quy trình năm bước (brief, dàn ý, nháp, kiểm chứng, biên tập và đăng) trong đó AI nháp còn bạn chịu trách nhiệm từng nhận định. Chậm hơn bấm một nút, nhưng nhanh hơn tự viết tất cả.
+Bài này đi theo những sai lầm mà người ta hay mắc trong **quy trình viết content bằng AI**, theo đúng thứ tự chúng xảy ra. Mỗi sai lầm có ba phần: biểu hiện, nguyên nhân và cách sửa. Gộp các cách sửa lại, bạn có một quy trình năm bước (brief, dàn ý, nháp, kiểm chứng, biên tập và đăng) trong đó AI viết nháp, còn bạn chịu trách nhiệm cho từng nhận định. Cách này chậm hơn bấm một nút, nhưng nhanh hơn tự viết tất cả.
 
-Mô hình ngôn ngữ giỏi về cấu trúc, câu chữ và tốc độ. Nó yếu ở việc biết điều gì đúng, điều gì còn mới, và điều gì chính bạn đã trải qua. Nó có thể nói điều sai bằng giọng rất chắc chắn, hiện tượng được giải thích trong bài [AI bịa thông tin](@guide:hallucination). Sai lầm nào dưới đây cũng là một cách quên điều đó.
+Mô hình ngôn ngữ giỏi về cấu trúc, câu chữ và tốc độ. Nó yếu ở việc biết điều gì đúng, điều gì còn mới, và điều gì chính bạn đã trải qua. Nó có thể nói điều sai bằng giọng rất chắc chắn, hiện tượng được giải thích trong bài [AI bịa thông tin](@guide:hallucination). Mọi sai lầm dưới đây đều bắt nguồn từ việc quên điều đó.
 
 ## Sai lầm trước khi nháp
 
 ### Sai lầm 1: Mở AI trước khi có brief
 
-**Chuyện gì xảy ra:** bản nháp chung chung, đọc xong không ai thấy mình được nhắc tới.
+**Biểu hiện:** bản nháp chung chung, viết cho ai cũng được nên chẳng giúp được ai.
 
 **Vì sao:** chỗ nào bạn bỏ trống, mô hình sẽ điền bằng lựa chọn trung bình nhất. Không có độc giả, mục tiêu và phạm vi thì ra một bài trung bình.
 
@@ -38,15 +38,15 @@ Mô hình ngôn ngữ giỏi về cấu trúc, câu chữ và tốc độ. Nó y
 
 ### Sai lầm 2: Để AI tự cung cấp dữ kiện
 
-**Chuyện gì xảy ra:** bản nháp xuất hiện câu kiểu "theo khảo sát gần đây", kèm phần trăm, mà không ai chỉ ra được nguồn.
+**Biểu hiện:** bản nháp xuất hiện câu kiểu "theo khảo sát gần đây", kèm phần trăm, mà không ai chỉ ra được nguồn.
 
-**Vì sao:** mô hình sinh ra văn bản hợp lý, không phải văn bản được truy xuất. Một con số nghe đúng dễ sinh ra như một con số đúng.
+**Vì sao:** mô hình sinh ra văn bản hợp lý, không phải văn bản được truy xuất. Với nó, sinh ra một con số nghe có vẻ đúng cũng dễ như sinh ra một con số đúng.
 
-**Cách sửa:** tự gom ba đến năm nguồn đáng tin trước: tài liệu chính thức, cơ quan chuẩn, bài nghiên cứu, ghi chép của bạn. Dán đoạn trích ngắn và dặn "chỉ dùng tư liệu này cho mọi khẳng định có dữ kiện". Một bước này giúp độ chính xác nhiều hơn mọi thứ bạn làm sau đó.
+**Cách sửa:** tự gom ba đến năm nguồn đáng tin trước: tài liệu chính thức, cơ quan chuẩn, bài nghiên cứu, ghi chép của bạn. Dán đoạn trích ngắn và dặn "chỉ dùng tư liệu này cho mọi khẳng định có dữ kiện". Riêng bước này đã giúp bài chính xác hơn mọi việc bạn làm sau đó.
 
 ### Sai lầm 3: Nhận luôn dàn ý đầu tiên
 
-**Chuyện gì xảy ra:** các mục lặp ý nhau, còn ý hay nhất bị chôn ở tiêu đề thứ năm.
+**Biểu hiện:** các mục lặp ý nhau, còn ý hay nhất bị chôn ở tiêu đề thứ năm.
 
 **Cách sửa:** yêu cầu dàn ý kèm một dòng mục đích cho từng tiêu đề, rồi tự biên tập: xóa mục trùng, thêm mục bạn biết độc giả cần, đưa ý mạnh nhất lên sớm. Bảo AI ghi rõ ý nào lấy từ đoạn tư liệu nào, để sau này truy nguồn dễ hơn.
 
@@ -54,7 +54,7 @@ Mô hình ngôn ngữ giỏi về cấu trúc, câu chữ và tốc độ. Nó y
 
 ### Sai lầm 4: Xin cả bài trong một lần
 
-**Chuyện gì xảy ra:** bạn nhận 1.500 chữ nhìn như xong nhưng rất khó soát. Lỗi ẩn trong khối lượng.
+**Biểu hiện:** bạn nhận 1.500 chữ trông như đã xong nhưng rất khó soát. Lỗi lẩn trong khối chữ dài.
 
 **Vì sao:** đầu ra dài thì khó kiểm soát, và trong cuộc trò chuyện rất dài, chi tiết ở đầu có thể trôi khỏi tầm nhìn của mô hình, xem bài [cửa sổ ngữ cảnh](@guide:context).
 
@@ -72,7 +72,7 @@ Dấu [CẦN NGUỒN] biến chỗ hổng của mô hình thành danh sách vi�
 
 ### Sai lầm 5: Mỗi mục nghe như một tác giả khác
 
-**Chuyện gì xảy ra:** mục ba thân mật, mục bốn lại như sách hướng dẫn sử dụng.
+**Biểu hiện:** mục ba thân mật, mục bốn lại như sách hướng dẫn sử dụng.
 
 **Cách sửa:** ghi vào brief ghi chú giọng văn (hai ba đặc điểm, kèm một đoạn mẫu bạn tự viết), rồi đọc to cả bài một lượt liền mạch. Chỗ nào gượng, đổi sang cách nói tự nhiên của tiếng Việt.
 
@@ -80,29 +80,29 @@ Dấu [CẦN NGUỒN] biến chỗ hổng của mô hình thành danh sách vi�
 
 ### Sai lầm 6: Coi "nghe có lý" là "đúng"
 
-**Chuyện gì xảy ra:** một ngày tháng sai, một cái tên viết nhầm hoặc một câu trích bịa được đăng.
+**Biểu hiện:** một ngày tháng sai, một cái tên viết nhầm hoặc một câu trích bịa được đăng.
 
-**Vì sao:** văn trôi chảy tạo cảm giác có thẩm quyền. Mắt ta lướt theo giọng văn chứ không theo bằng chứng.
+**Vì sao:** văn trôi chảy tạo cảm giác có thẩm quyền. Mắt người đọc lướt theo giọng văn chứ không đi tìm bằng chứng.
 
-**Cách sửa:** đọc bản nháp với một cây bút nhấn. Con số và ngày tháng phải tìm được trong nguồn, nếu không thì xóa. Tên và chức danh phải xác nhận chính tả và vai trò. Trích dẫn chỉ giữ khi truy được nguồn gốc. Tính năng và giá sản phẩm thay đổi nhanh, hãy mở trang chính thức hiện hành hoặc viết "xem trang giá hiện tại". Nội dung về sức khỏe, pháp lý, tiền bạc, an toàn cần cẩn thận hơn, đôi khi cần chuyên gia duyệt. Và đừng nhờ chính AI "kiểm tra lại" rồi coi như xong, vì nó có thể xác nhận điều nó vừa bịa.
+**Cách sửa:** đọc bản nháp với một cây bút đánh dấu. Con số và ngày tháng phải tìm được trong nguồn, nếu không thì xóa. Tên và chức danh phải xác nhận chính tả và vai trò. Trích dẫn chỉ giữ khi truy được nguồn gốc. Tính năng và giá sản phẩm thay đổi nhanh, hãy mở trang chính thức hiện hành hoặc viết "xem trang giá hiện tại". Nội dung về sức khỏe, pháp lý, tiền bạc, an toàn cần cẩn thận hơn, đôi khi cần chuyên gia duyệt. Và đừng nhờ chính AI "kiểm tra lại" rồi coi như xong, vì nó có thể xác nhận điều nó vừa bịa.
 
 ### Sai lầm 7: Đăng link mà chưa mở
 
-**Chuyện gì xảy ra:** một trích dẫn trông thật, có tên nguồn và đường link nghe hợp lý, nhưng trang không tồn tại hoặc nói điều khác.
+**Biểu hiện:** một trích dẫn trông thật, có tên nguồn và đường link nghe hợp lý, nhưng trang không tồn tại hoặc nói điều khác.
 
 **Cách sửa:** mở từng link và xác nhận nó thực sự ủng hộ câu đang gắn với nó. Phần "Đi sâu hơn" bên dưới có một sổ nhận định và một dòng lệnh giúp việc này nhanh hơn.
 
 ### Sai lầm 8: Bỏ phần chỉ mình bạn viết được
 
-**Chuyện gì xảy ra:** bài đúng nhưng dễ quên, giống hệt kết quả đầu tiên trên Google.
+**Biểu hiện:** bài đúng nhưng dễ quên, giống hệt kết quả đầu tiên trên Google.
 
 **Cách sửa:** thêm ít nhất một ví dụ thật cho mỗi mục lớn: lỗi bạn từng mắc, tấm ảnh bạn tự chụp, kết quả bạn tự đo, quan điểm của bạn và lý do. Không bao giờ bịa trải nghiệm chưa từng xảy ra. Nếu chưa có, hãy phỏng vấn đồng nghiệp hoặc khách hàng.
 
 ## Sai lầm khi đăng
 
-### Sai lầm 9: Không đọc Google và luật nói gì
+### Sai lầm 9: Không tìm hiểu Google và luật thực sự nói gì
 
-**Chuyện gì xảy ra:** hai kiểu sai ngược nhau. Người thì giấu chuyện dùng AI vì sợ. Người thì đăng hàng chục trang mỏng vì công cụ làm quá dễ.
+**Biểu hiện:** hai kiểu sai ngược nhau. Người thì giấu chuyện dùng AI vì sợ. Người thì đăng hàng chục trang nội dung sơ sài vì công cụ làm quá dễ.
 
 **Vì sao:** cả hai đều bỏ qua nguồn gốc. Hướng dẫn của Google nói AI tạo sinh có thể hữu ích, chẳng hạn khi tìm hiểu một chủ đề, nhưng sản xuất hàng loạt trang không thêm giá trị cho người dùng có thể vi phạm chính sách spam về lạm dụng nội dung quy mô lớn (scaled content abuse), và nội dung được đánh giá theo mức hữu ích, đáng tin. Hãy đọc bản hiện hành về [nội dung do AI tạo](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) và [nội dung ưu tiên người đọc](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) để biết nguyên văn.
 
@@ -110,7 +110,7 @@ Dấu [CẦN NGUỒN] biến chỗ hổng của mô hình thành danh sách vi�
 
 ### Sai lầm 10: Dán tư liệu mật vào công cụ chưa kiểm tra
 
-**Chuyện gì xảy ra:** thông tin khách hàng hay kế hoạch chưa công bố nằm trong một công cụ mà bạn chưa đọc chính sách dữ liệu.
+**Biểu hiện:** thông tin khách hàng hay kế hoạch chưa công bố nằm trong một công cụ mà bạn chưa đọc chính sách dữ liệu.
 
 **Cách sửa:** bỏ hoặc che chi tiết nhạy cảm, và xem phần cơ bản trong [thói quen dùng AI an toàn](@guide:safety). Bạn cũng không cần bộ công cụ trả phí: bài [công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools) và [quy trình AI miễn phí](@guide:free-workflow) chỉ cách ghép các gói miễn phí. Khi quy trình thủ công đã ổn, có thể tự động một phần bằng [n8n](@guide:n8n-tutorial-beginners). Nếu bài viết của bạn sẽ thành kịch bản video, hãy xem tiếp [AI cho người làm YouTube](@guide:ai-for-youtube-creators) và [cách viết prompt tốt hơn](@guide:prompts).
 
@@ -127,7 +127,7 @@ Chép vào một ghi chú, mỗi nhận định kiểm chứng được là mộ
 1 | [câu hoặc con số trong bài]   | số liệu  | [URL]                | [dán đúng dòng]    | giữ / sửa / xóa
 ```
 
-Nhận định chưa mở nguồn thì xóa hoặc viết lại thành trải nghiệm của chính bạn. "Giữ" nghĩa là bạn đã thấy con số trong nguồn, không phải AI bảo là có. Bạn có thể nhờ AI chỉ liệt kê, không đánh giá:
+Nhận định nào chưa mở nguồn thì xóa đi, hoặc viết lại thành trải nghiệm của chính bạn. "Giữ" nghĩa là bạn đã thấy con số trong nguồn, không phải AI bảo là có. Bạn có thể nhờ AI chỉ liệt kê, không đánh giá:
 
 ```text
 Đọc bản nháp trong <ban_nhap>. Chỉ liệt kê, không sửa: mọi con số, tên riêng,
@@ -160,7 +160,7 @@ Mã 200 chỉ chứng minh trang tồn tại, bạn vẫn phải mở ra đọc.
 | Ví dụ và quan điểm | Không | Phải là của bạn |
 | Đọc lại lần cuối | Không | Bạn giữ nút đăng |
 
-Với chủ đề rủi ro cao như y tế, luật, tài chính thì đảo thứ tự: bạn viết ý chính trước, AI chỉ biên tập, vì không đủ kiến thức thì không kiểm chứng nổi bản nháp AI. Hai kiểu hỏng nữa: **lỗi thời một cách tự tin**, khi tính năng và giá được mô tả theo thời điểm huấn luyện của mô hình, và **nhạt vì đồng thuận**, bài đúng nhưng giống hệt mọi bài khác.
+Với chủ đề rủi ro cao như y tế, luật, tài chính thì đảo thứ tự: bạn viết ý chính trước, AI chỉ biên tập, vì không đủ kiến thức thì không kiểm chứng nổi bản nháp AI. Hai kiểu hỏng nữa: **lỗi thời một cách tự tin**, khi tính năng và giá được mô tả theo thời điểm huấn luyện của mô hình, và **nhạt nhẽo vì giống số đông**, khi bài đúng nhưng giống hệt mọi bài khác.
 
 **Khi nào lời khuyên này không áp dụng:** với ghi chú cá nhân, bản nháp nội bộ hay một bài ngắn trên mạng xã hội, sổ nhận định đầy đủ là quá nặng, chỉ cần soát tên và số rồi đăng. Với lời khuyên y tế, pháp lý, tài chính, không quy trình nào thay được việc người có chuyên môn duyệt.
 
@@ -168,7 +168,7 @@ Với chủ đề rủi ro cao như y tế, luật, tài chính thì đảo th�
 
 Muốn có sẵn khung? Hãy tải [quy trình AI miễn phí](@res:free-workflow) và ghép năm bước vào công cụ bạn đang dùng, thêm một cột ghi ai kiểm tra phần nào.
 
-## Tóm tắt nhanh
+## Những điều cần nhớ
 
 - Dùng AI cho cấu trúc và tốc độ, giữ dữ kiện, trải nghiệm và phán đoán cho mình.
 - Viết brief trước, đưa tư liệu cho mô hình và cấm bịa số liệu, trích dẫn, link.
@@ -188,7 +188,7 @@ Tùy nền tảng, tổ chức và kỳ vọng của độc giả. Google gợi 
 
 ### Làm sao để AI không bịa số liệu trong bản nháp?
 
-Đưa nó đoạn tư liệu, dặn chỉ dùng tư liệu đó và gắn dấu cho câu không có nguồn. Sau đó tự kiểm tên, số, trích dẫn và link bằng nguồn gốc.
+Đưa nó đoạn tư liệu, dặn chỉ dùng tư liệu đó và gắn dấu cho câu không có nguồn. Sau đó tự kiểm tra tên, số, trích dẫn và link bằng nguồn gốc.
 
 ### Bài viết nhờ AI nháp thì ai sở hữu bản quyền?
 

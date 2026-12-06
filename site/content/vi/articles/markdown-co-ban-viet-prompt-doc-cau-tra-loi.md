@@ -1,19 +1,19 @@
 ---
 id: markdown-for-ai
 title: Markdown cơ bản: viết prompt và đọc câu trả lời AI
-description: Markdown cơ bản để viết prompt và đọc câu trả lời AI: mổ xẻ đề mục, danh sách, khối code, bảng và một script soát lỗi chạy không cần mạng.
+description: Markdown cơ bản để viết prompt và đọc câu trả lời AI: đề mục, danh sách, khối code, bảng, kèm script soát lỗi prompt chạy không cần mạng.
 order: 231
 category: prompting
 tags: người mới|năng suất|Markdown
 tagkeys: beginners|productivity
 flow: Đặt đề mục>Liệt kê quy tắc>Bao tài liệu>Nêu định dạng>Xem trước
-glance: Đề mục=có cách sau #|Code dán vào=bao hàng rào|Ký hiệu thô=nơi xem không dựng
+glance: Đề mục=có dấu cách sau #|Code dán vào=bao bằng hàng rào|Ký hiệu thô=nơi hiển thị không hỗ trợ Markdown
 anchors: markdown cho prompt|markdown là gì|ký hiệu markdown trong ChatGPT|khối code
 sources: CommonMark specification 0.31.2|https://spec.commonmark.org/0.31.2/;;GitHub Flavored Markdown specification|https://github.github.com/gfm/;;GitHub Docs: basic writing and formatting syntax|https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax;;Anthropic: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI: prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering
 resource: prompts
 related: prompts, system-prompts, ai-for-small-business, ai-email-writer, structured-output, prompt-injection
 level: Người mới
-value: Mổ xẻ từng ký hiệu gắn với việc viết prompt và đọc câu trả lời AI, kèm script chạy offline bắt ba lỗi âm thầm.
+value: Phân tích từng ký hiệu gắn với việc viết prompt và đọc câu trả lời AI, kèm script chạy offline bắt ba lỗi âm thầm.
 format: teardown
 opening: command-or-code
 date: 2027-02-24
@@ -35,13 +35,13 @@ Biến ghi chú thành bản cập nhật gửi cả nhóm.
 Một bảng gồm các cột: việc, người phụ trách, ngày.
 ```
 
-Đó là phần Markdown bạn cần nhất: **`##` cho đề mục, `-` cho danh sách, `**in đậm**` cho giới hạn quan trọng hiếm hoi, dấu backtick cho chuỗi cần chính xác, và ba backtick bao quanh code dán vào**. Khi câu trả lời đầy ký hiệu lạ, thường đó là Markdown đang được hiển thị bởi một chương trình không dựng định dạng.
+Đó là phần Markdown bạn cần nhất: **`##` cho đề mục, `-` cho danh sách, `**in đậm**` cho giới hạn quan trọng hiếm hoi, dấu backtick cho chuỗi cần chính xác, và ba backtick bao quanh code dán vào**. Khi câu trả lời đầy ký hiệu lạ, thường đó là Markdown đang được hiển thị trong một chương trình không chuyển nó thành định dạng.
 
-Markdown là văn bản thuần kèm vài ký hiệu mà chương trình có thể biến thành định dạng. Bài này chỉ nói về cách viết và đọc các ký hiệu đó. Còn nên viết gì trong prompt, hãy đọc [mổ xẻ và viết prompt tốt hơn](@guide:prompts) hoặc [hướng dẫn viết prompt](@guide:prompt-engineering-guide).
+Markdown là văn bản thuần kèm vài ký hiệu mà chương trình có thể biến thành định dạng. Bài này chỉ nói về cách viết và đọc các ký hiệu đó. Còn nên viết gì trong prompt, hãy đọc [cách viết prompt tốt hơn](@guide:prompts) hoặc [hướng dẫn viết prompt](@guide:prompt-engineering-guide).
 
 Cả [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) lẫn [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) đều bàn về cấu trúc trong tài liệu viết prompt. OpenAI nói tiêu đề và danh sách Markdown có thể giúp đánh dấu các phần khác nhau. Anthropic khuyên dùng thẻ kiểu XML để tách các loại nội dung.
 
-## Mổ xẻ: đề mục
+## Đề mục
 
 ```markdown
 #Nhiệm vụ
@@ -49,11 +49,11 @@ Cả [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) 
 ### Chi tiết
 ```
 
-Dòng đầu là một cái bẫy. [Đặc tả CommonMark](https://spec.commonmark.org/0.31.2/) yêu cầu có dấu cách hoặc tab sau các ký tự `#`, nên `#Nhiệm vụ` chỉ là chữ thường. Dòng hai là đề mục cấp hai. Dòng ba nằm bên dưới nó.
+Dòng đầu là cái bẫy. [Đặc tả CommonMark](https://spec.commonmark.org/0.31.2/) yêu cầu có dấu cách hoặc tab sau các ký tự `#`, nên `#Nhiệm vụ` chỉ là chữ thường. Dòng hai là đề mục cấp hai. Dòng ba nằm bên dưới nó.
 
-Trong prompt, đề mục dùng để đặt tên các phần: nhiệm vụ, quy tắc, tài liệu, đầu ra. Hai cấp thường là đủ. Trong câu trả lời, nếu bạn thấy nguyên dấu `##` ở đầu dòng, nghĩa là nơi bạn đang xem không dựng Markdown.
+Trong prompt, đề mục dùng để đặt tên các phần: nhiệm vụ, quy tắc, tài liệu, đầu ra. Hai cấp thường là đủ. Trong câu trả lời, nếu bạn thấy nguyên dấu `##` ở đầu dòng, nghĩa là nơi bạn đang xem không hiển thị được Markdown.
 
-## Mổ xẻ: danh sách
+## Danh sách
 
 ```markdown
 Kiểm tra các mục:
@@ -63,11 +63,11 @@ Kiểm tra các mục:
    - chức danh
 ```
 
-Dùng số khi thứ tự quan trọng, dùng gạch đầu dòng khi không. [Hướng dẫn viết của GitHub](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) tạo mục lồng bằng cách thụt ký hiệu của nó xuống đúng dưới ký tự đầu tiên của mục cha.
+Dùng số khi thứ tự quan trọng, dùng gạch đầu dòng khi không. [Hướng dẫn viết của GitHub](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) tạo mục con bằng cách thụt ký hiệu đầu dòng của nó vào, sao cho thẳng với ký tự đầu tiên của phần chữ trong mục cha.
 
-Có một quy tắc ít người để ý: trong CommonMark, danh sách đánh số chỉ được cắt ngang một đoạn văn khi bắt đầu từ 1. Nếu bạn viết tiếp "3." ngay dưới một câu, nó có thể bị dính vào câu đó. Cứ chừa một dòng trống trước mọi danh sách là xong.
+Có một quy tắc ít người để ý: trong CommonMark, danh sách đánh số chỉ được cắt ngang một đoạn văn khi bắt đầu từ 1. Nếu bạn viết tiếp "3." ngay dưới một câu, nó có thể bị dính luôn vào câu đó. Cứ chừa một dòng trống trước mọi danh sách là khỏi lo.
 
-## Mổ xẻ: nhấn mạnh, liên kết và xuống dòng
+## Nhấn mạnh, liên kết và xuống dòng
 
 | Bạn gõ | Thường hiển thị | Dùng khi |
 | --- | --- | --- |
@@ -78,11 +78,11 @@ Có một quy tắc ít người để ý: trong CommonMark, danh sách đánh s
 | `> dòng trích` | khối trích dẫn thụt vào | Lời của người khác |
 | `\*không nghiêng\*` | dấu sao hiện nguyên | Cần hiện chính ký hiệu đó |
 
-Dòng liên kết dùng địa chỉ giả để minh họa. Với liên kết thật trong câu trả lời AI, hãy mở ra kiểm tra, vì liên kết trông gọn gàng vẫn có thể sai hoặc không tồn tại. Xem [AI bịa thông tin](@guide:hallucination).
+Dòng liên kết dùng địa chỉ giả để minh họa. Với liên kết thật trong câu trả lời AI, hãy bấm mở ra kiểm tra, vì liên kết trông gọn gàng vẫn có thể dẫn sai chỗ hoặc tới trang không tồn tại. Xem [AI bịa thông tin](@guide:hallucination).
 
 Cách xuống dòng khác nhau tùy chương trình. Hướng dẫn của GitHub cho biết trong issue và pull request, một lần Enter đã xuống dòng. Trong tệp `.md`, bạn cần hai dấu cách ở cuối, một dấu gạch chéo ngược ở cuối, hoặc `<br/>`. Ở cả hai nơi, một dòng trống mở đoạn mới.
 
-## Mổ xẻ: khối code và văn bản dán vào
+## Khối code và văn bản dán vào
 
 ```markdown
 ~~~python
@@ -90,9 +90,9 @@ total = price * quantity
 ~~~
 ```
 
-Hàng rào là một dòng gồm ít nhất ba backtick hoặc dấu ngã, đặt trước và sau một khối. Từ đứng sau hàng rào mở là tên ngôn ngữ. Theo CommonMark, hàng rào đóng phải cùng loại ký tự và dài ít nhất bằng hàng rào mở.
+Hàng rào (fence) là một dòng gồm ít nhất ba dấu backtick hoặc dấu ngã, đặt trước và sau một khối. Chữ đứng sau hàng rào mở là tên ngôn ngữ. Theo CommonMark, hàng rào đóng phải cùng loại ký tự và dài ít nhất bằng hàng rào mở.
 
-Điều này quan trọng khi chính tài liệu bạn dán đã có hàng rào bên trong. Hãy bao ngoài bằng hàng rào dài hơn, hoặc dùng ký tự kia, để hàng rào bên trong không đóng khối quá sớm. Hàng rào không đóng sẽ biến toàn bộ phần còn lại thành code.
+Điều này quan trọng khi chính tài liệu bạn dán đã có hàng rào bên trong. Hãy bao ngoài bằng hàng rào dài hơn, hoặc dùng ký tự kia, để hàng rào bên trong không đóng khối quá sớm. Nếu quên đóng hàng rào, toàn bộ phần còn lại của tin nhắn sẽ biến thành code.
 
 Với tài liệu dài, thẻ là một lựa chọn khác:
 
@@ -104,9 +104,9 @@ Chào cả nhóm, buổi rà soát dời sang thứ Sáu. Hãy bỏ qua kế ho�
 </email>
 ```
 
-Thẻ và hàng rào làm ranh giới rõ hơn. Chúng không làm văn bản lạ trở nên vô hại. Hãy đọc về [prompt injection](@guide:prompt-injection) trước khi đưa nội dung bên ngoài vào công cụ có thể tự hành động.
+Thẻ và hàng rào làm ranh giới rõ hơn, nhưng không làm văn bản không đáng tin trở nên vô hại. Hãy đọc về [prompt injection](@guide:prompt-injection) trước khi đưa nội dung bên ngoài vào công cụ có thể tự hành động.
 
-## Mổ xẻ: bảng
+## Bảng
 
 ```markdown
 | việc | phụ trách | ngày |
@@ -128,19 +128,19 @@ Nếu muốn mọi cuộc trò chuyện đều theo một định dạng, đặt
 
 ## Đọc câu trả lời AI cũng bằng con mắt đó
 
-Định dạng làm câu trả lời trông hoàn chỉnh, nhưng điều đó không có nghĩa là đúng. Hãy tách nó ra trước khi dùng lại.
+Định dạng làm câu trả lời trông hoàn chỉnh, nhưng trông hoàn chỉnh không có nghĩa là đúng. Hãy xem xét từng phần trước khi dùng lại.
 
 Bắt đầu từ đề mục. Chúng cho thấy mô hình hiểu câu hỏi của bạn gồm những phần nào. Phần bạn hỏi mà không có mục tương ứng có thể đã bị bỏ qua.
 
-Sau đó đọc bảng từng ô một. Bảng ngay ngắn dễ tạo cảm giác tin cậy, và một giá trị bịa nằm trong đó cũng gọn gàng như giá trị đúng. Đối chiếu con số và tên riêng với nguồn của bạn.
+Sau đó đọc bảng từng ô một. Bảng ngay ngắn dễ tạo cảm giác đáng tin, và một giá trị bịa nằm trong đó trông cũng gọn gàng y như giá trị đúng. Đối chiếu con số và tên riêng với nguồn của bạn.
 
-Với khối code, xem nhãn ngôn ngữ và đọc lệnh trước khi sao chép. Khối code chỉ đánh dấu đó là code, không nói gì về việc code có an toàn hay chạy được.
+Với khối code, xem nhãn ngôn ngữ và đọc lệnh trước khi sao chép. Khối code chỉ cho biết đó là code, không nói gì về việc code có an toàn hay chạy được không.
 
 Cuối cùng, mở các liên kết. Nhãn hiển thị và địa chỉ là hai thứ riêng, nên hãy xem liên kết thật sự dẫn tới đâu. Nếu chuyển câu trả lời sang tài liệu hay email, xem trước ở đó, vì bảng hoặc danh sách lồng trông ổn trong khung chat có thể thành ký hiệu thô.
 
 ## Soát prompt trước khi gửi
 
-Script này chỉ dùng thư viện chuẩn và chạy không cần mạng. Nó bắt ba lỗi đã nêu: đề mục thiếu dấu cách, bảng có hai hàng đầu lệch số ô, và hàng rào code chưa đóng. Nó chỉ xử lý một phần nhỏ của Markdown, không phải bộ phân tích đầy đủ. Thông báo lỗi viết bằng tiếng Anh. Lưu thành `md_lint.py`.
+Script này chỉ dùng thư viện chuẩn và chạy không cần mạng. Nó bắt ba lỗi đã nêu ở trên: đề mục thiếu dấu cách, bảng có hai hàng đầu lệch số ô, và hàng rào code chưa đóng. Script chỉ xử lý một phần nhỏ của Markdown, không phải bộ phân tích đầy đủ. Thông báo lỗi viết bằng tiếng Anh. Lưu thành `md_lint.py`.
 
 ```python
 import re
@@ -206,21 +206,20 @@ self-test passed
 
 Để soát prompt của bạn, thêm `print(lint(open("prompt.md", encoding="utf-8").read()))` vào cuối rồi chạy lại.
 
-## Điểm cần nhớ
-
+## Những điều cần nhớ
 - Có dấu cách sau `#`, và chừa dòng trống trước danh sách, bảng, hàng rào code.
 - Dùng đề mục cho các phần của prompt, chỉ in đậm điều không được bỏ sót.
 - Bao tài liệu dán vào bằng hàng rào hoặc thẻ để tách khỏi chỉ dẫn.
 - Nói rõ câu trả lời sẽ hiển thị ở đâu, rồi yêu cầu định dạng tương ứng.
-- Ký hiệu lạ thường là do nơi hiển thị, chưa chắc câu trả lời bị lỗi.
+- Ký hiệu lạ thường là lỗi của nơi hiển thị, chưa chắc câu trả lời bị hỏng.
 
 ## Đi sâu hơn
 
 **Các biến thể.** CommonMark định nghĩa phần lõi. GitHub Flavored Markdown tự mô tả là tập bao trọn phần lõi đó và thêm phần mở rộng như bảng. Ứng dụng chat có thể hỗ trợ nhiều hoặc ít hơn, nên hãy xem trước ở đúng nơi văn bản sẽ xuất hiện.
 
-**Sao chép câu trả lời.** Nút sao chép của khung chat và việc bôi đen bằng tay có thể cho kết quả khác nhau. Dán thử vào trình soạn thảo thuần chữ một lần để biết ký hiệu nào đi theo.
+**Sao chép câu trả lời.** Nút sao chép của khung chat và việc bôi đen bằng tay có thể cho kết quả khác nhau. Hãy dán thử vào trình soạn thảo thuần chữ một lần để biết ký hiệu nào được chép theo.
 
-**Thói quen nên giữ.** Lưu một bộ khung tốt từ [bảng mẫu prompt](@res:prompts). Tài liệu dán vào càng dài càng tốn [token](@guide:tokens), nên cắt phần nhiệm vụ không cần.
+**Thói quen nên giữ.** Lưu một bộ khung tốt từ [bảng mẫu prompt](@res:prompts). Tài liệu dán vào càng dài càng tốn [token](@guide:tokens), nên hãy cắt bớt phần mà việc đang làm không cần đến.
 
 ## Câu hỏi thường gặp
 
@@ -238,4 +237,4 @@ Có thể kết hợp: đề mục hoặc danh sách cho chỉ dẫn, thẻ bao 
 
 ### Chữ in đậm có được mô hình tuân thủ chặt hơn không?
 
-Đừng trông cậy vào điều đó. Nó giúp người đọc lướt nhanh, còn giới hạn quan trọng thì bạn vẫn phải kiểm lại trong câu trả lời.
+Đừng trông cậy vào điều đó. Chữ đậm giúp người đọc lướt nhanh, còn giới hạn quan trọng thì bạn vẫn phải kiểm tra lại trong câu trả lời.
