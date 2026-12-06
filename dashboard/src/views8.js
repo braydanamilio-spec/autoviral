@@ -11,7 +11,7 @@ window.loadFlow=function(){if(window.__DEV_FLOW){F.d=window.__DEV_FLOW;F.loading
  if(F.loading)return;F.loading=true;F.err=null;
  Promise.all([getJ('pipeline/data/review/videos.json'),soft(getJ('config/video_pipeline.json')),soft(getJ('pipeline/data/schedule/plan.json')),soft(getJ('config/auto_publish.json')),soft(getJ('config/web_publish.json')),
   soft(getJ('pipeline/data/review/pipeline-status.json')),soft(getJ('/admin/flow.json',1)),soft(getJ('/admin/build-stats.json',1)),soft(getJ('https://api.github.com/repos/'+GHR+'/issues?labels=ci-failure&state=open&per_page=30',1))
- ]).then(function(a){F.d={videos:(a[0]&&a[0].items)||[],vp:a[1]||{},plan:a[2]||{},ap:a[3]||{},wp:a[4]||{},st:a[5],flow:a[6],bs:a[7],issues:Array.isArray(a[8])?a[8].filter(function(i){return !i.pull_request}):null}}).catch(function(e){F.err=String(e.message||e)}).then(function(){F.loading=false;F.at=Date.now();if(window.CURPAGE&&window.CURPAGE()==='flow')window.rerender()})};
+ ]).then(function(a){F.d={videos:(a[0]&&a[0].items)||[],vp:a[1]||{},plan:a[2]||{},ap:a[3]||{},wp:a[4]||{},st:a[5],flow:a[6],bs:a[7],issues:Array.isArray(a[8])?a[8].filter(function(i){return !i.pull_request}):null}}).catch(function(e){F.err=String(e.message||e)}).then(function(){F.loading=false;F.at=Date.now();if(window.CURPAGE&&['flow','today','growth'].indexOf(window.CURPAGE())>=0)window.rerender()})};
 function hrs(iso){var d=Date.parse(iso||'');return isNaN(d)?null:(Date.now()-d)/36e5}
 function pill(tone,txt,title){return '<span class="pill '+tone+'"'+(title?' title="'+esc(title)+'"':'')+'>'+esc(txt)+'</span>'}
 function sc(v){return v==null||v===''?'—':(+v).toFixed(1)}
@@ -59,9 +59,10 @@ function kpis(){var d=F.d,V=d.videos.map(vInfo),inflight=V.filter(function(i){re
 function videoTable(){var d=F.d,all=d.videos.slice().sort(function(a,b){var ia=vInfo(a),ib=vInfo(b),r={bad:0,warn:1,'':2,ok:3};return (r[ia.tone]-r[ib.tone])||String(b.updated||'').localeCompare(String(a.updated||''))}),
  rows=all.filter(function(x){return !F.lang||x.lang===F.lang});
  var chips='<div class="seg" role="group"><button data-flang="" class="'+(F.lang?'':'on')+'">'+t('rd_all')+' '+all.length+'</button>'+LN.map(function(l){var n=all.filter(function(x){return x.lang===l}).length;return '<button data-flang="'+l+'" class="'+(F.lang===l?'on':'')+'">'+l+' '+n+'</button>'}).join('')+'</div>';
+ var q='<input class="fl-q" type="search" id="fl-q" placeholder="'+esc(t('fl_search'))+'" aria-label="'+esc(t('fl_search'))+'" autocomplete="off">';
  var body=rows.length?'<div class="fl-scroll"><table class="fl-t"><thead><tr><th>'+t('fl_video')+'</th><th>'+t('fl_lang')+'</th><th>'+t('fl_step')+'</th><th>QC</th><th>'+t('fl_reason')+'</th><th>Run</th></tr></thead><tbody>'+rows.map(function(x){var i=vInfo(x);
-  return '<tr class="'+(i.tone==='bad'?'fl-bad':'')+'"><td><b>'+esc(x.slug||x.id)+'</b></td><td class="mono">'+esc(x.lang)+'</td><td>'+pill(i.tone,stLabel(i),i.p.step||'')+(i.p.tries?' <span class="sub">×'+i.p.tries+'</span>':'')+'</td><td>'+scoreCell(x,i)+'</td><td>'+reasonCell(i)+'</td><td>'+runCell(x,i)+'</td></tr>'}).join('')+'</tbody></table></div>':'<div class="empty">'+t('fl_none')+'</div>';
- return '<section class="card"><div class="ch"><h3>'+t('fl_videos')+'</h3>'+chips+'</div>'+body+'</section>'}
+  return '<tr data-slug="'+esc(String(x.slug||x.id).toLowerCase())+'" class="'+(i.tone==='bad'?'fl-bad':'')+'"><td><b>'+esc(x.slug||x.id)+'</b></td><td class="mono">'+esc(x.lang)+'</td><td>'+pill(i.tone,stLabel(i),i.p.step||'')+(i.p.tries?' <span class="sub">×'+i.p.tries+'</span>':'')+'</td><td>'+scoreCell(x,i)+'</td><td>'+reasonCell(i)+'</td><td>'+runCell(x,i)+'</td></tr>'}).join('')+'</tbody></table></div>':'<div class="empty">'+t('fl_none')+'</div>';
+ return '<section class="card"><div class="ch"><h3>'+t('fl_videos')+'</h3>'+chips+'</div>'+q+body+'</section>'}
 /* ---- counters per kind written by the pipeline tick (pipeline-status.json) ---- */
 function kinds(){var s=F.d.st;if(!s||!s.kinds)return '<section class="card"><h3>'+t('fl_kinds')+'</h3><div class="empty">'+t('fl_kinds_none')+'</div></section>';
  var K=['in_scope','running','passed_qc','stored','store_pending','qc_failed','blocked','scheduled','voiced_today'],lim=s.limits_today||{};
@@ -101,6 +102,8 @@ R.flow=function(){
  if(F.err)return head+'<div class="alert bad"><b>✕</b><span>'+t('fl_err')+' <span class="mono">'+esc(F.err)+'</span></span></div>';
  if(!F.d)return head+'<div class="card"><div class="empty">'+t('fl_loading')+'</div></div>';
  return head+alertBox()+kpis()+kinds()+videoTable()+'<div class="fl-two">'+progress()+switches()+'</div>'+queue()+webCal()+'<div class="fl-two">'+issues()+build()+'</div>'};
+window.FLOWH={F:F,LN:LN,GH:GH,GHR:GHR,getJ:getJ,soft:soft,hrs:hrs,pill:pill,vInfo:vInfo,alerts:alerts,alertBox:alertBox,kpis:kpis,videoTable:videoTable,queue:queue,switches:switches,issues:issues,build:build,progress:progress,stLabel:stLabel};
+document.addEventListener('input',function(e){if(e.target.id!=='fl-q')return;var v=e.target.value.trim().toLowerCase();[].forEach.call(document.querySelectorAll('.fl-t tr[data-slug]'),function(r){r.hidden=!!v&&r.dataset.slug.indexOf(v)<0})});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-flang],[data-flreload]');if(!b)return;
  if(b.dataset.flreload){F.d=null;F.err=null}else F.lang=b.dataset.flang;window.rerender()});
 })();

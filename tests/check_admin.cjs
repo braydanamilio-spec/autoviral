@@ -10,9 +10,9 @@ global.setTimeout=()=>0;global.setInterval=()=>0;
 const review=JSON.parse(fs.readFileSync(path.join(D,'..','pipeline','data','review','videos.json'),'utf8'));
 global.fetch=()=>new Promise(()=>{});
 const never=()=>new Promise(()=>{});window.__fb={db:{},F:new Proxy({Timestamp:{fromDate:d=>d}},{get:(o,k)=>k in o?o[k]:never})};
-for(const m of ['i18n','vault','core','views','views2','views3','views4','views5','icons','views6','views7','views8'])(0,eval)(fs.readFileSync(path.join(D,'src',m+'.js'),'utf8'));
+for(const m of ['i18n','vault','core','views','views2','views3','views4','views5','icons','views6','views7','views8','views9'])(0,eval)(fs.readFileSync(path.join(D,'src',m+'.js'),'utf8'));
 window.rerender=()=>{};window.CURPAGE=()=>'overview';window.go=()=>{};
-const PAGES=['overview','analytics','users','inbox','reports','send','pipeline','calendar','review','radar','flow','content','channels','alerts','health','keys','quota','settings'];
+const PAGES=['today','growth','overview','analytics','users','inbox','reports','send','pipeline','calendar','review','radar','flow','content','channels','alerts','health','keys','quota','settings'];
 S.live=true;S.user='owner@example.com';window.applyRaw({});
 function renderAll(){for(const lang of ['vi','en']){window.LANG=lang;for(const p of PAGES){const h=window.VIEWS[p]();assert(h&&h.length>20,p+' empty');assert(!/>undefined<|\[object Object\]|NaN%/.test(h),p+' ('+lang+') shows junk')}}}
 renderAll();
@@ -26,6 +26,16 @@ for(const lang of ['vi','en']){window.LANG=lang;const h=window.VIEWS.flow();
  assert(!/>undefined<|\[object Object\]|NaN/.test(h)&&!/>fl_[a-z0-9_]+</.test(h),'flow ('+lang+') shows junk or an untranslated key');
  assert(/(Công tắc|Dung lượng|Chờ lưu)/.test(h)===(lang==='vi'),'flow ('+lang+') language mix')}
 assert(!/data-flsw|data-fl(on|off)/.test(window.VIEWS.flow()),'flow must have no switch buttons');window.CURPAGE=()=>'overview';delete window.__DEV_FLOW;}
+
+{const iso=h=>new Date(Date.now()-h*36e5).toISOString();
+window.__DEV_TODAY={sys:{status_overall:'attention',uptime:{probes:[{path:'/admin/',http:302,ms:50}],ssl:{days_left:10}}},gr:{pass_mark:85,summary:{articles:5,avg_score:90,below_pass:1,by_lang:{vi:{articles:5,avg_score:80,below_pass:1,scheduled:2}}},translation_gaps:[{id:'x'}],articles:[{key:'vi/a',url:'/vi/a/',score:80,fixes:['fix']}],keywords:{en:[{query:'q',seed:'s',hits:1,action:'new_article'}]}},web:{status:'not_connected'},content:{site:{articles:5,pages_total:1518,pages_by_lang:{vi:115}}},seo:{status:'completed',conclusion:'failure',updated_at:iso(1)},probes:[{path:'/',http:200,ms:80},{path:'/vi/',http:500,ms:90}]};
+window.__DEV_FLOW=window.__DEV_FLOW||{videos:[],vp:{},plan:{},ap:{},wp:{},st:null,flow:null,bs:null,issues:[]};window.loadFlow();window.loadToday();
+for(const pg of ['today','growth']){window.CURPAGE=()=>pg;for(const lang of ['vi','en']){window.LANG=lang;const h=window.VIEWS[pg]();
+ assert(!/>undefined<|\[object Object\]|NaN/.test(h)&&!/>(td|gr|fl)_[a-z0-9_]+</.test(h),pg+' ('+lang+') junk or untranslated key');
+ assert(!/data-(flsw|tdsw)|data-fl(on|off)/.test(h),pg+' must have no switch buttons');
+ if(pg==='today'){assert((h.match(/class="alert bad"/g)||[]).length>=3,'today: red alerts missing');assert(h.includes('id="fl-q"'),'today: slug search missing');assert(!/delete|xo[áa]|huỷ/i.test(h.replace(/Không có nút xoá hay huỷ|No delete or cancel buttons|changes and deletes nothing|không đổi hay xoá/g,'')),'today: no delete/cancel actions')}
+ else{assert(h.includes('aria-valuenow'),'growth: milestone bar missing');assert(h.includes('1,000')||h.includes('1.000'),'growth: targets missing')}}}
+window.CURPAGE=()=>'overview';delete window.__DEV_TODAY;delete window.__DEV_FLOW;}
 /* rules guard: no admin record -> no list */
 assert.strictEqual(window.rulesList(),null);assert(!window.rulesCard().includes('<textarea'));
 S.bootstrap=false;S.admins=[{id:'other@example.com',role:'owner'}];assert.strictEqual(window.rulesList(),null,'list without me must be blocked');
