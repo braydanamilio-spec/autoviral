@@ -74,8 +74,11 @@ for (const el of document.body.querySelectorAll('*')) { if (!el.firstChild || !i
 // horizontal page overflow
 const sw = document.documentElement.scrollWidth;
 if (sw > W + 1) { const wide = [];
-  for (const el of document.body.querySelectorAll('*')) { const r = el.getBoundingClientRect(); if (r.right > W + 1 && r.width > 0 && isVis(el) && !(el.parentElement && el.parentElement.getBoundingClientRect().right > W + 1)) wide.push(el); }
-  wide.slice(0, 5).forEach(el => add('hscroll', el, null, { pageWidth: sw, right: Math.round(el.getBoundingClientRect().right) })); if (!wide.length) add('hscroll', document.body, null, { pageWidth: sw }); }
+  // an element inside an overflow box (auto / scroll / hidden / clip) that itself fits the viewport is contained, not page overflow
+  const contained = el => { for (let a = el.parentElement; a && a !== document.body && a !== document.documentElement; a = a.parentElement) { const o = getComputedStyle(a).overflowX; if ((o === 'auto' || o === 'scroll' || o === 'hidden' || o === 'clip') && a.getBoundingClientRect().right <= W + 1) return true; } return false; };
+  const all = [];
+  for (const el of document.body.querySelectorAll('*')) { const r = el.getBoundingClientRect(); if (r.right > W + 1 && r.width > 0 && isVis(el)) { all.push(el.tagName.toLowerCase() + ':' + Math.round(r.right)); if (!contained(el) && !(el.parentElement && el.parentElement.getBoundingClientRect().right > W + 1)) wide.push(el); } }
+  wide.slice(0, 5).forEach(el => add('hscroll', el, null, { pageWidth: sw, right: Math.round(el.getBoundingClientRect().right) })); if (!wide.length) add('hscroll', document.body, null, { pageWidth: sw, beyond: all.slice(0, 8).join(' ') }); }
 
 // small tap targets that overlap another target
 const tg = [...document.body.querySelectorAll('a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[tabindex="0"]')]
@@ -233,7 +236,8 @@ def main():
         keys = sorted(base_keys | {i["key"] for i in rep["issues"]}); json.dump(keys, open(BASELINE, "w"), indent=0); print("baseline: %d keys" % len(keys)); return 0
     if new:
         for i in new[:10]:
-            print("::error title=ui-overlap %s (%s %s %spx)::%s '%s' vs %s '%s'" % (i["type"], i["lang"], i["kind"], i["w"], i["sel"], i["text"][:40], i.get("other"), (i.get("otherText") or "")[:40]))
+            print("::error title=ui-overlap %s (%s %s %spx)::%s '%s' vs %s '%s'%s" % (i["type"], i["lang"], i["kind"], i["w"], i["sel"], i["text"][:40], i.get("other"), (i.get("otherText") or "")[:40],
+                  (" [page %s px, right %s, beyond: %s]" % (i.get("pageWidth"), i.get("right"), i.get("beyond", ""))) if i["type"] == "hscroll" else ""))
         keys = sorted({i["key"] for i in new})   # one annotation with every new key (readable via the public check-run API; paste into the baseline once triaged)
         print("::warning title=ui-overlap new keys (%d)::%s" % (len(keys), "%0A".join(k.replace("%", "%25").replace("\n", " ") for k in keys)[:60000]))
         return 1
