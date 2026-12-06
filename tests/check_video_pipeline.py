@@ -25,7 +25,7 @@ class T(unittest.TestCase):
     def test_config_covers_nine_languages(self):
         self.assertEqual(len(CFG["languages"]), 9)
         self.assertEqual([x[2] for x in V.videos(CFG)[:9]], CFG["languages"])
-        self.assertEqual({x[1] for x in V.videos(CFG)[:9]}, {"context-windows"})
+        self.assertEqual({x[1] for x in V.videos(CFG)[:9]}, {CFG["topics"][0]})
 
     def test_happy_path(self):
         self.assertEqual(V.next_action(None, "s1"), "draft")
