@@ -423,6 +423,13 @@ def main():
             check(bool(re.search(r"(^|/)(guides|apps|tools)/", c_)) and "noindex" not in p.meta.get("robots", ""), "ad slot on a page not eligible for ads: " + c_)
             check(all('min-height:' in m_ for m_ in re.findall(r'<aside class="adslot[^>]*>', t_)), "ad slot without fixed min-height (CLS): " + c_)
             check(t_.count('class="adl"') == t_.count('class="adslot'), "ad slot without visible Advertisement label: " + c_)
+            n_ = t_.count('class="adslot')
+            check(n_ <= 3, "more than 3 ad slots on a page (%d): %s" % (n_, c_))
+            body_ = re.sub(r"<(script|style|aside)\b.*?</\1>|<[^>]+>", " ", t_, flags=re.S)
+            check(max(len(body_.split()), len(re.sub(r"\s+", "", body_)) // 3) >= 400 * n_, "content/ad ratio too low (< 400 words per slot): " + c_)
+            for m_ in re.finditer(r'<aside class="adslot', t_):   # never right beside buttons/CTAs/nav/forms (AdSense: no accidental clicks)
+                near_ = t_[max(0, m_.start() - 260):m_.start()] + t_[m_.start():m_.start() + 700].split("</aside>", 1)[-1][:260]
+                check(not re.search(r'<button|class="btn|class="cta|<input|<form|<nav|download=', near_), "ad slot adjacent to a button/CTA/form: " + c_)
     # ---- variety gate: every EN/VI article declares `format:`; no 3+ of the same format / opening in any window of 10 (by date); checklists <= 1 in 5
     byl = {}
     for fp in glob.glob(os.path.join(ROOT, "content", "*", "articles", "*.md")):

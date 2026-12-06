@@ -1958,7 +1958,7 @@ def build_article(lang, a):
             % (crumbs_html(crumbs), tx["category"], esc(cat[lang]), esc(a["title"]), esc(s["by"]), page_url(lang, "about"), esc(s["team"]), esc(s["published"]), time_tag(a["date"], lang),
                esc(s["verified"]), time_tag(ver, lang), mins, esc(s["read_min"]), esc(s["level_" + lvl_key(a)]), tags_html + share))
     body = ('%s<div class="art">%s<article class="post%s">%s%s%s%s%s%s%s%s</article><aside class="side" aria-label="%s">%s%s</aside></div>%s'
-            % (head, '<div class="art-hero">%s</div>' % hero if hero else "", " v2" if gm else "", take_html, body_html + tryit, cta, faq_html, keep, method, sources, ad_slot(lang, "end"), esc(s["toc"]), toc + ad_slot(lang, "side", 600), dl, rel_html))
+            % (head, '<div class="art-hero">%s</div>' % hero if hero else "", " v2" if gm else "", take_html, body_html + tryit, cta, faq_html, keep, method, sources, ad_slot(lang, "end"), esc(s["toc"]), ad_slot(lang, "side", 600) + toc, dl, rel_html))
     art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["description"], "inLanguage": HREFLANG[lang],
               "datePublished": a["date"], "dateModified": max(a["date"], a.get("updated", ""), ver), "mainEntityOfPage": {"@type": "WebPage", "@id": BASE + a["url"]},
               "image": [img if (img or "").startswith("https://") else BASE + (img or "/android-chrome-512x512.png")], "articleSection": cat[lang], "keywords": ", ".join(tag_label(lang, t) for t in tx["tagkeys"]),

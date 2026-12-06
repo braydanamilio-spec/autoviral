@@ -443,7 +443,7 @@ html:not([data-theme=light]) .paper{background:#dfe5f2}
 /* ads (render only when enabled): fixed height, labelled, never sticky on mobile */
 .adslot{position:relative;margin:28px 0;border:1px dashed var(--bd);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--dim);overflow:hidden;contain:layout}
 .adslot .adl{position:absolute;top:4px;inset-inline-start:10px;font:600 .69rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
-.adslot.ad-side{position:sticky;top:88px;min-height:600px}@media (max-width:1059px){.adslot.ad-side{display:none}}
+.adslot.ad-side{margin:0 0 20px;min-height:600px}@media (max-width:1059px){.adslot.ad-side{display:none}}
 .cbanner{position:fixed;inset-inline:12px;bottom:12px;z-index:60;max-width:720px;margin-inline:auto;background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;box-shadow:var(--e3);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 .cbanner[hidden]{display:none}.cbanner p{margin:0;font-size:.9rem;flex:1 1 320px}.cbtns{display:flex;gap:8px}.cbtns .btn{min-height:44px;min-width:110px;justify-content:center}
 
