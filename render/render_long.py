@@ -226,17 +226,25 @@ def s_chapter(c, sc, u):    # auto-generated chapter card: kicker, title, and th
     for j, l in enumerate(ls): c.text(l, W / 2, 245 + lh * j, f, C["white"], ease(u * 3 - .3), "c", name=f"ct{j}")
     ag = sc.get("agenda") or []
     if ag:
-        y0 = 245 + lh * len(ls) + 40; fs = 44
-        while fs > 22:   # largest agenda type whose real ink height fits every row between the title and y 845
-            ink = max(c.d.textbbox((0, 0), t, font=fit_font(c.d, t, fs, 1100, b, False))[3] for t in ag for b in (True, False))   # bold = current row, regular = the rest (CJK fallback faces differ in height)
-            if y0 + (len(ag) - 1) * (ink + 10) + ink <= 865: break
-            fs -= 2
-        step = ink + 10
+        y0 = 245 + lh * len(ls) + 40; LIM = int(os.environ.get("AGENDA_LIM", 865))
+        def fits(fs, cols, wmax):
+            per = -(-len(ag) // cols)
+            ink = max(c.d.textbbox((0, 0), t, font=fit_font(c.d, t, fs, wmax, b, False))[3] for t in ag for b in (True, False))   # bold = current row, regular = the rest (CJK fallback faces differ in height)
+            return (ink, per) if y0 + (per - 1) * (ink + 10) + ink <= LIM else None
+        pick = None
+        for cols, wmax, top, low in ((1, 1100, 44, 28), (2, 560, 38, 24)):   # one column; when the title leaves too little height (tall CJK faces), two columns
+            for fs in range(top, low - 1, -2):
+                r = fits(fs, cols, wmax)
+                if r: pick = (cols, wmax, fs, r); break
+            if pick: break
+        if not pick: pick = (2, 560, 24, (max(c.d.textbbox((0, 0), t, font=font(24, True))[3] for t in ag), -(-len(ag) // 2)))
+        cols, wmax, fs, (ink, per) = pick; step = ink + 10
         for i, t in enumerate(ag):
-            on = i == sc["idx"]; ci = CH_COL[i % 8]; y = y0 + i * step
-            af = fit_font(c.d, t, fs, 1100, on, False)
-            c.text(f"{i + 1}", 560, y, font(fs, True, True), mix(ci, 1 if on else .55), min(1, a * 1.5), "r", glow=False, name=f"agn{i}")
-            c.text(t, 600, y, af, C["white"], min(1, a * 1.5) * (1 if on else .62), glow=False, name=f"ag{i}")
+            on = i == sc["idx"]; ci = CH_COL[i % 8]; cx = 0 if cols == 1 else (i // per) * 760; y = y0 + (i % per) * step
+            nx, tx = (560, 600) if cols == 1 else (250 + cx, 290 + cx)
+            af = fit_font(c.d, t, fs, wmax, on, False)
+            c.text(f"{i + 1}", nx, y, font(fs, True, True), mix(ci, 1 if on else .55), min(1, a * 1.5), "r", glow=False, name=f"agn{i}")
+            c.text(t, tx, y, af, C["white"], min(1, a * 1.5) * (1 if on else .62), glow=False, name=f"ag{i}")
     else:
         for i in range(sc["n"]):
             x = W / 2 - (sc["n"] * 70) / 2 + i * 70
