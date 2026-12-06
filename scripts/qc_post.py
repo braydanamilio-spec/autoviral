@@ -146,9 +146,15 @@ def silences(path, dur):
 
 
 # ---------------------------------------------------------------- text helpers
+SPLIT_NAMES = re.compile(r"\b(?:chat[ -]gpt|open[ -]ai|deep[ -]seek|git[ -]hub|you[ -]tube)\b")
+
+
 def norm(t):
     """Lower-case word tokens; Japanese has no spaces (and whisper segments differently), so each character is a token."""
     t = (t or "").lower()
+    # same number / name written two ways is not a mishearing (applied to script AND transcript): 50,000 = 50.000 = 50000; Chat GPT = ChatGPT
+    t = re.sub(r"(?<![\d.,])\d{1,3}(?:([.,\u00a0\u202f])\d{3})(?:\1\d{3})*(?!\d)", lambda m: re.sub(r"\D", "", m.group(0)), t)
+    t = SPLIT_NAMES.sub(lambda m: m.group(0).replace(" ", "").replace("-", ""), t)
     if langs.has_cjk(t): return " ".join(ch for ch in t if ch.isalnum())
     return " ".join(re.findall(langs.WORD, t))
 
