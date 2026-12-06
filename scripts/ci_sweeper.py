@@ -3,13 +3,15 @@
 - A red run that looks like runner/network trouble is re-run with --failed exactly once, only for the read-only
   workflows in RERUN_OK. Publishing, video, GrabCast, render and deploy workflows are never re-run.
 - Everything else: one issue per red workflow, closed when the workflow is green again.
+- A run replaced or cancelled by a newer push is superseded, never red: only success and failure count (see verdict()).
+- One issue when main has had no full (ci) green run for 30+ minutes while a run is waiting, running or red (stale_main()).
 - One pinned status issue: red workflows and overdue / disabled schedules.
 The repo is public: issues hold only workflow, job and step names and run links, never log or annotation text."""
 import datetime as dt, glob, json, os, re, subprocess, sys
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "")
 # Allow-list: checks that publish nothing, spend nothing and may safely run twice. Never add anything that posts or renders.
-RERUN_OK = {"ci", "workflow-lint", "site-checks", "check-links", "seo-gate", "article-qa", "lang-mix", "ui-overlap", "ui-webkit",
+RERUN_OK = {"ci", "ci-fast", "workflow-lint", "site-checks", "check-links", "seo-gate", "article-qa", "lang-mix", "ui-overlap", "ui-webkit",
             "site-qa", "lighthouse", "apps-ui-sweep", "apps-smoke", "live-check", "brand-check", "backup-mirror", "impeccable"}
 INFRA = re.compile(r"lost communication|runner has received a shutdown signal|hosted runner|not acquired by Runner|No space left on device|"
                    r"ECONNRESET|ETIMEDOUT|EAI_AGAIN|Could not resolve host|Connection reset by peer|Failed to download action|"
@@ -55,6 +57,26 @@ def last_due(cron, before, days=8):
             return t
         t -= dt.timedelta(minutes=1)
     return None
+
+
+def verdict(runs):
+    """Newest run that really finished green or red. Cancelled / skipped / replaced runs are ignored (superseded by a newer push)."""
+    return next((r for r in runs if r["conclusion"] in RED or r["conclusion"] == "success"), None)
+
+
+def stale_main(runs, now, minutes=30):
+    """runs: ci push runs on main, newest first, any status. Returns the age in minutes of the oldest run still unresolved since the last
+    green one (queued, running or red), when that is over `minutes`; None when main is green or only recently pending. Cancelled = superseded."""
+    live = [r for r in runs if r["status"] != "completed" or r["conclusion"] in RED or r["conclusion"] == "success"]
+    pending = []
+    for r in live:
+        if r["status"] == "completed" and r["conclusion"] == "success":
+            break
+        pending.append(r)
+    if not pending:
+        return None
+    age = (now - min(when(r["created_at"]) for r in pending)).total_seconds() / 60
+    return int(age) if age > minutes else None
 
 
 def gh(*args, check=True):
@@ -106,7 +128,7 @@ def main():
             if due and (not last or when(last[0]["created_at"]) < due):
                 late.append("%s: due %s, last scheduled run %s" % (name, due.strftime("%m-%d %H:%M"), last[0]["created_at"] if last else "never"))
         runs = api("actions/workflows/%s/runs?branch=main&status=completed&per_page=10" % w["id"])["workflow_runs"]
-        run = next((r for r in runs if r["conclusion"] in RED or r["conclusion"] == "success"), None)
+        run = verdict(runs)
         title = "CI red: " + name
         if not run:
             continue
@@ -130,6 +152,18 @@ def main():
         elif marker not in (issues[title]["body"] or "") or FAIL_LABEL not in [x["name"] for x in issues[title]["labels"]]:
             gh("issue", "edit", str(issues[title]["number"]), "-R", REPO, "--add-label", FAIL_LABEL)
             gh("issue", "edit", str(issues[title]["number"]), "-R", REPO, "--body", body)
+    ci = flows.get(".github/workflows/ci.yml")
+    if ci:
+        pushes = api("actions/workflows/%s/runs?branch=main&event=push&per_page=20" % ci["id"])["workflow_runs"]
+        age = stale_main(pushes, now)
+        title = "CI: main has no full green run for 30+ minutes"
+        if age is not None:
+            late.append("ci: main has had no full green run for %d minutes" % age)
+            text = "The newest `ci` runs on main have been waiting, running or red for %d minutes (last check %s). Look at the run list: https://github.com/%s/actions/workflows/ci.yml\n\nClosed automatically when a full run is green." % (age, now.strftime("%m-%d %H:%M UTC"), REPO)
+            if title not in issues:
+                gh("issue", "create", "-R", REPO, "--label", LABEL, "--label", FAIL_LABEL, "--title", title, "--body", text)
+        elif title in issues:
+            gh("issue", "close", str(issues[title]["number"]), "-R", REPO, "--comment", "A full ci run on main is green again (or nothing is pending).")
     body = "Red on main: %s\n\nOverdue or disabled schedules:\n%s\n" % (", ".join(red) or "none", "\n".join("- " + x for x in late) or "- none")
     if STATUS_TITLE not in issues:
         url = gh("issue", "create", "-R", REPO, "--label", LABEL, "--title", STATUS_TITLE, "--body", body).strip()

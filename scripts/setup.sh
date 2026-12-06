@@ -3,6 +3,7 @@
 # Run from anywhere:  zsh "/Users/mrquyenbk/Documents/Brazil TECH AI /autoviral/scripts/setup.sh"
 set -e
 cd "${0:A:h}/.."
+bash scripts/install-hooks.sh   # core.hooksPath=.githooks: pre-push runs tests/prepush.sh
 REPO="${REPO:-autoviral}"
 
 echo "== GitHub =="

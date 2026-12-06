@@ -236,9 +236,9 @@ Nothing blocks being public. Needed only before promoting to Germany/Austria/Swi
 4. Optional legal review of the 15 legal pages.
 
 
-## 16. Push rule for parallel sessions (2026-12-06)
-`ci` takes about 11 minutes and only one run waits per group, so several sessions pushing at once cancel each other's runs and main stays unchecked.
-1. Push only when the previous `ci` run on main has finished (green or red); if it is red, fix or report it before pushing anything else.
-2. Batch work: at most one push per 20 minutes per session.
-3. Never push a red tree to see what CI says; run `bash tests/prepush.sh` first.
-4. The owner of a red job fixes it (render/** is the render session's; site, workflows and tests are ci-web's). Do not widen a gate to get green.
+## 16. Push rule for parallel sessions (rewritten 2026-12-06, see docs/CI-FLOW.md)
+Two workflows check main: `ci-fast` (light checks, one run per commit, never replaced) and `ci` (heavy: render, site, lighthouse; runs on the newest commit, a waiting run replaced by a newer push is normal).
+1. Run `bash scripts/install-hooks.sh` once per checkout; `git push` then runs `tests/prepush.sh` (under 60 s). A missing tool (pyyaml, pillow) fails the push: install it.
+2. No waiting and no "one push per N minutes" rule: push when the pre-push check is green. Batch related commits because each push costs CI minutes, not because pushes collide.
+3. If `ci-fast` is red on your commit, fix it first. If `ci` is red on the newest commit, the owner of the red job fixes it (render/** is the render session's; site, workflows and tests are ci-web's). Do not widen a gate to get green.
+4. `ci-sweeper` opens "CI: main has no full green run for 30+ minutes" when `ci` stays unresolved; superseded runs are never reported as red.

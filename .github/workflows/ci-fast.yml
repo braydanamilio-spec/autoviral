@@ -1,0 +1,57 @@
+name: ci-fast
+# The light checks of tests/fast_map.json (workflow lint, json, secrets, shell, js, python, tokens, licenses, QC self-tests, ...),
+# one runner each, on EVERY push to main and every PR. Concurrency is per commit, so a newer push never cancels or replaces
+# the run of an older commit: every commit gets its own fast verdict. The heavy part (render, site, lighthouse) stays in ci.yml,
+# which runs on the newest commit (a waiting run replaced by a newer push is by design). Same list as the local pre-push hook.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['pipeline/data/**', 'out/**']   # bot commits do not trigger CI
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency:
+  group: ci-fast-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - id: m
+        run: echo "matrix=$(python3 tests/fast_run.py --plan)" >> "$GITHUB_OUTPUT"
+  check:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    name: fast-${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with: { python-version: '3.11' }
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.cache/pip
+          key: pip-fast-${{ matrix.name }}-${{ hashFiles('tests/fast_map.json') }}
+      - name: ${{ matrix.name }}
+        run: python3 tests/fast_run.py --only "${{ matrix.name }}" --ci
+  ci-fast-ok:
+    # single status for the fast checks: red when any check failed or was cancelled (a skipped matrix means plan failed, also red)
+    if: always()
+    needs: [plan, check]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Aggregate
+        env: { NEEDS: "${{ toJSON(needs) }}" }
+        run: |
+          python3 -c "import os,json,sys;n=json.loads(os.environ['NEEDS']);bad=[k for k,v in n.items() if v['result']!='success'];print('not green:',bad);sys.exit(1 if bad else 0)"

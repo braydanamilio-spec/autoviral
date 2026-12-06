@@ -2,7 +2,7 @@
 """ci_sweeper.py: infrastructure detection, cron arithmetic and the never-re-run rule. Fail closed."""
 import datetime as dt, glob, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
-from ci_sweeper import RERUN_OK, is_infra, last_due
+from ci_sweeper import RERUN_OK, is_infra, last_due, stale_main, verdict
 
 j = lambda steps, notes=(): {"failed_steps": list(steps), "annotations": list(notes)}
 assert is_infra([j(["Run actions/checkout@v4"])])
@@ -19,4 +19,16 @@ bad = ("publish", "video", "grabcast", "render", "news", "draft", "voice", "post
 assert not [n for n in RERUN_OK if any(b in n for b in bad)], "publishing/render workflows must never be re-run"
 have = {os.path.basename(p)[:-4] for p in glob.glob(".github/workflows/*.yml")}
 assert RERUN_OK <= have, RERUN_OK - have
+# superseded runs are not red; stale main needs an unresolved run older than 30 minutes
+now = at(2026, 12, 6, 12, 0)
+run = lambda status, concl, mins: {"status": status, "conclusion": concl, "created_at": (now - dt.timedelta(minutes=mins)).strftime("%Y-%m-%dT%H:%M:%SZ")}
+assert verdict([run("completed", "cancelled", 1), run("completed", "skipped", 2)]) is None
+assert verdict([run("completed", "cancelled", 1), run("completed", "failure", 9), run("completed", "success", 30)])["conclusion"] == "failure"
+assert stale_main([run("completed", "success", 5), run("completed", "success", 50)], now) is None            # green
+assert stale_main([run("in_progress", None, 10), run("completed", "success", 90)], now) is None              # pending, still young
+assert stale_main([run("in_progress", None, 5), run("completed", "cancelled", 40), run("completed", "success", 90)], now) is None   # cancelled = superseded
+assert stale_main([run("in_progress", None, 5), run("completed", "failure", 45), run("completed", "success", 90)], now) == 45        # red since 45 min
+assert stale_main([run("queued", None, 40), run("completed", "success", 90)], now) == 40
+assert stale_main([run("completed", "cancelled", 100)], now) is None
+assert "ci-fast" in RERUN_OK
 print("check_ci_sweeper: ok")

@@ -1,5 +1,6 @@
 name: ci
-# Quality gates on GitHub's free runners (never on the owner's Mac). Path-filtered, cached, sharded (about 20 parallel jobs).
+# Heavy quality gates (render, pipeline, site build + audits, lighthouse) on GitHub's free runners. Runs on the newest commit: a waiting run
+# replaced by a newer push is by design. The light checks (lint, json, secrets, QC self-tests, ...) are in ci-fast.yml, one run per commit.
 on:
   push:
     branches: [main]
@@ -35,45 +36,6 @@ jobs:
             render: ['render/**', 'tests/**']
             pipeline: ['pipeline/**', 'prompts/**', 'tests/**']
             always: ['.github/**', 'scripts/**', 'config/**', 'cloudflare/**', 'tests/**', '*.json']
-
-  lint:
-    # 7 parallel shards (cheap, always run). fail-fast off so one red shard does not hide the others.
-    runs-on: ubuntu-latest
-    timeout-minutes: 30   # only reached on an apt cache miss with a slow mirror
-    name: lint-${{ matrix.name }}
-    strategy:
-      max-parallel: 6
-      fail-fast: false
-      matrix:
-        include:
-          - { name: workflows, cmd: 'python3 tests/check_workflows.py', pip: 'pyyaml', apt: '' }
-          - { name: qc,        cmd: 'python3 -W ignore tests/check_qc.py && python3 -W ignore tests/check_qc_scenes.py && python3 tests/check_align_ctc.py && python3 tests/check_release_gate.py && python3 tests/check_auto_gate.py && python3 tests/check_hard_fails.py && python3 tests/check_langs.py && python3 -W ignore tests/check_qc_short.py', pip: 'pillow numpy scenedetect==0.7.3 opencv-python-headless', apt: 'ffmpeg' }
-          - { name: json,      cmd: 'python3 tests/check_json.py', pip: '', apt: '' }
-          - { name: voiced-scripts, cmd: 'python3 tests/check_voiced_scripts.py', pip: '', apt: '' }
-          - { name: tokens,    cmd: 'python3 design/build_tokens.py --check', pip: '', apt: '' }
-          - { name: python,    cmd: 'bash tests/ci_run.sh python-check bash tests/check_python.sh', pip: 'pyflakes', apt: '' }
-          - { name: shell,     cmd: 'bash tests/ci_run.sh shell-syntax bash tests/check_shell.sh', pip: 'shellcheck-py', apt: 'zsh' }
-          - { name: js,        cmd: 'bash tests/ci_run.sh js-syntax bash tests/check_js.sh', pip: '', apt: '' }
-          - { name: secrets,   cmd: 'bash tests/scan_secrets.sh', pip: '', apt: '' }
-          - { name: licenses,  cmd: 'python3 tests/check_licenses.py', pip: '', apt: '' }
-          - { name: admin-i18n, cmd: 'bash tests/ci_run.sh admin-i18n python3 scripts/test_i18n.py && node tests/check_admin.cjs', pip: '', apt: '' }
-          - { name: apps-calc, cmd: 'node site/apps/tests/test_calc.cjs', pip: '', apt: '' }
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
-        with: { python-version: '3.11' }
-      - uses: ./.github/actions/apt
-        if: matrix.apt != ''
-        with: { pkgs: "${{ matrix.apt }}" }
-      - if: matrix.pip != ''
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: ~/.cache/pip
-          key: pip-${{ matrix.name }}-${{ hashFiles('.github/workflows/ci.yml') }}
-      - if: matrix.pip != ''
-        run: pip install ${{ matrix.pip }}
-      - name: Run ${{ matrix.name }} check
-        run: ${{ matrix.cmd }}
 
   render:
     needs: changes
@@ -218,13 +180,20 @@ jobs:
           if grep -qi 'verified .* days ago' /tmp/fresh.txt; then echo "::warning::price/limit data is stale - re-verify provider pages"; fi
 
   ci-ok:
-    # single required status: green when nothing failed or was cancelled (skipped jobs are fine)
+    # single status: red when anything failed or was cancelled. On main the gates must actually have run and passed, so a skipped
+    # job is not green there (data-freshness only runs on schedule / manual runs and may be skipped). On PRs path-filtered skips are fine.
     if: always()
-    needs: [changes, lint, render, pipeline, site, content-lint, lighthouse, data-freshness]
+    needs: [changes, render, pipeline, site, content-lint, lighthouse, data-freshness]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Aggregate
-        env: { NEEDS: "${{ toJSON(needs) }}" }
+        env: { NEEDS: "${{ toJSON(needs) }}", REF: "${{ github.ref }}" }
         run: |
-          python3 -c "import os,json,sys;n=json.loads(os.environ['NEEDS']);bad=[k for k,v in n.items() if v['result'] in ('failure','cancelled')];print('failed:',bad);sys.exit(1 if bad else 0)"
+          python3 - <<'PY'
+          import os, json, sys
+          n = json.loads(os.environ["NEEDS"]); main = os.environ["REF"] == "refs/heads/main"
+          bad = [k for k, v in n.items() if v["result"] in ("failure", "cancelled") or (main and k != "data-freshness" and v["result"] != "success")]
+          print("not green:", bad)
+          sys.exit(1 if bad else 0)
+          PY

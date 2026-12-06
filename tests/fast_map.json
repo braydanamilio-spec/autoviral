@@ -1,0 +1,20 @@
+{
+  "_doc": "One list of the fast checks, shared by tests/prepush.sh (local, picks entries whose `paths` match what changed; no `paths` = always) and .github/workflows/ci-fast.yml (CI runs every entry, one runner each). deps: pip package + how to see it is installed (import module or binary on PATH). Missing dep = FAIL, never SKIP. Keep the whole local run under 60 s.",
+  "checks": [
+    {"name": "workflow-lint", "cmd": "python3 tests/check_workflows.py", "paths": ["^\\.github/workflows/", "^tests/check_workflows\\.py$"], "deps": [{"pip": "pyyaml", "import": "yaml"}]},
+    {"name": "json", "cmd": "python3 tests/check_json.py"},
+    {"name": "secrets", "cmd": "bash tests/scan_secrets.sh"},
+    {"name": "voiced-scripts", "cmd": "python3 tests/check_voiced_scripts.py", "paths": ["^render/", "^pipeline/", "^scripts/", "^tests/check_voiced_scripts\\.py$"]},
+    {"name": "video-pipeline", "cmd": "python3 tests/check_video_pipeline.py && python3 tests/check_qc_pace.py && python3 tests/check_qc_norm.py", "paths": ["^scripts/(video_pipeline|qc)", "^pipeline/", "^tests/check_(video_pipeline|qc_pace|qc_norm)\\.py$"]},
+    {"name": "video-embed", "cmd": "python3 tests/check_video_embed.py", "paths": ["^site/video_block\\.py$", "^scripts/attach_video\\.py$", "^tests/check_video_embed\\.py$"]},
+    {"name": "tokens", "cmd": "python3 design/build_tokens.py --check", "paths": ["^design/", "^site/static/style\\.css$"]},
+    {"name": "python", "cmd": "bash tests/ci_run.sh python-check bash tests/check_python.sh", "paths": ["\\.py$"], "deps": [{"pip": "pyflakes", "import": "pyflakes"}]},
+    {"name": "shell", "cmd": "bash tests/ci_run.sh shell-syntax bash tests/check_shell.sh", "paths": ["\\.(sh|zsh)$"], "deps": [{"pip": "shellcheck-py", "bin": "shellcheck"}, {"apt": "zsh", "bin": "zsh"}]},
+    {"name": "js", "cmd": "bash tests/ci_run.sh js-syntax bash tests/check_js.sh", "paths": ["\\.(js|mjs|cjs)$"], "deps": [{"bin": "node"}]},
+    {"name": "licenses", "cmd": "python3 tests/check_licenses.py", "paths": ["^(requirements|package|site/requirements)", "^licenses", "^tests/check_licenses\\.py$"]},
+    {"name": "admin-i18n", "cmd": "bash tests/ci_run.sh admin-i18n python3 scripts/test_i18n.py && node tests/check_admin.cjs", "paths": ["^site/admin", "^scripts/test_i18n\\.py$", "^tests/check_admin\\.cjs$"], "deps": [{"bin": "node"}]},
+    {"name": "apps-calc", "cmd": "node site/apps/tests/test_calc.cjs", "paths": ["^site/apps/"], "deps": [{"bin": "node"}]},
+    {"name": "ci-flow", "cmd": "python3 tests/check_fast_map.py && python3 tests/check_ci_sweeper.py", "paths": ["^tests/(fast_map\\.json|fast_run\\.py|prepush\\.sh|check_fast_map\\.py|check_ci_sweeper\\.py)$", "^scripts/ci_sweeper\\.py$", "^\\.githooks/", "^\\.github/workflows/ci"]},
+    {"name": "qc", "cmd": "python3 -W ignore tests/check_qc.py && python3 -W ignore tests/check_qc_scenes.py && python3 tests/check_align_ctc.py && python3 tests/check_release_gate.py && python3 tests/check_auto_gate.py && python3 tests/check_hard_fails.py && python3 tests/check_langs.py && python3 -W ignore tests/check_qc_short.py", "paths": ["^render/.*\\.py$", "^scripts/(qc|align|release|auto_gate|hard)", "^tests/check_(qc|align|release|auto|hard|langs)", "^pipeline/"], "deps": [{"pip": "pillow", "import": "PIL"}, {"pip": "numpy", "import": "numpy"}, {"pip": "scenedetect==0.7.3", "import": "scenedetect"}, {"pip": "opencv-python-headless", "import": "cv2"}, {"apt": "ffmpeg", "bin": "ffmpeg"}]}
+  ]
+}
