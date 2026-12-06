@@ -2,7 +2,7 @@
 
 Per day, per channel: 1 long + 1 Short (2nd Short only when a second angle exists). One topic per day, shared slug in all languages; facts/sources identical, examples, tone and the "local angle" are written natively per language (not word-for-word translation). All evergreen: no prices, model versions or news baked in. Every script: QC PRE >= 92, `native_review:false`, AI-voice disclosure, sources with verified date. Nothing here claims a person reviewed anything.
 
-Status (2026-12-06): days 1-10 scripted. Gaps (being filled): long es/id/hi/ja for tokens, caching, agents, rag (day 1,3,4,5); Short for context-windows (day 2), all 9 languages.
+Status (2026-12-06): days 1-10 scripted in all 9 languages, long + Short, QC PRE >= 92 each (lowest: Short context-windows.id 92.2). Origin: day 1-5 originals are vi/en; every other language is a translation/adaptation from en (not independent originals), reviewed only by deterministic QC PRE; no native review, no LLM judge. Days 6-10 (hallucination, mcp, prompt-injection, prompt-writing, voice-clone-scams): vi/en originals, 7 languages translated from en.
 
 | Day | slug | working title | status |
 |---|---|---|---|
