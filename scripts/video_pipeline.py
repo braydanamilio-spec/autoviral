@@ -15,7 +15,9 @@ import release_gate as RG
 CFG = os.path.join(AD.ROOT, "config/video_pipeline.json")
 AUDIO = ("loudness", "silence", "voice_asr", "sync")            # cannot be measured on a silent draft
 AUDIO_CRITICAL = ("loudness", "voice missing", "ASR", "mixed true peak", "abrupt ending", "ending not verifiable")
-SCREEN, PASS = 0.92, 92
+PASS = 92
+AUDIO_PTS, TOTAL_PTS, MARGIN = 40, 100, 1.5   # POST weights: audio criteria 40 of 100
+SCREEN = (PASS + MARGIN - AUDIO_PTS) / (TOTAL_PTS - AUDIO_PTS)   # draft must reach the POST gate with perfect audio and a 1.5-point margin (0.892); the 92 POST threshold itself is unchanged
 RUNNING = ("draft_running", "voice_running")
 WATCHED = RUNNING + ("store_pending",)
 
@@ -110,6 +112,8 @@ def transition(pipe, run, report, now, cfg, stored=True):
     scores = dict(p.get("scores") or {})
     if not report:                                      # no QC report = the machinery failed, not the video
         tries = p.get("tries", 0) + 1
+        if step == "voice" and p.get("voiced"):
+            p["voiced"] = p["voiced"][:-1]                 # a machinery failure does not use up the day's voice quota
         limit = cfg.get("max_infra_tries", 3)
         p.update(state="infra_retry" if tries < limit else "blocked", step=step, tries=tries, alert=tries >= limit,
                  reason="run %s ended %s without a QC report (try %d/%d)" % (p.get("run"), (run or {}).get("conclusion"), tries, limit))
@@ -164,6 +168,7 @@ def plan(cfg, items, reviews, now, pre=None, sig=None):
     room = lim["in_flight"] - sum(p.get("state") in RUNNING for p in pipes)
     voice_room = {k: lim[k] - sum(str(d)[:10] == now[:10] for x in items if is_short(x) == (k == "short") for d in (x.get("pipe") or {}).get("voiced", [])) for k in ("long", "short")}
     todo = []
+    voice_wait = voice_room["long"] <= 0 and any((x.get("pipe") or {}).get("state") == "draft_ok" and not is_short(x) for x in items)
     for cid, slug, lang, path in videos(cfg):
         it = by.get(cid)
         act = next_action(it or {"lang": lang}, (sig or signature)(path), AD.sha(path), cfg, now)
@@ -173,6 +178,8 @@ def plan(cfg, items, reviews, now, pre=None, sig=None):
         short = is_short({"lang": lang})
         if S.get("tts_tier") == "hero" or (not short and S.get("tts") != "auto"):
             continue                                    # never a paid voice (Shorts are always rendered with --free-voice)
+        if act == "draft" and not short and voice_wait:
+            continue                                    # long voice quota is used up and renders wait for a voice slot: no new drafts take the slots
         if act == "draft" or (short and act == "voice"):
             q = (pre or AD.pre)(path)
             if not (q and q.get("pass") and q.get("critical") == 0):
@@ -344,7 +351,8 @@ def check(cfg, it, path, push):
         x["pipe"] = dict(new, updated=AD.now())
         if new["state"] in ("done", "store_pending"):
             sha = new.get("script_sha")
-            x.update(stage="final_review", voiced_sha=sha, voiced_at=AD.now(), script_sha=sha, run_id=str(new["run"]),
+            same = x.get("voiced_sha") == sha and str(x.get("run_id")) == str(new["run"]) and x.get("voiced_at")   # a Drive retry of the same render keeps voiced_at: the owner's approval stays valid
+            x.update(stage=x.get("stage") if same and x.get("stage") in ("final_review", "approved") else "final_review", voiced_sha=sha, voiced_at=x["voiced_at"] if same else AD.now(), script_sha=sha, run_id=str(new["run"]),
                      run_url="https://github.com/%s/actions/runs/%s" % (AD.REPO, new["run"]), artifact=("videos-%s" % slug) if is_short(it) else "long-%s-%s" % (slug, lang))
             x.setdefault("qc", {})["post"] = {"score": rep.get("score"), "pass": True, "critical": 0, "incomplete": rep.get("incomplete", True),
                                               "criteria": {k: round(v["score"] / v["max"], 3) for k, v in (rep.get("criteria") or {}).items() if v.get("max")}}

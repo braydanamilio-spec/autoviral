@@ -82,7 +82,14 @@ class T(unittest.TestCase):
         self.assertEqual([x[1] for x in nxt], [v[0] for v in vids[2:2 + lim["in_flight"] - 1]])   # the failed one does not block, the running one takes a slot
         full = [{"id": "x%d" % i, "pipe": {"voiced": [NOW]}} for i in range(lim["long"])]
         full.append({"id": vids[0][0], "pipe": {"state": "draft_ok", "sig": "s1"}})
-        self.assertNotIn("voice", [x[0] for x in V.plan(CFG, full, None, NOW, pre=PRE, sig=SIG)])
+        longs = [x for x in V.plan(CFG, full, None, NOW, pre=PRE, sig=SIG) if not x[3].endswith(".v3")]
+        self.assertEqual(longs, [])   # long voice quota used up and a render waits for a voice slot: no long voice and no new long draft takes a slot
+
+    def test_voice_machinery_failure_refunds_quota_and_screen_matches_post_gate(self):
+        p = {"state": "voice_running", "run": 1, "since": "2026-12-06T11:00:00Z", "voiced": [NOW, NOW]}
+        self.assertEqual(len(V.transition(p, DONE, {}, NOW, CFG)["voiced"]), 1)
+        self.assertAlmostEqual(V.SCREEN, 0.8917, places=3)
+        self.assertEqual(V.PASS, 92)
 
     def test_ramp_goes_up_only_when_stable(self):
         late = "2026-12-21T12:00:00Z"
