@@ -395,3 +395,12 @@ main.wrap .sum .sumk{font-size:.8rem;margin:0}main.wrap .sum .sumv{font-size:2re
 main.wrap [hidden]{display:none!important}
 main.wrap .sum p.sumv{color:var(--acc)}main.wrap .sum p.sumv span{color:var(--muted)}
 @media(max-width:640px){main.wrap .xmeta button.badge.kbbtn{display:none}}
+/* evergreen tools: diff view and stat strip (tokens only) */
+main.wrap .dstat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0}
+main.wrap .dstat>div{border:1px solid var(--bd);border-radius:var(--r);background:var(--inp);padding:8px 10px;min-width:0}
+main.wrap .dstat b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums;line-height:1.3;overflow-wrap:anywhere}
+main.wrap .dstat span{display:block;font-size:.75rem;color:var(--muted)}
+main.wrap .pdiff{background:var(--code);border:1px solid var(--bd);border-radius:var(--r);padding:14px;overflow:auto;font:.85rem/1.6 var(--mono);white-space:pre-wrap;word-break:break-word;max-height:480px;margin:8px 0}
+main.wrap .pdiff ins{text-decoration:underline;text-decoration-thickness:2px;background:color-mix(in srgb,var(--free) 22%,transparent);color:inherit}
+main.wrap .pdiff del{text-decoration:line-through;background:color-mix(in srgb,var(--bad) 20%,transparent);color:inherit}
+@media(max-width:520px){main.wrap .dstat{grid-template-columns:repeat(2,minmax(0,1fr))}}

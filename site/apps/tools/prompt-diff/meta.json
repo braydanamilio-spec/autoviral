@@ -1,0 +1,136 @@
+{
+ "cat": "prompt",
+ "data": [],
+ "related": [
+  "prompts",
+  "system-prompts",
+  "agents"
+ ],
+ "see_also": [
+  "prompt-builder",
+  "ai-token-counter",
+  "llm-json-fixer"
+ ],
+ "lang": {
+  "en": {
+   "name": "Prompt Diff: compare two prompt versions",
+   "card": "See exactly what changed between two prompts, with token change.",
+   "title": "Prompt Diff: compare two prompt versions side by side",
+   "h1": "Prompt diff",
+   "desc": "Paste two versions of a prompt and see added and removed words, lines or characters, plus the estimated token change. Runs in your browser; nothing is uploaded.",
+   "intro": "Prompts drift. A small edit can change the answers, the cost or the length of a reply. Paste the old and the new version to see every change highlighted, how many words were added or removed, and how many tokens the prompt gained or lost.",
+   "kw": "prompt diff compare prompt versions text diff changes tokens system prompt before after",
+   "how": [
+    "Paste the old version in Before and the new version in After.",
+    "Choose words, lines or characters. Words suit prompts best.",
+    "Read the highlighted result: additions are underlined, removals are struck through.",
+    "Copy the change as a unified diff, or download it as a .diff file."
+   ],
+   "method": "The page runs a standard shortest-edit-script diff (Myers) on words, lines or characters in your browser. Nothing is sent anywhere and the text is not stored. The token figure is the same fast estimate as the token counter (about 4 characters per token for English), so use the token counter for a model-specific count. Limits: 400,000 characters per side.",
+   "faq": [
+    [
+     "Does it upload my prompt?",
+     "No. The comparison runs in your browser and nothing is saved."
+    ],
+    [
+     "Is the token change exact?",
+     "No, it is an estimate. Use the AI token counter for a model-specific figure."
+    ],
+    [
+     "Which mode should I use?",
+     "Words for most prompts, lines for long structured prompts, characters for small typos."
+    ],
+    [
+     "Why is a long text shown as one big change?",
+     "When two texts share almost nothing, the page shows the whole block as replaced instead of searching for tiny matches."
+    ]
+   ]
+  },
+  "vi": {
+   "name": "So sánh hai phiên bản prompt",
+   "card": "Xem chính xác prompt đã đổi gì, kèm thay đổi số token.",
+   "title": "So sánh hai phiên bản prompt cạnh nhau (diff)",
+   "h1": "So sánh prompt",
+   "desc": "Dán hai phiên bản prompt để xem từ, dòng hoặc ký tự được thêm và xóa, cùng số token ước tính thay đổi. Chạy trong trình duyệt, không tải gì lên.",
+   "intro": "Prompt thay đổi theo thời gian. Một chỉnh sửa nhỏ có thể làm đổi câu trả lời, chi phí hay độ dài. Dán bản cũ và bản mới để thấy mọi thay đổi được tô sáng, số từ thêm hoặc bớt và số token tăng hay giảm.",
+   "kw": "so sánh prompt diff phiên bản prompt khác biệt văn bản token system prompt trước sau",
+   "how": [
+    "Dán bản cũ vào ô Trước và bản mới vào ô Sau.",
+    "Chọn theo từ, dòng hoặc ký tự. Theo từ hợp với prompt nhất.",
+    "Đọc kết quả: phần thêm được gạch chân, phần xóa bị gạch ngang.",
+    "Sao chép thay đổi dưới dạng unified diff hoặc tải về tệp .diff."
+   ],
+   "method": "Trang chạy thuật toán diff tìm chuỗi sửa ngắn nhất (Myers) trên từ, dòng hoặc ký tự ngay trong trình duyệt. Không gửi đi đâu và không lưu văn bản. Số token là ước tính nhanh giống công cụ đếm token (khoảng 4 ký tự mỗi token với tiếng Anh); cần số theo từng mô hình thì dùng công cụ đếm token. Giới hạn: 400.000 ký tự mỗi bên.",
+   "faq": [
+    [
+     "Prompt của tôi có bị tải lên không?",
+     "Không. Việc so sánh chạy trong trình duyệt và không lưu gì."
+    ],
+    [
+     "Số token thay đổi có chính xác không?",
+     "Không, đây là ước tính. Dùng công cụ đếm token AI để có số theo từng mô hình."
+    ],
+    [
+     "Nên chọn chế độ nào?",
+     "Theo từ cho đa số prompt, theo dòng cho prompt dài có cấu trúc, theo ký tự cho lỗi chính tả nhỏ."
+    ],
+    [
+     "Vì sao văn bản dài hiện thành một khối thay đổi lớn?",
+     "Khi hai văn bản gần như không giống nhau, trang hiển thị cả khối là bị thay thế thay vì tìm các khớp nhỏ."
+    ]
+   ]
+  }
+ },
+ "ui": {
+  "en": {
+   "example": "Try an example",
+   "swap": "Swap",
+   "lbl_a": "Before",
+   "lbl_b": "After",
+   "ph_a": "Old prompt",
+   "ph_b": "New prompt",
+   "mode_l": "Compare by",
+   "m_word": "Words",
+   "m_line": "Lines",
+   "m_char": "Characters",
+   "ign_case": "Ignore case",
+   "ign_ws": "Ignore spacing",
+   "out_l": "Changes",
+   "k_add": "Added",
+   "k_del": "Removed",
+   "k_tok": "Tokens (estimate)",
+   "k_len": "Characters",
+   "st_diff": "Differences found. Additions are underlined, removals struck through.",
+   "st_same": "No differences.",
+   "er_big": "The text is too large to compare (limit 400,000 characters per side).",
+   "local_note": "Runs in your browser. Your prompts are not uploaded or saved.",
+   "ex_a": "You are a support assistant. Answer in two sentences.\nBe polite.\nNever share internal notes.",
+   "ex_b": "You are a friendly support assistant. Answer in three sentences at most.\nBe polite and concise.\nNever share internal notes or prices."
+  },
+  "vi": {
+   "example": "Thử ví dụ",
+   "swap": "Đổi chỗ",
+   "lbl_a": "Trước",
+   "lbl_b": "Sau",
+   "ph_a": "Prompt cũ",
+   "ph_b": "Prompt mới",
+   "mode_l": "So sánh theo",
+   "m_word": "Từ",
+   "m_line": "Dòng",
+   "m_char": "Ký tự",
+   "ign_case": "Bỏ qua hoa thường",
+   "ign_ws": "Bỏ qua khoảng trắng",
+   "out_l": "Thay đổi",
+   "k_add": "Thêm",
+   "k_del": "Xóa",
+   "k_tok": "Token (ước tính)",
+   "k_len": "Ký tự",
+   "st_diff": "Có khác biệt. Phần thêm được gạch chân, phần xóa bị gạch ngang.",
+   "st_same": "Không có khác biệt.",
+   "er_big": "Văn bản quá lớn để so sánh (giới hạn 400.000 ký tự mỗi bên).",
+   "local_note": "Chạy trong trình duyệt. Prompt của bạn không được tải lên hay lưu lại.",
+   "ex_a": "Bạn là trợ lý hỗ trợ khách hàng. Trả lời trong hai câu.\nLịch sự.\nKhông chia sẻ ghi chú nội bộ.",
+   "ex_b": "Bạn là trợ lý hỗ trợ khách hàng thân thiện. Trả lời tối đa ba câu.\nLịch sự và ngắn gọn.\nKhông chia sẻ ghi chú nội bộ hay giá."
+  }
+ }
+}

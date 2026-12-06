@@ -1,0 +1,22 @@
+<section class="card tool" aria-labelledby="th">
+ <h2 id="th" class="sr">{{h1}}</h2>
+<div class="io"><div class="io-in">
+ <div class="chips"><button class="chip" type="button" id="ex">{{example}}</button><button class="chip" type="button" id="swap">{{swap}}</button><button class="chip" type="button" id="clr">{{clear}}</button></div>
+ <label for="a">{{lbl_a}}</label><textarea id="a" data-file spellcheck="false" autocomplete="off" placeholder="{{ph_a}}"></textarea>
+ <label for="b">{{lbl_b}}</label><textarea id="b" data-file spellcheck="false" autocomplete="off" placeholder="{{ph_b}}"></textarea>
+ <div class="row"><label for="mode">{{mode_l}}</label><select id="mode"><option value="word">{{m_word}}</option><option value="line">{{m_line}}</option><option value="char">{{m_char}}</option></select>
+ <label><input type="checkbox" id="ci"> {{ign_case}}</label><label><input type="checkbox" id="ws"> {{ign_ws}}</label></div>
+</div><div class="io-out">
+ <p class="note" id="st" role="status" hidden></p>
+ <p class="err" id="err" role="alert" hidden></p>
+ <div class="dstat" id="sumbox" hidden>
+  <div><b id="k_add">0</b><span>{{k_add}}</span></div>
+  <div><b id="k_del">0</b><span>{{k_del}}</span></div>
+  <div><b id="k_tok">0</b><span>{{k_tok}}</span></div>
+  <div><b id="k_len">0</b><span>{{k_len}}</span></div>
+ </div>
+ <div class="lbl">{{out_l}}</div><div class="out pdiff" id="dv" dir="auto" tabindex="0"></div>
+ <div class="row"><button class="btn" type="button" id="cpy" disabled>{{copy}}</button><button class="btn" type="button" id="dl" disabled>{{download}}</button></div>
+</div></div>
+ <p class="note">{{local_note}}</p>
+</section>

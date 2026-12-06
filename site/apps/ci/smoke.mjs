@@ -232,6 +232,16 @@ TESTS['llm-json-fixer'] = async (page) => {
   await page.waitForFunction(() => { try { const o = JSON.parse(document.querySelector('#res').textContent); return o.name === 'Ann' && o.ok === true && o.list.length === 2; } catch { return false; } }, null, { timeout: 15000 });
   return 'repaired';
 };
+/* two prompt versions in, highlighted changes and counts out */
+TESTS['prompt-diff'] = async (page) => {
+  await page.fill('#a', 'You are a bot. Be polite.');
+  await page.fill('#b', 'You are a helpful bot. Be polite. Never lie.');
+  await page.waitForFunction(() => document.querySelectorAll('#dv ins').length >= 2 && document.querySelector('#k_add').textContent.startsWith('+'), null, { timeout: 8000 });
+  if (!(await page.locator('#dv ins').first().textContent()).includes('helpful')) throw new Error('addition not highlighted');
+  await page.fill('#b', 'You are a bot. Be polite.');
+  await page.waitForFunction(() => document.querySelectorAll('#dv ins,#dv del').length === 0 && document.querySelector('#cpy').disabled, null, { timeout: 8000 });
+  return 'diff ok';
+};
 TESTS.compare = async (page) => {
   const n = await page.locator('main a[href*="/apps/compare/"]').count() + await page.locator('main table tr').count();
   if (!n) throw new Error('no comparisons listed');

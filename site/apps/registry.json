@@ -40,6 +40,7 @@
   {"id": "video-checker", "cat": "video", "icon": "clapperboard", "tags": ["video", "loudness", "lufs", "black frames", "safe area"], "status": "new", "rank": 33, "added": "2026-12-05", "est": 15, "offline": true, "signup": false, "next": ["subtitle-studio", "script-to-video-studio"]},
   {"id": "audiogram-maker", "cat": "video", "icon": "mic", "tags": ["audiogram", "audio", "waveform", "captions", "podcast"], "status": "new", "rank": 31, "added": "2026-12-05", "est": 20, "offline": true, "signup": false, "next": ["vertical-clipper", "subtitle-studio", "speech-to-text"]},
   {"id": "worksheet-maker", "cat": "create", "icon": "file-text", "tags": ["lesson plan", "worksheet", "teacher", "docx", "print"], "status": "new", "rank": 40, "added": "2026-12-05", "est": 10, "offline": true, "signup": false, "next": ["pdf-toolkit", "qr-code"]},
+  {"id": "prompt-diff", "cat": "prompt", "icon": "git-compare", "tags": ["prompt", "diff", "compare", "versions"], "status": "new", "rank": 35, "added": "2026-12-06", "est": 5, "offline": true, "signup": false, "langs": ["en", "vi"], "next": ["prompt-builder", "ai-token-counter"]},
   {"id": "name-picker", "cat": "create", "icon": "list", "tags": ["names", "random", "groups", "classroom", "seating"], "status": "new", "rank": 34, "added": "2026-12-05", "est": 10, "offline": true, "signup": false, "next": ["qr-code", "pdf-toolkit"]}
  ]
 }
