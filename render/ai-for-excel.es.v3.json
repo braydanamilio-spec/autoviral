@@ -1,0 +1,231 @@
+{
+ "outro": {
+  "takeaway": "La IA da totales, tú compruebas.",
+  "action": "Suma 3 filas antes de confiar.",
+  "next": "Cómo escribir un prompt"
+ },
+ "lang": "es",
+ "voice": "Monica",
+ "series": "IA PASO A PASO",
+ "ep": "EP 12",
+ "title": "El total de la IA: ¿está bien?",
+ "steps": [
+  "TOTAL",
+  "SUMA",
+  "COINCIDE",
+  "REGLAS"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "La IA dio 1 total.",
+    "¿Está bien?"
+   ],
+   "say": "La IA dio 1 total. ¿Está bien?",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "COMPRUEBA",
+   "sub": "antes de creer",
+   "say": "No le creas todavía, compruébalo.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "3",
+   "label": "filas que puedes sumar a mano",
+   "sub": "números supuestos",
+   "say": "Pruébalo con 3 filas que puedas sumar a mano.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Tres filas: Norte 120, Sur 80, Norte 50.",
+   "sub": "Una ilustración",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "caption": "3 FILAS DE MUESTRA",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Norte  Lápices  120"
+     },
+     {
+      "out": "Sur    Lápices   80"
+     },
+     {
+      "out": "Norte  Lápices   50"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "¿TOTAL DEL NORTE?",
+   "sub": "Primero suma a mano",
+   "say": "¿Cuánto suma el Norte?",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "170",
+   "label": "120 + 50, a mano",
+   "sub": "números supuestos",
+   "say": "120 más 50 son 170.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Una fórmula correcta debe mostrar 170.",
+   "sub": "Una ilustración",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "caption": "COINCIDE: 170",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "=SUMAR.SI.CONJUNTO(C2:C4;A2:A4;\"Norte\")"
+     },
+     {
+      "out": "170  ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 REGLAS",
+   "items": [
+    "Describe columnas, no datos",
+    "Pide fórmula y su porqué",
+    "Prueba con 3 filas"
+   ],
+   "sub": "Regla 1",
+   "say": "Uno: describe las columnas, no los datos.",
+   "src": "https://support.google.com/docs/answer/3238496"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 REGLAS",
+   "items": [
+    "Describe columnas, no datos",
+    "Pide fórmula y su porqué",
+    "Prueba con 3 filas"
+   ],
+   "sub": "Regla 2",
+   "say": "Dos: pide una fórmula y su porqué.",
+   "src": "https://support.google.com/docs/answer/3238496"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Si ves 250, se sumó el Sur por error.",
+   "sub": "Una ilustración",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "caption": "MAL: 250",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "=SUMA(C2:C4)"
+     },
+     {
+      "out": "250  ✗"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 REGLAS",
+   "items": [
+    "Describe columnas, no datos",
+    "Pide fórmula y su porqué",
+    "Prueba con 3 filas"
+   ],
+   "sub": "Regla 3",
+   "say": "Tres: prueba con tres filas.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMEN",
+   "items": [
+    "Describe, no pegues",
+    "Fórmula y su razón",
+    "Suma 3 filas a mano"
+   ],
+   "sub": "Resumen",
+   "say": "En resumen: describe, pide el porqué, suma a mano.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PRUÉBALO",
+   "hint": "Suma 3 filas antes de confiar en un total",
+   "sub": "Sigue: escribir prompts",
+   "say": "¿Estaba bien el total? Prueba esto: suma 3 filas a mano.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Las cifras supuestas son ilustrativas. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "verified": "2026-12-06",
+   "claim": "SUMIFS syntax and requirements"
+  },
+  {
+   "url": "https://support.microsoft.com/es-es/office/sumar-si-conjunto-funci%C3%B3n-sumar-si-conjunto-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "verified": "2026-12-06",
+   "claim": "Spanish name SUMAR.SI.CONJUNTO"
+  },
+  {
+   "url": "https://support.google.com/docs/answer/3238496",
+   "verified": "2026-12-06",
+   "claim": "Google Sheets SUMIFS: rows must meet all criteria"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+   "verified": "2026-12-06",
+   "claim": "XLOOKUP default exact match; not found"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

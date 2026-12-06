@@ -1,0 +1,197 @@
+{
+ "outro": {
+  "takeaway": "Predice, no busca.",
+  "action": "Verifica un dato de la respuesta.",
+  "next": "¿Qué es RAG?"
+ },
+ "lang": "es",
+ "voice": "Monica",
+ "series": "IA PASO A PASO",
+ "ep": "EP 12",
+ "title": "¿La IA busca o adivina?",
+ "steps": [
+  "IDEA",
+  "CÓMO",
+  "PROBLEMA",
+  "ÚSALO"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "¿La IA busca la respuesta",
+    "o adivina 1 palabra?"
+   ],
+   "say": "¿La IA busca la respuesta o adivina 1 palabra?",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "SIGUIENTE PALABRA",
+   "sub": "esa es la idea central",
+   "say": "En el fondo, predice la siguiente palabra.",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "TOKEN",
+   "label": "una palabra, parte de ella o un carácter",
+   "sub": "Una pieza a la vez",
+   "say": "Escribe una pieza pequeña, llamada token, cada vez.",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Puntúa cada pieza posible y luego elige una.",
+   "sub": "Puntajes ilustrativos",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+   "caption": "PUNTÚA Y ELIGE",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "alfombra: 60  sofá: 25"
+     },
+     {
+      "out": "→ elige: alfombra"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "¿ENTONCES SIEMPRE ACIERTA?",
+   "sub": "Mira cómo aprende",
+   "say": "¿Entonces siempre acierta?",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "PROBABLE",
+   "label": "no es lo mismo que verdadero",
+   "sub": "Fluido no es verdadero",
+   "say": "No. Aprende a producir texto probable, no a comprobar hechos.",
+   "src": "https://arxiv.org/abs/2509.04664",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 HÁBITOS MÁS SEGUROS",
+   "items": [
+    "Verifica datos raros",
+    "Pide citas textuales",
+    "Permite decir no sé"
+   ],
+   "sub": "Hábito 1",
+   "say": "Uno: verifica nombres, cifras y fechas poco comunes.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Un prompt de ejemplo: responde solo con este texto.",
+   "sub": "Una ilustración",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "PEGA ESTA LÍNEA",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Responde solo con este texto."
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 HÁBITOS MÁS SEGUROS",
+   "items": [
+    "Verifica datos raros",
+    "Pide citas textuales",
+    "Permite decir no sé"
+   ],
+   "sub": "Hábito 2",
+   "say": "Dos: con documentos largos, pide citas textuales.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 HÁBITOS MÁS SEGUROS",
+   "items": [
+    "Verifica datos raros",
+    "Pide citas textuales",
+    "Permite decir no sé"
+   ],
+   "sub": "Hábito 3",
+   "say": "Tres: permítele decir no sé.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMEN",
+   "items": [
+    "Predice la siguiente palabra",
+    "Sin búsqueda oculta",
+    "Fluido no es verdadero"
+   ],
+   "sub": "Resumen",
+   "say": "En resumen: predice la siguiente palabra, no busca.",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PRUÉBALO",
+   "hint": "Verifica un dato de la respuesta",
+   "sub": "Sigue: RAG",
+   "say": "Así que la IA adivina, no busca. Prueba esto: verifica un dato.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "qa",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Las cifras supuestas son ilustrativas. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+   "verified": "2026-12-06",
+   "claim": "LLM = autocomplete; token = word, part of word or character; self-attention; hundreds of billions to trillions of parameters; cost O(N^2...)"
+  },
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-06",
+   "claim": "Hallucination as classification errors; evaluations reward guessing"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Allow I don't know; direct quotes; citations; techniques reduce not eliminate"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

@@ -1,0 +1,747 @@
+{
+ "outro": {
+  "takeaway": "Citas, secciones y tres comprobaciones.",
+  "action": "Abre tres páginas que cite tu resumen.",
+  "next": "Cómo escribir mejores prompts"
+ },
+ "lang": "es",
+ "tts": "auto",
+ "series": "IA PASO A PASO",
+ "ep": "LARGO 8",
+ "title": "Resumir un PDF largo con IA sin perder datos: citas, secciones y 3 comprobaciones",
+ "thumb": {
+  "line1": "RESUMIR UN PDF:",
+  "line2": "NO PIERDAS DATOS",
+  "badge": "!",
+  "tag": "IA + DOCUMENTOS LARGOS"
+ },
+ "format": "mini_project",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "runnable_code",
+  "decision_framework",
+  "pitfalls"
+ ],
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Las cifras supuestas son ilustrativas. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-06",
+   "claim": "Lost in the Middle: accuracy drops when relevant info is in the middle; 20 docs GPT-3.5-Turbo 75.8% (first), 53.8% (tenth), 56.1% closed-book; 2023 models"
+  },
+  {
+   "url": "https://aclanthology.org/2024.tacl-1.9/",
+   "verified": "2026-12-06",
+   "claim": "Paper published in TACL volume 12, 2024"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "Long documents on top; query at end up to 30%; quote first"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Allow I don't know; direct quotes; verify each claim with a quote; reduces, doesn't eliminate"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-06",
+   "claim": "More context isn't automatically better; context rot; 1M vs 200k; 600 vs 100 pages"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "verified": "2026-12-06",
+   "claim": "600/100 page limits; 1500-3000 text tokens per page; at most 1568 image tokens; split dense PDFs"
+  }
+ ],
+ "native_review": false,
+ "chapters": [
+  {
+   "title": "Introducción",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Un resumen de IA que se lee bien: ¿siguen ahí los datos? Suena fluido, pero una cifra pudo cambiar. Al final tendrás un método de 3 pasos para comprobarlo.",
+     "lines": [
+      "RESUMEN FLUIDO",
+      "¿SIGUEN LOS DATOS?"
+     ],
+     "tag": "IA + UN PDF LARGO",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Este es el problema. Ves frases fluidas y un tono seguro. No ves de qué página salió una idea, ni si una cifra cambió en silencio. Por eso hay que obligar al modelo a mostrar su evidencia.",
+     "title": "LO QUE VES Y LO QUE NO",
+     "left": {
+      "title": "Lo que ves",
+      "items": [
+       "Frases fluidas",
+       "Un tono seguro"
+      ]
+     },
+     "right": {
+      "title": "Lo que no ves",
+      "items": [
+       "De qué página salió",
+       "Si una cifra cambió"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "fluidas",
+      "página"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Este es el plan. Uno: pide citas con número de página. Dos: resume una sección a la vez. Tres: comprueba tú mismo tres afirmaciones con la fuente. Después veremos los límites, incluido un estudio famoso.",
+     "title": "EL PLAN EN 3 PASOS",
+     "items": [
+      "Citas con número de página",
+      "Una sección a la vez",
+      "Comprueba 3 afirmaciones"
+     ],
+     "beats": [
+      "citas",
+      "sección",
+      "comprueba"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Por qué se escapan los PDF largos",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Primero, el tamaño. La documentación de PDF de Anthropic dice que cada página suele usar entre 1500 y 3000 tokens, solo por el texto. Además, cada página entra como imagen, y suma como máximo 1568 tokens.",
+     "value": "1500–3000",
+     "label": "tokens por página, solo texto",
+     "beats": [
+      "1500",
+      "imagen"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+     "v": "compare",
+     "say": "Un ejemplo supuesto: un informe de 300 páginas. A 1500 tokens por página son 450000 tokens. A 3000, son 900000 tokens. Solo el texto, y todavía no has preguntado nada.",
+     "title": "SUPUESTO: UN INFORME DE 300 PÁGINAS",
+     "left": {
+      "title": "A 1500 por página",
+      "items": [
+       "300 × 1500",
+       "= 450000 tokens"
+      ]
+     },
+     "right": {
+      "title": "A 3000 por página",
+      "items": [
+       "300 × 3000",
+       "= 900000 tokens"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "450000",
+      "900000"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+     "v": "compare",
+     "say": "Según la documentación, una solicitud admite hasta 600 páginas en un modelo con ventana de un millón de tokens, y 100 páginas en uno de 200 mil. Las páginas son solo un límite. Los PDF densos pueden llenar la ventana primero.",
+     "title": "LÍMITES DE UNA SOLICITUD",
+     "left": {
+      "title": "Ventana de 200 mil",
+      "items": [
+       "Hasta 100 páginas",
+       "Se llena antes"
+      ]
+     },
+     "right": {
+      "title": "Ventana de 1 millón",
+      "items": [
+       "Hasta 600 páginas",
+       "Los PDF densos igual la llenan"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "600",
+      "100"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+     "v": "quote",
+     "say": "Pero que quepa no es entender. La documentación dice que más contexto no es automáticamente mejor: al crecer los tokens, la precisión y el recuerdo se degradan. Lo llaman context rot.",
+     "tag": "DE LA DOCUMENTACIÓN",
+     "text": "Más contexto no es automáticamente mejor.",
+     "beats": [
+      "tokens",
+      "context rot"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    },
+    {
+     "v": "flow",
+     "say": "Imagínalo así. Es una ilustración, no una medición. Una entrada larga, un recuerdo más borroso y huecos rellenados con texto que suena creíble.",
+     "title": "UNA ILUSTRACIÓN: EL HUECO",
+     "nodes": [
+      "Entra un documento largo",
+      "El recuerdo se vuelve borroso",
+      "Se rellenan los huecos"
+     ],
+     "caption": "Una ilustración, no una medición",
+     "beats": [
+      "larga",
+      "borroso",
+      "huecos"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Paso 1: citas con páginas",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Paso uno. Con documentos largos, la guía de Anthropic dice que pidas al modelo citar primero las partes relevantes y después hacer su tarea. Así se mantiene en el texto real e ignora el resto.",
+     "tag": "GUÍA OFICIAL",
+     "text": "Cita primero las partes relevantes, luego responde.",
+     "beats": [
+      "cita",
+      "responde"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "terminal",
+     "say": "Aquí tienes un prompt para copiar. Cita los pasajes que responden mi pregunta. Da a cada cita su número de página. Si no hay ninguno, di que no hay citas relevantes. Luego responde usando solo esas citas.",
+     "title": "PROMPT: PRIMERO LAS CITAS",
+     "nodes": [
+      "Cita primero",
+      "Agrega la página",
+      "Responde con las citas"
+     ],
+     "caption": "Una plantilla nuestra, basada en la documentación",
+     "beats": [
+      "Cita",
+      "página",
+      "ninguno"
+     ],
+     "term": {
+      "title": "plantilla propia",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "> Cita los pasajes que responden."
+       },
+       {
+        "out": "> Da a cada cita su número de página."
+       },
+       {
+        "out": "> ¿Ninguno? Di \"Sin citas relevantes\"."
+       },
+       {
+        "out": "> Luego responde solo con las citas."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "¿Por qué agregar números de página? Puedes abrir esa página exacta en segundos. Una cita inventada no se encontrará allí. Y si el modelo no puede citarla, esa afirmación todavía no tiene prueba.",
+     "title": "POR QUÉ LOS NÚMEROS DE PÁGINA",
+     "items": [
+      "Abres la página exacta",
+      "Una cita inventada no coincide",
+      "Sin cita: aún sin prueba"
+     ],
+     "beats": [
+      "abrir",
+      "inventada",
+      "prueba"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "quote",
+     "say": "Una línea más ayuda: permiso para decir no sé. La guía de Anthropic dice que permitir la incertidumbre puede reducir mucho la información falsa. Escribe: si el PDF no lo dice, responde que no está en el documento.",
+     "tag": "PERMISO PARA DECIR NO",
+     "text": "Si no está en el documento, dilo.",
+     "beats": [
+      "no sé",
+      "no está"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Compáralos. Un resumen simple te da texto fluido sin nada que revisar. Con citas primero, cada afirmación lleva su evidencia al lado, y comprobar es mucho más rápido.",
+     "title": "SIMPLE O CON CITAS PRIMERO",
+     "left": {
+      "title": "Resumen simple",
+      "items": [
+       "Texto fluido",
+       "Nada que revisar"
+      ]
+     },
+     "right": {
+      "title": "Citas primero",
+      "items": [
+       "Cita más página",
+       "Rápido de comprobar"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "fluido",
+      "evidencia"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Una advertencia. La propia guía de Anthropic dice que estas técnicas reducen mucho las alucinaciones pero no las eliminan. Así que abre la página y compara las palabras.",
+     "title": "LAS CITAS TAMBIÉN PUEDEN FALLAR",
+     "items": [
+      "Abre la página, no solo confíes",
+      "Una cita puede estar algo alterada",
+      "Menos errores, no cero"
+     ],
+     "beats": [
+      "reducen",
+      "eliminan"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Paso 2: una sección a la vez",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Paso dos. No le des todo el PDF de una vez. Divídelo por capítulo o encabezado. Resume cada parte, con citas y páginas. Luego une las notas cortas en un solo resumen.",
+     "title": "SECCIÓN POR SECCIÓN",
+     "nodes": [
+      "Divide por capítulo",
+      "Resume cada parte",
+      "Une las notas"
+     ],
+     "caption": "La documentación también sugiere dividir los PDF densos",
+     "beats": [
+      "Divide",
+      "Resume",
+      "Une"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+     "v": "terminal",
+     "say": "El prompt para cada parte es corto. Solo la parte 3, páginas 41 a 58. Cinco viñetas. Cada viñeta con una cita y su página. Sin conocimiento externo.",
+     "title": "PROMPT PARA UNA PARTE",
+     "nodes": [
+      "Una parte",
+      "5 viñetas",
+      "Con páginas"
+     ],
+     "caption": "Una ilustración",
+     "beats": [
+      "parte 3",
+      "página",
+      "externo"
+     ],
+     "term": {
+      "title": "ilustración",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Solo la parte 3 (páginas 41–58)."
+       },
+       {
+        "out": "5 viñetas, cada una con:"
+       },
+       {
+        "out": "una cita + número de página."
+       },
+       {
+        "out": "Sin conocimiento externo."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Para unir, dale al modelo solo tus notas cortas, con sus citas y números de página. Pídele que conserve cada número de página. Así el resumen final nace de notas ya revisadas, no del PDF crudo, y aún puedes comprobarlo.",
+     "title": "LA UNIÓN: NUESTRO RAZONAMIENTO",
+     "items": [
+      "Dale solo notas revisadas",
+      "Conserva cada número de página",
+      "La copia final sigue siendo comprobable"
+     ],
+     "beats": [
+      "notas",
+      "número de página"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "¿Por qué ayuda? Es un razonamiento nuestro, no una prueba comparativa. Cada parte es mucho más pequeña, así que el modelo tiene menos que confundir, y cada nota es lo bastante breve para que la revises.",
+     "title": "NUESTRO RAZONAMIENTO",
+     "left": {
+      "title": "Un prompt enorme",
+      "items": [
+       "Todo el PDF de una vez",
+       "Las páginas densas llenan la ventana"
+      ]
+     },
+     "right": {
+      "title": "Sección por sección",
+      "items": [
+       "Una parte por ejecución",
+       "Notas pequeñas y comprobables"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "pequeña",
+      "revises"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Un tropiezo: un dato que cruza el límite entre partes. Una tabla puede empezar en una parte y terminar en la siguiente. Deja unas líneas de traslape y revisa nombres y cifras después de unir.",
+     "title": "CUIDADO CON LAS COSTURAS",
+     "items": [
+      "Datos que abarcan dos partes",
+      "Traslapa unas líneas",
+      "Revisa nombres y cifras al unir"
+     ],
+     "beats": [
+      "tabla",
+      "traslape",
+      "cifras"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    }
+   ]
+  },
+  {
+   "title": "Paso 3: comprueba tres afirmaciones",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Paso tres. Elige tres afirmaciones del resumen. Una cifra o una fecha. Un nombre o una cita. Y una afirmación que te sorprendió. Las sorpresas merecen la mayor revisión.",
+     "title": "ELIGE 3 AFIRMACIONES",
+     "items": [
+      "1 cifra o fecha",
+      "1 nombre o cita",
+      "1 afirmación que te sorprendió"
+     ],
+     "beats": [
+      "cifra",
+      "nombre",
+      "sorprendió"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "Para que el modelo se autoverifique, usa el método de la documentación. Para cada afirmación, busca una cita que la respalde. Si no hay cita, quita la afirmación y márcala con corchetes vacíos.",
+     "title": "PROMPT DE AUTOVERIFICACIÓN",
+     "nodes": [
+      "Cada afirmación",
+      "Busca una cita",
+      "Sin cita, quítala"
+     ],
+     "caption": "Reduce errores, no todos",
+     "beats": [
+      "cita",
+      "quita"
+     ],
+     "term": {
+      "title": "de la guía oficial",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Para cada afirmación de tu resumen:"
+       },
+       {
+        "out": "busca una cita directa que la respalde."
+       },
+       {
+        "out": "¿Sin cita? Quita la afirmación."
+       },
+       {
+        "out": "Marca lo quitado con []."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Luego la parte humana. Abre la página citada, lee la cita en su contexto y confirma la cifra o el nombre. Si una afirmación falla, trata toda la sección como dudosa y córrela de nuevo.",
+     "title": "LA COMPROBACIÓN DE 3",
+     "nodes": [
+      "Elige 3 afirmaciones",
+      "Abre la página citada",
+      "Coincide, o márcala como mala"
+     ],
+     "caption": "Un fallo: repite esa sección",
+     "beats": [
+      "Abre",
+      "coincide",
+      "nuevo"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Un ejemplo supuesto. El resumen dice que el ensayo duró 12 semanas, citando la página 14. Abres la página 14 y dice 8 semanas. Es un fallo. Repites esa sección y revisas también sus otras afirmaciones.",
+     "title": "SUPUESTO: UNA DISCREPANCIA",
+     "left": {
+      "title": "El resumen dice",
+      "items": [
+       "12 semanas",
+       "Cita la página 14"
+      ]
+     },
+     "right": {
+      "title": "La página 14 dice",
+      "items": [
+       "8 semanas",
+       "No coincide: repite"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "12",
+      "página 14",
+      "8"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Sé honesto con lo que significan tres comprobaciones. Detectan problemas evidentes rápido y muestran si las citas son reales. No pueden probar que las demás afirmaciones sean correctas. Con un contrato o un artículo médico, lee tú las páginas clave.",
+     "title": "3 COMPROBACIONES SON UNA MUESTRA, NO UNA PRUEBA",
+     "left": {
+      "title": "Te dice",
+      "items": [
+       "Errores evidentes, rápido",
+       "Si las citas son reales"
+      ]
+     },
+     "right": {
+      "title": "No te dice",
+      "items": [
+       "Que todo lo demás esté bien",
+       "Que nada importante faltó"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "reales",
+      "probar"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Profundiza: perdido en el medio",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Ahora profundicemos. En 2023, Nelson Liu y colaboradores publicaron un artículo llamado Lost in the Middle, luego en la revista TACL. Midieron cómo usan los modelos de lenguaje las entradas largas.",
+     "tag": "ARTÍCULO · TACL 2024",
+     "text": "Los modelos no usan con solidez las entradas largas.",
+     "beats": [
+      "2023",
+      "TACL"
+     ],
+     "src": "https://aclanthology.org/2024.tacl-1.9/",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "La prueba: dar al modelo 10, 20 o 30 documentos, pero solo uno tiene la respuesta. Luego mover ese documento: al inicio, en el medio, al final. Y medir cuántas veces acierta.",
+     "title": "CÓMO LO PROBARON",
+     "nodes": [
+      "10, 20 o 30 documentos",
+      "Solo uno tiene la respuesta",
+      "Lo mueven y miden la precisión"
+     ],
+     "caption": "Preguntas y respuestas, NaturalQuestions-Open",
+     "beats": [
+      "10",
+      "uno",
+      "miden"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "El resultado: una curva en forma de U. La precisión fue más alta con la respuesta al inicio o al final, y cayó en el medio. Los modelos de contexto largo tampoco escaparon.",
+     "value": "FORMA DE U",
+     "label": "alta al inicio y al final, baja en el medio",
+     "beats": [
+      "inicio",
+      "medio"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Estas son cifras reales del artículo, para un modelo, GPT-3.5-Turbo, con 20 documentos. Respuesta en el primer documento: 75,8 por ciento de aciertos. En el décimo: 53,8 por ciento.",
+     "title": "20 DOCUMENTOS, UN MODELO",
+     "left": {
+      "title": "Respuesta en el documento 1",
+      "items": [
+       "75,8% de aciertos",
+       "La mejor posición"
+      ]
+     },
+     "right": {
+      "title": "Respuesta en el documento 10",
+      "items": [
+       "53,8% de aciertos",
+       "Cerca del medio"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "75,8",
+      "53,8"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Y aquí lo llamativo. Sin ningún documento, el mismo modelo obtuvo 56,1 por ciento. O sea que, con la respuesta en el medio, agregar documentos dio peor resultado que no agregar ninguno.",
+     "value": "56,1%",
+     "label": "de precisión sin ningún documento",
+     "beats": [
+      "56,1",
+      "ninguno"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Mantén el alcance honesto. Eran modelos de 2023, probados en preguntas y respuestas y en una búsqueda de clave y valor. Algunos modelos hicieron la búsqueda a la perfección. El artículo no dice cómo se comportan los modelos de hoy, ni que tu PDF vaya a fallar.",
+     "title": "ALCANCE HONESTO",
+     "left": {
+      "title": "El artículo muestra",
+      "items": [
+       "Modelos de 2023",
+       "Preguntas y respuestas, clave y valor"
+      ]
+     },
+     "right": {
+      "title": "No muestra",
+      "items": [
+       "Cómo se comportan los de hoy",
+       "Que tu PDF vaya a fallar"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "2023",
+      "hoy"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "¿Y qué haces con esto? Pon lo más importante al inicio o al final de tu prompt. Prefiere partes más pequeñas. Y prueba tu propia configuración: esconde un dato conocido en medio de un documento y mira si el resumen lo conserva.",
+     "title": "QUÉ HACER CON ESTO",
+     "items": [
+      "Lo clave, al inicio o al final",
+      "Prefiere partes más pequeñas",
+      "Prueba: esconde 1 dato en el medio"
+     ],
+     "beats": [
+      "inicio",
+      "pequeñas",
+      "esconde"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Anthropic también aconseja poner los documentos largos arriba, antes de tu pregunta. La pregunta al final puede mejorar la calidad hasta en un 30 por ciento en sus pruebas.",
+     "value": "30%",
+     "label": "hasta, en pruebas de Anthropic, con la pregunta al final",
+     "beats": [
+      "30",
+      "final"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Resumen",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "En resumen. Pide citas con números de página. Resume una sección a la vez. Comprueba tres afirmaciones con la fuente. Cada paso hace más fácil atrapar un error, ninguno lo vuelve imposible. Y el artículo nos recuerda: el medio de una entrada larga fue el punto más débil en sus pruebas.",
+     "title": "RESUMEN",
+     "nodes": [
+      "Citas más páginas",
+      "Una sección a la vez",
+      "Comprueba 3 afirmaciones"
+     ],
+     "caption": "Después abre tú la página",
+     "beats": [
+      "citas",
+      "sección",
+      "tres"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Entonces, ¿un resumen fluido conserva los datos? Ahora puedes averiguarlo. Pruébalo ahora: toma un PDF que conozcas bien, corre el prompt de citas y abre tres de las páginas citadas. Si coinciden, confía un poco más.",
+     "title": "PRUÉBALO AHORA",
+     "items": [
+      "Elige un PDF que conozcas",
+      "Corre el prompt de citas",
+      "Abre 3 páginas citadas",
+      "Si coinciden, confía un poco más"
+     ],
+     "beats": [
+      "PDF",
+      "tres",
+      "coinciden"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "outro": {
+  "takeaway": "Prueba tu trabajo, no un ranking.",
+  "action": "Corre 5 entradas en 2 candidatos.",
+  "next": "Agentes de IA"
+ },
+ "lang": "es",
+ "voice": "Monica",
+ "series": "IA PASO A PASO",
+ "ep": "EP 12",
+ "title": "Elige un modelo de IA: prueba, no rankees",
+ "steps": [
+  "PROBLEMA",
+  "5 ENTRADAS",
+  "PUNTAJE",
+  "3 EJES"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "¿El mejor modelo de IA?",
+    "5 personas, 5 respuestas"
+   ],
+   "say": "¿El mejor modelo de IA? Pregunta a 5 personas y tendrás 5 respuestas.",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "PRUEBA",
+   "sub": "no te fíes solo de un ranking",
+   "say": "No te fíes solo de un ranking. Prueba tu propio trabajo.",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "5",
+   "label": "entradas reales de tu propio trabajo",
+   "sub": "Refleja la tarea real",
+   "say": "Toma 5 entradas reales de tu propio trabajo.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "¿LAS MISMAS 5, MISMO PUNTAJE?",
+   "sub": "Una comparación justa",
+   "say": "Corre las mismas 5 entradas y puntúalas igual.",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Una ilustración: un modelo aprueba 3 de 5 y otro aprueba 4.",
+   "sub": "Números inventados",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection",
+   "caption": "UNA HOJA DE PUNTAJE ILUSTRATIVA",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "A: aprueba 3/5"
+     },
+     {
+      "out": "B: aprueba 4/5"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 COMPROBACIONES",
+   "items": [
+    "¿Aprobó tus 5?",
+    "¿Velocidad y costo?",
+    "¿Privacidad y contexto?"
+   ],
+   "sub": "Comprobación 1",
+   "say": "Uno: ¿aprobó tus 5 entradas?",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "REVISAR + EDITAR",
+   "label": "cuenta también tu tiempo",
+   "sub": "No solo la factura",
+   "say": "Cuenta el tiempo que gastas revisando y editando.",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 COMPROBACIONES",
+   "items": [
+    "¿Aprobó tus 5?",
+    "¿Velocidad y costo?",
+    "¿Privacidad y contexto?"
+   ],
+   "sub": "Comprobación 2",
+   "say": "Dos: velocidad y costo, según cada cuánto lo corres.",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "La trampa: un contexto más grande no es automáticamente mejor.",
+   "sub": "De la documentación oficial",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "caption": "MÁS ≠ MEJOR",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "más tokens"
+     },
+     {
+      "out": "→ la precisión puede bajar"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 COMPROBACIONES",
+   "items": [
+    "¿Aprobó tus 5?",
+    "¿Velocidad y costo?",
+    "¿Privacidad y contexto?"
+   ],
+   "sub": "Comprobación 3",
+   "say": "Tres: privacidad, y el tamaño de contexto que necesitas.",
+   "src": "https://developers.openai.com/api/docs/guides/your-data"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMEN",
+   "items": [
+    "Prueba tu propio trabajo",
+    "5 entradas, mismo puntaje",
+    "Elige el más liviano que apruebe"
+   ],
+   "sub": "Resumen",
+   "say": "En resumen: prueba tu trabajo y elige el más liviano que apruebe.",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PRUÉBALO",
+   "hint": "Corre 5 entradas en 2 candidatos",
+   "sub": "Sigue: agentes de IA",
+   "say": "Entonces, ¿cuál es el mejor? El que gana en tus 5 entradas. Prueba esto: compara 2 candidatos.",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  }
+ ],
+ "format": "comparison",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Las cifras supuestas son ilustrativas. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+   "verified": "2026-12-06",
+   "claim": "Criteria; eval set most important; test with your own prompts and data"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/model-selection",
+   "verified": "2026-12-06",
+   "claim": "Same inputs; count checking and editing time; lightest setting that meets the bar"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "verified": "2026-12-06",
+   "claim": "Mirror the real task distribution"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/your-data",
+   "verified": "2026-12-06",
+   "claim": "Provider page on API data use"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-06",
+   "claim": "More context isn't automatically better"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}
