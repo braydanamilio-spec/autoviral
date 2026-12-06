@@ -148,6 +148,8 @@ jobs:
           python3 site/seo_audit.py | tee /tmp/seo.txt; grep -q 'FAIL=0' /tmp/seo.txt || { echo "::error title=seo-audit failed::$(grep -E 'FAIL' /tmp/seo.txt | head -12 | cut -c1-250 | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
       - name: Broken internal links
         run: python3 tests/check_links.py site/public
+      - name: Ads policy (no ad markup while ads are off; slot rules)
+        run: python3 tests/check_ads_policy.py
       - name: Size budgets (<150KB/page, repo size)
         run: python3 tests/check_budget.py site/public
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
