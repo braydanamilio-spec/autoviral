@@ -1,0 +1,748 @@
+{
+  "outro": {
+    "takeaway": "Donnez le contexte, relisez le brouillon, vérifiez avant d'envoyer.",
+    "action": "Vérifiez noms, faits et pièce jointe avant d'envoyer.",
+    "next": "Comment écrire une bonne consigne ?"
+  },
+  "lang": "fr",
+  "tts": "auto",
+  "series": "L'IA PAS À PAS",
+  "ep": "LONG 13",
+  "title": "Rédiger un e-mail pro avec l'IA : 3 étapes, 3 contrôles",
+  "thumb": {
+    "line1": "E-MAIL AVEC L'IA :",
+    "line2": "ON ENVOIE ?",
+    "badge": "!",
+    "tag": "3 ÉTAPES + CONTRÔLES"
+  },
+  "chapters": [
+    {
+      "title": "Introduction",
+      "intro": true,
+      "scenes": [
+        {
+          "v": "title",
+          "src": "https://support.google.com/mail/answer/13955415",
+          "say": "Trois erreurs se cachent dans cet e-mail poli. Les trouvez-vous ? À la fin de cette vidéo, vous aurez trois étapes pour rédiger un e-mail professionnel avec l'IA, et trois contrôles à faire avant de l'envoyer.",
+          "lines": [
+            "3 ERREURS",
+            "DANS UN E-MAIL D'IA"
+          ],
+          "tag": "À VÉRIFIER AVANT L'ENVOI"
+        },
+        {
+          "v": "compare",
+          "bad_left": true,
+          "src": "https://support.google.com/mail/answer/13955415",
+          "say": "Voici le piège habituel. On tape une seule ligne vague, on reçoit un brouillon bien lisse, et on l'envoie sans le relire. Plus sûr : donner d'abord le contexte, puis relire chaque ligne.",
+          "title": "DEUX RÉFLEXES",
+          "left": {
+            "title": "Réflexe risqué",
+            "items": [
+              "Une seule ligne vague",
+              "Envoyer sans relire",
+              "Espérer que ça passe"
+            ]
+          },
+          "right": {
+            "title": "Réflexe plus sûr",
+            "items": [
+              "Contexte, but, ton",
+              "Relire chaque ligne",
+              "Vérifier les faits"
+            ]
+          },
+          "beats": [
+            "vague",
+            "sans le relire"
+          ]
+        },
+        {
+          "v": "points",
+          "src": "https://support.google.com/mail/answer/13955415",
+          "say": "Trois étapes. Un : donner le contexte, le but et le ton. Deux : obtenir un brouillon. Trois : le corriger et vérifier les faits, les noms et la pièce jointe.",
+          "title": "3 ÉTAPES",
+          "items": [
+            "Contexte, but, ton",
+            "Obtenir un brouillon",
+            "Corriger et vérifier"
+          ],
+          "beats": [
+            "contexte",
+            "brouillon"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Étape 1 : contexte, but, ton",
+      "scenes": [
+        {
+          "v": "quote",
+          "src": "https://support.google.com/mail/answer/13955415",
+          "say": "Étape un. Dites à l'IA trois choses : le contexte, le but et le ton. Le contexte, c'est à qui vous écrivez et ce qui s'est passé. Le but, ce que vous attendez de la personne. Le ton, la manière dont le message doit sonner.",
+          "tag": "ÉTAPE 1",
+          "text": "Contexte. But. Ton.",
+          "beats": [
+            "contexte",
+            "but",
+            "ton"
+          ]
+        },
+        {
+          "v": "flow",
+          "src": "https://support.google.com/mail/answer/13955415",
+          "say": "Faites comme si vous briefiez un nouvel assistant. Pour qui est ce message ? Que s'est-il passé ? Que doit faire le lecteur ensuite ? Et quel niveau de formalité ? Quatre questions, une minute.",
+          "title": "BRIEFER UN ASSISTANT",
+          "nodes": [
+            "Pour qui",
+            "Ce qui s'est passé",
+            "La suite attendue"
+          ],
+          "caption": "Quatre questions, une minute",
+          "beats": [
+            "Pour qui",
+            "ensuite"
+          ]
+        },
+        {
+          "v": "terminal",
+          "src": "https://support.google.com/mail/answer/13955415",
+          "say": "Voici une consigne pour un cas inventé. Écris un e-mail à Claire, une collègue. Contexte : le rapport mensuel est à rendre vendredi. But : lui demander de l'envoyer avant 17 heures. Ton : poli, court, amical.",
+          "title": "UNE BONNE CONSIGNE",
+          "nodes": [
+            "Contexte",
+            "But",
+            "Ton"
+          ],
+          "caption": "Un cas inventé",
+          "beats": [
+            "Contexte",
+            "But",
+            "Ton"
+          ],
+          "term": {
+            "title": "illustration",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Écris un e-mail à Claire, une collègue."
+              },
+              {
+                "out": "Contexte : le rapport mensuel est à rendre vendredi."
+              },
+              {
+                "out": "But : lui demander de l'envoyer avant 17 h."
+              },
+              {
+                "out": "Ton : poli, court, amical."
+              }
+            ]
+          }
+        },
+        {
+          "v": "quote",
+          "src": "https://support.google.com/mail/answer/13955415",
+          "say": "La page d'aide de Gmail donne le même conseil. Rédigez une consigne aussi précise et détaillée que possible, nommez le destinataire et l'action attendue, et ajoutez des mots de ton comme formel ou décontracté.",
+          "tag": "PAGE D'AIDE DE GMAIL",
+          "text": "Aussi précise que possible.",
+          "beats": [
+            "précise",
+            "destinataire",
+            "ton"
+          ]
+        },
+        {
+          "v": "compare",
+          "bad_left": false,
+          "src": "https://support.google.com/mail/answer/13955415",
+          "say": "Le ton change le même message. Le registre formel convient à un client ou à un premier contact. Le registre décontracté, à un collègue qu'on côtoie chaque jour. Dans le doute, restez poli, avec des phrases courtes.",
+          "title": "CHOISIR UN TON",
+          "left": {
+            "title": "Formel",
+            "items": [
+              "Client, premier contact",
+              "Formule d'appel complète",
+              "Pas d'argot"
+            ]
+          },
+          "right": {
+            "title": "Décontracté",
+            "items": [
+              "Collègue que l'on connaît",
+              "Salutation brève",
+              "Mots simples"
+            ]
+          },
+          "beats": [
+            "formel",
+            "décontracté"
+          ]
+        },
+        {
+          "v": "points",
+          "src": "https://support.google.com/mail/answer/14355636",
+          "say": "Ajoutez encore une chose : les faits que l'IA ne peut pas deviner. Noms, dates, montants, et ce dont vous avez déjà convenu. Renseignez-les vous-même : un modèle ne peut pas les connaître.",
+          "title": "FAITS À FOURNIR",
+          "items": [
+            "Noms et fonctions",
+            "Dates et heures",
+            "Montants et chiffres",
+            "Ce qui a été convenu"
+          ],
+          "beats": [
+            "noms",
+            "dates"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Étape 2 : obtenir un brouillon",
+      "scenes": [
+        {
+          "v": "quote",
+          "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+          "say": "Étape deux : laissez l'IA écrire un premier jet. Considérez-le comme un brouillon : chaque phrase reste de votre responsabilité.",
+          "tag": "ÉTAPE 2",
+          "text": "Un brouillon, pas un texte final.",
+          "beats": [
+            "brouillon",
+            "chaque phrase"
+          ]
+        },
+        {
+          "v": "terminal",
+          "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+          "say": "Voici un brouillon qu'elle pourrait renvoyer, inventé lui aussi. Regardez bien. L'objet est correct. Mais il dit Bonjour Marc, alors que la collègue s'appelle Claire. Il parle d'une pièce jointe, et nous n'avons rien joint. Et il dit jeudi, alors que nous voulions vendredi.",
+          "title": "LE BROUILLON REÇU",
+          "nodes": [
+            "Mauvais prénom",
+            "Mauvais jour",
+            "Pas de fichier"
+          ],
+          "caption": "Poli, mais plein d'erreurs",
+          "beats": [
+            "Marc",
+            "jeudi",
+            "pièce jointe"
+          ],
+          "term": {
+            "title": "illustration",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Objet : Rapport mensuel"
+              },
+              {
+                "out": "Bonjour Marc,"
+              },
+              {
+                "out": "Merci d'envoyer le rapport avant jeudi."
+              },
+              {
+                "out": "Je joins le modèle du mois dernier."
+              },
+              {
+                "out": "Cordialement"
+              }
+            ]
+          }
+        },
+        {
+          "v": "stat",
+          "src": "https://support.google.com/mail/answer/14355636",
+          "say": "Trois erreurs en cinq lignes, et le texte reste parfaitement poli. C'est là le piège. Un ton fluide rend les erreurs faciles à manquer.",
+          "value": "3",
+          "label": "erreurs dans un brouillon de 5 lignes (exemple inventé)",
+          "beats": [
+            "trois",
+            "cinq"
+          ]
+        },
+        {
+          "v": "quote",
+          "src": "https://support.google.com/mail/answer/14355636",
+          "say": "La page d'aide de Google prévient que les fonctions Gemini peuvent proposer des informations inexactes ou inappropriées. Partez du principe que le brouillon peut être faux.",
+          "tag": "AVERTISSEMENT DE GOOGLE",
+          "text": "Peut proposer des informations inexactes.",
+          "beats": [
+            "inexactes",
+            "faux"
+          ]
+        },
+        {
+          "v": "compare",
+          "bad_left": false,
+          "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+          "say": "Les deux outils permettent d'orienter le brouillon. Gmail propose de le rendre plus formel, plus amical ou plus court, avec annuler et rétablir. Outlook permet de changer la longueur et le ton, ou de régénérer. Dans les deux cas, la dernière retouche vous revient. Les boutons changent ; contrôle fait en décembre 2026.",
+          "title": "DEUX PAGES D'AIDE",
+          "left": {
+            "title": "Page de Gmail",
+            "items": [
+              "Plus formel, amical, court",
+              "Annuler et rétablir",
+              "Voir les sources utilisées"
+            ]
+          },
+          "right": {
+            "title": "Page d'Outlook",
+            "items": [
+              "Changer longueur et ton",
+              "Régénérer le brouillon",
+              "Garder, puis modifier"
+            ]
+          },
+          "beats": [
+            "Gmail",
+            "Outlook"
+          ]
+        },
+        {
+          "v": "flow",
+          "src": "https://support.google.com/mail/answer/13955415",
+          "say": "Si le brouillon est à côté, ne le réécrivez pas tout de suite à la main. Demandez une seule modification à la fois : plus court, plus chaleureux, plus formel. Les petites demandes se comparent mieux.",
+          "title": "UNE MODIFICATION À LA FOIS",
+          "nodes": [
+            "Lire le brouillon",
+            "Demander un seul changement",
+            "Comparer les deux"
+          ],
+          "caption": "Petit, donc comparable",
+          "beats": [
+            "plus court",
+            "chaleureux"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Étape 3 : corriger et vérifier",
+      "scenes": [
+        {
+          "v": "quote",
+          "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+          "say": "L'étape trois est celle qui vous protège. Corrigez le texte et vérifiez trois choses avant d'envoyer : les noms, les faits et les pièces jointes.",
+          "tag": "ÉTAPE 3",
+          "text": "Noms. Faits. Pièces jointes.",
+          "beats": [
+            "noms",
+            "faits",
+            "pièces jointes"
+          ]
+        },
+        {
+          "v": "points",
+          "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+          "say": "Voici la liste de contrôle. Noms : le destinataire, l'orthographe, la fonction. Faits : dates, montants, engagements. Pièce jointe : le fichier est-il vraiment joint ? Ton : le diriez-vous à voix haute ?",
+          "title": "AVANT D'ENVOYER",
+          "items": [
+            "Noms : destinataire, orthographe",
+            "Faits : dates, argent, promesses",
+            "Pièce jointe : bien présente",
+            "Ton : le diriez-vous à voix haute"
+          ],
+          "beats": [
+            "Noms",
+            "joint"
+          ]
+        },
+        {
+          "v": "terminal",
+          "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+          "say": "Voici la version corrigée. Le prénom est Claire. Le jour est vendredi. Et le modèle est bien joint, ce que vous confirmez en cherchant le trombone, pas en vous fiant à la phrase.",
+          "title": "LA VERSION CORRIGÉE",
+          "nodes": [
+            "Prénom : Claire",
+            "Jour : vendredi",
+            "Fichier bien joint"
+          ],
+          "caption": "Corrigé et vérifié",
+          "beats": [
+            "Claire",
+            "vendredi",
+            "trombone"
+          ],
+          "term": {
+            "title": "illustration",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Objet : Rapport mensuel, à rendre vendredi"
+              },
+              {
+                "out": "Bonjour Claire,"
+              },
+              {
+                "out": "Peux-tu envoyer le rapport avant 17 h vendredi ?"
+              },
+              {
+                "out": "Le modèle du mois dernier est joint."
+              },
+              {
+                "out": "Merci !"
+              }
+            ]
+          }
+        },
+        {
+          "v": "flow",
+          "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+          "say": "Une habitude utile, et c'est notre propre suggestion : remplissez le destinataire en dernier. Relisez à voix haute, vérifiez les faits, joignez le fichier, puis ajoutez le destinataire. Ainsi, rien ne part par erreur.",
+          "title": "DESTINATAIRE EN DERNIER",
+          "nodes": [
+            "Relire à voix haute",
+            "Vérifier les faits",
+            "Joindre le fichier",
+            "Ajouter le destinataire"
+          ],
+          "caption": "Notre propre suggestion",
+          "beats": [
+            "à voix haute",
+            "destinataire"
+          ]
+        },
+        {
+          "v": "compare",
+          "bad_left": false,
+          "src": "https://support.google.com/mail/answer/13955415",
+          "say": "Qui fait quoi ? L'IA excelle pour la structure, les formules de politesse et la production rapide de plusieurs versions. Les noms, les faits, les décisions et la pièce jointe restent votre affaire.",
+          "title": "L'IA ET VOUS",
+          "left": {
+            "title": "L'IA fait bien",
+            "items": [
+              "Structure de l'e-mail",
+              "Formules polies",
+              "Versions rapides"
+            ]
+          },
+          "right": {
+            "title": "À vous de faire",
+            "items": [
+              "Noms et faits",
+              "Décisions, promesses",
+              "La pièce jointe"
+            ]
+          },
+          "beats": [
+            "structure",
+            "décisions"
+          ]
+        },
+        {
+          "v": "quote",
+          "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+          "say": "Une règle qui ne coûte rien : ne laissez jamais l'IA promettre à votre place. Si le brouillon dit que vous paierez, livrerez ou viendrez à telle date, c'est votre décision. Supprimez-le, ou confirmez-le vous-même.",
+          "tag": "PROMESSES",
+          "text": "Une promesse est la vôtre, pas celle de l'IA.",
+          "beats": [
+            "promettre",
+            "décision"
+          ]
+        },
+        {
+          "v": "points",
+          "src": "https://support.google.com/mail/answer/14355636",
+          "say": "Un conseil : après le brouillon, demandez à l'IA de lister chaque nom, date, chiffre et engagement de l'e-mail. Vous obtenez une liste à vérifier, mais c'est toujours à vous de la comparer à vos propres documents.",
+          "title": "CONSIGNE DE CONTRÔLE",
+          "items": [
+            "Lister chaque nom",
+            "Lister dates et chiffres",
+            "Lister chaque engagement",
+            "Comparer à vos documents"
+          ],
+          "beats": [
+            "lister",
+            "documents"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Gardez vos données privées",
+      "scenes": [
+        {
+          "v": "stat",
+          "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+          "say": "Pourquoi cette prudence ? La page d'aide d'OpenAI indique que, pour les offres grand public, votre contenu peut servir à entraîner ses modèles, et que vous pouvez refuser dans les réglages. Un e-mail est un contenu aussi.",
+          "value": "SAUF REFUS",
+          "label": "les offres grand public peuvent s'entraîner sur le contenu, sauf refus",
+          "beats": [
+            "entraîner",
+            "refuser"
+          ]
+        },
+        {
+          "v": "compare",
+          "bad_left": false,
+          "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+          "say": "La même page précise que les contenus des offres Business, Enterprise, Edu et de l'API sont exclus par défaut. Les règles varient : lisez la page de votre outil.",
+          "title": "PERSO OU PRO",
+          "left": {
+            "title": "Offres grand public",
+            "items": [
+              "Entraînement possible",
+              "Refus dans les réglages",
+              "Les retours font exception"
+            ]
+          },
+          "right": {
+            "title": "Offres professionnelles",
+            "items": [
+              "Exclues par défaut",
+              "Pas d'entraînement",
+              "Vérifiez votre offre"
+            ]
+          },
+          "beats": [
+            "offre",
+            "défaut"
+          ]
+        },
+        {
+          "v": "points",
+          "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+          "say": "Ce qui ne doit jamais entrer dans une consigne : mots de passe et codes, numéros d'identité ou bancaires, détails privés sur d'autres personnes, noms de clients et clauses de contrat.",
+          "title": "À NE PAS SAISIR",
+          "items": [
+            "Mots de passe et codes",
+            "Numéros d'identité, bancaires",
+            "Détails privés sur autrui",
+            "Noms de clients, contrats"
+          ],
+          "beats": [
+            "mots de passe",
+            "clients"
+          ]
+        },
+        {
+          "v": "terminal",
+          "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+          "say": "Utilisez plutôt des marqueurs. Écrivez au CLIENT au sujet d'une facture en retard, en laissant MONTANT et DATE vides. Quand le brouillon arrive, vous remplissez les blancs dans votre propre e-mail.",
+          "title": "DES MARQUEURS",
+          "nodes": [
+            "Des blancs",
+            "Un brouillon",
+            "Vous complétez"
+          ],
+          "caption": "Les vraies valeurs restent chez vous",
+          "beats": [
+            "CLIENT",
+            "MONTANT",
+            "DATE"
+          ],
+          "term": {
+            "title": "illustration",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Écris au [CLIENT] au sujet d'une facture en retard."
+              },
+              {
+                "out": "Contexte : [MONTANT] était dû le [DATE]."
+              },
+              {
+                "out": "But : demander le paiement, poliment."
+              },
+              {
+                "out": "Ton : ferme mais aimable."
+              }
+            ]
+          }
+        },
+        {
+          "v": "flow",
+          "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+          "say": "Dans le doute, consultez les règles de votre entreprise sur les outils d'IA. S'il n'y en a pas, utilisez des marqueurs, et considérez que tout ce que vous n'écririez pas sur une carte postale doit rester dehors.",
+          "title": "DANS LE DOUTE",
+          "nodes": [
+            "Voir les règles de l'entreprise",
+            "Utiliser des marqueurs",
+            "Compléter soi-même"
+          ],
+          "caption": "Le test de la carte postale",
+          "beats": [
+            "règles",
+            "carte postale"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Aller plus loin",
+      "scenes": [
+        {
+          "v": "quote",
+          "src": "https://support.google.com/mail/answer/13955415",
+          "layer": "expert",
+          "say": "D'après la page d'aide de Gmail, la fonction de rédaction peut puiser des détails dans vos autres e-mails et fichiers Drive, même sans demande, et un bouton montre les sources utilisées. Ouvrez-les et comparez.",
+          "tag": "PAGE GMAIL (PARAPHRASE)",
+          "text": "Les sources montrent ce qu'a utilisé le brouillon.",
+          "beats": [
+            "sources",
+            "comparez"
+          ]
+        },
+        {
+          "v": "points",
+          "src": "https://support.google.com/mail/answer/13955415",
+          "layer": "expert",
+          "say": "La politesse varie selon les langues. Certaines distinguent le tutoiement du vouvoiement, d'autres marquent le respect par le choix des mots ou des titres. C'est un conseil général.",
+          "title": "LE CONTRÔLE DU REGISTRE",
+          "items": [
+            "Demander : quel registre ?",
+            "Coller à la relation",
+            "Mail clé : un lecteur natif",
+            "Ne pas calquer une autre langue"
+          ],
+          "beats": [
+            "tutoiement",
+            "respect"
+          ]
+        },
+        {
+          "v": "flow",
+          "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+          "layer": "expert",
+          "say": "Pour répondre dans un fil, ne collez que les lignes utiles. Retirez signatures et numéros de téléphone. Demandez ensuite une réponse qui traite chaque question dans l'ordre.",
+          "title": "RÉPONDRE DANS UN FIL",
+          "nodes": [
+            "Coller le nécessaire",
+            "Ôter signatures, numéros",
+            "Répondre à chaque question"
+          ],
+          "caption": "Moins de données, moins de risque",
+          "beats": [
+            "signatures",
+            "chaque question"
+          ]
+        },
+        {
+          "v": "compare",
+          "bad_left": true,
+          "src": "https://support.google.com/mail/answer/13955415",
+          "layer": "expert",
+          "say": "Démontage de la consigne faible. Une seule ligne vague ne nomme ni destinataire, ni but, ni ton. La consigne précise nomme Claire, l'échéance de vendredi, un ton poli, et des marqueurs pour les données privées.",
+          "title": "AVANT ET APRÈS",
+          "left": {
+            "title": "Consigne faible",
+            "items": [
+              "Écris un mail sur le retard",
+              "Pas de destinataire",
+              "Pas de but"
+            ]
+          },
+          "right": {
+            "title": "Consigne meilleure",
+            "items": [
+              "À Claire, pour vendredi",
+              "Ton poli et court",
+              "Marqueurs pour les données privées"
+            ]
+          },
+          "beats": [
+            "vague",
+            "précise"
+          ]
+        },
+        {
+          "v": "quote",
+          "src": "https://support.google.com/mail/answer/14355636",
+          "layer": "expert",
+          "say": "Une limite à reconnaître. Une fenêtre de discussion ne voit pas votre boîte de réception. Même ceux qui la lisent peuvent choisir les mauvais détails.",
+          "tag": "UNE LIMITE",
+          "text": "Elle peut choisir les mauvais détails.",
+          "beats": [
+            "boîte de réception",
+            "mauvais"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Récap",
+      "scenes": [
+        {
+          "v": "points",
+          "src": "https://support.google.com/mail/answer/13955415",
+          "say": "En résumé. Donnez contexte, but et ton. Obtenez un brouillon et assumez chaque phrase. Vérifiez noms, faits et pièces jointes. Et gardez les données privées hors de la consigne.",
+          "title": "RÉCAP",
+          "items": [
+            "Contexte, but, ton",
+            "Brouillon : il est à vous",
+            "Noms, faits, pièce jointe",
+            "Données privées dehors"
+          ],
+          "beats": [
+            "contexte",
+            "noms"
+          ]
+        },
+        {
+          "v": "flow",
+          "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+          "say": "Retenez les trois contrôles. Le nom est-il juste ? Les faits sont-ils justes ? Le fichier est-il joint ? Si les trois sont bons, vous pouvez cliquer sur envoyer.",
+          "title": "LES TROIS CONTRÔLES",
+          "nodes": [
+            "Nom juste ?",
+            "Faits justes ?",
+            "Fichier joint ?"
+          ],
+          "caption": "Trois oui, puis on envoie",
+          "beats": [
+            "nom",
+            "fichier"
+          ]
+        },
+        {
+          "v": "points",
+          "src": "https://support.google.com/mail/answer/13955415",
+          "say": "Alors, ces trois erreurs dans l'e-mail de l'IA, les voyez-vous maintenant ? Essayez dès maintenant : écrivez une consigne pour un vrai e-mail, relisez le brouillon à voix haute, et corrigez un point avant d'envoyer.",
+          "title": "À ESSAYER MAINTENANT",
+          "items": [
+            "Une consigne pour un vrai mail",
+            "Marqueurs pour les données privées",
+            "Relire à voix haute",
+            "Corriger un point, puis envoyer"
+          ],
+          "beats": [
+            "envoyer",
+            "e-mail"
+          ]
+        }
+      ]
+    }
+  ],
+  "format": "teardown",
+  "value_types": [
+    "decision_framework",
+    "pitfalls",
+    "checklist",
+    "comparison_table",
+    "calculation"
+  ],
+  "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/13955415",
+      "verified": "2026-12-06",
+      "claim": "Gmail, aide à la rédaction : consigne précise, destinataire, mots de ton, options plus formel / amical / court, annuler et rétablir, sources"
+    },
+    {
+      "url": "https://support.google.com/mail/answer/14355636",
+      "verified": "2026-12-06",
+      "claim": "Gemini dans Gmail peut proposer des informations inexactes ou inappropriées"
+    },
+    {
+      "url": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+      "verified": "2026-12-06",
+      "claim": "Copilot dans Outlook : rédiger, changer longueur et ton, garder et modifier avant l'envoi"
+    },
+    {
+      "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+      "verified": "2026-12-06",
+      "claim": "Offres grand public : entraînement possible sauf refus ; offres professionnelles exclues par défaut"
+    }
+  ],
+  "native_review": false
+}

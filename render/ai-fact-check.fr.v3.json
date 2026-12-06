@@ -1,0 +1,207 @@
+{
+ "outro": {
+  "takeaway": "L'IA est sûre d'elle : à vous de vérifier.",
+  "action": "Ouvrez la source d'une affirmation.",
+  "next": "Comment écrire une consigne"
+ },
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉPISODE 13",
+ "title": "L'IA est sûre d'elle : a-t-elle raison ?",
+ "steps": [
+  "SÛRE",
+  "AFFAIRE",
+  "SOURCE",
+  "3 ÉTAPES"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "L'IA donne 3 faits.",
+    "Sont-ils vrais ?"
+   ],
+   "say": "L'IA a donné 3 faits. Sont-ils vrais ?",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "SOURCE",
+   "sub": "pas la promesse de l'IA",
+   "say": "Demandez une source, pas une promesse.",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "En 2023, un avocat a demandé à un chatbot si une affaire judiciaire était réelle. Il a répondu oui.",
+   "sub": "Tiré de la décision du tribunal",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+   "caption": "LA QUESTION",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Varghese est-elle une vraie affaire ?"
+     },
+     {
+      "out": "IA : oui, elle existe ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "5 000 $",
+   "label": "d'amende : les affaires n'existaient pas",
+   "sub": "Tribunal fédéral de New York, 22 juin 2023",
+   "say": "Les affaires n'existaient pas. Le tribunal a infligé 5 000 dollars d'amende aux avocats.",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "L'IA PEUT-ELLE CONFIRMER ?",
+   "sub": "Pas la même IA",
+   "say": "Qui peut donc confirmer ? Pas la même IA.",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 ÉTAPES",
+   "items": [
+    "Choisir 3 affirmations",
+    "Ouvrir la source",
+    "Comparer noms, dates, chiffres"
+   ],
+   "sub": "Étape 1",
+   "say": "Un : choisissez les trois affirmations qui comptent.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 ÉTAPES",
+   "items": [
+    "Choisir 3 affirmations",
+    "Ouvrir la source",
+    "Comparer noms, dates, chiffres"
+   ],
+   "sub": "Étape 2",
+   "say": "Deux : ouvrez la source primaire.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Trois : comparez chaque chiffre. Cas inventé : l'IA dit dix fois, la source dit deux fois plus.",
+   "sub": "Un exemple inventé",
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "caption": "FAUX : 10 FOIS OU 2 FOIS",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "IA (inventé) : 10 fois mieux"
+     },
+     {
+      "out": "Source : deux fois plus ✗"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "2 FOIS",
+   "label": "deux fois plus, selon la source",
+   "sub": "La page de l'étude",
+   "say": "La source dit deux fois plus.",
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 ÉTAPES",
+   "items": [
+    "Choisir 3 affirmations",
+    "Ouvrir la source",
+    "Comparer noms, dates, chiffres"
+   ],
+   "sub": "Étape 3",
+   "say": "Trois : comparez noms, dates et chiffres.",
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RÉCAP",
+   "items": [
+    "Choisir trois affirmations",
+    "Ouvrir la source",
+    "Tout comparer"
+   ],
+   "sub": "Récap",
+   "say": "En bref : choisir, ouvrir, comparer.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "À ESSAYER",
+   "hint": "Vérifiez une affirmation à sa source",
+   "sub": "Ensuite : les arnaques créées par IA",
+   "say": "Alors, ces 3 faits sont-ils vrais ? Ouvrez la source et voyez. Essayez sur une affirmation.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Guide de réduction des hallucinations : citations directes, retirer les affirmations non étayées, valider l'information critique"
+  },
+  {
+   "url": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "verified": "2026-12-06",
+   "claim": "Environ 500 étudiants, six leçons de 50 minutes, deux fois plus susceptibles de repérer des sites douteux"
+  },
+  {
+   "url": "https://cor.inquirygroup.org/",
+   "verified": "2026-12-06",
+   "claim": "Civic Online Reasoning est gratuit ; trois questions : qui est derrière, quelles preuves, que disent les autres sources"
+  },
+  {
+   "url": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+   "verified": "2026-12-06",
+   "claim": "Décision du 22 juin 2023 : l'avocat a demandé à un chatbot si une affaire était réelle ; amende de 5 000 dollars"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

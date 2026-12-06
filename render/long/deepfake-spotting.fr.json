@@ -1,0 +1,643 @@
+{
+  "outro": {
+    "takeaway": "Remontez à la source, cherchez l'image, cherchez une étiquette.",
+    "action": "Attendez dix minutes avant de partager un clip.",
+    "next": "Comment écrire une bonne consigne ?"
+  },
+  "lang": "fr",
+  "tts": "auto",
+  "series": "L'IA PAS À PAS",
+  "ep": "LONG 12",
+  "title": "Repérer les fausses images et vidéos : la source d'abord, les pixels en dernier",
+  "thumb": {
+    "line1": "AVANT DE PARTAGER :",
+    "line2": "EST-CE VRAI ?",
+    "badge": "?",
+    "tag": "SOURCE + ÉTIQUETTE"
+  },
+  "chapters": [
+    {
+      "title": "Introduction",
+      "intro": true,
+      "scenes": [
+        {
+          "v": "title",
+          "src": "https://support.google.com/websearch/answer/14177408",
+          "say": "Ce clip viral semble vrai. Mais qui l'a posté en premier ? Avant de le partager, quatre questions calmes suffisent. À la fin de cette vidéo, vous aurez une routine d'environ deux minutes.",
+          "lines": [
+            "QUI L'A POSTÉ",
+            "EN PREMIER ?"
+          ],
+          "tag": "EST-CE VRAI ?"
+        },
+        {
+          "v": "compare",
+          "bad_left": true,
+          "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+          "say": "Voici l'erreur classique. On fixe les pixels, on cherche un doigt bizarre, et on partage quand même. Une habitude plus sûre commence ailleurs : trouver la source, chercher l'image, et décider ensuite.",
+          "title": "DEUX RÉFLEXES",
+          "left": {
+            "title": "Réflexe risqué",
+            "items": [
+              "Juger sur les pixels",
+              "Partager aussitôt",
+              "Croire la légende"
+            ]
+          },
+          "right": {
+            "title": "Réflexe plus sûr",
+            "items": [
+              "Trouver la source",
+              "Chercher l'image",
+              "Attendre, puis partager"
+            ]
+          },
+          "beats": [
+            "pixels",
+            "source"
+          ]
+        },
+        {
+          "v": "points",
+          "src": "https://support.google.com/websearch/answer/14177408",
+          "say": "Nous utiliserons quatre questions. D'où vient-il ? Existe-t-il une copie plus ancienne ? Porte-t-il une étiquette de provenance ? Et peut-il attendre avant que je le partage ? Chacune a son petit exemple à essayer.",
+          "title": "4 QUESTIONS",
+          "items": [
+            "D'où vient-il ?",
+            "Une copie plus ancienne existe ?",
+            "Porte-t-il une étiquette ?",
+            "Peut-il attendre avant partage ?"
+          ],
+          "beats": [
+            "D'où",
+            "plus ancienne",
+            "étiquette"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Source et contexte",
+      "scenes": [
+        {
+          "v": "quote",
+          "src": "https://support.google.com/websearch/answer/14177408",
+          "say": "Question un : qui l'a posté en premier, et où ? Avant d'étudier le moindre pixel, remontez le clip vers le compte le plus ancien et la page la plus ancienne que vous trouvez.",
+          "tag": "QUESTION 1 : LA SOURCE",
+          "text": "Qui l'a posté en premier, et où ?",
+          "beats": [
+            "premier",
+            "plus ancien"
+          ]
+        },
+        {
+          "v": "flow",
+          "src": "https://support.google.com/websearch/answer/14177408",
+          "say": "Remontez pas à pas. Partez de la publication que vous avez vue. Regardez ensuite le compte qui l'a diffusée. Cherchez enfin des publications plus anciennes du même clip. Chaque étape est un simple clic, sans outil spécial, et chacune resserre la question.",
+          "title": "REMONTER À LA SOURCE",
+          "nodes": [
+            "La publication vue",
+            "Le compte derrière",
+            "Publications plus anciennes"
+          ],
+          "caption": "Remonter une étape à la fois",
+          "beats": [
+            "publication",
+            "compte",
+            "anciennes"
+          ]
+        },
+        {
+          "v": "points",
+          "src": "https://support.google.com/websearch/answer/14177408",
+          "say": "Posez trois questions de base à tout clip. Qui l'a filmé ? Quand a-t-il été filmé ? Et où, exactement ? Si une légende n'y répond pas, traitez-la comme une affirmation, pas comme un fait, et continuez de chercher.",
+          "title": "QUI, QUAND, OÙ",
+          "items": [
+            "Qui l'a filmé ?",
+            "Quand a-t-il été filmé ?",
+            "Où exactement ?",
+            "D'autres sources concordent ?"
+          ],
+          "beats": [
+            "Qui",
+            "Quand",
+            "où"
+          ]
+        },
+        {
+          "v": "terminal",
+          "src": "https://support.google.com/websearch/answer/14177408",
+          "say": "Voici un exemple inventé. Un clip prétend montrer une rue inondée en ce moment. Vous cherchez des copies plus anciennes et trouvez la même séquence publiée l'an dernier. La légende était fausse, et les pixels n'ont jamais compté.",
+          "title": "UN EXEMPLE INVENTÉ",
+          "nodes": [
+            "Lire l'affirmation",
+            "Trouver des copies anciennes",
+            "Comparer les dates"
+          ],
+          "caption": "Exemple supposé, pas un vrai clip",
+          "beats": [
+            "plus anciennes",
+            "l'an dernier"
+          ],
+          "term": {
+            "title": "illustration",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Affirmation : rue inondée, filmée ce jour"
+              },
+              {
+                "out": "Trouvé : le même clip publié l'an dernier"
+              },
+              {
+                "out": "Verdict : vieux clip, mauvaise date"
+              }
+            ]
+          }
+        },
+        {
+          "v": "compare",
+          "bad_left": false,
+          "src": "https://support.google.com/websearch/answer/14177408",
+          "say": "Une légende, ce ne sont que des mots collés à un clip. Mettez ce qu'elle dit à côté de ce que vous pouvez vraiment vérifier. Une date, un lieu et une cause sont des affirmations. Des copies plus anciennes, d'autres angles et la personne qui a filmé sont des preuves.",
+          "title": "LÉGENDE OU PREUVE",
+          "left": {
+            "title": "Ce que dit la légende",
+            "items": [
+              "Une date",
+              "Un lieu",
+              "Une cause"
+            ]
+          },
+          "right": {
+            "title": "Ce que vous pouvez vérifier",
+            "items": [
+              "Copies plus anciennes",
+              "Autres angles",
+              "Qui a filmé"
+            ]
+          },
+          "beats": [
+            "légende",
+            "preuves"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chercher l'image",
+      "scenes": [
+        {
+          "v": "quote",
+          "src": "https://www.ic3.gov/PSA/2023/PSA230605",
+          "say": "Question deux : pouvez-vous trouver cette image ailleurs ? Cherchez avec l'image elle-même, pas avec les mots qui l'entourent. Le FBI suggère aussi d'envisager les moteurs de recherche d'image inversée.",
+          "tag": "QUESTION 2 : TROUVER DES COPIES",
+          "text": "Cherchez avec l'image elle-même.",
+          "beats": [
+            "image",
+            "inversée"
+          ]
+        },
+        {
+          "v": "flow",
+          "src": "https://support.google.com/websearch/answer/1325808",
+          "say": "La page d'aide de Google liste des façons simples de s'y prendre sur ordinateur. Importer un fichier. Glisser l'image dans la barre de recherche. Ou coller l'adresse de l'image. Les trois mènent au même type de liste de résultats.",
+          "title": "RECHERCHE PAR IMAGE",
+          "nodes": [
+            "Importer un fichier",
+            "La glisser dedans",
+            "Coller son adresse"
+          ],
+          "caption": "Trois entrées sur ordinateur",
+          "beats": [
+            "Importer",
+            "Glisser",
+            "coller"
+          ]
+        },
+        {
+          "v": "terminal",
+          "src": "https://support.google.com/websearch/answer/1325808",
+          "say": "Lire les résultats, c'est un petit travail de détective. Cherchez la page la plus ancienne. Voyez si les pages suivantes reprennent la même légende. Si la page la plus ancienne est antérieure à l'affirmation, l'affirmation n'était pas la première.",
+          "title": "LIRE LES RÉSULTATS",
+          "nodes": [
+            "Trouver la plus ancienne",
+            "Comparer les légendes",
+            "Juger l'affirmation"
+          ],
+          "caption": "Exemple supposé, pas une vraie recherche",
+          "beats": [
+            "plus ancienne",
+            "antérieure"
+          ],
+          "term": {
+            "title": "illustration",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Page la plus ancienne : datée avant l'affirmation"
+              },
+              {
+                "out": "Pages suivantes : même légende recopiée"
+              },
+              {
+                "out": "Votre clip : pas l'original"
+              }
+            ]
+          }
+        },
+        {
+          "v": "compare",
+          "bad_left": false,
+          "src": "https://support.google.com/websearch/answer/14177408",
+          "say": "Google propose aussi À propos de cette image. Elle peut indiquer quand Google a pu voir l'image pour la première fois, ses premiers usages et la manière dont d'autres sites l'utilisent. Elle n'existe que dans certaines régions : un panneau absent est donc normal.",
+          "title": "DEUX AIDES",
+          "left": {
+            "title": "Recherche d'images",
+            "items": [
+              "Pages avec l'image",
+              "Images similaires",
+              "Correspondances visuelles"
+            ]
+          },
+          "right": {
+            "title": "À propos de cette image",
+            "items": [
+              "Date de première vue",
+              "Premiers usages",
+              "Comment elle a été faite"
+            ]
+          },
+          "beats": [
+            "première fois",
+            "premiers usages"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Étiquettes et provenance",
+      "scenes": [
+        {
+          "v": "quote",
+          "src": "https://c2pa.org/",
+          "say": "Question trois : le fichier porte-t-il une étiquette de provenance ? Certaines images et vidéos portent des Content Credentials, une norme de la C2PA. C'est un historique de l'origine d'un fichier et de ce qui lui est arrivé.",
+          "tag": "QUESTION 3 : L'ÉTIQUETTE",
+          "text": "Porte-t-il des Content Credentials ?",
+          "beats": [
+            "étiquette",
+            "Content Credentials"
+          ]
+        },
+        {
+          "v": "stat",
+          "src": "https://c2pa.org/",
+          "say": "Le site de la C2PA décrit les Content Credentials comme une étiquette nutritionnelle pour les contenus numériques. Une étiquette nutritionnelle ne dit pas si un aliment est bon. Elle dit ce qu'il contient, pour que vous décidiez vous-même.",
+          "value": "ÉTIQUETTE",
+          "label": "la C2PA compare les Content Credentials à une étiquette nutritionnelle",
+          "beats": [
+            "nutritionnelle",
+            "contient"
+          ]
+        },
+        {
+          "v": "flow",
+          "src": "https://c2pa.org/",
+          "say": "La C2PA parle d'une norme ouverte pour établir l'origine et les modifications d'un contenu numérique. Une étiquette peut donc montrer où un fichier est né, quelles modifications ont suivi, et si cet historique est toujours intact.",
+          "title": "CE QU'UNE ÉTIQUETTE ENREGISTRE",
+          "nodes": [
+            "Où il est né",
+            "Quelles modifications",
+            "Historique intact ?"
+          ],
+          "caption": "Origine, modifications, intégrité",
+          "beats": [
+            "origine",
+            "modifications",
+            "intact"
+          ]
+        },
+        {
+          "v": "points",
+          "src": "https://c2pa.org/",
+          "say": "Comment en vérifier une ? Allez sur le site officiel de la C2PA. Utilisez un outil qui lit les Content Credentials. Lisez l'historique affiché. Et regardez si l'enregistrement se dit intact. Si rien n'apparaît, ce n'est pas la fin de l'histoire.",
+          "title": "VÉRIFIER UNE ÉTIQUETTE",
+          "items": [
+            "Partir du site officiel de la C2PA",
+            "Un outil qui lit les credentials",
+            "Lire l'historique affiché",
+            "Vérifier que c'est intact"
+          ],
+          "beats": [
+            "officiel",
+            "historique"
+          ]
+        },
+        {
+          "v": "compare",
+          "bad_left": false,
+          "src": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf",
+          "say": "Soyons clairs sur ce que montre une étiquette valide. L'explicatif de la C2PA indique que la vérification contrôle que l'enregistrement est bien formé, non altéré, et émis par un signataire de confiance. Elle ne juge pas si les déclarations sont vraies.",
+          "title": "CE QU'ELLE CONTRÔLE",
+          "left": {
+            "title": "Une étiquette valide montre",
+            "items": [
+              "Un enregistrement bien formé",
+              "Aucune altération",
+              "Un signataire connu"
+            ]
+          },
+          "right": {
+            "title": "Elle ne dit pas",
+            "items": [
+              "Que les affirmations sont vraies",
+              "Que la légende colle",
+              "Que la désinformation est réglée"
+            ]
+          },
+          "beats": [
+            "bien formé",
+            "vraies"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Aller plus loin",
+      "scenes": [
+        {
+          "v": "stat",
+          "src": "https://c2pa.org/faq",
+          "layer": "expert",
+          "say": "Voici la limite qui compte le plus. La FAQ de la C2PA indique que les credentials sont généralement intégrés au fichier, mais qu'ils peuvent en être séparés. Les métadonnées peuvent être supprimées par accident ou volontairement.",
+          "value": "SÉPARÉS",
+          "label": "les credentials peuvent être retirés, par accident ou volontairement",
+          "beats": [
+            "séparés",
+            "supprimées"
+          ]
+        },
+        {
+          "v": "quote",
+          "src": "https://c2pa.org/faq",
+          "layer": "expert",
+          "say": "Que signifie alors une étiquette absente ? Notre lecture de cette FAQ : très peu de chose. Un fichier sans étiquette n'est pas prouvé faux, ni prouvé vrai. Il n'est simplement pas étiqueté.",
+          "tag": "NOTRE LECTURE",
+          "text": "Pas d'étiquette ne prouve rien, dans aucun sens.",
+          "beats": [
+            "absente",
+            "étiqueté"
+          ]
+        },
+        {
+          "v": "flow",
+          "src": "https://c2pa.org/faq",
+          "layer": "expert",
+          "say": "La FAQ décrit un chemin de retour. Les liaisons souples, comme les filigranes invisibles ou les empreintes, peuvent aider à retrouver un credential après sa suppression. La récupération peut aider, mais ne comptez pas dessus.",
+          "title": "RETROUVER UNE ÉTIQUETTE PERDUE",
+          "nodes": [
+            "Credential effacé",
+            "Filigrane ou empreinte",
+            "Historique retrouvé"
+          ],
+          "caption": "La récupération aide, pas toujours",
+          "beats": [
+            "suppression",
+            "récupération"
+          ]
+        },
+        {
+          "v": "quote",
+          "src": "https://support.google.com/websearch/answer/14177408",
+          "layer": "expert",
+          "say": "La page d'aide de Google ajoute elle-même une mise en garde. Les mentions de crédit et de type de source peuvent être modifiées avec des outils de génération et de retouche d'images. Même une étiquette dans À propos de cette image mérite donc une seconde source.",
+          "tag": "AIDE DE GOOGLE",
+          "text": "Les métadonnées peuvent être modifiées.",
+          "beats": [
+            "mise en garde",
+            "modifiées"
+          ]
+        },
+        {
+          "v": "points",
+          "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+          "layer": "expert",
+          "say": "Et les visages ? Le projet Detect Fakes du MIT énumère des indices. Le clignement des yeux paraît-il normal ? Le reflet sur les lunettes bouge-t-il correctement ? Les lèvres suivent-elles les mots ? Les ombres autour des yeux ont-elles du sens ?",
+          "title": "LES INDICES DU MIT SUR LES VISAGES",
+          "items": [
+            "Le clignement semble normal ?",
+            "Le reflet des lunettes bouge bien ?",
+            "Les lèvres suivent les mots ?",
+            "Les ombres des yeux plausibles ?"
+          ],
+          "beats": [
+            "clignement",
+            "reflet",
+            "lèvres"
+          ]
+        },
+        {
+          "v": "quote",
+          "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+          "layer": "expert",
+          "say": "Mais la même page est franche sur les limites. Elle affirme qu'il n'existe aucun signe unique qui trahisse un faux, et que les deepfakes de haute qualité ne sont pas faciles à discerner. Les indices sont des pistes, pas un test.",
+          "tag": "LA LIMITE DU MIT",
+          "text": "Il n'existe aucun signe infaillible.",
+          "beats": [
+            "franche",
+            "pistes"
+          ]
+        },
+        {
+          "v": "stat",
+          "src": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf",
+          "layer": "expert",
+          "say": "Voici le bilan honnête. Aucun outil de cette vidéo n'est certain. Chacun donne une piste, un indice ou un historique. L'explicatif de la C2PA dit lui-même que sa norme ne résout pas à elle seule la désinformation.",
+          "value": "PISTES",
+          "label": "aucun outil n'est certain : combinez-les",
+          "beats": [
+            "certain",
+            "désinformation"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Faire une pause avant de partager",
+      "scenes": [
+        {
+          "v": "stat",
+          "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+          "say": "Question quatre : cela peut-il attendre ? La vitesse aide un faux à se propager. Un clip qui remue de fortes émotions est justement celui à garder dix minutes, le temps des vérifications. Dix, c'est notre suggestion, pas une règle.",
+          "value": "10 MIN",
+          "label": "notre pause suggérée : une hypothèse, pas une règle",
+          "beats": [
+            "attendre",
+            "dix"
+          ]
+        },
+        {
+          "v": "flow",
+          "src": "https://support.google.com/websearch/answer/14177408",
+          "say": "Voici toute la routine, qui prend environ deux minutes. Remonter à la source. Chercher l'image. Chercher une étiquette. Puis décider, avec les trois indices sous les yeux plutôt qu'une simple impression. Les vérifications calmes valent mieux que les réactions rapides.",
+          "title": "LA ROUTINE DE 2 MINUTES",
+          "nodes": [
+            "Remonter à la source",
+            "Chercher l'image",
+            "Chercher une étiquette"
+          ],
+          "caption": "Puis décider",
+          "beats": [
+            "source",
+            "image",
+            "étiquette"
+          ]
+        },
+        {
+          "v": "compare",
+          "bad_left": false,
+          "src": "https://support.google.com/websearch/answer/14177408",
+          "say": "Quand partager, et quand s'abstenir ? Partagez quand la source est claire et que les copies anciennes concordent. Abstenez-vous quand il n'y a pas de source, qu'une copie plus ancienne apparaît, ou que seule une légende soutient le clip.",
+          "title": "PARTAGER OU S'ABSTENIR",
+          "left": {
+            "title": "Partagez quand",
+            "items": [
+              "La source est claire",
+              "Les copies anciennes concordent",
+              "L'étiquette est valide"
+            ]
+          },
+          "right": {
+            "title": "Abstenez-vous quand",
+            "items": [
+              "Il n'y a pas de source",
+              "Une copie plus ancienne apparaît",
+              "Seule une légende le soutient"
+            ]
+          },
+          "beats": [
+            "Partagez",
+            "Abstenez-vous"
+          ]
+        },
+        {
+          "v": "points",
+          "src": "https://www.ic3.gov/PSA/2023/PSA230605",
+          "say": "Vous n'avez pas à choisir entre partager et se taire. Demandez le lien d'origine. Envoyez le clip en privé à un ami qui connaît le sujet. Dites qu'il n'est pas encore vérifié. Signalez-le s'il peut nuire à une personne.",
+          "title": "AU LIEU DE PARTAGER",
+          "items": [
+            "Demander le lien d'origine",
+            "Demander en privé à un ami",
+            "Dire : pas encore vérifié",
+            "Signaler s'il nuit"
+          ],
+          "beats": [
+            "lien",
+            "en privé",
+            "vérifié"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Récap",
+      "scenes": [
+        {
+          "v": "points",
+          "src": "https://support.google.com/websearch/answer/14177408",
+          "say": "En résumé. Remontez à la source avant d'étudier les pixels. Cherchez avec l'image elle-même. Cherchez une étiquette de provenance, mais sachez que l'absence d'étiquette prouve peu. Et faites une pause avant de partager.",
+          "title": "RÉCAP",
+          "items": [
+            "D'abord la source",
+            "Chercher avec l'image",
+            "Chercher une étiquette",
+            "Une pause avant de partager"
+          ],
+          "beats": [
+            "source",
+            "étiquette"
+          ]
+        },
+        {
+          "v": "flow",
+          "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+          "say": "Retenez l'ordre, car l'ordre est l'astuce. D'abord le contexte, puis la recherche d'image, puis les étiquettes, et les indices visuels en dernier. Les pixels sont l'indice le plus faible : ils passent à la fin.",
+          "title": "L'ORDRE À SUIVRE",
+          "nodes": [
+            "Contexte et source",
+            "Recherche d'image et étiquettes",
+            "Indices visuels en dernier"
+          ],
+          "caption": "L'indice le plus faible vient en dernier",
+          "beats": [
+            "ordre",
+            "dernier"
+          ]
+        },
+        {
+          "v": "points",
+          "src": "https://support.google.com/websearch/answer/1325808",
+          "say": "Alors, qui a posté ce clip en premier ? Vous pouvez maintenant le découvrir, sans aucun talent particulier. Essayez dès maintenant : choisissez un clip que vous avez vu, cherchez-le avec son image, trouvez la copie la plus ancienne, et attendez avant de partager.",
+          "title": "À ESSAYER MAINTENANT",
+          "items": [
+            "Choisir un clip vu",
+            "Le chercher avec son image",
+            "Trouver la plus ancienne copie",
+            "Attendre avant de partager"
+          ],
+          "beats": [
+            "clip",
+            "plus ancienne"
+          ]
+        }
+      ]
+    }
+  ],
+  "format": "myth_vs_fact",
+  "value_types": [
+    "calculation",
+    "runnable_code",
+    "pitfalls",
+    "comparison_table",
+    "decision_framework"
+  ],
+  "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+  "sources": [
+    {
+      "url": "https://support.google.com/websearch/answer/14177408",
+      "verified": "2026-12-06",
+      "claim": "À propos de cette image : première apparition, premiers usages, comment l'image a été faite ou modifiée, métadonnées modifiables, disponible seulement dans certaines régions"
+    },
+    {
+      "url": "https://support.google.com/websearch/answer/1325808",
+      "verified": "2026-12-06",
+      "claim": "Recherche par image : importer, glisser, coller un lien, clic droit dans Chrome ; les résultats montrent les sites qui hébergent la même image ou des images similaires"
+    },
+    {
+      "url": "https://c2pa.org/",
+      "verified": "2026-12-06",
+      "claim": "C2PA : norme ouverte pour l'origine et les modifications ; les Content Credentials fonctionnent comme une étiquette nutritionnelle"
+    },
+    {
+      "url": "https://c2pa.org/faq",
+      "verified": "2026-12-06",
+      "claim": "FAQ de la C2PA : les credentials peuvent être séparés, les liaisons souples peuvent les retrouver, toute modification rompt le lien, pas d'attribution à des personnes dans la spécification de base"
+    },
+    {
+      "url": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf",
+      "verified": "2026-12-06",
+      "claim": "Explicatif de la C2PA : vérifie bien formé, non altéré, signataire de confiance ; aucun jugement de valeur ; pas une solution miracle contre la désinformation"
+    },
+    {
+      "url": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+      "verified": "2026-12-06",
+      "claim": "Detect Fakes du MIT Media Lab : aucun signe unique, huit indices, les faux de haute qualité sont difficiles à discerner"
+    },
+    {
+      "url": "https://www.ic3.gov/PSA/2023/PSA230605",
+      "verified": "2026-12-06",
+      "claim": "Avis du FBI : envisager les moteurs de recherche d'image inversée"
+    }
+  ],
+  "native_review": false
+}

@@ -1,0 +1,229 @@
+{
+ "outro": {
+  "takeaway": "Nommez les éléments, changez-en un à la fois.",
+  "action": "Changez seulement la lumière, puis comparez.",
+  "next": "Comment écrire une consigne"
+ },
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉPISODE 13",
+ "title": "Image d'IA brouillonne : changez une chose",
+ "steps": [
+  "IMAGE",
+  "ÉLÉMENTS",
+  "UN SEUL",
+  "RÈGLES"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Image d'IA brouillonne ?",
+    "1 habitude la corrige"
+   ],
+   "say": "Image d'IA brouillonne ? 1 habitude la corrige.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "UNE",
+   "sub": "seule retouche par essai",
+   "say": "L'erreur : tout changer. Changez une seule chose à la fois.",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "6",
+   "label": "éléments à nommer",
+   "sub": "notre liste",
+   "say": "Nommez 6 éléments.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Sujet, décor, style, lumière.",
+   "sub": "Une illustration",
+   "src": "https://aistudio.google.com/docs/image-generation",
+   "caption": "ÉLÉMENTS ÉTIQUETÉS",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Sujet : théière rouge"
+     },
+     {
+      "out": "Décor : table en bois"
+     },
+     {
+      "out": "Style : aquarelle"
+     },
+     {
+      "out": "Lumière : fenêtre, douce"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "CHANGER QUOI ?",
+   "sub": "Un seul élément",
+   "say": "L'image n'est pas bonne. Que changez-vous ?",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "1",
+   "label": "élément par essai",
+   "sub": "selon le guide officiel",
+   "say": "Changez 1 élément, puis comparez.",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Changez seulement la lumière, et voyez l'effet.",
+   "sub": "Une illustration",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "caption": "SEULEMENT LA LUMIÈRE",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Lumière : fenêtre douce, le matin"
+     },
+     {
+      "out": "seule la lumière a changé  ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 RÈGLES",
+   "items": [
+    "Nommer sujet et décor",
+    "Ajouter style, lumière, caméra",
+    "Un élément par essai"
+   ],
+   "sub": "Règle 1",
+   "say": "Un : nommez le sujet et le décor.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 RÈGLES",
+   "items": [
+    "Nommer sujet et décor",
+    "Ajouter style, lumière, caméra",
+    "Un élément par essai"
+   ],
+   "sub": "Règle 2",
+   "say": "Deux : ajoutez le style et la lumière.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Dites ce que vous voulez : une rue vide, pas sans voitures.",
+   "sub": "Une illustration",
+   "src": "https://aistudio.google.com/docs/image-generation",
+   "caption": "DIRE LE POSITIF",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Au lieu de : sans voitures"
+     },
+     {
+      "out": "Dites : une rue vide et calme  ✓"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 RÈGLES",
+   "items": [
+    "Nommer sujet et décor",
+    "Ajouter style, lumière, caméra",
+    "Un élément par essai"
+   ],
+   "sub": "Règle 3",
+   "say": "Trois : changez un élément par essai.",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RÉCAP",
+   "items": [
+    "Nommer les éléments",
+    "Dire le positif",
+    "Changer un élément"
+   ],
+   "sub": "Récap",
+   "say": "En bref : nommez, dites le positif, changez un seul élément.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "À ESSAYER",
+   "hint": "Changez seulement la lumière, puis comparez",
+   "sub": "Ensuite : écrire une consigne",
+   "say": "Image d'IA brouillonne ? Essayez ceci : changer uniquement la lumière.",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+  }
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://aistudio.google.com/docs/image-generation",
+   "verified": "2026-12-06",
+   "claim": "Modèle photoréaliste, formulation positive, itérer"
+  },
+  {
+   "url": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "verified": "2026-12-06",
+   "claim": "Un seul changement par retouche ; énoncer les exclusions"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/image-generation",
+   "verified": "2026-12-06",
+   "claim": "Limites : texte, cohérence, composition"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

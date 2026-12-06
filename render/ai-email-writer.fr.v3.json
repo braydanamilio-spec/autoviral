@@ -1,0 +1,205 @@
+{
+ "outro": {
+  "takeaway": "Prénom, date, fichier : vérifiez avant d'envoyer.",
+  "action": "Vérifiez 3 points avant d'envoyer.",
+  "next": "Comment écrire une consigne"
+ },
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉPISODE 13",
+ "title": "L'IA a écrit l'e-mail : on l'envoie ?",
+ "steps": [
+  "ÉCRIRE",
+  "BROUILLON",
+  "CONTRÔLE",
+  "ENVOI"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "3 erreurs, 1 e-mail.",
+    "Les trouvez-vous ?"
+   ],
+   "say": "3 erreurs dans 1 e-mail. Les trouvez-vous ?",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "VÉRIFIEZ",
+   "sub": "avant d'envoyer",
+   "say": "N'envoyez pas encore. Vérifiez d'abord.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "3",
+   "label": "points à vérifier",
+   "sub": "avant d'envoyer",
+   "say": "Trois points à vérifier, pas plus.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Un brouillon inventé. La collègue est Claire et l'échéance est vendredi, pourtant le brouillon se trompe.",
+   "sub": "Une illustration",
+   "src": "https://support.google.com/mail/answer/14355636",
+   "caption": "BROUILLON ERRONÉ",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Bonjour Marc,"
+     },
+     {
+      "out": "À envoyer pour jeudi."
+     },
+     {
+      "out": "Modèle joint."
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "BON PRÉNOM ?",
+   "sub": "Vérifiez l'orthographe",
+   "say": "Un : le prénom est-il juste ?",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 1,
+   "title": "3 CONTRÔLES",
+   "items": [
+    "Le prénom est juste",
+    "Date et montant justes",
+    "Le fichier est joint"
+   ],
+   "sub": "Contrôle 1",
+   "say": "Le prénom doit être Claire, pas Marc.",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 2,
+   "title": "3 CONTRÔLES",
+   "items": [
+    "Le prénom est juste",
+    "Date et montant justes",
+    "Le fichier est joint"
+   ],
+   "sub": "Contrôle 2",
+   "say": "Deux : la date et le montant sont-ils justes ?",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Trois : cherchez le trombone, pas la phrase.",
+   "sub": "Une illustration",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "caption": "LE FICHIER EST RÉEL",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Modèle joint."
+     },
+     {
+      "out": "trombone : oui"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 CONTRÔLES",
+   "items": [
+    "Le prénom est juste",
+    "Date et montant justes",
+    "Le fichier est joint"
+   ],
+   "sub": "Contrôle 3",
+   "say": "Trois : le fichier est-il vraiment joint ?",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "layer": "expert"
+  },
+  {
+   "v": "stamp",
+   "step": 3,
+   "word": "[CLIENT]",
+   "sub": "des marqueurs",
+   "say": "Et ne collez jamais de données privées. Utilisez des marqueurs.",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RÉCAP",
+   "items": [
+    "Contexte, but, ton",
+    "Un brouillon reste un brouillon",
+    "Prénom, date, fichier"
+   ],
+   "sub": "Récap",
+   "say": "En bref : donnez le contexte, vérifiez prénom, date et fichier.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "À ESSAYER",
+   "hint": "Vérifiez 3 points avant d'envoyer",
+   "sub": "Ensuite : écrire une consigne",
+   "say": "Alors, voyez-vous les trois erreurs maintenant ? Essayez ceci : vérifiez trois points.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  }
+ ],
+ "format": "teardown",
+ "value_types": [
+  "calculation",
+  "checklist",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://support.google.com/mail/answer/14355636",
+   "verified": "2026-12-06",
+   "claim": "Gemini dans Gmail peut proposer des informations inexactes"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "verified": "2026-12-06",
+   "claim": "Copilot dans Outlook : relire et modifier le brouillon avant l'envoi"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "Offres grand public : entraînement possible sauf refus"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

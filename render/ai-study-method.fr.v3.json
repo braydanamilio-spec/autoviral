@@ -1,0 +1,205 @@
+{
+ "outro": {
+  "takeaway": "Essayez d'abord, puis demandez à l'IA.",
+  "action": "Essayez un exercice avant de demander.",
+  "next": "Comment écrire une consigne"
+ },
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉPISODE 13",
+ "title": "Étudier avec l'IA : essayer d'abord",
+ "steps": [
+  "ESSAI",
+  "INDICE",
+  "LIVRE",
+  "RÉCAP"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Entraînement +48 %.",
+    "Examen −17 % ?"
+   ],
+   "say": "Entraînement en hausse de 48 %, examen en baisse de 17. Pourquoi ?",
+   "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "D'ABORD ESSAYER",
+   "sub": "puis demander à l'IA",
+   "say": "La solution : essayer d'abord, demander ensuite.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "17 %",
+   "label": "de moins à l'examen, groupe du chatbot simple",
+   "sub": "essai publié en 2025",
+   "say": "Dans un essai, les utilisateurs du chatbot simple ont eu 17 % de moins à l'examen.",
+   "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Écrivez votre essai, dites où vous bloquez, demandez un indice, pas la réponse.",
+   "sub": "Une illustration",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "caption": "ESSAI, PUIS INDICE",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "J'ai essayé l'étape 2. Je bloque à l'étape 3."
+     },
+     {
+      "out": "Donne-moi un indice, pas la réponse."
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "MAUVAISE PISTE ?",
+   "sub": "Est-ce utile quand même ?",
+   "say": "Une mauvaise piste aide-t-elle quand même ?",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "stamp",
+   "step": 2,
+   "word": "OUI",
+   "sub": "si la bonne réponse suit",
+   "say": "Oui. Si la bonne réponse suit, un essai raté aide autant qu'un essai réussi.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 ÉTAPES",
+   "items": [
+    "Essayer d'abord",
+    "L'IA vous interroge",
+    "Vérifier le manuel"
+   ],
+   "sub": "Étape 1",
+   "say": "Un : essayez d'abord.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 ÉTAPES",
+   "items": [
+    "Essayer d'abord",
+    "L'IA vous interroge",
+    "Vérifier le manuel"
+   ],
+   "sub": "Étape 2",
+   "say": "Deux : demandez à l'IA de vous interroger.",
+   "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Demandez une question à la fois, et qu'elle attende votre réponse.",
+   "sub": "Une illustration",
+   "src": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "caption": "INTERROGE-MOI",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Interroge-moi sur le chapitre 4. Une question à la fois."
+     },
+     {
+      "out": "Attends d'abord ma réponse."
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 ÉTAPES",
+   "items": [
+    "Essayer d'abord",
+    "L'IA vous interroge",
+    "Vérifier le manuel"
+   ],
+   "sub": "Étape 3",
+   "say": "Trois : vérifiez les réponses dans votre manuel.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RÉCAP",
+   "items": [
+    "Essayer, puis demander",
+    "Se faire interroger",
+    "Vérifier dans le livre"
+   ],
+   "sub": "Récap",
+   "say": "En bref : essayez d'abord, faites-vous interroger, vérifiez le livre.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "À ESSAYER",
+   "hint": "Essayez un exercice avant de demander à l'IA",
+   "sub": "Ensuite : écrire une consigne",
+   "say": "Alors, entraînement en hausse de 48 %, examen en baisse de 17 ? Pas vous. Essayez d'abord un exercice.",
+   "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+  }
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
+   "verified": "2026-12-06",
+   "claim": "Le groupe du chatbot simple a eu 17 % de moins à l'examen sans aide"
+  },
+  {
+   "url": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "verified": "2026-12-06",
+   "claim": "Un essai raté suivi de la réponse aidait comme un essai réussi"
+  },
+  {
+   "url": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "verified": "2026-12-06",
+   "claim": "Le rappel : retrouver sans regarder, puis vérifier"
+  },
+  {
+   "url": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+   "verified": "2026-12-06",
+   "claim": "S'interroger, expliquer à voix haute, étaler l'étude sur plusieurs jours"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

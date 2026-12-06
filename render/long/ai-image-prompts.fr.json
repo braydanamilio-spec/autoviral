@@ -1,0 +1,775 @@
+{
+  "outro": {
+    "takeaway": "Nommez six éléments, puis ne changez qu'un élément par essai.",
+    "action": "Écrivez six lignes étiquetées, changez un élément, comparez.",
+    "next": "Comment écrire une bonne consigne ?"
+  },
+  "lang": "fr",
+  "tts": "auto",
+  "series": "L'IA PAS À PAS",
+  "ep": "LONG 12",
+  "title": "Prompts d'images IA qui marchent : changez une chose à la fois",
+  "thumb": {
+    "line1": "PROMPTS D'IMAGES :",
+    "line2": "IMAGE BROUILLONNE ?",
+    "badge": "!",
+    "tag": "UNE SEULE CHOSE"
+  },
+  "chapters": [
+    {
+      "title": "Introduction",
+      "intro": true,
+      "scenes": [
+        {
+          "v": "title",
+          "src": "https://aistudio.google.com/docs/image-generation",
+          "say": "Pourquoi votre image d'IA est-elle brouillonne ? Six éléments et un seul changement à la fois peuvent régler le problème. Regardez la vidéo en entier, et vous saurez le faire vous-même.",
+          "lines": [
+            "IMAGE BROUILLONNE ?",
+            "UNE SEULE CHOSE À LA FOIS"
+          ],
+          "tag": "PROMPTS D'IMAGES IA"
+        },
+        {
+          "v": "compare",
+          "bad_left": true,
+          "src": "https://aistudio.google.com/docs/image-generation",
+          "say": "Voici la cause habituelle. Une consigne floue laisse tous les choix à l'outil. Une consigne précise nomme le sujet, le lieu et la lumière, et vous gardez la main sur le résultat.",
+          "title": "DEUX CONSIGNES",
+          "left": {
+            "title": "Consigne floue",
+            "items": [
+              "Une courte phrase",
+              "L'outil choisit tout",
+              "Difficile à corriger"
+            ]
+          },
+          "right": {
+            "title": "Consigne précise",
+            "items": [
+              "Sujet nommé",
+              "Décor et lumière",
+              "Facile à ajuster"
+            ]
+          },
+          "beats": [
+            "floue",
+            "précise"
+          ]
+        },
+        {
+          "v": "points",
+          "src": "https://aistudio.google.com/docs/image-generation",
+          "say": "Nous utiliserons six éléments. Le sujet, le décor, le style, la lumière, la composition, et ce qu'il faut éviter. Ensuite, nous ne changeons qu'un élément par essai, pour voir ce que chacun fait vraiment. Chaque élément a un court exemple.",
+          "title": "6 ÉLÉMENTS D'UNE CONSIGNE",
+          "items": [
+            "Sujet",
+            "Décor",
+            "Style",
+            "Lumière",
+            "Composition et exclusions"
+          ],
+          "beats": [
+            "sujet",
+            "décor",
+            "lumière"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Sujet et décor",
+      "scenes": [
+        {
+          "v": "quote",
+          "src": "https://aistudio.google.com/docs/image-generation",
+          "say": "Premier élément : le sujet. Dites ce que c'est, avec de vrais détails. Notre exemple fil rouge est un objet inventé : une théière rouge au bec ébréché. Pas une personne, juste une théière.",
+          "tag": "ÉLÉMENT 1 : LE SUJET",
+          "text": "Une théière rouge au bec ébréché.",
+          "beats": [
+            "sujet",
+            "détails",
+            "théière"
+          ]
+        },
+        {
+          "v": "terminal",
+          "src": "https://aistudio.google.com/docs/image-generation",
+          "say": "Ajoutez ensuite le décor. Où se trouve-t-il, et qu'y a-t-il autour ? La page de Google donne un modèle : une photo photoréaliste d'un sujet dans un décor. Notre théière est posée sur une table en bois, près d'une fenêtre.",
+          "title": "SUJET + DÉCOR",
+          "nodes": [
+            "Sujet",
+            "Décor",
+            "Type de prise de vue"
+          ],
+          "caption": "Modèle tiré de la page de Google",
+          "beats": [
+            "décor",
+            "modèle",
+            "table en bois"
+          ],
+          "term": {
+            "title": "illustration",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Un gros plan photoréaliste d'une théière rouge au bec ébréché,"
+              },
+              {
+                "out": "posée sur une table en bois près d'une fenêtre."
+              }
+            ]
+          }
+        },
+        {
+          "v": "flow",
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+          "say": "Ajoutez ensuite le but. Le contexte et l'intention font partie des six pratiques de Google : expliquez à quoi sert l'image. Une photo de produit, une affiche et un schéma demandent chacun des choix différents.",
+          "title": "DIRE À QUOI ÇA SERT",
+          "nodes": [
+            "Dire le sujet",
+            "Dire le lieu",
+            "Dire le but"
+          ],
+          "caption": "Photo de produit, affiche, schéma",
+          "beats": [
+            "image",
+            "but"
+          ]
+        },
+        {
+          "v": "points",
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+          "say": "Pour l'instant, quatre choses à nommer. Ce que c'est, les détails clés, où cela se trouve, et à quoi cela sert. Écrivez-les avec des mots simples, comme si vous briefiez un photographe.",
+          "title": "QUOI NOMMER",
+          "items": [
+            "Ce que c'est",
+            "Détails clés",
+            "Où cela se trouve",
+            "À quoi cela sert"
+          ],
+          "beats": [
+            "Ce que c'est",
+            "où",
+            "photographe"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Style, lumière, caméra",
+      "scenes": [
+        {
+          "v": "quote",
+          "src": "https://aistudio.google.com/docs/image-generation",
+          "say": "Troisième élément : le style. Une photo, une aquarelle, un vecteur à plat, un croquis au crayon ? Choisissez d'abord un seul style, puis testez des mélanges plus tard. Nommez-le en quelques mots simples.",
+          "tag": "ÉLÉMENT 3 : LE STYLE",
+          "text": "Illustration à l'aquarelle, bords doux, couleurs pâles.",
+          "beats": [
+            "photo",
+            "aquarelle",
+            "un seul style"
+          ]
+        },
+        {
+          "v": "compare",
+          "bad_left": true,
+          "src": "https://aistudio.google.com/docs/image-generation",
+          "say": "Comparez les mots de style flous et les mots nommés. Joli, cool et artistique ne disent presque rien. Aquarelle, bords doux et couleurs pâles évoquent chacun un rendu que vous pouvez vérifier.",
+          "title": "MOTS DE STYLE",
+          "left": {
+            "title": "Mots flous",
+            "items": [
+              "joli",
+              "cool",
+              "artistique"
+            ]
+          },
+          "right": {
+            "title": "Mots nommés",
+            "items": [
+              "aquarelle",
+              "bords doux",
+              "couleurs pâles"
+            ]
+          },
+          "beats": [
+            "joli",
+            "aquarelle"
+          ]
+        },
+        {
+          "v": "points",
+          "src": "https://aistudio.google.com/docs/image-generation",
+          "say": "Quatrième élément : la lumière. Le modèle de Google prévoit une place pour elle : une description de l'éclairage. Essayez la lumière douce d'une fenêtre le matin, ou une lampe chaude le soir. La lumière change vite l'ambiance.",
+          "title": "ÉLÉMENT 4 : L'ÉCLAIRAGE",
+          "items": [
+            "Lumière douce de fenêtre, le matin",
+            "Soleil dur de midi",
+            "Lampe chaude, le soir",
+            "Néon froid au crépuscule"
+          ],
+          "beats": [
+            "lumière",
+            "matin",
+            "lampe"
+          ]
+        },
+        {
+          "v": "terminal",
+          "src": "https://aistudio.google.com/docs/image-generation",
+          "say": "Cinquième élément : composition et caméra. Google conseille d'employer le langage de la photo et du cinéma. Une prise de vue sous un certain angle, avec un type d'objectif. Le grand-angle et le macro en sont deux exemples.",
+          "title": "ÉLÉMENT 5 : LA CAMÉRA",
+          "nodes": [
+            "Angle",
+            "Objectif",
+            "Distance"
+          ],
+          "caption": "Des mots de photographe",
+          "beats": [
+            "angle",
+            "objectif",
+            "macro"
+          ],
+          "term": {
+            "title": "illustration",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Prise de vue en contre-plongée, objectif grand-angle"
+              },
+              {
+                "out": "ou : plan macro, très gros plan"
+              }
+            ]
+          }
+        },
+        {
+          "v": "stat",
+          "src": "https://aistudio.google.com/docs/image-generation",
+          "say": "La page de Google énumère 6 bonnes pratiques : être très précis, donner le contexte, itérer, avancer pas à pas, décrire les choses de façon positive et contrôler la caméra. Cette vidéo en suit la plupart.",
+          "value": "6",
+          "label": "bonnes pratiques sur la page images de Google",
+          "beats": [
+            "6",
+            "précis",
+            "caméra"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Ce qu'il faut éviter, et les limites",
+      "scenes": [
+        {
+          "v": "compare",
+          "bad_left": true,
+          "src": "https://aistudio.google.com/docs/image-generation",
+          "say": "Sixième élément : ce qu'il faut éviter, avec un piège. Google conseille de décrire la scène de façon positive. Plutôt que de dire sans voitures, décrivez une rue vide et calme.",
+          "title": "NON OU OUI",
+          "left": {
+            "title": "Dire ce qu'on ne veut pas",
+            "items": [
+              "Sans voitures",
+              "Sans personnes",
+              "Sans texte"
+            ]
+          },
+          "right": {
+            "title": "Décrire ce qu'on veut",
+            "items": [
+              "Une rue vide et calme",
+              "Seulement la théière",
+              "Un mur uni et nu"
+            ]
+          },
+          "beats": [
+            "piège",
+            "sans voitures",
+            "vide"
+          ]
+        },
+        {
+          "v": "quote",
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+          "say": "Le guide de prompts d'OpenAI prend une autre voie pour certains points. Il recommande d'énoncer les exclusions, comme le texte, les logos ou les filigranes indésirables. Les deux marchent donc : d'abord des scènes positives, puis une courte ligne d'exclusions pour le reste.",
+          "tag": "GUIDE DE PROMPTS D'OPENAI",
+          "text": "Énoncez les exclusions : texte, logos, filigranes indésirables.",
+          "beats": [
+            "exclusions",
+            "logos",
+            "filigranes"
+          ]
+        },
+        {
+          "v": "terminal",
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+          "say": "Voici la consigne complète, écrite en parties étiquetées. Le guide d'OpenAI suggère scène, sujet, détails et contraintes dans des sections étiquetées. Une ligne par élément, c'est une seule ligne à modifier ensuite.",
+          "title": "LA CONSIGNE COMPLÈTE",
+          "nodes": [
+            "Parties étiquetées",
+            "Une ligne chacune",
+            "Facile à modifier"
+          ],
+          "caption": "Sections étiquetées, comme dans le guide d'OpenAI",
+          "beats": [
+            "étiquetées",
+            "une ligne",
+            "modifier"
+          ],
+          "term": {
+            "title": "illustration",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Sujet : théière rouge, bec ébréché"
+              },
+              {
+                "out": "Décor : table en bois près d'une fenêtre"
+              },
+              {
+                "out": "Style : aquarelle, bords doux, couleurs pâles"
+              },
+              {
+                "out": "Lumière : lumière douce de fenêtre, le matin"
+              },
+              {
+                "out": "Caméra : gros plan, légère contre-plongée"
+              },
+              {
+                "out": "À éviter : texte superflu, logos, filigranes"
+              }
+            ]
+          }
+        },
+        {
+          "v": "quote",
+          "src": "https://developers.openai.com/api/docs/guides/image-generation",
+          "say": "Le texte dans les images est une limite connue. Le guide images d'OpenAI indique que le modèle peut encore avoir du mal avec le placement précis et la netteté du texte. Considérez tout mot dans l'image comme à lire et à contrôler.",
+          "tag": "GUIDE IMAGES D'OPENAI : LIMITES",
+          "text": "Peut encore avoir du mal avec le placement et la netteté du texte.",
+          "beats": [
+            "texte",
+            "placement",
+            "contrôler"
+          ]
+        },
+        {
+          "v": "flow",
+          "src": "https://aistudio.google.com/docs/image-generation",
+          "say": "La page de Google donne une astuce. Générez d'abord le texte, puis demandez une image avec ce texte. Écrivez les mots, vérifiez vous-même l'orthographe, et seulement ensuite demandez l'image.",
+          "title": "L'ASTUCE TEXTE DE GOOGLE",
+          "nodes": [
+            "Écrire les mots d'abord",
+            "Vérifier l'orthographe",
+            "Demander l'image"
+          ],
+          "caption": "Générer le texte, puis l'image",
+          "beats": [
+            "d'abord",
+            "orthographe",
+            "image"
+          ]
+        },
+        {
+          "v": "points",
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+          "say": "Le guide d'OpenAI ajoute trois habitudes. Mettez les mots exigés entre guillemets. Décrivez leur position et leur typographie. Et demandez-les une seule fois, clairement, pour que le texte ne soit pas répété.",
+          "title": "3 HABITUDES POUR LE TEXTE",
+          "items": [
+            "Mots entre guillemets",
+            "Position sur l'image",
+            "Police, décrite en mots"
+          ],
+          "beats": [
+            "guillemets",
+            "position",
+            "une seule fois"
+          ]
+        },
+        {
+          "v": "points",
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+          "say": "Et les mains ? Elles inquiètent beaucoup, mais dans les pages que nous avons lues, nous n'avons trouvé ni règle ni solution pour les mains. Nous n'affirmons donc rien. Regardez chaque image de près, et décrivez ce que font les mains.",
+          "title": "LES MAINS : SOYONS HONNÊTES",
+          "items": [
+            "Aucune règle sur les mains dans nos pages",
+            "Donc aucune affirmation",
+            "Regarder chaque image de près",
+            "Dire ce que font les mains"
+          ],
+          "beats": [
+            "mains",
+            "affirmons",
+            "Regardez"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Un changement à la fois",
+      "scenes": [
+        {
+          "v": "quote",
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+          "say": "Voici l'habitude centrale. Itérez en ne changeant qu'une chose à la fois. Le guide d'OpenAI dit de demander un seul changement et de répéter les détails à conserver. Comparez les résultats avant d'en ajouter d'autres.",
+          "tag": "GUIDE DE PROMPTS D'OPENAI",
+          "text": "Demandez un seul changement, et répétez les détails à conserver.",
+          "beats": [
+            "un seul changement",
+            "conserver",
+            "Comparez"
+          ]
+        },
+        {
+          "v": "terminal",
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+          "say": "Voici une échelle, avec des essais inventés. L'essai un est simple. L'essai deux ajoute le gros plan. L'essai trois ajoute la lumière. L'essai quatre ajoute le style. Chaque essai ne change qu'un seul élément.",
+          "title": "UNE ÉCHELLE DE CONSIGNES",
+          "nodes": [
+            "Partir court",
+            "Ajouter un élément",
+            "Comparer"
+          ],
+          "caption": "Illustration, pas un vrai résultat",
+          "beats": [
+            "simple",
+            "lumière",
+            "style"
+          ],
+          "term": {
+            "title": "illustration",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Essai 1 : théière rouge sur une table"
+              },
+              {
+                "out": "Essai 2 : + bec ébréché, gros plan"
+              },
+              {
+                "out": "Essai 3 : + lumière douce de fenêtre, le matin"
+              },
+              {
+                "out": "Essai 4 : + aquarelle, couleurs pâles"
+              }
+            ]
+          }
+        },
+        {
+          "v": "stat",
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+          "say": "Pourquoi un seul changement par essai ? Si vous modifiez trois choses et que l'image s'améliore, impossible de savoir laquelle a aidé. Un seul changement donne une seule cause claire.",
+          "value": "1",
+          "label": "changement par essai, pour connaître la cause",
+          "beats": [
+            "seul changement",
+            "trois",
+            "cause"
+          ]
+        },
+        {
+          "v": "compare",
+          "bad_left": true,
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+          "say": "Comparez les deux habitudes. Réécrire toute la consigne fait perdre ce qui était bien. Changer un seul élément le conserve, et montre la cause et l'effet. Quand les résultats dérivent, rappelez les contraintes qui doivent rester.",
+          "title": "CORRIGER UNE CHOSE",
+          "left": {
+            "title": "Tout changer d'un coup",
+            "items": [
+              "Réécrire toute la consigne",
+              "Impossible de savoir ce qui a aidé",
+              "On perd ce qui était bien"
+            ]
+          },
+          "right": {
+            "title": "Changer un seul élément",
+            "items": [
+              "Une retouche par essai",
+              "Cause et effet clairs",
+              "On garde le bon"
+            ]
+          },
+          "beats": [
+            "Réécrire",
+            "un seul élément",
+            "dérivent"
+          ]
+        },
+        {
+          "v": "quote",
+          "src": "https://aistudio.google.com/docs/image-generation",
+          "say": "Google le dit aussi : n'attendez pas une image parfaite du premier coup. Quelques tours sont normaux, ce n'est pas le signe d'une mauvaise consigne. Si votre outil a un mode brouillon rapide, servez-vous-en pendant l'exploration.",
+          "tag": "GUIDE IMAGES DE GOOGLE",
+          "text": "N'attendez pas une image parfaite du premier coup.",
+          "beats": [
+            "premier coup",
+            "tours",
+            "brouillon"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Aller plus loin",
+      "scenes": [
+        {
+          "v": "stat",
+          "src": "https://developers.openai.com/api/docs/guides/image-generation",
+          "layer": "expert",
+          "say": "Allons plus loin, avec des limites. Le guide images d'OpenAI indique que les consignes complexes peuvent demander 2 minutes au maximum. Une raison de plus de partir court et d'ajouter un élément à la fois.",
+          "value": "2 MIN",
+          "label": "les consignes complexes peuvent demander 2 minutes au maximum, selon OpenAI",
+          "beats": [
+            "plus loin",
+            "2 minutes",
+            "court"
+          ]
+        },
+        {
+          "v": "quote",
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+          "layer": "expert",
+          "say": "Les termes de caméra sont des indices, pas de la physique. Le guide d'OpenAI dit de traiter les réglages de caméra comme des indices d'apparence, sans garantie d'une simulation physique exacte. Un nom d'objectif oriente le rendu. Il n'obéira pas comme un vrai objectif.",
+          "tag": "GUIDE DE PROMPTS D'OPENAI",
+          "text": "Les réglages de caméra sont des indices, pas une garantie.",
+          "beats": [
+            "indices",
+            "objectif",
+            "garantie"
+          ]
+        },
+        {
+          "v": "flow",
+          "src": "https://aistudio.google.com/docs/image-generation",
+          "layer": "expert",
+          "say": "Pour une scène chargée, avec beaucoup d'éléments, Google conseille de découper la consigne en étapes. Construisez d'abord l'arrière-plan. Puis ajoutez le sujet principal. Puis les petits détails, une étape à la fois.",
+          "title": "CONSTRUIRE UNE SCÈNE COMPLEXE",
+          "nodes": [
+            "L'arrière-plan d'abord",
+            "Ajouter le sujet principal",
+            "Ajouter les petits détails"
+          ],
+          "caption": "Construire par étapes",
+          "beats": [
+            "arrière-plan",
+            "sujet",
+            "détails"
+          ]
+        },
+        {
+          "v": "compare",
+          "bad_left": true,
+          "src": "https://aistudio.google.com/docs/image-generation",
+          "layer": "expert",
+          "say": "La retouche suit la même règle. Google conseille de décrire en détail les éléments essentiels avec la demande de modification, et OpenAI de séparer les changements des contraintes, par exemple changer seulement X.",
+          "title": "RETOUCHER UNE IMAGE",
+          "left": {
+            "title": "Retouche floue",
+            "items": [
+              "Rends-la meilleure",
+              "Détails non répétés",
+              "Le style peut changer"
+            ]
+          },
+          "right": {
+            "title": "Retouche précise",
+            "items": [
+              "Changer seulement la lumière",
+              "Répéter les détails clés",
+              "Le style reste"
+            ]
+          },
+          "beats": [
+            "retouche",
+            "essentiels",
+            "seulement"
+          ]
+        },
+        {
+          "v": "points",
+          "src": "https://developers.openai.com/api/docs/guides/image-generation",
+          "layer": "expert",
+          "say": "Deux autres limites signalées par OpenAI. Le modèle peut avoir du mal à garder cohérents des personnages récurrents ou des éléments de marque. Et il peut avoir du mal à placer précisément les éléments dans des compositions sensibles à la mise en page. Prévoyez de le contrôler à l'œil.",
+          "title": "COHÉRENCE ET MISE EN PAGE",
+          "items": [
+            "Personnages récurrents : dérive",
+            "Éléments de marque : dérive",
+            "Placement exact parfois difficile"
+          ],
+          "beats": [
+            "récurrents",
+            "marque",
+            "placer"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Droits et ressemblance",
+      "scenes": [
+        {
+          "v": "stat",
+          "src": "https://www.copyright.gov/newsnet/2025/1060.html",
+          "say": "Un mot rapide sur les droits, qui n'est pas un conseil juridique. Le 29 janvier 2025, l'Office américain du droit d'auteur a publié son rapport sur la protection des productions d'IA. Ce n'est que ce que dit sa page ; les règles diffèrent selon les pays.",
+          "value": "2025",
+          "label": "l'année où l'Office américain du droit d'auteur a publié son rapport sur les productions d'IA",
+          "beats": [
+            "mot",
+            "2025",
+            "pays"
+          ]
+        },
+        {
+          "v": "quote",
+          "src": "https://www.copyright.gov/newsnet/2025/1060.html",
+          "say": "L'Office indique que les productions ne peuvent être protégées que si un auteur humain a déterminé des éléments expressifs suffisants. Il précise aussi que la simple fourniture de consignes ne suffit pas.",
+          "tag": "OFFICE AMÉRICAIN DU DROIT D'AUTEUR",
+          "text": "Un auteur humain a déterminé des éléments expressifs suffisants.",
+          "beats": [
+            "auteur humain",
+            "expressifs",
+            "consignes"
+          ]
+        },
+        {
+          "v": "compare",
+          "bad_left": false,
+          "src": "https://www.copyright.gov/newsnet/2025/1060.html",
+          "say": "En clair, utiliser l'IA comme outil d'assistance, ou intégrer du contenu d'IA dans une œuvre humaine plus large, n'empêche pas le droit d'auteur. Les consignes seules ne suffisent pas, et l'Office n'a vu aucune raison d'accorder une protection supplémentaire.",
+          "title": "OUTIL OU AUTEUR",
+          "left": {
+            "title": "N'empêche pas la protection",
+            "items": [
+              "L'IA comme outil d'assistance",
+              "Dans une œuvre humaine",
+              "Expression humaine"
+            ]
+          },
+          "right": {
+            "title": "Ne suffit pas seul",
+            "items": [
+              "Les consignes seules",
+              "Expression choisie par la machine",
+              "Pas de protection en plus"
+            ]
+          },
+          "beats": [
+            "assistance",
+            "consignes",
+            "supplémentaire"
+          ]
+        },
+        {
+          "v": "points",
+          "src": "https://www.copyright.gov/ai/",
+          "say": "La ressemblance est un autre sujet. Le rapport de la partie 1 de l'Office, du 31 juillet 2024, porte sur les répliques numériques, et recommande une loi fédérale sur les répliques numériques. Notre règle simple : ne demandez jamais la ressemblance d'une personne réelle.",
+          "title": "RESSEMBLANCE : NOS RÈGLES",
+          "items": [
+            "Ne jamais demander une personne réelle",
+            "Inventer le personnage",
+            "Utiliser objets et lieux",
+            "Cas réels : demander à un juriste"
+          ],
+          "beats": [
+            "répliques numériques",
+            "fédérale",
+            "personne réelle"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Récap",
+      "scenes": [
+        {
+          "v": "points",
+          "src": "https://aistudio.google.com/docs/image-generation",
+          "say": "En résumé. Nommez le sujet et le décor. Ajoutez style, lumière et caméra. Décrivez de façon positive, avec une courte ligne d'exclusions. Et ne changez qu'un élément par essai.",
+          "title": "RÉCAP",
+          "items": [
+            "Sujet et décor",
+            "Style, lumière, caméra",
+            "Dire les choses positivement",
+            "Un changement par essai"
+          ],
+          "beats": [
+            "sujet",
+            "style",
+            "un élément"
+          ]
+        },
+        {
+          "v": "flow",
+          "src": "https://developers.openai.com/api/docs/guides/image-generation",
+          "say": "Avant d'utiliser une image, faites trois contrôles. Lisez chaque mot qu'elle contient. Regardez de près les mains et les petits détails. Et pensez aux droits et à la ressemblance dont vous avez besoin.",
+          "title": "LES TROIS CONTRÔLES",
+          "nodes": [
+            "Lire tout le texte",
+            "Regarder mains et détails",
+            "Vérifier les droits nécessaires"
+          ],
+          "caption": "Toujours contrôler à l'œil",
+          "beats": [
+            "Lisez",
+            "mains",
+            "droits"
+          ]
+        },
+        {
+          "v": "points",
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+          "say": "Alors, pourquoi votre image était-elle brouillonne ? Trop de choix laissés ouverts, et trop de changements à la fois. Essayez dès maintenant : écrivez six lignes étiquetées, créez une image, changez seulement la lumière, puis comparez.",
+          "title": "À ESSAYER MAINTENANT",
+          "items": [
+            "Écrire 6 lignes étiquetées",
+            "Créer une image",
+            "Changer seulement la lumière",
+            "Comparer les deux images"
+          ],
+          "beats": [
+            "six",
+            "lumière",
+            "comparez"
+          ]
+        }
+      ]
+    }
+  ],
+  "format": "troubleshooting",
+  "value_types": [
+    "runnable_code",
+    "pitfalls",
+    "decision_framework",
+    "comparison_table"
+  ],
+  "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+  "sources": [
+    {
+      "url": "https://aistudio.google.com/docs/image-generation",
+      "verified": "2026-12-06",
+      "claim": "Modèle photoréaliste, six bonnes pratiques, formulation positive, itérer, astuce texte, prudence sur le nombre d'images"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/image-generation",
+      "verified": "2026-12-06",
+      "claim": "Limites : texte, cohérence, composition ; les consignes complexes peuvent prendre jusqu'à 2 minutes"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+      "verified": "2026-12-06",
+      "claim": "Scène, sujet, détails, contraintes ; exclusions ; texte entre guillemets ; un changement à la fois"
+    },
+    {
+      "url": "https://www.copyright.gov/newsnet/2025/1060.html",
+      "verified": "2026-12-06",
+      "claim": "Rapport du 29 janvier 2025 : un auteur humain est nécessaire, la simple fourniture de consignes ne suffit pas"
+    },
+    {
+      "url": "https://www.copyright.gov/ai/",
+      "verified": "2026-12-06",
+      "claim": "Partie 1 sur les répliques numériques publiée le 31 juillet 2024 ; partie 2 sur la protection par le droit d'auteur"
+    }
+  ],
+  "native_review": false
+}
