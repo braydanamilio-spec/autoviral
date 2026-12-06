@@ -1,0 +1,586 @@
+{
+ "outro": {
+  "takeaway": "Inicio idéntico: se relee a ≈10% del precio.",
+  "action": "Mueve lo que cambia al final y mide.",
+  "next": "RAG: la IA lee tus documentos"
+ },
+ "lang": "es",
+ "tts": "auto",
+ "series": "APRENDE IA PASO A PASO",
+ "ep": "LARGO 3",
+ "title": "Prompt caching: paga menos por el mismo prompt (Anthropic, OpenAI, Gemini)",
+ "thumb": {
+  "line1": "90% MÁS BARATO",
+  "line2": "CON CACHÉ",
+  "badge": "%",
+  "note": "EN LECTURAS DE CACHÉ",
+  "tag": "PROMPT CACHING"
+ },
+ "format": "comparison",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "checklist"
+ ],
+ "disclosure": "La narración es una voz sintética generada por IA y las imágenes se crean con código. Los datos se comprobaron en las fuentes enlazadas el 2026-12-04. Ningún hablante nativo ha revisado todavía este texto en español.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "Escritura de 5 minutos 1,25×, de 1 hora 2×, lectura 0,1× en la mayoría de modelos (menos en algunos); duración predeterminada de 5 minutos que se renueva con el uso; hasta 4 puntos de corte; campo de caché automático; mínimo de 512 a 4096 tokens según el modelo; se compensa tras una lectura (5 min) o dos (1 h)"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "Caché de OpenAI activo por defecto; GPT-5.6+ mínimo de 1024 tokens de entrada visibles, lecturas 0,1× (0,05× en algunos), escrituras 1,25× con 30 minutos por defecto"
+  },
+  {
+   "url": "https://aistudio.google.com/docs/caching",
+   "verified": "2026-12-04",
+   "claim": "Caché implícito de Gemini activo desde la 2.5; modelos Gemini 3 listados con 90% de descuento, Gemini 4 con 95%; cachés explícitos en Gemini 2.5/3 con GenerateContent"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "Cada turno envía como entrada todo el historial anterior"
+  },
+  {
+   "url": "https://arxiv.org/abs/2309.06180",
+   "verified": "2026-12-04",
+   "claim": "vLLM: el caché de claves y valores de la atención y cómo compartirlo dentro de una solicitud y entre solicitudes"
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Introducción",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "¿Por qué un prompt repetido puede costar 90 por ciento menos? Eso es el prompt caching. Pero si cambias algo cerca del inicio, pagas el precio completo. Al final sabrás cómo activarlo.",
+     "lines": [
+      "PROMPT CACHING",
+      "PAGA MENOS POR IA"
+     ],
+     "tag": "LECTURA DE CACHÉ: ≈ 10% DEL PRECIO",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "flow",
+     "say": "Veremos cómo funciona, cuánto cuesta y las trampas.",
+     "title": "LA RUTA",
+     "caption": "Del problema a evitar las trampas",
+     "nodes": [
+      "Problema",
+      "Mecánica",
+      "Marcas",
+      "Las cuentas",
+      "Trampas"
+     ],
+     "beats": [
+      "cuánto cuesta",
+      "trampas"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "El problema: pagar una y otra vez",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "El modelo no recuerda nada entre turnos. Cada vez que preguntas, la aplicación vuelve a enviar todo: instrucciones del sistema, documentos, historial del chat y, al final, la pregunta nueva. Y pagas todos esos tokens, en cada turno.",
+     "title": "SE REENVÍA EN CADA TURNO",
+     "nodes": [
+      "Instrucciones del sistema",
+      "Documentos largos",
+      "Historial del chat",
+      "Pregunta nueva"
+     ],
+     "caption": "Entre turnos solo cambia la cola",
+     "beats": [
+      "documentos",
+      "historial",
+      "pregunta nueva"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    },
+    {
+     "v": "points",
+     "say": "Esa parte repetida está en todas partes. Instrucciones de sistema de miles de tokens. Definiciones de herramientas. Documentos de referencia que consultas una y otra vez. Y el historial de un agente que da muchas vueltas.",
+     "title": "DÓNDE SE ESCONDE LA REPETICIÓN",
+     "items": [
+      "Instrucciones largas",
+      "Definiciones de herramientas",
+      "Documentos de referencia",
+      "Historial de chat y agentes"
+     ],
+     "beats": [
+      "herramientas",
+      "documentos",
+      "historial"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "Sin caché, el modelo procesa ese mismo inicio desde cero. Pagas por el mismo trabajo una y otra vez. Y la respuesta también llega más lenta.",
+     "tag": "EL PROBLEMA",
+     "text": "El mismo texto, pagado una y otra vez.",
+     "beats": [
+      "Pagas",
+      "lenta"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "El prompt caching apunta justo a esto. El proveedor guarda el inicio ya procesado de tu prompt. La próxima vez, si ese inicio coincide exactamente, se reutiliza en vez de recalcularse, y se cobra mucho más barato.",
+     "value": "EL PREFIJO",
+     "label": "El inicio idéntico del prompt se guarda y se reutiliza",
+     "beats": [
+      "La próxima vez"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "Cómo funciona el caché",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "En la primera consulta, el inicio del prompt se procesa y se escribe en la caché. En la siguiente, el sistema compara el inicio con la caché. Si coincide, esa parte se lee a bajo costo. Solo pagas el precio completo por lo nuevo que viene después.",
+     "title": "ESCRIBE UNA VEZ, LEE MUCHAS",
+     "nodes": [
+      "Consulta 1: escribe caché",
+      "Consulta 2: compara el inicio",
+      "Coincide: lectura barata",
+      "Lo nuevo: precio completo"
+     ],
+     "caption": "El caché solo rinde si se vuelve a leer",
+     "beats": [
+      "siguiente",
+      "coincide",
+      "lo nuevo"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "La regla más importante: el caché compara el prefijo, desde el primer token. Si cambias algo al inicio, todo lo que sigue debe procesarse otra vez. Por eso el orden de tu prompt lo decide todo.",
+     "tag": "REGLA DE ORO",
+     "text": "Cambia el inicio y pierdes el resto.",
+     "beats": [
+      "Si cambias",
+      "Por eso el orden"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-caching"
+    },
+    {
+     "v": "compare",
+     "say": "Así que reordena tu prompt. Pon primero lo estable: herramientas, instrucciones del sistema, documentos. Lo que cambia, como la pregunta nueva o la hora actual, va al final. Una sola marca de hora arriba basta para romper el caché en cada turno.",
+     "title": "ORDEN DEL PROMPT",
+     "left": {
+      "title": "Orden incorrecto",
+      "items": [
+       "Marca de hora arriba",
+       "Pregunta antes de los documentos",
+       "Herramientas que cambian"
+      ]
+     },
+     "right": {
+      "title": "Orden correcto",
+      "items": [
+       "Herramientas y reglas primero",
+       "Documentos fijos después",
+       "Pregunta nueva al final"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "estable",
+      "Lo que cambia",
+      "marca de hora"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "Un caché no dura para siempre. En Anthropic, la duración predeterminada es de 5 minutos. Cada uso reinicia el reloj sin costo extra. Si necesitas más tiempo, hay una opción de 1 hora, con un precio de escritura más alto.",
+     "value": "5 MINUTOS",
+     "label": "Duración predeterminada en Anthropic, se renueva con cada uso (opción de 1 hora)",
+     "beats": [
+      "Cada uso"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "En Anthropic puedes activarlo de dos maneras. La sencilla es el caché automático, con un solo campo en la solicitud. O defines tú los puntos de corte, hasta 4. El truco es poner el punto al final de la parte estable, no en contenido que cambia.",
+     "title": "ACTIVARLO (ANTHROPIC)",
+     "items": [
+      "Automático: un campo",
+      "O define puntos de corte",
+      "Hasta 4 puntos",
+      "Al final de lo estable"
+     ],
+     "beats": [
+      "O defines",
+      "hasta 4",
+      "truco"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "3 proveedores comparados",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Comparemos a dos grandes. En Anthropic, escribir en caché por 5 minutos cuesta 1,25 veces el precio de entrada. Leer cuesta el 10 por ciento en la mayoría de los modelos, y aún menos en unos pocos. OpenAI guarda en caché por defecto. Desde GPT-5.6, leer también cuesta 10 por ciento o menos, y escribir cuesta 1,25 veces.",
+     "title": "ANTHROPIC vs OPENAI",
+     "left": {
+      "title": "Anthropic",
+      "items": [
+       "Escribir: 1,25× entrada (5 min)",
+       "Leer: 0,1× o menos",
+       "Dura 5 min o 1 hora"
+      ]
+     },
+     "right": {
+      "title": "OpenAI (GPT-5.6+)",
+      "items": [
+       "Activo por defecto",
+       "Leer: 0,1× o 0,05×",
+       "Escribir 1,25×, 30 min base"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Leer cuesta",
+      "OpenAI",
+      "escribir cuesta"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "OpenAI tiene un umbral que conviene recordar. Desde GPT-5.6, un prompt necesita al menos 1024 tokens de entrada visibles para guardarse en caché. En algunos de esos modelos, los tokens en caché tienen un descuento de hasta 95 por ciento.",
+     "value": "≥ 1024 tokens",
+     "label": "Mínimo de OpenAI (GPT-5.6+); descuento de hasta 95% en algunos modelos",
+     "beats": [
+      "algunos"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-caching"
+    },
+    {
+     "v": "logos",
+     "say": "La diferencia práctica es quién elige el punto del caché. En Anthropic tú lo activas: automático o con tus propios puntos. OpenAI y Gemini encuentran solos el prefijo compartido por defecto. Es cómodo, pero entonces tu prefijo debe mantenerse estable.",
+     "tag": "DIFERENCIA CLAVE",
+     "text": "Lo automático es cómodo. El prefijo igual debe mantenerse estable.",
+     "beats": [
+      "En Anthropic",
+      "OpenAI y"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-caching",
+     "title": "¿QUIÉN ELIGE EL PUNTO DEL CACHÉ?",
+     "brands": [
+      "anthropic",
+      "openai",
+      "gemini"
+     ],
+     "caption": "Anthropic: tú lo activas · OpenAI, Gemini: automático por defecto"
+    },
+    {
+     "v": "stat",
+     "say": "Gemini 2.5 y los más nuevos tienen caché implícito activado por defecto. Google lista un descuento de 90 por ciento en tokens en caché para sus modelos Gemini 3, y de 95 por ciento en Gemini 4. Para cachés explícitos que tú controlas, necesitas Gemini 2.5 o 3 con la API generate content anterior.",
+     "value": "−90%",
+     "label": "Modelos Gemini 3 listados: descuento en entrada en caché (Gemini 4: 95%)",
+     "beats": [
+      "Para cachés"
+     ],
+     "src": "https://aistudio.google.com/docs/caching"
+    },
+    {
+     "v": "points",
+     "say": "A pesar de las diferencias, los tres comparten cuatro cosas. Solo el inicio del prompt puede coincidir. Hay una longitud mínima antes de guardar algo. Los cachés caducan. Y la respuesta de la API te dice cuántos tokens vinieron del caché.",
+     "title": "LO QUE COMPARTEN LOS 3",
+     "items": [
+      "Solo coincide el prefijo",
+      "Rige una longitud mínima",
+      "Los cachés caducan",
+      "La respuesta informa los tokens en caché"
+     ],
+     "beats": [
+      "mínima",
+      "caducan",
+      "respuesta"
+     ],
+     "src": "https://aistudio.google.com/docs/caching"
+    }
+   ]
+  },
+  {
+   "title": "Por dentro: cuentas y memoria",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Hora de profundizar con números reales. Supón un prefijo fijo de 10000 tokens, 20 preguntas en 5 minutos y lecturas al 10 por ciento. Sin caché, pagas 20 por 10000, o sea 200000 unidades de costo. Con caché: una escritura de 12500 más 19 lecturas de 1000 cada una. En total, 31500.",
+     "title": "EJEMPLO: 20 PREGUNTAS",
+     "nodes": [
+      "Sin caché: 200K",
+      "1 escritura: 12,5K",
+      "19 lecturas: 19K",
+      "Con caché: 31,5K"
+     ],
+     "caption": "Supuesto: prefijo de 10000 tokens, escritura 1,25×, lectura 0,1×",
+     "beats": [
+      "Sin caché",
+      "una escritura",
+      "19 lecturas",
+      "En total"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "meter",
+     "say": "31500 contra 200000. Ahorras cerca de 84 por ciento en el prefijo. Las preguntas nuevas y las respuestas se cobran a tarifa normal.",
+     "label": "AHORRO ≈ 84%",
+     "pct": 84,
+     "color": "green",
+     "caption": "Solo aplica al prefijo guardado",
+     "beats": [
+      "preguntas nuevas"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "¿Cuándo empata? Con 2 consultas y sin caché, pagas 2 unidades completas. Con caché, 1,25 más 0,1 son 1,35. Así que una sola relectura dentro de la duración ya compensa.",
+     "value": "1,35 < 2",
+     "label": "2 consultas: 1,35 con caché vs 2 sin caché (escritura de 5 minutos)",
+     "beats": [
+      "Así que una sola"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "¿Y el caché de 1 hora? La escritura cuesta 2 veces el precio de entrada, así que necesita unas dos lecturas para compensar. Vale la pena cuando las consultas llegan con más de 5 minutos de diferencia, pero dentro de la hora. Con consultas frecuentes, 5 minutos bastan, porque se renueva solo.",
+     "title": "CACHÉ DE 1 HORA: ¿VALE LA PENA?",
+     "items": [
+      "Escritura de 1 hora: 2× entrada",
+      "Para pausas de más de 5 min",
+      "Consultas frecuentes: bastan 5 min"
+     ],
+     "beats": [
+      "Vale la pena",
+      "frecuentes"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "¿Por qué debe coincidir desde el inicio? Por dentro, el trabajo que vale la pena reutilizar es el caché de claves y valores de la atención. Los valores de cada token dependen de todos los tokens anteriores. Así que un cambio temprano obliga a recalcular todo lo que sigue.",
+     "tag": "POR DENTRO",
+     "text": "Cada token depende de todos los tokens anteriores.",
+     "beats": [
+      "cada token",
+      "Así que un"
+     ],
+     "src": "https://arxiv.org/abs/2309.06180"
+    }
+   ]
+  },
+  {
+   "title": "Trampas que rompen el caché",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Cuatro errores comunes. Poner la fecha o un ID de sesión al inicio. Cambiar el orden de las herramientas entre turnos. Un prefijo más corto que el mínimo, que en Claude va de 512 a 4096 tokens según el modelo. Y consultar con menos frecuencia que la duración, así el caché muere sin usarse.",
+     "title": "4 ERRORES COMUNES",
+     "items": [
+      "Fecha al inicio",
+      "El orden de herramientas cambia",
+      "Prefijo bajo el mínimo",
+      "Pausas mayores que la duración"
+     ],
+     "beats": [
+      "Cambiar el orden",
+      "más corto",
+      "menos frecuencia"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "El error caro es escribir y nunca leer. En Anthropic, una escritura de 5 minutos cuesta 25 por ciento extra. Si tu prefijo cambia en cada turno, escribes sin parar y nunca lees de vuelta. Entonces el caché te hace pagar más.",
+     "tag": "TRAMPA CARA",
+     "text": "Escribir sin releer = 25% extra.",
+     "beats": [
+      "Si tu",
+      "Entonces"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "terminal",
+     "say": "No adivines, mide. Las respuestas de Anthropic traen un campo aparte con los tokens leídos del caché. OpenAI y Gemini también informan los tokens en caché. Si ese número siempre es cero, tu caché no está acertando.",
+     "value": "MÍDELO",
+     "label": "Revisa los tokens en caché en cada respuesta",
+     "beats": [
+      "Si ese"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "title": "MIDE, NO ADIVINES",
+     "caption": "Siempre cero: el caché no acierta",
+     "term": {
+      "title": "zsh — usage (ilustración)",
+      "cwd": "~/app",
+      "lines": [
+       {
+        "cmd": "./ask.sh \"Pregunta 2\" | jq .usage"
+       },
+       {
+        "out": "{"
+       },
+       {
+        "out": "  \"input_tokens\": 52,"
+       },
+       {
+        "out": "  \"cache_creation_input_tokens\": 0,"
+       },
+       {
+        "out": "  \"cache_read_input_tokens\": 10000,"
+       },
+       {
+        "out": "  \"output_tokens\": 310"
+       },
+       {
+        "out": "}"
+       }
+      ]
+     }
+    },
+    {
+     "v": "terminal",
+     "say": "Pruébalo en 10 minutos. Envía el mismo prompt largo dos veces, con unos segundos de diferencia. Mira los tokens en caché de la segunda consulta. Si es cero, compara los dos prompts para encontrar qué cambia cerca del inicio.",
+     "title": "PRUEBA DE 10 MINUTOS",
+     "nodes": [
+      "Envía 1 prompt dos veces",
+      "Lee los tokens en caché",
+      "¿Cero? Compara el inicio"
+     ],
+     "caption": "La segunda consulta debe mostrar lectura de caché",
+     "beats": [
+      "Mira",
+      "cero"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "term": {
+      "title": "zsh — prueba de caché (ilustración)",
+      "cwd": "~/app",
+      "lines": [
+       {
+        "cmd": "./ask.sh \"P1\" | jq .usage.cache_creation_input_tokens"
+       },
+       {
+        "out": "10000"
+       },
+       {
+        "cmd": "./ask.sh \"P2\" | jq .usage.cache_read_input_tokens"
+       },
+       {
+        "out": "10000"
+       },
+       {
+        "out": "# ¿la segunda en cero? compara los prefijos"
+       }
+      ]
+     }
+    },
+    {
+     "v": "compare",
+     "say": "El caché no siempre vale la pena. Sirve para instrucciones largas y estables, muchas preguntas sobre un mismo documento, o agentes con muchas vueltas. No sirve para prompts cortos, prompts distintos cada vez, o consultas muy espaciadas.",
+     "title": "¿CUÁNDO VALE LA PENA?",
+     "left": {
+      "title": "Vale la pena",
+      "items": [
+       "Instrucciones largas y fijas",
+       "Muchas preguntas, 1 documento",
+       "Agentes con muchas vueltas"
+      ]
+     },
+     "right": {
+      "title": "No vale la pena",
+      "items": [
+       "Prompts cortos",
+       "Distintos cada vez",
+       "Consultas muy espaciadas"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "documento",
+      "No sirve",
+      "espaciadas"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "Resumen",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Repasemos. En cada turno envías todo el prompt otra vez. El caché guarda el inicio idéntico. La próxima vez se lee a bajo costo, siempre que coincida desde el primer token y no haya caducado.",
+     "title": "RESUMEN EN 4 PASOS",
+     "nodes": [
+      "Se reenvía todo el prompt",
+      "El prefijo se guarda",
+      "Lectura barata después",
+      "Coincide desde el token uno"
+     ],
+     "caption": "Lo estable primero, lo que cambia al final",
+     "beats": [
+      "caché",
+      "La próxima vez",
+      "coincida"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "Tres cosas para hacer ya. Mueve todo lo que cambia al final del prompt. Activa el caché, o define un punto al final de la parte estable. Y revisa los tokens en caché para confirmar que de verdad acierta.",
+     "title": "3 COSAS PARA HACER YA",
+     "items": [
+      "Lo que cambia, al final",
+      "Actívalo y define el punto",
+      "Revisa los tokens en caché"
+     ],
+     "beats": [
+      "Activa",
+      "revisa"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "¿Y por qué un prompt puede costar 90 por ciento menos? Porque un inicio idéntico se lee a cerca del 10 por ciento del precio, mientras que la escritura cuesta 25 por ciento extra. En nuestro ejemplo de 20 preguntas, ahorraste cerca de 84 por ciento. Prueba esto hoy: pon lo estable primero y luego mide. Después, dejamos que la IA lea tus documentos con RAG. Suscríbete para no perderlo.",
+     "value": "10% · 84%",
+     "label": "Lectura en caché ≈ 10% del precio · ejemplo de 20 preguntas: 84% de ahorro",
+     "beats": [
+      "En nuestro",
+      "Prueba esto"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  }
+ ],
+ "native_review": false
+}

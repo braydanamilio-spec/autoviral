@@ -1,0 +1,629 @@
+{
+ "outro": {
+  "takeaway": "95% por paso → ≈60% en 10 pasos.",
+  "action": "Prueba un agente pequeño con 5 vueltas.",
+  "next": "Prompt caching: agentes más baratos"
+ },
+ "lang": "es",
+ "tts": "auto",
+ "series": "APRENDE IA PASO A PASO",
+ "ep": "LARGO 2",
+ "title": "Cómo funcionan de verdad los agentes de IA (y por qué fallan a los 10 pasos)",
+ "thumb": {
+  "line1": "AGENTES DE IA",
+  "line2": "DESARMADOS",
+  "badge": "60%",
+  "tag": "EL BUCLE DEL AGENTE"
+ },
+ "format": "teardown",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "La narración es una voz sintética generada por IA y las imágenes se crean con código. Los datos se comprobaron en las fuentes enlazadas el 2026-12-04. Ningún hablante nativo ha revisado todavía este texto en español.",
+ "sources": [
+  {
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "verified": "2026-12-04",
+   "claim": "Los flujos de trabajo siguen caminos de código predefinidos y los agentes dirigen su propio proceso; la autonomía sube el costo y acumula errores; probar en entornos aislados; fijar condiciones de parada; documentar las herramientas como para un desarrollador novato"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+   "verified": "2026-12-04",
+   "claim": "Con herramientas del cliente el modelo devuelve tool_use, tu código lo ejecuta y devuelve tool_result; las definiciones de herramientas cuentan como tokens de entrada"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/function-calling",
+   "verified": "2026-12-04",
+   "claim": "Function calling de OpenAI: la aplicación ejecuta la función y envía la salida de vuelta"
+  },
+  {
+   "url": "https://arxiv.org/abs/2210.03629",
+   "verified": "2026-12-04",
+   "claim": "ReAct (2022): combinar razonamiento y acción"
+  },
+  {
+   "url": "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+   "verified": "2026-12-04",
+   "claim": "Los agentes suelen usar unas 4 veces más tokens que los chats, los sistemas multiagente unas 15 veces"
+  },
+  {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "verified": "2026-12-04",
+   "claim": "La inyección de prompts es LLM01:2025; no hay prevención infalible; mínimo privilegio, aprobación humana, marcar el contenido no confiable"
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Introducción",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Un agente de IA acierta el 95 por ciento en cada paso. ¿Y después de 10 pasos? Solo cerca del 60 por ciento, si los pasos son independientes. Al final sabrás cómo frenar ese error que se acumula.",
+     "lines": [
+      "AGENTES DE IA",
+      "POR DENTRO DEL BUCLE"
+     ],
+     "tag": "95% POR PASO → 60% EN 10",
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "quote",
+     "say": "Veremos una ejecución, su costo y luego las trampas.",
+     "tag": "LA RUTA",
+     "text": "Diferencia → Ejecución → Costo → Trampas → Uso",
+     "beats": [
+      "costo",
+      "trampas"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chatbot vs agente",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Un chatbot responde una vez y se detiene. Tú preguntas, él contesta, y el siguiente paso lo das tú. Un agente recibe una meta. Elige el siguiente paso, usa herramientas y decide cuándo terminó.",
+     "title": "CHATBOT vs AGENTE",
+     "left": {
+      "title": "Chatbot",
+      "items": [
+       "Una pregunta, una respuesta",
+       "Tú diriges cada paso",
+       "No ejecuta acciones"
+      ]
+     },
+     "right": {
+      "title": "Agente",
+      "items": [
+       "Recibe una meta",
+       "Elige el siguiente paso",
+       "Usa herramientas y se detiene"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "preguntas",
+      "agente",
+      "Elige",
+      "herramientas"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "quote",
+     "say": "Anthropic divide estos sistemas en dos tipos. Un flujo de trabajo sigue caminos de código escritos de antemano, y el modelo rellena los pasos. Un agente deja que el propio modelo dirija el proceso y elija sus herramientas. La diferencia es quién conduce.",
+     "tag": "DEFINICIÓN",
+     "text": "Flujo: el código conduce. Agente: el modelo conduce.",
+     "beats": [
+      "Un agente",
+      "diferencia"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "flow",
+     "say": "En el centro de un agente hay un bucle. El modelo piensa qué hacer. Usa una herramienta. Lee el resultado. Y repite hasta alcanzar la meta. Un artículo de 2022, ReAct, describió esta mezcla de razonar y actuar.",
+     "title": "EL BUCLE DEL AGENTE",
+     "nodes": [
+      "Meta",
+      "Piensa",
+      "Usa herramienta",
+      "Lee resultado"
+     ],
+     "caption": "Repite hasta terminar o llegar a un límite",
+     "beats": [
+      "piensa",
+      "usa",
+      "lee",
+      "repite"
+     ],
+     "src": "https://arxiv.org/abs/2210.03629"
+    },
+    {
+     "v": "points",
+     "say": "Un agente necesita cuatro piezas. Un modelo que razone bien. Un conjunto de herramientas bien descritas. Un historial con los resultados de los pasos anteriores. Y una condición de parada, para que no corra para siempre.",
+     "title": "4 PIEZAS DE UN AGENTE",
+     "items": [
+      "Un modelo capaz",
+      "Herramientas bien descritas",
+      "Historial de pasos",
+      "Condición de parada"
+     ],
+     "beats": [
+      "herramientas",
+      "historial",
+      "parada"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    }
+   ]
+  },
+  {
+   "title": "Anatomía de una ejecución",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Abramos un solo uso de herramienta. Envías una pregunta y una lista de herramientas. Con tus propias herramientas, el modelo no ejecuta nada. Devuelve una solicitud para usar una herramienta, con sus argumentos. Tu aplicación la ejecuta y luego envía el resultado de vuelta al modelo.",
+     "title": "UN USO DE HERRAMIENTA",
+     "nodes": [
+      "Pregunta + herramientas",
+      "El modelo pide una",
+      "Tu app la ejecuta",
+      "Devuelve el resultado"
+     ],
+     "caption": "El modelo propone. Tu código ejecuta.",
+     "beats": [
+      "no ejecuta nada",
+      "Devuelve",
+      "aplicación",
+      "resultado de vuelta"
+     ],
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "quote",
+     "say": "Mucha gente se equivoca aquí. Con tus propias herramientas, el agente no tiene manos. Toda acción real la ejecuta tu código. Eso significa que siempre tienes un lugar para revisar, bloquear o pedir confirmación antes.",
+     "tag": "MALENTENDIDO COMÚN",
+     "text": "El modelo propone. Tu código decide si se ejecuta.",
+     "beats": [
+      "no tiene manos",
+      "acción real",
+      "Eso significa"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/function-calling"
+    },
+    {
+     "v": "claudecode",
+     "say": "Por ejemplo, le pides arreglar una prueba que falla. Primero, el agente lista los archivos. Luego abre el sospechoso. Después ejecuta las pruebas. Al final edita el código y vuelve a ejecutarlas. Cada paso es una vuelta del bucle.",
+     "title": "EJEMPLO: ARREGLAR UN ERROR",
+     "items": [
+      "Lista los archivos",
+      "Abre el sospechoso",
+      "Ejecuta las pruebas",
+      "Arregla y prueba otra vez"
+     ],
+     "beats": [
+      "abre",
+      "ejecuta",
+      "edita"
+     ],
+     "cc": {
+      "cwd": "~/shop-api",
+      "prompt": "Encuentra y arregla la prueba que falla",
+      "events": [
+       {
+        "tool": "Bash",
+        "arg": "ls src tests",
+        "result": "cart.py  orders.py  test_cart.py"
+       },
+       {
+        "tool": "Read",
+        "arg": "src/cart.py",
+        "result": "Read 88 lines"
+       },
+       {
+        "tool": "Bash",
+        "arg": "pytest -q",
+        "result": "1 failed, 23 passed"
+       },
+       {
+        "tool": "Update",
+        "arg": "src/cart.py",
+        "diff": [
+         [
+          42,
+          "-",
+          "    return total * 0.9"
+         ],
+         [
+          42,
+          "+",
+          "    return round(total * 0.9, 2)"
+         ]
+        ]
+       },
+       {
+        "tool": "Bash",
+        "arg": "pytest -q",
+        "result": "24 passed"
+       }
+      ]
+     }
+    },
+    {
+     "v": "meter",
+     "say": "Hay un detalle importante. El resultado de cada paso vuelve al historial. Así, tras unas vueltas, la ventana de contexto se llena rápido. Mientras más corre un agente, más pesada es cada solicitud.",
+     "label": "CONTEXTO TRAS MUCHAS VUELTAS",
+     "pct": 75,
+     "color": "yellow",
+     "caption": "Ilustración: los resultados quedan en el historial",
+     "beats": [
+      "más pesada"
+     ],
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "points",
+     "say": "¿Y cuándo se detiene un agente? Cuando el modelo responde sin pedir otra herramienta. Cuando llega al máximo de vueltas que fijaste. O cuando se topa con un error que marcaste como parada obligatoria.",
+     "title": "CUÁNDO SE DETIENE UN AGENTE",
+     "items": [
+      "Sin más pedidos de herramientas",
+      "Llega al límite de vueltas",
+      "Error de parada obligatoria"
+     ],
+     "beats": [
+      "máximo",
+      "error"
+     ],
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "stat",
+     "say": "Tu lista de herramientas tampoco es gratis. El nombre, la descripción y los parámetros de cada herramienta cuentan como tokens de entrada, en cada solicitud. Si adjuntas 10 herramientas con descripciones largas, sumas un costo fijo a cada vuelta.",
+     "value": "HERRAMIENTAS = TOKENS",
+     "label": "Las definiciones de herramientas cuentan como entrada en cada solicitud",
+     "beats": [
+      "cuentan"
+     ],
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+    }
+   ]
+  },
+  {
+   "title": "Por dentro: costo y fiabilidad",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Volvamos a la pregunta inicial, ahora con las cuentas. Supón que cada paso acierta el 95 por ciento y los pasos son independientes. La probabilidad de que los 10 salgan bien es 0,95 elevado a la 10. Eso da cerca de 60 por ciento.",
+     "value": "0,95^10 ≈ 60%",
+     "label": "Supuesto: 95% por paso, pasos independientes",
+     "beats": [
+      "probabilidad"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "meter",
+     "say": "Alarga la cadena a 20 pasos con el mismo supuesto, y la probabilidad de una ejecución totalmente correcta baja a cerca de 36 por ciento. Por eso los buenos agentes verifican y se corrigen en el camino, en vez de avanzar a ciegas.",
+     "label": "20 PASOS, 95% CADA UNO",
+     "pct": 36,
+     "color": "red",
+     "caption": "0,95^20 ≈ 36%: verifica en el camino",
+     "beats": [
+      "verifican"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "flow",
+     "say": "Ahora el costo. Supón que la primera solicitud envía 5000 tokens. Cada paso suma 2000 tokens de resultados, y se reenvía todo el historial. En la solicitud 10, una sola petición pesa 23000 tokens. Las 10 juntas suman 140000 tokens de entrada.",
+     "title": "EJEMPLO: 10 PASOS",
+     "nodes": [
+      "Solicitud 1: 5K tokens",
+      "+2K por solicitud",
+      "Solicitud 10: 23K",
+      "Total: 140K tokens"
+     ],
+     "caption": "5000 × 10 + 2000 × (0+1+…+9) = 140000",
+     "beats": [
+      "Cada paso",
+      "En la solicitud 10",
+      "suman"
+     ],
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "stat",
+     "say": "Aquí hay cifras publicadas. Anthropic informa que, en sus datos, los agentes usan en promedio unas 4 veces más tokens que los chats. Los sistemas multiagente, unas 15 veces más. Ese es el precio de la autonomía.",
+     "value": "≈ 15×",
+     "label": "Tokens de sistemas multiagente vs chat (agentes solos ≈ 4×)",
+     "beats": [
+      "multiagente"
+     ],
+     "src": "https://www.anthropic.com/engineering/built-multi-agent-research-system"
+    },
+    {
+     "v": "compare",
+     "say": "¿Cuándo eliges un flujo de trabajo y cuándo un agente? El flujo es más barato, más rápido y más fácil de probar, bueno para tareas bien definidas. El agente es flexible en trabajo abierto donde no puedes predecir los pasos. A cambio, hay latencia, costo y errores que se acumulan.",
+     "title": "FLUJO vs AGENTE",
+     "left": {
+      "title": "Flujo de trabajo",
+      "items": [
+       "Barato y rápido",
+       "Fácil de probar",
+       "Para tareas claras"
+      ]
+     },
+     "right": {
+      "title": "Agente",
+      "items": [
+       "Flexible en tareas abiertas",
+       "Más tokens, más lento",
+       "Los errores se acumulan"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "más barato",
+      "flexible",
+      "A cambio"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "points",
+     "say": "¿Cómo hacen los ingenieros más confiables a los agentes? Limitan el número de vueltas. Verifican el resultado tras cada paso. Ejecutan las herramientas en un entorno aislado. Y registran cada uso, para investigar cuando algo falla.",
+     "title": "AGENTES MÁS CONFIABLES",
+     "items": [
+      "Limita las vueltas",
+      "Verifica cada paso",
+      "Ejecuta en un entorno aislado",
+      "Registra cada uso"
+     ],
+     "beats": [
+      "Verifican",
+      "aislado",
+      "registran"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    }
+   ]
+  },
+  {
+   "title": "Trampas comunes",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "La trampa más fea es la inyección de prompts. El agente lee una página web o un correo con instrucciones ocultas. El modelo puede seguirlas como si vinieran de ti. OWASP lo ubica como el riesgo número uno, LLM01, para aplicaciones con modelos de lenguaje.",
+     "tag": "TRAMPA NÚMERO UNO",
+     "text": "Lo que lee un agente puede traer órdenes falsas.",
+     "beats": [
+      "El agente lee",
+      "puede seguirlas"
+     ],
+     "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+    },
+    {
+     "v": "flow",
+     "say": "Cómo reducir el riesgo. Trata todo contenido externo como datos, no como órdenes. Separa el permiso de leer del permiso de actuar. Y exige aprobación humana para acciones delicadas, como enviar dinero o borrar datos.",
+     "title": "FRENAR ÓRDENES FALSAS",
+     "nodes": [
+      "Contenido externo = datos",
+      "Separa leer de actuar",
+      "Aprueba lo delicado"
+     ],
+     "caption": "Ninguna capa bloquea el 100%",
+     "beats": [
+      "Separa",
+      "humana"
+     ],
+     "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+    },
+    {
+     "v": "points",
+     "say": "Cuatro errores más. Un bucle sin parada, que gasta tokens sin fin. Descripciones vagas de herramientas, y el modelo elige la equivocada. Permisos demasiado amplios, como borrar archivos o enviar correos. Y confiar en el resultado final sin revisarlo.",
+     "title": "4 ERRORES COMUNES",
+     "items": [
+      "Sin condición de parada",
+      "Descripciones vagas",
+      "Permisos demasiado amplios",
+      "Resultado sin revisar"
+     ],
+     "beats": [
+      "Descripciones",
+      "Permisos",
+      "confiar"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "compare",
+     "say": "Más sobre las descripciones. Una mala solo dice: buscar. Una buena dice qué hace la herramienta, qué datos recibe, qué devuelve y cuándo no usarla. Anthropic sugiere escribirla como para un desarrollador novato de tu equipo.",
+     "title": "DESCRIPCIONES DE HERRAMIENTAS",
+     "left": {
+      "title": "Descripción mala",
+      "items": [
+       "Solo dice: buscar",
+       "Parámetros sin explicar",
+       "Sin límites"
+      ]
+     },
+     "right": {
+      "title": "Descripción buena",
+      "items": [
+       "Qué hace y qué devuelve",
+       "Entradas con ejemplos",
+       "Cuándo no usarla"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "buena",
+      "datos",
+      "cuándo no"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "claudecode",
+     "say": "Y una regla simple de seguridad. Las acciones que no se pueden deshacer, como enviar dinero, borrar datos o mandar mensajes, necesitan que una persona confirme. El agente propone, una persona pulsa el botón.",
+     "value": "APROBACIÓN HUMANA",
+     "label": "Las acciones irreversibles siempre requieren que una persona confirme",
+     "beats": [
+      "El agente propone"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
+     "title": "APRUEBA LO IRREVERSIBLE",
+     "cc": {
+      "cwd": "~/shop-api",
+      "prompt": "Limpia los datos de prueba antiguos de la base de datos",
+      "events": [
+       {
+        "tool": "Bash",
+        "arg": "psql -c \"SELECT count(*) FROM orders_test\"",
+        "result": "12408"
+       },
+       {
+        "say": "El siguiente comando borra datos para siempre. Confirma antes de que lo ejecute."
+       },
+       {
+        "tool": "Bash",
+        "arg": "psql -c \"DROP TABLE orders_test\"",
+        "result": "Esperando aprobación: Sí / No"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Cuándo usar un agente",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Un marco de decisión que te sugiero. ¿La tarea se puede escribir como pasos fijos? Si es así, usa un flujo de trabajo. Si no, pregunta: ¿un paso equivocado sale caro? Si es así, añade aprobación humana antes de dejar correr al agente.",
+     "title": "MARCO DE DECISIÓN",
+     "nodes": [
+      "¿Pasos fijos posibles?",
+      "Sí: usa un flujo",
+      "No: ¿errores caros?",
+      "Caros: añade aprobación"
+     ],
+     "caption": "Empieza simple, suma autonomía solo si hace falta",
+     "beats": [
+      "Si es así, usa",
+      "Si no,",
+      "añade aprobación"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "points",
+     "say": "Los agentes sirven para trabajo abierto. Piensa en arreglar errores en muchos archivos, investigación que requiere varias fuentes, o atención al cliente con consultas. El hilo común: resultados que puedes verificar.",
+     "title": "BUENOS TRABAJOS PARA AGENTES",
+     "items": [
+      "Errores en varios archivos",
+      "Investigar varias fuentes",
+      "Soporte con consultas",
+      "Resultados verificables"
+     ],
+     "beats": [
+      "investigación",
+      "cliente",
+      "hilo"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "quote",
+     "say": "¿Y cuándo conviene no usarlos? Cuando basta una sola consulta al modelo. Cuando un error cuesta dinero real. O cuando no puedes medir si el resultado es correcto. Entonces un agente solo lo encarece y lo hace menos predecible.",
+     "tag": "CUÁNDO NO",
+     "text": "¿Basta una consulta? No armes un agente.",
+     "beats": [
+      "un error",
+      "O cuando"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "terminal",
+     "say": "¿Quieres probarlo en 10 minutos? Escribe una herramienta mínima, por ejemplo, el clima. Envíala con su descripción a un modelo por la API. Fija un límite de 5 vueltas. Y muestra cada paso para ver el bucle en acción.",
+     "title": "PRUÉBALO EN 10 MINUTOS",
+     "items": [
+      "Escribe 1 herramienta mínima",
+      "Envíala con su descripción",
+      "Límite de 5 vueltas",
+      "Muestra cada paso"
+     ],
+     "beats": [
+      "Envíala",
+      "Fija",
+      "muestra"
+     ],
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+     "term": {
+      "title": "zsh — agente de 5 vueltas (ilustración)",
+      "cwd": "~/prueba-agente",
+      "lines": [
+       {
+        "cmd": "python3 agent.py \"¿Clima en Ciudad de México mañana?\""
+       },
+       {
+        "out": "vuelta 1  tool_use  get_weather(city=\"CDMX\")"
+       },
+       {
+        "out": "vuelta 1  resultado {\"temp_c\": 22, \"rain\": 0.6}"
+       },
+       {
+        "out": "vuelta 2  end_turn  \"Mañana: 22 °C, 60% de lluvia.\""
+       },
+       {
+        "out": "listo en 2/5 vueltas"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Resumen",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Repasemos. Un agente es un modelo en bucle: piensa, usa una herramienta y observa. Tu código es lo que realmente ejecuta. Cada vuelta suma tokens, y suma riesgo de errores acumulados.",
+     "title": "RESUMEN EN 4 IDEAS",
+     "nodes": [
+      "Bucle: piensa, actúa, mira",
+      "Tu código ejecuta",
+      "Los tokens crecen",
+      "Los errores se acumulan"
+     ],
+     "caption": "La autonomía tiene precio: costo y fiabilidad",
+     "beats": [
+      "código",
+      "tokens",
+      "riesgo"
+     ],
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "stat",
+     "say": "Volvamos al número del inicio: 95 por ciento por paso baja a cerca de 60 por ciento en 10 pasos. Para combatirlo: mantén todo simple, limita las vueltas y verifica cada paso. Prueba esto ahora: arma un agente pequeño con límite de 5 vueltas. Después, cómo el prompt caching abarata a los agentes. Suscríbete para no perderlo.",
+     "value": "95% → 60%",
+     "label": "Simple primero · Limita las vueltas · Verifica cada paso",
+     "beats": [
+      "Para combatirlo",
+      "Prueba esto"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    }
+   ]
+  }
+ ],
+ "native_review": false
+}

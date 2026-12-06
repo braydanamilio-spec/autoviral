@@ -1,0 +1,250 @@
+{
+ "outro": {
+  "takeaway": "El chat se llena, no se olvida.",
+  "action": "Resume y abre un chat nuevo.",
+  "next": "¿Cómo funciona un agente de IA?"
+ },
+ "lang": "es",
+ "voice": "Monica",
+ "series": "IA PASO A PASO",
+ "ep": "EP 3",
+ "title": "¿Tu chat de IA olvida? Resume y reinicia",
+ "steps": [
+  "PROBLEMA",
+  "CAUSA",
+  "DATOS",
+  "ARREGLO"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "¿Tu IA olvidó",
+    "tu primera orden?"
+   ],
+   "say": "¿Tu IA olvidó tu primera orden? No es un error: es un límite.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "SE REENVÍA",
+   "sub": "el chat completo, cada turno",
+   "say": "No es memoria. Cada turno se reenvía el chat entero.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "sub": "Una ilustración",
+   "caption": "LO QUE LEE EL MODELO",
+   "tone": "cyan",
+   "visual": {
+    "kind": "equation",
+    "label": "empieza de cero en cada turno",
+    "terms": [
+     {
+      "t": "historial",
+      "s": "todo lo anterior"
+     },
+     "+",
+     {
+      "t": "pregunta",
+      "s": "la nueva"
+     }
+    ]
+   },
+   "say": "El modelo lee historial más pregunta, desde cero.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "TOKENS",
+   "label": "la unidad de la ventana",
+   "sub": "trozos pequeños de texto",
+   "say": "Ese bloc se mide en tokens, no en palabras.",
+   "src": "https://aistudio.google.com/docs/tokens"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "sub": "Una ilustración",
+   "caption": "LO VIEJO SE PIERDE",
+   "tone": "red",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "¿Qué pedí al inicio?",
+    "events": [
+     {
+      "say": "Ejemplo: ya no veo ese mensaje."
+     }
+    ],
+    "context_left": 0,
+    "lines": []
+   },
+   "say": "En el límite, lo más viejo se recorta o se resume.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "sub": "Un cálculo supuesto",
+   "caption": "200K − 50K − 30K = 120K",
+   "tone": "yellow",
+   "visual": {
+    "kind": "bars",
+    "unit": "K",
+    "items": [
+     {
+      "label": "Documento",
+      "value": 50,
+      "color": "yellow"
+     },
+     {
+      "label": "Chat",
+      "value": 30,
+      "color": "cyan"
+     },
+     {
+      "label": "Queda",
+      "value": 120,
+      "color": "green"
+     }
+    ]
+   },
+   "layer": "expert",
+   "say": "Con 200000 tokens: documento de 50000, chat de 30000. Quedan 120000.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "EL MEDIO",
+   "label": "se usa peor que inicio y final",
+   "sub": "Estudio de 2023",
+   "layer": "expert",
+   "say": "Y lo del medio se usa peor que el inicio y el final.",
+   "src": "https://arxiv.org/abs/2307.03172"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "RESUME Y REINICIA",
+   "items": [
+    "Pide un resumen",
+    "Abre un chat nuevo",
+    "Pega solo el resumen"
+   ],
+   "sub": "Paso 1",
+   "say": "Cómo evitarlo. Uno: pide al modelo un resumen corto.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "sub": "Una ilustración",
+   "caption": "EL RESUMEN",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Decisión: renta de 12 meses"
+     },
+     {
+      "out": "Dato: salir antes cuesta 1 mes"
+     },
+     {
+      "out": "Pendiente: cláusula de renovación"
+     }
+    ]
+   },
+   "say": "Que guarde decisiones, datos y pendientes.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "RESUME Y REINICIA",
+   "items": [
+    "Pide un resumen",
+    "Abre un chat nuevo",
+    "Pega solo el resumen"
+   ],
+   "sub": "Paso 2",
+   "say": "Dos: abre un chat nuevo.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "RESUME Y REINICIA",
+   "items": [
+    "Pide un resumen",
+    "Abre un chat nuevo",
+    "Pega solo el resumen"
+   ],
+   "sub": "Paso 3",
+   "say": "Tres: pega solo el resumen.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMEN",
+   "items": [
+    "Sin memoria: se reenvía todo",
+    "La ventana es limitada",
+    "Resume y reinicia"
+   ],
+   "sub": "Resumen",
+   "say": "Resumen: ventana limitada; resume y reinicia.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PRUEBA ESTO",
+   "hint": "Chat nuevo y resumen al inicio",
+   "sub": "Sigue: agentes de IA",
+   "say": "¿Olvidó tu primera orden? Ventana llena. Prueba hoy: chat nuevo con resumen.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas el 2026-12-04. Las cifras supuestas y los ejemplos son ilustrativos. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "La ventana de contexto es el máximo de texto que el modelo ve; entrada, historial y salida la comparten; cada turno reenvía el historial; la precisión baja al crecer los tokens"
+  },
+  {
+   "url": "https://aistudio.google.com/docs/tokens",
+   "verified": "2026-12-04",
+   "claim": "Los modelos procesan el texto como tokens"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-04",
+   "claim": "Lost in the Middle: los modelos usan mejor la información del inicio y el final que la del medio (2023)"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}
