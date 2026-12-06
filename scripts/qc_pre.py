@@ -36,6 +36,9 @@ except Exception:
 WEIGHTS = {"new_value": 13, "depth": 10, "sources": 14, "hook": 10, "structure": 9, "variety": 8, "language": 7, "scene_purpose": 9, "compliance": 6, "spelling": 8, "visual_facts": 6}
 assert sum(WEIGHTS.values()) == 100
 THRESHOLD = 92
+HARD_SCENE_WORDS = os.environ.get("QC_HARD_SCENE_WORDS") == "1"   # off until the scripts are rewritten to the shorter scenes (scripts/qc_data/standards.json): then a >25-word scene fails
+SCENE_WORDS_HARD = 25
+PROTECTED = False   # set by main(): the script is already voiced / in review, so it keeps the old rules
 WPM = {"en": 150, "vi": 165, "pt-BR": 160, "de": 140, "fr": 150, "es": 160, "id": 145, "hi": 145, "ja": 145}   # spoken words/min for duration estimates (tempo 1.15 already in voice chain)
 LONG_TEMPLATES = {"title", "stat", "flow", "points", "compare", "meter", "quote"}
 STOCK_KEYS = {"stock", "bg_video", "broll", "b_roll", "pexels", "pixabay", "video_url", "keyword_video"}
@@ -154,6 +157,15 @@ def spelling_issues(text, lang, allow=None):
 
 
 def lin_(v, good, bad): return 1.0 if v <= good else 0.0 if v >= bad else 1 - (v - good) / float(bad - good)
+
+def is_protected(path):
+    """A script that is already voiced or in review keeps the rules it was made under (a stricter rule must not strand it)."""
+    try:
+        cid = os.path.basename(path)[:-5]
+        for it in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pipeline/data/review/videos.json"), encoding="utf-8"))["items"]:
+            if it.get("id") == cid: return it.get("stage") in ("final_review", "approved") or bool(it.get("voiced_sha"))
+    except Exception: pass
+    return False
 
 def sent_split(t): return [x for x in re.split(langs.SENT_SPLIT, (t or "").strip()) if x]
 def nwords(t): return len(langs.split(t)) if langs.has_cjk(t) else len(re.findall(langs.WORD, t or ""))
@@ -299,6 +311,8 @@ def history(lang, slug, base=None):
 def evaluate(path, hist_base=None, judge=None):
     S, kind, chaps, scenes = load(path)
     lang = S.get("lang", "en"); slug = os.path.basename(path).split(".")[0]
+    global PROTECTED
+    PROTECTED = is_protected(path)
     says = [sc.get("say", "") for sc in scenes]
     allsay = " ".join(says)
     nw = nwords(allsay); est_min = nw / WPM.get(lang, 150) / 1.0
@@ -353,7 +367,13 @@ def evaluate(path, hist_base=None, judge=None):
     w3 = WPM.get(lang, 150) / 60 * 3
     hits = sum(1 for p in HOOK_PATTERNS if re.search(p, " ".join(sent_split(says[0])[:2]) if says else ""))
     c.add("first sentence lands within ~3 s (<= %.0f words)" % (w3 * 1.5), 4, 1 if 0 < nwords(first) <= w3 * 1.5 else max(0, 1 - (nwords(first) - w3 * 1.5) / 15), "%d words" % nwords(first))
-    c.add("hook device (question / number / contradiction)", 5, min(1, hits / 2.0), "%d device(s)" % hits)
+    opener = " ".join(sent_split(says[0])[:1]) if says else ""
+    has_q, has_num = bool(re.search(r"[?？]", opener)), bool(re.search(r"\d", opener))
+    spec = has_num and bool(re.search(r"\d", visible_text(scenes[0]) if scenes else ""))   # a concrete number in the first sentence AND on the first screen
+    dev = min(1, hits / 2.0)
+    if not (has_q and spec): dev = min(dev, 0.6)                 # "?" plus any digit is not enough: the number must be in the first sentence and shown
+    c.add("hook device: a question with a concrete number, said in sentence 1 and shown on screen", 5, dev, "%d device(s), number in first sentence+screen: %s" % (hits, spec))
+    if not spec: fix("hook", "put a concrete number in the first sentence and show it on the first screen (not only a '?')")
     c.add("first scene is visual-purposeful (title/stat with text)", 3, 1 if scenes and scenes[0].get("v") in ("title", "stat", "quote") and visible_text(scenes[0]).strip() else 0)
     shown = len(match_tokens(visible_text(scenes[0]) + " " + ui_text(scenes[0])) & match_tokens(says[0])) if scenes else 0
     c.add("first screen shows what the hook says (>=2 shared content words)", 5, shown / 2.0, "%d shared" % shown)
@@ -421,9 +441,15 @@ def evaluate(path, hist_base=None, judge=None):
         nostat = [ch.get("title", i) for i, ch in enumerate(chaps) if not ch.get("intro") and not any(x.get("v") in ("stat", "flow") for x in ch.get("scenes", []))]
         c.add("each chapter has a stat or flow scene", 1, 1 - len(nostat) / float(max(1, len(chaps))), "missing: %s" % nostat[:3])
         if nostat: fix("variety", "chapters without a stat/flow scene: %s" % nostat)
-        longsay = [i for i, t in enumerate(says) if nwords(t) > 35]
-        c.add("narration <= 35 words per scene", 1, 1 - len(longsay) / float(max(1, len(says))), "%d scenes over 35 words" % len(longsay))
-        if longsay: fix("pace", "%d scenes have more than 35 words of narration (scene index %s): split or trim" % (len(longsay), longsay[:6]))
+        cap = SCENE_WORDS_HARD if (HARD_SCENE_WORDS and not PROTECTED) else 35   # protected scripts (voiced / in review) keep the old cap
+        longsay = [i for i, t in enumerate(says) if nwords(t) > cap]
+        c.add("narration <= %d words per scene" % cap, 3 if cap < 35 else 1, 1 - len(longsay) / float(max(1, len(says))) if cap == 35 else (0 if longsay else 1), "%d scenes over %d words" % (len(longsay), cap))
+        if longsay: fix("pace", "%d scenes have more than %d words of narration (scene index %s): split or trim" % (len(longsay), cap, longsay[:6]))
+        # a visual beat for every ~3 s of speech: items/nodes/lines/chips/beats or a second visual element (stat unit / chips)
+        wps = WPM.get(lang, 150) / 60.0
+        thin = [i for i, sc_ in enumerate(scenes) if i < len(says) and nwords(says[i]) / wps > 3.0 * (1 + sum(len(sc_[k]) for k in ("items", "nodes", "lines", "chips", "beats") if isinstance(sc_.get(k), list)))]
+        c.add("a visual beat per ~3 s of narration", 2 if (HARD_SCENE_WORDS and not PROTECTED) else 1, 1 - len(thin) / float(max(1, len(says))), "%d scenes under-staged" % len(thin))
+        if thin: fix("pace", "%d scenes speak >3 s per visual element (scene index %s): add items/beats or split" % (len(thin), thin[:6]))
     if not recent: c.checks.append(("no history to compare (baseline run)", 0, 1, ""))
 
     # ---- language quality (8)

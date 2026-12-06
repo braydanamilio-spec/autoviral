@@ -538,7 +538,7 @@ def ocr_glyphs(path, dur, w, h, S, cues, n=10):
             if cue:
                 got = read((90, 900, 1830, 1040), "6"); exp = norm(cue[2]); out.append({"t": round(t, 1), "expected": exp, "got": got, "cer": edit_distance(exp, got) / max(1, len(exp))})
             hud = read((900, 20, 1830, 76))
-            if titles and hud and "/" in hud or titles and hud:
+            if titles and hud:
                 best = min(titles, key=lambda x: edit_distance(x, _hud(hud)) / max(1, len(x)))
                 got = _hud(hud); out.append({"t": round(t, 1), "expected": best, "got": got, "cer": edit_distance(best, got) / max(1, len(best))})
     return out
@@ -546,6 +546,33 @@ def ocr_glyphs(path, dur, w, h, S, cues, n=10):
 def _fold(t):
     import unicodedata
     return "".join(c for c in unicodedata.normalize("NFD", t) if not unicodedata.combining(c)).replace("đ", "d")
+
+def ctc_words(mp4, lang, ref):
+    """[(word, start, end)] by CTC forced alignment of the script on the video's audio, or None when the aligner/model is not available."""
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "render")); import align_ctc
+        if not align_ctc.model_id(lang): return None
+        with tempfile.TemporaryDirectory() as td:
+            wav = os.path.join(td, "a.wav"); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp4, "-vn", "-ac", "1", "-ar", "16000", wav], check=True, capture_output=True)
+            return align_ctc.word_times(wav, lang, ref)
+    except Exception: return None
+
+
+def token_check(ref, hyp_text):
+    """Numbers and abbreviations of the script that the voice did not say (per token, one miss fails the line): digit groups must appear
+    in what ASR heard (as the same digits, separators ignored), ALL-CAPS abbreviations as the word or its letters spelled out.
+    A script with no digits/abbreviations has nothing to check. -> (checked, [missing tokens])"""
+    digits = lambda t: [re.sub(r"[.,\u00a0\u202f ](?=\d)", "", x) for x in re.findall(r"\d+(?:[.,\u00a0\u202f ]\d{3})*(?:[.,]\d+)?", t or "")]
+    abbr = [x for x in re.findall(r"\b[A-Z][A-Z0-9]{1,7}\b", ref or "") if not x.isdigit()]
+    h = (hyp_text or "").lower(); hd = set(digits(hyp_text)); hf = re.sub(r"[^a-z0-9]", "", h)
+    sd = digits(ref); flat = lambda xs: {x.replace(".", "").replace(",", "") for x in xs}
+    extra = flat(hd) - flat(sd)                                      # numbers ASR heard that the script does not have
+    miss = [d for d in sd if d.replace(".", "").replace(",", "") not in flat(hd) and extra]   # a number ASR wrote out as words proves nothing; a conflicting number does
+    for a_ in dict.fromkeys(abbr):
+        al = a_.lower()
+        if al not in h and " ".join(al) not in h and al not in hf: miss.append(a_)
+    return len(digits(ref)) + len(set(abbr)), miss
+
 
 def script_vocab(S):
     """Every word the script puts on screen or says (NFC, lower) -> exact set + fold map (diacritics stripped -> exact forms)."""
@@ -684,13 +711,20 @@ def evaluate(mp4, script=None, srt=None, thumb=None, words_file=None, model="sma
         hyp = norm(" ".join(x[0] for x in aw)); rf = norm(ref); cer = edit_distance(rf, hyp) / max(1, len(rf)); meas["cer"] = round(cer, 4); ok = CER_OK.get(lang, 0.08)
         c.add("ASR-vs-script CER <= %.0f%% (%s)" % (ok * 100, lang), 13, lin(cer, ok, ok + 0.15), "CER %.1f%%" % (cer * 100))
         wpm = len(aw) / dur * 60; meas["asr_wpm"] = round(wpm)
+        tk_n, tk_miss = token_check(ref, " ".join(x[0] for x in aw)); meas["token_checked"] = tk_n; meas["token_missing"] = tk_miss[:12]
+        if tk_n:
+            c.add("every number / abbreviation of the script is heard (one miss fails this line)", 3, 0 if tk_miss else 1, "%d/%d missing: %s" % (len(tk_miss), tk_n, tk_miss[:6]))
+            if tk_miss: fix("voice_asr", "numbers/abbreviations not heard as written: %s: spell them out in `say` (vsay) or add a pronunciation" % tk_miss[:8])
         if cer > 0.25: critical.append("ASR CER %.0f%%: narration does not match the script (wrong/garbled voice?)" % (cer * 100))
         if cer > ok: fix("voice_asr", "CER %.1f%% > %.0f%%: listen for mispronounced terms; add phonetic spelling in `say` or switch voice" % (cer * 100, ok * 100))
     else: c.skip("ASR-vs-script CER", 13, "faster-whisper not installed" if do_asr and aw is None else ("no script" if not ref else "ASR disabled"))
 
     # subtitle sync
     c = crit["sync"]; cues = parse_srt(srt) if srt and os.path.exists(srt) else None
-    wsrc = aw
+    wsrc = aw; meas["sync_source"] = "whisper (same family as the TTS timing: self-scored)" if aw else None
+    if os.environ.get("QC_CTC") == "1" and ref and cues:          # independent measure: wav2vec2 CTC forced alignment of the script on the final audio
+        cw = ctc_words(mp4, lang, ref)
+        if cw: wsrc = cw; meas["sync_source"] = "ctc (render/align_ctc.py, independent of the TTS timing)"
     if not wsrc and words_file and os.path.exists(words_file): meas["sync_words_proxy"] = "words.json is script-aligned (not independent ASR): not scored"
     if cues and wsrc:
         dr, cov = sync_drift(cues, wsrc)
