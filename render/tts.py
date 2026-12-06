@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """TTS abstraction for AutoViral. Providers (each returns a raw audio file; failures fall through the chain):
   elevenlabs  premium (render.eleven()); monthly character budget guard (ONE global counter, fail-closed)
-  edge        FREE cloud neural voices (edge-tts, unofficial Microsoft endpoint)
+  edge        NOT a default: unofficial Microsoft endpoint with no licence grant; only when a script/CLI names it
   kokoro      FREE local, Kokoro-82M (en/fr/pt-BR; NO de/vi)            pip: kokoro soundfile torch(cpu) + apt espeak-ng
   piper       FREE local ONNX (vi/de/fr/en/pt-BR)                       pip: piper-tts (models auto-downloaded from huggingface)
   qwen3clone  FREE local, Qwen3-TTS 0.6B-Base clone of a fixed AI-designed ref clip (pt-BR/de/fr; RTF~4.5)
   qwen3       FREE local, Qwen3-TTS 0.6B (Apache-2.0; slow, RTF~6.4)    pip: qwen-tts
   vieneu      FREE local, VieNeu v3 Turbo (Vietnamese only, Apache-2.0) pip: vieneu
-Script JSON switches: "tts": "edge" (default, unchanged behaviour) | "elevenlabs" | "auto" | any provider name;  "tts_tier": "hero"|"volume".
-"auto" = ordered groups from env TTS_ORDER (default volume: "local,edge"; hero: "elevenlabs,local,edge"); group "local" = the per-language
+Script JSON switches: "tts": "auto" (default) | "elevenlabs" | any provider name;  "tts_tier": "hero"|"volume".
+"auto" = ordered groups from env TTS_ORDER (default volume: "local"; hero: "elevenlabs,local"); group "local" = the per-language
 chain in CHAINS (voice.json "providers" overrides). ElevenLabs is only ever used for hero tier / explicit "elevenlabs" and only within budget.
 Post-processing (only when fmt is given, so render.py's own atempo is not doubled): ffmpeg atempo (voice.json tempo[fmt], lang_override) + loudnorm -16
 for EVERY provider; raw audio is cached per sentence, retiming is free.  Silent/short output counts as failure (fail loud).
 
-API:  synth(text, lang, provider="edge", cache_dir="out/audio-long", voice=None, fmt=None, tier="volume", strict=False) -> (path|None, provider_used)
+API:  synth(text, lang, provider="auto", cache_dir="out/audio-long", voice=None, fmt=None, tier="volume", strict=False) -> (path|None, provider_used)
       word_times(audio, lang, text) -> [(word,start,end)]  (faster-whisper + difflib, for karaoke when provider has no alignment)
       summary() -> text: providers used, chars, ElevenLabs chars this job + month
 CLI:  tts.py --deps script.json | --budget | --sample <lang> [--text T] [--out DIR] [--fmt 9:16] [--fallback] | --words audio lang "text" | <provider> <lang> "text" out.mp3
@@ -32,11 +32,14 @@ KOKORO = {"en": ("a", "am_puck"), "pt-BR": ("p", "pm_alex"), "fr": ("f", "ff_siw
           "es": ("e", "em_alex"), "hi": ("h", "hm_omega"), "ja": ("j", "jf_alpha"), "it": ("i", "im_nicola")}   # Apache-2.0 weights; these three voices have no CC BY source listed
 SUPERTONIC = {"id": "M1", "ko": "M1", "ru": "M1", "tr": "M1", "ar": "M1"}   # ko/ru/tr/ar: Listen-audio proposal, owner has not approved yet   # Supertonic 3 (OpenRAIL-M: commercial use ok, the video MUST say the voice is machine generated)
 NO_EDGE = set(langs.NEW)   # edge-tts has no clear commercial licence: never a fallback for the new channels
-PIPER = {"vi": "vi_VN-vais1000-medium", "de": "de_DE-thorsten-high", "fr": "fr_FR-siwis-medium", "en": "en_US-ryan-high", "pt-BR": "pt_BR-faber-medium"}
+# Licences read from the piper-voices MODEL_CARD files, 2026-12-06. Removed: en_US-ryan-high (data CC BY-NC-SA 4.0) and
+# de_DE-thorsten-high (data CC0 but finetuned from lessac, research licence only). vais1000 (vi) and siwis (fr) are CC BY 4.0: they need a
+# credit that nothing adds automatically, so they are out of the default chains and may only be used by naming "piper" and crediting.
+PIPER = {"vi": "vi_VN-vais1000-medium", "fr": "fr_FR-siwis-medium", "pt-BR": "pt_BR-faber-medium"}   # faber: CC0
 QWEN_LANG = {"en": "English", "pt-BR": "Portuguese", "de": "German", "fr": "French"}
 # owner's choice: vi VieNeu | en Kokoro am_puck (backup Qwen3) | pt-BR Kokoro pm_alex | fr Kokoro ff_siwis (backup Piper) | de Qwen3 (backup Piper thorsten)
 # v2 (owner): pt-BR/de/fr = Qwen3 "design once -> ref clip -> clone" (qwen3clone), en = Kokoro am_puck, vi = VieNeu Hải Đăng
-CHAINS = {"vi": ["vieneu", "piper"], "en": ["kokoro", "qwen3", "piper"], "pt-BR": ["qwen3clone", "piper"], "fr": ["qwen3clone", "piper"], "de": ["qwen3clone", "piper"],
+CHAINS = {"vi": ["vieneu"], "en": ["kokoro", "qwen3"], "pt-BR": ["qwen3clone", "piper"], "fr": ["qwen3clone"], "de": ["qwen3clone"],
           "es": ["kokoro"], "id": ["supertonic"], "hi": ["kokoro"], "ja": ["kokoro"],
           "it": ["kokoro"], "ko": ["supertonic"], "ru": ["supertonic"], "tr": ["supertonic"], "ar": ["supertonic"]}
 REF_DIR = os.path.join(HERE, "..", "assets", "voice-refs")      # design2_{en,pt,de,fr}_ref.wav : AI-designed voice (VoiceDesign, seed 1234), NOT a real person
@@ -255,8 +258,8 @@ def _plan(provider, lang, tier, strict):
     """Ordered provider list for one sentence."""
     if provider not in ("auto", "elevenlabs"): return [provider]
     local = (_cfg().get("providers") or {}).get(lang) or CHAINS.get(lang, [])
-    if provider == "elevenlabs": order = ["elevenlabs", "local", "edge"]
-    else: order = [g.strip() for g in os.environ.get("TTS_ORDER", "elevenlabs,local,edge" if tier == "hero" else "local,edge").split(",")]
+    if provider == "elevenlabs": order = ["elevenlabs", "local"]
+    else: order = [g.strip() for g in os.environ.get("TTS_ORDER", "elevenlabs,local" if tier == "hero" else "local").split(",")]
     if tier != "hero" and provider == "auto": order = [g for g in order if g != "elevenlabs"]
     out = []
     for g in order:
@@ -265,7 +268,7 @@ def _plan(provider, lang, tier, strict):
     if lang in NO_EDGE: out = [p for p in out if p != "edge"]
     return out[:1] if strict else out
 
-def synth(text, lang, provider="edge", cache_dir="out/audio-long", voice=None, fmt=None, tier="volume", strict=False):
+def synth(text, lang, provider="auto", cache_dir="out/audio-long", voice=None, fmt=None, tier="volume", strict=False):
     """-> (mp3 path | None, provider actually used). fmt ("16:9"/"9:16") enables atempo+loudnorm post-processing; None = raw (render.py compat)."""
     text = text.strip(); used = None; raw = None
     for p in _plan(provider, lang, tier, strict):
@@ -338,7 +341,7 @@ def word_times(audio, lang, text, model="small"):
 # ---------------------------------------------------------------- CLI
 def deps(provider, lang, tier="volume"):
     """pip packages (+ whether CPU torch is needed) for a script's provider choice, used by workflows. Primary local provider + piper (light backup) + edge-tts."""
-    ps = _plan(provider, lang, tier, False); pip = set() if lang in NO_EDGE else {"edge-tts"}; torch = False
+    ps = _plan(provider, lang, tier, False); pip = {"edge-tts"} if "edge" in ps else set(); torch = False
     local = [p for p in ps if p in LOCAL]
     for p in local[:1] + [x for x in local if x == "piper"]:
         if p == "kokoro": pip |= {"kokoro>=0.9.2", "soundfile", "numpy"}; torch = True
@@ -370,7 +373,7 @@ if __name__ == "__main__":
         g = lambda f, d=None: a[a.index(f) + 1] if f in a else d
         _sample(a[1], g("--text"), g("--out", "out/tts-sample"), g("--fmt", "9:16"), "--fallback" not in a); sys.exit()
     if a and a[0] == "--deps":   # tts.py --deps <script.json>  -> lines PIP=... TORCH=0|1
-        S = json.load(open(a[1])); pip, tor = deps(S.get("tts", "edge"), S["lang"], S.get("tts_tier", "volume"))
+        S = json.load(open(a[1])); pip, tor = deps(S.get("tts", "auto"), S["lang"], S.get("tts_tier", "volume"))
         print("PIP=" + " ".join(f"'{x}'" for x in pip)); print("TORCH=" + ("1" if tor else "0")); sys.exit()
     if a and a[0] == "--words":
         for w in word_times(a[1], a[2], a[3]): print(w)

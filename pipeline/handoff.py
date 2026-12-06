@@ -20,13 +20,13 @@ def front_matter(story_id, a, lang, today):
 
 def build_short(story, b, lang, cfg):
     s = b["short"]
-    return {"lang": lang, "voice": "Samantha", "tts": "edge", "series": cfg["series"][lang] + " · " + cfg["channels"][lang].upper()[:22], "ep": "NEWS",
+    return {"lang": lang, "voice": None, "tts": "auto", "series": cfg["series"][lang] + " · " + cfg["channels"][lang].upper()[:22], "ep": "NEWS",
             "title": s["title"], "steps": s["steps"], "scenes": s["scenes"], "news": {"story": story, "ai_disclosure": True}}
 
 
 def build_long(story, b, lang, cfg):
     L = b["long"]
-    return {"lang": lang, "tts": "edge", "voice": None, "series": cfg["series"][lang], "ep": "NEWS", "title": L["title"], "thumb": L["thumb"], "chapters": L["chapters"]}
+    return {"lang": lang, "tts": "auto", "voice": None, "series": cfg["series"][lang], "ep": "NEWS", "title": L["title"], "thumb": L["thumb"], "chapters": L["chapters"]}
 
 
 def run(dry=False, repo=C.REPO, data=C.DATA, today=None, only=None):
@@ -76,7 +76,7 @@ def selftest():
     w, cmds = run(repo=repo, data=data, today="2026-12-02")
     assert any(p.endswith(".md") and "site/content/en/articles" in p for p in w) and any("export/de" in p for p in w), w
     sj = json.load(open(os.path.join(repo, "render", "news-s-hand0001.en.json")))
-    assert sj["scenes"][0]["v"] == "hook" and sj["tts"] == "edge" and len(sj["steps"]) == 4
+    assert sj["scenes"][0]["v"] == "hook" and sj["tts"] == "auto" and len(sj["steps"]) == 4
     lj = json.load(open(os.path.join(repo, "render", "long", "news-s-hand0001.de.json")))
     assert lj["chapters"][0]["intro"] and cmds and "render-long.yml" in " ".join(cmds)
     md = open([p for p in w if p.endswith(".md") and "/en/" in p][0]).read()

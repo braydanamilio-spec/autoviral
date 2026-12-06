@@ -1,6 +1,6 @@
 name: listen-audio
 # "Listen" (Nghe bài) natural voice: pre-render article audio with the channels' approved voices
-# (en Kokoro am_puck, vi VieNeu, pt/de/fr Qwen3 clone, other languages edge-tts) + per-sentence timings.
+# (en Kokoro am_puck, vi VieNeu, pt/de/fr Qwen3 clone, other languages: local voices, none yet for th) + per-sentence timings.
 # mp3 -> GitHub release "listen-audio" (never in the repo, never on Firebase); timing JSON -> site/listen_audio/<lang>/<slug>.json (committed),
 # then site-deploy is dispatched so the page's Listen button offers the natural voice.
 on:
@@ -10,7 +10,7 @@ on:
       ids: { description: 'comma list of article ids or slugs, or "all"', default: 'agents' }
       words: { description: 'word timestamps in the repo JSON (faster-whisper; engine auto only; the site highlights by sentence)', default: 'false' }
       shards: { description: 'split each language over N parallel jobs (slow local voices, e.g. vi VieNeu: 4)', default: '1' }
-      engine: { description: 'edge = Microsoft neural voice, ONE continuous request per article (gapless) + word boundaries | auto = channel voices (VieNeu/Kokoro/Qwen3)', default: 'edge' }
+      engine: { description: 'auto = local voices (VieNeu/Kokoro/Qwen3/Supertonic) | edge = unofficial Microsoft endpoint, no licence grant (opt-in only)', default: 'auto' }
       voice: { description: 'edge voice override (one lang), e.g. vi-VN-NamMinhNeural; empty = per-language default', default: '' }
       ab: { description: 'A/B samples only (no publish): e.g. vieneu:all,piper,kokoro:af_heart,kokoro:am_puck (other-language voices are skipped)', default: '' }
       publish: { description: 'upload mp3 to the release + commit timing JSON + deploy (false = artifact samples only)', default: 'true' }
@@ -51,12 +51,13 @@ jobs:
       - name: Install deps
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all fonts-noto-cjk
-          pip install -q -r site/requirements.txt edge-tts
+          pip install -q -r site/requirements.txt
+          if [ "$ENGINE" = edge ] || [ -n "$AB" ]; then pip install -q edge-tts; fi
           if [ "$ENGINE" = edge ] && ! printf '%s' "$AB" | grep -qE 'vieneu|kokoro|qwen3|supertonic|piper'; then exit 0; fi
           D="$(python3 - <<'PY'
           import os, sys; sys.path.insert(0, "render"); import tts
           l = os.environ["LANG_"]; k = "pt-BR" if l == "pt" else l
-          pip, torch = tts.deps("auto", k) if k in tts.CHAINS else (["edge-tts"], False)
+          pip, torch = tts.deps("auto", k) if k in tts.CHAINS else ([], False)
           for v in os.environ.get("AB", "").split(","):
               if v.partition(":")[0] == "supertonic": pip = sorted(set(pip) | {"supertonic", "numpy", "soundfile"})
           print("PIP=" + " ".join(pip)); print("TORCH=" + ("1" if torch else "0"))
@@ -65,7 +66,7 @@ jobs:
           PIP="$(printf '%s\n' "$D" | sed -n 's/^PIP=//p')"; TORCH="$(printf '%s\n' "$D" | sed -n 's/^TORCH=//p')"
           if [ "$TORCH" = 1 ]; then pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; fi
           if [ "$IN_WORDS" = true ]; then PIP="$PIP faster-whisper"; fi
-          pip install -q $PIP
+          if [ -n "$PIP" ]; then pip install -q $PIP; fi
           case "$PIP" in *"misaki[ja]"*) python -m unidic download ;; esac   # Japanese G2P needs the MeCab dictionary
       - name: Build site (to read the exact page text)
         run: python3 site/build.py

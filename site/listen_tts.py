@@ -314,7 +314,7 @@ def voice_page(page, lang, slug, outdir, cache, words):
             if lang in LOCAL_LANG:
                 mp3, u = tts.synth(s, LOCAL_LANG[lang], "auto", cache, tier="volume", strict=True)   # strict: never a silent switch to another voice
             else:
-                mp3, u = tts.synth(s, lang, "edge", cache, voice=EDGE.get(lang))
+                raise SystemExit("no licensed local voice for %s (edge-tts is not a default)" % lang)
             if not mp3: raise SystemExit("TTS failed for %s/%s: %r" % (lang, slug, s[:60]))
             used.add(u)
             if si: parts.append(gaps[SENT_GAP]); t += SENT_GAP
@@ -406,7 +406,7 @@ def main():
     ap.add_argument("--out", default=os.path.join(REPO, "out", "listen"))
     ap.add_argument("--words", action="store_true")
     ap.add_argument("--shard", default="0/1", help="i/n: this job voices every n-th matching article, starting at i")
-    ap.add_argument("--engine", default="auto", help="auto = channel voices (render/tts.py) | edge = Microsoft neural, one continuous request")
+    ap.add_argument("--engine", default="auto", help="auto = local voices (render/tts.py) | edge = unofficial Microsoft endpoint (no licence grant), opt-in only")
     ap.add_argument("--voice", default="", help="edge voice override, e.g. vi-VN-NamMinhNeural")
     ap.add_argument("--ab", default="", help="A/B: write ~30 s samples of the first article for these comma voices (edge names or 'vieneu') to out/listen-ab")
     ap.add_argument("--release-url", default="https://github.com/braydanamilio-spec/autoviral/releases/download/listen-audio")

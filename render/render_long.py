@@ -332,7 +332,7 @@ def scene_audio(i, sc, S, work, cache):
     text = sc.get("vsay") or sc.get("say")   # chapter cards voice their title (no subtitle) so the card is never a silent gap > 1.2 s
     if not text: return None, 0.0
     import tts
-    mp3, used = tts.synth(text, S["lang"], S.get("tts", "edge"), cache, S.get("voice"), fmt="16:9", tier=S.get("tts_tier", "volume"))
+    mp3, used = tts.synth(text, S["lang"], S.get("tts", "auto"), cache, S.get("voice"), fmt="16:9", tier=S.get("tts_tier", "volume"))
     if not mp3: return None, 0.0
     w = f"{work}/a{i:03d}.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ar", "44100", "-ac", "1", w], check=True)

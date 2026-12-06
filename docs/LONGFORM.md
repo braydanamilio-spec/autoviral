@@ -69,3 +69,8 @@ Optional: make `render.get_audio()` call `tts.synth(sc["say"], S["lang"], S.get(
 
 ## Lưu Google Drive (job `store-drive`) — dùng chung kho Drive của Lexkite
 Chủ chốt dùng chung kho Drive Lexkite (project GCP `lexkite-app`, OAuth client + các tài khoản Drive đã nối ở `lexkite.com/admin.html#drive`, scope `drive.file`): AutoViral **không có client/token Drive riêng**. Sau `render` (không chạy với `draft=true`), `scripts/drive_upload.py` gọi `https://lexkite.com/api/drive` bằng HMAC (`LEXKITE_DRIVE_CLI_KEY`, đúng cách CI Lexkite đang dùng: `upload_session` → PUT byte vào phiên resumable của Google → `complete`) và đưa mp4 + srt + thumb.png vào `Lexkite Library/AutoViral/<lang>/<slug>/` (1 bản sao, cls `render`; máy chủ tự chọn Drive còn chỗ, cùng sha256 thì không tải lại). Thiếu secret → bỏ qua êm, ghi rõ trong summary. Cài một lần: `zsh scripts/drive-setup.sh` (chép khoá CLI Lexkite vào secret GitHub, không in). Tên file mới ≠ sha cũ sẽ thành bản mới: dọn bản nháp/cũ bằng Quản trị Lexkite → Kho Drive → Duyệt file / Dọn dẹp.
+
+## Voice licences (2026-12-06, supersedes the fallback column above)
+- Removed from fallbacks: piper en_US-ryan-high (data CC BY-NC-SA 4.0), de_DE-thorsten-high (finetuned from lessac, research licence), vi vais1000 and fr siwis (CC BY 4.0, no automatic credit yet). Remaining chains: vi VieNeu; en Kokoro -> Qwen3; pt-BR Qwen3 clone -> piper faber (CC0); fr/de Qwen3 clone. A failed voice now fails the job.
+- edge-tts is never a default (render, listen-audio); only when named explicitly (render.py --fallback-free, engine=edge).
+- Listen audio: es id hi ja it ko ru tr ar local voices are not owner-approved; th has none. Already published edge audio is unchanged.
