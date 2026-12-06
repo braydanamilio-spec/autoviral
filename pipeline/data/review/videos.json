@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T12:05:24Z",
+ "updated": "2026-12-06T12:06:30Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1095,6 +1095,27 @@
     "alert": false
    },
    "updated": "2026-12-06T12:00:15Z"
+  },
+  {
+   "id": "context-windows.de",
+   "slug": "context-windows",
+   "lang": "de",
+   "kind": "long",
+   "title": "So funktioniert das Kontextfenster der KI wirklich (und warum lange Chats schlechter werden)",
+   "stage": "draft_silent",
+   "script_sha": "71a88309a155ed42",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 47647383276,
+    "since": "2026-12-06T12:06:30Z",
+    "sig": "151d130f80eb50c5",
+    "script_sha": "71a88309a155ed42",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-06T12:06:30Z"
   }
  ]
 }
