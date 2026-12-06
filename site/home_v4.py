@@ -164,13 +164,13 @@ def body(lang, g):
         ids = [i for i in ids if i in arts]
         if not ids:
             continue
-        steps = "".join('<li style="--c:%s"><span class="pn">%02d</span><a href="%s">%s</a><span class="pm">%d %s%s</span></li>'
-                        % (g["CAT_COLOR"].get(arts[i]["_m"]["category"], "#22d3ee"), k + 1, arts[i]["url"], esc(arts[i]["title"]), mins(arts[i]), esc(s["read_short"]),
+        steps = "".join('<li data-mine-step="%s" style="--c:%s"><span class="pn">%02d</span><a href="%s">%s</a><span class="pm">%d %s%s</span></li>'
+                        % (i, g["CAT_COLOR"].get(arts[i]["_m"]["category"], "#22d3ee"), k + 1, arts[i]["url"], esc(arts[i]["title"]), mins(arts[i]), esc(s["read_short"]),
                            (' · <span class="la">%s%s</span>' % (ic("listen", 13), esc(t(lang, "listen")))) if has_audio(lang, arts[i]) else "")
                         for k, i in enumerate(ids))
         tabs.append('<button type="button" role="tab" aria-selected="%s" aria-controls="pp-%s" id="pt-%s">%s</button>' % ("true" if not tabs else "false", lv, lv, esc(t(lang, "path_" + lv))))
-        lis.append('<div class="ppan" id="pp-%s" role="tabpanel" aria-labelledby="pt-%s"><ol class="path">%s</ol></div>' % (lv, lv, steps))
-    path = ('<section class="block rv"><div class="shead"><h2 class="h4t">%s</h2></div><p class="sub">%s</p><div class="ptabs" role="tablist">%s</div>%s</section>'
+        lis.append('<div class="ppan" id="pp-%s" role="tabpanel" aria-labelledby="pt-%s"><p class="mprog" data-mine-prog hidden></p><ol class="path">%s</ol></div>' % (lv, lv, steps))
+    path = ('<section class="block mcont" data-mine-cont hidden></section><section class="block rv"><div class="shead"><h2 class="h4t">%s</h2></div><p class="sub">%s</p><div class="ptabs" role="tablist">%s</div>%s</section>'
             % (esc(t(lang, "path_title")), esc(t(lang, "path_sub")), "".join(tabs), "".join(lis))) if lis else ""
 
     # 4. new & updated (compact rows, no images)

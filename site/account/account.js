@@ -42,7 +42,8 @@ var store={
   consentAt:function(){return st.meta.consentAt||0},
   setConsent:function(){st.meta.consentAt=now();persist()},
   exportLocal:function(){return JSON.parse(JSON.stringify({data:st.d,prefs:st.prefs}))},
-  clearLocal:function(){st=blank();persist();emit("change",{})}
+  clearLocal:function(){st=blank();persist();emit("change",{})},
+  refresh:function(){load();emit("change",{});schedule()}   /* site/static/mine.js writes the same localStorage key directly */
 };
 /* ---------- merge (per item last-write-wins; tombstones keep deletions) ---------- */
 function mergeMap(a,b){var out={},n=0,k;for(k in a)out[k]=a[k];for(k in b){if(!out[k]||(b[k].t||0)>(out[k].t||0)){out[k]=b[k];n++}}return {m:out,changed:n}}

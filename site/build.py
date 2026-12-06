@@ -441,6 +441,12 @@ if os.path.isdir(ACCT_DIR):
     ACCT_CSS = re.sub(r"\s*([{}:;,>])\s*", r"\1", re.sub(r"/\*.*?\*/", "", open(os.path.join(ACCT_DIR, "account.css"), encoding="utf-8").read(), flags=re.S)).replace(";}", "}").strip()
 ACCT_SRC = "/assets/acct-%s.js" % hashlib.md5(ACCT_JS.encode()).hexdigest()[:10]
 ACCT_TAG = '<script defer src="%s"></script>' % ACCT_SRC
+MINE_STR = json.load(open(os.path.join(ROOT, "mine_i18n.json"), encoding="utf-8"))
+MINE_CODE = open(os.path.join(ROOT, "static", "mine.js"), encoding="utf-8").read()
+MINE_SRC = {}   # lang -> /assets/mine-<lang>-<hash>.js (strings + code, one cached file per language, deferred)
+for _l in ALL:
+    _js = "window.MINE_S=%s;\n%s" % (json.dumps(dict(MINE_STR.get(_l, MINE_STR["en"]), _p=PREFIX[_l]), ensure_ascii=False, separators=(",", ":")), MINE_CODE)
+    MINE_SRC[_l] = ("/assets/mine-%s-%s.js" % (_l, hashlib.md5(_js.encode()).hexdigest()[:10]), _js)
 LISTEN_STR = json.load(open(os.path.join(ROOT, "listen_i18n.json"), encoding="utf-8"))
 LISTEN_SRC = open(os.path.join(ROOT, "static", "listen.js"), encoding="utf-8").read()
 LISTEN_JS = {}   # lang -> (path, js): one small file per language (player + its strings), loaded only on the first click
@@ -904,7 +910,7 @@ def footer(lang):
     L = lang if lang in FULL else "en"
     explore = [(PREFIX[L] + "/guides/", lg["nav_guides"]), (PREFIX[L] + "/topics/", lg["nav_topics"]), (PREFIX[L] + "/resources/", lg["nav_resources"]),
                (tools_url(L), lg["nav_tools"]), (page_url(L, "about"), lg["nav_about"]), (page_url(L, "about") + "#" + lg["how_anchor"], lg["how"]),
-               (page_url(L, "partnerships"), lg["nav_work"]), (page_url(L, "contact"), lg["contact"]), (PREFIX[L] + "/feed.xml", lg["rss"])]
+               (PREFIX[L] + "/mine/", MINE_STR.get(L, MINE_STR["en"])["mi"]), (page_url(L, "partnerships"), lg["nav_work"]), (page_url(L, "contact"), lg["contact"]), (PREFIX[L] + "/feed.xml", lg["rss"])]
     legal = []
     for pid in LEGAL_IDS:
         pg = DATA[L]["page"].get(pid)
@@ -983,7 +989,7 @@ def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", a
            '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#00f3ff"><link rel="manifest" href="/site.webmanifest"><meta name="msapplication-config" content="/browserconfig.xml">%s%s%s%s%s</head>'
            '<body><a class="skip" href="#main">%s</a>%s<main id="main"><div class="wrap">%s</div></main>%s%s%s<script>%s</script>%s</body></html>'
            % (s["html_lang"], (' dir="rtl"' if DIR.get(lang) == "rtl" else "") + ((' data-av-privacy="%s" data-av-cookies="%s" data-av-account="%s/account/"' % (page_url(lang, "privacy"), page_url(lang, "cookies"), PREFIX[lang])) if ACCT_ON else ""), esc(ft), esc(desc), canon, robots, hl, og, tw, CSS_LINK, ("<style>%s</style>" % extra_css) if extra_css else "", feedl, jsonld(ld or []), shared_js("lang", LANG_JS % json.dumps(FULL)) if not noindex else '',
-              esc(S(lang, "skip")), header(lang, full_alt, active), body, footer(lang), bottom_nav(lang, active or ("home" if url == home_url(lang) else "")), scripts + (ACCT_TAG if ACCT_ON else ""), PWA_JS, BEACON + (consent_html(lang) if not noindex else "")))
+              esc(S(lang, "skip")), header(lang, full_alt, active), body, footer(lang), bottom_nav(lang, active or ("home" if url == home_url(lang) else "")), scripts + (ACCT_TAG if ACCT_ON else "") + '<script defer src="%s"></script>' % MINE_SRC[lang][0], PWA_JS, BEACON + (consent_html(lang) if not noindex else "")))
     doc = re.sub(r'href="(/(?:favicon\.ico|favicon\.svg|favicon-\d+\.png|apple-touch-icon\.png|safari-pinned-tab\.svg|site\.webmanifest))"', lambda m: 'href="%s?v=%s"' % (m.group(1), ICON_V), doc)   # cache-busting for icons
     write(url.rstrip("/") + "/index.html" if url.endswith("/") else url, doc)
     if not noindex:
@@ -2001,10 +2007,11 @@ def build_article(lang, a):
         ("WhatsApp", "https://wa.me/?text=%s" % q(a["title"] + " " + canon, safe="")),
         ("Reddit", "https://www.reddit.com/submit?url=%s&amp;title=%s" % (cu, tt)),
         ("Facebook", "https://www.facebook.com/sharer/sharer.php?u=%s" % cu)))
-    share = ('<div class="share" data-url="%s" data-title="%s" role="group" aria-label="%s"><details class="smore"><summary class="btn sm">%s</summary>'
+    share = ('<div class="share" data-mine-art="%s" data-mine-u="%s" data-mine-ti="%s" data-url="%s" data-title="%s" role="group" aria-label="%s"><details class="smore"><summary class="btn sm">%s</summary>'
              '<div class="smenu"><button type="button" class="btn sm" data-share hidden>%s …</button>%s<button type="button" class="btn sm" data-md="%s" data-ok="%s">%s</button></div></details>'
-             '<button type="button" class="btn sm" data-copy data-ok="%s">%s</button></div>'
-             % (esc(canon), esc(a["title"]), esc(s["share"]), esc(s["share"]), esc(s["share"]), menu, md_url, esc(s["copied"]), esc(s["copy_md"]), esc(s["copied"]), esc(s["copy_link"])))
+             '<button type="button" class="btn sm" data-copy data-ok="%s">%s</button>'
+             '<button type="button" class="btn sm" data-mine-read hidden></button><button type="button" class="btn sm" data-mine-save hidden></button></div>'
+             % (esc(a["id"]), esc(a["url"]), esc(a["title"]), esc(canon), esc(a["title"]), esc(s["share"]), esc(s["share"]), esc(s["share"]), menu, md_url, esc(s["copied"]), esc(s["copy_md"]), esc(s["copied"]), esc(s["copy_link"])))
     hero = "" if gm else (cover_img(a, lang, "hero-img cover", eager=True) or hero_banner(lang, a, color))
     head = ('<div class="art-head">%s<span class="tag" data-cat="%s">%s</span><h1>%s</h1><p class="meta">%s <a href="%s">%s</a> · %s %s · %s %s · %d %s · %s</p>%s</div>'
             % (crumbs_html(crumbs), tx["category"], esc(cat[lang]), esc(a["title"]), esc(s["by"]), page_url(lang, "about"), esc(s["team"]), esc(s["published"]), time_tag(a["date"], lang),
@@ -2291,6 +2298,13 @@ def build_search(lang):
             '<p id="cnt" class="sub" aria-live="polite"></p><ul id="res" class="results"></ul><noscript><p>%s</p></noscript>'
             % (crumbs_html(crumbs), esc(s["search_h1"]), PREFIX[lang], esc(s["search_h1"]), esc(s["search_ph"]), esc(s["search_btn"]), esc(s["search_nojs"])))
     render(lang, PREFIX[lang] + "/search/", s["search_h1"], s["guides_sub"] + " " + s["search_ph"], body, alt=alt_prefix("/search/"), ld=[crumbs_ld(crumbs)], active="search", noindex=True, scripts="<script>%s</script>" % js)
+
+
+def build_mine(lang):
+    """/mine/ (noindex): saved guides, favorite tools, prompts, export/import. All data stays in this browser (docs/MINE-STORAGE.md)."""
+    m = MINE_STR.get(lang, MINE_STR["en"])
+    body = '<div id="mine-page"><h1>%s</h1><p class="sub">%s</p><noscript><p>%s</p></noscript></div>' % (esc(m["mi"]), esc(m["sub"]), esc(STR[lang]["search_nojs"]))
+    render(lang, PREFIX[lang] + "/mine/", m["mi"], "%s %s · %s · %s." % (m["sub"], m["hg"], m["ht"], m["hp"]), body, noindex=True, feed=False)
 
 
 def build_feed(lang):
@@ -2796,8 +2810,11 @@ def main():
         if l not in APPS_LANGS:   # EN/VI: /tools/ redirects to the /apps/ dashboard
             build_tools(l)
         build_search(l)
+        build_mine(l)
         build_feed(l)
     build_app_pages()
+    for _l, (_u, _j) in MINE_SRC.items():
+        write(_u.lstrip("/"), _j)
     build_account()
     for l in STUB:
         build_stub(l)

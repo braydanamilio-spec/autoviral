@@ -620,3 +620,33 @@ html .lh,html footer.site h2,html .bnav a,html .tag,html .free,html .tool-card .
 .quiz fieldset.ok label:has(input:checked){border-color:var(--free)}.quiz fieldset.no label:has(input:checked){border-color:var(--bad)}
 .quiz fieldset.ok .qx b{color:var(--free)}.quiz fieldset.no .qx b{color:var(--bad)}
 .quiz .qb,.quiz .qres{display:none}.js .quiz .qb{display:inline-flex}.js .quiz .qres{display:block;margin:10px 0 0;font-weight:700}
+/* My library (site/static/mine.js) + light identity: a three-dot "step trail" before section titles, tinted selection */
+.share [data-mine-read][aria-pressed=true],.share [data-mine-save][aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.path li.done{border-color:color-mix(in srgb,var(--c) 45%,var(--bd))}
+.path li.done .pn{color:var(--free)}
+.mprog{display:flex;align-items:center;gap:12px;margin:0 0 var(--sp3);color:var(--muted);font-size:.875rem}
+.mprog[hidden]{display:none}
+.mbar{flex:0 1 160px;height:6px;border-radius:99px;background:var(--bd);overflow:hidden}
+.mbar i{display:block;height:100%;background:var(--free);border-radius:99px}
+.mcont[hidden]{display:none}
+.mc{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:var(--sp3) 0 0}
+.mc .mt{font-weight:700;min-width:0;flex:1 1 200px}
+.favb{position:absolute;top:8px;inset-inline-end:8px;z-index:2;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--muted);font-size:1.25rem;cursor:pointer}
+.favb[aria-pressed=true]{color:var(--feat)}
+.favb:hover{color:var(--text)}
+#mine-page{max-width:760px;margin:0 auto}
+.msec{margin-top:var(--sp16)}
+.mlist{list-style:none;margin:var(--sp3) 0 0;padding:0;display:grid;gap:10px}
+.mlist li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--s1)}
+.mlist li a{color:var(--text);font-weight:700;text-decoration:none;min-width:0;overflow-wrap:anywhere}
+.mlist.mp li{align-items:flex-start}
+.mlist.mp p{margin:4px 0 0;color:var(--muted);font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mact{display:flex;gap:8px;flex:none}
+.mform{display:grid;gap:10px;margin-top:var(--sp3)}
+.mform input,.mform textarea{width:100%;box-sizing:border-box;background:var(--bgd);color:var(--text);border:1px solid var(--bd);border-radius:12px;padding:12px;font:inherit}
+.mform input:focus,.mform textarea:focus{border-color:var(--acc);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+.mform .btn{justify-self:start}
+.mtools{display:flex;flex-wrap:wrap;gap:10px;margin-top:var(--sp16)}
+html .h4t::before{content:"";display:inline-block;width:22px;height:6px;margin-inline-end:10px;vertical-align:middle;background:radial-gradient(circle at 3px 3px,var(--acc) 3px,transparent 3.5px) 0 0/8px 6px repeat-x;opacity:.9}
+::selection{background:color-mix(in srgb,var(--acc) 30%,transparent)}
+@media (max-width:1024px),(pointer:coarse){html .mlist .btn,html .mtools .btn,html .mform .btn{min-height:44px}}
