@@ -461,11 +461,9 @@ def listen_asset(lang):
 
 
 LISTEN_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>'
-LISTEN_LOADER = ("(function(){var b=document.querySelector('[data-listen-btn]'),S=window.speechSynthesis,A=b&&b.getAttribute('data-audio');if(!b||document.documentElement.classList.contains('embed')||(!A&&(!S||!window.SpeechSynthesisUtterance)))return;"
+LISTEN_LOADER = ("(function(){var b=document.querySelector('[data-listen-btn]'),A=b&&b.getAttribute('data-audio');if(!b||!A||document.documentElement.classList.contains('embed'))return;"
     "var L=(document.documentElement.lang||'en').toLowerCase().split('-')[0],res=false,ld=0;"
-    "function ok(){if(A){b.hidden=false;return}var v=S.getVoices();if(!v.length)return;var has=v.some(function(x){return (x.lang||'').toLowerCase().replace('_','-').split('-')[0]===L&&/natural|neural|online|google/i.test(x.name)});"
-    "b.hidden=!has}"
-    "ok();if(S&&'onvoiceschanged' in S)S.addEventListener('voiceschanged',ok);"
+    "b.hidden=false;"
     "try{var p=(localStorage.getItem('listen:pos:'+location.pathname)||'').split('|'),sec=parseInt(p[1],10);if(parseInt(p[0],10)>0&&sec>0){res=true;"
     "b.querySelector('.ls-dur').textContent='\u00b7 '+b.getAttribute('data-res').replace('{t}',Math.floor(sec/60)+':'+('0'+sec%60).slice(-2))}}catch(e){}"
     "b.addEventListener('click',function(){if(window.ASGListen){ASGListen.open(res);return}if(ld)return;ld=1;b.setAttribute('aria-busy','true');"
@@ -519,6 +517,8 @@ def listen_inject(lang, url, body):
 
 
 def listen_button(lang, text_html, ag=None):
+    if not ag:   # no pre-built voice for this page: no button at all (the device's own voice sounds like a robot)
+        return "", ""
     st = LISTEN_STR.get(lang, LISTEN_STR["en"])
     mins = max(1, round(ag[2] / 60)) if ag else listen_minutes(lang, text_html)
     extra = ' data-audio="%s" data-timing="%s"' % (esc(ag[0]), esc(ag[1])) if ag else ""

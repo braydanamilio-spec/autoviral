@@ -8,6 +8,7 @@
     {"name": "qc-standards", "cmd": "python3 tests/check_standards.py", "paths": ["^scripts/(qc_data|qc_standards|qc_pre|qc_post)", "^tests/check_standards\\.py$"]},
     {"name": "voiced-scripts", "cmd": "python3 tests/check_voiced_scripts.py", "paths": ["^render/", "^pipeline/", "^scripts/", "^tests/check_voiced_scripts\\.py$"]},
     {"name": "video-pipeline", "cmd": "python3 tests/check_video_pipeline.py && python3 tests/check_qc_pace.py && python3 tests/check_qc_norm.py", "paths": ["^scripts/(video_pipeline|qc)", "^pipeline/", "^tests/check_(video_pipeline|qc_pace|qc_norm)\\.py$"]},
+    {"name": "listen-audio", "cmd": "python3 tests/check_listen_audio.py", "paths": ["^site/build\\.py$", "^site/static/listen\\.js$", "^site/listen_tts\\.py$", "^tests/check_listen_audio\\.py$"]},
     {"name": "video-embed", "cmd": "python3 tests/check_video_embed.py", "paths": ["^site/video_block\\.py$", "^scripts/attach_video\\.py$", "^tests/check_video_embed\\.py$"]},
     {"name": "tokens", "cmd": "python3 design/build_tokens.py --check", "paths": ["^design/", "^site/static/style\\.css$"]},
     {"name": "python", "cmd": "bash tests/ci_run.sh python-check bash tests/check_python.sh", "paths": ["\\.py$"], "deps": [{"pip": "pyflakes", "import": "pyflakes"}]},

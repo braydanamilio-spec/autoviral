@@ -115,6 +115,8 @@ jobs:
         run: python3 tests/check_links.py site/public
       - name: Ads policy (no ad markup while ads are off; slot rules)
         run: python3 tests/check_ads_policy.py
+      - name: Listen button only with a pre-built voice (no robot fallback)
+        run: python3 tests/check_listen_audio.py site/public
       - name: Size budgets (<150KB/page, repo size)
         run: python3 tests/check_budget.py site/public
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
