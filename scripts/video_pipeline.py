@@ -112,13 +112,14 @@ def transition(pipe, run, report, now, cfg, stored=True):
     if step == "draft":
         ok, share, why = draft_screen(report)
         scores["draft"] = share
-        p.update(state="draft_ok" if ok else "qc_failed", step=step, tries=0, scores=scores, reason="" if ok else "draft: " + why, alert=False)
+        p.update(state="draft_ok" if ok else "qc_failed", step=step, tries=0, scores=scores, reason="" if ok else "draft: " + why, alert=False,
+                 fails=0 if ok else p.get("fails", 0) + 1)   # consecutive failed attempts: plan() lets other videos go first after max_fails
         return p
     ok = report.get("status") == "pass" and (report.get("score") or 0) >= PASS and not report.get("critical")
     scores["post"] = report.get("score")
     if not ok:
         why = "; ".join([str(c) for c in report.get("critical", [])] + [str(f) for f in report.get("fixes", [])])
-        p.update(state="qc_failed", step=step, tries=0, scores=scores, reason="POST %s: %s" % (report.get("score"), why[:400]), alert=False)
+        p.update(state="qc_failed", step=step, tries=0, scores=scores, reason="POST %s: %s" % (report.get("score"), why[:400]), alert=False, fails=p.get("fails", 0) + 1)
     elif not stored:                                    # a passed video is kept; only the Drive copy is retried (never a re-render)
         since = p.get("store_since") or now
         p.update(state="store_pending", step=step, tries=0, scores=scores, stored=False, store_since=since,
@@ -172,7 +173,12 @@ def plan(cfg, items, reviews, now, pre=None, sig=None):
             if not (q and q.get("pass") and q.get("critical") == 0):
                 continue
         todo.append((act, cid, slug, lang, path))
-    todo.sort(key=lambda x: 2 if is_short({"lang": x[3]}) else (0 if x[0] == "voice" else 1))   # stable: finish what is half done, then long drafts, then Shorts
+    mf = cfg.get("max_fails", 3)
+    def rank(x):
+        r = 2 if is_short({"lang": x[3]}) else (0 if x[0] == "voice" else 1)   # finish what is half done, then long drafts, then Shorts
+        f = ((by.get(x[1]) or {}).get("pipe") or {}).get("fails", 0)
+        return r + (10 if f >= mf else 0)               # a video that failed QC max_fails times in a row (renderer/script still being fixed) waits behind the others instead of holding the slots
+    todo.sort(key=rank)   # stable
     out = []
     for x in todo:
         if len(out) >= room:

@@ -93,6 +93,14 @@ class T(unittest.TestCase):
         bad = good[:2] + [{"id": "b%d" % i, "updated": "2026-12-20T00:00:00Z", "pipe": {"state": "qc_failed", "step": "voice"}} for i in range(3)]
         self.assertEqual(V.day_limits(CFG, bad, late)["step"], 1)              # too many QC failures: one step down
 
+    def test_a_video_that_keeps_failing_waits_behind_the_others(self):
+        cfg = dict(CFG, topics=["tokens", "caching"], all_topics_after=False, shorts={"enabled": False}, languages=["vi"], max_fails=3, ramp=[], max_in_flight=1)
+        failing = {"id": "tokens.vi", "stage": "draft_silent", "pipe": {"state": "qc_failed", "sig": "old", "fails": 3}}
+        got = V.plan(cfg, [failing], None, NOW, pre=PRE, sig=SIG)
+        self.assertEqual([x[1] for x in got], ["caching.vi"])                   # the slot goes to the next topic
+        failing["pipe"]["fails"] = 1
+        self.assertEqual([x[1] for x in V.plan(cfg, [failing], None, NOW, pre=PRE, sig=SIG)], ["tokens.vi"])   # fewer failures: still first in line
+
     def test_shorts_join_the_same_machine_without_a_silent_draft(self):
         cfg = dict(CFG, topics=[], all_topics_after=False, shorts={"enabled": True, "topics": ["agents"]})
         got = V.plan(cfg, [], None, NOW, pre=PRE, sig=SIG)

@@ -59,6 +59,7 @@
   "ja"
  ],
  "max_in_flight": 2,
+ "max_fails": 3,
  "max_voiced_per_day": 6,
  "max_infra_tries": 3,
  "stuck_hours": 6,

@@ -36,7 +36,7 @@ def api(key, op, **body):
             try: j = json.loads(e.read().decode() or "{}")
             except Exception: pass
             if (e.code == 429 or e.code >= 500) and i < 4 and not any(x in str(j.get("error", "")) for x in ("quota-guard", "d1-budget")): time.sleep(15 * (i + 1)); continue
-            if e.code == 429 and any(x in str(j.get("error", "")) for x in ("quota-guard", "d1-budget")): defer(f"Drive {op} -> {e.code} {str(j.get('error', ''))[:200]}")
+            if e.code == 429 and any(x in str(j.get("error", "")) for x in ("quota-guard", "d1-budget")): defer(f"Drive {op} -> {e.code} {str(j.get('error', ''))[:200]} | body {json.dumps(j)[:200]} | retry-after {e.headers.get('Retry-After')} | reset {e.headers.get('X-RateLimit-Reset') or e.headers.get('X-Quota-Reset')}")
             fail(f"Drive {op} -> {e.code} {str(j.get('error', ''))[:200]}")
 
 def sha256(path):
