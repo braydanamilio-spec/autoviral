@@ -24,3 +24,5 @@ Rules: never waits for a render; adopts an already queued run with the same titl
 
 Publishing is outside this pipeline: `publish-grabcast-plan` reads `final_review` items and keeps its own gates and switches (off). Voices: vi en pt-BR de fr were chosen by the owner by ear (`heard`). es id (Supertonic 3, OpenRAIL-M) and hi ja (Kokoro, Apache-2.0) are `approved_by_gate`: owner delegation of 2026-12-06, automatic gates only, **no person has listened**; descriptions must not say a person reviewed them. Not changed: `config/auto_publish.json` `heard_languages` (owner only).
 Off switch: `enabled: false`, or `stop: true` in `config/auto_publish.json`.
+
+Triggers: a completed `auto-draft` or `render-long` run (any result) ticks the pipeline; cron 13,43 is the fallback; manual dispatch defaults to dry run. Stop it with `enabled: false` in config/video_pipeline.json.
