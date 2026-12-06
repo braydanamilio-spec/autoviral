@@ -13,18 +13,25 @@ def note(msg):
         try: open(f, "a").write(msg + "\n")
         except OSError: pass
 
+def fail(msg):
+    """Readable on the public run page (job logs need a sign-in). Never pass keys or upload URLs in msg."""
+    print("::error title=Drive upload failed::" + msg.replace("\n", " ")[:400]); sys.exit(msg)
+
 def api(key, op, **body):
     text = json.dumps({"op": op, **{k: v for k, v in body.items() if v is not None}}); ts = str(int(time.time()))
     sig = hmac.new(key.encode(), (ts + "." + hashlib.sha256(text.encode()).hexdigest()).encode(), hashlib.sha256).hexdigest()
     for i in range(5):
         r = urllib.request.Request(API, data=text.encode(), method="POST", headers={"Content-Type": "application/json", "X-Drive-Ts": ts, "X-Drive-Sig": sig, "User-Agent": "autoviral-ci"})
         try: return json.load(urllib.request.urlopen(r, timeout=120))
-        except urllib.error.HTTPError as e:
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if not isinstance(e, urllib.error.HTTPError):          # network blip: try again
+                if i < 4: time.sleep(15 * (i + 1)); continue
+                fail(f"Drive {op}: network {type(e).__name__}")
             j = {}
             try: j = json.loads(e.read().decode() or "{}")
             except Exception: pass
-            if e.code == 429 and i < 4 and not any(x in str(j.get("error", "")) for x in ("quota-guard", "d1-budget")): time.sleep(15 * (i + 1)); continue
-            sys.exit(f"Drive {op} -> {e.code} {j.get('error', '')}")
+            if (e.code == 429 or e.code >= 500) and i < 4 and not any(x in str(j.get("error", "")) for x in ("quota-guard", "d1-budget")): time.sleep(15 * (i + 1)); continue
+            fail(f"Drive {op} -> {e.code} {str(j.get('error', ''))[:200]}")
 
 def sha256(path):
     h = hashlib.sha256()
@@ -33,11 +40,10 @@ def sha256(path):
     return h.hexdigest()
 
 def put(url, path, mime):
-    if not url.startswith("https://www.googleapis.com/upload/"): sys.exit("Drive returned an unexpected upload URL")
+    if not url.startswith("https://www.googleapis.com/upload/"): fail("Drive returned an unexpected upload URL")
     with open(path, "rb") as fh:
         r = urllib.request.Request(url, data=fh, method="PUT", headers={"Content-Type": mime, "Content-Length": str(os.path.getsize(path))})
-        try: return json.load(urllib.request.urlopen(r, timeout=3600))["id"]
-        except urllib.error.HTTPError as e: sys.exit(f"Google upload -> {e.code}")
+        return json.load(urllib.request.urlopen(r, timeout=3600))["id"]
 
 def main():
     lang, slug, files = sys.argv[1], sys.argv[2], [f for f in sys.argv[3:] if os.path.isfile(f)]
@@ -47,11 +53,17 @@ def main():
     folder = f"AutoViral/{lang}/{slug}"; links = {}
     for f in files:
         name, mime, sh, size = os.path.basename(f), mimetypes.guess_type(f)[0] or "application/octet-stream", sha256(f), os.path.getsize(f)
-        s = api(key, "upload_session", name=name, mime=mime, size=size, sha256=sh, folder=folder, cls="render", replicas=1, run=os.environ.get("GITHUB_RUN_ID"))
-        if s.get("done"): fid, how = s["file_id"], "already there"
-        else:
-            ss = (s.get("sessions") or [{"drive_id": s["drive_id"], "upload_url": s["upload_url"]}])[0]
-            fid = put(ss["upload_url"], f, mime); api(key, "complete", drive_id=ss["drive_id"], file_id=fid, sha256=sh); how = "uploaded"
+        for attempt in range(3):                       # a broken transfer needs a fresh session
+            s = api(key, "upload_session", name=name, mime=mime, size=size, sha256=sh, folder=folder, cls="render", replicas=1, run=os.environ.get("GITHUB_RUN_ID"))
+            if s.get("done"): fid, how = s["file_id"], "already there"; break
+            ss = (s.get("sessions") or [{"drive_id": s.get("drive_id"), "upload_url": s.get("upload_url")}])[0]
+            if not ss.get("upload_url"): fail(f"Drive upload_session for {name}: no upload URL (keys: {sorted(s)})")
+            try: fid = put(ss["upload_url"], f, mime)
+            except (urllib.error.URLError, TimeoutError, ConnectionError, KeyError, ValueError) as e:
+                why = f"Google upload of {name}: {getattr(e, 'code', type(e).__name__)}"
+                if attempt == 2: fail(why)
+                print(why + " - retrying"); time.sleep(20 * (attempt + 1)); continue
+            api(key, "complete", drive_id=ss["drive_id"], file_id=fid, sha256=sh); how = "uploaded"; break
         links[name] = {"file_id": fid, "folder": "Lexkite Library/" + folder}; note(f"- Drive: Lexkite Library/{folder}/{name} ({size >> 20} MB, {how})")
     json.dump(links, open(os.path.join(os.path.dirname(files[0]), "drive-links.json"), "w"), indent=1)
 main()

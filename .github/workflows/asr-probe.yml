@@ -24,4 +24,4 @@ jobs:
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q kokoro soundfile numpy pillow faster-whisper piper-tts supertonic
       - name: Voices x listeners
-        run: python3 scripts/asr_probe.py render/long/context-windows.hi.json 12
+        run: python3 scripts/asr_probe.py render/long/context-windows.hi.json --full

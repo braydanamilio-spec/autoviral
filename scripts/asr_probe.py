@@ -13,8 +13,29 @@ LISTENERS = [("small", 1), ("small", 5), ("large-v3-turbo", 5)]
 def note(title, msg):
     print("::notice title=%s::%s" % (title, msg.replace("%", "%25").replace("\n", "%0A")[:3800]))
 
+def full(S, lang, voice):
+    """The whole narration in one track, heard as the gate hears it: where does the transcript leave the script?"""
+    import difflib
+    sents = [x for x in re.split(langs.SENT_SPLIT, q.script_text(S)) if x.strip()]
+    td = tempfile.mkdtemp(); out = []
+    for i, s in enumerate(sents):
+        p = os.path.join(td, "%03d.mp3" % i)
+        if tts.PROV["kokoro"](s, lang, p, voice): out.append(p)
+    lst = os.path.join(td, "l.txt"); open(lst, "w").write("".join("file '%s'\n" % p for p in out))
+    wav = os.path.join(td, "full.wav"); q.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-ar", "16000", wav])
+    words = q.asr(wav, lang, "small")
+    ref, hyp = q.norm(" ".join(sents)), q.norm(" ".join(w[0] for w in words))
+    rows = ["%d sentences, %d voiced; gate listener CER %.1f%%; ref %d chars, heard %d" % (len(sents), len(out), 100 * q.edit_distance(ref, hyp) / len(ref), len(ref), len(hyp))]
+    a, b = ref.split(), hyp.split()
+    gaps = sorted((o for o in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if o[0] != "equal"), key=lambda o: -max(o[2] - o[1], o[4] - o[3]))
+    for tag, i1, i2, j1, j2 in gaps[:8]:
+        rows.append("%s | script: %s | heard: %s" % (tag, " ".join(a[i1:i2])[:200], " ".join(b[j1:j2])[:200]))
+    note("ASR full " + lang, "\n".join(rows))
+    print("\n".join(rows))
+
 def main():
-    S = json.load(open(sys.argv[1])); lang = S["lang"]; n = int(sys.argv[2]) if len(sys.argv) > 2 else 12
+    S = json.load(open(sys.argv[1])); lang = S["lang"]
+    if "--full" in sys.argv: return full(S, lang, tts.KOKORO[lang][1]); n = int(sys.argv[2]) if len(sys.argv) > 2 else 12
     sents = [x for x in re.split(langs.SENT_SPLIT, q.script_text(S)) if len(x) > 20]
     sents = sents[::max(1, len(sents) // n)][:n]
     ref = q.norm(" ".join(sents))
