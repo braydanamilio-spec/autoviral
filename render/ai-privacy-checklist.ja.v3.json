@@ -1,0 +1,226 @@
+{
+ "outro": {
+  "takeaway": "チャットは保存され、読まれうる。",
+  "action": "学習をオフ、一時チャットを使う。",
+  "next": "AIはなぜ作り話をする？"
+ },
+ "lang": "ja",
+ "voice": "Kyoko",
+ "series": "一歩ずつわかるAI",
+ "ep": "第12回",
+ "title": "AIに何を貼る？",
+ "steps": [
+  "問題",
+  "行き先",
+  "スイッチ",
+  "確認"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "契約書を1通貼った。",
+    "どこへ行く？"
+   ],
+   "say": "契約書を1通貼ったら、どこへ？",
+   "src": "https://support.google.com/gemini/answer/13594961"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "保存",
+   "sub": "一部は読まれることも",
+   "say": "保存され、一部が読まれることもあります。",
+   "src": "https://support.google.com/gemini/answer/13594961"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "学習",
+   "label": "学習に使うプランもある",
+   "sub": "提供元のページで確認",
+   "say": "プランによっては、オプトアウトしない限り学習にも使われます。",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "どのスイッチ？",
+   "sub": "2つで十分",
+   "say": "では、どのスイッチが大事でしょう？",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "sub": "メニュー名は変わります",
+   "caption": "学習をオフ",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "設定 → データ関連の項目"
+     },
+     {
+      "out": "モデル改善への利用：オフ"
+     }
+    ]
+   },
+   "say": "1つ目、データ設定で、学習をオフ。",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "sub": "ヘルプページより",
+   "caption": "一時チャット",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "履歴に残らない"
+     },
+     {
+      "out": "学習に使われない"
+     }
+    ]
+   },
+   "say": "2つ目、機密は一時チャットで。",
+   "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "フィードバック",
+   "label": "親指1回で共有されうる",
+   "sub": "オプトアウトしていても",
+   "say": "落とし穴。高評価ボタンでも、チャットが共有されることがあります。",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "貼らない3つ",
+   "items": [
+    "パスワードとキー",
+    "カードと身分証の番号",
+    "他人のファイル"
+   ],
+   "sub": "1つ目",
+   "say": "1つ目、パスワードやキーは貼らない。",
+   "src": "https://support.google.com/gemini/answer/13594961"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "貼らない3つ",
+   "items": [
+    "パスワードとキー",
+    "カードと身分証の番号",
+    "他人のファイル"
+   ],
+   "sub": "2つ目",
+   "say": "2つ目、カード番号やマイナンバーは貼らない。",
+   "src": "https://support.google.com/gemini/answer/13594961"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "sub": "説明用",
+   "caption": "名前を空欄に",
+   "tone": "orange",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "この手紙を直して：[取引先]様"
+     },
+     {
+      "out": "本物の名前は手元に"
+     }
+    ]
+   },
+   "say": "どうしても聞くなら、実名を空欄に替えます。",
+   "src": "https://support.google.com/gemini/answer/13594961"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "貼らない3つ",
+   "items": [
+    "パスワードとキー",
+    "カードと身分証の番号",
+    "他人のファイル"
+   ],
+   "sub": "3つ目",
+   "say": "3つ目、他人のファイルは貼らない。",
+   "src": "https://support.google.com/gemini/answer/13594961"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "まとめ",
+   "items": [
+    "保存されうる",
+    "学習をオフ",
+    "一時チャットを使う"
+   ],
+   "sub": "まとめ",
+   "say": "まとめ。チャットは保存されうるので、学習はオフに。",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "試してみよう",
+   "hint": "データ設定を開き、学習をオフ",
+   "sub": "次回：AIの作り話",
+   "say": "契約書を1通貼ったら、どこへ？保存されたかも。試してください。まず、データ設定を開いて。",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  }
+ ],
+ "format": "teardown",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+ "sources": [
+  {
+   "url": "https://support.google.com/gemini/answer/13594961",
+   "verified": "2026-12-06",
+   "claim": "Reviewers read a subset of chats; do not enter confidential information"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "Individual plans may train unless opt out; feedback caveat"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+   "verified": "2026-12-06",
+   "claim": "Temporary chats not in history or used for training while temporary"
+  },
+  {
+   "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+   "verified": "2026-12-06",
+   "claim": "Model Improvement setting; incognito chats"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

@@ -1,0 +1,719 @@
+{
+ "outro": {
+  "takeaway": "列を説明し、数式をもらい、3行で試す。",
+  "action": "合計を信じる前に、3行を手で足す。",
+  "next": "プロンプトの書き方"
+ },
+ "lang": "ja",
+ "tts": "auto",
+ "series": "一歩ずつAI",
+ "ep": "長編11",
+ "title": "AIで表計算を安全に：出た数字は必ず検算しよう",
+ "thumb": {
+  "line1": "AIで表計算：",
+  "line2": "合計は合ってる？",
+  "badge": "！",
+  "tag": "数式＋検算"
+ },
+ "chapters": [
+  {
+   "title": "はじめに",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "lines": [
+      "AIが出した合計",
+      "信じていい？"
+     ],
+     "tag": "AIと表計算",
+     "say": "AIが出した合計は1つ。本当に合っていますか？まだ信じてはいけません。この動画の終わりには、AIが出した表計算の答えを、3つの簡単な手順で確かめられるようになります。",
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "compare",
+     "title": "2つの習慣",
+     "left": {
+      "title": "危ない習慣",
+      "items": [
+       "表を丸ごと貼る",
+       "出た数字を信じる",
+       "一度も試さない"
+      ]
+     },
+     "right": {
+      "title": "安全な習慣",
+      "items": [
+       "列の説明だけ伝える",
+       "数式を出させる",
+       "3行で試す"
+      ]
+     },
+     "bad_left": true,
+     "say": "よくある間違いは、これです。表を丸ごとチャットに貼り、返ってきた数字をそのまま受け取って、次に進んでしまう。安全な習慣は、列の説明だけを伝えて、答えを自分で試すことです。",
+     "beats": [
+      "丸ごと",
+      "説明だけ"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "points",
+     "title": "4つのルール",
+     "items": [
+      "データでなく列を説明",
+      "数式と説明をもらう",
+      "3行で試して手計算",
+      "個人情報は入れない"
+     ],
+     "say": "ルールは4つです。データではなく、列を説明する。数式と説明をもらう。手で計算できる3行で試す。そして、個人情報はチャットに入れない。どのルールにも、2分で試せる小さな例がついています。",
+     "beats": [
+      "列を説明",
+      "数式と説明",
+      "3行",
+      "個人情報"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    }
+   ]
+  },
+  {
+   "title": "貼らずに、説明する",
+   "scenes": [
+    {
+     "v": "quote",
+     "tag": "ルール1：説明する",
+     "text": "A列は地域、B列は商品、C列は金額。",
+     "say": "ルール1、データではなく列を説明します。必要なのは、A列が地域、B列が商品、C列が金額だと伝えることだけです。データの中身は、1行も要りません。",
+     "beats": [],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "terminal",
+     "title": "良いプロンプト",
+     "nodes": [
+      "列に名前",
+      "目的を書く",
+      "説明を頼む"
+     ],
+     "caption": "本物の行は入れない",
+     "term": {
+      "title": "説明用のイメージ",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "列：A 地域、B 商品、C 金額"
+       },
+       {
+        "out": "目的：東京のボールペンの合計"
+       },
+       {
+        "out": "数式を書いて、各部分を説明して"
+       }
+      ]
+     },
+     "say": "良いプロンプトは、列の名前を伝え、目的を述べ、説明を頼みます。顧客名も、本物の行も、非公開の情報も含みません。",
+     "beats": [
+      "列の名前",
+      "目的",
+      "説明"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "stat",
+     "value": "オプトアウト",
+     "label": "個人向けは、申し出ない限り学習に使われうる",
+     "say": "なぜ慎重になるのか。OpenAIのヘルプページによると、ChatGPTの個人向けプランでは、オプトアウトしない限り、あなたの内容がモデルの学習に使われることがあります。貼り付けた表も、内容の1つです。",
+     "beats": [
+      "個人向け",
+      "貼り付けた表"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "points",
+     "title": "伝えてよいこと",
+     "items": [
+      "列の名前と意味",
+      "目的をふだんの言葉で",
+      "アプリとバージョン"
+     ],
+     "say": "では、AIに伝えてよいのは何か。列の名前と、その意味。目的を、ふだんの言葉で。そして、使っているアプリとバージョンです。バージョンによって、使える関数が違うからです。",
+     "beats": [
+      "列の名前",
+      "目的",
+      "バージョン"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
+    },
+    {
+     "v": "flow",
+     "title": "データは手元に",
+     "nodes": [
+      "本物の表は手元に",
+      "列だけを説明",
+      "作ったサンプル行で試す"
+     ],
+     "caption": "本物の行は外に出さない",
+     "say": "オプトアウトしたあとも、本物の行は、自分のパソコンに残しましょう。人の名前はラベルに替え、識別できる情報は外し、数式を試すときは、作った数行のサンプルを使います。",
+     "beats": [
+      "本物の行",
+      "ラベル",
+      "サンプル"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    }
+   ]
+  },
+  {
+   "title": "数式と説明をもらう",
+   "scenes": [
+    {
+     "v": "quote",
+     "tag": "ルール2：理由を聞く",
+     "text": "数式を書いて、各部分を説明して。",
+     "say": "ルール2、数字だけでなく、数式と説明をもらいます。数字だけでは確かめようがありませんが、数式なら、部分ごとに読めます。",
+     "beats": [],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "title",
+     "lines": [
+      "作業例",
+      "仮のデータ"
+     ],
+     "tag": "仮定のデータ",
+     "say": "ここで、作った数字で作業例を見ましょう。たった3行で、頭の中で足せる大きさです。目的は、東京で売れたボールペンの合計金額です。",
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "points",
+     "title": "サンプル3行（仮定）",
+     "items": [
+      "東京 · ボールペン · 120",
+      "大阪 · ボールペン · 80",
+      "東京 · ボールペン · 50"
+     ],
+     "say": "サンプルの3行です。東京、ボールペン、120。大阪、ボールペン、80。東京、ボールペン、50。東京の行は2つで、どちらもボールペンです。",
+     "beats": [
+      "東京、ボールペン、120",
+      "大阪",
+      "東京、ボールペン、50"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "terminal",
+     "title": "AIが出した数式",
+     "nodes": [
+      "足す範囲",
+      "条件1",
+      "条件2"
+     ],
+     "caption": "足す範囲が最初",
+     "term": {
+      "title": "説明用のイメージ",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "=SUMIFS(C2:C4,A2:A4,\"東京\",B2:B4,\"ボールペン\")"
+       },
+       {
+        "out": "C列を足す：Aが東京、Bがボールペンの行"
+       }
+      ]
+     },
+     "say": "AIは、SUMIFS関数を提案します。Microsoftのページによると、書式は、足す範囲が最初で、そのあとに、条件の範囲と条件が組になって続きます。",
+     "beats": [
+      "足す範囲",
+      "条件の範囲",
+      "組"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "flow",
+     "title": "部分ごとに読む",
+     "nodes": [
+      "C2〜C4を足す",
+      "Aが東京",
+      "Bがボールペン"
+     ],
+     "caption": "両方の条件に合う行だけを足す",
+     "say": "説明を部分ごとに読みます。C2からC4が、足す範囲です。1組目の条件は、地域が東京かどうか。2組目は、商品がボールペンかどうかです。",
+     "beats": [
+      "C2",
+      "地域",
+      "商品"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "compare",
+     "title": "2つのヘルプページ",
+     "left": {
+      "title": "Excelのページ",
+      "items": [
+       "足す範囲が最初",
+       "範囲と条件の組",
+       "範囲は同じ大きさ"
+      ]
+     },
+     "right": {
+      "title": "Sheetsのページ",
+      "items": [
+       "足す範囲が最初",
+       "範囲と条件の組",
+       "全部の条件を満たす"
+      ]
+     },
+     "bad_left": false,
+     "say": "Googleスプレッドシートのページにも、同じ順序が書かれています。足す範囲が最初で、そのあとに範囲と条件の組が続く。すべての条件を満たした行だけが、数えられます。",
+     "beats": [
+      "Google",
+      "すべての条件"
+     ],
+     "src": "https://support.google.com/docs/answer/3238496"
+    },
+    {
+     "v": "stat",
+     "value": "170",
+     "label": "120 + 50 を手で計算（仮定のデータ）",
+     "say": "では、手で確かめます。東京のボールペンの行は、120と50。120足す50は、170。数式の結果は、ちょうど170にならなければいけません。",
+     "beats": [
+      "170"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "terminal",
+     "title": "手計算と比べる",
+     "nodes": [
+      "貼り付ける",
+      "170と比べる",
+      "250を見つける"
+     ],
+     "caption": "条件が1つ抜けるだけで狂う",
+     "term": {
+      "title": "説明用のイメージ",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "=SUMIFS(C2:C4,A2:A4,\"東京\",B2:B4,\"ボールペン\")"
+       },
+       {
+        "out": "170  手計算と一致"
+       },
+       {
+        "cmd": "=SUMIFS(C2:C4,B2:B4,\"ボールペン\")"
+       },
+       {
+        "out": "250  誤り：大阪も足された"
+       }
+      ]
+     },
+     "say": "数式をセルに貼って、結果を見ます。170なら一致です。もし250と出たら、数式が大阪の行まで足しています。つまり、条件が1つ足りません。",
+     "beats": [
+      "170",
+      "250"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "compare",
+     "title": "数字だけか、数式つきか",
+     "left": {
+      "title": "数字だけ",
+      "items": [
+       "読むところがない",
+       "検証できない",
+       "使い回せない"
+      ]
+     },
+     "right": {
+      "title": "数式と理由",
+      "items": [
+       "部分ごとに読める",
+       "検証できる",
+       "使い回せる"
+      ]
+     },
+     "bad_left": true,
+     "say": "信頼できる答えには、数字だけでなく、読める数式がついています。数式があれば、検証でき、使い回せて、どこで間違ったかも正確にわかります。",
+     "beats": [
+      "数式",
+      "検証"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "stat",
+     "value": "180",
+     "label": "50を60に変えると、合計も追従する（仮定）",
+     "say": "もう1つテストです。50を60に変えてみましょう。東京のボールペンの合計は、180に跳ね上がるはずです。数字が動かないなら、数式は、思っている範囲を読んでいません。",
+     "beats": [
+      "60",
+      "180"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    }
+   ]
+  },
+  {
+   "title": "3行で試す",
+   "scenes": [
+    {
+     "v": "stat",
+     "value": "3行",
+     "label": "手で確かめられる小さなサンプル",
+     "say": "ルール3、何千行で動かす前に、手で確かめられる3行で、必ず試します。3行なら小さいので、間違いはすぐ目につきます。AIの答えは、まず小さく試す。これが基本です。",
+     "beats": [
+      "3行"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "points",
+     "title": "価格表（仮定）",
+     "items": [
+      "P1 · ボールペン · 3",
+      "P2 · ノート · 5"
+     ],
+     "say": "2つ目の例は、価格の検索です。価格表には2つの品目があります。P1はボールペンで3、P2はノートで5。仮定の数字です。知りたいのは、P2の価格です。",
+     "beats": [
+      "P1",
+      "P2"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
+    },
+    {
+     "v": "quote",
+     "tag": "XLOOKUP",
+     "text": "=XLOOKUP(\"P2\", A2:A3, C2:C3, \"見つかりません\")",
+     "say": "XLOOKUP関数は、どちらの提供元にも載っています。引数は、探すもの、探す場所、返す値、そして何も合わなかったときに出す文字（省略可）です。",
+     "beats": [],
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
+    },
+    {
+     "v": "compare",
+     "title": "2つのテスト",
+     "left": {
+      "title": "テストA：P2",
+      "items": [
+       "数式がP2を見つける",
+       "5が返る",
+       "価格表と一致"
+      ]
+     },
+     "right": {
+      "title": "テストB：P9",
+      "items": [
+       "そんなキーはない",
+       "見つかりませんが返る",
+       "隠れたエラーなし"
+      ]
+     },
+     "bad_left": false,
+     "say": "2つの場合をテストします。キーP2は存在するので、5が返るはずです。キーP9は存在しないので、おかしな数字ではなく、見つかりませんという文字が返らなければいけません。",
+     "beats": [
+      "P2",
+      "P9"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
+    },
+    {
+     "v": "flow",
+     "title": "完全一致",
+     "nodes": [
+      "P2と入力",
+      "完全一致",
+      "価格は5"
+     ],
+     "caption": "既定のモードは0",
+     "say": "どちらのページにも、既定の一致モードは0、つまり完全一致だとあります。1文字打ち間違えれば、似た行を拾わず、見つかりませんになります。お金を扱うなら、これが安全な動きです。",
+     "beats": [
+      "完全一致",
+      "1文字",
+      "お金"
+     ],
+     "src": "https://support.google.com/docs/answer/12405947"
+    },
+    {
+     "v": "points",
+     "title": "入ってはいけない行を足す",
+     "items": [
+      "名古屋 · ボールペン · 40を追加",
+      "合計は170のまま",
+      "東京 · ノート · 30を追加",
+      "合計は170のまま"
+     ],
+     "say": "3つ目のテストは、除外されるべき行を足すことです。名古屋、ボールペン、40を足しても、東京の合計は170のまま。東京、ノート、30を足しても、170のまま。条件に合わない行は、入らないはずです。良い数式は、これらをすべて通ります。",
+     "beats": [
+      "名古屋",
+      "170のまま",
+      "東京、ノート"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    }
+   ]
+  },
+  {
+   "title": "深掘り：落とし穴",
+   "scenes": [
+    {
+     "v": "stat",
+     "value": "2016 · 2019",
+     "label": "XLOOKUPなし（Microsoftの注記）",
+     "say": "知っておきたい制限が1つ。Microsoftのページには、XLOOKUPはExcel 2016とExcel 2019では使えない、とあります。古いバージョンで、AIがこの関数を出してきたら、エラーになります。",
+     "beats": [
+      "2016",
+      "2019"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "tag": "Googleスプレッドシートのページ",
+     "text": "複数列にまたがる合計の返却は未対応。",
+     "say": "GoogleスプレッドシートのSUMIFSのページには、制限が1つあります。複数の列にまたがる合計を返すことは、サポートされていません。複数の列を足したいなら、AIが出す数式は、別の方法でなければいけません。",
+     "beats": [],
+     "src": "https://support.google.com/docs/answer/3238496",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "title": "SUMIFSとSUMIF",
+     "left": {
+      "title": "SUMIFS",
+      "items": [
+       "足す範囲は1番目",
+       "条件を複数指定",
+       "条件が組で続く"
+      ]
+     },
+     "right": {
+      "title": "SUMIF",
+      "items": [
+       "足す範囲は3番目",
+       "条件は1つ",
+       "範囲、条件の順"
+      ]
+     },
+     "bad_left": false,
+     "say": "AIがよくやる間違いは、引数の順番の入れ替えです。SUMIFSでは、足す範囲が最初。SUMIFでは、3番目です。順番は、必ずドキュメントと照らし合わせてください。",
+     "beats": [
+      "SUMIFS",
+      "SUMIF"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "title": "合計の落とし穴4つ",
+     "items": [
+      "範囲の大きさが違う",
+      "引数の順番の入れ替え",
+      "ワイルドカードの拾いすぎ",
+      "その版にない関数"
+     ],
+     "say": "合計は、うのみにしないでください。ドキュメントが裏づける落とし穴は4つ。範囲の大きさが違う。引数の順番が入れ替わる。ワイルドカードが余計な行を拾う。そのバージョンにない関数を使う。",
+     "beats": [
+      "範囲",
+      "順番",
+      "ワイルドカード",
+      "バージョン"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "title": "星は拾いすぎる",
+     "nodes": [
+      "アスタリスク",
+      "Apples",
+      "Artichokes"
+     ],
+     "caption": "公式の例で確かめる",
+     "term": {
+      "title": "Microsoftのページの例",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "=SUMIFS(A2:A9,B2:B9,\"=A*\",C2:C9,\"Tom\")"
+       },
+       {
+        "out": "20  Apples 5 + Artichokes 15"
+       }
+      ]
+     },
+     "say": "公式のワイルドカードの例です。Aのあとのアスタリスクは、ApplesもArtichokesも拾います。Tomの分は、5足す15で、20。アスタリスクは便利ですが、余計に拾いやすい記号です。",
+     "beats": [
+      "アスタリスク",
+      "Apples",
+      "Tom"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "title": "同じ仕事、別の名前",
+     "left": {
+      "title": "ExcelのXLOOKUP",
+      "items": [
+       "lookup_value",
+       "lookup_array",
+       "if_not_found"
+      ]
+     },
+     "right": {
+      "title": "SheetsのXLOOKUP",
+      "items": [
+       "search_key",
+       "lookup_range",
+       "missing_value"
+      ]
+     },
+     "bad_left": false,
+     "say": "同じ仕事でも、引数の名前は違います。Excelはif_not_found、Googleスプレッドシートはmissing_valueと呼びます。どちらも、既定は#N/Aです。使っているアプリとバージョンを必ずAIに伝えて、自分の環境にある関数を選んでもらいましょう。",
+     "beats": [
+      "Excel",
+      "Google"
+     ],
+     "src": "https://support.google.com/docs/answer/12405947",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "tag": "Microsoft Copilotのページ",
+     "text": "始める前に、方針を確認して承認する。",
+     "say": "MicrosoftのExcelのCopilotのページには、始める前に方針を確認して承認できる、計画モードの説明があります。同じ一呼吸を、あなたのAIへの依頼にも組み込みましょう。",
+     "beats": [],
+     "src": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "title": "3ステップの流れ",
+     "nodes": [
+      "説明して頼む",
+      "3行で試す",
+      "合えば全体へ"
+     ],
+     "caption": "たった3ステップ",
+     "say": "覚えやすい流れです。列を説明して、数式を頼む。自分で足した3行で試す。結果が合ったときだけ、シート全体に使う。もちろん、個人情報は入れません。この3ステップを、毎回の習慣にしましょう。",
+     "beats": [
+      "説明",
+      "3行",
+      "全体"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "まとめ",
+   "scenes": [
+    {
+     "v": "points",
+     "title": "まとめ",
+     "items": [
+      "列を説明、貼らない",
+      "数式と説明をもらう",
+      "3行で試す",
+      "個人情報は入れない"
+     ],
+     "say": "まとめです。データではなく、列を説明する。数式と説明をもらう。確かめられる3行で試す。比べる前に、合計を信じない。そして、個人情報は入れない。",
+     "beats": [
+      "列を説明",
+      "数式と説明",
+      "3行",
+      "個人情報"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "flow",
+     "title": "3つのテスト",
+     "nodes": [
+      "サンプルが手計算と一致",
+      "値を変えれば合計も動く",
+      "除外行で合計は不変"
+     ],
+     "caption": "3つ通ったら、信頼する",
+     "say": "3つのテストを覚えましょう。1つ目、サンプルの行が、手計算と一致する。2つ目、値を1つ変えると、合計も追従する。3つ目、除外されるべき行を足しても、合計が動かない。",
+     "beats": [
+      "手計算",
+      "値を1つ",
+      "除外"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "points",
+     "title": "今すぐ試そう",
+     "items": [
+      "サンプル3行を用意",
+      "手で足し算",
+      "AIの数式と比べる",
+      "食い違えば直す"
+     ],
+     "say": "では、AIが出した合計は、合っていたでしょうか。今は、自分で確かめられます。今日、試してください。3行を選んで、手で足し、AIが書いた数式の結果と比べましょう。",
+     "beats": [
+      "AIが出した合計",
+      "3行",
+      "数式"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    }
+   ]
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "runnable_code",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+ "sources": [
+  {
+   "url": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "verified": "2026-12-06",
+   "claim": "SUMIFS syntax, sum range first, same-size criteria ranges, wildcards, example returning 20"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+   "verified": "2026-12-06",
+   "claim": "XLOOKUP syntax, default match 0, #N/A or if_not_found, not in Excel 2016/2019"
+  },
+  {
+   "url": "https://support.google.com/docs/answer/3238496",
+   "verified": "2026-12-06",
+   "claim": "Google Sheets SUMIFS: argument order, row must meet all criteria"
+  },
+  {
+   "url": "https://support.google.com/docs/answer/12405947",
+   "verified": "2026-12-06",
+   "claim": "Google Sheets XLOOKUP: missing_value defaults to #N/A, match_mode defaults to 0"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "Consumer plans may train on content unless you opt out"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
+   "verified": "2026-12-06",
+   "claim": "Plan mode lets you review and confirm before starting"
+  }
+ ],
+ "native_review": false
+}

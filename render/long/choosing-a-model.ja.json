@@ -1,0 +1,755 @@
+{
+ "outro": {
+  "takeaway": "ランキングではなく、自分の仕事で試す。",
+  "action": "候補2つに本物の入力を5つ流す。",
+  "next": "AIエージェント：行動するAI"
+ },
+ "lang": "ja",
+ "tts": "auto",
+ "series": "一歩ずつAI",
+ "ep": "長編11",
+ "title": "仕事に合うAIモデルの選び方：ランキングではなく5つの入力でテスト",
+ "thumb": {
+  "line1": "AIモデルどれ？",
+  "line2": "試して選ぶ",
+  "badge": "？",
+  "tag": "テストで選ぶ"
+ },
+ "chapters": [
+  {
+   "title": "はじめに",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "lines": [
+      "最強のAIモデルは？",
+      "5人に聞けば5通り"
+     ],
+     "tag": "試して選ぶ",
+     "say": "最高のAIモデルはどれ？5人に聞けば、5通りの答えが返ってきます。この動画の終わりには、自分の仕事に合うモデルを選ぶ、5入力のテストがわかります。",
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "v": "compare",
+     "title": "ランキングか、方法か",
+     "left": {
+      "title": "ランキング",
+      "items": [
+       "他人のテスト結果",
+       "すぐ古くなる"
+      ]
+     },
+     "right": {
+      "title": "方法",
+      "items": [
+       "自分の仕事で試す",
+       "ずっと使える"
+      ]
+     },
+     "bad_left": true,
+     "say": "選び方は2つあります。ランキングは、他人のテストで誰が勝ったかを教えてくれます。方法は、あなたのテストで誰が勝つかを教えてくれます。この動画で教えるのは方法で、モデル名もスコアも出しません。どちらも、新しいモデルが出るたびに変わるからです。",
+     "beats": [
+      "ランキング",
+      "方法"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    }
+   ]
+  },
+  {
+   "title": "仕事を定義する",
+   "scenes": [
+    {
+     "v": "quote",
+     "tag": "公式ガイドより",
+     "text": "良い評価セットが、最も重要な一歩。",
+     "say": "ある公式ガイドは、1つの考えから始まります。良い評価セットを持つことが、モデル選びで最も重要な一歩だ、と。この動画がモデルではなくテストから始まるのは、そのためです。",
+     "beats": [],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "v": "points",
+     "title": "仕事カード",
+     "items": [
+      "何を入れる？",
+      "何が出る？",
+      "どこまでで合格？",
+      "どのくらいの頻度？"
+     ],
+     "say": "テストの前に、仕事をカードに書きます。何を入れるのか。何が出てほしいのか。どこまでできれば合格か。そして、どのくらいの頻度で動かすのか。カードに4行あれば十分です。",
+     "beats": [
+      "何を入れる",
+      "何が出て",
+      "合格",
+      "頻度"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "v": "terminal",
+     "title": "カードの見本",
+     "nodes": [
+      "仕事",
+      "合格ライン",
+      "件数"
+     ],
+     "caption": "数字は説明用の仮定",
+     "term": {
+      "title": "説明用のイメージ",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "仕事：メール1通を要約"
+       },
+       {
+        "out": "入力：貼り付けた本文"
+       },
+       {
+        "out": "合格：3文、作り話なし"
+       },
+       {
+        "out": "頻度：1日約40通"
+       }
+      ]
+     },
+     "say": "カードの例です。仕事は、お問い合わせメールの要約。入力は、貼り付けた本文。合格ラインは、3文で、書かれていないことを足さないこと。件数は1日に約40通、これは仮定です。",
+     "beats": [
+      "仕事",
+      "合格ライン",
+      "件数"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "v": "compare",
+     "title": "あいまいか、テストできるか",
+     "left": {
+      "title": "あいまい",
+      "items": [
+       "文章づくりを手伝って",
+       "正解がない",
+       "モデルを比べられない"
+      ]
+     },
+     "right": {
+      "title": "テストできる",
+      "items": [
+       "メール1通を3文で要約",
+       "合否がはっきり",
+       "どのモデルも同じ課題"
+      ]
+     },
+     "bad_left": true,
+     "say": "あいまいな仕事と、はっきりした仕事を比べましょう。文章づくりを手伝って、では採点できません。メール1通を3文にして、なら採点できます。採点できる課題は、比べられる課題です。",
+     "beats": [
+      "あいまい",
+      "はっきり"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "v": "stat",
+     "value": "仕事は1つ",
+     "label": "1回のテストにつき1つで、結果が明確に",
+     "say": "1回のテストでは、仕事は1つにします。3つの仕事があるなら、小さなテストを3回行います。仕事ごとに、別々のカードを書きましょう。1つの仕事で勝ったモデルが、別の仕事でも勝つとは限りません。",
+     "beats": [
+      "3回",
+      "別々"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "v": "points",
+     "title": "避けたい落とし穴3つ",
+     "items": [
+      "見栄えのよいデモ",
+      "たまたま良かった1回",
+      "目立つ点数だけ"
+     ],
+     "say": "始める前に避けたい落とし穴が3つ。見栄えのよいデモで選ぶこと。たまたま良かった1回の答えで選ぶこと。自分のデータではなく、目立つ点数で選ぶこと。どれも手早く決められますが、実際の仕事での動きは見えなくなります。",
+     "beats": [
+      "デモ",
+      "1回",
+      "点数"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    }
+   ]
+  },
+  {
+   "title": "5つの入力で試す",
+   "scenes": [
+    {
+     "v": "flow",
+     "title": "3ステップ",
+     "nodes": [
+      "仕事カード",
+      "本物の入力5つ",
+      "同じ採点"
+     ],
+     "caption": "同じ入力、同じ採点",
+     "say": "方法は3ステップだけです。仕事カードを書く。候補のどれにも、同じ本物の入力を5つ流す。どの答えも、同じやり方で採点する。",
+     "beats": [
+      "カード",
+      "5つ",
+      "採点"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "v": "terminal",
+     "title": "公平に回す",
+     "nodes": [
+      "同じ文章",
+      "同じ設定",
+      "1つのファイル"
+     ],
+     "caption": "公平な実行のイメージ",
+     "term": {
+      "title": "説明用のイメージ",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "入力1 → 候補A、B"
+       },
+       {
+        "out": "同じ文章、同じ設定"
+       },
+       {
+        "out": "答えは1つのファイルに保存"
+       }
+      ]
+     },
+     "say": "公平に回しましょう。どの候補にも、同じ文章を貼ります。使った設定を書き留めます。答えはすべて1つのファイルに保存して、あとで記憶に頼らず採点できるようにします。",
+     "beats": [
+      "同じ文章",
+      "設定",
+      "ファイル"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "v": "quote",
+     "tag": "テスト設計ガイド",
+     "text": "本番の課題の分布を、そのまま映す。",
+     "say": "磨いた入力ではなく、本物の入力を使います。ガイドは、本番の課題の分布を映した評価を設計するよう述べています。見栄えを狙って作ったサンプルは、間違ったサンプルです。",
+     "beats": [],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "v": "terminal",
+     "title": "5つを選ぶ",
+     "nodes": [
+      "典型3つ",
+      "最難関1つ",
+      "過去の失敗1つ"
+     ],
+     "caption": "私たちの提案。仕事に合わせて調整",
+     "term": {
+      "title": "説明用のイメージ",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "1〜3：典型的なケース"
+       },
+       {
+        "out": "4：思い出せる最も難しいもの"
+       },
+       {
+        "out": "5：以前うまくいかなかったもの"
+       }
+      ]
+     },
+     "say": "5つの入力の選び方の例です。典型的なものを3つ。覚えている中で最も難しいものを1つ。以前うまくいかなかったものを1つ。",
+     "beats": [
+      "典型的",
+      "難しい",
+      "うまくいかなかった"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "v": "quote",
+     "tag": "例外ケース",
+     "text": "例外ケースを忘れずに。",
+     "say": "例外ケースを飛ばさないでください。ガイドは、例外ケースを忘れずに考慮するよう、はっきり述べています。私たちの考えでは、難しい入力でこそ、候補の差がつきやすいのです。",
+     "beats": [],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "v": "points",
+     "title": "繰り返せる採点",
+     "items": [
+      "形式は合っている？",
+      "長さは合っている？",
+      "要点は全部ある？",
+      "作り話はない？"
+     ],
+     "say": "採点は、繰り返せる形にします。答えがはっきりする質問を選びましょう。形式、長さ、要点がそろっているか、作り話がないか。ガイドも、採点を自動化できるように質問を組み立てることを勧めています。",
+     "beats": [
+      "形式",
+      "長さ",
+      "要点",
+      "作り話"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "v": "compare",
+     "title": "5つは出発点",
+     "left": {
+      "title": "5つの入力",
+      "items": [
+       "素早い第一印象",
+       "大きな差は見える",
+       "証明ではない"
+      ]
+     },
+     "right": {
+      "title": "もっと多く",
+      "items": [
+       "より安定した姿",
+       "時間がかかる",
+       "大きな仕事では価値あり"
+      ]
+     },
+     "bad_left": false,
+     "say": "ガイドは、手作業で採点する少数の質問よりも、信号がやや弱くても数の多い質問を好むとまで述べています。最初の一巡なら、5つの入力は出発点で、証明ではありません。大きな仕事なら、増やしましょう。",
+     "beats": [
+      "5つ",
+      "増やし"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "v": "terminal",
+     "title": "採点表",
+     "nodes": [
+      "A：3",
+      "B：4",
+      "C：4、遅い"
+     ],
+     "caption": "数字は作り話。実測ではない",
+     "term": {
+      "title": "説明用のイメージ",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "A：5問中3問合格"
+       },
+       {
+        "out": "B：5問中4問合格"
+       },
+       {
+        "out": "C：5問中4問合格、遅い"
+       }
+      ]
+     },
+     "say": "例として、採点表です。候補Aは5つ中3つ合格。Bは4つ合格。Cも4つ合格ですが、遅い。数字は、形を見せるための作り話です。",
+     "beats": [
+      "A",
+      "B",
+      "C"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "v": "quote",
+     "tag": "まず基準を",
+     "text": "変える前に、基準を作る。",
+     "say": "最初の結果は、基準として残しましょう。調整のガイドは、プロンプトを変える前に、基準を確立するよう述べています。以後の変更は、すべてそれと比べます。",
+     "beats": [],
+     "src": "https://developers.openai.com/api/docs/guides/model-optimization"
+    }
+   ]
+  },
+  {
+   "title": "4つの軸で比べる",
+   "scenes": [
+    {
+     "v": "points",
+     "title": "4つの軸",
+     "items": [
+      "品質：合格率",
+      "速さ：待ち時間",
+      "費用：1回あたり",
+      "プライバシー：データの行き先"
+     ],
+     "say": "ここから、品質、速さ、費用、プライバシーの4つの軸で比べます。能力、速さ、費用は、公式の基準です。プライバシーは、私たちが足しました。4つとも、仕事カードの横に書きましょう。",
+     "beats": [
+      "品質",
+      "速さ",
+      "費用",
+      "プライバシー"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "v": "stat",
+     "value": "確認＋修正",
+     "label": "請求額だけでなく、自分の時間も数える",
+     "say": "自分の時間も数えましょう。あるガイドは、確認と修正にかかる時間も比べるよう勧めています。安い答えでも、書き直しが必要なら、かえって高くつくことがあります。請求額がゼロでも、時間は費用です。",
+     "beats": [
+      "確認と修正",
+      "時間"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "v": "compare",
+     "title": "実行の頻度",
+     "left": {
+      "title": "まれな仕事",
+      "items": [
+       "数回の実行",
+       "品質を優先",
+       "費用はほぼ目立たない"
+      ]
+     },
+     "right": {
+      "title": "常時の仕事",
+      "items": [
+       "1日中動く",
+       "速さと費用が積み上がる",
+       "軽い選択が勝つことも"
+      ]
+     },
+     "bad_left": false,
+     "say": "どのくらいの頻度で動くかも大切です。同じガイドは、ワークフローの実行頻度を考えるよう求めています。週1回の仕事と、1日中動く仕事は、別物です。",
+     "beats": [
+      "週1回",
+      "1日中"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "v": "terminal",
+     "title": "費用のスケッチ",
+     "nodes": [
+      "1日の回数",
+      "1回の価格",
+      "掛け算"
+     ],
+     "caption": "数字は仮定。価格は変わるので調べる",
+     "term": {
+      "title": "説明用のイメージ",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "1日の実行回数：40（仮定）"
+       },
+       {
+        "out": "1回の価格：提供元のページで確認"
+       },
+       {
+        "out": "1日の費用 = 回数 × 価格"
+       }
+      ]
+     },
+     "say": "費用の見積もりの例です。仕事が1日40回動くと仮定します。1回あたりの価格は、提供元のページで調べて、掛け算します。計算は簡単です。大事なのは、決める前に、自分の数字でやっておくことです。",
+     "beats": [
+      "40回",
+      "掛け算"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "v": "quote",
+     "tag": "提供元のページを読む",
+     "text": "まず、提供元のページを読む。",
+     "say": "プライバシーも、れっきとした軸です。ある提供元のページには、APIに送ったデータは、初期設定ではモデルの学習に使われないとあります。",
+     "beats": [],
+     "src": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+     "v": "points",
+     "title": "提供元のページで見る点",
+     "items": [
+      "学習に使われる？",
+      "ログはどう保管？",
+      "確認した日付"
+     ],
+     "say": "ページには、学習への利用や、ログの保管のしかたも書かれています。提供元ごとに、独自のページと規則があります。機密のものを貼る前に、自分の提供元のページを読み、確認した日付も控えておきましょう。",
+     "beats": [
+      "学習",
+      "ログ",
+      "日付"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+     "v": "flow",
+     "title": "文脈の大きさ",
+     "nodes": [
+      "最長の入力",
+      "窓の大きさ",
+      "収まれば試す"
+     ],
+     "caption": "大きさは提供元のページで調べる",
+     "say": "文脈の大きさも確認します。最長の入力を決め、モデルの窓の大きさと比べて、収まるなら試します。窓は作業記憶のようなもので、大きさは提供元のページで調べましょう。大きな窓は上限であって、品質の約束ではありません。",
+     "beats": [
+      "最長",
+      "大きさ",
+      "収まる"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    }
+   ]
+  },
+  {
+   "title": "深掘り：ツール・努力設定・乗り換え",
+   "scenes": [
+    {
+     "v": "quote",
+     "tag": "ドキュメントより",
+     "text": "文脈は多ければよいとは限らない。",
+     "say": "ただし、大きければ良いとは限りません。ドキュメントには、トークン数が増えると、正確さと想起が低下し、これをコンテキストロットと呼ぶ、とあります。自分の本物の長い入力で試しましょう。",
+     "beats": [],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "title": "文字以外の条件",
+     "items": [
+      "画像や文書は？",
+      "ツールや操作は？",
+      "とても長い入力は？",
+      "高速モードは？"
+     ],
+     "say": "仕事が文字以外に何を要するか、書き出しましょう。画像や文書は扱うか。ツールや操作は要るか。非常に長い入力はあるか。高速モードは要るか。機能はモデルごとに違うので、提供元のページで1つずつ確認してください。",
+     "beats": [
+      "画像",
+      "ツール",
+      "長い入力",
+      "高速"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "title": "始め方は2通り",
+     "left": {
+      "title": "効率優先",
+      "items": [
+       "軽いものから始める",
+       "しっかり試す",
+       "必要なら上げる"
+      ]
+     },
+     "right": {
+      "title": "能力優先",
+      "items": [
+       "最強から始める",
+       "プロンプトを磨く",
+       "あとで最適化"
+      ]
+     },
+     "bad_left": false,
+     "say": "始め方は2通りあります。効率優先は、速くて安いモデルから始め、差が見えたときだけ上げる方法。能力優先は、最も強いモデルから始め、あとで最適化する方法です。",
+     "beats": [
+      "効率優先",
+      "能力優先"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "tag": "努力設定",
+     "text": "乗り換える前に、努力設定を試す。",
+     "say": "提供元によっては、努力設定があります。1つのモデルの中で、知性と、速さや費用を引き換えにする設定です。乗り換えを考える前に、まず試しましょう。",
+     "beats": [],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "title": "替えるか、調整するか",
+     "left": {
+      "title": "モデルを替える",
+      "items": [
+       "大きな変更",
+       "全部を再テスト"
+      ]
+     },
+     "right": {
+      "title": "努力を調整",
+      "items": [
+       "小さな変更",
+       "同じセットを再実行"
+      ]
+     },
+     "bad_left": false,
+     "say": "あるガイドは、努力の調整のほうが、モデルの乗り換えよりも良い手段になることが多いと述べています。乗り換えは大きな変更で、努力の調整は小さな変更です。保存したテストが、何が変わったかを示してくれます。",
+     "beats": [
+      "乗り換え",
+      "努力"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "value": "最も軽い",
+     "label": "合格ラインを満たす設定のうち",
+     "say": "もう1つのガイドには、基準があります。品質の合格ラインを満たす、最も軽い設定を選ぶこと。最強のものではなく、自分のテストに通る中で、最も軽いものです。",
+     "beats": [
+      "合格ライン",
+      "最も軽い"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "title": "モデルの組み合わせ",
+     "nodes": [
+      "安いモデル：大量処理",
+      "難しい案件は引き上げ",
+      "強いモデル：判断"
+     ],
+     "caption": "大半のトークンは低い単価で計算",
+     "say": "モデルを組み合わせることもできます。安いモデルが大量の作業をこなし、強いモデルが難しい判断を担当します。ガイドには、実行役と助言役、指揮役と作業役という2つの型があります。まず1つのモデルで始め、採点表に差が見えたときだけ、2つ目を足しましょう。",
+     "beats": [
+      "安いモデル",
+      "難しい",
+      "強いモデル"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "title": "続けるか、替えるか",
+     "items": [
+      "まだ合格？続ける",
+      "5入力で勝つ？替える",
+      "同点でも安い？替える",
+      "それ以外は現状維持"
+     ],
+     "say": "続けるか替えるかの簡単な基準です。保存したテストにまだ合格し、費用も合うなら、続けます。5つの入力で候補が上回るか、同点で費用や待ち時間が少ないときだけ、替えます。それ以外は、うまくいっているものを使い続けましょう。",
+     "beats": [
+      "合格",
+      "上回る",
+      "同点",
+      "使い続け"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "title": "新しいモデルが出たとき",
+     "left": {
+      "title": "保存したテストなし",
+      "items": [
+       "記憶で決める",
+       "話題性で決める",
+       "何が変わったか不明"
+      ]
+     },
+     "right": {
+      "title": "あなたの5入力",
+      "items": [
+       "同じセットを再実行",
+       "基準と比べる",
+       "根拠のある判断"
+      ]
+     },
+     "bad_left": true,
+     "say": "モデルが変わると、結果もずれていきます。ガイドは、新しいモデルが出たら、以前の設定を見直すよう述べています。同じ5つの入力を再実行して、基準と比べましょう。",
+     "beats": [
+      "見直す",
+      "再実行"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "まとめ",
+   "scenes": [
+    {
+     "v": "flow",
+     "title": "まとめ",
+     "nodes": [
+      "仕事カード",
+      "本物の入力5つ",
+      "合格する最も軽いもの"
+     ],
+     "caption": "ランキングではなく方法",
+     "say": "まとめです。仕事カードを書く。どの候補にも、本物の入力5つを試す。品質、速さ、費用、プライバシーで比べる。そして、合格する最も軽い選択肢を選ぶ。4つの軸、1つの基準、保存した1つのテストです。",
+     "beats": [
+      "カード",
+      "5つ",
+      "最も軽い"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "v": "points",
+     "title": "今すぐ試そう",
+     "items": [
+      "仕事カードを書く",
+      "本物の入力を5つ選ぶ",
+      "同じ基準で採点",
+      "次回のために保存"
+     ],
+     "say": "では、最高のAIモデルはどれ？あなたの5つの入力で勝つものです。今すぐ試してください。仕事カードを書き、候補2つで入力5つを回します。1回やれば、毎回使えます。新しいモデルが出たら、同じセットを再実行しましょう。",
+     "beats": [
+      "カード",
+      "5つ",
+      "再実行"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    }
+   ]
+  }
+ ],
+ "format": "benchmark",
+ "value_types": [
+  "comparison_table",
+  "decision_framework",
+  "calculation",
+  "checklist",
+  "pitfalls"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+   "verified": "2026-12-06",
+   "claim": "Criteria: capabilities, speed, cost, effort; evaluation set is the most important step; two starting approaches; combining models"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/model-selection",
+   "verified": "2026-12-06",
+   "claim": "Same inputs, count checking and editing time, lightest setting that meets the bar, revisit on new models"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "verified": "2026-12-06",
+   "claim": "Evals mirror the real task distribution, include edge cases, automate grading, favor volume"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/model-optimization",
+   "verified": "2026-12-06",
+   "claim": "Establish an eval baseline before changing prompts"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/your-data",
+   "verified": "2026-12-06",
+   "claim": "This provider's API data is not used for training by default; the page explains log retention"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-06",
+   "claim": "Context window is working memory, sizes differ by model, accuracy degrades as tokens grow"
+  }
+ ],
+ "native_review": false
+}

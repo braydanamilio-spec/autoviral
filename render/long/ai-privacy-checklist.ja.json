@@ -1,0 +1,749 @@
+{
+ "outro": {
+  "takeaway": "チャットは保存・閲覧・学習されうる。",
+  "action": "学習をオフ、一時チャットを使う。",
+  "next": "AIはなぜ作り話をする？"
+ },
+ "lang": "ja",
+ "tts": "auto",
+ "series": "一歩ずつAI",
+ "ep": "長編12",
+ "title": "チャットボットに何を貼る？チャットの行き先と5項目チェックリスト",
+ "thumb": {
+  "line1": "何を貼る？",
+  "line2": "5項目チェック",
+  "badge": "！",
+  "tag": "AIのプライバシー"
+ },
+ "chapters": [
+  {
+   "title": "はじめに",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "lines": [
+      "契約書を1通貼ったら",
+      "その文章、どこへ？"
+     ],
+     "tag": "AIのプライバシー確認",
+     "say": "契約書を1通、チャットボットに貼ったら、その文章はどこへ？この動画の終わりには、確認するスイッチ2つと、5項目のチェックリストがわかります。",
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "terminal",
+     "title": "1回の貼り付け",
+     "nodes": [
+      "社名",
+      "金額",
+      "住所"
+     ],
+     "caption": "送信を1回押すだけ",
+     "term": {
+      "title": "説明用のイメージ",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "> 契約書の全文をここに貼る"
+       },
+       {
+        "out": "[両社の社名]"
+       },
+       {
+        "out": "[金額・所在地]"
+       },
+       {
+        "out": "→ 送信"
+       }
+      ]
+     },
+     "say": "仮の例です。契約書の全文を貼ってください、と言われて、全部を貼り付けます。両社の社名、金額、住所まで、1つの入力欄に入ります。私的な会話のようで、実は非公開のメモではありません。",
+     "beats": [
+      "社名",
+      "金額",
+      "住所"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    }
+   ]
+  },
+  {
+   "title": "チャットの行き先",
+   "scenes": [
+    {
+     "v": "points",
+     "title": "起こりうること3つ",
+     "items": [
+      "保存される",
+      "一部を人が読む",
+      "学習に使われる"
+     ],
+     "say": "チャットは、非公開のメモではありません。サービスと設定によっては、提供元が保存したり、一部を人が読んだり、今後のモデルの学習に使ったりします。",
+     "beats": [
+      "保存",
+      "人が読",
+      "学習"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "quote",
+     "tag": "OpenAIのヘルプ",
+     "text": "個人向けは、オプトアウトしない限り学習に使われうる。",
+     "say": "OpenAIのヘルプページによると、個人向けプランでは、あなたの内容がモデルの学習に使われることがあります。望まないなら、自分でオプトアウトが必要です。登録時に1回選んで終わり、ではありません。",
+     "beats": [],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "compare",
+     "title": "同じチャットボットでも規則は別",
+     "left": {
+      "title": "個人向けプラン",
+      "items": [
+       "学習に使われうる",
+       "自分で停止する",
+       "設定を確認する"
+      ]
+     },
+     "right": {
+      "title": "法人・API",
+      "items": [
+       "初期設定では不使用",
+       "契約で決まる",
+       "管理者に確認する"
+      ]
+     },
+     "bad_left": false,
+     "say": "プランによっても違います。同じページに、ビジネス、エンタープライズ、APIの内容は、初期設定ではモデル改善に使われないとあります。個人向けは扱いが違うので、どのアカウントでログインしているかが大切です。",
+     "beats": [
+      "ビジネス",
+      "個人向け"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "stat",
+     "value": "人の目",
+     "label": "チャットの一部を人が読む可能性",
+     "say": "Googleのページは、人の関与をはっきり書いています。訓練を受けた委託先を含む審査担当者が、チャットの一部を読みます。読まれて困る内容は、入力しないでください。",
+     "beats": [
+      "審査担当者",
+      "入力"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "quote",
+     "tag": "Claudeのプライバシーセンター",
+     "text": "入口は2つ。設定がオンか、安全上のフラグ。",
+     "say": "Claudeのプライバシーセンターによると、チャットが学習に使われうるのは、Model Improvementの設定がオンのとき、または、安全性の審査のためにチャットにフラグが付いたときです。",
+     "beats": [],
+     "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
+    },
+    {
+     "v": "flow",
+     "title": "貼り付けた文章の道のり",
+     "nodes": [
+      "貼り付ける",
+      "保存される",
+      "設定で決まる"
+     ],
+     "caption": "提供元のページを開こう",
+     "say": "つまり、貼り付けた文章の行き先は、こうなります。貼る、保存される、あとは設定しだい。設定の名前は提供元ごとに違い、画面もよく変わります。",
+     "beats": [
+      "貼る",
+      "保存",
+      "設定"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "terminal",
+     "title": "3語で確かめる",
+     "nodes": [
+      "学習",
+      "履歴",
+      "保持"
+     ],
+     "caption": "3つの質問、3つの答え",
+     "term": {
+      "title": "提供元のページで検索",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "1. 学習：オンかオフか"
+       },
+       {
+        "out": "2. 履歴：残るのか"
+       },
+       {
+        "out": "3. 保持：いつまでか"
+       }
+      ]
+     },
+     "say": "自分で確かめるには、使っている提供元のプライバシーのページを開きます。学習、履歴、保持の3語で探して、3つの答えを紙に書き出しましょう。",
+     "beats": [
+      "学習",
+      "履歴",
+      "保持"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    }
+   ]
+  },
+  {
+   "title": "2つのスイッチ",
+   "scenes": [
+    {
+     "v": "terminal",
+     "title": "スイッチ1：学習をオフ",
+     "nodes": [
+      "設定を開く",
+      "データの項目",
+      "オフにする"
+     ],
+     "caption": "メニュー名は変わるので、ページで確認",
+     "term": {
+      "title": "ヘルプページの手順",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Settings"
+       },
+       {
+        "out": "  → Data controls"
+       },
+       {
+        "out": "    Improve the model for everyone: Off"
+       }
+      ]
+     },
+     "say": "1つ目のスイッチは、学習をオフにすることです。ChatGPTのヘルプの英語版では、Settings、Data controls、Improve the model for everyoneの順で、オフにします。日本語の表示は違うことがあるので、提供元のページで確認してください。",
+     "beats": [
+      "Settings",
+      "Data controls"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "points",
+     "title": "スイッチ2：一時チャット",
+     "items": [
+      "履歴に残らない",
+      "新しいメモリなし",
+      "学習に使われない"
+     ],
+     "say": "2つ目のスイッチは、一時チャットで、ワンクリックです。OpenAIによると、一時チャットは履歴に残らず、新しいメモリも作られず、一時のままなら、モデル改善にも使われません。",
+     "beats": [
+      "履歴",
+      "メモリ",
+      "モデル改善"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    },
+    {
+     "v": "compare",
+     "title": "名前は違っても同じ発想",
+     "left": {
+      "title": "Claude",
+      "items": [
+       "incognitoチャット",
+       "改善には使われない",
+       "アプリ内で探す"
+      ]
+     },
+     "right": {
+      "title": "Gemini",
+      "items": [
+       "一時的なチャット",
+       "学習に使われない",
+       "アプリ内で探す"
+      ]
+     },
+     "bad_left": false,
+     "say": "ほかの提供元にも、名前の違う同じ仕組みがあります。機密性の高い会話の前に、探しておきましょう。Claudeはincognitoチャットと呼び、Claudeの改善には使わないとしています。Geminiは、一時的なチャットは学習に使わないとしています。名前もメニューも違うので、各アプリで確認してください。",
+     "beats": [
+      "Claude",
+      "Gemini"
+     ],
+     "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
+    },
+    {
+     "v": "stat",
+     "value": "一時でも保管",
+     "label": "安全のため、しばらく残る場合がある",
+     "say": "ただし、一時だからといって、見えなくなるわけではありません。OpenAIは、安全上の理由で、限られた期間コピーを保持することがあるとしています。Geminiも、一時的なチャットをしばらくの間、アカウントに紐づけて保持します。",
+     "beats": [
+      "安全上",
+      "Gemini"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    },
+    {
+     "v": "flow",
+     "title": "3択の使い分け",
+     "nodes": [
+      "機密：一時チャット",
+      "仕事：管理者に確認",
+      "公開文：通常チャット"
+     ],
+     "caption": "私たちの目安",
+     "say": "では、どう使い分けるか。まず、これは機密かを考えます。機密なら、一時チャットを使い、名前は消します。仕事の文書なら、管理者に確認します。公開されている文章なら、通常のチャットで構いません。",
+     "beats": [
+      "機密",
+      "管理者",
+      "公開"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    }
+   ]
+  },
+  {
+   "title": "深掘り：細かい注意点",
+   "scenes": [
+    {
+     "v": "quote",
+     "tag": "フィードバックの落とし穴",
+     "text": "親指1回で、選択が覆ることもある。",
+     "say": "高評価・低評価のボタンにも、落とし穴があります。OpenAIによると、学習をオフにしていても、フィードバックを送ると、会話全体が学習に使われることがあります。",
+     "beats": [],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "value": "フィードバック",
+     "label": "IDは外れても、学習には使われうる",
+     "say": "Claudeのページには、フィードバックはユーザーIDとの紐づけが外されるものの、学習に使われうるとあります。フィードバックのボタンは、共有する判断です。意識して押しましょう。",
+     "beats": [
+      "ユーザーID",
+      "共有"
+     ],
+     "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "title": "保存すると規則が変わる",
+     "left": {
+      "title": "一時のあいだ",
+      "items": [
+       "履歴に残らない",
+       "学習に使われない",
+       "新しいメモリなし"
+      ]
+     },
+     "right": {
+      "title": "保存したあと",
+      "items": [
+       "通常のチャットになる",
+       "自分の設定が適用",
+       "履歴に表示される"
+      ]
+     },
+     "bad_left": false,
+     "say": "一時チャットを保存すると、扱いも変わります。OpenAIによると、保存した時点で、あなたのモデル改善の設定が再び適用されます。",
+     "beats": [
+      "保存",
+      "設定"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "title": "漏れる地点は貼り付け",
+     "items": [
+      "コネクタの内容は対象外",
+      "自分で貼れば対象",
+      "貼り付けが判断"
+     ],
+     "say": "コネクタはどうでしょう。Claudeのページによると、コネクタ由来の生の内容は対象外ですが、あなたが自分でチャットにコピーした分は別です。貼り付けること自体が、判断なのです。",
+     "beats": [
+      "コネクタ",
+      "コピー",
+      "貼り付け"
+     ],
+     "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "value": "これから",
+     "label": "スイッチは新しいチャットだけに効く",
+     "say": "スイッチは、時間を巻き戻せません。Googleのページによると、学習をオフにすると、今後のチャットが学習に使われなくなります。すでに送った分は、提供元のページで確認してください。",
+     "beats": [
+      "今後",
+      "すでに送った"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "tag": "この動画の限界",
+     "text": "方針は変わる。提供元のページを確認。",
+     "say": "正直なお断りです。これは法的な助言ではなく、方針も変わります。ここで紹介した内容は、提供元のページを開くきっかけとして使い、代わりにはしないでください。ページの日付も確認しましょう。",
+     "beats": [],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "value": "削除でも残る",
+     "label": "審査されたチャットは削除後も残りうる",
+     "say": "保持について、Googleのページには、審査担当者が見たチャットは、削除したあとも保持されることがある、とあります。履歴をオフにしても、すべてがすぐに消えるわけではありません。",
+     "beats": [
+      "削除",
+      "履歴"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "5項目のチェックリスト",
+   "scenes": [
+    {
+     "v": "flow",
+     "title": "5項目と1つの習慣",
+     "nodes": [
+      "秘密情報とコード",
+      "身元とお金",
+      "他人の情報"
+     ],
+     "caption": "残る2つは、仕事のファイルと健康・法律",
+     "say": "チェックリストです。チャットボットに入れないものが5つと、習慣が1つ。実際の情報を、置き換えの文字に替えることです。1つずつ、手短に見ていきます。覚えるのは、1項目あたり10秒ほどです。",
+     "beats": [
+      "5つ",
+      "習慣",
+      "10秒"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "points",
+     "title": "項目1：秘密情報",
+     "items": [
+      "パスワード",
+      "APIキー",
+      "ワンタイムコード",
+      "復元フレーズ"
+     ],
+     "say": "1つ目、秘密情報です。パスワード、APIキー、ワンタイムコード、ウォレットの復元フレーズ。チャットボットが、これらを必要とすることはありません。もし入力してしまったら、漏れたものとして、すぐに変更してください。",
+     "beats": [
+      "パスワード",
+      "APIキー",
+      "ワンタイム",
+      "復元"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "points",
+     "title": "項目2：身元とお金",
+     "items": [
+      "マイナンバー",
+      "パスポート番号",
+      "カード番号",
+      "口座番号"
+     ],
+     "say": "2つ目、身元とお金です。マイナンバー、パスポート番号、カード番号、銀行の口座番号。文章作成にも、コードにも、計画づくりにも、これらは要りません。共有する理由はありません。",
+     "beats": [
+      "マイナンバー",
+      "パスポート",
+      "カード",
+      "口座"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "compare",
+     "title": "項目3：他人の情報",
+     "left": {
+      "title": "貼ってよい",
+      "items": [
+       "自分の文章",
+       "作った例文",
+       "名前を消した下書き"
+      ]
+     },
+     "right": {
+      "title": "入れない",
+      "items": [
+       "友人のメッセージ",
+       "取引先のファイル",
+       "患者の情報"
+      ]
+     },
+     "bad_left": false,
+     "say": "3つ目、他人の情報です。友人のメッセージ、取引先のファイル、患者の情報。本人は同意していません。代わりに、作った例文を使いましょう。",
+     "beats": [
+      "友人",
+      "取引先"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "terminal",
+     "title": "項目4：仕事のファイル",
+     "nodes": [
+      "公開済み？",
+      "許可あり？",
+      "名前は消した？"
+     ],
+     "caption": "1つでも「いいえ」なら中止",
+     "term": {
+      "title": "貼る前の3つの質問",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "1. このファイルは公開済み？"
+       },
+       {
+        "out": "2. 会社はこのツールを認めている？"
+       },
+       {
+        "out": "3. 名前は消した？"
+       }
+      ]
+     },
+     "say": "4つ目、仕事のファイルです。契約書、未公開のコード、社内文書。貼る前に、公開済みか、許可されているか、名前は消したか、の3つを自問します。会社が認めているツールも確認しましょう。",
+     "beats": [
+      "公開済み",
+      "許可",
+      "名前"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "points",
+     "title": "項目5：健康と法律",
+     "items": [
+      "名前つきの診療記録",
+      "生年月日",
+      "事件の詳細",
+      "名前を消して質問"
+     ],
+     "say": "5つ目、名前と結びついた、健康や法律の情報です。どうしても聞きたいときは、名前、生年月日、住所を消しましょう。チャットボットは、医師や弁護士の代わりにはなりません。",
+     "beats": [
+      "名前",
+      "生年月日",
+      "医師"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "compare",
+     "title": "習慣：置き換え",
+     "left": {
+      "title": "置き換え前",
+      "items": [
+       "山田様",
+       "請求書4471",
+       "実際の自宅住所"
+      ]
+     },
+     "right": {
+      "title": "置き換え後",
+      "items": [
+       "[取引先]様",
+       "請求書[番号]",
+       "[住所]"
+      ]
+     },
+     "bad_left": true,
+     "say": "ここで習慣です。貼る前に、実際の情報を置き換えの文字に替えます。文章の構成や言い回しは、チャットボットが直せます。本物の名前は、手元に残ります。",
+     "beats": [
+      "置き換え",
+      "手元"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "points",
+     "title": "10秒テスト",
+     "items": [
+      "他人に読まれても平気？",
+      "漏れたら誰に影響？",
+      "置き換えで足りない？"
+     ],
+     "say": "貼る前に、私たち独自の10秒テストを加えましょう。提供元のルールではなく、習慣です。見知らぬ人が読んでも平気か。漏れたら、誰に影響するか。置き換えの文字で済まないか。",
+     "beats": [
+      "平気",
+      "影響",
+      "置き換え"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "terminal",
+     "title": "整えたプロンプト",
+     "nodes": [
+      "お願いを書く",
+      "空欄入りを貼る",
+      "名前は後で戻す"
+     ],
+     "caption": "言い回しはボットが直し、実名は手元に",
+     "term": {
+      "title": "説明用のイメージ",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "この手紙をもっと丁寧にして："
+       },
+       {
+        "out": "[取引先]様、[会社名]の請求書[番号]の件"
+       },
+       {
+        "out": "→ 本物の名前は、あとで手元で入れる"
+       }
+      ]
+     },
+     "say": "整えたプロンプトの例です。メール全文を貼る代わりに、この手紙をもっと丁寧に、と書いて、空欄入りの版を貼ります。本物の名前は、あとから自分のパソコンで戻します。",
+     "beats": [
+      "空欄",
+      "自分のパソコン"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    }
+   ]
+  },
+  {
+   "title": "今日やること",
+   "scenes": [
+    {
+     "v": "flow",
+     "title": "今日の10分",
+     "nodes": [
+      "データ設定を開く",
+      "学習をオフにする",
+      "機密は一時チャット"
+     ],
+     "caption": "10分は私たちの仮定",
+     "say": "今日やることです。仮に10分としましょう。データの設定を開き、学習をオフにして、機密のことは一時チャットで扱います。そして、同僚か友人に1人、同じことを伝えてください。",
+     "beats": [
+      "設定",
+      "学習",
+      "一時チャット"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "compare",
+     "title": "役立つ習慣と危ない習慣",
+     "left": {
+      "title": "役立つ習慣",
+      "items": [
+       "設定を確認",
+       "一時チャット",
+       "名前を空欄に"
+      ]
+     },
+     "right": {
+      "title": "危ない習慣",
+      "items": [
+       "貼ってから考える",
+       "気軽にフィードバック",
+       "仕事に個人アカウント"
+      ]
+     },
+     "bad_left": false,
+     "say": "習慣は2種類あります。役に立つのは、設定を確認する、一時チャットを使う、名前を空欄に替える。危ないのは、貼ってから考える、フィードバックを気軽に押す、仕事に個人のアカウントを使う。",
+     "beats": [
+      "役に立つ",
+      "危ない"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "points",
+     "title": "仕事用アカウント",
+     "items": [
+      "個人向けと初期設定が違う",
+      "管理者に確認する",
+      "迷ったら貼らない"
+     ],
+     "say": "では、仕事用のアカウントは？ビジネス向けのプランは、初期設定が違います。仕事の内容を貼る前に、管理者に確認してください。誰も答えられないなら、公開されるものとして扱いましょう。",
+     "beats": [
+      "初期設定",
+      "管理者",
+      "公開"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    }
+   ]
+  },
+  {
+   "title": "まとめ",
+   "scenes": [
+    {
+     "v": "flow",
+     "title": "まとめ",
+     "nodes": [
+      "保存・閲覧・学習",
+      "スイッチ2つ",
+      "入れないもの5つ"
+     ],
+     "caption": "提供元のページで確認しよう",
+     "say": "まとめです。チャットは、保存され、一部を審査担当者が読み、学習に使われることがあります。スイッチは2つ。そして、入れないものが5つあります。",
+     "beats": [
+      "保存",
+      "スイッチ",
+      "5つ"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "v": "points",
+     "title": "今すぐ試そう",
+     "items": [
+      "データ設定を開く",
+      "学習をオフにする",
+      "一時チャットを試す",
+      "名前を空欄に替える"
+     ],
+     "say": "契約書を1通貼ったら、その文章はどこへ行ったのか。保存されたかもしれず、読まれたかもしれず、学習に使われたかもしれません。今は、確かめられます。今すぐ試してください。チャットボットのデータ設定を開いて、スイッチを切り替えましょう。",
+     "beats": [
+      "保存",
+      "データ設定",
+      "スイッチ"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    }
+   ]
+  }
+ ],
+ "format": "teardown",
+ "value_types": [
+  "decision_framework",
+  "pitfalls",
+  "runnable_code",
+  "checklist"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+ "sources": [
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "OpenAI: individual plans may train, how to opt out, feedback caveat, business and API defaults"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+   "verified": "2026-12-06",
+   "claim": "OpenAI: temporary chats not in history or training while temporary; saving applies your setting"
+  },
+  {
+   "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+   "verified": "2026-12-06",
+   "claim": "Claude: Model Improvement setting, incognito chats, safety flags, feedback, connectors"
+  },
+  {
+   "url": "https://support.google.com/gemini/answer/13594961",
+   "verified": "2026-12-06",
+   "claim": "Gemini: reviewers read a subset, temporary chats, turning training off covers future chats"
+  }
+ ],
+ "native_review": false
+}

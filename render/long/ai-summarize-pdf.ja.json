@@ -1,0 +1,737 @@
+{
+ "outro": {
+  "takeaway": "引用、節ごと、3つの確認。",
+  "action": "要約が引くページを3つ開く。",
+  "next": "プロンプトの書き方"
+ },
+ "lang": "ja",
+ "tts": "auto",
+ "series": "一歩ずつAI",
+ "ep": "長編8",
+ "title": "長いPDFをAIで要約しても事実を失わない方法：引用・節ごと・3つの確認",
+ "thumb": {
+  "line1": "PDF要約：",
+  "line2": "事実を守る",
+  "badge": "！",
+  "tag": "AIと長い文書"
+ },
+ "chapters": [
+  {
+   "title": "はじめに",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "lines": [
+      "なめらかな要約",
+      "事実は残ってる？"
+     ],
+     "tag": "AIと長いPDF",
+     "say": "なめらかな要約に、事実は全部残っている？数字が1つ変わっているかもしれません。この動画の終わりには、確かめるための3ステップがわかります。",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "title": "見えるもの、見えないもの",
+     "left": {
+      "title": "見えるもの",
+      "items": [
+       "なめらかな文",
+       "自信のある口調"
+      ]
+     },
+     "right": {
+      "title": "見えないもの",
+      "items": [
+       "どのページが出典か",
+       "数字が変わったか"
+      ]
+     },
+     "bad_left": false,
+     "say": "問題はここです。見えるのは、なめらかな文と、自信のある口調だけ。どのページから来た話なのか、数字がこっそり変わっていないかは、見えません。だから、モデルに根拠を見せさせます。",
+     "beats": [
+      "なめらかな文",
+      "どのページ"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "title": "3ステップの計画",
+     "items": [
+      "ページ番号つきの引用",
+      "1節ずつ要約",
+      "主張3つを自分で確認"
+     ],
+     "say": "計画はこうです。1つ目、ページ番号つきの引用を求める。2つ目、1節ずつ要約する。3つ目、主張を3つ選んで、元の文書で自分で確かめる。そのあと、限界についても見ます。有名な論文も出てきます。",
+     "beats": [
+      "引用",
+      "1節ずつ",
+      "3つ"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "長いPDFがすり抜ける理由",
+   "scenes": [
+    {
+     "v": "stat",
+     "value": "1500〜3000",
+     "label": "1ページあたりのトークン数（テキストのみ）",
+     "say": "まず、大きさです。AnthropicのPDFのドキュメントによると、1ページは、テキストだけで、通常1500から3000トークンを使います。さらに、各ページは画像としても入り、最大で1568トークンが加わります。",
+     "beats": [
+      "1500",
+      "1568"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+     "v": "compare",
+     "title": "仮定：300ページの報告書",
+     "left": {
+      "title": "1ページ1500なら",
+      "items": [
+       "300 × 1500",
+       "= 45万トークン"
+      ]
+     },
+     "right": {
+      "title": "1ページ3000なら",
+      "items": [
+       "300 × 3000",
+       "= 90万トークン"
+      ]
+     },
+     "bad_left": false,
+     "say": "仮定の例です。300ページの報告書だとします。1ページ1500トークンなら、45万トークン。3000なら、90万トークン。テキストだけで、まだ何も質問していません。",
+     "beats": [
+      "45万",
+      "90万"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+     "v": "compare",
+     "title": "1回のリクエストの上限",
+     "left": {
+      "title": "20万トークンの窓",
+      "items": [
+       "最大100ページ",
+       "早く埋まる"
+      ]
+     },
+     "right": {
+      "title": "100万トークンの窓",
+      "items": [
+       "最大600ページ",
+       "密なPDFは埋まる"
+      ]
+     },
+     "bad_left": false,
+     "say": "ドキュメントによると、1回のリクエストで扱えるのは、100万トークンの窓のモデルなら最大600ページ、20万トークンの窓なら100ページです。ただし、ページ数は上限の1つにすぎません。文字の詰まったPDFは、先に窓を埋めてしまいます。",
+     "beats": [
+      "600ページ",
+      "100ページ"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+     "v": "quote",
+     "tag": "ドキュメントより",
+     "text": "文脈は多ければよいとは限らない。",
+     "say": "でも、収まることと、理解することは別です。ドキュメントには、文脈は多ければよいとは限らず、トークン数が増えると、正確さと想起が低下するとあります。これをコンテキストロットと呼んでいます。",
+     "beats": [],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    },
+    {
+     "v": "flow",
+     "title": "イメージ：すき間",
+     "nodes": [
+      "長い文書を入れる",
+      "記憶がぼやける",
+      "隙間を埋める"
+     ],
+     "caption": "イメージであって、測定ではない",
+     "say": "こんなイメージです。これは例えであって、測定ではありません。長い入力、ぼやけた記憶、そして、もっともらしい文章で埋められた隙間。",
+     "beats": [
+      "長い入力",
+      "ぼやけた",
+      "隙間"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "ステップ1：ページつきの引用",
+   "scenes": [
+    {
+     "v": "quote",
+     "tag": "公式の指針",
+     "text": "まず関連部分を引用し、それから答える。",
+     "say": "ステップ1です。長い文書について、Anthropicの指針は、まず関連する部分を引用させ、それから作業をさせることです。そうすれば、モデルは本物の文章に留まり、残りは無視できます。",
+     "beats": [],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "terminal",
+     "title": "コピーして使う型",
+     "nodes": [
+      "先に引用",
+      "ページ番号",
+      "引用から答える"
+     ],
+     "caption": "ドキュメントをもとに作った型",
+     "term": {
+      "title": "私たちが作った型",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "> 答えになる箇所を引用して。"
+       },
+       {
+        "out": "> 引用ごとにページ番号をつけて。"
+       },
+       {
+        "out": "> なければ「関連する引用なし」と言って。"
+       },
+       {
+        "out": "> そのあと、引用だけで答えて。"
+       }
+      ]
+     },
+     "say": "コピーして使えるプロンプトです。私の質問に答える箇所を引用して。引用ごとに、ページ番号をつけて。なければ、関連する引用なし、と言って。そのうえで、その引用だけを使って答えて。",
+     "beats": [
+      "引用して",
+      "ページ番号",
+      "関連する引用なし"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "title": "ページ番号の理由",
+     "items": [
+      "正確なページを開ける",
+      "作った引用は見つからない",
+      "引用なし＝まだ証拠なし"
+     ],
+     "say": "なぜページ番号か。正確なページを、数秒で開けるからです。作られた引用は、そこにはありません。そして、モデルが引用できないなら、その主張には、まだ証拠がありません。",
+     "beats": [
+      "数秒",
+      "作られた",
+      "証拠"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "quote",
+     "tag": "ノーと言う許可",
+     "text": "文書になければ、そう言って。",
+     "say": "もう一行、効くものがあります。わからないと言う許可です。Anthropicのガイドは、不確かさを認めることで、誤情報を大幅に減らせると述べています。PDFに書かれていなければ、文書にありません、と答えて、と書きましょう。",
+     "beats": [],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "title": "ふつうか、先に引用か",
+     "left": {
+      "title": "ふつうの要約",
+      "items": [
+       "なめらかな文",
+       "確かめる材料なし"
+      ]
+     },
+     "right": {
+      "title": "先に引用",
+      "items": [
+       "引用とページ",
+       "すぐ確かめられる"
+      ]
+     },
+     "bad_left": true,
+     "say": "2つを比べましょう。ふつうの要約は、なめらかな文だけで、確かめる材料がありません。先に引用させれば、主張の隣に根拠が並ぶので、確認がずっと早くなります。",
+     "beats": [
+      "ふつうの要約",
+      "先に引用"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "title": "引用でも失敗しうる",
+     "items": [
+      "開いて確かめる",
+      "引用が少し変わることも",
+      "誤りは減るがゼロではない"
+     ],
+     "say": "注意があります。Anthropicのガイド自身が、これらの手法は幻覚を大きく減らすが、なくしはしないと述べています。ですから、ページを開いて、言葉を見比べてください。",
+     "beats": [
+      "ページを開いて",
+      "見比べ",
+      "なくしは"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "ステップ2：1節ずつ",
+   "scenes": [
+    {
+     "v": "flow",
+     "title": "節ごとに進める",
+     "nodes": [
+      "章ごとに分ける",
+      "部分ごとに要約",
+      "メモを統合"
+     ],
+     "caption": "密なPDFは分けるよう、ドキュメントも提案",
+     "say": "ステップ2です。PDFを丸ごと一度に渡さないでください。章や見出しで分けます。各部分を、引用とページつきで要約します。そのあと、短いメモを1つの要約にまとめます。",
+     "beats": [
+      "章や見出し",
+      "要約",
+      "まとめます"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+     "v": "terminal",
+     "title": "1部分のプロンプト",
+     "nodes": [
+      "1部分だけ",
+      "箇条書き5つ",
+      "ページつき"
+     ],
+     "caption": "説明用のイメージ",
+     "term": {
+      "title": "説明用のイメージ",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "第3部だけ（41〜58ページ）。"
+       },
+       {
+        "out": "5つの箇条書き、それぞれに"
+       },
+       {
+        "out": "引用1つとページ番号。"
+       },
+       {
+        "out": "外の知識は使わない。"
+       }
+      ]
+     },
+     "say": "各部分のプロンプトは、短くて済みます。第3部だけ、41ページから58ページ。箇条書き5つ。それぞれに、引用1つとそのページ。外の知識は使わない。",
+     "beats": [
+      "第3部",
+      "5つ",
+      "外の知識"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "title": "統合：私たちの考え",
+     "items": [
+      "確認済みのメモだけ渡す",
+      "ページ番号は全部残す",
+      "最終版も確かめられる"
+     ],
+     "say": "統合のときは、モデルに、引用とページつきの短いメモだけを渡します。ページ番号は、すべて残すよう指示します。すると、最終の要約は、元のPDFではなく、確認済みのメモから書かれ、あとからも確かめられます。",
+     "beats": [
+      "短いメモ",
+      "ページ番号",
+      "確認済み"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "title": "私たちの考え",
+     "left": {
+      "title": "1つの大きなプロンプト",
+      "items": [
+       "PDF丸ごと一度に",
+       "密なページが窓を埋める"
+      ]
+     },
+     "right": {
+      "title": "1節ずつ",
+      "items": [
+       "1回に1部分",
+       "小さく確かめやすいメモ"
+      ]
+     },
+     "bad_left": true,
+     "say": "なぜ効くのか。これはベンチマークではなく、私たちの考えです。各部分がずっと小さいので、モデルが混ぜるものも減り、各メモも、あなたが確かめられる大きさになります。",
+     "beats": [
+      "小さい",
+      "確かめられる"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "title": "継ぎ目に注意",
+     "items": [
+      "2つの部分にまたがる事実",
+      "数行を重ねる",
+      "統合後に名前と数字を確認"
+     ],
+     "say": "落とし穴が1つ。境目をまたぐ事実です。表が、ある部分で始まり、次の部分で終わることもあります。数行を重ねて切り、統合のあとは、名前と数字を確認しましょう。",
+     "beats": [
+      "境目",
+      "数行",
+      "名前と数字"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    }
+   ]
+  },
+  {
+   "title": "ステップ3：主張を3つ確かめる",
+   "scenes": [
+    {
+     "v": "points",
+     "title": "3つの主張を選ぶ",
+     "items": [
+      "数字か日付を1つ",
+      "名前か引用を1つ",
+      "意外だった主張を1つ"
+     ],
+     "say": "ステップ3です。要約から、主張を3つ選びます。数字か日付を1つ。名前か引用を1つ。そして、意外だった主張を1つ。意外なものほど、しっかり確かめる価値があります。",
+     "beats": [
+      "数字か日付",
+      "名前か引用",
+      "意外"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "title": "自己チェックのプロンプト",
+     "nodes": [
+      "主張ごとに",
+      "引用を探す",
+      "なければ削除"
+     ],
+     "caption": "誤りは減るが、ゼロにはならない",
+     "term": {
+      "title": "公式ガイドより",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "要約の主張ごとに、"
+       },
+       {
+        "out": "それを裏づける直接の引用を探して。"
+       },
+       {
+        "out": "引用がなければ、その主張は削除。"
+       },
+       {
+        "out": "削除した箇所は[]で示す。"
+       }
+      ]
+     },
+     "say": "モデルに自己チェックさせるなら、ドキュメントの方法を使います。主張ごとに、それを裏づける引用を探させる。引用がなければ、その主張は削除させて、空のかっこで印をつけます。",
+     "beats": [
+      "主張ごと",
+      "引用がなければ",
+      "空のかっこ"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "title": "3つの主張の確認",
+     "nodes": [
+      "主張を3つ選ぶ",
+      "引用のページを開く",
+      "一致か、誤りの印"
+     ],
+     "caption": "1つ外れたら、その節をやり直す",
+     "say": "次は人間の出番です。引用されたページを開き、前後の文脈ごと引用を読み、数字や名前を照合します。1つでも合わなければ、その節全体を疑って、もう一度実行します。",
+     "beats": [
+      "ページを開き",
+      "照合",
+      "もう一度"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "title": "仮定：1件の不一致",
+     "left": {
+      "title": "要約の記述",
+      "items": [
+       "12週間",
+       "14ページを引用"
+      ]
+     },
+     "right": {
+      "title": "14ページの記述",
+      "items": [
+       "8週間",
+       "不一致：やり直し"
+      ]
+     },
+     "bad_left": true,
+     "say": "仮定の例です。要約には、試験期間は12週間で、14ページを引用、とあります。14ページを開くと、8週間と書いてある。これは外れです。その節をやり直し、ほかの主張も確かめます。",
+     "beats": [
+      "12週間",
+      "8週間"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "title": "3つの確認は見本であって証明ではない",
+     "left": {
+      "title": "わかること",
+      "items": [
+       "明らかな誤りが早く見える",
+       "引用が本物か"
+      ]
+     },
+     "right": {
+      "title": "わからないこと",
+      "items": [
+       "ほかの主張が全部正しいか",
+       "大事な内容の漏れ"
+      ]
+     },
+     "bad_left": false,
+     "say": "3つの確認が何を意味するか、正直に言います。明らかな問題は早く見つかり、引用が本物かどうかもわかります。でも、残りの主張が正しいことは、証明できません。契約書や医学論文なら、重要なページは自分で読みましょう。",
+     "beats": [
+      "明らかな問題",
+      "証明"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "深掘り：真ん中が抜ける問題",
+   "scenes": [
+    {
+     "v": "quote",
+     "tag": "論文 · TACL 2024",
+     "text": "モデルは長い入力をうまく使えていない。",
+     "say": "ここから深掘りです。2023年、Nelson Liuらが、「Lost in the Middle」という論文を発表し、のちに、TACLという学術誌に載りました。言語モデルが長い入力をどう使うかを測った研究です。",
+     "beats": [],
+     "src": "https://aclanthology.org/2024.tacl-1.9/",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "title": "テストの方法",
+     "nodes": [
+      "文書10、20、30件",
+      "答えは1件だけ",
+      "位置を動かして測る"
+     ],
+     "caption": "質問応答、NaturalQuestions-Open",
+     "say": "テストはこうです。モデルに文書を10件、20件、30件と渡しますが、答えが入っているのは1件だけ。その文書の位置を、先頭、真ん中、最後と動かして、正解率を測ります。",
+     "beats": [
+      "10件",
+      "1件だけ",
+      "位置"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "value": "U字型",
+     "label": "先頭と末尾は高く、真ん中は低い",
+     "say": "結果は、U字型の曲線でした。答えが先頭か末尾にあると正解率が最も高く、真ん中では下がりました。長い文脈に対応したモデルでも、逃れられませんでした。",
+     "beats": [
+      "U字型",
+      "真ん中"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "title": "文書20件、1つのモデル",
+     "left": {
+      "title": "答えが1番目の文書",
+      "items": [
+       "正解率75.8%",
+       "最も良い位置"
+      ]
+     },
+     "right": {
+      "title": "答えが10番目の文書",
+      "items": [
+       "正解率53.8%",
+       "真ん中あたり"
+      ]
+     },
+     "bad_left": true,
+     "say": "論文の実際の数字です。1つのモデル、GPT-3.5-Turboで、文書20件の場合。答えが1番目の文書にあると、正解率は75.8パーセント。10番目では、53.8パーセントでした。",
+     "beats": [
+      "75.8",
+      "53.8"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "value": "56.1%",
+     "label": "文書を1件も渡さない場合の正解率",
+     "say": "そして、驚くのはここです。文書をまったく渡さなくても、同じモデルは56.1パーセントでした。つまり、答えが真ん中にあるときは、文書を足すほうが、足さないより低い成績になりました。",
+     "beats": [
+      "56.1",
+      "足さない"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "title": "正直な範囲",
+     "left": {
+      "title": "論文が示すこと",
+      "items": [
+       "2023年当時のモデル",
+       "質問応答と単純検索"
+      ]
+     },
+     "right": {
+      "title": "示さないこと",
+      "items": [
+       "今のモデルの挙動",
+       "あなたのPDFが失敗すること"
+      ]
+     },
+     "bad_left": false,
+     "say": "範囲は、正直に見ましょう。対象は2023年当時のモデルで、質問応答と、キーと値の検索で試されました。検索を完璧にこなしたモデルもありました。この論文は、今のモデルの挙動や、あなたのPDFが失敗することまでは、示していません。",
+     "beats": [
+      "2023年",
+      "今のモデル"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "title": "どう生かすか",
+     "items": [
+      "重要資料は冒頭か末尾",
+      "小さく分ける",
+      "真ん中に事実を1つ隠す"
+     ],
+     "say": "では、どうするか。いちばん大事な資料は、プロンプトの冒頭か末尾に置く。小さな部分に分ける。そして、自分の環境で試す。既知の事実を1つ文書の真ん中に隠し、要約に残るか確かめましょう。",
+     "beats": [
+      "冒頭か末尾",
+      "小さな部分",
+      "真ん中"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "value": "最大30%",
+     "label": "Anthropicのテストで、質問を末尾に置いた場合",
+     "say": "Anthropicは、長い文書を上に、質問を下に置くことも勧めています。質問を末尾に置くと、テストでは品質が最大で30パーセント上がることがあります。",
+     "beats": [
+      "質問",
+      "30パーセント"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "まとめ",
+   "scenes": [
+    {
+     "v": "flow",
+     "title": "まとめ",
+     "nodes": [
+      "引用とページ",
+      "1節ずつ",
+      "主張3つを確認"
+     ],
+     "caption": "最後は自分でページを開く",
+     "say": "まとめです。ページ番号つきの引用を求める。1節ずつ要約する。主張を3つ、元の文書で確かめる。どの手順も、間違いを見つけやすくしますが、ゼロにはしません。そして論文が教えてくれたとおり、長い入力の真ん中は、テストで最も弱い場所でした。",
+     "beats": [
+      "引用",
+      "1節ずつ",
+      "3つ"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "title": "今すぐ試そう",
+     "items": [
+      "よく知るPDFを選ぶ",
+      "引用プロンプトを実行",
+      "引用ページを3つ開く",
+      "一致すれば少し信頼"
+     ],
+     "say": "では、なめらかな要約に、事実は残っているのか。今なら、確かめられます。今すぐ試してください。よく知っているPDFで、引用のプロンプトを実行し、引用されたページを3つ開きましょう。一致していたなら、少しだけ信頼を増やします。",
+     "beats": [
+      "PDF",
+      "引用",
+      "3つ"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  }
+ ],
+ "format": "mini_project",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "runnable_code",
+  "decision_framework",
+  "pitfalls"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-06",
+   "claim": "Lost in the Middle: accuracy drops when relevant info is in the middle; 20 docs GPT-3.5-Turbo 75.8% (first), 53.8% (tenth), 56.1% closed-book; 2023 models"
+  },
+  {
+   "url": "https://aclanthology.org/2024.tacl-1.9/",
+   "verified": "2026-12-06",
+   "claim": "Paper published in TACL volume 12, 2024"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "Long documents on top; query at end up to 30%; quote first"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Allow I don't know; direct quotes; verify each claim with a quote; reduces, doesn't eliminate"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-06",
+   "claim": "More context isn't automatically better; context rot; 1M vs 200k; 600 vs 100 pages"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "verified": "2026-12-06",
+   "claim": "600/100 page limits; 1500-3000 text tokens per page; at most 1568 image tokens; split dense PDFs"
+  }
+ ],
+ "native_review": false
+}

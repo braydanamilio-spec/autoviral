@@ -1,0 +1,221 @@
+{
+ "outro": {
+  "takeaway": "なめらかでも、完全とは限らない。",
+  "action": "引用されたページを3つ開く。",
+  "next": "プロンプトの書き方"
+ },
+ "lang": "ja",
+ "voice": "Kyoko",
+ "series": "一歩ずつわかるAI",
+ "ep": "第8回",
+ "title": "PDF要約：事実を守る",
+ "steps": [
+  "問題",
+  "引用",
+  "節ごと",
+  "確認"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "なめらかな要約、",
+    "でも事実は残ってる？"
+   ],
+   "say": "なめらかな要約、事実は残っている？",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "引用",
+   "sub": "一字一句を出させる",
+   "say": "解決策は、正確な引用を出させること。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "＋ページ",
+   "label": "引用ごとにページ番号",
+   "sub": "開いて確かめる",
+   "say": "引用ごとに、ページ番号をつけさせます。",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "sub": "私たちが作った型",
+   "caption": "このプロンプトを使う",
+   "tone": "green",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "答えになる箇所を、ページ番号つきで引用。なければ、なしと言う。",
+    "events": [
+     {
+      "say": "例：引用 + 14ページ"
+     }
+    ]
+   },
+   "say": "コピーして使えるプロンプト。引用して、ページを示し、なければなしと答える。",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "なぜ丸ごと貼らない？",
+   "sub": "位置が結果を左右する",
+   "say": "丸ごと貼るのは、落とし穴。なぜでしょう？",
+   "src": "https://arxiv.org/abs/2307.03172"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "sub": "1つのモデル、文書20件",
+   "caption": "答えの位置が影響",
+   "tone": "yellow",
+   "visual": {
+    "kind": "bars",
+    "unit": "%",
+    "items": [
+     {
+      "label": "文書1",
+      "value": 75.8,
+      "color": "green"
+     },
+     {
+      "label": "文書10",
+      "value": 53.8,
+      "color": "red"
+     }
+    ]
+   },
+   "say": "2023年の研究。答えが1番目の文書で75.8%、10番目で53.8%。",
+   "src": "https://arxiv.org/abs/2307.03172",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3ステップ",
+   "items": [
+    "引用とページ",
+    "1節ずつ",
+    "主張を3つ確認"
+   ],
+   "sub": "ステップ1",
+   "say": "1つ目、ページ番号つきの引用を求めます。",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "sub": "説明用",
+   "caption": "1回に1部分",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "第3部だけ（41〜58ページ）。"
+     },
+     {
+      "out": "5つの箇条書き、引用つき。"
+     }
+    ]
+   },
+   "say": "2つ目、1節ずつ。ファイル全体ではなく。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3ステップ",
+   "items": [
+    "引用とページ",
+    "1節ずつ",
+    "主張を3つ確認"
+   ],
+   "sub": "ステップ2",
+   "say": "1節ずつなら、各メモが小さく、確かめやすい。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3ステップ",
+   "items": [
+    "引用とページ",
+    "1節ずつ",
+    "主張を3つ確認"
+   ],
+   "sub": "ステップ3",
+   "say": "3つ目、主張を3つ選んで、元の文書と照合します。",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "まとめ",
+   "items": [
+    "引用とページ",
+    "1節ずつ",
+    "主張を3つ確認"
+   ],
+   "sub": "まとめ",
+   "say": "まとめ。引用、節ごと、3つの確認。",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "試してみよう",
+   "hint": "引用されたページを3つ開く",
+   "sub": "次回：プロンプトの書き方",
+   "say": "なめらかな要約、事実は残っている？試して確かめましょう。引用ページを3つ開いて。",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-06",
+   "claim": "Lost in the Middle: 20 docs GPT-3.5-Turbo 75.8% first vs 53.8% tenth; 2023 models"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Quotes first; verify claims with quotes; reduces not eliminates"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "Quote relevant parts first for long documents"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "verified": "2026-12-06",
+   "claim": "Split dense PDFs into sections"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

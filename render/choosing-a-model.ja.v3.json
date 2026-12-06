@@ -1,0 +1,215 @@
+{
+ "outro": {
+  "takeaway": "順位ではなく、自分の仕事で試す。",
+  "action": "候補2つに入力を5つ流す。",
+  "next": "AIエージェント"
+ },
+ "lang": "ja",
+ "voice": "Kyoko",
+ "series": "一歩ずつわかるAI",
+ "ep": "第12回",
+ "title": "AIモデル選び：順位より実験",
+ "steps": [
+  "悩み",
+  "5入力",
+  "採点",
+  "3つの軸"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "最高のAIは？",
+    "5人いれば5通り"
+   ],
+   "say": "最高のAIは？5人いれば、5通り。",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "試す",
+   "sub": "順位だけを信じない",
+   "say": "順位より、自分の仕事で試します。",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "5",
+   "label": "自分の仕事の本物の入力",
+   "sub": "実際の課題を映す",
+   "say": "自分の仕事から、本物の入力を5つ選びます。",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "同じ5つ、同じ採点？",
+   "sub": "公平に比べる",
+   "say": "同じ5つを流し、同じ基準で採点します。",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "sub": "作り話の数字",
+   "caption": "採点表のイメージ",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "同じ5つの入力で採点"
+     },
+     {
+      "out": "A：5問中3問合格"
+     },
+     {
+      "out": "B：5問中4問合格"
+     }
+    ]
+   },
+   "say": "例えば、Aは3問、Bは4問合格です。",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "確認3つ",
+   "items": [
+    "5つに合格？",
+    "速さと費用？",
+    "プライバシーと文脈？"
+   ],
+   "sub": "確認1",
+   "say": "1つ目、5つの入力に合格したか。",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "確認＋修正",
+   "label": "自分の時間も数える",
+   "sub": "請求額だけでなく",
+   "say": "確認と修正にかかる時間も、数えましょう。",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "確認3つ",
+   "items": [
+    "5つに合格？",
+    "速さと費用？",
+    "プライバシーと文脈？"
+   ],
+   "sub": "確認2",
+   "say": "2つ目、速さと費用。実行の頻度しだいです。",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "sub": "公式ドキュメントより",
+   "caption": "多い＝良い、ではない",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "トークンが増える"
+     },
+     {
+      "out": "→ 正確さが落ちうる"
+     }
+    ]
+   },
+   "say": "落とし穴。トークンが増えると、正確さが落ちることがあります。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "確認3つ",
+   "items": [
+    "5つに合格？",
+    "速さと費用？",
+    "プライバシーと文脈？"
+   ],
+   "sub": "確認3",
+   "say": "3つ目、プライバシーと、必要な文脈の大きさ。",
+   "src": "https://developers.openai.com/api/docs/guides/your-data"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "まとめ",
+   "items": [
+    "自分の仕事で試す",
+    "5入力、同じ採点",
+    "合格する最も軽いもの"
+   ],
+   "sub": "まとめ",
+   "say": "まとめ。自分の仕事で試し、合格する最も軽いものを選びます。",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "試してみよう",
+   "hint": "候補2つに入力を5つ",
+   "sub": "次回：AIエージェント",
+   "say": "最高のAIは？5つの入力で勝つもの。候補2つで試してください。",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  }
+ ],
+ "format": "comparison",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+   "verified": "2026-12-06",
+   "claim": "Criteria; eval set most important; test with your own prompts and data"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/model-selection",
+   "verified": "2026-12-06",
+   "claim": "Same inputs; count checking and editing time; lightest setting that meets the bar"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "verified": "2026-12-06",
+   "claim": "Mirror the real task distribution"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/your-data",
+   "verified": "2026-12-06",
+   "claim": "Provider page on API data use"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-06",
+   "claim": "More context isn't automatically better"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

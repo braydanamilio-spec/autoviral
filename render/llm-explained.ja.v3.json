@@ -1,0 +1,199 @@
+{
+ "outro": {
+  "takeaway": "AIは調べず、次の語を予測する。",
+  "action": "答えの事実を1つ確認する。",
+  "next": "RAGとは？"
+ },
+ "lang": "ja",
+ "voice": "Kyoko",
+ "series": "一歩ずつわかるAI",
+ "ep": "第12回",
+ "title": "AIは調べる？それとも当てる？",
+ "steps": [
+  "考え方",
+  "仕組み",
+  "問題",
+  "活用"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AIは調べる？",
+    "それとも1語を当てる？"
+   ],
+   "say": "AIは調べる？それとも1語を当てる？",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "次の語",
+   "sub": "これが核心",
+   "say": "核心は、次の語の予測です。",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "トークン",
+   "label": "単語・単語の一部・1文字",
+   "sub": "1つずつ書く",
+   "say": "小さな断片、トークンを1つずつ書きます。",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "sub": "説明用の点数",
+   "caption": "点数をつけて、選ぶ",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "降る：60　止む：25"
+     },
+     {
+      "out": "→ 選ぶ：降る"
+     }
+    ]
+   },
+   "say": "候補すべてに点数をつけ、1つ選びます。",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "いつも正しい？",
+   "sub": "学び方を見てみよう",
+   "say": "では、落とし穴はないのでしょうか？いつも正しい？",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "それらしい",
+   "label": "正しいとは限らない",
+   "sub": "流暢でも真実ではない",
+   "say": "いいえ。それらしい文を出す訓練で、事実の確認ではありません。",
+   "src": "https://arxiv.org/abs/2509.04664",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "安全な習慣3つ",
+   "items": [
+    "まれな事実を確認",
+    "引用を求める",
+    "わからないを許す"
+   ],
+   "sub": "習慣1",
+   "say": "1つ目、まれな名前や数字、日付を確認します。",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "sub": "一例",
+   "caption": "この一文を貼る",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "この文章だけを根拠に答えて。"
+     }
+    ]
+   },
+   "say": "例の一文です。この文章だけを根拠に答えて。",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "安全な習慣3つ",
+   "items": [
+    "まれな事実を確認",
+    "引用を求める",
+    "わからないを許す"
+   ],
+   "sub": "習慣2",
+   "say": "2つ目、長い文書では一字一句の引用を求めます。",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "安全な習慣3つ",
+   "items": [
+    "まれな事実を確認",
+    "引用を求める",
+    "わからないを許す"
+   ],
+   "sub": "習慣3",
+   "say": "3つ目、わからないと言うことを許します。",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "まとめ",
+   "items": [
+    "次の語を予測",
+    "隠れた検索はない",
+    "流暢でも真実とは限らない"
+   ],
+   "sub": "まとめ",
+   "say": "まとめ。次の語を予測していて、調べてはいません。",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "試してみよう",
+   "hint": "答えの事実を1つ確認",
+   "sub": "次回：RAGとは？",
+   "say": "AIは調べる？それとも1語を当てる？答えは、当てる、です。試してください。事実を1つ確認。",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "qa",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+   "verified": "2026-12-06",
+   "claim": "LLM = autocomplete; token = word, part of word or character; self-attention; hundreds of billions to trillions of parameters; cost O(N^2...)"
+  },
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-06",
+   "claim": "Hallucination as classification errors; evaluations reward guessing"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Allow I don't know; direct quotes; citations; techniques reduce not eliminate"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}
