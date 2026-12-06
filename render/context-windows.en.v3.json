@@ -1,0 +1,171 @@
+{
+ "outro": {
+  "takeaway": "Longer chats forget more: the window is limited.",
+  "action": "Start a new chat and paste a summary first.",
+  "next": "How does an AI agent work?"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 7",
+ "title": "Why your AI chat gets worse the longer it runs",
+ "steps": [
+  "PROBLEM",
+  "CAUSE",
+  "COST",
+  "FIXES"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Why does your chat",
+    "get worse?"
+   ],
+   "say": "40 questions in one chat: why does your AI get worse?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "stamp",
+   "step": 1,
+   "word": "RESENT",
+   "sub": "the whole chat, every turn",
+   "say": "Because every time you hit send, the app resends the whole chat.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "40 × 20K",
+   "label": "tokens sent again",
+   "sub": "assumed: 40 questions, 1 contract",
+   "say": "Say 40 questions on a 20 thousand token contract: it is sent again each time.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "That is 800 thousand input tokens for one document.",
+   "sub": "Input tokens, assumed example",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "caption": "20K × 40 = 800K",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "python3 -c 'print(20000*40)'"
+     },
+     {
+      "out": "800000"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "ROT",
+   "label": "accuracy drops",
+   "sub": "as tokens pile up",
+   "say": "Worse, the official docs say accuracy and recall degrade as tokens pile up.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 FIXES",
+   "items": [
+    "New chat per job",
+    "Paste a short summary",
+    "Send only what's needed"
+   ],
+   "sub": "Fix 1",
+   "say": "Fix one: open a new chat for each job.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Fix two: ask for a summary, then paste only that into a new chat.",
+   "sub": "Fix 2",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "caption": "PASTE A SHORT SUMMARY",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "Summarize this chat in key points.",
+    "events": [
+     {
+      "say": "Illustration: goals, decisions, next step."
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 FIXES",
+   "items": [
+    "New chat per job",
+    "Paste a short summary",
+    "Send only what's needed"
+   ],
+   "sub": "Fix 3",
+   "say": "Fix three: send only the passages you need.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "Chat resent each turn",
+    "Long chats cost and drift",
+    "New chat, short summary"
+   ],
+   "sub": "Recap",
+   "say": "In short: a long chat resends everything and loses quality.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TRY THIS",
+   "hint": "New chat + paste a summary",
+   "sub": "Next: AI agents",
+   "say": "So a long chat gets worse and costs more. Try this: open a new chat and paste a summary.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "runnable_code",
+  "analysis"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources on 2026-12-04. Assumed figures are illustrations.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "The context window is all the text the model can reference; accuracy and recall degrade as tokens grow; each turn resends the history"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-04",
+   "claim": "Lost in the Middle: models use information at the start and end better than in the middle"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "Prompt caching reuses an identical prefix; cache reads cost 0.1x the input price on most models, writes cost extra"
+  }
+ ],
+ "native_review": false
+}

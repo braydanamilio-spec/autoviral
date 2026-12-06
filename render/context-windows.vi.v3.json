@@ -1,0 +1,175 @@
+{
+ "outro": {
+  "takeaway": "Chat càng dài càng dễ quên: cửa sổ có hạn.",
+  "action": "Mở chat mới, dán tóm tắt vào đầu.",
+  "next": "AI agent chạy thế nào?"
+ },
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 7",
+ "title": "Vì sao chat AI càng dài càng tệ",
+ "steps": [
+  "VẤN ĐỀ",
+  "NGUYÊN NHÂN",
+  "CHI PHÍ",
+  "CÁCH SỬA"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Vì sao chat AI",
+    "càng dài càng tệ?"
+   ],
+   "say": "40 câu hỏi trong một chat: vì sao AI tệ dần?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "stamp",
+   "step": 1,
+   "word": "GỬI LẠI",
+   "sub": "cả cuộc chat, mỗi lượt",
+   "say": "Vì mỗi lần bạn bấm gửi, ứng dụng gửi lại toàn bộ cuộc chat.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "40 × 20K",
+   "label": "token gửi lại",
+   "sub": "giả định: 40 câu hỏi, 1 hợp đồng",
+   "say": "Giả sử 40 câu hỏi về hợp đồng 20 nghìn token: lần nào cũng gửi lại.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Tức là 800 nghìn token đầu vào cho một tài liệu.",
+   "sub": "Token đầu vào, ví dụ giả định",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "caption": "20K × 40 = 800K",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "python3 -c 'print(20000*40)'"
+     },
+     {
+      "out": "800000"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "SUY GIẢM",
+   "label": "độ chính xác tụt",
+   "sub": "khi token chồng chất",
+   "say": "Tệ hơn, tài liệu chính thức nói độ chính xác và trí nhớ giảm khi token chồng chất.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 CÁCH SỬA",
+   "items": [
+    "Mỗi việc một chat mới",
+    "Dán bản tóm tắt ngắn",
+    "Chỉ gửi phần cần thiết"
+   ],
+   "sub": "Cách 1",
+   "say": "Cách 1: mỗi việc mở một chat mới.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Cách 2: nhờ AI tóm tắt, rồi chỉ dán bản đó vào chat mới.",
+   "sub": "Cách 2",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "caption": "DÁN BẢN TÓM TẮT NGẮN",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "Tóm tắt chat này thành ý chính.",
+    "events": [
+     {
+      "say": "Minh họa: mục tiêu, quyết định, bước tiếp."
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 CÁCH SỬA",
+   "items": [
+    "Mỗi việc một chat mới",
+    "Dán bản tóm tắt ngắn",
+    "Chỉ gửi phần cần thiết"
+   ],
+   "sub": "Cách 3",
+   "say": "Cách 3: chỉ gửi những đoạn bạn cần.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "TÓM TẮT",
+   "items": [
+    "Mỗi lượt gửi lại cả chat",
+    "Dài thì tốn và lệch",
+    "Chat mới, tóm tắt ngắn"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại: chat dài gửi lại mọi thứ và chất lượng giảm.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "LÀM NGAY",
+   "hint": "Chat mới + dán tóm tắt",
+   "sub": "Tập sau: AI agent",
+   "say": "Vậy chat dài làm AI tệ dần và tốn hơn. Làm ngay: mở chat mới và dán bản tóm tắt.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "runnable_code",
+  "analysis"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc ngày 2026-12-04. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "Cửa sổ ngữ cảnh là toàn bộ văn bản mô hình tham chiếu được; độ chính xác và khả năng nhớ giảm khi token tăng; mỗi lượt gửi lại lịch sử"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-04",
+   "claim": "Lost in the Middle: models use information at the start and end better than in the middle"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "Prompt caching reuses an identical prefix; cache reads cost 0.1x the input price on most models, writes cost extra"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

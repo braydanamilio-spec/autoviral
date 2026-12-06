@@ -1,0 +1,175 @@
+{
+ "outro": {
+  "takeaway": "Das Fenster ist begrenzt: lange Chats verlieren leicht den Faden.",
+  "action": "Neuer Chat, Kurzfassung an den Anfang.",
+  "next": "Wie arbeitet ein KI-Agent?"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 7",
+ "title": "Warum dein KI-Chat mit der Zeit schlechter wird",
+ "steps": [
+  "PROBLEM",
+  "URSACHE",
+  "KOSTEN",
+  "ABHILFE"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Warum wird dein",
+    "Chat schlechter?"
+   ],
+   "say": "40 Fragen in einem Chat: warum wird die KI schlechter?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "stamp",
+   "step": 1,
+   "word": "NEU GESENDET",
+   "sub": "der ganze Chat, jede Runde",
+   "say": "Denn bei jedem Senden schickt die App den ganzen Chat noch einmal.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "40 × 20K",
+   "label": "Tokens erneut gesendet",
+   "sub": "angenommen: 40 Fragen, 1 Vertrag",
+   "say": "40 Fragen zu einem 20-Tausend-Token-Vertrag: Er geht jedes Mal mit.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Das sind 800 Tausend Eingabe-Tokens für ein Dokument.",
+   "sub": "Eingabe-Tokens, angenommenes Beispiel",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "caption": "20K × 40 = 800K",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "python3 -c 'print(20000*40)'"
+     },
+     {
+      "out": "800000"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "VERFALL",
+   "label": "Genauigkeit sinkt",
+   "sub": "je mehr Tokens sich häufen",
+   "say": "Schlimmer noch: Laut offizieller Doku sinken Genauigkeit und Erinnerung, wenn sich Tokens häufen.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 ABHILFEN",
+   "items": [
+    "Neuer Chat pro Aufgabe",
+    "Kurze Zusammenfassung",
+    "Nur Nötiges senden"
+   ],
+   "sub": "Abhilfe 1",
+   "say": "Abhilfe eins: Öffne für jede Aufgabe einen neuen Chat.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Abhilfe zwei: Lass zusammenfassen und füge nur das in einen neuen Chat ein.",
+   "sub": "Abhilfe 2",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "caption": "KURZE ZUSAMMENFASSUNG",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "Fasse diesen Chat in Kernpunkten zusammen.",
+    "events": [
+     {
+      "say": "Illustration: Ziele, Entscheidungen, nächster Schritt."
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 ABHILFEN",
+   "items": [
+    "Neuer Chat pro Aufgabe",
+    "Kurze Zusammenfassung",
+    "Nur Nötiges senden"
+   ],
+   "sub": "Abhilfe 3",
+   "say": "Abhilfe drei: Sende nur die Passagen, die du brauchst.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "Chat wird jede Runde gesendet",
+    "Lang kostet und driftet",
+    "Neuer Chat, Kurzfassung"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz gesagt: Ein langer Chat sendet alles neu und verliert an Qualität.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "JETZT TESTEN",
+   "hint": "Neuer Chat + Kurzfassung",
+   "sub": "Nächstes Mal: KI-Agenten",
+   "say": "Lange Chats werden schlechter. Probier es jetzt: neuer Chat, Kurzfassung einfügen.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "runnable_code",
+  "analysis"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Fakten am 2026-12-04 anhand der verlinkten Quellen geprüft; Annahmen dienen nur zur Veranschaulichung. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "Das Kontextfenster ist der gesamte Text, auf den das Modell zugreifen kann; Genauigkeit und Erinnerung sinken bei mehr Tokens; jede Runde sendet den Verlauf erneut"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-04",
+   "claim": "Lost in the Middle: models use information at the start and end better than in the middle"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "Prompt caching reuses an identical prefix; cache reads cost 0.1x the input price on most models, writes cost extra"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}
