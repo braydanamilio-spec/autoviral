@@ -82,6 +82,16 @@ class T(unittest.TestCase):
         for item in ({"id": cid, "hold": "x"}, {"id": cid, "stage": "final_review"}, {"id": cid, "stage": "visual_approved"}):
             self.assertNotIn(cid, [x[1] for x in V.plan(CFG, [item], None, NOW, pre=PRE, sig=SIG)])
 
+    def test_caption_never_claims_a_person_reviewed_pipeline_videos(self):
+        import grabcast_post as G
+        real = G.json.load
+        try:
+            G.json.load = lambda f: {"items": [{"id": "context-windows.es", "pipe": {"state": "done"}}]}
+            self.assertNotIn("persona", G.disclosure("long-context-windows", "es"))
+            self.assertIn("persona", G.disclosure("long-rag", "es"))
+        finally:
+            G.json.load = real
+
 
 if __name__ == "__main__":
     unittest.main()

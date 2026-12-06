@@ -141,6 +141,16 @@ def fill_from_script(a):
     a.title, a.description, a.tags = a.title or M["title"], a.description or desc, a.tags or ",".join(tags)
     a.thumb = a.thumb or stem + ".thumb.png"
 
+def disclosure(story, lang):
+    """Caption line. A video made by the automatic pipeline (item.pipe) was not watched by a person: never say it was."""
+    try: items = json.load(open(os.path.join(R, "pipeline/data/review/videos.json"), encoding="utf-8"))["items"]
+    except (OSError, ValueError, KeyError): items = None
+    cid = "%s.%s" % (story[5:] if story.startswith("long-") else story, lang)
+    it = next((x for x in items or [] if x.get("id") == cid), None)
+    if items is not None and not (it or {}).get("pipe"): return DISC[lang]
+    import long_release as LR
+    return LR.AI_ONLY.get(lang, LR.AI_ONLY["en"]) + "\n" + TM.get(lang, TM["en"])
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--list", action="store_true"); ap.add_argument("--story"); ap.add_argument("--lang"); ap.add_argument("--kind", choices=["short", "long"], default="short")
@@ -178,7 +188,7 @@ def main():
     accs = {str(x.get("id")): x for x in accounts()} if a.send or (ENV.get("GRABCAST_API_KEY") and ENV.get("GRABCAST_WORKSPACE")) else {}
     tags = [t.strip().lstrip("#") for t in a.tags.split(",") if t.strip()]
     if a.kind == "short" and "shorts" not in [t.lower() for t in tags]: tags.append("Shorts")
-    caption = "\n\n".join(x for x in [a.description.strip(), DISC[a.lang], " ".join("#" + t for t in tags)] if x)[:2200]
+    caption = "\n\n".join(x for x in [a.description.strip(), disclosure(a.story, a.lang), " ".join("#" + t for t in tags)] if x)[:2200]
     q = guard_load(); plan = []
     for p in [x.strip() for x in a.platforms.split(",") if x.strip()]:
         aid = want.get(p)

@@ -150,13 +150,13 @@ def plan(cfg, items, reviews, now, pre=None, sig=None):
 
 
 def table(items, cfg):
-    rows = ["| video | state | draft % | POST | voice heard | note |", "|---|---|---|---|---|---|"]
+    rows = ["| video | state | draft % | POST | voice approval | note |", "|---|---|---|---|---|---|"]
     by = {x.get("id"): x for x in items}
     for cid, _slug, lang, _path in videos(dict(cfg, all_topics_after=False)):
         p = (by.get(cid) or {}).get("pipe") or {}
         s = p.get("scores") or {}
         rows.append("| %s | %s | %s | %s | %s | %s |" % (cid, p.get("state") or (by.get(cid) or {}).get("stage") or "queued",
-                    s.get("draft", ""), s.get("post", ""), "yes" if lang in cfg.get("heard", []) else "NO", (p.get("reason") or "")[:160].replace("|", "/")))
+                    s.get("draft", ""), s.get("post", ""), "owner listened" if lang in cfg.get("heard", []) else ("automatic gate only, not listened" if lang in cfg.get("approved_by_gate", []) else "none"), (p.get("reason") or "")[:160].replace("|", "/")))
     return "\n".join(rows)
 
 

@@ -22,5 +22,5 @@
 
 Rules: never waits for a render; adopts an already queued run with the same title (no duplicates); a `done` video is never rendered again; `hold` / admin rejection wins; at most 2 renders in flight and 6 voiced per day; any missing report or unreadable config means nothing moves. Table per language: run summary and the "Video pipeline" annotation of each tick.
 
-Publishing is outside this pipeline: `publish-grabcast-plan` reads `final_review` items and keeps its own gates and switches (off). Languages not in `heard` are rendered but nobody has approved their voice: listen before publishing.
+Publishing is outside this pipeline: `publish-grabcast-plan` reads `final_review` items and keeps its own gates and switches (off). Voices: vi en pt-BR de fr were chosen by the owner by ear (`heard`). es id (Supertonic 3, OpenRAIL-M) and hi ja (Kokoro, Apache-2.0) are `approved_by_gate`: owner delegation of 2026-12-06, automatic gates only, **no person has listened**; descriptions must not say a person reviewed them. Not changed: `config/auto_publish.json` `heard_languages` (owner only).
 Off switch: `enabled: false`, or `stop: true` in `config/auto_publish.json`.
