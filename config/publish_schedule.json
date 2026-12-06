@@ -57,7 +57,9 @@
     "max_longs": 1,
     "max_shorts": 3,
     "min_hours_same_channel": 4,
-    "schedule_ahead_hours": 48,
-    "facebook": false
+    "schedule_ahead_hours": 108,
+    "facebook": false,
+    "max_pending": 300,
+    "_limits": "GrabCast (read from its code, 2026-12-06): 100 posts per 24 h per data owner (54-60 a day is inside it), at most 300 waiting posts per owner so schedule only ~4.5 days ahead (schedule_ahead_hours), YouTube 100 videos.insert a day for the whole project, thumbnails/captions cost extra units: keep captions <= 10 a day."
   }
 }

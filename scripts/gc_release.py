@@ -54,6 +54,9 @@ def over_cap(items, it, at, c):
             and abs(RG.ts(x["upload"]["publish_at"]) - at) < 24 * H]
     if len(near) >= c["total_per_day"]:
         return "total cap %d/24h" % c["total_per_day"]
+    waiting = [x for x in items if busy(x) and x["id"] != it["id"] and (RG.ts((x.get("upload") or {}).get("publish_at")) or at) > datetime.datetime.now(datetime.timezone.utc)]
+    if len(waiting) >= c.get("max_pending", 300):         # GrabCast keeps at most 300 waiting posts per owner
+        return "pending cap %d" % c.get("max_pending", 300)
     same = [x for x in near if x.get("lang") == it.get("lang")]
     if len(same) >= c["per_account_youtube"]:
         return "account cap %d/24h" % c["per_account_youtube"]

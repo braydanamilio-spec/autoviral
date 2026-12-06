@@ -49,6 +49,7 @@ def main():
     lang, slug, files = sys.argv[1], sys.argv[2], [f for f in sys.argv[3:] if os.path.isfile(f)]
     key = os.environ.get("LEXKITE_DRIVE_CLI_KEY", "")
     if len(key) < 24: return note(f"- Drive: SKIPPED ({lang}/{slug}) - secret LEXKITE_DRIVE_CLI_KEY missing (run scripts/drive-setup.sh once)")
+    if os.environ.get("DRIVE_EXTRAS") != "1": files = [f for f in files if f.endswith(".mp4")] or files   # mp4 first: 2 Lexkite calls a video instead of 6 (d1-budget); subtitles and thumbnail stay in the run artifact
     if not files: return note(f"- Drive: nothing to store for {lang}/{slug}")
     folder = f"AutoViral/{lang}/{slug}"; links = {}
     for f in files:
