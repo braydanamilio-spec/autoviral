@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T02:43:06Z",
+ "updated": "2026-12-06T04:15:41Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -217,7 +217,24 @@
     "run_id": "47596018357"
    },
    "voiced_sha": "06bee2d49c8c30a3",
-   "voiced_at": "2026-12-06T02:43:06Z"
+   "voiced_at": "2026-12-06T02:43:06Z",
+   "pipe": {
+    "state": "store_pending",
+    "step": "voice",
+    "run": "47596018357",
+    "since": "2026-12-06T02:01:08Z",
+    "store_since": "2026-12-06T02:43:06Z",
+    "store_note": "Drive 429 d1-budget on run 47596018357 (adopted by hand: started before the pipeline existed)",
+    "scores": {
+     "post": 92.9
+    },
+    "tries": 0,
+    "alert": false,
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: Drive 429 d1-budget",
+    "voiced": [
+     "2026-12-06T02:01:08Z"
+    ]
+   }
   },
   {
    "id": "context-windows.es",

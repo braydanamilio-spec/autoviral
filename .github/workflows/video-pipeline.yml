@@ -1,12 +1,12 @@
 name: video-pipeline
 # One tick of the video pipeline (docs/VIDEO-PIPELINE.md): read finished renders, start the next ones. Never waits, never publishes.
 # Free voices only. A red run means a video needs attention (stuck, blocked or not stored): the reason is in the annotation.
-# GitHub schedules start late or are skipped, so a finished render also ticks the pipeline (the cron stays as a fallback).
+# GitHub schedules start late or are skipped (no cron run in 3 h here), so a finished render, auto-draft or live-check run also ticks the pipeline.
 on:
   schedule:
     - cron: '13,43 * * * *'
   workflow_run:   # zizmor: ignore[dangerous-triggers] -- checks out main only; reads no artifact, input or code from the triggering run
-    workflows: [auto-draft, render-long]
+    workflows: [auto-draft, render-long, live-check]   # live-check runs every half hour after each site publish: a clock that is known to fire here
     types: [completed]
     branches: [main]
   push:   # a change to the pipeline itself: tests + plan only (DRY), never starts renders, so a push cannot be used to dispatch them
