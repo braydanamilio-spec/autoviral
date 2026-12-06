@@ -1,0 +1,775 @@
+{
+ "outro": {
+  "takeaway": "Gọi tên sáu phần, rồi mỗi lần đổi một phần.",
+  "action": "Viết sáu dòng có nhãn, đổi một phần, so sánh.",
+  "next": "Cách viết lời nhắc cho AI"
+ },
+ "lang": "vi",
+ "tts": "auto",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "DÀI 12",
+ "title": "Lời nhắc tạo ảnh AI hiệu quả: mỗi lần đổi một thứ",
+ "thumb": {
+  "line1": "LỜI NHẮC TẠO ẢNH:",
+  "line2": "ẢNH LỘN XỘN?",
+  "badge": "!",
+  "tag": "SỬA TỪNG THỨ"
+ },
+ "chapters": [
+  {
+   "title": "Giới thiệu",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Vì sao ảnh AI của bạn ra lộn xộn? 6 phần và mỗi lần 1 thay đổi sẽ sửa được. Hết video, bạn tự làm được.",
+     "lines": [
+      "ẢNH LỘN XỘN?",
+      "ĐỔI TỪNG THỨ"
+     ],
+     "tag": "LỜI NHẮC TẠO ẢNH AI",
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "v": "compare",
+     "say": "Đây là nguyên nhân hay gặp. Lời nhắc mơ hồ để công cụ tự chọn mọi thứ. Lời nhắc cụ thể nêu rõ chủ thể, nơi chốn và ánh sáng, nên bạn giữ được quyền kiểm soát.",
+     "title": "HAI LỜI NHẮC",
+     "left": {
+      "title": "Lời nhắc mơ hồ",
+      "items": [
+       "Chỉ một cụm ngắn",
+       "Công cụ tự chọn hết",
+       "Khó sửa"
+      ]
+     },
+     "right": {
+      "title": "Lời nhắc cụ thể",
+      "items": [
+       "Nêu rõ chủ thể",
+       "Có nơi chốn, ánh sáng",
+       "Dễ chỉnh"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "mơ hồ",
+      "cụ thể"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "v": "points",
+     "say": "Ta sẽ dùng sáu phần. Chủ thể, bối cảnh, phong cách, ánh sáng, bố cục, và điều cần tránh. Sau đó mỗi lần thử chỉ đổi một phần, và bạn thấy từng phần thật sự làm gì.",
+     "title": "6 PHẦN CỦA LỜI NHẮC",
+     "items": [
+      "Chủ thể",
+      "Bối cảnh",
+      "Phong cách",
+      "Ánh sáng",
+      "Bố cục và điều cần tránh"
+     ],
+     "beats": [
+      "chủ thể",
+      "bối cảnh",
+      "ánh sáng"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    }
+   ]
+  },
+  {
+   "title": "Chủ thể và bối cảnh",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Phần một là chủ thể. Hãy nói nó là gì, kèm chi tiết thật. Ví dụ xuyên suốt là một vật bịa ra: ấm trà đỏ, vòi bị mẻ. Không phải một người, chỉ là cái ấm.",
+     "tag": "PHẦN 1: CHỦ THỂ",
+     "text": "Một ấm trà đỏ, vòi bị mẻ.",
+     "beats": [
+      "chủ thể",
+      "chi tiết",
+      "ấm trà"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "v": "terminal",
+     "say": "Tiếp theo là bối cảnh. Nó ở đâu, xung quanh có gì? Trang của Google đưa ra khuôn: một cảnh chụp chân thực của chủ thể trong bối cảnh. Ấm của ta đặt trên bàn gỗ cạnh cửa sổ.",
+     "title": "CHỦ THỂ + BỐI CẢNH",
+     "nodes": [
+      "Chủ thể",
+      "Bối cảnh",
+      "Loại cảnh chụp"
+     ],
+     "caption": "Khuôn lấy từ trang của Google",
+     "beats": [
+      "bối cảnh",
+      "khuôn",
+      "bàn gỗ"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Ảnh chân thực, cận cảnh một ấm trà đỏ, vòi bị mẻ,"
+       },
+       {
+        "out": "đặt trên bàn gỗ cạnh cửa sổ."
+       }
+      ]
+     },
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "v": "flow",
+     "say": "Rồi thêm mục đích. Ngữ cảnh và ý định là một trong sáu thực hành của Google: nói ảnh dùng để làm gì. Ảnh sản phẩm, áp phích và sơ đồ đều cần lựa chọn khác nhau.",
+     "title": "NÓI RÕ MỤC ĐÍCH",
+     "nodes": [
+      "Nói chủ thể",
+      "Nói nơi chốn",
+      "Nói mục đích"
+     ],
+     "caption": "Ảnh sản phẩm, áp phích, sơ đồ",
+     "beats": [
+      "nơi chốn",
+      "mục đích"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "v": "points",
+     "say": "Vậy là bốn điều cần gọi tên. Nó là gì, chi tiết chính, nó ở đâu, và dùng để làm gì. Viết bằng lời thường, như bạn dặn một nhiếp ảnh gia thật.",
+     "title": "NÊN GỌI TÊN",
+     "items": [
+      "Nó là gì",
+      "Chi tiết chính",
+      "Nó ở đâu",
+      "Dùng để làm gì"
+     ],
+     "beats": [
+      "Nó là gì",
+      "ở đâu",
+      "nhiếp ảnh gia"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    }
+   ]
+  },
+  {
+   "title": "Phong cách, ánh sáng, góc máy",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Phần ba là phong cách. Ảnh chụp, tranh màu nước, đồ họa phẳng hay phác thảo bút chì? Hãy chọn một phong cách trước, rồi thử trộn sau.",
+     "tag": "PHẦN 3: PHONG CÁCH",
+     "text": "Tranh màu nước, mép mềm, màu nhạt.",
+     "beats": [
+      "ảnh chụp",
+      "màu nước",
+      "một phong cách"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "v": "compare",
+     "say": "So sánh từ chỉ phong cách mơ hồ với từ cụ thể. Đẹp, ngầu và nghệ thuật gần như không nói gì. Màu nước, mép mềm và màu nhạt mỗi từ trỏ tới một vẻ bạn kiểm tra được.",
+     "title": "TỪ CHỈ PHONG CÁCH",
+     "left": {
+      "title": "Từ mơ hồ",
+      "items": [
+       "đẹp",
+       "ngầu",
+       "nghệ thuật"
+      ]
+     },
+     "right": {
+      "title": "Từ cụ thể",
+      "items": [
+       "màu nước",
+       "mép mềm",
+       "màu nhạt"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "đẹp",
+      "màu nước"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "v": "points",
+     "say": "Phần bốn là ánh sáng. Khuôn của Google có hẳn một ô cho nó: mô tả ánh sáng. Thử ánh sáng cửa sổ buổi sáng dịu, hay đèn bàn ấm ban đêm. Ánh sáng đổi không khí rất nhanh.",
+     "title": "PHẦN 4: ÁNH SÁNG",
+     "items": [
+      "Ánh sáng cửa sổ buổi sáng dịu",
+      "Nắng gắt giữa trưa",
+      "Đèn bàn ấm ban đêm",
+      "Đèn màu lạnh lúc chiều tà"
+     ],
+     "beats": [
+      "ánh sáng",
+      "buổi sáng",
+      "đèn bàn"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "v": "terminal",
+     "say": "Phần năm là bố cục và máy ảnh. Google nói hãy dùng ngôn ngữ nhiếp ảnh và điện ảnh. Chụp từ một góc máy với một loại ống kính. Góc rộng và chụp cực cận là hai ví dụ.",
+     "title": "PHẦN 5: GÓC MÁY",
+     "nodes": [
+      "Góc máy",
+      "Ống kính",
+      "Khoảng cách"
+     ],
+     "caption": "Từ trong túi đồ của nhiếp ảnh gia",
+     "beats": [
+      "góc máy",
+      "ống kính",
+      "cực cận"
+     ],
+     "term": {
+      "title": "từ vựng nhiếp ảnh",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Chụp từ góc thấp, ống kính góc rộng"
+       },
+       {
+        "out": "hoặc: chụp cực cận"
+       }
+      ]
+     },
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "v": "stat",
+     "say": "Trang của Google liệt kê 6 thực hành tốt: nêu cụ thể, cho ngữ cảnh, lặp lại, đi từng bước, mô tả tích cực, và điều khiển máy ảnh.",
+     "value": "6",
+     "label": "thực hành tốt trên trang ảnh của Google",
+     "beats": [
+      "6",
+      "cụ thể",
+      "máy ảnh"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    }
+   ]
+  },
+  {
+   "title": "Điều cần tránh và giới hạn",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Phần sáu là điều cần tránh, và có một cái bẫy. Google khuyên mô tả cảnh theo hướng tích cực. Thay vì nói không có xe, hãy tả một con phố vắng yên tĩnh.",
+     "title": "NÓI KHÔNG HAY NÓI CÓ",
+     "left": {
+      "title": "Nói điều không muốn",
+      "items": [
+       "Không có xe",
+       "Không có người",
+       "Không có chữ"
+      ]
+     },
+     "right": {
+      "title": "Tả điều bạn muốn",
+      "items": [
+       "Một phố vắng yên tĩnh",
+       "Chỉ có cái ấm",
+       "Một bức tường trơn"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "bẫy",
+      "không có xe",
+      "vắng"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "v": "quote",
+     "say": "OpenAI thì bảo hãy nêu loại trừ, như chữ thừa, biểu trưng hay hình mờ. Vậy cả hai đều dùng được: cảnh tích cực trước, một dòng loại trừ ngắn sau.",
+     "tag": "HƯỚNG DẪN LỜI NHẮC CỦA OPENAI",
+     "text": "Nêu các loại trừ, như chữ thừa, biểu trưng hay hình mờ.",
+     "beats": [
+      "loại trừ",
+      "biểu trưng",
+      "hình mờ"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "v": "terminal",
+     "say": "Đây là cả lời nhắc, viết theo từng phần có nhãn. OpenAI gợi ý cảnh, chủ thể, chi tiết và ràng buộc trong các mục có nhãn. Mỗi phần một dòng, sau này chỉ sửa một dòng.",
+     "title": "CẢ LỜI NHẮC",
+     "nodes": [
+      "Phần có nhãn",
+      "Mỗi phần một dòng",
+      "Dễ sửa"
+     ],
+     "caption": "Mục có nhãn, như hướng dẫn của OpenAI",
+     "beats": [
+      "có nhãn",
+      "một dòng",
+      "sửa"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Chủ thể: ấm trà đỏ, vòi bị mẻ"
+       },
+       {
+        "out": "Bối cảnh: bàn gỗ cạnh cửa sổ"
+       },
+       {
+        "out": "Phong cách: màu nước, mép mềm, màu nhạt"
+       },
+       {
+        "out": "Ánh sáng: cửa sổ buổi sáng dịu"
+       },
+       {
+        "out": "Máy ảnh: cận cảnh, góc hơi thấp"
+       },
+       {
+        "out": "Tránh: chữ thừa, biểu trưng, hình mờ"
+       }
+      ]
+     },
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "v": "quote",
+     "say": "Chữ trong ảnh là một giới hạn đã biết. OpenAI nói mô hình vẫn có thể gặp khó với vị trí và độ rõ của chữ. Hãy đọc và kiểm tra mọi chữ trong ảnh.",
+     "tag": "HƯỚNG DẪN ẢNH OPENAI: GIỚI HẠN",
+     "text": "Vẫn có thể gặp khó với vị trí và độ rõ của chữ.",
+     "beats": [
+      "chữ",
+      "vị trí",
+      "kiểm tra"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/image-generation"
+    },
+    {
+     "v": "flow",
+     "say": "Trang của Google có một mẹo. Hãy tạo chữ trước, rồi mới xin ảnh có chữ đó. Viết sẵn câu chữ, tự kiểm tra chính tả, rồi mới yêu cầu bức ảnh.",
+     "title": "MẸO CHỮ CỦA GOOGLE",
+     "nodes": [
+      "Viết câu chữ trước",
+      "Tự kiểm tra chính tả",
+      "Rồi xin bức ảnh"
+     ],
+     "caption": "Tạo chữ trước, ảnh sau",
+     "beats": [
+      "trước",
+      "chính tả",
+      "bức ảnh"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "v": "points",
+     "say": "Hướng dẫn của OpenAI thêm ba thói quen. Đặt câu chữ cần có trong ngoặc kép. Mô tả vị trí và kiểu chữ. Và chỉ xin nó một lần, rõ ràng, để chữ không bị lặp.",
+     "title": "3 THÓI QUEN VỚI CHỮ",
+     "items": [
+      "Câu chữ trong ngoặc kép",
+      "Vị trí trên ảnh",
+      "Kiểu chữ, bằng lời"
+     ],
+     "beats": [
+      "ngoặc kép",
+      "vị trí",
+      "một lần"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "v": "points",
+     "say": "Còn bàn tay thì sao? Trong các trang đã đọc, chúng tôi không thấy quy tắc hay cách sửa nào cho bàn tay. Nên ta không khẳng định gì. Hãy nhìn kỹ từng ảnh và mô tả bàn tay đang làm gì.",
+     "title": "BÀN TAY: NÓI THẬT",
+     "items": [
+      "Trang đã đọc không có quy tắc",
+      "Nên ta không khẳng định",
+      "Nhìn kỹ từng ảnh",
+      "Mô tả tay đang làm gì"
+     ],
+     "beats": [
+      "bàn tay",
+      "khẳng định",
+      "nhìn kỹ"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    }
+   ]
+  },
+  {
+   "title": "Mỗi lần đổi một thứ",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Giờ là thói quen cốt lõi. Lặp lại, mỗi lần đổi một thứ. Hướng dẫn của OpenAI bảo hãy yêu cầu một thay đổi và nhắc lại các chi tiết cần giữ. Hãy so sánh kết quả trước khi thêm.",
+     "tag": "HƯỚNG DẪN LỜI NHẮC CỦA OPENAI",
+     "text": "Yêu cầu một thay đổi, và nhắc lại các chi tiết cần giữ.",
+     "beats": [
+      "một thay đổi",
+      "giữ",
+      "so sánh"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "v": "terminal",
+     "say": "Đây là một chiếc thang, với các lần thử bịa ra. Lần một thì trơn. Lần hai thêm cận cảnh. Lần ba thêm ánh sáng. Lần bốn thêm phong cách. Mỗi lần chỉ đổi đúng một phần.",
+     "title": "CHIẾC THANG LỜI NHẮC",
+     "nodes": [
+      "Bắt đầu ngắn",
+      "Thêm một phần",
+      "So sánh"
+     ],
+     "caption": "Minh họa, không phải kết quả thật",
+     "beats": [
+      "trơn",
+      "ánh sáng",
+      "phong cách"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Lần 1: ấm trà đỏ trên bàn"
+       },
+       {
+        "out": "Lần 2: + vòi bị mẻ, cận cảnh"
+       },
+       {
+        "out": "Lần 3: + ánh sáng cửa sổ dịu"
+       },
+       {
+        "out": "Lần 4: + màu nước, màu nhạt"
+       }
+      ]
+     },
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "v": "stat",
+     "say": "Vì sao chỉ 1 thay đổi mỗi lần? Nếu bạn đổi ba thứ và ảnh đẹp hơn, bạn không biết thứ nào có ích. Một thay đổi cho bạn một nguyên nhân rõ ràng.",
+     "value": "1",
+     "label": "thay đổi mỗi lần thử, để biết nguyên nhân",
+     "beats": [
+      "1",
+      "ba",
+      "nguyên nhân"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "v": "compare",
+     "say": "Viết lại cả lời nhắc làm mất phần đã tốt. Đổi một phần thì giữ được nó, và cho thấy nguyên nhân. Khi kết quả trôi đi, hãy nhắc lại các ràng buộc cần giữ.",
+     "title": "SỬA MỘT THỨ",
+     "left": {
+      "title": "Đổi cùng lúc",
+      "items": [
+       "Viết lại cả lời nhắc",
+       "Không biết cái gì giúp",
+       "Mất phần đã tốt"
+      ]
+     },
+     "right": {
+      "title": "Đổi một phần",
+      "items": [
+       "Mỗi lần một chỉnh sửa",
+       "Nguyên nhân rõ ràng",
+       "Giữ phần đã tốt"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "viết lại",
+      "một phần",
+      "trôi"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "v": "quote",
+     "say": "Google cũng nói vậy: đừng mong có ảnh hoàn hảo ngay lần đầu. Vài vòng là bình thường, không phải bạn viết sai. Nếu công cụ có chế độ nháp nhanh, hãy dùng nó khi đang thử.",
+     "tag": "HƯỚNG DẪN ẢNH CỦA GOOGLE",
+     "text": "Đừng mong có ảnh hoàn hảo ngay lần đầu.",
+     "beats": [
+      "lần đầu",
+      "vòng",
+      "nháp"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    }
+   ]
+  },
+  {
+   "title": "Đi sâu hơn",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Đi sâu hơn, với các giới hạn. Hướng dẫn ảnh của OpenAI nói lời nhắc phức tạp có thể mất tới 2 phút. Đó là thêm một lý do để bắt đầu ngắn và thêm từng phần một.",
+     "value": "2 PHÚT",
+     "label": "lời nhắc phức tạp có thể mất tới 2 phút, theo OpenAI",
+     "beats": [
+      "sâu hơn",
+      "2 phút",
+      "ngắn"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/image-generation",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Từ chỉ máy ảnh là gợi ý, không phải vật lý. OpenAI bảo hãy coi thông số máy ảnh là gợi ý về vẻ ngoài, không bảo đảm mô phỏng vật lý chính xác. Tên ống kính chỉ đẩy vẻ ngoài.",
+     "tag": "HƯỚNG DẪN LỜI NHẮC CỦA OPENAI",
+     "text": "Coi thông số máy ảnh là gợi ý về vẻ ngoài, không phải bảo đảm.",
+     "beats": [
+      "gợi ý",
+      "ống kính",
+      "bảo đảm"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Với cảnh đông đúc nhiều thành phần, Google nói hãy chia lời nhắc thành các bước. Dựng phông nền trước. Rồi thêm chủ thể chính. Rồi các chi tiết nhỏ, từng giai đoạn một.",
+     "title": "DỰNG CẢNH PHỨC TẠP",
+     "nodes": [
+      "Phông nền trước",
+      "Thêm chủ thể chính",
+      "Thêm chi tiết nhỏ"
+     ],
+     "caption": "Dựng từng giai đoạn",
+     "beats": [
+      "phông nền",
+      "chủ thể",
+      "chi tiết"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Chỉnh sửa ảnh cũng theo quy tắc đó. Google bảo hãy mô tả các chi tiết quan trọng thật kỹ cùng yêu cầu chỉnh sửa, còn OpenAI bảo tách thay đổi khỏi ràng buộc, với câu chỉ đổi X.",
+     "title": "CHỈNH SỬA ẢNH",
+     "left": {
+      "title": "Chỉnh sửa mơ hồ",
+      "items": [
+       "Làm cho đẹp hơn",
+       "Không nhắc chi tiết",
+       "Phong cách có thể lệch"
+      ]
+     },
+     "right": {
+      "title": "Chỉnh sửa chính xác",
+      "items": [
+       "Chỉ đổi ánh sáng",
+       "Nhắc chi tiết chính",
+       "Phong cách giữ nguyên"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "chỉnh sửa",
+      "quan trọng",
+      "chỉ đổi"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Thêm hai giới hạn từ OpenAI. Mô hình có thể khó giữ nhân vật lặp lại hay yếu tố thương hiệu nhất quán, và khó đặt chính xác các thành phần trong bố cục. Hãy kiểm tra bằng mắt.",
+     "title": "NHẤT QUÁN VÀ BỐ CỤC",
+     "items": [
+      "Nhân vật lặp lại có thể lệch",
+      "Yếu tố thương hiệu có thể lệch",
+      "Đặt vị trí chính xác là khó"
+     ],
+     "beats": [
+      "lặp lại",
+      "thương hiệu",
+      "đặt"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/image-generation",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Bản quyền và hình ảnh người",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Một lưu ý về quyền, không phải tư vấn pháp lý. Ngày 29 tháng 1 năm 2025, Văn phòng Bản quyền Hoa Kỳ công bố báo cáo về sản phẩm AI. Đây chỉ là điều trang của họ nói, luật mỗi nước khác nhau.",
+     "value": "2025",
+     "label": "năm Văn phòng Bản quyền Hoa Kỳ công bố báo cáo về sản phẩm AI",
+     "beats": [
+      "lưu ý",
+      "2025",
+      "mỗi nước"
+     ],
+     "src": "https://www.copyright.gov/newsnet/2025/1060.html"
+    },
+    {
+     "v": "quote",
+     "say": "Văn phòng nói sản phẩm có thể được bảo hộ bản quyền chỉ khi tác giả là con người đã quyết định đủ yếu tố biểu đạt. Họ cũng nói việc chỉ đưa ra lời nhắc là chưa đủ.",
+     "tag": "VĂN PHÒNG BẢN QUYỀN HOA KỲ",
+     "text": "Chỉ khi tác giả là con người đã quyết định đủ yếu tố biểu đạt.",
+     "beats": [
+      "con người",
+      "biểu đạt",
+      "lời nhắc"
+     ],
+     "src": "https://www.copyright.gov/newsnet/2025/1060.html"
+    },
+    {
+     "v": "compare",
+     "say": "Dùng AI như công cụ hỗ trợ, hay đặt tư liệu AI trong tác phẩm lớn của con người, không cản trở bản quyền. Lời nhắc thôi thì chưa đủ, và Văn phòng không thấy cơ sở cho bảo hộ thêm.",
+     "title": "CÔNG CỤ HAY TÁC GIẢ",
+     "left": {
+      "title": "Không cản bản quyền",
+      "items": [
+       "AI là công cụ hỗ trợ",
+       "Nằm trong tác phẩm lớn",
+       "Con người quyết định"
+      ]
+     },
+     "right": {
+      "title": "Chưa đủ nếu chỉ có",
+      "items": [
+       "Chỉ lời nhắc",
+       "Biểu đạt do máy chọn",
+       "Không có cơ sở bảo hộ thêm"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "hỗ trợ",
+      "lời nhắc",
+      "bảo hộ thêm"
+     ],
+     "src": "https://www.copyright.gov/newsnet/2025/1060.html"
+    },
+    {
+     "v": "points",
+     "say": "Hình ảnh người là chuyện khác. Báo cáo Phần 1, ngày 31 tháng 7 năm 2024, nói về bản sao số, và đề xuất một đạo luật liên bang. Quy tắc của ta: đừng bao giờ yêu cầu hình ảnh người thật.",
+     "title": "HÌNH ẢNH NGƯỜI: QUY TẮC CỦA TA",
+     "items": [
+      "Đừng yêu cầu người thật",
+      "Tự bịa nhân vật",
+      "Dùng vật và nơi chốn",
+      "Ca thật: hỏi luật sư"
+     ],
+     "beats": [
+      "bản sao số",
+      "liên bang",
+      "người thật"
+     ],
+     "src": "https://www.copyright.gov/ai/"
+    }
+   ]
+  },
+  {
+   "title": "Tóm tắt",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Tóm lại. Gọi tên chủ thể và bối cảnh. Thêm phong cách, ánh sáng và máy ảnh. Mô tả theo hướng tích cực, với một dòng loại trừ ngắn. Và mỗi lần thử chỉ đổi một phần.",
+     "title": "TÓM TẮT",
+     "items": [
+      "Chủ thể và bối cảnh",
+      "Phong cách, ánh sáng, máy ảnh",
+      "Nói theo hướng tích cực",
+      "Mỗi lần đổi một phần"
+     ],
+     "beats": [
+      "chủ thể",
+      "phong cách",
+      "một phần"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "v": "flow",
+     "say": "Trước khi dùng ảnh, hãy làm ba lần kiểm tra. Đọc từng chữ trong ảnh. Nhìn kỹ bàn tay và chi tiết nhỏ. Và nghĩ về quyền cùng hình ảnh người mà bạn cần.",
+     "title": "BA LẦN KIỂM TRA",
+     "nodes": [
+      "Đọc mọi chữ trong ảnh",
+      "Nhìn bàn tay, chi tiết",
+      "Nghĩ về quyền"
+     ],
+     "caption": "Luôn kiểm tra bằng mắt",
+     "beats": [
+      "Đọc",
+      "bàn tay",
+      "quyền"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/image-generation"
+    },
+    {
+     "v": "points",
+     "say": "Vậy vì sao ảnh của bạn lộn xộn? Có quá nhiều lựa chọn bị bỏ ngỏ, và quá nhiều thứ đổi cùng lúc. Làm ngay hôm nay: viết sáu dòng có nhãn, tạo một ảnh, chỉ đổi ánh sáng, rồi so sánh.",
+     "title": "LÀM NGAY",
+     "items": [
+      "Viết 6 dòng có nhãn",
+      "Tạo một bức ảnh",
+      "Chỉ đổi ánh sáng",
+      "So sánh hai ảnh"
+     ],
+     "beats": [
+      "sáu",
+      "ánh sáng",
+      "so sánh"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    }
+   ]
+  }
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "decision_framework",
+  "comparison_table"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://aistudio.google.com/docs/image-generation",
+   "verified": "2026-12-06",
+   "claim": "Khuôn cảnh chân thực, sáu thực hành, mô tả tích cực, lặp lại, chữ, hạn chế số ảnh"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/image-generation",
+   "verified": "2026-12-06",
+   "claim": "Giới hạn: chữ, nhất quán, bố cục; lời nhắc phức tạp tới 2 phút"
+  },
+  {
+   "url": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "verified": "2026-12-06",
+   "claim": "Cảnh, chủ thể, chi tiết, ràng buộc; loại trừ; chữ trong ngoặc kép; một thay đổi mỗi lần"
+  },
+  {
+   "url": "https://www.copyright.gov/newsnet/2025/1060.html",
+   "verified": "2026-12-06",
+   "claim": "Báo cáo ngày 29/1/2025: cần tác giả con người, lời nhắc đơn thuần chưa đủ"
+  },
+  {
+   "url": "https://www.copyright.gov/ai/",
+   "verified": "2026-12-06",
+   "claim": "Phần 1 về bản sao số công bố 31/7/2024; Phần 2 về khả năng bảo hộ"
+  }
+ ],
+ "native_review": false
+}

@@ -1,0 +1,775 @@
+{
+ "outro": {
+  "takeaway": "Name six parts, then change one part per try.",
+  "action": "Write six labeled lines, change one part, compare.",
+  "next": "How to write a prompt"
+ },
+ "lang": "en",
+ "tts": "auto",
+ "series": "AI STEP BY STEP",
+ "ep": "LONG 12",
+ "title": "AI image prompts that work: change one thing at a time",
+ "thumb": {
+  "line1": "IMAGE PROMPTS:",
+  "line2": "MESSY IMAGE?",
+  "badge": "!",
+  "tag": "CHANGE ONE THING"
+ },
+ "chapters": [
+  {
+   "title": "Intro",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Why did your AI image come out messy? 6 parts and 1 change at a time can fix it. Stay to the end, and you can do it yourself.",
+     "lines": [
+      "MESSY IMAGE?",
+      "CHANGE ONE THING"
+     ],
+     "tag": "AI IMAGE PROMPTS",
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "v": "compare",
+     "say": "Here is the usual cause. A vague prompt leaves every choice to the tool. A specific prompt names the subject, the place, and the light, so you keep control of the result.",
+     "title": "TWO PROMPTS",
+     "left": {
+      "title": "Vague prompt",
+      "items": [
+       "One short phrase",
+       "Tool picks everything",
+       "Hard to fix"
+      ]
+     },
+     "right": {
+      "title": "Specific prompt",
+      "items": [
+       "Subject named",
+       "Setting and light",
+       "Easy to adjust"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "vague",
+      "specific"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "v": "points",
+     "say": "We will use six parts. Subject, setting, style, light, composition, and what to avoid. Then we change just one part per try, so you can see what each part really does. Each part gets a short example.",
+     "title": "6 PARTS OF A PROMPT",
+     "items": [
+      "Subject",
+      "Setting",
+      "Style",
+      "Light",
+      "Composition and what to avoid"
+     ],
+     "beats": [
+      "subject",
+      "setting",
+      "light"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    }
+   ]
+  },
+  {
+   "title": "Subject and setting",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Part one is the subject. Say what it is, with real details. Our running example is an invented object: a red teapot with a chipped spout. Not a person, just a teapot.",
+     "tag": "PART 1: SUBJECT",
+     "text": "A red teapot with a chipped spout.",
+     "beats": [
+      "subject",
+      "details",
+      "teapot"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "v": "terminal",
+     "say": "Add the setting next. Where is it, and what is around it? Google's page gives a template: a photorealistic shot of a subject in a setting. Our teapot sits on a wooden table by a window.",
+     "title": "SUBJECT + SETTING",
+     "nodes": [
+      "Subject",
+      "Setting",
+      "Type of shot"
+     ],
+     "caption": "Template from Google's page",
+     "beats": [
+      "setting",
+      "template",
+      "wooden table"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "A photorealistic close-up of a red teapot, chipped spout,"
+       },
+       {
+        "out": "on a wooden table by a window."
+       }
+      ]
+     },
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "v": "flow",
+     "say": "Then add the purpose. Context and intent is one of Google's six practices: explain what the image is for. A product photo, a poster, and a diagram each need different choices.",
+     "title": "SAY WHAT IT IS FOR",
+     "nodes": [
+      "Say the subject",
+      "Say the place",
+      "Say the purpose"
+     ],
+     "caption": "A product photo, a poster, a diagram",
+     "beats": [
+      "place",
+      "purpose"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "v": "points",
+     "say": "So far, four things to name. What it is, the key details, where it is, and what it is for. Write them in plain words, the way you would brief a human photographer.",
+     "title": "WHAT TO NAME",
+     "items": [
+      "What it is",
+      "Key details",
+      "Where it is",
+      "What it is for"
+     ],
+     "beats": [
+      "What it is",
+      "where",
+      "photographer"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    }
+   ]
+  },
+  {
+   "title": "Style, light, camera",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Part three is style. A photo, a watercolor, a flat vector, a pencil sketch? Pick one style first, then test mixes later. Name it in a few plain words.",
+     "tag": "PART 3: STYLE",
+     "text": "Watercolor illustration, soft edges, pale colors.",
+     "beats": [
+      "photo",
+      "watercolor",
+      "one style"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "v": "compare",
+     "say": "Compare vague style words with named ones. Nice, cool and artistic say almost nothing. Watercolor, soft edges and pale colors each point to a look you can check.",
+     "title": "STYLE WORDS",
+     "left": {
+      "title": "Vague words",
+      "items": [
+       "nice",
+       "cool",
+       "artistic"
+      ]
+     },
+     "right": {
+      "title": "Named words",
+      "items": [
+       "watercolor",
+       "soft edges",
+       "pale colors"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "nice",
+      "watercolor"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "v": "points",
+     "say": "Part four is light. Google's template has a slot for it: a description of the light. Try soft morning window light, or a warm lamp at night. Light changes the mood fast.",
+     "title": "PART 4: LIGHT",
+     "items": [
+      "Soft morning window light",
+      "Hard noon sun",
+      "Warm lamp at night",
+      "Cold neon at dusk"
+     ],
+     "beats": [
+      "light",
+      "morning",
+      "lamp"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "v": "terminal",
+     "say": "Part five is composition and camera. Google says to use photographic and cinematic language. Shot from a camera angle with a lens type. Wide-angle shot and macro shot are two examples.",
+     "title": "PART 5: CAMERA",
+     "nodes": [
+      "Angle",
+      "Lens",
+      "Distance"
+     ],
+     "caption": "Words from a photographer's kit",
+     "beats": [
+      "angle",
+      "lens",
+      "macro"
+     ],
+     "term": {
+      "title": "photographer's words",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Shot from a low angle with a wide-angle lens"
+       },
+       {
+        "out": "or: macro shot, close up"
+       }
+      ]
+     },
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "v": "stat",
+     "say": "Google's page lists 6 best practices: be hyper-specific, give context, iterate, go step by step, describe things positively, and control the camera. Most of this video follows them.",
+     "value": "6",
+     "label": "best practices on Google's image page",
+     "beats": [
+      "6",
+      "specific",
+      "camera"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    }
+   ]
+  },
+  {
+   "title": "What to avoid, and limits",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Part six is what to avoid, and it has a trap. Google advises describing the scene positively. Instead of saying no cars, describe an empty, quiet street.",
+     "title": "NO OR YES",
+     "left": {
+      "title": "Saying what you don't want",
+      "items": [
+       "No cars",
+       "No people",
+       "No text"
+      ]
+     },
+     "right": {
+      "title": "Describing what you do want",
+      "items": [
+       "An empty quiet street",
+       "Only the teapot",
+       "A plain blank wall"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "trap",
+      "no cars",
+      "empty"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "v": "quote",
+     "say": "OpenAI's prompting guide takes a different route for some things. It says to state exclusions, such as unwanted text, logos, or watermarks. So both work: positive scenes first, a short exclusion line for the rest.",
+     "tag": "OPENAI PROMPTING GUIDE",
+     "text": "State exclusions such as unwanted text, logos, or watermarks.",
+     "beats": [
+      "exclusions",
+      "logos",
+      "watermarks"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "v": "terminal",
+     "say": "Here is the whole prompt, written in labeled parts. The guide from OpenAI suggests scene, subject, details and constraints in labeled sections. One line per part means one line to change later.",
+     "title": "THE WHOLE PROMPT",
+     "nodes": [
+      "Labeled parts",
+      "One line each",
+      "Easy to edit"
+     ],
+     "caption": "Labeled sections, as in OpenAI's guide",
+     "beats": [
+      "labeled",
+      "one line",
+      "change"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Subject: red teapot, chipped spout"
+       },
+       {
+        "out": "Setting: wooden table by a window"
+       },
+       {
+        "out": "Style: watercolor, soft edges, pale colors"
+       },
+       {
+        "out": "Light: soft morning window light"
+       },
+       {
+        "out": "Camera: close-up, slightly low angle"
+       },
+       {
+        "out": "Avoid: extra text, logos, watermarks"
+       }
+      ]
+     },
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "v": "quote",
+     "say": "Text inside images is a known limit. OpenAI's image guide says the model can still struggle with precise text placement and clarity. Treat any words in the picture as something you must read and check.",
+     "tag": "OPENAI IMAGE GUIDE: LIMITS",
+     "text": "Can still struggle with precise text placement and clarity.",
+     "beats": [
+      "text",
+      "placement",
+      "check"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/image-generation"
+    },
+    {
+     "v": "flow",
+     "say": "Google's page gives a tip. Generate the text first, then ask for an image with that text. Write the words, check the spelling yourself, and only then request the picture.",
+     "title": "GOOGLE'S TEXT TIP",
+     "nodes": [
+      "Write the words first",
+      "Check the spelling",
+      "Ask for the image"
+     ],
+     "caption": "Generate the text, then the picture",
+     "beats": [
+      "first",
+      "spelling",
+      "picture"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "v": "points",
+     "say": "OpenAI's guide adds three habits. Put the required wording in quotes. Describe its position and typography. And ask for it once, clearly, so the text is not repeated.",
+     "title": "3 HABITS FOR TEXT",
+     "items": [
+      "Wording in quotes",
+      "Position on the image",
+      "Font style, in words"
+     ],
+     "beats": [
+      "quotes",
+      "position",
+      "once"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "v": "points",
+     "say": "What about hands? People worry about them, but in the pages we read, we found no rule or fix for hands. So we claim nothing. Look closely at every image, and describe what the hands are doing.",
+     "title": "HANDS: BE HONEST",
+     "items": [
+      "No hand rule on pages we read",
+      "So we make no claim",
+      "Look closely at every image",
+      "Say what hands are doing"
+     ],
+     "beats": [
+      "hands",
+      "claim",
+      "look"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    }
+   ]
+  },
+  {
+   "title": "One change at a time",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Now the core habit. Iterate one change at a time. OpenAI's guide says to request one change, and repeat the details you want to preserve. Compare results before adding more.",
+     "tag": "OPENAI PROMPTING GUIDE",
+     "text": "Request one change, and repeat the details to preserve.",
+     "beats": [
+      "one change",
+      "preserve",
+      "compare"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "v": "terminal",
+     "say": "Here is a ladder, with invented tries. Try one is plain. Try two adds the close-up. Try three adds the light. Try four adds the style. Each try changes exactly one part.",
+     "title": "A PROMPT LADDER",
+     "nodes": [
+      "Start short",
+      "Add one part",
+      "Compare"
+     ],
+     "caption": "Illustration, not a real result",
+     "beats": [
+      "plain",
+      "light",
+      "style"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Try 1: red teapot on a table"
+       },
+       {
+        "out": "Try 2: + chipped spout, close-up"
+       },
+       {
+        "out": "Try 3: + soft morning window light"
+       },
+       {
+        "out": "Try 4: + watercolor, pale colors"
+       }
+      ]
+     },
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "v": "stat",
+     "say": "Why only 1 change per try? If you change three things and the image improves, you cannot tell which one helped. One change gives you one clear cause.",
+     "value": "1",
+     "label": "change per try, so you know the cause",
+     "beats": [
+      "1",
+      "three",
+      "cause"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "v": "compare",
+     "say": "Compare the two habits. Rewriting the whole prompt loses what was good. Changing one part keeps it, and shows cause and effect. When results drift, restate the constraints that must stay.",
+     "title": "FIX ONE THING",
+     "left": {
+      "title": "Change all at once",
+      "items": [
+       "Rewrite the whole prompt",
+       "Cannot tell what helped",
+       "Lose what was good"
+      ]
+     },
+     "right": {
+      "title": "Change one part",
+      "items": [
+       "One edit per try",
+       "Clear cause and effect",
+       "Keep what was good"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "rewriting",
+      "one part",
+      "drift"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "v": "quote",
+     "say": "Google says it too: do not expect a perfect image on the first try. A few rounds is normal, not a sign you wrote it wrong. If your tool has a quick draft setting, use it while you explore.",
+     "tag": "GOOGLE'S IMAGE GUIDE",
+     "text": "Don't expect a perfect image on the first try.",
+     "beats": [
+      "first try",
+      "rounds",
+      "draft"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    }
+   ]
+  },
+  {
+   "title": "Go deeper",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Go deeper, with limits. OpenAI's image guide says complex prompts may take up to 2 minutes. That is one more reason to start short and add one part at a time.",
+     "value": "2 MIN",
+     "label": "complex prompts may take up to 2 minutes, per OpenAI",
+     "beats": [
+      "deeper",
+      "2 minutes",
+      "short"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/image-generation",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Camera words are cues, not physics. OpenAI's guide says to treat camera specifications as cues for appearance, not a guarantee of exact physical simulation. A lens name nudges the look. It will not obey like a real lens.",
+     "tag": "OPENAI PROMPTING GUIDE",
+     "text": "Treat camera specs as cues for appearance, not a guarantee.",
+     "beats": [
+      "cues",
+      "lens",
+      "guarantee"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "For a busy scene with many elements, Google says to break the prompt into steps. Build the background first. Then add the main subject. Then the small details, one stage at a time.",
+     "title": "BUILD A COMPLEX SCENE",
+     "nodes": [
+      "Background first",
+      "Add the main subject",
+      "Add small details"
+     ],
+     "caption": "Build in stages",
+     "beats": [
+      "background",
+      "subject",
+      "details"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Editing follows the same rule. Google says to describe critical details in great detail along with your edit request, and OpenAI says to separate changes from constraints, with change only X.",
+     "title": "EDITING AN IMAGE",
+     "left": {
+      "title": "Vague edit",
+      "items": [
+       "Make it better",
+       "Details not repeated",
+       "Style may shift"
+      ]
+     },
+     "right": {
+      "title": "Precise edit",
+      "items": [
+       "Change only the light",
+       "Repeat key details",
+       "Style stays"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "editing",
+      "critical",
+      "only"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Two more limits from OpenAI. The model may struggle to keep recurring characters or brand elements consistent. And it may have difficulty placing elements precisely in layout-sensitive compositions. Plan to check these by eye.",
+     "title": "CONSISTENCY AND LAYOUT",
+     "items": [
+      "Recurring characters can drift",
+      "Brand elements can drift",
+      "Exact placement can be hard"
+     ],
+     "beats": [
+      "recurring",
+      "brand",
+      "placing"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/image-generation",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Rights and likeness",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "A quick note on rights, not legal advice. On January 29, 2025, the US Copyright Office published its report on the copyrightability of AI outputs. This is only what its page says; rules differ by country.",
+     "value": "2025",
+     "label": "the year the US Copyright Office published its report on AI outputs",
+     "beats": [
+      "note",
+      "2025",
+      "country"
+     ],
+     "src": "https://www.copyright.gov/newsnet/2025/1060.html"
+    },
+    {
+     "v": "quote",
+     "say": "The Office says outputs can be protected by copyright only where a human author has determined sufficient expressive elements. It also says the mere provision of prompts is not enough.",
+     "tag": "US COPYRIGHT OFFICE",
+     "text": "A human author has determined sufficient expressive elements.",
+     "beats": [
+      "human author",
+      "expressive",
+      "prompts"
+     ],
+     "src": "https://www.copyright.gov/newsnet/2025/1060.html"
+    },
+    {
+     "v": "compare",
+     "say": "Put simply, using AI as an assistive tool, or placing AI material inside a larger human work, does not bar copyright. Prompts alone are not enough, and the Office saw no case for extra protection.",
+     "title": "TOOL OR AUTHOR",
+     "left": {
+      "title": "Does not bar copyright",
+      "items": [
+       "AI as an assistive tool",
+       "Inside a larger human work",
+       "Human-determined expression"
+      ]
+     },
+     "right": {
+      "title": "Not enough alone",
+      "items": [
+       "Prompts alone",
+       "Machine-chosen expression",
+       "No case for extra protection"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "assistive",
+      "prompts",
+      "extra protection"
+     ],
+     "src": "https://www.copyright.gov/newsnet/2025/1060.html"
+    },
+    {
+     "v": "points",
+     "say": "Likeness is a different topic. The Office's Part 1 report, from July 31, 2024, is about digital replicas, and it recommended a federal digital replica law. Our simple rule: never prompt for a real person's likeness.",
+     "title": "LIKENESS: OUR RULES",
+     "items": [
+      "Never ask for a real person",
+      "Invent the character",
+      "Use objects and places",
+      "Real cases: ask a lawyer"
+     ],
+     "beats": [
+      "digital replicas",
+      "federal",
+      "real person"
+     ],
+     "src": "https://www.copyright.gov/ai/"
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "To recap. Name the subject and the setting. Add style, light, and camera. Describe positively, with a short exclusion line. And change just one part per try.",
+     "title": "RECAP",
+     "items": [
+      "Subject and setting",
+      "Style, light, camera",
+      "Say it positively",
+      "One change per try"
+     ],
+     "beats": [
+      "subject",
+      "style",
+      "one part"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "v": "flow",
+     "say": "Before you use an image, run three checks. Read every word in it. Look closely at hands and small details. And think about the rights and likeness you need.",
+     "title": "THE THREE CHECKS",
+     "nodes": [
+      "Read all text in it",
+      "Look at hands and details",
+      "Check what rights you need"
+     ],
+     "caption": "Always check by eye",
+     "beats": [
+      "read",
+      "hands",
+      "rights"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/image-generation"
+    },
+    {
+     "v": "points",
+     "say": "So why was your image messy? Too many choices were left open, and too much changed at once. Try this today: write six labeled lines, make one image, change only the light, and compare.",
+     "title": "TRY THIS NOW",
+     "items": [
+      "Write 6 labeled lines",
+      "Make one image",
+      "Change only the light",
+      "Compare both images"
+     ],
+     "beats": [
+      "six",
+      "light",
+      "compare"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    }
+   ]
+  }
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "decision_framework",
+  "comparison_table"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Figures marked as assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://aistudio.google.com/docs/image-generation",
+   "verified": "2026-12-06",
+   "claim": "Photorealistic template, six best practices, positive wording, iterate, text tip, image-count caution"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/image-generation",
+   "verified": "2026-12-06",
+   "claim": "Limits: text, consistency, composition; complex prompts up to 2 minutes"
+  },
+  {
+   "url": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "verified": "2026-12-06",
+   "claim": "Scene, subject, details, constraints; exclusions; quoted text; one change at a time"
+  },
+  {
+   "url": "https://www.copyright.gov/newsnet/2025/1060.html",
+   "verified": "2026-12-06",
+   "claim": "Jan 29, 2025 report: human author needed, mere provision of prompts not enough"
+  },
+  {
+   "url": "https://www.copyright.gov/ai/",
+   "verified": "2026-12-06",
+   "claim": "Part 1 on digital replicas published July 31, 2024; Part 2 on copyrightability"
+  }
+ ],
+ "native_review": false
+}

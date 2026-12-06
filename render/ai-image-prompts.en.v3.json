@@ -1,0 +1,229 @@
+{
+ "outro": {
+  "takeaway": "Name the parts, change one at a time.",
+  "action": "Change only the light, then compare.",
+  "next": "How to write a prompt"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 13",
+ "title": "Messy AI image: change one thing",
+ "steps": [
+  "IMAGE",
+  "PARTS",
+  "ONE",
+  "RULES"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Messy AI image?",
+    "1 habit fixes it"
+   ],
+   "say": "Messy AI image? 1 habit fixes it.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "ONE",
+   "sub": "change per try",
+   "say": "The mistake: changing everything. Change one thing at a time.",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "6",
+   "label": "parts to name",
+   "sub": "our checklist",
+   "say": "Name 6 parts.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Subject, setting, style, light.",
+   "sub": "An illustration",
+   "src": "https://aistudio.google.com/docs/image-generation",
+   "caption": "LABELED PARTS",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Subject: red teapot"
+     },
+     {
+      "out": "Setting: wooden table"
+     },
+     {
+      "out": "Style: watercolor"
+     },
+     {
+      "out": "Light: soft window light"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "CHANGE WHAT?",
+   "sub": "Only one part",
+   "say": "The image is off. What do you change?",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "1",
+   "label": "part per try",
+   "sub": "per the official guide",
+   "say": "Change 1 part, then compare.",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Change only the light, and see what it does.",
+   "sub": "An illustration",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "caption": "ONLY THE LIGHT",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Light: soft morning window"
+     },
+     {
+      "out": "only the light changed  ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 RULES",
+   "items": [
+    "Name subject and setting",
+    "Add style, light, camera",
+    "Change one part per try"
+   ],
+   "sub": "Rule 1",
+   "say": "One: name subject and setting.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 RULES",
+   "items": [
+    "Name subject and setting",
+    "Add style, light, camera",
+    "Change one part per try"
+   ],
+   "sub": "Rule 2",
+   "say": "Two: add style and light.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Say what you want: an empty street, not no cars.",
+   "sub": "An illustration",
+   "src": "https://aistudio.google.com/docs/image-generation",
+   "caption": "SAY IT POSITIVELY",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Instead of: no cars"
+     },
+     {
+      "out": "Say: an empty quiet street  ✓"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 RULES",
+   "items": [
+    "Name subject and setting",
+    "Add style, light, camera",
+    "Change one part per try"
+   ],
+   "sub": "Rule 3",
+   "say": "Three: change one part per try.",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "Name the parts",
+    "Say it positively",
+    "Change one at a time"
+   ],
+   "sub": "Recap",
+   "say": "In short: name, say it positively, change one.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TRY THIS",
+   "hint": "Change only the light, then compare",
+   "sub": "Next: writing prompts",
+   "say": "Messy AI image? The 1 habit: change only the light.",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+  }
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Figures marked as assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://aistudio.google.com/docs/image-generation",
+   "verified": "2026-12-06",
+   "claim": "Photorealistic template, positive wording, iterate"
+  },
+  {
+   "url": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "verified": "2026-12-06",
+   "claim": "Request one change per edit; state exclusions"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/image-generation",
+   "verified": "2026-12-06",
+   "claim": "Limits: text, consistency, composition"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}
