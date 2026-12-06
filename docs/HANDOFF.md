@@ -263,3 +263,6 @@ Two workflows check main: `ci-fast` (light checks, one run per commit, never rep
 | context-window-checklist | 1585 | 267 | 297 | 280 |
 
 - Other open items: fr/de `verified:` dates lag en (2026-12-02 vs 2026-12-06) in a few re-synced files; en nits found by editors (compare article lacks a source for the long-input claim; claude-md deny-rule example text vs rule; ai-glossary says about 30 terms but has 29).
+
+## Blocker (2026-12-07): no HF backup secrets in the repo
+`BACKUP_HF_TOKEN` and `BACKUP_HF_REPO` are not set: backup-media's "Check secrets" passes and every step after it is **skipped** (runs of 12-05 and 12-06 "succeeded" without backing anything up), and render-long's HF fallback (`scripts/hf_store.py`) fails with "HF_TOKEN / HF_BACKUP_REPO not set". Same names everywhere (backup-media, backup-drill, render-long, video-pipeline). Owner needs to add `BACKUP_HF_TOKEN` (write token) and `BACKUP_HF_REPO` (a PRIVATE dataset, `user/name`). Until then a voiced render that passes POST QC while Drive answers 429 fails `stored = 0` on purpose (fail-closed); the run artifact `long-<slug>-<lang>` (14 days) is the only copy.
