@@ -1,0 +1,231 @@
+{
+ "outro": {
+  "takeaway": "A IA dá totais, você confere.",
+  "action": "Some 3 linhas antes de confiar.",
+  "next": "Como escrever um prompt"
+ },
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA PASSO A PASSO",
+ "ep": "EP 12",
+ "title": "O total da IA: está certo?",
+ "steps": [
+  "TOTAL",
+  "SOMA",
+  "BATE",
+  "REGRAS"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "A IA deu 1 total.",
+    "Está certo?"
+   ],
+   "say": "A IA deu 1 total. Está certo?",
+   "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "CONFIRA",
+   "sub": "antes de confiar",
+   "say": "Não confie, confira.",
+   "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "3",
+   "label": "linhas que dá para somar à mão",
+   "sub": "números supostos",
+   "say": "Teste em 3 linhas que você soma à mão.",
+   "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "sub": "Uma ilustração",
+   "caption": "3 LINHAS DE AMOSTRA",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Norte  Canetas  120"
+     },
+     {
+      "out": "Sul    Canetas   80"
+     },
+     {
+      "out": "Norte  Canetas   50"
+     }
+    ]
+   },
+   "say": "Três linhas: Norte 120, Sul 80, Norte 50.",
+   "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "TOTAL DO NORTE?",
+   "sub": "Some à mão primeiro",
+   "say": "Qual é o total do Norte?",
+   "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "170",
+   "label": "120 + 50, à mão",
+   "sub": "números supostos",
+   "say": "120 mais 50 dá 170.",
+   "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "sub": "Uma ilustração",
+   "caption": "BATEU: 170",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "=SOMASES(C2:C4;A2:A4;\"Norte\")"
+     },
+     {
+      "out": "170  ✓"
+     }
+    ]
+   },
+   "say": "Uma fórmula certa tem que mostrar 170.",
+   "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 REGRAS",
+   "items": [
+    "Descreva colunas, não dados",
+    "Peça a fórmula e o porquê",
+    "Teste em 3 linhas"
+   ],
+   "sub": "Regra 1",
+   "say": "Um: descreva as colunas, não os dados.",
+   "src": "https://support.google.com/docs/answer/3238496"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 REGRAS",
+   "items": [
+    "Descreva colunas, não dados",
+    "Peça a fórmula e o porquê",
+    "Teste em 3 linhas"
+   ],
+   "sub": "Regra 2",
+   "say": "Dois: peça a fórmula e o porquê.",
+   "src": "https://support.google.com/docs/answer/3238496"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "sub": "Uma ilustração",
+   "caption": "ERRADO: 250",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "=SOMASES(C2:C4;B2:B4;\"Canetas\")"
+     },
+     {
+      "out": "250  ✗"
+     }
+    ]
+   },
+   "say": "Se aparecer 250, o Sul entrou na soma por engano.",
+   "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 REGRAS",
+   "items": [
+    "Descreva colunas, não dados",
+    "Peça a fórmula e o porquê",
+    "Teste em 3 linhas"
+   ],
+   "sub": "Regra 3",
+   "say": "Três: teste em três linhas.",
+   "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMO",
+   "items": [
+    "Descreva, não cole",
+    "Fórmula e motivo",
+    "Some 3 linhas à mão"
+   ],
+   "sub": "Resumo",
+   "say": "Resumindo: descreva, peça o porquê, some à mão.",
+   "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "EXPERIMENTE",
+   "hint": "Some 3 linhas antes de confiar num total",
+   "sub": "Próximo: escrever prompts",
+   "say": "Então o total estava certo? Experimente: some 3 linhas à mão.",
+   "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Valores marcados como supostos são ilustrações. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "verified": "2026-12-06",
+   "claim": "Sintaxe e requisitos do SUMIFS"
+  },
+  {
+   "url": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "verified": "2026-12-06",
+   "claim": "Página em português: SOMASES com ponto e vírgula"
+  },
+  {
+   "url": "https://support.google.com/docs/answer/3238496",
+   "verified": "2026-12-06",
+   "claim": "Google Planilhas SUMIFS: as linhas devem atender a todos os critérios"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+   "verified": "2026-12-06",
+   "claim": "XLOOKUP: correspondência exata padrão; não encontrado"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

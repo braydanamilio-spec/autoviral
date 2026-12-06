@@ -1,0 +1,219 @@
+{
+ "outro": {
+  "takeaway": "Liso não é completo.",
+  "action": "Peça citações com páginas.",
+  "next": "Como escrever prompts"
+ },
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA PASSO A PASSO",
+ "ep": "EP 8",
+ "title": "Resuma um PDF com IA sem perder fatos",
+ "steps": [
+  "PROBLEMA",
+  "CITAÇÕES",
+  "SEÇÕES",
+  "CONFERIR"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Resumo de IA lisinho,",
+    "mas 1 número mudou?"
+   ],
+   "say": "Resumo de IA lisinho. Será que 1 número mudou?",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "CITE",
+   "sub": "faça-a mostrar as palavras exatas",
+   "say": "Para pegar erros: faça-a citar as palavras exatas.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "+ PÁGINA",
+   "label": "toda citação com número de página",
+   "sub": "Abra a página para conferir",
+   "say": "Ponha o número da página em cada citação.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "sub": "Um modelo nosso",
+   "caption": "COPIE ESTE PROMPT",
+   "tone": "green",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "Cite o que responde, com páginas. Nada? Diga.",
+    "events": [
+     {
+      "say": "Ilustração: citação + página 14"
+     }
+    ]
+   },
+   "say": "Copie este prompt: cite, dê a página e avise se não houver.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "POR QUE NÃO COLAR TUDO?",
+   "sub": "A posição no texto importa",
+   "say": "Por que não colar o arquivo inteiro de uma vez?",
+   "src": "https://arxiv.org/abs/2307.03172"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "sub": "Um modelo, 20 documentos",
+   "caption": "A POSIÇÃO DA RESPOSTA IMPORTA",
+   "tone": "yellow",
+   "visual": {
+    "kind": "bars",
+    "unit": "%",
+    "items": [
+     {
+      "label": "Doc 1",
+      "value": 75.8,
+      "color": "green"
+     },
+     {
+      "label": "Doc 10",
+      "value": 53.8,
+      "color": "red"
+     }
+    ]
+   },
+   "say": "Um estudo de 2023: resposta no documento um, 75,8 por cento de acerto. No documento dez, 53,8.",
+   "src": "https://arxiv.org/abs/2307.03172",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 PASSOS",
+   "items": [
+    "Citações e páginas",
+    "Uma seção por vez",
+    "Confira 3 afirmações"
+   ],
+   "sub": "Passo 1",
+   "say": "Um: peça citações com número de página.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "sub": "Uma ilustração",
+   "caption": "UMA PARTE POR RODADA",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Só a parte 3 (páginas 41–58)."
+     },
+     {
+      "out": "5 tópicos, uma citação cada."
+     }
+    ]
+   },
+   "say": "Dois: faça uma seção de cada vez, não o arquivo todo.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 PASSOS",
+   "items": [
+    "Citações e páginas",
+    "Uma seção por vez",
+    "Confira 3 afirmações"
+   ],
+   "sub": "Passo 2",
+   "say": "Uma seção por vez deixa cada nota pequena o bastante para conferir.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 PASSOS",
+   "items": [
+    "Citações e páginas",
+    "Uma seção por vez",
+    "Confira 3 afirmações"
+   ],
+   "sub": "Passo 3",
+   "say": "Três: escolha 3 afirmações e confira na fonte.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMO",
+   "items": [
+    "Citações e páginas",
+    "Uma seção por vez",
+    "Confira 3 afirmações"
+   ],
+   "sub": "Resumo",
+   "say": "Resumindo: citações, seções e depois três conferências.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "EXPERIMENTE",
+   "hint": "Abra 3 páginas que o resumo cita",
+   "sub": "Próximo: escrever prompts",
+   "say": "Então, 1 número mudou? Só abrindo a página você descobre. Experimente: abra três páginas citadas.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Valores marcados como supostos são ilustrações. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-06",
+   "claim": "Lost in the Middle: 20 docs GPT-3.5-Turbo 75,8% primeiro contra 53,8% décimo; modelos de 2023"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Citações primeiro; verificar afirmações com citações; reduz, não elimina"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "Citar primeiro as partes relevantes em documentos longos"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "verified": "2026-12-06",
+   "claim": "Dividir PDFs densos em seções"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

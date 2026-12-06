@@ -1,0 +1,226 @@
+{
+ "outro": {
+  "takeaway": "Chats podem ser guardados e lidos.",
+  "action": "Desligue o treino, use o temporário.",
+  "next": "Por que a IA inventa coisas"
+ },
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA PASSO A PASSO",
+ "ep": "EP 12",
+ "title": "O que é seguro colar num chatbot?",
+ "steps": [
+  "PROBLEMA",
+  "ONDE",
+  "BOTÕES",
+  "LISTA"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 contrato colado",
+    "no chatbot: foi onde?"
+   ],
+   "say": "Colou 1 contrato num chatbot. Para onde ele foi?",
+   "src": "https://support.google.com/gemini/answer/13594961"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "GUARDADO",
+   "sub": "e talvez lido",
+   "say": "Ele pode ser guardado, e uma amostra pode ser lida.",
+   "src": "https://support.google.com/gemini/answer/13594961"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "TREINO",
+   "label": "alguns planos treinam com seus chats",
+   "sub": "Confira a página do serviço",
+   "say": "Alguns planos também podem treinar com ele, se você não desativar.",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "QUAIS BOTÕES?",
+   "sub": "Dois bastam",
+   "say": "Então quais botões importam?",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "sub": "Os nomes dos menus mudam",
+   "caption": "TREINO DESLIGADO",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Configurações → Dados"
+     },
+     {
+      "out": "Treinamento: desligado"
+     }
+    ]
+   },
+   "say": "Um: abra as configurações de dados e desligue o treinamento.",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "sub": "Segundo a página de ajuda",
+   "caption": "CHAT TEMPORÁRIO",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Fora do histórico"
+     },
+     {
+      "out": "Não treina o modelo"
+     }
+    ]
+   },
+   "say": "Dois: use um chat temporário para o que for delicado.",
+   "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "FEEDBACK",
+   "label": "um joinha pode compartilhar o chat",
+   "sub": "Mesmo se você desativou",
+   "say": "É uma pegadinha: um joinha ainda pode compartilhar a conversa.",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 NUNCA COLE",
+   "items": [
+    "Sem senhas nem chaves",
+    "Sem cartão nem CPF",
+    "Sem arquivos de outros"
+   ],
+   "sub": "Um",
+   "say": "Um: nunca cole senhas ou chaves.",
+   "src": "https://support.google.com/gemini/answer/13594961"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 NUNCA COLE",
+   "items": [
+    "Sem senhas nem chaves",
+    "Sem cartão nem CPF",
+    "Sem arquivos de outros"
+   ],
+   "sub": "Dois",
+   "say": "Dois: nunca cole número de cartão ou CPF.",
+   "src": "https://support.google.com/gemini/answer/13594961"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "sub": "Uma ilustração",
+   "caption": "TROQUE NOMES POR LACUNAS",
+   "tone": "orange",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Arrume esta carta: Prezado(a) [CLIENTE]"
+     },
+     {
+      "out": "os nomes reais ficam com você"
+     }
+    ]
+   },
+   "say": "Se precisar perguntar, troque os nomes reais por lacunas.",
+   "src": "https://support.google.com/gemini/answer/13594961"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 NUNCA COLE",
+   "items": [
+    "Sem senhas nem chaves",
+    "Sem cartão nem CPF",
+    "Sem arquivos de outros"
+   ],
+   "sub": "Três",
+   "say": "Três: nunca cole arquivos de outras pessoas.",
+   "src": "https://support.google.com/gemini/answer/13594961"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMO",
+   "items": [
+    "Chats podem ser guardados",
+    "Desligue o treinamento",
+    "Use o chat temporário"
+   ],
+   "sub": "Resumo",
+   "say": "Resumindo: chats podem ser guardados, então desligue o treinamento.",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "EXPERIMENTE",
+   "hint": "Abra as configurações, desligue o treino",
+   "sub": "Próximo: a IA inventa",
+   "say": "Então, para onde foi aquele 1 contrato? Talvez guardado. Experimente: abra suas configurações de dados.",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  }
+ ],
+ "format": "teardown",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Valores marcados como supostos são ilustrações. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://support.google.com/gemini/answer/13594961",
+   "verified": "2026-12-06",
+   "claim": "Revisores leem uma parte dos chats; não digite informação confidencial"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "Planos individuais podem treinar, a menos que desative; ressalva do feedback"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+   "verified": "2026-12-06",
+   "claim": "Chats temporários fora do histórico e do treino enquanto temporários"
+  },
+  {
+   "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+   "verified": "2026-12-06",
+   "claim": "Opção de melhoria do modelo; chats anônimos"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}
