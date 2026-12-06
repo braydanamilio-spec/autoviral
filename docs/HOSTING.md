@@ -45,3 +45,11 @@ With Access on `pages.dev/admin`, `/admin%2Fconfig.js`, `/admin%2Fjs/app/main.js
 
 ### Roll back
 DNS: replace the apex CNAME with the old record `A 199.36.158.100` (proxied), after removing the custom domain from the Pages project. Firebase still receives every deploy. Keep the `block-encoded-slash` WAF rule and the Access applications.
+
+## Size work 2026-12-06 (measured with the breakdown notice from `tests/check_budget.py`)
+- Before: CI build 74.5 MB (4,444 files); full schedule (BUILD_NOW=2027-06-01) 180.0 MB / 14,625 files, of which 9.5 MB inline `<script>` in HTML (language-redirect script ~7 MB: same code plus a 15-URL map on every page; apps PWA script 1.2 MB; theme script 1.1 MB).
+- Change (22fe1728): the language redirect reads URLs from the hreflang links, so it is one file `assets/js/lang-<hash>.js`; the apps head script is `assets/js/pwa-<hash>.js`. The tiny theme script stays inline (no flash), CSP unchanged (`'self'` already allowed).
+- After: CI-equivalent build 68.9 MB (4,271 files, -3.2 MB local); full schedule 171.9 MB (-8.1 MB). The earlier "~15 MB" estimate was not supported. The 193 MB figure is probably the full schedule plus the Pagefind index (not re-measured).
+- minify-html: not adopted. Built HTML has no comments and ~0.05 MB of removable whitespace out of 41 MB; the rest would be quote/closing-tag removal for a few percent at the risk of seo_audit and Pagefind changes. Revisit only if the budget gets tight again.
+- Pagefind 1.3.0 -> 1.6.0 (d7d95074): CI green, live search works (en `prompt` 46 hits, vi `token` 35 hits).
+- axe-core 4.14.1: `site/qa/axe_report.mjs`, report only, runs in site-qa after the QA step (first report appears in the next site-qa run).
