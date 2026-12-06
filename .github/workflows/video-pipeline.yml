@@ -1,0 +1,32 @@
+name: video-pipeline
+# One tick of the video pipeline (docs/VIDEO-PIPELINE.md): read finished renders, start the next ones. Never waits, never publishes.
+# Free voices only. A red run means a video needs attention (stuck, blocked or not stored): the reason is in the annotation.
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run: { description: 'true = only show the plan and the table', default: 'true' }
+permissions: { contents: write, actions: write }
+concurrency: { group: video-pipeline, cancel-in-progress: false }
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DRY: ${{ inputs.dry_run }}
+      REVIEW_FIREBASE_SA: ${{ secrets.REVIEW_FIREBASE_SA }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q google-auth requests
+      - run: python3 tests/check_video_pipeline.py      # fail closed: broken state logic starts nothing
+      - name: Tick
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$DRY" = true ]; then python3 scripts/video_pipeline.py
+          else python3 scripts/video_pipeline.py --send --push; fi

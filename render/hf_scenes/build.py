@@ -319,7 +319,9 @@ D.forEach((d,i)=>{if(d.v==='expert')return;const t0=STARTS[i], s='#s'+i;  const 
   $('.a-rib').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,scaleY:.2},{autoAlpha:d.v==='chapter'?1:1,scaleY:1,duration:.35,ease:'power2.out'},t0+.4+k*.02));
   $('.a-tag').forEach(el=>tl.fromTo(el,{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:A},t0+.1));   // every element in by ~0.35 s (QC can sample a scene 0.1 s after it starts);
   // timed builds: [data-at] enters at that second of the scene, [data-out] leaves
-  $('[data-at]').forEach(el=>tl.fromTo(el,{autoAlpha:0,y:34,scale:.92},{autoAlpha:1,y:0,scale:1,duration:.3,ease:'back.out(1.5)'},t0+ +el.dataset.at));
+  // list items due in the first seconds are already on the card, dimmed (text stays readable ink), and light up on their cue: a scene never opens as an empty card
+  $('[data-at]').forEach(el=>{const g=+el.dataset.at<=3&&el.matches('.row,.gcell,.pcol,.node,.stair,.vstep,.dotn,.tile,.qchip,.cmp li');
+    tl.fromTo(el,g?{autoAlpha:.7,y:14,scale:.97}:{autoAlpha:0,y:34,scale:.92},{autoAlpha:1,y:0,scale:1,duration:.3,ease:'back.out(1.5)'},t0+ +el.dataset.at)});
   $('[data-out]').forEach(el=>tl.to(el,{autoAlpha:0,duration:.25},t0+ +el.dataset.out));
   $('.count').forEach(el=>{const o={v:+el.dataset.from},up=()=>{el.textContent=Math.round(o.v).toLocaleString(document.documentElement.lang)};
     tl.to(o,{v:+el.dataset.to,duration:+el.dataset.d,ease:'power2.out',onUpdate:up},t0);tl.to(o,{v:+el.dataset.from2,duration:.7,ease:'power3.inOut',onUpdate:up},t0+ +el.dataset.t2)});

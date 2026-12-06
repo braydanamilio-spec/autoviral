@@ -1,0 +1,12 @@
+{
+ "_note": "scripts/video_pipeline.py (workflow video-pipeline). Renders and stores to Drive only; publishing has its own switches (config/publish_schedule.json, config/auto_publish.json), which stay untouched. heard = voices the owner has listened to and chosen (docs/VOICE-LAB.md): a video in another language is rendered but flagged and must be heard before publishing.",
+ "enabled": true,
+ "topics": ["context-windows"],
+ "all_topics_after": true,
+ "languages": ["vi", "en", "pt-BR", "de", "fr", "es", "id", "hi", "ja"],
+ "heard": ["vi", "en", "pt-BR", "de", "fr"],
+ "max_in_flight": 2,
+ "max_voiced_per_day": 6,
+ "max_infra_tries": 3,
+ "stuck_hours": 6
+}

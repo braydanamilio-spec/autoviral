@@ -1,4 +1,5 @@
 name: render-long
+run-name: "render-long ${{ inputs.slug }} ${{ inputs.langs }} draft=${{ inputs.draft }}"   # video-pipeline finds its runs by this title
 # 16:9 long-form. Opt-in voices via script "tts": edge (default) | auto (free local models: VieNeu/Kokoro/Qwen3) | elevenlabs.
 # Pipeline: plan -> tts (one job per slug x lang x shard, parallel, voice only, cached) -> render (one job per slug x lang: frames + encode from cached audio).
 # Hero scripts (tts elevenlabs / tts_tier hero) skip the tts jobs and synthesise inside the render job (shared ElevenLabs budget => those run one at a time).

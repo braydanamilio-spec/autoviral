@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""State transitions of scripts/video_pipeline.py. No network."""
+import json, os, sys, unittest
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
+import video_pipeline as V
+
+CFG = V.config()
+NOW = "2026-12-06T12:00:00Z"
+PRE = lambda p: {"score": 99, "pass": True, "critical": 0}
+SIG = lambda p: "s1"
+DONE = {"status": "completed", "conclusion": "success"}
+
+
+def q(visual=26, critical=()):
+    s = {"technical": (6, 6), "layout": (4, 4), "frames": (4, 4), "brand": (6, 6), "thumbnail": (4, 4), "visual": (visual, 28),
+         "pacing": (8, 8), "loudness": (0, 10), "voice_asr": (0, 16)}
+    return {"criteria": {k: {"score": a, "max": b} for k, (a, b) in s.items()}, "critical": list(critical)}
+
+
+def running(state, **kw):
+    return dict({"state": state, "run": 1, "since": "2026-12-06T11:00:00Z", "sig": "s1"}, **kw)
+
+
+class T(unittest.TestCase):
+    def test_config_covers_nine_languages(self):
+        self.assertEqual(len(CFG["languages"]), 9)
+        self.assertEqual([x[2] for x in V.videos(CFG)[:9]], CFG["languages"])
+        self.assertEqual({x[1] for x in V.videos(CFG)[:9]}, {"context-windows"})
+
+    def test_happy_path(self):
+        self.assertEqual(V.next_action(None, "s1"), "draft")
+        p = V.transition(running("draft_running"), DONE, q(), NOW, CFG)
+        self.assertEqual(p["state"], "draft_ok")
+        self.assertEqual(V.next_action({"stage": "draft_silent", "pipe": p}, "s1"), "voice")
+        self.assertEqual(V.next_action({"stage": "draft_silent", "pipe": p}, "s2"), "draft")
+        p = V.transition(running("voice_running"), DONE, {"status": "pass", "score": 95, "critical": []}, NOW, CFG)
+        self.assertEqual((p["state"], p["stored"], p["alert"]), ("done", True, False))
+        self.assertIsNone(V.next_action({"stage": "final_review", "pipe": p}, "s2"))
+
+    def test_qc_failure_is_not_retried_until_something_changes(self):
+        for p in (V.transition(running("draft_running"), DONE, q(20), NOW, CFG),
+                  V.transition(running("voice_running"), DONE, {"status": "qc_failed", "score": 91, "critical": []}, NOW, CFG)):
+            self.assertEqual(p["state"], "qc_failed")
+            self.assertTrue(p["reason"])
+            self.assertIsNone(V.next_action({"pipe": dict(p, sig="s1")}, "s1"))
+            self.assertEqual(V.next_action({"pipe": dict(p, sig="s1")}, "s2"), "draft")
+
+    def test_fail_closed(self):
+        self.assertFalse(V.draft_screen({})[0])
+        self.assertFalse(V.draft_screen(q(28, ["pacing: picture static 6 s"]))[0])
+        self.assertTrue(V.draft_screen(q(28, ["loudness -inf", "voice missing: x"]))[0])
+        self.assertEqual(V.transition(running("voice_running"), DONE, {"score": 99}, NOW, CFG)["state"], "qc_failed")
+        self.assertEqual(V.config("/nonexistent"), {})
+
+    def test_infra_retry_is_limited(self):
+        p = running("voice_running")
+        for n, want in ((1, "infra_retry"), (2, "infra_retry"), (3, "blocked")):
+            p = V.transition(dict(p, state="voice_running"), {"status": "completed", "conclusion": "failure"}, {}, NOW, CFG)
+            self.assertEqual((p["state"], p["tries"], p["alert"]), (want, n, n == 3))
+        self.assertEqual(V.next_action({"pipe": {"state": "infra_retry", "step": "voice"}}, "s1"), "voice")
+
+    def test_stuck_and_not_stored_alert(self):
+        live = {"status": "in_progress"}
+        self.assertEqual(V.transition(running("draft_running"), live, {}, NOW, CFG)["state"], "draft_running")
+        p = V.transition(running("draft_running", since="2026-12-06T01:00:00Z"), live, {}, NOW, CFG)
+        self.assertEqual((p["state"], p["alert"]), ("blocked", True))
+        self.assertTrue(V.transition(running("voice_running"), DONE, {"status": "pass", "score": 95}, NOW, CFG, stored=False)["alert"])
+
+    def test_limits_and_isolation(self):
+        first = V.plan(CFG, [], None, NOW, pre=PRE, sig=SIG)
+        self.assertEqual(len(first), CFG["max_in_flight"])
+        vids = V.videos(CFG)
+        items = [{"id": vids[0][0], "pipe": {"state": "qc_failed", "sig": "s1"}}, {"id": vids[1][0], "pipe": {"state": "draft_running"}}]
+        nxt = V.plan(CFG, items, None, NOW, pre=PRE, sig=SIG)
+        self.assertEqual([x[1] for x in nxt], [vids[2][0]])       # the failed one does not block, the running one takes a slot
+        full = [{"id": "x%d" % i, "pipe": {"voiced": [NOW]}} for i in range(CFG["max_voiced_per_day"])]
+        full.append({"id": vids[0][0], "pipe": {"state": "draft_ok", "sig": "s1"}})
+        self.assertNotIn("voice", [x[0] for x in V.plan(CFG, full, None, NOW, pre=PRE, sig=SIG)])
+
+    def test_hold_and_stage_respected(self):
+        cid = V.videos(CFG)[0][0]
+        for item in ({"id": cid, "hold": "x"}, {"id": cid, "stage": "final_review"}, {"id": cid, "stage": "visual_approved"}):
+            self.assertNotIn(cid, [x[1] for x in V.plan(CFG, [item], None, NOW, pre=PRE, sig=SIG)])
+
+
+if __name__ == "__main__":
+    unittest.main()
