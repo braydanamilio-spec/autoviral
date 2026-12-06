@@ -413,6 +413,17 @@ def evaluate(path, hist_base=None, judge=None):
     runs = max((len(list(g)) for _, g in __import__("itertools").groupby(sk)), default=0)
     if runs > 2: fix("variety", "same template used %d times in a row" % runs)
     c.add("no template repeated >2 in a row", 1, 1 if runs <= 2 else 0.3)
+    if kind == "long":   # layout-variety guards (video QC fails on these): no 3 same-type scenes in a row, a stat/flow per chapter, short narration per scene
+        vs_ = [x.get("v") for x in scenes]
+        r3 = [i for i in range(2, len(vs_)) if vs_[i] == vs_[i - 1] == vs_[i - 2]]
+        c.add("no 3 consecutive scenes of the same type (v)", 1, 0 if r3 else 1, "at scene %s" % r3[:3])
+        if r3: fix("variety", "3 consecutive '%s' scenes at scene index %s: vary the visual type" % (vs_[r3[0]], r3[:3]))
+        nostat = [ch.get("title", i) for i, ch in enumerate(chaps) if not ch.get("intro") and not any(x.get("v") in ("stat", "flow") for x in ch.get("scenes", []))]
+        c.add("each chapter has a stat or flow scene", 1, 1 - len(nostat) / float(max(1, len(chaps))), "missing: %s" % nostat[:3])
+        if nostat: fix("variety", "chapters without a stat/flow scene: %s" % nostat)
+        longsay = [i for i, t in enumerate(says) if nwords(t) > 35]
+        c.add("narration <= 35 words per scene", 1, 1 - len(longsay) / float(max(1, len(says))), "%d scenes over 35 words" % len(longsay))
+        if longsay: fix("pace", "%d scenes have more than 35 words of narration (scene index %s): split or trim" % (len(longsay), longsay[:6]))
     if not recent: c.checks.append(("no history to compare (baseline run)", 0, 1, ""))
 
     # ---- language quality (8)
