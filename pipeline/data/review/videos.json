@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T07:17:21Z",
+ "updated": "2026-12-06T07:18:39Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -843,6 +843,27 @@
     "alert": false
    },
    "updated": "2026-12-06T06:47:59Z"
+  },
+  {
+   "id": "tokens.de",
+   "slug": "tokens",
+   "lang": "de",
+   "kind": "long",
+   "title": "Tokens, vom Text zur Rechnung: Was kosten deutsche Prompts, und wie sparst du bei der KI?",
+   "stage": "draft_silent",
+   "script_sha": "6ba63109756068eb",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 47622211326,
+    "since": "2026-12-06T07:18:39Z",
+    "sig": "a8eaee1bbc94258b",
+    "script_sha": "6ba63109756068eb",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-06T07:18:39Z"
   }
  ]
 }
