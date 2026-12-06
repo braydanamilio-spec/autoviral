@@ -1,0 +1,226 @@
+{
+ "outro": {
+  "takeaway": "AI đưa tổng, bạn phải kiểm.",
+  "action": "Tự cộng 3 dòng trước khi tin.",
+  "next": "Cách viết lời nhắc"
+ },
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 12",
+ "title": "Tổng AI đưa ra: đúng chưa?",
+ "steps": [
+  "TỔNG",
+  "TỰ CỘNG",
+  "SO KHỚP",
+  "QUY TẮC"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI đưa 1 tổng.",
+    "Nó đúng chưa?"
+   ],
+   "say": "AI đưa 1 tổng. Nó đúng chưa?",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "KIỂM",
+   "sub": "trước khi tin",
+   "say": "Đừng tin vội, hãy kiểm.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "3",
+   "label": "dòng mẫu, tự cộng được",
+   "sub": "số liệu giả định",
+   "say": "Thử trên 3 dòng bạn tự cộng được.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Ba dòng: North 120, South 80, North 50.",
+   "sub": "Ví dụ minh họa",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "caption": "3 DÒNG MẪU",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "North  Pens  120"
+     },
+     {
+      "out": "South  Pens   80"
+     },
+     {
+      "out": "North  Pens   50"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "TỔNG CỦA NORTH?",
+   "sub": "Tự cộng trước",
+   "say": "Tổng của North là bao nhiêu?",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "170",
+   "label": "120 + 50, tự cộng",
+   "sub": "số liệu giả định",
+   "say": "120 cộng 50 là 170.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Công thức đúng phải ra 170.",
+   "sub": "Ví dụ minh họa",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "caption": "KHỚP: 170",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "=SUMIFS(C2:C4,A2:A4,\"North\")"
+     },
+     {
+      "out": "170  ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 QUY TẮC",
+   "items": [
+    "Mô tả cột, không đưa dữ liệu",
+    "Xin công thức và giải thích",
+    "Thử trên 3 dòng"
+   ],
+   "sub": "Quy tắc 1",
+   "say": "Một: mô tả cột, đừng đưa dữ liệu.",
+   "src": "https://support.google.com/docs/answer/3238496"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 QUY TẮC",
+   "items": [
+    "Mô tả cột, không đưa dữ liệu",
+    "Xin công thức và giải thích",
+    "Thử trên 3 dòng"
+   ],
+   "sub": "Quy tắc 2",
+   "say": "Hai: xin công thức kèm lời giải thích.",
+   "src": "https://support.google.com/docs/answer/3238496"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Ra 250 là lỗi: South bị cộng nhầm.",
+   "sub": "Ví dụ minh họa",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "caption": "SAI: 250",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "=SUM(C2:C4)"
+     },
+     {
+      "out": "250  ✗"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 QUY TẮC",
+   "items": [
+    "Mô tả cột, không đưa dữ liệu",
+    "Xin công thức và giải thích",
+    "Thử trên 3 dòng"
+   ],
+   "sub": "Quy tắc 3",
+   "say": "Ba: thử trên ba dòng tự kiểm.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "TÓM TẮT",
+   "items": [
+    "Mô tả, không dán",
+    "Công thức kèm lý do",
+    "Tự cộng 3 dòng"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại: mô tả, xin giải thích, tự cộng.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "LÀM NGAY",
+   "hint": "Tự cộng 3 dòng trước khi tin tổng",
+   "sub": "Tập sau: viết lời nhắc",
+   "say": "Vậy tổng của AI đúng chưa? Làm ngay: tự cộng 3 dòng.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "verified": "2026-12-06",
+   "claim": "SUMIFS syntax and requirements"
+  },
+  {
+   "url": "https://support.google.com/docs/answer/3238496",
+   "verified": "2026-12-06",
+   "claim": "Google Sheets SUMIFS: rows must meet all criteria"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+   "verified": "2026-12-06",
+   "claim": "XLOOKUP default exact match; not found"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}

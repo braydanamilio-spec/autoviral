@@ -1,0 +1,226 @@
+{
+ "outro": {
+  "takeaway": "AI gives totals, you must check.",
+  "action": "Add 3 rows before trusting.",
+  "next": "How to write a prompt"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 12",
+ "title": "The AI total: is it right?",
+ "steps": [
+  "TOTAL",
+  "ADD",
+  "MATCH",
+  "RULES"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI gave 1 total.",
+    "Is it right?"
+   ],
+   "say": "AI gave 1 total. Is it right?",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "CHECK",
+   "sub": "before you trust",
+   "say": "Do not trust it, check it.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "3",
+   "label": "rows you can add by hand",
+   "sub": "assumed numbers",
+   "say": "Try it on 3 rows you can add by hand.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Three rows: North 120, South 80, North 50.",
+   "sub": "An illustration",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "caption": "3 SAMPLE ROWS",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "North  Pens  120"
+     },
+     {
+      "out": "South  Pens   80"
+     },
+     {
+      "out": "North  Pens   50"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "TOTAL FOR NORTH?",
+   "sub": "Add it by hand first",
+   "say": "What is the North total?",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "170",
+   "label": "120 + 50, by hand",
+   "sub": "assumed numbers",
+   "say": "120 plus 50 is 170.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "A correct formula must show 170.",
+   "sub": "An illustration",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "caption": "MATCH: 170",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "=SUMIFS(C2:C4,A2:A4,\"North\")"
+     },
+     {
+      "out": "170  ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 RULES",
+   "items": [
+    "Describe columns, not data",
+    "Ask formula plus why",
+    "Test on 3 rows"
+   ],
+   "sub": "Rule 1",
+   "say": "One: describe columns, not data.",
+   "src": "https://support.google.com/docs/answer/3238496"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 RULES",
+   "items": [
+    "Describe columns, not data",
+    "Ask formula plus why",
+    "Test on 3 rows"
+   ],
+   "sub": "Rule 2",
+   "say": "Two: ask for a formula and why.",
+   "src": "https://support.google.com/docs/answer/3238496"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Seeing 250 means South was added by mistake.",
+   "sub": "An illustration",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "caption": "WRONG: 250",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "=SUM(C2:C4)"
+     },
+     {
+      "out": "250  ✗"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 RULES",
+   "items": [
+    "Describe columns, not data",
+    "Ask formula plus why",
+    "Test on 3 rows"
+   ],
+   "sub": "Rule 3",
+   "say": "Three: test on three rows.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "Describe, don't paste",
+    "Formula plus reason",
+    "Add 3 rows by hand"
+   ],
+   "sub": "Recap",
+   "say": "In short: describe, ask why, add by hand.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TRY THIS",
+   "hint": "Add 3 rows before trusting a total",
+   "sub": "Next: writing prompts",
+   "say": "So was the total right? Try this: add 3 rows by hand.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Figures marked as assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "verified": "2026-12-06",
+   "claim": "SUMIFS syntax and requirements"
+  },
+  {
+   "url": "https://support.google.com/docs/answer/3238496",
+   "verified": "2026-12-06",
+   "claim": "Google Sheets SUMIFS: rows must meet all criteria"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+   "verified": "2026-12-06",
+   "claim": "XLOOKUP default exact match; not found"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

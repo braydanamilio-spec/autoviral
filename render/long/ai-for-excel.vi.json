@@ -1,0 +1,725 @@
+{
+ "outro": {
+  "takeaway": "Mô tả cột, xin công thức, thử trên ba dòng.",
+  "action": "Tự cộng ba dòng trước khi tin tổng.",
+  "next": "Cách viết lời nhắc cho AI"
+ },
+ "lang": "vi",
+ "tts": "auto",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "DÀI 11",
+ "title": "Dùng AI với Excel an toàn: kiểm tra mọi con số",
+ "thumb": {
+  "line1": "AI VỚI EXCEL:",
+  "line2": "TỔNG ĐÚNG CHƯA?",
+  "badge": "!",
+  "tag": "CÔNG THỨC + KIỂM TRA"
+ },
+ "chapters": [
+  {
+   "title": "Giới thiệu",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "AI đưa cho bạn một tổng, nhưng nó đúng chưa? Đừng tin vội. Cuối video, bạn sẽ kiểm tra được mọi con số AI đưa ra trong bảng tính, chỉ với ba bước.",
+     "lines": [
+      "AI ĐƯA RA",
+      "MỘT TỔNG?"
+     ],
+     "tag": "AI VỚI BẢNG TÍNH",
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "compare",
+     "say": "Đây là lỗi hay gặp. Nhiều người dán cả bảng vào khung chat, nhận một con số, rồi dùng luôn. Thói quen an toàn hơn là mô tả các cột và tự kiểm tra kết quả.",
+     "title": "HAI THÓI QUEN",
+     "left": {
+      "title": "Thói quen rủi ro",
+      "items": [
+       "Dán cả bảng",
+       "Tin ngay con số",
+       "Không thử lại"
+      ]
+     },
+     "right": {
+      "title": "Thói quen an toàn",
+      "items": [
+       "Mô tả các cột",
+       "Hỏi công thức",
+       "Thử trên 3 dòng"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "dán",
+      "mô tả"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "points",
+     "say": "Ta sẽ đi qua bốn quy tắc. Mô tả cột chứ không đưa dữ liệu. Xin công thức kèm lời giải thích. Thử trên ba dòng tự cộng được. Và giữ dữ liệu riêng tư ở ngoài.",
+     "title": "4 QUY TẮC",
+     "items": [
+      "Mô tả cột, không đưa dữ liệu",
+      "Công thức kèm giải thích",
+      "Thử trên 3 dòng, tự cộng",
+      "Giữ dữ liệu riêng tư ở ngoài"
+     ],
+     "beats": [
+      "cột",
+      "công thức",
+      "ba dòng"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    }
+   ]
+  },
+  {
+   "title": "Mô tả, đừng dán",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Quy tắc một: mô tả cột, đừng đưa dữ liệu. Chỉ cần nói cột A là khu vực, cột B là sản phẩm, cột C là số tiền tính bằng đô la.",
+     "tag": "QUY TẮC 1: MÔ TẢ",
+     "text": "Cột A là Khu vực. Cột B là Sản phẩm. Cột C là Số tiền.",
+     "beats": [
+      "cột A",
+      "sản phẩm",
+      "đô la"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "terminal",
+     "say": "Một lời nhắc tốt nêu tên cột, nói rõ mục tiêu, và xin lời giải thích. Nó không chứa tên khách hàng, không có dòng thật nào, không có gì riêng tư.",
+     "title": "MỘT LỜI NHẮC TỐT",
+     "nodes": [
+      "Nêu tên cột",
+      "Nói rõ mục tiêu",
+      "Xin giải thích"
+     ],
+     "caption": "Không có dòng dữ liệu thật",
+     "beats": [
+      "cột",
+      "giải thích"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Cột: A Khu vực, B Sản phẩm, C Số tiền"
+       },
+       {
+        "out": "Mục tiêu: tổng của North và Pens"
+       },
+       {
+        "out": "Viết công thức, giải thích từng phần"
+       }
+      ]
+     },
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "stat",
+     "say": "Vì sao phải cẩn thận? Với gói cá nhân của ChatGPT, trang trợ giúp của OpenAI nói nội dung của bạn có thể dùng để huấn luyện mô hình, trừ khi bạn tắt. Một bảng tính dán vào cũng là nội dung.",
+     "value": "TẮT",
+     "label": "gói cá nhân có thể dùng nội dung để huấn luyện, trừ khi bạn tắt",
+     "beats": [
+      "huấn luyện",
+      "tắt"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "points",
+     "say": "Vậy có gì an toàn để nói với AI? Tên cột và ý nghĩa của chúng. Mục tiêu bằng lời thường. Và bạn dùng ứng dụng nào, phiên bản nào, vì hàm có sẵn khác nhau giữa các bản.",
+     "title": "NÊN NÓI GÌ",
+     "items": [
+      "Tên cột và ý nghĩa",
+      "Mục tiêu bằng lời thường",
+      "Ứng dụng và phiên bản"
+     ],
+     "beats": [
+      "tên cột",
+      "phiên bản"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
+    },
+    {
+     "v": "flow",
+     "say": "Ngay cả khi đã tắt, hãy giữ các dòng thật ở lại máy bạn. Đổi tên người thành nhãn, bỏ mã định danh, và dùng vài dòng mẫu tự bịa để thử công thức.",
+     "title": "GIỮ DỮ LIỆU Ở LẠI",
+     "nodes": [
+      "Bảng thật ở máy bạn",
+      "Chỉ mô tả cột",
+      "Thử bằng dòng mẫu"
+     ],
+     "caption": "Dòng thật không rời máy bạn",
+     "beats": [
+      "tên",
+      "mẫu"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    }
+   ]
+  },
+  {
+   "title": "Công thức và lời giải thích",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Quy tắc hai: xin công thức kèm lời giải thích, đừng chỉ xin con số. Một con số trần không cho bạn gì để kiểm tra, còn công thức thì bạn đọc được từng phần.",
+     "tag": "QUY TẮC 2: XIN LỜI GIẢI THÍCH",
+     "text": "Viết công thức và giải thích từng phần.",
+     "beats": [
+      "công thức",
+      "giải thích"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "title",
+     "say": "Giờ là ví dụ làm thật, với số liệu tự bịa. Ba dòng thôi, đủ nhỏ để bạn tự cộng nhẩm. Mục tiêu là tổng tiền của sản phẩm Pens bán ở khu vực North.",
+     "lines": [
+      "VÍ DỤ",
+      "LÀM THẬT"
+     ],
+     "tag": "SỐ LIỆU GIẢ ĐỊNH",
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "points",
+     "say": "Đây là ba dòng mẫu. North, Pens, 120. South, Pens, 80. North, Pens, 50. Chỉ có hai dòng thuộc North, cả hai đều là Pens.",
+     "title": "3 DÒNG MẪU (GIẢ ĐỊNH)",
+     "items": [
+      "North · Pens · 120",
+      "South · Pens · 80",
+      "North · Pens · 50"
+     ],
+     "beats": [
+      "120",
+      "80",
+      "50"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "terminal",
+     "say": "AI đề xuất hàm SUMIFS. Trang của Microsoft ghi cú pháp: vùng cần cộng đứng đầu, sau đó là từng cặp gồm vùng điều kiện và điều kiện.",
+     "title": "CÔNG THỨC AI ĐƯA RA",
+     "nodes": [
+      "Vùng cộng",
+      "Điều kiện 1",
+      "Điều kiện 2"
+     ],
+     "caption": "Vùng cần cộng đứng đầu",
+     "beats": [
+      "SUMIFS",
+      "vùng cần cộng",
+      "điều kiện"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "=SUMIFS(C2:C4,A2:A4,\"North\",B2:B4,\"Pens\")"
+       },
+       {
+        "out": "cộng cột C nếu A là North và B là Pens"
+       }
+      ]
+     },
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "flow",
+     "say": "Đọc lời giải thích từng phần. C2 đến C4 là vùng cần cộng. Cặp đầu hỏi khu vực có bằng North không. Cặp sau hỏi sản phẩm có bằng Pens không.",
+     "title": "ĐỌC TỪNG PHẦN",
+     "nodes": [
+      "Cộng C2 đến C4",
+      "A bằng North",
+      "B bằng Pens"
+     ],
+     "caption": "Chỉ dòng qua cả hai phép thử mới được cộng",
+     "beats": [
+      "cộng",
+      "North",
+      "Pens"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "compare",
+     "say": "Trang của Google Sheets mô tả cùng thứ tự: vùng cần cộng trước, rồi từng cặp vùng và điều kiện. Một dòng chỉ được tính khi thỏa mọi điều kiện.",
+     "title": "HAI TRANG TÀI LIỆU",
+     "left": {
+      "title": "Trang của Excel",
+      "items": [
+       "Vùng cộng đứng đầu",
+       "Cặp vùng và điều kiện",
+       "Vùng phải cùng cỡ"
+      ]
+     },
+     "right": {
+      "title": "Trang của Sheets",
+      "items": [
+       "Vùng cộng đứng đầu",
+       "Cặp vùng và điều kiện",
+       "Phải thỏa mọi điều kiện"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "thứ tự",
+      "điều kiện"
+     ],
+     "src": "https://support.google.com/docs/answer/3238496"
+    },
+    {
+     "v": "stat",
+     "say": "Giờ kiểm tra bằng tay. Các dòng North và Pens là 120 và 50. Một trăm hai mươi cộng năm mươi là 170. Công thức phải trả về đúng 170.",
+     "value": "170",
+     "label": "120 + 50, tự cộng (số liệu giả định)",
+     "beats": [
+      "120",
+      "50"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "terminal",
+     "say": "Dán công thức vào ô và nhìn kết quả. Hiện 170 là khớp. Nếu hiện 250 thì công thức đã cộng cả dòng South, nghĩa là thiếu một điều kiện.",
+     "title": "SO VỚI KẾT QUẢ TỰ CỘNG",
+     "nodes": [
+      "Dán công thức",
+      "So 170",
+      "Bắt lỗi 250"
+     ],
+     "caption": "Một điều kiện thiếu là đủ để sai",
+     "beats": [
+      "170",
+      "250"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "=SUMIFS(C2:C4,A2:A4,\"North\",B2:B4,\"Pens\")"
+       },
+       {
+        "out": "170  khớp phép cộng tay"
+       },
+       {
+        "cmd": "=SUMIFS(C2:C4,B2:B4,\"Pens\")"
+       },
+       {
+        "out": "250  sai: South bị cộng vào"
+       }
+      ]
+     },
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "compare",
+     "say": "Một câu trả lời đáng tin có công thức để bạn đọc, không chỉ một con số. Có công thức, bạn mới kiểm tra, mới dùng lại, và mới biết nó sai ở đâu.",
+     "title": "CON SỐ TRẦN HAY CÔNG THỨC",
+     "left": {
+      "title": "Chỉ một con số",
+      "items": [
+       "Không có gì để đọc",
+       "Không kiểm tra được",
+       "Không dùng lại được"
+      ]
+     },
+     "right": {
+      "title": "Công thức và lý do",
+      "items": [
+       "Đọc được từng phần",
+       "Kiểm tra được",
+       "Dùng lại được"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "công thức",
+      "kiểm tra"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "stat",
+     "say": "Thêm một phép thử nữa: đổi dòng 50 thành 60. Tổng của North và Pens phải nhảy lên 180. Nếu con số đứng yên, công thức không đọc vùng bạn nghĩ.",
+     "value": "180",
+     "label": "đổi 50 thành 60, tổng phải theo (giả định)",
+     "beats": [
+      "60",
+      "180"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    }
+   ]
+  },
+  {
+   "title": "Thử trên ba dòng",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Quy tắc ba: luôn thử trên ba dòng tự kiểm được trước khi chạy trên hàng nghìn dòng. Ba dòng nhỏ đến mức bạn thấy ngay chỗ sai.",
+     "value": "3",
+     "label": "dòng mẫu, đủ nhỏ để tự kiểm bằng tay",
+     "beats": [
+      "ba",
+      "hàng nghìn"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "points",
+     "say": "Ví dụ thứ hai là tra cứu giá. Bảng giá có hai mục: P1 là Pens giá 3, P2 là Notebooks giá 5. Đây là số liệu giả định. Ta muốn biết giá của P2.",
+     "title": "BẢNG GIÁ (GIẢ ĐỊNH)",
+     "items": [
+      "P1 · Pens · 3",
+      "P2 · Notebooks · 5"
+     ],
+     "beats": [
+      "P1",
+      "P2"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
+    },
+    {
+     "v": "quote",
+     "say": "Cả hai bên đều có tài liệu về XLOOKUP. Đối số gồm: giá trị cần tìm, nơi tìm, nơi lấy kết quả, và tùy chọn là chữ trả về khi không thấy.",
+     "tag": "XLOOKUP",
+     "text": "=XLOOKUP(\"P2\", A2:A3, C2:C3, \"Not found\")",
+     "beats": [
+      "XLOOKUP",
+      "tìm",
+      "kết quả"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
+    },
+    {
+     "v": "compare",
+     "say": "Thử hai trường hợp. Khóa P2 có thật phải trả về 5. Khóa P9 không tồn tại phải trả về chữ Not found, không phải một con số lạ.",
+     "title": "HAI PHÉP THỬ",
+     "left": {
+      "title": "Phép thử A: P2",
+      "items": [
+       "Công thức tìm thấy P2",
+       "Trả về 5",
+       "Khớp bảng giá"
+      ]
+     },
+     "right": {
+      "title": "Phép thử B: P9",
+      "items": [
+       "Không có khóa này",
+       "Trả về Not found",
+       "Không có lỗi ẩn"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "P2",
+      "P9"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
+    },
+    {
+     "v": "flow",
+     "say": "Cả hai trang đều nói chế độ khớp mặc định là 0, tức khớp chính xác. Gõ sai một ký tự sẽ ra không thấy, chứ không lấy nhầm dòng gần giống. Với tiền bạc, thế an toàn hơn.",
+     "title": "KHỚP CHÍNH XÁC",
+     "nodes": [
+      "Gõ P2",
+      "Khớp chính xác",
+      "Giá 5"
+     ],
+     "caption": "Chế độ mặc định là 0",
+     "beats": [
+      "mặc định",
+      "chính xác"
+     ],
+     "src": "https://support.google.com/docs/answer/12405947"
+    },
+    {
+     "v": "points",
+     "say": "Phép thử thứ ba là thêm dòng cần bị loại. Thêm West, Pens, 40 và tổng North vẫn phải là 170. Thêm North, Notebooks, 30 cũng vẫn 170. Dòng không hợp thì không được vào tổng.",
+     "title": "THÊM DÒNG PHẢI BỊ LOẠI",
+     "items": [
+      "Thêm West · Pens · 40",
+      "Tổng vẫn 170",
+      "Thêm North · Notebooks · 30",
+      "Tổng vẫn 170"
+     ],
+     "beats": [
+      "West",
+      "170"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    }
+   ]
+  },
+  {
+   "title": "Đi sâu hơn",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Một giới hạn cần biết. Trang của Microsoft ghi XLOOKUP không có trong Excel 2016 và Excel 2019. Nếu AI đưa hàm này cho bản cũ, bạn sẽ thấy lỗi.",
+     "value": "2016 · 2019",
+     "label": "không có XLOOKUP theo ghi chú của Microsoft",
+     "beats": [
+      "2016",
+      "2019"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Trang SUMIFS của Google Sheets ghi một giới hạn: không hỗ trợ trả về tổng trên nhiều cột. Nếu bạn cần cộng nhiều cột, công thức AI đưa ra phải đổi cách làm.",
+     "tag": "TRANG GOOGLE SHEETS (DỊCH)",
+     "text": "Không hỗ trợ trả về tổng trên nhiều cột.",
+     "beats": [
+      "giới hạn",
+      "nhiều cột"
+     ],
+     "src": "https://support.google.com/docs/answer/3238496",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Một lỗi AI hay mắc là đảo thứ tự đối số. Trong SUMIFS, vùng cần cộng đứng đầu. Trong SUMIF, nó đứng thứ ba. Hãy đối chiếu thứ tự với tài liệu.",
+     "title": "SUMIFS VÀ SUMIF",
+     "left": {
+      "title": "SUMIFS",
+      "items": [
+       "Vùng cộng: thứ 1",
+       "Nhiều điều kiện",
+       "Cặp đứng sau nó"
+      ]
+     },
+     "right": {
+      "title": "SUMIF",
+      "items": [
+       "Vùng cộng: thứ 3",
+       "Một điều kiện",
+       "Vùng, rồi điều kiện"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "thứ ba",
+      "đứng đầu"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Không bao giờ tin tổng một cách mù quáng. Bốn bẫy có trong tài liệu: vùng khác cỡ nhau, đảo thứ tự đối số, ký tự thay thế bắt thêm dòng, và phiên bản không có hàm đó.",
+     "title": "4 BẪY CỦA TỔNG",
+     "items": [
+      "Vùng khác cỡ nhau",
+      "Đảo thứ tự đối số",
+      "Ký tự thay thế bắt thêm",
+      "Phiên bản thiếu hàm"
+     ],
+     "beats": [
+      "bốn",
+      "vùng"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "Ví dụ chính thức về ký tự thay thế: dấu sao sau chữ A bắt cả Apples lẫn Artichokes. Với Tom, 5 cộng 15 ra 20. Dấu sao rất tiện, nhưng cũng dễ bắt thừa.",
+     "title": "DẤU SAO BẮT THÊM",
+     "nodes": [
+      "Dấu sao",
+      "Apples",
+      "Artichokes"
+     ],
+     "caption": "Đối chiếu với ví dụ chính thức",
+     "beats": [
+      "20",
+      "sao"
+     ],
+     "term": {
+      "title": "ví dụ từ tài liệu Microsoft",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "=SUMIFS(A2:A9,B2:B9,\"=A*\",C2:C9,\"Tom\")"
+       },
+       {
+        "out": "20  Apples 5 + Artichokes 15"
+       }
+      ]
+     },
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Cùng một việc nhưng tên đối số khác nhau. Excel gọi là if_not_found, còn Google Sheets gọi là missing_value. Cả hai mặc định #N/A. Hãy nói rõ bạn dùng ứng dụng nào.",
+     "title": "CÙNG VIỆC, KHÁC TÊN",
+     "left": {
+      "title": "XLOOKUP trong Excel",
+      "items": [
+       "lookup_value",
+       "lookup_array",
+       "if_not_found"
+      ]
+     },
+     "right": {
+      "title": "XLOOKUP trong Sheets",
+      "items": [
+       "search_key",
+       "lookup_range",
+       "missing_value"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "#N/A",
+      "ứng dụng"
+     ],
+     "src": "https://support.google.com/docs/answer/12405947",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Trang Copilot trong Excel của Microsoft mô tả chế độ kế hoạch, cho bạn xem lại và xác nhận cách làm trước khi bắt đầu. Hãy tự tạo khoảng dừng đó mỗi lần dùng AI.",
+     "tag": "TRANG COPILOT CỦA MICROSOFT",
+     "text": "Xem lại và xác nhận cách làm trước khi bắt đầu.",
+     "beats": [
+      "kế hoạch",
+      "xác nhận",
+      "khoảng dừng"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Một quy trình gọn để nhớ. Mô tả cột và xin công thức. Thử trên ba dòng tự cộng. Chỉ khi khớp mới chạy trên toàn bộ bảng, và vẫn giữ dữ liệu riêng ở ngoài.",
+     "title": "QUY TRÌNH 3 BƯỚC",
+     "nodes": [
+      "Mô tả và xin công thức",
+      "Thử trên 3 dòng",
+      "Khớp mới chạy hết"
+     ],
+     "caption": "Chỉ cần ba bước",
+     "beats": [
+      "ba",
+      "khớp"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Tóm tắt",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Tóm lại. Mô tả cột, không đưa dữ liệu. Xin công thức kèm lời giải thích. Thử trên ba dòng tự kiểm. Đừng tin tổng khi chưa đối chiếu, và giữ dữ liệu riêng ở ngoài.",
+     "title": "TÓM TẮT",
+     "items": [
+      "Mô tả cột, không đưa dữ liệu",
+      "Công thức kèm giải thích",
+      "Thử trên ba dòng",
+      "Giữ dữ liệu riêng ở ngoài"
+     ],
+     "beats": [
+      "cột",
+      "ba dòng"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "flow",
+     "say": "Nhớ ba phép thử. Thứ nhất, dòng mẫu phải khớp phép cộng tay. Thứ hai, đổi một giá trị thì tổng phải đổi theo. Thứ ba, thêm dòng cần bị loại thì tổng không được nhúc nhích.",
+     "title": "BA PHÉP THỬ",
+     "nodes": [
+      "Dòng mẫu khớp tổng tay",
+      "Đổi giá trị, tổng đổi theo",
+      "Dòng bị loại, tổng đứng yên"
+     ],
+     "caption": "Qua cả ba mới tin",
+     "beats": [
+      "ba",
+      "tổng"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "v": "points",
+     "say": "Vậy tổng AI đưa ra có đúng không? Giờ bạn tự chứng minh được. Làm ngay hôm nay: lấy ba dòng, tự cộng, rồi so với công thức AI viết.",
+     "title": "LÀM NGAY",
+     "items": [
+      "Lấy 3 dòng mẫu",
+      "Tự cộng bằng tay",
+      "So với công thức AI",
+      "Không khớp thì sửa"
+     ],
+     "beats": [
+      "tổng",
+      "ba dòng"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    }
+   ]
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "runnable_code",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "verified": "2026-12-06",
+   "claim": "Cú pháp SUMIFS, vùng cộng đứng đầu, vùng điều kiện cùng cỡ, ký tự thay thế, ví dụ trả về 20"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+   "verified": "2026-12-06",
+   "claim": "Cú pháp XLOOKUP, khớp mặc định 0, #N/A hoặc if_not_found, không có trong Excel 2016/2019"
+  },
+  {
+   "url": "https://support.google.com/docs/answer/3238496",
+   "verified": "2026-12-06",
+   "claim": "SUMIFS của Google Sheets: thứ tự đối số, phải thỏa mọi điều kiện"
+  },
+  {
+   "url": "https://support.google.com/docs/answer/12405947",
+   "verified": "2026-12-06",
+   "claim": "XLOOKUP của Google Sheets: missing_value mặc định #N/A, match_mode mặc định 0"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "Gói cá nhân có thể dùng nội dung để huấn luyện trừ khi tắt"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
+   "verified": "2026-12-06",
+   "claim": "Chế độ kế hoạch cho xem lại và xác nhận trước khi bắt đầu"
+  }
+ ],
+ "native_review": false
+}
