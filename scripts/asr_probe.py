@@ -17,15 +17,20 @@ def full(S, lang, voice):
     """The whole narration in one track, heard as the gate hears it: where does the transcript leave the script?"""
     import difflib
     sents = [x for x in re.split(langs.SENT_SPLIT, q.script_text(S)) if x.strip()]
-    td = tempfile.mkdtemp(); out = []
+    td = tempfile.mkdtemp(); out, bad = [], []
     for i, s in enumerate(sents):
         p = os.path.join(td, "%03d.mp3" % i)
-        if tts.PROV["kokoro"](s, lang, p, voice): out.append(p)
+        try:
+            tts.PROV["kokoro"](s, lang, p, voice)
+            if not tts.audible(p): raise RuntimeError("silent")
+            out.append(p)
+        except Exception as e:
+            bad.append("voice failed %d: %r | %s" % (i, e, s[:80]))
     lst = os.path.join(td, "l.txt"); open(lst, "w").write("".join("file '%s'\n" % p for p in out))
     wav = os.path.join(td, "full.wav"); q.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-ar", "16000", wav])
     words = q.asr(wav, lang, "small")
     ref, hyp = q.norm(" ".join(sents)), q.norm(" ".join(w[0] for w in words))
-    rows = ["%d sentences, %d voiced; gate listener CER %.1f%%; ref %d chars, heard %d" % (len(sents), len(out), 100 * q.edit_distance(ref, hyp) / len(ref), len(ref), len(hyp))]
+    rows = ["%d sentences, %d voiced; gate listener CER %.1f%%; ref %d chars, heard %d" % (len(sents), len(out), 100 * q.edit_distance(ref, hyp) / len(ref), len(ref), len(hyp))] + bad[:6]
     a, b = ref.split(), hyp.split()
     gaps = sorted((o for o in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if o[0] != "equal"), key=lambda o: -max(o[2] - o[1], o[4] - o[3]))
     for tag, i1, i2, j1, j2 in gaps[:8]:
@@ -35,7 +40,8 @@ def full(S, lang, voice):
 
 def main():
     S = json.load(open(sys.argv[1])); lang = S["lang"]
-    if "--full" in sys.argv: return full(S, lang, tts.KOKORO[lang][1]); n = int(sys.argv[2]) if len(sys.argv) > 2 else 12
+    if "--full" in sys.argv: return full(S, lang, tts.KOKORO[lang][1])
+    n = int(sys.argv[2]) if len(sys.argv) > 2 else 12
     sents = [x for x in re.split(langs.SENT_SPLIT, q.script_text(S)) if len(x) > 20]
     sents = sents[::max(1, len(sents) // n)][:n]
     ref = q.norm(" ".join(sents))
@@ -75,4 +81,8 @@ def main():
     note("ASR probe " + lang, "\n".join(rows))
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:   # job logs need a sign-in; an annotation does not
+        import traceback
+        print("::error title=asr_probe::" + traceback.format_exc()[-1500:].replace("%", "%25").replace("\n", "%0A")); raise
