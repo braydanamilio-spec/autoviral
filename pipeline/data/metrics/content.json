@@ -3,34 +3,34 @@
   "etag_present": false,
   "last_modified": null
  },
- "generated_at": "2026-12-05T13:36:53Z",
+ "generated_at": "2026-12-06T13:48:31Z",
  "kind": "content",
- "last_ok_at": "2026-12-05T13:36:53Z",
+ "last_ok_at": "2026-12-06T13:48:31Z",
  "schema": 1,
  "site": {
-  "articles": 202,
+  "articles": 206,
   "pages_by_lang": {
    "ar": 98,
    "de": 99,
-   "en": 114,
+   "en": 116,
    "es": 101,
    "fr": 99,
    "hi": 101,
    "id": 100,
-   "it": 98,
-   "ja": 98,
+   "it": 100,
+   "ja": 100,
    "ko": 100,
    "pt": 101,
-   "ru": 98,
+   "ru": 100,
    "th": 98,
-   "tr": 98,
-   "vi": 115
+   "tr": 101,
+   "vi": 117
   },
-  "pages_total": 1518,
+  "pages_total": 1531,
   "sections": {
-   "guides": 217,
+   "guides": 221,
    "resources": 169,
-   "tags": 84,
+   "tags": 89,
    "tools": 15,
    "topics": 75
   }
@@ -39,8 +39,8 @@
  "stories": {
   "breaking": 0,
   "by_state": {
-   "queued": 1
+   "queued": 2
   },
-  "total": 1
+  "total": 2
  }
 }
