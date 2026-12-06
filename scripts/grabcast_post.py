@@ -85,6 +85,30 @@ def detail(d, n=3000):
     try: return json.dumps(d, ensure_ascii=False)[:n]
     except Exception: return str(d)[:n]
 
+RATE_CAP_EXIT = 75   # EX_TEMPFAIL: GrabCast's own upload cap (not a bug here; run again when the 24 h window has room)
+
+def problem_codes(d):
+    """Codes of the problems a validate response lists (list of dicts with "code", or plain strings), wherever it keeps them."""
+    out = []
+    for k in ("problems", "errors", "issues", "warnings"):
+        for x in (d.get(k) if isinstance(d, dict) else None) or []:
+            out.append(str(x.get("code") if isinstance(x, dict) else x))
+    return out
+
+def explain_rate_cap(d, pid):
+    """Print the cap message and the times of posts that already count in the window (best effort), then exit with RATE_CAP_EXIT."""
+    msgs = [str(x.get("message")) for k in ("problems", "errors", "issues") for x in (d.get(k) or []) if isinstance(x, dict) and x.get("code") == "rate_cap"]
+    print("RATE CAP (GrabCast, not this repo): " + " | ".join(msgs))
+    try:
+        st, lst = gc("GET", "posts", query={"limit": 100})
+        rows = (lst.get("posts") or lst.get("items") or lst.get("data") or []) if isinstance(lst, dict) else (lst if isinstance(lst, list) else [])
+        times = sorted(str(r.get("scheduled_at") or r.get("published_at") or "") for r in rows if isinstance(r, dict) and r.get("status") in ("scheduled", "published", "publishing") and (r.get("scheduled_at") or r.get("published_at")))
+        print("posts counting toward the cap (scheduled/published), oldest first: " + (", ".join(times[-25:]) or "none listed") + "; the window frees when fewer than 10 fall inside any 24 h before the new slot")
+    except SystemExit: raise
+    except Exception as e: print("could not list posts: %r" % (e,))
+    print("draft %s stays (fixed Idempotency-Key): run again later, it is reused, nothing is duplicated" % pid)
+    sys.exit(RATE_CAP_EXIT)
+
 def accounts():
     st, d = gc("GET", "accounts")
     if st >= 400: sys.exit("accounts: " + err(st, d))
@@ -231,6 +255,7 @@ def main():
     if sched:
         st, d = gc("POST", "validate", {"post_id": pid, "scheduled_at": a.schedule_at})
         if st == 403: print("validate skipped (not allowed for API keys)")   # field report: validate/storage → 403 api_key_not_allowed
+        elif "rate_cap" in problem_codes(d): explain_rate_cap(d, pid)
         elif st >= 400 or d.get("ok") is False: sys.exit("validate failed: " + err(st, d) + " (post stays draft); response body: " + detail(d))
         st, d = gc("POST", f"posts/{pid}/schedule", {"scheduled_at": a.schedule_at, "consent": True})
         if st >= 400: sys.exit("schedule: " + err(st, d))
