@@ -54,3 +54,18 @@ Free tier only. Content must add new value (our own test, calculation or tool), 
 
 ## 7. Capacity for 1M visits/day
 1M visits/day ≈ 12 visits/s average (~60/s peak), roughly 400 requests/s average with assets. The site is static files on Cloudflare Pages behind the CDN (`docs/HOSTING.md`): static requests and bandwidth are unlimited on the free plan. The limits that matter are 20,000 files per deployment (gate: 19,000; full schedule today ≈ 9,100 files before Pagefind) and 25 MiB per file (largest page raw ≈ 96 KB). Deploys are direct uploads by wrangler, which do not count as the 500 builds/month. No server-side code runs per page view. Forms and accounts run on Firebase free tier and would need a paid plan long before that traffic. Re-check the file count when adding pages; `tests/check_budget.py` and `tests/budget_limits.py` guard it.
+
+## 9. Measured 2026-12-06 (full-schedule build, `BUILD_NOW=2027-06-01`; no traffic data exists yet)
+| Measure | Value |
+|---|---|
+| Indexable pages / sitemap URLs | 2,425 (policy gate) / 3,209 (SEO audit); public/ 172.5 MB of the 200 MB limit |
+| Articles | 1,287 (en 91, vi 91, 13 other languages 85 each) |
+| Topic hubs | 4 category hubs + hub index in each of 15 languages; 44–49 tag pages per language |
+| Breadcrumb (BreadcrumbList) | on every article (1,287 of 1,287) and on all 3,061 listing/article pages that have a path |
+| Related / keep-reading block | on every article (min 3, mean 3 links); every article has >= 3 internal inbound links, none orphaned |
+| Tool box to /apps | 62 articles in en/vi, 56 in each other language |
+| Structured data types | Article 1,287 (all with image, dateModified, publisher), FAQPage 1,921, BreadcrumbList 3,061, CollectionPage 150, WebSite 180. No HowTo, Review or AggregateRating anywhere (gate fails if one appears) |
+| FAQ markup matches visible text | 8,161 FAQ items; 1 not matching (ko). Gate: notes each mismatch, fails above 1% of articles |
+| Thin pages (report only) | 1,732 of 3,209 under 600 unique words: tags 686, apps 720, resources 144, topic hubs 75. Open question: noindex tag pages with < 3 articles once Search Console shows what Google indexes |
+
+Done this round: hub/listing meta descriptions no longer a run of article titles cut mid-title (whole titles, <= 150 chars); `seo_policy.py` now also enforces Article image + dateModified, BreadcrumbList, no HowTo/Review/Rating markup, FAQ items visible on the page and <= 10 per page; `site/qa/query_gaps.py` + `docs/CONTENT-GAPS.md` (real autocomplete gaps, no volumes); Cloudflare free-plan recommendations in `docs/SEO-POLICY.md` §5.1 (documented only: no dashboard access).

@@ -2053,9 +2053,10 @@ def listing(lang, url, h1, sub, cards_html, crumbs, alt, active, desc=None, extr
     cards_html = cards_html.replace("<h3>", "<h2>").replace("</h3>", "</h2>")
     if not desc or len(desc) < 60:
         names = [html.unescape(x) for x in re.findall(r'class="stretch"[^>]*>([^<]+)<', cards_html)]
-        desc = ((desc or sub) + " " + "; ".join(names))
-        if len(desc) > 152:
-            desc = desc[:152].rsplit(" ", 1)[0].rstrip(";,.") + "…"
+        desc = desc or sub
+        for n_ in names[:3]:   # whole titles only, never cut mid-title: a readable snippet, not a keyword list
+            if len(desc) + len(n_) + 2 > 150: break
+            desc += (" " if desc[-1:] in ".!?。" else "; ") + n_
     body = '%s<h1>%s</h1><p class="sub">%s</p>%s<div class="grid">%s</div>' % (crumbs_html(crumbs), esc(h1), esc(sub), extra, cards_html)
     render(lang, url, h1, desc or sub, body, alt=alt, ld=[crumbs_ld(crumbs)], active=active)
 
@@ -2068,7 +2069,7 @@ def build_indexes(lang):
     cards = "".join(card_article(a, lang, h="h2") for a in arts)
     body = ('%s<h1>%s</h1><p class="sub">%s</p>%s<div class="grid g3c" id="fg">%s</div>'
             % (crumbs_html(crumbs), esc(s["guides_h1"]), esc(s["guides_sub"]), tabs_html(lang), cards))
-    desc = (s["guides_sub"] + " " + "; ".join(a["title"] for a in arts))[:152].rsplit(" ", 1)[0] + "…"
+    desc = s["guides_sub"] if len(s["guides_sub"]) >= 60 else (s["guides_sub"] + " " + arts[0]["title"])[:155]
     render(lang, PREFIX[lang] + "/guides/", s["guides_h1"], desc, body, alt=alt_prefix("/guides/"), ld=[crumbs_ld(crumbs)], active="guides", scripts="<script>%s</script>" % TABS_JS)
     crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_resources"], PREFIX[lang] + "/resources/")]
     ress = list(DATA[lang]["resource"].values())

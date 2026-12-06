@@ -56,6 +56,10 @@ class P(HTMLParser):
         elif self.in_main: self.text.append(s)
 
 
+def norm(s):
+    return re.sub(r"[\s`'\"\u201c\u201d\u2018\u2019]+", "", __import__("html").unescape(s))
+
+
 def page(fp):
     p = P()
     p.feed(open(fp, encoding="utf-8", errors="replace").read())
@@ -109,6 +113,18 @@ for fp in files:
             if not a0.get("datePublished"): fail("Article JSON-LD without datePublished: " + url)
             if not (a0.get("author") or a0.get("publisher")): fail("Article JSON-LD without author/publisher: " + url)
         html = open(fp, encoding="utf-8", errors="replace").read()
+        # structured data policy: only markup that matches visible content, no review/rating spam, no HowTo (retired)
+        if not a0.get("image") or not a0.get("dateModified"): fail("Article JSON-LD without image/dateModified: " + url)
+        if "BreadcrumbList" not in flat: fail("article without BreadcrumbList: " + url)
+        if re.search(r'"@type":\s*"(HowTo|Review|AggregateRating|Rating)"', flat): fail("retired/rating structured data on " + url)
+        vis = norm(re.sub(r"<[^>]+>", "", re.sub(r"<script.*?</script>|<style.*?</style>", "", html, flags=re.S | re.I)))
+        for o in (x for x in ld if isinstance(x, dict) and x.get("@type") == "FAQPage"):
+            qs = o.get("mainEntity", [])
+            if len(qs) > 10: fail("FAQPage with %d questions: %s" % (len(qs), url))
+            for q in qs:
+                an = norm(re.sub(r"<[^>]+>", "", q.get("acceptedAnswer", {}).get("text", "")))
+                if norm(q.get("name", ""))[:30] not in vis or an[:30] not in vis:
+                    NOTES.append("FAQ item not visible on page: %s" % url)
         if 'id="sources"' not in html: fail("article without a sources section: " + url)
         if 'class="method"' not in html: fail("article without the how-we-write (AI use) box: " + url)
 for k, v in titles.items():
@@ -131,6 +147,8 @@ for name in ("_headers", "_redirects", "_routes.json"):
     fp = os.path.join(PUB, name)
     if os.path.exists(fp) and re.search(r"(?i)user-agent|googlebot", open(fp, encoding="utf-8").read()):
         fail("%s varies by user agent (cloaking risk)" % name)
+if len(NOTES) > 0.01 * max(1, len(arts)): fail("FAQ markup not matching visible text on %d items (limit 1%% of articles)" % len(NOTES))
+print("SEO POLICY  faq-not-visible=%d" % len(NOTES))
 print("SEO POLICY  indexable pages %d | articles %d | FAIL=%d" % (n_idx, len(arts), len(FAILS)))
 for m in FAILS[:60]:
     print("FAIL:", m)

@@ -29,5 +29,15 @@ Workflow `seo-watch` runs `tests/check_seo_live.py` against the live domain and 
 - **Spam backlinks.** Google ignores most of them; do not disavow routinely. Disavow only after a manual action or a clear link scheme aimed at us. Owner-only steps: Search Console → Links to find odd domains; write a UTF-8 text file with one `domain:example.com` per line (comments start with `#`), upload at Google's Disavow tool for the property, keep a copy in `docs/` without secrets. No automation does this.
 - **Fake "SEO" or takedown emails, injected links.** Nothing user-generated is published (contact form only), so there is no comment spam surface; `seo_policy.py` would flag injected hidden text in our own output.
 
+### 5.1 Cloudflare recommendations (free plan) — documented, not configured
+This repo has no Cloudflare dashboard access, so nothing below is changed; the owner applies it in the dashboard (all free). Keep verified bots allowed (Googlebot, Bingbot), keep the ACME/`.well-known` skip.
+1. **Hotlink Protection** (Scrape Shield, free): on. Stops other sites embedding our images and fonts from our bandwidth; does not affect search crawlers or image search.
+2. **Bot Fight Mode** (Security → Bots, free): on. Challenges obvious automated scrapers; verified bots are not challenged. Watch the `seo-watch` issue after enabling: it fails if Googlebot/Bingbot UAs stop getting the same page.
+3. **Rate limiting** (one free rule): `/search/` and any query-string URL, e.g. > 60 requests per 10 s per IP -> block 10 minutes. Protects against crawl-flood and fake-query spam.
+4. **WAF custom rule** (5 free rules): block `/wp-login.php`, `/xmlrpc.php`, `/.env`, `/.git`, `/wp-admin` (these already answer 404; blocking saves the origin lookup). Do not add user-agent allow/deny lists for search engines.
+5. **Canonical + clone defence** is in the HTML already (absolute self canonical, `og:url`, `max-image-preview:large`); the `seo_policy.py` gate and `seo-watch` check it every build and every 6 h.
+6. **Email/DMARC for the domain** and the DNS verification records (Search Console TXT, Bing CNAME) stay as they are.
+No cloaking: do not serve different content by user agent anywhere (`seo_policy.py` fails on UA rules in `_headers`/`_redirects`).
+
 ## 6. Owner-only
 Search Console and Bing Webmaster are verified (2026-12-06); never delete their DNS records (TXT `google-site-verification`, Bing CNAME → `verify.bing.com`). IndexNow uses the public key file; check Bing Webmaster → IndexNow after the first submission. Review Cloudflare WAF/rate-limit state against `docs/SECURITY.md` §3.2. Fill the Impressum/Mentions légales pages.
