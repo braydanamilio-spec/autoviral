@@ -1,0 +1,171 @@
+{
+ "outro": {
+  "takeaway": "長いチャットほど、忘れやすく高くつく。",
+  "action": "新しいチャットを開き、要約を貼る。",
+  "next": "AIエージェントの仕組み"
+ },
+ "lang": "ja",
+ "voice": "Kyoko",
+ "series": "一歩ずつわかるAI",
+ "ep": "第7回",
+ "title": "AIチャットが長いほど悪くなる理由",
+ "steps": [
+  "問題",
+  "原因",
+  "費用",
+  "対策"
+ ],
+ "format": "explainer",
+ "value_types": [
+  "runnable_code",
+  "analysis"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容は2026-12-04にリンク先の情報源で確認しました。仮定の数値はイメージです。翻訳はネイティブ話者の確認をまだ受けていません。",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "コンテキストウィンドウはモデルが参照できるテキスト全体。トークンが増えると精度と再現率が下がる。毎ターン履歴が再送される"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-04",
+   "claim": "Lost in the Middle：モデルは先頭と末尾の情報を、中ほどより上手に使う"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "プロンプトキャッシュは同じ冒頭を再利用する。キャッシュ読み取りは多くのモデルで入力料金の0.1倍、書き込みは割増"
+  }
+ ],
+ "native_review": false,
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "チャットが長いと",
+    "なぜ悪くなる？"
+   ],
+   "say": "40回質問すると、AIはなぜ悪くなる？",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "stamp",
+   "step": 1,
+   "word": "再送",
+   "sub": "毎回、チャット全体を",
+   "say": "送信のたびに、アプリがチャット全体を送り直すからです。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "40 × 2万",
+   "label": "再び送られるトークン",
+   "sub": "仮定：質問40回、契約書1通",
+   "say": "2万トークンの契約書に40回質問すると、毎回それも送り直されます。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "書類1通で、入力は80万トークンです。",
+   "sub": "入力トークン（仮定の例）",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "caption": "2万 × 40 ＝ 80万",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "python3 -c 'print(20000*40)'"
+     },
+     {
+      "out": "800000"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "劣化",
+   "label": "精度が下がる",
+   "sub": "トークンが増えるほど",
+   "say": "さらに公式資料では、トークンが増えると、精度と再現率が下がるとされています。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "対策3つ",
+   "items": [
+    "作業ごとに新しいチャット",
+    "短い要約を貼る",
+    "必要な部分だけ送る"
+   ],
+   "sub": "対策1",
+   "say": "対策1。作業ごとに新しいチャットを開く。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "対策2。要約を頼み、それだけを新しいチャットに貼ります。",
+   "sub": "対策2",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "caption": "短い要約を貼る",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "このチャットを要点にまとめて",
+    "events": [
+     {
+      "say": "例：目標、決定事項、次の一歩。"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "対策3つ",
+   "items": [
+    "作業ごとに新しいチャット",
+    "短い要約を貼る",
+    "必要な部分だけ送る"
+   ],
+   "sub": "対策3",
+   "say": "対策3。必要な部分だけを送ります。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "まとめ",
+   "items": [
+    "毎回チャットを再送",
+    "長いと高く、質も落ちる",
+    "新規チャット＋短い要約"
+   ],
+   "sub": "まとめ",
+   "say": "まとめ。長いチャットは全部を送り直し、質も下がります。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "試してみよう",
+   "hint": "新しいチャット＋要約を貼る",
+   "sub": "次回：AIエージェント",
+   "say": "40回も続けると、チャットは悪くなり高くつきます。AIはなぜ悪くなる？もう答えは出ました。新しいチャットで要約を貼って、試してみましょう。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  }
+ ]
+}

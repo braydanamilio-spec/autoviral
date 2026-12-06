@@ -1,0 +1,586 @@
+{
+ "outro": {
+  "takeaway": "同じ冒頭は、約10%の料金で読み直せる。",
+  "action": "変わる部分を末尾に移して、測る。",
+  "next": "RAG：AIに自分の資料を読ませる"
+ },
+ "lang": "ja",
+ "tts": "auto",
+ "series": "一歩ずつAI",
+ "ep": "長編3",
+ "title": "プロンプトキャッシュ：同じプロンプトを安くする（Anthropic・OpenAI・Gemini）",
+ "thumb": {
+  "line1": "最大90%安い",
+  "line2": "キャッシュで",
+  "badge": "%",
+  "note": "キャッシュ読み出し",
+  "tag": "プロンプトキャッシュ"
+ },
+ "chapters": [
+  {
+   "title": "はじめに",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "同じプロンプトの費用が、90%も下がるのはなぜでしょう？それがプロンプトキャッシュです。ただし、冒頭近くを1か所変えると、満額に戻ります。最後には、設定のしかたがわかります。",
+     "lines": [
+      "プロンプト",
+      "キャッシュ"
+     ],
+     "tag": "キャッシュ読み出し：料金の約10%",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "flow",
+     "say": "仕組みと料金、そして落とし穴を見ていきます。",
+     "title": "今日の道すじ",
+     "caption": "問題から、落とし穴の避け方まで",
+     "nodes": [
+      "問題",
+      "仕組み",
+      "3社",
+      "計算",
+      "落とし穴"
+     ],
+     "beats": [
+      "料金",
+      "落とし穴"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "問題：同じものを何度も払う",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "モデルはターンの間、何も覚えていません。質問のたびに、アプリはすべてを送り直します。システムの指示、資料、チャット履歴、そして最後に新しい質問。そのトークンすべてに、毎ターン料金がかかります。",
+     "title": "毎ターン全部を送り直す",
+     "nodes": [
+      "システムの指示",
+      "長い資料",
+      "チャット履歴",
+      "新しい質問"
+     ],
+     "caption": "ターンごとに変わるのは末尾だけ",
+     "beats": [
+      "資料",
+      "履歴",
+      "新しい質問"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    },
+    {
+     "v": "points",
+     "say": "繰り返される部分は、あちこちにあります。何千トークンもあるシステムの指示。ツールの定義。何度も質問する参考資料。そして、何周も動くエージェントの履歴です。",
+     "title": "繰り返しが潜む場所",
+     "items": [
+      "長いシステムの指示",
+      "ツールの定義",
+      "参考資料",
+      "チャットとエージェントの履歴"
+     ],
+     "beats": [
+      "ツール",
+      "資料",
+      "履歴"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "キャッシュがなければ、モデルはその同じ冒頭を、毎回ゼロから処理します。同じ作業に、何度も払うことになります。しかも、答えが返ってくるのも遅くなります。",
+     "tag": "問題",
+     "text": "同じ文章に、何度も払っている。",
+     "beats": [
+      "何度も",
+      "遅く"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "プロンプトキャッシュは、まさにここを狙います。提供元は、処理済みのプロンプトの冒頭を保存します。次回、その冒頭が完全に一致すれば、再計算せずに再利用して、ずっと安く請求します。",
+     "value": "冒頭部分",
+     "label": "同じ冒頭は保存されて再利用される",
+     "beats": [
+      "次回"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "キャッシュの仕組み",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "最初の呼び出しでは、プロンプトの冒頭が処理され、キャッシュに書き込まれます。次の呼び出しでは、システムがその冒頭をキャッシュと照合します。一致すれば、その部分を安く読み出します。満額を払うのは、その後ろの新しい部分だけです。",
+     "title": "1回書いて、何回も読む",
+     "nodes": [
+      "1回目：キャッシュに書く",
+      "2回目：冒頭を照合",
+      "一致：安く読む",
+      "新しい部分：満額"
+     ],
+     "caption": "読み出されて、はじめて元が取れる",
+     "beats": [
+      "次の呼び出し",
+      "一致",
+      "新しい部分"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "最も大事なルールです。キャッシュは、いちばん最初のトークンから先頭一致で照合されます。早い位置を変えると、その後ろはすべて処理し直しです。だから、プロンプトの順序がすべてを決めます。",
+     "tag": "鉄則",
+     "text": "照合は1トークン目から。早く変えるとその後ろを失う。",
+     "beats": [
+      "変える",
+      "順序"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-caching"
+    },
+    {
+     "v": "compare",
+     "say": "では、プロンプトを並べ替えましょう。変わらない部分を先頭に置きます。ツール、システムの指示、資料。変わる部分、つまり新しい質問や現在時刻は最後。先頭に日時を1つ入れるだけで、毎ターンキャッシュが壊れます。",
+     "title": "プロンプトの順序",
+     "left": {
+      "title": "悪い順序",
+      "items": [
+       "先頭に日時",
+       "資料より前に質問",
+       "ツールが毎回変わる"
+      ]
+     },
+     "right": {
+      "title": "良い順序",
+      "items": [
+       "ツールとルールが先",
+       "固定の資料が次",
+       "新しい質問が最後"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "変わらない",
+      "変わる",
+      "日時"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "キャッシュは永遠には残りません。Anthropic では、既定の寿命は5分です。使うたびに時計が延長され、追加費用はかかりません。もっと長く欲しければ、1時間のオプションがありますが、書き込み料金は高くなります。",
+     "value": "5分",
+     "label": "Anthropicの既定の寿命。使うたびに延長（1時間のオプションあり）",
+     "beats": [
+      "使うたび"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "Anthropic では、有効にする方法が2通りあります。簡単なのは自動キャッシュで、リクエストにフィールドを1つ足すだけ。もう一つは、キャッシュのブレークポイントを自分で、最大4つまで置く方法です。コツは、ブレークポイントを、変わる内容ではなく、固定部分の最後に置くことです。",
+     "title": "有効にする方法（Anthropic）",
+     "items": [
+      "自動：フィールド1つ",
+      "または自分で置く",
+      "ブレークポイントは最大4つ",
+      "固定部分の最後に"
+     ],
+     "beats": [
+      "もう一つ",
+      "最大4つ",
+      "コツ"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "3社を比べる",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "大手2社を比べましょう。Anthropic では、5分のキャッシュ書き込みが入力料金の1.25倍。読み出しは、多くのモデルで10%、一部はさらに安くなります。OpenAI は、既定でキャッシュします。GPT-5.6以降では、読み出しも10%以下で、書き込みは1.25倍です。",
+     "title": "AnthropicとOpenAI",
+     "left": {
+      "title": "Anthropic",
+      "items": [
+       "書き込み1.25倍（5分）",
+       "読み出し：0.1倍以下",
+       "寿命は5分か1時間"
+      ]
+     },
+     "right": {
+      "title": "OpenAI（GPT-5.6以降）",
+      "items": [
+       "既定で有効",
+       "読み出し0.1倍か0.05倍",
+       "書き込み1.25倍・30分"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "読み出し",
+      "OpenAI",
+      "書き込みは"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "OpenAI には、覚えておくべき下限があります。GPT-5.6以降では、キャッシュされるには、目に見える入力が1024トークン以上必要です。そのうち一部のモデルでは、キャッシュされたトークンが最大95%引きになります。",
+     "value": "1,024トークン以上",
+     "label": "OpenAIの下限（GPT-5.6以降）。一部のモデルは最大95%引き",
+     "beats": [
+      "一部"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-caching"
+    },
+    {
+     "v": "logos",
+     "say": "実際の違いは、キャッシュ位置を誰が決めるかです。Anthropic は、自分で有効にします。自動か、自分のブレークポイントで。OpenAI と Gemini は、既定で共通の冒頭を自動で見つけます。便利ですが、そのぶん冒頭を安定させる必要があります。",
+     "tag": "大きな違い",
+     "text": "自動は便利。それでも冒頭は安定させる。",
+     "beats": [
+      "Anthropic は",
+      "OpenAI と"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-caching",
+     "title": "キャッシュ位置は誰が決める？",
+     "brands": [
+      "anthropic",
+      "openai",
+      "gemini"
+     ],
+     "caption": "Anthropic：自分で有効に ・ OpenAI、Gemini：既定で自動"
+    },
+    {
+     "v": "stat",
+     "say": "Gemini 2.5以降は、暗黙のキャッシュが既定で有効です。Google は、Gemini 3のモデルでキャッシュされたトークンが90%引き、Gemini 4で95%引きと掲載しています。自分で管理する明示キャッシュには、Gemini 2.5か3と、従来の generate content API が必要です。",
+     "value": "90%引き",
+     "label": "掲載のGemini 3：キャッシュ入力の割引（Gemini 4は95%）",
+     "beats": [
+      "明示キャッシュ"
+     ],
+     "src": "https://aistudio.google.com/docs/caching"
+    },
+    {
+     "v": "points",
+     "say": "違いはあっても、3社には共通点が4つあります。一致するのはプロンプトの冒頭だけ。キャッシュされるまでの最小の長さがある。キャッシュは期限切れになる。そして、APIの応答が、キャッシュから来たトークン数を教えてくれます。",
+     "title": "3社の共通点",
+     "items": [
+      "冒頭だけが一致",
+      "最小の長さがある",
+      "期限切れになる",
+      "応答にキャッシュ分が出る"
+     ],
+     "beats": [
+      "最小",
+      "期限",
+      "応答"
+     ],
+     "src": "https://aistudio.google.com/docs/caching"
+    }
+   ]
+  },
+  {
+   "title": "深掘り：計算とメモリ",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "では本物の計算で、深く見ます。固定の冒頭が1万トークン、5分以内に20回の質問、読み出しは10%と仮定します。キャッシュなしなら、1万の20回で、20万の費用単位です。キャッシュありなら、書き込み1回で1万2500、そこに1000ずつの読み出しが19回。合計3万1500です。",
+     "title": "計算例：質問20回",
+     "nodes": [
+      "なし：20万",
+      "書き込み：1.25万",
+      "読み出し：1.9万",
+      "あり：3.15万"
+     ],
+     "caption": "仮定：冒頭1万トークン、書き込み1.25倍、読み出し0.1倍",
+     "beats": [
+      "キャッシュなし",
+      "書き込み1回",
+      "19回",
+      "合計"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "meter",
+     "say": "20万に対して3万1500。冒頭部分で、約84%の節約です。新しい質問と答えには、通常の料金がかかります。",
+     "label": "節約 ≈ 84%",
+     "pct": 84,
+     "color": "green",
+     "caption": "キャッシュされた冒頭部分にだけ当てはまる",
+     "beats": [
+      "新しい質問"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "損益分岐点はどこでしょう。2回呼ぶとき、キャッシュなしなら満額で2。キャッシュありは、1.25に0.1を足して1.35。つまり、寿命の間に1回読み直すだけで、もう元が取れます。",
+     "value": "1.35 < 2",
+     "label": "2回の呼び出し：キャッシュあり1.35、なし2（5分の書き込み）",
+     "beats": [
+      "つまり"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "1時間のキャッシュはどうでしょう。書き込みは入力料金の2倍なので、元を取るには、読み出しが2回ほど必要です。呼び出しの間隔が5分より長く、1時間以内のときに価値があります。頻繁に呼ぶなら、5分で十分です。自動で延長されるからです。",
+     "title": "1時間キャッシュは得？",
+     "items": [
+      "1時間の書き込み：入力の2倍",
+      "間隔が5分を超えるとき",
+      "頻繁なら5分で十分"
+     ],
+     "beats": [
+      "価値",
+      "頻繁"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "なぜ先頭から一致する必要があるのか。内部で再利用する価値があるのは、アテンションのキー・バリューキャッシュです。各トークンの値は、それより前のすべてのトークンに依存します。だから、先頭近くを1つ変えると、その後ろはすべて再計算です。",
+     "tag": "内部のしくみ",
+     "text": "各トークンは、前のすべてのトークンに依存する。",
+     "beats": [
+      "各トークン",
+      "だから"
+     ],
+     "src": "https://arxiv.org/abs/2309.06180"
+    }
+   ]
+  },
+  {
+   "title": "キャッシュを壊す落とし穴",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "よくあるミスが4つ。日付やセッションIDを先頭に入れる。ターンごとにツールの順番を入れ替える。最小の長さより短い冒頭。Claude では、モデルによって512から4096トークンです。そして、寿命より間隔があいて、使われないままキャッシュが消えることです。",
+     "title": "よくあるミス4つ",
+     "items": [
+      "先頭に日付",
+      "ツールの順番が変わる",
+      "冒頭が最小より短い",
+      "寿命より間隔があく"
+     ],
+     "beats": [
+      "入れ替える",
+      "短い",
+      "間隔があいて"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "高くつくミスは、書くだけで読まないことです。Anthropic では、5分の書き込みは25%増しです。冒頭がターンごとに変わると、書き続けるだけで、読み戻しません。そうなると、キャッシュのせいで余計に払います。",
+     "tag": "高くつく罠",
+     "text": "書くだけで読まないと、25%の上乗せ。",
+     "beats": [
+      "冒頭が",
+      "そうなる"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "terminal",
+     "say": "当てずに、測りましょう。Anthropic の応答には、キャッシュから読んだトークン専用のフィールドがあります。OpenAI と Gemini も、キャッシュ分のトークンを報告します。この数字がいつもゼロなら、キャッシュに当たっていません。",
+     "value": "測る",
+     "label": "毎回の応答で、キャッシュされたトークンを確認",
+     "beats": [
+      "この数字"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "title": "当てずに測る",
+     "caption": "いつもゼロなら、キャッシュに当たっていない",
+     "term": {
+      "title": "zsh — usage（イメージ）",
+      "cwd": "~/app",
+      "lines": [
+       {
+        "cmd": "./ask.sh \"質問2\" | jq .usage"
+       },
+       {
+        "out": "{"
+       },
+       {
+        "out": "  \"input_tokens\": 52,"
+       },
+       {
+        "out": "  \"cache_creation_input_tokens\": 0,"
+       },
+       {
+        "out": "  \"cache_read_input_tokens\": 10000,"
+       },
+       {
+        "out": "  \"output_tokens\": 310"
+       },
+       {
+        "out": "}"
+       }
+      ]
+     }
+    },
+    {
+     "v": "terminal",
+     "say": "10分で試してみてください。同じ長いプロンプトを、数秒あけて2回送ります。2回目のキャッシュされたトークンを見ます。ゼロなら、2つのプロンプトを比べて、先頭近くで違う部分を探します。",
+     "title": "10分でチェック",
+     "nodes": [
+      "同じものを2回送る",
+      "キャッシュ分を読む",
+      "ゼロ？冒頭を比べる"
+     ],
+     "caption": "2回目に、キャッシュ読み出しが出るはず",
+     "beats": [
+      "見ます",
+      "ゼロなら"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "term": {
+      "title": "zsh — キャッシュ確認（イメージ）",
+      "cwd": "~/app",
+      "lines": [
+       {
+        "cmd": "./ask.sh \"Q1\" | jq .usage.cache_creation_input_tokens"
+       },
+       {
+        "out": "10000"
+       },
+       {
+        "cmd": "./ask.sh \"Q2\" | jq .usage.cache_read_input_tokens"
+       },
+       {
+        "out": "10000"
+       },
+       {
+        "out": "# 2回目がゼロ？冒頭を比べる"
+       }
+      ]
+     }
+    },
+    {
+     "v": "compare",
+     "say": "キャッシュが、いつも得とは限りません。向いているのは、長くて固定の指示、1つの資料への多くの質問、何周も動くエージェント。向かないのは、短いプロンプト、毎回違うプロンプト、間隔がとても長い呼び出しです。",
+     "title": "いつ得になる？",
+     "left": {
+      "title": "得になる",
+      "items": [
+       "長くて固定の指示",
+       "1つの資料に多くの質問",
+       "何周も動くエージェント"
+      ]
+     },
+     "right": {
+      "title": "得にならない",
+      "items": [
+       "短いプロンプト",
+       "毎回違う",
+       "呼び出しの間隔が長い"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "資料",
+      "向かない",
+      "間隔"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "まとめ",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "まとめます。毎ターン、プロンプト全体を送り直します。キャッシュは、同じ冒頭を保存します。次回は安く読み出されます。ただし、最初のトークンから一致し、期限が切れていないことが条件です。",
+     "title": "4ステップでまとめ",
+     "nodes": [
+      "全体を送り直す",
+      "冒頭を保存",
+      "次回は安く読む",
+      "1トークン目から一致"
+     ],
+     "caption": "固定の部分が先、変わる部分は後",
+     "beats": [
+      "キャッシュは",
+      "次回",
+      "一致"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "今日やることは3つ。変わるものを全部、プロンプトの末尾に移します。キャッシュを有効にするか、固定部分の最後にブレークポイントを置きます。そして、キャッシュされたトークンを確認し、本当に当たっているか確かめます。",
+     "title": "今日やること3つ",
+     "items": [
+      "変わる部分は最後に",
+      "有効化、ブレークポイント",
+      "キャッシュ分を確認"
+     ],
+     "beats": [
+      "有効に",
+      "確認"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "では、なぜプロンプトの費用が90%も下がるのでしょう。同じ冒頭が料金の約10%で読み直され、書き込みは25%増しだからです。さきほどの20回の質問の例では、約84%を節約できました。今日やってみてください。固定部分を先に置いて、測ります。次は、RAGでAIに自分の資料を読ませます。チャンネル登録をして、お見逃しなく。",
+     "value": "10% ・ 84%",
+     "label": "キャッシュ読み出し ≈ 料金の10% ・ 質問20回の例：84%節約",
+     "beats": [
+      "さきほど",
+      "やってみ"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  }
+ ],
+ "format": "comparison",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "checklist"
+ ],
+ "disclosure": "この動画のナレーションはAIによる合成音声で、映像はコードで描画しています。内容は2026-12-04にリンク先の情報源で確認しました。翻訳はネイティブ話者の確認をまだ受けていません。",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "5分の書き込みは1.25倍、1時間は2倍、読み取りは多くのモデルで0.1倍（一部はもっと安い）。5分の既定は使うたびに延長。ブレークポイントは最大4つ。自動キャッシュ用のフィールドがある。最小長はモデルにより512〜4096トークン。元が取れるのは1回の読み取り後（5分）、2回後（1時間）"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "OpenAIのキャッシュは既定で有効。GPT-5.6以降は最小1,024トークン、読み取りは0.1倍（一部は0.05倍）、既定は30分、書き込みは1.25倍"
+  },
+  {
+   "url": "https://aistudio.google.com/docs/caching",
+   "verified": "2026-12-04",
+   "claim": "Gemini 2.5以降は暗黙のキャッシュが有効。掲載のGemini 3は90%引き、Gemini 4は95%引き。明示キャッシュはGenerateContent経由のGemini 2.5/3で使える"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "毎ターン、これまでの履歴全体が入力として送られる"
+  },
+  {
+   "url": "https://arxiv.org/abs/2309.06180",
+   "verified": "2026-12-04",
+   "claim": "vLLM：アテンションのキー・バリューキャッシュと、そのリクエスト内・リクエスト間での共有"
+  }
+ ],
+ "native_review": false
+}
