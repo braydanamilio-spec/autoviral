@@ -25,8 +25,10 @@ def chapters(S, words):
     for s, c in zip(items, n):
         if s.get("v") == "chapter" and c: out.append((max(0.0, words[k][1] - 0.3), s["title"]))
         k += c
-    ok = len(out) >= 3 and all(b[0] - a[0] >= 10 for a, b in zip(out, out[1:]))   # YouTube: >= 3 chapters, first 00:00, each >= 10 s
-    return out if ok else []
+    keep = out[:1]
+    for t, title in out[1:]:                                    # YouTube: each chapter >= 10 s: a card closer than that to the previous one is not listed
+        if t - keep[-1][0] >= 10: keep.append((t, title))
+    return keep if len(keep) >= 3 else []                       # >= 3 chapters, first 00:00
 
 
 def disc_lines(path=None):
