@@ -13,7 +13,7 @@ LISTENERS = [("small", 1), ("small", 5), ("large-v3-turbo", 5)]
 def note(title, msg):
     print("::notice title=%s::%s" % (title, msg.replace("%", "%25").replace("\n", "%0A")[:3800]))
 
-def full(S, lang, voice):
+def full_track(S, lang, voice):
     """The whole narration in one track, heard as the gate hears it: where does the transcript leave the script?"""
     import difflib
     sents = [x for x in re.split(langs.SENT_SPLIT, q.script_text(S)) if x.strip()]
@@ -40,7 +40,7 @@ def full(S, lang, voice):
 
 def main():
     S = json.load(open(sys.argv[1])); lang = S["lang"]
-    if "--full" in sys.argv: return full(S, lang, tts.KOKORO[lang][1])
+    if "--full" in sys.argv: return full_track(S, lang, tts.KOKORO[lang][1])
     n = int(sys.argv[2]) if len(sys.argv) > 2 else 12
     sents = [x for x in re.split(langs.SENT_SPLIT, q.script_text(S)) if len(x) > 20]
     sents = sents[::max(1, len(sents) // n)][:n]
