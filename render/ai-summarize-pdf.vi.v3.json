@@ -1,0 +1,218 @@
+{
+ "outro": {
+  "takeaway": "Mượt chưa chắc đủ sự thật.",
+  "action": "Xin trích dẫn kèm số trang.",
+  "next": "Viết lời nhắc"
+ },
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 8",
+ "title": "Tóm tắt PDF bằng AI mà không mất ý",
+ "steps": [
+  "VẤN ĐỀ",
+  "TRÍCH DẪN",
+  "TỪNG PHẦN",
+  "KIỂM"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Tóm tắt AI rất mượt,",
+    "nhưng sự thật còn đủ?"
+   ],
+   "say": "Tóm tắt AI rất mượt, nhưng sự thật còn đủ không?",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "TRÍCH",
+   "sub": "bắt nó đưa nguyên văn",
+   "say": "Cách sửa: bắt nó trích nguyên văn.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "+ SỐ TRANG",
+   "label": "mỗi đoạn trích kèm một số trang",
+   "sub": "Mở trang là kiểm được",
+   "say": "Thêm số trang cho mỗi đoạn trích.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Chép lời nhắc này: trích đoạn, ghi trang, không có thì nói rõ.",
+   "sub": "Mẫu do mình viết",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "CHÉP LỜI NHẮC NÀY",
+   "tone": "green",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "Trích đoạn trả lời, kèm số trang. Không có thì nói rõ.",
+    "events": [
+     {
+      "say": "Minh họa: trích dẫn + trang 14"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "SAO KHÔNG DÁN CẢ TỆP?",
+   "sub": "Vị trí trong tài liệu có ảnh hưởng",
+   "say": "Sao không dán cả tệp một lần?",
+   "src": "https://arxiv.org/abs/2307.03172"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Nghiên cứu 2023: đáp án ở tài liệu đầu đúng 75,8 phần trăm, ở tài liệu thứ mười chỉ 53,8.",
+   "sub": "Một mô hình, 20 tài liệu",
+   "src": "https://arxiv.org/abs/2307.03172",
+   "caption": "VỊ TRÍ ĐÁP ÁN QUAN TRỌNG",
+   "tone": "yellow",
+   "visual": {
+    "kind": "bars",
+    "unit": "%",
+    "items": [
+     {
+      "label": "Tài liệu 1",
+      "value": 75.8,
+      "color": "green"
+     },
+     {
+      "label": "Tài liệu 10",
+      "value": 53.8,
+      "color": "red"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 BƯỚC",
+   "items": [
+    "Trích dẫn kèm trang",
+    "Từng phần một",
+    "Kiểm 3 nhận định"
+   ],
+   "sub": "Bước 1",
+   "say": "Một: xin trích dẫn kèm số trang.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Hai: làm từng phần một, không dán cả tệp.",
+   "sub": "Ví dụ minh họa",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "caption": "MỘT PHẦN MỖI LẦN",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Chỉ phần 3 (trang 41–58)."
+     },
+     {
+      "out": "5 ý, mỗi ý một trích dẫn."
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 BƯỚC",
+   "items": [
+    "Trích dẫn kèm trang",
+    "Từng phần một",
+    "Kiểm 3 nhận định"
+   ],
+   "sub": "Bước 2",
+   "say": "Từng phần một giúp mỗi ghi chú đủ nhỏ để kiểm.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 BƯỚC",
+   "items": [
+    "Trích dẫn kèm trang",
+    "Từng phần một",
+    "Kiểm 3 nhận định"
+   ],
+   "sub": "Bước 3",
+   "say": "Ba: chọn 3 nhận định và kiểm với bản gốc.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "TÓM TẮT",
+   "items": [
+    "Trích dẫn kèm trang",
+    "Từng phần một",
+    "Kiểm 3 nhận định"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại: trích dẫn, từng phần, rồi kiểm ba ý.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "LÀM NGAY",
+   "hint": "Mở 3 trang bản tóm tắt đã ghi",
+   "sub": "Tập sau: viết lời nhắc",
+   "say": "Vậy tóm tắt mượt chưa chắc đủ sự thật. Làm ngay: mở ba trang được ghi.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "analysis"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-06",
+   "claim": "Lost in the Middle: 20 docs GPT-3.5-Turbo 75.8% first vs 53.8% tenth; 2023 models"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Quotes first; verify claims with quotes; reduces not eliminates"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "Quote relevant parts first for long documents"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "verified": "2026-12-06",
+   "claim": "Split dense PDFs into sections"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

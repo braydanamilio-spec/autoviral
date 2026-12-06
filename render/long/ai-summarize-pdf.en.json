@@ -1,0 +1,747 @@
+{
+ "outro": {
+  "takeaway": "Quotes, sections, three checks.",
+  "action": "Open three pages your summary cites.",
+  "next": "Writing better prompts"
+ },
+ "lang": "en",
+ "tts": "auto",
+ "series": "AI STEP BY STEP",
+ "ep": "LONG 8",
+ "title": "Summarize a long PDF with AI without losing facts: quotes, sections, 3 checks",
+ "thumb": {
+  "line1": "SUMMARIZE PDF:",
+  "line2": "KEEP THE FACTS",
+  "badge": "!",
+  "tag": "AI + LONG DOCUMENTS"
+ },
+ "chapters": [
+  {
+   "title": "Intro",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "A smooth AI summary: are the facts still there? It reads well, but a number may have changed. By the end, you'll have a 3-step method to check it.",
+     "lines": [
+      "SMOOTH SUMMARY",
+      "FACTS STILL THERE?"
+     ],
+     "tag": "AI + A LONG PDF",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Here is the problem. You see smooth sentences and a confident tone. You can't see which page an idea came from, or whether a number quietly changed. So make the model show its evidence.",
+     "title": "WHAT YOU SEE, WHAT YOU DON'T",
+     "left": {
+      "title": "You see",
+      "items": [
+       "Smooth sentences",
+       "A confident tone"
+      ]
+     },
+     "right": {
+      "title": "You don't see",
+      "items": [
+       "Which page it came from",
+       "If a number changed"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "smooth",
+      "page"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Here is the plan. One: ask for quotes with page numbers. Two: summarize one section at a time. Three: check three claims against the source yourself. Then we look at the limits, including a famous paper.",
+     "title": "THE 3-STEP PLAN",
+     "items": [
+      "Quotes with page numbers",
+      "One section at a time",
+      "Check 3 claims yourself"
+     ],
+     "beats": [
+      "quotes",
+      "section",
+      "check"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Why long PDFs slip",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "First, size. Anthropic's PDF docs say each page typically uses 1500 to 3000 tokens, for the text alone. Each page also goes in as an image, adding at most 1568 tokens.",
+     "value": "1500–3000",
+     "label": "tokens per page, text only",
+     "beats": [
+      "1500",
+      "image"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+     "v": "compare",
+     "say": "An assumed example: a 300-page report. At 1500 tokens a page, that is 450000 tokens. At 3000, it is 900000 tokens. Text only, and you haven't asked anything yet.",
+     "title": "ASSUMED: A 300-PAGE REPORT",
+     "left": {
+      "title": "At 1500 per page",
+      "items": [
+       "300 × 1500",
+       "= 450000 tokens"
+      ]
+     },
+     "right": {
+      "title": "At 3000 per page",
+      "items": [
+       "300 × 3000",
+       "= 900000 tokens"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "450000",
+      "900000"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+     "v": "compare",
+     "say": "Per the docs, one request takes up to 600 pages on a model with a one million token window, and 100 pages on a 200 thousand one. Pages are only one limit. Dense PDFs can fill the window first.",
+     "title": "LIMITS OF ONE REQUEST",
+     "left": {
+      "title": "200 thousand window",
+      "items": [
+       "Up to 100 pages",
+       "Fills up sooner"
+      ]
+     },
+     "right": {
+      "title": "1 million window",
+      "items": [
+       "Up to 600 pages",
+       "Dense PDFs still fill it"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "600",
+      "100"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+     "v": "quote",
+     "say": "But fitting is not understanding. The docs say more context isn't automatically better: as token count grows, accuracy and recall degrade. They call it context rot.",
+     "tag": "FROM THE DOCS",
+     "text": "More context isn't automatically better.",
+     "beats": [
+      "token",
+      "context rot"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    },
+    {
+     "v": "flow",
+     "say": "Picture it this way. This is an illustration, not a measurement. A long input, fuzzier recall, and gaps filled with plausible-sounding text.",
+     "title": "AN ILLUSTRATION: THE GAP",
+     "nodes": [
+      "Long document in",
+      "Recall gets fuzzy",
+      "Gaps get filled"
+     ],
+     "caption": "An illustration, not a measurement",
+     "beats": [
+      "long",
+      "fuzzier",
+      "gaps"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Step 1: quotes with pages",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Step one. For long documents, Anthropic's guidance is to ask the model to quote the relevant parts first, then do its task. That keeps it on the real text and lets it ignore the rest.",
+     "tag": "OFFICIAL GUIDANCE",
+     "text": "Quote the relevant parts first, then answer.",
+     "beats": [
+      "quote",
+      "answer"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "terminal",
+     "say": "Here is a prompt to copy. Quote the passages that answer my question. Give each quote its page number. If there is none, say no relevant quotes found. Then answer using only those quotes.",
+     "title": "PROMPT: QUOTES FIRST",
+     "nodes": [
+      "Quote first",
+      "Add page number",
+      "Answer from quotes"
+     ],
+     "caption": "A template we wrote from the docs",
+     "beats": [
+      "Quote",
+      "page",
+      "none"
+     ],
+     "term": {
+      "title": "our own template",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "> Quote the passages that answer."
+       },
+       {
+        "out": "> Give each quote its page number."
+       },
+       {
+        "out": "> None found? Say \"No relevant quotes\"."
+       },
+       {
+        "out": "> Then answer from the quotes only."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Why add page numbers? You can open the exact page in seconds. An invented quote won't be found there. And if the model can't quote it, that claim has no proof yet.",
+     "title": "WHY PAGE NUMBERS",
+     "items": [
+      "Open the exact page",
+      "A made-up quote won't match",
+      "No quote: no proof yet"
+     ],
+     "beats": [
+      "open",
+      "invented",
+      "proof"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "quote",
+     "say": "One more line helps: permission to say I don't know. Anthropic's guide says allowing uncertainty can drastically reduce false information. Write: if the PDF doesn't say, answer not in the document.",
+     "tag": "PERMISSION TO SAY NO",
+     "text": "If it isn't in the document, say so.",
+     "beats": [
+      "doesn't know",
+      "not in"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Compare the two. A plain summary gives you smooth text with nothing to check. Quotes first puts evidence beside each claim, so checking is much quicker.",
+     "title": "PLAIN vs QUOTES FIRST",
+     "left": {
+      "title": "Plain summary",
+      "items": [
+       "Smooth text",
+       "Nothing to check"
+      ]
+     },
+     "right": {
+      "title": "Quotes first",
+      "items": [
+       "Quote plus page",
+       "Quick to check"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "smooth",
+      "evidence"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "A warning. Anthropic's own guide says these techniques significantly reduce hallucinations but don't eliminate them. So open the page and compare the words.",
+     "title": "QUOTES CAN STILL FAIL",
+     "items": [
+      "Open the page, don't just trust",
+      "A quote can be slightly altered",
+      "Fewer errors, not zero"
+     ],
+     "beats": [
+      "reduce",
+      "don't"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Step 2: one section at a time",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Step two. Don't feed the whole PDF at once. Split it by chapter or heading. Summarize each part, with quotes and pages. Then merge the short notes into one summary.",
+     "title": "SECTION BY SECTION",
+     "nodes": [
+      "Split by chapter",
+      "Summarize each part",
+      "Merge the notes"
+     ],
+     "caption": "The docs also suggest splitting dense PDFs",
+     "beats": [
+      "Split",
+      "Summarize",
+      "Merge"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+     "v": "terminal",
+     "say": "The prompt for each part is short. Part 3 only, pages 41 to 58. Five bullets. Each bullet has one quote and its page. No outside knowledge.",
+     "title": "PROMPT FOR ONE PART",
+     "nodes": [
+      "One part",
+      "5 bullets",
+      "Pages included"
+     ],
+     "caption": "An illustration",
+     "beats": [
+      "Part 3",
+      "page",
+      "outside"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Part 3 only (pages 41–58)."
+       },
+       {
+        "out": "5 bullets, each with:"
+       },
+       {
+        "out": "one quote + page number."
+       },
+       {
+        "out": "No outside knowledge."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "For the merge, give the model only your short notes, with their quotes and page numbers. Tell it to keep every page number. The final summary is then written from checked notes, not from the raw PDF, and you can still check it.",
+     "title": "THE MERGE: OUR REASONING",
+     "items": [
+      "Give it only checked notes",
+      "Keep every page number",
+      "The final copy stays checkable"
+     ],
+     "beats": [
+      "notes",
+      "page number"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "Why does it help? This is our reasoning, not a benchmark. Each part is much smaller, so the model has less to mix up, and each note is small enough for you to check.",
+     "title": "OUR REASONING",
+     "left": {
+      "title": "One big prompt",
+      "items": [
+       "Whole PDF at once",
+       "Dense pages fill the window"
+      ]
+     },
+     "right": {
+      "title": "Section by section",
+      "items": [
+       "One part per run",
+       "Small, checkable notes"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "smaller",
+      "check"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "One pitfall: a fact that crosses a boundary. A table can start in one part and end in the next. Leave a few lines of overlap, and check names and numbers after the merge.",
+     "title": "WATCH THE SEAMS",
+     "items": [
+      "Facts that span two parts",
+      "Overlap a few lines",
+      "Check names, numbers after merge"
+     ],
+     "beats": [
+      "table",
+      "overlap",
+      "numbers"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    }
+   ]
+  },
+  {
+   "title": "Step 3: check three claims",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Step three. Pick three claims from the summary. One number or date. One name or quote. And one claim that surprised you. Surprises deserve the most checking.",
+     "title": "PICK 3 CLAIMS",
+     "items": [
+      "1 number or date",
+      "1 name or quote",
+      "1 claim that surprised you"
+     ],
+     "beats": [
+      "number",
+      "name",
+      "surprised"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "To make the model self-check, use the docs' method. For each claim, find a quote that supports it. No quote means remove the claim, and mark it with empty brackets.",
+     "title": "SELF-CHECK PROMPT",
+     "nodes": [
+      "Each claim",
+      "Find a quote",
+      "No quote, remove"
+     ],
+     "caption": "Reduces errors, not all of them",
+     "beats": [
+      "quote",
+      "remove"
+     ],
+     "term": {
+      "title": "from the official guide",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "For each claim in your summary:"
+       },
+       {
+        "out": "find a direct quote that supports it."
+       },
+       {
+        "out": "No quote? Remove the claim."
+       },
+       {
+        "out": "Mark the removal with []."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Then the human part. Open the cited page, read the quote in context, and match the number or name. If one claim fails, treat the whole section as suspect and run it again.",
+     "title": "THE 3-CLAIM CHECK",
+     "nodes": [
+      "Pick 3 claims",
+      "Open the cited page",
+      "Match, or mark wrong"
+     ],
+     "caption": "One miss: re-run that section",
+     "beats": [
+      "Open",
+      "match",
+      "again"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "An assumed example. The summary says the trial lasted 12 weeks, citing page 14. You open page 14 and it says 8 weeks. That is a miss. You re-run that section, and check its other claims too.",
+     "title": "ASSUMED: ONE MISMATCH",
+     "left": {
+      "title": "The summary says",
+      "items": [
+       "12 weeks",
+       "Cites page 14"
+      ]
+     },
+     "right": {
+      "title": "Page 14 says",
+      "items": [
+       "8 weeks",
+       "Mismatch: re-run"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "12",
+      "page 14",
+      "8"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Be honest about what three checks mean. They catch obvious problems fast, and show whether the quotes are real. They can't prove the other claims are right. For a contract or a medical paper, read the key pages yourself.",
+     "title": "3 CHECKS ARE A SAMPLE, NOT PROOF",
+     "left": {
+      "title": "It tells you",
+      "items": [
+       "Obvious errors, fast",
+       "If the quotes are real"
+      ]
+     },
+     "right": {
+      "title": "It can't tell you",
+      "items": [
+       "All other claims are right",
+       "Nothing important was missed"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "real",
+      "prove"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Go deeper: lost in the middle",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Now go deeper. In 2023, Nelson Liu and colleagues published a paper called Lost in the Middle, later in the TACL journal. They measured how language models use long inputs.",
+     "tag": "PAPER · TACL 2024",
+     "text": "Models don't use long inputs robustly.",
+     "beats": [
+      "2023",
+      "TACL"
+     ],
+     "src": "https://aclanthology.org/2024.tacl-1.9/",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "The test: give the model 10, 20 or 30 documents, but only one holds the answer. Then move that document around: start, middle, end. And measure how often the answer is right.",
+     "title": "HOW THEY TESTED",
+     "nodes": [
+      "10, 20 or 30 documents",
+      "One holds the answer",
+      "Move it, measure accuracy"
+     ],
+     "caption": "Question answering, NaturalQuestions-Open",
+     "beats": [
+      "10",
+      "one",
+      "measure"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "The result: a U-shaped curve. Accuracy was highest with the answer at the start or end, and dropped in the middle. Long-context models did not escape it.",
+     "value": "U-SHAPED",
+     "label": "high at start and end, low in the middle",
+     "beats": [
+      "start",
+      "middle"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Here are real numbers from the paper, for one model, GPT-3.5-Turbo, with 20 documents. Answer in the first document: 75.8 percent correct. In the tenth: 53.8 percent.",
+     "title": "20 DOCUMENTS, ONE MODEL",
+     "left": {
+      "title": "Answer in document 1",
+      "items": [
+       "75.8% correct",
+       "The best position"
+      ]
+     },
+     "right": {
+      "title": "Answer in document 10",
+      "items": [
+       "53.8% correct",
+       "Near the middle"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "75.8",
+      "53.8"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "And here is the striking part. With no documents at all, the same model scored 56.1 percent. So with the answer in the middle, adding documents scored lower than adding none.",
+     "value": "56.1%",
+     "label": "accuracy with no documents at all",
+     "beats": [
+      "56.1",
+      "none"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Keep the scope honest. These were 2023 models, tested on question answering and a key-value lookup. Some models did the lookup perfectly. The paper doesn't say how today's models behave, or that your PDF will fail.",
+     "title": "HONEST SCOPE",
+     "left": {
+      "title": "The paper shows",
+      "items": [
+       "2023-era models",
+       "Question answering, key-value lookup"
+      ]
+     },
+     "right": {
+      "title": "It does not show",
+      "items": [
+       "How today's models behave",
+       "That your PDF will fail"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "2023",
+      "today's"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "So what do you do? Put the most important material at the start or end of your prompt. Prefer smaller parts. And test your own setup: hide one known fact in the middle of a document and see if the summary keeps it.",
+     "title": "WHAT TO DO WITH IT",
+     "items": [
+      "Key material at start or end",
+      "Prefer smaller parts",
+      "Test: hide 1 fact in the middle"
+     ],
+     "beats": [
+      "start",
+      "smaller",
+      "hide"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Anthropic also advises putting long documents on top, above your question. The question at the end can improve quality by up to 30 percent in their tests.",
+     "value": "30%",
+     "label": "up to, in Anthropic's tests, with the question at the end",
+     "beats": [
+      "30",
+      "end"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "To recap. Ask for quotes with page numbers. Summarize one section at a time. Check three claims against the source. Each step makes a mistake easier to catch, none makes it impossible. And the paper reminds us: the middle of a long input was the weakest spot in their tests.",
+     "title": "RECAP",
+     "nodes": [
+      "Quotes plus pages",
+      "One section at a time",
+      "Check 3 claims"
+     ],
+     "caption": "Then open the page yourself",
+     "beats": [
+      "quotes",
+      "section",
+      "three"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "So does a smooth summary still hold the facts? Now you can find out. Try this now: take a PDF you know well, run the quote prompt, and open three of the cited pages. If they match, trust it a little more.",
+     "title": "TRY THIS NOW",
+     "items": [
+      "Pick a PDF you know",
+      "Run the quote prompt",
+      "Open 3 cited pages",
+      "Match: trust a bit more"
+     ],
+     "beats": [
+      "PDF",
+      "three",
+      "match"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  }
+ ],
+ "format": "mini_project",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "runnable_code",
+  "decision_framework",
+  "pitfalls"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Figures marked as assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-06",
+   "claim": "Lost in the Middle: accuracy drops when relevant info is in the middle; 20 docs GPT-3.5-Turbo 75.8% (first), 53.8% (tenth), 56.1% closed-book; 2023 models"
+  },
+  {
+   "url": "https://aclanthology.org/2024.tacl-1.9/",
+   "verified": "2026-12-06",
+   "claim": "Paper published in TACL volume 12, 2024"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "Long documents on top; query at end up to 30%; quote first"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Allow I don't know; direct quotes; verify each claim with a quote; reduces, doesn't eliminate"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-06",
+   "claim": "More context isn't automatically better; context rot; 1M vs 200k; 600 vs 100 pages"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "verified": "2026-12-06",
+   "claim": "600/100 page limits; 1500-3000 text tokens per page; at most 1568 image tokens; split dense PDFs"
+  }
+ ],
+ "native_review": false
+}

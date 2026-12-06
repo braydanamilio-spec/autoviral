@@ -1,0 +1,218 @@
+{
+ "outro": {
+  "takeaway": "Smooth isn't complete.",
+  "action": "Ask for quotes with pages.",
+  "next": "Writing prompts"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 8",
+ "title": "Summarize a PDF with AI, keep the facts",
+ "steps": [
+  "PROBLEM",
+  "QUOTES",
+  "SECTIONS",
+  "CHECK"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Smooth AI summary,",
+    "but are the facts there?"
+   ],
+   "say": "Smooth AI summary, but are the facts there?",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "QUOTE",
+   "sub": "make it show exact words",
+   "say": "The fix: make it quote the exact words.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "+ PAGE",
+   "label": "every quote gets a page number",
+   "sub": "Open the page to check",
+   "say": "Add a page number to every quote.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Copy this prompt: quote, give the page, say so if there is none.",
+   "sub": "A template we wrote",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "COPY THIS PROMPT",
+   "tone": "green",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "Quote what answers, with page numbers. None? Say so.",
+    "events": [
+     {
+      "say": "Illustration: quote + page 14"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "WHY NOT PASTE IT ALL?",
+   "sub": "Position in the text matters",
+   "say": "Why not paste the whole file at once?",
+   "src": "https://arxiv.org/abs/2307.03172"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "A 2023 study: answer in document one, 75.8 percent right. In document ten, 53.8.",
+   "sub": "One model, 20 documents",
+   "src": "https://arxiv.org/abs/2307.03172",
+   "caption": "ANSWER POSITION MATTERS",
+   "tone": "yellow",
+   "visual": {
+    "kind": "bars",
+    "unit": "%",
+    "items": [
+     {
+      "label": "Doc 1",
+      "value": 75.8,
+      "color": "green"
+     },
+     {
+      "label": "Doc 10",
+      "value": 53.8,
+      "color": "red"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 STEPS",
+   "items": [
+    "Quotes plus pages",
+    "One section at a time",
+    "Check 3 claims"
+   ],
+   "sub": "Step 1",
+   "say": "One: ask for quotes with page numbers.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Two: do one section at a time, not the whole file.",
+   "sub": "An illustration",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "caption": "ONE PART PER RUN",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Part 3 only (pages 41–58)."
+     },
+     {
+      "out": "5 bullets, one quote each."
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 STEPS",
+   "items": [
+    "Quotes plus pages",
+    "One section at a time",
+    "Check 3 claims"
+   ],
+   "sub": "Step 2",
+   "say": "One section at a time keeps each note small enough to check.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 STEPS",
+   "items": [
+    "Quotes plus pages",
+    "One section at a time",
+    "Check 3 claims"
+   ],
+   "sub": "Step 3",
+   "say": "Three: pick 3 claims and check them against the source.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "Quotes plus pages",
+    "One section at a time",
+    "Check 3 claims"
+   ],
+   "sub": "Recap",
+   "say": "In short: quotes, sections, then three checks.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TRY THIS",
+   "hint": "Open 3 pages your summary cites",
+   "sub": "Next: writing prompts",
+   "say": "So a smooth summary may miss facts. Try this: open three cited pages.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "analysis"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Figures marked as assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-06",
+   "claim": "Lost in the Middle: 20 docs GPT-3.5-Turbo 75.8% first vs 53.8% tenth; 2023 models"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Quotes first; verify claims with quotes; reduces not eliminates"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "Quote relevant parts first for long documents"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "verified": "2026-12-06",
+   "claim": "Split dense PDFs into sections"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}
