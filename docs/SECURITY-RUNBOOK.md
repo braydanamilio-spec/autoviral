@@ -63,3 +63,8 @@ Weekly: Search Console alerts, Actions `security` run green. Monthly: Cloudflare
 
 ## Incident log
 - (none yet)
+
+## Known false positives of `security.yml` (checked 2026-12-06; issues #12, #13)
+The daily full run stays red until the security owner updates the workflow (hourly runs only probe uptime, so a green hourly run proves nothing about these).
+- Repo scan: `dashboard/config.js` is the Firebase **web** config (public by design); `scripts/sync.sh` matches its own scan pattern with a placeholder address. `pull_request_target` is no longer present.
+- Live: `static.cloudflareinsights.com` is our Cloudflare Web Analytics beacon (missing from ALLOW); "robots blocks whole site" matches the intentional per-bot blocks of AI training crawlers (`User-agent: *` allows the site); `/admin/` now answers with the Cloudflare Access redirect, which has no `x-robots-tag` (nothing is served without login).

@@ -11,6 +11,8 @@ DNS_ERRORS = ("Name or service not known", "nodename nor servname", "No address 
 PLACEHOLDER = re.compile(r"[$\[{<]")
 # 401/403/429/999 = bot-blocked, not broken
 SOFT = {401, 403, 405, 406, 429, 451, 999, 503}
+# RFC 2606 / 6761 reserved names: used as examples in articles, they can never resolve
+RESERVED = re.compile(r"^https?://(?:[^/?#:]*\.)?(?:example|test|invalid|localhost)(?::\d+)?(?:[/?#]|$)", re.I)
 def urls():
     seen = {}
     for lang in sorted(os.listdir(ROOT)):
@@ -23,7 +25,7 @@ def urls():
                 p = os.path.join(dp, fn)
                 for u in re.findall(r'https?://[^\s)\]>"|;]+', open(p, encoding="utf-8").read()):
                     u = u.rstrip(".,'")
-                    if not any(s in u for s in SKIP) and not PLACEHOLDER.search(u):
+                    if not any(s in u for s in SKIP) and not PLACEHOLDER.search(u) and not RESERVED.match(u):
                         seen.setdefault(u, []).append(os.path.relpath(p, ROOT))
     return seen
 def check(u):
