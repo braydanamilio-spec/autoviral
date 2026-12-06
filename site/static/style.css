@@ -596,3 +596,17 @@ header.site .wrap{background:color-mix(in srgb,var(--s1) 88%,transparent);backdr
 :root[data-theme=light] .bnav{background:color-mix(in srgb,var(--s1) 94%,transparent)}
 @media(min-width:641px) and (max-width:960px){nav.main{order:9;width:100%;margin:0;justify-content:center}.themebtn{margin-inline-start:auto}}
 .block .shead>a{display:inline-flex;align-items:center;min-height:44px}.block .shead{align-items:center;margin-bottom:var(--sp4)}
+
+/* touch targets >= 44px and readable micro-labels (live audit 2026-12-06: 198 page/viewport/theme/language loads, 0 horizontal overflow, 0 broken images) */
+html .lh,html footer.site h2,html .bnav a,html .tag,html .free,html .tool-card .free,html .adslot .adl,html .toc summary{font-size:.75rem}
+:root[data-theme=light] .pn{color:color-mix(in srgb,var(--c) 45%,var(--text))}
+@media (max-width:1024px),(pointer:coarse){
+ html .brand,html .themebtn,html .langsel summary,html .lsearch,html .lpanel li a,html .langsel ul a,html nav.main a,html .chip,html .btn,html .btn.sm,html .share .btn,html .btn.listen,html .tabs a,html .ptabs button,html .toc summary,html .smore summary,html .io-in .chip,html .dside a,html .dside button,html details>summary{min-height:44px}
+ html nav.main a{min-width:44px;justify-content:center}
+ html .toc summary,html .smore summary{display:flex;align-items:center}
+ html .themebtn{width:44px}
+ html .brand,html .langsel summary,html nav.main a,html .chip,html .btn,html .share .btn,html .tabs a,html .ptabs button{display:inline-flex;align-items:center}
+ html .lpanel li a,html .langsel ul a{display:flex;align-items:center}
+ html .langsel summary{padding-inline:14px}
+}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
