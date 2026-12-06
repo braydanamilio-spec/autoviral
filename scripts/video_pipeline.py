@@ -37,7 +37,7 @@ def signature(script):
     return h.hexdigest()[:16]
 
 
-def next_action(item, sig):
+def next_action(item, sig, sha=None):
     """"draft" | "voice" | "check" | None for one review item (None item = never seen)."""
     it = item or {}
     p = it.get("pipe") or {}
@@ -49,7 +49,9 @@ def next_action(item, sig):
     if not st:
         return "voice" if is_short(it) else "draft"        # Shorts cost ~5 runner-min: no silent draft, the POST QC is the gate
     if st == "draft_ok":
-        return "voice" if p.get("sig") == sig else "draft"   # what was screened must be what gets voiced
+        # a screened draft is voiced when the script is the one that was screened; a renderer-only change (sig) must not send every draft
+        # back to the start (that kept voices from ever starting while renderer fixes were pushed): the POST QC of the voiced render is the real gate
+        return "voice" if (p.get("sig") == sig or (sha and p.get("script_sha") == sha)) else "draft"
     if st == "infra_retry":
         return p.get("step")
     if st in ("qc_failed", "blocked") and p.get("sig") != sig:
@@ -161,7 +163,7 @@ def plan(cfg, items, reviews, now, pre=None, sig=None):
     todo = []
     for cid, slug, lang, path in videos(cfg):
         it = by.get(cid)
-        act = next_action(it or {"lang": lang}, (sig or signature)(path))
+        act = next_action(it or {"lang": lang}, (sig or signature)(path), AD.sha(path))
         if act not in ("draft", "voice") or AUTO.veto(it or {}, (reviews or {}).get(cid)):
             continue
         S = json.load(open(path, encoding="utf-8"))
@@ -324,14 +326,17 @@ def check(cfg, it, path, push):
         if rep and not draft and p["state"] != "store_pending" and not stored:
             stored = bool(artifact(p["run"], "drive-links-%s-%s" % (slug, lang), "drive-links.json")) if not is_short(it) else False
     new = transition(p, info, rep, AD.now(), cfg, stored)
-    if new == p:
+    # Scheduling (gc_release.py) downloads the render artifact and uploads it to GrabCast itself: Drive is the owner's archive copy, not a
+    # precondition. A render that passed POST QC is therefore ready for review/scheduling as soon as it exists, store_pending or not.
+    ready = new["state"] in ("done", "store_pending") and it.get("stage") in (None, "draft_silent")
+    if new == p and not ready:
         return None
-    if new["state"] == "store_pending" and it["pipe"].get("state") == "store_pending" and new.get("store_at") == it["pipe"].get("store_at"):
+    if new["state"] == "store_pending" and it["pipe"].get("state") == "store_pending" and new.get("store_at") == it["pipe"].get("store_at") and not ready:
         return None
 
     def fn(x):
         x["pipe"] = dict(new, updated=AD.now())
-        if new["state"] == "done":
+        if new["state"] in ("done", "store_pending"):
             sha = new.get("script_sha")
             x.update(stage="final_review", voiced_sha=sha, voiced_at=AD.now(), script_sha=sha, run_id=str(new["run"]),
                      run_url="https://github.com/%s/actions/runs/%s" % (AD.REPO, new["run"]), artifact=("videos-%s" % slug) if is_short(it) else "long-%s-%s" % (slug, lang))

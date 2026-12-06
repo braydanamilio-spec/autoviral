@@ -93,6 +93,12 @@ class T(unittest.TestCase):
         bad = good[:2] + [{"id": "b%d" % i, "updated": "2026-12-20T00:00:00Z", "pipe": {"state": "qc_failed", "step": "voice"}} for i in range(3)]
         self.assertEqual(V.day_limits(CFG, bad, late)["step"], 1)              # too many QC failures: one step down
 
+    def test_a_renderer_change_does_not_send_a_screened_draft_back(self):
+        it = {"stage": "draft_silent", "pipe": {"state": "draft_ok", "sig": "old", "script_sha": "s1"}}
+        self.assertEqual(V.next_action(it, "new", "s1"), "voice")               # same script, new renderer: go on to the voice
+        self.assertEqual(V.next_action(it, "new", "s2"), "draft")               # the script changed: screen again
+        self.assertEqual(V.next_action(it, "new"), "draft")
+
     def test_a_video_that_keeps_failing_waits_behind_the_others(self):
         cfg = dict(CFG, topics=["tokens", "caching"], all_topics_after=False, shorts={"enabled": False}, languages=["vi"], max_fails=3, ramp=[], max_in_flight=1)
         failing = {"id": "tokens.vi", "stage": "draft_silent", "pipe": {"state": "qc_failed", "sig": "old", "fails": 3}}
