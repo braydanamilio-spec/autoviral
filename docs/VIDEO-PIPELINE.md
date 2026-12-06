@@ -26,3 +26,5 @@ Publishing is outside this pipeline: `publish-grabcast-plan` reads `final_review
 Off switch: `enabled: false`, or `stop: true` in `config/auto_publish.json`.
 
 Triggers: a completed `auto-draft` or `render-long` run (any result) ticks the pipeline; cron 13,43 is the fallback; manual dispatch defaults to dry run. Stop it with `enabled: false` in config/video_pipeline.json. A push touching the pipeline runs tests and the plan only (dry run).
+
+Drive 429 (Lexkite d1-budget, daily quota): a render that passed POST QC becomes `store_pending`; every tick after `store_wait_hours` (3) downloads that run's `long-<slug>-<lang>` artifact and uploads it again (no re-render). Red alert only after `store_alert_hours` (26) or when the artifact expired.

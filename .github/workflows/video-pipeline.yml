@@ -25,6 +25,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       DRY: ${{ github.event_name == 'push' && 'true' || inputs.dry_run }}
       REVIEW_FIREBASE_SA: ${{ secrets.REVIEW_FIREBASE_SA }}
+      LEXKITE_DRIVE_CLI_KEY: ${{ secrets.LEXKITE_DRIVE_CLI_KEY }}   # only to store a passed render again after a Drive quota error (no re-render)
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { ref: main }

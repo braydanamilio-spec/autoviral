@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Video pipeline, one tick per schedule (docs/VIDEO-PIPELINE.md). Each video x language moves through
-  draft_running -> draft_ok -> voice_running -> done   (or qc_failed / infra_retry / blocked)
+  draft_running -> draft_ok -> voice_running -> done   (or qc_failed / infra_retry / blocked; store_pending = passed, Drive retry)
 and its whole state lives in one place: item["pipe"] in pipeline/data/review/videos.json.
 A tick never waits for a render: it reads finished runs, then starts new ones up to the limits. Publishing is not touched.
 
   video_pipeline.py                 plan only        video_pipeline.py --send --push   (CI)
 """
-import argparse, datetime, glob, hashlib, json, os, subprocess, sys, tempfile, time
+import argparse, datetime, glob, hashlib, json, os, re, subprocess, sys, tempfile, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import auto_draft as AD
 import auto_gate as AUTO
@@ -17,6 +17,7 @@ AUDIO = ("loudness", "silence", "voice_asr", "sync")            # cannot be meas
 AUDIO_CRITICAL = ("loudness", "voice missing", "ASR", "mixed true peak", "abrupt ending", "ending not verifiable")
 SCREEN, PASS = 0.92, 92
 RUNNING = ("draft_running", "voice_running")
+WATCHED = RUNNING + ("store_pending",)
 
 
 # ---------------------------------------------------------------- pure logic (tests/check_video_pipeline.py)
@@ -94,9 +95,13 @@ def transition(pipe, run, report, now, cfg, stored=True):
     if not ok:
         why = "; ".join([str(c) for c in report.get("critical", [])] + [str(f) for f in report.get("fixes", [])])
         p.update(state="qc_failed", step=step, tries=0, scores=scores, reason="POST %s: %s" % (report.get("score"), why[:400]), alert=False)
+    elif not stored:                                    # a passed video is kept; only the Drive copy is retried (never a re-render)
+        since = p.get("store_since") or now
+        p.update(state="store_pending", step=step, tries=0, scores=scores, stored=False, store_since=since,
+                 alert=hours(since, now) > cfg.get("store_alert_hours", 26),
+                 reason="passed POST QC, not on Drive yet, retrying from the render artifact: %s" % (p.get("store_note") or "see the run"))
     else:
-        p.update(state="done", step=step, tries=0, scores=scores, stored=bool(stored), alert=not stored,
-                 reason="" if stored else "passed but NOT stored on Drive: see the run")
+        p.update(state="done", step=step, tries=0, scores=scores, stored=True, alert=False, reason="")
     return p
 
 
@@ -229,17 +234,38 @@ def artifact(run, name, file):
     return json.load(open(p, encoding="utf-8")) if p else {}
 
 
+def store(run, slug, lang):
+    """(ok, note): upload the finished render's own artifact to Drive again. Never renders anything."""
+    d = tempfile.mkdtemp()
+    r = RG.gh("run", "download", str(run), "-n", "long-%s-%s" % (slug, lang), "-D", d)
+    files = sorted(f for pat in ("*.mp4", "*.srt", "*.thumb.png") for f in glob.glob(os.path.join(d, "**", pat), recursive=True))
+    if r.returncode or not files:
+        return False, "render artifact long-%s-%s is not available (expired?)" % (slug, lang)
+    r = subprocess.run([sys.executable, os.path.join(AD.ROOT, "scripts/drive_upload.py"), lang, slug, *files], capture_output=True, text=True)
+    if r.returncode == 0 and glob.glob(os.path.join(d, "**", "drive-links.json"), recursive=True):
+        return True, "stored"
+    m = re.search(r"::error[^:]*::(.*)", r.stdout or "")
+    return False, (m.group(1) if m else "upload failed")[:200]
+
+
 def check(cfg, it, path, push):
     cid, slug, lang, p = it["id"], it["slug"], it["lang"], it["pipe"]
     info = run_info(p["run"])
     draft = p["state"] == "draft_running"
     rep, stored = {}, False
+    if p["state"] == "store_pending":
+        if p.get("store_at") and hours(p["store_at"], AD.now()) < cfg.get("store_wait_hours", 3):
+            return None
+        stored, note = store(p["run"], slug, lang)
+        p = dict(p, store_at=AD.now(), store_note=note)
     if info is None or info.get("status") == "completed":
         rep = artifact(p["run"], "qc-%s-%s-%s" % ("draft" if draft else "post", slug, lang), "%s-%s.json" % ("draft" if draft else "post", cid))
-        if rep and not draft:
+        if rep and not draft and p["state"] != "store_pending" and not stored:
             stored = bool(artifact(p["run"], "drive-links-%s-%s" % (slug, lang), "drive-links.json"))
     new = transition(p, info, rep, AD.now(), cfg, stored)
     if new == p:
+        return None
+    if new["state"] == "store_pending" and it["pipe"].get("state") == "store_pending" and new.get("store_at") == it["pipe"].get("store_at"):
         return None
 
     def fn(x):
@@ -265,7 +291,7 @@ def main(argv=None):
     alerts = []
     if a.send:
         for it in [dict(x) for x in AD.load()["items"]]:
-            if (it.get("pipe") or {}).get("state") in RUNNING and it["id"] in paths:
+            if (it.get("pipe") or {}).get("state") in WATCHED and it["id"] in paths:
                 try:
                     new = check(cfg, it, paths[it["id"]], a.push)
                 except Exception as e:                  # one video's trouble never blocks the others

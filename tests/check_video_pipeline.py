@@ -64,7 +64,13 @@ class T(unittest.TestCase):
         self.assertEqual(V.transition(running("draft_running"), live, {}, NOW, CFG)["state"], "draft_running")
         p = V.transition(running("draft_running", since="2026-12-06T01:00:00Z"), live, {}, NOW, CFG)
         self.assertEqual((p["state"], p["alert"]), ("blocked", True))
-        self.assertTrue(V.transition(running("voice_running"), DONE, {"status": "pass", "score": 95}, NOW, CFG, stored=False)["alert"])
+        p = V.transition(running("voice_running"), DONE, {"status": "pass", "score": 95}, NOW, CFG, stored=False)
+        self.assertEqual((p["state"], p["alert"], p["stored"]), ("store_pending", False, False))   # kept, not re-rendered, no alert yet
+        self.assertEqual(V.next_action({"pipe": p}, "s1"), None)
+        late = V.transition(dict(p, store_since="2026-12-04T00:00:00Z"), DONE, {"status": "pass", "score": 95}, NOW, CFG, stored=False)
+        self.assertEqual((late["state"], late["alert"]), ("store_pending", True))   # still pending after a day: red
+        done = V.transition(p, DONE, {"status": "pass", "score": 95}, NOW, CFG, stored=True)
+        self.assertEqual((done["state"], done["stored"], done["alert"]), ("done", True, False))
 
     def test_limits_and_isolation(self):
         first = V.plan(CFG, [], None, NOW, pre=PRE, sig=SIG)
