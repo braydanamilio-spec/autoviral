@@ -1,0 +1,625 @@
+{
+ "outro": {
+  "takeaway": "Try first, get quizzed, explain back, space it out, check the book.",
+  "action": "Tonight, try one problem alone before asking AI.",
+  "next": "How to write a prompt"
+ },
+ "lang": "en",
+ "tts": "auto",
+ "series": "AI STEP BY STEP",
+ "ep": "LONG 13",
+ "title": "Studying with AI without cheating yourself: try first, then ask",
+ "thumb": {
+  "line1": "STUDY WITH AI:",
+  "line2": "DON'T CHEAT YOURSELF",
+  "badge": "!",
+  "tag": "TRY FIRST, THEN ASK"
+ },
+ "chapters": [
+  {
+   "title": "Intro",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Practice up 48 percent, then exam down 17. Why? Here is the study behind that, and five habits to learn with AI without cheating yourself, starting tonight.",
+     "lines": [
+      "PRACTICE UP 48%,",
+      "EXAM DOWN 17%?"
+     ],
+     "tag": "STUDYING WITH AI",
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "v": "stat",
+     "say": "That was a trial with nearly 1,000 high school math students in Turkey. The group with a plain GPT-4 chatbot scored 17 percent lower on a later exam. On that exam, nobody could use AI.",
+     "value": "17% LOWER",
+     "label": "exam grade without AI, plain chatbot group",
+     "beats": [
+      "17",
+      "exam"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "v": "compare",
+     "say": "Look at the gap between the two moments. While AI sat beside them, the plain chatbot group's practice scores rose 48 percent. Once it was taken away, exam scores fell. Help in the moment is not the same as learning.",
+     "title": "PRACTICE VS EXAM",
+     "left": {
+      "title": "While AI helps",
+      "items": [
+       "Practice scores up 48%",
+       "Answers arrive fast",
+       "AI beside you"
+      ]
+     },
+     "right": {
+      "title": "AI taken away",
+      "items": [
+       "Exam grades down 17%",
+       "Nothing left to lean on",
+       "Less learned"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "48",
+      "fell"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "v": "points",
+     "say": "So here are five habits that keep the learning with you. Try first, then ask. Have AI quiz you. Explain it back in your own words. Space your practice over days. And check answers against your textbook, under your school's rules.",
+     "title": "5 HABITS",
+     "items": [
+      "Try first, then ask",
+      "Have AI quiz you",
+      "Explain it back",
+      "Space it over days",
+      "Check the textbook"
+     ],
+     "beats": [
+      "Try",
+      "quiz",
+      "textbook"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    }
+   ]
+  },
+  {
+   "title": "What the study found",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "The authors put it plainly. Generative AI can raise performance while substantially inhibiting learning when it has no guardrails. A better answer today is not the same as learning.",
+     "tag": "KEY IDEA",
+     "text": "Better answers today are not the same as learning.",
+     "beats": [
+      "performance",
+      "learning"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "v": "flow",
+     "say": "The trial had three groups. One used only course books and notes. One got a plain chatbot built on GPT-4. And one got a tutor version, also on GPT-4, with guardrails that teachers designed.",
+     "title": "THREE GROUPS",
+     "nodes": [
+      "Books and notes only",
+      "Plain chatbot",
+      "Hint-only tutor"
+     ],
+     "caption": "Three groups, about 1,000 students",
+     "beats": [
+      "books",
+      "chatbot",
+      "tutor"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "v": "stat",
+     "say": "That tutor was given teacher-written solutions and common mistakes, and told to give hints without revealing the final answer. Practice scores rose 127 percent. On the exam, it was not statistically different from the books-only group.",
+     "value": "127%",
+     "label": "practice gain with the hint-only tutor",
+     "beats": [
+      "127",
+      "hints"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "v": "compare",
+     "say": "Put them side by side. The plain chatbot lifted practice but cost exam points. The hint tutor lifted practice even more and left the exam about level. Same model, different rules. The rules are the difference.",
+     "title": "PLAIN CHAT VS HINT TUTOR",
+     "left": {
+      "title": "Plain chatbot",
+      "items": [
+       "Practice up 48%",
+       "Exam down 17%",
+       "No guardrails"
+      ]
+     },
+     "right": {
+      "title": "Hint-only tutor",
+      "items": [
+       "Practice up 127%",
+       "Exam: no clear change",
+       "Hints, no final answer"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "chatbot",
+      "hint"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "v": "terminal",
+     "say": "You can copy the idea yourself. Tell any chatbot to act as a tutor, give one hint at a time, never the final answer, and ask you to try the next step. This is our own wording, an illustration, not the study's prompt.",
+     "title": "HINTS ONLY",
+     "nodes": [
+      "Set the role",
+      "One hint at a time",
+      "You do the step"
+     ],
+     "caption": "Our wording, not the study's",
+     "beats": [
+      "tutor",
+      "hint"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "Act as my tutor. Never give the final answer."
+       },
+       {
+        "out": "Give one hint at a time."
+       },
+       {
+        "out": "After each hint, ask me to try the next step."
+       }
+      ]
+     },
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    }
+   ]
+  },
+  {
+   "title": "Habit 1: try first",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Habit one: try first, then ask. Spend a few minutes on the problem alone, even if you are sure you will fail. Write down your best guess before you open the chat. Those few minutes are the learning.",
+     "tag": "HABIT 1: TRY FIRST",
+     "text": "Try first. Then ask.",
+     "beats": [
+      "try",
+      "guess"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "v": "stat",
+     "say": "Does a wrong guess waste time? Kornell, Klein and Rawson found it does not. When the correct answer followed an unsuccessful attempt, the benefit matched a successful attempt, as the review by Weinstein and colleagues reports.",
+     "value": "SAME BENEFIT",
+     "label": "a wrong try followed by the answer helped as much as a right one",
+     "beats": [
+      "wrong",
+      "answer"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "v": "flow",
+     "say": "So the order matters. Try alone. Write down your guess, even a wrong one. Only then ask the AI, and ask for a hint, not the whole answer.",
+     "title": "THE RIGHT ORDER",
+     "nodes": [
+      "Try alone",
+      "Write your guess",
+      "Then ask for a hint"
+     ],
+     "caption": "A wrong guess still counts",
+     "beats": [
+      "alone",
+      "hint"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "v": "terminal",
+     "say": "Here is a message you can reuse. Say what you tried, say where you got stuck, and ask for a hint. It is short to write and keeps your thinking in the loop.",
+     "title": "ASK LIKE THIS",
+     "nodes": [
+      "What I tried",
+      "Where I'm stuck",
+      "Hint, not answer"
+     ],
+     "caption": "Illustration",
+     "beats": [
+      "tried",
+      "stuck"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "I tried: factor the equation, got stuck at step 3."
+       },
+       {
+        "out": "Give me a hint, not the answer."
+       },
+       {
+        "out": "Then ask me to try step 3 again."
+       }
+      ]
+     },
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    }
+   ]
+  },
+  {
+   "title": "Habits 2 and 3: quiz and explain",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Habit two: ask AI to quiz you. The Learning Scientists describe retrieval practice as recalling what you learned without looking at your notes or book. It is harder than rereading, and that effort is what makes the memory last.",
+     "tag": "HABIT 2: QUIZ ME",
+     "text": "Do not just reread. Get quizzed.",
+     "beats": [
+      "recalling",
+      "notes"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "stat",
+     "say": "Here is a number worth knowing. In one experiment, students retrieved only 72 percent of the material. Even so, they remembered more later than a group that studied the whole thing again, seeing 100 percent.",
+     "value": "72%",
+     "label": "recalled, and still beat re-studying 100%",
+     "beats": [
+      "72",
+      "100"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "v": "terminal",
+     "say": "Use a prompt like this. Give it a topic, ask for one question at a time, and tell it to wait for your answer before it says anything. Then tell it to mark what you missed.",
+     "title": "QUIZ PROMPT",
+     "nodes": [
+      "Pick a topic",
+      "One question",
+      "Wait, then mark"
+     ],
+     "caption": "Close your notes first",
+     "beats": [
+      "question",
+      "wait"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "Quiz me on photosynthesis. One question at a time."
+       },
+       {
+        "out": "Wait for my answer before you reply."
+       },
+       {
+        "out": "Then tell me what I missed."
+       }
+      ]
+     },
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "compare",
+     "say": "Compare the two. Rereading feels smooth because the answer is right there. Recall feels hard because you must produce it. According to the Learning Scientists, recalling makes information easier to remember later than rereading notes.",
+     "title": "REREAD VS RECALL",
+     "left": {
+      "title": "Reread your notes",
+      "items": [
+       "The answer is in sight",
+       "Feels smooth",
+       "Weaker recall later"
+      ]
+     },
+     "right": {
+      "title": "Recall it",
+      "items": [
+       "Close the notes",
+       "Write what you know",
+       "Check the book after"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "rereading",
+      "Recall"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "quote",
+     "say": "Habit three: explain it back, as if you were the teacher. UNC's Learning Center says saying the material aloud points out where you are confused. You can also write it down, or sketch it from memory.",
+     "tag": "HABIT 3: EXPLAIN BACK",
+     "text": "Explain it in your own words.",
+     "beats": [
+      "teacher",
+      "write"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "flow",
+     "say": "Then give your explanation to the AI as a draft. Ask it to mark what is wrong or missing, and tell it not to rewrite your text. You fix the gaps and explain again.",
+     "title": "FIND YOUR GAPS",
+     "nodes": [
+      "Explain from memory",
+      "AI marks the gaps",
+      "Fix and explain again"
+     ],
+     "caption": "Do not let it rewrite your text",
+     "beats": [
+      "draft",
+      "gaps"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    }
+   ]
+  },
+  {
+   "title": "Go deeper: spacing and feedback",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Now the expert layer. Ebbinghaus, in 1885, spread repetitions over 3 days. Compared with relearning in one day, it nearly halved the repetitions needed to relearn a list of 12 syllables.",
+     "value": "3 DAYS",
+     "label": "spread out: nearly half the repetitions to relearn",
+     "beats": [
+      "3",
+      "halved"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Spacing means spreading out study. Cepeda and colleagues' review found a clear benefit in every study with a retention interval longer than a month. The best gap depends on when you need to remember, so this plan is only a starting point.",
+     "title": "HABIT 4: SPACE IT",
+     "nodes": [
+      "Day 1: learn it",
+      "Day 3: recall it",
+      "Next week: recall again"
+     ],
+     "caption": "Our sample plan; the best gap depends on how long you must remember",
+     "beats": [
+      "spreading",
+      "month"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Why do students still cram? Because it works for passing a test tomorrow. Spacing feels harder, which the authors call a desirable difficulty, so you may feel less sure while you are actually building memory.",
+     "title": "CRAM VS SPACE",
+     "left": {
+      "title": "Cramming",
+      "items": [
+       "Works for tomorrow",
+       "Feels confident",
+       "Weaker months later"
+      ]
+     },
+     "right": {
+      "title": "Spacing",
+      "items": [
+       "Feels harder",
+       "A desirable difficulty",
+       "Stronger after a month"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "cram",
+      "harder"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "One more catch. Very low success without feedback is unlikely to help. When you miss a lot, feedback helps. So after every quiz, open your textbook or notes and check each answer, not only the ones that felt wrong.",
+     "title": "WHY FEEDBACK MATTERS",
+     "items": [
+      "Too hard, no feedback: little help",
+      "Feedback helps when you miss a lot",
+      "Your textbook is the feedback"
+     ],
+     "beats": [
+      "feedback",
+      "textbook"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Be honest about the limits. The study covers one subject at one school in Turkey, in the fall of 2023, when generative AI was very new, and it measured only short term results. It does not prove every AI tool harms learning.",
+     "tag": "HONEST LIMITS",
+     "text": "One school, one subject, short term.",
+     "beats": [
+      "one",
+      "short term"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Habit 5: check and follow the rules",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Habit five: check answers against your textbook. If the AI and the book disagree, do not pick the one you like. Look up the page, ask your teacher, and write down which one was right.",
+     "tag": "HABIT 5: CHECK",
+     "text": "When AI and the book disagree, check.",
+     "beats": [
+      "book",
+      "teacher"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "v": "flow",
+     "say": "Make it a routine. Take the answer, open the textbook, find the page, and compare. If they match, good. If not, you just found the exact thing worth learning. Take it to your teacher.",
+     "title": "CHECK IT",
+     "nodes": [
+      "AI gives an answer",
+      "Open the textbook",
+      "Match, or ask the teacher"
+     ],
+     "caption": "The book is your answer key",
+     "beats": [
+      "textbook",
+      "compare"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "v": "stat",
+     "say": "What about rules? In a UNESCO survey of more than 450 schools and universities, fewer than 10 percent had institutional policies or formal guidance on generative AI. So your school's rule may be new, unwritten, or changing.",
+     "value": "UNDER 10%",
+     "label": "of 450+ schools had formal AI guidance (UNESCO survey)",
+     "beats": [
+      "450",
+      "10"
+     ],
+     "src": "https://www.unesco.org/en/articles/unesco-governments-must-quickly-regulate-generative-ai-schools"
+    },
+    {
+     "v": "points",
+     "say": "So ask before you use AI on graded work. Is it allowed on this task? How should you say you used it? And is it fine for hints, or for answers? Follow what your school says.",
+     "title": "ASK YOUR TEACHER",
+     "items": [
+      "Is AI allowed on this task?",
+      "How do I say I used it?",
+      "Hints or answers: which is OK?"
+     ],
+     "beats": [
+      "allowed",
+      "hints"
+     ],
+     "src": "https://www.unesco.org/en/articles/unesco-governments-must-quickly-regulate-generative-ai-schools"
+    },
+    {
+     "v": "compare",
+     "say": "Here is the whole video in one picture. On one side, you paste the problem, copy the answer, and skip the struggle. On the other, you try first, ask for hints, get quizzed, and explain it back. Same tool, opposite result.",
+     "title": "TWO WAYS TO USE AI",
+     "left": {
+      "title": "Cheating yourself",
+      "items": [
+       "Paste the whole problem",
+       "Copy the answer",
+       "Skip the struggle"
+      ]
+     },
+     "right": {
+      "title": "Learning",
+      "items": [
+       "Try first",
+       "Ask for hints",
+       "Get quizzed, explain"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "paste",
+      "try first"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Recap. Try first, then ask. Have AI quiz you. Explain it back and let it mark the gaps. Space it over days. And check the textbook, following your school's rules.",
+     "title": "5 HABITS",
+     "items": [
+      "Try first, then ask",
+      "Have AI quiz you",
+      "Explain it back",
+      "Space it over days",
+      "Check the textbook"
+     ],
+     "beats": [
+      "Try",
+      "quiz",
+      "textbook"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "title",
+     "say": "So, practice up 48 percent and exam down 17? Not if you try first. Use AI for hints, quizzes, and gaps, and keep the thinking yours. Try one problem tonight.",
+     "lines": [
+      "PRACTICE UP,",
+      "EXAM UP TOO."
+     ],
+     "tag": "TRY FIRST, THEN ASK",
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    }
+   ]
+  }
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "analysis",
+  "runnable_code",
+  "decision_framework",
+  "pitfalls",
+  "comparison_table"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Figures marked as assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
+   "verified": "2026-12-06",
+   "claim": "Randomized trial, nearly 1,000 students: plain chatbot +48% practice, -17% exam; hint tutor +127%, exam not different; stated limits"
+  },
+  {
+   "url": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "verified": "2026-12-06",
+   "claim": "Spacing (Ebbinghaus, Cepeda), retrieval (72%), a failed try still helps, feedback, cramming feels easier"
+  },
+  {
+   "url": "https://www.unesco.org/en/articles/unesco-governments-must-quickly-regulate-generative-ai-schools",
+   "verified": "2026-12-06",
+   "claim": "UNESCO survey: under 10% of 450+ schools had institutional policies or formal guidance on generative AI"
+  },
+  {
+   "url": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+   "verified": "2026-12-06",
+   "claim": "Space study over days (six days beat one 3-hour session), self-test, explain aloud"
+  },
+  {
+   "url": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "verified": "2026-12-06",
+   "claim": "Retrieval is recall without looking; write, sketch, concept maps; check against the book afterward"
+  }
+ ],
+ "native_review": false
+}

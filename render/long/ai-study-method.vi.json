@@ -1,0 +1,625 @@
+{
+ "outro": {
+  "takeaway": "Thử trước, bị hỏi, giải thích lại, chia ra nhiều ngày, đối chiếu sách.",
+  "action": "Tối nay thử một bài một mình trước khi hỏi AI.",
+  "next": "Cách viết lời nhắc cho AI"
+ },
+ "lang": "vi",
+ "tts": "auto",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "DÀI 13",
+ "title": "Học cùng AI mà không tự lừa mình: thử trước, rồi hỏi",
+ "thumb": {
+  "line1": "HỌC CÙNG AI:",
+  "line2": "ĐỪNG TỰ LỪA MÌNH",
+  "badge": "!",
+  "tag": "THỬ TRƯỚC, RỒI HỎI"
+ },
+ "chapters": [
+  {
+   "title": "Giới thiệu",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Luyện tập tăng 48 phần trăm, rồi điểm thi giảm 17. Vì sao? Đây là nghiên cứu đứng sau chuyện đó, và năm thói quen để học cùng AI mà không tự lừa mình.",
+     "lines": [
+      "LUYỆN TẬP +48%,",
+      "ĐIỂM THI -17%?"
+     ],
+     "tag": "HỌC CÙNG AI",
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "v": "stat",
+     "say": "Đó là thử nghiệm với gần 1.000 học sinh trung học ở Thổ Nhĩ Kỳ. Nhóm dùng chatbot GPT-4 thông thường thi thấp hơn 17 phần trăm. Ở bài thi đó, không ai được dùng AI.",
+     "value": "THẤP HƠN 17%",
+     "label": "điểm thi không có AI, nhóm chatbot thông thường",
+     "beats": [
+      "17",
+      "thi"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "v": "compare",
+     "say": "Hãy nhìn khoảng cách giữa hai thời điểm. Khi AI ngồi cạnh, điểm luyện tập của nhóm chatbot thông thường tăng 48 phần trăm. Khi AI bị lấy đi, điểm thi giảm. Được giúp lúc đó không phải là đã học được.",
+     "title": "LUYỆN TẬP VÀ THI",
+     "left": {
+      "title": "Khi có AI giúp",
+      "items": [
+       "Điểm luyện tập tăng 48%",
+       "Câu trả lời đến nhanh",
+       "AI ngồi cạnh bạn"
+      ]
+     },
+     "right": {
+      "title": "Khi AI bị lấy đi",
+      "items": [
+       "Điểm thi giảm 17%",
+       "Không còn gì để tựa",
+       "Học được ít hơn"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "48",
+      "giảm"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "v": "points",
+     "say": "Vậy đây là năm thói quen giữ việc học lại cho bạn. Tự thử trước rồi mới hỏi. Nhờ AI hỏi bài bạn. Giải thích lại bằng lời mình. Chia việc ôn ra nhiều ngày. Và đối chiếu đáp án với sách giáo khoa, theo luật của trường.",
+     "title": "5 THÓI QUEN",
+     "items": [
+      "Tự thử trước, rồi hỏi",
+      "Nhờ AI hỏi bài bạn",
+      "Giải thích lại",
+      "Chia ra nhiều ngày",
+      "Đối chiếu sách giáo khoa"
+     ],
+     "beats": [
+      "thử",
+      "hỏi bài",
+      "sách"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    }
+   ]
+  },
+  {
+   "title": "Nghiên cứu cho thấy gì",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Các tác giả nói rất rõ. Khi không có rào chắn, AI tạo sinh có thể nâng thành tích nhưng làm việc học bị cản trở đáng kể. Câu trả lời tốt hơn hôm nay chưa phải là đã học.",
+     "tag": "Ý CHÍNH",
+     "text": "Câu trả lời tốt hơn hôm nay chưa phải là đã học.",
+     "beats": [
+      "thành tích",
+      "học"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "v": "flow",
+     "say": "Thử nghiệm có ba nhóm. Một nhóm chỉ dùng sách và vở. Một nhóm có chatbot thông thường chạy bằng GPT-4. Nhóm còn lại có gia sư cũng chạy GPT-4, nhưng với rào chắn do giáo viên thiết kế.",
+     "title": "BA NHÓM",
+     "nodes": [
+      "Chỉ sách và vở",
+      "Chatbot thông thường",
+      "Gia sư chỉ gợi ý"
+     ],
+     "caption": "Ba nhóm, khoảng 1.000 học sinh",
+     "beats": [
+      "sách",
+      "chatbot",
+      "gia sư"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "v": "stat",
+     "say": "Gia sư ấy được đưa lời giải của giáo viên và các lỗi học sinh hay mắc, và được dặn chỉ gợi ý, không nói đáp án cuối. Điểm luyện tập tăng 127 phần trăm. Ở bài thi, kết quả không khác nhóm chỉ dùng sách về mặt thống kê.",
+     "value": "127%",
+     "label": "điểm luyện tập tăng với gia sư chỉ gợi ý",
+     "beats": [
+      "127",
+      "gợi ý"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "v": "compare",
+     "say": "Đặt cạnh nhau. Chatbot thông thường nâng điểm luyện tập nhưng làm mất điểm thi. Gia sư gợi ý nâng điểm luyện tập còn nhiều hơn và giữ điểm thi ngang bằng. Cùng một mô hình, khác luật chơi. Luật chơi tạo ra khác biệt.",
+     "title": "CHATBOT VÀ GIA SƯ GỢI Ý",
+     "left": {
+      "title": "Chatbot thông thường",
+      "items": [
+       "Luyện tập tăng 48%",
+       "Điểm thi giảm 17%",
+       "Không có rào chắn"
+      ]
+     },
+     "right": {
+      "title": "Gia sư chỉ gợi ý",
+      "items": [
+       "Luyện tập tăng 127%",
+       "Điểm thi không đổi rõ",
+       "Gợi ý, không nói đáp án"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "chatbot",
+      "gợi ý"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "v": "terminal",
+     "say": "Bạn tự làm được ý tưởng này. Bảo chatbot đóng vai gia sư, mỗi lần một gợi ý, không bao giờ nói đáp án cuối, và bảo bạn tự làm bước tiếp theo. Đây là câu của chúng tôi, để minh họa, không phải câu lệnh của nghiên cứu.",
+     "title": "CHỈ GỢI Ý",
+     "nodes": [
+      "Đặt vai trò",
+      "Mỗi lần một gợi ý",
+      "Bạn tự làm bước"
+     ],
+     "caption": "Câu của chúng tôi, không phải của nghiên cứu",
+     "beats": [
+      "gia sư",
+      "gợi ý"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "Hãy làm gia sư của tôi. Đừng nói đáp án cuối."
+       },
+       {
+        "out": "Mỗi lần chỉ một gợi ý."
+       },
+       {
+        "out": "Sau mỗi gợi ý, bảo tôi tự làm bước tiếp theo."
+       }
+      ]
+     },
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    }
+   ]
+  },
+  {
+   "title": "Thói quen 1: tự thử trước",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Thói quen một: tự thử trước, rồi mới hỏi. Hãy dành vài phút cho bài toán một mình, kể cả khi bạn chắc là sẽ sai. Viết ra phỏng đoán tốt nhất trước khi mở khung chat. Vài phút đó chính là việc học.",
+     "tag": "THÓI QUEN 1: THỬ TRƯỚC",
+     "text": "Thử trước. Rồi mới hỏi.",
+     "beats": [
+      "thử",
+      "phỏng đoán"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "v": "stat",
+     "say": "Đoán sai có phí công không? Một nghiên cứu thấy là không. Khi đáp án đúng đến sau một lần thử thất bại, lợi ích bằng một lần thử thành công, theo một bài tổng quan.",
+     "value": "LỢI ÍCH NGANG NHAU",
+     "label": "thử sai rồi xem đáp án có ích bằng thử đúng",
+     "beats": [
+      "sai",
+      "đáp án"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "v": "flow",
+     "say": "Vậy thứ tự rất quan trọng. Tự thử một mình. Viết ra phỏng đoán, kể cả đoán sai. Chỉ sau đó mới hỏi AI, và hãy xin một gợi ý, đừng xin cả đáp án.",
+     "title": "THỨ TỰ ĐÚNG",
+     "nodes": [
+      "Tự thử một mình",
+      "Viết ra phỏng đoán",
+      "Rồi xin gợi ý"
+     ],
+     "caption": "Đoán sai vẫn có giá trị",
+     "beats": [
+      "một mình",
+      "gợi ý"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "v": "terminal",
+     "say": "Đây là tin nhắn bạn dùng lại được. Nói bạn đã thử gì, nói bạn kẹt ở đâu, và xin một gợi ý. Viết rất ngắn mà giữ được suy nghĩ của bạn trong cuộc trò chuyện.",
+     "title": "HỎI NHƯ THẾ NÀY",
+     "nodes": [
+      "Tôi đã thử gì",
+      "Tôi kẹt ở đâu",
+      "Gợi ý, không đáp án"
+     ],
+     "caption": "Ví dụ minh họa",
+     "beats": [
+      "thử",
+      "kẹt"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "Tôi đã thử: phân tích phương trình, kẹt ở bước 3."
+       },
+       {
+        "out": "Cho tôi một gợi ý, đừng nói đáp án."
+       },
+       {
+        "out": "Rồi bảo tôi làm lại bước 3."
+       }
+      ]
+     },
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    }
+   ]
+  },
+  {
+   "title": "Thói quen 2 và 3: bị hỏi, giải thích",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Thói quen hai: nhờ AI hỏi bài bạn. Các nhà nghiên cứu cách học mô tả việc tự nhớ lại là gợi lại điều đã học mà không nhìn vở hay sách. Việc này khó hơn đọc lại, và chính sự vất vả ấy làm trí nhớ bền.",
+     "tag": "THÓI QUEN 2: HỎI BÀI",
+     "text": "Đừng chỉ đọc lại. Hãy để AI hỏi bạn.",
+     "beats": [
+      "nhớ lại",
+      "vở"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "stat",
+     "say": "Đây là một con số đáng nhớ. Trong một thí nghiệm, học sinh chỉ nhớ lại được 72 phần trăm nội dung. Dù vậy, về sau họ nhớ tốt hơn nhóm học lại toàn bộ, nhóm đã thấy 100 phần trăm.",
+     "value": "72%",
+     "label": "nhớ lại được, vẫn hơn nhóm học lại 100%",
+     "beats": [
+      "72",
+      "100"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "v": "terminal",
+     "say": "Hãy dùng câu lệnh như thế này. Đưa một chủ đề, bảo hỏi từng câu một, và dặn đợi câu trả lời của bạn rồi mới nói gì. Sau đó bảo nó đánh dấu những chỗ bạn sót.",
+     "title": "CÂU LỆNH HỎI BÀI",
+     "nodes": [
+      "Chọn chủ đề",
+      "Một câu hỏi",
+      "Đợi rồi chấm"
+     ],
+     "caption": "Gấp vở lại trước",
+     "beats": [
+      "câu",
+      "đợi"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "Hỏi tôi về quang hợp. Mỗi lần một câu."
+       },
+       {
+        "out": "Đợi tôi trả lời rồi mới nói."
+       },
+       {
+        "out": "Sau đó cho tôi biết tôi sót gì."
+       }
+      ]
+     },
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "compare",
+     "say": "So sánh hai cách. Đọc lại thấy trơn tru vì đáp án nằm ngay đó. Nhớ lại thấy khó vì bạn phải tự tạo ra. Theo các nhà nghiên cứu cách học, nhớ lại giúp thông tin dễ nhớ về sau hơn so với đọc lại vở.",
+     "title": "ĐỌC LẠI VÀ NHỚ LẠI",
+     "left": {
+      "title": "Đọc lại ghi chép",
+      "items": [
+       "Đáp án ngay trước mắt",
+       "Thấy trơn tru",
+       "Về sau nhớ yếu hơn"
+      ]
+     },
+     "right": {
+      "title": "Tự nhớ lại",
+      "items": [
+       "Gấp vở lại",
+       "Viết ra điều bạn biết",
+       "Mở sách đối chiếu sau"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "đọc lại",
+      "nhớ lại"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "quote",
+     "say": "Thói quen ba: giải thích lại như thể bạn là giáo viên. Trung tâm học tập của UNC nói rằng nói to nội dung sẽ chỉ ra chỗ bạn còn lẫn. Bạn cũng có thể viết ra hoặc vẽ phác từ trí nhớ.",
+     "tag": "THÓI QUEN 3: GIẢI THÍCH LẠI",
+     "text": "Giải thích bằng lời của chính bạn.",
+     "beats": [
+      "giáo viên",
+      "viết"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "flow",
+     "say": "Sau đó đưa bài giải thích cho AI như một bản nháp. Bảo nó đánh dấu chỗ sai hoặc thiếu, và dặn đừng viết lại văn bản của bạn. Bạn sửa chỗ hổng rồi giải thích lần nữa.",
+     "title": "TÌM CHỖ HỔNG",
+     "nodes": [
+      "Giải thích từ trí nhớ",
+      "AI đánh dấu chỗ hổng",
+      "Sửa rồi giải thích lại"
+     ],
+     "caption": "Đừng để nó viết lại bài của bạn",
+     "beats": [
+      "bản nháp",
+      "hổng"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    }
+   ]
+  },
+  {
+   "title": "Đi sâu: ôn cách quãng và phản hồi",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Giờ là lớp chuyên sâu. Năm 1885, một nhà tâm lý học trải các lần lặp ra 3 ngày. So với học lại trong một ngày, số lần lặp cần để học lại danh sách 12 âm tiết gần như giảm một nửa.",
+     "value": "3 NGÀY",
+     "label": "trải ra: gần một nửa số lần lặp để học lại",
+     "beats": [
+      "3",
+      "một nửa"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Ôn cách quãng là trải việc học ra. Một tổng quan thấy lợi ích rõ trong mọi nghiên cứu có thời gian ghi nhớ trên một tháng. Khoảng cách tốt nhất tùy bạn cần nhớ bao lâu, nên kế hoạch này chỉ là điểm khởi đầu.",
+     "title": "THÓI QUEN 4: CHIA RA",
+     "nodes": [
+      "Ngày 1: học bài",
+      "Ngày 3: nhớ lại",
+      "Tuần sau: nhớ lại nữa"
+     ],
+     "caption": "Kế hoạch mẫu của chúng tôi; khoảng cách tốt nhất tùy bạn cần nhớ bao lâu",
+     "beats": [
+      "trải",
+      "tháng"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Vì sao học sinh vẫn học nhồi? Vì nó có tác dụng cho bài thi ngày mai. Học cách quãng thấy khó hơn, các tác giả gọi là khó khăn có lợi, nên bạn có thể thấy kém chắc chắn dù đang xây trí nhớ thật.",
+     "title": "HỌC NHỒI VÀ CÁCH QUÃNG",
+     "left": {
+      "title": "Học nhồi",
+      "items": [
+       "Có tác dụng cho ngày mai",
+       "Thấy tự tin",
+       "Vài tháng sau yếu hơn"
+      ]
+     },
+     "right": {
+      "title": "Cách quãng",
+      "items": [
+       "Thấy khó hơn",
+       "Khó khăn có lợi",
+       "Sau một tháng vững hơn"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "nhồi",
+      "khó hơn"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Còn một điểm nữa. Thành công rất thấp mà không có phản hồi thì khó giúp được gì. Khi bạn sai nhiều, phản hồi mới có ích. Nên sau mỗi lần bị hỏi, hãy mở sách hoặc vở và đối chiếu từng đáp án, không chỉ những câu thấy sai.",
+     "title": "VÌ SAO CẦN PHẢN HỒI",
+     "items": [
+      "Quá khó, không phản hồi: ít ích",
+      "Sai nhiều thì phản hồi có ích",
+      "Sách giáo khoa là phản hồi"
+     ],
+     "beats": [
+      "phản hồi",
+      "sách"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Hãy thành thật về giới hạn. Nghiên cứu chỉ có một môn ở một trường tại Thổ Nhĩ Kỳ, năm 2023, khi AI còn rất mới, và chỉ đo kết quả ngắn hạn. Nó không chứng minh mọi công cụ AI đều hại việc học.",
+     "tag": "GIỚI HẠN",
+     "text": "Một trường, một môn, ngắn hạn.",
+     "beats": [
+      "một",
+      "ngắn hạn"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Thói quen 5: đối chiếu và theo luật",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Thói quen năm: đối chiếu đáp án với sách giáo khoa. Nếu AI và sách khác nhau, đừng chọn cái bạn thích. Hãy tra đúng trang, hỏi giáo viên, và ghi lại cái nào đúng.",
+     "tag": "THÓI QUEN 5: ĐỐI CHIẾU",
+     "text": "AI và sách khác nhau? Hãy tra lại.",
+     "beats": [
+      "sách",
+      "giáo viên"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "v": "flow",
+     "say": "Hãy biến nó thành thói quen. Lấy câu trả lời, mở sách, tìm đúng trang và so sánh. Không khớp thì bạn vừa tìm ra điều đáng học. Hãy hỏi giáo viên.",
+     "title": "ĐỐI CHIẾU",
+     "nodes": [
+      "AI đưa câu trả lời",
+      "Mở sách giáo khoa",
+      "Khớp, hoặc hỏi giáo viên"
+     ],
+     "caption": "Sách là đáp án để so",
+     "beats": [
+      "mở sách",
+      "so sánh"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "v": "stat",
+     "say": "Còn luật thì sao? Trong khảo sát của UNESCO với hơn 450 trường học và đại học, chưa đến 10 phần trăm có chính sách hay hướng dẫn chính thức về AI tạo sinh. Nên quy định ở trường bạn có thể còn mới, chưa viết ra, hoặc đang đổi.",
+     "value": "DƯỚI 10%",
+     "label": "trong hơn 450 trường có hướng dẫn chính thức về AI (khảo sát UNESCO)",
+     "beats": [
+      "450",
+      "10"
+     ],
+     "src": "https://www.unesco.org/en/articles/unesco-governments-must-quickly-regulate-generative-ai-schools"
+    },
+    {
+     "v": "points",
+     "say": "Vì vậy hãy hỏi trước khi dùng AI cho bài chấm điểm. Bài này có được dùng không? Nên ghi rõ bạn đã dùng thế nào? Và dùng để lấy gợi ý hay lấy đáp án thì được? Hãy làm theo điều trường bạn nói.",
+     "title": "HỎI GIÁO VIÊN",
+     "items": [
+      "Bài này có được dùng AI không?",
+      "Tôi ghi đã dùng thế nào?",
+      "Gợi ý hay đáp án: cái nào được?"
+     ],
+     "beats": [
+      "bài",
+      "gợi ý"
+     ],
+     "src": "https://www.unesco.org/en/articles/unesco-governments-must-quickly-regulate-generative-ai-schools"
+    },
+    {
+     "v": "compare",
+     "say": "Đây là cả video trong một bức tranh. Một bên, bạn dán bài, chép đáp án và bỏ qua phần vật lộn. Bên kia, bạn thử trước, xin gợi ý, bị hỏi bài và giải thích lại. Cùng một công cụ, kết quả ngược nhau.",
+     "title": "HAI CÁCH DÙNG AI",
+     "left": {
+      "title": "Tự lừa mình",
+      "items": [
+       "Dán cả bài",
+       "Chép đáp án",
+       "Bỏ qua phần vật lộn"
+      ]
+     },
+     "right": {
+      "title": "Học thật",
+      "items": [
+       "Tự thử trước",
+       "Xin gợi ý",
+       "Bị hỏi và giải thích"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "dán",
+      "thử trước"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    }
+   ]
+  },
+  {
+   "title": "Tóm tắt",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Tóm tắt. Thử trước rồi mới hỏi. Nhờ AI hỏi bài bạn. Giải thích lại và để nó đánh dấu chỗ hổng. Chia ra nhiều ngày. Và đối chiếu sách giáo khoa, theo luật của trường bạn.",
+     "title": "5 THÓI QUEN",
+     "items": [
+      "Tự thử trước, rồi hỏi",
+      "Nhờ AI hỏi bài bạn",
+      "Giải thích lại",
+      "Chia ra nhiều ngày",
+      "Đối chiếu sách giáo khoa"
+     ],
+     "beats": [
+      "thử",
+      "hỏi bài",
+      "sách"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "title",
+     "say": "Vậy luyện tập tăng 48 phần trăm mà điểm thi giảm 17? Không, nếu bạn thử trước. Dùng AI để lấy gợi ý, bị hỏi bài và tìm chỗ hổng, còn suy nghĩ vẫn là của bạn. Hãy thử ngay một bài tối nay.",
+     "lines": [
+      "LUYỆN TẬP TĂNG,",
+      "ĐIỂM THI CŨNG TĂNG."
+     ],
+     "tag": "THỬ TRƯỚC, RỒI HỎI",
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    }
+   ]
+  }
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "analysis",
+  "runnable_code",
+  "decision_framework",
+  "pitfalls",
+  "comparison_table"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
+   "verified": "2026-12-06",
+   "claim": "Thử nghiệm ngẫu nhiên gần 1.000 học sinh: chatbot thông thường +48% điểm luyện tập, -17% điểm thi; gia sư gợi ý +127%, điểm thi không khác; giới hạn của nghiên cứu"
+  },
+  {
+   "url": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "verified": "2026-12-06",
+   "claim": "Ôn cách quãng (Ebbinghaus, Cepeda), nhớ lại (72%), thử sai vẫn có ích, phản hồi, học nhồi cảm thấy dễ hơn"
+  },
+  {
+   "url": "https://www.unesco.org/en/articles/unesco-governments-must-quickly-regulate-generative-ai-schools",
+   "verified": "2026-12-06",
+   "claim": "Khảo sát UNESCO: dưới 10% trong hơn 450 trường có chính sách hay hướng dẫn chính thức về AI tạo sinh"
+  },
+  {
+   "url": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+   "verified": "2026-12-06",
+   "claim": "Chia việc học ra nhiều ngày (6 ngày hơn 1 buổi 3 giờ), tự kiểm tra, giải thích thành tiếng"
+  },
+  {
+   "url": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "verified": "2026-12-06",
+   "claim": "Nhớ lại là gợi lại không nhìn vở; viết ra, vẽ, sơ đồ; đối chiếu với sách sau đó"
+  }
+ ],
+ "native_review": false
+}

@@ -1,0 +1,205 @@
+{
+ "outro": {
+  "takeaway": "Try first, then ask AI.",
+  "action": "Try one problem before asking.",
+  "next": "How to write a prompt"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 13",
+ "title": "Study with AI: try first, then ask",
+ "steps": [
+  "TRY",
+  "HINT",
+  "BOOK",
+  "RECAP"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Practice up 48%.",
+    "Exam down 17%?"
+   ],
+   "say": "Practice up 48 percent, exam down 17. Why?",
+   "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "TRY FIRST",
+   "sub": "then ask AI",
+   "say": "The fix: try first, then ask.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "17%",
+   "label": "lower exam grade, plain chatbot group",
+   "sub": "PNAS 2025 trial",
+   "say": "In one trial, plain chatbot users scored 17 percent lower on the exam.",
+   "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Write your try, say where you got stuck, ask for a hint, not the answer.",
+   "sub": "An illustration",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "caption": "TRY, THEN HINT",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "I tried step 2. Stuck at step 3."
+     },
+     {
+      "out": "Give me a hint, not the answer."
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "WRONG GUESS?",
+   "sub": "Does it still help?",
+   "say": "Does a wrong guess still help?",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "stamp",
+   "step": 2,
+   "word": "YES",
+   "sub": "if the right answer follows",
+   "say": "Yes. If the correct answer comes next, a wrong try helped as much as a right one.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 STEPS",
+   "items": [
+    "Try first",
+    "Have AI quiz you",
+    "Check the textbook"
+   ],
+   "sub": "Step 1",
+   "say": "One: try first.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 STEPS",
+   "items": [
+    "Try first",
+    "Have AI quiz you",
+    "Check the textbook"
+   ],
+   "sub": "Step 2",
+   "say": "Two: ask AI to quiz you.",
+   "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Ask it for one question at a time, and wait for you.",
+   "sub": "An illustration",
+   "src": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "caption": "QUIZ ME",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Quiz me on chapter 4. One question at a time."
+     },
+     {
+      "out": "Wait for my answer first."
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 STEPS",
+   "items": [
+    "Try first",
+    "Have AI quiz you",
+    "Check the textbook"
+   ],
+   "sub": "Step 3",
+   "say": "Three: check answers in your textbook.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "Try first, then ask",
+    "Get quizzed by AI",
+    "Check with the book"
+   ],
+   "sub": "Recap",
+   "say": "In short: try first, get quizzed, check the book.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TRY THIS",
+   "hint": "Try one problem before asking AI",
+   "sub": "Next: writing prompts",
+   "say": "So practice up 48 percent, exam down 17? Not you. Try one problem first.",
+   "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+  }
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Figures marked as assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
+   "verified": "2026-12-06",
+   "claim": "Plain chatbot group scored 17% lower on the unassisted exam"
+  },
+  {
+   "url": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "verified": "2026-12-06",
+   "claim": "A failed attempt followed by the answer helped like a successful one"
+  },
+  {
+   "url": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "verified": "2026-12-06",
+   "claim": "Retrieval: recall without looking, then check"
+  },
+  {
+   "url": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+   "verified": "2026-12-06",
+   "claim": "Quiz yourself, explain aloud, space study over days"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

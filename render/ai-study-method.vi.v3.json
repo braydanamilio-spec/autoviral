@@ -1,0 +1,205 @@
+{
+ "outro": {
+  "takeaway": "Thử trước, rồi mới hỏi AI.",
+  "action": "Tự thử một bài trước khi hỏi.",
+  "next": "Cách viết lời nhắc"
+ },
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 13",
+ "title": "Học cùng AI: thử trước, rồi hỏi",
+ "steps": [
+  "THỬ",
+  "GỢI Ý",
+  "SÁCH",
+  "TÓM TẮT"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Luyện tập +48%.",
+    "Điểm thi -17%?"
+   ],
+   "say": "Luyện tập tăng 48 phần trăm, điểm thi giảm 17. Vì sao?",
+   "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "THỬ TRƯỚC",
+   "sub": "rồi mới hỏi AI",
+   "say": "Cách sửa: thử trước, rồi mới hỏi.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "17%",
+   "label": "điểm thi thấp hơn, nhóm chatbot thông thường",
+   "sub": "thử nghiệm PNAS 2025",
+   "say": "Trong một thử nghiệm, nhóm dùng chatbot thông thường thi thấp hơn 17 phần trăm.",
+   "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Viết điều bạn đã thử, nói bạn kẹt ở đâu, xin gợi ý, đừng xin đáp án.",
+   "sub": "Ví dụ minh họa",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "caption": "THỬ RỒI XIN GỢI Ý",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Tôi thử: bước 2. Kẹt ở bước 3."
+     },
+     {
+      "out": "Cho tôi gợi ý, đừng nói đáp án."
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "ĐOÁN SAI?",
+   "sub": "Có còn ích không?",
+   "say": "Đoán sai có còn ích không?",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "stamp",
+   "step": 2,
+   "word": "CÓ",
+   "sub": "nếu sau đó có đáp án đúng",
+   "say": "Có. Mắc lỗi rồi xem đáp án đúng vẫn ích như thử đúng.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 BƯỚC",
+   "items": [
+    "Tự thử trước",
+    "Nhờ AI hỏi bài bạn",
+    "Đối chiếu sách"
+   ],
+   "sub": "Bước 1",
+   "say": "Một: tự thử trước.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 BƯỚC",
+   "items": [
+    "Tự thử trước",
+    "Nhờ AI hỏi bài bạn",
+    "Đối chiếu sách"
+   ],
+   "sub": "Bước 2",
+   "say": "Hai: nhờ AI hỏi bài bạn.",
+   "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Bảo nó hỏi từng câu một và đợi bạn trả lời.",
+   "sub": "Ví dụ minh họa",
+   "src": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "caption": "HỎI BÀI TÔI",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Hỏi tôi chương 4. Mỗi lần một câu."
+     },
+     {
+      "out": "Đợi tôi trả lời rồi mới nói."
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 BƯỚC",
+   "items": [
+    "Tự thử trước",
+    "Nhờ AI hỏi bài bạn",
+    "Đối chiếu sách"
+   ],
+   "sub": "Bước 3",
+   "say": "Ba: đối chiếu đáp án với sách giáo khoa.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "TÓM TẮT",
+   "items": [
+    "Thử trước, rồi hỏi",
+    "Để AI hỏi bài bạn",
+    "Đối chiếu với sách"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại: thử trước, bị hỏi bài, đối chiếu sách.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "LÀM NGAY",
+   "hint": "Tự thử một bài trước khi hỏi AI",
+   "sub": "Tập sau: viết lời nhắc",
+   "say": "Vậy luyện tập tăng 48 phần trăm, thi giảm 17? Không phải bạn. Hãy thử ngay một bài trước.",
+   "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+  }
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
+   "verified": "2026-12-06",
+   "claim": "Plain chatbot group scored 17% lower on the unassisted exam"
+  },
+  {
+   "url": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "verified": "2026-12-06",
+   "claim": "A failed attempt followed by the answer helped like a successful one"
+  },
+  {
+   "url": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "verified": "2026-12-06",
+   "claim": "Retrieval: recall without looking, then check"
+  },
+  {
+   "url": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+   "verified": "2026-12-06",
+   "claim": "Quiz yourself, explain aloud, space study over days"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}
