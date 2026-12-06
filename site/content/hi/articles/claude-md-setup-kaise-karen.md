@@ -48,7 +48,7 @@ For auth, see the long essay below.
 | --- | --- | --- |
 | "It uses TypeScript and React and a Node backend." | Claude यह कोड से पढ़ सकता है | context खर्च होता है, जानकारी नहीं बढ़ती |
 | "Write good code and be careful." | जाँचा नहीं जा सकता | कोई भी, Claude भी, नहीं बता सकता कि इसका पालन हुआ या नहीं |
-| हर फ़ाइल की सूची | रिपॉज़िटरी की नकल | पुरानी पड़ जाती है; दस्तावेज़ कहते हैं कि जो Claude खुद पढ़ सकता है उसे छोड़ दें |
+| हर फ़ाइल की सूची | रिपॉज़िटरी की नकल | पुरानी पड़ जाती है; दस्तावेज़ बताते हैं कि `/doctor` की छँटाई डायरेक्टरी लेआउट और वह अन्य सामग्री हटा देती है जिसे Claude कोडबेस से खुद निकाल सकता है |
 | "Always use tabs. Never use tabs." | विरोधाभास | दस्तावेज़ चेताते हैं कि Claude इनमें से कोई भी चुन सकता है |
 | "db password is hunter2" | commit होने वाली फ़ाइल में गुप्त जानकारी | version control में पहुँच जाती है; environment variables या permission rules इस्तेमाल करें |
 | "Please don't touch the generated folder!!!" | सख़्त नियम को सादे पाठ में लिखना | दस्तावेज़ CLAUDE.md को context मानते हैं, लागू करने का साधन नहीं |

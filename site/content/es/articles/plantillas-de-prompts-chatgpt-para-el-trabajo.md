@@ -25,7 +25,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 ## Cómo leer el catálogo
 
-Todas las plantillas siguen cinco huecos: situación, tarea, contexto, restricciones y formato de salida. Los corchetes son tus espacios en blanco. Las guías de los proveedores, de [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) y [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview), dan el mismo consejo básico: sé claro y específico, aporta contexto, di qué formato quieres e itera. Una plantilla lo lleva incorporado. Para el oficio en un sentido más amplio, consulta la guía de ingeniería de prompts y el [artículo de prompts para principiantes](@guide:prompts).
+Todas las plantillas siguen cinco huecos: situación, tarea, contexto, restricciones y formato de salida. Los corchetes son tus espacios en blanco. Las guías de los proveedores, de [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) y [Google](https://aistudio.google.com/docs/prompting-strategies), dan el mismo consejo básico: sé claro y específico, aporta contexto, di qué formato quieres e itera. Una plantilla lo lleva incorporado. Para el oficio en un sentido más amplio, consulta la guía de ingeniería de prompts y el [artículo de prompts para principiantes](@guide:prompts).
 
 El marco genérico del que salen las ocho de abajo:
 

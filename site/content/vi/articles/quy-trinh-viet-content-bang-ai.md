@@ -9,7 +9,7 @@ category: workflows
 tags: viết content|quy trình AI|kiểm chứng
 tagkeys: content-writing|ai-workflow|fact-check
 flow: Chốt góc nhìn>Lập dàn ý>AI viết nháp>Kiểm chứng từng ý>Biên tập giọng riêng
-glance: Số bước=7 bước|Ai chịu trách nhiệm=Người viết, không phải AI|Điểm then chốt=Kiểm chứng trước khi đăng
+glance: Số bước=5 bước|Ai chịu trách nhiệm=Người viết, không phải AI|Điểm then chốt=Kiểm chứng trước khi đăng
 anchors: quy trình viết content bằng AI|viết content bằng AI|viết bài bằng AI|quy trình viết bài với AI
 sources: Google Search - Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content;;Google - Creating helpful, reliable, people-first content|https://developers.google.com/search/docs/fundamentals/creating-helpful-content;;US Copyright Office - Copyright and AI|https://www.copyright.gov/ai/;;OpenAI - Prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering
 related: prompts, hallucination, free-workflow, prompt-engineering-guide
@@ -22,7 +22,7 @@ opening: mistake
 
 Sai lầm phổ biến nhất khi viết content bằng AI cũng là sai lầm nhanh nhất: gõ "viết bài blog về X", dán kết quả, đổi tiêu đề rồi đăng. Trong chuỗi thao tác đó không có bước nào kiểm tra một con số, một cái tên hay một đường link. Khi một chi tiết sai, độc giả thấy trước bạn, và thứ mất đi là thứ mà mọi trang nội dung sống nhờ: lòng tin.
 
-Bài này đi theo những sai lầm mà người ta hay mắc trong **quy trình viết content bằng AI**, theo đúng thứ tự chúng xảy ra. Mỗi sai lầm có ba phần: chuyện gì xảy ra, vì sao, và cách sửa. Gộp các cách sửa lại, bạn có một quy trình bảy bước trong đó AI nháp còn bạn chịu trách nhiệm từng nhận định. Chậm hơn bấm một nút, nhưng nhanh hơn tự viết tất cả.
+Bài này đi theo những sai lầm mà người ta hay mắc trong **quy trình viết content bằng AI**, theo đúng thứ tự chúng xảy ra. Mỗi sai lầm có ba phần: chuyện gì xảy ra, vì sao, và cách sửa. Gộp các cách sửa lại, bạn có một quy trình năm bước (brief, dàn ý, nháp, kiểm chứng, biên tập và đăng) trong đó AI nháp còn bạn chịu trách nhiệm từng nhận định. Chậm hơn bấm một nút, nhưng nhanh hơn tự viết tất cả.
 
 Mô hình ngôn ngữ giỏi về cấu trúc, câu chữ và tốc độ. Nó yếu ở việc biết điều gì đúng, điều gì còn mới, và điều gì chính bạn đã trải qua. Nó có thể nói điều sai bằng giọng rất chắc chắn, hiện tượng được giải thích trong bài [AI bịa thông tin](@guide:hallucination). Sai lầm nào dưới đây cũng là một cách quên điều đó.
 
@@ -104,9 +104,9 @@ Dấu [CẦN NGUỒN] biến chỗ hổng của mô hình thành danh sách vi�
 
 **Chuyện gì xảy ra:** hai kiểu sai ngược nhau. Người thì giấu chuyện dùng AI vì sợ. Người thì đăng hàng chục trang mỏng vì công cụ làm quá dễ.
 
-**Vì sao:** cả hai đều bỏ qua nguồn gốc. Hướng dẫn của Google nói dùng AI tạo nội dung tự nó không vi phạm, nhưng sản xuất hàng loạt trang không thêm giá trị cho người đọc có thể vi phạm chính sách spam, và nội dung được đánh giá theo mức hữu ích, đáng tin. Hãy đọc bản hiện hành về [nội dung do AI tạo](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) và [nội dung ưu tiên người đọc](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) để biết nguyên văn.
+**Vì sao:** cả hai đều bỏ qua nguồn gốc. Hướng dẫn của Google nói AI tạo sinh có thể hữu ích, chẳng hạn khi tìm hiểu một chủ đề, nhưng sản xuất hàng loạt trang không thêm giá trị cho người dùng có thể vi phạm chính sách spam về lạm dụng nội dung quy mô lớn (scaled content abuse), và nội dung được đánh giá theo mức hữu ích, đáng tin. Hãy đọc bản hiện hành về [nội dung do AI tạo](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) và [nội dung ưu tiên người đọc](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) để biết nguyên văn.
 
-**Cách sửa:** đăng ít trang hơn nhưng có giá trị thật. Thêm một dòng ngắn về cách dùng AI nếu người đọc có lý do để thắc mắc, và đừng ghi AI là tác giả. Về quyền sở hữu, [Cơ quan Bản quyền Hoa Kỳ](https://www.copyright.gov/ai/) cho biết bản quyền cần có tác giả là con người, chỉ nhập prompt thì thường chưa đủ để được coi là tác giả, còn phần con người chỉnh sửa và chọn lọc có thể được bảo hộ. Đó là quan điểm của Hoa Kỳ, quy định ở nơi bạn làm việc có thể khác.
+**Cách sửa:** đăng ít trang hơn nhưng có giá trị thật. Thêm một dòng ngắn về cách dùng AI nếu người đọc có lý do để thắc mắc, và đừng bịa hồ sơ tác giả hay chứng chỉ. Về quyền sở hữu, [Cơ quan Bản quyền Hoa Kỳ](https://www.copyright.gov/ai/) cho biết bản quyền cần có tác giả là con người, chỉ nhập prompt thì thường chưa đủ để được coi là tác giả, còn phần sắp xếp sáng tạo hoặc chỉnh sửa kết quả do con người thực hiện có thể được bảo hộ. Đó là quan điểm của Hoa Kỳ, quy định ở nơi bạn làm việc có thể khác.
 
 ### Sai lầm 10: Dán tư liệu mật vào công cụ chưa kiểm tra
 
@@ -160,13 +160,13 @@ Mã 200 chỉ chứng minh trang tồn tại, bạn vẫn phải mở ra đọc.
 | Ví dụ và quan điểm | Không | Phải là của bạn |
 | Đọc lại lần cuối | Không | Bạn giữ nút đăng |
 
-Với chủ đề rủi ro cao như y tế, luật, tài chính thì đảo thứ tự: bạn viết ý chính trước, AI chỉ biên tập, vì không đủ kiến thức thì không kiểm chứng nổi bản nháp AI. Hai kiểu hỏng nữa từ thực tế: **lỗi thời một cách tự tin**, khi tính năng và giá được mô tả theo thời điểm huấn luyện của mô hình, và **nhạt vì đồng thuận**, bài đúng nhưng giống hệt mọi bài khác.
+Với chủ đề rủi ro cao như y tế, luật, tài chính thì đảo thứ tự: bạn viết ý chính trước, AI chỉ biên tập, vì không đủ kiến thức thì không kiểm chứng nổi bản nháp AI. Hai kiểu hỏng nữa: **lỗi thời một cách tự tin**, khi tính năng và giá được mô tả theo thời điểm huấn luyện của mô hình, và **nhạt vì đồng thuận**, bài đúng nhưng giống hệt mọi bài khác.
 
 **Khi nào lời khuyên này không áp dụng:** với ghi chú cá nhân, bản nháp nội bộ hay một bài ngắn trên mạng xã hội, sổ nhận định đầy đủ là quá nặng, chỉ cần soát tên và số rồi đăng. Với lời khuyên y tế, pháp lý, tài chính, không quy trình nào thay được việc người có chuyên môn duyệt.
 
 ## Dựng quy trình của riêng bạn
 
-Muốn có sẵn khung? Hãy tải [quy trình AI miễn phí](@res:free-workflow) và ghép bảy bước vào công cụ bạn đang dùng, thêm một cột ghi ai kiểm tra phần nào.
+Muốn có sẵn khung? Hãy tải [quy trình AI miễn phí](@res:free-workflow) và ghép năm bước vào công cụ bạn đang dùng, thêm một cột ghi ai kiểm tra phần nào.
 
 ## Tóm tắt nhanh
 

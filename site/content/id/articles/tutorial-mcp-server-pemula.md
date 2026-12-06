@@ -21,7 +21,7 @@ verified: 2026-12-02
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Diparafrasekan dari dokumentasi resmi: MCP, Model Context Protocol, adalah standar terbuka untuk menghubungkan aplikasi AI dengan alat dan data eksternal, dan [ikhtisar arsitektur](https://modelcontextprotocol.io/docs/learn/architecture) resminya membaginya menjadi host, client, dan server. **Tutorial MCP server untuk pemula** ini adalah mini-proyek yang dibangun di atas gagasan itu. Dalam 30 sampai 60 menit Anda akan membuat satu alat hanya-baca, menghubungkannya ke aplikasi AI, dan melihat asisten memanggilnya. Jika ingin latar belakangnya dulu, baca pengantar kami tentang [apa itu MCP](@guide:mcp).
+Bisakah Anda membangun MCP server yang berfungsi dalam waktu kurang dari satu jam tanpa memberi AI sesuatu yang berbahaya untuk disentuh? Bisa, asalkan alat pertamanya hanya-baca. **Tutorial MCP server untuk pemula** ini memandu Anda membuat satu alat Python kecil, `list_tasks`, yang membaca file teks, lalu menghubungkannya ke aplikasi AI dan menunjukkan asisten memanggilnya. MCP, Model Context Protocol, adalah standar terbuka untuk menghubungkan aplikasi AI dengan alat dan data eksternal, dan [ikhtisar arsitektur](https://modelcontextprotocol.io/docs/learn/architecture) resminya membaginya menjadi host, client, dan server. Jika ingin latar belakangnya dulu, baca pengantar kami tentang [apa itu MCP](@guide:mcp).
 
 ## Yang akan Anda bangun
 

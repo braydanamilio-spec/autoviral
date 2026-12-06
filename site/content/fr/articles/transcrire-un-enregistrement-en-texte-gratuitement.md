@@ -61,7 +61,7 @@ Démonte-le pièce par pièce.
 
 **Les noms.** Un modèle ne peut que deviner l'orthographe d'un nom de personne ou de produit. Garde à côté de toi la liste des bonnes orthographes et cherche chacune.
 
-**Le locuteur.** Rien n'indique qui a dit « demande à Lan ». La même fiche du modèle précise que l'identification des locuteurs n'a pas été correctement évaluée. Ajoute les noms toi-même, et seulement quand tu en es sûr.
+**Le locuteur.** Rien n'indique qui a dit « demande à Lan ». La même fiche du modèle précise que la classification des locuteurs et la diarisation n'ont pas été évaluées de façon robuste. Ajoute les noms toi-même, et seulement quand tu en es sûr.
 
 ## Comparer les solutions gratuites
 

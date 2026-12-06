@@ -25,7 +25,7 @@ Por que você digita quase o mesmo pedido toda segunda-feira, se só mudam as an
 
 ## Como ler o catálogo
 
-Todo modelo segue cinco espaços: situação, tarefa, contexto, restrições e formato de saída. Os colchetes são as suas lacunas. Os guias dos fornecedores, da [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) e da [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview), dão o mesmo conselho básico: seja claro e específico, dê contexto, diga o formato que quer e itere. O modelo já traz isso embutido. Para o ofício de forma mais ampla, veja o guia de engenharia de prompts e o [artigo de prompts para iniciantes](@guide:prompts).
+Todo modelo segue cinco espaços: situação, tarefa, contexto, restrições e formato de saída. Os colchetes são as suas lacunas. Os guias dos fornecedores, da [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) e da [Google](https://aistudio.google.com/docs/prompting-strategies), dão o mesmo conselho básico: seja claro e específico, dê contexto, diga o formato que quer e itere. O modelo já traz isso embutido. Para o ofício de forma mais ampla, veja o guia de engenharia de prompts e o [artigo de prompts para iniciantes](@guide:prompts).
 
 A estrutura genérica da qual os oito abaixo são derivados:
 

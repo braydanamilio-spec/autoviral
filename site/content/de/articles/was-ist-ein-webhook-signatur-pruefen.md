@@ -37,7 +37,7 @@ Bei einem normalen Aufruf einer [API](@guide:what-is-api) fragt dein Programm un
 | Hauptrisiko | Unnötige Aufrufe, [Rate-Limits](@guide:rate-limit-429) | Gefälschte, doppelte oder verpasste Zustellungen |
 | So holst du auf | Nächste Abfrage | Wiederholungen des Absenders oder ein Werkzeug zur erneuten Zustellung, falls angeboten |
 
-In No-Code-Werkzeugen ist ein Webhook oft der Auslöser, der einen Workflow startet. Ist das dein Fall, beginne mit den Grundlagen der KI-Automatisierung und dem [Planer für die erste Automatisierung](@res:automation) und prüfe, welche Signaturprüfungen dein Werkzeug durchführt.
+In No-Code-Werkzeugen ist ein Webhook oft der Auslöser, der einen Workflow startet. Ist das dein Fall, beginne damit, den Automatisierungsablauf deines Werkzeugs zu verstehen, und prüfe, welche Signaturprüfungen dein Werkzeug durchführt.
 
 ## So funktioniert die Signatur
 

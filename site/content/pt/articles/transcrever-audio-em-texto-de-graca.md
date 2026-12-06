@@ -61,7 +61,7 @@ Desmonte-o peça por peça.
 
 **Os nomes.** Um modelo só pode adivinhar como se escreve o nome de uma pessoa ou de um produto. Tenha ao lado uma lista com as grafias corretas e procure cada uma.
 
-**Quem fala.** Nada mostra quem disse "pergunte à Lan". A mesma ficha do modelo diz que a identificação de falantes não foi devidamente avaliada. Adicione os nomes você mesmo, e só onde tiver certeza.
+**Quem fala.** Nada mostra quem disse "pergunte à Lan". A mesma ficha do modelo diz que a classificação de falantes e a diarização não foram avaliadas de forma robusta. Adicione os nomes você mesmo, e só onde tiver certeza.
 
 ## Compare os caminhos gratuitos
 

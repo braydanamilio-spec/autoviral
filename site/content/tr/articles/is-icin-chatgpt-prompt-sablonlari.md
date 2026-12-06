@@ -25,7 +25,7 @@ Değişen tek şey yapıştırdığınız notlarken, neden her pazartesi neredey
 
 ## Katalog nasıl okunur
 
-Her şablon beş yuvayı izler: durum, görev, bağlam, kısıtlar ve çıktı biçimi. Köşeli parantezler sizin dolduracağınız boşluklardır. [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) ve [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) rehberleri aynı temel öğüdü verir: açık ve özgül olun, bağlam verin, istediğiniz biçimi söyleyin ve yineleyerek geliştirin. Şablon bunu hazır olarak içine koyar. İşin daha geniş yanı için istem mühendisliği rehberine ve [yeni başlayanlar için istem yazısına](@guide:prompts) bakın.
+Her şablon beş yuvayı izler: durum, görev, bağlam, kısıtlar ve çıktı biçimi. Köşeli parantezler sizin dolduracağınız boşluklardır. [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) ve [Google](https://aistudio.google.com/docs/prompting-strategies) rehberleri aynı temel öğüdü verir: açık ve özgül olun, bağlam verin, istediğiniz biçimi söyleyin ve yineleyerek geliştirin. Şablon bunu hazır olarak içine koyar. İşin daha geniş yanı için istem mühendisliği rehberine ve [yeni başlayanlar için istem yazısına](@guide:prompts) bakın.
 
 Aşağıdaki sekiz şablonun kesildiği genel kalıp:
 

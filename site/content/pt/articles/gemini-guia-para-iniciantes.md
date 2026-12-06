@@ -107,7 +107,7 @@ Teste perguntando algo cuja resposta você já sabe e veja se ele admite que o a
 | --- | --- | --- |
 | Rascunhar ou reescrever um texto que você vai editar de qualquer forma | Gemini numa conta gratuita | Baixo risco, retorno rápido |
 | Seus arquivos já estão no Google Drive ou no Docs | Gemini | Menos copiar e colar |
-| Muitas fontes longas que você precisa citar com exatidão | Uma ferramenta baseada em fontes, como o Gemini Notebook (antes NotebookLM) | As respostas ficam presas ao que você enviou |
+| Muitas fontes longas que você precisa citar com exatidão | Uma ferramenta baseada em fontes, como o [Gemini Notebook](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/) (antes NotebookLM) | As respostas ficam presas ao que você enviou |
 | Dados privados ou regulados | Confira antes as regras da sua organização | Uma conta gratuita de consumidor pode não ser o lugar certo |
 
 Armadilhas: os limites variam conforme o plano e mudam, e os limites rotativos não têm números publicados, então se um trabalho longo parar no meio, espere ou divida. Resumos de PDFs digitalizados podem perder texto de digitalizações ruins, então confira três fatos por amostragem. Abra uma conversa nova para uma tarefa sem relação, para que o contexto anterior não vaze. E verifique o que sua conta salva em personalização nas configurações do Google.

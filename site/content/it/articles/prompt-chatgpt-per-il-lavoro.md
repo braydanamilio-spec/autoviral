@@ -25,7 +25,7 @@ Perché ogni lunedì riscrivi quasi la stessa richiesta, quando cambiano solo gl
 
 ## Come leggere il catalogo
 
-Ogni modello segue cinque caselle: situazione, compito, contesto, vincoli e formato di output. Le parentesi quadre sono i tuoi spazi da compilare. Le guide dei fornitori [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) e [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) danno lo stesso consiglio di base: sii chiaro e specifico, dai contesto, di' quale formato vuoi e migliora per iterazioni. Un modello lo incorpora. Per il mestiere in senso più ampio, vedi la [guida al prompt engineering](@guide:prompt-engineering-guide) e l'[articolo sul prompting per principianti](@guide:prompts).
+Ogni modello segue cinque caselle: situazione, compito, contesto, vincoli e formato di output. Le parentesi quadre sono i tuoi spazi da compilare. Le guide dei fornitori [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) e [Google](https://aistudio.google.com/docs/prompting-strategies) danno lo stesso consiglio di base: sii chiaro e specifico, dai contesto, di' quale formato vuoi e migliora per iterazioni. Un modello lo incorpora. Per il mestiere in senso più ampio, vedi la [guida al prompt engineering](@guide:prompt-engineering-guide) e l'[articolo sul prompting per principianti](@guide:prompts).
 
 La struttura generica da cui sono ritagliati gli otto qui sotto:
 

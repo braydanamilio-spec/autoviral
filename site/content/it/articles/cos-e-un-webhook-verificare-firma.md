@@ -37,7 +37,7 @@ Con una normale chiamata a un'[API](@guide:what-is-api), il tuo programma chiede
 | Rischio principale | Chiamate sprecate, [limiti di richieste](@guide:rate-limit-429) | Consegne contraffatte, ripetute o perse |
 | Come recuperi | Interrogazione successiva | Nuovi tentativi del mittente o uno strumento di riconsegna, se offerto |
 
-Negli strumenti no-code, un webhook è spesso l'attivatore che avvia un workflow. Se è il tuo caso, parti dalle basi dell'automazione con l'IA e dal [pianificatore gratuito della prima automazione](@res:automation), e controlla quali verifiche della firma esegue il tuo strumento.
+Negli strumenti no-code, un webhook è spesso l'attivatore che avvia un workflow. Se è il tuo caso, parti dal capire il flusso di automazione del tuo strumento e controlla quali verifiche della firma esegue il tuo strumento.
 
 ## Come funziona la firma
 

@@ -107,7 +107,7 @@ Yanıtını zaten bildiğiniz bir şey sorarak test edin ve dosyanın bir noktay
 | --- | --- | --- |
 | Nasılsa düzenleyeceğiniz bir metni taslaklamak ya da yeniden yazmak | Ücretsiz hesapla Gemini | Düşük risk, hızlı geri bildirim |
 | Dosyalarınız zaten Google Drive veya Docs'ta | Gemini | Daha az kopyalama |
-| Kelimesi kelimesine atıf vermeniz gereken çok sayıda uzun kaynak | Gemini Notebook (eski adıyla NotebookLM) gibi kaynağa dayalı bir araç | Yanıtlar yüklediklerinize bağlı kalır |
+| Kelimesi kelimesine atıf vermeniz gereken çok sayıda uzun kaynak | [Gemini Notebook](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/) (eski adıyla NotebookLM) gibi kaynağa dayalı bir araç | Yanıtlar yüklediklerinize bağlı kalır |
 | Özel ya da düzenlemeye tabi veri | Önce kuruluşunuzun kurallarını kontrol edin | Ücretsiz bir tüketici hesabı doğru yer olmayabilir |
 
 Tuzaklar: sınırlar plana göre farklılaşır ve değişir, dönemsel sınırların yayımlanmış sayıları yoktur; uzun bir iş yarıda kalırsa bekleyin ya da bölün. Taranmış PDF'lerin özetleri kötü taramada kaybolan metni atlayabilir; bu yüzden üç bilgiyi rastgele kontrol edin. İlgisiz bir iş için yeni sohbet açın ki önceki bağlam sızmasın. Ayrıca Google ayarlarınızda hesabınızın kişiselleştirme altında neleri kaydettiğini kontrol edin.

@@ -47,7 +47,7 @@ Rien de malveillant là-dedans. Chaque ligne a été ajoutée par quelqu'un qui 
 | --- | --- | --- |
 | « Elle utilise TypeScript, React et un backend Node. » | Claude le lit déjà dans le code | Coûte du contexte, n'apprend rien |
 | « Écris du bon code et fais attention. » | Impossible à vérifier | Personne ne peut dire si la consigne a été suivie |
-| La liste de tous les fichiers | Double le dépôt | Devient fausse vite ; la documentation conseille d'omettre ce que Claude peut lire seul |
+| La liste de tous les fichiers | Double le dépôt | Devient fausse vite ; la documentation indique que le nettoyage de `/doctor` retire les arborescences de dossiers et le contenu que Claude peut déduire du code |
 | « Toujours des tabulations. Jamais de tabulations. » | Contradiction | La documentation prévient que Claude peut choisir l'une ou l'autre |
 | « Le mot de passe est hunter2 » | Secret dans un fichier versionné | Il atterrit dans Git ; utilisez des variables d'environnement ou des permissions |
 | « Ne touche surtout pas à generated !!! » | Règle stricte écrite en texte | CLAUDE.md est du contexte, pas une règle appliquée de force |

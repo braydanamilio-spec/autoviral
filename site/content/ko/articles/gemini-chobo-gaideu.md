@@ -107,7 +107,7 @@ Google은 [Gem](https://support.google.com/gemini/answer/15146780)을 특정 용
 | --- | --- | --- |
 | 어차피 직접 손볼 글의 초안 작성이나 고쳐 쓰기 | 무료 계정의 Gemini | 위험이 낮고 반응이 빠름 |
 | 파일이 이미 Google Drive나 Docs에 있음 | Gemini | 복사할 일이 적음 |
-| 정확히 인용해야 하는 긴 자료가 많음 | Gemini Notebook(구 NotebookLM) 같은 자료 기반 도구 | 답이 올린 자료에 묶여 있음 |
+| 정확히 인용해야 하는 긴 자료가 많음 | [Gemini Notebook](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/)(구 NotebookLM) 같은 자료 기반 도구 | 답이 올린 자료에 묶여 있음 |
 | 비공개 또는 규제 대상 데이터 | 먼저 조직의 규정을 확인 | 무료 개인용 계정은 적절한 곳이 아닐 수 있음 |
 
 주의할 함정: 한도는 요금제마다 다르고 바뀌며, 기간제 사용 한도는 수치가 공개되지 않으므로 긴 작업이 중간에 멈추면 기다리거나 나누세요. 스캔한 PDF의 요약은 흐릿한 스캔에서 사라진 글자를 놓칠 수 있으니 사실 세 가지를 표본 확인하세요. 관련 없는 작업은 새 채팅에서 시작해 이전 맥락이 섞이지 않게 하세요. 그리고 Google 설정에서 계정이 개인 맞춤 설정 항목에 무엇을 저장하는지 확인하세요.

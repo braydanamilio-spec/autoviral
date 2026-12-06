@@ -78,7 +78,7 @@ Füge keine echten Kundendatensätze als Beispiele ein. Erfinde Werte mit dersel
 
 ## Schritt 3: Die Tests ausführen
 
-In der folgenden Datei ist `DRAFT` ein Muster, **das ich von Hand geschrieben habe, um eine plausible erste Antwort zu veranschaulichen**. Kein Modell hat es erzeugt, und es sagt nichts über irgendein Produkt aus. Ersetze es durch das, was dein Assistent zurückgibt. Speichere die Datei als `regex_test.py` und führe `python3 regex_test.py` aus.
+In der folgenden Datei ist `DRAFT` ein Muster, **von Hand geschrieben, um eine plausible erste Antwort zu veranschaulichen**. Kein Modell hat es erzeugt, und es sagt nichts über irgendein Produkt aus. Ersetze es durch das, was dein Assistent zurückgibt. Speichere die Datei als `regex_test.py` und führe `python3 regex_test.py` aus.
 
 ```python
 import re

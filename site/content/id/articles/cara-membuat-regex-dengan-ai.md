@@ -78,7 +78,7 @@ Jangan tempelkan record pelanggan nyata sebagai contoh. Karang nilai dengan bent
 
 ## Langkah 3: jalankan tes
 
-Dalam file di bawah, `DRAFT` adalah pola yang **saya tulis sendiri untuk menggambarkan jawaban pertama yang masuk akal**. Tidak ada model yang menghasilkannya, dan itu tidak menyatakan apa pun tentang produk mana pun. Ganti dengan apa pun yang dikembalikan asisten Anda. Simpan file sebagai `regex_test.py` dan jalankan `python3 regex_test.py`.
+Dalam file di bawah, `DRAFT` adalah pola yang **ditulis tangan untuk menggambarkan jawaban pertama yang masuk akal**. Tidak ada model yang menghasilkannya, dan itu tidak menyatakan apa pun tentang produk mana pun. Ganti dengan apa pun yang dikembalikan asisten Anda. Simpan file sebagai `regex_test.py` dan jalankan `python3 regex_test.py`.
 
 ```python
 import re

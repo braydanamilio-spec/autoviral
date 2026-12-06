@@ -48,7 +48,7 @@ Nada aqui é mal-intencionado. Cada linha foi adicionada por alguém com um bom 
 | --- | --- | --- |
 | "Usa TypeScript e React e um backend em Node." | O Claude consegue ler isso no código | Custa contexto e não acrescenta informação |
 | "Escreva bom código e tenha cuidado." | Não é verificável | Ninguém, nem o Claude, sabe dizer se foi seguida |
-| Uma lista de todos os arquivos | Duplica o repositório | Fica desatualizada; a documentação diz para omitir o que o Claude consegue ler sozinho |
+| Uma lista de todos os arquivos | Duplica o repositório | Fica desatualizada; a documentação diz que a poda do `/doctor` remove layouts de diretórios e outros conteúdos que o Claude consegue deduzir do código |
 | "Sempre use tabs. Nunca use tabs." | Contradição | A documentação avisa que o Claude pode escolher qualquer uma |
 | "A senha do banco é hunter2" | Segredo em arquivo versionado | Vai parar no controle de versão; use variáveis de ambiente ou regras de permissão |
 | "Por favor, não toque na pasta gerada!!!" | Regra rígida escrita como texto | A documentação trata o CLAUDE.md como contexto, não imposição |

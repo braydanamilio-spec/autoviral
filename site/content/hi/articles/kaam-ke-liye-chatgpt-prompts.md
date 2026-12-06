@@ -25,7 +25,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 ## सूची कैसे पढ़ें
 
-हर टेम्पलेट में पाँच खाने हैं: स्थिति, काम, संदर्भ, सीमाएँ और आउटपुट का रूप। वर्गाकार कोष्ठक आपकी खाली जगहें हैं। [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) और [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) की गाइड एक ही बुनियादी सलाह देती हैं: साफ़ और विशिष्ट रहें, संदर्भ दें, बताएँ कैसा रूप चाहिए, और बार-बार सुधारें। टेम्पलेट यह सब पहले से बाँध देता है। इस कला को विस्तार से समझने के लिए prompt engineering गाइड और [शुरुआती के लिए प्रॉम्प्ट लिखने वाला लेख](@guide:prompts) देखें।
+हर टेम्पलेट में पाँच खाने हैं: स्थिति, काम, संदर्भ, सीमाएँ और आउटपुट का रूप। वर्गाकार कोष्ठक आपकी खाली जगहें हैं। [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) और [Google](https://aistudio.google.com/docs/prompting-strategies) की गाइड एक ही बुनियादी सलाह देती हैं: साफ़ और विशिष्ट रहें, संदर्भ दें, बताएँ कैसा रूप चाहिए, और बार-बार सुधारें। टेम्पलेट यह सब पहले से बाँध देता है। इस कला को विस्तार से समझने के लिए prompt engineering गाइड और [शुरुआती के लिए प्रॉम्प्ट लिखने वाला लेख](@guide:prompts) देखें।
 
 सामान्य ढाँचा, जिससे नीचे के आठों कटे हैं:
 

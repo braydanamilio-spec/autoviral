@@ -21,7 +21,7 @@ verified: 2026-12-02
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Sinngemäß nach der offiziellen Dokumentation: MCP, das Model Context Protocol, ist ein offener Standard, um KI-Anwendungen mit externen Werkzeugen und Daten zu verbinden, und die offizielle [Architekturübersicht](https://modelcontextprotocol.io/docs/learn/architecture) teilt das in Hosts, Clients und Server auf. Dieses **MCP-Server-Tutorial für Anfänger** ist ein Mini-Projekt auf Basis dieser Idee. In 30 bis 60 Minuten baust du ein Tool, das nur liest, verbindest es mit einer KI-App und siehst zu, wie der Assistent es aufruft. Wenn du zuerst den Hintergrund möchtest, lies unsere Einführung dazu, [was MCP ist](@guide:mcp).
+Kannst du in unter einer Stunde einen funktionierenden MCP-Server bauen, ohne einer KI etwas Gefährliches in die Hand zu geben? Ja, wenn das erste Tool nur liest. Dieses **MCP-Server-Tutorial für Anfänger** führt dich durch ein kleines Python-Tool namens `list_tasks`, das eine Textdatei liest, verbindet es mit einer KI-App und zeigt, wie der Assistent es aufruft. MCP, das Model Context Protocol, ist ein offener Standard, um KI-Anwendungen mit externen Werkzeugen und Daten zu verbinden, und die offizielle [Architekturübersicht](https://modelcontextprotocol.io/docs/learn/architecture) teilt das in Hosts, Clients und Server auf. Wenn du zuerst den Hintergrund möchtest, lies unsere Einführung dazu, [was MCP ist](@guide:mcp).
 
 ## Was du baust
 

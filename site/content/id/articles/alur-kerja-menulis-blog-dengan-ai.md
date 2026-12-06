@@ -9,7 +9,7 @@ category: workflows
 tags: menulis|blogging|alur kerja
 tagkeys: writing|blogging|workflow
 flow: Brief>Outline>Draf dengan AI>Verifikasi klaim>Sunting dan terbitkan
-glance: Aturan=AI membuat draf, Anda bertanggung jawab atas setiap klaim|Langkah=Tujuh, dari brief sampai terbit|Cek utama=Verifikasi fakta dan tambahkan pengalaman
+glance: Aturan=AI membuat draf, Anda bertanggung jawab atas setiap klaim|Langkah=Lima, dari brief sampai terbit|Cek utama=Verifikasi fakta dan tambahkan pengalaman
 anchors: alur kerja menulis dengan AI|alur kerja blog dengan AI|menulis artikel blog dengan AI|workflow konten AI
 sources: Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content;;Google Search Central: Creating helpful, reliable, people-first content|https://developers.google.com/search/docs/fundamentals/creating-helpful-content;;U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering
 related: prompts, hallucination, free-workflow, safety
@@ -23,7 +23,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Kesalahan paling umum dalam artikel blog berbantuan AI juga yang paling cepat dibuat: minta "artikel blog tentang X", tempel hasilnya di bawah judul baru, lalu terbitkan. Tidak ada satu pun langkah dalam urutan itu yang memeriksa angka, nama, atau tautan. Kalau salah satunya keliru, pembaca menemukannya lebih dulu daripada Anda, dan kerusakannya menimpa satu hal yang menjadi tumpuan blog, yaitu kepercayaan.
 
-Panduan ini disusun berdasarkan kesalahan yang kami lihat dilakukan orang dalam **alur kerja menulis blog dengan AI**, sesuai urutan kejadiannya. Setiap kesalahan punya tiga bagian yang sama: apa yang terjadi, mengapa terjadi, dan solusinya. Gabungkan semua solusinya dan Anda mendapat proses tujuh langkah: AI membuat draf, dan Anda bertanggung jawab atas setiap klaim. Ini lebih lambat daripada menekan satu tombol dan lebih cepat daripada menulis semuanya sendirian.
+Panduan ini disusun berdasarkan kesalahan yang umum dilakukan orang dalam **alur kerja menulis blog dengan AI**, sesuai urutan kejadiannya. Setiap kesalahan punya tiga bagian yang sama: apa yang terjadi, mengapa terjadi, dan solusinya. Gabungkan semua solusinya dan Anda mendapat proses lima langkah (brief, outline, draf, verifikasi, sunting dan terbit): AI membuat draf, dan Anda bertanggung jawab atas setiap klaim. Ini lebih lambat daripada menekan satu tombol dan lebih cepat daripada menulis semuanya sendirian.
 
 Model bahasa pandai dalam struktur, pilihan kalimat, dan kecepatan. Ia lebih lemah dalam mengetahui apa yang benar, apa yang terbaru, dan apa yang Anda alami sendiri. Ia bisa menyatakan hal yang salah dengan yakin, kegagalan yang disebut halusinasi ([panduan halusinasi](@guide:hallucination) kami menjelaskannya). Setiap kesalahan di bawah ini adalah salah satu bentuk lupa akan hal itu.
 
@@ -105,9 +105,9 @@ Penanda `[CHECK]` mengubah celah milik model menjadi daftar tugas untuk Anda.
 
 **Yang terjadi:** dua kesalahan yang berlawanan. Seseorang menyembunyikan pemakaian AI karena takut. Orang lain menerbitkan puluhan halaman tipis karena alatnya membuat itu mudah.
 
-**Mengapa:** keduanya tidak membaca sumbernya. Panduan Google yang dipublikasikan menyatakan bahwa memakai AI generatif tidak dengan sendirinya melanggar pedomannya, tetapi memproduksi banyak halaman tanpa menambah nilai bagi pembaca bisa melanggar kebijakan spam, dan konten dinilai dari apakah ia membantu dan dapat diandalkan. Baca panduan terbaru tentang [konten AI generatif](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) dan tentang [konten yang mengutamakan manusia](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) untuk kata-kata persisnya.
+**Mengapa:** keduanya tidak membaca sumbernya. Panduan Google yang dipublikasikan menyatakan bahwa AI generatif bisa berguna, misalnya untuk meriset suatu topik, tetapi memproduksi banyak halaman tanpa menambah nilai bagi pengguna bisa melanggar kebijakan spam soal penyalahgunaan konten skala besar (scaled content abuse), dan konten dinilai dari apakah ia membantu dan dapat diandalkan. Baca panduan terbaru tentang [konten AI generatif](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) dan tentang [konten yang mengutamakan manusia](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) untuk kata-kata persisnya.
 
-**Solusi:** terbitkan lebih sedikit halaman dengan nilai nyata. Tambahkan catatan singkat dan lugas tentang bagaimana AI digunakan jika pembaca wajar akan bertanya-tanya, dan jangan mencantumkan AI sebagai penulis. Soal kepemilikan, U.S. Copyright Office menyatakan bahwa kepengarangan manusia diperlukan untuk hak cipta dan bahwa prompt saja umumnya tidak menjadikan pengguna sebagai pengarang keluaran AI, sedangkan suntingan dan pilihan buatan manusia bisa dilindungi. Aturan berbeda di tiap negara, jadi lihat [halaman AI Copyright Office](https://www.copyright.gov/ai/).
+**Solusi:** terbitkan lebih sedikit halaman dengan nilai nyata. Tambahkan catatan singkat dan lugas tentang bagaimana AI digunakan jika pembaca wajar akan bertanya-tanya, dan jangan memalsukan profil penulis atau kredensial. Soal kepemilikan, U.S. Copyright Office menyatakan bahwa kepengarangan manusia diperlukan untuk hak cipta dan bahwa prompt saja umumnya tidak menjadikan pengguna sebagai pengarang keluaran AI, sedangkan susunan kreatif atau modifikasi keluaran oleh manusia bisa dilindungi. Aturan berbeda di tiap negara, jadi lihat [halaman AI Copyright Office](https://www.copyright.gov/ai/).
 
 ### Kesalahan 10: Menempel materi rahasia ke alat yang belum diperiksa
 
@@ -152,7 +152,7 @@ Angka 200 hanya membuktikan halamannya ada. Anda tetap harus membukanya. 404 ata
 | Contoh dan pendapat | Tidak | Harus milik Anda |
 | Pembacaan akhir | Tidak | Tombol terbit adalah tanggung jawab Anda |
 
-Dua pola kegagalan lain dari praktik: **usang tapi percaya diri**, ketika fitur dan harga produk digambarkan sesuai masa pelatihan model, dan **basa-basi konsensus**, yang benar tetapi identik dengan semua artikel lain.
+Dua pola kegagalan lain: **usang tapi percaya diri**, ketika fitur dan harga produk digambarkan sesuai masa pelatihan model, dan **basa-basi konsensus**, yang benar tetapi identik dengan semua artikel lain.
 
 ### Kapan ini TIDAK berlaku
 
@@ -160,7 +160,7 @@ Untuk catatan pribadi, draf internal, atau unggahan media sosial pendek, buku ca
 
 ## Bangun alur Anda sendiri
 
-Mau struktur siap pakai? Unduh [sumber daya alur kerja](@res:free-workflow) gratis dan petakan tujuh langkah Anda ke alat yang sudah Anda pakai, dengan kolom siapa mengecek apa.
+Mau struktur siap pakai? Unduh [sumber daya alur kerja](@res:free-workflow) gratis dan petakan lima langkah Anda ke alat yang sudah Anda pakai, dengan kolom siapa mengecek apa.
 
 ## Poin penting
 
@@ -173,7 +173,7 @@ Mau struktur siap pakai? Unduh [sumber daya alur kerja](@res:free-workflow) grat
 ## Pertanyaan yang sering diajukan
 
 ### Bolehkah memakai AI untuk menulis artikel blog dan tetap mendapat peringkat di Google?
-Google menyatakan konten buatan AI tidak dengan sendirinya melanggar pedomannya, tetapi konten dinilai dari kegunaan dan keandalannya, dan memproduksi massal halaman bernilai rendah bisa melanggar kebijakan spam. Nilai orisinal dan akurasi lebih penting daripada alatnya.
+Google menyatakan AI generatif bisa berguna, tetapi konten dinilai dari kegunaan dan keandalannya, dan memproduksi massal halaman tanpa menambah nilai bisa melanggar kebijakan spam soal penyalahgunaan konten skala besar. Nilai orisinal dan akurasi lebih penting daripada alatnya.
 
 ### Haruskah saya memberi tahu pembaca bahwa saya memakai AI?
 Google menyarankan pengungkapan ketika pembaca wajar akan bertanya bagaimana konten dibuat, dan sebagian platform mewajibkannya untuk konten tertentu. Catatan singkat dan lugas adalah kebiasaan baik bila AI membentuk teks secara berarti.

@@ -104,9 +104,9 @@ Il segnaposto `[DA VERIFICARE]` trasforma i vuoti del modello in un elenco di co
 
 **Che cosa succede:** due errori opposti. C'è chi nasconde l'uso dell'IA per timore, e chi pubblica decine di pagine sottili perché lo strumento lo rende facile.
 
-**Perché:** entrambi saltano la fonte. Le indicazioni pubblicate da Google dicono che usare l'IA generativa non va contro le sue linee guida di per sé, ma che produrre molte pagine senza valore per i lettori può violare le norme antispam, e che i contenuti sono valutati in base a utilità e affidabilità. Leggi il testo aggiornato sui [contenuti generati con l'IA](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) e sui [contenuti pensati per le persone](https://developers.google.com/search/docs/fundamentals/creating-helpful-content).
+**Perché:** entrambi saltano la fonte. Le indicazioni pubblicate da Google dicono che l'IA generativa può essere utile, per esempio per documentarsi su un argomento, ma che produrre molte pagine senza valore per gli utenti può violare la norma antispam sull'abuso di contenuti su larga scala (scaled content abuse), e che i contenuti sono valutati in base a utilità e affidabilità. Leggi il testo aggiornato sui [contenuti generati con l'IA](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) e sui [contenuti pensati per le persone](https://developers.google.com/search/docs/fundamentals/creating-helpful-content).
 
-**Come si corregge:** pubblica meno pagine, ma con valore reale. Aggiungi una breve nota chiara su come hai usato l'IA se i lettori potrebbero chiederselo, e non indicare mai un'IA come autore. Sulla titolarità, l'Ufficio del copyright degli Stati Uniti ha affermato che serve un autore umano e che i soli prompt di norma non rendono l'utente autore dell'output, mentre modifiche e selezioni umane possono essere tutelate. Le regole cambiano da Paese a Paese: in Italia confrontati con la normativa sul diritto d'autore e vedi la [pagina del Copyright Office](https://www.copyright.gov/ai/) per il contesto statunitense.
+**Come si corregge:** pubblica meno pagine, ma con valore reale. Aggiungi una breve nota chiara su come hai usato l'IA se i lettori potrebbero chiederselo, e non inventare profili d'autore né credenziali. Sulla titolarità, l'Ufficio del copyright degli Stati Uniti ha affermato che serve un autore umano e che i soli prompt di norma non rendono l'utente autore dell'output, mentre l'organizzazione creativa o le modifiche umane dell'output possono essere tutelate. Le regole cambiano da Paese a Paese: in Italia confrontati con la normativa sul diritto d'autore e vedi la [pagina del Copyright Office](https://www.copyright.gov/ai/) per il contesto statunitense.
 
 ### Errore 10: incollare materiale riservato in uno strumento non verificato
 
@@ -173,7 +173,7 @@ Vuoi una struttura già pronta? Scarica il [modello gratuito di flusso di lavoro
 
 ### Posso usare l'IA per scrivere articoli di blog e posizionarmi su Google?
 
-Google dice che i contenuti generati con l'IA non sono contro le sue linee guida di per sé, ma vengono valutati per utilità e affidabilità, e produrre in serie pagine di poco valore può violare le norme antispam. Contano il valore originale e l'accuratezza più dello strumento.
+Google dice che l'IA generativa può essere utile, ma che i contenuti vengono valutati per utilità e affidabilità, e produrre in serie pagine senza valore aggiunto può violare la norma antispam sull'abuso di contenuti su larga scala. Contano il valore originale e l'accuratezza più dello strumento.
 
 ### Devo dire ai lettori che ho usato l'IA?
 

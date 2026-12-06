@@ -48,7 +48,7 @@ Aquí no hay nada malintencionado. Cada línea la añadió alguien con una buena
 | --- | --- | --- |
 | "Usa TypeScript y React y un backend en Node." | Claude puede leerlo en el código | Cuesta contexto y no aporta información |
 | "Escribe buen código y ten cuidado." | No es verificable | Nadie, ni siquiera Claude, puede saber si se cumplió |
-| Una lista con todos los archivos | Duplica el repositorio | Se queda obsoleta; la documentación dice que omitas lo que Claude puede leer por sí mismo |
+| Una lista con todos los archivos | Duplica el repositorio | Se queda obsoleta; la documentación indica que la poda de `/doctor` elimina los árboles de directorios y otro contenido que Claude puede deducir del código |
 | "Usa siempre tabuladores. Nunca uses tabuladores." | Contradicción | La documentación advierte de que Claude puede elegir cualquiera de las dos |
 | "La contraseña de la base de datos es hunter2" | Un secreto en un archivo versionado | Acaba en el control de versiones; usa variables de entorno o reglas de permisos |
 | "¡¡¡Por favor, no toques la carpeta generada!!!" | Una regla estricta escrita como texto | La documentación trata CLAUDE.md como contexto, no como imposición |

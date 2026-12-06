@@ -21,7 +21,7 @@ verified: 2026-12-02
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-공식 문서를 풀어서 말하면, MCP(Model Context Protocol)는 AI 애플리케이션을 외부 도구와 데이터에 연결하는 개방형 표준이고, 공식 [아키텍처 개요](https://modelcontextprotocol.io/docs/learn/architecture)는 이를 호스트, 클라이언트, 서버로 나눠 설명해요. 이 **초보자를 위한 MCP 서버 튜토리얼**은 그 개념을 바탕으로 한 미니 프로젝트예요. 30~60분 동안 읽기 전용 도구 하나를 만들어 AI 앱에 연결하고, 어시스턴트가 그 도구를 호출하는 모습을 지켜볼 거예요. 배경부터 알고 싶다면 [MCP란 무엇인지](@guide:mcp) 먼저 읽어 보세요.
+AI에게 위험한 것을 건드리게 하지 않고도 한 시간 안에 동작하는 MCP 서버를 만들 수 있을까요? 첫 도구가 읽기 전용이라면 가능해요. 이 **초보자를 위한 MCP 서버 튜토리얼**은 텍스트 파일을 읽는 작은 파이썬 도구 `list_tasks` 하나를 만들고, 이를 AI 앱에 연결해 어시스턴트가 호출하는 모습을 보여 줘요. MCP(Model Context Protocol)는 AI 애플리케이션을 외부 도구와 데이터에 연결하는 개방형 표준이고, 공식 [아키텍처 개요](https://modelcontextprotocol.io/docs/learn/architecture)는 이를 호스트, 클라이언트, 서버로 나눠 설명해요. 배경부터 알고 싶다면 [MCP란 무엇인지](@guide:mcp) 먼저 읽어 보세요.
 
 ## 무엇을 만드나요
 

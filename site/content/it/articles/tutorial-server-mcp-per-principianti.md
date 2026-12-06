@@ -20,7 +20,7 @@ format: mini-project
 opening: quote-from-docs
 ---
 
-Parafrasando la documentazione ufficiale: MCP, il Model Context Protocol, è uno standard aperto per collegare le applicazioni di IA a strumenti e dati esterni, e la [panoramica sull'architettura](https://modelcontextprotocol.io/docs/learn/architecture) lo divide in host, client e server. Questo **tutorial sul server MCP per principianti** è un mini-progetto costruito su quell'idea. In 30-60 minuti creerai un solo strumento in sola lettura, lo collegherai a un'app di IA e vedrai l'assistente chiamarlo. Se vuoi prima il contesto, leggi la nostra introduzione a [che cos'è MCP](@guide:mcp).
+Puoi costruire un server MCP funzionante in meno di un'ora senza dare a un'IA nulla di pericoloso da toccare? Sì, se il primo strumento è in sola lettura. Questo **tutorial sul server MCP per principianti** ti guida attraverso un piccolo strumento Python, `list_tasks`, che legge un file di testo, poi lo collega a un'app di IA e mostra l'assistente mentre lo chiama. MCP, il Model Context Protocol, è uno standard aperto per collegare le applicazioni di IA a strumenti e dati esterni, e la [panoramica sull'architettura](https://modelcontextprotocol.io/docs/learn/architecture) lo divide in host, client e server. Se vuoi prima il contesto, leggi la nostra introduzione a [che cos'è MCP](@guide:mcp).
 
 ## Che cosa costruisci
 

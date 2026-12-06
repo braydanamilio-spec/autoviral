@@ -47,7 +47,7 @@ Không dòng nào có ác ý. Mỗi dòng do ai đó thêm vào với lý do ch�
 | --- | --- | --- |
 | "Dùng TypeScript, React và backend Node." | Claude đọc được điều này từ mã | Tốn ngữ cảnh, không thêm thông tin |
 | "Viết code tốt và cẩn thận." | Không kiểm chứng được | Không ai, kể cả Claude, biết đã làm theo hay chưa |
-| Danh sách mọi tệp | Lặp lại những gì kho mã đã có | Nhanh lỗi thời; tài liệu khuyên bỏ những gì Claude tự đọc được |
+| Danh sách mọi tệp | Lặp lại những gì kho mã đã có | Nhanh lỗi thời; tài liệu nói phần cắt tỉa của `/doctor` loại bỏ cấu trúc thư mục và nội dung khác mà Claude có thể suy ra từ codebase |
 | "Luôn dùng tab. Không bao giờ dùng tab." | Mâu thuẫn | Tài liệu cảnh báo Claude có thể chọn bên nào cũng được |
 | "Mật khẩu db là hunter2" | Bí mật nằm trong tệp được commit | Lọt vào lịch sử Git; hãy dùng biến môi trường hoặc quy tắc quyền |
 | "Xin đừng đụng vào thư mục generated!!!" | Quy tắc cứng viết bằng chữ | Tài liệu coi CLAUDE.md là ngữ cảnh, không phải cưỡng chế |

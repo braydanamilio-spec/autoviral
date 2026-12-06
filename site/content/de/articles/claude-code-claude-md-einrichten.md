@@ -48,7 +48,7 @@ Nichts davon ist böswillig. Jede Zeile wurde von jemandem mit gutem Grund ergä
 | --- | --- | --- |
 | „Sie nutzt TypeScript, React und ein Node-Backend.“ | Claude kann das aus dem Code lesen | Kostet Kontext, liefert keine Information |
 | „Schreib guten Code und sei vorsichtig.“ | Nicht überprüfbar | Niemand, auch Claude nicht, kann erkennen, ob es befolgt wurde |
-| Eine Liste aller Dateien | Verdoppelt das Repository | Veraltet; laut Dokumentation lässt du weg, was Claude selbst lesen kann |
+| Eine Liste aller Dateien | Verdoppelt das Repository | Veraltet; laut Dokumentation entfernt das Trimmen von `/doctor` Verzeichnisstrukturen und anderen Inhalt, den Claude aus der Codebasis ableiten kann |
 | „Immer Tabs verwenden. Niemals Tabs verwenden.“ | Widerspruch | Die Dokumentation warnt, dass Claude eines von beiden wählen kann |
 | „Das DB-Passwort ist hunter2“ | Geheimnis in einer eingecheckten Datei | Es landet in der Versionskontrolle; nutze Umgebungsvariablen oder Berechtigungsregeln |
 | „Bitte fass den generierten Ordner nicht an!!!“ | Eine harte Regel als Text | Die Dokumentation behandelt CLAUDE.md als Kontext, nicht als Durchsetzung |

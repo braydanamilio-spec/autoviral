@@ -20,7 +20,7 @@ format: mini-project
 opening: quote-from-docs
 ---
 
-Diễn giải theo tài liệu chính thức: MCP (Model Context Protocol) là chuẩn mở để kết nối ứng dụng AI với công cụ và dữ liệu bên ngoài, và [phần tổng quan kiến trúc](https://modelcontextprotocol.io/docs/learn/architecture) chia nó thành ba vai: host, client và server. Bài này là một dự án nhỏ dựa trên ý đó. Trong 30 đến 60 phút, bạn sẽ dựng một **MCP server** có đúng một tool chỉ đọc, nối nó vào một ứng dụng AI và xem trợ lý tự gọi nó. Nếu muốn nắm khái niệm trước, hãy đọc bài [MCP là gì](@guide:mcp).
+Bạn có thể dựng một MCP server chạy được trong chưa đầy một giờ mà không để AI chạm vào thứ gì nguy hiểm không? Có, nếu tool đầu tiên chỉ đọc. Bài này hướng dẫn bạn dựng một **MCP server** nhỏ bằng Python với đúng một tool chỉ đọc, `list_tasks`, đọc một tệp văn bản, rồi nối nó vào một ứng dụng AI và xem trợ lý tự gọi nó. MCP (Model Context Protocol) là chuẩn mở để kết nối ứng dụng AI với công cụ và dữ liệu bên ngoài, và [phần tổng quan kiến trúc](https://modelcontextprotocol.io/docs/learn/architecture) chia nó thành ba vai: host, client và server. Nếu muốn nắm khái niệm trước, hãy đọc bài [MCP là gì](@guide:mcp).
 
 ## Bạn sẽ dựng gì
 

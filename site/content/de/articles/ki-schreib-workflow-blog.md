@@ -22,7 +22,7 @@ opening: mistake
 
 Der häufigste Fehler bei einem KI-gestützten Blogartikel ist zugleich der schnellste: Du bittest um „einen Blogartikel über X“, fügst das Ergebnis unter neuem Titel ein und veröffentlichst. Keine Stelle in diesem Ablauf prüft eine einzige Zahl, einen Namen oder einen Link. Stimmt einer davon nicht, findet ihn eine Leserin vor dir, und der Schaden trifft das Einzige, wovon ein Blog lebt: Vertrauen.
 
-Dieser Beitrag ist entlang der Fehler aufgebaut, die wir bei einem **KI-Schreibworkflow für Blogs** immer wieder sehen, in der Reihenfolge, in der sie passieren. Jeder hat dieselben drei Teile: was passiert, warum es passiert und die Lösung. Setzt du die Lösungen zusammen, entsteht ein Ablauf in sieben Schritten, in dem die KI entwirft und du jede Behauptung verantwortest. Das ist langsamer als ein Knopfdruck und schneller, als alles allein zu schreiben.
+Dieser Beitrag ist entlang der Fehler aufgebaut, die bei einem **KI-Schreibworkflow für Blogs** häufig passieren, in der Reihenfolge, in der sie passieren. Jeder hat dieselben drei Teile: was passiert, warum es passiert und die Lösung. Setzt du die Lösungen zusammen, entsteht ein Ablauf in fünf Schritten (Briefing, Gliederung, Entwurf, Prüfung, Überarbeitung und Veröffentlichung), in dem die KI entwirft und du jede Behauptung verantwortest. Das ist langsamer als ein Knopfdruck und schneller, als alles allein zu schreiben.
 
 Ein Sprachmodell ist gut bei Struktur, Formulierung und Tempo. Schwächer ist es bei der Frage, was wahr ist, was aktuell ist und was du selbst erlebt hast. Es kann Falsches selbstsicher behaupten, eine Fehlerart namens Halluzination, die wir im Beitrag zu [KI-Halluzinationen](@guide:hallucination) erklären. Jeder Fehler unten ist eine Spielart davon, das zu vergessen.
 
@@ -104,9 +104,9 @@ Die Markierung `[PRÜFEN]` macht die Lücken des Modells zu deiner Aufgabenliste
 
 **Was passiert:** Zwei entgegengesetzte Irrtümer. Die einen verschweigen KI-Nutzung aus Angst, die anderen veröffentlichen Dutzende dünne Seiten, weil das Werkzeug es leicht macht.
 
-**Warum:** Beide lesen die Quelle nicht. Googles Hinweise sagen, dass der Einsatz generativer KI für sich nicht gegen die Richtlinien verstößt, dass aber viele Seiten ohne Mehrwert für Leser gegen die Spam-Richtlinien verstoßen können und dass Inhalte danach beurteilt werden, ob sie hilfreich und verlässlich sind. Den genauen Wortlaut findest du in den Hinweisen zu [generativer KI](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) und zu [hilfreichen, auf Menschen ausgerichteten Inhalten](https://developers.google.com/search/docs/fundamentals/creating-helpful-content).
+**Warum:** Beide lesen die Quelle nicht. Googles Hinweise sagen, dass generative KI nützlich sein kann, etwa bei der Recherche zu einem Thema, dass aber viele Seiten ohne Mehrwert für Nutzer gegen die Spam-Richtlinie zu massenhaft erzeugten Inhalten (Scaled Content Abuse) verstoßen können und dass Inhalte danach beurteilt werden, ob sie hilfreich und verlässlich sind. Den genauen Wortlaut findest du in den Hinweisen zu [generativer KI](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) und zu [hilfreichen, auf Menschen ausgerichteten Inhalten](https://developers.google.com/search/docs/fundamentals/creating-helpful-content).
 
-**Lösung:** Veröffentliche weniger Seiten mit echtem Wert. Ergänze eine kurze, klare Notiz zur KI-Nutzung, wenn Leser sich das vernünftigerweise fragen würden, und nenne keine KI als Autorin. Zum Urheberrecht: Das US Copyright Office hat erklärt, dass für Urheberrecht menschliche Urheberschaft nötig ist und Prompts allein Nutzer im Allgemeinen nicht zu Urhebern der KI-Ausgabe machen, während menschliche Bearbeitung und Auswahl geschützt sein können. Für Deutschland und die EU gelten eigene Regeln, im Zweifel brauchst du rechtlichen Rat. Die Sicht der US-Behörde steht auf der [KI-Seite des Copyright Office](https://www.copyright.gov/ai/).
+**Lösung:** Veröffentliche weniger Seiten mit echtem Wert. Ergänze eine kurze, klare Notiz zur KI-Nutzung, wenn Leser sich das vernünftigerweise fragen würden, und erfinde keine Autorenprofile oder Qualifikationen. Zum Urheberrecht: Das US Copyright Office hat erklärt, dass für Urheberrecht menschliche Urheberschaft nötig ist und Prompts allein Nutzer im Allgemeinen nicht zu Urhebern der KI-Ausgabe machen, während menschliche schöpferische Anordnung oder Änderung der Ausgabe geschützt sein kann. Für Deutschland und die EU gelten eigene Regeln, im Zweifel brauchst du rechtlichen Rat. Die Sicht der US-Behörde steht auf der [KI-Seite des Copyright Office](https://www.copyright.gov/ai/).
 
 ### Fehler 10: Vertrauliches in ein ungeprüftes Werkzeug einfügen
 
@@ -151,7 +151,7 @@ Ein 200 beweist nur, dass die Seite existiert. Öffnen musst du sie trotzdem. Ei
 | Beispiele und Meinungen | Nein | Sie müssen deine sein |
 | Letzte Lektüre | Nein | Den Veröffentlichen-Knopf drückst du |
 
-Zwei weitere Fehlerbilder aus der Praxis: **selbstsichere Veraltung**, bei der Funktionen und Preise so beschrieben werden, wie sie zur Trainingszeit des Modells waren, und **Konsens-Watte**, die richtig ist, aber jedem anderen Artikel gleicht.
+Zwei weitere Fehlerbilder: **selbstsichere Veraltung**, bei der Funktionen und Preise so beschrieben werden, wie sie zur Trainingszeit des Modells waren, und **Konsens-Watte**, die richtig ist, aber jedem anderen Artikel gleicht.
 
 ### Wann das NICHT passt
 
@@ -159,7 +159,7 @@ Für private Notizen, interne Entwürfe oder einen kurzen Social-Media-Beitrag i
 
 ## Baue deine eigene Pipeline
 
-Du willst eine fertige Struktur? Lade die kostenlose [Workflow-Vorlage](@res:free-workflow) herunter und ordne deine sieben Schritte den Werkzeugen zu, die du schon nutzt, mit einer Spalte dafür, wer was prüft.
+Du willst eine fertige Struktur? Lade die kostenlose [Workflow-Vorlage](@res:free-workflow) herunter und ordne deine fünf Schritte den Werkzeugen zu, die du schon nutzt, mit einer Spalte dafür, wer was prüft.
 
 ## Das Wichtigste auf einen Blick
 
@@ -173,7 +173,7 @@ Du willst eine fertige Struktur? Lade die kostenlose [Workflow-Vorlage](@res:fre
 
 ### Darf ich Blogartikel mit KI schreiben und trotzdem bei Google ranken?
 
-Google sagt, dass KI-erzeugte Inhalte für sich nicht gegen die Richtlinien verstoßen, aber danach beurteilt werden, ob sie nützlich und verlässlich sind, und dass die Massenproduktion von Seiten ohne Mehrwert gegen die Spam-Richtlinien verstoßen kann. Eigener Mehrwert und Richtigkeit zählen mehr als das Werkzeug.
+Google sagt, dass generative KI nützlich sein kann, Inhalte aber danach beurteilt werden, ob sie hilfreich und verlässlich sind, und dass die Massenproduktion von Seiten ohne Mehrwert gegen die Spam-Richtlinie zu Scaled Content Abuse verstoßen kann. Eigener Mehrwert und Richtigkeit zählen mehr als das Werkzeug.
 
 ### Sollte ich Lesern sagen, dass ich KI genutzt habe?
 

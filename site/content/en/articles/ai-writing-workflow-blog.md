@@ -9,7 +9,7 @@ category: workflows
 tags: writing|blogging|workflow
 tagkeys: writing|blogging|workflow
 flow: Brief>Outline>Draft with AI>Verify claims>Edit and publish
-glance: Rule=AI drafts, you own every claim|Steps=Seven, from brief to publish|Key check=Verify facts and add experience
+glance: Rule=AI drafts, you own every claim|Steps=Five, from brief to publish|Key check=Verify facts and add experience
 anchors: AI writing workflow|AI blog writing workflow|write a blog post with AI|AI content writing workflow
 sources: Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content;;Google Search Central: Creating helpful, reliable, people-first content|https://developers.google.com/search/docs/fundamentals/creating-helpful-content;;U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering
 related: prompts, hallucination, free-workflow, safety
@@ -22,7 +22,7 @@ opening: mistake
 
 The most common mistake in an AI-assisted blog post is also the fastest one to make: ask for "a blog post about X," paste the result under a new title, and publish. Nothing in that sequence checks a single number, name or link. When one of them is wrong, a reader finds it before you do, and the damage lands on the one thing a blog runs on, which is trust.
 
-This guide is organised around the mistakes we see people make in an **AI writing workflow for a blog**, in the order they happen. Each one has the same three parts: what happens, why it happens, and the fix. Put the fixes together and you get a seven-step process in which the AI drafts and you own every claim. That is slower than pressing a button and faster than writing everything alone.
+This guide is organised around the mistakes people commonly make in an **AI writing workflow for a blog**, in the order they happen. Each one has the same three parts: what happens, why it happens, and the fix. Put the fixes together and you get a five-step process (brief, outline, draft, verify, edit and publish) in which the AI drafts and you own every claim. That is slower than pressing a button and faster than writing everything alone.
 
 A language model is good at structure, phrasing and speed. It is weaker at knowing what is true, what is current and what you personally lived through. It can state wrong things confidently, a failure called hallucination (our [hallucination guide](@guide:hallucination) explains it). Every mistake below is some version of forgetting that.
 
@@ -104,9 +104,9 @@ The `[CHECK]` marker turns the model's own gaps into a to-do list for you.
 
 **What happens:** two opposite errors. One person hides AI use out of fear. Another publishes dozens of thin pages because the tool makes it easy.
 
-**Why:** both skip the source. Google's published guidance says using generative AI is not against its guidelines by itself, but that producing many pages without adding value for readers can violate its spam policies, and that content is judged on being helpful and reliable. Read the current guidance on [generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) and on [people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) for the exact wording.
+**Why:** both skip the source. Google's published guidance says generative AI can be useful, for example when researching a topic, but that producing many pages without adding value for users may violate its spam policy on scaled content abuse, and that content is judged on being helpful and reliable. Read the current guidance on [generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) and on [people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) for the exact wording.
 
-**Fix:** publish fewer pages with real value. Add a short plain note about how AI was used if readers would reasonably wonder, and do not list an AI as the author. On ownership, the U.S. Copyright Office has said human authorship is required for copyright and that prompts alone generally do not make a user the author of AI output, while human edits and selections can be protected. Rules vary by country, so see the [Copyright Office AI page](https://www.copyright.gov/ai/).
+**Fix:** publish fewer pages with real value. Add a short plain note about how AI was used if readers would reasonably wonder, and do not fabricate author profiles or credentials. On ownership, the U.S. Copyright Office has said human authorship is required for copyright and that prompts alone generally do not make a user the author of AI output, while human creative arrangements or modifications of the output can be protected. Rules vary by country, so see the [Copyright Office AI page](https://www.copyright.gov/ai/).
 
 ### Mistake 10: Pasting confidential material into an unchecked tool
 
@@ -151,7 +151,7 @@ A 200 only proves the page exists. You still have to open it. A 404 or an error 
 | Examples and opinions | No | They must be yours |
 | Final read-through | No | You own the publish button |
 
-Two more failure modes from practice: **confident staleness**, where product features and prices are described as of the model's training period, and **consensus fluff**, which is correct but identical to every other article.
+Two more failure modes: **confident staleness**, where product features and prices are described as of the model's training period, and **consensus fluff**, which is correct but identical to every other article.
 
 ### When this does NOT apply
 
@@ -159,7 +159,7 @@ For personal notes, internal drafts or a short social post, the full ledger is o
 
 ## Build your own pipeline
 
-Want a ready structure? Download the free [workflow resource](@res:free-workflow) and map your seven steps to the tools you already use, with a column for who checks what.
+Want a ready structure? Download the free [workflow resource](@res:free-workflow) and map your five steps to the tools you already use, with a column for who checks what.
 
 ## Key takeaways
 
@@ -172,7 +172,7 @@ Want a ready structure? Download the free [workflow resource](@res:free-workflow
 ## FAQ
 
 ### Can I use AI to write blog posts and still rank on Google?
-Google says AI-generated content is not against its guidelines by itself, but it is judged on usefulness and reliability, and mass-producing low-value pages can break its spam policies. Original value and accuracy matter more than the tool.
+Google says generative AI can be useful, but content is judged on helpfulness and reliability, and mass-producing pages without adding value may violate its spam policy on scaled content abuse. Original value and accuracy matter more than the tool.
 
 ### Should I tell readers that I used AI?
 Google suggests disclosure when readers would reasonably wonder how content was made, and some platforms require it for certain content. A short, plain note is a good habit when AI shaped the text materially.

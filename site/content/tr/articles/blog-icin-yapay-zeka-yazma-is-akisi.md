@@ -9,7 +9,7 @@ category: workflows
 tags: yazarlık|blog yazarlığı|iş akışı
 tagkeys: writing|blogging|workflow
 flow: Brief>Taslak plan>Yapay zeka ile taslak>İddiaları doğrulayın>Düzenleyip yayımlayın
-glance: Kural=Taslağı yapay zeka yazar, her iddia sizindir|Adımlar=Briefden yayına yedi adım|Ana kontrol=Gerçekleri doğrulayın ve deneyim ekleyin
+glance: Kural=Taslağı yapay zeka yazar, her iddia sizindir|Adımlar=Briefden yayına beş adım|Ana kontrol=Gerçekleri doğrulayın ve deneyim ekleyin
 anchors: yapay zeka yazma iş akışı|yapay zeka ile blog yazma iş akışı|yapay zeka ile blog yazısı yazma|yapay zeka içerik yazma iş akışı
 sources: Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content;;Google Search Central: Creating helpful, reliable, people-first content|https://developers.google.com/search/docs/fundamentals/creating-helpful-content;;U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering
 related: prompts, hallucination, free-workflow, safety
@@ -23,7 +23,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Yapay zeka destekli bir blog yazısında en yaygın hata aynı zamanda yapılması en hızlı olandır: "X hakkında bir blog yazısı" isteyin, sonucu yeni bir başlığın altına yapıştırın ve yayımlayın. Bu sıralamadaki hiçbir adım tek bir sayıyı, adı ya da bağlantıyı kontrol etmez. Bunlardan biri yanlışsa onu sizden önce bir okur bulur ve zarar, bir blogun ayakta durduğu tek şeye, yani güvene gelir.
 
-Bu rehber, **blog için yapay zeka yazma iş akışında** insanların yaptığını gördüğümüz hatalar etrafında, gerçekleştikleri sırayla düzenlendi. Her birinde aynı üç bölüm var: ne olur, neden olur ve çözümü nedir. Çözümleri bir araya getirdiğinizde, taslağı yapay zekanın yazdığı ve her iddianın sorumluluğunun sizde olduğu yedi adımlı bir süreç elde edersiniz. Bu, bir düğmeye basmaktan yavaş, her şeyi tek başınıza yazmaktan hızlıdır.
+Bu rehber, **blog için yapay zeka yazma iş akışında** insanların sık yaptığı hatalar etrafında, gerçekleştikleri sırayla düzenlendi. Her birinde aynı üç bölüm var: ne olur, neden olur ve çözümü nedir. Çözümleri bir araya getirdiğinizde, taslağı yapay zekanın yazdığı ve her iddianın sorumluluğunun sizde olduğu beş adımlı (brief, taslak planı, taslak, doğrulama, düzenleme ve yayın) bir süreç elde edersiniz. Bu, bir düğmeye basmaktan yavaş, her şeyi tek başınıza yazmaktan hızlıdır.
 
 Bir dil modeli yapıda, ifadede ve hızda iyidir. Neyin doğru, neyin güncel ve sizin bizzat neyi yaşadığınız konusunda ise daha zayıftır. Yanlış şeyleri kendinden emin biçimde söyleyebilir; bu hataya halüsinasyon denir ([halüsinasyon rehberimiz](@guide:hallucination) bunu açıklar). Aşağıdaki her hata, bunu unutmanın bir biçimidir.
 
@@ -105,9 +105,9 @@ Kaynaklar: [yapıştır]
 
 **Ne olur:** birbirine zıt iki hata. Biri korkudan yapay zeka kullanımını gizler. Diğeri, araç kolaylaştırdığı için onlarca zayıf sayfa yayımlar.
 
-**Neden:** ikisi de kaynağı atlar. Google'ın yayımlanmış yönergeleri, üretken yapay zeka kullanmanın kendi başına kurallarına aykırı olmadığını, ancak okurlara değer katmadan çok sayıda sayfa üretmenin spam politikalarını ihlal edebileceğini ve içeriğin yararlı ve güvenilir olmasına göre değerlendirildiğini söyler. Tam ifade için [üretken yapay zeka içeriği](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) ve [insan odaklı içerik](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) konusundaki güncel yönergeleri okuyun.
+**Neden:** ikisi de kaynağı atlar. Google'ın yayımlanmış yönergeleri, üretken yapay zekanın, örneğin bir konuyu araştırırken yararlı olabileceğini, ancak kullanıcılara değer katmadan çok sayıda sayfa üretmenin ölçekli içerik istismarına ilişkin spam politikasını ihlal edebileceğini ve içeriğin yararlı ve güvenilir olmasına göre değerlendirildiğini söyler. Tam ifade için [üretken yapay zeka içeriği](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) ve [insan odaklı içerik](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) konusundaki güncel yönergeleri okuyun.
 
-**Çözüm:** gerçek değer taşıyan daha az sayfa yayımlayın. Okurlar makul olarak merak edecekse yapay zekanın nasıl kullanıldığına dair kısa, sade bir not ekleyin ve yazar olarak bir yapay zeka göstermeyin. Sahiplik konusunda ABD Telif Hakkı Ofisi, telif için insan yazarlığının gerektiğini ve yalnızca istemlerin genellikle kullanıcıyı yapay zeka çıktısının yazarı yapmadığını, insan eliyle yapılan düzenleme ve seçimlerin ise korunabileceğini belirtmiştir. Kurallar ülkeden ülkeye değişir; [Telif Hakkı Ofisi'nin yapay zeka sayfasına](https://www.copyright.gov/ai/) bakın.
+**Çözüm:** gerçek değer taşıyan daha az sayfa yayımlayın. Okurlar makul olarak merak edecekse yapay zekanın nasıl kullanıldığına dair kısa, sade bir not ekleyin ve sahte yazar profilleri veya yetkinlikler uydurmayın. Sahiplik konusunda ABD Telif Hakkı Ofisi, telif için insan yazarlığının gerektiğini ve yalnızca istemlerin genellikle kullanıcıyı yapay zeka çıktısının yazarı yapmadığını, insanın yaratıcı düzenlemelerinin veya çıktıda yaptığı değişikliklerin ise korunabileceğini belirtmiştir. Kurallar ülkeden ülkeye değişir; [Telif Hakkı Ofisi'nin yapay zeka sayfasına](https://www.copyright.gov/ai/) bakın.
 
 ### Hata 10: Gizli malzemeyi kontrol edilmemiş bir araca yapıştırmak
 
@@ -152,7 +152,7 @@ done
 | Örnekler ve görüşler | Hayır | Sizin olmalı |
 | Son okuma | Hayır | Yayınla düğmesi sizindir |
 
-Uygulamadan iki hata biçimi daha: ürün özellikleri ve fiyatların modelin eğitim dönemindeki haliyle anlatıldığı **kendinden emin bayatlık** ve doğru ama diğer her makaleyle aynı olan **uzlaşı dolgusu**.
+İki hata biçimi daha: ürün özellikleri ve fiyatların modelin eğitim dönemindeki haliyle anlatıldığı **kendinden emin bayatlık** ve doğru ama diğer her makaleyle aynı olan **uzlaşı dolgusu**.
 
 ### Bunun GEÇERLİ OLMADIĞI durumlar
 
@@ -160,7 +160,7 @@ Kişisel notlar, iç taslaklar ya da kısa bir sosyal medya paylaşımı için t
 
 ## Kendi hattınızı kurun
 
-Hazır bir yapı ister misiniz? Ücretsiz [iş akışı kaynağını](@res:free-workflow) indirin ve yedi adımınızı zaten kullandığınız araçlarla eşleştirin; kimin neyi kontrol ettiğine dair bir sütun ekleyin.
+Hazır bir yapı ister misiniz? Ücretsiz [iş akışı kaynağını](@res:free-workflow) indirin ve beş adımınızı zaten kullandığınız araçlarla eşleştirin; kimin neyi kontrol ettiğine dair bir sütun ekleyin.
 
 ## Önemli noktalar
 
@@ -173,7 +173,7 @@ Hazır bir yapı ister misiniz? Ücretsiz [iş akışı kaynağını](@res:free-
 ## Sık sorulan sorular
 
 ### Yapay zeka ile blog yazısı yazıp yine de Google'da sıralamaya girebilir miyim?
-Google, yapay zeka ile üretilen içeriğin kendi başına kurallarına aykırı olmadığını, ancak yararlılık ve güvenilirliğe göre değerlendirildiğini ve değeri düşük sayfaları toplu üretmenin spam politikalarını çiğneyebileceğini söyler. Özgün değer ve doğruluk, araçtan daha önemlidir.
+Google, üretken yapay zekanın yararlı olabileceğini, ancak içeriğin yararlılık ve güvenilirliğe göre değerlendirildiğini ve değer katmadan sayfaları toplu üretmenin ölçekli içerik istismarına ilişkin spam politikasını çiğneyebileceğini söyler. Özgün değer ve doğruluk, araçtan daha önemlidir.
 
 ### Okurlara yapay zeka kullandığımı söylemeli miyim?
 Google, okurlar içeriğin nasıl üretildiğini makul olarak merak edecekse açıklama önerir; bazı platformlar da belirli içerikler için bunu şart koşar. Yapay zeka metni önemli ölçüde şekillendirdiyse kısa ve sade bir not iyi bir alışkanlıktır.

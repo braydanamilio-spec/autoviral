@@ -61,7 +61,7 @@ Smontala un pezzo alla volta.
 
 **I nomi.** Un modello può solo indovinare come si scrive il nome di una persona o di un prodotto. Tieni accanto un elenco delle grafie corrette e cerca ciascuna.
 
-**Chi parla.** Nulla indica chi ha detto "chiedi a Lan". La stessa model card dice che l'identificazione dei parlanti non è stata valutata adeguatamente. Aggiungi i nomi tu, e solo dove sei sicuro.
+**Chi parla.** Nulla indica chi ha detto "chiedi a Lan". La stessa model card dice che la classificazione dei parlanti e la diarizzazione non sono state valutate in modo solido. Aggiungi i nomi tu, e solo dove sei sicuro.
 
 ## Confronta le strade gratuite
 

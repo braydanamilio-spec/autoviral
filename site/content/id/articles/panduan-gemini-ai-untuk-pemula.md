@@ -107,7 +107,7 @@ Ujilah dengan menanyakan sesuatu yang jawabannya sudah Anda ketahui, dan lihat a
 | --- | --- | --- |
 | Menyusun atau menulis ulang teks yang toh akan Anda sunting | Gemini pada akun gratis | Risiko rendah, umpan balik cepat |
 | Berkas Anda sudah ada di Google Drive atau Docs | Gemini | Lebih sedikit salin-tempel |
-| Banyak sumber panjang yang harus dikutip persis | Alat berbasis sumber seperti Gemini Notebook (dulu NotebookLM) | Jawaban tetap terikat pada unggahan Anda |
+| Banyak sumber panjang yang harus dikutip persis | Alat berbasis sumber seperti [Gemini Notebook](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/) (dulu NotebookLM) | Jawaban tetap terikat pada unggahan Anda |
 | Data pribadi atau teregulasi | Periksa dulu aturan organisasi Anda | Akun konsumen gratis mungkin bukan tempat yang tepat |
 
 Jebakan: batas berbeda menurut paket dan berubah, dan batas bergulir tidak punya angka terpublikasi, jadi bila pekerjaan panjang berhenti di tengah, tunggu atau pecah. Rangkuman PDF hasil pindaian bisa melewatkan teks yang hilang karena pindaian buruk, jadi cek acak tiga fakta. Mulai chat baru untuk tugas yang tidak berkaitan agar konteks lama tidak bocor masuk. Dan periksa apa yang disimpan akun Anda di bagian personalisasi pada pengaturan Google.

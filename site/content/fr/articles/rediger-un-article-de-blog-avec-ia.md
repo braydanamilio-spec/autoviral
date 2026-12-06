@@ -9,7 +9,7 @@ category: workflows
 tags: rédaction|blog|Méthode de travail
 tagkeys: writing|blogging|workflow
 flow: Brief>Plan>Brouillon avec l'IA>Vérifier les affirmations>Relire et publier
-glance: Règle=l'IA rédige, tu réponds de chaque affirmation|Étapes=sept, du brief à la publication|Contrôle clé=vérifier les faits et ajouter ton vécu
+glance: Règle=l'IA rédige, tu réponds de chaque affirmation|Étapes=cinq, du brief à la publication|Contrôle clé=vérifier les faits et ajouter ton vécu
 anchors: rédiger un article de blog avec l'IA|workflow de rédaction IA|écrire un blog avec l'IA|workflow de contenu IA
 sources: Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content;;Google Search Central: Creating helpful, reliable, people-first content|https://developers.google.com/search/docs/fundamentals/creating-helpful-content;;U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering
 related: prompts, hallucination, free-workflow, safety
@@ -23,7 +23,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 L'erreur la plus courante dans un article de blog rédigé avec l'aide de l'IA est aussi la plus rapide à commettre : demander « un article de blog sur X », coller le résultat sous un nouveau titre et publier. Rien dans cette séquence ne vérifie le moindre chiffre, nom ou lien. Quand l'un d'eux est faux, un lecteur le trouve avant toi, et les dégâts touchent la seule chose qui fait vivre un blog : la confiance.
 
-Ce guide est organisé autour des erreurs que nous voyons commettre dans un **workflow de rédaction avec l'IA pour un blog**, dans l'ordre où elles surviennent. Chacune comporte les mêmes trois parties : ce qui se passe, pourquoi, et la solution. Mets les solutions bout à bout et tu obtiens un processus en sept étapes où l'IA rédige et où tu réponds de chaque affirmation. C'est plus lent que d'appuyer sur un bouton et plus rapide que de tout écrire seul.
+Ce guide est organisé autour des erreurs que l'on commet couramment dans un **workflow de rédaction avec l'IA pour un blog**, dans l'ordre où elles surviennent. Chacune comporte les mêmes trois parties : ce qui se passe, pourquoi, et la solution. Mets les solutions bout à bout et tu obtiens un processus en cinq étapes (brief, plan, brouillon, vérification, relecture et publication) où l'IA rédige et où tu réponds de chaque affirmation. C'est plus lent que d'appuyer sur un bouton et plus rapide que de tout écrire seul.
 
 Un modèle de langage est bon pour la structure, la formulation et la vitesse. Il l'est moins pour savoir ce qui est vrai, ce qui est à jour et ce que tu as toi-même vécu. Il peut affirmer des choses fausses avec aplomb, un défaut appelé hallucination (notre [guide sur les hallucinations](@guide:hallucination) l'explique). Chaque erreur ci-dessous est une façon de l'oublier.
 
@@ -105,9 +105,9 @@ Le marqueur `[VÉRIFIER]` transforme les lacunes du modèle en liste de tâches 
 
 **Ce qui se passe :** deux erreurs opposées. L'un cache son usage de l'IA par peur. L'autre publie des dizaines de pages creuses parce que l'outil rend cela facile.
 
-**Pourquoi :** tous deux sautent la source. Les consignes publiées par Google disent qu'utiliser l'IA générative n'est pas en soi contraire à ses règles, mais que produire beaucoup de pages sans valeur ajoutée pour les lecteurs peut enfreindre ses règles anti-spam, et que le contenu est jugé sur son utilité et sa fiabilité. Lis les consignes actuelles sur le [contenu produit par IA générative](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) et sur le [contenu pensé d'abord pour les personnes](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) pour la formulation exacte.
+**Pourquoi :** tous deux sautent la source. Les consignes publiées par Google disent que l'IA générative peut être utile, par exemple pour se documenter sur un sujet, mais que produire beaucoup de pages sans valeur ajoutée pour les utilisateurs peut enfreindre sa politique anti-spam sur les contenus produits à grande échelle (scaled content abuse), et que le contenu est jugé sur son utilité et sa fiabilité. Lis les consignes actuelles sur le [contenu produit par IA générative](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) et sur le [contenu pensé d'abord pour les personnes](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) pour la formulation exacte.
 
-**Solution :** publie moins de pages, mais avec une vraie valeur. Ajoute une note courte et simple sur la façon dont l'IA a été utilisée si les lecteurs peuvent raisonnablement se le demander, et ne désigne pas une IA comme auteur. Sur la propriété, le Bureau américain du droit d'auteur (U.S. Copyright Office) a indiqué qu'une création humaine est requise pour le droit d'auteur et que les prompts seuls ne font généralement pas de l'utilisateur l'auteur de ce que produit l'IA, tandis que les modifications et sélections humaines peuvent être protégées. Les règles varient selon les pays : vois la [page IA du Copyright Office](https://www.copyright.gov/ai/).
+**Solution :** publie moins de pages, mais avec une vraie valeur. Ajoute une note courte et simple sur la façon dont l'IA a été utilisée si les lecteurs peuvent raisonnablement se le demander, et n'invente pas de profils d'auteur ni de qualifications. Sur la propriété, le Bureau américain du droit d'auteur (U.S. Copyright Office) a indiqué qu'une création humaine est requise pour le droit d'auteur et que les prompts seuls ne font généralement pas de l'utilisateur l'auteur de ce que produit l'IA, tandis que les arrangements créatifs ou modifications humains de la production peuvent être protégés. Les règles varient selon les pays : vois la [page IA du Copyright Office](https://www.copyright.gov/ai/).
 
 ### Erreur 10 : coller des données confidentielles dans un outil non vérifié
 
@@ -152,7 +152,7 @@ Un 200 prouve seulement que la page existe. Il faut quand même l'ouvrir. Un 404
 | Exemples et opinions | Non | Ils doivent être les tiens |
 | Relecture finale | Non | Le bouton publier relève de ta responsabilité |
 
-Deux autres modes d'échec observés en pratique : le **périmé affirmé avec assurance**, où les fonctionnalités et les prix sont décrits tels qu'ils étaient à l'époque de l'entraînement du modèle, et le **remplissage consensuel**, correct mais identique à tous les autres articles.
+Deux autres modes d'échec : le **périmé affirmé avec assurance**, où les fonctionnalités et les prix sont décrits tels qu'ils étaient à l'époque de l'entraînement du modèle, et le **remplissage consensuel**, correct mais identique à tous les autres articles.
 
 ### Quand cela ne s'applique PAS
 
@@ -160,7 +160,7 @@ Pour des notes personnelles, des brouillons internes ou un court message sur un 
 
 ## Construis ta propre chaîne
 
-Tu veux une structure toute prête ? Télécharge la [ressource gratuite de workflow](@res:free-workflow) et répartis tes sept étapes sur les outils que tu utilises déjà, avec une colonne indiquant qui vérifie quoi.
+Tu veux une structure toute prête ? Télécharge la [ressource gratuite de workflow](@res:free-workflow) et répartis tes cinq étapes sur les outils que tu utilises déjà, avec une colonne indiquant qui vérifie quoi.
 
 ## À retenir
 
@@ -173,7 +173,7 @@ Tu veux une structure toute prête ? Télécharge la [ressource gratuite de work
 ## Questions fréquentes
 
 ### Puis-je utiliser l'IA pour écrire des articles et rester bien classé sur Google ?
-Google dit que le contenu généré par IA n'est pas en soi contraire à ses règles, mais qu'il est jugé sur son utilité et sa fiabilité, et que produire en masse des pages de faible valeur peut enfreindre ses règles anti-spam. La valeur originale et l'exactitude comptent plus que l'outil.
+Google dit que l'IA générative peut être utile, mais que le contenu est jugé sur son utilité et sa fiabilité, et que produire en masse des pages sans valeur ajoutée peut enfreindre sa politique anti-spam sur les contenus à grande échelle. La valeur originale et l'exactitude comptent plus que l'outil.
 
 ### Dois-je dire aux lecteurs que j'ai utilisé l'IA ?
 Google suggère de le signaler quand les lecteurs peuvent raisonnablement se demander comment le contenu a été fait, et certaines plateformes l'exigent pour certains contenus. Une note courte et simple est une bonne habitude quand l'IA a nettement façonné le texte.

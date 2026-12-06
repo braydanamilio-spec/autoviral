@@ -106,7 +106,7 @@ Test it by asking something you already know the answer to, and see whether it a
 | --- | --- | --- |
 | Draft or rewrite text you will edit anyway | Gemini on a free account | Low risk, quick feedback |
 | Your files already live in Google Drive or Docs | Gemini | Less copying around |
-| Many long sources you must cite exactly | A source-grounded tool such as Gemini Notebook (formerly NotebookLM) | Answers stay tied to your uploads |
+| Many long sources you must cite exactly | A source-grounded tool such as [Gemini Notebook](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/) (formerly NotebookLM) | Answers stay tied to your uploads |
 | Private or regulated data | Check your organisation's rules first | A free consumer account may not be the right place |
 
 Pitfalls: limits differ by plan and change, and rolling limits have no published numbers, so if a long job stops halfway, wait or split it. Summaries of scanned PDFs can miss text lost in poor scans, so spot-check three facts. Start a new chat for an unrelated task so earlier context does not leak in. And check what your account saves under personalization in your Google settings.

@@ -61,7 +61,7 @@ Nimm es Stück für Stück auseinander.
 
 **Die Namen.** Ein Modell kann nur raten, wie eine Person oder ein Produkt geschrieben wird. Halte eine Liste der richtigen Schreibweisen bereit und suche nach jeder.
 
-**Der Sprecher.** Nichts zeigt, wer „frag Lan“ gesagt hat. Dieselbe Model Card sagt, dass die Sprecheridentifikation nicht richtig evaluiert wurde. Füge Namen selbst hinzu, und nur dort, wo du sicher bist.
+**Der Sprecher.** Nichts zeigt, wer „frag Lan“ gesagt hat. Dieselbe Model Card sagt, dass Sprecherklassifizierung und Diarisierung nicht robust evaluiert wurden. Füge Namen selbst hinzu, und nur dort, wo du sicher bist.
 
 ## Die kostenlosen Wege vergleichen
 

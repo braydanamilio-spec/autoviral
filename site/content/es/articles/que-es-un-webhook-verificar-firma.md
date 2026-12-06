@@ -37,7 +37,7 @@ Con una llamada normal a una [API](@guide:what-is-api), tu programa pregunta y e
 | Riesgo principal | Llamadas desperdiciadas, [límites de frecuencia](@guide:rate-limit-429) | Entregas falsificadas, repetidas o perdidas |
 | Cómo te pones al día | En el siguiente sondeo | Reintentos del emisor o una herramienta de reenvío, si la ofrece |
 
-En las herramientas sin código, un webhook suele ser el disparador que inicia un flujo de trabajo. Si es tu caso, empieza por los fundamentos de la automatización con IA y el [planificador de tu primera automatización](@res:automation), y comprueba qué verificaciones de firma hace tu herramienta.
+En las herramientas sin código, un webhook suele ser el disparador que inicia un flujo de trabajo. Si es tu caso, empieza por entender el flujo de automatización de tu herramienta y comprueba qué verificaciones de firma hace tu herramienta.
 
 ## Cómo funciona la firma
 

@@ -78,7 +78,7 @@ Do not paste real customer records as examples. Invent values with the same shap
 
 ## Step 3: run the tests
 
-In the file below, `DRAFT` is a pattern **I wrote by hand to illustrate a plausible first answer**. No model produced it, and it says nothing about any product. Replace it with whatever your assistant returns. Save the file as `regex_test.py` and run `python3 regex_test.py`.
+In the file below, `DRAFT` is a pattern **written by hand to illustrate a plausible first answer**. No model produced it, and it says nothing about any product. Replace it with whatever your assistant returns. Save the file as `regex_test.py` and run `python3 regex_test.py`.
 
 ```python
 import re

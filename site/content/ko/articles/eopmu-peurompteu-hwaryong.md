@@ -26,7 +26,7 @@ opening: question
 
 ## 카탈로그 읽는 법
 
-모든 템플릿은 다섯 칸으로 이뤄져요. 상황, 작업, 맥락, 제약, 출력 형식이고, 대괄호는 내가 채울 빈칸입니다. [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering)와 [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) 가이드의 공통 조언은 명확하고 구체적으로 쓰고, 맥락을 주고, 원하는 형식을 말하고, 반복해서 고치라는 거예요. 템플릿은 이 조언을 틀에 미리 심어 두는 방법이에요. 기본기가 궁금하다면 [프롬프트 작성법](@guide:prompts)을 먼저 읽어 보세요.
+모든 템플릿은 다섯 칸으로 이뤄져요. 상황, 작업, 맥락, 제약, 출력 형식이고, 대괄호는 내가 채울 빈칸입니다. [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering)와 [Google](https://aistudio.google.com/docs/prompting-strategies) 가이드의 공통 조언은 명확하고 구체적으로 쓰고, 맥락을 주고, 원하는 형식을 말하고, 반복해서 고치라는 거예요. 템플릿은 이 조언을 틀에 미리 심어 두는 방법이에요. 기본기가 궁금하다면 [프롬프트 작성법](@guide:prompts)을 먼저 읽어 보세요.
 
 아래 여덟 개는 모두 이 공통 틀에서 잘라 낸 거예요.
 

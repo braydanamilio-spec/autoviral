@@ -25,7 +25,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 ## Как читать каталог
 
-Каждый шаблон состоит из пяти слотов: ситуация, задача, контекст, ограничения и формат вывода. Квадратные скобки — ваши пропуски. Руководства поставщиков [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) и [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) дают один базовый совет: пишите ясно и конкретно, давайте контекст, указывайте нужный формат и улучшайте по шагам. Шаблон это встраивает. О ремесле шире смотрите руководство по prompt engineering и [статью о промптах для начинающих](@guide:prompts).
+Каждый шаблон состоит из пяти слотов: ситуация, задача, контекст, ограничения и формат вывода. Квадратные скобки — ваши пропуски. Руководства поставщиков [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) и [Google](https://aistudio.google.com/docs/prompting-strategies) дают один базовый совет: пишите ясно и конкретно, давайте контекст, указывайте нужный формат и улучшайте по шагам. Шаблон это встраивает. О ремесле шире смотрите руководство по prompt engineering и [статью о промптах для начинающих](@guide:prompts).
 
 Общий каркас, из которого вырезаны восемь ниже:
 

@@ -25,7 +25,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 ## كيف تقرأ الفهرس
 
-كل قالب يتبع خمس خانات: الموقف والمهمة والسياق والقيود وصيغة المخرجات. الأقواس المربعة هي فراغاتك. تقدم أدلة المزودين من [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) و[Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) النصيحة الأساسية نفسها: كن واضحًا ومحددًا، وأعطِ السياق، وقل أي صيغة تريد، وكرر وحسّن. القالب يضمّن ذلك. وللمهارة الأوسع انظر دليل هندسة البرومبت و[مقال كتابة البرومبت للمبتدئين](@guide:prompts).
+كل قالب يتبع خمس خانات: الموقف والمهمة والسياق والقيود وصيغة المخرجات. الأقواس المربعة هي فراغاتك. تقدم أدلة المزودين من [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) و[Google](https://aistudio.google.com/docs/prompting-strategies) النصيحة الأساسية نفسها: كن واضحًا ومحددًا، وأعطِ السياق، وقل أي صيغة تريد، وكرر وحسّن. القالب يضمّن ذلك. وللمهارة الأوسع انظر دليل هندسة البرومبت و[مقال كتابة البرومبت للمبتدئين](@guide:prompts).
 
 الإطار العام الذي قُصّت منه القوالب الثمانية:
 

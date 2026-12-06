@@ -25,7 +25,7 @@ Mengapa kamu mengetik ulang permintaan yang hampir sama setiap Senin, padahal ya
 
 ## Cara membaca katalog
 
-Setiap template mengikuti lima slot: situasi, tugas, konteks, batasan, dan format keluaran. Kurung siku adalah bagian yang kamu isi. Panduan vendor dari [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) dan [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) memberi saran dasar yang sama: jelas dan spesifik, beri konteks, sebutkan format yang kamu mau, dan lakukan iterasi. Template menanamkan semua itu. Untuk keterampilan yang lebih luas, lihat [panduan prompt engineering](@guide:prompt-engineering-guide) dan [artikel menulis prompt untuk pemula](@guide:prompts).
+Setiap template mengikuti lima slot: situasi, tugas, konteks, batasan, dan format keluaran. Kurung siku adalah bagian yang kamu isi. Panduan vendor dari [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) dan [Google](https://aistudio.google.com/docs/prompting-strategies) memberi saran dasar yang sama: jelas dan spesifik, beri konteks, sebutkan format yang kamu mau, dan lakukan iterasi. Template menanamkan semua itu. Untuk keterampilan yang lebih luas, lihat [panduan prompt engineering](@guide:prompt-engineering-guide) dan [artikel menulis prompt untuk pemula](@guide:prompts).
 
 Kerangka umum, asal delapan template di bawah:
 

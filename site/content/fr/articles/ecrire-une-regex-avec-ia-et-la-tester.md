@@ -77,7 +77,7 @@ Ne colle pas de vraies fiches clients comme exemples. Invente des valeurs de mê
 
 ## Étape 3 : lancer les tests
 
-Dans le fichier ci-dessous, `DRAFT` est un motif **que j'ai écrit à la main pour illustrer une première réponse plausible**. Aucun modèle ne l'a produit, et il ne dit rien d'aucun produit. Remplace-le par ce que ton assistant renvoie. Enregistre le fichier sous `regex_test.py` et lance `python3 regex_test.py`.
+Dans le fichier ci-dessous, `DRAFT` est un motif **écrit à la main pour illustrer une première réponse plausible**. Aucun modèle ne l'a produit, et il ne dit rien d'aucun produit. Remplace-le par ce que ton assistant renvoie. Enregistre le fichier sous `regex_test.py` et lance `python3 regex_test.py`.
 
 ```python
 import re

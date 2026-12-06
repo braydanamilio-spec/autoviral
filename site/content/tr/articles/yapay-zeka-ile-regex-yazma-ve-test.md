@@ -78,7 +78,7 @@ Sonra kalıbını bozabilecek beş girdi daha listele.
 
 ## 3. adım: testleri çalıştırın
 
-Aşağıdaki dosyada `DRAFT`, **akla yatkın bir ilk yanıtı göstermek için elle yazdığım** bir kalıptır. Onu hiçbir model üretmedi ve herhangi bir ürün hakkında bir şey söylemez. Asistanınız ne döndürürse onunla değiştirin. Dosyayı `regex_test.py` olarak kaydedip `python3 regex_test.py` çalıştırın.
+Aşağıdaki dosyada `DRAFT`, **akla yatkın bir ilk yanıtı göstermek için elle yazılmış** bir kalıptır. Onu hiçbir model üretmedi ve herhangi bir ürün hakkında bir şey söylemez. Asistanınız ne döndürürse onunla değiştirin. Dosyayı `regex_test.py` olarak kaydedip `python3 regex_test.py` çalıştırın.
 
 ```python
 import re

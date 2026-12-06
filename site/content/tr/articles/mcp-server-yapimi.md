@@ -21,7 +21,7 @@ verified: 2026-12-02
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Resmi dokümantasyonu kendi sözlerimizle aktaralım: MCP (Model Context Protocol), yapay zeka uygulamalarını dış araçlara ve verilere bağlayan açık bir standarttır; resmi [mimari genel bakışı](https://modelcontextprotocol.io/docs/learn/architecture) onu host, istemci ve sunucu olarak üçe ayırır. Bu **yeni başlayanlar için MCP server eğitimi**, bu fikir üzerine kurulu küçük bir projedir. 30 ila 60 dakikada salt okunur tek bir araç yapacak, bir yapay zeka uygulamasına bağlayacak ve asistanın onu çağırmasını izleyeceksiniz. Önce arka planı öğrenmek isterseniz [MCP nedir](@guide:mcp) yazımızı okuyun.
+Yapay zekaya dokunması tehlikeli hiçbir şey vermeden bir saatten kısa sürede çalışan bir MCP server kurabilir misiniz? Evet, ilk araç salt okunursa. Bu **yeni başlayanlar için MCP server eğitimi**, bir metin dosyasını okuyan `list_tasks` adlı küçük bir Python aracını adım adım anlatır, ardından onu bir yapay zeka uygulamasına bağlar ve asistanın onu çağırmasını gösterir. MCP (Model Context Protocol), yapay zeka uygulamalarını dış araçlara ve verilere bağlayan açık bir standarttır; resmi [mimari genel bakışı](https://modelcontextprotocol.io/docs/learn/architecture) onu host, istemci ve sunucu olarak üçe ayırır. Önce arka planı öğrenmek isterseniz [MCP nedir](@guide:mcp) yazımızı okuyun.
 
 ## Ne yapıyorsunuz
 

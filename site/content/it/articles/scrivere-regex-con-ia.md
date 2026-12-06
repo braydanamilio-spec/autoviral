@@ -78,7 +78,7 @@ Non incollare record reali di clienti come esempi. Inventa valori con la stessa 
 
 ## Passo 3: esegui i test
 
-Nel file qui sotto, `DRAFT` è uno schema **che ho scritto a mano per illustrare una plausibile prima risposta**. Nessun modello l'ha prodotto, e non dice nulla su alcun prodotto. Sostituiscilo con ciò che restituisce il tuo assistente. Salva il file come `regex_test.py` ed esegui `python3 regex_test.py`.
+Nel file qui sotto, `DRAFT` è uno schema **scritto a mano per illustrare una plausibile prima risposta**. Nessun modello l'ha prodotto, e non dice nulla su alcun prodotto. Sostituiscilo con ciò che restituisce il tuo assistente. Salva il file come `regex_test.py` ed esegui `python3 regex_test.py`.
 
 ```python
 import re

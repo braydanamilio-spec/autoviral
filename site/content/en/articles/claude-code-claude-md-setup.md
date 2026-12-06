@@ -47,7 +47,7 @@ Nothing here is malicious. Each line was added by someone with a good reason. No
 | --- | --- | --- |
 | "It uses TypeScript and React and a Node backend." | Claude can read this from the code | Costs context, adds no information |
 | "Write good code and be careful." | Not verifiable | Nobody, including Claude, can tell whether it was followed |
-| A list of every file | Duplicates the repository | Goes stale; the docs say to leave out what Claude can read itself |
+| A list of every file | Duplicates the repository | Goes stale; the docs say the `/doctor` trim cuts directory layouts and other content Claude can derive from the codebase |
 | "Always use tabs. Never use tabs." | Contradiction | The docs warn Claude may pick either one |
 | "db password is hunter2" | Secret in a committed file | It lands in version control; use environment variables or permission rules |
 | "Please don't touch the generated folder!!!" | A hard rule written as text | The docs treat CLAUDE.md as context, not enforcement |

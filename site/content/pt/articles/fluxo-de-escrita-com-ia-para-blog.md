@@ -9,7 +9,7 @@ category: workflows
 tags: escrita|blogs|Fluxo de trabalho
 tagkeys: writing|blogging|workflow
 flow: Briefing>Estrutura>Rascunho com IA>Verificar afirmações>Editar e publicar
-glance: Regra=a IA rascunha, você responde por cada afirmação|Passos=sete, do briefing à publicação|Checagem principal=verificar fatos e somar experiência
+glance: Regra=a IA rascunha, você responde por cada afirmação|Passos=cinco, do briefing à publicação|Checagem principal=verificar fatos e somar experiência
 anchors: fluxo de escrita com IA|escrever blog com IA|escrever um post com IA|fluxo de conteúdo com IA
 sources: Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content;;Google Search Central: Creating helpful, reliable, people-first content|https://developers.google.com/search/docs/fundamentals/creating-helpful-content;;U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering
 related: prompts, hallucination, free-workflow, safety
@@ -23,7 +23,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 O erro mais comum em um post de blog feito com ajuda de IA é também o mais rápido de cometer: pedir "um post de blog sobre X", colar o resultado sob um título novo e publicar. Nada nessa sequência confere um único número, nome ou link. Quando um deles está errado, um leitor descobre antes de você, e o dano recai sobre a única coisa de que um blog vive: a confiança.
 
-Este guia está organizado em torno dos erros que vemos as pessoas cometerem em um **fluxo de escrita com IA para blog**, na ordem em que acontecem. Cada um tem as mesmas três partes: o que acontece, por que acontece e a correção. Junte as correções e você tem um processo de sete passos em que a IA rascunha e você responde por cada afirmação. Isso é mais lento do que apertar um botão e mais rápido do que escrever tudo sozinho.
+Este guia está organizado em torno dos erros que as pessoas costumam cometer em um **fluxo de escrita com IA para blog**, na ordem em que acontecem. Cada um tem as mesmas três partes: o que acontece, por que acontece e a correção. Junte as correções e você tem um processo de cinco passos (briefing, esboço, rascunho, verificação, edição e publicação) em que a IA rascunha e você responde por cada afirmação. Isso é mais lento do que apertar um botão e mais rápido do que escrever tudo sozinho.
 
 Um modelo de linguagem é bom em estrutura, redação e velocidade. É mais fraco em saber o que é verdade, o que está atualizado e o que você viveu pessoalmente. Ele pode afirmar coisas erradas com confiança, uma falha chamada alucinação (nosso [guia sobre alucinação](@guide:hallucination) explica). Cada erro abaixo é alguma versão de esquecer isso.
 
@@ -105,9 +105,9 @@ O marcador `[CONFERIR]` transforma as lacunas do próprio modelo numa lista de t
 
 **O que acontece:** dois erros opostos. Uma pessoa esconde o uso de IA por medo. Outra publica dezenas de páginas rasas porque a ferramenta facilita.
 
-**Por quê:** ambas pulam a fonte. A orientação publicada pelo Google diz que usar IA generativa não contraria por si só as diretrizes, mas que produzir muitas páginas sem agregar valor aos leitores pode violar as políticas de spam, e que o conteúdo é julgado por ser útil e confiável. Leia a orientação atual sobre [conteúdo com IA generativa](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) e sobre [conteúdo pensado primeiro para pessoas](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) para ver a redação exata.
+**Por quê:** ambas pulam a fonte. A orientação publicada pelo Google diz que a IA generativa pode ser útil, por exemplo ao pesquisar um assunto, mas que produzir muitas páginas sem agregar valor aos usuários pode violar sua política de spam sobre abuso de conteúdo em escala (scaled content abuse), e que o conteúdo é julgado por ser útil e confiável. Leia a orientação atual sobre [conteúdo com IA generativa](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) e sobre [conteúdo pensado primeiro para pessoas](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) para ver a redação exata.
 
-**Correção:** publique menos páginas, com valor real. Acrescente uma nota curta e simples sobre como a IA foi usada se os leitores puderem razoavelmente se perguntar, e não liste uma IA como autora. Sobre propriedade, o U.S. Copyright Office (escritório de direitos autorais dos EUA) afirmou que a autoria humana é exigida para haver direito autoral e que prompts sozinhos em geral não tornam o usuário autor da saída da IA, enquanto edições e seleções humanas podem ser protegidas. As regras variam por país, então veja a [página sobre IA do Copyright Office](https://www.copyright.gov/ai/).
+**Correção:** publique menos páginas, com valor real. Acrescente uma nota curta e simples sobre como a IA foi usada se os leitores puderem razoavelmente se perguntar, e não invente perfis de autor nem credenciais. Sobre propriedade, o U.S. Copyright Office (escritório de direitos autorais dos EUA) afirmou que a autoria humana é exigida para haver direito autoral e que prompts sozinhos em geral não tornam o usuário autor da saída da IA, enquanto arranjos criativos humanos ou modificações da saída podem ser protegidos. As regras variam por país, então veja a [página sobre IA do Copyright Office](https://www.copyright.gov/ai/).
 
 ### Erro 10: colar material confidencial numa ferramenta não verificada
 
@@ -152,7 +152,7 @@ Um 200 só prova que a página existe. Você ainda precisa abri-la. Um 404 ou um
 | Exemplos e opiniões | Não | Precisam ser seus |
 | Leitura final | Não | O botão de publicar é responsabilidade sua |
 
-Outras duas falhas vistas na prática: a **desatualização confiante**, em que recursos e preços de produtos são descritos como estavam no período de treinamento do modelo, e o **enchimento de consenso**, que está correto mas é idêntico a todos os outros artigos.
+Outras duas falhas: a **desatualização confiante**, em que recursos e preços de produtos são descritos como estavam no período de treinamento do modelo, e o **enchimento de consenso**, que está correto mas é idêntico a todos os outros artigos.
 
 ### Quando isto NÃO se aplica
 
@@ -160,7 +160,7 @@ Para anotações pessoais, rascunhos internos ou um post curto em rede social, o
 
 ## Monte seu próprio processo
 
-Quer uma estrutura pronta? Baixe o [material gratuito de fluxo de trabalho](@res:free-workflow) e distribua seus sete passos pelas ferramentas que você já usa, com uma coluna para quem confere o quê.
+Quer uma estrutura pronta? Baixe o [material gratuito de fluxo de trabalho](@res:free-workflow) e distribua seus cinco passos pelas ferramentas que você já usa, com uma coluna para quem confere o quê.
 
 ## Pontos principais
 
@@ -173,7 +173,7 @@ Quer uma estrutura pronta? Baixe o [material gratuito de fluxo de trabalho](@res
 ## Perguntas frequentes
 
 ### Posso usar IA para escrever posts e ainda aparecer no Google?
-O Google diz que conteúdo gerado por IA não contraria por si só suas diretrizes, mas é julgado por utilidade e confiabilidade, e produzir em massa páginas de pouco valor pode violar as políticas de spam. Valor original e precisão importam mais do que a ferramenta.
+O Google diz que a IA generativa pode ser útil, mas que o conteúdo é julgado por utilidade e confiabilidade, e produzir em massa páginas sem agregar valor pode violar sua política de spam sobre abuso de conteúdo em escala. Valor original e precisão importam mais do que a ferramenta.
 
 ### Devo contar aos leitores que usei IA?
 O Google sugere informar quando os leitores possam razoavelmente se perguntar como o conteúdo foi feito, e algumas plataformas exigem isso para certos conteúdos. Uma nota curta e simples é um bom hábito quando a IA moldou o texto de forma relevante.

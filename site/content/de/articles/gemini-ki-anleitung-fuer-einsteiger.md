@@ -107,7 +107,7 @@ Teste sie, indem du etwas fragst, dessen Antwort du schon kennst, und schau, ob 
 | --- | --- | --- |
 | Text entwerfen oder umschreiben, den du ohnehin bearbeitest | Gemini mit Gratiskonto | Geringes Risiko, schnelles Feedback |
 | Deine Dateien liegen schon in Google Drive oder Docs | Gemini | Weniger Kopieren |
-| Viele lange Quellen, die du exakt zitieren musst | Ein quellengestütztes Tool wie Gemini Notebook (früher NotebookLM) | Antworten bleiben an deine Uploads gebunden |
+| Viele lange Quellen, die du exakt zitieren musst | Ein quellengestütztes Tool wie [Gemini Notebook](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/) (früher NotebookLM) | Antworten bleiben an deine Uploads gebunden |
 | Private oder regulierte Daten | Zuerst die Regeln deiner Organisation prüfen | Ein kostenloses Privatkonto ist vielleicht nicht der richtige Ort |
 
 Fallstricke: Limits unterscheiden sich je nach Tarif und ändern sich, und für gleitende Limits gibt es keine veröffentlichten Zahlen. Wenn ein langer Auftrag auf halbem Weg stoppt, warte oder teile ihn auf. Zusammenfassungen gescannter PDFs können Text übersehen, der in schlechten Scans verloren geht, prüfe also drei Fakten stichprobenartig. Beginne für eine neue, unabhängige Aufgabe einen neuen Chat, damit früherer Kontext nicht einsickert. Und prüfe in deinen Google-Einstellungen, was dein Konto unter Personalisierung speichert.

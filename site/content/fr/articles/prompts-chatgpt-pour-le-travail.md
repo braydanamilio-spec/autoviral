@@ -24,7 +24,7 @@ Pourquoi retaper presque la même demande chaque lundi, alors que seules les not
 
 ## Comment lire le catalogue
 
-Tous les modèles suivent cinq emplacements : situation, tâche, contexte, contraintes et format de sortie. Les crochets sont vos blancs à remplir. Les guides des éditeurs, chez [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering), [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) ou dans la [stratégie de conception de prompts de Google Gemini](https://aistudio.google.com/docs/prompting-strategies), donnent les mêmes conseils de base : être clair et précis, donner du contexte, dire le format voulu et itérer. Un modèle intègre tout cela d'avance. Pour le savoir-faire général, lisez notre guide des [prompts efficaces](@guide:prompts).
+Tous les modèles suivent cinq emplacements : situation, tâche, contexte, contraintes et format de sortie. Les crochets sont vos blancs à remplir. Les guides des éditeurs, chez [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) ou dans la [stratégie de conception de prompts de Google Gemini](https://aistudio.google.com/docs/prompting-strategies), donnent les mêmes conseils de base : être clair et précis, donner du contexte, dire le format voulu et itérer. Un modèle intègre tout cela d'avance. Pour le savoir-faire général, lisez notre guide des [prompts efficaces](@guide:prompts).
 
 Le cadre générique dont découlent les huit modèles :
 

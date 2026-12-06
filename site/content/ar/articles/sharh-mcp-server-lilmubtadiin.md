@@ -21,7 +21,7 @@ verified: 2026-12-02
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-نعيد هنا بكلماتنا ما يقوله التوثيق الرسمي: MCP، أي Model Context Protocol، معيار مفتوح لربط تطبيقات الذكاء الاصطناعي بالأدوات والبيانات الخارجية، وتقسّمه [نظرة البنية العامة](https://modelcontextprotocol.io/docs/learn/architecture) الرسمية إلى مضيفين (hosts) وعملاء (clients) وخوادم (servers). و**شرح خادم MCP للمبتدئين** هذا مشروع صغير مبني على هذه الفكرة. خلال 30 إلى 60 دقيقة ستبني أداة واحدة للقراءة فقط، وتربطها بتطبيق ذكاء اصطناعي، وتشاهد المساعد يستدعيها. إن أردت الخلفية أولًا، اقرأ مقدمتنا عن [ما هو MCP](@guide:mcp).
+هل يمكنك بناء خادم MCP يعمل في أقل من ساعة دون أن تمنح الذكاء الاصطناعي شيئًا خطيرًا يلمسه؟ نعم، إذا كانت أداتك الأولى للقراءة فقط. يرشدك **شرح خادم MCP للمبتدئين** هذا عبر أداة بايثون صغيرة واحدة اسمها `list_tasks` تقرأ ملفًا نصيًا، ثم تربطها بتطبيق ذكاء اصطناعي وتشاهد المساعد يستدعيها. MCP، أي Model Context Protocol، معيار مفتوح لربط تطبيقات الذكاء الاصطناعي بالأدوات والبيانات الخارجية، وتقسّمه [نظرة البنية العامة](https://modelcontextprotocol.io/docs/learn/architecture) الرسمية إلى مضيفين (hosts) وعملاء (clients) وخوادم (servers). إن أردت الخلفية أولًا، اقرأ مقدمتنا عن [ما هو MCP](@guide:mcp).
 
 ## ما الذي ستبنيه
 

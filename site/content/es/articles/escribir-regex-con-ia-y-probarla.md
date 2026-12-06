@@ -77,7 +77,7 @@ No pegues registros reales de clientes como ejemplos. Inventa valores con la mis
 
 ## Paso 3: ejecuta las pruebas
 
-En el archivo de abajo, `DRAFT` es un patrón **que escribí a mano para ilustrar una primera respuesta plausible**. Ningún modelo lo produjo, y no dice nada sobre ningún producto. Sustitúyelo por lo que devuelva tu asistente. Guarda el archivo como `regex_test.py` y ejecuta `python3 regex_test.py`.
+En el archivo de abajo, `DRAFT` es un patrón **escrito a mano para ilustrar una primera respuesta plausible**. Ningún modelo lo produjo, y no dice nada sobre ningún producto. Sustitúyelo por lo que devuelva tu asistente. Guarda el archivo como `regex_test.py` y ejecuta `python3 regex_test.py`.
 
 ```python
 import re

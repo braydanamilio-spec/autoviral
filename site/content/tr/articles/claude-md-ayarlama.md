@@ -48,7 +48,7 @@ Burada kötü niyetli hiçbir şey yok. Her satırı birisi iyi bir nedenle ekle
 | --- | --- | --- |
 | "TypeScript, React ve Node arka ucu kullanır." | Claude bunu koddan okuyabilir | Bağlam harcar, bilgi eklemez |
 | "İyi kod yaz ve dikkatli ol." | Doğrulanamaz | Claude dahil kimse uyulup uyulmadığını anlayamaz |
-| Tüm dosyaların listesi | Depoyu kopyalar | Hızla eskir; belgeler Claude'un kendisinin okuyabileceklerini çıkarmanızı söyler |
+| Tüm dosyaların listesi | Depoyu kopyalar | Hızla eskir; belgelere göre `/doctor` budaması dizin yapılarını ve Claude'un kod tabanından çıkarabileceği diğer içeriği siler |
 | "Her zaman sekme kullan. Asla sekme kullanma." | Çelişki | Belgeler Claude'un ikisinden birini seçebileceği konusunda uyarır |
 | "Veritabanı parolası hunter2" | Commit edilen dosyada sır | Sürüm kontrolüne girer; ortam değişkenleri veya izin kuralları kullanın |
 | "Lütfen generated klasörüne dokunma!!!" | Metin olarak yazılmış katı kural | Belgeler CLAUDE.md'yi zorlama değil bağlam sayar |

@@ -21,9 +21,7 @@ verified: 2026-12-02
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-ถอดความจากเอกสารทางการ: MCP หรือ Model Context Protocol คือมาตรฐานเปิดสำหรับเชื่อมแอป AI เข้ากับเครื่องมือและข้อมูลภายนอก และ[ภาพรวมสถาปัตยกรรม](https://modelcontextprotocol.io/docs/learn/architecture)ทางการแบ่งมันออกเป็นโฮสต์ (host) ไคลเอนต์ (client) และเซิร์ฟเวอร์ (server)
-
-**บทเรียน MCP server สำหรับมือใหม่** นี้เป็นมินิโปรเจกต์ที่ต่อยอดจากแนวคิดนั้น ภายใน 30 ถึง 60 นาที คุณจะสร้างเครื่องมืออ่านอย่างเดียวหนึ่งตัว ต่อเข้ากับแอป AI และดูผู้ช่วยเรียกใช้มัน ถ้าอยากรู้พื้นฐานก่อน อ่านบทแนะนำ[ว่า MCP คืออะไร](@guide:mcp)
+คุณสร้างเซิร์ฟเวอร์ MCP ที่ใช้งานได้จริงในเวลาไม่ถึงหนึ่งชั่วโมงได้ไหม โดยไม่ให้ AI แตะต้องอะไรที่อันตราย ได้ ถ้าเครื่องมือแรกอ่านอย่างเดียว **บทเรียน MCP server สำหรับมือใหม่** นี้พาคุณสร้างเครื่องมือ Python เล็ก ๆ ชื่อ `list_tasks` ที่อ่านไฟล์ข้อความ แล้วต่อเข้ากับแอป AI และดูผู้ช่วยเรียกใช้มัน MCP หรือ Model Context Protocol คือมาตรฐานเปิดสำหรับเชื่อมแอป AI เข้ากับเครื่องมือและข้อมูลภายนอก และ[ภาพรวมสถาปัตยกรรม](https://modelcontextprotocol.io/docs/learn/architecture)ทางการแบ่งมันออกเป็นโฮสต์ (host) ไคลเอนต์ (client) และเซิร์ฟเวอร์ (server) ถ้าอยากรู้พื้นฐานก่อน อ่านบทแนะนำ[ว่า MCP คืออะไร](@guide:mcp)
 
 ## สิ่งที่คุณกำลังสร้าง
 

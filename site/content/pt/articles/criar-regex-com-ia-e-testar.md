@@ -77,7 +77,7 @@ Não cole registros reais de clientes como exemplos. Invente valores com o mesmo
 
 ## Passo 3: rode os testes
 
-No arquivo abaixo, `DRAFT` é um padrão **que escrevi à mão para ilustrar uma primeira resposta plausível**. Nenhum modelo o produziu, e ele não diz nada sobre nenhum produto. Substitua-o pelo que o seu assistente devolver. Salve o arquivo como `regex_test.py` e rode `python3 regex_test.py`.
+No arquivo abaixo, `DRAFT` é um padrão **escrito à mão para ilustrar uma primeira resposta plausível**. Nenhum modelo o produziu, e ele não diz nada sobre nenhum produto. Substitua-o pelo que o seu assistente devolver. Salve o arquivo como `regex_test.py` e rode `python3 regex_test.py`.
 
 ```python
 import re

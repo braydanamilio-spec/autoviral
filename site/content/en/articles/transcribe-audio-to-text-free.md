@@ -61,7 +61,7 @@ Take it apart one piece at a time.
 
 **The names.** A model can only guess how a person or product is spelled. Keep a list of the correct spellings beside you and search for each.
 
-**The speaker.** Nothing shows who said "ask Lan". The same model card says speaker identification has not been properly evaluated. Add names yourself, and only where you are sure.
+**The speaker.** Nothing shows who said "ask Lan". The same model card says speaker classification and diarization have not been robustly evaluated. Add names yourself, and only where you are sure.
 
 ## Compare the free routes
 

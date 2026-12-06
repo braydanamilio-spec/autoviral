@@ -9,7 +9,7 @@ category: workflows
 tags: redacción|blogs|Flujo de trabajo
 tagkeys: writing|blogging|workflow
 flow: Brief>Esquema>Borrador con IA>Verificar datos>Editar y publicar
-glance: Regla=la IA redacta, tú respondes de cada dato|Pasos=siete, del brief a la publicación|Control clave=verificar hechos y añadir experiencia
+glance: Regla=la IA redacta, tú respondes de cada dato|Pasos=cinco, del brief a la publicación|Control clave=verificar hechos y añadir experiencia
 anchors: flujo de escritura con IA|escribir un blog con IA|redactar una entrada de blog con IA|flujo de contenido con IA
 sources: Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content;;Google Search Central: Creating helpful, reliable, people-first content|https://developers.google.com/search/docs/fundamentals/creating-helpful-content;;U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering
 related: prompts, hallucination, free-workflow, safety
@@ -23,7 +23,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 El error más común en una entrada de blog hecha con ayuda de la IA es también el más rápido de cometer: pedir "una entrada de blog sobre X", pegar el resultado bajo un título nuevo y publicar. Nada en esa secuencia comprueba un solo número, nombre o enlace. Cuando alguno está mal, un lector lo encuentra antes que tú, y el daño cae sobre lo único de lo que vive un blog: la confianza.
 
-Esta guía está organizada en torno a los errores que vemos cometer en un **flujo de escritura con IA para un blog**, en el orden en que ocurren. Cada uno tiene las mismas tres partes: qué pasa, por qué pasa y cómo arreglarlo. Junta las soluciones y obtienes un proceso de siete pasos en el que la IA redacta y tú respondes de cada afirmación. Es más lento que pulsar un botón y más rápido que escribirlo todo solo.
+Esta guía está organizada en torno a los errores que se cometen habitualmente en un **flujo de escritura con IA para un blog**, en el orden en que ocurren. Cada uno tiene las mismas tres partes: qué pasa, por qué pasa y cómo arreglarlo. Junta las soluciones y obtienes un proceso de cinco pasos (brief, esquema, borrador, verificación, edición y publicación) en el que la IA redacta y tú respondes de cada afirmación. Es más lento que pulsar un botón y más rápido que escribirlo todo solo.
 
 Un modelo de lenguaje es bueno en estructura, redacción y velocidad. Es más débil a la hora de saber qué es cierto, qué está vigente y qué has vivido tú en persona. Puede afirmar cosas falsas con total seguridad, un fallo llamado alucinación (nuestra [guía sobre alucinaciones](@guide:hallucination) lo explica). Todos los errores de abajo son alguna versión de olvidar eso.
 
@@ -105,9 +105,9 @@ La marca `[VERIFICAR]` convierte los huecos del propio modelo en una lista de ta
 
 **Qué pasa:** dos errores opuestos. Una persona oculta que usa IA por miedo. Otra publica decenas de páginas pobres porque la herramienta lo pone fácil.
 
-**Por qué:** ambas se saltan la fuente. La guía publicada por Google dice que usar IA generativa no va por sí mismo contra sus directrices, pero que producir muchas páginas sin aportar valor a los lectores puede infringir sus políticas de spam, y que el contenido se juzga por ser útil y fiable. Lee la guía vigente sobre [contenido con IA generativa](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) y sobre [contenido pensado primero para las personas](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) para ver la redacción exacta.
+**Por qué:** ambas se saltan la fuente. La guía publicada por Google dice que la IA generativa puede ser útil, por ejemplo para investigar un tema, pero que producir muchas páginas sin aportar valor a los usuarios puede infringir su política de spam sobre abuso de contenido a escala (scaled content abuse), y que el contenido se juzga por ser útil y fiable. Lee la guía vigente sobre [contenido con IA generativa](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) y sobre [contenido pensado primero para las personas](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) para ver la redacción exacta.
 
-**Solución:** publica menos páginas con valor real. Añade una nota breve y sencilla sobre cómo se usó la IA si los lectores podrían preguntárselo razonablemente, y no pongas a una IA como autora. Sobre la propiedad, la Oficina de Derechos de Autor de EE. UU. ha dicho que se requiere autoría humana para que haya derechos de autor y que los prompts por sí solos en general no convierten al usuario en autor de la salida de la IA, mientras que las ediciones y selecciones humanas pueden protegerse. Las reglas varían según el país, así que consulta la [página sobre IA de la Copyright Office](https://www.copyright.gov/ai/).
+**Solución:** publica menos páginas con valor real. Añade una nota breve y sencilla sobre cómo se usó la IA si los lectores podrían preguntárselo razonablemente, y no inventes perfiles de autor ni credenciales. Sobre la propiedad, la Oficina de Derechos de Autor de EE. UU. ha dicho que se requiere autoría humana para que haya derechos de autor y que los prompts por sí solos en general no convierten al usuario en autor de la salida de la IA, mientras que los arreglos creativos humanos o las modificaciones de la salida pueden protegerse. Las reglas varían según el país, así que consulta la [página sobre IA de la Copyright Office](https://www.copyright.gov/ai/).
 
 ### Error 10: pegar material confidencial en una herramienta sin revisar
 
@@ -152,7 +152,7 @@ Un 200 solo demuestra que la página existe. Aun así tienes que abrirla. Un 404
 | Ejemplos y opiniones | No | Deben ser tuyos |
 | Lectura final | No | El botón de publicar es responsabilidad tuya |
 
-Otros dos modos de fallo vistos en la práctica: la **desactualización con aplomo**, en la que funciones y precios de productos se describen tal como estaban en el periodo de entrenamiento del modelo, y la **paja de consenso**, que es correcta pero idéntica a todos los demás artículos.
+Otros dos modos de fallo: la **desactualización con aplomo**, en la que funciones y precios de productos se describen tal como estaban en el periodo de entrenamiento del modelo, y la **paja de consenso**, que es correcta pero idéntica a todos los demás artículos.
 
 ### Cuándo NO aplica
 
@@ -160,7 +160,7 @@ Para notas personales, borradores internos o una publicación corta en redes, el
 
 ## Construye tu propio proceso
 
-¿Quieres una estructura ya hecha? Descarga el [recurso gratuito de flujo de trabajo](@res:free-workflow) y vuelca tus siete pasos en las herramientas que ya usas, con una columna para quién comprueba qué.
+¿Quieres una estructura ya hecha? Descarga el [recurso gratuito de flujo de trabajo](@res:free-workflow) y vuelca tus cinco pasos en las herramientas que ya usas, con una columna para quién comprueba qué.
 
 ## Ideas clave
 
@@ -173,7 +173,7 @@ Para notas personales, borradores internos o una publicación corta en redes, el
 ## Preguntas frecuentes
 
 ### ¿Puedo usar IA para escribir entradas de blog y seguir posicionando en Google?
-Google dice que el contenido generado con IA no va por sí mismo contra sus directrices, pero que se juzga por su utilidad y fiabilidad, y que producir en masa páginas de poco valor puede infringir sus políticas de spam. El valor original y la exactitud importan más que la herramienta.
+Google dice que la IA generativa puede ser útil, pero que el contenido se juzga por su utilidad y fiabilidad, y que producir en masa páginas sin aportar valor puede infringir su política de spam sobre abuso de contenido a escala. El valor original y la exactitud importan más que la herramienta.
 
 ### ¿Debo decir a los lectores que usé IA?
 Google sugiere informar cuando los lectores podrían preguntarse razonablemente cómo se creó el contenido, y algunas plataformas lo exigen para ciertos contenidos. Una nota breve y sencilla es un buen hábito cuando la IA ha dado forma al texto de manera sustancial.

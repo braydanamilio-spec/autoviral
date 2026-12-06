@@ -78,7 +78,7 @@ Sau đó nêu thêm năm đầu vào có thể làm mẫu của bạn sai.
 
 ## Bước 3: chạy kiểm thử
 
-Trong tệp dưới đây, `DRAFT` là mẫu **tôi viết tay để minh hoạ một câu trả lời đầu tiên trông hợp lý**. Không mô hình nào sinh ra nó và nó không đánh giá sản phẩm nào. Hãy thay bằng mẫu trợ lý của bạn trả về. Lưu thành `regex_test.py` rồi chạy `python3 regex_test.py`.
+Trong tệp dưới đây, `DRAFT` là mẫu **được viết tay để minh hoạ một câu trả lời đầu tiên trông hợp lý**. Không mô hình nào sinh ra nó và nó không đánh giá sản phẩm nào. Hãy thay bằng mẫu trợ lý của bạn trả về. Lưu thành `regex_test.py` rồi chạy `python3 regex_test.py`.
 
 ```python
 import re

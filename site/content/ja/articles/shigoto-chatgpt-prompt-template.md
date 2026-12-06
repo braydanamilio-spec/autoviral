@@ -31,7 +31,7 @@ OpenAIのガイドは、典型的な開発者メッセージを4つの部分、�
 
 どのテンプレートも5つの枠に沿っています。状況、作業、文脈、制約、出力形式です。角かっこがあなたの埋める空欄です。
 
-[OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering)と[Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)の各社ガイドの基本的な助言は同じです。明確かつ具体的に、文脈を与え、望む形式を伝え、繰り返し改善する。テンプレートはこれをあらかじめ組み込みます。より広い技術については、プロンプトエンジニアリングの解説や[初心者向けのプロンプト記事](@guide:prompts)を参照してください。
+[OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering)と[Google](https://aistudio.google.com/docs/prompting-strategies)の各社ガイドの基本的な助言は同じです。明確かつ具体的に、文脈を与え、望む形式を伝え、繰り返し改善する。テンプレートはこれをあらかじめ組み込みます。より広い技術については、プロンプトエンジニアリングの解説や[初心者向けのプロンプト記事](@guide:prompts)を参照してください。
 
 下の8つの元になる汎用の枠組みです。
 

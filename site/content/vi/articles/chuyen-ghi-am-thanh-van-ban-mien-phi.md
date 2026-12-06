@@ -55,13 +55,13 @@ Ta tách từng lớp một.
 
 **Giờ và số lượng.** "14:30" và "25" trông rất chắc chắn nên dễ được tin. Hãy nghe lại đúng chỗ đó. Một chữ số sai vẫn đọc trơn như chữ số đúng.
 
-**Câu lạc loài.** "Cảm ơn các bạn đã xem" không hợp với một cuộc họp. [Thẻ mô hình Whisper](https://github.com/openai/whisper/blob/main/model-card.md) cho biết kết quả có thể chứa chữ không ai nói, và có thể lặp lại. Nghe lại đoạn ấy. Nếu không ai nói, xóa cả hai câu.
+**Câu thừa.** "Cảm ơn các bạn đã xem" không hợp với một cuộc họp. [Thẻ mô hình Whisper](https://github.com/openai/whisper/blob/main/model-card.md) cho biết kết quả có thể chứa chữ không ai nói, và có thể lặp lại. Nghe lại đoạn ấy. Nếu không ai nói, xóa cả hai câu.
 
 **Nghĩa bị lật.** Giả sử người nói thực ra bảo "ngân sách chưa được duyệt". Nghe nhầm một chữ là quyết định đảo ngược. Mọi chữ "không", "chưa", "đừng" đều phải soát bằng tai.
 
 **Tên riêng và dấu thanh.** Mô hình chỉ đoán được cách viết tên người, tên sản phẩm. Hãy để sẵn danh sách tên đúng bên cạnh và tìm từng cái. Với tiếng Việt, soát thêm dấu thanh và địa danh.
 
-**Người nói.** Không có gì cho biết ai bảo "hỏi chị Lan". Cũng theo thẻ mô hình, khả năng phân biệt người nói chưa được đánh giá đầy đủ. Bạn tự thêm tên, và chỉ thêm khi chắc chắn.
+**Người nói.** Không có gì cho biết ai bảo "hỏi chị Lan". Cũng theo thẻ mô hình, khả năng phân loại và tách người nói (diarization) chưa được đánh giá một cách vững chắc. Bạn tự thêm tên, và chỉ thêm khi chắc chắn.
 
 ## So các cách miễn phí
 

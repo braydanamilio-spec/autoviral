@@ -107,7 +107,7 @@ Teste-le en posant une question dont tu connais déjà la réponse, et regarde s
 | --- | --- | --- |
 | Rédiger ou réécrire un texte que tu retoucheras de toute façon | Gemini avec un compte gratuit | Peu de risque, retour rapide |
 | Tes fichiers sont déjà dans Google Drive ou Docs | Gemini | Moins de copier-coller |
-| De nombreuses sources longues à citer exactement | Un outil ancré sur les sources comme Gemini Notebook (anciennement NotebookLM) | Les réponses restent liées à ce que tu importes |
+| De nombreuses sources longues à citer exactement | Un outil ancré sur les sources comme [Gemini Notebook](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/) (anciennement NotebookLM) | Les réponses restent liées à ce que tu importes |
 | Données privées ou réglementées | Vérifie d'abord les règles de ton organisation | Un compte gratuit grand public n'est peut-être pas le bon endroit |
 
 Pièges : les limites diffèrent selon l'abonnement et changent, et les limites glissantes n'ont pas de chiffres publiés ; si un long travail s'arrête à mi-chemin, attends ou découpe-le. Les résumés de PDF scannés peuvent omettre du texte perdu dans un mauvais scan, donc contrôle trois faits au hasard. Ouvre une nouvelle discussion pour une tâche sans rapport, afin que l'ancien contexte ne déborde pas. Et vérifie ce que ton compte enregistre sous la personnalisation dans tes paramètres Google.

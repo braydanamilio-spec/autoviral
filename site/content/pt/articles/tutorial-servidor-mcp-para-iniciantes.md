@@ -55,12 +55,12 @@ import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server import MCPServer
 
 # Logs vão para stderr: com stdio, stdout é reservado ao protocolo.
 logging.basicConfig(stream=sys.stderr, level=logging.INFO)
 
-mcp = FastMCP("hora-mundial")
+mcp = MCPServer("hora-mundial")
 
 @mcp.tool()
 def hora_em(fuso: str) -> str:

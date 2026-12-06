@@ -61,7 +61,7 @@ Bongkar satu per satu.
 
 **Nama.** Model hanya bisa menebak ejaan nama orang atau produk. Siapkan daftar ejaan yang benar di samping Anda dan cari masing-masing.
 
-**Pembicara.** Tidak ada yang menunjukkan siapa yang berkata "ask Lan". Model card yang sama menyebut identifikasi pembicara belum dievaluasi dengan semestinya. Tambahkan nama sendiri, dan hanya jika Anda yakin.
+**Pembicara.** Tidak ada yang menunjukkan siapa yang berkata "ask Lan". Model card yang sama menyebut klasifikasi pembicara dan diarisasi belum dievaluasi secara andal. Tambahkan nama sendiri, dan hanya jika Anda yakin.
 
 ## Bandingkan jalur gratis
 

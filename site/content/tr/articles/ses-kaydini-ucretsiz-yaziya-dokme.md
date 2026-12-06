@@ -61,7 +61,7 @@ Parça parça ele alalım.
 
 **Adlar.** Model bir kişi ya da ürün adının yazılışını yalnızca tahmin edebilir. Doğru yazımların listesini yanınızda tutup her birini arayın.
 
-**Konuşmacı.** "Lan'a sorun" sözünü kimin söylediğini gösteren bir şey yok. Aynı model kartı, konuşmacı tanımanın gerektiği gibi değerlendirilmediğini söyler. Adları kendiniz ve yalnızca emin olduğunuz yerlere ekleyin.
+**Konuşmacı.** "Lan'a sorun" sözünü kimin söylediğini gösteren bir şey yok. Aynı model kartı, konuşmacı sınıflandırma ve diarization'ın sağlam biçimde değerlendirilmediğini söyler. Adları kendiniz ve yalnızca emin olduğunuz yerlere ekleyin.
 
 ## Ücretsiz yolları karşılaştırın
 

@@ -48,7 +48,7 @@ Tidak ada niat buruk di sini. Setiap baris ditambahkan seseorang dengan alasan y
 | --- | --- | --- |
 | "It uses TypeScript and React and a Node backend." | Claude bisa membacanya dari kode | Memakan konteks, tidak menambah informasi |
 | "Write good code and be careful." | Tidak bisa diverifikasi | Tidak ada, termasuk Claude, yang bisa tahu apakah diikuti |
-| Daftar semua file | Menduplikasi repositori | Cepat usang; dokumentasi menyarankan tidak memasukkan hal yang bisa dibaca Claude sendiri |
+| Daftar semua file | Menduplikasi repositori | Cepat usang; dokumentasi menyebut pemangkasan `/doctor` membuang struktur direktori dan konten lain yang bisa diturunkan Claude dari basis kode |
 | "Always use tabs. Never use tabs." | Kontradiksi | Dokumentasi memperingatkan Claude bisa memilih salah satunya |
 | "db password is hunter2" | Rahasia di file yang di-commit | Masuk ke kontrol versi; gunakan variabel lingkungan atau aturan izin |
 | "Please don't touch the generated folder!!!" | Aturan keras yang ditulis sebagai teks | Dokumentasi memperlakukan CLAUDE.md sebagai konteks, bukan penegakan |

@@ -107,7 +107,7 @@ Mettilo alla prova chiedendo qualcosa di cui conosci già la risposta e guarda s
 | --- | --- | --- |
 | Scrivere o riscrivere testi che modificherai comunque | Gemini con account gratuito | Rischio basso, riscontro rapido |
 | I tuoi file stanno già in Google Drive o Docs | Gemini | Meno copia e incolla |
-| Molte fonti lunghe da citare con esattezza | Uno strumento ancorato alle fonti come Gemini Notebook (ex NotebookLM) | Le risposte restano legate ai file caricati |
+| Molte fonti lunghe da citare con esattezza | Uno strumento ancorato alle fonti come [Gemini Notebook](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/) (ex NotebookLM) | Le risposte restano legate ai file caricati |
 | Dati privati o regolamentati | Controlla prima le regole della tua organizzazione | Un account consumer gratuito potrebbe non essere il posto giusto |
 
 Insidie: i limiti differiscono per piano e cambiano, e quelli a finestra mobile non hanno numeri pubblicati, quindi se un lavoro lungo si ferma a metà, aspetta o spezzalo. I riassunti di PDF scansionati possono perdere testo illeggibile nelle scansioni di scarsa qualità, quindi controlla a campione tre fatti. Apri una nuova chat per un compito non collegato, così il contesto precedente non si infiltra. E controlla nelle impostazioni Google cosa salva il tuo account sotto la personalizzazione.

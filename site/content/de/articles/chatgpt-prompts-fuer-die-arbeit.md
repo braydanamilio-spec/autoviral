@@ -25,7 +25,7 @@ Warum tippst du jeden Montag fast dieselbe Anfrage neu, wenn sich nur die eingef
 
 ## So liest du den Katalog
 
-Jede Vorlage folgt fünf Feldern: Situation, Aufgabe, Kontext, Einschränkungen und Ausgabeformat. Eckige Klammern sind deine Lücken. Die Anbieter-Leitfäden von [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) und [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) geben denselben Grundrat: sei klar und konkret, gib Kontext, sag, welches Format du willst, und verbessere schrittweise. Eine Vorlage baut das fest ein. Für das größere Handwerk siehe den [Leitfaden zum Prompt Engineering](@guide:prompt-engineering-guide) und die [Prompt-Analyse für Einsteiger](@guide:prompts).
+Jede Vorlage folgt fünf Feldern: Situation, Aufgabe, Kontext, Einschränkungen und Ausgabeformat. Eckige Klammern sind deine Lücken. Die Anbieter-Leitfäden von [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) und [Google](https://aistudio.google.com/docs/prompting-strategies) geben denselben Grundrat: sei klar und konkret, gib Kontext, sag, welches Format du willst, und verbessere schrittweise. Eine Vorlage baut das fest ein. Für das größere Handwerk siehe den [Leitfaden zum Prompt Engineering](@guide:prompt-engineering-guide) und den [Einsteiger-Artikel zum Prompting](@guide:prompts).
 
 Der allgemeine Rahmen, aus dem die acht unten geschnitten sind:
 

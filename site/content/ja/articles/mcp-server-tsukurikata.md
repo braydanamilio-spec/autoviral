@@ -21,7 +21,7 @@ verified: 2026-12-02
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-公式ドキュメントを言い換えると、MCP（Model Context Protocol）はAIアプリケーションを外部のツールやデータにつなぐオープンな標準で、公式の[アーキテクチャ概要](https://modelcontextprotocol.io/docs/learn/architecture)ではホスト、クライアント、サーバーの3つに分けて説明されています。この**初心者向けMCPサーバー作成チュートリアル**は、その考え方をもとにした小さな実習です。30～60分で読み取り専用のツールを1つ作り、AIアプリにつないで、アシスタントがそれを呼び出す様子を確認します。先に背景を知りたい方は、[MCPとは何か](@guide:mcp)の解説をお読みください。
+AIに危険なものを触らせずに、1時間以内に動くMCPサーバーを作れるでしょうか。最初のツールが読み取り専用なら可能です。この**初心者向けMCPサーバー作成チュートリアル**では、テキストファイルを読む小さなPythonツール`list_tasks`を1つ作り、AIアプリにつないで、アシスタントがそれを呼び出す様子を確認します。MCP（Model Context Protocol）はAIアプリケーションを外部のツールやデータにつなぐオープンな標準で、公式の[アーキテクチャ概要](https://modelcontextprotocol.io/docs/learn/architecture)ではホスト、クライアント、サーバーの3つに分けて説明されています。先に背景を知りたい方は、[MCPとは何か](@guide:mcp)の解説をお読みください。
 
 ## これから作るもの
 

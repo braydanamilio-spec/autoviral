@@ -37,7 +37,7 @@ Em uma chamada normal de [API](@guide:what-is-api), seu programa pergunta e o se
 | Principal risco | Chamadas desperdiçadas, [limites de taxa](@guide:rate-limit-429) | Entregas falsificadas, repetidas ou perdidas |
 | Como você se atualiza | No próximo polling | Novas tentativas do remetente ou uma ferramenta de reenvio, se houver |
 
-Em ferramentas sem código, um webhook costuma ser o gatilho que inicia um fluxo de trabalho. Se for o seu caso, comece pelo básico de automação com IA e pelo [planejador da primeira automação](@res:automation), e confira quais verificações de assinatura a sua ferramenta faz.
+Em ferramentas sem código, um webhook costuma ser o gatilho que inicia um fluxo de trabalho. Se for o seu caso, comece entendendo o fluxo de automação da sua ferramenta e confira quais verificações de assinatura a sua ferramenta faz.
 
 ## Como a assinatura funciona
 

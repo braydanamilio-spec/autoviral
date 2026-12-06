@@ -24,7 +24,7 @@ Why do you retype nearly the same request every Monday, when the parts that chan
 
 ## How to read the catalog
 
-Every template follows five slots: situation, task, context, constraints and output format. Square brackets are your blanks. Vendor guides from [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) and [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) give the same basic advice: be clear and specific, give context, say what format you want, and iterate. A template bakes that in. For the wider craft, see the [prompt engineering guide](@guide:prompt-engineering-guide) and the [beginner prompting article](@guide:prompts).
+Every template follows five slots: situation, task, context, constraints and output format. Square brackets are your blanks. Vendor guides from [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) and [Google](https://aistudio.google.com/docs/prompting-strategies) give the same basic advice: be clear and specific, give context, say what format you want, and iterate. A template bakes that in. For the wider craft, see the [prompt engineering guide](@guide:prompt-engineering-guide) and the [beginner prompting article](@guide:prompts).
 
 The generic frame, from which the eight below are cut:
 

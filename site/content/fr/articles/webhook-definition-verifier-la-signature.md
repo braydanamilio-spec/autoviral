@@ -37,7 +37,7 @@ Avec un appel d'[API](@guide:what-is-api) normal, ton programme demande et le se
 | Risque principal | Appels gaspillés, [limites de débit](@guide:rate-limit-429) | Livraisons falsifiées, répétées ou perdues |
 | Comment rattraper | À l'interrogation suivante | Réessais de l'émetteur ou outil de renvoi, s'il existe |
 
-Dans les outils sans code, un webhook est souvent le déclencheur qui lance un flux. Si c'est ton cas, commence par les bases de l'automatisation par IA et le [planificateur de première automatisation](@res:automation), et vérifie quels contrôles de signature ton outil effectue.
+Dans les outils sans code, un webhook est souvent le déclencheur qui lance un flux. Si c'est ton cas, commence par comprendre le flux d'automatisation de ton outil et vérifie quels contrôles de signature ton outil effectue.
 
 ## Comment fonctionne la signature
 

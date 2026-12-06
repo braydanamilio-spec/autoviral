@@ -48,7 +48,7 @@ Qui non c'è nulla di malevolo. Ogni riga è stata aggiunta da qualcuno con una 
 | --- | --- | --- |
 | "Usa TypeScript e React e un backend Node." | Claude può leggerlo dal codice | Costa contesto, non aggiunge informazioni |
 | "Scrivi buon codice e fai attenzione." | Non verificabile | Nessuno, Claude compreso, può dire se è stata seguita |
-| Un elenco di ogni file | Duplica il repository | Diventa obsoleto; la documentazione dice di omettere ciò che Claude può leggere da solo |
+| Un elenco di ogni file | Duplica il repository | Diventa obsoleto; la documentazione indica che il taglio di `/doctor` elimina strutture di cartelle e altro contenuto che Claude ricava dal codice |
 | "Usa sempre le tabulazioni. Non usare mai le tabulazioni." | Contraddizione | La documentazione avverte che Claude può scegliere una delle due |
 | "La password del db è hunter2" | Segreto in un file versionato | Finisce nel controllo di versione; usa variabili d'ambiente o regole di permesso |
 | "Per favore non toccare la cartella generata!!!" | Regola rigida scritta come testo | La documentazione tratta CLAUDE.md come contesto, non come applicazione forzata |
