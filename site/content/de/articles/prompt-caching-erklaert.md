@@ -6,7 +6,7 @@ date: 2026-11-20
 order: 3
 resource: caching
 related: tokens, context, claude-code
-value: Adds a break-even calculation from published price multipliers, a correct cache_control snippet and a hit-rate debugging runbook.
+value: Ergänzt eine Break-even-Rechnung aus veröffentlichten Preisfaktoren, ein korrektes cache_control-Snippet und eine Anleitung zur Fehlersuche bei der Trefferquote.
 verified: 2026-12-02
 format: mini-project
 opening: quote-from-docs
@@ -18,7 +18,7 @@ In diesem Mini-Projekt baust du ein kleines Python-Skript, führst es viermal au
 
 ## Warum der Aufwand: das Problem in einem Absatz
 
-Ein Sprachmodell liest bei jeder Anfrage die gesamte Eingabe. Stell dir einen Support-Bot mit 6.000 Tokens Anweisungen und einer Kundenfrage von 50 Tokens vor. Ohne Caching verarbeitet das Modell bei jeder von tausend täglichen Fragen rund 6.050 Tokens, und 99 Prozent davon sind identisch. Die Eingabe wird pro [Token](@guide:tokens) abgerechnet, und lange Eingaben brauchen auch länger. Mit Caching speichert der Anbieter den verarbeiteten Zustand des **Anfangs** deines Prompts für begrenzte Zeit. Beginnt die nächste Anfrage mit exakt demselben Text, lädt er diesen Zustand und verarbeitet nur den neuen Teil. Die Antwort bleibt von derselben Art: Caching ändert, wie die Eingabe verarbeitet und berechnet wird, nicht das Verhalten des Modells.
+Ein Sprachmodell liest bei jeder Anfrage die gesamte Eingabe. Stell dir einen Support-Bot mit 6.000 Tokens Anweisungen und einer Kundenfrage von 50 Tokens vor. Ohne Caching verarbeitet das Modell bei jeder von tausend täglichen Fragen rund 6.050 Tokens, und 99 % davon sind identisch. Die Eingabe wird pro [Token](@guide:tokens) abgerechnet, und lange Eingaben brauchen auch länger. Mit Caching speichert der Anbieter den verarbeiteten Zustand des **Anfangs** deines Prompts für begrenzte Zeit. Beginnt die nächste Anfrage mit exakt demselben Text, lädt er diesen Zustand und verarbeitet nur den neuen Teil. Die Antwort bleibt von derselben Art: Caching ändert, wie die Eingabe verarbeitet und berechnet wird, nicht das Verhalten des Modells.
 
 ## Die Meilensteine
 
@@ -113,11 +113,11 @@ Mit den veröffentlichten Faktoren von Anthropic, Stand 2026-12-02 (Schreiben 1,
 | 2 | 2 | 1,35 |
 | 10 | 10 | 2,15 |
 
-Die Formel lautet `1,25 + 0,1 x (N - 1)` unter der Annahme, dass jede Anfrage trifft. Bei einmaligen Prompts verliert Caching. Liegen Anfragen mehr als 5 Minuten auseinander, zahlt jede erneut das Schreiben, und die Ein-Stunden-Option passt womöglich besser. Rechne das mit der aktuellen Preisliste deines Anbieters nach. Andere Anbieter unterscheiden sich: Laut [OpenAI-Leitfaden zu Prompt Caching](https://developers.openai.com/api/docs/guides/prompt-caching) ist Caching für unterstützte Modelle standardmäßig aktiv und verbilligt gecachte Eingaben je nach Modell um bis zu 95 Prozent. Googles [Gemini-Dokumentation zu Caching](https://aistudio.google.com/docs/caching) beschreibt implizites Caching (ohne Schreibaufschlag) und explizites Caching, das du selbst verwaltest.
+Die Formel lautet `1,25 + 0,1 x (N - 1)` unter der Annahme, dass jede Anfrage trifft. Bei einmaligen Prompts verliert Caching. Liegen Anfragen mehr als 5 Minuten auseinander, zahlt jede erneut das Schreiben, und die Ein-Stunden-Option passt womöglich besser. Rechne das mit der aktuellen Preisliste deines Anbieters nach. Andere Anbieter unterscheiden sich: Laut [OpenAI-Leitfaden zu Prompt Caching](https://developers.openai.com/api/docs/guides/prompt-caching) ist Caching für unterstützte Modelle standardmäßig aktiv und verbilligt gecachte Eingaben je nach Modell um bis zu 95 %. Googles [Gemini-Dokumentation zu Caching](https://aistudio.google.com/docs/caching) beschreibt implizites Caching (ohne Schreibaufschlag) und explizites Caching, das du selbst verwaltest.
 
 **Erwartetes Ergebnis:** eine Zahl N, ab der sich Caching für deinen eigenen Datenverkehr lohnt.
 
-## Es hat nicht geklappt: Prüfliste
+## Es hat nicht geklappt: Checkliste
 
 Bleibt `gelesen` bei 0, obwohl du Treffer erwartest, gehe in dieser Reihenfolge vor:
 
@@ -138,9 +138,9 @@ Bleibt `gelesen` bei 0, obwohl du Treffer erwartest, gehe in dieser Reihenfolge 
 
 **Sicherheit und Datenschutz.** Gecachte Inhalte sind weiterhin deine Daten. Lies die Aufbewahrungsbedingungen des Anbieters und setze nie nutzerspezifische Geheimnisse in ein gemeinsames Präfix. Gerade bei personenbezogenen Daten lohnt ein Blick in den Auftragsverarbeitungsvertrag.
 
-**Wann das nicht zutrifft.** Apps mit wenig Verkehr, Prompts unter der Mindestlänge und Anfragen, die sich über Stunden verteilen, profitieren kaum. Wer nur Chat-Apps nutzt, kann nichts davon steuern. Außerdem stammen unsere Zahlen aus veröffentlichten Faktoren und einem anschaulichen Skript. Wir haben keine Latenz gemessen, miss also selbst.
+**Wann dieser Rat nicht gilt:** Apps mit wenig Verkehr, Prompts unter der Mindestlänge und Anfragen, die sich über Stunden verteilen, profitieren kaum. Wer nur Chat-Apps nutzt, kann nichts davon steuern. Außerdem stammen unsere Zahlen aus veröffentlichten Faktoren und einem anschaulichen Skript. Wir haben keine Latenz gemessen, miss also selbst.
 
-## Das Wichtigste auf einen Blick
+## Das Wichtigste in Kürze
 
 - Prompt Caching verwendet die verarbeitete Form eines identischen Prompt-Anfangs wieder.
 - Es senkt Kosten und Wartezeit bei wiederholten Inhalten, nicht bei einmaligen Prompts.
@@ -148,9 +148,11 @@ Bleibt `gelesen` bei 0, obwohl du Treffer erwartest, gehe in dieser Reihenfolge 
 - Verlass dich nicht auf Preise oder Zeitlimits aus einem Artikel. Prüfe die aktuelle Dokumentation des Anbieters.
 - Belege Cache-Treffer mit den Verbrauchszahlen, wie in den Meilensteinen 2 bis 4.
 
-Mit der kostenlosen [Prompt-Caching-Checkliste](@res:caching) unten prüfst du deine eigenen Prompts, bevor du sie in Betrieb nimmst.
+Mit der kostenlosen [Checkliste zu Prompt Caching](@res:caching) unten prüfst du deine eigenen Prompts, bevor du sie in Betrieb nimmst.
 
-**Quellen (geprüft am 2026-12-02)**
+## Quellen
+
+Zuletzt geprüft: 2026-12-02.
 
 - [Anthropic: Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [OpenAI: Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)

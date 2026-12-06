@@ -1,7 +1,7 @@
 ---
 id: ai-learning-roadmap
 title: KI lernen: Dein 30-Tage-Plan, gebaut in 1 Stunde
-description: Eine KI-Lern-Roadmap, die du in unter einer Stunde selbst baust: sechs Meilensteine ergeben 30-Tage-Plan, Lerntagebuch und einen ersten Schritt.
+description: Eine KI-Lern-Roadmap, die du in unter einer Stunde selbst baust: sechs Meilensteine ergeben einen 30-Tage-Plan, ein Lerntagebuch und einen ersten Schritt.
 date: 2027-01-25
 publish_at: 2027-01-25T09:00
 order: 130
@@ -54,7 +54,7 @@ Auf die letzte Spalte kommt es an. „Ich habe es geprüft“ macht aus Lesen ei
 
 ### Meilenstein 3 (20 Minuten): Die vier Wochen ausfüllen
 
-Kopiere diese Tabelle in deine Roadmap-Notiz, öffne jede Anleitung einmal, um zu bestätigen, dass es die gewünschte ist, und lösche alles, was du lieber auslässt. Mach dir keine Sorgen um lückenlose Teilnahme: Wenn du drei Tage verpasst, mach dort weiter, wo du aufgehört hast.
+Kopiere diese Tabelle in deine Roadmap-Notiz, öffne jede Anleitung einmal, um zu prüfen, ob es die richtige ist, und lösche alles, was du lieber auslässt. Mach dir keine Sorgen um lückenlose Teilnahme: Wenn du drei Tage verpasst, mach dort weiter, wo du aufgehört hast.
 
 | Woche | Thema und tägliche Schritte | Wochenprojekt |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ Die Tage 29 und 30 sind der Rückblick (siehe Meilenstein 6).
 
 ### Meilenstein 4 (5 Minuten): In den Kalender eintragen
 
-Plane 30 Termine zu je zwanzig Minuten ein, oder die Zahl aus Meilenstein 1, jeden Tag zur selben Zeit. Benenne jeden Termin mit seiner Tagesnummer. Kurze, wiederholte Einheiten schlagen den Wochenend-Marathon, und an echten Aufgaben zu üben (E-Mails, Notizen, Pläne, die du schon hast) schlägt Spielzeugbeispiele.
+Plane 30 Termine zu je zwanzig Minuten ein, oder die Zahl aus Meilenstein 1, jeden Tag zur selben Zeit. Benenne jeden Termin mit seiner Tagesnummer. Kurze, wiederholte Einheiten schlagen den Wochenend-Marathon, und an echten Aufgaben zu üben (E-Mails, Notizen, Pläne, die du schon hast) schlägt Spielbeispiele.
 
 **Erwartetes Ergebnis:** Kalendereinträge „KI Tag 1“ bis „KI Tag 30“, der erste für morgen.
 
@@ -105,7 +105,7 @@ An den Tagen 29 und 30 blickst du zurück und fragst: Welche Ideen kann ich jetz
 
 Die Reihenfolge ist Absicht: zuerst Vokabular, damit Tokens, Kontextfenster und Halluzinationen die meisten späteren Überraschungen erklären; dann Prompting, die Fähigkeit mit der größten Hebelwirkung, weil sie jeden anderen Schritt verbessert; dann Tools und Datenschutz; dann ein Workflow, den du dokumentierst. Googles [Machine Learning Glossary](https://developers.google.com/machine-learning/glossary) ist ein gutes Nachschlagewerk, wenn ein Begriff in einer Anleitung unbekannt ist.
 
-### Wann das NICHT gilt
+### Wann dieser Rat nicht gilt
 
 Wenn du beruflich ins Machine-Learning-Engineering wechselst, sind 30 Tage Tool-Nutzung nur der erste Schritt, und du brauchst Mathematik und Programmierung. Wenn dein Arbeitgeber KI-Tools einschränkt, befolge die Richtlinie und übe nur mit öffentlichem Material. Wenn du schon gut promptest, überspring Woche 2 und nutze die Zeit für Woche 4.
 
@@ -124,16 +124,21 @@ Wenn du beruflich ins Machine-Learning-Engineering wechselst, sind 30 Tage Tool-
 ## Häufige Fragen
 
 ### Wie lange dauert es als Einsteiger, KI zu lernen?
+
 Den guten Umgang mit KI-Tools kannst du in etwa einem Monat mit kurzen täglichen Einheiten lernen. KI-Ingenieur oder Forscher zu werden, dauert viel länger und verlangt mehr Mathematik und Programmierung.
 
 ### Muss ich programmieren können, um KI zu lernen?
+
 Nicht, um Assistenten zu nutzen, Prompts zu schreiben oder einfache Workflows zu bauen. Programmieren wird wichtig, wenn du Modelle oder eigene Anwendungen bauen willst.
 
 ### Was sollte ich über KI zuerst lernen?
+
 Beginne mit dem Grundvokabular: Tokens, Kontextfenster und Halluzinationen. Geh dann zum Prompting über, das fast jede andere Aufgabe verbessert.
 
 ### Mit welchem KI-Tool sollten Einsteiger anfangen?
+
 Jeder große Assistent mit kostenlosem Tarif ist ein guter Ausgangspunkt. Probiere zwei aus, vergleiche sie an einer Aufgabe, die dir wichtig ist, und prüfe aktuelle Tarifgrenzen und Datenschutzeinstellungen, bevor du dich festlegst.
 
 ### Wie halte ich mit den schnellen KI-Neuigkeiten Schritt?
+
 Du musst sie nicht täglich verfolgen. Lerne die Grundlagen, überprüfe deine Tools monatlich und nutze die offizielle Dokumentation der Anbieter für aktuelle Funktionen und Preise.

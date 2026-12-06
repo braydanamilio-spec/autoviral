@@ -25,7 +25,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Ein Prompt sagt einem Modell, was **dieses Mal** zu tun ist. Ein Agent Skill ist eine gespeicherte Vorgehensweise, die der Agent **immer dann aufgreifen kann, wenn eine passende Aufgabe auftaucht**. Konkret ist ein Skill ein Ordner mit einer Datei namens `SKILL.md`: oben ein kurzer Name und eine Beschreibung, darunter Anweisungen in Markdown, dazu optional Skripte und Referenzdateien. Der Agent sieht zuerst Name und Beschreibung und öffnet den Rest nur, wenn die Aufgabe es verlangt.
 
-Das Format wurde von Anthropic entwickelt und als [offener Standard](https://agentskills.io/home) veröffentlicht, den eine Reihe von Agentenprodukten unterstützt. Welche Funktionen unterstützt werden, ist unterschiedlich, prüfe also die Dokumentation deines Werkzeugs.
+Das Format wurde von Anthropic entwickelt und als [offener Standard](https://agentskills.io/home) veröffentlicht, den eine Reihe von Agentenprodukten unterstützt. Welche Funktionen unterstützt werden, ist unterschiedlich, prüfe also die Dokumentation deines Tools.
 
 ## Was in einem Skill steckt
 
@@ -177,7 +177,7 @@ Der Test auf „Use when“ ist unsere eigene Gewohnheitsprüfung, keine Regel d
 
 ## Wohin damit
 
-In Claude Code sind die dokumentierten Orte `~/.claude/skills/<skill-name>/SKILL.md` für deine eigenen Projekte und `.claude/skills/<skill-name>/SKILL.md` innerhalb eines Repositorys, das du zum Teilen committen kannst. Du kannst den Agenten den Skill wählen lassen oder `/skill-name` tippen. Die Orte können sich ändern, und andere Produkte unterscheiden sich. Anthropics Übersicht weist auch darauf hin, dass eigene Skills nicht zwischen claude.ai, der API und Claude Code synchronisiert werden. Bist du neu mit dem Werkzeug, beginne mit der [Claude-Code-Anleitung für Anfänger](@guide:claude-code).
+In Claude Code sind die dokumentierten Orte `~/.claude/skills/<skill-name>/SKILL.md` für deine eigenen Projekte und `.claude/skills/<skill-name>/SKILL.md` innerhalb eines Repositorys, das du zum Teilen committen kannst. Du kannst den Agenten den Skill wählen lassen oder `/skill-name` tippen. Die Orte können sich ändern, und andere Produkte unterscheiden sich. Anthropics Übersicht weist auch darauf hin, dass eigene Skills nicht zwischen claude.ai, der API und Claude Code synchronisiert werden. Bist du neu bei Claude Code, beginne mit der [Claude-Code-Anleitung für Anfänger](@guide:claude-code).
 
 ## Testen, ob er auslöst
 
@@ -205,7 +205,7 @@ Ein Skill besteht aus Anweisungen und möglicherweise Code. Behandle die Install
 - Prüfe vorab genehmigte Werkzeuge sorgfältig; das Feld `allowed-tools` ist in der Spezifikation als experimentell markiert. In Claude Code kann ein Skill in einem Repository damit Werkzeuge ausführen, ohne dich zu fragen, prüfe also vor der Arbeit in fremden Repositorys.
 - Achte auf Zeilen, die mit `!` gefolgt von einem Befehl beginnen, oder auf Codeblöcke, die mit drei Backticks und `!` geöffnet werden. Claude Code kann diese ausführen, bevor das Modell den Skill liest.
 
-Die Gewohnheiten aus [KI-Code prüfen](@guide:review-ai-code) gelten auch für mitgelieferte Skripte. Eine einseitige Referenz zum Werkzeug selbst findest du im [Claude-Code-Spickzettel](@res:claude-code).
+Die Gewohnheiten aus [KI-Code prüfen](@guide:review-ai-code) gelten auch für mitgelieferte Skripte. Eine einseitige Referenz zu Claude Code selbst findest du im [Claude-Code-Spickzettel](@res:claude-code).
 
 ## Zur Vertiefung
 
@@ -231,6 +231,6 @@ Nein. Der [Agent](@guide:agents) ist das, was plant und handelt. Ein Skill ist W
 
 Nein. Er ist eine Anleitung für ein Modell, und der Agent kann ihn nicht laden oder nicht jede Zeile befolgen. Harte Grenzen setzt du mit Berechtigungen oder Code durch.
 
-### Funktioniert mein Skill auch in anderen Werkzeugen?
+### Funktioniert mein Skill auch in anderen Tools?
 
 Das grundlegende `SKILL.md`-Format ist gemeinsam, aber Zusatzfelder, Speicherorte und verfügbare Werkzeuge unterscheiden sich. Teste ihn in jedem Produkt, das du nutzen willst.

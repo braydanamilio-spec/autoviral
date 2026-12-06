@@ -112,9 +112,9 @@ EN_WORDS = re.compile(r"\b(the|and|of|with|your|you|for|how|what|is|are|to|in|on
 VI_FM_TEXT = ("title", "seo_title", "description", "value", "glance", "flow", "tags", "anchors")
 
 
-def vi_rules():
-    """The JSON block at the end of docs/GLOSSARY-vi.md: [{discouraged: regex, preferred: str}]."""
-    f = os.path.join(R, "docs", "GLOSSARY-vi.md")
+def vi_rules(lang="vi"):
+    """The JSON block at the end of docs/GLOSSARY-<lang>.md: [{discouraged: regex, preferred: str}]."""
+    f = os.path.join(R, "docs", "GLOSSARY-%s.md" % lang)
     if not os.path.exists(f):
         return []
     m = re.findall(r"(?s)```json\s*(\[.*?\])\s*```", open(f, encoding="utf-8").read())
@@ -128,15 +128,22 @@ def vi_prose(a):
     return re.sub(r"https?://\S+", "", body)
 
 
-def check_lang_vi(arts, strict=False):
-    """Vietnamese lint: English sentences in front-matter text fields are errors; glossary variants are warnings (errors with --strict)."""
-    bad, warn, rules = [], 0, vi_rules()
+EN_WORDS_LATIN = re.compile(r"\b(the|and|of|with|your|you|how|what|are|that|this|from|not|can|when)\b", re.I)
+
+
+def check_lang_vi(arts, strict=False, lang="vi"):
+    """Language lint: English sentences in front-matter text fields are errors; glossary variants are warnings (errors with --strict)."""
+    bad, warn, rules = [], 0, vi_rules(lang)
     for a in arts:
-        if a["lang"] != "vi":
+        if a["lang"] != lang:
             continue
         for k in VI_FM_TEXT:
             v = str(a["meta"].get(k, ""))
-            if v and len(EN_WORDS.findall(v)) >= 3 and not re.search(r"[À-ỹà-ỹ]", v):
+            if lang == "vi":
+                en = v and len(EN_WORDS.findall(v)) >= 3 and not re.search(r"[À-ỹà-ỹ]", v)
+            else:
+                en = v and len(EN_WORDS_LATIN.findall(v)) >= 3
+            if en:
                 bad.append("%s: English text in front matter '%s': %s" % (a["key"], k, v[:70]))
         text = vi_prose(a)
         for rx, pref in rules:
@@ -147,8 +154,8 @@ def check_lang_vi(arts, strict=False):
                     bad.append(msg)
                 else:
                     warn += 1
-                    print("::warning title=vi-glossary::" + msg)
-    print("vi-lint: %d article(s), %d glossary warning(s)" % (sum(a["lang"] == "vi" for a in arts), warn))
+                    print("::warning title=%s-glossary::%s" % (lang, msg))
+    print("%s-lint: %d article(s), %d glossary warning(s)" % (lang, sum(a["lang"] == lang for a in arts), warn))
     return bad
 
 
@@ -251,7 +258,7 @@ def main():
         print("article-qa parity: %d problem(s)" % len(bad)); sys.exit(1 if bad else 0)
     if o.cmd == "lang":   # `article_qa.py lang vi`: the positional is the language
         arts = [a for a in G.load() if a["lang"] == o.root and o.only in a["key"]]
-        bad = check_lang_vi(arts, o.strict) if o.root == "vi" else ["lang lint exists only for vi (docs/GLOSSARY-vi.md)"]
+        bad = check_lang_vi(arts, o.strict, o.root) if os.path.exists(os.path.join(R, "docs", "GLOSSARY-%s.md" % o.root)) else ["no docs/GLOSSARY-%s.md for this language" % o.root]
         for b in bad:
             print("::error title=article-qa::" + b)
         print("article-qa lang: %d problem(s)" % len(bad))

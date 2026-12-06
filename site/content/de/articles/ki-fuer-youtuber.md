@@ -15,7 +15,7 @@ sources: Offenlegung von verändertem oder synthetischem Inhalt (YouTube-Hilfe)|
 related: prompts, safety, youtube-subtitles-fix, free-workflow, hallucination
 level: Einsteiger
 verified: 2026-12-02
-value: A disclosure decision table mapped to what YouTube's help page lists as needing or not needing the AI label, a copy-paste script prompt that forces the model to use only the creator's own notes, and a fact-check log to catch AI errors before upload.
+value: Eine Entscheidungstabelle zur Kennzeichnung, die nach der Hilfeseite von YouTube abbildet, wann das KI-Label nötig ist und wann nicht, ein kopierfertiger Skript-Prompt, der das Modell zwingt, nur die eigenen Notizen des Kreativen zu nutzen, und ein Faktenprüfprotokoll, um KI-Fehler vor dem Upload zu fangen.
 format: mistakes
 opening: generic-you-situation
 ---
@@ -28,9 +28,9 @@ Die Kurzfassung der Lösung ist jedes Mal dieselbe. Lass die KI die lästigen Te
 
 ### Fehler 1: Ein Video bestellen, statt ein Versprechen zu schärfen
 
-**Was passiert.** Du bekommst ein Allerweltsskript, das zu jedem Kanal passen würde.
-**Warum.** Das Modell weiß nicht, was du getestet hast, was du glaubst und wer zuschaut. Also mittelt es das Internet.
-**Lösung.** Frage zuerst nur nach der Rahmung und nenne die Zielgruppe:
+**Was passiert:** Du bekommst ein Allerweltsskript, das zu jedem Kanal passen würde.
+**Warum:** Das Modell weiß nicht, was du getestet hast, was du glaubst und wer zuschaut. Also mittelt es das Internet.
+**Lösung:** Frage zuerst nur nach der Rahmung und nenne die Zielgruppe:
 
 > Ich mache Videos für Einsteiger über Videoschnitt am Heimrechner. Idee: „Warum mein alter Laptop beim Schneiden besser ist als mein neuer“. Gib mir fünf Möglichkeiten, das als klares Versprechen an Zuschauer zu formulieren, je ein Satz. Nenne danach drei Fragen, die ein skeptischer Zuschauer stellen würde.
 
@@ -38,37 +38,37 @@ Wähle eine Rahmung und schreibe sie oben in deine Notizen. Alles Weitere dient 
 
 ### Fehler 2: Das Modell das Material erfinden lassen
 
-**Was passiert.** In der Gliederung stehen „Tests“ und „Ergebnisse“, die du nie durchgeführt hast.
-**Warum.** Modelle füllen Lücken selbstsicher auf, ein Problem, das wir unter [KI-Halluzinationen](@guide:hallucination) erklären.
-**Lösung.** Füge deine eigenen Stichpunkte, Messwerte oder ein zweiminütiges Sprach-Transkript ein und bitte um eine Gliederung mit fünf bis sieben Abschnitten, jeweils mit geschätzter Sprechdauer. Schließe mit der Frage: „Welcher Teil ist am schwächsten oder verliert am ehesten Zuschauer?“
+**Was passiert:** In der Gliederung stehen „Tests“ und „Ergebnisse“, die du nie durchgeführt hast.
+**Warum:** Modelle füllen Lücken selbstsicher auf, ein Problem, das wir unter [KI-Halluzinationen](@guide:hallucination) erklären.
+**Lösung:** Füge deine eigenen Stichpunkte, Messwerte oder ein zweiminütiges Sprach-Transkript ein und bitte um eine Gliederung mit fünf bis sieben Abschnitten, jeweils mit geschätzter Sprechdauer. Schließe mit der Frage: „Welcher Teil ist am schwächsten oder verliert am ehesten Zuschauer?“
 
 ## Fehler beim Skripten
 
 ### Fehler 3: Den ersten Entwurf unverändert aufnehmen
 
-**Was passiert.** Alle Videos klingen mit der Zeit gleich, und nicht nach dir.
-**Warum.** Viel maschinelles Entwerfen glättet die Stimme zu einem Standardstil.
-**Lösung.** Gib eine Stilprobe mit (ein Absatz aus einem alten Video) und lass den Entwurf in Teilen schreiben: Einstieg, Hauptteile, Schluss. Dann kommt der menschliche Durchgang. Streiche, was du so nie sagen würdest, ersetze allgemeine Beispiele durch deine eigenen Geschichten, ergänze Details, die nur du kennst (Gerätenamen, Einstellungen, eigene Fehler), und schreibe pro Video mindestens einen Abschnitt komplett in deinen Worten.
+**Was passiert:** Alle Videos klingen mit der Zeit gleich, und nicht nach dir.
+**Warum:** Viel maschinelles Entwerfen glättet die Stimme zu einem Standardstil.
+**Lösung:** Gib eine Stilprobe mit (ein Absatz aus einem alten Video) und lass den Entwurf in Teilen schreiben: Einstieg, Hauptteile, Schluss. Dann kommt der menschliche Durchgang. Streiche, was du so nie sagen würdest, ersetze allgemeine Beispiele durch deine eigenen Geschichten, ergänze Details, die nur du kennst (Gerätenamen, Einstellungen, eigene Fehler), und schreibe pro Video mindestens einen Abschnitt komplett in deinen Worten.
 
 ### Fehler 4: Behauptungen vorlesen, die niemand geprüft hat
 
-**Was passiert.** Eine falsche Spezifikation, ein falscher Preis oder eine falsche Gesundheitsaussage geht vor die Kamera und bleibt für immer in den Kommentaren.
-**Warum.** Ein flüssiger Satz fühlt sich wahr an. Außerdem ändern sich Spezifikationen und Preise, nachdem das Modell trainiert wurde.
-**Lösung.** Nutze das Behauptungsprotokoll (siehe „Vertiefung“ unten) und sage im Bild „Stand zur Aufnahme“ oder „den aktuellen Preis prüfst du beim Hersteller“.
+**Was passiert:** Eine falsche Spezifikation, ein falscher Preis oder eine falsche Gesundheitsaussage geht vor die Kamera und bleibt für immer in den Kommentaren.
+**Warum:** Ein flüssiger Satz fühlt sich wahr an. Außerdem ändern sich Spezifikationen und Preise, nachdem das Modell trainiert wurde.
+**Lösung:** Nutze das Behauptungsprotokoll (siehe „Vertiefung“ unten) und sage im Bild „Stand zur Aufnahme“ oder „den aktuellen Preis prüfst du beim Hersteller“.
 
 ### Fehler 5: Erfundenen Zeitmarken vertrauen
 
-**Was passiert.** Kapitel springen an die falsche Stelle.
-**Warum.** Das Modell hat deinen fertigen Schnitt nie gesehen und rät.
-**Lösung.** Lass dir die Beschreibung nur als Zusammenfassung schreiben und baue jede Zeitmarke aus dem fertigen Schnitt neu.
+**Was passiert:** Kapitel springen an die falsche Stelle.
+**Warum:** Das Modell hat deinen fertigen Schnitt nie gesehen und rät.
+**Lösung:** Lass dir die Beschreibung nur als Zusammenfassung schreiben und baue jede Zeitmarke aus dem fertigen Schnitt neu.
 
 ## Fehler beim Veröffentlichen
 
 ### Fehler 6: Den zugkräftigsten Titel nehmen
 
-**Was passiert.** Du gewinnst einen Klick und verlierst Vertrauen, wenn das Video nicht liefert.
-**Warum.** Wer zwanzig Optionen verlangt, bekommt Übertreibung, solange du nicht selbst wertest.
-**Lösung.** Erzeuge zwanzig, wähle zwei oder drei aus und prüfe jede:
+**Was passiert:** Du gewinnst einen Klick und verlierst Vertrauen, wenn das Video nicht liefert.
+**Warum:** Wer zwanzig Optionen verlangt, bekommt Übertreibung, solange du nicht selbst wertest.
+**Lösung:** Erzeuge zwanzig, wähle zwei oder drei aus und prüfe jede:
 
 | Test | Frage |
 | --- | --- |
@@ -79,15 +79,15 @@ Wähle eine Rahmung und schreibe sie oben in deine Notizen. Alles Weitere dient 
 
 ### Fehler 7: Die Kennzeichnungsregel erraten
 
-**Was passiert.** Eine realistische synthetische Szene geht unmarkiert online, und es droht, dass ein Hinweis für dich ergänzt wird oder Sanktionen folgen.
-**Warum.** Die Regel richtet sich danach, was der Inhalt zeigt, und nicht danach, ob KI in deinem Ablauf vorkam. Das wird leicht verwechselt.
-**Lösung.** Lies vor jedem Upload die aktuelle Hilfeseite erneut. Die YouTube-Hilfe zur [Offenlegung veränderter oder synthetischer Inhalte](https://support.google.com/youtube/answer/14328491) erklärt, was einen Hinweis braucht und wo du ihn in YouTube Studio setzt. Der zugehörige [Beitrag im YouTube-Blog](https://blog.youtube/news-and-events/disclosing-ai-generated-content) liefert den Hintergrund. Ahme die Stimme oder das Gesicht einer echten Person nie ohne Erlaubnis nach.
+**Was passiert:** Eine realistische synthetische Szene geht unmarkiert online, und es droht, dass ein Hinweis für dich ergänzt wird oder Sanktionen folgen.
+**Warum:** Die Regel richtet sich danach, was der Inhalt zeigt, und nicht danach, ob KI in deinem Ablauf vorkam. Das wird leicht verwechselt.
+**Lösung:** Lies vor jedem Upload die aktuelle Hilfeseite erneut. Die YouTube-Hilfe zur [Offenlegung veränderter oder synthetischer Inhalte](https://support.google.com/youtube/answer/14328491) erklärt, was einen Hinweis braucht und wo du ihn in YouTube Studio setzt. Der zugehörige [Beitrag im YouTube-Blog](https://blog.youtube/news-and-events/disclosing-ai-generated-content) liefert den Hintergrund. Ahme die Stimme oder das Gesicht einer echten Person nie ohne Erlaubnis nach.
 
-### Fehler 8: Privates in ein Werkzeug einfügen, dessen Bedingungen du nicht kennst
+### Fehler 8: Privates in ein Tool einfügen, dessen Bedingungen du nicht kennst
 
-**Was passiert.** Unveröffentlichte Sponsoring-Bedingungen oder private Nachrichten landen in einem Verbraucherdienst.
-**Warum.** Es ist der schnellste Weg zu einer Zusammenfassung.
-**Lösung.** Prüfe zuerst die Datenschutzeinstellungen des Werkzeugs. Der Beitrag [KI sicher nutzen](@guide:safety) listet Alltagsgewohnheiten, und wie du Angebote ohne Bezahlung ausprobierst, zeigt [Kostenlose KI-Tools im Workflow](@guide:free-workflow). Welcher Assistent zu dir passt, findest du im [Vergleich der Assistenten](@guide:compare) heraus.
+**Was passiert:** Unveröffentlichte Sponsoring-Bedingungen oder private Nachrichten landen in einem Verbraucherdienst.
+**Warum:** Es ist der schnellste Weg zu einer Zusammenfassung.
+**Lösung:** Prüfe zuerst die Datenschutzeinstellungen des Tools. Der Beitrag [KI sicher nutzen](@guide:safety) listet Alltagsgewohnheiten, und wie du Angebote ohne Bezahlung ausprobierst, zeigt [Kostenlose KI-Tools im Workflow](@guide:free-workflow). Welcher Assistent zu dir passt, findest du im [Vergleich der Assistenten](@guide:compare) heraus.
 
 ## Vertiefung: Behauptungsprotokoll und Kennzeichnungstabelle
 
@@ -116,12 +116,11 @@ Die Seite sagt außerdem, dass wiederholtes Nichtkennzeichnen dazu führen kann,
 
 Eine Rechnung, die sich lohnt: Zwanzig Titel zu erzeugen und drei zu testen dauert Minuten, ein irreführender Titel kann Vertrauen beim Publikum monatelang kosten. Zwei weitere Fallen: eine Gliederung, die ein Konkurrenzvideo Szene für Szene spiegelt (bring einen eigenen Test oder eine eigene Geschichte ein), und ein Kalender ohne Rhythmus. Ein Muster, das für Einzelpersonen funktioniert: Montag Versprechen wählen, Dienstag gliedern und Belege sammeln, Mittwoch entwerfen und in die eigene Stimme bringen, Donnerstag aufnehmen und schneiden, Freitag Titel, Beschreibung und Checkliste, dann veröffentlichen.
 
-**Wann das NICHT passt.** Besteht dein Kanal hauptsächlich aus synthetischen Medien, Nachrichten oder Gesundheitsthemen, liegt die Latte für Kennzeichnung und Genauigkeit höher, und die Details der Richtlinien zählen mehr als jeder Tipp hier. Hast du bereits eine funktionierende Skript-Routine, setze KI nur an dem Schritt ein, der dich bremst. Auch für das Geldverdienen mit dem Kanal sind die [Monetarisierungsrichtlinien](https://support.google.com/youtube/answer/1311392) Pflichtlektüre, und Googles Hinweise zu [KI-generierten Inhalten](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) nennen manuelles Prüfen vor der Veröffentlichung als Maßstab.
+**Wann dieser Rat nicht gilt:** Besteht dein Kanal hauptsächlich aus synthetischen Medien, Nachrichten oder Gesundheitsthemen, liegt die Latte für Kennzeichnung und Genauigkeit höher, und die Details der Richtlinien zählen mehr als jeder Tipp hier. Hast du bereits eine funktionierende Skript-Routine, setze KI nur an dem Schritt ein, der dich bremst. Auch für das Geldverdienen mit dem Kanal sind die [Monetarisierungsrichtlinien](https://support.google.com/youtube/answer/1311392) Pflichtlektüre, und Googles Hinweise zu [KI-generierten Inhalten](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) nennen manuelles Prüfen vor der Veröffentlichung als Maßstab.
 
 Aus deinen eigenen Erfahrungen machst du eine wiederholbare Routine mit der kostenlosen [Workflow-Vorlage für KI-gestützte Inhalte](@res:free-workflow), die du an deinen Kanal anpasst.
 
-## Das Wichtigste auf einen Blick
-
+## Das Wichtigste in Kürze
 - Nutze KI für Ideen, Struktur, Entwürfe und Checklisten und halte Meinung und Fakten in deiner Hand.
 - Gib ihr deine eigenen Notizen oder ein Transkript, damit das Skript nach dir klingt.
 - Erzeuge viele Titel und wähle nach Ehrlichkeit, Klarheit und Konkretheit.
@@ -129,8 +128,7 @@ Aus deinen eigenen Erfahrungen machst du eine wiederholbare Routine mit der kost
 - Lies vor dem Veröffentlichen realistischer synthetischer Inhalte die aktuellen Kennzeichnungsregeln von YouTube.
 - Baue dir eine feste Checkliste für den Upload, damit jedes Video glatter läuft.
 
-## FAQ
-
+## Häufige Fragen
 ### Darf ich KI für YouTube-Skripte nutzen?
 
 Ja, als Entwurfshilfe. Gib ihr deine Notizen und eine Stilprobe, schreibe das Ergebnis in eigenen Worten um und prüfe alle Fakten. Ein Skript, das nach dir klingt und eigene Erfahrung enthält, hilft Zuschauern meist mehr als ein unbearbeiteter KI-Entwurf.
@@ -141,7 +139,7 @@ Das hängt davon ab, was du erstellt hast. YouTube verlangt von Kanälen, realis
 
 ### Welche KI ist für YouTuber am besten?
 
-Ein bestes Werkzeug gibt es nicht. Allgemeine Assistenten eignen sich für Ideen, Gliederungen und Entwürfe, andere Werkzeuge übernehmen Schnitt oder Untertitel. Funktionen und Preise ändern sich, probiere deshalb zuerst eine kostenlose Variante an einem echten Video aus, bevor du zahlst.
+Ein bestes Tool gibt es nicht. Allgemeine Assistenten eignen sich für Ideen, Gliederungen und Entwürfe, andere Tools übernehmen Schnitt oder Untertitel. Funktionen und Preise ändern sich, probiere deshalb zuerst eine kostenlose Variante an einem echten Video aus, bevor du zahlst.
 
 ### Schadet KI-generierter Inhalt meinem Kanal?
 

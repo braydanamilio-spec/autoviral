@@ -22,7 +22,7 @@ verified: 2026-12-05
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Du darfst KI für ein Essay nur so weit nutzen, wie es die Regeln für genau diese Aufgabe erlauben. Die Antwort darauf, wie man KI für Essays nutzt, hat also vier Teile. Lies zuerst die Regel. Frage nach, wenn sie unklar ist. Argumentation und Sätze bleiben deine eigenen. Und sage dann ehrlich, was das Werkzeug getan hat.
+Du darfst KI für ein Essay nur so weit nutzen, wie es die Regeln für genau diese Aufgabe erlauben. Die Antwort darauf, wie man KI für Essays nutzt, hat also vier Teile. Lies zuerst die Regel. Frage nach, wenn sie unklar ist. Argumentation und Sätze bleiben deine eigenen. Und sage dann ehrlich, was das Tool getan hat.
 
 In diesem Leitfaden geht es nicht darum, KI-Nutzung zu verstecken. Ist eine Nutzung verboten, lass sie. Ist sie erlaubt, hast du nichts zu verbergen, und eine kurze Aufzeichnung macht das leicht nachweisbar.
 
@@ -33,12 +33,12 @@ Eine weltweit einheitliche Regel gibt es nicht. Zwei offizielle Hochschulseiten 
 | Frage | Studierendenseite der University of Sydney | Leitlinienseite der University of Birmingham |
 |---|---|---|
 | Wo darf KI genutzt werden? | Offene Prüfungsleistungen erlauben sie; beaufsichtigte „sichere“ verbieten sie in der Regel, sofern die Modulbeschreibung sie nicht erlaubt | Die jeweilige Aufgabe oder das Modul entscheidet, ob sie erlaubt ist |
-| Was muss angegeben werden? | KI-Nutzung, einschließlich Werkzeugen zum Übersetzen, Paraphrasieren und Referenzieren; einfache Rechtschreib- und Grammatikkorrektur ist ausgenommen | Ob KI zur Unterstützung der Prüfungsleistung genutzt wurde, mit Name des Werkzeugs und Beschreibung der Nutzung |
+| Was muss angegeben werden? | KI-Nutzung, einschließlich Tools zum Übersetzen, Paraphrasieren und Referenzieren; einfache Rechtschreib- und Grammatikkorrektur ist ausgenommen | Ob KI zur Unterstützung der Prüfungsleistung genutzt wurde, mit Name des Tools und Beschreibung der Nutzung |
 | Was musst du eventuell vorzeigen? | Aufzeichnungen zur Nutzung und Kopien der KI-Ausgaben werden empfohlen | Prompts, Ausgaben und die von dir vorgenommenen Änderungen |
 
-Beide Seiten wurden am 5. Dezember 2026 gelesen und können sich ändern. Sie gelten für die eigenen Studierenden, nicht für dich, sofern du nicht dort studierst. Maßgeblich ist die Anweisung deiner Lehrperson für diese Aufgabe.
+Beide Seiten wurden am 2026-12-05 gelesen und können sich ändern. Sie gelten für die eigenen Studierenden, nicht für dich, sofern du nicht dort studierst. Maßgeblich ist die Anweisung deiner Lehrperson für diese Aufgabe.
 
-## Bevor du das KI-Werkzeug öffnest
+## Bevor du das KI-Tool öffnest
 
 - Lies die Aufgabenstellung, die Kursbeschreibung und die Integritätsrichtlinie deiner Schule. Durchsuche jede nach „KI“, „AI“, „generativ“ und „Unterstützung“.
 - Finde heraus, welche Nutzungen erlaubt sind: ein Thema erklären, Ideen sammeln, gliedern, Rückmeldung zu einem Entwurf, Sprachkorrektur oder Übersetzung. Die Erlaubnis für das eine gilt nicht für alles.
@@ -50,7 +50,7 @@ Eine kurze Nachricht genügt:
 
 ```text
 Hallo [Name],
-darf ich für das Essay [Name der Aufgabe] ein KI-Werkzeug nutzen, um:
+darf ich für das Essay [Name der Aufgabe] ein KI-Tool nutzen, um:
 1) Begriffe erklären zu lassen, die ich nicht verstehe,
 2) Fragen zu meiner Gliederung vorschlagen zu lassen,
 3) unklare Sätze in meinem eigenen Entwurf markieren zu lassen?
@@ -79,15 +79,15 @@ Wenn du eine Tatsache oder Quelle nennst, sage dazu, dass ich sie prüfen muss.
 Meine Aufgabenregel lautet: [Regel einfügen].
 ```
 
-Das Werkzeug kann trotzdem abdriften und einen umgeschriebenen Absatz anbieten. Füge ihn nicht ein. Mehr zum Formulieren von Anfragen findest du unter [bessere Prompts schreiben](@guide:prompts).
+Das Tool kann trotzdem abdriften und einen umgeschriebenen Absatz anbieten. Füge ihn nicht ein. Mehr zum Formulieren von Anfragen findest du unter [bessere Prompts schreiben](@guide:prompts).
 
-Ein fertiges Essay anzufordern und als eigenes einzureichen, ist etwas anderes. Ebenso, KI-Text durch ein Paraphrasierwerkzeug zu schicken. Keines von beidem macht die Arbeit zu deiner.
+Ein fertiges Essay anzufordern und als eigenes einzureichen, ist etwas anderes. Ebenso, KI-Text durch ein Paraphrasier-Tool zu schicken. Keines von beidem macht die Arbeit zu deiner.
 
 ## Prüfe Fakten und Quellen selbst
 
-KI-Werkzeuge können Falsches mit großer Sicherheit behaupten, auch Bücher, Artikel und Zitate, die nicht existieren. Auf der Seite aus Sydney heißt es, erfundene oder nicht existierende Quellen seien Verstöße gegen die akademische Integrität und könnten Punkte kosten. Lies, [warum KI Dinge erfindet](@guide:hallucination), bevor du irgendeiner Behauptung vertraust.
+KI-Tools können Falsches mit großer Sicherheit behaupten, auch Bücher, Artikel und Zitate, die nicht existieren. Auf der Seite aus Sydney heißt es, erfundene oder nicht existierende Quellen seien Verstöße gegen die akademische Integrität und könnten Punkte kosten. Lies, [warum KI Dinge erfindet](@guide:hallucination), bevor du irgendeiner Behauptung vertraust.
 
-Nutze eine einfache Regel: Nichts kommt in dein Essay, bevor du das Original geöffnet und die Aussage dort gefunden hast. MLA gibt einen passenden Rat zu Quellen, die eine KI-Antwort nennt: Die Originalquelle heranziehen und zitieren, nicht die Zusammenfassung der KI. Der Leitfaden zu [KI beim Lesen wissenschaftlicher Paper](@guide:ai-for-research-papers) zeigt, wie man in Schichten liest und jede Referenz prüft. Wenn du ein Werkzeug nutzt, um [ein langes Dokument zusammenzufassen](@guide:ai-summarize-documents), geh zu den Seiten zurück, die du zitieren willst.
+Nutze eine einfache Regel: Nichts kommt in dein Essay, bevor du das Original geöffnet und die Aussage dort gefunden hast. MLA gibt einen passenden Rat zu Quellen, die eine KI-Antwort nennt: Die Originalquelle heranziehen und zitieren, nicht die Zusammenfassung der KI. Der Leitfaden zu [KI beim Lesen wissenschaftlicher Paper](@guide:ai-for-research-papers) zeigt, wie man in Schichten liest und jede Referenz prüft. Wenn du ein Tool nutzt, um [ein langes Dokument zusammenzufassen](@guide:ai-summarize-documents), geh zu den Seiten zurück, die du zitieren willst.
 
 Achte darauf, was du hochlädst. Die Seite aus Sydney weist Studierende an, keine Kursmaterialien, keine Arbeiten anderer Studierender und keine personenbezogenen Daten einzugeben. Gehe die [Checkliste zum KI-Datenschutz](@guide:ai-privacy-checklist) durch, bevor du einen Entwurf einfügst, der echte Personen nennt.
 
@@ -95,7 +95,7 @@ Achte darauf, was du hochlädst. Die Seite aus Sydney weist Studierende an, kein
 
 Ein Eintrag kostet pro Sitzung eine Minute und beantwortet die meisten späteren Fragen. Bewahre datierte Fassungen deines Entwurfs, deine Lesenotizen und deine Chats auf. Eine kleine Tabelle reicht gut:
 
-| Datum | Werkzeug | Was ich gefragt habe | Was ich mit der Antwort gemacht habe |
+| Datum | Tool | Was ich gefragt habe | Was ich mit der Antwort gemacht habe |
 |---|---|---|---|
 | (Datum) | (Name und Version) | Lücken in meiner Gliederung | Ein selbst geschriebenes Gegenargument ergänzt |
 | (Datum) | (Name und Version) | Bedeutung eines Begriffs | Im Lehrbuch zum Kurs nachgeprüft |
@@ -106,13 +106,13 @@ Das hilft auch, wenn jemand bezweifelt, dass du die Arbeit geschrieben hast. Erk
 
 Zwei Dinge werden oft verwechselt. Eine **Angabe** (Acknowledgement) sagt, welche Hilfe du bekommen hast. Ein **Zitat** verweist auf konkrete Inhalte, die du wörtlich übernimmst, paraphrasierst oder einfügst.
 
-MLA rät, ein KI-Werkzeug zu zitieren, wenn du von ihm erzeugte Inhalte verwendest, und es nicht als Autor zu führen. Der Eintrag beschreibt den Prompt und nennt Werkzeug, Version, Unternehmen, Datum und einen Link. Für umfangreichere Nutzungen, die ein Zitat nicht abdeckt, verweist MLA auf eine gesonderte Angabe. Dein Kurs verlangt vielleicht einen anderen Stil, dann folge diesem.
+MLA rät, ein KI-Tool zu zitieren, wenn du von ihm erzeugte Inhalte verwendest, und es nicht als Autor zu führen. Der Eintrag beschreibt den Prompt und nennt Tool, Version, Unternehmen, Datum und einen Link. Für umfangreichere Nutzungen, die ein Zitat nicht abdeckt, verweist MLA auf eine gesonderte Angabe. Dein Kurs verlangt vielleicht einen anderen Stil, dann folge diesem.
 
 Hier ist eine Erklärung zum Anpassen. Streiche jeden Teil, der nicht zutrifft.
 
 ```text
 Erklärung zur KI-Nutzung
-Ich habe [Werkzeug, Version, Unternehmen, Link] am [Daten] genutzt.
+Ich habe [Tool, Version, Unternehmen, Link] am [Daten] genutzt.
 Genutzt habe ich es, um: [Begriffe erklären / meine Gliederung hinterfragen / unklare Sätze markieren].
 Nicht genutzt habe ich es, um: [den Essaytext zu schreiben oder umzuschreiben].
 Ich habe alle Fakten und Quellen in den Originalveröffentlichungen geprüft.
@@ -133,7 +133,7 @@ Lautet eine Antwort Nein, behebe das vor der Abgabe. Hast du bereits etwas getan
 
 ## Zur Vertiefung
 
-**Übersetzungs- und Grammatikwerkzeuge zählen manchmal auch.** Wer in einer Zweitsprache schreibt, sollte diesen Punkt sorgfältig prüfen. Sydney verlangt die Angabe von Übersetzungs- und Paraphrasierwerkzeugen, nimmt aber einfache Grammatikkorrektur aus. Eine andere Schule zieht die Grenze vielleicht anders. Der Leitfaden zum [Übersetzen von Dokumenten mit KI](@guide:ai-translation) behandelt die Genauigkeit, nicht die Erlaubnis.
+**Übersetzungs- und Grammatik-Tools zählen manchmal auch.** Wer in einer Zweitsprache schreibt, sollte diesen Punkt sorgfältig prüfen. Sydney verlangt die Angabe von Übersetzungs- und Paraphrasier-Tools, nimmt aber einfache Grammatikkorrektur aus. Eine andere Schule zieht die Grenze vielleicht anders. Der Leitfaden zum [Übersetzen von Dokumenten mit KI](@guide:ai-translation) behandelt die Genauigkeit, nicht die Erlaubnis.
 
 **Gruppenarbeit.** Einigt euch auf eine Regel für die ganze Gruppe und ein gemeinsames Protokoll. Die nicht angegebene Nutzung eines Mitglieds kann die Abgabe aller betreffen.
 
@@ -151,7 +151,7 @@ Du musst die Nutzung vielleicht trotzdem angeben. MLA verweist bei umfangreichen
 
 ### Darf KI meine Grammatik prüfen?
 
-Oft, aber nicht immer. Die Seite aus Sydney verlangt keine Angabe für einfache Rechtschreib- und Grammatikkorrektur. Werkzeuge, die Sätze umschreiben, sind etwas anderes, und Sprachkurse können Korrekturen ganz verbieten.
+Oft, aber nicht immer. Die Seite aus Sydney verlangt keine Angabe für einfache Rechtschreib- und Grammatikkorrektur. Tools, die Sätze umschreiben, sind etwas anderes, und Sprachkurse können Korrekturen ganz verbieten.
 
 ### Was, wenn meine Lehrperson sagt, mein Essay wirke KI-geschrieben?
 

@@ -1,11 +1,11 @@
 ---
 id: free-workflow
 title: Kostenlose KI-Tools: Workflow-Checkliste zum Abhaken
-description: Checkliste, die kostenlose KI-Tools für Planung, Recherche, Entwurf, Lektorat und Bilder verkettet, mit Limit-Protokoll und einer Regel, wann sich Zahlen lohnt.
+description: Checkliste, die kostenlose KI-Tools für Planung, Recherche, Entwurf, Lektorat, Bilder verkettet, mit Limit-Protokoll und Regel, wann Bezahlen lohnt.
 date: 2026-11-25
 order: 8
 resource: free-workflow
-value: A limits-log template and a pay-or-rotate rule, backed by the vendors' own current limits and data-control pages.
+value: Eine Vorlage für ein Limit-Protokoll und eine Regel, wann du zahlst oder das Tool wechselst, gestützt auf die aktuellen Limit- und Datenkontroll-Seiten der Anbieter selbst.
 verified: 2026-12-02
 related: prompts, tokens, rag
 format: checklist
@@ -16,7 +16,7 @@ opening: command-or-code
 Tool | Phase | Limit-Art | Zurücksetzung | Training mit meinen Daten? | Kommerziell erlaubt? | Quell-URL | Geprüft am
 ```
 
-Diese eine Zeile ist die nützlichste Gewohnheit in diesem Artikel: ein **Limit-Protokoll** mit einer Zeile pro kostenlosem Tool. Gratis-Stufen ändern sich oft, die dauerhafte Fähigkeit ist also, sie schnell zu prüfen, statt Zahlen auswendig zu lernen. Unten steht der ganze Workflow als Checkliste, die du bei jedem Projekt durchgehst: planen, recherchieren, entwerfen, lektorieren, Bilder, veröffentlichen. Konkrete Limits nennen wir bewusst nicht. Öffne die Seite des Anbieters und notiere, was dort heute steht.
+Diese eine Zeile ist die nützlichste Gewohnheit in diesem Artikel: ein **Limit-Protokoll** mit einer Zeile pro kostenlosem Tool. Gratisstufen ändern sich oft, die dauerhafte Fähigkeit ist also, sie schnell zu prüfen, statt Zahlen auswendig zu lernen. Unten steht der ganze Workflow als Checkliste, die du bei jedem Projekt durchgehst: planen, recherchieren, entwerfen, lektorieren, Bilder, veröffentlichen. Konkrete Limits nennen wir bewusst nicht. Öffne die Seite des Anbieters und notiere, was dort heute steht.
 
 ## Vorbereitung: bevor ein Projekt startet
 
@@ -30,7 +30,7 @@ Diese eine Zeile ist die nützlichste Gewohnheit in diesem Artikel: ein **Limit-
 
 - [ ] Schreibe vier Zeilen in eigenen Worten: Ziel, Zielgruppe, Format und Rahmen (Länge, Frist, Ton).
 - [ ] Gib sie einem allgemeinen Assistenten und bitte um eine Gliederung plus die Fragen, die er beantwortet haben möchte. Nutze die Gewohnheiten aus dem [Prompt-Leitfaden](@guide:prompts): klares Ziel, Kontext, Format.
-- [ ] Lade vertrauenswürdige Quellen in ein dokumentenbasiertes Recherchewerkzeug wie Googles NotebookLM. Es ist die [RAG](@guide:rag)-Idee als Produkt.
+- [ ] Lade vertrauenswürdige Quellen in ein dokumentenbasiertes Recherche-Tool wie Googles NotebookLM. Es ist die [RAG](@guide:rag)-Idee als Produkt.
 - [ ] Lass dir Zusammenfassungen, Vergleiche und Zitate **mit Fundstelle** geben und öffne die Fundstellen.
 - [ ] Bevorzuge Primärquellen: offizielle Dokumentation, Studien, Mitteilungen der Unternehmen.
 - [ ] Behandle jede Zahl ohne Quelle als ungeprüft und veröffentliche sie nicht. Das [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) ist eine gute Primärquelle, um über KI-Risiken nachzudenken.
@@ -56,7 +56,7 @@ Diese eine Zeile ist die nützlichste Gewohnheit in diesem Artikel: ein **Limit-
 - [ ] Lass einen Menschen gegenlesen, möglichst nicht nur den Autor.
 - [ ] Notiere nach der Veröffentlichung, was Leser gefragt oder missverstanden haben, und nimm es in die nächste Planung auf.
 
-## Gratis-Limits länger strecken
+## Gratislimits länger strecken
 
 - [ ] Nimm das kleinste Tool, das die Aufgabe erledigt.
 - [ ] Beginne für neue Aufgaben einen frischen Chat, damit sich alter Kontext nicht auftürmt (siehe [Kontextfenster](@guide:context)).
@@ -67,13 +67,13 @@ Diese eine Zeile ist die nützlichste Gewohnheit in diesem Artikel: ein **Limit-
 
 ## Datenschutz
 
-- [ ] Lies die Datenschutzeinstellungen jedes kostenlosen Tools. Gratis-Dienste gehen mit Daten womöglich anders um als Bezahl- oder Business-Tarife.
+- [ ] Lies die Datenschutzeinstellungen jedes kostenlosen Tools. Gratisdienste gehen mit Daten womöglich anders um als Bezahl- oder Business-Tarife.
 - [ ] Füge nie Passwörter, Kundenlisten, unveröffentlichte Zahlen oder andere vertrauliche Unterlagen in ein Tool ein, das du nicht geprüft hast. Wer personenbezogene Daten aus der EU verarbeitet, muss die DSGVO beachten.
 - [ ] Die ausführliche Einstellungsrunde findest du im Leitfaden [KI sicher nutzen](@guide:safety).
 
-## Vertiefung: was die Primärquellen sagen und wann Zahlen sinnvoll ist
+## Vertiefung: was die Primärquellen sagen und wann sich Bezahlen lohnt
 
-**Geprüft am 2026-12-02.** Googles Hilfeseiten nennen NotebookLM inzwischen „Gemini Notebook“. Die [Seite zu den Nutzungslimits](https://support.google.com/notebooklm/answer/17670842) nennt für die kostenlose „Standard“-Stufe keine feste Zahl, sagt, dass sich das Kontingent alle 5 Stunden bis zu einem Wochenlimit erneuert, und warnt, dass sich Limits ändern können. Die [Seite zu den Tarifen](https://support.google.com/notebooklm/answer/16213268) nennt ohne Tarif 100 Notizbücher pro Nutzer und 50 Quellen pro Notizbuch. Laut [Datenkontrollen-FAQ von OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) ist die Einstellung „Das Modell für alle verbessern“ bei persönlichen Konten standardmäßig an und lässt sich abschalten, ohne den Verlauf zu verlieren. Einen Vergleich der großen Assistenten findest du im [Vergleich ChatGPT, Claude und Gemini](@guide:compare).
+**Stand 2026-12-02.** Googles Hilfeseiten nennen NotebookLM inzwischen „Gemini Notebook“. Die [Seite zu den Nutzungslimits](https://support.google.com/notebooklm/answer/17670842) nennt für die kostenlose „Standard“-Stufe keine feste Zahl, sagt, dass sich das Kontingent alle 5 Stunden bis zu einem Wochenlimit erneuert, und warnt, dass sich Limits ändern können. Die [Seite zu den Tarifen](https://support.google.com/notebooklm/answer/16213268) nennt ohne Tarif 100 Notizbücher pro Nutzer und 50 Quellen pro Notizbuch. Laut [Datenkontrollen-FAQ von OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) ist die Einstellung „Das Modell für alle verbessern“ bei persönlichen Konten standardmäßig an und lässt sich abschalten, ohne den Verlauf zu verlieren. Einen Vergleich der großen Assistenten findest du im [Vergleich ChatGPT, Claude und Gemini](@guide:compare).
 
 **Faustregel: wann zahlen?** Zahle nur, wenn alle drei Punkte zutreffen: Dasselbe Limit bremst dich mindestens wöchentlich, die Aufgabe bringt oder spart dir Geld, und kein kostenloses Tool deckt diese Phase ab. Sonst wechselst du die Tools je nach Phase. Der Preis dafür: Das Wechseln kostet Kopierzeit, und deine Notizen müssen in einer einfachen Datei liegen, die dir gehört.
 
@@ -84,11 +84,11 @@ Diese eine Zeile ist die nützlichste Gewohnheit in diesem Artikel: ein **Limit-
 - Kunden- oder Mandantenmaterial in ein kostenloses Privatkonto kippen.
 - Eine Zahl veröffentlichen, die der Assistent geliefert hat, ohne ihre Quelle zu öffnen.
 
-**Wann das nicht passt.** Arbeitest du mit einem Konto deines Arbeitgebers oder deiner Schule, ersetzen dessen Bedingungen und Datenkontrollen die obigen Verbraucherregeln; frag deine Administration. Teams, die Prüfpfade oder garantierte Limits brauchen, sollten Business-Tarife prüfen.
+**Wann dieser Rat nicht gilt:** Arbeitest du mit einem Konto deines Arbeitgebers oder deiner Schule, ersetzen dessen Bedingungen und Datenkontrollen die obigen Verbraucherregeln; frag deine Administration. Teams, die Prüfpfade oder garantierte Limits brauchen, sollten Business-Tarife prüfen.
 
 Lade dir unten die kostenlose Workflow-Checkliste herunter (@res:free-workflow) und nutze sie für jedes Projekt.
 
-## Das Wichtigste auf einen Blick
+## Das Wichtigste in Kürze
 
 - Verkette Tools nach Phase: planen, recherchieren, entwerfen, lektorieren, Bilder, veröffentlichen.
 - Führe ein Limit-Protokoll aus offiziellen Seiten und prüfe es monatlich neu.
@@ -96,7 +96,9 @@ Lade dir unten die kostenlose Workflow-Checkliste herunter (@res:free-workflow) 
 - Zahle für einen belegten Engpass, nicht für jedes Tool.
 - Schütze Daten und kennzeichne KI-Unterstützung, wo es angemessen ist.
 
-### Quellen (geprüft am 2026-12-02)
+## Quellen
+
+Zuletzt geprüft: 2026-12-02.
 
 - [Gemini Notebook (NotebookLM): Nutzungslimits](https://support.google.com/notebooklm/answer/17670842)
 - [Gemini Notebook (NotebookLM): Tarife](https://support.google.com/notebooklm/answer/16213268)
@@ -107,7 +109,7 @@ Lade dir unten die kostenlose Workflow-Checkliste herunter (@res:free-workflow) 
 
 ### Welches kostenlose KI-Tool ist das beste?
 
-Das eine beste Tool gibt es nicht. Verschiedene Assistenten sind bei verschiedenen Aufgaben stärker, und ihre Gratis-Tarife und Modelle ändern sich oft. Probiere zwei oder drei an deinen eigenen Aufgaben aus und behalte, was zu dir passt.
+Das eine beste Tool gibt es nicht. Verschiedene Assistenten sind bei verschiedenen Aufgaben stärker, und ihre Gratistarife und Modelle ändern sich oft. Probiere zwei oder drei an deinen eigenen Aufgaben aus und behalte, was zu dir passt.
 
 ### Darf ich KI-generierte Inhalte kommerziell nutzen?
 
@@ -121,6 +123,6 @@ Frage nach Quellen, öffne sie, gleiche sie mit Primärdokumenten ab und veröff
 
 Nicht unbedingt. Die Bedingungen unterscheiden sich. Prüfe die Datenschutzeinstellungen und füge keine vertraulichen Unterlagen ein.
 
-### Was, wenn mir mitten im Projekt das Gratis-Kontingent ausgeht?
+### Was, wenn mir mitten im Projekt das Gratiskontingent ausgeht?
 
 Sichere deine Notizen in einer einfachen Datei, wechsle für den nächsten Schritt das Tool oder warte auf die Zurücksetzung. Wer in Phasen plant, hat das schnell erledigt.

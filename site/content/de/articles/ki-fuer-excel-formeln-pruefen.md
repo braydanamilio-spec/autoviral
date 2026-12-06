@@ -23,7 +23,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 **Mythos: Hat eine KI die Formel geschrieben und zeigt Excel eine Zahl, dann stimmt die Zahl.** Tut sie nicht. Excel prüft nur, ob die Formel gültig ist, nicht, ob sie das meint, was du gemeint hast. Eine Formel kann ohne Fehler laufen und trotzdem die falschen Zeilen addieren, Namen mit nachgestelltem Leerzeichen überspringen oder zu früh runden. **KI für Excel** ist hervorragend im Erklären und Entwerfen und unzuverlässig als eigener Richter.
 
-Deshalb ist diese Seite so aufgebaut, wie Probleme wirklich auftauchen: nach Symptom. Finde, was du siehst, arbeite die wahrscheinlichen Ursachen der Reihe nach ab, bestätige jede mit einer kurzen Prüfung und wende dann die Lösung an. Die Ideen gelten für Excel, Google Tabellen und ähnliche Werkzeuge.
+Deshalb ist diese Seite so aufgebaut, wie Probleme wirklich auftauchen: nach Symptom. Finde, was du siehst, arbeite die wahrscheinlichen Ursachen der Reihe nach ab, bestätige jede mit einer kurzen Prüfung und wende dann die Lösung an. Die Ideen gelten für Excel, Google Tabellen und ähnliche Tools.
 
 | Du siehst | Springe zu |
 | --- | --- |
@@ -44,7 +44,7 @@ Formel: [Formel]. Fehler: [genaue Meldung].
 Erkläre, was falsch ist, gib mir eine korrigierte Formel für Zeile 2 und drei Testfälle, die ich von Hand prüfen kann.
 ```
 
-Der letzte Satz zählt am meisten: Er zwingt den Assistenten zu sagen, wie eine richtige Antwort aussieht. Nimm zehn oder weniger anonymisierte Zeilen. Ersetze Namen, E-Mail-Adressen und Beträge, prüfe die Datenkontrollen deines Werkzeugs (OpenAI beschreibt seine Optionen in der [FAQ zu Datenkontrollen](https://help.openai.com/en/articles/7730893-data-controls-faq)) und halte die Regeln deines Arbeitgebers ein; siehe [KI sicher nutzen](@guide:safety). Unsere [Anleitung zu Prompts](@guide:prompts) und [Anthropics Best Practices für Prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) erklären, warum Kontext die Ergebnisse verändert. Microsofts eigener Assistent wird in [Erste Schritte mit Copilot in Excel](https://support.microsoft.com/en-us/copilot-excel) beschrieben; was du bekommst, hängt von deinem Tarif, deiner Plattform und deinen Einstellungen ab.
+Der letzte Satz zählt am meisten: Er zwingt den Assistenten zu sagen, wie eine richtige Antwort aussieht. Nimm zehn oder weniger anonymisierte Zeilen. Ersetze Namen, E-Mail-Adressen und Beträge, prüfe die Datenkontrollen deines Tools (OpenAI beschreibt seine Optionen in der [FAQ zu Datenkontrollen](https://help.openai.com/en/articles/7730893-data-controls-faq)) und halte die Regeln deines Arbeitgebers ein; siehe [KI sicher nutzen](@guide:safety). Unsere [Anleitung zu Prompts](@guide:prompts) und [Anthropics Best Practices für Prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) erklären, warum Kontext die Ergebnisse verändert. Microsofts eigener Assistent wird in [Erste Schritte mit Copilot in Excel](https://support.microsoft.com/en-us/copilot-excel) beschrieben; was du bekommst, hängt von deinem Tarif, deiner Plattform und deinen Einstellungen ab.
 
 ## Symptom 1: #WERT! in vielen Zeilen
 
@@ -55,7 +55,7 @@ Der letzte Satz zählt am meisten: Er zwingt den Assistenten zu sagen, wie eine 
 3. Ein verirrtes Leerzeichen oder geschütztes Leerzeichen in einer Zahlenzelle.
 4. Ein Bereich, wo ein einzelner Wert erwartet wird.
 
-**Bestätigen.** Klicke auf eine fehlerhafte Zelle und nutze dann Formeln > Formelauswertung (englisch Formulas > Evaluate Formula), die Microsoft in [Verschachtelte Formel schrittweise auswerten](https://support.microsoft.com/en-us/excel/evaluate-a-nested-formula-one-step-at-a-time) beschreibt. Gehe Schritt für Schritt, bis der erste Teil zu einem Fehler oder zu Text wird. So zählst du als Text gespeicherte Zahlen (Bereich anpassen):
+**So prüfst du es:** Klicke auf eine fehlerhafte Zelle und nutze dann Formeln > Formelauswertung (englisch Formulas > Evaluate Formula), die Microsoft in [Verschachtelte Formel schrittweise auswerten](https://support.microsoft.com/en-us/excel/evaluate-a-nested-formula-one-step-at-a-time) beschreibt. Gehe Schritt für Schritt, bis der erste Teil zu einem Fehler oder zu Text wird. So zählst du als Text gespeicherte Zahlen (Bereich anpassen):
 
 ```excel
 =SUMMENPRODUKT(NICHT(ISTZAHL(B2:B100))*(B2:B100<>""))
@@ -63,7 +63,7 @@ Der letzte Satz zählt am meisten: Er zwingt den Assistenten zu sagen, wie eine 
 
 Alles über 0 heißt, dass einige Einträge Text sind.
 
-**Lösung.** Für Ursache 1 gib 0 statt `""` zurück und blende Nullen über ein Zahlenformat aus, oder sichere die Formel ab, die den Wert weiterverwendet: `=WENN(C2="";"";C2*D2)`. Für Ursache 2 und 3 konvertiere in einer Hilfsspalte und lass die Formel darauf zeigen.
+**Lösung:** Für Ursache 1 gib 0 statt `""` zurück und blende Nullen über ein Zahlenformat aus, oder sichere die Formel ab, die den Wert weiterverwendet: `=WENN(C2="";"";C2*D2)`. Für Ursache 2 und 3 konvertiere in einer Hilfsspalte und lass die Formel darauf zeigen.
 
 ## Symptom 2: Die Summe ist falsch oder nur Zeile 2 sieht richtig aus
 
@@ -76,9 +76,9 @@ Es wird kein Fehler angezeigt, und deshalb ist dies das gefährliche Symptom.
 3. Zu früh gerundet, sodass sich kleine Differenzen aufsummieren.
 4. Doppelt gezählte Duplikate oder leere Zellen, die als null behandelt werden, obwohl sie übersprungen werden sollten.
 
-**Bestätigen.** Filtere einen Kunden und addiere die Beträge von Hand. Teste dann die Randzeilen: eine leere, ein Duplikat, einen negativen Wert, einen Textwert, einen Kunden ohne Bestellungen (zeigt er 0 statt eines Fehlers?).
+**So prüfst du es:** Filtere einen Kunden und addiere die Beträge von Hand. Teste dann die Randzeilen: eine leere, ein Duplikat, einen negativen Wert, einen Textwert, einen Kunden ohne Bestellungen (zeigt er 0 statt eines Fehlers?).
 
-**Lösung.** Bereinige Namen in einer Hilfsspalte mit `=GLÄTTEN(A2)`, nutze eine Tabelle, damit neue Zeilen automatisch dabei sind, und runde einmal am Ende. Bitte den Assistenten um „eine Version, die auch ein Anfänger pflegen kann“, statt um einen cleveren Einzeiler.
+**Lösung:** Bereinige Namen in einer Hilfsspalte mit `=GLÄTTEN(A2)`, nutze eine Tabelle, damit neue Zeilen automatisch dabei sind, und runde einmal am Ende. Bitte den Assistenten um „eine Version, die auch ein Anfänger pflegen kann“, statt um einen cleveren Einzeiler.
 
 ## Symptom 3: #NV, #NAME? oder die Formel wird abgelehnt
 
@@ -89,9 +89,9 @@ Es wird kein Fehler angezeigt, und deshalb ist dies das gefährliche Symptom.
 3. **#NV** von einer Suche mit exakter Übereinstimmung, die den Schlüssel nicht findet: wieder nachgestellte Leerzeichen, oder Zahlen auf der einen und Text auf der anderen Seite.
 4. Eine vertauschte Reihenfolge der Argumente, die Modelle manchmal erzeugen.
 
-**Bestätigen.** Nenne dem Assistenten deine Version und Regionaleinstellungen und bitte um eine Alternative mit INDEX/VERGLEICH, falls XVERWEIS das Problem ist. Prüfe den Suchschlüssel auf beiden Seiten mit `=ISTZAHL(A2)`.
+**So prüfst du es:** Nenne dem Assistenten deine Version und Regionaleinstellungen und bitte um eine Alternative mit INDEX/VERGLEICH, falls XVERWEIS das Problem ist. Prüfe den Suchschlüssel auf beiden Seiten mit `=ISTZAHL(A2)`.
 
-**Lösung.** Nutze die kompatible Funktion, ersetze Kommas durch Semikolons, falls dein Gebietsschema das verlangt, und bereinige die Schlüsselspalten.
+**Lösung:** Nutze die kompatible Funktion, ersetze Kommas durch Semikolons, falls dein Gebietsschema das verlangt, und bereinige die Schlüsselspalten.
 
 ## Beweise die Lösung: Prüfzellen, die dem Autor nicht trauen
 
@@ -103,7 +103,7 @@ Wer auch immer die Formel geschrieben hat: Ergänze eine unabhängige zweite Met
 
 Ein in der Liste fehlender Kunde oder ein Name mit überzähligem Leerzeichen lässt hier ABWEICHUNG erscheinen. Führe ein Rohdatenblatt, das du nie bearbeitest, baue Formeln auf einem anderen Blatt, färbe Eingaben anders als Formeln und schreibe den Zweck komplexer Formeln in einen Kommentar. Kannst du eine Formel einem Kollegen nicht erklären, nachdem die KI sie dir erklärt hat, vereinfache sie.
 
-## Zur Vertiefung: Welches Werkzeug, und wann das nicht gilt
+## Zur Vertiefung: Welches Tool, und wann das nicht gilt
 
 Frage den Assistenten, welcher Ansatz passt, bevor er eine Formel mit 400 Zeichen schreibt.
 
@@ -115,7 +115,7 @@ Frage den Assistenten, welcher Ansatz passt, bevor er eine Formel mit 400 Zeiche
 
 Verwandte Fallen: volatile Funktionen, die große Dateien bremsen, und KI-„Korrekturen“, die still einen Bereich oder eine Rundung ändern. Dieselbe Gewohnheit, erst zu prüfen und dann zu vertrauen, gilt für Forschungsdaten, wie in [KI für wissenschaftliche Paper](@guide:ai-for-research-papers). Selbstsicher falsche Antworten sind das Muster, das in [KI-Halluzinationen](@guide:hallucination) beschrieben wird, und einen kostenlosen Assistenten findest du leicht in unserer Liste der besten kostenlosen KI-Tools.
 
-**Wann das NICHT gilt.** Fließt die Tabelle in Finanzberichte, Prüfungen oder regulierte Zahlen ein, kommt zuerst der Prüf- und Änderungskontrollprozess deiner Organisation, und KI-Vorschläge sind nur Entwürfe. Für eine einmalige persönliche Liste ist so viel Prüfung mehr, als du brauchst.
+**Wann dieser Rat nicht gilt:** Fließt die Tabelle in Finanzberichte, Prüfungen oder regulierte Zahlen ein, kommt zuerst der Prüf- und Änderungskontrollprozess deiner Organisation, und KI-Vorschläge sind nur Entwürfe. Für eine einmalige persönliche Liste ist so viel Prüfung mehr, als du brauchst.
 
 ## Der nächste Schritt
 
@@ -136,7 +136,7 @@ Ja, oft kann es erklären, warum eine Formel scheitert, und eine korrigierte vor
 
 ### Ist es sicher, meine Tabelle in ein KI-Tool hochzuladen?
 
-Nicht ohne Nachdenken. Tabellen enthalten oft persönliche oder vertrauliche Informationen. Nutze anonymisierte Stichproben, prüfe die Dateneinstellungen des Werkzeugs und halte dich an die Richtlinie deines Arbeitgebers. Für sensible Dateien verwende nur Werkzeuge, die deine Organisation freigegeben hat.
+Nicht ohne Nachdenken. Tabellen enthalten oft persönliche oder vertrauliche Informationen. Nutze anonymisierte Stichproben, prüfe die Dateneinstellungen des Tools und halte dich an die Richtlinie deines Arbeitgebers. Für sensible Dateien verwende nur Tools, die deine Organisation freigegeben hat.
 
 ### Was ist die beste KI für Excel?
 

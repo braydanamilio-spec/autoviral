@@ -41,7 +41,7 @@ Geh also davon aus, dass das Modell sich manchmal überreden lässt, und baue so
 
 | Maßnahme | Wie sie aussieht |
 | --- | --- |
-| Verhalten einschränken | Rolle und Umfang im Systemprompt festlegen |
+| Verhalten einschränken | Rolle und Umfang im System-Prompt festlegen |
 | Ausgabeformate definieren | Feste Struktur verlangen und im Code prüfen |
 | Ein- und Ausgabe filtern | Auffällige Muster erkennen, Abfluss sensibler Daten stoppen |
 | Geringste Rechte | Ein Agent, der Mails liest, muss keine senden |
@@ -49,7 +49,7 @@ Geh also davon aus, dass das Modell sich manchmal überreden lässt, und baue so
 | Externe Inhalte trennen | Quelle kennzeichnen, aus den Anweisungen heraushalten |
 | Angriffstests | Vor dem echten Einsatz feindselige Beispiele durchspielen |
 
-Für die Claude API ist der [Leitfaden von Anthropic](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks) konkreter: Nicht vertrauenswürdige Inhalte gehören in `tool_result`-Blöcke, nicht in den Systemprompt. Kennzeichne die Quelle, kodiere nicht vertrauenswürdige Strings als JSON und schreibe in den Systemprompt, dass Werkzeuginhalte Daten sind, keine Anweisungen.
+Für die Claude API ist der [Leitfaden von Anthropic](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks) konkreter: Nicht vertrauenswürdige Inhalte gehören in `tool_result`-Blöcke, nicht in den System-Prompt. Kennzeichne die Quelle, kodiere nicht vertrauenswürdige Strings als JSON und schreibe in den System-Prompt, dass Werkzeuginhalte Daten sind, keine Anweisungen.
 
 ## Baue ein Tool-Gate
 

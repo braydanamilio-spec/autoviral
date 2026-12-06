@@ -118,7 +118,7 @@ Scheitern viele Videos auf mehreren Geräten, suche in der YouTube-Hilfe-Communi
 
 Zuschauer sollten den Videolink, das Gerät, die App oder den Browser senden und angeben, ob die CC-Taste erscheint. Uploader sollten mit den veröffentlichten Sprachen antworten. Das erspart mehrere Raterunden.
 
-Creator, die Untertitel in ihre Routine aufnehmen wollen, können [KI für YouTuber](@guide:ai-for-youtube-creators) lesen und unsere [kostenlose KI-Workflow-Checkliste](@res:free-workflow) neben die Upload-Schritte legen. Wenn du Untertitel mit einem KI-Werkzeug korrigierst, prüfe Namen und Zahlen selbst, wegen des Risikos von [erfundenem Text](@guide:hallucination).
+Wer Untertitel in die eigene Routine aufnehmen will, kann [KI für YouTuber](@guide:ai-for-youtube-creators) lesen und unsere [kostenlose KI-Workflow-Checkliste](@res:free-workflow) neben die Upload-Schritte legen. Wenn du Untertitel mit einem KI-Tool korrigierst, prüfe Namen und Zahlen selbst, wegen des Risikos von [erfundenem Text](@guide:hallucination).
 
 ## Das Wichtigste in Kürze
 

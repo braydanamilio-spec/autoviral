@@ -29,12 +29,12 @@ Dieser Leitfaden gibt wieder, was offizielle Seiten am angegebenen Prüfdatum sa
 ## Die kurze Checkliste
 
 - Lies die Bedingungen des Musiktools für **deinen Tarif** am Tag der Erzeugung.
-- Bestätige, dass die gewünschte Nutzung abgedeckt ist: Video, Werbung, Streaming-Veröffentlichung, Kundenarbeit.
-- Prüfe, dass jede Eingabe (Text, Audio, Stimme) dir gehört oder lizenziert ist.
-- Höre auf eine wiedererkennbare Stimme, Melodie oder Textzeile.
+- Prüfe, ob die gewünschte Nutzung abgedeckt ist: Video, Werbung, Streaming-Veröffentlichung, Kundenarbeit.
+- Stelle sicher, dass jede Eingabe (Text, Audio, Stimme) dir gehört oder lizenziert ist.
+- Achte beim Probehören auf wiedererkennbare Stimmen, Melodien oder Textzeilen.
 - Befolge die Regel der Plattform zur KI-Offenlegung.
 - Beanspruche nicht mehr Urheberschaft, als du beigetragen hast.
-- Speichere einen datierten Eintrag zum Track.
+- Lege einen datierten Eintrag zum Track an.
 
 Der Rest erklärt jede Zeile.
 
@@ -65,7 +65,7 @@ Die Antwort ist von Land zu Land verschieden.
 
 **Vereinigte Staaten.** Die [Mitteilung des Copyright Office zu Teil 2 seines KI-Berichts](https://www.copyright.gov/newsnet/2025/1060.html) sagt, dass generative Ergebnisse nur dort geschützt werden können, wo ein menschlicher Urheber genügend der ausdrucksbezogenen Elemente bestimmt hat. Dazu kann ein von Menschen geschriebenes Werk gehören, das im Ergebnis wahrnehmbar bleibt, oder eine kreative Anordnung oder Veränderung durch eine Person. Das bloße Eingeben von Prompts reicht nicht. KI als Hilfsmittel zu verwenden, schließt den Schutz nicht schon von sich aus aus.
 
-**Vietnam.** Laut der [Zusammenfassung der Government News zum Dekret 134/2026/ND-CP](https://baochinhphu.vn/dieu-kien-de-tac-pham-do-ai-ho-tro-tao-ra-duoc-phap-luat-bao-ho-quyen-tac-gia-102260415163902936.htm) (auf Vietnamesisch, in Kraft seit 9. April 2026) ist ein mit einem KI-System geschaffenes Werk nur geschützt, wenn ein Mensch einen bedeutenden und entscheidenden kreativen Beitrag geleistet hat, die Verantwortung für Inhalt und Rechtmäßigkeit übernimmt und das Werk die Rechte am als Eingabe verwendeten Material nicht verletzt. Der Schöpfer muss seinen Beitrag nachweisen können und die KI-Nutzung ehrlich erklären, wenn eine zuständige Behörde danach fragt. Ein vollständig von KI erzeugtes Produkt begründet kein Urheberrecht. Dieselbe Zusammenfassung zählt unter anderem auf, was zu einem menschlichen Beitrag gehört: eigene originelle Eingaben liefern, die Befehle schreiben, die das System steuern, die Ergebnisse bewerten, auswählen und bearbeiten, sie anordnen und das Endergebnis festlegen. Diese Formulierung ist nicht dieselbe wie die US-Position zu Prompts, und diese Seite kann nicht sagen, wie eine Behörde sie auf deinen Song anwenden würde. Bewahre deinen Prompt-Verlauf und deine Entwürfe auf, die die Zusammenfassung als mögliche Nachweise nennt.
+**Vietnam.** Laut der [Zusammenfassung der Government News zum Dekret 134/2026/ND-CP](https://baochinhphu.vn/dieu-kien-de-tac-pham-do-ai-ho-tro-tao-ra-duoc-phap-luat-bao-ho-quyen-tac-gia-102260415163902936.htm) (auf Vietnamesisch, in Kraft seit 2026-04-09) ist ein mit einem KI-System geschaffenes Werk nur geschützt, wenn ein Mensch einen bedeutenden und entscheidenden kreativen Beitrag geleistet hat, die Verantwortung für Inhalt und Rechtmäßigkeit übernimmt und das Werk die Rechte am als Eingabe verwendeten Material nicht verletzt. Der Schöpfer muss seinen Beitrag nachweisen können und die KI-Nutzung ehrlich erklären, wenn eine zuständige Behörde danach fragt. Ein vollständig von KI erzeugtes Produkt begründet kein Urheberrecht. Dieselbe Zusammenfassung zählt unter anderem auf, was zu einem menschlichen Beitrag gehört: eigene originelle Eingaben liefern, die Befehle schreiben, die das System steuern, die Ergebnisse bewerten, auswählen und bearbeiten, sie anordnen und das Endergebnis festlegen. Diese Formulierung ist nicht dieselbe wie die US-Position zu Prompts, und diese Seite kann nicht sagen, wie eine Behörde sie auf deinen Song anwenden würde. Bewahre deinen Prompt-Verlauf und deine Entwürfe auf, die die Zusammenfassung als mögliche Nachweise nennt.
 
 Für andere Länder erkundige dich beim nationalen Urheberrechtsamt. Nimm nicht an, dass die Antwort eines Landes auch anderswo gilt.
 
@@ -83,17 +83,17 @@ Die Lizenz eines Tools kann dir keine Rechte geben, die du oder das Tool nie hat
 
 ## Plattformregeln: Offenlegung und Ansprüche
 
-Plattformen haben über das Gesetz hinaus eigene Regeln. Die [YouTube-Hilfe](https://support.google.com/youtube/answer/14328491) verlangt von Creatorn, realistische Inhalte offenzulegen, die mit KI erzeugt oder wesentlich verändert wurden, und zählt KI-generierte Musik dazu, wenn die Musik der Hauptfokus des Videos ist. Dort heißt es, dass wiederholtes Nichtoffenlegen dazu führen kann, dass YouTube ein Label hinzufügt oder Strafen verhängt, und dass die Offenlegung für sich weder die Reichweite noch die Berechtigung zum Verdienen einschränkt. Andere Plattformen und Distributoren haben andere Regeln, prüfe also jede, auf der du hochlädst.
+Plattformen haben über das Gesetz hinaus eigene Regeln. Die [YouTube-Hilfe](https://support.google.com/youtube/answer/14328491) verlangt von Kanalbetreibern, realistische Inhalte offenzulegen, die mit KI erzeugt oder wesentlich verändert wurden, und zählt KI-generierte Musik dazu, wenn die Musik der Hauptfokus des Videos ist. Dort heißt es, dass wiederholtes Nichtoffenlegen dazu führen kann, dass YouTube ein Label hinzufügt oder Strafen verhängt, und dass die Offenlegung für sich weder die Reichweite noch die Berechtigung zum Verdienen einschränkt. Andere Plattformen und Distributoren haben andere Regeln, prüfe also jede, auf der du hochlädst.
 
 Ein Anspruch (Claim) ist eine andere Sache. [Content ID](https://support.google.com/youtube/answer/6013276) gleicht Uploads mit Referenzdateien ab, und ein Anspruchsteller kann das Video sperren, monetarisieren oder verfolgen. Eine Lizenz eines Generators stoppt keinen automatischen Treffer. Erscheint ein Anspruch:
 
 1. Öffne die Details und sieh nach, welcher Teil übereinstimmt und wer den Anspruch erhebt.
-2. Ist der Anspruch berechtigt, akzeptiere ihn, oder stumme, kürze oder ersetze das Audio.
-3. Widersprich nur, wenn du die Rechte hast und sie nachweisen kannst. Ein Widerspruch ohne triftige Gründe kann in einem Entfernungsantrag und einer Verwarnung (Strike) enden.
+2. Ist der Anspruch berechtigt, akzeptiere ihn, oder schalte das Audio stumm, kürze oder ersetze es.
+3. Widersprich nur, wenn du die Rechte hast und sie nachweisen kannst. Ein Widerspruch ohne triftigen Grund kann mit einem Entfernungsantrag und einer Verwarnung (Strike) enden.
 
 Den übrigen Ablauf eines Kanals findest du in [KI für YouTuber](@guide:ai-for-youtube-creators). Wenn jemand deine Arbeit kopiert oder du ein Problem auf dieser Website melden musst, siehe [Urheberrecht und Takedown](@page:dmca).
 
-## Führe einen Eintrag pro Track
+## Lege pro Track einen Eintrag an
 
 Kopiere dies und speichere es neben der Audiodatei:
 
@@ -110,7 +110,7 @@ Wo veröffentlicht und welche KI-Offenlegung:
 Erhaltene Ansprüche oder Beschwerden:
 ```
 
-Der Eintrag beweist für sich nichts, aber ohne ihn kannst du Monate später einem Distributor, einem Kunden oder auf einen Anspruch womöglich nicht antworten. Speichere die Bedingungen so, wie sie an dem Tag lauteten, denn die Seite kann sich ändern.
+Der Eintrag beweist für sich nichts, aber ohne ihn kannst du Monate später womöglich weder einem Distributor oder Kunden noch einem Anspruch etwas entgegnen. Speichere die Bedingungen so, wie sie an dem Tag lauteten, denn die Seite kann sich ändern.
 
 ## Hör rein, bevor du veröffentlichst
 

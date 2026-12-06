@@ -32,7 +32,7 @@ Andere Sprachen (Deutsch liegt meist darüber), Code und stark formatierte Daten
 - [ ] Ich nutze stabile Anweisungen per Prompt Caching erneut, wenn mein Anbieter es unterstützt.
 - [ ] Ich verwende für einfache Aufgaben ein kleineres Modell.
 - [ ] Ich habe bei wichtigen oder teuren Aufgaben die echte Tokenzahl geprüft.
-- [ ] Ich weiß, dass Reasoning und Tool-Ergebnisse zusätzliche Tokens erzeugen können.
+- [ ] Ich weiß, dass Reasoning und Werkzeugergebnisse zusätzliche Tokens erzeugen können.
 - [ ] Ich lasse lange Verläufe zusammenfassen, bevor ich weitermache.
 
 ## Merke

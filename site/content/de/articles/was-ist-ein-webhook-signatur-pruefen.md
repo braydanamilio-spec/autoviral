@@ -35,13 +35,13 @@ Bei einem normalen Aufruf einer [API](@guide:what-is-api) fragt dein Programm un
 | Wer beginnt | Du | Der Absender |
 | Du brauchst | Einen Scheduler | Eine öffentliche HTTPS-Adresse |
 | Hauptrisiko | Unnötige Aufrufe, [Rate-Limits](@guide:rate-limit-429) | Gefälschte, doppelte oder verpasste Zustellungen |
-| So holst du auf | Nächste Abfrage | Wiederholungen des Absenders oder ein Werkzeug zur erneuten Zustellung, falls angeboten |
+| So holst du auf | Nächste Abfrage | Wiederholungen des Absenders oder ein Tool zur erneuten Zustellung, falls angeboten |
 
-In No-Code-Werkzeugen ist ein Webhook oft der Auslöser, der einen Workflow startet. Ist das dein Fall, beginne damit, den Automatisierungsablauf deines Werkzeugs zu verstehen, und prüfe, welche Signaturprüfungen dein Werkzeug durchführt.
+In No-Code-Tools ist ein Webhook oft der Auslöser, der einen Workflow startet. Ist das dein Fall, beginne damit, den Automatisierungsablauf deines Tools zu verstehen, und prüfe, welche Signaturprüfungen dein Tool durchführt.
 
 ## So funktioniert die Signatur
 
-Du und der Absender teilt ein Geheimnis. Der Absender schickt den Body durch HMAC mit SHA-256, mit dem Geheimnis als Schlüssel, und schreibt das Ergebnis in einen Header. Du wiederholst die Berechnung. Eine Übereinstimmung zeigt, dass der Absender das Geheimnis kannte und die signierten Bytes nicht verändert wurden. Die Signatur verbirgt den Inhalt nicht; diese Aufgabe übernimmt HTTPS.
+Du und der Absender teilt euch ein Geheimnis. Der Absender schickt den Body durch HMAC mit SHA-256, mit dem Geheimnis als Schlüssel, und schreibt das Ergebnis in einen Header. Du wiederholst die Berechnung. Eine Übereinstimmung zeigt, dass der Absender das Geheimnis kannte und die signierten Bytes nicht verändert wurden. Die Signatur verbirgt den Inhalt nicht; diese Aufgabe übernimmt HTTPS.
 
 Die Anbieter unterscheiden sich, übernimm also das exakte Rezept von der Seite deines Anbieters:
 
@@ -249,4 +249,4 @@ Prüfe, ob du die rohen Bytes signierst, das Geheimnis für genau diesen Endpunk
 
 ### Kann ich ohne öffentliche URL testen?
 
-Ja. Das Skript oben braucht keine. Für echte Ereignisse bieten manche Anbieter Weiterleitungswerkzeuge wie die Stripe CLI, und Tunneling-Dienste können einen lokalen Port zum vorübergehenden Testen erreichbar machen.
+Ja. Das Skript oben braucht keine. Für echte Ereignisse bieten manche Anbieter Weiterleitungs-Tools wie die Stripe CLI, und Tunneling-Dienste können einen lokalen Port zum vorübergehenden Testen erreichbar machen.

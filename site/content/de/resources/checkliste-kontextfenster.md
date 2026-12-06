@@ -41,7 +41,7 @@ Füge das Ergebnis als erste Nachricht in einen neuen Chat ein.
 | System-Anweisungen | Ja |
 | Alle früheren Nachrichten | Ja |
 | Eingefügte oder angehängte Dateien | Ja |
-| Tool- und Suchergebnisse | Ja |
+| Werkzeug- und Suchergebnisse | Ja |
 | Die Antwort, die gerade entsteht | Ja |
 
 ## Merke

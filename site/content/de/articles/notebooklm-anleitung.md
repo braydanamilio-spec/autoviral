@@ -114,11 +114,11 @@ Welches Tool zu welcher Situation passt:
 | Fakten jenseits deiner Dateien | Allgemeiner Assistent plus Webprüfung | Höheres Risiko erfundener Details |
 | Vertrauliches Material | Keins von beiden, bis die Vorgaben geprüft sind | Anonymisieren oder weglassen |
 
-**Wann dieser Rat NICHT gilt.** Wenn deine Quellen winzig sind oder du eine Antwort brauchst, die nicht darin steht, macht ein Notizbuch nur Umstände. Und ein Protokoll ist für beiläufiges Lesen übertrieben; nutze es, wenn du aus dem Ergebnis zitierst oder darauf eine Entscheidung stützt.
+**Wann dieser Rat nicht gilt:** Wenn deine Quellen winzig sind oder du eine Antwort brauchst, die nicht darin steht, macht ein Notizbuch nur Umstände. Und ein Protokoll ist für beiläufiges Lesen übertrieben; nutze es, wenn du aus dem Ergebnis zitierst oder darauf eine Entscheidung stützt.
 
 Bevor du dich auf eine Antwort verlässt, geh die [Checkliste zum KI-Faktencheck](@res:hallucination) durch. Sie gibt dir eine einfache Routine, um selbstsichere, aber falsche Aussagen zu erwischen.
 
-## Das Wichtigste auf einen Blick
+## Das Wichtigste in Kürze
 
 - NotebookLM, jetzt Gemini Notebook genannt, antwortet aus den Quellen, die du hinzufügst, und zeigt Belege direkt im Text.
 - Ein Notizbuch pro Thema liefert klarere Antworten als ein bunter Dateihaufen.

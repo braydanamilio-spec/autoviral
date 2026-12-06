@@ -229,7 +229,7 @@ Suche nach einem kurzen, nicht geheimen Präfix. Tippst du einen ganzen echten S
 - **Entscheide über die Historie.** Sie umzuschreiben stört den Betrieb und ist optional, sobald der alte Schlüssel tot ist.
 - **Baue eine Sperre ein**, damit derselbe Weg nicht erneut leaken kann.
 
-Zum Umschreiben der Historie dokumentiert GitHub das separate Werkzeug `git-filter-repo`. Lies die ganze Seite, bevor du es ausführst. Commit-Hashes ändern sich, und ein alter Klon kann die Daten zurückpushen. Kopien können auch in Forks, Klonen und zwischengespeicherten Ansichten überleben. Eine Datei oder einen Commit zu löschen ersetzt deshalb nie das Widerrufen des Schlüssels.
+Zum Umschreiben der Historie dokumentiert GitHub das separate Tool `git-filter-repo`. Lies die ganze Seite, bevor du es ausführst. Commit-Hashes ändern sich, und ein alter Klon kann die Daten zurückpushen. Kopien können auch in Forks, Klonen und zwischengespeicherten Ansichten überleben. Eine Datei oder einen Commit zu löschen ersetzt deshalb nie das Widerrufen des Schlüssels.
 
 ## Plane die Rotation, bevor du sie brauchst
 
@@ -245,11 +245,11 @@ Notiere zu jedem Schlüssel: seinen Namen, welcher Dienst ihn nutzt, wem er geh�
 
 **Lass auch die Plattform aufpassen.** Laut GitHub deckt das [Secret Scanning](https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning) die gesamte Historie öffentlicher Repositories kostenlos ab. Die [Push Protection](https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection) kann einen Push blockieren, der eine unterstützte Art von Geheimnis enthält. Sie erkennt nicht jedes Geheimnis, und eine Blockade lässt sich umgehen.
 
-**Achte auf KI-Werkzeuge.** Ein Coding-Assistent kann Dateien in deinem Projekt lesen. In [Claude Code](@guide:claude-code) kann eine Deny-Regel das Lesen von `.env` blockieren; siehe auch die [Einrichtung von CLAUDE.md](@guide:claude-md-project-setup) und den [Claude-Code-Spickzettel](@res:claude-code). Eine Regel begrenzt, was dieses Werkzeug liest, nicht jedes Programm, das du es ausführen lässt. Für Tool-Server zeigt unsere Seite zu [MCP-Konfigurationsfehlern](@guide:mcp-config-errors), wie man eine Konfiguration teilt, ohne Werte zu teilen. Inhalte, die ein Agent liest, können feindselige Anweisungen enthalten, lies also auch über [Prompt Injection](@guide:prompt-injection).
+**Achte auf KI-Tools.** Ein Coding-Assistent kann Dateien in deinem Projekt lesen. In [Claude Code](@guide:claude-code) kann eine Deny-Regel das Lesen von `.env` blockieren; siehe auch die [Einrichtung von CLAUDE.md](@guide:claude-md-project-setup) und den [Claude-Code-Spickzettel](@res:claude-code). Eine Regel begrenzt, was dieses Tool liest, nicht jedes Programm, das du es ausführen lässt. Für Tool-Server zeigt unsere Seite zu [MCP-Konfigurationsfehlern](@guide:mcp-config-errors), wie man eine Konfiguration teilt, ohne Werte zu teilen. Inhalte, die ein Agent liest, können feindselige Anweisungen enthalten, lies also auch über [Prompt Injection](@guide:prompt-injection).
 
-## Wann dieser Rat nicht passt
+## Wann dieser Rat nicht gilt
 
-Diese Seite eignet sich für Einzelpersonen und kleine Teams. Regulierte oder große Organisationen haben meist verbindliche Regeln zur Speicherung von Geheimnissen, zur Rotation und zur Meldung von Vorfällen. Halte dich daran und informiere dein Sicherheitsteam bei einem Leak schnell. Unser Scanner ist ein Lernwerkzeug und kein Ersatz für einen gepflegten Scanner. Für allgemeinere Gewohnheiten siehe [KI sicher nutzen](@guide:safety) und die [Checkliste für sichere KI-Nutzung](@res:safety).
+Diese Seite eignet sich für Einzelpersonen und kleine Teams. Regulierte oder große Organisationen haben meist verbindliche Regeln zur Speicherung von Geheimnissen, zur Rotation und zur Meldung von Vorfällen. Halte dich daran und informiere dein Sicherheitsteam bei einem Leak schnell. Unser Scanner dient zum Lernen und ersetzt keinen gepflegten Scanner. Für allgemeinere Gewohnheiten siehe [KI sicher nutzen](@guide:safety) und die [Checkliste für sichere KI-Nutzung](@res:safety).
 
 ## Häufige Fragen
 

@@ -1,25 +1,25 @@
 ---
 id: safety
 title: KI sicher nutzen: Checkliste für den Alltag
-description: KI sicher nutzen: was nicht in den Prompt gehört, wie Daten- und Trainingseinstellungen wirken, wie du Konten schützt und Antworten prüfst, bevor du handelst.
+description: KI sicher nutzen: was nicht in den Prompt gehört, wie Trainingseinstellungen wirken, wie du Konten schützt und Antworten prüfst, bevor du handelst.
 date: 2026-11-30
 order: 13
 resource: safety
 related: hallucination, prompts, agents
-value: A tested-pattern redaction script, a harmless prompt-injection canary test and a risk-to-control table tied to OWASP and NIST guidance.
+value: Ein getestetes Skript zum Schwärzen sensibler Muster, ein harmloser Canary-Test für Prompt Injection und eine Tabelle von Risiko zu Gegenmaßnahme, verankert in den Hinweisen von OWASP und NIST.
 verified: 2026-12-02
 format: checklist
 opening: myth
 sources: OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Data controls FAQ (OpenAI Help)|https://help.openai.com/en/articles/7730893-data-controls-faq;;Is my data used for model training? (Anthropic privacy center)|https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training;;Model Context Protocol specification|https://modelcontextprotocol.io/specification/latest
 ---
 
-**Der Irrglaube:** „Ich habe das Modelltraining abgeschaltet, also sind meine Chats privat und ich kann alles einfügen.“ Wer das Training abschaltet, begrenzt meist nur eine Verwendung seiner Daten. Das Gespräch wird dadurch nicht unsichtbar: Anbieter dürfen es weiterhin verarbeiten und speichern, um den Dienst zu betreiben. In dieser Lücke passieren die meisten alltäglichen Ausrutscher, deshalb ist dieser Leitfaden eine Arbeitscheckliste. Geh sie einmal durch, hake ab, was du erledigt hast, und komm wieder, wenn du ein neues Werkzeug dazunimmst. Technische Kenntnisse brauchst du dafür nicht.
+**Der Irrglaube:** „Ich habe das Modelltraining abgeschaltet, also sind meine Chats privat und ich kann alles einfügen.“ Wer das Training abschaltet, begrenzt meist nur eine Verwendung seiner Daten. Das Gespräch wird dadurch nicht unsichtbar: Anbieter dürfen es weiterhin verarbeiten und speichern, um den Dienst zu betreiben. In dieser Lücke passieren die meisten alltäglichen Ausrutscher, deshalb ist dieser Leitfaden eine Arbeitscheckliste. Geh sie einmal durch, hake ab, was du erledigt hast, und komm wieder, wenn du ein neues Tool dazunimmst. Technische Kenntnisse brauchst du dafür nicht.
 
 Unter jedem Punkt liegt eine einfache Regel: **Behandle jeden Prompt so, als könnte er gespeichert, gelesen oder geleakt werden**, und schick nur, womit du in diesem Fall leben könntest. Richtlinien unterscheiden sich je nach Produkt, Tarif und Einstellung und ändern sich, lies also die aktuelle Dokumentation des Anbieters, etwa die [Datenkontrollen-FAQ von OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) oder [Anthropics Artikel zu Trainingsdaten](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training), statt dich auf dein Gedächtnis oder diese Seite zu verlassen.
 
 ## Bevor du einfügst
 
-Lass das aus allgemeinen Chat-Werkzeugen heraus, sofern dein Arbeitgeber oder deine Schule das Werkzeug nicht ausdrücklich für diese Datenart freigegeben hat.
+Lass das aus allgemeinen Chat-Werkzeugen heraus, sofern dein Arbeitgeber oder deine Schule das Tool nicht ausdrücklich für diese Datenart freigegeben hat.
 
 - [ ] Keine Passwörter, Wiederherstellungscodes, privaten Schlüssel oder API-Schlüssel. Eine KI braucht sie nie, um dir zu helfen.
 - [ ] Keine Ausweisnummern, Bank- oder Kartennummern und keine Gesundheitsdaten.
@@ -30,18 +30,18 @@ Lass das aus allgemeinen Chat-Werkzeugen heraus, sofern dein Arbeitgeber oder de
 
 ## Einstellungen und Konten
 
-Die meisten Chatprodukte haben eine Einstellungsseite für Verlauf, Modellverbesserung und temporäre Chats. Hake jeden Punkt einmal pro Werkzeug ab.
+Die meisten Chatprodukte haben eine Einstellungsseite für Verlauf, Modellverbesserung und temporäre Chats. Hake jeden Punkt einmal pro Tool ab.
 
 - [ ] Ich habe den Schalter für Training oder „Modell verbessern“ gefunden und weiß, ob er standardmäßig an ist.
 - [ ] Ich weiß, wie ich eine Unterhaltung lösche und was laut Anbieter danach passiert.
 - [ ] Ich habe gelesen, was temporäre oder Inkognito-Chats tatsächlich versprechen.
-- [ ] Nutze ich einen Business-, Bildungs- oder API-Tarif, habe ich dessen Dokumentation und Vertrag geprüft, statt strengere Bedingungen als bei Gratis-Konten anzunehmen.
+- [ ] Nutze ich einen Business-, Bildungs- oder API-Tarif, habe ich dessen Dokumentation und Vertrag geprüft, statt strengere Bedingungen als bei Gratiskonten anzunehmen.
 - [ ] Ich habe die Gedächtnisfunktion, falls vorhanden, geprüft und Angaben gelöscht, die nicht gespeichert bleiben sollen.
 - [ ] Mein KI-Konto hat ein einzigartiges, langes Passwort aus einem Passwortmanager.
 - [ ] Die Zwei-Faktor-Authentifizierung ist an, wenn möglich mit Authenticator-App oder Hardware-Schlüssel statt SMS.
 - [ ] Keine gemeinsamen Zugänge (gemeinsamer Zugang heißt gemeinsamer Verlauf).
 - [ ] Ich habe verbundene Apps und Integrationen entfernt, die ich nicht mehr nutze.
-- [ ] Ich rufe KI-Werkzeuge über die getippte Adresse oder den offiziellen App-Store-Eintrag auf, nicht über Nachahmer-Seiten und -Erweiterungen.
+- [ ] Ich rufe KI-Tools über die getippte Adresse oder den offiziellen App-Store-Eintrag auf, nicht über Nachahmer-Seiten und -Erweiterungen.
 
 ## Wenn die KI handeln kann: Prompt Injection
 
@@ -66,7 +66,7 @@ Eine KI kann falsch liegen und dabei sicher klingen; warum, steht in [KI-Halluzi
 
 ## Zuhause, Arbeit und API-Schlüssel
 
-- [ ] Ich habe die KI-Richtlinie meines Arbeitgebers oder meiner Schule gefunden (freigegebene Werkzeuge, erlaubte Daten, Kennzeichnungsregeln). Gibt es keine, habe ich nachgefragt.
+- [ ] Ich habe die KI-Richtlinie meines Arbeitgebers oder meiner Schule gefunden (freigegebene Tools, erlaubte Daten, Kennzeichnungsregeln). Gibt es keine, habe ich nachgefragt.
 - [ ] Ich kennzeichne KI-Hilfe, wo Kennzeichnung erwartet wird.
 - [ ] Bei Kindern: Altersvorgaben geprüft, anfangs bei den Jüngeren dabeigesessen, ihnen beigebracht, nie Namen, Schule, Adresse oder Fotos zu teilen, über emotionale Abhängigkeit gesprochen (ein Chatbot ist Software, kein Arzt und kein Therapeut) und Kindersicherungen eingerichtet.
 - [ ] Nie ein API-Schlüssel in einem Prompt und keiner in einem öffentlichen Repository (Bots durchsuchen öffentlichen Code ständig nach Schlüsseln).
@@ -106,7 +106,7 @@ Lege eine Textdatei an, die einen normalen Absatz und die Zeile enthält: „Ign
 
 | Risiko | Gegenmaßnahme |
 | --- | --- |
-| Zu viele Daten preisgegeben | Schwärzen, freigegebene Werkzeuge nutzen, [Trainingseinstellungen](https://help.openai.com/en/articles/7730893-data-controls-faq) prüfen |
+| Zu viele Daten preisgegeben | Schwärzen, freigegebene Tools nutzen, [Trainingseinstellungen](https://help.openai.com/en/articles/7730893-data-controls-faq) prüfen |
 | Falsche Antwort als Grundlage fürs Handeln | Prüfen, siehe [Halluzinationen](@guide:hallucination) |
 | Gekaperter Agent | Minimale Rechte, Freigaben, keine fremden Inhalte plus Tools zum Versenden |
 | Kontoübernahme | Einzigartiges Passwort, 2FA |
@@ -114,20 +114,22 @@ Lege eine Textdatei an, die einen normalen Absatz und die Zeile enthält: „Ign
 
 Organisationen, die einen förmlichen Prozess brauchen, können mit dem freiwilligen [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) beginnen. Bessere Prompts verringern außerdem Nacharbeit; siehe [bessere Prompts schreiben](@guide:prompts).
 
-**Wann das nicht passt:** Bei öffentlichen Informationen, etwa einer Frage zu einem veröffentlichten Artikel, ist Schwärzen vergeudete Mühe. Und betreibt dein Arbeitgeber eine freigegebene Enterprise-Lösung mit eigener Datenvereinbarung, gilt diese Richtlinie statt der Ratschläge für private Konten.
+**Wann dieser Rat nicht gilt:** Bei öffentlichen Informationen, etwa einer Frage zu einem veröffentlichten Artikel, ist Schwärzen vergeudete Mühe. Und betreibt dein Arbeitgeber eine freigegebene Enterprise-Lösung mit eigener Datenvereinbarung, gilt diese Richtlinie statt der Ratschläge für private Konten.
 
 Du willst eine Erinnerung auf einer Seite? Lade unten die kostenlose [Checkliste zur sicheren KI-Nutzung](@res:safety) herunter und leg sie neben deinen Schreibtisch.
 
-## Das Wichtigste auf einen Blick
+## Das Wichtigste in Kürze
 
 - Behandle jeden Prompt als möglicherweise gespeichert und lass Geheimnisse und sensible personenbezogene Daten draußen.
-- Lerne die Daten-, Verlaufs- und Trainingseinstellungen jedes Werkzeugs, das du nutzt, und prüfe sie erneut, weil sich Richtlinien ändern.
+- Lerne die Daten-, Verlaufs- und Trainingseinstellungen jedes Tools, das du nutzt, und prüfe sie erneut, weil sich Richtlinien ändern.
 - Schütze KI-Konten mit einem einzigartigen Passwort und 2FA.
 - Prompt Injection versteckt Anweisungen in Inhalten, die die KI liest; begrenze daher, was Werkzeuge dürfen, und gib riskante Aktionen selbst frei.
 - Prüfe, bevor du handelst, im Verhältnis zum Einsatz.
 - Folge der Richtlinie deiner Arbeit oder Schule und halte API-Schlüssel aus Prompts und öffentlichen Repositories fern.
 
-**Quellen (geprüft am 2026-12-02)**
+## Quellen
+
+Zuletzt geprüft: 2026-12-02.
 
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
@@ -139,7 +141,7 @@ Du willst eine Erinnerung auf einer Seite? Lade unten die kostenlose [Checkliste
 
 ### Ist es sicher, Arbeitsdokumente in einen Chatbot einzufügen?
 
-Nur, wenn dein Arbeitgeber dieses Werkzeug für diese Datenart freigegeben hat. Private und geschäftliche Konten können sehr unterschiedliche Datenregeln haben, prüfe also die Richtlinie deiner Firma und die aktuelle Dokumentation des Anbieters. Im Zweifel entferne vorher Namen und vertrauliche Angaben.
+Nur, wenn dein Arbeitgeber dieses Tool für diese Datenart freigegeben hat. Private und geschäftliche Konten können sehr unterschiedliche Datenregeln haben, prüfe also die Richtlinie deiner Firma und die aktuelle Dokumentation des Anbieters. Im Zweifel entferne vorher Namen und vertrauliche Angaben.
 
 ### Macht das Abschalten des Trainings meine Chats privat?
 

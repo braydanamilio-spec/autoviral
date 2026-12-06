@@ -1,24 +1,24 @@
 ---
 id: mcp
-title: Was ist MCP (Model Context Protocol)? Erklärt von innen
+title: Was ist MCP (Model Context Protocol)? Einfach erklärt
 description: MCP ist ein offener Standard, der KI-Apps mit Tools und Daten verbindet. Clients, Server, Tools, Ressourcen, Prompts und die Sicherheitsgrundlagen im Detail.
 date: 2026-11-29
 order: 12
 related: agents, claude-code, rag
-value: A copy-paste minimal MCP server, a threat-to-mitigation table based on the spec's own security principles and a pre-install checklist for third-party servers.
+value: Ein kopierbarer, minimaler MCP-Server, eine Tabelle von Bedrohung zu Gegenmaßnahme nach den Sicherheitsprinzipien der Spezifikation und eine Checkliste vor der Installation von Servern Dritter.
 verified: 2026-12-02
 format: explainer-deep
 opening: mistake
 sources: Introducing the Model Context Protocol (Anthropic, 25 Nov 2024)|https://www.anthropic.com/news/model-context-protocol;;MCP specification|https://modelcontextprotocol.io/specification/latest;;Build an MCP server (official quickstart)|https://modelcontextprotocol.io/docs/develop/build-server;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/
 ---
 
-Der häufigste erste Fehler mit MCP geht so: Du findest einen Dateiserver, richtest ihn auf deinen gesamten Benutzerordner, schaltest die Freigabeabfragen „um Klicks zu sparen“ aus und sagst dem Assistenten: „Räum mal auf.“ Das Protokoll hat dich an nichts gehindert, denn MCP ist Leitungsbau und kein Sicherheitssystem. Um diesen Fehler zu vermeiden, brauchst du ein klares Bild davon, was MCP ist und wo jedes Teil sitzt. Genau das baut dieser Artikel auf, von einer Analogie bis hinunter zu den Nachrichten auf der Leitung.
+Der häufigste erste Fehler mit MCP geht so: Du findest einen Dateiserver, richtest ihn auf deinen gesamten Nutzerordner, schaltest die Freigabeabfragen „um Klicks zu sparen“ aus und sagst dem Assistenten: „Räum mal auf.“ Das Protokoll hat dich an nichts gehindert, denn MCP ist Leitungsbau und kein Sicherheitssystem. Um diesen Fehler zu vermeiden, brauchst du ein klares Bild davon, was MCP ist und wo jedes Teil sitzt. Genau das baut dieser Artikel auf, von einer Analogie bis hinunter zu den Nachrichten auf der Leitung.
 
-**MCP** steht für **Model Context Protocol**. Es ist ein offener Standard, den Anthropic [am 25. November 2024 vorgestellt hat](https://www.anthropic.com/news/model-context-protocol), damit KI-Anwendungen einen gemeinsamen Weg haben, sich mit Werkzeugen und Daten zu verbinden. Seitdem haben viele weitere Unternehmen und Open-Source-Projekte Unterstützung dafür gebaut.
+**MCP** steht für **Model Context Protocol**. Es ist ein offener Standard, den Anthropic [am 25. November 2024 vorgestellt hat](https://www.anthropic.com/news/model-context-protocol), damit KI-Anwendungen einen gemeinsamen Weg haben, sich mit Toolsn und Daten zu verbinden. Seitdem haben viele weitere Unternehmen und Open-Source-Projekte Unterstützung dafür gebaut.
 
 ## Eine Analogie: die Universalbuchse
 
-Ohne gemeinsamen Standard brauchte jede KI-App für jedes Werkzeug eine eigene Anbindung. Bei fünf Apps und zehn Werkzeugen konnten das bis zu fünfzig einzelne Verbindungen sein, die jemand bauen und pflegen muss. Stell dir einen Laptop vor, der für jedes Gerät eine andere Buchse hat. MCP ist die eine Standardbuchse: Verpackst du ein Werkzeug einmal als MCP-Server, kann jede App, die MCP spricht, sich anstecken. Laut [Spezifikation](https://modelcontextprotocol.io/specification/latest) sind die Nachrichten JSON-RPC 2.0, und der Entwurf ließ sich vom Language Server Protocol inspirieren.
+Ohne gemeinsamen Standard brauchte jede KI-App für jedes Tool eine eigene Anbindung. Bei fünf Apps und zehn Toolsn konnten das bis zu fünfzig einzelne Verbindungen sein, die jemand bauen und pflegen muss. Stell dir einen Laptop vor, der für jedes Gerät eine andere Buchse hat. MCP ist die eine Standardbuchse: Verpackst du ein Tool einmal als MCP-Server, kann jede App, die MCP spricht, sich anstecken. Laut [Spezifikation](https://modelcontextprotocol.io/specification/latest) sind die Nachrichten JSON-RPC 2.0, und der Entwurf ließ sich vom Language Server Protocol inspirieren.
 
 Jede Beschreibung und jedes Ergebnis eines Tools landet im [Kontextfenster](@guide:context) des Modells und kostet [Tokens](@guide:tokens); wer viele Server anschließt, füllt es schneller.
 
@@ -59,7 +59,7 @@ Der Ablauf hat fünf Schritte. Du richtest in deiner KI-App einen Server ein. Di
 
 Faustregel: **Tools handeln, Ressourcen liefern Information, Prompts liefern Ausgangspunkte.** Ein Server kann eines oder alle drei anbieten, und nicht jede App unterstützt jedes Konzept, lies also die Dokumentation deiner App.
 
-Server laufen außerdem an zwei Orten. **Lokale Server** laufen auf deinem eigenen Rechner, oft von der App gestartet, und erreichen womöglich alles, was dein Benutzerkonto erreicht. **Entfernte Server** laufen im Internet, meist betrieben von einem Anbieter, du vertraust diesem Anbieter also deine Anfragen und Daten an. Keiner von beiden ist automatisch sicherer. Frage: Wer hat diesen Server geschrieben, worauf kann er zugreifen und was macht er mit meinen Daten? In der Praxis ist MCP eine Möglichkeit, wie ein [KI-Agent](@guide:agents) Hände und Augen bekommt. Werkzeuge wie [Claude Code](@guide:claude-code) können Server nutzen, um ihren Umfang zu erweitern, und ein Server kann die Brücke sein, über die ein Assistent Daten abruft, was [RAG](@guide:rag) ergänzt.
+Server laufen außerdem an zwei Orten. **Lokale Server** laufen auf deinem eigenen Rechner, oft von der App gestartet, und erreichen womöglich alles, was dein Benutzerkonto erreicht. **Entfernte Server** laufen im Internet, meist betrieben von einem Anbieter, du vertraust diesem Anbieter also deine Anfragen und Daten an. Keiner von beiden ist automatisch sicherer. Frage: Wer hat diesen Server geschrieben, worauf kann er zugreifen und was macht er mit meinen Daten? In der Praxis ist MCP eine Möglichkeit, wie ein [KI-Agent](@guide:agents) Hände und Augen bekommt. Tools wie [Claude Code](@guide:claude-code) können Server nutzen, um ihre Fähigkeiten zu erweitern, und ein Server kann die Brücke sein, über die ein Assistent Daten abruft, was [RAG](@guide:rag) ergänzt.
 
 ## Ein minimaler Server (Python, stdio)
 
@@ -92,25 +92,27 @@ Die [Sicherheitsprinzipien](https://modelcontextprotocol.io/specification/latest
 | Nicht vertrauenswürdiger Tool-Text | Beschreibung oder Ergebnis mit versteckten Anweisungen | Nur vertrauenswürdige Quellen, Freigaben anlassen |
 | Prompt Injection über Inhalte | Eine Webseite, die der Assistent liest | Nicht fremde Eingaben, private Daten und Tools zum Versenden kombinieren |
 | Zu viel Handlungsspielraum | Ein Tool, das löschen oder zahlen kann | Lese- und Schreib-Tools trennen, Bestätigung verlangen |
-| Geleakte Geheimnisse | Token in einer geteilten Konfiguration | Umgebungsvariablen, kurzlebige, eng begrenzte Token |
+| Durchgesickerte Geheimnisse | Token in einer geteilten Konfiguration | Umgebungsvariablen, kurzlebige, eng begrenzte Token |
 
 **Prompt Injection** ist Text, den das Modell liest, auf einer Webseite, in einer Mail oder einem Dokument, und der Anweisungen enthält, die es zu etwas bringen sollen, was du nicht verlangt hast. Diese Risiken entsprechen Einträgen wie Prompt Injection und Excessive Agency in den [OWASP Top 10 für LLM-Anwendungen](https://genai.owasp.org/llm-top-10/).
 
-Bevor du einen Server von Dritten installierst, beantworte fünf Fragen: Wer pflegt ihn, und kannst du den Quellcode lesen? Welche Berechtigungen oder Scopes verlangt er genau? Läuft er lokal mit deinen Benutzerrechten oder entfernt, sodass deine Daten den Rechner verlassen? Kannst du mit einem Wegwerfkonto und reinem Lesezugriff beginnen? Und weißt du, wie du ihn entfernst und sein Token widerrufst? Dann fang klein an: ein risikoarmer Anwendungsfall wie ein Ordner mit unkritischen Notizen, nur lesend, manuelle Freigabe an, harmlose Testdaten, und erweitere Schritt für Schritt.
+Bevor du einen Server von Dritten installierst, beantworte fünf Fragen: Wer pflegt ihn, und kannst du den Quellcode lesen? Welche Berechtigungen oder Scopes verlangt er genau? Läuft er lokal mit deinen Nutzerrechten oder entfernt, sodass deine Daten den Rechner verlassen? Kannst du mit einem Wegwerfkonto und reinem Lesezugriff beginnen? Und weißt du, wie du ihn entfernst und sein Token widerrufst? Dann fang klein an: ein risikoarmer Anwendungsfall wie ein Ordner mit unkritischen Notizen, nur lesend, manuelle Freigabe an, harmlose Testdaten, und erweitere Schritt für Schritt.
 
-**Wann das nicht passt:** Nutzt du nur die eingebauten Konnektoren einer gehosteten App mit einer von Administratoren verwalteten Richtlinie, ist vieles davon schon für dich geregelt, wobei der Gedanke der minimalen Rechte weiter gilt. Und für eine einmalige Aufgabe kann ein einfaches Skript oder ein API-Aufruf simpler sein als MCP.
+**Wann dieser Rat nicht gilt:** Nutzt du nur die eingebauten Konnektoren einer gehosteten App mit einer von Administratoren verwalteten Richtlinie, ist vieles davon schon für dich geregelt, wobei der Gedanke der minimalen Rechte weiter gilt. Und für eine einmalige Aufgabe kann ein einfaches Skript oder ein API-Aufruf simpler sein als MCP.
 
-Du willst einem Assistenten Werkzeuge geben? Hol dir unsere kostenlose [Entwurfs-Checkliste für Agenten](@res:agents) und geh Ziel, Tools, Grenzen und Kontrollpunkte durch, bevor du etwas anschließt.
+Du willst einem Assistenten Tools geben? Hol dir unsere kostenlose [Entwurfs-Checkliste für Agenten](@res:agents) und geh Ziel, Tools, Grenzen und Kontrollpunkte durch, bevor du etwas anschließt.
 
-## Das Wichtigste auf einen Blick
+## Das Wichtigste in Kürze
 
-- MCP ist ein offener Standard, im November 2024 von Anthropic vorgestellt, der KI-Apps (Clients) mit Werkzeugen und Daten (Servern) verbindet.
+- MCP ist ein offener Standard, im November 2024 von Anthropic vorgestellt, der KI-Apps (Clients) mit Toolsn und Daten (Servern) verbindet.
 - Er ersetzt viele Einzelanbindungen durch einen gemeinsamen Weg.
 - Server können Tools (Aktionen), Ressourcen (Daten) und Prompts (Vorlagen) anbieten.
 - Lokale Server laufen auf deinem Rechner, entfernte Server online. Keiner ist automatisch sicher.
 - Nutze minimale Rechte, vertraue nur Servern, denen du vertraust, achte auf Prompt Injection und lass die Freigaben an.
 
-**Quellen (geprüft am 2026-12-02)**
+## Quellen
+
+Zuletzt geprüft: 2026-12-02.
 
 - [Introducing the Model Context Protocol, Anthropic, 25. November 2024](https://www.anthropic.com/news/model-context-protocol)
 - [MCP-Spezifikation](https://modelcontextprotocol.io/specification/latest)
@@ -121,7 +123,7 @@ Du willst einem Assistenten Werkzeuge geben? Hol dir unsere kostenlose [Entwurfs
 
 ### Ist MCP nur für Claude gedacht?
 
-Nein. Anthropic hat es eingeführt, aber es ist ein offener Standard, und andere KI-Apps und Werkzeuge können ihn unterstützen. Schau in die Dokumentation jeder App, was sie unterstützt.
+Nein. Anthropic hat es eingeführt, aber es ist ein offener Standard, und andere KI-Apps und Tools können ihn unterstützen. Schau in die Dokumentation jeder App, was sie unterstützt.
 
 ### Muss ich programmieren können, um MCP zu nutzen?
 
@@ -137,4 +139,4 @@ Das Protokoll ist eine Art, Dinge zu verbinden, die Sicherheit hängt also von d
 
 ### Was ist Prompt Injection?
 
-Das ist der Fall, wenn Text, den die KI liest, etwa eine Webseite oder eine Mail, Anweisungen enthält, die sie dazu bringen sollen, etwas zu tun, was du nicht verlangt hast. Ein guter Grund, bei mächtigen Werkzeugen und fremden Inhalten vorsichtig zu sein.
+Das ist der Fall, wenn Text, den die KI liest, etwa eine Webseite oder eine Mail, Anweisungen enthält, die sie dazu bringen sollen, etwas zu tun, was du nicht verlangt hast. Ein guter Grund, bei mächtigen Toolsn und fremden Inhalten vorsichtig zu sein.

@@ -6,7 +6,7 @@ date: 2026-11-27
 order: 10
 resource: hallucination
 related: rag, prompts, tokens
-value: A stakes-based decision table, a quote-verification snippet and a 10-question probe set that turn hallucination advice into a routine you can run today.
+value: Eine Entscheidungstabelle nach Risiko, ein Skript zur Zitatprüfung und ein Test mit 10 Fragen machen aus den Halluzinations-Tipps eine Routine, die du heute noch einführen kannst.
 verified: 2026-12-02
 format: mistakes
 opening: generic-you-situation
@@ -100,7 +100,7 @@ Ist die Quelle zu groß zum Einfügen, holt [Retrieval-Augmented Generation](@gu
 
 ## Vertiefung: die Untergrenze ist nicht null
 
-Ein theoretisches Ergebnis von [Kalai und Vempala](https://arxiv.org/abs/2311.14648) argumentiert, dass ein statistisch kalibriertes Sprachmodell bei „beliebigen“ Fakten halluzinieren muss, die sich nicht aus den Trainingsdaten ableiten lassen, und zwar etwa mit der Rate, mit der solche Fakten im Training nur ein einziges Mal vorkommen. Einfach gesagt: **Einmalige Fakten (das Gründungsjahr einer kleinen Firma, die Seitenzahl einer unbedeutenden Studie) sind der Ort, an dem Raten eingebaut ist.** Nimm das als Grund zur Vorsicht, nicht als Messwert für ein bestimmtes Produkt.
+Ein theoretisches Ergebnis von [Kalai und Vempala](https://arxiv.org/abs/2311.14648) argumentiert, dass ein statistisch kalibriertes Sprachmodell bei „beliebigen“ Fakten halluzinieren muss, die sich nicht aus den Trainingsdaten ableiten lassen, und zwar ungefähr so oft, wie solche Fakten im Training nur ein einziges Mal vorkommen. Einfach gesagt: **Einmalige Fakten (das Gründungsjahr einer kleinen Firma, die Seitenzahl einer unbedeutenden Studie) sind die Stelle, an der das Raten fest eingebaut ist.** Nimm das als Grund zur Vorsicht, nicht als Messwert für ein bestimmtes Produkt.
 
 Anthropics eigene [Hinweise gegen Halluzinationen](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) nennen dieselben Kernzüge: „Ich weiß es nicht“ erlauben, zuerst wörtliche Zitate herausziehen und jede Aussage durch ein Zitat belegen lassen. Sie halten fest, dass das Halluzinationen verringert, aber nicht beseitigt. Die [OWASP Top 10 für LLM-Anwendungen](https://genai.owasp.org/llm-top-10/) führen Fehlinformation als eigene Risikokategorie, und für sichere Gewohnheiten über Fakten hinaus gibt es [KI sicher nutzen](@guide:safety).
 
@@ -126,11 +126,11 @@ for q in quotes:
 
 Schreibe zehn Fragen, deren Antworten du schon kennst: vier gängige Fakten, drei entlegene, zwei mit falscher Voraussetzung (ein Bericht, den es nicht gibt) und eine, die nach einer Quellenangabe fragt. Lass sie im Assistenten laufen, den du nutzt, halte richtig, falsch und „gab zu, es nicht zu wissen“ fest, und wiederhole den Test nach einem Modellwechsel. Das ist deine eigene Messung, du brauchst also keinen fremden Wert.
 
-**Wann das nicht passt:** Beim kreativen Schreiben, bei Fiktion oder beim Brainstorming ist „Erfundenes“ gerade der Zweck, und Prüfen ist sinnlos. Bei Aufgaben mit einem deterministischen Prüfer (Code mit Tests, Rechnungen, die du nachrechnen kannst) lässt du den Prüfer laufen statt einer manuellen Routine.
+**Wann dieser Rat nicht gilt:** Beim kreativen Schreiben, bei Fiktion oder beim Brainstorming ist „Erfundenes“ gerade der Zweck, und Prüfen ist sinnlos. Bei Aufgaben mit einem deterministischen Prüfer (Code mit Tests, Rechnungen, die du nachrechnen kannst) lässt du den Prüfer laufen statt einer manuellen Routine.
 
 Du möchtest eine druckbare Fassung? Lade unten die kostenlose [Faktencheck-Checkliste für KI](@res:hallucination) herunter.
 
-## Das Wichtigste auf einen Blick
+## Das Wichtigste in Kürze
 
 - Eine Halluzination ist flüssige, selbstsichere Ausgabe, die falsch oder unbelegt ist.
 - Modelle sagen plausiblen Text voraus und können Lücken deshalb mit erfundenen Details füllen.
@@ -138,7 +138,9 @@ Du möchtest eine druckbare Fassung? Lade unten die kostenlose [Faktencheck-Chec
 - Prüfe Einzelheiten, öffne Quellen und gleiche wichtige Aussagen gegen.
 - Verringere das Risiko, indem du Quelltext mitgibst, „Ich weiß es nicht“ erlaubst, Aufgaben eingrenzt und im Verhältnis zum Einsatz prüfst.
 
-**Quellen (geprüft am 2026-12-02)**
+## Quellen
+
+Zuletzt geprüft: 2026-12-02.
 
 - [Survey of Hallucination in Natural Language Generation, Ji et al.](https://arxiv.org/abs/2202.03629)
 - [Calibrated Language Models Must Hallucinate, Kalai und Vempala](https://arxiv.org/abs/2311.14648)

@@ -130,7 +130,7 @@ Weise darauf hin, welche Behauptungen ich auf offiziellen Seiten prüfen sollte.
 
 ```
 Gib mir 10 Ideen für [Ziel] für [Zielgruppe].
-Einschränkungen: [Budget, Zeit, Werkzeuge, die ich schon habe].
+Einschränkungen: [Budget, Zeit, Tools, die ich schon habe].
 Gruppiere sie in schnelle Erfolge und größere Wetten, je eine Zeile.
 ```
 
@@ -157,7 +157,7 @@ Gehe diese Schritte einmal durch, und du hast einen persönlichen Katalog.
 4. **Bearbeite die Vorlage, nicht die Ausgabe.** Wenn der Ton falsch ist, ergänze eine Tonzeile in der Vorlage.
 5. **Speichere sie** mit Datum und einer einzeiligen Änderungsnotiz, etwa „2026-12-26: Regel NICHT GENANNT ergänzt“.
 
-Prüfe Fakten selbst, denn Modelle können Falsches selbstsicher behaupten (siehe den [Leitfaden zu Halluzinationen](@guide:hallucination)). Füge kein vertrauliches oder persönliches Material ein, außer dein Arbeitsplatz erlaubt es, und prüfe die Datenschutzeinstellungen deines Kontos, wie in [KI sicher nutzen](@guide:safety) beschrieben. Sehr lange Einfügungen können mehr sein, als ein Modell gut verarbeitet; der [Leitfaden zum Kontextfenster](@guide:context) erklärt, warum. Um Vorlagen zu einer Automatisierung zu verketten, probiere eine n8n-Einführung für Einsteiger, und wähle kostenlose Werkzeuge unter den besten kostenlosen KI-Tools.
+Prüfe Fakten selbst, denn Modelle können Falsches selbstsicher behaupten (siehe den [Leitfaden zu Halluzinationen](@guide:hallucination)). Füge kein vertrauliches oder persönliches Material ein, außer dein Arbeitsplatz erlaubt es, und prüfe die Datenschutzeinstellungen deines Kontos, wie in [KI sicher nutzen](@guide:safety) beschrieben. Sehr lange Einfügungen können mehr sein, als ein Modell gut verarbeitet; der [Leitfaden zum Kontextfenster](@guide:context) erklärt, warum. Um Vorlagen zu einer Automatisierung zu verketten, probiere eine n8n-Einführung für Einsteiger. Kostenlose Tools für den Anfang findest du in unserem [Workflow mit kostenlosen KI-Tools](@guide:free-workflow).
 
 ## Zur Vertiefung: Vorlagen sicher wiederverwendbar machen
 
@@ -182,12 +182,12 @@ Regel 3 zählt, wenn du Text einfügst, den jemand anderes geschrieben hat. Vers
 | --- | --- | --- |
 | Einmalige Aufgabe | Normale Chatnachricht | Kein Pflegeaufwand |
 | Wöchentliche Aufgabe, wechselnde Eingaben | Gespeicherte Vorlage | Nur die Lücken ändern sich |
-| Stabile Vorlieben (Ton, Leser, zu vermeidende Begriffe) | Benutzerdefinierte Anweisungen oder ein Projekt, falls dein Werkzeug das bietet | Gilt automatisch; die Funktionsnamen ändern sich |
+| Stabile Vorlieben (Ton, Leser, zu vermeidende Begriffe) | Benutzerdefinierte Anweisungen oder ein Projekt, falls dein Tool das bietet | Gilt automatisch; die Funktionsnamen ändern sich |
 | Dieselbe Aufgabe für viele Elemente | Ein Skript oder eine Automatisierung | Einheitlichkeit, und die Kosten jedes Laufs werden sichtbar |
 
 Achte auf diese Fehlerarten: **Vorlagendrift** (du änderst im Chat und speicherst nie), **überlange Einschränkungen** (zwanzig Regeln konkurrieren; behalte die fünf, die zählen), **veraltete Fakten** (Fakten gehören ins Material, nicht in die Vorlage) und **Modellwechsel** (führe nach jedem Wechsel zwei echte Beispiele erneut aus).
 
-**Wann das NICHT gilt.** Bei wirklich einmaligen Anfragen ist eine Vorlage Ballast, also schreib einen klaren Satz. Vorlagen können auch fehlende Eingaben nicht ersetzen: Dünne Notizen ergeben dünne Ergebnisse, wie gut du die Anfrage auch strukturierst.
+**Wann dieser Rat nicht gilt:** Bei wirklich einmaligen Anfragen ist eine Vorlage Ballast, also schreib einen klaren Satz. Vorlagen können auch fehlende Eingaben nicht ersetzen: Dünne Notizen ergeben dünne Ergebnisse, wie gut du die Anfrage auch strukturierst.
 
 ## Hol dir das Starterpaket
 
@@ -207,7 +207,7 @@ Achte auf diese Fehlerarten: **Vorlagendrift** (du änderst im Chat und speicher
 Den einen besten Prompt gibt es nicht, aber die nützlichsten nennen Zielgruppe, Aufgabe, Einschränkungen und Format. Vorlagen für Wochenberichte, E-Mail-Überarbeitungen, Meeting-Aufgaben und Zusammenfassungen sind gute Startpunkte.
 
 ### Funktionieren diese Vorlagen auch in Claude und Gemini?
-Ja, der Aufbau ist werkzeugunabhängig. Formulierungen, die in einem Assistenten funktionieren, klappen meist auch in einem anderen, die Ergebnisse unterscheiden sich aber, also teste jede Vorlage mit deinem eigenen Material.
+Ja, der Aufbau ist unabhängig vom Tool. Formulierungen, die in einem Assistenten funktionieren, klappen meist auch in einem anderen, die Ergebnisse unterscheiden sich aber, also teste jede Vorlage mit deinem eigenen Material.
 
 ### Wie lang sollte ein Arbeits-Prompt sein?
 So lang wie nötig, um das Raten zu beseitigen, und nicht länger. Ein paar klare Zeilen plus dein Material reichen oft; ergänze nur, wenn der Ausgabe immer wieder etwas fehlt.

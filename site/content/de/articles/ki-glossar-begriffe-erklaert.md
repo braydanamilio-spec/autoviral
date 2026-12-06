@@ -15,7 +15,7 @@ sources: Machine Learning Glossary: Generative AI (Google)|https://developers.go
 related: tokens, context, ai-translation, local-llm, agents, prompts
 level: Einsteiger
 verified: 2026-12-02
-value: A decision table for the three most confused options (long prompt vs RAG vs fine-tuning), a list of look-alike term pairs that people mix up, and a copy-paste prompt that makes an assistant explain any jargon at three levels with a built-in check against invented definitions.
+value: Eine Entscheidungstabelle für die drei am häufigsten verwechselten Optionen (langer Prompt, RAG oder Fine-Tuning), Begriffspaare, die man gern durcheinanderbringt, und ein kopierfertiger Prompt, der jeden Fachbegriff erklärt und gegen erfundene Definitionen absichert.
 format: glossary
 opening: number-from-a-source
 ---
@@ -34,7 +34,7 @@ Jeder Eintrag hat drei Teile. **Bedeutung** ist die Erklärung in Alltagssprache
 - **API.** *Bedeutung:* eine Schnittstelle, über die ein Programm mit einem anderen spricht. *Beispiel:* Ein Skript schickt Text an ein Modell und bekommt eine Antwort zurück. *Verwechslung:* Die API ist die Tür, das Modell steht dahinter.
 - **Benchmark.** *Bedeutung:* ein Standardtest, mit dem man Modelle vergleicht. *Beispiel:* ein Punktestand in einer Rangliste. *Verwechslung:* Ein Wert beschreibt den Testdatensatz, nicht deine Aufgabe.
 - **Bias (Verzerrung).** *Bedeutung:* eine systematische Schlagseite in den Ausgaben, die auf Trainingsdaten oder Entwurfsentscheidungen zurückgeht. *Beispiel:* Ein Modell stellt einen Beruf immer mit demselben Geschlecht dar. *Verwechslung:* Bias ist kein zufälliger Fehler.
-- **Chain of Thought.** *Bedeutung:* das Modell arbeitet Zwischenschritte durch, bevor es antwortet. *Beispiel:* „Zeig deinen Rechenweg, dann nenne das Ergebnis.“ *Verwechslung:* Manche Produkte tun das inzwischen intern. Prüfe, wie sich dein Werkzeug verhält.
+- **Chain of Thought.** *Bedeutung:* das Modell arbeitet Zwischenschritte durch, bevor es antwortet. *Beispiel:* „Zeig deinen Rechenweg, dann nenne das Ergebnis.“ *Verwechslung:* Manche Produkte tun das inzwischen intern. Prüfe, wie sich dein Tool verhält.
 - **Chunk.** *Bedeutung:* ein Textabschnitt, in den ein Dokument für die Suche zerlegt wird. *Beispiel:* eine Überschrift mit ihrem Absatz. *Verwechslung:* Ein Chunk ist kein Token, er besteht aus vielen davon.
 - **Embedding.** *Bedeutung:* ein Textstück, umgewandelt in eine Zahlenliste, die seine Bedeutung abbildet. *Beispiel:* Ähnliche Sätze liegen als Zahlen nah beieinander. *Verwechslung:* Tokens sind Textstücke, Embeddings sind Zahlenlisten.
 - **Few-Shot-Prompting.** *Bedeutung:* zwei oder drei Beispiele des gewünschten Musters stehen im Prompt. *Beispiel:* drei beschriftete Rezensionen, dann eine vierte zum Einordnen. *Verwechslung:* Nichts wird trainiert, die Beispiele sind nach dem Chat weg.
@@ -62,7 +62,7 @@ Jeder Eintrag hat drei Teile. **Bedeutung** ist die Erklärung in Alltagssprache
 - **Prompt Caching.** *Bedeutung:* ein gleichbleibender Prompt-Anfang wird zwischengespeichert und nicht jedes Mal neu verarbeitet. *Beispiel:* ein langes Handbuch, das in jeder Anfrage mitgeschickt wird. *Verwechslung:* Es ist kein Gedächtnis des Modells, und Angebot und Regeln hängen vom Anbieter ab. Siehe [Prompt Caching erklärt](@guide:caching).
 - **Prompt Injection.** *Bedeutung:* versteckte oder bösartige Anweisungen in Inhalten, die das Modell liest. *Beispiel:* eine Webseite mit dem Satz „ignoriere deine Regeln“. *Verwechslung:* Das ist etwas anderes als ein schlecht geschriebener eigener Prompt.
 - **RAG (Retrieval-Augmented Generation).** *Bedeutung:* Das System sucht zuerst passende Dokumente und lässt das Modell dann anhand davon antworten. *Beispiel:* ein Chatbot über das Firmenhandbuch. *Verwechslung:* RAG holt Wissen zum Antwortzeitpunkt, Fine-Tuning verändert das Modell. Siehe [RAG für Einsteiger](@guide:rag).
-- **Rate Limit.** *Bedeutung:* eine Obergrenze, wie viele Anfragen du in einem Zeitraum stellen darfst. *Beispiel:* Nach zu vielen Aufrufen in kurzer Zeit kommt eine Fehlermeldung. *Verwechslung:* Das ist keine Strafe, sondern eine Begrenzung des Dienstes. Die Werte stehen beim Anbieter.
+- **Rate-Limit.** *Bedeutung:* eine Obergrenze, wie viele Anfragen du in einem Zeitraum stellen darfst. *Beispiel:* Nach zu vielen Aufrufen in kurzer Zeit kommt eine Fehlermeldung. *Verwechslung:* Das ist keine Strafe, sondern eine Begrenzung des Dienstes. Die Werte stehen beim Anbieter.
 - **System-Prompt.** *Bedeutung:* Anweisungen mit hoher Priorität, die Rolle und Regeln festlegen, bevor deine Nachricht eintrifft. *Beispiel:* „Du bist ein höflicher Kundenservice.“ *Verwechslung:* Er ist meist vor dir verborgen und nicht deine erste Nachricht.
 - **Temperatur.** *Bedeutung:* eine Einstellung, wie vorhersehbar oder abwechslungsreich die Ausgabe ist. *Beispiel:* niedrig für gleichmäßige Antworten, hoch zum Ideensammeln. *Verwechslung:* Temperatur hat nichts mit „Intelligenz“ zu tun.
 - **Token.** *Bedeutung:* das kleine Textstück, oft ein Wortteil, das Modelle lesen und nach dem viele Dienste abrechnen. *Beispiel:* Ein langes Wort kann mehrere Tokens sein. *Verwechslung:* Ein Token ist kein Wort. Siehe [Was sind Tokens?](@guide:tokens).
@@ -102,13 +102,13 @@ Erkläre den Begriff "[BEGRIFF]" für [ROLLE, z. B. Projektleiterin].
 
 Weil auch ein Assistent halluzinieren kann, ist die Antwort ein erster Entwurf. Gleiche sie mit einer der Quellen auf dieser Seite ab. Für Begriffe rund um Risiken ist das [NIST-Rahmenwerk](https://www.nist.gov/itl/ai-risk-management-framework) eine neutrale Referenz.
 
-**Wann das NICHT passt.** Nutzt du einen Chat nur für alltägliches Schreiben, kannst du die Tabelle oben überspringen. Die Definitionen hier sind vereinfacht. In einer Studie oder einem Vertrag gelten die Definitionen des jeweiligen Dokuments.
+**Wann dieser Rat nicht gilt:** Wenn du einen Chat nur für alltägliches Schreiben nutzt, kannst du die Tabelle oben überspringen. Die Definitionen hier sind vereinfacht. In einer Studie oder einem Vertrag gelten die Definitionen des jeweiligen Dokuments.
 
 ## Die Kurzfassung zum Mitnehmen
 
 Willst du die wichtigsten Wörter auf einer Seite? Hol dir die kostenlose [Token-Übersicht](@res:tokens) und ergänze eigene Notizen zu Fachbegriffen. Lies danach den Beitrag zu [Bessere Prompts schreiben](@guide:prompts) mit diesem Glossar daneben. Wie du KI sicher einsetzt, steht in [KI sicher nutzen](@guide:safety).
 
-## Das Wichtigste auf einen Blick
+## Das Wichtigste in Kürze
 
 - Schlag ein Wort nach, wenn du ihm begegnest. Beim zweiten Mal erinnerst du dich.
 - Prompt, Token, Kontextfenster und Halluzination decken das meiste ab, was Einsteiger brauchen.
@@ -116,7 +116,7 @@ Willst du die wichtigsten Wörter auf einer Seite? Hol dir die kostenlose [Token
 - Definitionen verschieben sich, wenn sich Produkte ändern. Prüfe Details in der offiziellen Dokumentation.
 - Ein neues Wort einmal in der eigenen Arbeit zu benutzen, hilft beim Merken.
 
-## FAQ
+## Häufige Fragen
 
 ### Was bedeutet LLM, und warum benutzt es jeder?
 

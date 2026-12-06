@@ -13,7 +13,7 @@ anchors: Skript zeitgesteuert ausführen|Cronjob für Einsteiger|Python-Skript p
 sources: crontab(5) manual page|https://man7.org/linux/man-pages/man5/crontab.5.html;;Apple: scheduling timed jobs (archived)|https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html;;GitHub Docs: schedule event|https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule;;GitHub Docs: Actions billing|https://docs.github.com/en/billing/concepts/product-billing/github-actions
 related: automation, api-key-safety, ai-crawlers, rate-limit-429, git-for-ai-coding
 level: Einsteiger
-value: Ein lauffähiger Job-Wrapper nur mit der Standardbibliothek, mit Sperre, Log und Veraltungsprüfung, plus ein Runbook Symptom für Symptom für nicht gelaufene Jobs.
+value: Ein lauffähiger Job-Wrapper nur mit der Standardbibliothek, mit Sperre, Log und Prüfung auf veraltete Erfolgsmeldungen, plus ein Runbook Symptom für Symptom für nicht gelaufene Jobs.
 format: incident-runbook
 opening: question
 date: 2027-02-26
@@ -188,7 +188,7 @@ schtasks /run /tn DailyJob
 schtasks /query /tn DailyJob /v
 ```
 
-Ersetze den Python-Pfad durch den, den `where python` anzeigt. Halte die Pfade beim ersten Versuch frei von Leerzeichen, so vermeidest du verschachtelte Anführungszeichen. Die Referenz zu `schtasks create` auf Microsoft Learn weist darauf hin, dass `schtasks` weder Dateipfade noch Kennwörter überprüft. Eine Aufgabe kann also angelegt werden und trotzdem nie funktionieren. Prüfe in der `/v`-Ausgabe den **Logon Mode** (Anmeldemodus): `Interactive only` (das setzt `/it`) bedeutet, dass die Aufgabe nur läuft, solange dieser Benutzer angemeldet ist. Öffne auf einem Laptop außerdem die App „Aufgabenplanung“ und prüfe bei der Aufgabe den Tab **Conditions** (Bedingungen; die Einstellung zum Netzbetrieb) und den Tab **Settings** (Einstellungen; Aufgabe nach einem verpassten Start ausführen). Sonst findet ein Lauf im Akkubetrieb oder Ruhezustand womöglich einfach nicht statt.
+Ersetze den Python-Pfad durch den, den `where python` anzeigt. Halte die Pfade beim ersten Versuch frei von Leerzeichen, so vermeidest du verschachtelte Anführungszeichen. Die Referenz zu `schtasks create` auf Microsoft Learn weist darauf hin, dass `schtasks` weder Dateipfade noch Kennwörter überprüft. Eine Aufgabe kann also angelegt werden und trotzdem nie funktionieren. Prüfe in der `/v`-Ausgabe den **Logon Mode** (Anmeldemodus): `Interactive only` (das setzt `/it`) bedeutet, dass die Aufgabe nur läuft, solange dieser Nutzer angemeldet ist. Öffne auf einem Laptop außerdem die App „Aufgabenplanung“ und prüfe bei der Aufgabe den Tab **Conditions** (Bedingungen; die Einstellung zum Netzbetrieb) und den Tab **Settings** (Einstellungen; Aufgabe nach einem verpassten Start ausführen). Sonst findet ein Lauf im Akkubetrieb oder Ruhezustand womöglich einfach nicht statt.
 
 ## GitHub Actions nutzen, wenn dein Rechner aus ist
 
@@ -230,7 +230,7 @@ Geh in dieser Reihenfolge vor und höre bei der ersten Antwort auf.
 | „command not found“ | Kurzer `PATH` im Scheduler | Volle Pfade verwenden |
 | „file not found“ | Anderer Arbeitsordner | Pfade aus `__file__` aufbauen |
 | Immer „skipped“ | Sperre eines abgebrochenen Laufs | Sicherstellen, dass nichts läuft, Sperre löschen |
-| Läuft nur von Hand | Fehlende Variablen oder Rechte | Benutzer und Variablennamen loggen, niemals Werte |
+| Läuft nur von Hand | Fehlende Variablen oder Rechte | Nutzer und Variablennamen loggen, niemals Werte |
 | Webaufrufe scheitern gehäuft | Rate-Limit | [Retry mit Backoff](@guide:rate-limit-429) ergänzen |
 | Doppelte Ausgabe | Zwei Scheduler führen denselben Job | Einen entfernen |
 
@@ -244,7 +244,7 @@ Die Sperre ist hier bewusst einfach. Sie behandelt eine Sperre, die älter als e
 
 Durch die Zeitumstellung kann eine Ortszeit zweimal oder gar nicht vorkommen. Wer abseits der Umstellungsstunden plant oder UTC verwendet, umgeht die Frage.
 
-## Das Wichtigste
+## Das Wichtigste in Kürze
 
 - Starte das Skript zuerst von Hand mit exakt dem Befehl des Schedulers.
 - Logge den Start, das Ergebnis und den letzten Erfolg.

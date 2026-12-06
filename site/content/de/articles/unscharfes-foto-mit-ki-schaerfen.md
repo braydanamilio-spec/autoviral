@@ -23,11 +23,11 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Filme legen nahe, man könne in einen Fleck hineinzoomen und auf „Verbessern“ drücken, bis die Wahrheit erscheint. Echte Software kann das nicht versprechen. Um **ein unscharfes Foto zu schärfen**, suche zuerst nach einem besseren Original, finde dann heraus, welche Art von Unschärfe du hast, und probiere dann die sanfteste Lösung, die hilft. KI-Werkzeuge können ein Bild viel knackiger wirken lassen, aber ein Teil dieser Schärfe kann die Vermutung des Modells sein.
+Filme legen nahe, man könne in einen Fleck hineinzoomen und auf „Verbessern“ drücken, bis die Wahrheit erscheint. Echte Software kann das nicht versprechen. Um **ein unscharfes Foto zu schärfen**, suche zuerst nach einem besseren Original, finde dann heraus, welche Art von Unschärfe du hast, und probiere dann die sanfteste Lösung, die hilft. KI-Tools können ein Bild viel knackiger wirken lassen, aber ein Teil dieser Schärfe kann die Vermutung des Modells sein.
 
 Für einen Urlaubsschnappschuss, den du drucken willst, ist das in Ordnung. Es ist nicht in Ordnung, wenn jemand anhand des Bildes entscheidet, wer eine Person ist, was eine Zahl besagt oder was passiert ist.
 
-## Vor jedem Werkzeug: eine bessere Datei finden
+## Vor jedem Tool: eine bessere Datei finden
 
 Viele „unscharfe“ Fotos sind nur kleine oder stark komprimierte Kopien.
 
@@ -52,7 +52,7 @@ Zoome auf volle Größe und sieh dir kleine Kanten an.
 | Scharf, aber winzig | Niedrige Auflösung | Ein Upscaler |
 | Körnung und farbige Sprenkel | Rauschen bei wenig Licht | Vor dem Schärfen das Rauschen reduzieren |
 
-Hochskalieren und Schärfen sind verschiedene Aufgaben. Hochskalieren fügt Pixel hinzu. Schärfen oder Entschärfen verändert, wie Kanten aussehen. Ein Werkzeug kann das eine gut und das andere schlecht.
+Hochskalieren und Schärfen sind verschiedene Aufgaben. Hochskalieren fügt Pixel hinzu. Schärfen oder Entschärfen verändert, wie Kanten aussehen. Ein Tool kann das eine gut und das andere schlecht.
 
 ## Lösung 1: ein gewöhnlicher Schärfungsfilter
 
@@ -104,7 +104,7 @@ print("original B:", striped)
 print("both blur to:", blur(flat))
 ```
 
-Eine glatte graue Zeile und eine stark gestreifte Zeile werden identisch. Echte Kameraunschärfe ist komplizierter, und ein Teil lässt sich teilweise umkehren, besonders wenn sie schwach und gut verstanden ist. Der Kern bleibt: Wo Details weg sind, hat ein Werkzeug, das dir Details zeigt, sie von woanders geholt, etwa aus seinen Trainingsdaten.
+Eine glatte graue Zeile und eine stark gestreifte Zeile werden identisch. Echte Kameraunschärfe ist komplizierter, und ein Teil lässt sich teilweise umkehren, besonders wenn sie schwach und gut verstanden ist. Der Kern bleibt: Wo Details weg sind, hat ein Tool, das dir Details zeigt, sie von woanders geholt, etwa aus seinen Trainingsdaten.
 
 Das Projekt [PULSE](https://github.com/adamian98/pulse) zum Hochskalieren von Gesichtern sagt das deutlich. In seinem Hinweis steht, dass es fiktive Gesichter von Menschen erzeugt, die nicht existieren, und dass es nicht hilft, das Originalbild zu identifizieren oder zu rekonstruieren. Dieser Hinweis betrifft PULSE, nicht jedes Produkt. Trotzdem ist er eine gute Warnung für jeden Gesichtsverbesserer.
 
@@ -122,13 +122,13 @@ Existiert ein Detail nur in der bearbeiteten Version, behandle es als unbestäti
 
 ## Wann du aufhören solltest
 
-Hör auf, wenn jeder neue Durchgang mehr Härte bringt, ohne etwas Überprüfbares hinzuzufügen. Mehrere Werkzeuge hintereinander stapeln meist ihre Vermutungen. Manchmal ist das ehrliche Ergebnis ein kleinerer Abzug: Ein weiches Foto sieht klein gezeigt oft besser aus als ein großes mit Plastikgesicht.
+Hör auf, wenn jeder neue Durchgang mehr Härte bringt, ohne etwas Überprüfbares hinzuzufügen. Mehrere Tools hintereinander stapeln meist ihre Vermutungen. Manchmal ist das ehrliche Ergebnis ein kleinerer Abzug: Ein weiches Foto sieht klein gezeigt oft besser aus als ein großes mit Plastikgesicht.
 
 Verwende kein KI-verbessertes Bild, um einen Verdächtigen zu identifizieren, einen Streit zu klären, eine medizinische Aufnahme zu lesen oder ein Dokument zu bestätigen. Bewahre das Original auf und gib es der Person, die qualifiziert ist, es zu untersuchen.
 
 ## Datenschutz und Ehrlichkeit
 
-Viele Werkzeuge laden dein Bild hoch. Bevor du Familienfotos, Kinder, Ausweisdokumente oder Arbeitsmaterial sendest, lies, wie der Dienst mit Uploads umgeht. Die [KI-Datenschutz-Checkliste](@guide:ai-privacy-checklist) hilft dabei, und die [Datenschutzerklärung](@page:privacy) dieser Website gilt für unsere eigenen Seiten. Derzeit bieten wir kein Werkzeug zum Schärfen von Fotos an. Unser [Bildkompressor](/de/apps/image-compressor/) dient zum Ändern der Größe und Verkleinern von Dateien. Er stellt keine Details wieder her.
+Viele Tools laden dein Bild hoch. Bevor du Familienfotos, Kinder, Ausweisdokumente oder Arbeitsmaterial sendest, lies, wie der Dienst mit Uploads umgeht. Die [KI-Datenschutz-Checkliste](@guide:ai-privacy-checklist) hilft dabei, und die [Datenschutzerklärung](@page:privacy) dieser Website gilt für unsere eigenen Seiten. Derzeit bieten wir kein Tool zum Schärfen von Fotos an. Unser [Bildkompressor](/de/apps/image-compressor/) dient zum Ändern der Größe und Verkleinern von Dateien. Er stellt keine Details wieder her.
 
 Wenn du ein verbessertes Bild teilst, bei dem es auf Genauigkeit ankommt, sag, dass es mit KI bearbeitet wurde, und bewahre das Original auf. Die andere Seite dieses Problems lernst du unter [so erkennst du KI-generierte Bilder](@guide:spot-ai-images).
 
@@ -138,11 +138,11 @@ Wenn du ein verbessertes Bild teilst, bei dem es auf Genauigkeit ankommt, sag, d
 
 **Speichern ohne neuen Schaden.** Behalte eine verlustfreie Arbeitskopie und exportiere erst am Ende eine komprimierte.
 
-**Bewegung oder Fokus.** Bewegungsunschärfe hat eine Richtung. Ein Fokusfehler verteilt sich gleichmäßiger. Ein für das eine gebautes Werkzeug hilft beim anderen vielleicht wenig.
+**Bewegung oder Fokus.** Bewegungsunschärfe hat eine Richtung. Ein Fokusfehler verteilt sich gleichmäßiger. Ein für das eine gebautes Tool hilft beim anderen vielleicht wenig.
 
 **Fair vergleichen.** Ein vergrößertes Ergebnis neben einem kleinen Original wirkt immer beeindruckend. Betrachte beide in derselben Anzeigegröße.
 
-**Festhalten, was du getan hast.** Notiere Werkzeug, Modell und Einstellungen neben der exportierten Datei, damit du oder jemand anderes das Ergebnis wiederholen oder hinterfragen kann.
+**Festhalten, was du getan hast.** Notiere Tool, Modell und Einstellungen neben der exportierten Datei, damit du oder jemand anderes das Ergebnis wiederholen oder hinterfragen kann.
 
 ## Häufige Fragen
 
@@ -154,7 +154,7 @@ Nicht zuverlässig. Oft lässt sie ein leicht weiches Bild besser aussehen. Wo I
 
 Ja, wenn die Weichheit leicht ist. Eine Unscharf-Maskierung hebt den Kantenkontrast ohne generatives Modell an. Sie kann keine Details wiederherstellen, die nie aufgezeichnet wurden.
 
-### Ist ein Upscaler dasselbe wie ein Werkzeug gegen Unschärfe?
+### Ist ein Upscaler dasselbe wie ein Tool gegen Unschärfe?
 
 Nein. Ein Upscaler vergrößert die Pixelmaße. Entschärfen versucht, Weichheit oder Verschmierung zu korrigieren. Manche Produkte kombinieren beides.
 

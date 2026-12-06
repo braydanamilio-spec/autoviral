@@ -15,7 +15,7 @@ sources: Building effective agents (Anthropic)|https://www.anthropic.com/enginee
 related: agents, mcp, agent-skills, safety, prompts
 level: Einsteiger
 verified: 2026-12-02
-value: A copy-paste system-prompt and permission-policy template with an approval gate, a risk-tier table for deciding which agent steps may run alone, and a pre-launch checklist grounded in Anthropic and OWASP guidance.
+value: Eine kopierfertige Vorlage mit System-Prompt und Berechtigungsrichtlinie samt Freigabeschritt, eine Risikostufen-Tabelle, die festlegt, welche Agentenschritte allein laufen dürfen, und eine Checkliste vor dem Start, gestützt auf Leitlinien von Anthropic und OWASP.
 format: story-case
 opening: question
 ---
@@ -74,7 +74,7 @@ Die meisten Aufgaben brauchen keinen frei laufenden Agenten. Diese Faustregel fo
 | bei gleichem Ziel vom Fund abhängen | Agenten mit kurzer Werkzeugliste und Schrittlimit | Flexibilität ist den Mehraufwand und die Streuung wert |
 | Geld, Kundschaft oder Löschen berühren | Workflow oder Agent, der nur Entwürfe macht, plus Freigabe | Eine falsche Aktion lässt sich nicht zurücknehmen |
 
-Hier ein wiederverwendbarer Vertrag für den Beleg-Sortierer. Füge ihn als Systemprompt ein und ändere die Teile in spitzen Klammern.
+Hier ein wiederverwendbarer Vertrag für den Beleg-Sortierer. Füge ihn als System-Prompt ein und ändere die Teile in spitzen Klammern.
 
 ```text
 Ziel: Lies jeden Beleg in <ORDNER> und gib eine CSV-Zeile aus.
@@ -88,9 +88,9 @@ Regeln:
 
 Fallen, die immer wiederkehren:
 
-**Kein Schrittlimit:** Ein Agent, der mit einem fehlerhaften Werkzeug im Kreis läuft, kostet Zeit und bezahlte Nutzung, also lege eine Höchstzahl an Schritten fest. **Breite Werkzeuge „für alle Fälle“** sind zusätzliche Angriffsfläche. **Der Meldezeile zu glauben** ist ein Fehler, denn „alles erledigt“ ist eine Behauptung und kein Beweis, gleiche Stichproben mit den Originalen ab. Und **fremder Text neben mächtigen Werkzeugen** ist gefährlich: Mails, Webseiten und geteilte Dokumente können Anweisungen an das Modell enthalten, deshalb gehören Inhalte, die du nicht kontrollierst, nie in denselben Agenten wie ein Werkzeug zum Senden, Löschen oder Bezahlen.
+**Kein Schrittlimit:** Ein Agent, der mit einem fehlerhaften Werkzeug im Kreis läuft, kostet Zeit und bezahlte Nutzung, also lege eine Höchstzahl an Schritten fest. **Breite Werkzeuge „für alle Fälle“** sind zusätzliche Angriffsfläche. **Der Erfolgsmeldung zu glauben** ist ein Fehler, denn „alles erledigt“ ist eine Behauptung und kein Beweis, gleiche Stichproben mit den Originalen ab. Und **fremder Text neben mächtigen Werkzeugen** ist gefährlich: Mails, Webseiten und geteilte Dokumente können Anweisungen an das Modell enthalten, deshalb gehören Inhalte, die du nicht kontrollierst, nie in denselben Agenten wie ein Werkzeug zum Senden, Löschen oder Bezahlen.
 
-**Wann das NICHT passt.** Ist eine Aufgabe rein deterministisch, etwa Dateien nach festem Muster umzubenennen, ist ein normales Skript sicherer als jeder Agent. Und in streng geregelten Bereichen wie Lohnabrechnung oder Patientenakten gehen die Vorgaben deiner Organisation jedem Tipp hier vor.
+**Wann dieser Rat nicht gilt:** Ist eine Aufgabe rein deterministisch, etwa Dateien nach festem Muster umzubenennen, ist ein normales Skript sicherer als jeder Agent. Und in streng geregelten Bereichen wie Lohnabrechnung oder Patientenakten gehen die Vorgaben deiner Organisation jedem Tipp hier vor.
 
 ## Dem Agenten Werkzeuge geben
 
@@ -109,8 +109,7 @@ Lass den Agenten zehnmal an echten Beispielen laufen, deren Antwort du kennst. Z
 
 Du willst deinen eigenen entwerfen? Nimm die kostenlose [Agenten-Checkliste](@res:agents) und gehe Ziel, Werkzeuge, Grenzen und Prüfpunkte durch, bevor du irgendetwas baust.
 
-## Das Wichtigste auf einen Blick
-
+## Das Wichtigste in Kürze
 - Gute kleine Agenten haben ein klares Ziel, wenige Werkzeuge und feste Grenzen.
 - Erst nur lesen, dann Entwürfe erlauben, dann Aktionen, in dieser Reihenfolge.
 - Vor Senden, Löschen und Bezahlen gehört eine menschliche Freigabe.
@@ -118,8 +117,7 @@ Du willst deinen eigenen entwerfen? Nimm die kostenlose [Agenten-Checkliste](@re
 - Verzichte auf vollautomatische Antworten an Außenstehende: Entwürfe schreiben, dann prüfen.
 - Miss selbstsichere Fehler, nicht nur die durchschnittliche Trefferquote.
 
-## FAQ
-
+## Häufige Fragen
 ### Was sind einfache Beispiele für KI-Agenten?
 
 Zum Beispiel ein Beleg-Sortierer, der eine Tabelle füllt, ein Helfer, der Besprechungsnotizen mit zitierter Quelle in Aufgaben verwandelt, und ein Prüfer, der kaputte Links in einem Ordner mit Entwürfen findet. Jeder hat ein Ziel, begrenzten Zugriff und eine einfache Möglichkeit, das Ergebnis zu prüfen.
@@ -130,7 +128,7 @@ Nicht ganz. Ein Chatbot antwortet auf eine Eingabe, ein Agent kann mehrere Schri
 
 ### Kann ich einen KI-Agenten ohne Programmieren bauen?
 
-Oft ja. Visuelle Automatisierungswerkzeuge wie n8n verbinden ein Modell mit Apps und erlauben Freigabeschritte mit wenig oder keinem Code. Für flexiblere Aufgaben lohnt sich irgendwann etwas Skripten, aber mit No-Code-Werkzeugen lernst du schon viel.
+Oft ja. Visuelle Automatisierungs-Tools wie n8n verbinden ein Modell mit Apps und erlauben Freigabeschritte mit wenig oder keinem Code. Für flexiblere Aufgaben lohnt sich irgendwann etwas Skripten, aber mit No-Code-Tools lernst du schon viel.
 
 ### Sind KI-Agenten mit meinen Konten sicher?
 

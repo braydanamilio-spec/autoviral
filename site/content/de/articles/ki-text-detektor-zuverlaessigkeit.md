@@ -23,9 +23,9 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-26 % und 9 %. Das sind die Zahlen, die OpenAI für den eigenen Klassifikator auf einem englischen Testdatensatz veröffentlicht hat. Er stufte 26 % der KI-geschriebenen Texte als „likely AI-written“ (wahrscheinlich KI-geschrieben) ein und vergab dasselbe Etikett an 9 % der von Menschen geschriebenen Texte. OpenAI hat das Werkzeug am 20. Juli 2023 zurückgezogen und dabei auf die geringe Genauigkeit verwiesen.
+26 % und 9 %. Das sind die Zahlen, die OpenAI für den eigenen Klassifikator auf einem englischen Testdatensatz veröffentlicht hat. Er stufte 26 % der KI-geschriebenen Texte als „likely AI-written“ (wahrscheinlich KI-geschrieben) ein und vergab dasselbe Etikett an 9 % der von Menschen geschriebenen Texte. OpenAI hat das Tool am 20. Juli 2023 zurückgezogen und dabei auf die geringe Genauigkeit verwiesen.
 
-Das war ein einzelnes älteres Werkzeug, die Zahlen beschreiben also nicht jedes heutige Produkt. Die Lehre gilt trotzdem: Ein **KI-Detektor für Texte** gibt eine Vermutung über einen Text zurück. Er beobachtet nicht, wer ihn geschrieben hat. Nutze einen Score als Anlass, genauer hinzusehen, nie als den Beweis selbst.
+Das war ein einzelnes älteres Tool, die Zahlen beschreiben also nicht jedes heutige Produkt. Die Lehre daraus gilt trotzdem: Ein **KI-Detektor für Texte** gibt eine Vermutung über einen Text zurück. Er beobachtet nicht, wer ihn geschrieben hat. Nutze einen Score als Anlass, genauer hinzusehen, nicht als Beweis.
 
 ## Was ein Detektor wissen kann und was nicht
 
@@ -33,27 +33,27 @@ Ein Detektor liest den fertigen Text und vergleicht dessen Muster mit Mustern, d
 
 | Ein Ergebnis kann nahelegen | Ein Ergebnis zeigt nicht |
 |---|---|
-| Die Formulierungen ähneln Text, den das Werkzeug als maschinell behandelt | Wer die Wörter getippt hat |
+| Die Formulierungen ähneln Text, den das Tool als maschinell behandelt | Wer die Wörter getippt hat |
 | Diese Passage verdient vielleicht einen zweiten Blick | Dass eine Regel gebrochen wurde |
-| Die Schätzung des Werkzeugs für diese Fassung des Textes | Ob KI-Hilfe für diese Aufgabe erlaubt war |
+| Die Schätzung des Tools für diese Fassung des Textes | Ob KI-Hilfe für diese Aufgabe erlaubt war |
 | Nichts Sicheres, wenn der Score niedrig ist | Dass ein Mensch es geschrieben hat |
 
-Die letzten beiden Zeilen vergisst man leicht. Eine Studentin kann ein erlaubtes Werkzeug benutzt und das angegeben haben. Ein niedriger Score ist auch kein Zertifikat.
+Die letzten beiden Zeilen vergisst man leicht. Eine Studentin kann ein erlaubtes Tool benutzt und das angegeben haben. Ein niedriger Score ist auch kein Zertifikat.
 
 ## Was veröffentlichte Tests ergaben
 
-- **Ein Test mit mehreren Werkzeugen.** Weber-Wulff und Kollegen testeten 12 öffentliche Werkzeuge und zwei kommerzielle Systeme mit Texten aus der ChatGPT-Zeit. Sie kamen zu dem Schluss, die Werkzeuge seien weder genau noch zuverlässig und neigten dazu, Text als von Menschen geschrieben einzustufen.
+- **Ein Test mit mehreren Tools.** Weber-Wulff und Kollegen testeten 12 öffentliche Tools und zwei kommerzielle Systeme mit Texten aus der ChatGPT-Zeit. Sie kamen zu dem Schluss, die Tools seien weder genau noch zuverlässig und neigten dazu, Text als von Menschen geschrieben einzustufen.
 - **Nicht-Muttersprachler.** Liang und Kollegen testeten mehrere weit verbreitete Detektoren. Texte von Menschen, deren Muttersprache nicht Englisch ist, wurden durchgängig fälschlich als KI-generiert eingestuft, während Texte von Muttersprachlern richtig erkannt wurden. Die Autoren mahnten zur Vorsicht beim Einsatz in Bewertung und Bildung.
 - **Der Anbieter von ChatGPT.** Ein Hilfeartikel von OpenAI für Lehrkräfte sagt, die eigene Forschung habe nicht gezeigt, dass Detektoren zuverlässig genug für Urteile über Lernende sind. Er warnt außerdem, dass von Menschen geschriebene Texte manchmal als KI-generiert markiert werden.
 - **Kurze und ungewöhnliche Eingaben.** OpenAI berichtete, der eigene Klassifikator sei bei kurzen Texten unzuverlässig, außerhalb des Englischen schlechter und bei Code unzuverlässig.
 
-Diese Studien stammen von 2023. Werkzeuge und Modelle haben sich seither verändert, in beide Richtungen. Betrachte die Ergebnisse als Beleg für bekannte Fehlertypen, nicht als aktuelle Rangliste. Frage bei jedem Werkzeug, das du erwägst, an welchen Sprachen, Textlängen und Schreibergruppen die Genauigkeitsangabe geprüft wurde.
+Diese Studien stammen von 2023. Tools und Modelle haben sich seither verändert, in beide Richtungen. Betrachte die Ergebnisse als Beleg für bekannte Fehlertypen, nicht als aktuelle Rangliste. Frage bei jedem Tool, das du erwägst, an welchen Sprachen, Textlängen und Schreibergruppen die Genauigkeitsangabe geprüft wurde.
 
 ## Warum eine kleine Fehlerrate trotzdem Menschen schadet
 
 Zwei Zahlen zählen. Die **Falsch-positiv-Rate** ist der Anteil menschlicher Texte, die markiert werden. Die **Erkennungsrate** ist der Anteil der KI-Texte, die markiert werden. Keine von beiden sagt dir, wie wahrscheinlich ein bestimmter markierter Text wirklich von KI stammt. Das hängt auch davon ab, wie häufig KI-Text im Stapel ist.
 
-Die Vanderbilt University hat darauf hingewiesen, als sie 2023 den KI-Detektor von Turnitin abschaltete. Sie nannte die von Turnitin angegebene Falsch-positiv-Rate von 1 %. Auf die 75.000 Arbeiten angewandt, die die Universität 2022 eingereicht hatte, hätte diese Rate rund 750 falsch etikettierte Arbeiten bedeuten können.
+Die Vanderbilt University hat darauf hingewiesen, als sie 2023 den KI-Detektor von Turnitin abschaltete. Sie nannte die von Turnitin angegebene Falsch-positiv-Rate von 1 %. Auf die 75.000 Arbeiten angewandt, die 2022 an der Universität eingereicht wurden, hätte diese Rate rund 750 fälschlich markierte Arbeiten bedeuten können.
 
 Mit diesem kurzen Skript kannst du eigene Annahmen ausprobieren. Alle Eingaben sind zur Veranschaulichung erfunden. Keine davon misst irgendein Produkt.
 
@@ -82,13 +82,13 @@ AI share  10%:  98 flagged, 18 are human (18% of flags)
 AI share   2%:  36 flagged, 20 are human (55% of flags)
 ```
 
-Das Werkzeug ist in allen drei Zeilen identisch. Nur der Anteil an KI-Text hat sich geändert. In der letzten Zeile hat mehr als die Hälfte der markierten Personen nichts dergleichen getan. In der Praxis kennst du diesen Anteil selten, deshalb kannst du die Chancen für eine einzelne Person nicht ausrechnen.
+Das Tool ist in allen drei Zeilen identisch. Nur der Anteil an KI-Text hat sich geändert. In der letzten Zeile hat mehr als die Hälfte der markierten Personen nichts dergleichen getan. In der Praxis kennst du diesen Anteil selten, deshalb kannst du die Chancen für eine einzelne Person nicht ausrechnen.
 
 ## So gehst du fair mit einer Markierung um
 
 Für Lehrkräfte, Redaktionen und Führungskräfte sollte eine Markierung ein Verfahren beginnen, nicht beenden.
 
-1. Notiere Werkzeug, Datum, geprüften Text und den genauen Wortlaut des Ergebnisses.
+1. Notiere Tool, Datum, geprüften Text und den genauen Wortlaut des Ergebnisses.
 2. Prüfe, welche Regel galt. War KI-Hilfe verboten, eingeschränkt oder mit Angabe erlaubt?
 3. Öffne die zitierten Quellen. Erfundene Literaturangaben kannst du direkt überprüfen. Siehe [warum KI Dinge erfindet](@guide:hallucination).
 4. Bitte um Entwürfe, Notizen oder den Versionsverlauf und bedenke, dass nicht jeder sie aufbewahrt.
@@ -97,19 +97,19 @@ Für Lehrkräfte, Redaktionen und Führungskräfte sollte eine Markierung ein Ve
 
 Die Studierendenseite der University of Sydney sagt, dass ein Detektor-Score nicht der einzige Beleg in ihren Integritätsfällen ist. Andere Einrichtungen haben eigene Verfahren, lies also deine.
 
-Denk auch an den Datenschutz. Wer die Arbeit einer anderen Person in eine fremde Website einfügt, schickt sie an dieses Unternehmen. Vanderbilt nannte unklaren Umgang mit Daten als eine ihrer Sorgen. Prüfe zuerst die zugelassenen Werkzeuge deiner Einrichtung und die [KI-Datenschutz-Checkliste](@guide:ai-privacy-checklist).
+Denk auch an den Datenschutz. Wer die Arbeit einer anderen Person in eine fremde Website einfügt, schickt sie an dieses Unternehmen. Vanderbilt nannte unklaren Umgang mit Daten als eine ihrer Sorgen. Prüfe zuerst die zugelassenen Tools deiner Einrichtung und die [KI-Datenschutz-Checkliste](@guide:ai-privacy-checklist).
 
 ## Wenn dein eigener Text markiert wurde
 
-Keine Panik, und erfinde nichts. Frage, welches Werkzeug benutzt wurde, was das Ergebnis besagt und welche anderen Belege es gibt. Sammle deine Entwürfe, Notizen, Quellen und den Dateiverlauf. Erkläre deinen Gedankengang mündlich. Wenn du in irgendeiner Weise KI genutzt hast, sag genau wie.
+Keine Panik, und erfinde nichts. Frage, welches Tool benutzt wurde, was das Ergebnis besagt und welche anderen Belege es gibt. Sammle deine Entwürfe, Notizen, Quellen und den Dateiverlauf. Erkläre deinen Gedankengang mündlich. Wenn du in irgendeiner Weise KI genutzt hast, sag genau wie.
 
 Schick deinen Text nicht durch einen Detektor nach dem anderen und schreibe so lange um, bis ein Score sinkt. Das verändert die Beweislage und lehrt nichts über die Urheberschaft. Lerne für künftige Arbeiten die Regeln deines Kurses und führe Aufzeichnungen, wie in [KI für Essays nutzen, ohne Schulregeln zu brechen](@guide:ai-essay-rules).
 
 ## Zur Vertiefung
 
-**Genauigkeit ist nicht eine Zahl.** Ein Werkzeug lässt sich so einstellen, dass es weniger markiert. Dann beschuldigt es weniger echte Autoren und übersieht mehr KI-Text. Ein Anbieter, der nur eine Seite nennt, erzählt dir die halbe Geschichte.
+**Genauigkeit ist nicht eine Zahl.** Ein Tool lässt sich so einstellen, dass es weniger markiert. Dann beschuldigt es weniger echte Autoren und übersieht mehr KI-Text. Ein Anbieter, der nur eine Seite nennt, erzählt dir die halbe Geschichte.
 
-**Gemischte Urheberschaft.** Viele Texte sind teils Mensch, teils Werkzeug: hier ein Grammatikvorschlag, dort ein übersetzter Satz. Auf „Wurde das von KI geschrieben?“ gibt es vielleicht kein Ja oder Nein. Eine klare Regel zu erlaubter Hilfe funktioniert besser als ein Urteil über den Stil.
+**Gemischte Urheberschaft.** Viele Texte sind teils Mensch, teils Tool: hier ein Grammatikvorschlag, dort ein übersetzter Satz. Auf „Wurde das von KI geschrieben?“ gibt es vielleicht kein Ja oder Nein. Eine klare Regel zu erlaubter Hilfe funktioniert besser als ein Urteil über den Stil.
 
 **Gestaltung von Prüfungen.** Entwürfe in Etappen, kurze mündliche Nachfragen und Aufgaben mit Bezug zum Unterricht liefern direkte Belege für das Lernen. Lernende können vorab davon erfahren.
 
@@ -125,12 +125,12 @@ Nein. Er schätzt allein anhand des Textes. Ein Beweis oder eine faire Feststell
 
 ### Warum wurde mein eigener Text markiert?
 
-Meist kannst du das nicht wissen, weil viele Werkzeuge ihr Ergebnis nicht erklären. Veröffentlichte Forschung fand, dass englische Texte von Nicht-Muttersprachlern häufiger falsch eingestuft wurden. OpenAI nennt außerdem formelhaftes oder sehr knappes Schreiben als möglichen Faktor.
+Meist kannst du das nicht wissen, weil viele Tools ihr Ergebnis nicht erklären. Veröffentlichte Forschung fand, dass englische Texte von Nicht-Muttersprachlern häufiger falsch eingestuft wurden. OpenAI nennt außerdem formelhaftes oder sehr knappes Schreiben als möglichen Faktor.
 
 ### Sind kostenpflichtige Detektoren genauer als kostenlose?
 
-Der Preis allein sagt es nicht. Die Studie von 2023 mit mehreren Werkzeugen schloss zwei kommerzielle Systeme ein und kam trotzdem zu einem kritischen Gesamturteil. Verlange unabhängige Tests an Texten wie deinen.
+Der Preis allein sagt es nicht. Die Studie von 2023 mit mehreren Tools schloss zwei kommerzielle Systeme ein und kam trotzdem zu einem kritischen Gesamturteil. Verlange unabhängige Tests an Texten wie deinen.
 
 ### Funktioniert ein Detektor bei Vietnamesisch oder anderen Sprachen?
 
-Geh nicht davon aus. OpenAI berichtete für den eigenen Klassifikator schwächere Leistung außerhalb des Englischen. Suche bei jedem anderen Werkzeug nach Tests in deiner Sprache, bevor du dich darauf verlässt.
+Geh nicht davon aus. OpenAI berichtete für den eigenen Klassifikator schwächere Leistung außerhalb des Englischen. Suche bei jedem anderen Tool nach Tests in deiner Sprache, bevor du dich darauf verlässt.

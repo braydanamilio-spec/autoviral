@@ -8,7 +8,7 @@ category: workflows
 tags: Rauschunterdrückung|Audio|FFmpeg
 tagkeys: noise-reduction|audio|ffmpeg
 flow: Original behalten>Geräusch benennen>Probe nehmen>Sanft reduzieren>Anhören>Exportieren
-glance: Kosten=kostenlos|Werkzeuge=Audacity oder FFmpeg|Achtung=wässrige, hohle Stimme
+glance: Kosten=kostenlos|Tools=Audacity oder FFmpeg|Achtung=wässrige, hohle Stimme
 anchors: Hintergrundgeräusche aus Audio entfernen|kostenlose Rauschunterdrückung|ffmpeg afftdn|Audacity Rauschprofil
 sources: FFmpeg-Filter: afftdn, arnndn, anlmdn, highpass|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: Streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity-Handbuch: Noise Reduction|https://manual.audacityteam.org/man/noise_reduction.html;;MDN: Constraint noiseSuppression|https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/noiseSuppression
 related: audio-loudness, srt-subtitles, sharpen-photo, ai-meeting-notes, free-ai-video-tools, compress-video
@@ -33,7 +33,7 @@ Rauschunterdrückung senkt ein unerwünschtes Geräusch, das **hinter** dem gew�
 | Tiefes Rumpeln, Tischstöße über ein Stativ | Tiefe Frequenzen | Hochpassfilter | Hilft bei Rumpeln unterhalb der Stimme |
 | Netzbrummen oder Pfeifen | Schmale Töne | Zuerst Kerbfilter | Hängt von den Obertönen ab |
 | Verkehr, Menschenmenge, Tastatur, Klicks | Wechselnd | Von Hand schneiden oder neu aufnehmen | Mit Profilmethoden schlecht |
-| Hallender Raum | Nachhall | Näher ran, Raum dämpfen | Rauschunterdrückung ist nicht das Werkzeug |
+| Hallender Raum | Nachhall | Näher ran, Raum dämpfen | Rauschunterdrückung ist nicht das Tool |
 | Knisternde Verzerrung | Übersteuerung | Eingangspegel senken und neu aufnehmen | Kein Rauschproblem |
 
 Laut [Audacity-Handbuch](https://manual.audacityteam.org/man/noise_reduction.html) eignet sich der Effekt nicht für Klicks, Knackser oder unregelmäßige Geräusche wie Verkehr oder Publikum. Es warnt außerdem, dass die Ergebnisse enttäuschen können, wenn das Rauschen laut oder schwankend ist oder die Sprache nicht viel lauter als das Rauschen ist.
@@ -183,11 +183,11 @@ Hörst du das, senke die Reduktion. Ein wenig gleichmäßiges Rauschen hört sic
 
 ## Beim nächsten Mal vorbeugen
 
-Rück das Mikrofon näher an den Mund, schalte Lüfter aus, wo das sicher ist, schließe Fenster, sorge für weiche Einrichtung und nimm zu Beginn ein paar Sekunden Raumton auf. Wenn du in unserem [Bildschirmrekorder](/de/apps/screen-recorder/) mit Mikrofon aufnimmst, bittet er den Browser um Echounterdrückung und Rauschunterdrückung. Das sind Anfragen: Laut [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/noiseSuppression) ist ein schlichtes `true` eine Präferenz, und die Unterstützung ist begrenzt. Bereits vorhandene Dateien bereinigt er nicht, und keines unserer Browser-Werkzeuge tut das.
+Rück das Mikrofon näher an den Mund, schalte Lüfter aus, wo das sicher ist, schließe Fenster, sorge für weiche Einrichtung und nimm zu Beginn ein paar Sekunden Raumton auf. Wenn du in unserem [Bildschirmrekorder](/de/apps/screen-recorder/) mit Mikrofon aufnimmst, bittet er den Browser um Echounterdrückung und Rauschunterdrückung. Das sind Anfragen: Laut [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/noiseSuppression) ist ein schlichtes `true` eine Präferenz, und die Unterstützung ist begrenzt. Bereits vorhandene Dateien bereinigt er nicht, und keines unserer Browser-Tools tut das.
 
 ## Wo die Rauschunterdrückung in die Reihenfolge gehört
 
-Erst Rauschen entfernen, dann den Pegel einstellen, denn wer eine Aufnahme lauter dreht, dreht auch ihr Rauschen lauter. Siehe [Lautheit normalisieren](@guide:audio-loudness). Danach [Untertitel erstellen](@guide:srt-subtitles) und erst am Ende [das Video komprimieren](@guide:compress-video). Für Gespräche siehe [KI-Meeting-Protokolle](@guide:ai-meeting-notes); für den größeren Werkzeugkasten [kostenlose KI-Video-Tools](@guide:free-ai-video-tools) und die [Checkliste für den kostenlosen KI-Workflow](@res:free-workflow). [Video vor dem Veröffentlichen prüfen](/de/apps/video-checker/) kann die Lautheit des Ergebnisses messen, allerdings nicht das Rauschen.
+Erst Rauschen entfernen, dann den Pegel einstellen, denn wer eine Aufnahme lauter dreht, dreht auch ihr Rauschen lauter. Siehe [Lautheit normalisieren](@guide:audio-loudness). Danach [Untertitel erstellen](@guide:srt-subtitles) und erst am Ende [das Video komprimieren](@guide:compress-video). Für Gespräche siehe [KI-Meeting-Protokolle](@guide:ai-meeting-notes); für eine größere Tool-Sammlung [kostenlose KI-Video-Tools](@guide:free-ai-video-tools) und die [Checkliste für den kostenlosen KI-Workflow](@res:free-workflow). [Video vor dem Veröffentlichen prüfen](/de/apps/video-checker/) kann die Lautheit des Ergebnisses messen, allerdings nicht das Rauschen.
 
 ## Zur Vertiefung
 

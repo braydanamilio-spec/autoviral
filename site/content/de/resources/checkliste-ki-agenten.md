@@ -14,15 +14,15 @@ date: 2026-11-23
 ## Die Aufgabe definieren
 
 - [ ] Ein enges Ziel mit klarer Ziellinie.
-- [ ] Schriftliche Anweisungen: Ziel, erlaubte Tools, was bei Unsicherheit zu tun ist.
+- [ ] Schriftliche Anweisungen: Ziel, erlaubte Werkzeuge, was bei Unsicherheit zu tun ist.
 - [ ] Eine Regel, wann er anhalten und einen Menschen fragen soll.
 
-## Tools
+## Werkzeuge
 
-- [ ] Mit lesenden Tools beginnen: suchen, lesen, auflisten.
-- [ ] Jedes Tool hat einen klaren Namen, eine Beschreibung und eine kleine, fokussierte Aktion.
+- [ ] Mit lesenden Werkzeugen beginnen: suchen, lesen, auflisten.
+- [ ] Jedes Werkzeug hat einen klaren Namen, eine Beschreibung und eine kleine, fokussierte Aktion.
 - [ ] Fehlermeldungen erklären, was als Nächstes zu versuchen ist.
-- [ ] Tools zum Schreiben, Senden und Löschen kommen zuletzt hinzu, falls überhaupt.
+- [ ] Werkzeuge zum Schreiben, Senden und Löschen kommen zuletzt hinzu, falls überhaupt.
 
 ## Grenzen und Sicherheit
 
@@ -30,16 +30,16 @@ date: 2026-11-23
 - [ ] Menschliche Freigabe für alles Unumkehrbare oder Teure.
 - [ ] Text von Webseiten und aus E-Mails gilt als Daten, nicht als Anweisung.
 - [ ] Minimaler Zugriff auf Dateien, Konten und Geheimnisse.
-- [ ] Vollständiges Protokoll aller Tool-Aufrufe und Ergebnisse.
+- [ ] Vollständiges Protokoll aller Werkzeugaufrufe und Ergebnisse.
 
 ## Testen und verbessern
 
 - [ ] 10 bis 20 echte Beispiele mit erwarteten Ergebnissen.
 - [ ] Erfolgsquote, Kosten pro Lauf und Fehlerarten verfolgen.
-- [ ] Tools und Anweisungen verbessern, bevor ein größeres Modell gewählt wird.
+- [ ] Werkzeuge und Anweisungen verbessern, bevor ein größeres Modell gewählt wird.
 
 ## Die Schleife
 
 ```
-Ziel -> Modell entscheidet -> Tool läuft -> Ergebnis zurück ans Modell -> wiederholen, bis fertig
+Ziel -> Modell entscheidet -> Werkzeug läuft -> Ergebnis zurück ans Modell -> wiederholen, bis fertig
 ```

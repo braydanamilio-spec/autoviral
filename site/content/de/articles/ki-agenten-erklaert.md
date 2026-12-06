@@ -6,7 +6,7 @@ date: 2026-11-23
 order: 6
 resource: agents
 related: rag, claude-code, prompts
-value: A minimal capped agent loop, a worked token-cost calculation, and security failure modes tied to primary sources.
+value: Eine minimale Agentenschleife mit Obergrenze, eine durchgerechnete Token-Kostenrechnung und Sicherheitsfehler, die auf Primärquellen zurückgeführt werden.
 verified: 2026-12-02
 format: decision-tree
 opening: number-from-a-source
@@ -108,19 +108,20 @@ Das [ReAct-Paper](https://arxiv.org/abs/2210.03629) ist der Forschungsursprung d
 - Über [MCP](@guide:mcp) angebundene Werkzeuge öffnen neue Codepfade. Die [Spezifikation](https://modelcontextprotocol.io/specification) verlangt, dass Hosts vor dem Aufruf eines Werkzeugs ausdrücklich die Zustimmung der Nutzenden einholen, und Werkzeugbeschreibungen sollen als nicht vertrauenswürdig gelten, solange der Server nicht vertrauenswürdig ist.
 - Vage Namen und Beschreibungen von Werkzeugen führen zu falschen Aufrufen. Schreibe sie wie einen Docstring für eine Nachwuchsentwicklerin.
 
-**Wann das nicht zutrifft.** Sind die Schritte immer gleich, brauchtest du die Schleife nie, und der Baum endet bei Frage 2. Gehostete Agenten-Produkte übernehmen Limits und Freigaben für dich, trotzdem solltest du prüfen, worauf sie zugreifen dürfen. Und die Faktoren 4 und 15 beschreiben die Daten eines Anbieters, kein Naturgesetz: Miss deine eigenen Läufe.
+**Wann dieser Rat nicht gilt:** Sind die Schritte immer gleich, brauchtest du die Schleife nie, und der Baum endet bei Frage 2. Gehostete Agenten-Produkte übernehmen Limits und Freigaben für dich, trotzdem solltest du prüfen, worauf sie zugreifen dürfen. Und die Faktoren 4 und 15 beschreiben die Daten eines Anbieters, kein Naturgesetz: Miss deine eigenen Läufe.
 
 Nutze die kostenlose [Checkliste zum Agenten-Entwurf](@res:agents) unten, bevor du einen Agenten baust oder einführst.
 
-## Das Wichtigste auf einen Blick
-
+## Das Wichtigste in Kürze
 - Ein Agent ist ein Modell plus Werkzeuge plus Schleife, ausgerichtet auf ein Ziel.
 - Geh den Baum durch: erst einfacher Prompt, dann fester Workflow, dann Agent, nur bei Bedarf.
 - Agenten brauchen ein prüfbares Ergebnis. Was du nicht prüfen kannst, automatisiere nicht.
 - Starte nur lesend, mit Schrittlimit, Protokoll und menschlicher Freigabe bei riskanten Aktionen.
 - Behandle alles, was der Agent von außen liest, als Daten, nicht als Befehle.
 
-**Quellen (geprüft am 2026-12-02)**
+## Quellen
+
+Zuletzt geprüft: 2026-12-02.
 
 - [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
 - [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
@@ -145,7 +146,7 @@ Nur mit Vorsicht. Gib den minimal nötigen Zugriff, setze anfangs auf reines Les
 
 ### Muss ich programmieren können, um einen Agenten zu nutzen?
 
-Nicht immer. Viele Produkte bringen Agenten mit Chat-Oberfläche mit. Einen eigenen zu bauen, braucht meist Code oder ein visuelles Automatisierungswerkzeug.
+Nicht immer. Viele Produkte bringen Agenten mit Chat-Oberfläche mit. Einen eigenen zu bauen, braucht meist Code oder ein visuelles Automatisierungs-Tool.
 
 ### Was ist MCP?
 

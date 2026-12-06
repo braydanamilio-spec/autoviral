@@ -12,7 +12,7 @@ anchors: unordentliche CSV bereinigen|CSV mit Python bereinigen|KI-Datenbereinig
 sources: Python: Modul csv|https://docs.python.org/3/library/csv.html;;RFC 4180: CSV-Format|https://www.rfc-editor.org/rfc/rfc4180;;Python: Codec utf-8-sig|https://docs.python.org/3/library/codecs.html#module-encodings.utf_8_sig;;OWASP: CSV-Injection|https://community.owasp.org/attacks/CSV_Injection;;Python: unicodedata|https://docs.python.org/3/library/unicodedata.html
 related: ai-for-excel, structured-output, faq-chatbot, prompts, safety
 level: Fortgeschrittene
-value: Ein getesteter Bereiniger nur mit der Standardbibliothek, mit ausdrücklichen Datums- und Dezimalregeln, Bericht über abgelehnte Zeilen, Datensatzabgleich und Schutz vor Tabellenformeln.
+value: Ein getestetes Bereinigungsskript nur mit der Standardbibliothek, mit ausdrücklichen Datums- und Dezimalregeln, Bericht über abgelehnte Zeilen, Datensatzabgleich und Schutz vor Tabellenformeln.
 format: mini-project
 opening: answer-first
 date: 2027-02-16
@@ -190,13 +190,13 @@ Sechs Datensätze gingen hinein: zwei kamen sauber heraus, drei wurden abgelehnt
 
 **Trennzeichen.** Das Skript zählt Kommas, Semikolons und Tabulatoren in der ersten Zeile. Das ist eine einfache Vermutung, die scheitert, wenn eine Kopfzeile die anderen Zeichen enthält, übergib also `delimiter=`, wenn du es kennst. Die Standardbibliothek hat auch `csv.Sniffer`, das selbst eine Heuristik ist.
 
-**Struktur.** [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180), eine informative Beschreibung und kein Standard, sagt, dass jede Zeile gleich viele Felder haben sollte und dass Leerzeichen Teil eines Felds sind. Echte Dateien weichen ab. Das Skript lehnt einen Datensatz mit falscher Anzahl ab, statt ihn aufzufüllen, weil der fehlende Wert in der Mitte liegen könnte. Mit `strict=True` löst schlecht gequotete Eingabe einen Fehler aus.
+**Struktur.** [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180), eine informative Beschreibung und kein Standard, sagt, dass jede Zeile gleich viele Felder haben sollte und dass Leerzeichen Teil eines Felds sind. Echte Dateien weichen ab. Das Skript lehnt einen Datensatz mit falscher Anzahl ab, statt ihn aufzufüllen, weil der fehlende Wert in der Mitte liegen könnte. Mit `strict=True` löst falsch in Anführungszeichen gesetzte Eingabe einen Fehler aus.
 
 **Werte.** Text wird auf NFC normalisiert, wie auf der [unicodedata-Seite](https://docs.python.org/3/library/unicodedata.html) beschrieben, und Folgen von Leerraum, einschließlich Zeilenumbrüchen in einem Feld, werden zu einem Leerzeichen. Ändere `tidy`, wenn du Notizen hast, bei denen Zeilenumbrüche wichtig sind. Beträge nutzen `Decimal` und ein strenges Muster, sodass `1,2,3` abgelehnt und nicht als 123 gelesen wird, ebenso `0.500`, wenn der Punkt das Tausendertrennzeichen ist. Ein Wert wie `1.250` folgt weiterhin deiner Einstellung `decimal_mark`, diese Einstellung muss also stimmen.
 
 **Duplikate.** Zeilen sind nur dann Duplikate, wenn jede bereinigte Spalte übereinstimmt. Zwei echte Käufe mit identischen Werten würden ebenfalls zusammengeführt, nimm also nach Möglichkeit eine Bestell-ID in den Export auf.
 
-**Formeln.** Eine Zelle wie `=SUM(A1:A9)` kann von einer Tabellenkalkulation ausgeführt werden. Die [OWASP-Seite zur CSV-Injection](https://community.owasp.org/attacks/CSV_Injection) listet die riskanten ersten Zeichen auf. Das Skript stellt ein Apostroph voran, aber OWASP warnt, dass Excel einen solchen Schutz nach Speichern und erneutem Öffnen entfernen kann und dass keine einzelne Methode zu jedem Programm passt. Behandle Dateien von Fremden als nicht vertrauenswürdig.
+**Formeln.** Eine Zelle wie `=SUM(A1:A9)` kann von einer Tabellenkalkulation ausgeführt werden. Die [OWASP-Seite zur CSV-Injection](https://community.owasp.org/attacks/CSV_Injection) listet die riskanten ersten Zeichen auf. Das Skript stellt einen Apostroph voran, aber OWASP warnt, dass Excel einen solchen Schutz nach Speichern und erneutem Öffnen entfernen kann und dass keine einzelne Methode zu jedem Programm passt. Behandle Dateien von Fremden als nicht vertrauenswürdig.
 
 ## Schritt 5: Mit deiner eigenen Datei ausführen
 
@@ -211,7 +211,7 @@ Dann gleiche ab. Zähle die Datensätze, vergleiche eine Summe, die du aus dem Q
 
 ## Zur Vertiefung
 
-Diese Version hält die ganze Datei im Arbeitsspeicher, was für moderate Exporte in Ordnung ist. Bei großen Dateien lies und schreibe Datensatz für Datensatz und speichere nur eine Menge von Schlüsseln zur Duplikaterkennung. Bibliotheken wie pandas bieten mehr Werkzeuge, zum Preis einer Abhängigkeit und eines Typ-Ratens, das du kontrollieren musst.
+Diese Version hält die ganze Datei im Arbeitsspeicher, was für moderate Exporte in Ordnung ist. Bei großen Dateien lies und schreibe Datensatz für Datensatz und speichere nur eine Menge von Schlüsseln zur Duplikaterkennung. Bibliotheken wie pandas bieten mehr Werkzeuge, zum Preis einer Abhängigkeit und einer automatischen Typerkennung, die du kontrollieren musst.
 
 Bewahre die Regeln und eine kleine Testdatei neben dem Skript auf. Wenn eine neue Art von Unordnung auftaucht, füge zuerst eine Zeile in die Testdatei ein und ändere dann die Regel. Wenn die Arbeit in einer Tabelle stattfindet und das Problem eine Formel statt des Imports ist, nutze unsere Anleitung zu [KI für Excel](@guide:ai-for-excel). Von KI vorgeschlagene Regeln können selbstsicher falsch sein, wie andere [Halluzinationen](@guide:hallucination); die [Faktencheck-Liste](@res:hallucination) ist eine nützliche Gewohnheit.
 
@@ -227,7 +227,7 @@ Eine abgelehnte Zeile kann eine echte Bestellung mit Tippfehler sein. Behalte si
 
 ### Wie bereinige ich Daten in gemischten Datumsformaten?
 
-Liste die Formate, von denen du weißt, dass die Quelle sie erzeugt, in Reihenfolge auf. Füge nie sowohl Tag-zuerst als auch Monat-zuerst für dasselbe Muster hinzu: Mehrdeutige Werte würden von dem gelesen, was zuerst kommt.
+Liste die Formate, von denen du weißt, dass die Quelle sie erzeugt, in Reihenfolge auf. Füge nie sowohl Tag-zuerst als auch Monat-zuerst für dasselbe Muster hinzu: Mehrdeutige Werte würden nach dem Format gelesen, das in der Liste zuerst steht.
 
 ### Ändert das Skript meine Originaldatei?
 

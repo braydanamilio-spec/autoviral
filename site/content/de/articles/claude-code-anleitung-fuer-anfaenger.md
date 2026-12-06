@@ -5,8 +5,8 @@ description: In 45 Minuten von der Installation zur geprüften, getesteten Ände
 date: 2026-11-24
 order: 7
 resource: claude-code
-value: A verified install path, a CLAUDE.md template, and allow/deny permission rules with their precedence.
-verified: 2026-12-02
+value: Ein geprüfter Installationsweg, eine CLAUDE.md-Vorlage sowie Allow- und Deny-Berechtigungsregeln samt ihrer Rangfolge.
+verified: 2026-12-06
 related: agents, context, prompts
 format: mini-project
 opening: generic-you-situation
@@ -113,15 +113,15 @@ Setze das `*` hinter den Unterbefehl. Die Doku warnt, dass `Bash(git * main)` au
 
 ## Vertiefung: Gedächtnis, Kosten und Grenzen
 
-Claude Code arbeitet in einem Kontextfenster, das sich in langen Sitzungen mit Dateiinhalten und Befehlsausgaben füllt. Die Nutzung wird in [Tokens](@guide:tokens) gezählt und gegen dein Abo oder deine API-Rechnung verrechnet. Halte die CLAUDE.md knapp, denn sie wird oft geladen. Die Systeme hinter solchen Werkzeugen setzen auf [Prompt Caching](@guide:caching), damit wiederholter Kontext bezahlbar bleibt. Laut Doku startet jede Sitzung mit einem frischen Kontextfenster, dauerhafte Regeln gehören also in die CLAUDE.md und nicht in den Chat. Claude Code ist ein [KI-Agent](@guide:agents), der auf Softwareentwicklung spezialisiert ist. Wie du externe Werkzeuge anbindest, steht in der [MCP-Anleitung](@guide:mcp).
+Claude Code arbeitet in einem Kontextfenster, das sich in langen Sitzungen mit Dateiinhalten und Befehlsausgaben füllt. Die Nutzung wird in [Tokens](@guide:tokens) gezählt und gegen dein Abo oder deine API-Rechnung verrechnet. Halte die CLAUDE.md knapp, denn sie wird oft geladen. Die Systeme hinter solchen Tools setzen auf [Prompt Caching](@guide:caching), damit wiederholter Kontext bezahlbar bleibt. Laut Doku startet jede Sitzung mit einem frischen Kontextfenster, dauerhafte Regeln gehören also in die CLAUDE.md und nicht in den Chat. Claude Code ist ein [KI-Agent](@guide:agents), der auf Softwareentwicklung spezialisiert ist. Wie du externe Werkzeuge anbindest, steht in der [MCP-Anleitung](@guide:mcp).
 
-**Sicherheitsgewohnheiten:** Lege keine Geheimnisse in Dateien ab, die das Werkzeug lesen darf; nutze Umgebungsvariablen und Ignorierlisten. Sei vorsichtig mit fremden Inhalten wie Tickets oder Webseiten, die Text enthalten können, der das Werkzeug zu steuern versucht. Riskante Experimente gehören auf einen Branch.
+**Sicherheitsgewohnheiten:** Lege keine Geheimnisse in Dateien ab, die das Tool lesen darf; nutze Umgebungsvariablen und Ignorierlisten. Sei vorsichtig mit fremden Inhalten wie Tickets oder Webseiten, die Text enthalten können, der das Tool zu steuern versucht. Riskante Experimente gehören auf einen Branch.
 
-**Wann das nicht passt.** Arbeitest du nicht im Terminal, gibt es Claude Code auch in der Desktop-App, im Web und als IDE-Integration. Dort unterscheiden sich die Schritte. Hat dein Team verwaltete Einstellungen (Managed Settings), können die Regeln deiner Administratoren deine eigenen überstimmen. Behandle die Ergebnisse wie die Arbeit eines schnellen Junior-Kollegen: nützlich, oft richtig und immer eine Kontrolle wert.
+**Wann dieser Rat nicht gilt:** Arbeitest du nicht im Terminal, gibt es Claude Code auch in der Desktop-App, im Web und als IDE-Integration. Dort unterscheiden sich die Schritte. Hat dein Team verwaltete Einstellungen (Managed Settings), können die Regeln deiner Administratoren deine eigenen überstimmen. Behandle die Ergebnisse wie die Arbeit eines schnellen Junior-Kollegen: nützlich, oft richtig und immer eine Kontrolle wert.
 
 Lade dir unten den kostenlosen Spickzettel herunter (@res:claude-code), damit du das Wichtigste neben deinem Terminal hast.
 
-## Das Wichtigste auf einen Blick
+## Das Wichtigste in Kürze
 
 - Arbeite auf einem Git-Branch, starte nur lesend, führe `/init` aus und mache dann eine kleine Änderung.
 - Bitte vor Änderungen um einen Plan und lies jede Berechtigungsabfrage.
@@ -129,18 +129,20 @@ Lade dir unten den kostenlosen Spickzettel herunter (@res:claude-code), damit du
 - Deny-Regeln gewinnen; vermeide breite Allow-Muster, nur um Nachfragen zu stoppen.
 - Halte Sitzungen fokussiert: `/clear` zwischen Aufgaben, `/compact` bei langen.
 
-### Quellen (geprüft am 2026-12-02)
+## Quellen
+
+Zuletzt geprüft: 2026-12-06.
 
 - [Claude Code Quickstart](https://code.claude.com/docs/en/quickstart)
 - [Wie Claude sich dein Projekt merkt (CLAUDE.md)](https://code.claude.com/docs/en/memory)
 - [Berechtigungen konfigurieren](https://code.claude.com/docs/en/permissions)
-- [Anthropic: Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Claude Code: Befehlsreferenz](https://code.claude.com/docs/en/commands)
 
 ## Häufige Fragen
 
 ### Muss ich programmieren können, um Claude Code zu nutzen?
 
-Grundkenntnisse helfen sehr, weil du beurteilen musst, ob Änderungen korrekt und sicher sind. Einsteiger können das Werkzeug zum Lernen nutzen, indem sie sich Dinge erklären lassen, sollten Änderungen aber klein halten und prüfen.
+Grundkenntnisse helfen sehr, weil du beurteilen musst, ob Änderungen korrekt und sicher sind. Einsteiger können das Tool zum Lernen nutzen, indem sie sich Dinge erklären lassen, sollten Änderungen aber klein halten und prüfen.
 
 ### Ist Claude Code kostenlos?
 
@@ -148,7 +150,7 @@ Der Zugang hängt von den aktuellen Tarifen und API-Preisen von Anthropic ab, un
 
 ### Kann Claude Code mein Projekt kaputt machen?
 
-Es kann wie jedes Werkzeug Fehler machen. Versionskontrolle, Berechtigungsabfragen und Tests sind dein Schutz. Committe vor größeren Änderungen, damit du zurückgehen kannst.
+Es kann wie jedes Tool Fehler machen. Versionskontrolle, Berechtigungsabfragen und Tests sind dein Schutz. Committe vor größeren Änderungen, damit du zurückgehen kannst.
 
 ### Was ist die CLAUDE.md?
 

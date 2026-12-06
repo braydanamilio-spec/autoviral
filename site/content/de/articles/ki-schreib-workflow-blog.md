@@ -13,9 +13,9 @@ glance: Rollenverteilung=KI entwirft, Mensch verantwortet|Pflicht=Jede Behauptun
 anchors: KI-Schreibworkflow|Schreibworkflow mit KI|Blog mit KI schreiben|Blogartikel mit KI|Content-Workflow mit KI
 sources: Using generative AI content (Google Search Central)|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content;;Prompt engineering overview (Anthropic)|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Prompt engineering (OpenAI)|https://developers.openai.com/api/docs/guides/prompt-engineering;;Building effective agents (Anthropic)|https://www.anthropic.com/engineering/building-effective-agents
 related: prompts, hallucination, free-workflow, safety
-level: Fortgeschrittene Einsteiger
+level: Fortgeschrittene
 verified: 2026-12-02
-value: A claim-ledger template plus a prompt that extracts every checkable claim from a draft, and a risk-based decision table for how much AI drafting each type of blog post can take.
+value: Eine Vorlage für ein Behauptungsprotokoll, ein Prompt, der jede prüfbare Aussage aus einem Entwurf herauszieht, und eine Entscheidungstabelle nach Risiko, wie viel KI-Entwurf welche Art von Blogartikel verträgt.
 format: mistakes
 opening: mistake
 ---
@@ -40,7 +40,7 @@ Ein Sprachmodell ist gut bei Struktur, Formulierung und Tempo. Schwächer ist es
 
 **Was passiert:** Statistiken, Zitate und „Studien zeigen“-Sätze stehen im Entwurf, ohne dass jemand ihre Herkunft nennen könnte.
 
-**Warum:** Das Modell erzeugt plausiblen Text, es ruft keinen abgelegten Text ab. Eine Zahl, die richtig klingt, ist für es genauso leicht zu erzeugen wie eine richtige.
+**Warum:** Das Modell erzeugt plausiblen Text, es ruft keinen abgelegten Text ab. Eine Zahl, die richtig klingt, ist für das Modell genauso leicht zu erzeugen wie eine richtige.
 
 **Lösung:** Sammle zuerst drei bis fünf verlässliche Quellen: offizielle Dokumentation, Normungsstellen, Forschungsarbeiten, deine eigenen Notizen. Füge kurze Auszüge ein und sage dem Assistenten, dass er für Tatsachenbehauptungen nur dieses Material nutzen darf. Dieser eine Schritt bringt für die Genauigkeit mehr als alles, was du danach tust. Das Prinzip, mit ausgewähltem Material zu arbeiten, steckt auch hinter [RAG](@guide:rag).
 
@@ -102,17 +102,17 @@ Die Markierung `[PRÜFEN]` macht die Lücken des Modells zu deiner Aufgabenliste
 
 ### Fehler 9: Ignorieren, was Google und das Recht tatsächlich sagen
 
-**Was passiert:** Zwei entgegengesetzte Irrtümer. Die einen verschweigen KI-Nutzung aus Angst, die anderen veröffentlichen Dutzende dünne Seiten, weil das Werkzeug es leicht macht.
+**Was passiert:** Zwei entgegengesetzte Irrtümer. Die einen verschweigen KI-Nutzung aus Angst, die anderen veröffentlichen Dutzende dünne Seiten, weil das Tool es leicht macht.
 
 **Warum:** Beide lesen die Quelle nicht. Googles Hinweise sagen, dass generative KI nützlich sein kann, etwa bei der Recherche zu einem Thema, dass aber viele Seiten ohne Mehrwert für Nutzer gegen die Spam-Richtlinie zu massenhaft erzeugten Inhalten (Scaled Content Abuse) verstoßen können und dass Inhalte danach beurteilt werden, ob sie hilfreich und verlässlich sind. Den genauen Wortlaut findest du in den Hinweisen zu [generativer KI](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) und zu [hilfreichen, auf Menschen ausgerichteten Inhalten](https://developers.google.com/search/docs/fundamentals/creating-helpful-content).
 
 **Lösung:** Veröffentliche weniger Seiten mit echtem Wert. Ergänze eine kurze, klare Notiz zur KI-Nutzung, wenn Leser sich das vernünftigerweise fragen würden, und erfinde keine Autorenprofile oder Qualifikationen. Zum Urheberrecht: Das US Copyright Office hat erklärt, dass für Urheberrecht menschliche Urheberschaft nötig ist und Prompts allein Nutzer im Allgemeinen nicht zu Urhebern der KI-Ausgabe machen, während menschliche schöpferische Anordnung oder Änderung der Ausgabe geschützt sein kann. Für Deutschland und die EU gelten eigene Regeln, im Zweifel brauchst du rechtlichen Rat. Die Sicht der US-Behörde steht auf der [KI-Seite des Copyright Office](https://www.copyright.gov/ai/).
 
-### Fehler 10: Vertrauliches in ein ungeprüftes Werkzeug einfügen
+### Fehler 10: Vertrauliches in ein ungeprüftes Tool einfügen
 
 **Was passiert:** Kundendaten oder unveröffentlichte Pläne landen in einem Dienst, dessen Datenrichtlinie du nie gelesen hast.
 
-**Lösung:** Entferne sensible Angaben oder verzichte darauf und lies die Grundlagen in [KI sicher nutzen](@guide:safety). Du brauchst auch keinen bezahlten Werkzeugkasten: [Kostenlose KI-Tools im Workflow](@guide:free-workflow) zeigt, wie sich kostenlose Angebote kombinieren lassen.
+**Lösung:** Entferne sensible Angaben oder verzichte darauf und lies die Grundlagen in [KI sicher nutzen](@guide:safety). Du brauchst auch kein bezahltes Tool-Paket: [Kostenlose KI-Tools im Workflow](@guide:free-workflow) zeigt, wie sich kostenlose Angebote kombinieren lassen.
 
 ## Vertiefung: Behauptungsprotokoll, Link-Check und Aufgabenverteilung
 
@@ -153,15 +153,15 @@ Ein 200 beweist nur, dass die Seite existiert. Öffnen musst du sie trotzdem. Ei
 
 Zwei weitere Fehlerbilder: **selbstsichere Veraltung**, bei der Funktionen und Preise so beschrieben werden, wie sie zur Trainingszeit des Modells waren, und **Konsens-Watte**, die richtig ist, aber jedem anderen Artikel gleicht.
 
-### Wann das NICHT passt
+### Wann dieser Rat nicht gilt
 
 Für private Notizen, interne Entwürfe oder einen kurzen Social-Media-Beitrag ist das ganze Protokoll übertrieben. Prüfe Namen und Zahlen und mach weiter. Bei medizinischer, rechtlicher oder finanzieller Beratung ersetzt kein Ablauf die Prüfung durch eine qualifizierte Person.
 
 ## Baue deine eigene Pipeline
 
-Du willst eine fertige Struktur? Lade die kostenlose [Workflow-Vorlage](@res:free-workflow) herunter und ordne deine fünf Schritte den Werkzeugen zu, die du schon nutzt, mit einer Spalte dafür, wer was prüft.
+Du willst eine fertige Struktur? Lade die kostenlose [Workflow-Vorlage](@res:free-workflow) herunter und ordne deine fünf Schritte den Tools zu, die du schon nutzt, mit einer Spalte dafür, wer was prüft.
 
-## Das Wichtigste auf einen Blick
+## Das Wichtigste in Kürze
 
 - Nutze KI für Struktur und Tempo, und behalte Fakten, Erfahrung und Urteil bei dir.
 - Schreibe zuerst ein Briefing und gib dem Modell Quellenauszüge, mit der Regel, keine Zahlen, Zitate oder Links zu erfinden.
@@ -169,11 +169,11 @@ Du willst eine fertige Struktur? Lade die kostenlose [Workflow-Vorlage](@res:fre
 - Prüfe jede Behauptung und öffne jeden Link vor der Veröffentlichung.
 - Ergänze echte Beispiele, die nur du liefern kannst, und sei ehrlich zur KI-Nutzung.
 
-## FAQ
+## Häufige Fragen
 
 ### Darf ich Blogartikel mit KI schreiben und trotzdem bei Google ranken?
 
-Google sagt, dass generative KI nützlich sein kann, Inhalte aber danach beurteilt werden, ob sie hilfreich und verlässlich sind, und dass die Massenproduktion von Seiten ohne Mehrwert gegen die Spam-Richtlinie zu Scaled Content Abuse verstoßen kann. Eigener Mehrwert und Richtigkeit zählen mehr als das Werkzeug.
+Google sagt, dass generative KI nützlich sein kann, Inhalte aber danach beurteilt werden, ob sie hilfreich und verlässlich sind, und dass die Massenproduktion von Seiten ohne Mehrwert gegen die Spam-Richtlinie zu Scaled Content Abuse verstoßen kann. Eigener Mehrwert und Richtigkeit zählen mehr als das Tool.
 
 ### Sollte ich Lesern sagen, dass ich KI genutzt habe?
 

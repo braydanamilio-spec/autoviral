@@ -120,13 +120,13 @@ Googles Seite zeigt, wie solche Grenzen in der Praxis aussehen: eine berechtigte
 
 Weitere Fehlerbilder: Transkriptionsfehler durch Namen, Akzente und gleichzeitiges Sprechen; verwechselte Sprecher; **schleichende Verfälschung**, wenn du Zusammenfassungen zusammenfasst (geh immer zum Transkript zurück); und vergessene Transkripte, also schreib ein Löschdatum in die Einladung (30 Tage sind ein Beispiel; deine Vorgaben entscheiden).
 
-**Wann dieser Rat NICHT gilt.** Verzichte auf KI-Notizen bei rechtlichen, personalbezogenen, medizinischen oder anderen sensiblen Gesprächen, außer deine Organisation hat ein bestimmtes Tool freigegeben, und bei winzigen Stand-ups, für die eine geteilte Checkliste genügt.
+**Wann dieser Rat nicht gilt:** Verzichte auf KI-Notizen bei rechtlichen, personalbezogenen, medizinischen oder anderen sensiblen Gesprächen, außer deine Organisation hat ein bestimmtes Tool freigegeben, und bei winzigen Stand-ups, für die eine geteilte Checkliste genügt.
 
 Willst du daraus eine Routine machen? Mit der [Checkliste für einen kostenlosen KI-Workflow](@res:free-workflow) verkettest du Transkript, Zusammenfassung und Aufgabenverfolgung mit Tools, die nichts kosten.
 
 → [KI-Tools für Studenten: 6 Mythen und die Fakten](@guide:ai-tools-for-students) · [NotebookLM Anleitung: PDFs als Lernpartner nutzen](@guide:notebooklm-guide)
 
-## Das Wichtigste auf einen Blick
+## Das Wichtigste in Kürze
 
 - Ein KI-Meeting-Protokoll entsteht in zwei Schritten, Erfassen und Zusammenfassen, und beide können Fehler einbringen.
 - Bitte vor dem Aufzeichnen oder Transkribieren um Einwilligung und halte dich an örtliche Regeln und betriebliche Vorgaben.

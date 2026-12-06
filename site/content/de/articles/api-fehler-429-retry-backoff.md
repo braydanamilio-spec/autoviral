@@ -4,7 +4,7 @@ title: API-Fehler 429: Retry mit Backoff in Python
 description: Auf Retry-After warten, sonst Backoff mit Jitter, und bei Kontingentfehlern stoppen. Eine getestete Retry-Funktion für LLM-APIs, nur Standardbibliothek.
 order: 209
 category: agents-tools
-tags: Rate Limit|HTTP 429|Retry
+tags: Rate-Limit|HTTP 429|Retry
 tagkeys: rate-limit|http-429|retry
 flow: Status und Body lesen>Wiederholbar?>Retry-After nutzen>Sonst Backoff mit Jitter>Bei Budgetende stoppen
 glance: Erste Wahl=Retry-After befolgen|Ausweichlösung=exponentielles Backoff mit Jitter|Nie wiederholen=Ausgaben- oder Kontingentfehler
@@ -44,14 +44,14 @@ Geh diese Liste durch und halte beim ersten Treffer an.
 
 | Was du siehst | Bedeutung | Aktion |
 | --- | --- | --- |
-| 429 mit `Retry-After` | Vorübergehendes Rate Limit | Warten, dann wiederholen |
+| 429 mit `Retry-After` | Vorübergehendes Rate-Limit | Warten, dann wiederholen |
 | Claude `enforced_spend_limit_reached` | Monatliche Ausgabengrenze des Tiers | Stoppen; es wird kein `retry-after` gesendet |
 | OpenAI `insufficient_quota` oder `billing_hard_limit_reached` | Kontingent oder Abrechnung | Ein Mensch muss handeln |
 | Claude `ramp_limit_exceeded` | Nutzung stieg zu steil an | Warten, dann schrittweise steigern |
 | OpenAI `slow_down` | Anfragerate stieg zu schnell | Verkehr reduzieren, langsam hochfahren |
 | Claude 529 `overloaded_error` | Dienst überlastet | Backoff; es ist nicht dein Kontingent |
 
-Diese Namen stammen von den offiziellen Seiten, Stand der Lektüre am 2026-12-05. Beachte, dass Claudes Ausgabengrenze und sein gewöhnliches Rate Limit denselben Fehlertyp `rate_limit_error` haben; in der Messages API unterscheidet sie `error.details.error_code`.
+Diese Namen stammen von den offiziellen Seiten, Stand der Lektüre am 2026-12-05. Beachte, dass Claudes Ausgabengrenze und sein gewöhnliches Rate-Limit denselben Fehlertyp `rate_limit_error` haben; in der Messages API unterscheidet sie `error.details.error_code`.
 
 ## Eine Retry-Funktion zum Ausführen
 
@@ -206,9 +206,9 @@ Denk daran, dass fehlgeschlagene Anfragen keine Gratiskapazität sind: OpenAI er
 
 Einen Lesezugriff zu wiederholen, ist harmlos. Eine Aktion zu wiederholen, vielleicht nicht. RFC 9110 führt PUT, DELETE und die sicheren Methoden als idempotent auf; POST gehört nicht dazu. Ein 429 bedeutet normalerweise, dass die Anfrage abgelehnt wurde, doch ein Timeout lässt offen, ob die Arbeit geschehen ist.
 
-Das ist in Agenten-Schleifen wichtig. Hat ein [Agent mit Tools](@guide:function-calling) bereits eine E-Mail gesendet und die nächste Modellanfrage liefert 429, wiederhole nur die Modellanfrage. Starte nicht die ganze Schleife neu und sende die E-Mail noch einmal. Halte fest, was erledigt ist, und nutze einen Idempotenzschlüssel, falls der Zieldienst das unterstützt.
+Das ist in Agenten-Schleifen wichtig. Hat ein [Agent mit Werkzeugen](@guide:function-calling) bereits eine E-Mail gesendet und die nächste Modellanfrage liefert 429, wiederhole nur die Modellanfrage. Starte nicht die ganze Schleife neu und sende die E-Mail noch einmal. Halte fest, was erledigt ist, und nutze einen Idempotenzschlüssel, falls der Zieldienst das unterstützt.
 
-## Wann dieser Rat nicht passt
+## Wann dieser Rat nicht gilt
 
 Wenn eine Person am Bildschirm wartet, sind lange Pausen schlechter Service. Zeige, dass der Dienst ausgelastet ist, und biete einen neuen Versuch an. Bei unbeaufsichtigten Jobs, etwa in einem ersten Automatisierungs-Workflow, lege das fehlgeschlagene Element in eine Warteschlange und benachrichtige jemanden, wenn es weiter scheitert.
 

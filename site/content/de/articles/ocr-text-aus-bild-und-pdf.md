@@ -187,7 +187,7 @@ line 3: 1 x 12000 is 12000, text says 12O00
 line 4: items add to 57000, text says 51000
 ```
 
-Drei falsche Zeichen ergeben eine Fehlerrate von nur 3,4 Prozent, was gut klingt. Trotzdem ist die Summe falsch. Der dritte Fehler, 57000 als 51000 gelesen, mischt keine Buchstaben mit Ziffern, sodass ihn nur die Rechenprüfung findet. Deshalb reicht eine einzelne Kennzahl nicht.
+Drei falsche Zeichen ergeben eine Fehlerrate von nur 3,4 %, was gut klingt. Trotzdem ist die Summe falsch. Der dritte Fehler, 57000 als 51000 gelesen, mischt keine Buchstaben mit Ziffern, sodass ihn nur die Rechenprüfung findet. Deshalb reicht eine einzelne Kennzahl nicht.
 
 Passe die Muster in `check_sums` an dein eigenes Layout an und ersetze `TRUTH` und `OCR` durch deinen Text. Aktualisiere oder entferne die `assert`-Zeilen, die die Beispielergebnisse festschreiben.
 

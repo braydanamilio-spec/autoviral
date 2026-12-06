@@ -43,7 +43,7 @@ Ein Modell kann die Lücken nur mit den durchschnittlichsten Entscheidungen fül
 | „an meinen Kunden“ | Beziehung, Rang, Vorname oder Nachname | Eine steife Anrede für jemanden, den du gut kennst |
 | „das Projekt verzögert sich“ | Warum, wie lange, was als Nächstes passiert | Erfundener Grund, erfundenes Datum |
 | „Mach sie professionell“ | Warm oder kühl, entschuldigend oder bestimmt | Austauschbare Firmenfloskeln |
-| (fehlt) | Regeln, was NICHT hinzukommen darf | Zusagen, Rabatte, Schuldeingeständnisse |
+| (fehlt) | Regeln, was nicht hinzukommen darf | Zusagen, Rabatte, Schuldeingeständnisse |
 
 Jede Zeile gehört zu einem von fünf Teilen eines guten Briefings: wer schreibt und wer liest, das Ziel, die Fakten und nur die Fakten, Ton und Länge sowie Regeln. Das ist das ganze System. Der Rest dieser Seite ist kommentiertes Umschreiben.
 
@@ -120,20 +120,19 @@ Speichere auch eine wiederverwendbare Stilnotiz und füge sie am Anfang jedes Ch
 | Hoch | Vertragsstreit, Personal-, Rechts- oder regulierte Mitteilung | Selbst schreiben; KI darf höchstens den Ton prüfen; Prüfung einholen |
 | Emotional | Beileid, Entschuldigung bei einem Freund | Deine eigenen Worte |
 
-**Datenschutz.** E-Mails enthalten Daten anderer Menschen. Ersetze Passwörter, Bank- oder Kartendaten, Ausweisnummern, Gesundheitsangaben und vertrauliche Konditionen durch Platzhalter wie [KUNDE] und [BETRAG] und füge nur die letzte Nachricht eines Verlaufs ein, nicht die ganze Kette, denn alter zitierter Text und Angaben Dritter reisen mit. Prüfe die Dateneinstellungen deines Werkzeugs; OpenAI dokumentiert seine Optionen in der [FAQ zu Datenkontrollen](https://help.openai.com/en/articles/7730893-data-controls-faq). Halte dich an die KI-Richtlinie deines Arbeitgebers und lies unseren Leitfaden zum [sicheren Umgang mit KI](@guide:safety).
+**Datenschutz.** E-Mails enthalten Daten anderer Menschen. Ersetze Passwörter, Bank- oder Kartendaten, Ausweisnummern, Gesundheitsangaben und vertrauliche Konditionen durch Platzhalter wie [KUNDE] und [BETRAG] und füge nur die letzte Nachricht eines Verlaufs ein, nicht die ganze Kette, denn alter zitierter Text und Angaben Dritter reisen mit. Prüfe die Dateneinstellungen deines Tools; OpenAI dokumentiert seine Optionen in der [FAQ zu Datenkontrollen](https://help.openai.com/en/articles/7730893-data-controls-faq). Halte dich an die KI-Richtlinie deines Arbeitgebers und lies unseren Leitfaden zum [sicheren Umgang mit KI](@guide:safety).
 
 **Eingebaute Helfer.** Gmail hat [Help me write](https://support.google.com/mail/answer/13955415) und Outlook hat [Copilot](https://support.microsoft.com/en-us/copilot-outlook). Laut Googles Hilfeseite braucht Help me write einen berechtigten Google-Workspace- oder Google-AI-Tarif, und private Konten sind auf bestimmte Regionen beschränkt (geprüft am 2026-12-02). Lies also auf der Seite deines Anbieters nach, was für dich gilt.
 
 **Weitere Fallen.** „Allen antworten“ und falsche Empfänger behebt keine bessere Formulierung, prüfe also An und Cc zuletzt. Bei einer Fremdsprache lass dir eine Rückübersetzung in deine Sprache geben, um den Sinn zu prüfen. Fakten, die das Modell nicht kennen kann, etwa dein Vertrag oder Projektstand, sind die Stellen, an denen es erfindet; siehe [KI-Halluzinationen](@guide:hallucination).
 
-**Wann das NICHT gilt.** Sehr kurze Routineantworten („Danke, erhalten“) brauchen kein System. Teams mit strengen Kommunikationsregeln, etwa in regulierten Finanz- oder Gesundheitsbereichen, sollten nur freigegebene Vorlagen und Werkzeuge nutzen.
+**Wann dieser Rat nicht gilt:** Sehr kurze Routineantworten („Danke, erhalten“) brauchen kein System. Teams mit strengen Kommunikationsregeln, etwa in regulierten Finanz- oder Gesundheitsbereichen, sollten nur freigegebene Vorlagen und Tools nutzen.
 
 ## Nimm die Vorlage mit
 
-Unsere kostenlose [Prompt-Vorlage](@res:prompts) enthält fertige Strukturen, die du für E-Mails, Zusammenfassungen und Antworten anpassen kannst. Stellst du dir ein Bewerbungs-Werkzeugset zusammen, kombiniere sie mit unserem Leitfaden zum [KI-Lebenslauf-Generator](@guide:ai-resume-builder), und stöbere bei den besten kostenlosen KI-Tools, um einen Assistenten zu wählen.
+Unsere kostenlose [Prompt-Vorlage](@res:prompts) enthält fertige Strukturen, die du für E-Mails, Zusammenfassungen und Antworten anpassen kannst. Stellst du dir ein Bewerbungs-Toolset zusammen, kombiniere sie mit unserem Leitfaden zum [KI-Lebenslauf-Generator](@guide:ai-resume-builder), und stöbere bei den besten kostenlosen KI-Tools, um einen Assistenten zu wählen.
 
-## Das Wichtigste auf einen Blick
-
+## Das Wichtigste in Kürze
 - Eine schwache KI-Mail ist meist ein schwaches Briefing: Jede vage Formulierung zwingt das Modell zum Raten.
 - Nutze fünf Teile: wer, Ziel, Fakten, Ton und Länge sowie Regeln wie „nutze nur diese Fakten“.
 - Gegen den austauschbaren Ton helfen eine eigene Schreibprobe und eine Liste verbotener Wendungen.
@@ -144,7 +143,7 @@ Unsere kostenlose [Prompt-Vorlage](@res:prompts) enthält fertige Strukturen, di
 
 ### Darf ich bei der Arbeit E-Mails mit KI schreiben?
 
-Oft ja, aber prüfe zuerst die KI-Richtlinie deines Arbeitgebers, besonders wenn die Mail Kunden- oder Firmendaten enthält. Nutze freigegebene Werkzeuge und halte Vertrauliches aus dem Prompt heraus.
+Oft ja, aber prüfe zuerst die KI-Richtlinie deines Arbeitgebers, besonders wenn die Mail Kunden- oder Firmendaten enthält. Nutze freigegebene Tools und halte Vertrauliches aus dem Prompt heraus.
 
 ### Wie klingen KI-Mails weniger roboterhaft?
 
@@ -152,7 +151,7 @@ Füge eine kurze Probe deines echten Schreibens ein, gib Ton und Beziehung an un
 
 ### Ist es sicher, die E-Mail eines Kunden in ChatGPT einzufügen?
 
-Das hängt von den Daten und den Einstellungen deines Werkzeugs ab. Entferne Namen, Zahlen und vertrauliche Angaben oder ersetze sie durch Platzhalter und prüfe die Datenkontrollen des Anbieters. Bei reguliertem oder vertraulichem Material nutze nur Werkzeuge, die deine Organisation freigegeben hat.
+Das hängt von den Daten und den Einstellungen deines Tools ab. Entferne Namen, Zahlen und vertrauliche Angaben oder ersetze sie durch Platzhalter und prüfe die Datenkontrollen des Anbieters. Bei reguliertem oder vertraulichem Material nutze nur Tools, die deine Organisation freigegeben hat.
 
 ### Welcher KI-E-Mail-Generator ist der beste?
 

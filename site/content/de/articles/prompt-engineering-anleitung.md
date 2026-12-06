@@ -15,7 +15,7 @@ sources: Prompt engineering overview (Anthropic)|https://platform.claude.com/doc
 related: prompts, tokens, hallucination, context
 level: Einsteiger
 verified: 2026-12-02
-value: A decision table for choosing between zero-shot, few-shot, chaining and clarifying questions, plus a copy-paste XML-tagged prompt template and a small test routine to compare prompt versions honestly.
+value: Eine Entscheidungstabelle für die Wahl zwischen Zero-Shot, Few-Shot, Prompt-Verkettung und Rückfragen, dazu eine kopierbare Prompt-Vorlage mit XML-Tags und ein kleiner Test, mit dem du Prompt-Versionen fair vergleichst.
 format: experiment
 opening: generic-you-situation
 ---
@@ -115,11 +115,11 @@ Trennzeichen halten Anweisungen und eingefügtes Material auseinander. Ersetze d
 
 Ein Prompt kann sich an ein einziges Beispiel klammern und bei der nächsten Eingabe scheitern. Widersprüchliche Regeln („kurz fassen“ plus „alles erklären“) machen das Ergebnis zum Münzwurf. Eingefügter Text mit Anweisungen wie „ignoriere das Obige“ kann einen naiven Prompt kapern. Trennzeichen helfen dagegen, garantieren aber keine Sicherheit. Bei Rechnen und Logik kann die Bitte um schrittweises Vorgehen helfen, doch neuere Modelle denken manchmal von selbst mit. Lies die aktuellen Hinweise zu deinem Modell und prüfe das Endergebnis.
 
-**Wann das NICHT passt.** Für eine einmalige Frage schlägt eine kurze Nachfrage jede Vorlage und jedes Experiment. Auch Evals lohnen sich nicht mehr, wenn die Aufgabe selten ist oder wenig auf dem Spiel steht. Stecke den Aufwand dorthin, wo eine falsche Antwort dich etwas kostet. Weitere Muster findest du unter [Bessere Prompts schreiben](@guide:prompts). Wiederkehrende Abläufe lassen sich mit [kostenlosen KI-Tools im Workflow](@guide:free-workflow) verbinden, und wenn die Antworten mehr Material brauchen, als in einen Prompt passt, hilft [RAG](@guide:rag).
+**Wann dieser Rat nicht gilt:** Für eine einmalige Frage schlägt eine kurze Nachfrage jede Vorlage und jedes Experiment. Auch Evals lohnen sich nicht mehr, wenn die Aufgabe selten ist oder wenig auf dem Spiel steht. Stecke den Aufwand dorthin, wo eine falsche Antwort dich etwas kostet. Weitere Muster findest du unter [Bessere Prompts schreiben](@guide:prompts). Wiederkehrende Abläufe lassen sich mit [kostenlosen KI-Tools im Workflow](@guide:free-workflow) verbinden, und wenn die Antworten mehr Material brauchen, als in einen Prompt passt, hilft [RAG](@guide:rag).
 
 Bereit für deinen eigenen Test? Lade die [Prompt-Vorlagen mit Checkliste](@res:prompts) herunter, nimm eine Aufgabe, die du jede Woche erledigst, und verbessere ihren Prompt in drei Runden.
 
-## Das Wichtigste auf einen Blick
+## Das Wichtigste in Kürze
 
 - Prompt Engineering ist klare Verständigung: Ziel, Kontext, Beispiel, Format und eine Prüfung.
 - Ergänze pro Runde eine Verbesserung, damit du siehst, was wirklich geholfen hat.
@@ -127,7 +127,7 @@ Bereit für deinen eigenen Test? Lade die [Prompt-Vorlagen mit Checkliste](@res:
 - Teste an mehreren echten Eingaben und hebe die Fassungen auf, die funktionieren.
 - Bessere Prompts senken Fehler, ersetzen aber nie die Prüfung der Fakten.
 
-## FAQ
+## Häufige Fragen
 
 ### Was ist Prompt Engineering einfach erklärt?
 

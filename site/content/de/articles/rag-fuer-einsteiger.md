@@ -6,7 +6,7 @@ date: 2026-11-22
 order: 5
 resource: rag
 related: context, caching, choose-approach, agents
-value: Adds a decision table, a 15-line retrieval hit-rate check, sourced failure modes (orphan chunks, position bias, poisoned documents, access leaks) and a limits paragraph.
+value: Ergänzt eine Entscheidungstabelle, eine 15-zeilige Trefferquoten-Prüfung für das Retrieval, belegte Fehlerbilder (verwaiste Chunks, Positionsverzerrung, vergiftete Dokumente, Zugriffslecks) und einen Abschnitt zu den Grenzen.
 verified: 2026-12-02
 format: qa-interview
 opening: mistake
@@ -146,7 +146,7 @@ Passt dein ganzer Bestand in einen Prompt, spar dir die Pipeline. Brauchen Frage
 
 Mit der kostenlosen [Starter-Checkliste für RAG](@res:rag) unten planst du dein erstes Projekt.
 
-## Das Wichtigste auf einen Blick
+## Das Wichtigste in Kürze
 
 - RAG holt zuerst passenden Text und lässt das Modell dann daraus antworten.
 - Lass es weg, wenn das Material in den Prompt passt.
@@ -154,7 +154,9 @@ Mit der kostenlosen [Starter-Checkliste für RAG](@res:rag) unten planst du dein
 - Die Qualität hängt vor allem an Chunking, Retrieval und deutlichen Anweisungen.
 - Teste mit einem festen Fragenset, bevor du dem System vertraust.
 
-**Quellen (geprüft am 2026-12-02)**
+## Quellen
+
+Zuletzt geprüft: 2026-12-02.
 
 - [Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)](https://arxiv.org/abs/2005.11401)
 - [Liu et al., Lost in the Middle](https://arxiv.org/abs/2307.03172)

@@ -1,18 +1,18 @@
 ---
 id: function-calling
 title: Function Calling (Tool Use) erklärt, mit Python
-description: Das Modell führt deine Funktion nicht aus. Es fragt, dein Code führt sie aus und sendet das Ergebnis zurück. Lauffähiger Tool-Loop mit Prüfungen.
+description: Das Modell führt deine Funktion nicht aus. Es fragt, dein Code führt sie aus und sendet das Ergebnis zurück. Lauffähige Werkzeugschleife mit Prüfungen.
 order: 208
 category: agents-tools
 tags: Function Calling|Tool Use|KI-Agent
 tagkeys: function-calling|tool-use|ai-agent
-flow: Tools beschreiben>Modell bittet um Aufruf>Anfrage prüfen>Eigenen Code ausführen>Ergebnis zurückgeben
+flow: Werkzeuge beschreiben>Modell bittet um Aufruf>Anfrage prüfen>Eigenen Code ausführen>Ergebnis zurückgeben
 glance: Wer den Code ausführt=deine Anwendung|Verbindung zwischen Aufruf und Ergebnis=eine Aufruf-ID|Pflicht=Prüfungen und ein Rundenlimit
 anchors: Function Calling erklärt|LLM Tool Use|wie Function Calling funktioniert|KI Funktion aufrufen
 sources: Claude: tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: define tools|https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools;;Claude: handle tool calls|https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls;;OpenAI: function calling|https://developers.openai.com/api/docs/guides/function-calling;;Gemini API: function calling|https://aistudio.google.com/docs/function-calling
 related: agents, structured-output, mcp-config-errors, mcp, prompt-injection
 level: Fortgeschrittene
-value: Ein getesteter Offline-Tool-Loop, der parallele Aufrufe, unbekannte Tools, fehlgeschlagene Abfragen und abgelehnte Schreibaktionen behandelt, plus eine Übersicht der Feldnamen in drei APIs.
+value: Eine getestete Offline-Werkzeugschleife, die parallele Aufrufe, unbekannte Werkzeuge, fehlgeschlagene Abfragen und abgelehnte Schreibaktionen behandelt, plus eine Übersicht der Feldnamen in drei APIs.
 format: explainer-deep
 opening: definition-contrast
 date: 2027-01-26
@@ -30,21 +30,21 @@ Dieser Unterschied ist wichtig. Das Modell schlägt vor; deine Anwendung handelt
 
 Stell dir vor, eine Kundin fragt einen Support-Bot, wo Bestellung A100 ist. Das Modell hat deine Datenbank nie gesehen. Der Austausch läuft so:
 
-1. Deine App sendet die Frage plus die Beschreibung eines Tools `get_order`.
+1. Deine App sendet die Frage plus die Beschreibung eines Werkzeugs `get_order`.
 2. Das Modell antwortet sinngemäß: „Rufe `get_order` mit `order_id` A100 auf.“
 3. Dein Code schlägt die Bestellung nach.
 4. Deine App sendet eine neue Anfrage mit den bisherigen Nachrichten und dem Ergebnis.
-5. Das Modell schreibt die Antwort oder bittet um ein weiteres Tool.
+5. Das Modell schreibt die Antwort oder bittet um ein weiteres Werkzeug.
 
 Die Schritte 2 bis 4 können sich wiederholen. Eine Schleife, die weiterläuft, bis das Modell nichts mehr anfragt, ist der Kern der meisten [KI-Agenten](@guide:agents).
 
 Das ist etwas anderes als [strukturierte JSON-Ausgabe](@guide:structured-output). Strukturierte Ausgabe formt die **Antwort**, die du erhältst. Function Calling ist eine **Bitte um eine Aktion** mitten im Gespräch.
 
-## Was eine Tool-Definition enthält
+## Was eine Werkzeugdefinition enthält
 
-Eine Definition hat drei Teile: einen Namen, eine Beschreibung und ein Schema für die Parameter. In der Claude API sind das `name`, `description` und `input_schema`, und die [Dokumentation](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) nennt ausführliche Beschreibungen den mit Abstand wichtigsten Faktor für die Tool-Leistung.
+Eine Definition hat drei Teile: einen Namen, eine Beschreibung und ein Schema für die Parameter. In der Claude API sind das `name`, `description` und `input_schema`, und die [Dokumentation](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) nennt ausführliche Beschreibungen den mit Abstand wichtigsten Faktor für die Leistung eines Werkzeugs.
 
-Eine schwache Beschreibung sagt: „Holt eine Bestellung.“ Eine nützliche sagt, was das Tool zurückgibt, wann man es nutzt, wann nicht und wie jedes Argument aussieht. Zum Beispiel:
+Eine schwache Beschreibung sagt: „Holt eine Bestellung.“ Eine nützliche sagt, was das Werkzeug zurückgibt, wann man es nutzt, wann nicht und wie jedes Argument aussieht. Zum Beispiel:
 
 ```text
 get_order: Schlägt eine Bestellung anhand ihrer ID nach (ein Buchstabe, dann Ziffern).
@@ -65,13 +65,13 @@ Diese Namen wurden am 2026-12-05 von offiziellen Seiten abgelesen. Prüfe die Se
 | Aufruf-Kennung | `id` | `call_id` | `id` |
 | Du antwortest | `tool_result` mit `tool_use_id` | `function_call_output` mit `call_id` | `function_result` mit `call_id` |
 
-In der Claude API hat eine Antwort, die ein Client-Tool verlangt, `stop_reason: "tool_use"`. Die Ergebnisse kommen in eine `user`-Nachricht, die unmittelbar auf die Assistant-Nachricht folgt, mit einem Ergebnis für jeden Aufruf und den Ergebnisblöcken vor jedem Text.
+In der Claude API hat eine Antwort, die ein Client-Werkzeug verlangt, `stop_reason: "tool_use"`. Die Ergebnisse kommen in eine `user`-Nachricht, die unmittelbar auf die Assistant-Nachricht folgt, mit einem Ergebnis für jeden Aufruf und den Ergebnisblöcken vor jedem Text.
 
-Claude bietet außerdem **Server-Tools** an, etwa die Websuche, die auf Anthropics Seite laufen. Dieser Artikel behandelt Tools, die in deinem Code laufen.
+Claude bietet außerdem **Server-Werkzeuge** an, etwa die Websuche, die auf Anthropics Seite laufen. Dieser Artikel behandelt Werkzeuge, die in deinem Code laufen.
 
-## Ein Tool-Loop zum Ausführen
+## Eine Werkzeugschleife zum Ausführen
 
-Das Skript nutzt nur die Python-Standardbibliothek, ohne Schlüssel und ohne Netzwerk. Ein vorgeskripteter Platzhalter spielt das Modell und verwendet Blöcke im Claude-Stil. Er verlangt zwei Abfragen auf einmal, dann eine Stornierung, dann ein Tool, das nicht existiert.
+Das Skript nutzt nur die Python-Standardbibliothek, ohne Schlüssel und ohne Netzwerk. Ein vorgeskripteter Platzhalter spielt das Modell und verwendet Blöcke im Claude-Stil. Er verlangt zwei Abfragen auf einmal, dann eine Stornierung, dann ein Werkzeug, das nicht existiert.
 
 ```python
 import json
@@ -164,7 +164,7 @@ Lies die Ausgabe Zeile für Zeile:
 - `t3` würde Daten ändern, und die Funktion `approve` hat Nein gesagt. Nichts wurde storniert, was das abschließende `assert` prüft.
 - `t4` steht nicht auf der Liste. Nur registrierte Namen können laufen.
 
-Damit werden die Schleife und ihre Schutzmechanismen getestet, nicht das Urteilsvermögen eines Modells. Um eine echte API zu nutzen, ersetze das `lambda` durch eine Funktion, die `messages` und deine Tool-Definitionen sendet und `content` und `stop_reason` der Antwort zurückgibt. Das Beispiel liest den ersten Block als finalen Text und behandelt nur `LookupError`; echter Code sollte nach Textblöcken suchen, andere Stop-Gründe behandeln und die Fehler abfangen, die deine Funktionen tatsächlich auslösen können.
+Damit werden die Schleife und ihre Schutzmechanismen getestet, nicht das Urteilsvermögen eines Modells. Um eine echte API zu nutzen, ersetze das `lambda` durch eine Funktion, die `messages` und deine Werkzeugdefinitionen sendet und `content` und `stop_reason` der Antwort zurückgibt. Das Beispiel liest den ersten Block als finalen Text und behandelt nur `LookupError`; echter Code sollte nach Textblöcken suchen, andere Stop-Gründe behandeln und die Fehler abfangen, die deine Funktionen tatsächlich auslösen können.
 
 ## Regeln, bevor es echte Daten anfassen darf
 
@@ -172,12 +172,12 @@ Das Schema sagt dem Modell, was es senden soll. Dein Code muss es trotzdem prüf
 
 - **Namen per Allowlist.** Schlage die Funktion in einem Dictionary nach. Übergib niemals einen vom Modell gewählten String an `eval`, an `getattr` auf einem Modul oder an eine Shell.
 - **Argumente validieren.** Prüfe Typen, Wertebereiche und Zugehörigkeit. Eine korrekt geformte Bestell-ID kann einem anderen Kunden gehören.
-- **Identität aus der Sitzung, nicht vom Modell.** Die Nutzer-ID sollte aus deinem Login-System kommen, niemals aus einem Tool-Argument.
+- **Identität aus der Sitzung, nicht vom Modell.** Die Nutzer-ID sollte aus deinem Login-System kommen, niemals aus einem Werkzeugargument.
 - **Schreibaktionen absichern.** Löschen, Bezahlen und Senden brauchen eine menschliche Bestätigung oder eine feste Regel im Code.
 - **Runden begrenzen.** Das Beispiel stoppt nach fünf. Ohne Grenze gibt eine verwirrte Schleife immer weiter Geld aus.
 - **Ergebnisse klein halten.** Gib die Felder zurück, die das Modell braucht, nicht die ganze Datenbankzeile.
 
-Tool-Ergebnisse enthalten oft Text von außen, etwa E-Mails oder Webseiten. Anthropics Empfehlung ist, solche Inhalte als nicht vertrauenswürdig zu behandeln, weil sie Anweisungen an das Modell enthalten können. Lies den Beitrag zur [Abwehr von Prompt Injection](@guide:prompt-injection), bevor du ein Tool, das fremde Texte liest, mit einem Tool verbindest, das handeln kann.
+Werkzeugergebnisse enthalten oft Text von außen, etwa E-Mails oder Webseiten. Anthropics Empfehlung ist, solche Inhalte als nicht vertrauenswürdig zu behandeln, weil sie Anweisungen an das Modell enthalten können. Lies den Beitrag zur [Abwehr von Prompt Injection](@guide:prompt-injection), bevor du ein Werkzeug, das fremde Texte liest, mit einem Werkzeug verbindest, das handeln kann.
 
 Eine druckbare Fassung der Entwurfsfragen findest du in der [Checkliste zum Agenten-Design](@res:agents).
 
@@ -185,13 +185,13 @@ Eine druckbare Fassung der Entwurfsfragen findest du in der [Checkliste zum Agen
 
 Wenn dein Programm schon weiß, welche Funktion aufzurufen ist, rufe sie auf. Ein fester Schritt wie „Bestellung holen, dann zusammenfassen“ braucht keine Entscheidung des Modells: Führe die Abfrage selbst aus und setze das Ergebnis in den Prompt. Das ist günstiger zu testen und hat weniger Fehlerquellen.
 
-Tool Use lohnt sich, wenn die Wahl davon abhängt, was die Person geschrieben hat. Willst du dieselben Tools in mehreren KI-Anwendungen teilen, sieh dir [MCP](@guide:mcp) an, ein Protokoll, um sie bereitzustellen.
+Tool Use lohnt sich, wenn die Wahl davon abhängt, was die Person geschrieben hat. Willst du dieselben Werkzeuge in mehreren KI-Anwendungen teilen, sieh dir [MCP](@guide:mcp) an, ein Protokoll, um sie bereitzustellen.
 
 ## Zur Vertiefung
 
 **Definitionen kosten Tokens.** Namen, Beschreibungen und Schemas werden als Eingabe gesendet, ebenso die Aufruf- und Ergebnisblöcke. Lies dazu, [was Tokens sind](@guide:tokens), und nutze den [Kostenschätzer für Agenten](/de/apps/agent-cost-estimator/), um zu sehen, wie eine Schleife wächst, die den Verlauf erneut sendet.
 
-**Zu viele Tools verschlechtern die Auswahl.** OpenAI empfiehlt als weiche Richtlinie, zu Beginn eines Turns weniger als 20 Funktionen verfügbar zu halten. Geminis Seite sagt, dass die Auswahlgenauigkeit sinkt, je mehr Kandidaten es gibt. Führe fast gleiche Tools zusammen und lade seltene nur bei Bedarf.
+**Zu viele Werkzeuge verschlechtern die Auswahl.** OpenAI empfiehlt als weiche Richtlinie, zu Beginn eines Turns weniger als 20 Funktionen verfügbar zu halten. Geminis Seite sagt, dass die Auswahlgenauigkeit sinkt, je mehr Kandidaten es gibt. Führe fast gleiche Werkzeuge zusammen und lade seltene nur bei Bedarf.
 
 **Strikte Schemas.** Claude und OpenAI bieten beide `strict: true`. Bei OpenAI verlangt der Strict-Modus `additionalProperties: false` an jedem Objekt und jede Eigenschaft in `required`; ein optionaler Wert wird ausgedrückt, indem `null` erlaubt wird. Der Strict-Modus beschränkt die Form, nicht, ob die Werte sinnvoll sind. Kommen Argumente beim Debuggen von Hand als kaputter String an, hilft der [JSON-Reparierer](/de/apps/llm-json-fixer/) zu verstehen, warum.
 
@@ -199,25 +199,25 @@ Tool Use lohnt sich, wenn die Wahl davon abhängt, was die Person geschrieben ha
 
 **Parallele Aufrufe.** Eine einzige Antwort kann mehrere Aufrufe enthalten. Behandle alle. Führe Lesezugriffe ruhig gemeinsam aus, aber bedenke die Reihenfolge, bevor du Schreibzugriffe parallel ausführst.
 
-**Wiederholungen.** Die Modell-API kann mitten in einer Schleife eine Anfrage ablehnen. Wiederhole die API-Anfrage, nicht die Tools, die schon gelaufen sind, und siehe [429-Rate-Limits behandeln](@guide:rate-limit-429). Bei schreibenden Tools halte fest, welche Aufruf-IDs du ausgeführt hast, damit ein Neustart sie nicht wiederholt.
+**Wiederholungen.** Die Modell-API kann mitten in einer Schleife eine Anfrage ablehnen. Wiederhole die API-Anfrage, nicht die Werkzeuge, die schon gelaufen sind, und siehe [429-Rate-Limits behandeln](@guide:rate-limit-429). Bei schreibenden Werkzeugen halte fest, welche Aufruf-IDs du ausgeführt hast, damit ein Neustart sie nicht wiederholt.
 
-**Miss es.** Führe eine Liste von Fragen mit dem Tool und den Argumenten, die du erwartest, einschließlich Fragen, bei denen kein Tool aufgerufen werden soll. Lass sie nach jeder Änderung an Beschreibungen oder Modellen erneut laufen, wie in [LLM-Evaluation für Einsteiger](@guide:llm-eval).
+**Miss es.** Führe eine Liste von Fragen mit dem Werkzeug und den Argumenten, die du erwartest, einschließlich Fragen, bei denen kein Werkzeug aufgerufen werden soll. Lass sie nach jeder Änderung an Beschreibungen oder Modellen erneut laufen, wie in [LLM-Evaluation für Einsteiger](@guide:llm-eval).
 
 ## Häufige Fragen
 
 ### Führt das Modell meinen Code aus?
 
-Nicht bei Tools, die du definierst. Es gibt eine Anfrage zurück, und deine Anwendung führt sie aus. Server-Tools eines Anbieters sind die Ausnahme: Sie laufen auf dessen Infrastruktur.
+Nicht bei Werkzeugen, die du definierst. Es gibt eine Anfrage zurück, und deine Anwendung führt sie aus. Server-Werkzeuge eines Anbieters sind die Ausnahme: Sie laufen auf dessen Infrastruktur.
 
 ### Ist Function Calling dasselbe wie ein Agent?
 
 Nein. Ein Aufruf und eine Antwort sind Function Calling. Ein Agent wiederholt meist die Schleife und wählt den nächsten Schritt anhand früherer Ergebnisse, bis ein Ziel oder eine Grenze erreicht ist.
 
-### Was soll ich zurückgeben, wenn ein Tool fehlschlägt?
+### Was soll ich zurückgeben, wenn ein Werkzeug fehlschlägt?
 
 Gib einen kurzen, konkreten Fehler zurück, etwa welche ID nicht gefunden wurde. In der Claude API setze `is_error` auf true. Füge keine Stacktraces oder Geheimnisse ein.
 
-### Warum lehnt die API mein Tool-Ergebnis ab?
+### Warum lehnt die API mein Werkzeugergebnis ab?
 
 In der Claude API sind häufige Ursachen ein fehlendes Ergebnis für einen der Aufrufe, eine andere Nachricht zwischen Aufruf und Ergebnis oder Text vor den Ergebnisblöcken.
 

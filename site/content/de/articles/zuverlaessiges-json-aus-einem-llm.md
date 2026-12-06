@@ -31,7 +31,7 @@ Ein Prompt ist eine Bitte, keine Beschränkung. Die Antwort kann im Chatfenster 
 | Symptom | Wahrscheinliche Ursache | Lösung |
 | --- | --- | --- |
 | Text vor dem JSON | Das Modell plaudert | Strukturierte Ausgabe; sonst ablehnen und wiederholen |
-| JSON in einem Code-Block mit Zaun | Gewohnheit der Chat-Formatierung | Einen äußeren Zaun entfernen, mehr nicht |
+| JSON in einem Codeblock mit Markierungszeilen | Gewohnheit der Chat-Formatierung | Die äußeren Markierungszeilen entfernen, mehr nicht |
 | Endet mittendrin | Limit der Ausgabe-Tokens | Stoppgrund prüfen, Limit erhöhen |
 | Zahl kommt als Zeichenkette | Typ nie festgelegt | Typen ins Schema schreiben und prüfen |
 | Erfundene Kategorie | Offenes Feld | `enum` verwenden |
@@ -59,7 +59,7 @@ Die Namen unten wurden am 2026-12-05 von offiziellen Seiten gelesen. Sie ändern
 
 Jeder unterstützt eine **Teilmenge** von JSON Schema, und die Teilmengen unterscheiden sich. Bei der Claude API können SDK-Helfer nicht unterstützte Beschränkungen aus dem Gesendeten entfernen und die ursprünglichen trotzdem validieren; bei einem rohen Schema liefert eine nicht unterstützte Funktion einen Fehler 400.
 
-Soll das Modell deine Funktion aufrufen, statt dir zu antworten, nutze stattdessen Tool-Aufrufe. Das ist der übliche Fall in Setups mit [KI-Agenten](@guide:agents) und [MCP](@guide:mcp).
+Soll das Modell deine Funktion aufrufen, statt dir zu antworten, nutze stattdessen Werkzeugaufrufe. Das ist der übliche Fall in Setups mit [KI-Agenten](@guide:agents) und [MCP](@guide:mcp).
 
 ## Entwirf ein Schema, das das Modell ausfüllen kann
 
@@ -73,7 +73,7 @@ Schreib die Aufgabenregeln in deinen System-Prompt und die Form ins Schema. Pfle
 
 ## Validieren und wiederholen (lauffähig)
 
-Dieses Skript braucht nur Python 3.9 oder neuer. Es nutzt weder Netzwerk noch Schlüssel. Ein Scheinmodell liefert drei feste Antworten: eine mit Geplauder, eine mit falschem Typ, eine mit Zaun, aber korrekt.
+Dieses Skript braucht nur Python 3.9 oder neuer. Es nutzt weder Netzwerk noch Schlüssel. Ein simuliertes Modell liefert drei feste Antworten: eine mit Geplauder, eine mit falschem Typ, eine in Codeblock-Markierungen, sonst aber korrekt.
 
 ```python
 import json
@@ -185,19 +185,19 @@ Bei einer abgeschnittenen Antwort scheitert eine Wiederholung mit demselben Limi
 
 **Nicht vertrauenswürdige Eingaben.** Gültiges JSON, das aus einer E-Mail extrahiert wurde, kann immer noch Werte eines Angreifers enthalten. Lies zur [Abwehr von Prompt Injection](@guide:prompt-injection), bevor du automatisch darauf reagierst.
 
-## Wann dieser Rat nicht passt
+## Wann dieser Rat nicht gilt
 
 Liest ein Mensch die Antwort, ist normaler Text meist besser. Ist die Ausgabe lange Prosa, bringt es Escaping-Risiken und wenig Nutzen, alles in eine JSON-Zeichenkette zu packen. Und wenn eine Regel oder ein regulärer Ausdruck das Feld exakt extrahieren kann, brauchst du vielleicht gar kein Modell.
 
 ## Zur Vertiefung
 
-Constrained Decoding beschränkt, welche Tokens das Modell erzeugen darf, sodass die Ausgabe zu einer Grammatik passt, die aus deinem Schema gebaut wird. Anthropic dokumentiert Folgen, die man einplanen sollte: Die erste Nutzung eines Schemas bringt Kompilierungslatenz, kompilierte Grammatiken werden 24 Stunden ab der letzten Nutzung zwischengespeichert, und komplexe Schemas können mit einem Fehler 400 abgelehnt werden. Optionale Felder und Union-Typen erhöhen die Komplexität.
+Constrained Decoding beschränkt, welche Tokens das Modell erzeugen darf, sodass die Ausgabe zu einer Grammatik passt, die aus deinem Schema gebaut wird. Anthropic dokumentiert Folgen, die man einplanen sollte: Die erste Nutzung eines Schemas bringt Kompilierungslatenz, kompilierte Grammatiken bleiben 24 Stunden ab der letzten Nutzung im Cache, und komplexe Schemas können mit einem Fehler 400 abgelehnt werden. Optionale Felder und Union-Typen erhöhen die Komplexität.
 
 Auch die Reihenfolge kann eine Rolle spielen. Bei der Claude API werden Pflichteigenschaften zuerst ausgegeben, dann optionale. Verlass dich in deinem Parser nicht auf die Reihenfolge der Schlüssel.
 
-Das JSON-Schema selbst wird möglicherweise getrennt von deinen Nachrichten zwischengespeichert, lege also keine persönlichen oder geheimen Daten in Eigenschaftsnamen oder Enum-Werte.
+Das JSON-Schema selbst wird möglicherweise getrennt von deinen Nachrichten im Cache gehalten, lege also keine persönlichen oder geheimen Daten in Eigenschaftsnamen oder Enum-Werte.
 
-Miss schließlich an deinen eigenen Daten. Führe eine Datei mit echten Eingaben und erwarteten Ausgaben, lass sie nach jeder Änderung an Prompt, Schema oder Modell laufen und zähle zwei Zahlen getrennt: Antworten, die die Validierung nicht bestehen, und Antworten, die bestehen, aber falsch sind.
+Miss schließlich an deinen eigenen Daten. Lege eine Datei mit echten Eingaben und erwarteten Ausgaben an, lass sie nach jeder Änderung an Prompt, Schema oder Modell laufen und zähle zwei Zahlen getrennt: Antworten, die die Validierung nicht bestehen, und Antworten, die bestehen, aber falsch sind.
 
 ## Häufige Fragen
 
@@ -211,7 +211,7 @@ Du kannst mit einer Feldliste und einem Beispiel darum bitten. Behandle das Erge
 
 ### Soll mein Code kaputtes JSON automatisch reparieren?
 
-Sei vorsichtig. Einen äußeren Code-Zaun zu entfernen ist risikoarm. Fehlende Klammern zu erraten kann eine abgeschnittene Antwort in falsche Daten verwandeln, die vollständig aussehen. Wiederhole lieber.
+Sei vorsichtig. Die äußeren Codeblock-Markierungen zu entfernen ist risikoarm. Fehlende Klammern zu erraten kann eine abgeschnittene Antwort in falsche Daten verwandeln, die vollständig aussehen. Wiederhole lieber.
 
 ### Wie viele Wiederholungen soll ich erlauben?
 

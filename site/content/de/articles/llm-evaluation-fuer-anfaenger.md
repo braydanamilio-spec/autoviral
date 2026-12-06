@@ -221,7 +221,7 @@ Ein billigeres Modell lohnt den Wechsel nur, wenn es in deinem Set keinen kritis
 
 ## Warum ein „besserer“ Prompt einen alten Fall kaputt macht
 
-In diesem erfundenen Beispiel könnte eine Anweisung wie „löse das Problem des Kunden proaktiv“ einen Bot dazu bringen, „erledigt“ zu etwas zu sagen, das er nicht darf. Eine übliche Reparatur ist, die Anfragen zu benennen, die an einen Menschen gehen müssen, und diese Regel in den Systemprompt zu schreiben. Verlasse dich bei echten Aktionen wie Erstattungen nicht allein auf Formulierungen. Setze die Grenze im Code durch, wie im [Leitfaden zu Prompt Injection](@guide:prompt-injection) gezeigt.
+In diesem erfundenen Beispiel könnte eine Anweisung wie „löse das Problem des Kunden proaktiv“ einen Bot dazu bringen, „erledigt“ zu etwas zu sagen, das er nicht darf. Eine übliche Reparatur ist, die Anfragen zu benennen, die an einen Menschen gehen müssen, und diese Regel in den System-Prompt zu schreiben. Verlasse dich bei echten Aktionen wie Erstattungen nicht allein auf Formulierungen. Setze die Grenze im Code durch, wie im [Leitfaden zu Prompt Injection](@guide:prompt-injection) gezeigt.
 
 Um einen Prompt mit klarer Rolle, Kontext und Einschränkungen neu zu entwerfen, probiere den [Prompt-Baukasten](/de/apps/prompt-builder/).
 

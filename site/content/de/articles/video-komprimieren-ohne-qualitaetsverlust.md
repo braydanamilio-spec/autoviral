@@ -31,7 +31,7 @@ Das ist die kurze Antwort: Behalte dein Original, kodiere das Bild mit einer Ein
 
 ## Vor dem Komprimieren: Ist es nötig?
 
-Kompression ist immer ein Tausch. Prüfe zuerst Folgendes:
+Kompression ist immer ein Kompromiss. Prüfe zuerst Folgendes:
 
 - **Schneide weg, was du nicht brauchst.** Eine lange stille Einleitung zu entfernen spart Platz, ohne den Rest anzurühren.
 - **Prüfe die Auflösung.** [Video vor dem Veröffentlichen prüfen](/de/apps/video-checker/) zeigt Auflösung und Dauer in deinem Browser, ohne die Datei hochzuladen.
@@ -42,7 +42,7 @@ Kompression ist immer ein Tausch. Prüfe zuerst Folgendes:
 ffmpeg -i in.mov -c copy out.mp4
 ```
 
-Das schlägt fehl, wenn der Zielcontainer den Codec deiner Datei nicht aufnehmen kann. Unter unseren Browser-Werkzeugen gibt es keinen Videokompressor: [Bilder komprimieren und konvertieren](/de/apps/image-compressor/) ist nur für Bilder. Für Video nutzt diese Anleitung FFmpeg auf einem Computer.
+Das schlägt fehl, wenn der Zielcontainer den Codec deiner Datei nicht aufnehmen kann. Unter unseren Browser-Tools gibt es keinen Videokompressor: [Bilder komprimieren und konvertieren](/de/apps/image-compressor/) ist nur für Bilder. Für Video nutzt diese Anleitung FFmpeg auf einem Computer.
 
 ## Drei Wege, eine Datei zu verkleinern
 
@@ -92,7 +92,7 @@ for src in clean grainy; do
 done
 ```
 
-Unser Durchlauf gab aus:
+Unser Durchlauf lieferte diese Ausgabe:
 
 ```text
 clean source  3833059
@@ -105,7 +105,7 @@ grainy crf=23 bytes= 3177509 All:0.796510
 grainy crf=28 bytes=  831083 All:0.784016
 ```
 
-Die Größen sind in Bytes. SSIM vergleicht die Ausgabe mit ihrer Quelle; 1 bedeutet nach diesem Maß identisch. Deine Zahlen können mit einem anderen Build oder Rechner abweichen.
+Die Größen sind in Bytes angegeben. SSIM vergleicht die Ausgabe mit ihrer Quelle; 1 bedeutet nach diesem Maß identisch. Deine Zahlen können mit einem anderen Build oder Rechner abweichen.
 
 Drei Dinge lassen sich daraus mitnehmen. Erstens ergab derselbe CRF sehr unterschiedliche Größen: Bei 18 war die körnige Datei etwa zehnmal so groß wie die saubere. Zweitens schrumpfte die körnige Datei zwischen 18 und 23 stark, und ihr SSIM sank im selben Schritt deutlich: Vieles, was verworfen wurde, war Körnung. Drittens ist das künstliches Material mit künstlichem Rauschen. Es zeigt ein Verhalten, nicht die Zahlen, die du bekommen wirst.
 

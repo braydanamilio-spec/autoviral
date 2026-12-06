@@ -23,7 +23,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Die Prüfungen stehen an, auf deinem Laptop liegen Vorlesungsfolien, die du kaum geöffnet hast, und ein kostenloser KI-Assistent ist nur einen Tab entfernt. Alles, was du über das Lernen damit gehört hast, lautet entweder „das ist Schummeln“ oder „das macht die Arbeit für dich“. Beides sind Mythen. Unten findest du sechs verbreitete Annahmen über **KI-Tools für Studenten**, jeweils mit dem, was wirklich stimmt, und den Belegen, auf die wir verweisen können. Wo wir keine Studie oder offizielle Quelle haben, sagen wir das und kennzeichnen es als unsere eigene Überlegung.
 
-## Zuerst die Regel, die alles andere überstimmt
+## Zuerst die Regel, die über allem anderen steht
 
 Die Vorgaben unterscheiden sich je nach Hochschule oder Schule, nach Kurs und sogar nach einzelner Aufgabe. Manche erlauben KI zum Brainstorming, aber nicht zum Formulieren; andere verbieten sie bei benoteten Arbeiten. Lies die Kursbeschreibung oder frag die Lehrperson, am besten schriftlich, wenn die Regel unklar ist. Der [UNESCO-Leitfaden zu generativer KI in Bildung und Forschung](https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research) wirbt für einen menschenzentrierten Ansatz und fordert Aufmerksamkeit für Datenschutz und altersgerechte Nutzung, und viele Einrichtungen spiegeln das in ihren eigenen Regeln wider. Ein einfacher Test: Wenn du deine abgegebene Arbeit ohne Hilfe der KI nicht laut erklären könntest, hat die KI zu viel gemacht.
 
@@ -33,13 +33,13 @@ Die Vorgaben unterscheiden sich je nach Hochschule oder Schule, nach Kurs und so
 
 **Was stimmt:** Es hängt von den Regeln deiner Einrichtung ab und davon, wie du sie nutzt. Nach einer Erklärung, nach Übungsfragen oder nach einem Wiederholungsplan zu fragen, ist oft erlaubt. KI-Text als eigenen abzugeben ist es in der Regel nicht, außer dein Kurs gestattet es ausdrücklich und du legst es offen.
 
-**Beleg:** Der oben verlinkte UNESCO-Leitfaden ordnet die Nutzung nach menschlicher Handlungsfähigkeit, Privatsphäre und Altersangemessenheit ein, nicht nach einem pauschalen Ja oder Nein. Entscheidend ist deine Kursbeschreibung, kein Blogbeitrag.
+**Beleg:** Der oben verlinkte UNESCO-Leitfaden ordnet die Nutzung nach menschlicher Handlungsfähigkeit, Datenschutz und Altersangemessenheit ein, nicht nach einem pauschalen Ja oder Nein. Entscheidend ist deine Kursbeschreibung, kein Blogbeitrag.
 
 ### Mythos 2: Eine klare KI-Zusammenfassung heißt, du hast den Stoff gelernt
 
 **Was stimmt:** Eine flüssige Zusammenfassung zu lesen fühlt sich wie Lernen an, ist aber passiv. Schließ sie und schreib auf, woran du dich erinnerst. Lass dir dann fünf Fragen stellen und beantworte sie aus dem Gedächtnis, bevor du dir das Feedback ansiehst. Gelernt wird beim Abrufen.
 
-**Beleg:** Das ist unser eigener Lernrat, kein Ergebnis, das wir gemessen haben, und keine Studie, die wir zitieren. Sieh ihn als Gewohnheit, die du an dir selbst testest, zum Beispiel indem du dein Ergebnis in einer alten Klausur nach Abfrageübungen mit dem nach erneutem Lesen vergleichst.
+**Beleg:** Das ist unser eigener Lernrat, kein Ergebnis, das wir gemessen haben, und keine Studie, die wir zitieren. Sieh ihn als Gewohnheit, die du an dir selbst testest, zum Beispiel indem du in einer alten Klausur dein Ergebnis nach Abfrageübungen mit dem nach erneutem Lesen vergleichst.
 
 ### Mythos 3: Antworten, Formeln und Quellenangaben der KI kann man so übernehmen
 
@@ -121,11 +121,11 @@ Offenlegungssatz (falls verlangt): „Ich habe <Tool> für <Zweck> genutzt; alle
 
 Übungsfragen, die ein Modell erfindet, passen vielleicht nicht zum Stil deiner Prüfung, also bevorzuge alte Klausuren und das Material deiner Lehrperson. Eine verbreitete wöchentliche Faustregel: Verbringe den größten Teil der Zeit mit Abrufen und Üben und nur einen kleineren Teil mit dem Lesen von KI-Ausgaben. Dieses Verhältnis ist unser Vorschlag, kein Forschungsergebnis.
 
-**Wann dieser Rat NICHT gilt.** Wenn dein Kurs KI vollständig verbietet, trifft keine der gelben Zeilen auf dich zu. Bist du unter der Altersgrenze eines Dienstes, frag zuerst deine Schule oder Erziehungsberechtigte, und lade niemals Daten anderer Menschen hoch.
+**Wann dieser Rat nicht gilt:** Wenn dein Kurs KI vollständig verbietet, trifft keine der gelben Zeilen auf dich zu. Bist du unter der Altersgrenze eines Dienstes, frag zuerst deine Schule oder Erziehungsberechtigte, und lade niemals Daten anderer Menschen hoch.
 
 Bereit, KI zu nutzen, ohne eine Grenze zu überschreiten? Lies vor deiner nächsten Lernsitzung die [Checkliste zur sicheren KI-Nutzung](@res:safety) und häng sie neben deinen Zeitplan.
 
-## Das Wichtigste auf einen Blick
+## Das Wichtigste in Kürze
 
 - Prüf die KI-Richtlinie deiner Einrichtung, bevor du ein Tool für Kursarbeit nutzt.
 - Nutze KI zum Erklären, Abfragen, Ordnen und Wiederholen; Abrufen und Schreiben erledigst du selbst.

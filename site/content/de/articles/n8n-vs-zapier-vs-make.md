@@ -94,7 +94,7 @@ return $input.all().map((item) => {
 
 **Fehlerbilder bei allen dreien:** Webhooks, die still scheitern, abgelaufene App-Anmeldungen, ein KI-Schritt, dessen Text der nächste Schritt nicht verarbeiten kann, und keine Warnung, wenn ein Lauf fehlschlägt. Ergänze immer eine Fehlerbenachrichtigung.
 
-**Wann dieser Rat NICHT gilt.** Große Teams mit Anforderungen an Governance, Audit oder Compliance sollten die Sicherheitsdokumentation und die Enterprise-Tarife jedes Anbieters bewerten, nicht einen dreistufigen Vergleich. Dasselbe gilt für Pipelines mit hohem Volumen, bei denen ein kleines eigenes Skript mit einer Warteschlange günstiger und leichter zu testen sein kann als jedes visuelle Tool. Und läuft ein Ablauf nur zweimal pro Woche, schlägt eine manuelle Routine vielleicht alle drei, weil die Bauzeit die gesparte Zeit übersteigen kann.
+**Wann dieser Rat nicht gilt:** Große Teams mit Anforderungen an Governance, Audit oder Compliance sollten die Sicherheitsdokumentation und die Enterprise-Tarife jedes Anbieters bewerten, nicht einen dreistufigen Vergleich. Dasselbe gilt für Pipelines mit hohem Volumen, bei denen ein kleines eigenes Skript mit einer Warteschlange günstiger und leichter zu testen sein kann als jedes visuelle Tool. Und läuft ein Ablauf nur zweimal pro Woche, schlägt eine manuelle Routine vielleicht alle drei, weil die Bauzeit die gesparte Zeit übersteigen kann.
 
 ## Wähle das, wenn
 

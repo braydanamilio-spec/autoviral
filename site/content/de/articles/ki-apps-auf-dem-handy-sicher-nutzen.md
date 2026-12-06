@@ -33,7 +33,7 @@ Beginne damit, wer die App gemacht hat. Ein vertrautes Logo beweist sehr wenig, 
 - **Lies den Namen des Anbieters, nicht nur den App-Namen.** Für ChatGPT sagt die [Hilfeseite von OpenAI](https://help.openai.com/en/articles/7885016-chatgpt-ios-app-faq), du sollst prüfen, dass der Entwickler im App Store „OpenAI OpCo, LLC“ oder bei Google Play „OpenAI“ ist.
 - **Starte auf der Website des Unternehmens**, wenn du unsicher bist, und folge ihrem Link zum Store.
 - **Sei vorsichtig bei Links in Anzeigen, Chatgruppen und SMS**, besonders bei solchen, die eine Datei zur Installation außerhalb des Stores anbieten.
-- **Sieh dir den Preisbildschirm an**, bevor du etwas antippst. Achte darauf, ob eine Testphase in ein Bezahlabo übergeht und wie oft abgerechnet wird.
+- **Sieh dir den Preis an**, bevor du etwas antippst. Achte darauf, ob eine Testphase in ein Bezahlabo übergeht und wie oft abgerechnet wird.
 - **Frag dich, ob du überhaupt eine App brauchst.** Viele Assistenten funktionieren auch im Browser, der meist weniger Zugriff auf dein Handy hat.
 
 ### Die Datenangaben lesen, mit Vorsicht
@@ -78,7 +78,7 @@ Googles Datenschutz-Hub warnt davor, vertrauliche Informationen einzugeben, die 
 - Passwörter, Einmalcodes und Wiederherstellungsphrasen.
 - Ausweisdokumente und Zahlungskarten, auch Fotos davon.
 - Medizinische Befunde oder private Nachrichten anderer Menschen.
-- Arbeitsdateien, die dein Arbeitgeber nicht für dieses Werkzeug freigegeben hat.
+- Arbeitsdateien, die dein Arbeitgeber nicht für dieses Tool freigegeben hat.
 
 Brauchst du Hilfe bei einem Brief mit solchen Angaben, ersetze sie zuerst. „Person A“ und „Konto X“ funktionieren meist genauso gut. Unsere [Checkliste zur KI-Sicherheit](@res:safety) passt auf einen Bildschirm, und [KI sicher nutzen](@guide:safety) erklärt die Gründe.
 
@@ -112,7 +112,7 @@ Entscheide als Nächstes über deine Daten. Lösche Chats, die nicht aufbewahrt 
 
 ### Ist eine kostenlose KI-App auf dem Handy sicher?
 
-Der Preis allein sagt es nicht. Prüfe den Anbieter, die Datenangaben und die verlangten Berechtigungen. Eine unbekannte Gratis-App, die beim ersten Start Kontakte und Mikrofon will, verdient Zweifel.
+Der Preis allein sagt es nicht. Prüfe den Anbieter, die Datenangaben und die verlangten Berechtigungen. Eine unbekannte Gratisapp, die beim ersten Start Kontakte und Mikrofon will, verdient Zweifel.
 
 ### Muss ich das Mikrofon erlauben, um eine KI-App zu nutzen?
 

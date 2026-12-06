@@ -1,7 +1,7 @@
 ---
 id: is-chatgpt-safe
 title: Ist ChatGPT sicher? Was nach dem Absenden passiert
-description: Ist ChatGPT sicher? Verfolge eine Nachricht nach dem Absenden, verstehe die Datenkontrollen und lerne Gewohnheiten, die deine Privatsphäre schützen.
+description: Ist ChatGPT sicher? Verfolge eine Nachricht nach dem Absenden, verstehe die Datenkontrollen und lerne Gewohnheiten, die deinen Datenschutz stärken.
 date: 2026-12-22
 publish_at: 2026-12-22T09:00
 order: 109
@@ -28,10 +28,10 @@ Es folgt ein Frage-Antwort-Gespräch, aufgebaut aus den Fragen, die eine skeptis
 ## Die kurze Antwort und was „sicher“ bedeutet
 
 **F: Also, ist es sicher oder nicht?**
-A: Für alltägliche Aufgaben mit geringem Risiko wird es breit genutzt, und der Anbieter veröffentlicht Kontrollen für deine Daten. „Sicher“ ist aber kein Ja-oder-Nein-Etikett. Es zerfällt in vier getrennte Fragen: Datenschutz (wer kann sehen und aufbewahren, was du tippst), Richtigkeit (kannst du der Antwort trauen), Sicherheit (können das Konto oder verbundene Werkzeuge missbraucht werden) und Verhalten (lässt es sich austricksen oder zur Erzeugung schädlicher Inhalte nutzen).
+A: Für alltägliche Aufgaben mit geringem Risiko wird es breit genutzt, und der Anbieter veröffentlicht Kontrollen für deine Daten. „Sicher“ ist aber kein Ja-oder-Nein-Etikett. Es zerfällt in vier getrennte Fragen: Datenschutz (wer kann sehen und aufbewahren, was du tippst), Richtigkeit (kannst du der Antwort trauen), Sicherheit (können das Konto oder verbundene Tools missbraucht werden) und Verhalten (lässt es sich austricksen oder zur Erzeugung schädlicher Inhalte nutzen).
 
 **F: Warum aufteilen?**
-A: Weil ein Werkzeug bei einem Punkt gut und bei einem anderen schwach sein kann. Ein privater Chat mit falscher Antwort ist trotzdem ein Problem, und eine richtige Antwort auf Basis von Daten, die du nie hättest teilen dürfen, ist ebenfalls ein Problem.
+A: Weil ein Tool bei einem Punkt gut und bei einem anderen schwach sein kann. Ein privater Chat mit falscher Antwort ist trotzdem ein Problem, und eine richtige Antwort auf Basis von Daten, die du nie hättest teilen dürfen, ist ebenfalls ein Problem.
 
 ## Fragen zum Datenschutz
 
@@ -102,7 +102,7 @@ Namen, Adressen oder Zusammenhänge, die jemanden identifizieren, erkennt es nic
 
 **Fallstricke aus der Praxis:** anzunehmen, die Feedback-Knöpfe seien bei privaten Chats harmlos, die Erinnerungsfunktion bei Arbeitsthemen eingeschaltet zu lassen, nachgemachte Browser-Erweiterungen zu installieren, die deine Seiten mitlesen, und einen ganzen Verlauf einzufügen, wenn ein Absatz genügt hätte.
 
-**Wann dieser Rat NICHT gilt.** Wenn deine Organisation einen Assistenten mit eigenem Vertrag und eigenen Bedingungen zur Datenverarbeitung lizenziert, entscheiden diese Bedingungen, nicht diese Hinweise für Privatnutzer, was du einfügen darfst. Andere Assistenten wie Claude oder Gemini haben andere Voreinstellungen, und für die API-Nutzung gelten eigene Bedingungen.
+**Wann dieser Rat nicht gilt:** Wenn deine Organisation einen Assistenten mit eigenem Vertrag und eigenen Bedingungen zur Datenverarbeitung lizenziert, entscheiden diese Bedingungen, nicht diese Hinweise für Privatnutzer, was du einfügen darfst. Andere Assistenten wie Claude oder Gemini haben andere Voreinstellungen, und für die API-Nutzung gelten eigene Bedingungen.
 
 ## Eine letzte Frage: Was mache ich konkret?
 

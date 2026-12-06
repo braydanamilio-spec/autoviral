@@ -17,7 +17,7 @@ code_data: handbuch.md
 related: rag, context, embeddings, hallucination, prompts
 level: Fortgeschrittene Einsteiger
 verified: 2026-12-02
-value: A tested, dependency-free Python snippet for heading-based chunking with title prefixes and a hit-rate check for retrieval, plus a decision guide for full-prompt vs RAG vs hybrid search with honestly attributed vendor numbers.
+value: Ein getestetes Python-Snippet ohne Abhängigkeiten für Chunking nach Überschriften mit Titelpräfix, dazu eine Trefferquoten-Prüfung für das Retrieval und eine Entscheidungshilfe zu vollständigem Prompt, RAG oder Hybridsuche, mit sauber zugeordneten Herstellerzahlen.
 format: mini-project
 opening: quote-from-docs
 ---
@@ -170,21 +170,21 @@ Hybridsuche oder Reranking baust du erst ein, wenn die Grundversion läuft und d
 
 ## Vertiefung: Kontext im Chunk, Sicherheit, Kosten und Grenzen
 
-**Verlorener Kontext.** Ein Chunk kann den Bezug zu seinem Dokument verlieren. Anthropic beschreibt in [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval), jedem Chunk vor dem Indexieren eine kurze Einordnung voranzustellen. Laut dem Beitrag senkten Kontext und die Kombination aus Stichwort- und Embedding-Suche in Anthropics eigenen Tests die Zahl der verfehlten Treffer, etwa von 5,7 auf 2,9 Prozent bei den besten 20 Chunks, mit Reranking noch weiter. Das sind Ergebnisse des Unternehmens auf seinen Daten. Miss selbst, wie es bei deinen Dokumenten aussieht.
+**Verlorener Kontext.** Ein Chunk kann den Bezug zu seinem Dokument verlieren. Anthropic beschreibt in [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval), jedem Chunk vor dem Indexieren eine kurze Einordnung voranzustellen. Laut dem Beitrag senkten Kontext und die Kombination aus Stichwort- und Embedding-Suche in Anthropics eigenen Tests die Zahl der verfehlten Treffer, etwa von 5,7 % auf 2,9 % bei den besten 20 Chunks, mit Reranking noch weiter. Das sind Ergebnisse des Unternehmens auf seinen Daten. Miss selbst, wie es bei deinen Dokumenten aussieht.
 
 **Sicherheit.** Behandle abgerufenen Text als nicht vertrauenswürdig: Ein Dokument kann Anweisungen enthalten, die sich an das Modell richten (Prompt Injection). Setze Zugriffsrechte schon bei der Suche durch, damit jede Person nur Chunks bekommt, die sie lesen darf, und protokolliere, welche Chunks in eine Antwort eingeflossen sind.
 
-**Kosten als Rechnung.** Die Einbettungskosten betragen grob: Gesamtzahl der Tokens aller Chunks mal Preis pro Token des Anbieters, einmalig plus bei jeder Änderung. Tokens zählst du mit einem Tokenizer (siehe [Tokens](@guide:tokens)), den aktuellen Preis liest du beim Anbieter nach. Die Kosten pro Antwort wachsen mit k mal Chunk-Größe, und die Chunks belegen das [Kontextfenster](@guide:context).
+**Kosten als Rechnung.** Die Embedding-Kosten betragen grob: Gesamtzahl der Tokens aller Chunks mal Preis pro Token des Anbieters, einmalig plus bei jeder Änderung. Tokens zählst du mit einem Tokenizer (siehe [Tokens](@guide:tokens)), den aktuellen Preis liest du beim Anbieter nach. Die Kosten pro Antwort wachsen mit k mal Chunk-Größe, und die Chunks belegen das [Kontextfenster](@guide:context).
 
 **Aktuelle Daten.** Soll der Assistent Daten aus Werkzeugen holen statt aus einem festen Ordner, ist [MCP](@guide:mcp) der passende Baustein. RAG senkt Halluzinationen, beseitigt sie aber nicht. Mehr dazu unter [KI-Halluzinationen](@guide:hallucination).
 
-**Wann das NICHT passt.** Passt dein ganzes Handbuch bequem ins Kontextfenster und ändert sich selten, schlägt Einfügen im Prompt oft eine Pipeline. Anthropic nennt in seinem Beitrag eine Größenordnung von rund 200.000 Tokens, unter der man RAG nicht braucht. Prüfe die Zahl vor dem Einsatz, denn Kontextgrößen ändern sich. Brauchst du exakte, strukturierte Antworten wie Summen, ist eine Datenbankabfrage das bessere Werkzeug. Ein No-Code-Weg, etwa Dateien in einen quellenbasierten Assistenten hochzuladen, genügt für private Experimente, gibt dir aber weniger Kontrolle über Chunking und Suche. Kosten und Limits unterscheiden sich je nach Anbieter.
+**Wann dieser Rat nicht gilt:** Passt dein ganzes Handbuch bequem ins Kontextfenster und ändert sich selten, schlägt Einfügen im Prompt oft eine Pipeline. Anthropic nennt in seinem Beitrag eine Größenordnung von rund 200.000 Tokens, unter der man RAG nicht braucht. Prüfe die Zahl vor dem Einsatz, denn Kontextgrößen ändern sich. Brauchst du exakte, strukturierte Antworten wie Summen, ist eine Datenbankabfrage das bessere Werkzeug. Ein No-Code-Weg, etwa Dateien in einen quellenbasierten Assistenten hochzuladen, genügt für private Experimente, gibt dir aber weniger Kontrolle über Chunking und Suche. Kosten und Limits unterscheiden sich je nach Anbieter.
 
 ## Mit einer Checkliste starten
 
 Bevor du das Ganze auf echte Dokumente loslässt, geh die kostenlose [RAG-Checkliste](@res:rag) durch. Sie macht aus den Meilensteinen einen Plan auf einer Seite: Dokumente, Chunking, Tests und Sicherheit. So findest du Probleme auf dem Papier und nicht vor den Augen deiner Kolleginnen und Kollegen.
 
-## Das Wichtigste auf einen Blick
+## Das Wichtigste in Kürze
 
 - RAG sucht zuerst passende Stellen in deinen Dokumenten und lässt das Modell daraus antworten.
 - Die Kette lautet: saubere Dokumente, Chunks, Embeddings, Suche, Prompt mit Quellen, Test.
@@ -192,7 +192,7 @@ Bevor du das Ganze auf echte Dokumente loslässt, geh die kostenlose [RAG-Checkl
 - Verlange im Prompt, nur aus den Textstellen zu antworten und Lücken zuzugeben.
 - Teste auch Fragen ohne Antwort: RAG senkt Halluzinationen, beseitigt sie aber nicht.
 
-## FAQ
+## Häufige Fragen
 
 ### Was ist RAG einfach erklärt?
 

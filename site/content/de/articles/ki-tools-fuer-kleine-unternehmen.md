@@ -116,7 +116,7 @@ Fehlerbilder, auf die du achten solltest:
 
 Um deine Stimme zu bewahren, füge jeder Nachricht ein Detail hinzu, das nur du kennen würdest, führe eine laufende „Nie sagen“-Liste im Prompt und lies jeden Entwurf einmal laut.
 
-**Wann dieser Rat NICHT gilt.** Verarbeitest du regulierte Daten wie Gesundheits- oder Finanzunterlagen oder verkaufst du Produkte, bei denen falsche Angaben jemandem schaden könnten, hol dir vor jedem KI-Schritt fachlichen Rat. Und bekommst du nur eine Handvoll Nachrichten pro Woche, sind gespeicherte Antworten einfacher.
+**Wann dieser Rat nicht gilt:** Verarbeitest du regulierte Daten wie Gesundheits- oder Finanzunterlagen oder verkaufst du Produkte, bei denen falsche Angaben jemandem schaden könnten, hol dir vor jedem KI-Schritt fachlichen Rat. Und bekommst du nur eine Handvoll Nachrichten pro Woche, sind gespeicherte Antworten einfacher.
 
 ## Datenschutz, Ehrlichkeit und Regeln
 

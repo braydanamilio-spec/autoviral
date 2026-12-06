@@ -22,13 +22,13 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Um ein KI-Modell offline zu nutzen, **installiere Ollama, lade ein Modell herunter, solange du online bist, schalte die Cloud-Funktionen ab und chatte dann mit diesem Modell auf deinem eigenen Computer**. Der Download braucht Internet. Beim Ausführen eines heruntergeladenen lokalen Modells werden deine Prompts laut der [FAQ](https://docs.ollama.com/faq) nicht an Ollama gesendet. Der Rest dieser Seite zeigt die Schritte, wie du beweist, dass es offline funktioniert, und wo dich ein lokales Modell enttäuschen wird.
+Um ein KI-Modell offline zu nutzen, **installiere Ollama, lade ein Modell herunter, solange du online bist, schalte die Cloud-Funktionen ab und chatte dann mit diesem Modell auf deinem eigenen Computer**. Der Download braucht Internet. Beim Ausführen eines heruntergeladenen lokalen Modells werden deine Prompts laut der [FAQ](https://docs.ollama.com/faq) nicht an Ollama gesendet. Der Rest dieser Seite zeigt dir, wie du nachweist, dass es offline funktioniert, und wo ein lokales Modell enttäuscht.
 
 Ist dir die Idee eines Modells neu? Lies zuerst, [was ein großes Sprachmodell ist](@guide:llm-explained). Das erklärt, warum eine einzige Datei auf der Festplatte überhaupt Fragen beantworten kann.
 
 ## Wann ein lokales Modell die richtige Wahl ist
 
-Ein lokales Modell ist ein Tausch. Du gewinnst Kontrolle darüber, wohin Text geht. Du gibst Bequemlichkeit auf und oft Antwortqualität.
+Ein lokales Modell ist ein Kompromiss. Du gewinnst Kontrolle darüber, wohin Text geht. Du gibst Bequemlichkeit auf und oft Antwortqualität.
 
 | Deine Lage | Lokales Modell | Gehosteter Assistent |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ ollama pull MODEL_NAME
 ollama run MODEL_NAME
 ```
 
-Tippe `/bye`, um den Chat zu verlassen. Diese Befehle helfen, das Vorhandene zu verwalten:
+Tippe `/bye`, um den Chat zu verlassen. Mit diesen Befehlen verwaltest du, was du installiert hast:
 
 ```bash
 ollama ls
@@ -89,7 +89,7 @@ Hat die Datei bereits Einstellungen, füge den Schlüssel hinzu, statt die Datei
 
 Eine in einem Terminal gesetzte Variable erreicht nicht immer eine App, die über ein Menü oder als Dienst gestartet wird. Folge den Anweisungen der FAQ für dein Betriebssystem.
 
-Jetzt prüfe die Behauptung selbst:
+Jetzt überprüfst du die Behauptung selbst:
 
 - Lade das Modell, während du online bist, und führe es einmal aus.
 - Beende Ollama vollständig, schalte dann WLAN aus und zieh jedes Netzwerkkabel.
@@ -185,7 +185,7 @@ Führe es zuerst ohne Argumente aus. Dieser Modus verwendet erfundene Antworten 
 python3 local_llm.py
 ```
 
-Das ist die Ausgabe unseres Laufs:
+So sah die Ausgabe bei unserem Lauf aus:
 
 ```text
 blocked: not an installed local model: demo:remote
@@ -230,7 +230,7 @@ OLLAMA_CONTEXT_LENGTH=8192 ollama serve
 
 ## Wann dieser Rat nicht gilt
 
-Diese Seite behandelt eine Person an einem Computer. Ein gemeinsamer Team-Server braucht Authentifizierung, Logging, Updates und eine verantwortliche Person. In einem regulierten Arbeitsumfeld ist nicht genehmigte Software möglicherweise verboten, selbst wenn sie offline läuft. Wir haben nur den Offline-Modus des Skripts getestet. Wir haben für diese Seite weder Modelle noch Hardware gebenchmarkt, deshalb machen wir keine Aussagen zur Geschwindigkeit.
+Diese Seite behandelt eine Person an einem Computer. Ein gemeinsamer Team-Server braucht Authentifizierung, Logging, Updates und eine verantwortliche Person. In einem regulierten Arbeitsumfeld ist nicht genehmigte Software möglicherweise verboten, selbst wenn sie offline läuft. Wir haben nur den Offline-Modus des Skripts getestet. Wir haben für diese Seite weder Modelle noch Hardware vermessen, deshalb machen wir keine Aussagen zur Geschwindigkeit.
 
 ## Häufige Fragen
 

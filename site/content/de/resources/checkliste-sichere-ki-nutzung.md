@@ -10,17 +10,17 @@ date: 2026-11-30
 - [ ] Keine Passwörter, Wiederherstellungscodes, privaten Schlüssel oder API-Schlüssel.
 - [ ] Keine Ausweisnummern, Bank- oder Kartendaten und keine Gesundheitsunterlagen.
 - [ ] Keine personenbezogenen Daten anderer, wenn ich sie nicht weitergeben darf.
-- [ ] Kein vertrauliches Arbeits- oder Schulmaterial, solange das Werkzeug nicht freigegeben ist.
+- [ ] Kein vertrauliches Arbeits- oder Schulmaterial, solange das Tool nicht freigegeben ist.
 - [ ] Ich habe Namen, Beträge und Kennungen durch Platzhalter ersetzt.
 
 ## Einstellungen und Konten
 
-- [ ] Ich habe die aktuelle Daten- und Datenschutzdokumentation des Werkzeugs gelesen.
+- [ ] Ich habe die aktuelle Daten- und Datenschutzdokumentation des Tools gelesen.
 - [ ] Ich weiß, wo die Option für Training oder „Modell verbessern“ liegt, und habe sie bewusst gewählt.
 - [ ] Ich weiß, wie ich Chatverlauf und gespeicherte Erinnerungen lösche.
 - [ ] Mein KI-Konto hat ein einzigartiges Passwort und Zwei-Faktor-Authentifizierung.
 - [ ] Ich habe verbundene Apps entfernt, die ich nicht mehr nutze.
-- [ ] Ich rufe das Werkzeug über die offizielle Website oder App auf, nicht über eine Nachahmung.
+- [ ] Ich rufe das Tool über die offizielle Website oder App auf, nicht über eine Nachahmung.
 
 ## Wenn die KI Aktionen ausführen kann
 
@@ -43,7 +43,7 @@ date: 2026-11-30
 
 - [ ] Ich kenne die KI-Richtlinie meines Arbeitgebers oder meiner Schule und halte sie ein.
 - [ ] Ich lege KI-Hilfe offen, wo das erwartet wird.
-- [ ] Kinder nutzen altersgerechte Werkzeuge, mit einer vertrauten erwachsenen Person in der Nähe.
+- [ ] Kinder nutzen altersgerechte Tools, mit einer vertrauten erwachsenen Person in der Nähe.
 - [ ] Familienmitglieder wissen, dass sie keine persönlichen Angaben an einen Chatbot weitergeben.
 
 ## Für Entwickler

@@ -42,7 +42,7 @@ Passe `/private/` und die Sitemap-Adresse an. Wenn du lieber ein Formular nutzt:
 
 ## Was die einzelnen Bots tun
 
-Die Tabelle fasst die Dokumentation der jeweiligen Firma zusammen, gelesen am 5. Dezember 2026. Namen und Richtlinien ändern sich. Öffne also die Quelle, bevor du eine produktive Datei bearbeitest.
+Die Tabelle fasst die Dokumentation der jeweiligen Firma zusammen, gelesen am 2026-12-05. Namen und Richtlinien ändern sich. Öffne also die Quelle, bevor du eine produktive Datei bearbeitest.
 
 | Name in robots.txt | Firma | Dokumentierter Zweck | Hinweis |
 | --- | --- | --- | --- |
@@ -75,7 +75,7 @@ Wir haben eine Datei durch `urllib.robotparser` aus der [Python-Standardbiblioth
 | 3.9.6 | Nein (die frühere Regel gewinnt) |
 | 3.15.2 | Ja (längster Treffer) |
 
-Getestet haben wir nur diese zwei Versionen, unter macOS. Praktisch heißt das: Vertraue keinem Prüfwerkzeug, solange du nicht weißt, wie es Regeln abgleicht. Damit beide Lesarten sicher sind, setze die enge `Allow`-Zeile **vor** das breite `Disallow`.
+Getestet haben wir nur diese zwei Versionen, unter macOS. Praktisch heißt das: Vertraue keinem Prüf-Tool, solange du nicht weißt, wie es Regeln abgleicht. Damit beide Lesarten sicher sind, setze die enge `Allow`-Zeile **vor** das breite `Disallow`.
 
 ## Prüfe deine Datei in fünf Minuten
 
@@ -147,7 +147,7 @@ Ein häufiger Fehler: Hat ein Bot eine eigene Gruppe, nutzt er **nur** diese Gru
 
 [llms.txt](https://llmstxt.org/) ist ein **Vorschlag** vom September 2024: eine Markdown-Datei, meist im Stammverzeichnis, mit verpflichtender H1-Überschrift, danach optional eine Zusammenfassung und Linklisten. Sie blockiert nichts.
 
-Für die Google-Suche sagt die [offizielle Dokumentation](https://developers.google.com/search/docs/appearance/ai-features), dass diese Dateien nicht verwendet werden und dem Ranking weder helfen noch schaden. Sieh sie als Extra für Werkzeuge, die sie lesen wollen, nicht als SEO-Trick.
+Für die Google-Suche sagt die [offizielle Dokumentation](https://developers.google.com/search/docs/appearance/ai-features), dass diese Dateien nicht verwendet werden und dem Ranking weder helfen noch schaden. Sieh sie als Extra für Tools, die sie lesen wollen, nicht als SEO-Trick.
 
 ## Zur Vertiefung
 

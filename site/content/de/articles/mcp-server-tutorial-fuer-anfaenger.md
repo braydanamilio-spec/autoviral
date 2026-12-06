@@ -143,7 +143,7 @@ Bevor du ein zweites Tool hinzufügst, mach diese Bedrohungsprüfung:
 
 Nächste Schritte: ein zweites Tool ergänzen, eine Datei als Resource bereitstellen oder eine Prompt-Vorlage schreiben. Die [Übersicht zu Claude Code](https://code.claude.com/docs/en/overview) nennt MCP als eine der Möglichkeiten, es zu erweitern, und die [Startseite der MCP-Dokumentation](https://modelcontextprotocol.io) verlinkt den Rest. Kostenlose Werkzeuge zum Üben findest du bei den besten kostenlosen KI-Tools.
 
-**Wann dieser Rat NICHT gilt.** Wenn du nur fertige Server nutzen willst, musst du keinen schreiben. Und ein stdio-Server auf deinem Laptop ist ein Lernaufbau; ein gemeinsam genutzter entfernter Server braucht Authentifizierung, Protokollierung und Prüfung weit über diese Checkliste hinaus.
+**Wann dieser Rat nicht gilt:** Wenn du nur fertige Server nutzen willst, musst du keinen schreiben. Und ein stdio-Server auf deinem Laptop ist ein Lernaufbau; ein gemeinsam genutzter entfernter Server braucht Authentifizierung, Protokollierung und Prüfung weit über diese Checkliste hinaus.
 
 Bevor du irgendeinem Assistenten eine neue Fähigkeit gibst, lies die [Checkliste für KI-Agenten](@res:agents). Sie hilft dir zu entscheiden, was ein Agent tun darf, was eine Freigabe braucht und was tabu bleiben soll.
 

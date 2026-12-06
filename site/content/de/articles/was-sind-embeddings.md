@@ -13,7 +13,7 @@ anchors: was sind Embeddings|Embeddings erklärt|Kosinus-Ähnlichkeit Beispiel|s
 sources: Google ML Crash Course: embedding space|https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space;;OpenAI API docs: vector embeddings|https://developers.openai.com/api/docs/guides/embeddings;;Claude docs: embeddings|https://platform.claude.com/docs/en/build-with-claude/embeddings;;Sentence Transformers: semantic search|https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html;;Sentence Transformers: pretrained models|https://www.sbert.net/docs/sentence_transformer/pretrained_models.html
 related: llm-explained, tokens, rag, rag-hands-on-tutorial
 level: Einsteiger
-value: Ein ausführbares Experiment, das bedeutungsartige Vektoren mit reinen Schreibweise-Vektoren vergleicht und zeigt, warum Wortüberlappung nicht Bedeutung ist, plus eine Testmethode für echte Modelle.
+value: Ein ausführbares Experiment, das bedeutungsartige Vektoren mit Vektoren vergleicht, die nur die Schreibweise abbilden und zeigt, warum Wortüberlappung nicht Bedeutung ist, plus eine Testmethode für echte Modelle.
 format: experiment
 opening: definition-contrast
 date: 2027-02-03
@@ -62,7 +62,7 @@ OpenAI empfiehlt für seine Embeddings die Kosinus-Ähnlichkeit und merkt an, da
 Hier ist eine winzige Suche, für die du nur Python brauchst. Sie hat zwei Teile:
 
 - **Bedeutungsartige Vektoren**, die ich von Hand gesetzt habe, mit drei benannten Positionen. Kein Modell hat sie erzeugt. Sie zeigen, was ein gutes Embedding-Modell anstrebt.
-- **Reine Schreibweise-Vektoren**, aus dem Text berechnet: Zählungen von Dreibuchstaben-Stücken. Das sind echte Berechnungen, und sie wissen nichts über Bedeutung.
+- **Vektoren, die nur die Schreibweise abbilden**, aus dem Text berechnet: Zählungen von Dreibuchstaben-Stücken. Das sind echte Berechnungen, und sie wissen nichts über Bedeutung.
 
 Speichere es als `embed_demo.py` und starte `python3 embed_demo.py`.
 
@@ -124,7 +124,7 @@ assert search(QUERIES["Where is my package?"], DOCS)[0][1].startswith("Parcels")
 assert search(QUERIES["I want my money back"], DOCS)[0][1].startswith("Refunds")
 ```
 
-Es gibt aus:
+Die Ausgabe:
 
 ```text
 meaning-style vectors (hand-made):

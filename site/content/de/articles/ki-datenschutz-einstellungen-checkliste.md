@@ -115,7 +115,7 @@ Details, die überraschen, aus den obigen Anbieterseiten, geprüft am 2026-12-02
 
 Wenn du KI bei der Arbeit nutzt, folge zuerst den Richtlinien deines Arbeitgebers. Für Prompts, die private Angaben ganz vermeiden, siehe den [Leitfaden zum Prompten](@guide:prompts) und den [Leitfaden zum Prompt Engineering](@guide:prompt-engineering-guide). Der Artikel zu den besten kostenlosen KI-Tools nennt, was man bei Gratistarifen typischerweise im Gegenzug hergibt. Das [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) ist eine neutrale Referenz für das Denken in Risiken.
 
-**Wann das NICHT gilt.** Bei einem verwalteten Arbeits- oder Schulkonto haben die Richtlinie und der Vertrag deines Administrators Vorrang vor persönlichen Schaltern, frag also zuerst dort nach. Und keine Einstellung hilft, wenn jemand anderes in dein Konto gelangt, daher kommt die Zwei-Faktor-Bestätigung zuerst.
+**Wann dieser Rat nicht gilt:** Bei einem verwalteten Arbeits- oder Schulkonto haben die Richtlinie und der Vertrag deines Administrators Vorrang vor persönlichen Schaltern, frag also zuerst dort nach. Und keine Einstellung hilft, wenn jemand anderes in dein Konto gelangt, daher kommt die Zwei-Faktor-Bestätigung zuerst.
 
 ## Mach jetzt deinen Check
 

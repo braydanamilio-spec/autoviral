@@ -8,7 +8,7 @@ category: workflows
 tags: LUFS|Audio|Video
 tagkeys: loudness|audio|video
 flow: Messen>Ziel wählen>Spitzen prüfen>Normalisieren>Erneut messen
-glance: Kosten=kostenlose Werkzeuge|Einheit=LUFS (integriert)|Achte auf=True Peak und Abtastrate
+glance: Kosten=kostenlose Tools|Einheit=LUFS (integriert)|Achte auf=True Peak und Abtastrate
 anchors: Lautheit normalisieren|was ist LUFS|ffmpeg loudnorm zwei Durchgänge|Video zu leise
 sources: ITU-R BS.1770 recommendation|https://www.itu.int/rec/R-REC-BS.1770;;EBU R 128 (2023)|https://tech.ebu.ch/docs/r/r128.pdf;;Apple Podcasts: audio requirements|https://podcasters.apple.com/support/893-audio-requirements;;Spotify: loudness normalization|https://support.spotify.com/us/artists/article/loudness-normalization/;;FFmpeg filters: loudnorm, ebur128|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity manual: Loudness Normalization|https://manual.audacityteam.org/man/loudness_normalization.html;;YouTube Help: recommended upload encoding|https://support.google.com/youtube/answer/1722171
 related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, text-to-speech, srt-subtitles, vertical-video
@@ -84,7 +84,7 @@ Wir haben ein 40 Sekunden langes Testvideo mit einem synthetischen 997-Hz-Ton er
 ffmpeg -f lavfi -i "testsrc2=size=640x360:rate=30:duration=40" -f lavfi -i "aevalsrc='if(lt(t,10),0.1,if(lt(t,20),0.18,if(lt(t,30),0.07,0.1)))*sin(2*PI*997*t)':s=48000:d=40" -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 192k -ac 2 in.mp4
 ```
 
-Es ist ein Ton, keine Sprache, sieh die Ergebnisse also als Verhaltensdemonstration. Wir haben jede Datei mit dem obigen Messbefehl gemessen (`input_i` und `input_tp`) und den zweiten Durchgang einmal je Ziel ausgeführt, wobei wir nur `I=` änderten. Eine andere FFmpeg-Version kann leicht abweichende Zahlen liefern.
+Es ist ein Ton, keine Sprache, sieh die Ergebnisse also eher als Demonstration, wie sich der Filter verhält. Wir haben jede Datei mit dem obigen Messbefehl gemessen (`input_i` und `input_tp`) und den zweiten Durchgang einmal je Ziel ausgeführt, wobei wir nur `I=` änderten. Eine andere FFmpeg-Version kann leicht abweichende Zahlen liefern.
 
 | Lauf | Gemeldeter Modus | Nachgemessene Lautheit | Nachgemessener True Peak |
 | --- | --- | --- | --- |
@@ -198,9 +198,9 @@ Um deine eigene Datei zu messen, exportiere eine WAV mit 48 kHz und 16 Bit (`ffm
 - **Auch das Rauschen steigt.** Drehst du eine leise Aufnahme auf, wird ihr Rauschen um denselben Betrag lauter.
 - **Übersteuerte Aufnahme.** Verzerrung, die schon in der Datei steckt, bleibt dort.
 
-## Wo unsere anderen Werkzeuge ins Spiel kommen
+## Wo unsere anderen Tools ins Spiel kommen
 
-[Script to Video Studio](/de/apps/script-to-video-studio/) gleicht das erzeugte KI-Voice-over nach **RMS** an (Ziel -16 dBFS, Spitze bei höchstens -1 dBFS). RMS ist nicht LUFS, miss also das exportierte Video, wenn du eine Lautheitsvorgabe hast. [Vertical Clipper](/de/apps/vertical-clipper/) hat keinen Lautstärkeregler; stelle zuerst den Pegel deiner Quelle ein und siehe dann, wie man horizontales Video ins Hochformat bringt.
+[Script to Video Studio](/de/apps/script-to-video-studio/) gleicht das erzeugte KI-Voice-over nach **RMS** an (Ziel -16 dBFS, Spitze bei höchstens -1 dBFS). RMS ist nicht LUFS, miss also das exportierte Video, wenn du eine Lautheitsvorgabe hast. [Vertical Clipper](/de/apps/vertical-clipper/) hat keinen Lautstärkeregler; stelle zuerst den Pegel deiner Quelle ein und lies dann, wie du [Querformat-Video in Hochformat umwandelst](@guide:vertical-video).
 
 Für den restlichen Ablauf lies [kostenlose KI-Video-Tools](@guide:free-ai-video-tools), [KI für YouTuber](@guide:ai-for-youtube-creators), [SRT-Untertitel erstellen](@guide:srt-subtitles) und unsere [Checkliste für den kostenlosen KI-Workflow](@res:free-workflow). Sind KI-Stimmen Teil deines Videos, sieh in [unseren Hinweis zu KI-Inhalten](@page:ai), wie wir unsere eigenen kennzeichnen.
 
@@ -208,7 +208,7 @@ Für den restlichen Ablauf lies [kostenlose KI-Video-Tools](@guide:free-ai-video
 
 **Gating.** Das Messgerät nutzt Blöcke von 400 ms mit 75 % Überlappung. Blöcke bei oder unter -70 LKFS werden verworfen, danach Blöcke, die mehr als 10 LU unter dem verbleibenden Mittel liegen. Deshalb verschiebt die letzte Prüfung im Skript, die Stille anhängt, das Ergebnis kaum.
 
-**Kanäle.** Dasselbe Monosignal auf zwei Kanälen misst etwa 3 LU höher als auf einem. Entscheide, was du misst, bevor du Werkzeuge vergleichst.
+**Kanäle.** Dasselbe Monosignal auf zwei Kanälen misst etwa 3 LU höher als auf einem. Entscheide, was du misst, bevor du Tools vergleichst.
 
 **Loudness Range.** LRA beschreibt, wie stark die Lautheit schwankt. In unserem Test blieb ein konstanter Ton mit gemessener LRA von 0,00 selbst beim Ziel -16 im dynamischen Modus, obwohl alle Messwerte übergeben waren und `linear=true` gesetzt war. Erzeugt haben wir ihn mit `ffmpeg -f lavfi -i "sine=frequency=997:sample_rate=48000:duration=40" -ac 2 c.wav`. Siehst du das, geh nicht vom linearen Modus aus: Lies die Zusammenfassung.
 

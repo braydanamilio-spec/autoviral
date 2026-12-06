@@ -22,9 +22,9 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Dein KI-Werkzeug hat gerade mehrere Dateien geändert und meldet, dass alles funktioniert. Bevor du ihm glaubst, **prüfe fünf Dinge in dieser Reihenfolge: den Umfang der Änderung, die Tests, neue Abhängigkeiten, die riskanten Zeilen und das Verhalten, wenn du es selbst ausführst**. Brich ab und schick es zurück, sobald eines scheitert. Übernimm keinen Code, den du nicht erklären kannst.
+Dein KI-Tool hat gerade mehrere Dateien geändert und meldet, dass alles funktioniert. Bevor du ihm glaubst, **prüfe fünf Dinge in dieser Reihenfolge: den Umfang der Änderung, die Tests, neue Abhängigkeiten, die riskanten Zeilen und das Verhalten, wenn du es selbst ausführst**. Brich ab und schick es zurück, sobald eines scheitert. Übernimm keinen Code, den du nicht erklären kannst.
 
-Auf dieser Seite geht es darum, eine Änderung zu beurteilen. Das ist unabhängig davon, welches Werkzeug die Änderung geschrieben hat. Brauchst du zuerst einen Rückweg, richte einen [Git-Checkpoint](@guide:git-for-ai-coding) ein.
+Auf dieser Seite geht es darum, eine Änderung zu beurteilen. Das ist unabhängig davon, welches Tool die Änderung geschrieben hat. Brauchst du zuerst einen Rückweg, richte einen [Git-Checkpoint](@guide:git-for-ai-coding) ein.
 
 ## Die Prüf-Checkliste
 
@@ -44,7 +44,7 @@ git status --short
 git diff HEAD --stat
 ```
 
-Nicht verfolgte Dateien listet `git status` auf, sie stehen aber nicht in `git diff`, wie das [git-diff-Handbuch](https://git-scm.com/docs/git-diff) nahelegt, da es nur Commits, die Staging-Area und verfolgte Dateien vergleicht. Führe `git add -N .` aus, um neue Dateien im Diff sichtbar zu machen, und `git reset -q`, wenn du fertig gelesen hast. Der Reset nimmt alles aus dem Staging und lässt deine Dateien in Ruhe. Lass ihn nicht aus: Solange eine neue Datei nur so markiert ist, löschen `git restore --staged --worktree` und `git reset --hard` sie, und `git stash` schlägt fehl. Hat das Werkzeug schon committet, nutze `git diff <checkpoint>..HEAD --stat`.
+Nicht verfolgte Dateien listet `git status` auf, sie stehen aber nicht in `git diff`, wie das [git-diff-Handbuch](https://git-scm.com/docs/git-diff) nahelegt, da es nur Commits, die Staging-Area und verfolgte Dateien vergleicht. Führe `git add -N .` aus, um neue Dateien im Diff sichtbar zu machen, und `git reset -q`, wenn du fertig gelesen hast. Der Reset nimmt alles aus dem Staging und lässt deine Dateien in Ruhe. Lass ihn nicht aus: Solange eine neue Datei nur so markiert ist, löschen `git restore --staged --worktree` und `git reset --hard` sie, und `git stash` schlägt fehl. Hat das Tool schon committet, nutze `git diff <checkpoint>..HEAD --stat`.
 
 Frag bei jeder Datei: Warum musste sie geändert werden? Ein Bugfix, der auch die Konfiguration umschreibt, einen ganzen Ordner neu formatiert oder ein Build-Skript bearbeitet, verdient eine Nachfrage. Große gemischte Änderungen sind schwer zu prüfen. Bitte darum, die unzusammenhängenden Teile zu entfernen oder in getrennte Commits aufzuteilen.
 
@@ -54,7 +54,7 @@ Frag bei jeder Datei: Warum musste sie geändert werden? Ein Bugfix, der auch di
 
 [Googles Leitfaden für Reviewer](https://google.github.io/eng-practices/review/reviewer/looking-for.html) fragt, ob Tests tatsächlich fehlschlagen würden, wenn der Code kaputtginge. Das kannst du direkt prüfen: Mach den Fix rückgängig, behalte den neuen Test und führe ihn aus. Ein Test, der weiterhin besteht, beweist nichts über den Fix.
 
-Bestandene Tests zeigen nur, dass die getesteten Fälle bestehen. Hat dasselbe Werkzeug Code und Tests geschrieben, können beide dasselbe Missverständnis teilen. Ergänze mindestens einen eigenen Fall, aus der Anforderung abgeleitet und nicht aus dem Code.
+Bestandene Tests zeigen nur, dass die getesteten Fälle bestehen. Hat dasselbe Tool Code und Tests geschrieben, können beide dasselbe Missverständnis teilen. Ergänze mindestens einen eigenen Fall, aus der Anforderung abgeleitet und nicht aus dem Code.
 
 ## 3. Jede neue Abhängigkeit prüfen
 
@@ -177,7 +177,7 @@ python3 diff_scan.py ../change.diff
 
 Bei entfernten Zeilen bezieht sich die Nummer auf die alte Datei, bei hinzugefügten auf die neue. Ein Eintrag `dependency-file` verwendet 0, weil er die ganze Datei markiert.
 
-Das ist ein Mustervergleich, kein Sicherheitswerkzeug. Er übersieht Logikfehler, die meisten Geheimnisse und viele Sprachen, und er kann harmlose Zeilen markieren. Eine geänderte Assertion erscheint als `test-removed`, auch wenn die neue in Ordnung ist. **Ein leerer Bericht bedeutet nicht, dass der Code sicher ist.** Lösche die Diff-Datei danach, wenn sie private Daten enthalten kann.
+Das ist ein Mustervergleich, kein Sicherheits-Tool. Er übersieht Logikfehler, die meisten Geheimnisse und viele Sprachen, und er kann harmlose Zeilen markieren. Eine geänderte Assertion erscheint als `test-removed`, auch wenn die neue in Ordnung ist. **Ein leerer Bericht bedeutet nicht, dass der Code sicher ist.** Lösche die Diff-Datei danach, wenn sie private Daten enthalten kann.
 
 ### Lies, was der Scanner nicht beurteilen kann
 
@@ -217,7 +217,7 @@ Um zwischen Assistenten zu wählen, führe [denselben Programmiertest](@guide:ch
 
 ### Kann ich KI-Code als Anfänger prüfen?
 
-Du kannst Umfang, gelöschte Tests, neue Pakete und Verhalten prüfen. Bitte das Werkzeug, Zeilen zu erklären, und bestätige die Erklärung dann in der offiziellen Dokumentation. Bei Sicherheit oder Geld hole einen erfahrenen Reviewer.
+Du kannst Umfang, gelöschte Tests, neue Pakete und Verhalten prüfen. Bitte das Tool, Zeilen zu erklären, und bestätige die Erklärung dann in der offiziellen Dokumentation. Bei Sicherheit oder Geld hole einen erfahrenen Reviewer.
 
 ### Reicht es, dass die Tests bestehen?
 

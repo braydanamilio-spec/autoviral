@@ -29,9 +29,9 @@ Dies ist ein Mini-Projekt, das du in 30 bis 60 Minuten schaffst: Aus einem echte
 
 - Einen Vortrag mit Termin, Publikum und Zeitfenster.
 - Deine Rohnotizen, auch unordentliche.
-- Einen beliebigen Chat-Assistenten sowie PowerPoint (mit Copilot, falls deine Lizenz ihn enthält) oder ein anderes Folienwerkzeug.
+- Einen beliebigen Chat-Assistenten sowie PowerPoint (mit Copilot, falls deine Lizenz ihn enthält) oder ein anderes Folien-Tool.
 
-Tarife und Funktionen ändern sich schnell, lies also die aktuellen Hilfeseiten deines Werkzeugs. Microsofts [Support-Seite zum Erstellen einer Präsentation](https://support.microsoft.com/en-us/copilot-powerpoint) weist darauf hin, dass Copilot möglicherweise nicht in deinem Microsoft-365-Abonnement enthalten oder von deiner Organisation deaktiviert ist und dass das Erstellen aus einer Word-Datei am besten mit sauberen Word-Formatvorlagen klappt und, laut dieser Seite bei unserer Prüfung am 2026-12-02, mit Dateien unter 24 MB. Googles [Gemini-Apps-Hilfe](https://support.google.com/gemini/answer/13275745) beschreibt Unterstützung bei Gliederungen, Zusammenfassungen und Entwürfen. Unsere Übersicht kostenloser KI-Tools nennt Optionen, die du ohne Bezahlung ausprobieren kannst.
+Tarife und Funktionen ändern sich schnell, lies also die aktuellen Hilfeseiten deines Tools. Microsofts [Support-Seite zum Erstellen einer Präsentation](https://support.microsoft.com/en-us/copilot-powerpoint) weist darauf hin, dass Copilot möglicherweise nicht in deinem Microsoft-365-Abonnement enthalten oder von deiner Organisation deaktiviert ist und dass das Erstellen aus einer Word-Datei am besten mit sauberen Word-Formatvorlagen klappt und, laut dieser Seite bei unserer Prüfung am 2026-12-02, mit Dateien unter 24 MB. Googles [Gemini-Apps-Hilfe](https://support.google.com/gemini/answer/13275745) beschreibt Unterstützung bei Gliederungen, Zusammenfassungen und Entwürfen. Unsere Übersicht kostenloser KI-Tools nennt Optionen, die du ohne Bezahlung ausprobieren kannst.
 
 ## Meilensteine
 
@@ -55,13 +55,13 @@ Bitte außerdem um Überschriften als ganze Sätze, die die Kernaussage nennen, 
 
 ### Meilenstein 3: Die Gliederung selbst bearbeiten (10 Minuten)
 
-Streiche schwache Folien, sortiere um, benenne neu. Die Struktur hier zu reparieren ist viel billiger als im fertigen Deck.
+Streiche schwache Folien, sortiere um, benenne neu. Die Struktur hier zu reparieren kostet viel weniger Aufwand als im fertigen Deck.
 
 **Erwartetes Ergebnis:** eine Gliederung, bei der schon die Überschriften der Reihe nach die Geschichte erzählen.
 
 ### Meilenstein 4: Den Entwurf erzeugen (5 Minuten)
 
-Gib dem Werkzeug deine überarbeitete Gliederung, kein vages Thema. Möglich sind KI-Funktionen in deiner Präsentationssoftware, spezielle Präsentationswerkzeuge oder der Export der Gliederung zum Import in Folien. Beruht dein Vortrag auf langen Quellen, fasse sie zuerst zusammen und prüfe sie mit unserer Anleitung zum [Zusammenfassen von Dokumenten mit KI](@guide:ai-summarize-documents); Werkzeuge, die auf deinen eigenen Quellen aufbauen, etwa Gemini Notebook (früher NotebookLM, siehe dessen [Hilfeseite](https://support.google.com/notebooklm/answer/16164461)), können beim Ordnen des Materials helfen. Studierende finden mehr unter [KI-Tools für Studenten](@guide:ai-tools-for-students).
+Gib dem Tool deine überarbeitete Gliederung, kein vages Thema. Möglich sind KI-Funktionen in deiner Präsentationssoftware, spezielle Präsentations-Tools oder der Export der Gliederung zum Import in Folien. Beruht dein Vortrag auf langen Quellen, fasse sie zuerst zusammen und prüfe sie mit unserer Anleitung zum [Zusammenfassen von Dokumenten mit KI](@guide:ai-summarize-documents); Tools, die auf deinen eigenen Quellen aufbauen, etwa Gemini Notebook (früher NotebookLM, siehe dessen [Hilfeseite](https://support.google.com/notebooklm/answer/16164461)), können beim Ordnen des Materials helfen. Studierende finden mehr unter [KI-Tools für Studenten](@guide:ai-tools-for-students).
 
 **Erwartetes Ergebnis:** ein grobes Deck mit einer Folie pro Gliederungszeile. Es wird ordentlich und austauschbar aussehen. Das ist normal.
 
@@ -85,7 +85,7 @@ Lies die Sprechernotizen laut vor, stoppe die Zeit für eine Folie und multipliz
 
 **Erwartetes Ergebnis:** ein Durchlauf mit Zeitmessung und drei vorbereitete Antworten.
 
-## Es hat nicht geklappt
+## Wenn es nicht geklappt hat
 
 | Was du siehst | Wahrscheinliche Ursache | Lösung |
 | --- | --- | --- |
@@ -96,7 +96,7 @@ Lies die Sprechernotizen laut vor, stoppe die Zeit für eine Folie und multipliz
 | Sprechernotizen lesen sich wie ein Aufsatz | Der Prompt verlangte ein Skript | Um 2-3 Sätze als Gedächtnisstütze bitten |
 | Der Word-Import ist schlecht | Schwache Word-Formatvorlagen oder zu große Datei | Überschriften-Formatvorlagen anwenden, Datei unter der genannten Grenze halten |
 
-## Unter der Haube: ein Folien-Spec-Prompt und welcher Weg passt
+## Zur Vertiefung: ein Prompt als Folienspezifikation und welcher Weg passt
 
 Eine Spezifikation schlägt ein Thema. Füge das nach deiner überarbeiteten Gliederung ein und ersetze die Teile in spitzen Klammern.
 
@@ -114,19 +114,19 @@ GLIEDERUNG: <einfügen>
 | Situation | Weg | Abwägung |
 | --- | --- | --- |
 | Du hast Copilot und eine Markenvorlage | In PowerPoint aus deiner Gliederung oder Word-Datei erzeugen | Schnell und markenkonform, bearbeiten musst du trotzdem; Verfügbarkeit hängt von der Lizenz ab |
-| Kein Copilot | Chat-Assistent für die Spezifikation, Folien von Hand bauen | Mehr Klicks, volle Kontrolle, funktioniert mit jedem kostenlosen Werkzeug |
+| Kein Copilot | Chat-Assistent für die Spezifikation, Folien von Hand bauen | Mehr Klicks, volle Kontrolle, funktioniert mit jedem kostenlosen Tool |
 | Vortrag auf Basis langer Quellen | Erst zusammenfassen und prüfen, dann spezifizieren | Langsamerer Start, deutlich weniger falsche Folien |
 | Heikler oder öffentlicher Vortrag | KI nur für die Gliederung, Folien schreibst du selbst | Am langsamsten, geringstes Risiko |
 
-KI-Entwürfe können erfundene Statistiken, veraltete Behauptungen oder fiktive Quellen enthalten, ein Problem, das wir unter [KI-Halluzinationen](@guide:hallucination) erklären. Behandle jede Zahl als ungeprüft, bis du sie am Original kontrolliert hast, und nenne die Quelle auf der Folie oder in den Notizen. Prüfe die Lizenz von Stock- oder erzeugten Bildern und vermeide realistische synthetische Bilder echter Personen. Im akademischen oder beruflichen Umfeld solltest du prüfen, ob Richtlinien verlangen, die KI-Hilfe zu erwähnen. Füge kein vertrauliches Material in ein Werkzeug ein, solange du dessen Datenschutzbedingungen nicht gelesen hast und deine Organisation es nicht erlaubt; siehe [KI sicher nutzen](@guide:safety).
+KI-Entwürfe können erfundene Statistiken, veraltete Behauptungen oder fiktive Quellen enthalten, ein Problem, das wir unter [KI-Halluzinationen](@guide:hallucination) erklären. Behandle jede Zahl als ungeprüft, bis du sie am Original kontrolliert hast, und nenne die Quelle auf der Folie oder in den Notizen. Prüfe die Lizenz von Stock- oder erzeugten Bildern und vermeide realistische synthetische Bilder echter Personen. Im akademischen oder beruflichen Umfeld solltest du prüfen, ob Richtlinien verlangen, die KI-Hilfe zu erwähnen. Füge kein vertrauliches Material in ein Tool ein, solange du dessen Datenschutzbedingungen nicht gelesen hast und deine Organisation es nicht erlaubt; siehe [KI sicher nutzen](@guide:safety).
 
-**Wann das NICHT gilt.** Besteht dein Deck hauptsächlich aus Screenshots oder Datentabellen oder ist es eine rechtliche oder finanzielle Präsentation mit strengem Wortlaut, baue es von Hand und nutze KI nur für Probefragen. Für einen fünfminütigen informellen Vortrag kann eine schlichte einseitige Gliederung jedes Deck schlagen.
+**Wann dieser Rat nicht gilt:** Besteht dein Deck hauptsächlich aus Screenshots oder Datentabellen oder ist es eine rechtliche oder finanzielle Präsentation mit strengem Wortlaut, baue es von Hand und nutze KI nur für Probefragen. Für einen fünfminütigen informellen Vortrag kann eine schlichte einseitige Gliederung jedes Deck schlagen.
 
 Damit die ganze Routine wiederholbar bleibt, lade unsere kostenlose [Checkliste für den KI-Workflow](@res:free-workflow) herunter und nutze sie für jeden Vortrag.
 
-## Das Wichtigste auf einen Blick
+## Das Wichtigste in Kürze
 
-- Schreibe Botschaft, Publikum und Zeitlimit auf, bevor du ein Werkzeug anfasst.
+- Schreibe Botschaft, Publikum und Zeitlimit auf, bevor du ein Tool anfasst.
 - Erzeuge zuerst eine klare Gliederung, bearbeite sie selbst und mach daraus dann Folien.
 - Fordere im Prompt kurze Überschriften, begrenzte Stichpunkte und „Quelle fehlt“ statt erfundener Fakten.
 - Prüfe auf aktuellen Hilfeseiten Funktionen, Dateitypen und Lizenzanforderungen.
@@ -145,11 +145,11 @@ Sie kann einen soliden ersten Entwurf liefern, aber Botschaft, Belege und Vortra
 
 ### Ist es kostenlos, Folien mit KI zu erstellen?
 
-Einige Werkzeuge bieten kostenlose Stufen oder Testphasen, andere verlangen einen kostenpflichtigen Tarif oder eine Lizenz. Preise und Limits ändern sich oft, prüfe also die aktuellen Seiten jedes Anbieters. Ein kostenloser Chat-Assistent kann dir trotzdem helfen, die Gliederung für jedes Folienwerkzeug zu erstellen.
+Einige Tools bieten kostenlose Stufen oder Testphasen, andere verlangen einen kostenpflichtigen Tarif oder eine Lizenz. Preise und Limits ändern sich oft, prüfe also die aktuellen Seiten jedes Anbieters. Ein kostenloser Chat-Assistent kann dir trotzdem helfen, die Gliederung für jedes Folien-Tool zu erstellen.
 
 ### Wie verhindere ich, dass KI-Folien generisch wirken?
 
-Gib dem Werkzeug deine eigene Gliederung, Beispiele und Tonlage und bearbeite dann den Entwurf: Text kürzen, Floskeln ersetzen, eigene Daten und Geschichten ergänzen. Auch das Design oder die Vorlage deiner Organisation hält das Deck einheitlich.
+Gib dem Tool deine eigene Gliederung, Beispiele und Tonlage und bearbeite dann den Entwurf: Text kürzen, Floskeln ersetzen, eigene Daten und Geschichten ergänzen. Auch das Design oder die Vorlage deiner Organisation hält das Deck einheitlich.
 
 ### Sind KI-generierte Präsentationen korrekt?
 

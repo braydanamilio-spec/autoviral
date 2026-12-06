@@ -28,12 +28,12 @@ Namen von Schaltflächen und Bildschirme ändern sich. Wo diese Seite und die Se
 
 ## Brauchst du überhaupt einen Schlüssel?
 
-Mit einem Schlüssel kann ein Programm ein Modell aufrufen. Du brauchst einen, um ein eigenes Skript auszuführen oder ein Werkzeug anzubinden, das danach fragt. Um in einer App oder auf einer Website zu chatten, brauchst du keinen. Ist dir die Idee neu, lies zuerst, [was eine API ist](@guide:what-is-api). Willst du Gemini nur im Chat ausprobieren, ist die [Gemini-Anleitung für Einsteiger](@guide:gemini-beginner-guide) der leichtere Start.
+Mit einem Schlüssel kann ein Programm ein Modell aufrufen. Du brauchst einen, um ein eigenes Skript auszuführen oder ein Tool anzubinden, das danach fragt. Um in einer App oder auf einer Website zu chatten, brauchst du keinen. Ist dir die Idee neu, lies zuerst, [was eine API ist](@guide:what-is-api). Willst du Gemini nur im Chat ausprobieren, ist die [Gemini-Anleitung für Einsteiger](@guide:gemini-beginner-guide) der leichtere Start.
 
 | Frage | Gemini API | Claude API |
 | --- | --- | --- |
 | Wo Schlüssel entstehen | Google AI Studio | Claude Console |
-| Variable, die die Werkzeuge lesen | `GEMINI_API_KEY` oder `GOOGLE_API_KEY` | `ANTHROPIC_API_KEY` |
+| Variable, die die Tools lesen | `GEMINI_API_KEY` oder `GOOGLE_API_KEY` | `ANTHROPIC_API_KEY` |
 | Abrechnung | Es gibt eine Gratisstufe; die bezahlte Stufe braucht eine Abrechnung | Getrennt von den Claude-Chat-Abos |
 | Einen Schlüssel begrenzen | Auf die Gemini API beschränken und nach Herkunft | Ablaufdatum und Workspace-Bereich |
 
@@ -64,11 +64,11 @@ Zu den Kosten: Laut der [Seite zur Abrechnung](https://aistudio.google.com/docs/
 4. Benenne den Schlüssel und wähle dann, wie lange er gilt, in wessen Namen er handelt und welchen Workspace er abdeckt.
 5. Kopiere ihn sofort. Die Console zeigt den vollständigen Schlüssel nur einmal. Verlierst du ihn, erstelle einen neuen.
 
-Laut der [Schlüssel-Referenz](https://platform.claude.com/docs/en/manage-claude/api-keys) lässt sich der Ablauf nach dem Erstellen nicht mehr ändern. Für ein Wochenendexperiment wählst du eine kurze Laufzeit. Bei etwas, das unbeaufsichtigt läuft, entscheide, wer den Schlüssel austauscht, bevor du „kein Ablauf“ wählst. Dieselbe Referenz empfiehlt einen persönlichen Schlüssel für ein Werkzeug, das nur du ausführst, und einen Dienstkonto-Schlüssel für geteilte oder unbeaufsichtigte Arbeit.
+Laut der [Schlüssel-Referenz](https://platform.claude.com/docs/en/manage-claude/api-keys) lässt sich der Ablauf nach dem Erstellen nicht mehr ändern. Für ein Wochenendexperiment wählst du eine kurze Laufzeit. Bei etwas, das unbeaufsichtigt läuft, entscheide, wer den Schlüssel austauscht, bevor du „kein Ablauf“ wählst. Dieselbe Referenz empfiehlt einen persönlichen Schlüssel für ein Tool, das nur du ausführst, und einen Dienstkonto-Schlüssel für geteilte oder unbeaufsichtigte Arbeit.
 
 Fehlt die Schaltfläche Create key oder ist sie ausgegraut, erlaubt deine Rolle sie vielleicht nicht, oder ein Administrator der Organisation hat das Erstellen von Schlüsseln abgeschaltet. Frag ihn. Leih dir nicht den Schlüssel eines Kollegen.
 
-Vielleicht brauchst du auch gar keinen langlebigen Schlüssel. [Anthropics Seite zur Authentifizierung](https://platform.claude.com/docs/en/manage-claude/authentication) sagt, dass du dich auf deinem eigenen Computer mit dem Kommandozeilenwerkzeug anmelden kannst, statt einen Schlüssel zu erstellen. Beachte, dass ein gesetzter `ANTHROPIC_API_KEY` Vorrang vor dieser Anmeldung hat.
+Vielleicht brauchst du auch gar keinen langlebigen Schlüssel. [Anthropics Seite zur Authentifizierung](https://platform.claude.com/docs/en/manage-claude/authentication) sagt, dass du dich auf deinem eigenen Computer mit dem Kommandozeilen-Tool anmelden kannst, statt einen Schlüssel zu erstellen. Beachte, dass ein gesetzter `ANTHROPIC_API_KEY` Vorrang vor dieser Anmeldung hat.
 
 ## Den Schlüssel an dein Programm übergeben
 
@@ -109,7 +109,7 @@ Bei wiederholten Antworten „zu viele Anfragen“ sieh dir [429-Rate-Limits und
 
 **Ein Schlüssel pro Zweck.** Getrennte Schlüssel für Tests und für alles Echte erlauben dir, einen abzuschalten, ohne den anderen zu beeinträchtigen. Anthropics [Artikel zu bewährten Verfahren](https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure) empfiehlt das, zusammen mit einem Blick auf die Nutzungs- und Protokollseiten.
 
-**Werkzeuge von Drittanbietern.** Wer einen Schlüssel in die Website oder App eines anderen einfügt, ermöglicht diesem, auf dem eigenen Konto Geld auszugeben. Anthropic rät, das nur zu tun, wenn du dem Entwickler vertraust. Angebote von Fremden für kostenlose oder billige Schlüssel sind ein Grund, wegzugehen.
+**Tools von Drittanbietern.** Wer einen Schlüssel in die Website oder App eines anderen einfügt, ermöglicht diesem, auf dem eigenen Konto Geld auszugeben. Anthropic rät, das nur zu tun, wenn du dem Entwickler vertraust. Angebote von Fremden für kostenlose oder billige Schlüssel sind ein Grund, wegzugehen.
 
 **Nie einen Schlüssel in einer App ausliefern.** Googles Anleitung sagt, Schlüssel nicht fest in Web- oder Mobil-Apps einzubauen. Setze deinen eigenen Server zwischen App und Anbieter.
 

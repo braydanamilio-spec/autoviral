@@ -43,7 +43,7 @@ F3  Ist die Eingabe lang (ganzer Bericht, Vertrag oder viele Seiten)?
  |- JA   -> Modell mit genug Kontext wählen; Blatt B oder C. An der Quelle prüfen.
  '- NEIN -> F4
 
-F4  Läuft die Aufgabe hunderte oder tausende Male (klassifizieren, taggen, extrahieren)?
+F4  Läuft die Aufgabe Hunderte oder Tausende Male (klassifizieren, taggen, extrahieren)?
  |- JA   -> Blatt A (schnell, günstig) + klare Labelliste + Test an einer Stichprobe
  '- NEIN -> F5
 
@@ -56,7 +56,7 @@ F5  Brauchst du Websuche, Dateien, Bilder, Tabellen oder Codeausführung?
 
 ### F1: Sensibilität zuerst
 
-Qualitätstests sind vergeudet, wenn Kontotyp oder Datenbedingungen das Werkzeug ausschließen, kläre das also vor allem anderen. Unsere [Datenschutz-Checkliste](@guide:ai-privacy-checklist) und der [Sicherheitsleitfaden](@guide:safety) zeigen, worauf du achten solltest. Kannst du die Bedingungen nicht bestätigen, entferne die sensiblen Details oder nutze ein anderes, zugelassenes Werkzeug.
+Qualitätstests sind vergeudet, wenn Kontotyp oder Datenbedingungen das Tool ausschließen, kläre das also vor allem anderen. Unsere [Datenschutz-Checkliste](@guide:ai-privacy-checklist) und der [Sicherheitsleitfaden](@guide:safety) zeigen, worauf du achten solltest. Kannst du die Bedingungen nicht bestätigen, entferne die sensiblen Details oder nutze ein anderes, zugelassenes Tool.
 
 ### F2: Die erwarteten Kosten eines Fehlers
 
@@ -86,7 +86,7 @@ Die meisten Anbieter haben ungefähr drei Stufen. Die Bezeichnungen unterscheide
 
 Die praktische Regel: **in der Mitte beginnen, nach unten gehen, wenn das mehr ist als nötig, und nur nach oben, wenn die Ergebnisse in deinem Test nicht reichen.** Ein Aufstieg sollte eine Antwort auf Belege sein, nicht auf Hype.
 
-Wo gängige Aufgaben meist landen: Einen Absatz freundlicher umformulieren ist A oder B. Einen langen Bericht zusammenfassen ist B oder C mit Prüfung. Ein Skript debuggen ist B oder C, idealerweise mit Codeausführung oder Editor-Integration (für einen Vergleich beim Programmieren siehe [ChatGPT oder Claude zum Programmieren](@guide:chatgpt-vs-claude-coding)). Alltagsfragen und Lernen passen zu einem kostenlosen Assistenten, und unser [Gemini-Leitfaden für Einsteiger](@guide:gemini-beginner-guide) zeigt eine Möglichkeit, ein Gratiskonto zu erkunden. Hunderte Supportnachrichten klassifizieren ist A mit klarer Labelliste. Für einen direkten Vergleich der großen Assistenten lies unseren [Vergleich ChatGPT, Claude, Gemini](@guide:compare), und für den breiteren Werkzeugkasten gibt es Übersichten zu den besten kostenlosen KI-Tools.
+Wo gängige Aufgaben meist landen: Einen Absatz freundlicher umformulieren ist A oder B. Einen langen Bericht zusammenfassen ist B oder C mit Prüfung. Ein Skript debuggen ist B oder C, idealerweise mit Codeausführung oder Editor-Integration (für einen Vergleich beim Programmieren siehe [ChatGPT oder Claude zum Programmieren](@guide:chatgpt-vs-claude-coding)). Alltagsfragen und Lernen passen zu einem kostenlosen Assistenten, und unser [Gemini-Leitfaden für Einsteiger](@guide:gemini-beginner-guide) zeigt eine Möglichkeit, ein Gratiskonto zu erkunden. Hunderte Supportnachrichten klassifizieren ist A mit klarer Labelliste. Für einen direkten Vergleich der großen Assistenten lies unseren [Vergleich ChatGPT, Claude, Gemini](@guide:compare), und für die breitere Tool-Auswahl gibt es Übersichten zu den besten kostenlosen KI-Tools.
 
 ## Teste, bevor du dich festlegst
 
@@ -105,13 +105,13 @@ Bewerte die Ergebnisse selbst oder prüfe wenigstens Stichproben, statt ein Mode
 
 ### Kosten mit offengelegten Annahmen schätzen
 
-Bei einer API oder jedem Tarif nach Verbrauch betragen die Monatskosten ungefähr Anfragen x (Eingabetokens x Eingabepreis + Ausgabetokens x Ausgabepreis). Die Preise unten sind **hypothetische Platzhalter**, keine echten Preise irgendeines Anbieters. Ersetze sie durch die Zahlen der aktuellen Preisseite.
+Bei einer API oder jedem Tarif nach Verbrauch betragen die Monatskosten ungefähr Anfragen x (Eingabe-Tokens x Eingabepreis + Ausgabe-Tokens x Ausgabepreis). Die Preise unten sind **hypothetische Platzhalter**, keine echten Preise irgendeines Anbieters. Ersetze sie durch die Zahlen der aktuellen Preisseite.
 
 | | Stufe A (Platzhalter) | Stufe B (Platzhalter) |
 | --- | --- | --- |
 | Eingabepreis je Million Tokens | 1 | 5 |
 | Ausgabepreis je Million Tokens | 4 | 20 |
-| Arbeitslast: 10.000 Anfragen, je 2.000 Eingabe- und 500 Ausgabetokens (20 Mio. rein, 5 Mio. raus) | 20 + 20 = 40 pro Monat | 100 + 100 = 200 pro Monat |
+| Arbeitslast: 10.000 Anfragen, je 2.000 Eingabe-Tokens und 500 Ausgabe-Tokens (20 Mio. rein, 5 Mio. raus) | 20 + 20 = 40 pro Monat | 100 + 100 = 200 pro Monat |
 
 Der Abstand beträgt 160 im Monat. Steige nur auf, wenn die besseren Ergebnisse mehr wert sind als das. Wenn sich dieselben langen Anweisungen in jeder Anfrage wiederholen, kann [Prompt Caching](@guide:caching) diese Rechnung verändern.
 
@@ -133,7 +133,7 @@ Verwende in jeder Zeile denselben Prompt. Jeder Verstoß gegen die Muss-Regel di
 - **Abkündigungen ignorieren:** Anbieter nehmen ältere Versionen nach veröffentlichten Zeitplänen außer Betrieb (siehe [Anthropics Seite zu Abkündigungen](https://platform.claude.com/docs/en/about-claude/model-deprecations)), lege also in Automatisierungen eine Version fest und trage eine Prüfung in den Kalender ein.
 - **Datenrichtlinie zuletzt:** Deshalb steht F1 ganz oben im Baum.
 
-### Wann das NICHT gilt
+### Wann dieser Rat nicht gilt
 
 Wenn deine Assistenten-App das Modell für dich wählt oder dein Arbeitgeber eines vorschreibt, kannst du keine Stufe wählen, und der nützliche Teil ist der Test: Lerne, was das Modell schlecht kann, und gleiche es im Prompt aus. Die Preise in diesem Artikel sind absichtlich keine echten Zahlen, prüfe also immer die Seiten der Anbieter.
 

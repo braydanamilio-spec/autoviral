@@ -6,7 +6,7 @@ date: 2026-11-18
 order: 1
 resource: tokens
 related: context, caching, prompts
-value: Adds a verified token-counting snippet, a worked cost calculation for growing chats, and a failure-mode list with primary-source links.
+value: Ergänzt ein geprüftes Skript zum Token-Zählen, eine durchgerechnete Kostenrechnung für wachsende Chats und eine Liste typischer Fehlerbilder mit Links zu Primärquellen.
 verified: 2026-12-02
 format: myth-fact
 opening: generic-you-situation
@@ -20,9 +20,9 @@ Ein Token ist ein kleines Textstück, das ein Modell liest und schreibt. Zerlegt
 
 ### Irrtum 1: „Ein Token ist ein Wort“
 
-**Was stimmt.** Kurze, häufige Wörter sind oft ein einziges Token. Lange Wörter, seltene Namen, Zahlen und Satzzeichen brauchen dagegen mehrere. Als Faustregel für normalen englischen Text nennt OpenAI etwa vier Zeichen oder rund drei Viertel eines Wortes pro Token.
+**Was stimmt:** Kurze, häufige Wörter sind oft ein einziges Token. Lange Wörter, seltene Namen, Zahlen und Satzzeichen brauchen dagegen mehrere. Als Faustregel für normalen englischen Text nennt OpenAI etwa vier Zeichen oder rund drei Viertel eines Wortes pro Token.
 
-**Beleg.** Die Hilfeseite [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) nennt die Regel und weist darauf hin, dass die Zahlen schwanken. Nimm sie nur für Überschlagsrechnungen:
+**Beleg:** Die Hilfeseite [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) nennt die Regel und weist darauf hin, dass die Zahlen schwanken. Nimm sie nur für Überschlagsrechnungen:
 
 | Text | Grobe Größe in Tokens |
 | --- | --- |
@@ -35,33 +35,33 @@ Die Werte gelten für Englisch. Bei deutschem Text rechne mit mehr, wie Irrtum 5
 
 ### Irrtum 2: „Tokens sind nur das, was ich tippe“
 
-**Was stimmt.** Mitgezählt werden Systemanweisungen, frühere Nachrichten, angehängte Dateien, Ergebnisse von Werkzeugen und die Antwort selbst. Die meisten APIs rechnen Eingabe und Ausgabe getrennt ab, und die Ausgabe kostet pro Token meist mehr.
+**Was stimmt:** Mitgezählt werden Systemanweisungen, frühere Nachrichten, angehängte Dateien, Ergebnisse von Werkzeugen und die Antwort selbst. Die meisten APIs rechnen Eingabe und Ausgabe getrennt ab, und die Ausgabe kostet pro Token meist mehr.
 
-**Beleg.** Die Dokumentation von Anthropic zu [Context Windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) listet auf, was das Fenster füllt. Die Preisseite deines Anbieters zeigt getrennte Sätze für Ein- und Ausgabe. Deshalb ist das [Kontextfenster](@guide:context) schneller voll, als man denkt.
+**Beleg:** Die Dokumentation von Anthropic zum [Kontextfenster](https://platform.claude.com/docs/en/build-with-claude/context-windows) listet auf, was das Fenster füllt. Die Preisseite deines Anbieters zeigt getrennte Sätze für Ein- und Ausgabe. Deshalb ist das [Kontextfenster](@guide:context) schneller voll, als man denkt.
 
 ### Irrtum 3: „Eine kurze Antwort heißt eine kleine Rechnung“
 
-**Was stimmt.** Manche Modelle verbrauchen vor der Antwort zusätzliche Tokens für internes Nachdenken. Diese „Thinking“-Tokens können auf die Ausgabe und auf das Fenster angerechnet werden. Hinter einer zweizeiligen Antwort kann also viel unsichtbare Arbeit stecken.
+**Was stimmt:** Manche Modelle verbrauchen vor der Antwort zusätzliche Tokens für internes Nachdenken. Diese „Thinking“-Tokens können auf die Ausgabe und auf das Fenster angerechnet werden. Hinter einer zweizeiligen Antwort kann also viel unsichtbare Arbeit stecken.
 
-**Beleg.** Die oben verlinkte Anthropic-Seite beschreibt, wie Thinking-Tokens beim Fenster behandelt werden. Die Abrechnung unterscheidet sich je nach Anbieter und Modell. Lies deshalb die Preishinweise des Modells, das du nutzt, statt etwas zu unterstellen.
+**Beleg:** Die oben verlinkte Anthropic-Seite beschreibt, wie Thinking-Tokens beim Fenster behandelt werden. Die Abrechnung unterscheidet sich je nach Anbieter und Modell. Lies deshalb die Preishinweise des Modells, das du nutzt, statt etwas zu unterstellen.
 
 ### Irrtum 4: „Alle Anbieter zählen gleich“
 
-**Was stimmt.** Jede Modellfamilie hat einen eigenen Tokenizer mit eigenem Vokabular, derselbe Text ergibt also unterschiedliche Zahlen. Auch zwischen Generationen derselben Familie kann sich das Vokabular ändern.
+**Was stimmt:** Jede Modellfamilie hat einen eigenen Tokenizer mit eigenem Vokabular, derselbe Text ergibt also unterschiedliche Zahlen. Auch zwischen Generationen derselben Familie kann sich das Vokabular ändern.
 
-**Beleg.** Anthropic erklärt das Zählen für Claude in der [Dokumentation zum Token-Zählen](https://platform.claude.com/docs/en/build-with-claude/token-counting). OpenAIs Open-Source-Bibliothek [tiktoken](https://github.com/openai/tiktoken) deckt die OpenAI-Kodierungen ab, und Google beschreibt [Gemini-Tokens](https://aistudio.google.com/docs/tokens) separat. Laut Anthropic nutzen Claude 4.7 und neuere Modelle einen neuen Tokenizer, der für denselben Text grob 30 Prozent mehr Tokens erzeugt. Eine alte Schätzung kann nach einem Modellwechsel also falsch sein.
+**Beleg:** Anthropic erklärt das Zählen für Claude in der [Dokumentation zum Token-Zählen](https://platform.claude.com/docs/en/build-with-claude/token-counting). OpenAIs Open-Source-Bibliothek [tiktoken](https://github.com/openai/tiktoken) deckt die OpenAI-Kodierungen ab, und Google beschreibt [Gemini-Tokens](https://aistudio.google.com/docs/tokens) separat. Laut Anthropic nutzen Claude 4.7 und neuere Modelle einen neuen Tokenizer, der für denselben Text grob 30 % mehr Tokens erzeugt. Eine alte Schätzung kann nach einem Modellwechsel also falsch sein.
 
 ### Irrtum 5: „Deutsch und Code kosten genauso viel wie Englisch“
 
-**Was stimmt.** Tokenizer entstehen aus riesigen Textsammlungen, in denen meist Englisch überwiegt. Deutsche Wörter zerfallen deshalb häufiger in mehrere Teile, vor allem die langen Komposita. Ein Wort wie „Donaudampfschifffahrtsgesellschaft“ wird in viele Stücke zerlegt, und auch Umlaute und das „ß“ können zusätzliche Tokens kosten. Code und eingerücktes JSON verteuern sich durch Einrückung, Klammern, Anführungszeichen und lange Namen. Einen Faktor, dem du blind trauen könntest, gibt es nicht.
+**Was stimmt:** Tokenizer entstehen aus riesigen Textsammlungen, in denen meist Englisch überwiegt. Deutsche Wörter zerfallen deshalb häufiger in mehrere Teile, vor allem die langen Komposita. Ein Wort wie „Donaudampfschifffahrtsgesellschaft“ wird in viele Stücke zerlegt, und auch Umlaute und das „ß“ können zusätzliche Tokens kosten. Code und eingerücktes JSON verteuern sich durch Einrückung, Klammern, Anführungszeichen und lange Namen. Einen Faktor, dem du blind trauen könntest, gibt es nicht.
 
-**Beleg.** Die OpenAI-Hilfeseite oben vermerkt, dass die Zahlen je nach Sprache variieren. Eine eigene Messreihe haben wir hier nicht gefahren. Die sichere Gewohnheit lautet: den eigenen Text messen (nächster Abschnitt).
+**Beleg:** Die OpenAI-Hilfeseite oben vermerkt, dass die Zahlen je nach Sprache variieren. Eine eigene Messreihe haben wir hier nicht gefahren. Die sichere Gewohnheit lautet: den eigenen Text messen (nächster Abschnitt).
 
 ### Irrtum 6: „Die Token-Zahl ist exakt“
 
-**Was stimmt.** Zähler sind sehr nützlich, taugen aber nicht als Garantie für die Abrechnung. Anthropic bezeichnet die eigene Zählung als Schätzung, die tatsächliche Zahl kann leicht abweichen.
+**Was stimmt:** Zähler sind sehr nützlich, taugen aber nicht als Garantie für die Abrechnung. Anthropic bezeichnet die eigene Zählung als Schätzung, die tatsächliche Zahl kann leicht abweichen.
 
-**Beleg.** Die Seite zum [Token-Zählen bei Anthropic](https://platform.claude.com/docs/en/build-with-claude/token-counting) sagt das ausdrücklich. Plane mit dem Zähler und verlass dich im Betrieb auf die Verbrauchsangaben, die jede Antwort mitliefert.
+**Beleg:** Die Seite zum [Token-Zählen bei Anthropic](https://platform.claude.com/docs/en/build-with-claude/token-counting) sagt das ausdrücklich. Plane mit dem Zähler und verlass dich im Betrieb auf die Verbrauchsangaben, die jede Antwort mitliefert.
 
 ## In fünf Minuten selbst nachmessen
 
@@ -101,9 +101,9 @@ Stellst du im selben Chat eine Folgefrage, schicken viele Apps den gesamten bish
 - Ein zu niedriges Ausgabelimit, das die Antwort mitten im Satz abschneidet.
 - Eine alte Schätzung, die nach einem Tokenizer-Wechsel des Anbieters weiterverwendet wird.
 
-**Wann das nicht zutrifft.** Wenn du nur eine Flatrate-Chat-App nutzt und nie an Limits stößt, lohnt sich das Zählen nicht. Auch die Vier-Zeichen-Regel ist auf Englisch zugeschnitten. Für andere Sprachen gilt: messen.
+**Wann dieser Rat nicht gilt:** Wenn du nur eine Flatrate-Chat-App nutzt und nie an Limits stößt, lohnt sich das Zählen nicht. Auch die Vier-Zeichen-Regel ist auf Englisch zugeschnitten. Für andere Sprachen gilt: messen.
 
-## Das Wichtigste auf einen Blick
+## Das Wichtigste in Kürze
 
 - Ein Token ist ein Textstück, im Englischen grob vier Zeichen, nie exakt ein Wort.
 - Eingabe und Ausgabe werden beide gezählt und in der Regel beide berechnet.
@@ -112,7 +112,9 @@ Stellst du im selben Chat eine Folgefrage, schicken viele Apps den gesamten bish
 
 Eine Seite zum Aufhängen gefällig? Lade dir das kostenlose [Token-Spickzettel-PDF](@res:tokens) weiter unten herunter und leg es neben die Tastatur.
 
-**Quellen (geprüft am 2026-12-02)**
+## Quellen
+
+Zuletzt geprüft: 2026-12-02.
 
 - [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
 - [OpenAI tiktoken auf GitHub](https://github.com/openai/tiktoken)

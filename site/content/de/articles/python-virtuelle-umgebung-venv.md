@@ -76,7 +76,7 @@ python -m pip install requests
 
 In der alten Eingabeaufforderung führst du `.venv\Scripts\activate.bat` aus. Mit der fish-Shell nutzt du `source .venv/bin/activate.fish`. `requests` ist nur ein Beispielpaket, und seine Installation braucht eine Netzwerkverbindung.
 
-Verweigert PowerShell die Ausführung des Aktivierungsskripts, weist die Python-Dokumentation darauf hin, dass du es für deinen Benutzer erlauben musst:
+Verweigert PowerShell die Ausführung des Aktivierungsskripts, weist die Python-Dokumentation darauf hin, dass du es für dein Benutzerkonto erlauben musst:
 
 ```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
@@ -229,4 +229,4 @@ Nein. Es baut auf einem Python auf, das du schon hast. Für eine andere Version 
 
 ### Macht eine virtuelle Umgebung ein unbekanntes Skript sicher?
 
-Nein. Sie trennt nur Pakete. Das Skript und jedes installierte Paket laufen mit den Rechten deines Benutzers.
+Nein. Sie trennt nur Pakete. Das Skript und jedes installierte Paket laufen mit den Rechten deines Benutzerkontos.

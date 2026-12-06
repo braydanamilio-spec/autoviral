@@ -23,7 +23,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Allein durch Hinsehen kannst du nicht zuverlässig sagen, ob ein Bild KI-generiert ist. Am nützlichsten ist es, vier Prüfungen zu kombinieren, in dieser Reihenfolge: **herausfinden, woher das Bild stammt**, **Herkunftsdaten in der Datei lesen**, **einen Wasserzeichen-Detektor befragen, der das wahrscheinliche Werkzeug abdeckt**, und erst dann **nach sichtbaren Fehlern suchen**. Ein positives Ergebnis aus einem vertrauenswürdigen Signal kann dir etwas sagen. Ein negatives Ergebnis beweist fast nie, dass das Bild echt ist.
+Allein durch Hinsehen kannst du nicht zuverlässig sagen, ob ein Bild KI-generiert ist. Am nützlichsten ist es, vier Prüfungen zu kombinieren, in dieser Reihenfolge: **herausfinden, woher das Bild stammt**, **Herkunftsdaten in der Datei lesen**, **einen Wasserzeichen-Detektor befragen, der das wahrscheinliche Tool abdeckt**, und erst dann **nach sichtbaren Fehlern suchen**. Ein positives Ergebnis aus einem vertrauenswürdigen Signal kann dir etwas sagen. Ein negatives Ergebnis beweist fast nie, dass das Bild echt ist.
 
 Die ehrliche Antwort auf „Ist das KI?“ lautet daher oft „Ich kann es nicht sagen“. Auch das ist nützlich: Soll ein Bild dich zum Zahlen, Teilen oder in Panik bringen, ist die fehlende Bestätigung Grund genug zu warten.
 
@@ -54,7 +54,7 @@ Manche Kameras, Editoren und Generatoren hängen **Content Credentials** an, die
 Dasselbe Dokument ist bei den Grenzen deutlich:
 
 - Herkunft allein kann nicht sagen, ob der Inhalt wahr oder korrekt ist.
-- Die Historie kann unvollständig sein, etwa nach der Bearbeitung in einem Werkzeug, das sie nicht festhält.
+- Die Historie kann unvollständig sein, etwa nach der Bearbeitung in einem Tool, das sie nicht festhält.
 - Credentials sind optional, ihr Fehlen macht ein Bild also nicht unglaubwürdig.
 
 Die [C2PA-FAQ](https://c2pa.org/faqs/) sagt außerdem, dass die Daten von der Datei getrennt werden können. Unsichtbare Wasserzeichen oder Fingerabdrücke können helfen, sie wiederzufinden, aber darauf solltest du nicht bei jedem Bild zählen.
@@ -108,7 +108,7 @@ demo-credentials: mentions c2pa
 demo-stripped: no marker found (this proves nothing)
 ```
 
-Sei genau damit, was ein Treffer ist. Das Skript **prüft keine Signatur**. Es stellt nur fest, dass bestimmte Buchstabenfolgen irgendwo in der Datei vorkommen. Jeder kann diese Buchstaben in eine Datei schreiben, und komprimierte oder anderswo gespeicherte Daten werden übersehen. Sieh einen Treffer als Anlass, die Credentials mit einem richtigen Prüfwerkzeug anzusehen.
+Sei genau damit, was ein Treffer ist. Das Skript **prüft keine Signatur**. Es stellt nur fest, dass bestimmte Buchstabenfolgen irgendwo in der Datei vorkommen. Jeder kann diese Buchstaben in eine Datei schreiben, und komprimierte oder anderswo gespeicherte Daten werden übersehen. Sieh einen Treffer als Anlass, die Credentials mit einem richtigen Prüf-Tool anzusehen.
 
 Arbeite möglichst mit der Originaldatei. Ein Screenshot ist ein neues Bild des Bildschirms, erwarte also nicht, dass er die Metadaten der Originaldatei trägt. Bitte den Absender um die Datei selbst.
 
@@ -116,7 +116,7 @@ Arbeite möglichst mit der Originaldatei. Ein Screenshot ist ein neues Bild des 
 
 Google bettet in Inhalte seiner KI-Modelle ein unsichtbares Wasserzeichen namens SynthID ein, und die Gemini-App kann danach suchen. Laut [Googles Hilfeseite](https://support.google.com/gemini/answer/16722517):
 
-- Die Wasserzeichenprüfung erkennt nur Inhalte, die mit Googles KI-Werkzeugen erstellt wurden.
+- Die Wasserzeichenprüfung erkennt nur Inhalte, die mit Googles KI-Tools erstellt wurden.
 - Wird SynthID nicht erkannt, kann das Bild trotzdem von einem anderen KI-System stammen.
 - Ein Ergebnis kann uneindeutig sein, etwa wenn zu wenig Detail für ein Wasserzeichen vorhanden ist oder eine Bearbeitung sehr klein war.
 - Gemini kann auch Content Credentials ab Version 2.2 von aufgeführten Produkten lesen; extern gespeicherte Metadaten werden nicht unterstützt.
@@ -155,16 +155,15 @@ Die richtige Schlussfolgerung ist **unbestätigt**. Teile es nicht. Du musst nic
 
 Ein gefälschtes Bild ist oft ein Teil eines Betrugs: ein „Verwandter“ im Krankenhaus, ein „Paket“ mit Schadensfoto, das Profil einer Person, die du nie getroffen hast. Hör in solchen Fällen auf, Pixel zu analysieren, und überprüfe die Person über einen Weg, dem du bereits vertraust. Der Ratgeber zu Betrugsanrufen mit KI-Stimmen und Deepfakes erklärt, wie du das mit deiner Familie einrichtest.
 
-Für den Alltag mit KI-Werkzeugen sind der [Ratgeber zur sicheren KI-Nutzung](@guide:safety) und die druckbare [Checkliste für sichere KI-Nutzung](@res:safety) gute Begleiter. Veröffentlichst du selbst Bilder, sag dazu, wenn KI sie erstellt oder verändert hat; unsere [Kennzeichnung von KI-Inhalten](@page:ai) zeigt eine Möglichkeit.
+Für den Alltag mit KI-Tools sind der [Ratgeber zur sicheren KI-Nutzung](@guide:safety) und die druckbare [Checkliste für sichere KI-Nutzung](@res:safety) gute Begleiter. Veröffentlichst du selbst Bilder, sag dazu, wenn KI sie erstellt oder verändert hat; unsere [Kennzeichnung von KI-Inhalten](@page:ai) zeigt eine Möglichkeit.
 
 ## Zur Vertiefung: Signaturprüfung gegen Schätzung
 
-Zwei Arten von Werkzeugen werden leicht verwechselt. Ein **Herkunftsprüfer** kontrolliert eine Signatur: Wurde dieser Nachweis signiert, und passt er noch zur Datei? Ein **Detektor** schätzt etwas aus dem Inhalt oder sucht nach einer versteckten Markierung. Der erste kann beim Nachweis sehr sicher sein und zugleich nichts über Dateien ohne Nachweis sagen. Der zweite kann auch Dateien ohne Metadaten abdecken, aber nur so weit, wie seine Methode reicht.
+Zwei Arten von Tools werden leicht verwechselt. Ein **Herkunftsprüfer** kontrolliert eine Signatur: Wurde dieser Nachweis signiert, und passt er noch zur Datei? Ein **Detektor** schätzt etwas aus dem Inhalt oder sucht nach einer versteckten Markierung. Der erste kann beim Nachweis sehr sicher sein und zugleich nichts über Dateien ohne Nachweis sagen. Der zweite kann auch Dateien ohne Metadaten abdecken, aber nur so weit, wie seine Methode reicht.
 
 Selbst eine gültige Signatur lässt eine Frage offen: Vertraust du dem Unterzeichner, und was genau hat er behauptet? Der C2PA-Explainer schreibt einem Unterzeichner nur bestimmte aufgeführte Aussagen zu und sagt, dass Identität von der Kernspezifikation allein nicht abgedeckt wird. Lies, was der Nachweis sagt, statt beim Abzeichen stehen zu bleiben.
 
-## Das Wichtigste
-
+## Das Wichtigste in Kürze
 - Beginne bei der Quelle, nicht bei den Pixeln.
 - Ein Treffer kann informieren; kein Treffer beweist sehr wenig.
 - Wisse, welche Generatoren ein Detektor abdeckt.
@@ -172,7 +171,7 @@ Selbst eine gültige Signatur lässt eine Frage offen: Vertraust du dem Unterzei
 
 ## Häufige Fragen
 
-### Kann irgendein Werkzeug sicher sagen, dass ein Foto echt ist?
+### Kann irgendein Tool sicher sagen, dass ein Foto echt ist?
 
 Nicht aus dem Fehlen von Signalen. Ein gültiger Herkunftsnachweis eines Unterzeichners, dem du vertraust, kann stützen, woher eine Datei stammt. Er beweist trotzdem nicht, dass die Szene das bedeutet, was die Bildunterschrift behauptet.
 

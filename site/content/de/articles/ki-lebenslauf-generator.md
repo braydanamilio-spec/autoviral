@@ -27,11 +27,11 @@ Schreib meinen Lebenslauf neu. Mach ihn großartig.
 
 Dieser einzeilige Prompt ist der häufigste erste Fehler, und er erklärt die meisten anderen. Ein Modell ohne Fakten und ohne Regeln schreibt die am besten klingende Person, die es sich ausmalen kann, und diese Person hat vielleicht „ein Team von zwölf Personen geleitet“ und „Kubernetes gemeistert“, obwohl du weder das eine noch das andere getan hast. Ein **KI-Lebenslauf-Generator** ist keine Wahrheitsmaschine. Er ist ein Lektor, der aus allem, was du ihm gibst, flüssigen Text vorhersagt.
 
-Diese Seite ist als Liste von Fehlern aufgebaut, die Menschen machen, jeweils mit dem, was passiert, warum es passiert und wie man es behebt. Behebe sie der Reihe nach, und du erhältst einen Lebenslauf, den sowohl ein Recruiter als auch ein Screening-Tool lesen kann und den du im Vorstellungsgespräch Zeile für Zeile verteidigen kannst. Der Rat gilt unabhängig davon, ob du Lebenslauf oder CV sagst und ob du einen kostenlosen Chatbot oder einen spezialisierten Generator nutzt.
+Diese Seite ist als Liste von Fehlern aufgebaut, die Menschen machen, jeweils mit dem, was passiert, warum es passiert und wie man es behebt. Gehe sie der Reihe nach durch, und du erhältst einen Lebenslauf, den sowohl ein Recruiter als auch ein Screening-Tool lesen kann und den du im Vorstellungsgespräch Zeile für Zeile verteidigen kannst. Der Rat gilt unabhängig davon, ob du Lebenslauf oder CV sagst und ob du einen kostenlosen Chatbot oder einen spezialisierten Generator nutzt.
 
 ## Wo ein KI-Lebenslauf-Generator hilft und wo er schadet
 
-Die meisten Tools, von allgemeinen Chatbots wie ChatGPT, Claude und Gemini bis zu spezialisierten Seiten mit Vorlagen und Download-Knopf, tun unter der Haube dasselbe. Sie setzen Text fort. Dadurch sind sie gut darin, lange Sätze zu straffen, eine Aufgabenliste in Erfolgsformulierungen zu verwandeln, deine Wortwahl an eine Stellenanzeige anzugleichen und Unstimmigkeiten zu finden. 
+Die meisten Tools, von allgemeinen Chatbots wie ChatGPT, Claude und Gemini bis zu spezialisierten Seiten mit Vorlagen und Download-Knopf, tun unter der Haube dasselbe. Sie setzen Text fort. Dadurch sind sie gut darin, lange Sätze zu straffen, eine Aufgabenliste in Erfolgsformulierungen zu verwandeln, deine Wortwahl an eine Stellenanzeige anzugleichen und Unstimmigkeiten zu finden.
 
 Riskant macht sie, dass sie Zahlen, Titel und Tools erfinden, Lücken im Werdegang mit falschen Daten glätten und die Standardfloskeln wiederverwenden, die alle anderen Bewerber auch verwenden.
 
@@ -104,7 +104,7 @@ Weitere gängige Empfehlungen, die diese Seite nicht unbedingt abdeckt, sind ein
 **Warum:** Spezialisierte Generatoren sind schnell gestartet, und die Datenschutzseite wird leicht übersprungen.
 **Lösung:** Lies die Richtlinie, lass in der Entwurfsphase Angaben weg, die du nicht brauchst, und sieh dir unsere Anleitung an, wie du [KI sicher nutzt](@guide:safety).
 
-Zur Fairness: Arbeitgeber setzen zunehmend automatisierte Werkzeuge ein, um Bewerbungen zu sortieren. Das britische Information Commissioner's Office veröffentlicht [Hinweise zur automatisierten Entscheidungsfindung im Recruiting](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/recruitment-and-selection/automated-decision-making-and-profiling-for-recruitment-and-selection) (die Seite merkt an, dass sie nach einer Gesetzesänderung von 2025 überprüft wird, prüfe also ihren Stand), und die britische Regierung hat [Responsible AI in Recruitment](https://www.gov.uk/government/publications/responsible-ai-in-recruitment-guide/responsible-ai-in-recruitment) veröffentlicht, das Verzerrungsrisiken behandelt. Die Regeln unterscheiden sich von Land zu Land, schlage also die Regeln an deinem Wohnort nach, wenn du glaubst, dass eine automatisierte Entscheidung deine Bewerbung betroffen hat.
+Zur Fairness: Arbeitgeber setzen zunehmend automatisierte Tools ein, um Bewerbungen zu sortieren. Das britische Information Commissioner's Office veröffentlicht [Hinweise zur automatisierten Entscheidungsfindung im Recruiting](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/recruitment-and-selection/automated-decision-making-and-profiling-for-recruitment-and-selection) (die Seite merkt an, dass sie nach einer Gesetzesänderung von 2025 überprüft wird, prüfe also ihren Stand), und die britische Regierung hat [Responsible AI in Recruitment](https://www.gov.uk/government/publications/responsible-ai-in-recruitment-guide/responsible-ai-in-recruitment) veröffentlicht, das Verzerrungsrisiken behandelt. Die Regeln unterscheiden sich von Land zu Land, schlage also die Regeln an deinem Wohnort nach, wenn du glaubst, dass eine automatisierte Entscheidung deine Bewerbung betroffen hat.
 
 ## Vertiefung: ein Prüfpfad für jede Aussage
 
@@ -134,7 +134,7 @@ Betrachte das als Schnelltest, nicht als Beweis. Ein Modell, das ein Modell prü
 
 Weitere Fehlerquellen: Keyword-Stuffing, das Stichpunkte unlesbar macht, „geglättete“ Daten, um eine Lücke zu verstecken, Tool-Listen, die tägliche Nutzung mit einem einzigen Tutorial vermischen, und jeder Stichpunkt beginnt mit demselben Verb, weil der Prompt es so verlangte. Eine aufgeblasene Aussage lässt sich zudem leicht in einem Gespräch oder Fachinterview testen.
 
-**Wann dieser Rat NICHT gilt.** Akademische Lebensläufe, Bewerbungen in Medizin, Recht und öffentlichem Dienst sowie Länder oder Branchen mit festen Formaten und geprüften Nachweisen folgen eigenen Regeln, und manche verlangen bestimmte Formulare. Auch Empfehlungen und persönliche Netzwerke ändern das Bild, weil dann ein Mensch deinen Lebenslauf zuerst liest. Nutze KI in diesen Fällen nur zum Korrekturlesen und halte dich an die offizielle Vorlage.
+**Wann dieser Rat nicht gilt:** Akademische Lebensläufe, Bewerbungen in Medizin, Recht und öffentlichem Dienst sowie Länder oder Branchen mit festen Formaten und geprüften Nachweisen folgen eigenen Regeln, und manche verlangen bestimmte Formulare. Auch Empfehlungen und persönliche Netzwerke ändern das Bild, weil dann ein Mensch deinen Lebenslauf zuerst liest. Nutze KI in diesen Fällen nur zum Korrekturlesen und halte dich an die offizielle Vorlage.
 
 ## Probier es mit einem wiederverwendbaren Prompt
 

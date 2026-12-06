@@ -18,7 +18,7 @@ Treffen alle drei Punkte zu, hilft Caching wahrscheinlich.
 - [ ] Stabiler Inhalt steht zuerst: Anweisungen, Referenzmaterial, Beispiele.
 - [ ] Veränderlicher Inhalt steht zuletzt: die aktuelle Frage des Nutzers.
 - [ ] Keine Zeitstempel, Nutzernamen oder Zufalls-IDs weit oben.
-- [ ] Tools, Beispiele und Dokumente stehen immer in derselben Reihenfolge.
+- [ ] Werkzeuge, Beispiele und Dokumente stehen immer in derselben Reihenfolge.
 - [ ] Ich vermeide kleine Formulierungsänderungen im stabilen Teil.
 
 ## Prüfen

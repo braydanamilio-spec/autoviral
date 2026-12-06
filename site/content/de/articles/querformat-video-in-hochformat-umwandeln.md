@@ -46,7 +46,7 @@ Ein schneller Entscheidungsweg:
 
 ## Was die Plattformen sagen
 
-Geprüft am 2026-12-05, und Plattformseiten ändern sich:
+Zuletzt geprüft: 2026-12-05. Plattformseiten ändern sich:
 
 - **YouTube:** Laut [Shorts-Hilfeseite](https://support.google.com/youtube/answer/15424877) werden Videos, die nach den genannten Daten hochgeladen werden, ein **quadratisches oder vertikales** Seitenverhältnis haben und bis zu **drei Minuten** lang sind, als Shorts eingestuft. Eine weitere [Hilfeseite](https://support.google.com/youtube/answer/10059070) nennt 1080p als maximale Shorts-Auflösung.
 - **TikTok-Anzeigen:** Die [Spezifikation für In-Feed-Auktionsanzeigen](https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads) empfiehlt vertikales 9:16, mindestens 540 x 960 für Anzeigen, die keine Spark Ads sind. Das ist eine Werbespezifikation, keine Regel für normale Beiträge.

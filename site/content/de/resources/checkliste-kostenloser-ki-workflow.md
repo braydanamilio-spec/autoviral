@@ -1,7 +1,7 @@
 ---
 id: free-workflow
 title: Checkliste: Kostenloser KI-Workflow (druckbar)
-description: Eine Checkliste in sechs Phasen, um kostenlose KI Tools von der Planung bis zur Veröffentlichung zu verketten, mit Tipps zu Limits und Datenschutz.
+description: Eine Checkliste in sechs Phasen, um kostenlose KI-Tools von der Planung bis zur Veröffentlichung zu verketten, mit Tipps zu Limits und Datenschutz.
 date: 2026-11-25
 ---
 
@@ -12,7 +12,7 @@ date: 2026-11-25
 
 ## 2. Recherchieren
 
-- [ ] Vertrauenswürdige Quellen sind in einem dokumentbasierten Werkzeug hinterlegt.
+- [ ] Vertrauenswürdige Quellen sind in einem dokumentbasierten Tool hinterlegt.
 - [ ] Zusammenfassungen kommen mit Quellenangaben und Fundstellen, die ich öffnen kann.
 - [ ] Jede Statistik hat eine Quelle, sonst wird sie entfernt.
 - [ ] Bei sich schnell ändernden Fakten ist das Datum notiert.
@@ -21,7 +21,7 @@ date: 2026-11-25
 
 - [ ] Ein Abschnitt nach dem anderen, kurze und konkrete Anfragen.
 - [ ] Eine Probe meines eigenen Schreibstils ist eingefügt, damit der Ton passt.
-- [ ] Notizen liegen in einer einfachen Textdatei, damit ich das Werkzeug wechseln kann.
+- [ ] Notizen liegen in einer einfachen Textdatei, damit ich das Tool wechseln kann.
 
 ## 4. Überarbeiten
 
@@ -44,9 +44,9 @@ date: 2026-11-25
 - [ ] Hinweise zu KI-Unterstützung und Affiliate-Links sind vorhanden.
 - [ ] Eine zweite Person hat den Text gelesen.
 
-## Gratis-Limits länger nutzen
+## Gratislimits länger nutzen
 
-- [ ] Das kleinste Werkzeug nehmen, das die Aufgabe erledigt.
+- [ ] Das kleinste Tool nehmen, das die Aufgabe erledigt.
 - [ ] Für jede neue Aufgabe einen neuen Chat.
 - [ ] Fragen bündeln; die Länge der Ausgabe begrenzen.
 - [ ] Eine Prompt-Bibliothek pflegen.
@@ -57,4 +57,4 @@ date: 2026-11-25
 - [ ] Ich habe geprüft, ob Chats zur Modellverbesserung genutzt werden dürfen, und die Einstellung geändert, wenn es geht.
 - [ ] Keine Passwörter, Kundenlisten oder vertraulichen Dateien.
 
-Kostenlose Stufen ändern sich. Prüfe die aktuellen Limits und Bedingungen jedes Werkzeugs.
+Kostenlose Stufen ändern sich. Prüfe die aktuellen Limits und Bedingungen jedes Tools.

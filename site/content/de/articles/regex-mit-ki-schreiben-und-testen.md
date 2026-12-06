@@ -186,11 +186,11 @@ Bewahre die Fälle neben dem Code auf. Wenn später jemand das Muster bearbeitet
 
 ## Wenn ein Regex das falsche Werkzeug ist
 
-Verwende einen Parser oder eine Bibliothek, wenn die Eingabe verschachtelt ist oder eine veröffentlichte Grammatik hat, etwa HTML, JSON oder CSV mit Feldern in Anführungszeichen. Bei Daten kann ein Muster die Form prüfen, aber nicht, dass es den 30. Februar nicht gibt; parse den Wert mit `datetime`. Bei E-Mail-Adressen sagt dir eine lockere Formprüfung plus eine Bestätigungsnachricht mehr als ein sehr langes Muster.
+Verwende einen Parser oder eine Bibliothek, wenn die Eingabe verschachtelt ist oder eine veröffentlichte Grammatik hat, etwa HTML, JSON oder CSV mit Feldern in Anführungszeichen. Bei Datumsangaben kann ein Muster die Form prüfen, aber nicht, dass es den 30. Februar nicht gibt; parse den Wert mit `datetime`. Bei E-Mail-Adressen sagt dir eine lockere Formprüfung plus eine Bestätigungsnachricht mehr als ein sehr langes Muster.
 
 ## Zur Vertiefung
 
-**Escaping.** Schreib Python-Muster als Raw-Strings, `r"..."`, damit Backslashes die Regex-Engine unverändert erreichen. Wenn du ein Muster aus Benutzertext zusammensetzt, schick diesen Text durch `re.escape`.
+**Escaping.** Schreib Python-Muster als Raw-Strings, `r"..."`, damit Backslashes die Regex-Engine unverändert erreichen. Wenn du ein Muster aus Nutzertext zusammensetzt, schick diesen Text durch `re.escape`.
 
 **Längenbegrenzungen.** Prüfe die Länge der Eingabe vor dem Abgleich. Das ist eine billige Grenze dafür, wie schlimm ein langsames Muster werden kann, auch wenn exponentielle Muster schon bei kurzen Eingaben hängen können, wie der Fall mit 40 Buchstaben zeigt.
 

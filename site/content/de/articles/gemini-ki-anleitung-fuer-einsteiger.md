@@ -23,7 +23,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Gemini ist keine Suchmaschine und keine Faktendatenbank. Es ist Googles Familie von KI-Modellen, und die Gemini-App ist der darauf aufbauende Chat-Assistent. Du fragst, er schreibt. Dieser Unterschied erklärt das meiste von dem, was folgt.
 
-Es folgt ein Frage-Antwort-Teil, zusammengestellt aus den Fragen, die ein skeptischer Kollege gern stellt, bevor er ein neues Werkzeug anfasst. Die Antworten sind absichtlich kurz. Funktionen und Limits ändern sich, daher haben die unten verlinkten Hilfeseiten von Google das letzte Wort.
+Es folgt ein Frage-Antwort-Teil, zusammengestellt aus den Fragen, die ein skeptischer Kollege gern stellt, bevor er ein neues Tool anfasst. Die Antworten sind absichtlich kurz. Funktionen und Limits ändern sich, daher haben die unten verlinkten Hilfeseiten von Google das letzte Wort.
 
 ## Die Grundlagen
 
@@ -112,7 +112,7 @@ Teste sie, indem du etwas fragst, dessen Antwort du schon kennst, und schau, ob 
 
 Fallstricke: Limits unterscheiden sich je nach Tarif und ändern sich, und für gleitende Limits gibt es keine veröffentlichten Zahlen. Wenn ein langer Auftrag auf halbem Weg stoppt, warte oder teile ihn auf. Zusammenfassungen gescannter PDFs können Text übersehen, der in schlechten Scans verloren geht, prüfe also drei Fakten stichprobenartig. Beginne für eine neue, unabhängige Aufgabe einen neuen Chat, damit früherer Kontext nicht einsickert. Und prüfe in deinen Google-Einstellungen, was dein Konto unter Personalisierung speichert.
 
-**Wann dieser Rat NICHT gilt.** Wenn du ein Arbeits- oder Schulkonto nutzt, kann deine Administration andere Funktionen und Limits freischalten. Hat die Aufgabe rechtliches, medizinisches oder finanzielles Gewicht, ist Gemini höchstens ein Weg, Fragen für Fachleute vorzubereiten.
+**Wann dieser Rat nicht gilt:** Wenn du ein Arbeits- oder Schulkonto nutzt, kann deine Administration andere Funktionen und Limits freischalten. Hat die Aufgabe rechtliches, medizinisches oder finanzielles Gewicht, ist Gemini höchstens ein Weg, Fragen für Fachleute vorzubereiten.
 
 Du willst eine Bewertungstabelle zum Nebeneinanderlegen für deine eigenen Aufgaben? Lade unsere kostenlose [Vergleichs-Checkliste](@res:free-workflow) herunter und teste zwei Assistenten mit denselben Prompts.
 

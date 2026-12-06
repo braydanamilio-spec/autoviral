@@ -6,8 +6,8 @@ order: 220
 category: workflows
 tags: Git|Programmieren|Rückgängig machen
 tagkeys: git|coding
-flow: Checkpoint>Werkzeug arbeiten lassen>Diff lesen>Behalten oder zurück>Prüfen
-glance: Vor dem Werkzeuglauf=auf einem Branch committen|Neue Dateien=restore lässt sie stehen|Nie abgedeckt=ignorierte Dateien
+flow: Checkpoint>Tool arbeiten lassen>Diff lesen>Behalten oder zurück>Prüfen
+glance: Vor dem Tool-Lauf=auf einem Branch committen|Neue Dateien=restore lässt sie stehen|Nie abgedeckt=ignorierte Dateien
 anchors: Git für KI-Programmierung|KI-Codeänderungen rückgängig machen|Git-Checkpoint vor KI|git restore vs revert
 sources: git-restore|https://git-scm.com/docs/git-restore;;git-stash|https://git-scm.com/docs/git-stash;;git-revert|https://git-scm.com/docs/git-revert;;git-reset|https://git-scm.com/docs/git-reset;;git-clean|https://git-scm.com/docs/git-clean;;git-reflog|https://git-scm.com/docs/git-reflog;;git-diff|https://git-scm.com/docs/git-diff;;Claude Code: Checkpointing|https://code.claude.com/docs/en/checkpointing
 related: review-ai-code, claude-code, claude-md-project-setup, api-key-safety
@@ -22,11 +22,11 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Um ein KI-Coding-Werkzeug sicher zu nutzen, **committe deinen funktionierenden Stand, bevor das Werkzeug ihn anfasst, arbeite auf einem separaten Branch, lies das Diff und dann behalte oder verwirf**. Für nicht committete Änderungen an verfolgten Dateien nutze `git restore`. Bei neuen Dateien sieh zuerst mit `git clean -n` nach. Für einen schon gemachten Commit nutze `git revert`. Ein Commit ist dein Checkpoint. Alles, was Git nicht verfolgt, liegt außerhalb davon.
+Um ein KI-Coding-Tool sicher zu nutzen, **committe deinen funktionierenden Stand, bevor das Tool ihn anfasst, arbeite auf einem separaten Branch, lies das Diff und dann behalte oder verwirf**. Für nicht committete Änderungen an verfolgten Dateien nutze `git restore`. Bei neuen Dateien sieh zuerst mit `git clean -n` nach. Für einen schon gemachten Commit nutze `git revert`. Ein Commit ist dein Checkpoint. Alles, was Git nicht verfolgt, liegt außerhalb davon.
 
-Diese Seite behandelt nur Git, gilt also für jedes Werkzeug, das Dateien in deinem Ordner bearbeitet. Für eine werkzeugspezifische Anleitung siehe die [erste Claude-Code-Sitzung](@guide:claude-code). Um zu beurteilen, ob die Änderungen etwas taugen, lies, [wie man KI-geschriebenen Code prüft](@guide:review-ai-code).
+Diese Seite behandelt nur Git, gilt also für jedes Tool, das Dateien in deinem Ordner bearbeitet. Für eine toolspezifische Anleitung siehe die [erste Claude-Code-Sitzung](@guide:claude-code). Um zu beurteilen, ob die Änderungen etwas taugen, lies, [wie man KI-geschriebenen Code prüft](@guide:review-ai-code).
 
-## Vor dem Werkzeuglauf einen Checkpoint setzen
+## Vor dem Tool-Lauf einen Checkpoint setzen
 
 Führe das in deinem Projektordner aus:
 
@@ -40,7 +40,7 @@ git switch -c ai-attempt
 
 Das zweite `git status` ist wichtig. `git add -A` stagt jede Änderung, die nicht ignoriert wird, also lies die Liste, bevor du committest. Siehst du eine `.env`-Datei, einen Schlüssel oder eine große Datendatei, nimm sie mit `git restore --staged <file>` aus dem Staging und trag sie in `.gitignore` ein. In einem ganz neuen Repository ohne Commit hat dieser Befehl nichts, woraus er wiederherstellen kann, nutze dann `git rm --cached <file>`. Der Leitfaden zum [sicheren Speichern von API-Schlüsseln](@guide:api-key-safety) erklärt, was zu tun ist, wenn ein Schlüssel schon committet wurde.
 
-Gibt es nichts zu committen, hast du schon einen Checkpoint: den letzten Commit. Notiere seinen kurzen Hash mit `git log --oneline -1`. Der neue Branch bedeutet, dass deine Hauptlinie unverändert bleibt, während das Werkzeug experimentiert.
+Gibt es nichts zu committen, hast du schon einen Checkpoint: den letzten Commit. Notiere seinen kurzen Hash mit `git log --oneline -1`. Der neue Branch bedeutet, dass deine Hauptlinie unverändert bleibt, während das Tool experimentiert.
 
 Halte Aufträge klein. Eine Aufgabe pro Commit gibt dir viele Stellen, zu denen du zurückkehren kannst, statt einer großen Änderung, die du ganz annehmen oder ablehnen musst.
 
@@ -54,7 +54,7 @@ git diff --staged
 
 Laut dem [Handbuch zu git diff](https://git-scm.com/docs/git-diff) vergleicht das einfache `git diff` deine Dateien mit der Staging-Area, `--staged` vergleicht die Staging-Area mit dem letzten Commit, und `git diff HEAD` zeigt beides zusammen. Keines davon zeigt nicht verfolgte Dateien. Eine ganz neue Datei erscheint in `git status`, aber nicht im Diff. Führe `git add -N <file>` aus, um sie zu markieren, dann erscheint ihr Inhalt. **Führe danach `git restore --staged <file>` aus, um die Markierung zu entfernen.** Solange sie gesetzt ist, behandelt Git die Datei als Teil der Staging-Area: `git restore --staged --worktree` und `git reset --hard` löschen sie von der Festplatte, und `git stash` schlägt fehl.
 
-Werkzeuge, die Shell-Befehle ausführen, können auch selbst committen. Prüfe auch `git log --oneline`. Ist die Arbeit schon auf deinem Branch committet, vergleiche sie mit dem Checkpoint per `git diff <checkpoint>..HEAD`.
+Tools, die Shell-Befehle ausführen, können auch selbst committen. Prüfe auch `git log --oneline`. Ist die Arbeit schon auf deinem Branch committet, vergleiche sie mit dem Checkpoint per `git diff <checkpoint>..HEAD`.
 
 ## Das Rückgängig wählen, das zum Schaden passt
 
@@ -70,7 +70,7 @@ Werkzeuge, die Shell-Befehle ausführen, können auch selbst committen. Prüfe a
 
 ### Nicht committete Änderungen
 
-[`git restore`](https://git-scm.com/docs/git-restore) ohne Optionen stellt den Arbeitsbaum aus der Staging-Area wieder her. Hat das Werkzeug seine Änderungen schon gestagt, kommt die gestagte Version zurück, nicht dein Checkpoint. Mit `--staged --worktree` werden beide aus dem letzten Commit zurückgesetzt. Eine neue, schon gestagte Datei wird von diesem Befehl gelöscht, weil der letzte Commit sie nicht enthält. Er überschreibt auch deine eigenen nicht committeten Änderungen, weshalb zuerst der Checkpoint kommt.
+[`git restore`](https://git-scm.com/docs/git-restore) ohne Optionen stellt den Arbeitsbaum aus der Staging-Area wieder her. Hat das Tool seine Änderungen schon gestagt, kommt die gestagte Version zurück, nicht dein Checkpoint. Mit `--staged --worktree` werden beide aus dem letzten Commit zurückgesetzt. Eine neue, schon gestagte Datei wird von diesem Befehl gelöscht, weil der letzte Commit sie nicht enthält. Er überschreibt auch deine eigenen nicht committeten Änderungen, weshalb zuerst der Checkpoint kommt.
 
 ### Neue Dateien
 
@@ -198,13 +198,13 @@ Sieh dir die letzte Zeile an. Das Skript hat `.env` geändert, und kein Schritt 
 - Bereits gepushte Commits, die andere vielleicht geholt haben.
 - Ein geleaktes Geheimnis. Die Datei zu entfernen macht den Schlüssel nicht wieder sicher; widerrufe ihn.
 
-Dagegen muss die Abwehr früher ansetzen. Begrenze, was das Werkzeug ausführen darf, und halte echte Zugangsdaten davon fern. Auch Text, den das Werkzeug liest, kann versuchen, es zu steuern, was die Seite zur [Prompt Injection](@guide:prompt-injection) erklärt. Allgemeine Gewohnheiten stehen in [KI sicher nutzen](@guide:safety).
+Dagegen muss die Abwehr früher ansetzen. Begrenze, was das Tool ausführen darf, und halte echte Zugangsdaten davon fern. Auch Text, den das Tool liest, kann versuchen, es zu steuern, was die Seite zur [Prompt Injection](@guide:prompt-injection) erklärt. Allgemeine Gewohnheiten stehen in [KI sicher nutzen](@guide:safety).
 
 ## Zur Vertiefung: eingebaute Checkpoints und Projektregeln
 
-Manche Werkzeuge halten eigene Wiederherstellungspunkte. Die [Seite zum Checkpointing](https://code.claude.com/docs/en/checkpointing) von Claude Code sagt, dass `/rewind` Dateien wiederherstellt, die über seine Dateibearbeitungs-Werkzeuge geändert wurden. Eine nur durch Shell-Befehle geänderte Datei wird nicht verfolgt, und die Seite sagt, dass Checkpoints kein Ersatz für Versionsverwaltung sind. Andere Werkzeuge verhalten sich anders, lies also deren Dokumentation, bevor du dich auf einen Rückgängig-Knopf verlässt.
+Manche Tools halten eigene Wiederherstellungspunkte. Die [Seite zum Checkpointing](https://code.claude.com/docs/en/checkpointing) von Claude Code sagt, dass `/rewind` Dateien wiederherstellt, die über seine Dateibearbeitungs-Werkzeuge geändert wurden. Eine nur durch Shell-Befehle geänderte Datei wird nicht verfolgt, und die Seite sagt, dass Checkpoints kein Ersatz für Versionsverwaltung sind. Andere Tools verhalten sich anders, lies also deren Dokumentation, bevor du dich auf einen Rückgängig-Knopf verlässt.
 
-Du kannst deine Git-Regeln auch dorthin schreiben, wo das Werkzeug sie liest, zum Beispiel „nicht ohne Rückfrage committen oder pushen“. Der [Leitfaden zur CLAUDE.md](@guide:claude-md-project-setup) zeigt es für ein Werkzeug. Eine Anweisung ist keine Sperre, also prüfe danach trotzdem `git log`. Der [Claude-Code-Spickzettel](@res:claude-code) listet die Sitzungsbefehle neben den Git-Gewohnheiten auf.
+Du kannst deine Git-Regeln auch dorthin schreiben, wo das Tool sie liest, zum Beispiel „nicht ohne Rückfrage committen oder pushen“. Der [Leitfaden zur CLAUDE.md](@guide:claude-md-project-setup) zeigt es für ein Tool. Eine Anweisung ist keine Sperre, also prüfe danach trotzdem `git log`. Der [Claude-Code-Spickzettel](@res:claude-code) listet die Sitzungsbefehle neben den Git-Gewohnheiten auf.
 
 ## Häufige Fragen
 
@@ -216,7 +216,7 @@ Nein. Jeder Befehl hier funktioniert in einem lokalen Repository, das mit `git i
 
 `restore` ändert Dateiinhalte. `revert` fügt einen neuen Commit hinzu, der einen früheren aufhebt. `reset` verschiebt den Branch-Zeiger und überschreibt mit `--hard` auch deine Dateien.
 
-### Soll ich das KI-Werkzeug Git-Befehle ausführen lassen?
+### Soll ich das KI-Tool Git-Befehle ausführen lassen?
 
 Lesende Befehle wie `git status` und `git diff` sind wenig riskant. Überlege, bevor du `commit` erlaubst, und sei streng bei `push`, `reset` und `clean`, weil ihre Wirkungen schwerer oder gar nicht rückgängig zu machen sind.
 

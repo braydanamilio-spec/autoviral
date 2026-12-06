@@ -7,7 +7,7 @@ category: workflows
 tags: KI-Übersetzung|KI-Glossar|Dokumente
 tagkeys: ai-translation|glossary|documents
 flow: Text extrahieren>Glossar abstimmen>Abschnittsweise übersetzen>Per Code prüfen>Menschliche Prüfung
-glance: Kernwerkzeug=ein freigegebenes Glossar|Prüfen=Begriffe, Zahlen, Platzhalter|Weiterhin nötig=jemand, der die Zielsprache liest
+glance: Kernstück=ein freigegebenes Glossar|Prüfen=Begriffe, Zahlen, Platzhalter|Weiterhin nötig=jemand, der die Zielsprache liest
 anchors: Dokumente mit KI übersetzen|Glossar für KI-Übersetzung|einheitliche Terminologie beim Übersetzen|KI-Dokumentenübersetzung
 sources: DeepL API: Glossare|https://developers.deepl.com/api-reference/multilingual-glossaries;;Google Cloud Translation: Glossare|https://docs.cloud.google.com/translate/docs/advanced/glossary;;Claude: Best Practices fürs Prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;Python: unicodedata|https://docs.python.org/3/library/unicodedata.html
 related: prompts, ai-summarize-documents, hallucination, safety
@@ -61,9 +61,9 @@ Lass Absatzumbrüche, Zahlen, Daten und Text in {geschweiften Klammern} in ihrer
 Ist ein Satz mehrdeutig oder fehlt ein Begriff im Glossar, liste ihn nach der Übersetzung auf.
 ```
 
-[Anthropics Prompting-Leitfaden](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) empfiehlt XML-artige Tags, um Anweisungen von Eingaben zu trennen, lange Dokumente nahe an den Anfang zu setzen und den Grund hinter einer Anweisung zu erklären. Mehr dazu in [klarere Prompts schreiben](@guide:prompts). Rufst du ein Modell über eine API auf, gehören die festen Regeln in einen Systemprompt.
+[Anthropics Prompting-Leitfaden](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) empfiehlt XML-artige Tags, um Anweisungen von Eingaben zu trennen, lange Dokumente nahe an den Anfang zu setzen und den Grund hinter einer Anweisung zu erklären. Mehr dazu in [klarere Prompts schreiben](@guide:prompts). Rufst du ein Modell über eine API auf, gehören die festen Regeln in einen System-Prompt.
 
-## Fehler 3: annehmen, das Glossar des Werkzeugs verhalte sich wie gedacht
+## Fehler 3: annehmen, das Glossar des Tools verhalte sich wie gedacht
 
 Spezialisierte Übersetzungsdienste haben Glossarfunktionen mit Regeln, die man zuerst lesen sollte. Diese Punkte standen am 2026-12-05 auf den offiziellen Seiten.
 
@@ -184,7 +184,7 @@ Für deine eigenen Dateien ersetze die drei Beispieltexte durch den Inhalt deine
 
 ### Was das Skript nicht erkennt
 
-Es vergleicht exakte Wortformen. Plurale, Fallendungen und andere Beugungen werden als fehlend gemeldet, auch wenn sie korrekt sind. Liste also die erwarteten Formen auf oder behandle den Bericht als Prüfliste. Es funktioniert nicht für Sprachen ohne Leerzeichen zwischen Wörtern, wie Japanisch, Chinesisch oder Thai. Beim Zahlenvergleich werden Punkte und Kommas ignoriert, damit 1,000.5 und 1.000,5 übereinstimmen, was auch bedeutet, dass 1.5 und 15 gleich aussehen. Als Wörter geschriebene Zahlen, umgerechnete Einheiten und umformatierte Daten brauchen einen Menschen.
+Es vergleicht exakte Wortformen. Plurale, Fallendungen und andere Beugungen werden als fehlend gemeldet, auch wenn sie korrekt sind. Liste also die erwarteten Formen auf oder behandle den Bericht als Checkliste. Es funktioniert nicht für Sprachen ohne Leerzeichen zwischen Wörtern, wie Japanisch, Chinesisch oder Thai. Beim Zahlenvergleich werden Punkte und Kommas ignoriert, damit 1,000.5 und 1.000,5 übereinstimmen, was auch bedeutet, dass 1.5 und 15 gleich aussehen. Als Wörter geschriebene Zahlen, umgerechnete Einheiten und umformatierte Daten brauchen einen Menschen.
 
 ## Fehler 5: die menschliche Durchsicht und die Datenschutzfrage auslassen
 
@@ -192,7 +192,7 @@ Bitte die prüfende Person, dort hinzusehen, wo Fehler am teuersten sind: Vernei
 
 Frag vor jedem Hochladen, ob das Dokument deine Organisation verlassen darf. Verträge, Personalakten und Patienteninformationen dürfen es oft nicht. Siehe [KI sicher nutzen](@guide:safety) und halte die [Checkliste für sichere Nutzung](@res:safety) bereit.
 
-Ist deine Quelle ein Scan, [wandle das Bild in Text um](@guide:ocr-text) und lies diesen Text zuerst Korrektur. Brauchst du nur den Kern und keine Übersetzung, ist [das Dokument zusammenzufassen](@guide:ai-summarize-documents) eine andere, kleinere Aufgabe.
+Ist deine Quelle ein Scan, [wandle das Bild in Text um](@guide:ocr-text) und korrigiere diesen Text zuerst. Brauchst du nur den Kern und keine Übersetzung, ist [das Dokument zusammenzufassen](@guide:ai-summarize-documents) eine andere, kleinere Aufgabe.
 
 ## Zur Vertiefung: Einheitlichkeit über Versionen hinweg
 

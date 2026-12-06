@@ -13,7 +13,7 @@ glance: Ideal für=Wiederkehrende Projektanweisungen|Ziel=Kurz und konkret|Merke
 anchors: CLAUDE.md|CLAUDE.md in Claude Code einrichten|CLAUDE.md Datei|Claude Code Projekteinrichtung
 sources: How Claude remembers your project (Claude Code docs)|https://code.claude.com/docs/en/memory;;Claude Code overview|https://code.claude.com/docs/en/overview;;Model Context Protocol|https://modelcontextprotocol.io;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents
 related: claude-code, context, claude-code-vs-codex-copilot, mcp-server-tutorial, ai-agents-examples
-level: Mittelstufe
+level: Fortgeschrittene
 verified: 2026-12-02
 format: teardown
 opening: number-from-a-source
@@ -23,7 +23,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Die Claude-Code-Dokumentation empfiehlt, jede CLAUDE.md unter etwa 200 Zeilen zu halten, weil längere Dateien mehr Kontext verbrauchen und die Befolgung der Anweisungen verschlechtern können ([Memory-Dokumentation](https://code.claude.com/docs/en/memory)). Die meisten Dateien, die diese Grenze reißen, scheitern nicht an einem großen Fehler. Sie scheitern an Dutzenden kleiner, vernünftig wirkender Zeilen.
 
-Statt eines weiteren Überblicks ist das hier deshalb eine Zerlegung. Unten steht eine realistische Datei, als **Beispiel** gekennzeichnet (wir haben sie für diesen Artikel geschrieben; sie stammt aus keinem echten Projekt). Wir nehmen sie Zeile für Zeile auseinander und zeigen dann die reparierte Version. Wenn das Werkzeug neu für dich ist, beginne mit unserem [Claude-Code-Einstieg](@guide:claude-code) und der offiziellen [Übersicht](https://code.claude.com/docs/en/overview).
+Statt eines weiteren Überblicks ist das hier deshalb eine Zerlegung. Unten steht eine realistische Datei, als **Beispiel** gekennzeichnet (wir haben sie für diesen Artikel geschrieben; sie stammt aus keinem echten Projekt). Wir nehmen sie Zeile für Zeile auseinander und zeigen dann die reparierte Version. Wenn das Tool neu für dich ist, beginne mit unserem [Claude-Code-Einstieg](@guide:claude-code) und der offiziellen [Übersicht](https://code.claude.com/docs/en/overview).
 
 ## Das Beispiel: Eine CLAUDE.md, die gut aussieht und es nicht ist
 
@@ -92,7 +92,7 @@ Mehrere Zeilen im Beispiel standen eigentlich am falschen Ort. Diese Tabelle fol
 | Regeln nur auf manche Dateien anwenden | `.claude/rules/*.md` mit einem Feld `paths` | Wird nur geladen, wenn Claude passende Dateien anfasst |
 | Garantieren, dass etwas nie passiert | Berechtigungsregel oder Hook | Wird vom Client durchgesetzt, nicht vom Urteil des Modells |
 
-Dateien aus deinem Arbeitsverzeichnis und den Verzeichnissen darüber werden beim Sitzungsstart geladen, Dateien in Unterverzeichnissen bei Bedarf. Sie werden zusammengeführt, statt sich gegenseitig zu überschreiben; eine übergeordnete Datei, deine Benutzerdatei und eine verschachtelte Datei können sich also unbemerkt widersprechen.
+Dateien aus deinem Arbeitsverzeichnis und den Verzeichnissen darüber werden beim Sitzungsstart geladen, Dateien in Unterverzeichnissen bei Bedarf. Sie werden zusammengeführt, statt sich gegenseitig zu überschreiben; eine übergeordnete Datei, deine Nutzerdatei und eine verschachtelte Datei können sich also unbemerkt widersprechen.
 
 Eine pfadbezogene Regel, gespeichert als `.claude/rules/api.md`:
 
@@ -123,26 +123,26 @@ Halte sie gesund: Wenn du Claude zweimal bei derselben Sache korrigierst, ergän
 
 ## Für Neugierige: Agenten, AGENTS.md und Grenzen
 
-Claude Code kann als Agent handeln, der Dateien liest, Befehle ausführt und angebundene Werkzeuge nutzt. Anthropics Artikel über [wirksame Agenten](https://www.anthropic.com/research/building-effective-agents) empfiehlt klare Anweisungen und sinnvolle Grenzen, und genau das liefert eine Projektnotizdatei. Wie du die Reichweite des Werkzeugs erweiterst, liest du beim [Model Context Protocol](https://modelcontextprotocol.io) und in unserem [MCP-Server-Tutorial](@guide:mcp-server-tutorial); kleine Agenten in der Praxis zeigen die [KI-Agenten-Beispiele](@guide:ai-agents-examples). Wenn dein Repository bereits eine `AGENTS.md` hat, kann Claude sie laut Dokumentation lesen, wenn keine CLAUDE.md existiert, und eine CLAUDE.md kann sie importieren, um doppelte Regeln zu vermeiden. Die Details hängen von deiner Version ab, prüfe also die Dokumentation.
+Claude Code kann als Agent handeln, der Dateien liest, Befehle ausführt und angebundene Werkzeuge nutzt. Anthropics Artikel über [wirksame Agenten](https://www.anthropic.com/research/building-effective-agents) empfiehlt klare Anweisungen und sinnvolle Grenzen, und genau das liefert eine Projektnotizdatei. Wie du die Reichweite des Tools erweiterst, liest du beim [Model Context Protocol](https://modelcontextprotocol.io) und in unserem [MCP-Server-Tutorial](@guide:mcp-server-tutorial); kleine Agenten in der Praxis zeigen die [KI-Agenten-Beispiele](@guide:ai-agents-examples). Wenn dein Repository bereits eine `AGENTS.md` hat, kann Claude sie laut Dokumentation lesen, wenn keine CLAUDE.md existiert, und eine CLAUDE.md kann sie importieren, um doppelte Regeln zu vermeiden. Die Details hängen von deiner Version ab, prüfe also die Dokumentation.
 
-**Wann das NICHT gilt.** Für ein einmaliges Skript oder einen Wegwerfordner ist eine Notizdatei übertrieben; nenne einfach die Aufgabe. Eine Notizdatei ersetzt niemals Tests, Code-Review oder Berechtigungen bei allem, was riskant ist.
+**Wann dieser Rat nicht gilt:** Für ein einmaliges Skript oder einen Wegwerfordner ist eine Notizdatei übertrieben; nenne einfach die Aufgabe. Eine Notizdatei ersetzt niemals Tests, Code-Review oder Berechtigungen bei allem, was riskant ist.
 
 Willst du beim Aufräumen eine Kurzreferenz? Lade unseren kostenlosen [Claude-Code-Spickzettel](@res:claude-code) herunter und halte Befehle und Einrichtungsschritte neben deinem Terminal bereit.
 
-## Das Wichtigste auf einen Blick
+## Das Wichtigste in Kürze
 
 - CLAUDE.md speichert Anweisungen, die Claude zu Beginn jeder Sitzung liest.
 - Führe `/init` aus, um einen Entwurf zu erzeugen, dann kürze ihn und ergänze das nicht Offensichtliche.
 - Halte die Datei kurz und konkret, mit dem Ziel von unter etwa 200 Zeilen.
 - Sie lenkt das Verhalten, erzwingt es aber nicht; nutze Hooks oder Berechtigungen für harte Regeln.
-- Nutze Benutzer-, Projekt- und lokale Dateien für verschiedene Geltungsbereiche und halte Geheimnisse heraus.
+- Nutze Nutzer-, Projekt- und lokale Dateien für verschiedene Geltungsbereiche und halte Geheimnisse heraus.
 - Prüfe die Datei regelmäßig und entferne veraltete oder widersprüchliche Regeln.
 
 ## Häufige Fragen
 
 ### Was ist CLAUDE.md in Claude Code?
 
-Eine Markdown-Datei mit Anweisungen, die Claude Code zu Beginn jeder Sitzung liest, damit du Projektregeln, Befehle und Konventionen nicht wiederholen musst. Es gibt sie auf Projekt-, Benutzer-, lokaler und Organisationsebene.
+Eine Markdown-Datei mit Anweisungen, die Claude Code zu Beginn jeder Sitzung liest, damit du Projektregeln, Befehle und Konventionen nicht wiederholen musst. Es gibt sie auf Projekt-, Nutzer-, lokaler und Organisationsebene.
 
 ### Wo lege ich die CLAUDE.md-Datei ab?
 

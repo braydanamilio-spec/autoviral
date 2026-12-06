@@ -61,7 +61,7 @@ Behandle die Produktion als fünf Aufgaben, nicht als ein Werkzeug: Skript, Stim
 
 1. **Skript.** Bitte einen Assistenten um einen Entwurf mit Zielgruppe, der einen Sache, die Zuschauer behalten sollen, und einem Wortbudget. Gesprochenes Englisch läuft mit etwa zwei bis drei Wörtern pro Sekunde, ein 60-Sekunden-Video hat also rund 120 bis 180 Wörter; prüfe das, indem du es laut liest und die Zeit stoppst.
 2. **Faktencheck.** Assistenten können Falsches behaupten. Prüfe jede Behauptung, Zahl und jeden Namen, bevor du aufnimmst. Unser [Leitfaden zu Halluzinationen](@guide:hallucination) hat eine kurze Routine. Jetzt ist das billig, nach dem Rendern teuer.
-3. **Stimme.** Nimm dich selbst auf oder nutze ein Text-zu-Sprache-Werkzeug, dessen Bedingungen deine Nutzung erlauben. Klone niemals ohne Erlaubnis die Stimme einer anderen Person.
+3. **Stimme.** Nimm dich selbst auf oder nutze ein Text-to-Speech-Tool, dessen Bedingungen deine Nutzung erlauben. Klone niemals ohne Erlaubnis die Stimme einer anderen Person.
 4. **Schnitt und Untertitel.** DaVinci Resolve und CapCut boten zum Zeitpunkt des Schreibens beide kostenlose Versionen an; prüfe ihre aktuellen Seiten. Füge Untertitel hinzu, denn viele schauen ohne Ton.
 5. **Prüfung.** Sieh das Video einmal mit und einmal ohne Ton an. Prüfe Aussprache, Rechtschreibung im Bildtext und jeden generierten Clip, der irreführen könnte.
 
@@ -98,7 +98,7 @@ Szene | Sekunden | Sprechertext        | Bildquelle            | Lizenz notiert?
 
 Fallstricke aus der Praxis: Musik kann automatische Urheberrechtsansprüche auslösen, verwende also einen Titel, dessen Lizenz du belegen kannst; Sprachwerkzeuge sprechen Namen und Abkürzungen falsch aus, schreib sie daher lautgetreu und hör dir die ganze Aufnahme an; eingebrannte Untertitel lassen sich später nicht bearbeiten, führe also eine separate Untertiteldatei; bewahre Skript, Projektdatei und Exporte auf, falls ein Werkzeug seine Bedingungen ändert.
 
-**Wann das NICHT gilt.** Wenn du eine gleichbleibende Figur im Bild, realistische Menschen oder Werbequalität brauchst, werden dich kostenlose generierte Clips frustrieren. Dreh echtes Material oder plane einen Bezahltarif ein, nachdem du dessen Bedingungen geprüft hast.
+**Wann dieser Rat nicht gilt:** Wenn du eine gleichbleibende Figur im Bild, realistische Menschen oder Werbequalität brauchst, werden dich kostenlose generierte Clips frustrieren. Dreh echtes Material oder plane einen Bezahltarif ein, nachdem du dessen Bedingungen geprüft hast.
 
 ## Plane dein erstes kostenloses Erklärvideo
 

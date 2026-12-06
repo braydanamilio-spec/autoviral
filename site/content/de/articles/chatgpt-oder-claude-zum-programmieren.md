@@ -13,7 +13,7 @@ glance: Urteil=Kein genereller Sieger|Bester Test=Dein eigener Code|Immer=Tests 
 anchors: ChatGPT oder Claude zum Programmieren|ChatGPT vs Claude|KI-Programmierassistent|KI zum Programmieren|Coding-Assistenten
 sources: Überblick zu Claude Code|https://code.claude.com/docs/en/overview;;Dokumentation zu OpenAI Codex|https://learn.chatgpt.com/docs;;Preisseite von ChatGPT|https://chatgpt.com/pricing;;Preisseite von Claude|https://claude.com/pricing
 related: compare, claude-code, vibe-coding-checklist, agents, prompt-engineering-guide
-level: Fortgeschrittene Einsteiger
+level: Fortgeschrittene
 value: Ein wiederholbarer Ablauf mit einem Branch je Assistent, vorab geschriebenem Abnahmetest und Bewertungsbogen statt eines Urteils nach Bauchgefühl.
 format: story-case
 opening: myth
@@ -43,7 +43,7 @@ Drei Dinge ruinieren meist einen Vergleich, und das Szenario hatte alle drei.
 
 ## Chat oder Agent: die zweite versteckte Variable
 
-Beide Anbieter haben zwei Betriebsarten. Der Chat sieht nur, was du einfügst. Ein Coding-Agent liest dein Projekt, führt Befehle aus und ändert Dateien, was mächtiger und riskanter ist. Der [Überblick zu Claude Code](https://code.claude.com/docs/en/overview) von Anthropic beschreibt einen agentischen Programmierassistenten, der in deinem Terminal läuft, mit Desktop-App, IDE-Erweiterungen und Web als weiteren Zugängen. Die [Codex-Dokumentation](https://learn.chatgpt.com/docs) von OpenAI nennt ein Kommandozeilenwerkzeug, eine IDE-Erweiterung, ChatGPT im Web sowie Desktop- und Mobil-Apps. Beides ändert sich schnell; lies auf diesen Seiten nach, was es heute gibt.
+Beide Anbieter haben zwei Betriebsarten. Der Chat sieht nur, was du einfügst. Ein Coding-Agent liest dein Projekt, führt Befehle aus und ändert Dateien, was mächtiger und riskanter ist. Der [Überblick zu Claude Code](https://code.claude.com/docs/en/overview) von Anthropic beschreibt einen agentischen Programmierassistenten, der in deinem Terminal läuft, mit Desktop-App, IDE-Erweiterungen und Web als weiteren Zugängen. Die [Codex-Dokumentation](https://learn.chatgpt.com/docs) von OpenAI nennt ein Kommandozeilen-Tool, eine IDE-Erweiterung, ChatGPT im Web sowie Desktop- und Mobil-Apps. Beides ändert sich schnell; lies auf diesen Seiten nach, was es heute gibt.
 
 Ein Chatfenster mit einem Agenten zu vergleichen, ist ein weiterer Weg zu einem falschen Urteil. Entscheide vorher, welche Betriebsart du testest. Wenn Agenten neu für dich sind, eignen sich unser Beitrag über [KI-Agenten](@guide:agents) und die [Anleitung zu Claude Code](@guide:claude-code) als Einstieg.
 
@@ -87,7 +87,7 @@ Fülle pro Assistent und Lauf eine Zeile aus. Der Abnahmetest ist die Schranke: 
 | Rückfragen vor dem Handeln | Niedrig | | |
 | Kosten oder erreichtes Limit im Lauf | Notiz | | |
 
-Ein Glückstreffer beweist nichts. Gewinnt A zwei von drei Aufgaben an zwei verschiedenen Tagen, ist das ein Signal für deinen Code, keine Rangfolge der Modelle. Kippen die Ergebnisse von Tag zu Tag, behandle beide als ungefähr gleichwertig und entscheide nach Arbeitsablauf, Integrationen und Tarifgrenzen. Auch die Kosten zählen: Vergleiche die aktuellen Seiten zu den [Preisen von ChatGPT](https://chatgpt.com/pricing) und den [Preisen von Claude](https://claude.com/pricing) damit, wie oft du an einem echten Arbeitstag an die Grenzen stoßen würdest, statt nach Eindrücken aus dem Gratistarif zu urteilen.
+Ein Glückstreffer beweist nichts. Gewinnt A zwei von drei Aufgaben an zwei verschiedenen Tagen, ist das ein Signal für deinen Code, keine Rangfolge der Modelle. Kippen die Ergebnisse von Tag zu Tag, behandle beide als ungefähr gleichwertig und entscheide nach deiner Arbeitsweise, den Integrationen und den Tarifgrenzen. Auch die Kosten zählen: Vergleiche die aktuellen Seiten zu den [Preisen von ChatGPT](https://chatgpt.com/pricing) und den [Preisen von Claude](https://claude.com/pricing) damit, wie oft du an einem echten Arbeitstag an die Grenzen stoßen würdest, statt nach Eindrücken aus dem Gratistarif zu urteilen.
 
 ## Zur Vertiefung: Fallen und der Umgang mit dem Ergebnis
 
@@ -101,11 +101,11 @@ Fallen, die das Experiment entwerten:
 
 Zeigt der Test einen klaren Unterschied, hilft dieser Entscheidungsrahmen. Der Chat eignet sich für Erklärungen und eine zweite Meinung zu einem Schnipsel. Ein Agent eignet sich für Aufgaben, die mehrere Dateien betreffen und sich per Test prüfen lassen, also lass ihn auf einem Wegwerf-Branch laufen. Bei schwierigen Bugs lass den einen Assistenten vorschlagen und den anderen den Diff prüfen; viele Entwickler machen genau das. Unser breiterer [Vergleich von ChatGPT, Claude und Gemini](@guide:compare) stellt die Assistenten nebeneinander.
 
-**Wann dieser Rat NICHT gilt.** Bei einem winzigen Skript oder einer Korrektur von einer Zeile kostet das Verfahren mehr als der Bug. Und wenn dein Team ein Tool vorschreibt, lautet die eigentliche Frage, wie du es gut nutzt, nicht welches gewinnt.
+**Wann dieser Rat nicht gilt:** Bei einem winzigen Skript oder einer Korrektur von einer Zeile kostet das Verfahren mehr als der Bug. Und wenn dein Team ein Tool vorschreibt, lautet die eigentliche Frage, wie du es gut nutzt, nicht welches gewinnt.
 
 Willst du den Weg über einen Agenten gefahrlos ausprobieren? Mit dem [Spickzettel zu Claude Code](@res:claude-code) richtest du ein Wegwerfprojekt ein, gibst Änderungen Schritt für Schritt frei und prüfst jeden Diff, bevor du ihn behältst.
 
-## Das Wichtigste auf einen Blick
+## Das Wichtigste in Kürze
 
 - Es gibt keinen generellen Sieger: Die Ergebnisse hängen von Sprache, Codebasis, Prompt und den aktuellen Modellversionen ab.
 - Vergleiche an deinen eigenen Bugs mit gleichem Kontext und urteile durch Ausführen des Codes, nicht nach selbstsicherem Ton.

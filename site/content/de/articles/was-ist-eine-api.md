@@ -157,7 +157,7 @@ too large: 413 body too large
 
 ## Schlüssel, Kosten und Limits
 
-Ein API-Schlüssel wirkt wie ein Passwort, das Geld ausgeben kann. Halte ihn aus Screenshots, geteilten Dokumenten, Frontend-Code und Git heraus. Unsere Anleitung zum [sicheren Speichern von API-Schlüsseln](@guide:api-key-safety) erklärt, wo er hingehört und was nach einem Leak zu tun ist.
+Ein API-Schlüssel wirkt wie ein Passwort, das Geld ausgeben kann. Halte ihn aus Screenshots, geteilten Dokumenten, Frontend-Code und Git heraus. Unsere Anleitung zum [sicheren Speichern von API-Schlüsseln](@guide:api-key-safety) erklärt, wo er hingehört und was nach einem Datenleck zu tun ist.
 
 KI-APIs werden üblicherweise nach der verarbeiteten Textmenge abgerechnet, gezählt in [Tokens](@guide:tokens). Der [Token-Spickzettel](@res:tokens) hilft dir beim Schätzen. Anbieter begrenzen außerdem, wie schnell du anfragen darfst und bei manchen, wie viel du ausgeben kannst; die oben verlinkte Claude-Übersicht erwähnt beide Arten von Limits.
 
@@ -199,4 +199,4 @@ Besser nicht. Gib jeder Person oder jedem Tool einen eigenen Schlüssel, wo der 
 
 ### Warum hat meine Anfrage gestern funktioniert und schlägt heute fehl?
 
-Lies zuerst den Statuscode und die Fehlermeldung. Häufige Stellen zum Nachsehen sind ein abgelaufener oder widerrufener Schlüssel, ein Raten- oder Ausgabenlimit, eine geänderte Adresse oder ein geänderter Modellname und ein Problem auf Seiten des Anbieters.
+Lies zuerst den Statuscode und die Fehlermeldung. Häufige Stellen zum Nachsehen sind ein abgelaufener oder widerrufener Schlüssel, ein Rate-Limit oder Ausgabenlimit, eine geänderte Adresse oder ein geänderter Modellname und ein Problem auf Seiten des Anbieters.

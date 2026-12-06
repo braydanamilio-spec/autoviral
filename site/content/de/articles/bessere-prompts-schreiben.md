@@ -6,7 +6,7 @@ date: 2026-11-21
 order: 4
 resource: prompts
 related: tokens, agents, free-workflow
-value: Adds a quick decision framework for which habit to apply, a delimiter-based template for pasted text, a five-case test routine and a failure-mode list with vendor guide links.
+value: Eine kurze Entscheidungshilfe, welche Gewohnheit du zuerst anwendest, dazu eine Vorlage mit Trennzeichen für eingefügten Text, eine Testroutine mit fünf Fällen und eine Liste typischer Fehlerbilder mit Links zu den Leitfäden der Anbieter.
 verified: 2026-12-02
 format: teardown
 opening: question
@@ -14,7 +14,7 @@ opening: question
 
 Warum bekommt dieselbe KI bei der einen Person eine treffsichere, brauchbare Antwort und bei der anderen Beliebiges? Meist ist das Modell identisch, der Unterschied liegt im Prompt. Ein Prompt ist der Text, mit dem du einem KI-Modell sagst, was du willst. Gute Prompts sind keine Zaubersprüche. Es sind **klare Anweisungen mit genug Kontext**, so wie du sie einer fähigen neuen Kollegin geben würdest, die von deiner Situation nichts weiß.
 
-Statt Regeln aufzuzählen, nimmt dieser Leitfaden **einen realistischen schwachen Prompt**, zerlegt ihn Zeile für Zeile und baut ihn neu. Jede Korrektur entspricht einer Gewohnheit, die du wiederverwenden kannst. Das ist die Anleitung für den Alltag. Wenn du Produkte baust oder den Katalog der Techniken suchst (Chain of Thought, Evaluation, strukturierte Ausgaben), lies danach unsere ausführliche Anleitung zum Prompt Engineering.
+Statt Regeln aufzuzählen, nimmt dieser Leitfaden **einen realistischen schwachen Prompt**, zerlegt ihn Zeile für Zeile und baut ihn neu. Jede Korrektur entspricht einer Gewohnheit, die du wiederverwenden kannst. Das ist die Anleitung für den Alltag. Wenn du Produkte baust oder den Katalog der Techniken suchst (Chain of Thought, Evaluation, strukturierte Ausgaben), lies danach unsere ausführliche [Anleitung zum Prompt Engineering](@guide:prompt-engineering-guide).
 
 ## Der Patient: ein schwacher Prompt (Beispiel)
 
@@ -84,7 +84,7 @@ Dein erster Prompt ist ein Entwurf. Lies die Antwort, finde die Lücke und antwo
 
 Ist die Antwort weiter schwach, hilft diese Tabelle bei der Ursachensuche:
 
-| Symptom | Wahrscheinliche Ursache | Abhilfe |
+| Symptom | Wahrscheinliche Ursache | Lösung |
 | --- | --- | --- |
 | Zu allgemein | Zielgruppe oder Kontext fehlt | Ergänze, für wen der Text ist, und ein konkretes Szenario |
 | Falsches Format | Format nicht genannt | Struktur und Länge festlegen |
@@ -143,11 +143,11 @@ Das hilft, macht dich aber nicht sicher. Stammt der eingefügte Text von einer W
 - Lauter gleichartige Beispiele, die das Modell überanpassen lassen.
 - Einem Prompt vertrauen, der einmal funktioniert hat. Variiere die Eingabe.
 
-**Datenschutz.** Füge keine Passwörter, Kundendaten oder vertraulichen Dokumente in ein Werkzeug ein, solange du dessen Datenrichtlinie nicht verstanden und akzeptiert hast. Prüfe auch, ob Gespräche zur Verbesserung von Modellen verwendet werden dürfen.
+**Datenschutz.** Füge keine Passwörter, Kundendaten oder vertraulichen Dokumente in ein KI-Tool ein, solange du dessen Datenrichtlinie nicht verstanden und akzeptiert hast. Prüfe auch, ob Gespräche zur Verbesserung von Modellen verwendet werden dürfen.
 
-**Wann das nicht zutrifft.** Für beiläufige Einzelfragen genügt ein normaler Satz. Bei automatisierten Abläufen kommen strukturierte Ausgabe und Evaluierung hinzu. Reasoning-Modelle brauchen womöglich weniger Schritt-für-Schritt-Anleitung, prüfe also den aktuellen Leitfaden deines Anbieters. Wir haben diese Gewohnheiten nicht selbst per Benchmark getestet: Sie stammen aus Anbieterempfehlungen und Praxis, und der Beispiel-Prompt oben ist ein anschauliches Beispiel.
+**Wann dieser Rat nicht gilt:** Für beiläufige Einzelfragen genügt ein normaler Satz. Bei automatisierten Abläufen kommen strukturierte Ausgabe und Evaluierung hinzu. Reasoning-Modelle brauchen womöglich weniger Schritt-für-Schritt-Anleitung, prüfe also den aktuellen Leitfaden deines Anbieters. Wir haben diese Gewohnheiten nicht selbst per Benchmark getestet: Sie stammen aus Anbieterempfehlungen und Praxis, und der Beispiel-Prompt oben ist ein anschauliches Beispiel.
 
-## Das Wichtigste auf einen Blick
+## Das Wichtigste in Kürze
 
 - Konkret schlägt clever: Ziel, Zielgruppe, Kontext, Format und Qualitätsmaßstab.
 - Ersetze Adjektive durch prüfbare Grenzen.
@@ -158,7 +158,9 @@ Das hilft, macht dich aber nicht sicher. Stammt der eingefügte Text von einer W
 
 Lade dir den kostenlosen [Spickzettel mit Prompt-Vorlage und Fehlerdiagnose](@res:prompts) unten herunter, damit du diese Gewohnheiten griffbereit hast.
 
-**Quellen (geprüft am 2026-12-02)**
+## Quellen
+
+Zuletzt geprüft: 2026-12-02.
 
 - [Anthropic: Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 - [OpenAI: Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)

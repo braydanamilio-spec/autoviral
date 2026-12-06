@@ -23,13 +23,13 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Das U.S. Copyright Office erklärt auf seinen Seiten zu Urheberrecht und künstlicher Intelligenz, dass das Urheberrecht menschliche Urheberschaft schützt und dass ein Prompt allein dich in der Regel nicht zum Urheber dessen macht, was ein Modell zurückgibt (sinngemäß; den genauen Wortlaut liest du auf den [KI-Seiten des Copyright Office](https://www.copyright.gov/ai/)). Dieser eine Punkt korrigiert eine Annahme, die viele beim ersten Versuch mit einem **kostenlosen KI-Bildgenerator** haben, und es ist nicht die einzige.
 
-Unten stehen sechs verbreitete Mythen, jeweils mit dem, was stimmt, und dem Beleg, den du selbst prüfen kannst. Der Leitfaden kürt kein Siegerwerkzeug, weil sich Funktionen, Kontingente und Bedingungen oft ändern. Wo der Beleg „lies die Bedingungen“ lautet, ist das die ehrliche Antwort: Die Bedingungen deines Tarifs sind die Quelle.
+Unten stehen sechs verbreitete Mythen, jeweils mit dem, was stimmt, und dem Beleg, den du selbst prüfen kannst. Der Leitfaden kürt keinen Sieger, weil sich Funktionen, Kontingente und Bedingungen oft ändern. Wo der Beleg „lies die Bedingungen“ lautet, ist das die ehrliche Antwort: Die Bedingungen deines Tarifs sind die Quelle.
 
 ## Sechs Mythen über kostenlose KI-Bildgeneratoren
 
 ### Mythos 1: „Gratis heißt ohne Haken“
 
-**Was stimmt:** Gratistarife tauschen normalerweise Bequemlichkeit gegen Einschränkungen. Die genauen Zahlen unterscheiden sich je nach Produkt und ändern sich, lies also die aktuelle Tarifseite jedes Werkzeugs.
+**Was stimmt:** Gratistarife tauschen normalerweise Bequemlichkeit gegen Einschränkungen. Die genauen Zahlen unterscheiden sich je nach Produkt und ändern sich, lies also die aktuelle Tarifseite jedes Tools.
 
 | Typische Grenze im Gratistarif | Was du dagegen tust |
 | --- | --- |
@@ -39,11 +39,11 @@ Unten stehen sechs verbreitete Mythen, jeweils mit dem, was stimmt, und dem Bele
 | Eingeschränkte kommerzielle Nutzung | Lizenz lesen, bevor du Bilder geschäftlich verwendest |
 | Öffentliche Galerien | Manche Dienste zeigen Werke aus dem Gratistarif öffentlich; vor dem Hochladen privaten Materials prüfen |
 
-**Beleg:** die Tarif- und Bedingungsseiten deines Werkzeugs an dem Datum, an dem du generierst. Speichere eine Kopie. Für einen breiteren Blick auf kostenlose Optionen für Schreiben, Bilder und Automatisierung gibt es Übersichten zu den besten kostenlosen KI-Tools und unseren [Leitfaden zum kostenlosen Workflow](@guide:free-workflow).
+**Beleg:** die Tarif- und Bedingungsseiten deines Tools an dem Datum, an dem du generierst. Speichere eine Kopie. Für einen breiteren Blick auf kostenlose Optionen für Schreiben, Bilder und Automatisierung gibt es Übersichten zu den besten kostenlosen KI-Tools und unseren [Leitfaden zum kostenlosen Workflow](@guide:free-workflow).
 
 ### Mythos 2: „Ich habe den Prompt getippt, also gehört mir das Urheberrecht“
 
-**Was stimmt:** Die Bedingungen des Werkzeugs können dir bestimmte Rechte einräumen, aber Bedingungen sind ein Vertrag, kein Urheberrecht. Das U.S. Copyright Office hat erklärt, dass das Urheberrecht Material mit ausreichender menschlicher Urheberschaft schützt, dass Prompts allein in der Regel nicht genügen und dass von Menschen vorgenommene Änderungen oder Anordnungen schutzfähig sein können. In anderen Ländern gelten andere Regeln.
+**Was stimmt:** Die Bedingungen des Tools können dir bestimmte Rechte einräumen, aber Bedingungen sind ein Vertrag, kein Urheberrecht. Das U.S. Copyright Office hat erklärt, dass das Urheberrecht Material mit ausreichender menschlicher Urheberschaft schützt, dass Prompts allein in der Regel nicht genügen und dass von Menschen vorgenommene Änderungen oder Anordnungen schutzfähig sein können. In anderen Ländern gelten andere Regeln.
 
 **Beleg:** die [KI-Seiten des Copyright Office](https://www.copyright.gov/ai/). In der Praxis zählen deine eigenen Bearbeitungen, dein Compositing und deine Auswahl, und ein rein generiertes Bild hat womöglich nur begrenzten Schutz.
 
@@ -78,7 +78,7 @@ Wenn du „freie Fläche für eine Überschrift“ verlangst, kannst du echten T
 
 ### Mythos 6: „Content Credentials belegen immer, woher ein Bild stammt“
 
-**Was stimmt:** Manche Werkzeuge hängen Herkunftsdaten in dem Format an, das der [C2PA-Standard](https://c2pa.org/) beschreibt. Die Unterstützung ist unterschiedlich, und Metadaten können verloren gehen, wenn Bilder neu gespeichert, bearbeitet oder auf manche Plattformen hochgeladen werden. Sie sind eine nützliche Ergänzung, nicht dein einziger Nachweis.
+**Was stimmt:** Manche Tools hängen Herkunftsdaten in dem Format an, das der [C2PA-Standard](https://c2pa.org/) beschreibt. Die Unterstützung ist unterschiedlich, und Metadaten können verloren gehen, wenn Bilder neu gespeichert, bearbeitet oder auf manche Plattformen hochgeladen werden. Sie sind eine nützliche Ergänzung, nicht dein einziger Nachweis.
 
 **Beleg:** Öffne deine exportierte Datei in einem Betrachter für Metadaten oder Credentials, speichere sie dann neu und prüfe erneut. Sind die Daten verschwunden, muss dein eigenes Protokoll den Nachweis tragen (Vorlage unten).
 
@@ -91,7 +91,7 @@ Wenn deine Bilder Teil eines Videos oder einer Inhaltsserie sind, zeigen unser [
 | Bedarf | Bessere Wahl | Grund |
 | --- | --- | --- |
 | Abstrakter Header, Stimmung oder Textur | Generieren | Kleine Fehler spielen keine Rolle |
-| Grafik, Diagramm oder Screenshot | Mit einem Diagramm- oder Designwerkzeug erstellen | Genauigkeit zählt, und Generatoren verfälschen Details |
+| Grafik, Diagramm oder Screenshot | Mit einem Diagramm- oder Design-Tool erstellen | Genauigkeit zählt, und Generatoren verfälschen Details |
 | Foto eines echten Produkts, Orts oder Menschen | Echte Fotografie | Ein erfundenes Bild kann Leser irreführen |
 | Logo oder Markenzeichen | Bewusst gestalten | Generierte Logos sind schwer zu schützen oder wiederzuverwenden |
 | Bild als Kern eines kostenpflichtigen Produkts oder einer Anzeige | Ein benanntes Asset beauftragen oder lizenzieren | Klare Rechtekette |
@@ -100,7 +100,7 @@ Lege Aufgabe, Größe und Stimmung fest, bevor du einen Generator öffnest: Ein 
 
 ### Ein Herkunftsprotokoll zum Kopieren
 
-Führe pro Bild eine kleine Datei oder eine Tabelle für das Projekt:
+Lege pro Bild eine kleine Datei an oder führe eine Tabelle für das ganze Projekt:
 
 ```yaml
 file: header-garden-v3.png
@@ -123,13 +123,13 @@ Bedingungen ändern sich, und „die Bedingungen sagten das, als ich es erstellt
 - **Barrierefreiheit:** Schreibe Alt-Texte, die beschreiben, was das Bild zeigt, nicht den Prompt.
 - **Überraschungen beim Hochskalieren:** Ein niedrig aufgelöster Export, für den Druck vergrößert, wirkt weich. Wähle also zuerst die Ausgabegröße.
 
-### Wann das NICHT gilt
+### Wann dieser Rat nicht gilt
 
-Die Punkte zum Urheberrecht beschreiben die veröffentlichte Position des U.S. Copyright Office und decken nicht jedes Land ab. Steht das Bild im Zentrum eines Produkts, einer Werbung oder eines Vertrags, hol dir qualifizierten Rechtsrat, statt dich auf einen Blogbeitrag oder die Werbeseite eines Werkzeugs zu verlassen.
+Die Punkte zum Urheberrecht beschreiben die veröffentlichte Position des U.S. Copyright Office und decken nicht jedes Land ab. Steht das Bild im Zentrum eines Produkts, einer Werbung oder eines Vertrags, hol dir qualifizierten Rechtsrat, statt dich auf einen Blogbeitrag oder die Werbeseite eines Tools zu verlassen.
 
 ## Setz es in die Praxis um
 
-Bereit, rund um deine Bilder eine vollständige kostenlose Werkzeugkette zu bauen? Öffne die kostenlose [Workflow-Ressource](@res:free-workflow) und ergänze deine Checkliste um eine Zeile „Bildlizenz“.
+Bereit, rund um deine Bilder eine vollständige kostenlose Tool-Kette zu bauen? Öffne die kostenlose [Workflow-Ressource](@res:free-workflow) und ergänze deine Checkliste um eine Zeile „Bildlizenz“.
 
 ## Das Wichtigste in Kürze
 
@@ -142,16 +142,21 @@ Bereit, rund um deine Bilder eine vollständige kostenlose Werkzeugkette zu baue
 ## Häufige Fragen
 
 ### Darf ich Bilder aus einem kostenlosen KI-Bildgenerator kommerziell nutzen?
-Manchmal, aber das hängt vom Werkzeug und vom Tarif ab. Lies die Bedingungen des genutzten Tarifs und bewahre eine Kopie auf, denn Gratistarife haben oft andere Erlaubnisse als bezahlte.
+
+Manchmal, aber das hängt vom Tool und vom Tarif ab. Lies die Bedingungen des genutzten Tarifs und bewahre eine Kopie auf, denn Gratistarife haben oft andere Erlaubnisse als bezahlte.
 
 ### Wem gehört ein KI-generiertes Bild?
-Die Bedingungen des Werkzeugs können dir bestimmte Rechte einräumen, aber das Urheberrecht ist eine eigene Frage, die je nach Land verschieden ist. Das U.S. Copyright Office sagt, dass menschliche Urheberschaft erforderlich ist, daher haben rein generierte Bilder womöglich nur begrenzten Schutz.
+
+Die Bedingungen des Tools können dir bestimmte Rechte einräumen, aber das Urheberrecht ist eine eigene Frage, die je nach Land verschieden ist. Das U.S. Copyright Office sagt, dass menschliche Urheberschaft erforderlich ist, daher haben rein generierte Bilder womöglich nur begrenzten Schutz.
 
 ### Warum verpfuscht KI Text und Hände in Bildern?
-Bildmodelle lernen visuelle Muster statt der Regeln von Rechtschreibung oder Anatomie, deshalb geraten feine Details oft falsch. Schneide zu, bearbeite den Bereich oder füge den Text selbst in einem Designwerkzeug ein.
+
+Bildmodelle lernen visuelle Muster statt der Regeln von Rechtschreibung oder Anatomie, deshalb geraten feine Details oft falsch. Schneide zu, bearbeite den Bereich oder füge den Text selbst in einem Design-Tool ein.
 
 ### Muss ich KI-generierte Bilder kennzeichnen?
+
 Nicht überall, aber manche Plattformen verlangen eine Offenlegung für realistisch wirkende synthetische Inhalte, und Kennzeichnen ist eine gute Praxis, wenn Betrachter getäuscht werden könnten. Prüfe die Regeln jeder Plattform, auf der du veröffentlichst.
 
 ### Wie sehen KI-Bilder weniger austauschbar aus?
+
 Sei bei Motiv, Stil, Komposition und Licht konkret, ergänze eine Zeile mit Dingen, die vermieden werden sollen, und bessere eine Änderung nach der anderen nach. Es hilft auch, eine generierte Basis mit eigener Bearbeitung oder Fotografie zu kombinieren.

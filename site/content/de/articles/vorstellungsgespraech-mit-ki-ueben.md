@@ -34,7 +34,7 @@ Dieses Mini-Projekt dauert etwa einen Abend. Am Ende hast du eine kleine Story-S
 | Fragenliste | Fragen aus der Stellenanzeige | Jede zu einer Anforderung gehört |
 | Story-Sammlung | Vier wahre Beispiele aus deinem Leben | Jedes vier kurze Teile hat |
 | Probegespräch | Ein Chat, der eine Frage nach der anderen stellt | Du fünf laut beantwortet hast |
-| Prüfskript | Ein Python-Skript für offline | Jede Markierung behoben oder erklärt ist |
+| Prüfskript | Ein Python-Skript, das offline läuft | Jede Markierung behoben oder erklärt ist |
 
 Dein Lebenslauf ist eine eigene Aufgabe. Braucht er noch Arbeit, erledige das zuerst mit dem Leitfaden zum [ehrlichen Überarbeiten des Lebenslaufs mit KI](@guide:ai-resume-builder). Hier üben wir nur, über das zu sprechen, was schon wahr ist.
 
@@ -59,7 +59,7 @@ Viele Interviewfragen verlangen ein Beispiel. Ein verbreiteter Aufbau ist STAR. 
 - **Action (Handlung):** die konkreten Schritte, die du unternommen hast.
 - **Result (Ergebnis):** was passiert ist und was du gelernt hast.
 
-Dieselbe Seite rät, die Beispiele auf die Stellenbeschreibung abzustimmen und aus Arbeit, Zuhause oder Ehrenamt zu schöpfen. Das [Karrierebüro des MIT](https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews) empfiehlt, drei bis fünf anpassbare Geschichten vorzubereiten. Es rät außerdem, den größten Teil der Antwort auf deine Handlungen zu verwenden, grob 60 Prozent als Richtwert, und für deinen eigenen Anteil „ich“ zu sagen.
+Dieselbe Seite rät, die Beispiele auf die Stellenbeschreibung abzustimmen und aus Arbeit, Zuhause oder Ehrenamt zu schöpfen. Das [Karrierebüro des MIT](https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews) empfiehlt, drei bis fünf anpassbare Geschichten vorzubereiten. Es rät außerdem, den größten Teil der Antwort auf deine Handlungen zu verwenden, grob 60 % als Richtwert, und für deinen eigenen Anteil „ich“ zu sagen.
 
 Schreibe jede Geschichte als vier kurze Notizen, nicht als Skript. Hast du keine bezahlte Arbeitserfahrung, nimm ein Kursprojekt, einen Verein oder eine Aufgabe in der Familie. Hat ein Ergebnis keine Zahl, sage in Worten, was sich geändert hat. Erfinde nie eine.
 
@@ -82,7 +82,7 @@ Meine Story-Notizen: [einfügen, ohne Namen]
 
 Eine Rolle und klare, konkrete Anweisungen zu geben, folgt [Anthropics Prompting-Ratschlägen](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), und die Idee lässt sich auf andere Assistenten übertragen. Jeder Chat-Assistent kann das versuchen. Stellt er trotzdem drei Fragen auf einmal, wiederhole Regel 1. Warum die Formulierung das Verhalten ändert, erklärt [bessere Prompts schreiben](@guide:prompts).
 
-Antworte laut mit Timer und tippe oder diktiere dann ungefähr, was du gesagt hast. Eine ausgefeilte Antwort vom Bildschirm abzulesen, trainiert die falsche Fähigkeit. Ein Sprachmodus hilft, falls dein Werkzeug einen hat, aber prüfe dessen Datenschutzeinstellungen gesondert.
+Antworte laut mit Timer und tippe oder diktiere dann ungefähr, was du gesagt hast. Eine ausgefeilte Antwort vom Bildschirm abzulesen, trainiert die falsche Fähigkeit. Ein Sprachmodus hilft, falls dein Tool einen hat, aber prüfe dessen Datenschutzeinstellungen gesondert.
 
 ## Schritt 4: Antworten offline prüfen
 
@@ -146,7 +146,7 @@ assert check(revised, confirmed) == []
 assert check({}, set())[:4] == ["missing " + p for p in PARTS]
 ```
 
-Es gibt aus:
+Die Ausgabe:
 
 ```text
 draft ['action part is thin', "more 'we' than 'I' in action", 'unconfirmed number: 90']
@@ -186,7 +186,7 @@ Für „Das weiß ich nicht“ funktioniert ein schlichtes Muster: Sage, was du 
 
 ## Schütze deine Daten
 
-Entferne Adresse, Telefonnummer, Ausweisnummern und Namen anderer Personen, bevor du etwas einfügst. Lass alles weg, was dein jetziger oder früherer Arbeitgeber als vertraulich ansehen würde. Für ChatGPT beschreibt die [Seite von OpenAI zu den Datenkontrollen](https://help.openai.com/en/articles/7730893-data-controls-faq) eine Einstellung, die verhindert, dass neue Chats zum Training verwendet werden, sowie eine Option für temporäre Chats. Andere Werkzeuge unterscheiden sich, prüfe also jedes einzeln. Den Rest decken die [Checkliste zu den Datenschutzeinstellungen](@guide:ai-privacy-checklist) und die [Checkliste zur sicheren KI-Nutzung](@res:safety) ab.
+Entferne Adresse, Telefonnummer, Ausweisnummern und Namen anderer Personen, bevor du etwas einfügst. Lass alles weg, was dein jetziger oder früherer Arbeitgeber als vertraulich ansehen würde. Für ChatGPT beschreibt die [Seite von OpenAI zu den Datenkontrollen](https://help.openai.com/en/articles/7730893-data-controls-faq) eine Einstellung, die verhindert, dass neue Chats zum Training verwendet werden, sowie eine Option für temporäre Chats. Andere Tools unterscheiden sich, prüfe also jedes einzeln. Den Rest decken die [Checkliste zu den Datenschutzeinstellungen](@guide:ai-privacy-checklist) und die [Checkliste zur sicheren KI-Nutzung](@res:safety) ab.
 
 ## Zur Vertiefung
 
@@ -198,7 +198,7 @@ Entferne Adresse, Telefonnummer, Ausweisnummern und Namen anderer Personen, bevo
 
 **Kenne die Grenzen.** Die KI kennt die Bewertungsmaßstäbe dieses Arbeitgebers nicht, und öffentliche Informationen über ein Unternehmen, die sie nennt, können veraltet oder falsch sein. Prüfe sie auf den Seiten des Unternehmens. Freunde, Mentorinnen oder Berufsberater bemerken Dinge, die ein Chat nicht bemerken kann.
 
-## Das Wichtigste
+## Das Wichtigste in Kürze
 
 - Schreibe zuerst wahre Geschichten und lass die KI dann nachfragen.
 - Eine Frage nach der anderen, laut beantwortet, Rückmeldung danach.

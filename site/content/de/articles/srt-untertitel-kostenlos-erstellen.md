@@ -43,7 +43,7 @@ Die Zeit besteht aus Stunden, Minuten, Sekunden, dann einem **Komma** und Millis
 
 ## Den ersten Entwurf erstellen
 
-Zwei unserer kostenlosen Werkzeuge können eine SRT erzeugen. Welches du nimmst, hängt davon ab, was du als Nächstes vorhast.
+Zwei unserer kostenlosen Tools können eine SRT erzeugen. Welches du nimmst, hängt davon ab, was du als Nächstes vorhast.
 
 | | [Sprache zu Text](/de/apps/speech-to-text/) | [Untertitel-Studio](/de/apps/subtitle-studio/) |
 | --- | --- | --- |
@@ -80,7 +80,7 @@ Soll ein Chatbot bei der Zeichensetzung helfen, verlange, dass Zahlen und Zeitbe
 
 Netflix veröffentlicht Lieferregeln für eigene Produktionen. Sie sind ein nützlicher Maßstab, kein Gesetz für deinen Kanal. Die [allgemeinen Anforderungen](https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements) erlauben höchstens zwei Zeilen und eine Cue-Dauer von fünf Sechstel Sekunden bis 7 Sekunden. Der [englische Styleguide](https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide) legt 42 Zeichen pro Zeile und bis zu 20 Zeichen pro Sekunde für Programme für Erwachsene fest.
 
-Das Untertitel-Studio nutzt standardmäßig 42 Zeichen und 2 Zeilen. Ein Cue, der nicht passt, wird in mehrere Cues geschnitten, und ohne Wort-Zeitstempel wird die Zeit im Verhältnis zur Zeichenzahl verteilt. Prüfe die neuen Schnittpunkte nach Gehör. Das Werkzeug repariert keinen Cue, der zu schnell zum Lesen ist: Kürze den Satz oder verlängere den Cue.
+Das Untertitel-Studio nutzt standardmäßig 42 Zeichen und 2 Zeilen. Ein Cue, der nicht passt, wird in mehrere Cues geschnitten, und ohne Wort-Zeitstempel wird die Zeit im Verhältnis zur Zeichenzahl verteilt. Prüfe die neuen Schnittpunkte nach Gehör. Das Tool repariert keinen Cue, der zu schnell zum Lesen ist: Kürze den Satz oder verlängere den Cue.
 
 ## Das Timing korrigieren
 
@@ -95,11 +95,11 @@ Das Untertitel-Studio nutzt standardmäßig 42 Zeichen und 2 Zeilen. Ein Cue, de
 
 **Verschieben** wird in Sekunden angegeben. Plus lässt Untertitel später erscheinen, Minus früher, und Zeiten gehen nie unter null.
 
-Das Menü für die Bildrate multipliziert jede Zeit mit einem festen Verhältnis. Der Eintrag „23.976 → 25“ multipliziert mit etwa 1,0427, wodurch die Zeiten später werden. „25 → 23.976“ multipliziert mit etwa 0,959. Verlass dich nicht allein auf die Beschriftung: Teste nach der Wahl eine Zeile nahe dem **Ende** des Videos. Hat sich die Abweichung verdoppelt, nimm den entgegengesetzten Eintrag.
+Das Menü für die Bildrate multipliziert jede Zeit mit einem festen Verhältnis. Der Eintrag „23,976 → 25“ multipliziert mit etwa 1,0427, wodurch die Zeiten später werden. „25 → 23,976“ multipliziert mit etwa 0,959. Verlass dich nicht allein auf die Beschriftung: Teste nach der Wahl eine Zeile nahe dem **Ende** des Videos. Hat sich die Abweichung verdoppelt, nimm den entgegengesetzten Eintrag.
 
 ## Die Datei mit Python prüfen
 
-Die Werkzeuge oben melden weder Überschneidungen noch Lesegeschwindigkeit. Dieses Skript nutzt nur die Standardbibliothek, braucht kein Netzwerk und verschiebt oder streckt außerdem Zeiten.
+Die Tools oben melden weder Überschneidungen noch Lesegeschwindigkeit. Dieses Skript nutzt nur die Standardbibliothek, braucht kein Netzwerk und verschiebt oder streckt außerdem Zeiten.
 
 ```python
 import re
@@ -193,7 +193,7 @@ assert parse(write(cues)) == cues
 assert to_text(retime(cues, factor=25 / 23.976)[2][0]) == "00:00:05,214"
 ```
 
-Speichere es als `srtcheck.py` und starte `python3 srtcheck.py`. Als wir diesen Block ausgeführt haben, gab er aus:
+Speichere es als `srtcheck.py` und starte `python3 srtcheck.py`. Beim Ausführen dieses Blocks erschien diese Ausgabe:
 
 ```text
 cue 2: duration outside 5/6 to 7 s
@@ -214,17 +214,17 @@ Der Parser ist absichtlich streng: Er bricht bei einer fehlenden Leerzeile oder 
 
 In YouTube Studio sind [die dokumentierten Schritte](https://support.google.com/youtube/answer/2734796): **Untertitel** (Subtitles) öffnen, Video wählen, Sprache hinzufügen, auf **Hinzufügen** (Add) klicken, **Datei hochladen** (Upload file) wählen, **Mit Timing** (With timing) auswählen, auf **Weiter** (Continue) klicken, Datei auswählen und speichern. Sieh dir das Video danach mit eingeschalteten Untertiteln an.
 
-Wenn du auch das Video selbst bearbeitest, helfen dir kostenlose KI-Videotools, [KI für YouTuber](@guide:ai-for-youtube-creators) und ein [Workflow mit kostenlosen KI-Tools](@guide:free-workflow). Für Mitschnitte von Gesprächen deckt [KI-Meeting-Protokoll](@guide:ai-meeting-notes) die Zusammenfassung ab, und [was Tokens sind](@guide:tokens) erklärt, wie Modelle Text in Stücke zerlegen.
+Wenn du auch das Video selbst bearbeitest, helfen dir kostenlose KI-Videotools, [KI für YouTuber](@guide:ai-for-youtube-creators) und ein [Workflow mit kostenlosen KI-Tools](@guide:free-workflow). Für Aufnahmen von Gesprächen deckt [KI-Meeting-Protokoll](@guide:ai-meeting-notes) die Zusammenfassung ab, und [was Tokens sind](@guide:tokens) erklärt, wie Modelle Text in Stücke zerlegen.
 
 ## Vertiefung
 
-**Wie die Zeitstempel entstehen.** Beide Werkzeuge dekodieren das Audio im Browser auf 16 kHz und transkribieren es in 30-Sekunden-Fenstern mit Überlappung. „Sprache zu Text“ fordert von Whisper Segment-Zeitstempel an. Das Untertitel-Studio fordert Wort-Zeitstempel an und beginnt dann einen neuen Cue bei einer Pause, nach satzbeendenden Zeichen, nach einer Höchstdauer oder wenn der Text nicht mehr passt. Das sind Schätzungen des Modells, also kann ein Cue etwas vor oder nach der Stimme beginnen.
+**Wie die Zeitstempel entstehen.** Beide Tools dekodieren das Audio im Browser auf 16 kHz und transkribieren es in 30-Sekunden-Fenstern mit Überlappung. „Sprache zu Text“ fordert von Whisper Segment-Zeitstempel an. Das Untertitel-Studio fordert Wort-Zeitstempel an und beginnt dann einen neuen Cue bei einer Pause, nach satzbeendenden Zeichen, nach einer Höchstdauer oder wenn der Text nicht mehr passt. Das sind Schätzungen des Modells, also kann ein Cue etwas vor oder nach der Stimme beginnen.
 
 **Wort-Zeitstempel bleiben in SRT nicht erhalten.** SRT speichert nur den Zeitbereich des Cues. Nach den Auto-Untertiteln arbeitet das Studio mit dem SRT-Text im Eingabefeld, deshalb sollte eine daraus erzeugte Karaoke-ASS Wort für Wort geprüft werden.
 
-**Stereodateien.** Die Werkzeuge mitteln die ersten beiden Kanäle. Liegt eine Person auf einem sehr leisen Kanal, korrigiere die Tonmischung vor dem Transkribieren.
+**Stereodateien.** Die Tools mitteln die ersten beiden Kanäle. Liegt eine Person auf einem sehr leisen Kanal, korrigiere die Tonmischung vor dem Transkribieren.
 
-**Modellwahl.** Das [Whisper-Repository](https://github.com/openai/whisper) führt größere Modelle als tiny und base auf und sagt, dass die Leistung je nach Sprache stark schwankt. Die Browser-Werkzeuge bieten nur die beiden kleinen. Ist der Entwurf schlecht, ist ein größeres, lokal ausgeführtes Modell eine Option, auf Kosten von Einrichtung und Arbeitsspeicher.
+**Modellwahl.** Das [Whisper-Repository](https://github.com/openai/whisper) führt größere Modelle als tiny und base auf und sagt, dass die Leistung je nach Sprache stark schwankt. Die Browser-Tools bieten nur die beiden kleinen. Ist der Entwurf schlecht, ist ein größeres, lokal ausgeführtes Modell eine Option, auf Kosten von Einrichtung und Arbeitsspeicher.
 
 **Grenzen des Prüfers.** Er kann nicht erkennen, ob die Wörter stimmen oder ein Cue zur Stimme passt. Er zählt Zeichen als Python-Codepunkte, also normalisiere zerlegten Text mit Akzenten (NFC) vorher.
 
@@ -232,7 +232,7 @@ Wenn du auch das Video selbst bearbeitest, helfen dir kostenlose KI-Videotools, 
 
 ### Kann ich Untertitel erstellen, ohne mein Video hochzuladen?
 
-Ja. Bei beiden Werkzeugen wird die Aufnahme auf deinem Gerät verarbeitet. Nur die Modell- und Laufzeitdateien werden heruntergeladen.
+Ja. Bei beiden Tools wird die Aufnahme auf deinem Gerät verarbeitet. Nur die Modell- und Laufzeitdateien werden heruntergeladen.
 
 ### Sind die Untertitel ins Bild eingebrannt?
 
@@ -242,9 +242,9 @@ Nein. Du erhältst eine separate Datei. Das Untertitel-Studio kann keine Unterti
 
 Nimm, was das Ziel verlangt. YouTube akzeptiert beide. Webseiten mit dem HTML-Element `track` nutzen WebVTT.
 
-### Können die Werkzeuge die Untertitel übersetzen?
+### Können die Tools die Untertitel übersetzen?
 
-Diese Werkzeuge transkribieren die gesprochene Sprache; sie sind auf Transkription eingestellt, nicht auf Übersetzung. Übersetze den Text separat, behalte die Zeiten bei und lass jemanden lesen, der die Sprache kann.
+Diese Tools transkribieren die gesprochene Sprache; sie sind auf Transkription eingestellt, nicht auf Übersetzung. Übersetze den Text separat, behalte die Zeiten bei und lass jemanden lesen, der die Sprache kann.
 
 ### Wie lange dauert das?
 

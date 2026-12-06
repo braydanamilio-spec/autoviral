@@ -125,7 +125,7 @@ Googles [Hilfe zu Gemini-Apps](https://support.google.com/gemini/answer/13275745
 
 Passe den Prompt an das Dokument an. Bei Forschungsarbeiten frage nach Fragestellung, Methode, Stichprobe, Ergebnissen und Grenzen (siehe [KI für Paper](@guide:ai-for-research-papers)). Bei Finanzberichten verlange Zahlen genau wie geschrieben, mit Einheiten und Zeiträumen. Bei Transkripten frage nach Entscheidungen, Aufgaben und offenen Fragen ([KI-Meeting-Protokoll](@guide:ai-meeting-notes)). Bei als PDF exportierten Tabellen denk an die Originaldaten ([KI für Excel](@guide:ai-for-excel)). Studierende finden lernspezifische Tipps unter [KI-Tools für Studenten](@guide:ai-tools-for-students). Um später Teile zu automatisieren, probiere das n8n-Einsteiger-Tutorial oder unsere Übersicht kostenloser KI-Tools.
 
-**Wann dieser Rat NICHT gilt.** Ist das Dokument kurz, lies es einfach. Könnte eine falsche Zusammenfassung jemandem schaden, etwa bei medizinischen oder juristischen Texten, nutze die KI-Ausgabe nur, um Stellen zu finden, die du dann selbst liest. Die abschließende Empfehlung in deinem Briefing schreibst du selbst; die Entscheidung ist eine Aufgabe für Menschen.
+**Wann dieser Rat nicht gilt:** Ist das Dokument kurz, lies es einfach. Könnte eine falsche Zusammenfassung jemandem schaden, etwa bei medizinischen oder juristischen Texten, nutze die KI-Ausgabe nur, um Stellen zu finden, die du dann selbst liest. Die abschließende Empfehlung in deinem Briefing schreibst du selbst; die Entscheidung ist eine Aufgabe für Menschen.
 
 Bevor du ein KI-gestütztes Briefing teilst, lass es durch unsere kostenlose [Checkliste zu Halluzinationen und Faktencheck](@res:hallucination) laufen, damit jede Zahl und Aussage zuerst geprüft ist.
 

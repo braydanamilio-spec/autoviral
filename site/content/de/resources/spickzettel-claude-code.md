@@ -40,7 +40,7 @@ Bei großen Aufgaben ergänze: „Schlage zuerst einen Plan vor. Bearbeite noch 
 
 - [ ] Vor großen Änderungen committen; für Experimente einen Branch nutzen.
 - [ ] Jeden Befehl vor der Freigabe lesen, besonders Löschen, sudo und Installationen.
-- [ ] Keine Geheimnisse in Dateien, die das Werkzeug lesen kann; Umgebungsvariablen nutzen.
+- [ ] Keine Geheimnisse in Dateien, die das Tool lesen kann; Umgebungsvariablen nutzen.
 - [ ] Tests ausführen und `git diff` lesen, bevor ich committe.
 - [ ] Vorsicht bei nicht vertrauenswürdigem Text aus Issues und Webseiten.
 

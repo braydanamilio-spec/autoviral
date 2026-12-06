@@ -51,12 +51,12 @@ Erkläre die Regel älteren Verwandten und Kindern in je einem Satz: „Wenn jem
 
 ## Währenddessen: was du beim Anruf tust
 
-- **Halt an.** Dringlichkeit ist der Druck, der auf dich ausgeübt wird. Ein paar Minuten zu prüfen ist angemessen.
+- **Halte inne.** Dringlichkeit ist der Druck, der auf dich ausgeübt wird. Ein paar Minuten zu prüfen ist angemessen.
 - **Bestätige keine Details.** Lass den Anrufer die Namen nennen. Sag nicht „Bist du es, Minh?“
 - **Frag nach dem Codewort.** Ist es falsch, fehlt es oder wird es abgetan, behandle den Anruf als ungeprüft.
 - **Leg auf und ruf zurück** über deine gespeicherte Nummer, nicht über eine Nummer, die der Anrufer dir gibt, und nicht per Wahlwiederholung bei einem unbekannten Anruf.
 - **Keine Antwort? Versuch andere.** Einen anderen Verwandten, einen Freund, den Arbeitsplatz oder die Schule.
-- **Sende in der Zwischenzeit nichts.** Keine Überweisung, keine Gutscheinkartennummern, keine Codes, keine App-Installationen, keine Links.
+- **Schicke in der Zwischenzeit nichts.** Keine Überweisung, keine Gutscheinkartennummern, keine Codes, keine App-Installationen, keine Links.
 
 Warnzeichen, bei denen du sofort auflegen solltest:
 
@@ -114,7 +114,7 @@ Auf roboterhafte Töne zu achten verlangt von dir, einen technischen Wettlauf zu
 
 Perfekt ist das nicht. Ein verlorenes oder gestohlenes Telefon oder ein gekapertes Messenger-Konto kann einen Rückruf aushebeln. Deshalb gibt es das Codewort und einen zweiten Kontakt: Jeder schließt eine Lücke des anderen.
 
-Dieselbe Idee „vertraue nicht dem Inhalt, prüfe über einen anderen Weg“ findest du in unserem [Leitfaden zur sicheren KI-Nutzung](@guide:safety), und die [Checkliste für sichere KI-Nutzung](@res:safety) ist eine einseitige Ergänzung. Wenn KI-Werkzeuge dir zu einem verdächtigen Anruf raten, denk daran, dass sie falsch liegen können: siehe [KI-Halluzinationen](@guide:hallucination).
+Dieselbe Idee „vertraue nicht dem Inhalt, prüfe über einen anderen Weg“ findest du in unserem [Leitfaden zur sicheren KI-Nutzung](@guide:safety), und die [Checkliste für sichere KI-Nutzung](@res:safety) ist eine einseitige Ergänzung. Wenn KI-Tools dir zu einem verdächtigen Anruf raten, denk daran, dass sie falsch liegen können: siehe [KI-Halluzinationen](@guide:hallucination).
 
 ## Häufige Fragen
 

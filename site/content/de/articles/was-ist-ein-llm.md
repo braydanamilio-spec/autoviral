@@ -15,7 +15,7 @@ sources: Vaswani et al., Attention Is All You Need (arXiv)|https://arxiv.org/abs
 related: tokens, context, hallucination, prompts
 level: Einsteiger
 verified: 2026-12-02
-value: Eine lauffähige Demo zu Temperatur und Softmax in 15 Zeilen, die das Sampling des nächsten Tokens greifbar macht, plus eine Entscheidungstabelle, wann LLM, Suchmaschine oder normaler Code das richtige Werkzeug ist.
+value: Eine lauffähige Demo zu Temperatur und Softmax in 15 Zeilen, die das Sampling des nächsten Tokens greifbar macht, plus eine Entscheidungstabelle, wann LLM, Suchmaschine oder normaler Code das richtige Tool ist.
 format: explainer-deep
 opening: question
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
@@ -102,7 +102,7 @@ print(random.choices(tokens, weights=softmax(logits, 1.0))[0])
 
 Bei Temperatur 0,2 bekommt „mat“ etwa 0,99; bei 2,0 fällt der Wert auf etwa 0,47, und unwahrscheinliche Wörter gewinnen Anteile. Niedrige Temperatur macht die Ausgabe gleichmäßiger, hohe Temperatur abwechslungsreicher. Selbst bei sehr niedrigen Einstellungen sind gehostete Modelle oft nicht perfekt reproduzierbar, baue also keinen Test, der zweimal identischen Text braucht. Unsere [Anleitung zu Prompts](@guide:prompts) zeigt, wie du mit diesen Einstellungen experimentierst, und [Anthropics Best Practices für Prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) behandeln die Seite der Anweisungen.
 
-## Wo die Analogie bricht: Grenzen und das richtige Werkzeug
+## Wo die Analogie bricht: Grenzen und das richtige Tool
 
 **Was ein LLM nicht ist.** Es ist keine Suchmaschine: Ohne Anbindung an eine Such- oder Dokumentenfunktion erzeugt es Text aus Mustern, statt nachzuschlagen. Es ist keine Faktendatenbank: Es speichert statistische Muster und kann daher Details vermischen oder erfinden. Und seine Sprachgewandtheit ist eine Eigenschaft des Schreibens, keine Garantie für Richtigkeit.
 
@@ -121,7 +121,7 @@ Bei Temperatur 0,2 bekommt „mat“ etwa 0,99; bei 2,0 fällt der Wert auf etwa
 
 Aus dem Mechanismus folgen praktische Gewohnheiten: Sei konkret (siehe [bessere Prompts schreiben](@guide:prompts) und die [Prompt-Engineering-Anleitung](@guide:prompt-engineering-guide)), liefere Quelltext mit, wenn Fakten zählen, prüfe Namen, Zahlen, Daten und Zitate, und behandle die erste Antwort als Entwurf. Unsere Liste der besten kostenlosen KI-Tools zeigt, wie sich Assistenten unterscheiden.
 
-**Wann das NICHT gilt.** Das Bild vom „Vorhersagen des nächsten Tokens“ trifft den Kernmechanismus, aber echte Produkte ergänzen Trainingsstufen, Werkzeuge, Suche und manchmal zusätzliche Denkschritte. Für solche Systeme untertreibt „es rät nur das nächste Wort“, was das ganze Produkt leistet, während „es versteht“ übertreibt. Modellgrößen werden oft nicht veröffentlicht, sei also skeptisch gegenüber jeder einzelnen Parameterzahl, die zitiert wird.
+**Wann dieser Rat nicht gilt:** Das Bild vom „Vorhersagen des nächsten Tokens“ trifft den Kernmechanismus, aber echte Produkte ergänzen Trainingsstufen, Werkzeuge, Suche und manchmal zusätzliche Denkschritte. Für solche Systeme untertreibt „es rät nur das nächste Wort“, was das ganze Produkt leistet, während „es versteht“ übertreibt. Modellgrößen werden oft nicht veröffentlicht, sei also skeptisch gegenüber jeder einzelnen Parameterzahl, die zitiert wird.
 
 ## Mit Tokens üben
 
@@ -155,4 +155,4 @@ Sie erzeugen plausiblen Text, statt geprüfte Fakten abzurufen. Ist Information 
 
 ### Denkt oder versteht ein LLM?
 
-Darüber wird gestritten. Es kann Aufgaben erledigen, die wie logisches Denken aussehen, arbeitet aber, indem es aus Text gelernte Zahlen verarbeitet, und kann auf überraschende Weise scheitern. Am sichersten behandelst du es als mächtiges Textwerkzeug, dessen Ausgabe du prüfst, nicht als unfehlbaren Verstand.
+Darüber wird gestritten. Es kann Aufgaben erledigen, die wie logisches Denken aussehen, arbeitet aber, indem es aus Text gelernte Zahlen verarbeitet, und kann auf überraschende Weise scheitern. Am sichersten behandelst du es als mächtiges Text-Tool, dessen Ausgabe du prüfst, nicht als unfehlbaren Verstand.
