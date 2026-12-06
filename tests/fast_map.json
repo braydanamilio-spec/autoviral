@@ -10,7 +10,7 @@
     {"name": "voiced-scripts", "cmd": "python3 tests/check_voiced_scripts.py", "paths": ["^render/", "^pipeline/", "^scripts/", "^tests/check_voiced_scripts\\.py$"]},
     {"name": "video-pipeline", "cmd": "python3 tests/check_video_pipeline.py && python3 tests/check_qc_pace.py && python3 tests/check_qc_norm.py", "paths": ["^scripts/(video_pipeline|qc)", "^pipeline/", "^tests/check_(video_pipeline|qc_pace|qc_norm)\\.py$"]},
     {"name": "textnorm", "cmd": "python3 tests/check_textnorm.py", "paths": ["^render/textnorm\\.py$", "^tests/check_textnorm\\.py$", "^site/listen_tts\\.py$"]},
-    {"name": "loudnorm", "cmd": "python3 tests/check_loudnorm.py", "paths": ["^render/loud\\.py$", "^render/tts\\.py$", "^site/listen_tts\\.py$", "^tests/check_loudnorm\\.py$"]},
+    {"name": "loudnorm", "cmd": "python3 tests/check_loudnorm.py", "paths": ["^render/loud\\.py$", "^render/tts\\.py$", "^site/listen_tts\\.py$", "^tests/check_loudnorm\\.py$"], "deps": [{"apt": "ffmpeg", "bin": "ffmpeg"}]},
     {"name": "listen-split", "cmd": "python3 tests/check_listen_split.py", "paths": ["^site/listen_tts\\.py$", "^site/static/listen\\.js$", "^tests/check_listen_split\\.py$"]},
     {"name": "listen-audio", "cmd": "python3 tests/check_listen_audio.py", "paths": ["^site/build\\.py$", "^site/static/listen\\.js$", "^site/listen_tts\\.py$", "^tests/check_listen_audio\\.py$"]},
     {"name": "video-embed", "cmd": "python3 tests/check_video_embed.py", "paths": ["^site/video_block\\.py$", "^scripts/attach_video\\.py$", "^tests/check_video_embed\\.py$"]},
