@@ -63,6 +63,8 @@ jobs:
         https://aistepguide.com/ar/apps/pdf-toolkit/
         https://aistepguide.com/vi/apps/qr-code/
         https://aistepguide.com/apps/speech-to-text/
+        https://aistepguide.com/apps/prompt-diff/
+        https://aistepguide.com/apps/prompt-library/
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:

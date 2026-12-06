@@ -12,6 +12,7 @@ code_test: run
 updated: 2026-12-04
 sources: OpenAI: What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them;;OpenAI tiktoken|https://github.com/openai/tiktoken;;Anthropic: Token counting|https://platform.claude.com/docs/en/build-with-claude/token-counting;;Anthropic: Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Google Gemini API: Tokens|https://aistudio.google.com/docs/tokens
 format: myth-fact
+quiz: Which of these counts toward the tokens of one chat request?|3|Besides your typed message, earlier messages, system instructions, attached files, tool results and the reply itself all count.|Only the message you just typed|Your message and the reply only|Instructions, earlier messages, files, tool results and the reply;;Why can a two-line reply still be expensive?|1|Some models spend reasoning (thinking) tokens before they answer, and those can count toward output.|Hidden reasoning tokens can count as output|The tokenizer charges per line|Short answers are billed at a higher rate;;Can one token count be trusted for every provider?|2|No: each model family has its own tokenizer and vocabulary, so the same text gives different counts.|Yes, a token is a standard unit|No, each family tokenizes differently|Only for English text
 opening: generic-you-situation
 ---
 

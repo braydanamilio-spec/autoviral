@@ -72,6 +72,30 @@ def check_page(name, text):
     return bad
 
 
+def parse_quiz(raw):
+    """front matter `quiz: question|correct (1-based)|explanation|option|option[|option[|option]];;next...` (keep in step with site/build.py parse_quiz)."""
+    return [[x.strip() for x in q.split("|")] for q in (raw or "").split(";;") if q.strip()]
+
+
+def check_quiz(arts):
+    bad = []
+    for a in arts:
+        raw = (a.get("meta") or {}).get("quiz")
+        if not raw: continue
+        qs = parse_quiz(raw); k = a["key"]
+        if not 3 <= len(qs) <= 5: bad.append("quiz needs 3-5 questions, has %d: %s" % (len(qs), k))
+        for i, f in enumerate(qs, 1):
+            opts = f[3:]
+            if len(f) < 5 or not f[1].isdigit(): bad.append("quiz q%d malformed (question|correct|explanation|2-4 options): %s" % (i, k)); continue
+            if not 2 <= len(opts) <= 4 or any(not o for o in opts): bad.append("quiz q%d needs 2-4 non-empty options: %s" % (i, k))
+            elif not 1 <= int(f[1]) <= len(opts): bad.append("quiz q%d correct answer %s out of range: %s" % (i, f[1], k))
+            if len(set(o.lower() for o in opts)) != len(opts): bad.append("quiz q%d has duplicate options: %s" % (i, k))
+            if len(f[0]) < 8 or len(f[2]) < 20: bad.append("quiz q%d question or explanation too short: %s" % (i, k))
+        if len({f[0].lower() for f in qs}) != len(qs): bad.append("quiz has duplicate questions: %s" % k)
+        if re.search(r'"@type"\s*:\s*"(Quiz|HowTo)"', a.get("body", "")): bad.append("Quiz/HowTo markup is not allowed: %s" % k)
+    return bad
+
+
 def check_html(arts, root):
     bad, n = [], 0
     for a in arts:
@@ -130,7 +154,7 @@ def main():
     o = p.parse_args()
     drafts = [dict(a, key="draft:" + a["key"]) for a in G.load_drafts()] if o.cmd != "html" else []
     arts = [a for a in G.load() + drafts if o.only in a["key"]]
-    bad = check_code(arts, not o.no_run) if o.cmd == "code" else check_html(arts, o.root) if o.cmd == "html" else check_links(arts)
+    bad = (check_code(arts, not o.no_run) + check_quiz(arts)) if o.cmd == "code" else check_html(arts, o.root) if o.cmd == "html" else check_links(arts)
     for b in bad:
         print("::error title=article-qa::" + b)
     print("article-qa %s: %d problem(s)" % (o.cmd, len(bad)))

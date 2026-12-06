@@ -601,6 +601,58 @@ def write(rel, content):
     ALL_FILES.add("/" + rel.lstrip("/"))
 
 
+QUIZ_STR = {   # title, check, retry, score ({n} right of {t}), pick (unanswered), good, bad
+    "en": ("Check yourself", "Check answers", "Try again", "You got {n} of {t}.", "Pick an answer for every question first.", "Correct.", "Not quite."),
+    "vi": ("Tự kiểm tra", "Chấm điểm", "Làm lại", "Bạn đúng {n} trên {t} câu.", "Hãy chọn đáp án cho mọi câu trước.", "Đúng.", "Chưa đúng."),
+    "pt": ("Teste-se", "Verificar respostas", "Tentar de novo", "Você acertou {n} de {t}.", "Escolha uma resposta em cada pergunta primeiro.", "Correto.", "Quase."),
+    "de": ("Teste dich", "Antworten prüfen", "Nochmal", "Du hast {n} von {t} richtig.", "Wähle zuerst bei jeder Frage eine Antwort.", "Richtig.", "Nicht ganz."),
+    "fr": ("Testez-vous", "Vérifier les réponses", "Réessayer", "Vous avez {n} bonne(s) réponse(s) sur {t}.", "Choisissez d'abord une réponse à chaque question.", "Exact.", "Pas tout à fait."),
+    "es": ("Compruébalo", "Comprobar respuestas", "Intentar de nuevo", "Acertaste {n} de {t}.", "Primero elige una respuesta en cada pregunta.", "Correcto.", "No exactamente."),
+    "it": ("Mettiti alla prova", "Controlla le risposte", "Riprova", "Hai risposto bene a {n} su {t}.", "Prima scegli una risposta per ogni domanda.", "Giusto.", "Non proprio."),
+    "id": ("Uji dirimu", "Periksa jawaban", "Coba lagi", "Kamu benar {n} dari {t}.", "Pilih jawaban untuk setiap pertanyaan dulu.", "Benar.", "Belum tepat."),
+    "tr": ("Kendini dene", "Cevapları kontrol et", "Tekrar dene", "{t} sorudan {n} tanesini doğru yaptın.", "Önce her soru için bir cevap seç.", "Doğru.", "Tam değil."),
+    "ru": ("Проверьте себя", "Проверить ответы", "Ещё раз", "Верно: {n} из {t}.", "Сначала выберите ответ на каждый вопрос.", "Верно.", "Не совсем."),
+    "ja": ("理解度チェック", "答えを確認", "もう一度", "{t}問中{n}問正解です。", "まずすべての問題に答えてください。", "正解です。", "惜しい。"),
+    "ko": ("스스로 확인하기", "정답 확인", "다시 하기", "{t}문제 중 {n}문제를 맞혔습니다.", "먼저 모든 문제에 답을 고르세요.", "정답입니다.", "아쉽네요."),
+    "th": ("ทดสอบตัวเอง", "ตรวจคำตอบ", "ลองอีกครั้ง", "คุณตอบถูก {n} จาก {t} ข้อ", "เลือกคำตอบให้ครบทุกข้อก่อน", "ถูกต้อง", "ยังไม่ใช่"),
+    "ar": ("اختبر نفسك", "تحقق من الإجابات", "حاول مرة أخرى", "أجبت صحيحًا عن {n} من {t}.", "اختر إجابة لكل سؤال أولًا.", "صحيح.", "ليس تمامًا."),
+    "hi": ("खुद को परखें", "उत्तर जाँचें", "फिर कोशिश करें", "आपने {t} में से {n} सही किए।", "पहले हर प्रश्न का उत्तर चुनें।", "सही।", "बिल्कुल नहीं।"),
+}
+# keep in step with scripts/article_qa.py parse_quiz: front matter `quiz: question|correct (1-based)|explanation|option|option[|option[|option]];;next question...` (3-5 questions, 2-4 options)
+def parse_quiz(raw):
+    out = []
+    for q in (raw or "").split(";;"):
+        f = [x.strip() for x in q.split("|")]
+        if len(f) >= 5 and f[1].isdigit():
+            out.append({"q": f[0], "a": int(f[1]), "why": f[2], "opts": f[3:]})
+    return out
+
+
+QUIZ_JS = """(function(){document.querySelectorAll('[data-quiz]').forEach(function(box){
+var fs=box.querySelectorAll('fieldset'),btn=box.querySelector('.qb'),out=box.querySelector('.qres'),key='quiz:'+location.pathname;
+function save(v){try{localStorage.setItem(key,JSON.stringify(v))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(key)||'null')}catch(e){return null}}
+function grade(){var n=0,all=true,v=[];fs.forEach(function(f){var p=f.querySelector('input:checked'),x=f.querySelector('.qx');f.classList.remove('ok','no');x.classList.remove('on');if(!p){all=false;v.push(0);return}v.push(+p.value);var g=+p.value===+f.dataset.a;if(g)n++;f.classList.add(g?'ok':'no');x.classList.add('on');x.firstChild.textContent=(g?box.dataset.good:box.dataset.bad)+' '})
+if(!all){out.textContent=box.dataset.pick;fs.forEach(function(f){f.classList.remove('ok','no');f.querySelector('.qx').classList.remove('on')});return}
+out.textContent=box.dataset.score.replace('{n}',n).replace('{t}',fs.length);btn.textContent=box.dataset.retry;btn.dataset.done='1';save(v)}
+btn.addEventListener('click',function(){if(btn.dataset.done){fs.forEach(function(f){f.querySelectorAll('input').forEach(function(i){i.checked=false});f.classList.remove('ok','no');f.querySelector('.qx').classList.remove('on')});out.textContent='';btn.textContent=box.dataset.check;btn.dataset.done='';save(null)}else grade()});
+var s=load();if(s&&s.length===fs.length){fs.forEach(function(f,i){var r=f.querySelector('input[value="'+s[i]+'"]');if(r)r.checked=true});grade()}
+})})();"""
+
+
+def quiz_html(lang, a):
+    qs = parse_quiz(a.get("quiz"))
+    if not qs: return ""
+    t, chk, retry, score, pick, good, bad = QUIZ_STR.get(lang, QUIZ_STR["en"])
+    items = []
+    for i, q in enumerate(qs):
+        opts = "".join('<label><input type="radio" name="q%d" value="%d"> <span>%s</span></label>' % (i, j + 1, inline(o)) for j, o in enumerate(q["opts"]))
+        items.append('<li><fieldset data-a="%d"><legend>%s</legend>%s<p class="qx"><b></b>%s</p></fieldset></li>' % (q["a"], inline(q["q"]), opts, inline(q["why"])))
+    return ('<section class="quiz" id="quiz" data-quiz data-good="%s" data-bad="%s" data-score="%s" data-pick="%s" data-check="%s" data-retry="%s"><h2>%s</h2><ol>%s</ol>'
+            '<button type="button" class="btn qb">%s</button><p class="qres" role="status" aria-live="polite"></p>%s</section>'
+            % (esc(good), esc(bad), esc(score), esc(pick), esc(chk), esc(retry), esc(t), "".join(items), esc(chk), shared_js("quiz", QUIZ_JS)))
+
+
 def shared_js(name, js):
     """A script that is identical on many pages: one hashed file under /assets/js, loaded where the inline copy used to run."""
     rel = "assets/js/%s-%s.js" % (name, hashlib.md5(js.encode("utf-8")).hexdigest()[:12])
@@ -1957,8 +2009,8 @@ def build_article(lang, a):
     head = ('<div class="art-head">%s<span class="tag" data-cat="%s">%s</span><h1>%s</h1><p class="meta">%s <a href="%s">%s</a> · %s %s · %s %s · %d %s · %s</p>%s</div>'
             % (crumbs_html(crumbs), tx["category"], esc(cat[lang]), esc(a["title"]), esc(s["by"]), page_url(lang, "about"), esc(s["team"]), esc(s["published"]), time_tag(a["date"], lang),
                esc(s["verified"]), time_tag(ver, lang), mins, esc(s["read_min"]), esc(s["level_" + lvl_key(a)]), tags_html + share))
-    body = ('%s<div class="art">%s<article class="post%s">%s%s%s%s%s%s%s%s</article><aside class="side" aria-label="%s">%s%s</aside></div>%s'
-            % (head, '<div class="art-hero">%s</div>' % hero if hero else "", " v2" if gm else "", take_html, body_html + tryit, cta, faq_html, keep, method, sources, ad_slot(lang, "end"), esc(s["toc"]), ad_slot(lang, "side", 600) + toc, dl, rel_html))
+    body = ('%s<div class="art">%s<article class="post%s">%s%s%s%s%s%s%s%s%s</article><aside class="side" aria-label="%s">%s%s</aside></div>%s'
+            % (head, '<div class="art-hero">%s</div>' % hero if hero else "", " v2" if gm else "", take_html, body_html + tryit, cta, faq_html, quiz_html(lang, a), keep, method, sources, ad_slot(lang, "end"), esc(s["toc"]), ad_slot(lang, "side", 600) + toc, dl, rel_html))
     art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["description"], "inLanguage": HREFLANG[lang],
               "datePublished": a["date"], "dateModified": max(a["date"], a.get("updated", ""), ver), "mainEntityOfPage": {"@type": "WebPage", "@id": BASE + a["url"]},
               "image": [img if (img or "").startswith("https://") else BASE + (img or "/android-chrome-512x512.png")], "articleSection": cat[lang], "keywords": ", ".join(tag_label(lang, t) for t in tx["tagkeys"]),

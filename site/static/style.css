@@ -610,3 +610,13 @@ html .lh,html footer.site h2,html .bnav a,html .tag,html .free,html .tool-card .
  html .langsel summary{padding-inline:14px}
 }
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+/* end-of-article quiz: static HTML, scored by /assets/js/quiz-*.js; without JS the explanations are simply visible */
+.quiz{margin:32px 0;padding:20px;border:1px solid var(--bd);border-radius:var(--r);background:var(--s1)}
+.quiz h2{margin-top:0}.quiz ol{padding-left:1.2em}.quiz li{margin:0 0 18px}
+.quiz fieldset{border:0;margin:0;padding:0}.quiz legend{font-weight:700;margin-bottom:8px;padding:0}
+.quiz label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;margin:6px 0;cursor:pointer}
+.quiz label:hover{border-color:var(--acc)}.quiz input{margin-top:4px;accent-color:var(--acc)}
+.quiz .qx{margin:8px 0 0;color:var(--muted)}.js .quiz .qx{display:none}.js .quiz .qx.on{display:block}
+.quiz fieldset.ok label:has(input:checked){border-color:var(--free)}.quiz fieldset.no label:has(input:checked){border-color:var(--bad)}
+.quiz fieldset.ok .qx b{color:var(--free)}.quiz fieldset.no .qx b{color:var(--bad)}
+.quiz .qb,.quiz .qres{display:none}.js .quiz .qb{display:inline-flex}.js .quiz .qres{display:block;margin:10px 0 0;font-weight:700}
