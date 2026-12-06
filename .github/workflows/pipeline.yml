@@ -9,14 +9,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       # No paid key is a deliberate choice (free tier only): skip cleanly instead of failing every day.
       - id: key
         env: { K: "${{ secrets.ANTHROPIC_API_KEY }}" }
         run: |
           if [ -n "$K" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "::notice::ANTHROPIC_API_KEY not set - ideas/scripts skipped (free tier)"; echo "Skipped: no ANTHROPIC_API_KEY secret." >> "$GITHUB_STEP_SUMMARY"; fi
       - if: steps.key.outputs.ok == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 22 }
       - if: steps.key.outputs.ok == 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation python3-pil

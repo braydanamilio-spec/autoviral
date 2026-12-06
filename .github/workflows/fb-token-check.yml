@@ -35,7 +35,7 @@ jobs:
       FB_PAGE_TOKEN_HI: ${{ secrets.FB_PAGE_TOKEN_HI }}
       FB_PAGE_TOKEN_JA: ${{ secrets.FB_PAGE_TOKEN_JA }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: debug_token per page
         run: python3 scripts/fb_tokens_refresh.py --check --warn-days 14
       - name: summary on failure

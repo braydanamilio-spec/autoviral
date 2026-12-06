@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 20
     concurrency: { group: review-data, cancel-in-progress: false, queue: max }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Tools (ffmpeg for frame grabs, Pillow for WebP)
         uses: ./.github/actions/apt
         with: { pkgs: "ffmpeg" }

@@ -64,7 +64,7 @@ jobs:
         https://aistepguide.com/vi/apps/qr-code/
         https://aistepguide.com/apps/speech-to-text/
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           sparse-checkout: |
             tests
@@ -87,7 +87,7 @@ jobs:
           done
       - name: Lighthouse (${{ matrix.form }})
         id: lh
-        uses: treosh/lighthouse-ci-action@v12
+        uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # 12.6.2
         with:
           urls: ${{ steps.u.outputs.urls }}
           configPath: ${{ matrix.form == 'mobile' && 'tests/lighthouserc.live.mobile.json' || 'tests/lighthouserc.live.json' }}

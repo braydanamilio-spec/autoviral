@@ -28,7 +28,7 @@ jobs:
       par: ${{ steps.m.outputs.par }}
       month: ${{ steps.m.outputs.month }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - id: m
         env: { LANGS: "${{ inputs.langs }}", SLUGS: "${{ inputs.slug }}", SHARDS: "${{ inputs.shards }}" }
         run: |
@@ -55,7 +55,7 @@ jobs:
             python3 scripts/qc_pre.py "render/long/$s.$l.json" --json "out/qc/pre-$s.$l.json" || rc=1
           done; done
           if [ "$rc" != 0 ] && [ "$QC" != report ]; then echo "::error::qc_failed (pre-render): fix list above / in the step summary"; exit 1; fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with: { name: qc-pre, path: out/qc, if-no-files-found: ignore, retention-days: 14 }
   tts:
@@ -66,12 +66,12 @@ jobs:
     strategy: { fail-fast: false, max-parallel: 6, matrix: "${{ fromJSON(needs.plan.outputs.shardmatrix) }}" }
     env: { SLUG: "${{ matrix.slug }}", LANG_: "${{ matrix.lang }}", SHARD: "${{ matrix.shard }}", NSH: "${{ inputs.shards }}", TTS_NO_ELEVENLABS: "1", TTS_WORDS: "${{ inputs.words == 'true' && '1' || '' }}", ALIGN: "${{ inputs.align }}" }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4         # model weights (Qwen3 / Kokoro / VieNeu / faster-whisper / wav2vec2 aligner) + piper voices
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830          # v4.3.0# model weights (Qwen3 / Kokoro / VieNeu / faster-whisper / wav2vec2 aligner) + piper voices
         with: { path: "~/.cache/huggingface\npiper_models", key: "tts-models-${{ matrix.lang }}-v1${{ inputs.align == 'ctc' && matrix.lang == 'vi' && '-ctc' || '' }}" }
-      - uses: actions/cache/restore@v4  # sentence-level audio cache (hash of text+voice+params) -> changing visuals/subtitles never re-voices
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830   # v4.3.0# sentence-level audio cache (hash of text+voice+params) -> changing visuals/subtitles never re-voices
         with: { path: out/audio-long, key: "audio-long-${{ matrix.slug }}-${{ matrix.lang }}-${{ matrix.shard }}-${{ github.run_id }}", restore-keys: "audio-long-${{ matrix.slug }}-${{ matrix.lang }}-${{ matrix.shard }}-" }
       - uses: ./.github/actions/apt
         with: { pkgs: "ffmpeg espeak-ng sox libsox-fmt-all" }
@@ -95,10 +95,10 @@ jobs:
             rc=$?   # last log lines go into the annotation: readable on the run page without downloading logs
             msg="$(tail -n 15 "$RUNNER_TEMP/voice.log" | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
             echo "::error title=Voice failed: $SLUG.$LANG_ shard $SHARD::$msg"; exit $rc; }
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         if: always()
         with: { path: out/audio-long, key: "audio-long-${{ matrix.slug }}-${{ matrix.lang }}-${{ matrix.shard }}-${{ github.run_id }}" }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: { name: "audio-${{ matrix.slug }}-${{ matrix.lang }}-${{ matrix.shard }}", path: out/audio-long, retention-days: 3 }
   render:
     needs: [plan, tts]
@@ -108,8 +108,8 @@ jobs:
     strategy: { fail-fast: false, max-parallel: "${{ fromJSON(needs.plan.outputs.par) }}", matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
     env: { SLUG: "${{ matrix.slug }}", LANG_: "${{ matrix.lang }}", TTS_CACHE_ONLY: "${{ (matrix.hero == false || inputs.draft == 'true') && '1' || '' }}", DRAFT: "${{ inputs.draft == 'true' && '--allow-silent' || '' }}", TTS_WORDS: "${{ inputs.words == 'true' && '1' || '' }}", ALIGN: "${{ inputs.align }}" }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: { python-version: '3.11' }
       - uses: ./.github/actions/apt
         with: { pkgs: "ffmpeg fonts-dejavu fonts-liberation fonts-freefont-ttf fonts-noto-cjk libraqm0 libfribidi0" }
@@ -124,14 +124,14 @@ jobs:
           PIP="$(printf '%s\n' "$D" | sed -n "s/^PIP=//p" | tr -d "'")"; TORCH="$(printf '%s\n' "$D" | sed -n 's/^TORCH=//p')"
           if [ "$TORCH" = 1 ]; then pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; fi
           pip install -q $PIP
-      - uses: actions/cache/restore@v4   # per-file audio cache (hero scripts synthesise here)
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830    # v4.3.0# per-file audio cache (hero scripts synthesise here)
         with: { path: out/audio-long, key: "audio-long-${{ matrix.slug }}-${{ matrix.lang }}-render-${{ github.run_id }}", restore-keys: "audio-long-${{ matrix.slug }}-${{ matrix.lang }}-render-" }
-      - uses: actions/cache/restore@v4   # ONE global ElevenLabs budget counter per month
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830    # v4.3.0# ONE global ElevenLabs budget counter per month
         with: { path: out/el-budget, key: "el-budget-${{ needs.plan.outputs.month }}-${{ github.run_id }}-${{ matrix.slug }}-${{ matrix.lang }}", restore-keys: "el-budget-${{ needs.plan.outputs.month }}-" }
-      - uses: actions/download-artifact@v4   # mp3 (+ word timestamps) from the TTS jobs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093    # v4.3.0# mp3 (+ word timestamps) from the TTS jobs
         if: ${{ !matrix.hero && inputs.draft != 'true' }}
         with: { pattern: "audio-${{ matrix.slug }}-${{ matrix.lang }}-*", path: out/audio-long, merge-multiple: true }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         if: ${{ inputs.hf == 'true' && !matrix.hero && matrix.lang != 'hi' && matrix.lang != 'ja' }}
         with: { node-version: 22 }
       - name: HyperFrames visuals (opt-in, hf=true; full timeline from the real scene durations)
@@ -161,13 +161,13 @@ jobs:
           mkdir -p ../out/long
           bash ../tests/ci_run.sh "layout $SLUG.$LANG_" python3 render_long.py --check "long/$SLUG.$LANG_.json"
           bash ../tests/ci_run.sh "render $SLUG.$LANG_" python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long $DRAFT
-      - uses: actions/cache/save@v4      # save even if render failed -> synthesised audio / chars never re-billed
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830       # v4.3.0# save even if render failed -> synthesised audio / chars never re-billed
         if: ${{ always() && matrix.hero }}
         with: { path: out/audio-long, key: "audio-long-${{ matrix.slug }}-${{ matrix.lang }}-render-${{ github.run_id }}" }
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         if: always()
         with: { path: out/el-budget, key: "el-budget-${{ needs.plan.outputs.month }}-${{ github.run_id }}-${{ matrix.slug }}-${{ matrix.lang }}" }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: long-${{ matrix.slug }}-${{ matrix.lang }}
           path: |
@@ -186,12 +186,12 @@ jobs:
     strategy: { fail-fast: false, max-parallel: 4, matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
     env: { SLUG: "${{ matrix.slug }}", LANG_: "${{ matrix.lang }}", QC: "${{ inputs.qc }}" }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with: { path: "~/.cache/huggingface", key: "qc-whisper-v2-${{ matrix.lang }}" }
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with: { name: "long-${{ matrix.slug }}-${{ matrix.lang }}", path: out/long }
       - uses: ./.github/actions/apt
         with: { pkgs: "ffmpeg fonts-dejavu tesseract-ocr tesseract-ocr-vie tesseract-ocr-por tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-eng tesseract-ocr-spa tesseract-ocr-ind tesseract-ocr-hin tesseract-ocr-jpn fonts-freefont-ttf fonts-noto-cjk libraqm0 libfribidi0" }
@@ -204,7 +204,7 @@ jobs:
           msg=$(head -c 3500 out/qc/report.txt | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')   # readable on the public run page
           echo "::notice title=POST QC $SLUG.$LANG_::$msg"
           if [ "${rc:-0}" != 0 ] && [ "$QC" != report ]; then echo "::error::qc_failed (post-render): see fix list"; exit 1; fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with: { name: "qc-post-${{ matrix.slug }}-${{ matrix.lang }}", path: out/qc, if-no-files-found: ignore, retention-days: 14 }
   qc-draft:          # SILENT DRAFTS: report-only QC + contact sheet in the same run (visual/pacing matter; audio criteria fail by design). Scores never fail the run; a missing video or QC report does (fail closed).
@@ -215,10 +215,10 @@ jobs:
     strategy: { fail-fast: false, max-parallel: 4, matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
     env: { SLUG: "${{ matrix.slug }}", LANG_: "${{ matrix.lang }}" }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: { python-version: '3.11' }
-      - uses: actions/download-artifact@v4   # fails this job when this video's render failed
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093    # v4.3.0# fails this job when this video's render failed
         with: { name: "long-${{ matrix.slug }}-${{ matrix.lang }}", path: out/long }
       - uses: ./.github/actions/apt
         with: { pkgs: "ffmpeg fonts-dejavu tesseract-ocr tesseract-ocr-vie tesseract-ocr-por tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-eng tesseract-ocr-spa tesseract-ocr-ind tesseract-ocr-hin tesseract-ocr-jpn fonts-freefont-ttf fonts-noto-cjk libraqm0 libfribidi0" }
@@ -233,7 +233,7 @@ jobs:
           # annotation: readable on the public run page without signing in (newlines as %0A)
           msg=$(head -c 3500 out/qc/report.txt | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
           echo "::notice title=Draft QC $SLUG.$LANG_::$msg"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with: { name: "qc-draft-${{ matrix.slug }}-${{ matrix.lang }}", path: out/qc, if-no-files-found: ignore, retention-days: 14 }
   qc-draft-record:   # scores into the review queue (item.qc.draft); short commit-only job under the shared queue lock
@@ -245,9 +245,9 @@ jobs:
     permissions: { contents: write, actions: read }
     concurrency: { group: review-data, cancel-in-progress: false, queue: max }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { ref: main }
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with: { pattern: "qc-draft-*", path: "${{ runner.temp }}/qc" }
       - name: Update the review queue
         run: |
@@ -270,8 +270,8 @@ jobs:
     timeout-minutes: 30
     strategy: { fail-fast: false, max-parallel: 4, matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4   # this video's own POST QC report
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093    # v4.3.0# this video's own POST QC report
         continue-on-error: true
         with: { name: "qc-post-${{ matrix.slug }}-${{ matrix.lang }}", path: out/qc }
       - name: Only a video that passed POST QC is stored (no report = not stored)
@@ -281,7 +281,7 @@ jobs:
           if python3 -c 'import json,sys; sys.exit(json.load(open(sys.argv[1]))["status"] != "pass")' "out/qc/post-$SLUG.$LANG_.json" 2>/dev/null; then
             echo "pass=true" >> "$GITHUB_OUTPUT"
           else echo "::notice title=Not stored $SLUG.$LANG_::POST QC did not pass"; fi
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         if: steps.gate.outputs.pass == 'true'
         with: { name: "long-${{ matrix.slug }}-${{ matrix.lang }}", path: out/long }
       - name: Upload to the shared Lexkite Drive pool (Lexkite Library/AutoViral/<lang>/<slug>)
@@ -291,6 +291,6 @@ jobs:
           SLUG: ${{ matrix.slug }}
           LEXKITE_DRIVE_CLI_KEY: ${{ secrets.LEXKITE_DRIVE_CLI_KEY }}
         run: python3 scripts/drive_upload.py "$LANG_" "$SLUG" out/long/*.mp4 out/long/*.srt out/long/*.thumb.png
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always() && steps.gate.outputs.pass == 'true'
         with: { name: "drive-links-${{ matrix.slug }}-${{ matrix.lang }}", path: out/long/drive-links.json, if-no-files-found: ignore, retention-days: 14 }

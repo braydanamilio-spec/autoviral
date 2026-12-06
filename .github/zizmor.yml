@@ -1,0 +1,4 @@
+rules:
+  unpinned-uses:
+    ignore:
+      - security.yml   # owned by the security session; Dependabot proposes its pins (docs/SECURITY.md)

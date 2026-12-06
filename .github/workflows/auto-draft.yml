@@ -25,7 +25,7 @@ jobs:
       MAX: ${{ inputs.max || '4' }}
       REDO: ${{ inputs.redo }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { ref: main }
       - name: Pick scripts
         id: pick
@@ -67,7 +67,7 @@ jobs:
     timeout-minutes: 10
     concurrency: { group: review-data, cancel-in-progress: false, queue: max }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { ref: main }
       - name: Update the review queue
         env: { PICK: "${{ needs.draft.outputs.pick }}", OK: "${{ needs.draft.outputs.ok }}", GH_TOKEN: "${{ github.token }}" }

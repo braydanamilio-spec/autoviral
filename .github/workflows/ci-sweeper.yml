@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 10
     permissions: { contents: read, actions: write, issues: write }   # actions: re-run failed jobs
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { sparse-checkout: "scripts\ntests\n.github/workflows" }
       - run: python3 tests/check_ci_sweeper.py   # fail closed: broken rules act on nothing
       - run: python3 scripts/ci_sweeper.py

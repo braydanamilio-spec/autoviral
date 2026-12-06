@@ -3,7 +3,7 @@ version: 2
 # Major bumps of actions are ignored (e.g. upload-artifact 4->7 breaks artifact handling); review them by hand when needed.
 updates:
   - package-ecosystem: github-actions
-    directory: /
+    directories: ["/", "/.github/actions/*"]
     schedule: { interval: weekly, day: monday }
     open-pull-requests-limit: 1
     groups: { actions: { patterns: ["*"], update-types: [minor, patch] } }
