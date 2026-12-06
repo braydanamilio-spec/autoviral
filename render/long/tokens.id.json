@@ -1,0 +1,625 @@
+{
+ "outro": {
+  "takeaway": "Token itu uang. Ukur dulu, baru hemat.",
+  "action": "Hitung 10 prompt asli lewat API.",
+  "next": "Jendela konteks: kenapa AI lupa"
+ },
+ "lang": "id",
+ "tts": "auto",
+ "series": "AI BERTAHAP",
+ "ep": "PANJANG 5",
+ "title": "Token, dari teks sampai uang: kenapa bahasa tertentu lebih mahal dan cara menekan tagihan AI",
+ "thumb": {
+  "line1": "IDE SAMA",
+  "line2": "15× TOKEN?",
+  "badge": "$",
+  "tag": "TOKEN DAN TAGIHAN"
+ },
+ "chapters": [
+  {
+   "title": "Pengantar",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Kenapa satu ide bisa memakai token 15 kali lebih banyak? Studi tahun 2023 menemukan selisih sebesar itu antar bahasa tertentu. Di akhir video, Anda tahu cara mengukur biaya teks Anda sendiri.",
+     "lines": [
+      "TOKEN",
+      "DAN TAGIHAN AI"
+     ],
+     "tag": "KENAPA BAHASA TERTENTU LEBIH MAHAL",
+     "src": "https://arxiv.org/abs/2305.15425"
+    },
+    {
+     "v": "flow",
+     "say": "Kita lihat cara teks dipotong, dihargai, dan dipangkas.",
+     "title": "PETA JALAN",
+     "nodes": [
+      "Dipotong",
+      "Bahasa",
+      "Dihargai",
+      "Dihitung",
+      "Dipangkas"
+     ],
+     "beats": [
+      "dihargai",
+      "dipangkas"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bagaimana token dipotong?",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Pengingat singkat. Model tidak membaca huruf, ia membaca token, potongan kecil teks. Jendela konteks diukur dalam token, begitu juga tagihan Anda. Hari ini kita bedah gunting yang memotongnya.",
+     "tag": "PENGINGAT SINGKAT",
+     "text": "Token = potongan teks. Jendela dan tagihan memakainya.",
+     "beats": [
+      "jendela konteks",
+      "Hari ini"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Dokumentasi Gemini dari Google menyebut satu token sekitar 4 karakter, dan 100 token kira-kira 60 sampai 80 kata bahasa Inggris. Itu untuk bahasa Inggris. Di bahasa lain angkanya bisa sangat berbeda, dan Anda akan tahu sebabnya.",
+     "value": "1 token ≈ 4 karakter",
+     "label": "Gemini: 100 token ≈ 60–80 kata Inggris",
+     "src": "https://aistudio.google.com/docs/tokens",
+     "beats": [
+      "100 token"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Banyak tokenizer dibangun di atas BPE, byte pair encoding. Pada 2015, sebuah makalah terjemahan mesin memakainya untuk menangani kata langka. Idenya: mulai dari huruf, hitung pasangan yang sering muncul bersama, gabungkan jadi potongan baru, lalu ulangi.",
+     "title": "BPE: GABUNGKAN PASANGAN SERING",
+     "nodes": [
+      "Mulai dari huruf",
+      "Hitung pasangan sering",
+      "Gabung jadi potongan baru",
+      "Ulangi sampai kosakata penuh"
+     ],
+     "caption": "Kata umum tetap ringkas, kata langka terpecah",
+     "src": "https://arxiv.org/abs/1508.07909",
+     "beats": [
+      "hitung",
+      "gabungkan",
+      "ulangi"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Hasilnya: kata umum biasanya muat dalam satu token. Kata langka, nama, dan kode produk terpecah jadi beberapa potongan. Tokenizer tidak paham makna. Ia hanya mengingat statistik dari data yang dipakai untuk membangunnya.",
+     "title": "KATA UMUM vs LANGKA",
+     "left": {
+      "title": "Kata umum",
+      "items": [
+       "Sangat sering muncul",
+       "Biasanya satu token"
+      ]
+     },
+     "right": {
+      "title": "Kata langka, nama",
+      "items": [
+       "Jarang muncul saat dibangun",
+       "Terpecah jadi potongan"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://arxiv.org/abs/1508.07909",
+     "beats": [
+      "Kata langka",
+      "terpecah",
+      "statistik"
+     ]
+    },
+    {
+     "v": "logos",
+     "say": "Penting: tokenizer berbeda antar penyedia. Kalimat yang sama dikirim ke Claude, GPT, atau Gemini bisa menghasilkan jumlah token berbeda. Jadi jangan membawa hitungan satu penyedia ke penyedia lain.",
+     "title": "TIAP PENYEDIA MEMOTONG BERBEDA",
+     "items": [
+      "Claude: tokenizer Anthropic",
+      "GPT: tokenizer OpenAI",
+      "Gemini: tokenizer Google",
+      "Teks sama, hitungan beda"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "GPT",
+      "Gemini",
+      "jangan membawa"
+     ],
+     "brands": [
+      "claude",
+      "chatgpt",
+      "gemini"
+     ],
+     "caption": "Satu kalimat, tiga tokenizer, mungkin tiga hitungan"
+    },
+    {
+     "v": "stat",
+     "say": "Bahkan dalam satu perusahaan pun bisa berbeda. Anthropic menyebut model Claude 4.7 ke atas memakai tokenizer yang lebih baru. Untuk teks yang sama, ia menghasilkan sekitar 30 persen lebih banyak token daripada model sebelumnya.",
+     "value": "+30% token",
+     "label": "Claude 4.7 ke atas: tokenizer baru, token lebih banyak untuk teks sama",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "teks yang sama"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kenapa bahasa tertentu lebih mahal",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Alasan pertama adalah byte. Banyak tokenizer modern mulai dari byte UTF-8. Huruf a biasa hanya 1 byte. Tetapi huruf Vietnam ệ, dengan topi dan titik di bawah, memakai 3 byte.",
+     "title": "HURUF BERAKSEN DALAM BYTE",
+     "nodes": [
+      "Huruf ệ",
+      "1 karakter",
+      "3 byte di UTF-8",
+      "Lebih banyak digabung"
+     ],
+     "caption": "Huruf a biasa: hanya 1 byte",
+     "src": "https://datatracker.ietf.org/doc/html/rfc3629",
+     "beats": [
+      "huruf a biasa",
+      "huruf Vietnam",
+      "3 byte"
+     ]
+    },
+    {
+     "v": "terminal",
+     "say": "Saya mengukurnya di Python. Frasa Vietnam untuk kecerdasan buatan punya 16 karakter, tetapi memakai 22 byte. Frasa Inggrisnya 23 karakter dan tepat 23 byte. Byte bukan token, tetapi itulah bahan mentah yang diolah tokenizer.",
+     "value": "16 karakter → 22 byte",
+     "label": "\"Trí tuệ nhân tạo\" dikodekan UTF-8 (diukur di Python)",
+     "src": "https://datatracker.ietf.org/doc/html/rfc3629",
+     "beats": [
+      "frasa Inggris"
+     ],
+     "title": "16 KARAKTER, 22 BYTE",
+     "term": {
+      "title": "python3",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "python3"
+       },
+       {
+        "cmd": "s = \"Trí tuệ nhân tạo\"",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "len(s), len(s.encode(\"utf-8\"))",
+        "prompt": ">>> "
+       },
+       {
+        "out": "(16, 22)"
+       },
+       {
+        "cmd": "e = \"artificial intelligence\"",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "len(e), len(e.encode(\"utf-8\"))",
+        "prompt": ">>> "
+       },
+       {
+        "out": "(23, 23)"
+       }
+      ]
+     }
+    },
+    {
+     "v": "compare",
+     "say": "Alasan kedua adalah data. Tokenizer mempelajari penggabungannya dari data, dan bahasa Inggris sering mendominasi data itu. Pasangan huruf dari bahasa lain lebih jarang digabung, sehingga satu kata pendek bisa terpecah jadi beberapa potongan.",
+     "title": "KENAPA BAHASA TERTENTU LEBIH MAHAL",
+     "left": {
+      "title": "Bahasa Inggris",
+      "items": [
+       "Banyak di data",
+       "Lebih sering digabung",
+       "Huruf biasa: 1 byte"
+      ]
+     },
+     "right": {
+      "title": "Banyak bahasa lain",
+      "items": [
+       "Lebih sedikit di data",
+       "Lebih jarang digabung",
+       "Non-Latin: 2+ byte per huruf"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://arxiv.org/abs/2305.15425",
+     "beats": [
+      "mendominasi",
+      "jarang digabung",
+      "terpecah jadi"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Studi 2023 dari pengantar tadi menerjemahkan teks yang sama ke banyak bahasa. Panjang token berbeda hingga 15 kali pada beberapa kasus. Jadi untuk isi yang sama, sebagian orang membayar lebih dan muat lebih sedikit di jendela.",
+     "value": "Hingga 15×",
+     "label": "Selisih panjang token antar bahasa untuk isi sama, pada beberapa kasus",
+     "src": "https://arxiv.org/abs/2305.15425",
+     "beats": [
+      "Jadi untuk"
+     ]
+    },
+    {
+     "v": "points",
+     "say": "Jadi kalau Anda bekerja di luar bahasa Inggris, jangan andalkan rasio Inggris. Ukur teks Anda sendiri. Normalkan Unicode ke bentuk tergabung, NFC, karena kalau terurai, ệ itu menjadi 3 karakter dan 5 byte. Dan Anda bisa menguji instruksi sistem yang panjang dalam bahasa Inggris, lalu periksa lagi kualitasnya.",
+     "title": "DI LUAR BAHASA INGGRIS, LAKUKAN INI",
+     "items": [
+      "Ukur teks asli",
+      "Normalkan ke NFC",
+      "Buang rasio Inggris",
+      "Uji instruksi Inggris, cek ulang"
+     ],
+     "src": "https://unicode.org/reports/tr15/",
+     "beats": [
+      "Normalkan",
+      "terurai",
+      "menguji instruksi"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lebih dalam: token jadi uang",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Sekarang bagian dalamnya: cara token berubah jadi uang. Masukan dan keluaran punya harga terpisah. Di Claude Sonnet 5.5, masukan 2 dolar per juta token, dan keluaran 10 dolar. Keluaran 5 kali lebih mahal.",
+     "title": "MASUKAN vs KELUARAN",
+     "left": {
+      "title": "Token masukan",
+      "items": [
+       "$2 / juta token",
+       "Prompt, berkas, riwayat"
+      ]
+     },
+     "right": {
+      "title": "Token keluaran",
+      "items": [
+       "$10 / juta token",
+       "Jawaban, penalaran"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "masukan 2",
+      "keluaran 10",
+      "5 kali"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Mari hitung chatbot kecil. Misalkan 1000 pertanyaan sehari, masing-masing 2000 token masukan dan 500 token keluaran. Masukan totalnya 2 juta token, biayanya 4 dolar. Keluaran hanya 500000 token, tetapi biayanya 5 dolar. Jadi 9 dolar sehari.",
+     "value": "$4 + $5 = $9 sehari",
+     "label": "Asumsi: 1.000 panggilan/hari, 2.000 masuk + 500 keluar, harga Sonnet 5.5",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "Masukan totalnya"
+     ]
+    },
+    {
+     "v": "meter",
+     "say": "Perhatikan baik-baik. Token keluaran 4 kali lebih sedikit, tetapi menyumbang 56 persen tagihan. Untuk berhemat, pangkas dulu jawaban yang bertele-tele, baru prompt-nya.",
+     "label": "PORSI KELUARAN DI TAGIHAN",
+     "pct": 56,
+     "color": "red",
+     "caption": "4× lebih sedikit token, 56% biaya",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "pangkas"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Ada dua diskon resmi. Awal prompt yang berulang bisa di-cache, dan membacanya kembali berharga sepersepuluh harga masukan di sebagian besar model Claude, lebih murah di beberapa. Pekerjaan yang bisa menunggu masuk batch, diskon 50 persen untuk masukan dan keluaran.",
+     "title": "DUA SAKLAR DISKON",
+     "nodes": [
+      "Awal prompt berulang",
+      "Baca cache: 0,1× atau kurang",
+      "Kerja yang bisa menunggu",
+      "Batch: diskon 50%"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "membacanya",
+      "bisa menunggu",
+      "50 persen"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Sebagian token tidak pernah Anda lihat. Saat alat diaktifkan, API menambahkan system prompt tersembunyi. Di Claude Sonnet 5.5 jumlahnya 286 token per permintaan, sebelum deskripsi alat Anda sendiri. Token berpikir juga ditagih sebagai keluaran.",
+     "tag": "TOKEN TAK TERLIHAT",
+     "text": "Definisi alat dan token berpikir ikut ditagih.",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "Saat alat",
+      "Token berpikir"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Cara menghitung token dengan benar",
+   "scenes": [
+    {
+     "v": "terminal",
+     "say": "Cara teraman adalah membiarkan penyedia yang menghitung. Anthropic punya API penghitungan token yang menerima masukan seperti pesan sungguhan. Gratis, hanya dibatasi jumlah permintaan per menit, dan hasilnya perkiraan.",
+     "title": "HITUNG SEBELUM KIRIM",
+     "nodes": [
+      "Tulis prompt",
+      "Panggil API hitung",
+      "Baca angkanya",
+      "Sesuaikan, lalu kirim"
+     ],
+     "caption": "Gratis, dan hasilnya perkiraan",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "penghitungan token",
+      "Gratis",
+      "perkiraan"
+     ],
+     "term": {
+      "title": "python3 — SDK",
+      "cwd": "~/app",
+      "lines": [
+       {
+        "cmd": "python3"
+       },
+       {
+        "cmd": "client = Anthropic()",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "req = dict(model=MODEL, messages=msgs)",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "client.messages.count_tokens(**req)",
+        "prompt": ">>> "
+       }
+      ]
+     }
+    },
+    {
+     "v": "logos",
+     "say": "Tiap penyedia punya alatnya sendiri. Claude punya API penghitungan token. Gemini punya fungsi count tokens di pustakanya. Untuk model OpenAI ada pustaka tiktoken. Dan respons API melaporkan token yang benar-benar terpakai, jadi catatlah.",
+     "title": "4 CARA MENGHITUNG",
+     "items": [
+      "Claude: API hitung token",
+      "Gemini: count_tokens",
+      "OpenAI: pustaka tiktoken",
+      "Usage di tiap respons"
+     ],
+     "src": "https://aistudio.google.com/docs/tokens",
+     "beats": [
+      "Gemini",
+      "OpenAI",
+      "respons"
+     ],
+     "brands": [
+      "claude",
+      "gemini",
+      "openai"
+     ],
+     "caption": "Claude: API · Gemini: count_tokens · OpenAI: tiktoken"
+    },
+    {
+     "v": "stat",
+     "say": "Patokan yang berguna. Dokumentasi Anthropic menyebut halaman web rata-rata 10 kilobyte sekitar 2500 token. Makalah riset PDF 500 kilobyte bisa mencapai sekitar 125000 token.",
+     "value": "10 kB ≈ 2.500 token",
+     "label": "Halaman web rata-rata, menurut dokumentasi Anthropic",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "makalah riset"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Jadi kapan memperkirakan, kapan menghitung? Membagi jumlah karakter dengan 4 cukup untuk tebakan kasar bahasa Inggris. Untuk bahasa lain, atau model baru, hitung dengan API model itu. Anthropic menegaskan: jangan pakai ulang hitungan dari model lama.",
+     "title": "PERKIRAAN vs HITUNG SUNGGUHAN",
+     "left": {
+      "title": "Karakter ÷ 4",
+      "items": [
+       "Cepat, tanpa jaringan",
+       "Meleset di banyak bahasa"
+      ]
+     },
+     "right": {
+      "title": "Hitung lewat API",
+      "items": [
+       "Tokenizer model itu",
+       "Hitung ulang saat ganti model"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "Membagi",
+      "bahasa lain",
+      "jangan pakai"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Menekan token: tips dan jebakan",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Lima cara menekan token. Satu, batasi panjang jawaban, karena keluaran paling mahal. Dua, kirim hanya bagian yang perlu, di sini RAG dari episode lalu membantu. Tiga, taruh bagian tetap di awal agar di-cache. Empat, buang HTML dan spasi berlebih dari halaman web. Lima, ringkas riwayat chat yang panjang.",
+     "title": "5 CARA MENEKAN TOKEN",
+     "items": [
+      "Batasi panjang jawaban",
+      "Kirim yang perlu saja",
+      "Bagian tetap di awal, cache",
+      "Buang HTML dan spasi lebih",
+      "Ringkas riwayat chat"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "Dua,",
+      "Tiga,",
+      "Empat,",
+      "Lima,"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Tetapi waspadai tiga jebakan. Memaksa jawaban terlalu pendek membuat ide hilang, atau terpotong di batas keluaran. Memakai rasio Inggris untuk bahasa lain merusak anggaran. Dan memeras prompt terlalu keras bisa menghapus instruksi penting.",
+     "title": "JEBAKAN SAAT MENGHEMAT TOKEN",
+     "left": {
+      "title": "Jebakan",
+      "items": [
+       "Jawaban dipaksa terlalu pendek",
+       "Rasio Inggris untuk semua",
+       "Instruksi terperas habis"
+      ]
+     },
+     "right": {
+      "title": "Lebih baik",
+      "items": [
+       "Batas yang wajar",
+       "Hitung lewat API",
+       "Cek kualitas setelah dipangkas"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "rasio Inggris",
+      "memeras"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Tips untuk pengembang. Kalau hanya butuh data, minta JSON ringkas dengan kolom yang diperlukan saja. Tanpa salam, tanpa mengulang pertanyaan. Beberapa token keluaran yang dihemat per panggilan, dikali ribuan panggilan, jadi uang.",
+     "tag": "TIPS PENGEMBANG",
+     "text": "Butuh data? Minta JSON ringkas, tanpa salam, tanpa gema.",
+     "beats": [
+      "Tanpa salam",
+      "dikali"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Kembali ke chatbot tadi. Misalkan 1500 dari 2000 token masukan adalah instruksi tetap, dibaca dari cache dengan harga seperduapuluh. Masukan turun dari 4 dolar menjadi sekitar 1 dolar 15 sen sehari, sebelum biaya tulis cache. Jawabannya sama sekali tidak berubah.",
+     "value": "$4 → ≈ $1,15 sehari",
+     "label": "Asumsi: 1.500 dari 2.000 token masukan dibaca dari cache pada 0,05×",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "Masukan turun"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Rangkuman",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Mari rangkum. BPE memotong teks berdasarkan statistik. Banyak bahasa terpecah jadi lebih banyak potongan daripada bahasa Inggris. Keluaran di sini 5 kali lebih mahal dari masukan. Dan menghitung, cache, dan batch adalah tiga cara menjaga tagihan tetap terkendali.",
+     "title": "TOKEN: DARI TEKS SAMPAI UANG",
+     "nodes": [
+      "BPE memotong teks",
+      "Bahasa lain: lebih banyak potongan",
+      "Keluaran 5× masukan",
+      "Hitung, cache, batch"
+     ],
+     "caption": "Selalu ukur teks Anda sendiri",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "bahasa",
+      "Keluaran",
+      "menghitung"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Kalau hanya ingat satu hal, ingat ini. Token adalah mata uang AI. Anda tidak bisa mengelola apa yang tidak Anda ukur.",
+     "tag": "INGAT",
+     "text": "Token itu uang. Ukur dulu, baru hemat.",
+     "beats": [
+      "Token adalah",
+      "tidak bisa"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Jadi berapa token yang dihabiskan bahasa Anda? Jangan menebak, ukur. Coba hari ini: ambil 10 prompt asli, hitung dengan API model Anda, lalu bandingkan dengan jumlah karakter dibagi 4. Kenapa chat panjang mahal dan lupa? Tonton episode jendela konteks berikutnya. Berlangganan agar tidak ketinggalan.",
+     "value": "10 prompt asli",
+     "label": "Lakukan sekarang: hitung lewat API, bandingkan dengan karakter ÷ 4",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "Coba hari ini",
+      "Kenapa chat"
+     ]
+    }
+   ]
+  }
+ ],
+ "format": "qa",
+ "value_types": [
+  "calculation",
+  "own_benchmark",
+  "comparison_table",
+  "pitfalls",
+  "checklist"
+ ],
+ "disclosure": "Narasi video ini memakai suara buatan AI (sintetis) dan visualnya dibuat dengan kode. Fakta dicek pada sumber tertaut pada 2026-12-04. Harga berasal dari daftar harga resmi pada tanggal itu; angka bertanda asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/1508.07909",
+   "verified": "2026-12-04",
+   "claim": "BPE (2015): kata langka dikodekan sebagai rangkaian potongan subkata"
+  },
+  {
+   "url": "https://arxiv.org/abs/2305.15425",
+   "verified": "2026-12-04",
+   "claim": "Teks yang sama di berbagai bahasa bisa berbeda panjang token hingga 15 kali pada beberapa kasus"
+  },
+  {
+   "url": "https://aistudio.google.com/docs/tokens",
+   "verified": "2026-12-04",
+   "claim": "Gemini: 1 token sekitar 4 karakter; 100 token sekitar 60-80 kata Inggris; fungsi count_tokens"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "verified": "2026-12-04",
+   "claim": "Claude Sonnet 5.5: $2 / $10 per juta token masukan/keluaran; baca cache 0,05× (0,1× di sebagian besar model); batch diskon 50%; tokenizer Claude 4.7+ sekitar 30% lebih banyak token; 286 token system prompt penggunaan alat; halaman 10 kB sekitar 2.500 token"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+   "verified": "2026-12-04",
+   "claim": "API penghitungan token gratis, dibatasi laju, hasilnya perkiraan; hitung ulang saat ganti model"
+  },
+  {
+   "url": "https://datatracker.ietf.org/doc/html/rfc3629",
+   "verified": "2026-12-04",
+   "claim": "UTF-8: U+0800 sampai U+FFFF memakai 3 byte"
+  },
+  {
+   "url": "https://unicode.org/reports/tr15/",
+   "verified": "2026-12-04",
+   "claim": "Bentuk normalisasi NFC (tergabung) dan NFD (terurai)"
+  },
+  {
+   "url": "https://github.com/openai/tiktoken",
+   "verified": "2026-12-04",
+   "claim": "tiktoken adalah pustaka tokenizer BPE untuk model OpenAI"
+  }
+ ],
+ "native_review": false
+}

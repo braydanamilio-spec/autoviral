@@ -1,0 +1,586 @@
+{
+ "outro": {
+  "takeaway": "Awal yang identik: dibaca ulang sekitar 10% harga.",
+  "action": "Pindahkan bagian yang berubah ke akhir, lalu ukur.",
+  "next": "RAG: biarkan AI membaca dokumen Anda"
+ },
+ "lang": "id",
+ "tts": "auto",
+ "series": "AI BERTAHAP",
+ "ep": "PANJANG 3",
+ "title": "Prompt caching: bayar lebih murah untuk prompt yang sama (Anthropic, OpenAI, Gemini)",
+ "thumb": {
+  "line1": "90% LEBIH MURAH",
+  "line2": "DENGAN CACHE",
+  "badge": "%",
+  "note": "UNTUK BACAAN CACHE",
+  "tag": "PROMPT CACHING"
+ },
+ "chapters": [
+  {
+   "title": "Pengantar",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Kenapa prompt yang berulang bisa 90% lebih murah? Itulah prompt caching. Tetapi ubah satu hal di dekat awal, dan Anda bayar penuh. Di akhir video, Anda tahu cara menyiapkannya.",
+     "lines": [
+      "PROMPT CACHING",
+      "BAYAR LEBIH MURAH"
+     ],
+     "tag": "BACAAN CACHE: SEKITAR 10% HARGA",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "flow",
+     "say": "Kita lihat cara kerjanya, biayanya, dan jebakannya.",
+     "title": "PETA JALAN",
+     "caption": "Dari masalah sampai menghindari jebakan",
+     "nodes": [
+      "Masalah",
+      "Cara kerja",
+      "3 penyedia",
+      "Hitungan",
+      "Jebakan"
+     ],
+     "beats": [
+      "biayanya",
+      "jebakannya"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "Masalah: membayar berulang kali",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Model tidak mengingat apa pun antar giliran. Tiap kali Anda bertanya, aplikasi mengirim ulang semuanya: instruksi sistem, dokumen, riwayat chat, baru pertanyaan baru. Dan Anda membayar semua token itu, di setiap giliran.",
+     "title": "TIAP GILIRAN KIRIM ULANG SEMUA",
+     "nodes": [
+      "Instruksi sistem",
+      "Dokumen panjang",
+      "Riwayat chat",
+      "Pertanyaan baru"
+     ],
+     "caption": "Hanya bagian ekor yang berubah antar giliran",
+     "beats": [
+      "dokumen",
+      "riwayat",
+      "pertanyaan baru"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    },
+    {
+     "v": "points",
+     "say": "Bagian berulang itu ada di mana-mana. Instruksi sistem yang panjangnya ribuan token. Definisi alat. Dokumen acuan yang Anda tanyakan berulang kali. Dan riwayat agen yang menjalankan banyak putaran.",
+     "title": "DI MANA PENGULANGAN BERSEMBUNYI",
+     "items": [
+      "Instruksi sistem panjang",
+      "Definisi alat",
+      "Dokumen acuan",
+      "Riwayat chat dan agen"
+     ],
+     "beats": [
+      "alat",
+      "dokumen",
+      "riwayat"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "Tanpa caching, model memproses awal yang identik itu dari nol. Anda membayar pekerjaan yang sama, berulang-ulang. Dan jawabannya datang lebih lambat juga.",
+     "tag": "MASALAHNYA",
+     "text": "Teks yang sama, dibayar berulang kali.",
+     "beats": [
+      "Anda membayar",
+      "lambat"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Prompt caching menyasar persis ini. Penyedia menyimpan awal prompt Anda yang sudah diproses. Lain kali, jika awal itu cocok persis, ia dipakai ulang tanpa dihitung lagi, dan ditagih jauh lebih murah.",
+     "value": "AWALAN",
+     "label": "Awal prompt yang identik disimpan dan dipakai ulang",
+     "beats": [
+      "Lain kali"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "Cara kerja caching",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Pada panggilan pertama, awal prompt diproses dan ditulis ke cache. Pada panggilan berikutnya, sistem mencocokkan awal itu dengan cache. Jika cocok, bagian itu dibaca ulang dengan murah. Anda bayar penuh hanya untuk yang baru setelahnya.",
+     "title": "TULIS SEKALI, BACA BERKALI-KALI",
+     "nodes": [
+      "Panggilan 1: tulis cache",
+      "Panggilan 2: cek awalan",
+      "Cocok: baca murah",
+      "Bagian baru: harga penuh"
+     ],
+     "caption": "Caching hanya untung bila dibaca lagi",
+     "beats": [
+      "panggilan berikutnya",
+      "cocok",
+      "yang baru"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "Aturan terpenting: caching mencocokkan awalan, mulai dari token pertama. Ubah sesuatu di awal, dan semua setelahnya harus diproses ulang. Jadi urutan prompt Anda menentukan segalanya.",
+     "tag": "ATURAN EMAS",
+     "text": "Pencocokan mulai dari token pertama. Ubah di awal, hilang sisanya.",
+     "beats": [
+      "Ubah",
+      "Jadi urutan"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-caching"
+    },
+    {
+     "v": "compare",
+     "say": "Maka susun ulang prompt Anda. Taruh bagian yang stabil di depan: alat, instruksi sistem, dokumen. Bagian yang berubah, seperti pertanyaan baru atau jam saat ini, di paling akhir. Satu cap waktu di atas saja sudah cukup merusak cache tiap giliran.",
+     "title": "URUTAN PROMPT",
+     "left": {
+      "title": "Urutan salah",
+      "items": [
+       "Cap waktu di atas",
+       "Pertanyaan sebelum dokumen",
+       "Alat terus berubah"
+      ]
+     },
+     "right": {
+      "title": "Urutan benar",
+      "items": [
+       "Alat dan aturan dulu",
+       "Dokumen tetap berikutnya",
+       "Pertanyaan baru terakhir"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "stabil",
+      "berubah",
+      "cap waktu"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "Cache tidak hidup selamanya. Di Anthropic, masa hidup bawaannya 5 menit. Tiap pemakaian memperbarui jamnya tanpa biaya tambahan. Jika perlu lebih lama, ada opsi 1 jam, dengan harga tulis lebih tinggi.",
+     "value": "5 MENIT",
+     "label": "Masa hidup bawaan Anthropic, diperbarui saat dipakai (opsi 1 jam)",
+     "beats": [
+      "Tiap pemakaian"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "Di Anthropic ada dua cara menyalakannya. Yang sederhana adalah caching otomatis, cukup satu kolom di permintaan. Atau tentukan sendiri titik henti cache, hingga 4 titik. Triknya: taruh titik henti di akhir bagian yang stabil, bukan pada isi yang berubah.",
+     "title": "MENYALAKANNYA (ANTHROPIC)",
+     "items": [
+      "Otomatis: satu kolom",
+      "Atau tentukan titik henti",
+      "Hingga 4 titik henti",
+      "Akhir bagian stabil"
+     ],
+     "beats": [
+      "Atau tentukan",
+      "hingga 4",
+      "Triknya"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "Perbandingan 3 penyedia",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Bandingkan dua penyedia besar. Di Anthropic, tulis cache 5 menit berharga 1,25 kali harga masukan. Satu bacaan berharga 10 persen di sebagian besar model, bahkan lebih murah di beberapa. OpenAI menyalakan caching secara bawaan. Di GPT-5.6 ke atas, bacaan juga 10 persen atau kurang, dan tulis 1,25 kali.",
+     "title": "ANTHROPIC vs OPENAI",
+     "left": {
+      "title": "Anthropic",
+      "items": [
+       "Tulis: 1,25× masukan (5 mnt)",
+       "Baca: 0,1× atau kurang",
+       "Hidup 5 menit atau 1 jam"
+      ]
+     },
+     "right": {
+      "title": "OpenAI (GPT-5.6+)",
+      "items": [
+       "Aktif secara bawaan",
+       "Baca: 0,1× atau 0,05×",
+       "Tulis 1,25×, bawaan 30 mnt"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "bacaan",
+      "OpenAI",
+      "tulis 1,25"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "OpenAI punya ambang yang perlu diingat. Di GPT-5.6 ke atas, prompt butuh minimal 1024 token masukan terlihat agar di-cache. Pada beberapa model itu, token ter-cache diberi diskon hingga 95 persen.",
+     "value": "≥ 1.024 token",
+     "label": "Minimum OpenAI (GPT-5.6+); diskon hingga 95% di beberapa model",
+     "beats": [
+      "beberapa"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-caching"
+    },
+    {
+     "v": "logos",
+     "say": "Beda praktisnya ada pada siapa yang memilih titik cache. Di Anthropic, Anda memilih ikut: otomatis, atau titik henti sendiri. OpenAI dan Gemini menemukan awalan yang sama secara otomatis. Praktis, tetapi awalan Anda harus tetap stabil.",
+     "tag": "BEDA UTAMA",
+     "text": "Otomatis itu praktis. Awalan tetap harus stabil.",
+     "beats": [
+      "Di Anthropic",
+      "OpenAI dan"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-caching",
+     "title": "SIAPA MEMILIH TITIK CACHE?",
+     "brands": [
+      "anthropic",
+      "openai",
+      "gemini"
+     ],
+     "caption": "Anthropic: Anda ikut serta · OpenAI, Gemini: otomatis bawaan"
+    },
+    {
+     "v": "stat",
+     "say": "Gemini 2.5 ke atas punya caching implisit yang aktif secara bawaan. Google mencantumkan diskon 90 persen untuk token ter-cache pada model Gemini 3, dan 95 persen pada Gemini 4. Untuk cache eksplisit yang Anda kendalikan, perlu Gemini 2.5 atau 3 dengan API generate content yang lama.",
+     "value": "−90%",
+     "label": "Model Gemini 3 yang terdaftar: diskon masukan ter-cache (Gemini 4: 95%)",
+     "beats": [
+      "cache eksplisit"
+     ],
+     "src": "https://aistudio.google.com/docs/caching"
+    },
+    {
+     "v": "points",
+     "say": "Meski berbeda, ketiganya punya empat kesamaan. Hanya awal prompt yang bisa cocok. Ada panjang minimum sebelum apa pun di-cache. Cache kedaluwarsa. Dan respons API memberi tahu berapa token yang berasal dari cache.",
+     "title": "KESAMAAN KETIGANYA",
+     "items": [
+      "Hanya awalan yang cocok",
+      "Ada panjang minimum",
+      "Cache kedaluwarsa",
+      "Respons melaporkan token cache"
+     ],
+     "beats": [
+      "minimum",
+      "kedaluwarsa",
+      "respons"
+     ],
+     "src": "https://aistudio.google.com/docs/caching"
+    }
+   ]
+  },
+  {
+   "title": "Lebih dalam: hitungan dan memori",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Saatnya lebih dalam dengan hitungan nyata. Misalkan awalan tetap 10000 token, 20 pertanyaan dalam 5 menit, dan bacaan 10 persen. Tanpa caching, Anda bayar 20 kali 10000, yaitu 200000 unit biaya. Dengan caching: satu tulis 12500, ditambah 19 bacaan masing-masing 1000. Totalnya 31500.",
+     "title": "CONTOH HITUNGAN: 20 PERTANYAAN",
+     "nodes": [
+      "Tanpa cache: 200K",
+      "1 tulis: 12,5K",
+      "19 baca: 19K",
+      "Dengan cache: 31,5K"
+     ],
+     "caption": "Asumsi: awalan 10.000 token, tulis 1,25×, baca 0,1×",
+     "beats": [
+      "Tanpa caching",
+      "satu tulis",
+      "19 bacaan",
+      "Totalnya"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "meter",
+     "say": "31500 dibanding 200000. Itu menghemat sekitar 84 persen pada awalan. Pertanyaan baru dan jawabannya tetap ditagih dengan tarif normal.",
+     "label": "HEMAT ≈ 84%",
+     "pct": 84,
+     "color": "green",
+     "caption": "Berlaku hanya untuk awalan yang di-cache",
+     "beats": [
+      "pertanyaan baru"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "Kapan impas? Dengan 2 panggilan tanpa cache, Anda bayar 2 unit penuh. Dengan caching, 1,25 tambah 0,1 sama dengan 1,35. Jadi satu kali baca ulang dalam masa hidup cache sudah menguntungkan.",
+     "value": "1,35 < 2",
+     "label": "2 panggilan: 1,35 dengan cache vs 2 tanpa (tulis 5 menit)",
+     "beats": [
+      "Jadi satu"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "Bagaimana dengan cache 1 jam? Harga tulisnya 2 kali harga masukan, jadi butuh sekitar dua bacaan agar untung. Layak dipakai bila panggilan datang berjarak lebih dari 5 menit tetapi masih dalam satu jam. Untuk panggilan sering, 5 menit cukup, karena diperbarui sendiri.",
+     "title": "CACHE 1 JAM: LAYAK?",
+     "items": [
+      "Tulis 1 jam: 2× masukan",
+      "Untuk jeda lebih dari 5 menit",
+      "Panggilan sering: 5 mnt cukup"
+     ],
+     "beats": [
+      "layak",
+      "sering"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "Kenapa harus cocok dari awal? Di balik layar, pekerjaan yang layak dipakai ulang adalah cache key-value dari attention. Nilai tiap token bergantung pada semua token sebelumnya. Jadi satu perubahan di awal berarti semua setelahnya dihitung ulang.",
+     "tag": "DI BALIK LAYAR",
+     "text": "Tiap token bergantung pada semua token sebelumnya.",
+     "beats": [
+      "Nilai tiap token",
+      "Jadi satu"
+     ],
+     "src": "https://arxiv.org/abs/2309.06180"
+    }
+   ]
+  },
+  {
+   "title": "Jebakan yang merusak caching",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Empat kesalahan umum. Menaruh tanggal atau ID sesi di paling atas. Mengubah urutan alat antar giliran. Awalan yang lebih pendek dari minimum, yang di Claude berkisar 512 sampai 4096 token menurut model. Dan memanggil lebih jarang dari masa hidup cache, sehingga cache mati tanpa terpakai.",
+     "title": "4 KESALAHAN UMUM",
+     "items": [
+      "Tanggal di paling atas",
+      "Urutan alat berubah",
+      "Awalan di bawah minimum",
+      "Panggilan lebih lambat dari masa hidup"
+     ],
+     "beats": [
+      "urutan alat",
+      "lebih pendek",
+      "lebih jarang"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "Kesalahan yang mahal adalah menulis tanpa pernah membaca. Di Anthropic, tulis 5 menit berharga 25 persen ekstra. Jika awalan Anda berubah tiap giliran, Anda terus menulis dan tak pernah membaca ulang. Maka caching justru membuat Anda membayar lebih.",
+     "tag": "JEBAKAN MAHAL",
+     "text": "Tulis tanpa baca ulang = 25% ekstra.",
+     "beats": [
+      "Jika awalan",
+      "Maka"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "terminal",
+     "say": "Jangan menebak, ukur. Respons Anthropic punya kolom tersendiri untuk token yang dibaca dari cache. OpenAI dan Gemini juga melaporkan token ter-cache. Jika angkanya selalu nol, cache Anda tidak kena.",
+     "value": "UKUR",
+     "label": "Periksa token cache di setiap respons",
+     "beats": [
+      "Jika angkanya"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "title": "UKUR, JANGAN MENEBAK",
+     "caption": "Selalu nol berarti tidak kena cache",
+     "term": {
+      "title": "zsh — usage (ilustrasi)",
+      "cwd": "~/app",
+      "lines": [
+       {
+        "cmd": "./ask.sh \"Pertanyaan 2\" | jq .usage"
+       },
+       {
+        "out": "{"
+       },
+       {
+        "out": "  \"input_tokens\": 52,"
+       },
+       {
+        "out": "  \"cache_creation_input_tokens\": 0,"
+       },
+       {
+        "out": "  \"cache_read_input_tokens\": 10000,"
+       },
+       {
+        "out": "  \"output_tokens\": 310"
+       },
+       {
+        "out": "}"
+       }
+      ]
+     }
+    },
+    {
+     "v": "terminal",
+     "say": "Coba dalam 10 menit. Kirim prompt panjang yang sama dua kali, berjarak beberapa detik. Lihat token ter-cache pada panggilan kedua. Jika nol, bandingkan kedua prompt untuk mencari yang berbeda di dekat awal.",
+     "title": "CEK 10 MENIT",
+     "nodes": [
+      "Kirim 1 prompt dua kali",
+      "Baca token cache",
+      "Nol? Bandingkan awalnya"
+     ],
+     "caption": "Panggilan kedua harus menunjukkan bacaan cache",
+     "beats": [
+      "Lihat",
+      "nol"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "term": {
+      "title": "zsh — cek cache (ilustrasi)",
+      "cwd": "~/app",
+      "lines": [
+       {
+        "cmd": "./ask.sh \"P1\" | jq .usage.cache_creation_input_tokens"
+       },
+       {
+        "out": "10000"
+       },
+       {
+        "cmd": "./ask.sh \"P2\" | jq .usage.cache_read_input_tokens"
+       },
+       {
+        "out": "10000"
+       },
+       {
+        "out": "# panggilan kedua nol? bandingkan awalannya"
+       }
+      ]
+     }
+    },
+    {
+     "v": "compare",
+     "say": "Caching tidak selalu sepadan. Ia cocok untuk instruksi panjang yang stabil, banyak pertanyaan tentang satu dokumen, atau agen dengan banyak putaran. Tidak berguna untuk prompt pendek, prompt yang selalu berbeda, atau panggilan yang berjarak sangat jauh.",
+     "title": "KAPAN SEPADAN?",
+     "left": {
+      "title": "Sepadan",
+      "items": [
+       "Instruksi panjang stabil",
+       "Banyak tanya, 1 dokumen",
+       "Agen dengan banyak putaran"
+      ]
+     },
+     "right": {
+      "title": "Tidak sepadan",
+      "items": [
+       "Prompt pendek",
+       "Selalu berbeda",
+       "Panggilan berjauhan"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "dokumen",
+      "Tidak berguna",
+      "sangat jauh"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "Rangkuman",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Mari rangkum. Tiap giliran, Anda mengirim seluruh prompt lagi. Caching menyimpan awal yang identik. Lain kali ia dibaca ulang dengan murah, selama cocok dari token pertama dan belum kedaluwarsa.",
+     "title": "RANGKUMAN 4 LANGKAH",
+     "nodes": [
+      "Seluruh prompt dikirim ulang",
+      "Awalan di-cache",
+      "Baca murah berikutnya",
+      "Cocok dari token pertama"
+     ],
+     "caption": "Bagian stabil di depan, bagian berubah di belakang",
+     "beats": [
+      "Caching",
+      "Lain kali",
+      "cocok"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "Tiga hal untuk dilakukan sekarang. Pindahkan semua yang berubah ke akhir prompt. Nyalakan caching, atau pasang titik henti di akhir bagian yang stabil. Lalu periksa token ter-cache untuk memastikan benar-benar kena.",
+     "title": "3 HAL UNTUK SEKARANG",
+     "items": [
+      "Bagian berubah di akhir",
+      "Nyalakan, pasang titik henti",
+      "Cek jumlah token cache"
+     ],
+     "beats": [
+      "Nyalakan",
+      "periksa"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "Jadi kenapa prompt bisa 90 persen lebih murah? Karena awal yang identik dibaca ulang sekitar 10 persen harga, sementara tulisnya 25 persen ekstra. Pada contoh 20 pertanyaan, Anda menghemat sekitar 84 persen. Coba hari ini: taruh bagian stabil di depan, lalu ukur. Berikutnya, kita biarkan AI membaca dokumen Anda dengan RAG. Berlangganan agar tidak ketinggalan.",
+     "value": "10% · 84%",
+     "label": "Bacaan cache ≈ 10% harga · contoh 20 pertanyaan: hemat 84%",
+     "beats": [
+      "Pada contoh",
+      "Coba hari ini"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  }
+ ],
+ "format": "comparison",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "checklist"
+ ],
+ "disclosure": "Narasi video ini memakai suara buatan AI (sintetis) dan visualnya dibuat dengan kode. Fakta dicek pada sumber tertaut pada 2026-12-04.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "Tulis 5 menit 1,25×, 1 jam 2×, baca 0,1× di sebagian besar model (lebih rendah di beberapa); bawaan 5 menit diperbarui saat dipakai; hingga 4 titik henti; kolom caching otomatis; minimum 512-4096 token tergantung model; impas setelah satu bacaan (5 menit), dua (1 jam)"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "Caching OpenAI aktif secara bawaan; GPT-5.6+ minimum 1.024 token masukan terlihat, baca 0,1× (0,05× pada beberapa), tulis 1,25× dengan bawaan 30 menit"
+  },
+  {
+   "url": "https://aistudio.google.com/docs/caching",
+   "verified": "2026-12-04",
+   "claim": "Caching implisit Gemini aktif untuk 2.5 ke atas; model Gemini 3 yang terdaftar diskon 90%, Gemini 4 95%; cache eksplisit di Gemini 2.5/3 lewat GenerateContent"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "Setiap giliran mengirim seluruh riwayat sebelumnya sebagai masukan"
+  },
+  {
+   "url": "https://arxiv.org/abs/2309.06180",
+   "verified": "2026-12-04",
+   "claim": "vLLM: cache key-value dari attention dan berbagi cache itu di dalam dan antar permintaan"
+  }
+ ],
+ "native_review": false
+}

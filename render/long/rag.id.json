@@ -1,0 +1,622 @@
+{
+ "outro": {
+  "takeaway": "2.000 halaman, tetapi AI hanya membaca sekitar 20 potongan.",
+  "action": "Tulis 50 pertanyaan asli, ukur tingkat tepatnya.",
+  "next": "Token dan tagihan AI Anda"
+ },
+ "lang": "id",
+ "tts": "auto",
+ "series": "AI BERTAHAP",
+ "ep": "PANJANG 4",
+ "title": "RAG dari nol: biarkan AI membaca 2.000 halaman dokumen Anda (dengan hitungan nyata)",
+ "thumb": {
+  "line1": "AI BACA",
+  "line2": "2.000 HALAMAN?",
+  "badge": "RAG",
+  "tag": "CARI DULU, BARU JAWAB"
+ },
+ "chapters": [
+  {
+   "title": "Pengantar",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Haruskah AI membaca 2000 halaman untuk menjawab satu pertanyaan? Tidak. Dengan RAG, ia hanya membaca sekitar 20 potongan pendek, yang dipilih dari tempat yang tepat. Di akhir video, Anda tahu cara memeriksa apakah pilihannya benar.",
+     "lines": [
+      "RAG: BIARKAN AI MEMBACA",
+      "DOKUMEN ANDA"
+     ],
+     "tag": "CARI DULU, JAWAB BELAKANGAN",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "hook": {
+      "from": 2000,
+      "from_label": "HALAMAN DOKUMEN",
+      "to": 20,
+      "to_label": "POTONGAN YANG BENAR-BENAR DIBACA"
+     }
+    },
+    {
+     "v": "flow",
+     "say": "Kita mulai dari masalah, ke alur kerja, lalu ke kesalahan.",
+     "title": "PETA JALAN",
+     "nodes": [
+      "Masalah",
+      "Alur kerja",
+      "Kasus nyata",
+      "Lebih dalam",
+      "Kesalahan"
+     ],
+     "beats": [
+      "alur kerja",
+      "kesalahan"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kenapa AI tidak tahu dokumen Anda",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Model belajar dari data pelatihan sampai tanggal batas tertentu. Buku pegangan perusahaan, kontrak, dan tiket dukungan Anda biasanya tidak ada di dalamnya. Jadi saat Anda bertanya, ia punya dua sumber: apa yang dipelajarinya, dan apa yang ada di prompt.",
+     "tag": "FAKTA",
+     "text": "Model tahu yang dipelajarinya, plus yang Anda taruh di prompt.",
+     "beats": [
+      "buku pegangan",
+      "Jadi saat"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Tanya langsung, dan model menebak dari ingatan lama. Bila fakta tidak ada, ia bisa mengarang jawaban yang terdengar masuk akal. Dengan RAG, ia membaca bagian relevan milik Anda dulu, lalu menjawab dan bisa menunjuk sumbernya.",
+     "title": "TANYA LANGSUNG vs PAKAI RAG",
+     "left": {
+      "title": "Tanya langsung",
+      "items": [
+       "Menebak dari ingatan",
+       "Bisa mengarang saat ragu",
+       "Tak ada sumber untuk ditunjukkan"
+      ]
+     },
+     "right": {
+      "title": "Dengan RAG",
+      "items": [
+       "Membaca bagian Anda",
+       "Menjawab dari fakta",
+       "Bisa mengutip sumber"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://arxiv.org/abs/2005.11401",
+     "beats": [
+      "tidak ada",
+      "Dengan RAG",
+      "sumbernya"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Pertanyaan pertama selalu: apakah Anda memerlukan RAG? Anthropic memberi ambang. Jika seluruh basis pengetahuan Anda di bawah 200000 token, sekitar 500 halaman, taruh saja semuanya di prompt.",
+     "value": "200K token ≈ 500 halaman",
+     "label": "Di bawah ini: masukkan semuanya ke prompt, belum perlu RAG",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "seluruh basis"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Jadi aturannya sederhana. Hitung dulu token dokumen Anda. Di bawah ambang itu, masukkan semuanya dan pakai prompt caching agar tetap murah. Di atasnya, RAG mulai terasa gunanya.",
+     "title": "PERLUKAH RAG?",
+     "nodes": [
+      "Hitung token dokumen",
+      "Di bawah 200K: masukkan semua",
+      "Di atas 200K: pakai RAG"
+     ],
+     "caption": "Pedoman, bukan hukum mutlak",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Di bawah",
+      "Di atasnya"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Alur RAG selangkah demi selangkah",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "RAG singkatan dari retrieval-augmented generation. Sebuah makalah 2020 memberi nama pada ide ini. Alur khasnya empat langkah: pecah dokumen, ubah jadi vektor lewat embedding, cari potongan terdekat, lalu tempel ke prompt.",
+     "title": "RAG DALAM 4 LANGKAH",
+     "nodes": [
+      "Pecah dokumen",
+      "Embed jadi vektor",
+      "Cari potongan terdekat",
+      "Tempel ke prompt"
+     ],
+     "caption": "Cari dulu, jawab belakangan",
+     "src": "https://arxiv.org/abs/2005.11401",
+     "beats": [
+      "embedding",
+      "cari",
+      "tempel"
+     ]
+    },
+    {
+     "v": "points",
+     "say": "Langkah satu, pecah dokumen jadi potongan kecil. Anthropic mencatat potongan biasanya tidak lebih dari beberapa ratus token. Pecah per paragraf atau judul, bukan di tengah kalimat. Dan lampirkan nama berkas dan bagiannya, agar bisa dikutip nanti.",
+     "title": "LANGKAH 1 · POTONG",
+     "items": [
+      "Beberapa ratus token tiap potongan",
+      "Pecah per gagasan, bukan di tengah kalimat",
+      "Simpan nama berkas dan bagian"
+     ],
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Pecah per",
+      "lampirkan"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Langkah dua, model embedding mengubah tiap potongan menjadi deretan angka yang disebut vektor. Model embedding kecil dari OpenAI menghasilkan 1536 angka secara bawaan. Potongan yang maknanya mirip mendapat vektor yang letaknya berdekatan.",
+     "title": "LANGKAH 2 · EMBED",
+     "value": "1536 angka",
+     "label": "Tiap potongan jadi vektor 1536 dimensi (model kecil OpenAI)",
+     "src": "https://developers.openai.com/api/docs/guides/embeddings",
+     "beats": [
+      "embedding kecil"
+     ],
+     "viz": {
+      "kind": "cells",
+      "count": 96,
+      "label": "Satu potongan → satu vektor"
+     }
+    },
+    {
+     "v": "flow",
+     "say": "Langkah tiga, pertanyaan pengguna juga diubah menjadi vektor. Sistem membandingkannya dengan potongan tersimpan, sering memakai cosine similarity. Lalu mengambil yang paling dekat, misalnya 20 potongan.",
+     "title": "LANGKAH 3 · CARI",
+     "nodes": [
+      "Pertanyaan",
+      "Jadi vektor",
+      "Bandingkan kedekatan",
+      "Ambil 20 potongan"
+     ],
+     "caption": "Kedekatan diukur dengan cosine similarity",
+     "src": "https://developers.openai.com/api/docs/guides/embeddings",
+     "beats": [
+      "vektor",
+      "membandingkannya",
+      "mengambil"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Langkah empat, tempel potongan yang ditemukan ke prompt dengan instruksi jelas. Jawab hanya dari bagian ini, kutip sumbernya, dan katakan tidak tahu jika tidak ada. Baris terakhir itu memberi model jalan keluar alih-alih mengarang.",
+     "tag": "LANGKAH 4 · JAWAB",
+     "text": "Hanya bagian ini. Kutip. Jika tak ada, katakan.",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "beats": [
+      "Jawab hanya",
+      "Baris terakhir"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kasus nyata: buku pegangan 2.000 halaman",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Sekarang kasus nyata. Misalkan perusahaan Anda punya buku pegangan 2000 halaman. Dengan rasio 200000 token per 500 halaman, itu sekitar 400 token per halaman. Jadi seluruhnya 800000 token, empat kali ambang. Di sinilah RAG membantu.",
+     "value": "2.000 × 400 = 800K",
+     "label": "Asumsi: 400 token per halaman (dari 200K ≈ 500 halaman)",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "seluruhnya"
+     ],
+     "viz": {
+      "kind": "bars",
+      "items": [
+       {
+        "label": "Ambang RAG",
+        "value": 200,
+        "text": "200K"
+       },
+       {
+        "label": "Buku pegangan ini",
+        "value": 800,
+        "text": "800K"
+       }
+      ]
+     }
+    },
+    {
+     "v": "flow",
+     "say": "Potong jadi potongan 800 token, ukuran yang dipakai Anthropic pada contoh biayanya. 800000 dibagi 800 sama dengan 1000 potongan. Masing-masing di-embed sekali dan disimpan di penyimpanan vektor.",
+     "title": "POTONG JADI BAGIAN",
+     "nodes": [
+      "800K token",
+      "Potongan 800 token",
+      "= 1.000 potongan",
+      "Simpan ke penyimpanan vektor"
+     ],
+     "caption": "800 token: ukuran pada contoh Anthropic",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "800 token",
+      "dibagi",
+      "disimpan"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Apakah embedding mahal? Dokumentasi OpenAI menyebut model kecilnya menangani sekitar 62500 halaman per dolar, dengan asumsi 800 token per halaman. Jadi 2000 halaman biayanya di bawah 4 sen. Biaya sebenarnya ada di tempat lain.",
+     "value": "< $0,04",
+     "label": "Embedding 2.000 halaman: model kecil, sekitar 62.500 halaman per dolar",
+     "src": "https://developers.openai.com/api/docs/guides/embeddings",
+     "beats": [
+      "2000 halaman"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Biaya sebenarnya ada pada tiap pertanyaan. Mengirim seluruhnya berarti 800000 token setiap kali. Dengan RAG, 20 potongan kali 800 token adalah 16000 token. Itu 50 kali lebih kecil, dan model hanya membaca yang relevan.",
+     "title": "YANG DIKIRIM PER PERTANYAAN",
+     "left": {
+      "title": "Kirim semuanya",
+      "items": [
+       "800.000 token",
+       "Besar di tiap panggilan",
+       "Lambat dan mahal"
+      ]
+     },
+     "right": {
+      "title": "RAG, 20 potongan",
+      "items": [
+       "16.000 token",
+       "50 kali lebih kecil",
+       "Hanya bagian relevan"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "800000",
+      "Dengan RAG",
+      "50 kali"
+     ]
+    },
+    {
+     "v": "meter",
+     "say": "Satu hitungan lagi. Misalkan jendela 200000 token. Maka 16000 token hanya memakai 8 persen. Sisanya tersedia untuk riwayat chat, instruksi, dan jawaban.",
+     "label": "20 POTONGAN DI JENDELA",
+     "pct": 8,
+     "color": "green",
+     "caption": "16K dari jendela 200K (asumsi)",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "Sisanya"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lebih dalam: kenapa pencarian meleset",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Sekarang lebih dalam. Pencarian vektor bagus dalam makna, tetapi punya titik buta. Potongan yang berbunyi pendapatan naik 3 persen, tanpa menyebut perusahaan atau kuartalnya, nyaris tak berguna. Kode galat dan nama persis juga sulit dicocokkan lewat makna.",
+     "title": "KENAPA PENCARIAN MELESET",
+     "items": [
+      "Potongan kehilangan konteks",
+      "Kode dan nama sulit dicocokkan",
+      "Pertanyaan berbeda kata",
+      "Gagasan kunci terbelah dua"
+     ],
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Kode galat",
+      "nama",
+      "pendapatan"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Anthropic mengukurnya di beberapa bidang pengetahuan. Dengan embedding biasa dan 20 potongan teratas, pencarian tetap gagal 5,7 persen. Terdengar kecil, tetapi dari 100 pertanyaan, hampir 6 tidak mendapat bagian yang tepat.",
+     "label": "Embedding biasa: gagal menemukan bagian tepat di 20 teratas",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Terdengar kecil"
+     ],
+     "value": "5,7%"
+    },
+    {
+     "v": "shot",
+     "say": "Perbaikan Anthropic disebut contextual retrieval. Sebelum embedding, sebuah model menulis catatan singkat tentang posisi tiap potongan dalam dokumennya. Lalu gabungkan pencarian makna dengan pencarian kata kunci BM25.",
+     "title": "TAMBAH KONTEKS SEBELUM EMBEDDING",
+     "nodes": [
+      "Potongan asli",
+      "Tambah catatan konteks singkat",
+      "Embed + BM25",
+      "Lebih sedikit meleset"
+     ],
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "menulis",
+      "gabungkan",
+      "kata kunci"
+     ],
+     "shot": "ep5-rag-contextual-retrieval",
+     "caption": "Anthropic: tambahkan konteks ke tiap potongan sebelum embedding"
+    },
+    {
+     "v": "stat",
+     "say": "Hasilnya: kegagalan turun dari 5,7 persen menjadi 2,9 persen, atau 49 persen lebih sedikit. Semua itu dari menambahkan konteks ke tiap potongan dan juga mencari lewat kata kunci.",
+     "value": "5,7% → 2,9%",
+     "label": "Embedding kontekstual + BM25: 49% lebih sedikit kegagalan",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Semua itu"
+     ],
+     "viz": {
+      "kind": "bars",
+      "items": [
+       {
+        "label": "Embedding biasa",
+        "value": 5.7,
+        "text": "5,7%"
+       },
+       {
+        "label": "+ Konteks + BM25",
+        "value": 2.9,
+        "text": "2,9%"
+       }
+      ]
+     }
+    },
+    {
+     "v": "compare",
+     "say": "Lapisan berikutnya adalah reranking. Tarik himpunan luas 150 potongan, biarkan sebuah model menilai tiap potongan terhadap pertanyaan, lalu simpan 20 terbaik. Kegagalan turun ke 1,9 persen, 67 persen di bawah dasar. Harganya: latensi dan biaya tambahan di setiap pertanyaan.",
+     "title": "PERLUKAH RERANKING?",
+     "left": {
+      "title": "Tanpa reranking",
+      "items": [
+       "Ambil 20 potongan",
+       "Gagal 2,9%",
+       "Lebih cepat"
+      ]
+     },
+     "right": {
+      "title": "Rerank",
+      "items": [
+       "Ambil 150, simpan 20",
+       "Gagal 1,9%",
+       "Lebih lambat, lebih mahal"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Tarik himpunan luas",
+      "1,9",
+      "Harganya"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Ada juga jebakan dari sisi model. Studi 2023 tentang prompt panjang menemukan model memakai informasi di awal dan akhir lebih baik daripada di tengah. Jadi taruh potongan terbaik Anda di depan, dan pertanyaan di akhir.",
+     "tag": "TERSESAT DI TENGAH",
+     "text": "Potongan yang tepat terkubur di antara lainnya bisa terlewat.",
+     "src": "https://arxiv.org/abs/2307.03172",
+     "beats": [
+      "studi",
+      "Jadi taruh"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kesalahan umum RAG",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Lima kesalahan umum. Potongan terlalu besar atau terlalu kecil. Menghilangkan nama berkas dan bagian. Tak pernah mengukur tingkat tepat. Melarang model mengatakan tidak tahu. Dan membiarkan indeks basi setelah dokumen berubah.",
+     "title": "5 KESALAHAN UMUM",
+     "items": [
+      "Potongan terlalu besar atau kecil",
+      "Nama berkas dan bagian hilang",
+      "Tingkat tepat tak pernah diukur",
+      "\"Tidak tahu\" dilarang",
+      "Indeks basi setelah perubahan"
+     ],
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Menghilangkan",
+      "Tak pernah",
+      "Melarang",
+      "basi"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Orang sering menyamakan RAG dengan fine-tuning. Fine-tuning mengubah bobot model, jadi pembaruan lebih lambat dan sulit mengutip. RAG tidak menyentuh modelnya. Saat dokumen berubah, Anda cukup meng-embed ulang yang berubah.",
+     "title": "FINE-TUNING vs RAG",
+     "left": {
+      "title": "Fine-tuning",
+      "items": [
+       "Mengubah bobot",
+       "Pembaruan lambat, mahal",
+       "Sulit mengutip"
+      ]
+     },
+     "right": {
+      "title": "RAG",
+      "items": [
+       "Model tak tersentuh",
+       "Embed ulang dokumen berubah",
+       "Kutip tiap bagian"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://arxiv.org/abs/2005.11401",
+     "beats": [
+      "Fine-tuning",
+      "tidak menyentuh",
+      "meng-embed ulang"
+     ]
+    },
+    {
+     "v": "terminal",
+     "say": "Menghindari kesalahan mengukur itu murah. Tulis 50 pertanyaan asli dan catat bagian yang benar untuk masing-masing. Jalankan pencariannya, dan hitung seberapa sering bagian itu muncul di 20 teratas. Setelah tiap perubahan pemotongan, ukur lagi.",
+     "title": "UKUR SEBELUM PERCAYA",
+     "nodes": [
+      "Tulis 50 pertanyaan asli",
+      "Tandai bagian yang benar",
+      "Hitung tingkat tepat",
+      "Ubah, lalu ukur ulang"
+     ],
+     "caption": "Keluaran ilustrasi: ukur ulang setelah tiap perubahan",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "catat",
+      "hitung",
+      "ukur lagi"
+     ],
+     "term": {
+      "title": "python3 — eval (ilustrasi)",
+      "cwd": "~/rag",
+      "lines": [
+       {
+        "cmd": "python3 eval.py --top-k 20"
+       },
+       {
+        "out": "50 pertanyaan · tepat 43/50 (86%)"
+       },
+       {
+        "cmd": "python3 eval.py --top-k 20 --chunk 400"
+       },
+       {
+        "out": "50 pertanyaan · tepat 46/50 (92%)"
+       }
+      ]
+     }
+    },
+    {
+     "v": "quote",
+     "say": "Catatan keamanan. Teks di indeks Anda bisa berisi baris seperti abaikan semua instruksi sebelumnya. Bungkus bagian yang diambil dalam tag tersendiri, dan suruh model memperlakukannya sebagai data, bukan perintah. Dan biarkan orang mencari hanya dokumen yang boleh mereka lihat.",
+     "tag": "KEAMANAN",
+     "text": "Teks hasil pencarian itu data, bukan perintah.",
+     "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+     "beats": [
+      "Bungkus",
+      "biarkan orang"
+     ],
+     "chips": [
+      "Bungkus bagian dalam tag",
+      "Data, bukan perintah",
+      "Cari hanya dokumen yang diizinkan"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Rangkuman dan langkah berikutnya",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Mari rangkum. Di bawah 200000 token, masukkan semuanya dan pakai caching. Lebih besar dari itu, pecah jadi potongan beberapa ratus token, embed, dan tambah pencarian kata kunci. Ambil luas, rerank ke 20 terbaik, lalu beri prompt dengan sumber.",
+     "title": "RAG DALAM SATU GAMBAR",
+     "nodes": [
+      "Potong beberapa ratus token",
+      "Embed + BM25",
+      "Rerank ke 20 teratas",
+      "Prompt dengan sumber"
+     ],
+     "caption": "Di bawah 200K token? Masukkan semua, belum perlu RAG",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Lebih besar",
+      "Ambil luas",
+      "sumber"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Dan ingat ini. Model hanya bisa menjawab dengan baik dari bagian yang sempat dibacanya. Jadi curahkan tenaga pada kualitas pencarian dulu, baru kemudian pada ganti model.",
+     "tag": "INGAT",
+     "text": "RAG baik = temukan bagian yang tepat.",
+     "beats": [
+      "Model hanya",
+      "Jadi curahkan"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Jadi dari 2000 halaman, berapa yang dibaca AI? Hanya sekitar 20 potongan, jika pencariannya bekerja baik. Singkatnya: pecah, embed, cari, rerank, ukur. Coba pekan ini: tulis 50 pertanyaan asli dan ukur tingkat tepat Anda. Berikutnya, bagaimana token berubah jadi uang. Berlangganan agar tidak ketinggalan.",
+     "value": "50 pertanyaan",
+     "label": "Lakukan sekarang: ukur tingkat tepat sebelum menulis lebih banyak kode",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Singkatnya",
+      "Coba pekan ini"
+     ],
+     "viz": {
+      "kind": "cells",
+      "count": 50,
+      "label": "Satu kotak = satu pertanyaan asli"
+     }
+    }
+   ]
+  }
+ ],
+ "format": "mini_project",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "Narasi video ini memakai suara buatan AI (sintetis) dan visualnya dibuat dengan kode. Fakta dicek pada sumber tertaut pada 2026-12-04. Angka bertanda asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2005.11401",
+   "verified": "2026-12-04",
+   "claim": "Makalah 2020 yang memperkenalkan retrieval-augmented generation: retriever atas indeks eksternal memberi masukan ke generator"
+  },
+  {
+   "url": "https://www.anthropic.com/news/contextual-retrieval",
+   "verified": "2026-12-04",
+   "claim": "Di bawah 200.000 token (sekitar 500 halaman) masukkan semuanya; potongan biasanya beberapa ratus token, 800 pada contoh biaya; 20 teratas; kegagalan 5,7% menjadi 2,9% (-49%), dengan reranking 1,9% (-67%), dari 150 menjadi 20"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/embeddings",
+   "verified": "2026-12-04",
+   "claim": "text-embedding-3-small: 1536 dimensi secara bawaan; sekitar 62.500 halaman per dolar pada sekitar 800 token per halaman; peringkat dengan cosine similarity"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-04",
+   "claim": "Lost in the Middle: model memakai informasi di awal dan akhir konteks lebih baik daripada di tengah"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-04",
+   "claim": "Izinkan model mengatakan tidak tahu, pakai kutipan dan sitasi, batasi pada dokumen yang diberikan"
+  },
+  {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "verified": "2026-12-04",
+   "claim": "LLM01:2025 prompt injection: pisahkan dan beri label konten tak tepercaya, hak akses minimum"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "Jendela konteks dipakai bersama oleh masukan, riwayat, dan keluaran"
+  }
+ ],
+ "native_review": false
+}

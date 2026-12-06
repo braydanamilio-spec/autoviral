@@ -1,0 +1,629 @@
+{
+ "outro": {
+  "takeaway": "95% per langkah → sekitar 60% setelah 10 langkah.",
+  "action": "Coba agen kecil, dibatasi 5 putaran.",
+  "next": "Prompt caching: agen lebih murah"
+ },
+ "lang": "id",
+ "tts": "auto",
+ "series": "AI BERTAHAP",
+ "ep": "PANJANG 2",
+ "title": "Cara kerja AI agent sebenarnya (dan kenapa 10 langkah sering gagal)",
+ "thumb": {
+  "line1": "AI AGENT",
+  "line2": "DIBEDAH",
+  "badge": "60%",
+  "tag": "PUTARAN AGENT"
+ },
+ "chapters": [
+  {
+   "title": "Pengantar",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Sebuah AI agent benar 95% di tiap langkah. Dan setelah 10 langkah? Hanya sekitar 60%, jika langkahnya independen. Di akhir video, Anda tahu cara menghentikan galat yang menumpuk itu.",
+     "lines": [
+      "AI AGENT",
+      "DI DALAM PUTARAN"
+     ],
+     "tag": "95% PER LANGKAH → 60% SETELAH 10",
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "quote",
+     "say": "Kita lihat satu putaran, biayanya, lalu jebakannya.",
+     "tag": "PETA JALAN",
+     "text": "Beda → Satu putaran → Biaya → Jebakan → Kapan dipakai",
+     "beats": [
+      "biayanya",
+      "jebakannya"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chatbot vs agent",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Chatbot menjawab sekali lalu berhenti. Anda bertanya, ia membalas, dan langkah berikutnya Anda sendiri yang ambil. Sebuah agent diberi tujuan. Ia memilih langkah berikutnya, memanggil alat, dan memutuskan kapan selesai.",
+     "title": "CHATBOT vs AGENT",
+     "left": {
+      "title": "Chatbot",
+      "items": [
+       "Satu tanya, satu jawab",
+       "Anda yang jalankan tiap langkah",
+       "Tidak mengambil tindakan"
+      ]
+     },
+     "right": {
+      "title": "Agent",
+      "items": [
+       "Diberi tujuan",
+       "Memilih langkah berikutnya",
+       "Memanggil alat, berhenti sendiri"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Anda bertanya",
+      "agent",
+      "memilih",
+      "memanggil"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "quote",
+     "say": "Anthropic membagi sistem ini jadi dua jenis. Workflow mengikuti jalur kode yang ditulis lebih dulu, dan model mengisi langkah-langkahnya. Sebuah agent membiarkan model sendiri mengarahkan proses dan memilih alatnya. Bedanya, siapa yang menyetir.",
+     "tag": "DEFINISI",
+     "text": "Workflow: kode yang menyetir. Agent: model yang menyetir.",
+     "beats": [
+      "Sebuah agent",
+      "Bedanya"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "flow",
+     "say": "Inti sebuah agent adalah putaran. Model berpikir tentang apa yang harus dilakukan. Ia memanggil alat. Ia membaca hasilnya. Lalu mengulang sampai tujuan tercapai. Makalah tahun 2022 bernama ReAct menggambarkan campuran penalaran dan tindakan ini.",
+     "title": "PUTARAN AGENT",
+     "nodes": [
+      "Tujuan",
+      "Berpikir",
+      "Panggil alat",
+      "Baca hasil"
+     ],
+     "caption": "Ulangi sampai selesai atau batas tercapai",
+     "beats": [
+      "berpikir",
+      "memanggil",
+      "membaca",
+      "mengulang"
+     ],
+     "src": "https://arxiv.org/abs/2210.03629"
+    },
+    {
+     "v": "points",
+     "say": "Sebuah agent butuh empat bagian. Model yang cukup pandai bernalar. Seperangkat alat yang dijelaskan dengan jelas. Riwayat hasil dari langkah sebelumnya. Dan kondisi berhenti, agar tidak berjalan selamanya.",
+     "title": "4 BAGIAN AGENT",
+     "items": [
+      "Model yang cakap",
+      "Alat dengan deskripsi jelas",
+      "Riwayat langkah",
+      "Kondisi berhenti"
+     ],
+     "beats": [
+      "alat",
+      "riwayat",
+      "berhenti"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    }
+   ]
+  },
+  {
+   "title": "Anatomi satu putaran",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Mari bedah satu panggilan alat. Anda mengirim pertanyaan plus daftar alat. Untuk alat milik Anda sendiri, model tidak menjalankan apa pun. Ia mengembalikan permintaan untuk memanggil alat, lengkap dengan argumen. Aplikasi Anda menjalankan alatnya, lalu mengirim hasilnya kembali ke model.",
+     "title": "SATU PANGGILAN ALAT",
+     "nodes": [
+      "Pertanyaan + alat",
+      "Model minta alat",
+      "Aplikasi Anda menjalankan",
+      "Kirim hasil kembali"
+     ],
+     "caption": "Model mengusulkan. Kode Anda mengeksekusi.",
+     "beats": [
+      "tidak menjalankan apa pun",
+      "mengembalikan",
+      "menjalankan alatnya",
+      "mengirim"
+     ],
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "quote",
+     "say": "Banyak orang keliru di sini. Dengan alat milik Anda sendiri, agent tidak punya tangan. Setiap tindakan nyata dilakukan oleh kode Anda. Artinya Anda selalu punya tempat untuk memeriksa, memblokir, atau meminta konfirmasi lebih dulu.",
+     "tag": "SALAH KAPRAH UMUM",
+     "text": "Model mengusulkan. Kode Anda memutuskan.",
+     "beats": [
+      "tidak punya tangan",
+      "tindakan nyata",
+      "Artinya"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/function-calling"
+    },
+    {
+     "v": "claudecode",
+     "say": "Contohnya, Anda meminta ia memperbaiki tes yang gagal. Pertama, agent mendaftar berkasnya. Berikutnya, ia membuka yang mencurigakan. Lalu ia menjalankan tes. Terakhir, ia mengedit kode dan menjalankan tes lagi. Tiap langkah adalah satu putaran.",
+     "title": "CONTOH: CARI DAN PERBAIKI BUG",
+     "items": [
+      "Daftar berkas",
+      "Buka yang dicurigai",
+      "Jalankan tes",
+      "Perbaiki, tes lagi"
+     ],
+     "beats": [
+      "membuka",
+      "menjalankan",
+      "mengedit"
+     ],
+     "cc": {
+      "cwd": "~/shop-api",
+      "prompt": "Cari dan perbaiki tes yang gagal",
+      "events": [
+       {
+        "tool": "Bash",
+        "arg": "ls src tests",
+        "result": "cart.py  orders.py  test_cart.py"
+       },
+       {
+        "tool": "Read",
+        "arg": "src/cart.py",
+        "result": "Read 88 lines"
+       },
+       {
+        "tool": "Bash",
+        "arg": "pytest -q",
+        "result": "1 failed, 23 passed"
+       },
+       {
+        "tool": "Update",
+        "arg": "src/cart.py",
+        "diff": [
+         [
+          42,
+          "-",
+          "    return total * 0.9"
+         ],
+         [
+          42,
+          "+",
+          "    return round(total * 0.9, 2)"
+         ]
+        ]
+       },
+       {
+        "tool": "Bash",
+        "arg": "pytest -q",
+        "result": "24 passed"
+       }
+      ]
+     }
+    },
+    {
+     "v": "meter",
+     "say": "Ada satu detail penting. Hasil tiap langkah masuk kembali ke riwayat. Jadi setelah beberapa putaran, jendela konteks cepat penuh. Makin lama agent berjalan, makin berat tiap panggilan.",
+     "label": "KONTEKS SETELAH BANYAK PUTARAN",
+     "pct": 75,
+     "color": "yellow",
+     "caption": "Ilustrasi: hasil alat tetap di riwayat",
+     "beats": [
+      "berat"
+     ],
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "points",
+     "say": "Lalu kapan agent berhenti? Saat model menjawab tanpa meminta alat lagi. Saat mencapai jumlah putaran maksimum yang Anda tetapkan. Atau saat menemui galat yang Anda tandai sebagai henti mutlak.",
+     "title": "KAPAN AGENT BERHENTI",
+     "items": [
+      "Tak ada permintaan alat lagi",
+      "Mencapai batas putaran",
+      "Menemui galat henti mutlak"
+     ],
+     "beats": [
+      "maksimum",
+      "galat"
+     ],
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "stat",
+     "say": "Daftar alat Anda pun tidak gratis. Nama, deskripsi, dan parameter tiap alat dihitung sebagai token masukan, di setiap panggilan. Pasang 10 alat dengan deskripsi panjang, dan Anda menambah beban tetap di setiap putaran.",
+     "value": "ALAT = TOKEN",
+     "label": "Definisi alat dihitung sebagai token masukan di tiap panggilan",
+     "beats": [
+      "dihitung"
+     ],
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+    }
+   ]
+  },
+  {
+   "title": "Lebih dalam: biaya dan keandalan",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Kembali ke pertanyaan pembuka, kini di dalam hitungannya. Misalkan tiap langkah benar 95 persen dan langkahnya independen. Peluang ke-10 langkah benar semua adalah 0,95 pangkat 10. Hasilnya sekitar 60 persen.",
+     "value": "0,95^10 ≈ 60%",
+     "label": "Asumsi: 95% per langkah, langkah independen",
+     "beats": [
+      "peluang"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "meter",
+     "say": "Panjangkan rantainya jadi 20 langkah dengan asumsi sama, dan peluang satu putaran benar seluruhnya hanya sekitar 36 persen. Karena itu agent yang baik memeriksa dan mengoreksi diri di sepanjang jalan, bukannya menerjang lurus.",
+     "label": "20 LANGKAH, MASING-MASING 95%",
+     "pct": 36,
+     "color": "red",
+     "caption": "0,95^20 ≈ 36%: periksa di sepanjang jalan",
+     "beats": [
+      "memeriksa"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "flow",
+     "say": "Sekarang biayanya. Misalkan panggilan pertama mengirim 5000 token. Tiap langkah menambah 2000 token hasil alat, dan seluruh riwayat dikirim lagi. Pada panggilan ke-10, satu permintaan sudah 23000 token. Kesepuluh panggilan bila dijumlahkan menjadi 140000 token masukan.",
+     "title": "CONTOH HITUNGAN: 10 LANGKAH",
+     "nodes": [
+      "Panggilan ke-1: 5K token",
+      "Tambah 2K tiap langkah",
+      "Panggilan ke-10: 23K",
+      "Total: 140K token"
+     ],
+     "caption": "5.000 × 10 + 2.000 × (0+1+…+9) = 140.000",
+     "beats": [
+      "Tiap langkah",
+      "panggilan ke-10",
+      "dijumlahkan"
+     ],
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "stat",
+     "say": "Ini angka yang dipublikasikan. Anthropic melaporkan bahwa dalam datanya, agent biasanya memakai sekitar 4 kali lebih banyak token daripada chat. Sistem multi-agent memakai sekitar 15 kali lipat. Itulah harga otonomi.",
+     "value": "≈ 15×",
+     "label": "Pemakaian token multi-agent vs chat (agent tunggal ≈ 4×)",
+     "beats": [
+      "Sistem multi-agent"
+     ],
+     "src": "https://www.anthropic.com/engineering/built-multi-agent-research-system"
+    },
+    {
+     "v": "compare",
+     "say": "Jadi kapan memilih workflow, kapan agent? Workflow lebih murah, lebih cepat, dan lebih mudah diuji, cocok untuk pekerjaan yang jelas. Agent fleksibel untuk pekerjaan terbuka yang langkahnya tidak bisa diprediksi. Imbalannya: latensi, biaya, dan galat yang menumpuk.",
+     "title": "WORKFLOW vs AGENT",
+     "left": {
+      "title": "Workflow",
+      "items": [
+       "Murah dan cepat",
+       "Mudah diuji",
+       "Cocok untuk tugas jelas"
+      ]
+     },
+     "right": {
+      "title": "Agent",
+      "items": [
+       "Fleksibel untuk tugas terbuka",
+       "Lebih banyak token, lebih lambat",
+       "Galat bisa menumpuk"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "lebih murah",
+      "fleksibel",
+      "Imbalannya"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "points",
+     "say": "Bagaimana insinyur membuat agent lebih andal? Batasi jumlah putaran. Periksa hasil setelah tiap langkah. Jalankan alat di lingkungan sandbox. Dan catat setiap panggilan, supaya bisa diselidiki saat ada yang rusak.",
+     "title": "MEMBUAT AGENT ANDAL",
+     "items": [
+      "Batasi jumlah putaran",
+      "Periksa tiap langkah",
+      "Jalankan di sandbox",
+      "Catat setiap panggilan"
+     ],
+     "beats": [
+      "Periksa",
+      "sandbox",
+      "catat"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    }
+   ]
+  },
+  {
+   "title": "Jebakan umum",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Jebakan terlicik adalah prompt injection. Agent membaca halaman web atau email yang membawa instruksi tersembunyi. Model bisa mengikutinya seolah datang dari Anda. OWASP mencantumkannya sebagai risiko teratas, LLM01, untuk aplikasi model bahasa.",
+     "tag": "JEBAKAN NOMOR SATU",
+     "text": "Data yang dibaca agent bisa membawa perintah palsu.",
+     "beats": [
+      "Agent membaca",
+      "Model bisa"
+     ],
+     "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+    },
+    {
+     "v": "flow",
+     "say": "Cara menekan risikonya. Anggap semua konten dari luar sebagai data, bukan perintah. Pisahkan izin membaca dari izin bertindak. Dan wajibkan persetujuan manusia untuk tindakan sensitif, seperti mengirim uang atau menghapus data.",
+     "title": "MEMBLOKIR PERINTAH PALSU",
+     "nodes": [
+      "Konten luar = data",
+      "Pisahkan hak baca dan bertindak",
+      "Setujui tindakan sensitif"
+     ],
+     "caption": "Tak ada satu lapisan pun yang memblokir 100%",
+     "beats": [
+      "Pisahkan",
+      "manusia"
+     ],
+     "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+    },
+    {
+     "v": "points",
+     "say": "Empat kesalahan lagi. Putaran tanpa henti, membakar token tanpa akhir. Deskripsi alat yang kabur, sehingga model memanggil yang salah. Izin yang terlalu luas, seperti menghapus berkas atau mengirim email. Dan memercayai hasil akhir tanpa memeriksa.",
+     "title": "4 KESALAHAN UMUM",
+     "items": [
+      "Tanpa kondisi berhenti",
+      "Deskripsi alat kabur",
+      "Izin terlalu luas",
+      "Hasil dipercaya tanpa cek"
+     ],
+     "beats": [
+      "Deskripsi",
+      "Izin",
+      "memercayai"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "compare",
+     "say": "Lebih jauh soal deskripsi alat. Yang buruk hanya menulis: cari. Yang baik menjelaskan apa yang dilakukan alat, masukan apa yang diterima, apa yang dikembalikan, dan kapan tidak boleh dipakai. Anthropic menyarankan menulisnya seolah untuk pengembang junior di tim Anda.",
+     "title": "DESKRIPSI ALAT",
+     "left": {
+      "title": "Deskripsi buruk",
+      "items": [
+       "Hanya menulis: cari",
+       "Parameter tak dijelaskan",
+       "Tanpa batasan"
+      ]
+     },
+     "right": {
+      "title": "Deskripsi baik",
+      "items": [
+       "Fungsi dan hasilnya",
+       "Masukan dengan contoh",
+       "Kapan tidak dipakai"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "baik",
+      "masukan",
+      "kapan tidak"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "claudecode",
+     "say": "Dan satu aturan keselamatan sederhana. Tindakan yang tak bisa dibatalkan, seperti mengirim uang, menghapus data, atau mengirim pesan, perlu dikonfirmasi seseorang. Agent mengusulkan, manusia yang menekan tombolnya.",
+     "value": "PERSETUJUAN MANUSIA",
+     "label": "Tindakan yang tak bisa dibatalkan selalu perlu konfirmasi seseorang",
+     "beats": [
+      "Agent mengusulkan"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
+     "title": "SETUJUI TINDAKAN PERMANEN",
+     "cc": {
+      "cwd": "~/shop-api",
+      "prompt": "Bersihkan data tes lama di database",
+      "events": [
+       {
+        "tool": "Bash",
+        "arg": "psql -c \"SELECT count(*) FROM orders_test\"",
+        "result": "12408"
+       },
+       {
+        "say": "Perintah berikutnya menghapus data selamanya. Mohon konfirmasi sebelum saya jalankan."
+       },
+       {
+        "tool": "Bash",
+        "arg": "psql -c \"DROP TABLE orders_test\"",
+        "result": "Menunggu persetujuan: Ya / Tidak"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Kapan memakai agent",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Ini kerangka keputusan yang saya sarankan. Apakah tugas bisa ditulis sebagai langkah tetap? Jika ya, pakai workflow. Jika tidak, tanya: apakah satu langkah salah itu mahal? Jika mahal, tambahkan persetujuan manusia sebelum membiarkan agent berjalan.",
+     "title": "KERANGKA KEPUTUSAN",
+     "nodes": [
+      "Bisa langkah tetap?",
+      "Ya: pakai workflow",
+      "Tidak: galat mahal?",
+      "Mahal: tambah persetujuan"
+     ],
+     "caption": "Mulai sederhana, tambah otonomi bila perlu",
+     "beats": [
+      "Jika ya",
+      "Jika tidak",
+      "Jika mahal"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "points",
+     "say": "Agent cocok untuk pekerjaan terbuka. Misalnya memperbaiki bug di banyak berkas, riset yang butuh beberapa sumber, atau layanan pelanggan dengan pencarian data. Benang merahnya: hasil yang bisa diverifikasi.",
+     "title": "PEKERJAAN COCOK UNTUK AGENT",
+     "items": [
+      "Perbaikan bug lintas berkas",
+      "Riset multi-sumber",
+      "Dukungan dengan pencarian",
+      "Hasil bisa diverifikasi"
+     ],
+     "beats": [
+      "riset",
+      "pelanggan",
+      "benang merah"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "quote",
+     "say": "Dan kapan sebaiknya dilewatkan? Saat satu panggilan model sudah cukup. Saat satu kesalahan berharga uang sungguhan. Atau saat Anda tak bisa mengukur apakah hasilnya benar. Maka agent hanya membuat semuanya lebih mahal dan sulit diprediksi.",
+     "tag": "KAPAN JANGAN",
+     "text": "Satu panggilan cukup? Jangan bangun agent.",
+     "beats": [
+      "satu kesalahan",
+      "Atau saat"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "terminal",
+     "say": "Mau mencobanya dalam 10 menit? Tulis satu alat mungil, misalnya pencarian cuaca. Kirim bersama deskripsinya ke model lewat API. Tetapkan batas 5 putaran. Lalu cetak setiap panggilan untuk melihat putarannya bekerja.",
+     "title": "COBA DALAM 10 MENIT",
+     "items": [
+      "Tulis 1 alat mungil",
+      "Kirim dengan deskripsi",
+      "Batasi 5 putaran",
+      "Cetak setiap panggilan"
+     ],
+     "beats": [
+      "Kirim",
+      "Tetapkan",
+      "cetak"
+     ],
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+     "term": {
+      "title": "zsh — agent 5 putaran (ilustrasi)",
+      "cwd": "~/try-agent",
+      "lines": [
+       {
+        "cmd": "python3 agent.py \"Cuaca di London besok?\""
+       },
+       {
+        "out": "loop 1  tool_use  get_weather(city=\"London\")"
+       },
+       {
+        "out": "loop 1  result    {\"temp_c\": 9, \"rain\": 0.6}"
+       },
+       {
+        "out": "loop 2  end_turn  \"Besok: 9°C, peluang hujan 60%.\""
+       },
+       {
+        "out": "selesai setelah 2/5 putaran"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Rangkuman",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Mari rangkum. Sebuah agent adalah model yang berjalan dalam putaran: berpikir, memanggil alat, mengamati. Kode Andalah yang benar-benar mengeksekusi. Tiap putaran menambah token, dan menambah risiko galat yang menumpuk.",
+     "title": "RANGKUMAN 4 IDE",
+     "nodes": [
+      "Putaran: pikir, aksi, lihat",
+      "Kode Anda mengeksekusi",
+      "Token tumbuh tiap putaran",
+      "Galat menumpuk"
+     ],
+     "caption": "Otonomi ada harganya: biaya dan keandalan",
+     "beats": [
+      "kode",
+      "token",
+      "risiko"
+     ],
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "stat",
+     "say": "Kembali ke angka pembuka: 95 persen per langkah turun jadi sekitar 60 persen setelah 10 langkah. Untuk melawannya: jaga tetap sederhana, batasi putaran, periksa tiap langkah. Coba sekarang: bangun agent kecil dengan batas 5 putaran. Berikutnya, bagaimana prompt caching membuat agent lebih murah. Berlangganan agar tidak ketinggalan.",
+     "value": "95% → 60%",
+     "label": "Sederhana dulu · Batasi putaran · Periksa tiap langkah",
+     "beats": [
+      "Untuk melawannya",
+      "Coba sekarang"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    }
+   ]
+  }
+ ],
+ "format": "teardown",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "Narasi video ini memakai suara buatan AI (sintetis) dan visualnya dibuat dengan kode. Fakta dicek pada sumber tertaut pada 2026-12-04.",
+ "sources": [
+  {
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "verified": "2026-12-04",
+   "claim": "Workflow mengikuti jalur kode yang ditentukan sebelumnya, sedangkan agent mengarahkan prosesnya sendiri; otonomi menaikkan biaya dan galat yang menumpuk; uji di sandbox; tetapkan kondisi berhenti; dokumentasikan alat seperti untuk pengembang junior"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+   "verified": "2026-12-04",
+   "claim": "Untuk alat klien, model mengembalikan tool_use, kode Anda menjalankannya dan mengembalikan tool_result; definisi alat dihitung sebagai token masukan"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/function-calling",
+   "verified": "2026-12-04",
+   "claim": "Function calling OpenAI: aplikasi yang menjalankan fungsi dan mengirim keluarannya kembali"
+  },
+  {
+   "url": "https://arxiv.org/abs/2210.03629",
+   "verified": "2026-12-04",
+   "claim": "ReAct (2022): penalaran dan tindakan yang berselang-seling"
+  },
+  {
+   "url": "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+   "verified": "2026-12-04",
+   "claim": "Agent biasanya memakai sekitar 4× lebih banyak token daripada chat, sistem multi-agent sekitar 15×"
+  },
+  {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "verified": "2026-12-04",
+   "claim": "Prompt injection adalah LLM01:2025; tidak ada pencegahan yang mutlak; hak akses minimum, persetujuan manusia, beri label konten tak tepercaya"
+  }
+ ],
+ "native_review": false
+}

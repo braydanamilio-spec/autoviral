@@ -1,0 +1,220 @@
+{
+ "outro": {
+  "takeaway": "Chat makin panjang, AI makin mudah lupa.",
+  "action": "Buka chat baru, tempel ringkasan.",
+  "next": "Token: kenapa AI lupa"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 2",
+ "title": "Kenapa AI lupa awal chat? (Jendela konteks)",
+ "steps": [
+  "MASALAH",
+  "SEBAB",
+  "SOLUSI",
+  "HITUNGAN"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Jendela 200K token.",
+    "AI tetap lupa?"
+   ],
+   "say": "Jendela 200 ribu token, tapi AI tetap lupa?",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "BUKAN RUSAK",
+   "sub": "jendelanya terbatas",
+   "say": "Bukan rusak. Jendelanya yang terbatas.",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "BATAS",
+   "label": "teks maksimum per permintaan",
+   "sub": "jendela konteks",
+   "say": "Jendela konteks adalah batas teks yang bisa dilihat model sekali jalan.",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Tiap kali kirim, seluruh percakapan dikemas ulang.",
+   "sub": "Ilustrasi",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "caption": "SEMUA DIKIRIM ULANG",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "kirim: aturan + chat lama"
+     },
+     {
+      "out": "+ pesan baru"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 1,
+   "title": "3 LANGKAH",
+   "items": [
+    "Minta ringkasan",
+    "Buka chat baru",
+    "Tempel ringkasan"
+   ],
+   "sub": "Langkah 1",
+   "say": "Satu: minta ringkasan keputusan dan fakta.",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Mintanya cukup begini.",
+   "sub": "Ilustrasi",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "caption": "MINTA RINGKASAN",
+   "tone": "green",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "Ringkas obrolan ini jadi poin utama.",
+    "events": [
+     {
+      "say": "Ilustrasi: keputusan, fakta, tugas tersisa."
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 2,
+   "title": "3 LANGKAH",
+   "items": [
+    "Minta ringkasan",
+    "Buka chat baru",
+    "Tempel ringkasan"
+   ],
+   "sub": "Langkah 2",
+   "say": "Dua: buka chat baru.",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 3,
+   "title": "3 LANGKAH",
+   "items": [
+    "Minta ringkasan",
+    "Buka chat baru",
+    "Tempel ringkasan"
+   ],
+   "sub": "Langkah 3",
+   "say": "Tiga: tempel ringkasan itu di awal.",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "120K",
+   "label": "sisa token: 200K − 50K − 30K (contoh)",
+   "sub": "Hitung sebelum menempel",
+   "say": "Misal jendela 200 ribu, dokumen 50 ribu, obrolan 30 ribu: sisa 120 ribu.",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Pesan di luar jendela dianggap tidak ada.",
+   "sub": "Bukan diabaikan, tapi hilang",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "caption": "DI LUAR BATAS = HILANG",
+   "tone": "red",
+   "layer": "expert",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "Apa yang pertama saya minta?",
+    "events": [
+     {
+      "say": "Ilustrasi: maaf, pesan itu tak terlihat lagi."
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "AWAL + AKHIR",
+   "label": "dipakai lebih baik daripada bagian tengah",
+   "sub": "Lost in the Middle",
+   "say": "Awal dan akhir dipakai lebih baik daripada tengah.",
+   "src": "https://arxiv.org/abs/2307.03172",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Model tak punya memori",
+    "Jendela konteks terbatas",
+    "Chat baru plus ringkasan"
+   ],
+   "sub": "Inti video",
+   "say": "Ringkasnya, chat panjang membuat jendela penuh.",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Buka chat baru, tempel ringkasan",
+   "sub": "Berikutnya: token",
+   "say": "AI lupa karena jendelanya penuh. Coba ini: chat baru, tempel ringkasan.",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "calculation",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut pada 2026-12-04. Angka asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "Jendela konteks adalah jumlah teks maksimum yang bisa dilihat model; masukan dan keluaran berbagi ruang"
+  },
+  {
+   "url": "https://ai.google.dev/gemini-api/docs/tokens",
+   "verified": "2026-12-04",
+   "claim": "Gemini: 1 token ≈ 4 karakter; model memproses teks sebagai token"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-02",
+   "claim": "Lost in the Middle: model memakai informasi di awal dan akhir lebih baik daripada di tengah"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}
