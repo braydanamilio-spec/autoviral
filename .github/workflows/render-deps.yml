@@ -8,7 +8,9 @@ on:
     paths: ['config/render/requirements.txt', '.github/workflows/render-deps.yml']
   workflow_dispatch:
 permissions: { contents: read }
-concurrency: { group: "render-deps-${{ github.ref }}", cancel-in-progress: "${{ github.ref != 'refs/heads/main' }}" }
+concurrency:
+  group: "render-deps-${{ github.ref }}"
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   resolve:
     runs-on: ubuntu-latest

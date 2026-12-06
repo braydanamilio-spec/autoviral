@@ -9,7 +9,9 @@ on:
     paths: ['.github/**', 'tests/check_workflows.py']
   workflow_dispatch:
 permissions: { contents: read }
-concurrency: { group: "workflow-lint-${{ github.ref }}", cancel-in-progress: "${{ github.ref != 'refs/heads/main' }}" }
+concurrency:
+  group: "workflow-lint-${{ github.ref }}"
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   lint:
     runs-on: ubuntu-latest

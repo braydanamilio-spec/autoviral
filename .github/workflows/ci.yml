@@ -10,7 +10,9 @@ on:
     - cron: '41 4 * * 1'      # weekly: price/limit freshness
   workflow_dispatch:
 permissions: { contents: read }
-concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: "${{ github.ref != 'refs/heads/main' }}" }
+concurrency:
+  group: "ci-${{ github.ref }}"
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 env:
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
 jobs:
