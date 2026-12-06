@@ -47,7 +47,7 @@ def next_action(item, sig):
     if it.get("stage") not in (None, "draft_silent"):
         return None                                     # past the draft stage (done here or by the owner): never rendered again
     if not st:
-        return "draft"
+        return "voice" if is_short(it) else "draft"        # Shorts cost ~5 runner-min: no silent draft, the POST QC is the gate
     if st == "draft_ok":
         return "voice" if p.get("sig") == sig else "draft"   # what was screened must be what gets voiced
     if st == "infra_retry":
@@ -55,6 +55,30 @@ def next_action(item, sig):
     if st in ("qc_failed", "blocked") and p.get("sig") != sig:
         return "draft"                                  # script or renderer changed since the failure
     return None
+
+
+def is_short(it):
+    return str((it or {}).get("kind") or "") == "short" or str((it or {}).get("lang") or "").endswith(".v3")
+
+
+def day_limits(cfg, items, now):
+    """{"long","short","in_flight"} voiced renders allowed today. The calendar ramp (config "ramp") only moves up when the last
+    7 days were stable: >= ramp_min_samples finished voiced renders and >= ramp_min_pass_pct of them passed POST QC."""
+    steps = sorted(cfg.get("ramp") or [], key=lambda s: s["from"])
+    if not steps:
+        return {"long": cfg.get("max_voiced_per_day", 6), "short": 0, "in_flight": cfg.get("max_in_flight", 2), "step": 0}
+    ok = bad = 0
+    for x in items:
+        p = x.get("pipe") or {}
+        if p.get("state") in ("done", "store_pending", "qc_failed") and p.get("step") == "voice" and hours(x.get("updated"), now) <= 168:
+            ok += p["state"] != "qc_failed"; bad += p["state"] == "qc_failed"
+    need = cfg.get("ramp_min_samples", 4)
+    stable = ok + bad >= need and 100.0 * ok / (ok + bad) >= cfg.get("ramp_min_pass_pct", 75)
+    i = max([k for k, s in enumerate(steps) if s["from"] <= now[:10]] or [0])
+    if i > 0 and not stable:
+        i = 0 if ok + bad < need else i - 1             # too few finished renders to trust: first step; bad pass rate: one step down
+    s = steps[i]
+    return {"long": s.get("longs_per_day", 0), "short": s.get("shorts_per_day", 0), "in_flight": s.get("in_flight", cfg.get("max_in_flight", 2)), "step": i}
 
 
 def draft_screen(q):
@@ -116,41 +140,64 @@ def hours(since, now):
 def videos(cfg):
     """Scripts in scope, configured topics first, then (optionally) the rest."""
     topics, langs = cfg.get("topics") or [], cfg.get("languages") or []
+    sh = cfg.get("shorts") or {}
     out = [(cid, slug, lang, path) for cid, kind, slug, lang, path in AD.candidates() if kind == "long" and lang in langs
            and (slug in topics or cfg.get("all_topics_after"))]
-    return sorted(out, key=lambda x: (topics.index(x[1]) if x[1] in topics else len(topics), x[1], langs.index(x[2])))
+    if sh.get("enabled") is True:
+        stop = sh.get("topics") or []
+        out += [(cid, slug, lang, path) for cid, kind, slug, lang, path in AD.candidates() if kind == "short" and lang[:-3] in langs
+                and (slug in stop or sh.get("all_topics_after"))]
+    return sorted(out, key=lambda x: (x[2].endswith(".v3"), topics.index(x[1]) if x[1] in topics else len(topics), x[1], langs.index(x[2].split(".")[0])))
 
 
 def plan(cfg, items, reviews, now, pre=None, sig=None):
     """[(action, cid, slug, lang, path)] to start now: follow-ups before new videos, within the concurrency and daily limits."""
     by = {x.get("id"): x for x in items}
     pipes = [x.get("pipe") or {} for x in items]
-    room = cfg.get("max_in_flight", 2) - sum(p.get("state") in RUNNING for p in pipes)
-    voice_room = cfg.get("max_voiced_per_day", 6) - sum(str(d)[:10] == now[:10] for p in pipes for d in p.get("voiced", []))
+    lim = day_limits(cfg, items, now)
+    room = lim["in_flight"] - sum(p.get("state") in RUNNING for p in pipes)
+    voice_room = {k: lim[k] - sum(str(d)[:10] == now[:10] for x in items if is_short(x) == (k == "short") for d in (x.get("pipe") or {}).get("voiced", [])) for k in ("long", "short")}
     todo = []
     for cid, slug, lang, path in videos(cfg):
         it = by.get(cid)
-        act = next_action(it, (sig or signature)(path))
+        act = next_action(it or {"lang": lang}, (sig or signature)(path))
         if act not in ("draft", "voice") or AUTO.veto(it or {}, (reviews or {}).get(cid)):
             continue
         S = json.load(open(path, encoding="utf-8"))
-        if S.get("tts") != "auto" or S.get("tts_tier") == "hero":
-            continue                                    # never a paid voice
-        if act == "draft":
+        short = is_short({"lang": lang})
+        if S.get("tts_tier") == "hero" or (not short and S.get("tts") != "auto"):
+            continue                                    # never a paid voice (Shorts are always rendered with --free-voice)
+        if act == "draft" or (short and act == "voice"):
             q = (pre or AD.pre)(path)
             if not (q and q.get("pass") and q.get("critical") == 0):
                 continue
         todo.append((act, cid, slug, lang, path))
-    todo.sort(key=lambda x: x[0] != "voice")            # stable: finish what is half done first
+    todo.sort(key=lambda x: 2 if is_short({"lang": x[3]}) else (0 if x[0] == "voice" else 1))   # stable: finish what is half done, then long drafts, then Shorts
     out = []
     for x in todo:
         if len(out) >= room:
             break
         if x[0] == "voice":
-            if voice_room <= 0:
+            k = "short" if is_short({"lang": x[3]}) else "long"
+            if voice_room[k] <= 0:
                 continue
-            voice_room -= 1
+            voice_room[k] -= 1
         out.append(x)
+    return out
+
+
+def status(items, cfg, now):
+    """Numbers for the admin page (pipeline/data/review/pipeline-status.json): per kind how many videos passed QC, are stored, are scheduled."""
+    by = {x.get("id"): x for x in items}
+    out = {"updated": now, "limits_today": day_limits(cfg, items, now), "kinds": {}}
+    for kind in ("long", "short"):
+        ids = [cid for cid, _s, lang, _p in videos(dict(cfg, all_topics_after=True)) if is_short({"lang": lang}) == (kind == "short")]
+        pipes = [(by.get(cid) or {}).get("pipe") or {} for cid in ids]
+        st = lambda *s: sum(p.get("state") in s for p in pipes)
+        out["kinds"][kind] = {"in_scope": len(ids), "running": st(*RUNNING), "passed_qc": st("done", "store_pending"), "stored": st("done"), "store_pending": st("store_pending"),
+                              "qc_failed": st("qc_failed"), "blocked": st("blocked", "infra_retry"),
+                              "scheduled": sum(bool(((by.get(cid) or {}).get("upload") or {}).get("publish_at")) for cid in ids),
+                              "voiced_today": sum(str(d)[:10] == now[:10] for p in pipes for d in p.get("voiced", []))}
     return out
 
 
@@ -161,7 +208,7 @@ def table(items, cfg):
         p = (by.get(cid) or {}).get("pipe") or {}
         s = p.get("scores") or {}
         rows.append("| %s | %s | %s | %s | %s | %s |" % (cid, p.get("state") or (by.get(cid) or {}).get("stage") or "queued",
-                    s.get("draft", ""), s.get("post", ""), "owner listened" if lang in cfg.get("heard", []) else ("automatic gate only, not listened" if lang in cfg.get("approved_by_gate", []) else "none"), (p.get("reason") or "")[:160].replace("|", "/")))
+                    s.get("draft", ""), s.get("post", ""), "owner listened" if lang.split(".")[0] in cfg.get("heard", []) else ("automatic gate only, not listened" if lang.split(".")[0] in cfg.get("approved_by_gate", []) else "none"), (p.get("reason") or "")[:160].replace("|", "/")))
     return "\n".join(rows)
 
 
@@ -178,7 +225,7 @@ def save_item(cid, slug, lang, path, fn, msg, push):
         d = AD.load()
         it = next((x for x in d["items"] if x.get("id") == cid), None)
         if it is None:
-            it = {"id": cid, "slug": slug, "lang": lang, "kind": "long", "title": AD.title_of(path) or slug, "stage": "draft_silent", "script_sha": AD.sha(path)}
+            it = {"id": cid, "slug": slug, "lang": lang, "kind": "short" if is_short({"lang": lang}) else "long", "title": AD.title_of(path) or slug, "stage": "draft_silent", "script_sha": AD.sha(path)}
             d["items"].append(it)
         fn(it)
         it["updated"] = AD.now()
@@ -193,11 +240,13 @@ def save_item(cid, slug, lang, path, fn, msg, push):
 
 
 def run_title(slug, lang, draft):
+    if is_short({"lang": lang}):
+        return "render-video %s %s final" % (slug, lang)      # render.yml run-name
     return "render-long %s %s draft=%s" % (slug, lang, "true" if draft else "false")
 
 
 def find_runs(title):
-    r = RG.gh("run", "list", "--workflow", "render-long.yml", "--event", "workflow_dispatch", "--limit", "40",
+    r = RG.gh("run", "list", "--workflow", "render.yml" if title.startswith("render-video ") else "render-long.yml", "--event", "workflow_dispatch", "--limit", "40",
               "--json", "databaseId,displayTitle,status", check=True)
     return [x for x in json.loads(r.stdout or "[]") if x["displayTitle"] == title]
 
@@ -209,10 +258,13 @@ def start(slug, lang, draft):
     live = [x for x in before if x["status"] != "completed"]
     if live:
         return live[0]["databaseId"]
-    args = ["slug=" + slug, "langs=" + lang, "draft=" + ("true" if draft else "false"), "hf=true"]
-    if not draft:
-        args += ["qc=enforce", "align=ctc", "shards=%d" % (4 if lang in ("de", "fr", "pt-BR") else 1)]
-    RG.gh("workflow", "run", "render-long.yml", "--ref", "main", *[x for f in args for x in ("-f", f)], check=True)
+    if is_short({"lang": lang}):    # free voice only; no silent draft exists for Shorts, POST QC (--short, >= 92) decides
+        wf, args = "render.yml", ["slug=" + slug, "langs=" + lang, "stage=final", "approved_visual=true", "voice=free"]
+    else:
+        wf, args = "render-long.yml", ["slug=" + slug, "langs=" + lang, "draft=" + ("true" if draft else "false"), "hf=true"]
+        if not draft:
+            args += ["qc=enforce", "align=ctc", "shards=%d" % (4 if lang in ("de", "fr", "pt-BR") else 1)]
+    RG.gh("workflow", "run", wf, "--ref", "main", *[x for f in args for x in ("-f", f)], check=True)
     seen = {x["databaseId"] for x in before}
     for _ in range(30):
         time.sleep(6)
@@ -237,11 +289,14 @@ def artifact(run, name, file):
 def store(run, slug, lang):
     """(ok, note): upload the finished render's own artifact to Drive again. Never renders anything."""
     d = tempfile.mkdtemp()
-    r = RG.gh("run", "download", str(run), "-n", "long-%s-%s" % (slug, lang), "-D", d)
-    files = sorted(f for pat in ("*.mp4", "*.srt", "*.thumb.png") for f in glob.glob(os.path.join(d, "**", pat), recursive=True))
+    short = is_short({"lang": lang})
+    art = "videos-%s" % slug if short else "long-%s-%s" % (slug, lang)
+    r = RG.gh("run", "download", str(run), "-n", art, "-D", d)
+    pats = ["%s.%s.mp4" % (slug, lang), "%s.%s.srt" % (slug, lang), "%s.%s.poster*.png" % (slug, lang)] if short else ["*.mp4", "*.srt", "*.thumb.png"]
+    files = sorted(f for pat in pats for f in glob.glob(os.path.join(d, "**", pat), recursive=True))
     if r.returncode or not files:
-        return False, "render artifact long-%s-%s is not available (expired?)" % (slug, lang)
-    r = subprocess.run([sys.executable, os.path.join(AD.ROOT, "scripts/drive_upload.py"), lang, slug, *files], capture_output=True, text=True)
+        return False, "render artifact %s is not available (expired?)" % art
+    r = subprocess.run([sys.executable, os.path.join(AD.ROOT, "scripts/drive_upload.py"), lang.split(".")[0], slug + ("-short" if short else ""), *files], capture_output=True, text=True)
     if r.returncode == 0 and glob.glob(os.path.join(d, "**", "drive-links.json"), recursive=True):
         return True, "stored"
     m = re.search(r"::error[^:]*::(.*)", r.stdout or "")
@@ -261,7 +316,7 @@ def check(cfg, it, path, push):
     if info is None or info.get("status") == "completed":
         rep = artifact(p["run"], "qc-%s-%s-%s" % ("draft" if draft else "post", slug, lang), "%s-%s.json" % ("draft" if draft else "post", cid))
         if rep and not draft and p["state"] != "store_pending" and not stored:
-            stored = bool(artifact(p["run"], "drive-links-%s-%s" % (slug, lang), "drive-links.json"))
+            stored = bool(artifact(p["run"], "drive-links-%s-%s" % (slug, lang), "drive-links.json")) if not is_short(it) else False
     new = transition(p, info, rep, AD.now(), cfg, stored)
     if new == p:
         return None
@@ -273,7 +328,7 @@ def check(cfg, it, path, push):
         if new["state"] == "done":
             sha = new.get("script_sha")
             x.update(stage="final_review", voiced_sha=sha, voiced_at=AD.now(), script_sha=sha, run_id=str(new["run"]),
-                     run_url="https://github.com/%s/actions/runs/%s" % (AD.REPO, new["run"]), artifact="long-%s-%s" % (slug, lang))
+                     run_url="https://github.com/%s/actions/runs/%s" % (AD.REPO, new["run"]), artifact=("videos-%s" % slug) if is_short(it) else "long-%s-%s" % (slug, lang))
             x.setdefault("qc", {})["post"] = {"score": rep.get("score"), "pass": True, "critical": 0, "incomplete": rep.get("incomplete", True),
                                               "criteria": {k: round(v["score"] / v["max"], 3) for k, v in (rep.get("criteria") or {}).items() if v.get("max")}}
             x.pop("fixes", None)
@@ -322,6 +377,15 @@ def main(argv=None):
         save_item(cid, slug, lang, path, fn, "pipeline: %s %s started (run %s)" % (cid, act, run), a.push)
     out = table(AD.load()["items"], cfg)
     print(out)
+    if a.send and a.push:
+        sp = os.path.join(AD.ROOT, "pipeline/data/review/pipeline-status.json")
+        new = status(AD.load()["items"], cfg, AD.now())
+        try: old = json.load(open(sp, encoding="utf-8"))
+        except (OSError, ValueError): old = {}
+        if {k: v for k, v in old.items() if k != "updated"} != {k: v for k, v in new.items() if k != "updated"}:
+            json.dump(new, open(sp, "w", encoding="utf-8"), indent=1)
+            git("add", "pipeline/data/review/pipeline-status.json"); git("commit", "-qm", "pipeline: status counters")
+            subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"], cwd=AD.ROOT); subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=AD.ROOT)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8").write(out + "\n")
     if a.send:

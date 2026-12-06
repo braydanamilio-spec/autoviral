@@ -1,13 +1,67 @@
 {
  "_note": "scripts/video_pipeline.py (workflow video-pipeline). Renders and stores to Drive only; publishing has its own switches (config/publish_schedule.json, config/auto_publish.json), which stay untouched. heard = voices the owner has listened to and chosen (docs/VOICE-LAB.md). approved_by_gate = NOBODY has listened: on 2026-12-06 the owner delegated these voices (relayed answer to the coordinating session) and the decision was to accept them only through the automatic gates (ASR CER, QC POST >= 92, no critical). Never describe them as heard or reviewed by a person.",
  "enabled": true,
- "topics": ["context-windows"],
+ "topics": [
+  "context-windows"
+ ],
  "all_topics_after": true,
- "languages": ["vi", "en", "pt-BR", "de", "fr", "es", "id", "hi", "ja"],
- "heard": ["vi", "en", "pt-BR", "de", "fr"],
- "approved_by_gate": ["es", "id", "hi", "ja"],
+ "languages": [
+  "vi",
+  "en",
+  "pt-BR",
+  "de",
+  "fr",
+  "es",
+  "id",
+  "hi",
+  "ja"
+ ],
+ "heard": [
+  "vi",
+  "en",
+  "pt-BR",
+  "de",
+  "fr"
+ ],
+ "approved_by_gate": [
+  "es",
+  "id",
+  "hi",
+  "ja"
+ ],
  "max_in_flight": 2,
  "max_voiced_per_day": 6,
  "max_infra_tries": 3,
- "stuck_hours": 6
+ "stuck_hours": 6,
+ "_ramp": "Calendar ramp, moved up only while the last 7 days are stable (>= ramp_min_samples finished voiced renders, >= ramp_min_pass_pct passed POST QC); fewer than ramp_min_samples finished renders keeps step 0, a bad pass rate goes one step down. Free CI minutes are not the limit (see docs/CAPACITY.md); YouTube/GrabCast/Drive are.",
+ "ramp": [
+  {
+   "from": "2026-12-06",
+   "longs_per_day": 3,
+   "shorts_per_day": 3,
+   "in_flight": 3
+  },
+  {
+   "from": "2026-12-13",
+   "longs_per_day": 6,
+   "shorts_per_day": 9,
+   "in_flight": 4
+  },
+  {
+   "from": "2026-12-20",
+   "longs_per_day": 9,
+   "shorts_per_day": 18,
+   "in_flight": 6
+  }
+ ],
+ "ramp_min_samples": 4,
+ "ramp_min_pass_pct": 75,
+ "shorts": {
+  "enabled": true,
+  "topics": [
+   "agents"
+  ],
+  "all_topics_after": true,
+  "_note": "render/<slug>.<lang>.v3.json via render.yml, free voice, no silent draft, POST QC --short >= 92 decides; stored to Drive like the long videos"
+ }
 }

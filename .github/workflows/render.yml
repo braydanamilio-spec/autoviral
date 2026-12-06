@@ -11,6 +11,7 @@ on:
       fallback_free: { description: 'if ElevenLabs budget/quota is exhausted, render with the FREE edge-tts voice (file is named *.tempvoice.mp4); default false = fail the job', default: 'false' }
       voice: { description: 'final only: free = local commercially usable voice (vi: VieNeu), 0 ElevenLabs characters, QC POST >= 92 enforced | elevenlabs', default: 'elevenlabs' }
       voice_id: { description: 'OPTIONAL ElevenLabs voice id to try instead of the EL_VOICE_* secrets (cached separately; Adam cache untouched)', default: '' }
+run-name: "render-video ${{ inputs.slug }} ${{ inputs.langs }} ${{ inputs.stage }}"   # scripts/video_pipeline.py finds its runs by this title
 permissions: { contents: read }
 # Finals share ONE group (ElevenLabs budget/concurrency). GitHub keeps only 1 running + 1 pending per group and cancels the rest,
 # so batch several slugs in ONE dispatch (slug list) instead of several dispatches. Silent drafts (0 TTS chars) get their own group: never cancelled.

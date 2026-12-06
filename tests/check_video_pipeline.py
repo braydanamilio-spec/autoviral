@@ -74,14 +74,32 @@ class T(unittest.TestCase):
 
     def test_limits_and_isolation(self):
         first = V.plan(CFG, [], None, NOW, pre=PRE, sig=SIG)
-        self.assertEqual(len(first), CFG["max_in_flight"])
+        lim = V.day_limits(CFG, [], NOW)
+        self.assertEqual(len(first), lim["in_flight"])
         vids = V.videos(CFG)
         items = [{"id": vids[0][0], "pipe": {"state": "qc_failed", "sig": "s1"}}, {"id": vids[1][0], "pipe": {"state": "draft_running"}}]
         nxt = V.plan(CFG, items, None, NOW, pre=PRE, sig=SIG)
-        self.assertEqual([x[1] for x in nxt], [vids[2][0]])       # the failed one does not block, the running one takes a slot
-        full = [{"id": "x%d" % i, "pipe": {"voiced": [NOW]}} for i in range(CFG["max_voiced_per_day"])]
+        self.assertEqual([x[1] for x in nxt], [vids[2][0], vids[3][0]][:lim["in_flight"] - 1])   # the failed one does not block, the running one takes a slot
+        full = [{"id": "x%d" % i, "pipe": {"voiced": [NOW]}} for i in range(lim["long"])]
         full.append({"id": vids[0][0], "pipe": {"state": "draft_ok", "sig": "s1"}})
         self.assertNotIn("voice", [x[0] for x in V.plan(CFG, full, None, NOW, pre=PRE, sig=SIG)])
+
+    def test_ramp_goes_up_only_when_stable(self):
+        late = "2026-12-21T12:00:00Z"
+        self.assertEqual(V.day_limits(CFG, [], NOW)["step"], 0)
+        self.assertEqual(V.day_limits(CFG, [], late)["step"], 0)               # no finished renders yet: stay at the first step
+        good = [{"id": "g%d" % i, "updated": "2026-12-20T00:00:00Z", "pipe": {"state": "done", "step": "voice"}} for i in range(5)]
+        self.assertEqual(V.day_limits(CFG, good, late), dict(long=9, short=18, in_flight=6, step=2))
+        bad = good[:2] + [{"id": "b%d" % i, "updated": "2026-12-20T00:00:00Z", "pipe": {"state": "qc_failed", "step": "voice"}} for i in range(3)]
+        self.assertEqual(V.day_limits(CFG, bad, late)["step"], 1)              # too many QC failures: one step down
+
+    def test_shorts_join_the_same_machine_without_a_silent_draft(self):
+        cfg = dict(CFG, topics=[], all_topics_after=False, shorts={"enabled": True, "topics": ["agents"]})
+        got = V.plan(cfg, [], None, NOW, pre=PRE, sig=SIG)
+        self.assertTrue(got and all(x[0] == "voice" and x[3].endswith(".v3") for x in got))
+        self.assertEqual(V.run_title("agents", "es.v3", False), "render-video agents es.v3 final")
+        self.assertEqual(V.next_action({"lang": "es.v3", "kind": "short", "pipe": {"state": "qc_failed", "sig": "s1"}}, "s1"), None)
+        self.assertEqual(V.status([], cfg, NOW)["kinds"]["short"]["in_scope"], 9)
 
     def test_hold_and_stage_respected(self):
         cid = V.videos(CFG)[0][0]
