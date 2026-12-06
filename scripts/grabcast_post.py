@@ -122,10 +122,20 @@ def plat(a):
 def key_of(lang): return lang.upper().replace("-", "_")
 
 def approved(story, lang, kind, extra):
+    """An artifact is approved only when the owner approved it (the last transition to "approved" is by "owner"): the pipeline's own
+    auto-approval (by "auto") never counts for a post. `extra` (--approved-id) is honoured by the private test only (the caller passes [])."""
     if f"{story}:{lang}.{kind}" in extra: return True
-    try: st = json.load(open(f"{R}/pipeline/data/items/{story}/state.json"))
+    try: art = json.load(open(f"{R}/pipeline/data/items/{story}/state.json")).get("artifacts", {}).get(f"{lang}.{kind}", {})
     except Exception: return False
-    return st.get("artifacts", {}).get(f"{lang}.{kind}", {}).get("state") == "approved"
+    if art.get("state") != "approved": return False
+    last = next((h for h in reversed(art.get("history") or []) if h.get("to") == "approved"), None)
+    return bool(last) and last.get("by") == "owner"
+
+def public_enabled():
+    """Public posts need the same two owner switches as gc_release.py: grabcast.enabled is true AND owner_ok is set."""
+    try: g = json.load(open(f"{R}/config/publish_schedule.json", encoding="utf-8"))["grabcast"]
+    except Exception: return False
+    return g.get("enabled") is True and bool(g.get("owner_ok"))
 
 QF = f"{R}/out/grabcast-quota.json"
 def guard_load():
@@ -204,7 +214,9 @@ def main():
         a.schedule_at = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=20)).strftime("%Y-%m-%dT%H:%M:%SZ")
     sched = bool(a.schedule_at)
     if sched and not a.send: ap.error("--schedule-at needs --send")
-    if sched and not approved(a.story, a.lang, a.kind, a.approved_id):
+    if sched and not a.private_test and not public_enabled():
+        sys.exit("REFUSED: public scheduling is OFF (config/publish_schedule.json grabcast.enabled + owner_ok): only --private-test (YouTube private) may schedule")
+    if sched and not approved(a.story, a.lang, a.kind, a.approved_id if a.private_test else []):
         sys.exit(f"REFUSED: {a.story}:{a.lang}.{a.kind} is not 'approved' in the admin → no scheduling (draft only)")
     if sched:
         d0 = datetime.datetime.fromisoformat(a.schedule_at.replace("Z", "+00:00"))

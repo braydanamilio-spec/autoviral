@@ -19,6 +19,7 @@ permissions: { contents: write, actions: write }
 concurrency: { group: video-pipeline, cancel-in-progress: false }
 jobs:
   tick:
+    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository) }}   # a workflow_run from a fork or a pull request never ticks (this job has secrets)
     runs-on: ubuntu-latest
     timeout-minutes: 55   # a live tick keeps ticking every 5 min while a render is in flight (see Tick), then ends
     env:
