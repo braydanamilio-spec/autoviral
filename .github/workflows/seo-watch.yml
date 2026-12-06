@@ -1,0 +1,30 @@
+name: seo-watch
+# SEO early warning on aistepguide.com (tests/check_seo_live.py, docs/SEO-POLICY.md): robots, sitemaps, noindex, canonical,
+# hreflang, /search/ + /trap/, crawler UAs. After every cf-pages publish and every 6 hours; opens an issue on deviation. Never loosens a gate.
+on:
+  workflow_run:
+    workflows: [cf-pages]
+    types: [completed]
+  schedule: [{ cron: '52 */6 * * *' }]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/seo-watch.yml', 'tests/check_seo_live.py']
+permissions: { contents: read }
+concurrency: { group: seo-watch, cancel-in-progress: false }
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read, issues: write }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { sparse-checkout: tests }
+      - run: python3 tests/check_seo_live.py
+      - name: Open or update the tracking issue
+        if: failure() && github.event_name != 'push'
+        env: { GH_TOKEN: "${{ github.token }}", URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" }
+        run: |
+          t="SEO watch failed"
+          n=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$t\" in:title" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" -R "$GITHUB_REPOSITORY" --body "Failed again: $URL"; else gh issue create -R "$GITHUB_REPOSITORY" --title "$t" --body "tests/check_seo_live.py found an SEO deviation on the live site: $URL"; fi

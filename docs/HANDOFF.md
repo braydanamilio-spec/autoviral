@@ -224,3 +224,6 @@ Plan: `docs/GROWTH-PLAN.md`. Needs the owner (account/ownership proof, not autom
 2. **Bing Webmaster Tools**: import the site from Search Console (one click) or verify by DNS; submit the same sitemap index. IndexNow already pings Bing/Yandex with the public key file.
 3. Optional: Cloudflare Analytics token (see `docs/GROWTH.md`) so the weekly table in the plan can be filled automatically.
 Automated meanwhile: IndexNow on changed URLs, per-language sitemaps + hreflang test, JSON-LD live report (site-qa, report only), tool boxes in 74 guides.
+
+## 14. SEO policy and early warning (2026-12-06)
+`docs/SEO-POLICY.md`; build gate `site/seo_policy.py` (site-deploy, web-publish); live watch `seo-watch` (`tests/check_seo_live.py`, issue "SEO watch failed"). Owner: check Cloudflare WAF rules R3/R4 (probes for /wp-login.php, /.env answer 404, not 403) and rate limiting; Bing Webmaster sign-in.

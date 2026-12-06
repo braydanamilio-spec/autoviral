@@ -36,6 +36,8 @@ jobs:
         run: python3 scripts/publish_queue.py video-due
       - name: SEO audit (must be FAIL=0)
         run: python3 site/seo_audit.py
+      - name: SEO policy (hidden text, stuffing, thin/duplicate, trust signals; must be FAIL=0)
+        run: python3 site/seo_policy.py
       - name: Search index (Pagefind, MIT; per-language indexes from <html lang>)
         run: |
           npx -y pagefind@1.6.0 --site site/public --output-subdir pagefind

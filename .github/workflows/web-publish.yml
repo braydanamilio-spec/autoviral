@@ -44,6 +44,7 @@ jobs:
         run: |
           python3 site/build.py
           python3 site/seo_audit.py
+          python3 site/seo_policy.py
           python3 tests/check_budget.py
           python3 scripts/article_qa.py html site/public
           (cd site/qa && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@latest && npx playwright install --with-deps chromium)

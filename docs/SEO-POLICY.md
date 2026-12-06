@@ -1,0 +1,33 @@
+# SEO-POLICY — stay inside Google's rules, and notice early if something drifts (2026-12-06)
+
+Rules come from Google Search Essentials, the spam policies and the guidance on AI-generated content (re-read them before changing any rule here). Nothing below loosens an existing gate. `docs/SECURITY.md` §6 holds the older self-review.
+
+## 1. Rules, and the test that enforces each
+| Rule | Enforced by |
+|---|---|
+| No cloaking: every user agent gets the same text; the language redirect is client-side JS, language URLs stay crawlable | `site/seo_policy.py` (no `User-Agent` branching in `_headers`/`_redirects`); live: `tests/check_seo_live.py` fetches pages as Googlebot, bingbot and a browser and compares the text |
+| No hidden text or links (display:none, off-screen, 0 font size, 0 opacity) | `site/seo_policy.py` fails on any visible-text node under an element hidden by inline style, on every built page |
+| No keyword stuffing | `site/seo_policy.py`: a word of 5+ letters above 6% of an article's words fails (spaced languages) |
+| No thin or duplicate pages | `site/seo_policy.py`: article < 300 words (< 700 characters for ja/ko/th) fails; same title in one language, same text on two articles, one description on > 3 pages fail. Thin hubs/tags: `seo_audit.py` reports; pages under the minimum are `noindex` |
+| Search and utility pages not indexed | `/search/` is `noindex` + `Disallow` (policy test + live watch); `/account/` disallowed; `/trap/` disallowed and never in a sitemap |
+| Canonical and hreflang for 15 languages, symmetric | `site/seo_audit.py` (self canonical, reciprocity, x-default, sitemap = page, noindex pages excluded); live sample in `check_seo_live.py` |
+| Content has real value, sources, author and date | `seo_gate` ≥ 85, `article_qa`, `web_gate`; `seo_policy.py` requires on every article: Article JSON-LD with `datePublished` and author/publisher, a `#sources` section, the how-we-write box |
+
+## 2. AI-generated content, declared the way Google asks
+Google allows AI-assisted content when it is helpful, original and not made mainly to rank. So: every article carries our own test/number/tool (`docs/CONTENT-STANDARD.md`), cites primary sources, shows author/publisher and dates, and links the AI disclosure (`/ai-content-disclosure/`) from the "how we write" box. Pages published by the automatic gate say plainly that no person reviewed them before publishing (`method_text_auto`); translations are labelled by their own method text. Open item (reported before): older `method_text` still says "reviewed by a person" for AI-only-reviewed translations; it should be corrected in all 15 languages before relying on this section. Volume is capped by the calendar (≤ 5 new per language per week).
+
+## 3. Indexing hygiene
+`noindex,follow` for search, placeholder legal pages (Impressum / Mentions légales until filled), thin hubs. Placeholder pages are also excluded from hreflang and sitemaps. 404s return 404; `www`/`http` 301 to the apex; trailing-slash URLs are canonical.
+
+## 4. Early warning (after every deploy and every 6 h)
+Workflow `seo-watch` runs `tests/check_seo_live.py` against the live domain and opens/updates the issue "SEO watch failed" on any deviation: robots.txt (sitemap line, no `Disallow: /` for `*`/Googlebot/bingbot, `/search/`, `/account/`, `/trap/` disallowed), sitemap index and per-language sitemaps (HTTP 200, > 1,000 URLs, no search/trap URLs), a sample of ~50 URLs plus all 15 home pages (200, no noindex in header or meta, self canonical, hreflang with itself and x-default), search and trap not indexable, crawler UAs get the same text. A fake crawler UA challenged by Cloudflare from CI is a warning, not a failure. First live run (2026-12-06): 54 URLs, 0 failures, Googlebot UA gets HTTP 200 with the same text.
+
+## 5. Negative SEO (what we can and cannot do from the repo)
+- **Scrapers and clones.** Pages carry a self-referencing absolute canonical and `og:url`, so a verbatim copy points back to us. Copies are reported to Google (spam/copyright report; legal page `/copyright-and-takedown/`) by the owner. Live probe 2026-12-06: `/wp-login.php`, `/xmlrpc.php`, `/.env`, `/.git/config`, `/trap/do-not-follow/` all answer 404 (not 403): the Cloudflare custom rules R3/R4 in `docs/SECURITY.md` §3.2 are either not active or Pages answers first; either way nothing is exposed. Owner can check Cloudflare → Security → WAF custom rules and rate limiting (one free rule) and Bot Fight Mode; do **not** challenge or block verified bots (Googlebot, Bingbot) and keep the ACME skip rule. This repo cannot read the dashboard, so that state is unverified.
+- **HTML cache.** HTML shows `cf-cache-status: DYNAMIC` (served by Pages, not edge-cached). It is fast enough (0.2–0.6 s sampled earlier); a Cache Rule for HTML would cut origin hits only if load grows.
+- **Honeypot.** `/trap/` is disallowed in robots.txt, linked nowhere, absent from sitemaps; a request to it is a bad bot by definition. The policy test and the live watch both fail if it ever becomes indexable.
+- **Spam backlinks.** Google ignores most of them; do not disavow routinely. Disavow only after a manual action or a clear link scheme aimed at us. Owner-only steps: Search Console → Links to find odd domains; write a UTF-8 text file with one `domain:example.com` per line (comments start with `#`), upload at Google's Disavow tool for the property, keep a copy in `docs/` without secrets. No automation does this.
+- **Fake "SEO" or takedown emails, injected links.** Nothing user-generated is published (contact form only), so there is no comment spam surface; `seo_policy.py` would flag injected hidden text in our own output.
+
+## 6. Owner-only
+Search Console is verified (2026-12-06). Bing Webmaster still needs the owner's sign-in (IndexNow already reaches Bing with the public key). Review Cloudflare WAF/rate-limit state against `docs/SECURITY.md` §3.2. Fill the Impressum/Mentions légales pages.
