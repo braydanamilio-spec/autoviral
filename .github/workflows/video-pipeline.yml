@@ -6,7 +6,7 @@ on:
   schedule:
     - cron: '13,43 * * * *'
   workflow_run:   # zizmor: ignore[dangerous-triggers] -- checks out main only; reads no artifact, input or code from the triggering run
-    workflows: [auto-draft, render-long, live-check]   # live-check runs every half hour after each site publish: a clock that is known to fire here
+    workflows: [auto-draft, render-long, live-check, ci]   # ci runs on every push to main (other sessions push all day): the one clock that fires here; GitHub's own cron does not
     types: [completed]
     branches: [main]
   push:   # a change to the pipeline itself: tests + plan only (DRY), never starts renders, so a push cannot be used to dispatch them
@@ -20,7 +20,7 @@ concurrency: { group: video-pipeline, cancel-in-progress: false }
 jobs:
   tick:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 55   # a live tick keeps ticking every 5 min while a render is in flight (see Tick), then ends
     env:
       GH_TOKEN: ${{ github.token }}
       DRY: ${{ github.event_name == 'push' && 'true' || inputs.dry_run }}
@@ -38,4 +38,16 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ "$DRY" = true ]; then python3 scripts/video_pipeline.py
-          else python3 scripts/video_pipeline.py --send --push; fi
+          else
+            python3 scripts/video_pipeline.py --send --push
+            # GitHub cron is unreliable here: while something is in flight keep ticking every 5 min (max ~45 min). New triggers queue behind this run (one at a time).
+            if [ "$GITHUB_EVENT_NAME" != push ]; then
+              for i in 1 2 3 4 5 6 7 8 9; do
+                git pull -q --rebase origin main || true
+                n=$(python3 -c "import json;print(sum(1 for i in json.load(open('pipeline/data/review/videos.json'))['items'] if (i.get('pipe') or {}).get('state') in ('draft_running','voice_running','infra_retry')))")
+                echo "in flight: $n"; [ "$n" -gt 0 ] || break
+                sleep 300
+                python3 scripts/video_pipeline.py --send --push
+              done
+            fi
+          fi
