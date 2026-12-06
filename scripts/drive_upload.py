@@ -13,6 +13,9 @@ def note(msg):
         try: open(f, "a").write(msg + "\n")
         except OSError: pass
 
+def forced():
+    return os.environ.get("DRIVE_FORCE_DEFER") == "1"   # test switch: behave as if Drive answered 429 d1-budget (the fallback path runs)
+
 def defer(msg):
     """Daily Drive quota (Lexkite d1-budget / quota-guard): not a failure of the video. Exit 0 without drive-links.json; the pipeline keeps
     the render and stores it again later (scripts/video_pipeline.py store_pending), so the run does not turn red."""
@@ -36,6 +39,8 @@ def api(key, op, **body):
             try: j = json.loads(e.read().decode() or "{}")
             except Exception: pass
             if (e.code == 429 or e.code >= 500) and i < 4 and not any(x in str(j.get("error", "")) for x in ("quota-guard", "d1-budget")): time.sleep(15 * (i + 1)); continue
+            if e.code == 429 and any(x in str(j.get("error", "")) for x in ("quota-guard", "d1-budget")) and i < 2:
+                time.sleep(60 * 2 ** i); continue   # budget answers often clear within minutes: 60 s, 120 s, then defer
             if e.code == 429 and any(x in str(j.get("error", "")) for x in ("quota-guard", "d1-budget")): defer(f"Drive {op} -> {e.code} {str(j.get('error', ''))[:200]} | body {json.dumps(j)[:200]} | retry-after {e.headers.get('Retry-After')} | reset {e.headers.get('X-RateLimit-Reset') or e.headers.get('X-Quota-Reset')}")
             fail(f"Drive {op} -> {e.code} {str(j.get('error', ''))[:200]}")
 
@@ -53,6 +58,7 @@ def put(url, path, mime):
 
 def main():
     lang, slug, files = sys.argv[1], sys.argv[2], [f for f in sys.argv[3:] if os.path.isfile(f)]
+    if forced(): defer("forced by DRIVE_FORCE_DEFER=1")
     key = os.environ.get("LEXKITE_DRIVE_CLI_KEY", "")
     if len(key) < 24: return note(f"- Drive: SKIPPED ({lang}/{slug}) - secret LEXKITE_DRIVE_CLI_KEY missing (run scripts/drive-setup.sh once)")
     if os.environ.get("DRIVE_EXTRAS") != "1": files = [f for f in files if f.endswith(".mp4")] or files   # mp4 first: 2 Lexkite calls a video instead of 6 (d1-budget); subtitles and thumbnail stay in the run artifact

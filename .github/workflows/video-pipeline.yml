@@ -26,13 +26,15 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       DRY: ${{ github.event_name == 'push' && 'true' || inputs.dry_run }}
       REVIEW_FIREBASE_SA: ${{ secrets.REVIEW_FIREBASE_SA }}
+      HF_TOKEN: ${{ secrets.BACKUP_HF_TOKEN }}               # private HF dataset: second home when Drive defers (scripts/hf_store.py)
+      HF_BACKUP_REPO: ${{ secrets.BACKUP_HF_REPO }}
       LEXKITE_DRIVE_CLI_KEY: ${{ secrets.LEXKITE_DRIVE_CLI_KEY }}   # only to store a passed render again after a Drive quota error (no re-render)
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { ref: main }
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: { python-version: '3.11' }
-      - run: pip install -q google-auth requests
+      - run: pip install -q google-auth requests huggingface_hub
       - run: python3 tests/check_video_pipeline.py && python3 tests/check_qc_pace.py && python3 tests/check_qc_norm.py && python3 tests/check_drive_upload.py && python3 tests/check_gc_caps.py && python3 tests/check_voiced_scripts.py && python3 tests/check_private_test.py && python3 tests/check_qc_short.py   # fail closed: broken gate logic starts nothing
       - name: Tick
         run: |

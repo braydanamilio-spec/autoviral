@@ -14,6 +14,7 @@ on:
       qc: { description: 'QC gates (docs/QC-GATES.md): enforce = pre/post score >= 92 required | report = print scores, never block (debug only)', default: 'enforce' }
       hf: { description: 'A/B: render hero scenes (title/flow/points) with HyperFrames (Apache-2.0, render/hf_scenes) instead of PIL; default false = production path', default: 'false' }
       sound: { description: 'OPT-IN sound design (docs/SOUND-DESIGN.md): original procedural music bed + transition SFX under the voice, -16 LUFS. default false = voice only (production default until the owner approves)', default: 'false' }
+      force_drive_defer: { description: 'TEST: behave as if Drive answered 429 d1-budget, so the private Hugging Face copy path runs (needs a voiced render that passes POST QC)', default: 'false' }
       draft: { description: 'SILENT DRAFT: skip all TTS (no voice, no cost), render layout/subtitles with estimated timing; for visual review only', default: 'false' }
 permissions: { contents: read }
 # Never cancels a running run; only an identical request waiting in the queue replaces its older twin.
@@ -293,7 +294,26 @@ jobs:
           LANG_: ${{ matrix.lang }}
           SLUG: ${{ matrix.slug }}
           LEXKITE_DRIVE_CLI_KEY: ${{ secrets.LEXKITE_DRIVE_CLI_KEY }}
+          DRIVE_FORCE_DEFER: ${{ inputs.force_drive_defer == 'true' && '1' || '' }}
         run: python3 scripts/drive_upload.py "$LANG_" "$SLUG" out/long/*.mp4 out/long/*.srt out/long/*.thumb.png
+      - name: Drive deferred or failed -> private Hugging Face dataset copy (second home)
+        if: steps.gate.outputs.pass == 'true' && hashFiles('out/long/drive-links.json') == ''
+        env:
+          LANG_: ${{ matrix.lang }}
+          SLUG: ${{ matrix.slug }}
+          HF_TOKEN: ${{ secrets.BACKUP_HF_TOKEN }}
+          HF_BACKUP_REPO: ${{ secrets.BACKUP_HF_REPO }}
+        run: |
+          pip install -q huggingface_hub
+          python3 scripts/hf_store.py "$LANG_" "$SLUG" out/long/*.mp4 out/long/*.srt out/long/*.thumb.png
+      - name: A passed video must be stored somewhere (Drive or HF); stored = 0 fails the job
+        if: steps.gate.outputs.pass == 'true'
+        run: |
+          if [ -f out/long/drive-links.json ] || [ -f out/long/hf-links.json ]; then echo "stored: $(ls out/long/*-links.json | tr '\n' ' ')"
+          else echo "::error title=stored=0::neither Drive nor the HF dataset has a copy of this render (the run artifact long-${{ matrix.slug }}-${{ matrix.lang }} is the only one, kept 14 days)"; exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always() && steps.gate.outputs.pass == 'true'
+        with: { name: "hf-links-${{ matrix.slug }}-${{ matrix.lang }}", path: out/long/hf-links.json, if-no-files-found: ignore, retention-days: 14 }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always() && steps.gate.outputs.pass == 'true'
         with: { name: "drive-links-${{ matrix.slug }}-${{ matrix.lang }}", path: out/long/drive-links.json, if-no-files-found: ignore, retention-days: 14 }

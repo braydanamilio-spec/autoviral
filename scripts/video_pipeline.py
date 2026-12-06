@@ -381,6 +381,9 @@ def store(run, slug, lang):
     r = subprocess.run([sys.executable, os.path.join(AD.ROOT, "scripts/drive_upload.py"), lang.split(".")[0], slug + ("-short" if short else ""), *files], capture_output=True, text=True)
     if r.returncode == 0 and glob.glob(os.path.join(d, "**", "drive-links.json"), recursive=True):
         return True, "stored"
+    if os.environ.get("HF_TOKEN") and os.environ.get("HF_BACKUP_REPO"):    # Drive deferred: the private HF dataset keeps the copy
+        h = subprocess.run([sys.executable, os.path.join(AD.ROOT, "scripts/hf_store.py"), lang.split(".")[0], slug + ("-short" if short else ""), *files], capture_output=True, text=True)
+        if h.returncode == 0 and glob.glob(os.path.join(d, "**", "hf-links.json"), recursive=True): return True, "stored:hf"
     m = re.search(r"::(?:error|warning)[^:]*::(.*)", r.stdout or "")
     return False, (m.group(1) if m else "upload failed")[:200]
 
@@ -398,7 +401,7 @@ def check(cfg, it, path, push):
     if info is None or info.get("status") == "completed":
         rep = artifact(p["run"], "qc-%s-%s-%s" % ("draft" if draft else "post", slug, lang), "%s-%s.json" % ("draft" if draft else "post", cid))
         if rep and not draft and p["state"] != "store_pending" and not stored:
-            stored = bool(artifact(p["run"], "drive-links-%s-%s" % (slug, lang), "drive-links.json")) if not is_short(it) else False
+            stored = (bool(artifact(p["run"], "drive-links-%s-%s" % (slug, lang), "drive-links.json")) or bool(artifact(p["run"], "hf-links-%s-%s" % (slug, lang), "hf-links.json"))) if not is_short(it) else False   # Drive or the private HF dataset
     new = transition(p, info, rep, AD.now(), cfg, stored)
     # Scheduling (gc_release.py) downloads the render artifact and uploads it to GrabCast itself: Drive is the owner's archive copy, not a
     # precondition. A render that passed POST QC is therefore ready for review/scheduling as soon as it exists, store_pending or not.
