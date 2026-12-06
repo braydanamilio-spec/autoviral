@@ -1,14 +1,14 @@
 {
  "schema": 1,
- "updated": "2026-12-06T12:53:02Z",
+ "updated": "2026-12-06T12:58:12Z",
  "items": [
   {
    "id": "context-windows.vi",
    "slug": "context-windows",
    "lang": "vi",
    "title": "Cửa sổ ngữ cảnh AI thực sự hoạt động thế nào (và vì sao chat của bạn tệ dần)",
-   "stage": "draft_silent",
-   "run_id": "47259738035",
+   "stage": "final_review",
+   "run_id": "47610945832",
    "qc": {
     "draft": {
      "total": 64.7,
@@ -21,6 +21,25 @@
      "score": 99.4,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 95.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.935,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.883,
+      "pacing": 0.939
+     }
     }
    },
    "post": {
@@ -33,10 +52,10 @@
     "example": false,
     "updated": "2026-12-03T11:29:41Z"
    },
-   "updated": "2026-12-06T09:57:22Z",
+   "updated": "2026-12-06T12:58:12Z",
    "kind": "long",
-   "script_sha": "9d35cc38f25c1483",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47259738035",
+   "script_sha": "a0da71a1b4cbe483",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47610945832",
    "artifact": "long-context-windows-vi",
    "drafted_at": "2026-12-04T04:03:48Z",
    "pipe": {
@@ -56,12 +75,14 @@
      "draft": 93.9,
      "post": 95.9
     },
-    "updated": "2026-12-06T09:57:22Z",
+    "updated": "2026-12-06T12:58:12Z",
     "stored": false,
     "store_since": "2026-12-06T06:46:18Z",
-    "store_at": "2026-12-06T09:57:21Z",
+    "store_at": "2026-12-06T12:58:10Z",
     "store_note": "Drive upload_session -> 429 d1-budget | body {\"error\": \"d1-budget\"} | retry-after None | reset None"
-   }
+   },
+   "voiced_sha": "a0da71a1b4cbe483",
+   "voiced_at": "2026-12-06T12:58:12Z"
   },
   {
    "id": "tokens.vi",
