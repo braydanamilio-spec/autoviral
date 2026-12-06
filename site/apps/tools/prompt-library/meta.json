@@ -1,0 +1,172 @@
+{
+ "cat": "prompt",
+ "data": [],
+ "related": [
+  "prompts",
+  "system-prompts",
+  "agents"
+ ],
+ "see_also": [
+  "prompt-diff",
+  "prompt-builder",
+  "ai-token-counter"
+ ],
+ "lang": {
+  "en": {
+   "name": "Prompt Library: save and version your prompts",
+   "card": "Keep your best prompts with version history, saved only on this device.",
+   "title": "Prompt Library: save, search and version your prompts locally",
+   "h1": "Prompt library",
+   "desc": "Save prompts with tags, search them, keep every version and compare changes. Stored only in your browser, with JSON export and import for backup.",
+   "intro": "Good prompts are worth keeping. Save each prompt with a title and tags, find it again by searching, and keep a version every time you change it. Restore an old version or see what changed. Everything stays in this browser; export a JSON file to back it up or move it to another device.",
+   "kw": "prompt library save prompts prompt manager prompt history versions tags backup chatgpt claude gemini",
+   "how": [
+    "Type or paste a prompt, add a title and tags, then press Save as new prompt.",
+    "Edit the text and press Save as new version to keep the old one in the history.",
+    "Search by words or tags to find a prompt, and open it to see its versions.",
+    "Use Restore to bring back an old version, or Compare to see what changed.",
+    "Export a JSON file now and then as a backup."
+   ],
+   "method": "Prompts are stored in this browser's local storage under this site. They are never sent to a server. Clearing site data, using a private window, or switching browser or device removes or hides them, so export a backup file. Each file or storage read is validated and unknown fields are dropped. Limits: 300 prompts, 60 versions each, 200,000 characters per version. Compare uses the same word diff as the Prompt Diff tool.",
+   "faq": [
+    [
+     "Where are my prompts stored?",
+     "Only in this browser on this device, in local storage. Nothing is uploaded."
+    ],
+    [
+     "Will I lose them?",
+     "Clearing site data or using a private window removes them. Export a JSON backup to be safe."
+    ],
+    [
+     "How do I move prompts to another device?",
+     "Export the JSON file here and import it on the other device. Imports merge with what is already there."
+    ],
+    [
+     "What happens when I save the same text again?",
+     "Nothing new is added; only the title and tags are updated."
+    ]
+   ]
+  },
+  "vi": {
+   "name": "Thư viện prompt: lưu và quản lý phiên bản",
+   "card": "Giữ prompt hay nhất kèm lịch sử phiên bản, chỉ lưu trên thiết bị này.",
+   "title": "Thư viện prompt: lưu, tìm và quản lý phiên bản prompt ngay trên máy",
+   "h1": "Thư viện prompt",
+   "desc": "Lưu prompt kèm thẻ, tìm kiếm, giữ mọi phiên bản và so sánh thay đổi. Chỉ lưu trong trình duyệt, có xuất và nhập JSON để sao lưu.",
+   "intro": "Prompt tốt đáng được giữ lại. Lưu mỗi prompt với tiêu đề và thẻ, tìm lại bằng tìm kiếm và giữ một phiên bản mỗi lần bạn sửa. Khôi phục bản cũ hoặc xem đã đổi gì. Mọi thứ nằm trong trình duyệt này; xuất tệp JSON để sao lưu hoặc chuyển sang thiết bị khác.",
+   "kw": "thư viện prompt lưu prompt quản lý prompt lịch sử prompt phiên bản thẻ sao lưu chatgpt claude gemini",
+   "how": [
+    "Nhập hoặc dán prompt, thêm tiêu đề và thẻ, rồi bấm Lưu thành prompt mới.",
+    "Sửa nội dung và bấm Lưu thành phiên bản mới để bản cũ nằm trong lịch sử.",
+    "Tìm theo từ hoặc thẻ, mở prompt để xem các phiên bản.",
+    "Dùng Khôi phục để lấy lại bản cũ hoặc So sánh để xem đã đổi gì.",
+    "Thỉnh thoảng xuất tệp JSON để sao lưu."
+   ],
+   "method": "Prompt được lưu trong bộ nhớ cục bộ của trình duyệt cho trang này và không bao giờ gửi lên máy chủ. Xóa dữ liệu trang, dùng cửa sổ riêng tư, đổi trình duyệt hoặc thiết bị sẽ làm mất hoặc ẩn chúng, nên hãy xuất tệp sao lưu. Mọi dữ liệu đọc từ bộ nhớ hoặc tệp đều được kiểm tra và bỏ trường lạ. Giới hạn: 300 prompt, mỗi prompt 60 phiên bản, 200.000 ký tự mỗi phiên bản. So sánh dùng cùng thuật toán diff theo từ với công cụ So sánh prompt.",
+   "faq": [
+    [
+     "Prompt của tôi lưu ở đâu?",
+     "Chỉ trong trình duyệt này trên thiết bị này, ở bộ nhớ cục bộ. Không tải gì lên."
+    ],
+    [
+     "Tôi có thể bị mất không?",
+     "Xóa dữ liệu trang hoặc dùng cửa sổ riêng tư sẽ làm mất. Hãy xuất bản sao lưu JSON cho chắc."
+    ],
+    [
+     "Chuyển prompt sang thiết bị khác thế nào?",
+     "Xuất tệp JSON ở đây rồi nhập ở thiết bị kia. Nhập sẽ gộp với dữ liệu đang có."
+    ],
+    [
+     "Lưu lại đúng nội dung cũ thì sao?",
+     "Không thêm gì mới; chỉ cập nhật tiêu đề và thẻ."
+    ]
+   ]
+  }
+ },
+ "ui": {
+  "en": {
+   "title_l": "Title",
+   "title_ph": "For example: Weekly report",
+   "tags_l": "Tags (comma separated)",
+   "tags_ph": "report, writing",
+   "text_l": "Prompt",
+   "text_ph": "Write or paste the prompt",
+   "note_l": "Version note (optional)",
+   "note_ph": "What changed?",
+   "save_new": "Save as new prompt",
+   "save_v": "Save as new version",
+   "new": "New prompt",
+   "search_l": "Search your prompts",
+   "search_ph": "Words or tags",
+   "all": "All",
+   "count": "{n} saved",
+   "meta": "{v} versions · {d} · about {t} tokens",
+   "empty": "Nothing saved yet. Your prompts will appear here, on this device only.",
+   "none": "No prompt matches.",
+   "ver": "Version {n}",
+   "restore": "Restore",
+   "compare": "Compare with editor",
+   "cmp_l": "Version {n} → editor",
+   "same": "Identical to the editor text.",
+   "restored": "Version {n} is in the editor. Press Save to keep it as a new version.",
+   "saved": "Saved. Versions: {n}.",
+   "same_text": "Same text as the latest version, so only the title and tags were updated.",
+   "tk": "{c} characters, about {t} tokens",
+   "del": "Delete prompt",
+   "del_sure": "Press again to delete",
+   "deleted": "Deleted.",
+   "export": "Export JSON",
+   "import": "Import JSON",
+   "imported": "Imported: {a} new prompts, {v} new versions.",
+   "er_empty": "Write a prompt first.",
+   "er_full": "Library is full (300 prompts). Delete one first.",
+   "er_none": "Nothing to export yet.",
+   "er_import": "That file is not a valid prompt library (or it is over 8 MB).",
+   "er_big": "Text too large to compare.",
+   "no_store": "This browser blocks local storage, so prompts will be lost when you close the page. Export a file to keep them.",
+   "local_note": "Saved only in this browser. Clearing site data or using a private window removes it, so export a backup."
+  },
+  "vi": {
+   "title_l": "Tiêu đề",
+   "title_ph": "Ví dụ: Báo cáo tuần",
+   "tags_l": "Thẻ (cách nhau bằng dấu phẩy)",
+   "tags_ph": "báo cáo, viết",
+   "text_l": "Prompt",
+   "text_ph": "Viết hoặc dán prompt",
+   "note_l": "Ghi chú phiên bản (không bắt buộc)",
+   "note_ph": "Đã đổi gì?",
+   "save_new": "Lưu thành prompt mới",
+   "save_v": "Lưu thành phiên bản mới",
+   "new": "Prompt mới",
+   "search_l": "Tìm trong prompt của bạn",
+   "search_ph": "Từ hoặc thẻ",
+   "all": "Tất cả",
+   "count": "Đã lưu {n}",
+   "meta": "{v} phiên bản · {d} · khoảng {t} token",
+   "empty": "Chưa lưu gì. Prompt của bạn sẽ hiện ở đây, chỉ trên thiết bị này.",
+   "none": "Không có prompt phù hợp.",
+   "ver": "Phiên bản {n}",
+   "restore": "Khôi phục",
+   "compare": "So sánh với ô soạn",
+   "cmp_l": "Phiên bản {n} → ô soạn",
+   "same": "Giống hệt nội dung trong ô soạn.",
+   "restored": "Phiên bản {n} đã vào ô soạn. Bấm Lưu để giữ thành phiên bản mới.",
+   "saved": "Đã lưu. Số phiên bản: {n}.",
+   "same_text": "Nội dung giống phiên bản mới nhất nên chỉ cập nhật tiêu đề và thẻ.",
+   "tk": "{c} ký tự, khoảng {t} token",
+   "del": "Xóa prompt",
+   "del_sure": "Bấm lần nữa để xóa",
+   "deleted": "Đã xóa.",
+   "export": "Xuất JSON",
+   "import": "Nhập JSON",
+   "imported": "Đã nhập: {a} prompt mới, {v} phiên bản mới.",
+   "er_empty": "Hãy viết prompt trước.",
+   "er_full": "Thư viện đã đầy (300 prompt). Hãy xóa bớt.",
+   "er_none": "Chưa có gì để xuất.",
+   "er_import": "Tệp này không phải thư viện prompt hợp lệ (hoặc lớn hơn 8 MB).",
+   "er_big": "Văn bản quá lớn để so sánh.",
+   "no_store": "Trình duyệt này chặn bộ nhớ cục bộ nên prompt sẽ mất khi đóng trang. Hãy xuất tệp để giữ.",
+   "local_note": "Chỉ lưu trong trình duyệt này. Xóa dữ liệu trang hoặc dùng cửa sổ riêng tư sẽ làm mất, nên hãy xuất bản sao lưu."
+  }
+ }
+}

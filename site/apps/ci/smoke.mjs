@@ -242,6 +242,32 @@ TESTS['prompt-diff'] = async (page) => {
   await page.waitForFunction(() => document.querySelectorAll('#dv ins,#dv del').length === 0 && document.querySelector('#cpy').disabled, null, { timeout: 8000 });
   return 'diff ok';
 };
+/* save a prompt, reload (it must still be there), save a second version, compare it, restore it */
+TESTS['prompt-library'] = async (page) => {
+  await page.evaluate(() => localStorage.removeItem('apps:prompt-library:v1'));
+  await page.reload();
+  await page.fill('#ttl', 'Smoke prompt');
+  await page.fill('#tags', 'one, two');
+  await page.fill('#txt', 'You are a bot. Be polite.');
+  await page.click('#sv');
+  await page.waitForFunction(() => document.querySelectorAll('#lst li').length === 1, null, { timeout: 8000 });
+  await page.reload();
+  await page.waitForFunction(() => document.querySelectorAll('#lst li').length === 1, null, { timeout: 8000 });
+  await page.click('#lst li button');
+  await page.waitForFunction(() => document.querySelector('#txt').value === 'You are a bot. Be polite.');
+  await page.fill('#txt', 'You are a helpful bot. Be polite.');
+  await page.fill('#note', 'added helpful');
+  await page.click('#sv');
+  await page.waitForFunction(() => document.querySelectorAll('#vl li').length === 2, null, { timeout: 8000 });
+  await page.locator('#vl li').nth(1).locator('button').nth(1).click();
+  await page.waitForFunction(() => document.querySelectorAll('#dv ins,#dv del').length > 0, null, { timeout: 8000 });
+  await page.locator('#vl li').nth(1).locator('button').first().click();
+  await page.waitForFunction(() => document.querySelector('#txt').value === 'You are a bot. Be polite.');
+  await page.fill('#q', 'nomatchhere');
+  await page.waitForFunction(() => !document.querySelector('#none').hidden && document.querySelectorAll('#lst li').length === 0);
+  await page.evaluate(() => localStorage.removeItem('apps:prompt-library:v1'));
+  return 'saved, reloaded, versioned, compared';
+};
 TESTS.compare = async (page) => {
   const n = await page.locator('main a[href*="/apps/compare/"]').count() + await page.locator('main table tr').count();
   if (!n) throw new Error('no comparisons listed');

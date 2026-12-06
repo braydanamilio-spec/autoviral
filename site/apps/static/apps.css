@@ -404,3 +404,11 @@ main.wrap .pdiff{background:var(--code);border:1px solid var(--bd);border-radius
 main.wrap .pdiff ins{text-decoration:underline;text-decoration-thickness:2px;background:color-mix(in srgb,var(--free) 22%,transparent);color:inherit}
 main.wrap .pdiff del{text-decoration:line-through;background:color-mix(in srgb,var(--bad) 20%,transparent);color:inherit}
 @media(max-width:520px){main.wrap .dstat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* prompt library list */
+main.wrap .plist,main.wrap .vlist{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
+main.wrap .pl-i{display:grid;gap:2px;width:100%;text-align:start;padding:10px 12px;border:1px solid var(--bd);border-radius:var(--r);background:var(--inp);color:var(--text);font:inherit;cursor:pointer}
+main.wrap .pl-i:hover{border-color:var(--acc)}main.wrap .pl-i[aria-current="true"]{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+main.wrap .pl-i b{font-size:.95rem;overflow-wrap:anywhere}main.wrap .pl-i span{font-size:.8rem;color:var(--muted)}main.wrap .pl-p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main.wrap .vlist li{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:.85rem;padding:6px 0;border-bottom:1px solid var(--bd)}main.wrap .vlist li span{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+main.wrap .chip[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
+main.wrap #impl{cursor:pointer}main.wrap #impl:focus-within{outline:2px solid var(--acc);outline-offset:2px}

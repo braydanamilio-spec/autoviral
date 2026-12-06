@@ -1,4 +1,5 @@
 /* pure diff core (unit-tested in site/apps/tests/test_promptdiff.cjs). Own Myers O(ND) diff over tokens; no dependency, no network. */
+/*DIFFCORE*/
 (function(g){
 var MAX=400000,MAXTOK=60000,MAXD=1500;
 function tokens(s,mode){
@@ -52,6 +53,7 @@ function unified(ops,la,lb){var out=['--- '+la,'+++ '+lb];
  return out.join('\n')+'\n'}
 g.PromptDiff={diff:diff,unified:unified,tokens:tokens,MAX:MAX};
 })(typeof window!=='undefined'?window:this);
+/*/DIFFCORE*/
 
 (function(){if(typeof window==='undefined'||!window.AppKit)return;var K=window.AppKit,$=K.$,D=window.PromptDiff,last=null;
 var A=$('#a'),B=$('#b'),view=$('#dv'),mode=$('#mode'),ci=$('#ci'),ws=$('#ws');

@@ -1,0 +1,26 @@
+<section class="card tool" aria-labelledby="th">
+ <h2 id="th" class="sr">{{h1}}</h2>
+ <p class="note" id="nostore" role="alert" hidden>{{no_store}}</p>
+<div class="io"><div class="io-in">
+ <label for="ttl">{{title_l}}</label><input id="ttl" maxlength="120" autocomplete="off" placeholder="{{title_ph}}">
+ <label for="tags">{{tags_l}}</label><input id="tags" autocomplete="off" placeholder="{{tags_ph}}">
+ <label for="txt">{{text_l}}</label><textarea id="txt" data-file spellcheck="false" autocomplete="off" placeholder="{{text_ph}}"></textarea>
+ <p class="small" id="tk"></p>
+ <label for="note">{{note_l}}</label><input id="note" maxlength="200" autocomplete="off" placeholder="{{note_ph}}">
+ <div class="row"><button class="btn primary" type="button" id="sv"><span id="savel">{{save_new}}</span></button><button class="btn" type="button" id="new">{{new}}</button><button class="btn" type="button" id="cpy" disabled>{{copy}}</button></div>
+ <p class="note" id="st" role="status" hidden></p>
+ <p class="err" id="err" role="alert" hidden></p>
+</div><div class="io-out">
+ <label for="q">{{search_l}}</label><input id="q" type="search" autocomplete="off" placeholder="{{search_ph}}">
+ <div class="chips" id="tagbox" hidden></div>
+ <p class="small" id="cnt"></p>
+ <p class="note" id="empty">{{empty}}</p>
+ <p class="note" id="none" hidden>{{none}}</p>
+ <ul class="plist" id="lst"></ul>
+ <div id="det" hidden><h3 id="dh"></h3><ol class="vlist" id="vl"></ol>
+  <div id="dvbox" hidden><div class="lbl" id="dvl"></div><div class="out pdiff" id="dv" dir="auto" tabindex="0"></div></div>
+  <div class="row"><button class="btn" type="button" id="del">{{del}}</button></div></div>
+ <div class="row"><button class="btn" type="button" id="exp">{{export}}</button><label class="btn" id="impl">{{import}}<input type="file" id="imp" accept="application/json,.json" class="sr"></label></div>
+</div></div>
+ <p class="note">{{local_note}}</p>
+</section>
