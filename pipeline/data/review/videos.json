@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T07:24:03Z",
+ "updated": "2026-12-06T07:25:23Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -899,6 +899,27 @@
     "alert": false
    },
    "updated": "2026-12-06T07:18:51Z"
+  },
+  {
+   "id": "tokens.es",
+   "slug": "tokens",
+   "lang": "es",
+   "kind": "long",
+   "title": "Tokens, del texto al dinero: por qué algunos idiomas cuestan más y cómo bajar tu factura de IA",
+   "stage": "draft_silent",
+   "script_sha": "4fa89a7253c5f75e",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 47622778770,
+    "since": "2026-12-06T07:25:23Z",
+    "sig": "8cf522768f6d76bf",
+    "script_sha": "4fa89a7253c5f75e",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-06T07:25:23Z"
   }
  ]
 }
