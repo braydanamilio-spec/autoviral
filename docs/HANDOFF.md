@@ -209,3 +209,11 @@ use `frames.yml` with `-f qc=true` on a render run to get a POST report (silent 
 6. A voiced (non-draft) render is needed to confirm POST ≥92 for context-windows (voiced 87.9 before the kit/QC fixes).
 
 **auto-draft (2026-12-03 night):** `.github/workflows/auto-draft.yml` + `scripts/auto_draft.py` = steps 1-2 of the TOP ITEM (02:17 VN nightly or dispatch with `max`, `dry_run`; ≤ 4 silent drafts with PRE ≥ 92; successful ones are added to `pipeline/data/review/videos.json` as `draft_silent`). First run: dispatch with `dry_run=true`. Items without `script_sha` are never re-drafted. NOT built: step 3 (approval → voiced final) needs CI to read Firestore `reviews` (service account secret = owner). When building it, match the approval to the item's `run_id`.
+
+## 12. CI automation (2026-12-06) and the one step that waits for the owner
+Built: `ci-sweeper.yml` (RUNBOOK), actionlint + zizmor in `workflow-lint`, actions pinned by SHA, render versions in `config/render/requirements.txt` (checked by `render-deps`).
+
+Not built: an agent that fixes red CI by itself (`anthropics/claude-code-action` or a Claude routine). It needs a credential only the owner can create; agents never create or paste tokens. Owner steps if wanted:
+1. Choose the billing: API key (console.anthropic.com, paid per use) or a subscription token (`claude setup-token` in a terminal). Free-tier-only rule: the API key costs money, so decide first.
+2. In the repo: Settings > Secrets and variables > Actions > New repository secret, `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN`. Type it only there.
+3. Ask a session to add a workflow triggered by the `ci-sweeper` issues only (never by issues or comments from other people: the repo is public), that opens a pull request, never pushes to main, never touches publishing, render or security workflows, with a run-time limit.
