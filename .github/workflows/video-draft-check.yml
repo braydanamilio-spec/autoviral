@@ -7,12 +7,12 @@ on:
     branches: [main]
     paths: ['render/beats.py', 'render/render_long.py', 'render/hf_scenes/**', '.github/workflows/video-draft-check.yml']
 permissions: { contents: read }
-concurrency: { group: video-draft-check, cancel-in-progress: false }
+concurrency: { group: video-draft-check, cancel-in-progress: ${{ github.ref != 'refs/heads/main' }} }
 jobs:
   draft:
     runs-on: ubuntu-latest
     timeout-minutes: 75
-    strategy: { fail-fast: false, matrix: { lang: [es] } }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: { lang: [es, ja, hi, de, pt-BR, vi] } }   # hi / ja render with PIL, as in render-long
     env: { SLUG: context-windows, LANG_: "${{ matrix.lang }}", DO_NOT_TRACK: "1", HYPERFRAMES_NO_TELEMETRY: "1", TTS_CACHE_ONLY: "1" }
     steps:
       - uses: actions/checkout@v4
@@ -21,10 +21,12 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - uses: ./.github/actions/apt
-        with: { pkgs: "ffmpeg fonts-dejavu fonts-liberation fonts-freefont-ttf fonts-noto-cjk libraqm0 libfribidi0 tesseract-ocr tesseract-ocr-eng tesseract-ocr-spa" }
+        with: { pkgs: "ffmpeg fonts-dejavu fonts-liberation fonts-freefont-ttf fonts-noto-cjk libraqm0 libfribidi0 tesseract-ocr tesseract-ocr-eng tesseract-ocr-spa tesseract-ocr-jpn tesseract-ocr-hin tesseract-ocr-deu tesseract-ocr-por tesseract-ocr-vie" }
       - run: pip install -q pillow numpy scenedetect==0.7.3 opencv-python-headless
-      - name: HyperFrames draft render
+      - name: Draft render
+        env: { HF: "${{ matrix.lang != 'hi' && matrix.lang != 'ja' && '1' || '' }}" }
         run: |
+          if [ -z "$HF" ]; then (cd render && python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long --allow-silent) | tee render/render.log; exit 0; fi
           (cd render && HF_DURS_OUT=../out/hf-durs.json python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long --audio-only --allow-silent)
           python3 render/hf_scenes/build.py "render/long/$SLUG.$LANG_.json" out/hf-proj --durs out/hf-durs.json
           (cd out/hf-proj && npx --yes hyperframes@latest render --output hero.mp4)
