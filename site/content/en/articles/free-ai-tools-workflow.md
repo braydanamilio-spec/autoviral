@@ -6,7 +6,8 @@ date: 2026-11-25
 order: 8
 resource: free-workflow
 value: A limits-log template and a pay-or-rotate rule, backed by the vendors' own current limits and data-control pages.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Gemini Notebook (NotebookLM) usage limits|https://support.google.com/notebooklm/answer/17670842;;Gemini Notebook (NotebookLM) plans|https://support.google.com/notebooklm/answer/16213268;;OpenAI, Data controls in ChatGPT|https://help.openai.com/en/articles/7730893-data-controls-faq;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 related: prompts, tokens, rag
 format: checklist
 opening: command-or-code
@@ -73,7 +74,7 @@ That one line is the most useful habit in this guide: a **limits log**, one row 
 
 ## Go deeper: what the primary sources say, and when to pay
 
-**Checked 2026-12-02.** Google's help pages now title NotebookLM as "Gemini Notebook". Its [usage limits page](https://support.google.com/notebooklm/answer/17670842) gives no fixed number for the free "standard" tier, says quota refreshes every 5 hours until a weekly limit, and warns that limits may change. Its [plans page](https://support.google.com/notebooklm/answer/16213268) lists 100 notebooks per user and 50 sources per notebook without a plan. OpenAI's [data controls page](https://help.openai.com/en/articles/7730893-data-controls-faq) says the "Improve the model for everyone" setting is on by default for personal accounts and can be turned off while keeping history. For a product-by-product comparison see [best free AI tools](@guide:best-free-ai-tools).
+**Checked 2026-12-06.** Google's help pages now title NotebookLM as "Gemini Notebook". Its [usage limits page](https://support.google.com/notebooklm/answer/17670842) gives no fixed number for the free "standard" tier, says quota refreshes every 5 hours until a weekly limit, and warns that limits may change. Its [plans page](https://support.google.com/notebooklm/answer/16213268) lists 100 notebooks per user and 50 sources per notebook without a plan. OpenAI's [data controls page](https://help.openai.com/en/articles/7730893-data-controls-faq) says the "Improve the model for everyone" setting is on by default for personal accounts and can be turned off while keeping history, and describes data sharing as enabled by default on personal ChatGPT Free, Plus and Pro workspaces. For a product-by-product comparison see [best free AI tools](@guide:best-free-ai-tools).
 
 **Decision rule: when to pay.** Pay only if all three hold: the same limit blocks you at least weekly, the task earns or saves you money, and no free alternative covers that stage. Otherwise rotate tools by stage. The trade-off: rotating costs copy-paste time, and your notes must live in a plain file you control.
 
@@ -96,7 +97,7 @@ Download the free workflow checklist below (@res:free-workflow) and reuse it for
 - Pay for one proven bottleneck, not for every tool.
 - Protect privacy and disclose AI assistance where appropriate.
 
-### Sources (checked 2026-12-02)
+### Sources (checked 2026-12-06)
 
 - [Gemini Notebook (NotebookLM) usage limits](https://support.google.com/notebooklm/answer/17670842)
 - [Gemini Notebook (NotebookLM) plans](https://support.google.com/notebooklm/answer/16213268)

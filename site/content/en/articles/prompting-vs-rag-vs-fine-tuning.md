@@ -7,7 +7,8 @@ order: 16
 resource: choose-approach
 related: rag, prompts, context
 value: Adds a trade-off table, a worked break-even calculation for fine-tuning versus a long prompt, and a failure-mode list tied to primary sources.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks|https://arxiv.org/abs/2005.11401;;OpenAI, model optimization guide|https://developers.openai.com/api/docs/guides/model-optimization;;Anthropic prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching
 format: decision-tree
 opening: command-or-code
 ---
@@ -95,11 +96,11 @@ Many real systems combine them: a good prompt, RAG for facts and, occasionally, 
 
 ## Under the hood: sources, break-even and failure modes
 
-The original RAG paper, [Lewis et al. 2020](https://arxiv.org/abs/2005.11401), framed the problem this way: facts stored in model weights are hard to access and update, so a retriever supplies them at question time. OpenAI's optimization guide puts evals and prompt engineering first and lists fine-tuning for needs such as consistent formatting, shorter prompts and a smaller model for one task.
+The original RAG paper, [Lewis et al. 2020](https://arxiv.org/abs/2005.11401), framed the problem this way: facts stored in model weights are hard to access and update, so a retriever supplies them at question time. OpenAI's optimization guide puts evals and prompt engineering first and lists fine-tuning for needs such as consistent formatting, shorter prompts, a smaller cheaper model for one task, and more examples than fit in one context window.
 
 **Worked break-even calculation (assumptions are made up, replace with yours).** Suppose a long prompt of 1,500 tokens could shrink to 300 tokens after fine-tuning, at 100,000 calls a month. Saved input: 1,200 x 100,000 = 120 million tokens a month. Monthly saving = 120 x (your input price per million tokens). Subtract the one-off data and training effort, and check that the fine-tuned model's per-token price is not higher. Also compare [prompt caching](@guide:caching), which may cut the same cost with no training (see [Anthropic's caching docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) for how the prefix is cached). If the saving does not clearly beat the effort, stay with prompting.
 
-**Failure modes:** fine-tuning on facts that change monthly; RAG over messy documents with no test of retrieval quality; no held-out test set, so gains are imagined; changing prompt, retrieval and model at once so nothing can be attributed; and fine-tuning a model that the provider is retiring. Check availability: the OpenAI guide notes a cut-off date for new training jobs for existing eligible customers.
+**Failure modes:** fine-tuning on facts that change monthly; RAG over messy documents with no test of retrieval quality; no held-out test set, so gains are imagined; changing prompt, retrieval and model at once so nothing can be attributed; and fine-tuning a model that the provider is retiring. Check availability: the OpenAI guide says eligible existing customers can create new training jobs until December 15, 2026, provided the base model is still available, and that inference ends when the base model shuts down.
 
 **When this does NOT apply:** tiny volumes where any engineering costs more than the tokens saved, or regulated settings where policy dictates the approach. For retrieval details, see the [hands-on RAG tutorial](@guide:rag-hands-on-tutorial) and the [context window guide](@guide:context).
 
@@ -112,7 +113,7 @@ Want a printable version of the tree? Download the free [Prompt, RAG or Fine-Tun
 - Use fine-tuning for consistent behavior, style or format at scale, not to inject facts.
 - Build a small evaluation set before you start, and compare after every change.
 
-**Sources (checked 2026-12-02)**
+**Sources (checked 2026-12-06)**
 
 - Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks: [https://arxiv.org/abs/2005.11401](https://arxiv.org/abs/2005.11401)
 - OpenAI, model optimization and fine-tuning guide: [https://developers.openai.com/api/docs/guides/model-optimization](https://developers.openai.com/api/docs/guides/model-optimization)

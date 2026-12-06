@@ -6,7 +6,8 @@ date: 2026-11-23
 order: 6
 resource: agents
 value: A minimal capped agent loop, a worked token-cost calculation, and security failure modes tied to primary sources.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Anthropic, How we built our multi-agent research system|https://www.anthropic.com/engineering/multi-agent-research-system;;Anthropic, Building effective agents|https://www.anthropic.com/engineering/building-effective-agents;;Yao et al., ReAct|https://arxiv.org/abs/2210.03629;;Model Context Protocol specification|https://modelcontextprotocol.io/specification;;Claude docs, Tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/
 related: rag, claude-code, prompts
 format: decision-tree
 opening: number-from-a-source
@@ -120,7 +121,7 @@ Use the free agent design checklist below (@res:agents) before you build or adop
 - Start read-only, with a step cap, logs and human approval on risky actions.
 - Treat everything the agent reads from outside as data, not commands.
 
-### Sources (checked 2026-12-02)
+### Sources (checked 2026-12-06)
 
 - [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
 - [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)

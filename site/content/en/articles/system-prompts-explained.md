@@ -6,7 +6,8 @@ date: 2026-12-01
 order: 14
 related: prompts, context, safety
 value: Adds a reusable injection-test table, the caching and layering facts that affect system prompt design, and a list of failure modes with OWASP-based mitigations.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Anthropic Messages API reference|https://platform.claude.com/docs/en/api/messages;;Anthropic prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;OWASP LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 format: teardown
 opening: definition-contrast
 ---
@@ -111,9 +112,9 @@ Run each case several times, because outputs vary. Related craft is covered in [
 }
 ```
 
-**Cost.** Caching works on the prefix in the order tools, then system, then messages, and a change at one level invalidates the later ones. Keep the system prompt stable and put per-user details after it. Minimum cacheable length and prices depend on the model, see the [prompt caching docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) and our [caching guide](@guide:caching).
+**Cost.** Caching works on the prefix in the order tools, then system, then messages, and a change at one level invalidates the later ones. Keep the system prompt stable and put per-user details after it. The minimum cacheable length depends on the model (the docs list 512 tokens for some current models and 4,096 for others), and prices differ too, see the [prompt caching docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) and our [caching guide](@guide:caching).
 
-**Security reality.** [OWASP LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) says no foolproof prevention is known. Its mitigations sit mostly outside the prompt: least-privilege access, validating output with code, human approval for risky actions, and labeling untrusted content. A system prompt is guidance, not a security boundary, and it cannot add knowledge the model lacks. For a wider risk process, see the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) and [using AI safely](@guide:safety).
+**Security reality.** [OWASP LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) says it is unclear whether foolproof prevention exists. Besides defining the role in the system prompt, its mitigations mostly sit outside the prompt: least-privilege access, validating output with code, human approval for risky actions, and marking untrusted content. A system prompt is guidance, not a security boundary, and it cannot add knowledge the model lacks. For a wider risk process, see the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) and [using AI safely](@guide:safety).
 
 **When this does NOT apply:** a one-off chat needs no system prompt. If the assistant can take real actions (send, pay, delete), the prompt is not enough, so use permissions and approvals. Anything that truly must not happen should be enforced outside the model.
 
@@ -127,7 +128,7 @@ Want ready-made structures to adapt for your own assistant? The free [prompt tem
 - Test with a fixed set of normal and tricky cases, changing one thing at a time.
 - A system prompt can be ignored or leaked, so keep secrets out and enforce critical rules outside the model.
 
-**Sources (checked 2026-12-02)**
+**Sources (checked 2026-12-06)**
 
 - Anthropic Messages API reference (system parameter): [https://platform.claude.com/docs/en/api/messages](https://platform.claude.com/docs/en/api/messages)
 - Anthropic prompt caching: [https://platform.claude.com/docs/en/build-with-claude/prompt-caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)

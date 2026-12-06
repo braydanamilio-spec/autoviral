@@ -6,7 +6,8 @@ date: 2026-11-22
 order: 5
 resource: rag
 value: A measurable retrieval check, a decision table for paste vs RAG vs fine-tuning, and sourced failure modes.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Lewis et al., Retrieval-Augmented Generation (2020)|https://arxiv.org/abs/2005.11401;;Liu et al., Lost in the Middle|https://arxiv.org/abs/2307.03172;;Anthropic, Introducing Contextual Retrieval|https://www.anthropic.com/news/contextual-retrieval;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;Sentence Transformers documentation|https://www.sbert.net/
 related: context, caching, agents
 format: qa-interview
 opening: mistake
@@ -103,7 +104,7 @@ Filter by the asker's permissions before retrieval, not after generation. Otherw
 ## Go deeper: make retrieval measurable
 
 **Q: How do I know whether my retrieval is any good?**
-Measure it before touching the prompt. The sketch below assumes `pip install sentence-transformers numpy`; the model name is one common small option, so check the [Sentence Transformers docs](https://www.sbert.net/) for current choices.
+Measure it before touching the prompt. The sketch below assumes `pip install sentence-transformers numpy`; the model name is one common small option that this page did not confirm in the docs, so check the [Sentence Transformers docs](https://www.sbert.net/) for current choices.
 
 ```python
 from sentence_transformers import SentenceTransformer
@@ -154,7 +155,7 @@ Use the free starter checklist below (@res:rag) when you plan your first project
 - Quality depends mostly on chunking, retrieval and blunt instructions.
 - Test with a fixed question set before trusting it.
 
-### Sources (checked 2026-12-02)
+### Sources (checked 2026-12-06)
 
 - [Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)](https://arxiv.org/abs/2005.11401)
 - [Liu et al., Lost in the Middle](https://arxiv.org/abs/2307.03172)

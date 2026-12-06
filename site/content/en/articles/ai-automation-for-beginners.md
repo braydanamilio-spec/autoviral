@@ -7,7 +7,8 @@ order: 11
 resource: automation
 related: agents, prompts, free-workflow
 value: Adds an error-handling and retry runbook with idempotency, an n8n error-workflow setup, and a pitfall list for first automations.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: n8n Error Trigger node|https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/;;OWASP LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 format: explainer-deep
 opening: question
 ---
@@ -77,7 +78,7 @@ The mailroom analogy pays off when something goes wrong. A runner can trip (a ne
 
 **Idempotency** means running a step twice gives the same result as once. Retries are only safe if the step has this property. Before creating a row or saving a draft, check a unique key (such as the message ID) and skip if it already exists. Also set usage limits so a loop cannot run up costs or flood someone with messages.
 
-**Alerts.** Silent failure is the worst failure. In n8n, for instance, create a separate workflow whose first node is an [Error Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/), then open your main workflow, go to Options, Settings and choose it as the Error workflow. Connect a notification step to it. The UI changes, so check current docs. The error workflow only runs on automatic executions, so a manual test will not fire it; force a failure on an automatic run, for example by breaking a credential, to confirm you get the alert.
+**Alerts.** Silent failure is the worst failure. In n8n, for instance, create a separate workflow whose first node is an [Error Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/), save and publish it (otherwise it will not run), then open your main workflow, go to the Options menu, open its settings and choose it under Error workflow. Connect a notification step to it. The UI changes, so check current docs. The error workflow only runs on automatic executions, so a manual test will not fire it; force a failure on an automatic run, for example by breaking a credential, to confirm you get the alert.
 
 **Edge cases.** Run the normal samples, then an empty message, a very long one, another language and odd formatting. Check the output format on every run, because a change can break later steps. If the JSON is invalid, the item should land in "needs attention", not vanish.
 
@@ -99,7 +100,7 @@ Want a one-page version of the plan before you open any tool? Download the free 
 - Make steps idempotent, route failures to a list and turn on alerts.
 - Send only the data you need and keep secrets out of prompts.
 
-**Sources (checked 2026-12-02)**
+**Sources (checked 2026-12-06)**
 
 - n8n Error Trigger node: [https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/)
 - OWASP LLM01 Prompt Injection: [https://genai.owasp.org/llmrisk/llm01-prompt-injection/](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)

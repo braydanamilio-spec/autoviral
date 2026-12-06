@@ -6,7 +6,8 @@ date: 2026-11-24
 order: 7
 resource: claude-code
 value: A verified install path, a CLAUDE.md template, and allow/deny permission rules with their precedence.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Claude Code quickstart|https://code.claude.com/docs/en/quickstart;;How Claude remembers your project (CLAUDE.md)|https://code.claude.com/docs/en/memory;;Configure permissions|https://code.claude.com/docs/en/permissions;;Claude Code commands reference|https://code.claude.com/docs/en/commands
 related: agents, context, prompts
 format: mini-project
 opening: generic-you-situation
@@ -33,7 +34,7 @@ git switch -c claude-trial
 
 ### Milestone 1: install and start (10 min)
 
-As of 2026-12-02 the [quickstart](https://code.claude.com/docs/en/quickstart) lists a native installer as recommended for macOS, Linux and WSL (`curl -fsSL https://claude.ai/install.sh | bash`), plus Homebrew, WinGet and Windows variants. Commands change, so confirm on that page before copying. Note that `curl | bash` runs a remote script, so read it first if your policy requires.
+As of 2026-12-06 the [quickstart](https://code.claude.com/docs/en/quickstart) lists a native installer as recommended for macOS, Linux and WSL (`curl -fsSL https://claude.ai/install.sh | bash`), plus Homebrew, WinGet and Windows variants. Commands change, so confirm on that page before copying. Note that `curl | bash` runs a remote script, so read it first if your policy requires.
 
 ```
 claude --version
@@ -129,12 +130,12 @@ Download the free cheat-sheet below (@res:claude-code) to keep the essentials be
 - Deny rules win; avoid broad allow patterns just to silence prompts.
 - Keep sessions focused: `/clear` between tasks, `/compact` for long ones.
 
-### Sources (checked 2026-12-02)
+### Sources (checked 2026-12-06)
 
 - [Claude Code quickstart](https://code.claude.com/docs/en/quickstart)
 - [How Claude remembers your project (CLAUDE.md)](https://code.claude.com/docs/en/memory)
 - [Configure permissions](https://code.claude.com/docs/en/permissions)
-- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Claude Code commands reference](https://code.claude.com/docs/en/commands)
 
 ## FAQ
 

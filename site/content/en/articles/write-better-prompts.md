@@ -7,7 +7,8 @@ order: 4
 resource: prompts
 related: tokens, agents, free-workflow
 value: Adds a quick decision framework for which habit to apply, a delimiter-based template for pasted text, a five-case test routine and a failure-mode list with vendor guide links.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Anthropic, Prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI, Prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;OpenAI Help, What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them
 format: teardown
 opening: question
 ---
@@ -41,7 +42,7 @@ Habit numbers below: 1 goal and audience, 2 missing context, 3 output format, 4 
 
 **Line 2: "Write something about our new coffee subscription."** "Something" leaves the type, purpose and call to action to chance. The model has to guess, and its guesses will often differ from yours. *Fix: state what the result is for and the single thing the task is (habits 1 and 3).*
 
-**Line 3: "Make it good, not too long, creative but professional."** Every adjective is unmeasurable. "Not too long" has no number, "good" has no test, and "creative but professional" pulls in two directions. *Fix: describe the format and give checkable limits: a table, five bullets, a 150-word email, named fields (habit 3).* Better still, show an example (habit 4). Anthropic's [prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) calls examples one of the most reliable ways to steer format, tone and structure, and suggests several varied ones. OpenAI's [prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering) recommends a few diverse input and output pairs.
+**Line 3: "Make it good, not too long, creative but professional."** Every adjective is unmeasurable. "Not too long" has no number, "good" has no test, and "creative but professional" pulls in two directions. *Fix: describe the format and give checkable limits: a table, five bullets, a 150-word email, named fields (habit 3).* Better still, show an example (habit 4). Anthropic's [prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) calls examples one of the most reliable ways to steer format, tone and structure, and suggests 3 to 5 examples. OpenAI's [prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering) recommends a few diverse input and output pairs.
 
 ```
 Rewrite product names in this style:
@@ -158,7 +159,7 @@ This helps but does not make you safe. If the pasted text comes from a web page 
 
 Download the free [prompt template and diagnosis cheat-sheet](@res:prompts) below to keep these habits handy.
 
-**Sources (checked 2026-12-02)**
+**Sources (checked 2026-12-06)**
 
 - [Anthropic: Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 - [OpenAI: Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)

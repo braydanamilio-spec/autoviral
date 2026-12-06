@@ -6,7 +6,8 @@ date: 2026-12-02
 order: 15
 related: prompts, tokens, hallucination
 value: Shows the softmax math behind temperature and top-p with a worked three-token example, a safe test runbook and the failure modes to avoid.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Holtzman et al., The Curious Case of Neural Text Degeneration|https://arxiv.org/abs/1904.09751;;OpenAI API reference, chat|https://developers.openai.com/api/reference/resources/chat;;Anthropic Messages API reference|https://platform.claude.com/docs/en/api/messages;;Claude Sonnet 5.5 migration guide|https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide
 format: experiment
 opening: command-or-code
 ---
@@ -93,7 +94,7 @@ Keep the setting that passes most often, and write down the model name and date,
 
 Lower T sharpens the gap, higher T flattens it. As T approaches zero the choice becomes "always the top token" (greedy decoding). Top-p works differently: it keeps the smallest group of top tokens whose combined probability reaches the threshold. At T = 1 and top-p = 0.9, A and B together reach 0.910, so the pool is {A, B}, re-scaled to about 0.73 and 0.27, and C can never be picked. This cut-off of the unreliable tail is the idea in [Holtzman et al., "The Curious Case of Neural Text Degeneration"](https://arxiv.org/abs/1904.09751).
 
-**What providers document.** The OpenAI API reference lists temperature from 0 to 2 (default 1) and top_p from 0 to 1 (default 1). The [Anthropic Messages API reference](https://platform.claude.com/docs/en/api/messages) says `max_tokens` is an absolute maximum and the model may stop earlier, and that a matched stop sequence is reported through `stop_reason`. Ranges and support differ per model, so check current docs.
+**What providers document.** The OpenAI API reference lists temperature from 0 to 2 (default 1) and top_p from 0 to 1 (default 1). The [Anthropic Messages API reference](https://platform.claude.com/docs/en/api/messages) says `max_tokens` is an absolute maximum and the model may stop earlier, and that a matched stop sequence is reported through `stop_reason`. Support differs per model: the [Claude Sonnet 5.5 migration guide](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide) says `temperature`, `top_p` and `top_k` return an error on that model and should be removed, so Experiment A cannot run there. Check current docs for yours.
 
 **Does temperature zero guarantee identical answers?** Not necessarily. It makes output much more consistent, but some systems still show small variations. Your own Experiment A will tell you whether yours does.
 
@@ -109,11 +110,12 @@ To keep your results and the prompt structures that went with them, use the free
 - Change one setting at a time, on the same inputs, and run each case several times.
 - Some models restrict or ignore these settings, so check the documentation for your exact model.
 
-**Sources (checked 2026-12-02)**
+**Sources (checked 2026-12-06)**
 
 - Holtzman et al., The Curious Case of Neural Text Degeneration: [https://arxiv.org/abs/1904.09751](https://arxiv.org/abs/1904.09751)
 - OpenAI API reference, chat (temperature, top_p): [https://developers.openai.com/api/reference/resources/chat](https://developers.openai.com/api/reference/resources/chat)
 - Anthropic Messages API reference (max_tokens, stop_sequences): [https://platform.claude.com/docs/en/api/messages](https://platform.claude.com/docs/en/api/messages)
+- Claude Sonnet 5.5 migration guide (sampling parameters): [https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide)
 
 
 ## FAQ

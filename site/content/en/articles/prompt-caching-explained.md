@@ -7,7 +7,8 @@ order: 3
 resource: caching
 related: tokens, context, claude-code
 value: Adds a break-even calculation from published price multipliers, a correct cache_control snippet and a hit-rate debugging runbook.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Anthropic, Prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;OpenAI, Prompt caching|https://developers.openai.com/api/docs/guides/prompt-caching;;Google Gemini API, Context caching|https://aistudio.google.com/docs/caching;;Anthropic, Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows
 format: mini-project
 opening: quote-from-docs
 ---
@@ -103,7 +104,7 @@ Other common cache breakers: a user name or random ID near the top, reordering e
 
 ## Milestone 5: compute your break-even (5 to 10 minutes)
 
-Using Anthropic's published multipliers as checked on 2026-12-02 (write 1.25x for the default 5-minute lifetime, 2x for the 1-hour option, read 0.1x by default), cost in units of prefix size times base input price is:
+Using Anthropic's published multipliers as checked on 2026-12-06 (write 1.25x for the default 5-minute lifetime, 2x for the 1-hour option, read 0.1x for most models; the docs list lower read multipliers for some newer models, 0.05x for Opus 5.5 and Sonnet 5.5, so use your model's row), cost in units of prefix size times base input price is:
 
 | Requests inside the cache lifetime (N) | Without caching | With caching |
 | --- | --- | --- |
@@ -148,7 +149,7 @@ If `read` stays at 0 when you expect hits, go in this order:
 
 Grab the free [prompt caching checklist](@res:caching) below to audit your own prompts before you ship them.
 
-**Sources (checked 2026-12-02)**
+**Sources (checked 2026-12-06)**
 
 - [Anthropic: Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [OpenAI: Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)
