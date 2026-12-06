@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T14:21:12Z",
+ "updated": "2026-12-06T14:21:49Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1238,6 +1238,29 @@
      "updated": "2026-12-06T12:27:06Z"
     }
    }
+  },
+  {
+   "id": "context-windows.vi.v3",
+   "slug": "context-windows",
+   "lang": "vi.v3",
+   "kind": "short",
+   "title": "Vì sao chat AI càng dài càng tệ",
+   "stage": "draft_silent",
+   "script_sha": "c8c5f67f156fb955",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 47660378507,
+    "since": "2026-12-06T14:21:49Z",
+    "sig": "5e6b1a0428ee90ae",
+    "script_sha": "c8c5f67f156fb955",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-06T14:21:49Z"
+    ]
+   },
+   "updated": "2026-12-06T14:21:49Z"
   }
  ]
 }
