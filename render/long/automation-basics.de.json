@@ -1,0 +1,618 @@
+{
+ "outro": {
+  "takeaway": "Eine Aufgabe: Auslöser, Aktion, Kontrolle.",
+  "action": "Schreib heute eine lästige Aufgabe als Satz auf.",
+  "next": "KI-Betrug erkennen"
+ },
+ "lang": "de",
+ "tts": "auto",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "LANG 14",
+ "title": "Eine lästige Aufgabe sicher automatisieren",
+ "thumb": {
+  "line1": "EINE LÄSTIGE AUFGABE:",
+  "line2": "DREI TEILE",
+  "badge": "!",
+  "tag": "AUTOMATISIERUNG"
+ },
+ "chapters": [
+  {
+   "title": "Einstieg",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Jede Woche dieselbe lästige Aufgabe? Aber was, wenn sie sich sicher von selbst erledigt? In diesem Video planst du eine winzige Automatisierung mit genau drei Teilen: Auslöser, Aktion und Kontrolle.",
+     "lines": [
+      "EINE LÄSTIGE AUFGABE.",
+      "DREI TEILE."
+     ],
+     "tag": "AUTOMATISIERUNG: GRUNDLAGEN",
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "compare",
+     "say": "So groß ist der Unterschied. Von Hand musst du dran denken, jeden Schritt selbst machen und hoffen, dass nichts durchrutscht. Als Workflow startet ein Trigger den Ablauf, Aktionen erledigen die Schritte, und eine Kontrolle meldet das Ergebnis.",
+     "title": "VON HAND ODER AUTOMATISCH",
+     "left": {
+      "title": "Von Hand",
+      "items": [
+       "Du denkst daran",
+       "Du machst jeden Schritt",
+       "Du hoffst, nichts rutscht durch"
+      ]
+     },
+     "right": {
+      "title": "Automatisch",
+      "items": [
+       "Ein Trigger startet es",
+       "Aktionen erledigen es",
+       "Eine Kontrolle meldet zurück"
+      ]
+     },
+     "beats": [
+      "denken",
+      "meldet"
+     ],
+     "bad_left": true,
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "points",
+     "say": "Der Plan in fünf Teilen: Such dir eine kleine Aufgabe aus. Wähle einen Trigger. Ergänze eine Aktion und eine Kontrolle. Teste mit Fake-Daten. Und bevor etwas gesendet, bezahlt oder gelöscht wird, sagt ein Mensch ja.",
+     "title": "DER PLAN",
+     "items": [
+      "Kleine Aufgabe wählen",
+      "Trigger wählen",
+      "Aktion und Kontrolle",
+      "Mit Fake-Daten testen",
+      "Riskant: Mensch gibt frei"
+     ],
+     "beats": [
+      "kleine Aufgabe",
+      "Fake-Daten"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    }
+   ]
+  },
+  {
+   "title": "Eine Aufgabe wählen",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Schritt eins: klein anfangen. Wähle eine Aufgabe, die langweilig ist, sich wiederholt und sich in einem Satz beschreiben lässt. Gelingt dir das nicht, ist sie für den ersten Versuch zu groß.",
+     "tag": "SCHRITT 1: KLEIN ANFANGEN",
+     "text": "Eine Aufgabe. Ein Satz.",
+     "beats": [
+      "klein",
+      "einem Satz"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "points",
+     "say": "Gute erste Aufgaben haben drei Merkmale. Sie kehren regelmäßig wieder. Die Schritte sind immer gleich. Und ein Fehler lässt sich leicht rückgängig machen. Zeilen kopieren, einen Bericht ablegen oder eine Liste aufräumen passen gut.",
+     "title": "EINE GUTE ERSTAUFGABE",
+     "items": [
+      "Kehrt oft wieder",
+      "Immer gleiche Schritte",
+      "Fehler leicht rückgängig"
+     ],
+     "beats": [
+      "regelmäßig",
+      "gleich",
+      "rückgängig"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "compare",
+     "say": "Zwei erfundene Ideen im Vergleich. Neue Formular-Antworten jeden Montag in eine Tabelle zu kopieren ist klein und sicher. Einen Bot auf jede Kundenmail antworten und Bestellungen erstatten zu lassen ist groß und kostet Geld. Fang mit der ersten an.",
+     "title": "KLEIN ODER ZU GROSS",
+     "left": {
+      "title": "Hier anfangen",
+      "items": [
+       "Neue Antworten kopieren",
+       "Jeden Montag",
+       "Leicht rückgängig"
+      ]
+     },
+     "right": {
+      "title": "Vorerst zu groß",
+      "items": [
+       "Kunden antworten",
+       "Bestellungen erstatten",
+       "Schwer rückgängig"
+      ]
+     },
+     "beats": [
+      "Montag",
+      "erstatten"
+     ],
+     "bad_left": false,
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "flow",
+     "say": "Schreib die Aufgabe als Satz mit drei Lücken. Wenn das passiert, mach das, und sag mir das Ergebnis. Zum Beispiel: Jeden Montag die neuen Antworten in eine Tabelle kopieren und notieren, wie viele Zeilen umgezogen sind.",
+     "title": "DER-EIN-SATZ-TEST",
+     "nodes": [
+      "Wenn das passiert",
+      "Mach das",
+      "Sag mir das Ergebnis"
+     ],
+     "caption": "Unsere eigene Vorlage, passe sie an",
+     "beats": [
+      "Montag",
+      "Zeilen"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    }
+   ]
+  },
+  {
+   "title": "Trigger und Aktion",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Schritt zwei: der Trigger. Er startet den Workflow. In der Doku von n8n steht, dass Trigger einen Workflow bei bestimmten Ereignissen oder Bedingungen in deinen Diensten starten.",
+     "tag": "SCHRITT 2: DER TRIGGER",
+     "text": "Was startet es?",
+     "beats": [
+      "startet",
+      "Ereignissen"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/"
+    },
+    {
+     "v": "stat",
+     "say": "Eine Regel aus der n8n-Doku: Jeder Workflow im Echtbetrieb braucht mindestens einen Trigger, der bestimmt, wann er läuft. Ohne Trigger gibt es keinen automatischen Lauf.",
+     "value": "MINDESTENS 1",
+     "label": "Trigger in jedem Echtbetrieb-Workflow",
+     "beats": [
+      "mindestens einen",
+      "Trigger"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/"
+    },
+    {
+     "v": "points",
+     "say": "Die n8n-Doku zu Ausführungen nennt drei gängige Arten. Einen Zeitplan, der zu festen Zeiten auslöst. Einen Webhook, der auslöst, wenn ein anderer Dienst eine Anfrage schickt. Und Polling, das nach neuen Daten sucht.",
+     "title": "3 ARTEN VON TRIGGERN",
+     "items": [
+      "Zeitplan: feste Zeiten",
+      "Webhook: Anfrage kommt an",
+      "Polling: nach Neuem suchen"
+     ],
+     "beats": [
+      "Zeitplan",
+      "Webhook",
+      "Polling"
+     ],
+     "src": "https://docs.n8n.io/workflows/executions/"
+    },
+    {
+     "v": "quote",
+     "say": "Schritt drei: die Aktion. Aktionen sind Operationen, die eine bestimmte Aufgabe erledigen, etwa Daten holen, verändern oder irgendwohin schicken. Halte den ersten Workflow bei zwei bis drei Aktionen.",
+     "tag": "SCHRITT 3: DIE AKTION",
+     "text": "Ein Job pro Schritt.",
+     "beats": [
+      "bestimmte",
+      "zwei bis drei"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/"
+    },
+    {
+     "v": "flow",
+     "say": "Denk in einer geraden Linie. Daten holen, aufräumen, an den richtigen Ort schreiben. Jeder Schritt ist ein Knoten, jeder Knoten macht nur eine Kleinigkeit, und so siehst du, wo ein Problem beginnt.",
+     "title": "EINE GERADE LINIE",
+     "nodes": [
+      "Neue Zeilen holen",
+      "Werte aufräumen",
+      "In die Tabelle schreiben"
+     ],
+     "caption": "Ein Knoten, ein Job",
+     "beats": [
+      "holen",
+      "Knoten"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/"
+    },
+    {
+     "v": "compare",
+     "say": "Nur lesende Schritte sind am sichersten. Lesen und Kopieren schadet niemandem. Senden, Bezahlen und Löschen verändern die Außenwelt und lassen sich nicht immer zurücknehmen. Markiere diese Schritte schon jetzt.",
+     "title": "SICHER ODER RISKANT",
+     "left": {
+      "title": "Sicher",
+      "items": [
+       "Eine Liste lesen",
+       "Einen Wert kopieren",
+       "Notiz an dich selbst"
+      ]
+     },
+     "right": {
+      "title": "Riskant",
+      "items": [
+       "Nachricht senden",
+       "Geld ausgeben",
+       "Etwas löschen"
+      ]
+     },
+     "beats": [
+      "lesende",
+      "Löschen"
+     ],
+     "bad_left": false,
+     "src": "https://docs.n8n.io/workflows/components/nodes/"
+    }
+   ]
+  },
+  {
+   "title": "Kontrolle und Protokoll",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Schritt vier: die Kontrolle. Einer Automatisierung, die du nicht siehst, kannst du nicht trauen. Nach jedem Lauf willst du wissen: Ist sie gestartet, was hat sie getan, und ist sie fertig geworden?",
+     "tag": "SCHRITT 4: PRÜFEN, PROTOKOLLIEREN",
+     "text": "Was lief? Hat es geklappt?",
+     "beats": [
+      "siehst",
+      "fertig"
+     ],
+     "src": "https://docs.n8n.io/workflows/executions/"
+    },
+    {
+     "v": "stat",
+     "say": "In n8n heißt ein Lauf eines Workflows Ausführung, im Englischen Execution. Laut Glossar ist das ein einzelner Lauf, und die Liste der Ausführungen zeigt jeden davon.",
+     "value": "AUSFÜHRUNG",
+     "label": "ein einzelner Lauf eines Workflows",
+     "beats": [
+      "Ausführung",
+      "einzelner Lauf"
+     ],
+     "src": "https://docs.n8n.io/glossary/"
+    },
+    {
+     "v": "points",
+     "say": "Protokolliere also, was lief. Zu jedem Lauf notierst du, wann er gestartet ist, wie er endete und wie viele Einträge er angefasst hat. Die Liste in n8n zeigt die Läufe eines Workflows oder aller Workflows.",
+     "title": "WAS DU PROTOKOLLIERST",
+     "items": [
+      "Wann es startete",
+      "Wie es endete",
+      "Wie viele Einträge",
+      "Was es geändert hat"
+     ],
+     "beats": [
+      "gestartet",
+      "endete"
+     ],
+     "src": "https://docs.n8n.io/workflows/executions/"
+    },
+    {
+     "v": "flow",
+     "say": "Scheitert ein Lauf, willst du das erfahren. In n8n legst du dafür einen Fehler-Workflow an. Er beginnt mit einem Error Trigger, und ein Fehler-Workflow kann mehrere Workflows bedienen. Üblich ist zum Beispiel eine Benachrichtigung.",
+     "title": "WENN ES SCHEITERT",
+     "nodes": [
+      "Ein Lauf scheitert",
+      "Fehler-Workflow startet",
+      "Du wirst benachrichtigt"
+     ],
+     "caption": "So steht es in der n8n-Doku",
+     "beats": [
+      "scheitert",
+      "Benachrichtigung"
+     ],
+     "src": "https://docs.n8n.io/flow-logic/error-handling/"
+    }
+   ]
+  },
+  {
+   "title": "Fake-Daten",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Schritt fünf: mit Fake-Daten testen. Richte sie nie gleich auf echte Kunden oder echtes Geld. Bau erst erfundene Zeilen, auch mit einem leeren Wert.",
+     "tag": "SCHRITT 5: FAKE-DATEN",
+     "text": "Erst erfundene Zeilen.",
+     "beats": [
+      "Fake-Daten",
+      "leeren Wert"
+     ],
+     "src": "https://docs.n8n.io/data/data-pinning/"
+    },
+    {
+     "v": "stat",
+     "say": "n8n hat dafür eine Funktion namens Data Pinning. Sie speichert die Ausgabe eines Knotens, damit spätere Läufe sie wiederverwenden, statt frische Daten zu holen. Außerdem verbraucht sie keine Limits externer Dienste.",
+     "value": "PINNEN",
+     "label": "gespeicherte Daten beim Bauen nutzen",
+     "beats": [
+      "Pinning",
+      "Limits"
+     ],
+     "src": "https://docs.n8n.io/data/data-pinning/"
+    },
+    {
+     "v": "terminal",
+     "say": "Zur Veranschaulichung eine Fake-Testdatei. Drei erfundene Zeilen, eine davon absichtlich kaputt. Lass den Workflow laufen und lies das Ergebnis, bevor du an echte Daten gehst. Erwartet: zwei geschrieben, eine markiert.",
+     "title": "EIN FAKE-TEST",
+     "nodes": [
+      "Fake-Zeilen",
+      "Lauf",
+      "Ergebnis lesen"
+     ],
+     "caption": "Erfundene Daten",
+     "beats": [
+      "Zeilen",
+      "markiert"
+     ],
+     "term": {
+      "title": "Beispiel",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "Testzeilen: ana, (leer), ana"
+       },
+       {
+        "out": "erwartet: 2 geschrieben, 1 markiert"
+       }
+      ]
+     },
+     "src": "https://docs.n8n.io/data/data-pinning/"
+    },
+    {
+     "v": "compare",
+     "say": "Ein Testlauf und ein echter Lauf sind verschieden. In n8n startest du eine manuelle Ausführung selbst im Editor. Eine Produktionsausführung beginnt, wenn der Trigger eines veröffentlichten Workflows feuert. Teste also zuerst von Hand.",
+     "title": "TEST ODER ECHT",
+     "left": {
+      "title": "Manueller Lauf",
+      "items": [
+       "Du drückst den Knopf",
+       "Angepinnte Daten erlaubt",
+       "Gefahrlos wiederholbar"
+      ]
+     },
+     "right": {
+      "title": "Produktionslauf",
+      "items": [
+       "Der Trigger feuert",
+       "Angepinnte Daten ignoriert",
+       "Echte Folgen"
+      ]
+     },
+     "beats": [
+      "manuelle",
+      "Produktionsausführung"
+     ],
+     "bad_left": false,
+     "src": "https://docs.n8n.io/glossary/"
+    }
+   ]
+  },
+  {
+   "title": "Ein Mensch sagt ja",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Schritt sechs: ein Mensch sagt ja. Was sendet, bezahlt oder löscht, wartet zuerst auf eine Person. Die n8n-Anleitung zur menschlichen Prüfung rät dasselbe: mit Prüfung starten, die Aufsicht erst mit wachsendem Vertrauen verringern.",
+     "tag": "SCHRITT 6: EIN MENSCH SAGT JA",
+     "text": "Senden, zahlen, löschen: erst fragen.",
+     "beats": [
+      "Person",
+      "Vertrauen"
+     ],
+     "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+    },
+    {
+     "v": "flow",
+     "say": "So läuft die Freigabe in dieser Anleitung ab. Der Workflow pausiert. Eine Anfrage geht an eine Person und zeigt, was passieren soll. Die Person genehmigt oder lehnt ab. Bei einer Ablehnung wird die Aktion abgebrochen.",
+     "title": "DIE FREIGABE-SCHLEIFE",
+     "nodes": [
+      "Workflow pausiert",
+      "Person sieht die Aktion",
+      "Genehmigen oder ablehnen"
+     ],
+     "caption": "Abgelehnt heißt abgebrochen",
+     "beats": [
+      "pausiert",
+      "abgebrochen"
+     ],
+     "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+    },
+    {
+     "v": "points",
+     "say": "Welche Schritte brauchen eine Freigabe? Nachrichten an andere Menschen. Alles, was Geld kostet. Löschen oder Überschreiben von Daten. Und Änderungen daran, wer Zugriff hat. Wenn du zögerst, bau die Freigabe ein.",
+     "title": "ERST EINEN MENSCHEN FRAGEN",
+     "items": [
+      "Senden an andere",
+      "Alles, was kostet",
+      "Löschen, Überschreiben",
+      "Zugriff ändern"
+     ],
+     "beats": [
+      "Nachrichten",
+      "Löschen"
+     ],
+     "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+    }
+   ]
+  },
+  {
+   "title": "Tiefer eintauchen",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Jetzt ein genauer Blick darauf, was meist schiefgeht. Drei Fallen erwischen die meisten Einsteiger: Tests mit Livedaten, stille Fehler und eine Automatisierung mit mehr Macht, als die Aufgabe braucht.",
+     "lines": [
+      "TIEFER GRABEN:",
+      "3 FALLEN"
+     ],
+     "tag": "FÜR FORTGESCHRITTENE",
+     "src": "https://docs.n8n.io/glossary/",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Falle eins: Angepinnte Daten verdecken Änderungen. Laut Doku ignorieren Produktions-Workflows angepinnte Daten und holen bei jedem Lauf neue. Ein Test mit Pinning kann live also trotzdem scheitern. Löse den Pin und teste erneut mit einer kleinen echten Stichprobe, nur lesend.",
+     "title": "FALLE 1: ANGEPINNTE DATEN",
+     "items": [
+      "Pin besteht den Test",
+      "Produktion ignoriert ihn",
+      "Pin lösen, nur lesend testen"
+     ],
+     "beats": [
+      "ignorieren",
+      "Stichprobe"
+     ],
+     "src": "https://docs.n8n.io/glossary/",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Falle zwei: Wiederholen ist keine Reparatur. n8n hat die Einstellung Retry On Fail, die einen Knoten wiederholt, bis er klappt, und On Error zum Stoppen oder Weitermachen. Eine Leseabfrage zu wiederholen ist in Ordnung. Eine Sendung zu wiederholen kann doppelt senden. Das ist unsere eigene Überlegung, entscheide also je Schritt.",
+     "title": "WIEDERHOLEN ODER STOPPEN",
+     "left": {
+      "title": "Wiederholen ist okay",
+      "items": [
+       "Eine Liste lesen",
+       "Eine Seite abrufen",
+       "Einen Status prüfen"
+      ]
+     },
+     "right": {
+      "title": "Wiederholen ist riskant",
+      "items": [
+       "Nachricht senden",
+       "Datensatz anlegen",
+       "Rechnung bezahlen"
+      ]
+     },
+     "beats": [
+      "Retry",
+      "doppelt"
+     ],
+     "bad_left": false,
+     "src": "https://docs.n8n.io/workflows/components/nodes/",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Falle drei: zu viel Macht. Credentials sind gespeicherte Zugangsdaten, mit denen ein Knoten einen Dienst erreicht. Gib jedem Workflow den engsten Zugriff, der die Arbeit erledigt, und füge nie ein Passwort oder einen Schlüssel in eine Notiz oder einen Chat ein.",
+     "title": "MINIMALE RECHTE",
+     "nodes": [
+      "Den Job benennen",
+      "Nur diesen Zugriff geben",
+      "Zugangsdaten nicht in Notizen"
+     ],
+     "caption": "Der engste Zugriff, der reicht",
+     "beats": [
+      "Credentials",
+      "Schlüssel"
+     ],
+     "src": "https://docs.n8n.io/glossary/",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Fazit",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Zum Schluss. Such dir eine kleine Aufgabe. Wähle einen Trigger. Ergänze eine Aktion. Baue eine Kontrolle ein, die den Lauf protokolliert. Teste mit Fake-Daten. Und lass einen Menschen freigeben, was sendet, bezahlt oder löscht.",
+     "title": "FAZIT",
+     "items": [
+      "Kleine Aufgabe wählen",
+      "Trigger wählen",
+      "Aktion und Kontrolle",
+      "Mit Fake-Daten testen",
+      "Mensch gibt Risiko frei"
+     ],
+     "beats": [
+      "kleine Aufgabe",
+      "Fake-Daten"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "flow",
+     "say": "Probier es heute: Schreib eine lästige Aufgabe als Satz auf. Wenn das passiert, mach das, sag mir das Ergebnis. Bau noch nichts. Markiere nur, welcher Schritt riskant ist.",
+     "title": "PROBIER ES HEUTE",
+     "nodes": [
+      "Satz aufschreiben",
+      "Riskanten Schritt markieren",
+      "Menschliche Prüfung ergänzen"
+     ],
+     "caption": "Zehn Minuten reichen",
+     "beats": [
+      "Satz",
+      "riskant"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "points",
+     "say": "Eine lästige Aufgabe, drei Teile: ein Trigger, eine Aktion und eine Kontrolle. Das reicht, um sicher zu starten. Probier es jetzt aus. Beim nächsten Mal geht es darum, wie du KI-Betrug erkennst.",
+     "title": "EINE AUFGABE, DREI TEILE",
+     "items": [
+      "Trigger: was es startet",
+      "Aktion: was es tut",
+      "Kontrolle: was passiert ist"
+     ],
+     "beats": [
+      "drei Teile",
+      "Kontrolle"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    }
+   ]
+  }
+ ],
+ "format": "mini_project",
+ "value_types": [
+  "runnable_code",
+  "decision_framework",
+  "checklist",
+  "comparison_table",
+  "pitfalls"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als erfunden oder angenommen markierte Beispiele und Zahlen dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://docs.n8n.io/workflows/",
+   "verified": "2026-12-06",
+   "claim": "Ein Workflow ist eine Sammlung verbundener Knoten (Nodes), die einen Prozess automatisieren; er beginnt, wenn eine Trigger-Bedingung eintritt"
+  },
+  {
+   "url": "https://docs.n8n.io/glossary/",
+   "verified": "2026-12-06",
+   "claim": "Glossar: Eine Ausführung (Execution) ist ein einzelner Lauf; der Trigger-Knoten startet einen Workflow; Zugangsdaten (Credentials) sind gespeicherte Authentifizierungsdaten; angepinnte Daten werden in der Produktion ignoriert; manuelle und Produktionsausführung"
+  },
+  {
+   "url": "https://docs.n8n.io/workflows/executions/",
+   "verified": "2026-12-06",
+   "claim": "Zwei Ausführungsmodi (manuell, Produktion); Trigger per Zeitplan, Webhook und Polling; die Ausführungsliste zeigt Läufe je Workflow oder für alle Workflows"
+  },
+  {
+   "url": "https://docs.n8n.io/data/data-pinning/",
+   "verified": "2026-12-06",
+   "claim": "Daten-Pinning speichert die Ausgabe eines Knotens zur Wiederverwendung beim Entwickeln und schont externe Ressourcenlimits; in der Produktion nicht verfügbar; Testdaten lassen sich mit Code- oder Edit-Fields-Knoten bauen"
+  },
+  {
+   "url": "https://docs.n8n.io/flow-logic/error-handling/",
+   "verified": "2026-12-06",
+   "claim": "Ein Fehler-Workflow startet mit einem Error Trigger, ein Fehler-Workflow kann mehrere Workflows bedienen, Beispiel Benachrichtigungen; Knoten „Stop and Error“"
+  },
+  {
+   "url": "https://docs.n8n.io/workflows/components/nodes/",
+   "verified": "2026-12-06",
+   "claim": "Knoten sind die Bausteine; Trigger starten bei Ereignissen; jeder Produktions-Workflow braucht mindestens einen Trigger; Aktionen sind bestimmte Operationen; Einstellungen „Retry On Fail“ und „On Error“"
+  },
+  {
+   "url": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+   "verified": "2026-12-06",
+   "claim": "Menschliche Prüfung vor einem KI-Werkzeug: Der Workflow pausiert, die prüfende Person sieht die Aktion und genehmigt oder lehnt ab; passt zu nicht umkehrbaren Aktionen; mit Prüfung beginnen, Aufsicht mit wachsendem Vertrauen verringern"
+  }
+ ],
+ "native_review": false
+}

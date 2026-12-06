@@ -1,0 +1,208 @@
+{
+  "outro": {
+    "takeaway": "1つの作業、3つの部品、人の確認。",
+    "action": "今日、1つの作業を1文で書く。",
+    "next": "AI詐欺の見分け方"
+  },
+  "lang": "ja",
+  "voice": "Kyoko",
+  "series": "一歩ずつわかるAI",
+  "ep": "第14回",
+  "title": "退屈な作業を、安全に自動化",
+  "steps": [
+    "作業",
+    "部品",
+    "安全",
+    "まとめ"
+  ],
+  "scenes": [
+    {
+      "v": "hook",
+      "step": 0,
+      "lines": [
+        "退屈な作業を1つ。",
+        "部品は3つだけ。"
+      ],
+      "say": "退屈な作業を、部品3つで？",
+      "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+      "v": "stamp",
+      "step": 0,
+      "word": "確認",
+      "sub": "動かすだけで終わらない",
+      "say": "自動化したら、確認もします。",
+      "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+      "v": "vis",
+      "step": 1,
+      "say": "まず小さく。毎週月曜に、新しい回答をシートに写します。",
+      "sub": "作り話の例",
+      "src": "https://docs.n8n.io/workflows/",
+      "caption": "作業",
+      "tone": "yellow",
+      "visual": {
+        "kind": "terminal",
+        "cwd": "~",
+        "lines": [
+          {
+            "cmd": "いつ：毎週月曜"
+          },
+          {
+            "out": "やること：新しい行を写す ✓"
+          }
+        ]
+      }
+    },
+    {
+      "v": "big",
+      "step": 1,
+      "value": "1つ以上",
+      "label": "自動で動くためのトリガー",
+      "sub": "公式ドキュメント",
+      "say": "本番のワークフローには、トリガーが少なくとも1つ必要です。",
+      "src": "https://docs.n8n.io/workflows/components/nodes/"
+    },
+    {
+      "v": "checklist",
+      "step": 2,
+      "show": 1,
+      "title": "3つの部品",
+      "items": [
+        "きっかけ：何で始まる",
+        "処理：何をする",
+        "確認：何が起きた"
+      ],
+      "sub": "部品1",
+      "say": "1つ目、きっかけが始めます。",
+      "src": "https://docs.n8n.io/workflows/components/nodes/"
+    },
+    {
+      "v": "checklist",
+      "step": 2,
+      "show": 2,
+      "title": "3つの部品",
+      "items": [
+        "きっかけ：何で始まる",
+        "処理：何をする",
+        "確認：何が起きた"
+      ],
+      "sub": "部品2",
+      "say": "2つ目、処理が仕事をします。",
+      "src": "https://docs.n8n.io/workflows/components/nodes/"
+    },
+    {
+      "v": "vis",
+      "step": 2,
+      "say": "ダミーのデータで先に試せば、失敗しても損はゼロ。ピン留めしたデータはテスト専用で、本番では無視されます。",
+      "sub": "作り話の例",
+      "src": "https://docs.n8n.io/data/data-pinning/",
+      "caption": "ダミーデータ",
+      "tone": "red",
+      "visual": {
+        "kind": "terminal",
+        "cwd": "~",
+        "lines": [
+          {
+            "cmd": "テスト：ダミーの行だけ"
+          },
+          {
+            "out": "本物のデータは無傷 ✓"
+          }
+        ]
+      },
+      "layer": "expert"
+    },
+    {
+      "v": "checklist",
+      "step": 2,
+      "show": 3,
+      "title": "3つの部品",
+      "items": [
+        "きっかけ：何で始まる",
+        "処理：何をする",
+        "確認：何が起きた"
+      ],
+      "sub": "部品3",
+      "say": "3つ目、確認が、何が動いたかを教えます。",
+      "src": "https://docs.n8n.io/workflows/executions/",
+      "layer": "expert"
+    },
+    {
+      "v": "question",
+      "step": 2,
+      "text": "送る？払う？消す？",
+      "sub": "先に人に確認",
+      "say": "そして、送る、支払う、消すは？先に人に聞きます。",
+      "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+      "layer": "expert"
+    },
+    {
+      "v": "recap",
+      "step": 3,
+      "title": "まとめ",
+      "items": [
+        "小さな作業を1つ",
+        "きっかけ・処理・確認",
+        "危ない手順は人がOK"
+      ],
+      "sub": "まとめ",
+      "say": "まとめ。小さな作業、3つの部品、人の確認です。",
+      "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+      "v": "next",
+      "step": 3,
+      "title": "試してみよう",
+      "hint": "退屈な作業を1文で書く",
+      "sub": "次回：AIが作る詐欺",
+      "say": "あの退屈な作業を、部品3つで。今日、1文で書いて試してみてください。",
+      "src": "https://docs.n8n.io/workflows/"
+    }
+  ],
+  "format": "mini_project",
+  "value_types": [
+    "runnable_code",
+    "checklist",
+    "pitfalls"
+  ],
+  "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+  "sources": [
+    {
+      "url": "https://docs.n8n.io/workflows/",
+      "verified": "2026-12-06",
+      "claim": "A workflow is a collection of nodes connected together to automate a process; it begins when a trigger condition occurs"
+    },
+    {
+      "url": "https://docs.n8n.io/glossary/",
+      "verified": "2026-12-06",
+      "claim": "Glossary: execution is a single run; trigger node starts a workflow; credential is stored authentication details; pinned data is ignored in production; manual vs production execution"
+    },
+    {
+      "url": "https://docs.n8n.io/workflows/executions/",
+      "verified": "2026-12-06",
+      "claim": "Two execution modes (manual, production); schedule, webhook and polling triggers; executions lists per workflow or for all workflows"
+    },
+    {
+      "url": "https://docs.n8n.io/data/data-pinning/",
+      "verified": "2026-12-06",
+      "claim": "Data pinning saves a node's output for reuse during development, avoids consuming external resource limits; not available in production; mock data can be built with Code or Edit Fields nodes"
+    },
+    {
+      "url": "https://docs.n8n.io/flow-logic/error-handling/",
+      "verified": "2026-12-06",
+      "claim": "Error workflow starts with an Error Trigger, one error workflow can serve several workflows, example alerts; Stop and Error node"
+    },
+    {
+      "url": "https://docs.n8n.io/workflows/components/nodes/",
+      "verified": "2026-12-06",
+      "claim": "Nodes are building blocks; triggers start on events; all production workflows need at least one trigger; actions are specific operations; Retry On Fail and On Error settings"
+    }
+  ],
+  "native_review": false,
+  "style": {
+    "hook": "hookq",
+    "theme": "ember"
+  }
+}

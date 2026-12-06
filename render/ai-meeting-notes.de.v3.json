@@ -1,0 +1,222 @@
+{
+ "outro": {
+  "takeaway": "Frag, bevor die KI zuhört.",
+  "action": "Schreib heute deinen Eröffnungssatz.",
+  "next": "Das richtige Modell"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 14",
+ "title": "KI im Meeting: wer stimmte zu?",
+ "steps": [
+  "ZUHÖREN",
+  "FRAGEN",
+  "PRÜFEN",
+  "TEILEN"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "WER STIMMTE",
+    "KI-NOTIZEN ZU?"
+   ],
+   "say": "Wer hat den KI-Notizen zugestimmt? Nimm es nie an.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "ERST FRAGEN",
+   "sub": "dann darf die KI zuhören",
+   "say": "Frag, bevor die KI zuhört.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Sag es am Anfang: Ich möchte heute KI-Notizen nutzen. Hat jemand Einwände?",
+   "sub": "Unser Formulierungsvorschlag",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+   "caption": "LAUT SAGEN",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Ich nutze heute KI-Notizen."
+     },
+     {
+      "out": "Hat jemand Einwände? ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "ETWA 11",
+   "label": "US-Staaten verlangen meist alle",
+   "sub": "Keine Rechtsberatung",
+   "say": "In den USA verlangen etwa 11 Staaten die Zustimmung aller. Gesetze unterscheiden sich je nach Ort.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "SPRICHT KI FÜR ALLE?",
+   "sub": "Nein, sie sagen selbst ja",
+   "say": "Spricht die KI für alle? Nein. Im Zweifel gilt die strengere Regel.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "4 SCHRITTE",
+   "items": [
+    "Erst alle fragen",
+    "Prompt: Zuständige, Termine",
+    "Mit Transkript abgleichen",
+    "Nur Vereinbartes teilen"
+   ],
+   "sub": "Schritt 1",
+   "say": "Eins: Frag zuerst alle.",
+   "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "4 SCHRITTE",
+   "items": [
+    "Erst alle fragen",
+    "Prompt: Zuständige, Termine",
+    "Mit Transkript abgleichen",
+    "Nur Vereinbartes teilen"
+   ],
+   "sub": "Schritt 2",
+   "say": "Zwei: Nenne Zuständige und Termine.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Drei: prüfen. Erfundener Fall: Die Notiz sagt Freitag, das Transkript nennt kein Datum.",
+   "sub": "Ein erfundenes Beispiel",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "FALSCHES DATUM",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Notiz: fällig Freitag"
+     },
+     {
+      "out": "Transkript: kein Datum ✗"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "4 SCHRITTE",
+   "items": [
+    "Erst alle fragen",
+    "Prompt: Zuständige, Termine",
+    "Mit Transkript abgleichen",
+    "Nur Vereinbartes teilen"
+   ],
+   "sub": "Schritt 3",
+   "say": "Drei: Gleiche die Notiz mit dem Transkript ab.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 4,
+   "title": "4 SCHRITTE",
+   "items": [
+    "Erst alle fragen",
+    "Prompt: Zuständige, Termine",
+    "Mit Transkript abgleichen",
+    "Nur Vereinbartes teilen"
+   ],
+   "sub": "Schritt 4",
+   "say": "Vier: Teile nur, was vereinbart wurde.",
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "Erst fragen",
+    "Klar anweisen",
+    "Prüfen",
+    "Mit Bedacht teilen"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz: fragen, anweisen, prüfen, teilen.",
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PROBIER ES",
+   "hint": "Eröffnungssatz fürs nächste Meeting",
+   "sub": "Nächstes Mal: Modellwahl",
+   "say": "Wer hat den KI-Notizen zugestimmt? Probier es: Frag im nächsten Meeting zuerst.",
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "runnable_code",
+  "checklist",
+  "pitfalls"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als erfunden oder angenommen markierte Beispiele dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://www.law.cornell.edu/uscode/text/18/2511",
+   "verified": "2026-12-06",
+   "claim": "US-Bundesgesetz 18 U.S.C. 2511(2)(d): Abhören ist nicht unrechtmäßig, wenn die Person selbst beteiligt ist oder eine Partei vorab zugestimmt hat, außer zu einem kriminellen oder deliktischen Zweck"
+  },
+  {
+   "url": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+   "verified": "2026-12-06",
+   "claim": "Aufnahmeleitfaden des Reporters Committee: Bundesrecht verlangt die Zustimmung mindestens einer Partei; etwa 11 Bundesstaaten verlangen im Kern die Zustimmung aller; bei Gesprächen über Staatsgrenzen im Zweifel das strengere Recht annehmen; Gerichte sind uneins, welches Recht gilt"
+  },
+  {
+   "url": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+   "verified": "2026-12-06",
+   "claim": "Leitlinie des Bundesstaats Georgia für staatliche Organisationen: generative KI-Werkzeuge für den regelmäßigen Einsatz brauchen vorherige Genehmigung, KI-Notizwerkzeuge sind in staatlichen Videomeetings verboten, Aufnahmen und Transkripte werden zu öffentlichen Akten mit Aufbewahrungsregeln, KI ergänzt nur das menschliche Urteil"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "Prompting-Best-Practices: Kollegentest mit wenig Kontext, lange Dokumente nach oben, getrennte Tags je Teil, zuerst zitieren"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Leitfaden zum Verringern von Halluzinationen: Die Techniken verringern Halluzinationen deutlich, beseitigen sie aber nicht, also kritische Angaben immer prüfen; „Ich weiß nicht“ erlauben, wörtliche Zitate, unbelegte Aussagen zurückziehen, mehrfach ausführen und vergleichen"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

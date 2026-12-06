@@ -2,7 +2,7 @@
 
 Per day, per channel: 1 long + 1 Short (2nd Short only when a second angle exists). One topic per day, shared slug in all languages; facts/sources identical, examples, tone and the "local angle" are written natively per language (not word-for-word translation). All evergreen: no prices, model versions or news baked in. Every script: QC PRE >= 92, `native_review:false`, AI-voice disclosure, sources with verified date. Nothing here claims a person reviewed anything.
 
-Pipeline order = table order (day 1 first). READY means long + Short exist in all 9 languages and pass QC PRE >= 92 (deterministic only; no native review, no LLM judge). Config slugs, in order, for the video session: tokens, context-windows, caching, agents, rag, hallucination, mcp, prompt-injection, prompt-writing, voice-clone-scams, llm-explained, ai-privacy-checklist, choosing-a-model, ai-for-excel, ai-summarize-pdf, ai-email-writer, ai-study-method, ai-fact-check, ai-image-prompts, deepfake-spotting.
+Pipeline order = table order (day 1 first). READY means long + Short exist in all 9 languages and pass QC PRE >= 92 (deterministic only; no native review, no LLM judge). Config slugs, in order, for the video session: tokens, context-windows, caching, agents, rag, hallucination, mcp, prompt-injection, prompt-writing, voice-clone-scams, llm-explained, ai-privacy-checklist, choosing-a-model, ai-for-excel, ai-summarize-pdf, ai-email-writer, ai-study-method, ai-fact-check, ai-image-prompts, deepfake-spotting, automation-basics, claude-md-memory, ai-small-business, ai-meeting-notes, ai-resume.
 
 Status (2026-12-06): days 1-10 scripted in all 9 languages, long + Short, QC PRE >= 92 each (lowest: Short context-windows.id 92.2). Origin: day 1-5 originals are vi/en; every other language is a translation/adaptation from en (not independent originals), reviewed only by deterministic QC PRE; no native review, no LLM judge. Days 6-10 (hallucination, mcp, prompt-injection, prompt-writing, voice-clone-scams): vi/en originals, 7 languages translated from en.
 
@@ -28,11 +28,11 @@ Status (2026-12-06): days 1-10 scripted in all 9 languages, long + Short, QC PRE
 | 18 | ai-fact-check | Check an AI answer in 5 minutes | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
 | 19 | ai-image-prompts | Image prompts: subject, style, light, limits (copyright basics) | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
 | 20 | deepfake-spotting | Spot a deepfake image/video | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
-| 21 | automation-basics | Automate one boring task: trigger, action, check | to write |
-| 22 | claude-md-memory | Give your AI project a memory (CLAUDE.md, rules files) | to write |
-| 23 | ai-small-business | AI for a small shop: 3 safe uses | to write (local angle per market) |
-| 24 | ai-meeting-notes | Meeting notes with AI, consent and privacy | to write |
-| 25 | ai-resume | CV with AI: truthful, per local format | to write (local CV norms) |
+| 21 | automation-basics | Automate one boring task: trigger, action, check | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
+| 22 | claude-md-memory | Give your AI project a memory (CLAUDE.md, rules files) | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
+| 23 | ai-small-business | AI for a small shop: 3 safe uses | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
+| 24 | ai-meeting-notes | Meeting notes with AI, consent and privacy | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
+| 25 | ai-resume | CV with AI: truthful, per local format | READY all 9 (vi/en originals; 7 longs written natively from the originals, 7 Shorts adapted from en) |
 | 26 | free-vs-paid | Free vs paid AI: how to decide | to write |
 | 27 | ai-glossary | 12 AI words explained with one picture each | to write |
 | 28 | ai-bias-basics | Why AI answers differ by language and culture | to write |

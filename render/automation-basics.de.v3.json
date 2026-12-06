@@ -1,0 +1,213 @@
+{
+ "outro": {
+  "takeaway": "Drei Teile, ein Mensch prüft.",
+  "action": "Schreib eine Aufgabe als Satz auf.",
+  "next": "KI-Betrug"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 14",
+ "title": "Eine lästige Aufgabe sicher automatisieren",
+ "steps": [
+  "AUFGABE",
+  "TEILE",
+  "SICHER",
+  "FAZIT"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Lästige Aufgabe?",
+    "Nur 3 Teile."
+   ],
+   "say": "Eine lästige Aufgabe? Dafür brauchst du nur 3 Teile.",
+   "src": "https://docs.n8n.io/workflows/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "PRÜFEN",
+   "sub": "nicht nur laufen lassen",
+   "say": "Automatisiere sie, aber prüfe sie auch.",
+   "src": "https://docs.n8n.io/workflows/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Fang klein an: Jeden Montag neue Antworten in eine Tabelle kopieren.",
+   "sub": "Ein erfundenes Beispiel",
+   "src": "https://docs.n8n.io/workflows/",
+   "caption": "DIE AUFGABE",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "wann: jeden Montag"
+     },
+     {
+      "out": "tun: neue Zeilen kopieren ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "1+",
+   "label": "Auslöser, damit es allein läuft",
+   "sub": "Die offizielle Doku",
+   "say": "Jeder Workflow im Echtbetrieb braucht mindestens einen Auslöser.",
+   "src": "https://docs.n8n.io/workflows/components/nodes/"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 1,
+   "title": "3 TEILE",
+   "items": [
+    "Auslöser: startet es",
+    "Aktion: erledigt es",
+    "Kontrolle: was lief"
+   ],
+   "sub": "Teil 1",
+   "say": "Eins: Ein Auslöser startet den Ablauf.",
+   "src": "https://docs.n8n.io/workflows/components/nodes/"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 2,
+   "title": "3 TEILE",
+   "items": [
+    "Auslöser: startet es",
+    "Aktion: erledigt es",
+    "Kontrolle: was lief"
+   ],
+   "sub": "Teil 2",
+   "say": "Zwei: Eine Aktion erledigt die Arbeit.",
+   "src": "https://docs.n8n.io/workflows/components/nodes/"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Teste zuerst mit Fake-Daten, dann kostet ein Fehler nichts. Angepinnte Daten gelten nur beim Testen, der Echtlauf ignoriert sie.",
+   "sub": "Ein erfundenes Beispiel",
+   "src": "https://docs.n8n.io/data/data-pinning/",
+   "caption": "FAKE-DATEN",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Test: nur Fake-Zeilen"
+     },
+     {
+      "out": "echte Daten unberührt ✓"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 3,
+   "title": "3 TEILE",
+   "items": [
+    "Auslöser: startet es",
+    "Aktion: erledigt es",
+    "Kontrolle: was lief"
+   ],
+   "sub": "Teil 3",
+   "say": "Drei: Eine Kontrolle zeigt, was gelaufen ist.",
+   "src": "https://docs.n8n.io/workflows/executions/",
+   "layer": "expert"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "SENDEN, ZAHLEN, LÖSCHEN?",
+   "sub": "Erst einen Menschen fragen",
+   "say": "Und wenn etwas gesendet, bezahlt oder gelöscht wird? Frag erst einen Menschen.",
+   "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 3,
+   "title": "FAZIT",
+   "items": [
+    "Eine kleine Aufgabe",
+    "Auslöser, Aktion, Kontrolle",
+    "Risiko: Mensch gibt frei"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz: eine kleine Aufgabe, drei Teile, ein menschlicher Check.",
+   "src": "https://docs.n8n.io/workflows/"
+  },
+  {
+   "v": "next",
+   "step": 3,
+   "title": "PROBIER ES",
+   "hint": "Aufgabe als einen Satz notieren",
+   "sub": "Nächstes Mal: KI-Betrug",
+   "say": "Welche 3 Teile hat deine lästige Aufgabe? Probier es: Schreib sie heute als einen Satz auf.",
+   "src": "https://docs.n8n.io/workflows/"
+  }
+ ],
+ "format": "mini_project",
+ "value_types": [
+  "runnable_code",
+  "checklist",
+  "pitfalls"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als erfunden oder angenommen markierte Beispiele dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://docs.n8n.io/workflows/",
+   "verified": "2026-12-06",
+   "claim": "Ein Workflow ist eine Sammlung verbundener Knoten (Nodes), die einen Prozess automatisieren; er beginnt, wenn eine Trigger-Bedingung eintritt"
+  },
+  {
+   "url": "https://docs.n8n.io/glossary/",
+   "verified": "2026-12-06",
+   "claim": "Glossar: Eine Ausführung (Execution) ist ein einzelner Lauf; der Trigger-Knoten startet einen Workflow; Zugangsdaten (Credentials) sind gespeicherte Authentifizierungsdaten; angepinnte Daten werden in der Produktion ignoriert; manuelle und Produktionsausführung"
+  },
+  {
+   "url": "https://docs.n8n.io/workflows/executions/",
+   "verified": "2026-12-06",
+   "claim": "Zwei Ausführungsmodi (manuell, Produktion); Trigger per Zeitplan, Webhook und Polling; die Ausführungsliste zeigt Läufe je Workflow oder für alle Workflows"
+  },
+  {
+   "url": "https://docs.n8n.io/data/data-pinning/",
+   "verified": "2026-12-06",
+   "claim": "Daten-Pinning speichert die Ausgabe eines Knotens zur Wiederverwendung beim Entwickeln und schont externe Ressourcenlimits; in der Produktion nicht verfügbar; Testdaten lassen sich mit Code- oder Edit-Fields-Knoten bauen"
+  },
+  {
+   "url": "https://docs.n8n.io/flow-logic/error-handling/",
+   "verified": "2026-12-06",
+   "claim": "Ein Fehler-Workflow startet mit einem Error Trigger, ein Fehler-Workflow kann mehrere Workflows bedienen, Beispiel Benachrichtigungen; Knoten „Stop and Error“"
+  },
+  {
+   "url": "https://docs.n8n.io/workflows/components/nodes/",
+   "verified": "2026-12-06",
+   "claim": "Knoten sind die Bausteine; Trigger starten bei Ereignissen; jeder Produktions-Workflow braucht mindestens einen Trigger; Aktionen sind bestimmte Operationen; Einstellungen „Retry On Fail“ und „On Error“"
+  },
+  {
+   "url": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+   "verified": "2026-12-06",
+   "claim": "Menschliche Prüfung vor einem KI-Werkzeug: Der Workflow pausiert, die prüfende Person sieht die Aktion und genehmigt oder lehnt ab; passt zu nicht umkehrbaren Aktionen; mit Prüfung beginnen, Aufsicht mit wachsendem Vertrauen verringern"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

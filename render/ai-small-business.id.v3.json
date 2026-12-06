@@ -1,0 +1,204 @@
+{
+ "outro": {
+  "takeaway": "AI menyusun draf, kamu yang cek.",
+  "action": "Coba satu tugas aman hari ini.",
+  "next": "AI untuk toko"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 14",
+ "title": "AI menulis ulasan: boleh diposting?",
+ "steps": [
+  "JEBAKAN",
+  "ATURAN",
+  "3 TUGAS",
+  "RINGKAS"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI tulis 3 ulasan.",
+    "Boleh diposting?"
+   ],
+   "say": "AI menulis 3 ulasan. Boleh diposting?",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "TIDAK",
+   "sub": "jangan karang ulasan",
+   "say": "Tidak. Jangan pernah karang ulasan.",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Kamu minta AI membuat ulasan manis untuk tokomu. Langsung jadi, tapi tak ada pembeli yang menulisnya.",
+   "sub": "Contoh rekaan",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "caption": "JEBAKANNYA",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Buatkan ulasan manis untuk tokoku"
+     },
+     {
+      "out": "AI: selesai ✓ tapi bukan pembeli yang tulis"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "PALSU",
+   "label": "ulasan karangan kena aturan FTC",
+   "sub": "Termasuk yang ditulis AI",
+   "say": "Lembaga FTC Amerika Serikat punya aturan soal ulasan palsu. Pengumumannya menyebut ulasan palsu buatan AI.",
+   "src": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "AI BISA APA?",
+   "sub": "Tugas aman",
+   "say": "Jadi AI bisa bantu apa? Tiga tugas aman.",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 TUGAS",
+   "items": [
+    "Draf balasan chat",
+    "Rangkum masukan asli",
+    "Rencanakan postingan"
+   ],
+   "sub": "Tugas 1",
+   "say": "Satu: buat draf balasan chat, lalu kamu cek dan kirim.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 TUGAS",
+   "items": [
+    "Draf balasan chat",
+    "Rangkum masukan asli",
+    "Rencanakan postingan"
+   ],
+   "sub": "Tugas 2",
+   "say": "Dua: rangkum masukan pembeli asli, nama dihapus.",
+   "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Tips: beri faktamu dan suruh jangan tambah klaim lain.",
+   "sub": "Ilustrasi",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "TIPSNYA",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Pakai fakta ini saja. Jangan tambah."
+     },
+     {
+      "out": "AI: deskripsi, tanpa janji ekstra ✓"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 TUGAS",
+   "items": [
+    "Draf balasan chat",
+    "Rangkum masukan asli",
+    "Rencanakan postingan"
+   ],
+   "sub": "Tugas 3",
+   "say": "Tiga: rencanakan postingan, harga kamu yang tentukan.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Draf, kamu cek",
+    "Pakai teks asli saja",
+    "Jangan karang ulasan"
+   ],
+   "sub": "Ringkasan",
+   "say": "Singkatnya: AI menyusun draf, kamu cek, jangan karang ulasan.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Coba satu tugas pada satu produk",
+   "sub": "Berikutnya: AI untuk toko",
+   "say": "Jadi, ulasan buatan AI boleh diposting? Tidak. Coba satu tugas aman hari ini.",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  }
+ ],
+ "format": "qa",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "checklist",
+  "analysis"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Contoh yang ditandai rekaan atau asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+   "verified": "2026-12-06",
+   "claim": "Tanya jawab FTC soal aturan ulasan dan testimoni konsumen: siapa pun yang menulis, membuat, atau menjual ulasan palsu bisa bertanggung jawab; tak ada larangan menyeluruh untuk avatar buatan AI, tetapi testimoni palsu tetap dilarang"
+  },
+  {
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "verified": "2026-12-06",
+   "claim": "Siaran pers FTC soal aturan akhir pelarangan ulasan palsu: bertujuan mencegah ulasan palsu buatan AI; melarang membuat atau menjual ulasan palsu, membayar demi sentimen, dan ulasan orang dalam tanpa pengungkapan"
+  },
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business",
+   "verified": "2026-12-06",
+   "claim": "Panduan FTC melindungi informasi pribadi: lima prinsip; kalau tak ada kebutuhan bisnis yang sah atas informasi pribadi yang sensitif, jangan menyimpannya"
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/14328491",
+   "verified": "2026-12-06",
+   "claim": "Bantuan YouTube soal konten yang diubah atau sintetis: ungkapkan konten realistis yang membuat orang nyata tampak mengatakan atau melakukan sesuatu, mengubah tempat nyata, atau menampilkan adegan realistis yang tak terjadi; tak perlu untuk ide, naskah, judul, gambar mini"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Panduan mengurangi halusinasi: teknik ini mengurangi halusinasi secara signifikan tapi tidak menghapusnya, jadi selalu validasi informasi penting; izinkan 'tidak tahu', kutipan langsung, tarik klaim tanpa dukungan, jalankan beberapa kali lalu bandingkan"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}

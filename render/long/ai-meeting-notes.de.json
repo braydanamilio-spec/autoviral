@@ -1,0 +1,705 @@
+{
+ "outro": {
+  "takeaway": "Erst fragen, klar prompten, prüfen, mit Bedacht teilen.",
+  "action": "Schreib deinen Eröffnungssatz fürs nächste Meeting.",
+  "next": "Das richtige KI-Modell wählen"
+ },
+ "lang": "de",
+ "tts": "auto",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "LANG 14",
+ "title": "KI-Meeting-Notizen: fragen, prompten, prüfen, teilen",
+ "thumb": {
+  "line1": "KI HÖRT ZU:",
+  "line2": "HAST DU GEFRAGT?",
+  "badge": "?",
+  "tag": "MEETING-NOTIZEN"
+ },
+ "chapters": [
+  {
+   "title": "Einstieg",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Wer hat der KI erlaubt, mitzuhören? Nimm das nie einfach an. KI-Notizen helfen enorm, aber nur, wenn du vorher fragst, klar formulierst und das Ergebnis prüfst. Hier die Routine in vier Schritten.",
+     "lines": [
+      "WER HAT ERLAUBT,",
+      "DASS KI MITHÖRT?"
+     ],
+     "tag": "KI-MEETING-NOTIZEN",
+     "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+    },
+    {
+     "v": "compare",
+     "say": "Die meisten starten die Aufnahme, hoffen aufs Beste und leiten weiter, was die KI geschrieben hat. Besser: die Notizen als Entwurf sehen, der vorher Zustimmung braucht und hinterher eine Prüfung.",
+     "title": "ZWEI GEWOHNHEITEN",
+     "left": {
+      "title": "Aufnehmen und hoffen",
+      "items": [
+       "Aufnahme starten",
+       "Hoffen, dass es passt",
+       "Notizen weiterleiten"
+      ]
+     },
+     "right": {
+      "title": "Fragen, dann prüfen",
+      "items": [
+       "Zuerst fragen",
+       "Als Entwurf behandeln",
+       "Prüfen, dann senden"
+      ]
+     },
+     "beats": [
+      "hoffen",
+      "Entwurf"
+     ],
+     "bad_left": true,
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Die Routine hat vier Schritte. Frag alle, bevor die KI zuhört. Gib Tagesordnung, Beschlüsse, Zuständige und Fristen in den Prompt. Gleiche Namen und Zahlen mit dem Transkript ab. Teile nur, womit die Teilnehmenden einverstanden waren.",
+     "title": "4 SCHRITTE",
+     "items": [
+      "Zuerst alle fragen",
+      "Prompt mit allen Angaben",
+      "Transkript prüfen",
+      "Nur Vereinbartes teilen"
+     ],
+     "beats": [
+      "Tagesordnung",
+      "Transkript",
+      "Teile"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    }
+   ]
+  },
+  {
+   "title": "Zuerst fragen",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Schritt eins: frag, bevor die KI zuhört. Sag, dass aufgenommen und transkribiert wird, und warum. Warte auf eine Antwort. Schweigen in voller Runde ist kein klares Ja.",
+     "tag": "SCHRITT 1: ZUERST FRAGEN",
+     "text": "Sag es ihnen. Warte auf ein Ja.",
+     "beats": [
+      "transkribiert",
+      "Schweigen"
+     ],
+     "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+    },
+    {
+     "v": "stat",
+     "say": "Warum ist das wichtig? In den USA verlangt das Bundesrecht die Zustimmung von mindestens einer Partei. Laut einem Leitfaden zur Pressefreiheit verlangen aber etwa 11 Bundesstaaten im Kern die Zustimmung aller.",
+     "value": "ETWA 11",
+     "label": "US-Staaten, die meist alle Parteien verlangen",
+     "beats": [
+      "Bundesrecht",
+      "11 Bundesstaaten"
+     ],
+     "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+    },
+    {
+     "v": "flow",
+     "say": "Meetings überschreiten Grenzen. Leute wählen sich aus verschiedenen Staaten und Ländern ein. Ein Rechtsleitfaden rät: Im Zweifel nimm die strengere Regel an, und Gerichte sind sich uneins, welches Recht gilt.",
+     "title": "RECHT HÄNGT VOM ORT AB",
+     "nodes": [
+      "Teilnehmende von überall",
+      "Regeln können abweichen",
+      "Der strengeren folgen"
+     ],
+     "caption": "Gesetze unterscheiden sich je nach Ort. Keine Rechtsberatung",
+     "beats": [
+      "Staaten",
+      "strengere"
+     ],
+     "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+    },
+    {
+     "v": "compare",
+     "say": "Vergleiche zwei Anfänge. Die KI ohne ein Wort zu starten lässt die Leute raten. Eine kurze Zeile in der Einladung und eine zu Beginn lässt alle Ja oder Nein sagen.",
+     "title": "ZWEI ERÖFFNUNGEN",
+     "left": {
+      "title": "Stiller Start",
+      "items": [
+       "KI schaltet sich leise zu",
+       "Niemand weiß Bescheid",
+       "Manche erfahren es später"
+      ]
+     },
+     "right": {
+      "title": "Klarer Start",
+      "items": [
+       "Eine Zeile in der Einladung",
+       "Laut aussprechen",
+       "Einwände zulassen"
+      ]
+     },
+     "beats": [
+      "raten",
+      "Einladung"
+     ],
+     "bad_left": true,
+     "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+    },
+    {
+     "v": "terminal",
+     "say": "Dieser Satz passt zum Sagen. Ich möchte heute einen KI-Notizassistenten nutzen. Er nimmt das Gespräch auf und transkribiert es, und ich teile die Notizen mit euch. Hat jemand Einwände?",
+     "title": "EIN BEISPIELSATZ",
+     "nodes": [
+      "Sagen, dass KI läuft",
+      "Sagen, was sie aufnimmt",
+      "Nach Einwänden fragen"
+     ],
+     "caption": "Die Formulierung ist unser Vorschlag",
+     "beats": [
+      "Einwände",
+      "transkribiert"
+     ],
+     "term": {
+      "title": "Beispiel",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Ich möchte heute einen KI-Notizassistenten nutzen."
+       },
+       {
+        "out": "Er nimmt das Gespräch auf und transkribiert es."
+       },
+       {
+        "out": "Ich teile die Notizen. Hat jemand Einwände?"
+       }
+      ]
+     },
+     "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+    },
+    {
+     "v": "points",
+     "say": "Sagt jemand nein, respektiere es. Schalte das Werkzeug aus und schreib von Hand mit. Setze die Person nicht unter Druck. Verlangt eine Regel die Zustimmung aller, beendet ein Nein die Aufnahme. Bist du unsicher, frag die Rechts- oder Personalabteilung.",
+     "title": "WENN JEMAND NEIN SAGT",
+     "items": [
+      "Aufnahme stoppen",
+      "Von Hand mitschreiben",
+      "Niemanden unter Druck setzen",
+      "Unsicher? Recht oder HR fragen"
+     ],
+     "beats": [
+      "nein",
+      "Hand",
+      "Rechts"
+     ],
+     "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+    }
+   ]
+  },
+  {
+   "title": "Den Prompt schreiben",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Schritt zwei: der Prompt. Der Leitfaden von Anthropic schlägt einen Test vor: Zeig ihn jemandem mit wenig Kontext. Wäre er verwirrt, ist es die KI auch.",
+     "tag": "SCHRITT 2: DER PROMPT",
+     "text": "Würde ein neuer Kollege das verstehen?",
+     "beats": [
+      "Kontext",
+      "verwirrt"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "points",
+     "say": "Gib vier Dinge mit. Die Tagesordnung, damit die Themen benannt sind. Beschlüsse, also was vereinbart wurde. Zuständige, wer was erledigt. Und Fristen, bis wann.",
+     "title": "WAS HINEINKOMMT",
+     "items": [
+      "Tagesordnung: die Themen",
+      "Beschlüsse: was vereinbart ist",
+      "Zuständige: wer was tut",
+      "Fristen: bis wann"
+     ],
+     "beats": [
+      "Tagesordnung",
+      "Fristen"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "terminal",
+     "say": "Hier ein Prompt zum Kopieren. Erst die Tagesordnung. Dann Beschlüsse und Aufgaben mit Zuständigem und Termin. Und sie soll nicht genannt schreiben, wenn es niemand gesagt hat.",
+     "title": "EIN PROMPT ZUM KOPIEREN",
+     "nodes": [
+      "Tagesordnung zuerst",
+      "Aufgaben mit Zuständigem, Termin",
+      "Nicht genannt"
+     ],
+     "caption": "Kopieren, dann anpassen",
+     "beats": [
+      "Tagesordnung",
+      "nicht genannt"
+     ],
+     "term": {
+      "title": "Beispiel",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Tagesordnung: Budget, Starttermin, Einstellungen."
+       },
+       {
+        "out": "Liste: 1) Beschlüsse 2) Aufgaben mit Zuständigem und Frist."
+       },
+       {
+        "out": "Zitiere die Zeile, die jeden Punkt belegt."
+       },
+       {
+        "out": "Wurde Zuständiger oder Datum nicht gesagt, schreibe: nicht genannt."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Auch Struktur hilft. Setze das Transkript oben in den Prompt und deine Frage darunter. Packe jeden Teil in ein eigenes Tag, damit die KI Transkript und Anweisungen nicht verwechselt.",
+     "title": "PROMPT-AUFBAU",
+     "nodes": [
+      "Transkript in Tags, oben",
+      "Tagesordnung und Regeln darunter",
+      "Frage zuletzt"
+     ],
+     "caption": "Ein Tag pro Teil",
+     "beats": [
+      "oben",
+      "Tag"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "Vergleiche eine vage mit einer klaren Bitte. Fass das Meeting zusammen liefert eine lose Zusammenfassung. Ein klarer Prompt nennt Tagesordnung, Format und die Regel für fehlende Angaben.",
+     "title": "VAGE ODER KLAR",
+     "left": {
+      "title": "Vage Bitte",
+      "items": [
+       "Fass das zusammen",
+       "Keine Tagesordnung",
+       "Rät die Lücken"
+      ]
+     },
+     "right": {
+      "title": "Klare Bitte",
+      "items": [
+       "Tagesordnung genannt",
+       "Format vorgegeben",
+       "Lücken: nicht genannt"
+      ]
+     },
+     "beats": [
+      "vage",
+      "Format"
+     ],
+     "bad_left": true,
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "quote",
+     "say": "Erlaube ihr, zu sagen, dass sie etwas nicht weiß. Laut dem Leitfaden von Anthropic kann ein erlaubtes Ich weiß es nicht falsche Angaben drastisch senken. Eine fehlende Frist soll also nicht genannt lauten, nicht geraten sein.",
+     "tag": "NICHT GENANNT ERLAUBEN",
+     "text": "Fehlt etwas? Schreibe: nicht genannt.",
+     "beats": [
+      "erlaubtes",
+      "geraten"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Prüfen",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Schritt drei: gleiche die Notizen mit dem Transkript ab. Die KI kann einen Namen falsch verstehen, ein Datum verschieben oder eine Aufgabe der falschen Person geben. Das sind kleine Fehler, und genau die rutschen durch.",
+     "tag": "SCHRITT 3: PRÜFEN",
+     "text": "Gleicher Name. Gleiche Zahl. Gleiches Datum.",
+     "beats": [
+      "Namen",
+      "falschen Person"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Ein erfundenes Beispiel. Die Notizen sagen: Minh ist für den Bericht zuständig, fällig Freitag, das Budget ist genehmigt. Im Transkript steht: Minh Anh, kein Datum, das Budget wurde nur besprochen. Drei kleine Fehler.",
+     "title": "ERFUNDENE VERANSCHAULICHUNG",
+     "left": {
+      "title": "Notizen sagen",
+      "items": [
+       "Minh ist zuständig",
+       "Fällig Freitag",
+       "Budget genehmigt"
+      ]
+     },
+     "right": {
+      "title": "Transkript sagt",
+      "items": [
+       "Minh Anh ist zuständig",
+       "Kein Datum genannt",
+       "Budget nur besprochen"
+      ]
+     },
+     "beats": [
+      "Minh Anh",
+      "Freitag"
+     ],
+     "bad_left": true,
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Eine schnelle Methode. Such zu jeder Aufgabe im Transkript die Zeile dahinter. Gefunden: behalten. Nicht gefunden: korrigieren oder streichen. Der Leitfaden von Anthropic beschreibt dieselbe Idee: ein stützendes Zitat finden oder die Aussage zurückziehen.",
+     "title": "SO PRÜFST DU",
+     "nodes": [
+      "Eine Aufgabe wählen",
+      "Im Transkript suchen",
+      "Gefunden? Behalten. Sonst ändern"
+     ],
+     "caption": "Keine Zeile dahinter, kein Punkt",
+     "beats": [
+      "Zeile",
+      "zurückziehen"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "Du kannst die KI mithelfen lassen. Füge die Notizen ein, bitte um die Transkriptzeile zu jeder Aufgabe und lass sie markieren, was sie nicht findet. Dann öffne die Zeilen trotzdem selbst.",
+     "title": "KI HILFT BEIM PRÜFEN",
+     "nodes": [
+      "Jede Zeile zitieren",
+      "Lücken markieren",
+      "Selbst öffnen"
+     ],
+     "caption": "KI hilft, du entscheidest",
+     "beats": [
+      "Transkriptzeile",
+      "markieren"
+     ],
+     "term": {
+      "title": "Beispiel",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Zitiere zu jeder Aufgabe die Transkriptzeile."
+       },
+       {
+        "out": "Markiere jede Aufgabe, zu der du keine Zeile findest."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Prüfe dort, wo Fehler wehtun: Namen von Personen und Firmen, Zahlen und Beträge, Daten und Fristen und wer wofür zuständig ist.",
+     "title": "WAS DU PRÜFST",
+     "items": [
+      "Namen von Personen, Firmen",
+      "Zahlen und Beträge",
+      "Daten und Fristen",
+      "Wer wofür zuständig ist"
+     ],
+     "beats": [
+      "Namen",
+      "Beträge",
+      "Fristen"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "Auch der beste Prompt beseitigt das Risiko nicht. Laut Leitfaden von Anthropic verringern diese Techniken Halluzinationen deutlich, beseitigen sie aber nicht, also prüfe kritische Angaben immer.",
+     "value": "PRÜFEN",
+     "label": "kritische Angaben, auch bei gutem Prompt",
+     "beats": [
+      "Risiko",
+      "beseitigen"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Teilen",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Schritt vier: teile nur, womit die Teilnehmenden einverstanden waren. Sie haben Notizen zugestimmt, nicht allem, was sie gesagt haben. Ein Witz, eine Gesundheitsangabe oder ein Nebengespräch gehört vielleicht nicht in die Zusammenfassung.",
+     "tag": "SCHRITT 4: TEILEN",
+     "text": "Nur Vereinbartes. Nicht alles Gesagte.",
+     "beats": [
+      "Teilnehmenden",
+      "Gesundheitsangabe"
+     ],
+     "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+    },
+    {
+     "v": "points",
+     "say": "Lies den Entwurf vor dem Senden auf vier Dinge. Was nur unter uns gesagt wurde. Persönliche Angaben über Menschen. Was ein Kunde oder Partner dir im Vertrauen mitgeteilt hat. Und jeden Punkt, der als nicht genannt markiert ist. Du bist die Redaktion.",
+     "title": "VOR DEM SENDEN LESEN",
+     "items": [
+      "Nur unter uns Gesagtes",
+      "Persönliche Angaben",
+      "Im Vertrauen Mitgeteiltes",
+      "Punkte: nicht genannt"
+     ],
+     "beats": [
+      "unter uns",
+      "Redaktion"
+     ],
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+    },
+    {
+     "v": "compare",
+     "say": "Vergleiche, was nach außen geht. Das volle Transkript enthält alles, auch Nebengespräche und Fehler. Die geprüfte Zusammenfassung enthält Beschlüsse, Zuständige und Fristen, deren Teilen die Gruppe wollte.",
+     "title": "WAS RAUSGEHT",
+     "left": {
+      "title": "Volles Transkript",
+      "items": [
+       "Mit Nebengesprächen",
+       "Rohe KI-Fehler",
+       "Namen aller"
+      ]
+     },
+     "right": {
+      "title": "Geprüfte Zusammenfassung",
+      "items": [
+       "Nur Beschlüsse",
+       "Zuständige und Termine",
+       "Von Menschen geprüft"
+      ]
+     },
+     "beats": [
+      "Nebengespräche",
+      "Beschlüsse"
+     ],
+     "bad_left": true,
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Ein sicherer Versandweg. Entwurf schreiben lassen. Mit dem Transkript abgleichen. Die Teilnehmenden bei Heiklem um Bestätigung bitten. Dann nur an die Teilnehmenden senden.",
+     "title": "SICHER SENDEN",
+     "nodes": [
+      "Entwurf und Prüfung",
+      "Heikles bestätigen lassen",
+      "Nur an Teilnehmende"
+     ],
+     "caption": "Richtige Leute, richtiger Inhalt",
+     "beats": [
+      "Bestätigung",
+      "Teilnehmenden"
+     ],
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+    }
+   ]
+  },
+  {
+   "title": "Tiefer eintauchen",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Jetzt die Expertenebene, für Arbeitsmeetings. Zwei weitere Fragen: Hat dein Arbeitgeber das Werkzeug freigegeben, und was passiert danach mit der Aufnahme?",
+     "lines": [
+      "ARBEITSMEETINGS:",
+      "TIEFER GRABEN"
+     ],
+     "tag": "EXPERTEN-EBENE",
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Viele Arbeitgeber regeln das. Die Leitlinie des Bundesstaats Georgia verlangt eine vorherige Genehmigung für generative KI-Werkzeuge im regelmäßigen Einsatz und nennt nicht genehmigte Nutzung streng verboten. KI-Notizwerkzeuge sind in den Videomeetings des Staates untersagt. Das ist ein Beispiel, keine Regel für überall.",
+     "title": "FREIGEGEBEN ODER NICHT",
+     "left": {
+      "title": "Freigegebenes Werkzeug",
+      "items": [
+       "Arbeitgeber hat es erlaubt",
+       "Regeln sind bekannt",
+       "Datenbedingungen geprüft"
+      ]
+     },
+     "right": {
+      "title": "Nicht freigegeben",
+      "items": [
+       "Niemand hat es geprüft",
+       "Regeln unbekannt",
+       "Nichts für Vertrauliches"
+      ]
+     },
+     "beats": [
+      "Georgia",
+      "verboten"
+     ],
+     "bad_left": true,
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Halte vertrauliche Meetings also aus Werkzeugen heraus, die dein Arbeitgeber nicht freigegeben hat. Dazu zählen Rechts- und Personalthemen, Interna von Kunden und unveröffentlichte Pläne. Bist du unsicher, frag zuerst die IT oder die Sicherheit.",
+     "title": "VERTRAULICHE MEETINGS",
+     "items": [
+      "Rechts- und Personalthemen",
+      "Interna von Kunden",
+      "Unveröffentlichte Pläne",
+      "Unsicher? IT oder Sicherheit fragen"
+     ],
+     "beats": [
+      "vertrauliche",
+      "Sicherheit"
+     ],
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Aufnahmen können auch zu Akten werden. Die Leitlinie von Georgia sagt staatlichen Stellen: Einmal erstellt, sind Aufzeichnungen und Transkripte öffentliche Akten mit Aufbewahrungsfristen. Wisse, was dein Arbeitgeber mit deinen macht.",
+     "value": "AKTEN",
+     "label": "Aufnahmen und Transkripte müssen womöglich aufbewahrt werden",
+     "beats": [
+      "öffentliche Akten",
+      "Aufbewahrungsfristen"
+     ],
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Diese Fragen stellst du zu jedem Werkzeug. Wo liegt das Audio? Wie lange? Wird damit ein Modell trainiert? Und kannst du es löschen?",
+     "title": "FRAG ZU JEDEM WERKZEUG",
+     "nodes": [
+      "Wo wird es gespeichert?",
+      "Wie lange?",
+      "Training? Löschbar?"
+     ],
+     "caption": "Lies die Bedingungen vor der Nutzung",
+     "beats": [
+      "Audio",
+      "trainiert"
+     ],
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Ehrliche Grenzen. Das ist keine Rechtsberatung, und Gesetze unterscheiden sich je nach Ort. Regeln zu Beschäftigten, Gesundheit oder Kunden können strenger sein. Und eine KI-Zusammenfassung ergänzt das menschliche Urteil, sie ersetzt es nicht.",
+     "title": "EHRLICHE GRENZEN",
+     "items": [
+      "Keine Rechtsberatung",
+      "Gesetze je nach Ort",
+      "Strengere Regeln möglich",
+      "KI ergänzt, ersetzt nicht"
+     ],
+     "beats": [
+      "Rechtsberatung",
+      "ersetzt"
+     ],
+     "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Fazit",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Zum Schluss. Frag alle, bevor die KI zuhört. Gib Tagesordnung, Beschlüsse, Zuständige und Fristen in den Prompt. Gleiche Namen und Zahlen mit dem Transkript ab. Teile nur, womit die Teilnehmenden einverstanden waren.",
+     "title": "FAZIT",
+     "items": [
+      "Zuerst alle fragen",
+      "Tagesordnung, Zuständige, Fristen",
+      "Transkript prüfen",
+      "Nur Vereinbartes teilen"
+     ],
+     "beats": [
+      "Frag alle",
+      "Teilnehmenden"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Denk in Vorher, Währenddessen und Nachher. Vorher: fragen und prüfen, ob das Werkzeug freigegeben ist. Währenddessen: es laut sagen. Nachher: prüfen, dann teilen.",
+     "title": "VORHER, WÄHREND, NACHHER",
+     "nodes": [
+      "Vorher: fragen, Freigabe prüfen",
+      "Währenddessen: laut sagen",
+      "Nachher: prüfen, dann teilen"
+     ],
+     "caption": "Vertraulich: nur freigegebene Werkzeuge",
+     "beats": [
+      "Vorher",
+      "Nachher"
+     ],
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+    },
+    {
+     "v": "points",
+     "say": "Wer hat der KI also erlaubt, mitzuhören? Jetzt lautet die Antwort: alle, und du hast es geprüft. Probier es vor deinem nächsten Meeting: Schreib deinen Eröffnungssatz und speichere den Prompt.",
+     "title": "PROBIER ES JETZT",
+     "items": [
+      "Eröffnungssatz schreiben",
+      "Prompt speichern",
+      "Freigegebenes Werkzeug wählen",
+      "Notizen vor dem Senden prüfen"
+     ],
+     "beats": [
+      "erlaubt",
+      "alle"
+     ],
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+    }
+   ]
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "decision_framework",
+  "checklist",
+  "comparison_table",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als erfunden oder angenommen markierte Beispiele und Zahlen dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://www.law.cornell.edu/uscode/text/18/2511",
+   "verified": "2026-12-06",
+   "claim": "US-Bundesgesetz 18 U.S.C. 2511(2)(d): Abhören ist nicht unrechtmäßig, wenn die Person selbst beteiligt ist oder eine Partei vorab zugestimmt hat, außer zu einem kriminellen oder deliktischen Zweck"
+  },
+  {
+   "url": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+   "verified": "2026-12-06",
+   "claim": "Aufnahmeleitfaden des Reporters Committee: Bundesrecht verlangt die Zustimmung mindestens einer Partei; etwa 11 Bundesstaaten verlangen im Kern die Zustimmung aller; bei Gesprächen über Staatsgrenzen im Zweifel das strengere Recht annehmen; Gerichte sind uneins, welches Recht gilt"
+  },
+  {
+   "url": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+   "verified": "2026-12-06",
+   "claim": "Leitlinie des Bundesstaats Georgia für staatliche Organisationen: generative KI-Werkzeuge für den regelmäßigen Einsatz brauchen vorherige Genehmigung, KI-Notizwerkzeuge sind in staatlichen Videomeetings verboten, Aufnahmen und Transkripte werden zu öffentlichen Akten mit Aufbewahrungsregeln, KI ergänzt nur das menschliche Urteil"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "Prompting-Best-Practices: Kollegentest mit wenig Kontext, lange Dokumente nach oben, getrennte Tags je Teil, zuerst zitieren"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Leitfaden zum Verringern von Halluzinationen: Die Techniken verringern Halluzinationen deutlich, beseitigen sie aber nicht, also kritische Angaben immer prüfen; „Ich weiß nicht“ erlauben, wörtliche Zitate, unbelegte Aussagen zurückziehen, mehrfach ausführen und vergleichen"
+  }
+ ],
+ "native_review": false
+}

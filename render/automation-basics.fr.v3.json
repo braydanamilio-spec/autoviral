@@ -1,0 +1,208 @@
+{
+ "outro": {
+  "takeaway": "Une tâche, trois parties, un contrôle humain.",
+  "action": "Écrivez une tâche en une phrase.",
+  "next": "Les arnaques créées par IA"
+ },
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉPISODE 14",
+ "title": "Automatisez une tâche ennuyeuse, sans risque",
+ "steps": [
+  "TÂCHE",
+  "PARTIES",
+  "SÛR",
+  "RÉCAP"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Une tâche ennuyeuse ?",
+    "3 parties seulement."
+   ],
+   "say": "Une tâche ennuyeuse ? Seulement 3 parties.",
+   "src": "https://docs.n8n.io/workflows/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "VÉRIFIEZ",
+   "sub": "pas seulement lancer",
+   "say": "Automatisez-la, puis vérifiez-la.",
+   "src": "https://docs.n8n.io/workflows/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Commencez petit. Chaque lundi, copier les nouvelles réponses dans une feuille.",
+   "sub": "Un exemple inventé",
+   "src": "https://docs.n8n.io/workflows/",
+   "caption": "LA TÂCHE",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "quand : chaque lundi"
+     },
+     {
+      "out": "faire : copier les lignes ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "1+",
+   "label": "déclencheur pour tourner seul",
+   "sub": "La doc officielle",
+   "say": "Tout workflow en production exige au moins un déclencheur.",
+   "src": "https://docs.n8n.io/workflows/components/nodes/"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 1,
+   "title": "3 PARTIES",
+   "items": [
+    "Déclencheur : ce qui lance",
+    "Action : ce qu'elle fait",
+    "Contrôle : ce qui s'est passé"
+   ],
+   "sub": "Partie 1",
+   "say": "Un : un déclencheur la lance.",
+   "src": "https://docs.n8n.io/workflows/components/nodes/"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 2,
+   "title": "3 PARTIES",
+   "items": [
+    "Déclencheur : ce qui lance",
+    "Action : ce qu'elle fait",
+    "Contrôle : ce qui s'est passé"
+   ],
+   "sub": "Partie 2",
+   "say": "Deux : une action fait le travail.",
+   "src": "https://docs.n8n.io/workflows/components/nodes/"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Testez d'abord sur de fausses données : une erreur ne coûte rien. Le réel ignore les données épinglées.",
+   "sub": "Un exemple inventé",
+   "src": "https://docs.n8n.io/data/data-pinning/",
+   "caption": "FAUSSES DONNÉES",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "test : fausses lignes seulement"
+     },
+     {
+      "out": "données réelles intactes ✓"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 3,
+   "title": "3 PARTIES",
+   "items": [
+    "Déclencheur : ce qui lance",
+    "Action : ce qu'elle fait",
+    "Contrôle : ce qui s'est passé"
+   ],
+   "sub": "Partie 3",
+   "say": "Trois : un contrôle dit ce qui a tourné.",
+   "src": "https://docs.n8n.io/workflows/executions/",
+   "layer": "expert"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "ENVOYER OU SUPPRIMER ?",
+   "sub": "Demandez d'abord à une personne",
+   "say": "Et envoyer, dépenser ou supprimer ? Demandez d'abord à une personne.",
+   "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 3,
+   "title": "RÉCAP",
+   "items": [
+    "Une petite tâche",
+    "Déclencheur, action, contrôle",
+    "Un humain valide"
+   ],
+   "sub": "Récap",
+   "say": "En bref : une petite tâche, trois parties, une validation humaine.",
+   "src": "https://docs.n8n.io/workflows/"
+  },
+  {
+   "v": "next",
+   "step": 3,
+   "title": "À ESSAYER",
+   "hint": "Écrivez une tâche en une phrase",
+   "sub": "Prochaine vidéo : les arnaques créées par IA",
+   "say": "Alors, cette tâche ennuyeuse, quelles sont ses trois parties ? Essayez : écrivez-la en une phrase.",
+   "src": "https://docs.n8n.io/workflows/"
+  }
+ ],
+ "format": "mini_project",
+ "value_types": [
+  "runnable_code",
+  "checklist",
+  "pitfalls"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://docs.n8n.io/workflows/",
+   "verified": "2026-12-06",
+   "claim": "Un workflow est un ensemble de nœuds reliés pour automatiser un processus ; il démarre quand une condition de déclenchement se produit"
+  },
+  {
+   "url": "https://docs.n8n.io/glossary/",
+   "verified": "2026-12-06",
+   "claim": "Glossaire : une exécution est un seul passage ; le nœud déclencheur lance un workflow ; un identifiant est un ensemble de données d'authentification enregistrées ; les données épinglées sont ignorées en production ; exécution manuelle ou de production"
+  },
+  {
+   "url": "https://docs.n8n.io/workflows/executions/",
+   "verified": "2026-12-06",
+   "claim": "Deux modes d'exécution (manuel, production) ; déclencheurs par calendrier, webhook et interrogation ; liste des exécutions par workflow ou pour tous"
+  },
+  {
+   "url": "https://docs.n8n.io/data/data-pinning/",
+   "verified": "2026-12-06",
+   "claim": "L'épinglage de données enregistre la sortie d'un nœud pour la réutiliser pendant le développement et évite d'épuiser les limites de ressources externes ; indisponible en production ; données fictives possibles avec les nœuds Code ou Edit Fields"
+  },
+  {
+   "url": "https://docs.n8n.io/flow-logic/error-handling/",
+   "verified": "2026-12-06",
+   "claim": "Un error workflow démarre avec un Error Trigger, un seul peut servir plusieurs workflows, exemples d'alertes ; nœud Stop and Error"
+  },
+  {
+   "url": "https://docs.n8n.io/workflows/components/nodes/",
+   "verified": "2026-12-06",
+   "claim": "Les nœuds sont les briques ; les déclencheurs démarrent sur des événements ; tout workflow en production a besoin d'au moins un déclencheur ; les actions sont des opérations précises ; réglages Retry On Fail et On Error"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

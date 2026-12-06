@@ -1,0 +1,222 @@
+{
+ "outro": {
+  "takeaway": "Demandez avant que l'IA n'écoute.",
+  "action": "Écrivez votre phrase d'ouverture dès maintenant.",
+  "next": "Choisir un modèle"
+ },
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉPISODE 14",
+ "title": "L'IA dans votre réunion : qui a accepté ?",
+ "steps": [
+  "ÉCOUTE",
+  "DEMANDER",
+  "VÉRIFIER",
+  "PARTAGER"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "QUI A ACCEPTÉ",
+    "LES NOTES PAR IA ?"
+   ],
+   "say": "Qui a accepté les notes par IA ? Ne présumez jamais.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "DEMANDEZ",
+   "sub": "puis laissez l'IA écouter",
+   "say": "Demandez avant que l'IA n'écoute.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Dites-le au début : je voudrais des notes par IA. Quelqu'un s'y oppose-t-il ?",
+   "sub": "Notre formulation suggérée",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+   "caption": "DITES-LE À VOIX HAUTE",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Je voudrais des notes par IA."
+     },
+     {
+      "out": "Quelqu'un s'y oppose-t-il ? ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "ENVIRON 11",
+   "label": "États américains exigeant l'accord de tous",
+   "sub": "Les lois varient, pas un avis juridique",
+   "say": "Aux États-Unis, environ 11 États exigent l'accord de tous. Les lois varient selon les lieux.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "L'IA PARLE POUR EUX ?",
+   "sub": "Non, ils doivent dire oui",
+   "say": "L'IA parle pour eux ? Non. Dans le doute, la règle la plus stricte.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "4 ÉTAPES",
+   "items": [
+    "Demander à tous d'abord",
+    "Responsables et dates",
+    "Vérifier la transcription",
+    "Partager seulement l'accord"
+   ],
+   "sub": "Étape 1",
+   "say": "Un : demandez d'abord à tous.",
+   "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "4 ÉTAPES",
+   "items": [
+    "Demander à tous d'abord",
+    "Responsables et dates",
+    "Vérifier la transcription",
+    "Partager seulement l'accord"
+   ],
+   "sub": "Étape 2",
+   "say": "Deux : nommez responsables et dates.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Trois : vérifiez. Cas inventé : les notes disent vendredi, la transcription, aucune date.",
+   "sub": "Un exemple inventé",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "MAUVAISE DATE",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Notes : pour vendredi"
+     },
+     {
+      "out": "Transcription : aucune date ✗"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "4 ÉTAPES",
+   "items": [
+    "Demander à tous d'abord",
+    "Responsables et dates",
+    "Vérifier la transcription",
+    "Partager seulement l'accord"
+   ],
+   "sub": "Étape 3",
+   "say": "Trois : vérifiez la transcription.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 4,
+   "title": "4 ÉTAPES",
+   "items": [
+    "Demander à tous d'abord",
+    "Responsables et dates",
+    "Vérifier la transcription",
+    "Partager seulement l'accord"
+   ],
+   "sub": "Étape 4",
+   "say": "Quatre : partagez seulement l'accord.",
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RÉCAP",
+   "items": [
+    "Demander d'abord",
+    "Une consigne claire",
+    "Vérifier",
+    "Partager avec soin"
+   ],
+   "sub": "Récap",
+   "say": "En bref : demander, rédiger, vérifier, partager.",
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "À ESSAYER",
+   "hint": "Écrivez votre phrase d'ouverture",
+   "sub": "Prochaine vidéo : choisir un modèle",
+   "say": "Alors, qui a accepté que l'IA écoute ? Essayez : demandez d'abord, à votre prochaine réunion.",
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "runnable_code",
+  "checklist",
+  "pitfalls"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://www.law.cornell.edu/uscode/text/18/2511",
+   "verified": "2026-12-06",
+   "claim": "Loi fédérale américaine, 18 U.S.C. 2511(2)(d) : l'interception n'est pas illégale si la personne est partie à la conversation ou a le consentement préalable d'une partie, sauf dessein criminel ou délictuel"
+  },
+  {
+   "url": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+   "verified": "2026-12-06",
+   "claim": "Guide d'enregistrement du Reporters Committee : la loi fédérale exige le consentement d'au moins une partie ; une dizaine d'États (environ 11) exigent en principe l'accord de toutes les parties ; pour les appels entre États, appliquer la règle la plus stricte ; les tribunaux divergent sur la loi applicable"
+  },
+  {
+   "url": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+   "verified": "2026-12-06",
+   "claim": "Consignes de l'État de Géorgie pour ses organisations : les outils d'IA générative à usage régulier exigent une autorisation préalable, les outils de prise de notes IA sont interdits dans les visioconférences d'État, enregistrements et transcriptions deviennent des documents publics soumis à conservation, l'IA complète seulement le jugement humain"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "Bonnes pratiques de rédaction de consignes : test du collègue avec peu de contexte, longs documents en haut, balises séparées par partie, citer d'abord"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Guide de réduction des hallucinations : autoriser « je ne sais pas », citations directes, retirer les affirmations non étayées, lancer plusieurs fois et comparer, valider quand même l'information critique"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

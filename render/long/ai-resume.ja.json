@@ -1,0 +1,716 @@
+{
+  "outro": {
+    "takeaway": "事実が先、AIはあと。全行を確認する。",
+    "action": "今日、1つの仕事について本当の事実を5つ書く。",
+    "next": "AIメールの書き方"
+  },
+  "lang": "ja",
+  "tts": "auto",
+  "series": "一歩ずつAI",
+  "ep": "長編14",
+  "title": "AIで応募書類を、正直に書く方法",
+  "thumb": {
+    "line1": "AIが、やってない仕事を",
+    "line2": "書いた。",
+    "badge": "！",
+    "tag": "正直な応募書類"
+  },
+  "chapters": [
+    {
+      "title": "はじめに",
+      "intro": true,
+      "scenes": [
+        {
+          "v": "title",
+          "say": "AIが、私がやったことのない仕事を書きました。これ、送れますか？架空の人物、さくらさんは、危うく送りかけました。AIを使って応募書類を正直に書く方法を、5ステップでお見せします。",
+          "lines": [
+            "AIが、やってない",
+            "仕事を書いた。"
+          ],
+          "tag": "AIで正直な応募書類",
+          "beats": [
+            "仕事",
+            "5ステップ"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "v": "compare",
+          "say": "落とし穴はこうです。チャットボットにゼロから書かせると、隙間を、もっともらしい作り話で埋めるかもしれません。正直なやり方は逆です。事実は自分が持ち込み、AIには言葉を手伝ってもらいます。",
+          "title": "2つの始め方",
+          "left": {
+            "title": "AIに書かせる",
+            "items": [
+              "ゼロから始める",
+              "隙間をAIが埋める",
+              "本当だと信じるだけ"
+            ]
+          },
+          "right": {
+            "title": "事実を持ち込む",
+            "items": [
+              "本当の事実から始める",
+              "AIが言葉を整える",
+              "1行ずつ自分で確認"
+            ]
+          },
+          "beats": [
+            "ゼロから",
+            "事実"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+          "bad_left": true
+        },
+        {
+          "v": "points",
+          "say": "計画です。本当の事実を集める。言葉を引き締めてもらう。証明できる数字だけ残す。求人に合わせる。そして、形式を確認して、校正する。さくらさんは架空の人物です。",
+          "title": "5ステップ",
+          "items": [
+            "本当の事実を集める",
+            "言葉を引き締める",
+            "数字は証明できるものだけ",
+            "求人に合わせる",
+            "形式の確認と校正"
+          ],
+          "beats": [
+            "事実",
+            "校正"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        }
+      ]
+    },
+    {
+      "title": "本当の事実が先",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "ステップ1は、チャットボットを開く前です。実際にあったことを書き出します。職歴、日付、仕事の内容、成果、受けた講座。汚いメモで構いません。これがマスターリストで、応募書類のすべての行は、ここまでたどれなければなりません。",
+          "tag": "ステップ1：本当の事実",
+          "text": "事実がなければ、行もない。",
+          "beats": [
+            "書き出します",
+            "マスターリスト"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "v": "terminal",
+          "say": "さくらさんは、図書館アシスタントの仕事に応募します。メモは、飾り気がなく、本当のことです。ボランティアの経験、土曜の読書会、そして、参加者の記入用紙。",
+          "title": "さくらさんの事実リスト（例）",
+          "nodes": [
+            "役割と期間",
+            "内容",
+            "証拠の保管場所"
+          ],
+          "caption": "架空の例。さくらさんに忠実",
+          "term": {
+            "title": "例",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "ボランティア、地域の図書館、2022〜2024年"
+              },
+              {
+                "out": "土曜の読書会を運営"
+              },
+              {
+                "out": "記入用紙：3月は子ども12人、6月は20人"
+              }
+            ]
+          },
+          "beats": [
+            "ボランティア",
+            "記入用紙"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "v": "points",
+          "say": "リストに書くこと。勤務先、役職、期間は、新しい順に。実際にやったこと。講座や資格。そして、証拠のありか。証拠がなければ、不確か、と印をつけます。",
+          "title": "書き出すこと",
+          "items": [
+            "勤務先・役職・期間",
+            "実際にやったこと",
+            "講座と資格",
+            "証拠のありか"
+          ],
+          "beats": [
+            "新しい順",
+            "証拠"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "v": "stat",
+          "say": "大学のキャリアセンターは、すべての経験をまとめたマスターの応募書類を1つ作って、応募ごとに合わせたコピーを作ることを勧めています。事実リストも同じ使い方です。",
+          "value": "マスター1つ",
+          "label": "事実のリストから、応募ごとに調整",
+          "beats": [
+            "マスター",
+            "コピー"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        }
+      ]
+    },
+    {
+      "title": "言葉を引き締める",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "ステップ2、ここでAIに手伝ってもらいます。仕事は限定します。言葉を引き締めて、何も足さない。同じ大学のガイドは、AIは箇条書きを書き直し、動詞の候補を出し、校正できると述べています。",
+          "tag": "ステップ2：AIに手伝わせる",
+          "text": "引き締める。足さない。",
+          "beats": [
+            "限定",
+            "足さない"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "v": "terminal",
+          "say": "コピーして使えるプロンプトです。私が渡した事実だけを使うこと。各行を短く、強い動詞で始めること。足りない情報は質問すること。職歴、スキル、学位、数字を、足さないこと。",
+          "title": "コピーして使うプロンプト",
+          "nodes": [
+            "私の事実だけ",
+            "強い動詞",
+            "質問する。足さない"
+          ],
+          "caption": "そのままコピー",
+          "term": {
+            "title": "説明用のイメージ",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "私が渡す事実だけを使って。"
+              },
+              {
+                "out": "各行を短く、動詞で始めて。"
+              },
+              {
+                "out": "足りない情報は質問して。職歴、スキル、"
+              },
+              {
+                "out": "学位、数字は足さないで。"
+              }
+            ]
+          },
+          "beats": [
+            "事実だけ",
+            "質問"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "v": "compare",
+          "say": "ビフォーアフターです。さくらさんの下書きは、読書会の担当。AIは、地域の子ども向けに、土曜の読書会を運営、に引き締めました。事実は同じで、言葉が明確に。ガイドは、あいまいな表現を避けるよう助言しています。",
+          "title": "ビフォーアフター",
+          "left": {
+            "title": "ビフォー",
+            "items": [
+              "読書会の担当",
+              "あいまいな表現",
+              "動詞がない"
+            ]
+          },
+          "right": {
+            "title": "アフター",
+            "items": [
+              "土曜の読書会を運営",
+              "動詞で始まる",
+              "事実は同じ、明確に"
+            ]
+          },
+          "beats": [
+            "読書会の担当",
+            "運営"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+          "bad_left": true
+        },
+        {
+          "v": "flow",
+          "say": "安全な繰り返し方です。事実を貼る。引き締まった下書きを読む。そして、リストと1行ずつ照らし合わせる。リストにないものは、素敵に見えても削除します。",
+          "title": "安全な繰り返し",
+          "nodes": [
+            "事実を貼る",
+            "下書きを読む",
+            "リストと照合"
+          ],
+          "caption": "リストにないものは消す",
+          "beats": [
+            "リスト",
+            "削除"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "v": "stat",
+          "say": "よいプロンプトでも、AIは間違えることがあります。Anthropicのガイドは、これらの方法はハルシネーションを大きく減らすが、なくすことはできないので、重要な情報は必ず確かめるよう述べています。応募書類は重要です。あなたの名前が載るからです。",
+          "value": "要確認",
+          "label": "重要な情報は、毎回確かめる",
+          "beats": [
+            "なくす",
+            "名前"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        }
+      ]
+    },
+    {
+      "title": "証明できる数字",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "ステップ3、数字です。数字があると、行が具体的になります。ある大学のガイドの例は、出席率を30パーセント上げた、です。ただし、示せる数字だけを使います。出典がなければ、入れません。",
+          "tag": "ステップ3：証明できる数字",
+          "text": "数字には、証拠が要る。",
+          "beats": [
+            "30パーセント",
+            "示せる"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "v": "compare",
+          "say": "さくらさんには、記入用紙があります。3月は子ども12人、6月は20人。これは証明できる数字です。一方、AIが作ったのは、10人のチームと、予算の管理。さくらさんは、どちらも経験していません。",
+          "title": "証明できるか、作られたか",
+          "left": {
+            "title": "さくらさんが証明できる",
+            "items": [
+              "3月は子ども12人",
+              "6月は20人",
+              "参加者の記入用紙"
+            ]
+          },
+          "right": {
+            "title": "AIが作ったもの",
+            "items": [
+              "10人のチーム",
+              "予算の管理",
+              "証拠はゼロ"
+            ]
+          },
+          "beats": [
+            "記入用紙",
+            "10人"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+          "bad_left": false
+        },
+        {
+          "v": "terminal",
+          "say": "記入用紙から作った、正直な箇条書きです。土曜の読書会を、3か月で子ども12人から20人に拡大。参加は記入用紙で記録。差は、引き算で、8人増です。",
+          "title": "正直な箇条書き",
+          "nodes": [
+            "動詞",
+            "本当の成果",
+            "証拠"
+          ],
+          "caption": "例の行。すべて証明できる",
+          "term": {
+            "title": "例",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "土曜の読書会を、3か月で"
+              },
+              {
+                "out": "子ども12人から20人に拡大。"
+              },
+              {
+                "out": "参加は記入用紙で記録。"
+              },
+              {
+                "out": "確認：20 - 12 = 8人増"
+              }
+            ]
+          },
+          "beats": [
+            "3か月",
+            "8人"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "v": "points",
+          "say": "数字がない仕事もあって、それで構いません。本当のことを使います。頻度、関わった人数、使った道具、期間です。",
+          "title": "数字がないときは",
+          "items": [
+            "どのくらいの頻度",
+            "何人に関わったか",
+            "どんな道具を使ったか",
+            "どのくらいの期間"
+          ],
+          "beats": [
+            "頻度",
+            "期間"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "v": "stat",
+          "say": "イギリスの国のキャリアサービスは、職歴の項目は、たいてい2〜3行で、STAR法を使うと述べています。短い項目は、水増しの余地を減らします。",
+          "value": "2〜3行",
+          "label": "職歴1件あたり、たいてい十分",
+          "beats": [
+            "2〜3行",
+            "STAR法"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        }
+      ]
+    },
+    {
+      "title": "求人に合わせる",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "ステップ4、求人に合わせます。求人票を読みます。イギリスの国のキャリアサービスは、書類を仕事と会社に合わせ、雇う側が求めるスキルのうち、自分にあるものを目立たせるよう述べています。",
+          "tag": "ステップ4：合わせる",
+          "text": "言葉は相手のもの、事実は自分のもの。",
+          "beats": [
+            "求人票",
+            "自分にある"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "v": "flow",
+          "say": "AIに、求人票と事実リストを一緒に渡して、1つだけ聞きます。この求人に合う、私の本当の事実はどれか。選んで並べ替えるだけで、作ってはいけません。自分にないスキルは入れません。",
+          "title": "安全に合わせる",
+          "nodes": [
+            "求人票と事実",
+            "合う事実はどれ？",
+            "並べ替えるだけ。作らない"
+          ],
+          "caption": "ないスキルは入れない",
+          "beats": [
+            "求人票",
+            "並べ替える"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "v": "compare",
+          "say": "求人票の言葉を使うのは賢いやり方ですが、限度があります。大学のガイドは、募集要項の言葉をそのまま使い、詰め込むのではなく、自然に組み込むよう述べています。違いはこれです。",
+          "title": "キーワードの使い方",
+          "left": {
+            "title": "自然に",
+            "items": [
+              "求人票の言葉を使う",
+              "本当のことだけ",
+              "本物の箇条書きの中で"
+            ]
+          },
+          "right": {
+            "title": "詰め込み",
+            "items": [
+              "全キーワードを貼る",
+              "ないスキルを足す",
+              "単語の長い羅列"
+            ]
+          },
+          "beats": [
+            "自然に",
+            "詰め込む"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+          "bad_left": false
+        },
+        {
+          "v": "points",
+          "say": "さくらさんの求人票は、3つを求めています。来館者の案内、イベントの運営、基本的なパソコン操作。さくらさんは、それぞれリストと照らします。案内は、はい。イベントは、はい、読書会。パソコンは、基本だけなので、基本、と書きます。",
+          "title": "さくらさんの求人チェック（例）",
+          "items": [
+            "来館者の案内：はい",
+            "イベント運営：はい",
+            "パソコン：基本のみ",
+            "余計な主張はしない"
+          ],
+          "beats": [
+            "3つ",
+            "基本"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        }
+      ]
+    },
+    {
+      "title": "形式と校正",
+      "scenes": [
+        {
+          "v": "stat",
+          "say": "学生向けには、アメリカの大学のガイドが、1ページが標準で、2ページは、関連する経験が豊富なときだけ、と述べています。長さの目安は、国や分野で違うので、決める前に地元のガイドを確認してください。",
+          "value": "1ページ",
+          "label": "アメリカの学生の標準。自分の場合は要確認",
+          "beats": [
+            "1ページ",
+            "国や分野"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "v": "points",
+          "say": "形式の基本です。同じガイドは、表、段組み、グラフィック、テキストボックスを避けるよう述べています。職歴、学歴のような、わかりやすい見出しを使います。ヘッダーとフッターには何も入れません。ソフトが読めないことがあるからです。",
+          "title": "安全なレイアウト",
+          "items": [
+            "表や段組みは避ける",
+            "見出しはシンプルに",
+            "ヘッダーには入れない",
+            "WordかシンプルなPDF"
+          ],
+          "beats": [
+            "表",
+            "ヘッダー"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "v": "compare",
+          "say": "イギリスのサービスは、読みやすさの規則も挙げています。ArialかCalibriのような読みやすいフォントを、サイズ11以上で、全体を同じスタイルにして、見出しと箇条書きを使う。雇う側は、素早く判断します。",
+          "title": "さっと読めるか",
+          "left": {
+            "title": "読みやすい",
+            "items": [
+              "Arial・Calibri、11以上",
+              "見出しと箇条書き",
+              "全体が同じスタイル"
+            ]
+          },
+          "right": {
+            "title": "読みにくい",
+            "items": [
+              "小さく凝ったフォント",
+              "文字だけの壁",
+              "スタイルがばらばら"
+            ]
+          },
+          "beats": [
+            "Arial",
+            "11以上"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+          "bad_left": false
+        },
+        {
+          "v": "quote",
+          "say": "ステップ5、校正です。AIは校正もできますが、名前と日付は、小さな変更が紛れ込みやすいところです。名前、日付、数字を、1つずつリストと照らして読みます。イギリスのサービスは、ほかの人にも読んでもらうよう述べています。",
+          "tag": "ステップ5：校正",
+          "text": "名前と日付を、全部確認。",
+          "beats": [
+            "校正",
+            "ほかの人"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "v": "terminal",
+          "say": "最後の確認です。勤務先の名前の綴りは正しいか。日付はリストと合っているか。数字は証拠と合っているか。連絡先は使えるか。そして、面接で説明できない内容がないか。",
+          "title": "最終確認",
+          "nodes": [
+            "名前",
+            "日付",
+            "数字"
+          ],
+          "caption": "送る前に、1つずつチェック",
+          "term": {
+            "title": "チェックリスト",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "名前の綴りは正しい"
+              },
+              {
+                "out": "日付はリストと合う"
+              },
+              {
+                "out": "数字は証拠と合う"
+              },
+              {
+                "out": "全行を説明できる"
+              }
+            ]
+          },
+          "beats": [
+            "勤務先",
+            "面接"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        }
+      ]
+    },
+    {
+      "title": "深掘り",
+      "scenes": [
+        {
+          "v": "title",
+          "say": "では、実際に確認してみましょう。さくらさんのAIの下書きには、事実リストにない3行がありました。それを見つけます。ここにあるのは、すべて架空の例です。",
+          "lines": [
+            "実際に",
+            "確認する"
+          ],
+          "tag": "下書きの例",
+          "beats": [
+            "3行",
+            "架空"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+          "layer": "expert"
+        },
+        {
+          "v": "compare",
+          "say": "下書きとリストを比べます。下書きは、10人のチームを率いた、予算を管理した、Pythonが堪能。さくらさんのリストは、ボランティア、読書会の運営、基本的なパソコン操作。3行は合わないので、3行は消します。",
+          "title": "下書きと事実リスト",
+          "left": {
+            "title": "AIの下書き（例）",
+            "items": [
+              "10人のチームを率いた",
+              "予算を管理した",
+              "Pythonが堪能"
+            ]
+          },
+          "right": {
+            "title": "さくらさんの事実リスト",
+            "items": [
+              "ボランティア。チームなし",
+              "予算の担当なし",
+              "基本的なパソコン操作"
+            ]
+          },
+          "beats": [
+            "10人",
+            "3行"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+          "layer": "expert",
+          "bad_left": true
+        },
+        {
+          "v": "flow",
+          "say": "なぜ起きるのか。Anthropicのガイドは、モデルは、間違っていたり、文脈と食い違ったりする文章を書くことがある、と述べています。その対策は、応募書類にも使えます。わからないと言ってよいと許可する。裏づけとなる引用を求める。なければ取り下げる。",
+          "title": "対策",
+          "nodes": [
+            "わからないと言ってよい",
+            "自分のリストから引用",
+            "残りは取り下げる"
+          ],
+          "caption": "リストに事実がなければ、行もない",
+          "beats": [
+            "許可",
+            "取り下げる"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+          "layer": "expert"
+        },
+        {
+          "v": "points",
+          "say": "正直な限界です。形式は国によって違います。イギリスのページは、年齢と生年月日を書かないよう述べていて、書類の呼び名も違います。ここでは一般論にとどめます。お住まいの国のキャリアセンターや公的なページで確認してください。",
+          "title": "形式は違う",
+          "items": [
+            "自分の国のガイドを確認",
+            "イギリスのページ：年齢・生年月日なし",
+            "書類の呼び名も国で違う",
+            "キャリアセンターに相談"
+          ],
+          "beats": [
+            "国",
+            "キャリアセンター"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+          "layer": "expert"
+        },
+        {
+          "v": "quote",
+          "say": "さらに限界を。採用担当がスクリーニングのソフトを使う割合の出典は見つからなかったので、数字は示しません。きれいな書類でも、面接は約束されません。AIは手伝い、署名するのはあなた、そして、人にも見てもらいましょう。",
+          "tag": "ほかの限界",
+          "text": "AIは手伝う。署名は自分。",
+          "beats": [
+            "出典",
+            "署名"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+          "layer": "expert"
+        }
+      ]
+    },
+    {
+      "title": "まとめ",
+      "scenes": [
+        {
+          "v": "points",
+          "say": "まとめます。まず本当の事実を集める。AIには引き締めてもらい、足させない。証明できる数字だけ残す。求人に合わせる。形式、名前、日付を確認する。",
+          "title": "まとめ",
+          "items": [
+            "本当の事実を集める",
+            "引き締める。足さない",
+            "証明できる数字だけ",
+            "求人に合わせる",
+            "名前と日付を確認"
+          ],
+          "beats": [
+            "事実",
+            "数字"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "v": "flow",
+          "say": "この流れを覚えてください。事実を入れて、引き締まった言葉が出てきたら、リストと照らす。リストにないものは外す。これが習慣のすべてです。",
+          "title": "流れ",
+          "nodes": [
+            "事実を入れる",
+            "言葉が出る",
+            "照合して、削る"
+          ],
+          "caption": "事実が先、AIはあと",
+          "beats": [
+            "事実",
+            "リスト"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "v": "quote",
+          "say": "では、やっていない仕事が書かれた応募書類を、送りますか。もう、正直なやり方がわかりました。事実が先、AIはあと、そして、全行を自分で確認する。今日、自分のメモにある仕事を1つ選んで、試してください。",
+          "tag": "今日、試す",
+          "text": "やってない仕事は、書かない。",
+          "beats": [
+            "正直",
+            "今日"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        }
+      ]
+    }
+  ],
+  "format": "case_study",
+  "value_types": [
+    "decision_framework",
+    "checklist",
+    "comparison_table",
+    "pitfalls",
+    "runnable_code",
+    "calculation"
+  ],
+  "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。作り話や仮定の例はイメージです。",
+  "sources": [
+    {
+      "url": "https://careers.unc.edu/unc-resume-guide-for-students",
+      "verified": "2026-12-06",
+      "claim": "University of North Carolina resume guide: one page standard for students, avoid tables/columns/graphics/text boxes and headers/footers, exact job-post terms woven in naturally, action verbs, quantify with real results, master resume then tailored copies, verify company names, AI may rewrite bullets and proofread but you review all suggestions for accuracy and authenticity"
+    },
+    {
+      "url": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+      "verified": "2026-12-06",
+      "claim": "UK National Careers Service CV page: clear font such as Arial or Calibri size 11 or bigger, headings and bullets, have someone else check spelling and grammar, tailor to the job advert, work history most recent first usually 2 to 3 lines using the STAR method, omit age and date of birth"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "verified": "2026-12-06",
+      "claim": "Reduce-hallucinations guide: allow I don't know, ground in direct quotes, retract claims without a supporting quote, techniques do not eliminate hallucinations so validate critical information"
+    }
+  ],
+  "native_review": false
+}

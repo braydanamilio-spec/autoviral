@@ -1,0 +1,185 @@
+{
+ "outro": {
+  "takeaway": "Erst Fakten, dann KI.",
+  "action": "Schreib heute fünf wahre Fakten auf.",
+  "next": "KI-Mail schreiben"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 14",
+ "title": "KI gab mir einen Job, den ich nie hatte",
+ "steps": [
+  "JOB",
+  "FAKTEN",
+  "PRÜFEN",
+  "3 SCHRITTE"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "KI gab mir einen Job,",
+    "den ich nie hatte."
+   ],
+   "say": "Die KI gab mir einen Job, den ich nie hatte. Würdest du das abschicken?",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "FAKTEN",
+   "sub": "erst Fakten, dann KI",
+   "say": "Bring zuerst die Fakten mit. Die KI schärft nur die Worte.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 SCHRITTE",
+   "items": [
+    "Echte Fakten notieren",
+    "KI schärft Worte",
+    "Jede Zeile prüfen"
+   ],
+   "sub": "Schritt 1",
+   "say": "Eins: Schreib zuerst deine echten Fakten auf.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Sam, eine erfundene Person, leitete einen Leseclub. Die KI machte eine klare Zeile daraus.",
+   "sub": "Ein erfundenes Beispiel",
+   "caption": "SCHÄRFEN",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Fakt: Leseclub geleitet"
+     },
+     {
+      "out": "KI: Samstagsclub geleitet ✓"
+     }
+    ]
+   },
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 SCHRITTE",
+   "items": [
+    "Echte Fakten notieren",
+    "KI schärft Worte",
+    "Jede Zeile prüfen"
+   ],
+   "sub": "Schritt 2",
+   "say": "Zwei: Lass die KI Worte schärfen, nie etwas ergänzen.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Dann ergänzte die KI ein Team von zehn. Falsch: Sam leitete nie eins. Streichen.",
+   "sub": "Ein erfundenes Beispiel",
+   "caption": "ERFUNDEN: STREICHEN",
+   "tone": "red",
+   "layer": "expert",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "KI: Team von 10 geleitet"
+     },
+     {
+      "out": "Nicht auf meiner Faktenliste ✗"
+     }
+    ]
+   },
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 SCHRITTE",
+   "items": [
+    "Echte Fakten notieren",
+    "KI schärft Worte",
+    "Jede Zeile prüfen"
+   ],
+   "sub": "Schritt 3",
+   "say": "Drei: Prüfe Namen, Daten und Zahlen an deiner Liste.",
+   "layer": "expert",
+   "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "KEIN FAKT",
+   "label": "keine Zeile im Lebenslauf",
+   "sub": "Deine Faktenliste entscheidet",
+   "say": "Steht ein Fakt nicht auf deiner Liste, kommt er nicht in den Lebenslauf.",
+   "layer": "expert",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "Fakten notieren",
+    "Schärfen, nie ergänzen",
+    "Jede Zeile prüfen"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz: Fakten notieren, Worte schärfen, Zeilen prüfen.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PROBIER ES",
+   "hint": "Fünf wahre Fakten zu einem Job",
+   "sub": "Nächstes Mal: KI-Mail",
+   "say": "Würdest du einen Job abschicken, den du nie hattest? Probier es: Schreib fünf wahre Fakten auf.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  }
+ ],
+ "format": "case_study",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als erfunden oder angenommen markierte Beispiele dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://careers.unc.edu/unc-resume-guide-for-students",
+   "verified": "2026-12-06",
+   "claim": "Lebenslauf-Leitfaden der University of North Carolina: für Studierende gilt eine Seite als Standard, keine Tabellen, Spalten, Grafiken und Textfelder, keine Kopf- und Fußzeilen, genaue Begriffe aus der Stellenanzeige natürlich einbauen, Aktionsverben, mit echten Ergebnissen beziffern, Master-Lebenslauf und angepasste Kopien, Firmennamen prüfen; KI darf Stichpunkte umschreiben und Korrektur lesen, Vorschläge prüft man auf Richtigkeit und Echtheit"
+  },
+  {
+   "url": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+   "verified": "2026-12-06",
+   "claim": "Seite des britischen National Careers Service zum CV: klare Schrift wie Arial oder Calibri ab Größe 11, Überschriften und Aufzählungen, Rechtschreibung von einer zweiten Person prüfen lassen, auf die Stellenanzeige zuschneiden, Berufserfahrung mit der neuesten Station zuerst, meist 2 bis 3 Zeilen nach der STAR-Methode, Alter und Geburtsdatum weglassen"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Leitfaden zum Verringern von Halluzinationen: Die Techniken verringern Halluzinationen deutlich, beseitigen sie aber nicht, also kritische Angaben immer prüfen; „Ich weiß nicht“ erlauben, wörtliche Zitate, unbelegte Aussagen zurückziehen, mehrfach ausführen und vergleichen"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "outro": {
+  "takeaway": "पहले तथ्य, फिर AI।",
+  "action": "आज एक नौकरी के पाँच सच्चे तथ्य लिखें।",
+  "next": "AI ईमेल राइटर"
+ },
+ "lang": "hi",
+ "voice": "Lekha",
+ "series": "AI कदम दर कदम",
+ "ep": "एपिसोड 14",
+ "title": "AI ने मुझे वह नौकरी दे दी जो की ही नहीं",
+ "steps": [
+  "नौकरी",
+  "तथ्य",
+  "जाँच",
+  "3 क़दम"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI ने वह नौकरी दी",
+    "जो मैंने की ही नहीं।"
+   ],
+   "say": "AI ने मुझे वह नौकरी दी जो की ही नहीं। क्या आप भेजेंगे?",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "तथ्य",
+   "sub": "पहले तथ्य, फिर AI",
+   "say": "पहले तथ्य लाइए। AI सिर्फ़ शब्द कसता है।",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 क़दम",
+   "items": [
+    "असली तथ्य लिखें",
+    "AI शब्द कसे",
+    "हर पंक्ति जाँचें"
+   ],
+   "sub": "क़दम 1",
+   "say": "एक: पहले अपने असली तथ्य लिखिए।",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "सीमा, एक काल्पनिक व्यक्ति, ने पढ़ने का क्लब चलाया। AI ने उसे एक साफ़ पंक्ति बना दिया।",
+   "sub": "एक गढ़ा उदाहरण",
+   "caption": "कसाव",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "तथ्य: पढ़ने का क्लब चलाया"
+     },
+     {
+      "out": "AI: शनिवार का क्लब चलाया"
+     }
+    ]
+   },
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 क़दम",
+   "items": [
+    "असली तथ्य लिखें",
+    "AI शब्द कसे",
+    "हर पंक्ति जाँचें"
+   ],
+   "sub": "क़दम 2",
+   "say": "दो: AI शब्द कसे, कुछ जोड़े नहीं।",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "फिर AI ने दस लोगों की टीम जोड़ दी। यह ग़लत है: सीमा ने कभी टीम नहीं सँभाली। मिटाइए।",
+   "sub": "एक गढ़ा उदाहरण",
+   "caption": "गढ़ा: मिटाएँ",
+   "tone": "red",
+   "layer": "expert",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "AI: 10 लोगों की टीम सँभाली"
+     },
+     {
+      "out": "मेरी तथ्य-सूची में नहीं"
+     }
+    ]
+   },
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 क़दम",
+   "items": [
+    "असली तथ्य लिखें",
+    "AI शब्द कसे",
+    "हर पंक्ति जाँचें"
+   ],
+   "sub": "क़दम 3",
+   "say": "तीन: हर पंक्ति जाँचिए। नाम, तारीख़, संख्या सूची से मिलाइए।",
+   "layer": "expert",
+   "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "तथ्य नहीं",
+   "label": "तो CV में पंक्ति नहीं",
+   "sub": "आपकी तथ्य-सूची तय करती है",
+   "say": "सूची में तथ्य नहीं, तो CV में पंक्ति नहीं।",
+   "layer": "expert",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "सार",
+   "items": [
+    "असली तथ्य लिखें",
+    "शब्द कसें, जोड़ें नहीं",
+    "हर पंक्ति जाँचें"
+   ],
+   "sub": "सार",
+   "say": "सार: तथ्य लिखिए, शब्द कसिए, पंक्तियाँ जाँचिए।",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "आज़माएँ",
+   "hint": "एक नौकरी के पाँच सच्चे तथ्य लिखें",
+   "sub": "अगला: AI ईमेल राइटर",
+   "say": "तो क्या आप वह नौकरी भेजेंगे जो की ही नहीं? आज़माइए: आज पाँच सच्चे तथ्य लिखिए।",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  }
+ ],
+ "format": "case_study",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "इस वीडियो में AI से बनी आवाज़ और कोड से बने दृश्य हैं; तथ्य दिए गए स्रोतों से जाँचे गए। गढ़े या माने गए उदाहरण केवल समझाने के लिए हैं। इस स्क्रिप्ट की अभी किसी मूल हिन्दी भाषी ने समीक्षा नहीं की है।",
+ "sources": [
+  {
+   "url": "https://careers.unc.edu/unc-resume-guide-for-students",
+   "verified": "2026-12-06",
+   "claim": "यूनिवर्सिटी ऑफ़ नॉर्थ कैरोलाइना की रिज़्यूमे गाइड: छात्रों के लिए एक पन्ना मानक; टेबल, कॉलम, ग्राफ़िक्स, टेक्स्ट बॉक्स और हेडर-फ़ुटर से बचें; नौकरी के विज्ञापन के सटीक शब्द स्वाभाविक ढंग से पिरोएँ; क्रिया-शब्द; असली नतीजों से संख्या जोड़ें; मास्टर रिज़्यूमे फिर ढाली हुई प्रतियाँ; कंपनी के नाम जाँचें; AI बुलेट दोबारा लिख और प्रूफ़रीड कर सकता है, पर सारे सुझाव सटीकता और प्रामाणिकता के लिए आप जाँचें"
+  },
+  {
+   "url": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+   "verified": "2026-12-06",
+   "claim": "ब्रिटेन की नेशनल करियर्स सर्विस का CV पन्ना: Arial या Calibri जैसा साफ़ फ़ॉन्ट, साइज़ 11 या बड़ा, शीर्षक और बुलेट; स्पेलिंग और व्याकरण किसी और से जँचवाएँ; नौकरी के विज्ञापन के हिसाब से ढालें; काम का इतिहास सबसे नया पहले, आम तौर पर 2 से 3 पंक्तियाँ, STAR तरीक़े से; उम्र और जन्मतिथि छोड़ें"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "भ्रम घटाने की गाइड: \"पता नहीं\" की छूट, सीधे उद्धरण पर टिकना, बिना समर्थन वाले दावे वापस लेना, तरीक़े भ्रम को मिटाते नहीं इसलिए अहम जानकारी जाँचें"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

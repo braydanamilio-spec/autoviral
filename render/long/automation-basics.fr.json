@@ -1,0 +1,618 @@
+{
+  "outro": {
+    "takeaway": "Une tâche : un déclencheur, une action, un contrôle.",
+    "action": "Écrivez une tâche ennuyeuse en une phrase dès maintenant.",
+    "next": "Repérer les arnaques créées par IA"
+  },
+  "lang": "fr",
+  "tts": "auto",
+  "series": "L'IA PAS À PAS",
+  "ep": "LONG 14",
+  "title": "Automatisez une tâche ennuyeuse, sans risque",
+  "thumb": {
+    "line1": "UNE TÂCHE ENNUYEUSE :",
+    "line2": "TROIS PARTIES",
+    "badge": "!",
+    "tag": "BASES DE L'AUTOMATISATION"
+  },
+  "chapters": [
+    {
+      "title": "Introduction",
+      "intro": true,
+      "scenes": [
+        {
+          "v": "title",
+          "say": "Même tâche ennuyeuse, chaque semaine. Et si elle tournait seule, sans risque ? Planifions une petite automatisation en 3 parties : un déclencheur, une action, un contrôle.",
+          "lines": [
+            "UNE TÂCHE ENNUYEUSE.",
+            "TROIS PARTIES."
+          ],
+          "tag": "BASES DE L'AUTOMATISATION",
+          "src": "https://docs.n8n.io/workflows/"
+        },
+        {
+          "v": "compare",
+          "say": "Voici la différence. À la main, vous y pensez, vous faites chaque étape, et vous espérez que rien n'a glissé. En workflow, un déclencheur lance, des actions font le travail, un contrôle rend compte.",
+          "title": "À LA MAIN OU AUTOMATISÉ",
+          "left": {
+            "title": "À la main",
+            "items": [
+              "Vous y pensez",
+              "Vous faites chaque étape",
+              "Vous espérez que tout va bien"
+            ]
+          },
+          "right": {
+            "title": "Automatisé",
+            "items": [
+              "Un déclencheur lance",
+              "Des actions font le travail",
+              "Un contrôle rend compte"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "y pensez",
+            "rend compte"
+          ],
+          "src": "https://docs.n8n.io/workflows/"
+        },
+        {
+          "v": "points",
+          "say": "Le plan. Choisissez une petite tâche. Choisissez un déclencheur. Ajoutez une action et un contrôle. Testez avec de fausses données. Puis demandez à une personne avant tout ce qui envoie, dépense ou supprime.",
+          "title": "LE PLAN",
+          "items": [
+            "Choisir une petite tâche",
+            "Choisir un déclencheur",
+            "Ajouter action et contrôle",
+            "Tester avec de fausses données",
+            "Étape risquée : un humain valide"
+          ],
+          "beats": [
+            "petite tâche",
+            "fausses données"
+          ],
+          "src": "https://docs.n8n.io/workflows/"
+        }
+      ]
+    },
+    {
+      "title": "Choisir une tâche",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "Étape un : commencez petit. Choisissez une tâche ennuyeuse, répétée, et facile à décrire en une phrase. Si vous ne pouvez pas la dire en une phrase, elle est trop grosse pour un premier essai.",
+          "tag": "ÉTAPE 1 : COMMENCER PETIT",
+          "text": "Une tâche. Une phrase.",
+          "beats": [
+            "petit",
+            "une phrase"
+          ],
+          "src": "https://docs.n8n.io/workflows/"
+        },
+        {
+          "v": "points",
+          "say": "Une bonne première tâche a trois marques. Elle revient selon un calendrier. Les étapes sont toujours les mêmes. Et une erreur se répare à peu de frais. Copier des lignes, classer un rapport, ranger une liste : tout cela convient.",
+          "title": "UNE BONNE PREMIÈRE TÂCHE",
+          "items": [
+            "Revient souvent",
+            "Mêmes étapes à chaque fois",
+            "Une erreur se répare vite"
+          ],
+          "beats": [
+            "calendrier",
+            "mêmes",
+            "répare"
+          ],
+          "src": "https://docs.n8n.io/workflows/"
+        },
+        {
+          "v": "compare",
+          "say": "Comparez deux idées, toutes deux inventées. Copier chaque lundi les nouvelles réponses d'un formulaire dans une feuille : petit et sûr. Laisser un robot répondre aux clients et rembourser les commandes : gros, et ça dépense de l'argent. Commencez par la première.",
+          "title": "PETIT OU TROP GROS",
+          "left": {
+            "title": "Commencez ici",
+            "items": [
+              "Copier les réponses",
+              "Chaque lundi",
+              "Facile à annuler"
+            ]
+          },
+          "right": {
+            "title": "Trop gros pour l'instant",
+            "items": [
+              "Répondre aux clients",
+              "Rembourser les commandes",
+              "Difficile à annuler"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "lundi",
+            "rembourser"
+          ],
+          "src": "https://docs.n8n.io/workflows/"
+        },
+        {
+          "v": "flow",
+          "say": "Écrivez-la en une phrase à trois trous. Quand ceci arrive, fais cela, et dis-moi le résultat. Par exemple : chaque lundi, copie les nouvelles réponses dans une feuille et note combien de lignes ont bougé.",
+          "title": "LE TEST DE LA PHRASE",
+          "nodes": [
+            "Quand ceci arrive",
+            "Fais cela",
+            "Dis-moi le résultat"
+          ],
+          "caption": "Notre propre modèle, à adapter",
+          "beats": [
+            "lundi",
+            "lignes"
+          ],
+          "src": "https://docs.n8n.io/workflows/"
+        }
+      ]
+    },
+    {
+      "title": "Déclencheur et action",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "Étape deux : le déclencheur. C'est ce qui lance le workflow. La doc de n8n dit que les déclencheurs lancent un workflow en réponse à des événements ou conditions précis dans vos services.",
+          "tag": "ÉTAPE 2 : LE DÉCLENCHEUR",
+          "text": "Qu'est-ce qui le lance ?",
+          "beats": [
+            "lance",
+            "événements"
+          ],
+          "src": "https://docs.n8n.io/workflows/components/nodes/"
+        },
+        {
+          "v": "stat",
+          "say": "Une règle de la doc de n8n : tout workflow en production a besoin d'au moins un déclencheur, pour décider quand il s'exécute. Pas de déclencheur, pas d'exécution automatique.",
+          "value": "AU MOINS UN",
+          "label": "déclencheur dans chaque workflow en production",
+          "beats": [
+            "au moins un",
+            "déclencheur"
+          ],
+          "src": "https://docs.n8n.io/workflows/components/nodes/"
+        },
+        {
+          "v": "points",
+          "say": "La doc de n8n sur les exécutions cite trois types courants de déclencheur. Un calendrier, qui part à heures fixes. Un webhook, qui part quand un autre service envoie une requête. Et l'interrogation, qui cherche de nouvelles données.",
+          "title": "3 TYPES DE DÉCLENCHEUR",
+          "items": [
+            "Calendrier : heures fixes",
+            "Webhook : une requête arrive",
+            "Interrogation : chercher du neuf"
+          ],
+          "beats": [
+            "calendrier",
+            "webhook",
+            "interrogation"
+          ],
+          "src": "https://docs.n8n.io/workflows/executions/"
+        },
+        {
+          "v": "quote",
+          "say": "Étape trois : l'action. Ce sont les opérations qui accomplissent une tâche précise, comme récupérer des données, les modifier ou les envoyer ailleurs. Gardez deux ou trois actions pour le premier workflow.",
+          "tag": "ÉTAPE 3 : L'ACTION",
+          "text": "Un travail par étape.",
+          "beats": [
+            "précise",
+            "trois actions"
+          ],
+          "src": "https://docs.n8n.io/workflows/components/nodes/"
+        },
+        {
+          "v": "flow",
+          "say": "Pensez en ligne droite. Récupérer les données. Les nettoyer. Les ranger où il faut. Chaque étape est un nœud, chaque nœud fait une petite chose, donc vous voyez où naît un problème.",
+          "title": "UNE LIGNE DROITE",
+          "nodes": [
+            "Récupérer les nouvelles lignes",
+            "Nettoyer les valeurs",
+            "Écrire dans la feuille"
+          ],
+          "caption": "Un nœud, un travail",
+          "beats": [
+            "Récupérer",
+            "nœud"
+          ],
+          "src": "https://docs.n8n.io/workflows/components/nodes/"
+        },
+        {
+          "v": "compare",
+          "say": "Les étapes en lecture seule sont les plus sûres. Lire et copier ne fait de mal à personne. Envoyer, payer et supprimer changent le monde extérieur, et ne se rattrapent pas toujours. Repérez ces étapes dès maintenant.",
+          "title": "ACTIONS SÛRES OU RISQUÉES",
+          "left": {
+            "title": "Sûres",
+            "items": [
+              "Lire une liste",
+              "Copier une valeur",
+              "Se laisser une note"
+            ]
+          },
+          "right": {
+            "title": "Risquées",
+            "items": [
+              "Envoyer un message",
+              "Dépenser de l'argent",
+              "Supprimer quoi que ce soit"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "lecture seule",
+            "supprimer"
+          ],
+          "src": "https://docs.n8n.io/workflows/components/nodes/"
+        }
+      ]
+    },
+    {
+      "title": "Contrôler et journaliser",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "Étape quatre : le contrôle. Une automatisation invisible, on ne peut pas lui faire confiance. Après chaque exécution, vous voulez savoir : a-t-elle démarré, qu'a-t-elle fait, s'est-elle terminée ?",
+          "tag": "ÉTAPE 4 : CONTRÔLER",
+          "text": "Qu'est-ce qui a tourné ? Ça a marché ?",
+          "beats": [
+            "invisible",
+            "terminée"
+          ],
+          "src": "https://docs.n8n.io/workflows/executions/"
+        },
+        {
+          "v": "stat",
+          "say": "Dans n8n, chaque passage d'un workflow est une exécution. La doc la définit comme un seul passage, et la liste des exécutions les montre toutes.",
+          "value": "EXÉCUTION",
+          "label": "un seul passage d'un workflow",
+          "beats": [
+            "exécution",
+            "seul passage"
+          ],
+          "src": "https://docs.n8n.io/glossary/"
+        },
+        {
+          "v": "points",
+          "say": "Journalisez donc ce qui a tourné. À chaque passage, notez l'heure de départ, la fin, et le nombre d'éléments touchés. La liste des exécutions de n8n montre les passages d'un workflow ou de tous.",
+          "title": "QUOI JOURNALISER",
+          "items": [
+            "Heure de départ",
+            "Comment ça a fini",
+            "Combien d'éléments touchés",
+            "Ce qui a changé"
+          ],
+          "beats": [
+            "départ",
+            "fin"
+          ],
+          "src": "https://docs.n8n.io/workflows/executions/"
+        },
+        {
+          "v": "flow",
+          "say": "Quand ça échoue, vous voulez le savoir. Dans n8n, vous pouvez définir un error workflow. Il démarre avec un Error Trigger, et un seul peut servir plusieurs workflows. Usage courant : une alerte.",
+          "title": "QUAND ÇA ÉCHOUE",
+          "nodes": [
+            "Un passage échoue",
+            "L'error workflow démarre",
+            "Vous recevez une alerte"
+          ],
+          "caption": "Vu dans la doc de n8n",
+          "beats": [
+            "échoue",
+            "alerte"
+          ],
+          "src": "https://docs.n8n.io/flow-logic/error-handling/"
+        }
+      ]
+    },
+    {
+      "title": "Fausses données",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "Étape cinq : testez avec de fausses données. Ne visez jamais une nouvelle automatisation sur de vrais clients ou de l'argent réel. Fabriquez d'abord quelques lignes factices, avec des cas bizarres : une valeur vide, un nom très long.",
+          "tag": "ÉTAPE 5 : FAUSSES DONNÉES",
+          "text": "D'abord des lignes factices.",
+          "beats": [
+            "factices",
+            "vide"
+          ],
+          "src": "https://docs.n8n.io/data/data-pinning/"
+        },
+        {
+          "v": "stat",
+          "say": "n8n propose pour cela l'épinglage de données. Il enregistre la sortie d'un nœud pour la réutiliser aux passages suivants au lieu de recharger des données, et il évite d'épuiser les limites des services externes.",
+          "value": "ÉPINGLEZ",
+          "label": "réutiliser les données enregistrées pendant la construction",
+          "beats": [
+            "épinglage",
+            "limites"
+          ],
+          "src": "https://docs.n8n.io/data/data-pinning/"
+        },
+        {
+          "v": "terminal",
+          "say": "Voici un fichier de test fictif, pour l'illustration. Trois lignes factices, dont une cassée exprès. Lancez le workflow, puis lisez le résultat avant de toucher aux vraies données. Attendu : deux écrites, une signalée.",
+          "title": "UN TEST FICTIF",
+          "nodes": [
+            "Lignes factices",
+            "Lancer",
+            "Lire le résultat"
+          ],
+          "caption": "Données inventées",
+          "beats": [
+            "lignes",
+            "signalée"
+          ],
+          "term": {
+            "title": "illustration",
+            "cwd": "~",
+            "lines": [
+              {
+                "cmd": "lignes test : ana, (vide), ana"
+              },
+              {
+                "out": "attendu : 2 écrites, 1 signalée"
+              }
+            ]
+          },
+          "src": "https://docs.n8n.io/data/data-pinning/"
+        },
+        {
+          "v": "compare",
+          "say": "Un test et un passage réel diffèrent. Dans n8n, une exécution manuelle est lancée par vous depuis l'éditeur. Une exécution de production part quand le déclencheur se déclenche sur un workflow publié. Testez d'abord à la main.",
+          "title": "TEST OU RÉEL",
+          "left": {
+            "title": "Passage manuel",
+            "items": [
+              "Vous appuyez sur le bouton",
+              "Données épinglées permises",
+              "Répétable sans risque"
+            ]
+          },
+          "right": {
+            "title": "Passage de production",
+            "items": [
+              "Le déclencheur part",
+              "Données épinglées ignorées",
+              "Effets réels"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "manuelle",
+            "production"
+          ],
+          "src": "https://docs.n8n.io/glossary/"
+        }
+      ]
+    },
+    {
+      "title": "Un humain dit oui",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "Étape six : un humain dit oui. Tout ce qui envoie, dépense ou supprime attend d'abord une personne. Le guide n8n sur la validation humaine des outils d'IA dit pareil : commencez avec la validation, puis réduisez la surveillance quand la confiance grandit.",
+          "tag": "ÉTAPE 6 : UN HUMAIN DIT OUI",
+          "text": "Envoyer, dépenser, supprimer : demander d'abord.",
+          "beats": [
+            "personne",
+            "confiance"
+          ],
+          "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+        },
+        {
+          "v": "flow",
+          "say": "Voici comment marche l'approbation dans ce guide. Le workflow se met en pause. Une demande part vers une personne, avec ce qui va se passer. La personne approuve ou refuse. Refusée, l'action est annulée.",
+          "title": "LA BOUCLE D'APPROBATION",
+          "nodes": [
+            "Le workflow se met en pause",
+            "La personne voit l'action",
+            "Approuver ou refuser"
+          ],
+          "caption": "Refusé veut dire annulé",
+          "beats": [
+            "pause",
+            "refuse"
+          ],
+          "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+        },
+        {
+          "v": "points",
+          "say": "Quelles étapes demandent une approbation ? Envoyer un message à d'autres personnes. Dépenser quoi que ce soit. Supprimer ou écraser des données. Modifier qui a accès. Si vous hésitez, ajoutez l'approbation.",
+          "title": "DEMANDER D'ABORD À UN HUMAIN",
+          "items": [
+            "Écrire à d'autres personnes",
+            "Dépenser quoi que ce soit",
+            "Supprimer ou écraser",
+            "Changer les accès"
+          ],
+          "beats": [
+            "Envoyer",
+            "Supprimer"
+          ],
+          "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+        }
+      ]
+    },
+    {
+      "title": "Aller plus loin",
+      "scenes": [
+        {
+          "v": "title",
+          "say": "Regardons de plus près ce qui tourne mal. Trois pièges attrapent la plupart des débutants : tester sur des données réelles, les échecs silencieux, et donner à une automatisation plus de pouvoir que nécessaire.",
+          "lines": [
+            "ALLER PLUS LOIN :",
+            "3 PIÈGES"
+          ],
+          "tag": "POUR LES VÉTÉRANS",
+          "src": "https://docs.n8n.io/glossary/",
+          "layer": "expert"
+        },
+        {
+          "v": "points",
+          "say": "Piège un : les données épinglées cachent le changement. La doc dit que la production ignore les données épinglées et récupère de nouvelles données à chaque passage. Un test réussi sur données épinglées peut donc échouer en réel. Désépinglez et retestez sur un petit échantillon réel, en lecture seule.",
+          "title": "PIÈGE 1 : DONNÉES ÉPINGLÉES",
+          "items": [
+            "Données épinglées : test réussi",
+            "La production les ignore",
+            "Désépingler, retester en lecture"
+          ],
+          "beats": [
+            "ignore",
+            "Désépinglez"
+          ],
+          "src": "https://docs.n8n.io/glossary/",
+          "layer": "expert"
+        },
+        {
+          "v": "compare",
+          "say": "Piège deux : réessayer n'est pas réparer. n8n a un réglage Retry On Fail qui relance un nœud tant qu'il échoue, et un réglage On Error pour arrêter ou continuer. Relancer une lecture va. Relancer un envoi peut envoyer deux fois. C'est notre propre raisonnement : choisissez étape par étape.",
+          "title": "RÉESSAYER OU ARRÊTER",
+          "left": {
+            "title": "Réessayer va",
+            "items": [
+              "Lire une liste",
+              "Récupérer une page",
+              "Vérifier un statut"
+            ]
+          },
+          "right": {
+            "title": "Réessayer est risqué",
+            "items": [
+              "Envoyer un message",
+              "Créer un enregistrement",
+              "Payer une facture"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "Retry",
+            "deux fois"
+          ],
+          "src": "https://docs.n8n.io/workflows/components/nodes/",
+          "layer": "expert"
+        },
+        {
+          "v": "flow",
+          "say": "Piège trois : trop de pouvoir. Les identifiants sont des données d'authentification enregistrées qui permettent à un nœud d'accéder à un service. Donnez à chaque workflow l'accès le plus étroit qui suffit, et ne collez jamais un mot de passe dans une note ou un chat.",
+          "title": "LE MOINDRE POUVOIR",
+          "nodes": [
+            "Nommer le travail",
+            "Accorder cet accès seul",
+            "Garder les mots de passe hors des notes"
+          ],
+          "caption": "L'accès le plus étroit qui marche",
+          "beats": [
+            "identifiants",
+            "mot de passe"
+          ],
+          "src": "https://docs.n8n.io/glossary/",
+          "layer": "expert"
+        }
+      ]
+    },
+    {
+      "title": "Récap",
+      "scenes": [
+        {
+          "v": "points",
+          "say": "En résumé. Une petite tâche. Un déclencheur. Une action. Un contrôle qui journalise le passage. Des tests avec de fausses données. Et un humain avant tout ce qui envoie, dépense ou supprime.",
+          "title": "RÉCAP",
+          "items": [
+            "Une petite tâche",
+            "Un déclencheur",
+            "Action et contrôle",
+            "Tester avec de fausses données",
+            "Un humain valide les étapes risquées"
+          ],
+          "beats": [
+            "petite tâche",
+            "fausses données"
+          ],
+          "src": "https://docs.n8n.io/workflows/"
+        },
+        {
+          "v": "flow",
+          "say": "À essayer dès maintenant : écrivez une tâche ennuyeuse en une phrase. Quand ceci arrive, fais cela, dis-moi le résultat. Ne construisez rien encore. Repérez juste l'étape risquée.",
+          "title": "ESSAYEZ MAINTENANT",
+          "nodes": [
+            "Écrire la phrase",
+            "Repérer l'étape risquée",
+            "Ajouter une validation humaine"
+          ],
+          "caption": "Dix minutes suffisent",
+          "beats": [
+            "phrase",
+            "risquée"
+          ],
+          "src": "https://docs.n8n.io/workflows/"
+        },
+        {
+          "v": "points",
+          "say": "Alors, une tâche ennuyeuse, trois parties : un déclencheur, une action et un contrôle. C'est assez pour démarrer, sans risque. Essayez dès maintenant. La prochaine fois : repérer les arnaques créées par IA.",
+          "title": "UNE TÂCHE, TROIS PARTIES",
+          "items": [
+            "Déclencheur : ce qui lance",
+            "Action : ce qu'elle fait",
+            "Contrôle : ce qui s'est passé"
+          ],
+          "beats": [
+            "une tâche",
+            "trois parties"
+          ],
+          "src": "https://docs.n8n.io/workflows/"
+        }
+      ]
+    }
+  ],
+  "format": "mini_project",
+  "value_types": [
+    "runnable_code",
+    "decision_framework",
+    "checklist",
+    "comparison_table",
+    "pitfalls"
+  ],
+  "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+  "sources": [
+    {
+      "url": "https://docs.n8n.io/workflows/",
+      "verified": "2026-12-06",
+      "claim": "Un workflow est un ensemble de nœuds reliés pour automatiser un processus ; il démarre quand une condition de déclenchement se produit"
+    },
+    {
+      "url": "https://docs.n8n.io/glossary/",
+      "verified": "2026-12-06",
+      "claim": "Glossaire : une exécution est un seul passage ; le nœud déclencheur lance un workflow ; un identifiant est un ensemble de données d'authentification enregistrées ; les données épinglées sont ignorées en production ; exécution manuelle ou de production"
+    },
+    {
+      "url": "https://docs.n8n.io/workflows/executions/",
+      "verified": "2026-12-06",
+      "claim": "Deux modes d'exécution (manuel, production) ; déclencheurs par calendrier, webhook et interrogation ; liste des exécutions par workflow ou pour tous"
+    },
+    {
+      "url": "https://docs.n8n.io/data/data-pinning/",
+      "verified": "2026-12-06",
+      "claim": "L'épinglage de données enregistre la sortie d'un nœud pour la réutiliser pendant le développement et évite d'épuiser les limites de ressources externes ; indisponible en production ; données fictives possibles avec les nœuds Code ou Edit Fields"
+    },
+    {
+      "url": "https://docs.n8n.io/flow-logic/error-handling/",
+      "verified": "2026-12-06",
+      "claim": "Un error workflow démarre avec un Error Trigger, un seul peut servir plusieurs workflows, exemples d'alertes ; nœud Stop and Error"
+    },
+    {
+      "url": "https://docs.n8n.io/workflows/components/nodes/",
+      "verified": "2026-12-06",
+      "claim": "Les nœuds sont les briques ; les déclencheurs démarrent sur des événements ; tout workflow en production a besoin d'au moins un déclencheur ; les actions sont des opérations précises ; réglages Retry On Fail et On Error"
+    },
+    {
+      "url": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+      "verified": "2026-12-06",
+      "claim": "Validation humaine avant l'exécution d'un outil d'IA : le workflow se met en pause, le relecteur voit l'action et approuve ou refuse ; adapté aux actions irréversibles ; commencer avec la validation, réduire la surveillance quand la confiance grandit"
+    }
+  ],
+  "native_review": false
+}

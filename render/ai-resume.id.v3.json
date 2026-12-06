@@ -1,0 +1,185 @@
+{
+ "outro": {
+  "takeaway": "Fakta dulu, AI belakangan.",
+  "action": "Tulis lima fakta nyata untuk satu pekerjaan hari ini.",
+  "next": "Penulis email AI"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 14",
+ "title": "AI memberiku kerja yang tak pernah ada",
+ "steps": [
+  "KERJA",
+  "FAKTA",
+  "CEK",
+  "3 LANGKAH"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI memberiku kerja",
+    "yang tak pernah ada."
+   ],
+   "say": "AI memberiku kerja yang tak pernah ada. Kamu kirim?",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "FAKTA",
+   "sub": "dulu, baru AI",
+   "say": "Siapkan fakta dulu. AI hanya merapikan kata.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 LANGKAH",
+   "items": [
+    "Tulis fakta nyata",
+    "AI rapikan kata",
+    "Cek tiap baris"
+   ],
+   "sub": "Langkah 1",
+   "say": "Satu: tulis dulu fakta nyatamu.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Sari Contoh, tokoh rekaan, mengelola klub baca. AI merapikannya jadi satu baris yang jelas.",
+   "sub": "Contoh rekaan",
+   "caption": "RAPIKAN",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Fakta: mengelola klub baca"
+     },
+     {
+      "out": "AI: Kelola klub baca Sabtu ✓"
+     }
+    ]
+   },
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 LANGKAH",
+   "items": [
+    "Tulis fakta nyata",
+    "AI rapikan kata",
+    "Cek tiap baris"
+   ],
+   "sub": "Langkah 2",
+   "say": "Dua: biarkan AI merapikan kata, jangan menambah.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Lalu AI menambah tim sepuluh orang. Itu salah: Sari tak pernah memimpinnya. Hapus.",
+   "sub": "Contoh rekaan",
+   "caption": "KARANGAN: HAPUS",
+   "tone": "red",
+   "layer": "expert",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "AI: pimpin tim 10 orang"
+     },
+     {
+      "out": "Tak ada di daftar fakta ✗"
+     }
+    ]
+   },
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 LANGKAH",
+   "items": [
+    "Tulis fakta nyata",
+    "AI rapikan kata",
+    "Cek tiap baris"
+   ],
+   "sub": "Langkah 3",
+   "say": "Tiga: cocokkan nama, tanggal, dan angka dengan daftarmu.",
+   "layer": "expert",
+   "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "TANPA FAKTA",
+   "label": "tanpa baris di CV",
+   "sub": "Daftar faktamu yang menentukan",
+   "say": "Tak ada di daftar fakta, tak ada di CV.",
+   "layer": "expert",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Tulis fakta nyata",
+    "Rapikan, jangan tambah",
+    "Cek tiap baris"
+   ],
+   "sub": "Ringkasan",
+   "say": "Singkatnya: tulis fakta, rapikan kata, cek tiap baris.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Tulis lima fakta nyata untuk satu pekerjaan",
+   "sub": "Berikutnya: penulis email AI",
+   "say": "Jadi, maukah kamu kirim kerja yang tak pernah ada? Coba tulis lima fakta nyata hari ini.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  }
+ ],
+ "format": "case_study",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Contoh yang ditandai rekaan atau asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://careers.unc.edu/unc-resume-guide-for-students",
+   "verified": "2026-12-06",
+   "claim": "Panduan resume University of North Carolina: satu halaman standar untuk pelajar, hindari tabel/kolom/grafik/kotak teks dan header/footer, istilah persis dari lowongan dimasukkan secara wajar, kata kerja aksi, kuantifikasi dengan hasil nyata, resume induk lalu salinan yang disesuaikan, verifikasi nama perusahaan, AI boleh menulis ulang poin dan memeriksa tulisan tetapi kamu meninjau semua saran demi akurasi dan keaslian"
+  },
+  {
+   "url": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+   "verified": "2026-12-06",
+   "claim": "Halaman CV Layanan Karier Nasional Inggris: font jelas seperti Arial atau Calibri ukuran 11 atau lebih, judul dan poin, minta orang lain memeriksa ejaan dan tata bahasa, sesuaikan dengan iklan lowongan, riwayat kerja terbaru dulu biasanya 2 sampai 3 baris dengan metode STAR, hilangkan usia dan tanggal lahir"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Panduan mengurangi halusinasi: teknik ini mengurangi halusinasi secara signifikan tapi tidak menghapusnya, jadi selalu validasi informasi penting; izinkan 'tidak tahu', kutipan langsung, tarik klaim tanpa dukungan, jalankan beberapa kali lalu bandingkan"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

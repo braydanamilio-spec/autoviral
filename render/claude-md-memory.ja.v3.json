@@ -1,0 +1,201 @@
+{
+  "outro": {
+    "takeaway": "メモは導く、鍵は守らせる。",
+    "action": "今日、絶対のルールを1つ拒否設定にする。",
+    "next": "AIエージェント"
+  },
+  "lang": "ja",
+  "voice": "Kyoko",
+  "series": "一歩ずつわかるAI",
+  "ep": "第14回",
+  "title": "AIがルールを破った：メモか、鍵か",
+  "steps": [
+    "メモ",
+    "ルール",
+    "鍵",
+    "3つの掟"
+  ],
+  "scenes": [
+    {
+      "v": "hook",
+      "step": 0,
+      "lines": [
+        "AIがルール1を破った。",
+        "また？"
+      ],
+      "say": "AIがルール1を破りました。また？",
+      "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+      "v": "stamp",
+      "step": 0,
+      "word": "メモ",
+      "sub": "鍵ではない",
+      "say": "メモリーファイルは、メモであって、鍵ではありません。",
+      "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+      "v": "vis",
+      "step": 1,
+      "say": "「.envは読まないで」と書く。AIはそれを、助言として受け取ります。",
+      "sub": "ベストプラクティスのページより",
+      "src": "https://code.claude.com/docs/en/best-practices",
+      "caption": "ルール",
+      "tone": "cyan",
+      "visual": {
+        "kind": "terminal",
+        "cwd": "~",
+        "lines": [
+          {
+            "cmd": ".envは読まないこと"
+          },
+          {
+            "out": "AI：たいてい守る ✓"
+          }
+        ]
+      }
+    },
+    {
+      "v": "big",
+      "step": 1,
+      "value": "ほぼ",
+      "label": "毎回。でも、いつもではない",
+      "sub": "ベストプラクティスのページ",
+      "say": "ほとんど毎回。でも、ほとんどは、いつもではありません。",
+      "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+      "v": "question",
+      "step": 2,
+      "text": "いつも守らせたい？",
+      "sub": "鍵を使う",
+      "say": "いつも守らせたいなら？鍵を使います。",
+      "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+      "v": "checklist",
+      "step": 3,
+      "show": 1,
+      "title": "3つの掟",
+      "items": [
+        "見つけられないことだけ",
+        "絶対のルール：フックか拒否",
+        "200行未満"
+      ],
+      "sub": "掟1",
+      "say": "1つ目、AIが自分で見つけられないことだけを書く。",
+      "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+      "v": "checklist",
+      "step": 3,
+      "show": 2,
+      "title": "3つの掟",
+      "items": [
+        "見つけられないことだけ",
+        "絶対のルール：フックか拒否",
+        "200行未満"
+      ],
+      "sub": "掟2",
+      "say": "2つ目、例外のないルールは、フックか拒否ルールにする。",
+      "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+      "v": "vis",
+      "step": 2,
+      "say": "フックはスクリプトです。保護されたパスなら、終了コード2で、ブロックします。",
+      "sub": "ドキュメントから短縮",
+      "src": "https://code.claude.com/docs/en/hooks-guide",
+      "caption": "終了コード2",
+      "tone": "red",
+      "visual": {
+        "kind": "terminal",
+        "cwd": "~",
+        "lines": [
+          {
+            "cmd": "exit 2"
+          },
+          {
+            "out": "ブロック：.envは保護中 ✗"
+          }
+        ]
+      },
+      "layer": "expert"
+    },
+    {
+      "v": "big",
+      "step": 2,
+      "value": "200",
+      "label": "1ファイルあたりの行数。ドキュメントの目標",
+      "sub": "メモリーのドキュメント",
+      "say": "目標は、1ファイル200行未満です。",
+      "src": "https://code.claude.com/docs/en/memory",
+      "layer": "expert"
+    },
+    {
+      "v": "checklist",
+      "step": 3,
+      "show": 3,
+      "title": "3つの掟",
+      "items": [
+        "見つけられないことだけ",
+        "絶対のルール：フックか拒否",
+        "200行未満"
+      ],
+      "sub": "掟3",
+      "say": "3つ目、200行未満で、1行ずつ効かせる。",
+      "src": "https://code.claude.com/docs/en/memory",
+      "layer": "expert"
+    },
+    {
+      "v": "recap",
+      "step": 3,
+      "title": "まとめ",
+      "items": [
+        "メモで導く",
+        "絶対のルールは鍵",
+        "短く保つ"
+      ],
+      "sub": "まとめ",
+      "say": "まとめ。メモは導き、鍵は守らせる。短く保ちます。",
+      "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+      "v": "next",
+      "step": 3,
+      "title": "試してみよう",
+      "hint": "絶対のルールを拒否設定に",
+      "sub": "次回：AIエージェント",
+      "say": "AIがルール1を破る前に、鍵を。絶対のルールを1つ、試してみてください。",
+      "src": "https://code.claude.com/docs/en/best-practices"
+    }
+  ],
+  "format": "myth_vs_fact",
+  "value_types": [
+    "runnable_code",
+    "analysis"
+  ],
+  "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+  "sources": [
+    {
+      "url": "https://code.claude.com/docs/en/memory",
+      "verified": "2026-12-06",
+      "claim": "Memory docs: the instruction file is context, not enforced configuration; when to add a line (second mistake, review catch, repeated correction, new teammate); under 200 lines per file; contradicting lines may be picked arbitrarily; multi-step procedures go to skills or path-scoped rules; AGENTS.md; @ imports; project-root file survives compaction; local file kept out of git"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "verified": "2026-12-06",
+      "claim": "Best practices: write only what the AI cannot find itself; the two-question test; a short example file; zero-exception rules belong in a hook or deny rule; deny rules hold in every permission mode; rules match tool calls, not intent; keep the enforced set small, at forty most are preferences"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/hooks-guide",
+      "verified": "2026-12-06",
+      "claim": "Hooks guide: a PreToolUse hook can block edits to protected files by exiting with code 2; the AI receives the reason and adjusts"
+    }
+  ],
+  "native_review": false,
+  "style": {
+    "hook": "hookq",
+    "theme": "ember"
+  }
+}

@@ -1,0 +1,618 @@
+{
+ "outro": {
+  "takeaway": "Satu tugas: pemicu, aksi, cek.",
+  "action": "Tulis satu tugas membosankan jadi satu kalimat hari ini.",
+  "next": "Mengenali penipuan buatan AI"
+ },
+ "lang": "id",
+ "tts": "auto",
+ "series": "AI BERTAHAP",
+ "ep": "PANJANG 14",
+ "title": "Otomatiskan satu tugas membosankan dengan aman",
+ "thumb": {
+  "line1": "TUGAS MEMBOSANKAN:",
+  "line2": "CUMA 3 BAGIAN",
+  "badge": "!",
+  "tag": "DASAR OTOMATISASI"
+ },
+ "chapters": [
+  {
+   "title": "Pengantar",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Tugas membosankan yang sama tiap minggu. Bagaimana kalau jalan sendiri, dan aman? Di video ini kamu akan merancang otomatisasi mungil: satu pemicu, satu aksi, satu pengecekan.",
+     "lines": [
+      "SATU TUGAS BOSAN.",
+      "TIGA BAGIAN."
+     ],
+     "tag": "DASAR OTOMATISASI",
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "compare",
+     "say": "Bedanya begini. Kalau manual, kamu harus ingat, kerjakan tiap langkah, dan berharap tidak ada yang terlewat. Kalau otomatis, pemicu memulainya, aksi mengerjakan langkahnya, dan pengecekan melapor balik.",
+     "title": "MANUAL ATAU OTOMATIS",
+     "left": {
+      "title": "Manual",
+      "items": [
+       "Kamu yang ingat",
+       "Kamu kerjakan semua langkah",
+       "Berharap tak ada yang lolos"
+      ]
+     },
+     "right": {
+      "title": "Otomatis",
+      "items": [
+       "Pemicu memulainya",
+       "Aksi mengerjakan langkah",
+       "Cek melapor balik"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "ingat",
+      "melapor balik"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "points",
+     "say": "Ini rencananya. Pilih satu tugas kecil. Tentukan pemicunya. Tambah aksi dan pengecekan. Uji dengan data palsu. Lalu minta persetujuan orang sebelum langkah yang mengirim, membayar, atau menghapus.",
+     "title": "RENCANANYA",
+     "items": [
+      "Pilih satu tugas kecil",
+      "Tentukan pemicu",
+      "Tambah aksi dan cek",
+      "Uji dengan data palsu",
+      "Langkah berisiko: orang setuju"
+     ],
+     "beats": [
+      "tugas kecil",
+      "data palsu"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    }
+   ]
+  },
+  {
+   "title": "Pilih satu tugas",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Langkah satu: mulai dari yang kecil. Pilih satu tugas yang membosankan, berulang, dan bisa dijelaskan dalam satu kalimat. Kalau tidak bisa, berarti terlalu besar untuk percobaan pertama.",
+     "tag": "LANGKAH 1: MULAI KECIL",
+     "text": "Satu tugas. Satu kalimat.",
+     "beats": [
+      "kecil",
+      "satu kalimat"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "points",
+     "say": "Tugas pertama yang bagus punya tiga ciri. Berulang sesuai jadwal. Langkahnya selalu sama. Dan kalau salah, murah untuk dibatalkan. Menyalin baris, menyusun laporan, atau merapikan daftar semuanya cocok.",
+     "title": "TUGAS PERTAMA YANG BAGUS",
+     "items": [
+      "Sering berulang",
+      "Langkah selalu sama",
+      "Kalau salah, mudah dibatalkan"
+     ],
+     "beats": [
+      "Berulang",
+      "sama",
+      "dibatalkan"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "compare",
+     "say": "Bandingkan dua ide, keduanya karangan. Menyalin jawaban formulir baru ke spreadsheet tiap Senin itu kecil dan aman. Membiarkan bot membalas semua pelanggan dan me-refund pesanan itu besar, dan menyangkut uang. Mulai dari yang pertama.",
+     "title": "KECIL ATAU TERLALU BESAR",
+     "left": {
+      "title": "Mulai dari sini",
+      "items": [
+       "Salin jawaban formulir baru",
+       "Jalan tiap Senin",
+       "Mudah dibatalkan"
+      ]
+     },
+     "right": {
+      "title": "Terlalu besar dulu",
+      "items": [
+       "Balas semua pelanggan",
+       "Refund pesanan",
+       "Sulit dibatalkan"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Senin",
+      "refund"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "flow",
+     "say": "Tulis jadi satu kalimat dengan tiga bagian kosong. Kalau ini terjadi, lakukan itu, dan kabari hasilnya. Contohnya: tiap Senin, salin jawaban baru ke spreadsheet, dan catat berapa baris yang pindah.",
+     "title": "UJI SATU KALIMAT",
+     "nodes": [
+      "Kalau ini terjadi",
+      "Lakukan itu",
+      "Kabari hasilnya"
+     ],
+     "caption": "Templat buatan kami, silakan ubah",
+     "beats": [
+      "Senin",
+      "baris"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    }
+   ]
+  },
+  {
+   "title": "Pemicu dan aksi",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Langkah dua: pemicu. Itulah yang memulai workflow. Dokumentasi n8n menyebut pemicu menjalankan workflow sebagai respons terhadap kejadian atau kondisi tertentu di layananmu.",
+     "tag": "LANGKAH 2: PEMICU",
+     "text": "Apa yang memulainya?",
+     "beats": [
+      "memulai",
+      "kejadian"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/"
+    },
+    {
+     "v": "stat",
+     "say": "Ada aturan dari dokumentasi n8n. Semua workflow produksi butuh minimal satu pemicu untuk menentukan kapan workflow berjalan. Tanpa pemicu, tidak ada jalan otomatis.",
+     "value": "MINIMAL SATU",
+     "label": "pemicu di tiap workflow produksi",
+     "beats": [
+      "minimal satu",
+      "pemicu"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/"
+    },
+    {
+     "v": "points",
+     "say": "Dokumentasi n8n tentang eksekusi menyebut tiga jenis pemicu yang umum. Jadwal, yang berjalan di waktu tertentu. Webhook, yang berjalan saat layanan lain mengirim permintaan. Dan polling, yang memeriksa data baru.",
+     "title": "3 JENIS PEMICU",
+     "items": [
+      "Jadwal: waktu tertentu",
+      "Webhook: permintaan masuk",
+      "Polling: cari data baru"
+     ],
+     "beats": [
+      "Jadwal",
+      "Webhook",
+      "polling"
+     ],
+     "src": "https://docs.n8n.io/workflows/executions/"
+    },
+    {
+     "v": "quote",
+     "say": "Langkah tiga: aksi. Aksi adalah operasi yang mengerjakan tugas tertentu, seperti mengambil data, mengubahnya, atau mengirimnya ke tempat lain. Workflow pertamamu cukup dua atau tiga aksi.",
+     "tag": "LANGKAH 3: AKSI",
+     "text": "Satu langkah, satu tugas.",
+     "beats": [
+      "tertentu",
+      "dua atau tiga"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/"
+    },
+    {
+     "v": "flow",
+     "say": "Bayangkan satu garis lurus. Ambil datanya. Rapikan. Taruh di tempatnya. Tiap langkah satu node, dan tiap node mengerjakan satu hal kecil, jadi kamu bisa melihat di mana masalah mulai.",
+     "title": "SATU GARIS LURUS",
+     "nodes": [
+      "Ambil baris baru",
+      "Rapikan nilainya",
+      "Tulis ke spreadsheet"
+     ],
+     "caption": "Satu node, satu tugas",
+     "beats": [
+      "Ambil",
+      "node"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/"
+    },
+    {
+     "v": "compare",
+     "say": "Langkah yang hanya membaca paling aman. Membaca dan menyalin tidak merugikan siapa pun. Mengirim, membayar, dan menghapus mengubah dunia luar, dan tidak selalu bisa ditarik kembali. Tandai langkah-langkah itu dari sekarang.",
+     "title": "AKSI AMAN ATAU BERISIKO",
+     "left": {
+      "title": "Aman",
+      "items": [
+       "Membaca daftar",
+       "Menyalin nilai",
+       "Catatan untuk diri sendiri"
+      ]
+     },
+     "right": {
+      "title": "Berisiko",
+      "items": [
+       "Mengirim pesan",
+       "Mengeluarkan uang",
+       "Menghapus apa pun"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "hanya membaca",
+      "menghapus"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/"
+    }
+   ]
+  },
+  {
+   "title": "Cek dan catat",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Langkah empat: pengecekan. Otomatisasi yang tak bisa kamu lihat tak bisa kamu percaya. Setelah tiap jalan, kamu ingin tahu: apakah mulai, apa yang dikerjakan, dan apakah selesai.",
+     "tag": "LANGKAH 4: CEK DAN CATAT",
+     "text": "Apa yang jalan? Berhasil?",
+     "beats": [
+      "lihat",
+      "selesai"
+     ],
+     "src": "https://docs.n8n.io/workflows/executions/"
+    },
+    {
+     "v": "stat",
+     "say": "Di n8n, satu kali jalan workflow disebut eksekusi. Dokumentasinya mendefinisikan eksekusi sebagai satu kali jalan workflow, dan daftar eksekusi menampilkan masing-masingnya.",
+     "value": "EKSEKUSI",
+     "label": "satu kali jalan workflow",
+     "beats": [
+      "eksekusi",
+      "satu kali jalan"
+     ],
+     "src": "https://docs.n8n.io/glossary/"
+    },
+    {
+     "v": "points",
+     "say": "Jadi catat apa yang jalan. Untuk tiap jalan, tulis kapan mulai, bagaimana berakhir, dan berapa item yang disentuh. Daftar eksekusi di n8n menampilkan jalan untuk satu workflow atau semuanya.",
+     "title": "APA YANG DICATAT",
+     "items": [
+      "Kapan mulai",
+      "Bagaimana berakhir",
+      "Berapa item disentuh",
+      "Apa yang diubah"
+     ],
+     "beats": [
+      "kapan mulai",
+      "berakhir"
+     ],
+     "src": "https://docs.n8n.io/workflows/executions/"
+    },
+    {
+     "v": "flow",
+     "say": "Kalau gagal, kamu ingin tahu. Di n8n kamu bisa membuat error workflow. Ia dimulai dengan Error Trigger, dan satu error workflow bisa melayani beberapa workflow. Pemakaian umumnya adalah peringatan.",
+     "title": "KALAU GAGAL",
+     "nodes": [
+      "Satu jalan gagal",
+      "Error workflow mulai",
+      "Kamu dapat peringatan"
+     ],
+     "caption": "Terlihat di dokumentasi n8n",
+     "beats": [
+      "gagal",
+      "peringatan"
+     ],
+     "src": "https://docs.n8n.io/flow-logic/error-handling/"
+    }
+   ]
+  },
+  {
+   "title": "Data palsu",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Langkah lima: uji dengan data palsu. Jangan arahkan otomatisasi baru ke pelanggan sungguhan atau uang sungguhan. Buat dulu beberapa baris pura-pura, termasuk kasus aneh seperti nilai kosong atau nama yang sangat panjang.",
+     "tag": "LANGKAH 5: DATA PALSU",
+     "text": "Baris pura-pura dulu.",
+     "beats": [
+      "pura-pura",
+      "kosong"
+     ],
+     "src": "https://docs.n8n.io/data/data-pinning/"
+    },
+    {
+     "v": "stat",
+     "say": "n8n punya fitur untuk ini bernama data pinning. Ia menyimpan keluaran sebuah node supaya jalan berikutnya memakainya lagi, bukan mengambil data baru, dan itu menghindari terpakainya batas layanan luar.",
+     "value": "SEMATKAN",
+     "label": "pakai ulang data tersimpan saat membangun",
+     "beats": [
+      "data pinning",
+      "batas"
+     ],
+     "src": "https://docs.n8n.io/data/data-pinning/"
+    },
+    {
+     "v": "terminal",
+     "say": "Ini ilustrasi file uji palsu. Tiga baris pura-pura, satu sengaja dirusak. Jalankan workflow, lalu baca hasilnya sebelum mendekati data asli. Harapannya dua tertulis dan satu ditandai.",
+     "title": "UJI PALSU",
+     "nodes": [
+      "Baris palsu",
+      "Jalankan",
+      "Baca hasil"
+     ],
+     "caption": "Data karangan",
+     "beats": [
+      "baris",
+      "ditandai"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "baris uji: ana, (kosong), ana"
+       },
+       {
+        "out": "harapan: 2 tertulis, 1 ditandai"
+       }
+      ]
+     },
+     "src": "https://docs.n8n.io/data/data-pinning/"
+    },
+    {
+     "v": "compare",
+     "say": "Jalan uji dan jalan sungguhan itu berbeda. Di n8n, eksekusi manual adalah yang kamu mulai sendiri dari editor. Eksekusi produksi mulai saat pemicu aktif di workflow yang sudah dipublikasikan. Uji manual dulu.",
+     "title": "UJI ATAU SUNGGUHAN",
+     "left": {
+      "title": "Jalan manual",
+      "items": [
+       "Kamu tekan tombolnya",
+       "Data tersemat boleh",
+       "Aman diulang"
+      ]
+     },
+     "right": {
+      "title": "Jalan produksi",
+      "items": [
+       "Pemicu yang aktif",
+       "Data tersemat diabaikan",
+       "Efek nyata"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "manual",
+      "produksi"
+     ],
+     "src": "https://docs.n8n.io/glossary/"
+    }
+   ]
+  },
+  {
+   "title": "Orang bilang ya",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Langkah enam: orang bilang ya. Apa pun yang mengirim, membayar, atau menghapus sebaiknya menunggu orang dulu. Panduan n8n tentang tinjauan manusia untuk alat AI menyarankan hal sama: mulai dengan tinjauan menyala, lalu kurangi pengawasan seiring kepercayaan tumbuh.",
+     "tag": "LANGKAH 6: ORANG BILANG YA",
+     "text": "Kirim, bayar, hapus: tanya dulu.",
+     "beats": [
+      "orang",
+      "kepercayaan"
+     ],
+     "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+    },
+    {
+     "v": "flow",
+     "say": "Begini cara persetujuan bekerja di panduan itu. Workflow berhenti sejenak. Permintaan dikirim ke seorang manusia, menunjukkan apa yang akan terjadi. Orang itu menyetujui atau menolak. Kalau ditolak, aksinya dibatalkan.",
+     "title": "LINGKARAN PERSETUJUAN",
+     "nodes": [
+      "Workflow berhenti",
+      "Orang melihat aksinya",
+      "Setuju atau tolak"
+     ],
+     "caption": "Ditolak berarti batal",
+     "beats": [
+      "berhenti",
+      "ditolak"
+     ],
+     "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+    },
+    {
+     "v": "points",
+     "say": "Langkah mana yang perlu persetujuan? Mengirim pesan ke orang lain. Mengeluarkan uang. Menghapus atau menimpa data. Mengubah siapa yang punya akses. Kalau kamu ragu, tambahkan persetujuan.",
+     "title": "TANYA ORANG DULU",
+     "items": [
+      "Kirim ke orang lain",
+      "Mengeluarkan uang",
+      "Hapus atau timpa",
+      "Ubah akses"
+     ],
+     "beats": [
+      "Mengirim",
+      "Menghapus"
+     ],
+     "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+    }
+   ]
+  },
+  {
+   "title": "Lebih dalam",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Sekarang lebih dalam, ke hal yang biasanya salah. Tiga jebakan menjerat kebanyakan pemula: menguji di data sungguhan, kegagalan diam-diam, dan memberi otomatisasi kuasa lebih dari yang dibutuhkan.",
+     "lines": [
+      "LEBIH DALAM:",
+      "3 JEBAKAN"
+     ],
+     "tag": "UNTUK YANG SUDAH MAHIR",
+     "src": "https://docs.n8n.io/glossary/",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Jebakan satu: data tersemat menyembunyikan perubahan. Dokumentasi bilang workflow produksi mengabaikan data tersemat dan mengambil data baru tiap jalan. Jadi uji yang lolos dengan data tersemat bisa gagal saat live. Lepas sematan dan uji ulang dengan sampel kecil asli, hanya baca.",
+     "title": "JEBAKAN 1: DATA TERSEMAT",
+     "items": [
+      "Data tersemat lolos uji",
+      "Produksi mengabaikannya",
+      "Lepas, uji ulang hanya-baca"
+     ],
+     "beats": [
+      "mengabaikan",
+      "Lepas"
+     ],
+     "src": "https://docs.n8n.io/glossary/",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Jebakan dua: mengulang bukan memperbaiki. n8n punya pengaturan Retry On Fail yang mengulang node sampai berhasil, dan On Error untuk berhenti atau lanjut. Mengulang pembacaan itu aman. Mengulang pengiriman bisa terkirim dua kali. Itu penalaran kami sendiri, jadi pilih per langkah.",
+     "title": "ULANG ATAU BERHENTI",
+     "left": {
+      "title": "Aman diulang",
+      "items": [
+       "Membaca daftar",
+       "Mengambil halaman",
+       "Memeriksa status"
+      ]
+     },
+     "right": {
+      "title": "Berisiko diulang",
+      "items": [
+       "Mengirim pesan",
+       "Membuat catatan",
+       "Membayar tagihan"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "mengulang",
+      "dua kali"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Jebakan tiga: kuasa berlebih. Kredensial adalah detail autentikasi tersimpan yang membuat node bisa mengakses layanan. Beri tiap workflow akses tersempit yang cukup untuk tugasnya, dan jangan tempel rahasia di catatan atau obrolan.",
+     "title": "KUASA SEKECIL MUNGKIN",
+     "nodes": [
+      "Sebut tugasnya",
+      "Beri akses itu saja",
+      "Rahasia jangan di catatan"
+     ],
+     "caption": "Akses tersempit yang berfungsi",
+     "beats": [
+      "Kredensial",
+      "rahasia"
+     ],
+     "src": "https://docs.n8n.io/glossary/",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Ringkasan",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Untuk merangkum. Pilih satu tugas kecil. Tentukan pemicu. Tambah aksi. Tambah pengecekan yang mencatat tiap jalan. Uji dengan data palsu. Dan tanya orang dulu sebelum apa pun yang mengirim, membayar, atau menghapus.",
+     "title": "RINGKASAN",
+     "items": [
+      "Pilih satu tugas kecil",
+      "Tentukan pemicu",
+      "Tambah aksi dan cek",
+      "Uji dengan data palsu",
+      "Orang setujui langkah berisiko"
+     ],
+     "beats": [
+      "tugas kecil",
+      "data palsu"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "flow",
+     "say": "Coba hari ini. Tulis satu tugas membosankan jadi satu kalimat: kalau ini terjadi, lakukan itu, kabari hasilnya. Jangan bangun apa-apa dulu. Cukup tandai langkah mana yang berisiko.",
+     "title": "COBA HARI INI",
+     "nodes": [
+      "Tulis kalimatnya",
+      "Tandai langkah berisiko",
+      "Tambah cek manusia"
+     ],
+     "caption": "Sepuluh menit cukup",
+     "beats": [
+      "kalimat",
+      "berisiko"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "points",
+     "say": "Jadi, satu tugas membosankan, tiga bagian: pemicu, aksi, dan cek. Itu cukup untuk mulai, dengan aman. Coba hari ini. Lain kali, cara mengenali penipuan buatan AI.",
+     "title": "SATU TUGAS, TIGA BAGIAN",
+     "items": [
+      "Pemicu: yang memulai",
+      "Aksi: yang dikerjakan",
+      "Cek: yang terjadi"
+     ],
+     "beats": [
+      "satu tugas",
+      "tiga bagian"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    }
+   ]
+  }
+ ],
+ "format": "mini_project",
+ "value_types": [
+  "runnable_code",
+  "decision_framework",
+  "checklist",
+  "comparison_table",
+  "pitfalls"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Contoh yang ditandai rekaan atau asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://docs.n8n.io/workflows/",
+   "verified": "2026-12-06",
+   "claim": "Workflow adalah kumpulan node yang terhubung untuk mengotomatiskan sebuah proses; ia mulai saat kondisi pemicu terjadi"
+  },
+  {
+   "url": "https://docs.n8n.io/glossary/",
+   "verified": "2026-12-06",
+   "claim": "Glosarium: eksekusi adalah satu kali jalan; node pemicu memulai workflow; kredensial adalah detail autentikasi tersimpan; data tersemat diabaikan di produksi; eksekusi manual vs produksi"
+  },
+  {
+   "url": "https://docs.n8n.io/workflows/executions/",
+   "verified": "2026-12-06",
+   "claim": "Dua mode eksekusi (manual, produksi); pemicu jadwal, webhook, dan polling; daftar eksekusi per workflow atau untuk semua workflow"
+  },
+  {
+   "url": "https://docs.n8n.io/data/data-pinning/",
+   "verified": "2026-12-06",
+   "claim": "Data pinning menyimpan keluaran sebuah node untuk dipakai ulang saat pengembangan dan menghindari terpakainya batas sumber daya luar; tidak tersedia di produksi; data tiruan bisa dibuat dengan node Code atau Edit Fields"
+  },
+  {
+   "url": "https://docs.n8n.io/flow-logic/error-handling/",
+   "verified": "2026-12-06",
+   "claim": "Error workflow dimulai dengan Error Trigger, satu error workflow bisa melayani beberapa workflow, contoh peringatan; node Stop and Error"
+  },
+  {
+   "url": "https://docs.n8n.io/workflows/components/nodes/",
+   "verified": "2026-12-06",
+   "claim": "Node adalah blok pembangun; pemicu mulai saat ada kejadian; semua workflow produksi butuh minimal satu pemicu; aksi adalah operasi tertentu; pengaturan Retry On Fail dan On Error"
+  },
+  {
+   "url": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+   "verified": "2026-12-06",
+   "claim": "Tinjauan manusia sebelum alat AI berjalan: workflow berhenti, peninjau melihat aksinya lalu menyetujui atau menolak; cocok untuk aksi yang tak bisa dibatalkan; mulai dengan tinjauan menyala, kurangi pengawasan seiring kepercayaan tumbuh"
+  }
+ ],
+ "native_review": false
+}

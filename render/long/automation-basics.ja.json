@@ -1,0 +1,626 @@
+{
+  "outro": {
+    "takeaway": "1つの作業を、きっかけ・処理・確認に分ける。",
+    "action": "今日、退屈な作業を1文で書き出す。",
+    "next": "AIが作る詐欺の見分け方"
+  },
+  "lang": "ja",
+  "tts": "auto",
+  "series": "一歩ずつAI",
+  "ep": "長編14",
+  "title": "退屈な作業を、安全に自動化する方法",
+  "thumb": {
+    "line1": "退屈な作業を1つ：",
+    "line2": "部品は3つだけ",
+    "badge": "！",
+    "tag": "自動化の基本"
+  },
+  "chapters": [
+    {
+      "title": "はじめに",
+      "intro": true,
+      "scenes": [
+        {
+          "v": "title",
+          "say": "毎週やっている、あの退屈な作業、ありませんか？勝手に動いてくれたら、楽ですよね。この動画では、小さな自動化を1つ設計します。きっかけ、処理、確認の3つだけです。難しいプログラミングの話は出てきません。",
+          "lines": [
+            "退屈な作業を",
+            "3つの部品で。"
+          ],
+          "tag": "自動化の基本",
+          "beats": [
+            "退屈",
+            "3つ"
+          ],
+          "src": "https://docs.n8n.io/workflows/"
+        },
+        {
+          "v": "compare",
+          "say": "違いはこうです。手作業だと、自分で思い出して、全部の手順をこなして、抜けがないことを祈ります。自動化すると、きっかけで始まり、処理が手順を進め、確認が結果を知らせてくれます。",
+          "title": "手作業と自動化",
+          "left": {
+            "title": "手作業",
+            "items": [
+              "自分で思い出す",
+              "全部の手順を自分でやる",
+              "抜けがないか不安"
+            ]
+          },
+          "right": {
+            "title": "自動化",
+            "items": [
+              "きっかけで始まる",
+              "処理が手順を進める",
+              "確認が結果を知らせる"
+            ]
+          },
+          "beats": [
+            "思い出",
+            "知らせ"
+          ],
+          "src": "https://docs.n8n.io/workflows/",
+          "bad_left": true
+        },
+        {
+          "v": "points",
+          "say": "進め方は5つです。小さな作業を1つ選ぶ。きっかけを決める。処理と確認を足す。ダミーのデータで試す。そして、送る、支払う、消すの前には、人に確認してもらいます。",
+          "title": "進め方",
+          "items": [
+            "小さな作業を1つ選ぶ",
+            "きっかけを決める",
+            "処理と確認を足す",
+            "ダミーのデータで試す",
+            "危ない手順は人がOK"
+          ],
+          "beats": [
+            "小さな作業",
+            "ダミー"
+          ],
+          "src": "https://docs.n8n.io/workflows/"
+        }
+      ]
+    },
+    {
+      "title": "小さな作業を選ぶ",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "ステップ1、小さく始めます。退屈で、繰り返しで、1文で説明できる作業を選びましょう。1文で言えないなら、最初の1回には大きすぎます。経理の月末作業のような、地味な繰り返しが向いています。",
+          "tag": "ステップ1：小さく始める",
+          "text": "1つの作業。1文で。",
+          "beats": [
+            "小さく",
+            "1文"
+          ],
+          "src": "https://docs.n8n.io/workflows/"
+        },
+        {
+          "v": "points",
+          "say": "最初に向く作業には3つの特徴があります。決まった間隔で繰り返す。手順がいつも同じ。そして、間違えても直しやすい。行の転記や、報告書の保存、リストの整理が当てはまります。総務や経理の現場にも、ありそうな作業ばかりです。",
+          "title": "最初に向く作業",
+          "items": [
+            "よく繰り返す",
+            "手順がいつも同じ",
+            "間違えても戻せる"
+          ],
+          "beats": [
+            "繰り返す",
+            "同じ",
+            "直しやすい"
+          ],
+          "src": "https://docs.n8n.io/workflows/"
+        },
+        {
+          "v": "compare",
+          "say": "架空の例で比べます。毎週月曜に、アンケートの新しい回答をシートに写すのは、小さくて安全です。お客様全員に自動で返信して、返金までするのは、大きいうえにお金が動きます。まず前者です。",
+          "title": "小さい？大きすぎる？",
+          "left": {
+            "title": "ここから",
+            "items": [
+              "新しい回答を写す",
+              "毎週月曜に動く",
+              "やり直しやすい"
+            ]
+          },
+          "right": {
+            "title": "今は大きすぎる",
+            "items": [
+              "お客様に返信",
+              "注文を返金",
+              "戻しにくい"
+            ]
+          },
+          "beats": [
+            "月曜",
+            "返金"
+          ],
+          "src": "https://docs.n8n.io/workflows/",
+          "bad_left": false
+        },
+        {
+          "v": "flow",
+          "say": "空欄が3つある1文で書きます。こうなったら、これをして、結果を教えて。例えば、毎週月曜に、新しい回答をシートに写して、何行移したかを残す。ここまで書ければ、次に何をすればいいかが見えてきます。",
+          "title": "1文テスト",
+          "nodes": [
+            "こうなったら",
+            "これをして",
+            "結果を教えて"
+          ],
+          "caption": "私たちの型です。調整してください",
+          "beats": [
+            "月曜",
+            "何行"
+          ],
+          "src": "https://docs.n8n.io/workflows/"
+        }
+      ]
+    },
+    {
+      "title": "きっかけと処理",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "ステップ2、きっかけです。ワークフローを始めるものを指します。n8nのドキュメントによると、トリガーは、サービスで起きた特定のイベントや条件に反応して、ワークフローを始めます。",
+          "tag": "ステップ2：きっかけ",
+          "text": "何で始まる？",
+          "beats": [
+            "始める",
+            "イベント"
+          ],
+          "src": "https://docs.n8n.io/workflows/components/nodes/"
+        },
+        {
+          "v": "stat",
+          "say": "n8nのドキュメントにあるルールです。本番のワークフローには、いつ動かすかを決めるトリガーが、少なくとも1つ必要です。トリガーがなければ、自動では動きません。",
+          "value": "最低1つ",
+          "label": "本番のワークフローに必要なトリガー",
+          "beats": [
+            "少なくとも1つ",
+            "トリガー"
+          ],
+          "src": "https://docs.n8n.io/workflows/components/nodes/"
+        },
+        {
+          "v": "points",
+          "say": "実行についてのドキュメントには、よくあるトリガーが3種類出てきます。決まった時刻に動くスケジュール。ほかのサービスからリクエストが届いて動くウェブフック。そして、新しいデータを見に行くポーリングです。",
+          "title": "トリガー3種類",
+          "items": [
+            "スケジュール：決めた時刻",
+            "ウェブフック：リクエストが届く",
+            "ポーリング：新着を見に行く"
+          ],
+          "beats": [
+            "スケジュール",
+            "ウェブフック",
+            "ポーリング"
+          ],
+          "src": "https://docs.n8n.io/workflows/executions/"
+        },
+        {
+          "v": "quote",
+          "say": "ステップ3、処理です。処理は、データを取ってくる、変える、どこかに送るなど、決まった仕事をする部品です。最初のワークフローは、2つか3つの処理にとどめましょう。",
+          "tag": "ステップ3：処理",
+          "text": "1つの手順に、1つの仕事。",
+          "beats": [
+            "決まった仕事",
+            "2つか3つ"
+          ],
+          "src": "https://docs.n8n.io/workflows/components/nodes/"
+        },
+        {
+          "v": "flow",
+          "say": "一直線に考えます。データを取る。整える。しかるべき場所に置く。1つの手順が1つのノードで、1つのノードは小さな仕事だけ。だから、どこで問題が起きたか見えるのです。",
+          "title": "一直線に並べる",
+          "nodes": [
+            "新しい行を取る",
+            "値を整える",
+            "シートに書く"
+          ],
+          "caption": "1ノード、1仕事",
+          "beats": [
+            "取る",
+            "ノード"
+          ],
+          "src": "https://docs.n8n.io/workflows/components/nodes/"
+        },
+        {
+          "v": "compare",
+          "say": "読むだけの手順が、いちばん安全です。読む、写すだけなら、誰も困りません。送る、支払う、消すは、外の世界を変えてしまい、いつも元に戻せるとは限りません。その手順には、今のうちに印をつけましょう。",
+          "title": "安全な処理と危ない処理",
+          "left": {
+            "title": "安全",
+            "items": [
+              "一覧を読む",
+              "値を写す",
+              "自分用のメモを書く"
+            ]
+          },
+          "right": {
+            "title": "危ない",
+            "items": [
+              "メッセージを送る",
+              "お金を使う",
+              "何かを消す"
+            ]
+          },
+          "beats": [
+            "読むだけ",
+            "消す"
+          ],
+          "src": "https://docs.n8n.io/workflows/components/nodes/",
+          "bad_left": false
+        }
+      ]
+    },
+    {
+      "title": "確認と記録",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "ステップ4、確認です。見えない自動化は、信用できません。実行のたびに、始まったか、何をしたか、最後まで終わったかを知りたいですよね。朝出社して、動いたかどうかわからない。それでは、安心できません。",
+          "tag": "ステップ4：確認と記録",
+          "text": "何が動いた？うまくいった？",
+          "beats": [
+            "見えない",
+            "終わった"
+          ],
+          "src": "https://docs.n8n.io/workflows/executions/"
+        },
+        {
+          "v": "stat",
+          "say": "n8nでは、ワークフローの1回の実行を、エクゼキューションと呼びます。ドキュメントでは、ワークフローを1回動かすことと定義されていて、実行の一覧で1件ずつ見られます。",
+          "value": "実行",
+          "label": "ワークフローの1回の動き",
+          "beats": [
+            "エクゼキューション",
+            "1回"
+          ],
+          "src": "https://docs.n8n.io/glossary/"
+        },
+        {
+          "v": "points",
+          "say": "だから、何が動いたかを記録します。実行ごとに、いつ始まったか、どう終わったか、何件を処理したか、何を変えたかを残します。n8nの実行一覧では、1つのワークフローの分も、全体の分も見られます。",
+          "title": "記録すること",
+          "items": [
+            "いつ始まったか",
+            "どう終わったか",
+            "何件を処理したか",
+            "何を変えたか"
+          ],
+          "beats": [
+            "始まった",
+            "終わった"
+          ],
+          "src": "https://docs.n8n.io/workflows/executions/"
+        },
+        {
+          "v": "flow",
+          "say": "失敗したときは、すぐ知りたいですよね。n8nには、エラー用のワークフローを設定できます。エラートリガーから始まり、1つのエラー用ワークフローを、複数のワークフローで共有できます。よくある使い方は、通知です。",
+          "title": "失敗したとき",
+          "nodes": [
+            "実行が失敗する",
+            "エラー用が動き出す",
+            "通知が届く"
+          ],
+          "caption": "n8nのドキュメントより",
+          "beats": [
+            "失敗",
+            "通知"
+          ],
+          "src": "https://docs.n8n.io/flow-logic/error-handling/"
+        }
+      ]
+    },
+    {
+      "title": "ダミーのデータ",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "ステップ5、ダミーのデータで試します。作ったばかりの自動化を、本物のお客様やお金に向けてはいけません。まず、数行の架空のデータを作ります。空欄や、やたら長い名前といった、変なケースも入れましょう。",
+          "tag": "ステップ5：ダミーデータ",
+          "text": "まずは、架空の行から。",
+          "beats": [
+            "ダミー",
+            "空欄"
+          ],
+          "src": "https://docs.n8n.io/data/data-pinning/"
+        },
+        {
+          "v": "stat",
+          "say": "n8nには、データのピン留めという機能があります。ノードの出力を保存して、次からは新しく取り直さずに使い回せます。外部サービスの利用上限も使い切らずに済みます。",
+          "value": "ピン留め",
+          "label": "作っている間は、保存したデータを使い回す",
+          "beats": [
+            "ピン留め",
+            "上限"
+          ],
+          "src": "https://docs.n8n.io/data/data-pinning/"
+        },
+        {
+          "v": "terminal",
+          "say": "ダミーのテスト表のイメージです。架空の3行のうち、1行はわざと壊してあります。ワークフローを動かして、本物のデータに触れる前に結果を読みます。書き込み2件、要確認1件が期待どおりです。本番の前に、失敗の形を見ておくのが目的です。",
+          "title": "ダミーでテスト",
+          "nodes": [
+            "ダミーの行",
+            "動かす",
+            "結果を読む"
+          ],
+          "caption": "架空のデータ",
+          "term": {
+            "title": "説明用のイメージ",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "テスト行：田中、（空）、佐藤"
+              },
+              {
+                "out": "期待：書き込み2件、要確認1件"
+              }
+            ]
+          },
+          "beats": [
+            "3行",
+            "要確認"
+          ],
+          "src": "https://docs.n8n.io/data/data-pinning/"
+        },
+        {
+          "v": "compare",
+          "say": "テスト実行と本番実行は別物です。n8nでは、手動実行は、エディタから自分で始める実行。本番実行は、公開したワークフローで、トリガーが働いたときの実行です。まず手動で試しましょう。",
+          "title": "テストか、本番か",
+          "left": {
+            "title": "手動実行",
+            "items": [
+              "自分でボタンを押す",
+              "ピン留めを使える",
+              "何度でも試せる"
+            ]
+          },
+          "right": {
+            "title": "本番実行",
+            "items": [
+              "トリガーが動かす",
+              "ピン留めは無視",
+              "実際に影響が出る"
+            ]
+          },
+          "beats": [
+            "手動",
+            "本番"
+          ],
+          "src": "https://docs.n8n.io/glossary/",
+          "bad_left": false
+        }
+      ]
+    },
+    {
+      "title": "人がOKを出す",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "ステップ6、人がOKを出します。送る、支払う、消すは、最初のうちは人の確認を待たせましょう。n8nのAIツール向けのガイドも、最初はレビューを有効にして、自信がついたら監督を減らす、と勧めています。",
+          "tag": "ステップ6：人がOKを出す",
+          "text": "送る、支払う、消す。先に確認。",
+          "beats": [
+            "人の確認",
+            "自信"
+          ],
+          "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+        },
+        {
+          "v": "flow",
+          "say": "そのガイドの承認の流れです。ワークフローが一時停止します。何が起きるかを示した依頼が、人に届きます。人が承認か却下をします。却下なら、その処理は取り消されます。",
+          "title": "承認の流れ",
+          "nodes": [
+            "ワークフローが止まる",
+            "人が内容を見る",
+            "承認か却下"
+          ],
+          "caption": "却下なら取り消し",
+          "beats": [
+            "一時停止",
+            "却下"
+          ],
+          "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+        },
+        {
+          "v": "points",
+          "say": "どの手順に承認が要るか。ほかの人にメッセージを送るとき。お金を使うとき。データを消す、上書きするとき。アクセス権を変えるとき。迷ったら、承認を足しましょう。",
+          "title": "先に人に確認",
+          "items": [
+            "ほかの人に送る",
+            "お金を使う",
+            "消す・上書きする",
+            "アクセス権を変える"
+          ],
+          "beats": [
+            "送る",
+            "消す"
+          ],
+          "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+        }
+      ]
+    },
+    {
+      "title": "深掘り",
+      "scenes": [
+        {
+          "v": "title",
+          "say": "ここからは深掘りです。初心者がつまずきやすい落とし穴は3つ。本物のデータでテストすること、気づかない失敗、そして、仕事に必要以上の権限を持たせることです。",
+          "lines": [
+            "深掘り：",
+            "落とし穴3つ"
+          ],
+          "tag": "経験者向け",
+          "beats": [
+            "深掘り",
+            "3つ"
+          ],
+          "src": "https://docs.n8n.io/glossary/",
+          "layer": "expert"
+        },
+        {
+          "v": "points",
+          "say": "落とし穴1、ピン留めは変化を隠します。ドキュメントによると、本番のワークフローはピン留めデータを無視して、毎回新しいデータを取ります。ピン留めで通ったテストも、本番では失敗することがあります。外して、少量の本物のデータで、読み取りだけで試し直しましょう。",
+          "title": "落とし穴1：ピン留め",
+          "items": [
+            "ピン留めでテストが通る",
+            "本番では無視される",
+            "外して、読むだけで再テスト"
+          ],
+          "beats": [
+            "無視",
+            "外して"
+          ],
+          "src": "https://docs.n8n.io/glossary/",
+          "layer": "expert"
+        },
+        {
+          "v": "compare",
+          "say": "落とし穴2、リトライは修正ではありません。n8nには、成功するまで再実行する設定と、止めるか続けるかを選ぶエラー時の設定があります。読み取りのリトライは問題ありません。送信のリトライは、二重に送るかもしれません。これは私たちの考えなので、手順ごとに選んでください。",
+          "title": "リトライか、停止か",
+          "left": {
+            "title": "リトライしてよい",
+            "items": [
+              "一覧を読む",
+              "ページを取得する",
+              "状態を確認する"
+            ]
+          },
+          "right": {
+            "title": "リトライは危ない",
+            "items": [
+              "メッセージを送る",
+              "レコードを作る",
+              "請求書を支払う"
+            ]
+          },
+          "beats": [
+            "リトライ",
+            "二重"
+          ],
+          "src": "https://docs.n8n.io/workflows/components/nodes/",
+          "layer": "expert",
+          "bad_left": false
+        },
+        {
+          "v": "flow",
+          "say": "落とし穴3、権限が強すぎること。認証情報は、ノードがサービスに入るための、保存された認証の詳細です。ワークフローごとに、仕事に足りる最小限のアクセスだけを与えます。秘密の値を、メモやチャットに貼らないでください。",
+          "title": "最小限の権限",
+          "nodes": [
+            "仕事を言葉にする",
+            "必要なアクセスだけ",
+            "秘密はメモに書かない"
+          ],
+          "caption": "動く範囲で、いちばん狭く",
+          "beats": [
+            "認証情報",
+            "秘密"
+          ],
+          "src": "https://docs.n8n.io/glossary/",
+          "layer": "expert"
+        }
+      ]
+    },
+    {
+      "title": "まとめ",
+      "scenes": [
+        {
+          "v": "points",
+          "say": "まとめます。小さな作業を1つ選ぶ。トリガーを決める。処理を足す。実行を記録する確認を足す。ダミーのデータで試す。そして、送る、支払う、消すの前に、人に確認してもらう。",
+          "title": "まとめ",
+          "items": [
+            "小さな作業を1つ選ぶ",
+            "トリガーを決める",
+            "処理と確認を足す",
+            "ダミーのデータで試す",
+            "危ない手順は人がOK"
+          ],
+          "beats": [
+            "小さな作業",
+            "ダミー"
+          ],
+          "src": "https://docs.n8n.io/workflows/"
+        },
+        {
+          "v": "flow",
+          "say": "今日やってみてください。退屈な作業を1文で書きます。こうなったら、これをして、結果を教えて。まだ何も作らなくて構いません。危ない手順に印をつけるだけです。",
+          "title": "今日やること",
+          "nodes": [
+            "1文で書く",
+            "危ない手順に印",
+            "人の確認を足す"
+          ],
+          "caption": "10分で十分",
+          "beats": [
+            "1文",
+            "危ない"
+          ],
+          "src": "https://docs.n8n.io/workflows/"
+        },
+        {
+          "v": "points",
+          "say": "退屈な作業を1つ、3つの部品に分けました。トリガー、処理、確認です。これだけで、安全に始められます。まずは1つ、小さく試してください。今日、やってみましょう。次回は、AIが作る詐欺の見分け方です。",
+          "title": "1つの作業、3つの部品",
+          "items": [
+            "きっかけ：何で始まる",
+            "処理：何をする",
+            "確認：何が起きた"
+          ],
+          "beats": [
+            "3つの部品",
+            "今日"
+          ],
+          "src": "https://docs.n8n.io/workflows/"
+        }
+      ]
+    }
+  ],
+  "format": "mini_project",
+  "value_types": [
+    "runnable_code",
+    "decision_framework",
+    "checklist",
+    "comparison_table",
+    "pitfalls"
+  ],
+  "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。作り話や仮定の例はイメージです。",
+  "sources": [
+    {
+      "url": "https://docs.n8n.io/workflows/",
+      "verified": "2026-12-06",
+      "claim": "A workflow is a collection of nodes connected together to automate a process; it begins when a trigger condition occurs"
+    },
+    {
+      "url": "https://docs.n8n.io/glossary/",
+      "verified": "2026-12-06",
+      "claim": "Glossary: execution is a single run; trigger node starts a workflow; credential is stored authentication details; pinned data is ignored in production; manual vs production execution"
+    },
+    {
+      "url": "https://docs.n8n.io/workflows/executions/",
+      "verified": "2026-12-06",
+      "claim": "Two execution modes (manual, production); schedule, webhook and polling triggers; executions lists per workflow or for all workflows"
+    },
+    {
+      "url": "https://docs.n8n.io/data/data-pinning/",
+      "verified": "2026-12-06",
+      "claim": "Data pinning saves a node's output for reuse during development, avoids consuming external resource limits; not available in production; mock data can be built with Code or Edit Fields nodes"
+    },
+    {
+      "url": "https://docs.n8n.io/flow-logic/error-handling/",
+      "verified": "2026-12-06",
+      "claim": "Error workflow starts with an Error Trigger, one error workflow can serve several workflows, example alerts; Stop and Error node"
+    },
+    {
+      "url": "https://docs.n8n.io/workflows/components/nodes/",
+      "verified": "2026-12-06",
+      "claim": "Nodes are building blocks; triggers start on events; all production workflows need at least one trigger; actions are specific operations; Retry On Fail and On Error settings"
+    },
+    {
+      "url": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+      "verified": "2026-12-06",
+      "claim": "Human review before an AI tool runs: workflow pauses, reviewer sees the action and approves or denies; suits irreversible actions; start with review on, reduce oversight as confidence grows"
+    }
+  ],
+  "native_review": false
+}

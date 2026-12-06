@@ -1,0 +1,222 @@
+{
+ "outro": {
+  "takeaway": "AI के सुनने से पहले पूछें।",
+  "action": "आज अपनी पहली पंक्ति लिखें।",
+  "next": "मॉडल चुनना"
+ },
+ "lang": "hi",
+ "voice": "Lekha",
+ "series": "AI कदम दर कदम",
+ "ep": "एपिसोड 14",
+ "title": "मीटिंग में AI: सबकी हामी?",
+ "steps": [
+  "सुनना",
+  "पूछना",
+  "जाँच",
+  "साझा"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI नोट्स पर",
+    "किसने हामी भरी?"
+   ],
+   "say": "AI नोट्स की हामी किसने भरी? मानकर नहीं चलिए।",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "पहले पूछें",
+   "sub": "फिर AI को सुनने दें",
+   "say": "AI के सुनने से पहले पूछिए।",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "शुरू में बोलिए: आज मैं AI नोट्स लेना चाहता हूँ। किसी को आपत्ति?",
+   "sub": "हमारा सुझाया वाक्य",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+   "caption": "बोलकर कहें",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "आज AI नोट्स लूँगा।"
+     },
+     {
+      "out": "किसी को आपत्ति है?"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "क़रीब 11",
+   "label": "अमेरिकी राज्यों में सबकी सहमति",
+   "sub": "क़ानून जगह से बदलते हैं, क़ानूनी सलाह नहीं",
+   "say": "अमेरिका में क़रीब 11 राज्यों में सबकी सहमति चाहिए। क़ानून जगह के हिसाब से अलग होते हैं।",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "AI उनकी जगह हाँ कहे?",
+   "sub": "नहीं, वे ख़ुद हाँ कहें",
+   "say": "क्या AI उनकी जगह हाँ कह सकता है? नहीं। और शक हो तो सख़्त नियम मानिए।",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "4 क़दम",
+   "items": [
+    "पहले सबसे पूछें",
+    "ज़िम्मेदार और तारीख़",
+    "ट्रांसक्रिप्ट से मिलाएँ",
+    "जो तय हुआ, वही बाँटें"
+   ],
+   "sub": "क़दम 1",
+   "say": "एक: पहले सबसे पूछिए।",
+   "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "4 क़दम",
+   "items": [
+    "पहले सबसे पूछें",
+    "ज़िम्मेदार और तारीख़",
+    "ट्रांसक्रिप्ट से मिलाएँ",
+    "जो तय हुआ, वही बाँटें"
+   ],
+   "sub": "क़दम 2",
+   "say": "दो: प्रॉम्प्ट में ज़िम्मेदार और तारीख़ लिखिए।",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "तीन: जाँच। एक गढ़ा मामला: नोट्स में शुक्रवार है, ट्रांसक्रिप्ट में कोई तारीख़ नहीं।",
+   "sub": "एक गढ़ा उदाहरण",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "ग़लत तारीख़",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "नोट्स: शुक्रवार तक"
+     },
+     {
+      "out": "ट्रांसक्रिप्ट: तारीख़ नहीं"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "4 क़दम",
+   "items": [
+    "पहले सबसे पूछें",
+    "ज़िम्मेदार और तारीख़",
+    "ट्रांसक्रिप्ट से मिलाएँ",
+    "जो तय हुआ, वही बाँटें"
+   ],
+   "sub": "क़दम 3",
+   "say": "तीन: ट्रांसक्रिप्ट से मिलाइए।",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 4,
+   "title": "4 क़दम",
+   "items": [
+    "पहले सबसे पूछें",
+    "ज़िम्मेदार और तारीख़",
+    "ट्रांसक्रिप्ट से मिलाएँ",
+    "जो तय हुआ, वही बाँटें"
+   ],
+   "sub": "क़दम 4",
+   "say": "चार: वही बाँटिए जिस पर सहमति थी।",
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "सार",
+   "items": [
+    "पहले पूछें",
+    "साफ़ प्रॉम्प्ट",
+    "जाँचें",
+    "सोचकर बाँटें"
+   ],
+   "sub": "सार",
+   "say": "सार: पूछिए, साफ़ प्रॉम्प्ट दीजिए, जाँचिए, सोच-समझकर बाँटिए।",
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "आज़माएँ",
+   "hint": "अगली मीटिंग की पहली पंक्ति लिखें",
+   "sub": "अगला: सही मॉडल चुनना",
+   "say": "तो AI को सुनने की हामी किसने दी? आज़माइए: अगली मीटिंग में पहले पूछिए।",
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "runnable_code",
+  "checklist",
+  "pitfalls"
+ ],
+ "disclosure": "इस वीडियो में AI से बनी आवाज़ और कोड से बने दृश्य हैं; तथ्य दिए गए स्रोतों से जाँचे गए। गढ़े या माने गए उदाहरण केवल समझाने के लिए हैं। यह क़ानूनी सलाह नहीं है; क़ानून जगह के हिसाब से अलग होते हैं। इस स्क्रिप्ट की अभी किसी मूल हिन्दी भाषी ने समीक्षा नहीं की है।",
+ "sources": [
+  {
+   "url": "https://www.law.cornell.edu/uscode/text/18/2511",
+   "verified": "2026-12-06",
+   "claim": "अमेरिकी संघीय क़ानून 18 U.S.C. 2511(2)(d): अगर व्यक्ति स्वयं पक्ष है या एक पक्ष की पूर्व सहमति है तो इंटरसेप्शन ग़ैरक़ानूनी नहीं, जब तक वह आपराधिक या अपकृत्य मक़सद से न हो"
+  },
+  {
+   "url": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+   "verified": "2026-12-06",
+   "claim": "रिपोर्टर्स कमेटी की रिकॉर्डिंग गाइड: संघीय क़ानून को कम से कम एक पक्ष की सहमति चाहिए; क़रीब 11 राज्य मुख्यतः सभी पक्षों की सहमति माँगते हैं; राज्यों के पार कॉल में सख़्त क़ानून मानें; अदालतें इस पर असहमत हैं कि किसका क़ानून लागू होगा"
+  },
+  {
+   "url": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+   "verified": "2026-12-06",
+   "claim": "जॉर्जिया राज्य का राज्य-संगठनों के लिए मार्गदर्शन: नियमित इस्तेमाल के जनरेटिव AI टूल के लिए पूर्व-अनुमति चाहिए, राज्य की वीडियो मीटिंग में AI नोट-टेकर वर्जित, रिकॉर्डिंग और ट्रांसक्रिप्ट सार्वजनिक रिकॉर्ड बनते हैं और रखने के नियम लागू, AI सिर्फ़ इंसानी विवेक का पूरक"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "प्रॉम्प्टिंग बेस्ट प्रैक्टिस: कम संदर्भ वाले सहकर्मी की कसौटी, लंबे दस्तावेज़ ऊपर, हर हिस्से का अलग टैग, पहले उद्धरण"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "भ्रम घटाने की गाइड: \"पता नहीं\" की छूट, सीधे उद्धरण, असमर्थित दावे वापस लेना, कई बार चलाकर मिलाना, फिर भी अहम जानकारी जाँचना"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

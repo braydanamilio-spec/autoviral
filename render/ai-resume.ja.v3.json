@@ -1,0 +1,185 @@
+{
+  "outro": {
+    "takeaway": "事実が先、AIはあと。",
+    "action": "今日、1つの仕事の事実を5つ書く。",
+    "next": "AIメールの書き方"
+  },
+  "lang": "ja",
+  "voice": "Kyoko",
+  "series": "一歩ずつわかるAI",
+  "ep": "第14回",
+  "title": "AIに、やってない仕事を書かれた",
+  "steps": [
+    "仕事",
+    "事実",
+    "確認",
+    "3ステップ"
+  ],
+  "scenes": [
+    {
+      "v": "hook",
+      "step": 0,
+      "lines": [
+        "AIが、やってない",
+        "仕事を書いた。"
+      ],
+      "say": "やってない仕事が載った。間違い？",
+      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+      "v": "stamp",
+      "step": 0,
+      "word": "事実",
+      "sub": "先に事実、AIはあと",
+      "say": "先に事実を用意。AIは言葉を整えるだけです。",
+      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+      "v": "checklist",
+      "step": 3,
+      "show": 1,
+      "title": "3ステップ",
+      "items": [
+        "本当の事実を書く",
+        "AIが言葉を整える",
+        "全行を確認"
+      ],
+      "sub": "ステップ1",
+      "say": "1つ目、まず本当の事実を書き出す。",
+      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+      "v": "vis",
+      "step": 1,
+      "say": "架空のさくらさんは、読書会を運営していました。AIはそれを、すっきり1行にまとめました。",
+      "sub": "作り話の例",
+      "caption": "整える",
+      "tone": "yellow",
+      "visual": {
+        "kind": "terminal",
+        "cwd": "~",
+        "lines": [
+          {
+            "cmd": "事実：読書会を運営"
+          },
+          {
+            "out": "AI：土曜の会を運営 ✓"
+          }
+        ]
+      },
+      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+      "v": "checklist",
+      "step": 3,
+      "show": 2,
+      "title": "3ステップ",
+      "items": [
+        "本当の事実を書く",
+        "AIが言葉を整える",
+        "全行を確認"
+      ],
+      "sub": "ステップ2",
+      "say": "2つ目、AIには言葉を整えさせて、足させない。",
+      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+      "v": "vis",
+      "step": 2,
+      "say": "ところがAIは、10人のチームを足しました。さくらさんは率いたことがありません。消します。",
+      "sub": "作り話の例",
+      "caption": "作り話：削除",
+      "tone": "red",
+      "layer": "expert",
+      "visual": {
+        "kind": "terminal",
+        "cwd": "~",
+        "lines": [
+          {
+            "cmd": "AI：10人のチームを率いた"
+          },
+          {
+            "out": "私の事実リストにない ✗"
+          }
+        ]
+      },
+      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+      "v": "checklist",
+      "step": 3,
+      "show": 3,
+      "title": "3ステップ",
+      "items": [
+        "本当の事実を書く",
+        "AIが言葉を整える",
+        "全行を確認"
+      ],
+      "sub": "ステップ3",
+      "say": "3つ目、名前、日付、数字を、リストと照合する。",
+      "layer": "expert",
+      "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+    },
+    {
+      "v": "big",
+      "step": 2,
+      "value": "事実なし",
+      "label": "応募書類に、その行もなし",
+      "sub": "事実リストが決める",
+      "say": "リストに事実がなければ、書類に行もありません。",
+      "layer": "expert",
+      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+      "v": "recap",
+      "step": 4,
+      "title": "まとめ",
+      "items": [
+        "本当の事実を書く",
+        "整えるだけ。足さない",
+        "全行を確認"
+      ],
+      "sub": "まとめ",
+      "say": "まとめ。事実を書き、言葉を整え、行を確認する。",
+      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+      "v": "next",
+      "step": 4,
+      "title": "試してみよう",
+      "hint": "1つの仕事の事実を5つ書く",
+      "sub": "次回：AIメールの書き方",
+      "say": "やってない仕事が載った？間違い。今日、本当の事実を5つ書いて試してみてください。",
+      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    }
+  ],
+  "format": "case_study",
+  "value_types": [
+    "runnable_code",
+    "pitfalls",
+    "analysis"
+  ],
+  "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+  "sources": [
+    {
+      "url": "https://careers.unc.edu/unc-resume-guide-for-students",
+      "verified": "2026-12-06",
+      "claim": "University of North Carolina resume guide: one page standard for students, avoid tables/columns/graphics/text boxes and headers/footers, exact job-post terms woven in naturally, action verbs, quantify with real results, master resume then tailored copies, verify company names, AI may rewrite bullets and proofread but you review all suggestions for accuracy and authenticity"
+    },
+    {
+      "url": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+      "verified": "2026-12-06",
+      "claim": "UK National Careers Service CV page: clear font such as Arial or Calibri size 11 or bigger, headings and bullets, have someone else check spelling and grammar, tailor to the job advert, work history most recent first usually 2 to 3 lines using the STAR method, omit age and date of birth"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "verified": "2026-12-06",
+      "claim": "Reduce-hallucinations guide: allow I don't know, ground in direct quotes, retract claims without a supporting quote, techniques do not eliminate hallucinations so validate critical information"
+    }
+  ],
+  "native_review": false,
+  "style": {
+    "hook": "hookq",
+    "theme": "ember"
+  }
+}

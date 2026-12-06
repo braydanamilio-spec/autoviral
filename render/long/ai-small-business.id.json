@@ -1,0 +1,695 @@
+{
+ "outro": {
+  "takeaway": "Tiga pekerjaan aman, empat aturan, kamu selalu cek dulu.",
+  "action": "Pilih satu pekerjaan dan uji pada satu produk hari ini.",
+  "next": "Lebih banyak alat AI untuk toko kecil"
+ },
+ "lang": "id",
+ "tts": "auto",
+ "series": "AI BERTAHAP",
+ "ep": "PANJANG 14",
+ "title": "3 cara aman memakai AI di toko kecil",
+ "thumb": {
+  "line1": "AI UNTUK TOKOMU:",
+  "line2": "AMANKAH?",
+  "badge": "3",
+  "tag": "PEMAKAIAN AMAN"
+ },
+ "chapters": [
+  {
+   "title": "Pengantar",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Apakah AI aman untuk toko online kecilmu? Aman, untuk 3 pekerjaan, dengan 4 aturan. Di akhir video ini kamu punya rencana singkat yang bisa dimulai minggu ini. Tidak perlu modal besar, cukup sedikit kehati-hatian, dan tiap langkah mudah dicek.",
+     "lines": [
+      "AI UNTUK TOKOMU:",
+      "AMANKAH?"
+     ],
+     "tag": "3 PEMAKAIAN AMAN",
+     "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+    },
+    {
+     "v": "compare",
+     "say": "Ada dua cara memakai AI. Kalau dianggap orakel, kamu percaya semua jawaban dan menempelkannya langsung. Kalau dianggap asisten, kamu minta draf, cek tiap detail, lalu edit dengan gayamu sendiri.",
+     "title": "DUA CARA PAKAI AI",
+     "left": {
+      "title": "Orakel",
+      "items": [
+       "Percaya semua jawaban",
+       "Tempel langsung",
+       "Lewati pengecekan",
+       "Bagikan data pembeli"
+      ]
+     },
+     "right": {
+      "title": "Asisten",
+      "items": [
+       "Minta draf",
+       "Cek tiap detail",
+       "Edit gayamu sendiri",
+       "Pakai teksmu sendiri"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "orakel",
+      "asisten"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Tiga pemakaian aman itu begini. Menyusun draf deskripsi produk dan balasan pembeli. Merangkum masukan yang sudah kamu miliki. Dan merencanakan kalender konten mingguan. Masing-masing berawal dari bahanmu sendiri, dan berakhir dengan kamu mengecek hasilnya.",
+     "title": "3 PEMAKAIAN AMAN",
+     "items": [
+      "Draf deskripsi dan balasan",
+      "Rangkum masukanmu",
+      "Rencanakan kalender mingguan"
+     ],
+     "beats": [
+      "deskripsi",
+      "masukan",
+      "kalender"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Pemakaian 1: draf",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Pemakaian satu: draf. Kamu membawa faktanya, AI membawa kata-katanya. Ia pandai mengubah beberapa catatan kasar jadi deskripsi produk yang rapi atau balasan yang sopan. Hemat waktu, asal faktanya datang darimu.",
+     "tag": "PEMAKAIAN 1: DRAF",
+     "text": "Kamu bawa fakta, AI bawa kata.",
+     "beats": [
+      "fakta",
+      "kata"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "Ini prompt yang bisa kamu salin. Beri faktamu sendiri, sebut nadanya, dan suruh jangan menambah klaim lain.",
+     "title": "PROMPT UNTUK DISALIN",
+     "nodes": [
+      "Faktamu",
+      "Nadanya",
+      "Tanpa tambahan"
+     ],
+     "caption": "Salin, ganti dengan produkmu",
+     "beats": [
+      "faktamu",
+      "klaim"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Tulis deskripsi singkat dan hangat untuk lilin soya."
+       },
+       {
+        "out": "Fakta: dituang tangan, aroma cedar."
+       },
+       {
+        "out": "Jangan tambah klaim lain."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Prompt kabur seperti bikin kedengaran luar biasa membuat AI mengisi celah sendiri, dan ia bisa mengarang janji. Prompt berisi fakta jauh lebih mudah dicek.",
+     "title": "FAKTA MASUK, FAKTA KELUAR",
+     "left": {
+      "title": "Prompt kabur",
+      "items": [
+       "Bikin luar biasa",
+       "AI isi celahnya",
+       "Bisa karang janji"
+      ]
+     },
+     "right": {
+      "title": "Dengan fakta",
+      "items": [
+       "Detailmu sendiri",
+       "Nada dan panjang",
+       "Tanpa janji ekstra"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "kabur",
+      "fakta"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Chat pembeli di marketplace bekerja sama. Pembeli bertanya soal ongkir, pengiriman, atau retur. AI menyusun draf balasan. Kamu cek dengan kebijakan tokomu sendiri, baru kirim. Kalau draf menjanjikan sesuatu yang tokomu tidak lakukan, perbaiki sebelum lepas dari tanganmu.",
+     "title": "DRAF BALASAN",
+     "nodes": [
+      "Pembeli bertanya",
+      "AI menyusun balasan",
+      "Kamu cek dan kirim"
+     ],
+     "caption": "Kamu yang menekan kirim",
+     "beats": [
+      "ongkir",
+      "kebijakan"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Sebelum terbit, lakukan empat cek. Cocokkan tiap detail dengan produk asli. Cek sendiri harga dan stok. Baca keras-keras untuk mendengar apakah itu suaramu. Dan hapus janji yang tak bisa kamu buktikan.",
+     "title": "SEBELUM TERBIT",
+     "items": [
+      "Cocokkan produk asli",
+      "Cek harga dan stok",
+      "Baca keras-keras",
+      "Hapus janji tak terbukti"
+     ],
+     "beats": [
+      "produk asli",
+      "harga",
+      "janji"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "quote",
+     "say": "AI tidak tahu harga, stok, atau waktu pengirimanmu. Semua itu ada di tokomu, bukan di modelnya. Kamulah daftar harganya.",
+     "tag": "DIA TIDAK TAHU",
+     "text": "Kamulah daftar harganya.",
+     "beats": [
+      "harga",
+      "daftar harganya"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Pemakaian 2: rangkuman",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Pemakaian dua: rangkum masukan yang sudah kamu miliki. Maksudnya pesan, komentar, dan email dari pembelimu sendiri, bukan bahan yang diambil dari tempat lain.",
+     "tag": "PEMAKAIAN 2: RANGKUMAN",
+     "text": "Masukanmu sendiri, dalam hitungan menit.",
+     "beats": [
+      "masukan",
+      "email"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Alurnya empat langkah. Kumpulkan pesan yang kamu miliki. Hapus nama dan kontak. Minta AI mengelompokkannya jadi tema. Lalu cek tema itu dengan aslinya. Kalau ada tema yang mengejutkan, baca komentar asli di baliknya.",
+     "title": "DARI MASUKAN KE TINDAKAN",
+     "nodes": [
+      "Kumpulkan pesanmu",
+      "Hapus nama, kontak",
+      "Minta tema",
+      "Cek aslinya"
+     ],
+     "caption": "Buang data pribadi dulu",
+     "beats": [
+      "Hapus",
+      "tema"
+     ],
+     "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+    },
+    {
+     "v": "terminal",
+     "say": "Ini promptnya. Tempel komentar dengan nama dihapus. Minta tema, lengkap dengan kutipan persis. Dan suruh ia menjawab tidak jelas kalau ragu. Satu kalimat itu membantu jawaban tetap jujur.",
+     "title": "PROMPT RANGKUMAN",
+     "nodes": [
+      "Nama dihapus",
+      "Kelompokkan tema",
+      "Bilang tidak jelas"
+     ],
+     "caption": "Salin apa adanya",
+     "beats": [
+      "nama dihapus",
+      "kutipan"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Ini komentar pembeli, nama sudah dihapus."
+       },
+       {
+        "out": "Kelompokkan jadi tema. Kutip kata persisnya."
+       },
+       {
+        "out": "Kalau kamu ragu, tulis: tidak jelas."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Kenali batasnya. Rangkuman pandai menemukan tema yang berulang, tapi bukan bukti. Tiap hitungan dan tiap kutipan harus kamu temukan lagi di komentar aslinya.",
+     "title": "RANGKUMAN ATAU BUKTI",
+     "left": {
+      "title": "Bagus untuk",
+      "items": [
+       "Menemukan tema berulang",
+       "Mengelompokkan komentar",
+       "Mengusulkan pertanyaan"
+      ]
+     },
+     "right": {
+      "title": "Bukan bukti",
+      "items": [
+       "Hitungan yang belum dicek",
+       "Tebakan soal sebabnya",
+       "Kutipan yang tak ditemukan"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "tema",
+      "bukti"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "Bagaimana dengan data pribadi? Panduan FTC tentang melindungi informasi pribadi bilang, kalau tak ada kebutuhan bisnis yang sah atas informasi pribadi yang sensitif, jangan menyimpannya. Jauhkan juga dari prompt-mu. Komentar tetap berguna tanpa nama.",
+     "value": "KURANGI",
+     "label": "data pribadi: kalau tak perlu, jangan disimpan",
+     "beats": [
+      "FTC",
+      "kebutuhan bisnis yang sah"
+     ],
+     "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+    }
+   ]
+  },
+  {
+   "title": "Pemakaian 3: kalender",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Pemakaian tiga: rencanakan kalender konten mingguan. Kamu buntu mau posting apa minggu ini. AI bisa memberi daftar ide dalam beberapa menit, jadi halaman kosong bukan lagi bagian tersulit.",
+     "tag": "PEMAKAIAN 3: KALENDER",
+     "text": "Minggu ini posting apa?",
+     "beats": [
+      "minggu",
+      "ide"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "flow",
+     "say": "Kamu memberi tujuan dan produkmu. AI menyusun rencana. Kamu pilih yang cocok dan sesuaikan. Baru setelah itu kamu jadwalkan postingnya. Buat rencana singkat, supaya benar-benar bisa kamu jalani.",
+     "title": "RENCANA MINGGUAN",
+     "nodes": [
+      "Tujuan dan produk",
+      "AI susun rencana",
+      "Kamu pilih dan edit",
+      "Jadwalkan posting"
+     ],
+     "caption": "Rencana tetap milikmu",
+     "beats": [
+      "tujuan",
+      "rencana"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "terminal",
+     "say": "Contoh prompt. Minta posting satu minggu. Pakai hanya produk yang kamu sebut. Dan tanpa promo, tanpa harga.",
+     "title": "PROMPT KALENDER",
+     "nodes": [
+      "Satu minggu",
+      "Jenis posting beragam",
+      "Hanya produk asli"
+     ],
+     "caption": "Salin, ganti dengan tokomu",
+     "beats": [
+      "posting",
+      "produk"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Rencanakan posting satu minggu untuk toko lilin online."
+       },
+       {
+        "out": "Campur: cara pakai, di balik layar, pertanyaan pembeli."
+       },
+       {
+        "out": "Pakai hanya produk yang kusebut. Tanpa harga."
+       }
+      ]
+     },
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "points",
+     "say": "Jaga kontennya tetap milikmu. Pakai foto asli produkmu. Ceritakan kisah nyatamu. Cocokkan tanggal posting dengan stokmu. Dan jangan janji yang tak bisa kamu penuhi.",
+     "title": "TETAP MILIKMU",
+     "items": [
+      "Foto produk asli",
+      "Kisah nyatamu",
+      "Tanggal sesuai stok",
+      "Jangan janji berlebihan"
+     ],
+     "beats": [
+      "foto asli",
+      "stok"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "compare",
+     "say": "Bagi kerjanya dengan jelas. AI mengusulkan topik, jenis posting, dan hari posting. Promo, harga, dan tanggal kirim adalah keputusanmu sendiri. Posting yang menjanjikan tanggal yang tak bisa kamu penuhi lebih mahal daripada slot kosong.",
+     "title": "RENCANA ATAU JANJI",
+     "left": {
+      "title": "AI mengusulkan",
+      "items": [
+       "Topik posting",
+       "Jenis posting",
+       "Hari posting"
+      ]
+     },
+     "right": {
+      "title": "Kamu yang putuskan",
+      "items": [
+       "Promo",
+       "Harga",
+       "Tanggal kirim"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Promo",
+      "harga"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    }
+   ]
+  },
+  {
+   "title": "Empat aturan",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Aturan satu: jangan mengarang. Tanpa ulasan karangan, tanpa testimoni karangan, tanpa klaim yang tak bisa dibuktikan. Kalau sebuah kalimat bikin kamu malu di depan pembeli, buang.",
+     "tag": "ATURAN 1: JANGAN MENGARANG",
+     "text": "Tanpa ulasan karangan. Tanpa klaim karangan.",
+     "beats": [
+      "ulasan",
+      "testimoni"
+     ],
+     "src": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+    },
+    {
+     "v": "stat",
+     "say": "Ini bukan sekadar etika. Federal Trade Commission Amerika Serikat punya aturan yang mencakup siapa pun yang menulis, membuat, atau menjual ulasan palsu. Pengumumannya menyebut bertujuan mencegah ulasan palsu buatan AI.",
+     "value": "TANPA PALSU",
+     "label": "ulasan karangan, termasuk tulisan AI, kena aturan FTC",
+     "beats": [
+      "Federal Trade",
+      "palsu"
+     ],
+     "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+    },
+    {
+     "v": "compare",
+     "say": "Ulasan asli ditulis pembeli, dikutip apa adanya. Yang palsu ditulis AI, berasal dari pembeli yang tak ada, atau diberi imbalan hanya untuk pujian.",
+     "title": "ASLI ATAU PALSU",
+     "left": {
+      "title": "Asli",
+      "items": [
+       "Pembeli yang menulis",
+       "Dikutip apa adanya",
+       "Yang jelek ikut"
+      ]
+     },
+     "right": {
+      "title": "Palsu",
+      "items": [
+       "AI yang menulis",
+       "Pembeli fiktif",
+       "Dibayar hanya untuk pujian"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "ditulis pembeli",
+      "ditulis AI"
+     ],
+     "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+    },
+    {
+     "v": "quote",
+     "say": "Aturan dua: cek sendiri fakta dan harga. Panduan mengurangi halusinasi bilang tekniknya mengurangi tapi tak menghapusnya, jadi selalu validasi informasi penting. Untuk toko, itu berarti harga, bahan, ukuran, dan waktu pengiriman.",
+     "tag": "ATURAN 2: CEK SENDIRI",
+     "text": "Fakta dan harga: kamu yang cek.",
+     "beats": [
+      "halusinasi",
+      "validasi"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Aturan tiga: jangan masukkan data pribadi pembeli ke prompt. Tanpa nama atau email. Tanpa alamat atau nomor telepon. Tanpa detail pembayaran. Pakai teks yang sudah dibersihkan saja.",
+     "title": "ATURAN 3: PRIVASI",
+     "items": [
+      "Tanpa nama atau email",
+      "Tanpa alamat atau telepon",
+      "Tanpa detail pembayaran",
+      "Hanya teks bersih"
+     ],
+     "beats": [
+      "nama",
+      "pembayaran"
+     ],
+     "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+    },
+    {
+     "v": "quote",
+     "say": "Aturan empat: ungkapkan penggunaan AI di tempat yang mewajibkannya. Tiap platform punya aturan sendiri, jadi baca halaman bantuan resmi tempatmu memposting. Aturan berubah, dan halaman itulah sumbernya.",
+     "tag": "ATURAN 4: UNGKAPKAN",
+     "text": "Baca aturan tempatmu memposting.",
+     "beats": [
+      "platform",
+      "Aturan"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "compare",
+     "say": "Contohnya YouTube. Ungkapkan kalau konten realistis membuat orang sungguhan tampak mengatakan atau melakukan sesuatu, mengubah tempat nyata, atau menampilkan adegan yang tak pernah terjadi. Tapi memakai AI untuk ide, naskah, atau judul tak perlu. Platform lain berbeda, jadi cek satu per satu.",
+     "title": "YOUTUBE: UNGKAPKAN",
+     "left": {
+      "title": "Wajib diungkap",
+      "items": [
+       "Orang nyata dipalsukan",
+       "Tempat nyata diubah",
+       "Adegan yang tak terjadi"
+      ]
+     },
+     "right": {
+      "title": "Tak perlu",
+      "items": [
+       "Mencari ide",
+       "Menyusun naskah",
+       "Judul dan gambar mini"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "Ungkapkan",
+      "naskah"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    }
+   ]
+  },
+  {
+   "title": "Lebih dalam",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Sekarang contoh kerja. Misalkan penjual lilin online meminta AI menulis deskripsi. Tokonya dan drafnya sama-sama karangan untuk ilustrasi ini.",
+     "lines": [
+      "CONTOH",
+      "KERJA"
+     ],
+     "tag": "TOKO KARANGAN",
+     "src": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Draf AI bilang awet selamanya, aman untuk alergi, dan terbaik sekota. Tak satu pun ada di fakta pemilik. Pemilik menyimpan detail asli dari label dan pemasok, dan hanya memakai ulasan asli. Itulah seluruh beda antara draf dan iklan.",
+     "title": "DRAF AI VS FAKTA ASLI",
+     "left": {
+      "title": "Draf AI (karangan)",
+      "items": [
+       "Awet selamanya",
+       "Aman untuk alergi",
+       "Terbaik sekota"
+      ]
+     },
+     "right": {
+      "title": "Faktamu",
+      "items": [
+       "Lama bakar dari label",
+       "Bahan dari pemasok",
+       "Hanya ulasan asli"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "awet selamanya",
+      "fakta"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Rutinitas mingguan. Susun draf dengan AI. Cek fakta dan harga. Hapus data pribadi sebelum menempel. Ungkapkan kalau perlu. Dan catat apa yang kamu edit.",
+     "title": "RUTINITAS MINGGUAN",
+     "items": [
+      "Draf dengan AI",
+      "Cek fakta dan harga",
+      "Hapus data pribadi dulu",
+      "Ungkapkan bila perlu"
+     ],
+     "beats": [
+      "Rutinitas",
+      "data pribadi"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Batas yang jujur. Untuk klaim kesehatan atau keselamatan, dan untuk nasihat hukum atau pajak, AI tidak menggantikan orang yang berkualifikasi. Tanyakan juga pada orangnya.",
+     "title": "KAPAN TANYA AHLI",
+     "nodes": [
+      "Klaim kesehatan atau keselamatan",
+      "Nasihat hukum atau pajak",
+      "Tanya orang berkualifikasi"
+     ],
+     "caption": "Taruhan tinggi: tanya orang",
+     "beats": [
+      "kesehatan",
+      "hukum"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Ringkasan",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Untuk merangkum. Tiga pekerjaan: draf, rangkuman masukanmu sendiri, dan kalender konten. Empat aturan: jangan mengarang, cek sendiri, jauhkan data pembeli dari prompt, dan ungkapkan bila perlu.",
+     "title": "RINGKASAN",
+     "items": [
+      "Draf",
+      "Rangkuman masukanmu",
+      "Kalender konten",
+      "Empat aturan, selalu"
+     ],
+     "beats": [
+      "Tiga pekerjaan",
+      "Empat aturan"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Minggu awal yang sederhana, saran kami sendiri, bukan hasil studi. Susun satu deskripsi. Rangkum masukan yang sudah dibersihkan. Lalu rencanakan minggu depan.",
+     "title": "MINGGU AWAL (SARAN)",
+     "nodes": [
+      "Susun satu deskripsi",
+      "Rangkum masukan bersih",
+      "Rencanakan minggu depan"
+     ],
+     "caption": "Saran kami, silakan sesuaikan",
+     "beats": [
+      "deskripsi",
+      "minggu depan"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Jadi, amankah AI untuk toko kecilmu? Untuk tiga pekerjaan ini, ya, asal kamu cek dulu. Coba hari ini: pilih satu pekerjaan dan uji pada satu produk.",
+     "title": "COBA SEKARANG",
+     "items": [
+      "Pilih satu dari tiga",
+      "Beri faktamu sendiri",
+      "Cek tiap detail",
+      "Baru terbitkan"
+     ],
+     "beats": [
+      "AI",
+      "aman"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  }
+ ],
+ "format": "qa",
+ "value_types": [
+  "decision_framework",
+  "checklist",
+  "comparison_table",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Contoh yang ditandai rekaan atau asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+   "verified": "2026-12-06",
+   "claim": "Tanya jawab FTC soal aturan ulasan dan testimoni konsumen: siapa pun yang menulis, membuat, atau menjual ulasan palsu bisa bertanggung jawab; tak ada larangan menyeluruh untuk avatar buatan AI, tetapi testimoni palsu tetap dilarang"
+  },
+  {
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "verified": "2026-12-06",
+   "claim": "Siaran pers FTC soal aturan akhir pelarangan ulasan palsu: bertujuan mencegah ulasan palsu buatan AI; melarang membuat atau menjual ulasan palsu, membayar demi sentimen, dan ulasan orang dalam tanpa pengungkapan"
+  },
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business",
+   "verified": "2026-12-06",
+   "claim": "Panduan FTC melindungi informasi pribadi: lima prinsip; kalau tak ada kebutuhan bisnis yang sah atas informasi pribadi yang sensitif, jangan menyimpannya"
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/14328491",
+   "verified": "2026-12-06",
+   "claim": "Bantuan YouTube soal konten yang diubah atau sintetis: ungkapkan konten realistis yang membuat orang nyata tampak mengatakan atau melakukan sesuatu, mengubah tempat nyata, atau menampilkan adegan realistis yang tak terjadi; tak perlu untuk ide, naskah, judul, gambar mini"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Panduan mengurangi halusinasi: teknik ini mengurangi halusinasi secara signifikan tapi tidak menghapusnya, jadi selalu validasi informasi penting; izinkan 'tidak tahu', kutipan langsung, tarik klaim tanpa dukungan, jalankan beberapa kali lalu bandingkan"
+  }
+ ],
+ "native_review": false
+}

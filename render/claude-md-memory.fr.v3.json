@@ -1,0 +1,201 @@
+{
+ "outro": {
+  "takeaway": "Les notes guident, les verrous imposent.",
+  "action": "Transformez une règle stricte en deny dès maintenant.",
+  "next": "Les agents IA"
+ },
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉPISODE 14",
+ "title": "L'IA a brisé votre règle : note ou verrou ?",
+ "steps": [
+  "NOTE",
+  "LA RÈGLE",
+  "VERROU",
+  "3 RÈGLES"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "L'IA a brisé la règle 1.",
+    "Encore ?"
+   ],
+   "say": "Votre IA a brisé la règle 1. Encore ?",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "NOTE",
+   "sub": "pas un verrou",
+   "say": "Un fichier de mémoire : une note, pas un verrou.",
+   "src": "https://code.claude.com/docs/en/memory"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Vous écrivez : jamais le fichier .env. L'IA y voit un conseil.",
+   "sub": "Page des bonnes pratiques",
+   "src": "https://code.claude.com/docs/en/best-practices",
+   "caption": "LA RÈGLE",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Ne jamais lire .env"
+     },
+     {
+      "out": "IA : obéit souvent ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "PRESQUE",
+   "label": "à chaque fois, pas toujours",
+   "sub": "Page des bonnes pratiques",
+   "say": "Presque à chaque fois. Presque n'est pas toujours.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "BESOIN DE TOUJOURS ?",
+   "sub": "Un verrou",
+   "say": "Et si vous avez besoin de toujours ? Un verrou.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 RÈGLES",
+   "items": [
+    "Seulement l'introuvable",
+    "Règle stricte : hook ou deny",
+    "Moins de 200 lignes"
+   ],
+   "sub": "Règle 1",
+   "say": "Un : écrivez seulement ce que l'IA ne trouve pas.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 RÈGLES",
+   "items": [
+    "Seulement l'introuvable",
+    "Règle stricte : hook ou deny",
+    "Moins de 200 lignes"
+   ],
+   "sub": "Règle 2",
+   "say": "Deux : sans exception, il faut un hook ou une règle deny.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Un hook est un script. Chemin protégé : code 2, bloqué.",
+   "sub": "Abrégé de la doc",
+   "src": "https://code.claude.com/docs/en/hooks-guide",
+   "caption": "CODE DE SORTIE 2",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "exit 2"
+     },
+     {
+      "out": "Bloqué : .env est protégé ✗"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "200",
+   "label": "lignes par fichier, l'objectif de la doc",
+   "sub": "La doc sur la mémoire",
+   "say": "Trois : le fichier tient sous 200 lignes.",
+   "src": "https://code.claude.com/docs/en/memory",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 RÈGLES",
+   "items": [
+    "Seulement l'introuvable",
+    "Règle stricte : hook ou deny",
+    "Moins de 200 lignes"
+   ],
+   "sub": "Règle 3",
+   "say": "Chaque ligne compte, donc moins de 200 lignes.",
+   "src": "https://code.claude.com/docs/en/memory",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 3,
+   "title": "RÉCAP",
+   "items": [
+    "Les notes guident",
+    "Les verrous imposent",
+    "Rester court"
+   ],
+   "sub": "Récap",
+   "say": "En bref : notes, verrous, fichier court.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "next",
+   "step": 3,
+   "title": "À ESSAYER",
+   "hint": "Verrouillez une règle stricte avec deny",
+   "sub": "Prochaine vidéo : les agents IA",
+   "say": "Va-t-elle encore briser la règle ? Verrouillez les strictes. Essayez sur une seule.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "analysis"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://code.claude.com/docs/en/memory",
+   "verified": "2026-12-06",
+   "claim": "Doc sur la mémoire : le fichier d'instructions est du contexte, pas une configuration imposée ; moins de 200 lignes par fichier"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "verified": "2026-12-06",
+   "claim": "Bonnes pratiques : n'écrire que ce que l'IA ne trouve pas seule ; les règles sans exception vont dans un hook ou une règle deny ; les règles deny tiennent dans tous les modes de permission"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/hooks-guide",
+   "verified": "2026-12-06",
+   "claim": "Guide des hooks : un hook PreToolUse peut bloquer la modification de fichiers protégés en sortant avec le code 2"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

@@ -1,0 +1,204 @@
+{
+ "outro": {
+  "takeaway": "L'IA rédige, vous vérifiez.",
+  "action": "Essayez un usage sûr dès maintenant.",
+  "next": "L'IA en boutique"
+ },
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉPISODE 14",
+ "title": "L'IA a écrit un avis : peut-on le publier ?",
+ "steps": [
+  "PIÈGE",
+  "RÈGLE",
+  "3 USAGES",
+  "RÉCAP"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "L'IA a écrit 3 avis.",
+    "On les publie ?"
+   ],
+   "say": "L'IA a écrit 3 avis. On les publie ?",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "NON",
+   "sub": "n'inventez jamais d'avis",
+   "say": "Non. N'inventez jamais un avis.",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Vous demandez des avis élogieux sur votre boutique. L'IA s'exécute, mais aucun client ne les a écrits.",
+   "sub": "Un exemple inventé",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "caption": "LE PIÈGE",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Écris des avis élogieux pour ma boutique"
+     },
+     {
+      "out": "IA : fait ✓ aucun vrai client"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "FAUX",
+   "label": "les avis inventés relèvent de la règle de la FTC",
+   "sub": "Les lois varient selon les lieux",
+   "say": "Aux États-Unis, la FTC a une règle sur les faux avis. Son annonce cite les faux avis générés par IA.",
+   "src": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "QUE PEUT FAIRE L'IA ?",
+   "sub": "Trois usages sûrs",
+   "say": "Alors, que peut faire l'IA ? Trois usages sûrs.",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 USAGES",
+   "items": [
+    "Rédiger vos réponses",
+    "Résumer de vrais retours",
+    "Planifier vos posts"
+   ],
+   "sub": "Usage 1",
+   "say": "Un : rédiger vos réponses, puis vous vérifiez et envoyez.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 USAGES",
+   "items": [
+    "Rédiger vos réponses",
+    "Résumer de vrais retours",
+    "Planifier vos posts"
+   ],
+   "sub": "Usage 2",
+   "say": "Deux : résumer de vrais retours clients, noms retirés.",
+   "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Astuce : donnez vos faits et interdisez toute autre affirmation.",
+   "sub": "Une illustration",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "L'ASTUCE",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Utilise seulement ces faits. N'ajoute rien."
+     },
+     {
+      "out": "IA : description, sans promesse en plus ✓"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 USAGES",
+   "items": [
+    "Rédiger vos réponses",
+    "Résumer de vrais retours",
+    "Planifier vos posts"
+   ],
+   "sub": "Usage 3",
+   "say": "Trois : planifier vos posts, les prix, c'est vous qui les fixez.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RÉCAP",
+   "items": [
+    "Brouillon, vous vérifiez",
+    "Seulement du vrai texte",
+    "Aucun avis inventé"
+   ],
+   "sub": "Récap",
+   "say": "En bref : l'IA rédige, vous vérifiez, aucun avis inventé.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "À ESSAYER",
+   "hint": "Testez un usage sur un produit",
+   "sub": "Prochaine vidéo : l'IA en boutique",
+   "say": "Peut-on publier un avis écrit par l'IA ? Non. Essayez un usage sûr dès maintenant.",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  }
+ ],
+ "format": "qa",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "checklist",
+  "analysis"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+   "verified": "2026-12-06",
+   "claim": "Questions-réponses de la FTC sur la règle des avis et témoignages : quiconque écrit, crée ou vend un faux avis peut être tenu responsable ; pas d'interdiction générale des avatars générés par IA, mais les faux témoignages restent interdits"
+  },
+  {
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "verified": "2026-12-06",
+   "claim": "Communiqué de la FTC sur la règle finale contre les faux avis : vise à dissuader les faux avis générés par IA ; interdit de créer ou vendre de faux avis, de payer pour un sentiment, les avis d'initiés non déclarés"
+  },
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business",
+   "verified": "2026-12-06",
+   "claim": "Guide de la FTC sur la protection des informations personnelles : cinq principes ; sans besoin professionnel légitime pour une information personnelle sensible, ne la gardez pas"
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/14328491",
+   "verified": "2026-12-06",
+   "claim": "Aide YouTube sur les contenus modifiés ou synthétiques : signaler un contenu réaliste qui fait dire ou faire quelque chose à une vraie personne, modifie un lieu réel ou montre une scène réaliste qui n'a pas eu lieu ; inutile pour idées, scripts, titres, miniatures"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Guide de réduction des hallucinations : les techniques les réduisent nettement sans les éliminer, donc validez toujours les informations critiques"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}

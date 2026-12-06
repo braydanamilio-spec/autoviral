@@ -1,0 +1,199 @@
+{
+ "outro": {
+  "takeaway": "AI ड्राफ़्ट बनाए, आप जाँचें।",
+  "action": "आज एक सुरक्षित काम आज़माएँ।",
+  "next": "दुकानों के लिए AI"
+ },
+ "lang": "hi",
+ "voice": "Lekha",
+ "series": "AI कदम दर कदम",
+ "ep": "एपिसोड 14",
+ "title": "AI ने रिव्यू लिखा: क्या डाल दें?",
+ "steps": [
+  "जाल",
+  "नियम",
+  "3 काम",
+  "सार"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI ने 3 रिव्यू लिखे।",
+    "क्या इन्हें डालें?"
+   ],
+   "say": "AI ने 3 रिव्यू लिखे। क्या इन्हें डाल दें?",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "नहीं",
+   "sub": "रिव्यू कभी न गढ़ें",
+   "say": "नहीं। रिव्यू कभी मत गढ़िए।",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "आप AI से अपनी दुकान के शानदार रिव्यू माँगते हैं। वह फ़ौरन लिख देता है, पर किसी ग्राहक ने नहीं लिखे।",
+   "sub": "एक गढ़ा उदाहरण",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "caption": "जाल",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "दुकान के शानदार रिव्यू लिखो"
+     },
+     {
+      "out": "AI: लिखे, पर ग्राहक ने नहीं"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "फ़र्ज़ी",
+   "label": "गढ़े रिव्यू FTC नियम के दायरे में",
+   "sub": "AI के लिखे भी",
+   "say": "अमेरिका के FTC का फ़र्ज़ी रिव्यू पर नियम है। उसकी घोषणा में AI से बने फ़र्ज़ी रिव्यू का ज़िक्र है।",
+   "src": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "AI क्या करे?",
+   "sub": "सुरक्षित काम",
+   "say": "तो AI क्या कर सकता है? तीन सुरक्षित काम।",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 काम",
+   "items": [
+    "जवाब का ड्राफ़्ट",
+    "असली फ़ीडबैक का सार",
+    "पोस्ट की योजना"
+   ],
+   "sub": "काम 1",
+   "say": "एक: जवाब का ड्राफ़्ट बनवाइए, फिर आप जाँचकर भेजिए।",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 काम",
+   "items": [
+    "जवाब का ड्राफ़्ट",
+    "असली फ़ीडबैक का सार",
+    "पोस्ट की योजना"
+   ],
+   "sub": "काम 2",
+   "say": "दो: असली ग्राहक फ़ीडबैक का सार, नाम हटाकर।",
+   "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "टिप: अपने तथ्य दीजिए और कहिए कि कोई और दावा न जोड़े।",
+   "sub": "एक उदाहरण",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "टिप",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "सिर्फ़ ये तथ्य लो। कुछ न जोड़ो।"
+     },
+     {
+      "out": "AI: वर्णन, बिना अतिरिक्त वादे"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 काम",
+   "items": [
+    "जवाब का ड्राफ़्ट",
+    "असली फ़ीडबैक का सार",
+    "पोस्ट की योजना"
+   ],
+   "sub": "काम 3",
+   "say": "तीन: पोस्ट की योजना बनवाइए, और दाम आप तय कीजिए।",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "सार",
+   "items": [
+    "AI ड्राफ़्ट, आप जाँच",
+    "सिर्फ़ असली पाठ दें",
+    "रिव्यू कभी न गढ़ें"
+   ],
+   "sub": "सार",
+   "say": "सार: AI ड्राफ़्ट बनाए, आप जाँचें, और कोई रिव्यू न गढ़ें।",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "आज़माएँ",
+   "hint": "एक प्रोडक्ट पर एक काम आज़माएँ",
+   "sub": "अगला: दुकानों के लिए AI",
+   "say": "तो क्या AI का लिखा रिव्यू डाल सकते हैं? नहीं। आज एक सुरक्षित काम आज़माइए।",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  }
+ ],
+ "format": "qa",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "checklist",
+  "analysis"
+ ],
+ "disclosure": "इस वीडियो में AI से बनी आवाज़ और कोड से बने दृश्य हैं; तथ्य दिए गए स्रोतों से जाँचे गए। गढ़े या माने गए उदाहरण केवल समझाने के लिए हैं। इस स्क्रिप्ट की अभी किसी मूल हिन्दी भाषी ने समीक्षा नहीं की है।",
+ "sources": [
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+   "verified": "2026-12-06",
+   "claim": "FTC के उपभोक्ता रिव्यू और गवाही नियम के सवाल-जवाब: जो भी फ़र्ज़ी या झूठा रिव्यू लिखता, बनाता या बेचता है, ज़िम्मेदार ठहराया जा सकता है; AI अवतारों पर पूरी रोक नहीं, पर फ़र्ज़ी गवाहियाँ वर्जित रहती हैं"
+  },
+  {
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "verified": "2026-12-06",
+   "claim": "फ़र्ज़ी रिव्यू पर रोक के अंतिम नियम की FTC प्रेस विज्ञप्ति: मक़सद AI से बने फ़र्ज़ी रिव्यू को रोकना; फ़र्ज़ी रिव्यू बनाना या बेचना, भावना के बदले भुगतान और छिपे अंदरूनी रिव्यू वर्जित"
+  },
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business",
+   "verified": "2026-12-06",
+   "claim": "कारोबार के लिए निजी जानकारी की सुरक्षा की FTC गाइड: पाँच सिद्धांत; संवेदनशील निजी जानकारी की वाजिब कारोबारी ज़रूरत न हो तो उसे न रखें"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "भ्रम घटाने की गाइड: तरीक़े भ्रम को काफ़ी घटाते हैं पर मिटाते नहीं, इसलिए अहम जानकारी हमेशा जाँचें"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}

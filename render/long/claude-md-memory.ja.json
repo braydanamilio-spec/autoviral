@@ -1,0 +1,772 @@
+{
+  "outro": {
+    "takeaway": "書くのは少なく、具体的に。絶対のルールには鍵。",
+    "action": "10分で、指示ファイルを1つ削る。",
+    "next": "AIエージェントの仕組み"
+  },
+  "lang": "ja",
+  "tts": "auto",
+  "series": "一歩ずつAI",
+  "ep": "長編14",
+  "title": "AIに、プロジェクトの記憶を持たせる",
+  "thumb": {
+    "line1": "AIがルールを",
+    "line2": "忘れるのはなぜ？",
+    "badge": "？",
+    "tag": "プロジェクトの記憶"
+  },
+  "chapters": [
+    {
+      "title": "はじめに",
+      "intro": true,
+      "scenes": [
+        {
+          "v": "title",
+          "say": "毎朝、同じルールを教え直していませんか？新しいセッションは、いつも白紙から始まります。でも、短いメモリーファイルがあれば解決します。この動画で、書き方と、絶対に書かないことがわかります。",
+          "lines": [
+            "毎朝、同じルールを",
+            "教え直していない？"
+          ],
+          "tag": "プロジェクトの記憶",
+          "beats": [
+            "毎朝",
+            "メモリーファイル"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "v": "compare",
+          "say": "困りごとはこうです。メモリーファイルがないと、毎日同じ注意を繰り返します。あれば、AIは作業の前にメモを読み、チーム全員がリポジトリで共有できます。",
+          "title": "毎朝のやり取り",
+          "left": {
+            "title": "ファイルなし",
+            "items": [
+              "同じ注意を繰り返す",
+              "環境を説明し直す",
+              "覚えているか祈る"
+            ]
+          },
+          "right": {
+            "title": "ファイルあり",
+            "items": [
+              "起動のたびに読む",
+              "チームで共有できる",
+              "ふつうのファイルで編集"
+            ]
+          },
+          "beats": [
+            "同じ注意",
+            "リポジトリ"
+          ],
+          "src": "https://code.claude.com/docs/en/memory",
+          "bad_left": true
+        },
+        {
+          "v": "points",
+          "say": "進め方は4つ。1行ごとに、書く価値があるか考える。絶対のルールは、仕組みで鍵をかける。ファイルは短く。そして、ほかのツールとも共有する。例は、架空の小さなファイルです。",
+          "title": "4つの手",
+          "items": [
+            "1行ずつ、必要か考える",
+            "絶対のルールは鍵をかける",
+            "ファイルは短く",
+            "ほかのツールと共有"
+          ],
+          "beats": [
+            "鍵",
+            "短く"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        }
+      ]
+    },
+    {
+      "title": "鍵ではなく文脈",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "まず、これが何か。公式ドキュメントによると、AIはこのファイルを、強制される設定ではなく、文脈として扱います。システムプロンプトのあとにメッセージとして届くので、厳密に守られる保証はありません。",
+          "tag": "まず：これは何か",
+          "text": "AIが読む文脈。必ず従う設定ではない。",
+          "beats": [
+            "文脈",
+            "保証"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "v": "compare",
+          "say": "このファイルは冷蔵庫のメモ、フックはドアの鍵だと考えてください。メモは、AIの判断に影響します。鍵は、AIがどう判断しても、毎回かかります。",
+          "title": "メモと鍵",
+          "left": {
+            "title": "メモリーファイル",
+            "items": [
+              "AIが読む",
+              "読み違えもある",
+              "ふるまいを導く"
+            ]
+          },
+          "right": {
+            "title": "フックか拒否ルール",
+            "items": [
+              "ツールが実行する",
+              "例外なく毎回",
+              "行動を止める"
+            ]
+          },
+          "beats": [
+            "メモ",
+            "鍵"
+          ],
+          "src": "https://code.claude.com/docs/en/best-practices",
+          "bad_left": false
+        },
+        {
+          "v": "compare",
+          "say": "具体的で短いほど、AIは安定して従います。具体的とは、確かめられること。コードをきれいに整えて、ではなく、インデントはスペース2つ、と書きます。",
+          "title": "あいまいか、確かめられるか",
+          "left": {
+            "title": "あいまい",
+            "items": [
+              "きれいに整える",
+              "変更をテストする",
+              "ファイルを整理する"
+            ]
+          },
+          "right": {
+            "title": "確かめられる",
+            "items": [
+              "スペース2つで字下げ",
+              "コミット前にテスト実行",
+              "APIは src/api/ に置く"
+            ]
+          },
+          "beats": [
+            "具体的",
+            "スペース2つ"
+          ],
+          "src": "https://code.claude.com/docs/en/memory",
+          "bad_left": true
+        }
+      ]
+    },
+    {
+      "title": "何を書くか",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "では、何を書く価値があるか。テストがあります。コードを読めば、AIは自分で見つけられるか。実際に見に行くか。両方はいなら、その行は書かなくて構いません。",
+          "tag": "2つの質問テスト",
+          "text": "コードから分かる？見に行く？",
+          "beats": [
+            "見つけ",
+            "両方"
+          ],
+          "src": "https://code.claude.com/docs/en/best-practices"
+        },
+        {
+          "v": "points",
+          "say": "行を足すタイミングを、ドキュメントは4つ挙げています。AIが同じ間違いを2回したとき。コードレビューで、知っているはずのことを指摘されたとき。昨日と同じ指示を、また打ち込んだとき。そして、新しいメンバーにも同じ前提が必要なときです。",
+          "title": "行を足すとき",
+          "items": [
+            "同じ間違いが2回目",
+            "レビューで見落とし",
+            "同じ指示をまた入力",
+            "新メンバーにも必要"
+          ],
+          "beats": [
+            "2回",
+            "新しい"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "v": "terminal",
+          "say": "レシピアプリを想定した、架空の例です。まず、コマンド。全テスト、1ファイルのテスト、リンターです。AIはコマンドを推測できませんし、あれば自分で作業を確かめられます。",
+          "title": "ファイル例：コマンド",
+          "nodes": [
+            "全テスト",
+            "1ファイル",
+            "リンター"
+          ],
+          "caption": "架空の例。実在のリポジトリではありません",
+          "term": {
+            "title": "例",
+            "cwd": "~/recipe-box",
+            "lines": [
+              {
+                "out": "# コマンド"
+              },
+              {
+                "out": "- 全テスト：pytest -q"
+              },
+              {
+                "out": "- 1ファイル：pytest tests/test_cart.py -q"
+              },
+              {
+                "out": "- Lint：ruff check"
+              }
+            ]
+          },
+          "beats": [
+            "コマンド",
+            "リンター"
+          ],
+          "src": "https://code.claude.com/docs/en/best-practices"
+        },
+        {
+          "v": "terminal",
+          "say": "次は、コードを見ると誤解しそうな点と、コードに書かれない決めごとです。使われていなさそうなフォルダが、実は定期ジョブから呼ばれている。金額は整数のセント。テストにはサンプルのデータベースが必要。",
+          "title": "ファイル例：落とし穴",
+          "nodes": [
+            "未使用に見えるフォルダ",
+            "金額は整数",
+            "サンプルDB"
+          ],
+          "caption": "1行ごとに、ミスを1つ防ぐ",
+          "term": {
+            "title": "例",
+            "cwd": "~/recipe-box",
+            "lines": [
+              {
+                "out": "# 注意点"
+              },
+              {
+                "out": "- old_import/ は未使用に見えるが、cronが呼ぶ"
+              },
+              {
+                "out": "- 金額は整数のセント。小数は使わない"
+              },
+              {
+                "out": "- テストにはサンプルDBが必要：docs/dev.md"
+              }
+            ]
+          },
+          "beats": [
+            "使われて",
+            "セント"
+          ],
+          "src": "https://code.claude.com/docs/en/best-practices"
+        }
+      ]
+    },
+    {
+      "title": "ほかに置くもの",
+      "scenes": [
+        {
+          "v": "compare",
+          "say": "ファイルに入れないものは何か。ドキュメントによると、複数の手順からなる作業や、コードの一部だけに当てはまるルールは、スキルや、パスで範囲を絞ったルールに移します。長いスキルは、関係のないバグ修正の負担になりません。",
+          "title": "ファイルか、別の場所か",
+          "left": {
+            "title": "ファイルに残す",
+            "items": [
+              "ビルドとテストのコマンド",
+              "コードの落とし穴",
+              "リポジトリにない決定"
+            ]
+          },
+          "right": {
+            "title": "別の場所へ",
+            "items": [
+              "複数の手順：スキル",
+              "1フォルダだけ：範囲ルール",
+              "絶対禁止：フック"
+            ]
+          },
+          "beats": [
+            "スキル",
+            "負担"
+          ],
+          "src": "https://code.claude.com/docs/en/best-practices",
+          "bad_left": false
+        },
+        {
+          "v": "flow",
+          "say": "パスを絞ったルールは、rulesフォルダに置く小さなマークダウンファイルで、パスのフィルターを書きます。一致するファイルをAIが扱うときだけ読み込まれるので、それ以外のときは、文脈を使いません。",
+          "title": "パスで絞ったルール",
+          "nodes": [
+            "小さなルールファイル",
+            "パスのフィルター",
+            "一致したときだけ読込"
+          ],
+          "caption": "必要なときに読み込む",
+          "beats": [
+            "フィルター",
+            "一致"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "v": "terminal",
+          "say": "架空の例です。パスの行で、src/api以下のPythonファイルを指定します。その下に、ルールが1行。新しいエンドポイントにはテストが必要。AIがそのファイルに触れたときだけ現れます。",
+          "title": "範囲指定ルールの例",
+          "nodes": [
+            "パス",
+            "ルール1行",
+            "必要なときだけ"
+          ],
+          "caption": "架空の例",
+          "term": {
+            "title": "例",
+            "cwd": "~/recipe-box/.claude/rules",
+            "lines": [
+              {
+                "out": "---"
+              },
+              {
+                "out": "paths:"
+              },
+              {
+                "out": "  - \"src/api/**/*.py\""
+              },
+              {
+                "out": "---"
+              },
+              {
+                "out": "- 新しいエンドポイントには tests/api/ にテストを書く"
+              }
+            ]
+          },
+          "beats": [
+            "パス",
+            "エンドポイント"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        }
+      ]
+    },
+    {
+      "title": "絶対のルールには鍵",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "ここが落とし穴です。「.env」は絶対に読むな、と書きます。太字にして、大文字にして、重要、とまで添えます。AIは、ほとんど毎回従います。ほとんど、です。",
+          "tag": "落とし穴",
+          "text": "「.env」は読むな。ほぼ毎回、守る。",
+          "beats": [
+            "落とし穴",
+            "ほとんど"
+          ],
+          "src": "https://code.claude.com/docs/en/best-practices"
+        },
+        {
+          "v": "stat",
+          "say": "ベストプラクティスのページに、判断のテストがあります。フックは、例外がゼロのルールのためのものです。名前付きエクスポートを優先する、には例外がたくさんあるので、ファイルに残します。自動生成されたクライアントは編集しない、には例外がないので、フックにします。",
+          "value": "0",
+          "label": "例外ゼロ：フックにする目安",
+          "beats": [
+            "例外",
+            "フック"
+          ],
+          "src": "https://code.claude.com/docs/en/best-practices"
+        },
+        {
+          "v": "terminal",
+          "say": "フックの仕組みを、公式ガイドから短くしたものです。編集のたびに、小さなスクリプトがファイルのパスを調べます。保護されたパターンに一致したら、理由を表示して、終了コード2で終わります。編集はブロックされ、AIは理由を見られます。",
+          "title": "ブロックするフック",
+          "nodes": [
+            "編集の前",
+            "パスを調べる",
+            "終了コード2：ブロック"
+          ],
+          "caption": "毎回、確実にブロックされる",
+          "term": {
+            "title": "protect-files.sh（ドキュメントから短縮）",
+            "cwd": "~/recipe-box/.claude/hooks",
+            "lines": [
+              {
+                "out": "for pattern in \"${PROTECTED[@]}\"; do"
+              },
+              {
+                "out": "  if [[ \"$FILE_PATH\" == *\"$pattern\"* ]]; then"
+              },
+              {
+                "out": "    echo \"Blocked: $FILE_PATH matches '$pattern'\" >&2"
+              },
+              {
+                "out": "    exit 2"
+              }
+            ]
+          },
+          "beats": [
+            "パス",
+            "終了コード2"
+          ],
+          "src": "https://code.claude.com/docs/en/hooks-guide"
+        },
+        {
+          "v": "terminal",
+          "say": ".envのルールには、ドキュメントが、設定ファイルの拒否ルールを勧めています。拒否ルールは、どの権限モードでも効きます。結果が、AIの記憶に左右されなくなります。",
+          "title": "拒否ルール",
+          "nodes": [
+            "設定ファイル",
+            "deny: Read(./.env)",
+            "毎回ブロック"
+          ],
+          "caption": "AIの記憶には頼らない",
+          "term": {
+            "title": "settings.json（ドキュメントから短縮）",
+            "cwd": "~/recipe-box/.claude",
+            "lines": [
+              {
+                "out": "{"
+              },
+              {
+                "out": "  \"permissions\": {"
+              },
+              {
+                "out": "    \"deny\": [\"Read(./.env)\"]"
+              },
+              {
+                "out": "  }"
+              },
+              {
+                "out": "}"
+              }
+            ]
+          },
+          "beats": [
+            "拒否ルール",
+            "権限モード"
+          ],
+          "src": "https://code.claude.com/docs/en/best-practices"
+        },
+        {
+          "v": "flow",
+          "say": "だから、ルールは1つの質問で仕分けます。例外はあるか。ないなら、フックか拒否ルールで鍵をかける。あるなら、ファイルに1行書いて、AIの判断に任せます。",
+          "title": "ルールの仕分け",
+          "nodes": [
+            "新しいルール",
+            "例外はある？",
+            "なし：フックか拒否",
+            "あり：ファイルに1行"
+          ],
+          "caption": "質問は1つ、行き先は2つ",
+          "beats": [
+            "例外",
+            "判断"
+          ],
+          "src": "https://code.claude.com/docs/en/best-practices"
+        }
+      ]
+    },
+    {
+      "title": "短く保つ",
+      "scenes": [
+        {
+          "v": "stat",
+          "say": "次は、大きさです。メモリーのドキュメントは、1ファイル200行未満を目標にしています。長いほど文脈を使い、従う精度も下がります。1行ごとに、毎回の作業でAIの注意を少しずつ使うのです。",
+          "value": "200",
+          "label": "1ファイルの目標行数（ドキュメント）",
+          "beats": [
+            "200行",
+            "注意"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "v": "points",
+          "say": "白紙から書く必要はありません。initで下書きを作って、あとはほとんど削ります。doctorコマンドは、コードから分かることを削る提案をしてくれます。context allで、ファイルが読み込まれたか確認できます。",
+          "title": "健康に保つ",
+          "items": [
+            "init：下書きを作る",
+            "あとは削る",
+            "doctor：削減を提案",
+            "context all：読込を確認"
+          ],
+          "beats": [
+            "init",
+            "doctor"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "v": "terminal",
+          "say": "静かな敵は、矛盾です。2行が食い違っていると、AIは適当に片方を選ぶかもしれない、とドキュメントは警告しています。あるファイルではタブ、別のファイルではスペース2つ、と書いてあるとします。ときどき見直しましょう。",
+          "title": "食い違う2行",
+          "nodes": [
+            "A：タブ",
+            "B：スペース2つ",
+            "どちらかを選ぶ"
+          ],
+          "caption": "架空の例",
+          "term": {
+            "title": "例",
+            "cwd": "~/recipe-box",
+            "lines": [
+              {
+                "out": "- インデントはタブ"
+              },
+              {
+                "out": "- インデントはスペース2つ"
+              },
+              {
+                "out": "=> AIはどちらかを選ぶかも"
+              }
+            ]
+          },
+          "beats": [
+            "矛盾",
+            "見直"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "v": "quote",
+          "say": "そもそも、なぜルールを書き残すのか。長い会話が圧縮されても、プロジェクトのルートにあるファイルは、ディスクから読み直されます。会話の中で言っただけの指示は、消えているかもしれません。",
+          "tag": "書き残す理由",
+          "text": "チャットで言っただけのルールは、消える。",
+          "beats": [
+            "圧縮",
+            "消えて"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        }
+      ]
+    },
+    {
+      "title": "深掘り",
+      "scenes": [
+        {
+          "v": "title",
+          "say": "深掘りです。チーム向けに4点。ファイルをツール間で共有する方法、非公開にすること、鍵の限界、そして、この話の限界です。",
+          "lines": [
+            "深掘り：",
+            "共有と鍵"
+          ],
+          "tag": "経験者向け",
+          "beats": [
+            "深掘り",
+            "4点"
+          ],
+          "src": "https://code.claude.com/docs/en/memory",
+          "layer": "expert"
+        },
+        {
+          "v": "stat",
+          "say": "指示ファイルを読むツールは多く、共通の形式があります。AGENTS.mdは、オープンでシンプルな形式で、ふつうのマークダウン、必須の項目はありません。サイトによると、6万を超えるオープンソースのプロジェクトが使っています。",
+          "value": "6万超",
+          "label": "AGENTS.mdを使うOSS（サイトより）",
+          "beats": [
+            "AGENTS.md",
+            "6万"
+          ],
+          "src": "https://agents.md",
+          "layer": "expert"
+        },
+        {
+          "v": "compare",
+          "say": "別のツールを使っているなら。ドキュメントによると、Claude Codeは、CLAUDE.mdがないときはAGENTS.mdを読みます。両方あるときは、CLAUDE.mdだけです。1つの元を共有するには、CLAUDE.mdに取り込みの行を足します。",
+          "title": "全ツールで1ファイル",
+          "left": {
+            "title": "AGENTS.mdだけ",
+            "items": [
+              "Claude Codeが読む",
+              "ほかのツールも読む",
+              "ほかにやることなし"
+            ]
+          },
+          "right": {
+            "title": "両方ある",
+            "items": [
+              "CLAUDE.mdだけ読まれる",
+              "@AGENTS.mdの行を足す",
+              "両方が読み込まれる"
+            ]
+          },
+          "beats": [
+            "CLAUDE.md",
+            "取り込み"
+          ],
+          "src": "https://code.claude.com/docs/en/memory",
+          "layer": "expert",
+          "bad_left": false
+        },
+        {
+          "v": "terminal",
+          "say": "取り込みの例です。内容は架空です。1行目でAGENTS.mdを取り込みます。その下に、このツールだけに必要なこと。取り込みはファイルを整理するだけで、文脈の負担は減りません。取り込んだファイルも、一緒に読み込まれるからです。",
+          "title": "取り込み行",
+          "nodes": [
+            "取り込み",
+            "ツール固有の行",
+            "文脈の負担は同じ"
+          ],
+          "caption": "架空の例",
+          "term": {
+            "title": "CLAUDE.md（例）",
+            "cwd": "~/recipe-box",
+            "lines": [
+              {
+                "out": "@AGENTS.md"
+              },
+              {
+                "out": ""
+              },
+              {
+                "out": "## Claude Code"
+              },
+              {
+                "out": "src/payments/ の変更はプランモードで。"
+              }
+            ]
+          },
+          "beats": [
+            "取り込み",
+            "負担"
+          ],
+          "src": "https://code.claude.com/docs/en/memory",
+          "layer": "expert"
+        },
+        {
+          "v": "points",
+          "say": "絶対に入れないものは。秘密情報です。これは私たちの助言です。ファイルはリポジトリで共有されるふつうのテキストなので、書いたものは全員に見えます。APIキーは環境変数に。個人の習慣は、gitに入れないローカルのファイルに。",
+          "title": "絶対に入れない",
+          "items": [
+            "パスワードとAPIキー",
+            "お客様の個人情報",
+            "個人の習慣：ローカルへ",
+            "絶対のルール：フックか拒否"
+          ],
+          "beats": [
+            "秘密",
+            "ローカル"
+          ],
+          "src": "https://code.claude.com/docs/en/memory",
+          "layer": "expert"
+        },
+        {
+          "v": "points",
+          "say": "鍵の限界も知っておきましょう。ルールが照合するのはツールの呼び出しで、意図ではありません。読み取りのルールは、catのようなシェルコマンドの一部も対象にしますが、ファイルを開くスクリプトは対象外です。本当の制限には、サンドボックスを足します。",
+          "title": "限界を知る",
+          "items": [
+            "読取ルールはシェル読取も対象",
+            "ファイルを開くスクリプトは対象外",
+            "サンドボックスでOS側の制限",
+            "安全のため両方を使う"
+          ],
+          "beats": [
+            "意図",
+            "サンドボックス"
+          ],
+          "src": "https://code.claude.com/docs/en/best-practices",
+          "layer": "expert"
+        },
+        {
+          "v": "stat",
+          "say": "もう1つ注意。鍵の数は少なく保ちます。フックも拒否ルールも、ときどき不要なときに発動します。ドキュメントによると、40個にもなると、大半はAIが自分で判断できる好みでしょう。",
+          "value": "40",
+          "label": "フックと拒否ルール：大半は好みの可能性",
+          "beats": [
+            "数は少なく",
+            "40個"
+          ],
+          "src": "https://code.claude.com/docs/en/best-practices",
+          "layer": "expert"
+        },
+        {
+          "v": "points",
+          "say": "正直な限界です。きちんと書いたファイルでも、保証はありません。ツールによっては、AGENTS.mdを読むのに設定が要ります。ドキュメントは変わるので、確認日を見てください。そして、この例は架空です。",
+          "title": "ここまでの限界",
+          "items": [
+            "保証はない",
+            "ツールにより設定が必要",
+            "ドキュメントは変わる：日付確認",
+            "この例は架空"
+          ],
+          "beats": [
+            "保証",
+            "確認日"
+          ],
+          "src": "https://code.claude.com/docs/en/memory",
+          "layer": "expert"
+        }
+      ]
+    },
+    {
+      "title": "まとめ",
+      "scenes": [
+        {
+          "v": "points",
+          "say": "まとめます。AIが自分で見つけられないことだけを書く。2回目の間違いのあとで行を足す。例外ゼロのルールには鍵をかける。200行未満に収める。そして、秘密情報は決して入れない。",
+          "title": "まとめ",
+          "items": [
+            "見つけられないことだけ",
+            "2回目の間違いで追加",
+            "絶対のルールは鍵",
+            "200行未満",
+            "秘密は入れない"
+          ],
+          "beats": [
+            "見つけられない",
+            "200行"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "v": "flow",
+          "say": "10分でできます。メモリーファイルを開く、なければ作る。コードで分かる行を全部消す。絶対のルールを1つ選んで、拒否ルールかフックにする。最後に、ファイルが読み込まれるか確認します。",
+          "title": "今すぐやること",
+          "nodes": [
+            "ファイルを開く・作る",
+            "コードで分かる行を消す",
+            "1つを鍵にする",
+            "読込を確認"
+          ],
+          "caption": "10分で十分",
+          "beats": [
+            "10分",
+            "拒否ルール"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "v": "quote",
+          "say": "では、なぜAIは同じルールを忘れるのか。新しいセッションが白紙から始まるからです。これからは、秘密のない短いメモリーを持たせて、曲げられないルールには鍵をかけられます。今日、ファイルを1つ開いて、試してみてください。",
+          "tag": "最初に戻る",
+          "text": "短い記憶。絶対のルールには鍵。",
+          "beats": [
+            "白紙",
+            "鍵"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        }
+      ]
+    }
+  ],
+  "format": "teardown",
+  "value_types": [
+    "decision_framework",
+    "runnable_code",
+    "pitfalls",
+    "checklist",
+    "comparison_table"
+  ],
+  "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。作り話や仮定の例はイメージです。",
+  "sources": [
+    {
+      "url": "https://code.claude.com/docs/en/memory",
+      "verified": "2026-12-06",
+      "claim": "Memory docs: the instruction file is context, not enforced configuration; when to add a line (second mistake, review catch, repeated correction, new teammate); under 200 lines per file; contradicting lines may be picked arbitrarily; multi-step procedures go to skills or path-scoped rules; AGENTS.md; @ imports; project-root file survives compaction; local file kept out of git"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "verified": "2026-12-06",
+      "claim": "Best practices: write only what the AI cannot find itself; the two-question test; a short example file; zero-exception rules belong in a hook or deny rule; deny rules hold in every permission mode; rules match tool calls, not intent; keep the enforced set small, at forty most are preferences"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/hooks-guide",
+      "verified": "2026-12-06",
+      "claim": "Hooks guide: a PreToolUse hook can block edits to protected files by exiting with code 2; the AI receives the reason and adjusts"
+    },
+    {
+      "url": "https://agents.md",
+      "verified": "2026-12-06",
+      "claim": "AGENTS.md site: an open format, plain Markdown, no required fields, described as a README for agents, over 60,000 open-source projects use it, closest file wins, many tools supported"
+    },
+    {
+      "url": "https://github.com/agentsmd/agents.md",
+      "verified": "2026-12-06",
+      "claim": "AGENTS.md repository on GitHub: a simple, open format for guiding coding agents, MIT license"
+    }
+  ],
+  "native_review": false
+}

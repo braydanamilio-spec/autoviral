@@ -1,0 +1,222 @@
+{
+ "outro": {
+  "takeaway": "Tanya dulu sebelum AI mendengarkan.",
+  "action": "Tulis kalimat pembukamu hari ini.",
+  "next": "Memilih model AI"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 14",
+ "title": "AI di rapatmu: siapa yang setuju?",
+ "steps": [
+  "DENGAR",
+  "TANYA",
+  "CEK",
+  "BAGIKAN"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "SIAPA SETUJU",
+    "CATATAN AI?"
+   ],
+   "say": "Siapa yang setuju dengan catatan AI? Setuju itu bukan asumsi.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "TANYA DULU",
+   "sub": "baru biarkan AI mendengar",
+   "say": "Tanya dulu sebelum AI mendengarkan.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Ucapkan di awal: aku mau pakai catatan AI hari ini. Ada yang keberatan?",
+   "sub": "Contoh kalimat usulan kami",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+   "caption": "UCAPKAN KERAS",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Aku mau pakai catatan AI hari ini."
+     },
+     {
+      "out": "Ada yang keberatan? ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "SEKITAR 11",
+   "label": "negara bagian AS wajib izin semua pihak",
+   "sub": "Hukum beda tiap tempat, bukan nasihat hukum",
+   "say": "Di Amerika Serikat, sekitar 11 negara bagian mewajibkan semua pihak setuju. Hukum berbeda di tiap tempat.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "BISA AI MEWAKILI?",
+   "sub": "Tidak, mereka harus bilang ya",
+   "say": "Bisakah AI mewakili mereka? Tidak. Kalau ragu, ikuti aturan yang lebih ketat.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "4 LANGKAH",
+   "items": [
+    "Tanya semua orang dulu",
+    "Prompt: pemilik, tenggat",
+    "Cek transkripnya",
+    "Bagikan yang disetujui saja"
+   ],
+   "sub": "Langkah 1",
+   "say": "Satu: tanya semua orang dulu.",
+   "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "4 LANGKAH",
+   "items": [
+    "Tanya semua orang dulu",
+    "Prompt: pemilik, tenggat",
+    "Cek transkripnya",
+    "Bagikan yang disetujui saja"
+   ],
+   "sub": "Langkah 2",
+   "say": "Dua: sebut pemilik tugas dan tanggalnya.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Tiga: cek. Contoh rekaan: catatan bilang Jumat, transkrip tak menyebut tanggal.",
+   "sub": "Contoh rekaan",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "TANGGAL SALAH",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Catatan: tenggat Jumat"
+     },
+     {
+      "out": "Transkrip: tak ada tanggal ✗"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "4 LANGKAH",
+   "items": [
+    "Tanya semua orang dulu",
+    "Prompt: pemilik, tenggat",
+    "Cek transkripnya",
+    "Bagikan yang disetujui saja"
+   ],
+   "sub": "Langkah 3",
+   "say": "Tiga: cek transkripnya.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 4,
+   "title": "4 LANGKAH",
+   "items": [
+    "Tanya semua orang dulu",
+    "Prompt: pemilik, tenggat",
+    "Cek transkripnya",
+    "Bagikan yang disetujui saja"
+   ],
+   "sub": "Langkah 4",
+   "say": "Empat: bagikan hanya yang disetujui.",
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Tanya dulu",
+    "Prompt jelas",
+    "Cek",
+    "Bagikan hati-hati"
+   ],
+   "sub": "Ringkasan",
+   "say": "Singkatnya: tanya, prompt, cek, bagikan.",
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Tulis kalimat pembuka untuk rapat nanti",
+   "sub": "Berikutnya: memilih model",
+   "say": "Jadi siapa yang setuju AI mendengarkan? Coba: tanya dulu di rapat berikutnya.",
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "runnable_code",
+  "checklist",
+  "pitfalls"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Contoh yang ditandai rekaan atau asumsi hanyalah ilustrasi. Ini bukan nasihat hukum; hukum berbeda di tiap tempat.",
+ "sources": [
+  {
+   "url": "https://www.law.cornell.edu/uscode/text/18/2511",
+   "verified": "2026-12-06",
+   "claim": "Hukum federal AS 18 U.S.C. 2511(2)(d): penyadapan tidak melanggar hukum bila pelakunya salah satu pihak atau punya persetujuan lebih dulu dari satu pihak, kecuali dilakukan untuk tujuan pidana atau perbuatan melawan hukum"
+  },
+  {
+   "url": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+   "verified": "2026-12-06",
+   "claim": "Panduan perekaman Reporters Committee: hukum federal butuh persetujuan minimal satu pihak; sekitar 11 negara bagian pada dasarnya mewajibkan persetujuan semua pihak; panggilan lintas negara bagian, anggap hukum yang lebih ketat; pengadilan berbeda pendapat soal hukum mana yang berlaku"
+  },
+  {
+   "url": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+   "verified": "2026-12-06",
+   "claim": "Panduan Negara Bagian Georgia untuk organisasi negara: alat AI generatif untuk pemakaian rutin butuh izin lebih dulu, alat pencatat AI dilarang di rapat video negara, rekaman dan transkrip menjadi catatan publik dengan aturan penyimpanan, AI hanya melengkapi penilaian manusia"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "Praktik prompt terbaik: uji rekan dengan konteks minim, dokumen panjang di atas, tag terpisah per bagian, kutip dulu"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Panduan mengurangi halusinasi: teknik ini mengurangi halusinasi secara signifikan tapi tidak menghapusnya, jadi selalu validasi informasi penting; izinkan 'tidak tahu', kutipan langsung, tarik klaim tanpa dukungan, jalankan beberapa kali lalu bandingkan"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

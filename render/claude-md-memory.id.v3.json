@@ -1,0 +1,201 @@
+{
+ "outro": {
+  "takeaway": "Catatan memandu, kunci memaksa.",
+  "action": "Ubah satu aturan wajib jadi aturan tolak hari ini.",
+  "next": "Agen AI"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 14",
+ "title": "AI melanggar aturanmu: catatan atau kunci?",
+ "steps": [
+  "CATATAN",
+  "ATURAN",
+  "KUNCI",
+  "3 ATURAN"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI langgar aturan 1.",
+    "Lagi?"
+   ],
+   "say": "AI-mu melanggar aturan nomor 1. Lagi?",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "CATATAN",
+   "sub": "bukan kunci",
+   "say": "File memori itu catatan, bukan kunci.",
+   "src": "https://code.claude.com/docs/en/memory"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Kamu tulis: jangan baca file rahasia. AI menganggapnya saran.",
+   "sub": "Dari halaman praktik terbaik",
+   "src": "https://code.claude.com/docs/en/best-practices",
+   "caption": "ATURANNYA",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Jangan baca .env"
+     },
+     {
+      "out": "AI: biasanya patuh ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "HAMPIR",
+   "label": "selalu, bukan pasti",
+   "sub": "Halaman praktik terbaik",
+   "say": "Hampir selalu. Tapi hampir bukan selalu.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "BUTUH PASTI?",
+   "sub": "Pakai kunci",
+   "say": "Lalu kalau butuh yang pasti? Pakai kunci.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 ATURAN",
+   "items": [
+    "Hanya yang tak ditemukannya",
+    "Aturan wajib: hook atau tolak",
+    "Di bawah 200 baris"
+   ],
+   "sub": "Aturan 1",
+   "say": "Satu: tulis hanya yang tak bisa ditemukan AI sendiri.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 ATURAN",
+   "items": [
+    "Hanya yang tak ditemukannya",
+    "Aturan wajib: hook atau tolak",
+    "Di bawah 200 baris"
+   ],
+   "sub": "Aturan 2",
+   "say": "Dua: aturan tanpa pengecualian butuh hook atau aturan tolak.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Hook itu skrip. Kalau path-nya dilindungi, ia keluar dengan kode 2: diblokir.",
+   "sub": "Diringkas dari dokumen",
+   "src": "https://code.claude.com/docs/en/hooks-guide",
+   "caption": "KODE KELUAR 2",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "exit 2"
+     },
+     {
+      "out": "Diblokir: .env dilindungi ✗"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "200",
+   "label": "baris per file, target dokumen",
+   "sub": "Panduan memori",
+   "say": "Tiga: jaga file di bawah 200 baris.",
+   "src": "https://code.claude.com/docs/en/memory",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 ATURAN",
+   "items": [
+    "Hanya yang tak ditemukannya",
+    "Aturan wajib: hook atau tolak",
+    "Di bawah 200 baris"
+   ],
+   "sub": "Aturan 3",
+   "say": "Tiga: di bawah 200 baris, biar tiap baris berarti.",
+   "src": "https://code.claude.com/docs/en/memory",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 3,
+   "title": "RINGKASAN",
+   "items": [
+    "Catatan untuk memandu",
+    "Kunci untuk aturan wajib",
+    "Tetap singkat"
+   ],
+   "sub": "Ringkasan",
+   "say": "Singkatnya: catatan memandu, kunci memaksa, tetap singkat.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "next",
+   "step": 3,
+   "title": "COBA INI",
+   "hint": "Ubah satu aturan wajib jadi aturan tolak",
+   "sub": "Berikutnya: agen AI",
+   "say": "Apakah ia melanggar aturan lagi? Kunci yang wajib. Coba pada satu aturan.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "runnable_code",
+  "analysis"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Contoh yang ditandai rekaan atau asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://code.claude.com/docs/en/memory",
+   "verified": "2026-12-06",
+   "claim": "Dokumen memori: file instruksi adalah konteks, bukan konfigurasi yang dipaksakan; kapan menambah baris (kesalahan kedua, temuan review, koreksi berulang, anggota tim baru); di bawah 200 baris per file; baris yang bertentangan bisa dipilih secara acak; prosedur banyak langkah masuk ke skill atau aturan berlingkup path; AGENTS.md; impor dengan @; file di root proyek bertahan setelah ringkasan; file lokal di luar git"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "verified": "2026-12-06",
+   "claim": "Praktik terbaik: tulis hanya yang tak bisa ditemukan AI sendiri; uji dua pertanyaan; contoh file singkat; aturan tanpa pengecualian masuk hook atau aturan tolak; aturan tolak berlaku di setiap mode izin; aturan mencocokkan panggilan alat, bukan niat; jaga set yang dipaksakan tetap kecil, di angka empat puluh kebanyakan cuma preferensi"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/hooks-guide",
+   "verified": "2026-12-06",
+   "claim": "Panduan hook: hook PreToolUse bisa memblokir edit file terlindungi dengan keluar berkode 2; AI menerima alasannya lalu menyesuaikan"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

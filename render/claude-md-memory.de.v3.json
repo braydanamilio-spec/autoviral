@@ -1,0 +1,201 @@
+{
+ "outro": {
+  "takeaway": "Notizen leiten, Schlösser sperren.",
+  "action": "Sperre heute eine harte Regel.",
+  "next": "KI-Agenten"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 14",
+ "title": "KI bricht deine Regel: Notiz oder Schloss?",
+ "steps": [
+  "NOTIZ",
+  "REGEL",
+  "SCHLOSS",
+  "3 REGELN"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "KI bricht Regel 1.",
+    "Schon wieder?"
+   ],
+   "say": "Deine KI hat Regel 1 gebrochen. Schon wieder?",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "NOTIZ",
+   "sub": "kein Schloss",
+   "say": "Eine Gedächtnisdatei ist eine Notiz, kein Schloss.",
+   "src": "https://code.claude.com/docs/en/memory"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Du schreibst: Lies nie die env-Datei. Für die KI ist das ein Rat.",
+   "sub": "Aus der Doku zu Best Practices",
+   "src": "https://code.claude.com/docs/en/best-practices",
+   "caption": "DIE REGEL",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Lies nie .env"
+     },
+     {
+      "out": "KI: meist befolgt ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "FAST",
+   "label": "jedes Mal, nicht immer",
+   "sub": "Die Seite zu Best Practices",
+   "say": "Fast jedes Mal. Aber fast ist nicht immer.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "BRAUCHST DU IMMER?",
+   "sub": "Nimm ein Schloss",
+   "say": "Und wenn du es immer brauchst? Dann nimm ein Schloss.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 REGELN",
+   "items": [
+    "Nur, was sie nicht findet",
+    "Harte Regel: Hook oder Deny",
+    "Unter 200 Zeilen"
+   ],
+   "sub": "Regel 1",
+   "say": "Eins: Schreib nur, was die KI nicht selbst findet.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 REGELN",
+   "items": [
+    "Nur, was sie nicht findet",
+    "Harte Regel: Hook oder Deny",
+    "Unter 200 Zeilen"
+   ],
+   "sub": "Regel 2",
+   "say": "Zwei: Regeln ohne Ausnahme brauchen Hook oder Deny-Regel.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Ein Hook ist ein Skript: Bei geschütztem Pfad endet es mit Code 2.",
+   "sub": "Gekürzt aus der Doku",
+   "src": "https://code.claude.com/docs/en/hooks-guide",
+   "caption": "EXIT-CODE 2",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "exit 2"
+     },
+     {
+      "out": "Blockiert: .env geschützt ✗"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "200",
+   "label": "Zeilen pro Datei, das Ziel der Doku",
+   "sub": "Die Gedächtnis-Doku",
+   "say": "Drei: Halte die Datei unter 200 Zeilen.",
+   "src": "https://code.claude.com/docs/en/memory",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 REGELN",
+   "items": [
+    "Nur, was sie nicht findet",
+    "Harte Regel: Hook oder Deny",
+    "Unter 200 Zeilen"
+   ],
+   "sub": "Regel 3",
+   "say": "Drei: Unter 200 Zeilen, damit jede Zeile zählt.",
+   "src": "https://code.claude.com/docs/en/memory",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 3,
+   "title": "FAZIT",
+   "items": [
+    "Notizen leiten",
+    "Schlösser erzwingen",
+    "Kurz halten"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz: Notizen leiten, Schlösser erzwingen, kurz halten.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "next",
+   "step": 3,
+   "title": "PROBIER ES",
+   "hint": "Eine harte Regel als Deny-Regel",
+   "sub": "Nächstes Mal: KI-Agenten",
+   "say": "Bricht sie die Regel wieder? Sperre die harten. Probier es an einer.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  }
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "runnable_code",
+  "analysis"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als erfunden oder angenommen markierte Beispiele dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://code.claude.com/docs/en/memory",
+   "verified": "2026-12-06",
+   "claim": "Gedächtnis-Doku: Die Anweisungsdatei ist Kontext, keine erzwungene Konfiguration; wann eine Zeile dazukommt (zweiter Fehler, Fund im Review, wiederholte Korrektur, neues Teammitglied); unter 200 Zeilen pro Datei; widersprüchliche Zeilen können beliebig gewählt werden; mehrstufige Abläufe gehören in Skills oder pfadbezogene Regeln; AGENTS.md; @-Importe; die Datei im Projektstamm übersteht die Kompaktierung; lokale Datei außerhalb von git"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "verified": "2026-12-06",
+   "claim": "Best Practices: nur schreiben, was die KI nicht selbst findet; der Zwei-Fragen-Test; eine kurze Beispieldatei; Regeln ohne Ausnahme gehören in einen Hook oder eine Deny-Regel; Deny-Regeln gelten in jedem Berechtigungsmodus; Regeln greifen bei Werkzeugaufrufen, nicht bei Absichten; die erzwungenen Regeln klein halten, bei vierzig sind die meisten Vorlieben"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/hooks-guide",
+   "verified": "2026-12-06",
+   "claim": "Hooks-Leitfaden: Ein PreToolUse-Hook kann Änderungen an geschützten Dateien mit Exit-Code 2 blockieren; die KI erhält den Grund und passt sich an"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

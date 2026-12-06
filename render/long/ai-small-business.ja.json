@@ -1,0 +1,701 @@
+{
+  "outro": {
+    "takeaway": "安全な3つの仕事、4つのルール、必ず先に確認。",
+    "action": "今日、1つの仕事を1つの商品で試す。",
+    "next": "お店向けのAIツール"
+  },
+  "lang": "ja",
+  "tts": "auto",
+  "series": "一歩ずつAI",
+  "ep": "長編14",
+  "title": "小さなお店でAIを安全に使う3つの方法",
+  "thumb": {
+    "line1": "お店のAI活用：",
+    "line2": "安全に使える？",
+    "badge": "3",
+    "tag": "安全な使い方"
+  },
+  "chapters": [
+    {
+      "title": "はじめに",
+      "intro": true,
+      "scenes": [
+        {
+          "v": "title",
+          "say": "小さなお店でAIを使うのは、安全でしょうか？はい、3つの仕事と、4つのルールを守れば。この動画の終わりには、今週から始められる短い計画ができます。大きな予算は要りません。ちょっとした注意だけで、どの手順も確認しやすいです。まず、なぜ注意が要るのかから見ていきましょう。",
+          "lines": [
+            "お店のAI活用：",
+            "安全に使える？"
+          ],
+          "tag": "安全な3つの使い方",
+          "beats": [
+            "3つ",
+            "4つ"
+          ],
+          "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+        },
+        {
+          "v": "compare",
+          "say": "AIの使い方は2通りあります。神託のように扱うと、答えをすべて信じて、そのまま公開します。ここが分かれ道です。アシスタントとして扱うと、下書きを頼み、細部を確認し、自分の言葉で直します。",
+          "title": "AIの2つの使い方",
+          "left": {
+            "title": "神託",
+            "items": [
+              "答えを全部信じる",
+              "そのまま公開",
+              "確認を省く",
+              "お客様情報を渡す"
+            ]
+          },
+          "right": {
+            "title": "アシスタント",
+            "items": [
+              "下書きを頼む",
+              "細部を確認",
+              "自分の言葉で直す",
+              "自分の文章だけ使う"
+            ]
+          },
+          "beats": [
+            "神託",
+            "アシスタント"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+          "bad_left": true
+        },
+        {
+          "v": "points",
+          "say": "安全な3つの使い方です。商品説明やお客様への返信の下書き。すでに手元にある感想の要約。そして、毎週の投稿計画。どれも自分の素材から始まり、最後に自分が確認します。順番に、具体例を見ていきましょう。",
+          "title": "安全な3つの使い方",
+          "items": [
+            "説明と返信の下書き",
+            "手元の感想を要約",
+            "毎週の投稿計画"
+          ],
+          "beats": [
+            "下書き",
+            "要約"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        }
+      ]
+    },
+    {
+      "title": "使い方1：下書き",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "使い方1、下書き。事実は自分が用意して、言葉はAIに任せます。メモを、整った商品説明や丁寧な返信にするのは得意です。事実が自分のものである限り、時間の節約になります。忙しい店主にとって、これは大きな助けです。",
+          "tag": "使い方1：下書き",
+          "text": "事実は自分、言葉はAI。",
+          "beats": [
+            "事実",
+            "言葉"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "v": "terminal",
+          "say": "コピーして使えるプロンプトです。自分の事実を渡して、トーンを指定して、ほかの主張は足さないよう伝えます。",
+          "title": "コピーして使うプロンプト",
+          "nodes": [
+            "自分の事実",
+            "トーン",
+            "余計な主張なし"
+          ],
+          "caption": "商品を入れ替えてお使いください",
+          "term": {
+            "title": "説明用のイメージ",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "大豆ワックスのキャンドルの、短くあたたかい説明を書いて。"
+              },
+              {
+                "out": "事実：手作り、杉の香り。"
+              },
+              {
+                "out": "ほかの主張は足さないで。"
+              }
+            ]
+          },
+          "beats": [
+            "事実",
+            "トーン"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "v": "compare",
+          "say": "素敵に仕上げて、のようなあいまいな指示は、AIに隙間を埋めさせ、ありもしない約束を作らせるかもしれません。事実を入れた指示なら、確認がずっと楽です。",
+          "title": "事実を入れて、事実を出す",
+          "left": {
+            "title": "あいまいな指示",
+            "items": [
+              "素敵に仕上げて",
+              "AIが隙間を埋める",
+              "約束が作られるかも"
+            ]
+          },
+          "right": {
+            "title": "事実つき",
+            "items": [
+              "自分の情報",
+              "トーンと長さ",
+              "余計な約束なし"
+            ]
+          },
+          "beats": [
+            "あいまい",
+            "事実"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+          "bad_left": true
+        },
+        {
+          "v": "flow",
+          "say": "お客様への返信も同じです。お客様が配送や返品について聞きます。AIが返信を下書きします。お店の方針と照らして確認し、それから送ります。お店がやらないことを約束していたら、送る前に直してください。お客様との約束は、お店の信用そのものです。",
+          "title": "返信の下書き",
+          "nodes": [
+            "お客様の質問",
+            "AIが下書き",
+            "確認して自分で送信"
+          ],
+          "caption": "送信は必ず自分で",
+          "beats": [
+            "方針",
+            "送る前"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "v": "points",
+          "say": "公開する前に、4つの確認をします。実際の商品と細部が合うか。価格と在庫は自分で確認。声に出して、自分らしいか。そして、証明できない約束は消します。",
+          "title": "公開前の確認",
+          "items": [
+            "実際の商品と合わせる",
+            "価格と在庫を確認",
+            "声に出して読む",
+            "証明できない約束は消す"
+          ],
+          "beats": [
+            "4つ",
+            "約束"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "v": "quote",
+          "say": "AIは、あなたのお店の価格も在庫も、配達日数も知りません。それはお店にあるもので、モデルの中にはありません。価格表は、あなたです。",
+          "tag": "AIは知らない",
+          "text": "価格表は、あなた。",
+          "beats": [
+            "価格",
+            "あなた"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        }
+      ]
+    },
+    {
+      "title": "使い方2：要約",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "使い方2、手元にある感想を要約する。自分のお客様から届いたメッセージ、コメント、メールのことで、ほかから持ってきたものではありません。",
+          "tag": "使い方2：要約",
+          "text": "自分の感想を、数分で。",
+          "beats": [
+            "手元",
+            "自分"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "v": "flow",
+          "say": "作業の流れは4ステップ。持っているメッセージを集める。名前と連絡先を消す。AIにテーマごとにまとめてもらう。最後に元の文章と照らして確認する。意外なテーマが出たら、その元のコメントを実際に読みに行きましょう。",
+          "title": "感想から行動へ",
+          "nodes": [
+            "メッセージを集める",
+            "名前・連絡先を消す",
+            "テーマを頼む",
+            "元の文章を確認"
+          ],
+          "caption": "先に個人情報を消す",
+          "beats": [
+            "名前と連絡先",
+            "元の文章"
+          ],
+          "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+        },
+        {
+          "v": "terminal",
+          "say": "プロンプトです。名前を消したコメントを貼ります。テーマごとに、正確な言葉の引用つきで頼みます。そして、自信がないときは、不明、と書くよう伝えます。この一文で、答えが正直になりやすくなります。",
+          "title": "要約のプロンプト",
+          "nodes": [
+            "名前を消す",
+            "テーマ分け",
+            "不明と言う"
+          ],
+          "caption": "そのままコピーして",
+          "term": {
+            "title": "説明用のイメージ",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "お客様のコメントです。名前は消してあります。"
+              },
+              {
+                "out": "テーマごとに分けて、正確な言葉を引用して。"
+              },
+              {
+                "out": "自信がなければ「不明」と書いて。"
+              }
+            ]
+          },
+          "beats": [
+            "名前",
+            "不明"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "v": "compare",
+          "say": "限界も知っておきましょう。要約は、繰り返し出てくるテーマを見つけるのは得意ですが、証拠ではありません。件数も引用も、実際のコメントで見つけ直す必要があります。",
+          "title": "要約か、証拠か",
+          "left": {
+            "title": "向いていること",
+            "items": [
+              "繰り返すテーマの発見",
+              "コメントのグループ分け",
+              "質問の提案"
+            ]
+          },
+          "right": {
+            "title": "証拠にならないこと",
+            "items": [
+              "確認していない件数",
+              "理由の推測",
+              "見つからない引用"
+            ]
+          },
+          "beats": [
+            "テーマ",
+            "証拠"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+          "bad_left": false
+        },
+        {
+          "v": "stat",
+          "say": "個人情報はどうか。FTCの、個人情報の保護ガイドには、機微な個人情報を持つ正当な業務上の必要がないなら、保管しない、とあります。プロンプトにも入れないでください。名前がなくても、コメントは同じように役立ちます。",
+          "value": "最小限",
+          "label": "個人情報：必要なければ持たない",
+          "beats": [
+            "FTC",
+            "名前"
+          ],
+          "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+        }
+      ]
+    },
+    {
+      "title": "使い方3：投稿計画",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "使い方3、毎週の投稿計画。今週は何を投稿しよう、と手が止まる。AIなら数分でアイデアの一覧を出せるので、白紙の状態が、難しい部分ではなくなります。毎週のことなので、ここが楽になる効果は小さくありません。",
+          "tag": "使い方3：投稿計画",
+          "text": "今週、何を投稿する？",
+          "beats": [
+            "毎週",
+            "アイデア"
+          ],
+          "src": "https://support.google.com/youtube/answer/14328491"
+        },
+        {
+          "v": "flow",
+          "say": "目標と商品を伝えます。AIが計画を下書きします。合うものを選んで、自分で直します。予約投稿するのは、そのあとです。計画は短くして、本当に守れるようにしましょう。",
+          "title": "毎週の計画",
+          "nodes": [
+            "目標と商品",
+            "AIが計画を下書き",
+            "選んで直す",
+            "投稿を予約"
+          ],
+          "caption": "計画は自分のもの",
+          "beats": [
+            "目標",
+            "短く"
+          ],
+          "src": "https://support.google.com/youtube/answer/14328491"
+        },
+        {
+          "v": "terminal",
+          "say": "プロンプトの例です。1週間分の投稿を頼みます。使うのは、自分が挙げた商品だけ。割引も、価格も入れません。",
+          "title": "投稿計画のプロンプト",
+          "nodes": [
+            "1週間",
+            "投稿の種類を混ぜる",
+            "実在の商品だけ"
+          ],
+          "caption": "お店に合わせて入れ替え",
+          "term": {
+            "title": "説明用のイメージ",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "キャンドル店の1週間分の投稿を計画して。"
+              },
+              {
+                "out": "種類：使い方、裏側、お客様の質問を混ぜて。"
+              },
+              {
+                "out": "使うのは私が挙げた商品だけ。価格は入れない。"
+              }
+            ]
+          },
+          "beats": [
+            "1週間",
+            "商品"
+          ],
+          "src": "https://support.google.com/youtube/answer/14328491"
+        },
+        {
+          "v": "points",
+          "say": "中身は自分のものにします。商品の本物の写真を使う。本当のエピソードを話す。投稿日を在庫と照らす。そして、届けられないことは約束しない。",
+          "title": "自分のものにする",
+          "items": [
+            "商品の本物の写真",
+            "本当のエピソード",
+            "投稿日は在庫に合わせる",
+            "約束しすぎない"
+          ],
+          "beats": [
+            "写真",
+            "在庫"
+          ],
+          "src": "https://support.google.com/youtube/answer/14328491"
+        },
+        {
+          "v": "compare",
+          "say": "役割をはっきり分けます。AIは、話題、投稿の種類、投稿する曜日を提案。キャンペーン、価格、配送日は、自分だけが決めます。守れない日付を約束した投稿は、空の枠より高くつきます。お客様は、書かれた日付を覚えています。",
+          "title": "計画か、約束か",
+          "left": {
+            "title": "AIが提案",
+            "items": [
+              "投稿の話題",
+              "投稿の種類",
+              "投稿する曜日"
+            ]
+          },
+          "right": {
+            "title": "自分が決める",
+            "items": [
+              "キャンペーン",
+              "価格",
+              "配送日"
+            ]
+          },
+          "beats": [
+            "提案",
+            "自分だけ"
+          ],
+          "src": "https://support.google.com/youtube/answer/14328491",
+          "bad_left": false
+        }
+      ]
+    },
+    {
+      "title": "4つのルール",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "ルール1、作り話をしない。偽のレビューも、偽の推薦文も、証明できない主張もだめです。お客様の前で恥ずかしい一文なら、削りましょう。迷ったら、載せないのが正解です。",
+          "tag": "ルール1：作らない",
+          "text": "偽のレビューも、偽の主張も、なし。",
+          "beats": [
+            "作り話",
+            "削り"
+          ],
+          "src": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+        },
+        {
+          "v": "stat",
+          "say": "これは倫理だけの話ではありません。アメリカの連邦取引委員会、FTCには、偽のレビューを書く、作る、売る人を対象にしたルールがあります。発表では、AIが作る偽レビューを防ぐことを目指す、としています。国や地域で法律は違います。",
+          "value": "偽物は禁止",
+          "label": "AI製を含め、作り話のレビューはFTCのルールの対象",
+          "beats": [
+            "FTC",
+            "法律は違います"
+          ],
+          "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+        },
+        {
+          "v": "compare",
+          "say": "本物のレビューは、お客様が書き、書いたとおりに引用します。偽物は、AIが書いた、実在しないお客様のもの、あるいは、褒めた見返りに報酬を受け取ったものです。",
+          "title": "本物か、偽物か",
+          "left": {
+            "title": "本物",
+            "items": [
+              "お客様が書いた",
+              "書いたとおりに引用",
+              "悪い点も含む"
+            ]
+          },
+          "right": {
+            "title": "偽物",
+            "items": [
+              "AIが書いた",
+              "実在しないお客様",
+              "褒めて報酬をもらった"
+            ]
+          },
+          "beats": [
+            "お客様",
+            "AI"
+          ],
+          "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+          "bad_left": false
+        },
+        {
+          "v": "quote",
+          "say": "ルール2、事実と価格は自分で確認する。ハルシネーションを減らすガイドは、方法は減らすが、なくすことはできないので、重要な情報は必ず確かめるよう述べています。お店なら、価格、成分、サイズ、配送日数です。",
+          "tag": "ルール2：確認",
+          "text": "事実と価格は、自分で確認。",
+          "beats": [
+            "ハルシネーション",
+            "価格"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "v": "points",
+          "say": "ルール3、お客様の個人情報を、プロンプトに入れない。名前もメールも。住所も電話番号も。支払い情報も。整えた文章だけを使います。",
+          "title": "ルール3：プライバシー",
+          "items": [
+            "名前・メールは入れない",
+            "住所・電話は入れない",
+            "支払い情報は入れない",
+            "整えた文章だけ"
+          ],
+          "beats": [
+            "名前",
+            "整えた"
+          ],
+          "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+        },
+        {
+          "v": "quote",
+          "say": "ルール4、プラットフォームが求めるところでは、AIの利用を表示する。プラットフォームごとにルールが違うので、投稿先の公式ヘルプを読んでください。ルールは変わります。出典はそのページです。",
+          "tag": "ルール4：開示",
+          "text": "投稿先のルールを読む。",
+          "beats": [
+            "公式",
+            "ルールは変わります"
+          ],
+          "src": "https://support.google.com/youtube/answer/14328491"
+        },
+        {
+          "v": "compare",
+          "say": "YouTubeの例です。実在の人物が何かを言ったように見せる、実在の場所を変える、起きていない場面を本物らしく見せる場合は、開示が必要です。でも、アイデア出し、台本、タイトルに使うだけなら不要です。ほかのプラットフォームは違うので、それぞれ確認してください。",
+          "title": "YouTube：開示するか",
+          "left": {
+            "title": "開示が必要",
+            "items": [
+              "実在の人の発言を偽る",
+              "実在の場所を変える",
+              "起きていない場面"
+            ]
+          },
+          "right": {
+            "title": "不要",
+            "items": [
+              "アイデア出し",
+              "台本の下書き",
+              "タイトルとサムネイル"
+            ]
+          },
+          "beats": [
+            "開示",
+            "不要"
+          ],
+          "src": "https://support.google.com/youtube/answer/14328491",
+          "bad_left": true
+        }
+      ]
+    },
+    {
+      "title": "実例で確認",
+      "scenes": [
+        {
+          "v": "title",
+          "say": "実例で見てみましょう。小さなキャンドル店が、AIに商品説明を頼んだとします。お店も下書きも、この説明のための架空のものです。",
+          "lines": [
+            "実例で",
+            "確認する"
+          ],
+          "tag": "架空のお店",
+          "beats": [
+            "実例",
+            "架空"
+          ],
+          "src": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+          "layer": "expert"
+        },
+        {
+          "v": "compare",
+          "say": "AIの下書きには、永遠に燃える、アレルギーの心配なし、町いちばん、とあります。どれも店主の事実にはありません。店主は、ラベルと仕入れ先の本物の情報を使い、本物のレビューだけを使います。下書きと広告の違いは、そこです。",
+          "title": "AIの下書きと本当の事実",
+          "left": {
+            "title": "AIの下書き（架空）",
+            "items": [
+              "永遠に燃える",
+              "アレルギーの心配なし",
+              "町いちばん"
+            ]
+          },
+          "right": {
+            "title": "自分の事実",
+            "items": [
+              "燃焼時間はラベルから",
+              "成分は仕入れ先から",
+              "本物のレビューだけ"
+            ]
+          },
+          "beats": [
+            "永遠に燃える",
+            "店主"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+          "layer": "expert",
+          "bad_left": true
+        },
+        {
+          "v": "points",
+          "say": "毎週の流れです。AIで下書きする。事実と価格を確認する。貼る前に個人情報を消す。必要なところで開示する。そして、直した点をメモする。",
+          "title": "毎週の流れ",
+          "items": [
+            "AIで下書き",
+            "事実と価格を確認",
+            "先に個人情報を消す",
+            "必要なら開示"
+          ],
+          "beats": [
+            "下書き",
+            "個人情報"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+          "layer": "expert"
+        },
+        {
+          "v": "flow",
+          "say": "正直な限界です。健康や安全に関わる主張、法律や税金の助言は、AIでは資格のある人の代わりになりません。その人にも聞いてください。",
+          "title": "専門家に聞くとき",
+          "nodes": [
+            "健康・安全の主張",
+            "法律・税金の助言",
+            "資格のある人に聞く"
+          ],
+          "caption": "重大なことは人に聞く",
+          "beats": [
+            "健康",
+            "法律"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+          "layer": "expert"
+        }
+      ]
+    },
+    {
+      "title": "まとめ",
+      "scenes": [
+        {
+          "v": "points",
+          "say": "まとめます。3つの仕事は、下書き、手元の感想の要約、投稿計画。4つのルールは、作らない、自分で確認、お客様情報を入れない、必要なら開示。",
+          "title": "まとめ",
+          "items": [
+            "下書き",
+            "手元の感想の要約",
+            "投稿計画",
+            "4つのルールは常に"
+          ],
+          "beats": [
+            "3つ",
+            "4つ"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "v": "flow",
+          "say": "始めの1週間の案です。私たちの提案で、研究ではありません。説明を1つ下書きする。整えた感想を要約する。そして、来週の計画を立てる。",
+          "title": "最初の1週間（提案）",
+          "nodes": [
+            "説明を1つ下書き",
+            "整えた感想を要約",
+            "来週の計画"
+          ],
+          "caption": "私たちの提案。調整してください",
+          "beats": [
+            "提案",
+            "来週"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "v": "points",
+          "say": "では、小さなお店でAIは安全でしょうか。この3つの仕事なら、先に確認すれば、はい。今日、試してください。3つから1つ選び、1つの商品で試します。",
+          "title": "今すぐ試そう",
+          "items": [
+            "3つから1つ選ぶ",
+            "自分の事実を渡す",
+            "細部を全部確認",
+            "それから公開"
+          ],
+          "beats": [
+            "確認",
+            "試して"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        }
+      ]
+    }
+  ],
+  "format": "qa",
+  "value_types": [
+    "decision_framework",
+    "checklist",
+    "comparison_table",
+    "pitfalls",
+    "runnable_code"
+  ],
+  "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。作り話や仮定の例はイメージです。",
+  "sources": [
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+      "verified": "2026-12-06",
+      "claim": "FTC Q&A on the consumer reviews and testimonials rule: anyone who writes, creates or sells a fake or false review can be liable; no blanket ban on AI-generated avatars, but fake testimonials stay prohibited"
+    },
+    {
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+      "verified": "2026-12-06",
+      "claim": "FTC press release on the final rule banning fake reviews: aims to deter AI-generated fake reviews; bans creating or selling fake reviews, paying for sentiment, undisclosed insider reviews"
+    },
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business",
+      "verified": "2026-12-06",
+      "claim": "FTC guide to protecting personal information: five principles; if you have no legitimate business need for sensitive personal information, do not keep it"
+    },
+    {
+      "url": "https://support.google.com/youtube/answer/14328491",
+      "verified": "2026-12-06",
+      "claim": "YouTube Help on altered or synthetic content: disclose realistic content that makes a real person appear to say or do something, alters a real place, or shows a realistic scene that did not occur; not needed for ideas, scripts, titles, thumbnails"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "verified": "2026-12-06",
+      "claim": "Reduce-hallucinations guide: techniques significantly reduce but do not eliminate hallucinations, so always validate critical information"
+    }
+  ],
+  "native_review": false
+}

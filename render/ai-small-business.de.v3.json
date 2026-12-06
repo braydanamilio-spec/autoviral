@@ -1,0 +1,199 @@
+{
+ "outro": {
+  "takeaway": "KI entwirft, du prüfst.",
+  "action": "Teste heute eine sichere Aufgabe.",
+  "next": "KI im Laden"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 14",
+ "title": "KI schrieb eine Bewertung: posten?",
+ "steps": [
+  "FALLE",
+  "REGEL",
+  "3 AUFGABEN",
+  "FAZIT"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "KI schrieb 3 Bewertungen.",
+    "Darfst du sie posten?"
+   ],
+   "say": "Die KI schrieb dir 3 Bewertungen. Darfst du sie posten?",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "NEIN",
+   "sub": "nie Bewertungen erfinden",
+   "say": "Nein. Erfinde nie eine Bewertung.",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Du bittest die KI um glänzende Bewertungen. Sie liefert sofort, aber kein Kunde schrieb sie.",
+   "sub": "Ein erfundenes Beispiel",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "caption": "DIE FALLE",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Schreib Top-Bewertungen"
+     },
+     {
+      "out": "KI: fertig ✓ doch kein Kunde"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "FAKE",
+   "label": "Erfundene Bewertungen: FTC-Regel",
+   "sub": "Gesetze sind je nach Ort verschieden",
+   "say": "Die US-Behörde FTC hat eine Regel gegen gefälschte Bewertungen, auch KI-generierte.",
+   "src": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "WAS KANN KI?",
+   "sub": "Sichere Aufgaben",
+   "say": "Was darf die KI dann? Drei sichere Aufgaben.",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 AUFGABEN",
+   "items": [
+    "Antworten entwerfen",
+    "Echtes Feedback fassen",
+    "Beiträge planen"
+   ],
+   "sub": "Aufgabe 1",
+   "say": "Eins: Lass Antworten entwerfen, du prüfst und sendest.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 AUFGABEN",
+   "items": [
+    "Antworten entwerfen",
+    "Echtes Feedback fassen",
+    "Beiträge planen"
+   ],
+   "sub": "Aufgabe 2",
+   "say": "Zwei: Fasse echtes Kundenfeedback zusammen, ohne Namen.",
+   "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Tipp: Gib deine Fakten vor und verbiete jede weitere Behauptung.",
+   "sub": "Zur Veranschaulichung",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "DER TIPP",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Nur diese Fakten. Nichts dazu."
+     },
+     {
+      "out": "KI: Text ohne Extra-Versprechen ✓"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 AUFGABEN",
+   "items": [
+    "Antworten entwerfen",
+    "Echtes Feedback fassen",
+    "Beiträge planen"
+   ],
+   "sub": "Aufgabe 3",
+   "say": "Drei: Plane deine Beiträge, die Preise legst du fest.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "KI entwirft, du prüfst",
+    "Nur echte Texte",
+    "Keine erfundenen Bewertungen"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz: Die KI entwirft, du prüfst, und keine erfundenen Bewertungen.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PROBIER ES",
+   "hint": "Eine Aufgabe an einem Produkt",
+   "sub": "Nächstes Mal: KI im Laden",
+   "say": "Darfst du also KI-Bewertungen posten? Nein. Probier heute eine sichere Aufgabe.",
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+  }
+ ],
+ "format": "qa",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "checklist",
+  "analysis"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als erfunden oder angenommen markierte Beispiele dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+   "verified": "2026-12-06",
+   "claim": "FTC-Fragen und Antworten zur Regel für Kundenbewertungen und Testimonials: Wer eine gefälschte oder falsche Bewertung schreibt, erstellt oder verkauft, kann haften; kein pauschales Verbot KI-generierter Avatare, gefälschte Testimonials bleiben aber verboten"
+  },
+  {
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "verified": "2026-12-06",
+   "claim": "FTC-Pressemitteilung zur endgültigen Regel gegen gefälschte Bewertungen: soll KI-generierte gefälschte Bewertungen eindämmen; verbietet das Erstellen oder Verkaufen gefälschter Bewertungen, bezahlte Stimmungsmache und nicht offengelegte Insider-Bewertungen"
+  },
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business",
+   "verified": "2026-12-06",
+   "claim": "FTC-Leitfaden zum Schutz personenbezogener Daten: fünf Grundsätze; wer keinen legitimen geschäftlichen Bedarf an sensiblen personenbezogenen Daten hat, sollte sie nicht aufbewahren"
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/14328491",
+   "verified": "2026-12-06",
+   "claim": "YouTube-Hilfe zu veränderten oder synthetischen Inhalten: offenlegen, wenn realistische Inhalte eine echte Person etwas sagen oder tun lassen, einen echten Ort verändern oder eine realistische Szene zeigen, die nie stattfand; nicht nötig für Ideen, Skripte, Titel, Vorschaubilder"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}

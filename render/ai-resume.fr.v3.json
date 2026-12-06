@@ -1,0 +1,185 @@
+{
+ "outro": {
+  "takeaway": "Les faits d'abord, l'IA ensuite.",
+  "action": "Notez cinq faits vrais sur un poste.",
+  "next": "L'IA et vos e-mails"
+ },
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉPISODE 14",
+ "title": "L'IA m'a donné un poste que je n'ai jamais eu",
+ "steps": [
+  "POSTE",
+  "FAITS",
+  "VÉRIFIER",
+  "3 ÉTAPES"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "L'IA m'a donné un poste",
+    "jamais occupé."
+   ],
+   "say": "L'IA m'a donné un poste jamais occupé. Vous l'enverriez ?",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "FAITS",
+   "sub": "d'abord, puis l'IA",
+   "say": "Apportez les faits d'abord. L'IA resserre seulement les mots.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 ÉTAPES",
+   "items": [
+    "Noter les vrais faits",
+    "L'IA resserre les mots",
+    "Vérifier chaque ligne"
+   ],
+   "sub": "Étape 1",
+   "say": "Un : notez d'abord vos vrais faits.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Sam Exemple, personnage inventé, animait un club de lecture. L'IA l'a resserré en une ligne claire.",
+   "sub": "Exemple fictif",
+   "caption": "RESSERRER",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Fait : animait un club de lecture"
+     },
+     {
+      "out": "IA : Animait un club le samedi ✓"
+     }
+    ]
+   },
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 ÉTAPES",
+   "items": [
+    "Noter les vrais faits",
+    "L'IA resserre les mots",
+    "Vérifier chaque ligne"
+   ],
+   "sub": "Étape 2",
+   "say": "Deux : l'IA resserre les mots, sans rien ajouter.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Puis l'IA a ajouté une équipe de dix. Faux : Sam n'en a jamais dirigé. Supprimez.",
+   "sub": "Exemple fictif",
+   "caption": "INVENTÉ : À SUPPRIMER",
+   "tone": "red",
+   "layer": "expert",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "IA : a dirigé 10 personnes"
+     },
+     {
+      "out": "Absent de ma liste de faits ✗"
+     }
+    ]
+   },
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 ÉTAPES",
+   "items": [
+    "Noter les vrais faits",
+    "L'IA resserre les mots",
+    "Vérifier chaque ligne"
+   ],
+   "sub": "Étape 3",
+   "say": "Trois : vérifiez noms, dates et chiffres sur votre liste.",
+   "layer": "expert",
+   "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "PAS DE FAIT",
+   "label": "pas de ligne sur votre CV",
+   "sub": "Votre liste de faits décide",
+   "say": "Pas de fait sur votre liste, pas de ligne sur votre CV.",
+   "layer": "expert",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RÉCAP",
+   "items": [
+    "Noter les faits",
+    "Resserrer, jamais ajouter",
+    "Vérifier chaque ligne"
+   ],
+   "sub": "Récap",
+   "say": "En bref : des faits, des mots serrés, des lignes vérifiées.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "À ESSAYER",
+   "hint": "Notez cinq faits vrais sur un poste",
+   "sub": "Prochaine vidéo : l'IA et vos e-mails",
+   "say": "Enverriez-vous un poste jamais occupé ? Essayez : notez cinq faits vrais.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  }
+ ],
+ "format": "case_study",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://careers.unc.edu/unc-resume-guide-for-students",
+   "verified": "2026-12-06",
+   "claim": "Guide de CV de l'université de Caroline du Nord : une page est la norme pour les étudiants, éviter tableaux, colonnes, graphiques, zones de texte, en-têtes et pieds de page ; termes exacts de l'offre intégrés naturellement ; verbes d'action ; chiffrer avec de vrais résultats ; CV maître puis copies adaptées ; vérifier les noms d'entreprises ; l'IA peut réécrire des puces et relire, mais vous contrôlez toutes les suggestions"
+  },
+  {
+   "url": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+   "verified": "2026-12-06",
+   "claim": "Page CV du National Careers Service britannique : police claire comme Arial ou Calibri en taille 11 ou plus, titres et puces, faire relire l'orthographe par une autre personne, adapter à l'offre, expérience du plus récent au plus ancien, en général 2 à 3 lignes avec la méthode STAR, omettre l'âge et la date de naissance"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Guide de réduction des hallucinations : autoriser « je ne sais pas », s'appuyer sur des citations directes, retirer les affirmations sans citation à l'appui, les techniques n'éliminent pas les hallucinations donc valider l'information critique"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

@@ -1,0 +1,690 @@
+{
+ "outro": {
+  "takeaway": "Drei sichere Aufgaben, vier Regeln, du prüfst zuerst.",
+  "action": "Teste heute eine Aufgabe an einem Produkt.",
+  "next": "Mehr KI-Werkzeuge für kleine Läden"
+ },
+ "lang": "de",
+ "tts": "auto",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "LANG 14",
+ "title": "3 sichere Wege, KI im kleinen Laden zu nutzen",
+ "thumb": {
+  "line1": "KI FÜR DEINEN LADEN:",
+  "line2": "IST SIE SICHER?",
+  "badge": "3",
+  "tag": "SICHERE EINSÄTZE"
+ },
+ "chapters": [
+  {
+   "title": "Einstieg",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Ist KI für deinen kleinen Laden sicher? Ja, bei 3 Aufgaben und mit 4 Regeln. Am Ende hast du einen kurzen Plan für diese Woche, ohne großes Budget, nur mit etwas Sorgfalt.",
+     "lines": [
+      "KI FÜR DEINEN LADEN:",
+      "IST SIE SICHER?"
+     ],
+     "tag": "3 SICHERE EINSATZZWECKE",
+     "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+    },
+    {
+     "v": "compare",
+     "say": "Es gibt zwei Arten, KI zu nutzen. Als Orakel glaubst du jeder Antwort und stellst sie sofort online. Als Assistent lässt sie einen Entwurf schreiben, du prüfst jedes Detail und überarbeitest ihn in deinem eigenen Ton.",
+     "title": "ZWEI ARTEN, KI ZU NUTZEN",
+     "left": {
+      "title": "Orakel",
+      "items": [
+       "Jeder Antwort glauben",
+       "Sofort online stellen",
+       "Prüfung überspringen",
+       "Kundendaten teilen"
+      ]
+     },
+     "right": {
+      "title": "Assistent",
+      "items": [
+       "Entwurf anfordern",
+       "Jedes Detail prüfen",
+       "In deinem Ton überarbeiten",
+       "Nur eigene Texte nutzen"
+      ]
+     },
+     "beats": [
+      "Orakel",
+      "Assistent"
+     ],
+     "bad_left": true,
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Die drei sicheren Aufgaben: Produktbeschreibungen und Kundenantworten entwerfen. Feedback zusammenfassen, das dir schon gehört. Und einen wöchentlichen Redaktionsplan erstellen. Jede startet mit deinem eigenen Material, und jede endet damit, dass du das Ergebnis prüfst.",
+     "title": "3 SICHERE AUFGABEN",
+     "items": [
+      "Beschreibungen, Antworten",
+      "Eigenes Feedback fassen",
+      "Wochenplan erstellen"
+     ],
+     "beats": [
+      "Produktbeschreibungen",
+      "Feedback",
+      "Redaktionsplan"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Aufgabe 1: Entwürfe",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Aufgabe eins: Entwürfe. Du bringst die Fakten, die KI bringt die Worte. Aus ein paar groben Notizen macht sie eine ordentliche Produktbeschreibung oder eine höfliche Antwort. Das spart Zeit, solange die Fakten von dir stammen.",
+     "tag": "AUFGABE 1: ENTWÜRFE",
+     "text": "Du bringst Fakten, die KI die Worte.",
+     "beats": [
+      "Fakten",
+      "Worte"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "Hier ein Prompt zum Kopieren. Nenne deine eigenen Fakten, bestimme den Ton und verbiete jede weitere Behauptung.",
+     "title": "EIN PROMPT ZUM KOPIEREN",
+     "nodes": [
+      "Deine Fakten",
+      "Der Ton",
+      "Nichts dazu"
+     ],
+     "caption": "Kopieren, dein Produkt einsetzen",
+     "beats": [
+      "Fakten",
+      "Behauptung"
+     ],
+     "term": {
+      "title": "Beispiel",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Schreib eine kurze, warme Beschreibung einer Sojawachs-Kerze."
+       },
+       {
+        "out": "Fakten: handgegossen, Zedernduft."
+       },
+       {
+        "out": "Füge keine weiteren Behauptungen hinzu."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Ein vager Prompt wie: Mach es toll, lädt die KI ein, Lücken zu füllen, und sie erfindet vielleicht Versprechen. Ein Prompt mit Fakten ist viel leichter zu prüfen.",
+     "title": "FAKTEN REIN, FAKTEN RAUS",
+     "left": {
+      "title": "Vager Prompt",
+      "items": [
+       "Mach es toll",
+       "KI füllt die Lücken",
+       "Erfindet Versprechen"
+      ]
+     },
+     "right": {
+      "title": "Mit Fakten",
+      "items": [
+       "Deine eigenen Angaben",
+       "Ton und Länge",
+       "Keine Extra-Versprechen"
+      ]
+     },
+     "beats": [
+      "vager",
+      "erfindet"
+     ],
+     "bad_left": true,
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Kundennachrichten laufen genauso. Ein Kunde fragt nach Lieferung oder Rückgabe. Die KI entwirft eine Antwort. Du gleichst sie mit deinen eigenen Ladenregeln ab und sendest sie erst dann. Verspricht der Entwurf etwas, das dein Laden nicht tut, korrigiere es, bevor es dich verlässt.",
+     "title": "ANTWORTEN ENTWERFEN",
+     "nodes": [
+      "Kunde fragt",
+      "KI entwirft Antwort",
+      "Du prüfst und sendest"
+     ],
+     "caption": "Du drückst immer selbst auf Senden",
+     "beats": [
+      "Lieferung",
+      "Ladenregeln"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Vor dem Veröffentlichen vier Prüfungen. Gleiche jedes Detail mit dem echten Produkt ab. Prüfe Preis und Bestand selbst. Lies den Text laut vor, ob er nach dir klingt. Und streiche jedes Versprechen, das du nicht belegen kannst.",
+     "title": "VOR DEM VERÖFFENTLICHEN",
+     "items": [
+      "Mit dem Produkt abgleichen",
+      "Preis und Bestand prüfen",
+      "Laut vorlesen",
+      "Unbelegbares streichen"
+     ],
+     "beats": [
+      "echten Produkt",
+      "Preis",
+      "Versprechen"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "quote",
+     "say": "Die KI kennt weder deine Preise noch deinen Bestand noch deine Lieferzeiten. Die stehen in deinem Laden, nicht im Modell. Die Preisliste bist du.",
+     "tag": "SIE WEISS ES NICHT",
+     "text": "Die Preisliste bist du.",
+     "beats": [
+      "Preise",
+      "Preisliste"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Aufgabe 2: Zusammenfassen",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Aufgabe zwei: Feedback zusammenfassen, das dir schon gehört. Das sind Nachrichten, Kommentare und Mails deiner eigenen Kunden, nicht Material von irgendwo anders.",
+     "tag": "AUFGABE 2: ZUSAMMENFASSEN",
+     "text": "Dein eigenes Feedback, in Minuten.",
+     "beats": [
+      "Feedback",
+      "Mails"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Der Ablauf hat vier Schritte. Sammle die Nachrichten, die dir gehören. Entferne Namen und Kontaktdaten. Lass die KI sie nach Themen gruppieren. Dann vergleiche die Themen mit den Originalen. Wirkt ein Thema überraschend, lies die echten Kommentare dahinter.",
+     "title": "VOM FEEDBACK ZUR TAT",
+     "nodes": [
+      "Nachrichten sammeln",
+      "Namen, Kontakte entfernen",
+      "Nach Themen fragen",
+      "Originale prüfen"
+     ],
+     "caption": "Erst persönliche Daten entfernen",
+     "beats": [
+      "Entferne",
+      "Themen"
+     ],
+     "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+    },
+    {
+     "v": "terminal",
+     "say": "Hier der Prompt. Füge die Kommentare ohne Namen ein. Bitte um Themen, mit wörtlichen Zitaten. Und sag ihr, sie soll unklar schreiben, wenn sie nicht sicher ist. Dieser eine Satz hält die Antwort ehrlicher.",
+     "title": "EIN ZUSAMMENFASSUNGS-PROMPT",
+     "nodes": [
+      "Ohne Namen",
+      "Themen gruppieren",
+      "Unklar sagen"
+     ],
+     "caption": "Wie er ist kopieren",
+     "beats": [
+      "Namen",
+      "Zitaten"
+     ],
+     "term": {
+      "title": "Beispiel",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Hier sind Kundenkommentare, Namen entfernt."
+       },
+       {
+        "out": "Gruppiere sie nach Themen. Zitiere wörtlich."
+       },
+       {
+        "out": "Wenn du unsicher bist, schreibe: unklar."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Kenne die Grenze. Eine Zusammenfassung erkennt wiederkehrende Themen gut, ist aber kein Beweis. Jede Zahl und jedes Zitat musst du in den echten Kommentaren wiederfinden.",
+     "title": "ZUSAMMENFASSUNG ODER BEWEIS",
+     "left": {
+      "title": "Gut geeignet für",
+      "items": [
+       "Wiederkehrende Themen",
+       "Kommentare gruppieren",
+       "Fragen vorschlagen"
+      ]
+     },
+     "right": {
+      "title": "Kein Beweis",
+      "items": [
+       "Ungeprüfte Zählungen",
+       "Vermutungen zum Warum",
+       "Nicht auffindbare Zitate"
+      ]
+     },
+     "beats": [
+      "Beweis",
+      "Zitat"
+     ],
+     "bad_left": false,
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "Und persönliche Daten? Der FTC-Leitfaden zum Schutz personenbezogener Daten sagt: Wer keinen legitimen geschäftlichen Bedarf an sensiblen Daten hat, soll sie nicht aufbewahren. Lass sie auch aus deinen Prompts.",
+     "value": "WENIGER",
+     "label": "Personendaten: ohne Bedarf nicht aufbewahren",
+     "beats": [
+      "FTC",
+      "Bedarf"
+     ],
+     "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+    }
+   ]
+  },
+  {
+   "title": "Aufgabe 3: Kalender",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Aufgabe drei: ein Wochenplan für Inhalte. Du hängst bei der Frage, was du diese Woche postest? Die KI liefert in Minuten eine Ideenliste, und die leere Seite ist kein Problem mehr.",
+     "tag": "AUFGABE 3: KALENDER",
+     "text": "Was poste ich diese Woche?",
+     "beats": [
+      "Woche",
+      "Ideenliste"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "flow",
+     "say": "Du nennst dein Ziel und deine Produkte. Die KI entwirft einen Plan. Du wählst aus, was passt, und passt es an. Erst dann planst du die Beiträge ein. Halte den Plan kurz, damit du ihn auch einhältst.",
+     "title": "DER WOCHENPLAN",
+     "nodes": [
+      "Ziel und Produkte",
+      "KI entwirft Plan",
+      "Du wählst und änderst",
+      "Beiträge einplanen"
+     ],
+     "caption": "Der Plan bleibt deiner",
+     "beats": [
+      "Ziel",
+      "Plan"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "terminal",
+     "say": "Ein Beispiel-Prompt. Bitte um einen Beitragsplan für eine Woche. Nutze nur die Produkte, die du aufzählst. Und keine Angebote, keine Preise.",
+     "title": "EIN KALENDER-PROMPT",
+     "nodes": [
+      "Eine Woche",
+      "Gemischte Beitragsarten",
+      "Nur echte Produkte"
+     ],
+     "caption": "Kopieren, deinen Laden einsetzen",
+     "beats": [
+      "Woche",
+      "Produkte"
+     ],
+     "term": {
+      "title": "Beispiel",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Plane eine Woche Beiträge für einen Kerzenladen."
+       },
+       {
+        "out": "Mix: Anleitung, hinter den Kulissen, Kundenfrage."
+       },
+       {
+        "out": "Nur Produkte, die ich nenne. Keine Preise."
+       }
+      ]
+     },
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "points",
+     "say": "Halte die Inhalte eigen. Nimm echte Fotos deiner Produkte. Erzähle deine wahren Geschichten. Gleiche die Termine mit deinem Bestand ab. Und versprich nie, was du nicht liefern kannst.",
+     "title": "BLEIB BEI DIR",
+     "items": [
+      "Echte Produktfotos",
+      "Deine wahren Geschichten",
+      "Termine passen zum Bestand",
+      "Nicht zu viel versprechen"
+     ],
+     "beats": [
+      "echte Fotos",
+      "Bestand"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "compare",
+     "say": "Teile die Arbeit klar auf. Die KI schlägt Themen, Beitragsarten und Wochentage vor. Angebote, Preise und Liefertermine entscheidest du allein. Ein Beitrag mit einem Termin, den du nicht halten kannst, kostet dich mehr als ein leerer Platz.",
+     "title": "PLANEN ODER VERSPRECHEN",
+     "left": {
+      "title": "KI schlägt vor",
+      "items": [
+       "Beitragsthemen",
+       "Beitragsarten",
+       "Wochentage"
+      ]
+     },
+     "right": {
+      "title": "Du entscheidest",
+      "items": [
+       "Angebote",
+       "Preise",
+       "Liefertermine"
+      ]
+     },
+     "beats": [
+      "Angebote",
+      "Preise"
+     ],
+     "bad_left": false,
+     "src": "https://support.google.com/youtube/answer/14328491"
+    }
+   ]
+  },
+  {
+   "title": "Vier Regeln",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Regel eins: nichts erfinden. Keine ausgedachten Bewertungen, keine ausgedachten Kundenstimmen, keine Behauptung, die du nicht belegen kannst. Wäre dir ein Satz vor einem Kunden peinlich, streiche ihn.",
+     "tag": "REGEL 1: NICHTS ERFINDEN",
+     "text": "Keine erfundenen Bewertungen. Keine erfundenen Aussagen.",
+     "beats": [
+      "Bewertungen",
+      "Kundenstimmen"
+     ],
+     "src": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+    },
+    {
+     "v": "stat",
+     "say": "Das ist nicht nur Ethik. Die US-Handelsbehörde FTC hat eine Regel für alle, die gefälschte Bewertungen schreiben, erstellen oder verkaufen. Sie soll laut Mitteilung auch KI-generierte eindämmen. Gesetze unterscheiden sich je nach Ort.",
+     "value": "KEINE FAKES",
+     "label": "erfundene Bewertungen, auch KI-geschriebene: Thema der FTC-Regel",
+     "beats": [
+      "FTC",
+      "gefälschte"
+     ],
+     "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+    },
+    {
+     "v": "compare",
+     "say": "Eine echte Bewertung hat ein Kunde geschrieben, sie wird zitiert, wie sie dasteht. Eine gefälschte hat die KI geschrieben, sie stammt von einem Kunden, den es nicht gibt, oder wurde nur für Lob belohnt.",
+     "title": "ECHT ODER FAKE",
+     "left": {
+      "title": "Echt",
+      "items": [
+       "Ein Kunde schrieb sie",
+       "Zitiert, wie geschrieben",
+       "Mit den schlechten dabei"
+      ]
+     },
+     "right": {
+      "title": "Fake",
+      "items": [
+       "Die KI schrieb sie",
+       "Kunde existiert nicht",
+       "Nur für Lob belohnt"
+      ]
+     },
+     "beats": [
+      "echte",
+      "gefälschte"
+     ],
+     "bad_left": false,
+     "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+    },
+    {
+     "v": "quote",
+     "say": "Regel zwei: Fakten und Preise selbst prüfen. Laut Leitfaden zu Halluzinationen verringern die Techniken sie nur, also immer kritische Angaben prüfen. Im Laden sind das Preise, Zutaten, Größen und Lieferzeiten.",
+     "tag": "REGEL 2: PRÜFEN",
+     "text": "Fakten und Preise prüfst du.",
+     "beats": [
+      "Halluzinationen",
+      "Lieferzeiten"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Regel drei: keine persönlichen Kundendaten in Prompts. Keine Namen oder E-Mail-Adressen. Keine Anschriften oder Telefonnummern. Keine Zahlungsdaten. Nutze nur bereinigten Text.",
+     "title": "REGEL 3: DATENSCHUTZ",
+     "items": [
+      "Keine Namen, keine Mails",
+      "Keine Adresse, kein Telefon",
+      "Keine Zahlungsdaten",
+      "Nur bereinigter Text"
+     ],
+     "beats": [
+      "Namen",
+      "Zahlungsdaten"
+     ],
+     "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+    },
+    {
+     "v": "quote",
+     "say": "Regel vier: Lege KI offen, wo die Plattform es verlangt. Jede Plattform hat eigene Regeln, also lies die offizielle Hilfeseite des Ortes, an dem du postest. Regeln ändern sich, und die Seite ist die Quelle.",
+     "tag": "REGEL 4: OFFENLEGEN",
+     "text": "Lies die Regeln dort, wo du postest.",
+     "beats": [
+      "Plattform",
+      "Hilfeseite"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "compare",
+     "say": "Ein Beispiel von YouTube. Offenlegen sollst du, wenn realistische Inhalte eine echte Person etwas sagen oder tun lassen, einen echten Ort verändern oder eine Szene zeigen, die nie stattfand. KI für Ideen, Skripte oder Titel braucht das nicht. Andere Plattformen unterscheiden sich, prüfe also jede.",
+     "title": "YOUTUBE: OFFENLEGEN",
+     "left": {
+      "title": "Pflicht zur Angabe",
+      "items": [
+       "Echte Person falsch zitiert",
+       "Echter Ort verändert",
+       "Szene, die nie stattfand"
+      ]
+     },
+     "right": {
+      "title": "Nicht nötig",
+      "items": [
+       "Ideen sammeln",
+       "Skript entwerfen",
+       "Titel und Vorschaubilder"
+      ]
+     },
+     "beats": [
+      "Offenlegen",
+      "Skripte"
+     ],
+     "bad_left": true,
+     "src": "https://support.google.com/youtube/answer/14328491"
+    }
+   ]
+  },
+  {
+   "title": "Tiefer eintauchen",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Jetzt ein durchgespieltes Beispiel. Angenommen, ein kleiner Kerzenladen bittet eine KI um eine Beschreibung. Laden und Entwurf sind für diese Veranschaulichung beide erfunden.",
+     "lines": [
+      "EIN BEISPIEL",
+      "DURCHGESPIELT"
+     ],
+     "tag": "EIN ERFUNDENER LADEN",
+     "src": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Der KI-Entwurf sagt: brennt ewig, allergiefrei und die beste der Stadt. Nichts davon steht in den Angaben der Ladenbesitzerin. Sie behält die echten Angaben von Etikett und Lieferant und nutzt nur echte Bewertungen. Das ist der ganze Unterschied zwischen Entwurf und Werbung.",
+     "title": "KI-ENTWURF GEGEN ECHTE FAKTEN",
+     "left": {
+      "title": "KI-Entwurf (erfunden)",
+      "items": [
+       "Brennt ewig",
+       "Allergiefrei",
+       "Beste der Stadt"
+      ]
+     },
+     "right": {
+      "title": "Deine Fakten",
+      "items": [
+       "Brenndauer vom Etikett",
+       "Inhaltsstoffe vom Lieferanten",
+       "Nur echte Bewertungen"
+      ]
+     },
+     "beats": [
+      "ewig",
+      "Lieferant"
+     ],
+     "bad_left": true,
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Eine Wochenroutine. Mit KI entwerfen. Fakten und Preise prüfen. Persönliche Daten entfernen, bevor du einfügst. Offenlegen, wo es nötig ist. Und notieren, was du geändert hast.",
+     "title": "EINE WOCHENROUTINE",
+     "items": [
+      "Mit KI entwerfen",
+      "Fakten und Preise prüfen",
+      "Erst persönliche Daten entfernen",
+      "Offenlegen, wo nötig"
+     ],
+     "beats": [
+      "Wochenroutine",
+      "entfernen"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Ehrliche Grenzen. Bei Gesundheits- oder Sicherheitsangaben sowie bei Rechts- oder Steuerfragen ersetzt KI keine qualifizierte Person. Frag auch eine.",
+     "title": "WANN EINE FACHPERSON",
+     "nodes": [
+      "Gesundheit, Sicherheit",
+      "Recht oder Steuern",
+      "Qualifizierte Person fragen"
+     ],
+     "caption": "Viel auf dem Spiel: Mensch fragen",
+     "beats": [
+      "Steuerfragen",
+      "Person"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Fazit",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Zum Schluss. Drei Aufgaben: Entwürfe, Zusammenfassungen deines eigenen Feedbacks und ein Inhaltsplan. Vier Regeln: nichts erfinden, selbst prüfen, Kundendaten aus Prompts heraushalten und offenlegen, wo es nötig ist.",
+     "title": "FAZIT",
+     "items": [
+      "Entwürfe",
+      "Zusammenfassungen, eigenes Feedback",
+      "Ein Inhaltsplan",
+      "Vier Regeln, immer"
+     ],
+     "beats": [
+      "Drei Aufgaben",
+      "Vier Regeln"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Eine einfache Startwoche, unser eigener Vorschlag und keine Studie. Entwirf eine Beschreibung. Fasse dein bereinigtes Feedback zusammen. Plane dann die nächste Woche.",
+     "title": "EINE STARTWOCHE (VORSCHLAG)",
+     "nodes": [
+      "Eine Beschreibung entwerfen",
+      "Bereinigtes Feedback fassen",
+      "Nächste Woche planen"
+     ],
+     "caption": "Unser Vorschlag, passe ihn an",
+     "beats": [
+      "Beschreibung",
+      "nächste Woche"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Ist KI also sicher für deinen kleinen Laden? Für diese drei Aufgaben ja, wenn du vorher prüfst. Probier es heute: Such dir eine Aufgabe aus und teste sie an einem Produkt.",
+     "title": "PROBIER ES JETZT",
+     "items": [
+      "Eine der drei wählen",
+      "Eigene Fakten geben",
+      "Jedes Detail prüfen",
+      "Dann veröffentlichen"
+     ],
+     "beats": [
+      "sicher",
+      "Produkt"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  }
+ ],
+ "format": "qa",
+ "value_types": [
+  "decision_framework",
+  "checklist",
+  "comparison_table",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als erfunden oder angenommen markierte Beispiele und Zahlen dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+   "verified": "2026-12-06",
+   "claim": "FTC-Fragen und Antworten zur Regel für Kundenbewertungen und Testimonials: Wer eine gefälschte oder falsche Bewertung schreibt, erstellt oder verkauft, kann haften; kein pauschales Verbot KI-generierter Avatare, gefälschte Testimonials bleiben aber verboten"
+  },
+  {
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "verified": "2026-12-06",
+   "claim": "FTC-Pressemitteilung zur endgültigen Regel gegen gefälschte Bewertungen: soll KI-generierte gefälschte Bewertungen eindämmen; verbietet das Erstellen oder Verkaufen gefälschter Bewertungen, bezahlte Stimmungsmache und nicht offengelegte Insider-Bewertungen"
+  },
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business",
+   "verified": "2026-12-06",
+   "claim": "FTC-Leitfaden zum Schutz personenbezogener Daten: fünf Grundsätze; wer keinen legitimen geschäftlichen Bedarf an sensiblen personenbezogenen Daten hat, sollte sie nicht aufbewahren"
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/14328491",
+   "verified": "2026-12-06",
+   "claim": "YouTube-Hilfe zu veränderten oder synthetischen Inhalten: offenlegen, wenn realistische Inhalte eine echte Person etwas sagen oder tun lassen, einen echten Ort verändern oder eine realistische Szene zeigen, die nie stattfand; nicht nötig für Ideen, Skripte, Titel, Vorschaubilder"
+  }
+ ],
+ "native_review": false
+}

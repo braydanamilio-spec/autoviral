@@ -1,0 +1,222 @@
+{
+  "outro": {
+    "takeaway": "AIに聞かせる前に、断る。",
+    "action": "今日、冒頭の一言を書く。",
+    "next": "モデルの選び方"
+  },
+  "lang": "ja",
+  "voice": "Kyoko",
+  "series": "一歩ずつわかるAI",
+  "ep": "第14回",
+  "title": "会議にAI：誰が同意した？",
+  "steps": [
+    "聞く",
+    "断る",
+    "確認",
+    "共有"
+  ],
+  "scenes": [
+    {
+      "v": "hook",
+      "step": 0,
+      "lines": [
+        "AI議事録に、",
+        "誰が同意した？"
+      ],
+      "say": "AI議事録、同意は？決めつけ間違い。",
+      "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+    },
+    {
+      "v": "stamp",
+      "step": 0,
+      "word": "先に断る",
+      "sub": "それからAIに聞かせる",
+      "say": "AIに聞かせる前に、断ります。",
+      "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+    },
+    {
+      "v": "vis",
+      "step": 1,
+      "say": "最初に言います。今日はAI議事録を使いたいのですが、ご異議はありますか。",
+      "sub": "私たちの提案する言い方",
+      "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+      "caption": "声に出す",
+      "tone": "yellow",
+      "visual": {
+        "kind": "terminal",
+        "cwd": "~",
+        "lines": [
+          {
+            "cmd": "今日はAI議事録を使います。"
+          },
+          {
+            "out": "ご異議はありますか？ ✓"
+          }
+        ]
+      }
+    },
+    {
+      "v": "big",
+      "step": 1,
+      "value": "約11州",
+      "label": "全員の同意が必要なアメリカの州",
+      "sub": "法律は場所で違う。法的助言ではない",
+      "say": "アメリカでは、約11の州が、全員の同意を求めています。法律は場所によって違います。",
+      "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+    },
+    {
+      "v": "question",
+      "step": 2,
+      "text": "AIが本人の代わり？",
+      "sub": "いいえ、本人が了承する",
+      "say": "AIが代わりに同意できる？できません。迷ったら、厳しい方のルールに合わせます。",
+      "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+    },
+    {
+      "v": "checklist",
+      "step": 3,
+      "show": 1,
+      "title": "4ステップ",
+      "items": [
+        "先に全員へ断る",
+        "担当者・期限を指定",
+        "文字起こしを確認",
+        "了承した内容だけ共有"
+      ],
+      "sub": "ステップ1",
+      "say": "1つ目、先に全員に断る。",
+      "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+    },
+    {
+      "v": "checklist",
+      "step": 3,
+      "show": 2,
+      "title": "4ステップ",
+      "items": [
+        "先に全員へ断る",
+        "担当者・期限を指定",
+        "文字起こしを確認",
+        "了承した内容だけ共有"
+      ],
+      "sub": "ステップ2",
+      "say": "2つ目、担当者と期限を書く。",
+      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+      "v": "vis",
+      "step": 2,
+      "say": "3つ目、確認。作り話の例です。議事録は金曜、文字起こしに日付はありません。",
+      "sub": "作り話の例",
+      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "caption": "日付が違う",
+      "tone": "red",
+      "visual": {
+        "kind": "terminal",
+        "cwd": "~",
+        "lines": [
+          {
+            "cmd": "議事録：期限は金曜"
+          },
+          {
+            "out": "文字起こし：日付なし ✗"
+          }
+        ]
+      },
+      "layer": "expert"
+    },
+    {
+      "v": "checklist",
+      "step": 3,
+      "show": 3,
+      "title": "4ステップ",
+      "items": [
+        "先に全員へ断る",
+        "担当者・期限を指定",
+        "文字起こしを確認",
+        "了承した内容だけ共有"
+      ],
+      "sub": "ステップ3",
+      "say": "3つ目、文字起こしを確認する。",
+      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "layer": "expert"
+    },
+    {
+      "v": "checklist",
+      "step": 3,
+      "show": 4,
+      "title": "4ステップ",
+      "items": [
+        "先に全員へ断る",
+        "担当者・期限を指定",
+        "文字起こしを確認",
+        "了承した内容だけ共有"
+      ],
+      "sub": "ステップ4",
+      "say": "4つ目、了承した内容だけ共有する。",
+      "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+      "layer": "expert"
+    },
+    {
+      "v": "recap",
+      "step": 4,
+      "title": "まとめ",
+      "items": [
+        "先に断る",
+        "はっきり頼む",
+        "確認",
+        "丁寧に共有"
+      ],
+      "sub": "まとめ",
+      "say": "まとめ。断る、頼む、確認する、共有する。",
+      "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+    },
+    {
+      "v": "next",
+      "step": 4,
+      "title": "試してみよう",
+      "hint": "次の会議の冒頭の一言を書く",
+      "sub": "次回：モデルの選び方",
+      "say": "AI議事録、同意は？決めつけ間違い。次の会議で、先に断って試してみてください。",
+      "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+    }
+  ],
+  "format": "explainer",
+  "value_types": [
+    "runnable_code",
+    "checklist",
+    "pitfalls"
+  ],
+  "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。法的助言ではありません。法律は場所によって違います。",
+  "sources": [
+    {
+      "url": "https://www.law.cornell.edu/uscode/text/18/2511",
+      "verified": "2026-12-06",
+      "claim": "US federal law 18 U.S.C. 2511(2)(d): interception is not unlawful if the person is a party or has prior consent of one party, unless done for a criminal or tortious purpose"
+    },
+    {
+      "url": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+      "verified": "2026-12-06",
+      "claim": "Reporters Committee recording guide: federal law needs consent of at least one party; about 11 states primarily require all-party consent; calls across states, assume the stricter law; courts disagree on which law governs"
+    },
+    {
+      "url": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+      "verified": "2026-12-06",
+      "claim": "State of Georgia guidance for state organizations: generative AI tools for regular use need prior authorization, AI note-taking tools prohibited in state video meetings, recordings and transcripts become public records with retention rules, AI only supplements human judgment"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "verified": "2026-12-06",
+      "claim": "Prompting best practices: colleague test with little context, long documents at the top, separate tags per part, quote first"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "verified": "2026-12-06",
+      "claim": "Reduce-hallucinations guide: allow I don't know, direct quotes, retract unsupported claims, run several times and compare, still validate critical information"
+    }
+  ],
+  "native_review": false,
+  "style": {
+    "hook": "hookq",
+    "theme": "ember"
+  }
+}
