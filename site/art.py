@@ -2,6 +2,9 @@
 takeaway bullets or FAQ. No stock images, no brand logos, no invented numbers. Used for guide cards and the article hero.
 The layout follows the article's front-matter `format`, so neighbouring cards do not share one template."""
 import unicodedata
+import functools
+import subprocess
+import json
 import html
 import re
 
@@ -26,6 +29,30 @@ def _wide(c):
 CLUSTER = r"[A-Za-z0-9]+(?:[._'-][A-Za-z0-9]+)*|[\u0e40-\u0e44]?[\s\S][\u0e30-\u0e3a\u0e45\u0e47-\u0e4e]*"
 
 
+_SEG = ("require('readline').createInterface({input:process.stdin}).on('line',l=>process.stdout.write(JSON.stringify("
+        "[...new Intl.Segmenter('th',{granularity:'word'}).segment(JSON.parse(l))].map(x=>x.segment))+'\\n'))")
+_node = None
+
+
+@functools.lru_cache(maxsize=None)
+def thai_words(s):
+    """Thai has no spaces between words and SVG text does not wrap: ask ICU (node's Intl.Segmenter) where the words are.
+    Spaces stay as their own items. Without node: syllable-like clusters, as before."""
+    global _node
+    try:
+        if _node is None:
+            _node = subprocess.Popen(["node", "-e", _SEG], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding="utf-8")
+        _node.stdin.write(json.dumps(s) + "\n"); _node.stdin.flush()
+        return tuple(json.loads(_node.stdout.readline()))
+    except (OSError, ValueError):
+        _node = False
+        return tuple(re.findall(CLUSTER + r"|\s", s))
+
+
+def is_thai(s):
+    return any("\u0e00" <= c <= "\u0e7f" for c in s)
+
+
 def _units(s):
     # non-spacing marks (Devanagari virama / Thai vowels above and below) take no width
     return sum(0.0 if unicodedata.category(c) == "Mn" else 1.75 if _wide(c) else 1.0 for c in s)
@@ -35,7 +62,9 @@ def fit(s, px, size, lines=1):
     """wrap to <= `lines` lines of about `px` pixels; ellipsis when cut. Character-width estimate, deliberately generous."""
     limit = max(3, px / (size * 0.57))
     words = s.split()
-    if any(_wide(c) for c in s) or any("฀" <= c <= "๿" for c in s):
+    if is_thai(s):
+        words, sep = list(thai_words(s)), ""
+    elif any(_wide(c) for c in s) or any("฀" <= c <= "๿" for c in s):
         words, sep = re.findall(CLUSTER, s), ""
     else:
         sep = " "
@@ -63,10 +92,13 @@ def fit(s, px, size, lines=1):
     return out or [""]
 
 
-def shrink(s, px, size, lines, small, more):
-    """fit(), but before cutting a label with an ellipsis try a smaller size on more lines -> (rows, size)."""
-    ls = fit(s, px, size, lines)
-    return (fit(s, px, small, more), small) if ls[-1].endswith("…") else (ls, size)
+def shrink(s, px, size, height, least=13):
+    """Largest size (<= size) at which the whole label fits a px x height box -> (rows, size). Cut only below `least`."""
+    for sz in range(size, least - 1, -1):
+        ls = fit(s, px, sz, max(1, int(height // (sz * 1.2))))
+        if not ls[-1].endswith("…") or s.rstrip().endswith("…"):
+            break
+    return ls, sz
 
 
 class Canvas:
@@ -219,8 +251,8 @@ def lay_table(c, d, color):
             c.path([(52, y + r * rh - 3), (748, y + r * rh - 3)], LINE, 1)
         for k in range(cols):
             cell = row[k] if k < len(row) else ""
-            ls = fit(cell, widths[k] - 18, size, 3)
-            c.lines(x + 8, y + r * rh + rh / 2 + 4 - (len(ls) - 1) * size * 0.59, ls, size, color if r == 0 else (TEXT if k == 0 else MUTED), 700 if r == 0 or k == 0 else 500, lh=1.18)
+            ls, cs = shrink(cell, widths[k] - 18, size, rh - 6, 11)
+            c.lines(x + 8, y + r * rh + rh / 2 + 4 - int((len(ls) - 1) * cs * 0.59), ls, cs, color if r == 0 else (TEXT if k == 0 else MUTED), 700 if r == 0 or k == 0 else 500, lh=1.18)
             x += widths[k]
     return True
 
@@ -231,14 +263,15 @@ def lay_tree(c, d, color):
         return False
     rows = t[1:4]
     c.rect(36, 165, 190, 120, PANEL2, 18, color, 3)
-    c.lines(131, 215 if t[0][0] else 240, fit(t[0][0], 170, 24, 3) if t[0][0] else ["?"], 24 if t[0][0] else 64, TEXT, 700, True, 1.2)
+    q, qs = shrink(t[0][0], 170, 24, 90) if t[0][0] else (["?"], 64)
+    c.lines(131, 233 - int((len(q) - 1) * qs * 0.6) if t[0][0] else 240, q, qs, TEXT, 700, True, 1.2)
     for i, row in enumerate(rows):
         y = 40 + i * 132
         c.path([(226, 225), (262, 225), (262, y + 53), (298, y + 53)], color)
         c.rect(298, y, 466, 106, PANEL, 16, LINE)
-        head, hs = shrink(row[0], 436, 22, 1, 17, 1)
+        head, hs = shrink(row[0], 436, 22, 28, 12)
         c.lines(318, y + 34, head, hs, MUTED, 500)
-        ls, bs = shrink(row[1], 436, 24, 2, 19, 2)
+        ls, bs = shrink(row[1], 436, 24, 58, 12)
         c.lines(318, y + 68 + (6 if len(ls) == 1 else 0), ls, bs, TEXT, 700, lh=1.2)
     return True
 
@@ -251,10 +284,28 @@ def lay_code(c, d, color):
     for i, col in enumerate((BAD, "#d9bd6a", OK)):
         c.circle(66 + i * 26, 66, 7, col)
     c.path([(38, 96), (762, 96)], LINE, 2)
-    for i, ln in enumerate(code[:8]):
-        s = ln.replace("\t", "  ")
-        s = s if _units(s) <= 46 else s[:45] + "…"
-        c.text(60, 134 + i * 36, s, 24, color if re.match(r"^\s*([#$>]|//|\w[\w ]{0,18}:)", s) else TEXT, 500, mono=True)
+    rows = []
+    for ln in code[:8]:
+        ln = ln.replace("\t", "  ")
+        hot = bool(re.match(r"^\s*([#$>]|//|\w[\w ]{0,18}:)", ln))
+        fs = max(15, min(24, int(680 / (max(_units(ln), 1) * 0.61))))
+        room = int(680 / (fs * 0.61))
+        while True:
+            cut = len(ln)
+            if _units(ln) > room:
+                cut = len(ln)
+                while _units(ln[:cut]) > room:
+                    cut -= 1
+                sp = ln.rfind(" ", cut // 2, cut)
+                cut = sp if sp > 0 else cut
+            rows.append((ln[:cut], fs, hot))
+            if cut >= len(ln):
+                break
+            ln = "  " + ln[cut:].lstrip()
+    # rows that do not fit in the window are left out (it is an excerpt)
+    step = max(26, min(36, 262 // max(len(rows) - 1, 1)))
+    for i, (ln, fs, hot) in enumerate(rows[:262 // step + 1]):
+        c.text(60, 134 + i * step, ln, fs, color if hot else TEXT, 500, mono=True)
     return True
 
 
@@ -275,7 +326,7 @@ def lay_flow(c, d, color):
         c.circle(x + bw / 2, y + 44, 24, color)
         c.text(x + bw / 2, y + 53, str(i + 1), 26, ONACC, 800, True)
         size = 24 if n < 5 else 21
-        ls, fs = shrink(s, bw - 14, size, 3, 18, 5)
+        ls, fs = shrink(s, bw - 14, size, 105)
         c.lines(x + bw / 2, y + 104, ls, fs, TEXT, 600, True, 1.2)
     return True
 
@@ -292,7 +343,7 @@ def lay_checks(c, d, color, bad=False):
         mark = BAD if bad else OK
         c.rect(56, yy + 21, 40, 40, mark, 10, op=0.18)
         c.mark(76, yy + 41, not bad, mark)
-        ls, fs = shrink(s, 620, 24, 2, 19, 3)
+        ls, fs = shrink(s, 620, 24, 68)
         c.lines(116, yy + 49 - (len(ls) - 1) * fs * 0.6, ls, fs, TEXT, 500, lh=1.2)
     return True
 
@@ -309,8 +360,8 @@ def lay_chat(c, d, color):
         y = 44 + i * 128
         left = 36 if i % 2 == 0 else 154
         c.rect(left, y, 610, 108, PANEL if i % 2 == 0 else PANEL2, 24, color if i == 0 else LINE)
-        ls = fit(q, 560, 28, 2)
-        c.lines(left + 26, y + 62 - (len(ls) - 1) * 18, ls, 28, TEXT, 600, lh=1.25)
+        ls, fs = shrink(q, 560, 28, 80)
+        c.lines(left + 26, y + 62 - int((len(ls) - 1) * fs * 0.62), ls, fs, TEXT, 600, lh=1.25)
     return True
 
 
@@ -322,9 +373,11 @@ def lay_cards(c, d, color):
         x, y = 36 + (i % 2) * 372, 36 + (i // 2) * 196
         c.rect(x, y, 356, 182, PANEL, 18, LINE)
         c.rect(x + 20, y + 20, 44, 6, color, 3)
-        head = fit(row[0], 316, 27, 2)
-        c.lines(x + 20, y + 62, head, 27, TEXT, 800, lh=1.15)
-        c.lines(x + 20, y + 62 + 31 * len(head) + 12, fit(row[1], 316, 23, 3 if len(head) == 1 else 2), 23, MUTED, 500, lh=1.28)
+        head, hs = shrink(row[0], 316, 27, 66)
+        c.lines(x + 20, y + 62, head, hs, TEXT, 800, lh=1.15)
+        top = 62 + int(hs * 1.15) * len(head) + 12
+        body, bs = shrink(row[1], 316, 23, 182 - top + 12)
+        c.lines(x + 20, y + top, body, bs, MUTED, 500, lh=1.28)
     return True
 
 

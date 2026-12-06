@@ -940,8 +940,30 @@ def _glued(w, k):   # True when w must not be cut before index k: a mark / Thai 
     return 0 < k < len(w) and (unicodedata.category(w[k])[0] == "M" or w[k] in "\u0e30\u0e32\u0e33\u0e45" or "\u0e40" <= w[k - 1] <= "\u0e44" or w[k - 1] == "\u094d")
 
 
+def thai_wrap(text, n):
+    """Lines of <= n units cut between Thai words (ICU); a single word longer than a line is cut between letters."""
+    out, cur = [], ""
+    for w in art.thai_words(text):
+        if cur.strip() and art._units(cur + w) > n:
+            out.append(cur.strip()); cur = ""
+        cur += w
+        while art._units(cur) > n:
+            k = len(cur) - 1
+            while k > 1 and (art._units(cur[:k]) > n or _glued(cur, k)):
+                k -= 1
+            out.append(cur[:k].strip()); cur = cur[k:]
+    if cur.strip():
+        out.append(cur.strip())
+    return out or [""]
+
+
 def wrap(text, n, maxlines=None):
     out, cur = [], ""
+    if art.is_thai(text):
+        out = thai_wrap(text, n)
+        if maxlines and len(out) > maxlines:
+            out = out[:maxlines]; out[-1] = out[-1][:-1] + "…"
+        return out
     if len(text.split()) == 1 and any(_cjk(c) for c in text):   # no spaces (ja/zh/th): wrap by character width
         wd = 0.0
         for c in text:
@@ -994,6 +1016,8 @@ def _lh(lh, size, lines):   # Devanagari/Thai/Arabic glyph boxes are taller than
 
 def flow_wrap(text, n):
     """Wrap to lines of <= n units; never lets a token overflow (long German/Russian words, Thai/CJK runs are split by character)."""
+    if art.is_thai(text):
+        return thai_wrap(text, n)
     out, cur = [], ""
     for w in text.split():
         while _tw(w) > n:                           # token wider than the box: hard split
