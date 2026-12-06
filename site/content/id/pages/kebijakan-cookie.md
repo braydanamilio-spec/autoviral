@@ -9,7 +9,7 @@ updated: 2026-12-02
 
 Kebijakan Cookie ini menjelaskan apakah dan bagaimana AI Step Guide ("Situs"), yang dioperasikan oleh {{operator}}, memakai cookie dan teknologi serupa. Kebijakan ini sebaiknya dibaca bersama [Kebijakan Privasi](@page:privacy) kami.
 
-Singkatnya: **saat ini Situs tidak menetapkan cookie.** Kami tidak memakai teknologi iklan, analitik, atau pelacakan. Satu-satunya hal yang mungkin disimpan Situs di browser Anda adalah preferensi bahasa kecil, yang diuraikan di bagian 3.
+Singkatnya: **saat ini Situs tidak menetapkan cookie.** Kami tidak memakai teknologi iklan atau pelacakan; kunjungan hanya dihitung dengan Cloudflare Web Analytics, yang tidak menetapkan cookie dan tidak melacak Anda antarsitus. Satu-satunya hal yang mungkin disimpan Situs di browser Anda adalah preferensi bahasa kecil, yang diuraikan di bagian 3.
 
 ## 1. Apa itu cookie
 
@@ -20,7 +20,7 @@ Cookie adalah berkas teks kecil yang disimpan situs web di perangkat Anda melalu
 Pada tanggal kebijakan ini, Situs **tidak menetapkan cookie**. Secara khusus:
 
 - kami tidak memakai cookie atau piksel iklan;
-- kami tidak memakai alat analitik atau pengukuran;
+- kami mengukur lalu lintas hanya dengan Cloudflare Web Analytics, yang tidak menetapkan cookie, tidak menyimpan apa pun di perangkat Anda, dan tidak melacak Anda antarsitus (lihat Kebijakan Privasi);
 - tidak ada akun pengguna atau komentar yang memerlukan cookie sesi. Formulir kontak memakai perlindungan bot, yang diuraikan di bagian 4.
 
 Karena kami hanya memakai apa yang benar-benar diperlukan atau bersifat fungsional atas permintaan Anda, banner persetujuan tidak diperlukan. Menurut aturan ePrivacy Uni Eropa dan undang-undang serupa, persetujuan tidak diperlukan untuk teknologi yang benar-benar diperlukan guna menyediakan layanan yang Anda minta. Hal yang sama berlaku, jika berlaku, untuk perlindungan bot pada formulir kontak. Di Indonesia, pendekatan kami selaras dengan prinsip UU PDP (UU Nomor 27 Tahun 2022) dan UU ITE, jika berlaku: kami tidak memproses data pribadi melalui cookie untuk tujuan di luar yang Anda minta.

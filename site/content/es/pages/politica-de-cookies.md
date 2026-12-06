@@ -9,7 +9,7 @@ updated: 2026-12-02
 
 Esta Política de Cookies explica si AI Step Guide (el "Sitio"), operado por {{operator}}, utiliza cookies y tecnologías similares, y de qué manera. Debe leerse junto con nuestra [Política de Privacidad](@page:privacy).
 
-En resumen: **actualmente el Sitio no instala ninguna cookie.** No utilizamos publicidad, analítica ni tecnologías de seguimiento. Lo único que el Sitio puede almacenar en su navegador es una pequeña preferencia de idioma, descrita en la sección 3.
+En resumen: **actualmente el Sitio no instala ninguna cookie.** No utilizamos publicidad ni tecnologías de seguimiento; las visitas se cuentan solo con Cloudflare Web Analytics, que no instala cookies y no le sigue entre sitios. Lo único que el Sitio puede almacenar en su navegador es una pequeña preferencia de idioma, descrita en la sección 3.
 
 ## 1. Qué son las cookies
 
@@ -20,7 +20,7 @@ Las cookies son pequeños archivos de texto que un sitio web almacena en su disp
 En la fecha de esta política, el Sitio **no instala ninguna cookie**. En particular:
 
 - no utilizamos cookies ni píxeles publicitarios;
-- no utilizamos herramientas de analítica ni de medición;
+- medimos el tráfico solo con Cloudflare Web Analytics, que no instala cookies, no guarda nada en su dispositivo y no le sigue entre sitios (véase la Política de privacidad);
 - no hay cuentas de usuario ni comentarios que necesiten una cookie de sesión. El formulario de contacto utiliza protección contra bots, descrita en la sección 4.
 
 Como solo utilizamos lo estrictamente necesario o funcional a petición suya, no hace falta un banner de consentimiento. Conforme a las normas europeas de ePrivacy y a leyes similares (en España, el artículo 22.2 de la LSSI-CE), no se exige consentimiento para la tecnología que sea estrictamente necesaria para prestar el servicio que usted ha solicitado. Lo mismo se aplica, cuando corresponda, a la protección contra bots del formulario de contacto.

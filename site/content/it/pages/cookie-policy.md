@@ -9,7 +9,7 @@ updated: 2026-12-02
 
 La presente Cookie Policy spiega se e come AI Step Guide (il «Sito»), gestito da {{operator}}, utilizza cookie e tecnologie analoghe. Va letta insieme alla nostra [Informativa sulla privacy](@page:privacy).
 
-In sintesi: **il Sito attualmente non imposta alcun cookie.** Non utilizziamo tecnologie pubblicitarie, di analisi o di tracciamento. L'unica cosa che il Sito può memorizzare nel browser è una piccola preferenza di lingua, descritta alla sezione 3.
+In sintesi: **il Sito attualmente non imposta alcun cookie.** Non utilizziamo tecnologie pubblicitarie o di tracciamento; le visite sono conteggiate solo con Cloudflare Web Analytics, che non imposta cookie e non ti segue tra i siti. L'unica cosa che il Sito può memorizzare nel browser è una piccola preferenza di lingua, descritta alla sezione 3.
 
 ## 1. Che cosa sono i cookie
 
@@ -20,7 +20,7 @@ I cookie sono piccoli file di testo che un sito web memorizza sul dispositivo de
 Alla data della presente informativa, il Sito **non imposta alcun cookie**. In particolare:
 
 - non utilizziamo cookie o pixel pubblicitari;
-- non utilizziamo strumenti di analisi o di misurazione;
+- misuriamo il traffico solo con Cloudflare Web Analytics, che non imposta cookie, non memorizza nulla sul tuo dispositivo e non ti segue tra i siti (vedi l'Informativa sulla privacy);
 - non esistono account utente né commenti che richiedano un cookie di sessione. Il modulo di contatto utilizza una protezione anti-bot, descritta alla sezione 4.
 
 Poiché utilizziamo soltanto ciò che è strettamente necessario o funzionale su richiesta dell'utente, non è necessario alcun banner di consenso. Ai sensi delle norme UE in materia di ePrivacy e di leggi analoghe (in Italia, l'art. 122 del Codice Privacy e il provvedimento del Garante per la protezione dei dati personali sui cookie e altri strumenti di tracciamento, ove applicabili), il consenso non è richiesto per le tecnologie strettamente necessarie a fornire il servizio richiesto. Lo stesso vale, ove applicabile, per la protezione anti-bot del modulo di contatto.

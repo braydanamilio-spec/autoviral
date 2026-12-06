@@ -227,3 +227,11 @@ Automated meanwhile: IndexNow on changed URLs, per-language sitemaps + hreflang 
 
 ## 14. SEO policy and early warning (2026-12-06)
 `docs/SEO-POLICY.md`; build gate `site/seo_policy.py` (site-deploy, web-publish); live watch `seo-watch` (`tests/check_seo_live.py`, issue "SEO watch failed"). Owner: check Cloudflare WAF rules R3/R4 (probes for /wp-login.php, /.env answer 404, not 403) and rate limiting. Bing Webmaster is verified.
+
+## 15. Go-live audit: owner-only items (2026-12-06; `docs/GO-LIVE.md`)
+Nothing blocks being public. Needed only before promoting to Germany/Austria/Switzerland or France:
+1. **Impressum (de) and Mentions légales (fr):** the legal entity, address or domicile, registration number and a responsible person are missing. Put them in `site/config.json` (or the two page files) and rebuild; the pages then leave `noindex` and join hreflang and the sitemap by themselves. A private person may use a service address or the host's details under LCEN art. 6 III; ask a lawyer.
+2. **Governing law / country:** `site/config.json` assumes Vietnam; confirm it (docs/SITE.md).
+3. **Before any ads:** Google-certified CMP for EEA/UK/CH and the policy text swap in `docs/ADS-READINESS.md` §2 (the policies say "no advertising" today).
+4. Optional legal review of the 15 legal pages.
+

@@ -9,7 +9,7 @@ updated: 2026-12-02
 
 Chính sách cookie này giải thích AI Step Guide ("Website"), do {{operator}} vận hành, có sử dụng cookie và công nghệ tương tự hay không và sử dụng như thế nào. Vui lòng đọc cùng [Chính sách riêng tư](/vi/chinh-sach-rieng-tu/).
 
-Tóm lại: **hiện nay Website không đặt cookie nào.** Chúng tôi không dùng quảng cáo, công cụ phân tích hay công nghệ theo dõi. Thứ duy nhất Website có thể lưu trong trình duyệt của bạn là một tùy chọn ngôn ngữ nhỏ, mô tả ở mục 3.
+Tóm lại: **hiện nay Website không đặt cookie nào.** Chúng tôi không dùng quảng cáo hay công nghệ theo dõi; lượt truy cập chỉ được đếm bằng Cloudflare Web Analytics, không đặt cookie và không theo dõi bạn giữa các trang. Thứ duy nhất Website có thể lưu trong trình duyệt của bạn là một tùy chọn ngôn ngữ nhỏ, mô tả ở mục 3.
 
 ## 1. Cookie là gì
 
@@ -20,7 +20,7 @@ Cookie là các tệp văn bản nhỏ mà website lưu trên thiết bị của
 Tại thời điểm ban hành chính sách này, Website **không đặt cookie nào**. Cụ thể:
 
 - chúng tôi không dùng cookie hay pixel quảng cáo;
-- chúng tôi không dùng công cụ phân tích hay đo lường;
+- chúng tôi chỉ đo lưu lượng bằng Cloudflare Web Analytics, không đặt cookie, không lưu gì trên thiết bị của bạn và không theo dõi bạn giữa các trang (xem Chính sách quyền riêng tư);
 - không có tài khoản người dùng hay bình luận cần cookie phiên. Biểu mẫu liên hệ dùng cơ chế chống bot, mô tả ở mục 4.
 
 Vì chúng tôi chỉ dùng những gì thực sự cần thiết hoặc mang tính chức năng theo yêu cầu của bạn, nên không cần thanh đồng ý cookie. Theo quy định ePrivacy của EU và các luật tương tự, không cần sự đồng ý đối với công nghệ thực sự cần thiết để cung cấp dịch vụ bạn yêu cầu. Điều tương tự áp dụng, khi phù hợp, cho cơ chế chống bot của biểu mẫu liên hệ.

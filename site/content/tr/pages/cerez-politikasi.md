@@ -9,7 +9,7 @@ updated: 2026-12-02
 
 Bu Çerez Politikası, {{operator}} tarafından işletilen AI Step Guide'ın ("Site") çerez ve benzeri teknolojileri kullanıp kullanmadığını ve nasıl kullandığını açıklar. [Gizlilik Politikası](@page:privacy)'mızla birlikte okunmalıdır.
 
-Kısaca: **Site şu anda hiçbir çerez ayarlamaz.** Reklam, analiz veya izleme teknolojileri kullanmıyoruz. Site'nin tarayıcınızda saklayabileceği tek şey, 3. bölümde açıklanan küçük bir dil tercihidir.
+Kısaca: **Site şu anda hiçbir çerez ayarlamaz.** Reklam veya izleme teknolojileri kullanmıyoruz; ziyaretler yalnızca çerez ayarlamayan ve sizi siteler arasında izlemeyen Cloudflare Web Analytics ile sayılır. Site'nin tarayıcınızda saklayabileceği tek şey, 3. bölümde açıklanan küçük bir dil tercihidir.
 
 ## 1. Çerezler nedir
 
@@ -20,7 +20,7 @@ Kısaca: **Site şu anda hiçbir çerez ayarlamaz.** Reklam, analiz veya izleme 
 Bu politikanın tarihi itibarıyla Site **hiçbir çerez ayarlamaz**. Özellikle:
 
 - reklam çerezi veya pikseli kullanmıyoruz;
-- analiz veya ölçüm araçları kullanmıyoruz;
+- trafiği yalnızca çerez ayarlamayan, cihazınızda hiçbir şey saklamayan ve sizi siteler arasında izlemeyen Cloudflare Web Analytics ile ölçüyoruz (bkz. Gizlilik Politikası);
 - oturum çerezi gerektirecek kullanıcı hesapları veya yorumlar yoktur. İletişim formu, 4. bölümde açıklanan bot korumasını kullanır.
 
 Yalnızca kesinlikle gerekli olanı veya talebiniz üzerine işlevsel olanı kullandığımız için bir onay bandına gerek yoktur. AB ePrivacy kuralları ve benzeri yasalar kapsamında, talep ettiğiniz hizmetin sağlanması için kesinlikle gerekli olan teknolojiler için rıza gerekmez. Uygulanabildiği ölçüde aynısı, iletişim formundaki bot koruması için de geçerlidir. Türkiye'de uygulanabildiği ölçüde, 6698 sayılı KVKK ve ilgili mevzuat kapsamında da hizmetin sunulması için zorunlu teknik uygulamalar bakımından aynı yaklaşım benimsenir; zorunlu olmayan çerezler için ise açık rıza alınır.

@@ -9,7 +9,7 @@ updated: 2026-12-02
 
 Diese Cookie-Richtlinie erläutert, ob und wie AI Step Guide (die „Website“), betrieben von {{operator}}, Cookies und ähnliche Technologien verwendet. Sie ist zusammen mit unserer [Datenschutzerklärung](/de/datenschutz/) zu lesen.
 
-Kurz gefasst: **Die Website setzt derzeit keine Cookies.** Wir verwenden keine Werbe-, Analyse- oder Tracking-Technologien. Das Einzige, was die Website in Ihrem Browser speichern kann, ist eine kleine Spracheinstellung, die in Abschnitt 3 beschrieben ist.
+Kurz gefasst: **Die Website setzt derzeit keine Cookies.** Wir verwenden keine Werbe- oder Tracking-Technologien; Besuche werden nur mit Cloudflare Web Analytics gezählt, das keine Cookies setzt und Sie nicht seitenübergreifend verfolgt. Das Einzige, was die Website in Ihrem Browser speichern kann, ist eine kleine Spracheinstellung, die in Abschnitt 3 beschrieben ist.
 
 ## 1. Was Cookies sind
 
@@ -20,7 +20,7 @@ Cookies sind kleine Textdateien, die eine Website über Ihren Browser auf Ihrem 
 Zum Stand dieser Richtlinie setzt die Website **keine Cookies**. Insbesondere gilt:
 
 - wir verwenden keine Werbe-Cookies oder -Pixel;
-- wir verwenden keine Analyse- oder Messwerkzeuge;
+- wir messen den Datenverkehr nur mit Cloudflare Web Analytics, das keine Cookies setzt, nichts auf Ihrem Gerät speichert und Sie nicht seitenübergreifend verfolgt (siehe Datenschutzerklärung);
 - es gibt keine Nutzerkonten oder Kommentare, die ein Sitzungs-Cookie erfordern. Das Kontaktformular nutzt einen Bot-Schutz, der in Abschnitt 4 beschrieben ist.
 
 Da wir nur das verwenden, was unbedingt erforderlich oder auf Ihren Wunsch funktional ist, ist kein Einwilligungsbanner nötig. Nach § 25 TDDDG (früher TTDSG), das die ePrivacy-Richtlinie der EU umsetzt, ist für das Speichern von und den Zugriff auf Informationen in Ihrem Endgerät grundsätzlich eine Einwilligung erforderlich, es sei denn, der Vorgang ist unbedingt erforderlich, damit wir einen von Ihnen ausdrücklich gewünschten Dienst zur Verfügung stellen können (§ 25 Abs. 2 Nr. 2 TDDDG), soweit anwendbar. Entsprechendes gilt nach vergleichbaren Regelungen in Österreich (§ 165 TKG 2021) und in der Schweiz, soweit anwendbar. Entsprechendes gilt, soweit anwendbar, für den Bot-Schutz im Kontaktformular.

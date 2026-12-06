@@ -9,7 +9,7 @@ updated: 2026-12-02
 
 This Cookie Policy explains whether and how AI Step Guide (the "Site"), operated by {{operator}}, uses cookies and similar technologies. It should be read with our [Privacy Policy](/privacy/).
 
-In short: **the Site currently sets no cookies.** We do not use advertising, analytics or tracking technologies. The only thing the Site may store in your browser is a small language preference, described in section 3.
+In short: **the Site currently sets no cookies.** We do not use advertising or tracking technologies; visits are counted only with Cloudflare Web Analytics, which sets no cookies and does not follow you across sites. The only thing the Site may store in your browser is a small language preference, described in section 3.
 
 ## 1. What cookies are
 
@@ -20,7 +20,7 @@ Cookies are small text files that a website stores on your device through your b
 At the date of this policy, the Site sets **no cookies**. In particular:
 
 - we do not use advertising cookies or pixels;
-- we do not use analytics or measurement tools;
+- we measure traffic only with Cloudflare Web Analytics, which sets no cookies, stores nothing on your device and does not track you across sites (see the Privacy Policy);
 - there are no user accounts or comments that need a session cookie. The contact form uses bot protection, described in section 4.
 
 Because we use only what is strictly necessary or functional at your request, no consent banner is needed. Under the EU ePrivacy rules and similar laws, consent is not required for technology that is strictly necessary to provide the service you requested. The same applies, where applicable, to the bot protection on the contact form.

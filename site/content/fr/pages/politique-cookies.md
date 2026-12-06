@@ -9,7 +9,7 @@ updated: 2026-12-02
 
 La présente Politique de cookies explique si, et comment, AI Step Guide (le « Site »), exploité par {{operator}}, utilise des cookies et des technologies similaires. Elle doit être lue avec notre [Politique de confidentialité](/fr/confidentialite/).
 
-En résumé : **le Site ne dépose actuellement aucun cookie.** Nous n'utilisons ni publicité, ni mesure d'audience, ni technologie de suivi. La seule chose que le Site peut stocker dans votre navigateur est une petite préférence de langue, décrite à la section 3.
+En résumé : **le Site ne dépose actuellement aucun cookie.** Nous n'utilisons ni publicité ni technologie de suivi ; les visites sont comptées uniquement avec Cloudflare Web Analytics, qui ne dépose aucun cookie et ne vous suit pas d'un site à l'autre. La seule chose que le Site peut stocker dans votre navigateur est une petite préférence de langue, décrite à la section 3.
 
 ## 1. Ce que sont les cookies
 
@@ -20,7 +20,7 @@ Les cookies sont de petits fichiers texte qu'un site web enregistre sur votre ap
 À la date de cette politique, le Site ne dépose **aucun cookie**. En particulier :
 
 - nous n'utilisons ni cookies ni pixels publicitaires ;
-- nous n'utilisons aucun outil de mesure d'audience ou d'analyse ;
+- nous mesurons la fréquentation uniquement avec Cloudflare Web Analytics, qui ne dépose aucun cookie, ne stocke rien sur votre appareil et ne vous suit pas d'un site à l'autre (voir la Politique de confidentialité) ;
 - il n'y a ni comptes utilisateurs ni commentaires nécessitant un cookie de session. Le formulaire de contact utilise une protection anti-robots, décrite à la section 4.
 
 Comme nous n'utilisons que ce qui est strictement nécessaire ou fonctionnel à votre demande, aucun bandeau de consentement n'est nécessaire. Selon la directive ePrivacy (2002/58/CE), transposée en France par l'article 82 de la loi Informatique et Libertés, et selon les lignes directrices de la CNIL sur les cookies et autres traceurs, le consentement n'est pas requis pour les traceurs strictement nécessaires à la fourniture du service expressément demandé. Il s'agit de notre analyse, et non d'un avis juridique. Il en va de même, où applicable, pour la protection anti-robots du formulaire de contact.
