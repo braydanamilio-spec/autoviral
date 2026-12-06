@@ -39,7 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350   # Qwen3 on CPU: some pt/de shards need more than 2 h
     strategy: { fail-fast: false, max-parallel: 6, matrix: { include: '${{ fromJSON(needs.plan.outputs.matrix) }}' } }
-    env: { LANG_: '${{ matrix.lang }}', IDS: '${{ inputs.ids }}', TTS_NO_ELEVENLABS: '1', SITE_OUT: '${{ github.workspace }}/out/pub', SHARD: '${{ matrix.shard }}', ENGINE: '${{ inputs.engine }}', VOICE: '${{ inputs.voice }}', AB: '${{ inputs.ab }}' }
+    env: { IN_WORDS: "${{ inputs.words }}", LANG_: '${{ matrix.lang }}', IDS: '${{ inputs.ids }}', TTS_NO_ELEVENLABS: '1', SITE_OUT: '${{ github.workspace }}/out/pub', SHARD: '${{ matrix.shard }}', ENGINE: '${{ inputs.engine }}', VOICE: '${{ inputs.voice }}', AB: '${{ inputs.ab }}' }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
@@ -64,14 +64,14 @@ jobs:
           )"
           PIP="$(printf '%s\n' "$D" | sed -n 's/^PIP=//p')"; TORCH="$(printf '%s\n' "$D" | sed -n 's/^TORCH=//p')"
           if [ "$TORCH" = 1 ]; then pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; fi
-          if [ "${{ inputs.words }}" = true ]; then PIP="$PIP faster-whisper"; fi
+          if [ "$IN_WORDS" = true ]; then PIP="$PIP faster-whisper"; fi
           pip install -q $PIP
           case "$PIP" in *"misaki[ja]"*) python -m unidic download ;; esac   # Japanese G2P needs the MeCab dictionary
       - name: Build site (to read the exact page text)
         run: python3 site/build.py
       - name: Voice
         run: |
-          W=""; [ "${{ inputs.words }}" = true ] && W="--words"
+          W=""; [ "$IN_WORDS" = true ] && W="--words"
           X=(--engine "$ENGINE"); [ -n "$VOICE" ] && X+=(--voice "$VOICE"); [ -n "$AB" ] && X+=(--ab "$AB")
           python3 site/listen_tts.py --pub "$SITE_OUT" --lang "$LANG_" --ids "$IDS" --shard "$SHARD" $W "${X[@]}"
           mkdir -p out/listen && ls out/listen out/listen-ab 2>/dev/null || true
@@ -88,6 +88,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions: { contents: write, actions: write }
+    env:
+      IN_LANGS: "${{ inputs.langs }}"
+      IN_IDS: "${{ inputs.ids }}"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
@@ -104,7 +107,7 @@ jobs:
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/listen_audio
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "listen: natural-voice timings (${{ inputs.langs }}: ${{ inputs.ids }})"
+          git commit -m "listen: natural-voice timings ($IN_LANGS: $IN_IDS)"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
       - name: Deploy site (GITHUB_TOKEN pushes do not trigger workflows)
         env: { GH_TOKEN: '${{ github.token }}' }

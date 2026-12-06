@@ -12,7 +12,7 @@ jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env: { DO_NOT_TRACK: "1", HYPERFRAMES_NO_TELEMETRY: "1" }
+    env: { IN_STILLS: "${{ inputs.stills }}", DO_NOT_TRACK: "1", HYPERFRAMES_NO_TELEMETRY: "1" }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
@@ -30,6 +30,6 @@ jobs:
           ls -la; f=$(ls out.mp4 renders/*.mp4 2>/dev/null | head -1); echo "FILE=$f"
           ffprobe -v error -show_entries stream=width,height,r_frame_rate,duration -of default=nw=1 "$f" | tee -a "$GITHUB_STEP_SUMMARY"
           mkdir -p "$GITHUB_WORKSPACE/hf-out" && cp "$f" "$GITHUB_WORKSPACE/hf-out/sample.mp4"
-          for t in ${{ inputs.stills }}; do ffmpeg -v error -y -ss "$t" -i "$f" -frames:v 1 "$GITHUB_WORKSPACE/hf-out/still_$t.png"; done
+          for t in $IN_STILLS; do ffmpeg -v error -y -ss "$t" -i "$f" -frames:v 1 "$GITHUB_WORKSPACE/hf-out/still_$t.png"; done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: { name: hyperframes-sample, path: hf-out/ }

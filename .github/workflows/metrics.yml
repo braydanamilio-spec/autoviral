@@ -19,6 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
+      SCHEDULE: "${{ github.event.schedule }}"
       CF_ANALYTICS_TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       CF_WA_SITE_TAG: ${{ vars.CF_WA_SITE_TAG }}
@@ -63,7 +64,7 @@ jobs:
       - name: Collect
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            if [ "${{ github.event.schedule }}" = "17 * * * *" ]; then W=web; else W=all; fi
+            if [ "$SCHEDULE" = "17 * * * *" ]; then W=web; else W=all; fi
           else W="${{ inputs.what }}"; fi
           python3 scripts/collect_metrics.py "$W"
       - name: Commit only if changed

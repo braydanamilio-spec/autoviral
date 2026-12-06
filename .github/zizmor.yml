@@ -1,4 +1,17 @@
 rules:
+  dangerous-triggers:
+    ignore:   # workflow_run after same-repo runs on main only; no code from a pull request is checked out
+      - apps-ui-sweep.yml
+      - cf-pages.yml
+      - lighthouse.yml
+      - live-check.yml
+      - site-qa.yml
+      - video-post.yml
+      - security.yml
+  excessive-permissions:
+    ignore:
+      - auto-draft.yml   # single-job publisher: needs both writes
+      - security.yml
   unpinned-uses:
     ignore:
       - security.yml   # owned by the security session; Dependabot proposes its pins (docs/SECURITY.md)

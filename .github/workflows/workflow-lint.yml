@@ -26,7 +26,8 @@ jobs:
           echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  al.tgz" | sha256sum -c -
           tar xzf al.tgz actionlint
           cd "$GITHUB_WORKSPACE"
-          code=0; "$RUNNER_TEMP/actionlint" -shellcheck= -pyflakes= > al.txt 2>&1 || code=$?
+          code=0; # -ignore: `queue:` is newer than actionlint; GRABCAST_ACC_* arrive on dispatch, not via the declared workflow_call secrets
+          "$RUNNER_TEMP/actionlint" -shellcheck= -pyflakes= -ignore 'unexpected key "queue" for "concurrency"' -ignore 'property "grabcast_[a-z_]+" is not defined' > al.txt 2>&1 || code=$?
           cat al.txt
           [ "$code" = 0 ] || echo "::error title=actionlint::$(grep -E '^[^ ]+:[0-9]+:[0-9]+:' al.txt | head -40 | sed 's/%/%25/g' | awk '{printf "%s%%0A",$0}')"
           exit "$code"
@@ -36,5 +37,5 @@ jobs:
           pip install -q zizmor==1.33.1
           code=0; zizmor --offline --min-severity high --format plain --no-progress .github > zz.txt 2>&1 || code=$?
           cat zz.txt
-          [ "$code" = 0 ] || echo "::error title=zizmor::$(grep -E '^(error|warning)|-->' zz.txt | head -60 | sed 's/%/%25/g' | awk '{printf "%s%%0A",$0}')"
+          [ "$code" = 0 ] || echo "::error title=zizmor::$(grep -E '^[a-z]+\[|-->' zz.txt | head -60 | sed 's/%/%25/g' | awk '{printf "%s%%0A",$0}')"
           exit "$code"

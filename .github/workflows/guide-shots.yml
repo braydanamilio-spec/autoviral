@@ -16,6 +16,10 @@ jobs:
   shots:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      IN_LIVE: "${{ inputs.live }}"
+      IN_TAG: "${{ inputs.tag }}"
+      IN_ARTICLE: "${{ inputs.article }}"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
@@ -23,14 +27,14 @@ jobs:
       - run: npm i --no-save --no-package-lock playwright@1.49.1 sharp@0.33.5 && npx playwright install --with-deps chromium
       - name: Live page shots
         if: ${{ inputs.live != '' }}
-        run: node scripts/guide_shots.mjs --live "${{ inputs.live }}" --out "live-${{ inputs.tag }}"
+        run: node scripts/guide_shots.mjs --live "$IN_LIVE" --out "live-$IN_TAG"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: ${{ inputs.live != '' }}
         with: { name: 'live-${{ inputs.tag }}', path: 'live-${{ inputs.tag }}', retention-days: 7 }
       - name: Capture + encode article images
         if: ${{ inputs.article != '' }}
         run: |
-          node scripts/guide_shots.mjs "${{ inputs.article }}" | tee -a "$GITHUB_STEP_SUMMARY"
+          node scripts/guide_shots.mjs "$IN_ARTICLE" | tee -a "$GITHUB_STEP_SUMMARY"
           ls -la site/static/guides/*/ >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: ${{ inputs.article != '' }}
@@ -41,7 +45,7 @@ jobs:
           git config user.name "autoviral-bot"; git config user.email "bot@users.noreply.github.com"
           git add site/static/guides
           git diff --cached --quiet && exit 0
-          git commit -m "guides: real images for ${{ inputs.article }}"
+          git commit -m "guides: real images for $IN_ARTICLE"
           for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
           gh workflow run media-deploy.yml   # images live on media.aistepguide.com (Cloudflare Pages)
           sleep 90
