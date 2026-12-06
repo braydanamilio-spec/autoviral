@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T12:05:21Z",
+ "updated": "2026-12-06T12:05:24Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -872,28 +872,31 @@
    "lang": "de",
    "kind": "long",
    "title": "Tokens, vom Text zur Rechnung: Was kosten deutsche Prompts, und wie sparst du bei der KI?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "6ba63109756068eb",
    "pipe": {
     "voiced": [
      "2026-12-06T11:23:58Z"
     ],
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 47643594247,
     "since": "2026-12-06T11:23:58Z",
     "sig": "91002467e40fc5b3",
     "script_sha": "6ba63109756068eb",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 93.0
+     "draft": 93.0,
+     "post": 96.0
     },
     "fails": 0,
-    "updated": "2026-12-06T10:58:18Z"
+    "updated": "2026-12-06T12:05:24Z",
+    "stored": false,
+    "store_since": "2026-12-06T12:05:24Z"
    },
-   "updated": "2026-12-06T11:23:58Z",
+   "updated": "2026-12-06T12:05:24Z",
    "qc": {
     "draft": {
      "total": 64.1,
@@ -901,8 +904,32 @@
      "pacing": 8.0,
      "run_id": "47638643826",
      "updated": "2026-12-06T10:52:17Z"
+    },
+    "post": {
+     "score": 96.0,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.862,
+      "pacing": 0.98
+     }
     }
-   }
+   },
+   "voiced_sha": "6ba63109756068eb",
+   "voiced_at": "2026-12-06T12:05:24Z",
+   "run_id": "47643594247",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47643594247",
+   "artifact": "long-tokens-de"
   },
   {
    "id": "tokens.fr",
