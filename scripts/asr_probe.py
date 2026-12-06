@@ -35,6 +35,14 @@ def full_track(S, lang, voice):
     gaps = sorted((o for o in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if o[0] != "equal"), key=lambda o: -max(o[2] - o[1], o[4] - o[3]))
     for tag, i1, i2, j1, j2 in gaps[:8]:
         rows.append("%s | script: %s | heard: %s" % (tag, " ".join(a[i1:i2])[:200], " ".join(b[j1:j2])[:200]))
+    from faster_whisper import WhisperModel
+    name, beam = q.listener(lang, "small"); m = WhisperModel(name, device="cpu", compute_type="int8")
+    for label, kw in (("no previous-text context", {"condition_on_previous_text": False}),
+                      ("no context + VAD", {"condition_on_previous_text": False, "vad_filter": True}),
+                      ("VAD only", {"vad_filter": True})):
+        segs, _ = m.transcribe(wav, language=lang, word_timestamps=True, beam_size=beam, **{"vad_filter": False, **kw})
+        h = q.norm(" ".join(w.word.strip() for g in segs for w in (g.words or [])))
+        rows.insert(1, "%s: CER %.1f%%, heard %d chars" % (label, 100 * q.edit_distance(ref, h) / len(ref), len(h)))
     note("ASR full " + lang, "\n".join(rows))
     print("\n".join(rows))
 
