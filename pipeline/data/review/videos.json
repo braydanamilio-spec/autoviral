@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T16:17:42Z",
+ "updated": "2026-12-06T16:17:48Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -230,12 +230,12 @@
    "kind": "long",
    "title": "Prompt Caching: weniger zahlen für denselben Prompt (Anthropic, OpenAI, Gemini)",
    "stage": "final_review",
-   "script_sha": "06bee2d49c8c30a3",
+   "script_sha": null,
    "run_id": "47596018357",
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47596018357",
    "artifact": "long-caching-de",
    "drafted_at": "2026-12-04T10:28:34Z",
-   "updated": "2026-12-06T09:26:44Z",
+   "updated": "2026-12-06T16:17:48Z",
    "qc": {
     "pre": {
      "score": 99.9,
@@ -277,27 +277,27 @@
     "at": "2026-12-06T02:43:06Z",
     "run_id": "47596018357"
    },
-   "voiced_sha": "06bee2d49c8c30a3",
-   "voiced_at": "2026-12-06T02:43:06Z",
+   "voiced_sha": null,
+   "voiced_at": "2026-12-06T16:17:48Z",
    "pipe": {
     "state": "store_pending",
     "step": "voice",
     "run": "47596018357",
     "since": "2026-12-06T02:01:08Z",
     "store_since": "2026-12-06T02:43:06Z",
-    "store_note": "Drive upload_session -> 429 d1-budget | body {\"error\": \"d1-budget\"} | retry-after None | reset None",
+    "store_note": "Drive upload_session -> 429 quota-guard | body {\"error\": \"quota-guard\", \"account\": \"main\", \"pct\": 104, \"kind\": \"reads\", \"source\": \"own\"} | retry-after None | reset None",
     "scores": {
      "post": 92.9
     },
     "tries": 0,
     "alert": false,
-    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: Drive upload_session -> 429 d1-budget | body {\"error\": \"d1-budget\"} | retry-after None | reset None",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: Drive upload_session -> 429 quota-guard | body {\"error\": \"quota-guard\", \"account\": \"main\", \"pct\": 104, \"kind\": \"reads\", \"source\": \"own\"} | retry-after None | reset None",
     "voiced": [
      "2026-12-06T02:01:08Z"
     ],
-    "store_at": "2026-12-06T09:26:43Z",
+    "store_at": "2026-12-06T16:17:47Z",
     "stored": false,
-    "updated": "2026-12-06T09:26:44Z"
+    "updated": "2026-12-06T16:17:48Z"
    }
   },
   {
