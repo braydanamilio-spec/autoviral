@@ -1,0 +1,208 @@
+{
+ "outro": {
+  "takeaway": "Una tarea, tres partes, una revisión humana.",
+  "action": "Hoy escribe una tarea en una frase.",
+  "next": "Estafas hechas con IA"
+ },
+ "lang": "es",
+ "series": "IA PASO A PASO",
+ "ep": "EP 14",
+ "title": "Automatiza una tarea aburrida, sin riesgos",
+ "steps": [
+  "TAREA",
+  "PARTES",
+  "SEGURO",
+  "RESUMEN"
+ ],
+ "format": "mini_project",
+ "value_types": [
+  "runnable_code",
+  "checklist",
+  "pitfalls"
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ },
+ "voice": "Monica",
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Los ejemplos marcados como inventados o supuestos son ilustrativos. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://docs.n8n.io/workflows/",
+   "verified": "2026-12-06",
+   "claim": "A workflow is a collection of nodes connected together to automate a process; it begins when a trigger condition occurs"
+  },
+  {
+   "url": "https://docs.n8n.io/glossary/",
+   "verified": "2026-12-06",
+   "claim": "Glossary: execution is a single run; trigger node starts a workflow; credential is stored authentication details; pinned data is ignored in production; manual vs production execution"
+  },
+  {
+   "url": "https://docs.n8n.io/workflows/executions/",
+   "verified": "2026-12-06",
+   "claim": "Two execution modes (manual, production); schedule, webhook and polling triggers; executions lists per workflow or for all workflows"
+  },
+  {
+   "url": "https://docs.n8n.io/data/data-pinning/",
+   "verified": "2026-12-06",
+   "claim": "Data pinning saves a node's output for reuse during development, avoids consuming external resource limits; not available in production; mock data can be built with Code or Edit Fields nodes"
+  },
+  {
+   "url": "https://docs.n8n.io/flow-logic/error-handling/",
+   "verified": "2026-12-06",
+   "claim": "Error workflow starts with an Error Trigger, one error workflow can serve several workflows, example alerts; Stop and Error node"
+  },
+  {
+   "url": "https://docs.n8n.io/workflows/components/nodes/",
+   "verified": "2026-12-06",
+   "claim": "Nodes are building blocks; triggers start on events; all production workflows need at least one trigger; actions are specific operations; Retry On Fail and On Error settings"
+  }
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "src": "https://docs.n8n.io/workflows/",
+   "lines": [
+    "¿Una tarea aburrida?",
+    "Solo 3 partes."
+   ],
+   "say": "¿Una tarea aburrida? Solo tiene 3 partes."
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "src": "https://docs.n8n.io/workflows/",
+   "word": "REVISA",
+   "sub": "no solo la ejecutes",
+   "say": "Automatízala y luego revisa."
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "src": "https://docs.n8n.io/workflows/",
+   "tone": "yellow",
+   "say": "Empieza con algo pequeño. Cada lunes, copia las respuestas nuevas a una hoja.",
+   "sub": "Un ejemplo inventado",
+   "caption": "LA TAREA",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "cuando: cada lunes"
+     },
+     {
+      "out": "hacer: copiar filas nuevas ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "src": "https://docs.n8n.io/workflows/components/nodes/",
+   "value": "1+",
+   "label": "disparador para que corra sola",
+   "sub": "La documentación oficial",
+   "say": "Todo flujo en producción necesita al menos un disparador."
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 1,
+   "src": "https://docs.n8n.io/workflows/components/nodes/",
+   "title": "3 PARTES",
+   "items": [
+    "Disparador: lo que la inicia",
+    "Acción: lo que hace",
+    "Revisión: lo que pasó"
+   ],
+   "sub": "Parte 1",
+   "say": "Uno: un disparador la inicia."
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 2,
+   "src": "https://docs.n8n.io/workflows/components/nodes/",
+   "title": "3 PARTES",
+   "items": [
+    "Disparador: lo que la inicia",
+    "Acción: lo que hace",
+    "Revisión: lo que pasó"
+   ],
+   "sub": "Parte 2",
+   "say": "Dos: una acción hace el trabajo."
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "src": "https://docs.n8n.io/data/data-pinning/",
+   "layer": "expert",
+   "tone": "red",
+   "say": "Prueba primero con datos falsos, así un error no cuesta nada. Los datos fijados son solo para pruebas; en vivo se ignoran.",
+   "sub": "Un ejemplo inventado",
+   "caption": "DATOS FALSOS",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "prueba: solo filas falsas"
+     },
+     {
+      "out": "datos reales intactos ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 3,
+   "src": "https://docs.n8n.io/workflows/executions/",
+   "layer": "expert",
+   "title": "3 PARTES",
+   "items": [
+    "Disparador: lo que la inicia",
+    "Acción: lo que hace",
+    "Revisión: lo que pasó"
+   ],
+   "sub": "Parte 3",
+   "say": "Tres: una revisión dice qué se ejecutó."
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+   "layer": "expert",
+   "text": "¿ENVIAR, GASTAR, BORRAR?",
+   "sub": "Antes, pregunta a una persona",
+   "say": "¿Y enviar, gastar o borrar? Antes, pregunta a una persona."
+  },
+  {
+   "v": "recap",
+   "step": 3,
+   "src": "https://docs.n8n.io/workflows/",
+   "title": "RESUMEN",
+   "items": [
+    "Una tarea pequeña",
+    "Disparador, acción, revisión",
+    "Una persona aprueba lo riesgoso"
+   ],
+   "sub": "Resumen",
+   "say": "En resumen: una tarea pequeña, tres partes y una revisión humana."
+  },
+  {
+   "v": "next",
+   "step": 3,
+   "src": "https://docs.n8n.io/workflows/",
+   "title": "PRUEBA ESTO",
+   "hint": "Escribe una tarea aburrida en una frase",
+   "sub": "Sigue: estafas hechas con IA",
+   "say": "Entonces, esa tarea aburrida, ¿cuáles son sus tres partes? Pruébalo: escríbela en una sola frase."
+  }
+ ]
+}

@@ -1,0 +1,716 @@
+{
+ "outro": {
+  "takeaway": "Primero los hechos, después la IA, y revisa cada línea.",
+  "action": "Hoy escribe cinco hechos ciertos de un empleo.",
+  "next": "Redactor de correos con IA"
+ },
+ "lang": "es",
+ "tts": "auto",
+ "series": "IA PASO A PASO",
+ "ep": "LARGO 14",
+ "title": "Escribe tu CV con IA, con honestidad",
+ "thumb": {
+  "line1": "LA IA ME DIO UN EMPLEO",
+  "line2": "QUE NUNCA TUVE.",
+  "badge": "!",
+  "tag": "UN CV HONESTO"
+ },
+ "format": "case_study",
+ "value_types": [
+  "decision_framework",
+  "checklist",
+  "comparison_table",
+  "pitfalls",
+  "runnable_code",
+  "calculation"
+ ],
+ "native_review": false,
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Los ejemplos marcados como inventados o supuestos son ilustrativos. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://careers.unc.edu/unc-resume-guide-for-students",
+   "verified": "2026-12-06",
+   "claim": "University of North Carolina resume guide: one page standard for students, avoid tables/columns/graphics/text boxes and headers/footers, exact job-post terms woven in naturally, action verbs, quantify with real results, master resume then tailored copies, verify company names, AI may rewrite bullets and proofread but you review all suggestions for accuracy and authenticity"
+  },
+  {
+   "url": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+   "verified": "2026-12-06",
+   "claim": "UK National Careers Service CV page: clear font such as Arial or Calibri size 11 or bigger, headings and bullets, have someone else check spelling and grammar, tailor to the job advert, work history most recent first usually 2 to 3 lines using the STAR method, omit age and date of birth"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Reduce-hallucinations guide: allow I don't know, ground in direct quotes, retract claims without a supporting quote, techniques do not eliminate hallucinations so validate critical information"
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Introducción",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+     "say": "La IA acaba de darme un empleo que nunca tuve. ¿Lo enviarías? Sam Ejemplo, una persona inventada, casi lo hace. Esta es una forma honesta de escribir un CV con IA, en cinco pasos.",
+     "lines": [
+      "LA IA ME DIO UN EMPLEO",
+      "QUE NUNCA TUVE."
+     ],
+     "tag": "UN CV HONESTO CON IA"
+    },
+    {
+     "v": "compare",
+     "bad_left": true,
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "say": "Si le pides a un chatbot que escriba tu CV desde cero, puede rellenar los huecos con ficción de buen aspecto. La forma honesta es la contraria: tú pones los hechos y la IA ayuda con las palabras.",
+     "title": "DOS FORMAS DE EMPEZAR",
+     "left": {
+      "title": "La IA lo escribe",
+      "items": [
+       "Parte de cero",
+       "Rellena los huecos sola",
+       "Esperas que sea cierto"
+      ]
+     },
+     "right": {
+      "title": "Tú pones los hechos",
+      "items": [
+       "Parte de hechos reales",
+       "La IA ajusta las palabras",
+       "Tú revisas cada línea"
+      ]
+     },
+     "beats": [
+      "cero",
+      "hechos"
+     ]
+    },
+    {
+     "v": "points",
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+     "say": "Este es el plan. Reúne tus hechos reales. Pide a la IA que ajuste la redacción. Conserva solo cifras que puedas demostrar. Adapta el CV a la oferta de empleo. Y revisa el formato y la ortografía.",
+     "title": "5 PASOS",
+     "items": [
+      "Reúne hechos reales",
+      "Ajusta la redacción",
+      "Demuestra cada cifra",
+      "Adáptalo a la oferta",
+      "Revisa y corrige"
+     ],
+     "beats": [
+      "hechos reales",
+      "ajuste",
+      "demostrar",
+      "oferta"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Primero, los hechos",
+   "scenes": [
+    {
+     "v": "quote",
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+     "say": "El paso uno ocurre antes de cualquier chatbot. Anota lo que de verdad pasó. Empleos, fechas, tareas, resultados, cursos. Es tu lista maestra, y cada línea del CV debe poder rastrearse hasta ella.",
+     "tag": "PASO 1: HECHOS REALES",
+     "text": "Sin hecho, no hay línea.",
+     "beats": [
+      "de verdad pasó",
+      "lista maestra"
+     ]
+    },
+    {
+     "v": "terminal",
+     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+     "say": "Te presento a Sam Ejemplo, que solicita un puesto de auxiliar de biblioteca. Los apuntes de Sam son simples y ciertos: un voluntariado, un club de lectura los sábados y hojas de asistencia.",
+     "title": "LISTA DE HECHOS DE SAM (EJEMPLO)",
+     "nodes": [
+      "Puesto y fechas",
+      "Tareas",
+      "Pruebas guardadas"
+     ],
+     "caption": "Ejemplo inventado, fiel a Sam",
+     "beats": [
+      "voluntariado",
+      "hojas de asistencia"
+     ],
+     "term": {
+      "title": "ejemplo",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Voluntaria, biblioteca comunitaria, 2022-2024"
+       },
+       {
+        "out": "Dirigí un club de lectura los sábados"
+       },
+       {
+        "out": "Hojas de asistencia: 12 niños en marzo, 20 en junio"
+       }
+      ]
+     }
+    },
+    {
+     "v": "points",
+     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+     "say": "¿Qué va en la lista? Empleador, cargo y fechas, de lo más reciente a lo más antiguo. Lo que hiciste. Cursos y certificados. Y dónde está la prueba.",
+     "title": "QUÉ ANOTAR",
+     "items": [
+      "Empleador, cargo, fechas",
+      "Lo que de verdad hiciste",
+      "Cursos y certificados",
+      "Dónde está la prueba"
+     ],
+     "beats": [
+      "Empleador",
+      "hiciste",
+      "certificados",
+      "prueba"
+     ]
+    },
+    {
+     "v": "stat",
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+     "say": "Un centro universitario de orientación laboral sugiere crear un currículum maestro con toda tu experiencia y luego hacer copias adaptadas a cada postulación. Tu lista de hechos funciona igual.",
+     "value": "1 MAESTRO",
+     "label": "lista de hechos, y luego copias adaptadas",
+     "beats": [
+      "maestro",
+      "copias adaptadas"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ajustar las palabras",
+   "scenes": [
+    {
+     "v": "quote",
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+     "say": "Paso dos: ahora pide ayuda a la IA, con un trabajo acotado. Ajusta mi redacción, no añadas nada. La misma guía universitaria dice que la IA puede reescribir viñetas, sugerir verbos de acción y corregir.",
+     "tag": "PASO 2: DEJA QUE LA IA AYUDE",
+     "text": "Ajusta. No añadas.",
+     "beats": [
+      "acotado",
+      "verbos de acción"
+     ]
+    },
+    {
+     "v": "terminal",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "say": "Un prompt para copiar. Usa solo los hechos que te doy. Reescribe cada línea más corta, empezando con un verbo fuerte. Si falta un dato, pregúntame. No añadas empleos, habilidades, títulos ni cifras.",
+     "title": "UN PROMPT PARA COPIAR",
+     "nodes": [
+      "Solo mis hechos",
+      "Verbos fuertes",
+      "Pregunta, nunca añadas"
+     ],
+     "caption": "Cópialo tal cual",
+     "beats": [
+      "solo los hechos",
+      "pregúntame"
+     ],
+     "term": {
+      "title": "ilustración",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Usa solo los hechos que te doy."
+       },
+       {
+        "out": "Acorta cada línea. Empieza con un verbo."
+       },
+       {
+        "out": "¿Falta un dato? Pregunta. No añadas empleos,"
+       },
+       {
+        "out": "habilidades, títulos ni cifras."
+       }
+      ]
+     }
+    },
+    {
+     "v": "compare",
+     "bad_left": true,
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+     "say": "Antes y después. El borrador de Sam decía: encargada del club de lectura. La IA lo ajustó a: dirigí un club de lectura de sábados para niños del barrio. La guía recomienda evitar frases vagas.",
+     "title": "ANTES Y DESPUÉS",
+     "left": {
+      "title": "Antes",
+      "items": [
+       "Encargada del club",
+       "Frase vaga",
+       "Sin verbo de acción"
+      ]
+     },
+     "right": {
+      "title": "Después",
+      "items": [
+       "Dirigí un club de sábados",
+       "Empieza con un verbo",
+       "Mismo hecho, más claro"
+      ]
+     },
+     "beats": [
+      "encargada del club",
+      "dirigí un club"
+     ]
+    },
+    {
+     "v": "flow",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "say": "Pega tus hechos. Lee el borrador más ajustado. Luego compáralo con tu lista, línea por línea. Lo que no esté en tu lista se borra, aunque suene genial.",
+     "title": "EL CICLO SEGURO",
+     "nodes": [
+      "Pega tus hechos",
+      "Lee el borrador",
+      "Compara con la lista"
+     ],
+     "caption": "Borra lo que no esté en la lista",
+     "beats": [
+      "Pega",
+      "compáralo"
+     ]
+    },
+    {
+     "v": "stat",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "say": "Aun con un buen prompt, la IA puede fallar. La guía de Anthropic dice que sus técnicas reducen las alucinaciones pero no las eliminan, así que siempre hay que validar la información crítica. Un CV es crítico, porque lleva tu nombre.",
+     "value": "VALIDA",
+     "label": "la información crítica, siempre",
+     "beats": [
+      "fallar",
+      "lleva tu nombre"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Cifras que puedas demostrar",
+   "scenes": [
+    {
+     "v": "quote",
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+     "say": "Paso tres: las cifras. Un número vuelve concreta una línea. Una guía universitaria da este ejemplo: aumentó la asistencia un 30 por ciento. Pero usa solo un número que puedas mostrar. ¿No tienes fuente? Déjalo fuera.",
+     "tag": "PASO 3: CIFRAS DEMOSTRABLES",
+     "text": "Un número necesita prueba.",
+     "beats": [
+      "concreta",
+      "déjalo fuera"
+     ]
+    },
+    {
+     "v": "compare",
+     "bad_left": false,
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+     "say": "Sam tiene hojas de asistencia: doce niños en marzo, veinte en junio. Esa cifra se puede demostrar. Ahora mira lo que inventó la IA: un equipo de diez y un presupuesto de cinco mil dólares. Sam nunca tuvo ninguno de los dos.",
+     "title": "DEMOSTRABLE O INVENTADO",
+     "left": {
+      "title": "Sam puede demostrar",
+      "items": [
+       "12 niños en marzo",
+       "20 en junio",
+       "Hojas de asistencia"
+      ]
+     },
+     "right": {
+      "title": "La IA inventó",
+      "items": [
+       "Un equipo de 10",
+       "Un presupuesto de 5000 dólares",
+       "Sin prueba alguna"
+      ]
+     },
+     "beats": [
+      "hojas de asistencia",
+      "inventó"
+     ]
+    },
+    {
+     "v": "terminal",
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+     "say": "Esta es la viñeta honesta, hecha con las hojas. Aumenté de 12 a 20 los niños de un club de lectura de sábados en tres meses, con registro en hojas de asistencia. Son ocho niños más.",
+     "title": "LA VIÑETA HONESTA",
+     "nodes": [
+      "Verbo",
+      "Resultado real",
+      "Prueba"
+     ],
+     "caption": "Línea de ejemplo, todo demostrable",
+     "beats": [
+      "viñeta honesta",
+      "hojas de asistencia"
+     ],
+     "term": {
+      "title": "ejemplo",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Aumenté de 12 a 20 los niños de un club"
+       },
+       {
+        "out": "de lectura de sábados en 3 meses,"
+       },
+       {
+        "out": "con registro en hojas de asistencia."
+       },
+       {
+        "out": "Comprobación: 20 - 12 = 8 niños más"
+       }
+      ]
+     }
+    },
+    {
+     "v": "points",
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+     "say": "No todos los empleos tienen cifras, y no pasa nada. Usa lo que sea cierto: con qué frecuencia, a cuántas personas, qué herramientas, cuánto tiempo.",
+     "title": "¿SIN CIFRA? USA ESTO",
+     "items": [
+      "Con qué frecuencia",
+      "A cuántas personas",
+      "Qué herramientas",
+      "Cuánto tiempo"
+     ],
+     "beats": [
+      "frecuencia",
+      "herramientas"
+     ]
+    },
+    {
+     "v": "stat",
+     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+     "say": "El Servicio Nacional de Carreras del Reino Unido dice que cada empleo suele ocupar de dos a tres líneas, con el método STAR. Las entradas breves dejan menos espacio para relleno.",
+     "value": "2-3 LÍNEAS",
+     "label": "suelen bastar para cada empleo",
+     "beats": [
+      "dos a tres",
+      "relleno"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Adáptalo a la oferta",
+   "scenes": [
+    {
+     "v": "quote",
+     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+     "say": "Paso cuatro: adapta. Lee la oferta de empleo. El Servicio Nacional de Carreras del Reino Unido dice que ajustes tu CV al puesto y a la empresa, y que destaques las habilidades que tienes y que el empleador pide.",
+     "tag": "PASO 4: ADAPTA",
+     "text": "Sus palabras, tus hechos.",
+     "beats": [
+      "oferta",
+      "destaques"
+     ]
+    },
+    {
+     "v": "flow",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "say": "Dale a la IA la oferta y tu lista de hechos juntas, y hazle una sola pregunta: ¿cuáles de mis hechos reales encajan con esta oferta? Debe elegir y reordenar, no inventar. Las habilidades que no tienes se quedan fuera.",
+     "title": "ADAPTA CON SEGURIDAD",
+     "nodes": [
+      "La oferta y los hechos",
+      "¿Qué hechos encajan?",
+      "Reordena, nunca inventes"
+     ],
+     "caption": "Las habilidades que no tienes se quedan fuera",
+     "beats": [
+      "oferta",
+      "reordenar"
+     ]
+    },
+    {
+     "v": "compare",
+     "bad_left": false,
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+     "say": "Usar las palabras de la oferta es inteligente, con límites. La guía universitaria dice que uses los términos exactos del anuncio y los integres con naturalidad, en vez de rellenar con ellos.",
+     "title": "PALABRAS CLAVE: CÓMO USARLAS",
+     "left": {
+      "title": "Con naturalidad",
+      "items": [
+       "Usa las palabras de la oferta",
+       "Solo donde sea cierto",
+       "Dentro de viñetas reales"
+      ]
+     },
+     "right": {
+      "title": "Relleno",
+      "items": [
+       "Pegar todas las palabras clave",
+       "Añadir habilidades que no tienes",
+       "Largas listas de palabras"
+      ]
+     },
+     "beats": [
+      "términos exactos",
+      "rellenar"
+     ]
+    },
+    {
+     "v": "points",
+     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+     "say": "La oferta a la que aspira Sam pide tres cosas: atender a los visitantes, organizar eventos y manejar el ordenador a nivel básico. Sam comprueba cada una con su lista. Visitantes, sí. Eventos, sí, el club de lectura. Informática, solo básica, así que Sam escribe básica.",
+     "title": "REVISIÓN DE SAM A LA OFERTA (EJEMPLO)",
+     "items": [
+      "Atender visitantes: sí",
+      "Organizar eventos: sí",
+      "Informática: solo básica",
+      "No afirma nada de más"
+     ],
+     "beats": [
+      "visitantes",
+      "eventos",
+      "básica"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Formato y revisión",
+   "scenes": [
+    {
+     "v": "stat",
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+     "say": "Para estudiantes, una guía universitaria de Estados Unidos dice que una página es lo habitual, y dos solo con amplia experiencia relevante. Las normas varían según el país y el sector; consulta una guía local.",
+     "value": "1 PÁGINA",
+     "label": "lo habitual para estudiantes de EE. UU.; revisa lo tuyo",
+     "beats": [
+      "una página",
+      "varían"
+     ]
+    },
+    {
+     "v": "points",
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+     "say": "La misma guía dice que evites tablas, columnas, gráficos y cuadros de texto. Usa encabezados sencillos como Experiencia y Formación. No pongas contenido en encabezados ni pies de página, porque el software puede no leerlos.",
+     "title": "DISEÑO SEGURO",
+     "items": [
+      "Sin tablas ni columnas",
+      "Encabezados de sección sencillos",
+      "Nada en los encabezados",
+      "Word o un PDF simple"
+     ],
+     "beats": [
+      "tablas",
+      "encabezados",
+      "pies de página"
+     ]
+    },
+    {
+     "v": "compare",
+     "bad_left": false,
+     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+     "say": "El servicio del Reino Unido añade reglas de legibilidad. Usa una fuente clara como Arial o Calibri, de tamaño 11 o más, con un solo estilo, con encabezados y viñetas. Los empleadores deciden rápido.",
+     "title": "¿SE LEE DE UN VISTAZO?",
+     "left": {
+      "title": "Se lee fácil",
+      "items": [
+       "Arial o Calibri, 11 o más",
+       "Encabezados y viñetas",
+       "Un solo estilo"
+      ]
+     },
+     "right": {
+      "title": "Cuesta leerlo",
+      "items": [
+       "Fuentes diminutas y floridas",
+       "Muros de texto",
+       "Estilos mezclados"
+      ]
+     },
+     "beats": [
+      "fuente clara",
+      "rápido"
+     ]
+    },
+    {
+     "v": "quote",
+     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+     "say": "Paso cinco: corrige. La IA puede corregir, pero en nombres y fechas un cambio pequeño puede colarse. Lee cada nombre, fecha y cifra contra tu lista. El servicio del Reino Unido añade que otra persona lo lea.",
+     "tag": "PASO 5: CORRIGE",
+     "text": "Revisa cada nombre y cada fecha.",
+     "beats": [
+      "nombres y fechas",
+      "otra persona"
+     ]
+    },
+    {
+     "v": "terminal",
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+     "say": "Última pasada. Nombres de empleadores bien escritos. Fechas iguales a las de tu lista. Cifras iguales a tus pruebas. Datos de contacto que funcionen. Y nada que no puedas explicar en una entrevista.",
+     "title": "LA PASADA FINAL",
+     "nodes": [
+      "Nombres",
+      "Fechas",
+      "Cifras"
+     ],
+     "caption": "Marca cada punto antes de enviar",
+     "beats": [
+      "bien escritos",
+      "explicar"
+     ],
+     "term": {
+      "title": "lista de control",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Nombres bien escritos"
+       },
+       {
+        "out": "Fechas iguales a mi lista"
+       },
+       {
+        "out": "Cifras iguales a mis pruebas"
+       },
+       {
+        "out": "Puedo explicar cada línea"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Más a fondo",
+   "scenes": [
+    {
+     "v": "title",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "say": "Ahora, una revisión práctica. El borrador de la IA para Sam trajo tres líneas que no están en la lista de hechos. Todo esto es una ilustración inventada.",
+     "lines": [
+      "UNA REVISIÓN",
+      "PRÁCTICA"
+     ],
+     "tag": "UN BORRADOR DE EJEMPLO",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "bad_left": true,
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "say": "Borrador contra lista. El borrador dice: lideré un equipo de diez, gestioné un presupuesto de cinco mil dólares, dominio de Python. La lista de Sam dice: voluntaria, dirigí un club de lectura, informática básica. Fallan tres líneas, así que salen tres líneas.",
+     "title": "BORRADOR VS LISTA DE HECHOS",
+     "left": {
+      "title": "Borrador de IA (ejemplo)",
+      "items": [
+       "Lideré un equipo de 10",
+       "Gestioné 5000 dólares",
+       "Dominio de Python"
+      ]
+     },
+     "right": {
+      "title": "Lista de hechos de Sam",
+      "items": [
+       "Voluntaria, sin equipo",
+       "Sin gestionar presupuesto",
+       "Informática básica"
+      ]
+     },
+     "beats": [
+      "tres líneas",
+      "lista de Sam"
+     ],
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "say": "¿Por qué ocurre? La guía de Anthropic dice que los modelos pueden escribir texto incorrecto o incoherente con tu contexto. Sus remedios sirven también para un CV: permite un no lo sé, pide una cita que lo respalde y retira lo que no la tenga.",
+     "title": "LA SOLUCIÓN",
+     "nodes": [
+      "Permite el no lo sé",
+      "Cita tu lista",
+      "Retira el resto"
+     ],
+     "caption": "Sin hecho en la lista, no hay línea",
+     "beats": [
+      "incorrecto",
+      "retira"
+     ],
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+     "say": "Los formatos cambian según el país. La página del Reino Unido dice que no se incluyan la edad ni la fecha de nacimiento, e incluso las palabras CV y currículum cambian de un lugar a otro. Consulta un centro de orientación laboral o una página oficial de tu país.",
+     "title": "LOS FORMATOS CAMBIAN",
+     "items": [
+      "Consulta la guía de tu país",
+      "Página del Reino Unido: sin edad ni fecha de nacimiento",
+      "CV o currículum: el nombre varía",
+      "Pregunta a un centro de orientación"
+     ],
+     "beats": [
+      "país",
+      "edad",
+      "centro de orientación"
+     ],
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+     "say": "No encontramos una fuente sobre cuántos empleadores usan programas de filtrado, así que no damos ninguna cifra. Un CV limpio no promete una entrevista. La IA ayuda, tú firmas la hoja, y también debería revisarlo una persona.",
+     "tag": "MÁS LÍMITES",
+     "text": "La IA ayuda. Tú firmas.",
+     "beats": [
+      "programas de filtrado",
+      "tú firmas"
+     ],
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Resumen",
+   "scenes": [
+    {
+     "v": "points",
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+     "say": "Repasemos. Reúne primero los hechos reales. Pide a la IA que ajuste, no que añada. Conserva solo cifras que puedas demostrar. Adapta el CV a la oferta. Revisa el formato, los nombres y las fechas.",
+     "title": "RESUMEN",
+     "items": [
+      "Reúne hechos reales",
+      "Ajusta, nunca añadas",
+      "Demuestra cada cifra",
+      "Adáptalo a la oferta",
+      "Revisa nombres y fechas"
+     ],
+     "beats": [
+      "hechos reales",
+      "demostrar",
+      "nombres"
+     ]
+    },
+    {
+     "v": "flow",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "say": "Recuerda el ciclo. Entran los hechos, salen palabras más ajustadas y luego comparas con tu lista. Lo que no esté en la lista se quita.",
+     "title": "EL CICLO",
+     "nodes": [
+      "Entran los hechos",
+      "Salen las palabras",
+      "Compara y borra"
+     ],
+     "caption": "Primero los hechos, después la IA",
+     "beats": [
+      "Entran los hechos",
+      "comparas"
+     ]
+    },
+    {
+     "v": "quote",
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+     "say": "Entonces, ¿enviarías un CV con un empleo que nunca tuviste? Primero los hechos, después la IA, y tú revisas cada línea. Pruébalo hoy con un empleo de tus propios apuntes.",
+     "tag": "PRUÉBALO HOY",
+     "text": "¿Un empleo que nunca tuve? No va en mi CV.",
+     "beats": [
+      "nunca tuviste",
+      "cada línea"
+     ]
+    }
+   ]
+  }
+ ]
+}

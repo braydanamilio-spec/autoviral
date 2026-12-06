@@ -1,0 +1,705 @@
+{
+ "outro": {
+  "takeaway": "Pregunta primero, pide con claridad, revisa y comparte con cuidado.",
+  "action": "Escribe tu frase de apertura para la próxima reunión.",
+  "next": "Cómo elegir el modelo de IA adecuado"
+ },
+ "lang": "es",
+ "tts": "auto",
+ "series": "IA PASO A PASO",
+ "ep": "LARGO 14",
+ "title": "Notas de reunión con IA: pregunta, pide, revisa, comparte",
+ "thumb": {
+  "line1": "LA IA ESTÁ ESCUCHANDO:",
+  "line2": "¿PREGUNTASTE?",
+  "badge": "?",
+  "tag": "NOTAS DE REUNIÓN"
+ },
+ "format": "explainer",
+ "value_types": [
+  "decision_framework",
+  "checklist",
+  "comparison_table",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "native_review": false,
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Los ejemplos marcados como inventados o supuestos son ilustrativos. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://www.law.cornell.edu/uscode/text/18/2511",
+   "verified": "2026-12-06",
+   "claim": "US federal law 18 U.S.C. 2511(2)(d): interception is not unlawful if the person is a party or has prior consent of one party, unless done for a criminal or tortious purpose"
+  },
+  {
+   "url": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+   "verified": "2026-12-06",
+   "claim": "Reporters Committee recording guide: federal law needs consent of at least one party; about 11 states primarily require all-party consent; calls across states, assume the stricter law; courts disagree on which law governs"
+  },
+  {
+   "url": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+   "verified": "2026-12-06",
+   "claim": "State of Georgia guidance for state organizations: generative AI tools for regular use need prior authorization, AI note-taking tools prohibited in state video meetings, recordings and transcripts become public records with retention rules, AI only supplements human judgment"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "Prompting best practices: colleague test with little context, long documents at the top, separate tags per part, quote first"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Reduce-hallucinations guide: allow I don't know, direct quotes, retract unsupported claims, run several times and compare, still validate critical information"
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Introducción",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "src": "https://www.law.cornell.edu/uscode/text/18/2511",
+     "say": "¿Quién aceptó que la IA escuche? Nunca lo des por hecho. Las notas de reunión con IA ayudan mucho, pero solo si preguntas primero, escribes un prompt claro y revisas el resultado. Esta es la rutina de cuatro pasos.",
+     "lines": [
+      "¿QUIÉN ACEPTÓ",
+      "QUE LA IA ESCUCHE?"
+     ],
+     "tag": "NOTAS DE REUNIÓN CON IA"
+    },
+    {
+     "v": "compare",
+     "bad_left": true,
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "say": "Esto es lo que hace casi todo el mundo: pulsar grabar, esperar lo mejor y reenviar lo que escribió la IA. Un hábito mejor es tratar las notas como un borrador que necesita permiso antes y revisión después.",
+     "title": "DOS HÁBITOS",
+     "left": {
+      "title": "Grabar y esperar",
+      "items": [
+       "Pulsar grabar",
+       "Esperar que esté bien",
+       "Reenviar las notas"
+      ]
+     },
+     "right": {
+      "title": "Preguntar y revisar",
+      "items": [
+       "Preguntar primero",
+       "Tratarlas como borrador",
+       "Revisar y luego enviar"
+      ]
+     },
+     "beats": [
+      "pulsar grabar",
+      "borrador"
+     ]
+    },
+    {
+     "v": "points",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "say": "La rutina tiene cuatro pasos. Pregunta a todos antes de que la IA escuche. Pon en el prompt la agenda, las decisiones, los responsables y los plazos. Revisa nombres y cifras con la transcripción. Y comparte solo lo que los asistentes aceptaron.",
+     "title": "4 PASOS",
+     "items": [
+      "Pregunta primero a todos",
+      "Pide con los detalles",
+      "Revisa la transcripción",
+      "Comparte solo lo acordado"
+     ],
+     "beats": [
+      "agenda",
+      "transcripción",
+      "comparte"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Pregunta primero",
+   "scenes": [
+    {
+     "v": "quote",
+     "src": "https://www.law.cornell.edu/uscode/text/18/2511",
+     "say": "Paso uno: pregunta antes de que la IA escuche. Avisa que se va a grabar y transcribir, y para qué. Luego espera una respuesta. El silencio en una reunión concurrida no es un sí claro.",
+     "tag": "PASO 1: PREGUNTA PRIMERO",
+     "text": "Avísales. Y espera un sí.",
+     "beats": [
+      "grabar",
+      "espera"
+     ]
+    },
+    {
+     "v": "stat",
+     "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+     "say": "¿Por qué importa? En Estados Unidos, la ley federal exige el consentimiento de al menos una de las partes. Pero según una guía de libertad de prensa, unos 11 estados exigen principalmente que todas las partes estén de acuerdo.",
+     "value": "UNOS 11",
+     "label": "estados de EE. UU. que casi siempre exigen el permiso de todos",
+     "beats": [
+      "ley federal",
+      "11 estados"
+     ]
+    },
+    {
+     "v": "flow",
+     "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+     "say": "Las reuniones cruzan fronteras. Hay quien se conecta desde otros estados y otros países. Una guía legal aconseja que, ante la duda, se asuma la regla más estricta, y hasta los tribunales discrepan sobre qué ley rige en cada caso.",
+     "title": "LAS LEYES CAMBIAN SEGÚN EL LUGAR",
+     "nodes": [
+      "Se conecta gente de muchos lugares",
+      "Las reglas pueden diferir",
+      "Sigue la más estricta"
+     ],
+     "caption": "Las leyes cambian según el lugar. No es asesoría legal",
+     "beats": [
+      "estados",
+      "estricta"
+     ]
+    },
+    {
+     "v": "compare",
+     "bad_left": true,
+     "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+     "say": "Compara dos aperturas. Activar la IA sin decir nada deja a la gente adivinando. Una línea breve en la invitación y otra al empezar permiten que cada quien diga sí o no.",
+     "title": "DOS APERTURAS",
+     "left": {
+      "title": "Inicio en silencio",
+      "items": [
+       "La IA entra sin avisar",
+       "Nadie lo sabe",
+       "Alguno se entera después"
+      ]
+     },
+     "right": {
+      "title": "Inicio claro",
+      "items": [
+       "Una línea en la invitación",
+       "Dilo en voz alta",
+       "Invita a objetar"
+      ]
+     },
+     "beats": [
+      "adivinando",
+      "invitación"
+     ]
+    },
+    {
+     "v": "terminal",
+     "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+     "say": "Esta es una frase que puedes decir. Hoy quisiera usar una IA para tomar notas. Grabará y transcribirá la reunión, y compartiré las notas con ustedes. ¿Alguien se opone?",
+     "title": "UNA FRASE DE EJEMPLO",
+     "nodes": [
+      "Di que la IA está activa",
+      "Di qué graba",
+      "Pregunta si alguien se opone"
+     ],
+     "caption": "La redacción es sugerencia nuestra",
+     "beats": [
+      "opone",
+      "transcribirá"
+     ],
+     "term": {
+      "title": "ilustración",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Hoy quisiera usar una IA para tomar notas."
+       },
+       {
+        "out": "Grabará y transcribirá la reunión."
+       },
+       {
+        "out": "Compartiré las notas. ¿Alguien se opone?"
+       }
+      ]
+     }
+    },
+    {
+     "v": "points",
+     "src": "https://www.law.cornell.edu/uscode/text/18/2511",
+     "say": "Si alguien dice que no, respétalo. Apaga la herramienta y toma notas a mano. No presiones a la persona. Si una regla exige que todos estén de acuerdo, un solo no termina la grabación. Ante la duda, consulta con el área legal o de recursos humanos.",
+     "title": "SI ALGUIEN DICE QUE NO",
+     "items": [
+      "Detén la grabación",
+      "Toma notas a mano",
+      "No presiones a nadie",
+      "¿Dudas? Consulta a legal o RR. HH."
+     ],
+     "beats": [
+      "no",
+      "mano",
+      "legal"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Escribe el prompt",
+   "scenes": [
+    {
+     "v": "quote",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "say": "Paso dos: escribe el prompt. Las notas valen lo que vale lo que pides. La guía de Anthropic propone una prueba: enséñale tu prompt a un colega que tenga poco contexto. Si se confundiría, la IA también.",
+     "tag": "PASO 2: EL PROMPT",
+     "text": "¿Lo entendería un colega nuevo?",
+     "beats": [
+      "colega",
+      "confundiría"
+     ]
+    },
+    {
+     "v": "points",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "say": "Incluye cuatro cosas. La agenda, para nombrar los temas. Las decisiones, lo que se acordó. Los responsables, quién hace qué. Y los plazos, para cuándo.",
+     "title": "QUÉ INCLUIR",
+     "items": [
+      "Agenda: los temas",
+      "Decisiones: lo acordado",
+      "Responsables: quién hace qué",
+      "Plazos: para cuándo"
+     ],
+     "beats": [
+      "agenda",
+      "plazos"
+     ]
+    },
+    {
+     "v": "terminal",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "say": "Este es un prompt para copiar. Primero la agenda. Luego pide las decisiones y después las tareas, con responsable y fecha. Pídele que cite la línea que lo respalda. Y que escriba no se dijo cuando nadie lo mencionó.",
+     "title": "UN PROMPT PARA COPIAR",
+     "nodes": [
+      "Primero la agenda",
+      "Tareas con responsable y fecha",
+      "No se dijo"
+     ],
+     "caption": "Cópialo y luego ajústalo",
+     "beats": [
+      "no se dijo",
+      "cite"
+     ],
+     "term": {
+      "title": "ilustración",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Agenda: presupuesto, fecha de lanzamiento, contrataciones."
+       },
+       {
+        "out": "Lista: 1) decisiones 2) tareas con responsable y plazo."
+       },
+       {
+        "out": "Cita la línea que respalda cada punto."
+       },
+       {
+        "out": "Si no se dijo el responsable o la fecha, escribe: no se dijo."
+       }
+      ]
+     }
+    },
+    {
+     "v": "flow",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "say": "La estructura también ayuda. Pon la transcripción al principio del prompt y tu pregunta debajo. Envuelve cada parte en su propia etiqueta, para que la IA no confunda la transcripción con tus instrucciones.",
+     "title": "ESTRUCTURA DEL PROMPT",
+     "nodes": [
+      "Transcripción en etiquetas, arriba",
+      "Agenda y reglas debajo",
+      "La pregunta al final"
+     ],
+     "caption": "Una etiqueta por parte",
+     "beats": [
+      "principio",
+      "propia etiqueta"
+     ]
+    },
+    {
+     "v": "compare",
+     "bad_left": true,
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "say": "Compara una petición vaga con una clara. Resume esta reunión da un resumen difuso. Un prompt claro nombra la agenda, el formato y la regla para lo que falte.",
+     "title": "VAGO O CLARO",
+     "left": {
+      "title": "Petición vaga",
+      "items": [
+       "Resume esto",
+       "Sin agenda",
+       "Adivina los huecos"
+      ]
+     },
+     "right": {
+      "title": "Petición clara",
+      "items": [
+       "Agenda indicada",
+       "Formato pedido",
+       "Huecos: no se dijo"
+      ]
+     },
+     "beats": [
+      "vaga",
+      "formato"
+     ]
+    },
+    {
+     "v": "quote",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "say": "Dale permiso de decir que no lo sabe. La guía de Anthropic dice que permitir un no lo sé puede reducir drásticamente la información falsa. Así, un plazo que falta debe decir no se dijo, no una suposición.",
+     "tag": "PERMITE NO SE DIJO",
+     "text": "¿Falta algo? Escribe: no se dijo.",
+     "beats": [
+      "permiso",
+      "suposición"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Revisa",
+   "scenes": [
+    {
+     "v": "quote",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "say": "Paso tres: revisa las notas con la transcripción. La IA puede oír mal un nombre, mover una fecha o asignar una tarea a la persona equivocada.",
+     "tag": "PASO 3: REVISA",
+     "text": "Mismo nombre. Misma cifra. Misma fecha.",
+     "beats": [
+      "nombre",
+      "persona equivocada"
+     ]
+    },
+    {
+     "v": "compare",
+     "bad_left": true,
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "say": "Un ejemplo inventado. Las notas dicen que Marta se encarga del informe, para el viernes, y que el presupuesto está aprobado. La transcripción dice Marta Elena, sin fecha, y que el presupuesto solo se discutió. Tres errores pequeños.",
+     "title": "ILUSTRACIÓN INVENTADA",
+     "left": {
+      "title": "Las notas dicen",
+      "items": [
+       "Marta se encarga",
+       "Para el viernes",
+       "Presupuesto aprobado"
+      ]
+     },
+     "right": {
+      "title": "La transcripción dice",
+      "items": [
+       "Marta Elena se encarga",
+       "No se dio fecha",
+       "Presupuesto solo discutido"
+      ]
+     },
+     "beats": [
+      "Marta Elena",
+      "viernes"
+     ]
+    },
+    {
+     "v": "flow",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "say": "Para cada tarea, busca en la transcripción la línea que la respalda. ¿La encontraste? Consérvala. ¿No? Corrígela o bórrala. La guía de Anthropic describe la misma idea: busca una cita que lo respalde, o retira la afirmación.",
+     "title": "CÓMO REVISAR",
+     "nodes": [
+      "Elige una tarea",
+      "Búscala en la transcripción",
+      "¿Está? Se queda. ¿No? Corrige o borra"
+     ],
+     "caption": "Sin línea que la respalde, no hay tarea",
+     "beats": [
+      "busca",
+      "retira"
+     ]
+    },
+    {
+     "v": "terminal",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "say": "Puedes pedirle ayuda a la IA. Pega las notas, pídele que cite la línea de la transcripción de cada tarea y que marque las que no encuentre. Aun así, abre tú esas líneas.",
+     "title": "DEJA QUE LA IA AYUDE A REVISAR",
+     "nodes": [
+      "Cita cada línea",
+      "Marca los huecos",
+      "Ábrelas tú"
+     ],
+     "caption": "La IA ayuda, tú decides",
+     "beats": [
+      "cite",
+      "marque"
+     ],
+     "term": {
+      "title": "ilustración",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Para cada tarea, cita la línea de la transcripción."
+       },
+       {
+        "out": "Marca las tareas para las que no encuentres línea."
+       }
+      ]
+     }
+    },
+    {
+     "v": "points",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "say": "Dedica el tiempo de revisión a donde los errores duelen. Nombres de personas y empresas. Cifras y montos. Fechas y plazos. Y quién es responsable de cada tarea.",
+     "title": "QUÉ REVISAR",
+     "items": [
+      "Nombres de personas y empresas",
+      "Cifras y montos",
+      "Fechas y plazos",
+      "Quién se encarga de cada tarea"
+     ],
+     "beats": [
+      "Nombres",
+      "montos",
+      "plazos"
+     ]
+    },
+    {
+     "v": "stat",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "say": "Ni el mejor prompt elimina el riesgo. La guía de Anthropic dice que estas técnicas reducen mucho las alucinaciones pero no las eliminan, así que siempre hay que validar la información crítica.",
+     "value": "VALIDA",
+     "label": "la información crítica, aun con un buen prompt",
+     "beats": [
+      "riesgo",
+      "eliminan"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Comparte",
+   "scenes": [
+    {
+     "v": "quote",
+     "src": "https://www.law.cornell.edu/uscode/text/18/2511",
+     "say": "Paso cuatro: comparte solo lo que los asistentes aceptaron. Dijeron que sí a las notas, no a todo lo que dijeron. Un chiste, un dato de salud o una charla aparte quizá no deban ir en el resumen.",
+     "tag": "PASO 4: COMPARTE",
+     "text": "Solo lo acordado. No todo lo dicho.",
+     "beats": [
+      "aceptaron",
+      "salud"
+     ]
+    },
+    {
+     "v": "points",
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+     "say": "Antes de enviar, lee el borrador buscando cuatro cosas. Algo dicho fuera de actas. Datos personales de alguien. Algo que un cliente o socio te contó en confianza. Y cualquier punto marcado como no se dijo.",
+     "title": "LEE ANTES DE ENVIAR",
+     "items": [
+      "Lo dicho fuera de actas",
+      "Datos personales",
+      "Lo contado en confianza",
+      "Puntos marcados no se dijo"
+     ],
+     "beats": [
+      "cuatro cosas",
+      "confianza"
+     ]
+    },
+    {
+     "v": "compare",
+     "bad_left": true,
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "say": "Compara lo que sale. La transcripción completa lo guarda todo, con charlas aparte y errores. El resumen revisado contiene decisiones, responsables y plazos, que el grupo aceptó compartir.",
+     "title": "LO QUE SALE",
+     "left": {
+      "title": "Transcripción completa",
+      "items": [
+       "Con charlas aparte",
+       "Errores sin corregir",
+       "Nombres de todos"
+      ]
+     },
+     "right": {
+      "title": "Resumen revisado",
+      "items": [
+       "Solo decisiones",
+       "Responsables y fechas",
+       "Revisado por una persona"
+      ]
+     },
+     "beats": [
+      "charlas aparte",
+      "resumen"
+     ]
+    },
+    {
+     "v": "flow",
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+     "say": "Un envío seguro. Redacta las notas. Revísalas con la transcripción. Pide a los asistentes que confirmen lo delicado. Y envía solo a los asistentes.",
+     "title": "ENVÍO SEGURO",
+     "nodes": [
+      "Redacta y revisa",
+      "Confirma lo delicado",
+      "Envía solo a los asistentes"
+     ],
+     "caption": "A quien corresponde, lo que corresponde",
+     "beats": [
+      "confirmen",
+      "asistentes"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Más a fondo",
+   "scenes": [
+    {
+     "v": "title",
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+     "say": "Ahora, el nivel experto, para reuniones de trabajo. Dos preguntas más: ¿tu centro de trabajo aprobó esta herramienta? ¿Y qué pasa con la grabación después?",
+     "lines": [
+      "REUNIONES DE TRABAJO",
+      "MÁS A FONDO"
+     ],
+     "tag": "NIVEL EXPERTO",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "bad_left": true,
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+     "say": "Muchos lugares de trabajo lo regulan. La guía del estado de Georgia exige autorización previa para las herramientas de IA generativa de uso habitual, y dice que su uso sin autorización está estrictamente prohibido. Incluso prohíbe las herramientas de notas con IA en sus videorreuniones estatales. Es el ejemplo de un gobierno, no una regla válida en todas partes.",
+     "title": "APROBADA O NO",
+     "left": {
+      "title": "Herramienta aprobada",
+      "items": [
+       "El trabajo la permitió",
+       "Se conocen las reglas",
+       "Se revisaron los datos"
+      ]
+     },
+     "right": {
+      "title": "Herramienta sin aprobar",
+      "items": [
+       "Nadie la revisó",
+       "Reglas desconocidas",
+       "No para charlas confidenciales"
+      ]
+     },
+     "beats": [
+      "Georgia",
+      "prohibido"
+     ],
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+     "say": "Por eso, no uses en herramientas sin aprobar las reuniones confidenciales. Eso incluye asuntos legales, de personal, secretos de clientes y planes sin anunciar. Ante la duda, consulta primero con tu equipo de TI o de seguridad.",
+     "title": "REUNIONES CONFIDENCIALES",
+     "items": [
+      "Asuntos legales y de personal",
+      "Secretos de clientes",
+      "Planes sin anunciar",
+      "¿Dudas? Pregunta a TI o seguridad"
+     ],
+     "beats": [
+      "confidenciales",
+      "seguridad"
+     ],
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+     "say": "Las grabaciones también pueden volverse registros. La guía de Georgia indica a las organizaciones estatales que, una vez creadas, las grabaciones y transcripciones de reuniones pasan a ser registros públicos y quedan sujetas a normas de conservación.",
+     "value": "REGISTROS",
+     "label": "grabaciones y transcripciones que quizá haya que conservar por norma",
+     "beats": [
+      "registros públicos",
+      "conservación"
+     ],
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+     "say": "Preguntas para cualquier herramienta. ¿Dónde se guarda el audio? ¿Por cuánto tiempo? ¿Se usa para entrenar un modelo? ¿Y puedes borrarlo?",
+     "title": "PREGUNTA SOBRE CUALQUIER HERRAMIENTA",
+     "nodes": [
+      "¿Dónde se guarda?",
+      "¿Por cuánto tiempo?",
+      "¿Entrena un modelo? ¿Puedo borrarlo?"
+     ],
+     "caption": "Lee los términos antes de usarla",
+     "beats": [
+      "guarda",
+      "entrenar"
+     ],
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+     "say": "Límites honestos. Esto no es asesoría legal, y las leyes cambian según el lugar. Las reglas sobre trabajadores, salud o clientes pueden ser más estrictas. Y un resumen de IA complementa el criterio humano, no lo reemplaza.",
+     "title": "LÍMITES HONESTOS",
+     "items": [
+      "No es asesoría legal",
+      "Las leyes cambian según el lugar",
+      "Pueden regir reglas más estrictas",
+      "La IA complementa, no reemplaza"
+     ],
+     "beats": [
+      "asesoría legal",
+      "reemplaza"
+     ],
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Resumen",
+   "scenes": [
+    {
+     "v": "points",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "say": "Repasemos. Pregunta a todos antes de que la IA escuche. Pon en el prompt la agenda, las decisiones, los responsables y los plazos. Revisa nombres y cifras con la transcripción. Y comparte solo lo que los asistentes aceptaron.",
+     "title": "RESUMEN",
+     "items": [
+      "Pregunta primero a todos",
+      "Agenda, responsables, plazos",
+      "Revisa la transcripción",
+      "Comparte solo lo acordado"
+     ],
+     "beats": [
+      "Pregunta a todos",
+      "comparte"
+     ]
+    },
+    {
+     "v": "flow",
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+     "say": "Piénsalo como antes, durante y después. Antes: pregunta y comprueba que la herramienta esté aprobada. Durante: dilo en voz alta. Después: revisa y luego comparte.",
+     "title": "ANTES, DURANTE, DESPUÉS",
+     "nodes": [
+      "Antes: pregunta y verifica la aprobación",
+      "Durante: dilo en voz alta",
+      "Después: revisa y comparte"
+     ],
+     "caption": "Lo confidencial: solo con herramientas aprobadas",
+     "beats": [
+      "Antes",
+      "Después"
+     ]
+    },
+    {
+     "v": "points",
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+     "say": "Entonces, ¿quién aceptó que la IA escuche? Ahora la respuesta es: todos, y tú lo comprobaste. Antes de tu próxima reunión, escribe tu frase de apertura y guarda el prompt.",
+     "title": "PRUÉBALO AHORA",
+     "items": [
+      "Escribe tu frase de apertura",
+      "Guarda el prompt",
+      "Elige la herramienta que tu trabajo aprobó",
+      "Revisa las notas antes de enviar"
+     ],
+     "beats": [
+      "IA escuche",
+      "todos"
+     ]
+    }
+   ]
+  }
+ ]
+}

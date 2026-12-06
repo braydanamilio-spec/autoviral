@@ -1,0 +1,222 @@
+{
+ "outro": {
+  "takeaway": "Pregunta antes de que la IA escuche.",
+  "action": "Hoy escribe tu frase de apertura.",
+  "next": "Elegir un modelo"
+ },
+ "lang": "es",
+ "series": "IA PASO A PASO",
+ "ep": "EP 14",
+ "title": "La IA en tu reunión: ¿quién aceptó?",
+ "steps": [
+  "ESCUCHA",
+  "PREGUNTA",
+  "REVISA",
+  "COMPARTE"
+ ],
+ "format": "explainer",
+ "value_types": [
+  "runnable_code",
+  "checklist",
+  "pitfalls"
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ },
+ "voice": "Monica",
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Los ejemplos marcados como inventados o supuestos son ilustrativos. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://www.law.cornell.edu/uscode/text/18/2511",
+   "verified": "2026-12-06",
+   "claim": "US federal law 18 U.S.C. 2511(2)(d): interception is not unlawful if the person is a party or has prior consent of one party, unless done for a criminal or tortious purpose"
+  },
+  {
+   "url": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+   "verified": "2026-12-06",
+   "claim": "Reporters Committee recording guide: federal law needs consent of at least one party; about 11 states primarily require all-party consent; calls across states, assume the stricter law; courts disagree on which law governs"
+  },
+  {
+   "url": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+   "verified": "2026-12-06",
+   "claim": "State of Georgia guidance for state organizations: generative AI tools for regular use need prior authorization, AI note-taking tools prohibited in state video meetings, recordings and transcripts become public records with retention rules, AI only supplements human judgment"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "Prompting best practices: colleague test with little context, long documents at the top, separate tags per part, quote first"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Reduce-hallucinations guide: allow I don't know, direct quotes, retract unsupported claims, run several times and compare, still validate critical information"
+  }
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+   "lines": [
+    "¿QUIÉN ACEPTÓ",
+    "LAS NOTAS DE IA?"
+   ],
+   "say": "¿Quién aceptó las notas de IA? Nunca lo supongas."
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+   "word": "PREGUNTA",
+   "sub": "y luego deja que la IA escuche",
+   "say": "Pregunta antes de que la IA escuche."
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+   "tone": "yellow",
+   "say": "Dilo al empezar: hoy quisiera usar notas de IA. ¿Alguien se opone?",
+   "sub": "Frase sugerida por nosotros",
+   "caption": "DILO EN VOZ ALTA",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Hoy quisiera usar notas de IA."
+     },
+     {
+      "out": "¿Alguien se opone? ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+   "value": "UNOS 11",
+   "label": "estados de EE. UU. exigen el permiso de todos",
+   "sub": "Las leyes cambian según el lugar; no es asesoría legal",
+   "say": "En Estados Unidos, unos 11 estados exigen que todos estén de acuerdo. Las leyes cambian según el lugar."
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+   "text": "¿LA IA HABLA POR ELLOS?",
+   "sub": "No, deben decir que sí",
+   "say": "¿La IA habla por ellos? No. Ante la duda, sigue la regla más estricta."
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "src": "https://www.law.cornell.edu/uscode/text/18/2511",
+   "title": "4 PASOS",
+   "items": [
+    "Pregunta a todos primero",
+    "Pide con responsables y fechas",
+    "Revisa la transcripción",
+    "Comparte solo lo acordado"
+   ],
+   "sub": "Paso 1",
+   "say": "Uno: pregunta primero a todos."
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "title": "4 PASOS",
+   "items": [
+    "Pregunta a todos primero",
+    "Pide con responsables y fechas",
+    "Revisa la transcripción",
+    "Comparte solo lo acordado"
+   ],
+   "sub": "Paso 2",
+   "say": "Dos: indica responsables y fechas."
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert",
+   "tone": "red",
+   "say": "Tres: revisa. Un caso inventado: las notas dicen viernes, la transcripción no da fecha.",
+   "sub": "Un ejemplo inventado",
+   "caption": "FECHA ERRÓNEA",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Notas: entrega el viernes"
+     },
+     {
+      "out": "Transcripción: sin fecha ✗"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert",
+   "title": "4 PASOS",
+   "items": [
+    "Pregunta a todos primero",
+    "Pide con responsables y fechas",
+    "Revisa la transcripción",
+    "Comparte solo lo acordado"
+   ],
+   "sub": "Paso 3",
+   "say": "Tres: revisa la transcripción."
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 4,
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+   "layer": "expert",
+   "title": "4 PASOS",
+   "items": [
+    "Pregunta a todos primero",
+    "Pide con responsables y fechas",
+    "Revisa la transcripción",
+    "Comparte solo lo acordado"
+   ],
+   "sub": "Paso 4",
+   "say": "Cuatro: comparte solo lo acordado."
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+   "title": "RESUMEN",
+   "items": [
+    "Pregunta primero",
+    "Pide con claridad",
+    "Revisa",
+    "Comparte con cuidado"
+   ],
+   "sub": "Resumen",
+   "say": "En resumen: pregunta, pide, revisa y comparte."
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+   "title": "PRUEBA ESTO",
+   "hint": "Escribe tu frase para la próxima reunión",
+   "sub": "Sigue: elegir un modelo",
+   "say": "Entonces, ¿quién aceptó que la IA escuche? Pruébalo: pregunta primero en tu próxima reunión."
+  }
+ ]
+}

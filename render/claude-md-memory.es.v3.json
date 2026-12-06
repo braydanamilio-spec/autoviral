@@ -1,0 +1,201 @@
+{
+ "outro": {
+  "takeaway": "Las notas guían, los candados obligan.",
+  "action": "Hoy convierte una regla estricta en una regla de denegación.",
+  "next": "Agentes de IA"
+ },
+ "lang": "es",
+ "series": "IA PASO A PASO",
+ "ep": "EP 14",
+ "title": "La IA rompió tu regla: ¿nota o candado?",
+ "steps": [
+  "NOTA",
+  "LA REGLA",
+  "CANDADO",
+  "3 REGLAS"
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "runnable_code",
+  "analysis"
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ },
+ "voice": "Monica",
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Los ejemplos marcados como inventados o supuestos son ilustrativos. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://code.claude.com/docs/en/memory",
+   "verified": "2026-12-06",
+   "claim": "Memory docs: the instruction file is context, not enforced configuration; when to add a line (second mistake, review catch, repeated correction, new teammate); under 200 lines per file; contradicting lines may be picked arbitrarily; multi-step procedures go to skills or path-scoped rules; AGENTS.md; @ imports; project-root file survives compaction; local file kept out of git"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "verified": "2026-12-06",
+   "claim": "Best practices: write only what the AI cannot find itself; the two-question test; a short example file; zero-exception rules belong in a hook or deny rule; deny rules hold in every permission mode; rules match tool calls, not intent; keep the enforced set small, at forty most are preferences"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/hooks-guide",
+   "verified": "2026-12-06",
+   "claim": "Hooks guide: a PreToolUse hook can block edits to protected files by exiting with code 2; the AI receives the reason and adjusts"
+  }
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "src": "https://code.claude.com/docs/en/best-practices",
+   "lines": [
+    "La IA rompió la regla 1.",
+    "¿Otra vez?"
+   ],
+   "say": "La IA rompió tu regla número 1. ¿Otra vez?"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "src": "https://code.claude.com/docs/en/memory",
+   "word": "NOTA",
+   "sub": "no un candado",
+   "say": "Un archivo de memoria es una nota, no un candado."
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "src": "https://code.claude.com/docs/en/best-practices",
+   "tone": "cyan",
+   "say": "Escribes: nunca leas el archivo de secretos. La IA lo toma como un consejo.",
+   "sub": "De la página de buenas prácticas",
+   "caption": "LA REGLA",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Nunca leas .env"
+     },
+     {
+      "out": "IA: casi siempre obedece ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "src": "https://code.claude.com/docs/en/best-practices",
+   "value": "CASI",
+   "label": "siempre, no todas las veces",
+   "sub": "La página de buenas prácticas",
+   "say": "Casi siempre. Pero casi no es siempre."
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "src": "https://code.claude.com/docs/en/best-practices",
+   "text": "¿SIEMPRE?",
+   "sub": "Usa un candado",
+   "say": "¿Y si necesitas que sea siempre? Usa un candado."
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "src": "https://code.claude.com/docs/en/best-practices",
+   "title": "3 REGLAS",
+   "items": [
+    "Solo lo que no encuentra",
+    "Regla estricta: hook o deny",
+    "Menos de 200 líneas"
+   ],
+   "sub": "Regla 1",
+   "say": "Uno: escribe solo lo que la IA no puede encontrar."
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "src": "https://code.claude.com/docs/en/best-practices",
+   "title": "3 REGLAS",
+   "items": [
+    "Solo lo que no encuentra",
+    "Regla estricta: hook o deny",
+    "Menos de 200 líneas"
+   ],
+   "sub": "Regla 2",
+   "say": "Dos: una regla sin excepciones necesita un hook o una regla deny."
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "src": "https://code.claude.com/docs/en/hooks-guide",
+   "layer": "expert",
+   "tone": "red",
+   "say": "Un hook es un script. Si la ruta está protegida, termina con el código 2: bloqueado.",
+   "sub": "Abreviado de la documentación",
+   "caption": "CÓDIGO DE SALIDA 2",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "exit 2"
+     },
+     {
+      "out": "Bloqueado: .env protegido ✗"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "src": "https://code.claude.com/docs/en/memory",
+   "layer": "expert",
+   "value": "200",
+   "label": "líneas por archivo, la meta de la documentación",
+   "sub": "La documentación de memoria",
+   "say": "Tres: mantén el archivo por debajo de 200 líneas."
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "src": "https://code.claude.com/docs/en/memory",
+   "layer": "expert",
+   "title": "3 REGLAS",
+   "items": [
+    "Solo lo que no encuentra",
+    "Regla estricta: hook o deny",
+    "Menos de 200 líneas"
+   ],
+   "sub": "Regla 3",
+   "say": "Tres: menos de 200 líneas, para que cada una cuente."
+  },
+  {
+   "v": "recap",
+   "step": 3,
+   "src": "https://code.claude.com/docs/en/best-practices",
+   "title": "RESUMEN",
+   "items": [
+    "Notas para guiar",
+    "Candados para lo estricto",
+    "Mantenlo corto"
+   ],
+   "sub": "Resumen",
+   "say": "En resumen: las notas guían, los candados obligan, y todo corto."
+  },
+  {
+   "v": "next",
+   "step": 3,
+   "src": "https://code.claude.com/docs/en/best-practices",
+   "title": "PRUEBA ESTO",
+   "hint": "Convierte una regla estricta en deny",
+   "sub": "Sigue: agentes de IA",
+   "say": "¿Romperá la regla otra vez? Pon candado a las estrictas. Pruébalo con una."
+  }
+ ]
+}

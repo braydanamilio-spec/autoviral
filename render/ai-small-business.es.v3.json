@@ -1,0 +1,204 @@
+{
+ "outro": {
+  "takeaway": "La IA hace el borrador, tú revisas.",
+  "action": "Hoy prueba un trabajo seguro.",
+  "next": "IA para tiendas"
+ },
+ "lang": "es",
+ "series": "IA PASO A PASO",
+ "ep": "EP 14",
+ "title": "La IA escribió una reseña: ¿puedes publicarla?",
+ "steps": [
+  "TRAMPA",
+  "REGLA",
+  "3 USOS",
+  "RESUMEN"
+ ],
+ "format": "qa",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "checklist",
+  "analysis"
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ },
+ "voice": "Monica",
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Los ejemplos marcados como inventados o supuestos son ilustrativos. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+   "verified": "2026-12-06",
+   "claim": "FTC Q&A on the consumer reviews and testimonials rule: anyone who writes, creates or sells a fake or false review can be liable; no blanket ban on AI-generated avatars, but fake testimonials stay prohibited"
+  },
+  {
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "verified": "2026-12-06",
+   "claim": "FTC press release on the final rule banning fake reviews: aims to deter AI-generated fake reviews; bans creating or selling fake reviews, paying for sentiment, undisclosed insider reviews"
+  },
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business",
+   "verified": "2026-12-06",
+   "claim": "FTC guide to protecting personal information: five principles; if you have no legitimate business need for sensitive personal information, do not keep it"
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/14328491",
+   "verified": "2026-12-06",
+   "claim": "YouTube Help on altered or synthetic content: disclose realistic content that makes a real person appear to say or do something, alters a real place, or shows a realistic scene that did not occur; not needed for ideas, scripts, titles, thumbnails"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Reduce-hallucinations guide: techniques significantly reduce but do not eliminate hallucinations, so always validate critical information"
+  }
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "lines": [
+    "La IA escribió 3 reseñas.",
+    "¿Puedes publicarlas?"
+   ],
+   "say": "La IA escribió 3 reseñas. ¿Puedes publicarlas?"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "word": "NO",
+   "sub": "nunca inventes una reseña",
+   "say": "No. Nunca inventes una reseña."
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "tone": "yellow",
+   "say": "Le pides reseñas brillantes de tu tienda. Las hace al instante, pero ningún cliente las escribió.",
+   "sub": "Un ejemplo inventado",
+   "caption": "LA TRAMPA",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Escribe reseñas geniales de mi tienda"
+     },
+     {
+      "out": "IA: listo ✓ pero ningún cliente las escribió"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "src": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+   "value": "FALSAS",
+   "label": "las reseñas inventadas caen bajo la regla de la FTC",
+   "sub": "También las escritas por IA",
+   "say": "La FTC de Estados Unidos tiene una regla sobre reseñas falsas. Su anuncio menciona las reseñas falsas generadas con IA."
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "text": "¿QUÉ PUEDE HACER LA IA?",
+   "sub": "Tres trabajos seguros",
+   "say": "Entonces, ¿qué puede hacer la IA? Tres trabajos seguros."
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "title": "3 USOS",
+   "items": [
+    "Borradores de respuestas",
+    "Resumir opiniones reales",
+    "Planear tus publicaciones"
+   ],
+   "sub": "Uso 1",
+   "say": "Uno: redacta borradores de tus respuestas; tú revisas y envías."
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business",
+   "layer": "expert",
+   "title": "3 USOS",
+   "items": [
+    "Borradores de respuestas",
+    "Resumir opiniones reales",
+    "Planear tus publicaciones"
+   ],
+   "sub": "Uso 2",
+   "say": "Dos: resume opiniones reales de clientes, sin nombres."
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert",
+   "tone": "cyan",
+   "say": "Un consejo: dale tus datos y dile que no agregue otras afirmaciones.",
+   "sub": "Una ilustración",
+   "caption": "EL CONSEJO",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Usa solo estos datos. No añadas nada."
+     },
+     {
+      "out": "IA: descripción, sin promesas extra ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert",
+   "title": "3 USOS",
+   "items": [
+    "Borradores de respuestas",
+    "Resumir opiniones reales",
+    "Planear tus publicaciones"
+   ],
+   "sub": "Uso 3",
+   "say": "Tres: planea tus publicaciones; los precios los pones tú."
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "title": "RESUMEN",
+   "items": [
+    "Borrador, tú revisas",
+    "Solo texto real",
+    "Nunca reseñas inventadas"
+   ],
+   "sub": "Resumen",
+   "say": "En resumen: la IA hace el borrador, tú revisas y nada de reseñas inventadas."
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "title": "PRUEBA ESTO",
+   "hint": "Prueba un trabajo con un producto",
+   "sub": "Sigue: IA para tiendas",
+   "say": "Entonces, ¿puedes publicar una reseña escrita por IA? No. Hoy prueba un trabajo seguro."
+  }
+ ]
+}

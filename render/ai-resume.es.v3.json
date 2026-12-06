@@ -1,0 +1,185 @@
+{
+ "outro": {
+  "takeaway": "Primero los hechos, después la IA.",
+  "action": "Hoy escribe cinco hechos ciertos de un empleo.",
+  "next": "Redactor de correos con IA"
+ },
+ "lang": "es",
+ "series": "IA PASO A PASO",
+ "ep": "EP 14",
+ "title": "La IA me dio un empleo que nunca tuve",
+ "steps": [
+  "EMPLEO",
+  "HECHOS",
+  "REVISA",
+  "3 PASOS"
+ ],
+ "format": "case_study",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ },
+ "voice": "Monica",
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Los ejemplos marcados como inventados o supuestos son ilustrativos. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://careers.unc.edu/unc-resume-guide-for-students",
+   "verified": "2026-12-06",
+   "claim": "University of North Carolina resume guide: one page standard for students, avoid tables/columns/graphics/text boxes and headers/footers, exact job-post terms woven in naturally, action verbs, quantify with real results, master resume then tailored copies, verify company names, AI may rewrite bullets and proofread but you review all suggestions for accuracy and authenticity"
+  },
+  {
+   "url": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+   "verified": "2026-12-06",
+   "claim": "UK National Careers Service CV page: clear font such as Arial or Calibri size 11 or bigger, headings and bullets, have someone else check spelling and grammar, tailor to the job advert, work history most recent first usually 2 to 3 lines using the STAR method, omit age and date of birth"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Reduce-hallucinations guide: allow I don't know, ground in direct quotes, retract claims without a supporting quote, techniques do not eliminate hallucinations so validate critical information"
+  }
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+   "lines": [
+    "La IA me dio un empleo",
+    "que nunca tuve."
+   ],
+   "say": "La IA me dio un empleo que nunca tuve. ¿Lo enviarías?"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+   "word": "HECHOS",
+   "sub": "primero, luego la IA",
+   "say": "Primero los hechos. La IA solo ajusta las palabras."
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+   "title": "3 PASOS",
+   "items": [
+    "Escribe hechos reales",
+    "La IA ajusta las palabras",
+    "Revisa cada línea"
+   ],
+   "sub": "Paso 1",
+   "say": "Uno: escribe primero tus hechos reales."
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+   "tone": "yellow",
+   "say": "Sam Ejemplo, una persona inventada, dirigía un club de lectura. La IA lo ajustó en una línea clara.",
+   "sub": "Un ejemplo inventado",
+   "caption": "AJUSTAR",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Hecho: dirigí un club de lectura"
+     },
+     {
+      "out": "IA: Dirigí un club de sábados ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+   "title": "3 PASOS",
+   "items": [
+    "Escribe hechos reales",
+    "La IA ajusta las palabras",
+    "Revisa cada línea"
+   ],
+   "sub": "Paso 2",
+   "say": "Dos: deja que la IA ajuste la redacción, nunca que agregue."
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert",
+   "tone": "red",
+   "say": "Luego la IA agregó un equipo de diez. Es falso: Sam nunca lideró uno. Bórralo.",
+   "sub": "Un ejemplo inventado",
+   "caption": "FALSO: BÓRRALO",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "IA: lideré un equipo de 10"
+     },
+     {
+      "out": "No está en mi lista de hechos ✗"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+   "layer": "expert",
+   "title": "3 PASOS",
+   "items": [
+    "Escribe hechos reales",
+    "La IA ajusta las palabras",
+    "Revisa cada línea"
+   ],
+   "sub": "Paso 3",
+   "say": "Tres: revisa cada línea: nombres, fechas y cifras de tu lista."
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert",
+   "value": "SIN HECHO",
+   "label": "no hay línea en tu CV",
+   "sub": "Tu lista de hechos decide",
+   "say": "Si un hecho no está en tu lista, no va en tu CV."
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+   "title": "RESUMEN",
+   "items": [
+    "Escribe hechos reales",
+    "Ajusta, nunca agregues",
+    "Revisa cada línea"
+   ],
+   "sub": "Resumen",
+   "say": "En resumen: escribe hechos, ajusta palabras y revisa cada línea."
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students",
+   "title": "PRUEBA ESTO",
+   "hint": "Escribe cinco hechos ciertos de un empleo",
+   "sub": "Sigue: redactor de correos con IA",
+   "say": "Entonces, ¿enviarías un empleo que nunca tuviste? Pruébalo: hoy escribe cinco hechos ciertos."
+  }
+ ]
+}
