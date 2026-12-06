@@ -16,6 +16,7 @@ INFRA = re.compile(r"lost communication|runner has received a shutdown signal|ho
                    r"Unable to download artifact|(HTTP|status code|error:?) *(502|503|504)\b|Service Unavailable|Bad Gateway", re.I)
 SETUP_STEP = re.compile(r"^(Set up job|Initialize containers|(Run )?actions/(checkout|setup-\w+|cache|download-artifact)|Run \./\.github/actions/apt|Post )", re.I)
 LABEL, STATUS_TITLE = "ci-sweeper", "CI status (auto)"
+FAIL_LABEL = "ci-failure"   # fixed label of every red-workflow issue: the public list to pick fixes from
 RED = {"failure", "timed_out", "startup_failure"}
 
 
@@ -86,7 +87,8 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
     flows = {w["path"]: w for w in api("actions/workflows?per_page=100")["workflows"] if w["path"].startswith(".github/")}
     gh("label", "create", LABEL, "-R", REPO, "--color", "B60205", "--force", check=False)
-    issues = {i["title"]: i for i in json.loads(gh("issue", "list", "-R", REPO, "--label", LABEL, "--state", "open", "--limit", "100", "--json", "number,title,body"))}
+    gh("label", "create", FAIL_LABEL, "-R", REPO, "--color", "D93F0B", check=False)
+    issues = {i["title"]: i for i in json.loads(gh("issue", "list", "-R", REPO, "--label", LABEL, "--state", "open", "--limit", "100", "--json", "number,title,body,labels"))}
     red, late = [], []
     for path in sorted(glob.glob(".github/workflows/*.yml")):
         w = flows.get(path)
@@ -120,12 +122,13 @@ def main():
             continue
         red.append("[%s](%s)" % (name, run["html_url"]))
         marker = "<!-- run %s/%s -->" % (run["id"], run["run_attempt"])
-        body = "%s\nLatest run on main is %s: %s (attempt %s)\n\n%s\n\nClosed automatically when the workflow is green again." % (
-            marker, run["conclusion"], run["html_url"], run["run_attempt"],
+        body = "%s\nworkflow: `.github/workflows/%s.yml`\nrun: %s\nresult on main: %s (attempt %s)\n\n%s\n\nClosed automatically when the workflow is green again." % (
+            marker, name, run["html_url"], run["conclusion"], run["run_attempt"],
             "\n".join("- job `%s`: %s" % (j["name"], ", ".join("`%s`" % s for s in j["failed_steps"]) or "no step recorded") for j in jobs[:15]))
         if title not in issues:
-            gh("issue", "create", "-R", REPO, "--label", LABEL, "--title", title, "--body", body)
-        elif marker not in (issues[title]["body"] or ""):
+            gh("issue", "create", "-R", REPO, "--label", LABEL, "--label", FAIL_LABEL, "--title", title, "--body", body)
+        elif marker not in (issues[title]["body"] or "") or FAIL_LABEL not in [x["name"] for x in issues[title]["labels"]]:
+            gh("issue", "edit", str(issues[title]["number"]), "-R", REPO, "--add-label", FAIL_LABEL)
             gh("issue", "edit", str(issues[title]["number"]), "-R", REPO, "--body", body)
     body = "Red on main: %s\n\nOverdue or disabled schedules:\n%s\n" % (", ".join(red) or "none", "\n".join("- " + x for x in late) or "- none")
     if STATUS_TITLE not in issues:
