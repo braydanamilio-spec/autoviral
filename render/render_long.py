@@ -105,7 +105,7 @@ def balance(c, s, f, ls):
 
 # ---------- scene templates (u = 0..1 animation progress; 1 = settled) ----------
 def s_title(c, sc, u):
-    nl = len(sc["lines"]); k = 1.35 if R.SCRIPT != "latin" else 1.0   # CJK / Devanagari titles are short: bigger type, or the opening card reads as mostly empty
+    nl = len(sc["lines"]); k = 1.35 if R.SCRIPT != "latin" else 1.45   # CJK / Devanagari titles are short: bigger type, or the opening card reads as mostly empty
     step = int(150 * k); y = 505 - (step * nl + (90 if sc.get("tag") else 0)) / 2 + 20
     for i, ln in enumerate(sc["lines"]):
         f = fit_font(c.d, ln, int((120 if i == 0 else 104) * k), W - 2 * MX - 40, True)
