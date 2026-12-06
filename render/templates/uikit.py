@@ -427,7 +427,7 @@ def install_long(RL):
     def s_claudecode(c, sc, u):
         A = area(c, sc, u); x0, y0, x1, y1 = A; cx = (x0 + x1) / 2; w = min(x1 - x0, 1380)
         ev = sc["cc"].get("events", []); nrows = 2 + sum(2 + len(e.get("diff", [])) if "tool" in e else 1 + len(e.get("say", "")) // 55 for e in ev)
-        claude_code(c.im, (cx - w / 2, y0, cx + w / 2, y1), dict(sc["cc"], _border=(240, 140, 100), _bw=4), u, a=RL.ease(u * 4), scale=1.75 if nrows <= 9 else 1.55)   # big type, but long sessions keep every step on screen; c.reg("cc", (cx - w / 2, y0, cx + w / 2, y1))
+        claude_code(c.im, (cx - w / 2, y0, cx + w / 2, y1), dict(sc["cc"], _border=(240, 140, 100), _bw=4), u, a=RL.ease(u * 4), scale=1.75 if nrows <= 6 else (1.55 if nrows <= 9 else 1.4))   # big type, but long sessions keep every step on screen; c.reg("cc", (cx - w / 2, y0, cx + w / 2, y1))
 
     def s_shot(c, sc, u):
         if not man: man.update({e["id"]: e for e in json.load(open(os.path.join(base, "manifest.json")))["shots"]})
