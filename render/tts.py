@@ -271,6 +271,8 @@ def _plan(provider, lang, tier, strict):
 def synth(text, lang, provider="auto", cache_dir="out/audio-long", voice=None, fmt=None, tier="volume", strict=False):
     """-> (mp3 path | None, provider actually used). fmt ("16:9"/"9:16") enables atempo+loudnorm post-processing; None = raw (render.py compat)."""
     text = text.strip(); used = None; raw = None
+    if os.environ.get("TTS_NORMALIZE") == "1":   # opt-in: spoken form of numbers/prices/dates/URLs (render/textnorm.py); off for video scripts (karaoke aligns the written words)
+        import textnorm; text = textnorm.normalize(text, lang)
     for p in _plan(provider, lang, tier, strict):
         if p in DEAD: continue
         v = voice if (voice and p == provider) else None

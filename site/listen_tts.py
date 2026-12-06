@@ -18,6 +18,7 @@ from html.parser import HTMLParser
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(ROOT)
 sys.path.insert(0, os.path.join(REPO, "render"))
+import textnorm   # spoken form of numbers, prices, dates, units, URLs, versions (render/textnorm.py); the page text itself is not changed
 
 # site lang -> tts.CHAINS key. en vi pt de fr = owner-approved; es id hi ja it ko ru tr ar = proposed, render only after approval; th has no free commercial voice
 LOCAL_LANG = {"en": "en", "vi": "vi", "pt": "pt-BR", "de": "de", "fr": "fr", "es": "es", "id": "id", "hi": "hi", "ja": "ja", "it": "it", "ko": "ko", "ru": "ru", "tr": "tr", "ar": "ar"}
@@ -158,6 +159,7 @@ def speakable(blocks, lang):
     for bi, (tag, txt) in enumerate(blocks):
         sents = split(txt, lang) if tag not in ("pre", "table") else [txt.strip()]
         for k, x in enumerate(sents):
+            x = textnorm.normalize(x, lang) if tag not in ("pre", "table") else x
             if k == len(sents) - 1 and not re.search(r"[.!?…。！？:;]$", x): x += "。" if lang in ("ja",) else "."
             out.append((bi, x))
     return out
@@ -284,7 +286,8 @@ def voice_page_edge(page, lang, slug, outdir, cache, voice):
 def render_params():
     """everything besides the text that changes how the audio sounds: a change here must re-voice every page (hash cache)."""
     g = globals()
-    return json.dumps({k: g.get(k) for k in ("CHUNK_CHARS", "CHUNK_GAP", "SENT_GAP", "BLOCK_GAP", "TRIM", "EDGE_FALLBACK")}, sort_keys=True, default=str)
+    return json.dumps({k: g.get(k) for k in ("CHUNK_CHARS", "CHUNK_GAP", "SENT_GAP", "BLOCK_GAP", "TRIM", "EDGE_FALLBACK")}
+    | {"textnorm": textnorm.VERSION}, sort_keys=True, default=str)
 
 
 def text_hash(page, lang, voice):
@@ -318,7 +321,7 @@ def voice_page(page, lang, slug, outdir, cache, words):
         b = {"k": key(txt), "t": []}
         for si, (s, orig) in enumerate(spoken_units(sents, txt)):
             if lang in LOCAL_LANG:
-                mp3, u = tts.synth(s, LOCAL_LANG[lang], "auto", cache, tier="volume", strict=True)   # strict: never a silent switch to another voice
+                mp3, u = tts.synth(textnorm.normalize(s, lang), LOCAL_LANG[lang], "auto", cache, tier="volume", strict=True)   # strict: never a silent switch to another voice
             else:
                 raise SystemExit("no licensed local voice for %s (edge-tts is not a default)" % lang)
             if not mp3: raise SystemExit("TTS failed for %s/%s: %r" % (lang, slug, s[:60]))
