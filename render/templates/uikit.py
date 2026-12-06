@@ -409,7 +409,7 @@ def install_long(RL):
         html = sc.get("_html_text"); top = 240 if sc.get("title") else 150; bot = 870
         if not html: RL.title_of(c, sc, u)
         if sc.get("caption"):
-            bot = 800
+            bot = 770   # camera zoom pushes the panel edge ~30 px outwards: keep it clear of the caption
             if not html: f = RL.font(40, True); c.text(sc["caption"], RL.W / 2, 820, f, RL.C["yellow"], RL.A(sc, u, 9, .6), "c", glow=False, name="cap")
         return (RL.MX + 60, top, RL.W - RL.MX - 60, bot)
 

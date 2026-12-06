@@ -116,7 +116,7 @@ def s_title(c, sc, u):
 
 def s_stat(c, sc, u):
     title_of(c, sc, u)
-    a = A(sc, u, 0, 0); x0, x1, y0, y1 = 360, W - 360, 230, 620
+    a = A(sc, u, 0, 0); x0, x1, y0, y1 = 360, W - 360, 262, 662   # lower and taller: the old 230-620 card left the bottom third of the zone empty (lopsided in QC)
     c.box(x0, y0, x1, y1, C["cyan"], a, fill=(12, 20, 38), r=30, name="card", ticks=True)
     c.text("● LIVE", x0 + 36, y0 + 28, font(34, True, True), C["green"], a, glow=False, name="live", parent="card")
     top = y0 + 28 + 44                                   # below the LIVE chip: tall Devanagari ink (CI fonts) used to be pushed up into it
@@ -130,8 +130,8 @@ def s_stat(c, sc, u):
     c.text(sc["value"], W / 2, vy, f, C["cyan"], min(1, a * 1.5), "c", name="value", parent="card")
     f, ls, _ = fit_wrap(c, sc["label"], (48, 42, 36), W - 2 * MX - 300, 2)
     h = 36 + 58 * len(ls); a2 = A(sc, u, 1, 1)
-    c.box(240, 670, W - 240, 670 + h, C["yellow"], a2, fill=C["yellow"], r=20, name="labelbox")
-    for i, l in enumerate(ls): c.text(l, W / 2, 686 + 58 * i, f, C["yellow"], a2, "c", glow=False, name=f"l{i}", parent="labelbox")
+    c.box(240, 706, W - 240, 706 + h, C["yellow"], a2, fill=C["yellow"], r=20, name="labelbox")
+    for i, l in enumerate(ls): c.text(l, W / 2, 722 + 58 * i, f, C["yellow"], a2, "c", glow=False, name=f"l{i}", parent="labelbox")
 
 def s_flow(c, sc, u):
     title_of(c, sc, u)
