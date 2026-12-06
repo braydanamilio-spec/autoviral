@@ -15,6 +15,9 @@ FAILS, PASSES, NOTES = [], 0, []
 MAX_PAGE_KB = 150
 
 
+KEEP = set(l.strip() for l in open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config", "seo_keep_indexed.txt"), encoding="utf-8") if l.strip() and not l.startswith("#")) if os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config", "seo_keep_indexed.txt")) else set()
+
+
 def _words(t):
     cjk = len(re.findall(r"[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]", t))
     thai = len(re.findall(r"[\u0e00-\u0e7f]", t))
@@ -284,6 +287,15 @@ def main():
                 FAILS.append("invalid JSON-LD: %s" % c); continue
             for o in (j.get("@graph", [j]) if isinstance(j, dict) else j):
                 ldtypes.append(o.get("@type"))
+        # thin-page policy (docs/SEO-POLICY.md): indexable tag pages list >= 3 articles; indexable tool pages carry a real FAQ; category listings are noindex
+        if not noindex:
+            _src = open(f, encoding="utf-8").read()
+            if re.search(r"/tags/[^/]+/index\.html$", c):
+                check(_src.count('class="stretch"') >= 3 or ("/" + c.replace("index.html", "")) in KEEP, "indexable tag page lists < 3 articles: %s" % c)
+            if re.search(r"(^|/)apps/c/[^/]+/index\.html$", c):
+                check(("/" + c.replace("index.html", "")) in KEEP, "indexable /apps/c/ category listing (thin): %s" % c)
+            if re.search(r"(^|/)apps/[^/]+/index\.html$", c) and not re.search(r"(^|/)apps/(compare|c)/index\.html$", c) and not re.search(r"^([a-z]{2}/)?apps/index\.html$", c):
+                check("FAQPage" in _src, "indexable tool page without a FAQ: %s" % c)
         check(os.path.getsize(f) + 0 < MAX_PAGE_KB * 1024, "HTML > %dKB: %s" % (MAX_PAGE_KB, c))
         # Cloudflare Pages answers "/vi" with a 308 to "/vi/": structured data must use the final URL
         check(not re.search(r'"%s/[a-z]{2}"' % re.escape(BASE), open(f, encoding="utf-8").read()), "URL without trailing slash (redirects): %s" % c)

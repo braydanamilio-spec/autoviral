@@ -2108,7 +2108,24 @@ def build_page(lang, p):
     render(lang, p["url"], p["title"], p["description"], body, alt=alt_for("page", p["id"]), ld=ld, active=active, lastmod=p.get("updated"), seo_title=p.get("seo_title"), scripts=form_js, noindex=unfinished(p))
 
 
-def listing(lang, url, h1, sub, cards_html, crumbs, alt, active, desc=None, extra=""):
+TAG_MIN_INDEX = 3   # a tag page needs this many articles to be indexable (thin-content rule, docs/SEO-POLICY.md)
+
+
+def keep_indexed():
+    """URLs that must stay indexable although a thin-page rule would noindex them (they have impressions: fill from Search Console, one path per line)."""
+    f = os.path.join(REPO, "config", "seo_keep_indexed.txt")
+    return {l.strip() for l in open(f, encoding="utf-8") if l.strip() and not l.startswith("#")} if os.path.exists(f) else set()
+
+
+def keep_indexed_files():
+    return {u + "index.html" for u in keep_indexed() if u.endswith("/")}
+
+
+def tag_thin(lang, t):
+    return len(tag_ids(lang, t)) < TAG_MIN_INDEX and tag_url(lang, t) not in keep_indexed()
+
+
+def listing(lang, url, h1, sub, cards_html, crumbs, alt, active, desc=None, extra="", noindex=False):
     cards_html = cards_html.replace("<h3>", "<h2>").replace("</h3>", "</h2>")
     if not desc or len(desc) < 60:
         names = [html.unescape(x) for x in re.findall(r'class="stretch"[^>]*>([^<]+)<', cards_html)]
@@ -2117,7 +2134,7 @@ def listing(lang, url, h1, sub, cards_html, crumbs, alt, active, desc=None, extr
             if len(desc) + len(n_) + 2 > 150: break
             desc += (" " if desc[-1:] in ".!?。" else "; ") + n_
     body = '%s<h1>%s</h1><p class="sub">%s</p>%s<div class="grid">%s</div>' % (crumbs_html(crumbs), esc(h1), esc(sub), extra, cards_html)
-    render(lang, url, h1, desc or sub, body, alt=alt, ld=[crumbs_ld(crumbs)], active=active)
+    render(lang, url, h1, desc or sub, body, alt=alt, ld=[crumbs_ld(crumbs)], active=active, noindex=noindex)
 
 
 def build_indexes(lang):
@@ -2155,8 +2172,9 @@ def build_indexes(lang):
         items = [DATA[lang]["article"][i] for i in tag_ids(lang, t)]
         label = tag_label(lang, t)
         crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_topics"], PREFIX[lang] + "/topics/"), ("#" + label, tag_url(lang, t))]
+        thin = tag_thin(lang, t)   # < TAG_MIN_INDEX articles: still built and linked (noindex,follow), out of the sitemap, no hreflang
         listing(lang, tag_url(lang, t), (s["tag_h1"] % label), (s["tag_desc"] % label), "".join(card_article(a, lang) for a in items), crumbs,
-                {l: tag_url(l, t) for l in FULL if len(tag_ids(l, t)) >= 2}, "guides")
+                {lang: tag_url(lang, t)} if thin else {l: tag_url(l, t) for l in FULL if not tag_thin(l, t) and len(tag_ids(l, t)) >= 2}, "guides", noindex=thin)
 
 
 APPS = [{"id": "video-maker", "src": "tools/video-maker", "url": "/tools/video-maker/", "t": "vm_title", "d": "vm_card_desc", "cta": "vm_cta"}]
@@ -2560,6 +2578,8 @@ def build_apps_hub():
                             return m.group(0)
                         return m.group(1) + esc(d_[:154].rsplit(" ", 1)[0].rstrip(" ,;:.-") + "\u2026") + '"'
                     h1 = re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")([^"]*)"', _cut, h1)
+                    if re.search(r"/apps/c/[^/]+/index\.html$", fp) and 'name="robots"' not in h1 and ("/" + os.path.relpath(fp, OUT)) not in keep_indexed_files():   # thin category listings: noindex,follow, out of the sitemap
+                        h1 = h1.replace("<head>", '<head><meta name="robots" content="noindex,follow">', 1)
                     h1 = h1.replace('<a href="//">', '<a href="/">')
                     h1 = h1.replace('<html lang="pt"', '<html lang="pt-BR"', 1)   # same language code as the pt guides, so Pagefind builds one pt-BR index   # en breadcrumb "Home" was protocol-relative "//" (found by lychee)
                     if "data-pf-pal" not in h1 and "</body>" in h1:   # ⌘K palette: + Articles from Pagefind (AppKit.palette.addSource, owned by site/apps)
@@ -2577,6 +2597,8 @@ def build_apps_hub():
         x = open(sm, encoding="utf-8").read()
         for blk in re.findall(r"<url>(.*?)</url>", x, re.S):
             loc = re.search(r"<loc>%s(.*?)</loc>" % re.escape(BASE), blk).group(1)
+            if re.search(r"/apps/c/[^/]+/$", loc) and loc not in keep_indexed():
+                continue
             lm = (re.search(r"<lastmod>(.*?)</lastmod>", blk) or [None, ""])[1] or app_lastmod(loc)
             alts = {}
             for hl, href in re.findall(r'hreflang="([^"]+)" href="%s([^"]*)"' % re.escape(BASE), blk):

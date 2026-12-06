@@ -1,0 +1,2 @@
+# URLs that must stay indexable although a thin-page rule would noindex them (they have impressions).
+# One path per line, e.g. /tags/ollama/ . Fill from the weekly Search Console review (scripts/gsc_ctr.py --keep).

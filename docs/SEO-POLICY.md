@@ -19,6 +19,12 @@ Google allows AI-assisted content when it is helpful, original and not made main
 ## 3. Indexing hygiene
 `noindex,follow` for search, placeholder legal pages (Impressum / Mentions légales until filled), thin hubs. Placeholder pages are also excluded from hreflang and sitemaps. 404s return 404; `www`/`http` 301 to the apex; trailing-slash URLs are canonical.
 
+### 3.1 Thin pages (rule added 2026-12-06)
+- **Tag pages** need >= 3 articles (`TAG_MIN_INDEX` in `site/build.py`). Fewer (436 of 686 had exactly 2): still built and linked (`noindex,follow`), no hreflang, out of the sitemap. Indexable tag pages only point hreflang at languages where the tag is also indexable, so reciprocity holds.
+- **/apps/c/<category>/** listings (1-9 tool cards, 146-353 words): `noindex,follow`, out of the sitemap, all 15 languages. Tool pages stay indexable only with a real FAQ (`seo_audit.py` fails on an indexable tool page without FAQPage).
+- **Never cut a page that has impressions:** `config/seo_keep_indexed.txt` (one path per line) overrides both rules. `scripts/gsc_ctr.py <GSC export> --keep` prints the lines to add. Until a Search Console export exists the rule is count-based only.
+- `seo_audit.py` fails if an indexable tag page lists < 3 articles or an indexable /apps/c/ page exists (unless kept).
+
 ## 4. Early warning (after every deploy and every 6 h)
 Workflow `seo-watch` runs `tests/check_seo_live.py` against the live domain and opens/updates the issue "SEO watch failed" on any deviation: robots.txt (sitemap line, no `Disallow: /` for `*`/Googlebot/bingbot, `/search/`, `/account/`, `/trap/` disallowed), sitemap index and per-language sitemaps (HTTP 200, > 1,000 URLs, no search/trap URLs), a sample of ~50 URLs plus all 15 home pages (200, no noindex in header or meta, self canonical, hreflang with itself and x-default), search and trap not indexable, crawler UAs get the same text. A fake crawler UA challenged by Cloudflare from CI is a warning, not a failure. First live run (2026-12-06): 54 URLs, 0 failures, Googlebot UA gets HTTP 200 with the same text.
 
