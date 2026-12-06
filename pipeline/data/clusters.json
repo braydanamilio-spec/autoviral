@@ -2,6 +2,26 @@
  "clusters": [
   {
    "domains": [
+    "stanford.edu"
+   ],
+   "first_published": "2026-12-06T02:30:00Z",
+   "id": "s-58b91e16b6",
+   "items": [
+    "9a93781c8ca2"
+   ],
+   "last_seen": "2026-12-06T10:46:34Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Plato's Key-a rotation and a global scale let an LLM use other's representations",
+   "url": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key"
+  },
+  {
+   "domains": [
     "github.com"
    ],
    "first_published": "2026-12-06T01:17:42Z",
@@ -1748,6 +1768,26 @@
    "domains": [
     "producthunt.com"
    ],
+   "first_published": "2026-12-04T09:02:33Z",
+   "id": "s-0a57977936",
+   "items": [
+    "ccd5c697b6fa"
+   ],
+   "last_seen": "2026-12-06T10:46:34Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "PandaProbe",
+   "url": "https://www.producthunt.com/products/pandaprobe"
+  },
+  {
+   "domains": [
+    "producthunt.com"
+   ],
    "first_published": "2026-12-04T07:59:49Z",
    "id": "s-8798514655",
    "items": [
@@ -3044,6 +3084,26 @@
    ],
    "title": "Writer Mode",
    "url": "https://www.producthunt.com/products/writer-mode"
+  },
+  {
+   "domains": [
+    "youtube.com"
+   ],
+   "first_published": "2026-12-04T01:36:36Z",
+   "id": "s-a080ae5ee1",
+   "items": [
+    "d4e509be73f8"
+   ],
+   "last_seen": "2026-12-06T10:46:34Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Stanford Lecture: Dr. Don Knuth – Claude and the Art of Computer Programming",
+   "url": "https://www.youtube.com/watch?v=-1AajkwngqM"
   },
   {
    "domains": [
@@ -6027,19 +6087,23 @@
   },
   {
    "domains": [
+    "producthunt.com",
     "vercel.com"
    ],
    "first_published": "2026-12-03T00:00:00Z",
    "id": "s-d2b0b02785",
    "items": [
-    "d853922b9892"
+    "d853922b9892",
+    "3e94fc76dd4d"
    ],
-   "last_seen": "2026-12-04T13:55:22Z",
+   "last_seen": "2026-12-06T10:46:34Z",
    "orgs": [
+    "producthunt",
     "vercel"
    ],
-   "size": 1,
+   "size": 2,
    "sources": [
+    "producthunt-ai",
     "vercel"
    ],
    "title": "Qwen4-35B-A3B now available on AI Gateway",
