@@ -169,14 +169,19 @@
      ]
     },
     {
-     "v": "stat",
+     "v": "flow",
      "say": "Vamos fazer a conta. Imagine uma janela de 200 mil tokens. Você cola um documento de 50 mil e já tem 30 mil de conversa. Sobram 120 mil para a resposta e o que vier depois. Faça essa conta antes de colar.",
-     "value": "200K − 50K − 30K = 120K",
-     "label": "Exemplo hipotético: tokens que sobram",
-     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "title": "EXEMPLO HIPOTÉTICO: TOKENS QUE SOBRAM",
+     "nodes": [
+      "200K",
+      "− 50K",
+      "− 30K",
+      "= 120K"
+     ],
      "beats": [
       "Faça"
-     ]
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
     },
     {
      "v": "points",

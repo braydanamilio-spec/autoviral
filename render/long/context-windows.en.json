@@ -165,14 +165,19 @@
      ]
     },
     {
-     "v": "stat",
+     "v": "flow",
      "say": "Let's do the math. Suppose your window is 200 thousand tokens. You paste a 50000 token document, and your chat already used 30000. That leaves 120000 tokens for the answer and everything after it. Run this sum before you paste.",
-     "value": "200K − 50K − 30K = 120K",
-     "label": "Example: tokens left for the rest of the chat (assumed 200K window)",
-     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "title": "EXAMPLE: TOKENS LEFT FOR THE REST OF THE CHAT",
+     "nodes": [
+      "200K",
+      "− 50K",
+      "− 30K",
+      "= 120K"
+     ],
      "beats": [
       "sum"
-     ]
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
     },
     {
      "v": "points",

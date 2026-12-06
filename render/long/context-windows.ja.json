@@ -164,17 +164,24 @@
      "value": "≈600〜800語",
      "label": "英語の約1,000トークンに相当（Geminiの目安）",
      "src": "https://ai.google.dev/gemini-api/docs/tokens",
-     "beats": ["つまり"]
+     "beats": [
+      "つまり"
+     ]
     },
     {
-     "v": "stat",
+     "v": "flow",
      "say": "計算してみましょう。ウィンドウが20万トークンだとします。5万トークンの資料を貼り、会話はすでに3万トークンです。残りは12万トークンで、返答とこれからの分に使います。貼る前に、この計算をしてください。",
-     "value": "200K−50K−30K=120K",
-     "label": "計算例：返答に使える残りのトークン",
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "title": "計算例：返答に使える残りのトークン",
+     "nodes": [
+      "200K",
+      "− 50K",
+      "− 30K",
+      "= 120K"
+     ],
      "beats": [
       "残りは"
-     ]
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
     },
     {
      "v": "points",

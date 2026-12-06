@@ -164,17 +164,24 @@
      "value": "≈ 600–800 kata",
      "label": "setara sekitar 1.000 token teks Inggris (menurut Gemini)",
      "src": "https://ai.google.dev/gemini-api/docs/tokens",
-     "beats": ["Jadi"]
+     "beats": [
+      "Jadi"
+     ]
     },
     {
-     "v": "stat",
+     "v": "flow",
      "say": "Mari berhitung. Misalkan jendelanya dua ratus ribu token. Anda menempel dokumen 50000 token, dan sudah mengobrol 30000 token. Tersisa 120000 token untuk jawaban dan semua yang menyusul. Lakukan hitungan ini sebelum menempel.",
-     "value": "200K − 50K − 30K = 120K",
-     "label": "Contoh hitungan: sisa token untuk jawaban",
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "title": "CONTOH HITUNGAN: SISA TOKEN UNTUK JAWABAN",
+     "nodes": [
+      "200K",
+      "− 50K",
+      "− 30K",
+      "= 120K"
+     ],
      "beats": [
       "hitungan"
-     ]
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
     },
     {
      "v": "points",

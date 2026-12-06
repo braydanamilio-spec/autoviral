@@ -160,17 +160,24 @@
      "value": "≈ 600–800 palabras",
      "label": "equivalen a unos 1000 tokens en inglés (según Gemini)",
      "src": "https://ai.google.dev/gemini-api/docs/tokens",
-     "beats": ["Entonces"]
+     "beats": [
+      "Entonces"
+     ]
     },
     {
-     "v": "stat",
+     "v": "flow",
      "say": "Hagamos la cuenta. Supón una ventana de doscientos mil tokens. Pegas un documento de 50000 tokens y ya llevas 30000 tokens de chat. Quedan 120000 tokens para la respuesta y todo lo que venga. Haz este cálculo antes de pegar.",
-     "value": "200K − 50K − 30K = 120K",
-     "label": "Ejemplo: tokens que quedan para la respuesta",
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "title": "EJEMPLO: TOKENS QUE QUEDAN PARA LA RESPUESTA",
+     "nodes": [
+      "200K",
+      "− 50K",
+      "− 30K",
+      "= 120K"
+     ],
      "beats": [
       "cálculo"
-     ]
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
     },
     {
      "v": "points",

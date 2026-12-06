@@ -165,14 +165,19 @@
      ]
     },
     {
-     "v": "stat",
+     "v": "flow",
      "say": "Faisons le calcul. Supposons une fenêtre de 200 000 tokens. Vous collez un document de 50 000 tokens, après 30 000 tokens de discussion. Il reste 120 000 tokens pour la réponse et la suite. Faites ce calcul avant de coller.",
-     "value": "200K − 50K − 30K = 120K",
-     "label": "Exemple : tokens restants pour la réponse",
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "title": "EXEMPLE : TOKENS RESTANTS POUR LA RÉPONSE",
+     "nodes": [
+      "200K",
+      "− 50K",
+      "− 30K",
+      "= 120K"
+     ],
      "beats": [
       "calcul"
-     ]
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
     },
     {
      "v": "points",

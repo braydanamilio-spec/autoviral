@@ -1,5 +1,9 @@
 {
- "outro": {"takeaway": "Chat càng dài càng dễ quên: cửa sổ có hạn.", "action": "Mở chat mới, dán tóm tắt vào đầu.", "next": "AI agent chạy thế nào?"},
+ "outro": {
+  "takeaway": "Chat càng dài càng dễ quên: cửa sổ có hạn.",
+  "action": "Mở chat mới, dán tóm tắt vào đầu.",
+  "next": "AI agent chạy thế nào?"
+ },
  "lang": "vi",
  "tts": "auto",
  "series": "AI TỪNG BƯỚC",
@@ -30,7 +34,10 @@
      "say": "Mình đi từ cửa sổ ngữ cảnh, đến token, rồi mẹo dùng.",
      "tag": "LỘ TRÌNH",
      "text": "Cửa sổ → Token → Bên trong mô hình → Mẹo thực tế",
-     "beats": ["token", "mẹo"]
+     "beats": [
+      "token",
+      "mẹo"
+     ]
     }
    ]
   },
@@ -159,17 +166,24 @@
      "value": "≈ 600–800 từ",
      "label": "tương đương khoảng 1.000 token tiếng Anh (theo Gemini)",
      "src": "https://ai.google.dev/gemini-api/docs/tokens",
-     "beats": ["Vậy"]
+     "beats": [
+      "Vậy"
+     ]
     },
     {
-     "v": "stat",
+     "v": "flow",
      "say": "Hãy tính thử. Giả sử cửa sổ là hai trăm nghìn token. Bạn dán một tài liệu 50000 token, và đã chat được 30000 token. Còn lại 120000 token cho câu trả lời và mọi thứ sắp tới. Đây là phép tính bạn nên làm trước khi dán.",
-     "value": "200K − 50K − 30K = 120K",
-     "label": "Ví dụ tính: còn lại bao nhiêu token cho câu trả lời",
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "title": "VÍ DỤ TÍNH: CÒN LẠI BAO NHIÊU TOKEN CHO CÂU TRẢ LỜI",
+     "nodes": [
+      "200K",
+      "− 50K",
+      "− 30K",
+      "= 120K"
+     ],
      "beats": [
       "tính"
-     ]
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
     },
     {
      "v": "points",
@@ -562,7 +576,10 @@
      "say": "Vậy vì sao nó quên? Vì mọi thứ phải chen trong một cửa sổ có hạn, gửi lại mỗi lượt. Việc làm ngay: mở chat mới, dán tóm tắt ý chính vào đầu. Tập sau, mình xem AI agent chạy thế nào, nơi cửa sổ đầy lên còn nhanh hơn. Đăng ký kênh để không lỡ.",
      "value": "4 QUY TẮC",
      "label": "Chat ngắn · Tóm tắt · Hai đầu · Chỉ gửi thứ cần",
-     "beats": ["Việc làm ngay", "Tập sau"],
+     "beats": [
+      "Việc làm ngay",
+      "Tập sau"
+     ],
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
     }
    ]

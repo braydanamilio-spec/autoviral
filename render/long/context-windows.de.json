@@ -165,14 +165,19 @@
      ]
     },
     {
-     "v": "stat",
+     "v": "flow",
      "say": "Rechnen wir kurz. Angenommen, das Fenster fasst 200.000 Tokens. Du fügst ein Dokument mit 50.000 Tokens ein und der Chat hat schon 30.000 verbraucht. Es bleiben 120.000 für die Antwort und alles Weitere. Mach diese Rechnung vor dem Einfügen.",
-     "value": "200K − 50K − 30K = 120K",
-     "label": "Rechenbeispiel: so viele Tokens bleiben übrig",
-     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "title": "RECHENBEISPIEL: SO VIELE TOKENS BLEIBEN ÜBRIG",
+     "nodes": [
+      "200K",
+      "− 50K",
+      "− 30K",
+      "= 120K"
+     ],
      "beats": [
       "Rechnung"
-     ]
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
     },
     {
      "v": "points",

@@ -164,17 +164,24 @@
      "value": "≈ 600–800",
      "label": "शब्द: अंग्रेज़ी के लगभग 1,000 token के बराबर (Gemini के अनुसार)",
      "src": "https://ai.google.dev/gemini-api/docs/tokens",
-     "beats": ["तो"]
+     "beats": [
+      "तो"
+     ]
     },
     {
-     "v": "stat",
+     "v": "flow",
      "say": "एक हिसाब करें। मान लीजिए विंडो दो लाख token की है। आपने 50000 token का दस्तावेज़ पेस्ट किया, और 30000 token की चैट हो चुकी है। जवाब और आगे की बातों के लिए 120000 token बचे। पेस्ट करने से पहले यही हिसाब लगाएँ।",
-     "value": "200K − 50K − 30K = 120K",
-     "label": "उदाहरण: जवाब के लिए कितने token बचे",
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "title": "उदाहरण: जवाब के लिए कितने token बचे",
+     "nodes": [
+      "200K",
+      "− 50K",
+      "− 30K",
+      "= 120K"
+     ],
      "beats": [
       "हिसाब"
-     ]
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
     },
     {
      "v": "points",
