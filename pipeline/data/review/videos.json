@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T11:59:13Z",
+ "updated": "2026-12-06T12:00:15Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1045,6 +1045,27 @@
      "updated": "2026-12-06T11:53:51Z"
     }
    }
+  },
+  {
+   "id": "tokens.ja",
+   "slug": "tokens",
+   "lang": "ja",
+   "kind": "long",
+   "title": "トークンから料金まで：言語で差が出る理由とAIの請求を減らす方法",
+   "stage": "draft_silent",
+   "script_sha": "4e92f4481d3b5427",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 47646777259,
+    "since": "2026-12-06T12:00:15Z",
+    "sig": "7e73aaa32e2b8258",
+    "script_sha": "4e92f4481d3b5427",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-06T12:00:15Z"
   }
  ]
 }
