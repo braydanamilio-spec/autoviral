@@ -173,11 +173,11 @@ def s_compare(c, sc, u):
         c.box(x0, 260, x1, 840, col, a, fill=(12, 20, 38), r=26, name=f"p{k}", ticks=True)
         f = fit_font(c.d, S["title"], 66, x1 - x0 - 60, True)
         c.text(S["title"], (x0 + x1) / 2, 290, f, col, a, "c", name=f"p{k}.title", parent=f"p{k}")
-        sizes = (52, 48, 44, 40, 36, 32, 28) if R.SCRIPT == "latin" else (66, 60, 52, 46, 40, 36, 32)
+        sizes = (78, 70, 62, 56, 52, 48, 44, 40, 36, 32, 28) if R.SCRIPT == "latin" else (84, 76, 68, 60, 52, 46, 40, 36, 32)   # big type first: two short bullets in a tall card used to read as an empty card
         for si in range(len(sizes)):   # largest size whose wrapped items still fit inside the card (y 410-830): wide faces on CI wrapped to an extra line and ran out the bottom
             fi, _, _ = fit_wrap(c, " ".join(S["items"]), sizes[si:], x1 - x0 - 120, 99 if R.SCRIPT == "latin" else len(S["items"]))
             lh = int(fi.size * 1.3); tot = sum(lh * len(wrap(c.d, it, fi, x1 - x0 - 110)) + 30 for it in S["items"]) - 30
-            if tot <= 400: break
+            if tot <= 400 and all(tw(c.d, l, fi)[0] <= x1 - x0 - 110 for it in S["items"] for l in wrap(c.d, it, fi, x1 - x0 - 110)): break   # and no single long word (de) wider than the card
         y = 410 + max(0, (410 - tot) // 2)
         for i, it in enumerate(S["items"]):
             ls = wrap(c.d, it, fi, x1 - x0 - 110)
