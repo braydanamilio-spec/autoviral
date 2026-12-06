@@ -36,13 +36,21 @@ function matrix(){var cut=Date.now()-30*864e5,pl=F.d.plan||{},sl=pl.slots||[],to
  return '<section class="card"><h3>'+t('td_matrix')+'</h3><p class="sub">'+t('td_matrix_sub')+'</p><div class="fl-scroll"><table class="fl-t td-m"><thead><tr><th scope="col">'+t('fl_lang')+'</th><th scope="col">'+t('fl_p_made')+'</th><th scope="col">'+t('td_qc')+'</th><th scope="col">'+t('fl_p_stored')+'</th><th scope="col">'+t('fl_p_sched')+'</th><th scope="col">'+t('td_30d')+'</th></tr></thead><tbody>'+rows.map(function(r){
   function c(v,tone){return '<td class="mono '+(v?tone:'fl-empty')+'">'+v+'</td>'}
   return '<tr'+(r.bad?' class="fl-bad"':'')+'><th scope="row" class="mono">'+r.l+(r.bad?' <span class="pill bad" title="'+esc(t('fl_k_bad'))+'">'+r.bad+'</span>':'')+'</th><td class="mono">'+r.n+'</td>'+c(r.qc,'ok')+c(r.st,'ok')+c(r.sc,'')+'<td>'+strip(r.days)+'</td></tr>'}).join('')+'</tbody></table></div></section>'}
-/* ---- things to fix now ---- */
-function fixes(){var rows=[];F.d.videos.forEach(function(x){var i=H.vInfo(x);if(i.tone==='bad'||i.st==='store_pending')rows.push([x,i])});
- rows.sort(function(a,b){return (b[1].tone==='bad')-(a[1].tone==='bad')});
- var is=F.d.issues,body=rows.length?'<ul class="fl-list">'+rows.slice(0,12).map(function(a){var x=a[0],i=a[1],r=i.p.run||x.run_id;
-  return '<li><span class="mono"><b>'+esc(x.slug||x.id)+'</b> · '+esc(x.lang)+'</span> '+pill(i.tone,H.stLabel(i),i.p.step||'')+' <span class="sub">'+esc(i.p.reason||i.p.store_note||'')+'</span>'+(r?' <a class="mono fl-tap" target="_blank" rel="noopener" href="'+GH+'/actions/runs/'+esc(r)+'">run '+esc(String(r).slice(-6))+'</a>':'')+'</li>'}).join('')+'</ul>':'<div class="empty">'+t('td_fix_none')+'</div>';
- return '<section class="card"><h3>'+t('td_fix')+' '+pill(rows.length||(is&&is.length)?'bad':'ok',String(rows.length+(is?is.length:0)))+'</h3>'+body+
-  (is&&is.length?'<h4>'+t('fl_ci')+'</h4><ul class="fl-list">'+is.slice(0,8).map(function(i){return '<li><a class="fl-tap" target="_blank" rel="noopener" href="'+esc(i.html_url)+'">#'+i.number+' '+esc(i.title)+'</a></li>'}).join('')+'</ul>':'')+
+/* ---- things to fix now: waiting review / QC fail / store_pending, each with the reason and safe actions ---- */
+function drive429(p){return /429|quota|d1-budget/i.test((p.store_note||'')+' '+(p.reason||''))}
+function item(x,i,kind){var p=i.p,r=p.run||x.run_id,why=p.reason||p.store_note||'',nr='';
+ if(kind==='store'&&p.store_at){var h=+(F.d.vp||{}).store_wait_hours||3,at=Date.parse(p.store_at)+h*36e5;nr=' · '+t('td_retry').replace('{t}',window.fmtDT(new Date(Math.max(at,Date.now())).toISOString()))}
+ if(i.flag==='stuck')why=t('fl_stuck').replace('{h}',Math.round(i.age))+(why?' · '+why:'');
+ return '<li><div><span class="mono"><b>'+esc(x.slug||x.id)+'</b> · '+esc(x.lang)+'</span> '+pill(kind==='wait'?'warn':i.tone||'warn',kind==='wait'?t('td_wait'):H.stLabel(i),p.step||'')+(drive429(p)?' '+pill('warn','Drive 429'):'')+'</div>'+
+  '<div class="sub">'+esc(why||'—')+nr+'</div><div class="row fl-acts">'+(r?'<a class="btn sm fl-tap" target="_blank" rel="noopener" href="'+GH+'/actions/runs/'+esc(r)+'">Run '+esc(String(r).slice(-6))+' ↗</a>':'')+
+  (kind==='wait'?'<a class="btn sm fl-tap" href="#review">'+t('td_to_review')+'</a>':'')+'<button class="btn sm fl-tap" data-tdcopy="'+esc(x.slug||x.id)+'">'+t('td_copy')+'</button></div></li>'}
+function group(title,list,kind,tone){return '<h4>'+title+' '+pill(list.length?tone:'ok',String(list.length))+'</h4>'+(list.length?'<ul class="fl-list td-items">'+list.slice(0,10).map(function(a){return item(a[0],a[1],kind)}).join('')+'</ul>':'<div class="empty">'+t('td_fix_none')+'</div>')}
+function fixes(){var V=F.d.videos.map(function(x){return [x,H.vInfo(x)]}),wait=V.filter(function(a){return a[0].stage==='final_review'&&a[1].st!=='store_pending'}),
+ fail=V.filter(function(a){return a[1].tone==='bad'&&a[1].st!=='store_pending'}),store=V.filter(function(a){return a[1].st==='store_pending'}),is=F.d.issues,
+ n429=store.filter(function(a){return drive429(a[1].p)}).length;
+ var drive='<div class="fl-sw"><span>Drive</span>'+(n429?pill('warn',t('td_d429').replace('{n}',n429)):store.length?pill('warn',t('td_dpend').replace('{n}',store.length)):pill('ok',t('td_dok')))+'</div>'+(n429?'<p class="sub">'+t('td_d429_why')+'</p>':'');
+ return '<section class="card"><h3>'+t('td_fix')+'</h3>'+drive+group(t('td_g_wait'),wait,'wait','warn')+group(t('td_g_fail'),fail,'fail','bad')+group(t('td_g_store'),store,'store','warn')+
+  (is&&is.length?'<h4>'+t('fl_ci')+' '+pill('bad',String(is.length))+'</h4><ul class="fl-list">'+is.slice(0,8).map(function(i){return '<li><a class="fl-tap" target="_blank" rel="noopener" href="'+esc(i.html_url)+'">#'+i.number+' '+esc(i.title)+'</a></li>'}).join('')+'</ul>':'')+
   '<div class="row fl-acts">'+go(t('td_open_vp'),GH+'/actions/workflows/video-pipeline.yml',t('td_confirm_open'))+go(t('td_open_ci'),GH+'/actions?query=is%3Afailure+branch%3Amain',t('td_confirm_open'))+'</div><p class="sub">'+t('td_safe')+'</p></section>'}
 /* ---- site health ---- */
 function health(){var d=T.d,sys=d.sys||{},up=sys.uptime||{},r=d.seo,probes=d.probes.concat((up.probes||[]).filter(function(p){return p.path==='/admin/'}).map(function(p){return {path:p.path,http:p.http,ms:p.ms,ci:1}}));
@@ -71,7 +79,8 @@ function growth(){var g=T.d.gr||{},sm=g.summary||{},c=T.d.content||{},site=c.sit
  var links='<section class="card"><h3>'+t('gr_loop')+'</h3><ul class="fl-list"><li><a class="fl-tap" target="_blank" rel="noopener" href="'+GH+'/blob/main/docs/GROWTH-PLAN.md">GROWTH-PLAN.md</a></li><li><a class="fl-tap" target="_blank" rel="noopener" href="https://search.google.com/search-console">Google Search Console</a></li><li><a class="fl-tap" target="_blank" rel="noopener" href="https://www.bing.com/webmasters">Bing Webmaster</a></li></ul><p class="sub">'+t('gr_loop_sub')+'</p></section>';
  return ms+kp+'<div class="fl-two">'+lw+kk+'</div>'+tb+top+links}
 R.growth=function(){ensure();if(!T.d)return loading();return head()+growth()};
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-tdgo],[data-tdreload]');if(!b)return;
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-tdgo],[data-tdreload],[data-tdcopy]');if(!b)return;
+ if(b.dataset.tdcopy){try{navigator.clipboard.writeText(b.dataset.tdcopy);b.textContent='✓'}catch(_){}return}
  if(b.dataset.tdreload){T.d=null;window.rerender();return}
  if(window.confirm(b.dataset.tdmsg+'\n\n'+b.dataset.tdgo))window.open(b.dataset.tdgo,'_blank','noopener')});
 })();
