@@ -1,0 +1,197 @@
+{
+ "outro": {
+  "takeaway": "Sie sagt voraus, sie schlägt nicht nach.",
+  "action": "Prüfe einen Fakt in der Antwort.",
+  "next": "Was ist RAG?"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 12",
+ "title": "Schlägt KI nach oder rät sie?",
+ "steps": [
+  "IDEE",
+  "ABLAUF",
+  "PROBLEM",
+  "ANWENDEN"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Schlägt die KI nach",
+    "oder rät sie 1 Wort?"
+   ],
+   "say": "Schlägt die KI nach, oder rät sie 1 Wort?",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "NÄCHSTES WORT",
+   "sub": "das ist die Kernidee",
+   "say": "Im Kern sagt sie das nächste Wort voraus.",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "TOKEN",
+   "label": "ein Wort, Wortteil oder Zeichen",
+   "sub": "Immer ein Stück",
+   "say": "Sie schreibt ein kleines Stück, ein Token, nach dem anderen.",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Sie bewertet jedes mögliche nächste Stück und wählt eines.",
+   "sub": "Erfundene Punkte",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+   "caption": "BEWERTEN, DANN WÄHLEN",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Sofa: 60  Dach: 25"
+     },
+     {
+      "out": "→ wählt: Sofa"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "STIMMT ES IMMER?",
+   "sub": "Schau, wie sie lernt",
+   "say": "Stimmt es dann immer?",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "WAHRSCHEINLICH",
+   "label": "heißt nicht wahr",
+   "sub": "Flüssig ist nicht wahr",
+   "say": "Nein. Sie lernt wahrscheinlichen Text, nicht geprüfte Fakten.",
+   "src": "https://arxiv.org/abs/2509.04664",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 SICHERE GEWOHNHEITEN",
+   "items": [
+    "Seltenes prüfen",
+    "Zitate verlangen",
+    "»Weiß nicht« erlauben"
+   ],
+   "sub": "Gewohnheit 1",
+   "say": "Eins: Prüfe seltene Namen, Zahlen und Daten.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Ein Beispiel-Prompt: Antworte nur aus diesem Text.",
+   "sub": "Ein Beispiel",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "DIESE ZEILE EINFÜGEN",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Antworte nur aus diesem Text."
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 SICHERE GEWOHNHEITEN",
+   "items": [
+    "Seltenes prüfen",
+    "Zitate verlangen",
+    "»Weiß nicht« erlauben"
+   ],
+   "sub": "Gewohnheit 2",
+   "say": "Zwei: Verlange bei langen Dokumenten wörtliche Zitate.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 SICHERE GEWOHNHEITEN",
+   "items": [
+    "Seltenes prüfen",
+    "Zitate verlangen",
+    "»Weiß nicht« erlauben"
+   ],
+   "sub": "Gewohnheit 3",
+   "say": "Drei: Erlaube ihr zu sagen, dass sie es nicht weiß.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "Sagt nächstes Wort voraus",
+    "Kein verstecktes Nachschlagen",
+    "Flüssig ist nicht wahr"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz gesagt: Sie sagt das nächste Wort voraus, sie schlägt nichts nach.",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "JETZT TESTEN",
+   "hint": "Prüfe einen Fakt in der Antwort",
+   "sub": "Nächstes Mal: RAG",
+   "say": "Die KI rät also, sie schlägt nicht nach. Probier es jetzt: Prüfe einen Fakt.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "qa",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als Annahme markierte Zahlen dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+   "verified": "2026-12-06",
+   "claim": "LLM = Autovervollständigung; Token = Wort, Wortteil oder Zeichen"
+  },
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-06",
+   "claim": "Halluzination als Klassifikationsfehler; Tests belohnen Raten"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "»Weiß nicht« erlauben; wörtliche Zitate; Belege; senkt Fehler, beseitigt sie nicht"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

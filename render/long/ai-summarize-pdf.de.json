@@ -1,0 +1,747 @@
+{
+ "outro": {
+  "takeaway": "Zitate, Abschnitte, drei Prüfungen.",
+  "action": "Öffne drei Seiten, die dein Summary zitiert.",
+  "next": "Bessere Prompts schreiben"
+ },
+ "lang": "de",
+ "tts": "auto",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "LANG 8",
+ "title": "Langes PDF mit KI zusammenfassen, ohne Fakten zu verlieren: Zitate, Abschnitte, 3 Prüfungen",
+ "thumb": {
+  "line1": "PDF ZUSAMMENFASSEN:",
+  "line2": "FAKTEN BEHALTEN",
+  "badge": "!",
+  "tag": "KI + LANGE DOKUMENTE"
+ },
+ "chapters": [
+  {
+   "title": "Einführung",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Eine glatte KI-Zusammenfassung: Sind die Fakten noch drin? Sie liest sich gut, aber eine Zahl kann sich verändert haben. Am Ende hast du eine Methode mit 3 Schritten zum Prüfen.",
+     "lines": [
+      "GLATTE ZUSAMMENFASSUNG:",
+      "FAKTEN NOCH DRIN?"
+     ],
+     "tag": "KI + LANGES PDF",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Das ist das Problem. Du siehst glatte Sätze und einen sicheren Ton. Du siehst nicht, von welcher Seite ein Gedanke stammt, oder ob sich eine Zahl heimlich geändert hat. Also lass das Modell seine Belege zeigen.",
+     "title": "WAS DU SIEHST, WAS NICHT",
+     "left": {
+      "title": "Du siehst",
+      "items": [
+       "Glatte Sätze",
+       "Einen sicheren Ton"
+      ]
+     },
+     "right": {
+      "title": "Du siehst nicht",
+      "items": [
+       "Von welcher Seite es stammt",
+       "Ob eine Zahl sich änderte"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "glatte",
+      "Seite"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Das ist der Plan. Eins: Zitate mit Seitenzahlen verlangen. Zwei: einen Abschnitt nach dem anderen zusammenfassen. Drei: drei Aussagen selbst an der Quelle prüfen. Danach schauen wir auf die Grenzen, auch auf ein bekanntes Paper.",
+     "title": "DER PLAN IN 3 SCHRITTEN",
+     "items": [
+      "Zitate mit Seitenzahlen",
+      "Ein Abschnitt nach dem anderen",
+      "3 Aussagen selbst prüfen"
+     ],
+     "beats": [
+      "Zitate",
+      "Abschnitt",
+      "prüfen"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Warum lange PDFs durchrutschen",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Zuerst die Größe. Laut den PDF-Dokus von Anthropic braucht eine Seite typischerweise 1500 bis 3000 Tokens, allein für den Text. Außerdem geht jede Seite als Bild hinein und fügt höchstens 1568 Tokens hinzu.",
+     "value": "1500–3000",
+     "label": "Tokens pro Seite, nur Text",
+     "beats": [
+      "1500",
+      "Bild"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+     "v": "compare",
+     "say": "Ein angenommenes Beispiel: ein Geschäftsbericht mit 300 Seiten. Bei 1500 Tokens pro Seite sind das 450.000 Tokens. Bei 3000 sind es 900.000. Nur Text, und du hast noch nichts gefragt.",
+     "title": "ANGENOMMEN: 300 SEITEN",
+     "left": {
+      "title": "Bei 1500 pro Seite",
+      "items": [
+       "300 × 1500",
+       "= 450.000 Tokens"
+      ]
+     },
+     "right": {
+      "title": "Bei 3000 pro Seite",
+      "items": [
+       "300 × 3000",
+       "= 900.000 Tokens"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "450.000",
+      "900.000"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+     "v": "compare",
+     "say": "Laut Doku nimmt eine Anfrage bis zu 600 Seiten auf, bei einem Modell mit einer Million Tokens Fenster, und 100 Seiten bei 200 Tausend. Seiten sind nur eine Grenze. Dichte PDFs können das Fenster zuerst füllen.",
+     "title": "GRENZEN EINER ANFRAGE",
+     "left": {
+      "title": "Fenster mit 200 Tausend",
+      "items": [
+       "Bis zu 100 Seiten",
+       "Füllt sich früher"
+      ]
+     },
+     "right": {
+      "title": "Fenster mit 1 Million",
+      "items": [
+       "Bis zu 600 Seiten",
+       "Dichte PDFs füllen es trotzdem"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "600",
+      "100"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+     "v": "quote",
+     "say": "Aber hineinpassen heißt nicht verstehen. Die Doku sagt, mehr Kontext sei nicht automatisch besser: Mit wachsender Token-Zahl sinken Genauigkeit und Abruf. Das nennen sie Context Rot.",
+     "tag": "AUS DER DOKU",
+     "text": "Mehr Kontext ist nicht automatisch besser.",
+     "beats": [
+      "Token",
+      "Context Rot"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    },
+    {
+     "v": "flow",
+     "say": "Stell es dir so vor. Das ist ein Bild, keine Messung. Eine lange Eingabe, unschärferer Abruf, und Lücken werden mit plausibel klingendem Text gefüllt.",
+     "title": "EIN BILD: DIE LÜCKE",
+     "nodes": [
+      "Langes Dokument hinein",
+      "Abruf wird unscharf",
+      "Lücken werden gefüllt"
+     ],
+     "caption": "Ein Bild, keine Messung",
+     "beats": [
+      "lange",
+      "unschärferer",
+      "Lücken"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Schritt 1: Zitate mit Seiten",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Schritt eins. Bei langen Dokumenten rät Anthropic, das Modell zuerst die relevanten Stellen zitieren zu lassen und dann die Aufgabe zu erledigen. So bleibt es am echten Text und kann den Rest ausblenden.",
+     "tag": "OFFIZIELLE EMPFEHLUNG",
+     "text": "Erst die relevanten Stellen zitieren, dann antworten.",
+     "beats": [
+      "zitieren",
+      "Aufgabe"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "terminal",
+     "say": "Hier ein Prompt zum Kopieren. Zitiere die Stellen, die meine Frage beantworten. Gib jedem Zitat die Seitenzahl. Gibt es keine, sag: keine relevanten Zitate gefunden. Antworte dann nur aus diesen Zitaten.",
+     "title": "PROMPT: ZUERST ZITATE",
+     "nodes": [
+      "Erst zitieren",
+      "Seitenzahl dazu",
+      "Aus Zitaten antworten"
+     ],
+     "caption": "Eine Vorlage von uns, aus der Doku abgeleitet",
+     "beats": [
+      "Zitiere",
+      "Seitenzahl",
+      "keine"
+     ],
+     "term": {
+      "title": "unsere eigene Vorlage",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "> Zitiere die Stellen, die antworten."
+       },
+       {
+        "out": "> Gib jedem Zitat die Seitenzahl."
+       },
+       {
+        "out": "> Keine? Sag »Keine relevanten Zitate«."
+       },
+       {
+        "out": "> Antworte nur aus den Zitaten."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Warum Seitenzahlen? Du kannst die genaue Seite in Sekunden öffnen. Ein erfundenes Zitat findest du dort nicht. Und kann das Modell etwas nicht zitieren, hat die Aussage noch keinen Beleg.",
+     "title": "WARUM SEITENZAHLEN",
+     "items": [
+      "Genaue Seite öffnen",
+      "Erfundenes passt nicht",
+      "Kein Zitat: kein Beleg"
+     ],
+     "beats": [
+      "öffnen",
+      "erfundenes",
+      "Beleg"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "quote",
+     "say": "Eine Zeile hilft noch: die Erlaubnis zu sagen, dass es etwas nicht weiß. Laut Anthropic-Leitfaden kann das Zulassen von Unsicherheit falsche Angaben stark verringern. Schreib: Steht es nicht im PDF, antworte »nicht im Dokument«.",
+     "tag": "ERLAUBNIS ZU »NEIN«",
+     "text": "Steht es nicht im Dokument, sag es.",
+     "beats": [
+      "weiß",
+      "nicht im"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Vergleich beide. Eine schlichte Zusammenfassung liefert glatten Text ohne etwas zum Prüfen. Mit Zitaten zuerst steht neben jeder Aussage ein Beleg, das Prüfen geht viel schneller.",
+     "title": "SCHLICHT ODER ZITATE ZUERST",
+     "left": {
+      "title": "Schlichte Zusammenfassung",
+      "items": [
+       "Glatter Text",
+       "Nichts zum Prüfen"
+      ]
+     },
+     "right": {
+      "title": "Zitate zuerst",
+      "items": [
+       "Zitat plus Seite",
+       "Schnell prüfbar"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "glatten",
+      "Beleg"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Eine Warnung. Der Anthropic-Leitfaden selbst sagt, diese Techniken verringern Halluzinationen deutlich, beseitigen sie aber nicht. Also öffne die Seite und vergleiche die Worte.",
+     "title": "ZITATE KÖNNEN TROTZDEM FEHLEN",
+     "items": [
+      "Seite öffnen, nicht nur glauben",
+      "Ein Zitat kann leicht verändert sein",
+      "Weniger Fehler, nicht null"
+     ],
+     "beats": [
+      "verringern",
+      "Seite"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Schritt 2: Abschnitt für Abschnitt",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Schritt zwei. Gib nicht das ganze PDF auf einmal. Teile es nach Kapitel oder Überschrift. Fasse jeden Teil mit Zitaten und Seiten zusammen. Dann füge die kurzen Notizen zu einer Zusammenfassung zusammen.",
+     "title": "ABSCHNITT FÜR ABSCHNITT",
+     "nodes": [
+      "Nach Kapitel teilen",
+      "Jeden Teil zusammenfassen",
+      "Notizen zusammenführen"
+     ],
+     "caption": "Auch die Doku rät, dichte PDFs zu teilen",
+     "beats": [
+      "Teile",
+      "Fasse",
+      "zusammen"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+     "v": "terminal",
+     "say": "Der Prompt für jeden Teil ist kurz. Nur Teil 3, Seiten 41 bis 58. Fünf Stichpunkte. Jeder Punkt hat ein Zitat und seine Seite. Kein Wissen von außen.",
+     "title": "PROMPT FÜR EINEN TEIL",
+     "nodes": [
+      "Ein Teil",
+      "5 Stichpunkte",
+      "Seiten dabei"
+     ],
+     "caption": "Ein Beispiel",
+     "beats": [
+      "Teil 3",
+      "Seite",
+      "außen"
+     ],
+     "term": {
+      "title": "Beispiel",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Nur Teil 3 (Seiten 41–58)."
+       },
+       {
+        "out": "5 Stichpunkte, jeweils mit:"
+       },
+       {
+        "out": "einem Zitat + Seitenzahl."
+       },
+       {
+        "out": "Kein Wissen von außen."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Für das Zusammenführen gib dem Modell nur deine kurzen Notizen mit Zitaten und Seitenzahlen. Sag ihm, es soll jede Seitenzahl behalten. Die Endfassung entsteht dann aus geprüften Notizen, nicht aus dem rohen PDF, und du kannst sie weiter prüfen.",
+     "title": "DAS ZUSAMMENFÜHREN: UNSERE LOGIK",
+     "items": [
+      "Nur geprüfte Notizen geben",
+      "Jede Seitenzahl behalten",
+      "Endfassung bleibt prüfbar"
+     ],
+     "beats": [
+      "Notizen",
+      "Seitenzahl"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "Warum hilft das? Das ist unsere Überlegung, kein Benchmark. Jeder Teil ist viel kleiner, das Modell hat weniger zu verwechseln, und jede Notiz ist klein genug, dass du sie prüfen kannst.",
+     "title": "UNSERE ÜBERLEGUNG",
+     "left": {
+      "title": "Ein großer Prompt",
+      "items": [
+       "Ganzes PDF auf einmal",
+       "Dichte Seiten füllen das Fenster"
+      ]
+     },
+     "right": {
+      "title": "Abschnitt für Abschnitt",
+      "items": [
+       "Ein Teil pro Lauf",
+       "Kleine, prüfbare Notizen"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "kleiner",
+      "prüfen"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Eine Falle: ein Fakt, der eine Grenze überschreitet. Eine Tabelle kann in einem Teil anfangen und im nächsten enden. Lass ein paar Zeilen Überlappung und prüfe Namen und Zahlen nach dem Zusammenführen.",
+     "title": "ACHTE AUF DIE NÄHTE",
+     "items": [
+      "Fakten über zwei Teile",
+      "Ein paar Zeilen überlappen",
+      "Nach dem Merge Namen, Zahlen prüfen"
+     ],
+     "beats": [
+      "Tabelle",
+      "Überlappung",
+      "Zahlen"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    }
+   ]
+  },
+  {
+   "title": "Schritt 3: drei Aussagen prüfen",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Schritt drei. Wähle drei Aussagen aus der Zusammenfassung. Eine Zahl oder ein Datum. Einen Namen oder ein Zitat. Und eine Aussage, die dich überrascht hat. Überraschungen verdienen die meiste Prüfung.",
+     "title": "3 AUSSAGEN WÄHLEN",
+     "items": [
+      "1 Zahl oder Datum",
+      "1 Name oder Zitat",
+      "1 überraschende Aussage"
+     ],
+     "beats": [
+      "Zahl",
+      "Name",
+      "überrascht"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "Damit das Modell sich selbst prüft, nutze die Methode der Doku. Suche zu jeder Aussage ein stützendes Zitat. Gibt es keins, entferne die Aussage und markiere sie mit leeren eckigen Klammern.",
+     "title": "SELBSTPRÜFUNGS-PROMPT",
+     "nodes": [
+      "Jede Aussage",
+      "Zitat suchen",
+      "Kein Zitat: entfernen"
+     ],
+     "caption": "Verringert Fehler, nicht alle",
+     "beats": [
+      "Zitat",
+      "entferne"
+     ],
+     "term": {
+      "title": "aus dem offiziellen Leitfaden",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Prüfe jede Aussage deiner Zusammenfassung:"
+       },
+       {
+        "out": "finde ein wörtliches Zitat dafür."
+       },
+       {
+        "out": "Kein Zitat? Entferne die Aussage."
+       },
+       {
+        "out": "Markiere die Entfernung mit []."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Dann der menschliche Teil. Öffne die zitierte Seite, lies das Zitat im Zusammenhang und gleiche die Zahl oder den Namen ab. Fällt eine Aussage durch, behandle den ganzen Abschnitt als verdächtig und lass ihn neu laufen.",
+     "title": "DER 3-AUSSAGEN-CHECK",
+     "nodes": [
+      "3 Aussagen wählen",
+      "Zitierte Seite öffnen",
+      "Abgleichen oder falsch markieren"
+     ],
+     "caption": "Ein Fehler: Abschnitt neu laufen lassen",
+     "beats": [
+      "Öffne",
+      "gleiche",
+      "neu"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Ein angenommenes Beispiel. Die Zusammenfassung sagt, die Studie dauerte 12 Wochen, und nennt Seite 14. Du öffnest Seite 14, dort stehen 8 Wochen. Das ist ein Fehler. Du lässt den Abschnitt neu laufen und prüfst auch seine übrigen Aussagen.",
+     "title": "ANGENOMMEN: EINE ABWEICHUNG",
+     "left": {
+      "title": "Die Zusammenfassung sagt",
+      "items": [
+       "12 Wochen",
+       "Nennt Seite 14"
+      ]
+     },
+     "right": {
+      "title": "Seite 14 sagt",
+      "items": [
+       "8 Wochen",
+       "Abweichung: neu laufen"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "12",
+      "Seite 14",
+      "8"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Sei ehrlich, was drei Prüfungen bedeuten. Sie fangen offensichtliche Probleme schnell ab und zeigen, ob die Zitate echt sind. Sie beweisen nicht, dass die anderen Aussagen stimmen. Bei einem Vertrag oder einer medizinischen Studie lies die Schlüsselseiten selbst.",
+     "title": "3 PRÜFUNGEN SIND EINE STICHPROBE",
+     "left": {
+      "title": "Das erfährst du",
+      "items": [
+       "Offensichtliche Fehler, schnell",
+       "Ob die Zitate echt sind"
+      ]
+     },
+     "right": {
+      "title": "Das nicht",
+      "items": [
+       "Dass alle anderen stimmen",
+       "Dass nichts Wichtiges fehlt"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "echt",
+      "beweisen"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Tiefer: mitten im Text verloren",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Jetzt tiefer. 2023 veröffentlichten Nelson Liu und Kollegen ein Paper namens »Lost in the Middle«, später im Journal TACL. Sie maßen, wie Sprachmodelle lange Eingaben nutzen.",
+     "tag": "PAPER · TACL 2024",
+     "text": "Modelle nutzen lange Eingaben nicht robust.",
+     "beats": [
+      "2023",
+      "TACL"
+     ],
+     "src": "https://aclanthology.org/2024.tacl-1.9/",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Der Test: Gib dem Modell 10, 20 oder 30 Dokumente, aber nur eines enthält die Antwort. Verschiebe dieses Dokument dann: Anfang, Mitte, Ende. Und miss, wie oft die Antwort stimmt.",
+     "title": "SO TESTETEN SIE",
+     "nodes": [
+      "10, 20 oder 30 Dokumente",
+      "Eines hat die Antwort",
+      "Verschieben, Genauigkeit messen"
+     ],
+     "caption": "Fragen beantworten, NaturalQuestions-Open",
+     "beats": [
+      "10",
+      "eines",
+      "miss"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Das Ergebnis: eine U-förmige Kurve. Die Genauigkeit war am höchsten, wenn die Antwort am Anfang oder Ende stand, und fiel in der Mitte. Auch Modelle für lange Kontexte entkamen dem nicht.",
+     "value": "U-FÖRMIG",
+     "label": "hoch am Anfang und Ende, niedrig in der Mitte",
+     "beats": [
+      "Anfang",
+      "Mitte"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Hier echte Zahlen aus dem Paper, für ein Modell, GPT-3.5-Turbo, mit 20 Dokumenten. Antwort im ersten Dokument: 75,8 Prozent richtig. Im zehnten: 53,8 Prozent.",
+     "title": "20 DOKUMENTE, EIN MODELL",
+     "left": {
+      "title": "Antwort in Dokument 1",
+      "items": [
+       "75,8 % richtig",
+       "Die beste Position"
+      ]
+     },
+     "right": {
+      "title": "Antwort in Dokument 10",
+      "items": [
+       "53,8 % richtig",
+       "Nahe der Mitte"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "75,8",
+      "53,8"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Und jetzt das Auffällige. Ganz ohne Dokumente erreichte dasselbe Modell 56,1 Prozent. Stand die Antwort in der Mitte, war es mit Dokumenten also schlechter als ohne.",
+     "value": "56,1 %",
+     "label": "Genauigkeit ganz ohne Dokumente",
+     "beats": [
+      "56,1",
+      "ohne"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Bleib beim Umfang ehrlich. Das waren Modelle von 2023, getestet an Fragenbeantwortung und einer Schlüssel-Wert-Suche. Manche Modelle lösten die Suche perfekt. Das Paper sagt nicht, wie heutige Modelle sich verhalten, oder dass dein PDF scheitert.",
+     "title": "EHRLICHER UMFANG",
+     "left": {
+      "title": "Das Paper zeigt",
+      "items": [
+       "Modelle von 2023",
+       "Fragen, Schlüssel-Wert-Suche"
+      ]
+     },
+     "right": {
+      "title": "Es zeigt nicht",
+      "items": [
+       "Wie heutige Modelle sich verhalten",
+       "Dass dein PDF scheitert"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "2023",
+      "heutige"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Was tust du damit? Setze das Wichtigste an den Anfang oder das Ende deines Prompts. Bevorzuge kleinere Teile. Und teste dein eigenes Setup: Versteck einen bekannten Fakt in der Mitte eines Dokuments und sieh nach, ob ihn die Zusammenfassung behält.",
+     "title": "WAS DU DARAUS MACHST",
+     "items": [
+      "Wichtiges an Anfang oder Ende",
+      "Kleinere Teile bevorzugen",
+      "Test: 1 Fakt in der Mitte"
+     ],
+     "beats": [
+      "Anfang",
+      "kleinere",
+      "Versteck"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Anthropic rät außerdem, lange Dokumente nach oben zu setzen, über deine Frage. Die Frage am Ende kann die Qualität in ihren Tests um bis zu 30 Prozent verbessern.",
+     "value": "30 %",
+     "label": "bis zu, in Anthropics Tests, mit der Frage am Ende",
+     "beats": [
+      "30",
+      "Ende"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Fazit",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Kurz gesagt. Zitate mit Seitenzahlen verlangen. Einen Abschnitt nach dem anderen zusammenfassen. Drei Aussagen an der Quelle prüfen. Jeder Schritt macht einen Fehler leichter auffindbar, keiner macht ihn unmöglich. Und das Paper mahnt: Die Mitte langer Eingaben war in ihren Tests die schwächste Stelle.",
+     "title": "FAZIT",
+     "nodes": [
+      "Zitate plus Seiten",
+      "Ein Abschnitt nach dem anderen",
+      "3 Aussagen prüfen"
+     ],
+     "caption": "Dann öffne die Seite selbst",
+     "beats": [
+      "Zitate",
+      "Abschnitt",
+      "drei"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Hält eine glatte Zusammenfassung die Fakten also noch? Jetzt kannst du es herausfinden. Probier es jetzt: Nimm ein PDF, das du gut kennst, nutze den Zitat-Prompt und öffne drei der zitierten Seiten. Passen sie, vertraue ein wenig mehr.",
+     "title": "JETZT TESTEN",
+     "items": [
+      "Ein bekanntes PDF wählen",
+      "Zitat-Prompt laufen lassen",
+      "3 zitierte Seiten öffnen",
+      "Passt: etwas mehr vertrauen"
+     ],
+     "beats": [
+      "PDF",
+      "drei",
+      "Passen"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  }
+ ],
+ "format": "mini_project",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "runnable_code",
+  "decision_framework",
+  "pitfalls"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als Annahme markierte Zahlen dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-06",
+   "claim": "Lost in the Middle: Genauigkeit sinkt, wenn die Info in der Mitte steht; 20 Dokumente, GPT-3.5-Turbo 75,8 % (erstes), 53,8 % (zehntes), 56,1 % ohne Dokumente; Modelle von 2023"
+  },
+  {
+   "url": "https://aclanthology.org/2024.tacl-1.9/",
+   "verified": "2026-12-06",
+   "claim": "Paper erschienen in TACL Band 12, 2024"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "Lange Dokumente nach oben; Frage am Ende bis zu 30 %; erst zitieren"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "»Weiß nicht« erlauben; wörtliche Zitate; jede Aussage mit Zitat prüfen; verringert, beseitigt nicht"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-06",
+   "claim": "Mehr Kontext nicht automatisch besser; Context Rot; 1 Mio. gegenüber 200 Tsd.; 600 gegenüber 100 Seiten"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "verified": "2026-12-06",
+   "claim": "Grenzen 600/100 Seiten; 1500–3000 Text-Tokens pro Seite; höchstens 1568 Bild-Tokens; dichte PDFs teilen"
+  }
+ ],
+ "native_review": false
+}

@@ -1,0 +1,218 @@
+{
+ "outro": {
+  "takeaway": "Glatt heißt nicht vollständig.",
+  "action": "Zitate mit Seiten verlangen.",
+  "next": "Prompts schreiben"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 8",
+ "title": "PDF mit KI zusammenfassen, Fakten behalten",
+ "steps": [
+  "PROBLEM",
+  "ZITATE",
+  "ABSCHNITTE",
+  "PRÜFEN"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Glatte KI-Kurzfassung:",
+    "Fakten noch drin?"
+   ],
+   "say": "Glatte KI-Zusammenfassung, aber sind die Fakten drin?",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "ZITAT",
+   "sub": "lass sie exakte Worte zeigen",
+   "say": "Die Lösung: Lass sie wörtlich zitieren.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "+ SEITE",
+   "label": "jedes Zitat bekommt eine Seitenzahl",
+   "sub": "Seite öffnen, prüfen",
+   "say": "Gib jedem Zitat eine Seitenzahl.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Kopiere diesen Prompt: zitieren, Seite nennen, sonst Bescheid sagen.",
+   "sub": "Eine Vorlage von uns",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "DIESEN PROMPT KOPIEREN",
+   "tone": "green",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "Zitiere, was antwortet, mit Seitenzahl. Keins? Sag es.",
+    "events": [
+     {
+      "say": "Beispiel: Zitat + Seite 14"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "WARUM NICHT ALLES EINFÜGEN?",
+   "sub": "Die Position im Text zählt",
+   "say": "Warum nicht alles auf einmal einfügen?",
+   "src": "https://arxiv.org/abs/2307.03172"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Eine Studie von 2023: Antwort in Dokument eins, 75,8 Prozent richtig. In Dokument zehn, 53,8.",
+   "sub": "Ein Modell, 20 Dokumente",
+   "src": "https://arxiv.org/abs/2307.03172",
+   "caption": "ANTWORT-POSITION ZÄHLT",
+   "tone": "yellow",
+   "visual": {
+    "kind": "bars",
+    "unit": "%",
+    "items": [
+     {
+      "label": "Dok. 1",
+      "value": 75.8,
+      "color": "green"
+     },
+     {
+      "label": "Dok. 10",
+      "value": 53.8,
+      "color": "red"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 SCHRITTE",
+   "items": [
+    "Zitate plus Seiten",
+    "Ein Abschnitt nach dem anderen",
+    "3 Aussagen prüfen"
+   ],
+   "sub": "Schritt 1",
+   "say": "Eins: Verlange Zitate mit Seitenzahlen.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Zwei: ein Abschnitt nach dem anderen, nicht die ganze Datei.",
+   "sub": "Ein Beispiel",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "caption": "EIN TEIL PRO LAUF",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Nur Teil 3 (Seiten 41–58)."
+     },
+     {
+      "out": "5 Stichpunkte, je ein Zitat."
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 SCHRITTE",
+   "items": [
+    "Zitate plus Seiten",
+    "Ein Abschnitt nach dem anderen",
+    "3 Aussagen prüfen"
+   ],
+   "sub": "Schritt 2",
+   "say": "So bleibt jede Notiz klein genug zum Prüfen.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 SCHRITTE",
+   "items": [
+    "Zitate plus Seiten",
+    "Ein Abschnitt nach dem anderen",
+    "3 Aussagen prüfen"
+   ],
+   "sub": "Schritt 3",
+   "say": "Drei: Wähle 3 Aussagen und prüfe sie an der Quelle.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "Zitate plus Seiten",
+    "Ein Abschnitt nach dem anderen",
+    "3 Aussagen prüfen"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz gesagt: Zitate, Abschnitte, dann drei Prüfungen.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "JETZT TESTEN",
+   "hint": "3 Seiten öffnen, die dein Text zitiert",
+   "sub": "Nächstes Mal: Prompts schreiben",
+   "say": "Eine glatte Zusammenfassung kann Fakten auslassen. Probier es jetzt: Öffne drei zitierte Seiten.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "analysis"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als Annahme markierte Zahlen dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-06",
+   "claim": "Lost in the Middle: 20 Dokumente GPT-3.5-Turbo 75,8 % erstes gegenüber 53,8 % zehntes; Modelle von 2023"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Erst Zitate; Aussagen mit Zitaten prüfen; verringert, beseitigt nicht"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "Bei langen Dokumenten zuerst die relevanten Stellen zitieren"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "verified": "2026-12-06",
+   "claim": "Dichte PDFs in Abschnitte teilen"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

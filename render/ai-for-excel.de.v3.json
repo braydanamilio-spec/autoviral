@@ -1,0 +1,231 @@
+{
+ "outro": {
+  "takeaway": "KI nennt Summen, du prüfst.",
+  "action": "Addiere 3 Zeilen vor dem Vertrauen.",
+  "next": "Prompts schreiben"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 12",
+ "title": "Die KI-Summe: stimmt sie?",
+ "steps": [
+  "SUMME",
+  "ADDIEREN",
+  "TREFFER",
+  "REGELN"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Die KI nannte 1 Summe.",
+    "Stimmt sie?"
+   ],
+   "say": "Die KI nannte 1 Summe. Stimmt sie?",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "PRÜFEN",
+   "sub": "bevor du vertraust",
+   "say": "Vertrau ihr nicht, prüf sie.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "3",
+   "label": "Zeilen, von Hand addierbar",
+   "sub": "angenommene Zahlen",
+   "say": "Teste an 3 Zeilen, die du von Hand addieren kannst.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Drei Zeilen: Nord 120, Süd 80, Nord 50.",
+   "sub": "Ein Beispiel",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "caption": "3 BEISPIELZEILEN",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Nord  Stifte  120"
+     },
+     {
+      "out": "Süd   Stifte   80"
+     },
+     {
+      "out": "Nord  Stifte   50"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "SUMME FÜR NORD?",
+   "sub": "Erst von Hand addieren",
+   "say": "Wie hoch ist die Summe für Nord?",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "170",
+   "label": "120 + 50, von Hand",
+   "sub": "angenommene Zahlen",
+   "say": "120 plus 50 sind 170.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Eine richtige Formel muss 170 zeigen.",
+   "sub": "Ein Beispiel",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "caption": "TREFFER: 170",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "=SUMMEWENNS(C2:C4;A2:A4;\"Nord\")"
+     },
+     {
+      "out": "170  ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 REGELN",
+   "items": [
+    "Spalten, nicht Daten",
+    "Formel plus Grund",
+    "An 3 Zeilen testen"
+   ],
+   "sub": "Regel 1",
+   "say": "Eins: Beschreibe Spalten, nicht Daten.",
+   "src": "https://support.google.com/docs/answer/3238496"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 REGELN",
+   "items": [
+    "Spalten, nicht Daten",
+    "Formel plus Grund",
+    "An 3 Zeilen testen"
+   ],
+   "sub": "Regel 2",
+   "say": "Zwei: Verlange eine Formel und den Grund.",
+   "src": "https://support.google.com/docs/answer/3238496"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Siehst du 250, wurde Süd versehentlich addiert.",
+   "sub": "Ein Beispiel",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "caption": "FALSCH: 250",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "=SUMME(C2:C4)"
+     },
+     {
+      "out": "250  ✗"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 REGELN",
+   "items": [
+    "Spalten, nicht Daten",
+    "Formel plus Grund",
+    "An 3 Zeilen testen"
+   ],
+   "sub": "Regel 3",
+   "say": "Drei: Teste an drei Zeilen.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "Beschreiben, nicht einfügen",
+    "Formel plus Grund",
+    "3 Zeilen von Hand"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz gesagt: beschreiben, nach dem Grund fragen, von Hand addieren.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "JETZT TESTEN",
+   "hint": "3 Zeilen addieren, dann vertrauen",
+   "sub": "Nächstes Mal: Prompts schreiben",
+   "say": "Stimmte die Summe also? Probier es jetzt: Addiere 3 Zeilen von Hand.",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als Annahme markierte Zahlen dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "verified": "2026-12-06",
+   "claim": "SUMIFS-Syntax und Anforderungen"
+  },
+  {
+   "url": "https://support.microsoft.com/de-de/office/summewenns-funktion-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "verified": "2026-12-06",
+   "claim": "Deutscher Name SUMMEWENNS; Syntax mit Semikolon"
+  },
+  {
+   "url": "https://support.google.com/docs/answer/3238496",
+   "verified": "2026-12-06",
+   "claim": "Google Sheets SUMIFS: Zeilen müssen alle Kriterien erfüllen"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+   "verified": "2026-12-06",
+   "claim": "XLOOKUP: Standard genauer Treffer; nicht gefunden"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}
