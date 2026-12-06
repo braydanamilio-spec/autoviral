@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Size budgets: each HTML page < 150 KB raw, site/public < PUBLIC_MB (tests/budget_limits.py), tracked repo < 400 MB, <= 19,000 files, <= 25 MiB each. Usage: check_budget.py [public]"""
-import os, subprocess, sys
+import collections, os, re, subprocess, sys
 from budget_limits import PUBLIC_MB
 PUB = sys.argv[1] if len(sys.argv) > 1 else "site/public"
 err = []; big = []
@@ -20,6 +20,22 @@ repo = sum(os.path.getsize(f) for f in files if f and os.path.isfile(f))
 if repo > 400e6: err.append("tracked repo %.0fMB > 400MB" % (repo / 1e6))
 for f in files:
     if f and os.path.isfile(f) and os.path.getsize(f) > 25e6: err.append("tracked file >25MB: " + f)
+# where the megabytes are (public annotation): by file type, by top folder, and inline <script> code inside HTML
+ext, top, inline = collections.Counter(), collections.Counter(), collections.Counter()
+for r, _, fs in os.walk(PUB):
+    for f in fs:
+        p = os.path.join(r, f); s = os.path.getsize(p)
+        ext[f.rsplit(".", 1)[-1]] += s
+        rel = os.path.relpath(p, PUB).split(os.sep)
+        top["/".join(rel[:2]) if rel[0] in ("img", "assets", "apps") and len(rel) > 2 else (rel[0] if len(rel) > 1 else "(root)")] += s
+        if f.endswith(".html"):
+            h = open(p, encoding="utf-8", errors="replace").read()
+            head = h.partition("</head>")[0]
+            for k, t in (("head", head), ("body", h[len(head):])):
+                inline[k] += sum(len(m.encode()) for m in re.findall(r"<script(?![^>]*(?:src=|json))[^>]*>.*?</script>", t, re.S))
+            inline["inline svg"] += sum(len(m.encode()) for m in re.findall(r"<svg.*?</svg>", h, re.S))
+mb = lambda c, n: ", ".join("%s %.1f" % (k, v / 1e6) for k, v in c.most_common(n))
+print("::notice title=size breakdown MB::total %.1f, files %d | types: %s | folders: %s | in html: %s" % (tot / 1e6, count, mb(ext, 8), mb(top, 10), mb(inline, 3)))
 print("budget: public=%.1fMB files=%d repo=%.0fMB pages>150KB=%d" % (tot / 1e6, count, repo / 1e6, len(big)))
 for e in err: print("ERR", e)
 if err: print("::error title=size budget::" + "%0A".join(err[:20]).replace("\n", " "))   # readable through the public check-run API
