@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T12:00:15Z",
+ "updated": "2026-12-06T12:05:21Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -730,21 +730,23 @@
      "2026-12-06T05:01:03Z",
      "2026-12-06T11:30:09Z"
     ],
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 47644118102,
     "since": "2026-12-06T11:30:09Z",
     "sig": "2310df7fa8a5916a",
     "script_sha": "60fdabdb16b180d9",
-    "reason": "",
+    "reason": "POST 89.2: on-screen text differs from the script (OCR): [\"stray glyph 'at’s' at t=33.1\"]; [layout] text near/over safe-area or zone gaps at t=[130.9, 218.2] s (['content/subtitle gap']); [visual] 6/29 scenes are mostly empty cards (t=[103.1, 174.7, 194.0, 240.4, 247.4, 272.1] s): fill the card (bigger type, add a diagram/number/example) or merge scenes; [visual] lopsided scenes (content crammed in one half)",
     "alert": false,
-    "tries": 1,
+    "tries": 0,
     "scores": {
-     "draft": 94.9
+     "draft": 94.9,
+     "post": 89.2
     },
-    "updated": "2026-12-06T05:04:26Z"
+    "updated": "2026-12-06T12:05:21Z",
+    "fails": 1
    },
-   "updated": "2026-12-06T11:30:09Z",
+   "updated": "2026-12-06T12:05:21Z",
    "qc": {
     "draft": {
      "total": 65.3,
