@@ -30,4 +30,4 @@ Workflow `seo-watch` runs `tests/check_seo_live.py` against the live domain and 
 - **Fake "SEO" or takedown emails, injected links.** Nothing user-generated is published (contact form only), so there is no comment spam surface; `seo_policy.py` would flag injected hidden text in our own output.
 
 ## 6. Owner-only
-Search Console is verified (2026-12-06). Bing Webmaster still needs the owner's sign-in (IndexNow already reaches Bing with the public key). Review Cloudflare WAF/rate-limit state against `docs/SECURITY.md` §3.2. Fill the Impressum/Mentions légales pages.
+Search Console and Bing Webmaster are verified (2026-12-06); never delete their DNS records (TXT `google-site-verification`, Bing CNAME → `verify.bing.com`). IndexNow uses the public key file; check Bing Webmaster → IndexNow after the first submission. Review Cloudflare WAF/rate-limit state against `docs/SECURITY.md` §3.2. Fill the Impressum/Mentions légales pages.

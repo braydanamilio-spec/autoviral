@@ -220,10 +220,10 @@ Not built: an agent that fixes red CI by itself (`anthropics/claude-code-action`
 
 ## 13. Growth plan: owner-only steps (2026-12-06; nothing waits on them)
 Plan: `docs/GROWTH-PLAN.md`. Needs the owner (account/ownership proof, not automatable):
-1. **Google Search Console**: add `aistepguide.com` as a Domain property (DNS TXT in Cloudflare), submit `https://aistepguide.com/sitemap_index.xml`. Steps in `docs/SEO-LAUNCH.md`.
-2. **Bing Webmaster Tools**: import the site from Search Console (one click) or verify by DNS; submit the same sitemap index. IndexNow already pings Bing/Yandex with the public key file.
+1. **Done 2026-12-06:** Google Search Console (Domain property, sitemap sent) and Bing Webmaster (sitemap sent, Processing). **Do NOT delete the two verification DNS records in Cloudflare:** the TXT `google-site-verification` and the Bing CNAME (`4781129d…` → `verify.bing.com`, DNS only); removing either un-verifies the property.
+2. IndexNow uses the public key file in the site (no account). After the first submission, check Bing Webmaster → IndexNow.
 3. Optional: Cloudflare Analytics token (see `docs/GROWTH.md`) so the weekly table in the plan can be filled automatically.
 Automated meanwhile: IndexNow on changed URLs, per-language sitemaps + hreflang test, JSON-LD live report (site-qa, report only), tool boxes in 74 guides.
 
 ## 14. SEO policy and early warning (2026-12-06)
-`docs/SEO-POLICY.md`; build gate `site/seo_policy.py` (site-deploy, web-publish); live watch `seo-watch` (`tests/check_seo_live.py`, issue "SEO watch failed"). Owner: check Cloudflare WAF rules R3/R4 (probes for /wp-login.php, /.env answer 404, not 403) and rate limiting; Bing Webmaster sign-in.
+`docs/SEO-POLICY.md`; build gate `site/seo_policy.py` (site-deploy, web-publish); live watch `seo-watch` (`tests/check_seo_live.py`, issue "SEO watch failed"). Owner: check Cloudflare WAF rules R3/R4 (probes for /wp-login.php, /.env answer 404, not 403) and rate limiting. Bing Webmaster is verified.
