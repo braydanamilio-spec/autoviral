@@ -1,0 +1,696 @@
+{
+ "outro": {
+  "takeaway": "Small, daily, checked.",
+  "action": "Do day one today: ask, check, note.",
+  "next": "AI glossary"
+ },
+ "lang": "en",
+ "tts": "auto",
+ "series": "AI STEP BY STEP",
+ "ep": "LONG 15",
+ "title": "Learn AI in 30 days: a beginner plan, 15 minutes a day",
+ "thumb": {
+  "line1": "15 MINUTES A DAY",
+  "line2": "30 DAYS.",
+  "badge": "30",
+  "tag": "A BEGINNER AI PLAN"
+ },
+ "chapters": [
+  {
+   "title": "Intro",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "What can 15 minutes a day do in 30 days? Here is a plan to learn AI from zero, one week at a time. Week one, basics. Week two, prompts. Week three, a small project. Week four, safety.",
+     "lines": [
+      "15 MINUTES A DAY",
+      "30 DAYS"
+     ],
+     "tag": "A 30-DAY AI PLAN",
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "compare",
+     "say": "Here is the idea. Many learners cram. A university learning centre suggests the opposite: several short sessions over days and weeks, not one or two marathons. It calls spacing one of the most impactful strategies.",
+     "title": "CRAM OR SPACE?",
+     "left": {
+      "title": "Marathons",
+      "items": [
+       "One or two long sessions",
+       "Everything at once",
+       "Nothing comes back"
+      ]
+     },
+     "right": {
+      "title": "Short and spaced",
+      "items": [
+       "Several short sessions",
+       "Over days and weeks",
+       "Topics come back"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "marathons",
+      "short sessions"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "points",
+     "say": "Here is the map. Week one, basics and a daily habit. Week two, prompts and checking answers. Week three, one small project. Week four, a safety review and a portfolio note. It is a plan, not a promise.",
+     "title": "THE 30-DAY MAP",
+     "items": [
+      "Week 1: basics and habit",
+      "Week 2: prompts and checks",
+      "Week 3: one small project",
+      "Week 4: safety and a note"
+     ],
+     "beats": [
+      "basics",
+      "prompts",
+      "project",
+      "safety"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    }
+   ]
+  },
+  {
+   "title": "Week 1: basics and a habit",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Week one is about showing up, days one to seven. You are not trying to master anything. You are making the habit so small that skipping it feels silly.",
+     "tag": "DAYS 1 TO 7",
+     "text": "Small and daily.",
+     "beats": [
+      "days one to seven",
+      "habit"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "flow",
+     "say": "Here is the daily habit. Five minutes: ask one small question. Five minutes: check the answer in a real source. Five minutes: write one line in a notes file. That is fifteen minutes.",
+     "title": "THE 15-MINUTE HABIT",
+     "nodes": [
+      "5 min: ask",
+      "5 min: check",
+      "5 min: note"
+     ],
+     "caption": "Same three steps every day",
+     "beats": [
+      "ask one small question",
+      "check the answer",
+      "one line"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "points",
+     "say": "Use week one to meet the basics. Days one and two, what a chat model is. Day three, tokens. Day four, the context window. Day five, hallucination: why AI sounds sure and is wrong. Days six and seven, go back over your notes.",
+     "title": "WEEK 1 TOPICS",
+     "items": [
+      "Days 1-2: what a model is",
+      "Day 3: tokens",
+      "Day 4: context window",
+      "Day 5: hallucination",
+      "Days 6-7: go back"
+     ],
+     "beats": [
+      "tokens",
+      "context window",
+      "hallucination",
+      "go back"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "A day one log can be tiny. Question: what is a token? Check: read the token page in the official docs. Note: one line, in your own words. This is a made-up example.",
+     "title": "DAY ONE LOG (EXAMPLE)",
+     "nodes": [
+      "Question",
+      "Check",
+      "Note"
+     ],
+     "caption": "Made-up example log",
+     "term": {
+      "title": "example",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Q: What is a token?"
+       },
+       {
+        "out": "Check: read the official token page"
+       },
+       {
+        "out": "Note: one line, my own words"
+       }
+      ]
+     },
+     "beats": [
+      "token",
+      "official docs"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "stat",
+     "say": "Why so small? A short session you actually do beats a long one you skip. A university learning centre gives fifteen to twenty minutes a day on class notes as an example. Fifteen minutes is our version.",
+     "value": "15-20 MIN",
+     "label": "a day on class notes, one university example",
+     "beats": [
+      "fifteen to twenty minutes",
+      "Fifteen minutes"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    }
+   ]
+  },
+  {
+   "title": "Week 2: prompts and checking",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Week two, days eight to fourteen. Now you practise two skills together: asking clearly, and checking what comes back. Asking without checking is only half of the skill.",
+     "tag": "DAYS 8 TO 14",
+     "text": "Ask clearly. Check always.",
+     "beats": [
+      "days eight to fourteen",
+      "checking"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "Use a simple skeleton. Task: what you want. Context: who you are. Format: how the answer should look. Limit: say not sure when you do not know. It is our own template, so adapt it.",
+     "title": "A PROMPT SKELETON (OURS)",
+     "nodes": [
+      "Task",
+      "Context",
+      "Format"
+     ],
+     "caption": "Our own template, adapt it",
+     "term": {
+      "title": "template",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Task: explain tokens"
+       },
+       {
+        "out": "Context: I am a beginner"
+       },
+       {
+        "out": "Format: five short lines"
+       },
+       {
+        "out": "Limit: say not sure if unsure"
+       }
+      ]
+     },
+     "beats": [
+      "Task",
+      "Context",
+      "Format",
+      "not sure"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Compare. Vague: tell me about tokens. Clear: explain tokens in five lines, I am a beginner, and say if you are unsure. Same topic, far more useful. Our prompt writing episode explains why.",
+     "title": "VAGUE OR CLEAR?",
+     "left": {
+      "title": "Vague",
+      "items": [
+       "Tell me about tokens",
+       "No reader named",
+       "No shape asked for"
+      ]
+     },
+     "right": {
+      "title": "Clear",
+      "items": [
+       "Explain in five lines",
+       "I am a beginner",
+       "Say if you are unsure"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "Vague",
+      "Clear",
+      "unsure"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Now check. Ask the AI for a supporting quote for each claim. Open the source yourself. If there is no quote, the claim goes. That comes from the official guide to reducing hallucinations.",
+     "title": "THE CHECK LOOP",
+     "nodes": [
+      "Ask for quotes",
+      "Open the source",
+      "No quote, cut it"
+     ],
+     "caption": "Unsupported means unchecked",
+     "beats": [
+      "quote",
+      "source",
+      "no quote"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Four checks fit in five minutes. Let the AI say I don't know. Ask for a quote. Run the same prompt twice and compare, because differences can signal made-up details. And always validate what matters. Our fact check episode shows how.",
+     "title": "THE 5-MINUTE CHECK",
+     "items": [
+      "Allow I don't know",
+      "Ask for a quote",
+      "Run it twice, compare",
+      "Validate what matters"
+     ],
+     "beats": [
+      "I don't know",
+      "quote",
+      "twice",
+      "validate"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "Even then, the guide says these techniques reduce hallucinations but do not eliminate them. So the risk is never zero. For anything important, you check.",
+     "value": "NOT ZERO",
+     "label": "hallucinations remain after these tricks",
+     "beats": [
+      "do not eliminate",
+      "never zero"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Week 3: one small project",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Week three, days fifteen to twenty one. Pick one small project that is real for you. Not an app. Not a business. One page, one checklist, or one tidy summary that you will actually use.",
+     "tag": "DAYS 15 TO 21",
+     "text": "One small, real project.",
+     "beats": [
+      "days fifteen to twenty one",
+      "real"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "compare",
+     "say": "Size it right. Too big: a whole app, weeks of work, no clear finish. Right size: one page or one checklist, done in a few short sessions, and you know when it is done.",
+     "title": "HOW BIG?",
+     "left": {
+      "title": "Too big",
+      "items": [
+       "A whole app",
+       "Weeks of work",
+       "No clear finish"
+      ]
+     },
+     "right": {
+      "title": "Right size",
+      "items": [
+       "One page or list",
+       "A few short sessions",
+       "You know when done"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "Too big",
+      "Right size"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "terminal",
+     "say": "Write a project card first. Goal: a one page packing list for a trip. Inputs: only your own notes. Done when: you checked every item. This is a made-up example.",
+     "title": "PROJECT CARD (EXAMPLE)",
+     "nodes": [
+      "Goal",
+      "Inputs",
+      "Done when"
+     ],
+     "caption": "Made-up example, use your own goal",
+     "term": {
+      "title": "project",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Goal: one-page packing list"
+       },
+       {
+        "out": "Inputs: only my own notes"
+       },
+       {
+        "out": "Done when: I checked each item"
+       }
+      ]
+     },
+     "beats": [
+      "Goal",
+      "Inputs",
+      "Done when"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Work in short sessions across the week. Try a first version yourself. Then ask AI to improve it. Then check and fix. Trying first is retrieval: recalling what you know before you look things up.",
+     "title": "THE PROJECT LOOP",
+     "nodes": [
+      "Try first",
+      "Ask AI",
+      "Check and fix"
+     ],
+     "caption": "Three short sessions",
+     "beats": [
+      "Try a first",
+      "ask AI",
+      "check and fix"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "points",
+     "say": "Need ideas? A checklist for study or travel. A one page summary of your own notes. A reply template you edit before sending. Or a simple weekly plan. Small, useful and finished.",
+     "title": "GOOD FIRST PROJECTS",
+     "items": [
+      "A study or travel checklist",
+      "A summary of your notes",
+      "A reply template to edit",
+      "A simple weekly plan"
+     ],
+     "beats": [
+      "checklist",
+      "summary",
+      "template",
+      "weekly plan"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    }
+   ]
+  },
+  {
+   "title": "Week 4: safety and a note",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Week four, days twenty two to thirty. First a safety review, because your project may have touched your own data. Then a portfolio note.",
+     "tag": "DAYS 22 TO 30",
+     "text": "Review, then show.",
+     "beats": [
+      "days twenty two to thirty",
+      "safety"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    },
+    {
+     "v": "points",
+     "say": "Run a privacy review on your own chats. What did you paste? Any names, ID numbers or secrets? Check whether history and training settings are on. And know that a temporary chat exists. Our privacy checklist episode has the full list.",
+     "title": "PRIVACY REVIEW",
+     "items": [
+      "What did I paste?",
+      "Names, IDs, secrets?",
+      "Are history and training on?",
+      "Could this be a temporary chat?"
+     ],
+     "beats": [
+      "paste",
+      "secrets",
+      "training",
+      "temporary chat"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    },
+    {
+     "v": "stat",
+     "say": "One fact from a provider's help page: a temporary chat stays out of history. It is not used for training while it is temporary. Yet a copy may be kept for up to thirty days for safety. Temporary is not the same as secret.",
+     "value": "UP TO 30 DAYS",
+     "label": "a safety copy of a temporary chat may be kept",
+     "beats": [
+      "up to thirty days",
+      "not the same as secret"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    },
+    {
+     "v": "terminal",
+     "say": "Then write a portfolio note. What you made. How you checked it. What the AI got wrong. And one thing you learned. It is a made-up example, and it is for you first.",
+     "title": "PORTFOLIO NOTE (EXAMPLE)",
+     "nodes": [
+      "What I made",
+      "How I checked",
+      "What AI got wrong"
+     ],
+     "caption": "One page, honest, made-up example",
+     "term": {
+      "title": "note",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Made: a one-page packing list"
+       },
+       {
+        "out": "Checked: each item vs my notes"
+       },
+       {
+        "out": "AI got wrong: a coat I do not own"
+       },
+       {
+        "out": "Learned: ask for the source"
+       }
+      ]
+     },
+     "beats": [
+      "What you made",
+      "How you checked",
+      "got wrong"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "A good note is honest. It shows your checks, admits the AI's mistakes, and says what is yours. A hype note hides all that. Keep claims modest: no note can promise you work or pay.",
+     "title": "TWO KINDS OF NOTE",
+     "left": {
+      "title": "Honest note",
+      "items": [
+       "Shows your checks",
+       "Admits AI mistakes",
+       "Says what is yours"
+      ]
+     },
+     "right": {
+      "title": "Hype note",
+      "items": [
+       "Hides the checks",
+       "Claims perfection",
+       "Hides AI use"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "honest",
+      "checks",
+      "hype"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Go deeper",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Go deeper. Why short sessions across days? Two ideas from learning science. First, spacing, which a university learning centre calls one of the most impactful strategies. Second, retrieval: recalling without looking.",
+     "lines": [
+      "WHY SPACING",
+      "AND RECALL"
+     ],
+     "tag": "GO DEEPER",
+     "layer": "expert",
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "compare",
+     "say": "Retrieval means recalling from memory, without looking. The Learning Scientists say it beats re-reading notes. Then you check your notes to fix errors and fill gaps. That check is your feedback.",
+     "title": "RE-READ OR RECALL?",
+     "left": {
+      "title": "Re-read",
+      "items": [
+       "Open the notes",
+       "Read them again",
+       "No test"
+      ]
+     },
+     "right": {
+      "title": "Recall first",
+      "items": [
+       "Close the notes",
+       "Write what you know",
+       "Then check and fix"
+      ]
+     },
+     "bad_left": true,
+     "layer": "expert",
+     "beats": [
+      "without looking",
+      "re-reading",
+      "feedback"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "flow",
+     "say": "Timing matters. The source says you need to forget a little for retrieval to work, so try recalling after the information has started to fade. In our reading, that means letting a day pass before you test yourself again.",
+     "title": "SPACED RECALL",
+     "nodes": [
+      "Forget a little",
+      "Recall it again",
+      "Check your notes"
+     ],
+     "caption": "Waiting is part of it",
+     "layer": "expert",
+     "beats": [
+      "forget a little",
+      "day pass"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "points",
+     "say": "Here is how we apply it. Day one, write what a token is. Day three, recall it without looking, then check. Day eight, recall the prompt skeleton. Day fifteen, recall the check loop. It is our schedule, not a tested one.",
+     "title": "OUR RECALL SCHEDULE",
+     "items": [
+      "Day 1: write what a token is",
+      "Day 3: recall, then check",
+      "Day 8: recall the skeleton",
+      "Day 15: recall the check loop"
+     ],
+     "layer": "expert",
+     "beats": [
+      "Day one",
+      "Day three",
+      "Day eight",
+      "Day fifteen"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "quote",
+     "say": "Be honest about limits. We found no study of this exact thirty day plan. It applies two general ideas, spacing and retrieval. It is free and evergreen, and it promises no work and no pay.",
+     "tag": "LIMITS",
+     "text": "A plan, not a promise.",
+     "layer": "expert",
+     "beats": [
+      "limits",
+      "spacing"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Here is the roadmap. Week one, the basics: tokens, context, hallucination. Week two, prompt writing and fact checking. Week three, one small project. Week four, privacy and a portfolio note.",
+     "title": "THE ROADMAP",
+     "items": [
+      "Week 1: tokens, context, hallucination",
+      "Week 2: prompt writing, fact check",
+      "Week 3: one small project",
+      "Week 4: privacy and a note"
+     ],
+     "beats": [
+      "tokens",
+      "prompt writing",
+      "project",
+      "privacy"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Under it all runs one loop. Ask. Check. Note. If you miss a day, do not restart. Just do the next day.",
+     "title": "THE DAILY LOOP",
+     "nodes": [
+      "Ask",
+      "Check",
+      "Note"
+     ],
+     "caption": "15 minutes, every day",
+     "beats": [
+      "Ask",
+      "Check",
+      "Note"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "quote",
+     "say": "So, what can 15 minutes a day do in 30 days? Try day one today. Open a notes file. Ask one small question. Check it. Write one line. Then you are on the map.",
+     "tag": "TRY IT TODAY",
+     "text": "Day one starts now.",
+     "beats": [
+      "notes file",
+      "one line"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    }
+   ]
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "decision_framework",
+  "checklist",
+  "comparison_table",
+  "pitfalls",
+  "runnable_code",
+  "calculation"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Examples marked made-up or assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+   "verified": "2026-12-06",
+   "claim": "UNC Learning Center, Studying 101: spacing study is one of the most impactful strategies; several short sessions over days and weeks instead of one or two marathon sessions; example of 15 to 20 minutes per day on class notes; intensive self-test sessions of 30 or 45 minutes; shorter sessions work better than long ones; quiz yourself on what you do not know"
+  },
+  {
+   "url": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "verified": "2026-12-06",
+   "claim": "Learning Scientists, retrieval practice: recall from memory without looking at materials; you need to forget a little for retrieval to work; beats re-reading notes; check notes afterwards to correct errors and fill gaps; retrieve again later and it gets easier; write or draw everything you know"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Claude reduce-hallucinations guide: allow I don't know, ground in direct quotes, cite and retract claims with no supporting quote, run the same prompt several times and compare, restrict to provided documents; techniques reduce but do not eliminate hallucinations so validate critical information"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+   "verified": "2026-12-06",
+   "claim": "OpenAI help, temporary chat FAQ: temporary chat stays out of history and is not used to improve models while temporary; a copy may be kept up to 30 days for safety; once saved your model-improvement setting applies"
+  }
+ ],
+ "native_review": false
+}

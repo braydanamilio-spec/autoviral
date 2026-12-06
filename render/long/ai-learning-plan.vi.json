@@ -1,0 +1,696 @@
+{
+ "outro": {
+  "takeaway": "Nhỏ, đều, có kiểm tra.",
+  "action": "Làm ngày một hôm nay: hỏi, kiểm, ghi.",
+  "next": "Từ điển AI"
+ },
+ "lang": "vi",
+ "tts": "auto",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "DÀI 15",
+ "title": "Học AI trong 30 ngày: kế hoạch cho người mới, 15 phút mỗi ngày",
+ "thumb": {
+  "line1": "15 PHÚT MỖI NGÀY",
+  "line2": "30 NGÀY.",
+  "badge": "30",
+  "tag": "KẾ HOẠCH AI CHO NGƯỜI MỚI"
+ },
+ "chapters": [
+  {
+   "title": "Mở đầu",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "15 phút mỗi ngày làm được gì trong 30 ngày? Đây là kế hoạch học AI từ con số không. Tuần một, nền tảng. Tuần hai, câu lệnh. Tuần ba, một dự án nhỏ. Tuần bốn, an toàn.",
+     "lines": [
+      "15 PHÚT MỖI NGÀY",
+      "30 NGÀY"
+     ],
+     "tag": "KẾ HOẠCH AI 30 NGÀY",
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "compare",
+     "say": "Nhiều người học nhồi nhét. Một trung tâm học tập đại học gợi ý ngược lại: vài buổi ngắn trải qua nhiều ngày, thay vì một hai buổi thật dài. Họ gọi việc giãn cách là một chiến lược hiệu quả nhất.",
+     "title": "NHỒI HAY GIÃN CÁCH?",
+     "left": {
+      "title": "Buổi thật dài",
+      "items": [
+       "Một hai buổi thật dài",
+       "Học hết một lần",
+       "Không quay lại"
+      ]
+     },
+     "right": {
+      "title": "Ngắn và giãn cách",
+      "items": [
+       "Vài buổi ngắn",
+       "Trải qua nhiều ngày",
+       "Chủ đề quay lại"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "thật dài",
+      "buổi ngắn"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "points",
+     "say": "Đây là bản đồ. Tuần một, nền tảng và thói quen. Tuần hai, câu lệnh và kiểm tra. Tuần ba, một dự án nhỏ. Tuần bốn, an toàn và một ghi chú hồ sơ. Đây là kế hoạch, không phải lời hứa.",
+     "title": "BẢN ĐỒ 30 NGÀY",
+     "items": [
+      "Tuần 1: nền tảng, thói quen",
+      "Tuần 2: câu lệnh, kiểm tra",
+      "Tuần 3: một dự án nhỏ",
+      "Tuần 4: an toàn, ghi chú"
+     ],
+     "beats": [
+      "nền tảng",
+      "câu lệnh",
+      "dự án",
+      "an toàn"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    }
+   ]
+  },
+  {
+   "title": "Tuần 1: nền tảng và thói quen",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Tuần một là để làm đều, từ ngày một đến ngày bảy. Bạn chưa cần giỏi gì. Hãy làm thói quen nhỏ đến mức bỏ nó thấy buồn cười.",
+     "tag": "NGÀY 1 ĐẾN 7",
+     "text": "Nhỏ và mỗi ngày.",
+     "beats": [
+      "ngày một đến ngày bảy",
+      "thói quen"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "flow",
+     "say": "Đây là thói quen hằng ngày. Năm phút: hỏi một câu nhỏ. Năm phút: kiểm tra câu trả lời trong nguồn thật. Năm phút: viết một dòng vào ghi chú. Tổng cộng mười lăm phút.",
+     "title": "THÓI QUEN 15 PHÚT",
+     "nodes": [
+      "5 phút: hỏi",
+      "5 phút: kiểm",
+      "5 phút: ghi"
+     ],
+     "caption": "Ba bước giống nhau mỗi ngày",
+     "beats": [
+      "hỏi một câu nhỏ",
+      "kiểm tra câu trả lời",
+      "một dòng"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "points",
+     "say": "Tuần một làm quen nền tảng. Ngày một và hai, mô hình là gì. Ngày ba, token. Ngày bốn, cửa sổ ngữ cảnh. Ngày năm, ảo giác: vì sao AI nói chắc mà vẫn sai. Ngày sáu và bảy, xem lại ghi chú.",
+     "title": "CHỦ ĐỀ TUẦN 1",
+     "items": [
+      "Ngày 1-2: mô hình là gì",
+      "Ngày 3: token",
+      "Ngày 4: cửa sổ ngữ cảnh",
+      "Ngày 5: ảo giác",
+      "Ngày 6-7: xem lại"
+     ],
+     "beats": [
+      "token",
+      "cửa sổ ngữ cảnh",
+      "ảo giác",
+      "xem lại"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "Nhật ký ngày một rất ngắn. Câu hỏi: token là gì? Kiểm tra: đọc trang token trong tài liệu chính thức. Ghi chú: một dòng, lời của bạn. Đây là ví dụ bịa.",
+     "title": "NHẬT KÝ NGÀY 1 (VÍ DỤ)",
+     "nodes": [
+      "Câu hỏi",
+      "Kiểm tra",
+      "Ghi chú"
+     ],
+     "caption": "Nhật ký ví dụ bịa",
+     "term": {
+      "title": "ví dụ",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Hỏi: token là gì?"
+       },
+       {
+        "out": "Kiểm: đọc trang token chính thức"
+       },
+       {
+        "out": "Ghi: một dòng, lời của mình"
+       }
+      ]
+     },
+     "beats": [
+      "token",
+      "tài liệu chính thức"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "stat",
+     "say": "Vì sao nhỏ vậy? Buổi ngắn bạn làm thật hơn buổi dài bạn bỏ. Một trung tâm đại học lấy ví dụ mười lăm đến hai mươi phút mỗi ngày cho ghi chép bài. Mười lăm phút là bản của chúng ta.",
+     "value": "15-20 PHÚT",
+     "label": "mỗi ngày cho ghi chép bài, một ví dụ đại học",
+     "beats": [
+      "mười lăm đến hai mươi phút",
+      "Mười lăm phút"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    }
+   ]
+  },
+  {
+   "title": "Tuần 2: câu lệnh và kiểm tra",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Tuần hai, từ ngày tám đến ngày mười bốn. Bạn luyện hai kỹ năng cùng lúc: hỏi rõ, và kiểm tra những gì nhận về. Hỏi mà không kiểm tra mới được một nửa.",
+     "tag": "NGÀY 8 ĐẾN 14",
+     "text": "Hỏi rõ. Luôn kiểm tra.",
+     "beats": [
+      "ngày tám đến ngày mười bốn",
+      "kiểm tra"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "Dùng một khung đơn giản. Việc: bạn muốn gì. Bối cảnh: bạn là ai. Dạng: câu trả lời trông thế nào. Giới hạn: không chắc thì nói không chắc. Mẫu này của riêng chúng ta, bạn cứ chỉnh.",
+     "title": "KHUNG CÂU LỆNH (CỦA TA)",
+     "nodes": [
+      "Việc",
+      "Bối cảnh",
+      "Dạng"
+     ],
+     "caption": "Mẫu tự soạn, hãy chỉnh lại",
+     "term": {
+      "title": "mẫu",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Việc: giải thích token"
+       },
+       {
+        "out": "Bối cảnh: tôi là người mới"
+       },
+       {
+        "out": "Dạng: năm dòng ngắn"
+       },
+       {
+        "out": "Giới hạn: không chắc thì nói"
+       }
+      ]
+     },
+     "beats": [
+      "Việc",
+      "Bối cảnh",
+      "Dạng",
+      "không chắc"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "So sánh nhé. Mơ hồ: nói về token đi. Rõ ràng: giải thích token trong năm dòng, tôi là người mới, nếu không chắc hãy nói. Cùng chủ đề, hữu ích hơn nhiều. Tập viết câu lệnh giải thích vì sao.",
+     "title": "MƠ HỒ HAY RÕ RÀNG?",
+     "left": {
+      "title": "Mơ hồ",
+      "items": [
+       "Nói về token đi",
+       "Không nêu người đọc",
+       "Không nêu dạng trả lời"
+      ]
+     },
+     "right": {
+      "title": "Rõ ràng",
+      "items": [
+       "Giải thích năm dòng",
+       "Tôi là người mới",
+       "Nói nếu không chắc"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "Mơ hồ",
+      "Rõ ràng",
+      "không chắc"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Giờ đến kiểm tra. Yêu cầu AI đưa một trích dẫn cho mỗi ý. Tự mở nguồn ra xem. Nếu không có trích dẫn, ý đó bị bỏ. Cách này lấy từ hướng dẫn chính thức về giảm ảo giác.",
+     "title": "VÒNG KIỂM TRA",
+     "nodes": [
+      "Xin trích dẫn",
+      "Tự mở nguồn",
+      "Không có, bỏ"
+     ],
+     "caption": "Thiếu căn cứ nghĩa là chưa kiểm",
+     "beats": [
+      "trích dẫn",
+      "nguồn",
+      "không có trích dẫn"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Bốn việc kiểm tra vừa trong năm phút. Cho AI nói tôi không biết. Xin một trích dẫn. Chạy câu lệnh hai lần rồi so sánh, vì chỗ khác nhau có thể là chi tiết bịa. Luôn kiểm chứng điều quan trọng. Tập kiểm tra sự thật chỉ cách làm.",
+     "title": "KIỂM TRA 5 PHÚT",
+     "items": [
+      "Cho phép nói không biết",
+      "Xin một trích dẫn",
+      "Chạy hai lần, so sánh",
+      "Kiểm chứng điều quan trọng"
+     ],
+     "beats": [
+      "không biết",
+      "trích dẫn",
+      "hai lần",
+      "kiểm chứng"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "Dù vậy, hướng dẫn nói các kỹ thuật này giảm ảo giác chứ không loại bỏ hoàn toàn. Nên rủi ro không bao giờ bằng không. Việc quan trọng thì phải kiểm tra.",
+     "value": "KHÔNG BẰNG 0",
+     "label": "ảo giác vẫn còn sau các mẹo này",
+     "beats": [
+      "không loại bỏ",
+      "không bao giờ bằng không"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Tuần 3: một dự án nhỏ",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Tuần ba, từ ngày mười lăm đến ngày hai mươi mốt. Chọn một dự án nhỏ có thật với bạn. Không phải ứng dụng, không phải doanh nghiệp. Một trang, một danh sách, hoặc một bản tóm tắt bạn sẽ dùng.",
+     "tag": "NGÀY 15 ĐẾN 21",
+     "text": "Một dự án nhỏ, có thật.",
+     "beats": [
+      "ngày mười lăm đến ngày hai mươi mốt",
+      "có thật"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "compare",
+     "say": "Chọn đúng cỡ. Quá lớn: cả một ứng dụng, nhiều tuần làm, không rõ đích. Vừa sức: một trang hoặc một danh sách, xong trong vài buổi ngắn, và bạn biết khi nào xong.",
+     "title": "LỚN BAO NHIÊU?",
+     "left": {
+      "title": "Quá lớn",
+      "items": [
+       "Cả một ứng dụng",
+       "Nhiều tuần làm",
+       "Không rõ đích"
+      ]
+     },
+     "right": {
+      "title": "Vừa sức",
+      "items": [
+       "Một trang hoặc danh sách",
+       "Vài buổi ngắn",
+       "Biết khi nào xong"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "Quá lớn",
+      "Vừa sức"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "terminal",
+     "say": "Viết thẻ dự án trước. Mục tiêu: danh sách đồ mang đi một trang. Đầu vào: chỉ ghi chú của bạn. Xong khi: bạn đã kiểm từng mục. Đây là ví dụ bịa.",
+     "title": "THẺ DỰ ÁN (VÍ DỤ)",
+     "nodes": [
+      "Mục tiêu",
+      "Đầu vào",
+      "Xong khi"
+     ],
+     "caption": "Ví dụ bịa, dùng mục tiêu của bạn",
+     "term": {
+      "title": "dự án",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Mục tiêu: danh sách đồ một trang"
+       },
+       {
+        "out": "Đầu vào: chỉ ghi chú của tôi"
+       },
+       {
+        "out": "Xong khi: đã kiểm từng mục"
+       }
+      ]
+     },
+     "beats": [
+      "Mục tiêu",
+      "Đầu vào",
+      "Xong khi"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Làm từng buổi ngắn trong tuần. Tự thử bản đầu tiên. Rồi nhờ AI cải thiện. Rồi kiểm tra và sửa. Tự thử trước chính là truy hồi: nhớ lại điều đã biết trước khi tra cứu.",
+     "title": "VÒNG DỰ ÁN",
+     "nodes": [
+      "Tự thử trước",
+      "Nhờ AI",
+      "Kiểm và sửa"
+     ],
+     "caption": "Ba buổi ngắn",
+     "beats": [
+      "Tự thử bản đầu tiên",
+      "nhờ AI",
+      "kiểm tra và sửa"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "points",
+     "say": "Cần ý tưởng? Một danh sách cho việc học hoặc du lịch. Một bản tóm tắt từ ghi chú của bạn. Một mẫu thư để chỉnh trước khi gửi. Hoặc một kế hoạch tuần đơn giản. Nhỏ, hữu ích, xong việc.",
+     "title": "DỰ ÁN ĐẦU TAY HAY",
+     "items": [
+      "Danh sách học hoặc du lịch",
+      "Tóm tắt từ ghi chú",
+      "Mẫu thư để chỉnh",
+      "Kế hoạch tuần đơn giản"
+     ],
+     "beats": [
+      "danh sách",
+      "tóm tắt",
+      "mẫu thư",
+      "kế hoạch tuần"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    }
+   ]
+  },
+  {
+   "title": "Tuần 4: an toàn và ghi chú",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Tuần bốn, từ ngày hai mươi hai đến ngày ba mươi. Trước hết rà soát an toàn, vì dự án có thể đã chạm vào dữ liệu của bạn. Sau đó là một ghi chú hồ sơ.",
+     "tag": "NGÀY 22 ĐẾN 30",
+     "text": "Rà soát, rồi trình bày.",
+     "beats": [
+      "ngày hai mươi hai đến ngày ba mươi",
+      "an toàn"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    },
+    {
+     "v": "points",
+     "say": "Rà soát quyền riêng tư các cuộc trò chuyện. Bạn đã dán gì? Có tên, số giấy tờ hay bí mật không? Xem lịch sử và huấn luyện có đang bật không. Và nhớ có chế độ trò chuyện tạm thời. Tập danh sách riêng tư có đủ mục.",
+     "title": "RÀ SOÁT RIÊNG TƯ",
+     "items": [
+      "Mình đã dán gì?",
+      "Tên, số giấy tờ, bí mật?",
+      "Lịch sử, huấn luyện có bật?",
+      "Có dùng chat tạm được không?"
+     ],
+     "beats": [
+      "dán",
+      "bí mật",
+      "huấn luyện",
+      "trò chuyện tạm thời"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    },
+    {
+     "v": "stat",
+     "say": "Một thông tin từ trang trợ giúp của một nhà cung cấp. Chat tạm thời không vào lịch sử. Nó không dùng để huấn luyện khi còn tạm thời. Nhưng một bản sao có thể được giữ đến ba mươi ngày vì an toàn. Tạm thời không có nghĩa là bí mật.",
+     "value": "ĐẾN 30 NGÀY",
+     "label": "bản sao an toàn của chat tạm có thể được giữ",
+     "beats": [
+      "đến ba mươi ngày",
+      "không có nghĩa là bí mật"
+     ],
+     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    },
+    {
+     "v": "terminal",
+     "say": "Rồi viết ghi chú hồ sơ. Bạn đã làm gì. Bạn kiểm tra thế nào. AI sai ở đâu. Và một điều học được. Ví dụ này bịa, và trước hết viết cho chính bạn.",
+     "title": "GHI CHÚ HỒ SƠ (VÍ DỤ)",
+     "nodes": [
+      "Đã làm gì",
+      "Kiểm thế nào",
+      "AI sai ở đâu"
+     ],
+     "caption": "Một trang, trung thực, ví dụ bịa",
+     "term": {
+      "title": "ghi chú",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Làm: danh sách đồ một trang"
+       },
+       {
+        "out": "Kiểm: từng mục với ghi chú"
+       },
+       {
+        "out": "AI sai: thêm một áo tôi không có"
+       },
+       {
+        "out": "Học: luôn xin nguồn"
+       }
+      ]
+     },
+     "beats": [
+      "Bạn đã làm gì",
+      "Bạn kiểm tra thế nào",
+      "sai ở đâu"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Ghi chú tốt thì trung thực. Nó cho thấy bạn đã kiểm, nhận lỗi của AI, và nói rõ phần của bạn. Ghi chú khoe khoang thì giấu hết. Hãy khiêm tốn: không ghi chú nào hứa được việc làm.",
+     "title": "HAI KIỂU GHI CHÚ",
+     "left": {
+      "title": "Trung thực",
+      "items": [
+       "Cho thấy bước kiểm",
+       "Nhận lỗi của AI",
+       "Nói rõ phần của mình"
+      ]
+     },
+     "right": {
+      "title": "Khoe khoang",
+      "items": [
+       "Giấu bước kiểm",
+       "Nói là hoàn hảo",
+       "Giấu việc dùng AI"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "trung thực",
+      "kiểm",
+      "khoe khoang"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Đào sâu",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Đào sâu một chút. Vì sao học ngắn qua nhiều ngày? Có hai ý từ khoa học về việc học. Một là giãn cách, chiến lược mà một trung tâm đại học gọi là hiệu quả nhất. Hai là truy hồi: nhớ lại mà không nhìn.",
+     "lines": [
+      "VÌ SAO GIÃN CÁCH",
+      "VÀ NHỚ LẠI"
+     ],
+     "tag": "ĐÀO SÂU",
+     "layer": "expert",
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "compare",
+     "say": "Truy hồi nghĩa là nhớ lại từ trí nhớ, không nhìn tài liệu. Một nhóm nghiên cứu về học tập nói nó hiệu quả hơn đọc lại ghi chú. Sau đó bạn mở ghi chú để sửa lỗi và bù chỗ thiếu. Bước đối chiếu đó là phản hồi.",
+     "title": "ĐỌC LẠI HAY NHỚ LẠI?",
+     "left": {
+      "title": "Đọc lại",
+      "items": [
+       "Mở ghi chú",
+       "Đọc thêm lần nữa",
+       "Không tự thử"
+      ]
+     },
+     "right": {
+      "title": "Nhớ lại trước",
+      "items": [
+       "Gập ghi chú lại",
+       "Viết điều bạn biết",
+       "Rồi kiểm và sửa"
+      ]
+     },
+     "bad_left": true,
+     "layer": "expert",
+     "beats": [
+      "không nhìn",
+      "đọc lại",
+      "phản hồi"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "flow",
+     "say": "Thời điểm rất quan trọng. Nguồn nói cần quên một chút thì truy hồi mới có tác dụng, nên hãy nhớ lại khi thông tin bắt đầu phai. Theo cách hiểu của chúng ta, hãy để một ngày trôi qua rồi mới tự kiểm tra lại.",
+     "title": "NHỚ LẠI GIÃN CÁCH",
+     "nodes": [
+      "Quên một chút",
+      "Nhớ lại lần nữa",
+      "Mở ghi chú kiểm"
+     ],
+     "caption": "Chờ đợi cũng là một phần",
+     "layer": "expert",
+     "beats": [
+      "quên một chút",
+      "một ngày trôi qua"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "points",
+     "say": "Cách chúng ta áp dụng. Ngày một, viết token là gì. Ngày ba, nhớ lại không nhìn, rồi kiểm tra. Ngày tám, nhớ lại khung câu lệnh. Ngày mười lăm, nhớ lại vòng kiểm tra. Lịch này của chúng ta, chưa được thử nghiệm.",
+     "title": "LỊCH NHỚ LẠI CỦA TA",
+     "items": [
+      "Ngày 1: viết token là gì",
+      "Ngày 3: nhớ lại, rồi kiểm",
+      "Ngày 8: nhớ lại khung lệnh",
+      "Ngày 15: nhớ lại vòng kiểm"
+     ],
+     "layer": "expert",
+     "beats": [
+      "Ngày một",
+      "Ngày ba",
+      "Ngày tám",
+      "Ngày mười lăm"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "v": "quote",
+     "say": "Hãy trung thực về giới hạn. Chúng tôi chưa thấy nghiên cứu nào về đúng kế hoạch ba mươi ngày này. Nó áp dụng hai ý chung, giãn cách và truy hồi. Nó miễn phí, bền lâu, và không hứa việc làm.",
+     "tag": "GIỚI HẠN",
+     "text": "Kế hoạch, không phải lời hứa.",
+     "layer": "expert",
+     "beats": [
+      "giới hạn",
+      "giãn cách"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    }
+   ]
+  },
+  {
+   "title": "Tóm tắt",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Lộ trình đây. Tuần một, nền tảng: token, ngữ cảnh, ảo giác. Tuần hai, viết câu lệnh và kiểm tra sự thật. Tuần ba, một dự án nhỏ. Tuần bốn, riêng tư và ghi chú hồ sơ.",
+     "title": "LỘ TRÌNH",
+     "items": [
+      "Tuần 1: token, ngữ cảnh, ảo giác",
+      "Tuần 2: câu lệnh, kiểm sự thật",
+      "Tuần 3: một dự án nhỏ",
+      "Tuần 4: riêng tư, ghi chú"
+     ],
+     "beats": [
+      "token",
+      "câu lệnh",
+      "dự án",
+      "riêng tư"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Bên dưới tất cả là một vòng lặp. Hỏi. Kiểm. Ghi. Lỡ một ngày thì đừng làm lại từ đầu. Cứ làm tiếp.",
+     "title": "VÒNG LẶP HẰNG NGÀY",
+     "nodes": [
+      "Hỏi",
+      "Kiểm",
+      "Ghi"
+     ],
+     "caption": "15 phút, mỗi ngày",
+     "beats": [
+      "Hỏi",
+      "Kiểm",
+      "Ghi"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "v": "quote",
+     "say": "Vậy 15 phút mỗi ngày làm được gì trong 30 ngày? Hãy thử ngay ngày một. Mở một tệp ghi chú. Hỏi một câu nhỏ. Kiểm tra nó. Viết một dòng. Thế là bạn đã ở trên bản đồ.",
+     "tag": "LÀM NGAY HÔM NAY",
+     "text": "Ngày một bắt đầu bây giờ.",
+     "beats": [
+      "tệp ghi chú",
+      "một dòng"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    }
+   ]
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "decision_framework",
+  "checklist",
+  "comparison_table",
+  "pitfalls",
+  "runnable_code",
+  "calculation"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Ví dụ ghi là bịa hoặc giả định chỉ để minh họa.",
+ "sources": [
+  {
+   "url": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+   "verified": "2026-12-06",
+   "claim": "Trung tâm Học tập UNC, Studying 101: giãn cách việc học là một trong những chiến lược hiệu quả nhất; vài buổi ngắn trải qua nhiều ngày và tuần thay vì một hai buổi marathon; ví dụ 15 đến 20 phút mỗi ngày cho ghi chép bài; buổi tự kiểm tra tập trung 30 hoặc 45 phút; buổi ngắn tốt hơn buổi dài; tự kiểm tra phần chưa biết"
+  },
+  {
+   "url": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "verified": "2026-12-06",
+   "claim": "Learning Scientists, truy hồi: nhớ lại từ trí nhớ không nhìn tài liệu; cần quên một chút thì truy hồi mới hiệu quả; hiệu quả hơn đọc lại ghi chú; sau đó đối chiếu ghi chú để sửa lỗi và bù chỗ thiếu; nhớ lại lần sau sẽ dễ hơn; viết hoặc vẽ mọi điều đã biết"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Hướng dẫn giảm ảo giác của Claude: cho phép nói không biết, dùng trích dẫn trực tiếp, trích nguồn và rút lại ý không có trích dẫn hỗ trợ, chạy cùng câu lệnh nhiều lần để so sánh, giới hạn trong tài liệu cung cấp; các kỹ thuật giảm nhưng không loại bỏ ảo giác nên cần kiểm chứng thông tin quan trọng"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+   "verified": "2026-12-06",
+   "claim": "Trợ giúp OpenAI, hỏi đáp chat tạm thời: chat tạm thời không vào lịch sử và không dùng để cải thiện mô hình khi còn tạm thời; một bản sao có thể được giữ đến 30 ngày vì an toàn; khi lưu thì áp dụng cài đặt cải thiện mô hình của bạn"
+  }
+ ],
+ "native_review": false
+}

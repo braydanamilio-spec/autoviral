@@ -1,0 +1,646 @@
+{
+ "outro": {
+  "takeaway": "Việc của bạn trước, giá để sau.",
+  "action": "Thử bản miễn phí với năm dữ liệu của bạn.",
+  "next": "Chọn mô hình"
+ },
+ "lang": "vi",
+ "tts": "auto",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "LONG 15",
+ "title": "AI miễn phí hay trả phí: quyết định không cần giá",
+ "thumb": {
+  "line1": "AI MIỄN PHÍ",
+  "line2": "HAY TRẢ PHÍ?",
+  "badge": "?",
+  "tag": "QUYẾT ĐỊNH VỀ TIỀN"
+ },
+ "chapters": [
+  {
+   "title": "Mở đầu",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "AI miễn phí hay trả phí? Bỏ qua giá, thử 5 việc của bạn trước. Đa số chọn gói bằng cách đoán. Có cách tốt hơn, bắt đầu từ danh sách việc của bạn. Đây là bài kiểm tra năm bước, không có giá nào.",
+     "lines": [
+      "AI MIỄN PHÍ",
+      "HAY TRẢ PHÍ?"
+     ],
+     "tag": "QUYẾT ĐỊNH VỀ TIỀN VÀ GIỚI HẠN",
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "compare",
+     "say": "Có hai cách quyết định. Đoán nghĩa là đọc quảng cáo, trả tiền phòng xa, rồi quên luôn. Thử nghĩa là bạn liệt kê việc, dùng thử bản miễn phí, và chỉ trả tiền khi bị chặn.",
+     "title": "HAI CÁCH QUYẾT ĐỊNH",
+     "left": {
+      "title": "Đoán",
+      "items": [
+       "Đọc quảng cáo",
+       "Trả phòng xa",
+       "Rồi quên luôn"
+      ]
+     },
+     "right": {
+      "title": "Thử",
+      "items": [
+       "Liệt kê việc",
+       "Dùng thử bản miễn phí",
+       "Trả khi bị chặn"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "quảng cáo",
+      "liệt kê việc"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "points",
+     "say": "Đây là kế hoạch. Liệt kê việc của bạn. Thử bản miễn phí bằng dữ liệu thật. Đọc giới hạn, tính năng và quyền riêng tư trên trang gói. Chỉ trả khi giới hạn chặn việc thật. Rồi xem lại mỗi tháng.",
+     "title": "5 BƯỚC",
+     "items": [
+      "Liệt kê việc",
+      "Thử miễn phí 5 lần",
+      "Đọc trang gói",
+      "Chỉ trả khi bị chặn",
+      "Xem lại hằng tháng"
+     ],
+     "beats": [
+      "liệt kê việc",
+      "bản miễn phí",
+      "trang gói",
+      "mỗi tháng"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    }
+   ]
+  },
+  {
+   "title": "Liệt kê việc",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Bước một: trước khi mở trang gói nào, ghi ra việc bạn thật sự dùng AI trong một tuần bình thường. Việc đến trước, công cụ đến sau.",
+     "tag": "BƯỚC 1: TUẦN CỦA BẠN",
+     "text": "Việc trước, công cụ sau.",
+     "beats": [
+      "tuần bình thường",
+      "công cụ đến sau"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "terminal",
+     "say": "Minh Ví Dụ, người bịa ra, liệt kê ba việc. Tóm tắt biên bản họp, hằng tuần, rủi ro thấp. Soạn email khách hàng, hằng ngày, vừa. Kiểm một điều khoản hợp đồng, hiếm, cao.",
+     "title": "DANH SÁCH VIỆC CỦA MINH (VÍ DỤ)",
+     "nodes": [
+      "Việc",
+      "Tần suất",
+      "Rủi ro nếu sai"
+     ],
+     "caption": "Ví dụ bịa, đúng với Minh",
+     "beats": [
+      "biên bản họp",
+      "email khách hàng",
+      "điều khoản hợp đồng"
+     ],
+     "term": {
+      "title": "ví dụ",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Biên bản họp: hằng tuần, thấp"
+       },
+       {
+        "out": "Email khách: hằng ngày, vừa"
+       },
+       {
+        "out": "Điều khoản: hiếm, cao"
+       }
+      ]
+     },
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "points",
+     "say": "Cạnh mỗi việc, ghi bốn điều. Bao lâu một lần. Có dữ liệu riêng tư không. Câu trả lời sai tốn bao nhiêu. Và hạn chót có gấp không.",
+     "title": "GHI CẠNH MỖI VIỆC",
+     "items": [
+      "Bao lâu một lần",
+      "Có dữ liệu riêng tư?",
+      "Cái giá của câu sai",
+      "Áp lực hạn chót"
+     ],
+     "beats": [
+      "bao lâu một lần",
+      "riêng tư",
+      "câu trả lời sai",
+      "hạn chót"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "stat",
+     "say": "Giờ chọn năm dữ liệu thật: email thật, ghi chú thật, đã xóa phần riêng tư. Năm là quy tắc ngón tay cái của chúng tôi, không phải luật. Đủ nhỏ để xong hôm nay.",
+     "value": "5 DỮ LIỆU",
+     "label": "từ công việc thật của bạn",
+     "beats": [
+      "email thật",
+      "ngón tay cái"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    }
+   ]
+  },
+  {
+   "title": "Thử bản miễn phí",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Bước hai: chạy năm dữ liệu đó trên bản miễn phí. Dùng công việc của chính bạn, vì chỉ nó cho biết bản miễn phí có đủ không.",
+     "tag": "BƯỚC 2: BÀI THỬ",
+     "text": "Bản miễn phí, dữ liệu của bạn.",
+     "beats": [
+      "công việc của chính bạn",
+      "có đủ"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "flow",
+     "say": "Chạy cả năm. Chấm từng câu trả lời: tốt, sửa được, hoặc vô dụng. Ghi lại mọi thứ chặn bạn, như thông báo giới hạn. Dùng cùng năm dữ liệu cho mọi công cụ.",
+     "title": "BÀI THỬ MIỄN PHÍ",
+     "nodes": [
+      "Chạy 5 dữ liệu",
+      "Chấm từng cái",
+      "Ghi cái gì chặn"
+     ],
+     "caption": "Cùng năm dữ liệu, mọi công cụ",
+     "beats": [
+      "chạy cả năm",
+      "sửa được",
+      "chặn"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "terminal",
+     "say": "Kết quả của Minh, toàn bịa. Hai bản tóm tắt ghi chú: tốt. Một email: sửa được. Email thứ hai: tốt, nhưng có thông báo giới hạn. Điều khoản hợp đồng: vô dụng. Ba tốt cộng một sửa được là bốn trên năm dùng được.",
+     "title": "ĐIỂM CỦA MINH (VÍ DỤ)",
+     "nodes": [
+      "Dữ liệu",
+      "Điểm",
+      "Bị chặn?"
+     ],
+     "caption": "Điểm bịa để minh họa",
+     "beats": [
+      "tóm tắt ghi chú",
+      "thông báo giới hạn",
+      "điều khoản hợp đồng"
+     ],
+     "term": {
+      "title": "điểm",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Ghi chú 1, 2: tốt"
+       },
+       {
+        "out": "Email 3: sửa được"
+       },
+       {
+        "out": "Email 4: tốt, có giới hạn"
+       },
+       {
+        "out": "Điều khoản 5: vô dụng"
+       },
+       {
+        "out": "Kiểm: 3 tốt + 1 sửa = 4/5"
+       }
+      ]
+     },
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "compare",
+     "say": "Phép thử tốt dùng dữ liệu của bạn, cùng năm cái mỗi lần, điểm viết ra. Phép thử lười dùng một câu lệnh nổi tiếng, mỗi lần một khác, và tin cảm giác.",
+     "title": "THỬ TỐT HAY THỬ LƯỜI",
+     "left": {
+      "title": "Thử tốt",
+      "items": [
+       "Dữ liệu của bạn",
+       "Cùng năm cái",
+       "Điểm viết ra"
+      ]
+     },
+     "right": {
+      "title": "Thử lười",
+      "items": [
+       "Một câu nổi tiếng",
+       "Mỗi lần một khác",
+       "Chỉ là cảm giác"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "dữ liệu của bạn",
+      "nổi tiếng"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "stat",
+     "say": "Trang miễn phí của một nhà cung cấp nói mỗi công cụ có giới hạn riêng, và ứng dụng cho biết khi nào thử lại được. Giới hạn là khoảng nghỉ, không phải sự cố. Hãy đếm nó dừng bạn mấy lần.",
+     "value": "KHOẢNG NGHỈ",
+     "label": "giới hạn cho biết khi nào thử lại",
+     "beats": [
+      "giới hạn riêng",
+      "thử lại"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    }
+   ]
+  },
+  {
+   "title": "Đọc trang gói",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Bước ba: đọc trang gói chính thức của nhà cung cấp, ngay hôm nay. Gói và giới hạn thay đổi, nên chỉ trang chính thức đáng tin.",
+     "tag": "BƯỚC 3: NGUỒN",
+     "text": "Trang của chính nhà cung cấp.",
+     "beats": [
+      "trang gói chính thức",
+      "thay đổi"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "points",
+     "say": "Tìm ba thứ. Giới hạn: chuyện gì khi hết. Tính năng: bản miễn phí thiếu gì. Điều khoản riêng tư: chat của bạn được xử lý ra sao. Đọc cả trang.",
+     "title": "BA THỨ CẦN TÌM",
+     "items": [
+      "Giới hạn",
+      "Tính năng",
+      "Điều khoản riêng tư"
+     ],
+     "beats": [
+      "giới hạn",
+      "tính năng",
+      "điều khoản riêng tư"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "stat",
+     "say": "Trang trợ giúp của một nhà cung cấp nói giới hạn có thể đổi mà không báo trước, và người dùng miễn phí bị hạn chế trước khi năng lực eo hẹp. Vì vậy chúng tôi không đưa con số nào. Hãy xem trang gói hôm nay.",
+     "value": "KHÔNG BÁO",
+     "label": "giới hạn đổi không cảnh báo",
+     "beats": [
+      "không báo trước",
+      "người dùng miễn phí"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "compare",
+     "say": "Theo trang đó, bản miễn phí có giới hạn tiêu chuẩn, và một số tính năng cần gói trả phí. Gói trả phí có giới hạn cao hơn, dù cũng có thể đổi. Năm dữ liệu của bạn cho biết khoảng cách có quan trọng không.",
+     "title": "ĐIỀU CÓ THỂ KHÁC",
+     "left": {
+      "title": "Bản miễn phí",
+      "items": [
+       "Giới hạn tiêu chuẩn",
+       "Vài tính năng bị khóa",
+       "Bị hạn chế trước khi bận"
+      ]
+     },
+     "right": {
+      "title": "Bản trả phí",
+      "items": [
+       "Giới hạn cao hơn",
+       "Nhiều tính năng hơn",
+       "Vẫn có thể đổi"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "giới hạn tiêu chuẩn",
+      "giới hạn cao hơn"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "flow",
+     "say": "Khi chạm giới hạn, bạn có thể chờ làm mới hoặc nâng cấp. Trước đó, thử đổi nhỏ: mở chat mới cho mỗi chủ đề, vì trang đó nói vậy giúp tiết kiệm.",
+     "title": "KHI CHẠM GIỚI HẠN",
+     "nodes": [
+      "Chờ làm mới",
+      "Đổi nhỏ trước",
+      "Nâng cấp nếu bị chặn"
+     ],
+     "caption": "Các lựa chọn trên trang gói",
+     "beats": [
+      "chờ",
+      "chat mới",
+      "nâng cấp"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    }
+   ]
+  },
+  {
+   "title": "Miễn phí vẫn có điều khoản",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Miễn phí không có nghĩa là không ràng buộc. Công cụ miễn phí vẫn có điều khoản dữ liệu. Đọc chat được xử lý ra sao trước khi dán thứ riêng tư.",
+     "tag": "CÁI GIÁ ẨN",
+     "text": "Miễn phí vẫn có điều khoản dữ liệu.",
+     "beats": [
+      "điều khoản dữ liệu",
+      "riêng tư"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "compare",
+     "say": "Ví dụ thật từ trang của một nhà cung cấp. Ở gói cá nhân, nội dung có thể dùng huấn luyện mô hình, và có cài đặt để từ chối. Gói doanh nghiệp mặc định bị loại trừ. Cùng công ty, khác điều khoản.",
+     "title": "CÙNG NHÀ CUNG CẤP, HAI ĐIỀU KHOẢN",
+     "left": {
+      "title": "Gói cá nhân",
+      "items": [
+       "Chat có thể huấn luyện",
+       "Có cài đặt để từ chối",
+       "Đọc kỹ trên trang"
+      ]
+     },
+     "right": {
+      "title": "Gói doanh nghiệp",
+      "items": [
+       "Mặc định loại trừ",
+       "Điều khoản dữ liệu riêng",
+       "Quản trị viên chỉnh"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "gói cá nhân",
+      "gói doanh nghiệp"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "points",
+     "say": "Tìm các công tắc nhỏ. Cài đặt huấn luyện. Chat tạm thời hoặc ẩn danh, hai nhà cung cấp nói không dùng cải thiện mô hình. Phản hồi thích hay không, có thể cho dùng cả cuộc chat. Và người đánh giá.",
+     "title": "CÔNG TẮC RIÊNG TƯ NHỎ",
+     "items": [
+      "Cài đặt huấn luyện",
+      "Chat tạm thời",
+      "Phản hồi thích/không",
+      "Người đánh giá"
+     ],
+     "beats": [
+      "cài đặt huấn luyện",
+      "tạm thời",
+      "phản hồi",
+      "người đánh giá"
+     ],
+     "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
+    },
+    {
+     "v": "quote",
+     "say": "Quy tắc cho mọi gói: đừng dán mật khẩu, số giấy tờ, bí mật khách hàng hay chi tiết y tế. Một nhà cung cấp khuyên đừng nhập thứ bạn không muốn người đánh giá thấy.",
+     "tag": "MỌI GÓI",
+     "text": "Không bí mật, dù miễn phí hay trả phí.",
+     "beats": [
+      "mật khẩu",
+      "không muốn"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    }
+   ]
+  },
+  {
+   "title": "Chỉ trả khi bị chặn",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Bước bốn: chỉ trả khi giới hạn chặn việc thật. Không phải vì tính năng bóng bẩy, hay vì ai cũng làm vậy. Hãy hỏi: giới hạn có chặn việc quan trọng tuần này không?",
+     "tag": "BƯỚC 4: ĐIỀU KIỆN",
+     "text": "Trả khi giới hạn chặn việc thật.",
+     "beats": [
+      "việc thật",
+      "bóng bẩy"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "compare",
+     "say": "Trả ngay nếu giới hạn làm lỡ hạn chót, xảy ra hầu hết các tuần, và cách sửa nhỏ không giúp. Chưa cần nếu chỉ thấy tính năng bóng bẩy, hoặc chạm giới hạn một lần.",
+     "title": "TRẢ NGAY HAY CHƯA",
+     "left": {
+      "title": "Trả ngay",
+      "items": [
+       "Giới hạn làm lỡ hạn chót",
+       "Xảy ra hầu hết tuần",
+       "Cách sửa nhỏ thất bại"
+      ]
+     },
+     "right": {
+      "title": "Chưa cần",
+      "items": [
+       "Tính năng bóng bẩy",
+       "Chạm giới hạn một lần",
+       "Người khác đang trả"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "hạn chót",
+      "bóng bẩy"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "flow",
+     "say": "Khi có gì chặn bạn, hãy hỏi đó là giới hạn hay chất lượng câu trả lời. Giới hạn có thể đáng trả tiền. Chất lượng kém cần công cụ khác, gói lớn hơn không sửa được.",
+     "title": "GIỚI HẠN HAY CHẤT LƯỢNG?",
+     "nodes": [
+      "Cái gì chặn tôi?",
+      "Giới hạn: cân nhắc trả",
+      "Chất lượng: thử công cụ khác"
+     ],
+     "caption": "Lập luận của chúng tôi, không phải luật",
+     "beats": [
+      "giới hạn hay chất lượng",
+      "công cụ khác"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "terminal",
+     "say": "Bước năm: xem lại hằng tháng. Minh đếm lần chạm giới hạn và hạn chót bị lỡ. Số bịa: bốn lần, hai hạn chót lỡ, nên Minh trả thêm một tháng. Nếu về không, quay lại bản miễn phí.",
+     "title": "XEM LẠI HẰNG THÁNG (VÍ DỤ)",
+     "nodes": [
+      "Lần bị chặn",
+      "Hạn chót bị lỡ",
+      "Còn đủ không?"
+     ],
+     "caption": "Số bịa, thói quen thật",
+     "beats": [
+      "hằng tháng",
+      "hạn chót bị lỡ",
+      "quay lại bản miễn phí"
+     ],
+     "term": {
+      "title": "xem lại",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Chạm giới hạn: 4 lần/tháng"
+       },
+       {
+        "out": "Hạn chót lỡ: 2"
+       },
+       {
+        "out": "Miễn phí còn đủ? Không"
+       },
+       {
+        "out": "Quyết định: trả thêm một tháng"
+       }
+      ]
+     },
+     "src": "https://support.google.com/gemini/answer/16275805"
+    }
+   ]
+  },
+  {
+   "title": "Đi sâu hơn",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Giới hạn trung thực. Chúng tôi không nêu giá, hạn mức hay tên mô hình, vì chúng thay đổi. Việc của bạn khác việc của Minh. Tài khoản công ty có điều khoản riêng, nên hãy hỏi quản trị viên.",
+     "title": "GIỚI HẠN TRUNG THỰC",
+     "items": [
+      "Không nêu giá",
+      "Gói liên tục đổi",
+      "Việc của bạn khác",
+      "Tài khoản công việc khác"
+     ],
+     "beats": [
+      "không nêu giá",
+      "thay đổi",
+      "việc của bạn khác",
+      "quản trị viên"
+     ],
+     "layer": "expert",
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "stat",
+     "say": "Một trang trợ giúp nói cuộc trò chuyện đầy khác với giới hạn sử dụng. Bạn mở chat mới được, nhưng bản tóm tắt có thể mất câu chữ chính xác, nên hãy dán đoạn bạn cần.",
+     "value": "CHAT MỚI",
+     "label": "chat đầy không phải giới hạn dùng",
+     "beats": [
+      "cuộc trò chuyện đầy",
+      "câu chữ chính xác"
+     ],
+     "layer": "expert",
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    }
+   ]
+  },
+  {
+   "title": "Tóm tắt",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Tóm lại. Liệt kê việc của bạn. Thử bản miễn phí bằng năm dữ liệu của chính bạn. Đọc giới hạn, tính năng và quyền riêng tư trên trang gói. Chỉ trả khi giới hạn chặn việc thật. Xem lại mỗi tháng.",
+     "title": "TÓM TẮT",
+     "items": [
+      "Liệt kê việc",
+      "Thử miễn phí 5 lần",
+      "Đọc trang gói",
+      "Chỉ trả khi bị chặn",
+      "Xem lại hằng tháng"
+     ],
+     "beats": [
+      "liệt kê việc",
+      "năm dữ liệu",
+      "riêng tư",
+      "mỗi tháng"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "flow",
+     "say": "Nhớ vòng lặp này. Việc đi vào, bài thử miễn phí chạy, trang gói cho bạn biết luật. Bị chặn thật thì trả một tháng, và lần xem lại quyết định bạn có ở lại không.",
+     "title": "VÒNG LẶP",
+     "nodes": [
+      "Việc và thử miễn phí",
+      "Luật trên trang gói",
+      "Trả nếu bị chặn, xem lại"
+     ],
+     "caption": "Miễn phí trước, trả khi bị chặn",
+     "beats": [
+      "việc đi vào",
+      "bị chặn thật"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "quote",
+     "say": "Vậy AI miễn phí hay trả phí? Đừng nhìn giá vội. Hãy nhìn việc của chính bạn. Thử miễn phí với năm việc, đọc trang gói hôm nay, và chỉ trả khi việc thật bị chặn. Hãy thử bài kiểm tra này tuần này.",
+     "tag": "THỬ TUẦN NÀY",
+     "text": "Giá để sau. Việc của bạn trước.",
+     "beats": [
+      "việc của chính bạn",
+      "việc thật"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    }
+   ]
+  }
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "decision_framework",
+  "checklist",
+  "comparison_table",
+  "pitfalls",
+  "calculation",
+  "runnable_code"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Ví dụ ghi là bịa hoặc giả định chỉ để minh họa.",
+ "sources": [
+  {
+   "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+   "verified": "2026-12-06",
+   "claim": "Câu hỏi về gói miễn phí ChatGPT: giới hạn riêng cho từng công cụ (tạo ảnh, phân tích dữ liệu, tải tệp), ChatGPT cho biết khi nào thử lại được, giới hạn một công cụ không chặn công cụ khác, cuộc trò chuyện đầy có thể tiếp tục ở chat mới, gói trả phí có giới hạn cao hơn"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "Trợ giúp OpenAI: ở gói cá nhân (Free, Plus, Pro) nội dung có thể dùng để huấn luyện và có cài đặt hoặc cổng riêng tư để từ chối; Business, Enterprise, Edu và API mặc định bị loại trừ; chat tạm thời không dùng để cải thiện mô hình; phản hồi thích/không thích có thể cho phép dùng cả cuộc trò chuyện dù đã từ chối"
+  },
+  {
+   "url": "https://support.google.com/gemini/answer/16275805",
+   "verified": "2026-12-06",
+   "claim": "Trang giới hạn Gemini Apps: giới hạn phụ thuộc độ phức tạp của câu lệnh, tính năng và độ dài chat; gói trả phí có giới hạn cao hơn; một số tính năng cần gói trả phí; người dùng miễn phí bị hạn chế trước khi thiếu năng lực; giới hạn có thể đổi không báo trước; mỗi chủ đề một chat mới giúp tiết kiệm; chạm giới hạn có thể chờ làm mới hoặc nâng cấp; xem mức dùng trong cài đặt"
+  },
+  {
+   "url": "https://support.google.com/gemini/answer/13594961",
+   "verified": "2026-12-06",
+   "claim": "Trung tâm quyền riêng tư Gemini Apps: câu lệnh, tệp và nội dung tạo ra được thu thập; một phần chat được người đánh giá đã đào tạo xem, lưu tới ba năm dù đã xóa; cài đặt lịch sử quyết định việc lưu; Google khuyên không nhập thông tin bạn không muốn người đánh giá thấy"
+  },
+  {
+   "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+   "verified": "2026-12-06",
+   "claim": "Trung tâm riêng tư Anthropic: với Free, Pro, Max chat chỉ dùng huấn luyện theo lựa chọn người dùng, rà soát an toàn hoặc đồng ý rõ ràng; chat ẩn danh không bao giờ dùng để cải thiện Claude; phản hồi thích/không thích lưu cuộc trò chuyện tới 5 năm"
+  }
+ ],
+ "native_review": false
+}

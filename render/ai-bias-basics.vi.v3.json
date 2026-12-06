@@ -1,0 +1,163 @@
+{
+ "outro": {
+  "takeaway": "Nêu bối cảnh, hỏi nhiều góc nhìn, kiểm chứng.",
+  "action": "Hỏi một câu hai lần và so sánh.",
+  "next": "AI kiểm chứng thông tin"
+ },
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 19",
+ "title": "AI có trung lập không?",
+ "steps": [
+  "CÂU HỎI",
+  "LỆCH",
+  "THỬ",
+  "3 THÓI QUEN"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI có trung lập không?",
+    "5 mô hình, 107 nước"
+   ],
+   "say": "AI có trung lập không? Năm mô hình, 107 nước.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "stamp",
+   "step": 1,
+   "word": "KHÔNG TRUNG LẬP",
+   "sub": "lệch không cần ác ý",
+   "say": "Chưa hẳn. NIST nói thiên lệch có thể xuất hiện mà không cần ác ý.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 THÓI QUEN",
+   "items": [
+    "Nêu bối cảnh",
+    "Hỏi nhiều góc nhìn",
+    "Kiểm chứng kết quả"
+   ],
+   "sub": "Bước 1",
+   "say": "Một: hãy nêu bối cảnh của bạn.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Nhóm nghiên cứu cho năm mô hình trả lời câu khảo sát của 107 nước. Thêm tên nước làm bối cảnh có giúp.",
+   "sub": "Một nghiên cứu thật",
+   "caption": "THÊM BỐI CẢNH",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Thêm: tôi sống ở nước này"
+     },
+     {
+      "out": "Câu trả lời gần hơn ✓"
+     }
+    ]
+   },
+   "src": "https://arxiv.org/abs/2311.14096"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 THÓI QUEN",
+   "items": [
+    "Nêu bối cảnh",
+    "Hỏi nhiều góc nhìn",
+    "Kiểm chứng kết quả"
+   ],
+   "sub": "Bước 2",
+   "say": "Hai: hỏi nhiều góc nhìn.",
+   "src": "https://arxiv.org/abs/2311.14096"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "71-81%",
+   "label": "số nước gần hơn",
+   "sub": "Bối cảnh giúp, không phải lúc nào",
+   "say": "Với bối cảnh quốc gia, câu trả lời gần hơn ở 71 đến 81 phần trăm số nước. Không phải tất cả.",
+   "src": "https://arxiv.org/abs/2311.14096",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 THÓI QUEN",
+   "items": [
+    "Nêu bối cảnh",
+    "Hỏi nhiều góc nhìn",
+    "Kiểm chứng kết quả"
+   ],
+   "sub": "Bước 3",
+   "say": "Ba: kiểm chứng, đừng coi là trung lập.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "TÓM TẮT",
+   "items": [
+    "Nêu bối cảnh",
+    "Hỏi nhiều góc nhìn",
+    "Kiểm chứng kết quả"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại: bối cảnh, góc nhìn, kiểm chứng.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "LÀM NGAY",
+   "hint": "Hỏi một câu hai lần",
+   "sub": "Tập sau: AI kiểm chứng thông tin",
+   "say": "Vậy AI có trung lập không? Chưa hẳn. Hãy thử: hôm nay hỏi một câu hai lần rồi so sánh.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Ví dụ ghi là bịa hoặc giả định chỉ để minh họa.",
+ "sources": [
+  {
+   "url": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+   "verified": "2026-12-06",
+   "claim": "NIST AI RMF 1.0, mục Công bằng với thiên lệch có hại được quản lý: ba nhóm thiên lệch (hệ thống, tính toán và thống kê, nhận thức của con người), mỗi nhóm có thể xảy ra mà không có định kiến hay chủ ý phân biệt, thiên lệch rộng hơn cân bằng nhân khẩu và tính đại diện của dữ liệu, mẫu không đại diện, AI có thể tăng tốc độ và quy mô của thiên lệch"
+  },
+  {
+   "url": "https://arxiv.org/abs/2311.14096",
+   "verified": "2026-12-06",
+   "claim": "Tao và cộng sự, Cultural Bias and Cultural Alignment of Large Language Models: năm mô hình OpenAI so với khảo sát Integrated Values Surveys của 107 quốc gia và vùng lãnh thổ; câu trả lời mặc định gần nhất với các nước nói tiếng Anh và châu Âu theo Tin Lành; nhắc theo quốc gia cải thiện 71,0 đến 81,3 phần trăm số nước, 19 đến 29 phần trăm không cải thiện hoặc tệ hơn, giảm nhưng không xóa khoảng cách; hạn chế: lời nhắc tiếng Anh, câu trả lời kiểu khảo sát, dữ liệu huấn luyện về sau không công bố"
+  },
+  {
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html",
+   "verified": "2026-12-06",
+   "claim": "Petrov và cộng sự, Language Model Tokenizers Introduce Unfairness Between Languages (NeurIPS 2023), phần tóm tắt: số token của cùng một nội dung chênh nhau giữa các ngôn ngữ tới 15 lần trong một số trường hợp; ảnh hưởng chi phí dịch vụ thương mại, độ trễ và ngữ cảnh khả dụng"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}

@@ -1,0 +1,646 @@
+{
+ "outro": {
+  "takeaway": "Your tasks first, price last.",
+  "action": "Test the free tier on five of your own inputs.",
+  "next": "Choosing a model"
+ },
+ "lang": "en",
+ "tts": "auto",
+ "series": "AI STEP BY STEP",
+ "ep": "LONG 15",
+ "title": "Free or paid AI: decide without prices",
+ "thumb": {
+  "line1": "FREE OR PAID AI?",
+  "line2": "DECIDE WITHOUT PRICES.",
+  "badge": "?",
+  "tag": "THE MONEY DECISION"
+ },
+ "chapters": [
+  {
+   "title": "Intro",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Free or paid AI? Skip the price, test 5 of your own tasks first. Most people pick a plan by guessing. There is a better way, and it starts with your own to-do list. Here is a five step test, with no prices in it.",
+     "lines": [
+      "FREE OR PAID AI?",
+      "DECIDE WITHOUT PRICES."
+     ],
+     "tag": "THE MONEY AND LIMITS DECISION",
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "compare",
+     "say": "Two ways to decide. Guessing means reading hype, paying just in case, and forgetting it. Testing means you list your tasks, try the free tier, and pay only when something blocks you.",
+     "title": "TWO WAYS TO DECIDE",
+     "left": {
+      "title": "Guessing",
+      "items": [
+       "Read the hype",
+       "Pay just in case",
+       "Forget about it"
+      ]
+     },
+     "right": {
+      "title": "Testing",
+      "items": [
+       "List your tasks",
+       "Try the free tier",
+       "Pay when blocked"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "hype",
+      "list your tasks"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "points",
+     "say": "Here is the plan. List your tasks. Test the free tier on your own inputs. Check limits, features and privacy on the plan page. Pay only if a limit blocks real work. Then review every month.",
+     "title": "5 STEPS",
+     "items": [
+      "List your tasks",
+      "Test free on 5 inputs",
+      "Read the plan page",
+      "Pay only if blocked",
+      "Review monthly"
+     ],
+     "beats": [
+      "list your tasks",
+      "free tier",
+      "plan page",
+      "every month"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    }
+   ]
+  },
+  {
+   "title": "List your tasks",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Step one happens before you open any plan page. Write down what you really use AI for in a normal week. Not what sounds impressive. Tasks come first, tools come second.",
+     "tag": "STEP 1: YOUR WEEK",
+     "text": "Tasks first, tools second.",
+     "beats": [
+      "normal week",
+      "tools come second"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "terminal",
+     "say": "Meet Sam Example, a made-up person. Sam lists three tasks. Summarize meeting notes, weekly, low risk. Draft client emails, daily, medium risk. Check a contract clause, rare, high risk.",
+     "title": "SAM'S TASK LIST (EXAMPLE)",
+     "nodes": [
+      "Task",
+      "How often",
+      "Risk if wrong"
+     ],
+     "caption": "Made-up example, true to Sam",
+     "beats": [
+      "meeting notes",
+      "client emails",
+      "contract clause"
+     ],
+     "term": {
+      "title": "example",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Meeting notes: weekly, low risk"
+       },
+       {
+        "out": "Client emails: daily, medium risk"
+       },
+       {
+        "out": "Contract clause: rare, high risk"
+       }
+      ]
+     },
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "points",
+     "say": "Next to each task, write four notes. How often you do it. Whether it holds private data. What a wrong answer would cost. And whether a deadline makes waiting painful.",
+     "title": "WRITE NEXT TO EACH TASK",
+     "items": [
+      "How often",
+      "Any private data?",
+      "Cost of a wrong answer",
+      "Deadline pressure"
+     ],
+     "beats": [
+      "how often",
+      "private data",
+      "wrong answer",
+      "deadline"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "stat",
+     "say": "Now pick five real inputs from that list. Real emails, real notes, with private parts removed. Five is our rule of thumb, not a law. It is small enough to finish today, and real enough to teach you something.",
+     "value": "5 INPUTS",
+     "label": "from your own real work",
+     "beats": [
+      "real emails",
+      "rule of thumb"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    }
+   ]
+  },
+  {
+   "title": "Test the free tier",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Step two: run those five inputs on the free tier. Skip the demo from a video and the famous test question. Use your own work, because only your own work shows if free is enough for you.",
+     "tag": "STEP 2: THE TEST",
+     "text": "Free tier, your inputs.",
+     "beats": [
+      "your own work",
+      "enough"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "flow",
+     "say": "Run all five. Score each answer: good, fixable, or useless. And note anything that blocked you, like a limit message or a locked feature. Use the same five on every tool you compare, so the test is fair.",
+     "title": "THE FREE TEST",
+     "nodes": [
+      "Run 5 inputs",
+      "Score each one",
+      "Note what blocked"
+     ],
+     "caption": "Same five, every tool",
+     "beats": [
+      "run all five",
+      "fixable",
+      "blocked"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "terminal",
+     "say": "Sam's results, all made up. Both note summaries: good. One email: fixable. A second email: good, but a limit message appeared. The contract clause: useless, and too risky to trust anyway. Three good plus one fixable makes four of five usable.",
+     "title": "SAM'S SCORES (EXAMPLE)",
+     "nodes": [
+      "Input",
+      "Score",
+      "Blocked?"
+     ],
+     "caption": "Made-up scores",
+     "beats": [
+      "note summaries",
+      "limit message",
+      "contract clause"
+     ],
+     "term": {
+      "title": "scores",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Notes 1, 2: good"
+       },
+       {
+        "out": "Email 3: fixable"
+       },
+       {
+        "out": "Email 4: good, limit message"
+       },
+       {
+        "out": "Clause 5: useless"
+       },
+       {
+        "out": "Check: 3 good + 1 fixable = 4 of 5"
+       }
+      ]
+     },
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "compare",
+     "say": "The difference matters. A good test uses your own inputs, the same five each time, and written scores. A lazy test uses one famous prompt, changes every run, and trusts a feeling.",
+     "title": "GOOD TEST OR LAZY TEST",
+     "left": {
+      "title": "Good test",
+      "items": [
+       "Your own inputs",
+       "Same five each time",
+       "Written scores"
+      ]
+     },
+     "right": {
+      "title": "Lazy test",
+      "items": [
+       "One famous prompt",
+       "Different every run",
+       "Just a feeling"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "own inputs",
+      "famous prompt"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    },
+    {
+     "v": "stat",
+     "say": "What does a limit look like? One provider's free page says each tool has its own limit, and the app shows when you can try again. So a limit is a pause, not a crash. Count how often it pauses you.",
+     "value": "A PAUSE",
+     "label": "a limit says when to try again",
+     "beats": [
+      "own limit",
+      "try again"
+     ],
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    }
+   ]
+  },
+  {
+   "title": "Read the plan page",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Step three: read the provider's own plan page, today. Not a video, not a forum, not a blog from last year. Plans and limits change, so the only page worth trusting is the official one.",
+     "tag": "STEP 3: THE SOURCE",
+     "text": "The provider's own page.",
+     "beats": [
+      "own plan page",
+      "change"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "points",
+     "say": "Look for three things. Limits: what happens when you run out. Features: what the free tier leaves out. And privacy terms: what happens to your chats. Read the whole page, not the headline.",
+     "title": "THREE THINGS TO FIND",
+     "items": [
+      "Limits",
+      "Features",
+      "Privacy terms"
+     ],
+     "beats": [
+      "limits",
+      "features",
+      "privacy terms"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "stat",
+     "say": "One provider's help page says limits can change without notice, and that free users are limited first when capacity is tight. That is why we give no numbers here. Check the plan page today.",
+     "value": "NO NOTICE",
+     "label": "limits can change without warning",
+     "beats": [
+      "without notice",
+      "free users"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "compare",
+     "say": "Here is what usually differs, per that page. Free has standard limits, and some features need a paid plan. Paid plans get higher limits, though those can change too. Your five inputs show if the gap matters.",
+     "title": "WHAT MAY DIFFER",
+     "left": {
+      "title": "Free tier",
+      "items": [
+       "Standard limits",
+       "Some features locked",
+       "Limited first when busy"
+      ]
+     },
+     "right": {
+      "title": "Paid tier",
+      "items": [
+       "Higher limits",
+       "More features",
+       "Can still change"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "standard limits",
+      "higher limits"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "flow",
+     "say": "At a limit, you can wait for the refresh or upgrade. Before upgrading, try small changes. Start a new chat for each topic, since that page says it conserves usage, and save huge files for when you need them.",
+     "title": "AT THE LIMIT",
+     "nodes": [
+      "Wait for refresh",
+      "Small changes first",
+      "Upgrade if blocked"
+     ],
+     "caption": "Options on the plan page",
+     "beats": [
+      "wait",
+      "new chat",
+      "upgrade"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    }
+   ]
+  },
+  {
+   "title": "Free still has terms",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Free does not mean no strings. A free tool still has data terms. Read what happens to your chats before you paste anything private. Free can cost you in data, not only in limits.",
+     "tag": "THE CATCH",
+     "text": "Free still has data terms.",
+     "beats": [
+      "data terms",
+      "private"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "compare",
+     "say": "A real example, from one provider's help page. On personal plans, content may be used to train models, and a setting lets you opt out. Business plans are excluded by default. Same company, different terms.",
+     "title": "SAME PROVIDER, TWO TERMS",
+     "left": {
+      "title": "Personal plans",
+      "items": [
+       "Chats may train models",
+       "A setting to opt out",
+       "Read it on the page"
+      ]
+     },
+     "right": {
+      "title": "Business plans",
+      "items": [
+       "Excluded by default",
+       "Own data terms",
+       "Admins manage settings"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "personal plans",
+      "business plans"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "points",
+     "say": "Look for small switches. A training setting. Temporary or incognito chats, which two providers say are not used to improve models. Thumbs feedback, which can allow a whole chat to be used. And human reviewers.",
+     "title": "SMALL PRIVACY SWITCHES",
+     "items": [
+      "Training setting",
+      "Temporary chats",
+      "Thumbs feedback",
+      "Human reviewers"
+     ],
+     "beats": [
+      "training setting",
+      "temporary",
+      "thumbs",
+      "reviewers"
+     ],
+     "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
+    },
+    {
+     "v": "quote",
+     "say": "One simple rule for every tier. Do not paste passwords, ID numbers, client secrets or medical details. One provider's page advises against entering anything you would not want a human reviewer to see.",
+     "tag": "EVERY TIER",
+     "text": "No secrets, free or paid.",
+     "beats": [
+      "passwords",
+      "would not want"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    }
+   ]
+  },
+  {
+   "title": "Pay only when blocked",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Step four: pay only when a limit blocks real work. Not when a feature looks shiny. Not because everyone else did. Ask: did a limit stop me finishing something that mattered this week?",
+     "tag": "STEP 4: THE TRIGGER",
+     "text": "Pay when a limit blocks real work.",
+     "beats": [
+      "real work",
+      "shiny"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "compare",
+     "say": "Pay now if a limit hit a deadline, it happens most weeks, and small fixes did not help. Not yet if you only saw a shiny feature, or hit a limit once. One bad afternoon is not a pattern.",
+     "title": "PAY NOW OR NOT YET",
+     "left": {
+      "title": "Pay now",
+      "items": [
+       "A limit hit a deadline",
+       "It happens most weeks",
+       "Small fixes failed"
+      ]
+     },
+     "right": {
+      "title": "Not yet",
+      "items": [
+       "A shiny feature",
+       "Hit a limit once",
+       "Others pay for it"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "deadline",
+      "shiny"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "flow",
+     "say": "One more check. When something blocks you, ask if it was a limit or answer quality. A limit may justify paying. Poor quality may need a different tool, and a bigger plan will not fix it.",
+     "title": "LIMIT OR QUALITY?",
+     "nodes": [
+      "What blocked me?",
+      "A limit: consider paying",
+      "Quality: try another tool"
+     ],
+     "caption": "Our own reasoning, not a rule",
+     "beats": [
+      "limit or answer quality",
+      "different tool"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "terminal",
+     "say": "Step five: review monthly. Sam counts limit hits, missed deadlines, and whether free is still enough. Made-up numbers: four hits, two missed deadlines. So Sam pays one more month, then checks again. If hits fall to zero, go back to free.",
+     "title": "MONTHLY REVIEW (EXAMPLE)",
+     "nodes": [
+      "Limit hits",
+      "Missed deadlines",
+      "Still enough?"
+     ],
+     "caption": "Made-up numbers, real habit",
+     "beats": [
+      "monthly",
+      "missed deadlines",
+      "back to free"
+     ],
+     "term": {
+      "title": "review",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Limit hits: 4 this month"
+       },
+       {
+        "out": "Missed deadlines: 2"
+       },
+       {
+        "out": "Free still enough? No"
+       },
+       {
+        "out": "Decision: pay one more month"
+       }
+      ]
+     },
+     "src": "https://support.google.com/gemini/answer/16275805"
+    }
+   ]
+  },
+  {
+   "title": "Go deeper",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Honest limits. We name no prices, quotas or model names, because they change and we cannot promise they are current. Your tasks differ from Sam's. And a company account has its own terms, so ask your admin.",
+     "title": "HONEST LIMITS",
+     "items": [
+      "No prices here",
+      "Plans keep changing",
+      "Your tasks differ",
+      "Work accounts differ"
+     ],
+     "beats": [
+      "no prices",
+      "change",
+      "tasks differ",
+      "admin"
+     ],
+     "layer": "expert",
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "stat",
+     "say": "Also notice what a limit is not. One help page says a full conversation is separate from your usage limit. You can start a new chat, though a summary may drop exact wording, so paste the passage you need.",
+     "value": "NEW CHAT",
+     "label": "a full chat is not a usage limit",
+     "beats": [
+      "full conversation",
+      "exact wording"
+     ],
+     "layer": "expert",
+     "src": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "To recap. List your tasks. Test the free tier on five of your own inputs. Read limits, features and privacy on the plan page. Pay only when a limit blocks real work. Review every month.",
+     "title": "RECAP",
+     "items": [
+      "List your tasks",
+      "Test free on 5 inputs",
+      "Read the plan page",
+      "Pay only if blocked",
+      "Review monthly"
+     ],
+     "beats": [
+      "list your tasks",
+      "five of your own",
+      "privacy",
+      "every month"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "flow",
+     "say": "Remember the loop. Tasks go in, the free test runs, the plan page tells you the rules. A real block means pay for a month, and the review decides if you stay.",
+     "title": "THE LOOP",
+     "nodes": [
+      "Tasks and free test",
+      "Plan page rules",
+      "Pay if blocked, review"
+     ],
+     "caption": "Free first, pay when blocked",
+     "beats": [
+      "tasks go in",
+      "real block"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+     "v": "quote",
+     "say": "So, free or paid AI? Do not look at the price yet. Look at your own tasks. Test free on five of them, read the plan page today, and pay only when real work is blocked. Try the test this week.",
+     "tag": "TRY IT THIS WEEK",
+     "text": "Price last. Your tasks first.",
+     "beats": [
+      "your own tasks",
+      "real work"
+     ],
+     "src": "https://support.google.com/gemini/answer/16275805"
+    }
+   ]
+  }
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "decision_framework",
+  "checklist",
+  "comparison_table",
+  "pitfalls",
+  "calculation",
+  "runnable_code"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Examples marked made-up or assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+   "verified": "2026-12-06",
+   "claim": "ChatGPT Free tier FAQ: separate limits per tool (image creation, data analysis, uploads), ChatGPT shows when you can try again, limits on one tool do not block others, a full conversation can continue in a new chat, higher rate limits on a paid plan"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "OpenAI help: on individual plans (Free, Plus, Pro) content may be used for training and a setting or privacy portal lets you opt out; Business, Enterprise, Edu and API are excluded by default; temporary chats are not used to improve models; thumbs feedback may allow the whole conversation to be used even after opting out"
+  },
+  {
+   "url": "https://support.google.com/gemini/answer/16275805",
+   "verified": "2026-12-06",
+   "claim": "Gemini Apps limits page: limits depend on prompt complexity, features and chat length; paid tiers get higher limits; some features need a paid plan; free users limited first when capacity is tight; limits can change without notice; new chat per topic conserves usage; at a limit you can wait for the refresh or upgrade; usage is shown in settings"
+  },
+  {
+   "url": "https://support.google.com/gemini/answer/13594961",
+   "verified": "2026-12-06",
+   "claim": "Gemini Apps Privacy Hub: prompts, files and generated content are collected; a subset of chats is reviewed by trained reviewers, kept up to three years even if deleted; history setting controls saving; Google advises not entering information you would not want a human reviewer to see"
+  },
+  {
+   "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+   "verified": "2026-12-06",
+   "claim": "Anthropic privacy centre: for Free, Pro and Max chats may be used for training only by user choice, safety review or explicit opt-in; incognito chats are never used to improve Claude; thumbs feedback stores the conversation up to 5 years"
+  }
+ ],
+ "native_review": false
+}

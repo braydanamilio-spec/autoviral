@@ -1,0 +1,729 @@
+{
+ "outro": {
+  "takeaway": "Một từ, một hình, một câu.",
+  "action": "Giải thích một từ AI cho bạn bè hôm nay.",
+  "next": "Cửa sổ ngữ cảnh"
+ },
+ "lang": "vi",
+ "tts": "auto",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "DÀI 16",
+ "title": "12 từ AI, mỗi từ một bức tranh",
+ "thumb": {
+  "line1": "12 TỪ AI",
+  "line2": "MỖI TỪ MỘT BỨC TRANH",
+  "badge": "?",
+  "tag": "VÒNG QUAY NHANH"
+ },
+ "chapters": [
+  {
+   "title": "Mở đầu",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Mười hai từ AI, mỗi từ một bức tranh. Bạn nghe chúng mỗi ngày, nhưng giải thích được một nửa không? Hãy cùng sửa điều đó.",
+     "lines": [
+      "12 TỪ AI",
+      "MỖI TỪ MỘT BỨC TRANH"
+     ],
+     "tag": "VÒNG QUAY TỪ VỰNG NHANH",
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Học để làm gì? Thiếu những từ này, tên công cụ và tiêu đề nghe như tiếng ồn. Mọi định nghĩa ở đây lấy từ bảng thuật ngữ đã công bố, nên bạn tự kiểm tra được.",
+     "title": "VÌ SAO CẦN HỌC TỪ",
+     "left": {
+      "title": "Khi thiếu từ",
+      "items": [
+       "Tên công cụ như tiếng ồn",
+       "Bạn gật đầu và đoán",
+       "Lời quảng cáo như phép màu"
+      ]
+     },
+     "right": {
+      "title": "Khi có từ",
+      "items": [
+       "Tên công cụ có nghĩa",
+       "Bạn hỏi sắc hơn",
+       "Lời quảng cáo kiểm được"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "tiếng ồn",
+      "đã công bố",
+      "tự kiểm tra"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Đây là bản đồ, gồm bốn nhóm. Văn bản đi vào: token, prompt, cửa sổ ngữ cảnh. Bộ não: mô hình, tham số, huấn luyện. Công việc: suy luận, ảo giác, embedding. Nâng cấp: tinh chỉnh, tác tử, RAG.",
+     "title": "4 NHÓM, 12 TỪ",
+     "items": [
+      "Đi vào: token, prompt, cửa sổ",
+      "Bộ não: mô hình, tham số, huấn luyện",
+      "Công việc: suy luận, ảo giác, embedding",
+      "Nâng cấp: tinh chỉnh, tác tử, RAG"
+     ],
+     "beats": [
+      "Văn bản đi vào",
+      "Bộ não",
+      "Công việc",
+      "Nâng cấp"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Văn bản đi vào",
+   "scenes": [
+    {
+     "v": "terminal",
+     "say": "Một: token. Google gọi nó là đơn vị nhỏ nhất mô hình đọc và dự đoán. Cụm dogs like cats là ba token từ, và dogs có thể tách thành dog và s.",
+     "title": "1. TOKEN",
+     "nodes": [
+      "Từ",
+      "Ký tự",
+      "Từ con"
+     ],
+     "caption": "Ba cách cắt văn bản",
+     "beats": [
+      "đơn vị nhỏ nhất",
+      "ba token từ",
+      "dog và s"
+     ],
+     "term": {
+      "title": "token",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "dogs like cats"
+       },
+       {
+        "out": "3 token từ: dogs | like | cats"
+       },
+       {
+        "out": "từ con: dog | s"
+       }
+      ]
+     },
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "stat",
+     "say": "Cắt theo cách khác. Bike fish là chín token ký tự, vì khoảng trắng cũng tính là một. Cắt khác đi thì số đếm khác đi.",
+     "value": "9 TOKEN",
+     "label": "bike fish, cắt theo ký tự",
+     "beats": [
+      "chín token ký tự",
+      "khoảng trắng",
+      "số đếm khác đi"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Hai: prompt. Google định nghĩa đó là mọi văn bản nhập vào mô hình ngôn ngữ lớn để định hướng cách nó hành xử. Nó ngắn như một cụm từ, hoặc dài như cả cuốn tiểu thuyết.",
+     "tag": "2. PROMPT",
+     "text": "Văn bản định hướng mô hình.",
+     "beats": [
+      "mọi văn bản",
+      "một cụm từ",
+      "cuốn tiểu thuyết"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Prompt có nhiều loại. Một câu hỏi, như chim bồ câu bay nhanh cỡ nào. Một chỉ thị, như viết một bài thơ vui. Một vai trò, như giải thích cho tiến sĩ vật lý. Hoặc nửa câu để viết tiếp.",
+     "title": "CÁC LOẠI PROMPT",
+     "items": [
+      "Câu hỏi: chim bồ câu bay nhanh cỡ nào?",
+      "Chỉ thị: viết một bài thơ vui",
+      "Vai trò: giải thích cho tiến sĩ vật lý",
+      "Nửa câu: Thủ tướng Anh sống tại"
+     ],
+     "beats": [
+      "Một câu hỏi",
+      "Một chỉ thị",
+      "Một vai trò",
+      "nửa câu"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Ba: cửa sổ ngữ cảnh. Đó là số token mô hình xử lý được trong một prompt. Anthropic gọi nó là bộ nhớ làm việc. Cửa sổ càng lớn, mô hình càng dùng được nhiều thông tin.",
+     "title": "3. CỬA SỔ NGỮ CẢNH",
+     "nodes": [
+      "Prompt thành token",
+      "Vừa trong cửa sổ",
+      "Mô hình dùng được"
+     ],
+     "caption": "Cửa sổ lớn chứa được nhiều hơn",
+     "beats": [
+      "số token",
+      "bộ nhớ làm việc",
+      "càng lớn"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Đừng nhầm nó với dữ liệu huấn luyện. Cửa sổ là phần mô hình nhìn lại khi viết. Kho văn bản nó học từ trước là chuyện khác.",
+     "title": "CỬA SỔ VÀ KHO HUẤN LUYỆN",
+     "left": {
+      "title": "Kho huấn luyện",
+      "items": [
+       "Đống văn bản khổng lồ",
+       "Đã thấy lúc huấn luyện",
+       "Không phải cửa sổ"
+      ]
+     },
+     "right": {
+      "title": "Cửa sổ ngữ cảnh",
+      "items": [
+       "Bộ nhớ làm việc",
+       "Văn bản nó nhìn lại",
+       "Đo bằng token"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "nhìn lại",
+      "Kho văn bản"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Bộ não",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Bốn: mô hình. Theo Google, đó là cấu trúc toán học nhận đầu vào và trả đầu ra. Nói gọn, nó là bộ tham số và cấu trúc để đưa ra dự đoán.",
+     "title": "4. MÔ HÌNH",
+     "nodes": [
+      "Đầu vào",
+      "Mô hình",
+      "Đầu ra"
+     ],
+     "caption": "Tham số cộng cấu trúc",
+     "beats": [
+      "nhận đầu vào",
+      "trả đầu ra",
+      "bộ tham số"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Mô hình là thứ cầm nắm được. Bạn có thể lưu nó, khôi phục nó, hoặc tạo bản sao. Nó là một vật, không phải phép màu.",
+     "tag": "MÔ HÌNH LÀ MỘT VẬT",
+     "text": "Lưu nó. Khôi phục nó. Sao chép nó.",
+     "beats": [
+      "lưu nó",
+      "khôi phục nó",
+      "bản sao"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Năm: tham số. Đó là trọng số và độ lệch mà mô hình học được khi huấn luyện. Chúng được học, không gõ tay. Và một mô hình ngôn ngữ lớn có rất nhiều tham số.",
+     "title": "5. THAM SỐ",
+     "items": [
+      "Trọng số và độ lệch",
+      "Học trong lúc huấn luyện",
+      "Rất nhiều trong một LLM"
+     ],
+     "beats": [
+      "trọng số và độ lệch",
+      "không gõ tay",
+      "rất nhiều"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "terminal",
+     "say": "Đây là hình minh họa của chính bảng thuật ngữ, mô hình hồi quy tuyến tính. Đầu ra bằng độ lệch cộng các trọng số nhân đầu vào. Độ lệch và các trọng số đều là tham số.",
+     "title": "MỘT MÔ HÌNH NHỎ",
+     "nodes": [
+      "Độ lệch b",
+      "Trọng số w",
+      "Đầu ra y"
+     ],
+     "caption": "b và mọi w là tham số",
+     "beats": [
+      "độ lệch",
+      "trọng số nhân đầu vào",
+      "tham số"
+     ],
+     "term": {
+      "title": "công thức",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "y' = b + w1*x1 + w2*x2"
+       },
+       {
+        "out": "b, w1, w2 = tham số"
+       }
+      ]
+     },
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Sáu: huấn luyện. Là quá trình tìm các tham số phù hợp. Hệ thống đọc một ví dụ, chỉnh tham số một chút, rồi sang ví dụ kế tiếp.",
+     "title": "6. HUẤN LUYỆN",
+     "nodes": [
+      "Đọc một ví dụ",
+      "Chỉnh tham số",
+      "Ví dụ kế tiếp"
+     ],
+     "caption": "Từng chút, từng ví dụ",
+     "beats": [
+      "tham số phù hợp",
+      "đọc một ví dụ",
+      "chỉnh tham số"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "stat",
+     "say": "Bao nhiêu lần? Bảng thuật ngữ nói mỗi ví dụ được dùng từ vài lần đến hàng tỷ lần. Đó là rất nhiều lần lặp lại.",
+     "value": "HÀNG TỶ",
+     "label": "lần một ví dụ có thể được dùng",
+     "beats": [
+      "vài lần",
+      "hàng tỷ lần"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Công việc",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Bảy: suy luận. Với mô hình ngôn ngữ lớn, đó là dùng mô hình đã huấn luyện để tạo phản hồi cho prompt của bạn. Huấn luyện tạo ra mô hình. Suy luận là mô hình đang làm việc.",
+     "tag": "7. SUY LUẬN",
+     "text": "Mô hình đã học, đang trả lời.",
+     "beats": [
+      "mô hình đã huấn luyện",
+      "prompt của bạn",
+      "đang làm việc"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Đặt cạnh nhau. Huấn luyện chỉnh tham số bằng ví dụ. Suy luận nhận prompt của bạn và dùng mô hình hoàn chỉnh để viết phản hồi. Cùng một mô hình, hai việc khác nhau.",
+     "title": "HUẤN LUYỆN VÀ SUY LUẬN",
+     "left": {
+      "title": "Huấn luyện",
+      "items": [
+       "Đọc nhiều ví dụ",
+       "Chỉnh tham số",
+       "Tạo ra mô hình"
+      ]
+     },
+     "right": {
+      "title": "Suy luận",
+      "items": [
+       "Nhận prompt của bạn",
+       "Dùng mô hình đã học",
+       "Tạo ra phản hồi"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "chỉnh tham số",
+      "prompt của bạn",
+      "hai việc khác nhau"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Tám: ảo giác. Đầu ra nghe hợp lý nhưng sai sự thật. Ví dụ trong bảng thuật ngữ là mô hình khẳng định một cựu tổng thống mất năm 1865.",
+     "tag": "8. ẢO GIÁC",
+     "text": "Nghe đúng. Mà sai.",
+     "beats": [
+      "nghe hợp lý",
+      "sai sự thật",
+      "1865"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Chặn được không? Không hoàn toàn. Hướng dẫn của Anthropic nói các kỹ thuật giảm ảo giác nhưng không loại bỏ hẳn. Cho mô hình nói là không biết. Yêu cầu trích dẫn trực tiếp. Luôn kiểm chứng thông tin quan trọng.",
+     "title": "GIẢM, KHÔNG XÓA HẲN",
+     "items": [
+      "Cho phép nói không biết",
+      "Yêu cầu trích dẫn từng chữ",
+      "Kiểm chứng thông tin quan trọng"
+     ],
+     "beats": [
+      "không loại bỏ hẳn",
+      "không biết",
+      "trích dẫn trực tiếp"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "Chín: embedding. Một mảng số mô tả đầu vào. Bảng thuật ngữ hình dung mỗi loài trong 73.000 loài cây có một mảng riêng, kể cả cây bao báp.",
+     "value": "73.000",
+     "label": "loài cây, mỗi loài một danh sách số",
+     "beats": [
+      "mảng số",
+      "73.000 loài cây",
+      "bao báp"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Vì sao quan trọng? Thứ giống nhau có số giống nhau. Cây redwood và cây sequoia gần nhau, cây redwood và cây dừa thì ít giống hơn. Và các số đổi mỗi lần huấn luyện lại mô hình.",
+     "title": "SỐ GẦN NHAU, VẬT GẦN NHAU",
+     "left": {
+      "title": "Giống nhau",
+      "items": [
+       "Redwood",
+       "Sequoia",
+       "Số gần nhau"
+      ]
+     },
+     "right": {
+      "title": "Ít giống",
+      "items": [
+       "Redwood",
+       "Cây dừa",
+       "Số xa nhau"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "số giống nhau",
+      "cây dừa",
+      "huấn luyện lại"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Nâng cấp",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Mười: tinh chỉnh. Là lượt huấn luyện thứ hai, theo tác vụ, trên mô hình đã tiền huấn luyện. Trước đó là tiền huấn luyện trên dữ liệu chung khổng lồ. Rồi một lượt cho một việc, như trả lời câu hỏi y khoa.",
+     "title": "10. TINH CHỈNH",
+     "nodes": [
+      "Tiền huấn luyện",
+      "Tinh chỉnh",
+      "Một tác vụ cụ thể"
+     ],
+     "caption": "Lượt thứ hai cho một việc",
+     "beats": [
+      "lượt huấn luyện thứ hai",
+      "tiền huấn luyện",
+      "câu hỏi y khoa"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Lượt đó lớn cỡ nào? Lượt đầu dùng dữ liệu chung khổng lồ. Tinh chỉnh thường dùng hàng trăm hoặc hàng nghìn ví dụ tập trung vào tác vụ.",
+     "tag": "TINH CHỈNH LỚN CỠ NÀO",
+     "text": "Hàng trăm hoặc hàng nghìn ví dụ.",
+     "beats": [
+      "dữ liệu chung khổng lồ",
+      "hàng trăm hoặc hàng nghìn"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Mười một: tác tử. Là phần mềm biết suy luận về điều bạn nhờ, rồi lập kế hoạch và thực hiện hành động cho bạn. Chatbot trả lời. Tác tử còn có thể hành động.",
+     "title": "11. TÁC TỬ",
+     "nodes": [
+      "Suy luận về nó",
+      "Lập các bước",
+      "Làm thay bạn"
+     ],
+     "caption": "Phần mềm hành động thay bạn",
+     "beats": [
+      "suy luận",
+      "lập kế hoạch",
+      "thực hiện hành động"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Hãy để ý sự dịch chuyển. Prompt xin chữ. Tác tử được giao mục tiêu và tự làm từng bước. Mẹo của chúng tôi: xem hành động kỹ hơn xem chữ.",
+     "tag": "TÁC TỬ, NÓI GỌN",
+     "text": "Lập kế hoạch. Làm. Vì bạn.",
+     "beats": [
+      "xin chữ",
+      "từng bước",
+      "Mẹo của chúng tôi"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Mười hai: RAG, viết tắt của tạo sinh tăng cường truy xuất. Nó cải thiện câu trả lời bằng cách neo vào tri thức truy xuất sau khi huấn luyện, từ tài liệu đáng tin.",
+     "title": "12. RAG",
+     "nodes": [
+      "Đặt câu hỏi",
+      "Truy xuất nguồn tin cậy",
+      "Trả lời dựa vào đó"
+     ],
+     "caption": "Tri thức thêm vào sau huấn luyện",
+     "beats": [
+      "neo vào",
+      "truy xuất sau",
+      "tài liệu đáng tin"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Dùng để làm gì? Google nêu bốn lý do. Câu trả lời đúng sự thật hơn. Tri thức mà mô hình chưa được học. Tri thức bạn đổi được. Và câu trả lời có thể dẫn nguồn.",
+     "title": "VÌ SAO DÙNG RAG",
+     "items": [
+      "Câu trả lời đúng hơn",
+      "Tri thức mô hình chưa học",
+      "Tri thức bạn đổi được",
+      "Câu trả lời dẫn nguồn"
+     ],
+     "beats": [
+      "bốn lý do",
+      "chưa được học",
+      "dẫn nguồn"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Chuyên sâu",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Nhầm lẫn thứ nhất: prompt và tinh chỉnh. Prompt đưa chỉ dẫn hoặc ví dụ và để nguyên tham số. Tinh chỉnh huấn luyện trên dữ liệu tác vụ, nên tham số đổi còn kích thước mô hình giữ nguyên.",
+     "title": "PROMPT VÀ TINH CHỈNH",
+     "left": {
+      "title": "Dùng prompt",
+      "items": [
+       "Đưa ví dụ hoặc chỉ dẫn",
+       "Tham số giữ nguyên",
+       "Dùng kỹ năng sẵn có"
+      ]
+     },
+     "right": {
+      "title": "Tinh chỉnh",
+      "items": [
+       "Huấn luyện theo tác vụ",
+       "Tham số được chỉnh",
+       "Kích thước giữ nguyên"
+      ]
+     },
+     "bad_left": false,
+     "layer": "expert",
+     "beats": [
+      "để nguyên tham số",
+      "tham số đổi",
+      "kích thước mô hình"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/tuning"
+    },
+    {
+     "v": "flow",
+     "say": "Nhầm lẫn thứ hai: mỗi từ nằm ở đâu theo thời gian? Mô hình được tiền huấn luyện trên kho văn bản khổng lồ để đoán từ kế tiếp. Rồi được tinh chỉnh. Chỉ sau đó suy luận mới bắt đầu, với prompt của bạn.",
+     "title": "ĐỜI SỐNG CỦA MỘT MÔ HÌNH",
+     "nodes": [
+      "Tiền huấn luyện: đoán từ kế",
+      "Tinh chỉnh: một tác vụ",
+      "Suy luận: prompt của bạn"
+     ],
+     "caption": "Học trước, trả lời sau",
+     "layer": "expert",
+     "beats": [
+      "tiền huấn luyện",
+      "đoán từ kế tiếp",
+      "suy luận mới bắt đầu"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Nhầm lẫn thứ ba: RAG và tinh chỉnh. RAG lấy tài liệu khi bạn hỏi và đưa vào cửa sổ ngữ cảnh. Tinh chỉnh huấn luyện mô hình thêm. Một bên thêm dữ kiện lúc trả lời, bên kia đổi chính mô hình.",
+     "title": "RAG VÀ TINH CHỈNH",
+     "left": {
+      "title": "RAG",
+      "items": [
+       "Lấy tài liệu lúc chạy",
+       "Đưa vào cửa sổ ngữ cảnh",
+       "Có thể dẫn nguồn"
+      ]
+     },
+     "right": {
+      "title": "Tinh chỉnh",
+      "items": [
+       "Huấn luyện thêm ví dụ",
+       "Chỉnh lại tham số",
+       "Cần hàng trăm ví dụ"
+      ]
+     },
+     "bad_left": false,
+     "layer": "expert",
+     "beats": [
+      "lấy tài liệu",
+      "huấn luyện mô hình thêm",
+      "lúc trả lời"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Giới hạn trung thực. Từ ngữ đổi nghĩa giữa các ngành. Suy luận còn có nghĩa khác trong thống kê. Tác tử có nghĩa khác trong học tăng cường. Số embedding đổi mỗi lần huấn luyện lại. Và ảo giác giảm được, nhưng không bao giờ hết hẳn.",
+     "title": "NƠI TỪ ĐỔI NGHĨA",
+     "items": [
+      "Suy luận: cũng là thuật ngữ thống kê",
+      "Tác tử: cũng là thuật ngữ học tăng cường",
+      "Số embedding đổi khi huấn luyện lại",
+      "Ảo giác: giảm được, không về không"
+     ],
+     "layer": "expert",
+     "beats": [
+      "đổi nghĩa",
+      "thống kê",
+      "học tăng cường",
+      "không bao giờ hết hẳn"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Một giới hạn cuối. Bảng thuật ngữ chỉ cho định nghĩa ngắn, và mỗi hãng diễn đạt khác nhau. Chúng tôi đọc bảng thuật ngữ của Google và Anthropic cùng hai hướng dẫn, và chỉ giữ điều họ viết. Việc quan trọng thì hãy tự kiểm tra.",
+     "tag": "GIỚI HẠN CỦA VIDEO NÀY",
+     "text": "Định nghĩa ngắn, không phải tất cả.",
+     "layer": "expert",
+     "beats": [
+      "định nghĩa ngắn",
+      "chỉ giữ",
+      "tự kiểm tra"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Tóm tắt",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Tóm tắt nhanh, theo bốn nhóm. Đi vào: token, prompt, cửa sổ ngữ cảnh. Bộ não: mô hình, tham số, huấn luyện. Công việc: suy luận, ảo giác, embedding. Nâng cấp: tinh chỉnh, tác tử, RAG.",
+     "title": "TÓM TẮT: 12 TỪ",
+     "items": [
+      "Văn bản: token, prompt, cửa sổ",
+      "Bộ não: mô hình, tham số, huấn luyện",
+      "Công việc: suy luận, ảo giác, embedding",
+      "Nâng cấp: tinh chỉnh, tác tử, RAG"
+     ],
+     "beats": [
+      "Đi vào",
+      "Bộ não",
+      "Công việc",
+      "Nâng cấp"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Giờ nối chúng lại. Prompt của bạn thành token trong cửa sổ ngữ cảnh. Mô hình đã huấn luyện chạy suy luận. Câu trả lời có thể sai, nên bạn kiểm tra. Đó là bảy trong mười hai từ.",
+     "title": "BẢY TỪ, MỘT CÂU",
+     "nodes": [
+      "Prompt thành token",
+      "Mô hình suy luận",
+      "Kiểm tra câu trả lời"
+     ],
+     "caption": "Prompt, token, cửa sổ, mô hình, huấn luyện, suy luận, ảo giác",
+     "beats": [
+      "thành token",
+      "chạy suy luận",
+      "bạn kiểm tra"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "stat",
+     "say": "Vậy là mười hai từ, mười hai bức tranh. Biết một nửa đã là khởi đầu tốt, và biết cả mười hai là khởi đầu rất tốt.",
+     "value": "12 TỪ",
+     "label": "mỗi từ một bức tranh",
+     "beats": [
+      "mười hai từ",
+      "một nửa"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Vậy, mười hai từ AI, mỗi từ một bức tranh. Giờ bạn giải thích được một nửa chưa? Hãy thử ngay hôm nay: chọn một từ và giải thích cho một người bạn bằng một câu.",
+     "tag": "HÃY THỬ HÔM NAY",
+     "text": "Giải thích một từ hôm nay.",
+     "beats": [
+      "chọn một từ",
+      "một người bạn"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  }
+ ],
+ "format": "glossary",
+ "value_types": [
+  "comparison_table",
+  "decision_framework",
+  "pitfalls",
+  "runnable_code",
+  "calculation",
+  "analysis"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Các ví dụ ghi là ví dụ trong bảng thuật ngữ được lấy từ nguồn.",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/glossary",
+   "verified": "2026-12-06",
+   "claim": "Bảng thuật ngữ Machine Learning của Google: token (đơn vị nhỏ nhất; từ, ký tự hoặc từ con; dogs like cats = 3 token từ; bike fish = 9 token ký tự), prompt (văn bản đầu vào định hướng LLM; từ một cụm đến cả cuốn tiểu thuyết; câu hỏi, chỉ thị, ví dụ, vai trò, đầu vào dở dang), cửa sổ ngữ cảnh (số token mô hình xử lý trong một prompt), mô hình (tham số và cấu trúc; có thể lưu, khôi phục, sao chép), tham số (trọng số và độ lệch học được khi huấn luyện), huấn luyện (đọc ví dụ, điều chỉnh dần tham số, mỗi ví dụ vài lần đến hàng tỷ lần), suy luận (dùng mô hình đã huấn luyện để tạo phản hồi cho prompt; nghĩa khác trong thống kê), ảo giác (đầu ra nghe hợp lý nhưng sai sự thật), vector nhúng (mảng số; thứ giống nhau thì số giống nhau; 73.000 loài cây; đổi mỗi lần huấn luyện lại), tinh chỉnh (lượt huấn luyện thứ hai cho một tác vụ trên mô hình tiền huấn luyện; hàng trăm hoặc hàng nghìn ví dụ), tác tử (phần mềm suy luận, lập kế hoạch và thực hiện hành động cho người dùng; nghĩa khác trong học tăng cường), RAG (neo vào tri thức truy xuất sau khi huấn luyện; bốn lý do dùng)"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+   "verified": "2026-12-06",
+   "claim": "Bảng thuật ngữ của Anthropic: cửa sổ ngữ cảnh là bộ nhớ làm việc của mô hình, khác kho dữ liệu huấn luyện; token là đơn vị nhỏ nhất (từ, từ con, ký tự, byte); tiền huấn luyện trên kho văn bản lớn không gắn nhãn để đoán từ kế tiếp; tinh chỉnh là huấn luyện thêm mô hình đã tiền huấn luyện; RAG truy xuất dữ liệu lúc chạy và đưa vào cửa sổ ngữ cảnh"
+  },
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+   "verified": "2026-12-06",
+   "claim": "Khóa học Machine Learning của Google, phần tinh chỉnh, chưng cất và kỹ thuật prompt: tinh chỉnh huấn luyện LLM nền trên dữ liệu theo tác vụ và giữ nguyên kích thước mô hình; kỹ thuật prompt tùy biến đầu ra bằng ví dụ hoặc chỉ dẫn mà không đổi tham số của mô hình"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Hướng dẫn giảm ảo giác của Anthropic: mô hình có thể tạo văn bản sai sự thật; cho phép nói không biết, dùng trích dẫn trực tiếp; các kỹ thuật giảm nhưng không loại bỏ hoàn toàn ảo giác, nên luôn kiểm chứng thông tin quan trọng"
+  }
+ ],
+ "native_review": false
+}

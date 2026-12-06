@@ -1,0 +1,205 @@
+{
+ "outro": {
+  "takeaway": "Một tệp, một giấy phép, một phép thử.",
+  "action": "Hôm nay đọc trang giấy phép của một phần mềm chạy.",
+  "next": "Chọn mô hình"
+ },
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 15",
+ "title": "AI trò chuyện được khi tắt wifi không?",
+ "steps": [
+  "WIFI",
+  "TỆP",
+  "KIỂM",
+  "3 BƯỚC"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI trò chuyện",
+    "khi tắt wifi?"
+   ],
+   "say": "Một AI trò chuyện được khi tắt wifi không? Được, nhưng chỉ vài cách cài.",
+   "src": "https://lmstudio.ai/docs/app/offline"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "MỘT TỆP",
+   "sub": "mô hình nằm trên ổ đĩa của bạn",
+   "say": "Mô hình cục bộ là một tệp trên ổ đĩa của bạn. Máy của bạn làm việc.",
+   "src": "https://lmstudio.ai/docs/app/basics"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 BƯỚC",
+   "items": [
+    "Lấy tệp mô hình",
+    "Xem giấy phép, bộ nhớ",
+    "Thử khi tắt wifi"
+   ],
+   "sub": "Bước 1",
+   "say": "Một: lấy tệp mô hình, theo tài liệu của phần mềm chạy.",
+   "src": "https://lmstudio.ai/docs/app/basics"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Ví dụ bịa: một lệnh nêu tên mô hình giả và mở trò chuyện.",
+   "sub": "Chỉ là ví dụ",
+   "caption": "MÔ HÌNH GIẢ",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "run example-model"
+     },
+     {
+      "out": "Xin chào! (minh họa) ✓"
+     }
+    ]
+   },
+   "src": "https://docs.ollama.com/quickstart"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 BƯỚC",
+   "items": [
+    "Lấy tệp mô hình",
+    "Xem giấy phép, bộ nhớ",
+    "Thử khi tắt wifi"
+   ],
+   "sub": "Bước 2",
+   "say": "Hai: xem giấy phép và bộ nhớ của máy trước.",
+   "src": "https://lmstudio.ai/docs/app/basics"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Coi chừng chế độ. Mô hình đám mây không chạy trên máy bạn. Hãy chọn mô hình cục bộ.",
+   "sub": "Đọc kỹ các bước cài",
+   "caption": "ĐÁM MÂY: KHÔNG CỤC BỘ",
+   "tone": "red",
+   "layer": "expert",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "chế độ: đám mây"
+     },
+     {
+      "out": "Không ở trên máy bạn ✗"
+     }
+    ]
+   },
+   "src": "https://docs.ollama.com/"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 BƯỚC",
+   "items": [
+    "Lấy tệp mô hình",
+    "Xem giấy phép, bộ nhớ",
+    "Thử khi tắt wifi"
+   ],
+   "sub": "Bước 3",
+   "say": "Ba: tắt wifi rồi thử.",
+   "layer": "expert",
+   "src": "https://lmstudio.ai/docs/app/offline"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "TẮT WIFI",
+   "label": "vẫn trò chuyện",
+   "sub": "Phép thử đơn giản",
+   "say": "Tắt wifi, vẫn trò chuyện. Đó là phép thử.",
+   "layer": "expert",
+   "src": "https://lmstudio.ai/docs/app/offline"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "TÓM TẮT",
+   "items": [
+    "Mô hình là một tệp",
+    "Xem giấy phép, bộ nhớ",
+    "Thử khi tắt wifi"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại: một tệp, xem giấy phép, thử tắt wifi.",
+   "src": "https://lmstudio.ai/docs/app/basics"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "LÀM NGAY",
+   "hint": "Đọc trang giấy phép của một phần mềm chạy",
+   "sub": "Tập sau: chọn mô hình",
+   "say": "Vậy AI chạy được khi tắt wifi không? Hãy thử ngay: đọc trang giấy phép của một phần mềm chạy.",
+   "src": "https://lmstudio.ai/docs/app/offline"
+  }
+ ],
+ "format": "comparison",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Ví dụ ghi là bịa hoặc minh họa không phải kết quả thật.",
+ "sources": [
+  {
+   "url": "https://docs.ollama.com/quickstart",
+   "verified": "2026-12-06",
+   "claim": "Hướng dẫn nhanh Ollama: tải cho macOS, Windows hoặc Linux; mô hình đám mây cần đăng nhập và khóa API, mô hình cục bộ không cần khóa API; dung lượng tải của mô hình cục bộ được ghi cạnh câu lệnh; khuyến nghị bộ nhớ đồ họa hoặc bộ nhớ hợp nhất, ngữ cảnh lớn cần nhiều bộ nhớ hơn, thiếu VRAM có thể dùng RAM hệ thống nhưng có thể chậm hơn; ollama run tải mô hình và mở trò chuyện trên máy bạn, /bye để thoát"
+  },
+  {
+   "url": "https://docs.ollama.com/",
+   "verified": "2026-12-06",
+   "claim": "Trang chủ tài liệu Ollama: mô hình đám mây chạy mà không cần GPU cục bộ; mô hình cục bộ là tải Ollama và chạy trên máy bạn; trang không nêu tuyên bố riêng tư"
+  },
+  {
+   "url": "https://github.com/ollama/ollama/blob/main/LICENSE",
+   "verified": "2026-12-06",
+   "claim": "Tệp LICENSE của kho Ollama: giấy phép MIT, bản quyền Ollama (áp dụng cho phần mềm, không phải giấy phép của từng mô hình)"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/offline",
+   "verified": "2026-12-06",
+   "claim": "Trang ngoại tuyến của LM Studio: chạy hoàn toàn ngoại tuyến khi đã tải tệp mô hình; những gì nhập khi trò chuyện với mô hình đã tải không rời khỏi thiết bị; tài liệu và máy chủ cục bộ ở lại máy; tìm và tải mô hình, tải phần mềm chạy và kiểm tra cập nhật cần mạng"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/basics",
+   "verified": "2026-12-06",
+   "claim": "Trang bắt đầu của LM Studio: các mô hình được phát hành theo giấy phép khác nhau với mức độ mở khác nhau; chạy cục bộ cần trọng số, thường là một hoặc nhiều tệp; nạp mô hình là dành RAM cho trọng số và tham số; thẻ Discover để tải, thẻ Chat để nạp"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/system-requirements",
+   "verified": "2026-12-06",
+   "claim": "Yêu cầu hệ thống LM Studio: xem yêu cầu theo từng hệ điều hành; máy ít bộ nhớ nên chọn mô hình nhỏ hơn và ngữ cảnh vừa phải"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/basics/download-model",
+   "verified": "2026-12-06",
+   "claim": "Trang tải mô hình của LM Studio: các lựa chọn tải là cùng một mô hình ở các mức lượng tử hóa khác nhau; lượng tử hóa nén tệp và giảm chất lượng ở mức nào đó"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "outro": {
+  "takeaway": "Train, tune, answer.",
+  "action": "Tell a friend which is which.",
+  "next": "Context windows"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 15",
+ "title": "3 AI words people mix up",
+ "steps": [
+  "TRAIN",
+  "TUNE",
+  "ANSWER",
+  "3 WORDS"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "3 AI words",
+    "people mix up."
+   ],
+   "say": "3 AI words people mix up. Which is which?",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "stamp",
+   "step": 3,
+   "word": "3 JOBS",
+   "sub": "learn, adapt, answer",
+   "say": "They are three different jobs. Learn, adapt, answer.",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "vis",
+   "step": 0,
+   "say": "Training: a model reads examples and gradually adjusts its parameters.",
+   "sub": "Glossary definition",
+   "caption": "TRAINING = LEARN",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "training"
+     },
+     {
+      "out": "reads examples, adjusts parameters ✓"
+     }
+    ]
+   },
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Fine-tuning: a second training pass on a pre-trained model, for one specific task.",
+   "sub": "Glossary definition",
+   "caption": "FINE-TUNING = ADAPT",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "fine-tuning"
+     },
+     {
+      "out": "second pass, one specific task ✓"
+     }
+    ]
+   },
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "PARAMETERS",
+   "label": "training and tuning change them",
+   "sub": "A prompt leaves them alone",
+   "say": "A prompt leaves the parameters alone. Training and fine-tuning change them.",
+   "layer": "expert",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/tuning"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Inference: using the trained model to generate a response to your prompt.",
+   "sub": "Glossary definition",
+   "caption": "INFERENCE = ANSWER",
+   "tone": "green",
+   "layer": "expert",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "inference"
+     },
+     {
+      "out": "trained model answers a prompt ✓"
+     }
+    ]
+   },
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "layer": "expert",
+   "title": "RECAP",
+   "items": [
+    "Training: learn",
+    "Fine-tuning: adapt",
+    "Inference: answer"
+   ],
+   "sub": "Recap",
+   "say": "In short: training learns, fine-tuning adapts, inference answers.",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TRY THIS",
+   "hint": "Tell a friend which is which",
+   "sub": "Next: context windows",
+   "say": "Now you will not mix up these 3 words. Try this today: tell a friend which is which.",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  }
+ ],
+ "format": "glossary",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Examples marked as glossary examples are taken from the sources.",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/glossary",
+   "verified": "2026-12-06",
+   "claim": "Google Machine Learning Glossary: token (atomic unit; word, character or subword; dogs like cats = 3 word tokens; bike fish = 9 character tokens), prompt (any text input to condition an LLM; phrase to novel; question, instruction, example, role, partial input), context window (number of tokens a model can process in a prompt), model (parameters and structure; can be saved, restored, copied), parameter (weights and biases learned in training), training (reads examples, gradually adjusts parameters, each example a few times to billions of times), inference (using a trained model to generate a response to a prompt; different meaning in statistics), hallucination (plausible-seeming but factually incorrect output), embedding vector (array of numbers; similar items similar numbers; 73,000 tree species; changes on retrain), fine-tuning (second task-specific pass on a pre-trained model; hundreds or thousands of examples), agent (software that reasons, plans and executes actions for the user; other meaning in reinforcement learning), RAG (grounding with knowledge retrieved after training; four motivations)"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+   "verified": "2026-12-06",
+   "claim": "Anthropic glossary: context window is the model's working memory, distinct from the training corpus; tokens are the smallest units (words, subwords, characters, bytes); pretraining on a large unlabeled corpus to predict the next word; fine-tuning is further training of a pretrained model; RAG retrieves data at runtime and passes it into the context window"
+  },
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+   "verified": "2026-12-06",
+   "claim": "Google ML Crash Course, LLMs fine-tuning, distillation and prompt engineering: fine-tuning trains a foundation LLM on task-specific data and keeps the original model size; prompt engineering customizes output with examples or instructions without changing the model's parameters"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

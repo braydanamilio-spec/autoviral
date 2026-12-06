@@ -1,0 +1,190 @@
+{
+ "outro": {
+  "takeaway": "Hỏi, kiểm, ghi.",
+  "action": "Làm ngày một ngay hôm nay.",
+  "next": "Từ điển AI"
+ },
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 15",
+ "title": "Học AI 15 phút mỗi ngày?",
+ "steps": [
+  "KẾ HOẠCH",
+  "THÓI QUEN",
+  "KIỂM",
+  "3 BƯỚC"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Học AI trong",
+    "15 phút mỗi ngày?"
+   ],
+   "say": "15 phút mỗi ngày có đủ học AI không?",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "15 PHÚT",
+   "sub": "hỏi, kiểm, ghi",
+   "say": "Chia làm ba: năm phút để hỏi, năm phút để kiểm, năm phút để ghi chú.",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 BƯỚC",
+   "items": [
+    "Hỏi một câu",
+    "Kiểm một đáp án",
+    "Ghi một dòng"
+   ],
+   "sub": "Bước 1",
+   "say": "Một: hỏi AI một câu nhỏ.",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Ví dụ: hỏi token là gì, rồi kiểm tra câu trả lời trong một nguồn thật.",
+   "sub": "Ví dụ bịa để minh họa",
+   "caption": "HỎI VÀ KIỂM",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Hỏi: token là gì?"
+     },
+     {
+      "out": "Đã kiểm trong tài liệu ✓"
+     }
+    ]
+   },
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 BƯỚC",
+   "items": [
+    "Hỏi một câu",
+    "Kiểm một đáp án",
+    "Ghi một dòng"
+   ],
+   "sub": "Bước 2",
+   "say": "Hai: kiểm tra trong nguồn bạn mở được.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Không có nguồn nào mở được? Thì câu trả lời vẫn chưa được kiểm.",
+   "sub": "Ví dụ bịa để minh họa",
+   "caption": "KHÔNG NGUỒN: CHƯA KIỂM",
+   "tone": "red",
+   "layer": "expert",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "AI: có nghiên cứu nói vậy"
+     },
+     {
+      "out": "Không có trang để mở ✗"
+     }
+    ]
+   },
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 BƯỚC",
+   "items": [
+    "Hỏi một câu",
+    "Kiểm một đáp án",
+    "Ghi một dòng"
+   ],
+   "sub": "Bước 3",
+   "say": "Ba: ghi một dòng bằng lời của bạn.",
+   "layer": "expert",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "15-20 PHÚT",
+   "label": "mỗi ngày cho ghi chép, một ví dụ",
+   "sub": "Trung tâm học tập đại học",
+   "say": "Một trung tâm học tập đại học lấy ví dụ mười lăm đến hai mươi phút mỗi ngày.",
+   "layer": "expert",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "TÓM TẮT",
+   "items": [
+    "Hỏi nhỏ",
+    "Kiểm tra",
+    "Ghi lại"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại: hỏi, kiểm, ghi.",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "LÀM NGAY",
+   "hint": "Làm ngày một hôm nay",
+   "sub": "Tập sau: Từ điển AI",
+   "say": "15 phút mỗi ngày có đủ học AI không? Hãy thử ngay ngày một hôm nay.",
+   "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Ví dụ ghi là bịa hoặc giả định chỉ để minh họa.",
+ "sources": [
+  {
+   "url": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+   "verified": "2026-12-06",
+   "claim": "Trung tâm Học tập UNC, Studying 101: giãn cách việc học là một trong những chiến lược hiệu quả nhất; vài buổi ngắn trải qua nhiều ngày và tuần thay vì một hai buổi marathon; ví dụ 15 đến 20 phút mỗi ngày cho ghi chép bài; buổi tự kiểm tra tập trung 30 hoặc 45 phút; buổi ngắn tốt hơn buổi dài; tự kiểm tra phần chưa biết"
+  },
+  {
+   "url": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "verified": "2026-12-06",
+   "claim": "Learning Scientists, truy hồi: nhớ lại từ trí nhớ không nhìn tài liệu; cần quên một chút thì truy hồi mới hiệu quả; hiệu quả hơn đọc lại ghi chú; sau đó đối chiếu ghi chú để sửa lỗi và bù chỗ thiếu; nhớ lại lần sau sẽ dễ hơn; viết hoặc vẽ mọi điều đã biết"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Hướng dẫn giảm ảo giác của Claude: cho phép nói không biết, dùng trích dẫn trực tiếp, trích nguồn và rút lại ý không có trích dẫn hỗ trợ, chạy cùng câu lệnh nhiều lần để so sánh, giới hạn trong tài liệu cung cấp; các kỹ thuật giảm nhưng không loại bỏ ảo giác nên cần kiểm chứng thông tin quan trọng"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+   "verified": "2026-12-06",
+   "claim": "Trợ giúp OpenAI, hỏi đáp chat tạm thời: chat tạm thời không vào lịch sử và không dùng để cải thiện mô hình khi còn tạm thời; một bản sao có thể được giữ đến 30 ngày vì an toàn; khi lưu thì áp dụng cài đặt cải thiện mô hình của bạn"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}

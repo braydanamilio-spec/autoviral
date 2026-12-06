@@ -1,0 +1,164 @@
+{
+ "outro": {
+  "takeaway": "Học, chỉnh, trả lời.",
+  "action": "Nói bạn bè cái nào là cái nào.",
+  "next": "Cửa sổ ngữ cảnh"
+ },
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 15",
+ "title": "3 từ AI hay bị nhầm",
+ "steps": [
+  "HỌC",
+  "CHỈNH",
+  "TRẢ LỜI",
+  "3 TỪ"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "3 từ AI",
+    "hay bị nhầm."
+   ],
+   "say": "3 từ AI hay bị nhầm. Cái nào là cái nào?",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "stamp",
+   "step": 3,
+   "word": "3 VIỆC",
+   "sub": "học, chỉnh, trả lời",
+   "say": "Đó là ba việc khác nhau. Học, chỉnh, trả lời.",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "vis",
+   "step": 0,
+   "say": "Huấn luyện: mô hình đọc ví dụ và chỉnh dần các tham số.",
+   "sub": "Định nghĩa trong bảng thuật ngữ",
+   "caption": "HUẤN LUYỆN = HỌC",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "huấn luyện"
+     },
+     {
+      "out": "đọc ví dụ, chỉnh tham số ✓"
+     }
+    ]
+   },
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Tinh chỉnh: lượt huấn luyện thứ hai trên mô hình đã tiền huấn luyện, cho một tác vụ.",
+   "sub": "Định nghĩa trong bảng thuật ngữ",
+   "caption": "TINH CHỈNH = CHỈNH",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "tinh chỉnh"
+     },
+     {
+      "out": "lượt hai, một tác vụ ✓"
+     }
+    ]
+   },
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "THAM SỐ",
+   "label": "huấn luyện và tinh chỉnh làm đổi chúng",
+   "sub": "Prompt thì không",
+   "say": "Prompt để nguyên tham số. Huấn luyện và tinh chỉnh làm chúng đổi.",
+   "layer": "expert",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/tuning"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Suy luận: dùng mô hình đã huấn luyện để tạo phản hồi cho prompt của bạn.",
+   "sub": "Định nghĩa trong bảng thuật ngữ",
+   "caption": "SUY LUẬN = TRẢ LỜI",
+   "tone": "green",
+   "layer": "expert",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "suy luận"
+     },
+     {
+      "out": "mô hình trả lời một prompt ✓"
+     }
+    ]
+   },
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "layer": "expert",
+   "title": "TÓM TẮT",
+   "items": [
+    "Huấn luyện: học",
+    "Tinh chỉnh: chỉnh",
+    "Suy luận: trả lời"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại: huấn luyện để học, tinh chỉnh để chỉnh, suy luận để trả lời.",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "HÃY THỬ",
+   "hint": "Nói bạn bè cái nào là cái nào",
+   "sub": "Tập sau: cửa sổ ngữ cảnh",
+   "say": "Giờ bạn sẽ không nhầm 3 từ này nữa. Hãy thử ngay hôm nay: nói với bạn bè cái nào là cái nào.",
+   "src": "https://developers.google.com/machine-learning/glossary"
+  }
+ ],
+ "format": "glossary",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Các ví dụ ghi là ví dụ trong bảng thuật ngữ được lấy từ nguồn.",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/glossary",
+   "verified": "2026-12-06",
+   "claim": "Bảng thuật ngữ Machine Learning của Google: token (đơn vị nhỏ nhất; từ, ký tự hoặc từ con; dogs like cats = 3 token từ; bike fish = 9 token ký tự), prompt (văn bản đầu vào định hướng LLM; từ một cụm đến cả cuốn tiểu thuyết; câu hỏi, chỉ thị, ví dụ, vai trò, đầu vào dở dang), cửa sổ ngữ cảnh (số token mô hình xử lý trong một prompt), mô hình (tham số và cấu trúc; có thể lưu, khôi phục, sao chép), tham số (trọng số và độ lệch học được khi huấn luyện), huấn luyện (đọc ví dụ, điều chỉnh dần tham số, mỗi ví dụ vài lần đến hàng tỷ lần), suy luận (dùng mô hình đã huấn luyện để tạo phản hồi cho prompt; nghĩa khác trong thống kê), ảo giác (đầu ra nghe hợp lý nhưng sai sự thật), vector nhúng (mảng số; thứ giống nhau thì số giống nhau; 73.000 loài cây; đổi mỗi lần huấn luyện lại), tinh chỉnh (lượt huấn luyện thứ hai cho một tác vụ trên mô hình tiền huấn luyện; hàng trăm hoặc hàng nghìn ví dụ), tác tử (phần mềm suy luận, lập kế hoạch và thực hiện hành động cho người dùng; nghĩa khác trong học tăng cường), RAG (neo vào tri thức truy xuất sau khi huấn luyện; bốn lý do dùng)"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+   "verified": "2026-12-06",
+   "claim": "Bảng thuật ngữ của Anthropic: cửa sổ ngữ cảnh là bộ nhớ làm việc của mô hình, khác kho dữ liệu huấn luyện; token là đơn vị nhỏ nhất (từ, từ con, ký tự, byte); tiền huấn luyện trên kho văn bản lớn không gắn nhãn để đoán từ kế tiếp; tinh chỉnh là huấn luyện thêm mô hình đã tiền huấn luyện; RAG truy xuất dữ liệu lúc chạy và đưa vào cửa sổ ngữ cảnh"
+  },
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+   "verified": "2026-12-06",
+   "claim": "Khóa học Machine Learning của Google, phần tinh chỉnh, chưng cất và kỹ thuật prompt: tinh chỉnh huấn luyện LLM nền trên dữ liệu theo tác vụ và giữ nguyên kích thước mô hình; kỹ thuật prompt tùy biến đầu ra bằng ví dụ hoặc chỉ dẫn mà không đổi tham số của mô hình"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

@@ -1,0 +1,638 @@
+{
+ "outro": {
+  "takeaway": "Mô hình là một tệp trên máy của bạn.",
+  "action": "Hôm nay đọc tài liệu và giấy phép của một phần mềm chạy.",
+  "next": "Chọn mô hình"
+ },
+ "lang": "vi",
+ "tts": "auto",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "DÀI 15",
+ "title": "Chạy mô hình AI trên máy của bạn",
+ "thumb": {
+  "line1": "AI KHI TẮT",
+  "line2": "WIFI?",
+  "badge": "?",
+  "tag": "AI CỤC BỘ"
+ },
+ "chapters": [
+  {
+   "title": "Mở đầu",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Một AI có thể trò chuyện khi bạn tắt wifi không? Được, nhưng chỉ với một số cách cài đặt. Hôm nay bạn sẽ biết chạy mô hình trên máy của mình nghĩa là gì, tốn kém gì, và người mới bắt đầu thế nào.",
+     "lines": [
+      "AI KHI TẮT",
+      "WIFI?"
+     ],
+     "tag": "MÔ HÌNH TRÊN MÁY CỦA BẠN",
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "compare",
+     "say": "Thông thường bạn gõ vào một trang web, và mô hình chạy trên máy của nhà cung cấp. Chạy cục bộ thì ngược lại. Tệp mô hình nằm trên ổ đĩa của bạn, và máy của bạn làm việc.",
+     "title": "MÔ HÌNH CHẠY Ở ĐÂU",
+     "left": {
+      "title": "Dịch vụ trực tuyến",
+      "items": [
+       "Chạy trên máy của họ",
+       "Cần có mạng",
+       "Họ tự cập nhật"
+      ]
+     },
+     "right": {
+      "title": "Cục bộ",
+      "items": [
+       "Chạy trên máy bạn",
+       "Tệp nằm trên ổ đĩa",
+       "Bạn tự cập nhật"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "trang web",
+      "ổ đĩa"
+     ],
+     "src": "https://docs.ollama.com/"
+    },
+    {
+     "v": "points",
+     "say": "Đây là kế hoạch. Một, chạy cục bộ thật sự nghĩa là gì. Hai, lời hứa riêng tư gồm những gì. Ba, các đánh đổi. Bốn, lối đi cho người mới. Rồi đến giấy phép và giới hạn.",
+     "title": "5 CHẶNG",
+     "items": [
+      "Cục bộ nghĩa là gì",
+      "Riêng tư gồm gì",
+      "Các đánh đổi",
+      "Lối đi cho người mới",
+      "Giấy phép và giới hạn"
+     ],
+     "beats": [
+      "cục bộ",
+      "riêng tư",
+      "đánh đổi",
+      "người mới"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    }
+   ]
+  },
+  {
+   "title": "Cục bộ nghĩa là gì",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Bắt đầu từ một ý. Mô hình là một tệp. Tài liệu LM Studio nói rằng muốn chạy mô hình cục bộ, bạn cần có trọng số của nó, thường là một hoặc nhiều tệp.",
+     "tag": "BƯỚC 1: TỆP",
+     "text": "Mô hình là một tệp.",
+     "beats": [
+      "mô hình là một tệp",
+      "trọng số"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "flow",
+     "say": "Sau đó tệp phải được nạp vào. Cũng tài liệu ấy giải thích: nạp nghĩa là dành sẵn bộ nhớ RAM của máy cho trọng số và các tham số khác. Không đủ bộ nhớ thì không chạy được.",
+     "title": "TỪ Ổ ĐĨA ĐẾN CUỘC TRÒ CHUYỆN",
+     "nodes": [
+      "Tải tệp về",
+      "Nạp vào RAM",
+      "Trò chuyện"
+     ],
+     "caption": "Nạp tốn bộ nhớ của bạn",
+     "beats": [
+      "nạp",
+      "RAM"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "terminal",
+     "say": "Đây là một minh họa vô hại, với tên mô hình bịa ra. Một lệnh nêu tên mô hình, tải về một lần, rồi mở cuộc trò chuyện. Không có gì ở đây là kết quả thật.",
+     "title": "MINH HỌA, KHÔNG PHẢI THẬT",
+     "nodes": [
+      "Nêu tên mô hình",
+      "Tải một lần",
+      "Mở trò chuyện"
+     ],
+     "caption": "Tên mô hình bịa, chỉ là ví dụ",
+     "beats": [
+      "bịa",
+      "trò chuyện"
+     ],
+     "term": {
+      "title": "ví dụ",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "ollama run example-model"
+       },
+       {
+        "out": "(ví dụ) đang tải example-model ..."
+       },
+       {
+        "out": ">>> Hãy chào tôi một câu."
+       },
+       {
+        "out": "Xin chào! (câu trả lời mẫu)"
+       }
+      ]
+     },
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "stat",
+     "say": "Trang bắt đầu nhanh của Ollama nêu thêm một chi tiết. Với mô hình cục bộ, không cần khóa API. Khóa thuộc về đường đi qua đám mây, mà chúng ta sẽ gặp ngay sau đây.",
+     "value": "KHÔNG KHÓA",
+     "label": "với mô hình cục bộ, theo tài liệu",
+     "beats": [
+      "khóa API",
+      "đám mây"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    }
+   ]
+  },
+  {
+   "title": "Riêng tư gồm gì",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Giờ đến lời hứa riêng tư, đúng như tài liệu ghi. Trang ngoại tuyến của LM Studio nói: những gì bạn nhập khi trò chuyện với mô hình đã tải sẽ không rời khỏi thiết bị. Đó là lời của nhà cung cấp, nên chúng tôi trích dẫn, chứ không chứng minh.",
+     "tag": "BƯỚC 2: LỜI HỨA",
+     "text": "Ở lại trên thiết bị.",
+     "beats": [
+      "lời hứa riêng tư",
+      "rời khỏi thiết bị"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "compare",
+     "say": "Cùng trang đó liệt kê những việc vẫn cần có mạng. Tìm mô hình, tải mô hình và phần mềm chạy, và kiểm tra bản cập nhật ứng dụng. Còn trò chuyện với mô hình đã tải thì không.",
+     "title": "NGOẠI TUYẾN VÀ TRỰC TUYẾN",
+     "left": {
+      "title": "Chạy ngoại tuyến",
+      "items": [
+       "Trò chuyện với mô hình đã tải",
+       "Trò chuyện với tài liệu",
+       "Chạy máy chủ cục bộ"
+      ]
+     },
+     "right": {
+      "title": "Cần có mạng",
+      "items": [
+       "Tìm mô hình",
+       "Tải mô hình, phần mềm chạy",
+       "Kiểm tra bản cập nhật"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "tìm mô hình",
+      "trò chuyện"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "points",
+     "say": "Coi chừng một cái bẫy. Ollama cũng có mô hình đám mây, được mô tả là chạy mà không cần GPU cục bộ. Đó không phải máy của bạn. Hãy chọn mô hình cục bộ, và đọc kỹ các bước cài đặt.",
+     "title": "ĐÁM MÂY KHÔNG PHẢI CỤC BỘ",
+     "items": [
+      "Đám mây: không cần GPU cục bộ",
+      "Cục bộ: chạy trên máy bạn",
+      "Chọn cục bộ có chủ ý",
+      "Đọc kỹ các bước cài đặt"
+     ],
+     "beats": [
+      "mô hình đám mây",
+      "mô hình cục bộ"
+     ],
+     "src": "https://docs.ollama.com/"
+    },
+    {
+     "v": "stat",
+     "say": "Thêm một lưu ý trung thực. Chúng tôi không thấy lời nào về quyền riêng tư trên trang bắt đầu nhanh của Ollama, nên không đưa ra tuyên bố nào cho nó. Hãy kiểm tra tài liệu của từng công cụ.",
+     "value": "KHÔNG TUYÊN BỐ",
+     "label": "khi tài liệu không nói gì",
+     "beats": [
+      "quyền riêng tư",
+      "tài liệu"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    }
+   ]
+  },
+  {
+   "title": "Các đánh đổi",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Đánh đổi thứ nhất: kích thước. Trang yêu cầu hệ thống của LM Studio nói máy Mac ít bộ nhớ vẫn có thể chạy, nhưng nên chọn mô hình nhỏ hơn và ngữ cảnh vừa phải.",
+     "tag": "ĐÁNH ĐỔI 1: KÍCH THƯỚC",
+     "text": "Mô hình nhỏ, ngữ cảnh nhỏ.",
+     "beats": [
+      "kích thước",
+      "mô hình nhỏ hơn"
+     ],
+     "src": "https://lmstudio.ai/docs/app/system-requirements"
+    },
+    {
+     "v": "flow",
+     "say": "Đánh đổi thứ hai: bộ nhớ. Trang Ollama nói cửa sổ ngữ cảnh lớn hơn cần nhiều bộ nhớ hơn. Thiếu bộ nhớ đồ họa, nó có thể dùng RAM hệ thống, nhưng câu trả lời có thể chậm hơn.",
+     "title": "AI NGỐN BỘ NHỚ",
+     "nodes": [
+      "Trọng số mô hình",
+      "Cửa sổ ngữ cảnh",
+      "RAM và VRAM của bạn"
+     ],
+     "caption": "Ít bộ nhớ thì trả lời chậm",
+     "beats": [
+      "bộ nhớ",
+      "chậm hơn"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "flow",
+     "say": "Đánh đổi thứ ba: chất lượng. LM Studio giải thích rằng các lựa chọn tải về là cùng một mô hình ở các mức lượng tử hóa khác nhau. Nén tệp làm nó nhỏ đi, nhưng giảm chất lượng ở mức nào đó.",
+     "title": "TỆP NHỎ, CHẤT LƯỢNG GIẢM",
+     "nodes": [
+      "Mô hình đầy đủ",
+      "Nén lại",
+      "Nhỏ hơn, yếu hơn chút"
+     ],
+     "caption": "Lượng tử hóa đổi chất lượng lấy dung lượng",
+     "beats": [
+      "lượng tử hóa",
+      "giảm chất lượng"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics/download-model"
+    },
+    {
+     "v": "points",
+     "say": "Đánh đổi thứ tư: ổ đĩa và thời gian. Mô hình là các tệp tải về lớn. Trang Ollama ghi dung lượng tải ngay cạnh câu lệnh, nên hãy kiểm tra nó và chỗ trống của ổ đĩa trước khi bắt đầu.",
+     "title": "TRƯỚC KHI TẢI",
+     "items": [
+      "Xem dung lượng tệp",
+      "Xem chỗ trống ổ đĩa",
+      "Xem bộ nhớ của máy",
+      "Xem giấy phép"
+     ],
+     "beats": [
+      "dung lượng tải",
+      "chỗ trống"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "quote",
+     "say": "Đánh đổi thứ năm: bảo trì. Phần mềm chạy là các bản tải riêng, ứng dụng tự kiểm tra cập nhật, và mô hình đến dưới dạng tệp. Dịch vụ trực tuyến lo việc này giúp bạn. Chạy cục bộ thì bạn phải tự giữ cho nó hoạt động.",
+     "tag": "ĐÁNH ĐỔI 5: BẢO TRÌ",
+     "text": "Bạn tự giữ nó chạy.",
+     "beats": [
+      "phần mềm chạy",
+      "tự giữ"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "compare",
+     "say": "Đặt cạnh nhau. Dịch vụ trực tuyến dễ dùng và luôn có mạng. Chạy cục bộ cho bạn quyền kiểm soát và dùng ngoại tuyến, đổi lại bạn lo phần cứng và bảo trì. Theo chúng tôi, không bên nào thắng mọi việc.",
+     "title": "TRỰC TUYẾN VÀ CỤC BỘ",
+     "left": {
+      "title": "Trực tuyến hơn ở",
+      "items": [
+       "Không cần phần cứng mạnh",
+       "Không phải bảo trì",
+       "Dùng ở đâu cũng được"
+      ]
+     },
+     "right": {
+      "title": "Cục bộ hơn ở",
+      "items": [
+       "Dùng ngoại tuyến",
+       "Tệp nằm trên ổ đĩa",
+       "Bạn nắm việc bảo trì"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "cạnh nhau",
+      "kiểm soát"
+     ],
+     "src": "https://docs.ollama.com/"
+    },
+    {
+     "v": "points",
+     "say": "Khi nào nên chạy cục bộ? Đây là ý kiến của chúng tôi, không phải quy tắc trong tài liệu. Hợp khi cần làm việc ngoại tuyến, khi bạn không muốn tải một số tệp lên mạng, và khi bạn thích mày mò. Dịch vụ trực tuyến hợp khi bạn cần khởi đầu dễ nhất.",
+     "title": "KHI NÀO HỢP CỤC BỘ (Ý KIẾN TA)",
+     "items": [
+      "Cần làm việc ngoại tuyến",
+      "Muốn tệp ở lại máy nhà",
+      "Thích mày mò",
+      "Còn lại, trực tuyến dễ hơn"
+     ],
+     "beats": [
+      "ngoại tuyến",
+      "mày mò"
+     ],
+     "src": "https://docs.ollama.com/"
+    }
+   ]
+  },
+  {
+   "title": "Lối đi cho người mới",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Giờ đến lối đi cho người mới. Chọn một phần mềm chạy, như Ollama hoặc LM Studio. Đọc tài liệu của nó trước, kiểm tra yêu cầu hệ thống, rồi kiểm tra các giấy phép. Sau đó mới cài.",
+     "title": "TRƯỚC KHI CÀI",
+     "items": [
+      "Đọc tài liệu của nó",
+      "Xem yêu cầu hệ thống",
+      "Xem giấy phép phần mềm",
+      "Xem giấy phép mô hình"
+     ],
+     "beats": [
+      "tài liệu",
+      "yêu cầu hệ thống",
+      "giấy phép"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "stat",
+     "say": "Giấy phép là hai thứ riêng. Mã của Ollama trên GitHub theo giấy phép MIT. Điều đó chỉ áp dụng cho phần mềm chạy, không hơn.",
+     "value": "MIT",
+     "label": "giấy phép phần mềm của Ollama",
+     "beats": [
+      "MIT",
+      "phần mềm"
+     ],
+     "src": "https://github.com/ollama/ollama/blob/main/LICENSE"
+    },
+    {
+     "v": "compare",
+     "say": "Mô hình có giấy phép riêng. LM Studio lưu ý rằng các mô hình khác nhau được phát hành theo giấy phép khác nhau, với mức độ mở khác nhau. Vì vậy lần nào cũng đọc cả hai.",
+     "title": "HAI GIẤY PHÉP",
+     "left": {
+      "title": "Phần mềm chạy",
+      "items": [
+       "Có giấy phép riêng",
+       "Ollama: MIT",
+       "Đọc tệp giấy phép"
+      ]
+     },
+     "right": {
+      "title": "Mô hình",
+      "items": [
+       "Trọng số, giấy phép riêng",
+       "Mỗi mô hình một khác",
+       "Đọc trước khi dùng"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "giấy phép riêng",
+      "mức độ mở"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "flow",
+     "say": "Với Ollama, bạn tải ứng dụng cho macOS, Windows hoặc Linux. Một lệnh chạy sẽ tải mô hình rồi mở cuộc trò chuyện trên máy bạn. Gõ gạch chéo bye để thoát.",
+     "title": "ĐƯỜNG ĐI VỚI OLLAMA",
+     "nodes": [
+      "Tải ứng dụng",
+      "Chạy một mô hình",
+      "Gõ gạch chéo bye để thoát"
+     ],
+     "caption": "Theo hướng dẫn chính thức",
+     "beats": [
+      "tải ứng dụng",
+      "gạch chéo bye"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "points",
+     "say": "Với LM Studio, chỉ có ba màn hình. Thẻ Discover để tải một mô hình. Thẻ Chat để nạp nó. Rồi bạn trò chuyện. Hãy xem trang yêu cầu hệ thống trước khi bắt đầu.",
+     "title": "ĐƯỜNG ĐI VỚI LM STUDIO",
+     "items": [
+      "Thẻ Discover: tải về",
+      "Thẻ Chat: nạp mô hình",
+      "Trò chuyện",
+      "Xem yêu cầu trước"
+     ],
+     "beats": [
+      "Discover",
+      "Chat",
+      "yêu cầu hệ thống"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "quote",
+     "say": "Phép thử đầu tiên rất đơn giản. Sau khi tải mô hình xong, hãy tắt wifi, rồi hỏi một câu mà bạn đã biết đáp án. Nếu nó trả lời, mô hình thật sự chạy trên máy bạn.",
+     "tag": "BƯỚC 3: TỰ KIỂM",
+     "text": "Thử khi tắt wifi.",
+     "beats": [
+      "tắt wifi",
+      "biết đáp án"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    }
+   ]
+  },
+  {
+   "title": "Đi sâu hơn",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Giờ đến lớp chuyên sâu. Chúng ta nói được gì, không nói được gì, và người mới hay mắc lỗi nào? Mỗi ý ở đây đều ghi rõ nguồn nào nói gì.",
+     "lines": [
+      "ĐI SÂU HƠN:",
+      "TIN, RỒI KIỂM TRA"
+     ],
+     "tag": "TUYÊN BỐ VÀ GIỚI HẠN",
+     "layer": "expert",
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "compare",
+     "say": "Đây là sổ sách trung thực. Các tài liệu chúng tôi đọc ghi rõ việc trò chuyện ngoại tuyến, tài liệu cục bộ và không cần khóa API cho mô hình cục bộ. Chúng không nêu tốc độ, chất lượng hay tuyên bố riêng tư nào cho Ollama.",
+     "title": "TA NÓI ĐƯỢC GÌ",
+     "left": {
+      "title": "Có trong tài liệu",
+      "items": [
+       "LM Studio: chat ở lại máy",
+       "Mô hình đã tải chạy ngoại tuyến",
+       "Ollama cục bộ: không khóa API"
+      ]
+     },
+     "right": {
+      "title": "Không có ở đây",
+      "items": [
+       "Tốc độ trên máy bạn",
+       "Chất lượng so với trực tuyến",
+       "Riêng tư của Ollama"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "sổ sách",
+      "tuyên bố riêng tư"
+     ],
+     "layer": "expert",
+     "src": "https://lmstudio.ai/docs/app/offline"
+    },
+    {
+     "v": "points",
+     "say": "Các lỗi hay gặp. Vô tình chọn tùy chọn đám mây. Tải mô hình quá lớn so với bộ nhớ. Bỏ qua giấy phép. Và, theo chúng tôi, tin mọi câu trả lời. Mô hình cục bộ vẫn có thể sai.",
+     "title": "4 LỖI THƯỜNG GẶP",
+     "items": [
+      "Vô tình chọn đám mây",
+      "Mô hình quá lớn so với bộ nhớ",
+      "Chưa đọc giấy phép",
+      "Chưa kiểm tra câu trả lời"
+     ],
+     "beats": [
+      "tùy chọn đám mây",
+      "giấy phép",
+      "sai"
+     ],
+     "layer": "expert",
+     "src": "https://docs.ollama.com/"
+    },
+    {
+     "v": "flow",
+     "say": "Đây là cách chọn cẩn thận. Đọc giới hạn của máy, chọn mô hình nhỏ trước, thử trên việc thật của bạn, rồi mới thử lớn hơn. Ý kiến của chúng tôi: bắt đầu nhỏ và đo.",
+     "title": "BẮT ĐẦU NHỎ",
+     "nodes": [
+      "Biết giới hạn của máy",
+      "Thử một mô hình nhỏ",
+      "Lớn hơn nếu cần"
+     ],
+     "caption": "Ý kiến của chúng tôi, không phải quy tắc",
+     "beats": [
+      "giới hạn",
+      "bắt đầu nhỏ"
+     ],
+     "layer": "expert",
+     "src": "https://lmstudio.ai/docs/app/system-requirements"
+    },
+    {
+     "v": "quote",
+     "say": "Thêm một giới hạn. Tên và phiên bản mô hình thay đổi rất nhanh, nên chúng tôi không nêu tên nào, cũng không đưa con số về tốc độ hay dung lượng. Phần cứng của bạn quyết định, nên con số quan trọng là phép thử của chính bạn.",
+     "tag": "GIỚI HẠN LÂU DÀI",
+     "text": "Phép thử của bạn là con số.",
+     "beats": [
+      "tên và phiên bản",
+      "phép thử của chính bạn"
+     ],
+     "layer": "expert",
+     "src": "https://lmstudio.ai/docs/app/basics"
+    }
+   ]
+  },
+  {
+   "title": "Tóm tắt",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Tóm lại. Mô hình là một tệp trên ổ đĩa. Nó được nạp vào bộ nhớ. Hãy kiểm tra giấy phép của phần mềm và của mô hình. Dự kiến nhỏ hơn, chậm hơn và phải bảo trì nhiều hơn.",
+     "title": "TÓM TẮT",
+     "items": [
+      "Mô hình là một tệp",
+      "Nạp vào bộ nhớ",
+      "Xem cả hai giấy phép",
+      "Chuẩn bị bảo trì"
+     ],
+     "beats": [
+      "tệp",
+      "bộ nhớ",
+      "giấy phép",
+      "bảo trì"
+     ],
+     "src": "https://lmstudio.ai/docs/app/basics"
+    },
+    {
+     "v": "flow",
+     "say": "Hãy nhớ sự đánh đổi. Bạn được quyền kiểm soát và dùng ngoại tuyến. Bạn trả bằng bộ nhớ, dung lượng, thời gian và bảo trì. Hãy chọn cục bộ có chủ ý, đừng chọn nhầm.",
+     "title": "SỰ ĐÁNH ĐỔI",
+     "nodes": [
+      "Bạn được kiểm soát",
+      "Bạn trả bằng bộ nhớ",
+      "Chọn cục bộ có chủ ý"
+     ],
+     "caption": "Được kiểm soát, trả bằng bảo trì",
+     "beats": [
+      "kiểm soát",
+      "trả"
+     ],
+     "src": "https://docs.ollama.com/quickstart"
+    },
+    {
+     "v": "quote",
+     "say": "Vậy, một AI có thể trò chuyện khi bạn tắt wifi không? Có, khi tệp mô hình đã nằm trên máy bạn và bạn chọn mô hình cục bộ. Hãy thử ngay: xem giấy phép, xem bộ nhớ, rồi tắt wifi.",
+     "tag": "THỬ NGAY HÔM NAY",
+     "text": "Tắt wifi. Vẫn trò chuyện.",
+     "beats": [
+      "tắt wifi",
+      "giấy phép"
+     ],
+     "src": "https://lmstudio.ai/docs/app/offline"
+    }
+   ]
+  }
+ ],
+ "format": "comparison",
+ "value_types": [
+  "decision_framework",
+  "comparison_table",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Ví dụ ghi là bịa hoặc minh họa không phải kết quả thật.",
+ "sources": [
+  {
+   "url": "https://docs.ollama.com/quickstart",
+   "verified": "2026-12-06",
+   "claim": "Hướng dẫn nhanh Ollama: tải cho macOS, Windows hoặc Linux; mô hình đám mây cần đăng nhập và khóa API, mô hình cục bộ không cần khóa API; dung lượng tải của mô hình cục bộ được ghi cạnh câu lệnh; khuyến nghị bộ nhớ đồ họa hoặc bộ nhớ hợp nhất, ngữ cảnh lớn cần nhiều bộ nhớ hơn, thiếu VRAM có thể dùng RAM hệ thống nhưng có thể chậm hơn; ollama run tải mô hình và mở trò chuyện trên máy bạn, /bye để thoát"
+  },
+  {
+   "url": "https://docs.ollama.com/",
+   "verified": "2026-12-06",
+   "claim": "Trang chủ tài liệu Ollama: mô hình đám mây chạy mà không cần GPU cục bộ; mô hình cục bộ là tải Ollama và chạy trên máy bạn; trang không nêu tuyên bố riêng tư"
+  },
+  {
+   "url": "https://github.com/ollama/ollama/blob/main/LICENSE",
+   "verified": "2026-12-06",
+   "claim": "Tệp LICENSE của kho Ollama: giấy phép MIT, bản quyền Ollama (áp dụng cho phần mềm, không phải giấy phép của từng mô hình)"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/offline",
+   "verified": "2026-12-06",
+   "claim": "Trang ngoại tuyến của LM Studio: chạy hoàn toàn ngoại tuyến khi đã tải tệp mô hình; những gì nhập khi trò chuyện với mô hình đã tải không rời khỏi thiết bị; tài liệu và máy chủ cục bộ ở lại máy; tìm và tải mô hình, tải phần mềm chạy và kiểm tra cập nhật cần mạng"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/basics",
+   "verified": "2026-12-06",
+   "claim": "Trang bắt đầu của LM Studio: các mô hình được phát hành theo giấy phép khác nhau với mức độ mở khác nhau; chạy cục bộ cần trọng số, thường là một hoặc nhiều tệp; nạp mô hình là dành RAM cho trọng số và tham số; thẻ Discover để tải, thẻ Chat để nạp"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/system-requirements",
+   "verified": "2026-12-06",
+   "claim": "Yêu cầu hệ thống LM Studio: xem yêu cầu theo từng hệ điều hành; máy ít bộ nhớ nên chọn mô hình nhỏ hơn và ngữ cảnh vừa phải"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/basics/download-model",
+   "verified": "2026-12-06",
+   "claim": "Trang tải mô hình của LM Studio: các lựa chọn tải là cùng một mô hình ở các mức lượng tử hóa khác nhau; lượng tử hóa nén tệp và giảm chất lượng ở mức nào đó"
+  }
+ ],
+ "native_review": false
+}

@@ -1,0 +1,163 @@
+{
+ "outro": {
+  "takeaway": "State context, ask for views, verify.",
+  "action": "Ask one question twice and compare.",
+  "next": "AI fact check"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 19",
+ "title": "Is AI neutral?",
+ "steps": [
+  "QUESTION",
+  "BIAS",
+  "TEST",
+  "3 HABITS"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Is AI neutral?",
+    "5 models, 107 countries"
+   ],
+   "say": "Is AI neutral? Five models, 107 countries.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "stamp",
+   "step": 1,
+   "word": "NOT NEUTRAL",
+   "sub": "bias needs no bad intent",
+   "say": "Not quite. NIST says bias can appear without any bad intent.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 HABITS",
+   "items": [
+    "State your context",
+    "Ask several views",
+    "Verify the answer"
+   ],
+   "sub": "Step 1",
+   "say": "One: state your context.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Researchers asked five models survey questions from 107 countries. Adding a country as context helped.",
+   "sub": "A real study",
+   "caption": "ADD CONTEXT",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Add: I live in this country"
+     },
+     {
+      "out": "Answers moved closer ✓"
+     }
+    ]
+   },
+   "src": "https://arxiv.org/abs/2311.14096"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 HABITS",
+   "items": [
+    "State your context",
+    "Ask several views",
+    "Verify the answer"
+   ],
+   "sub": "Step 2",
+   "say": "Two: ask for several views.",
+   "src": "https://arxiv.org/abs/2311.14096"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "71-81%",
+   "label": "countries moved closer",
+   "sub": "Context helps, not always",
+   "say": "With country context, answers moved closer for 71 to 81 percent of countries. Not for all.",
+   "src": "https://arxiv.org/abs/2311.14096",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 HABITS",
+   "items": [
+    "State your context",
+    "Ask several views",
+    "Verify the answer"
+   ],
+   "sub": "Step 3",
+   "say": "Three: verify, never assume neutral.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "State context",
+    "Ask several views",
+    "Verify the answer"
+   ],
+   "sub": "Recap",
+   "say": "In short: context, views, verify.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TRY THIS",
+   "hint": "Ask one question twice",
+   "sub": "Next: AI fact check",
+   "say": "So, is AI neutral? Not quite. Five models, 107 countries. Try it: ask one question twice today and compare.",
+   "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Examples marked made-up or assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+   "verified": "2026-12-06",
+   "claim": "NIST AI RMF 1.0, Fair with harmful bias managed: three bias categories (systemic, computational and statistical, human-cognitive), each can occur without prejudice or discriminatory intent, bias is broader than demographic balance and data representativeness, non-representative samples, AI can increase the speed and scale of biases"
+  },
+  {
+   "url": "https://arxiv.org/abs/2311.14096",
+   "verified": "2026-12-06",
+   "claim": "Tao et al., Cultural Bias and Cultural Alignment of Large Language Models: five OpenAI models vs Integrated Values Surveys of 107 countries and territories; default answers closest to English-speaking and Protestant European countries; cultural prompting improved 71.0 to 81.3 percent of countries, 19 to 29 percent no improvement or worse, reduces but does not eliminate the gap; limits: English prompts, survey-style answers, later training data undisclosed"
+  },
+  {
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html",
+   "verified": "2026-12-06",
+   "claim": "Petrov et al., Language Model Tokenizers Introduce Unfairness Between Languages (NeurIPS 2023), abstract: token counts for the same content differ across languages by up to 15 times in some cases; affects cost of commercial services, latency and context available"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

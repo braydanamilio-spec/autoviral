@@ -1,0 +1,195 @@
+{
+ "outro": {
+  "takeaway": "Test free first.",
+  "action": "Run five of your own tasks on the free tier.",
+  "next": "Choosing a model"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 15",
+ "title": "Pay for AI? Not yet.",
+ "steps": [
+  "TASKS",
+  "TEST",
+  "LIMITS",
+  "3 STEPS"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Pay for AI?",
+    "Test 5 tasks."
+   ],
+   "say": "Pay for AI? Test 5 tasks free first.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "TEST",
+   "sub": "the free tier first",
+   "say": "Test the free tier on five of your own tasks.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 STEPS",
+   "items": [
+    "Test free on 5 tasks",
+    "Read the plan page",
+    "Pay if a limit blocks"
+   ],
+   "sub": "Step 1",
+   "say": "One: run five of your own tasks on the free tier.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Sam Example, a made-up person, tried five notes on the free tier. Four worked.",
+   "sub": "A made-up example",
+   "caption": "TEST FREE",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Task: 5 notes"
+     },
+     {
+      "out": "Free: 4 of 5 ok ✓"
+     }
+    ]
+   },
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 STEPS",
+   "items": [
+    "Test free on 5 tasks",
+    "Read the plan page",
+    "Pay if a limit blocks"
+   ],
+   "sub": "Step 2",
+   "say": "Two: read limits and privacy terms on the provider's own page.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Then a limit hit a real deadline. Only now does paying make sense.",
+   "sub": "A made-up example",
+   "caption": "BLOCKED: NOW PAY",
+   "tone": "red",
+   "layer": "expert",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Limit hit: deadline"
+     },
+     {
+      "out": "Real work blocked ✗"
+     }
+    ]
+   },
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 STEPS",
+   "items": [
+    "Test free on 5 tasks",
+    "Read the plan page",
+    "Pay if a limit blocks"
+   ],
+   "sub": "Step 3",
+   "say": "Three: pay only if a limit blocks real work.",
+   "layer": "expert",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "NO BLOCK",
+   "label": "no payment yet",
+   "sub": "Real work decides",
+   "say": "No block on real work, no payment.",
+   "layer": "expert",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "Test free first",
+    "Read the plan page",
+    "Pay when blocked"
+   ],
+   "sub": "Recap",
+   "say": "In short: test free, read the page, pay when blocked.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TRY THIS",
+   "hint": "Run 5 tasks on the free tier",
+   "sub": "Next: choosing a model",
+   "say": "So pay for AI? Try it: test five tasks on free today.",
+   "src": "https://support.google.com/gemini/answer/16275805"
+  }
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "decision_framework",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Examples marked made-up or assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+   "verified": "2026-12-06",
+   "claim": "ChatGPT Free tier FAQ: separate limits per tool (image creation, data analysis, uploads), ChatGPT shows when you can try again, limits on one tool do not block others, a full conversation can continue in a new chat, higher rate limits on a paid plan"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "OpenAI help: on individual plans (Free, Plus, Pro) content may be used for training and a setting or privacy portal lets you opt out; Business, Enterprise, Edu and API are excluded by default; temporary chats are not used to improve models; thumbs feedback may allow the whole conversation to be used even after opting out"
+  },
+  {
+   "url": "https://support.google.com/gemini/answer/16275805",
+   "verified": "2026-12-06",
+   "claim": "Gemini Apps limits page: limits depend on prompt complexity, features and chat length; paid tiers get higher limits; some features need a paid plan; free users limited first when capacity is tight; limits can change without notice; new chat per topic conserves usage; at a limit you can wait for the refresh or upgrade; usage is shown in settings"
+  },
+  {
+   "url": "https://support.google.com/gemini/answer/13594961",
+   "verified": "2026-12-06",
+   "claim": "Gemini Apps Privacy Hub: prompts, files and generated content are collected; a subset of chats is reviewed by trained reviewers, kept up to three years even if deleted; history setting controls saving; Google advises not entering information you would not want a human reviewer to see"
+  },
+  {
+   "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+   "verified": "2026-12-06",
+   "claim": "Anthropic privacy centre: for Free, Pro and Max chats may be used for training only by user choice, safety review or explicit opt-in; incognito chats are never used to improve Claude; thumbs feedback stores the conversation up to 5 years"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

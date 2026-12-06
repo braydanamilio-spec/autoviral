@@ -1,0 +1,729 @@
+{
+ "outro": {
+  "takeaway": "One word, one picture, one sentence.",
+  "action": "Explain one AI word to a friend today.",
+  "next": "Context windows"
+ },
+ "lang": "en",
+ "tts": "auto",
+ "series": "AI STEP BY STEP",
+ "ep": "LONG 16",
+ "title": "12 AI words, one picture each",
+ "thumb": {
+  "line1": "12 AI WORDS",
+  "line2": "ONE PICTURE EACH",
+  "badge": "?",
+  "tag": "A QUICK TOUR"
+ },
+ "chapters": [
+  {
+   "title": "Intro",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Twelve AI words, one picture each. You hear them daily, but can you explain even half? Let us fix that, one picture at a time.",
+     "lines": [
+      "12 AI WORDS",
+      "ONE PICTURE EACH"
+     ],
+     "tag": "A QUICK VOCABULARY TOUR",
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Why bother? Because without the words, menus and headlines sound like noise. Every definition here comes from a published glossary, so you can check it yourself.",
+     "title": "WHY LEARN THE WORDS",
+     "left": {
+      "title": "Without the words",
+      "items": [
+       "Menus feel like noise",
+       "You nod and guess",
+       "Claims sound like magic"
+      ]
+     },
+     "right": {
+      "title": "With the words",
+      "items": [
+       "Menus make sense",
+       "You ask sharper questions",
+       "Claims are checkable"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "noise",
+      "published glossary",
+      "check it yourself"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Here is the map, in four groups. Text going in: token, prompt, context window. The brain: model, parameter, training. The work: inference, hallucination, embedding. And upgrades: fine-tuning, agent, RAG.",
+     "title": "4 GROUPS, 12 WORDS",
+     "items": [
+      "Going in: token, prompt, window",
+      "The brain: model, parameter, training",
+      "The work: inference, hallucination, embedding",
+      "Upgrades: fine-tuning, agent, RAG"
+     ],
+     "beats": [
+      "Text going in",
+      "The brain",
+      "The work",
+      "upgrades"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Text going in",
+   "scenes": [
+    {
+     "v": "terminal",
+     "say": "One: token. Google's glossary calls it the atomic unit a language model reads and predicts. The phrase dogs like cats is three word tokens, and dogs can also split into dog and s.",
+     "title": "1. TOKEN",
+     "nodes": [
+      "Word",
+      "Character",
+      "Subword"
+     ],
+     "caption": "Three ways to cut text",
+     "beats": [
+      "atomic unit",
+      "three word tokens",
+      "dog and s"
+     ],
+     "term": {
+      "title": "tokens",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "dogs like cats"
+       },
+       {
+        "out": "3 word tokens: dogs | like | cats"
+       },
+       {
+        "out": "subwords: dog | s"
+       }
+      ]
+     },
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "stat",
+     "say": "Cut it another way. The glossary says bike fish is nine character tokens, because the blank space counts as one. Same text, different cuts, different counts.",
+     "value": "9 TOKENS",
+     "label": "bike fish, cut into characters",
+     "beats": [
+      "nine character tokens",
+      "blank space",
+      "different counts"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Two: prompt. Google defines it as any text entered into a large language model to steer how it behaves. It can be as short as a phrase, or as long as a whole novel.",
+     "tag": "2. PROMPT",
+     "text": "Text that steers the model.",
+     "beats": [
+      "any text",
+      "a phrase",
+      "whole novel"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "The glossary sorts prompts into kinds. A question, like how fast can a pigeon fly. An instruction, like write a funny poem. A role, like explain it to a PhD in physics. Or half a sentence to complete.",
+     "title": "KINDS OF PROMPT",
+     "items": [
+      "Question: how fast can a pigeon fly?",
+      "Instruction: write a funny poem",
+      "Role: explain it to a PhD in physics",
+      "Partial: The Prime Minister lives at"
+     ],
+     "beats": [
+      "A question",
+      "An instruction",
+      "A role",
+      "half a sentence"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Three: context window. It is the number of tokens a model can process in one prompt. Anthropic calls it the model's working memory. The bigger the window, the more the model can use.",
+     "title": "3. CONTEXT WINDOW",
+     "nodes": [
+      "Prompt in tokens",
+      "Fits the window",
+      "Model can use it"
+     ],
+     "caption": "A bigger window holds more",
+     "beats": [
+      "number of tokens",
+      "working memory",
+      "bigger the window"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Do not mix it up with training data. The window is what the model can look back on while it writes. The corpus it learned from is a different thing.",
+     "title": "WINDOW VS TRAINING CORPUS",
+     "left": {
+      "title": "Training corpus",
+      "items": [
+       "Huge pile of text",
+       "Seen during training",
+       "Not the window"
+      ]
+     },
+     "right": {
+      "title": "Context window",
+      "items": [
+       "Working memory",
+       "Text it looks back on",
+       "Counted in tokens"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "look back on",
+      "corpus"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    }
+   ]
+  },
+  {
+   "title": "The brain",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Four: model. In Google's words, any mathematical construct that takes input and returns output. Put simply, it is the set of parameters and structure needed to make predictions.",
+     "title": "4. MODEL",
+     "nodes": [
+      "Input",
+      "Model",
+      "Output"
+     ],
+     "caption": "Parameters plus structure",
+     "beats": [
+      "takes input",
+      "returns output",
+      "set of parameters"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "A model is a thing you can handle. The glossary says you can save it, restore it, or make copies of it. It is an object, not magic.",
+     "tag": "A MODEL IS AN OBJECT",
+     "text": "Save it. Restore it. Copy it.",
+     "beats": [
+      "save it",
+      "restore it",
+      "copies"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Five: parameter. The weights and biases a model learns during training. Three facts. They are learned, not typed. They come as weights and biases. And a large language model has a very high number of them.",
+     "title": "5. PARAMETER",
+     "items": [
+      "Weights and biases",
+      "Learned during training",
+      "A very high number in an LLM"
+     ],
+     "beats": [
+      "weights and biases",
+      "not typed",
+      "very high number"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "terminal",
+     "say": "Here is the glossary's own picture, a linear regression model. The output y equals a bias b, plus weights times inputs. The b and the w numbers are its parameters.",
+     "title": "A TINY MODEL",
+     "nodes": [
+      "Bias b",
+      "Weights w",
+      "Output y"
+     ],
+     "caption": "b and every w are parameters",
+     "beats": [
+      "bias b",
+      "weights times inputs",
+      "parameters"
+     ],
+     "term": {
+      "title": "formula",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "y' = b + w1*x1 + w2*x2"
+       },
+       {
+        "out": "b, w1, w2 = parameters"
+       }
+      ]
+     },
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Six: training. The process of finding the right parameters. The system reads an example, adjusts its parameters a little, and moves to the next one.",
+     "title": "6. TRAINING",
+     "nodes": [
+      "Read an example",
+      "Adjust parameters",
+      "Next example"
+     ],
+     "caption": "Gradually, example by example",
+     "beats": [
+      "right parameters",
+      "reads an example",
+      "adjusts"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "stat",
+     "say": "How many times? The glossary says each example is used anywhere from a few times to billions of times. That is a lot of repetition.",
+     "value": "BILLIONS",
+     "label": "times one example may be used",
+     "beats": [
+      "a few times",
+      "billions of times"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "The work",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Seven: inference. For a large language model, it is using a trained model to generate a response to your prompt. Training builds the model. Inference is the model at work.",
+     "tag": "7. INFERENCE",
+     "text": "A trained model, answering.",
+     "beats": [
+      "trained model",
+      "your prompt",
+      "at work"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Side by side. Training adjusts parameters using examples. Inference takes your prompt and uses the finished model to write a response. Same model, two different jobs.",
+     "title": "TRAINING VS INFERENCE",
+     "left": {
+      "title": "Training",
+      "items": [
+       "Reads many examples",
+       "Adjusts parameters",
+       "Builds the model"
+      ]
+     },
+     "right": {
+      "title": "Inference",
+      "items": [
+       "Takes your prompt",
+       "Uses the trained model",
+       "Generates a response"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "adjusts parameters",
+      "your prompt",
+      "two different jobs"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Eight: hallucination. Plausible-seeming output that is factually wrong, from a model that sounds like it is describing the real world. The glossary's example is a model claiming a famous president died in 1865.",
+     "tag": "8. HALLUCINATION",
+     "text": "Sounds right. Is wrong.",
+     "beats": [
+      "Plausible-seeming",
+      "factually wrong",
+      "1865"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Can you stop it? Not fully. Anthropic's guide says techniques reduce hallucinations but do not eliminate them. Let the model say I don't know. Ask for direct quotes. And always validate critical facts.",
+     "title": "REDUCE, NEVER ELIMINATE",
+     "items": [
+      "Let it say I don't know",
+      "Ask for word-for-word quotes",
+      "Validate critical facts"
+     ],
+     "beats": [
+      "do not eliminate",
+      "I don't know",
+      "direct quotes"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "Nine: embedding. An array of numbers that describes an input. The glossary imagines one array for each of 73,000 tree species, so even a baobab gets its own.",
+     "value": "73,000",
+     "label": "tree species, one number list each",
+     "beats": [
+      "array of numbers",
+      "73,000 tree species",
+      "baobab"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Here is why it matters. Similar things get similar numbers. Redwoods and sequoias are close. Redwoods and coconut palms are less alike. And the numbers change each time you retrain the model.",
+     "title": "CLOSE NUMBERS, CLOSE THINGS",
+     "left": {
+      "title": "Similar",
+      "items": [
+       "Redwood",
+       "Sequoia",
+       "Close numbers"
+      ]
+     },
+     "right": {
+      "title": "Less alike",
+      "items": [
+       "Redwood",
+       "Coconut palm",
+       "Distant numbers"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "similar numbers",
+      "coconut palms",
+      "retrain"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Upgrades",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Ten: fine-tuning. A second, task-specific training pass on a pre-trained model. First comes pre-training on vast general data. Then a pass for one job, such as answering medical questions.",
+     "title": "10. FINE-TUNING",
+     "nodes": [
+      "Pre-training",
+      "Fine-tuning",
+      "One specific task"
+     ],
+     "caption": "A second pass for one job",
+     "beats": [
+      "second, task-specific",
+      "pre-training",
+      "medical questions"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "How big is that pass? The first one used a vast general dataset. Fine-tuning typically uses hundreds or thousands of examples focused on the task. Small and focused.",
+     "tag": "THE SIZE OF A TUNE",
+     "text": "Hundreds or thousands of examples.",
+     "beats": [
+      "vast general dataset",
+      "hundreds or thousands"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Eleven: agent. Software that can reason about what you ask, then plan and carry out actions for you. A chatbot answers. An agent can also act.",
+     "title": "11. AGENT",
+     "nodes": [
+      "Reason about it",
+      "Plan the steps",
+      "Act for you"
+     ],
+     "caption": "Software acting on your behalf",
+     "beats": [
+      "reason",
+      "plan",
+      "carry out actions"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "Notice the shift. A prompt asks for words. An agent is handed a goal and takes the steps. Our tip: review actions more closely than words.",
+     "tag": "AGENT, IN SHORT",
+     "text": "Plan it. Do it. For you.",
+     "beats": [
+      "asks for words",
+      "takes the steps",
+      "Our tip"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Twelve: RAG, short for retrieval-augmented generation. It improves a model's answer by grounding it in knowledge retrieved after the model was trained, from trusted documents.",
+     "title": "12. RAG",
+     "nodes": [
+      "Ask a question",
+      "Retrieve trusted sources",
+      "Answer using them"
+     ],
+     "caption": "Knowledge added after training",
+     "beats": [
+      "grounding it",
+      "retrieved after",
+      "trusted documents"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Why use it? Google lists four reasons. More factual answers. Knowledge the model was not trained on. Knowledge you can change. And answers that can cite sources.",
+     "title": "WHY RAG",
+     "items": [
+      "More factual answers",
+      "Knowledge it was not trained on",
+      "Knowledge you can change",
+      "Answers that cite sources"
+     ],
+     "beats": [
+      "four reasons",
+      "not trained on",
+      "cite sources"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Go deeper",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Mix-up one: prompt versus fine-tuning. A prompt gives instructions or examples and leaves the parameters alone. Fine-tuning trains on task data, so parameters change and the model keeps its size.",
+     "title": "PROMPT VS FINE-TUNING",
+     "left": {
+      "title": "Prompt it",
+      "items": [
+       "Give examples or instructions",
+       "Parameters stay the same",
+       "Uses existing skills"
+      ]
+     },
+     "right": {
+      "title": "Fine-tune it",
+      "items": [
+       "Train on task data",
+       "Parameters get refined",
+       "Same model size"
+      ]
+     },
+     "bad_left": false,
+     "layer": "expert",
+     "beats": [
+      "leaves the parameters alone",
+      "parameters change",
+      "keeps its size"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/tuning"
+    },
+    {
+     "v": "flow",
+     "say": "Mix-up two: where does each word sit in time? A model is pre-trained on a huge unlabeled text corpus to predict the next word. Then it is tuned. Only then does inference begin, with your prompt.",
+     "title": "THE LIFE OF A MODEL",
+     "nodes": [
+      "Pre-train: predict next word",
+      "Fine-tune: one task",
+      "Inference: your prompt"
+     ],
+     "caption": "Learn first, answer later",
+     "layer": "expert",
+     "beats": [
+      "pre-trained",
+      "predict the next word",
+      "inference begin"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    },
+    {
+     "v": "compare",
+     "say": "Mix-up three: RAG versus fine-tuning. RAG fetches documents when you ask and passes them into the context window. Fine-tuning trains the model more. One adds facts at answer time, the other changes the model.",
+     "title": "RAG VS FINE-TUNING",
+     "left": {
+      "title": "RAG",
+      "items": [
+       "Fetches documents at runtime",
+       "Passes them into the window",
+       "Can cite sources"
+      ]
+     },
+     "right": {
+      "title": "Fine-tuning",
+      "items": [
+       "Trains on more examples",
+       "Refines the parameters",
+       "Needs hundreds or more"
+      ]
+     },
+     "bad_left": false,
+     "layer": "expert",
+     "beats": [
+      "fetches documents",
+      "trains the model more",
+      "answer time"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    },
+    {
+     "v": "points",
+     "say": "Honest limits. Words shift between fields. Inference also has a different meaning in statistics. Agent has another meaning in reinforcement learning. Embedding numbers change on every retrain. And hallucinations can be reduced, but never fully removed.",
+     "title": "WHERE WORDS SHIFT",
+     "items": [
+      "Inference: also a statistics term",
+      "Agent: also a reinforcement learning term",
+      "Embedding numbers change on retrain",
+      "Hallucination: reduced, never zero"
+     ],
+     "layer": "expert",
+     "beats": [
+      "Words shift",
+      "statistics",
+      "reinforcement learning",
+      "never fully removed"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "One last limit. A glossary gives short definitions, and vendors can word them differently. We read Google's and Anthropic's glossaries plus two guides, and kept only what they say. When it matters, check them yourself.",
+     "tag": "LIMIT OF THIS VIDEO",
+     "text": "Short definitions, not the whole story.",
+     "layer": "expert",
+     "beats": [
+      "short definitions",
+      "kept only",
+      "check them yourself"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/glossary"
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Quick recap, in four groups. Going in: token, prompt, context window. The brain: model, parameter, training. The work: inference, hallucination, embedding. Upgrades: fine-tuning, agent, RAG.",
+     "title": "RECAP: 12 WORDS",
+     "items": [
+      "Text: token, prompt, window",
+      "Brain: model, parameter, training",
+      "Work: inference, hallucination, embedding",
+      "Upgrades: fine-tuning, agent, RAG"
+     ],
+     "beats": [
+      "Going in",
+      "The brain",
+      "The work",
+      "Upgrades"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "flow",
+     "say": "Now chain them. Your prompt becomes tokens inside the context window. The trained model runs inference. The answer can be wrong, so you check it. That is seven of the twelve in one breath.",
+     "title": "SEVEN WORDS, ONE SENTENCE",
+     "nodes": [
+      "Prompt becomes tokens",
+      "Trained model infers",
+      "Check the answer"
+     ],
+     "caption": "Prompt, token, window, model, training, inference, hallucination",
+     "beats": [
+      "becomes tokens",
+      "runs inference",
+      "so you check it"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "stat",
+     "say": "That is twelve words, twelve pictures. Even half is a good start, and all twelve is a great one.",
+     "value": "12 WORDS",
+     "label": "one picture each, now yours",
+     "beats": [
+      "twelve words",
+      "half"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    },
+    {
+     "v": "quote",
+     "say": "So, twelve AI words, one picture each. Can you explain even half now? Try this today: pick one word and explain it to a friend in one sentence.",
+     "tag": "TRY IT TODAY",
+     "text": "Explain one word today.",
+     "beats": [
+      "pick one word",
+      "a friend"
+     ],
+     "src": "https://developers.google.com/machine-learning/glossary"
+    }
+   ]
+  }
+ ],
+ "format": "glossary",
+ "value_types": [
+  "comparison_table",
+  "decision_framework",
+  "pitfalls",
+  "runnable_code",
+  "calculation",
+  "analysis"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Examples marked as glossary examples are taken from the sources.",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/glossary",
+   "verified": "2026-12-06",
+   "claim": "Google Machine Learning Glossary: token (atomic unit; word, character or subword; dogs like cats = 3 word tokens; bike fish = 9 character tokens), prompt (any text input to condition an LLM; phrase to novel; question, instruction, example, role, partial input), context window (number of tokens a model can process in a prompt), model (parameters and structure; can be saved, restored, copied), parameter (weights and biases learned in training), training (reads examples, gradually adjusts parameters, each example a few times to billions of times), inference (using a trained model to generate a response to a prompt; different meaning in statistics), hallucination (plausible-seeming but factually incorrect output), embedding vector (array of numbers; similar items similar numbers; 73,000 tree species; changes on retrain), fine-tuning (second task-specific pass on a pre-trained model; hundreds or thousands of examples), agent (software that reasons, plans and executes actions for the user; other meaning in reinforcement learning), RAG (grounding with knowledge retrieved after training; four motivations)"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+   "verified": "2026-12-06",
+   "claim": "Anthropic glossary: context window is the model's working memory, distinct from the training corpus; tokens are the smallest units (words, subwords, characters, bytes); pretraining on a large unlabeled corpus to predict the next word; fine-tuning is further training of a pretrained model; RAG retrieves data at runtime and passes it into the context window"
+  },
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+   "verified": "2026-12-06",
+   "claim": "Google ML Crash Course, LLMs fine-tuning, distillation and prompt engineering: fine-tuning trains a foundation LLM on task-specific data and keeps the original model size; prompt engineering customizes output with examples or instructions without changing the model's parameters"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Anthropic reduce-hallucinations guide: models can generate factually incorrect text; allow I don't know, use direct quotes; techniques reduce but do not eliminate hallucinations, so always validate critical information"
+  }
+ ],
+ "native_review": false
+}
