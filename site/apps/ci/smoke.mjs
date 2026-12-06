@@ -287,6 +287,19 @@ TESTS['regex-tester'] = async (page) => {
   await page.waitForFunction(() => document.querySelector('#err').hidden && document.querySelectorAll('#hl mark').length > 0, null, { timeout: 8000 });
   return 'matches, replace, bad pattern, runaway stopped, recovered';
 };
+/* long text in, token-sized chunks out; overlap repeats text; a smaller size makes more chunks */
+TESTS['text-chunker'] = async (page) => {
+  await page.click('#ex');
+  await page.waitForFunction(() => document.querySelectorAll('#cl li').length >= 1 && !document.querySelector('#cj').disabled, null, { timeout: 8000 });
+  await page.fill('#size', '30'); await page.fill('#ov', '0');
+  await page.waitForFunction(() => document.querySelectorAll('#cl li').length >= 4, null, { timeout: 8000 });
+  const n0 = await page.locator('#cl li').count();
+  await page.fill('#size', '20');
+  await page.waitForFunction((n) => document.querySelectorAll('#cl li').length > n, n0, { timeout: 8000 });
+  const big = await page.evaluate(() => Math.max(...Array.from(document.querySelectorAll('#cl li pre'), (p) => Math.ceil(p.textContent.length / 4))));
+  if (big > 20) throw new Error('a chunk is over the size: ' + big);
+  return n0 + ' chunks at 30 tokens, none over the limit at 20';
+};
 TESTS.compare = async (page) => {
   const n = await page.locator('main a[href*="/apps/compare/"]').count() + await page.locator('main table tr').count();
   if (!n) throw new Error('no comparisons listed');

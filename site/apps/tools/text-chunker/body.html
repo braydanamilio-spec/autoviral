@@ -1,0 +1,23 @@
+<section class="card tool" aria-labelledby="th">
+ <h2 id="th" class="sr">{{h1}}</h2>
+<div class="io"><div class="io-in">
+ <div class="chips"><button class="chip" type="button" id="ex">{{example}}</button><button class="chip" type="button" id="clr">{{clear}}</button></div>
+ <label for="txt">{{txt_l}}</label><textarea id="txt" data-file spellcheck="false" autocomplete="off" placeholder="{{txt_ph}}"></textarea>
+ <div class="grid3">
+  <div><label for="size">{{size_l}}</label><input id="size" type="number" inputmode="numeric" min="10" max="8000" step="10" value="500"></div>
+  <div><label for="ov">{{ov_l}}</label><input id="ov" type="number" inputmode="numeric" min="0" max="4000" step="5" value="50"></div>
+  <div><label for="mode">{{mode_l}}</label><select id="mode"><option value="paragraph">{{m_paragraph}}</option><option value="sentence">{{m_sentence}}</option><option value="fixed">{{m_fixed}}</option></select></div>
+ </div>
+ <p class="small">{{hint}}</p>
+</div><div class="io-out">
+ <p class="note" id="st" role="status" hidden></p>
+ <p class="err" id="err" role="alert" hidden></p>
+ <div class="dstat" id="kp" hidden>
+  <div><b id="k_n">0</b><span>{{k_n}}</span></div><div><b id="k_avg">0</b><span>{{k_avg}}</span></div><div><b id="k_max">0</b><span>{{k_max}}</span></div><div><b id="k_all">0</b><span>{{k_all}}</span></div>
+ </div>
+ <div class="row"><button class="btn" type="button" id="cj" disabled>{{b_cj}}</button><button class="btn" type="button" id="dj" disabled>{{b_dj}}</button><button class="btn" type="button" id="dt" disabled>{{b_dt}}</button></div>
+ <ol class="chl" id="cl"></ol>
+ <p class="small" id="more" hidden></p>
+</div></div>
+ <p class="note">{{local_note}}</p>
+</section>

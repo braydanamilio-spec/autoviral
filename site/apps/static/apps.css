@@ -419,3 +419,9 @@ main.wrap .mono{font-family:var(--mono)}
 main.wrap .rehl mark{color:inherit;border-radius:3px;box-shadow:0 0 0 1px var(--acc)}main.wrap .rehl mark.m0{background:color-mix(in srgb,var(--acc) 26%,transparent)}main.wrap .rehl mark.m1{background:color-mix(in srgb,var(--feat) 26%,transparent)}
 main.wrap td.mono{white-space:pre-wrap;overflow-wrap:anywhere}
 main.wrap .retab{width:100%;font-size:.85rem}main.wrap .retab td,main.wrap .retab th{vertical-align:top}
+/* text chunker */
+main.wrap .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:520px){main.wrap .grid3{grid-template-columns:minmax(0,1fr)}}
+main.wrap .chl{list-style:none;margin:8px 0;padding:0;display:grid;gap:10px}
+main.wrap .ch-h{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}main.wrap .ch-h b{font-size:.9rem}main.wrap .ch-h span{font-size:.8rem;color:var(--muted);flex:1 1 120px}
+main.wrap .chl pre.out{max-height:220px;margin:4px 0 0}

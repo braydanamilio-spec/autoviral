@@ -1,0 +1,140 @@
+{
+ "cat": "tokens",
+ "data": [],
+ "related": [
+  "prompts",
+  "system-prompts",
+  "agents"
+ ],
+ "see_also": [
+  "ai-token-counter",
+  "context-window-checker",
+  "prompt-library"
+ ],
+ "lang": {
+  "en": {
+   "name": "Text Chunker for RAG and LLMs",
+   "card": "Split long text into token-sized chunks with overlap, ready for embeddings.",
+   "title": "Text Chunker: split text into token-sized chunks for RAG and LLMs",
+   "h1": "Text chunker",
+   "desc": "Split long text into chunks of a chosen token size with overlap, keeping paragraphs and sentences whole. Copy or download as JSONL. Runs in your browser; nothing is uploaded.",
+   "intro": "Retrieval systems and long-document prompts need text cut into pieces that fit a token budget. Paste your text, choose the chunk size and overlap, and get clean chunks that break at paragraphs and sentences instead of in the middle of a word.",
+   "kw": "text chunker rag chunking split text tokens overlap embeddings llm chunk size langchain",
+   "how": [
+    "Paste the text, or open a text file.",
+    "Set the chunk size in tokens and how many tokens to repeat between chunks.",
+    "Choose how to split: paragraphs first, sentences, or fixed size.",
+    "Check the chunk list, then copy it as JSON lines or download it."
+   ],
+   "method": "The page cuts the text at the largest boundary that fits: paragraphs, then sentences, then words, then characters for text with no spaces. Every chunk is an exact slice of your text. Overlap repeats the end of one chunk at the start of the next, starting at a sentence or word. Token counts use the same fast estimate as the token counter (about 4 characters per token for English), so a real tokenizer can differ by 10 to 20 percent: leave some margin below the model limit. Limits: 2,000,000 characters. Nothing is uploaded.",
+   "faq": [
+    [
+     "What chunk size should I use?",
+     "For retrieval, 200 to 500 tokens is common, with 10 to 20 percent overlap. For summaries of long documents, use larger chunks."
+    ],
+    [
+     "Are the token counts exact?",
+     "No, they are estimates. Leave a margin, or count with the model's own tokenizer."
+    ],
+    [
+     "Why is a chunk shorter than the size?",
+     "Chunks end at a paragraph or sentence boundary when possible, so they are often a little shorter."
+    ],
+    [
+     "Is my text uploaded?",
+     "No. Everything runs in your browser."
+    ]
+   ]
+  },
+  "vi": {
+   "name": "Chia văn bản thành đoạn cho RAG và LLM",
+   "card": "Chia văn bản dài thành các đoạn theo số token, có chồng lấn, sẵn sàng cho embedding.",
+   "title": "Chia văn bản thành đoạn theo token cho RAG và LLM",
+   "h1": "Chia đoạn văn bản",
+   "desc": "Chia văn bản dài thành các đoạn có số token chọn trước và phần chồng lấn, giữ nguyên đoạn văn và câu. Sao chép hoặc tải về dạng JSONL. Chạy trong trình duyệt, không tải gì lên.",
+   "intro": "Hệ thống truy xuất và prompt cho tài liệu dài cần văn bản cắt thành các phần vừa ngân sách token. Dán văn bản, chọn kích thước đoạn và phần chồng lấn, bạn sẽ có các đoạn sạch, ngắt ở đoạn văn và câu thay vì cắt giữa từ.",
+   "kw": "chia đoạn văn bản rag chunking tách văn bản token chồng lấn embedding llm kích thước đoạn langchain",
+   "how": [
+    "Dán văn bản hoặc mở tệp văn bản.",
+    "Đặt kích thước đoạn theo token và số token lặp lại giữa các đoạn.",
+    "Chọn cách chia: ưu tiên đoạn văn, theo câu hoặc kích thước cố định.",
+    "Xem danh sách đoạn rồi sao chép dạng JSON lines hoặc tải về."
+   ],
+   "method": "Trang cắt văn bản ở ranh giới lớn nhất còn vừa: đoạn văn, rồi câu, rồi từ, rồi ký tự với văn bản không có dấu cách. Mỗi đoạn là một lát cắt nguyên văn. Phần chồng lấn lặp lại cuối đoạn trước ở đầu đoạn sau, bắt đầu từ một câu hoặc một từ. Số token dùng cùng ước tính nhanh với công cụ đếm token (khoảng 4 ký tự mỗi token với tiếng Anh) nên bộ tách token thật có thể lệch 10 đến 20 phần trăm: hãy chừa biên an toàn dưới giới hạn của mô hình. Giới hạn: 2.000.000 ký tự. Không tải gì lên.",
+   "faq": [
+    [
+     "Nên chọn kích thước đoạn bao nhiêu?",
+     "Cho truy xuất, 200 đến 500 token là phổ biến, chồng lấn 10 đến 20 phần trăm. Để tóm tắt tài liệu dài, dùng đoạn lớn hơn."
+    ],
+    [
+     "Số token có chính xác không?",
+     "Không, đây là ước tính. Hãy chừa biên hoặc đếm bằng bộ tách token của mô hình."
+    ],
+    [
+     "Vì sao có đoạn ngắn hơn kích thước?",
+     "Đoạn kết thúc ở ranh giới đoạn văn hoặc câu khi có thể nên thường ngắn hơn một chút."
+    ],
+    [
+     "Văn bản của tôi có bị tải lên không?",
+     "Không. Mọi thứ chạy trong trình duyệt."
+    ]
+   ]
+  }
+ },
+ "ui": {
+  "en": {
+   "example": "Try an example",
+   "txt_l": "Text",
+   "txt_ph": "Paste the long text here",
+   "size_l": "Chunk size (tokens)",
+   "ov_l": "Overlap (tokens)",
+   "mode_l": "Split by",
+   "m_paragraph": "Paragraphs, then sentences",
+   "m_sentence": "Sentences",
+   "m_fixed": "Fixed size (words)",
+   "hint": "Token counts are estimates (about 4 characters per token). Leave 10 to 20 percent margin below a model limit.",
+   "k_n": "Chunks",
+   "k_avg": "Average tokens",
+   "k_max": "Largest chunk",
+   "k_all": "Total tokens",
+   "b_cj": "Copy JSON lines",
+   "b_dj": "Download .jsonl",
+   "b_dt": "Download .txt",
+   "st_n": "Chunks: {n}.",
+   "chunk": "Chunk {n}",
+   "ch_meta": "{t} tokens · {c} characters",
+   "more": "{n} more chunks are not listed here. Copy and download include all of them.",
+   "er_big": "The text is over 2,000,000 characters.",
+   "er_many": "Too many chunks. Raise the chunk size.",
+   "local_note": "Runs in your browser. Nothing is uploaded.",
+   "ex_text": "Retrieval-augmented generation finds the passages most related to a question and gives them to the model.\n\nGood chunks keep ideas together. A chunk that stops in the middle of a sentence is harder to match and harder to read. Paragraphs are the best place to cut.\n\nOverlap repeats a little text between neighbours. That way a sentence near a boundary still appears whole in at least one chunk."
+  },
+  "vi": {
+   "example": "Thử ví dụ",
+   "txt_l": "Văn bản",
+   "txt_ph": "Dán văn bản dài vào đây",
+   "size_l": "Kích thước đoạn (token)",
+   "ov_l": "Chồng lấn (token)",
+   "mode_l": "Chia theo",
+   "m_paragraph": "Đoạn văn, rồi câu",
+   "m_sentence": "Câu",
+   "m_fixed": "Kích thước cố định (từ)",
+   "hint": "Số token là ước tính (khoảng 4 ký tự mỗi token). Chừa biên 10 đến 20 phần trăm dưới giới hạn của mô hình.",
+   "k_n": "Số đoạn",
+   "k_avg": "Token trung bình",
+   "k_max": "Đoạn lớn nhất",
+   "k_all": "Tổng token",
+   "b_cj": "Sao chép JSON lines",
+   "b_dj": "Tải .jsonl",
+   "b_dt": "Tải .txt",
+   "st_n": "Số đoạn: {n}.",
+   "chunk": "Đoạn {n}",
+   "ch_meta": "{t} token · {c} ký tự",
+   "more": "{n} đoạn nữa không hiển thị ở đây. Sao chép và tải về gồm tất cả.",
+   "er_big": "Văn bản quá 2.000.000 ký tự.",
+   "er_many": "Quá nhiều đoạn. Hãy tăng kích thước đoạn.",
+   "local_note": "Chạy trong trình duyệt. Không tải gì lên.",
+   "ex_text": "Sinh có truy xuất tìm những đoạn liên quan nhất đến câu hỏi và đưa chúng cho mô hình.\n\nĐoạn tốt giữ ý đi cùng nhau. Một đoạn dừng giữa câu khó khớp hơn và khó đọc hơn. Đoạn văn là chỗ cắt tốt nhất.\n\nChồng lấn lặp lại một ít văn bản giữa các đoạn kề nhau. Nhờ vậy câu gần ranh giới vẫn xuất hiện nguyên vẹn trong ít nhất một đoạn."
+  }
+ }
+}
