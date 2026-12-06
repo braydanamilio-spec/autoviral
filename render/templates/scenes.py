@@ -134,7 +134,7 @@ def install(R):
             ty = cyc - len(ls) * lh / 2
             bottom = block(d, "shock:l", ls, f, lh, ty, col, min(1, a * 1.4), cx=cx + dx)
         if sub:
-            sf = fit_font(d, sub, 38, cw - 120, True); w, h = tw(d, sub, sf); by = bottom + 46
+            sf = fit_font(d, sub, 38, cw - 120, True); w, h = tw(d, sub, sf); by = min(bottom + 46, y1 - h - 36 - 8)   # the chip never leaves the content zone (tall CJK ink pushed it past y1)
             box(d, cx - w / 2 - 28, by, cx + w / 2 + 28, by + h + 36, C["yellow"], ease((t - .4) * 3), fill=C["yellow"], r=16, name="shock:subbox")
             text_c(d, sub, by + 14, sf, C["yellow"], ease((t - .4) * 3), glow=False, cx=cx, name="shock:sub", parent="shock:subbox")
 
