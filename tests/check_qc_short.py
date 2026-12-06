@@ -20,9 +20,10 @@ except ImportError:
     print("ok (zone + render checks; PIL missing, frame check skipped)"); sys.exit(0)
 im = Image.new("RGB", (1080, 1920), (11, 18, 38)); d = ImageDraw.Draw(im)
 x0, y0, x1, y1 = Q.ZONE_SHORT
-for k in range(11):                      # eleven text-like lines inside the Shorts content zone
+for k in range(11):                      # eleven text-like lines inside the Shorts content zone; staggered so no column is a "border"
     y = y0 + 40 + k * 110
-    d.rectangle((x0 + 120, y, x0 + 320, y + 60), fill=(240, 240, 240)); d.rectangle((x0 + 500, y, x0 + 700, y + 60), fill=(240, 240, 240))
+    xa = x0 + 40 + (k % 4) * 130; xb = x0 + 560 + (k % 3) * 100
+    d.rectangle((xa, y, xa + 120, y + 60), fill=(240, 240, 240)); d.rectangle((xb, y, xb + 100, y + 60), fill=(240, 240, 240))
 m = Q.frame_visual(im, 1.0, Q.ZONE_SHORT)
 assert m["fill"] >= 0.36 and not m["dots"], "a full Shorts frame must not read as an empty card: %r" % m["fill"]
 print("ok: Shorts are measured in the 9:16 zone; render.py delivers 1080x1920 at -16 LUFS")
