@@ -441,11 +441,14 @@ if os.path.isdir(ACCT_DIR):
     ACCT_CSS = re.sub(r"\s*([{}:;,>])\s*", r"\1", re.sub(r"/\*.*?\*/", "", open(os.path.join(ACCT_DIR, "account.css"), encoding="utf-8").read(), flags=re.S)).replace(";}", "}").strip()
 ACCT_SRC = "/assets/acct-%s.js" % hashlib.md5(ACCT_JS.encode()).hexdigest()[:10]
 ACCT_TAG = '<script defer src="%s"></script>' % ACCT_SRC
+FX_DIR = os.path.join(ROOT, "static", "fx")
+FX_FILES = sorted(os.path.relpath(os.path.join(r_, f_), FX_DIR) for r_, _d, fs_ in os.walk(FX_DIR) for f_ in fs_) if os.path.isdir(FX_DIR) else []
+FX_BASE = ("/assets/fx-" + hashlib.md5("".join(open(os.path.join(FX_DIR, f_), "rb").read().hex() for f_ in FX_FILES).encode()).hexdigest()[:10]) if FX_FILES else ""
 MINE_STR = json.load(open(os.path.join(ROOT, "mine_i18n.json"), encoding="utf-8"))
 MINE_CODE = open(os.path.join(ROOT, "static", "mine.js"), encoding="utf-8").read()
 MINE_SRC = {}   # lang -> /assets/mine-<lang>-<hash>.js (strings + code, one cached file per language, deferred)
 for _l in ALL:
-    _js = "window.MINE_S=%s;\n%s" % (json.dumps(dict(MINE_STR.get(_l, MINE_STR["en"]), _p=PREFIX[_l]), ensure_ascii=False, separators=(",", ":")), MINE_CODE)
+    _js = "window.MINE_S=%s;\n%s" % (json.dumps(dict(MINE_STR.get(_l, MINE_STR["en"]), _p=PREFIX[_l], _fx=FX_BASE), ensure_ascii=False, separators=(",", ":")), MINE_CODE)
     MINE_SRC[_l] = ("/assets/mine-%s-%s.js" % (_l, hashlib.md5(_js.encode()).hexdigest()[:10]), _js)
 LISTEN_STR = json.load(open(os.path.join(ROOT, "listen_i18n.json"), encoding="utf-8"))
 LISTEN_SRC = open(os.path.join(ROOT, "static", "listen.js"), encoding="utf-8").read()
@@ -2862,6 +2865,8 @@ def main():
         build_mine(l)
         build_feed(l)
     build_app_pages()
+    for _f in FX_FILES:   # pixelfx effects + site player, loaded lazily by mine.js (MIT, NOTICE.md alongside)
+        write(FX_BASE.lstrip("/") + "/" + _f.replace(os.sep, "/"), open(os.path.join(FX_DIR, _f), encoding="utf-8").read())
     for _l, (_u, _j) in MINE_SRC.items():
         write(_u.lstrip("/"), _j)
     build_account()

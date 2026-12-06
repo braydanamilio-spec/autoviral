@@ -41,8 +41,26 @@ function set(sec, id, v) {
 }
 function del(sec, id) { var r = raw(); if (r.d[sec][id] && !r.d[sec][id].d) { r.d[sec][id] = {t: Date.now(), d: 1}; put(r); } }
 function note(t) { var n = q("[data-mine-note]"); if (n && t) n.textContent = t; }
+/* pixel rewards: pixelfx effects (MIT, see NOTICE.md), loaded only when one fires; off for reduced-motion / data-saver / the /mine/ switch */
+function fxOn() {
+  try { if (localStorage.getItem("mine:fx") === "off") return false; } catch (e) {}
+  var c = navigator.connection;
+  return !!S._fx && !(window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) && !(c && c.saveData);
+}
+function reward(kind) { if (fxOn()) import(S._fx + "/run.js").then(function (m) { return m.play(kind); }).catch(function () {}); }
+function streak() {
+  var day = new Date().toISOString().slice(0, 10), s = get("presets", "streak") || {d: "", n: 0};
+  if (s.d === day) return false;
+  var y = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+  s = {d: day, n: s.d === y ? s.n + 1 : 1}; set("presets", "streak", s);
+  return [3, 7, 14, 30, 60, 100].indexOf(s.n) > -1;
+}
 var isDone = function (id) { return get("progress", "g:" + id) === "1"; };
-function setDone(id, on) { if (on) set("progress", "g:" + id, "1"); else del("progress", "g:" + id); }
+function setDone(id, on) {
+  if (!on) return del("progress", "g:" + id);
+  var was = isDone(id); set("progress", "g:" + id, "1");
+  if (!was) reward(streak() ? "confetti" : "gem");
+}
 /* ---- article page: read / save buttons, last-read, auto-read at the end ---- */
 function article() {
   var sh = q(".share[data-mine-art]"); if (!sh) return;
@@ -55,7 +73,7 @@ function article() {
   }
   br.hidden = bs.hidden = false;
   br.onclick = function () { setDone(id, !isDone(id)); paint(); };
-  bs.onclick = function () { if (get("saved", id) !== undefined) del("saved", id); else set("saved", id, {ti: ti.slice(0, 120), u: u.slice(0, 200)}); paint(); };
+  bs.onclick = function () { if (get("saved", id) !== undefined) del("saved", id); else if (set("saved", id, {ti: ti.slice(0, 120), u: u.slice(0, 200)})) reward("heart"); paint(); };
   paint();
   var last = get("presets", "last");
   if (!last || last.id !== id) set("presets", "last", {id: id, ti: ti.slice(0, 120), u: u.slice(0, 200)});
@@ -79,6 +97,7 @@ function home() {
     var n = o.li.length, d = o.li.filter(function (li) { return li.classList.contains("done"); }).length, p = q("[data-mine-prog]", o.pan);
     if (!p) return;
     p.hidden = !d; if (!d) return;
+    var wid = "won:" + (o.pan.id || ""); if (d === n && get("presets", wid) === undefined && set("presets", wid, 1)) reward("confetti");
     p.replaceChildren(h("span", {text: d === n ? S.all : f(S.pg, {d: d, n: n})}),
       h("span", {"class": "mbar", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": n, "aria-valuenow": d, "aria-label": f(S.pg, {d: d, n: n})}, [h("i", {style: "width:" + Math.round(d * 100 / n) + "%"})]));
   });
@@ -169,6 +188,10 @@ function page() {
     ]));
     var fi = h("input", {type: "file", accept: "application/json,.json", hidden: "", id: "mp-f"});
     fi.addEventListener("change", function () { importFile(fi.files[0], function (n) { render(); note(n < 0 ? S.bad : f(S.ok, {n: n})); }); });
+    var fxb = h("input", {type: "checkbox", id: "mp-fx"});
+    try { fxb.checked = localStorage.getItem("mine:fx") !== "off"; } catch (e) { fxb.checked = true; }
+    fxb.addEventListener("change", function () { try { if (fxb.checked) localStorage.removeItem("mine:fx"); else localStorage.setItem("mine:fx", "off"); } catch (e) {} });
+    if (S._fx) root.appendChild(h("p", {"class": "mfx"}, [fxb, h("label", {"for": "mp-fx", text: " " + S.fx})]));
     root.appendChild(h("div", {"class": "mtools"}, [
       h("button", {type: "button", "class": "btn", text: S.ex, onclick: exportFile}),
       h("button", {type: "button", "class": "btn", text: S.im, onclick: function () { fi.click(); }}), fi,
