@@ -37,7 +37,7 @@ def signature(script):
     return h.hexdigest()[:16]
 
 
-def next_action(item, sig, sha=None):
+def next_action(item, sig, sha=None, cfg=None, now=None):
     """"draft" | "voice" | "check" | None for one review item (None item = never seen)."""
     it = item or {}
     p = it.get("pipe") or {}
@@ -55,6 +55,9 @@ def next_action(item, sig, sha=None):
     if st == "infra_retry":
         return p.get("step")
     if st in ("qc_failed", "blocked") and p.get("sig") != sig:
+        c = cfg or {}
+        if p.get("fails", 0) >= c.get("max_fails", 3) and sha and p.get("script_sha") == sha and now and hours(p.get("updated") or p.get("since"), now) < c.get("fail_lock_hours", 12):
+            return None                                 # failed max_fails times: only a new script, or the lock running out, earns another try (a renderer push alone does not)
         return "draft"                                  # script or renderer changed since the failure
     return None
 
@@ -163,7 +166,7 @@ def plan(cfg, items, reviews, now, pre=None, sig=None):
     todo = []
     for cid, slug, lang, path in videos(cfg):
         it = by.get(cid)
-        act = next_action(it or {"lang": lang}, (sig or signature)(path), AD.sha(path))
+        act = next_action(it or {"lang": lang}, (sig or signature)(path), AD.sha(path), cfg, now)
         if act not in ("draft", "voice") or AUTO.veto(it or {}, (reviews or {}).get(cid)):
             continue
         S = json.load(open(path, encoding="utf-8"))
@@ -179,7 +182,10 @@ def plan(cfg, items, reviews, now, pre=None, sig=None):
     def rank(x):
         r = 2 if is_short({"lang": x[3]}) else (0 if x[0] == "voice" else 1)   # finish what is half done, then long drafts, then Shorts
         f = ((by.get(x[1]) or {}).get("pipe") or {}).get("fails", 0)
-        return r + (10 if f >= mf else 0)               # a video that failed QC max_fails times in a row (renderer/script still being fixed) waits behind the others instead of holding the slots
+        return (r + (10 if f >= mf else 0), -tpass.get(x[2], 0))   # a video that failed QC max_fails times in a row waits behind the others; topics with more passed languages go first
+    tpass = {}
+    for x in items:
+        if (x.get("pipe") or {}).get("state") in ("draft_ok", "done", "store_pending") or x.get("stage") == "final_review": tpass[x.get("slug")] = tpass.get(x.get("slug"), 0) + 1
     todo.sort(key=rank)   # stable
     out = []
     for x in todo:

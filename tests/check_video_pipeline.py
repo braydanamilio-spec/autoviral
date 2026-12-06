@@ -99,6 +99,15 @@ class T(unittest.TestCase):
         self.assertEqual(V.next_action(it, "new", "s2"), "draft")               # the script changed: screen again
         self.assertEqual(V.next_action(it, "new"), "draft")
 
+    def test_a_locked_video_needs_a_new_script_or_the_lock_to_run_out(self):
+        c = {"max_fails": 3, "fail_lock_hours": 12}
+        it = {"stage": "draft_silent", "pipe": {"state": "qc_failed", "sig": "old", "script_sha": "s1", "fails": 3, "updated": "2026-12-06T08:00:00Z"}}
+        self.assertEqual(V.next_action(it, "new", "s1", c, "2026-12-06T10:00:00Z"), None)      # renderer push alone: stays locked
+        self.assertEqual(V.next_action(it, "new", "s2", c, "2026-12-06T10:00:00Z"), "draft")   # new script: tries again
+        self.assertEqual(V.next_action(it, "new", "s1", c, "2026-12-07T10:00:00Z"), "draft")   # lock ran out
+        it["pipe"]["fails"] = 2
+        self.assertEqual(V.next_action(it, "new", "s1", c, "2026-12-06T10:00:00Z"), "draft")   # fewer failures: not locked
+
     def test_a_video_that_keeps_failing_waits_behind_the_others(self):
         cfg = dict(CFG, topics=["tokens", "caching"], all_topics_after=False, shorts={"enabled": False}, languages=["vi"], max_fails=3, ramp=[], max_in_flight=1)
         failing = {"id": "tokens.vi", "stage": "draft_silent", "pipe": {"state": "qc_failed", "sig": "old", "fails": 3}}
