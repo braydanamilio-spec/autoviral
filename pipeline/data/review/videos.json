@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T05:32:52Z",
+ "updated": "2026-12-06T06:46:20Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -33,7 +33,7 @@
     "example": false,
     "updated": "2026-12-03T11:29:41Z"
    },
-   "updated": "2026-12-06T05:00:52Z",
+   "updated": "2026-12-06T06:46:20Z",
    "kind": "long",
    "script_sha": "9d35cc38f25c1483",
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47259738035",
@@ -43,19 +43,22 @@
     "voiced": [
      "2026-12-06T05:00:52Z"
     ],
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 47610945832,
     "since": "2026-12-06T05:00:52Z",
     "sig": "2e1ca9c09e61dca3",
     "script_sha": "a0da71a1b4cbe483",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 93.9
+     "draft": 93.9,
+     "post": 95.9
     },
-    "updated": "2026-12-06T05:00:10Z"
+    "updated": "2026-12-06T06:46:20Z",
+    "stored": false,
+    "store_since": "2026-12-06T06:46:18Z"
    }
   },
   {
