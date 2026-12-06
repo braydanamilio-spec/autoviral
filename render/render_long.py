@@ -214,16 +214,31 @@ def s_quote(c, sc, u):
     y = top + 130 + (ch - 180 - lh * len(ls)) / 2
     for j, l in enumerate(ls): c.text(l, W / 2, y + lh * j, f, C["white"], A(sc, u, 1 + j, .3 + j * .25), "c", name=f"q{j}", parent="card")
 
-def s_chapter(c, sc, u):    # auto-generated chapter card
+def s_chapter(c, sc, u):    # auto-generated chapter card: kicker, title, and the whole agenda (current chapter lit) so the card is never mostly empty
     col = CH_COL[sc["idx"] % 8]; a = ease(u * 3)
-    c.text(f"{sc.get('kicker', 'CHAPTER')} {sc['idx'] + 1} / {sc['n']}", W / 2, 300, font(44, True, True), col, a, "c", glow=False, name="kicker")
+    c.text(f"{sc.get('kicker', 'CHAPTER')} {sc['idx'] + 1} / {sc['n']}", W / 2, 170, font(44, True, True), col, a, "c", glow=False, name="kicker")
     f, ls, _ = fit_wrap(c, sc["title"], (110, 96, 84, 72), W - 2 * MX - 80, 2)
     ls = balance(c, sc["title"], f, ls)
-    for j, l in enumerate(ls): c.text(l, W / 2, 400 + 130 * j, f, C["white"], ease(u * 3 - .3), "c", name=f"ct{j}")
-    for i in range(sc["n"]):
-        x = W / 2 - (sc["n"] * 70) / 2 + i * 70
-        c.d.rounded_rectangle((x, 740, x + 52, 752), 6, fill=mix(CH_COL[i % 8], a if i <= sc["idx"] else .15))
-    c.reg("dots", (W / 2 - sc["n"] * 35, 740, W / 2 + sc["n"] * 35 - 18, 752))
+    lh = max(120, int(c.d.textbbox((0, 0), "Ağ|ेंQy", font=f)[3] * 1.12))   # line pitch from the real ink height: tall scripts (vi stacked marks, hi) used to touch
+    for j, l in enumerate(ls): c.text(l, W / 2, 245 + lh * j, f, C["white"], ease(u * 3 - .3), "c", name=f"ct{j}")
+    ag = sc.get("agenda") or []
+    if ag:
+        y0 = 245 + lh * len(ls) + 40; fs = 44
+        while fs > 22:   # largest agenda type whose real ink height fits every row between the title and y 845
+            ink = max(c.d.textbbox((0, 0), t, font=fit_font(c.d, t, fs, 1100, True, False))[3] for t in ag)
+            if len(ag) * (ink + 10) <= 845 - y0: break
+            fs -= 2
+        step = ink + 10
+        for i, t in enumerate(ag):
+            on = i == sc["idx"]; ci = CH_COL[i % 8]; y = y0 + i * step
+            af = fit_font(c.d, t, fs, 1100, on, False)
+            c.text(f"{i + 1}", 560, y, font(fs, True, True), mix(ci, 1 if on else .55), min(1, a * 1.5), "r", glow=False, name=f"agn{i}")
+            c.text(t, 600, y, af, C["white"], min(1, a * 1.5) * (1 if on else .62), glow=False, name=f"ag{i}")
+    else:
+        for i in range(sc["n"]):
+            x = W / 2 - (sc["n"] * 70) / 2 + i * 70
+            c.d.rounded_rectangle((x, 740, x + 52, 752), 6, fill=mix(CH_COL[i % 8], a if i <= sc["idx"] else .15))
+        c.reg("dots", (W / 2 - sc["n"] * 35, 740, W / 2 + sc["n"] * 35 - 18, 752))
 
 P = {"title": s_title, "stat": s_stat, "flow": s_flow, "points": s_points, "compare": s_compare, "meter": s_meter, "quote": s_quote, "chapter": s_chapter}
 try: from templates import uikit as _UK; _UK.install_long(sys.modules[__name__])   # terminal / claudecode / shot / logos scenes (real UI + real logos, render/templates/uikit.py)
@@ -272,7 +287,7 @@ def flatten(S):
         cn = None
         if not ch.get("intro"):
             cn = k; k += 1
-            items.append({"v": "chapter", "idx": cn, "n": n, "title": ch["title"], "ch": ci, "cn": cn, "nch": n, "say": "", "vsay": ch["title"], "kicker": kicker})
+            items.append({"v": "chapter", "idx": cn, "n": n, "title": ch["title"], "ch": ci, "cn": cn, "nch": n, "say": "", "vsay": ch["title"], "kicker": kicker, "agenda": [x["title"] for x in S["chapters"] if not x.get("intro")]})
         for sc in ch["scenes"]:
             items.append(dict(sc, ch=ci, cn=cn, nch=n, **({"tag": sc.get("tag") or key} if sc.get("v") == "quote" else {})))
             if sc.get("v") in ("terminal", "claudecode"): items[-1]["title"] = langs.example_title(sc.get("title"), S.get("lang", "en"))
