@@ -1,0 +1,205 @@
+{
+ "outro": {
+  "takeaway": "Check name, date, file before sending.",
+  "action": "Check 3 things before you hit send.",
+  "next": "How to write a prompt"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 13",
+ "title": "AI wrote the email: send it?",
+ "steps": [
+  "WRITE",
+  "DRAFT",
+  "CHECK",
+  "SEND"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "3 mistakes in 1 email.",
+    "Can you find them?"
+   ],
+   "say": "3 mistakes in 1 email. Can you find them?",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "CHECK",
+   "sub": "before you send",
+   "say": "Do not send yet. Check it first.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "3",
+   "label": "things to check",
+   "sub": "before you hit send",
+   "say": "Just three things to check.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "A made-up draft. The colleague is Mai and the deadline is Friday, yet the draft is wrong.",
+   "sub": "An illustration",
+   "src": "https://support.google.com/mail/answer/14355636",
+   "caption": "A FLAWED DRAFT",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Dear Minh,"
+     },
+     {
+      "out": "Send it by Thursday."
+     },
+     {
+      "out": "Template attached."
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "NAME RIGHT?",
+   "sub": "Check the spelling",
+   "say": "One: is the name right?",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 1,
+   "title": "3 CHECKS",
+   "items": [
+    "Is the name right",
+    "Are date and amount right",
+    "Is the file attached"
+   ],
+   "sub": "Check 1",
+   "say": "The name must be Mai, not Minh.",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 2,
+   "title": "3 CHECKS",
+   "items": [
+    "Is the name right",
+    "Are date and amount right",
+    "Is the file attached"
+   ],
+   "sub": "Check 2",
+   "say": "Two: are the date and amount right?",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Three: look for the paperclip, not the sentence.",
+   "sub": "An illustration",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "caption": "FILE IS REAL",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Template attached."
+     },
+     {
+      "out": "paperclip: yes"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 CHECKS",
+   "items": [
+    "Is the name right",
+    "Are date and amount right",
+    "Is the file attached"
+   ],
+   "sub": "Check 3",
+   "say": "Three: is the file attached?",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "layer": "expert"
+  },
+  {
+   "v": "stamp",
+   "step": 3,
+   "word": "[CLIENT]",
+   "sub": "use placeholders",
+   "say": "And never paste secrets. Use placeholders.",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "Context, goal, tone",
+    "A draft is a draft",
+    "Name, date, file"
+   ],
+   "sub": "Recap",
+   "say": "In short: give context, check name, date, file.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TRY THIS",
+   "hint": "Check 3 things before sending",
+   "sub": "Next: writing prompts",
+   "say": "So, can you find the three mistakes now? Try this: check three things.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  }
+ ],
+ "format": "teardown",
+ "value_types": [
+  "calculation",
+  "checklist",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Figures marked as assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://support.google.com/mail/answer/14355636",
+   "verified": "2026-12-06",
+   "claim": "Gemini in Gmail may suggest inaccurate information"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "verified": "2026-12-06",
+   "claim": "Copilot in Outlook: review and edit the draft before sending"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "Consumer plans may train on content unless you opt out"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

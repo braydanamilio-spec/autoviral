@@ -1,0 +1,205 @@
+{
+ "outro": {
+  "takeaway": "Kiểm tên, ngày, tệp trước khi gửi.",
+  "action": "Kiểm 3 điều trước khi bấm gửi.",
+  "next": "Cách viết lời nhắc"
+ },
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 13",
+ "title": "AI viết email: gửi chưa?",
+ "steps": [
+  "VIẾT",
+  "NHÁP",
+  "KIỂM",
+  "GỬI"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "3 lỗi trong 1 email.",
+    "Bạn tìm ra không?"
+   ],
+   "say": "3 lỗi trong 1 email. Bạn tìm ra không?",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "KIỂM",
+   "sub": "trước khi gửi",
+   "say": "Đừng gửi vội. Hãy kiểm trước.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "3",
+   "label": "điều cần kiểm",
+   "sub": "trước khi bấm gửi",
+   "say": "Chỉ ba điều cần kiểm.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Đây là bản nháp tự bịa. Đồng nghiệp là Mai, hạn là thứ Sáu, mà thư lại sai.",
+   "sub": "Ví dụ minh họa",
+   "src": "https://support.google.com/mail/answer/14355636",
+   "caption": "BẢN NHÁP CÓ LỖI",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Chào Minh,"
+     },
+     {
+      "out": "Gửi trước thứ Năm."
+     },
+     {
+      "out": "Mẫu đã đính kèm."
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "TÊN ĐÚNG CHƯA?",
+   "sub": "Soi chính tả",
+   "say": "Một: tên người nhận có đúng không?",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 1,
+   "title": "3 LẦN KIỂM",
+   "items": [
+    "Tên đúng chưa",
+    "Ngày và số đúng chưa",
+    "Tệp có đính kèm chưa"
+   ],
+   "sub": "Kiểm 1",
+   "say": "Tên phải là Mai, không phải Minh.",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 2,
+   "title": "3 LẦN KIỂM",
+   "items": [
+    "Tên đúng chưa",
+    "Ngày và số đúng chưa",
+    "Tệp có đính kèm chưa"
+   ],
+   "sub": "Kiểm 2",
+   "say": "Hai: ngày và số có đúng không?",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Ba: nhìn biểu tượng kẹp giấy, đừng tin câu chữ.",
+   "sub": "Ví dụ minh họa",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "caption": "TỆP CÓ THẬT",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Mẫu đã đính kèm."
+     },
+     {
+      "out": "kẹp giấy: có"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 LẦN KIỂM",
+   "items": [
+    "Tên đúng chưa",
+    "Ngày và số đúng chưa",
+    "Tệp có đính kèm chưa"
+   ],
+   "sub": "Kiểm 3",
+   "say": "Ba: tệp có đính kèm chưa?",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "layer": "expert"
+  },
+  {
+   "v": "stamp",
+   "step": 3,
+   "word": "[TÊN]",
+   "sub": "dùng chỗ trống",
+   "say": "Và đừng dán bí mật. Dùng chỗ trống.",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "TÓM TẮT",
+   "items": [
+    "Bối cảnh, mục tiêu, giọng",
+    "Nháp là nháp",
+    "Tên, ngày, tệp"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại: nêu bối cảnh, kiểm tên, ngày, tệp.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "LÀM NGAY",
+   "hint": "Kiểm 3 điều trước khi gửi",
+   "sub": "Tập sau: viết lời nhắc",
+   "say": "Vậy ba lỗi đó, bạn tìm ra chưa? Làm ngay: kiểm ba điều.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  }
+ ],
+ "format": "teardown",
+ "value_types": [
+  "calculation",
+  "checklist",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://support.google.com/mail/answer/14355636",
+   "verified": "2026-12-06",
+   "claim": "Gemini in Gmail may suggest inaccurate information"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "verified": "2026-12-06",
+   "claim": "Copilot in Outlook: review and edit the draft before sending"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "Consumer plans may train on content unless you opt out"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

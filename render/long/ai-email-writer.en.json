@@ -1,0 +1,748 @@
+{
+ "outro": {
+  "takeaway": "Give context, treat the draft as a draft, check before sending.",
+  "action": "Check names, facts and attachments before you send.",
+  "next": "How to write a prompt"
+ },
+ "lang": "en",
+ "tts": "auto",
+ "series": "AI STEP BY STEP",
+ "ep": "LONG 13",
+ "title": "Write a professional email with AI: 3 steps, 3 checks",
+ "thumb": {
+  "line1": "EMAIL WITH AI:",
+  "line2": "SEND IT YET?",
+  "badge": "!",
+  "tag": "3 STEPS + CHECKS"
+ },
+ "chapters": [
+  {
+   "title": "Intro",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "3 mistakes hide in this polite AI email. Can you find them? By the end of this video you will have three steps to write a professional email with AI, and three checks to run before it goes out.",
+     "lines": [
+      "3 MISTAKES",
+      "IN ONE AI EMAIL"
+     ],
+     "tag": "CHECK BEFORE SENDING",
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "compare",
+     "say": "Here is the usual mistake. One vague line goes in, a smooth draft comes out, and it gets sent unread. A safer habit is to give context first, then read every line.",
+     "title": "TWO HABITS",
+     "left": {
+      "title": "Risky habit",
+      "items": [
+       "One vague line",
+       "Send it unread",
+       "Hope it is right"
+      ]
+     },
+     "right": {
+      "title": "Safer habit",
+      "items": [
+       "Context, goal, tone",
+       "Read every line",
+       "Check the facts"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "vague",
+      "unread"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "points",
+     "say": "Three steps. One: give context, goal and tone. Two: get a draft. Three: edit it and check facts, names and attachments. Each step comes with a small example you can follow.",
+     "title": "3 STEPS",
+     "items": [
+      "Context, goal, tone",
+      "Get a draft",
+      "Edit and check"
+     ],
+     "beats": [
+      "three",
+      "draft"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    }
+   ]
+  },
+  {
+   "title": "Step 1: context, goal, tone",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Step one. Tell the AI three things: the context, the goal, and the tone. Context is who you write to and what happened. The goal is what you want them to do. Tone is how it should sound.",
+     "tag": "STEP 1",
+     "text": "Context. Goal. Tone.",
+     "beats": [
+      "context",
+      "goal",
+      "tone"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "flow",
+     "say": "Think of it as briefing a new assistant. Who is this for? What happened? What should the reader do next? And how formal should it sound? Four questions, about a minute. Keep the wording plain, as if you were talking to a helpful stranger who knows nothing about your situation.",
+     "title": "BRIEF A NEW ASSISTANT",
+     "nodes": [
+      "Who it is for",
+      "What happened",
+      "What happens next"
+     ],
+     "caption": "Four questions, one minute",
+     "beats": [
+      "who",
+      "next"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "terminal",
+     "say": "Here is a prompt for a made-up case. Write an email to Mai, a colleague. Context: the monthly report is due Friday. Goal: ask her to send it by five in the afternoon. Tone: polite, short, friendly.",
+     "title": "A GOOD PROMPT",
+     "nodes": [
+      "Context",
+      "Goal",
+      "Tone"
+     ],
+     "caption": "A made-up case",
+     "beats": [
+      "Context",
+      "Goal",
+      "Tone"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Write an email to Mai, a colleague."
+       },
+       {
+        "out": "Context: the monthly report is due Friday."
+       },
+       {
+        "out": "Goal: ask her to send it by 5 pm."
+       },
+       {
+        "out": "Tone: polite, short, friendly."
+       }
+      ]
+     },
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "quote",
+     "say": "Google's Gmail help page gives the same advice. Make the prompt as specific and detailed as you can, name the recipient and the action you need, and use tone words like formal or casual.",
+     "tag": "GMAIL HELP PAGE",
+     "text": "As specific and detailed as you can.",
+     "beats": [
+      "specific",
+      "recipient",
+      "tone"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "compare",
+     "say": "Tone changes the same message. Formal suits a client or a first contact. Casual suits a teammate you talk to daily. When unsure, pick a polite middle tone and ask for short sentences.",
+     "title": "PICK A TONE",
+     "left": {
+      "title": "Formal",
+      "items": [
+       "Client or first contact",
+       "Full greeting",
+       "No slang"
+      ]
+     },
+     "right": {
+      "title": "Casual",
+      "items": [
+       "Teammate you know",
+       "Short greeting",
+       "Plain words"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "formal",
+      "casual"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "points",
+     "say": "Add one more thing: facts the AI cannot guess. Names, dates, amounts, and what you already agreed. Fill them in yourself, because a model has no way to know them.",
+     "title": "FACTS YOU MUST SUPPLY",
+     "items": [
+      "Names and titles",
+      "Dates and times",
+      "Amounts and numbers",
+      "What was agreed"
+     ],
+     "beats": [
+      "names",
+      "dates"
+     ],
+     "src": "https://support.google.com/mail/answer/14355636"
+    }
+   ]
+  },
+  {
+   "title": "Step 2: get a draft",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Step two: let the AI write a first draft. Treat it as a draft, not a final answer. Its job is to give you a start, and your job is to own every sentence.",
+     "tag": "STEP 2",
+     "text": "A draft, not a final answer.",
+     "beats": [
+      "draft",
+      "every sentence"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "terminal",
+     "say": "Here is a draft it might return, also made up. Look closely. The subject is fine. But it says Dear Minh, and the colleague is Mai. It mentions an attachment, and we attached nothing. And it says Thursday, when we asked for Friday.",
+     "title": "THE DRAFT AI RETURNED",
+     "nodes": [
+      "Wrong name",
+      "Wrong day",
+      "No file"
+     ],
+     "caption": "Sounds polite, yet has slips",
+     "beats": [
+      "Minh",
+      "Thursday",
+      "attachment"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Subject: Monthly report"
+       },
+       {
+        "out": "Dear Minh,"
+       },
+       {
+        "out": "Please send the report by Thursday."
+       },
+       {
+        "out": "I have attached last month's template."
+       },
+       {
+        "out": "Best regards"
+       }
+      ]
+     },
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "stat",
+     "say": "Three slips in five lines, and the writing still sounds perfectly polite. That is the trap. A smooth tone makes errors easy to miss.",
+     "value": "3",
+     "label": "slips in a 5-line draft (made-up example)",
+     "beats": [
+      "three",
+      "five"
+     ],
+     "src": "https://support.google.com/mail/answer/14355636"
+    },
+    {
+     "v": "quote",
+     "say": "Google's help page warns that Gemini features may suggest inaccurate or inappropriate information. Whichever tool you use, assume the draft can be wrong.",
+     "tag": "A WARNING FROM GOOGLE",
+     "text": "May suggest inaccurate information.",
+     "beats": [
+      "inaccurate",
+      "wrong"
+     ],
+     "src": "https://support.google.com/mail/answer/14355636"
+    },
+    {
+     "v": "compare",
+     "say": "Both tools let you steer the draft. Gmail offers Formalize, Friendly and Shorten, plus Undo and Redo. Outlook lets you change length and tone, or regenerate. Both leave the final edit to you. Button names can change; this is our check from December 2026.",
+     "title": "TWO HELP PAGES",
+     "left": {
+      "title": "Gmail's page",
+      "items": [
+       "Formalize, Friendly, Shorten",
+       "Undo and Redo between drafts",
+       "Sources shows what was used"
+      ]
+     },
+     "right": {
+      "title": "Outlook's page",
+      "items": [
+       "Change length and tone",
+       "Regenerate the draft",
+       "Keep it, then edit"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Gmail",
+      "Outlook"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "flow",
+     "say": "If the draft is off, do not rewrite it by hand yet. Ask for one change at a time: shorter, warmer, more formal. Small requests are much easier to compare.",
+     "title": "ONE CHANGE AT A TIME",
+     "nodes": [
+      "Read the draft",
+      "Ask one change",
+      "Compare the two"
+     ],
+     "caption": "Small is easy to compare",
+     "beats": [
+      "shorter",
+      "warmer"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    }
+   ]
+  },
+  {
+   "title": "Step 3: edit and check",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Step three is the one that protects you. Edit it, and check three things before sending: names, facts, and attachments.",
+     "tag": "STEP 3",
+     "text": "Names. Facts. Attachments.",
+     "beats": [
+      "names",
+      "facts",
+      "attachments"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "points",
+     "say": "Here is the checklist. Names: the recipient, the spelling, the title. Facts: dates, amounts, promises. Attachments: is the file really attached. Tone: would you say this out loud.",
+     "title": "BEFORE YOU SEND",
+     "items": [
+      "Names: recipient, spelling",
+      "Facts: dates, money, promises",
+      "Attachment: really there",
+      "Tone: could you say it aloud"
+     ],
+     "beats": [
+      "names",
+      "attached"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "terminal",
+     "say": "Here is the fixed version. The name is Mai. The day is Friday. And the template is really attached, which you confirm by looking for the paperclip, not by trusting the sentence.",
+     "title": "THE FIXED VERSION",
+     "nodes": [
+      "Name is Mai",
+      "Day is Friday",
+      "File is real"
+     ],
+     "caption": "Edited and checked",
+     "beats": [
+      "Mai",
+      "Friday",
+      "paperclip"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Subject: Monthly report, due Friday"
+       },
+       {
+        "out": "Hi Mai,"
+       },
+       {
+        "out": "Could you send the report by 5 pm Friday?"
+       },
+       {
+        "out": "Last month's template is attached."
+       },
+       {
+        "out": "Thanks."
+       }
+      ]
+     },
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "flow",
+     "say": "A habit that helps, and this is our own suggestion: fill the recipient last. Read the draft aloud, check the facts, attach the file, then add the recipient. A half-finished email cannot go out by accident.",
+     "title": "RECIPIENT LAST",
+     "nodes": [
+      "Read aloud",
+      "Check facts",
+      "Attach the file",
+      "Add recipient"
+     ],
+     "caption": "Our own suggestion",
+     "beats": [
+      "aloud",
+      "recipient"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "compare",
+     "say": "Who does what? AI is good at structure, polite wording and producing several versions fast. Names, facts, decisions and the attachment stay your job.",
+     "title": "AI AND YOU",
+     "left": {
+      "title": "AI does well",
+      "items": [
+       "Email structure",
+       "Polite wording",
+       "Fast versions"
+      ]
+     },
+     "right": {
+      "title": "You must do",
+      "items": [
+       "Names and facts",
+       "Decisions, promises",
+       "The attachment"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "structure",
+      "decisions"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "quote",
+     "say": "A rule that costs nothing: never let AI make a promise for you. If the draft says you will pay, deliver, or meet on a date, that is your decision. Delete it or confirm it yourself.",
+     "tag": "PROMISES",
+     "text": "A promise is yours, not the AI's.",
+     "beats": [
+      "promise",
+      "decision"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "points",
+     "say": "A tip: after the draft, ask the AI to list every name, date, number and promise in the email. You get a list to verify, but you still check it against your own records.",
+     "title": "SELF-CHECK PROMPT",
+     "items": [
+      "List every name",
+      "List dates and numbers",
+      "List every promise",
+      "You check your records"
+     ],
+     "beats": [
+      "list",
+      "records"
+     ],
+     "src": "https://support.google.com/mail/answer/14355636"
+    }
+   ]
+  },
+  {
+   "title": "Keep secrets out",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Why be careful? OpenAI's help page says that for consumer plans, it may use your content to train its models, and you can opt out in settings. An email is content too.",
+     "value": "OPT OUT",
+     "label": "consumer plans may train on content unless you opt out",
+     "beats": [
+      "train",
+      "opt out"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "compare",
+     "say": "The same page says Business, Enterprise, Edu and API content is excluded by default. Rules differ by service and plan, so read the page for the tool you actually use.",
+     "title": "PERSONAL OR BUSINESS",
+     "left": {
+      "title": "Consumer plans",
+      "items": [
+       "May train on content",
+       "Opt out in settings",
+       "Feedback is an exception"
+      ]
+     },
+     "right": {
+      "title": "Business plans",
+      "items": [
+       "Excluded by default",
+       "No training on content",
+       "Check your own plan"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "plan",
+      "default"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "points",
+     "say": "What never goes into a prompt: passwords and codes, ID or bank numbers, private details about other people, and client names or contract terms.",
+     "title": "KEEP OUT OF THE PROMPT",
+     "items": [
+      "Passwords and codes",
+      "ID and bank numbers",
+      "Private details about people",
+      "Client names, contract terms"
+     ],
+     "beats": [
+      "passwords",
+      "client"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "terminal",
+     "say": "Use placeholders instead. Write to CLIENT about a late invoice, with AMOUNT and DATE left blank. After the draft arrives, you fill the blanks in your own email.",
+     "title": "USE PLACEHOLDERS",
+     "nodes": [
+      "Blanks",
+      "Draft",
+      "You fill in"
+     ],
+     "caption": "Real values stay with you",
+     "beats": [
+      "CLIENT",
+      "AMOUNT",
+      "DATE"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Write to [CLIENT] about a late invoice."
+       },
+       {
+        "out": "Context: [AMOUNT] was due on [DATE]."
+       },
+       {
+        "out": "Goal: ask for payment, politely."
+       },
+       {
+        "out": "Tone: firm but kind."
+       }
+      ]
+     },
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "flow",
+     "say": "When in doubt, check your workplace rules for AI tools. If there are none, use placeholders, and treat anything you would not write on a postcard as something to keep out.",
+     "title": "WHEN IN DOUBT",
+     "nodes": [
+      "Check workplace rules",
+      "Use placeholders",
+      "Fill in yourself"
+     ],
+     "caption": "The postcard test",
+     "beats": [
+      "rules",
+      "postcard"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    }
+   ]
+  },
+  {
+   "title": "Go deeper",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Gmail's help page says Help me write can pull details from your other emails and Drive files, even without being asked, and a Sources button shows what was used. If you use it, open Sources and compare.",
+     "tag": "GMAIL PAGE (PARAPHRASE)",
+     "text": "Sources shows what the draft used.",
+     "beats": [
+      "Sources",
+      "compare"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Politeness differs between languages. Some have formal and informal ways to say you, others show respect through word choice or titles. This is general guidance, not a rule for any one country.",
+     "title": "THE REGISTER CHECK",
+     "items": [
+      "Ask: which register did you use",
+      "Match the relationship",
+      "Key mail: ask a native reader",
+      "Do not copy another language's habits"
+     ],
+     "beats": [
+      "formal and informal",
+      "respect"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "When replying in a thread, paste only the lines you need. Remove signatures and phone numbers. Then ask for a reply that answers each question in order.",
+     "title": "REPLYING IN A THREAD",
+     "nodes": [
+      "Paste needed lines",
+      "Strip signatures, numbers",
+      "Answer each question"
+     ],
+     "caption": "Less data, less risk",
+     "beats": [
+      "signatures",
+      "each question"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "A teardown of the weak prompt. One vague line names no recipient, goal or tone. The specific prompt names Mai, the Friday deadline, a polite tone, and placeholders for secrets.",
+     "title": "PROMPT TEARDOWN",
+     "left": {
+      "title": "Weak prompt",
+      "items": [
+       "Write an email about the delay",
+       "No recipient",
+       "No goal"
+      ]
+     },
+     "right": {
+      "title": "Better prompt",
+      "items": [
+       "To Mai, due Friday",
+       "Polite and short tone",
+       "Placeholders for secrets"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "vague",
+      "specific"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "An honest limit. A chat window cannot see your inbox. Even tools that can read it may pick the wrong details. That part stays yours.",
+     "tag": "A LIMIT",
+     "text": "It may pick the wrong details.",
+     "beats": [
+      "inbox",
+      "wrong"
+     ],
+     "src": "https://support.google.com/mail/answer/14355636",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "To recap. Give context, goal and tone. Get a draft and own every sentence. Check names, facts and attachments. And keep secrets out of the prompt.",
+     "title": "RECAP",
+     "items": [
+      "Context, goal, tone",
+      "Draft, you own it",
+      "Names, facts, attachment",
+      "Secrets stay out"
+     ],
+     "beats": [
+      "context",
+      "names"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "flow",
+     "say": "Remember the three checks. Is the name right? Are the facts right? Is the file attached? Pass all three, then you hit send.",
+     "title": "THE THREE CHECKS",
+     "nodes": [
+      "Name right?",
+      "Facts right?",
+      "File attached?"
+     ],
+     "caption": "Pass all three, then send",
+     "beats": [
+      "name",
+      "file"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "points",
+     "say": "So, three mistakes in that AI email. Can you find them now? You know what to check before you send. Try this today: write a prompt for one real email, read the draft aloud, and fix one thing before sending.",
+     "title": "TRY THIS NOW",
+     "items": [
+      "Prompt for one real email",
+      "Placeholders for secrets",
+      "Read the draft aloud",
+      "Fix one thing, then send"
+     ],
+     "beats": [
+      "send",
+      "email"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    }
+   ]
+  }
+ ],
+ "format": "teardown",
+ "value_types": [
+  "decision_framework",
+  "pitfalls",
+  "checklist",
+  "comparison_table",
+  "calculation"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Figures marked as assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://support.google.com/mail/answer/13955415",
+   "verified": "2026-12-06",
+   "claim": "Gmail Help me write: specific prompt, recipient, tone words, Formalize/Friendly/Shorten, Undo/Redo, Sources"
+  },
+  {
+   "url": "https://support.google.com/mail/answer/14355636",
+   "verified": "2026-12-06",
+   "claim": "Gemini in Gmail may suggest inaccurate or inappropriate information"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "verified": "2026-12-06",
+   "claim": "Copilot in Outlook: draft, change length and tone, keep and edit before sending"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "Consumer plans may train on content unless you opt out; business plans excluded by default"
+  }
+ ],
+ "native_review": false
+}

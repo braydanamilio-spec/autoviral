@@ -1,0 +1,748 @@
+{
+ "outro": {
+  "takeaway": "Đưa bối cảnh, xem bản nháp là nháp, kiểm tra trước khi gửi.",
+  "action": "Kiểm tra tên, sự thật, tệp đính kèm trước khi gửi.",
+  "next": "Cách viết lời nhắc cho AI"
+ },
+ "lang": "vi",
+ "tts": "auto",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "DÀI 13",
+ "title": "Viết email chuyên nghiệp với AI: 3 bước và 3 lần kiểm tra",
+ "thumb": {
+  "line1": "EMAIL VỚI AI:",
+  "line2": "GỬI CHƯA?",
+  "badge": "!",
+  "tag": "3 BƯỚC + KIỂM TRA"
+ },
+ "chapters": [
+  {
+   "title": "Giới thiệu",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "3 lỗi nằm trong email AI này. Bạn tìm ra không? Cuối video, bạn sẽ có ba bước viết email chuyên nghiệp với AI, và ba điều cần kiểm tra trước khi gửi.",
+     "lines": [
+      "3 LỖI TRONG",
+      "MỘT EMAIL AI"
+     ],
+     "tag": "CHECK TRƯỚC KHI GỬI",
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "compare",
+     "say": "Đây là lỗi hay gặp. Một dòng mơ hồ đi vào, một bản nháp trôi chảy đi ra, rồi nó được gửi mà không ai đọc lại. Thói quen an toàn hơn là đưa bối cảnh, rồi đọc từng dòng.",
+     "title": "HAI THÓI QUEN",
+     "left": {
+      "title": "Thói quen rủi ro",
+      "items": [
+       "Một dòng mơ hồ",
+       "Gửi mà không đọc",
+       "Hy vọng là đúng"
+      ]
+     },
+     "right": {
+      "title": "Thói quen an toàn",
+      "items": [
+       "Bối cảnh, mục tiêu, giọng",
+       "Đọc từng dòng",
+       "Kiểm tra sự thật"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "mơ hồ",
+      "đọc"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "points",
+     "say": "Ba bước. Một: đưa bối cảnh, mục tiêu và giọng văn. Hai: nhận một bản nháp. Ba: sửa và kiểm tra sự thật, tên người và tệp đính kèm. Mỗi bước có một ví dụ nhỏ bạn có thể làm theo.",
+     "title": "3 BƯỚC",
+     "items": [
+      "Bối cảnh, mục tiêu, giọng",
+      "Nhận bản nháp",
+      "Sửa và kiểm tra"
+     ],
+     "beats": [
+      "bước",
+      "nháp"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    }
+   ]
+  },
+  {
+   "title": "Bước 1: bối cảnh, mục tiêu, giọng",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Bước một. Hãy nói với AI ba điều: bối cảnh, mục tiêu và giọng văn. Bối cảnh là bạn viết cho ai và chuyện gì đã xảy ra. Mục tiêu là bạn muốn họ làm gì. Giọng văn là nghe thế nào.",
+     "tag": "BƯỚC 1",
+     "text": "Bối cảnh. Mục tiêu. Giọng văn.",
+     "beats": [
+      "bối cảnh",
+      "mục tiêu",
+      "giọng"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "flow",
+     "say": "Hãy nghĩ như đang dặn một trợ lý mới. Thư này gửi ai? Chuyện gì đã xảy ra? Người đọc cần làm gì tiếp? Và nên trang trọng đến mức nào? Bốn câu hỏi, chừng một phút.",
+     "title": "DẶN MỘT TRỢ LÝ MỚI",
+     "nodes": [
+      "Gửi cho ai",
+      "Chuyện gì xảy ra",
+      "Cần làm gì tiếp"
+     ],
+     "caption": "Bốn câu hỏi, một phút",
+     "beats": [
+      "ai",
+      "tiếp"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "terminal",
+     "say": "Đây là một lời nhắc cho tình huống tự bịa. Viết email cho Mai, đồng nghiệp. Bối cảnh: báo cáo tháng hạn nộp thứ Sáu. Mục tiêu: nhờ chị gửi trước năm giờ chiều. Giọng: lịch sự, ngắn, thân thiện.",
+     "title": "MỘT LỜI NHẮC TỐT",
+     "nodes": [
+      "Bối cảnh",
+      "Mục tiêu",
+      "Giọng văn"
+     ],
+     "caption": "Ví dụ tự bịa",
+     "beats": [
+      "bối cảnh",
+      "mục tiêu",
+      "giọng"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Viết email cho Mai, đồng nghiệp."
+       },
+       {
+        "out": "Bối cảnh: báo cáo tháng hạn nộp thứ Sáu."
+       },
+       {
+        "out": "Mục tiêu: nhờ gửi trước 5 giờ chiều."
+       },
+       {
+        "out": "Giọng: lịch sự, ngắn, thân thiện."
+       }
+      ]
+     },
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "quote",
+     "say": "Trang trợ giúp Gmail của Google nói điều tương tự. Hãy viết lời nhắc càng cụ thể và chi tiết càng tốt, nêu người nhận và việc cần làm, và dùng từ chỉ giọng như trang trọng hay thân mật.",
+     "tag": "TRANG TRỢ GIÚP GMAIL",
+     "text": "Cụ thể và chi tiết nhất có thể.",
+     "beats": [
+      "cụ thể",
+      "người nhận",
+      "giọng"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "compare",
+     "say": "Giọng văn đổi cả bức thư. Trang trọng hợp với khách hàng hoặc lần liên hệ đầu. Thân mật hợp với đồng đội hằng ngày. Khi phân vân, chọn giọng lịch sự ở giữa và xin câu ngắn.",
+     "title": "CHỌN GIỌNG",
+     "left": {
+      "title": "Trang trọng",
+      "items": [
+       "Khách hàng, lần đầu",
+       "Chào hỏi đầy đủ",
+       "Không tiếng lóng"
+      ]
+     },
+     "right": {
+      "title": "Thân mật",
+      "items": [
+       "Đồng đội quen",
+       "Chào ngắn",
+       "Từ giản dị"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "trang trọng",
+      "thân mật"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "points",
+     "say": "Thêm một thứ nữa: những sự thật AI không đoán được. Tên, ngày, số tiền, và điều đã thống nhất. Hãy tự điền, vì mô hình không có cách nào biết chúng.",
+     "title": "SỰ THẬT BẠN PHẢI ĐƯA",
+     "items": [
+      "Tên và chức danh",
+      "Ngày và giờ",
+      "Số tiền, con số",
+      "Điều đã thống nhất"
+     ],
+     "beats": [
+      "tên",
+      "ngày"
+     ],
+     "src": "https://support.google.com/mail/answer/14355636"
+    }
+   ]
+  },
+  {
+   "title": "Bước 2: nhận bản nháp",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Bước hai: để AI viết bản nháp đầu. Hãy coi nó là bản nháp, không phải câu trả lời cuối. Việc của nó là cho bạn một khởi đầu, việc của bạn là chịu trách nhiệm từng câu.",
+     "tag": "BƯỚC 2",
+     "text": "Một bản nháp, không phải bản cuối.",
+     "beats": [
+      "bản nháp",
+      "từng câu"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "terminal",
+     "say": "Đây là bản nháp có thể nhận lại, cũng tự bịa. Hãy nhìn kỹ. Tiêu đề ổn. Nhưng thư ghi Chào Minh, trong khi đồng nghiệp là Mai. Nó nhắc tệp đính kèm, mà ta chưa đính kèm gì. Và nó ghi thứ Năm, trong khi ta nhờ thứ Sáu.",
+     "title": "BẢN NHÁP AI TRẢ VỀ",
+     "nodes": [
+      "Sai tên",
+      "Sai ngày",
+      "Thiếu tệp"
+     ],
+     "caption": "Nghe lịch sự, nhưng có lỗi",
+     "beats": [
+      "Minh",
+      "thứ Năm",
+      "đính kèm"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Tiêu đề: Báo cáo tháng"
+       },
+       {
+        "out": "Chào Minh,"
+       },
+       {
+        "out": "Nhờ chị gửi báo cáo trước thứ Năm."
+       },
+       {
+        "out": "Tôi đính kèm mẫu của tháng trước."
+       },
+       {
+        "out": "Trân trọng"
+       }
+      ]
+     },
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "stat",
+     "say": "Ba lỗi trong năm dòng, mà văn phong vẫn rất lịch sự. Đó chính là cái bẫy. Giọng văn trơn tru khiến lỗi dễ bị bỏ qua.",
+     "value": "3",
+     "label": "lỗi trong bản nháp 5 dòng (ví dụ tự bịa)",
+     "beats": [
+      "ba",
+      "năm"
+     ],
+     "src": "https://support.google.com/mail/answer/14355636"
+    },
+    {
+     "v": "quote",
+     "say": "Trang trợ giúp của Google cảnh báo rằng Gemini có thể đưa ra thông tin không chính xác hoặc không phù hợp. Dù bạn dùng công cụ nào, hãy giả định bản nháp có thể sai.",
+     "tag": "CẢNH BÁO TỪ GOOGLE",
+     "text": "Có thể đưa ra thông tin không chính xác.",
+     "beats": [
+      "không chính xác",
+      "sai"
+     ],
+     "src": "https://support.google.com/mail/answer/14355636"
+    },
+    {
+     "v": "compare",
+     "say": "Cả hai công cụ đều cho bạn chỉnh bản nháp. Gmail cho chỉnh thành trang trọng, thân thiện hoặc ngắn hơn. Outlook cho đổi độ dài và giọng, hoặc tạo lại. Cả hai để bạn sửa lần cuối. Tên nút có thể đổi. Đây là bản kiểm tra tháng mười hai năm 2026.",
+     "title": "HAI TRANG TRỢ GIÚP",
+     "left": {
+      "title": "Trang của Gmail",
+      "items": [
+       "Trang trọng, thân thiện, ngắn",
+       "Hoàn tác và làm lại",
+       "Có nút xem nguồn"
+      ]
+     },
+     "right": {
+      "title": "Trang của Outlook",
+      "items": [
+       "Đổi độ dài và giọng",
+       "Tạo lại bản nháp",
+       "Giữ lại rồi sửa tiếp"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Gmail",
+      "Outlook"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "flow",
+     "say": "Nếu bản nháp lệch, chưa vội sửa tay. Hãy xin một thay đổi mỗi lần: ngắn hơn, ấm hơn, trang trọng hơn. Yêu cầu nhỏ dễ so sánh hơn nhiều.",
+     "title": "MỘT THAY ĐỔI MỖI LẦN",
+     "nodes": [
+      "Đọc bản nháp",
+      "Xin một thay đổi",
+      "So sánh hai bản"
+     ],
+     "caption": "Nhỏ thì dễ so sánh",
+     "beats": [
+      "ngắn hơn",
+      "ấm hơn"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    }
+   ]
+  },
+  {
+   "title": "Bước 3: sửa và kiểm tra",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Bước ba là bước bảo vệ bạn. Hãy sửa, và kiểm tra ba thứ trước khi gửi: tên người, sự thật, và tệp đính kèm.",
+     "tag": "BƯỚC 3",
+     "text": "Tên. Sự thật. Tệp đính kèm.",
+     "beats": [
+      "tên",
+      "sự thật",
+      "tệp"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "points",
+     "say": "Đây là danh sách kiểm tra. Tên: người nhận, chính tả, chức danh. Sự thật: ngày, số tiền, lời hứa. Tệp: có thật sự đính kèm chưa. Giọng: bạn có nói câu này thành lời không.",
+     "title": "TRƯỚC KHI GỬI",
+     "items": [
+      "Tên: người nhận, chính tả",
+      "Sự thật: ngày, tiền, lời hứa",
+      "Tệp: đã đính kèm chưa",
+      "Giọng: có nói thành lời được không"
+     ],
+     "beats": [
+      "tên",
+      "tệp"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "terminal",
+     "say": "Đây là bản đã sửa. Tên là Mai. Ngày là thứ Sáu. Và mẫu đã thật sự đính kèm, bạn xác nhận bằng cách nhìn biểu tượng kẹp giấy, không phải tin vào câu chữ.",
+     "title": "BẢN ĐÃ SỬA",
+     "nodes": [
+      "Tên là Mai",
+      "Ngày là thứ Sáu",
+      "Tệp có thật"
+     ],
+     "caption": "Sửa xong, đã kiểm tra",
+     "beats": [
+      "Mai",
+      "thứ Sáu",
+      "kẹp giấy"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Tiêu đề: Báo cáo tháng, hạn thứ Sáu"
+       },
+       {
+        "out": "Chào Mai,"
+       },
+       {
+        "out": "Nhờ chị gửi báo cáo trước 5 giờ chiều thứ Sáu."
+       },
+       {
+        "out": "Mẫu tháng trước đã đính kèm."
+       },
+       {
+        "out": "Cảm ơn chị."
+       }
+      ]
+     },
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "flow",
+     "say": "Một thói quen hữu ích, là gợi ý của chúng tôi: điền ô người nhận sau cùng. Đọc to bản nháp, kiểm tra sự thật, đính kèm tệp, rồi mới thêm người nhận. Thư viết dở sẽ không gửi đi nhầm.",
+     "title": "NGƯỜI NHẬN SAU CÙNG",
+     "nodes": [
+      "Đọc to",
+      "Kiểm tra sự thật",
+      "Đính kèm tệp",
+      "Thêm người nhận"
+     ],
+     "caption": "Gợi ý của chúng tôi",
+     "beats": [
+      "đọc to",
+      "người nhận"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "compare",
+     "say": "Ai làm gì? AI giỏi ở cấu trúc, lời lẽ lịch sự và tạo nhanh vài bản. Còn tên, sự thật, quyết định và tệp đính kèm vẫn là việc của bạn.",
+     "title": "AI VÀ BẠN",
+     "left": {
+      "title": "AI làm tốt",
+      "items": [
+       "Cấu trúc thư",
+       "Lời lẽ lịch sự",
+       "Vài bản nhanh"
+      ]
+     },
+     "right": {
+      "title": "Bạn phải làm",
+      "items": [
+       "Tên và sự thật",
+       "Quyết định, lời hứa",
+       "Tệp đính kèm"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "cấu trúc",
+      "quyết định"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "quote",
+     "say": "Một quy tắc không tốn gì: đừng để AI hứa thay bạn. Nếu bản nháp nói bạn sẽ trả tiền, giao hàng hay họp vào một ngày, đó là quyết định của bạn. Hãy xóa hoặc tự xác nhận.",
+     "tag": "LỜI HỨA",
+     "text": "Lời hứa là của bạn, không phải của AI.",
+     "beats": [
+      "hứa",
+      "quyết định"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "points",
+     "say": "Một mẹo: sau bản nháp, hãy bảo AI liệt kê mọi tên, ngày, con số và lời hứa trong thư. Bạn nhận một danh sách để kiểm tra, nhưng vẫn phải đối chiếu với hồ sơ của mình.",
+     "title": "TỰ KIỂM TRA",
+     "items": [
+      "Liệt kê mọi tên",
+      "Liệt kê ngày và số",
+      "Liệt kê lời hứa",
+      "Bạn đối chiếu hồ sơ"
+     ],
+     "beats": [
+      "liệt kê",
+      "hồ sơ"
+     ],
+     "src": "https://support.google.com/mail/answer/14355636"
+    }
+   ]
+  },
+  {
+   "title": "Giữ bí mật ở ngoài",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Vì sao phải cẩn thận? Trang trợ giúp của OpenAI nói gói cá nhân có thể dùng nội dung để huấn luyện mô hình, và bạn tắt được trong cài đặt. Email cũng là nội dung.",
+     "value": "TẮT",
+     "label": "gói cá nhân có thể dùng nội dung để huấn luyện, trừ khi bạn tắt",
+     "beats": [
+      "huấn luyện",
+      "tắt"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "compare",
+     "say": "Cùng trang đó nói gói Business, Enterprise, Edu và API mặc định được loại trừ. Quy định khác nhau theo dịch vụ và gói, nên hãy đọc trang của công cụ bạn thật sự dùng.",
+     "title": "CÁ NHÂN HAY DOANH NGHIỆP",
+     "left": {
+      "title": "Gói cá nhân",
+      "items": [
+       "Có thể dùng để huấn luyện",
+       "Tắt trong cài đặt",
+       "Phản hồi là ngoại lệ"
+      ]
+     },
+     "right": {
+      "title": "Gói doanh nghiệp",
+      "items": [
+       "Mặc định bị loại trừ",
+       "Không huấn luyện từ nội dung",
+       "Kiểm tra gói của bạn"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "gói",
+      "mặc định"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "points",
+     "say": "Những gì không bao giờ vào lời nhắc: mật khẩu và mã, số căn cước hoặc ngân hàng, chi tiết riêng tư về người khác, và tên khách hàng hay điều khoản hợp đồng.",
+     "title": "KHÔNG ĐƯA VÀO",
+     "items": [
+      "Mật khẩu và mã",
+      "Số căn cước, ngân hàng",
+      "Chuyện riêng của người khác",
+      "Tên khách, điều khoản"
+     ],
+     "beats": [
+      "mật khẩu",
+      "khách hàng"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "terminal",
+     "say": "Thay vào đó, dùng chỗ trống. Viết cho CLIENT về một hóa đơn trễ hạn, với AMOUNT và DATE để trống. Sau khi có bản nháp, bạn tự điền các chỗ trống đó trong email của mình.",
+     "title": "DÙNG CHỖ TRỐNG",
+     "nodes": [
+      "Chỗ trống",
+      "Bản nháp",
+      "Bạn tự điền"
+     ],
+     "caption": "Chữ thật ở lại máy bạn",
+     "beats": [
+      "CLIENT",
+      "AMOUNT",
+      "DATE"
+     ],
+     "term": {
+      "title": "ví dụ minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Viết cho [CLIENT] về hóa đơn trễ hạn."
+       },
+       {
+        "out": "Bối cảnh: [AMOUNT] đến hạn ngày [DATE]."
+       },
+       {
+        "out": "Mục tiêu: nhờ thanh toán, lịch sự."
+       },
+       {
+        "out": "Giọng: dứt khoát nhưng tử tế."
+       }
+      ]
+     },
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "flow",
+     "say": "Khi còn phân vân, hãy kiểm tra quy định về công cụ AI ở nơi làm việc. Nếu chưa có, dùng chỗ trống, và coi mọi thứ bạn không viết lên bưu thiếp là thứ nên giữ ở ngoài.",
+     "title": "KHI PHÂN VÂN",
+     "nodes": [
+      "Xem quy định nơi làm",
+      "Dùng chỗ trống",
+      "Tự điền sau"
+     ],
+     "caption": "Bưu thiếp là phép thử",
+     "beats": [
+      "quy định",
+      "bưu thiếp"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    }
+   ]
+  },
+  {
+   "title": "Đi sâu hơn",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Trang trợ giúp Gmail nói công cụ có thể lấy chi tiết từ email và tệp khác của bạn, kể cả khi bạn không yêu cầu. Có một nút xem nguồn cho biết đã dùng gì. Hãy mở nó và đối chiếu.",
+     "tag": "TRANG GMAIL (DIỄN GIẢI)",
+     "text": "Nút xem nguồn cho biết bản nháp đã dùng gì.",
+     "beats": [
+      "nguồn",
+      "đối chiếu"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Lịch sự khác nhau giữa các ngôn ngữ. Có ngôn ngữ có cách xưng hô trang trọng và thân mật, có ngôn ngữ thể hiện kính trọng qua từ ngữ hay chức danh. Đây là hướng dẫn chung, không phải quy tắc cho một nước nào.",
+     "title": "KIỂM TRA SẮC THÁI",
+     "items": [
+      "Hỏi AI: bạn dùng sắc thái nào",
+      "Khớp với mối quan hệ",
+      "Thư quan trọng: nhờ người bản ngữ",
+      "Đừng bê thói quen ngôn ngữ khác"
+     ],
+     "beats": [
+      "xưng hô",
+      "kính trọng"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Khi trả lời một chuỗi thư, chỉ dán những dòng cần thiết. Bỏ chữ ký và số điện thoại. Rồi xin một thư trả lời từng câu hỏi theo thứ tự.",
+     "title": "TRẢ LỜI MỘT CHUỖI THƯ",
+     "nodes": [
+      "Chỉ dán dòng cần",
+      "Bỏ chữ ký, số",
+      "Trả lời từng câu"
+     ],
+     "caption": "Ít dữ liệu hơn, ít rủi ro hơn",
+     "beats": [
+      "chữ ký",
+      "từng câu hỏi"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Hãy mổ xẻ lời nhắc yếu. Một dòng mơ hồ không nói ai nhận, mục tiêu hay giọng. Lời nhắc cụ thể nêu Mai, hạn thứ Sáu, giọng lịch sự, và chỗ trống cho thứ bí mật.",
+     "title": "MỔ XẺ LỜI NHẮC",
+     "left": {
+      "title": "Lời nhắc yếu",
+      "items": [
+       "Viết email về sự chậm trễ",
+       "Không rõ ai nhận",
+       "Không rõ mục tiêu"
+      ]
+     },
+     "right": {
+      "title": "Lời nhắc tốt",
+      "items": [
+       "Gửi Mai, hạn thứ Sáu",
+       "Giọng lịch sự, ngắn",
+       "Chỗ trống cho bí mật"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "mơ hồ",
+      "cụ thể"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Một giới hạn trung thực. Khung chat không nhìn thấy hộp thư của bạn. Ngay cả công cụ đọc được hộp thư cũng có thể chọn nhầm chi tiết. Phần đó vẫn là của bạn.",
+     "tag": "GIỚI HẠN",
+     "text": "Nó có thể chọn nhầm chi tiết.",
+     "beats": [
+      "hộp thư",
+      "nhầm"
+     ],
+     "src": "https://support.google.com/mail/answer/14355636",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Tóm tắt",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Tóm lại. Đưa bối cảnh, mục tiêu và giọng văn. Nhận bản nháp và chịu trách nhiệm từng câu. Kiểm tra tên, sự thật và tệp đính kèm. Và giữ bí mật ở ngoài lời nhắc.",
+     "title": "TÓM TẮT",
+     "items": [
+      "Bối cảnh, mục tiêu, giọng",
+      "Bản nháp, tự chịu trách nhiệm",
+      "Tên, sự thật, tệp",
+      "Bí mật ở ngoài"
+     ],
+     "beats": [
+      "bối cảnh",
+      "tên"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "flow",
+     "say": "Nhớ ba lần kiểm tra. Tên có đúng không? Sự thật có đúng không? Tệp đã đính kèm chưa? Qua cả ba, bạn mới bấm gửi.",
+     "title": "BA LẦN KIỂM TRA",
+     "nodes": [
+      "Tên đúng chưa",
+      "Sự thật đúng chưa",
+      "Tệp có chưa"
+     ],
+     "caption": "Qua cả ba mới gửi",
+     "beats": [
+      "tên",
+      "tệp"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "points",
+     "say": "Vậy ba lỗi trong email AI đó, bạn tìm ra chưa? Giờ bạn biết cần kiểm tra gì trước khi gửi. Hôm nay hãy thử: viết lời nhắc cho một email thật, đọc to bản nháp, và sửa một điều trước khi gửi.",
+     "title": "LÀM NGAY",
+     "items": [
+      "Viết lời nhắc cho một email thật",
+      "Dùng chỗ trống cho bí mật",
+      "Đọc to bản nháp",
+      "Sửa một điều rồi mới gửi"
+     ],
+     "beats": [
+      "gửi",
+      "email"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    }
+   ]
+  }
+ ],
+ "format": "teardown",
+ "value_types": [
+  "decision_framework",
+  "pitfalls",
+  "checklist",
+  "comparison_table",
+  "calculation"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://support.google.com/mail/answer/13955415",
+   "verified": "2026-12-06",
+   "claim": "Gmail Help me write: lời nhắc cụ thể, người nhận, giọng văn, Formalize/Friendly/Shorten, Sources"
+  },
+  {
+   "url": "https://support.google.com/mail/answer/14355636",
+   "verified": "2026-12-06",
+   "claim": "Gemini trong Gmail có thể đưa ra thông tin không chính xác"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "verified": "2026-12-06",
+   "claim": "Copilot trong Outlook: tạo bản nháp, đổi độ dài và giọng, giữ lại rồi sửa trước khi gửi"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "Gói cá nhân có thể dùng nội dung để huấn luyện trừ khi tắt; gói doanh nghiệp mặc định bị loại trừ"
+  }
+ ],
+ "native_review": false
+}
