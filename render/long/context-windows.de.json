@@ -89,7 +89,7 @@
     },
     {
      "v": "compare",
-     "say": "Gedächtnis und Kontext sind also zweierlei. Du erinnerst dich an letzte Woche, ohne alles neu zu lesen. Das Modell nutzt vor allem, was auf dem Block steht. Sogenannte Memory-Funktionen speichern Notizen und fügen sie wieder ein.",
+     "say": "Gedächtnis und Kontext sind zweierlei. Du erinnerst dich an letzte Woche, ohne alles neu zu lesen. Das Modell nutzt vor allem, was auf dem Block steht. Memory-Funktionen speichern Notizen und fügen sie wieder ein.",
      "title": "GEDÄCHTNIS vs KONTEXT",
      "left": {
       "title": "Menschliches Gedächtnis",
@@ -171,7 +171,7 @@
     },
     {
      "v": "flow",
-     "say": "Rechnen wir kurz. Angenommen, das Fenster fasst 200.000 Tokens. Du fügst ein Dokument mit 50.000 Tokens ein und der Chat hat schon 30.000 verbraucht. Es bleiben 120.000 für die Antwort und alles Weitere. Mach diese Rechnung vor dem Einfügen.",
+     "say": "Rechnen wir. Das Fenster fasst 200.000 Tokens. Du fügst ein Dokument mit 50.000 Tokens ein, der Chat hat 30.000 verbraucht. Es bleiben 120.000 für Antwort und Weiteres. Mach diese Rechnung vorher.",
      "title": "RECHENBEISPIEL: SO VIELE TOKENS BLEIBEN ÜBRIG",
      "nodes": [
       "200K",
@@ -200,7 +200,7 @@
     },
     {
      "v": "compare",
-     "say": "Auch die Sprache zählt. Derselbe Inhalt braucht je nach Sprache unterschiedlich viele Tokens. Eine Studie von 2023 fand in manchen Fällen bis zum 15-Fachen. Für Deutsch gilt: nicht schätzen, sondern messen, sonst füllt sich das Fenster unbemerkt.",
+     "say": "Die Sprache zählt. Derselbe Inhalt braucht je nach Sprache unterschiedlich viele Tokens. Eine Studie von 2023 fand teils bis zum 15-Fachen. Für Deutsch gilt: nicht schätzen, sondern messen, sonst füllt sich das Fenster unbemerkt.",
      "title": "GLEICHER INHALT, ANDERE KOSTEN",
      "left": {
       "title": "Sprache A",
@@ -400,7 +400,7 @@
     },
     {
      "v": "flow",
-     "say": "Ein Beispiel: 40 Fragen zu einem Vertrag mit 20.000 Tokens. Ohne Cache geht der Vertrag jedes Mal komplett mit. 40 mal 20.000 sind 800.000 Eingabe-Tokens. Mit einer Zusammenfassung von 2.000 Tokens wäre dieser Anteil zehnmal kleiner.",
+     "say": "40 Fragen zu einem Vertrag mit 20.000 Tokens. Ohne Cache geht er jedes Mal mit. 40 mal 20.000 sind 800.000 Tokens. Mit einer Zusammenfassung von 2.000 Tokens wäre das zehnmal weniger.",
      "title": "BEISPIEL: 40 RUNDEN",
      "nodes": [
       "Vertrag: 20K Tokens",
@@ -575,7 +575,7 @@
     },
     {
      "v": "stat",
-     "say": "Warum vergisst die KI also Vorgaben im langen Chat? Weil alles in ein begrenztes Fenster passen muss. Probier es jetzt: neuer Chat, Kurzfassung an den Anfang. Nächstes Mal: Wie arbeitet ein KI-Agent? Abonniere, damit du es nicht verpasst.",
+     "say": "Warum vergisst die KI Vorgaben im langen Chat? Weil alles in ein enges Fenster passen muss. Probier es: neuer Chat, Kurzfassung an den Anfang. Nächstes Mal: Wie arbeitet ein Agent? Abonniere, damit du nichts verpasst.",
      "value": "4 REGELN",
      "label": "Kurze Chats · Zusammenfassen · Ränder · Nur Nötiges",
      "beats": [

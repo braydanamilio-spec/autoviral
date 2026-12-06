@@ -63,7 +63,7 @@
     },
     {
      "v": "stat",
-     "say": "Dokumentasi Gemini dari Google menyebut satu token sekitar 4 karakter, dan 100 token kira-kira 60 sampai 80 kata bahasa Inggris. Itu untuk bahasa Inggris. Di bahasa lain angkanya bisa sangat berbeda, dan Anda akan tahu sebabnya.",
+     "say": "Dokumentasi Gemini Google menyebut satu token sekitar 4 karakter, dan 100 token kira-kira 60 sampai 80 kata bahasa Inggris. Itu untuk Inggris. Di bahasa lain angkanya berbeda jauh, dan Anda akan tahu sebabnya.",
      "value": "1 token ≈ 4 karakter",
      "label": "Gemini: 100 token ≈ 60–80 kata Inggris",
      "src": "https://aistudio.google.com/docs/tokens",
@@ -73,7 +73,7 @@
     },
     {
      "v": "flow",
-     "say": "Banyak tokenizer dibangun di atas BPE, byte pair encoding. Pada 2015, sebuah makalah terjemahan mesin memakainya untuk menangani kata langka. Idenya: mulai dari huruf, hitung pasangan yang sering muncul bersama, gabungkan jadi potongan baru, lalu ulangi.",
+     "say": "Banyak tokenizer dibangun di atas BPE, byte pair encoding. Pada 2015, makalah terjemahan mesin memakainya untuk kata langka. Idenya: mulai dari huruf, hitung pasangan yang sering muncul bersama, gabungkan jadi potongan baru, lalu ulangi.",
      "title": "BPE: GABUNGKAN PASANGAN SERING",
      "nodes": [
       "Mulai dari huruf",
@@ -243,7 +243,7 @@
     },
     {
      "v": "stat",
-     "say": "Studi 2023 dari pengantar tadi menerjemahkan teks yang sama ke banyak bahasa. Panjang token berbeda hingga 15 kali pada beberapa kasus. Jadi untuk isi yang sama, sebagian orang membayar lebih dan muat lebih sedikit di jendela.",
+     "say": "Studi 2023 dari pengantar tadi menerjemahkan teks yang sama ke banyak bahasa. Panjang token berbeda hingga 15 kali pada beberapa kasus. Jadi untuk isi yang sama, sebagian orang membayar lebih dan muat lebih sedikit.",
      "value": "Hingga 15×",
      "label": "Selisih panjang token antar bahasa untuk isi sama, pada beberapa kasus",
      "src": "https://arxiv.org/abs/2305.15425",
@@ -253,7 +253,7 @@
     },
     {
      "v": "points",
-     "say": "Jadi kalau Anda bekerja di luar bahasa Inggris, jangan andalkan rasio Inggris. Ukur teks Anda sendiri. Normalkan Unicode ke bentuk tergabung, NFC, karena kalau terurai, ệ itu menjadi 3 karakter dan 5 byte. Dan Anda bisa menguji instruksi sistem yang panjang dalam bahasa Inggris, lalu periksa lagi kualitasnya.",
+     "say": "Kalau Anda bekerja di luar bahasa Inggris, jangan andalkan rasio Inggris. Ukur teks sendiri. Normalkan Unicode ke bentuk tergabung, NFC, karena kalau terurai, ệ jadi 3 karakter. Anda bisa menguji instruksi sistem panjang dalam Inggris.",
      "title": "DI LUAR BAHASA INGGRIS, LAKUKAN INI",
      "items": [
       "Ukur teks asli",
@@ -301,7 +301,7 @@
     },
     {
      "v": "stat",
-     "say": "Mari hitung chatbot kecil. Misalkan 1000 pertanyaan sehari, masing-masing 2000 token masukan dan 500 token keluaran. Masukan totalnya 2 juta token, biayanya 4 dolar. Keluaran hanya 500000 token, tetapi biayanya 5 dolar. Jadi 9 dolar sehari.",
+     "say": "Mari hitung chatbot kecil. Misalkan 1000 pertanyaan sehari, masing-masing 2000 token masukan dan 500 token keluaran. Masukan totalnya 2 juta token, biayanya 4 dolar. Keluaran 500000 token, tapi 5 dolar. Jadi 9 dolar sehari.",
      "value": "$4 + $5 = $9 sehari",
      "label": "Asumsi: 1.000 panggilan/hari, 2.000 masuk + 500 keluar, harga Sonnet 5.5",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
@@ -321,7 +321,7 @@
     },
     {
      "v": "flow",
-     "say": "Ada dua diskon resmi. Awal prompt yang berulang bisa di-cache, dan membacanya kembali berharga sepersepuluh harga masukan di sebagian besar model Claude, lebih murah di beberapa. Pekerjaan yang bisa menunggu masuk batch, diskon 50 persen untuk masukan dan keluaran.",
+     "say": "Dua diskon resmi. Awal prompt yang berulang bisa di-cache, dan membacanya kembali berharga sepersepuluh harga masukan di sebagian besar model Claude. Pekerjaan yang bisa menunggu masuk batch, diskon 50 persen untuk masukan dan keluaran.",
      "title": "DUA SAKLAR DISKON",
      "nodes": [
       "Awal prompt berulang",
@@ -426,7 +426,7 @@
     },
     {
      "v": "compare",
-     "say": "Jadi kapan memperkirakan, kapan menghitung? Membagi jumlah karakter dengan 4 cukup untuk tebakan kasar bahasa Inggris. Untuk bahasa lain, atau model baru, hitung dengan API model itu. Anthropic menegaskan: jangan pakai ulang hitungan dari model lama.",
+     "say": "Jadi kapan memperkirakan, kapan menghitung? Membagi jumlah karakter dengan 4 cukup untuk tebakan kasar bahasa Inggris. Untuk bahasa lain atau model baru, hitung dengan API model itu. Anthropic menegaskan: jangan pakai ulang hitungan model lama.",
      "title": "PERKIRAAN vs HITUNG SUNGGUHAN",
      "left": {
       "title": "Karakter ÷ 4",
@@ -457,7 +457,7 @@
    "scenes": [
     {
      "v": "points",
-     "say": "Lima cara menekan token. Satu, batasi panjang jawaban, karena keluaran paling mahal. Dua, kirim hanya bagian yang perlu, di sini RAG dari episode lalu membantu. Tiga, taruh bagian tetap di awal agar di-cache. Empat, buang HTML dan spasi berlebih dari halaman web. Lima, ringkas riwayat chat yang panjang.",
+     "say": "Lima cara menekan token. Satu, batasi panjang jawaban, keluaran paling mahal. Dua, kirim bagian perlu saja, RAG membantu. Tiga, taruh bagian tetap di awal agar di-cache. Empat, buang HTML berlebih. Lima, ringkas chat.",
      "title": "5 CARA MENEKAN TOKEN",
      "items": [
       "Batasi panjang jawaban",
@@ -513,7 +513,7 @@
     },
     {
      "v": "stat",
-     "say": "Kembali ke chatbot tadi. Misalkan 1500 dari 2000 token masukan adalah instruksi tetap, dibaca dari cache dengan harga seperduapuluh. Masukan turun dari 4 dolar menjadi sekitar 1 dolar 15 sen sehari, sebelum biaya tulis cache. Jawabannya sama sekali tidak berubah.",
+     "say": "Kembali ke chatbot tadi. Misalkan 1500 dari 2000 token masukan adalah instruksi tetap, dibaca dari cache seharga seperduapuluh. Masukan turun dari 4 dolar jadi sekitar 1 dolar 15 sen sehari, sebelum biaya tulis cache.",
      "value": "$4 → $1,15",
      "label": "sehari · Asumsi: 1.500 dari 2.000 token masukan dibaca dari cache pada 0,05×",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
@@ -528,7 +528,7 @@
    "scenes": [
     {
      "v": "flow",
-     "say": "Mari rangkum. BPE memotong teks berdasarkan statistik. Banyak bahasa terpecah jadi lebih banyak potongan daripada bahasa Inggris. Keluaran di sini 5 kali lebih mahal dari masukan. Dan menghitung, cache, dan batch adalah tiga cara menjaga tagihan tetap terkendali.",
+     "say": "Mari rangkum. BPE memotong teks berdasarkan statistik. Banyak bahasa terpecah jadi lebih banyak potongan daripada Inggris. Keluaran di sini 5 kali lebih mahal dari masukan. Dan menghitung, cache, dan batch menjaga tagihan tetap terkendali.",
      "title": "TOKEN: DARI TEKS SAMPAI UANG",
      "nodes": [
       "BPE memotong teks",
@@ -556,7 +556,7 @@
     },
     {
      "v": "stat",
-     "say": "Jadi berapa token yang dihabiskan bahasa Anda? Jangan menebak, ukur. Coba hari ini: ambil 10 prompt asli, hitung dengan API model Anda, lalu bandingkan dengan jumlah karakter dibagi 4. Kenapa chat panjang mahal dan lupa? Tonton episode jendela konteks berikutnya. Berlangganan agar tidak ketinggalan.",
+     "say": "Berapa token bahasa Anda? Jangan menebak, ukur. Coba hari ini: ambil 10 prompt asli, hitung dengan API model Anda, bandingkan dengan karakter dibagi 4. Kenapa chat panjang mahal dan lupa? Tonton episode jendela konteks berikutnya.",
      "value": "10 prompt asli",
      "label": "Lakukan sekarang: hitung lewat API, bandingkan dengan karakter ÷ 4",
      "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",

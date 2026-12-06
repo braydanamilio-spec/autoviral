@@ -397,7 +397,7 @@
     },
     {
      "v": "flow",
-     "say": "Contoh nyata. Anda mengobrol 40 giliran tentang kontrak sepanjang 20000 token. Setiap giliran, seluruh kontrak dikirim ulang. 40 kali 20000 sama dengan 800000 token masukan, hanya untuk satu dokumen. Chat baru dengan ringkasan 2000 token membuat tiap giliran sepuluh kali lebih ringan.",
+     "say": "Contoh nyata. Anda mengobrol 40 giliran tentang kontrak 20000 token. Setiap giliran, seluruh kontrak dikirim ulang. 40 kali 20000 jadi 800000 token masukan. Chat baru dengan ringkasan 2000 token membuat tiap giliran sepuluh kali ringan.",
      "title": "CONTOH: 40 GILIRAN CHAT",
      "nodes": [
       "Kontrak 20K token",
@@ -426,7 +426,7 @@
     },
     {
      "v": "points",
-     "say": "Tiga kesalahan paling umum. Menempel seluruh dokumen padahal hanya perlu beberapa paragraf. Memakai satu chat untuk semua urusan. Dan lupa bahwa jawaban panjang juga memakan token. Hindari tiga ini, dan cara pakai Anda jauh lebih baik.",
+     "say": "Tiga kesalahan paling umum. Menempel seluruh dokumen padahal hanya perlu beberapa paragraf. Memakai satu chat untuk semua urusan. Dan lupa bahwa jawaban panjang juga memakan token. Hindari ketiganya, dan cara pakai Anda jauh lebih baik.",
      "title": "3 KESALAHAN UMUM",
      "items": [
       "Tempel semua, padahal perlu sedikit",
@@ -572,7 +572,7 @@
     },
     {
      "v": "stat",
-     "say": "Jadi kenapa ia lupa? Karena semua harus muat dalam jendela terbatas yang dikirim ulang tiap giliran. Lakukan sekarang: buka chat baru, tempel ringkasan poin utama di awal. Berikutnya, kita bahas cara kerja AI agent, yang jendelanya penuh lebih cepat lagi. Subscribe agar tidak ketinggalan.",
+     "say": "Kenapa ia lupa? Karena semua harus muat dalam jendela terbatas yang dikirim ulang tiap giliran. Lakukan sekarang: buka chat baru, tempel ringkasan poin utama di awal. Berikutnya, cara kerja AI agent, yang jendelanya cepat penuh.",
      "value": "4 ATURAN",
      "label": "Chat pendek · Ringkas · Dua ujung · Kirim yang perlu",
      "beats": [

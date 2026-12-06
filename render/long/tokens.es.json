@@ -114,7 +114,7 @@
     },
     {
      "v": "stat",
-     "say": "La documentación de Gemini, de Google, dice que un token son unos 4 caracteres, y que 100 tokens equivalen a entre 60 y 80 palabras en inglés. Eso es en inglés. En otros idiomas las cifras pueden ser muy distintas, y verás por qué.",
+     "say": "Según la documentación de Gemini, de Google, un token son unos 4 caracteres, y 100 tokens equivalen a entre 60 y 80 palabras en inglés. En otros idiomas varían mucho, y verás por qué.",
      "value": "1 token ≈ 4 caracteres",
      "label": "Gemini: 100 tokens ≈ 60–80 palabras en inglés",
      "src": "https://aistudio.google.com/docs/tokens",
@@ -124,7 +124,7 @@
     },
     {
      "v": "flow",
-     "say": "Muchos tokenizadores se basan en BPE, codificación por pares de bytes. En 2015, un artículo de traducción automática lo usó para manejar palabras raras. La idea: parte de los caracteres, cuenta qué pares aparecen juntos, únelos en un trozo nuevo y repite.",
+     "say": "Muchos tokenizadores usan BPE, codificación por pares de bytes. En 2015, un artículo de traducción automática lo empleó con palabras raras. La idea: parte de caracteres, cuenta pares, únelos en un trozo nuevo y repite.",
      "title": "BPE: UNE LOS PARES FRECUENTES",
      "nodes": [
       "Parte de caracteres",
@@ -142,7 +142,7 @@
     },
     {
      "v": "compare",
-     "say": "El resultado: las palabras comunes suelen caber en un token. Las palabras raras, los nombres y los códigos de producto se parten en varios. El tokenizador no entiende el significado. Solo recuerda estadísticas de los datos con que se construyó.",
+     "say": "Resultado: las palabras comunes suelen caber en un token. Las raras, los nombres y los códigos de producto se parten en varios. El tokenizador no entiende el significado; solo recuerda estadísticas de sus datos.",
      "title": "COMUNES vs RARAS",
      "left": {
       "title": "Palabras comunes",
@@ -191,7 +191,7 @@
     },
     {
      "v": "stat",
-     "say": "Incluso varía dentro de una misma empresa. Anthropic dice que Claude 4.7 y los modelos posteriores usan un tokenizador nuevo. Para el mismo texto, genera cerca de un 30 por ciento más de tokens que los modelos anteriores.",
+     "say": "Varía incluso dentro de una empresa. Anthropic dice que Claude 4.7 y los modelos posteriores usan un tokenizador nuevo. Para el mismo texto, genera cerca de un 30 por ciento más de tokens.",
      "value": "+30% tokens",
      "label": "Claude 4.7 en adelante: tokenizador nuevo, más tokens para el mismo texto",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
@@ -224,7 +224,7 @@
     },
     {
      "v": "terminal",
-     "say": "Lo medí en Python. La frase Educación para niños tiene 20 caracteres, pero ocupa 22 bytes. Su equivalente en inglés tiene 18 caracteres y exactamente 18 bytes. Los bytes no son tokens, pero son la materia prima con la que trabaja el tokenizador.",
+     "say": "Lo medí en Python. Educación para niños tiene 20 caracteres, pero ocupa 22 bytes. Su equivalente en inglés tiene 18 caracteres y 18 bytes. Los bytes no son tokens, pero son su materia prima.",
      "value": "20 caracteres → 22 bytes",
      "label": "\"Educación para niños\" en UTF-8 (medido en Python)",
      "src": "https://datatracker.ietf.org/doc/html/rfc3629",
@@ -266,7 +266,7 @@
     },
     {
      "v": "compare",
-     "say": "La segunda razón son los datos. Un tokenizador aprende sus uniones de los datos, y el inglés suele dominar esos datos. Los pares de letras de otros idiomas se unen menos, y una palabra corta puede romperse en varios trozos.",
+     "say": "La segunda razón son los datos. Un tokenizador aprende sus uniones de los datos, y el inglés suele dominar. Los pares de otros idiomas se unen menos, y una palabra corta puede romperse en trozos.",
      "title": "POR QUÉ ALGUNOS IDIOMAS CUESTAN MÁS",
      "left": {
       "title": "Inglés",
@@ -294,7 +294,7 @@
     },
     {
      "v": "stat",
-     "say": "El estudio de 2023 de la introducción tradujo el mismo texto a muchos idiomas. La longitud en tokens cambió hasta 15 veces en algunos casos. Así que, para el mismo contenido, unas personas pagan más y les cabe menos en la ventana.",
+     "say": "El estudio de 2023 de la introducción tradujo el mismo texto a muchos idiomas. La longitud en tokens cambió hasta 15 veces. Así que, por lo mismo, unas personas pagan más y les cabe menos.",
      "value": "Hasta 15×",
      "label": "Brecha de tokens entre idiomas para el mismo contenido, en algunos casos",
      "src": "https://arxiv.org/abs/2305.15425",
@@ -304,7 +304,7 @@
     },
     {
      "v": "points",
-     "say": "Si trabajas fuera del inglés, no te fíes de su proporción. Mide tu propio texto. Normaliza Unicode a la forma compuesta, NFC, porque separada, esa ñ pasa a ser 2 caracteres y 3 bytes. Y puedes probar instrucciones largas de sistema en inglés, pero revisa la calidad de nuevo.",
+     "say": "Fuera del inglés, no te fíes de su proporción. Mide tu texto. Normaliza Unicode a NFC: separada, esa ñ pasa a 2 caracteres y 3 bytes. Prueba instrucciones largas de sistema en inglés, y revisa.",
      "title": "SI NO ES INGLÉS, HAZ ESTO",
      "items": [
       "Mide texto real",
@@ -326,7 +326,7 @@
    "scenes": [
     {
      "v": "compare",
-     "say": "Ahora la parte profunda: cómo los tokens se vuelven dinero. Entrada y salida tienen precios distintos. En Claude Sonnet 5.5, la entrada cuesta 2 dólares por millón de tokens y la salida, 10 dólares. La salida cuesta 5 veces más.",
+     "say": "Cómo los tokens se vuelven dinero. Entrada y salida tienen precios distintos. En Claude Sonnet 5.5, la entrada cuesta 2 dólares por millón de tokens; la salida, 10. La salida cuesta 5 veces más.",
      "title": "ENTRADA vs SALIDA",
      "left": {
       "title": "Tokens de entrada",
@@ -352,7 +352,7 @@
     },
     {
      "v": "stat",
-     "say": "Pongámosle precio a un chatbot pequeño. Supón 1000 preguntas al día, cada una con 2000 tokens de entrada y 500 de salida. La entrada son 2 millones de tokens y cuesta 4 dólares. La salida son solo 500000 tokens, pero cuesta 5 dólares. Son 9 dólares al día.",
+     "say": "Pongámosle precio a un chatbot pequeño. Supón 1000 preguntas al día, con 2000 tokens de entrada y 500 de salida. La entrada: 2 millones de tokens, 4 dólares. La salida: 500000, 5 dólares. Total, 9.",
      "value": "$4 + $5 = $9 al día",
      "label": "Supuesto: 1000 solicitudes al día, 2000 de entrada + 500 de salida, precios de Sonnet 5.5",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
@@ -372,7 +372,7 @@
     },
     {
      "v": "flow",
-     "say": "Hay dos descuentos oficiales. El inicio repetido de un prompt se puede guardar en caché, y releerlo cuesta una décima parte del precio de entrada en la mayoría de los modelos de Claude, menos en algunos. Y el trabajo que puede esperar va en lote, con 50 por ciento de descuento en entrada y salida.",
+     "say": "Dos descuentos oficiales. Con caché del inicio repetido, releerlo cuesta una décima parte del precio de entrada en la mayoría de modelos de Claude. Lo que puede esperar va en lote: 50 por ciento menos.",
      "title": "DOS INTERRUPTORES DE DESCUENTO",
      "nodes": [
       "Inicio repetido del prompt",
@@ -389,7 +389,7 @@
     },
     {
      "v": "quote",
-     "say": "Hay tokens que nunca ves. Si activas herramientas, la API agrega un prompt de sistema oculto. En Claude Sonnet 5.5 son 286 tokens por solicitud, antes de tus propias descripciones de herramientas. Los tokens de razonamiento también se cobran como salida.",
+     "say": "Hay tokens que nunca ves. Si activas herramientas, la API agrega un prompt de sistema oculto: en Claude Sonnet 5.5, 286 tokens por solicitud. Los tokens de razonamiento también se cobran como salida.",
      "tag": "TOKENS INVISIBLES",
      "text": "Las herramientas y el razonamiento también salen en la factura.",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
@@ -405,7 +405,7 @@
    "scenes": [
     {
      "v": "terminal",
-     "say": "Lo más seguro es dejar que cuente el proveedor. Anthropic tiene una API de conteo de tokens que recibe el mismo tipo de entrada que un mensaje real. Es gratuita, solo limitada en solicitudes por minuto, y el resultado es una estimación.",
+     "say": "Lo más seguro es que cuente el proveedor. Anthropic tiene una API de conteo de tokens con la misma entrada que un mensaje real. Es gratuita, limitada por minuto, y el resultado es una estimación.",
      "title": "CUENTA ANTES DE ENVIAR",
      "nodes": [
       "Escribe el prompt",
@@ -444,7 +444,7 @@
     },
     {
      "v": "logos",
-     "say": "Cada proveedor tiene su herramienta. Claude tiene una API de conteo de tokens. Gemini trae una función count tokens en su biblioteca. Para los modelos de OpenAI está la biblioteca tiktoken. Y las respuestas de la API informan los tokens realmente usados, así que regístralos.",
+     "say": "Cada proveedor tiene su herramienta. Claude, una API de conteo de tokens. Gemini, una función count tokens. Para OpenAI, tiktoken. Y las respuestas de la API informan los tokens realmente usados, así que regístralos.",
      "title": "4 FORMAS DE CONTAR",
      "items": [
       "Claude: API de conteo",
@@ -467,7 +467,7 @@
     },
     {
      "v": "stat",
-     "say": "Una referencia útil. La documentación de Anthropic calcula que una página web promedio de 10 kilobytes equivale a unos 2500 tokens. Un artículo de investigación en PDF de 500 kilobytes puede llegar a unos 125000 tokens.",
+     "say": "Una referencia útil: según Anthropic, una página web promedio de 10 kilobytes equivale a unos 2500 tokens. Un artículo de investigación en PDF de 500 kilobytes puede llegar a unos 125000 tokens.",
      "value": "2500 tokens",
      "label": "10 kB: Una página web promedio, según la documentación de Anthropic",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
@@ -477,7 +477,7 @@
     },
     {
      "v": "compare",
-     "say": "¿Cuándo estimas y cuándo cuentas? Dividir los caracteres entre 4 sirve para una idea aproximada en inglés. Para otros idiomas, o un modelo nuevo, cuenta con la API de ese modelo. Anthropic lo dice claro: no reutilices conteos de un modelo anterior.",
+     "say": "¿Cuándo estimas y cuándo cuentas? Dividir los caracteres entre 4 sirve como idea aproximada en inglés. Para otros idiomas, o un modelo nuevo, cuenta con su API. Anthropic: no reutilices conteos de un modelo anterior.",
      "title": "ESTIMAR vs CONTAR DE VERDAD",
      "left": {
       "title": "Caracteres ÷ 4",
@@ -508,7 +508,7 @@
    "scenes": [
     {
      "v": "points",
-     "say": "Cinco formas de recortar tokens. Uno, limita la longitud de las respuestas, porque la salida es lo que más cuesta. Dos, envía solo los pasajes que necesitas, y ahí ayuda el RAG del episodio anterior. Tres, pon primero la parte fija para que se guarde en caché. Cuatro, quita el HTML y los espacios sobrantes de las páginas web. Cinco, resume el historial largo del chat.",
+     "say": "Cinco formas de recortar tokens. Uno, limita las respuestas: la salida cuesta más. Dos, envía solo pasajes necesarios. Tres, pon primero la parte fija para el caché. Cuatro, quita HTML. Cinco, resume el historial.",
      "title": "5 FORMAS DE RECORTAR TOKENS",
      "items": [
       "Limita la respuesta",
@@ -527,7 +527,7 @@
     },
     {
      "v": "compare",
-     "say": "Pero cuidado con tres trampas. Forzar respuestas demasiado cortas pierde ideas, o las corta en el límite de salida. Usar la proporción del inglés en otro idioma arruina tu presupuesto. Y apretar demasiado el prompt puede borrar instrucciones importantes.",
+     "say": "Cuidado con tres trampas. Forzar respuestas muy cortas pierde ideas, o las corta en el límite. Usar la proporción del inglés en otro idioma arruina tu presupuesto. Y apretar demasiado el prompt puede borrar instrucciones.",
      "title": "TRAMPAS AL RECORTAR TOKENS",
      "left": {
       "title": "Trampa",
@@ -554,7 +554,7 @@
     },
     {
      "v": "quote",
-     "say": "Un consejo para desarrolladores. Cuando solo necesitas datos, pide JSON compacto con solo los campos que usas. Sin saludo y sin repetir la pregunta. Unos pocos tokens de salida ahorrados por solicitud, multiplicados por miles de solicitudes, se vuelven dinero.",
+     "say": "Un consejo para desarrolladores. Si solo necesitas datos, pide JSON compacto con los campos que usas. Sin saludo y sin repetir la pregunta. Pocos tokens ahorrados, multiplicados por miles de solicitudes, se vuelven dinero.",
      "tag": "CONSEJO PARA DEVS",
      "text": "¿Solo datos? Pide JSON compacto, sin saludo ni eco.",
      "beats": [
@@ -564,7 +564,7 @@
     },
     {
      "v": "stat",
-     "say": "Volvamos al chatbot. Supón que 1500 de los 2000 tokens de entrada son instrucciones fijas, leídas de caché a una veinteava parte del precio. La entrada baja de 4 dólares a cerca de 1 dólar con 15 centavos al día, sin contar el costo de escritura en caché. Las respuestas no cambian en nada.",
+     "say": "Volvamos al chatbot. Supón que 1500 de los 2000 tokens de entrada son instrucciones fijas, leídas de caché a una veinteava parte del precio. La entrada baja de 4 dólares a cerca de 1,15.",
      "value": "$4 → $1,15",
      "label": "al día · Supuesto: 1500 de 2000 tokens de entrada leídos de caché a 0,05×",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
@@ -579,7 +579,7 @@
    "scenes": [
     {
      "v": "flow",
-     "say": "Repasemos. BPE corta el texto por estadística. Muchos idiomas se parten en más trozos que el inglés. Aquí la salida cuesta 5 veces la entrada. Y contar, usar caché y procesar por lotes son tres formas de controlar la factura.",
+     "say": "Repasemos. BPE corta el texto por estadística. Muchos idiomas se parten en más trozos que el inglés. La salida cuesta 5 veces la entrada. Y contar, usar caché y procesar por lotes controlan la factura.",
      "title": "TOKENS: DEL TEXTO AL DINERO",
      "nodes": [
       "BPE corta el texto",
@@ -607,7 +607,7 @@
     },
     {
      "v": "stat",
-     "say": "¿Y cuántos tokens cuesta tu idioma? No lo adivines, mídelo. Haz esto hoy: toma 10 prompts reales, cuéntalos con la API de tu modelo y compáralos con los caracteres divididos entre 4. ¿Por qué los chats largos cuestan tanto y olvidan? Mira el episodio de la ventana de contexto. Suscríbete para no perdértelo.",
+     "say": "Mide tu idioma. Haz esto hoy: cuenta 10 prompts reales con la API de tu modelo y compáralos con los caracteres entre 4. ¿Por qué los chats largos olvidan? Mira el episodio de contexto.",
      "value": "10 prompts reales",
      "label": "Hazlo ya: cuenta con la API y compara con caracteres ÷ 4",
      "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
