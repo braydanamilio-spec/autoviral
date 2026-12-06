@@ -36,6 +36,8 @@ def run():
               pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and "favicon" not in m.text and "Failed to load resource" not in m.text else None)
               pg.add_init_script("localStorage.setItem('av2lang','%s')" % lang)
               pg.goto(base + "#flow")
+              # the app code is loaded only after a real sign-in; the test loads it directly in demo mode (config.js sets __DEV, no Firebase)
+              pg.evaluate("new Promise(function(ok,no){var s=document.createElement('script');s.src='js/app/main.js';s.onload=ok;s.onerror=no;document.body.appendChild(s)})"); pg.evaluate("document.getElementById('gate').style.display='none';document.body.classList.add('authed')")
               try: pg.wait_for_selector(".fl-t", timeout=15000)
               except Exception: bad.append("%s %s: page did not render; errors=%s body=%s" % (lang, name, errs[:3], pg.inner_text("body")[:300])); pg.screenshot(path=os.path.join(OUT, "fail-%s-%s.png" % (name, lang))); ctx.close(); continue
               pg.wait_for_timeout(300)
