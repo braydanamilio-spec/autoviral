@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T10:59:41Z",
+ "updated": "2026-12-06T10:59:53Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -956,6 +956,27 @@
      "updated": "2026-12-06T09:35:13Z"
     }
    }
+  },
+  {
+   "id": "tokens.id",
+   "slug": "tokens",
+   "lang": "id",
+   "kind": "long",
+   "title": "Token, dari teks sampai uang: kenapa bahasa tertentu lebih mahal dan cara menekan tagihan AI",
+   "stage": "draft_silent",
+   "script_sha": "54f1f8e414f59a4d",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 47641373286,
+    "since": "2026-12-06T10:59:53Z",
+    "sig": "c64e11055aaad52e",
+    "script_sha": "54f1f8e414f59a4d",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-06T10:59:53Z"
   }
  ]
 }
