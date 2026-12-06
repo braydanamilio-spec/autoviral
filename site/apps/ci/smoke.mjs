@@ -270,6 +270,23 @@ TESTS['prompt-library'] = async (page) => {
   await page.evaluate(() => localStorage.removeItem('apps:prompt-library:v1'));
   return 'saved, reloaded, versioned, compared';
 };
+/* a pattern, a text, highlighted matches, a replace preview; a catastrophic pattern is stopped, not frozen */
+TESTS['regex-tester'] = async (page) => {
+  await page.fill('#pat', '(\\d+)-(\\d+)');
+  await page.fill('#txt', 'a 1-2 b 33-44');
+  await page.waitForFunction(() => document.querySelectorAll('#hl mark').length === 2 && document.querySelectorAll('#ml tr').length === 2, null, { timeout: 8000 });
+  await page.fill('#rep', '$2:$1');
+  await page.waitForFunction(() => document.querySelector('#rv').textContent === 'a 2:1 b 44:33', null, { timeout: 8000 });
+  await page.fill('#pat', '(');
+  await page.waitForFunction(() => !document.querySelector('#err').hidden, null, { timeout: 8000 });
+  await page.fill('#rep', '');
+  await page.fill('#pat', '^(a+)+$');
+  await page.fill('#txt', 'a'.repeat(40) + '!');
+  await page.waitForFunction(() => !document.querySelector('#err').hidden && /\S/.test(document.querySelector('#err').textContent), null, { timeout: 10000 });
+  await page.fill('#pat', 'a');
+  await page.waitForFunction(() => document.querySelector('#err').hidden && document.querySelectorAll('#hl mark').length > 0, null, { timeout: 8000 });
+  return 'matches, replace, bad pattern, runaway stopped, recovered';
+};
 TESTS.compare = async (page) => {
   const n = await page.locator('main a[href*="/apps/compare/"]').count() + await page.locator('main table tr').count();
   if (!n) throw new Error('no comparisons listed');

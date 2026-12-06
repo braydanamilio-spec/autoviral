@@ -1,0 +1,20 @@
+<section class="card tool" aria-labelledby="th">
+ <h2 id="th" class="sr">{{h1}}</h2>
+<div class="io"><div class="io-in">
+ <div class="chips"><button class="chip" type="button" id="ex">{{example}}</button><button class="chip" type="button" id="clr">{{clear}}</button></div>
+ <label for="pat">{{pat_l}}</label><input id="pat" class="mono" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="{{pat_ph}}">
+ <fieldset class="flags"><legend>{{flags_l}}</legend>
+  <label><input type="checkbox" id="f_g" checked> g <span>{{f_g}}</span></label><label><input type="checkbox" id="f_i"> i <span>{{f_i}}</span></label><label><input type="checkbox" id="f_m"> m <span>{{f_m}}</span></label><label><input type="checkbox" id="f_s"> s <span>{{f_s}}</span></label><label><input type="checkbox" id="f_u"> u <span>{{f_u}}</span></label><label><input type="checkbox" id="f_d"> d <span>{{f_d}}</span></label>
+ </fieldset>
+ <label for="lib">{{lib_l}}</label><select id="lib"><option value="">{{lib_ph}}</option></select>
+ <label for="txt">{{txt_l}}</label><textarea id="txt" data-file spellcheck="false" autocomplete="off" placeholder="{{txt_ph}}"></textarea>
+ <label for="rep">{{rep_l}}</label><input id="rep" class="mono" dir="ltr" autocomplete="off" spellcheck="false" placeholder="{{rep_ph}}">
+</div><div class="io-out">
+ <p class="note" id="st" role="status" hidden></p>
+ <p class="err" id="err" role="alert" hidden></p>
+ <div class="lbl">{{hl_l}}</div><div class="out pdiff rehl" id="hl" dir="auto" tabindex="0"></div>
+ <div id="mbox" hidden><div class="lbl">{{ml_l}}</div><div class="scroll"><table class="retab"><thead><tr><th>#</th><th>{{c_idx}}</th><th>{{c_match}}</th><th>{{c_groups}}</th></tr></thead><tbody id="ml"></tbody></table></div></div>
+ <div id="rbox" hidden><div class="lbl">{{rv_l}}</div><pre class="out" id="rv" dir="auto" tabindex="0"></pre><div class="row"><button class="btn" type="button" id="cpy" disabled>{{copy}}</button></div></div>
+</div></div>
+ <p class="note">{{local_note}}</p>
+</section>

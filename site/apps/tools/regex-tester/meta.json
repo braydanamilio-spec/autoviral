@@ -1,0 +1,170 @@
+{
+ "cat": "dev",
+ "data": [],
+ "related": [
+  "prompts",
+  "system-prompts",
+  "agents"
+ ],
+ "see_also": [
+  "llm-json-fixer",
+  "prompt-diff",
+  "prompt-builder"
+ ],
+ "lang": {
+  "en": {
+   "name": "Regex Tester: test JavaScript regular expressions",
+   "card": "Test a regex live: matches, groups and replace preview.",
+   "title": "Regex Tester: test JavaScript regular expressions online",
+   "h1": "Regex tester",
+   "desc": "Type a regular expression and a text to see every match highlighted, the capture groups, named groups and a replace preview. Runs in your browser; a runaway pattern is stopped.",
+   "intro": "Write a pattern, paste a text and see what it matches as you type. Every match is highlighted and listed with its position and capture groups, and you can preview a replacement with $1 or $<name>. Common patterns are one click away.",
+   "kw": "regex tester regular expression javascript regexp match groups replace online test",
+   "how": [
+    "Type a pattern. Choose flags: g finds all matches, i ignores case.",
+    "Paste or type the text to test.",
+    "Read the highlighted matches and the table of positions and groups.",
+    "Add a replacement like $1 or $<name> to preview the result, then copy it."
+   ],
+   "method": "The page uses your browser's own JavaScript RegExp engine, so results match what JavaScript code gives. The test runs in a background worker that is stopped after 1.5 seconds, so a pattern with catastrophic backtracking cannot freeze the page. Limits: 200,000 characters of text and 1,000 matches. Other languages (Python, PCRE, Java) differ in some syntax, so check there before you rely on it. Nothing is uploaded.",
+   "faq": [
+    [
+     "Is this the same as Python or PHP regex?",
+     "No. It is the JavaScript flavour. Most basics are shared, but lookbehind, named groups and flags can differ."
+    ],
+    [
+     "Why does it say the pattern is too slow?",
+     "Some patterns take exponential time on certain texts. The test was stopped after 1.5 seconds to protect your browser. Simplify nested repeats such as (a+)+."
+    ],
+    [
+     "Is my text uploaded?",
+     "No. Everything runs in your browser."
+    ],
+    [
+     "What do the flags mean?",
+     "g all matches, i ignore case, m ^ and $ per line, s dot matches newline, u Unicode, d match indices."
+    ]
+   ]
+  },
+  "vi": {
+   "name": "Kiểm tra regex: thử biểu thức chính quy JavaScript",
+   "card": "Thử regex trực tiếp: khớp, nhóm và xem trước thay thế.",
+   "title": "Kiểm tra regex trực tuyến: thử biểu thức chính quy JavaScript",
+   "h1": "Kiểm tra regex",
+   "desc": "Nhập biểu thức chính quy và văn bản để thấy mọi kết quả khớp được tô sáng, nhóm bắt, nhóm đặt tên và xem trước thay thế. Chạy trong trình duyệt; mẫu chạy quá lâu sẽ bị dừng.",
+   "intro": "Viết mẫu, dán văn bản và xem nó khớp gì khi bạn gõ. Mỗi kết quả khớp được tô sáng và liệt kê kèm vị trí và nhóm bắt; bạn có thể xem trước phần thay thế với $1 hoặc $<tên>. Các mẫu thông dụng chỉ cách một lần bấm.",
+   "kw": "kiểm tra regex biểu thức chính quy javascript regexp khớp nhóm thay thế trực tuyến",
+   "how": [
+    "Nhập mẫu. Chọn cờ: g tìm mọi kết quả, i bỏ qua hoa thường.",
+    "Dán hoặc gõ văn bản cần thử.",
+    "Đọc các kết quả được tô sáng và bảng vị trí, nhóm.",
+    "Thêm phần thay thế như $1 hoặc $<tên> để xem trước kết quả rồi sao chép."
+   ],
+   "method": "Trang dùng chính bộ máy RegExp JavaScript của trình duyệt nên kết quả giống mã JavaScript. Phép thử chạy trong một worker nền và bị dừng sau 1,5 giây, nên mẫu bị backtracking thảm họa không thể làm treo trang. Giới hạn: 200.000 ký tự và 1.000 kết quả. Ngôn ngữ khác (Python, PCRE, Java) có vài khác biệt cú pháp, hãy kiểm tra lại ở đó. Không tải gì lên.",
+   "faq": [
+    [
+     "Có giống regex của Python hay PHP không?",
+     "Không. Đây là bản JavaScript. Phần cơ bản giống nhau nhưng lookbehind, nhóm đặt tên và cờ có thể khác."
+    ],
+    [
+     "Vì sao báo mẫu quá chậm?",
+     "Một số mẫu mất thời gian cấp số nhân trên vài văn bản. Phép thử bị dừng sau 1,5 giây để bảo vệ trình duyệt. Hãy đơn giản hóa lặp lồng như (a+)+."
+    ],
+    [
+     "Văn bản của tôi có bị tải lên không?",
+     "Không. Mọi thứ chạy trong trình duyệt."
+    ],
+    [
+     "Các cờ nghĩa là gì?",
+     "g mọi kết quả, i bỏ qua hoa thường, m ^ và $ theo dòng, s dấu chấm khớp xuống dòng, u Unicode, d chỉ số khớp."
+    ]
+   ]
+  }
+ },
+ "ui": {
+  "en": {
+   "example": "Try an example",
+   "pat_l": "Pattern",
+   "pat_ph": "For example: (\\d+)-(\\d+)",
+   "flags_l": "Flags",
+   "f_g": "all",
+   "f_i": "ignore case",
+   "f_m": "lines",
+   "f_s": "dot all",
+   "f_u": "Unicode",
+   "f_d": "indices",
+   "lib_l": "Common patterns",
+   "lib_ph": "Pick one…",
+   "p_email": "Email address",
+   "p_url": "Web link",
+   "p_date": "Date YYYY-MM-DD",
+   "p_ipv4": "IPv4 address",
+   "p_hex": "Hex colour",
+   "p_uuid": "UUID",
+   "p_words": "Words (any language)",
+   "p_num": "Numbers",
+   "txt_l": "Text to test",
+   "txt_ph": "Paste the text here",
+   "rep_l": "Replace with (optional)",
+   "rep_ph": "For example: $1 or $<name>",
+   "hl_l": "Matches in the text",
+   "ml_l": "Match list",
+   "c_idx": "Position",
+   "c_match": "Match",
+   "c_groups": "Groups",
+   "rv_l": "After replace",
+   "st_n": "Matches: {n}.",
+   "st_more": "Showing the first {n}.",
+   "st_none": "No match.",
+   "er_syntax": "Not a valid pattern: {m}",
+   "er_big": "The text is over 200,000 characters.",
+   "er_slow": "This pattern took too long and was stopped. It may backtrack badly: simplify nested repeats such as (a+)+.",
+   "er_worker": "Your browser could not start the background worker, so the test cannot run.",
+   "er_rep": "Replacement failed: {m}",
+   "local_note": "Runs in your browser with its own JavaScript engine. Nothing is uploaded.",
+   "ex_text": "Contact: ann.lee@example.com, bob@mail.example.org\nNot an email: @home, x@y"
+  },
+  "vi": {
+   "example": "Thử ví dụ",
+   "pat_l": "Mẫu",
+   "pat_ph": "Ví dụ: (\\d+)-(\\d+)",
+   "flags_l": "Cờ",
+   "f_g": "tất cả",
+   "f_i": "bỏ qua hoa thường",
+   "f_m": "theo dòng",
+   "f_s": "chấm khớp mọi ký tự",
+   "f_u": "Unicode",
+   "f_d": "chỉ số",
+   "lib_l": "Mẫu thông dụng",
+   "lib_ph": "Chọn một mẫu…",
+   "p_email": "Địa chỉ email",
+   "p_url": "Liên kết web",
+   "p_date": "Ngày YYYY-MM-DD",
+   "p_ipv4": "Địa chỉ IPv4",
+   "p_hex": "Mã màu hex",
+   "p_uuid": "UUID",
+   "p_words": "Từ (mọi ngôn ngữ)",
+   "p_num": "Số",
+   "txt_l": "Văn bản cần thử",
+   "txt_ph": "Dán văn bản vào đây",
+   "rep_l": "Thay bằng (không bắt buộc)",
+   "rep_ph": "Ví dụ: $1 hoặc $<tên>",
+   "hl_l": "Kết quả khớp trong văn bản",
+   "ml_l": "Danh sách kết quả",
+   "c_idx": "Vị trí",
+   "c_match": "Khớp",
+   "c_groups": "Nhóm",
+   "rv_l": "Sau khi thay",
+   "st_n": "Số kết quả khớp: {n}.",
+   "st_more": "Hiển thị {n} đầu tiên.",
+   "st_none": "Không khớp.",
+   "er_syntax": "Mẫu không hợp lệ: {m}",
+   "er_big": "Văn bản quá 200.000 ký tự.",
+   "er_slow": "Mẫu này chạy quá lâu nên đã bị dừng. Có thể bị backtracking nặng: hãy đơn giản hóa lặp lồng như (a+)+.",
+   "er_worker": "Trình duyệt không khởi động được worker nền nên không thể chạy thử.",
+   "er_rep": "Thay thế thất bại: {m}",
+   "local_note": "Chạy trong trình duyệt bằng bộ máy JavaScript riêng. Không tải gì lên.",
+   "ex_text": "Liên hệ: ann.lee@example.com, bob@mail.example.org\nKhông phải email: @home, x@y"
+  }
+ }
+}

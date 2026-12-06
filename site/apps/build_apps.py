@@ -197,7 +197,7 @@ def bundle_css(a_out, head_extra):
 def js_tag(ap):
     if ap is None:
         return "<script>%s</script>" % open(os.path.join(HERE, "static", "apps.js"), encoding="utf-8").read()
-    return '<script src="%sapps.js?v=%s" data-mlv="%s" data-imv="%s" data-vb="%s"></script>' % (ap, _ver("apps.js"), _ver("ml-worker.js"), _ver("img-worker.js"), vendor_base())
+    return '<script src="%sapps.js?v=%s" data-mlv="%s" data-imv="%s" data-rv="%s" data-vb="%s"></script>' % (ap, _ver("apps.js"), _ver("ml-worker.js"), _ver("img-worker.js"), _ver("re-worker.js"), vendor_base())
 
 
 IDX = {}   # lang -> command-palette JSON (filled by build())
@@ -239,7 +239,7 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
     for l in ALL_LANGS:   # clean every language, so tools removed or language-gated leave no stale pages
         shutil.rmtree(os.path.join(out_dir, PREFIX[l].lstrip("/"), "apps"), ignore_errors=True)
     a_out = os.path.join(out_dir, "apps", "assets"); os.makedirs(a_out, exist_ok=True)
-    for f in ("apps.css", "apps.js", "ml-worker.js", "img-worker.js"):
+    for f in ("apps.css", "apps.js", "ml-worker.js", "img-worker.js", "re-worker.js"):
         shutil.copy(os.path.join(HERE, "static", f), a_out)
     _VER.pop("apps.css", None)
     head_extra = bundle_css(a_out, head_extra)
