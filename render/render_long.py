@@ -173,8 +173,11 @@ def s_compare(c, sc, u):
         c.box(x0, 260, x1, 840, col, a, fill=(12, 20, 38), r=26, name=f"p{k}", ticks=True)
         f = fit_font(c.d, S["title"], 66, x1 - x0 - 60, True)
         c.text(S["title"], (x0 + x1) / 2, 290, f, col, a, "c", name=f"p{k}.title", parent=f"p{k}")
-        fi, _, _ = fit_wrap(c, " ".join(S["items"]), (52, 48, 44, 40) if R.SCRIPT == "latin" else (66, 60, 52, 46, 40), x1 - x0 - 120, 99 if R.SCRIPT == "latin" else len(S["items"]))
-        lh = int(fi.size * 1.3); tot = sum(lh * len(wrap(c.d, it, fi, x1 - x0 - 110)) + 30 for it in S["items"]) - 30
+        sizes = (52, 48, 44, 40, 36, 32, 28) if R.SCRIPT == "latin" else (66, 60, 52, 46, 40, 36, 32)
+        for si in range(len(sizes)):   # largest size whose wrapped items still fit inside the card (y 410-830): wide faces on CI wrapped to an extra line and ran out the bottom
+            fi, _, _ = fit_wrap(c, " ".join(S["items"]), sizes[si:], x1 - x0 - 120, 99 if R.SCRIPT == "latin" else len(S["items"]))
+            lh = int(fi.size * 1.3); tot = sum(lh * len(wrap(c.d, it, fi, x1 - x0 - 110)) + 30 for it in S["items"]) - 30
+            if tot <= 400: break
         y = 410 + max(0, (410 - tot) // 2)
         for i, it in enumerate(S["items"]):
             ls = wrap(c.d, it, fi, x1 - x0 - 110)
@@ -225,8 +228,8 @@ def s_chapter(c, sc, u):    # auto-generated chapter card: kicker, title, and th
     if ag:
         y0 = 245 + lh * len(ls) + 40; fs = 44
         while fs > 22:   # largest agenda type whose real ink height fits every row between the title and y 845
-            ink = max(c.d.textbbox((0, 0), t, font=fit_font(c.d, t, fs, 1100, True, False))[3] for t in ag)
-            if len(ag) * (ink + 10) <= 845 - y0: break
+            ink = max(c.d.textbbox((0, 0), t, font=fit_font(c.d, t, fs, 1100, b, False))[3] for t in ag for b in (True, False))   # bold = current row, regular = the rest (CJK fallback faces differ in height)
+            if y0 + (len(ag) - 1) * (ink + 10) + ink <= 865: break
             fs -= 2
         step = ink + 10
         for i, t in enumerate(ag):
