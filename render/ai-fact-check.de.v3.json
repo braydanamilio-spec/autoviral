@@ -1,0 +1,207 @@
+{
+ "outro": {
+  "takeaway": "KI klingt sicher, du musst prüfen.",
+  "action": "Öffne heute die Quelle einer Aussage.",
+  "next": "KI-Betrug erkennen"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 13",
+ "title": "KI klingt sicher: stimmt es?",
+ "steps": [
+  "SICHER",
+  "FALL",
+  "QUELLE",
+  "3 SCHRITTE"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "KI nannte 3 Fakten.",
+    "Stimmen sie?"
+   ],
+   "say": "Die KI nannte 3 Fakten. Stimmen sie?",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "QUELLE",
+   "sub": "nicht das Wort der KI",
+   "say": "Frag nach einer Quelle, nicht nach einem Versprechen.",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "2023 fragte ein Anwalt einen Chatbot, ob ein Gerichtsfall echt sei. Er sagte ja.",
+   "sub": "Aus dem Gerichtsurteil",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+   "caption": "DIE FRAGE",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Ist Varghese ein echter Fall?"
+     },
+     {
+      "out": "KI: ja, existiert ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "5.000 $",
+   "label": "Strafe: die Fälle gab es nicht",
+   "sub": "Bundesgericht New York, 22. Juni 2023",
+   "say": "Die Fälle gab es nicht. Das Gericht verhängte 5.000 Dollar Strafe.",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "KANN KI ES BESTÄTIGEN?",
+   "sub": "Nicht dieselbe KI",
+   "say": "Wer kann es also bestätigen? Nicht dieselbe KI.",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 SCHRITTE",
+   "items": [
+    "3 Aussagen wählen",
+    "Quelle öffnen",
+    "Namen, Daten, Zahlen abgleichen"
+   ],
+   "sub": "Schritt 1",
+   "say": "Eins: Wähle die drei Aussagen, die zählen.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 SCHRITTE",
+   "items": [
+    "3 Aussagen wählen",
+    "Quelle öffnen",
+    "Namen, Daten, Zahlen abgleichen"
+   ],
+   "sub": "Schritt 2",
+   "say": "Zwei: Öffne die Originalquelle.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Drei: Gleiche jede Zahl ab. Ein erfundener Fall: Die KI sagte zehnmal, die Quelle sagt doppelt so oft.",
+   "sub": "Ein erfundenes Beispiel",
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "caption": "FALSCH: 10X ODER 2X",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "KI (erfunden): 10-mal besser"
+     },
+     {
+      "out": "Quelle: doppelt so wahrscheinlich ✗"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "2X",
+   "label": "doppelt so wahrscheinlich, laut Quelle",
+   "sub": "Die Seite von Stanford",
+   "say": "Die Quelle sagt: doppelt so wahrscheinlich.",
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 SCHRITTE",
+   "items": [
+    "3 Aussagen wählen",
+    "Quelle öffnen",
+    "Namen, Daten, Zahlen abgleichen"
+   ],
+   "sub": "Schritt 3",
+   "say": "Drei: Gleiche Namen, Daten und Zahlen ab.",
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "Drei Aussagen wählen",
+    "Quelle öffnen",
+    "Jedes Detail abgleichen"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz: wählen, öffnen, abgleichen.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PROBIER ES",
+   "hint": "Eine Aussage an der Quelle prüfen",
+   "sub": "Nächstes Mal: KI-Betrug",
+   "say": "Stimmen die 3 Fakten also? Öffne die Quelle und sieh nach. Probier es an einer Aussage.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als Annahme oder erfunden markierte Beispiele dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Leitfaden zum Verringern von Halluzinationen: Nichtwissen erlauben, wörtliche Zitate, unbelegte Aussagen zurückziehen, mehrfach ausführen und vergleichen, kritische Angaben trotzdem prüfen"
+  },
+  {
+   "url": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "verified": "2026-12-06",
+   "claim": "Randomisiertes Experiment mit etwa 500 Studierenden, sechs Lektionen à 50 Minuten, doppelt so oft zweifelhafte Seiten erkannt, trotzdem nur die Hälfte der Punkte; Faktenprüfer gegen Historiker und Studierende; laterales Lesen"
+  },
+  {
+   "url": "https://cor.inquirygroup.org/",
+   "verified": "2026-12-06",
+   "claim": "Civic Online Reasoning ist kostenlos; drei Fragen: Wer steckt dahinter, was sind die Belege, was sagen andere Quellen"
+  },
+  {
+   "url": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+   "verified": "2026-12-06",
+   "claim": "Urteil Mata v. Avianca vom 22. Juni 2023: Anwalt fragte einen Chatbot, ob ein Fall echt sei, er sagte ja; 5.000 Dollar Strafe; nichts Unzulässiges an verlässlichen KI-Werkzeugen, aber Anwälte müssen Genauigkeit sichern"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

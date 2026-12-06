@@ -1,0 +1,205 @@
+{
+ "outro": {
+  "takeaway": "Name, Datum, Datei vor dem Senden prüfen.",
+  "action": "Prüfe 3 Dinge, bevor du auf Senden klickst.",
+  "next": "Prompts schreiben"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 13",
+ "title": "Die KI schrieb die Mail: senden?",
+ "steps": [
+  "SCHREIBEN",
+  "ENTWURF",
+  "PRÜFEN",
+  "SENDEN"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "3 Fehler in 1 Mail.",
+    "Findest du sie?"
+   ],
+   "say": "3 Fehler in 1 Mail. Findest du sie?",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "PRÜFEN",
+   "sub": "vor dem Senden",
+   "say": "Noch nicht senden. Erst prüfen.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "3",
+   "label": "Dinge zu prüfen",
+   "sub": "vor dem Senden",
+   "say": "Nur drei Dinge sind zu prüfen.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Ein ausgedachter Entwurf. Die Kollegin heißt Mai und die Frist ist Freitag, doch der Entwurf stimmt nicht.",
+   "sub": "Ein erfundenes Beispiel",
+   "src": "https://support.google.com/mail/answer/14355636",
+   "caption": "FEHLERHAFTER ENTWURF",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Hallo Minh,"
+     },
+     {
+      "out": "Schick es bis Donnerstag."
+     },
+     {
+      "out": "Vorlage im Anhang."
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "NAME RICHTIG?",
+   "sub": "Schreibweise prüfen",
+   "say": "Eins: Stimmt der Name?",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 1,
+   "title": "3 PRÜFUNGEN",
+   "items": [
+    "Name richtig?",
+    "Datum, Betrag richtig?",
+    "Datei angehängt?"
+   ],
+   "sub": "Prüfung 1",
+   "say": "Der Name muss Mai sein, nicht Minh.",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 2,
+   "title": "3 PRÜFUNGEN",
+   "items": [
+    "Name richtig?",
+    "Datum, Betrag richtig?",
+    "Datei angehängt?"
+   ],
+   "sub": "Prüfung 2",
+   "say": "Zwei: Stimmen Datum und Betrag?",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Drei: Such die Büroklammer, nicht den Satz.",
+   "sub": "Ein erfundenes Beispiel",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "caption": "DATEI IST ECHT",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Vorlage im Anhang."
+     },
+     {
+      "out": "Büroklammer: ja"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 PRÜFUNGEN",
+   "items": [
+    "Name richtig?",
+    "Datum, Betrag richtig?",
+    "Datei angehängt?"
+   ],
+   "sub": "Prüfung 3",
+   "say": "Drei: Ist die Datei wirklich angehängt?",
+   "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "layer": "expert"
+  },
+  {
+   "v": "stamp",
+   "step": 3,
+   "word": "[KUNDE]",
+   "sub": "Platzhalter nutzen",
+   "say": "Und füge nie Privates ein. Nimm Platzhalter.",
+   "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "Kontext, Ziel, Ton",
+    "Entwurf bleibt Entwurf",
+    "Name, Datum, Datei"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz: Kontext geben, dann Name, Datum und Datei prüfen.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PROBIER ES",
+   "hint": "3 Dinge vor dem Senden prüfen",
+   "sub": "Nächstes Mal: Prompts schreiben",
+   "say": "Findest du die drei Fehler jetzt? Probier es aus: Prüfe drei Dinge.",
+   "src": "https://support.google.com/mail/answer/13955415"
+  }
+ ],
+ "format": "teardown",
+ "value_types": [
+  "calculation",
+  "checklist",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als Annahme oder erfunden markierte Beispiele dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://support.google.com/mail/answer/14355636",
+   "verified": "2026-12-06",
+   "claim": "Gemini in Gmail kann ungenaue Angaben vorschlagen"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "verified": "2026-12-06",
+   "claim": "Copilot in Outlook: Entwurf vor dem Senden prüfen und bearbeiten"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "Privatpakete können mit Inhalten trainieren, sofern man nicht widerspricht"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

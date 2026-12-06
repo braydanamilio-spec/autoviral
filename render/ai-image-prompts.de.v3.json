@@ -1,0 +1,229 @@
+{
+ "outro": {
+  "takeaway": "Teile benennen, immer nur eins ändern.",
+  "action": "Ändere nur das Licht, dann vergleiche.",
+  "next": "Prompts schreiben"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 13",
+ "title": "Chaotisches KI-Bild: ändere eins",
+ "steps": [
+  "BILD",
+  "TEILE",
+  "EINS",
+  "REGELN"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Chaotisches KI-Bild?",
+    "1 Gewohnheit hilft"
+   ],
+   "say": "Chaotisches KI-Bild? 1 Gewohnheit hilft.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "EINS",
+   "sub": "Änderung pro Versuch",
+   "say": "Der Fehler: alles auf einmal ändern. Ändere immer nur eine Sache.",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "6",
+   "label": "Teile zum Benennen",
+   "sub": "unsere Checkliste",
+   "say": "Benenne sechs Teile.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Motiv, Ort, Stil, Licht.",
+   "sub": "Ein Beispiel",
+   "src": "https://aistudio.google.com/docs/image-generation",
+   "caption": "BESCHRIFTETE TEILE",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Motiv: rote Teekanne"
+     },
+     {
+      "out": "Ort: Holztisch"
+     },
+     {
+      "out": "Stil: Aquarell"
+     },
+     {
+      "out": "Licht: weiches Fensterlicht"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "WAS ÄNDERN?",
+   "sub": "Nur einen Teil",
+   "say": "Das Bild passt nicht. Was änderst du?",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "1",
+   "label": "Teil pro Versuch",
+   "sub": "laut offiziellem Leitfaden",
+   "say": "Ändere einen Teil, dann vergleiche.",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Ändere nur das Licht und sieh, was es bewirkt.",
+   "sub": "Ein Beispiel",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "caption": "NUR DAS LICHT",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Licht: weiches Morgenlicht am Fenster"
+     },
+     {
+      "out": "nur das Licht geändert  ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 REGELN",
+   "items": [
+    "Motiv und Ort nennen",
+    "Stil, Licht, Kamera ergänzen",
+    "Pro Versuch einen Teil ändern"
+   ],
+   "sub": "Regel 1",
+   "say": "Eins: Nenne Motiv und Ort.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 REGELN",
+   "items": [
+    "Motiv und Ort nennen",
+    "Stil, Licht, Kamera ergänzen",
+    "Pro Versuch einen Teil ändern"
+   ],
+   "sub": "Regel 2",
+   "say": "Zwei: Ergänze Stil und Licht.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Sag, was du willst: eine leere Straße, nicht keine Autos.",
+   "sub": "Ein Beispiel",
+   "src": "https://aistudio.google.com/docs/image-generation",
+   "caption": "POSITIV FORMULIEREN",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Statt: keine Autos"
+     },
+     {
+      "out": "Sag: eine leere, ruhige Straße  ✓"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 REGELN",
+   "items": [
+    "Motiv und Ort nennen",
+    "Stil, Licht, Kamera ergänzen",
+    "Pro Versuch einen Teil ändern"
+   ],
+   "sub": "Regel 3",
+   "say": "Drei: Ändere pro Versuch einen Teil.",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "Teile benennen",
+    "Positiv formulieren",
+    "Eins nach dem anderen ändern"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz: benennen, positiv formulieren, eins ändern.",
+   "src": "https://aistudio.google.com/docs/image-generation"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PROBIER ES",
+   "hint": "Nur das Licht ändern, dann vergleichen",
+   "sub": "Nächstes Mal: Prompts schreiben",
+   "say": "Chaotisches KI-Bild? Probier die eine Gewohnheit: Ändere nur das Licht.",
+   "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+  }
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als Annahme oder erfunden markierte Beispiele dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://aistudio.google.com/docs/image-generation",
+   "verified": "2026-12-06",
+   "claim": "Vorlage für fotorealistische Bilder, positive Formulierung, schrittweise verbessern"
+  },
+  {
+   "url": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+   "verified": "2026-12-06",
+   "claim": "Pro Änderung nur eine Anpassung verlangen; Ausschlüsse nennen"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/image-generation",
+   "verified": "2026-12-06",
+   "claim": "Grenzen: Text, Einheitlichkeit, Komposition"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

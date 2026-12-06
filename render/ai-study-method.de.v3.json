@@ -1,0 +1,205 @@
+{
+ "outro": {
+  "takeaway": "Erst selbst versuchen, dann die KI fragen.",
+  "action": "Löse eine Aufgabe selbst, bevor du fragst.",
+  "next": "Prompts schreiben"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 13",
+ "title": "Lernen mit KI: erst versuchen, dann fragen",
+ "steps": [
+  "VERSUCH",
+  "HINWEIS",
+  "BUCH",
+  "FAZIT"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Üben plus 48 %.",
+    "Prüfung minus 17 %?"
+   ],
+   "say": "Üben plus 48 Prozent, Prüfung minus 17. Warum?",
+   "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "ERST SELBST",
+   "sub": "dann die KI fragen",
+   "say": "Die Lösung: erst selbst versuchen, dann fragen.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "17 %",
+   "label": "schlechtere Prüfungsnote, einfacher Chatbot",
+   "sub": "PNAS-Studie 2025",
+   "say": "In einer Studie schnitten Nutzer eines einfachen Chatbots in der Prüfung 17 Prozent schlechter ab.",
+   "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Schreib deinen Versuch, sag, wo du hängst, und bitte um einen Hinweis statt um die Lösung.",
+   "sub": "Ein Beispiel",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "caption": "VERSUCH, DANN HINWEIS",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Schritt 2 versucht, bei Schritt 3 hänge ich."
+     },
+     {
+      "out": "Gib mir einen Hinweis, keine Lösung."
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "FALSCH GERATEN?",
+   "sub": "Hilft es trotzdem?",
+   "say": "Hilft ein Fehler beim Raten trotzdem?",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "stamp",
+   "step": 2,
+   "word": "JA",
+   "sub": "wenn die Antwort folgt",
+   "say": "Ja. Folgt danach die richtige Antwort, half ein falscher Versuch so viel wie ein richtiger.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 SCHRITTE",
+   "items": [
+    "Erst selbst versuchen",
+    "KI dich abfragen lassen",
+    "Im Lehrbuch prüfen"
+   ],
+   "sub": "Schritt 1",
+   "say": "Eins: erst selbst versuchen.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 SCHRITTE",
+   "items": [
+    "Erst selbst versuchen",
+    "KI dich abfragen lassen",
+    "Im Lehrbuch prüfen"
+   ],
+   "sub": "Schritt 2",
+   "say": "Zwei: Lass dich von der KI abfragen.",
+   "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Bitte um eine Frage nach der anderen, und dass sie auf dich wartet.",
+   "sub": "Ein Beispiel",
+   "src": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "caption": "FRAG MICH AB",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Frag mich zu Kapitel 4 ab. Eine Frage nach der anderen."
+     },
+     {
+      "out": "Warte erst auf meine Antwort."
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 SCHRITTE",
+   "items": [
+    "Erst selbst versuchen",
+    "KI dich abfragen lassen",
+    "Im Lehrbuch prüfen"
+   ],
+   "sub": "Schritt 3",
+   "say": "Drei: Prüfe die Antworten im Lehrbuch.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "Erst versuchen, dann fragen",
+    "Von der KI abfragen lassen",
+    "Im Buch prüfen"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz: erst versuchen, abfragen lassen, im Buch prüfen.",
+   "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PROBIER ES",
+   "hint": "Erst 1 Aufgabe selbst lösen",
+   "sub": "Nächstes Mal: Prompts schreiben",
+   "say": "Üben plus 48 Prozent, Prüfung minus 17? Nicht bei dir. Probier es heute: Löse erst eine Aufgabe selbst.",
+   "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+  }
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als Annahme oder erfunden markierte Beispiele dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
+   "verified": "2026-12-06",
+   "claim": "Einfache Chatbot-Gruppe schnitt in der Prüfung ohne Hilfsmittel 17 % schlechter ab"
+  },
+  {
+   "url": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
+   "verified": "2026-12-06",
+   "claim": "Ein misslungener Versuch mit anschließender Antwort half wie ein gelungener"
+  },
+  {
+   "url": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "verified": "2026-12-06",
+   "claim": "Abrufen: Erinnern ohne nachzusehen, danach prüfen"
+  },
+  {
+   "url": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+   "verified": "2026-12-06",
+   "claim": "Sich abfragen, laut erklären, Lernen auf Tage verteilen"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

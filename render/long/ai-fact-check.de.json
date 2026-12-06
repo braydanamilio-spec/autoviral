@@ -1,0 +1,645 @@
+{
+ "outro": {
+  "takeaway": "Drei Aussagen wählen, die Quelle finden, jedes Detail abgleichen.",
+  "action": "Prüfe heute eine Aussage an einer Primärquelle.",
+  "next": "KI-Betrug erkennen"
+ },
+ "lang": "de",
+ "tts": "auto",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "LANG 13",
+ "title": "Jede KI-Antwort in 5 Minuten prüfen",
+ "thumb": {
+  "line1": "KI KLINGT SICHER:",
+  "line2": "STIMMT ES?",
+  "badge": "!",
+  "tag": "5-MINUTEN-CHECK"
+ },
+ "chapters": [
+  {
+   "title": "Einstieg",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Deine KI klingt sicher, aber stimmt es auch? Sicher klingen ist kein Beweis. Am Ende dieses Videos hast du eine Fünf-Minuten-Routine, mit der du jede KI-Antwort prüfst, bevor du dich darauf verlässt.",
+     "lines": [
+      "KI KLINGT SICHER.",
+      "STIMMT ES?"
+     ],
+     "tag": "DER 5-MINUTEN-CHECK",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Der übliche Fehler sieht so aus: Man liest eine glatte Antwort, nickt und kopiert sie in eine Mail oder einen Bericht. Besser ist es, die Antwort als Entwurf zu behandeln und die wenigen Stellen zu prüfen, die bei einem Fehler wehtun würden.",
+     "title": "ZWEI GEWOHNHEITEN",
+     "left": {
+      "title": "Kopieren und einfügen",
+      "items": [
+       "Einmal lesen",
+       "Zustimmend nicken",
+       "Einfügen"
+      ]
+     },
+     "right": {
+      "title": "Entwurf und Prüfung",
+      "items": [
+       "Als Entwurf behandeln",
+       "Kernaussagen wählen",
+       "Prüfen, dann nutzen"
+      ]
+     },
+     "beats": [
+      "nickt",
+      "Entwurf"
+     ],
+     "bad_left": true,
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Hier die Routine in fünf Schritten. Wähle die drei Aussagen, auf die es ankommt. Finde zu jeder eine Primärquelle. Prüfe Namen, Daten und Zahlen. Bitte um Zitate und Links und öffne sie. Und kennst du eine Quelle nicht, lies lateral. Das dauert fünf Minuten.",
+     "title": "5 SCHRITTE",
+     "items": [
+      "3 Aussagen wählen",
+      "Primärquelle finden",
+      "Namen, Daten, Zahlen prüfen",
+      "Zitate und Links öffnen",
+      "Unbekannte Quelle: seitlich lesen"
+     ],
+     "beats": [
+      "drei Aussagen",
+      "Primärquelle",
+      "lateral"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Drei Aussagen wählen",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Schritt eins: Prüfe nicht alles, prüfe, was zählt. Frag dich, welche Aussagen deine Entscheidung ändern würden, wenn sie falsch wären. Meist sind es drei, selten mehr.",
+     "tag": "SCHRITT 1: WÄHLERISCH SEIN",
+     "text": "Welche Aussage ändert meine Entscheidung, wenn sie falsch ist?",
+     "beats": [
+      "zählt",
+      "Entscheidung"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Welche Aussagen wählst du? Die, die sich prüfen lassen und bei einem Fehler wehtun. Namen von Personen und Gruppen. Daten. Zahlen und Preise. Und jedes Zitat und jeder Beleg, denn die sind leicht erfunden.",
+     "title": "WAS DU WÄHLST",
+     "items": [
+      "Namen von Personen und Gruppen",
+      "Daten und Orte",
+      "Zahlen und Preise",
+      "Zitate und Belege"
+     ],
+     "beats": [
+      "Namen",
+      "Zahlen",
+      "Beleg"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    }
+   ]
+  },
+  {
+   "title": "Die Primärquelle finden",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Schritt zwei: Finde eine Primärquelle. Das ist der Ort, an dem eine Tatsache zuerst aufgeschrieben wurde. Ein Gesetzestext, eine offizielle Seite, eine Studie, ein Gerichtsbeschluss oder die Dokumentation eines Unternehmens selbst.",
+     "tag": "SCHRITT 2: PRIMÄRQUELLE",
+     "text": "Geh dorthin, wo es zuerst stand.",
+     "beats": [
+      "Primärquelle",
+      "Gerichtsbeschluss"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "v": "compare",
+     "say": "Primär sind offizielle Dokumente, der Gerichtsbeschluss, die Originalstudie. Aus zweiter Hand sind die Zusammenfassung in einem Blog, eine Forenantwort oder die Antwort einer anderen KI. Solche Quellen können dich zur Quelle führen, sind aber kein Beweis.",
+     "title": "PRIMÄR ODER NICHT",
+     "left": {
+      "title": "Primär",
+      "items": [
+       "Offizielle Dokumente",
+       "Der Gerichtsbeschluss",
+       "Die Originalstudie"
+      ]
+     },
+     "right": {
+      "title": "Aus zweiter Hand",
+      "items": [
+       "Blog-Zusammenfassung",
+       "Eine Forenantwort",
+       "Eine KI-Antwort"
+      ]
+     },
+     "beats": [
+      "Blog",
+      "Beweis"
+     ],
+     "bad_left": false,
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "v": "terminal",
+     "say": "So suchst du: Nimm eine genaue Wendung aus der Antwort, füge den Namen der Organisation hinzu und öffne dann die Originalseite.",
+     "title": "SO SUCHST DU",
+     "nodes": [
+      "Genaue Wendung",
+      "Organisation",
+      "Originalseite"
+     ],
+     "caption": "Eine Minute reicht zum Probieren",
+     "beats": [
+      "Wendung",
+      "Originalseite"
+     ],
+     "term": {
+      "title": "Beispiel",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "\"genaue Wendung\" + Name der Organisation"
+       },
+       {
+        "out": "Originalseite öffnen, keine Zusammenfassung"
+       }
+      ]
+     },
+     "src": "https://cor.inquirygroup.org/"
+    },
+    {
+     "v": "flow",
+     "say": "Findest du nach ein paar Minuten keine Primärquelle, rede dir nichts schön. Markiere die Aussage als ungeprüft und lass sie weg, oder sag offen, dass du sie nicht bestätigen konntest.",
+     "title": "NICHTS GEFUNDEN?",
+     "nodes": [
+      "Keine Primärquelle",
+      "Als ungeprüft markieren",
+      "Weglassen oder offen sagen"
+     ],
+     "caption": "Keine Quelle, keine Aussage",
+     "beats": [
+      "ungeprüft",
+      "offen"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Namen, Daten, Zahlen",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Schritt drei klingt langweilig und ist am nützlichsten. Vergleiche Namen, Datum und Zahl der KI mit der Quelle, Zeichen für Zeichen.",
+     "tag": "SCHRITT 3: GENAUER ABGLEICH",
+     "text": "Gleicher Name. Gleiches Datum. Gleiche Zahl.",
+     "beats": [
+      "Namen",
+      "Zahl"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Achte auf kleine Abweichungen. Ein Name, der fast stimmt. Ein Jahr, das um eins danebenliegt. Eine Zahl, die ein Stück gewandert ist. Oder Minuten, die zu Stunden wurden.",
+     "title": "KLEINE ABWEICHUNGEN",
+     "items": [
+      "Ein fast richtiger Name",
+      "Ein Jahr daneben",
+      "Eine verschobene Zahl",
+      "Eine vertauschte Einheit"
+     ],
+     "beats": [
+      "Jahr",
+      "Stunden"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "Der Leitfaden von Anthropic zum Verringern von Halluzinationen endet mit einer Warnung. Die Techniken verringern Halluzinationen deutlich, beseitigen sie aber nicht, also prüfe kritische Angaben immer, besonders bei Entscheidungen mit hohem Einsatz.",
+     "value": "PRÜFEN",
+     "label": "kritische Angaben, trotz aller Tricks",
+     "beats": [
+      "Warnung",
+      "hohem Einsatz"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Zitate und Links",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Schritt vier: Lass dir von der KI helfen. Bitte um das genaue Zitat und den Link zu jeder Aussage. Anthropic empfiehlt, zu jeder Aussage ein stützendes Zitat suchen zu lassen und unbelegte Aussagen zurückzuziehen.",
+     "tag": "SCHRITT 4: ZITATE, LINKS",
+     "text": "Zitiere den genauen Satz. Gib mir den Link.",
+     "beats": [
+      "Anthropic",
+      "Zitat",
+      "zurückzuziehen"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "Hier ein Prompt zum Kopieren. Gib zu jeder Aussage ein genaues Zitat und einen Link an. Findest du keins, sag es und ziehe die Aussage zurück. Und erlaube der KI zu sagen, dass sie sich nicht sicher ist.",
+     "title": "EIN PROMPT ZUM KOPIEREN",
+     "nodes": [
+      "Jede Aussage zitieren",
+      "Link angeben",
+      "Unsicherheit erlauben"
+     ],
+     "caption": "Genau so kopieren",
+     "beats": [
+      "Link",
+      "nicht sicher"
+     ],
+     "term": {
+      "title": "Beispiel",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Zu jeder Aussage: ein genaues Zitat und ein Link."
+       },
+       {
+        "out": "Findest du keins, sag es und ziehe sie zurück."
+       },
+       {
+        "out": "Bist du unsicher, sag, dass du unsicher bist."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "quote",
+     "say": "Aber es gibt einen Haken. Ein Zitat und ein Link sind nur Worte, bis du sie öffnest. Klick jeden Link an. Such auf der Seite nach dem Zitat. Steht es dort nicht, fällt die Aussage durch.",
+     "tag": "ÖFFNE ES",
+     "text": "Ein Link ist ein Hinweis, kein Beweis. Öffne ihn.",
+     "beats": [
+      "Haken",
+      "Klick",
+      "Seite"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "Das ist keine Theorie. Im Juni 2023 verhängte ein Bundesgericht in New York 5.000 Dollar Strafe gegen zwei Anwälte und ihre Kanzlei, weil sie einen Schriftsatz mit Gerichtsentscheidungen eingereicht hatten, die es nicht gab. Der Beschluss datiert vom 22. Juni 2023.",
+     "value": "5.000 $",
+     "label": "Strafe für eingereichte, von KI erfundene Fälle",
+     "beats": [
+      "Bundesgericht",
+      "Kanzlei",
+      "nicht gab"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "v": "quote",
+     "say": "Der Anwalt fragte den Chatbot sogar, ob Varghese ein echter Fall sei, und der bejahte. Laut Beschluss antwortete er, die Fälle seien echt und in Rechtsdatenbanken zu finden. Das waren sie nicht.",
+     "tag": "WAS DER ANWALT FRAGTE",
+     "text": "Ist Varghese ein echter Fall?",
+     "beats": [
+      "Varghese",
+      "Rechtsdatenbanken"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "v": "flow",
+     "say": "Die Lehre daraus: Dieselbe KI zu fragen, ob sie recht hat, ist keine Prüfung. Sie sagte, die Fälle seien echt, aber diese Antwort ist keine Quelle.",
+     "title": "WARUM NOCHMAL FRAGEN NICHT HILFT",
+     "nodes": [
+      "Dieselbe KI fragen",
+      "Sie sagt: echt",
+      "Kein Beweis"
+     ],
+     "caption": "Ein Ja der KI ist keine Quelle",
+     "beats": [
+      "fragen",
+      "Quelle"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "v": "quote",
+     "say": "Der Richter war fair. Er schrieb, es sei nichts grundsätzlich Unzulässiges daran, ein verlässliches KI-Werkzeug als Hilfe zu nutzen. Doch Anwälte hätten weiter die Pflicht, dafür zu sorgen, dass ihre Schriftsätze stimmen. In deiner Arbeit bist du der Pförtner.",
+     "tag": "DIE WORTE DES GERICHTS",
+     "text": "Nichts Unzulässiges an einem verlässlichen KI-Werkzeug.",
+     "beats": [
+      "fair",
+      "Schriftsätze",
+      "Pförtner"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    }
+   ]
+  },
+  {
+   "title": "Lateral lesen",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Schritt fünf gilt für Quellen, die du nicht kennst. Studiere die Seite nicht noch genauer. Verlass sie. Öffne neue Tabs und frag, was andere darüber sagen, wer dahintersteckt. Das heißt laterales Lesen.",
+     "tag": "SCHRITT 5: SEITLICH LESEN",
+     "text": "Verlass die Seite. Öffne neue Tabs.",
+     "beats": [
+      "Verlass",
+      "neue Tabs"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
+    },
+    {
+     "v": "stat",
+     "say": "Forschende in Stanford verglichen professionelle Faktenprüfer mit Historikern und Studierenden. Die Faktenprüfer waren viel schwerer zu täuschen, weil sie lateral lasen, während die anderen die Seite selbst gründlicher lasen.",
+     "value": "LATERAL",
+     "label": "Faktenprüfer lesen seitlich, Historiker eine Seite gründlich",
+     "beats": [
+      "Historikern",
+      "lateral"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
+    },
+    {
+     "v": "points",
+     "say": "Das Curriculum Civic Online Reasoning aus Stanford fasst es in drei Fragen zusammen. Wer steckt hinter der Information? Was sind die Belege? Und was sagen andere Quellen?",
+     "title": "3 FRAGEN",
+     "items": [
+      "Wer steckt dahinter?",
+      "Was sind die Belege?",
+      "Was sagen andere?"
+     ],
+     "beats": [
+      "Wer steckt",
+      "Belege",
+      "andere Quellen"
+     ],
+     "src": "https://cor.inquirygroup.org/"
+    },
+    {
+     "v": "stat",
+     "say": "Lässt sich das schnell lernen? In einem randomisierten Experiment mit etwa 500 Studierenden machten sechs Lektionen von je 50 Minuten sie doppelt so wahrscheinlich dafür, zweifelhafte Webseiten zu erkennen.",
+     "value": "2X",
+     "label": "besser beim Erkennen dubioser Seiten nach sechs Lektionen à 50 Minuten",
+     "beats": [
+      "500",
+      "sechs Lektionen"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
+    },
+    {
+     "v": "compare",
+     "say": "Gute Nachricht, mit ehrlicher Grenze. Das Curriculum ist kostenlos, und sechs Lektionen halfen. Aber die Studierenden erreichten trotzdem nur die Hälfte der Punkte, und die Studie ging um Webseiten, nicht um KI-Antworten.",
+     "title": "GUTE NACHRICHT, EHRLICHE GRENZE",
+     "left": {
+      "title": "Die gute Nachricht",
+      "items": [
+       "Doppelt so gut",
+       "Nur sechs Lektionen",
+       "Kostenloses Curriculum"
+      ]
+     },
+     "right": {
+      "title": "Die Grenze",
+      "items": [
+       "Nur halbe Punktzahl",
+       "Es ging um Webseiten",
+       "Nicht um KI"
+      ]
+     },
+     "beats": [
+      "kostenlos",
+      "Hälfte"
+     ],
+     "bad_left": false,
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
+    },
+    {
+     "v": "flow",
+     "say": "So wendest du es auf KI an. Die Antwort nennt eine Quelle, die du nicht kennst. Öffne einen neuen Tab. Sieh nach, wer sie betreibt und wer noch dasselbe sagt. Prüfe die Quelle, nicht nur die Aussage.",
+     "title": "AUF KI ANWENDEN",
+     "nodes": [
+      "Unbekannte Quelle in der Antwort",
+      "Neuen Tab öffnen",
+      "Wer betreibt sie? Wer stimmt zu?"
+     ],
+     "caption": "Die Quelle prüfen, nicht nur die Aussage",
+     "beats": [
+      "neuen Tab",
+      "betreibt"
+     ],
+     "src": "https://cor.inquirygroup.org/"
+    }
+   ]
+  },
+  {
+   "title": "Tiefer einsteigen",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Jetzt ein durchgerechneter Check. Angenommen, eine KI sagt: Eine Stanford-Studie fand, dass Lernende nach einer Lektion zehnmal besser darin wurden, falsche Webseiten zu erkennen. Der Satz ist erfunden. Wir wenden die Routine darauf an.",
+     "lines": [
+      "EIN DURCHGERECHNETER",
+      "CHECK"
+     ],
+     "tag": "EINE ERFUNDENE ANTWORT",
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Schritt eins: die Aussagen wählen. Wer hat die Studie gemacht, wie viel besser, und nach wie vielen Lektionen. Alle drei lassen sich prüfen.",
+     "title": "DIE 3 AUSSAGEN",
+     "items": [
+      "Stanford führte sie durch",
+      "Zehnmal besser",
+      "Nach einer Lektion"
+     ],
+     "beats": [
+      "Wer",
+      "wie viel",
+      "Lektionen"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Die Seite von Stanford nennt sechs Lektionen von 50 Minuten, etwa 500 Studierende und doppelt so wahrscheinlich. Die erfundene Aussage scheitert also an der Zahl und an den Lektionen. Zwei von drei Aussagen sind falsch, eine stimmt.",
+     "title": "KI SAGTE, QUELLE SAGT",
+     "left": {
+      "title": "KI sagte (erfunden)",
+      "items": [
+       "10-mal besser",
+       "1 Lektion",
+       "Größe unbekannt"
+      ]
+     },
+     "right": {
+      "title": "Die Quelle sagt",
+      "items": [
+       "Doppelt so wahrscheinlich",
+       "6 Lektionen, je 50 Min.",
+       "Etwa 500 Studierende"
+      ]
+     },
+     "beats": [
+      "doppelt so wahrscheinlich",
+      "500"
+     ],
+     "bad_left": true,
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Die Seite nennt eine ehrliche Grenze. Nach dem Kurs erreichten die Studierenden immer noch nur die Hälfte der möglichen Punkte. Eine gute Antwort behält diese Einschränkung bei. Eine schwache lässt sie weg.",
+     "value": "HÄLFTE",
+     "label": "der möglichen Punkte, selbst nach dem Kurs",
+     "beats": [
+      "Hälfte",
+      "Einschränkung"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Ein Extratrick aus dem Leitfaden von Anthropic: Lass denselben Prompt mehrmals laufen und vergleiche. Widersprechen sich die Antworten bei einem Namen oder einer Zahl, ist diese Stelle verdächtig. Doch Übereinstimmung allein beweist nicht, dass es stimmt.",
+     "title": "MEHRFACH AUSFÜHREN",
+     "nodes": [
+      "Dreimal fragen",
+      "Antworten vergleichen",
+      "Unterschiede: verdächtig"
+     ],
+     "caption": "Widerspruch ist eine Warnung",
+     "beats": [
+      "mehrmals",
+      "widersprechen"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Ehrliche Grenzen. Meinungen und Prognosen haben keine Quelle, die du prüfen könntest. Veränderliche Fakten wie Preise brauchen ein Datum an der Quelle. Und bei Entscheidungen mit hohem Einsatz zu Gesundheit, Recht oder Geld frag zusätzlich eine fachkundige Person.",
+     "title": "WANN ES NICHT REICHT",
+     "items": [
+      "Meinungen: nichts zu prüfen",
+      "Preise ändern sich: Datum prüfen",
+      "Hoher Einsatz: Fachleute fragen"
+     ],
+     "beats": [
+      "Meinungen",
+      "Datum",
+      "fachkundige"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Fazit",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Zusammengefasst. Wähle drei Aussagen, auf die es ankommt. Finde eine Primärquelle. Gleiche Namen, Daten und Zahlen ab. Bitte um Zitate und Links und öffne sie. Lies lateral, wenn eine Quelle unbekannt ist.",
+     "title": "FAZIT",
+     "items": [
+      "3 Aussagen wählen",
+      "Primärquelle finden",
+      "Namen, Daten, Zahlen abgleichen",
+      "Zitate und Links öffnen",
+      "Unbekannte Quelle: seitlich lesen"
+     ],
+     "beats": [
+      "drei Aussagen",
+      "Primärquelle"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Ein Zeitplan als Vorschlag, unsere eigene Faustregel und keine Studie. Eine Minute, um die Aussagen zu wählen. Zwei, um Quellen zu finden. Zwei zum Vergleichen und zum Öffnen der Links.",
+     "title": "DIE 5 MINUTEN (VORSCHLAG)",
+     "nodes": [
+      "1 Min.: 3 wählen",
+      "2 Min.: Quellen finden",
+      "2 Min.: vergleichen, Links öffnen"
+     ],
+     "caption": "Unsere Faustregel, passe sie an",
+     "beats": [
+      "Minute",
+      "Zwei"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Hat deine KI also recht? Jetzt kannst du es in fünf Minuten herausfinden. Probier es heute: Nimm deine letzte KI-Antwort, wähle drei Aussagen und prüfe eine davon an einer Primärquelle.",
+     "title": "JETZT TESTEN",
+     "items": [
+      "Letzte KI-Antwort öffnen",
+      "3 Aussagen wählen",
+      "1 Primärquelle finden",
+      "Abweichung: korrigieren"
+     ],
+     "beats": [
+      "KI",
+      "drei Aussagen"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "decision_framework",
+  "checklist",
+  "comparison_table",
+  "pitfalls",
+  "calculation"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als Annahme oder erfunden markierte Beispiele und Zahlen dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Leitfaden zum Verringern von Halluzinationen: Nichtwissen erlauben, wörtliche Zitate, unbelegte Aussagen zurückziehen, mehrfach ausführen und vergleichen, kritische Angaben trotzdem prüfen"
+  },
+  {
+   "url": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "verified": "2026-12-06",
+   "claim": "Randomisiertes Experiment mit etwa 500 Studierenden, sechs Lektionen à 50 Minuten, doppelt so oft zweifelhafte Seiten erkannt, trotzdem nur die Hälfte der Punkte; Faktenprüfer gegen Historiker und Studierende; laterales Lesen"
+  },
+  {
+   "url": "https://cor.inquirygroup.org/",
+   "verified": "2026-12-06",
+   "claim": "Civic Online Reasoning ist kostenlos; drei Fragen: Wer steckt dahinter, was sind die Belege, was sagen andere Quellen"
+  },
+  {
+   "url": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+   "verified": "2026-12-06",
+   "claim": "Beschluss Mata v. Avianca vom 22. Juni 2023: Anwalt fragte einen Chatbot, ob ein Fall echt sei, er bejahte; 5.000 Dollar Strafe; nichts Unzulässiges an verlässlichen KI-Werkzeugen, aber Anwälte müssen Genauigkeit sichern"
+  }
+ ],
+ "native_review": false
+}

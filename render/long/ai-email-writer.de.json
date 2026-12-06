@@ -1,0 +1,748 @@
+{
+ "outro": {
+  "takeaway": "Kontext liefern, den Entwurf als Entwurf behandeln, vor dem Senden prüfen.",
+  "action": "Prüfe Namen, Fakten und Anhang, bevor du auf Senden klickst.",
+  "next": "Wie schreibe ich einen Prompt?"
+ },
+ "lang": "de",
+ "tts": "auto",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "LANG 13",
+ "title": "Professionelle E-Mail mit KI: 3 Schritte, 3 Kontrollen",
+ "thumb": {
+  "line1": "E-MAIL MIT KI:",
+  "line2": "SCHON SENDEN?",
+  "badge": "!",
+  "tag": "3 SCHRITTE + CHECKS"
+ },
+ "chapters": [
+  {
+   "title": "Einstieg",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "In dieser höflichen KI-Mail stecken 3 Fehler. Findest du sie? Am Ende des Videos kennst du drei Schritte für professionelle E-Mails mit KI und drei Kontrollen, die du vor dem Senden machst.",
+     "lines": [
+      "3 FEHLER",
+      "IN EINER KI-MAIL"
+     ],
+     "tag": "VOR DEM SENDEN PRÜFEN",
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "compare",
+     "say": "Der klassische Fehler sieht so aus: Eine vage Zeile geht rein, ein glatter Entwurf kommt raus, und die Mail geht ungelesen los. Besser ist es, zuerst Kontext zu liefern und dann jede Zeile selbst zu lesen.",
+     "title": "ZWEI GEWOHNHEITEN",
+     "left": {
+      "title": "Riskante Gewohnheit",
+      "items": [
+       "Eine vage Zeile",
+       "Ungelesen senden",
+       "Aufs Beste hoffen"
+      ]
+     },
+     "right": {
+      "title": "Sichere Gewohnheit",
+      "items": [
+       "Kontext, Ziel, Ton",
+       "Jede Zeile lesen",
+       "Fakten prüfen"
+      ]
+     },
+     "beats": [
+      "vage",
+      "ungelesen"
+     ],
+     "bad_left": true,
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "points",
+     "say": "Es sind drei Schritte. Erstens: Kontext, Ziel und Ton nennen. Zweitens: einen Entwurf erzeugen. Drittens: den Entwurf überarbeiten und Fakten, Namen und Anhang prüfen.",
+     "title": "3 SCHRITTE",
+     "items": [
+      "Kontext, Ziel, Ton",
+      "Entwurf erzeugen",
+      "Überarbeiten, prüfen"
+     ],
+     "beats": [
+      "drei",
+      "Entwurf"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    }
+   ]
+  },
+  {
+   "title": "Schritt 1: Kontext, Ziel, Ton",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Schritt eins. Sag der KI drei Dinge: den Kontext, das Ziel und den Ton. Der Kontext ist, an wen du schreibst und was vorgefallen ist. Das Ziel ist, was die Person tun soll. Der Ton ist, wie die Mail klingen soll.",
+     "tag": "SCHRITT 1",
+     "text": "Kontext. Ziel. Ton.",
+     "beats": [
+      "Kontext",
+      "Ziel",
+      "Ton"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "flow",
+     "say": "Stell dir vor, du briefst eine neue Assistenz. Für wen ist die Mail? Was ist passiert? Was soll der Empfänger als Nächstes tun? Und wie förmlich soll es klingen? Vier Fragen, etwa eine Minute.",
+     "title": "EINE NEUE ASSISTENZ BRIEFEN",
+     "nodes": [
+      "Für wen",
+      "Was ist passiert",
+      "Was folgt daraus"
+     ],
+     "caption": "Vier Fragen, eine Minute",
+     "beats": [
+      "Für wen",
+      "Nächstes"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "terminal",
+     "say": "Hier ein Prompt für einen erfundenen Fall. Schreibe eine E-Mail an Mai, eine Kollegin. Kontext: Der Monatsbericht ist am Freitag fällig. Ziel: Sie soll ihn bis 17 Uhr schicken. Ton: höflich, kurz, freundlich.",
+     "title": "EIN GUTER PROMPT",
+     "nodes": [
+      "Kontext",
+      "Ziel",
+      "Ton"
+     ],
+     "caption": "Ein erfundener Fall",
+     "beats": [
+      "Kontext",
+      "Ziel",
+      "Ton"
+     ],
+     "term": {
+      "title": "Beispiel",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Schreibe eine E-Mail an Mai, eine Kollegin."
+       },
+       {
+        "out": "Kontext: Der Monatsbericht ist Freitag fällig."
+       },
+       {
+        "out": "Ziel: Sie soll ihn bis 17 Uhr schicken."
+       },
+       {
+        "out": "Ton: höflich, kurz, freundlich."
+       }
+      ]
+     },
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "quote",
+     "say": "Die Gmail-Hilfeseite von Google rät dasselbe. Formuliere den Prompt so konkret und detailliert wie möglich, nenne den Empfänger und die gewünschte Handlung und gib Tonwörter wie förmlich oder locker an.",
+     "tag": "GMAIL-HILFESEITE",
+     "text": "So konkret und detailliert wie möglich.",
+     "beats": [
+      "konkret",
+      "Empfänger",
+      "Tonwörter"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "compare",
+     "say": "Der Ton verändert dieselbe Nachricht. Förmlich passt zu Kunden oder beim Erstkontakt. Locker passt zu Kollegen, mit denen du täglich sprichst. Im Zweifel wähle einen höflichen Mittelweg.",
+     "title": "TON WÄHLEN",
+     "left": {
+      "title": "Förmlich",
+      "items": [
+       "Kunde, Erstkontakt",
+       "Volle Anrede",
+       "Keine Umgangssprache"
+      ]
+     },
+     "right": {
+      "title": "Locker",
+      "items": [
+       "Vertrautes Team",
+       "Kurze Anrede",
+       "Einfache Wörter"
+      ]
+     },
+     "beats": [
+      "Förmlich",
+      "Locker"
+     ],
+     "bad_left": false,
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "points",
+     "say": "Ergänze noch etwas: Fakten, welche die KI nicht erraten kann. Namen, Termine, Beträge und das, was ihr schon vereinbart habt. Trag sie selbst ein, denn ein Modell kann sie unmöglich kennen.",
+     "title": "FAKTEN VON DIR",
+     "items": [
+      "Namen und Titel",
+      "Termine und Uhrzeiten",
+      "Beträge und Zahlen",
+      "Bereits Vereinbartes"
+     ],
+     "beats": [
+      "Namen",
+      "Termine"
+     ],
+     "src": "https://support.google.com/mail/answer/14355636"
+    }
+   ]
+  },
+  {
+   "title": "Schritt 2: Entwurf erzeugen",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Schritt zwei: Lass die KI einen ersten Entwurf schreiben. Behandle ihn als Entwurf, nicht als fertige Antwort. Er soll dir einen Start geben, und du verantwortest jeden einzelnen Satz.",
+     "tag": "SCHRITT 2",
+     "text": "Ein Entwurf, keine fertige Antwort.",
+     "beats": [
+      "Entwurf",
+      "Satz"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "terminal",
+     "say": "Hier ein Entwurf, den sie liefern könnte, ebenfalls erfunden. Schau genau hin. Der Betreff passt. Aber da steht Hallo Minh, und die Kollegin heißt Mai. Es ist ein Anhang erwähnt, doch wir haben nichts angehängt. Und es steht Donnerstag da, obwohl wir Freitag wollten.",
+     "title": "DER ENTWURF DER KI",
+     "nodes": [
+      "Falscher Name",
+      "Falscher Tag",
+      "Keine Datei"
+     ],
+     "caption": "Klingt höflich, hat aber Patzer",
+     "beats": [
+      "Minh",
+      "Donnerstag",
+      "Anhang"
+     ],
+     "term": {
+      "title": "Beispiel",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Betreff: Monatsbericht"
+       },
+       {
+        "out": "Hallo Minh,"
+       },
+       {
+        "out": "schick mir den Bericht bis Donnerstag."
+       },
+       {
+        "out": "Die Vorlage vom Vormonat hängt an."
+       },
+       {
+        "out": "Viele Grüße"
+       }
+      ]
+     },
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "stat",
+     "say": "Drei Patzer in fünf Zeilen, und der Text klingt trotzdem völlig höflich. Genau das ist die Falle. Ein glatter Ton lässt Fehler leicht durchrutschen.",
+     "value": "3",
+     "label": "Patzer in einem 5-Zeilen-Entwurf (erfundenes Beispiel)",
+     "beats": [
+      "drei",
+      "fünf"
+     ],
+     "src": "https://support.google.com/mail/answer/14355636"
+    },
+    {
+     "v": "quote",
+     "say": "Die Hilfeseite von Google warnt, dass Gemini-Funktionen ungenaue oder unpassende Informationen vorschlagen können. Egal welches Werkzeug du nutzt: Geh davon aus, dass der Entwurf falsch sein kann.",
+     "tag": "WARNUNG VON GOOGLE",
+     "text": "Kann ungenaue Informationen vorschlagen.",
+     "beats": [
+      "ungenaue",
+      "falsch"
+     ],
+     "src": "https://support.google.com/mail/answer/14355636"
+    },
+    {
+     "v": "compare",
+     "say": "Mit beiden Werkzeugen lässt sich der Entwurf steuern. Gmail bietet Optionen zum Formalisieren, Freundlicher-Machen und Kürzen, dazu Rückgängig und Wiederholen. In Outlook änderst du Länge und Ton oder erzeugst den Text neu. Schaltflächen ändern sich; das ist unser Stand von Dezember 2026.",
+     "title": "ZWEI HILFESEITEN",
+     "left": {
+      "title": "Seite von Gmail",
+      "items": [
+       "Formeller, freundlicher, kürzer",
+       "Zwischen Entwürfen wechseln",
+       "Quellen zeigen Verwendetes"
+      ]
+     },
+     "right": {
+      "title": "Seite von Outlook",
+      "items": [
+       "Länge und Ton ändern",
+       "Entwurf neu erzeugen",
+       "Behalten, dann bearbeiten"
+      ]
+     },
+     "beats": [
+      "Gmail",
+      "Outlook"
+     ],
+     "bad_left": false,
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "flow",
+     "say": "Passt der Entwurf nicht, schreib ihn nicht gleich selbst um. Bitte um eine Änderung nach der anderen: kürzer, wärmer, förmlicher. Kleine Wünsche lassen sich viel leichter vergleichen.",
+     "title": "EINE ÄNDERUNG NACH DER ANDEREN",
+     "nodes": [
+      "Entwurf lesen",
+      "Eine Änderung wünschen",
+      "Beide vergleichen"
+     ],
+     "caption": "Klein ist leicht zu vergleichen",
+     "beats": [
+      "kürzer",
+      "wärmer"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    }
+   ]
+  },
+  {
+   "title": "Schritt 3: bearbeiten und prüfen",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Schritt drei schützt dich. Bearbeite den Text und prüfe vor dem Senden drei Dinge: Namen, Fakten und Anhänge.",
+     "tag": "SCHRITT 3",
+     "text": "Namen. Fakten. Anhänge.",
+     "beats": [
+      "Namen",
+      "Fakten",
+      "Anhänge"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "points",
+     "say": "Hier die Checkliste. Namen: Empfänger, Schreibweise, Titel. Fakten: Termine, Beträge, Zusagen. Anhang: Ist die Datei wirklich dran? Ton: Würdest du das laut so sagen?",
+     "title": "VOR DEM SENDEN",
+     "items": [
+      "Namen: Empfänger, Schreibweise",
+      "Fakten: Termine, Geld, Zusagen",
+      "Anhang: wirklich vorhanden",
+      "Ton: laut sagbar"
+     ],
+     "beats": [
+      "Namen",
+      "Anhang"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "terminal",
+     "say": "Hier die korrigierte Fassung. Der Name ist Mai. Der Tag ist Freitag. Und die Vorlage hängt wirklich an, was du am Büroklammer-Symbol erkennst und nicht daran, dass es im Text steht.",
+     "title": "DIE KORRIGIERTE FASSUNG",
+     "nodes": [
+      "Name ist Mai",
+      "Tag ist Freitag",
+      "Datei ist echt"
+     ],
+     "caption": "Bearbeitet und geprüft",
+     "beats": [
+      "Mai",
+      "Freitag",
+      "Büroklammer"
+     ],
+     "term": {
+      "title": "Beispiel",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Betreff: Monatsbericht, fällig Freitag"
+       },
+       {
+        "out": "Hallo Mai,"
+       },
+       {
+        "out": "kannst du den Bericht bis Freitag, 17 Uhr schicken?"
+       },
+       {
+        "out": "Die Vorlage vom Vormonat hängt an."
+       },
+       {
+        "out": "Danke dir."
+       }
+      ]
+     },
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "flow",
+     "say": "Eine Gewohnheit, die hilft, und das ist unser eigener Vorschlag: Trag den Empfänger zuletzt ein. Lies den Entwurf laut, prüfe die Fakten, hänge die Datei an und füge dann den Empfänger hinzu. So kann eine halbfertige Mail nicht aus Versehen rausgehen.",
+     "title": "EMPFÄNGER ZULETZT",
+     "nodes": [
+      "Laut lesen",
+      "Fakten prüfen",
+      "Datei anhängen",
+      "Empfänger eintragen"
+     ],
+     "caption": "Unser eigener Vorschlag",
+     "beats": [
+      "laut",
+      "Empfänger"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "compare",
+     "say": "Wer macht was? Die KI ist gut bei Aufbau, höflichen Formulierungen und schnellen Varianten. Namen, Fakten, Entscheidungen und der Anhang bleiben deine Aufgabe.",
+     "title": "KI UND DU",
+     "left": {
+      "title": "Das kann die KI",
+      "items": [
+       "Aufbau der Mail",
+       "Höfliche Wörter",
+       "Schnelle Varianten"
+      ]
+     },
+     "right": {
+      "title": "Das musst du tun",
+      "items": [
+       "Namen und Fakten",
+       "Entscheidungen, Zusagen",
+       "Den Anhang"
+      ]
+     },
+     "beats": [
+      "Aufbau",
+      "Entscheidungen"
+     ],
+     "bad_left": false,
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "quote",
+     "say": "Eine Regel, die nichts kostet: Lass die KI nie ein Versprechen für dich abgeben. Steht im Entwurf, dass du zahlst, lieferst oder dich an einem Datum triffst, ist das deine Entscheidung. Streich es oder bestätige es selbst.",
+     "tag": "ZUSAGEN",
+     "text": "Ein Versprechen gehört dir, nicht der KI.",
+     "beats": [
+      "Versprechen",
+      "Entscheidung"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "points",
+     "say": "Ein Tipp: Bitte die KI nach dem Entwurf, jeden Namen, jedes Datum, jede Zahl und jede Zusage in der Mail aufzulisten. Du bekommst eine Liste zum Prüfen, gleichst sie aber trotzdem mit deinen eigenen Unterlagen ab.",
+     "title": "PROMPT ZUR SELBSTKONTROLLE",
+     "items": [
+      "Jeden Namen auflisten",
+      "Daten und Zahlen auflisten",
+      "Jede Zusage auflisten",
+      "Mit eigenen Unterlagen abgleichen"
+     ],
+     "beats": [
+      "aufzulisten",
+      "Unterlagen"
+     ],
+     "src": "https://support.google.com/mail/answer/14355636"
+    }
+   ]
+  },
+  {
+   "title": "Vertrauliches draußen lassen",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Warum die Vorsicht? Laut Hilfeseite von OpenAI kann das Unternehmen bei Privatpaketen deine Inhalte zum Training seiner Modelle nutzen, und du kannst in den Einstellungen widersprechen. Auch eine E-Mail ist ein Inhalt.",
+     "value": "WIDERSPRECHEN",
+     "label": "Privatpakete können mit Inhalten trainieren, wenn du nicht widersprichst",
+     "beats": [
+      "Training",
+      "widersprechen"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "compare",
+     "say": "Dieselbe Seite sagt: Inhalte aus Business-, Enterprise-, Edu- und API-Angeboten sind standardmäßig ausgenommen. Die Regeln unterscheiden sich je nach Dienst und Paket, lies also die Seite zu dem Werkzeug, das du wirklich nutzt.",
+     "title": "PRIVAT ODER GESCHÄFTLICH",
+     "left": {
+      "title": "Privatpakete",
+      "items": [
+       "Training möglich",
+       "Widerspruch in Einstellungen",
+       "Feedback als Ausnahme"
+      ]
+     },
+     "right": {
+      "title": "Business-Pakete",
+      "items": [
+       "Standardmäßig ausgenommen",
+       "Kein Training mit Inhalten",
+       "Eigenes Paket prüfen"
+      ]
+     },
+     "beats": [
+      "Paket",
+      "standardmäßig"
+     ],
+     "bad_left": false,
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "points",
+     "say": "Was nie in einen Prompt gehört: Passwörter und Codes, Ausweis- oder Kontonummern, Privates über andere Menschen sowie Kundennamen oder Vertragsbedingungen.",
+     "title": "NICHT IN DEN PROMPT",
+     "items": [
+      "Passwörter und Codes",
+      "Ausweis- und Kontonummern",
+      "Privates über Personen",
+      "Kundennamen, Vertragsdetails"
+     ],
+     "beats": [
+      "Passwörter",
+      "Kundennamen"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "terminal",
+     "say": "Nimm stattdessen Platzhalter. Schreibe an KUNDE wegen einer überfälligen Rechnung, mit BETRAG und DATUM als Leerstellen. Wenn der Entwurf da ist, trägst du die Lücken in deiner eigenen Mail aus.",
+     "title": "PLATZHALTER NUTZEN",
+     "nodes": [
+      "Lücken lassen",
+      "Entwurf holen",
+      "Selbst ausfüllen"
+     ],
+     "caption": "Echte Werte bleiben bei dir",
+     "beats": [
+      "KUNDE",
+      "BETRAG",
+      "DATUM"
+     ],
+     "term": {
+      "title": "Beispiel",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Schreibe an [KUNDE] wegen einer überfälligen Rechnung."
+       },
+       {
+        "out": "Kontext: [BETRAG] war am [DATUM] fällig."
+       },
+       {
+        "out": "Ziel: höflich um Zahlung bitten."
+       },
+       {
+        "out": "Ton: bestimmt, aber freundlich."
+       }
+      ]
+     },
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "v": "flow",
+     "say": "Im Zweifel schau nach den Regeln deines Arbeitgebers für KI-Werkzeuge. Gibt es keine, nimm Platzhalter und halte alles raus, was du nicht auf eine Postkarte schreiben würdest.",
+     "title": "IM ZWEIFEL",
+     "nodes": [
+      "Regeln am Arbeitsplatz prüfen",
+      "Platzhalter nutzen",
+      "Selbst ausfüllen"
+     ],
+     "caption": "Der Postkarten-Test",
+     "beats": [
+      "Regeln",
+      "Postkarte"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    }
+   ]
+  },
+  {
+   "title": "Tiefer einsteigen",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Laut Gmail-Hilfeseite kann Hilf-mir-beim-Schreiben Details aus deinen anderen Mails und Drive-Dateien ziehen, sogar ungefragt, und eine Quellen-Schaltfläche zeigt, was verwendet wurde. Nutzt du die Funktion, öffne die Quellen und vergleiche.",
+     "tag": "GMAIL-SEITE (SINNGEMÄSS)",
+     "text": "Quellen zeigt, was der Entwurf nutzte.",
+     "beats": [
+      "Quellen",
+      "vergleiche"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Höflichkeit unterscheidet sich zwischen Sprachen. Manche kennen förmliche und vertraute Anreden, andere zeigen Respekt über Wortwahl oder Titel. Das ist allgemeine Orientierung, keine Länderregel.",
+     "title": "DER ANREDE-CHECK",
+     "items": [
+      "Fragen: welche Anrede ist es",
+      "Zur Beziehung passend wählen",
+      "Wichtige Mail: Muttersprachler lesen",
+      "Keine Gewohnheiten fremder Sprachen"
+     ],
+     "beats": [
+      "förmliche",
+      "Respekt"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Antwortest du in einem Mailverlauf, füge nur die Zeilen ein, die du brauchst. Entferne Signaturen und Telefonnummern. Bitte dann um eine Antwort, die jede Frage der Reihe nach beantwortet.",
+     "title": "ANTWORT IM VERLAUF",
+     "nodes": [
+      "Nötige Zeilen einfügen",
+      "Signaturen, Nummern streichen",
+      "Jede Frage beantworten"
+     ],
+     "caption": "Weniger Daten, weniger Risiko",
+     "beats": [
+      "Signaturen",
+      "jede Frage"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Ein Teardown des schwachen Prompts. Eine vage Zeile nennt weder Empfänger noch Ziel noch Ton. Der konkrete Prompt nennt Mai, die Frist am Freitag, einen höflichen Ton und Platzhalter für Vertrauliches.",
+     "title": "PROMPT-TEARDOWN",
+     "left": {
+      "title": "Schwacher Prompt",
+      "items": [
+       "Schreib wegen der Verspätung",
+       "Kein Empfänger",
+       "Kein Ziel"
+      ]
+     },
+     "right": {
+      "title": "Besserer Prompt",
+      "items": [
+       "An Mai, fällig Freitag",
+       "Höflich und kurz",
+       "Platzhalter für Privates"
+      ]
+     },
+     "beats": [
+      "vage",
+      "konkrete"
+     ],
+     "bad_left": true,
+     "src": "https://support.google.com/mail/answer/13955415",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Eine ehrliche Grenze: Ein Chatfenster sieht dein Postfach nicht. Selbst Werkzeuge, die es lesen können, greifen mitunter die falschen Details heraus. Dieser Teil bleibt deine Aufgabe.",
+     "tag": "EINE GRENZE",
+     "text": "Sie greift mitunter falsche Details heraus.",
+     "beats": [
+      "Postfach",
+      "falschen"
+     ],
+     "src": "https://support.google.com/mail/answer/14355636",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Fazit",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Kurz gesagt: Kontext, Ziel und Ton nennen. Einen Entwurf erzeugen und jeden Satz selbst verantworten. Namen, Fakten und Anhang prüfen. Und Vertrauliches nicht in den Prompt schreiben.",
+     "title": "FAZIT",
+     "items": [
+      "Kontext, Ziel, Ton",
+      "Entwurf, du verantwortest ihn",
+      "Namen, Fakten, Anhang",
+      "Vertrauliches draußen"
+     ],
+     "beats": [
+      "Kontext",
+      "Namen"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "v": "flow",
+     "say": "Merk dir die drei Kontrollen. Stimmt der Name? Stimmen die Fakten? Ist die Datei angehängt? Bestehst du alle drei, darfst du auf Senden klicken.",
+     "title": "DIE DREI KONTROLLEN",
+     "nodes": [
+      "Name richtig?",
+      "Fakten richtig?",
+      "Datei angehängt?"
+     ],
+     "caption": "Alle drei bestanden, dann senden",
+     "beats": [
+      "Name",
+      "Datei"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "v": "points",
+     "say": "Also: drei Fehler in dieser KI-Mail. Findest du sie jetzt? Du weißt, was vor dem Senden zu prüfen ist. Probier es heute: Schreib einen Prompt für eine echte Mail, lies den Entwurf laut und korrigiere vor dem Senden mindestens eine Sache.",
+     "title": "JETZT TESTEN",
+     "items": [
+      "Prompt für eine echte Mail",
+      "Platzhalter für Vertrauliches",
+      "Entwurf laut lesen",
+      "Eine Sache korrigieren, senden"
+     ],
+     "beats": [
+      "senden",
+      "Mail"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    }
+   ]
+  }
+ ],
+ "format": "teardown",
+ "value_types": [
+  "decision_framework",
+  "pitfalls",
+  "checklist",
+  "comparison_table",
+  "calculation"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als Annahme oder erfunden markierte Beispiele und Zahlen dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://support.google.com/mail/answer/13955415",
+   "verified": "2026-12-06",
+   "claim": "Gmail Hilf-mir-beim-Schreiben: konkreter Prompt, Empfänger, Tonwörter, Formalisieren/Freundlicher/Kürzen, Rückgängig/Wiederholen, Quellen"
+  },
+  {
+   "url": "https://support.google.com/mail/answer/14355636",
+   "verified": "2026-12-06",
+   "claim": "Gemini in Gmail kann ungenaue oder unpassende Informationen vorschlagen"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "verified": "2026-12-06",
+   "claim": "Copilot in Outlook: Entwurf erstellen, Länge und Ton ändern, vor dem Senden behalten und bearbeiten"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "verified": "2026-12-06",
+   "claim": "Privatpakete können mit Inhalten trainieren, sofern man nicht widerspricht; Business-Pakete standardmäßig ausgenommen"
+  }
+ ],
+ "native_review": false
+}
