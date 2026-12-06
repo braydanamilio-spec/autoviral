@@ -21,15 +21,22 @@ var segs=[],blocks=[],cur=0,playing=false,done=false,rate=parseFloat(ls(RK))||1,
 var BTN=D.querySelector("[data-listen-btn]"),AG=BTN&&BTN.getAttribute("data-audio"),AGT=BTN&&BTN.getAttribute("data-timing"),pa=null,agOK=false,agLoad=null,agDur=0,lastSave=-1;
 
 /* ---------- text extraction ---------- */
-function split(s){
+var ABBR=/(?:^|[\s(])(?:mr|mrs|ms|dr|prof|sr|sra|srta|dra|jr|vs|fig|inc|ltd|approx|dept|sgt)\.\s*$/i;
+function split(s){   /* keep identical to split() in site/listen_tts.py */
   s=s.replace(/\s+/g," ").trim();if(!s)return [];
   var out=[],re=CJK?/[^。！？!?．.]+[。！？!?．.]*[」』）)]*\s*/g:/[^.!?…]+(?:[.!?…]+["'”’)\]]*)?\s*/g,m;
   while((m=re.exec(s))){if(m[0].trim())out.push(m[0])}
   if(!out.length)out=[s];
+  if(!CJK){var mg=[],i=0;while(i<out.length){var x=out[i];
+    while(i+1<out.length&&((/(?:^|[\s(])\p{L}\.\s*$/u.test(x)&&/^\p{L}\./u.test(out[i+1]))||(/(?:\p{L}\.){2,}\s*$/u.test(x)&&/^[\p{Ll}\d]/u.test(out[i+1]))||ABBR.test(x))){i++;x+=out[i]}
+    mg.push(x);i++}
+    out=mg}
   var res=[];out.forEach(function(x){
-    while(x.length>220){var cut=x.lastIndexOf(" ",200);if(cut<60)cut=200;res.push(x.slice(0,cut));x=x.slice(cut)}
+    while(x.length>180){var cut=Math.max(x.lastIndexOf(", ",178),x.lastIndexOf("; ",178));if(cut<60)cut=-1;
+      if(cut>=0)cut+=1;else if(x.length>220){cut=x.lastIndexOf(" ",200);if(cut<60)cut=200}else break;
+      res.push(x.slice(0,cut));x=x.slice(cut)}
     if(x.trim())res.push(x)});
-  return res}
+  return res.map(function(r){return r.trim()})}
 function collect(){
   if(!ROOT)return;
   var h1=D.querySelector("main h1");if(h1&&!inRoot(h1)&&h1.textContent.trim()){blocks.push({el:h1,start:0,end:1});segs.push({b:0,text:h1.textContent.trim(),off:0,len:h1.textContent.trim().length})}

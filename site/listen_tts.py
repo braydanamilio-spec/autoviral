@@ -83,16 +83,36 @@ def skipped(n):
     return False
 
 
+ABBR = r"(?:mr|mrs|ms|dr|prof|sr|sra|srta|dra|jr|vs|fig|inc|ltd|approx|dept|sgt)"
+SOFT = 180   # a sentence longer than this is cut at the last comma / semicolon (60..SOFT); the player does the same (listen.js split)
+
+
 def split(s, lang):
-    """Same sentence split as static/listen.js."""
+    """Same sentence split as static/listen.js (keep the two identical: the player maps clips to sentences by index)."""
     s = re.sub(r"\s+", " ", s).strip()
     if not s: return []
     pat = r"[^。！？!?．.]+[。！？!?．.]*[」』）)]*\s*" if lang in CJK else r"[^.!?…]+(?:[.!?…]+[\"'”’)\]]*)?\s*"
     out = [m.group(0) for m in re.finditer(pat, s) if m.group(0).strip()] or [s]
+    if lang not in CJK:      # no cut after "U.S." / "e.g." (when a lowercase word or digit follows) or "Dr." / "Mr." / "vs."
+        merged = []
+        i = 0
+        while i < len(out):
+            x = out[i]
+            while i + 1 < len(out) and (
+                    (re.search(r"(?:^|[\s(])[^\W\d_]\.\s*$", x) and re.match(r"[^\W\d_]\.", out[i + 1]))
+                    or (re.search(r"(?:[^\W\d_]\.){2,}\s*$", x) and (out[i + 1][:1].islower() or out[i + 1][:1].isdigit()))
+                    or re.search(r"(?:^|[\s(])" + ABBR + r"\.\s*$", x, re.I)):
+                i += 1; x += out[i]
+            merged.append(x); i += 1
+        out = merged
     res = []
     for x in out:
-        while len(x) > 220:
-            cut = x.rfind(" ", 0, 200); cut = 200 if cut < 60 else cut
+        while len(x) > SOFT:
+            cut = max(x.rfind(", ", 60, SOFT), x.rfind("; ", 60, SOFT))
+            if cut >= 0: cut += 1
+            elif len(x) > 220:
+                cut = x.rfind(" ", 0, 200); cut = 200 if cut < 60 else cut
+            else: break
             res.append(x[:cut]); x = x[cut:]
         if x.strip(): res.append(x)
     return [r.strip() for r in res]
@@ -286,7 +306,7 @@ def voice_page_edge(page, lang, slug, outdir, cache, voice):
 def render_params():
     """everything besides the text that changes how the audio sounds: a change here must re-voice every page (hash cache)."""
     g = globals()
-    return json.dumps({k: g.get(k) for k in ("CHUNK_CHARS", "CHUNK_GAP", "SENT_GAP", "BLOCK_GAP", "TRIM", "EDGE_FALLBACK")}
+    return json.dumps({k: g.get(k) for k in ("CHUNK_CHARS", "CHUNK_GAP", "SENT_GAP", "Q_GAP", "BLOCK_GAP", "HEAD_GAP", "SOFT", "ABBR", "TRIM", "EDGE_FALLBACK")}
     | {"textnorm": textnorm.VERSION}, sort_keys=True, default=str)
 
 
@@ -295,7 +315,7 @@ def text_hash(page, lang, voice):
     return hashlib.sha1((voice + "\n" + render_params() + "\n" + "\n".join(t for _, t in blocks)).encode()).hexdigest()[:16]
 
 
-SENT_GAP, BLOCK_GAP = 0.22, 0.45     # natural pauses: between sentences of one block / between blocks (headings, paragraphs)
+SENT_GAP, Q_GAP, BLOCK_GAP, HEAD_GAP = 0.25, 0.45, 0.6, 0.8   # pauses (s): after a sentence / after "?" or ":" / between paragraphs / after a heading
 # per sentence: trim the model's leading/trailing silence, 8 ms fade-in / 12 ms fade-out (no clicks at the joins), 24 kHz mono
 TRIM = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.04,afade=t=in:d=0.008,areverse,"
         "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,afade=t=in:d=0.012,areverse")
@@ -310,15 +330,17 @@ def voice_page(page, lang, slug, outdir, cache, words):
     if not blocks: return None
     os.makedirs(cache, exist_ok=True)
     gaps = {}
-    for g in (SENT_GAP, BLOCK_GAP):
+    for g in (SENT_GAP, Q_GAP, BLOCK_GAP, HEAD_GAP):
         gaps[g] = os.path.join(cache, "gap%03d.wav" % round(g * 100))
         if not os.path.exists(gaps[g]):
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", str(g), gaps[g]], check=True)
     parts, meta, t, used, tmp = [], [], 0.0, set(), []
     for bi, (tag, txt) in enumerate(blocks):
         sents = split(txt, lang) if tag not in ("pre", "table") else [txt]
-        if bi: parts.append(gaps[BLOCK_GAP]); t += BLOCK_GAP
-        b = {"k": key(txt), "t": []}
+        if bi:
+            g = HEAD_GAP if blocks[bi - 1][0] in ("h1", "h2", "h3", "h4") else BLOCK_GAP
+            parts.append(gaps[g]); t += g
+        b = {"k": key(txt), "t": []}; prev_s = ""
         for si, (s, orig) in enumerate(spoken_units(sents, txt)):
             if lang in LOCAL_LANG:
                 mp3, u = tts.synth(textnorm.normalize(s, lang), LOCAL_LANG[lang], "auto", cache, tier="volume", strict=True)   # strict: never a silent switch to another voice
@@ -326,7 +348,10 @@ def voice_page(page, lang, slug, outdir, cache, words):
                 raise SystemExit("no licensed local voice for %s (edge-tts is not a default)" % lang)
             if not mp3: raise SystemExit("TTS failed for %s/%s: %r" % (lang, slug, s[:60]))
             used.add(u)
-            if si: parts.append(gaps[SENT_GAP]); t += SENT_GAP
+            if si:
+                g = Q_GAP if prev_s.rstrip()[-1:] in "?:？：" else SENT_GAP
+                parts.append(gaps[g]); t += g
+            prev_s = s
             wav = os.path.join(cache, "w%05d.wav" % len(tmp))
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-af", TRIM, "-ar", "24000", "-ac", "1", wav], check=True)
             if ffdur(wav) < 0.15:     # trim ate a very short/quiet sentence: keep it untrimmed
