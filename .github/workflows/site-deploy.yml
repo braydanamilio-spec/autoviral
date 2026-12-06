@@ -38,7 +38,7 @@ jobs:
         run: python3 site/seo_audit.py
       - name: Search index (Pagefind, MIT; per-language indexes from <html lang>)
         run: |
-          npx -y pagefind@1.3.0 --site site/public --output-subdir pagefind
+          npx -y pagefind@1.6.0 --site site/public --output-subdir pagefind
           echo "- Pagefind index: $(du -sh site/public/pagefind | cut -f1), site total $(du -sh site/public | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
       - name: Internal links (lychee, MIT/Apache) — broken internal links block the deploy
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
