@@ -2773,6 +2773,17 @@ def main():
             z = os.path.getsize(os.path.join(r_, f_)); tot += z
             if f_.endswith(".html"): html_b += z; html_n += 1
     write("admin/build-stats.json", json.dumps({"built_at": NOW, "public_bytes": tot, "files": sum(len(x[2]) for x in os.walk(OUT)), "html_pages": html_n, "avg_page_kb": round(html_b / max(1, html_n) / 1024, 1), "budget_mb": PUBLIC_MB}))
+    # /admin/ "Pipeline" page: web article calendar, 90 days from the build day, per language (published = built; scheduled = future publish_at, not built yet). Owner-only path, behind Cloudflare Access.
+    d0 = datetime.strptime(NOW[:10], "%Y-%m-%d"); wk = {}
+    for l_ in FULL:
+        days = collections.Counter(); later = 0
+        for fl_, kind_, _id, pd_ in FUTURE:
+            if fl_ != l_ or kind_ != "article": continue
+            k_ = (datetime.strptime(pd_[:10], "%Y-%m-%d") - d0).days
+            if k_ < 90: days[pd_[:10]] += 1
+            else: later += 1
+        wk[l_] = {"published": len(DATA[l_]["article"]), "days": dict(sorted(days.items())), "later": later}
+    write("admin/flow.json", json.dumps({"built_at": NOW, "start": NOW[:10], "span_days": 90, "langs": wk}))
     print("built %d html pages -> %s  (base %s)" % (n_html, OUT, BASE))
     for l in FULL:
         print("  %s: %d articles, %d resources, %d pages" % (l, len(DATA[l]["article"]), len(DATA[l]["resource"]), len(DATA[l]["page"])))

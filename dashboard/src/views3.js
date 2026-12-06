@@ -4,7 +4,7 @@ var R=window.VIEWS,U=window.UI,esc=window.esc,GHR='braydanamilio-spec/autoviral'
 var A=function(a){return a.join('')};
 /* ---- strings ---- */
 Object.assign(window.IC,{alerts:'<path d="M12 3 2 20h20z"/><path d="M12 10v5M12 18h.01"/>',health:'<path d="M3 12h4l2-6 4 12 2-6h6"/>',inbox:'<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/>',reports:'<path d="M5 3v18M5 4h12l-2 4 2 4H5"/>',send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a3.5 3.5 0 0 1 0 7M22 21c0-3-2-5-4-5.5"/>',analytics:'<path d="M3 20h18M6 16V9M11 16V5M16 16v-5M21 16V8"/>',keys:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/>',content:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>'});
-var GROUPS=[['',['overview']],['g_aud',['analytics','users','inbox','reports','send']],['g_cont',['pipeline','calendar','review','radar','content']],['g_dist',['channels']],['g_sys',['alerts','health','keys','quota','settings']]];
+var GROUPS=[['',['overview']],['g_aud',['analytics','users','inbox','reports','send']],['g_cont',['pipeline','calendar','review','radar','flow','content']],['g_dist',['channels']],['g_sys',['alerts','health','keys','quota','settings']]];
 window.NAVG=GROUPS;
 /* ---- demo + lazy collections ---- */
 var iso=function(d,h){var x=new Date();x.setDate(x.getDate()-d);x.setHours(x.getHours()-h);return x.toISOString()};
