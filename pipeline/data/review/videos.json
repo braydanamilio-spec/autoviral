@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T16:35:33Z",
+ "updated": "2026-12-06T16:52:27Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -684,15 +684,15 @@
    "kind": "long",
    "title": "कारगर प्रॉम्प्ट लिखना: एक ढाँचा और एक परीक्षण",
    "stage": "draft_silent",
-   "script_sha": "1863479e103ebb05",
-   "run_id": "47590829679",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47590829679",
+   "script_sha": "e8ac284a4ff08d47",
+   "run_id": "47672624965",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47672624965",
    "artifact": "long-prompt-writing-hi",
-   "drafted_at": "2026-12-06T01:39:26Z",
-   "updated": "2026-12-06T01:39:26Z",
+   "drafted_at": "2026-12-06T16:52:27Z",
+   "updated": "2026-12-06T16:52:27Z",
    "qc": {
     "pre": {
-     "score": 98.9,
+     "score": 98.4,
      "pass": true,
      "critical": 0
     },
@@ -701,7 +701,7 @@
      "visual": 21.4,
      "pacing": 4.67,
      "run_id": "47672624965",
-     "updated": "2026-12-06T16:35:33Z"
+     "updated": "2026-12-06T16:52:27Z"
     }
    }
   },
@@ -1338,6 +1338,90 @@
     "updated": "2026-12-06T14:38:49Z"
    },
    "updated": "2026-12-06T14:38:49Z"
+  },
+  {
+   "id": "prompt-writing.es",
+   "slug": "prompt-writing",
+   "lang": "es",
+   "kind": "long",
+   "title": "Prompts que funcionan: un esqueleto y una prueba",
+   "stage": "draft_silent",
+   "script_sha": "d59a647c3a504db8",
+   "run_id": "47672610572",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47672610572",
+   "artifact": "long-prompt-writing-es",
+   "drafted_at": "2026-12-06T16:52:27Z",
+   "updated": "2026-12-06T16:52:27Z",
+   "qc": {
+    "pre": {
+     "score": 98.6,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 63.8,
+     "visual": 21.28,
+     "pacing": 7.89,
+     "run_id": "47672610572",
+     "updated": "2026-12-06T16:52:27Z"
+    }
+   }
+  },
+  {
+   "id": "caching.id",
+   "slug": "caching",
+   "lang": "id",
+   "kind": "long",
+   "title": "Prompt caching: bayar lebih murah untuk prompt yang sama (Anthropic, OpenAI, Gemini)",
+   "stage": "draft_silent",
+   "script_sha": "45b6af6cba420369",
+   "run_id": "47672639083",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47672639083",
+   "artifact": "long-caching-id",
+   "drafted_at": "2026-12-06T16:52:27Z",
+   "updated": "2026-12-06T16:52:27Z",
+   "qc": {
+    "pre": {
+     "score": 99.1,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 66.1,
+     "visual": 26.75,
+     "pacing": 7.06,
+     "run_id": "47672639083",
+     "updated": "2026-12-06T16:52:27Z"
+    }
+   }
+  },
+  {
+   "id": "ai-privacy-checklist.ja",
+   "slug": "ai-privacy-checklist",
+   "lang": "ja",
+   "kind": "long",
+   "title": "チャットボットに何を貼る？チャットの行き先と5項目チェックリスト",
+   "stage": "draft_silent",
+   "script_sha": "bd439ad0febccf21",
+   "run_id": "47672653597",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47672653597",
+   "artifact": "long-ai-privacy-checklist-ja",
+   "drafted_at": "2026-12-06T16:52:27Z",
+   "updated": "2026-12-06T16:52:27Z",
+   "qc": {
+    "pre": {
+     "score": 99.5,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 67.5,
+     "visual": 24.83,
+     "pacing": 8.0,
+     "run_id": "47672653597",
+     "updated": "2026-12-06T16:52:27Z"
+    }
+   }
   }
  ]
 }
