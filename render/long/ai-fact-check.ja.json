@@ -1,0 +1,646 @@
+{
+  "outro": {
+    "takeaway": "主張を3つ選び、一次情報を探し、細部まで照合する。",
+    "action": "今日、1つの主張を一次情報で確かめる。",
+    "next": "AIが作る詐欺の見分け方"
+  },
+  "lang": "ja",
+  "tts": "auto",
+  "series": "一歩ずつAI",
+  "ep": "長編13",
+  "title": "AIの答えを5分で確かめる方法",
+  "thumb": {
+    "line1": "AIは自信たっぷり：",
+    "line2": "本当に合ってる？",
+    "badge": "！",
+    "tag": "5分チェック"
+  },
+  "chapters": [
+    {
+      "title": "はじめに",
+      "intro": true,
+      "scenes": [
+        {
+          "v": "title",
+          "say": "AIは自信たっぷりに答えます。でも、本当に合っていますか？自信ありげなことは、証拠ではありません。この動画を見終わるころには、AIの答えを信じる前にやる、5分のチェック手順が身につきます。",
+          "lines": [
+            "AIは自信たっぷり。",
+            "でも合ってる？"
+          ],
+          "tag": "5分チェック",
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+          "beats": [
+            "自信たっぷり",
+            "5分"
+          ]
+        },
+        {
+          "v": "compare",
+          "say": "よくある失敗はこうです。なめらかな答えを読んで、うなずいて、メールや報告書にそのまま貼る。よい習慣は、答えを下書きとして扱い、間違っていたら困る部分だけを確認することです。",
+          "title": "2つの習慣",
+          "left": {
+            "title": "コピペする",
+            "items": [
+              "1回だけ読む",
+              "うなずく",
+              "そのまま貼る"
+            ]
+          },
+          "right": {
+            "title": "下書きとして確認",
+            "items": [
+              "下書きと考える",
+              "重要な主張を選ぶ",
+              "確認してから使う"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "そのまま貼る",
+            "下書き"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "v": "points",
+          "say": "手順は5つ。大事な主張を3つ選ぶ。それぞれの一次情報を探す。名前、日付、数字を照合する。引用とリンクを出させて、開く。そして、知らない出典は横読みする。5分で収まります。あとで実例もお見せします。",
+          "title": "5ステップ",
+          "items": [
+            "主張を3つ選ぶ",
+            "一次情報を探す",
+            "名前・日付・数字を照合",
+            "引用とリンクを開く",
+            "知らない出典は横読み"
+          ],
+          "beats": [
+            "3つ選ぶ",
+            "一次情報",
+            "横読み"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        }
+      ]
+    },
+    {
+      "title": "主張を3つ選ぶ",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "ステップ1、全部を確認するのではなく、大事なところを確認します。自分に聞いてください。この主張が間違っていたら、判断が変わるのはどれか。たいてい3つで、多くてもそれほど増えません。",
+          "tag": "ステップ1：絞る",
+          "text": "間違っていたら判断が変わる主張は？",
+          "beats": [
+            "判断が変わる",
+            "3つ"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "v": "points",
+          "say": "どんな主張を選ぶか。確認できて、間違っていたら困るものです。人や団体の名前。日付。数字や価格。そして、引用や出典。作り話が混ざりやすいところだからです。",
+          "title": "選ぶもの",
+          "items": [
+            "人や団体の名前",
+            "日付と場所",
+            "数字と価格",
+            "引用と出典"
+          ],
+          "beats": [
+            "名前",
+            "引用"
+          ],
+          "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+        }
+      ]
+    },
+    {
+      "title": "一次情報を探す",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "ステップ2、一次情報を探します。その事実が、最初に書き留められた場所のことです。法律の条文、公式のページ、論文、裁判所の命令、あるいは、会社自身のドキュメント。",
+          "tag": "ステップ2：一次情報",
+          "text": "事実が最初に書かれた場所へ行く。",
+          "beats": [
+            "一次情報",
+            "最初に"
+          ],
+          "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+        },
+        {
+          "v": "compare",
+          "say": "一次情報とは、公式のドキュメント、裁判所の命令、元の論文。又聞きは、ブログのまとめ、掲示板の回答、別のAIの返答です。又聞きは、出典へ案内してくれることはあっても、それ自体は証拠になりません。",
+          "title": "一次か、そうでないか",
+          "left": {
+            "title": "一次情報",
+            "items": [
+              "公式ドキュメント",
+              "裁判所の命令",
+              "元の論文"
+            ]
+          },
+          "right": {
+            "title": "又聞き",
+            "items": [
+              "ブログのまとめ",
+              "掲示板の回答",
+              "別のAIの返答"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "一次情報",
+            "又聞き"
+          ],
+          "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+        },
+        {
+          "v": "terminal",
+          "say": "検索のしかたです。答えの中から、正確な一文を取り出し、組織の名前を足して、元のページを開きます。他人のまとめで止まってはいけません。",
+          "title": "こう検索する",
+          "nodes": [
+            "正確な一文",
+            "組織名",
+            "元のページ"
+          ],
+          "caption": "試すのに1分で足りる",
+          "beats": [
+            "正確な一文",
+            "元のページ"
+          ],
+          "term": {
+            "title": "説明用のイメージ",
+            "cwd": "~",
+            "lines": [
+              {
+                "cmd": "\"答えの中の正確な一文\" + 組織名"
+              },
+              {
+                "out": "要約ではなく、元のページを開く"
+              }
+            ]
+          },
+          "src": "https://cor.inquirygroup.org/"
+        },
+        {
+          "v": "flow",
+          "say": "数分探しても一次情報が見つからなければ、自分を納得させないでください。その主張に未確認と印をつけて、外すか、確認できなかったとはっきり伝えます。",
+          "title": "見つからなかったら",
+          "nodes": [
+            "一次情報なし",
+            "未確認と記す",
+            "外すか、そう伝える"
+          ],
+          "caption": "出典がなければ主張もしない",
+          "beats": [
+            "未確認",
+            "確認できなかった"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        }
+      ]
+    },
+    {
+      "title": "名前・日付・数字",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "ステップ3は地味ですが、いちばん役に立ちます。AIが出した名前、日付、数字を、出典と一字一句、見比べます。",
+          "tag": "ステップ3：完全一致",
+          "text": "同じ名前。同じ日付。同じ数字。",
+          "beats": [
+            "名前",
+            "一字一句"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "v": "points",
+          "say": "小さなずれに気をつけてください。近いけれど違う名前。1年ずれた年。少し動いた数字。分が時間になっている単位。すり抜けるのは、いつも小さな間違いです。",
+          "title": "小さなずれに注意",
+          "items": [
+            "近いけれど違う名前",
+            "1年ずれた年",
+            "少し動いた数字",
+            "入れ替わった単位"
+          ],
+          "beats": [
+            "名前",
+            "単位"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "v": "stat",
+          "say": "Anthropicの、ハルシネーションを減らすガイドは、警告で終わっています。これらの方法はハルシネーションを大きく減らすが、なくすことはできない。だから、特に重大な判断では、重要な情報を必ず確かめましょう。",
+          "value": "要確認",
+          "label": "重要な情報は、どんな工夫をしても確かめる",
+          "beats": [
+            "ハルシネーション",
+            "確かめ"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        }
+      ]
+    },
+    {
+      "title": "引用とリンク",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "ステップ4、AIに手伝わせます。主張ごとに、正確な引用と、根拠のリンクを出させます。Anthropicのガイドは、モデルに主張ごとの裏づけとなる引用を探させ、裏づけられない主張は取り下げさせることを勧めています。",
+          "tag": "ステップ4：引用とリンク",
+          "text": "正確な一文と、リンクを出して。",
+          "beats": [
+            "引用",
+            "取り下げ"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "v": "terminal",
+          "say": "コピーして使えるプロンプトです。主張ごとに、正確な引用とリンクを出す。見つからなければ、そう言って、取り下げる。そして、自信がないところは、自信がないと言ってよい、と許可を出します。",
+          "title": "コピーして使うプロンプト",
+          "nodes": [
+            "主張ごとに引用",
+            "リンクを添える",
+            "自信がなければ言う"
+          ],
+          "caption": "そのまま使える",
+          "beats": [
+            "正確な引用",
+            "取り下げる",
+            "自信がない"
+          ],
+          "term": {
+            "title": "説明用のイメージ",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "主張ごとに、正確な引用とリンクを出して。"
+              },
+              {
+                "out": "見つからなければ、そう言って取り下げて。"
+              },
+              {
+                "out": "自信がないところは、自信がないと言って。"
+              }
+            ]
+          },
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "v": "quote",
+          "say": "ただし、落とし穴があります。引用もリンクも、開くまでは、ただの言葉です。リンクは全部クリックし、ページの中で引用を検索しましょう。ページに書かれていなければ、その主張は不合格です。",
+          "tag": "開いて確かめる",
+          "text": "リンクは手がかり。証拠ではない。開こう。",
+          "beats": [
+            "クリック",
+            "不合格"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "v": "stat",
+          "say": "これは理論ではありません。2023年6月、ニューヨークの連邦裁判所が、実在しない裁判所の判断を引用した書面を出した2人の弁護士と、その法律事務所に、5000ドルの罰金を命じました。命令の日付は、2023年6月22日です。",
+          "value": "5,000ドル",
+          "label": "AIが作った偽の判例を提出した罰金",
+          "beats": [
+            "2023年6月",
+            "5000ドル"
+          ],
+          "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+        },
+        {
+          "v": "quote",
+          "say": "その弁護士は、Varghese事件は実在するのか、チャットボットに聞きました。答えは、はい、でした。命令には、チャットボットが、その判例は実在し、法律データベースで見つかると答えた、とあります。見つかりませんでした。",
+          "tag": "弁護士が聞いたこと",
+          "text": "Varghese事件は実在しますか？",
+          "beats": [
+            "実在",
+            "見つかりませんでした"
+          ],
+          "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+        },
+        {
+          "v": "flow",
+          "say": "ここから学べること。同じAIに合っているかと聞き直すのは、確認ではありません。判例は実在すると答えましたが、その答えは、出典ではないのです。",
+          "title": "聞き直しが通用しない理由",
+          "nodes": [
+            "同じAIに聞く",
+            "「実在する」と答える",
+            "証拠ではない"
+          ],
+          "caption": "AIの「はい」は出典ではない",
+          "beats": [
+            "聞き直す",
+            "出典"
+          ],
+          "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+        },
+        {
+          "v": "quote",
+          "say": "裁判官は公平でした。信頼できる人工知能ツールの助けを借りること自体には、何ら不適切な点はない、と書いています。ただし、弁護士には、書面が正確であることを確かめる門番の役割があります。自分の仕事では、あなたが門番です。",
+          "tag": "裁判所の言葉",
+          "text": "信頼できるAIツールを使うこと自体は問題ない。",
+          "beats": [
+            "不適切",
+            "門番"
+          ],
+          "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+        }
+      ]
+    },
+    {
+      "title": "横読みする",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "ステップ5は、知らない出典のためのものです。そのページを、もっと深く読んではいけません。離れましょう。新しいタブを開いて、運営しているのは誰かについて、ほかの人が何と言っているかを調べます。これを、横読みと呼びます。",
+          "tag": "ステップ5：横読み",
+          "text": "ページを離れて、新しいタブを開く。",
+          "beats": [
+            "離れ",
+            "横読み"
+          ],
+          "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
+        },
+        {
+          "v": "stat",
+          "say": "スタンフォードの研究者たちは、プロのファクトチェッカーと、歴史学者、大学生を比べました。ファクトチェッカーは、はるかにだまされにくく、それは横読みをしていたからです。ほかの人たちは、ページそのものを、より深く読んでいました。",
+          "value": "横読み",
+          "label": "ファクトチェッカーは横に読み、歴史学者は1ページを深く読んだ",
+          "beats": [
+            "ファクトチェッカー",
+            "横読み"
+          ],
+          "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
+        },
+        {
+          "v": "points",
+          "say": "スタンフォードのCivic Online Reasoningのカリキュラムは、3つの質問にまとめています。この情報の背後にいるのは誰か。根拠は何か。そして、ほかの情報源は何と言っているか。",
+          "title": "3つの質問",
+          "items": [
+            "誰が出している？",
+            "根拠は何？",
+            "ほかは何と言っている？"
+          ],
+          "beats": [
+            "誰",
+            "根拠"
+          ],
+          "src": "https://cor.inquirygroup.org/"
+        },
+        {
+          "v": "stat",
+          "say": "短期間で身につくのでしょうか。約500人の学生によるランダム化実験で、50分の授業を6回受けたあと、怪しいウェブサイトを見抜く確率が2倍になりました。",
+          "value": "2倍",
+          "label": "50分の授業6回で、怪しいサイトを見抜く力が2倍に",
+          "beats": [
+            "500人",
+            "2倍"
+          ],
+          "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
+        },
+        {
+          "v": "compare",
+          "say": "良い知らせと、正直な限界です。カリキュラムは無料で、6回の授業で効果が出ました。ただし、学生が取れた点数は、満点のまだ半分で、調べたのはウェブサイトで、AIの答えではありません。",
+          "title": "良い知らせと、正直な限界",
+          "left": {
+            "title": "良い知らせ",
+            "items": [
+              "2倍上手に",
+              "授業はたった6回",
+              "カリキュラムは無料"
+            ]
+          },
+          "right": {
+            "title": "限界",
+            "items": [
+              "点数は半分止まり",
+              "対象はウェブサイト",
+              "AIの答えではない"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "無料",
+            "半分"
+          ],
+          "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
+        },
+        {
+          "v": "flow",
+          "say": "AIに当てはめるとこうなります。答えに、知らない出典が出てきた。新しいタブを開く。運営しているのは誰か、同じことを言っているのは誰かを見る。主張だけでなく、出典を確かめます。",
+          "title": "AIに当てはめる",
+          "nodes": [
+            "答えに知らない出典",
+            "新しいタブを開く",
+            "誰が運営？誰が同意？"
+          ],
+          "caption": "主張だけでなく、出典も確かめる",
+          "beats": [
+            "新しいタブ",
+            "出典"
+          ],
+          "src": "https://cor.inquirygroup.org/"
+        }
+      ]
+    },
+    {
+      "title": "深掘り",
+      "scenes": [
+        {
+          "v": "title",
+          "say": "ここで、実際に手順を回してみましょう。AIが、スタンフォードの研究で、1回の授業のあと、偽サイトを見抜く力が10倍になった、と答えたとします。この文は、この例のために作った、作り話です。手順を当てはめます。",
+          "lines": [
+            "実際に確認",
+            "してみよう"
+          ],
+          "tag": "作り話の答え",
+          "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+          "layer": "expert",
+          "beats": [
+            "作り話",
+            "手順"
+          ]
+        },
+        {
+          "v": "points",
+          "say": "ステップ1、主張を選びます。誰が研究したのか。どれだけ良くなったのか。何回の授業のあとか。3つとも、確認できます。",
+          "title": "3つの主張",
+          "items": [
+            "スタンフォードが実施",
+            "10倍良くなった",
+            "1回の授業のあと"
+          ],
+          "beats": [
+            "誰が",
+            "何回"
+          ],
+          "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+          "layer": "expert"
+        },
+        {
+          "v": "compare",
+          "say": "スタンフォードのページには、50分の授業が6回、約500人の学生、そして、2倍の確率、とあります。つまり、作り話の主張は、数字と授業の回数で食い違います。3つのうち2つが間違い、1つが正しい、という結果です。",
+          "title": "AIの答えと出典",
+          "left": {
+            "title": "AIの答え（作り話）",
+            "items": [
+              "10倍",
+              "1回の授業",
+              "人数は不明"
+            ]
+          },
+          "right": {
+            "title": "出典の記述",
+            "items": [
+              "2倍の確率",
+              "6回、各50分",
+              "約500人"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "2倍",
+            "食い違"
+          ],
+          "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+          "layer": "expert"
+        },
+        {
+          "v": "stat",
+          "say": "そのページには、正直な限界も書かれています。授業のあとでも、学生が取れたのは、満点の半分だけでした。よい答えは、この但し書きを残します。弱い答えは、落とします。",
+          "value": "半分",
+          "label": "授業のあとも、満点の半分",
+          "beats": [
+            "半分",
+            "但し書き"
+          ],
+          "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+          "layer": "expert"
+        },
+        {
+          "v": "flow",
+          "say": "Anthropicのガイドから、もう1つの工夫。同じプロンプトを何回か実行して、比べます。名前や数字が答えごとに違うなら、そこは怪しいと考えます。ただし、答えが一致しても、それだけでは、真実の証明にはなりません。",
+          "title": "何回か試す",
+          "nodes": [
+            "3回聞く",
+            "答えを比べる",
+            "違う所は疑う"
+          ],
+          "caption": "食い違いは警告",
+          "beats": [
+            "何回か",
+            "怪しい"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+          "layer": "expert"
+        },
+        {
+          "v": "points",
+          "say": "正直な限界です。意見や予測には、確かめる出典がありません。価格のように変わる事実は、出典の日付が必要です。そして、健康、法律、お金の重大な判断は、資格のある専門家にも聞いてください。",
+          "title": "これでは足りないとき",
+          "items": [
+            "意見：確かめる対象がない",
+            "価格は変わる：日付を見る",
+            "重大な判断：専門家にも聞く"
+          ],
+          "beats": [
+            "意見",
+            "専門家"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+          "layer": "expert"
+        }
+      ]
+    },
+    {
+      "title": "まとめ",
+      "scenes": [
+        {
+          "v": "points",
+          "say": "まとめます。大事な主張を3つ選ぶ。一次情報を探す。名前、日付、数字を照合する。引用とリンクを出させて、開く。知らない出典は、横読みする。",
+          "title": "まとめ",
+          "items": [
+            "主張を3つ選ぶ",
+            "一次情報を探す",
+            "名前・日付・数字を照合",
+            "引用とリンクを開く",
+            "知らない出典は横読み"
+          ],
+          "beats": [
+            "3つ",
+            "横読み"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "v": "flow",
+          "say": "時間の配分の目安です。これは私たちの経験則で、研究ではありません。主張を選ぶのに1分。出典を探すのに2分。照合して、リンクを開くのに2分です。",
+          "title": "5分の使い方（目安）",
+          "nodes": [
+            "1分：3つ選ぶ",
+            "2分：出典を探す",
+            "2分：照合とリンク"
+          ],
+          "caption": "私たちの目安。調整してください",
+          "beats": [
+            "1分",
+            "2分"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "v": "points",
+          "say": "さて、あなたのAIは合っていましたか。これからは、5分で確かめられます。今日、試してください。最後にもらったAIの答えを開き、主張を3つ選んで、1つを一次情報と照らし合わせましょう。",
+          "title": "今すぐ試そう",
+          "items": [
+            "最近のAIの答えを開く",
+            "主張を3つ選ぶ",
+            "一次情報を1つ探す",
+            "食い違えば直す"
+          ],
+          "beats": [
+            "5分",
+            "一次情報"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        }
+      ]
+    }
+  ],
+  "format": "mistakes",
+  "value_types": [
+    "decision_framework",
+    "checklist",
+    "comparison_table",
+    "pitfalls",
+    "calculation"
+  ],
+  "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。作り話や仮定の例はイメージです。",
+  "sources": [
+    {
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "verified": "2026-12-06",
+      "claim": "Reduce-hallucinations guide: allow I don't know, direct quotes, retract unsupported claims, run several times and compare, still validate critical information"
+    },
+    {
+      "url": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+      "verified": "2026-12-06",
+      "claim": "Randomized experiment with about 500 students, six 50-minute lessons, twice as likely to spot questionable sites, still half the possible points; fact checkers vs historians and undergraduates; lateral reading"
+    },
+    {
+      "url": "https://cor.inquirygroup.org/",
+      "verified": "2026-12-06",
+      "claim": "Civic Online Reasoning is free; three questions: who is behind it, what is the evidence, what do other sources say"
+    },
+    {
+      "url": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+      "verified": "2026-12-06",
+      "claim": "Mata v. Avianca opinion of June 22, 2023: lawyer asked a chatbot whether a case was real, it said yes; $5,000 penalty; nothing improper in using a reliable AI tool but lawyers must ensure accuracy"
+    }
+  ],
+  "native_review": false
+}

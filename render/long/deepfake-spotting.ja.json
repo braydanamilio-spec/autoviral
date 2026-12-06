@@ -1,0 +1,640 @@
+{
+  "outro": {
+    "takeaway": "出どころをたどり、画像を検索し、ラベルを確認する。",
+    "action": "動画を共有する前に、10分待つ。",
+    "next": "プロンプトの書き方"
+  },
+  "lang": "ja",
+  "tts": "auto",
+  "series": "一歩ずつAI",
+  "ep": "長編12",
+  "title": "偽の画像・動画の見分け方：まず出どころ、ピクセルは最後",
+  "thumb": {
+    "line1": "共有する前に：",
+    "line2": "本物？",
+    "badge": "？",
+    "tag": "出どころ＋ラベル"
+  },
+  "chapters": [
+    {
+      "title": "はじめに",
+      "intro": true,
+      "scenes": [
+        {
+          "v": "title",
+          "say": "話題のあの動画、本物に見えます。でも、最初に投稿したのは誰でしょう？共有する前にできる、落ち着いた4つの質問があります。この動画の終わりには、2分ほどでできる手順が身につきます。",
+          "lines": [
+            "その動画、",
+            "最初に投稿したのは誰？"
+          ],
+          "tag": "本物？",
+          "src": "https://support.google.com/websearch/answer/14177408",
+          "beats": [
+            "最初に投稿",
+            "4つの質問"
+          ]
+        },
+        {
+          "v": "compare",
+          "say": "よくある失敗はこうです。画面をにらんで、不自然な指を探して、結局そのまま共有してしまう。安全な習慣は、別のところから始めます。出どころを探し、画像を検索して、それから判断する。",
+          "title": "2つの習慣",
+          "left": {
+            "title": "危ない習慣",
+            "items": [
+              "ピクセルで判断",
+              "すぐ共有",
+              "キャプションを信じる"
+            ]
+          },
+          "right": {
+            "title": "安全な習慣",
+            "items": [
+              "出どころを探す",
+              "画像を検索",
+              "一呼吸おいて共有"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "不自然な指",
+            "出どころ"
+          ],
+          "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+        },
+        {
+          "v": "points",
+          "say": "使うのは、4つの質問です。どこから来たのか。もっと古いコピーはあるか。出どころを示すラベルはついているか。そして、共有する前に待てないか。どれにも、今日試せる小さな例があります。",
+          "title": "4つの質問",
+          "items": [
+            "どこから来た？",
+            "古いコピーはある？",
+            "出どころのラベルは？",
+            "共有を待てる？"
+          ],
+          "beats": [
+            "どこから",
+            "古いコピー",
+            "ラベル"
+          ],
+          "src": "https://support.google.com/websearch/answer/14177408"
+        }
+      ]
+    },
+    {
+      "title": "出どころと背景",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "質問1、最初に投稿したのは誰で、どこか。ピクセルを1つも見る前に、その動画を、見つかる中で一番早いアカウントと、一番早いページまで、たどってください。",
+          "tag": "質問1：出どころ",
+          "text": "最初に、どこの誰が投稿した？",
+          "beats": [
+            "最初に",
+            "たどって"
+          ],
+          "src": "https://support.google.com/websearch/answer/14177408"
+        },
+        {
+          "v": "flow",
+          "say": "1歩ずつ、さかのぼります。まず、自分が見た投稿。次に、それを共有したアカウント。そして、同じ動画の、もっと前の投稿を探します。どの段階も、特別な道具ではなく、ふつうのクリックで、疑問が絞られていきます。",
+          "title": "出どころをたどる",
+          "nodes": [
+            "見かけた投稿",
+            "投稿したアカウント",
+            "もっと前の投稿"
+          ],
+          "caption": "1歩ずつさかのぼる",
+          "beats": [
+            "さかのぼ",
+            "もっと前"
+          ],
+          "src": "https://support.google.com/websearch/answer/14177408"
+        },
+        {
+          "v": "points",
+          "say": "どんな動画にも、基本の3つの質問をします。誰が撮ったのか。いつ撮ったのか。そして、正確にどこなのか。キャプションが答えられないなら、それは事実ではなく、主張です。探し続けましょう。",
+          "title": "誰が・いつ・どこで",
+          "items": [
+            "誰が撮った？",
+            "いつ撮った？",
+            "正確にどこ？",
+            "ほかの情報源も一致？"
+          ],
+          "beats": [
+            "誰が撮った",
+            "主張"
+          ],
+          "src": "https://support.google.com/websearch/answer/14177408"
+        },
+        {
+          "v": "terminal",
+          "say": "架空の例です。ある動画が、今日の冠水した道路だと主張しています。古いコピーを探すと、同じ映像が、去年投稿されていました。キャプションが間違っていて、ピクセルは関係なかったのです。",
+          "title": "架空の例",
+          "nodes": [
+            "主張を読む",
+            "古いコピーを探す",
+            "日付を比べる"
+          ],
+          "caption": "仮定の例。実際の動画ではない",
+          "beats": [
+            "去年",
+            "キャプション"
+          ],
+          "term": {
+            "title": "説明用のイメージ",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "主張：冠水した道路、今日撮影"
+              },
+              {
+                "out": "発見：同じ動画が去年に投稿されていた"
+              },
+              {
+                "out": "結論：古い動画、日付が違う"
+              }
+            ]
+          },
+          "src": "https://support.google.com/websearch/answer/14177408"
+        },
+        {
+          "v": "compare",
+          "say": "キャプションは、動画に付いた言葉にすぎません。キャプションが言うことと、実際に確かめられることを、並べてみましょう。日付、場所、原因は、主張です。古いコピー、別の角度、撮った人は、証拠です。",
+          "title": "キャプションか、証拠か",
+          "left": {
+            "title": "キャプションの内容",
+            "items": [
+              "日付",
+              "場所",
+              "原因"
+            ]
+          },
+          "right": {
+            "title": "自分で確かめられること",
+            "items": [
+              "古いコピー",
+              "別の角度の映像",
+              "撮影した人"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "キャプション",
+            "証拠"
+          ],
+          "src": "https://support.google.com/websearch/answer/14177408"
+        }
+      ]
+    },
+    {
+      "title": "画像を検索する",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "質問2、この画像を、ほかの場所で見つけられるか。まわりの言葉ではなく、画像そのもので検索します。FBIも、逆画像検索の利用を検討するよう勧めています。",
+          "tag": "質問2：コピーを探す",
+          "text": "画像そのもので検索する。",
+          "beats": [
+            "画像そのもの",
+            "FBI"
+          ],
+          "src": "https://www.ic3.gov/PSA/2023/PSA230605"
+        },
+        {
+          "v": "flow",
+          "say": "Googleのヘルプページには、パソコンでの簡単な入り口が載っています。ファイルをアップロードする。画像を検索ボックスにドラッグする。または、画像のアドレスを貼り付ける。どれも、同じ種類の結果の一覧につながります。",
+          "title": "画像で検索",
+          "nodes": [
+            "ファイルをアップ",
+            "ドラッグする",
+            "リンクを貼る"
+          ],
+          "caption": "パソコンでの3つの入り口",
+          "beats": [
+            "アップロード",
+            "ドラッグ"
+          ],
+          "src": "https://support.google.com/websearch/answer/1325808"
+        },
+        {
+          "v": "terminal",
+          "say": "結果を読むのは、ちょっとした探偵仕事です。一番古いページを探す。あとのページが、同じキャプションをコピーしていないか見る。一番古いページが、主張より古ければ、その主張は最初ではありません。",
+          "title": "結果を読む",
+          "nodes": [
+            "最古を探す",
+            "キャプションを比べる",
+            "主張を判断"
+          ],
+          "caption": "仮定の例。実際の検索ではない",
+          "beats": [
+            "一番古い",
+            "コピー"
+          ],
+          "term": {
+            "title": "説明用のイメージ",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "最も古いページ：主張より前の日付"
+              },
+              {
+                "out": "あとのページ：同じキャプションをコピー"
+              },
+              {
+                "out": "この動画：元のものではない"
+              }
+            ]
+          },
+          "src": "https://support.google.com/websearch/answer/1325808"
+        },
+        {
+          "v": "compare",
+          "say": "Googleには、「この画像について」もあります。Googleが最初にその画像を見た時期や、初期の使われ方、ほかのサイトでの使われ方が、わかることがあります。一部の地域でしか使えないので、パネルが出なくても、ふつうのことです。",
+          "title": "2つの助っ人",
+          "left": {
+            "title": "画像検索",
+            "items": [
+              "画像のあるページ",
+              "似た画像",
+              "見た目が近いもの"
+            ]
+          },
+          "right": {
+            "title": "この画像について",
+            "items": [
+              "最初に見た日付",
+              "初期の使われ方",
+              "作られ方"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "この画像について",
+            "一部の地域"
+          ],
+          "src": "https://support.google.com/websearch/answer/14177408"
+        }
+      ]
+    },
+    {
+      "title": "ラベルと出どころの記録",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "質問3、そのファイルに、出どころを示すラベルはついているか。画像や動画には、C2PAという標準の、Content Credentialsがついていることがあります。ファイルがどこで始まり、何が起きたかの記録です。",
+          "tag": "質問3：ラベル",
+          "text": "Content Credentialsはついている？",
+          "beats": [
+            "ラベル",
+            "C2PA"
+          ],
+          "src": "https://c2pa.org/"
+        },
+        {
+          "v": "stat",
+          "say": "C2PAのサイトは、Content Credentialsを、デジタルコンテンツの栄養成分表示のようなものと説明しています。栄養成分表示は、食べ物がおいしいかは教えてくれません。中身を教えてくれるので、自分で判断できるのです。",
+          "value": "ラベル",
+          "label": "C2PAは、Content Credentialsを栄養成分表示にたとえている",
+          "beats": [
+            "栄養成分表示",
+            "中身"
+          ],
+          "src": "https://c2pa.org/"
+        },
+        {
+          "v": "flow",
+          "say": "C2PAは、デジタルコンテンツの出どころと編集を確かめるための、オープンな標準だと説明しています。だから、ラベルは、ファイルがどこで始まり、どんな編集が続き、その記録が今も無傷かを、示せます。",
+          "title": "ラベルが記録すること",
+          "nodes": [
+            "どこで始まったか",
+            "どんな編集があったか",
+            "記録は無傷か"
+          ],
+          "caption": "出どころ、編集、完全性",
+          "beats": [
+            "オープン",
+            "無傷"
+          ],
+          "src": "https://c2pa.org/"
+        },
+        {
+          "v": "points",
+          "say": "確認の仕方です。公式のC2PAのサイトから始めます。Content Credentialsを読めるツールを使います。表示される履歴を読み、記録が無傷だと書かれているかを見ます。何も表示されなくても、それで終わりではありません。",
+          "title": "ラベルの確認方法",
+          "items": [
+            "公式のC2PAサイトから",
+            "Credentialsを読むツール",
+            "表示される履歴を読む",
+            "記録が無傷か確認"
+          ],
+          "beats": [
+            "公式",
+            "履歴"
+          ],
+          "src": "https://c2pa.org/"
+        },
+        {
+          "v": "compare",
+          "say": "有効なラベルが示すものを、はっきりさせましょう。C2PAの解説書によると、検証は、記録の形式が正しいこと、改ざんされていないこと、既知の署名者によることを確かめます。内容が真実かどうかの価値判断はしません。",
+          "title": "確認できること",
+          "left": {
+            "title": "有効なラベルが示す",
+            "items": [
+              "形式の正しい記録",
+              "改ざんなし",
+              "既知の署名者"
+            ]
+          },
+          "right": {
+            "title": "わからないこと",
+            "items": [
+              "主張が真実か",
+              "キャプションに合うか",
+              "偽情報の解決"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "検証",
+            "価値判断"
+          ],
+          "src": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf"
+        }
+      ]
+    },
+    {
+      "title": "深掘り",
+      "scenes": [
+        {
+          "v": "stat",
+          "say": "ここで、いちばん大事な限界です。C2PAのよくある質問によると、資格情報は、ふつうファイルに埋め込まれますが、切り離せます。メタデータは、うっかりでも、わざとでも、消せてしまいます。",
+          "value": "切り離し",
+          "label": "資格情報は、偶然でも意図的でも取り除かれうる",
+          "beats": [
+            "切り離",
+            "メタデータ"
+          ],
+          "src": "https://c2pa.org/faq",
+          "layer": "expert"
+        },
+        {
+          "v": "quote",
+          "say": "では、ラベルがないとは、どういう意味でしょう。そのよくある質問の、私たちの読み方では、ほとんど意味がありません。ラベルのないファイルが、偽物だと証明されたわけでも、本物だと証明されたわけでもない。ただ、ラベルがないだけです。",
+          "tag": "私たちの解釈",
+          "text": "ラベルがなくても、何も証明されない。",
+          "beats": [
+            "ほとんど意味",
+            "ラベルがない"
+          ],
+          "src": "https://c2pa.org/faq",
+          "layer": "expert"
+        },
+        {
+          "v": "flow",
+          "say": "よくある質問には、取り戻す方法も書かれています。見えない透かしやフィンガープリントのようなソフトバインディングは、除去された資格情報を再発見する助けになります。回復は役に立ちますが、当てにしすぎてはいけません。",
+          "title": "消えたラベルを取り戻す",
+          "nodes": [
+            "資格情報が除去",
+            "透かしや指紋",
+            "記録が見つかる"
+          ],
+          "caption": "回復は助けになるが、毎回ではない",
+          "beats": [
+            "ソフトバインディング",
+            "当てにしすぎ"
+          ],
+          "src": "https://c2pa.org/faq",
+          "layer": "expert"
+        },
+        {
+          "v": "quote",
+          "say": "Google自身のヘルプページにも、注意書きがあります。クレジットや出典の種類の情報は、画像の生成や編集のツールで変更できる。だから、「この画像について」の中のラベルでも、もう1つ別の情報源で確かめる価値があります。",
+          "tag": "「この画像について」のヘルプ",
+          "text": "メタデータは、編集ツールで変更できる。",
+          "beats": [
+            "変更できる",
+            "別の情報源"
+          ],
+          "src": "https://support.google.com/websearch/answer/14177408",
+          "layer": "expert"
+        },
+        {
+          "v": "points",
+          "say": "顔はどうでしょう。MITのDetect Fakesのプロジェクトは、チェック点を挙げています。まばたきは自然か。眼鏡の反射は正しく動くか。唇は言葉に合っているか。目の周りの影は、ありえる形か。",
+          "title": "MITの顔のチェック点",
+          "items": [
+            "まばたきは自然？",
+            "眼鏡の反射は正しく動く？",
+            "口の動きは言葉と合う？",
+            "目の周りの影は自然？"
+          ],
+          "beats": [
+            "まばたき",
+            "唇"
+          ],
+          "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+          "layer": "expert"
+        },
+        {
+          "v": "quote",
+          "say": "ただし、同じページは、限界をはっきり述べています。偽物を見分ける、決定的な1つの印はなく、高品質のディープフェイクは、見分けるのが簡単ではない。チェック点は、ヒントであって、テストではありません。",
+          "tag": "MITの限界",
+          "text": "決定的な1つの印はない。",
+          "beats": [
+            "決定的",
+            "ヒント"
+          ],
+          "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+          "layer": "expert"
+        },
+        {
+          "v": "stat",
+          "say": "正直なまとめです。この動画のどのツールも、確実ではありません。それぞれが、ヒントや、手がかりや、記録を与えます。C2PAの解説書自身も、その標準だけでは偽情報は解決しない、と述べています。",
+          "value": "ヒント",
+          "label": "確実なツールはない。組み合わせて使う",
+          "beats": [
+            "確実",
+            "解説書"
+          ],
+          "src": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf",
+          "layer": "expert"
+        }
+      ]
+    },
+    {
+      "title": "共有の前に待つ",
+      "scenes": [
+        {
+          "v": "stat",
+          "say": "質問4、これは待てないか。速さは、偽物が広まる助けになります。強い感情を呼ぶ動画こそ、確認の間、10分、止めておく動画です。10分は、私たち自身の提案で、決まりではありません。",
+          "value": "10分",
+          "label": "私たちの提案する待ち時間（仮定。決まりではない）",
+          "beats": [
+            "待てない",
+            "10分"
+          ],
+          "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+        },
+        {
+          "v": "flow",
+          "say": "全体の手順は、2分ほどです。出どころをたどる。画像を検索する。ラベルを確認する。そして、気分ではなく、3つの手がかりを前にして、判断します。落ち着いた確認は、すばやい反応に勝ります。",
+          "title": "2分の手順",
+          "nodes": [
+            "出どころをたどる",
+            "画像を検索する",
+            "ラベルを確認する"
+          ],
+          "caption": "それから判断",
+          "beats": [
+            "2分",
+            "3つの手がかり"
+          ],
+          "src": "https://support.google.com/websearch/answer/14177408"
+        },
+        {
+          "v": "compare",
+          "say": "いつ共有して、いつ保留するか。出どころが明確で、古いコピーが一致するなら、共有してよい。出どころがない、古いコピーが出てきた、キャプションしか根拠がない、のなら、保留にします。",
+          "title": "共有か、保留か",
+          "left": {
+            "title": "共有してよいとき",
+            "items": [
+              "出どころが明確",
+              "古いコピーが一致",
+              "ラベルが確認できた"
+            ]
+          },
+          "right": {
+            "title": "保留にするとき",
+            "items": [
+              "出どころがない",
+              "古いコピーが出てきた",
+              "根拠がキャプションだけ"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "共有",
+            "保留"
+          ],
+          "src": "https://support.google.com/websearch/answer/14177408"
+        },
+        {
+          "v": "points",
+          "say": "共有するか、黙るか、の二択ではありません。元のリンクを頼む。その話題に詳しい友人に、個別に送る。まだ確認できていない、と伝える。誰かを傷つけるおそれがあるなら、通報する。",
+          "title": "共有の代わりに",
+          "items": [
+            "元のリンクを頼む",
+            "詳しい友人にこっそり聞く",
+            "未確認だと伝える",
+            "害があれば通報"
+          ],
+          "beats": [
+            "元のリンク",
+            "通報"
+          ],
+          "src": "https://www.ic3.gov/PSA/2023/PSA230605"
+        }
+      ]
+    },
+    {
+      "title": "まとめ",
+      "scenes": [
+        {
+          "v": "points",
+          "say": "まとめます。ピクセルを見る前に、出どころをたどる。画像そのもので検索する。出どころのラベルを探すが、ラベルがなくても、ほとんど何も証明されないと知っておく。そして、共有する前に待つ。",
+          "title": "まとめ",
+          "items": [
+            "まず出どころ",
+            "画像で検索",
+            "ラベルを確認",
+            "共有の前に待つ"
+          ],
+          "beats": [
+            "出どころ",
+            "待つ"
+          ],
+          "src": "https://support.google.com/websearch/answer/14177408"
+        },
+        {
+          "v": "flow",
+          "say": "順番を覚えましょう。順番がコツだからです。まず背景、次に画像検索、次にラベル、見た目の手がかりは最後。ピクセルは一番弱い手がかりなので、最後に回します。",
+          "title": "使う順番",
+          "nodes": [
+            "背景と出どころ",
+            "画像検索とラベル",
+            "見た目は最後"
+          ],
+          "caption": "弱い手がかりは最後",
+          "beats": [
+            "順番",
+            "最後"
+          ],
+          "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+        },
+        {
+          "v": "points",
+          "say": "では、あの動画を最初に投稿したのは誰でしょう。今は、調べられます。特別な技能は要りません。今日、試してください。見かけた動画を1つ選び、画像で検索して、一番古いコピーを探し、共有する前に待ちましょう。",
+          "title": "今すぐ試そう",
+          "items": [
+            "見かけた動画を1つ選ぶ",
+            "画像で検索する",
+            "最も古いコピーを探す",
+            "共有の前に待つ"
+          ],
+          "beats": [
+            "最初に投稿",
+            "一番古い"
+          ],
+          "src": "https://support.google.com/websearch/answer/1325808"
+        }
+      ]
+    }
+  ],
+  "format": "myth_vs_fact",
+  "value_types": [
+    "calculation",
+    "runnable_code",
+    "pitfalls",
+    "comparison_table",
+    "decision_framework"
+  ],
+  "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の例と数値はイメージです。",
+  "sources": [
+    {
+      "url": "https://support.google.com/websearch/answer/14177408",
+      "verified": "2026-12-06",
+      "claim": "About this image: first seen, early uses, how made or edited, metadata can be modified, only some regions"
+    },
+    {
+      "url": "https://support.google.com/websearch/answer/1325808",
+      "verified": "2026-12-06",
+      "claim": "Search by image: upload, drag, paste a link, right-click in Chrome; results show sites hosting the same or similar image"
+    },
+    {
+      "url": "https://c2pa.org/",
+      "verified": "2026-12-06",
+      "claim": "C2PA: open standard for origin and edits, Content Credentials like a nutrition label"
+    },
+    {
+      "url": "https://c2pa.org/faq",
+      "verified": "2026-12-06",
+      "claim": "C2PA FAQ: credentials can be separated, soft bindings can recover them, any modification breaks the link, no attribution to people in core spec"
+    },
+    {
+      "url": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf",
+      "verified": "2026-12-06",
+      "claim": "C2PA explainer: checks well-formed, untampered, trusted signer; no value judgments; not a cure-all for misinformation"
+    },
+    {
+      "url": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+      "verified": "2026-12-06",
+      "claim": "MIT Media Lab Detect Fakes: no single tell-tale sign, eight cues, high-quality fakes not easy to discern"
+    },
+    {
+      "url": "https://www.ic3.gov/PSA/2023/PSA230605",
+      "verified": "2026-12-06",
+      "claim": "FBI PSA: consider using reverse image search engines"
+    }
+  ],
+  "native_review": false
+}

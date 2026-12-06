@@ -1,0 +1,748 @@
+{
+  "outro": {
+    "takeaway": "6つの要素を書き、1回に1か所だけ変える。",
+    "action": "6行を書き、1か所だけ変えて、比べる。",
+    "next": "プロンプトの書き方"
+  },
+  "lang": "ja",
+  "tts": "auto",
+  "series": "一歩ずつAI",
+  "ep": "長編12",
+  "title": "AI画像プロンプトのコツ：変えるのは1か所ずつ",
+  "thumb": {
+    "line1": "AI画像プロンプト：",
+    "line2": "画像がぐちゃぐちゃ？",
+    "badge": "！",
+    "tag": "1か所ずつ変える"
+  },
+  "chapters": [
+    {
+      "title": "はじめに",
+      "intro": true,
+      "scenes": [
+        {
+          "v": "title",
+          "say": "AIの画像が、ぐちゃぐちゃになるのはなぜでしょう？6つの要素と、1回に1か所だけ変える方法で、直せます。最後まで見れば、自分でできるようになります。",
+          "lines": [
+            "画像が",
+            "ぐちゃぐちゃ？"
+          ],
+          "tag": "AI画像プロンプト",
+          "src": "https://aistudio.google.com/docs/image-generation",
+          "beats": [
+            "ぐちゃぐちゃ",
+            "6つ"
+          ]
+        },
+        {
+          "v": "compare",
+          "say": "よくある原因はこれです。曖昧なプロンプトは、すべての選択をツールに任せてしまいます。具体的なプロンプトは、主役、場所、光を書くので、結果を自分でコントロールできます。",
+          "title": "2つのプロンプト",
+          "left": {
+            "title": "曖昧なプロンプト",
+            "items": [
+              "短い一言だけ",
+              "全部ツール任せ",
+              "直しにくい"
+            ]
+          },
+          "right": {
+            "title": "具体的なプロンプト",
+            "items": [
+              "主役を書く",
+              "場所と光を書く",
+              "調整しやすい"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "曖昧",
+            "具体的"
+          ],
+          "src": "https://aistudio.google.com/docs/image-generation"
+        },
+        {
+          "v": "points",
+          "say": "ここでは6つの要素を使います。主役、場所、スタイル、光、構図、そして避けたいこと。そのうえで、1回に1か所だけ変えるので、各要素が何をするのか、はっきり見えます。要素ごとに、短い例があります。",
+          "title": "プロンプトの6要素",
+          "items": [
+            "主役",
+            "場所",
+            "スタイル",
+            "光",
+            "構図と避けたいこと"
+          ],
+          "beats": [
+            "主役",
+            "構図",
+            "1か所"
+          ],
+          "src": "https://aistudio.google.com/docs/image-generation"
+        }
+      ]
+    },
+    {
+      "title": "主役と場所",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "要素1は、主役です。それが何なのか、具体的な特徴と一緒に書きます。この動画の例は、架空のものです。注ぎ口が欠けた、赤いティーポット。人ではなく、ただのティーポットです。",
+          "tag": "要素1：主役",
+          "text": "注ぎ口が欠けた、赤いティーポット。",
+          "beats": [
+            "主役",
+            "ティーポット"
+          ],
+          "src": "https://aistudio.google.com/docs/image-generation"
+        },
+        {
+          "v": "terminal",
+          "say": "次は場所です。どこにあって、まわりに何があるか。Googleのページには、テンプレートがあります。場所の中にある主役の、写真のような一枚、という形です。このティーポットは、窓辺の木のテーブルの上にあります。",
+          "title": "主役＋場所",
+          "nodes": [
+            "主役",
+            "場所",
+            "撮り方"
+          ],
+          "caption": "Googleのページのテンプレート",
+          "beats": [
+            "場所",
+            "テンプレート"
+          ],
+          "term": {
+            "title": "説明用のイメージ",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "注ぎ口が欠けた赤いティーポットの、"
+              },
+              {
+                "out": "写真のようなクローズアップ。窓辺の木のテーブルの上。"
+              }
+            ]
+          },
+          "src": "https://aistudio.google.com/docs/image-generation"
+        },
+        {
+          "v": "flow",
+          "say": "次に、用途を伝えます。文脈と意図は、Googleが挙げる6つのコツの1つで、その画像が何のためのものかを説明します。商品写真、ポスター、図解では、それぞれ選ぶものが変わります。",
+          "title": "用途を伝える",
+          "nodes": [
+            "主役を言う",
+            "場所を言う",
+            "用途を言う"
+          ],
+          "caption": "商品写真、ポスター、図解",
+          "beats": [
+            "用途",
+            "6つのコツ"
+          ],
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+        },
+        {
+          "v": "points",
+          "say": "ここまでで、書くことは4つ。それが何か。主な特徴。どこにあるか。何のためか。人間のカメラマンに依頼するつもりで、ふだんの言葉で書きましょう。",
+          "title": "書くこと",
+          "items": [
+            "それが何か",
+            "主な特徴",
+            "どこにあるか",
+            "何のためか"
+          ],
+          "beats": [
+            "4つ",
+            "カメラマン"
+          ],
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+        }
+      ]
+    },
+    {
+      "title": "スタイル・光・カメラ",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "要素3は、スタイルです。写真か、水彩か、フラットなベクターか、鉛筆のスケッチか。まず1つ選び、組み合わせはあとで試します。短いふつうの言葉で書きましょう。",
+          "tag": "要素3：スタイル",
+          "text": "水彩画、やわらかい輪郭、淡い色。",
+          "beats": [
+            "スタイル",
+            "水彩"
+          ],
+          "src": "https://aistudio.google.com/docs/image-generation"
+        },
+        {
+          "v": "compare",
+          "say": "曖昧な言葉と、具体的な言葉を比べましょう。いい感じ、かっこいい、アートっぽい、は、ほとんど何も伝えません。水彩、やわらかい輪郭、淡い色は、それぞれ、確かめられる見た目を指します。",
+          "title": "スタイルの言葉",
+          "left": {
+            "title": "曖昧な言葉",
+            "items": [
+              "いい感じ",
+              "かっこいい",
+              "アートっぽい"
+            ]
+          },
+          "right": {
+            "title": "具体的な言葉",
+            "items": [
+              "水彩",
+              "やわらかい輪郭",
+              "淡い色"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "曖昧",
+            "具体的"
+          ],
+          "src": "https://aistudio.google.com/docs/image-generation"
+        },
+        {
+          "v": "points",
+          "say": "要素4は、光です。Googleのテンプレートにも、光の説明の欄があります。朝のやわらかい窓の光、夜の暖かいランプ、などを試してみましょう。光が変わると、雰囲気がすぐに変わります。",
+          "title": "要素4：光",
+          "items": [
+            "朝のやわらかい窓の光",
+            "真昼の強い日差し",
+            "夜の暖かいランプ",
+            "夕暮れの冷たいネオン"
+          ],
+          "beats": [
+            "光",
+            "雰囲気"
+          ],
+          "src": "https://aistudio.google.com/docs/image-generation"
+        },
+        {
+          "v": "terminal",
+          "say": "要素5は、構図とカメラです。Googleは、写真や映画の言葉を使うよう勧めています。カメラの角度とレンズの種類を添えて撮った一枚、という書き方です。広角撮影とマクロ撮影は、その例です。",
+          "title": "要素5：カメラ",
+          "nodes": [
+            "アングル",
+            "レンズ",
+            "距離"
+          ],
+          "caption": "カメラマンの言葉",
+          "beats": [
+            "構図",
+            "広角"
+          ],
+          "term": {
+            "title": "カメラマンの言葉",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "低い位置から、広角レンズで撮影"
+              },
+              {
+                "out": "または：マクロ撮影、クローズアップ"
+              }
+            ]
+          },
+          "src": "https://aistudio.google.com/docs/image-generation"
+        },
+        {
+          "v": "stat",
+          "say": "Googleのページには、6つのコツが挙がっています。徹底的に具体的に書く。文脈を伝える。繰り返し試す。段階を踏む。肯定的に描写する。カメラを制御する。この動画の大半は、これに沿っています。",
+          "value": "6",
+          "label": "Googleの画像ページの6つのコツ",
+          "beats": [
+            "6つ",
+            "肯定的"
+          ],
+          "src": "https://aistudio.google.com/docs/image-generation"
+        }
+      ]
+    },
+    {
+      "title": "避けたいことと限界",
+      "scenes": [
+        {
+          "v": "compare",
+          "say": "要素6は、避けたいことで、落とし穴があります。Googleは、場面を肯定的に描写するよう勧めています。車がない、と言う代わりに、誰もいない静かな通り、と描写するのです。",
+          "title": "否定か、肯定か",
+          "left": {
+            "title": "ほしくないものを言う",
+            "items": [
+              "車なし",
+              "人なし",
+              "文字なし"
+            ]
+          },
+          "right": {
+            "title": "ほしい姿を描く",
+            "items": [
+              "誰もいない静かな通り",
+              "ティーポットだけ",
+              "何もない白い壁"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "肯定的",
+            "静かな通り"
+          ],
+          "src": "https://aistudio.google.com/docs/image-generation"
+        },
+        {
+          "v": "quote",
+          "say": "OpenAIのプロンプトガイドは、別の道も示しています。不要な文字、ロゴ、透かしなどは、除外として書くよう勧めています。つまり、両方使えます。まず肯定的に場面を描き、残りは、短い除外の一行で伝えます。",
+          "tag": "OpenAIのガイド",
+          "text": "不要な文字・ロゴ・透かしは、除外として書く。",
+          "beats": [
+            "除外",
+            "両方"
+          ],
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+        },
+        {
+          "v": "terminal",
+          "say": "プロンプト全体を、ラベル付きの要素で書くとこうなります。OpenAIのガイドは、場面、主役、細部、制約を、ラベル付きの見出しで書くことを勧めています。1要素1行なら、あとで直すのも1行で済みます。",
+          "title": "プロンプト全体",
+          "nodes": [
+            "ラベル付きの要素",
+            "1行に1要素",
+            "直しやすい"
+          ],
+          "caption": "OpenAIのガイドのラベル付き構成",
+          "beats": [
+            "ラベル",
+            "1行"
+          ],
+          "term": {
+            "title": "説明用のイメージ",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "主役：赤いティーポット、注ぎ口が欠けている"
+              },
+              {
+                "out": "場所：窓辺の木のテーブル"
+              },
+              {
+                "out": "スタイル：水彩、やわらかい輪郭、淡い色"
+              },
+              {
+                "out": "光：朝のやわらかい窓の光"
+              },
+              {
+                "out": "カメラ：クローズアップ、やや低い角度"
+              },
+              {
+                "out": "避ける：余計な文字、ロゴ、透かし"
+              }
+            ]
+          },
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+        },
+        {
+          "v": "quote",
+          "say": "画像の中の文字は、知られた限界です。OpenAIの画像ガイドによると、モデルは、文字の正確な位置や鮮明さに、まだ苦労することがあります。画像の中の言葉は、自分で読んで確かめるものだと考えましょう。",
+          "tag": "画像ガイド：限界",
+          "text": "文字の位置や鮮明さは、まだ苦手なことがある。",
+          "beats": [
+            "文字",
+            "確かめ"
+          ],
+          "src": "https://developers.openai.com/api/docs/guides/image-generation"
+        },
+        {
+          "v": "flow",
+          "say": "Googleのページに、コツがあります。先に文字を作り、そのあとで、その文字を入れた画像を頼む。言葉を書いて、つづりを自分で確認してから、画像を依頼します。",
+          "title": "Googleの文字のコツ",
+          "nodes": [
+            "先に言葉を書く",
+            "つづりを確認",
+            "画像を頼む"
+          ],
+          "caption": "先に文字、それから画像",
+          "beats": [
+            "先に",
+            "つづり"
+          ],
+          "src": "https://aistudio.google.com/docs/image-generation"
+        },
+        {
+          "v": "points",
+          "say": "OpenAIのガイドは、あと3つの習慣を挙げています。入れたい言葉は、引用符で囲む。位置と書体を説明する。そして、文字が繰り返されないよう、はっきり、1回だけ頼む。",
+          "title": "文字の3つの習慣",
+          "items": [
+            "言葉は引用符で",
+            "画像の中の位置",
+            "書体は言葉で説明"
+          ],
+          "beats": [
+            "引用符",
+            "1回だけ"
+          ],
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+        },
+        {
+          "v": "points",
+          "say": "手はどうでしょう。心配する人は多いですが、私たちが読んだページには、手についての決まりも、直し方も、見つかりませんでした。だから、何も断言しません。どの画像もよく見て、手が何をしているかを言葉で書きましょう。",
+          "title": "手：正直に",
+          "items": [
+            "読んだページに決まりはない",
+            "だから断言しない",
+            "どの画像もよく見る",
+            "手の動きを言葉で書く"
+          ],
+          "beats": [
+            "手",
+            "断言"
+          ],
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+        }
+      ]
+    },
+    {
+      "title": "1回に1か所",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "ここからが核心の習慣です。変更は、1つずつ。OpenAIのガイドは、変更を1つ頼み、残したい細部は繰り返すよう勧めています。さらに足す前に、結果を比べましょう。",
+          "tag": "OpenAIのガイド",
+          "text": "変更は1つ。守りたい細部は繰り返す。",
+          "beats": [
+            "1つずつ",
+            "比べ"
+          ],
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+        },
+        {
+          "v": "terminal",
+          "say": "試行の階段を見ましょう。内容は例です。1回目は、素朴に。2回目は、クローズアップを足す。3回目は、光を足す。4回目は、スタイルを足す。どの回も、変えるのは1要素だけです。",
+          "title": "プロンプトの階段",
+          "nodes": [
+            "短く始める",
+            "1要素足す",
+            "比べる"
+          ],
+          "caption": "例であり、実際の結果ではない",
+          "beats": [
+            "1回目",
+            "1要素"
+          ],
+          "term": {
+            "title": "説明用のイメージ",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "1回目：テーブルの上の赤いティーポット"
+              },
+              {
+                "out": "2回目：＋注ぎ口の欠け、クローズアップ"
+              },
+              {
+                "out": "3回目：＋朝のやわらかい窓の光"
+              },
+              {
+                "out": "4回目：＋水彩、淡い色"
+              }
+            ]
+          },
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+        },
+        {
+          "v": "stat",
+          "say": "なぜ、1回に1か所だけなのか。3か所を同時に変えて画像が良くなっても、どれが効いたのかわかりません。1か所なら、原因もはっきり1つになります。",
+          "value": "1",
+          "label": "1回に変えるのは1つ。原因がわかる",
+          "beats": [
+            "1回に1か所",
+            "原因"
+          ],
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+        },
+        {
+          "v": "compare",
+          "say": "2つの習慣を比べましょう。プロンプトを丸ごと書き直すと、良かったところまで失います。1か所だけ変えれば、残せて、原因と結果も見えます。結果がずれてきたら、守りたい条件を、もう一度書きましょう。",
+          "title": "1つだけ直す",
+          "left": {
+            "title": "全部いっぺんに変える",
+            "items": [
+              "全面的に書き直す",
+              "何が効いたか不明",
+              "良かった所も失う"
+            ]
+          },
+          "right": {
+            "title": "1要素だけ変える",
+            "items": [
+              "1回に1か所",
+              "原因と結果が明確",
+              "良かった所は残る"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "丸ごと",
+            "原因と結果"
+          ],
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+        },
+        {
+          "v": "quote",
+          "say": "Googleも同じことを言っています。1回目で完璧な画像を期待してはいけない。何回か繰り返すのは普通のことで、書き方が悪いわけではありません。ツールに下書き用の素早い設定があれば、試行錯誤の間は、それを使いましょう。",
+          "tag": "Googleの画像ガイド",
+          "text": "1回目で完璧な画像を期待しない。",
+          "beats": [
+            "完璧",
+            "下書き"
+          ],
+          "src": "https://aistudio.google.com/docs/image-generation"
+        }
+      ]
+    },
+    {
+      "title": "深掘り",
+      "scenes": [
+        {
+          "v": "stat",
+          "say": "深掘りです。限界もあります。OpenAIの画像ガイドによると、複雑なプロンプトは、最大2分かかることがあります。短く始めて、1要素ずつ足す理由が、また1つ増えました。",
+          "value": "2分",
+          "label": "複雑なプロンプトは、OpenAIによると最大2分",
+          "beats": [
+            "2分",
+            "短く始めて"
+          ],
+          "src": "https://developers.openai.com/api/docs/guides/image-generation",
+          "layer": "expert"
+        },
+        {
+          "v": "quote",
+          "say": "カメラの言葉は、合図であって、物理法則ではありません。OpenAIのガイドは、カメラの指定を、見た目の合図として扱い、正確な物理シミュレーションの保証とは考えないよう、述べています。レンズの名前は、雰囲気を寄せますが、本物のレンズのようには従いません。",
+          "tag": "OpenAIのプロンプトガイド",
+          "text": "カメラの指定は見た目の合図。物理の保証ではない。",
+          "beats": [
+            "合図",
+            "レンズ"
+          ],
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+          "layer": "expert"
+        },
+        {
+          "v": "flow",
+          "say": "要素の多い、にぎやかな場面は、Googleによると、プロンプトを段階に分けます。先に背景を作る。次に、主役を足す。最後に、小さな細部を、1段階ずつ足します。",
+          "title": "複雑な場面を作る",
+          "nodes": [
+            "先に背景",
+            "主役を足す",
+            "細部を足す"
+          ],
+          "caption": "段階を踏んで作る",
+          "beats": [
+            "背景",
+            "主役"
+          ],
+          "src": "https://aistudio.google.com/docs/image-generation",
+          "layer": "expert"
+        },
+        {
+          "v": "compare",
+          "say": "編集も、同じルールです。Googleは、編集の依頼と一緒に、重要な細部を非常に詳しく説明するよう勧めています。OpenAIは、変更と制約を分け、変えるのは、これだけ、と書くよう勧めています。",
+          "title": "画像の編集",
+          "left": {
+            "title": "曖昧な編集",
+            "items": [
+              "もっと良くして",
+              "細部を繰り返さない",
+              "スタイルがずれる"
+            ]
+          },
+          "right": {
+            "title": "的確な編集",
+            "items": [
+              "光だけ変える",
+              "主な細部を繰り返す",
+              "スタイルは保たれる"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "重要な細部",
+            "変えるのは"
+          ],
+          "src": "https://aistudio.google.com/docs/image-generation",
+          "layer": "expert"
+        },
+        {
+          "v": "points",
+          "say": "OpenAIの、あと2つの限界です。繰り返し登場する人物やブランドの要素を、一貫して保つのが苦手なことがある。そして、レイアウトに敏感な構図で、要素を正確に置くのが難しいことがある。目で確認する前提にしましょう。",
+          "title": "一貫性とレイアウト",
+          "items": [
+            "繰り返す人物がずれる",
+            "ブランド要素がずれる",
+            "正確な配置は難しい"
+          ],
+          "beats": [
+            "一貫",
+            "レイアウト"
+          ],
+          "src": "https://developers.openai.com/api/docs/guides/image-generation",
+          "layer": "expert"
+        }
+      ]
+    },
+    {
+      "title": "権利と肖像",
+      "scenes": [
+        {
+          "v": "stat",
+          "say": "権利について、手短に。法律の助言ではありません。2025年1月29日、米国著作権局は、AIの生成物が著作権で保護されるかどうかについての報告書を公表しました。ここで話すのは、そのページに書かれていることだけで、ルールは国によって違います。",
+          "value": "2025年",
+          "label": "米国著作権局がAI生成物の報告書を公表した年",
+          "beats": [
+            "2025年1月29日",
+            "国によって"
+          ],
+          "src": "https://www.copyright.gov/newsnet/2025/1060.html"
+        },
+        {
+          "v": "quote",
+          "say": "著作権局は、AIの生成物が著作権で保護されるのは、人間の作者が、十分な表現の要素を決めた場合に限る、と述べています。また、プロンプトを与えただけでは、足りないとも述べています。",
+          "tag": "米国著作権局",
+          "text": "人間の作者が、十分な表現の要素を決めたとき。",
+          "beats": [
+            "人間の作者",
+            "プロンプト"
+          ],
+          "src": "https://www.copyright.gov/newsnet/2025/1060.html"
+        },
+        {
+          "v": "compare",
+          "say": "簡単に言えば、AIを補助的な道具として使うことや、AIの素材を人間の大きな作品の中に入れることは、著作権の妨げになりません。プロンプトだけでは足りず、著作権局は、特別な保護を設ける理由も見ませんでした。",
+          "title": "道具か、作者か",
+          "left": {
+            "title": "著作権の妨げにならない",
+            "items": [
+              "補助的な道具としてのAI",
+              "人間の作品の一部に使う",
+              "人間が決めた表現"
+            ]
+          },
+          "right": {
+            "title": "それだけでは足りない",
+            "items": [
+              "プロンプトだけ",
+              "機械が選んだ表現",
+              "特別な保護の理由なし"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "補助的",
+            "プロンプトだけ"
+          ],
+          "src": "https://www.copyright.gov/newsnet/2025/1060.html"
+        },
+        {
+          "v": "points",
+          "say": "肖像は、別の話題です。著作権局の第1部の報告書は、2024年7月31日付で、デジタルレプリカについてのもので、連邦のデジタルレプリカ法を勧めました。私たちの単純なルールは、実在の人物の肖像を、プロンプトで頼まないことです。",
+          "title": "肖像：私たちのルール",
+          "items": [
+            "実在の人物は頼まない",
+            "人物は創作する",
+            "物や場所を使う",
+            "実際の事例は弁護士に"
+          ],
+          "beats": [
+            "2024年7月31日",
+            "実在の人物"
+          ],
+          "src": "https://www.copyright.gov/ai/"
+        }
+      ]
+    },
+    {
+      "title": "まとめ",
+      "scenes": [
+        {
+          "v": "points",
+          "say": "まとめます。主役と場所を書く。スタイル、光、カメラを足す。肯定的に描写し、除外は短い一行で。そして、1回に変えるのは1か所だけ。",
+          "title": "まとめ",
+          "items": [
+            "主役と場所",
+            "スタイル・光・カメラ",
+            "肯定的に言う",
+            "1回に1か所"
+          ],
+          "beats": [
+            "主役と場所",
+            "1か所"
+          ],
+          "src": "https://aistudio.google.com/docs/image-generation"
+        },
+        {
+          "v": "flow",
+          "say": "画像を使う前に、3つの確認をします。画像の中の文字を、1語ずつ読む。手と細かい部分を、よく見る。そして、必要な権利と肖像について考える。",
+          "title": "3つの確認",
+          "nodes": [
+            "画像の文字を全部読む",
+            "手と細部をよく見る",
+            "必要な権利を確認"
+          ],
+          "caption": "必ず目で確認",
+          "beats": [
+            "文字",
+            "権利"
+          ],
+          "src": "https://developers.openai.com/api/docs/guides/image-generation"
+        },
+        {
+          "v": "points",
+          "say": "では、画像がぐちゃぐちゃだったのは、なぜでしょう。選択肢を開けすぎて、一度に変えすぎたからです。今日、試してください。6行のラベル付きで書いて、1枚作り、光だけを変えて、比べましょう。",
+          "title": "今すぐ試そう",
+          "items": [
+            "6行のラベル付きで書く",
+            "1枚つくる",
+            "光だけ変える",
+            "2枚を比べる"
+          ],
+          "beats": [
+            "ぐちゃぐちゃ",
+            "光だけ"
+          ],
+          "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+        }
+      ]
+    }
+  ],
+  "format": "troubleshooting",
+  "value_types": [
+    "runnable_code",
+    "pitfalls",
+    "decision_framework",
+    "comparison_table"
+  ],
+  "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の例と数値はイメージです。",
+  "sources": [
+    {
+      "url": "https://aistudio.google.com/docs/image-generation",
+      "verified": "2026-12-06",
+      "claim": "Photorealistic template, six best practices, positive wording, iterate, text tip, image-count caution"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/image-generation",
+      "verified": "2026-12-06",
+      "claim": "Limits: text, consistency, composition; complex prompts up to 2 minutes"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
+      "verified": "2026-12-06",
+      "claim": "Scene, subject, details, constraints; exclusions; quoted text; one change at a time"
+    },
+    {
+      "url": "https://www.copyright.gov/newsnet/2025/1060.html",
+      "verified": "2026-12-06",
+      "claim": "Jan 29, 2025 report: human author needed, mere provision of prompts not enough"
+    },
+    {
+      "url": "https://www.copyright.gov/ai/",
+      "verified": "2026-12-06",
+      "claim": "Part 1 on digital replicas published July 31, 2024; Part 2 on copyrightability"
+    }
+  ],
+  "native_review": false
+}

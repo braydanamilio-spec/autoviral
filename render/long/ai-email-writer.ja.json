@@ -1,0 +1,752 @@
+{
+  "outro": {
+    "takeaway": "状況を伝え、下書きは下書きと考え、送る前に確認する。",
+    "action": "送る前に、名前・事実・添付を確認する。",
+    "next": "プロンプトの書き方"
+  },
+  "lang": "ja",
+  "tts": "auto",
+  "series": "一歩ずつAI",
+  "ep": "長編13",
+  "title": "AIでビジネスメールを書く：3ステップ、3つの確認",
+  "thumb": {
+    "line1": "AIでメール：",
+    "line2": "送って大丈夫？",
+    "badge": "！",
+    "tag": "3ステップ＋確認"
+  },
+  "chapters": [
+    {
+      "title": "はじめに",
+      "intro": true,
+      "scenes": [
+        {
+          "v": "title",
+          "say": "丁寧なAIのメールに、ミスが3つ隠れています。見つけられますか？この動画を見終わるころには、AIでビジネスメールを書く3つのステップと、送る前の3つの確認が身につきます。",
+          "lines": [
+            "この丁寧なメール",
+            "ミスが3つ"
+          ],
+          "tag": "送信前に確認",
+          "src": "https://support.google.com/mail/answer/13955415",
+          "beats": [
+            "ミスが3つ",
+            "3つの確認"
+          ]
+        },
+        {
+          "v": "compare",
+          "say": "よくある失敗はこうです。ぼんやりした一行を入れると、なめらかな下書きが出てくる。それを読まずに送ってしまう。安全な習慣は、先に状況を伝えて、全部の行を自分で読むことです。",
+          "title": "2つの習慣",
+          "left": {
+            "title": "危ない習慣",
+            "items": [
+              "曖昧な一行だけ頼む",
+              "読まずに送信",
+              "合っていると祈る"
+            ]
+          },
+          "right": {
+            "title": "安全な習慣",
+            "items": [
+              "状況・目的・口調を伝える",
+              "全部の行を読む",
+              "事実を確かめる"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "一行",
+            "読まずに"
+          ],
+          "src": "https://support.google.com/mail/answer/13955415"
+        },
+        {
+          "v": "points",
+          "say": "ステップは3つ。1つ目、状況と目的とトーンを伝える。2つ目、下書きをもらう。3つ目、自分で直して、名前と事実と添付を確認する。どのステップにも、まねできる小さな例がついています。",
+          "title": "3ステップ",
+          "items": [
+            "状況・目的・トーン",
+            "下書きをもらう",
+            "直して確認する"
+          ],
+          "beats": [
+            "状況と目的とトーン",
+            "下書きをもらう",
+            "直して"
+          ],
+          "src": "https://support.google.com/mail/answer/13955415"
+        }
+      ]
+    },
+    {
+      "title": "ステップ1：状況・目的・トーン",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "ステップ1です。AIに伝えるのは3つ。状況、目的、トーン。状況は、誰に書くのか、何があったのか。目的は、相手に次にどう動いてほしいのか。トーンは、どんな口調にしたいのか、です。",
+          "tag": "ステップ1",
+          "text": "状況。目的。トーン。",
+          "beats": [
+            "状況",
+            "目的",
+            "トーン"
+          ],
+          "src": "https://support.google.com/mail/answer/13955415"
+        },
+        {
+          "v": "flow",
+          "say": "新しく入ったアシスタントに頼むつもりで考えましょう。誰宛てか。何があったか。相手に次に何をしてほしいか。そして、どのくらい丁寧な口調か。4つの質問で、1分もかかりません。状況を何も知らない親切な人に話すつもりで、ふつうの言葉で書いてください。",
+          "title": "新人に頼むつもりで",
+          "nodes": [
+            "誰に書くか",
+            "何があったか",
+            "次に何をしてほしいか"
+          ],
+          "caption": "4つの質問、1分で",
+          "beats": [
+            "誰宛て",
+            "次に何を"
+          ],
+          "src": "https://support.google.com/mail/answer/13955415"
+        },
+        {
+          "v": "terminal",
+          "say": "例として、架空のケースを見ましょう。同僚の田中さん宛てのメールです。状況は、月次報告書の締め切りが金曜日であること。目的は、金曜の17時までに送ってもらうこと。トーンは、丁寧で短く、親しみやすく。",
+          "title": "良いプロンプト",
+          "nodes": [
+            "状況",
+            "目的",
+            "トーン"
+          ],
+          "caption": "架空のケース",
+          "beats": [
+            "状況",
+            "目的",
+            "トーン"
+          ],
+          "term": {
+            "title": "説明用のイメージ",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "同僚の田中さんにメールを書いて。"
+              },
+              {
+                "out": "状況：月次報告書の締め切りは金曜。"
+              },
+              {
+                "out": "目的：金曜17時までに送ってもらう。"
+              },
+              {
+                "out": "トーン：丁寧・短め・親しみやすく。"
+              }
+            ]
+          },
+          "src": "https://support.google.com/mail/answer/13955415"
+        },
+        {
+          "v": "quote",
+          "say": "Googleは、Gmailのヘルプページでも同じことを勧めています。プロンプトは、できるだけ具体的に、詳しく。宛先と、してほしい行動を書く。そして、フォーマルやカジュアルといった、口調を表す言葉を使うこと。",
+          "tag": "Gmailのヘルプ",
+          "text": "できるだけ具体的に、詳しく。",
+          "beats": [
+            "具体的",
+            "宛先",
+            "口調"
+          ],
+          "src": "https://support.google.com/mail/answer/13955415"
+        },
+        {
+          "v": "compare",
+          "say": "口調が変われば、同じ内容でも印象が変わります。フォーマルは、取引先や初めての相手向き。カジュアルは、毎日話すチームの仲間向き。迷ったら、丁寧な中間の口調にして、短い文でと頼みましょう。",
+          "title": "口調を選ぶ",
+          "left": {
+            "title": "フォーマル",
+            "items": [
+              "取引先・初めての相手",
+              "あいさつは丁寧に",
+              "くだけた言葉は避ける"
+            ]
+          },
+          "right": {
+            "title": "カジュアル",
+            "items": [
+              "いつも話すチームの仲間",
+              "あいさつは短く",
+              "やさしい言葉で"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "フォーマル",
+            "カジュアル"
+          ],
+          "src": "https://support.google.com/mail/answer/13955415"
+        },
+        {
+          "v": "points",
+          "say": "もう1つ。AIには推測できない事実があります。名前、日付、金額、そして、すでに合意した内容。モデルには知りようがないので、必ず自分で入れましょう。",
+          "title": "自分で入れる事実",
+          "items": [
+            "名前と肩書き",
+            "日付と時刻",
+            "金額と数字",
+            "合意した内容"
+          ],
+          "beats": [
+            "名前",
+            "日付"
+          ],
+          "src": "https://support.google.com/mail/answer/14355636"
+        }
+      ]
+    },
+    {
+      "title": "ステップ2：下書きをもらう",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "ステップ2、AIに最初の下書きを書かせます。あくまで下書きで、最終版ではありません。AIの仕事は書き出しを作ること。一文一文に責任を持つのは、あなたです。",
+          "tag": "ステップ2",
+          "text": "下書きであって、完成品ではない。",
+          "beats": [
+            "下書き",
+            "一文一文"
+          ],
+          "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+        },
+        {
+          "v": "terminal",
+          "say": "AIが返しそうな下書きです。これも架空の例。よく見てください。件名は問題ありません。でも宛名は山田様で、同僚は田中さんです。頼んだのは金曜なのに、木曜と書かれています。そして、添付したと書いてありますが、何も添付していません。",
+          "title": "AIが返した下書き",
+          "nodes": [
+            "名前違い",
+            "曜日違い",
+            "添付なし"
+          ],
+          "caption": "丁寧なのに、ミスがある",
+          "beats": [
+            "山田様",
+            "木曜",
+            "添付"
+          ],
+          "term": {
+            "title": "説明用のイメージ",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "件名：月次報告書"
+              },
+              {
+                "out": "山田様"
+              },
+              {
+                "out": "木曜日までにご送付ください。"
+              },
+              {
+                "out": "先月のテンプレートを添付しました。"
+              },
+              {
+                "out": "よろしくお願いいたします。"
+              }
+            ]
+          },
+          "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+        },
+        {
+          "v": "stat",
+          "say": "5行の中に、ミスが3つ。それでも文章は、完璧に丁寧に見えます。これが落とし穴です。なめらかな口調は、間違いを見えにくくします。",
+          "value": "3",
+          "label": "5行の下書きにミスが3つ（架空の例）",
+          "beats": [
+            "3つ",
+            "5行"
+          ],
+          "src": "https://support.google.com/mail/answer/14355636"
+        },
+        {
+          "v": "quote",
+          "say": "Googleのヘルプページには、Geminiの機能が、不正確または不適切な情報を提案することがある、と書かれています。どのツールを使うにしても、下書きは間違っているかもしれないと考えましょう。",
+          "tag": "Googleからの注意",
+          "text": "不正確な情報を出すことがある。",
+          "beats": [
+            "不正確",
+            "間違っている"
+          ],
+          "src": "https://support.google.com/mail/answer/14355636"
+        },
+        {
+          "v": "compare",
+          "say": "どちらのツールも、下書きを調整できます。Gmailには、Formalize、Friendly、Shortenがあり、元に戻す・やり直すも使えます。Outlookでは、長さと口調を変えたり、作り直したりできます。最後の修正は、どちらも自分で行います。ボタンの名前は変わることがあるので、これは2026年12月に確認した内容です。",
+          "title": "2つのヘルプページ",
+          "left": {
+            "title": "Gmailのページ",
+            "items": [
+              "Formalize・Friendly・Shorten",
+              "元に戻す・やり直す",
+              "Sourcesで使った情報を確認"
+            ]
+          },
+          "right": {
+            "title": "Outlookのページ",
+            "items": [
+              "長さと口調を変える",
+              "下書きを作り直す",
+              "残して、自分で直す"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "Gmail",
+            "Outlook"
+          ],
+          "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+        },
+        {
+          "v": "flow",
+          "say": "下書きがしっくりこなくても、いきなり手で書き直さないでください。変更は1つずつ頼みます。もっと短く。もっと温かく。もっとフォーマルに。小さなお願いなら、前後を比べやすくなります。",
+          "title": "変更は1つずつ",
+          "nodes": [
+            "下書きを読む",
+            "変更を1つ頼む",
+            "2つを比べる"
+          ],
+          "caption": "小さい変更は比べやすい",
+          "beats": [
+            "短く",
+            "温かく"
+          ],
+          "src": "https://support.google.com/mail/answer/13955415"
+        }
+      ]
+    },
+    {
+      "title": "ステップ3：直して確認する",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "ステップ3は、あなたを守る手順です。直して、送る前に3つを確認します。名前、事実、添付ファイルです。",
+          "tag": "ステップ3",
+          "text": "名前。事実。添付。",
+          "beats": [
+            "名前",
+            "事実",
+            "添付"
+          ],
+          "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+        },
+        {
+          "v": "points",
+          "say": "チェックリストです。名前は、宛先と、字の間違い、肩書き。事実は、日付と金額と、約束した内容。添付は、ファイルが本当に付いているか。口調は、声に出して言えるかどうか。",
+          "title": "送信前チェック",
+          "items": [
+            "名前：宛先と字の間違い",
+            "事実：日付・金額・約束",
+            "添付：本当に付いているか",
+            "口調：声に出して言えるか"
+          ],
+          "beats": [
+            "名前",
+            "添付"
+          ],
+          "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+        },
+        {
+          "v": "terminal",
+          "say": "直した版です。宛名は田中さん。曜日は金曜日。そしてテンプレートは、本当に添付されています。確認の方法は、文章を信じることではなく、クリップのマークを自分の目で探すことです。",
+          "title": "直した版",
+          "nodes": [
+            "名前は田中さん",
+            "曜日は金曜",
+            "ファイルは本物"
+          ],
+          "caption": "直して、確認済み",
+          "beats": [
+            "田中さん",
+            "金曜",
+            "クリップ"
+          ],
+          "term": {
+            "title": "説明用のイメージ",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "件名：月次報告書（金曜締め切り）"
+              },
+              {
+                "out": "田中さん"
+              },
+              {
+                "out": "金曜17時までにご送付いただけますか。"
+              },
+              {
+                "out": "先月のテンプレートを添付します。"
+              },
+              {
+                "out": "よろしくお願いします。"
+              }
+            ]
+          },
+          "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+        },
+        {
+          "v": "flow",
+          "say": "役に立つ習慣を1つ。これは私たち自身の提案です。宛先は最後に入れましょう。下書きを声に出して読み、事実を確かめ、ファイルを添付してから、最後に宛先を入れる。書きかけのメールが、うっかり送られることはなくなります。",
+          "title": "宛先は最後に",
+          "nodes": [
+            "声に出して読む",
+            "事実を確かめる",
+            "ファイルを添付",
+            "宛先を入れる"
+          ],
+          "caption": "これは私たちの提案",
+          "beats": [
+            "声に出して",
+            "宛先"
+          ],
+          "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+        },
+        {
+          "v": "compare",
+          "say": "役割分担です。AIが得意なのは、構成、丁寧な言い回し、複数のバージョンを素早く作ること。名前、事実、判断、そして添付ファイルは、あなたの仕事のままです。",
+          "title": "AIとあなた",
+          "left": {
+            "title": "AIが得意なこと",
+            "items": [
+              "メールの構成",
+              "丁寧な言い回し",
+              "複数案を素早く"
+            ]
+          },
+          "right": {
+            "title": "自分でやること",
+            "items": [
+              "名前と事実",
+              "判断と約束",
+              "添付ファイル"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "構成",
+            "判断"
+          ],
+          "src": "https://support.google.com/mail/answer/13955415"
+        },
+        {
+          "v": "quote",
+          "say": "お金のかからないルールです。約束をAIに任せないこと。下書きに、支払う、納品する、この日に会う、と書いてあっても、決めるのはあなたです。消すか、自分で確かめて残しましょう。",
+          "tag": "約束",
+          "text": "約束はAIではなく、あなたのもの。",
+          "beats": [
+            "約束",
+            "決める"
+          ],
+          "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+        },
+        {
+          "v": "points",
+          "say": "コツです。下書きができたら、メールに出てくる名前、日付、数字、約束を、すべて一覧にしてとAIに頼みます。確認用のリストが手に入ります。ただし、照らし合わせる相手は、自分の記録です。",
+          "title": "自己チェック用プロンプト",
+          "items": [
+            "名前をすべて挙げさせる",
+            "日付と数字を挙げさせる",
+            "約束をすべて挙げさせる",
+            "記録と照らすのは自分"
+          ],
+          "beats": [
+            "一覧",
+            "記録"
+          ],
+          "src": "https://support.google.com/mail/answer/14355636"
+        }
+      ]
+    },
+    {
+      "title": "秘密は入れない",
+      "scenes": [
+        {
+          "v": "stat",
+          "say": "なぜ慎重になるのか。OpenAIのヘルプページによると、個人向けプランでは、あなたの内容がモデルの学習に使われることがあり、設定でオプトアウトできます。メールも、内容の1つです。",
+          "value": "オプトアウト",
+          "label": "個人向けプランは、申し出ないと学習に使われうる",
+          "beats": [
+            "学習",
+            "オプトアウト"
+          ],
+          "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+        },
+        {
+          "v": "compare",
+          "say": "同じページには、Business、Enterprise、Edu、APIの内容は、初期設定で学習の対象外だとあります。ルールはサービスとプランで違うので、実際に使うツールのページを読みましょう。",
+          "title": "個人向けか、法人向けか",
+          "left": {
+            "title": "個人向けプラン",
+            "items": [
+              "学習に使われうる",
+              "設定でオプトアウト",
+              "フィードバックは例外"
+            ]
+          },
+          "right": {
+            "title": "法人向けプラン",
+            "items": [
+              "初期設定で対象外",
+              "内容は学習に使われない",
+              "自分のプランを確認"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "初期設定",
+            "プラン"
+          ],
+          "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+        },
+        {
+          "v": "points",
+          "say": "プロンプトに入れてはいけないもの。パスワードや認証コード。身分証や口座の番号。他人の私的な情報。そして、取引先の名前や契約条件です。",
+          "title": "プロンプトに入れないもの",
+          "items": [
+            "パスワードと認証コード",
+            "身分証と口座の番号",
+            "他人の私的な情報",
+            "取引先名と契約条件"
+          ],
+          "beats": [
+            "パスワード",
+            "取引先"
+          ],
+          "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+        },
+        {
+          "v": "terminal",
+          "say": "代わりに、仮の言葉を使います。[取引先]宛てに、請求書の支払いが遅れていることを連絡する。[金額]と[期日]は空欄のまま。下書きが届いてから、自分のメールで空欄を埋めます。",
+          "title": "仮の言葉を使う",
+          "nodes": [
+            "空欄にする",
+            "下書きをもらう",
+            "自分で入れる"
+          ],
+          "caption": "本物の値は手元に",
+          "beats": [
+            "仮の言葉",
+            "空欄"
+          ],
+          "term": {
+            "title": "説明用のイメージ",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "[取引先]に、請求書の支払い遅れを連絡して。"
+              },
+              {
+                "out": "状況：[金額]が[期日]までに未入金。"
+              },
+              {
+                "out": "目的：丁寧に支払いをお願いする。"
+              },
+              {
+                "out": "トーン：毅然と、でも感じよく。"
+              }
+            ]
+          },
+          "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+        },
+        {
+          "v": "flow",
+          "say": "迷ったら、職場のAI利用のルールを確認しましょう。ルールがなければ、仮の言葉を使い、はがきに書けないことは入れない、と考えてください。",
+          "title": "迷ったときは",
+          "nodes": [
+            "職場のルールを確認",
+            "仮の言葉を使う",
+            "自分で埋める"
+          ],
+          "caption": "はがきテスト",
+          "beats": [
+            "ルール",
+            "はがき"
+          ],
+          "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+        }
+      ]
+    },
+    {
+      "title": "深掘り",
+      "scenes": [
+        {
+          "v": "quote",
+          "say": "Gmailのヘルプページによると、Help me writeは、頼んでいなくても、ほかのメールやDriveのファイルから情報を引き出すことがあり、Sourcesボタンで、何が使われたか確認できます。使うなら、Sourcesを開いて、見比べましょう。",
+          "tag": "Gmailのページ（要約）",
+          "text": "Sourcesで、使われた情報を確認できる。",
+          "beats": [
+            "Sources",
+            "見比べ"
+          ],
+          "src": "https://support.google.com/mail/answer/13955415",
+          "layer": "expert"
+        },
+        {
+          "v": "points",
+          "say": "丁寧さの表し方は、言語によって違います。「あなた」にあたる言葉を、丁寧な形とくだけた形で使い分ける言語もあれば、言葉の選び方や肩書きで敬意を示す言語もあります。これは一般的な目安で、特定の国のルールではありません。",
+          "title": "丁寧さのチェック",
+          "items": [
+            "どんな丁寧さで書いたか尋ねる",
+            "相手との関係に合わせる",
+            "大事なメールは母語話者に確認",
+            "他の言語の習慣を持ち込まない"
+          ],
+          "beats": [
+            "丁寧",
+            "敬意"
+          ],
+          "src": "https://support.google.com/mail/answer/13955415",
+          "layer": "expert"
+        },
+        {
+          "v": "flow",
+          "say": "スレッドに返信するときは、必要な行だけを貼ります。署名や電話番号は消してください。そのうえで、質問ひとつずつに順番に答える返信を頼みましょう。",
+          "title": "スレッドへの返信",
+          "nodes": [
+            "必要な行だけ貼る",
+            "署名と電話番号は消す",
+            "質問に順に答えてもらう"
+          ],
+          "caption": "データが少ないほど安全",
+          "beats": [
+            "署名",
+            "順番に"
+          ],
+          "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+          "layer": "expert"
+        },
+        {
+          "v": "compare",
+          "say": "弱いプロンプトを分解します。曖昧な一行には、宛先も、目的も、口調もありません。具体的なプロンプトには、田中さん、金曜の締め切り、丁寧な口調、そして秘密の代わりの仮の言葉があります。",
+          "title": "プロンプトの分解",
+          "left": {
+            "title": "弱いプロンプト",
+            "items": [
+              "遅れについてメールを書いて",
+              "宛先がない",
+              "目的がない"
+            ]
+          },
+          "right": {
+            "title": "良いプロンプト",
+            "items": [
+              "田中さん宛て、金曜締め切り",
+              "丁寧で短い口調",
+              "秘密は仮の言葉で"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "一行",
+            "仮の言葉"
+          ],
+          "src": "https://support.google.com/mail/answer/13955415",
+          "layer": "expert"
+        },
+        {
+          "v": "quote",
+          "say": "正直な限界です。チャット画面は、あなたの受信トレイを見られません。見られるツールでも、違う情報を拾うことがあります。そこは、あなたの仕事のままです。",
+          "tag": "限界",
+          "text": "違う情報を拾うことがある。",
+          "beats": [
+            "受信トレイ",
+            "違う情報"
+          ],
+          "src": "https://support.google.com/mail/answer/14355636",
+          "layer": "expert"
+        }
+      ]
+    },
+    {
+      "title": "まとめ",
+      "scenes": [
+        {
+          "v": "points",
+          "say": "まとめます。状況、目的、トーンを伝える。下書きは、一文ずつ自分のものにする。名前、事実、添付を確認する。そして、秘密はプロンプトに入れない。",
+          "title": "まとめ",
+          "items": [
+            "状況・目的・トーン",
+            "下書きは自分のもの",
+            "名前・事実・添付",
+            "秘密は入れない"
+          ],
+          "beats": [
+            "状況",
+            "秘密"
+          ],
+          "src": "https://support.google.com/mail/answer/13955415"
+        },
+        {
+          "v": "flow",
+          "say": "3つの確認を覚えましょう。名前は合っているか。事実は合っているか。ファイルは付いているか。3つとも通ったら、送信ボタンです。",
+          "title": "3つの確認",
+          "nodes": [
+            "名前は合っている？",
+            "事実は合っている？",
+            "ファイルは付いている？"
+          ],
+          "caption": "3つ通ったら送信",
+          "beats": [
+            "名前",
+            "ファイル"
+          ],
+          "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+        },
+        {
+          "v": "points",
+          "say": "さて、あのAIのメールのミス、もう見つけられますね。送る前に何を確認すればいいか、わかっています。今日、試してください。実際のメールを1通、プロンプトで書かせて、下書きを声に出して読み、1か所直してから送りましょう。",
+          "title": "今すぐ試そう",
+          "items": [
+            "実際のメール1通で試す",
+            "秘密は仮の言葉に",
+            "下書きを声に出して読む",
+            "1か所直してから送る"
+          ],
+          "beats": [
+            "ミス",
+            "声に出して"
+          ],
+          "src": "https://support.google.com/mail/answer/13955415"
+        }
+      ]
+    }
+  ],
+  "format": "teardown",
+  "value_types": [
+    "decision_framework",
+    "pitfalls",
+    "checklist",
+    "comparison_table",
+    "calculation"
+  ],
+  "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の例と数値はイメージです。",
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/13955415",
+      "verified": "2026-12-06",
+      "claim": "Gmail Help me write: specific prompt, recipient, tone words, Formalize/Friendly/Shorten, Undo/Redo, Sources"
+    },
+    {
+      "url": "https://support.google.com/mail/answer/14355636",
+      "verified": "2026-12-06",
+      "claim": "Gemini in Gmail may suggest inaccurate or inappropriate information"
+    },
+    {
+      "url": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+      "verified": "2026-12-06",
+      "claim": "Copilot in Outlook: draft, change length and tone, keep and edit before sending"
+    },
+    {
+      "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+      "verified": "2026-12-06",
+      "claim": "Consumer plans may train on content unless you opt out; business plans excluded by default"
+    }
+  ],
+  "native_review": false
+}

@@ -1,0 +1,205 @@
+{
+  "outro": {
+    "takeaway": "送る前に、名前・日付・ファイルを確認。",
+    "action": "送る前に、3つを確認する。",
+    "next": "プロンプトの書き方"
+  },
+  "lang": "ja",
+  "voice": "Kyoko",
+  "series": "一歩ずつわかるAI",
+  "ep": "第13回",
+  "title": "AIのメール、送る前に",
+  "steps": [
+    "書く",
+    "下書き",
+    "確認",
+    "送信"
+  ],
+  "scenes": [
+    {
+      "v": "hook",
+      "step": 0,
+      "lines": [
+        "メール1通にミス3つ。",
+        "見つけられる？"
+      ],
+      "say": "ミス3つ。見つけられる？",
+      "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+      "v": "stamp",
+      "step": 0,
+      "word": "確認",
+      "sub": "送る前に、3つ確認",
+      "say": "まだ送らないで。先に確認しましょう。",
+      "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+      "v": "big",
+      "step": 1,
+      "value": "3",
+      "label": "確認すること",
+      "sub": "送信ボタンの前に",
+      "say": "確認するのは、たった3つです。",
+      "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+      "v": "vis",
+      "step": 1,
+      "say": "架空の下書きです。同僚は田中さんで、締め切りは金曜なのに、下書きは違っています。",
+      "sub": "説明用",
+      "src": "https://support.google.com/mail/answer/14355636",
+      "caption": "ミスのある下書き",
+      "tone": "cyan",
+      "visual": {
+        "kind": "terminal",
+        "cwd": "~",
+        "lines": [
+          {
+            "out": "山田様"
+          },
+          {
+            "out": "木曜までに送ってください。"
+          },
+          {
+            "out": "テンプレートを添付しました。"
+          }
+        ]
+      }
+    },
+    {
+      "v": "question",
+      "step": 2,
+      "text": "名前は合ってる？",
+      "sub": "字を確認",
+      "say": "1つ目。名前は合っていますか？",
+      "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+      "v": "checklist",
+      "step": 2,
+      "show": 1,
+      "title": "3つの確認",
+      "items": [
+        "名前は合っている",
+        "日付と金額は合っている",
+        "ファイルは付いている"
+      ],
+      "sub": "確認1",
+      "say": "田中さんのはずが、山田様になっています。",
+      "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+      "v": "checklist",
+      "step": 2,
+      "show": 2,
+      "title": "3つの確認",
+      "items": [
+        "名前は合っている",
+        "日付と金額は合っている",
+        "ファイルは付いている"
+      ],
+      "sub": "確認2",
+      "say": "2つ目。日付と金額は合っていますか？",
+      "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+      "v": "vis",
+      "step": 3,
+      "say": "3つ目。文ではなく、クリップのマークを探します。",
+      "sub": "説明用",
+      "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+      "caption": "ファイルは本物",
+      "tone": "cyan",
+      "visual": {
+        "kind": "terminal",
+        "cwd": "~",
+        "lines": [
+          {
+            "cmd": "テンプレートを添付しました。"
+          },
+          {
+            "out": "クリップ：あり"
+          }
+        ]
+      },
+      "layer": "expert"
+    },
+    {
+      "v": "checklist",
+      "step": 3,
+      "show": 3,
+      "title": "3つの確認",
+      "items": [
+        "名前は合っている",
+        "日付と金額は合っている",
+        "ファイルは付いている"
+      ],
+      "sub": "確認3",
+      "say": "3つ目。ファイルは付いていますか？",
+      "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+      "layer": "expert"
+    },
+    {
+      "v": "stamp",
+      "step": 3,
+      "word": "[取引先]",
+      "sub": "仮の言葉を使う",
+      "say": "それから、秘密は貼らないこと。仮の言葉を使いましょう。",
+      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+      "layer": "expert"
+    },
+    {
+      "v": "recap",
+      "step": 4,
+      "title": "まとめ",
+      "items": [
+        "状況・目的・トーン",
+        "下書きは下書き",
+        "名前・日付・ファイル"
+      ],
+      "sub": "まとめ",
+      "say": "まとめ。状況を伝え、名前と日付とファイルを確認しましょう。",
+      "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+      "v": "next",
+      "step": 4,
+      "title": "試してみよう",
+      "hint": "送る前に3つを確認",
+      "sub": "次回：プロンプトの書き方",
+      "say": "メール1通に、ミスが3つ。見つけられましたか？今日、送る前に3つを確認して、試してください。",
+      "src": "https://support.google.com/mail/answer/13955415"
+    }
+  ],
+  "format": "teardown",
+  "value_types": [
+    "calculation",
+    "checklist",
+    "pitfalls",
+    "runnable_code"
+  ],
+  "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+  "sources": [
+    {
+      "url": "https://support.google.com/mail/answer/14355636",
+      "verified": "2026-12-06",
+      "claim": "Gemini in Gmail may suggest inaccurate information"
+    },
+    {
+      "url": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+      "verified": "2026-12-06",
+      "claim": "Copilot in Outlook: review and edit the draft before sending"
+    },
+    {
+      "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+      "verified": "2026-12-06",
+      "claim": "Consumer plans may train on content unless you opt out"
+    }
+  ],
+  "native_review": false,
+  "style": {
+    "hook": "hookq",
+    "theme": "neon"
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "outro": {
+    "takeaway": "AIは自信たっぷり。確かめるのは自分。",
+    "action": "今日、1つの主張の出典を開く。",
+    "next": "AI詐欺の見分け方"
+  },
+  "lang": "ja",
+  "voice": "Kyoko",
+  "series": "一歩ずつわかるAI",
+  "ep": "第13回",
+  "title": "AIは自信満々。本当？",
+  "steps": [
+    "自信",
+    "事例",
+    "出典",
+    "3ステップ"
+  ],
+  "scenes": [
+    {
+      "v": "hook",
+      "step": 0,
+      "lines": [
+        "AIが事実を3つ出した。",
+        "本当？"
+      ],
+      "say": "AIの事実3つ。本当？",
+      "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+      "v": "stamp",
+      "step": 0,
+      "word": "出典",
+      "sub": "AIの約束ではなく",
+      "say": "求めるのは、約束ではなく、出典です。",
+      "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+      "v": "vis",
+      "step": 1,
+      "say": "2023年、ある弁護士が、判例は実在するのかチャットボットに聞きました。答えは、はいでした。",
+      "sub": "裁判所の命令",
+      "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+      "caption": "弁護士の質問",
+      "tone": "yellow",
+      "visual": {
+        "kind": "terminal",
+        "cwd": "~",
+        "lines": [
+          {
+            "cmd": "Varghese事件は実在する？"
+          },
+          {
+            "out": "AI：はい、実在します ✓"
+          }
+        ]
+      }
+    },
+    {
+      "v": "big",
+      "step": 1,
+      "value": "5,000ドル",
+      "label": "罰金：判例は実在しなかった",
+      "sub": "米国の裁判所、2023年6月",
+      "say": "判例は実在しませんでした。裁判所は、弁護士に5000ドルの罰金を命じました。",
+      "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+      "v": "question",
+      "step": 2,
+      "text": "AIに確認させる？",
+      "sub": "同じAIはだめ",
+      "say": "では、誰が確認できる？同じAIでは、だめです。",
+      "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+      "v": "checklist",
+      "step": 3,
+      "show": 1,
+      "title": "3ステップ",
+      "items": [
+        "主張を3つ選ぶ",
+        "出典を開く",
+        "名前・日付・数字を照合"
+      ],
+      "sub": "ステップ1",
+      "say": "1つ目、大事な主張を3つ選ぶ。",
+      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+      "v": "checklist",
+      "step": 3,
+      "show": 2,
+      "title": "3ステップ",
+      "items": [
+        "主張を3つ選ぶ",
+        "出典を開く",
+        "名前・日付・数字を照合"
+      ],
+      "sub": "ステップ2",
+      "say": "2つ目、一次情報を開く。",
+      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+      "v": "vis",
+      "step": 2,
+      "say": "3つ目、数字を照合。作り話の例です。AIは10倍、出典は2倍の確率でした。",
+      "sub": "説明用",
+      "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+      "caption": "誤り：10倍と2倍",
+      "tone": "red",
+      "visual": {
+        "kind": "terminal",
+        "cwd": "~",
+        "lines": [
+          {
+            "cmd": "AI（作り話）：10倍良くなる"
+          },
+          {
+            "out": "出典：2倍の確率 ×"
+          }
+        ]
+      },
+      "layer": "expert"
+    },
+    {
+      "v": "big",
+      "step": 2,
+      "value": "2倍",
+      "label": "出典の記述：2倍の確率",
+      "sub": "スタンフォードのページ",
+      "say": "出典には、2倍の確率、とあります。",
+      "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+      "layer": "expert"
+    },
+    {
+      "v": "checklist",
+      "step": 3,
+      "show": 3,
+      "title": "3ステップ",
+      "items": [
+        "主張を3つ選ぶ",
+        "出典を開く",
+        "名前・日付・数字を照合"
+      ],
+      "sub": "ステップ3",
+      "say": "3つ目、名前と日付と数字を照合する。",
+      "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+      "layer": "expert"
+    },
+    {
+      "v": "recap",
+      "step": 4,
+      "title": "まとめ",
+      "items": [
+        "主張を3つ選ぶ",
+        "出典を開く",
+        "細部まで照合"
+      ],
+      "sub": "まとめ",
+      "say": "まとめ。選んで、開いて、照合する。",
+      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+      "v": "next",
+      "step": 4,
+      "title": "試してみよう",
+      "hint": "1つの主張を出典で確かめる",
+      "sub": "次回：AIが作る詐欺",
+      "say": "AIが出した事実が3つ。本当かどうかは、出典を開けばわかります。1つの主張で試してください。",
+      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+  ],
+  "format": "mistakes",
+  "value_types": [
+    "runnable_code",
+    "pitfalls",
+    "analysis"
+  ],
+  "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+  "sources": [
+    {
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "verified": "2026-12-06",
+      "claim": "Reduce-hallucinations guide: allow I don't know, direct quotes, retract unsupported claims, run several times and compare, still validate critical information"
+    },
+    {
+      "url": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+      "verified": "2026-12-06",
+      "claim": "Randomized experiment with about 500 students, six 50-minute lessons, twice as likely to spot questionable sites, still half the possible points; fact checkers vs historians and undergraduates; lateral reading"
+    },
+    {
+      "url": "https://cor.inquirygroup.org/",
+      "verified": "2026-12-06",
+      "claim": "Civic Online Reasoning is free; three questions: who is behind it, what is the evidence, what do other sources say"
+    },
+    {
+      "url": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+      "verified": "2026-12-06",
+      "claim": "Mata v. Avianca opinion of June 22, 2023: lawyer asked a chatbot whether a case was real, it said yes; $5,000 penalty; nothing improper in using a reliable AI tool but lawyers must ensure accuracy"
+    }
+  ],
+  "native_review": false,
+  "style": {
+    "hook": "hookq",
+    "theme": "ember"
+  }
+}
