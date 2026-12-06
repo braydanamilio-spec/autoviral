@@ -198,6 +198,12 @@ details.toc a:hover,details.toc a.on{color:var(--acc);border-inline-start-color:
 .cta{background:color-mix(in srgb,var(--free) 7%,transparent);border:1px solid color-mix(in srgb,var(--free) 40%,transparent);border-radius:16px;padding:20px 22px;margin:2.2em 0}
 .cta h2{border:0;margin:0 0 .3em;padding:0;font-size:1.2rem}
 .cta p{margin:.3em 0 .9em;color:var(--muted)}
+.toolbox{border:1px solid var(--bd);border-radius:16px;padding:16px 20px;margin:2.2em 0;display:grid;gap:10px}
+.toolbox h2{border:0;margin:0;padding:0;font-size:1.05rem}
+.tool-card{display:grid;gap:2px;padding:12px 14px;border-radius:12px;background:var(--s1);border:1px solid var(--bd);text-decoration:none;color:inherit;min-height:44px}
+.tool-card:hover{border-color:var(--free)}
+.tool-card .free{font-size:.72rem;font-weight:700;color:var(--free);text-transform:uppercase}
+.tool-card span:last-child{color:var(--muted);font-size:.9rem}
 .method{background:var(--s1);border:1px solid var(--bd);border-inline-start:4px solid var(--purple);border-radius:12px;padding:6px 18px;margin:2em 0}
 .method h2{border:0;font-size:1.05rem;margin:.8em 0 .2em;padding:0}
 .method p{font-size:.92rem;color:var(--muted)}

@@ -1901,6 +1901,7 @@ def build_article(lang, a):
     if res:
         cta = ('<aside class="cta"><h2>%s: %s</h2><p>%s</p><div class="btns"><a class="btn primary" href="%s">%s</a><a class="btn" href="%s" download>%s</a></div></aside>'
                % (esc(s["res_cta"]), esc(res["title"]), esc(res["description"]), res["url"], esc(s["res_view"]), res["mdurl"], esc(s["res_dl"])))
+    cta += tool_box(lang, a, s)
     method = ('<aside class="method"><h2>%s</h2><p>%s <a href="%s#%s">%s</a></p></aside>'
               % (esc(s["method_title"]), esc(s["method_text_auto"] if a.get("auto_published") else s["method_text"]), page_url(lang, "about"), s["how_anchor"], esc(s["how"])))
     refs = "".join('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (r["url"], esc(r["title"])) for r in tx["refs"])
@@ -2419,6 +2420,33 @@ def apps_meta(lang):
     except Exception as e:
         warn("apps meta: %s" % e)
     return out
+
+
+_AT = {}
+
+
+def tool_box(lang, a, s):
+    """'Free tool' box linking an article to its /apps tools (config/article_tools.json): retention + internal links."""
+    if lang not in APPS_LANGS:
+        return ""
+    if not _AT:
+        try:
+            _AT["map"] = json.load(open(os.path.join(REPO, "config", "article_tools.json"), encoding="utf-8"))
+        except Exception as e:
+            warn("article_tools: %s" % e)
+            _AT["map"] = {}
+    ids = [t for t in _AT["map"].get(a["id"], []) if t][:2]
+    if not ids:
+        return ""
+    if lang not in _AT:
+        _AT[lang] = {u.rstrip("/").rsplit("/", 1)[-1]: (n, u, d) for n, u, d in apps_meta(lang)}
+    out = []
+    for t in ids:
+        m = _AT[lang].get(t)
+        if not m or m[1] in a["body"]:
+            continue
+        out.append('<a class="tool-card" href="%s"><span class="free">%s</span><strong>%s</strong><span>%s</span></a>' % (m[1], esc(s["free_tag"]), esc(m[0]), esc(m[2])))
+    return ('<aside class="toolbox"><h2>%s</h2>%s</aside>' % (esc(s["nav_tools"]), "".join(out))) if out else ""
 
 
 PF_PAL = []
