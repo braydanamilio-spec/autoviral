@@ -235,3 +235,10 @@ Nothing blocks being public. Needed only before promoting to Germany/Austria/Swi
 3. **Before any ads:** Google-certified CMP for EEA/UK/CH and the policy text swap in `docs/ADS-READINESS.md` §2 (the policies say "no advertising" today).
 4. Optional legal review of the 15 legal pages.
 
+
+## 16. Push rule for parallel sessions (2026-12-06)
+`ci` takes about 11 minutes and only one run waits per group, so several sessions pushing at once cancel each other's runs and main stays unchecked.
+1. Push only when the previous `ci` run on main has finished (green or red); if it is red, fix or report it before pushing anything else.
+2. Batch work: at most one push per 20 minutes per session.
+3. Never push a red tree to see what CI says; run `bash tests/prepush.sh` first.
+4. The owner of a red job fixes it (render/** is the render session's; site, workflows and tests are ci-web's). Do not widen a gate to get green.

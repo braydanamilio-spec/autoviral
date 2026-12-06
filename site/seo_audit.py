@@ -359,7 +359,10 @@ def main():
             s = im.get("src", "")
             if s.startswith("/"): check(os.path.exists(os.path.join(PUB, s.split("?")[0].lstrip("/"))), "image file missing %s: %s" % (s, ctx(f)))
     # ---- scheduled articles: no leak of future items; every due article valid
-    now = os.environ.get("BUILD_NOW") or os.environ.get("BUILD_DATE") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M")
+    now = os.environ.get("BUILD_NOW") or os.environ.get("BUILD_DATE")
+    if not now:   # judge against the clock the build used: an article that became due between build and audit is not a failure
+        try: now = json.load(open(os.path.join(PUB, "admin", "build-stats.json"), encoding="utf-8"))["built_at"]
+        except (OSError, ValueError, KeyError): now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M")
     if len(now) == 10: now += "T23:59"
     future, due = [], []
     for fp in glob.glob(os.path.join(ROOT, "content", "*", "articles", "*.md")):
