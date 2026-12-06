@@ -35,6 +35,13 @@ Workflow: `.github/workflows/trend-radar.yml`, daily 04:53 UTC (after the 30-min
 
 Angles are *templates for hypotheses* (release / repo / debate / gap / how-to / explainer). The author must verify every claim against primary sources and add a measurement or example of their own (`docs/CONTENT-STANDARD.md`). Signals show topic and a fact-check link only.
 
+## Feedback from our own web metrics (`pipeline/data/metrics/web.json`)
+`trends.py` reads the 14-day page list (`windows["14"].pages`: path, views, optional `impressions`/`clicks`) and matches each idea's keyword to our page slugs (all keyword words in the slug, any language):
+- **Page exists** → idea gets `feedback.action = "update"`, `covered_by_us` and the ×0.6 score factor: the brief says *update that page instead of writing a new guide*.
+- **Shown but not clicked** → if the page has ≥ 100 impressions and CTR < 2 % (`clicks / impressions`) the action is `"retitle"` (+5 score, quick win): rewrite title/description.
+- Cloudflare Web Analytics has **no impressions**, so CTR appears only after a search-impressions source (e.g. Search Console) is merged into `web.json` with `impressions`/`clicks` per page. Until then only `update` can fire. While the metric is `not_connected` there is no feedback at all (`latest.json.feedback_status` shows why); nothing is guessed.
+- The admin Trends page shows the action, page path, views and CTR on the idea.
+
 ## Legal and ToS limits (hard)
 - Only public, intended-for-machines sources: RSS/Atom feeds, sitemaps, the official Hacker News Algolia API, the official GitHub REST search (already used by `radar.py`), Google autosuggest / Trends RSS endpoints used by `keywords.py`. No login, no cookies, no API key created, no HTML scraping of pages, no headless browser.
 - `robots.txt` honoured for every feed/sitemap (a disallowed or unreadable host is skipped and listed under failed sources). ≥ 1.5 s per host, descriptive User-Agent with contact page, retry with back-off, response size cap.

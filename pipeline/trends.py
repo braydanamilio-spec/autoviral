@@ -293,6 +293,39 @@ def covered(anchor, rows):
     return bool(w) and any(w <= r for r in rows)
 
 
+def web_pages(web):
+    """Pages from metrics/web.json (Cloudflare Web Analytics, optional impressions/clicks if a search source is merged in).
+    -> [{path, words, views, impressions, clicks}]. Empty when the metric is not connected: no data means no feedback, never a guess."""
+    if not isinstance(web, dict) or web.get("status") != "ok":
+        return []
+    wins = web.get("windows") or {}
+    rows = (wins.get("14") or wins.get("28") or wins.get("90") or {}).get("pages") or []
+    out = []
+    for r in rows:
+        path = str(r.get("path", ""))
+        slug = path.rstrip("/").rsplit("/", 1)[-1]
+        if len(slug) > 3:
+            out.append({"path": path, "words": set(re.sub(r"[^a-z0-9]+", " ", slug.lower()).split()), "views": int(r.get("views") or 0),
+                        "impressions": int(r.get("impressions") or 0), "clicks": int(r.get("clicks") or 0)})
+    return out
+
+
+def feedback(anchor, pages):
+    """Our own feedback for a keyword: a page already covers it -> update it instead of writing new;
+    shown often (>=100 impressions) but CTR < 2 % -> retitle. CTR needs impressions, so it only appears once such data exists."""
+    w = set(re.sub(r"[^a-z0-9]+", " ", C.fold(anchor)).split()) - {"ai"}
+    hit = [p for p in pages if w and w <= p["words"]]
+    if not hit:
+        return None
+    p = max(hit, key=lambda x: x["views"])
+    fb = {"action": "update", "path": p["path"], "views": p["views"]}
+    if p["impressions"] >= 100:
+        fb["impressions"], fb["ctr"] = p["impressions"], round(p["clicks"] / p["impressions"], 4)
+        if fb["ctr"] < 0.02:
+            fb["action"] = "retitle"
+    return fb
+
+
 def score_cluster(anchor, members, now, cover, cfg):
     eng = max(engagement(s) for s in members)
     fr = max(fresh(s, now) for s in members)
@@ -332,7 +365,7 @@ def cap(k):
     return k if (k.isupper() or any(c.isdigit() for c in k) or k in SHORT_OK) else k.title() if " " not in k else " ".join(w.upper() if w in SHORT_OK else w.capitalize() for w in k.split())
 
 
-def build_idea(anchor, members, sc, now, sug, trending):
+def build_idea(anchor, members, sc, now, sug, trending, fb=None):
     kd = kind_of(members)
     k = cap(anchor)
     youngest = max(members, key=lambda s: fresh(s, now))
@@ -360,7 +393,7 @@ def build_idea(anchor, members, sc, now, sug, trending):
             "scores": sc, "score": sc["score"], "newest": youngest["published"], "sources_n": len({s["source"] for s in members}),
             "signals": [{"title": s["title"][:140], "url": s["url"], "source": s["source"], "kind": s["kind"], "published": s["published"],
                          "points": s["points"], "lang": s["lang"]} for s in sorted(members, key=lambda s: -fresh(s, now))[:6]],
-            "status": "new", "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text."}
+            "feedback": fb, "status": "new", "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text."}
 
 
 def demand(anchors, sigs_api, langs=("en", "vi", "pt-BR", "de", "fr")):
@@ -398,6 +431,8 @@ def run(offline=False, extra=True, data=None, now=None, fetch=None, api=None):
     sigs = [x for x in sigs if fit_of(x["title"]) >= 0.2]        # only signals that sit in our niche are worth clustering
     clusters, _ = cluster(sigs, now, ents)
     cover = our_coverage()
+    web = C.load(os.path.join(C.DATA, "metrics", "web.json"), {})
+    wpages = web_pages(web)
     scored = []
     for anchor, mem in clusters:
         sc = score_cluster(anchor, mem, now, cover, cfg)
@@ -419,7 +454,12 @@ def run(offline=False, extra=True, data=None, now=None, fetch=None, api=None):
         sc["demand_suggestions"] = len(sug.get(anchor, []))
         if sc["demand_suggestions"] or tl:                  # real search demand nudges the score (max +8)
             sc["score"] = min(100, sc["score"] + min(8, sc["demand_suggestions"]) + 2 * len(tl))
-        ideas.append(build_idea(anchor, mem, sc, now, sug.get(anchor, []), [("pt-BR" if l == "pt-BR" else l) for l in tl]))
+        fb = feedback(anchor, wpages)
+        if fb:
+            sc["covered_by_us"] = True
+            if fb["action"] == "retitle":                     # a quick win: the page is seen but not clicked
+                sc["score"] = min(100, sc["score"] + 5)
+        ideas.append(build_idea(anchor, mem, sc, now, sug.get(anchor, []), [("pt-BR" if l == "pt-BR" else l) for l in tl], fb))
     ideas.sort(key=lambda i: (-i["score"], i["id"]))
     keep, nrepo = [], 0
     for i in ideas:                          # variety: repos are a minority of the day's ideas
@@ -431,7 +471,7 @@ def run(offline=False, extra=True, data=None, now=None, fetch=None, api=None):
     ideas = keep[:MAX_IDEAS]
     ok = [h for h in health if h["ok"]]
     doc = {"schema": 1, "generated_at": C.iso(now), "signals": len(sigs), "clusters": len(clusters),
-           "sources": {"total": len(health), "ok": len(ok), "failed": [{"id": h["id"], "error": h.get("error", "no data")} for h in health if not h["ok"]], "health": health},
+           "feedback_status": web.get("status", "missing") if isinstance(web, dict) else "missing", "sources": {"total": len(health), "ok": len(ok), "failed": [{"id": h["id"], "error": h.get("error", "no data")} for h in health if not h["ok"]], "health": health},
            "ideas": ideas, "limits": "Scores are heuristics from public titles/counts; competition and demand are proxies, not search volumes."}
     day = now.strftime("%Y-%m-%d")
     C.save_if_changed(os.path.join(data, "latest.json"), doc)
@@ -453,7 +493,7 @@ id `%(id)s` · score %(score)s · pattern %(pattern)s · video: %(video)s · pic
 
 ## For guides-writer
 - **Angle (ours, verify it):** %(angle)s
-- **Primary keyword:** `%(keyword)s` · **secondary:** %(sec)s
+%(fb)s- **Primary keyword:** `%(keyword)s` · **secondary:** %(sec)s
 - **Languages first:** %(langs)s, then the rest of the 15 site languages through the translation pipeline after QA.
 - **Must have (docs/CONTENT-STANDARD.md):** new verifiable value, expert layer clearly marked, sourced numbers only, our own example/measurement, no text copied from the signals below.
 - **Gates:** QC >= 92 (video), content gates for articles, human/QA gate before anything is public.
@@ -469,8 +509,17 @@ id `%(id)s` · score %(score)s · pattern %(pattern)s · video: %(video)s · pic
 
 _Generated by pipeline/trends.py on the trend-radar workflow. Scores: heat %(heat)s, fit %(fit)s, competition %(comp)s (proxy)._
 """ % {"title": i["title"], "id": i["id"], "score": i["score"], "pattern": i["pattern"], "video": i["video"], "angle": i["angle"], "keyword": i["keyword"],
-       "sec": ", ".join("`%s`" % k for k in i["keywords_secondary"]) or "-", "langs": langs, "hook_en": i["hook"]["en"], "hook_vi": i["hook"]["vi"],
+       "fb": fb_line(i), "sec": ", ".join("`%s`" % k for k in i["keywords_secondary"]) or "-", "langs": langs, "hook_en": i["hook"]["en"], "hook_vi": i["hook"]["vi"],
        "sigs": sig_lines, "heat": i["scores"]["heat"], "fit": i["scores"]["fit"], "comp": i["scores"]["competition"]}
+
+
+def fb_line(i):
+    f = i.get("feedback")
+    if not f:
+        return ""
+    if f["action"] == "retitle":
+        return "- **Feedback:** `%s` is shown (%s impressions) but CTR is %.1f %% (< 2 %%): rewrite its title/description, do not write a new page.\n" % (f["path"], f["impressions"], 100 * f["ctr"])
+    return "- **Feedback:** we already have `%s` (%s views, 14 days): UPDATE it instead of writing a new guide.\n" % (f["path"], f["views"])
 
 
 def pick(ids, data=None, now=None):
@@ -546,6 +595,16 @@ def selftest():
     assert idea["id"].startswith("t-") and idea["video"] in ("short", "long", "both") and idea["hook"]["vi"] and not re.search(r"[{}]", idea["title"] + idea["angle"] + idea["hook"]["en"] + idea["hook"]["vi"])
     assert all(s["url"].startswith("https://") for s in idea["signals"])
     assert fit_of("Cat pictures weekly") == 0 and fit_of("Claude prompt tokens") >= 0.6
+    # feedback from web metrics: not connected = none; page match = update; low CTR with enough impressions = retitle
+    assert web_pages({"status": "not_connected"}) == [] and feedback("claude code", []) is None
+    pg = web_pages({"status": "ok", "windows": {"14": {"pages": [{"path": "/guides/claude-code-hooks/", "views": 40, "impressions": 500, "clicks": 5}, {"path": "/guides/other-thing/", "views": 9}]}}})
+    f1 = feedback("claude code", pg)
+    assert f1["action"] == "retitle" and f1["ctr"] == 0.01 and feedback("other thing", pg)["action"] == "update" and "ctr" not in feedback("other thing", pg)
+    assert feedback("mcp", pg) is None
+    pg2 = web_pages({"status": "ok", "windows": {"14": {"pages": [{"path": "/guides/claude-code-hooks/", "views": 40, "impressions": 500, "clicks": 20}]}}})
+    assert feedback("claude code", pg2)["action"] == "update"
+    idea_fb = build_idea(anchor, mem, sc, now, [], [], f1)
+    assert "rewrite its title" in brief_md(idea_fb) and "UPDATE it" in brief_md(dict(idea_fb, feedback=feedback("claude code", pg2)))
     # pick -> queue + brief, idempotent, unknown ids reported, hostile ids sanitised
     C.save_if_changed(os.path.join(d, "ideas-2026-12-06.json"), {"ideas": [idea]})
     a, m = pick([idea["id"], "t-nope", "../../etc"], data=d, now=now)

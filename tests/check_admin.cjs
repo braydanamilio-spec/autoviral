@@ -60,11 +60,11 @@ const tr=JSON.parse(fs.readFileSync(path.join(D,'..','pipeline','data','trends',
 assert(tr.ideas.length>=10&&tr.ideas.length<=20,'trends: 10-20 ideas expected, got '+tr.ideas.length);
 for(const i of tr.ideas){assert(i.title&&i.angle&&i.keyword&&i.priority_langs.length&&['short','long','both'].includes(i.video)&&i.hook.en&&i.hook.vi,'trends: idea '+i.id+' incomplete');assert(i.signals.every(s=>/^https:\/\//.test(s.url)),'trends: non-https source in '+i.id)}
 tr.ideas.unshift({id:'t-x',title:'<img src=x onerror=1>',angle:'<script>1</script>',keyword:'k"><b>',keywords_secondary:['<i>'],priority_langs:['en'],video:'short',pattern:'release',hook:{en:'<b>',vi:'x'},score:99,scores:{heat:.5,fit:.5,competition:.5},signals:[{title:'<u>',url:'javascript:alert(1)',source:'s'}]});
-window.TRENDS.d=tr;window.TRENDS.q={items:[]};window.TRENDS.sel='t-x';window.CURPAGE=()=>'trends';
+tr.ideas[0].feedback={action:'retitle',path:'/guides/<b>x/',views:40,impressions:500,ctr:0.01};window.TRENDS.d=tr;window.TRENDS.q={items:[]};window.TRENDS.sel='t-x';window.CURPAGE=()=>'trends';
 for(const lang of ['vi','en']){window.LANG=lang;const h=window.VIEWS.trends();
  assert(!h.includes('<img src=x')&&!h.includes('<script>1')&&!h.includes('href="javascript')&&!h.includes('<b>"'),'trends: unescaped ('+lang+')');
  assert(!/>undefined<|\[object Object\]|NaN/.test(h)&&!/>tr_[a-z0-9_]+</.test(h),'trends ('+lang+') junk or untranslated key');
- assert(h.includes('data-trqueue')&&h.includes('data-trcopy'),'trends: safe actions missing');assert(!/data-(publish|post|approve)/.test(h),'trends must not publish');
+ assert(h.includes('data-trqueue')&&h.includes('data-trcopy'),'trends: safe actions missing');assert(h.includes('CTR 1.0%')&&!h.includes('/guides/<b>'),'trends: feedback line missing or unescaped');assert(!/data-(publish|post|approve)/.test(h),'trends must not publish');
  for(const m of h.match(/<(input|select)\b[^>]*>/g)||[])assert(/aria-label="[^"]+"/.test(m),'trends a11y: control without label '+m.slice(0,60));
  for(const m of h.match(/<button\b[^>]*>[\s\S]*?<\/button>/g)||[])assert(m.replace(/<[^>]+>/g,'').trim().length>0,'trends a11y: empty button');
  assert(/aria-pressed="(true|false)"/.test(h)&&h.includes('role="group"'),'trends a11y: toggle state missing');
