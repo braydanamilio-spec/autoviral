@@ -12,7 +12,7 @@ HN Algolia API ───────────┤
 Google autosuggest/Trends ┘   (free, cached, via keywords.py)
 admin > Trends ─ "Add to review queue" copies `gh workflow run trend-radar.yml -f pick=<id>` ─► queue.json + briefs/<id>.md
 ```
-Workflow: `.github/workflows/trend-radar.yml`, daily 04:23 UTC (after the 30-minute news crawl has data), free Actions minutes (~3 min). Pause with repo variable `TRENDS_PAUSED=true`. Manual run with input `pick` queues ideas and writes briefs, nothing else.
+Workflow: `.github/workflows/trend-radar.yml`, daily 04:53 UTC (after the 30-minute news crawl has data), free Actions minutes (~3 min). Pause with repo variable `TRENDS_PAUSED=true`. Manual run with input `pick` queues ideas and writes briefs, nothing else.
 
 ## Files
 | Path | Content |
