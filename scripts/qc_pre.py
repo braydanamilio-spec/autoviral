@@ -252,6 +252,28 @@ def visible_text(sc):
     walk({k: v for k, v in sc.items() if k not in ("v", "say")}); return " ".join(out)
 
 
+REVEAL_EVERY, THIN_SECONDS, DOMINANT = 3.0, 12.0, 0.4
+
+
+def pace_notes(scenes, lang):
+    """Advice only (never scored): predict before rendering where a scene holds still or looks thin.
+    A scene needs roughly one new thing on screen every REVEAL_EVERY s; the renderer's camera steps only paper over the rest."""
+    notes, kinds = [], [sc.get("v") for sc in scenes]
+    for i, sc in enumerate(scenes):
+        sec = nwords(str(sc.get("say", ""))) / WPM.get(lang, 150) * 60
+        things = 1 + sum(len(sc[k]) for k in ("items", "nodes", "lines", "chips", "beats") if isinstance(sc.get(k), list))
+        things += sum(len(sc[k].get("items", [])) for k in ("left", "right") if isinstance(sc.get(k), dict))
+        things += len((sc.get("viz") or {}).get("items", []))
+        if sec > THIN_SECONDS and things <= 2 and sc.get("v") in ("quote", "stat", "meter", "title"):
+            notes.append("scene %d (%s): ~%.0f s of narration over a thin card: add items / beats / a diagram, or split" % (i, sc.get("v"), sec))
+        elif sec > REVEAL_EVERY * (things + 2):
+            notes.append("scene %d (%s): ~%.0f s with %d things to reveal: picture will hold still" % (i, sc.get("v"), sec, things))
+    for k in sorted(set(kinds), key=str):
+        if len(kinds) >= 10 and kinds.count(k) > DOMINANT * len(kinds):
+            notes.append("one card type dominates: %s is %d of %d scenes" % (k, kinds.count(k), len(kinds)))
+    return notes
+
+
 class Crit:
     """One rubric criterion = list of (name, weight, fraction 0-1, note). Critical fails are collected separately."""
     def __init__(s, key): s.key, s.checks = key, []
@@ -537,7 +559,7 @@ def evaluate(path, hist_base=None, judge=None):
         critical += ["judge: " + x for x in judge.get("critical", [])]
         judge_info = {"model": judge.get("model"), "reviewed": judge.get("reviewed")}
     return {"file": path, "kind": kind, "lang": lang, "gate": "pre", "score": round(total, 1), "threshold": THRESHOLD, "criteria": per, "critical": critical,
-            "fixes": fixes, "judge": judge_info, "stats": {"scenes": nsc, "words": nw, "est_min": round(est_min, 2)},
+            "fixes": fixes, "advice": pace_notes(scenes, lang), "judge": judge_info, "stats": {"scenes": nsc, "words": nw, "est_min": round(est_min, 2)},
             "status": "pass" if total >= THRESHOLD and not critical else "qc_failed" if total < THRESHOLD or critical else "pass"}
 
 
@@ -561,6 +583,7 @@ def main(argv):
         for k, v in r["criteria"].items(): print("   %-14s %5.1f / %d" % (k, v["score"], v["max"]))
         for x in r["critical"]: print("   CRITICAL:", x)
         for x in r["fixes"]: print("   fix:", x)
+        for x in r["advice"][:12]: print("   advice:", x)
     if out: json.dump(res if len(res) > 1 else res[0], open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     sm = os.environ.get("GITHUB_STEP_SUMMARY")
     if sm:
