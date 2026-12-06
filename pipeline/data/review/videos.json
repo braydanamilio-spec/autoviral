@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T12:06:30Z",
+ "updated": "2026-12-06T12:06:41Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1116,6 +1116,27 @@
     "alert": false
    },
    "updated": "2026-12-06T12:06:30Z"
+  },
+  {
+   "id": "context-windows.fr",
+   "slug": "context-windows",
+   "lang": "fr",
+   "kind": "long",
+   "title": "Comment fonctionne vraiment la fenêtre de contexte de l'IA (et pourquoi vos chats se dégradent)",
+   "stage": "draft_silent",
+   "script_sha": "585cb67f38f9e770",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 47647399625,
+    "since": "2026-12-06T12:06:41Z",
+    "sig": "1779bca1307184f3",
+    "script_sha": "585cb67f38f9e770",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-06T12:06:41Z"
   }
  ]
 }
