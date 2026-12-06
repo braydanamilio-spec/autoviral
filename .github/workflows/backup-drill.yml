@@ -1,6 +1,6 @@
 name: backup-drill
 # Weekly restore drill (docs/BACKUP.md): clone the mirror and build the site; verify the media backup is
-# < 26 h old and restores byte-identical. Fails loudly (GitHub emails the owner). Skips green without secrets.
+# < 26 h old and restores byte-identical. Fails loudly (GitHub emails the owner). Without the HF secrets it is RED (NO BACKUP); a missing mirror is a warning.
 on:
   schedule:
     - cron: "52 5 * * 0"   # Sundays, ~3.5 h after the nightly backup
@@ -18,7 +18,11 @@ jobs:
       - name: Check secrets
         run: |
           [ "$HAS_MIRROR" = true ] || echo "::warning::mirror drill skipped: secrets not set (docs/BACKUP.md)"
-          [ "$HAS_MEDIA" = true ] || echo "::warning::media drill skipped: secrets not set (docs/BACKUP.md)"
+          if [ "$HAS_MEDIA" != true ]; then
+            echo "::error title=NO BACKUP::media drill cannot run: secrets BACKUP_HF_TOKEN / BACKUP_HF_REPO are not set, so there is no media backup to restore (docs/BACKUP.md)"
+            printf '## NO BACKUP\nSecrets `BACKUP_HF_TOKEN` / `BACKUP_HF_REPO` are not set: there is no media backup to restore.\n' >> "$GITHUB_STEP_SUMMARY"
+            echo "NOBACKUP=1" >> "$GITHUB_ENV"
+          fi
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { fetch-depth: 0, persist-credentials: false }
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
@@ -39,3 +43,6 @@ jobs:
         run: |
           pip install -q huggingface_hub==0.34.4
           python3 scripts/backup_drill.py media
+      - name: Fail when there is no media backup
+        if: ${{ !cancelled() && env.NOBACKUP == '1' }}
+        run: exit 1
