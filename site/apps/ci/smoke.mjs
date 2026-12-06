@@ -238,6 +238,7 @@ TESTS['prompt-diff'] = async (page) => {
   await page.fill('#b', 'You are a helpful bot. Be polite. Never lie.');
   await page.waitForFunction(() => document.querySelectorAll('#dv ins').length >= 2 && document.querySelector('#k_add').textContent.startsWith('+'), null, { timeout: 8000 });
   if (!(await page.locator('#dv ins').first().textContent()).includes('helpful')) throw new Error('addition not highlighted');
+  if (await page.evaluate(() => getComputedStyle(document.querySelector('#dv')).display) !== 'block') throw new Error('diff box must be a block, not a grid: words would stack');
   await page.fill('#b', 'You are a bot. Be polite.');
   await page.waitForFunction(() => document.querySelectorAll('#dv ins,#dv del').length === 0 && document.querySelector('#cpy').disabled, null, { timeout: 8000 });
   return 'diff ok';
@@ -261,6 +262,7 @@ TESTS['prompt-library'] = async (page) => {
   await page.waitForFunction(() => document.querySelectorAll('#vl li').length === 2, null, { timeout: 8000 });
   await page.locator('#vl li').nth(1).locator('button').nth(1).click();
   await page.waitForFunction(() => document.querySelectorAll('#dv ins,#dv del').length > 0, null, { timeout: 8000 });
+  if (await page.evaluate(() => getComputedStyle(document.querySelector('#dv')).display) !== 'block') throw new Error('diff box must be a block');
   await page.locator('#vl li').nth(1).locator('button').first().click();
   await page.waitForFunction(() => document.querySelector('#txt').value === 'You are a bot. Be polite.');
   await page.fill('#q', 'nomatchhere');
