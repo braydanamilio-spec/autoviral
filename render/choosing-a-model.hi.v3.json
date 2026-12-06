@@ -1,0 +1,215 @@
+{
+ "outro": {
+  "takeaway": "रैंकिंग नहीं, अपना काम परखें।",
+  "action": "2 उम्मीदवारों पर 5 इनपुट चलाएँ।",
+  "next": "AI एजेंट"
+ },
+ "lang": "hi",
+ "voice": "Lekha",
+ "series": "AI कदम दर कदम",
+ "ep": "एपिसोड 12",
+ "title": "AI मॉडल चुनें: रैंक नहीं, टेस्ट",
+ "steps": [
+  "समस्या",
+  "5 इनपुट",
+  "स्कोर",
+  "3 पैमाने"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "सबसे अच्छा AI मॉडल?",
+    "5 से पूछो, 5 जवाब"
+   ],
+   "say": "सबसे अच्छा AI मॉडल कौन-सा? 5 लोगों से पूछिए, 5 जवाब।",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "टेस्ट",
+   "sub": "रैंकिंग पर नहीं, ख़ुद परखें",
+   "say": "रैंकिंग पर भरोसा मत कीजिए, अपना काम टेस्ट कीजिए।",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "5",
+   "label": "आपके अपने काम के असली इनपुट",
+   "sub": "असली काम जैसा नमूना",
+   "say": "अपने काम से 5 असली इनपुट लीजिए।",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "वही 5, वही जाँच?",
+   "sub": "निष्पक्ष तुलना",
+   "say": "सब पर वही 5 इनपुट चलाएँ, एक ही तरह से नापें।",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "एक उदाहरण: एक मॉडल 5 में से 3 पास करता है, दूसरा 4।",
+   "sub": "गढ़ी संख्याएँ",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection",
+   "caption": "नमूना स्कोरशीट",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "वही 5 इनपुट चलाओ: A, B"
+     },
+     {
+      "out": "A: 3/5 पास"
+     },
+     {
+      "out": "B: 4/5 पास"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 जाँच",
+   "items": [
+    "5 इनपुट पास?",
+    "रफ़्तार और लागत?",
+    "प्राइवेसी, संदर्भ?"
+   ],
+   "sub": "जाँच 1",
+   "say": "एक: क्या वह आपके 5 इनपुट पर पास हुआ?",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "जाँच + सुधार",
+   "label": "अपना समय भी गिनें",
+   "sub": "सिर्फ़ बिल नहीं",
+   "say": "जाँचने और सुधारने में लगा अपना समय भी गिनिए।",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 जाँच",
+   "items": [
+    "5 इनपुट पास?",
+    "रफ़्तार और लागत?",
+    "प्राइवेसी, संदर्भ?"
+   ],
+   "sub": "जाँच 2",
+   "say": "दो: रफ़्तार और लागत, जितनी बार चलाएँगे उसके हिसाब से।",
+   "src": "https://developers.openai.com/api/docs/guides/model-selection",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "जाल: बड़ा संदर्भ अपने आप बेहतर नहीं होता।",
+   "sub": "आधिकारिक दस्तावेज़ों से",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "caption": "ज़्यादा, मतलब बेहतर नहीं",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "टोकन बढ़ें"
+     },
+     {
+      "out": "सटीकता घट सकती है"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 जाँच",
+   "items": [
+    "5 इनपुट पास?",
+    "रफ़्तार और लागत?",
+    "प्राइवेसी, संदर्भ?"
+   ],
+   "sub": "जाँच 3",
+   "say": "तीन: प्राइवेसी, और जितना संदर्भ चाहिए।",
+   "src": "https://developers.openai.com/api/docs/guides/your-data"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "सार",
+   "items": [
+    "अपना काम टेस्ट करें",
+    "5 इनपुट, एक जाँच",
+    "सबसे हल्का जो पास"
+   ],
+   "sub": "सार",
+   "say": "सार: अपना काम टेस्ट करें, फिर सबसे हल्का चुनें जो पास हो।",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "अभी आज़माएँ",
+   "hint": "2 उम्मीदवारों पर 5 इनपुट चलाएँ",
+   "sub": "अगला: AI एजेंट",
+   "say": "तो सबसे अच्छा मॉडल कौन-सा? जो आपके 5 इनपुट जीते। अभी करें: 2 उम्मीदवार परखें।",
+   "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  }
+ ],
+ "format": "comparison",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "इस वीडियो में AI से बनी आवाज़ और कोड से बने दृश्य हैं; तथ्य दिए गए स्रोतों से जाँचे गए। माने गए आँकड़े केवल उदाहरण हैं। अनुवाद की अभी किसी मूल हिन्दी भाषी ने समीक्षा नहीं की है।",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+   "verified": "2026-12-06",
+   "claim": "कसौटियाँ; मूल्यांकन-सेट सबसे अहम; अपने प्रॉम्प्ट और डेटा से परखें"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/model-selection",
+   "verified": "2026-12-06",
+   "claim": "वही इनपुट; जाँच और सुधार का समय गिनें; सबसे हल्की सेटिंग"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "verified": "2026-12-06",
+   "claim": "मूल्यांकन असली काम से मेल खाएँ"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/your-data",
+   "verified": "2026-12-06",
+   "claim": "API डेटा पर कंपनी का पन्ना"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-06",
+   "claim": "ज़्यादा संदर्भ अपने आप बेहतर नहीं"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

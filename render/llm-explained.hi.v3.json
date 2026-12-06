@@ -1,0 +1,199 @@
+{
+ "outro": {
+  "takeaway": "वह चुनता है, ढूँढता नहीं।",
+  "action": "जवाब का एक तथ्य जाँचें।",
+  "next": "RAG क्या है?"
+ },
+ "lang": "hi",
+ "voice": "Lekha",
+ "series": "AI कदम दर कदम",
+ "ep": "एपिसोड 12",
+ "title": "AI ढूँढता है या अंदाज़ा लगाता है?",
+ "steps": [
+  "विचार",
+  "तरीक़ा",
+  "समस्या",
+  "उपयोग"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI ढूँढता है",
+    "या 1 शब्द चुनता है?"
+   ],
+   "say": "AI ढूँढता है या 1 शब्द का अंदाज़ा लगाता है?",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "अगला शब्द",
+   "sub": "यही मूल विचार है",
+   "say": "मूल रूप से वह अगला शब्द चुनता है।",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "टोकन",
+   "label": "शब्द, शब्द का हिस्सा या अक्षर",
+   "sub": "एक बार में एक टुकड़ा",
+   "say": "वह एक छोटा टुकड़ा, यानी टोकन, एक बार में लिखता है।",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "वह हर संभव टुकड़े को अंक देता है, फिर एक चुनता है।",
+   "sub": "काल्पनिक अंक",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+   "caption": "स्कोर दो, फिर चुनो",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "छाता: 60  टोपी: 25"
+     },
+     {
+      "out": "चुनता है: छाता"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "तो क्या हमेशा सच?",
+   "sub": "देखें वह कैसे सीखता है",
+   "say": "तो क्या वह हमेशा सच बोलता है?",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "संभावित",
+   "label": "सच के बराबर नहीं",
+   "sub": "सधा हुआ, सच नहीं",
+   "say": "नहीं। वह संभावित पाठ बनाना सीखता है, तथ्य जाँचना नहीं।",
+   "src": "https://arxiv.org/abs/2509.04664",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 सुरक्षित आदतें",
+   "items": [
+    "दुर्लभ तथ्य जाँचें",
+    "उद्धरण माँगें",
+    "पता नहीं कहने दें"
+   ],
+   "sub": "आदत 1",
+   "say": "एक: दुर्लभ नाम, संख्या और तारीख़ जाँचें।",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "एक नमूना प्रॉम्प्ट: सिर्फ़ इस पाठ से जवाब दो।",
+   "sub": "एक उदाहरण",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "यह पंक्ति चिपकाएँ",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "सिर्फ़ इस पाठ से जवाब दो।"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 सुरक्षित आदतें",
+   "items": [
+    "दुर्लभ तथ्य जाँचें",
+    "उद्धरण माँगें",
+    "पता नहीं कहने दें"
+   ],
+   "sub": "आदत 2",
+   "say": "दो: लंबे दस्तावेज़ में शब्दशः उद्धरण माँगें।",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 सुरक्षित आदतें",
+   "items": [
+    "दुर्लभ तथ्य जाँचें",
+    "उद्धरण माँगें",
+    "पता नहीं कहने दें"
+   ],
+   "sub": "आदत 3",
+   "say": "तीन: उसे पता नहीं कहने की छूट दें।",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "सार",
+   "items": [
+    "अगला शब्द चुनता है",
+    "चुपके से खोज नहीं",
+    "सधा, सच नहीं"
+   ],
+   "sub": "सार",
+   "say": "सार: वह अगला शब्द चुनता है, ढूँढता नहीं।",
+   "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "अभी आज़माएँ",
+   "hint": "जवाब का एक तथ्य जाँचें",
+   "sub": "अगला: RAG",
+   "say": "तो AI अंदाज़ा लगाता है, ढूँढता नहीं। अभी करें: एक तथ्य जाँचें।",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "qa",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "इस वीडियो में AI से बनी आवाज़ और कोड से बने दृश्य हैं; तथ्य दिए गए स्रोतों से जाँचे गए। माने गए आँकड़े केवल उदाहरण हैं। अनुवाद की अभी किसी मूल हिन्दी भाषी ने समीक्षा नहीं की है।",
+ "sources": [
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+   "verified": "2026-12-06",
+   "claim": "LLM = ऑटोकम्प्लीट; टोकन = शब्द, हिस्सा या अक्षर"
+  },
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-06",
+   "claim": "भ्रम वर्गीकरण की भूल; मूल्यांकन अंदाज़े को इनाम देते हैं"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "पता नहीं की छूट; सीधे उद्धरण; तरीक़े घटाते हैं, मिटाते नहीं"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

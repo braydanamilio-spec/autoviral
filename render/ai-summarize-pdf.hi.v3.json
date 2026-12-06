@@ -1,0 +1,222 @@
+{
+ "outro": {
+  "takeaway": "सधा हुआ पूरा नहीं होता।",
+  "action": "पन्ना-संख्या के साथ उद्धरण माँगें।",
+  "next": "बेहतर प्रॉम्प्ट लिखना"
+ },
+ "lang": "hi",
+ "voice": "Lekha",
+ "series": "AI कदम दर कदम",
+ "ep": "एपिसोड 8",
+ "title": "PDF का AI सारांश, तथ्य बचाकर",
+ "steps": [
+  "समस्या",
+  "उद्धरण",
+  "खंड",
+  "जाँच"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "सधा AI सारांश,",
+    "लेकिन तथ्य बचे?"
+   ],
+   "say": "सधा हुआ AI सारांश, लेकिन क्या तथ्य बचे हैं?",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "उद्धरण",
+   "sub": "सटीक शब्द दिखवाएँ",
+   "say": "हल: उससे सटीक शब्द उद्धृत करवाइए।",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "+ पन्ना",
+   "label": "हर उद्धरण के साथ पन्ना-संख्या",
+   "sub": "जाँचने को पन्ना खोलें",
+   "say": "हर उद्धरण के साथ पन्ना-संख्या जुड़वाइए।",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "यह प्रॉम्प्ट कॉपी करें: उद्धृत करो, पन्ना बताओ, न मिले तो कह दो।",
+   "sub": "हमारा लिखा साँचा",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "यह प्रॉम्प्ट कॉपी करें",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "जो जवाब दे, उद्धृत करो, पन्ना बताओ।"
+     },
+     {
+      "out": "न मिले? कहो: कोई उद्धरण नहीं।"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "पूरी फ़ाइल क्यों नहीं?",
+   "sub": "जगह का असर पड़ता है",
+   "say": "पूरी फ़ाइल एक साथ क्यों न चिपकाएँ?",
+   "src": "https://arxiv.org/abs/2307.03172"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "2023 के अध्ययन में जवाब दस्तावेज़ 1 में हो तो 75.8 प्रतिशत सही, दसवें में 53.8।",
+   "sub": "एक मॉडल, 20 दस्तावेज़",
+   "src": "https://arxiv.org/abs/2307.03172",
+   "caption": "जवाब की जगह मायने रखती है",
+   "tone": "yellow",
+   "visual": {
+    "kind": "bars",
+    "unit": "%",
+    "items": [
+     {
+      "label": "दस्तावेज़ 1",
+      "value": 75.8,
+      "color": "green"
+     },
+     {
+      "label": "दस्तावेज़ 10",
+      "value": 53.8,
+      "color": "red"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 क़दम",
+   "items": [
+    "उद्धरण और पन्ने",
+    "एक बार में एक खंड",
+    "3 दावे जाँचें"
+   ],
+   "sub": "क़दम 1",
+   "say": "एक: पन्ना-संख्या के साथ उद्धरण माँगें।",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "दो: एक बार में एक खंड, पूरी फ़ाइल नहीं।",
+   "sub": "एक उदाहरण",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "caption": "एक हिस्सा, एक बार",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "सिर्फ़ भाग 3 (पन्ने 41 से 58)।"
+     },
+     {
+      "out": "5 बुलेट, हर एक में 1 उद्धरण।"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 क़दम",
+   "items": [
+    "उद्धरण और पन्ने",
+    "एक बार में एक खंड",
+    "3 दावे जाँचें"
+   ],
+   "sub": "क़दम 2",
+   "say": "एक खंड से हर नोट इतना छोटा रहता है कि जाँचा जा सके।",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 क़दम",
+   "items": [
+    "उद्धरण और पन्ने",
+    "एक बार में एक खंड",
+    "3 दावे जाँचें"
+   ],
+   "sub": "क़दम 3",
+   "say": "तीन: 3 दावे चुनें और स्रोत से मिलाएँ।",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "सार",
+   "items": [
+    "उद्धरण और पन्ने",
+    "एक बार में एक खंड",
+    "3 दावे जाँचें"
+   ],
+   "sub": "सार",
+   "say": "सार: उद्धरण, खंड, फिर तीन जाँच।",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "अभी आज़माएँ",
+   "hint": "सारांश के 3 उद्धृत पन्ने खोलें",
+   "sub": "अगला: प्रॉम्प्ट लिखना",
+   "say": "तो सधा सारांश तथ्य छोड़ सकता है। अभी करें: तीन उद्धृत पन्ने खोलें।",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "runnable_code",
+  "analysis"
+ ],
+ "disclosure": "इस वीडियो में AI से बनी आवाज़ और कोड से बने दृश्य हैं; तथ्य दिए गए स्रोतों से जाँचे गए। माने गए आँकड़े केवल उदाहरण हैं। अनुवाद की अभी किसी मूल हिन्दी भाषी ने समीक्षा नहीं की है।",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-06",
+   "claim": "Lost in the Middle: 20 दस्तावेज़ GPT-3.5-Turbo 75.8% पहला बनाम 53.8% दसवाँ; 2023 के मॉडल"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "पहले उद्धरण; दावों को उद्धरण से जाँचें; घटाते हैं, मिटाते नहीं"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "लंबे दस्तावेज़ों के लिए पहले संबंधित हिस्से उद्धृत करवाएँ"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "verified": "2026-12-06",
+   "claim": "घने PDF को खंडों में बाँटें"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

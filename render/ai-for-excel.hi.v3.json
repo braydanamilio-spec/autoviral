@@ -1,0 +1,226 @@
+{
+ "outro": {
+  "takeaway": "AI टोटल देता है, जाँचना आपका काम।",
+  "action": "भरोसे से पहले 3 पंक्तियाँ जोड़ें।",
+  "next": "प्रॉम्प्ट कैसे लिखें"
+ },
+ "lang": "hi",
+ "voice": "Lekha",
+ "series": "AI कदम दर कदम",
+ "ep": "एपिसोड 12",
+ "title": "AI का दिया टोटल: क्या वह सही है?",
+ "steps": [
+  "टोटल",
+  "जोड़ें",
+  "मिलाएँ",
+  "नियम"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI ने दिया 1 टोटल।",
+    "क्या वह सही है?"
+   ],
+   "say": "AI ने 1 टोटल दिया। क्या वह सही है?",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "जाँचिए",
+   "sub": "भरोसे से पहले",
+   "say": "भरोसा मत कीजिए, जाँचिए।",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "3",
+   "label": "पंक्तियाँ, जिन्हें हाथ से जोड़ सकें",
+   "sub": "माना हुआ डेटा",
+   "say": "3 ऐसी पंक्तियाँ लीजिए जिन्हें आप हाथ से जोड़ सकें।",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "तीन पंक्तियाँ: उत्तर 120, दक्षिण 80, उत्तर 50।",
+   "sub": "एक उदाहरण",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "caption": "3 नमूना पंक्तियाँ",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "उत्तर  पेन  120"
+     },
+     {
+      "out": "दक्षिण  पेन   80"
+     },
+     {
+      "out": "उत्तर  पेन   50"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "उत्तर का टोटल?",
+   "sub": "पहले हाथ से जोड़ें",
+   "say": "उत्तर का टोटल कितना है?",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "170",
+   "label": "120 + 50, हाथ से",
+   "sub": "माना हुआ डेटा",
+   "say": "120 जमा 50, यानी 170।",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "सही फ़ॉर्मूला भी 170 ही दिखाएगा।",
+   "sub": "एक उदाहरण",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "caption": "मेल: 170",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "=SUMIFS(C2:C4,A2:A4,\"उत्तर\")"
+     },
+     {
+      "out": "170  सही"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 नियम",
+   "items": [
+    "कॉलम बताएँ, डेटा नहीं",
+    "फ़ॉर्मूला और वजह माँगें",
+    "3 पंक्तियों पर परखें"
+   ],
+   "sub": "नियम 1",
+   "say": "एक: डेटा नहीं, कॉलम बताएँ।",
+   "src": "https://support.google.com/docs/answer/3238496"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 नियम",
+   "items": [
+    "कॉलम बताएँ, डेटा नहीं",
+    "फ़ॉर्मूला और वजह माँगें",
+    "3 पंक्तियों पर परखें"
+   ],
+   "sub": "नियम 2",
+   "say": "दो: फ़ॉर्मूला और उसकी वजह माँगें।",
+   "src": "https://support.google.com/docs/answer/3238496"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "250 दिखे तो दक्षिण ग़लती से जुड़ गया।",
+   "sub": "एक उदाहरण",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "caption": "ग़लत: 250",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "=SUM(C2:C4)"
+     },
+     {
+      "out": "250  ग़लत"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 नियम",
+   "items": [
+    "कॉलम बताएँ, डेटा नहीं",
+    "फ़ॉर्मूला और वजह माँगें",
+    "3 पंक्तियों पर परखें"
+   ],
+   "sub": "नियम 3",
+   "say": "तीन: 3 पंक्तियों पर परखें।",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "सार",
+   "items": [
+    "कॉलम बताएँ, डेटा नहीं",
+    "फ़ॉर्मूला और वजह",
+    "हाथ से 3 पंक्तियाँ जोड़ें"
+   ],
+   "sub": "सार",
+   "say": "सार: कॉलम बताएँ, वजह पूछें, हाथ से जोड़ें।",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "अभी आज़माएँ",
+   "hint": "टोटल पर भरोसे से पहले 3 पंक्तियाँ जोड़ें",
+   "sub": "अगला: प्रॉम्प्ट लिखना",
+   "say": "तो क्या टोटल सही था? अभी करें: 3 पंक्तियाँ हाथ से जोड़ें।",
+   "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+  }
+ ],
+ "format": "case_study",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "इस वीडियो में AI से बनी आवाज़ और कोड से बने दृश्य हैं; तथ्य दिए गए स्रोतों से जाँचे गए। माने गए आँकड़े केवल उदाहरण हैं। अनुवाद की अभी किसी मूल हिन्दी भाषी ने समीक्षा नहीं की है।",
+ "sources": [
+  {
+   "url": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+   "verified": "2026-12-06",
+   "claim": "SUMIFS का सिंटैक्स और शर्तें"
+  },
+  {
+   "url": "https://support.google.com/docs/answer/3238496",
+   "verified": "2026-12-06",
+   "claim": "Google Sheets SUMIFS: पंक्ति को सभी कसौटियाँ पूरी करनी होती हैं"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+   "verified": "2026-12-06",
+   "claim": "XLOOKUP: डिफ़ॉल्ट सटीक मिलान; न मिलने पर संदेश"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}
