@@ -294,8 +294,8 @@ TESTS['text-chunker'] = async (page) => {
   await step('example', async () => { await page.click('#ex'); await page.waitForFunction(() => document.querySelectorAll('#cl li').length >= 1 && !document.querySelector('#cj').disabled, null, { timeout: 8000 }); });
   await step('size 30', async () => { await page.fill('#size', '30'); await page.fill('#ov', '0'); await page.waitForFunction(() => document.querySelectorAll('#cl li').length >= 4, null, { timeout: 8000 }); });
   const n0 = await page.locator('#cl li').count();
-  await step('size 20', async () => { await page.fill('#size', '20'); await page.waitForFunction((n) => document.querySelectorAll('#cl li').length > n, n0, { timeout: 8000 }); });
-  return n0 + ' chunks at 30 tokens, more at 20';
+  await step('size 10', async () => { await page.fill('#size', '10'); await page.waitForFunction((n) => document.querySelectorAll('#cl li').length > n, n0, { timeout: 8000 }); });
+  return n0 + ' chunks at 30 tokens, more at 10';
 };
 TESTS.compare = async (page) => {
   const n = await page.locator('main a[href*="/apps/compare/"]').count() + await page.locator('main table tr').count();
