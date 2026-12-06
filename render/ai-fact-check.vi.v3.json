@@ -1,0 +1,207 @@
+{
+ "outro": {
+  "takeaway": "AI nói chắc, bạn phải kiểm.",
+  "action": "Mở nguồn gốc của một ý hôm nay.",
+  "next": "Lừa đảo giọng nói"
+ },
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 13",
+ "title": "AI nói chắc: nó có đúng không?",
+ "steps": [
+  "CHẮC CHẮN",
+  "VỤ ÁN",
+  "NGUỒN",
+  "3 BƯỚC"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI đưa 3 thông tin.",
+    "Chúng đúng không?"
+   ],
+   "say": "AI đưa 3 thông tin. Chúng đúng không?",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "NGUỒN",
+   "sub": "không phải lời hứa của AI",
+   "say": "Hãy xin nguồn, đừng tin lời hứa.",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Năm 2023, một luật sư hỏi chatbot một vụ án có thật không. Nó nói là có.",
+   "sub": "Theo phán quyết của tòa",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+   "caption": "CÂU HỎI",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Varghese có phải vụ án thật không?"
+     },
+     {
+      "out": "AI: có, nó tồn tại ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "5.000 USD",
+   "label": "tiền phạt: các vụ án không tồn tại",
+   "sub": "Tòa liên bang Mỹ, 22/6/2023",
+   "say": "Các vụ án không hề tồn tại. Tòa phạt các luật sư 5.000 đô la.",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "AI CÓ THỂ XÁC NHẬN?",
+   "sub": "Không phải chính nó",
+   "say": "Vậy ai xác nhận được? Không phải chính AI đó.",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 BƯỚC",
+   "items": [
+    "Chọn 3 ý quan trọng",
+    "Mở nguồn gốc",
+    "Khớp tên, ngày, số"
+   ],
+   "sub": "Bước 1",
+   "say": "Một: chọn ba ý quan trọng.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 BƯỚC",
+   "items": [
+    "Chọn 3 ý quan trọng",
+    "Mở nguồn gốc",
+    "Khớp tên, ngày, số"
+   ],
+   "sub": "Bước 2",
+   "say": "Hai: mở nguồn gốc ra xem.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Ba: khớp từng con số. Ví dụ bịa: AI nói gấp mười lần, nguồn nói gấp đôi.",
+   "sub": "Ví dụ bịa để minh họa",
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "caption": "SAI: 10X VÀ 2X",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "AI (bịa): giỏi gấp 10 lần"
+     },
+     {
+      "out": "Nguồn: giỏi gấp đôi ✗"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "2X",
+   "label": "gấp đôi, theo nguồn",
+   "sub": "Trang của Stanford",
+   "say": "Nguồn chỉ nói gấp đôi.",
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 BƯỚC",
+   "items": [
+    "Chọn 3 ý quan trọng",
+    "Mở nguồn gốc",
+    "Khớp tên, ngày, số"
+   ],
+   "sub": "Bước 3",
+   "say": "Ba: khớp tên, ngày và con số.",
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "TÓM TẮT",
+   "items": [
+    "Chọn ba ý",
+    "Mở nguồn gốc",
+    "Khớp từng chi tiết"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại: chọn ý, mở nguồn, khớp chi tiết.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "LÀM NGAY",
+   "hint": "Kiểm một ý với nguồn gốc",
+   "sub": "Tập sau: lừa đảo giọng nói",
+   "say": "Vậy 3 thông tin đó đúng không? Mở nguồn ra xem. Làm ngay với một ý.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Ví dụ ghi là bịa hoặc giả định chỉ để minh họa.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Hướng dẫn giảm ảo giác: cho phép nói không biết, trích dẫn nguyên văn, rút lại ý không có trích dẫn, chạy nhiều lần để so sánh, vẫn phải kiểm tra thông tin quan trọng"
+  },
+  {
+   "url": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "verified": "2026-12-06",
+   "claim": "Thí nghiệm ngẫu nhiên khoảng 500 học sinh, sáu bài 50 phút, giỏi gấp đôi trong việc nhận ra trang web đáng ngờ, vẫn chỉ đạt nửa số điểm; người kiểm chứng chuyên nghiệp so với sử gia và sinh viên; đọc ngang"
+  },
+  {
+   "url": "https://cor.inquirygroup.org/",
+   "verified": "2026-12-06",
+   "claim": "Chương trình Civic Online Reasoning miễn phí; ba câu hỏi: ai đứng sau, bằng chứng là gì, các nguồn khác nói gì"
+  },
+  {
+   "url": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+   "verified": "2026-12-06",
+   "claim": "Phán quyết Mata v. Avianca ngày 22/6/2023: luật sư hỏi chatbot một vụ án có thật không, nó trả lời là thật; phạt 5.000 đô la; nhận xét không có gì sai khi dùng công cụ AI đáng tin nhưng luật sư vẫn phải đảm bảo chính xác"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}

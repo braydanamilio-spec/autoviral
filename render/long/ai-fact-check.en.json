@@ -1,0 +1,641 @@
+{
+ "outro": {
+  "takeaway": "Pick three claims, find the source, match every detail.",
+  "action": "Check one claim against a primary source today.",
+  "next": "Spotting AI-made scams"
+ },
+ "lang": "en",
+ "tts": "auto",
+ "series": "AI STEP BY STEP",
+ "ep": "LONG 13",
+ "title": "Check any AI answer in 5 minutes",
+ "thumb": {
+  "line1": "AI SOUNDS SURE:",
+  "line2": "IS IT RIGHT?",
+  "badge": "!",
+  "tag": "5-MINUTE CHECK"
+ },
+ "chapters": [
+  {
+   "title": "Intro",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Your AI sounds sure, but is it right? Sounding sure is not proof. By the end of this video, you will have a five minute routine to check any AI answer before you rely on it.",
+     "lines": [
+      "AI SOUNDS SURE.",
+      "IS IT RIGHT?"
+     ],
+     "tag": "THE 5-MINUTE CHECK",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Here is the usual mistake. People read a smooth answer, nod along, and paste it into an email or a report. A better habit is to treat the answer as a draft, and check the few parts that would hurt if they were wrong.",
+     "title": "TWO HABITS",
+     "left": {
+      "title": "Copy and paste",
+      "items": [
+       "Read it once",
+       "Nod along",
+       "Paste it in"
+      ]
+     },
+     "right": {
+      "title": "Draft and check",
+      "items": [
+       "Treat it as a draft",
+       "Pick key claims",
+       "Check, then use"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "nod along",
+      "draft"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Here is the routine, in five steps. Pick the three claims that matter. Find a primary source for each. Check the names, dates and numbers. Ask for quotes and links, then open them. And if a source is unfamiliar, read laterally. It fits in five minutes, and I will show you a real example.",
+     "title": "5 STEPS",
+     "items": [
+      "Pick 3 claims",
+      "Find a primary source",
+      "Check names, dates, numbers",
+      "Ask for quotes, open links",
+      "Unknown source: read sideways"
+     ],
+     "beats": [
+      "three claims",
+      "primary source",
+      "laterally"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Pick three claims",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Step one: do not check everything, check what matters. Ask yourself which claims would change your decision if they were wrong. Usually that is three, rarely more.",
+     "tag": "STEP 1: BE PICKY",
+     "text": "Which claim, if wrong, changes my decision?",
+     "beats": [
+      "what matters",
+      "decision"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Which claims to pick? The ones you can check and that hurt if wrong. Names of people and groups. Dates. Numbers and prices. And any quote or citation, because those are easy to invent.",
+     "title": "WHAT TO PICK",
+     "items": [
+      "Names of people and groups",
+      "Dates and places",
+      "Numbers and prices",
+      "Quotes and citations"
+     ],
+     "beats": [
+      "Names",
+      "Numbers",
+      "citation"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    }
+   ]
+  },
+  {
+   "title": "Find the primary source",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Step two: find a primary source. That is the place where a fact was first written down. A law text, an official page, a paper, a court order, or a company's own documentation.",
+     "tag": "STEP 2: PRIMARY SOURCE",
+     "text": "Go where the fact was first written down.",
+     "beats": [
+      "primary source",
+      "court order"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "v": "compare",
+     "say": "Primary means official docs, the court order, the original paper. Second-hand means a blog summary, a forum answer, or another AI reply. Second-hand can point you to the source, but it is not the proof.",
+     "title": "PRIMARY OR NOT",
+     "left": {
+      "title": "Primary",
+      "items": [
+       "Official docs",
+       "The court order",
+       "The original paper"
+      ]
+     },
+     "right": {
+      "title": "Second-hand",
+      "items": [
+       "A blog summary",
+       "A forum answer",
+       "An AI reply"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "blog summary",
+      "proof"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "v": "terminal",
+     "say": "How to search: take an exact phrase from the answer, add the name of the organization, then open the original page. Do not stop at someone else's summary.",
+     "title": "SEARCH LIKE THIS",
+     "nodes": [
+      "Exact phrase",
+      "Organization",
+      "Original page"
+     ],
+     "caption": "One minute is enough to try",
+     "beats": [
+      "exact phrase",
+      "original page"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "\"exact phrase\" + organization name"
+       },
+       {
+        "out": "open the original page, not a summary"
+       }
+      ]
+     },
+     "src": "https://cor.inquirygroup.org/"
+    },
+    {
+     "v": "flow",
+     "say": "If you find no primary source after a couple of minutes, do not talk yourself into it. Mark the claim as unverified, then drop it, or say plainly that you could not confirm it.",
+     "title": "FOUND NOTHING?",
+     "nodes": [
+      "No primary source",
+      "Mark it unverified",
+      "Drop it or say so"
+     ],
+     "caption": "No source, no claim",
+     "beats": [
+      "unverified",
+      "plainly"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Names, dates, numbers",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Step three sounds boring, and it is the most useful. Compare the AI's name, date and number with the source, character by character.",
+     "tag": "STEP 3: EXACT MATCH",
+     "text": "Same name. Same date. Same number.",
+     "beats": [
+      "name",
+      "number"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Watch for small drift. A name that is close but wrong. A year off by one. A number that has moved a little. Or minutes turned into hours. Small errors are the ones that slip through.",
+     "title": "WATCH FOR SMALL DRIFT",
+     "items": [
+      "A close but wrong name",
+      "A year off by one",
+      "A number that moved",
+      "A unit swapped"
+     ],
+     "beats": [
+      "year",
+      "unit"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "Anthropic's own guide on reducing hallucinations ends with a warning. These techniques significantly reduce hallucinations but do not eliminate them, so always validate critical information, especially for high-stakes decisions.",
+     "value": "VALIDATE",
+     "label": "critical information, even with every trick",
+     "beats": [
+      "warning",
+      "high-stakes"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Quotes and links",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Step four: ask the AI to help. Ask for the exact quote and the link behind each claim. Anthropic's guide recommends having the model find a supporting quote for each claim, and retract any claim it cannot back.",
+     "tag": "STEP 4: QUOTES, LINKS",
+     "text": "Quote the exact sentence. Give me the link.",
+     "beats": [
+      "exact quote",
+      "retract"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "Here is a prompt you can copy. For each claim, give an exact quote and a link. If you cannot find one, say so and retract the claim. And give it permission to say it is not sure.",
+     "title": "A PROMPT TO COPY",
+     "nodes": [
+      "Quote each claim",
+      "Add a link",
+      "Allow not sure"
+     ],
+     "caption": "Copy it as it is",
+     "beats": [
+      "link",
+      "not sure"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "For each claim: an exact quote and a link."
+       },
+       {
+        "out": "If you cannot find one, say so and retract it."
+       },
+       {
+        "out": "Where you are not sure, say you are not sure."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "quote",
+     "say": "But there is a catch. A quote and a link are only words until you open them. Click every link. Search the page for the quote. If the page does not say it, the claim fails.",
+     "tag": "OPEN IT",
+     "text": "A link is a lead, not a proof. Open it.",
+     "beats": [
+      "Click",
+      "page"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "This is not theory. In June 2023, a federal court in New York fined two lawyers and their firm 5,000 dollars, after they filed a brief citing court opinions that did not exist. The opinion is dated June 22, 2023.",
+     "value": "$5,000",
+     "label": "penalty for filing AI-made fake cases",
+     "beats": [
+      "federal court",
+      "did not exist"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "v": "quote",
+     "say": "The lawyer even asked the chatbot whether Varghese was a real case, and it said yes. The opinion says it replied that the cases were real and could be found in legal databases. They could not.",
+     "tag": "WHAT THE LAWYER ASKED",
+     "text": "Is Varghese a real case?",
+     "beats": [
+      "Varghese",
+      "legal databases"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "v": "flow",
+     "say": "Here is the lesson. Asking the same AI whether it is right is not checking. It said the cases were real, but that answer is not a source.",
+     "title": "WHY ASKING AGAIN FAILS",
+     "nodes": [
+      "Ask the same AI",
+      "It says real",
+      "Not proof"
+     ],
+     "caption": "A yes from AI is not a source",
+     "beats": [
+      "Asking",
+      "source"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "v": "quote",
+     "say": "The judge was fair about it. He wrote there is nothing inherently improper about using a reliable artificial intelligence tool for assistance. But lawyers still have a gatekeeping role to make sure their filings are accurate. For your own work, you are the gatekeeper.",
+     "tag": "THE COURT'S WORDS",
+     "text": "Nothing improper in using a reliable AI tool.",
+     "beats": [
+      "fair",
+      "gatekeeper"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    }
+   ]
+  },
+  {
+   "title": "Read laterally",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Step five is for sources you do not know. Do not study that page harder. Leave it. Open new tabs and ask what others say about who is behind it. This is called lateral reading.",
+     "tag": "STEP 5: READ SIDEWAYS",
+     "text": "Leave the page. Open new tabs.",
+     "beats": [
+      "Leave",
+      "new tabs"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
+    },
+    {
+     "v": "stat",
+     "say": "Stanford researchers compared professional fact checkers with historians and college students. The fact checkers were far harder to fool, because they read laterally, while the others read the page itself more deeply.",
+     "value": "LATERAL",
+     "label": "fact checkers read sideways, historians read one page deeply",
+     "beats": [
+      "historians",
+      "laterally"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
+    },
+    {
+     "v": "points",
+     "say": "The Civic Online Reasoning curriculum, from Stanford, boils it down to three questions. Who is behind the information? What is the evidence? And what do other sources say?",
+     "title": "3 QUESTIONS",
+     "items": [
+      "Who is behind it?",
+      "What is the evidence?",
+      "What do others say?"
+     ],
+     "beats": [
+      "Who is behind",
+      "evidence",
+      "other sources"
+     ],
+     "src": "https://cor.inquirygroup.org/"
+    },
+    {
+     "v": "stat",
+     "say": "Can the skill be learned quickly? In a randomized experiment with about 500 students, six 50-minute lessons made them twice as likely to spot questionable websites.",
+     "value": "2X",
+     "label": "better at spotting dubious sites after six 50-minute lessons",
+     "beats": [
+      "500",
+      "six 50-minute"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
+    },
+    {
+     "v": "compare",
+     "say": "Good news, with an honest limit. The curriculum is free, and six lessons helped. But students still earned only half the points, and the study was about websites, not AI answers.",
+     "title": "GOOD NEWS, HONEST LIMIT",
+     "left": {
+      "title": "The good news",
+      "items": [
+       "Twice as good",
+       "Only six lessons",
+       "Free curriculum"
+      ]
+     },
+     "right": {
+      "title": "The limit",
+      "items": [
+       "Half the points",
+       "About websites",
+       "Not about AI"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "free",
+      "half the points"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
+    },
+    {
+     "v": "flow",
+     "say": "Here is how to apply it to AI. The answer mentions a source you do not know. Open a new tab. See who runs it, and who else says the same. Check the source, not only the claim.",
+     "title": "APPLY IT TO AI",
+     "nodes": [
+      "Unknown source in answer",
+      "Open a new tab",
+      "Who runs it? Who agrees?"
+     ],
+     "caption": "Check the source, not only the claim",
+     "beats": [
+      "new tab",
+      "who runs it"
+     ],
+     "src": "https://cor.inquirygroup.org/"
+    }
+   ]
+  },
+  {
+   "title": "Go deeper",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Now a worked check. Suppose an AI says: a Stanford study found students became ten times better at spotting fake websites after one lesson. That sentence is made up for this example. Let us run the routine on it.",
+     "lines": [
+      "A WORKED",
+      "CHECK"
+     ],
+     "tag": "A MADE-UP ANSWER",
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Step one: pick the claims. Who ran the study, how much better, and after how many lessons. All three can be checked.",
+     "title": "THE 3 CLAIMS",
+     "items": [
+      "Stanford ran it",
+      "Ten times better",
+      "After one lesson"
+     ],
+     "beats": [
+      "Who ran",
+      "how much",
+      "lessons"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "The Stanford page says six 50-minute lessons, about 500 students, and twice as likely. So the made-up claim fails on the number and on the lessons. Two of three claims are wrong, one is right.",
+     "title": "AI SAID, SOURCE SAYS",
+     "left": {
+      "title": "AI said (made up)",
+      "items": [
+       "10x better",
+       "1 lesson",
+       "Unknown size"
+      ]
+     },
+     "right": {
+      "title": "Source says",
+      "items": [
+       "Twice as likely",
+       "6 lessons, 50 min each",
+       "About 500 students"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "twice as likely",
+      "500"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "That page adds an honest limit. After the course, students still earned only half the possible points. A good answer keeps that caveat. A weak answer drops it.",
+     "value": "HALF",
+     "label": "of the possible points, even after the course",
+     "beats": [
+      "half",
+      "caveat"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "One extra trick from Anthropic's guide: run the same prompt several times and compare. If the answers disagree on a name or a number, treat that spot as suspect. But agreement alone does not prove it is true.",
+     "title": "RUN IT SEVERAL TIMES",
+     "nodes": [
+      "Ask three times",
+      "Compare the answers",
+      "Differences: suspect"
+     ],
+     "caption": "Disagreement is a warning",
+     "beats": [
+      "several times",
+      "disagree"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Honest limits. Opinions and forecasts have no source to check. Facts that change, like prices, need a date on the source. And for high-stakes choices about health, law or money, ask a qualified person too.",
+     "title": "WHEN IT IS NOT ENOUGH",
+     "items": [
+      "Opinions: nothing to check",
+      "Prices change: check the date",
+      "High stakes: ask a pro"
+     ],
+     "beats": [
+      "Opinions",
+      "date",
+      "ask a pro"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "To recap. Pick three claims that matter. Find a primary source. Match names, dates and numbers. Ask for quotes and links, and open them. Read laterally when a source is unknown.",
+     "title": "RECAP",
+     "items": [
+      "Pick 3 claims",
+      "Find a primary source",
+      "Match names, dates, numbers",
+      "Open quotes and links",
+      "Unknown source: read sideways"
+     ],
+     "beats": [
+      "three claims",
+      "primary source"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "A suggested time budget, which is our own rule of thumb, not a study. One minute to pick the claims. Two to find sources. Two to compare and open the links.",
+     "title": "THE 5 MINUTES (SUGGESTED)",
+     "nodes": [
+      "1 min: pick 3",
+      "2 min: find sources",
+      "2 min: compare, open links"
+     ],
+     "caption": "Our rule of thumb, adjust it",
+     "beats": [
+      "One minute",
+      "Two"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "So, is your AI right? Now you can find out in five minutes. Try this today: take your last AI answer, pick three claims, and check one against a primary source.",
+     "title": "TRY THIS NOW",
+     "items": [
+      "Open your last AI answer",
+      "Pick 3 claims",
+      "Find 1 primary source",
+      "Mismatch: fix it"
+     ],
+     "beats": [
+      "AI",
+      "three claims"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "decision_framework",
+  "checklist",
+  "comparison_table",
+  "pitfalls",
+  "calculation"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Examples marked made-up or assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Reduce-hallucinations guide: allow I don't know, direct quotes, retract unsupported claims, run several times and compare, still validate critical information"
+  },
+  {
+   "url": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "verified": "2026-12-06",
+   "claim": "Randomized experiment with about 500 students, six 50-minute lessons, twice as likely to spot questionable sites, still half the possible points; fact checkers vs historians and undergraduates; lateral reading"
+  },
+  {
+   "url": "https://cor.inquirygroup.org/",
+   "verified": "2026-12-06",
+   "claim": "Civic Online Reasoning is free; three questions: who is behind it, what is the evidence, what do other sources say"
+  },
+  {
+   "url": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+   "verified": "2026-12-06",
+   "claim": "Mata v. Avianca opinion of June 22, 2023: lawyer asked a chatbot whether a case was real, it said yes; $5,000 penalty; nothing improper in using a reliable AI tool but lawyers must ensure accuracy"
+  }
+ ],
+ "native_review": false
+}

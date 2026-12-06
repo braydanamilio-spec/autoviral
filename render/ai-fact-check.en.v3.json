@@ -1,0 +1,207 @@
+{
+ "outro": {
+  "takeaway": "AI sounds sure, you must check.",
+  "action": "Open one claim's source today.",
+  "next": "AI voice scams"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 13",
+ "title": "AI sounds sure: is it right?",
+ "steps": [
+  "SURE",
+  "CASE",
+  "SOURCE",
+  "3 STEPS"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "AI gave 3 facts.",
+    "Are they true?"
+   ],
+   "say": "AI gave 3 facts. Are they true?",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "SOURCE",
+   "sub": "not the AI's promise",
+   "say": "Ask for a source, not a promise.",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "In 2023, a lawyer asked a chatbot if a court case was real. It said yes.",
+   "sub": "From the court opinion",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+   "caption": "THE QUESTION",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Is Varghese a real case?"
+     },
+     {
+      "out": "AI: yes, it exists ✓"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "$5,000",
+   "label": "penalty: the cases did not exist",
+   "sub": "New York federal court, June 22, 2023",
+   "say": "The cases did not exist. The court fined the lawyers 5,000 dollars.",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "CAN AI CONFIRM IT?",
+   "sub": "Not the same AI",
+   "say": "So who can confirm it? Not the same AI.",
+   "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 STEPS",
+   "items": [
+    "Pick 3 claims",
+    "Open the source",
+    "Match names, dates, numbers"
+   ],
+   "sub": "Step 1",
+   "say": "One: pick the three claims that matter.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 STEPS",
+   "items": [
+    "Pick 3 claims",
+    "Open the source",
+    "Match names, dates, numbers"
+   ],
+   "sub": "Step 2",
+   "say": "Two: open the primary source.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Three: match every number. A made-up case: AI said ten times, the source said twice as likely.",
+   "sub": "A made-up example",
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "caption": "WRONG: 10X VS 2X",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "AI (made up): 10x better"
+     },
+     {
+      "out": "Source: twice as likely ✗"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "2X",
+   "label": "twice as likely, per the source",
+   "sub": "The Stanford page",
+   "say": "The source says twice as likely.",
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 STEPS",
+   "items": [
+    "Pick 3 claims",
+    "Open the source",
+    "Match names, dates, numbers"
+   ],
+   "sub": "Step 3",
+   "say": "Three: match names, dates and numbers.",
+   "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "Pick three claims",
+    "Open the source",
+    "Match every detail"
+   ],
+   "sub": "Recap",
+   "say": "In short: pick, open, match.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TRY THIS",
+   "hint": "Check one claim at its source",
+   "sub": "Next: AI-made scams",
+   "say": "So are those 3 facts true? Open the source and see. Try it on one claim.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Examples marked made-up or assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Reduce-hallucinations guide: allow I don't know, direct quotes, retract unsupported claims, run several times and compare, still validate critical information"
+  },
+  {
+   "url": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+   "verified": "2026-12-06",
+   "claim": "Randomized experiment with about 500 students, six 50-minute lessons, twice as likely to spot questionable sites, still half the possible points; fact checkers vs historians and undergraduates; lateral reading"
+  },
+  {
+   "url": "https://cor.inquirygroup.org/",
+   "verified": "2026-12-06",
+   "claim": "Civic Online Reasoning is free; three questions: who is behind it, what is the evidence, what do other sources say"
+  },
+  {
+   "url": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+   "verified": "2026-12-06",
+   "claim": "Mata v. Avianca opinion of June 22, 2023: lawyer asked a chatbot whether a case was real, it said yes; $5,000 penalty; nothing improper in using a reliable AI tool but lawyers must ensure accuracy"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}
