@@ -12,7 +12,7 @@ flow: Сырая идея>План>Черновик сценария>Идеи з
 glance: Лучше всего для=Соло-авторов и небольших каналов|ИИ нужен для=Черновиков и чек-листов|За человеком=Голос, факты, финальный монтаж
 anchors: ИИ для ютуберов|ИИ для YouTube|сценарий для YouTube с ИИ|рабочий процесс YouTube с ИИ
 sources: Раскрытие использования изменённого или синтетического контента (Справка YouTube)|https://support.google.com/youtube/answer/14328491;;Как мы помогаем авторам раскрывать изменённый или синтетический контент (блог YouTube)|https://blog.youtube/news-and-events/disclosing-ai-generated-content;;Что означают пометки «How this content was made» (Справка YouTube)|https://support.google.com/youtube/answer/15447836;;Справка по приложениям Gemini|https://support.google.com/gemini/answer/13275745
-related: prompts, safety, best-free-ai-tools, prompt-engineering-guide
+related: prompts, safety, youtube-subtitles-fix, best-free-ai-tools, prompt-engineering-guide
 level: Начинающий
 verified: 2026-12-02
 format: mistakes

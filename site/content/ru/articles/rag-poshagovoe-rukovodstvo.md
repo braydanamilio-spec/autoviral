@@ -14,7 +14,7 @@ anchors: RAG руководство|RAG пошагово|построить RAG-
 sources: Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (arXiv)|https://arxiv.org/abs/2005.11401;;Anthropic: Introducing Contextual Retrieval|https://www.anthropic.com/news/contextual-retrieval;;OpenAI API docs: vector embeddings|https://developers.openai.com/api/docs/guides/embeddings;;Anthropic: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 code_test: run
 code_data: handbook.md
-related: rag, context, mcp-server-tutorial, hallucination
+related: rag, context, embeddings, mcp-server-tutorial, hallucination
 level: Средний
 verified: 2026-12-02
 value: Исполняемый скрипт без зависимостей для разбиения и поиска с тестом recall@k, таблица решений по разбиению и поиску и уязвимости (prompt injection, контроль доступа), которые большинство руководств пропускает.

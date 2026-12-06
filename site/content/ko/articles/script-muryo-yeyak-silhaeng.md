@@ -11,7 +11,7 @@ flow: 직접 실행>로그와 잠금으로 감싸기>스케줄러 선택>지금 
 glance: 비용=내 컴퓨터에서는 무료|주요 위험=조용한 실패|먼저 확인=컴퓨터가 깨어 있었는가
 anchors: 스크립트 예약 실행|초보자를 위한 cron 작업|파이썬 스크립트 예약|launchd와 cron 차이
 sources: crontab(5) manual page|https://man7.org/linux/man-pages/man5/crontab.5.html;;Apple: scheduling timed jobs (archived)|https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html;;GitHub Docs: schedule event|https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule;;GitHub Docs: Actions billing|https://docs.github.com/en/billing/concepts/product-billing/github-actions
-related: automation, api-key-safety, rate-limit-429, git-for-ai-coding
+related: automation, api-key-safety, ai-crawlers, rate-limit-429, git-for-ai-coding
 level: 초급
 value: 잠금, 로그, 최신 상태 확인을 갖춘 실행 가능한 표준 라이브러리 작업 래퍼와, 실행되지 않은 작업을 증상별로 짚어 가는 절차서.
 format: incident-runbook

@@ -10,7 +10,7 @@ flow: Установить Ollama>Скачать модель>Отключить
 glance: Локальный адрес=127.0.0.1:11434|Интернет нужен=для загрузок|Проверить память=ollama ps
 anchors: запустить ИИ офлайн|локальная LLM|Ollama|запуск ИИ-модели на своём компьютере
 sources: Ollama quickstart|https://docs.ollama.com/quickstart;;Ollama FAQ|https://docs.ollama.com/faq;;Ollama CLI reference|https://docs.ollama.com/cli;;Ollama API: generate|https://docs.ollama.com/api/generate;;Ollama API: list models|https://docs.ollama.com/api/tags;;Ollama API: authentication|https://docs.ollama.com/api/authentication;;Ollama: context length|https://docs.ollama.com/context-length;;Ollama on GitHub|https://github.com/ollama/ollama
-related: llm-explained, choosing-an-ai-model, context, safety
+related: llm-explained, choosing-an-ai-model, ai-glossary, context, safety
 level: Начинающий
 value: Клиент на Python только со стандартной библиотекой, который отклоняет удалённые модели и измеряет скорость, плюс оценка памяти и проверка работы офлайн.
 format: mini-project

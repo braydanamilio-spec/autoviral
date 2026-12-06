@@ -12,7 +12,7 @@ flow: Chọn việc lặp lại>Đặt trigger>Nối các node>Chạy thử>Bậ
 glance: Bản chất=Công cụ tự động hóa dạng kéo thả|Khái niệm=Trigger, node, workflow|Lưu ý=Bảo mật và giấy phép
 anchors: n8n là gì|n8n|công cụ tự động hóa|workflow tự động
 sources: n8n Docs - Try it out|https://docs.n8n.io/try-it-out/;;n8n Docs - Trang chủ tài liệu|https://docs.n8n.io/;;n8n - Sustainable Use License (LICENSE.md)|https://github.com/n8n-io/n8n/blob/master/LICENSE.md
-related: agents, safety, best-free-ai-tools, prompt-engineering-guide
+related: agents, safety, automate-email-with-n8n, best-free-ai-tools, prompt-engineering-guide
 level: Người mới
 verified: 2026-12-02
 value: A pre-activation checklist, a copy-paste de-duplication snippet for the n8n Code node and a cloud vs self-host decision table that flags licence limits.

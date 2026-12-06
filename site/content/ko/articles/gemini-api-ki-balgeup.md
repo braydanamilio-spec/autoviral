@@ -11,7 +11,7 @@ flow: 제공사 선택>약관 읽기>키 만들기>제한 걸기>변수 설정
 glance: 만드는 곳=공식 콘솔만|Claude 채팅 요금제=API와 별도 청구|첫 번째 규칙=키를 채팅에 붙여 넣지 않기
 anchors: Gemini API 키 발급 방법|Gemini API 키|Claude API 키|API 키 만들기
 sources: Gemini API: using API keys|https://aistudio.google.com/docs/api-key;;Gemini API: billing|https://aistudio.google.com/docs/billing;;Gemini API additional terms|https://aistudio.google.com/docs/terms;;Claude docs: get your API key|https://platform.claude.com/docs/en/get-api-key;;Claude docs: authentication|https://platform.claude.com/docs/en/manage-claude/authentication;;Claude docs: developer API keys|https://platform.claude.com/docs/en/manage-claude/api-keys;;Claude Help: paid plans and the API are billed separately|https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console;;Claude Help: API key best practices|https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure
-related: api-key-safety, what-is-api, gemini-beginner-guide, rate-limit-429
+related: api-key-safety, what-is-api, ai-on-phone, gemini-beginner-guide, rate-limit-429
 level: 초급
 value: 두 제공사의 키 생성 절차를 나란히 놓고, 키를 만들기 전과 직후에 결정할 일을 함께 정리했어요.
 format: mini-project-walkthrough

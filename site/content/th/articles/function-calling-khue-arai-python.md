@@ -10,7 +10,7 @@ flow: อธิบายเครื่องมือ>โมเดลขอเ�
 glance: ใครรันโค้ด=แอปพลิเคชันของคุณ|สิ่งเชื่อมคำขอกับผล=call id|ต้องมี=การตรวจและเพดานจำนวนรอบ
 anchors: function calling คืออะไร|LLM tool use|function calling ทำงานอย่างไร|ให้ AI เรียกฟังก์ชัน
 sources: Claude: tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: define tools|https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools;;Claude: handle tool calls|https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls;;OpenAI: function calling|https://developers.openai.com/api/docs/guides/function-calling;;Gemini API: function calling|https://aistudio.google.com/docs/function-calling
-related: agents, structured-output, mcp, prompt-injection
+related: agents, structured-output, mcp-config-errors, mcp, prompt-injection
 level: ระดับกลาง
 value: ลูปเครื่องมือแบบออฟไลน์ที่ทดสอบแล้ว รองรับการเรียกขนาน เครื่องมือที่ไม่รู้จัก การค้นหาที่ล้มเหลว และการปฏิเสธการเขียนข้อมูล พร้อมตารางชื่อฟิลด์ในสาม API
 format: explainer-deep

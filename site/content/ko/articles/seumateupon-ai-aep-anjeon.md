@@ -11,7 +11,7 @@ flow: 게시자 확인>데이터 안내 읽기>권한 최소 허용>신중히 �
 glance: 권한=기능이 필요할 때만|스크린샷=먼저 자르기|앱 삭제=Google Play 구독은 해지되지 않음
 anchors: 휴대폰 AI 앱|AI 앱 안전한가|AI 앱 권한|가짜 AI 앱
 sources: Google Play Help: change app permissions on Android|https://support.google.com/googleplay/answer/9431959;;Google Play Help: Data safety section|https://support.google.com/googleplay/answer/11416267;;Apple: control access to information in apps|https://support.apple.com/guide/iphone/control-access-to-information-in-apps-iph251e92810/ios;;Apple: control access to hardware features|https://support.apple.com/guide/iphone/control-access-to-hardware-features-iph168c4bbd5/ios;;Gemini Apps Privacy Hub|https://support.google.com/gemini/answer/13594961;;OpenAI Help: ChatGPT mobile app FAQ|https://help.openai.com/en/articles/7885016-chatgpt-ios-app-faq;;Google Play Help: cancel a subscription|https://support.google.com/googleplay/answer/7018481
-related: safety, is-chatgpt-safe, ai-privacy-checklist, voice-clone-scams
+related: safety, is-chatgpt-safe, get-api-key, ai-privacy-checklist, voice-clone-scams
 level: 초급
 value: 각 AI 기능을 필요한 권한과 연결하고, 설치 전, 사용 중, 그만둘 때의 점검을 담은 휴대폰 전용 루틴.
 format: checklist

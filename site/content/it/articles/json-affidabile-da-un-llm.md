@@ -12,7 +12,7 @@ flow: Definisci uno schema>Usa l'output strutturato>Controlla il motivo di stop>
 glance: Opzione migliore=schema imposto dall'API|Serve ancora=controlli nel tuo codice|Da sorvegliare=rifiuti e risposte tagliate
 anchors: output strutturato LLM|ottenere JSON da un LLM|JSON schema LLM|IA che restituisce JSON
 sources: Claude: output strutturati|https://platform.claude.com/docs/en/build-with-claude/structured-outputs;;OpenAI: output strutturati|https://developers.openai.com/api/docs/guides/structured-outputs;;Gemini API: output strutturato|https://aistudio.google.com/docs/structured-output;;Python: modulo json|https://docs.python.org/3/library/json.html
-related: prompts, system-prompts, agents, prompt-injection
+related: prompts, system-prompts, system-vs-user-prompt, ai-regex, agents, prompt-injection
 level: Intermedio
 value: Un validatore testato basato sulla libreria standard con un ciclo di nuovi tentativi che rifiuta input accettati da Python per impostazione predefinita, più una tabella da sintomo a soluzione.
 format: troubleshooting

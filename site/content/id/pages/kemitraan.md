@@ -36,7 +36,7 @@ Audiens kami adalah orang yang sedang belajar memakai alat AI: pelajar, mahasisw
 2. **Independensi.** Mitra tidak menyetujui kesimpulan kami. Kami boleh menunjukkan keterbatasan.
 3. **Akurasi.** Kami menguji apa yang kami rekomendasikan dan tidak mengarang klaim, angka, atau testimoni.
 4. **Kecocokan.** Kami lebih memilih alat yang berguna bagi pembelajar, dengan paket gratis atau uji coba bila memungkinkan.
-5. **Jujur soal AI.** Narasi di video kami dibuat dengan AI dan konten ditinjau oleh manusia sebelum diterbitkan.
+5. **Jujur soal AI.** Narasi di video kami dibuat dengan AI dan konten diperiksa oleh AI dan pengujian otomatis sebelum diterbitkan, dan manusia menangani koreksi.
 
 ## Cara memulai
 

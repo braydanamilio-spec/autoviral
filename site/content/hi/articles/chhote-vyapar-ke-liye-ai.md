@@ -12,7 +12,7 @@ flow: कामों की सूची बनाएँ>एक टूल च�
 glance: किसके लिए बढ़िया=अकेले मालिक और छोटी टीम|शुरुआत=जवाबों के मसौदे और FAQ|मुख्य नियम=इंसान भेजे, AI मसौदा बनाए
 anchors: छोटे व्यापार के लिए AI टूल|छोटे व्यवसाय के लिए AI|दुकान के लिए AI|AI for small business
 sources: FTC: Crackdown on deceptive AI claims (Sept 2024)|https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents
-related: automation, safety, best-free-ai-tools, prompts
+related: automation, safety, faq-chatbot, best-free-ai-tools, prompts
 level: शुरुआती
 verified: 2026-12-02
 value: तथ्य-पत्र की सुरक्षा वाला कॉपी-पेस्ट ग्राहक-जवाब प्रॉम्प्ट, मसौदा बनाम ऑटो-सेंड की निर्णय-तालिका और घोषित मान्यताओं वाला समय-बचत का हल किया हुआ हिसाब।

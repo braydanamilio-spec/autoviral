@@ -23,7 +23,7 @@ Você deve ter capacidade para contratar segundo a lei do lugar onde vive ou usa
 
 O Site oferece informações educacionais gerais sobre ferramentas e fluxos de trabalho de inteligência artificial. Ele não constitui aconselhamento profissional. Em especial, nada no Site é aconselhamento de investimento, financeiro, médico, jurídico, tributário, de segurança ou de qualquer outra natureza profissional, e você não deve se basear nele como tal. Consulte um profissional qualificado antes de tomar decisões nessas áreas. Veja o nosso [Aviso Legal](/pt/aviso-legal/).
 
-Parte do Conteúdo é redigida com apoio de IA e revisada por uma pessoa, e a narração dos vídeos é gerada por IA. Ferramentas de IA podem cometer erros, e ferramentas e preços mudam rapidamente. Cabe a você verificar as informações antes de agir com base nelas. Veja a nossa [Divulgação de Conteúdo de IA](/pt/divulgacao-de-conteudo-ia/).
+Parte do Conteúdo é redigida com apoio de IA e verificada por IA e por testes automatizados, e a narração dos vídeos é gerada por IA. Ferramentas de IA podem cometer erros, e ferramentas e preços mudam rapidamente. Cabe a você verificar as informações antes de agir com base nelas. Veja a nossa [Divulgação de Conteúdo de IA](/pt/divulgacao-de-conteudo-ia/).
 
 ## 4. Propriedade intelectual
 

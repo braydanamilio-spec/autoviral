@@ -12,7 +12,7 @@ flow: Elegir el trabajo>Asignar una herramienta>Respetar los límites>Revisar a 
 glance: Coste inicial=cero, usando solo planes gratuitos|Clave=encadenar herramientas, no buscar la perfecta|Riesgo=límites y condiciones que cambian
 anchors: mejores herramientas de IA gratis|herramientas de IA gratis|IA gratis|planes gratuitos de IA|herramientas gratuitas de IA
 sources: Planes de Claude (precios vigentes)|https://claude.com/pricing;;NotebookLM: ayuda oficial|https://support.google.com/notebooklm/answer/16206563;;Canva: uso de Magic Design|https://www.canva.com/help/use-magic-design/;;Clipchamp: planes y funciones|https://support.microsoft.com/en-us/clipchamp/what-are-the-clipchamp-paid-plans-and-how-do-they-work
-related: free-workflow, compare, safety, prompts
+related: free-workflow, compare, ai-learning-roadmap, safety, prompts
 level: Principiante
 verified: 2026-12-02
 value: A decision table and a copy-paste limits log for chaining free AI tiers with a plan B per deliverable, plus honest rules for when free stops being enough.

@@ -12,7 +12,7 @@ flow: Ý tưởng thô>Dàn ý và kịch bản>Tiêu đề và mô tả>Checkli
 glance: Hợp nhất với=Dàn ý, kịch bản nháp, tiêu đề, mô tả|Nguyên tắc=AI hỗ trợ, giọng nói là của bạn|Cần nhớ=Khai báo nội dung AI thực tế theo quy định YouTube
 anchors: AI cho người làm YouTube|AI cho YouTuber|dùng AI làm video YouTube|viết kịch bản YouTube bằng AI|AI cho nhà sáng tạo nội dung
 sources: YouTube Help - Tiết lộ nội dung AI|https://support.google.com/youtube/answer/14328491;;YouTube Help - Mô tả video|https://support.google.com/youtube/answer/12948449;;n8n Docs|https://docs.n8n.io/;;Anthropic - Building effective agents|https://www.anthropic.com/engineering/building-effective-agents
-related: prompts, safety, free-workflow, prompt-engineering-guide
+related: prompts, safety, youtube-subtitles-fix, free-workflow, prompt-engineering-guide
 level: Người mới bắt đầu
 verified: 2026-12-02
 format: mistakes

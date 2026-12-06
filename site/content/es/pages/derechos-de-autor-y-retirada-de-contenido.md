@@ -11,7 +11,7 @@ Respetamos los derechos de los creadores y esperamos que los demás hagan lo mis
 
 ## 1. Nuestro propio contenido
 
-Los artículos, diagramas, maquetaciones y vídeos de AI Step Guide los crea {{operator}} o se crean para él, con ayuda de IA y revisión humana (véase la [Divulgación de Contenido de IA](@page:ai)). No copiamos a sabiendas la obra de otras personas. Cuando citamos o mostramos material de terceros, como un breve extracto, el nombre de un producto o una captura de pantalla de una herramienta, lo hacemos con fines de comentario, crítica, educación o identificación, y lo atribuimos cuando es posible. Las marcas pertenecen a sus titulares.
+Los artículos, diagramas, maquetaciones y vídeos de AI Step Guide los crea {{operator}} o se crean para él, con ayuda de IA y comprobaciones automatizadas, y una persona se ocupa de las correcciones (véase la [Divulgación de Contenido de IA](@page:ai)). No copiamos a sabiendas la obra de otras personas. Cuando citamos o mostramos material de terceros, como un breve extracto, el nombre de un producto o una captura de pantalla de una herramienta, lo hacemos con fines de comentario, crítica, educación o identificación, y lo atribuimos cuando es posible. Las marcas pertenecen a sus titulares.
 
 ## 2. Cómo enviar un aviso de derechos de autor
 

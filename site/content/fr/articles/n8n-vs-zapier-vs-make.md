@@ -12,7 +12,7 @@ flow: Définir la tâche>Construire dans chaque outil>Comparer l'effort>Vérifie
 glance: Même tâche=formulaire, tableur, résumé et chat|Principal arbitrage=facilité contre contrôle|Règle=vérifier les tarifs actuels
 anchors: n8n vs Zapier|Zapier vs Make|n8n vs Zapier vs Make|plateformes d'automatisation|Zapier ou Make
 sources: Aide Zapier : glossaire (Zap, tâche)|https://help.zapier.com/hc/en-us/articles/8496181725453;;Centre d'aide Make : opérations|https://help.make.com/operations;;Documentation n8n : FAQ sur la licence|https://docs.n8n.io/n8n-community-license/community-license/license-faq;;Documentation n8n : choisir comment utiliser n8n|https://docs.n8n.io/choose-how-to-use-n8n
-related: automation, free-workflow, n8n-tutorial-beginners, agents
+related: automation, free-workflow, ai-changelog-2026-12, n8n-docker, n8n-tutorial-beginners, agents
 level: Débutant
 verified: 2026-12-02
 value: Une méthode de calcul des coûts à hypothèses explicites pour la facturation à la tâche ou à l'opération, un extrait exécutable de nœud Code n8n qui normalise les étiquettes de l'IA et un tableau de décision qui inclut les cas où ne pas automatiser.

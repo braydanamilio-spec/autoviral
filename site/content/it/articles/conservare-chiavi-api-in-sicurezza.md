@@ -10,7 +10,7 @@ flow: Tieni le chiavi fuori dal codice>Ignora .env>Scansiona file e cronologia>L
 glance: Chiave trapelata=prima revoca|.gitignore=solo file non tracciati|Condividi=nomi, mai valori
 anchors: conservare chiavi API in sicurezza|fuga di chiave API|file .env git|rotazione chiave API
 sources: OWASP Secrets Management Cheat Sheet|https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html;;GitHub: removing sensitive data|https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository;;GitHub: about secret scanning|https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning;;GitHub: about push protection|https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection;;Git: gitignore|https://git-scm.com/docs/gitignore;;Git: git log|https://git-scm.com/docs/git-log;;Python: os.environ|https://docs.python.org/3/library/os.html;;OpenAI Help: API key safety|https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety;;Claude Code: permissions|https://code.claude.com/docs/en/permissions
-related: safety, claude-code, mcp-config-errors, claude-md-project-setup
+related: safety, claude-code, get-api-key, ai-on-phone, mcp-config-errors, claude-md-project-setup
 level: Principiante
 value: Uno scanner con la sola libreria standard che non stampa mai i valori trovati, una sequenza Git testata per un .env tracciato e un runbook per le fughe.
 format: incident-runbook

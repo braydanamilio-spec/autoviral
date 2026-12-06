@@ -23,7 +23,7 @@ Usted debe tener la edad necesaria para celebrar un contrato vinculante en el lu
 
 El Sitio ofrece información educativa general sobre herramientas y flujos de trabajo de inteligencia artificial. No constituye asesoramiento profesional. En particular, nada de lo que figura en el Sitio es asesoramiento de inversión, financiero, médico, jurídico, fiscal, de seguridad ni de ningún otro tipo profesional, y usted no debe confiar en ello como tal. Consulte a un profesional cualificado antes de tomar decisiones en esos ámbitos. Véase nuestro [Descargo de Responsabilidad](@page:disclaimer).
 
-Parte del Contenido se redacta con ayuda de IA y es revisado por una persona, y la narración de los vídeos se genera con IA. Las herramientas de IA pueden cometer errores, y las herramientas y los precios cambian con rapidez. Usted es responsable de comprobar la información antes de actuar en consecuencia. Véase nuestra [Divulgación de Contenido de IA](@page:ai).
+Parte del Contenido se redacta con ayuda de IA y es comprobado por IA y pruebas automatizadas, y la narración de los vídeos se genera con IA. Las herramientas de IA pueden cometer errores, y las herramientas y los precios cambian con rapidez. Usted es responsable de comprobar la información antes de actuar en consecuencia. Véase nuestra [Divulgación de Contenido de IA](@page:ai).
 
 ## 4. Propiedad intelectual
 

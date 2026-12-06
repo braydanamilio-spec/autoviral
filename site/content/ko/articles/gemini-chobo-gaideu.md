@@ -12,7 +12,7 @@ flow: 로그인>일상 작업 시도>파일 추가>Gem 만들기>답변 확인
 glance: 잘 맞는 용도=일상 글쓰기와 Google 앱|필요한 것=Google 계정|주의=사실과 한도 확인
 anchors: Gemini 초보자 가이드|Gemini 사용법|초보자를 위한 Google Gemini|입문자용 Gemini
 sources: Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;Use Gems in Gemini Apps|https://support.google.com/gemini/answer/15146780;;File upload limits in Gemini Apps|https://support.google.com/gemini/answer/14903178;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: compare, context, best-free-ai-tools, chatgpt-vs-claude-coding
+related: compare, context, markdown-for-ai, best-free-ai-tools, chatgpt-vs-claude-coding
 level: 초급
 verified: 2026-12-02
 value: Gemini 무료 계정의 한도와 Gem에서 스킬(skills)로 바뀌는 변화를 쉽게 정리한 지도, 복사해 쓰는 파일 질문 프롬프트, 숫자와 인용문을 믿기 전에 확인하는 절차.

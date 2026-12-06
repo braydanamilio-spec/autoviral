@@ -10,7 +10,7 @@ flow: 키를 코드에서 빼기>.env 무시하기>파일과 기록 검사>키 �
 glance: 유출된 키=먼저 폐기|.gitignore=추적하지 않는 파일에만 적용|공유=이름만, 값은 절대 안 됨
 anchors: API 키 안전하게 보관|API 키 유출|.env 파일 git|API 키 교체
 sources: OWASP Secrets Management Cheat Sheet|https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html;;GitHub: removing sensitive data|https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository;;GitHub: about secret scanning|https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning;;GitHub: about push protection|https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection;;Git: gitignore|https://git-scm.com/docs/gitignore;;Git: git log|https://git-scm.com/docs/git-log;;Python: os.environ|https://docs.python.org/3/library/os.html;;OpenAI Help: API key safety|https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety;;Claude Code: permissions|https://code.claude.com/docs/en/permissions
-related: safety, claude-code, mcp-config-errors, claude-md-project-setup
+related: safety, claude-code, get-api-key, ai-on-phone, mcp-config-errors, claude-md-project-setup
 level: 초급
 value: 일치한 값을 절대 출력하지 않는 표준 라이브러리 스캐너, 이미 추적 중인 .env를 위한 검증된 Git 순서, 유출 대응 절차.
 format: incident-runbook

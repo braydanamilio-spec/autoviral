@@ -12,7 +12,7 @@ flow: Rode /init>Enxugue o rascunho>Adicione regras>Importe arquivos>Revise com 
 glance: Ideal para=Instruções de projeto repetidas|Busque ser=Curto e específico|Lembre=É contexto, não imposição
 anchors: CLAUDE.md|configurar CLAUDE.md no Claude Code|arquivo CLAUDE.md|configuração de projeto no Claude Code
 sources: Como o Claude lembra do seu projeto (documentação do Claude Code)|https://code.claude.com/docs/en/memory;;Visão geral do Claude Code|https://code.claude.com/docs/en/overview;;Model Context Protocol|https://modelcontextprotocol.io;;Como criar agentes eficazes (Anthropic)|https://www.anthropic.com/research/building-effective-agents
-related: claude-code, context, mcp-server-tutorial, ai-agents-examples
+related: claude-code, context, claude-code-vs-codex-copilot, mcp-server-tutorial, ai-agents-examples
 level: Intermediário
 verified: 2026-12-02
 format: teardown

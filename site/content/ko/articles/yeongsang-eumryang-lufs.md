@@ -11,7 +11,7 @@ flow: 측정>목표 선택>피크 확인>노멀라이즈>다시 측정
 glance: 비용=무료 도구|단위=LUFS(통합)|주의=트루 피크와 샘플레이트
 anchors: 음량 노멀라이즈|LUFS란|ffmpeg loudnorm 2패스|영상 소리가 너무 작음
 sources: ITU-R BS.1770 recommendation|https://www.itu.int/rec/R-REC-BS.1770;;EBU R 128 (2023)|https://tech.ebu.ch/docs/r/r128.pdf;;Apple Podcasts: audio requirements|https://podcasters.apple.com/support/893-audio-requirements;;Spotify: loudness normalization|https://support.spotify.com/us/artists/article/loudness-normalization/;;FFmpeg filters: loudnorm, ebur128|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity manual: Loudness Normalization|https://manual.audacityteam.org/man/loudness_normalization.html;;YouTube Help: recommended upload encoding|https://support.google.com/youtube/answer/1722171
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, vertical-video
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, text-to-speech, srt-subtitles, vertical-video
 level: 초급
 value: 검증한 표준 라이브러리 라우드니스 측정기와 게인 계산기, 그리고 직접 측정한 2패스 FFmpeg 실행 결과(모드나 샘플레이트가 조용히 바뀌는 경우 포함).
 format: experiment

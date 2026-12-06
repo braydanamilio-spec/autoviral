@@ -10,7 +10,7 @@ flow: Sortir les clés du code>Ignorer .env>Analyser fichiers et historique>Limi
 glance: Clé divulguée=révoquer d'abord|.gitignore=fichiers non suivis seulement|Partager=les noms, jamais les valeurs
 anchors: stocker ses clés d'API en sécurité|fuite de clé d'API|fichier .env et git|renouveler une clé d'API
 sources: OWASP : aide-mémoire sur la gestion des secrets|https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html;;GitHub : supprimer des données sensibles|https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository;;GitHub : à propos de l'analyse des secrets|https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning;;GitHub : à propos de la protection au push|https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection;;Git : gitignore|https://git-scm.com/docs/gitignore;;Git : git log|https://git-scm.com/docs/git-log;;Python : os.environ|https://docs.python.org/3/library/os.html;;OpenAI Help : sécurité des clés d'API|https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety;;Claude Code : permissions|https://code.claude.com/docs/en/permissions
-related: safety, claude-code, mcp-config-errors, claude-md-project-setup
+related: safety, claude-code, get-api-key, ai-on-phone, mcp-config-errors, claude-md-project-setup
 level: Débutant
 value: Un scanner basé sur la bibliothèque standard qui n'affiche jamais les valeurs trouvées, une séquence Git testée pour un .env suivi et une procédure en cas de fuite.
 format: incident-runbook

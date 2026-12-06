@@ -10,7 +10,7 @@ flow: صف الأدوات>النموذج يطلب استدعاءً>افحص ال
 glance: من يشغّل الكود=تطبيقك|الرابط بين الاستدعاء والنتيجة=معرّف الاستدعاء|لا بد من=فحوص وحد أقصى للأدوار
 anchors: شرح function calling|استخدام الأدوات في LLM|كيف يعمل استدعاء الدوال|الذكاء الاصطناعي يستدعي دالة
 sources: Claude: tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: define tools|https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools;;Claude: handle tool calls|https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls;;OpenAI: function calling|https://developers.openai.com/api/docs/guides/function-calling;;Gemini API: function calling|https://aistudio.google.com/docs/function-calling
-related: agents, structured-output, mcp, prompt-injection
+related: agents, structured-output, mcp-config-errors, mcp, prompt-injection
 level: متوسط
 value: حلقة أدوات مختبرة تعمل دون اتصال وتعالج الاستدعاءات المتوازية والأدوات المجهولة والبحث الفاشل ورفض أفعال الكتابة، مع خريطة لأسماء الحقول في ثلاث واجهات.
 format: explainer-deep

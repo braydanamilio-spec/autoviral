@@ -12,7 +12,7 @@ flow: Define the use>Write the prompt>Generate variants>Fix and check>Record the
 glance: Goal=Usable images at no cost|Main catch=Quotas, watermarks, licence terms|Key habit=Read terms before publishing
 anchors: free AI image generator|free AI image generators|AI image generator for free|AI art generator
 sources: U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;Coalition for Content Provenance and Authenticity (C2PA)|https://c2pa.org/;;YouTube Help: Disclosing use of altered or synthetic content|https://support.google.com/youtube/answer/14328491;;Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
-related: prompts, safety, free-workflow, hallucination
+related: prompts, safety, text-to-speech, free-workflow, hallucination
 level: Beginner
 verified: 2026-12-02
 value: A copy-paste provenance log for AI images and a decision table for when to generate, use stock or make an original instead, with licence checks tied to the plan you used.

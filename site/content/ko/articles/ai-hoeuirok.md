@@ -12,7 +12,7 @@ flow: 동의 받기>회의 내용 받아쓰기>템플릿으로 요약>세부 확
 glance: 결과물=결정, 담당자, 기한|핵심 단계=먼저 동의 구하기|항상=보내기 전에 확인
 anchors: AI 회의록|AI 회의록 작성|회의 요약|AI 회의 요약|자동 회의록
 sources: Google Meet Help: take notes with Gemini|https://support.google.com/meet/answer/14754931;;OpenAI prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: safety, prompts, best-free-ai-tools, ai-tools-for-students
+related: safety, prompts, prompt-templates-for-work, best-free-ai-tools, ai-tools-for-students
 level: 초급
 value: 결정과 실행 항목마다 근거 인용을 강제하는 JSON 회의록 템플릿. 요약을 검증하고 작업 도구로 넘길 수 있어요.
 format: teardown

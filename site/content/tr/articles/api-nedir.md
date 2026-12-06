@@ -10,7 +10,7 @@ flow: Programınız>Anahtarlı istek>Sunucu kontrol eder>Durum kodlu yanıt>Kodu
 glance: API=programlar arası sözleşme|İstek=yöntem, adres, başlıklar, gövde|Anahtar=parola gibi davranın
 anchors: API nedir|yeni başlayanlar için API|yapay zeka API anahtarı|API nasıl çalışır
 sources: MDN: API (glossary)|https://developer.mozilla.org/en-US/docs/Glossary/API;;MDN: Overview of HTTP|https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview;;MDN: HTTP status codes|https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status;;Claude API overview|https://platform.claude.com/docs/en/api/overview;;Claude Help Center: why the API is billed separately|https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console
-related: api-key-safety, tokens, function-calling, automation
+related: api-key-safety, tokens, n8n-pricing-api-community, function-calling, automation
 level: Başlangıç
 value: API'yi yapay zeka aracı kullanıcısının karşılaştığı seçimler (sohbet uygulaması mı API mi, anahtarlar, faturalama) üzerinden anlatır; dokuz hata durumunu kapsayan çevrimdışı bir istek-yanıt demosu içerir.
 format: explainer-deep

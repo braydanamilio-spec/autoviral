@@ -12,7 +12,7 @@ flow: Liệt kê việc lặp lại>Chọn khung prompt>Điền biến số>Ki�
 glance: Số khung mẫu=8 khung dùng lại được|Thời gian thiết lập=Khoảng 15 phút|Phù hợp với=ChatGPT, Claude, Gemini
 anchors: prompt mẫu cho công việc văn phòng|prompt mẫu|prompt cho công việc|khung prompt
 sources: Anthropic - Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;OpenAI - Prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;Google - Gemini prompting strategies|https://aistudio.google.com/docs/prompting-strategies;;OpenAI - Data controls|https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt
-related: prompts, prompt-engineering-guide, hallucination, best-free-ai-tools
+related: prompts, prompt-engineering-guide, ai-presentations, hallucination, best-free-ai-tools
 level: Người mới bắt đầu
 value: A versioned prompt skeleton with data delimiters and an injection-resistant constraint, plus a three-case test routine so prompt edits do not silently make results worse.
 verified: 2026-12-02

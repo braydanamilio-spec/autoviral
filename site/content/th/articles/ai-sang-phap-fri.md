@@ -12,7 +12,7 @@ flow: กำหนดการใช้งาน>เขียน prompt>สร�
 glance: เป้าหมาย=ภาพใช้ได้จริงโดยไม่เสียเงิน|ข้อควรระวังหลัก=โควตา ลายน้ำ เงื่อนไขการใช้|นิสัยสำคัญ=อ่านเงื่อนไขก่อนเผยแพร่
 anchors: AI สร้างภาพฟรี|เว็บสร้างรูปด้วย AI ฟรี|โปรแกรมสร้างภาพ AI ฟรี|AI วาดรูปฟรี
 sources: U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;Coalition for Content Provenance and Authenticity (C2PA)|https://c2pa.org/;;YouTube Help: Disclosing use of altered or synthetic content|https://support.google.com/youtube/answer/14328491;;Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
-related: prompts, safety, free-workflow, hallucination
+related: prompts, safety, text-to-speech, free-workflow, hallucination
 level: ผู้เริ่มต้น
 verified: 2026-12-02
 value: บันทึกที่มาของภาพ AI ที่คัดลอกไปใช้ได้ และตารางตัดสินใจว่าเมื่อไรควรสร้างด้วย AI ใช้ภาพสต็อก หรือทำของจริงเอง พร้อมการเช็กสัญญาอนุญาตตามแพ็กเกจที่ใช้

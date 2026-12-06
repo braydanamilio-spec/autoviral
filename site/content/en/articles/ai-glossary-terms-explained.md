@@ -12,7 +12,7 @@ flow: Hear a term>Find its group>Read the plain meaning>Try it once>Reuse it
 glance: Terms covered=About 30 core words|Grouped by=What you are doing|Best for=Beginners and meeting-goers
 anchors: AI glossary|AI terms explained|AI jargon|AI terms for beginners
 sources: Google Machine Learning Glossary|https://developers.google.com/machine-learning/glossary;;Anthropic Docs: Glossary|https://platform.claude.com/docs/en/about-claude/glossary;;OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: tokens, context, agents, hallucination
+related: tokens, context, ai-translation, local-llm, agents, hallucination
 level: Beginner
 verified: 2026-12-02
 value: A plain-English AI glossary grouped by task, plus a decision table for RAG vs fine-tuning vs prompting and a list of jargon traps that cost real money.

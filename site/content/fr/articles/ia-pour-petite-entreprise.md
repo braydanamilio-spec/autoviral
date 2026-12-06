@@ -12,7 +12,7 @@ flow: Repérer la corvée>Choisir un outil>Écrire un modèle>Relire>Mesurer
 glance: Bon départ=une tâche répétitive à faible risque|Règle=relire tout ce qui part chez un client|Garde-fou=aucune donnée sensible dans un outil non validé
 anchors: IA pour petite entreprise|outils IA pour petite entreprise|IA pour les TPE|IA pour indépendants|outils d'IA pour les PME
 sources: CNIL : déployer une IA générative|https://cnil.fr/fr/comment-deployer-une-ia-generative-la-cnil-apporte-de-premieres-precisions;;Anthropic : bonnes pratiques de prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;OpenAI : guide de prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Aide NotebookLM|https://support.google.com/gemininotebook/answer/16269187
-related: free-workflow, prompts, safety, hallucination
+related: free-workflow, prompts, faq-chatbot, safety, hallucination
 level: Débutant
 format: decision-tree
 opening: definition-contrast

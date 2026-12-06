@@ -12,7 +12,7 @@ flow: Dàn ý bài nói>Chia thành slide>AI soạn nội dung>Chọn mẫu đơ
 glance: Hợp nhất với=Dàn ý slide, nội dung gọn, ghi chú diễn giả|Mẹo chính=Một ý một slide, mẫu đơn giản|Cần nhớ=Kiểm chứng số liệu, hình ảnh và bản quyền
 anchors: AI làm PowerPoint|AI làm slide|làm slide bằng AI|AI tạo bài thuyết trình|tạo PowerPoint bằng AI
 sources: Google Docs Editors Help - Gemini trong Google Slides|https://support.google.com/docs/answer/16961475;;Microsoft Support - Copilot trong PowerPoint|https://support.microsoft.com/en-us/copilot-powerpoint;;Gemini Apps Help|https://support.google.com/gemini;;n8n Docs|https://docs.n8n.io/
-related: prompts, free-workflow, ai-summarize-documents, best-free-ai-tools
+related: prompts, free-workflow, canva-ai-slides, markdown-for-ai, ai-summarize-documents, best-free-ai-tools
 level: Người mới bắt đầu
 verified: 2026-12-02
 format: mini-project

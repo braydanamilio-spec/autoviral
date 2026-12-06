@@ -36,7 +36,7 @@ Các nền tảng đó do bên thứ ba vận hành và có điều khoản, th�
 ## 5. Chính sách biên tập tóm tắt
 
 - **Mục đích:** chúng tôi giải thích công cụ AI cho người mới và người thực hành bằng các bước rõ ràng.
-- **Quy trình:** nội dung được soạn với sự hỗ trợ của AI và được người rà soát trước khi đăng (xem [Công khai nội dung AI](/vi/cong-khai-noi-dung-ai/)).
+- **Quy trình:** nội dung được soạn với sự hỗ trợ của AI và được một AI thứ hai cùng các bài kiểm tra tự động kiểm tra trước khi đăng; một người đọc các báo cáo và xử lý việc chỉnh sửa (xem [Công khai nội dung AI](/vi/cong-khai-noi-dung-ai/)).
 - **Độc lập:** chúng tôi không bán đánh giá. Mọi quan hệ thương mại đều được công khai (xem [Công khai Affiliate và Thu nhập](/vi/cong-khai-affiliate/)).
 - **Chính xác:** chúng tôi xác minh tính năng và giới hạn khi viết, nhưng công cụ thay đổi; xem [Miễn trừ trách nhiệm](/vi/mien-tru-trach-nhiem/).
 - **Không tư vấn:** chúng tôi không đưa ra tư vấn đầu tư, y tế, pháp lý hay an ninh.

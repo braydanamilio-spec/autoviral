@@ -11,7 +11,7 @@ flow: Lee la licencia>Revisa lo que aportas>Escucha parecidos>Declara el uso>Gua
 glance: Dos preguntas=puedo usarla y es mía|Revisa primero=las condiciones del plan el día que generas|Guarda=un registro fechado por pista
 anchors: derechos de autor de música con IA|puedo publicar música generada con IA|uso comercial de canciones con IA|declarar música hecha con IA
 sources: U.S. Copyright Office: AI report Part 2 announcement|https://www.copyright.gov/newsnet/2025/1060.html;;Government News (Vietnam): conditions for protecting AI-assisted works|https://baochinhphu.vn/dieu-kien-de-tac-pham-do-ai-ho-tro-tao-ra-duoc-phap-luat-bao-ho-quyen-tac-gia-102260415163902936.htm;;Suno Terms of Service|https://suno.com/terms;;ElevenLabs Eleven Music terms|https://elevenlabs.io/music-terms;;YouTube Help: disclosing altered or synthetic content|https://support.google.com/youtube/answer/14328491;;YouTube Help: Content ID claims|https://support.google.com/youtube/answer/6013276
-related: ai-for-youtube-creators, free-ai-video-tools, free-ai-image-generators, voice-clone-scams
+related: ai-for-youtube-creators, free-ai-video-tools, ai-interview-practice, free-ai-image-generators, voice-clone-scams
 level: Principiante
 value: Una lista previa a la publicación y una plantilla de registro por pista que separan la cuestión de la licencia de la del derecho de autor, a partir de condiciones y páginas oficiales.
 format: checklist

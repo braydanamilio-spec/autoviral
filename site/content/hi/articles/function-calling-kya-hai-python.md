@@ -10,7 +10,7 @@ flow: टूल का वर्णन करें>मॉडल कॉल म�
 glance: कोड कौन चलाता है=आपका एप्लिकेशन|कॉल और नतीजे की कड़ी=एक call id|ज़रूरी=जाँचें और चक्करों की सीमा
 anchors: function calling क्या है|LLM tool use|function calling कैसे काम करता है|AI से फ़ंक्शन कॉल
 sources: Claude: tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: define tools|https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools;;Claude: handle tool calls|https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls;;OpenAI: function calling|https://developers.openai.com/api/docs/guides/function-calling;;Gemini API: function calling|https://aistudio.google.com/docs/function-calling
-related: agents, structured-output, mcp, prompt-injection
+related: agents, structured-output, mcp-config-errors, mcp, prompt-injection
 level: मध्यम
 value: परखा हुआ ऑफ़लाइन टूल लूप जो समानांतर कॉल, अनजान टूल, विफल खोज और अस्वीकृत लेखन संभालता है, साथ में तीन API के फ़ील्ड नामों का नक़्शा।
 format: explainer-deep

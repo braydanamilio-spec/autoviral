@@ -12,7 +12,7 @@ flow: اسرد المهام>اختر أداة واحدة>اكتب قواعد ص�
 glance: الأنسب لـ=أصحاب العمل المنفردين والفرق الصغيرة جدًا|ابدأ بـ=مسودات الردود والأسئلة المتكررة|القاعدة الأساسية=الإنسان يرسل والذكاء الاصطناعي يكتب المسودة
 anchors: أدوات الذكاء الاصطناعي للمشاريع الصغيرة|الذكاء الاصطناعي للأعمال الصغيرة|الذكاء الاصطناعي لمتجر صغير|AI for small business
 sources: FTC: Crackdown on deceptive AI claims (Sept 2024)|https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents
-related: automation, safety, best-free-ai-tools, prompts
+related: automation, safety, faq-chatbot, best-free-ai-tools, prompts
 level: مبتدئ
 verified: 2026-12-02
 value: برومبت قابل للنسخ للرد على العملاء محمي بورقة حقائق، وجدول قرار بين المسودة والإرسال الآلي، وحساب عملي لتوفير الوقت بافتراضات معلنة.

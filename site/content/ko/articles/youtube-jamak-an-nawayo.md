@@ -11,7 +11,7 @@ flow: CC 버튼 찾기>언어 선택>다른 영상 시험>Studio 확인>게시
 glance: CC 버튼 없음=대개 그 영상에 자막이 없음|시청자 해결=언어와 설정|업로더 해결=Studio의 자막 페이지
 anchors: 유튜브 자막 안 나옴|유튜브 자막 오류|유튜브 CC 버튼 없음|자동 자막 안 생김
 sources: YouTube Help: use automatic captioning|https://support.google.com/youtube/answer/6373554;;YouTube Help: manage caption settings|https://support.google.com/youtube/answer/100078;;YouTube Help: captions on TV and game consoles|https://support.google.com/youtube/answer/15921047;;YouTube Help: add subtitles and captions|https://support.google.com/youtube/answer/2734796;;YouTube Help: edit or remove captions|https://support.google.com/youtube/answer/2734705;;YouTube Help: supported subtitle files|https://support.google.com/youtube/answer/2734698
-related: srt-subtitles, ai-for-youtube-creators, transcribe-audio, denoise-audio
+related: srt-subtitles, ai-for-youtube-creators, schedule-scripts, transcribe-audio, denoise-audio
 level: 초급
 value: CC 버튼의 상태에서 출발해 시청자와 업로더로 나눠 진단하고, 휴대폰, 컴퓨터, TV, YouTube Studio별로 따로 점검해요.
 format: decision-tree

@@ -11,7 +11,7 @@ flow: Paste the snippet>Score it offline>Fix every STOP>Check each import>Run in
 glance: Vibe coding=not reading the code|Script reads=tests, secrets, imports|STOP=do not run
 anchors: vibe coding checklist|is vibe coding safe|vibe coding tutorial|check AI generated code before running
 sources: Simon Willison: Not all AI-assisted programming is vibe coding|https://simonwillison.net/2025/Mar/19/vibe-coding/;;Spracklen et al.: package hallucinations by code LLMs (arXiv 2406.10279)|https://arxiv.org/abs/2406.10279;;GitHub Docs: Review AI-generated code|https://docs.github.com/en/copilot/tutorials/review-ai-generated-code;;OWASP Secrets Management Cheat Sheet|https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html;;GitHub Docs: About secret scanning|https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning;;Python docs: ast module|https://docs.python.org/3/library/ast.html;;Python docs: sys.stdlib_module_names|https://docs.python.org/3/library/sys.html#sys.stdlib_module_names
-related: review-ai-code, git-for-ai-coding, api-key-safety, python-venv, claude-code
+related: review-ai-code, git-for-ai-coding, claude-code-best-practices, api-key-safety, python-venv, claude-code
 level: Beginner
 value: A stdlib Python scorer that reads a pasted snippet without running it (tests, hard-coded secrets, non-stdlib imports, risky calls), real output from four samples, and a reasoned view on where the score misleads.
 format: experiment

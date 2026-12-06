@@ -12,7 +12,7 @@ flow: İşleri listeleyin>Tek araç seçin>Ses kurallarınızı yazın>Gerçek �
 glance: En uygun=Tek kişilik ve çok küçük ekipler|Başlangıç=Yanıt taslakları ve SSS|Ana kural=İnsan gönderir, yapay zeka taslak yazar
 anchors: küçük işletmeler için yapay zeka araçları|küçük işletmede yapay zeka|esnaf için yapay zeka|küçük dükkan için yapay zeka
 sources: FTC: Crackdown on deceptive AI claims (Sept 2024)|https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents
-related: automation, safety, best-free-ai-tools, prompts
+related: automation, safety, faq-chatbot, best-free-ai-tools, prompts
 level: Başlangıç
 verified: 2026-12-02
 value: Bilgi sayfası korumalı kopyalanabilir bir müşteri yanıtı istemi, taslak ile otomatik gönderim karar tablosu ve varsayımları belirtilmiş bir zaman tasarrufu hesabı.

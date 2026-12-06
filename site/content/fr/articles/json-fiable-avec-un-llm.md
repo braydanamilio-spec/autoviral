@@ -10,7 +10,7 @@ flow: Définir un schéma>Utiliser la sortie structurée>Vérifier la raison d'a
 glance: Meilleure option=schéma imposé par l'API|Toujours nécessaire=des contrôles dans ton code|À surveiller=refus et coupures
 anchors: sortie structurée d'un LLM|obtenir du JSON d'un LLM|JSON schema LLM|faire renvoyer du JSON par une IA
 sources: Claude : sorties structurées|https://platform.claude.com/docs/en/build-with-claude/structured-outputs;;OpenAI : sorties structurées|https://developers.openai.com/api/docs/guides/structured-outputs;;API Gemini : sortie structurée|https://aistudio.google.com/docs/structured-output;;Python : module json|https://docs.python.org/3/library/json.html
-related: prompts, system-prompts, agents, prompt-injection
+related: prompts, system-prompts, system-vs-user-prompt, ai-regex, agents, prompt-injection
 level: Intermédiaire
 value: Un validateur en bibliothèque standard et une boucle de relance, testés, qui rejettent des entrées que Python accepte par défaut, plus un tableau symptôme et remède.
 format: troubleshooting

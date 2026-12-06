@@ -11,7 +11,7 @@ flow: Chạy tay>Bọc nhật ký và khoá>Chọn trình đặt lịch>Chạy t
 glance: Chi phí=Miễn phí trên máy của bạn|Rủi ro chính=Lỗi âm thầm|Kiểm đầu tiên=Máy có đang thức
 anchors: chạy script theo lịch|cron job là gì|hẹn giờ chạy file Python|launchd và cron
 sources: Trang hướng dẫn crontab(5)|https://man7.org/linux/man-pages/man5/crontab.5.html;;Apple: scheduling timed jobs (bản lưu trữ)|https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html;;GitHub Docs: sự kiện schedule|https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule;;GitHub Docs: tính phí Actions|https://docs.github.com/en/billing/concepts/product-billing/github-actions
-related: automation, api-key-safety, rate-limit-429, git-for-ai-coding
+related: automation, api-key-safety, ai-crawlers, rate-limit-429, git-for-ai-coding
 level: Người mới
 value: Một lớp bọc Python chạy được có khoá, nhật ký và kiểm tra quá hạn, kèm sổ tay dò lỗi theo triệu chứng khi tác vụ không chạy.
 format: incident-runbook

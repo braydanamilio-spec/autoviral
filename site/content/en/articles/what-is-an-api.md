@@ -10,7 +10,7 @@ flow: Your program>Request with key>Server checks it>Response with status>Your c
 glance: API=a contract between programs|Request=method, address, headers, body|Key=treat it like a password
 anchors: what is an API|API explained for beginners|AI API key|how an API works
 sources: MDN: API (glossary)|https://developer.mozilla.org/en-US/docs/Glossary/API;;MDN: Overview of HTTP|https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview;;MDN: HTTP status codes|https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status;;Claude API overview|https://platform.claude.com/docs/en/api/overview;;Claude Help Center: why the API is billed separately|https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console
-related: api-key-safety, tokens, function-calling, automation
+related: api-key-safety, tokens, n8n-pricing-api-community, function-calling, automation
 level: Beginner
 value: Explains an API through the choices an AI tool user faces (chat app or API, keys, billing), with an offline request-and-response demo covering nine failure cases.
 format: explainer-deep

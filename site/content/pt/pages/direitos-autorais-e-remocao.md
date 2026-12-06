@@ -11,7 +11,7 @@ Respeitamos os direitos dos criadores e esperamos que os outros façam o mesmo. 
 
 ## 1. Nosso próprio conteúdo
 
-Os artigos, diagramas, layouts e vídeos do AI Step Guide são criados por {{operator}} ou para ele, com apoio de IA e revisão humana (veja a [Divulgação de Conteúdo de IA](/pt/divulgacao-de-conteudo-ia/)). Não copiamos conscientemente o trabalho de outras pessoas. Quando citamos ou mostramos material de terceiros, como um trecho curto, o nome de um produto ou uma captura de tela de uma ferramenta, isso é feito para comentário, crítica, educação ou identificação, com crédito sempre que viável, nos limites das exceções previstas em lei (no Brasil, os arts. 46 a 48 da Lei de Direitos Autorais, Lei nº 9.610/1998). As marcas pertencem aos seus titulares.
+Os artigos, diagramas, layouts e vídeos do AI Step Guide são criados por {{operator}} ou para ele, com apoio de IA e verificações automáticas, e com uma pessoa cuidando das correções (veja a [Divulgação de Conteúdo de IA](/pt/divulgacao-de-conteudo-ia/)). Não copiamos conscientemente o trabalho de outras pessoas. Quando citamos ou mostramos material de terceiros, como um trecho curto, o nome de um produto ou uma captura de tela de uma ferramenta, isso é feito para comentário, crítica, educação ou identificação, com crédito sempre que viável, nos limites das exceções previstas em lei (no Brasil, os arts. 46 a 48 da Lei de Direitos Autorais, Lei nº 9.610/1998). As marcas pertencem aos seus titulares.
 
 ## 2. Como enviar uma notificação de direitos autorais
 

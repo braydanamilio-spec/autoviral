@@ -23,7 +23,7 @@ You must be old enough to form a binding contract where you live, or use the Sit
 
 The Site provides general educational information about artificial intelligence tools and workflows. It is not professional advice. In particular, nothing on the Site is investment, financial, medical, legal, tax, security or other professional advice, and you should not rely on it as such. Consult a qualified professional before making decisions in those areas. See our [Disclaimer](/disclaimer/).
 
-Some Content is drafted with AI assistance and reviewed by a person, and video narration is AI-generated. AI tools can make mistakes, and tools and prices change quickly. You are responsible for checking information before you act on it. See our [AI Content Disclosure](/ai-content-disclosure/).
+Some Content is drafted with AI assistance and checked by AI and automated tests, and video narration is AI-generated. AI tools can make mistakes, and tools and prices change quickly. You are responsible for checking information before you act on it. See our [AI Content Disclosure](/ai-content-disclosure/).
 
 ## 4. Intellectual property
 

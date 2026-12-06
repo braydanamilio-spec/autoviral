@@ -10,7 +10,7 @@ flow: Tire as chaves do código>Ignore o .env>Examine arquivos e histórico>Limi
 glance: Chave vazada=revogue primeiro|.gitignore=só arquivos não rastreados|Compartilhe=nomes, nunca valores
 anchors: guardar chaves de API com segurança|vazamento de chave de API|arquivo .env no git|rotacionar chave de API
 sources: OWASP: guia de gestão de segredos|https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html;;GitHub: remover dados sensíveis|https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository;;GitHub: sobre a varredura de segredos|https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning;;GitHub: sobre a proteção de push|https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection;;Git: gitignore|https://git-scm.com/docs/gitignore;;Git: git log|https://git-scm.com/docs/git-log;;Python: os.environ|https://docs.python.org/3/library/os.html;;OpenAI Help: segurança de chaves de API|https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety;;Claude Code: permissões|https://code.claude.com/docs/en/permissions
-related: safety, claude-code, mcp-config-errors, claude-md-project-setup
+related: safety, claude-code, get-api-key, ai-on-phone, mcp-config-errors, claude-md-project-setup
 level: Iniciante
 value: Um scanner com a biblioteca padrão que nunca imprime os valores encontrados, uma sequência de Git testada para um .env rastreado e um roteiro de resposta a vazamentos.
 format: incident-runbook

@@ -12,7 +12,7 @@ flow: سجّل الدخول>جرّب مهام يومية>أضف ملفات>أن�
 glance: الأنسب لـ=الكتابة اليومية وتطبيقات Google|يحتاج=حساب Google|احذر=تحقق من الحقائق والحدود
 anchors: دليل Gemini للمبتدئين|كيف تستخدم Gemini|Google Gemini للمبتدئين|Gemini للمبتدئين
 sources: Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;Use Gems in Gemini Apps|https://support.google.com/gemini/answer/15146780;;File upload limits in Gemini Apps|https://support.google.com/gemini/answer/14903178;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: compare, context, best-free-ai-tools, chatgpt-vs-claude-coding
+related: compare, context, markdown-for-ai, best-free-ai-tools, chatgpt-vs-claude-coding
 level: مبتدئ
 verified: 2026-12-02
 value: خريطة بلغة بسيطة لحدود الحساب المجاني في Gemini وتحوّل Gems إلى skills، وبرومبت جاهز للنسخ لسؤال الملفات، وروتين تحقق قبل الثقة بالأرقام والاقتباسات.

@@ -10,7 +10,7 @@ flow: Ollama install करें>मॉडल pull करें>cloud बंद
 glance: लोकल पता=127.0.0.1:11434|इंटरनेट चाहिए=download के लिए|मेमोरी जाँच=ollama ps
 anchors: AI ऑफ़लाइन चलाएँ|local LLM|Ollama|कंप्यूटर पर AI मॉडल चलाएँ
 sources: Ollama quickstart|https://docs.ollama.com/quickstart;;Ollama FAQ|https://docs.ollama.com/faq;;Ollama CLI reference|https://docs.ollama.com/cli;;Ollama API: generate|https://docs.ollama.com/api/generate;;Ollama API: list models|https://docs.ollama.com/api/tags;;Ollama API: authentication|https://docs.ollama.com/api/authentication;;Ollama: context length|https://docs.ollama.com/context-length;;Ollama on GitHub|https://github.com/ollama/ollama
-related: llm-explained, choosing-an-ai-model, context, safety
+related: llm-explained, choosing-an-ai-model, ai-glossary, context, safety
 level: शुरुआती
 value: stdlib वाला Python client जो remote मॉडल ठुकराता है और रफ़्तार मापता है, साथ में मेमोरी का अनुमान और ऑफ़लाइन प्रमाण परीक्षण।
 format: mini-project

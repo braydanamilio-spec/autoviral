@@ -11,7 +11,7 @@ flow: Conserva l'originale>Dai un nome al rumore>Campionalo>Riduci con delicatez
 glance: Costo=gratis|Strumenti=Audacity o FFmpeg|Attenzione=voce acquosa e vuota
 anchors: rimuovere il rumore di fondo da un audio|riduzione del rumore gratis|ffmpeg afftdn|profilo del rumore Audacity
 sources: Filtri FFmpeg: afftdn, arnndn, anlmdn, highpass|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Manuale di Audacity: Noise Reduction|https://manual.audacityteam.org/man/noise_reduction.html;;MDN: vincolo noiseSuppression|https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/noiseSuppression
-related: audio-loudness, srt-subtitles, ai-meeting-notes, free-ai-video-tools, compress-video
+related: audio-loudness, srt-subtitles, sharpen-photo, ai-meeting-notes, free-ai-video-tools, compress-video
 level: Principiante
 value: Una tabella dei sintomi, un'esecuzione misurata di afftdn che mostra perché conta il livello di rumore di fondo impostato, e un misuratore del rumore di fondo con la sola libreria standard.
 format: troubleshooting

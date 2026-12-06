@@ -12,7 +12,7 @@ flow: Reproducir el bug>Dar el mismo contexto>Comparar diagnósticos>Verificar c
 glance: Método=el mismo bug y el mismo contexto en ambos|Criterio=pruebas que pasan, no frases convincentes|Veredicto=depende de tu código y tu flujo de trabajo
 anchors: ChatGPT vs Claude para programar|ChatGPT o Claude para programar|IA para programar|asistente de IA para programar|programar con IA
 sources: Claude Code: documentación oficial|https://code.claude.com/docs/en/overview;;OpenAI Codex: página oficial|https://openai.com/codex/;;Anthropic: panorama de modelos|https://platform.claude.com/docs/en/about-claude/models/overview;;OpenAI: documentación de modelos|https://developers.openai.com/api/docs/models
-related: compare, claude-code, hallucination, safety
+related: compare, claude-code, vibe-coding-checklist, hallucination, safety
 level: Intermedio
 verified: 2026-12-02
 value: A runnable decimal-rounding test (the exact bug in the story), a copy-paste diagnosis prompt and a scoring rubric for comparing any two coding assistants on your own repo.

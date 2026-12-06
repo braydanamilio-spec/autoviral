@@ -11,7 +11,7 @@ flow: Anbieter wählen>Bedingungen lesen>Schlüssel erstellen>Einschränken>Vari
 glance: Wo=nur in der offiziellen Konsole|Claude-Chat-Abo=API wird separat berechnet|Erste Regel=den Schlüssel nie in einen Chat einfügen
 anchors: Gemini API Schlüssel erstellen|Gemini API Key|Claude API Key|API-Schlüssel erstellen
 sources: Gemini API: using API keys|https://aistudio.google.com/docs/api-key;;Gemini API: billing|https://aistudio.google.com/docs/billing;;Gemini API additional terms|https://aistudio.google.com/docs/terms;;Claude docs: get your API key|https://platform.claude.com/docs/en/get-api-key;;Claude docs: authentication|https://platform.claude.com/docs/en/manage-claude/authentication;;Claude docs: developer API keys|https://platform.claude.com/docs/en/manage-claude/api-keys;;Claude Help: paid plans and the API are billed separately|https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console;;Claude Help: API key best practices|https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure
-related: api-key-safety, what-is-api, gemini-beginner-guide, rate-limit-429
+related: api-key-safety, what-is-api, ai-on-phone, gemini-beginner-guide, rate-limit-429
 level: Einsteiger
 value: Die Schritte beider Anbieter nebeneinander, mit den Entscheidungen vor und direkt nach dem Erstellen des Schlüssels.
 format: mini-project-walkthrough

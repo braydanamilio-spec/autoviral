@@ -12,7 +12,7 @@ flow: Aufgabe wählen>Werkzeuge festlegen>Grenzen setzen>Testlauf>Mensch prüft
 glance: Gut geeignet=Wiederkehrende Aufgaben mit klaren Regeln|Wichtig=Berechtigungen klein halten|Grenze=Mensch gibt riskante Schritte frei
 anchors: KI-Agenten Beispiele|Beispiele für KI-Agenten|KI-Agent Beispiel|Agenten im Alltag|Agent bauen
 sources: Building effective agents (Anthropic)|https://www.anthropic.com/engineering/building-effective-agents;;Writing effective tools for agents (Anthropic)|https://www.anthropic.com/engineering/writing-tools-for-agents;;Model Context Protocol Dokumentation|https://modelcontextprotocol.io;;Prompt engineering (OpenAI)|https://developers.openai.com/api/docs/guides/prompt-engineering
-related: agents, mcp, safety, prompts
+related: agents, mcp, agent-skills, safety, prompts
 level: Einsteiger
 verified: 2026-12-02
 value: A copy-paste system-prompt and permission-policy template with an approval gate, a risk-tier table for deciding which agent steps may run alone, and a pre-launch checklist grounded in Anthropic and OWASP guidance.

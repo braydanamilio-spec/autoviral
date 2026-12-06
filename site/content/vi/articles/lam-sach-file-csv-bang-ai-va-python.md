@@ -10,7 +10,7 @@ flow: Giữ file gốc>Lấy mẫu an toàn>AI đề xuất quy tắc>Python áp
 glance: AI làm=đề xuất quy tắc|Python làm=áp dụng giống nhau mọi dòng|Không bao giờ=âm thầm xóa hay đoán
 anchors: làm sạch file CSV|xử lý CSV bằng Python|AI làm sạch dữ liệu|file CSV lỗi font ngày tháng
 sources: Python: csv module|https://docs.python.org/3/library/csv.html;;RFC 4180: CSV format|https://www.rfc-editor.org/rfc/rfc4180;;Python: utf-8-sig codec|https://docs.python.org/3/library/codecs.html#module-encodings.utf_8_sig;;OWASP: CSV injection|https://community.owasp.org/attacks/CSV_Injection;;Python: unicodedata|https://docs.python.org/3/library/unicodedata.html
-related: ai-for-excel, structured-output, prompts, safety
+related: ai-for-excel, structured-output, faq-chatbot, prompts, safety
 level: Trung cấp
 value: Bộ làm sạch chỉ dùng thư viện chuẩn đã chạy thử, quy tắc ngày và số kiểu Việt Nam tường minh, báo cáo dòng bị loại và chặn công thức trong bảng tính.
 format: mini-project

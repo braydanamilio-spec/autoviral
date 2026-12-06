@@ -11,7 +11,7 @@ flow: تحقق من الناشر>اقرأ ملاحظات البيانات>امن
 glance: الأذونات=فقط حين تحتاجها ميزة|لقطات الشاشة=اقتصّ أولًا|إلغاء التثبيت=لا يلغي الاشتراك على Google Play
 anchors: تطبيقات الذكاء الاصطناعي على الهاتف|هل تطبيقات الذكاء الاصطناعي آمنة على الهاتف|أذونات تطبيقات الذكاء الاصطناعي|تطبيقات ذكاء اصطناعي مزيفة
 sources: Google Play Help: change app permissions on Android|https://support.google.com/googleplay/answer/9431959;;Google Play Help: Data safety section|https://support.google.com/googleplay/answer/11416267;;Apple: control access to information in apps|https://support.apple.com/guide/iphone/control-access-to-information-in-apps-iph251e92810/ios;;Apple: control access to hardware features|https://support.apple.com/guide/iphone/control-access-to-hardware-features-iph168c4bbd5/ios;;Gemini Apps Privacy Hub|https://support.google.com/gemini/answer/13594961;;OpenAI Help: ChatGPT mobile app FAQ|https://help.openai.com/en/articles/7885016-chatgpt-ios-app-faq;;Google Play Help: cancel a subscription|https://support.google.com/googleplay/answer/7018481
-related: safety, is-chatgpt-safe, ai-privacy-checklist, voice-clone-scams
+related: safety, is-chatgpt-safe, get-api-key, ai-privacy-checklist, voice-clone-scams
 level: مبتدئ
 value: روتين خاص بالهاتف يربط كل ميزة ذكاء اصطناعي بالإذن الذي تحتاجه، مع فحوص قبل التثبيت وأثناء الاستخدام وعند المغادرة.
 format: checklist

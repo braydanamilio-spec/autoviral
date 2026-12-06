@@ -12,7 +12,7 @@ flow: साइन इन करें>रोज़ के काम आज़�
 glance: सबसे अच्छा=रोज़ का लेखन और Google ऐप|ज़रूरी=एक Google अकाउंट|सावधानी=तथ्य और सीमाएँ जाँचें
 anchors: Gemini AI शुरुआती गाइड|Gemini कैसे इस्तेमाल करें|Google Gemini शुरुआती के लिए|Gemini for beginners
 sources: Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;Use Gems in Gemini Apps|https://support.google.com/gemini/answer/15146780;;File upload limits in Gemini Apps|https://support.google.com/gemini/answer/14903178;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: compare, context, best-free-ai-tools, chatgpt-vs-claude-coding
+related: compare, context, markdown-for-ai, best-free-ai-tools, chatgpt-vs-claude-coding
 level: शुरुआती
 verified: 2026-12-02
 value: मुफ़्त अकाउंट पर Gemini की सीमाओं और Gems से skills वाले बदलाव का सरल नक्शा, फ़ाइल पर सवाल पूछने वाला कॉपी-पेस्ट प्रॉम्प्ट, और संख्याओं व उद्धरणों के लिए भरोसा करने से पहले जाँचने की दिनचर्या।

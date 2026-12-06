@@ -11,7 +11,7 @@ flow: เก็บต้นฉบับ>ระบุชนิดเสียง�
 glance: ค่าใช้จ่าย=ฟรี|เครื่องมือ=Audacity หรือ FFmpeg|ระวัง=เสียงพูดเหมือนอยู่ในน้ำหรือกลวง
 anchors: ลบเสียงรบกวนจากไฟล์เสียง|ลดเสียงรบกวนฟรี|ffmpeg afftdn|audacity noise profile
 sources: FFmpeg filters: afftdn, arnndn, anlmdn, highpass|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity manual: Noise Reduction|https://manual.audacityteam.org/man/noise_reduction.html;;MDN: noiseSuppression constraint|https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/noiseSuppression
-related: audio-loudness, srt-subtitles, ai-meeting-notes, free-ai-video-tools, compress-video
+related: audio-loudness, srt-subtitles, sharpen-photo, ai-meeting-notes, free-ai-video-tools, compress-video
 level: ผู้เริ่มต้น
 value: ตารางอาการ ผลการรัน afftdn ที่วัดจริงซึ่งแสดงว่าทำไมค่า noise floor จึงสำคัญ และเครื่องวัด noise floor ที่เขียนด้วย stdlib
 format: troubleshooting

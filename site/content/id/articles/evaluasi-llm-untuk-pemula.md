@@ -11,7 +11,7 @@ flow: Pilih pertanyaan>Tulis kriteria>Rekam jawaban>Nilai dengan kode>Periksa ya
 glance: Set awal=12 kasus|Perbandingan=kasus per kasus, lama vs baru|Blokir saat=kasus kritis rusak
 anchors: LLM eval untuk pemula|cara mengevaluasi prompt|uji regresi prompt|membandingkan dua prompt
 sources: Claude: define success criteria and build evaluations|https://platform.claude.com/docs/en/test-and-evaluate/develop-tests;;OpenAI: evaluation best practices|https://developers.openai.com/api/docs/guides/evaluation-best-practices;;NIST Handbook: confidence intervals for a proportion|https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
-related: prompts, prompt-engineering-guide, system-prompts, choosing-an-ai-model
+related: prompts, prompt-engineering-guide, ai-regex, system-prompts, choosing-an-ai-model
 level: Pemula
 value: Penilai Python yang bisa dijalankan pada data contoh, memperlihatkan versi dengan skor lebih tinggi yang tetap harus diblokir, lengkap dengan interval kepercayaan dan sign test yang dihitung.
 format: mini-project-walkthrough

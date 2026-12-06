@@ -10,7 +10,7 @@ flow: Ваша программа>Запрос с ключом>Сервер пр
 glance: API=договор между программами|Запрос=метод, адрес, заголовки, тело|Ключ=берегите как пароль
 anchors: что такое API|API простыми словами|API-ключ для ИИ|как работает API
 sources: MDN: API (glossary)|https://developer.mozilla.org/en-US/docs/Glossary/API;;MDN: Overview of HTTP|https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview;;MDN: HTTP status codes|https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status;;Claude API overview|https://platform.claude.com/docs/en/api/overview;;Claude Help Center: why the API is billed separately|https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console
-related: api-key-safety, tokens, function-calling, automation
+related: api-key-safety, tokens, n8n-pricing-api-community, function-calling, automation
 level: Начинающий
 value: Объясняет API через выбор, который стоит перед пользователем ИИ-инструментов (чат-приложение или API, ключи, оплата), с офлайн-демонстрацией запроса и ответа, охватывающей девять случаев ошибок.
 format: explainer-deep

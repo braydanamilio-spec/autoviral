@@ -12,7 +12,7 @@ flow: 作業を書き出す>ツールを1つ選ぶ>文体ルールを書く>実�
 glance: 向いている人=一人経営や少人数|始めどころ=返信の下書きとFAQ|基本ルール=下書きはAI、送るのは人
 anchors: 小さな会社 AIツール|小規模事業 AI活用|中小企業 AI|個人店 AI
 sources: FTC: Crackdown on deceptive AI claims (Sept 2024)|https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents
-related: automation, safety, best-free-ai-tools, prompts
+related: automation, safety, faq-chatbot, best-free-ai-tools, prompts
 level: 初心者
 verified: 2026-12-02
 value: 事実シートで守る顧客返信用のコピペプロンプト、下書きと自動送信の判断表、前提を明示した時短の試算。

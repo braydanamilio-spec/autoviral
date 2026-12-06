@@ -12,7 +12,7 @@ flow: Thư mới tới>AI phân loại>Gắn nhãn>Soạn nháp trả lời>Ngư
 glance: Mục tiêu=Hộp thư tự phân loại, có nháp trả lời sẵn|Nguyên tắc=Người duyệt mọi thư trước khi gửi|Công cụ=n8n, Gmail và một mô hình AI
 anchors: Tự động hóa email với n8n|tự động hóa email bằng AI|n8n và AI cho email|workflow email n8n|AI phân loại email
 sources: n8n Docs - Gmail Trigger|https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.gmailtrigger/;;n8n Docs - Gmail node|https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/;;n8n Docs|https://docs.n8n.io/;;Anthropic - Building effective agents|https://www.anthropic.com/engineering/building-effective-agents
-related: automation, safety, n8n-tutorial-beginners, n8n-vs-zapier-make
+related: automation, safety, n8n-docker, n8n-tutorial-beginners, n8n-vs-zapier-make
 level: Trung cấp
 verified: 2026-12-02
 format: troubleshooting

@@ -10,7 +10,7 @@ flow: Şema tanımlayın>Yapılandırılmış çıktı kullanın>Durma nedenine 
 glance: En iyi seçenek=API'nin zorladığı şema|Yine gerekli=kodunuzdaki kontroller|Dikkat=retler ve yarıda kesilmeler
 anchors: LLM yapılandırılmış çıktı|LLM'den JSON alma|JSON schema LLM|yapay zekadan JSON döndürme
 sources: Claude: structured outputs|https://platform.claude.com/docs/en/build-with-claude/structured-outputs;;OpenAI: structured outputs|https://developers.openai.com/api/docs/guides/structured-outputs;;Gemini API: structured output|https://aistudio.google.com/docs/structured-output;;Python: json module|https://docs.python.org/3/library/json.html
-related: prompts, system-prompts, agents, prompt-injection
+related: prompts, system-prompts, system-vs-user-prompt, ai-regex, agents, prompt-injection
 level: Orta düzey
 value: Python'un varsayılan olarak kabul ettiği girdileri reddeden, test edilmiş bir standart kütüphane doğrulayıcısı ve yeniden deneme döngüsü, ayrıca belirtiden çözüme giden bir tablo.
 format: troubleshooting

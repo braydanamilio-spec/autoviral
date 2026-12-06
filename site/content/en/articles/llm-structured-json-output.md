@@ -10,7 +10,7 @@ flow: Define a schema>Use structured output>Check stop reason>Validate in code>R
 glance: Best option=schema enforced by the API|Still needed=checks in your code|Watch=refusals and cut-offs
 anchors: LLM structured output|get JSON from an LLM|JSON schema LLM|AI return JSON
 sources: Claude: structured outputs|https://platform.claude.com/docs/en/build-with-claude/structured-outputs;;OpenAI: structured outputs|https://developers.openai.com/api/docs/guides/structured-outputs;;Gemini API: structured output|https://aistudio.google.com/docs/structured-output;;Python: json module|https://docs.python.org/3/library/json.html
-related: prompts, system-prompts, agents, prompt-injection
+related: prompts, system-prompts, system-vs-user-prompt, ai-regex, agents, prompt-injection
 level: Intermediate
 value: A tested stdlib validator and retry loop that rejects the inputs Python accepts by default, plus a symptom-to-fix table.
 format: troubleshooting

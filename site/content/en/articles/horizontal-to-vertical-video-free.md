@@ -11,7 +11,7 @@ flow: Pick the framing>Cut the clip>Reframe>Add captions>Watch it on a phone
 glance: Cost=free|Common output=1080 x 1920|Trade-off=crop keeps about a third of the width
 anchors: horizontal to vertical video|16:9 to 9:16|make Shorts from long video|ffmpeg crop 9:16
 sources: YouTube Help: three-minute Shorts|https://support.google.com/youtube/answer/15424877;;YouTube Help: get started with Shorts|https://support.google.com/youtube/answer/10059070;;TikTok Ads: auction in-feed ad specifications|https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads;;Instagram Platform: IG User Media (Reels specifications)|https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media;;FFmpeg filters: crop, scale, pad, overlay, boxblur|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, audio-loudness
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, srt-subtitles, audio-loudness
 level: Beginner
 value: A decision table for crop, blur or layout, tested FFmpeg commands, and a stdlib script that computes the crop window and how much picture you lose.
 format: decision-tree

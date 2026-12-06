@@ -11,7 +11,7 @@ flow: CCボタンを探す>言語を選ぶ>別の動画で試す>Studioを確認
 glance: CCボタンがない=その動画に字幕がないことが多い|視聴者の対処=言語と設定|投稿者の対処=Studioの字幕ページ
 anchors: YouTube 字幕が表示されない|YouTube 字幕 出ない|YouTube CCボタンがない|自動字幕が出ない
 sources: YouTube Help: use automatic captioning|https://support.google.com/youtube/answer/6373554;;YouTube Help: manage caption settings|https://support.google.com/youtube/answer/100078;;YouTube Help: captions on TV and game consoles|https://support.google.com/youtube/answer/15921047;;YouTube Help: add subtitles and captions|https://support.google.com/youtube/answer/2734796;;YouTube Help: edit or remove captions|https://support.google.com/youtube/answer/2734705;;YouTube Help: supported subtitle files|https://support.google.com/youtube/answer/2734698
-related: srt-subtitles, ai-for-youtube-creators, transcribe-audio, denoise-audio
+related: srt-subtitles, ai-for-youtube-creators, schedule-scripts, transcribe-audio, denoise-audio
 level: 初心者
 value: CCボタンの状態を起点に視聴者向けと投稿者向けに切り分ける診断。スマホ、パソコン、テレビ、YouTube Studioごとの確認も掲載。
 format: decision-tree

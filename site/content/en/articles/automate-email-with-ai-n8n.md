@@ -12,7 +12,7 @@ flow: Trigger on new email>Classify>Draft a reply>Human approves>Send and log
 glance: Best for=Shared inboxes|Core rule=Human approves every reply|Tool=n8n with an AI model
 anchors: automate email with AI|automate email with n8n|AI email automation|n8n email workflow
 sources: n8n Gmail node documentation|https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/;;Human-in-the-loop for AI tool calls (n8n docs)|https://docs.n8n.io/advanced-ai/human-in-the-loop-tools;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: automation, safety, n8n-tutorial-beginners, n8n-vs-zapier-make
+related: automation, safety, n8n-docker, n8n-tutorial-beginners, n8n-vs-zapier-make
 level: Intermediate
 verified: 2026-12-02
 format: troubleshooting

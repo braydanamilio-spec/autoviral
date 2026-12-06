@@ -11,7 +11,7 @@ flow: उपयोग तय करें>रास्ता चुनें>श
 glance: सिर्फ़ सुनना=डिवाइस की आवाज़|प्रकाशन=पहले लाइसेंस पढ़ें|मुफ़्त का मतलब नहीं=दोबारा इस्तेमाल की छूट
 anchors: free text to speech|text to speech लाइसेंस|वीडियो के लिए मुफ़्त AI आवाज़|टेक्स्ट को ऑडियो में बदलें
 sources: Apple: macOS Tahoe software license agreement|https://www.apple.com/legal/sla/docs/macOSTahoe.pdf;;ElevenLabs: can I publish the content I generate|https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform;;Google: Gemini API Additional Terms of Service|https://aistudio.google.com/docs/terms;;Piper: open-source speech engine|https://github.com/OHF-Voice/piper1-gpl;;Piper: voices and model cards|https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/VOICES.md;;Piper: command-line guide|https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/CLI.md;;MDN: SpeechSynthesis|https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis
-related: transcribe-audio, audio-loudness, ai-for-youtube-creators, voice-clone-scams
+related: transcribe-audio, audio-loudness, sharpen-photo, ai-for-youtube-creators, voice-clone-scams
 level: शुरुआती
 value: सुनने और प्रकाशित करने को अलग करता है, चार मुफ़्त रास्तों की इस आधार पर तुलना करता है कि फ़ाइल मिलती है या नहीं, और आवाज़ के पुन: उपयोग पर आधिकारिक शर्तों के शब्द उद्धृत करता है।
 format: decision-tree

@@ -10,7 +10,7 @@ flow: Sabit tokenları sayın>Adım başı tokenları sayın>Adım sayısını s
 glance: Kök neden=geçmiş her adımda yeniden gönderilir|20 adım=595.000 girdi tokenı (varsayım)|İlk çözüm=adım sayısını sınırlamak
 anchors: AI ajan maliyeti|AI ajanı çalıştırma maliyeti|Claude API maliyet hesaplayıcı|istem önbelleği tasarrufu
 sources: Claude API pricing|https://platform.claude.com/docs/en/about-claude/pricing;;Claude: prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Claude: tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: token counting|https://platform.claude.com/docs/en/build-with-claude/token-counting
-related: agents, caching, context, tokens
+related: agents, caching, claude-api-errors-and-cost, context, tokens
 level: Orta düzey
 value: Adım sayısına göre çalıştırılabilir maliyet modeli, üç Claude modeli için önbellekli ve önbelleksiz tablo ve etkisine göre sıralanmış önlemler.
 format: experiment

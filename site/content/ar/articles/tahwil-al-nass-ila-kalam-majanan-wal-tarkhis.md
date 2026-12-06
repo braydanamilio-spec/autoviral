@@ -11,7 +11,7 @@ flow: حدّد الاستخدام>اختر مسارًا>اقرأ الشروط>ا
 glance: للاستماع فقط=صوت الجهاز|للنشر=اقرأ الترخيص أولًا|المجاني لا يعني=حرية إعادة الاستخدام
 anchors: تحويل النص إلى كلام مجانًا|ترخيص تحويل النص إلى كلام|صوت ذكاء اصطناعي مجاني للفيديو|تحويل النص إلى صوت
 sources: Apple: macOS Tahoe software license agreement|https://www.apple.com/legal/sla/docs/macOSTahoe.pdf;;ElevenLabs: can I publish the content I generate|https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform;;Google: Gemini API Additional Terms of Service|https://aistudio.google.com/docs/terms;;Piper: open-source speech engine|https://github.com/OHF-Voice/piper1-gpl;;Piper: voices and model cards|https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/VOICES.md;;Piper: command-line guide|https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/CLI.md;;MDN: SpeechSynthesis|https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis
-related: transcribe-audio, audio-loudness, ai-for-youtube-creators, voice-clone-scams
+related: transcribe-audio, audio-loudness, sharpen-photo, ai-for-youtube-creators, voice-clone-scams
 level: مبتدئ
 value: يفصل الاستماع عن النشر، ويقارن أربعة مسارات مجانية بحسب حصولك على ملف، ويقتبس ما تقوله الشروط الرسمية عن إعادة استخدام الصوت.
 format: decision-tree

@@ -35,7 +35,7 @@ Khán giả của chúng tôi là người đang học dùng công cụ AI: sinh
 2. **Độc lập.** Đối tác không duyệt kết luận của chúng tôi. Chúng tôi có thể nêu hạn chế.
 3. **Chính xác.** Chúng tôi thử những gì mình giới thiệu và không bịa tuyên bố, số liệu hay lời chứng thực.
 4. **Phù hợp.** Ưu tiên công cụ hữu ích cho người học, có gói miễn phí hoặc dùng thử.
-5. **Trung thực về AI.** Giọng đọc video do AI tạo và nội dung được một người duyệt trước khi đăng.
+5. **Trung thực về AI.** Giọng đọc video do AI tạo và nội dung được AI và các bài kiểm tra tự động kiểm tra trước khi đăng, còn việc chỉnh sửa do một người xử lý.
 
 ## Cách bắt đầu
 

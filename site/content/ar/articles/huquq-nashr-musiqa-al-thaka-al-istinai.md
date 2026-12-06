@@ -11,7 +11,7 @@ flow: اقرأ الترخيص>افحص المدخلات>استمع للتشاب�
 glance: سؤالان=هل يحق لي استخدامها، وهل أملكها|افحص أولًا=شروط خطتك يوم التوليد|احتفظ=بسجل مؤرخ لكل مقطع
 anchors: حقوق نشر موسيقى الذكاء الاصطناعي|هل يمكنني نشر موسيقى ولّدها الذكاء الاصطناعي|الاستخدام التجاري لأغاني الذكاء الاصطناعي|الإفصاح عن موسيقى الذكاء الاصطناعي
 sources: مكتب حقوق النشر الأمريكي: إعلان الجزء الثاني من تقرير الذكاء الاصطناعي|https://www.copyright.gov/newsnet/2025/1060.html;;Government News (فيتنام): شروط حماية الأعمال المنجزة بمساعدة الذكاء الاصطناعي|https://baochinhphu.vn/dieu-kien-de-tac-pham-do-ai-ho-tro-tao-ra-duoc-phap-luat-bao-ho-quyen-tac-gia-102260415163902936.htm;;شروط خدمة Suno|https://suno.com/terms;;شروط Eleven Music من ElevenLabs|https://elevenlabs.io/music-terms;;مساعدة يوتيوب: الإفصاح عن المحتوى المعدَّل أو الاصطناعي|https://support.google.com/youtube/answer/14328491;;مساعدة يوتيوب: مطالبات Content ID|https://support.google.com/youtube/answer/6013276
-related: ai-for-youtube-creators, free-ai-video-tools, free-ai-image-generators, voice-clone-scams
+related: ai-for-youtube-creators, free-ai-video-tools, ai-interview-practice, free-ai-image-generators, voice-clone-scams
 level: مبتدئ
 value: قائمة تحقق قبل النشر وقالب سجل لكل مقطع يفصلان سؤال الترخيص عن سؤال حقوق النشر، مبنيان على الشروط الرسمية وصفحات حكومية.
 format: checklist

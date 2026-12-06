@@ -11,7 +11,7 @@ flow: 文字起こし>単語を直す>行の長さを直す>タイミングを�
 glance: 費用=無料、ブラウザで動作|ファイル=プレーンUTF-8の.srt|必須=全行を自分で読む
 anchors: SRT字幕の作り方|無料SRT作成|字幕のタイミング修正|音声から字幕
 sources: YouTube Help: supported subtitle files|https://support.google.com/youtube/answer/2734698;;Netflix: Timed Text general requirements|https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements;;Netflix: English (USA) timed text style guide|https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide;;OpenAI Whisper model card|https://github.com/openai/whisper/blob/main/model-card.md;;MDN: WebVTT format|https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format;;YouTube Help: add subtitles|https://support.google.com/youtube/answer/2734796
-related: free-ai-video-tools, ai-for-youtube-creators, free-workflow, ai-meeting-notes
+related: free-ai-video-tools, ai-for-youtube-creators, youtube-subtitles-fix, free-workflow, ai-meeting-notes
 level: 初心者
 value: 重なりや読みにくい字幕を見つけてタイミングをずらす、動作確認済みの標準ライブラリのみのスクリプトと、症状ごとの修理表。
 format: troubleshooting-walkthrough

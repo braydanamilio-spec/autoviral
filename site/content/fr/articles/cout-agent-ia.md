@@ -10,7 +10,7 @@ flow: Compter les tokens fixes>Compter les tokens par étape>Choisir le nombre d
 glance: Cause première=l'historique est renvoyé à chaque étape|20 étapes=595 000 tokens en entrée (hypothèse)|Premier remède=plafonner les étapes
 anchors: coût d'un agent IA|combien coûte un agent IA|calculateur de coût de l'API Claude|économies avec le cache de prompt
 sources: Tarifs de l'API Claude|https://platform.claude.com/docs/en/about-claude/pricing;;Claude : cache de prompt|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Claude : utilisation d'outils|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude : comptage des tokens|https://platform.claude.com/docs/en/build-with-claude/token-counting
-related: agents, caching, context, tokens
+related: agents, caching, claude-api-errors-and-cost, context, tokens
 level: Intermediate
 value: Un modèle de coût exécutable selon le nombre d'étapes, un tableau pour trois modèles Claude avec et sans cache et des leviers classés par effet.
 format: experiment

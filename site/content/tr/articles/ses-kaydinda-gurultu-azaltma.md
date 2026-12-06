@@ -11,7 +11,7 @@ flow: Özgünü saklayın>Gürültüyü tanıyın>Örnek alın>Nazikçe azaltın
 glance: Maliyet=ücretsiz|Araçlar=Audacity veya FFmpeg|Dikkat=sulu, boş tınlayan ses
 anchors: ses kaydından arka plan gürültüsü silme|ücretsiz gürültü azaltma|ffmpeg afftdn|audacity gürültü profili
 sources: FFmpeg filters: afftdn, arnndn, anlmdn, highpass|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity manual: Noise Reduction|https://manual.audacityteam.org/man/noise_reduction.html;;MDN: noiseSuppression constraint|https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/noiseSuppression
-related: audio-loudness, srt-subtitles, ai-meeting-notes, free-ai-video-tools, compress-video
+related: audio-loudness, srt-subtitles, sharpen-photo, ai-meeting-notes, free-ai-video-tools, compress-video
 level: Başlangıç
 value: Bir belirti tablosu, gürültü tabanı ayarının neden önemli olduğunu gösteren ölçülmüş bir afftdn çalıştırması ve standart kitaplıkla yazılmış bir gürültü tabanı ölçer.
 format: troubleshooting

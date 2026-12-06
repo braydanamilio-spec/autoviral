@@ -10,7 +10,7 @@ flow: โปรแกรมของคุณ>คำขอพร้อมคี�
 glance: API=สัญญาระหว่างโปรแกรม|คำขอ=method ที่อยู่ header และ body|คีย์=ดูแลเหมือนรหัสผ่าน
 anchors: API คืออะไร|อธิบาย API สำหรับมือใหม่|AI API key|API ทำงานอย่างไร
 sources: MDN: API (glossary)|https://developer.mozilla.org/en-US/docs/Glossary/API;;MDN: Overview of HTTP|https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview;;MDN: HTTP status codes|https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status;;Claude API overview|https://platform.claude.com/docs/en/api/overview;;Claude Help Center: why the API is billed separately|https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console
-related: api-key-safety, tokens, function-calling, automation
+related: api-key-safety, tokens, n8n-pricing-api-community, function-calling, automation
 level: ผู้เริ่มต้น
 value: อธิบาย API ผ่านทางเลือกที่ผู้ใช้เครื่องมือ AI ต้องเจอ (แอปแชตหรือ API คีย์ การเรียกเก็บเงิน) พร้อมเดโมคำขอและคำตอบแบบออฟไลน์ที่ครอบคลุมกรณีล้มเหลวเก้าแบบ
 format: explainer-deep

@@ -11,7 +11,7 @@ flow: Confira o desenvolvedor>Leia as notas de dados>Conceda pouco>Compartilhe c
 glance: Permissões=só quando um recurso precisar|Capturas de tela=recorte antes|Desinstalar=não cancela no Google Play
 anchors: apps de IA no celular|apps de IA no celular são seguros|permissões de apps de IA|apps de IA falsos
 sources: Ajuda do Google Play: mudar permissões de apps no Android|https://support.google.com/googleplay/answer/9431959;;Ajuda do Google Play: seção Segurança dos dados|https://support.google.com/googleplay/answer/11416267;;Apple: controlar o acesso a informações nos apps|https://support.apple.com/guide/iphone/control-access-to-information-in-apps-iph251e92810/ios;;Apple: controlar o acesso a recursos de hardware|https://support.apple.com/guide/iphone/control-access-to-hardware-features-iph168c4bbd5/ios;;Central de privacidade dos apps do Gemini|https://support.google.com/gemini/answer/13594961;;Ajuda da OpenAI: perguntas sobre o app móvel do ChatGPT|https://help.openai.com/en/articles/7885016-chatgpt-ios-app-faq;;Ajuda do Google Play: cancelar uma assinatura|https://support.google.com/googleplay/answer/7018481
-related: safety, is-chatgpt-safe, ai-privacy-checklist, voice-clone-scams
+related: safety, is-chatgpt-safe, get-api-key, ai-privacy-checklist, voice-clone-scams
 level: Iniciante
 value: Uma rotina específica para celular que liga cada recurso de IA à permissão que ele precisa, com checagens antes de instalar, durante o uso e na saída.
 format: checklist

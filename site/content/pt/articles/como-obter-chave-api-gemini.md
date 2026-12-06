@@ -11,7 +11,7 @@ flow: Escolha o provedor>Leia os termos>Crie a chave>Restrinja a chave>Defina a 
 glance: Onde=somente no console oficial|Plano de chat do Claude=cobrado à parte da API|Primeira regra=nunca cole a chave em um chat
 anchors: como obter uma chave de API do Gemini|chave de API do Gemini|chave de API do Claude|criar uma chave de API
 sources: Gemini API: using API keys|https://aistudio.google.com/docs/api-key;;Gemini API: billing|https://aistudio.google.com/docs/billing;;Gemini API additional terms|https://aistudio.google.com/docs/terms;;Claude docs: get your API key|https://platform.claude.com/docs/en/get-api-key;;Claude docs: authentication|https://platform.claude.com/docs/en/manage-claude/authentication;;Claude docs: developer API keys|https://platform.claude.com/docs/en/manage-claude/api-keys;;Claude Help: paid plans and the API are billed separately|https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console;;Claude Help: API key best practices|https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure
-related: api-key-safety, what-is-api, gemini-beginner-guide, rate-limit-429
+related: api-key-safety, what-is-api, ai-on-phone, gemini-beginner-guide, rate-limit-429
 level: Iniciante
 value: Os passos de criação dos dois provedores lado a lado, com as decisões a tomar antes e logo depois de criar a chave.
 format: mini-project-walkthrough

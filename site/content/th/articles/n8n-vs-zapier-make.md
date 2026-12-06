@@ -12,7 +12,7 @@ flow: กำหนดทริกเกอร์>เลือกขั้นต�
 glance: งานทดสอบ=ออโตเมชันสามขั้นตอนเดียวกัน|ที่เทียบ=ความง่าย ความยืดหยุ่น วิธีคิดค่าใช้งาน|คำแนะนำ=ทดลองฟรีกับงานจริงก่อนจ่าย
 anchors: n8n vs Zapier vs Make|n8n กับ Zapier|เปรียบเทียบเครื่องมือออโตเมชัน|ออโตเมชัน
 sources: Zapier task usage|https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier;;Make credits|https://help.make.com/credits;;n8n Community Edition features|https://docs.n8n.io/hosting/community-edition-features/;;n8n documentation|https://docs.n8n.io/;;Zapier pricing|https://zapier.com/pricing
-related: agents, free-workflow, mcp, safety
+related: agents, free-workflow, ai-changelog-2026-12, n8n-docker, mcp, safety
 level: ผู้เริ่มต้น
 verified: 2026-12-02
 value: A quota-estimation formula with a worked example across Zapier, Make and n8n (checked 2026-12-02), plus a draft-then-approve sheet pattern and a hidden-cost checklist for self-hosting n8n.

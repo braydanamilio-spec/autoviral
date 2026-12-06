@@ -12,7 +12,7 @@ flow: รวบรวมข้อเท็จจริง>วางประก�
 glance: เวลา=ประมาณหนึ่งเย็น|ค่าใช้จ่าย=ระดับฟรีก็เพียงพอ|ความเสี่ยง=ทักษะและวันที่ที่แต่งขึ้น
 anchors: AI สร้างเรซูเม่|AI เขียน CV|เขียน CV ใหม่ด้วย AI|เครื่องมือ AI ทำเรซูเม่|เรซูเม่ที่เป็นมิตรกับ ATS
 sources: Responsible AI in Recruitment (UK Government)|https://www.gov.uk/government/publications/responsible-ai-in-recruitment-guide/responsible-ai-in-recruitment;;ICO: automated decision-making and profiling for recruitment|https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/recruitment-and-selection/automated-decision-making-and-profiling-for-recruitment-and-selection;;Santa Clara University Career Center: common ATS formatting mistakes|https://www.scu.edu/careercenter/toolkit/job-scan-common-ats-resume-formatting-mistakes/;;Anthropic prompting documentation|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: prompts, hallucination, prompt-engineering-guide, best-free-ai-tools
+related: prompts, hallucination, ai-interview-practice, prompt-engineering-guide, best-free-ai-tools
 level: ผู้เริ่มต้น
 verified: 2026-12-02
 value: เวิร์กโฟลว์ตรวจสอบคำกล่าวอ้างใน CV ที่แก้ด้วย AI (บัญชีหลักฐาน ตัวยึดตำแหน่ง [NUMBER?] พรอมต์ตรวจรอบสองหาข้อความที่ไม่มีหลักฐาน) พร้อมตารางตัดสินใจว่าจะปรับตามงานหรือเก็บ CV หลักฉบับเดียว

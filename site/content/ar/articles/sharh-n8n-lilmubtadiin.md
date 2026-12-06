@@ -12,7 +12,7 @@ flow: المشغّل>جلب البيانات>تحويلها>الإرسال>ال�
 glance: النوع=أداة أتمتة بصرية تربط التطبيقات|اللبنة الأساسية=العقدة (Node)|التشغيل=سحابي أو على خادمك الخاص
 anchors: شرح n8n|n8n للمبتدئين|أتمتة سير العمل|n8n|سير عمل أتمتة
 sources: دليل أول سير عمل في n8n|https://docs.n8n.io/try-it-out/tutorial-first-workflow/;;معالجة الأخطاء في n8n|https://docs.n8n.io/flow-logic/error-handling/;;أنواع العقد في n8n|https://docs.n8n.io/integrations/builtin/node-types;;أسئلة الترخيص في n8n|https://docs.n8n.io/n8n-community-license/community-license/license-faq;;Building effective agents من Anthropic|https://www.anthropic.com/engineering/building-effective-agents
-related: agents, safety, prompts
+related: agents, safety, automate-email-with-n8n, prompts
 value: A duplicate-proof (idempotent) copy pattern with a ready Code-node snippet, an Error Workflow alert setup, and a decision table for cloud vs self-hosted vs not automating at all.
 level: مبتدئ
 verified: 2026-12-02

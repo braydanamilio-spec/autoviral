@@ -11,7 +11,7 @@ flow: اعثر على المصدر>اقرأ بيانات المنشأ>افحص �
 glance: أفضل خطوة أولى=اعثر على المصدر|عدم العثور يثبت=القليل جدًا|عند الشك=لا تشارك
 anchors: كيف أعرف أن الصورة بالذكاء الاصطناعي|كشف صور الذكاء الاصطناعي|هل هذه الصورة مولّدة|التحقق من Content Credentials
 sources: C2PA: explainer|https://spec.c2pa.org/specifications/specifications/2.2/explainer/Explainer.html;;C2PA: FAQ|https://c2pa.org/faqs/;;Google: verify AI-generated content in Gemini|https://support.google.com/gemini/answer/16722517;;IPTC: photo metadata user guide|https://www.iptc.org/std/photometadata/documentation/userguide/;;FBI IC3: generative AI and fraud|https://www.ic3.gov/PSA/2024/PSA241203
-related: safety, hallucination, free-ai-image-generators, ai-privacy-checklist, voice-clone-scams
+related: safety, hallucination, ai-crawlers, free-ai-image-generators, ai-privacy-checklist, voice-clone-scams
 level: مبتدئ
 value: جدول لمعنى العثور وعدمه في كل فحص، وسكربت يعمل دون اتصال يبحث عن علامات المنشأ، مع توضيح حدوده صراحةً.
 format: checklist

@@ -10,7 +10,7 @@ flow: Copia il file grezzo>Campiona in sicurezza>L'IA propone le regole>Python l
 glance: L'IA fa=propone regole|Python fa=le applica sempre nello stesso modo|Mai=eliminare o tirare a indovinare in silenzio
 anchors: pulire un CSV disordinato|pulire CSV con Python|pulizia dati con IA|script di pulizia CSV
 sources: Python: modulo csv|https://docs.python.org/3/library/csv.html;;RFC 4180: formato CSV|https://www.rfc-editor.org/rfc/rfc4180;;Python: codec utf-8-sig|https://docs.python.org/3/library/codecs.html#module-encodings.utf_8_sig;;OWASP: CSV injection|https://community.owasp.org/attacks/CSV_Injection;;Python: unicodedata|https://docs.python.org/3/library/unicodedata.html
-related: ai-for-excel, structured-output, prompts, safety
+related: ai-for-excel, structured-output, faq-chatbot, prompts, safety
 level: Intermedio
 value: Un pulitore testato con la sola libreria standard, con regole esplicite per date e decimali, un rapporto delle righe scartate, la riconciliazione dei record e la protezione dalle formule dei fogli di calcolo.
 format: mini-project

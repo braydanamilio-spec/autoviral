@@ -11,7 +11,7 @@ flow: 노트 고르기>인용 포함 카드 요청>카드마다 확인>가져오
 glance: 카드마다 필요=노트에서 뽑은 인용|형식=탭으로 구분한 텍스트|계획=복습을 나누고 떠올리기
 anchors: AI로 플래시카드 만들기|AI 암기 카드 생성|AI 학습 계획|노트를 Anki 카드로
 sources: Anki Manual: importing text files|https://docs.ankiweb.net/importing/text-files.html;;Anki Manual: background|https://docs.ankiweb.net/background.html;;Dunlosky: Strengthening the Student Toolbox (American Educator)|https://www.aft.org/ae/fall2013/dunlosky;;Gemini Notebook Help: flashcards and quizzes|https://support.google.com/gemininotebook/answer/16958963?hl=en
-related: ai-tools-for-students, notebooklm-guide, hallucination, ai-summarize-documents
+related: ai-tools-for-students, notebooklm-guide, ai-essay-rules, ai-music-rights, hallucination, ai-summarize-documents
 level: 초급
 value: 노트에 근거가 없는 AI 카드를 걸러내고, Anki 텍스트 파일을 내보내고, 시험일 전에 복습 회차를 배치하는 실행 가능한 스크립트.
 format: checklist

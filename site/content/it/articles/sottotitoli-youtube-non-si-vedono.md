@@ -11,7 +11,7 @@ flow: Trova il pulsante CC>Scegli la lingua>Prova un altro video>Controlla Studi
 glance: Nessun pulsante CC=di solito il video non ha sottotitoli|Soluzione per chi guarda=lingua e impostazioni|Soluzione per chi carica=pagina Sottotitoli in Studio
 anchors: sottotitoli YouTube non si vedono|sottotitoli YouTube non funzionano|manca il pulsante CC su YouTube|sottotitoli automatici non compaiono
 sources: YouTube Help: use automatic captioning|https://support.google.com/youtube/answer/6373554;;YouTube Help: manage caption settings|https://support.google.com/youtube/answer/100078;;YouTube Help: captions on TV and game consoles|https://support.google.com/youtube/answer/15921047;;YouTube Help: add subtitles and captions|https://support.google.com/youtube/answer/2734796;;YouTube Help: edit or remove captions|https://support.google.com/youtube/answer/2734705;;YouTube Help: supported subtitle files|https://support.google.com/youtube/answer/2734698
-related: srt-subtitles, ai-for-youtube-creators, transcribe-audio, denoise-audio
+related: srt-subtitles, ai-for-youtube-creators, schedule-scripts, transcribe-audio, denoise-audio
 level: Principiante
 value: Una diagnosi divisa tra spettatori e creator che parte da cosa fa il pulsante CC, con controlli separati per telefono, computer, TV e YouTube Studio.
 format: decision-tree

@@ -36,7 +36,7 @@ Kitlemiz yapay zeka araçlarını öğrenen kişilerden oluşur: öğrenciler, s
 2. **Bağımsızlık.** İş ortakları sonuçlarımızı onaylamaz. Sınırlılıklara dikkat çekebiliriz.
 3. **Doğruluk.** Önerdiğimiz şeyi test ederiz; iddia, rakam ya da kullanıcı yorumu uydurmayız.
 4. **Uygunluk.** Öğrenenlere yararlı, mümkünse ücretsiz planı veya deneme sürümü olan araçları tercih ederiz.
-5. **Yapay zeka konusunda dürüstlük.** Videolarımızdaki seslendirme yapay zekayla üretilir ve içerik yayımlanmadan önce bir kişi tarafından gözden geçirilir.
+5. **Yapay zeka konusunda dürüstlük.** Videolarımızdaki seslendirme yapay zekayla üretilir ve içerik yayımlanmadan önce yapay zeka ve otomatik testlerle kontrol edilir, düzeltmeleri ise bir kişi yapar.
 
 ## Nasıl başlanır?
 

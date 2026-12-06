@@ -11,7 +11,7 @@ flow: Busca el botón CC>Elige idioma>Prueba otro vídeo>Revisa Studio>Publica
 glance: Sin botón CC=normalmente ese vídeo no tiene subtítulos|Solución del espectador=idioma y ajustes|Solución del autor=página Subtitles en Studio
 anchors: no aparecen los subtítulos en YouTube|los subtítulos de YouTube no funcionan|falta el botón CC en YouTube|no salen los subtítulos automáticos
 sources: YouTube Help: use automatic captioning|https://support.google.com/youtube/answer/6373554;;YouTube Help: manage caption settings|https://support.google.com/youtube/answer/100078;;YouTube Help: captions on TV and game consoles|https://support.google.com/youtube/answer/15921047;;YouTube Help: add subtitles and captions|https://support.google.com/youtube/answer/2734796;;YouTube Help: edit or remove captions|https://support.google.com/youtube/answer/2734705;;YouTube Help: supported subtitle files|https://support.google.com/youtube/answer/2734698
-related: srt-subtitles, ai-for-youtube-creators, transcribe-audio, denoise-audio
+related: srt-subtitles, ai-for-youtube-creators, schedule-scripts, transcribe-audio, denoise-audio
 level: Principiante
 value: Un diagnóstico separado para espectadores y autores que parte de lo que hace el botón CC, con comprobaciones aparte para móvil, ordenador, televisor y YouTube Studio.
 format: decision-tree

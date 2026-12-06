@@ -11,7 +11,7 @@ flow: Pilih penyedia>Baca ketentuan>Buat kunci>Batasi kunci>Atur variabel
 glance: Di mana=hanya konsol resmi|Paket chat Claude=ditagih terpisah dari API|Aturan pertama=jangan tempel kunci di chat
 anchors: cara mendapatkan Gemini API key|Gemini API key|Claude API key|cara membuat API key
 sources: Gemini API: menggunakan API key|https://aistudio.google.com/docs/api-key;;Gemini API: penagihan|https://aistudio.google.com/docs/billing;;Ketentuan tambahan Gemini API|https://aistudio.google.com/docs/terms;;Dokumentasi Claude: mendapatkan API key|https://platform.claude.com/docs/en/get-api-key;;Dokumentasi Claude: autentikasi|https://platform.claude.com/docs/en/manage-claude/authentication;;Dokumentasi Claude: API key developer|https://platform.claude.com/docs/en/manage-claude/api-keys;;Bantuan Claude: paket berbayar dan API ditagih terpisah|https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console;;Bantuan Claude: praktik terbaik API key|https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure
-related: api-key-safety, what-is-api, gemini-beginner-guide, rate-limit-429
+related: api-key-safety, what-is-api, ai-on-phone, gemini-beginner-guide, rate-limit-429
 level: Pemula
 value: Langkah pembuatan kunci dari kedua penyedia secara berdampingan, dengan keputusan yang perlu diambil sebelum dan tepat setelah membuat kunci.
 format: mini-project-walkthrough

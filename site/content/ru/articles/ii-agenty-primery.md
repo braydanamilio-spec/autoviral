@@ -12,7 +12,7 @@ flow: Выбрать рутину>Дать инструменты>Задать �
 glance: Лучше всего для=Повторяющихся задач|Главный риск=Слишком много самостоятельности|Начать с=Одного инструмента, только чтение
 anchors: примеры ИИ-агентов|ИИ-агенты примеры|небольшие ИИ-агенты|реальные ИИ-агенты
 sources: Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents;;Model Context Protocol|https://modelcontextprotocol.io;;Подтверждение человеком вызовов инструментов (документация n8n)|https://docs.n8n.io/advanced-ai/human-in-the-loop-tools;;Обзор Claude Code|https://code.claude.com/docs/en/overview
-related: agents, mcp, mcp-server-tutorial, n8n-tutorial-beginners
+related: agents, mcp, agent-skills, mcp-server-tutorial, n8n-tutorial-beginners
 level: Начинающий
 verified: 2026-12-02
 value: Правило выбора между workflow и агентом, готовый контракт агента только на чтение с правилом UNKNOWN и тест на уверенные ошибки, который можно провести за вечер.

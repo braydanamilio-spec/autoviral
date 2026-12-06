@@ -12,7 +12,7 @@ flow: Вы отправляете сообщение>Оно сохраняетс
 glance: Короткий ответ=достаточно безопасен при хороших привычках|Главный риск=то, что вы сами вставляете|Лучшая защита=настройки данных и временный чат
 anchors: безопасен ли ChatGPT|безопасность ChatGPT|можно ли пользоваться ChatGPT|конфиденциальность ChatGPT|настройки данных ChatGPT
 sources: OpenAI Help: Data controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;OpenAI: How your data is used to improve model performance|https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/;;OpenAI Help: Temporary Chat FAQ|https://help.openai.com/en/articles/8914046-temporary-chat-faq;;Walters and Wilder, Scientific Reports: fabrication and errors in ChatGPT citations|https://www.nature.com/articles/s41598-023-41032-5
-related: safety, hallucination, prompts, best-free-ai-tools
+related: safety, hallucination, ai-writing-detectors, prompts, best-free-ai-tools
 level: Начинающий
 verified: 2026-12-02
 value: Таблица решений, сопоставляющая чувствительность данных с конкретными настройками ChatGPT (с оговоркой о хранении временного чата 30 дней), и небольшой офлайн-скрипт для маскировки данных перед вставкой.

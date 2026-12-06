@@ -11,7 +11,7 @@ flow: Kaynağı bulun>Köken bilgisini okuyun>Filigranı kontrol edin>Pikselleri
 glance: En iyi ilk adım=kaynağı bulmak|Bulamamak kanıtlar=çok az şey|Emin değilseniz=paylaşmayın
 anchors: görselin yapay zeka olduğu nasıl anlaşılır|yapay zeka görseli tespit etme|bu fotoğraf yapay zeka mı|Content Credentials kontrolü
 sources: C2PA: explainer|https://spec.c2pa.org/specifications/specifications/2.2/explainer/Explainer.html;;C2PA: FAQ|https://c2pa.org/faqs/;;Google: verify AI-generated content in Gemini|https://support.google.com/gemini/answer/16722517;;IPTC: photo metadata user guide|https://www.iptc.org/std/photometadata/documentation/userguide/;;FBI IC3: generative AI and fraud|https://www.ic3.gov/PSA/2024/PSA241203
-related: safety, hallucination, free-ai-image-generators, ai-privacy-checklist, voice-clone-scams
+related: safety, hallucination, ai-crawlers, free-ai-image-generators, ai-privacy-checklist, voice-clone-scams
 level: Başlangıç
 value: Her kontrol için bulgu ve bulgusuzluk tablosu ile köken işaretlerini arayan, sınırları açıkça yazılmış çevrimdışı bir betik.
 format: checklist

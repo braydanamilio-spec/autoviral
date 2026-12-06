@@ -2,23 +2,23 @@
 id: ai
 title: Divulgação de Conteúdo de IA
 short: Divulgação de conteúdo de IA
-description: Como usamos IA para redigir textos, criar diagramas e narrar vídeos no AI Step Guide, como uma pessoa revisa tudo e quais são os limites.
+description: Como usamos IA para redigir textos, criar diagramas e narrar vídeos no AI Step Guide, como o conteúdo é verificado e quais são os limites.
 effective: 2026-12-02
 updated: 2026-12-02
 ---
 
-O AI Step Guide ensina as pessoas a usar ferramentas de IA, então é justo que sejamos transparentes sobre como nós mesmos as usamos. Esta página explica onde a inteligência artificial entra nos nossos artigos, imagens e vídeos, que revisão humana acontece e quais são os limites.
+O AI Step Guide ensina as pessoas a usar ferramentas de IA, então é justo que sejamos transparentes sobre como nós mesmos as usamos. Esta página explica onde a inteligência artificial entra nos nossos artigos, imagens e vídeos, como o conteúdo é verificado antes e depois da publicação e quais são os limites.
 
 ## 1. Onde usamos IA
 
 - **Redação de textos:** usamos modelos de linguagem de IA para ajudar a pesquisar roteiros, redigir explicações e ajustar a redação. Os rascunhos não são publicados do jeito que saem.
 - **Imagens e diagramas:** muitos diagramas, gráficos e ilustrações são gerados por código (por exemplo, gráficos SVG produzidos por scripts), e não fotografados nem desenhados à mão. Algumas imagens podem ser criadas com ferramentas de imagem de IA. Não apresentamos imagens geradas como fotografias de acontecimentos ou pessoas reais.
 - **Narração de vídeos:** a voz dos nossos vídeos é gerada por síntese de voz (text-to-speech) de IA. Não é a gravação de uma pessoa real falando.
-- **Tradução:** as versões das páginas nos 15 idiomas podem ser produzidas com apoio de IA e conferidas por uma pessoa.
+- **Tradução:** as versões das páginas nos 15 idiomas são produzidas com apoio de IA e verificadas por uma segunda IA e por testes automatizados, sem revisão de falantes nativos.
 
-## 2. Revisão humana
+## 2. Como o conteúdo é verificado
 
-Uma pessoa, que trabalha para {{operator}}, revisa o conteúdo antes da publicação. Revisar significa verificar se os passos são coerentes, se as afirmações são razoáveis, se os nomes e recursos dos produtos correspondem ao que conseguimos verificar na época e se nada é inseguro ou enganoso. A revisão reduz os erros, mas não consegue eliminá-los.
+A maioria dos artigos é redigida por IA e, antes da publicação, verificada por uma segunda IA independente e por testes automatizados: as fontes são abertas, os links e os exemplos de código são executados, os números precisam vir de uma execução ou de uma fonte primária citada, e um artigo que falha em uma verificação é retido. **Uma pessoa não lê todas as páginas antes de elas irem ao ar.** Uma pessoa, que trabalha para {{operator}}, lê os relatórios automáticos, faz verificações por amostragem e corrige ou remove conteúdo quando um problema é comunicado a nós. A verificação reduz os erros, mas não consegue eliminá-los.
 
 ## 3. Rótulos para mídia sintética
 

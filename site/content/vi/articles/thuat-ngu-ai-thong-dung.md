@@ -12,7 +12,7 @@ flow: Nghe từ lạ>Tra theo chữ cái>Hiểu nghĩa đời thường>Thử m�
 glance: Số thuật ngữ=Khoảng 30 từ cốt lõi|Sắp xếp theo=Bảng chữ cái, có chú thích nhóm việc|Cần kiến thức nền=Không cần biết lập trình
 anchors: thuật ngữ AI|thuật ngữ AI thông dụng|từ điển AI|giải thích thuật ngữ AI
 sources: Google Machine Learning Glossary|https://developers.google.com/machine-learning/glossary;;OpenAI Tokenizer|https://platform.openai.com/tokenizer;;Anthropic - Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Model Context Protocol - Giới thiệu|https://modelcontextprotocol.io/introduction
-related: tokens, context, agents, llm-explained
+related: tokens, context, ai-translation, local-llm, agents, llm-explained
 level: Người mới bắt đầu
 value: A glossary grouped by what you are doing, plus a decision table (prompt vs long context vs RAG vs fine-tuning) and a copy-paste prompt for learning any new term.
 verified: 2026-12-02

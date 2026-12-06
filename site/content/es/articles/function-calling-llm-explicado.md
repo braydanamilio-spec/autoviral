@@ -10,7 +10,7 @@ flow: Describe las herramientas>El modelo pide una llamada>Comprueba la petició
 glance: Quién ejecuta el código=tu aplicación|Enlace entre llamada y resultado=un identificador de llamada|Imprescindible=comprobaciones y un límite de turnos
 anchors: qué es function calling|uso de herramientas en LLM|cómo funciona function calling|que la IA llame a una función
 sources: Claude: visión general del uso de herramientas|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: definir herramientas|https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools;;Claude: gestionar llamadas a herramientas|https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls;;OpenAI: function calling|https://developers.openai.com/api/docs/guides/function-calling;;Gemini API: function calling|https://aistudio.google.com/docs/function-calling
-related: agents, structured-output, mcp, prompt-injection
+related: agents, structured-output, mcp-config-errors, mcp, prompt-injection
 level: Intermediate
 value: Un bucle de herramientas probado sin conexión que gestiona llamadas paralelas, herramientas desconocidas, búsquedas fallidas y acciones de escritura rechazadas, más un mapa de los nombres de campo en tres API.
 format: explainer-deep

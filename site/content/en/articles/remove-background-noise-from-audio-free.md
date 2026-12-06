@@ -11,7 +11,7 @@ flow: Keep the original>Name the noise>Sample it>Reduce gently>Listen>Export
 glance: Cost=free|Tools=Audacity or FFmpeg|Watch=watery, hollow voice
 anchors: remove background noise from audio|free noise reduction|ffmpeg afftdn|audacity noise profile
 sources: FFmpeg filters: afftdn, arnndn, anlmdn, highpass|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity manual: Noise Reduction|https://manual.audacityteam.org/man/noise_reduction.html;;MDN: noiseSuppression constraint|https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/noiseSuppression
-related: audio-loudness, srt-subtitles, ai-meeting-notes, free-ai-video-tools, compress-video
+related: audio-loudness, srt-subtitles, sharpen-photo, ai-meeting-notes, free-ai-video-tools, compress-video
 level: Beginner
 value: A symptom table, a measured afftdn run showing why the noise floor setting matters, and a stdlib noise-floor meter.
 format: troubleshooting

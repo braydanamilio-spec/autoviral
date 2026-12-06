@@ -10,7 +10,7 @@ flow: 元ファイルをコピー>安全に抜き出す>AIがルールを提案>
 glance: AIの役割=ルールの提案|Pythonの役割=毎回同じように適用|禁止=黙って削除や推測をすること
 anchors: 乱れたCSV クリーニング|Python CSV 整形|AI データクレンジング|CSV クリーニング スクリプト
 sources: Python: csv module|https://docs.python.org/3/library/csv.html;;RFC 4180: CSV format|https://www.rfc-editor.org/rfc/rfc4180;;Python: utf-8-sig codec|https://docs.python.org/3/library/codecs.html#module-encodings.utf_8_sig;;OWASP: CSV injection|https://community.owasp.org/attacks/CSV_Injection;;Python: unicodedata|https://docs.python.org/3/library/unicodedata.html
-related: ai-for-excel, structured-output, prompts, safety
+related: ai-for-excel, structured-output, faq-chatbot, prompts, safety
 level: 中級者
 value: 日付と小数のルールを明示し、除外行レポート、件数の突き合わせ、表計算の数式対策を備えた、テスト済みの標準ライブラリ製クリーナー。
 format: mini-project

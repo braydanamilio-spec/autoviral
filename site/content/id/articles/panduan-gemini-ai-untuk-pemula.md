@@ -12,7 +12,7 @@ flow: Masuk akun>Coba tugas harian>Tambahkan berkas>Buat Gem>Periksa jawaban
 glance: Cocok untuk=Tulisan harian dan aplikasi Google|Butuh=Akun Google|Waspadai=Cek fakta dan batasan
 anchors: panduan Gemini AI untuk pemula|cara menggunakan Gemini AI|Google Gemini untuk pemula|Gemini untuk pemula
 sources: Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;Use Gems in Gemini Apps|https://support.google.com/gemini/answer/15146780;;File upload limits in Gemini Apps|https://support.google.com/gemini/answer/14903178;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: compare, context, best-free-ai-tools, chatgpt-vs-claude-coding
+related: compare, context, markdown-for-ai, best-free-ai-tools, chatgpt-vs-claude-coding
 level: Pemula
 verified: 2026-12-02
 value: Peta sederhana batas akun gratis Gemini dan perubahan Gems ke skills, prompt tanya-berkas siap salin, dan rutinitas cek sebelum percaya untuk angka serta kutipan.

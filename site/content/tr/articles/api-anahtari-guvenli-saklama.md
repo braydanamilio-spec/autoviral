@@ -11,7 +11,7 @@ flow: Anahtarı koddan uzak tutun>.env'i yok sayın>Dosyaları ve geçmişi tara
 glance: Sızan anahtar=önce iptal|.gitignore=yalnızca izlenmeyen dosyalar|Paylaşım=adlar, asla değerler
 anchors: API anahtarı güvenli saklama|API anahtarı sızıntısı|.env dosyası git|API anahtarı yenileme
 sources: OWASP Secrets Management Cheat Sheet|https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html;;GitHub: removing sensitive data|https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository;;GitHub: about secret scanning|https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning;;GitHub: about push protection|https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection;;Git: gitignore|https://git-scm.com/docs/gitignore;;Git: git log|https://git-scm.com/docs/git-log;;Python: os.environ|https://docs.python.org/3/library/os.html;;OpenAI Help: API key safety|https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety;;Claude Code: permissions|https://code.claude.com/docs/en/permissions
-related: safety, claude-code, mcp-config-errors, claude-md-project-setup
+related: safety, claude-code, get-api-key, ai-on-phone, mcp-config-errors, claude-md-project-setup
 level: Başlangıç
 value: Eşleşen değerleri asla yazdırmayan standart kütüphaneli bir tarayıcı, izlenen bir .env için denenmiş bir Git sırası ve sızıntı müdahale adımları.
 format: incident-runbook

@@ -11,7 +11,7 @@ flow: Выберите конспекты>Попросите карточки с
 glance: Каждой карточке нужна=цитата из ваших конспектов|Формат=текст с табуляцией|План=распределить повторения и вспоминать
 anchors: сделать карточки с ИИ|ИИ-генератор карточек|план учёбы с ИИ|из конспектов в карточки Anki
 sources: Anki Manual: importing text files|https://docs.ankiweb.net/importing/text-files.html;;Anki Manual: background|https://docs.ankiweb.net/background.html;;Dunlosky: Strengthening the Student Toolbox (American Educator)|https://www.aft.org/ae/fall2013/dunlosky;;Gemini Notebook Help: flashcards and quizzes|https://support.google.com/gemininotebook/answer/16958963?hl=en
-related: ai-tools-for-students, notebooklm-guide, hallucination, ai-summarize-documents
+related: ai-tools-for-students, notebooklm-guide, ai-essay-rules, ai-music-rights, hallucination, ai-summarize-documents
 level: Начинающий
 value: Запускаемый скрипт, который отклоняет ИИ-карточки без подтверждения в ваших конспектах, экспортирует текстовый файл для Anki и распределяет повторения до даты экзамена.
 format: checklist

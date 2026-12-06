@@ -12,7 +12,7 @@ flow: Mục tiêu nhỏ>Chọn công cụ>Agent thử và kiểm tra>Bạn duy�
 glance: Agent là gì=Mô hình AI + công cụ + vòng lặp|Hợp với=Việc lặp lại, có bước rõ ràng|Luôn cần=Người duyệt trước hành động không đảo ngược
 anchors: AI agent là gì|ví dụ AI agent|ví dụ agent thực tế|agent làm việc thật|agent nhỏ hữu ích
 sources: Anthropic - Building effective agents|https://www.anthropic.com/engineering/building-effective-agents;;n8n Docs|https://docs.n8n.io/;;Claude Code - How Claude remembers your project|https://code.claude.com/docs/en/memory;;Model Context Protocol|https://modelcontextprotocol.io/
-related: agents, mcp, mcp-server-tutorial, n8n-tutorial-beginners
+related: agents, mcp, agent-skills, mcp-server-tutorial, n8n-tutorial-beginners
 level: Người mới bắt đầu
 verified: 2026-12-02
 value: A workflow-vs-agent decision table, a copy-paste one-page agent spec template (goal, tools, permissions, stop rules, approval points) and a three-condition rule for when an agent must not hold send or pay permissions.

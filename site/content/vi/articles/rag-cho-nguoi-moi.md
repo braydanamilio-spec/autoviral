@@ -5,7 +5,7 @@ description: RAG là gì, khi nào nên bỏ qua, hỏng ở đâu và đo chấ
 date: 2026-11-22
 order: 5
 resource: rag
-related: context, caching, agents
+related: context, caching, choose-approach, agents
 value: A decision rule for when RAG is worth it, a retrieval failure-mode diagnosis table, and a checked reading list of primary RAG sources.
 verified: 2026-12-02
 format: qa-interview

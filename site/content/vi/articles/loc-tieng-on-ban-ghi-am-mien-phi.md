@@ -11,7 +11,7 @@ flow: Giữ file gốc>Gọi tên tiếng ồn>Lấy mẫu>Giảm nhẹ tay>Nghe
 glance: Chi phí=miễn phí|Công cụ=Audacity hoặc FFmpeg|Dấu hiệu quá tay=giọng méo, rỗng
 anchors: lọc tiếng ồn file ghi âm|khử tiếng ồn miễn phí|ffmpeg afftdn|audacity noise reduction
 sources: FFmpeg filters: afftdn, arnndn, anlmdn, highpass|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity manual: Noise Reduction|https://manual.audacityteam.org/man/noise_reduction.html;;MDN: noiseSuppression constraint|https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/noiseSuppression
-related: audio-loudness, srt-subtitles, ai-meeting-notes, free-ai-video-tools, compress-video
+related: audio-loudness, srt-subtitles, sharpen-photo, ai-meeting-notes, free-ai-video-tools, compress-video
 level: Cơ bản
 value: Bảng chẩn đoán theo triệu chứng, số đo afftdn cho thấy vì sao mức sàn nhiễu quan trọng, và mã đo sàn nhiễu bằng thư viện chuẩn.
 format: troubleshooting

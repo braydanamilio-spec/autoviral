@@ -11,7 +11,7 @@ flow: Decide the use>Pick a route>Read the terms>Test a paragraph>Keep a record
 glance: Listening only=device voice|Publishing=read the licence first|Free does not mean=free to reuse
 anchors: free text to speech|text to speech licence|free AI voice for videos|convert text to audio
 sources: Apple: macOS Tahoe software license agreement|https://www.apple.com/legal/sla/docs/macOSTahoe.pdf;;ElevenLabs: can I publish the content I generate|https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform;;Google: Gemini API Additional Terms of Service|https://aistudio.google.com/docs/terms;;Piper: open-source speech engine|https://github.com/OHF-Voice/piper1-gpl;;Piper: voices and model cards|https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/VOICES.md;;Piper: command-line guide|https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/CLI.md;;MDN: SpeechSynthesis|https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis
-related: transcribe-audio, audio-loudness, ai-for-youtube-creators, voice-clone-scams
+related: transcribe-audio, audio-loudness, sharpen-photo, ai-for-youtube-creators, voice-clone-scams
 level: Beginner
 value: Separates listening from publishing, compares four free routes by whether you get a file, and quotes what official terms say about reusing the voice.
 format: decision-tree

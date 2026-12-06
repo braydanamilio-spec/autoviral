@@ -11,7 +11,7 @@ flow: Xác định mục đích>Chọn cách làm>Đọc điều khoản>Thử m
 glance: Chỉ để nghe=giọng có sẵn trên máy|Đăng công khai=đọc giấy phép trước|Miễn phí không có nghĩa là=được dùng lại tùy ý
 anchors: chuyển văn bản thành giọng nói|đọc văn bản bằng AI miễn phí|giấy phép giọng đọc AI|tạo file âm thanh từ văn bản
 sources: Apple: thỏa thuận cấp phép phần mềm macOS Tahoe|https://www.apple.com/legal/sla/docs/macOSTahoe.pdf;;ElevenLabs: có được đăng nội dung đã tạo không|https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform;;Google: điều khoản bổ sung của Gemini API|https://aistudio.google.com/docs/terms;;Piper: phần mềm đọc mã nguồn mở|https://github.com/OHF-Voice/piper1-gpl;;Piper: danh sách giọng và model card|https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/VOICES.md;;Piper: hướng dẫn dòng lệnh|https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/CLI.md;;MDN: SpeechSynthesis|https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis
-related: transcribe-audio, audio-loudness, ai-for-youtube-creators, voice-clone-scams
+related: transcribe-audio, audio-loudness, sharpen-photo, ai-for-youtube-creators, voice-clone-scams
 level: Người mới
 value: Tách chuyện nghe và chuyện đăng, so bốn cách miễn phí theo việc có xuất được file không, và dẫn điều khoản chính thức về việc dùng lại giọng.
 format: decision-tree

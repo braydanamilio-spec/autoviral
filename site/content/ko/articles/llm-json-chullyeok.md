@@ -10,7 +10,7 @@ flow: 스키마 정의>구조화 출력 사용>중단 사유 확인>코드에서
 glance: 최선의 선택=API가 강제하는 스키마|그래도 필요=내 코드의 점검|주의=거절과 중간 끊김
 anchors: LLM 구조화 출력|LLM에서 JSON 받기|JSON 스키마 LLM|AI가 JSON 반환하게 하기
 sources: Claude: structured outputs|https://platform.claude.com/docs/en/build-with-claude/structured-outputs;;OpenAI: structured outputs|https://developers.openai.com/api/docs/guides/structured-outputs;;Gemini API: structured output|https://aistudio.google.com/docs/structured-output;;Python: json module|https://docs.python.org/3/library/json.html
-related: prompts, system-prompts, agents, prompt-injection
+related: prompts, system-prompts, system-vs-user-prompt, ai-regex, agents, prompt-injection
 level: 중급
 value: Python이 기본으로 받아들이는 입력까지 거부하는, 테스트를 거친 표준 라이브러리 검증기와 재시도 루프, 그리고 증상별 해결 표.
 format: troubleshooting

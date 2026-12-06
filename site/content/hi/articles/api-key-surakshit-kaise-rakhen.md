@@ -10,7 +10,7 @@ flow: Key को कोड से बाहर रखें>.env को ignore �
 glance: लीक हुई key=पहले revoke|.gitignore=सिर्फ़ untracked फ़ाइलें|साझा करें=नाम, value कभी नहीं
 anchors: API key सुरक्षित रखें|API key लीक|.env फ़ाइल git|API key rotate करें
 sources: OWASP Secrets Management Cheat Sheet|https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html;;GitHub: removing sensitive data|https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository;;GitHub: about secret scanning|https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning;;GitHub: about push protection|https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection;;Git: gitignore|https://git-scm.com/docs/gitignore;;Git: git log|https://git-scm.com/docs/git-log;;Python: os.environ|https://docs.python.org/3/library/os.html;;OpenAI Help: API key safety|https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety;;Claude Code: permissions|https://code.claude.com/docs/en/permissions
-related: safety, claude-code, mcp-config-errors, claude-md-project-setup
+related: safety, claude-code, get-api-key, ai-on-phone, mcp-config-errors, claude-md-project-setup
 level: शुरुआती
 value: सिर्फ़ standard library वाला scanner जो मिली हुई value कभी नहीं छापता, tracked .env के लिए जाँचा हुआ Git क्रम, और लीक होने पर कदम-दर-कदम योजना।
 format: incident-runbook

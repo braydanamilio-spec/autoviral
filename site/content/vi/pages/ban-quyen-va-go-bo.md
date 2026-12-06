@@ -11,7 +11,7 @@ Chúng tôi tôn trọng quyền của người sáng tạo và mong người kh
 
 ## 1. Nội dung của chúng tôi
 
-Bài viết, sơ đồ, bố cục và video trên AI Step Guide do hoặc cho {{operator}} tạo ra, với sự hỗ trợ của AI và rà soát của con người (xem [Công khai nội dung AI](/vi/cong-khai-noi-dung-ai/)). Chúng tôi không cố ý sao chép tác phẩm của người khác. Khi trích dẫn hay hiển thị tài liệu của bên thứ ba, như đoạn trích ngắn, tên sản phẩm hoặc ảnh chụp màn hình công cụ, chúng tôi dùng cho mục đích bình luận, phê bình, giáo dục hoặc nhận diện và ghi nguồn khi có thể. Nhãn hiệu thuộc về chủ sở hữu.
+Bài viết, sơ đồ, bố cục và video trên AI Step Guide do hoặc cho {{operator}} tạo ra, với sự hỗ trợ của AI và các bài kiểm tra tự động, còn việc chỉnh sửa do một người xử lý (xem [Công khai nội dung AI](/vi/cong-khai-noi-dung-ai/)). Chúng tôi không cố ý sao chép tác phẩm của người khác. Khi trích dẫn hay hiển thị tài liệu của bên thứ ba, như đoạn trích ngắn, tên sản phẩm hoặc ảnh chụp màn hình công cụ, chúng tôi dùng cho mục đích bình luận, phê bình, giáo dục hoặc nhận diện và ghi nguồn khi có thể. Nhãn hiệu thuộc về chủ sở hữu.
 
 ## 2. Cách gửi thông báo bản quyền
 

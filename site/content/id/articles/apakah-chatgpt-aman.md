@@ -12,7 +12,7 @@ flow: Kamu menekan Enter>Pesan dikirim ke server>Model memproses>Jawaban kembali
 glance: Jawaban singkat=aman jika dipakai dengan bijak|Risiko utama=data sensitif dan jawaban keliru|Kendali=pengaturan data dan kebiasaan sendiri
 anchors: apakah ChatGPT aman|ChatGPT aman|keamanan ChatGPT|aman memakai ChatGPT|ChatGPT aman atau tidak
 sources: OpenAI Help Center, Data Controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;OpenAI Help Center, cara data dipakai untuk meningkatkan model|https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance;;OWASP Top 10 untuk aplikasi LLM|https://genai.owasp.org/llm-top-10/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: safety, hallucination, prompts
+related: safety, hallucination, ai-writing-detectors, prompts
 level: Pemula
 value: A four-class data classification table by account type plus a runnable Python masking script and verified OpenAI retention facts (30-day Temporary Chat, feedback exception) with their caveats.
 verified: 2026-12-02

@@ -11,7 +11,7 @@ flow: Выбрать вопросы>Записать критерии>Сохра
 glance: Стартовый набор=12 случаев|Сравнение=случай за случаем, старое и новое|Блокировать если=сломался критический случай
 anchors: eval LLM для начинающих|как оценить промпт|регрессионное тестирование промптов|сравнить два промпта
 sources: Claude: define success criteria and build evaluations|https://platform.claude.com/docs/en/test-and-evaluate/develop-tests;;OpenAI: evaluation best practices|https://developers.openai.com/api/docs/guides/evaluation-best-practices;;NIST Handbook: confidence intervals for a proportion|https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
-related: prompts, prompt-engineering-guide, system-prompts, choosing-an-ai-model
+related: prompts, prompt-engineering-guide, ai-regex, system-prompts, choosing-an-ai-model
 level: Начинающий
 value: Исполняемый оценщик на Python на демонстрационных данных, показывающий версию с более высоким баллом, которую всё равно нужно заблокировать, с рассчитанными доверительным интервалом и критерием знаков.
 format: mini-project-walkthrough

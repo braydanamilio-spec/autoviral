@@ -13,7 +13,7 @@ format: mini-project
 order: 241
 category: workflows
 sources: Python: unicodedata|https://docs.python.org/3/library/unicodedata.html;;EU AI Act Service Desk: Article 50|https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50;;Claude: reduce hallucinations|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations;;OWASP: LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/
-related: ai-for-small-business, hallucination, llm-eval, prompt-injection
+related: ai-for-small-business, hallucination, clean-csv, ai-music-rights, llm-eval, prompt-injection
 opening: situation
 date: 2027-03-16
 publish_at: 2027-03-16T10:00

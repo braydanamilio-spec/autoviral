@@ -11,7 +11,7 @@ flow: 元を残す>ノイズを特定>サンプルを取る>控えめに下げ�
 glance: 費用=無料|ツール=AudacityかFFmpeg|注意=水っぽく中身のない声
 anchors: 音声の背景ノイズ除去|無料ノイズ除去|ffmpeg afftdn|audacity ノイズプロファイル
 sources: FFmpeg filters: afftdn, arnndn, anlmdn, highpass|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity manual: Noise Reduction|https://manual.audacityteam.org/man/noise_reduction.html;;MDN: noiseSuppression constraint|https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/noiseSuppression
-related: audio-loudness, srt-subtitles, ai-meeting-notes, free-ai-video-tools, compress-video
+related: audio-loudness, srt-subtitles, sharpen-photo, ai-meeting-notes, free-ai-video-tools, compress-video
 level: 初心者
 value: 症状別の表、ノイズフロア設定が重要な理由を示すafftdnの実測、標準ライブラリだけのノイズフロア測定スクリプト。
 format: troubleshooting

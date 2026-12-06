@@ -2,23 +2,23 @@
 id: ai
 title: Hinweis zu KI-Inhalten
 short: KI-Inhalte
-description: Wie AI Step Guide KI für Texte, Diagramme und Videovertonung einsetzt, wie ein Mensch die Inhalte prüft und wo die Grenzen liegen.
+description: Wie AI Step Guide KI für Texte, Diagramme und Videovertonung einsetzt, wie die Inhalte geprüft werden und wo die Grenzen liegen.
 effective: 2026-12-02
 updated: 2026-12-02
 ---
 
-AI Step Guide zeigt, wie man KI-Tools nutzt, daher ist es nur fair, offen zu sagen, wie wir sie selbst einsetzen. Diese Seite erklärt, wo künstliche Intelligenz an unseren Artikeln, Bildern und Videos beteiligt ist, welche menschliche Prüfung stattfindet und wo die Grenzen liegen.
+AI Step Guide zeigt, wie man KI-Tools nutzt, daher ist es nur fair, offen zu sagen, wie wir sie selbst einsetzen. Diese Seite erklärt, wo künstliche Intelligenz an unseren Artikeln, Bildern und Videos beteiligt ist, wie Inhalte vor und nach der Veröffentlichung geprüft werden und wo die Grenzen liegen.
 
 ## 1. Wo KI zum Einsatz kommt
 
 - **Texte entwerfen:** Wir nutzen KI-Sprachmodelle, um Gliederungen zu recherchieren, Erklärungen zu entwerfen und Formulierungen zu glätten. Entwürfe werden nicht unverändert veröffentlicht.
 - **Bilder und Diagramme:** Viele Diagramme, Grafiken und Illustrationen werden per Code erzeugt (zum Beispiel SVG-Grafiken, die Skripte erstellen), statt fotografiert oder von Hand gezeichnet zu werden. Manche Bilder entstehen möglicherweise mit KI-Bildwerkzeugen. Wir geben erzeugte Bilder nicht als Fotos echter Ereignisse oder echter Personen aus.
 - **Videovertonung:** Die Stimme in unseren Videos stammt aus einer KI-Sprachsynthese. Sie ist keine Aufnahme einer echten sprechenden Person.
-- **Übersetzung:** Die Sprachfassungen von Seiten (in 15 Sprachen) können mit KI-Unterstützung entstehen und werden von einem Menschen geprüft.
+- **Übersetzung:** Die Sprachfassungen von Seiten (in 15 Sprachen) entstehen mit KI-Unterstützung und werden von einer zweiten KI und automatisierten Tests geprüft, ohne Prüfung durch Muttersprachler.
 
-## 2. Menschliche Prüfung
+## 2. Wie Inhalte geprüft werden
 
-Eine Person, die für {{operator}} arbeitet, prüft Inhalte vor der Veröffentlichung. Die Prüfung umfasst, ob die Schritte stimmig sind, ob Aussagen plausibel sind, ob Produktnamen und Funktionen mit dem übereinstimmen, was wir zum jeweiligen Zeitpunkt verifizieren konnten, und ob nichts unsicher oder irreführend ist. Die Prüfung verringert Fehler, kann sie aber nicht ausschließen.
+Die meisten Artikel werden von einer KI entworfen und vor der Veröffentlichung von einer zweiten, unabhängigen KI und von automatisierten Tests geprüft: Quellen werden geöffnet, Links und Codebeispiele werden ausgeführt, Zahlen müssen aus einem Lauf oder einer genannten Primärquelle stammen, und ein Artikel, der eine Prüfung nicht besteht, wird zurückgehalten. **Ein Mensch liest nicht jede Seite, bevor sie online geht.** Eine Person, die für {{operator}} arbeitet, liest die automatischen Berichte, prüft Seiten stichprobenartig und korrigiert oder entfernt Inhalte, wenn uns ein Problem gemeldet wird. Die Prüfung verringert Fehler, kann sie aber nicht ausschließen.
 
 ## 3. Kennzeichnung synthetischer Medien
 

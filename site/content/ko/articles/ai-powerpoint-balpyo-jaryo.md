@@ -12,7 +12,7 @@ flow: 핵심 메시지 쓰기>슬라이드 개요 잡기>초안 생성>편집하
 glance: 적합한 용도=첫 초안과 구조|출발점=템플릿이 아닌 내 개요|사람 몫=메시지, 사실, 발표
 anchors: AI 발표 자료 만들기|파워포인트 AI|AI로 슬라이드 만들기|AI PPT
 sources: Create a new presentation with Copilot in PowerPoint (Microsoft Support)|https://support.microsoft.com/en-us/copilot-powerpoint;;Welcome to Copilot in PowerPoint (Microsoft Support)|https://support.microsoft.com/en-us/powerpoint/welcome-to-copilot-in-powerpoint;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;Learn about Gemini Notebook (formerly NotebookLM)|https://support.google.com/notebooklm/answer/16164461
-related: prompts, free-workflow, best-free-ai-tools, ai-summarize-documents
+related: prompts, free-workflow, canva-ai-slides, markdown-for-ai, best-free-ai-tools, ai-summarize-documents
 level: 초급
 verified: 2026-12-02
 format: mini-project

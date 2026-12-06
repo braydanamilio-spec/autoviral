@@ -12,7 +12,7 @@ flow: الفكرة>السيناريو>العنوان والوصف>التحقق �
 glance: أفضل استخدام=الأفكار والمسودات والعناوين|الحذر=الإفصاح عن المحتوى الواقعي المولَّد|القاعدة=صوتك وحقائقك أنت لا النموذج
 anchors: الذكاء الاصطناعي لصنّاع محتوى يوتيوب|الذكاء الاصطناعي ليوتيوب|صناعة المحتوى بالذكاء الاصطناعي|كتابة سيناريو يوتيوب|عناوين يوتيوب
 sources: إفصاح يوتيوب عن المحتوى المعدّل أو الاصطناعي (مركز المساعدة)|https://support.google.com/youtube/answer/14328491;;مدونة يوتيوب عن الإفصاح عن المحتوى المولَّد|https://blog.youtube/news-and-events/disclosing-ai-generated-content/;;مقدمة هندسة البرومبت من Anthropic|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;موقع يوتيوب لصنّاع المحتوى|https://www.youtube.com/creators/
-related: prompts, safety, hallucination, free-workflow
+related: prompts, safety, youtube-subtitles-fix, hallucination, free-workflow
 value: A claim-flagging script-review prompt, a YouTube AI-disclosure decision table taken from the official help page (checked 2026-12-02), and a per-video fact ledger for creators.
 level: مبتدئ
 verified: 2026-12-02

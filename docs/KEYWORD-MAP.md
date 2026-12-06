@@ -4,7 +4,7 @@
 
 ## vi: 82 articles
 
-| article | state | primary keyword | secondary (anchors) | autocomplete seen | intent |
+| article | state | primary query (one article owns it) | secondary (anchors) | autocomplete seen | intent |
 |---|---|---|---|---|---|
 | chi-phi-chay-ai-agent | 2026-12-16 | chi phí chạy AI agent | giá AI agent, tính tiền Claude API, prompt caching tiết kiệm bao nhiêu | (none) | do a task |
 | ai-agent-la-gi | live | Bạn có cần AI agent không |  | (none) | do a task |
@@ -88,10 +88,30 @@
 | phong-lua-dao-gia-giong-ai-deepfake | 2027-02-09 | lừa đảo giả giọng AI | cuộc gọi deepfake, mật khẩu gia đình, AI giả giọng người thân | ai giả giọng lừa đảo | do a task |
 | webhook-la-gi-xac-minh-chu-ky | held | webhook là gì | xác minh chữ ký webhook, webhook HMAC Python, tấn công phát lại webhook | webhook url là gì, webhook discord là gì, webhook api là gì | learn a concept |
 | api-la-gi | 2027-02-19 | API là gì | API key AI là gì, giải thích API cho người mới, API hoạt động thế nào | api là gì trong dược, api là gì trong logistics, api là gì ví dụ | learn a concept |
+| agent-skills-la-gi | 2027-03-10 | agent skills là gì | cách viết SKILL.md, Claude skills, hướng dẫn agent skills | (not queried) | do a task |
+| ai-viet-nhac-ban-quyen | 2027-03-12 | AI viết nhạc bản quyền | nhạc AI có được đăng YouTube không, dùng nhạc AI thương mại, khai báo nhạc AI | (not queried) | do a task |
+| cach-dung-ai-viet-tieu-luan | 2027-02-26 | cách dùng AI viết tiểu luận | quy định dùng AI khi làm bài, khai báo sử dụng AI, trích dẫn AI trong tiểu luận | (not queried) | do a task |
+| cach-lay-api-key-gemini | 2027-03-09 | cách lấy API key Gemini | lấy API key Claude, tạo API key, Google AI Studio API key | (not queried) | do a task |
+| cai-n8n-bang-docker | 2099-01-01 | cài n8n bằng Docker | tự host n8n, n8n docker, sao lưu n8n | (not queried) | do a task |
+| chuyen-van-ban-thanh-giong-noi | 2027-03-05 | chuyển văn bản thành giọng nói | đọc văn bản bằng AI miễn phí, giấy phép giọng đọc AI, tạo file âm thanh từ văn bản | (not queried) | do a task |
+| cong-cu-phat-hien-van-ban-ai | 2027-03-03 | công cụ phát hiện văn bản AI | kiểm tra bài có phải AI viết, độ chính xác của AI detector, dương tính giả khi phát hiện AI | (not queried) | do a task |
+| dung-ai-tren-dien-thoai-an-toan | 2027-03-08 | AI trên điện thoại | ứng dụng AI an toàn, quyền của ứng dụng AI, app AI giả mạo | (not queried) | do a task |
+| lam-chatbot-tra-loi-khach-hang | 2027-03-15 | làm chatbot trả lời khách hàng | chatbot cho cửa hàng, chatbot trả lời tự động cho shop, chatbot chuyển cho nhân viên | (not queried) | do a task |
+| lam-net-anh-bang-ai | 2027-03-04 | làm nét ảnh bằng AI | sửa ảnh bị mờ, prompt làm nét ảnh bằng gemini, giới hạn phóng to ảnh AI | (not queried) | do a task |
+| phu-de-youtube-khong-hien | 2027-03-11 | phụ đề YouTube không hiện | YouTube không bật được phụ đề, mất nút CC trên YouTube, không có phụ đề tự động | (not queried) | do a task |
+| tao-slide-bang-ai-trong-canva | 2099-01-01 | tạo slide bằng AI trong Canva | dùng AI trong Canva làm thuyết trình, Canva AI tạo bài thuyết trình, sửa slide Canva AI | (not queried) | do a task |
+| loi-va-chi-phi-claude-api | 2027-03-23 | mã lỗi Claude API | Claude API lỗi 400, Claude API lỗi 403, cách xem mức dùng Claude API, tính chi phí Claude API | (not queried) | do a task |
+| n8n-gia-api-community-edition | 2027-03-24 | giá n8n | n8n community edition, n8n API, webhook n8n, giới hạn execution n8n | (not queried) | do a task |
+| so-sanh-claude-code-codex-copilot | 2027-03-19 | so sánh Claude Code | Claude Code hay Codex, Claude Code hay GitHub Copilot, so sánh trợ lý lập trình AI | (not queried) | do a task |
+| system-prompt-va-user-prompt-api | 2027-03-17 | system prompt và user prompt khác nhau | system prompt trong API, developer message là gì, system instruction Gemini | (not queried) | do a task |
+| thay-doi-cong-cu-ai-thang-12-2026 | 2099-01-01 | công cụ AI thay đổi gì tháng 12 2026 | changelog AI tháng 12, Claude API ngừng mô hình, Gemini 2.5 ngừng hỗ trợ | (not queried) | do a task |
+| thoi-quen-tot-khi-dung-claude-code | 2027-03-18 | thói quen tốt khi dùng Claude Code | Claude Code best practice, cách xem token Claude Code, lệnh Claude Code | (not queried) | do a task |
+| token-moi-giay-cua-llm | 2027-03-22 | token mỗi giây LLM | thời gian ra token đầu tiên, đo tốc độ LLM, script đo tokens per second | (not queried) | do a task |
+| vibe-coding-la-gi-cham-diem-code-ai | 2027-03-16 | vibe coding là gì | vibe coding có an toàn không, kiểm tra code AI trước khi chạy, checklist vibe coding | (not queried) | do a task |
 
 ## en: 81 articles
 
-| article | state | primary keyword | secondary (anchors) | autocomplete seen | intent |
+| article | state | primary query (one article owns it) | secondary (anchors) | autocomplete seen | intent |
 |---|---|---|---|---|---|
 | ai-agent-running-cost | 2026-12-16 | AI agent cost | cost to run an AI agent, Claude API cost calculator, prompt caching savings | ai agent costume, ai agent cost per month, ai agent cost comparison | do a task |
 | ai-agents-explained | live | Do You Need an AI Agent |  | do i need an ai agent, how do you use an ai agent, can i use an ai agent to trade stocks | do a task |
@@ -174,6 +194,26 @@
 | ai-voice-clone-scam-calls | 2027-02-10 | AI voice scam calls | voice cloning scam, family code word, deepfake call protection | (none) | do a task |
 | what-is-a-webhook-verify-signature | held | what is a webhook | verify webhook signature, webhook HMAC Python, webhook replay attack | what is a webhook and how does it work, what is a webhook in discord, what is a webhook url | learn a concept |
 | what-is-an-api | 2027-02-22 | what is an API | API explained for beginners, AI API key, how an API works | what is an api key, what is an apiary, what is an api and how does it work | learn a concept |
+| ai-apps-on-your-phone-safely | 2027-03-09 | AI apps on your phone | are AI apps safe on a phone, AI app permissions, fake AI apps | (not queried) | do a task |
+| ai-music-copyright-before-publishing | 2027-03-15 | AI music copyright | can I publish AI-generated music, AI song commercial use, AI music disclosure | (not queried) | do a task |
+| ai-slides-in-canva | 2099-01-01 | AI in Canva | make slides with Canva AI, Canva AI presentation, edit Canva AI slides | (not queried) | do a task |
+| ai-writing-detector-reliability | 2027-03-04 | AI writing detector | how accurate are AI detectors, AI detector false positive, AI text detection reliability | (not queried) | do a task |
+| free-text-to-speech-licence-check | 2027-03-08 | free text to speech | text to speech licence, free AI voice for videos, convert text to audio | (not queried) | do a task |
+| how-to-get-gemini-api-key | 2027-03-10 | how to get a Gemini API key | Gemini API key, Claude API key, create an API key | (not queried) | do a task |
+| how-to-use-ai-for-essays | 2027-03-01 | how to use AI for essays | AI essay rules for students, acknowledge AI use in an essay, cite AI in an essay | (not queried) | do a task |
+| self-host-n8n-docker | 2099-01-01 | n8n Docker | self-host n8n, n8n Docker install, n8n backup | (not queried) | do a task |
+| sharpen-blurry-photo-ai | 2027-03-05 | sharpen a blurry photo | unblur a photo with AI, AI photo upscaler limits, fix an out of focus picture | (not queried) | do a task |
+| simple-faq-chatbot | 2027-03-16 | FAQ chatbot | simple chatbot for a website, customer service chatbot for small shop, chatbot human handoff | (not queried) | do a task |
+| what-are-agent-skills | 2027-03-11 | what are agent skills | how to write a SKILL.md, agent skills tutorial, Claude skills | (not queried) | do a task |
+| youtube-subtitles-not-showing | 2027-03-12 | subtitles not showing on YouTube | YouTube captions not working, YouTube CC button missing, automatic captions not appearing | (not queried) | do a task |
+| ai-tools-changelog-december-2026 | 2099-01-01 | AI tools changelog December 2026 | what changed in AI tools, Claude API deprecations December 2026, Gemini 2.5 deprecation | (not queried) | do a task |
+| claude-api-errors-and-cost | 2027-03-24 | Claude API error codes | Claude API error 400, Claude API 403, Claude API how to check usage, Claude API cost calculator | (not queried) | do a task |
+| claude-code-best-practices | 2027-03-19 | Claude Code best practices | Claude Code how to check token usage, Claude Code habits, Claude Code commands | (not queried) | do a task |
+| claude-code-vs-codex-vs-copilot | 2027-03-22 | Claude Code vs Codex | Claude Code vs GitHub Copilot, Codex vs Copilot, AI coding assistant comparison | (not queried) | do a task |
+| llm-tokens-per-second | 2027-03-23 | llm tokens per second | time to first token, measure LLM speed, tokens per second script | (not queried) | do a task |
+| n8n-pricing-api-community-edition | 2027-03-25 | n8n pricing | n8n community edition, n8n API, n8n webhook, n8n execution limit | (not queried) | do a task |
+| system-prompt-vs-user-prompt-api | 2027-03-18 | system prompt vs user prompt | system prompt in API request, developer message vs system message, Gemini system instruction | (not queried) | do a task |
+| vibe-coding-trust-check | 2027-03-17 | vibe coding checklist | is vibe coding safe, vibe coding tutorial, check AI generated code before running | (not queried) | do a task |
 
 ## Covered clusters (20)
 
@@ -206,21 +246,11 @@
 
 | cluster | autocomplete seen | proposed EN | proposed VI |
 |---|---|---|---|
-| Honest AI use for essays / plagiarism rules | cách dùng ai viết tiểu luận; ai viết tiểu luận | How students may use AI without breaking school rules | Cách dùng AI viết tiểu luận đúng quy định |
-| AI text detectors and their limits | ai writing checker; ai writing detection | How accurate are AI writing detectors? | Công cụ phát hiện văn bản AI đáng tin đến đâu |
-| Text to speech | free ai text to speech | Free text to speech: options and licence checks | Chuyển văn bản thành giọng nói miễn phí |
-| Photo upscaling and sharpening | free ai upscaler; prompt làm nét ảnh bằng gemini | How to sharpen a blurry photo with AI | Làm nét ảnh bằng AI |
-| AI on a phone | tạo video bằng ai trên điện thoại; ai miễn phí trên điện thoại | Using AI apps on your phone safely | Dùng AI trên điện thoại |
-| Self-hosting n8n | n8n docker; n8n hosting | Self-host n8n with Docker | Cài n8n bằng Docker |
-| AI chatbot for a website or shop | free ai chatbot | Build a simple FAQ chatbot | Làm chatbot trả lời khách cho cửa hàng |
-| Getting an API key | gemini how to get api key | How to get a Gemini or Claude API key | Cách lấy API key Gemini |
-| AI music and copyright | ai viết nhạc | AI music: what you may publish | AI viết nhạc và bản quyền |
-| Agent skills | claude how to use skills; ai agent skills | What are agent skills? | Agent skills là gì |
-| Slides inside Canva / design tools | cách dùng ai canva tạo slide; how to use ai in canva | Using AI features in Canva | Dùng AI trong Canva |
-| Fix YouTube subtitles not showing | subtitles not showing on youtube | Subtitles not showing on YouTube: fixes | Phụ đề YouTube không hiện |
 
 ## Same-intent risks
 
 - Fixed on unpublished pages (titles): vi `ai-agents-examples` (was "AI agent là gì?", clashes with `agents`), vi `mcp-server-tutorial` (clashed with `mcp`), vi `rag-hands-on-tutorial` (clashed with `rag`).
 - Watch (at least one side already live, not changed): `prompts` vs `prompt-engineering-guide`; `compare` vs `choosing-an-ai-model`; `best-free-ai-tools` vs `free-workflow`; `safety` vs `is-chatgpt-safe`.
 - Weak primary keywords (no autocomplete match, mostly vi long phrases): see rows marked (none); revisit with Search Console data after 4 weeks.
+
+**Rule (checked by `scripts/keyword_map_check.py`, CI article-qa):** one primary query per article; the same or a near-identical primary (token overlap >= 0.8) in one language fails; `agent`, `mcp`, `n8n`, `prompt`, `model` clusters with 3+ articles are listed as warnings so each keeps its own intent. `--fix` appends rows for new articles from their first anchor.

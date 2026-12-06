@@ -11,7 +11,7 @@ flow: Esegui a mano>Avvolgi con log e lock>Scegli uno scheduler>Prova subito>Con
 glance: Costo=Gratis sul tuo computer|Rischio principale=Guasto silenzioso|Controlla prima=La macchina era sveglia
 anchors: eseguire uno script a orari fissi|cron job per principianti|pianificare uno script Python|launchd o cron
 sources: crontab(5) manual page|https://man7.org/linux/man-pages/man5/crontab.5.html;;Apple: scheduling timed jobs (archived)|https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html;;GitHub Docs: schedule event|https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule;;GitHub Docs: Actions billing|https://docs.github.com/en/billing/concepts/product-billing/github-actions
-related: automation, api-key-safety, rate-limit-429, git-for-ai-coding
+related: automation, api-key-safety, ai-crawlers, rate-limit-429, git-for-ai-coding
 level: Principiante
 value: Un wrapper per job eseguibile, solo libreria standard, con lock, log e controllo di obsolescenza, più un runbook sintomo per sintomo per i job non partiti.
 format: incident-runbook

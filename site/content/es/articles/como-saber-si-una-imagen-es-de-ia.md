@@ -11,7 +11,7 @@ flow: Busca la fuente>Lee la procedencia>Comprueba la marca de agua>Inspecciona 
 glance: Mejor primer paso=encontrar la fuente|Un resultado negativo prueba=muy poco|Si dudas=no compartas
 anchors: cómo saber si una imagen es de IA|detectar imágenes de IA|¿esta foto es de IA?|comprobar Content Credentials
 sources: C2PA: documento explicativo|https://spec.c2pa.org/specifications/specifications/2.2/explainer/Explainer.html;;C2PA: preguntas frecuentes|https://c2pa.org/faqs/;;Google: verificar contenido generado por IA en Gemini|https://support.google.com/gemini/answer/16722517;;IPTC: guía de usuario de metadatos de foto|https://www.iptc.org/std/photometadata/documentation/userguide/;;FBI IC3: IA generativa y fraude|https://www.ic3.gov/PSA/2024/PSA241203
-related: safety, hallucination, free-ai-image-generators, ai-privacy-checklist, voice-clone-scams
+related: safety, hallucination, ai-crawlers, free-ai-image-generators, ai-privacy-checklist, voice-clone-scams
 level: Principiante
 value: Una tabla de resultados positivos y negativos para cada comprobación y un script sin conexión que busca marcas de procedencia, con sus límites explicados.
 format: checklist

@@ -10,7 +10,7 @@ flow: Dein Programm>Anfrage mit Schlüssel>Server prüft sie>Antwort mit Status>
 glance: API=ein Vertrag zwischen Programmen|Anfrage=Methode, Adresse, Header, Body|Schlüssel=wie ein Passwort behandeln
 anchors: was ist eine API|API einfach erklärt|KI API-Schlüssel|wie funktioniert eine API
 sources: MDN: API (glossary)|https://developer.mozilla.org/en-US/docs/Glossary/API;;MDN: Overview of HTTP|https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview;;MDN: HTTP status codes|https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status;;Claude API overview|https://platform.claude.com/docs/en/api/overview;;Claude Help Center: why the API is billed separately|https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console
-related: api-key-safety, tokens, function-calling, automation
+related: api-key-safety, tokens, n8n-pricing-api-community, function-calling, automation
 level: Einsteiger
 value: Erklärt eine API anhand der Entscheidungen, vor denen Nutzer von KI-Tools stehen (Chat-App oder API, Schlüssel, Abrechnung), mit einer Offline-Demo zu Anfrage und Antwort, die neun Fehlerfälle abdeckt.
 format: explainer-deep

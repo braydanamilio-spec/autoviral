@@ -11,7 +11,7 @@ flow: 출처 찾기>출처 정보 읽기>워터마크 확인>픽셀 살피기>�
 glance: 가장 좋은 첫 단계=출처 찾기|탐지 없음이 증명하는 것=거의 없음|확신이 없으면=공유하지 않기
 anchors: AI 생성 이미지 구별법|AI 이미지 판별|이 사진 AI인가|Content Credentials 확인
 sources: C2PA: explainer|https://spec.c2pa.org/specifications/specifications/2.2/explainer/Explainer.html;;C2PA: FAQ|https://c2pa.org/faqs/;;Google: verify AI-generated content in Gemini|https://support.google.com/gemini/answer/16722517;;IPTC: photo metadata user guide|https://www.iptc.org/std/photometadata/documentation/userguide/;;FBI IC3: generative AI and fraud|https://www.ic3.gov/PSA/2024/PSA241203
-related: safety, hallucination, free-ai-image-generators, ai-privacy-checklist, voice-clone-scams
+related: safety, hallucination, ai-crawlers, free-ai-image-generators, ai-privacy-checklist, voice-clone-scams
 level: 초급
 value: 확인 방법별 "탐지됨"과 "탐지 안 됨"의 의미표와, 출처 표식을 찾는 오프라인 스크립트(한계까지 명시).
 format: checklist

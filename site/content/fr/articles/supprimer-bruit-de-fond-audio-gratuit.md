@@ -11,7 +11,7 @@ flow: Garder l'original>Identifier le bruit>L'échantillonner>Réduire en douceu
 glance: Coût=gratuit|Outils=Audacity ou FFmpeg|À surveiller=voix aqueuse ou creuse
 anchors: supprimer le bruit de fond d'un audio|réduction de bruit gratuite|ffmpeg afftdn|profil de bruit audacity
 sources: Filtres FFmpeg : afftdn, arnndn, anlmdn, highpass|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg : streamcopy (copie de flux)|https://ffmpeg.org/ffmpeg.html;;Manuel d'Audacity : Noise Reduction|https://manual.audacityteam.org/man/noise_reduction.html;;MDN : contrainte noiseSuppression|https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/noiseSuppression
-related: audio-loudness, srt-subtitles, ai-meeting-notes, free-ai-video-tools, compress-video
+related: audio-loudness, srt-subtitles, sharpen-photo, ai-meeting-notes, free-ai-video-tools, compress-video
 level: Débutant
 value: Un tableau des symptômes, une exécution mesurée d'afftdn qui montre pourquoi le plancher de bruit compte, et un mesureur de plancher de bruit en bibliothèque standard.
 format: troubleshooting

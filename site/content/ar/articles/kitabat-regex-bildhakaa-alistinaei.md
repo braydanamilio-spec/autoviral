@@ -11,7 +11,7 @@ flow: صف الصيغة>اسرد الأمثلة>اطلب النمط>شغّل ا�
 glance: اطلب مع=أمثلة للقبول والرفض|تحقّق بـ=re.fullmatch|انتبه إلى=التراجع (backtracking) البطيء
 anchors: كتابة regex بالذكاء الاصطناعي|مولّد regex بالذكاء الاصطناعي|اختبار التعابير النمطية|regex من برومبت
 sources: Python docs: re module|https://docs.python.org/3/library/re.html;;OWASP: Regular expression Denial of Service|https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS;;Claude: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: prompts, prompt-engineering-guide, llm-eval, hallucination
+related: prompts, prompt-engineering-guide, vibe-coding-checklist, llm-eval, hallucination
 level: مبتدئ
 value: أداة اختبار قابلة للتشغيل من المكتبة القياسية تُظهر تعبيرًا يبدو معقولًا لكنه يقبل مدخلين كان يجب رفضهما، مع اختبار مهلة يلتقط النمط المنفلت.
 format: mini-project

@@ -12,7 +12,7 @@ flow: ลิสต์งานรายสัปดาห์>จับคู่�
 glance: เป้าหมาย=ใช้เครื่องมือฟรีทำงานจริงทั้งสัปดาห์|หลักคิด=เลือกตามงาน ไม่ใช่ตามกระแส|ข้อควรระวัง=โควตาและเงื่อนไขข้อมูลเปลี่ยนได้
 anchors: เครื่องมือ AI ฟรี|เครื่องมือ AI ฟรีที่ดีที่สุด|AI ฟรี|แพ็กเกจฟรี
 sources: ChatGPT Free FAQ|https://help.openai.com/en/articles/9275245-using-chatgpt-s-free-tier-faq;;Gemini API pricing (Google AI Studio)|https://aistudio.google.com/docs/pricing;;n8n Community Edition features|https://docs.n8n.io/hosting/community-edition-features/;;Zapier plans and limits|https://zapier.com/pricing;;Make pricing|https://www.make.com/en/pricing
-related: compare, safety, free-workflow
+related: compare, safety, ai-learning-roadmap, free-workflow
 level: ผู้เริ่มต้น
 verified: 2026-12-02
 value: A decision rule for when a free tier is safe to use, a copy-paste tool-trial log, and a worked free-quota calculation for Zapier and Make with stated assumptions.

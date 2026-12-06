@@ -12,7 +12,7 @@ flow: Tulis pesan utama>Susun outline slide>Buat draf>Sunting dan sederhanakan>L
 glance: Cocok untuk=Draf awal dan struktur|Mulai dari=Outline Anda, bukan template|Tetap tugas manusia=Pesan, fakta, penyampaian
 anchors: AI pembuat presentasi|AI pembuat presentasi PowerPoint|membuat slide dengan AI|AI PowerPoint
 sources: Create a new presentation with Copilot in PowerPoint (Microsoft Support)|https://support.microsoft.com/en-us/copilot-powerpoint;;Welcome to Copilot in PowerPoint (Microsoft Support)|https://support.microsoft.com/en-us/powerpoint/welcome-to-copilot-in-powerpoint;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;Learn about Gemini Notebook (formerly NotebookLM)|https://support.google.com/notebooklm/answer/16164461
-related: prompts, free-workflow, best-free-ai-tools, ai-summarize-documents
+related: prompts, free-workflow, canva-ai-slides, markdown-for-ai, best-free-ai-tools, ai-summarize-documents
 level: Pemula
 verified: 2026-12-02
 format: mini-project

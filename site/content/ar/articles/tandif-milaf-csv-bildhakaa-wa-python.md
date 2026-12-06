@@ -10,7 +10,7 @@ flow: انسخ الملف الخام>خذ عينة بأمان>الذكاء ال�
 glance: دور الذكاء الاصطناعي=اقتراح القواعد|دور Python=تطبيقها بالطريقة نفسها كل مرة|ممنوع أبدًا=الحذف أو التخمين بصمت
 anchors: تنظيف ملف CSV|تنظيف CSV باستخدام Python|تنظيف البيانات بالذكاء الاصطناعي|سكربت تنظيف CSV
 sources: Python: csv module|https://docs.python.org/3/library/csv.html;;RFC 4180: CSV format|https://www.rfc-editor.org/rfc/rfc4180;;Python: utf-8-sig codec|https://docs.python.org/3/library/codecs.html#module-encodings.utf_8_sig;;OWASP: CSV injection|https://community.owasp.org/attacks/CSV_Injection;;Python: unicodedata|https://docs.python.org/3/library/unicodedata.html
-related: ai-for-excel, structured-output, prompts, safety
+related: ai-for-excel, structured-output, faq-chatbot, prompts, safety
 level: متوسط
 value: أداة تنظيف مختبَرة من المكتبة القياسية بقواعد صريحة للتواريخ والفاصلة العشرية، وتقرير بالصفوف المرفوضة، ومطابقة للسجلات، وحماية من صيغ جداول البيانات.
 format: mini-project

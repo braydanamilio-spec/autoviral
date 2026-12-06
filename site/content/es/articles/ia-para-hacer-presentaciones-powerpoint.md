@@ -12,7 +12,7 @@ flow: Esquema de la charla>Borrador con IA>Ajuste de diseño>Revisión de conten
 glance: Punto de partida=tu esquema, no la plantilla|Resultado de la IA=un borrador que hay que editar|Revisión=datos, imágenes y notas del orador
 anchors: IA para hacer presentaciones|presentaciones con IA|hacer presentaciones con IA|IA para PowerPoint|crear diapositivas con IA
 sources: Microsoft: crear una presentación con Copilot en PowerPoint|https://support.microsoft.com/en-us/copilot-powerpoint;;Canva: usar Magic Design|https://www.canva.com/help/use-magic-design/;;NotebookLM: ayuda oficial|https://support.google.com/notebooklm/answer/16206563
-related: prompts, free-workflow, hallucination, safety
+related: prompts, free-workflow, canva-ai-slides, markdown-for-ai, hallucination, safety
 level: Principiante
 verified: 2026-12-02
 value: A copy-paste outline-to-deck prompt with a slide-density checklist and a decision table for choosing Copilot, a design platform or a sources notebook by where the truth of your content lives.

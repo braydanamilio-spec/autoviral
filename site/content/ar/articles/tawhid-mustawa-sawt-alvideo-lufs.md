@@ -11,7 +11,7 @@ flow: قِس>اختر هدفًا>افحص القمم>وحّد المستوى>ق�
 glance: التكلفة=أدوات مجانية|الوحدة=LUFS (integrated)|راقب=true peak ومعدل العينات
 anchors: توحيد مستوى الصوت|ما هو LUFS|ffmpeg loudnorm على مرحلتين|صوت الفيديو منخفض
 sources: ITU-R BS.1770 recommendation|https://www.itu.int/rec/R-REC-BS.1770;;EBU R 128 (2023)|https://tech.ebu.ch/docs/r/r128.pdf;;Apple Podcasts: audio requirements|https://podcasters.apple.com/support/893-audio-requirements;;Spotify: loudness normalization|https://support.spotify.com/us/artists/article/loudness-normalization/;;FFmpeg filters: loudnorm, ebur128|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity manual: Loudness Normalization|https://manual.audacityteam.org/man/loudness_normalization.html;;YouTube Help: recommended upload encoding|https://support.google.com/youtube/answer/1722171
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, vertical-video
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, text-to-speech, srt-subtitles, vertical-video
 level: مبتدئ
 value: مقياس شدة صوت ومخطط كسب مجرَّبان بالمكتبة القياسية، وتشغيل FFmpeg على مرحلتين قسناه فعلًا، بما فيه الحالات التي يغيّر فيها الوضع أو معدل العينات بصمت.
 format: experiment

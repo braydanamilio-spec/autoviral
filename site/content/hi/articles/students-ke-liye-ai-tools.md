@@ -12,7 +12,7 @@ flow: विषय तय करें>नोट्स समझें>प्र
 glance: सबसे अच्छा उपयोग=समझाना, क्विज़ बनाना, रिवीज़न|जोखिम=गलत तथ्य और नकली संदर्भ|नियम=सोचने का काम खुद करें
 anchors: स्टूडेंट्स के लिए AI टूल्स|पढ़ाई के लिए AI|AI से पढ़ाई|विद्यार्थियों के लिए AI|परीक्षा की तैयारी में AI
 sources: UNESCO: कृत्रिम बुद्धिमत्ता और शिक्षा|https://www.unesco.org/en/digital-education/artificial-intelligence;;UNESCO: शिक्षा और शोध में जनरेटिव AI का मार्गदर्शन|https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research;;Anthropic: प्रॉम्प्टिंग की सर्वोत्तम पद्धतियाँ|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;Crossref|https://www.crossref.org/;;Google Scholar|https://scholar.google.com/intl/en/scholar/about.html
-related: hallucination, prompts, safety, free-workflow
+related: hallucination, prompts, ai-flashcards, safety, free-workflow
 value: A copy-paste "hint ladder" tutor prompt that makes AI quiz you instead of answering for you, plus a decision table for when to use AI, the textbook or a teacher during exam week.
 level: शुरुआती
 verified: 2026-12-02

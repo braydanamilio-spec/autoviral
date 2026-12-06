@@ -12,7 +12,7 @@ flow: Defina o uso>Escreva o prompt>Gere variações>Corrija e confira>Registre 
 glance: Meta=imagens utilizáveis sem custo|Principal pegadinha=cotas, marcas d'água, termos de licença|Hábito-chave=leia os termos antes de publicar
 anchors: gerador de imagem com IA grátis|geradores de imagem IA grátis|criar imagens com IA de graça|gerador de arte com IA
 sources: U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;Coalition for Content Provenance and Authenticity (C2PA)|https://c2pa.org/;;YouTube Help: Disclosing use of altered or synthetic content|https://support.google.com/youtube/answer/14328491;;Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
-related: prompts, safety, free-workflow, hallucination
+related: prompts, safety, text-to-speech, free-workflow, hallucination
 level: Iniciante
 verified: 2026-12-02
 value: Um registro de procedência para copiar e colar para imagens de IA e uma tabela de decisão sobre quando gerar, usar banco de imagens ou criar um original, com checagem de licença ligada ao plano usado.

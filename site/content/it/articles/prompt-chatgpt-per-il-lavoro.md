@@ -12,7 +12,7 @@ flow: Individua un compito ripetuto>Scegli uno scheletro>Compila gli spazi>Rived
 glance: Modelli=Otto scheletri riutilizzabili|Funziona con=ChatGPT, Claude, Gemini|Abitudine chiave=Rivedere prima di inviare
 anchors: prompt ChatGPT per il lavoro|modelli di prompt per il lavoro|prompt riutilizzabili|prompt IA per il lavoro
 sources: OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic Docs: Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Google Gemini API: Prompt design strategies|https://aistudio.google.com/docs/prompting-strategies;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: prompts, context, hallucination, safety
+related: prompts, context, ai-presentations, hallucination, safety
 level: Principiante
 verified: 2026-12-02
 value: Uno scheletro di prompt rinforzato da copiare e incollare, con delimitatori e un elenco di affermazioni da verificare, più una tabella per scegliere tra prompt una tantum, modello o istruzioni permanenti.

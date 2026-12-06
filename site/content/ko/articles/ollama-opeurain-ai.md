@@ -10,7 +10,7 @@ flow: Ollama 설치>모델 받기>클라우드 끄기>연결 끊고 시험>로�
 glance: 로컬 주소=127.0.0.1:11434|인터넷 필요=다운로드할 때|메모리 확인=ollama ps
 anchors: AI 오프라인 실행|로컬 LLM|Ollama|내 컴퓨터에서 AI 모델 실행
 sources: Ollama quickstart|https://docs.ollama.com/quickstart;;Ollama FAQ|https://docs.ollama.com/faq;;Ollama CLI reference|https://docs.ollama.com/cli;;Ollama API: generate|https://docs.ollama.com/api/generate;;Ollama API: list models|https://docs.ollama.com/api/tags;;Ollama API: authentication|https://docs.ollama.com/api/authentication;;Ollama: context length|https://docs.ollama.com/context-length;;Ollama on GitHub|https://github.com/ollama/ollama
-related: llm-explained, choosing-an-ai-model, context, safety
+related: llm-explained, choosing-an-ai-model, ai-glossary, context, safety
 level: 초보자
 value: 원격 모델을 거부하고 속도를 재는 표준 라이브러리 파이썬 클라이언트, 메모리 추정, 오프라인 증명 시험.
 format: mini-project

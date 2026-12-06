@@ -11,7 +11,7 @@ flow: Jalankan manual>Bungkus dengan log dan lock>Pilih penjadwal>Uji sekarang>P
 glance: Biaya=Gratis di komputer sendiri|Risiko utama=Gagal tanpa suara|Cek dulu=Apakah mesinnya menyala
 anchors: menjalankan script terjadwal|cron job untuk pemula|jadwalkan script Python|launchd vs cron
 sources: crontab(5) manual page|https://man7.org/linux/man-pages/man5/crontab.5.html;;Apple: scheduling timed jobs (archived)|https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html;;GitHub Docs: schedule event|https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule;;GitHub Docs: Actions billing|https://docs.github.com/en/billing/concepts/product-billing/github-actions
-related: automation, api-key-safety, rate-limit-429, git-for-ai-coding
+related: automation, api-key-safety, ai-crawlers, rate-limit-429, git-for-ai-coding
 level: Pemula
 value: Pembungkus job berbasis pustaka standar yang bisa dijalankan, dengan lock, log, dan pemeriksaan kedaluwarsa, plus runbook per gejala untuk job yang tidak berjalan.
 format: incident-runbook

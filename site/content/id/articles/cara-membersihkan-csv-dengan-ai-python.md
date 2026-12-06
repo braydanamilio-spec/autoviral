@@ -10,7 +10,7 @@ flow: Salin file mentah>Ambil sampel dengan aman>AI usulkan aturan>Python menera
 glance: Tugas AI=mengusulkan aturan|Tugas Python=menerapkannya dengan cara yang sama setiap kali|Jangan pernah=membuang atau menebak diam-diam
 anchors: membersihkan CSV berantakan|bersihkan CSV dengan Python|pembersihan data dengan AI|skrip pembersih CSV
 sources: Python: csv module|https://docs.python.org/3/library/csv.html;;RFC 4180: CSV format|https://www.rfc-editor.org/rfc/rfc4180;;Python: utf-8-sig codec|https://docs.python.org/3/library/codecs.html#module-encodings.utf_8_sig;;OWASP: CSV injection|https://community.owasp.org/attacks/CSV_Injection;;Python: unicodedata|https://docs.python.org/3/library/unicodedata.html
-related: ai-for-excel, structured-output, prompts, safety
+related: ai-for-excel, structured-output, faq-chatbot, prompts, safety
 level: Menengah
 value: Pembersih stdlib teruji dengan aturan tanggal dan desimal yang eksplisit, laporan baris yang ditolak, rekonsiliasi record, dan perlindungan dari formula spreadsheet.
 format: mini-project

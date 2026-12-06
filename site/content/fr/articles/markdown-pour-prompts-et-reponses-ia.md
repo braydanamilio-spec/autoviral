@@ -12,7 +12,7 @@ glance: Titre=espace après #|Code collé=à délimiter|Symboles bruts=l'affiche
 anchors: markdown pour les prompts|bases du markdown|markdown dans les réponses de ChatGPT|bloc de code markdown
 sources: Spécification CommonMark 0.31.2|https://spec.commonmark.org/0.31.2/;;Spécification GitHub Flavored Markdown|https://github.github.com/gfm/;;GitHub Docs : syntaxe de base pour écrire et mettre en forme|https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax;;Anthropic : bonnes pratiques de prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI : guide de prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering
 resource: prompts
-related: prompts, system-prompts, structured-output, prompt-injection
+related: prompts, system-prompts, ai-for-small-business, ai-email-writer, structured-output, prompt-injection
 level: Débutant
 value: Une dissection marque par marque liée à l'écriture de prompts et à la lecture des réponses d'IA, avec un linter exécutable hors ligne contre trois erreurs silencieuses.
 format: teardown

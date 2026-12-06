@@ -11,7 +11,7 @@ flow: Ejecútalo a mano>Envuélvelo con log y bloqueo>Elige un programador>Prué
 glance: Coste=gratis en tu propio ordenador|Riesgo principal=fallo silencioso|Comprueba primero=si el equipo estaba despierto
 anchors: programar un script|cron para principiantes|programar un script de Python|launchd o cron
 sources: crontab(5) manual page|https://man7.org/linux/man-pages/man5/crontab.5.html;;Apple: scheduling timed jobs (archived)|https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html;;GitHub Docs: schedule event|https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule;;GitHub Docs: Actions billing|https://docs.github.com/en/billing/concepts/product-billing/github-actions
-related: automation, api-key-safety, rate-limit-429, git-for-ai-coding
+related: automation, api-key-safety, ai-crawlers, rate-limit-429, git-for-ai-coding
 level: Principiante
 value: Un envoltorio de tareas ejecutable, solo con la biblioteca estándar, con bloqueo, log y control de antigüedad, más una guía síntoma a síntoma para tareas que no se ejecutaron.
 format: incident-runbook

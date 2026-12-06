@@ -12,7 +12,7 @@ flow: Bir terim duyun>Grubunu bulun>Sade anlamını okuyun>Bir kez deneyin>Tekra
 glance: Kapsanan terim=Yaklaşık 30 temel sözcük|Gruplama=Ne yaptığınıza göre|En uygun=Yeni başlayanlar ve toplantıya girenler
 anchors: yapay zeka sözlüğü|yapay zeka terimleri|yapay zeka jargonu|yeni başlayanlar için yapay zeka terimleri
 sources: Google Machine Learning Glossary|https://developers.google.com/machine-learning/glossary;;Anthropic Docs: Glossary|https://platform.claude.com/docs/en/about-claude/glossary;;OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: tokens, context, agents, hallucination
+related: tokens, context, ai-translation, local-llm, agents, hallucination
 level: Başlangıç
 verified: 2026-12-02
 value: Göreve göre gruplanmış sade bir yapay zeka sözlüğü; RAG, ince ayar ve istem yazma arasında karar tablosu ve gerçek paraya mal olan jargon tuzakları listesi.

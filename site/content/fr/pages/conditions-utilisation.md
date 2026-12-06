@@ -23,7 +23,7 @@ Vous devez avoir l'âge de conclure un contrat valable là où vous vivez, ou ut
 
 Le Site fournit des informations pédagogiques générales sur les outils et les méthodes de travail liés à l'intelligence artificielle. Il ne constitue pas un conseil professionnel. En particulier, rien sur le Site ne constitue un conseil en investissement, financier, médical, juridique, fiscal, de sécurité ou tout autre conseil professionnel, et vous ne devez pas vous y fier comme tel. Consultez un professionnel qualifié avant de prendre des décisions dans ces domaines. Voir notre [Avertissement](/fr/avertissement/).
 
-Une partie du Contenu est rédigée avec l'aide de l'IA et relue par une personne, et la narration des vidéos est générée par IA. Les outils d'IA peuvent se tromper, et les outils comme les tarifs évoluent vite. Il vous appartient de vérifier les informations avant d'agir. Voir notre page [Contenu généré par IA](/fr/contenu-genere-par-ia/).
+Une partie du Contenu est rédigée avec l'aide de l'IA et vérifiée par l'IA et des tests automatisés, et la narration des vidéos est générée par IA. Les outils d'IA peuvent se tromper, et les outils comme les tarifs évoluent vite. Il vous appartient de vérifier les informations avant d'agir. Voir notre page [Contenu généré par IA](/fr/contenu-genere-par-ia/).
 
 ## 4. Propriété intellectuelle
 

@@ -21,7 +21,7 @@ AI Step Guide is the home of the **AI Step by Step** family of educational chann
 
 1. **Original content.** Guides and scripts are written for this project. We do not copy other creators' scripts or articles.
 2. **Sources and accuracy.** We explain concepts that are stable, and we say so when prices, limits or commands change often. We do not invent statistics, testimonials or case studies. When we cite news, we name the source and the date.
-3. **AI is part of our process, and we say so.** Drafts are prepared with AI assistance. A person reviews content before it is published. The narration in our videos is AI-generated, and our video descriptions disclose it.
+3. **AI is part of our process, and we say so.** Drafts are prepared with AI assistance and checked by a second AI and automated tests before publication; a person does not read every page first, but reads the reports and fixes what is reported. The narration in our videos is AI-generated, and our video descriptions disclose it.
 4. **Free first.** We try to build workflows around free tiers so that anyone can follow along.
 5. **Corrections.** If you find a mistake, tell us through the channels above and we will fix it and note the update date on the page.
 

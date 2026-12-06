@@ -11,7 +11,7 @@ Nous respectons les droits des créateurs et attendons des autres qu'ils fassent
 
 ## 1. Nos propres contenus
 
-Les articles, schémas, mises en page et vidéos d'AI Step Guide sont créés par ou pour {{operator}}, avec l'aide de l'IA et une relecture humaine (voir la page [Contenu généré par IA](/fr/contenu-genere-par-ia/)). Nous ne copions pas sciemment l'œuvre d'autrui. Lorsque nous citons ou montrons des éléments de tiers, comme un court extrait, un nom de produit ou une capture d'écran d'un outil, c'est à des fins de commentaire, de critique, de pédagogie ou d'identification, dans le cadre des exceptions prévues par le Code de la propriété intellectuelle (notamment l'article L. 122-5, par exemple pour les courtes citations), avec indication de la source lorsque c'est possible. Les marques appartiennent à leurs propriétaires.
+Les articles, schémas, mises en page et vidéos d'AI Step Guide sont créés par ou pour {{operator}}, avec l'aide de l'IA et des contrôles automatisés, une personne s'occupant des corrections (voir la page [Contenu généré par IA](/fr/contenu-genere-par-ia/)). Nous ne copions pas sciemment l'œuvre d'autrui. Lorsque nous citons ou montrons des éléments de tiers, comme un court extrait, un nom de produit ou une capture d'écran d'un outil, c'est à des fins de commentaire, de critique, de pédagogie ou d'identification, dans le cadre des exceptions prévues par le Code de la propriété intellectuelle (notamment l'article L. 122-5, par exemple pour les courtes citations), avec indication de la source lorsque c'est possible. Les marques appartiennent à leurs propriétaires.
 
 ## 2. Comment envoyer une notification de violation du droit d'auteur
 

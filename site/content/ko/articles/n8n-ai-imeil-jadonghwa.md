@@ -12,7 +12,7 @@ flow: 새 메일로 시작>분류>답장 초안>사람 승인>발송 및 기록
 glance: 적합한 곳=공용 받은편지함|핵심 규칙=모든 답장은 사람이 승인|도구=AI 모델을 붙인 n8n
 anchors: AI 이메일 자동화|n8n 이메일 자동화|AI 메일 자동 답장|n8n 이메일 워크플로
 sources: n8n Gmail node documentation|https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/;;Human-in-the-loop for AI tool calls (n8n docs)|https://docs.n8n.io/advanced-ai/human-in-the-loop-tools;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: automation, safety, n8n-tutorial-beginners, n8n-vs-zapier-make
+related: automation, safety, n8n-docker, n8n-tutorial-beginners, n8n-vs-zapier-make
 level: 중급
 verified: 2026-12-02
 format: troubleshooting

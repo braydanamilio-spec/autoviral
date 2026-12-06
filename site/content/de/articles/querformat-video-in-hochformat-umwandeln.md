@@ -11,7 +11,7 @@ flow: Bildausschnitt wählen>Clip schneiden>Neu einpassen>Untertitel ergänzen>A
 glance: Kosten=kostenlos|Übliche Ausgabe=1080 x 1920|Kompromiss=Zuschnitt behält etwa ein Drittel der Breite
 anchors: Querformat in Hochformat umwandeln|16:9 zu 9:16|Shorts aus langem Video erstellen|ffmpeg crop 9:16
 sources: YouTube-Hilfe: dreiminütige Shorts|https://support.google.com/youtube/answer/15424877;;YouTube-Hilfe: Einstieg in Shorts|https://support.google.com/youtube/answer/10059070;;TikTok Ads: Spezifikationen für In-Feed-Anzeigen im Auktionskauf|https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads;;Instagram Platform: IG User Media (Reels-Spezifikationen)|https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media;;FFmpeg-Filter: crop, scale, pad, overlay, boxblur|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: Streamcopy|https://ffmpeg.org/ffmpeg.html
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, audio-loudness
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, srt-subtitles, audio-loudness
 level: Einsteiger
 value: Eine Entscheidungstabelle für Zuschnitt, Unschärfe oder Layout, getestete FFmpeg-Befehle und ein Skript nur mit Standardbibliothek, das das Zuschnittfenster berechnet und den Bildverlust angibt.
 format: decision-tree

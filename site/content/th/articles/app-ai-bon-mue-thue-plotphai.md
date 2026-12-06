@@ -11,7 +11,7 @@ flow: ตรวจผู้เผยแพร่>อ่านหมายเห�
 glance: สิทธิ์=เฉพาะเมื่อฟีเจอร์ต้องใช้|ภาพหน้าจอ=ครอปก่อน|ถอนการติดตั้ง=ไม่ได้ยกเลิกการสมัครบน Google Play
 anchors: แอป AI บนมือถือ|แอป AI บนมือถือปลอดภัยไหม|สิทธิ์ของแอป AI|แอป AI ปลอม
 sources: Google Play Help: change app permissions on Android|https://support.google.com/googleplay/answer/9431959;;Google Play Help: Data safety section|https://support.google.com/googleplay/answer/11416267;;Apple: control access to information in apps|https://support.apple.com/guide/iphone/control-access-to-information-in-apps-iph251e92810/ios;;Apple: control access to hardware features|https://support.apple.com/guide/iphone/control-access-to-hardware-features-iph168c4bbd5/ios;;Gemini Apps Privacy Hub|https://support.google.com/gemini/answer/13594961;;OpenAI Help: ChatGPT mobile app FAQ|https://help.openai.com/en/articles/7885016-chatgpt-ios-app-faq;;Google Play Help: cancel a subscription|https://support.google.com/googleplay/answer/7018481
-related: safety, is-chatgpt-safe, ai-privacy-checklist, voice-clone-scams
+related: safety, is-chatgpt-safe, get-api-key, ai-privacy-checklist, voice-clone-scams
 level: ผู้เริ่มต้น
 value: กิจวัตรเฉพาะสำหรับมือถือที่จับคู่ฟีเจอร์ AI แต่ละอย่างกับสิทธิ์ที่ต้องใช้ พร้อมการตรวจก่อนติดตั้ง ระหว่างใช้ และเมื่อเลิกใช้
 format: checklist

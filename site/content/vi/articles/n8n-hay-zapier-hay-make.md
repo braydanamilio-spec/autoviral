@@ -12,7 +12,7 @@ flow: Chọn một việc lặp lại>Dựng trên 3 nền tảng>So sánh cách
 glance: Dễ nhất cho người mới=Zapier|Linh hoạt, tự lưu trữ=n8n|Trực quan, nhiều nhánh=Make
 anchors: n8n hay Zapier hay Make|n8n vs Zapier|so sánh n8n Zapier Make|chọn công cụ tự động hóa
 sources: n8n Docs|https://docs.n8n.io/;;n8n Docs: Sustainable Use License|https://docs.n8n.io/n8n-community-license/sustainable-use-license;;Zapier: Pricing và cách tính task|https://zapier.com/pricing;;Make Help Center: Credits|https://help.make.com/credits
-related: automation, free-workflow, n8n-tutorial-beginners, best-free-ai-tools
+related: automation, free-workflow, ai-changelog-2026-12, n8n-docker, n8n-tutorial-beginners, best-free-ai-tools
 value: A stated-assumption task/credit cost estimate for the same three-step workflow on all three platforms, a reusable platform-neutral workflow spec, and a failure-mode list (duplicate runs, retries) with a rule for when not to automate.
 level: Người mới
 verified: 2026-12-02

@@ -11,7 +11,7 @@ flow: Descrivi il formato>Elenca gli esempi>Chiedi uno schema>Esegui i test>Cron
 glance: Chiedi con=esempi da accettare e da rifiutare|Controlla con=re.fullmatch|Attento a=backtracking lento
 anchors: scrivere regex con l'IA|generatore di regex IA|testare una regex|regex da un prompt
 sources: Documentazione Python: modulo re|https://docs.python.org/3/library/re.html;;OWASP: Regular expression Denial of Service|https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS;;Claude: buone pratiche di prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: prompts, prompt-engineering-guide, llm-eval, hallucination
+related: prompts, prompt-engineering-guide, vibe-coding-checklist, llm-eval, hallucination
 level: Principiante
 value: Un banco di prova eseguibile con la sola libreria standard che mostra una regex plausibile che accetta due input da rifiutare, più un test con timeout che intercetta uno schema fuori controllo.
 format: mini-project

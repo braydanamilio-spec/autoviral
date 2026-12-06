@@ -11,7 +11,7 @@ flow: เลือกการจัดกรอบ>ตัดคลิป>จั
 glance: ค่าใช้จ่าย=ฟรี|ขนาดผลลัพธ์ทั่วไป=1080 x 1920|สิ่งที่ต้องแลก=การครอปเหลือความกว้างราวหนึ่งในสาม
 anchors: วิดีโอแนวนอนเป็นแนวตั้ง|16:9 เป็น 9:16|ทำ Shorts จากวิดีโอยาว|ffmpeg crop 9:16
 sources: YouTube Help: three-minute Shorts|https://support.google.com/youtube/answer/15424877;;YouTube Help: get started with Shorts|https://support.google.com/youtube/answer/10059070;;TikTok Ads: auction in-feed ad specifications|https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads;;Instagram Platform: IG User Media (Reels specifications)|https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media;;FFmpeg filters: crop, scale, pad, overlay, boxblur|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, audio-loudness
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, srt-subtitles, audio-loudness
 level: ผู้เริ่มต้น
 value: ตารางตัดสินใจระหว่างครอป เบลอ หรือจัดเลย์เอาต์ คำสั่ง FFmpeg ที่ทดสอบแล้ว และสคริปต์ stdlib ที่คำนวณกรอบครอปพร้อมบอกว่าเสียภาพไปเท่าไร
 format: decision-tree

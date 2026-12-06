@@ -10,7 +10,7 @@ flow: คัดลอกไฟล์ดิบ>สุ่มตัวอย่า�
 glance: AI ทำ=เสนอกฎ|Python ทำ=ใช้กฎแบบเดิมทุกครั้ง|ห้ามเด็ดขาด=ลบหรือเดาเงียบๆ
 anchors: ทำความสะอาดไฟล์ CSV|ทำความสะอาด CSV ด้วย Python|AI ทำความสะอาดข้อมูล|สคริปต์ทำความสะอาด CSV
 sources: Python: csv module|https://docs.python.org/3/library/csv.html;;RFC 4180: CSV format|https://www.rfc-editor.org/rfc/rfc4180;;Python: utf-8-sig codec|https://docs.python.org/3/library/codecs.html#module-encodings.utf_8_sig;;OWASP: CSV injection|https://community.owasp.org/attacks/CSV_Injection;;Python: unicodedata|https://docs.python.org/3/library/unicodedata.html
-related: ai-for-excel, structured-output, prompts, safety
+related: ai-for-excel, structured-output, faq-chatbot, prompts, safety
 level: ระดับกลาง
 value: ตัวทำความสะอาดจากไลบรารีมาตรฐานที่ทดสอบแล้ว มีกฎวันที่และจุดทศนิยมชัดเจน รายงานแถวที่ถูกปฏิเสธ การกระทบยอดเรคคอร์ด และการป้องกันสูตรในสเปรดชีต
 format: mini-project

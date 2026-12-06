@@ -11,7 +11,7 @@ flow: Escolha o enquadramento>Corte o trecho>Reenquadre>Adicione legendas>Assist
 glance: Custo=grátis|Saída comum=1080 x 1920|Contrapartida=o recorte mantém cerca de um terço da largura
 anchors: vídeo horizontal para vertical|16:9 para 9:16|fazer Shorts de vídeo longo|ffmpeg recortar 9:16
 sources: Ajuda do YouTube: Shorts de três minutos|https://support.google.com/youtube/answer/15424877;;Ajuda do YouTube: primeiros passos com Shorts|https://support.google.com/youtube/answer/10059070;;TikTok Ads: especificações de anúncios in-feed de leilão|https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads;;Instagram Platform: IG User Media (especificações de Reels)|https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media;;Filtros do FFmpeg: crop, scale, pad, overlay, boxblur|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy (cópia de fluxos)|https://ffmpeg.org/ffmpeg.html
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, audio-loudness
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, srt-subtitles, audio-loudness
 level: Iniciante
 value: Uma tabela de decisão entre recorte, desfoque ou novo layout, comandos do FFmpeg testados e um script com a biblioteca padrão que calcula a janela de recorte e quanto da imagem se perde.
 format: decision-tree

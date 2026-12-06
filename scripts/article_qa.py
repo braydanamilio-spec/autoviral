@@ -145,13 +145,64 @@ def check_links(arts):
     return ["dead link %s (%s) in %s" % (u, why, ", ".join(where[u][:3])) for u, s, why in res if s == "dead"]
 
 
+CJK_NORM = {"ja": 0.55, "ko": 0.55}   # same text is ~0.55x the characters of English in these scripts; others compared 1:1
+KNOWN = os.path.join(R, "config", "parity_known.txt")   # grandfathered code/table count differences: "<lang>/<id>", one per line
+
+
+def check_parity():
+    """Translations vs the en article of the same id: length ratio (< 0.75 of the language norm = warning: probably cut), and the number of
+    code blocks and tables must match (error unless listed in config/parity_known.txt). Report-only for the ratio."""
+    import glob
+    def load(lang):
+        M = {}
+        for f in glob.glob(os.path.join(R, "site", "content", lang, "articles", "*.md")):
+            parts = open(f, encoding="utf-8").read().split("---", 2)
+            if len(parts) < 3: continue
+            m = re.search(r"^id:\s*(\S+)", parts[1], re.M)
+            if m and not re.search(r"^publish_at:\s*2099", parts[1], re.M):
+                b = parts[2]
+                M[m.group(1)] = dict(w=len(re.findall(r"\w+", b)), c=len(re.sub(r"\s", "", b)), code=len(re.findall(r"^```", b, re.M)) // 2, tab=len(re.findall(r"^\|[ :\-|]+\|\s*$", b, re.M)))
+        return M
+    known = set(l.strip() for l in open(KNOWN, encoding="utf-8") if l.strip() and not l.startswith("#")) if os.path.exists(KNOWN) else set()
+    en, bad, short = load("en"), [], []
+    for lang in sorted(os.listdir(os.path.join(R, "site", "content"))):
+        if lang == "en" or not os.path.isdir(os.path.join(R, "site", "content", lang, "articles")): continue
+        for i, m in load(lang).items():
+            e = en.get(i)
+            if not e: continue
+            k = "c" if lang in CJK_NORM else "w"
+            r = m[k] / max(1, e[k]) / CJK_NORM.get(lang, 1.0)
+            if r < 0.75: short.append("%s/%s ratio %.2f" % (lang, i, r))
+            for what in ("code", "tab"):
+                if m[what] != e[what] and "%s/%s" % (lang, i) not in known:
+                    bad.append("%s/%s: %s %s differs from en (%d vs %d)" % (lang, i, "code blocks" if what == "code" else "tables", "count", m[what], e[what]))
+    # hreflang groups: translations of one id should go live within a week of each other (a one-sided pair is a weak signal); warning only
+    pubs = {}
+    for f in glob.glob(os.path.join(R, "site", "content", "*", "articles", "*.md")):
+        fm = open(f, encoding="utf-8").read().split("---", 2)[1]
+        i = re.search(r"^id:\s*(\S+)", fm, re.M); d = re.search(r"^publish_at:\s*(\d{4}-\d\d-\d\d)", fm, re.M) or re.search(r"^date:\s*(\d{4}-\d\d-\d\d)", fm, re.M)
+        if i and d and not d.group(1).startswith("2099"): pubs.setdefault(i.group(1), []).append(d.group(1))
+    import datetime as _dt
+    spread = {i: (_dt.date.fromisoformat(max(v)) - _dt.date.fromisoformat(min(v))).days for i, v in pubs.items() if len(v) > 1}
+    wide = sorted(((n, i) for i, n in spread.items() if n > 7), reverse=True)
+    for n, i in wide[:20]: print("::warning title=hreflang-group-spread::%s goes live over %d days across languages" % (i, n))
+    print("parity: %d ids have translations more than 7 days apart (warning only; proposal in docs/GROWTH-PLAN.md)" % len(wide))
+    for s in short: print("::warning title=translation-shorter-than-en::" + s)
+    print("parity: %d translations clearly shorter than en (warning only)" % len(short))
+    return bad
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("cmd", choices=["code", "html", "links"])
+    p.add_argument("cmd", choices=["code", "html", "links", "parity"])
     p.add_argument("root", nargs="?", default=os.path.join(R, "site", "public"))
     p.add_argument("--only", default="")
     p.add_argument("--no-run", action="store_true")
     o = p.parse_args()
+    if o.cmd == "parity":
+        bad = check_parity()
+        for b in bad: print("::error title=article-qa::" + b)
+        print("article-qa parity: %d problem(s)" % len(bad)); sys.exit(1 if bad else 0)
     drafts = [dict(a, key="draft:" + a["key"]) for a in G.load_drafts()] if o.cmd != "html" else []
     arts = [a for a in G.load() + drafts if o.only in a["key"]]
     bad = (check_code(arts, not o.no_run) + check_quiz(arts)) if o.cmd == "code" else check_html(arts, o.root) if o.cmd == "html" else check_links(arts)

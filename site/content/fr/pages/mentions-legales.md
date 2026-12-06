@@ -48,7 +48,7 @@ Ces plateformes sont exploitées par des tiers et ont leurs propres conditions e
 ## 6. Ligne éditoriale en bref
 
 - **Objectif :** nous expliquons les outils d'IA aux débutants et aux praticiens, en étapes claires.
-- **Méthode :** les contenus sont rédigés avec l'aide de l'IA et relus par une personne avant publication (voir la page [Contenu généré par IA](/fr/contenu-genere-par-ia/)).
+- **Méthode :** les contenus sont rédigés avec l'aide de l'IA et vérifiés par une seconde IA et des tests automatisés avant publication ; une personne lit les rapports et s'occupe des corrections (voir la page [Contenu généré par IA](/fr/contenu-genere-par-ia/)).
 - **Indépendance :** nous ne vendons pas de notes. Toute relation commerciale est signalée (voir la [Déclaration d'affiliation et de revenus](/fr/liens-affilies/)).
 - **Exactitude :** nous vérifions les fonctionnalités et les limites lors de la rédaction, mais les outils évoluent ; voir l'[Avertissement](/fr/avertissement/).
 - **Pas de conseil :** nous ne donnons pas de conseils en investissement, médicaux, juridiques ou de sécurité.

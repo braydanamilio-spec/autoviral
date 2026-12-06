@@ -12,7 +12,7 @@ flow: Dengar istilah>Cari kelompoknya>Baca arti sederhana>Coba sekali>Pakai lagi
 glance: Istilah dibahas=Sekitar 30 kata inti|Dikelompokkan menurut=Apa yang sedang Anda lakukan|Cocok untuk=Pemula dan peserta rapat
 anchors: glosarium AI|istilah AI dijelaskan|jargon AI|istilah AI untuk pemula
 sources: Google Machine Learning Glossary|https://developers.google.com/machine-learning/glossary;;Anthropic Docs: Glossary|https://platform.claude.com/docs/en/about-claude/glossary;;OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: tokens, context, agents, hallucination
+related: tokens, context, ai-translation, local-llm, agents, hallucination
 level: Pemula
 verified: 2026-12-02
 value: Glosarium AI berbahasa sederhana yang dikelompokkan menurut tugas, ditambah tabel keputusan RAG vs fine-tuning vs prompting dan daftar jebakan jargon yang bisa menguras uang.

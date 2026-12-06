@@ -12,7 +12,7 @@ flow: Gom thành tích thật>Dán mô tả công việc>Nhờ AI viết lại>K
 glance: Mục tiêu=CV rõ ràng, trung thực|AI làm tốt=Viết lại, sắp xếp, rút gọn|Bạn phải làm=Kiểm chứng mọi con số
 anchors: AI viết CV xin việc|viết CV bằng AI|dùng AI viết CV|CV xin việc bằng AI
 sources: OpenAI Help: Data controls in ChatGPT|https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt;;NCSC: ChatGPT và các mô hình ngôn ngữ lớn, rủi ro là gì|https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk;;Claude Docs: Reduce hallucinations|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
-related: prompts, hallucination, prompt-engineering-guide, best-free-ai-tools
+related: prompts, hallucination, ai-interview-practice, prompt-engineering-guide, best-free-ai-tools
 value: A copy-paste CV-editing prompt that forces line-by-line source tracing to your own notes, plus a list of the specific ways AI quietly inflates a CV and a rule for when not to use AI at all.
 level: Người mới
 verified: 2026-12-02

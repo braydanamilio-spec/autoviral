@@ -12,7 +12,7 @@ flow: Get consent>Capture the transcript>Summarise with a template>Check the det
 glance: Output=Decisions, owners, deadlines|Key step=Ask consent first|Always=Verify before sending
 anchors: AI meeting notes|AI note taking|meeting summaries|AI meeting summary|automatic meeting notes
 sources: Google Meet Help: take notes with Gemini|https://support.google.com/meet/answer/14754931;;OpenAI prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: safety, prompts, best-free-ai-tools, ai-tools-for-students
+related: safety, prompts, prompt-templates-for-work, best-free-ai-tools, ai-tools-for-students
 level: Beginner
 value: A JSON note template that forces an evidence quote per decision and action, so meeting summaries can be verified and piped into task tools.
 format: teardown

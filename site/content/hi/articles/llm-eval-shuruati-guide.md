@@ -11,7 +11,7 @@ flow: सवाल चुनें>मापदंड लिखें>जवा�
 glance: शुरुआती सेट=12 केस|तुलना=केस-दर-केस, पुराना बनाम नया|रोकें जब=कोई गंभीर केस टूटे
 anchors: शुरुआती के लिए LLM eval|प्रॉम्प्ट का मूल्यांकन कैसे करें|प्रॉम्प्ट रिग्रेशन टेस्टिंग|दो प्रॉम्प्ट की तुलना
 sources: Claude: define success criteria and build evaluations|https://platform.claude.com/docs/en/test-and-evaluate/develop-tests;;OpenAI: evaluation best practices|https://developers.openai.com/api/docs/guides/evaluation-best-practices;;NIST Handbook: confidence intervals for a proportion|https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
-related: prompts, prompt-engineering-guide, system-prompts, choosing-an-ai-model
+related: prompts, prompt-engineering-guide, ai-regex, system-prompts, choosing-an-ai-model
 level: शुरुआती
 value: नमूना डेटा पर चलने वाला Python grader, जो ज़्यादा स्कोर वाले ऐसे संस्करण को दिखाता है जिसे फिर भी रोकना ज़रूरी है, साथ में गणना किया गया confidence interval और sign test।
 format: mini-project-walkthrough

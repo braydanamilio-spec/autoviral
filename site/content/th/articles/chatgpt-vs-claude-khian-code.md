@@ -12,7 +12,7 @@ flow: อธิบายบั๊ก>ให้บริบทเดียวก�
 glance: คำตัดสิน=ไม่มีผู้ชนะสากล|บททดสอบที่ดีที่สุด=โค้ดของคุณเอง|ทำเสมอ=รันเทสต์
 anchors: ChatGPT vs Claude เขียนโค้ด|ChatGPT vs Claude|ผู้ช่วยเขียนโค้ด AI|AI ช่วยเขียนโค้ด|เครื่องมือช่วยเขียนโปรแกรม
 sources: Claude Code overview|https://code.claude.com/docs/en/overview;;OpenAI Codex documentation|https://learn.chatgpt.com/docs;;ChatGPT pricing page|https://chatgpt.com/pricing;;Claude pricing page|https://claude.com/pricing
-related: compare, claude-code, agents, prompt-engineering-guide
+related: compare, claude-code, vibe-coding-checklist, agents, prompt-engineering-guide
 level: ระดับกลาง
 value: คู่มือทำซ้ำได้แบบหนึ่ง branch ต่อหนึ่งผู้ช่วย พร้อมเทสต์ยอมรับที่เขียนล่วงหน้าและใบให้คะแนน แทนคำตัดสินจากความรู้สึก
 format: story-case

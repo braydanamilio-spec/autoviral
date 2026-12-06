@@ -11,7 +11,7 @@ flow: Найти источник>Прочитать происхождение>
 glance: Лучший первый шаг=найти источник|Отсутствие находки доказывает=очень мало|Не уверены=не пересылайте
 anchors: как понять, что изображение создано ИИ|распознать ИИ-картинки|это фото сделано ИИ|проверить Content Credentials
 sources: C2PA: пояснительный документ|https://spec.c2pa.org/specifications/specifications/2.2/explainer/Explainer.html;;C2PA: вопросы и ответы|https://c2pa.org/faqs/;;Google: проверка ИИ-контента в Gemini|https://support.google.com/gemini/answer/16722517;;IPTC: руководство по метаданным фотографий|https://www.iptc.org/std/photometadata/documentation/userguide/;;FBI IC3: генеративный ИИ и мошенничество|https://www.ic3.gov/PSA/2024/PSA241203
-related: safety, hallucination, free-ai-image-generators, ai-privacy-checklist, voice-clone-scams
+related: safety, hallucination, ai-crawlers, free-ai-image-generators, ai-privacy-checklist, voice-clone-scams
 level: Начинающий
 value: Таблица «находка и отсутствие находки» для каждой проверки и офлайн-скрипт, ищущий маркеры происхождения, с чётко обозначенными ограничениями.
 format: checklist

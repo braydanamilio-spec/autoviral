@@ -11,7 +11,7 @@ flow: Pick questions>Write criteria>Record answers>Grade with code>Inspect break
 glance: Starter set=12 cases|Compare=case by case, old vs new|Block when=a critical case breaks
 anchors: LLM eval for beginners|how to evaluate a prompt|prompt regression testing|compare two prompts
 sources: Claude: define success criteria and build evaluations|https://platform.claude.com/docs/en/test-and-evaluate/develop-tests;;OpenAI: evaluation best practices|https://developers.openai.com/api/docs/guides/evaluation-best-practices;;NIST Handbook: confidence intervals for a proportion|https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
-related: prompts, prompt-engineering-guide, system-prompts, choosing-an-ai-model
+related: prompts, prompt-engineering-guide, ai-regex, system-prompts, choosing-an-ai-model
 level: Beginner
 value: A runnable Python grader on sample data showing a higher-scoring version that must still be blocked, with a computed confidence interval and sign test.
 format: mini-project-walkthrough

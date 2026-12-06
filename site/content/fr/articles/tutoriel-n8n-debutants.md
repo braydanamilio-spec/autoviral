@@ -12,7 +12,7 @@ flow: Déclencheur>Récupérer les données>Transformer>Envoyer>Tester puis publ
 glance: Idée clé=un workflow est une chaîne de nœuds|Départ=un déclencheur (horaire, formulaire, message)|Réflexe=tester chaque nœud avant de publier
 anchors: tutoriel n8n|n8n pour débutants|workflow n8n|automatiser avec n8n|premier workflow n8n
 sources: Documentation n8n : premiers pas|https://docs.n8n.io/build-your-first-workflow;;Documentation n8n : les workflows|https://docs.n8n.io/build/understand-workflows;;Documentation n8n : hébergement|https://docs.n8n.io/deploy/host-n8n;;CNIL : déployer une IA générative|https://cnil.fr/fr/comment-deployer-une-ia-generative-la-cnil-apporte-de-premieres-precisions
-related: agents, safety, mcp, free-workflow
+related: agents, safety, automate-email-with-n8n, mcp, free-workflow
 level: Débutant
 format: mini-project
 opening: myth

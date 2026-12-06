@@ -12,7 +12,7 @@ flow: วางแผนสัปดาห์>สรุปโน้ต>ทดส
 glance: ใช้ได้ดีที่สุด=อธิบาย ทดสอบ จัดระเบียบ|ห้ามเด็ดขาด=ให้คนอื่นคิดแทน|ตรวจสอบ=กฎ AI ของโรงเรียน
 anchors: เครื่องมือ AI สำหรับนักเรียน|AI ช่วยเรียน|อ่านหนังสือกับ AI|AI สำหรับการเรียน|AI เตรียมสอบ
 sources: UNESCO guidance on generative AI in education|https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research;;NotebookLM Help|https://support.google.com/notebooklm/answer/16164461;;OpenAI prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;Claude pricing page|https://claude.com/pricing
-related: hallucination, prompts, safety, best-free-ai-tools
+related: hallucination, prompts, ai-flashcards, safety, best-free-ai-tools
 level: ผู้เริ่มต้น
 value: ตารางตัดสินใจเขียว/เหลือง/แดง บันทึกการใช้ AI พร้อมประโยคเปิดเผยการใช้งาน และรูปแบบความผิดพลาดของนิสัยการเรียนที่ช่วยไม่ให้ AI คิดแทน
 verified: 2026-12-02

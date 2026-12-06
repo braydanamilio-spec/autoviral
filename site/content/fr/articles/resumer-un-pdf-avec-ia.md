@@ -12,7 +12,7 @@ flow: Préparer le fichier>Demander une structure>Exiger des citations>Contrôle
 glance: Idéal pour=Les longs rapports et articles|Règle clé=Citer et vérifier|Attention=Détails manquants ou inventés
 anchors: résumer un PDF avec l'IA|IA pour résumer un PDF|résumé de document par IA|résumer un long rapport avec l'IA
 sources: Limites d'importation de fichiers dans Gemini|https://support.google.com/gemini/answer/14903178;;Découvrir Gemini Notebook (anciennement NotebookLM)|https://support.google.com/notebooklm/answer/16164461;;Cadre de gestion des risques liés à l'IA du NIST|https://www.nist.gov/itl/ai-risk-management-framework;;Aide des applications Gemini|https://support.google.com/gemini/answer/13275745
-related: context, hallucination, notebooklm-guide, ai-for-research-papers
+related: context, hallucination, ai-email-writer, notebooklm-guide, ai-for-research-papers
 level: Débutant
 verified: 2026-12-02
 value: Un prompt de résumé qui cite puis vérifie, un petit script qui contrôle mécaniquement chaque citation de l'IA dans le texte de ton PDF et une estimation du temps de vérification avec ses hypothèses.

@@ -10,7 +10,7 @@ flow: कच्ची फ़ाइल की कॉपी>सुरक्षि�
 glance: AI का काम=नियम सुझाना|Python का काम=हर बार एक ही तरह लागू करना|कभी नहीं=चुपचाप हटाना या अंदाज़ा लगाना
 anchors: बिखरी CSV साफ़ करें|Python से CSV सफ़ाई|AI डेटा क्लीनिंग|CSV क्लीनिंग स्क्रिप्ट
 sources: Python: csv module|https://docs.python.org/3/library/csv.html;;RFC 4180: CSV format|https://www.rfc-editor.org/rfc/rfc4180;;Python: utf-8-sig codec|https://docs.python.org/3/library/codecs.html#module-encodings.utf_8_sig;;OWASP: CSV injection|https://community.owasp.org/attacks/CSV_Injection;;Python: unicodedata|https://docs.python.org/3/library/unicodedata.html
-related: ai-for-excel, structured-output, prompts, safety
+related: ai-for-excel, structured-output, faq-chatbot, prompts, safety
 level: मध्यम
 value: जाँचा हुआ stdlib क्लीनर, जिसमें तारीख़ और दशमलव के स्पष्ट नियम, अस्वीकृत पंक्तियों की रिपोर्ट, रिकॉर्ड का मिलान और spreadsheet फ़ॉर्मूला से सुरक्षा है।
 format: mini-project

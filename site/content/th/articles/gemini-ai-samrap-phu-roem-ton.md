@@ -12,7 +12,7 @@ flow: ลงชื่อเข้าใช้>ลองงานประจำ�
 glance: เหมาะกับ=งานเขียนทั่วไปและแอปของ Google|ต้องมี=บัญชี Google|ระวัง=ตรวจข้อเท็จจริงและข้อจำกัด
 anchors: คู่มือ Gemini AI สำหรับมือใหม่|วิธีใช้ Gemini AI|Google Gemini สำหรับผู้เริ่มต้น|Gemini สำหรับมือใหม่
 sources: Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;Use Gems in Gemini Apps|https://support.google.com/gemini/answer/15146780;;File upload limits in Gemini Apps|https://support.google.com/gemini/answer/14903178;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: compare, context, best-free-ai-tools, chatgpt-vs-claude-coding
+related: compare, context, markdown-for-ai, best-free-ai-tools, chatgpt-vs-claude-coding
 level: ผู้เริ่มต้น
 verified: 2026-12-02
 value: แผนที่ข้อจำกัดของบัญชีฟรี Gemini และการเปลี่ยน Gems เป็น skills แบบภาษาง่าย พร้อมพรอมต์ถามจากไฟล์ที่คัดลอกได้ และกิจวัตรตรวจก่อนเชื่อสำหรับตัวเลขและคำอ้าง

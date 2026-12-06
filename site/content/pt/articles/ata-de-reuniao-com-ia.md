@@ -12,7 +12,7 @@ flow: Peça consentimento>Capture a transcrição>Resuma com um modelo>Confira o
 glance: Saída=Decisões, responsáveis, prazos|Passo-chave=Pedir consentimento antes|Sempre=Verificar antes de enviar
 anchors: ata de reunião com IA|anotações com IA|resumo de reunião|resumo de reunião com IA|notas automáticas de reunião
 sources: Ajuda do Google Meet: anotações com o Gemini|https://support.google.com/meet/answer/14754931;;Guia de engenharia de prompt da OpenAI|https://developers.openai.com/api/docs/guides/prompt-engineering;;Boas práticas de prompt da Anthropic|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: safety, prompts, best-free-ai-tools, ai-tools-for-students
+related: safety, prompts, prompt-templates-for-work, best-free-ai-tools, ai-tools-for-students
 level: Beginner
 value: Um modelo JSON que exige uma citação de evidência por decisão e tarefa, para que os resumos possam ser verificados e enviados a ferramentas de tarefas.
 format: teardown

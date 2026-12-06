@@ -11,7 +11,7 @@ flow: CC-Taste finden>Sprache wählen>Anderes Video testen>Studio prüfen>Veröf
 glance: Keine CC-Taste=meist hat das Video keine Untertitel|Lösung für Zuschauer=Sprache und Einstellungen|Lösung für Uploader=Seite „Untertitel“ in Studio
 anchors: YouTube Untertitel werden nicht angezeigt|YouTube Untertitel funktionieren nicht|YouTube CC-Taste fehlt|automatische Untertitel erscheinen nicht
 sources: YouTube Help: use automatic captioning|https://support.google.com/youtube/answer/6373554;;YouTube Help: manage caption settings|https://support.google.com/youtube/answer/100078;;YouTube Help: captions on TV and game consoles|https://support.google.com/youtube/answer/15921047;;YouTube Help: add subtitles and captions|https://support.google.com/youtube/answer/2734796;;YouTube Help: edit or remove captions|https://support.google.com/youtube/answer/2734705;;YouTube Help: supported subtitle files|https://support.google.com/youtube/answer/2734698
-related: srt-subtitles, ai-for-youtube-creators, transcribe-audio, denoise-audio
+related: srt-subtitles, ai-for-youtube-creators, schedule-scripts, transcribe-audio, denoise-audio
 level: Einsteiger
 value: Eine getrennte Diagnose für Zuschauer und Uploader, die beim Verhalten der CC-Taste beginnt, mit eigenen Prüfungen für Handy, Computer, Fernseher und YouTube Studio.
 format: decision-tree

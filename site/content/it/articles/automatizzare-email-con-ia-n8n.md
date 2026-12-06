@@ -12,7 +12,7 @@ flow: Attivazione a nuova email>Classifica>Abbozza risposta>Un umano approva>Inv
 glance: Ideale per=Caselle condivise|Regola base=Una persona approva ogni risposta|Strumento=n8n con un modello IA
 anchors: automatizzare le email con l'IA|automatizzare le email con n8n|automazione email IA|flusso email n8n
 sources: n8n Gmail node documentation|https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/;;Human-in-the-loop for AI tool calls (n8n docs)|https://docs.n8n.io/advanced-ai/human-in-the-loop-tools;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: automation, safety, n8n-tutorial-beginners, n8n-vs-zapier-make
+related: automation, safety, n8n-docker, n8n-tutorial-beginners, n8n-vs-zapier-make
 level: Intermedio
 verified: 2026-12-02
 format: troubleshooting

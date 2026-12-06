@@ -10,7 +10,7 @@ flow: Install Ollama>Pull a model>Turn cloud off>Disconnect and test>Call the lo
 glance: Local address=127.0.0.1:11434|Needs internet=for downloads|Check memory=ollama ps
 anchors: run AI offline|local LLM|Ollama|run AI model on your computer
 sources: Ollama quickstart|https://docs.ollama.com/quickstart;;Ollama FAQ|https://docs.ollama.com/faq;;Ollama CLI reference|https://docs.ollama.com/cli;;Ollama API: generate|https://docs.ollama.com/api/generate;;Ollama API: list models|https://docs.ollama.com/api/tags;;Ollama API: authentication|https://docs.ollama.com/api/authentication;;Ollama: context length|https://docs.ollama.com/context-length;;Ollama on GitHub|https://github.com/ollama/ollama
-related: llm-explained, choosing-an-ai-model, context, safety
+related: llm-explained, choosing-an-ai-model, ai-glossary, context, safety
 level: Beginner
 value: A stdlib Python client that refuses remote models and measures speed, plus a memory estimate and an offline proof test.
 format: mini-project

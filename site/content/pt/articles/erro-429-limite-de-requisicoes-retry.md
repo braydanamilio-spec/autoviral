@@ -10,7 +10,7 @@ flow: Leia status e corpo>Dá para repetir?>Use Retry-After>Senão, backoff com 
 glance: Primeira escolha=obedecer ao Retry-After|Alternativa=backoff exponencial com jitter|Nunca repetir=erros de gasto ou cota
 anchors: erro 429 rate limit|429 Too Many Requests em API|backoff exponencial em Python|retry em API de LLM
 sources: Claude: limites de uso|https://platform.claude.com/docs/en/api/rate-limits;;Claude: erros e novas tentativas|https://platform.claude.com/docs/en/api/errors;;OpenAI: limites de uso|https://developers.openai.com/api/docs/guides/rate-limits;;Gemini API: limites de uso|https://aistudio.google.com/docs/rate-limits;;RFC 6585: status 429|https://www.rfc-editor.org/rfc/rfc6585#section-4;;RFC 9110: Retry-After|https://www.rfc-editor.org/rfc/rfc9110.html;;Python: urllib.error|https://docs.python.org/3/library/urllib.error.html
-related: function-calling, caching, tokens, agent-cost
+related: function-calling, caching, llm-tokens-per-second, agent-skills, tokens, agent-cost
 level: Intermediate
 value: Uma função de retry testada com leitura de Retry-After, jitter, orçamento de tempo e detecção de limite de gasto, além de uma tabela que separa os tipos de 429.
 format: decision-tree

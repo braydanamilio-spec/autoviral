@@ -12,7 +12,7 @@ flow: Jelaskan bug>Beri konteks yang sama>Bandingkan perbaikan>Jalankan tes>Pili
 glance: Putusan=Tidak ada pemenang mutlak|Uji terbaik=Kodemu sendiri|Selalu=Jalankan tes
 anchors: ChatGPT vs Claude untuk coding|ChatGPT vs Claude|asisten coding AI|AI untuk coding|asisten pemrograman
 sources: Claude Code overview|https://code.claude.com/docs/en/overview;;OpenAI Codex documentation|https://learn.chatgpt.com/docs;;ChatGPT pricing page|https://chatgpt.com/pricing;;Claude pricing page|https://claude.com/pricing
-related: compare, claude-code, agents, prompt-engineering-guide
+related: compare, claude-code, vibe-coding-checklist, agents, prompt-engineering-guide
 level: Menengah
 value: Runbook yang bisa diulang dengan satu branch per asisten, tes penerimaan yang ditulis lebih dulu, dan lembar skor, menggantikan putusan berdasarkan perasaan.
 format: story-case

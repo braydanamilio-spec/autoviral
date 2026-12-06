@@ -22,7 +22,7 @@ AI Step Guide est le site de la famille de chaînes pédagogiques **AI Step by S
 
 1. **Un contenu original.** Les guides et les scripts sont écrits pour ce projet. Nous ne copions ni les scripts ni les articles d'autres créateurs.
 2. **Des sources et de l'exactitude.** Nous expliquons des concepts stables, et nous le disons quand les prix, les limites ou les commandes changent souvent. Nous n'inventons ni statistiques, ni témoignages, ni études de cas. Quand nous citons l'actualité, nous nommons la source et la date.
-3. **L'IA fait partie de notre méthode, et nous le disons.** Les brouillons sont préparés avec l'aide de l'IA. Une personne relit le contenu avant publication. La narration de nos vidéos est générée par IA, et les descriptions de nos vidéos l'indiquent.
+3. **L'IA fait partie de notre méthode, et nous le disons.** Les brouillons sont préparés avec l'aide de l'IA et vérifiés avant publication par une seconde IA et des tests automatisés ; une personne ne relit pas chaque page au préalable, mais lit les rapports et corrige ce qui est signalé. La narration de nos vidéos est générée par IA, et les descriptions de nos vidéos l'indiquent.
 4. **Le gratuit d'abord.** Nous essayons de bâtir nos workflows autour des offres gratuites pour que tout le monde puisse suivre.
 5. **Corrections.** Si tu repères une erreur, dis-le-nous via les chaînes ci-dessus : nous la corrigerons et indiquerons la date de mise à jour sur la page.
 

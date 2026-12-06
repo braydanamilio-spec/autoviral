@@ -10,7 +10,7 @@ flow: 원본 파일 복사>안전하게 표본 뽑기>AI가 규칙 제안>파이
 glance: AI의 일=규칙 제안|파이썬의 일=매번 똑같이 적용|절대 금지=말없이 버리거나 추측하기
 anchors: 지저분한 CSV 정리|파이썬 CSV 정리|AI 데이터 정제|CSV 정리 스크립트
 sources: Python: csv module|https://docs.python.org/3/library/csv.html;;RFC 4180: CSV format|https://www.rfc-editor.org/rfc/rfc4180;;Python: utf-8-sig codec|https://docs.python.org/3/library/codecs.html#module-encodings.utf_8_sig;;OWASP: CSV injection|https://community.owasp.org/attacks/CSV_Injection;;Python: unicodedata|https://docs.python.org/3/library/unicodedata.html
-related: ai-for-excel, structured-output, prompts, safety
+related: ai-for-excel, structured-output, faq-chatbot, prompts, safety
 level: 중급
 value: 날짜와 소수점 규칙을 명시하고, 거부 행 보고서, 레코드 대조, 스프레드시트 수식 보호를 갖춘 테스트된 표준 라이브러리 정리 도구.
 format: mini-project

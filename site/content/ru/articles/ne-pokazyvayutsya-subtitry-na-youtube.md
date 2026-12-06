@@ -11,7 +11,7 @@ flow: Найти кнопку CC>Выбрать язык>Проверить др
 glance: Нет кнопки CC=обычно у видео нет субтитров|Решение для зрителя=язык и настройки|Решение для автора=страница «Субтитры» в Studio
 anchors: не показываются субтитры на YouTube|не работают субтитры YouTube|пропала кнопка CC на YouTube|не появляются автоматические субтитры
 sources: YouTube Help: use automatic captioning|https://support.google.com/youtube/answer/6373554;;YouTube Help: manage caption settings|https://support.google.com/youtube/answer/100078;;YouTube Help: captions on TV and game consoles|https://support.google.com/youtube/answer/15921047;;YouTube Help: add subtitles and captions|https://support.google.com/youtube/answer/2734796;;YouTube Help: edit or remove captions|https://support.google.com/youtube/answer/2734705;;YouTube Help: supported subtitle files|https://support.google.com/youtube/answer/2734698
-related: srt-subtitles, ai-for-youtube-creators, transcribe-audio, denoise-audio
+related: srt-subtitles, ai-for-youtube-creators, schedule-scripts, transcribe-audio, denoise-audio
 level: Начинающий
 value: Раздельная диагностика для зрителей и авторов, которая начинается с поведения кнопки CC, с отдельными проверками для телефона, компьютера, телевизора и YouTube Studio.
 format: decision-tree

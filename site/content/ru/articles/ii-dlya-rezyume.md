@@ -12,7 +12,7 @@ flow: Собрать факты>Вставить вакансию>Перепис
 glance: Время=примерно один вечер|Стоимость=хватает бесплатных тарифов|Риск=выдуманные навыки и даты
 anchors: ИИ для резюме|составить резюме с помощью ИИ|переписать резюме нейросетью|ИИ-сервисы для резюме|резюме для ATS
 sources: Responsible AI in Recruitment (UK Government)|https://www.gov.uk/government/publications/responsible-ai-in-recruitment-guide/responsible-ai-in-recruitment;;ICO: automated decision-making and profiling for recruitment|https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/recruitment-and-selection/automated-decision-making-and-profiling-for-recruitment-and-selection;;Santa Clara University Career Center: common ATS formatting mistakes|https://www.scu.edu/careercenter/toolkit/job-scan-common-ats-resume-formatting-mistakes/;;Anthropic prompting documentation|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: prompts, hallucination, prompt-engineering-guide, best-free-ai-tools
+related: prompts, hallucination, ai-interview-practice, prompt-engineering-guide, best-free-ai-tools
 level: Начинающий
 verified: 2026-12-02
 value: Порядок проверки утверждений в резюме, отредактированном ИИ (реестр доказательств, заглушки [ЧИСЛО?], второй промпт против неподтверждённых утверждений), и таблица решений: адаптировать резюме или держать одно основное.

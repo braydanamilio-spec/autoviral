@@ -12,7 +12,7 @@ flow: Siapkan berkas>Minta struktur>Wajibkan kutipan>Cek acak>Tulis ringkasan
 glance: Cocok untuk=Laporan dan makalah panjang|Aturan utama=Kutip lalu verifikasi|Waspadai=Detail hilang atau karangan
 anchors: AI merangkum PDF|rangkum PDF dengan AI|ringkasan dokumen AI|merangkum laporan panjang dengan AI
 sources: File upload limits in Gemini Apps|https://support.google.com/gemini/answer/14903178;;Learn about Gemini Notebook (formerly NotebookLM)|https://support.google.com/notebooklm/answer/16164461;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745
-related: context, hallucination, notebooklm-guide, ai-for-research-papers
+related: context, hallucination, ai-email-writer, notebooklm-guide, ai-for-research-papers
 level: Pemula
 verified: 2026-12-02
 value: Prompt ringkasan kutip-lalu-verifikasi, skrip kecil yang memeriksa secara mekanis setiap kutipan AI terhadap teks PDF Anda, dan perkiraan waktu verifikasi dengan asumsi yang dinyatakan.

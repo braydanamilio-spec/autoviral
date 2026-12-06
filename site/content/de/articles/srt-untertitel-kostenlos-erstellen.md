@@ -11,7 +11,7 @@ flow: Transkribieren>Wörter korrigieren>Zeilenlänge korrigieren>Timing korrigi
 glance: Kosten=kostenlos, läuft im Browser|Datei=reine UTF-8-.srt|Pflicht=jede Zeile selbst lesen
 anchors: SRT-Untertitel erstellen|SRT Generator kostenlos|Untertitel Timing korrigieren|Spracherkennung Untertitel
 sources: YouTube Help: supported subtitle files|https://support.google.com/youtube/answer/2734698;;Netflix: Timed Text general requirements|https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements;;Netflix: English (USA) timed text style guide|https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide;;OpenAI Whisper model card|https://github.com/openai/whisper/blob/main/model-card.md;;MDN: WebVTT format|https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format;;YouTube Help: add subtitles|https://support.google.com/youtube/answer/2734796
-related: free-ai-video-tools, ai-for-youtube-creators, free-workflow, ai-meeting-notes
+related: free-ai-video-tools, ai-for-youtube-creators, youtube-subtitles-fix, free-workflow, ai-meeting-notes
 level: Einsteiger
 value: Ein getestetes Skript nur mit der Standardbibliothek, das Überschneidungen und schwer lesbare Untertitel findet und Zeiten verschiebt, plus eine Reparaturtabelle nach Symptomen.
 format: troubleshooting-walkthrough

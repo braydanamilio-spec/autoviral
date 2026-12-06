@@ -36,7 +36,7 @@ Notre audience, ce sont des personnes qui apprennent à utiliser les outils d'IA
 2. **Indépendance.** Les partenaires ne valident pas nos conclusions. Nous pouvons en souligner les limites.
 3. **Exactitude.** Nous testons ce que nous recommandons et n'inventons ni affirmations, ni chiffres, ni témoignages.
 4. **Pertinence.** Nous privilégions les outils utiles aux personnes qui apprennent, avec une offre gratuite ou un essai quand c'est possible.
-5. **Honnêteté sur l'IA.** La narration de nos vidéos est générée par IA et le contenu est relu par une personne avant publication.
+5. **Honnêteté sur l'IA.** La narration de nos vidéos est générée par IA et le contenu est vérifié par l'IA et des tests automatisés avant publication, et une personne s'occupe des corrections.
 
 ## Comment démarrer
 

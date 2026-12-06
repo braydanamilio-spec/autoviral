@@ -10,7 +10,7 @@ flow: ไม่ใส่คีย์ในโค้ด>ให้ Git ข้า�
 glance: คีย์รั่ว=เพิกถอนก่อน|.gitignore=มีผลกับไฟล์ที่ยังไม่ถูกติดตามเท่านั้น|การแชร์=แชร์ชื่อ ห้ามแชร์ค่า
 anchors: เก็บ API key ให้ปลอดภัย|API key รั่วไหล|ไฟล์ env กับ git|เปลี่ยน API key
 sources: OWASP Secrets Management Cheat Sheet|https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html;;GitHub: removing sensitive data|https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository;;GitHub: about secret scanning|https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning;;GitHub: about push protection|https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection;;Git: gitignore|https://git-scm.com/docs/gitignore;;Git: git log|https://git-scm.com/docs/git-log;;Python: os.environ|https://docs.python.org/3/library/os.html;;OpenAI Help: API key safety|https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety;;Claude Code: permissions|https://code.claude.com/docs/en/permissions
-related: safety, claude-code, mcp-config-errors, claude-md-project-setup
+related: safety, claude-code, get-api-key, ai-on-phone, mcp-config-errors, claude-md-project-setup
 level: ผู้เริ่มต้น
 value: ตัวสแกนที่ใช้แค่ไลบรารีมาตรฐานและไม่พิมพ์ค่าที่ตรวจพบ ลำดับคำสั่ง Git ที่ทดสอบแล้วสำหรับ .env ที่ถูกติดตาม และขั้นตอนรับมือเมื่อคีย์รั่ว
 format: incident-runbook

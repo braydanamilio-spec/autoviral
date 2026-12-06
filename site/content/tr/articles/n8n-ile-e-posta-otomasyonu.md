@@ -12,7 +12,7 @@ flow: Yeni e-posta>Yapay zeka sınıflandırır>Taslak hazırlanır>İnsan onayl
 glance: Araç=n8n + Gmail + bir dil modeli|Güvenlik kuralı=Her yanıtı insan onaylar|Başlangıç=Önce yalnızca etiketleme
 anchors: n8n ile e-posta otomasyonu|yapay zeka e-posta otomasyonu|e-posta otomasyonu|n8n otomasyonu|n8n ile otomasyon
 sources: n8n Gmail düğümü belgeleri|https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail;;n8n Text Classifier düğümü|https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.text-classifier/;;n8n yapay zeka araçları için insan incelemesi|https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/;;n8n barındırma belgeleri|https://docs.n8n.io/hosting/
-related: agents, safety, prompts, free-workflow
+related: agents, safety, n8n-docker, prompts, free-workflow
 level: Orta düzey
 verified: 2026-12-02
 value: Copy-paste classifier category descriptions and an injection-aware draft prompt for n8n email triage, plus a silent-drop pitfall list (Text Classifier discards unmatched items by default) and a go-live checklist.

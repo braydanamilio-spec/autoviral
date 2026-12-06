@@ -11,7 +11,7 @@ flow: Liệt kê trigger>Đếm lượt chạy>Chọn Cloud hay tự host>Tạo 
 glance: Đơn vị tính tiền=một lượt chạy production, bao nhiêu bước cũng vậy|Lựa chọn miễn phí=bản Community tự host|Header API key=X-N8N-API-KEY
 anchors: giá n8n|n8n community edition|n8n API|webhook n8n|giới hạn execution n8n
 sources: n8n pricing|https://n8n.io/pricing/;;n8n Docs: Understand executions (quota counting)|https://docs.n8n.io/build/understand-workflows/understand-executions;;n8n Docs: Community edition features|https://docs.n8n.io/deploy/host-n8n/community-edition-features;;n8n Docs: Try free then choose a plan|https://docs.n8n.io/deploy/use-n8n-cloud/start-your-free-trial;;n8n Docs: API authentication|https://docs.n8n.io/connect/n8n-api/authentication;;n8n Docs: API pagination|https://docs.n8n.io/connect/n8n-api/pagination;;n8n Docs: API rate limits|https://docs.n8n.io/connect/n8n-api/rate-limits;;n8n Docs: Executions API reference|https://docs.n8n.io/connect/n8n-api/build-and-run/executions;;n8n Docs: Webhook node|https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook;;n8n Docs: License FAQ|https://docs.n8n.io/n8n-community-license/community-license/license-faq
-related: n8n-tutorial-beginners, n8n-vs-zapier-make, n8n-docker, webhook, api-key-safety, rate-limit-429
+related: n8n-tutorial-beginners, n8n-vs-zapier-make, system-vs-user-prompt, n8n-docker, webhook, api-key-safety, rate-limit-429
 level: Trung cấp
 value: Bảng gói lấy từ trang giá và tài liệu n8n trong cùng một ngày, máy tính bằng thư viện chuẩn áp đúng quy tắc đếm lượt chạy của n8n theo từng loại trigger, và client webhook + REST API đã thử ở đây với một server giả lập chạy trong tiến trình.
 format: experiment

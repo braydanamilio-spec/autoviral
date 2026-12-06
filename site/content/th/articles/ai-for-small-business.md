@@ -12,7 +12,7 @@ flow: จดคำถามที่ซ้ำ>เขียนคลังคำ�
 glance: เหมาะกับ=เจ้าของร้านที่ทำคนเดียวหรือทีมเล็ก|เริ่มที่=คำถามลูกค้าที่ซ้ำบ่อยที่สุด|หลักการ=AI ร่าง คนอนุมัติ
 anchors: AI สำหรับร้านค้าเล็ก|AI สำหรับธุรกิจขนาดเล็ก|ใช้ AI ในร้านออนไลน์|ธุรกิจขนาดเล็ก
 sources: ChatGPT Free FAQ|https://help.openai.com/en/articles/9275245-using-chatgpt-s-free-tier-faq;;Gemini API pricing and data use|https://aistudio.google.com/docs/pricing;;Zapier task usage|https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier;;Make credits|https://help.make.com/credits
-related: safety, free-workflow, prompts
+related: safety, free-workflow, faq-chatbot, prompts
 level: ผู้เริ่มต้น
 verified: 2026-12-02
 value: A risk-based table for which customer messages AI may draft versus a human must answer, a copy-paste answer-library entry format, a prompt-injection pitfall note, and a time-saving calculation with stated assumptions.

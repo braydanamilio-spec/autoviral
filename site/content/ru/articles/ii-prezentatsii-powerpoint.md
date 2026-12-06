@@ -12,7 +12,7 @@ flow: План выступления>Структура слайдов>Черн
 glance: Что даёт ИИ=черновик структуры и текста|Что остаётся вам=факты, смысл и подача|Главный риск=гладкие, но пустые слайды
 anchors: ИИ для презентаций|презентация с помощью ИИ|создание презентаций с ИИ|ИИ-презентация|сделать презентацию в PowerPoint
 sources: Создание презентации с Copilot в PowerPoint|https://support.microsoft.com/en-us/copilot-powerpoint;;Знакомство с Copilot в PowerPoint|https://support.microsoft.com/en-us/powerpoint/welcome-to-copilot-in-powerpoint;;Gemini в Google Презентациях (справка)|https://support.google.com/docs/answer/14355071
-related: prompts, free-workflow, hallucination
+related: prompts, free-workflow, canva-ai-slides, markdown-for-ai, hallucination
 level: Начинающий
 value: An outline-first prompt with placeholder rules and a stated-assumption slide-count calculation, plus a decision table for built-in assistant vs chat vs standalone deck service.
 verified: 2026-12-02

@@ -10,7 +10,7 @@ flow: ツールを説明する>モデルが呼び出しを要求>要求をチェ
 glance: コードを実行するのは=あなたのアプリ|呼び出しと結果の対応=呼び出しID|必須=チェックとターン上限
 anchors: Function Callingとは|LLM ツール利用|Function Callingの仕組み|AI 関数呼び出し
 sources: Claude: tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: define tools|https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools;;Claude: handle tool calls|https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls;;OpenAI: function calling|https://developers.openai.com/api/docs/guides/function-calling;;Gemini API: function calling|https://aistudio.google.com/docs/function-calling
-related: agents, structured-output, mcp, prompt-injection
+related: agents, structured-output, mcp-config-errors, mcp, prompt-injection
 level: 中級者
 value: 並列呼び出し、未知のツール、検索失敗、拒否された書き込み操作を扱うテスト済みのオフライン版ツールループと、3つのAPIのフィールド名の対応表。
 format: explainer-deep

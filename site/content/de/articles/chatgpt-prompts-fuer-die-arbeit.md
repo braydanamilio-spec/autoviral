@@ -12,7 +12,7 @@ flow: Wiederholaufgabe erkennen>Grundgerüst wählen>Lücken füllen>Entwurf pr�
 glance: Vorlagen=Acht wiederverwendbare Gerüste|Funktioniert mit=ChatGPT, Claude, Gemini|Wichtigste Gewohnheit=Vor dem Senden prüfen
 anchors: ChatGPT-Prompts für die Arbeit|Prompt-Vorlagen für die Arbeit|wiederverwendbare Prompts|KI-Prompts für die Arbeit
 sources: OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic Docs: Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Google Gemini API: Prompt design strategies|https://aistudio.google.com/docs/prompting-strategies;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: prompts, context, hallucination, safety
+related: prompts, context, ai-presentations, hallucination, safety
 level: Einsteiger
 verified: 2026-12-02
 value: Ein gehärtetes Prompt-Gerüst zum Kopieren mit Begrenzern und einer Liste zu prüfender Behauptungen, plus eine Entscheidungstabelle für Einmal-Prompt, Vorlage oder dauerhafte Anweisungen.

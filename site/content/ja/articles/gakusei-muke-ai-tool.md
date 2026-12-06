@@ -12,7 +12,7 @@ flow: 1週間を計画>ノートを要約>自分でテスト>情報源と照合>
 glance: 最適な使い方=解説、出題、整理|絶対NG=考えることの丸投げ|要確認=学校のAIルール
 anchors: 学生向けAIツール|勉強にAIを使う|AIで勉強|AI勉強ツール|試験対策 AI
 sources: UNESCO guidance on generative AI in education|https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research;;NotebookLM Help|https://support.google.com/notebooklm/answer/16164461;;OpenAI prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;Claude pricing page|https://claude.com/pricing
-related: hallucination, prompts, safety, best-free-ai-tools
+related: hallucination, prompts, ai-flashcards, safety, best-free-ai-tools
 level: 初心者
 value: 緑・黄・赤の判断表、開示文つきのAI利用ログ、そしてAIに考えさせないための勉強習慣の失敗パターン。
 verified: 2026-12-02

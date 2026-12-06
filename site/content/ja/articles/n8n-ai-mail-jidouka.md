@@ -12,7 +12,7 @@ flow: 新着メールで起動>分類する>返信を下書き>人が承認>送�
 glance: 向いている用途=共有受信トレイ|基本ルール=返信はすべて人が承認|ツール=n8nとAIモデル
 anchors: AI メール自動化|n8n メール自動化|AIメール 自動化|n8n メール ワークフロー
 sources: n8n Gmail node documentation|https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/;;Human-in-the-loop for AI tool calls (n8n docs)|https://docs.n8n.io/advanced-ai/human-in-the-loop-tools;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: automation, safety, n8n-tutorial-beginners, n8n-vs-zapier-make
+related: automation, safety, n8n-docker, n8n-tutorial-beginners, n8n-vs-zapier-make
 level: 中級者
 verified: 2026-12-02
 format: troubleshooting

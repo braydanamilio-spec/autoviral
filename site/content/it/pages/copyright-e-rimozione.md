@@ -11,7 +11,7 @@ Rispettiamo i diritti dei creatori e ci aspettiamo che gli altri facciano lo ste
 
 ## 1. I nostri contenuti
 
-Gli articoli, i diagrammi, le impaginazioni e i video di AI Step Guide sono creati da {{operator}} o per suo conto, con l'assistenza dell'IA e la revisione umana (si veda l'[Informativa sui contenuti IA](@page:ai)). Non copiamo consapevolmente l'opera altrui. Quando citiamo o mostriamo materiale di terzi, ad esempio un breve estratto, il nome di un prodotto o la schermata di uno strumento, lo facciamo a fini di commento, critica, istruzione o identificazione, e ne indichiamo la fonte ove praticabile. I marchi appartengono ai rispettivi titolari. In Italia, tali usi si fondano sulle eccezioni e limitazioni previste dalla Legge 633/1941 (diritto d'autore), ove applicabili.
+Gli articoli, i diagrammi, le impaginazioni e i video di AI Step Guide sono creati da {{operator}} o per suo conto, con l'assistenza dell'IA e controlli automatici, con una persona che si occupa delle correzioni (si veda l'[Informativa sui contenuti IA](@page:ai)). Non copiamo consapevolmente l'opera altrui. Quando citiamo o mostriamo materiale di terzi, ad esempio un breve estratto, il nome di un prodotto o la schermata di uno strumento, lo facciamo a fini di commento, critica, istruzione o identificazione, e ne indichiamo la fonte ove praticabile. I marchi appartengono ai rispettivi titolari. In Italia, tali usi si fondano sulle eccezioni e limitazioni previste dalla Legge 633/1941 (diritto d'autore), ove applicabili.
 
 ## 2. Come inviare una segnalazione di violazione del diritto d'autore
 

@@ -12,7 +12,7 @@ flow: Liệt kê việc>Chọn nhóm công cụ>Thử gói free>Kiểm tra giớ
 glance: Chi phí=Có thể bắt đầu với 0 đồng|Nguyên tắc=Chọn theo việc, không theo tên|Rủi ro=Hạn mức và dữ liệu riêng tư
 anchors: công cụ AI miễn phí|công cụ AI miễn phí tốt nhất|AI miễn phí|gói miễn phí của công cụ AI
 sources: ChatGPT - Plans and pricing|https://chatgpt.com/pricing/;;Claude - Pricing|https://claude.com/pricing;;Google AI plans (Gemini API)|https://aistudio.google.com/docs/google-ai-plans;;n8n - Sustainable Use License|https://github.com/n8n-io/n8n/blob/master/LICENSE.md;;Google - NotebookLM is now Gemini Notebook|https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/
-related: compare, safety, prompt-engineering-guide, n8n-tutorial-beginners
+related: compare, safety, ai-learning-roadmap, prompt-engineering-guide, n8n-tutorial-beginners
 level: Người mới
 verified: 2026-12-02
 value: A copy-paste fallback-ladder template for free AI tiers plus decision rules for when free stops being worth it, with every pricing claim checked against the official pages.

@@ -11,7 +11,7 @@ flow: CC düğmesini bulun>Dili seçin>Başka video deneyin>Studio'yu kontrol ed
 glance: CC düğmesi yok=genelde o videoda altyazı yok|İzleyici çözümü=dil ve ayarlar|Yükleyen çözümü=Studio'da Altyazılar sayfası
 anchors: YouTube altyazı görünmüyor|YouTube altyazı çalışmıyor|YouTube CC düğmesi yok|otomatik altyazı çıkmıyor
 sources: YouTube Help: use automatic captioning|https://support.google.com/youtube/answer/6373554;;YouTube Help: manage caption settings|https://support.google.com/youtube/answer/100078;;YouTube Help: captions on TV and game consoles|https://support.google.com/youtube/answer/15921047;;YouTube Help: add subtitles and captions|https://support.google.com/youtube/answer/2734796;;YouTube Help: edit or remove captions|https://support.google.com/youtube/answer/2734705;;YouTube Help: supported subtitle files|https://support.google.com/youtube/answer/2734698
-related: srt-subtitles, ai-for-youtube-creators, transcribe-audio, denoise-audio
+related: srt-subtitles, ai-for-youtube-creators, schedule-scripts, transcribe-audio, denoise-audio
 level: Başlangıç
 value: İzleyiciler ve yükleyenler için ayrılmış, CC düğmesinin davranışından başlayan bir teşhis; telefon, bilgisayar, TV ve YouTube Studio için ayrı kontroller.
 format: decision-tree

@@ -12,7 +12,7 @@ flow: Ouça um termo>Ache o grupo>Leia o significado simples>Experimente uma vez
 glance: Termos cobertos=Cerca de 30 palavras essenciais|Agrupados por=O que você está fazendo|Ideal para=Iniciantes e quem vai a reuniões
 anchors: glossário de IA|termos de IA explicados|jargão de IA|termos de IA para iniciantes
 sources: Glossário de aprendizado de máquina do Google|https://developers.google.com/machine-learning/glossary;;Documentação da Anthropic: glossário|https://platform.claude.com/docs/en/about-claude/glossary;;Documentação da OpenAI: engenharia de prompts|https://developers.openai.com/api/docs/guides/prompt-engineering;;Estrutura de gestão de riscos de IA do NIST|https://www.nist.gov/itl/ai-risk-management-framework
-related: tokens, context, agents, hallucination
+related: tokens, context, ai-translation, local-llm, agents, hallucination
 level: Iniciante
 verified: 2026-12-02
 value: Um glossário de IA em linguagem simples agrupado por tarefa, com uma tabela para decidir entre RAG, fine-tuning ou prompts e uma lista de armadilhas do jargão que custam dinheiro de verdade.

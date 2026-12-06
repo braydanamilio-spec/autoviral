@@ -14,7 +14,7 @@ anchors: tutorial de RAG|RAG passo a passo|criar um sistema RAG|como fazer RAG|t
 sources: Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (arXiv)|https://arxiv.org/abs/2005.11401;;Anthropic: Introducing Contextual Retrieval|https://www.anthropic.com/news/contextual-retrieval;;Documentação da API da OpenAI: embeddings vetoriais|https://developers.openai.com/api/docs/guides/embeddings;;Anthropic: boas práticas de prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 code_test: run
 code_data: handbook.md
-related: rag, context, mcp-server-tutorial, hallucination
+related: rag, context, embeddings, mcp-server-tutorial, hallucination
 level: Intermediate
 verified: 2026-12-02
 value: Um script executável e sem dependências para dividir e recuperar trechos, com um teste de recall@k, uma tabela de decisão para divisão e recuperação e as falhas de segurança (prompt injection, controle de acesso) que a maioria dos tutoriais ignora.

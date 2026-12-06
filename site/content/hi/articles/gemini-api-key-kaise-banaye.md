@@ -11,7 +11,7 @@ flow: प्रदाता चुनें>शर्तें पढ़ें>k
 glance: कहाँ=सिर्फ़ आधिकारिक कंसोल|Claude चैट प्लान=API से अलग बिल होता है|पहला नियम=key कभी चैट में न चिपकाएँ
 anchors: Gemini API key कैसे पाएँ|Gemini API key|Claude API key|API key बनाएँ
 sources: Gemini API: API key का उपयोग|https://aistudio.google.com/docs/api-key;;Gemini API: बिलिंग|https://aistudio.google.com/docs/billing;;Gemini API की अतिरिक्त शर्तें|https://aistudio.google.com/docs/terms;;Claude दस्तावेज़: API key पाएँ|https://platform.claude.com/docs/en/get-api-key;;Claude दस्तावेज़: authentication|https://platform.claude.com/docs/en/manage-claude/authentication;;Claude दस्तावेज़: developer API keys|https://platform.claude.com/docs/en/manage-claude/api-keys;;Claude सहायता: पेड प्लान और API का बिल अलग होता है|https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console;;Claude सहायता: API key की अच्छी आदतें|https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure
-related: api-key-safety, what-is-api, gemini-beginner-guide, rate-limit-429
+related: api-key-safety, what-is-api, ai-on-phone, gemini-beginner-guide, rate-limit-429
 level: शुरुआती
 value: दोनों प्रदाताओं के key बनाने के चरण साथ-साथ, और key बनाने से पहले व ठीक बाद लिए जाने वाले फ़ैसले।
 format: mini-project-walkthrough

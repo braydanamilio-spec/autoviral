@@ -12,7 +12,7 @@ flow: Tekrar eden işi bulun>İskelet seçin>Boşlukları doldurun>Taslağı inc
 glance: Şablonlar=Sekiz yeniden kullanılabilir iskelet|Çalıştığı araçlar=ChatGPT, Claude, Gemini|Temel alışkanlık=Göndermeden önce incelemek
 anchors: iş için ChatGPT promptları|iş için istem şablonları|yeniden kullanılabilir promptlar|iş için yapay zeka istemleri
 sources: OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic Docs: Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Google Gemini API: Prompt design strategies|https://aistudio.google.com/docs/prompting-strategies;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: prompts, context, hallucination, safety
+related: prompts, context, ai-presentations, hallucination, safety
 level: Başlangıç
 verified: 2026-12-02
 value: Sınırlayıcılar ve doğrulanacak iddialar listesi içeren, kopyalanıp yapıştırılabilir sağlamlaştırılmış bir istem iskeleti ile tek seferlik istem, şablon ve kalıcı talimat arasında bir karar tablosu.

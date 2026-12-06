@@ -12,7 +12,7 @@ flow: 雑務を選ぶ>手順を書き出す>ツールと権限を絞る>小さ�
 glance: 向いている仕事=手順が決まった繰り返し|基本=権限は最小限|避けたい仕事=取り返しのつかない操作
 anchors: AIエージェントの事例|AIエージェントの例|AIエージェントでできること|エージェントの事例|AIエージェント 事例
 sources: Anthropic Building Effective Agents|https://www.anthropic.com/engineering/building-effective-agents;;Model Context Protocol 公式|https://modelcontextprotocol.io/introduction;;Claude ドキュメント コンテキストウィンドウ|https://platform.claude.com/docs/en/build-with-claude/context-windows
-related: agents,mcp,safety
+related: agents, mcp, agent-skills, safety
 level: 初心者
 value: A copy-paste agent permission sheet and an injection-resistant prompt wrapper for email triage, plus a decision table for workflow vs agent and when not to automate.
 verified: 2026-12-02

@@ -12,7 +12,7 @@ flow: メッセージを書く>スライド構成を作る>下書きを生成す
 glance: 向いている用途=最初の下書きと構成|出発点=テンプレートではなく自分の構成案|人が担う部分=メッセージ、事実、話し方
 anchors: AI プレゼン作成|PowerPoint AI 資料作成|AIでスライド作成|AI PowerPoint
 sources: Create a new presentation with Copilot in PowerPoint (Microsoft Support)|https://support.microsoft.com/en-us/copilot-powerpoint;;Welcome to Copilot in PowerPoint (Microsoft Support)|https://support.microsoft.com/en-us/powerpoint/welcome-to-copilot-in-powerpoint;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;Learn about Gemini Notebook (formerly NotebookLM)|https://support.google.com/notebooklm/answer/16164461
-related: prompts, free-workflow, best-free-ai-tools, ai-summarize-documents
+related: prompts, free-workflow, canva-ai-slides, markdown-for-ai, best-free-ai-tools, ai-summarize-documents
 level: 初心者
 verified: 2026-12-02
 format: mini-project

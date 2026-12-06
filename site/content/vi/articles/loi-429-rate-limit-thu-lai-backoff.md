@@ -10,7 +10,7 @@ flow: Đọc mã và nội dung lỗi>Có nên thử lại?>Theo Retry-After>Kh�
 glance: Ưu tiên=làm theo Retry-After|Dự phòng=backoff luỹ thừa kèm ngẫu nhiên|Đừng thử lại=lỗi chi tiêu hay hạn mức
 anchors: lỗi 429|429 Too Many Requests|rate limit API là gì|exponential backoff Python
 sources: Claude: rate limits|https://platform.claude.com/docs/en/api/rate-limits;;Claude: errors and retries|https://platform.claude.com/docs/en/api/errors;;OpenAI: rate limits|https://developers.openai.com/api/docs/guides/rate-limits;;Gemini API: rate limits|https://aistudio.google.com/docs/rate-limits;;RFC 6585: status 429|https://www.rfc-editor.org/rfc/rfc6585#section-4;;RFC 9110: Retry-After|https://www.rfc-editor.org/rfc/rfc9110.html;;Python: urllib.error|https://docs.python.org/3/library/urllib.error.html
-related: function-calling, caching, tokens, agent-cost
+related: function-calling, caching, llm-tokens-per-second, agent-skills, tokens, agent-cost
 level: Trung cấp
 value: Hàm thử lại đã chạy thử, đọc Retry-After, thêm ngẫu nhiên, có ngân sách thời gian và nhận ra lỗi hết hạn mức chi tiêu, kèm bảng phân loại các kiểu 429.
 format: decision-tree

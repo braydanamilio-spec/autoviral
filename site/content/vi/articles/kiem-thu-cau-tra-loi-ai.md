@@ -11,7 +11,7 @@ flow: Chọn câu hỏi>Viết tiêu chí>Ghi câu trả lời>Chấm bằng mã
 glance: Bộ khởi đầu=12 câu hỏi|So sánh=từng câu, cũ và mới|Chặn khi=vỡ một ca quan trọng
 anchors: đánh giá chất lượng prompt|kiểm thử câu trả lời AI|LLM eval là gì|so sánh hai prompt
 sources: Claude: define success criteria and build evaluations|https://platform.claude.com/docs/en/test-and-evaluate/develop-tests;;OpenAI: evaluation best practices|https://developers.openai.com/api/docs/guides/evaluation-best-practices;;NIST Handbook: confidence intervals for a proportion|https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
-related: prompts, prompt-engineering-guide, system-prompts, choosing-an-ai-model
+related: prompts, prompt-engineering-guide, ai-regex, system-prompts, choosing-an-ai-model
 level: Người mới
 value: Một bộ chấm Python chạy được trên dữ liệu mẫu, cho thấy bản mới điểm cao hơn vẫn phải bị chặn, kèm khoảng tin cậy và phép kiểm dấu được tính ra.
 format: mini-project-walkthrough

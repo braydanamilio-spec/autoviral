@@ -14,7 +14,7 @@ anchors: สอนทำ RAG|สอน RAG ทีละขั้น|สร้า
 sources: Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (arXiv)|https://arxiv.org/abs/2005.11401;;Anthropic: Introducing Contextual Retrieval|https://www.anthropic.com/news/contextual-retrieval;;OpenAI API docs: vector embeddings|https://developers.openai.com/api/docs/guides/embeddings;;Anthropic: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 code_test: run
 code_data: handbook.md
-related: rag, context, mcp-server-tutorial, hallucination
+related: rag, context, embeddings, mcp-server-tutorial, hallucination
 level: ระดับกลาง
 verified: 2026-12-02
 value: สคริปต์แบ่งชิ้นและค้นคืนที่รันได้โดยไม่ต้องติดตั้งอะไร พร้อมชุดทดสอบ recall@k ตารางตัดสินใจเรื่องการแบ่งชิ้นและการค้นคืน และจุดอ่อนด้านความปลอดภัย (prompt injection การควบคุมสิทธิ์) ที่บทสอนส่วนใหญ่ข้ามไป

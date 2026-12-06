@@ -10,7 +10,7 @@ flow: Ollama kurun>Model indirin>Bulutu kapatın>Bağlantıyı kesip test edin>Y
 glance: Yerel adres=127.0.0.1:11434|İnternet gerekir=indirmeler için|Bellek kontrolü=ollama ps
 anchors: çevrimdışı yapay zeka çalıştırma|yerel LLM|Ollama|bilgisayarda yapay zeka modeli çalıştırma
 sources: Ollama quickstart|https://docs.ollama.com/quickstart;;Ollama FAQ|https://docs.ollama.com/faq;;Ollama CLI reference|https://docs.ollama.com/cli;;Ollama API: generate|https://docs.ollama.com/api/generate;;Ollama API: list models|https://docs.ollama.com/api/tags;;Ollama API: authentication|https://docs.ollama.com/api/authentication;;Ollama: context length|https://docs.ollama.com/context-length;;Ollama on GitHub|https://github.com/ollama/ollama
-related: llm-explained, choosing-an-ai-model, context, safety
+related: llm-explained, choosing-an-ai-model, ai-glossary, context, safety
 level: Başlangıç
 value: Uzak modelleri reddedip hız ölçen, yalnızca stdlib kullanan bir Python istemcisi; ayrıca bellek tahmini ve çevrimdışı kanıt testi.
 format: mini-project

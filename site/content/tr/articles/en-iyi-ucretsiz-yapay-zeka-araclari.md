@@ -12,7 +12,7 @@ flow: İşi tanımla>Aracı seç>Taslağı üret>Kendin doğrula>Teslim et
 glance: Odak=Araç değil iş akışı|Maliyet=Ücretsiz katmanlar, değişebilir|Kural=Gizli veri yapıştırma
 anchors: en iyi ücretsiz yapay zeka araçları|ücretsiz yapay zeka araçları|ücretsiz yapay zeka|ücretsiz yapay zeka asistanı|bütçesiz yapay zeka
 sources: ChatGPT fiyatlandırma ve plan sayfası|https://chatgpt.com/pricing;;Claude fiyatlandırma sayfası|https://claude.com/pricing;;Gemini abonelikleri|https://gemini.google/subscriptions/;;OpenAI veri denetimleri SSS|https://help.openai.com/en/articles/7730893-data-controls-faq
-related: compare, safety, prompts, tokens
+related: compare, safety, ai-learning-roadmap, prompts, tokens
 level: Başlangıç
 verified: 2026-12-02
 value: A decision table plus a copy-paste quota log for running a week of work on free tiers, with honest limits on when free tiers stop being the right base.

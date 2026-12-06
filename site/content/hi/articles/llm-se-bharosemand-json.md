@@ -10,7 +10,7 @@ flow: स्कीमा तय करें>structured output लें>stop re
 glance: सबसे अच्छा विकल्प=API द्वारा लागू स्कीमा|फिर भी ज़रूरी=आपके कोड में जाँच|नज़र रखें=इनकार और कटे जवाब
 anchors: LLM structured output|LLM से JSON पाना|JSON schema LLM|AI से JSON लौटवाना
 sources: Claude: structured outputs|https://platform.claude.com/docs/en/build-with-claude/structured-outputs;;OpenAI: structured outputs|https://developers.openai.com/api/docs/guides/structured-outputs;;Gemini API: structured output|https://aistudio.google.com/docs/structured-output;;Python: json module|https://docs.python.org/3/library/json.html
-related: prompts, system-prompts, agents, prompt-injection
+related: prompts, system-prompts, system-vs-user-prompt, ai-regex, agents, prompt-injection
 level: मध्यम
 value: परखा हुआ stdlib वैलिडेटर और दोबारा कोशिश वाला लूप, जो वे इनपुट ठुकराता है जिन्हें Python डिफ़ॉल्ट रूप से मान लेता है, साथ में लक्षण से हल वाली तालिका।
 format: troubleshooting

@@ -14,7 +14,7 @@ anchors: tutorial de RAG|RAG paso a paso|crear un sistema RAG|cómo hacer RAG|tu
 sources: Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (arXiv)|https://arxiv.org/abs/2005.11401;;Anthropic: Introducing Contextual Retrieval|https://www.anthropic.com/news/contextual-retrieval;;Documentación de la API de OpenAI: embeddings vectoriales|https://developers.openai.com/api/docs/guides/embeddings;;Anthropic: buenas prácticas de prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 code_test: run
 code_data: handbook.md
-related: rag, context, mcp-server-tutorial, hallucination
+related: rag, context, embeddings, mcp-server-tutorial, hallucination
 level: Intermediate
 verified: 2026-12-02
 value: Un script ejecutable y sin dependencias para fragmentar y recuperar, con un banco de pruebas de recall@k, una tabla de decisión para fragmentación y recuperación y los fallos de seguridad (inyección de prompts, control de acceso) que la mayoría de tutoriales omite.

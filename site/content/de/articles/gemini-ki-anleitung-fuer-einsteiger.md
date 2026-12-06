@@ -12,7 +12,7 @@ flow: Anmelden>Alltagsaufgaben ausprobieren>Dateien hinzufügen>Ein Gem erstelle
 glance: Am besten für=Alltagstexte und Google-Apps|Benötigt=Ein Google-Konto|Achtung=Fakten und Limits prüfen
 anchors: Gemini KI Anleitung für Einsteiger|Gemini benutzen|Google Gemini für Einsteiger|Gemini für Anfänger
 sources: Hilfe zu Gemini-Apps|https://support.google.com/gemini/answer/13275745;;Gems in Gemini-Apps verwenden|https://support.google.com/gemini/answer/15146780;;Upload-Limits für Dateien in Gemini-Apps|https://support.google.com/gemini/answer/14903178;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: compare, context, best-free-ai-tools, chatgpt-vs-claude-coding
+related: compare, context, markdown-for-ai, best-free-ai-tools, chatgpt-vs-claude-coding
 level: Einsteiger
 verified: 2026-12-02
 value: Eine verständliche Übersicht über die Limits des Gratiskontos von Gemini und die Umstellung von Gems auf Skills, ein kopierfertiger Prompt für Fragen zu Dateien und eine Prüfroutine für Zahlen und Zitate.

@@ -12,7 +12,7 @@ flow: Gom tài liệu>Hỏi để hiểu>Tự luyện đề>Kiểm tra nguồn>T
 glance: Dùng cho=Hiểu bài, ôn tập, luyện đề|Không dùng cho=Làm bài thay bạn|Quy tắc=Luôn kiểm tra nguồn gốc
 anchors: công cụ AI cho sinh viên|AI cho sinh viên|dùng AI để học|AI hỗ trợ học tập
 sources: Google - NotebookLM is now Gemini Notebook|https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/;;Google - AI plans|https://aistudio.google.com/docs/google-ai-plans;;OpenAI - Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic - Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
-related: hallucination, prompts, safety, best-free-ai-tools
+related: hallucination, prompts, ai-flashcards, safety, best-free-ai-tools
 level: Người mới
 verified: 2026-12-02
 value: A role-assignment table that says which part of thinking AI may do, a copy-paste Socratic tutor prompt, and a five-minute citation verification routine.

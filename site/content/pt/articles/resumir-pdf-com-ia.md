@@ -12,7 +12,7 @@ flow: Preparar o arquivo>Definir o público>Resumir por partes>Conferir com o or
 glance: Método=resumir por partes e depois juntar|Risco=número trocado ou ressalva omitida|Regra=cada afirmação importante volta ao original
 anchors: resumir PDF com IA|resumir documentos com IA|resumo de PDF|resumir relatórios com IA
 sources: Envio de arquivos ao Claude (ajuda)|https://support.claude.com/en/articles/8241126;;Suporte a PDF na API do Claude|https://platform.claude.com/docs/en/build-with-claude/pdf-support;;Lost in the Middle: How Language Models Use Long Contexts (arXiv)|https://arxiv.org/abs/2307.03172;;NotebookLM|https://notebooklm.google/
-related: context, hallucination, prompts, rag
+related: context, hallucination, ai-email-writer, prompts, rag
 level: Iniciante
 value: A map-reduce summarization prompt pair plus a tested shell loop that checks every number in an AI summary against the PDF text, and a rule for when not to summarize at all.
 verified: 2026-12-02

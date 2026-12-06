@@ -12,7 +12,7 @@ flow: Décrire le bug>Donner le même contexte aux deux>Comparer les correctifs>
 glance: Verdict=Pas de gagnant universel|Meilleur test=Ton propre code|Toujours=Lancer les tests
 anchors: ChatGPT vs Claude pour coder|ChatGPT vs Claude|assistant de code IA|IA pour programmer|assistants de programmation
 sources: Présentation de Claude Code|https://code.claude.com/docs/en/overview;;Documentation OpenAI Codex|https://learn.chatgpt.com/docs;;Page des tarifs de ChatGPT|https://chatgpt.com/pricing;;Page des tarifs de Claude|https://claude.com/pricing
-related: compare, claude-code, agents, prompt-engineering-guide
+related: compare, claude-code, vibe-coding-checklist, agents, prompt-engineering-guide
 level: Intermediate
 value: Une procédure répétable avec une branche par assistant, un test d'acceptation écrit à l'avance et une grille de notation au lieu d'un verdict au ressenti.
 format: story-case

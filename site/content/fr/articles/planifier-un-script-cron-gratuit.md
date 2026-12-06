@@ -11,7 +11,7 @@ flow: Lancer à la main>Ajouter log et verrou>Choisir un planificateur>Tester to
 glance: Coût=gratuit sur ton propre ordinateur|Risque principal=échec silencieux|À vérifier d'abord=la machine était-elle éveillée
 anchors: planifier un script|cron pour débutants|planifier un script Python|launchd ou cron
 sources: crontab(5) manual page|https://man7.org/linux/man-pages/man5/crontab.5.html;;Apple: scheduling timed jobs (archived)|https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html;;GitHub Docs: schedule event|https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule;;GitHub Docs: Actions billing|https://docs.github.com/en/billing/concepts/product-billing/github-actions
-related: automation, api-key-safety, rate-limit-429, git-for-ai-coding
+related: automation, api-key-safety, ai-crawlers, rate-limit-429, git-for-ai-coding
 level: Débutant
 value: Un enveloppeur de tâche exécutable, en bibliothèque standard, avec verrou, log et contrôle de fraîcheur, plus un runbook symptôme par symptôme pour les tâches qui ne se sont pas lancées.
 format: incident-runbook

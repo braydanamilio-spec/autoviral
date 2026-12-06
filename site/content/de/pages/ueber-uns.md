@@ -22,7 +22,7 @@ AI Step Guide ist die Heimat der Bildungskanäle der Familie **AI Step by Step**
 
 1. **Eigene Inhalte.** Guides und Skripte werden für dieses Projekt geschrieben. Wir kopieren keine Skripte oder Artikel anderer Creator.
 2. **Quellen und Genauigkeit.** Wir erklären Konzepte, die stabil bleiben, und sagen es offen, wenn sich Preise, Limits oder Befehle häufig ändern. Wir erfinden keine Statistiken, Erfahrungsberichte oder Fallstudien. Wenn wir Nachrichten zitieren, nennen wir Quelle und Datum.
-3. **KI ist Teil unseres Prozesses, und das sagen wir auch.** Entwürfe entstehen mit KI-Unterstützung. Ein Mensch prüft die Inhalte vor der Veröffentlichung. Die Sprecherstimme in unseren Videos ist KI-generiert, und unsere Videobeschreibungen weisen darauf hin.
+3. **KI ist Teil unseres Prozesses, und das sagen wir auch.** Entwürfe entstehen mit KI-Unterstützung und werden vor der Veröffentlichung von einer zweiten KI und automatisierten Tests geprüft; ein Mensch liest nicht jede Seite vorab, sondern die Berichte und behebt, was gemeldet wird. Die Sprecherstimme in unseren Videos ist KI-generiert, und unsere Videobeschreibungen weisen darauf hin.
 4. **Erst kostenlos.** Wir bauen Workflows möglichst auf kostenlose Tarife auf, damit jeder mitmachen kann.
 5. **Korrekturen.** Wenn du einen Fehler findest, sag uns über die oben genannten Kanäle Bescheid. Wir beheben ihn und vermerken das Aktualisierungsdatum auf der Seite.
 

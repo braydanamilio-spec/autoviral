@@ -10,7 +10,7 @@ flow: Ollamaを入れる>モデルを取得>クラウドを切る>接続を切�
 glance: ローカルアドレス=127.0.0.1:11434|ネットが必要=ダウンロード時|メモリ確認=ollama ps
 anchors: AIをオフラインで実行|ローカルLLM|Ollama|パソコンでAIモデルを動かす
 sources: Ollama quickstart|https://docs.ollama.com/quickstart;;Ollama FAQ|https://docs.ollama.com/faq;;Ollama CLI reference|https://docs.ollama.com/cli;;Ollama API: generate|https://docs.ollama.com/api/generate;;Ollama API: list models|https://docs.ollama.com/api/tags;;Ollama API: authentication|https://docs.ollama.com/api/authentication;;Ollama: context length|https://docs.ollama.com/context-length;;Ollama on GitHub|https://github.com/ollama/ollama
-related: llm-explained, choosing-an-ai-model, context, safety
+related: llm-explained, choosing-an-ai-model, ai-glossary, context, safety
 level: 初心者
 value: リモートモデルを拒否して速度を測る標準ライブラリだけのPythonクライアントと、メモリの見積もり、オフライン実証テスト。
 format: mini-project

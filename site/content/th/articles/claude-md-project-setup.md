@@ -12,7 +12,7 @@ flow: รัน /init>ตัดส่วนที่ไม่จำเป็น>
 glance: ไฟล์=CLAUDE.md ที่รากโปรเจกต์|ขนาดที่แนะนำ=ไม่เกินประมาณ 200 บรรทัด|ข้อควรจำ=เป็นคำแนะนำ ไม่ใช่การบังคับ
 anchors: CLAUDE.md|ตั้งค่า Claude Code|ไฟล์ CLAUDE.md|ตั้งค่า Claude Code ด้วย CLAUDE.md
 sources: Claude Code memory and CLAUDE.md|https://code.claude.com/docs/en/memory;;Claude Code best practices|https://code.claude.com/docs/en/best-practices;;Claude Code hooks guide|https://code.claude.com/docs/en/hooks-guide
-related: claude-code, context, agents
+related: claude-code, context, claude-code-vs-codex-copilot, agents
 level: ปานกลาง
 verified: 2026-12-02
 value: A decision table for CLAUDE.md vs rules vs skills vs hooks, plus a tested-pattern hook script and settings snippet from the official docs that actually blocks edits, and its known limit.

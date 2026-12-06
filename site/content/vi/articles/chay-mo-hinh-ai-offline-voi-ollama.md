@@ -10,7 +10,7 @@ flow: Cài Ollama>Tải mô hình>Tắt cloud>Ngắt mạng thử>Gọi API cụ
 glance: Địa chỉ cục bộ=127.0.0.1:11434|Cần mạng=khi tải về|Xem bộ nhớ=ollama ps
 anchors: chạy AI offline|mô hình AI trên máy tính|Ollama|LLM cục bộ
 sources: Ollama quickstart|https://docs.ollama.com/quickstart;;Ollama FAQ|https://docs.ollama.com/faq;;Ollama CLI reference|https://docs.ollama.com/cli;;Ollama API: generate|https://docs.ollama.com/api/generate;;Ollama API: list models|https://docs.ollama.com/api/tags;;Ollama API: authentication|https://docs.ollama.com/api/authentication;;Ollama: context length|https://docs.ollama.com/context-length;;Ollama on GitHub|https://github.com/ollama/ollama
-related: llm-explained, choosing-an-ai-model, context, safety
+related: llm-explained, choosing-an-ai-model, ai-glossary, context, safety
 level: Người mới
 value: Script Python chuẩn chặn mô hình từ xa và đo tốc độ, kèm cách ước lượng bộ nhớ và phép thử chứng minh chạy không mạng.
 format: mini-project

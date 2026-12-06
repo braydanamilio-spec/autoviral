@@ -10,7 +10,7 @@ flow: Schlüssel aus dem Code halten>.env ignorieren>Dateien und Historie scanne
 glance: Geleakter Schlüssel=zuerst widerrufen|.gitignore=nur ungetrackte Dateien|Teilen=Namen, nie Werte
 anchors: API-Schlüssel sicher speichern|API-Key Leak|.env Datei Git|API-Schlüssel rotieren
 sources: OWASP Secrets Management Cheat Sheet|https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html;;GitHub: removing sensitive data|https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository;;GitHub: about secret scanning|https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning;;GitHub: about push protection|https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection;;Git: gitignore|https://git-scm.com/docs/gitignore;;Git: git log|https://git-scm.com/docs/git-log;;Python: os.environ|https://docs.python.org/3/library/os.html;;OpenAI Help: API key safety|https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety;;Claude Code: permissions|https://code.claude.com/docs/en/permissions
-related: safety, claude-code, mcp-config-errors, claude-md-project-setup
+related: safety, claude-code, get-api-key, ai-on-phone, mcp-config-errors, claude-md-project-setup
 level: Einsteiger
 value: Ein Scanner mit Standardbibliothek, der gefundene Werte nie ausgibt, eine getestete Git-Abfolge für eine getrackte .env und ein Leak-Runbook.
 format: incident-runbook

@@ -10,7 +10,7 @@ flow: घटना होती है>भेजने वाला body पर 
 glance: पहले जाँचें=parse या कार्रवाई से पहले|तुलना करें=hmac.compare_digest से|यह भी सँभालें=replay और duplicate
 anchors: webhook क्या है|webhook signature verify करना|webhook HMAC Python|webhook replay attack
 sources: GitHub: validating webhook deliveries|https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries;;GitHub: best practices for webhooks|https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks;;Stripe: receive events in your webhook endpoint|https://docs.stripe.com/webhooks;;Python: hmac module|https://docs.python.org/3/library/hmac.html;;Python: http.server module|https://docs.python.org/3/library/http.server.html
-related: api-key-safety, automation, rate-limit-429, prompt-injection
+related: api-key-safety, automation, n8n-pricing-api-community, rate-limit-429, prompt-injection
 level: मध्यम
 value: जाँचा हुआ stdlib receiver जो GitHub के प्रकाशित test vector को परखता है और फिर छेड़छाड़, replay, duplicate, बिगड़े header और key rotation के मामले offline आज़माता है।
 format: mini-project

@@ -12,7 +12,7 @@ flow: Disparador por correo nuevo>Clasificar>Redactar respuesta>Aprobación huma
 glance: Ideal para=Buzones compartidos|Regla central=Una persona aprueba cada respuesta|Herramienta=n8n con un modelo de IA
 anchors: automatizar el correo con IA|automatizar correo con n8n|automatización de correo con IA|flujo de correo en n8n
 sources: Documentación del nodo Gmail de n8n|https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/;;Intervención humana en llamadas a herramientas de IA (documentación de n8n)|https://docs.n8n.io/advanced-ai/human-in-the-loop-tools;;Crear agentes eficaces (Anthropic)|https://www.anthropic.com/research/building-effective-agents;;Marco de gestión de riesgos de IA del NIST|https://www.nist.gov/itl/ai-risk-management-framework
-related: automation, safety, n8n-tutorial-beginners, n8n-vs-zapier-make
+related: automation, safety, n8n-docker, n8n-tutorial-beginners, n8n-vs-zapier-make
 level: Intermedio
 verified: 2026-12-02
 format: troubleshooting

@@ -11,7 +11,7 @@ flow: Simpan yang asli>Kenali noisenya>Ambil sampel>Kurangi perlahan>Dengarkan>E
 glance: Biaya=gratis|Alat=Audacity atau FFmpeg|Waspadai=suara berair dan kosong
 anchors: menghilangkan noise pada audio|pengurangan noise gratis|ffmpeg afftdn|noise profile audacity
 sources: FFmpeg filters: afftdn, arnndn, anlmdn, highpass|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity manual: Noise Reduction|https://manual.audacityteam.org/man/noise_reduction.html;;MDN: noiseSuppression constraint|https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/noiseSuppression
-related: audio-loudness, srt-subtitles, ai-meeting-notes, free-ai-video-tools, compress-video
+related: audio-loudness, srt-subtitles, sharpen-photo, ai-meeting-notes, free-ai-video-tools, compress-video
 level: Pemula
 value: Tabel gejala, hasil uji afftdn terukur yang menunjukkan pentingnya setelan noise floor, dan pengukur noise floor berbasis stdlib.
 format: troubleshooting

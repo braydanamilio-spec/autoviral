@@ -10,7 +10,7 @@ flow: 固定トークンを数える>1ステップ分を数える>ステップ�
 glance: 根本原因=履歴を毎ステップ再送|20ステップ=入力595,000トークン（仮定）|最初の対策=ステップ数に上限
 anchors: AIエージェント 費用|AIエージェント 運用コスト|Claude API 料金計算|プロンプトキャッシュ 節約
 sources: Claude API pricing|https://platform.claude.com/docs/en/about-claude/pricing;;Claude: prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Claude: tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: token counting|https://platform.claude.com/docs/en/build-with-claude/token-counting
-related: agents, caching, context, tokens
+related: agents, caching, claude-api-errors-and-cost, context, tokens
 level: 中級者
 value: ステップ数で見る実行可能なコストモデル、Claude 3モデルのキャッシュ有無の比較表、効果の順に並べた対策。
 format: experiment

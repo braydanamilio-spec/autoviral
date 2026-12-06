@@ -12,7 +12,7 @@ flow: Rassembler les faits>Coller l'offre>Réécrire>Vérifier les faits>Mettre 
 glance: Temps=environ une soirée|Coût=les offres gratuites suffisent|Risque=compétences et dates inventées
 anchors: créer un CV avec l'IA|rédacteur de CV IA|réécrire son CV avec l'IA|outils d'IA pour CV|CV compatible ATS
 sources: Responsible AI in Recruitment (gouvernement britannique)|https://www.gov.uk/government/publications/responsible-ai-in-recruitment-guide/responsible-ai-in-recruitment;;ICO : décision automatisée et profilage dans le recrutement|https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/recruitment-and-selection/automated-decision-making-and-profiling-for-recruitment-and-selection;;Santa Clara University Career Center : erreurs de mise en forme fréquentes face aux ATS|https://www.scu.edu/careercenter/toolkit/job-scan-common-ats-resume-formatting-mistakes/;;Documentation Anthropic sur le prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: prompts, hallucination, prompt-engineering-guide, best-free-ai-tools
+related: prompts, hallucination, ai-interview-practice, prompt-engineering-guide, best-free-ai-tools
 level: Débutant
 verified: 2026-12-02
 value: Un processus d'audit des affirmations pour les CV retouchés par IA (registre de preuves, marqueurs [NUMBER?], prompt de second passage contre les affirmations non étayées) et un tableau pour choisir entre adapter ou garder un CV maître.

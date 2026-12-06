@@ -12,7 +12,7 @@ flow: Триггер>Получение данных>Обработка>Дейс
 glance: Что это=конструктор автоматизаций из узлов|Для кого=новички без программирования|Главный риск=права доступа и тихие ошибки
 anchors: n8n для начинающих|n8n|руководство по n8n|автоматизация в n8n|workflow в n8n
 sources: Знакомство с n8n (официальная документация)|https://docs.n8n.io/try-it-out/;;Хостинг n8n (официальная документация)|https://docs.n8n.io/hosting/;;Узел Google Sheets в n8n|https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets;;Обработка ошибок в n8n|https://docs.n8n.io/flow-logic/error-handling/;;Исполнения (executions) в n8n|https://docs.n8n.io/workflows/executions/
-related: agents, safety, free-workflow
+related: agents, safety, automate-email-with-n8n, free-workflow
 level: Начинающий
 value: A copy-paste idempotent weekly-sync pattern for n8n (Code node filter, upsert by key, error workflow) plus a decision table for workflow vs agent and cloud vs self-hosted.
 verified: 2026-12-02

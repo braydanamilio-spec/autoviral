@@ -10,7 +10,7 @@ flow: Define un esquema>Usa salida estructurada>Revisa el motivo de parada>Valid
 glance: Mejor opción=esquema impuesto por la API|Sigue haciendo falta=comprobaciones en tu código|Vigila=rechazos y cortes
 anchors: salida estructurada de un LLM|obtener JSON de un LLM|JSON schema LLM|hacer que la IA devuelva JSON
 sources: Claude: salidas estructuradas|https://platform.claude.com/docs/en/build-with-claude/structured-outputs;;OpenAI: salidas estructuradas|https://developers.openai.com/api/docs/guides/structured-outputs;;API de Gemini: salida estructurada|https://aistudio.google.com/docs/structured-output;;Python: módulo json|https://docs.python.org/3/library/json.html
-related: prompts, system-prompts, agents, prompt-injection
+related: prompts, system-prompts, system-vs-user-prompt, ai-regex, agents, prompt-injection
 level: Intermedio
 value: Un validador con biblioteca estándar y un bucle de reintentos, probados, que rechazan entradas que Python acepta por defecto, más una tabla de síntoma y solución.
 format: troubleshooting

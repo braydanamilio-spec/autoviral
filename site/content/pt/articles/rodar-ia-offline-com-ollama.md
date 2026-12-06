@@ -10,7 +10,7 @@ flow: Instale o Ollama>Baixe um modelo>Desligue a nuvem>Desconecte e teste>Chame
 glance: Endereço local=127.0.0.1:11434|Precisa de internet=para downloads|Ver a memória=ollama ps
 anchors: rodar IA offline|LLM local|Ollama|rodar modelo de IA no computador
 sources: Início rápido do Ollama|https://docs.ollama.com/quickstart;;FAQ do Ollama|https://docs.ollama.com/faq;;Referência da CLI do Ollama|https://docs.ollama.com/cli;;API do Ollama: generate|https://docs.ollama.com/api/generate;;API do Ollama: listar modelos|https://docs.ollama.com/api/tags;;API do Ollama: autenticação|https://docs.ollama.com/api/authentication;;Ollama: tamanho de contexto|https://docs.ollama.com/context-length;;Ollama no GitHub|https://github.com/ollama/ollama
-related: llm-explained, choosing-an-ai-model, context, safety
+related: llm-explained, choosing-an-ai-model, ai-glossary, context, safety
 level: Beginner
 value: Um cliente Python só com a biblioteca padrão que recusa modelos remotos e mede a velocidade, mais uma estimativa de memória e um teste que prova o funcionamento offline.
 format: mini-project

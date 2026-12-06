@@ -12,7 +12,7 @@ flow: เตรียมไฟล์>ขอโครงสร้าง>บัง
 glance: เหมาะกับ=รายงานและงานวิจัยยาว|กฎหลัก=อ้างข้อความแล้วตรวจ|ระวัง=รายละเอียดที่หายหรือแต่งขึ้น
 anchors: AI สรุป PDF|สรุป PDF ด้วย AI|AI สรุปเอกสาร|สรุปรายงานยาวด้วย AI
 sources: File upload limits in Gemini Apps|https://support.google.com/gemini/answer/14903178;;Learn about Gemini Notebook (formerly NotebookLM)|https://support.google.com/notebooklm/answer/16164461;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745
-related: context, hallucination, notebooklm-guide, ai-for-research-papers
+related: context, hallucination, ai-email-writer, notebooklm-guide, ai-for-research-papers
 level: ผู้เริ่มต้น
 verified: 2026-12-02
 value: พรอมต์สรุปแบบอ้างข้อความแล้วตรวจ สคริปต์สั้น ๆ ที่ตรวจเชิงกลว่าข้อความอ้างทุกข้อของ AI มีอยู่ใน PDF และประมาณการเวลาตรวจโดยระบุสมมติฐาน

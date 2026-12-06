@@ -12,7 +12,7 @@ flow: List chores>Pick one tool>Write your voice rules>Test on real cases>Review
 glance: Best for=Solo owners and tiny teams|Start with=Reply drafts and FAQs|Key rule=Human sends, AI drafts
 anchors: AI tools for small business|AI for small business|small business AI|AI for a small shop
 sources: FTC: Crackdown on deceptive AI claims (Sept 2024)|https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents
-related: automation, safety, best-free-ai-tools, prompts
+related: automation, safety, faq-chatbot, best-free-ai-tools, prompts
 level: Beginner
 verified: 2026-12-02
 value: A copy-paste customer-reply prompt with a facts-sheet guard, a draft-versus-auto-send decision table and a worked time-saving calculation with stated assumptions.

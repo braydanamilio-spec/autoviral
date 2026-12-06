@@ -12,7 +12,7 @@ flow: Oturum açın>Günlük işleri deneyin>Dosya ekleyin>Bir Gem oluşturun>Ya
 glance: En uygun=Günlük yazılar ve Google uygulamaları|Gerekli=Bir Google hesabı|Dikkat=Bilgileri ve sınırları kontrol edin
 anchors: Gemini yeni başlayanlar rehberi|Gemini nasıl kullanılır|yeni başlayanlar için Google Gemini|yeni başlayanlar için Gemini
 sources: Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;Use Gems in Gemini Apps|https://support.google.com/gemini/answer/15146780;;File upload limits in Gemini Apps|https://support.google.com/gemini/answer/14903178;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: compare, context, best-free-ai-tools, chatgpt-vs-claude-coding
+related: compare, context, markdown-for-ai, best-free-ai-tools, chatgpt-vs-claude-coding
 level: Başlangıç
 verified: 2026-12-02
 value: Gemini'nin ücretsiz hesap sınırlarının ve Gem'lerden becerilere (skills) geçişin sade bir haritası, kopyalayıp yapıştırılabilen bir dosya sorusu istemi ve sayılar ile alıntılar için güvenmeden önce denetleme rutini.

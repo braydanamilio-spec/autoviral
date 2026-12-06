@@ -11,7 +11,7 @@ glance: Heading=space after #|Pasted code=fence it|Raw symbols=viewer not render
 anchors: markdown for prompts|markdown basics|markdown in ChatGPT answers|code fence
 sources: CommonMark specification 0.31.2|https://spec.commonmark.org/0.31.2/;;GitHub Flavored Markdown specification|https://github.github.com/gfm/;;GitHub Docs: basic writing and formatting syntax|https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax;;Anthropic: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI: prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering
 resource: prompts
-related: prompts, system-prompts, structured-output, prompt-injection
+related: prompts, system-prompts, ai-for-small-business, ai-email-writer, structured-output, prompt-injection
 level: Beginner
 value: A mark-by-mark teardown tied to prompting and reading AI replies, with a runnable offline linter for three silent mistakes.
 format: teardown

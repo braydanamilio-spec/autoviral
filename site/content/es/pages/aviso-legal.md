@@ -36,7 +36,7 @@ Esas plataformas las operan terceros y tienen sus propias condiciones y práctic
 ## 5. Política editorial en breve
 
 - **Propósito:** explicamos las herramientas de IA a principiantes y profesionales en pasos claros.
-- **Proceso:** el contenido se redacta con ayuda de IA y una persona lo revisa antes de su publicación (véase la [Divulgación de Contenido de IA](@page:ai)).
+- **Proceso:** el contenido se redacta con ayuda de IA y, antes de su publicación, lo comprueban una segunda IA y pruebas automatizadas; una persona lee los informes y se ocupa de las correcciones (véase la [Divulgación de Contenido de IA](@page:ai)).
 - **Independencia:** no vendemos valoraciones. Cualquier relación comercial se divulga (véase la [Divulgación de Afiliados e Ingresos](@page:affiliate)).
 - **Exactitud:** verificamos las funciones y los límites cuando escribimos, pero las herramientas cambian; véase el [Descargo de Responsabilidad](@page:disclaimer).
 - **Sin asesoramiento:** no ofrecemos asesoramiento de inversión, médico, jurídico ni de seguridad.

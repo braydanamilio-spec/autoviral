@@ -12,7 +12,7 @@ flow: 同意を得る>文字起こしを取る>テンプレートで要約>細�
 glance: 成果物=決定、担当者、期限|最重要=先に同意を得る|必ず=送る前に確認
 anchors: AI議事録|AI 議事録作成|会議の要約|AI会議要約|自動議事録
 sources: Google Meet Help: take notes with Gemini|https://support.google.com/meet/answer/14754931;;OpenAI prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: safety, prompts, best-free-ai-tools, ai-tools-for-students
+related: safety, prompts, prompt-templates-for-work, best-free-ai-tools, ai-tools-for-students
 level: 初心者
 value: 決定とアクションごとに根拠の引用を必須にするJSONテンプレート。要約を検証でき、タスク管理ツールにも流し込めます。
 format: teardown

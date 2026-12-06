@@ -10,7 +10,7 @@ flow: Conta i token fissi>Conta i token per passo>Scegli il numero di passi>Calc
 glance: Causa di fondo=la cronologia viene reinviata a ogni passo|20 passi=595.000 token di input (ipotesi)|Primo rimedio=limitare i passi
 anchors: costo di un agente IA|quanto costa eseguire un agente IA|calcolatore dei costi dell'API Claude|risparmio con il prompt caching
 sources: Prezzi dell'API di Claude|https://platform.claude.com/docs/en/about-claude/pricing;;Claude: prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Claude: panoramica sull'uso degli strumenti|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: conteggio dei token|https://platform.claude.com/docs/en/build-with-claude/token-counting
-related: agents, caching, context, tokens
+related: agents, caching, claude-api-errors-and-cost, context, tokens
 level: Intermediate
 value: Un modello di costo eseguibile in base al numero di passi, una tabella per tre modelli Claude con e senza cache e le leve ordinate per effetto.
 format: experiment

@@ -11,7 +11,7 @@ flow: CC बटन खोजें>भाषा चुनें>दूसरा 
 glance: CC बटन नहीं=आम तौर पर उस वीडियो में captions नहीं|दर्शक का उपाय=भाषा और सेटिंग|अपलोडर का उपाय=Studio का Subtitles पेज
 anchors: YouTube पर सबटाइटल नहीं दिख रहे|YouTube captions काम नहीं कर रहे|YouTube CC बटन ग़ायब|automatic captions नहीं आ रहे
 sources: YouTube सहायता: automatic captioning|https://support.google.com/youtube/answer/6373554;;YouTube सहायता: caption सेटिंग|https://support.google.com/youtube/answer/100078;;YouTube सहायता: TV और game console पर captions|https://support.google.com/youtube/answer/15921047;;YouTube सहायता: subtitles और captions जोड़ें|https://support.google.com/youtube/answer/2734796;;YouTube सहायता: captions संपादित करें या हटाएँ|https://support.google.com/youtube/answer/2734705;;YouTube सहायता: समर्थित subtitle फ़ाइलें|https://support.google.com/youtube/answer/2734698
-related: srt-subtitles, ai-for-youtube-creators, transcribe-audio, denoise-audio
+related: srt-subtitles, ai-for-youtube-creators, schedule-scripts, transcribe-audio, denoise-audio
 level: शुरुआती
 value: दर्शक और अपलोडर के लिए अलग निदान, CC बटन के व्यवहार से शुरू, और फ़ोन, कंप्यूटर, TV और YouTube Studio की अलग जाँच।
 format: decision-tree

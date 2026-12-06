@@ -11,7 +11,7 @@ flow: Trova la fonte>Leggi la provenienza>Controlla la filigrana>Esamina i pixel
 glance: Miglior primo passo=trovare la fonte|Un mancato riscontro prova=pochissimo|In dubbio=non condividere
 anchors: come capire se un'immagine è generata dall'IA|riconoscere immagini IA|questa foto è IA|controllare le Content Credentials
 sources: C2PA: documento esplicativo|https://spec.c2pa.org/specifications/specifications/2.2/explainer/Explainer.html;;C2PA: FAQ|https://c2pa.org/faqs/;;Google: verificare i contenuti generati dall'IA in Gemini|https://support.google.com/gemini/answer/16722517;;IPTC: guida ai metadati fotografici|https://www.iptc.org/std/photometadata/documentation/userguide/;;FBI IC3: IA generativa e frodi|https://www.ic3.gov/PSA/2024/PSA241203
-related: safety, hallucination, free-ai-image-generators, ai-privacy-checklist, voice-clone-scams
+related: safety, hallucination, ai-crawlers, free-ai-image-generators, ai-privacy-checklist, voice-clone-scams
 level: Principiante
 value: Una tabella riscontro contro mancato riscontro per ogni controllo e uno script offline che cerca marcatori di provenienza, con i limiti spiegati chiaramente.
 format: checklist

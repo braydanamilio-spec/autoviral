@@ -12,7 +12,7 @@ flow: Datei vorbereiten>Struktur verlangen>Zitate fordern>Stichproben prüfen>Br
 glance: Am besten für=Lange Berichte und Paper|Hauptregel=Zitieren und prüfen|Achtung=Fehlende oder erfundene Details
 anchors: PDF mit KI zusammenfassen|PDF zusammenfassen mit KI|KI Dokumentzusammenfassung|langen Bericht mit KI zusammenfassen
 sources: Upload-Limits für Dateien in Gemini-Apps|https://support.google.com/gemini/answer/14903178;;Über Gemini Notebook (früher NotebookLM)|https://support.google.com/notebooklm/answer/16164461;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Hilfe zu Gemini-Apps|https://support.google.com/gemini/answer/13275745
-related: context, hallucination, notebooklm-guide, ai-for-research-papers
+related: context, hallucination, ai-email-writer, notebooklm-guide, ai-for-research-papers
 level: Einsteiger
 verified: 2026-12-02
 value: Ein Zitieren-dann-prüfen-Prompt für Zusammenfassungen, ein kleines Skript, das jedes KI-Zitat mechanisch gegen den PDF-Text prüft, und eine Schätzung der Prüfzeit mit offengelegten Annahmen.

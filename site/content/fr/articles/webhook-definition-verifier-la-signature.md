@@ -10,7 +10,7 @@ flow: Un événement survient>L'émetteur signe le corps>Tu vérifies les octets
 glance: Vérifier d'abord=avant d'analyser ou d'agir|Comparer avec=hmac.compare_digest|Gérer aussi=rejeux et doublons
 anchors: c'est quoi un webhook|vérifier la signature d'un webhook|webhook HMAC Python|attaque par rejeu de webhook
 sources: GitHub: validating webhook deliveries|https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries;;GitHub: best practices for webhooks|https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks;;Stripe: receive events in your webhook endpoint|https://docs.stripe.com/webhooks;;Python: hmac module|https://docs.python.org/3/library/hmac.html;;Python: http.server module|https://docs.python.org/3/library/http.server.html
-related: api-key-safety, automation, rate-limit-429, prompt-injection
+related: api-key-safety, automation, n8n-pricing-api-community, rate-limit-429, prompt-injection
 level: Intermédiaire
 value: Un récepteur testé, en bibliothèque standard, qui vérifie le vecteur de test publié par GitHub puis exerce hors ligne la falsification, le rejeu, le doublon, l'en-tête malformé et la rotation de clé.
 format: mini-project

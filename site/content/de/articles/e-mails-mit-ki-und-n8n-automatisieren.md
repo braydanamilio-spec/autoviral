@@ -12,7 +12,7 @@ flow: Auslöser bei neuer Mail>Einordnen>Antwort entwerfen>Mensch gibt frei>Send
 glance: Ideal für=Sammelpostfächer|Kernregel=Ein Mensch gibt jede Antwort frei|Werkzeug=n8n mit einem KI-Modell
 anchors: E-Mails mit KI automatisieren|E-Mails mit n8n automatisieren|KI E-Mail-Automatisierung|n8n E-Mail-Workflow
 sources: n8n Gmail node documentation|https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/;;Human-in-the-loop for AI tool calls (n8n docs)|https://docs.n8n.io/advanced-ai/human-in-the-loop-tools;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: automation, safety, n8n-tutorial-beginners, n8n-vs-zapier-make
+related: automation, safety, n8n-docker, n8n-tutorial-beginners, n8n-vs-zapier-make
 level: Mittelstufe
 verified: 2026-12-02
 format: troubleshooting

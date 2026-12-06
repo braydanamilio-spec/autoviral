@@ -11,7 +11,7 @@ flow: 질문 고르기>기준 쓰기>답변 기록>코드로 채점>깨진 항�
 glance: 시작 세트=12건|비교 방식=사례별 이전 대 새 버전|차단 조건=중요 사례가 깨질 때
 anchors: 초보자 LLM 평가|프롬프트 평가 방법|프롬프트 회귀 테스트|두 프롬프트 비교
 sources: Claude: define success criteria and build evaluations|https://platform.claude.com/docs/en/test-and-evaluate/develop-tests;;OpenAI: evaluation best practices|https://developers.openai.com/api/docs/guides/evaluation-best-practices;;NIST Handbook: confidence intervals for a proportion|https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
-related: prompts, prompt-engineering-guide, system-prompts, choosing-an-ai-model
+related: prompts, prompt-engineering-guide, ai-regex, system-prompts, choosing-an-ai-model
 level: 입문
 value: 점수가 더 높은 버전도 차단해야 하는 경우를 샘플 데이터로 보여 주는 실행 가능한 Python 채점기. 신뢰구간과 부호검정도 계산해요.
 format: mini-project-walkthrough

@@ -12,7 +12,7 @@ flow: 반복 업무 고르기>뼈대 만들기>빈칸 채우기>결과 점검>�
 glance: 구성=역할, 목표, 자료, 형식, 기준|사용법=빈칸만 바꿔 재사용|주의=사실과 개인정보는 직접 확인
 anchors: ChatGPT 업무 프롬프트|업무용 프롬프트|프롬프트 템플릿|업무 프롬프트 모음|프롬프트 틀
 sources: OpenAI 프롬프트 엔지니어링 가이드|https://developers.openai.com/api/docs/guides/prompt-engineering;;Claude 프롬프트 작성 모범 사례|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;Anthropic 프롬프트 엔지니어링 모범 사례 글|https://claude.com/blog/best-practices-for-prompt-engineering;;OpenAI 데이터 제어 FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq
-related: prompts, tokens, context, safety
+related: prompts, tokens, ai-presentations, context, safety
 level: 입문
 verified: 2026-12-02
 value: A delimiter-hardened template skeleton that treats pasted text as data, a versioned template test routine, and a decision table for single template vs chained prompts.

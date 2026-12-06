@@ -12,7 +12,7 @@ flow: /init çalıştırın>Taslağı kırpın>Kural ekleyin>Dosya içe aktarın
 glance: En uygun=Tekrarlanan proje talimatları|Hedef=Kısa ve belirli|Unutmayın=Bu bağlamdır, zorlama değil
 anchors: CLAUDE.md|Claude Code CLAUDE.md ayarlama|CLAUDE.md dosyası|Claude Code proje kurulumu
 sources: How Claude remembers your project (Claude Code docs)|https://code.claude.com/docs/en/memory;;Claude Code overview|https://code.claude.com/docs/en/overview;;Model Context Protocol|https://modelcontextprotocol.io;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents
-related: claude-code, context, mcp-server-tutorial, ai-agents-examples
+related: claude-code, context, claude-code-vs-codex-copilot, mcp-server-tutorial, ai-agents-examples
 level: Orta düzey
 verified: 2026-12-02
 format: teardown

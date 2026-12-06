@@ -12,7 +12,7 @@ flow: Ottieni il consenso>Raccogli la trascrizione>Riassumi con un modello>Contr
 glance: Risultato=Decisioni, responsabili, scadenze|Passo chiave=Chiedi prima il consenso|Sempre=Verifica prima di inviare
 anchors: verbali di riunione con IA|appunti con IA|riassunto delle riunioni|riassunto IA di una riunione|verbale automatico
 sources: Guida di Google Meet: prendere appunti con Gemini|https://support.google.com/meet/answer/14754931;;Guida di OpenAI al prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Buone pratiche di prompting di Anthropic|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: safety, prompts, best-free-ai-tools, ai-tools-for-students
+related: safety, prompts, prompt-templates-for-work, best-free-ai-tools, ai-tools-for-students
 level: Principiante
 value: Un modello di verbale in JSON che pretende una citazione di prova per ogni decisione e azione, così i riassunti si possono verificare e passare agli strumenti di attività.
 format: teardown

@@ -187,7 +187,7 @@ Hakkınızda hukuki veya benzer şekilde önemli sonuçlar doğuran otomatik kar
 
 ## 16. Yapay zeka ile oluşturulan içerik
 
-İçeriklerimizin bir kısmı yapay zeka desteğiyle taslak hâline getirilir ve bir kişi tarafından gözden geçirilir; video anlatımlarımız ise yapay zeka tarafından üretilir. Bu, ziyaretçilerin kişisel verilerinin işlenmesini içermez. Ayrıntılar için [Yapay Zeka İçerik Açıklaması](@page:ai) sayfamıza bakın.
+İçeriklerimizin bir kısmı yapay zeka desteğiyle taslak hâline getirilir ve yapay zeka ile otomatik testlerle kontrol edilir; video anlatımlarımız ise yapay zeka tarafından üretilir. Bu, ziyaretçilerin kişisel verilerinin işlenmesini içermez. Ayrıntılar için [Yapay Zeka İçerik Açıklaması](@page:ai) sayfamıza bakın.
 
 ## 17. Bu politikadaki değişiklikler
 

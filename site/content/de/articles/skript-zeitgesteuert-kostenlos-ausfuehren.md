@@ -11,7 +11,7 @@ flow: Von Hand starten>Mit Log und Sperre umhüllen>Scheduler wählen>Sofort tes
 glance: Kosten=Kostenlos auf dem eigenen Rechner|Hauptrisiko=Stiller Ausfall|Zuerst prüfen=War der Rechner wach
 anchors: Skript zeitgesteuert ausführen|Cronjob für Einsteiger|Python-Skript planen|launchd oder cron
 sources: crontab(5) manual page|https://man7.org/linux/man-pages/man5/crontab.5.html;;Apple: scheduling timed jobs (archived)|https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html;;GitHub Docs: schedule event|https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule;;GitHub Docs: Actions billing|https://docs.github.com/en/billing/concepts/product-billing/github-actions
-related: automation, api-key-safety, rate-limit-429, git-for-ai-coding
+related: automation, api-key-safety, ai-crawlers, rate-limit-429, git-for-ai-coding
 level: Einsteiger
 value: Ein lauffähiger Job-Wrapper nur mit der Standardbibliothek, mit Sperre, Log und Veraltungsprüfung, plus ein Runbook Symptom für Symptom für nicht gelaufene Jobs.
 format: incident-runbook

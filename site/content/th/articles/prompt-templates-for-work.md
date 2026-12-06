@@ -12,7 +12,7 @@ flow: จดงานที่ทำซ้ำ>เขียนโครงพร�
 glance: โครงพื้นฐาน=บทบาท งาน บริบท รูปแบบผลลัพธ์ ข้อจำกัด|ใช้ได้กับ=ChatGPT, Claude, Gemini|นิสัยสำคัญ=บันทึกแม่แบบที่ได้ผลไว้ใช้ซ้ำ
 anchors: พรอมต์ ChatGPT สำหรับงานออฟฟิศ|พรอมต์สำหรับงาน|แม่แบบพรอมต์|พรอมต์ ChatGPT
 sources: OpenAI Prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Anthropic Prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;ChatGPT Free FAQ|https://help.openai.com/en/articles/9275245-using-chatgpt-s-free-tier-faq
-related: prompts, hallucination, safety
+related: prompts, hallucination, ai-presentations, safety
 level: ผู้เริ่มต้น
 verified: 2026-12-02
 value: A delimiter-structured reusable template that guards against instructions hidden in pasted text, plus a tiny regression-test routine for versioning prompts and a few-shot vs zero-shot decision rule.

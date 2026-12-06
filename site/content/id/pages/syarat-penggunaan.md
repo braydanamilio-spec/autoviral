@@ -23,7 +23,7 @@ Anda harus sudah cukup umur untuk membuat perjanjian yang mengikat di tempat And
 
 Situs menyediakan informasi edukasi umum tentang alat dan alur kerja kecerdasan buatan. Situs ini bukan nasihat profesional. Secara khusus, tidak ada satu pun di Situs yang merupakan nasihat investasi, keuangan, medis, hukum, pajak, keamanan, atau nasihat profesional lain, dan Anda tidak boleh mengandalkannya sebagai nasihat semacam itu. Konsultasikan dengan profesional yang berkualifikasi sebelum mengambil keputusan di bidang-bidang tersebut. Lihat [Penafian](@page:disclaimer) kami.
 
-Sebagian Konten disusun dengan bantuan AI dan ditinjau oleh manusia, dan narasi video dihasilkan oleh AI. Alat AI dapat membuat kesalahan, dan alat serta harga berubah dengan cepat. Anda bertanggung jawab memeriksa informasi sebelum bertindak berdasarkannya. Lihat [Pengungkapan Konten AI](@page:ai) kami.
+Sebagian Konten disusun dengan bantuan AI dan diperiksa oleh AI serta pengujian otomatis, dan narasi video dihasilkan oleh AI. Alat AI dapat membuat kesalahan, dan alat serta harga berubah dengan cepat. Anda bertanggung jawab memeriksa informasi sebelum bertindak berdasarkannya. Lihat [Pengungkapan Konten AI](@page:ai) kami.
 
 ## 4. Kekayaan intelektual
 

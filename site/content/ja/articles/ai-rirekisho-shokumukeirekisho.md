@@ -12,7 +12,7 @@ flow: 事実を書き出す>AIに整理させる>数字と表現を確認>読み
 glance: 基本=事実は自分、文章の整理はAI|禁止=経歴や数字を盛ること|注意=個人情報は伏せて入力
 anchors: AI履歴書|職務経歴書の作り方|AIで職務経歴書|履歴書の書き方|AI 職務経歴書
 sources: OpenAI Data Controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;ChatGPT Free Tier FAQ|https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq;;Anthropic プロンプトエンジニアリング概要|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
-related: prompts,hallucination,safety
+related: prompts, hallucination, ai-interview-practice, safety
 level: 初心者
 value: A second-pass evidence-check prompt that flags unsupported or inflated sentences in an AI-rewritten CV, plus a guide for choosing chronological vs skills-based layout.
 verified: 2026-12-02

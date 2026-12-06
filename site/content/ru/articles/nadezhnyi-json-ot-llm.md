@@ -12,7 +12,7 @@ flow: Описать схему>Включить структурированн�
 glance: Лучший вариант=схема, соблюдаемая API|Всё равно нужны=проверки в вашем коде|Следить за=отказами и обрывами
 anchors: структурированный вывод LLM|получить JSON от LLM|JSON Schema для LLM|ИИ возвращает JSON
 sources: Claude: структурированные выводы|https://platform.claude.com/docs/en/build-with-claude/structured-outputs;;OpenAI: структурированные выводы|https://developers.openai.com/api/docs/guides/structured-outputs;;Gemini API: структурированный вывод|https://aistudio.google.com/docs/structured-output;;Python: модуль json|https://docs.python.org/3/library/json.html
-related: prompts, system-prompts, agents, prompt-injection
+related: prompts, system-prompts, system-vs-user-prompt, ai-regex, agents, prompt-injection
 level: Средний
 value: Проверенный валидатор на стандартной библиотеке и цикл повторов, отклоняющие ввод, который Python по умолчанию принимает, плюс таблица «симптом — решение».
 format: troubleshooting

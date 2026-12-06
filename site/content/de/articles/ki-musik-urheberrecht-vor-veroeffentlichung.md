@@ -11,7 +11,7 @@ flow: Lizenz lesen>Eingaben prüfen>Auf Ähnlichkeit hören>Offenlegen>Dokumenti
 glance: Zwei Fragen=darf ich es nutzen und gehört es mir|Zuerst prüfen=Tarifbedingungen am Tag der Erzeugung|Aufbewahren=ein datierter Eintrag pro Track
 anchors: KI Musik Urheberrecht|darf ich KI-Musik veröffentlichen|KI-Song kommerziell nutzen|KI-Musik kennzeichnen
 sources: U.S. Copyright Office: AI report Part 2 announcement|https://www.copyright.gov/newsnet/2025/1060.html;;Government News (Vietnam): conditions for protecting AI-assisted works|https://baochinhphu.vn/dieu-kien-de-tac-pham-do-ai-ho-tro-tao-ra-duoc-phap-luat-bao-ho-quyen-tac-gia-102260415163902936.htm;;Suno Terms of Service|https://suno.com/terms;;ElevenLabs Eleven Music terms|https://elevenlabs.io/music-terms;;YouTube Help: disclosing altered or synthetic content|https://support.google.com/youtube/answer/14328491;;YouTube Help: Content ID claims|https://support.google.com/youtube/answer/6013276
-related: ai-for-youtube-creators, free-ai-video-tools, free-ai-image-generators, voice-clone-scams
+related: ai-for-youtube-creators, free-ai-video-tools, ai-interview-practice, free-ai-image-generators, voice-clone-scams
 level: Einsteiger
 value: Eine Checkliste vor der Veröffentlichung und eine Vorlage pro Track, die die Lizenzfrage von der Urheberrechtsfrage trennen, auf Basis offizieller Bedingungen und Behördenseiten.
 format: checklist

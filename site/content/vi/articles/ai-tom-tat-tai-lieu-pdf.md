@@ -12,7 +12,7 @@ flow: Chuẩn bị PDF>Chia phần>Tóm tắt có cấu trúc>Đối chiếu ngu
 glance: Mục tiêu=Báo cáo dài thành bản tóm tắt một trang|Mẹo chính=Chia nhỏ, yêu cầu trích dẫn trang|Rủi ro=Bỏ sót ý hoặc thêm chi tiết không có trong tài liệu
 anchors: AI tóm tắt tài liệu PDF|tóm tắt PDF bằng AI|AI tóm tắt tài liệu|tóm tắt báo cáo dài|tóm tắt file PDF
 sources: Claude API Docs - PDF support|https://platform.claude.com/docs/en/build-with-claude/pdf-support;;Google Help - Gemini Notebook (NotebookLM)|https://support.google.com/notebooklm/answer/16164461;;Gemini Apps Help|https://support.google.com/gemini;;Anthropic - Building effective agents|https://www.anthropic.com/engineering/building-effective-agents
-related: context, hallucination, notebooklm-guide, ai-for-research-papers
+related: context, hallucination, ai-email-writer, notebooklm-guide, ai-for-research-papers
 level: Người mới bắt đầu
 verified: 2026-12-02
 value: A copy-paste chapter-by-chapter summarize-then-merge prompt pair with page-cited claims, a claim-audit table for checking a summary in ten minutes, and a rule of thumb for when AI summaries should not be trusted at all.

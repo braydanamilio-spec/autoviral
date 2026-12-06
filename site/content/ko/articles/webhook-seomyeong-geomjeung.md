@@ -10,7 +10,7 @@ flow: 이벤트 발생>보내는 쪽이 본문에 서명>원본 바이트 검증
 glance: 먼저 검증=파싱이나 처리 전에|비교 방법=hmac.compare_digest|함께 처리=재전송 공격과 중복
 anchors: 웹훅이란|웹훅 서명 검증|파이썬 웹훅 HMAC|웹훅 재전송 공격
 sources: GitHub: validating webhook deliveries|https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries;;GitHub: best practices for webhooks|https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks;;Stripe: receive events in your webhook endpoint|https://docs.stripe.com/webhooks;;Python: hmac module|https://docs.python.org/3/library/hmac.html;;Python: http.server module|https://docs.python.org/3/library/http.server.html
-related: api-key-safety, automation, rate-limit-429, prompt-injection
+related: api-key-safety, automation, n8n-pricing-api-community, rate-limit-429, prompt-injection
 level: 중급
 value: GitHub가 공개한 테스트 벡터를 확인한 뒤 변조, 재전송, 중복, 잘못된 헤더, 키 교체 사례를 오프라인에서 시험하는, 검증된 표준 라이브러리 수신기.
 format: mini-project

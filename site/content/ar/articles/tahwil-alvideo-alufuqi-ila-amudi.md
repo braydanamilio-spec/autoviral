@@ -11,7 +11,7 @@ flow: اختر التأطير>اقتطع المقطع>أعد التأطير>أض
 glance: التكلفة=مجانًا|الناتج الشائع=1080 x 1920|المقايضة=القص يُبقي نحو ثلث العرض
 anchors: تحويل الفيديو الأفقي إلى عمودي|من 16:9 إلى 9:16|صنع Shorts من فيديو طويل|ffmpeg crop 9:16
 sources: YouTube Help: three-minute Shorts|https://support.google.com/youtube/answer/15424877;;YouTube Help: get started with Shorts|https://support.google.com/youtube/answer/10059070;;TikTok Ads: auction in-feed ad specifications|https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads;;Instagram Platform: IG User Media (Reels specifications)|https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media;;FFmpeg filters: crop, scale, pad, overlay, boxblur|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, audio-loudness
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, srt-subtitles, audio-loudness
 level: مبتدئ
 value: جدول قرار للقص أو التمويه أو التخطيط، وأوامر FFmpeg مجرَّبة، وسكربت بالمكتبة القياسية يحسب نافذة القص ومقدار ما تخسره من الصورة.
 format: decision-tree

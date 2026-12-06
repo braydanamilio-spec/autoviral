@@ -12,7 +12,7 @@ flow: คุณส่งข้อความ>เก็บไว้กับบ�
 glance: คำตอบสั้น=ปลอดภัยพอถ้ามีนิสัยที่ดี|ความเสี่ยงใหญ่สุด=สิ่งที่คุณเลือกวาง|การควบคุมที่ดีสุด=Data controls และ Temporary Chat
 anchors: ChatGPT ปลอดภัยไหม|ความปลอดภัยของ ChatGPT|ใช้ ChatGPT ปลอดภัยไหม|ความเป็นส่วนตัวของ ChatGPT|การควบคุมข้อมูล ChatGPT
 sources: OpenAI Help: Data controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;OpenAI: How your data is used to improve model performance|https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/;;OpenAI Help: Temporary Chat FAQ|https://help.openai.com/en/articles/8914046-temporary-chat-faq;;Walters and Wilder, Scientific Reports: fabrication and errors in ChatGPT citations|https://www.nature.com/articles/s41598-023-41032-5
-related: safety, hallucination, prompts, best-free-ai-tools
+related: safety, hallucination, ai-writing-detectors, prompts, best-free-ai-tools
 level: ผู้เริ่มต้น
 verified: 2026-12-02
 value: ตารางตัดสินใจตามความอ่อนไหวของข้อมูลที่จับคู่กับการควบคุมเฉพาะของ ChatGPT (พร้อมข้อควรระวังเรื่องการเก็บ Temporary Chat 30 วัน) และสคริปต์ปิดบังข้อมูลแบบออฟไลน์ขนาดเล็กให้รันก่อนวาง

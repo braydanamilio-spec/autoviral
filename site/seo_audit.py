@@ -290,6 +290,9 @@ def main():
         # thin-page policy (docs/SEO-POLICY.md): indexable tag pages list >= 3 articles; indexable tool pages carry a real FAQ; category listings are noindex
         if not noindex:
             _src = open(f, encoding="utf-8").read()
+            _m = re.match(r"([a-z]{2})/", c)
+            if re.search(r"(^|/)(apps|resources)/", c) and _m and _m.group(1) not in ("vi", "en") and ("/" + c.replace("index.html", "")) not in KEEP:
+                FAILS.append("indexable tool/resources page outside en/vi (noindex until impressions, config/seo_keep_indexed.txt): %s" % c)
             if re.search(r"/tags/[^/]+/index\.html$", c):
                 check(_src.count('class="stretch"') >= 3 or ("/" + c.replace("index.html", "")) in KEEP, "indexable tag page lists < 3 articles: %s" % c)
             if re.search(r"(^|/)apps/c/[^/]+/index\.html$", c):

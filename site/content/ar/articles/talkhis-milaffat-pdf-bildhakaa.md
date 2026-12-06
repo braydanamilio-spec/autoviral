@@ -12,7 +12,7 @@ flow: جهّز الملف>اطلب بنية>اشترط الاقتباسات>اف
 glance: الأنسب لـ=التقارير والأبحاث الطويلة|القاعدة=اقتبس ثم تحقق|احذر=تفاصيل ناقصة أو مختلقة
 anchors: تلخيص PDF بالذكاء الاصطناعي|لخّص ملف PDF|ملخص مستند بالذكاء الاصطناعي|تلخيص تقرير طويل
 sources: File upload limits in Gemini Apps|https://support.google.com/gemini/answer/14903178;;Learn about Gemini Notebook (formerly NotebookLM)|https://support.google.com/notebooklm/answer/16164461;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745
-related: context, hallucination, notebooklm-guide, ai-for-research-papers
+related: context, hallucination, ai-email-writer, notebooklm-guide, ai-for-research-papers
 level: مبتدئ
 verified: 2026-12-02
 value: برومبت تلخيص بمبدأ الاقتباس ثم التحقق، وسكربت صغير يفحص آليًا كل اقتباس من الذكاء الاصطناعي مقابل نص ملفك، وتقدير لوقت التحقق بافتراضات معلنة.

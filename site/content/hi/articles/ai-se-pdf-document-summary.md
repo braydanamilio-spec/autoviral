@@ -12,7 +12,7 @@ flow: दस्तावेज़ तैयार करें>उद्दे�
 glance: सबसे अच्छा उपयोग=लंबी रिपोर्ट का ब्रीफ़|जोखिम=छूटी हुई बातें और गलत आँकड़े|नियम=हर अहम दावा मूल पाठ से मिलाएँ
 anchors: AI से PDF का सारांश|PDF का सारांश|दस्तावेज़ का सारांश|AI से सारांश बनाना|लंबी रिपोर्ट का सारांश
 sources: Claude सहायता: फ़ाइलें अपलोड करना|https://support.claude.com/en/articles/8241126-uploading-files-to-claude;;Claude डॉक्स: PDF सपोर्ट|https://platform.claude.com/docs/en/build-with-claude/pdf-support;;Anthropic: प्रॉम्प्टिंग की सर्वोत्तम पद्धतियाँ|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: context, hallucination, prompts, rag
+related: context, hallucination, ai-email-writer, prompts, rag
 value: A copy-paste quote-first brief prompt plus a small script that lists every number in an AI summary that does not appear in the source text, with a decision table for single-pass vs chunked vs retrieval summarising.
 level: शुरुआती
 verified: 2026-12-02

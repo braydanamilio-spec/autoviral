@@ -10,7 +10,7 @@ flow: Copie le fichier brut>Échantillonne prudemment>L'IA propose des règles>P
 glance: L'IA=propose des règles|Python=les applique toujours de la même façon|Jamais=supprimer ou deviner en silence
 anchors: nettoyer un CSV désordonné|nettoyer un CSV avec Python|nettoyage de données avec l'IA|script de nettoyage CSV
 sources: Python : module csv|https://docs.python.org/3/library/csv.html;;RFC 4180 : format CSV|https://www.rfc-editor.org/rfc/rfc4180;;Python : codec utf-8-sig|https://docs.python.org/3/library/codecs.html#module-encodings.utf_8_sig;;OWASP : injection CSV|https://community.owasp.org/attacks/CSV_Injection;;Python : unicodedata|https://docs.python.org/3/library/unicodedata.html
-related: ai-for-excel, structured-output, prompts, safety
+related: ai-for-excel, structured-output, faq-chatbot, prompts, safety
 level: Intermédiaire
 value: Un nettoyeur testé, en bibliothèque standard, avec des règles explicites pour les dates et les décimales, un rapport des lignes rejetées, un rapprochement des enregistrements et une protection contre les formules.
 format: mini-project

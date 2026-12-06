@@ -10,7 +10,7 @@ flow: Ereignis passiert>Absender signiert den Body>Du prüfst die rohen Bytes>Al
 glance: Zuerst prüfen=vor dem Parsen oder Handeln|Vergleichen mit=hmac.compare_digest|Auch behandeln=Replays und Duplikate
 anchors: was ist ein Webhook|Webhook-Signatur prüfen|Webhook HMAC Python|Webhook Replay-Angriff
 sources: GitHub: validating webhook deliveries|https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries;;GitHub: best practices for webhooks|https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks;;Stripe: receive events in your webhook endpoint|https://docs.stripe.com/webhooks;;Python: hmac module|https://docs.python.org/3/library/hmac.html;;Python: http.server module|https://docs.python.org/3/library/http.server.html
-related: api-key-safety, automation, rate-limit-429, prompt-injection
+related: api-key-safety, automation, n8n-pricing-api-community, rate-limit-429, prompt-injection
 level: Fortgeschrittene
 value: Ein getesteter Empfänger nur mit der Standardbibliothek, der den von GitHub veröffentlichten Testvektor prüft und dann offline Manipulation, Replay, Duplikate, fehlerhafte Header und Schlüsselwechsel durchspielt.
 format: mini-project

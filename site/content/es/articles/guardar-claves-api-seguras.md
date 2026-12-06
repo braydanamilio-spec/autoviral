@@ -10,7 +10,7 @@ flow: Deja las claves fuera del código>Ignora .env>Revisa archivos e historial>
 glance: Clave filtrada=primero revoca|.gitignore=solo archivos sin seguimiento|Compartir=nombres, nunca valores
 anchors: guardar claves de API de forma segura|filtración de clave de API|archivo .env en git|rotar clave de API
 sources: OWASP: hoja de referencia de gestión de secretos|https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html;;GitHub: eliminar datos sensibles|https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository;;GitHub: acerca del escaneo de secretos|https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning;;GitHub: acerca de la protección de envíos|https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection;;Git: gitignore|https://git-scm.com/docs/gitignore;;Git: git log|https://git-scm.com/docs/git-log;;Python: os.environ|https://docs.python.org/3/library/os.html;;OpenAI Help: seguridad de las claves de API|https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety;;Claude Code: permisos|https://code.claude.com/docs/en/permissions
-related: safety, claude-code, mcp-config-errors, claude-md-project-setup
+related: safety, claude-code, get-api-key, ai-on-phone, mcp-config-errors, claude-md-project-setup
 level: Principiante
 value: Un escáner con la biblioteca estándar que nunca imprime los valores encontrados, una secuencia de Git probada para un .env con seguimiento y un procedimiento ante filtraciones.
 format: incident-runbook

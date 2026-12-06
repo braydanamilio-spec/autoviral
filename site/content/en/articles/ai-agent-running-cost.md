@@ -10,7 +10,7 @@ flow: Count fixed tokens>Count tokens per step>Pick step count>Price with and wi
 glance: Root cause=history is resent every step|20 steps=595,000 input tokens (assumed)|First fix=cap the steps
 anchors: AI agent cost|cost to run an AI agent|Claude API cost calculator|prompt caching savings
 sources: Claude API pricing|https://platform.claude.com/docs/en/about-claude/pricing;;Claude: prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Claude: tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: token counting|https://platform.claude.com/docs/en/build-with-claude/token-counting
-related: agents, caching, context, tokens
+related: agents, caching, claude-api-errors-and-cost, context, tokens
 level: Intermediate
 value: A runnable cost model by step count, a table for three Claude models with and without caching, and levers ranked by effect.
 format: experiment

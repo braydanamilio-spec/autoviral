@@ -11,7 +11,7 @@ flow: 測定>目標を選ぶ>ピークを確認>ノーマライズ>もう一度�
 glance: 費用=無料ツール|単位=LUFS（インテグレーテッド）|注意=トゥルーピークとサンプルレート
 anchors: 音量 ノーマライズ|LUFSとは|ffmpeg loudnorm 2パス|動画の音が小さい
 sources: ITU-R BS.1770 recommendation|https://www.itu.int/rec/R-REC-BS.1770;;EBU R 128 (2023)|https://tech.ebu.ch/docs/r/r128.pdf;;Apple Podcasts: audio requirements|https://podcasters.apple.com/support/893-audio-requirements;;Spotify: loudness normalization|https://support.spotify.com/us/artists/article/loudness-normalization/;;FFmpeg filters: loudnorm, ebur128|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity manual: Loudness Normalization|https://manual.audacityteam.org/man/loudness_normalization.html;;YouTube Help: recommended upload encoding|https://support.google.com/youtube/answer/1722171
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, vertical-video
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, text-to-speech, srt-subtitles, vertical-video
 level: 初心者
 value: 検証済みの標準ライブラリ製ラウドネスメーターとゲイン計算、さらに実測した2パスのFFmpeg実行結果（モードやサンプルレートが黙って変わる場合も含む）。
 format: experiment

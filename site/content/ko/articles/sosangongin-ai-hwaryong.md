@@ -12,7 +12,7 @@ flow: 반복 업무 찾기>답변 틀 만들기>AI에 초안 맡기기>사장님
 glance: 시작=반복되는 문의와 문구 한 가지|원칙=초안은 AI가, 최종 결정은 사장님이|주의=고객 정보와 사실은 직접 확인
 anchors: 소상공인 AI 활용|소상공인 AI|AI 활용법|1인 가게 AI|AI로 고객 응대
 sources: 개인정보보호위원회|https://www.pipc.go.kr;;OpenAI 데이터 제어 FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;Claude 프롬프트 작성 모범 사례|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI 프롬프트 엔지니어링 가이드|https://developers.openai.com/api/docs/guides/prompt-engineering
-related: free-workflow, safety, prompts, hallucination
+related: free-workflow, safety, faq-chatbot, prompts, hallucination
 level: 입문
 verified: 2026-12-02
 value: A copy-paste shop-card prompt with escalation rules, a three-tier table of which customer replies AI may draft, and a stated-assumption time-saving estimate for a one-person shop.

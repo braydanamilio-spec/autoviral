@@ -12,7 +12,7 @@ flow: ログインする>日常の作業を試す>ファイルを追加する>Ge
 glance: 向いている用途=日常の文章作成とGoogleのアプリ|必要なもの=Googleアカウント|注意=事実と利用上限を確認
 anchors: Gemini初心者ガイド|Geminiの使い方|初心者向けGoogle Gemini|初心者のためのGemini
 sources: Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;Use Gems in Gemini Apps|https://support.google.com/gemini/answer/15146780;;File upload limits in Gemini Apps|https://support.google.com/gemini/answer/14903178;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: compare, context, best-free-ai-tools, chatgpt-vs-claude-coding
+related: compare, context, markdown-for-ai, best-free-ai-tools, chatgpt-vs-claude-coding
 level: 初心者
 verified: 2026-12-02
 value: 無料アカウントでのGeminiの上限と、Gemからスキルへの変更を平易にまとめた見取り図、コピーして使えるファイル質問用プロンプト、数字や引用を信じる前に確かめる手順。

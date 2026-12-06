@@ -12,7 +12,7 @@ flow: Sign in>Try everyday tasks>Add files>Create a Gem>Check the answers
 glance: Best for=Everyday writing and Google apps|Needs=A Google account|Watch out=Check facts and limits
 anchors: Gemini AI beginners guide|how to use Gemini|Google Gemini for beginners|Gemini for beginners
 sources: Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;Use Gems in Gemini Apps|https://support.google.com/gemini/answer/15146780;;File upload limits in Gemini Apps|https://support.google.com/gemini/answer/14903178;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: compare, context, best-free-ai-tools, chatgpt-vs-claude-coding
+related: compare, context, markdown-for-ai, best-free-ai-tools, chatgpt-vs-claude-coding
 level: Beginner
 verified: 2026-12-02
 value: A plain-English map of Gemini's free-account limits and the Gems-to-skills change, a copy-paste file-question prompt, and a check-before-you-trust routine for numbers and quotes.

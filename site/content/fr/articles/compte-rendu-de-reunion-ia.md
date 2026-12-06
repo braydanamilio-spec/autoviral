@@ -12,7 +12,7 @@ flow: Obtenir le consentement>Capturer la transcription>Résumer avec un modèle
 glance: Résultat=Décisions, responsables, échéances|Étape clé=Demander le consentement d'abord|Toujours=Vérifier avant d'envoyer
 anchors: compte rendu de réunion IA|prise de notes IA|résumé de réunion|résumé de réunion par IA|notes de réunion automatiques
 sources: Aide Google Meet : prendre des notes avec Gemini|https://support.google.com/meet/answer/14754931;;Guide d'ingénierie de prompt d'OpenAI|https://developers.openai.com/api/docs/guides/prompt-engineering;;Bonnes pratiques de prompt d'Anthropic|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: safety, prompts, best-free-ai-tools, ai-tools-for-students
+related: safety, prompts, prompt-templates-for-work, best-free-ai-tools, ai-tools-for-students
 level: Beginner
 value: Un modèle JSON qui impose une citation à l'appui de chaque décision et action, pour vérifier les résumés et les transférer vers des outils de tâches.
 format: teardown

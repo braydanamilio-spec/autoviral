@@ -11,7 +11,7 @@ flow: Запустить вручную>Обернуть логом и блок�
 glance: Стоимость=Бесплатно на своём компьютере|Главный риск=Тихий сбой|Проверить сначала=Не спала ли машина
 anchors: запуск скрипта по расписанию|cron для начинающих|запланировать Python-скрипт|launchd или cron
 sources: crontab(5) manual page|https://man7.org/linux/man-pages/man5/crontab.5.html;;Apple: scheduling timed jobs (archived)|https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html;;GitHub Docs: schedule event|https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule;;GitHub Docs: Actions billing|https://docs.github.com/en/billing/concepts/product-billing/github-actions
-related: automation, api-key-safety, rate-limit-429, git-for-ai-coding
+related: automation, api-key-safety, ai-crawlers, rate-limit-429, git-for-ai-coding
 level: Начинающий
 value: Исполняемая обёртка задачи на стандартной библиотеке с блокировкой, логом и проверкой давности, плюс ранбук по симптомам для незапустившихся задач.
 format: incident-runbook

@@ -5,7 +5,7 @@ description: RAG, erklärt anhand der Fragen einer skeptischen Kollegin: was es 
 date: 2026-11-22
 order: 5
 resource: rag
-related: context, caching, agents
+related: context, caching, choose-approach, agents
 value: Adds a decision table, a 15-line retrieval hit-rate check, sourced failure modes (orphan chunks, position bias, poisoned documents, access leaks) and a limits paragraph.
 verified: 2026-12-02
 format: qa-interview

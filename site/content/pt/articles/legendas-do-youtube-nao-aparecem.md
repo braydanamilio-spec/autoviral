@@ -11,7 +11,7 @@ flow: Ache o botão CC>Escolha o idioma>Teste outro vídeo>Confira o Studio>Publ
 glance: Sem botão CC=em geral o vídeo não tem legendas|Solução para quem assiste=idioma e configurações|Solução para quem publica=página Subtitles no Studio
 anchors: legendas não aparecem no YouTube|legendas do YouTube não funcionam|botão CC sumiu no YouTube|legendas automáticas não aparecem
 sources: YouTube Help: use automatic captioning|https://support.google.com/youtube/answer/6373554;;YouTube Help: manage caption settings|https://support.google.com/youtube/answer/100078;;YouTube Help: captions on TV and game consoles|https://support.google.com/youtube/answer/15921047;;YouTube Help: add subtitles and captions|https://support.google.com/youtube/answer/2734796;;YouTube Help: edit or remove captions|https://support.google.com/youtube/answer/2734705;;YouTube Help: supported subtitle files|https://support.google.com/youtube/answer/2734698
-related: srt-subtitles, ai-for-youtube-creators, transcribe-audio, denoise-audio
+related: srt-subtitles, ai-for-youtube-creators, schedule-scripts, transcribe-audio, denoise-audio
 level: Iniciante
 value: Um diagnóstico separado para quem assiste e para quem publica, que parte do que o botão CC faz, com verificações próprias para celular, computador, TV e YouTube Studio.
 format: decision-tree

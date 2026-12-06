@@ -11,7 +11,7 @@ flow: กำหนดการใช้งาน>เลือกเส้นท�
 glance: ฟังอย่างเดียว=เสียงของอุปกรณ์|เผยแพร่=อ่านสัญญาอนุญาตก่อน|ฟรีไม่ได้แปลว่า=นำไปใช้ซ้ำได้อิสระ
 anchors: text to speech ฟรี|ลิขสิทธิ์ text to speech|เสียง AI ฟรีสำหรับวิดีโอ|แปลงข้อความเป็นเสียง
 sources: Apple: macOS Tahoe software license agreement|https://www.apple.com/legal/sla/docs/macOSTahoe.pdf;;ElevenLabs: can I publish the content I generate|https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform;;Google: Gemini API Additional Terms of Service|https://aistudio.google.com/docs/terms;;Piper: open-source speech engine|https://github.com/OHF-Voice/piper1-gpl;;Piper: voices and model cards|https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/VOICES.md;;Piper: command-line guide|https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/CLI.md;;MDN: SpeechSynthesis|https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis
-related: transcribe-audio, audio-loudness, ai-for-youtube-creators, voice-clone-scams
+related: transcribe-audio, audio-loudness, sharpen-photo, ai-for-youtube-creators, voice-clone-scams
 level: ผู้เริ่มต้น
 value: แยกการฟังออกจากการเผยแพร่ เปรียบเทียบสี่เส้นทางฟรีตามว่าได้ไฟล์หรือไม่ และยกถ้อยคำจากข้อกำหนดทางการเรื่องการใช้เสียงซ้ำ
 format: decision-tree

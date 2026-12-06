@@ -2,23 +2,23 @@
 id: ai
 title: Divulgación de Contenido de IA
 short: Divulgación de contenido IA
-description: Cómo se usa la IA para redactar textos, crear diagramas y narrar vídeos en AI Step Guide, cómo los revisa una persona y sus límites.
+description: Cómo se usa la IA para redactar textos, crear diagramas y narrar vídeos en AI Step Guide, cómo se comprueba y sus límites.
 effective: 2026-12-02
 updated: 2026-12-02
 ---
 
-AI Step Guide enseña a usar herramientas de IA, así que es justo que seamos transparentes sobre cómo las usamos nosotros mismos. Esta página explica en qué partes de nuestros artículos, imágenes y vídeos interviene la inteligencia artificial, qué revisión humana se realiza y cuáles son los límites.
+AI Step Guide enseña a usar herramientas de IA, así que es justo que seamos transparentes sobre cómo las usamos nosotros mismos. Esta página explica en qué partes de nuestros artículos, imágenes y vídeos interviene la inteligencia artificial, cómo se comprueba el contenido antes y después de su publicación y cuáles son los límites.
 
 ## 1. Dónde se usa la IA
 
 - **Redacción de textos:** usamos modelos de lenguaje de IA para ayudar a investigar y preparar esquemas, redactar explicaciones y pulir la redacción. Los borradores no se publican tal como salen.
 - **Imágenes y diagramas:** muchos diagramas, gráficos e ilustraciones se generan mediante código (por ejemplo, gráficos SVG producidos por scripts) en lugar de fotografiarse o dibujarse a mano. Algunas imágenes pueden crearse con herramientas de imagen con IA. No presentamos imágenes generadas como fotografías de hechos o personas reales.
 - **Narración de vídeos:** la voz de nuestros vídeos la genera una síntesis de voz con IA (texto a voz). No es la grabación de una persona real hablando.
-- **Traducción:** las versiones de las páginas en los 15 idiomas pueden elaborarse con ayuda de IA y ser revisadas por una persona.
+- **Traducción:** las versiones de las páginas en los 15 idiomas se elaboran con ayuda de IA y las comprueban una segunda IA y pruebas automatizadas, sin revisión por hablantes nativos.
 
-## 2. Revisión humana
+## 2. Cómo se comprueba el contenido
 
-Una persona que trabaja para {{operator}} revisa el contenido antes de su publicación. La revisión consiste en comprobar que los pasos son coherentes, que las afirmaciones son razonables, que los nombres de productos y sus funciones coinciden con lo que pudimos verificar en ese momento y que nada resulta inseguro o engañoso. La revisión reduce los errores, pero no puede eliminarlos.
+La mayoría de los artículos los redacta una IA y, antes de publicarse, los comprueban una segunda IA independiente y pruebas automatizadas: se abren las fuentes, se ejecutan los enlaces y los ejemplos de código, las cifras deben proceder de una ejecución o de una fuente primaria citada, y un artículo que no supera una comprobación se retiene. **Una persona no lee cada página antes de que salga en línea.** Una persona que trabaja para {{operator}} lee los informes automáticos, revisa páginas por muestreo y corrige o retira contenido cuando se nos comunica un problema. Las comprobaciones reducen los errores, pero no pueden eliminarlos.
 
 ## 3. Etiquetas para medios sintéticos
 

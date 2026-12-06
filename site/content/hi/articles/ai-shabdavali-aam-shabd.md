@@ -12,7 +12,7 @@ flow: कोई शब्द सुनें>उसका समूह खोज
 glance: शामिल शब्द=लगभग 30 मुख्य शब्द|समूह का आधार=आप क्या कर रहे हैं|सबसे उपयोगी=शुरुआती और मीटिंग में बैठने वाले
 anchors: AI शब्दावली|AI शब्द समझाए गए|AI का तकनीकी शब्दजाल|शुरुआती के लिए AI शब्द
 sources: Google Machine Learning Glossary|https://developers.google.com/machine-learning/glossary;;Anthropic Docs: Glossary|https://platform.claude.com/docs/en/about-claude/glossary;;OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: tokens, context, agents, hallucination
+related: tokens, context, ai-translation, local-llm, agents, hallucination
 level: शुरुआती
 verified: 2026-12-02
 value: काम के हिसाब से समूहित आसान भाषा की AI शब्दावली, RAG बनाम fine-tuning बनाम prompting की निर्णय तालिका, और ऐसे शब्दजाल-जालों की सूची जिनमें सचमुच पैसा डूबता है।

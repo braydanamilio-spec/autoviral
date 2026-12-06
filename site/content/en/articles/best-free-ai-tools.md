@@ -12,7 +12,7 @@ flow: Pick a job>Choose a free tool>Run a small test>Check the output>Save the r
 glance: Cost=Free tiers only|Best for=Freelancers and learners|Main limit=Usage caps change
 anchors: best free AI tools|free AI tools|free tier|free AI assistants|AI tools on a budget
 sources: ChatGPT pricing page|https://chatgpt.com/pricing;;Claude pricing page|https://claude.com/pricing;;NotebookLM Help|https://support.google.com/notebooklm/answer/16164461;;n8n license FAQ|https://docs.n8n.io/n8n-community-license/community-license/license-faq
-related: free-workflow, compare, safety, prompt-engineering-guide
+related: free-workflow, compare, ai-learning-roadmap, safety, prompt-engineering-guide
 level: Beginner
 value: A reusable tool-card template and decision table for building a free AI stack that survives plan changes, plus honest limits of free tiers.
 verified: 2026-12-02

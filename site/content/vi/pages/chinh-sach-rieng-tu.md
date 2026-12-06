@@ -172,7 +172,7 @@ Chúng tôi không thực hiện ra quyết định tự động hay lập hồ 
 
 ## 16. Nội dung được tạo với AI
 
-Một phần nội dung của chúng tôi được soạn thảo với sự hỗ trợ của AI và được con người rà soát, và giọng đọc video do AI tạo. Việc này không liên quan đến xử lý dữ liệu cá nhân của khách truy cập. Xem thêm [Công khai nội dung AI](/vi/cong-khai-noi-dung-ai/).
+Một phần nội dung của chúng tôi được soạn thảo với sự hỗ trợ của AI và được AI cùng các bài kiểm tra tự động kiểm tra, và giọng đọc video do AI tạo. Việc này không liên quan đến xử lý dữ liệu cá nhân của khách truy cập. Xem thêm [Công khai nội dung AI](/vi/cong-khai-noi-dung-ai/).
 
 ## 17. Thay đổi chính sách
 

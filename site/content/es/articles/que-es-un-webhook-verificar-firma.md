@@ -10,7 +10,7 @@ flow: Ocurre un evento>El emisor firma el cuerpo>Verificas los bytes originales>
 glance: Verifica primero=antes de interpretar o actuar|Compara con=hmac.compare_digest|Gestiona además=reenvíos y duplicados
 anchors: qué es un webhook|verificar la firma de un webhook|webhook HMAC en Python|ataque de repetición de webhook
 sources: GitHub: validating webhook deliveries|https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries;;GitHub: best practices for webhooks|https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks;;Stripe: receive events in your webhook endpoint|https://docs.stripe.com/webhooks;;Python: hmac module|https://docs.python.org/3/library/hmac.html;;Python: http.server module|https://docs.python.org/3/library/http.server.html
-related: api-key-safety, automation, rate-limit-429, prompt-injection
+related: api-key-safety, automation, n8n-pricing-api-community, rate-limit-429, prompt-injection
 level: Intermedio
 value: Un receptor probado, solo con la biblioteca estándar, que comprueba el vector de prueba publicado por GitHub y luego ensaya sin red manipulación, reenvío, duplicados, cabeceras mal formadas y rotación de claves.
 format: mini-project

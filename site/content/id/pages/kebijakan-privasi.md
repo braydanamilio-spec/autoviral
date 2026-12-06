@@ -178,7 +178,7 @@ Kami tidak melakukan pengambilan keputusan otomatis atau pembuatan profil yang m
 
 ## 16. Konten yang dibuat dengan AI
 
-Sebagian konten kami disusun dengan bantuan AI dan ditinjau oleh manusia, dan narasi video kami dihasilkan oleh AI. Hal ini tidak melibatkan pemrosesan data pribadi pengunjung. Lihat [Pengungkapan Konten AI](@page:ai) kami untuk keterangan lebih lanjut.
+Sebagian konten kami disusun dengan bantuan AI dan diperiksa oleh AI serta pengujian otomatis, dan narasi video kami dihasilkan oleh AI. Hal ini tidak melibatkan pemrosesan data pribadi pengunjung. Lihat [Pengungkapan Konten AI](@page:ai) kami untuk keterangan lebih lanjut.
 
 ## 17. Perubahan pada kebijakan ini
 

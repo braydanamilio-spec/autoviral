@@ -10,7 +10,7 @@ flow: 도구 설명하기>모델이 호출 요청>요청 검사>코드 실행>�
 glance: 코드를 실행하는 쪽=여러분의 애플리케이션|호출과 결과의 연결=호출 ID|필수=검사와 턴 제한
 anchors: function calling 이란|LLM 도구 사용|function calling 작동 원리|AI 함수 호출
 sources: Claude: tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: define tools|https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools;;Claude: handle tool calls|https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls;;OpenAI: function calling|https://developers.openai.com/api/docs/guides/function-calling;;Gemini API: function calling|https://aistudio.google.com/docs/function-calling
-related: agents, structured-output, mcp, prompt-injection
+related: agents, structured-output, mcp-config-errors, mcp, prompt-injection
 level: 중급자
 value: 병렬 호출, 알 수 없는 도구, 조회 실패, 거부된 쓰기 작업을 처리하는 테스트한 오프라인 도구 루프와 세 API의 필드 이름 대응표.
 format: explainer-deep

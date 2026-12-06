@@ -12,7 +12,7 @@ flow: Define the job>Build on each tool>Compare effort>Check pricing model>Choos
 glance: Same task=Form to sheet to summary to chat|Main trade-off=Ease versus control|Rule=Check current pricing
 anchors: n8n vs Zapier|Zapier vs Make|n8n vs Zapier vs Make|automation platforms|Zapier or Make
 sources: Zapier Help: glossary (Zap, task)|https://help.zapier.com/hc/en-us/articles/8496181725453;;Make Help Center: operations|https://help.make.com/operations;;n8n Docs: license FAQ|https://docs.n8n.io/n8n-community-license/community-license/license-faq;;n8n Docs: choose how to use n8n|https://docs.n8n.io/choose-how-to-use-n8n
-related: automation, free-workflow, n8n-tutorial-beginners, agents
+related: automation, free-workflow, ai-changelog-2026-12, n8n-docker, n8n-tutorial-beginners, agents
 level: Beginner
 verified: 2026-12-02
 value: A stated-assumptions cost-counting method for task versus operation billing, a runnable n8n Code-node snippet that normalises AI labels, and a decision table including when not to automate.

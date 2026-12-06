@@ -11,7 +11,7 @@ flow: 手動で実行>ログとロックで包む>スケジューラを選ぶ>�
 glance: 費用=自分のPCなら無料|主なリスク=気づかれない失敗|最初の確認=PCは起きていたか
 anchors: スクリプトを定期実行する|初心者向けcronジョブ|Pythonスクリプトのスケジュール実行|launchdとcronの違い
 sources: crontab(5) manual page|https://man7.org/linux/man-pages/man5/crontab.5.html;;Apple: scheduling timed jobs (archived)|https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html;;GitHub Docs: schedule event|https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule;;GitHub Docs: Actions billing|https://docs.github.com/en/billing/concepts/product-billing/github-actions
-related: automation, api-key-safety, rate-limit-429, git-for-ai-coding
+related: automation, api-key-safety, ai-crawlers, rate-limit-429, git-for-ai-coding
 level: 初心者
 value: ロック、ログ、鮮度チェックを備えた実行可能な標準ライブラリのジョブラッパーと、実行されなかったジョブを症状ごとに調べる手順書。
 format: incident-runbook

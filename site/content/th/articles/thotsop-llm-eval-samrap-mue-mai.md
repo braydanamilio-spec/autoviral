@@ -11,7 +11,7 @@ flow: เลือกคำถาม>เขียนเกณฑ์>บันท
 glance: ชุดเริ่มต้น=12 กรณี|การเปรียบเทียบ=ทีละกรณี เก่าเทียบใหม่|บล็อกเมื่อ=กรณีวิกฤตพัง
 anchors: LLM eval สำหรับมือใหม่|วิธีประเมินพรอมต์|ทดสอบการถดถอยของพรอมต์|เปรียบเทียบสองพรอมต์
 sources: Claude: define success criteria and build evaluations|https://platform.claude.com/docs/en/test-and-evaluate/develop-tests;;OpenAI: evaluation best practices|https://developers.openai.com/api/docs/guides/evaluation-best-practices;;NIST Handbook: confidence intervals for a proportion|https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
-related: prompts, prompt-engineering-guide, system-prompts, choosing-an-ai-model
+related: prompts, prompt-engineering-guide, ai-regex, system-prompts, choosing-an-ai-model
 level: ผู้เริ่มต้น
 value: ตัวให้คะแนน Python ที่รันได้บนข้อมูลตัวอย่าง แสดงให้เห็นเวอร์ชันที่คะแนนสูงกว่าแต่ยังต้องถูกบล็อก พร้อมช่วงความเชื่อมั่นและ sign test ที่คำนวณจริง
 format: mini-project-walkthrough

@@ -12,7 +12,7 @@ flow: حدد المهمة>اختر الأدوات>ضع الحدود والموا
 glance: الوكيل المناسب=مهمة متعددة الخطوات يمكن التحقق منها|الخطر=صلاحيات واسعة دون مراجعة|القاعدة=ابدأ صغيرًا بقراءة فقط
 anchors: أمثلة على وكلاء الذكاء الاصطناعي|أمثلة وكلاء الذكاء الاصطناعي|وكيل ذكاء اصطناعي|وكلاء صغار|الوكلاء الأذكياء
 sources: بناء وكلاء فعّالين من Anthropic|https://www.anthropic.com/engineering/building-effective-agents;;موقع بروتوكول سياق النموذج MCP|https://modelcontextprotocol.io;;أبرز مخاطر تطبيقات النماذج اللغوية من OWASP|https://genai.owasp.org/llm-top-10/;;إطار NIST لإدارة مخاطر الذكاء الاصطناعي|https://www.nist.gov/itl/ai-risk-management-framework
-related: agents, mcp, safety, claude-code
+related: agents, mcp, agent-skills, safety, claude-code
 value: A copy-paste 'agent charter' (permissions, approval gates, budget caps, stop conditions) plus a workflow-vs-agent decision table and a ten-task evaluation routine, built around four concrete chores.
 level: متوسط
 verified: 2026-12-02

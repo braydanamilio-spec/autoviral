@@ -11,7 +11,7 @@ flow: Опишите формат>Перечислите примеры>Попр
 glance: В запросе=примеры для принятия и отклонения|Проверка=re.fullmatch|Риск=медленный перебор с возвратами
 anchors: регулярное выражение с помощью ИИ|генератор регулярных выражений ИИ|проверить регулярное выражение|regex из промпта
 sources: Документация Python: модуль re|https://docs.python.org/3/library/re.html;;OWASP: Regular expression Denial of Service|https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS;;Claude: лучшие практики промптинга|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: prompts, prompt-engineering-guide, llm-eval, hallucination
+related: prompts, prompt-engineering-guide, vibe-coding-checklist, llm-eval, hallucination
 level: Начинающий
 value: Рабочий тестовый стенд на стандартной библиотеке, показывающий правдоподобное выражение, которое принимает два ввода, подлежащих отклонению, и тест с тайм-аутом, ловящий неуправляемый шаблон.
 format: mini-project

@@ -12,7 +12,7 @@ flow: Jalankan /init>Pangkas drafnya>Tambahkan aturan>Impor file>Tinjau berkala
 glance: Cocok untuk=Instruksi proyek yang berulang|Target=Singkat dan spesifik|Ingat=Ini konteks, bukan penegakan
 anchors: CLAUDE.md|setup CLAUDE.md Claude Code|file CLAUDE.md|setup proyek Claude Code
 sources: How Claude remembers your project (Claude Code docs)|https://code.claude.com/docs/en/memory;;Claude Code overview|https://code.claude.com/docs/en/overview;;Model Context Protocol|https://modelcontextprotocol.io;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents
-related: claude-code, context, mcp-server-tutorial, ai-agents-examples
+related: claude-code, context, claude-code-vs-codex-copilot, mcp-server-tutorial, ai-agents-examples
 level: Menengah
 verified: 2026-12-02
 format: teardown

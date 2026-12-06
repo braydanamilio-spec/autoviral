@@ -12,7 +12,7 @@ flow: 거친 아이디어>개요>대본 초안>제목과 섬네일 아이디어>
 glance: 잘 맞는 대상=1인·소형 채널|AI에 맡길 것=초안과 체크리스트|사람이 지킬 것=목소리, 사실, 최종 편집
 anchors: 유튜브 크리에이터 AI|유튜브 AI 활용|AI로 유튜브 대본 쓰기|AI 유튜브 워크플로
 sources: Disclosing use of altered or synthetic content (YouTube Help)|https://support.google.com/youtube/answer/14328491;;How we are helping creators disclose altered or synthetic content (YouTube Blog)|https://blog.youtube/news-and-events/disclosing-ai-generated-content;;Understanding How this content was made disclosures (YouTube Help)|https://support.google.com/youtube/answer/15447836;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745
-related: prompts, safety, best-free-ai-tools, prompt-engineering-guide
+related: prompts, safety, youtube-subtitles-fix, best-free-ai-tools, prompt-engineering-guide
 level: 초급
 verified: 2026-12-02
 format: mistakes

@@ -11,7 +11,7 @@ flow: Elige preguntas>Escribe criterios>Registra respuestas>Califica con código
 glance: Conjunto inicial=12 casos|Comparación=caso por caso, antiguo frente a nuevo|Bloquear cuando=se rompe un caso crítico
 anchors: evaluación de LLM para principiantes|cómo evaluar un prompt|pruebas de regresión de prompts|comparar dos prompts
 sources: Claude: definir criterios de éxito y crear evaluaciones|https://platform.claude.com/docs/en/test-and-evaluate/develop-tests;;OpenAI: buenas prácticas de evaluación|https://developers.openai.com/api/docs/guides/evaluation-best-practices;;Manual del NIST: intervalos de confianza para una proporción|https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
-related: prompts, prompt-engineering-guide, system-prompts, choosing-an-ai-model
+related: prompts, prompt-engineering-guide, ai-regex, system-prompts, choosing-an-ai-model
 level: Principiante
 value: Un calificador en Python ejecutable con datos de muestra que revela una versión con mejor puntuación que aun así debe bloquearse, con intervalo de confianza y prueba de signos calculados.
 format: mini-project-walkthrough

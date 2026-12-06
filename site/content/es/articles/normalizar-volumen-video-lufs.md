@@ -11,7 +11,7 @@ flow: Mide>Elige un objetivo>Revisa los picos>Normaliza>Mide otra vez
 glance: Coste=herramientas gratis|Unidad=LUFS (integrado)|Ojo con=pico real y frecuencia de muestreo
 anchors: normalizar el volumen del audio|qué es LUFS|ffmpeg loudnorm dos pasadas|vídeo con volumen muy bajo
 sources: Recomendación ITU-R BS.1770|https://www.itu.int/rec/R-REC-BS.1770;;EBU R 128 (2023)|https://tech.ebu.ch/docs/r/r128.pdf;;Apple Podcasts: requisitos de audio|https://podcasters.apple.com/support/893-audio-requirements;;Spotify: normalización de volumen|https://support.spotify.com/us/artists/article/loudness-normalization/;;Filtros de FFmpeg: loudnorm, ebur128|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Manual de Audacity: Loudness Normalization|https://manual.audacityteam.org/man/loudness_normalization.html;;Ayuda de YouTube: codificación de subida recomendada|https://support.google.com/youtube/answer/1722171
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, vertical-video
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, text-to-speech, srt-subtitles, vertical-video
 level: Principiante
 value: Un medidor de sonoridad y planificador de ganancia probado con la biblioteca estándar, más una ejecución de FFmpeg en dos pasadas que medimos, incluidos los casos en que cambia de modo o de frecuencia de muestreo sin avisar.
 format: experiment

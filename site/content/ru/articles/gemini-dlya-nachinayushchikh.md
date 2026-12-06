@@ -12,7 +12,7 @@ flow: Войти в аккаунт>Поставить задачу>Уточни�
 glance: Что это=ИИ-ассистент от Google|Старт=личный аккаунт Google и браузер|Главное правило=проверяйте факты и не делитесь секретным
 anchors: Gemini для начинающих|руководство по Gemini|как пользоваться Gemini|Gemini от Google|ассистент Gemini
 sources: Справка Google: приложения Gemini|https://support.google.com/gemini/answer/13275745;;Справка Google: Gemini в Google Презентациях|https://support.google.com/docs/answer/14355071;;Справка NotebookLM: видеообзоры|https://support.google.com/notebooklm/answer/16454555
-related: compare, context, prompts
+related: compare, context, markdown-for-ai, prompts
 level: Начинающий
 value: A reusable fact-check prompt template for Gemini plus a decision table (temporary vs normal chat, personal vs work account) and a list of beginner pitfalls tied to Google's own help pages.
 verified: 2026-12-02

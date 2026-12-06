@@ -12,7 +12,7 @@ flow: Pilih pekerjaan>Beri alat>Tetapkan batas>Tinjau hasil>Perluas pelan-pelan
 glance: Cocok untuk=Pekerjaan rutin berulang|Risiko utama=Otonomi berlebihan|Mulai dengan=Satu alat, hanya baca
 anchors: contoh agen AI|contoh AI agent|agen AI kecil|agen AI nyata
 sources: Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents;;Model Context Protocol|https://modelcontextprotocol.io;;Human-in-the-loop for AI tool calls (n8n docs)|https://docs.n8n.io/advanced-ai/human-in-the-loop-tools;;Claude Code overview|https://code.claude.com/docs/en/overview
-related: agents, mcp, mcp-server-tutorial, n8n-tutorial-beginners
+related: agents, mcp, agent-skills, mcp-server-tutorial, n8n-tutorial-beginners
 level: Pemula
 verified: 2026-12-02
 value: Aturan keputusan alur kerja versus agen, kontrak agen hanya-baca siap salin dengan aturan UNKNOWN, dan uji kesalahan percaya diri yang bisa dijalankan dalam satu sore.

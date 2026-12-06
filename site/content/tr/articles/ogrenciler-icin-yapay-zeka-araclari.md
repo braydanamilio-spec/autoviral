@@ -12,7 +12,7 @@ flow: Haftayı planlayın>Notlarınızı özetleyin>Kendinizi sınayın>Kaynakla
 glance: En iyi kullanım=Açıklatmak, sınanmak, düzenlemek|Asla=Düşünmeyi devretmek|Kontrol edin=Okulun yapay zeka kuralları
 anchors: öğrenciler için yapay zeka araçları|ders çalışmak için yapay zeka|yapay zeka ile ders çalışma|yapay zeka çalışma araçları|sınava hazırlıkta yapay zeka
 sources: UNESCO guidance on generative AI in education|https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research;;NotebookLM Help|https://support.google.com/notebooklm/answer/16164461;;OpenAI prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;Claude pricing page|https://claude.com/pricing
-related: hallucination, prompts, safety, best-free-ai-tools
+related: hallucination, prompts, ai-flashcards, safety, best-free-ai-tools
 level: Başlangıç
 value: Yeşil/sarı/kırmızı karar tablosu, beyan satırlı bir yapay zeka kullanım kaydı ve düşünmeyi yapay zekaya bırakmayı önleyen çalışma alışkanlığı hataları.
 verified: 2026-12-02

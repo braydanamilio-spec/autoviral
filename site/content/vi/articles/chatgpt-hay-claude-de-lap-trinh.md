@@ -12,7 +12,7 @@ flow: Chọn một lỗi thật>Cho cả hai cùng bối cảnh>So sánh cách c
 glance: Cách chọn=Tự thử trên lỗi thật của bạn|Cần kiểm tra=Mã, kiểm thử, quyền truy cập|Đừng tin=Bảng xếp hạng chung chung
 anchors: ChatGPT hay Claude để lập trình|ChatGPT hay Claude|AI hỗ trợ lập trình|trợ lý lập trình AI
 sources: Claude Code - Overview|https://code.claude.com/docs/en/overview;;OpenAI - Codex documentation|https://learn.chatgpt.com/docs;;OpenAI - Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic - Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
-related: compare, claude-code, prompts, safety
+related: compare, claude-code, vibe-coding-checklist, prompts, safety
 level: Trung cấp
 verified: 2026-12-02
 value: A scoring-sheet template for comparing coding assistants on your own bugs, a five-item diff-review list of failure modes (test tampering, phantom packages) and a ready bug-report prompt, without invented benchmarks.

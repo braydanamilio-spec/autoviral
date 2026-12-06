@@ -11,7 +11,7 @@ flow: 용도 정하기>방법 고르기>약관 읽기>한 문단 시험>기록 �
 glance: 듣기만 할 때=기기 음성|공개할 때=라이선스 먼저 읽기|무료의 의미=자유로운 재사용은 아님
 anchors: 무료 TTS|TTS 라이선스|영상용 무료 AI 음성|텍스트를 음성으로 변환
 sources: Apple: macOS Tahoe software license agreement|https://www.apple.com/legal/sla/docs/macOSTahoe.pdf;;ElevenLabs: can I publish the content I generate|https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform;;Google: Gemini API Additional Terms of Service|https://aistudio.google.com/docs/terms;;Piper: open-source speech engine|https://github.com/OHF-Voice/piper1-gpl;;Piper: voices and model cards|https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/VOICES.md;;Piper: command-line guide|https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/CLI.md;;MDN: SpeechSynthesis|https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis
-related: transcribe-audio, audio-loudness, ai-for-youtube-creators, voice-clone-scams
+related: transcribe-audio, audio-loudness, sharpen-photo, ai-for-youtube-creators, voice-clone-scams
 level: 초급
 value: 듣기와 공개를 구분하고, 네 가지 무료 방법을 파일을 얻을 수 있는지로 비교하며, 음성 재사용에 대한 공식 약관 내용을 인용합니다.
 format: decision-tree

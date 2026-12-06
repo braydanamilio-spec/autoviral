@@ -11,7 +11,7 @@ flow: วัด>เลือกเป้าหมาย>ตรวจ peak>ปร
 glance: ค่าใช้จ่าย=เครื่องมือฟรี|หน่วย=LUFS (integrated)|สิ่งที่ต้องดู=true peak และ sample rate
 anchors: ปรับความดังเสียง|LUFS คืออะไร|ffmpeg loudnorm สองรอบ|เสียงวิดีโอเบาเกินไป
 sources: ITU-R BS.1770 recommendation|https://www.itu.int/rec/R-REC-BS.1770;;EBU R 128 (2023)|https://tech.ebu.ch/docs/r/r128.pdf;;Apple Podcasts: audio requirements|https://podcasters.apple.com/support/893-audio-requirements;;Spotify: loudness normalization|https://support.spotify.com/us/artists/article/loudness-normalization/;;FFmpeg filters: loudnorm, ebur128|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity manual: Loudness Normalization|https://manual.audacityteam.org/man/loudness_normalization.html;;YouTube Help: recommended upload encoding|https://support.google.com/youtube/answer/1722171
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, vertical-video
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, text-to-speech, srt-subtitles, vertical-video
 level: ผู้เริ่มต้น
 value: ตัววัดความดังและตัววางแผน gain ที่ใช้แค่ไลบรารีมาตรฐานและทดสอบแล้ว พร้อมการรัน FFmpeg สองรอบที่เราวัดผลจริง รวมกรณีที่มันเปลี่ยนโหมดหรือ sample rate แบบเงียบๆ
 format: experiment

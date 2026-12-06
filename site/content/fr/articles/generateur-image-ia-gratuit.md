@@ -12,7 +12,7 @@ flow: Définir le besoin>Écrire la consigne>Générer des variantes>Retoucher e
 glance: Atout=des visuels rapides sans compétence graphique|Limite=quotas et conditions d'usage variables|Réflexe=lire la licence avant tout usage commercial
 anchors: générateur d'images IA gratuit|générateur d'images IA|générer des images avec l'IA|images générées par IA|licence des images IA
 sources: US Copyright Office : copyright et intelligence artificielle|https://www.copyright.gov/ai/;;C2PA : standard d'authenticité des contenus|https://c2pa.org/;;CNIL : déployer une IA générative|https://cnil.fr/fr/comment-deployer-une-ia-generative-la-cnil-apporte-de-premieres-precisions;;Anthropic : bonnes pratiques de prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
-related: prompts, safety, free-workflow, hallucination
+related: prompts, safety, text-to-speech, free-workflow, hallucination
 level: Débutant
 format: myth-fact
 opening: quote-from-docs

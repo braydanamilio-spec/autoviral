@@ -11,7 +11,7 @@ flow: Измерить>Выбрать цель>Проверить пики>Но�
 glance: Цена=бесплатные инструменты|Единица=LUFS (интегральная)|Следите за=true peak и частотой дискретизации
 anchors: нормализация громкости|что такое LUFS|ffmpeg loudnorm два прохода|слишком тихое видео
 sources: ITU-R BS.1770 recommendation|https://www.itu.int/rec/R-REC-BS.1770;;EBU R 128 (2023)|https://tech.ebu.ch/docs/r/r128.pdf;;Apple Podcasts: audio requirements|https://podcasters.apple.com/support/893-audio-requirements;;Spotify: loudness normalization|https://support.spotify.com/us/artists/article/loudness-normalization/;;FFmpeg filters: loudnorm, ebur128|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity manual: Loudness Normalization|https://manual.audacityteam.org/man/loudness_normalization.html;;YouTube Help: recommended upload encoding|https://support.google.com/youtube/answer/1722171
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, vertical-video
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, text-to-speech, srt-subtitles, vertical-video
 level: Начинающий
 value: Проверенный измеритель громкости и расчёт усиления на стандартной библиотеке, плюс измеренный двухпроходный запуск FFmpeg, включая случаи, когда он молча меняет режим или частоту.
 format: experiment

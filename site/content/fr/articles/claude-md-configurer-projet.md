@@ -12,7 +12,7 @@ flow: Lancer /init>Relire le brouillon>Garder l'essentiel>Ajouter des règles ci
 glance: Rôle=instructions persistantes chargées à chaque session|Taille=viser moins de 200 lignes|Limite=un guide, pas une règle appliquée de force
 anchors: CLAUDE.md|fichier CLAUDE.md|configurer Claude Code|mémoire de Claude Code|instructions de projet
 sources: Claude Code : comment Claude retient votre projet|https://code.claude.com/docs/en/memory;;Claude Code : bonnes pratiques|https://code.claude.com/docs/en/best-practices;;Anthropic : bonnes pratiques de prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
-related: claude-code, context, prompts, agents
+related: claude-code, context, claude-code-vs-codex-copilot, prompts, agents
 level: Intermédiaire
 format: teardown
 opening: number-from-a-source

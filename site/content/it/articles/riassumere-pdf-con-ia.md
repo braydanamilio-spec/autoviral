@@ -12,7 +12,7 @@ flow: Prepara il file>Chiedi una struttura>Pretendi citazioni>Controlla a campio
 glance: Ideale per=Rapporti e articoli lunghi|Regola chiave=Citare e verificare|Attenzione=Dettagli mancanti o inventati
 anchors: riassumere PDF con IA|riassunto PDF con intelligenza artificiale|riassunto di documenti con IA|riassumere un rapporto lungo con l'IA
 sources: Limiti di caricamento file in Gemini Apps|https://support.google.com/gemini/answer/14903178;;Informazioni su Gemini Notebook (ex NotebookLM)|https://support.google.com/notebooklm/answer/16164461;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Guida di Gemini Apps|https://support.google.com/gemini/answer/13275745
-related: context, hallucination, notebooklm-guide, ai-for-research-papers
+related: context, hallucination, ai-email-writer, notebooklm-guide, ai-for-research-papers
 level: Principiante
 verified: 2026-12-02
 value: Un prompt di riassunto del tipo cita poi verifica, un piccolo script che controlla meccanicamente ogni citazione dell'IA nel testo del PDF e una stima del tempo di verifica con le ipotesi dichiarate.

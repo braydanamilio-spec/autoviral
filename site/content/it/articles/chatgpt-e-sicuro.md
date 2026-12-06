@@ -12,7 +12,7 @@ flow: Invii un messaggio>Salvato nel tuo account>Può servire per l'addestrament
 glance: Risposta breve=abbastanza sicuro con buone abitudini|Rischio maggiore=ciò che scegli di incollare|Controllo migliore=controlli dati e chat temporanea
 anchors: ChatGPT è sicuro|sicurezza di ChatGPT|ChatGPT è sicuro da usare|privacy di ChatGPT|controlli dei dati di ChatGPT
 sources: OpenAI Help: Data controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;OpenAI: How your data is used to improve model performance|https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/;;OpenAI Help: Temporary Chat FAQ|https://help.openai.com/en/articles/8914046-temporary-chat-faq;;Walters and Wilder, Scientific Reports: fabrication and errors in ChatGPT citations|https://www.nature.com/articles/s41598-023-41032-5
-related: safety, hallucination, prompts, best-free-ai-tools
+related: safety, hallucination, ai-writing-detectors, prompts, best-free-ai-tools
 level: Principiante
 verified: 2026-12-02
 value: Una tabella decisionale che abbina la sensibilità dei dati a specifici controlli di ChatGPT (con l'avvertenza sui 30 giorni di conservazione della chat temporanea) e un piccolo script offline di oscuramento da eseguire prima di incollare.

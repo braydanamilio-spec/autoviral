@@ -10,7 +10,7 @@ flow: اقرأ الحالة والمتن>هل تصح الإعادة؟>استخد
 glance: الخيار الأول=التزم بـ Retry-After|البديل=تراجع أسي مع تشويش|لا تُعِد أبدًا=أخطاء الإنفاق أو الحصة
 anchors: خطأ 429 rate limit|429 Too Many Requests API|exponential backoff Python|إعادة المحاولة مع backoff لواجهة LLM
 sources: Claude: rate limits|https://platform.claude.com/docs/en/api/rate-limits;;Claude: errors and retries|https://platform.claude.com/docs/en/api/errors;;OpenAI: rate limits|https://developers.openai.com/api/docs/guides/rate-limits;;Gemini API: rate limits|https://aistudio.google.com/docs/rate-limits;;RFC 6585: status 429|https://www.rfc-editor.org/rfc/rfc6585#section-4;;RFC 9110: Retry-After|https://www.rfc-editor.org/rfc/rfc9110.html;;Python: urllib.error|https://docs.python.org/3/library/urllib.error.html
-related: function-calling, caching, tokens, agent-cost
+related: function-calling, caching, llm-tokens-per-second, agent-skills, tokens, agent-cost
 level: متوسط
 value: دالة إعادة محاولة مختبرة تحلل Retry-After وتضيف التشويش وميزانية وقت وتكشف حد الإنفاق، مع جدول يفرّق أنواع 429.
 format: decision-tree

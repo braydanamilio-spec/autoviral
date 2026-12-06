@@ -12,7 +12,7 @@ flow: 용어 듣기>묶음 찾기>쉬운 뜻 읽기>한 번 써 보기>다시 �
 glance: 다루는 용어=핵심 단어 약 30개|묶는 기준=하는 일|적합한 대상=초보자와 회의 참석자
 anchors: AI 용어 사전|AI 용어 설명|AI 전문 용어|초보자 AI 용어
 sources: Google Machine Learning Glossary|https://developers.google.com/machine-learning/glossary;;Anthropic Docs: Glossary|https://platform.claude.com/docs/en/about-claude/glossary;;OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: tokens, context, agents, hallucination
+related: tokens, context, ai-translation, local-llm, agents, hallucination
 level: 초급
 verified: 2026-12-02
 value: 하는 일별로 묶은 쉬운 AI 용어 사전, RAG·파인튜닝·프롬프트 중 고르는 판단 표, 실제로 돈이 드는 용어 함정 목록.

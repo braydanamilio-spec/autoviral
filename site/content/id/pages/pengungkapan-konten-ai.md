@@ -2,23 +2,23 @@
 id: ai
 title: Pengungkapan Konten AI
 short: Pengungkapan konten AI
-description: Cara AI dipakai untuk menyusun teks, membuat diagram, dan menarasikan video di AI Step Guide, bagaimana manusia meninjaunya, dan batasannya.
+description: Cara AI dipakai untuk menyusun teks, membuat diagram, dan menarasikan video di AI Step Guide, bagaimana konten diperiksa, dan batasannya.
 effective: 2026-12-02
 updated: 2026-12-02
 ---
 
-AI Step Guide mengajarkan orang memakai alat AI, jadi sudah sewajarnya kami terbuka tentang cara kami sendiri memakainya. Halaman ini menjelaskan di mana kecerdasan buatan terlibat dalam artikel, gambar, dan video kami, peninjauan manusia seperti apa yang dilakukan, dan apa saja batasannya.
+AI Step Guide mengajarkan orang memakai alat AI, jadi sudah sewajarnya kami terbuka tentang cara kami sendiri memakainya. Halaman ini menjelaskan di mana kecerdasan buatan terlibat dalam artikel, gambar, dan video kami, bagaimana konten diperiksa sebelum dan sesudah diterbitkan, dan apa saja batasannya.
 
 ## 1. Di mana AI dipakai
 
 - **Menyusun teks:** kami memakai model bahasa AI untuk membantu meriset kerangka, menyusun draf penjelasan, dan merapikan kata-kata. Draf tidak diterbitkan begitu saja sebagaimana keluarannya.
 - **Gambar dan diagram:** banyak diagram, grafik, dan ilustrasi dibuat dengan kode (misalnya grafik SVG yang dihasilkan skrip), bukan difoto atau digambar tangan. Sebagian gambar mungkin dibuat dengan alat gambar AI. Kami tidak menyajikan gambar buatan sebagai foto peristiwa atau orang nyata.
 - **Narasi video:** suara dalam video kami dihasilkan oleh text-to-speech AI. Itu bukan rekaman orang sungguhan yang berbicara.
-- **Terjemahan:** versi 15 bahasa dari halaman dapat dibuat dengan bantuan AI dan diperiksa oleh manusia.
+- **Terjemahan:** versi 15 bahasa dari halaman dibuat dengan bantuan AI dan diperiksa oleh AI kedua serta pengujian otomatis, tanpa tinjauan oleh penutur asli.
 
-## 2. Peninjauan manusia
+## 2. Cara konten diperiksa
 
-Seorang manusia, yang bekerja untuk {{operator}}, meninjau konten sebelum diterbitkan. Peninjauan berarti memeriksa bahwa langkah-langkahnya koheren, klaimnya masuk akal, nama dan fitur produk sesuai dengan yang dapat kami verifikasi saat itu, dan tidak ada yang tidak aman atau menyesatkan. Peninjauan mengurangi kesalahan tetapi tidak dapat menghilangkannya.
+Sebagian besar artikel disusun oleh AI, lalu sebelum diterbitkan diperiksa oleh AI kedua yang independen dan oleh pengujian otomatis: sumber dibuka, tautan dan contoh kode dijalankan, angka harus berasal dari hasil menjalankan atau dari sumber primer yang dikutip, dan artikel yang gagal pada suatu pemeriksaan ditahan. **Tidak ada manusia yang membaca setiap halaman sebelum tayang.** Seorang manusia, yang bekerja untuk {{operator}}, membaca laporan otomatis, memeriksa halaman secara acak, dan memperbaiki atau menghapus konten ketika ada masalah yang dilaporkan kepada kami. Pemeriksaan mengurangi kesalahan tetapi tidak dapat menghilangkannya.
 
 ## 3. Label untuk media sintetis
 

@@ -12,7 +12,7 @@ flow: 용도 정하기>도구 고르기>프롬프트 쓰기>결과 다듬기>이
 glance: 핵심=용도에 맞는 도구와 구체적인 프롬프트|비교=한도, 품질, 이용 약관|주의=상업적 이용과 저작권은 약관으로 확인
 anchors: 무료 AI 이미지 생성|AI 이미지 생성|무료 이미지 생성기|AI 이미지 저작권|AI 그림 생성
 sources: Gemini 도움말 AI 생성 이미지 확인|https://support.google.com/gemini/answer/16722517;;미국 저작권청 AI 보고서 2부 소식|https://www.copyright.gov/newsnet/2025/1060.html;;미국 저작권청 AI 안내 페이지|https://www.copyright.gov/ai/;;한국저작권위원회|https://www.copyright.or.kr
-related: prompts, safety, free-workflow
+related: prompts, safety, text-to-speech, free-workflow
 level: 입문
 verified: 2026-12-02
 value: A license-risk decision table by image use (blog, product, logo, ads), a copy-paste image prompt and provenance log template, and a pre-publish checklist grounded in the US Copyright Office report.

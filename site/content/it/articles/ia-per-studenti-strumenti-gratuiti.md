@@ -12,7 +12,7 @@ flow: Capire l'obiettivo>Scegliere lo strumento>Studiare con l'IA>Mettersi alla 
 glance: Vale per=riassunti, domande, spiegazioni|Non delegare=ragionamento e scrittura finale|Prima regola=verifica sempre sul materiale del corso
 anchors: IA per studenti|strumenti IA per studenti|intelligenza artificiale per lo studio|IA per studiare|strumenti gratuiti per studenti
 sources: Usare la chat in NotebookLM (Google)|https://support.google.com/notebooklm/answer/16179559;;Intelligenza artificiale e istruzione (UNESCO)|https://www.unesco.org/en/digital-education/artificial-intelligence;;Guida al prompt engineering (OpenAI)|https://developers.openai.com/api/docs/guides/prompt-engineering
-related: hallucination, prompts, safety, free-workflow
+related: hallucination, prompts, ai-flashcards, safety, free-workflow
 level: Principiante
 value: A day-by-day exam-week plan where the student, not the AI, produces every answer, plus a copy-paste self-testing prompt and a decision rule for when AI help turns into passive reading.
 verified: 2026-12-02

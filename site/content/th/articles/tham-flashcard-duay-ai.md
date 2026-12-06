@@ -10,7 +10,7 @@ flow: เลือกโน้ต>ขอการ์ดพร้อมข้อ�
 glance: การ์ดทุกใบต้องมี=ข้อความอ้างอิงจากโน้ตของคุณ|รูปแบบ=ข้อความคั่นด้วยแท็บ|แผน=กระจายการทบทวน แล้วนึกคำตอบ
 anchors: ทำแฟลชการ์ดด้วย AI|เครื่องมือสร้างแฟลชการ์ด AI|วางแผนอ่านหนังสือด้วย AI|โน้ตเป็นการ์ด Anki
 sources: Anki Manual: importing text files|https://docs.ankiweb.net/importing/text-files.html;;Anki Manual: background|https://docs.ankiweb.net/background.html;;Dunlosky: Strengthening the Student Toolbox (American Educator)|https://www.aft.org/ae/fall2013/dunlosky;;Gemini Notebook Help: flashcards and quizzes|https://support.google.com/gemininotebook/answer/16958963?hl=en
-related: ai-tools-for-students, notebooklm-guide, hallucination, ai-summarize-documents
+related: ai-tools-for-students, notebooklm-guide, ai-essay-rules, ai-music-rights, hallucination, ai-summarize-documents
 level: ผู้เริ่มต้น
 value: สคริปต์ที่รันได้ ซึ่งคัดการ์ดจาก AI ที่ไม่มีหลักฐานในโน้ตของคุณทิ้ง ส่งออกเป็นไฟล์ข้อความสำหรับ Anki และจัดรอบทบทวนให้ทันก่อนวันสอบ
 format: checklist

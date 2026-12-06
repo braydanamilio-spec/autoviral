@@ -12,7 +12,7 @@ flow: Écrire le message>Planifier les diapos>Générer un brouillon>Modifier et
 glance: Idéal pour=Premiers brouillons et structure|Partir de=Ton plan, pas un modèle graphique|Reste humain=Message, faits, présentation orale
 anchors: IA pour faire une présentation|IA pour présentation PowerPoint|faire des diapos avec l'IA|PowerPoint avec IA
 sources: Créer une présentation avec Copilot dans PowerPoint (support Microsoft)|https://support.microsoft.com/en-us/copilot-powerpoint;;Bienvenue dans Copilot dans PowerPoint (support Microsoft)|https://support.microsoft.com/en-us/powerpoint/welcome-to-copilot-in-powerpoint;;Aide des applications Gemini|https://support.google.com/gemini/answer/13275745;;Découvrir Gemini Notebook (anciennement NotebookLM)|https://support.google.com/notebooklm/answer/16164461
-related: prompts, free-workflow, best-free-ai-tools, ai-summarize-documents
+related: prompts, free-workflow, canva-ai-slides, markdown-for-ai, best-free-ai-tools, ai-summarize-documents
 level: Débutant
 verified: 2026-12-02
 format: mini-project

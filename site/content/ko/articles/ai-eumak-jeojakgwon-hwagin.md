@@ -11,7 +11,7 @@ flow: 라이선스 읽기>입력 자료 확인>닮은 목소리 듣기>공개 �
 glance: 두 가지 질문=써도 되는가, 내 것인가|먼저 확인=생성한 날의 요금제 약관|보관=곡마다 날짜를 적은 기록
 anchors: AI 음악 저작권|AI 작곡 게시 가능 여부|AI 노래 상업적 이용|AI 음악 공개 표시
 sources: U.S. Copyright Office: AI report Part 2 announcement|https://www.copyright.gov/newsnet/2025/1060.html;;Government News (Vietnam): conditions for protecting AI-assisted works|https://baochinhphu.vn/dieu-kien-de-tac-pham-do-ai-ho-tro-tao-ra-duoc-phap-luat-bao-ho-quyen-tac-gia-102260415163902936.htm;;Suno Terms of Service|https://suno.com/terms;;ElevenLabs Eleven Music terms|https://elevenlabs.io/music-terms;;YouTube Help: disclosing altered or synthetic content|https://support.google.com/youtube/answer/14328491;;YouTube Help: Content ID claims|https://support.google.com/youtube/answer/6013276
-related: ai-for-youtube-creators, free-ai-video-tools, free-ai-image-generators, voice-clone-scams
+related: ai-for-youtube-creators, free-ai-video-tools, ai-interview-practice, free-ai-image-generators, voice-clone-scams
 level: 초급
 value: 공식 약관과 정부 페이지를 바탕으로 라이선스 문제와 저작권 문제를 나눈 게시 전 체크리스트와 곡별 기록 템플릿.
 format: checklist

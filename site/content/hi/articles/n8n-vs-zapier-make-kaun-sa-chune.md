@@ -12,7 +12,7 @@ flow: काम तय करें>हर टूल पर बनाएँ>म�
 glance: एक ही काम=फ़ॉर्म से शीट, सारांश और चैट तक|मुख्य समझौता=आसानी बनाम नियंत्रण|नियम=मौजूदा कीमत जाँचें
 anchors: n8n vs Zapier|Zapier vs Make|n8n vs Zapier vs Make|ऑटोमेशन प्लेटफ़ॉर्म|Zapier या Make
 sources: Zapier Help: glossary (Zap, task)|https://help.zapier.com/hc/en-us/articles/8496181725453;;Make Help Center: operations|https://help.make.com/operations;;n8n Docs: license FAQ|https://docs.n8n.io/n8n-community-license/community-license/license-faq;;n8n Docs: choose how to use n8n|https://docs.n8n.io/choose-how-to-use-n8n
-related: automation, free-workflow, n8n-tutorial-beginners, agents
+related: automation, free-workflow, ai-changelog-2026-12, n8n-docker, n8n-tutorial-beginners, agents
 level: शुरुआती
 verified: 2026-12-02
 value: task बनाम operation बिलिंग के लिए बताई गई मान्यताओं वाला लागत-गिनती तरीक़ा, AI के लेबल को सामान्य करने वाला चलने लायक n8n Code-node स्निपेट, और एक निर्णय तालिका जिसमें यह भी है कि कब ऑटोमेट न करें।

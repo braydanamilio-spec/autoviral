@@ -12,7 +12,7 @@ flow: Woche planen>Notizen zusammenfassen>Sich abfragen>Mit Quellen abgleichen>F
 glance: Bester Einsatz=Erklären, abfragen, ordnen|Niemals=Das Denken auslagern|Prüfen=KI-Regeln deiner Einrichtung
 anchors: KI-Tools für Studenten|KI zum Lernen|lernen mit KI|KI-Lerntools|KI zur Prüfungsvorbereitung
 sources: UNESCO-Leitfaden zu generativer KI in der Bildung|https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research;;NotebookLM-Hilfe|https://support.google.com/notebooklm/answer/16164461;;OpenAI-Leitfaden zum Prompt Engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Preisseite von Claude|https://claude.com/pricing
-related: hallucination, prompts, safety, best-free-ai-tools
+related: hallucination, prompts, ai-flashcards, safety, best-free-ai-tools
 level: Einsteiger
 value: Eine Ampel-Entscheidungstabelle, ein KI-Nutzungsprotokoll mit Offenlegungssatz und typische Lernfehler, damit die KI nicht das Denken übernimmt.
 verified: 2026-12-02

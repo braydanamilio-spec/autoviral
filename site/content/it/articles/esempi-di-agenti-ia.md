@@ -12,7 +12,7 @@ flow: Scegli una faccenda>Dai gli strumenti>Fissa i limiti>Controlla l'output>Al
 glance: Ideale per=Faccende ripetitive|Rischio principale=Troppa autonomia|Inizia con=Un solo strumento, in sola lettura
 anchors: esempi di agenti IA|agenti IA esempi pratici|piccoli agenti IA|agenti IA reali
 sources: Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents;;Model Context Protocol|https://modelcontextprotocol.io;;Approvazione umana per le chiamate agli strumenti (documentazione n8n)|https://docs.n8n.io/advanced-ai/human-in-the-loop-tools;;Panoramica di Claude Code|https://code.claude.com/docs/en/overview
-related: agents, mcp, mcp-server-tutorial, n8n-tutorial-beginners
+related: agents, mcp, agent-skills, mcp-server-tutorial, n8n-tutorial-beginners
 level: Principiante
 verified: 2026-12-02
 value: Una regola per scegliere tra flusso di lavoro e agente, un contratto in sola lettura da copiare con la regola UNKNOWN e un test degli errori sicuri di sé eseguibile in un pomeriggio.

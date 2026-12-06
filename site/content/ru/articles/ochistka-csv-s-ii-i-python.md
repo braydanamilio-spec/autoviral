@@ -10,7 +10,7 @@ flow: Скопируйте исходный файл>Возьмите безоп
 glance: ИИ делает=предлагает правила|Python делает=применяет их каждый раз одинаково|Никогда=не удаляет и не угадывает молча
 anchors: очистить грязный CSV|очистка CSV на Python|очистка данных с ИИ|скрипт очистки CSV
 sources: Python: модуль csv|https://docs.python.org/3/library/csv.html;;RFC 4180: формат CSV|https://www.rfc-editor.org/rfc/rfc4180;;Python: кодек utf-8-sig|https://docs.python.org/3/library/codecs.html#module-encodings.utf_8_sig;;OWASP: CSV-инъекция|https://community.owasp.org/attacks/CSV_Injection;;Python: unicodedata|https://docs.python.org/3/library/unicodedata.html
-related: ai-for-excel, structured-output, prompts, safety
+related: ai-for-excel, structured-output, faq-chatbot, prompts, safety
 level: Средний
 value: Проверенный очиститель на стандартной библиотеке с явными правилами для дат и десятичных знаков, отчётом об отклонённых строках, сверкой записей и защитой от формул в таблицах.
 format: mini-project

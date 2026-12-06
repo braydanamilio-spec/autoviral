@@ -181,7 +181,7 @@ Wir führen keine automatisierten Entscheidungen oder Profiling durch, die Ihnen
 
 ## 16. Mit KI erstellte Inhalte
 
-Ein Teil unserer Inhalte wird mit Unterstützung von KI entworfen und von einem Menschen geprüft, und die Sprachausgabe unserer Videos wird von einer KI erzeugt. Dabei werden keine personenbezogenen Daten von Besuchern verarbeitet. Mehr dazu im [Hinweis zu KI-Inhalten](/de/ki-inhalte-hinweis/).
+Ein Teil unserer Inhalte wird mit Unterstützung von KI entworfen und von KI und automatisierten Tests geprüft, und die Sprachausgabe unserer Videos wird von einer KI erzeugt. Dabei werden keine personenbezogenen Daten von Besuchern verarbeitet. Mehr dazu im [Hinweis zu KI-Inhalten](/de/ki-inhalte-hinweis/).
 
 ## 17. Änderungen dieser Erklärung
 

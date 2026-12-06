@@ -10,7 +10,7 @@ flow: स्थिर टोकन गिनें>हर स्टेप के
 glance: मूल कारण=हर स्टेप पर पूरा इतिहास दोबारा जाता है|20 स्टेप=595,000 इनपुट टोकन (अनुमानित)|पहला उपाय=स्टेप संख्या पर सीमा लगाएँ
 anchors: AI agent का खर्च|AI agent चलाने की लागत|Claude API लागत कैलकुलेटर|prompt caching से बचत
 sources: Claude API के दाम|https://platform.claude.com/docs/en/about-claude/pricing;;Claude: prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Claude: tool use का परिचय|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: टोकन गिनना|https://platform.claude.com/docs/en/build-with-claude/token-counting
-related: agents, caching, context, tokens
+related: agents, caching, claude-api-errors-and-cost, context, tokens
 level: मध्यम
 value: स्टेप संख्या पर आधारित चलाने लायक लागत मॉडल, caching के साथ और बिना तीन Claude मॉडलों की तालिका, और असर के क्रम में उपाय।
 format: experiment

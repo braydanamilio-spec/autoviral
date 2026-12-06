@@ -12,7 +12,7 @@ flow: Escolha uma tarefa>Dê ferramentas>Defina limites>Revise a saída>Expanda 
 glance: Ideal para=tarefas repetíveis|Principal risco=autonomia demais|Comece com=uma ferramenta, somente leitura
 anchors: exemplos de agentes de IA|agentes de IA exemplos|pequenos agentes de IA|agentes de IA reais
 sources: Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents;;Model Context Protocol|https://modelcontextprotocol.io;;Human-in-the-loop for AI tool calls (n8n docs)|https://docs.n8n.io/advanced-ai/human-in-the-loop-tools;;Claude Code overview|https://code.claude.com/docs/en/overview
-related: agents, mcp, mcp-server-tutorial, n8n-tutorial-beginners
+related: agents, mcp, agent-skills, mcp-server-tutorial, n8n-tutorial-beginners
 level: Iniciante
 verified: 2026-12-02
 value: Uma regra para decidir entre fluxo de trabalho e agente, um contrato de agente somente leitura pronto para copiar com a regra UNKNOWN e um teste de erros confiantes que dá para rodar em uma tarde.

@@ -12,7 +12,7 @@ flow: Planifier la semaine>Résumer tes notes>T'interroger>Vérifier avec les so
 glance: Meilleur usage=Expliquer, interroger, organiser|Jamais=Déléguer ta réflexion|À vérifier=Règles IA de ton école
 anchors: outils IA pour étudiants|IA pour réviser|étudier avec l'IA|outils d'étude IA|IA pour préparer ses examens
 sources: Guide de l'UNESCO sur l'IA générative dans l'éducation|https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research;;Aide NotebookLM|https://support.google.com/notebooklm/answer/16164461;;Guide d'ingénierie de prompt d'OpenAI|https://developers.openai.com/api/docs/guides/prompt-engineering;;Page des tarifs de Claude|https://claude.com/pricing
-related: hallucination, prompts, safety, best-free-ai-tools
+related: hallucination, prompts, ai-flashcards, safety, best-free-ai-tools
 level: Beginner
 value: Un tableau de décision vert/orange/rouge, un journal d'usage de l'IA avec phrase de déclaration et les pièges d'habitudes qui font penser l'IA à ta place.
 verified: 2026-12-02

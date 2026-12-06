@@ -14,7 +14,7 @@ anchors: RAGの作り方|RAGチュートリアル|RAGを作る|チャンク分�
 sources: Anthropic Contextual Retrieval|https://www.anthropic.com/news/contextual-retrieval;;OpenAI Embeddings ガイド|https://developers.openai.com/api/docs/guides/embeddings;;Claude ドキュメント コンテキストウィンドウ|https://platform.claude.com/docs/en/build-with-claude/context-windows
 code_test: run
 code_data: handbook.md
-related: rag,context,prompts
+related: rag, context, embeddings, prompts
 level: 中級
 value: A runnable ~20-line Python chunker and recall@k check you can drop onto any search function, plus a paste-vs-RAG-vs-hybrid decision table citing Anthropic's own measured retrieval numbers.
 verified: 2026-12-02

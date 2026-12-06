@@ -11,7 +11,7 @@ flow: Yazıya dökün>Kelimeleri düzeltin>Satır uzunluğunu düzeltin>Zamanlam
 glance: Maliyet=ücretsiz, tarayıcınızda çalışır|Dosya=düz UTF-8 .srt|Şart=her satırı kendiniz okuyun
 anchors: SRT altyazı nasıl yapılır|ücretsiz SRT oluşturucu|altyazı zamanlaması düzeltme|sesten altyazı
 sources: YouTube Help: supported subtitle files|https://support.google.com/youtube/answer/2734698;;Netflix: Timed Text general requirements|https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements;;Netflix: English (USA) timed text style guide|https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide;;OpenAI Whisper model card|https://github.com/openai/whisper/blob/main/model-card.md;;MDN: WebVTT format|https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format;;YouTube Help: add subtitles|https://support.google.com/youtube/answer/2734796
-related: free-ai-video-tools, ai-for-youtube-creators, free-workflow, ai-meeting-notes
+related: free-ai-video-tools, ai-for-youtube-creators, youtube-subtitles-fix, free-workflow, ai-meeting-notes
 level: Başlangıç
 value: Çakışmaları ve okunması zor altyazıları bulan ve zamanlamayı kaydıran, test edilmiş bir standart kütüphane betiği ve belirti belirti bir onarım tablosu.
 format: troubleshooting-walkthrough

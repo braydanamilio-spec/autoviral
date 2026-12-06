@@ -23,7 +23,7 @@ Bạn phải đủ tuổi để giao kết hợp đồng có giá trị ràng bu
 
 Website cung cấp thông tin giáo dục chung về các công cụ và quy trình trí tuệ nhân tạo. Đây không phải tư vấn chuyên môn. Đặc biệt, không nội dung nào trên Website là tư vấn đầu tư, tài chính, y tế, pháp lý, thuế, bảo mật hay tư vấn chuyên môn khác, và bạn không nên dựa vào đó như vậy. Hãy tham khảo chuyên gia có trình độ trước khi quyết định trong các lĩnh vực đó. Xem [Miễn trừ trách nhiệm](/vi/mien-tru-trach-nhiem/).
 
-Một phần Nội dung được soạn thảo với sự hỗ trợ của AI và được con người rà soát, và giọng đọc video do AI tạo. Công cụ AI có thể mắc lỗi, công cụ và giá cả thay đổi nhanh. Bạn chịu trách nhiệm kiểm tra thông tin trước khi hành động. Xem [Công khai nội dung AI](/vi/cong-khai-noi-dung-ai/).
+Một phần Nội dung được soạn thảo với sự hỗ trợ của AI và được AI cùng các bài kiểm tra tự động kiểm tra, và giọng đọc video do AI tạo. Công cụ AI có thể mắc lỗi, công cụ và giá cả thay đổi nhanh. Bạn chịu trách nhiệm kiểm tra thông tin trước khi hành động. Xem [Công khai nội dung AI](/vi/cong-khai-noi-dung-ai/).
 
 ## 4. Quyền sở hữu trí tuệ
 

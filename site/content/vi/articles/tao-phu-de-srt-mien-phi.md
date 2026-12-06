@@ -11,7 +11,7 @@ flow: Chép lời>Sửa chữ>Sửa độ dài dòng>Sửa thời gian>Kiểm tr
 glance: Chi phí=miễn phí, chạy trong trình duyệt|File=.srt UTF-8 thuần|Bắt buộc=tự đọc lại từng dòng
 anchors: tạo phụ đề SRT miễn phí|cách làm file SRT|sửa phụ đề bị lệch|tạo phụ đề tự động
 sources: YouTube Help: supported subtitle files|https://support.google.com/youtube/answer/2734698;;Netflix: Timed Text general requirements|https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements;;Netflix: English (USA) timed text style guide|https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide;;OpenAI Whisper model card|https://github.com/openai/whisper/blob/main/model-card.md;;MDN: WebVTT format|https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format;;YouTube Help: add subtitles|https://support.google.com/youtube/answer/2734796
-related: free-ai-video-tools, ai-for-youtube-creators, free-workflow, ai-meeting-notes
+related: free-ai-video-tools, ai-for-youtube-creators, youtube-subtitles-fix, free-workflow, ai-meeting-notes
 level: Cơ bản
 value: Một đoạn mã thư viện chuẩn đã chạy thử, bắt lỗi chồng giờ, khó đọc và dời mốc, kèm bảng sửa lỗi theo triệu chứng.
 format: troubleshooting-walkthrough

@@ -11,7 +11,7 @@ flow: Escolha as anotações>Peça cartões com citações>Confira cada cartão>
 glance: Todo cartão precisa de=uma citação das anotações|Formato=texto separado por tabulações|Plano=revisões espaçadas e lembrança
 anchors: criar flashcards com IA|gerador de flashcards com IA|plano de estudos com IA|anotações para cartões do Anki
 sources: Manual do Anki: importação de arquivos de texto|https://docs.ankiweb.net/importing/text-files.html;;Manual do Anki: fundamentos|https://docs.ankiweb.net/background.html;;Dunlosky: Strengthening the Student Toolbox (American Educator)|https://www.aft.org/ae/fall2013/dunlosky;;Ajuda do Gemini Notebook: flashcards e testes|https://support.google.com/gemininotebook/answer/16958963?hl=en
-related: ai-tools-for-students, notebooklm-guide, hallucination, ai-summarize-documents
+related: ai-tools-for-students, notebooklm-guide, ai-essay-rules, ai-music-rights, hallucination, ai-summarize-documents
 level: Iniciante
 value: Um script executável que rejeita cartões de IA sem apoio nas suas anotações, exporta um arquivo de texto para o Anki e encaixa rodadas de revisão antes da data da prova.
 format: checklist

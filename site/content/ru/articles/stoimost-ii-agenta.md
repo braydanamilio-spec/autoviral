@@ -10,7 +10,7 @@ flow: Посчитать постоянные токены>Посчитать т
 glance: Причина=история отправляется заново на каждом шаге|20 шагов=595 000 входных токенов (по допущениям)|Первая мера=ограничить шаги
 anchors: стоимость ИИ-агента|сколько стоит запуск ИИ-агента|калькулятор стоимости Claude API|экономия на кэшировании промптов
 sources: Claude API pricing|https://platform.claude.com/docs/en/about-claude/pricing;;Claude: prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Claude: tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: token counting|https://platform.claude.com/docs/en/build-with-claude/token-counting
-related: agents, caching, context, tokens
+related: agents, caching, claude-api-errors-and-cost, context, tokens
 level: Средний
 value: Исполняемая модель расходов по числу шагов, таблица для трёх моделей Claude с кэшированием и без и рычаги экономии по силе эффекта.
 format: experiment

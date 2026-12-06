@@ -2,23 +2,23 @@
 id: ai
 title: Contenu généré par IA
 short: Contenu généré par IA
-description: Comment l'IA sert à rédiger des textes, créer des schémas et narrer des vidéos sur AI Step Guide, comment une personne relit le tout, et les limites.
+description: Comment l'IA sert à rédiger des textes, créer des schémas et narrer des vidéos sur AI Step Guide, comment le tout est vérifié, et les limites.
 effective: 2026-12-02
 updated: 2026-12-02
 ---
 
-AI Step Guide apprend aux gens à utiliser les outils d'IA ; il est donc normal d'être transparents sur la façon dont nous les utilisons nous-mêmes. Cette page explique où l'intelligence artificielle intervient dans nos articles, images et vidéos, quelle relecture humaine a lieu et quelles sont les limites.
+AI Step Guide apprend aux gens à utiliser les outils d'IA ; il est donc normal d'être transparents sur la façon dont nous les utilisons nous-mêmes. Cette page explique où l'intelligence artificielle intervient dans nos articles, images et vidéos, comment le contenu est vérifié avant et après publication, et quelles sont les limites.
 
 ## 1. Où l'IA est utilisée
 
 - **Rédaction de textes :** nous utilisons des modèles de langage d'IA pour aider à préparer des plans, rédiger des explications et peaufiner la formulation. Les brouillons ne sont pas publiés tels quels.
 - **Images et schémas :** de nombreux schémas, graphiques et illustrations sont générés par du code (par exemple des graphiques SVG produits par des scripts) plutôt que photographiés ou dessinés à la main. Certaines images peuvent être créées avec des outils d'IA de génération d'images. Nous ne présentons pas d'images générées comme des photographies d'événements ou de personnes réels.
 - **Narration vidéo :** la voix de nos vidéos est générée par une synthèse vocale d'IA. Il ne s'agit pas de l'enregistrement d'une personne réelle.
-- **Traduction :** les versions linguistiques des pages (15 langues) peuvent être produites avec l'aide de l'IA et vérifiées par une personne.
+- **Traduction :** les versions linguistiques des pages (15 langues) sont produites avec l'aide de l'IA et vérifiées par une seconde IA et des tests automatisés, sans relecture par un locuteur natif.
 
-## 2. Relecture humaine
+## 2. Comment le contenu est vérifié
 
-Une personne, travaillant pour {{operator}}, relit le contenu avant publication. La relecture consiste à vérifier que les étapes sont cohérentes, que les affirmations sont raisonnables, que les noms de produits et les fonctionnalités correspondent à ce que nous avons pu vérifier à ce moment-là, et que rien n'est dangereux ni trompeur. La relecture réduit les erreurs mais ne peut pas les supprimer.
+La plupart des articles sont rédigés par une IA, puis vérifiés avant publication par une seconde IA indépendante et par des tests automatisés : les sources sont ouvertes, les liens et les exemples de code sont exécutés, les chiffres doivent provenir d'une exécution ou d'une source primaire citée, et un article qui échoue à un contrôle est retenu. **Une personne ne relit pas chaque page avant sa mise en ligne.** Une personne, travaillant pour {{operator}}, lit les rapports automatisés, contrôle des pages par sondage et corrige ou retire un contenu lorsqu'un problème nous est signalé. Les vérifications réduisent les erreurs mais ne peuvent pas les supprimer.
 
 ## 3. Étiquetage des médias synthétiques
 

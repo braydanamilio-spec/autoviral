@@ -10,7 +10,7 @@ flow: Ollama installieren>Modell laden>Cloud abschalten>Trennen und testen>Lokal
 glance: Lokale Adresse=127.0.0.1:11434|Internet nötig=für Downloads|Speicher prüfen=ollama ps
 anchors: KI offline nutzen|lokales LLM|Ollama|KI-Modell auf dem eigenen Computer ausführen
 sources: Ollama quickstart|https://docs.ollama.com/quickstart;;Ollama FAQ|https://docs.ollama.com/faq;;Ollama CLI reference|https://docs.ollama.com/cli;;Ollama API: generate|https://docs.ollama.com/api/generate;;Ollama API: list models|https://docs.ollama.com/api/tags;;Ollama API: authentication|https://docs.ollama.com/api/authentication;;Ollama: context length|https://docs.ollama.com/context-length;;Ollama on GitHub|https://github.com/ollama/ollama
-related: llm-explained, choosing-an-ai-model, context, safety
+related: llm-explained, choosing-an-ai-model, ai-glossary, context, safety
 level: Einsteiger
 value: Ein Python-Client nur mit Standardbibliothek, der Remote-Modelle ablehnt und die Geschwindigkeit misst, plus Speicherschätzung und Offline-Nachweistest.
 format: mini-project

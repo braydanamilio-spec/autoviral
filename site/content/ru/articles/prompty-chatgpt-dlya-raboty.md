@@ -12,7 +12,7 @@ flow: Найти повторяющуюся задачу>Выбрать карк
 glance: Шаблоны=Восемь многоразовых каркасов|Работает с=ChatGPT, Claude, Gemini|Главная привычка=Проверять перед отправкой
 anchors: промпты ChatGPT для работы|шаблоны промптов для работы|многоразовые промпты|ИИ-промпты для работы
 sources: OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic Docs: Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Google Gemini API: Prompt design strategies|https://aistudio.google.com/docs/prompting-strategies;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: prompts, context, hallucination, safety
+related: prompts, context, ai-presentations, hallucination, safety
 level: Начинающий
 verified: 2026-12-02
 value: Усиленный каркас промпта для копирования с разделителями и списком утверждений для проверки, плюс таблица выбора между разовым промптом, шаблоном и постоянными инструкциями.

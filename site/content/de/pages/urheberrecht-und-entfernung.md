@@ -11,7 +11,7 @@ Wir respektieren die Rechte von Urhebern und erwarten das auch von anderen. Dies
 
 ## 1. Unsere eigenen Inhalte
 
-Die Artikel, Diagramme, Layouts und Videos auf AI Step Guide werden von oder für {{operator}} erstellt, mit KI-Unterstützung und menschlicher Prüfung (siehe den [Hinweis zu KI-Inhalten](/de/ki-inhalte-hinweis/)). Wir kopieren nicht wissentlich Werke anderer. Wo wir Material Dritter zitieren oder zeigen, etwa einen kurzen Auszug, einen Produktnamen oder einen Screenshot eines Tools, geschieht das zu Zwecken der Besprechung, Kritik, Bildung oder Kennzeichnung (in Deutschland im Rahmen der Schranken des Urheberrechtsgesetzes, UrhG, etwa § 51 UrhG, soweit anwendbar) und wird, wo praktikabel, mit Quelle genannt. Marken gehören ihren Inhabern.
+Die Artikel, Diagramme, Layouts und Videos auf AI Step Guide werden von oder für {{operator}} erstellt, mit KI-Unterstützung und automatisierten Prüfungen, wobei ein Mensch Korrekturen übernimmt (siehe den [Hinweis zu KI-Inhalten](/de/ki-inhalte-hinweis/)). Wir kopieren nicht wissentlich Werke anderer. Wo wir Material Dritter zitieren oder zeigen, etwa einen kurzen Auszug, einen Produktnamen oder einen Screenshot eines Tools, geschieht das zu Zwecken der Besprechung, Kritik, Bildung oder Kennzeichnung (in Deutschland im Rahmen der Schranken des Urheberrechtsgesetzes, UrhG, etwa § 51 UrhG, soweit anwendbar) und wird, wo praktikabel, mit Quelle genannt. Marken gehören ihren Inhabern.
 
 ## 2. So senden Sie eine Urheberrechtsmeldung
 

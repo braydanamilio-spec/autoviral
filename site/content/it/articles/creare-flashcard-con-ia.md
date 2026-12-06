@@ -11,7 +11,7 @@ flow: Scegli gli appunti>Chiedi schede con citazioni>Controlla ogni scheda>Impor
 glance: Ogni scheda richiede=una citazione dai tuoi appunti|Formato=testo separato da tabulazioni|Piano=distribuisci i ripassi, poi richiama
 anchors: creare flashcard con l'IA|generatore di flashcard IA|piano di studio con l'IA|da appunti a schede Anki
 sources: Anki Manual: importing text files|https://docs.ankiweb.net/importing/text-files.html;;Anki Manual: background|https://docs.ankiweb.net/background.html;;Dunlosky: Strengthening the Student Toolbox (American Educator)|https://www.aft.org/ae/fall2013/dunlosky;;Gemini Notebook Help: flashcards and quizzes|https://support.google.com/gemininotebook/answer/16958963?hl=en
-related: ai-tools-for-students, notebooklm-guide, hallucination, ai-summarize-documents
+related: ai-tools-for-students, notebooklm-guide, ai-essay-rules, ai-music-rights, hallucination, ai-summarize-documents
 level: Principiante
 value: Uno script eseguibile che scarta le schede IA senza riscontro nei tuoi appunti, esporta un file di testo per Anki e distribuisce i giri di ripasso prima della data d'esame.
 format: checklist

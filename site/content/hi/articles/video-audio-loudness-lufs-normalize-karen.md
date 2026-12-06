@@ -11,7 +11,7 @@ flow: मापें>Target चुनें>Peaks जाँचें>Normalize 
 glance: लागत=मुफ़्त टूल|इकाई=LUFS (integrated)|ध्यान रखें=true peak और sample rate
 anchors: audio loudness normalize करें|LUFS क्या है|ffmpeg loudnorm two pass|वीडियो की आवाज़ धीमी
 sources: ITU-R BS.1770 recommendation|https://www.itu.int/rec/R-REC-BS.1770;;EBU R 128 (2023)|https://tech.ebu.ch/docs/r/r128.pdf;;Apple Podcasts: audio requirements|https://podcasters.apple.com/support/893-audio-requirements;;Spotify: loudness normalization|https://support.spotify.com/us/artists/article/loudness-normalization/;;FFmpeg filters: loudnorm, ebur128|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity manual: Loudness Normalization|https://manual.audacityteam.org/man/loudness_normalization.html;;YouTube Help: recommended upload encoding|https://support.google.com/youtube/answer/1722171
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, vertical-video
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, text-to-speech, srt-subtitles, vertical-video
 level: शुरुआती
 value: जाँचा हुआ standard library loudness meter और gain planner, साथ में हमारा मापा हुआ two-pass FFmpeg रन, उन मामलों सहित जहाँ वह चुपचाप mode या sample rate बदल देता है।
 format: experiment

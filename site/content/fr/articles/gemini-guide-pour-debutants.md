@@ -12,7 +12,7 @@ flow: Se connecter>Essayer des tâches courantes>Ajouter des fichiers>Créer un 
 glance: Idéal pour=La rédaction courante et les applis Google|Il faut=Un compte Google|Attention=Vérifier les faits et les limites
 anchors: guide Gemini pour débutants|comment utiliser Gemini|Google Gemini pour débutants|Gemini pour les débutants
 sources: Aide des applications Gemini|https://support.google.com/gemini/answer/13275745;;Utiliser les Gems dans les applications Gemini|https://support.google.com/gemini/answer/15146780;;Limites d'importation de fichiers dans Gemini|https://support.google.com/gemini/answer/14903178;;Cadre de gestion des risques liés à l'IA du NIST|https://www.nist.gov/itl/ai-risk-management-framework
-related: compare, context, best-free-ai-tools, chatgpt-vs-claude-coding
+related: compare, context, markdown-for-ai, best-free-ai-tools, chatgpt-vs-claude-coding
 level: Débutant
 verified: 2026-12-02
 value: Une carte en langage clair des limites du compte gratuit Gemini et du passage des Gems aux skills, un prompt de question sur fichier à copier-coller et une routine de vérification des chiffres et des citations.

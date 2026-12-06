@@ -11,7 +11,7 @@ flow: ابحث عن زر CC>اختر اللغة>جرّب فيديو آخر>اف�
 glance: لا زر CC=غالبًا لا ترجمة لذلك الفيديو|حل المشاهد=اللغة والإعدادات|حل الناشر=صفحة Subtitles في Studio
 anchors: الترجمة لا تظهر على يوتيوب|ترجمة يوتيوب لا تعمل|زر CC مفقود في يوتيوب|الترجمة التلقائية لا تظهر
 sources: مساعدة يوتيوب: الترجمة التلقائية|https://support.google.com/youtube/answer/6373554;;مساعدة يوتيوب: إدارة إعدادات الترجمة|https://support.google.com/youtube/answer/100078;;مساعدة يوتيوب: الترجمة على التلفزيون وأجهزة الألعاب|https://support.google.com/youtube/answer/15921047;;مساعدة يوتيوب: إضافة الترجمات|https://support.google.com/youtube/answer/2734796;;مساعدة يوتيوب: تعديل الترجمات أو إزالتها|https://support.google.com/youtube/answer/2734705;;مساعدة يوتيوب: ملفات الترجمة المدعومة|https://support.google.com/youtube/answer/2734698
-related: srt-subtitles, ai-for-youtube-creators, transcribe-audio, denoise-audio
+related: srt-subtitles, ai-for-youtube-creators, schedule-scripts, transcribe-audio, denoise-audio
 level: مبتدئ
 value: تشخيص منفصل للمشاهدين والناشرين يبدأ من سلوك زر CC، مع فحوص مستقلة للهاتف والحاسوب والتلفزيون وYouTube Studio.
 format: decision-tree

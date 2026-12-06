@@ -115,6 +115,7 @@ for fp in files:
         html = open(fp, encoding="utf-8", errors="replace").read()
         # structured data policy: only markup that matches visible content, no review/rating spam, no HowTo (retired)
         if not a0.get("image") or not a0.get("dateModified"): fail("Article JSON-LD without image/dateModified: " + url)
+        elif a0["dateModified"] < a0.get("datePublished", ""): fail("dateModified %s before datePublished %s (stale verification date): %s" % (a0["dateModified"], a0["datePublished"], url))
         if "BreadcrumbList" not in flat: fail("article without BreadcrumbList: " + url)
         if re.search(r'"@type":\s*"(HowTo|Review|AggregateRating|Rating)"', flat): fail("retired/rating structured data on " + url)
         vis = norm(re.sub(r"<[^>]+>", "", re.sub(r"<script.*?</script>|<style.*?</style>", "", html, flags=re.S | re.I)))

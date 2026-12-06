@@ -11,7 +11,7 @@ flow: हाथ से चलाएँ>log और lock जोड़ें>शे
 glance: लागत=अपने कंप्यूटर पर मुफ़्त|मुख्य जोखिम=चुपचाप विफलता|पहले जाँचें=क्या मशीन जागी थी
 anchors: script को schedule पर चलाना|शुरुआती लोगों के लिए cron job|Python script शेड्यूल करें|launchd बनाम cron
 sources: crontab(5) manual page|https://man7.org/linux/man-pages/man5/crontab.5.html;;Apple: scheduling timed jobs (archived)|https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html;;GitHub Docs: schedule event|https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule;;GitHub Docs: Actions billing|https://docs.github.com/en/billing/concepts/product-billing/github-actions
-related: automation, api-key-safety, rate-limit-429, git-for-ai-coding
+related: automation, api-key-safety, ai-crawlers, rate-limit-429, git-for-ai-coding
 level: शुरुआती
 value: lock, log और पुरानेपन की जाँच वाला चलाने लायक stdlib job wrapper, और न चलने वाले job के लिए लक्षण-दर-लक्षण runbook।
 format: incident-runbook

@@ -12,7 +12,7 @@ flow: Spot a repeat task>Pick a skeleton>Fill the blanks>Review the draft>Save t
 glance: Templates=Eight reusable skeletons|Works with=ChatGPT, Claude, Gemini|Key habit=Review before sending
 anchors: ChatGPT prompts for work|prompt templates for work|reusable prompts|AI prompts for work
 sources: OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic Docs: Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Google Gemini API: Prompt design strategies|https://aistudio.google.com/docs/prompting-strategies;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: prompts, context, hallucination, safety
+related: prompts, context, ai-presentations, hallucination, safety
 level: Beginner
 verified: 2026-12-02
 value: A hardened, copy-paste prompt skeleton with delimiters and a claims-to-verify list, plus a decision table for one-off prompt vs template vs standing instructions.

@@ -11,7 +11,7 @@ flow: Zweck festlegen>Weg wählen>Bedingungen lesen>Einen Absatz testen>Nachweis
 glance: Nur anhören=Gerätestimme|Veröffentlichen=zuerst die Lizenz lesen|Kostenlos heißt nicht=frei weiterverwendbar
 anchors: Text-to-Speech kostenlos|Lizenz für Sprachausgabe|kostenlose KI-Stimme für Videos|Text in Audio umwandeln
 sources: Apple: macOS Tahoe software license agreement|https://www.apple.com/legal/sla/docs/macOSTahoe.pdf;;ElevenLabs: can I publish the content I generate|https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform;;Google: Gemini API Additional Terms of Service|https://aistudio.google.com/docs/terms;;Piper: open-source speech engine|https://github.com/OHF-Voice/piper1-gpl;;Piper: voices and model cards|https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/VOICES.md;;Piper: command-line guide|https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/CLI.md;;MDN: SpeechSynthesis|https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis
-related: transcribe-audio, audio-loudness, ai-for-youtube-creators, voice-clone-scams
+related: transcribe-audio, audio-loudness, sharpen-photo, ai-for-youtube-creators, voice-clone-scams
 level: Einsteiger
 value: Trennt Anhören von Veröffentlichen, vergleicht vier kostenlose Wege danach, ob du eine Datei bekommst, und zitiert, was offizielle Bedingungen zur Weiterverwendung der Stimme sagen.
 format: decision-tree

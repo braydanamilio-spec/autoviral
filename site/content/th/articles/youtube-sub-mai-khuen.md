@@ -11,7 +11,7 @@ flow: หาปุ่ม CC>เลือกภาษา>ลองวิดีโ
 glance: ไม่มีปุ่ม CC=วิดีโอนั้นมักไม่มีคำบรรยาย|ผู้ชมแก้=ภาษาและการตั้งค่า|ผู้อัปโหลดแก้=หน้า Subtitles ใน Studio
 anchors: ซับไม่ขึ้นใน YouTube|คำบรรยาย YouTube ไม่ทำงาน|ปุ่ม CC YouTube หาย|คำบรรยายอัตโนมัติไม่ขึ้น
 sources: YouTube Help: การใช้คำบรรยายอัตโนมัติ|https://support.google.com/youtube/answer/6373554;;YouTube Help: จัดการการตั้งค่าคำบรรยาย|https://support.google.com/youtube/answer/100078;;YouTube Help: คำบรรยายบนทีวีและเครื่องเกม|https://support.google.com/youtube/answer/15921047;;YouTube Help: เพิ่มคำบรรยาย|https://support.google.com/youtube/answer/2734796;;YouTube Help: แก้ไขหรือนำคำบรรยายออก|https://support.google.com/youtube/answer/2734705;;YouTube Help: ไฟล์คำบรรยายที่รองรับ|https://support.google.com/youtube/answer/2734698
-related: srt-subtitles, ai-for-youtube-creators, transcribe-audio, denoise-audio
+related: srt-subtitles, ai-for-youtube-creators, schedule-scripts, transcribe-audio, denoise-audio
 level: ผู้เริ่มต้น
 value: การวินิจฉัยแยกฝั่งผู้ชมและผู้อัปโหลด เริ่มจากการทำงานของปุ่ม CC พร้อมการตรวจแยกสำหรับมือถือ คอมพิวเตอร์ ทีวี และ YouTube Studio
 format: decision-tree

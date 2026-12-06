@@ -11,7 +11,7 @@ flow: Lire la licence>Vérifier les apports>Écouter les ressemblances>Déclarer
 glance: Deux questions=puis-je l'utiliser et est-elle à moi|À vérifier d'abord=les conditions de l'offre le jour de la génération|À conserver=une fiche datée par piste
 anchors: droit d'auteur musique IA|puis-je publier une musique générée par IA|usage commercial d'une chanson IA|déclarer une musique faite par IA
 sources: U.S. Copyright Office: AI report Part 2 announcement|https://www.copyright.gov/newsnet/2025/1060.html;;Government News (Vietnam): conditions for protecting AI-assisted works|https://baochinhphu.vn/dieu-kien-de-tac-pham-do-ai-ho-tro-tao-ra-duoc-phap-luat-bao-ho-quyen-tac-gia-102260415163902936.htm;;Suno Terms of Service|https://suno.com/terms;;ElevenLabs Eleven Music terms|https://elevenlabs.io/music-terms;;YouTube Help: disclosing altered or synthetic content|https://support.google.com/youtube/answer/14328491;;YouTube Help: Content ID claims|https://support.google.com/youtube/answer/6013276
-related: ai-for-youtube-creators, free-ai-video-tools, free-ai-image-generators, voice-clone-scams
+related: ai-for-youtube-creators, free-ai-video-tools, ai-interview-practice, free-ai-image-generators, voice-clone-scams
 level: Débutant
 value: Une checklist avant publication et un modèle de fiche par piste qui séparent la question de la licence de celle du droit d'auteur, à partir de conditions et de pages officielles.
 format: checklist

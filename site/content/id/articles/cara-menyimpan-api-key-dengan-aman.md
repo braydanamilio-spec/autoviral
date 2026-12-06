@@ -10,7 +10,7 @@ flow: Jauhkan key dari kode>Abaikan .env>Pindai file dan riwayat>Batasi key>Rota
 glance: Key bocor=cabut dulu|.gitignore=hanya file yang belum dilacak|Berbagi=nama, jangan pernah nilainya
 anchors: cara menyimpan API key|API key bocor|file env git|rotasi API key
 sources: OWASP Secrets Management Cheat Sheet|https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html;;GitHub: removing sensitive data|https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository;;GitHub: about secret scanning|https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning;;GitHub: about push protection|https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection;;Git: gitignore|https://git-scm.com/docs/gitignore;;Git: git log|https://git-scm.com/docs/git-log;;Python: os.environ|https://docs.python.org/3/library/os.html;;OpenAI Help: API key safety|https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety;;Claude Code: permissions|https://code.claude.com/docs/en/permissions
-related: safety, claude-code, mcp-config-errors, claude-md-project-setup
+related: safety, claude-code, get-api-key, ai-on-phone, mcp-config-errors, claude-md-project-setup
 level: Pemula
 value: Pemindai tanpa pustaka tambahan yang tidak pernah mencetak nilai yang cocok, urutan perintah Git yang sudah diuji untuk .env yang terlacak, dan panduan langkah saat bocor.
 format: incident-runbook

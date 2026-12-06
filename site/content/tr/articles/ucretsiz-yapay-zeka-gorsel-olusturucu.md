@@ -12,7 +12,7 @@ flow: Kullanımı belirleyin>İstemi yazın>Varyantlar üretin>Düzeltip kontrol
 glance: Amaç=Maliyetsiz kullanılabilir görseller|Asıl tuzak=Kotalar, filigranlar, lisans koşulları|Ana alışkanlık=Yayımlamadan önce koşulları okuyun
 anchors: ücretsiz yapay zeka görsel oluşturucu|ücretsiz yapay zeka resim oluşturma|ücretsiz AI görsel üretici|yapay zeka sanat oluşturucu
 sources: U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;Coalition for Content Provenance and Authenticity (C2PA)|https://c2pa.org/;;YouTube Help: Disclosing use of altered or synthetic content|https://support.google.com/youtube/answer/14328491;;Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
-related: prompts, safety, free-workflow, hallucination
+related: prompts, safety, text-to-speech, free-workflow, hallucination
 level: Başlangıç
 verified: 2026-12-02
 value: Yapay zeka görselleri için kopyalanabilir bir köken kaydı ile ne zaman üretmek, stok kullanmak ya da özgün görsel yapmak gerektiğini, kullandığınız plana bağlı lisans kontrolleriyle gösteren bir karar tablosu.

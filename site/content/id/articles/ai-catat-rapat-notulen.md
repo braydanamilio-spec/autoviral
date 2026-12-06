@@ -12,7 +12,7 @@ flow: Rekam atau transkrip>Bersihkan teks>Minta ringkasan>Cek manusia>Bagikan ti
 glance: Hasil=keputusan, tugas, penanggung jawab, tenggat|Syarat=izin peserta dan pengecekan manusia|Alat=fitur bawaan rapat atau transkrip plus asisten AI
 anchors: AI notulen rapat|notulen rapat dengan AI|ringkasan rapat AI|catatan rapat AI|AI untuk notulen
 sources: Google, Take notes for me di Google Meet|https://support.google.com/meet/answer/14754931;;OpenAI Help Center, Data Controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;Dokumentasi Claude, praktik terbaik prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OWASP Top 10 untuk aplikasi LLM|https://genai.owasp.org/llm-top-10/
-related: safety, prompts, free-workflow
+related: safety, prompts, prompt-templates-for-work, free-workflow
 level: Pemula
 value: A two-pass extract-then-verify prompt that forces a source quote for every action item, a decision table by sensitivity, and a verified note that Google's Meet note-taking language list does not include Indonesian.
 verified: 2026-12-02

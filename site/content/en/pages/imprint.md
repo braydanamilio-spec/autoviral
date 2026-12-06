@@ -36,7 +36,7 @@ Those platforms are operated by third parties and have their own terms and priva
 ## 5. Editorial policy in brief
 
 - **Purpose:** we explain AI tools to beginners and practitioners in clear steps.
-- **Process:** content is drafted with AI assistance and reviewed by a person before publication (see the [AI-Content Disclosure](/ai-content-disclosure/)).
+- **Process:** content is drafted with AI assistance and checked by a second AI and automated tests before publication; a person reads the reports and handles corrections (see the [AI-Content Disclosure](/ai-content-disclosure/)).
 - **Independence:** we do not sell ratings. Any commercial relationship is disclosed (see the [Affiliate and Earnings Disclosure](/affiliate-disclosure/)).
 - **Accuracy:** we verify features and limits when we write, but tools change; see the [Disclaimer](/disclaimer/).
 - **No advice:** we do not give investment, medical, legal or security advice.

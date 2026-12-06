@@ -12,7 +12,7 @@ flow: Planifica la semana>Resume tus apuntes>Ponte a prueba>Comprueba con las fu
 glance: Mejor uso=Explicar, preguntar, organizar|Nunca=Delegar tu pensamiento|Comprueba=Normas de IA de tu centro
 anchors: herramientas de IA para estudiantes|IA para estudiar|estudiar con IA|herramientas de estudio con IA|IA para preparar exámenes
 sources: Guía de la UNESCO sobre IA generativa en la educación|https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research;;Ayuda de NotebookLM|https://support.google.com/notebooklm/answer/16164461;;Guía de ingeniería de prompts de OpenAI|https://developers.openai.com/api/docs/guides/prompt-engineering;;Página de precios de Claude|https://claude.com/pricing
-related: hallucination, prompts, safety, best-free-ai-tools
+related: hallucination, prompts, ai-flashcards, safety, best-free-ai-tools
 level: Beginner
 value: Una tabla de decisión verde/ámbar/rojo, un registro de uso de IA con línea de declaración y los fallos de hábitos de estudio que evitan que la IA piense por ti.
 verified: 2026-12-02

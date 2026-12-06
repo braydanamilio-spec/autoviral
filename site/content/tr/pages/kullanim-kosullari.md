@@ -23,7 +23,7 @@ Yaşadığınız yerde bağlayıcı bir sözleşme yapabilecek yaşta olmanız v
 
 Site, yapay zeka araçları ve iş akışları hakkında genel eğitim bilgileri sunar. Profesyonel danışmanlık değildir. Özellikle Site'deki hiçbir şey yatırım, finans, tıp, hukuk, vergi, güvenlik veya başka bir profesyonel tavsiye değildir ve bu şekilde güvenmemelisiniz. Bu alanlarda karar vermeden önce nitelikli bir uzmana danışın. [Sorumluluk Reddi](@page:disclaimer) sayfamıza bakın.
 
-İçeriğin bir kısmı yapay zeka desteğiyle taslak hâline getirilir ve bir kişi tarafından gözden geçirilir; video anlatımları yapay zeka tarafından üretilir. Yapay zeka araçları hata yapabilir; araçlar ve fiyatlar hızla değişir. Bilgilere dayanarak harekete geçmeden önce bunları kontrol etmek sizin sorumluluğunuzdadır. [Yapay Zeka İçerik Açıklaması](@page:ai) sayfamıza bakın.
+İçeriğin bir kısmı yapay zeka desteğiyle taslak hâline getirilir ve yapay zeka ile otomatik testlerle kontrol edilir; video anlatımları yapay zeka tarafından üretilir. Yapay zeka araçları hata yapabilir; araçlar ve fiyatlar hızla değişir. Bilgilere dayanarak harekete geçmeden önce bunları kontrol etmek sizin sorumluluğunuzdadır. [Yapay Zeka İçerik Açıklaması](@page:ai) sayfamıza bakın.
 
 ## 4. Fikri mülkiyet
 

@@ -12,7 +12,7 @@ flow: İşi tanımlayın>Her araçta kurun>Emeği karşılaştırın>Fiyat model
 glance: Aynı görev=Formdan tabloya, özete, sohbete|Temel ödünleşim=Kolaylık mı kontrol mü|Kural=Güncel fiyatı kontrol edin
 anchors: n8n vs Zapier|Zapier vs Make|n8n vs Zapier vs Make|otomasyon platformları|Zapier mi Make mi
 sources: Zapier Yardım: sözlük (Zap, görev)|https://help.zapier.com/hc/en-us/articles/8496181725453;;Make Yardım Merkezi: işlemler|https://help.make.com/operations;;n8n Docs: lisans SSS|https://docs.n8n.io/n8n-community-license/community-license/license-faq;;n8n Docs: n8n'i nasıl kullanacağınızı seçin|https://docs.n8n.io/choose-how-to-use-n8n
-related: automation, free-workflow, n8n-tutorial-beginners, agents
+related: automation, free-workflow, ai-changelog-2026-12, n8n-docker, n8n-tutorial-beginners, agents
 level: Başlangıç
 verified: 2026-12-02
 value: Görev ve işlem faturalandırmasını karşılaştırmak için varsayımları açıkça yazılmış bir maliyet sayma yöntemi, yapay zeka etiketlerini normalleştiren çalıştırılabilir bir n8n Code düğümü parçası ve otomasyon yapmamayı da içeren bir karar rehberi.

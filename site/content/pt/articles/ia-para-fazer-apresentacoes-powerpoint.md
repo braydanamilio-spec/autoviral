@@ -12,7 +12,7 @@ flow: Escreva a mensagem>Faça o roteiro dos slides>Gere um rascunho>Edite e sim
 glance: Ideal para=Primeiros rascunhos e estrutura|Comece por=Seu roteiro, não um modelo visual|Fica com você=Mensagem, fatos, apresentação
 anchors: IA para fazer apresentações|IA para apresentações no PowerPoint|fazer slides com IA|PowerPoint com IA
 sources: Criar uma apresentação com o Copilot no PowerPoint (Suporte da Microsoft)|https://support.microsoft.com/en-us/copilot-powerpoint;;Boas-vindas ao Copilot no PowerPoint (Suporte da Microsoft)|https://support.microsoft.com/en-us/powerpoint/welcome-to-copilot-in-powerpoint;;Ajuda dos apps do Gemini|https://support.google.com/gemini/answer/13275745;;Saiba mais sobre o Gemini Notebook (antigo NotebookLM)|https://support.google.com/notebooklm/answer/16164461
-related: prompts, free-workflow, best-free-ai-tools, ai-summarize-documents
+related: prompts, free-workflow, canva-ai-slides, markdown-for-ai, best-free-ai-tools, ai-summarize-documents
 level: Iniciante
 verified: 2026-12-02
 format: mini-project

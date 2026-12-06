@@ -11,7 +11,7 @@ flow: Cari tombol CC>Pilih bahasa>Coba video lain>Cek Studio>Terbitkan
 glance: Tidak ada tombol CC=biasanya video itu tanpa teks|Solusi penonton=bahasa dan setelan|Solusi pengunggah=halaman Subtitles di Studio
 anchors: subtitle YouTube tidak muncul|caption YouTube tidak berfungsi|tombol CC YouTube hilang|teks otomatis tidak muncul
 sources: Bantuan YouTube: teks otomatis|https://support.google.com/youtube/answer/6373554;;Bantuan YouTube: mengelola setelan teks|https://support.google.com/youtube/answer/100078;;Bantuan YouTube: teks di TV dan konsol game|https://support.google.com/youtube/answer/15921047;;Bantuan YouTube: menambahkan subtitle|https://support.google.com/youtube/answer/2734796;;Bantuan YouTube: mengedit atau menghapus teks|https://support.google.com/youtube/answer/2734705;;Bantuan YouTube: format berkas subtitle yang didukung|https://support.google.com/youtube/answer/2734698
-related: srt-subtitles, ai-for-youtube-creators, transcribe-audio, denoise-audio
+related: srt-subtitles, ai-for-youtube-creators, schedule-scripts, transcribe-audio, denoise-audio
 level: Pemula
 value: Diagnosis terpisah untuk penonton dan pengunggah yang berawal dari perilaku tombol CC, dengan pemeriksaan khusus untuk ponsel, komputer, TV, dan YouTube Studio.
 format: decision-tree

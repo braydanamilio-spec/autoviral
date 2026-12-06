@@ -12,7 +12,7 @@ flow: Temukan tugas berulang>Pilih kerangka>Isi bagian kosong>Tinjau draf>Simpan
 glance: Template=Delapan kerangka pakai ulang|Cocok untuk=ChatGPT, Claude, Gemini|Kebiasaan kunci=Tinjau sebelum kirim
 anchors: prompt ChatGPT untuk kerja|template prompt untuk kerja|prompt pakai ulang|prompt AI untuk kantor
 sources: OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic Docs: Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Google Gemini API: Prompt design strategies|https://aistudio.google.com/docs/prompting-strategies;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: prompts, context, hallucination, safety
+related: prompts, context, ai-presentations, hallucination, safety
 level: Pemula
 verified: 2026-12-02
 value: Kerangka prompt siap salin yang diperkuat dengan pembatas dan daftar klaim untuk diverifikasi, plus tabel keputusan antara prompt sekali pakai, template, dan instruksi tetap.

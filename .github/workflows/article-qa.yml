@@ -6,7 +6,7 @@ on:
     inputs:
       artifact: { description: 'built site from site-deploy (public/ under site/); empty = build here', type: string, default: '' }
   pull_request:
-    paths: ['site/content/**', 'site/drafts/**', 'scripts/article_qa.py', 'tests/check_article_qa.py']
+    paths: ['site/content/**', 'site/drafts/**', 'scripts/article_qa.py', 'scripts/link_orphans.py', 'scripts/keyword_map_check.py', 'docs/KEYWORD-MAP.md', 'config/parity_known.txt', 'tests/check_article_qa.py']
   schedule: [{ cron: '23 4 * * 1' }]
   workflow_dispatch:
 permissions: { contents: read }
@@ -25,6 +25,8 @@ jobs:
       - run: python3 tests/check_article_qa.py && python3 tests/check_web_gate.py
       - name: Code blocks parse; tested articles run
         run: python3 scripts/article_qa.py code
+      - name: Translations keep en code/table counts; every article has >= 2 inbound links
+        run: python3 scripts/article_qa.py parity && python3 scripts/link_orphans.py && python3 scripts/keyword_map_check.py
       - name: Upgrade drafts pass the SEO gate
         run: python3 scripts/seo_gate.py --drafts
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0

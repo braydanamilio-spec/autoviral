@@ -12,7 +12,7 @@ flow: ファイルを準備>構成を指定>引用を必須に>抜き取り確�
 glance: 向いている用途=長い報告書や論文|基本ルール=引用させて検証|注意=抜け落ちや作られた細部
 anchors: AIでPDF要約|PDFをAIで要約|AI文書要約|長い報告書をAIで要約
 sources: File upload limits in Gemini Apps|https://support.google.com/gemini/answer/14903178;;Learn about Gemini Notebook (formerly NotebookLM)|https://support.google.com/notebooklm/answer/16164461;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745
-related: context, hallucination, notebooklm-guide, ai-for-research-papers
+related: context, hallucination, ai-email-writer, notebooklm-guide, ai-for-research-papers
 level: 初心者
 verified: 2026-12-02
 value: 引用させてから検証する要約プロンプト、AIの引用をすべてPDF本文と機械的に照合する小さなスクリプト、前提を明示した検証時間の見積もり。

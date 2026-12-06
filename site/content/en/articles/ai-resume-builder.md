@@ -12,7 +12,7 @@ flow: Collect facts>Paste job post>Rewrite>Fact-check>Format and export
 glance: Time=About one evening|Cost=Free tiers are enough|Risk=Invented skills and dates
 anchors: AI resume builder|AI CV writer|rewrite your CV with AI|AI resume tools|ATS-friendly resume
 sources: Responsible AI in Recruitment (UK Government)|https://www.gov.uk/government/publications/responsible-ai-in-recruitment-guide/responsible-ai-in-recruitment;;ICO: automated decision-making and profiling for recruitment|https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/recruitment-and-selection/automated-decision-making-and-profiling-for-recruitment-and-selection;;Santa Clara University Career Center: common ATS formatting mistakes|https://www.scu.edu/careercenter/toolkit/job-scan-common-ats-resume-formatting-mistakes/;;Anthropic prompting documentation|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: prompts, hallucination, prompt-engineering-guide, best-free-ai-tools
+related: prompts, hallucination, ai-interview-practice, prompt-engineering-guide, best-free-ai-tools
 level: Beginner
 verified: 2026-12-02
 value: A claim-audit workflow for AI-edited CVs (evidence ledger, [NUMBER?] placeholders, second-pass unsupported-claim prompt) plus a decision table for tailoring versus keeping one master CV.

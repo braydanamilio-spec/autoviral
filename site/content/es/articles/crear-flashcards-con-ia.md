@@ -11,7 +11,7 @@ flow: Elige tus apuntes>Pide tarjetas con citas>Revisa cada tarjeta>Importa>Prog
 glance: Cada tarjeta necesita=una cita de tus apuntes|Formato=texto separado por tabuladores|Plan=repasos espaciados y recuerdo
 anchors: crear flashcards con IA|generador de flashcards con IA|plan de estudio con IA|de apuntes a tarjetas Anki
 sources: Manual de Anki: importar archivos de texto|https://docs.ankiweb.net/importing/text-files.html;;Manual de Anki: fundamentos|https://docs.ankiweb.net/background.html;;Dunlosky: Strengthening the Student Toolbox (American Educator)|https://www.aft.org/ae/fall2013/dunlosky;;Ayuda de Gemini Notebook: tarjetas y cuestionarios|https://support.google.com/gemininotebook/answer/16958963?hl=en
-related: ai-tools-for-students, notebooklm-guide, hallucination, ai-summarize-documents
+related: ai-tools-for-students, notebooklm-guide, ai-essay-rules, ai-music-rights, hallucination, ai-summarize-documents
 level: Principiante
 value: Un script ejecutable que rechaza las tarjetas de IA sin apoyo en tus apuntes, exporta un archivo de texto para Anki y encaja rondas de repaso antes de la fecha del examen.
 format: checklist

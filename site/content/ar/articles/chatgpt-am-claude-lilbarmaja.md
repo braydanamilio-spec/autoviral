@@ -12,7 +12,7 @@ flow: صف الخلل>أعطِ الاثنين السياق نفسه>قارن ا�
 glance: الحكم=لا فائز مطلق|أفضل اختبار=شيفرتك أنت|دائمًا=شغّل الاختبارات
 anchors: ChatGPT أم Claude للبرمجة|ChatGPT مقابل Claude|مساعد برمجة بالذكاء الاصطناعي|الذكاء الاصطناعي للبرمجة|مساعدات البرمجة
 sources: Claude Code overview|https://code.claude.com/docs/en/overview;;OpenAI Codex documentation|https://learn.chatgpt.com/docs;;ChatGPT pricing page|https://chatgpt.com/pricing;;Claude pricing page|https://claude.com/pricing
-related: compare, claude-code, agents, prompt-engineering-guide
+related: compare, claude-code, vibe-coding-checklist, agents, prompt-engineering-guide
 level: متوسط
 value: دليل تشغيل قابل للتكرار بفرع لكل مساعد، مع اختبار قبول مكتوب مسبقًا وورقة تقييم، بدل حكم قائم على الانطباع.
 format: story-case

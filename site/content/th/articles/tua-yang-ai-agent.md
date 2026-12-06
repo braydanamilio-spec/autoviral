@@ -12,7 +12,7 @@ flow: เลือกงานจุกจิก>ให้เครื่อง�
 glance: เหมาะกับ=งานจุกจิกที่ทำซ้ำได้|ความเสี่ยงหลัก=อิสระมากเกินไป|เริ่มด้วย=เครื่องมือเดียว อ่านอย่างเดียว
 anchors: ตัวอย่าง AI เอเจนต์|ตัวอย่าง AI agent|AI เอเจนต์ขนาดเล็ก|AI agent ใช้จริง
 sources: Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents;;Model Context Protocol|https://modelcontextprotocol.io;;Human-in-the-loop for AI tool calls (n8n docs)|https://docs.n8n.io/advanced-ai/human-in-the-loop-tools;;Claude Code overview|https://code.claude.com/docs/en/overview
-related: agents, mcp, mcp-server-tutorial, n8n-tutorial-beginners
+related: agents, mcp, agent-skills, mcp-server-tutorial, n8n-tutorial-beginners
 level: ผู้เริ่มต้น
 verified: 2026-12-02
 value: กฎตัดสินใจระหว่างเวิร์กโฟลว์กับเอเจนต์ สัญญาเอเจนต์แบบอ่านอย่างเดียวที่คัดลอกได้พร้อมกฎ UNKNOWN และการทดสอบความผิดพลาดอย่างมั่นใจที่ทำได้ในบ่ายเดียว

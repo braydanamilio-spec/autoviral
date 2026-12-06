@@ -36,7 +36,7 @@ Platform-platform tersebut dioperasikan oleh pihak ketiga dan memiliki ketentuan
 ## 5. Kebijakan editorial secara singkat
 
 - **Tujuan:** kami menjelaskan alat AI kepada pemula dan praktisi dalam langkah-langkah yang jelas.
-- **Proses:** konten disusun dengan bantuan AI dan ditinjau oleh manusia sebelum diterbitkan (lihat [Pengungkapan Konten AI](@page:ai)).
+- **Proses:** konten disusun dengan bantuan AI dan diperiksa oleh AI kedua dan pengujian otomatis sebelum diterbitkan; seorang manusia membaca laporannya dan menangani koreksi (lihat [Pengungkapan Konten AI](@page:ai)).
 - **Independensi:** kami tidak menjual peringkat. Hubungan komersial apa pun diungkapkan (lihat [Pengungkapan Afiliasi dan Penghasilan](@page:affiliate)).
 - **Akurasi:** kami memverifikasi fitur dan batas saat menulis, tetapi alat berubah; lihat [Penafian](@page:disclaimer).
 - **Bukan nasihat:** kami tidak memberikan nasihat investasi, medis, hukum, atau keamanan.

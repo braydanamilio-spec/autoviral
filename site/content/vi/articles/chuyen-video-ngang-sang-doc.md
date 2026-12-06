@@ -11,7 +11,7 @@ flow: Chọn kiểu khung>Cắt đoạn>Đổi khung>Thêm phụ đề>Xem trên
 glance: Chi phí=miễn phí|Kích thước hay dùng=1080 x 1920|Đánh đổi=cắt cúp chỉ giữ khoảng một phần ba bề ngang
 anchors: chuyển video ngang sang dọc|đổi 16:9 sang 9:16|làm Shorts từ video dài|ffmpeg cắt video dọc
 sources: YouTube Help: three-minute Shorts|https://support.google.com/youtube/answer/15424877;;YouTube Help: get started with Shorts|https://support.google.com/youtube/answer/10059070;;TikTok Ads: auction in-feed ad specifications|https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads;;Instagram Platform: IG User Media (Reels specifications)|https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media;;FFmpeg filters: crop, scale, pad, overlay, boxblur|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, audio-loudness
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, srt-subtitles, audio-loudness
 level: Cơ bản
 value: Bảng quyết định cắt cúp, nền mờ hay dựng lại, lệnh FFmpeg đã chạy thử, và đoạn mã tính khung cắt cùng phần hình bị mất.
 format: decision-tree

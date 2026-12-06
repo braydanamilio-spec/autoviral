@@ -12,7 +12,7 @@ flow: ترسل رسالة>تُخزَّن مع حسابك>قد تُستخدم ف�
 glance: الجواب المختصر=آمن بما يكفي مع العادات الصحيحة|أكبر خطر=ما تختار لصقه|أفضل تحكم=Data controls وTemporary Chat
 anchors: هل ChatGPT آمن|أمان ChatGPT|هل استخدام ChatGPT آمن|خصوصية ChatGPT|التحكم في بيانات ChatGPT
 sources: OpenAI Help: Data controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;OpenAI: How your data is used to improve model performance|https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/;;OpenAI Help: Temporary Chat FAQ|https://help.openai.com/en/articles/8914046-temporary-chat-faq;;Walters and Wilder, Scientific Reports: fabrication and errors in ChatGPT citations|https://www.nature.com/articles/s41598-023-41032-5
-related: safety, hallucination, prompts, best-free-ai-tools
+related: safety, hallucination, ai-writing-detectors, prompts, best-free-ai-tools
 level: مبتدئ
 verified: 2026-12-02
 value: جدول قرار بحسب حساسية البيانات مربوط بأدوات تحكم محددة في ChatGPT (مع تحفّظ الاحتفاظ بمحادثة Temporary Chat لمدة 30 يومًا)، وسكربت صغير يعمل دون اتصال لإخفاء البيانات قبل اللصق.

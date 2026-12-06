@@ -172,7 +172,7 @@ Nous ne procédons à aucune prise de décision automatisée ni à aucun profila
 
 ## 16. Contenus créés avec l'IA
 
-Une partie de nos contenus est rédigée avec l'aide de l'IA et relue par une personne, et la narration de nos vidéos est générée par IA. Cela n'implique pas le traitement de données personnelles de visiteurs. Voir notre page [Contenu généré par IA](/fr/contenu-genere-par-ia/) pour en savoir plus.
+Une partie de nos contenus est rédigée avec l'aide de l'IA et vérifiée par l'IA et des tests automatisés, et la narration de nos vidéos est générée par IA. Cela n'implique pas le traitement de données personnelles de visiteurs. Voir notre page [Contenu généré par IA](/fr/contenu-genere-par-ia/) pour en savoir plus.
 
 ## 17. Modifications de cette politique
 

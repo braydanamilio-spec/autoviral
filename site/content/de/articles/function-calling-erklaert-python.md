@@ -10,7 +10,7 @@ flow: Tools beschreiben>Modell bittet um Aufruf>Anfrage prüfen>Eigenen Code aus
 glance: Wer den Code ausführt=deine Anwendung|Verbindung zwischen Aufruf und Ergebnis=eine Aufruf-ID|Pflicht=Prüfungen und ein Rundenlimit
 anchors: Function Calling erklärt|LLM Tool Use|wie Function Calling funktioniert|KI Funktion aufrufen
 sources: Claude: tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: define tools|https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools;;Claude: handle tool calls|https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls;;OpenAI: function calling|https://developers.openai.com/api/docs/guides/function-calling;;Gemini API: function calling|https://aistudio.google.com/docs/function-calling
-related: agents, structured-output, mcp, prompt-injection
+related: agents, structured-output, mcp-config-errors, mcp, prompt-injection
 level: Fortgeschrittene
 value: Ein getesteter Offline-Tool-Loop, der parallele Aufrufe, unbekannte Tools, fehlgeschlagene Abfragen und abgelehnte Schreibaktionen behandelt, plus eine Übersicht der Feldnamen in drei APIs.
 format: explainer-deep

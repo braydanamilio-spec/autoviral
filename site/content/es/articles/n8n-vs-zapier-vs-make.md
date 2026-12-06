@@ -12,7 +12,7 @@ flow: Definir el disparador>Añadir el paso de IA>Enviar el resultado>Probar con
 glance: Caso de prueba=formulario, resumen con IA y aviso|Se compara=facilidad, conteo de uso y control|Decisión=según tu perfil y tu volumen
 anchors: n8n vs Zapier vs Make|n8n o Zapier o Make|n8n frente a Zapier|automatizar con IA|plataformas de automatización
 sources: n8n: precios y conteo de ejecuciones|https://n8n.io/pricing/;;n8n: funciones de la edición Community|https://docs.n8n.io/hosting/community-edition-features/;;Zapier: cómo se mide el uso de tareas|https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier;;Make: créditos y operaciones|https://help.make.com/credits
-related: free-workflow, agents, mcp, safety
+related: free-workflow, agents, ai-changelog-2026-12, n8n-docker, mcp, safety
 level: Intermedio
 verified: 2026-12-02
 value: A worked monthly-usage calculation for the same three-step flow under per-task, per-credit and per-execution billing, plus a duplicate-and-retry pitfall list for form-to-AI-to-chat automations.

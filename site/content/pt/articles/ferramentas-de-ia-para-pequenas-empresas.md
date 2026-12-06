@@ -12,7 +12,7 @@ flow: Liste as tarefas>Escolha uma ferramenta>Escreva suas regras de voz>Teste e
 glance: Ideal para=autônomos e equipes minúsculas|Comece com=rascunhos de respostas e perguntas frequentes|Regra principal=a pessoa envia, a IA redige
 anchors: ferramentas de IA para pequenas empresas|IA para pequenas empresas|IA para pequenos negócios|IA para uma loja pequena
 sources: FTC: Crackdown on deceptive AI claims (Sept 2024)|https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents
-related: automation, safety, best-free-ai-tools, prompts
+related: automation, safety, faq-chatbot, best-free-ai-tools, prompts
 level: Iniciante
 verified: 2026-12-02
 value: Um prompt de resposta a clientes pronto para copiar, protegido por uma ficha de fatos, uma tabela para decidir entre rascunho e envio automático e um cálculo de tempo economizado com premissas declaradas.

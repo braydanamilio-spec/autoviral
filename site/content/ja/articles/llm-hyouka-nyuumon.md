@@ -11,7 +11,7 @@ flow: 質問を選ぶ>基準を書く>回答を記録>コードで採点>壊れ�
 glance: 最初のセット=12ケース|比較=ケースごとに新旧|止める条件=重要なケースが壊れたとき
 anchors: 初心者向けLLM評価|プロンプトの評価方法|プロンプト回帰テスト|2つのプロンプトを比較
 sources: Claude: define success criteria and build evaluations|https://platform.claude.com/docs/en/test-and-evaluate/develop-tests;;OpenAI: evaluation best practices|https://developers.openai.com/api/docs/guides/evaluation-best-practices;;NIST Handbook: confidence intervals for a proportion|https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
-related: prompts, prompt-engineering-guide, system-prompts, choosing-an-ai-model
+related: prompts, prompt-engineering-guide, ai-regex, system-prompts, choosing-an-ai-model
 level: 初心者
 value: サンプルデータで、点数が高い新版でも止めるべき場合を示す実行可能なPython採点スクリプト。信頼区間と符号検定も計算します。
 format: mini-project-walkthrough

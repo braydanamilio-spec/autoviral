@@ -36,7 +36,7 @@ Nosso público é formado por pessoas que estão aprendendo a usar ferramentas d
 2. **Independência.** Os parceiros não aprovam as nossas conclusões. Podemos apontar limitações.
 3. **Precisão.** Testamos o que recomendamos e não inventamos afirmações, números nem depoimentos.
 4. **Adequação.** Preferimos ferramentas úteis para quem está aprendendo, com plano gratuito ou período de teste quando possível.
-5. **Honestidade sobre a IA.** A narração dos nossos vídeos é gerada por IA e o conteúdo é revisado por uma pessoa antes de ser publicado.
+5. **Honestidade sobre a IA.** A narração dos nossos vídeos é gerada por IA e o conteúdo é verificado por IA e por testes automatizados antes de ser publicado, e uma pessoa cuida das correções.
 
 ## Como começar
 

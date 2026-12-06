@@ -12,7 +12,7 @@ flow: Choisir une corvée>Donner des outils>Fixer des limites>Relire la sortie>�
 glance: Idéal pour=les corvées répétables|Risque clé=trop d'autonomie|Commencer par=un outil, en lecture seule
 anchors: exemples d'agents IA|agents IA exemples|petits agents IA|agents IA concrets
 sources: Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents;;Model Context Protocol|https://modelcontextprotocol.io;;Human-in-the-loop for AI tool calls (n8n docs)|https://docs.n8n.io/advanced-ai/human-in-the-loop-tools;;Claude Code overview|https://code.claude.com/docs/en/overview
-related: agents, mcp, mcp-server-tutorial, n8n-tutorial-beginners
+related: agents, mcp, agent-skills, mcp-server-tutorial, n8n-tutorial-beginners
 level: Débutant
 verified: 2026-12-02
 value: Une règle pour choisir entre workflow et agent, un contrat d'agent en lecture seule à copier avec la règle UNKNOWN et un test des erreurs assurées réalisable en un après-midi.

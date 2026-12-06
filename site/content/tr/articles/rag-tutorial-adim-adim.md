@@ -14,7 +14,7 @@ anchors: RAG tutorial|adım adım RAG|RAG sistemi kurma|RAG nasıl yapılır|ret
 sources: Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (arXiv)|https://arxiv.org/abs/2005.11401;;Anthropic: Introducing Contextual Retrieval|https://www.anthropic.com/news/contextual-retrieval;;OpenAI API docs: vector embeddings|https://developers.openai.com/api/docs/guides/embeddings;;Anthropic: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 code_test: run
 code_data: handbook.md
-related: rag, context, mcp-server-tutorial, hallucination
+related: rag, context, embeddings, mcp-server-tutorial, hallucination
 level: Orta düzey
 verified: 2026-12-02
 value: Bağımlılık gerektirmeyen, çalıştırılabilir bir parçalama ve getirme betiği ile recall@k test düzeneği, parçalama ve getirme seçimleri için bir karar tablosu ve çoğu eğitimin atladığı güvenlik hata biçimleri (prompt injection, erişim denetimi).

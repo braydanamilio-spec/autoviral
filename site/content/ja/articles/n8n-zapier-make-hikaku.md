@@ -12,7 +12,7 @@ flow: 仕事を定義する>各ツールで組む>手間を比べる>料金モ�
 glance: 共通の課題=フォーム→表→要約→チャット|主な対立軸=手軽さか制御か|原則=最新の料金を確認
 anchors: n8n Zapier 比較|Zapier Make 比較|n8n Zapier Make 違い|自動化ツール|ZapierかMakeか
 sources: Zapierヘルプ：用語集（Zap、タスク）|https://help.zapier.com/hc/en-us/articles/8496181725453;;Makeヘルプセンター：オペレーション|https://help.make.com/operations;;n8n Docs：ライセンスFAQ|https://docs.n8n.io/n8n-community-license/community-license/license-faq;;n8n Docs：n8nの使い方を選ぶ|https://docs.n8n.io/choose-how-to-use-n8n
-related: automation, free-workflow, n8n-tutorial-beginners, agents
+related: automation, free-workflow, ai-changelog-2026-12, n8n-docker, n8n-tutorial-beginners, agents
 level: 初心者
 verified: 2026-12-02
 value: タスク課金とオペレーション課金を前提条件を明示して数える方法、AIのラベルを正規化する実行可能なn8n Codeノードの断片、自動化しない場合も含む判断ガイド。

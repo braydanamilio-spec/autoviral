@@ -12,7 +12,7 @@ flow: ไอเดียคร่าว ๆ>โครงเรื่อง>ร�
 glance: เหมาะกับ=ช่องคนเดียวและช่องเล็ก|ใช้ AI กับ=ร่างและเช็กลิสต์|คนต้องทำ=เสียง ข้อเท็จจริง การตัดต่อสุดท้าย
 anchors: AI สำหรับ YouTuber|AI สำหรับ YouTube|เขียนสคริปต์ YouTube ด้วย AI|เวิร์กโฟลว์ YouTube ด้วย AI
 sources: Disclosing use of altered or synthetic content (YouTube Help)|https://support.google.com/youtube/answer/14328491;;How we are helping creators disclose altered or synthetic content (YouTube Blog)|https://blog.youtube/news-and-events/disclosing-ai-generated-content;;Understanding How this content was made disclosures (YouTube Help)|https://support.google.com/youtube/answer/15447836;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745
-related: prompts, safety, best-free-ai-tools, prompt-engineering-guide
+related: prompts, safety, youtube-subtitles-fix, best-free-ai-tools, prompt-engineering-guide
 level: ผู้เริ่มต้น
 verified: 2026-12-02
 format: mistakes

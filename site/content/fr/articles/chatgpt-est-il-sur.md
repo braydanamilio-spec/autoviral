@@ -12,7 +12,7 @@ flow: Tu envoies un message>Il est conservé avec ton compte>Il peut servir à l
 glance: Réponse courte=assez sûr avec de bons réflexes|Plus grand risque=ce que tu choisis de coller|Meilleur contrôle=contrôles des données et chat temporaire
 anchors: ChatGPT est-il sûr|sécurité de ChatGPT|peut-on utiliser ChatGPT sans risque|confidentialité ChatGPT|contrôles des données ChatGPT
 sources: Aide OpenAI : FAQ sur les contrôles des données|https://help.openai.com/en/articles/7730893-data-controls-faq;;OpenAI : comment tes données servent à améliorer les modèles|https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/;;Aide OpenAI : FAQ sur le chat temporaire|https://help.openai.com/en/articles/8914046-temporary-chat-faq;;Walters et Wilder, Scientific Reports : inventions et erreurs dans les citations de ChatGPT|https://www.nature.com/articles/s41598-023-41032-5
-related: safety, hallucination, prompts, best-free-ai-tools
+related: safety, hallucination, ai-writing-detectors, prompts, best-free-ai-tools
 level: Débutant
 verified: 2026-12-02
 value: Un tableau de décision selon la sensibilité des données, relié à des contrôles précis de ChatGPT (avec la réserve des 30 jours du chat temporaire), et un petit script d'anonymisation hors ligne à lancer avant de coller.

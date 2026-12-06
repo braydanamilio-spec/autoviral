@@ -2,21 +2,21 @@
 id: ai
 title: Yapay Zeka İçerik Açıklaması
 short: Yapay zeka açıklaması
-description: AI Step Guide'da yapay zekanın metin taslağı, diyagram ve video seslendirmesinde nasıl kullanıldığı, insan denetimi ve sınırlar.
+description: AI Step Guide'da yapay zekanın metin taslağı, diyagram ve video seslendirmesinde nasıl kullanıldığı, içeriğin nasıl kontrol edildiği ve sınırlar.
 effective: 2026-12-02
 updated: 2026-12-02
 ---
 
-AI Step Guide insanlara yapay zeka araçlarını kullanmayı öğretir; bu yüzden onları kendimiz nasıl kullandığımız konusunda açık olmak yalnızca adil olur. Bu sayfa, makalelerimizde, görsellerimizde ve videolarımızda yapay zekanın nerede devrede olduğunu, hangi insan denetiminin yapıldığını ve sınırların neler olduğunu açıklar.
+AI Step Guide insanlara yapay zeka araçlarını kullanmayı öğretir; bu yüzden onları kendimiz nasıl kullandığımız konusunda açık olmak yalnızca adil olur. Bu sayfa, makalelerimizde, görsellerimizde ve videolarımızda yapay zekanın nerede devrede olduğunu, içeriğin yayımlanmadan önce ve sonra nasıl kontrol edildiğini ve sınırların neler olduğunu açıklar.
 
 ## 1. Yapay zeka nerede kullanılıyor
 
 - **Metin taslağı:** taslak planları araştırmak, açıklamalar yazmak ve ifadeleri düzeltmek için yapay zeka dil modellerinden yararlanıyoruz. Taslaklar, ilk çıktıkları hâliyle yayımlanmaz.
 - **Görseller ve diyagramlar:** birçok diyagram, grafik ve illüstrasyon fotoğraflanmak veya elle çizilmek yerine kodla (örneğin betiklerle üretilen SVG grafikleri) oluşturulur. Bazı görseller yapay zeka görsel araçlarıyla oluşturulmuş olabilir. Üretilen görselleri gerçek olayların veya gerçek kişilerin fotoğrafları olarak sunmayız.
 - **Video anlatımı:** videolarımızdaki ses, yapay zeka ile metinden sese dönüştürme (text-to-speech) yöntemiyle üretilir. Gerçek bir kişinin konuşma kaydı değildir.
-- **Çeviri:** sayfaların 15 dildeki sürümleri yapay zeka desteğiyle hazırlanmış ve bir kişi tarafından kontrol edilmiş olabilir.
+- **Çeviri:** sayfaların 15 dildeki sürümleri yapay zeka desteğiyle hazırlanır; ikinci bir yapay zeka ve otomatik testlerle kontrol edilir, ana dili konuşan biri tarafından gözden geçirilmez.
 
-## 2. İnsan denetimi
+## 2. İçerik nasıl kontrol edilir
 
 {{operator}} adına çalışan bir kişi, içeriği yayımlanmadan önce gözden geçirir. Gözden geçirme; adımların tutarlı olduğunu, iddiaların makul olduğunu, ürün adlarının ve özelliklerinin o anda doğrulayabildiklerimizle örtüştüğünü ve hiçbir şeyin güvensiz veya yanıltıcı olmadığını kontrol etmek anlamına gelir. Gözden geçirme hataları azaltır, ancak ortadan kaldıramaz.
 

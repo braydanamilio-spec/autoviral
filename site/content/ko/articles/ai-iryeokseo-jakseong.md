@@ -12,7 +12,7 @@ flow: 사실 모으기>채용 공고 붙여넣기>다시 쓰기>사실 확인>�
 glance: 시간=하루 저녁 정도|비용=무료 요금제로 충분|위험=지어낸 기술과 날짜
 anchors: AI 이력서 작성|AI 이력서 생성기|AI로 이력서 고치기|AI 이력서 도구|ATS 친화적 이력서
 sources: 채용에서의 책임 있는 AI(영국 정부)|https://www.gov.uk/government/publications/responsible-ai-in-recruitment-guide/responsible-ai-in-recruitment;;ICO: 채용에서의 자동화된 의사결정과 프로파일링|https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/recruitment-and-selection/automated-decision-making-and-profiling-for-recruitment-and-selection;;샌타클래라 대학교 커리어 센터: 흔한 ATS 서식 실수|https://www.scu.edu/careercenter/toolkit/job-scan-common-ats-resume-formatting-mistakes/;;Anthropic 프롬프트 작성 문서|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: prompts, hallucination, prompt-engineering-guide, best-free-ai-tools
+related: prompts, hallucination, ai-interview-practice, prompt-engineering-guide, best-free-ai-tools
 level: 초급
 verified: 2026-12-02
 value: AI가 손본 이력서의 주장 점검 절차(근거 장부, [NUMBER?] 자리표시자, 근거 없는 주장을 찾는 2차 프롬프트)와 맞춤 수정이냐 마스터 이력서 유지냐를 정하는 판단표.

@@ -11,7 +11,7 @@ flow: 형식 설명>예시 나열>패턴 요청>테스트 실행>최악의 경�
 glance: 요청할 때=일치할 예와 거부할 예|확인 방법=re.fullmatch|주의=느린 백트래킹
 anchors: AI 정규식 작성|AI 정규식 생성기|정규식 테스트|프롬프트로 정규식 만들기
 sources: Python docs: re module|https://docs.python.org/3/library/re.html;;OWASP: Regular expression Denial of Service|https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS;;Claude: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: prompts, prompt-engineering-guide, llm-eval, hallucination
+related: prompts, prompt-engineering-guide, vibe-coding-checklist, llm-eval, hallucination
 level: 초급
 value: 그럴듯한 정규식이 거부해야 할 입력 두 개를 받아들이는 것을 보여주는 실행 가능한 표준 라이브러리 하네스와, 폭주하는 패턴을 잡는 타임아웃 테스트.
 format: mini-project

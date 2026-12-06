@@ -12,7 +12,7 @@ flow: خطط للأسبوع>لخّص ملاحظاتك>اختبر نفسك>قار
 glance: أفضل استخدام=الشرح والاختبار والتنظيم|ممنوع=أن يفكر أحد عنك|تحقق من=قواعد مدرستك للذكاء الاصطناعي
 anchors: أدوات الذكاء الاصطناعي للطلاب|الذكاء الاصطناعي للدراسة|المذاكرة بالذكاء الاصطناعي|أدوات دراسة ذكية|التحضير للامتحانات بالذكاء الاصطناعي
 sources: UNESCO guidance on generative AI in education|https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research;;NotebookLM Help|https://support.google.com/notebooklm/answer/16164461;;OpenAI prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;Claude pricing page|https://claude.com/pricing
-related: hallucination, prompts, safety, best-free-ai-tools
+related: hallucination, prompts, ai-flashcards, safety, best-free-ai-tools
 level: مبتدئ
 value: جدول قرار أخضر/أصفر/أحمر، وسجل لاستخدام الذكاء الاصطناعي مع سطر إفصاح، وأنماط فشل في عادات المذاكرة تمنع الذكاء الاصطناعي من التفكير بدلًا عنك.
 verified: 2026-12-02

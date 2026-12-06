@@ -11,7 +11,7 @@ flow: 出典を探す>来歴を読む>透かしを確認>画素を調べる>判�
 glance: 最初の一手=出典を探す|検出なしが示すこと=ごくわずか|迷ったら=共有しない
 anchors: AI生成画像の見分け方|AI画像を見抜く|この写真はAIか|Content Credentials 確認
 sources: C2PA: explainer|https://spec.c2pa.org/specifications/specifications/2.2/explainer/Explainer.html;;C2PA: FAQ|https://c2pa.org/faqs/;;Google: verify AI-generated content in Gemini|https://support.google.com/gemini/answer/16722517;;IPTC: photo metadata user guide|https://www.iptc.org/std/photometadata/documentation/userguide/;;FBI IC3: generative AI and fraud|https://www.ic3.gov/PSA/2024/PSA241203
-related: safety, hallucination, free-ai-image-generators, ai-privacy-checklist, voice-clone-scams
+related: safety, hallucination, ai-crawlers, free-ai-image-generators, ai-privacy-checklist, voice-clone-scams
 level: 初心者
 value: 確認方法ごとの「検出あり・なし」の意味の表と、来歴の目印を探すオフラインのスクリプト（限界も明記）。
 format: checklist

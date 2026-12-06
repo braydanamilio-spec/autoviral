@@ -11,7 +11,7 @@ flow: Fragen wählen>Kriterien schreiben>Antworten aufzeichnen>Mit Code bewerten
 glance: Startset=12 Fälle|Vergleich=Fall für Fall, alt gegen neu|Blockieren wenn=ein kritischer Fall kippt
 anchors: LLM-Eval für Einsteiger|einen Prompt bewerten|Regressionstest für Prompts|zwei Prompts vergleichen
 sources: Claude: define success criteria and build evaluations|https://platform.claude.com/docs/en/test-and-evaluate/develop-tests;;OpenAI: evaluation best practices|https://developers.openai.com/api/docs/guides/evaluation-best-practices;;NIST Handbook: confidence intervals for a proportion|https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
-related: prompts, prompt-engineering-guide, system-prompts, choosing-an-ai-model
+related: prompts, prompt-engineering-guide, ai-regex, system-prompts, choosing-an-ai-model
 level: Einsteiger
 value: Ein lauffähiger Python-Grader auf Beispieldaten, der eine höher bewertete Version zeigt, die trotzdem blockiert werden muss, mit berechnetem Konfidenzintervall und Vorzeichentest.
 format: mini-project-walkthrough

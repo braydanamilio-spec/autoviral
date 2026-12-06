@@ -12,7 +12,7 @@ flow: Envías un mensaje>Se guarda en tu cuenta>Puede usarse para entrenar>Contr
 glance: Respuesta corta=suficientemente seguro con buenos hábitos|Mayor riesgo=lo que decides pegar|Mejor control=controles de datos y chat temporal
 anchors: es seguro ChatGPT|seguridad de ChatGPT|es seguro usar ChatGPT|privacidad en ChatGPT|controles de datos de ChatGPT
 sources: Ayuda de OpenAI: preguntas sobre controles de datos|https://help.openai.com/en/articles/7730893-data-controls-faq;;OpenAI: cómo se usan tus datos para mejorar los modelos|https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/;;Ayuda de OpenAI: preguntas sobre el chat temporal|https://help.openai.com/en/articles/8914046-temporary-chat-faq;;Walters y Wilder, Scientific Reports: invenciones y errores en las citas de ChatGPT|https://www.nature.com/articles/s41598-023-41032-5
-related: safety, hallucination, prompts, best-free-ai-tools
+related: safety, hallucination, ai-writing-detectors, prompts, best-free-ai-tools
 level: Principiante
 verified: 2026-12-02
 value: Una tabla de decisión según la sensibilidad de los datos vinculada a controles concretos de ChatGPT (con la salvedad de los 30 días del chat temporal) y un pequeño script de anonimización sin conexión para ejecutar antes de pegar.

@@ -12,7 +12,7 @@ flow: Получить согласие>Записать расшифровку>
 glance: Результат=Решения, ответственные, сроки|Ключевой шаг=Сначала спросить согласие|Всегда=Проверять до отправки
 anchors: протокол встречи с ИИ|ИИ-заметки на встрече|краткое содержание совещания|ИИ-саммари встречи|автоматический протокол
 sources: Справка Google Meet: заметки с Gemini|https://support.google.com/meet/answer/14754931;;Руководство OpenAI по промпт-инжинирингу|https://developers.openai.com/api/docs/guides/prompt-engineering;;Лучшие практики промптинга от Anthropic|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: safety, prompts, best-free-ai-tools, ai-tools-for-students
+related: safety, prompts, prompt-templates-for-work, best-free-ai-tools, ai-tools-for-students
 level: Начинающий
 value: JSON-шаблон заметок, который требует цитату-подтверждение для каждого решения и задачи, чтобы пересказ встречи можно было проверить и передать в трекер задач.
 format: teardown

@@ -10,7 +10,7 @@ flow: عرّف المخطط>استخدم structured output>افحص stop reason>
 glance: الخيار الأفضل=مخطط تفرضه الواجهة البرمجية|يبقى لازمًا=فحوص في شيفرتك|راقب=الرفض والردود المقطوعة
 anchors: LLM structured output|الحصول على JSON من LLM|JSON schema LLM|جعل الذكاء الاصطناعي يعيد JSON
 sources: Claude: structured outputs|https://platform.claude.com/docs/en/build-with-claude/structured-outputs;;OpenAI: structured outputs|https://developers.openai.com/api/docs/guides/structured-outputs;;Gemini API: structured output|https://aistudio.google.com/docs/structured-output;;Python: json module|https://docs.python.org/3/library/json.html
-related: prompts, system-prompts, agents, prompt-injection
+related: prompts, system-prompts, system-vs-user-prompt, ai-regex, agents, prompt-injection
 level: متوسط
 value: مدقق من المكتبة القياسية وحلقة إعادة محاولة مختبرة ترفض المدخلات التي يقبلها Python افتراضيًا، مع جدول من العَرَض إلى العلاج.
 format: troubleshooting

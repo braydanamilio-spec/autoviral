@@ -12,7 +12,7 @@ flow: ทริกเกอร์เมื่อมีอีเมลใหม�
 glance: เหมาะกับ=กล่องจดหมายร่วม|กฎหลัก=คนอนุมัติทุกคำตอบ|เครื่องมือ=n8n กับโมเดล AI
 anchors: ทำอีเมลอัตโนมัติด้วย AI|ทำอีเมลอัตโนมัติด้วย n8n|ระบบอีเมล AI อัตโนมัติ|n8n เวิร์กโฟลว์อีเมล
 sources: n8n Gmail node documentation|https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/;;Human-in-the-loop for AI tool calls (n8n docs)|https://docs.n8n.io/advanced-ai/human-in-the-loop-tools;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: automation, safety, n8n-tutorial-beginners, n8n-vs-zapier-make
+related: automation, safety, n8n-docker, n8n-tutorial-beginners, n8n-vs-zapier-make
 level: ระดับกลาง
 verified: 2026-12-02
 format: troubleshooting

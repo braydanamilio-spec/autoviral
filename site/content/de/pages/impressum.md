@@ -46,7 +46,7 @@ Diese Plattformen werden von Dritten betrieben und haben eigene Bedingungen und 
 ## 5. Redaktionelle Haltung in Kürze
 
 - **Zweck:** Wir erklären KI-Tools für Einsteiger und Praktiker in klaren Schritten.
-- **Verfahren:** Inhalte werden mit KI-Unterstützung entworfen und vor der Veröffentlichung von einem Menschen geprüft (siehe den [Hinweis zu KI-Inhalten](/de/ki-inhalte-hinweis/)).
+- **Verfahren:** Inhalte werden mit KI-Unterstützung entworfen und vor der Veröffentlichung von einer zweiten KI und automatisierten Tests geprüft; ein Mensch liest die Berichte und kümmert sich um Korrekturen (siehe den [Hinweis zu KI-Inhalten](/de/ki-inhalte-hinweis/)).
 - **Unabhängigkeit:** Wir verkaufen keine Bewertungen. Jede geschäftliche Beziehung wird offengelegt (siehe den [Affiliate- und Einkommenshinweis](/de/affiliate-hinweis/)).
 - **Richtigkeit:** Wir prüfen Funktionen und Limits beim Schreiben, aber Tools ändern sich; siehe den [Haftungsausschluss](/de/haftungsausschluss/).
 - **Keine Beratung:** Wir geben keine Anlage-, Medizin-, Rechts- oder Sicherheitsberatung.

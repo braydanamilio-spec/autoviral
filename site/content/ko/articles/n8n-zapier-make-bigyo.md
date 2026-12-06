@@ -12,7 +12,7 @@ flow: 작업 정의>각 도구로 만들기>노력 비교>요금 모델 확인>�
 glance: 같은 과제=폼에서 시트, 요약, 채팅까지|핵심 절충=편의성이냐 통제력이냐|원칙=최신 요금 확인
 anchors: n8n vs Zapier|Zapier vs Make|n8n vs Zapier vs Make|자동화 플랫폼|Zapier 또는 Make
 sources: Zapier 도움말: 용어집(Zap, 태스크)|https://help.zapier.com/hc/en-us/articles/8496181725453;;Make 도움말 센터: 오퍼레이션|https://help.make.com/operations;;n8n Docs: 라이선스 FAQ|https://docs.n8n.io/n8n-community-license/community-license/license-faq;;n8n Docs: n8n 사용 방식 선택|https://docs.n8n.io/choose-how-to-use-n8n
-related: automation, free-workflow, n8n-tutorial-beginners, agents
+related: automation, free-workflow, ai-changelog-2026-12, n8n-docker, n8n-tutorial-beginners, agents
 level: 초급
 verified: 2026-12-02
 value: 태스크 과금과 오퍼레이션 과금을 가정을 명시해 세는 방법, AI 라벨을 정규화하는 실행 가능한 n8n Code 노드 코드, 자동화하지 않는 경우까지 담은 선택 가이드.

@@ -11,7 +11,7 @@ flow: Choisir les questions>Écrire les critères>Enregistrer les réponses>Note
 glance: Jeu de départ=12 cas|Comparaison=cas par cas, ancien contre nouveau|Bloquer quand=un cas critique casse
 anchors: évaluation de LLM pour débutants|comment évaluer un prompt|test de régression de prompts|comparer deux prompts
 sources: Claude : définir des critères de réussite et créer des évaluations|https://platform.claude.com/docs/en/test-and-evaluate/develop-tests;;OpenAI : bonnes pratiques d'évaluation|https://developers.openai.com/api/docs/guides/evaluation-best-practices;;Manuel du NIST : intervalles de confiance pour une proportion|https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
-related: prompts, prompt-engineering-guide, system-prompts, choosing-an-ai-model
+related: prompts, prompt-engineering-guide, ai-regex, system-prompts, choosing-an-ai-model
 level: Débutant
 value: Un correcteur Python exécutable sur des données d'exemple qui montre une version mieux notée qu'il faut pourtant bloquer, avec intervalle de confiance et test des signes calculés.
 format: mini-project-walkthrough

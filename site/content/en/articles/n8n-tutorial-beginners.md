@@ -12,7 +12,7 @@ flow: Pick one chore>Add a trigger>Connect nodes>Test each step>Publish and moni
 glance: Core idea=Trigger plus actions|Best for=Repetitive chores|Watch out=License and secrets
 anchors: n8n tutorial|n8n tutorial for beginners|n8n workflow|workflow automation|automate repetitive tasks
 sources: n8n: Build your first workflow|https://docs.n8n.io/build-your-first-workflow;;n8n license FAQ|https://docs.n8n.io/n8n-community-license/community-license/license-faq;;n8n Community Edition features|https://docs.n8n.io/deploy/host-n8n/community-edition-features/;;n8n error handling|https://docs.n8n.io/flow-logic/error-handling;;n8n workflow templates|https://n8n.io/workflows/
-related: agents, safety, best-free-ai-tools, prompt-engineering-guide
+related: agents, safety, automate-email-with-n8n, best-free-ai-tools, prompt-engineering-guide
 level: Beginner
 value: An error-workflow setup, a fail-loudly Code node snippet and a stated-assumptions break-even calculation for deciding whether a chore is worth automating.
 verified: 2026-12-02

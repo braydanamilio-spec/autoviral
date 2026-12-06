@@ -12,7 +12,7 @@ flow: Đăng nhập Google>Thử việc hằng ngày>Tải tệp lên>Kiểm tra
 glance: Là gì=Trợ lý AI của Google, dùng với tài khoản Google|Thử miễn phí=Hỏi đáp, tóm tắt, viết, tải tệp (giới hạn đổi theo thời gian)|Cần nhớ=Kiểm chứng thông tin và đọc cài đặt dữ liệu
 anchors: Gemini là gì|cách dùng Gemini|Gemini cho người mới|hướng dẫn Gemini|dùng Gemini miễn phí
 sources: Gemini - Các gói và tính năng|https://gemini.google/plans/;;Gemini Apps Help - Dùng Gemini Apps trên máy tính (có chat tạm thời)|https://support.google.com/gemini/answer/13275745;;Gemini API Docs|https://aistudio.google.com/docs;;Google Help - Gemini Apps|https://support.google.com/gemini
-related: compare, context, chatgpt-vs-claude-coding, best-free-ai-tools
+related: compare, context, markdown-for-ai, chatgpt-vs-claude-coding, best-free-ai-tools
 level: Người mới bắt đầu
 verified: 2026-12-02
 value: A reusable side-by-side test protocol for comparing Gemini with other assistants on your own tasks, a verification routine for AI answers, and a plain-language rule for what never to paste into a chatbot.

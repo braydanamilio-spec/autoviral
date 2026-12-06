@@ -11,7 +11,7 @@ flow: Dán đoạn code>Chấm điểm offline>Sửa mọi dòng STOP>Tra từng
 glance: Vibe coding=không đọc code|Script soát=test, khóa bí mật, import|STOP=chưa được chạy
 anchors: vibe coding là gì|vibe coding có an toàn không|kiểm tra code AI trước khi chạy|checklist vibe coding
 sources: Simon Willison: Not all AI-assisted programming is vibe coding|https://simonwillison.net/2025/Mar/19/vibe-coding/;;Spracklen và cộng sự: gói thư viện bị bịa bởi LLM viết code (arXiv 2406.10279)|https://arxiv.org/abs/2406.10279;;GitHub Docs: Review AI-generated code|https://docs.github.com/en/copilot/tutorials/review-ai-generated-code;;OWASP Secrets Management Cheat Sheet|https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html;;GitHub Docs: About secret scanning|https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning;;Python docs: module ast|https://docs.python.org/3/library/ast.html;;Python docs: sys.stdlib_module_names|https://docs.python.org/3/library/sys.html#sys.stdlib_module_names
-related: review-ai-code, git-for-ai-coding, api-key-safety, python-venv, claude-code
+related: review-ai-code, git-for-ai-coding, claude-code-best-practices, api-key-safety, python-venv, claude-code
 level: Người mới
 value: Script Python thư viện chuẩn đọc đoạn code mà không chạy nó (test, khóa bí mật viết cứng, import ngoài thư viện chuẩn, lệnh rủi ro), kết quả thật trên bốn mẫu, và nhận định chỗ điểm số dễ đánh lừa.
 format: experiment

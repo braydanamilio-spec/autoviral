@@ -11,7 +11,7 @@ flow: Original behalten>Geräusch benennen>Probe nehmen>Sanft reduzieren>Anhöre
 glance: Kosten=kostenlos|Werkzeuge=Audacity oder FFmpeg|Achtung=wässrige, hohle Stimme
 anchors: Hintergrundgeräusche aus Audio entfernen|kostenlose Rauschunterdrückung|ffmpeg afftdn|Audacity Rauschprofil
 sources: FFmpeg-Filter: afftdn, arnndn, anlmdn, highpass|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: Streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity-Handbuch: Noise Reduction|https://manual.audacityteam.org/man/noise_reduction.html;;MDN: Constraint noiseSuppression|https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/noiseSuppression
-related: audio-loudness, srt-subtitles, ai-meeting-notes, free-ai-video-tools, compress-video
+related: audio-loudness, srt-subtitles, sharpen-photo, ai-meeting-notes, free-ai-video-tools, compress-video
 level: Einsteiger
 value: Eine Symptomtabelle, ein gemessener afftdn-Durchlauf, der zeigt, warum die Einstellung des Grundrauschens zählt, und ein Messskript für das Grundrauschen nur mit Standardbibliothek.
 format: troubleshooting

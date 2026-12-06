@@ -11,7 +11,7 @@ flow: Format beschreiben>Beispiele auflisten>Muster anfordern>Tests ausführen>S
 glance: Frag mit=Beispielen für Treffer und Ablehnung|Prüfe mit=re.fullmatch|Achte auf=langsames Backtracking
 anchors: Regex mit KI schreiben|KI Regex Generator|Regex testen|Regex aus einem Prompt
 sources: Python-Doku: Modul re|https://docs.python.org/3/library/re.html;;OWASP: Regular expression Denial of Service|https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS;;Claude: Best Practices für Prompts|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: prompts, prompt-engineering-guide, llm-eval, hallucination
+related: prompts, prompt-engineering-guide, vibe-coding-checklist, llm-eval, hallucination
 level: Einsteiger
 value: Ein lauffähiges Testgerüst nur mit der Standardbibliothek, das einen plausiblen Regex zeigt, der zwei abzulehnende Eingaben akzeptiert, plus ein Timeout-Test, der ein ausuferndes Muster erwischt.
 format: mini-project

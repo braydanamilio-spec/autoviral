@@ -12,7 +12,7 @@ flow: ได้ยินคำ>หากลุ่มของคำ>อ่าน
 glance: คำที่ครอบคลุม=คำหลักราว 30 คำ|จัดกลุ่มตาม=สิ่งที่คุณกำลังทำ|เหมาะกับ=ผู้เริ่มต้นและคนเข้าประชุม
 anchors: อภิธานศัพท์ AI|คำศัพท์ AI คืออะไร|ศัพท์เทคนิค AI|ศัพท์ AI สำหรับมือใหม่
 sources: Google Machine Learning Glossary|https://developers.google.com/machine-learning/glossary;;Anthropic Docs: Glossary|https://platform.claude.com/docs/en/about-claude/glossary;;OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: tokens, context, agents, hallucination
+related: tokens, context, ai-translation, local-llm, agents, hallucination
 level: ผู้เริ่มต้น
 verified: 2026-12-02
 value: อภิธานศัพท์ AI ภาษาง่ายที่จัดกลุ่มตามงาน พร้อมตารางตัดสินใจ RAG เทียบกับ fine-tuning และการเขียน prompt และรายการกับดักศัพท์เทคนิคที่ทำให้เสียเงินจริง

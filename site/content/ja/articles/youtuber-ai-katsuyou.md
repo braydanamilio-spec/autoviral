@@ -12,7 +12,7 @@ flow: ラフな企画>構成と台本>タイトルと概要欄>公開前チェ�
 glance: 得意=企画の壁打ちと台本の下書き|自分の役割=体験と判断と最終確認|注意=リアルな合成は開示を確認
 anchors: YouTuber向けAI活用|AI YouTube|YouTubeでAIを使う|動画の台本をAIで|AIで台本作成
 sources: YouTube ヘルプ 改変・合成コンテンツの開示|https://support.google.com/youtube/answer/14328491;;YouTube ヘルプ 「このコンテンツの作成方法」の表示|https://support.google.com/youtube/answer/15447836;;YouTube 公式ブログ 開示の取り組み|https://blog.youtube/news-and-events/disclosing-ai-generated-content;;OpenAI Data Controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq
-related: prompts,safety,free-workflow
+related: prompts, safety, youtube-subtitles-fix, free-workflow
 level: 初心者
 value: A disclosure decision table drawn from YouTube's own help page (checked 2026-12-02) and a claim-extraction prompt that lists the facts in a script you must verify before publishing.
 verified: 2026-12-02

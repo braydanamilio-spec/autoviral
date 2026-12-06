@@ -12,7 +12,7 @@ flow: Xác định mục đích>Viết mô tả ảnh>Tạo và chọn>Chỉnh s
 glance: Công thức mô tả=Chủ thể + bối cảnh + phong cách + bố cục|Giới hạn hay gặp=Hạn mức tạo, watermark, chữ trong ảnh|Điểm cần hỏi=Quyền thương mại và bản quyền
 anchors: AI tạo ảnh miễn phí|tạo ảnh bằng AI miễn phí|công cụ AI tạo ảnh|AI vẽ ảnh miễn phí
 sources: US Copyright Office - Copyright and AI|https://www.copyright.gov/ai/;;C2PA - Content provenance standard|https://c2pa.org/;;OpenAI - Image generation guide|https://developers.openai.com/api/docs/guides/image-generation;;Google Search - Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
-related: prompts, safety, best-free-ai-tools, free-ai-video-tools
+related: prompts, safety, text-to-speech, best-free-ai-tools, free-ai-video-tools
 level: Người mới bắt đầu
 value: A source-choice table (AI vs stock vs own photo), a reusable image prompt that suppresses fake text, and a per-image licence log template.
 verified: 2026-12-02

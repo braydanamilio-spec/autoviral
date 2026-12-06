@@ -10,7 +10,7 @@ flow: عُدّ الرموز الثابتة>عُدّ رموز كل خطوة>اخ�
 glance: السبب الجذري=يُعاد إرسال السجل في كل خطوة|20 خطوة=595,000 رمز إدخال (افتراضًا)|أول علاج=حدّد سقف الخطوات
 anchors: تكلفة وكيل الذكاء الاصطناعي|تكلفة تشغيل وكيل ذكاء اصطناعي|حاسبة تكلفة Claude API|توفير التخزين المؤقت للبرومبت
 sources: أسعار Claude API|https://platform.claude.com/docs/en/about-claude/pricing;;Claude: التخزين المؤقت للبرومبت|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Claude: نظرة عامة على استخدام الأدوات|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: عدّ الرموز|https://platform.claude.com/docs/en/build-with-claude/token-counting
-related: agents, caching, context, tokens
+related: agents, caching, claude-api-errors-and-cost, context, tokens
 level: متوسط
 value: نموذج تكلفة قابل للتشغيل حسب عدد الخطوات، وجدول لثلاثة نماذج Claude مع التخزين المؤقت ودونه، ووسائل توفير مرتبة حسب أثرها.
 format: experiment

@@ -11,7 +11,7 @@ flow: Read the licence>Check inputs>Listen for likeness>Disclose>Keep records
 glance: Two questions=may I use it, and do I own it|Check first=plan terms on the day you generate|Keep=a dated record per track
 anchors: AI music copyright|can I publish AI-generated music|AI song commercial use|AI music disclosure
 sources: U.S. Copyright Office: AI report Part 2 announcement|https://www.copyright.gov/newsnet/2025/1060.html;;Government News (Vietnam): conditions for protecting AI-assisted works|https://baochinhphu.vn/dieu-kien-de-tac-pham-do-ai-ho-tro-tao-ra-duoc-phap-luat-bao-ho-quyen-tac-gia-102260415163902936.htm;;Suno Terms of Service|https://suno.com/terms;;ElevenLabs Eleven Music terms|https://elevenlabs.io/music-terms;;YouTube Help: disclosing altered or synthetic content|https://support.google.com/youtube/answer/14328491;;YouTube Help: Content ID claims|https://support.google.com/youtube/answer/6013276
-related: ai-for-youtube-creators, free-ai-video-tools, free-ai-image-generators, voice-clone-scams
+related: ai-for-youtube-creators, free-ai-video-tools, ai-interview-practice, free-ai-image-generators, voice-clone-scams
 level: Beginner
 value: A pre-publish checklist and a per-track record template that separate the licence question from the copyright question, built from official terms and government pages.
 format: checklist

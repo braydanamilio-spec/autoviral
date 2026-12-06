@@ -953,6 +953,11 @@ def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", a
            feed=True, img=None, scripts="", seo_title=None, extra_css=""):
     alt = dict(alt or {})
     alt.setdefault(lang, url)
+    if re.search(r"/resources(/|$)", url):   # resources outside the core languages: noindex until they have impressions; hreflang only between indexable pages
+        if not tool_res_indexable(url):
+            noindex, alt = True, {lang: url}
+        else:
+            alt = {l_: u_ for l_, u_ in alt.items() if tool_res_indexable(u_)}
     FOOT_ALT.clear(); FOOT_ALT.update(alt)
     CUR_URL[0] = url
     s = STR[lang]
@@ -1961,7 +1966,7 @@ def build_article(lang, a):
                % (esc(s["res_cta"]), esc(res["title"]), esc(res["description"]), res["url"], esc(s["res_view"]), res["mdurl"], esc(s["res_dl"])))
     cta += tool_box(lang, a, s)
     method = ('<aside class="method"><h2>%s</h2><p>%s <a href="%s#%s">%s</a></p></aside>'
-              % (esc(s["method_title"]), esc(s["method_text_auto"] if a.get("auto_published") else s["method_text"]), page_url(lang, "about"), s["how_anchor"], esc(s["how"])))
+              % (esc(s["method_title"]), esc((s.get("method_text_auto") or s["method_text"]) if a.get("auto_published") else s["method_text"]), page_url(lang, "about"), s["how_anchor"], esc(s["how"])))
     refs = "".join('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (r["url"], esc(r["title"])) for r in tx["refs"])
     sources = '<h2 id="sources">%s</h2><p>%s</p><ul>%s</ul>' % (esc(s["sources"]), esc(s["sources_note"]), refs)
     rel_ids = [r.strip() for r in a.get("related", "").split(",") if r.strip()]
@@ -2106,6 +2111,18 @@ def build_page(lang, p):
         ld.append(w)
     active = {"about": "about", "partnerships": "work"}.get(p["id"], "")
     render(lang, p["url"], p["title"], p["description"], body, alt=alt_for("page", p["id"]), ld=ld, active=active, lastmod=p.get("updated"), seo_title=p.get("seo_title"), scripts=form_js, noindex=unfinished(p))
+
+
+CORE_LANGS = ("en", "vi")   # tools and resources are indexable here only; other languages stay available (noindex,follow) until Search Console shows impressions (config/seo_keep_indexed.txt)
+
+
+def url_lang(url):
+    seg = url.strip("/").split("/")[0]
+    return seg if len(seg) == 2 and seg in PREFIX and seg != "en" else "en"
+
+
+def tool_res_indexable(url):
+    return url_lang(url) in CORE_LANGS or url in keep_indexed()
 
 
 TAG_MIN_INDEX = 3   # a tag page needs this many articles to be indexable (thin-content rule, docs/SEO-POLICY.md)
@@ -2580,6 +2597,13 @@ def build_apps_hub():
                     h1 = re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")([^"]*)"', _cut, h1)
                     if re.search(r"/apps/c/[^/]+/index\.html$", fp) and 'name="robots"' not in h1 and ("/" + os.path.relpath(fp, OUT)) not in keep_indexed_files():   # thin category listings: noindex,follow, out of the sitemap
                         h1 = h1.replace("<head>", '<head><meta name="robots" content="noindex,follow">', 1)
+                    _u = "/" + os.path.relpath(fp, OUT).replace("index.html", "")
+                    if fn == "index.html" and ('content="noindex' in h1 or not tool_res_indexable(_u)):   # noindex page (thin category, non-core language): no hreflang at all
+                        if 'name="robots"' not in h1:
+                            h1 = h1.replace("<head>", '<head><meta name="robots" content="noindex,follow">', 1)
+                        h1 = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]*">', "", h1)
+                    elif fn == "index.html":   # indexable page: hreflang only to indexable alternates
+                        h1 = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="%s([^"]*)">' % re.escape(BASE), lambda m: m.group(0) if (tool_res_indexable(m.group(1)) and "/apps/c/" not in m.group(1)) or "x-default" in m.group(0) else "", h1)
                     h1 = h1.replace('<a href="//">', '<a href="/">')
                     h1 = h1.replace('<html lang="pt"', '<html lang="pt-BR"', 1)   # same language code as the pt guides, so Pagefind builds one pt-BR index   # en breadcrumb "Home" was protocol-relative "//" (found by lychee)
                     if "data-pf-pal" not in h1 and "</body>" in h1:   # ⌘K palette: + Articles from Pagefind (AppKit.palette.addSource, owned by site/apps)
@@ -2599,11 +2623,13 @@ def build_apps_hub():
             loc = re.search(r"<loc>%s(.*?)</loc>" % re.escape(BASE), blk).group(1)
             if re.search(r"/apps/c/[^/]+/$", loc) and loc not in keep_indexed():
                 continue
+            if not tool_res_indexable(loc):
+                continue
             lm = (re.search(r"<lastmod>(.*?)</lastmod>", blk) or [None, ""])[1] or app_lastmod(loc)
             alts = {}
             for hl, href in re.findall(r'hreflang="([^"]+)" href="%s([^"]*)"' % re.escape(BASE), blk):
                 for l_ in APPS_LANGS:
-                    if HREFLANG[l_] == hl:
+                    if HREFLANG[l_] == hl and tool_res_indexable(href):
                         alts[l_] = href
             SITEMAP.append((loc, lm, alts or {"en": loc}))
         os.remove(sm)

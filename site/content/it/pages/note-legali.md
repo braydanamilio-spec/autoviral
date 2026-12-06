@@ -36,7 +36,7 @@ Tali piattaforme sono gestite da terzi e hanno propri termini e prassi sulla pri
 ## 5. Politica editoriale in sintesi
 
 - **Finalità:** spieghiamo gli strumenti di IA a principianti e professionisti con passaggi chiari.
-- **Processo:** i contenuti sono redatti con l'assistenza dell'IA e rivisti da una persona prima della pubblicazione (si veda l'[Informativa sui contenuti IA](@page:ai)).
+- **Processo:** i contenuti sono redatti con l'assistenza dell'IA e verificati da una seconda IA e da test automatici prima della pubblicazione; una persona legge i report e si occupa delle correzioni (si veda l'[Informativa sui contenuti IA](@page:ai)).
 - **Indipendenza:** non vendiamo valutazioni. Ogni rapporto commerciale è reso noto (si veda l'[Informativa sull'affiliazione](@page:affiliate)).
 - **Accuratezza:** verifichiamo funzioni e limiti quando scriviamo, ma gli strumenti cambiano; si veda l'[Esclusione di responsabilità](@page:disclaimer).
 - **Nessuna consulenza:** non forniamo consulenza in materia di investimenti, medicina, diritto o sicurezza.

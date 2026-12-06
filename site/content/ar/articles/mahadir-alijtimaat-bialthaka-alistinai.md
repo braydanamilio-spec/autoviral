@@ -12,7 +12,7 @@ flow: احصل على الموافقة>سجّل النص المفرغ>لخّص �
 glance: المخرجات=قرارات ومسؤولون ومواعيد|الخطوة الأهم=اطلب الموافقة أولًا|دائمًا=تحقق قبل الإرسال
 anchors: محاضر الاجتماعات بالذكاء الاصطناعي|تدوين الملاحظات بالذكاء الاصطناعي|ملخصات الاجتماعات|تلخيص الاجتماعات بالذكاء الاصطناعي|محاضر اجتماعات تلقائية
 sources: Google Meet Help: take notes with Gemini|https://support.google.com/meet/answer/14754931;;OpenAI prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: safety, prompts, best-free-ai-tools, ai-tools-for-students
+related: safety, prompts, prompt-templates-for-work, best-free-ai-tools, ai-tools-for-students
 level: مبتدئ
 value: قالب ملاحظات بصيغة JSON يفرض اقتباسًا دليليًا لكل قرار ومهمة، فيمكن التحقق من الملخصات وتمريرها إلى أدوات المهام.
 format: teardown

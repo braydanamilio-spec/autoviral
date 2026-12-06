@@ -12,7 +12,7 @@ flow: 버그 설명하기>둘에게 같은 맥락 주기>수정안 비교하기>
 glance: 결론=절대적 승자 없음|최고의 시험=내 코드|항상=테스트 실행
 anchors: ChatGPT Claude 코딩 비교|ChatGPT vs Claude|AI 코딩 도우미|코딩용 AI|코딩 어시스턴트
 sources: Claude Code overview|https://code.claude.com/docs/en/overview;;OpenAI Codex documentation|https://learn.chatgpt.com/docs;;ChatGPT pricing page|https://chatgpt.com/pricing;;Claude pricing page|https://claude.com/pricing
-related: compare, claude-code, agents, prompt-engineering-guide
+related: compare, claude-code, vibe-coding-checklist, agents, prompt-engineering-guide
 level: 중급
 value: 느낌으로 판정하는 대신, 도우미별 브랜치와 미리 작성한 인수 테스트, 채점표를 쓰는 반복 가능한 실행 절차.
 format: story-case

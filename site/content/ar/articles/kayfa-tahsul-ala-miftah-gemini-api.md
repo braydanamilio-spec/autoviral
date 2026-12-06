@@ -11,7 +11,7 @@ flow: اختر المزوّد>اقرأ الشروط>أنشئ المفتاح>قي
 glance: أين=في وحدة التحكم الرسمية فقط|اشتراك محادثة Claude=يُحاسب منفصلًا عن API|القاعدة الأولى=لا تلصق المفتاح في محادثة
 anchors: كيف تحصل على مفتاح Gemini API|مفتاح Gemini API|مفتاح Claude API|إنشاء مفتاح API
 sources: Gemini API: استخدام مفاتيح API|https://aistudio.google.com/docs/api-key;;Gemini API: الفوترة|https://aistudio.google.com/docs/billing;;الشروط الإضافية لـ Gemini API|https://aistudio.google.com/docs/terms;;وثائق Claude: الحصول على مفتاح API|https://platform.claude.com/docs/en/get-api-key;;وثائق Claude: المصادقة|https://platform.claude.com/docs/en/manage-claude/authentication;;وثائق Claude: مفاتيح API للمطورين|https://platform.claude.com/docs/en/manage-claude/api-keys;;مركز مساعدة Claude: الاشتراكات المدفوعة وAPI تُحاسب منفصلة|https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console;;مركز مساعدة Claude: أفضل ممارسات مفاتيح API|https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure
-related: api-key-safety, what-is-api, gemini-beginner-guide, rate-limit-429
+related: api-key-safety, what-is-api, ai-on-phone, gemini-beginner-guide, rate-limit-429
 level: مبتدئ
 value: خطوات إنشاء المفتاح لدى المزوّدَين جنبًا إلى جنب، مع القرارات التي تُتخذ قبل إنشائه وبعده مباشرة.
 format: mini-project-walkthrough

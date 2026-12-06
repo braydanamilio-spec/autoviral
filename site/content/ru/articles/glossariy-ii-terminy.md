@@ -12,7 +12,7 @@ flow: Услышали термин>Найдите его группу>Проч�
 glance: Терминов=Около 30 основных слов|Сгруппированы по=Тому, что вы делаете|Подходит для=Новичков и участников совещаний
 anchors: глоссарий ИИ|термины ИИ простыми словами|жаргон ИИ|термины ИИ для начинающих
 sources: Google Machine Learning Glossary|https://developers.google.com/machine-learning/glossary;;Anthropic Docs: Glossary|https://platform.claude.com/docs/en/about-claude/glossary;;OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: tokens, context, agents, hallucination
+related: tokens, context, ai-translation, local-llm, agents, hallucination
 level: Начинающий
 verified: 2026-12-02
 value: Глоссарий ИИ простым языком, сгруппированный по задачам, таблица выбора между RAG, дообучением и промптингом и список жаргонных ловушек, стоящих реальных денег.

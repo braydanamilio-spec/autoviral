@@ -12,7 +12,7 @@ flow: 言葉に出会う>使う場面で分類>一言で言い換える>例で�
 glance: 読み方=場面別に探す|基本=一言で言い換えてみる|注意=用語は製品ごとに意味が少し違う
 anchors: AI用語|AI用語集|AIの用語|生成AIの用語|AI用語を解説
 sources: Google 機械学習用語集|https://developers.google.com/machine-learning/glossary;;Claude ドキュメント コンテキストウィンドウ|https://platform.claude.com/docs/en/build-with-claude/context-windows;;OpenAI Embeddings ガイド|https://developers.openai.com/api/docs/guides/embeddings;;Model Context Protocol 公式|https://modelcontextprotocol.io/introduction
-related: tokens,context,agents
+related: tokens, context, ai-translation, local-llm, agents
 level: 初心者
 value: A table of commonly confused AI term pairs (RAG vs fine-tuning, workflow vs agent, tokens vs characters) with a rule for choosing, plus three questions to ask when someone throws jargon at you.
 verified: 2026-12-02

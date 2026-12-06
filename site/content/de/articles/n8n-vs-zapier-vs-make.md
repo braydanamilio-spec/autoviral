@@ -12,7 +12,7 @@ flow: Aufgabe definieren>In jedem Tool bauen>Aufwand vergleichen>Preismodell pr�
 glance: Gleiche Aufgabe=Formular zu Tabelle zu Zusammenfassung zu Chat|Zentraler Kompromiss=Einfachheit oder Kontrolle|Regel=aktuelle Preise pr체fen
 anchors: n8n vs Zapier|Zapier vs Make|n8n vs Zapier vs Make|Automatisierungsplattformen|Zapier oder Make
 sources: Zapier Help: glossary (Zap, task)|https://help.zapier.com/hc/en-us/articles/8496181725453;;Make Help Center: operations|https://help.make.com/operations;;n8n Docs: license FAQ|https://docs.n8n.io/n8n-community-license/community-license/license-faq;;n8n Docs: choose how to use n8n|https://docs.n8n.io/choose-how-to-use-n8n
-related: automation, free-workflow, n8n-tutorial-beginners, agents
+related: automation, free-workflow, ai-changelog-2026-12, n8n-docker, n8n-tutorial-beginners, agents
 level: Einsteiger
 verified: 2026-12-02
 value: Eine Methode zur Kostenz채hlung mit offengelegten Annahmen f체r Task- und Operationen-Abrechnung, ein lauff채higes Snippet f체r den n8n-Code-Node, das KI-Labels vereinheitlicht, und eine Entscheidungstabelle, auch dazu, wann man nicht automatisieren sollte.

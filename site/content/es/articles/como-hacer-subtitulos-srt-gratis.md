@@ -11,7 +11,7 @@ flow: Transcribir>Corregir palabras>Ajustar líneas>Ajustar tiempos>Comprobar>Su
 glance: Coste=gratis, funciona en tu navegador|Archivo=.srt en UTF-8 plano|Imprescindible=leer cada línea tú
 anchors: cómo hacer subtítulos SRT|generador de SRT gratis|corregir tiempos de subtítulos|subtítulos de voz a texto
 sources: Ayuda de YouTube: archivos de subtítulos admitidos|https://support.google.com/youtube/answer/2734698;;Netflix: requisitos generales de Timed Text|https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements;;Netflix: guía de estilo de subtítulos en inglés (EE. UU.)|https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide;;Ficha del modelo Whisper de OpenAI|https://github.com/openai/whisper/blob/main/model-card.md;;MDN: formato WebVTT|https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format;;Ayuda de YouTube: añadir subtítulos|https://support.google.com/youtube/answer/2734796
-related: free-ai-video-tools, ai-for-youtube-creators, free-workflow, ai-meeting-notes
+related: free-ai-video-tools, ai-for-youtube-creators, youtube-subtitles-fix, free-workflow, ai-meeting-notes
 level: Beginner
 value: Un script probado, solo con la biblioteca estándar, que encuentra solapamientos y subtítulos difíciles de leer y desplaza los tiempos, más una tabla de reparación síntoma por síntoma.
 format: troubleshooting-walkthrough

@@ -10,7 +10,7 @@ flow: เกิดเหตุการณ์>ผู้ส่งเซ็น bod
 glance: ตรวจก่อน=ก่อน parse หรือลงมือทำ|เปรียบเทียบด้วย=hmac.compare_digest|จัดการด้วย=การเล่นซ้ำและรายการซ้ำ
 anchors: webhook คืออะไร|ตรวจลายเซ็น webhook|webhook HMAC Python|webhook replay attack
 sources: GitHub: validating webhook deliveries|https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries;;GitHub: best practices for webhooks|https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks;;Stripe: receive events in your webhook endpoint|https://docs.stripe.com/webhooks;;Python: hmac module|https://docs.python.org/3/library/hmac.html;;Python: http.server module|https://docs.python.org/3/library/http.server.html
-related: api-key-safety, automation, rate-limit-429, prompt-injection
+related: api-key-safety, automation, n8n-pricing-api-community, rate-limit-429, prompt-injection
 level: ระดับกลาง
 value: ตัวรับที่ใช้ไลบรารีมาตรฐานและผ่านการทดสอบแล้ว ตรวจกับค่าทดสอบที่ GitHub เผยแพร่ แล้วทดลองกรณีดัดแปลงข้อมูล เล่นซ้ำ รายการซ้ำ header ผิดรูป และการหมุนคีย์แบบออฟไลน์
 format: mini-project

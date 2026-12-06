@@ -11,7 +11,7 @@ flow: Выбрать провайдера>Прочитать условия>Со
 glance: Где=только официальная консоль|Подписка на чат Claude=API оплачивается отдельно|Первое правило=никогда не вставляйте ключ в чат
 anchors: как получить API-ключ Gemini|API-ключ Gemini|API-ключ Claude|создать API-ключ
 sources: Gemini API: using API keys|https://aistudio.google.com/docs/api-key;;Gemini API: billing|https://aistudio.google.com/docs/billing;;Gemini API additional terms|https://aistudio.google.com/docs/terms;;Claude docs: get your API key|https://platform.claude.com/docs/en/get-api-key;;Claude docs: authentication|https://platform.claude.com/docs/en/manage-claude/authentication;;Claude docs: developer API keys|https://platform.claude.com/docs/en/manage-claude/api-keys;;Claude Help: paid plans and the API are billed separately|https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console;;Claude Help: API key best practices|https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure
-related: api-key-safety, what-is-api, gemini-beginner-guide, rate-limit-429
+related: api-key-safety, what-is-api, ai-on-phone, gemini-beginner-guide, rate-limit-429
 level: Начинающий
 value: Шаги создания у обоих провайдеров рядом, с решениями, которые нужно принять до и сразу после создания ключа.
 format: mini-project-walkthrough

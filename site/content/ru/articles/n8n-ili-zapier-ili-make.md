@@ -12,7 +12,7 @@ flow: Описать задачу>Собрать в каждом сервисе>
 glance: Одна задача=форма, таблица, сводка, чат|Главный компромисс=простота или контроль|Правило=сверяться с актуальными ценами
 anchors: n8n или Zapier|Zapier или Make|n8n vs Zapier vs Make|платформы автоматизации|Zapier и Make сравнение
 sources: Zapier Help: glossary (Zap, task)|https://help.zapier.com/hc/en-us/articles/8496181725453;;Make Help Center: operations|https://help.make.com/operations;;n8n Docs: license FAQ|https://docs.n8n.io/n8n-community-license/community-license/license-faq;;n8n Docs: choose how to use n8n|https://docs.n8n.io/choose-how-to-use-n8n
-related: automation, free-workflow, n8n-tutorial-beginners, agents
+related: automation, free-workflow, ai-changelog-2026-12, n8n-docker, n8n-tutorial-beginners, agents
 level: Начинающий
 verified: 2026-12-02
 value: Метод подсчёта расходов с явными допущениями для оплаты за задачи и за операции, рабочий фрагмент для узла Code в n8n, который нормализует метки ИИ, и таблица решений, включая случаи, когда автоматизировать не стоит.

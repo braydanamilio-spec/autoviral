@@ -11,7 +11,7 @@ flow: Decida o uso>Escolha um caminho>Leia os termos>Teste um parágrafo>Guarde 
 glance: Só ouvir=voz do aparelho|Publicar=leia a licença antes|Grátis não significa=livre para reutilizar
 anchors: texto para voz grátis|licença de texto para voz|voz de IA grátis para vídeos|transformar texto em áudio
 sources: Apple: contrato de licença do macOS Tahoe|https://www.apple.com/legal/sla/docs/macOSTahoe.pdf;;ElevenLabs: posso publicar o conteúdo que gero|https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform;;Google: Termos Adicionais da API Gemini|https://aistudio.google.com/docs/terms;;Piper: motor de voz de código aberto|https://github.com/OHF-Voice/piper1-gpl;;Piper: vozes e fichas de modelo|https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/VOICES.md;;Piper: guia de linha de comando|https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/CLI.md;;MDN: SpeechSynthesis|https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis
-related: transcribe-audio, audio-loudness, ai-for-youtube-creators, voice-clone-scams
+related: transcribe-audio, audio-loudness, sharpen-photo, ai-for-youtube-creators, voice-clone-scams
 level: Iniciante
 value: Separa ouvir de publicar, compara quatro caminhos gratuitos conforme se você recebe um arquivo e cita o que os termos oficiais dizem sobre reutilizar a voz.
 format: decision-tree

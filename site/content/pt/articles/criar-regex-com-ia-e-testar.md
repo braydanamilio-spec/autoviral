@@ -10,7 +10,7 @@ flow: Descreva o formato>Liste exemplos>Peça um padrão>Rode os testes>Cronomet
 glance: Peça com=exemplos para casar e rejeitar|Verifique com=re.fullmatch|Atenção a=retrocesso lento
 anchors: escrever regex com IA|gerador de regex com IA|testar uma regex|regex a partir de um prompt
 sources: Documentação do Python: módulo re|https://docs.python.org/3/library/re.html;;OWASP: negação de serviço por expressões regulares|https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS;;Claude: boas práticas de prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: prompts, prompt-engineering-guide, llm-eval, hallucination
+related: prompts, prompt-engineering-guide, vibe-coding-checklist, llm-eval, hallucination
 level: Iniciante
 value: Um conjunto de testes executável, só com a biblioteca padrão, mostrando uma regex plausível que aceita duas entradas que deveria rejeitar, além de um teste com limite de tempo que pega um padrão descontrolado.
 format: mini-project

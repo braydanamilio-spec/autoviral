@@ -12,7 +12,7 @@ flow: Bạn gõ tin nhắn>Gửi đến máy chủ>Mô hình tạo câu trả l�
 glance: Rủi ro chính=Dữ liệu bạn tự nhập vào|Kiểm soát=Cài đặt dữ liệu, chat tạm thời|Nguyên tắc=Không nhập thứ bạn không muốn lộ
 anchors: ChatGPT có an toàn không|ChatGPT an toàn|dùng ChatGPT an toàn|quyền riêng tư khi dùng ChatGPT
 sources: OpenAI Help: Data controls in ChatGPT|https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt;;NCSC: ChatGPT và các mô hình ngôn ngữ lớn, rủi ro là gì|https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk;;Google Developers: Introduction to Large Language Models|https://developers.google.com/machine-learning/crash-course/llm
-related: safety, hallucination, best-free-ai-tools, prompt-engineering-guide
+related: safety, hallucination, ai-writing-detectors, best-free-ai-tools, prompt-engineering-guide
 value: A data-classification decision table plus a small runnable redaction script (emails, phone numbers, ID and card numbers, API keys) to run before pasting text into any chatbot, and an honest list of what such masking cannot catch.
 level: Người mới
 verified: 2026-12-02

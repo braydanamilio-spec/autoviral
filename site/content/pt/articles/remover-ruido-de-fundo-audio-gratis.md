@@ -11,7 +11,7 @@ flow: Guarde o original>Identifique o ruído>Colete uma amostra>Reduza com suavi
 glance: Custo=grátis|Ferramentas=Audacity ou FFmpeg|Atenção=voz aquosa ou oca
 anchors: remover ruído de fundo do áudio|redução de ruído grátis|ffmpeg afftdn|perfil de ruído no audacity
 sources: Filtros do FFmpeg: afftdn, arnndn, anlmdn, highpass|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy (cópia de fluxos)|https://ffmpeg.org/ffmpeg.html;;Manual do Audacity: Noise Reduction|https://manual.audacityteam.org/man/noise_reduction.html;;MDN: restrição noiseSuppression|https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/noiseSuppression
-related: audio-loudness, srt-subtitles, ai-meeting-notes, free-ai-video-tools, compress-video
+related: audio-loudness, srt-subtitles, sharpen-photo, ai-meeting-notes, free-ai-video-tools, compress-video
 level: Iniciante
 value: Uma tabela de sintomas, uma execução medida do afftdn que mostra por que o piso de ruído importa e um medidor de piso de ruído com a biblioteca padrão.
 format: troubleshooting

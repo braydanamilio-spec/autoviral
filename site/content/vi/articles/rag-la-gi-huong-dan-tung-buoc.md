@@ -14,7 +14,7 @@ anchors: RAG là gì|hướng dẫn làm RAG|làm RAG từng bước|RAG từng 
 sources: Lewis và cộng sự: Retrieval-Augmented Generation (arXiv)|https://arxiv.org/abs/2005.11401;;OpenAI Docs: Embeddings|https://developers.openai.com/api/docs/guides/embeddings;;Claude Docs: Reduce hallucinations|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
 code_test: run
 code_data: so_tay.md
-related: rag, context, mcp-server-tutorial, prompt-engineering-guide
+related: rag, context, embeddings, mcp-server-tutorial, prompt-engineering-guide
 value: A tested, dependency-free Python mini-RAG (heading-based chunking, retrieval, prompt builder, retrieval hit-rate test) that shows the whole pipeline end to end, plus a debugging order and a rule for when RAG is the wrong tool.
 level: Trung cấp
 verified: 2026-12-02

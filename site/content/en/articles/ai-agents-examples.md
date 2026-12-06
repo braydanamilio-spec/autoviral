@@ -12,7 +12,7 @@ flow: Pick a chore>Give tools>Set limits>Review output>Expand slowly
 glance: Best for=Repeatable chores|Key risk=Too much autonomy|Start with=One tool, read-only
 anchors: AI agents examples|examples of AI agents|small AI agents|real AI agents
 sources: Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents;;Model Context Protocol|https://modelcontextprotocol.io;;Human-in-the-loop for AI tool calls (n8n docs)|https://docs.n8n.io/advanced-ai/human-in-the-loop-tools;;Claude Code overview|https://code.claude.com/docs/en/overview
-related: agents, mcp, mcp-server-tutorial, n8n-tutorial-beginners
+related: agents, mcp, agent-skills, mcp-server-tutorial, n8n-tutorial-beginners
 level: Beginner
 verified: 2026-12-02
 value: A workflow-versus-agent decision rule, a copy-paste read-only agent contract with an UNKNOWN rule, and a confident-mistake test you can run in an afternoon.

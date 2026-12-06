@@ -11,7 +11,7 @@ flow: Scegli l'inquadratura>Taglia il clip>Riadatta>Aggiungi sottotitoli>Guardal
 glance: Costo=gratis|Uscita comune=1080 x 1920|Compromesso=il ritaglio tiene circa un terzo della larghezza
 anchors: video orizzontale in verticale|da 16:9 a 9:16|creare Shorts da video lungo|ffmpeg crop 9:16
 sources: Guida di YouTube: Shorts di tre minuti|https://support.google.com/youtube/answer/15424877;;Guida di YouTube: iniziare con gli Shorts|https://support.google.com/youtube/answer/10059070;;TikTok Ads: specifiche degli annunci in-feed ad asta|https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads;;Instagram Platform: IG User Media (specifiche dei Reels)|https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media;;Filtri FFmpeg: crop, scale, pad, overlay, boxblur|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, audio-loudness
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, srt-subtitles, audio-loudness
 level: Principiante
 value: Una tabella decisionale tra ritaglio, sfocatura o impaginazione, comandi FFmpeg testati e uno script con la sola libreria standard che calcola la finestra di ritaglio e quanta immagine perdi.
 format: decision-tree

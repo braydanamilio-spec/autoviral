@@ -14,7 +14,7 @@ anchors: RAG 튜토리얼|RAG 단계별 실습|RAG 시스템 만들기|RAG 구�
 sources: Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (arXiv)|https://arxiv.org/abs/2005.11401;;Anthropic: Introducing Contextual Retrieval|https://www.anthropic.com/news/contextual-retrieval;;OpenAI API docs: vector embeddings|https://developers.openai.com/api/docs/guides/embeddings;;Anthropic: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 code_test: run
 code_data: handbook.md
-related: rag, context, mcp-server-tutorial, hallucination
+related: rag, context, embeddings, mcp-server-tutorial, hallucination
 level: 중급
 verified: 2026-12-02
 value: 의존성 없이 바로 실행되는 청크 분할·검색 스크립트와 recall@k 테스트, 청크와 검색 선택을 위한 판단 표, 그리고 대부분의 튜토리얼이 건너뛰는 보안 실패 유형(프롬프트 인젝션, 접근 제어).

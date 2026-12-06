@@ -12,7 +12,7 @@ flow: Senti un termine>Trova il suo gruppo>Leggi il significato semplice>Provalo
 glance: Termini trattati=Circa 30 parole base|Raggruppati per=Cosa stai facendo|Ideale per=Principianti e chi va in riunione
 anchors: glossario IA|termini dell'IA spiegati|gergo dell'IA|termini IA per principianti
 sources: Google Machine Learning Glossary|https://developers.google.com/machine-learning/glossary;;Anthropic Docs: Glossary|https://platform.claude.com/docs/en/about-claude/glossary;;OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: tokens, context, agents, hallucination
+related: tokens, context, ai-translation, local-llm, agents, hallucination
 level: Principiante
 verified: 2026-12-02
 value: Un glossario IA in italiano semplice raggruppato per compito, più una tabella decisionale tra RAG, fine-tuning e prompting e un elenco di trappole del gergo che costano denaro vero.

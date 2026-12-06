@@ -10,7 +10,7 @@ flow: 내 프로그램>키를 담은 요청>서버가 확인>상태가 담긴 �
 glance: API=프로그램 사이의 계약|요청=메서드, 주소, 헤더, 본문|키=비밀번호처럼 다루기
 anchors: API란|초보자를 위한 API 설명|AI API 키|API 작동 방식
 sources: MDN: API (glossary)|https://developer.mozilla.org/en-US/docs/Glossary/API;;MDN: Overview of HTTP|https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview;;MDN: HTTP status codes|https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status;;Claude API overview|https://platform.claude.com/docs/en/api/overview;;Claude Help Center: why the API is billed separately|https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console
-related: api-key-safety, tokens, function-calling, automation
+related: api-key-safety, tokens, n8n-pricing-api-community, function-calling, automation
 level: 초급
 value: AI 도구 사용자가 마주하는 선택(채팅 앱이냐 API냐, 키, 과금)을 통해 API를 설명하고, 아홉 가지 실패 사례를 담은 오프라인 요청·응답 데모를 제공해요.
 format: explainer-deep

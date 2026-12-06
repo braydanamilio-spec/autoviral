@@ -11,7 +11,7 @@ flow: Escolha as perguntas>Escreva os critérios>Registre as respostas>Corrija c
 glance: Conjunto inicial=12 casos|Comparação=caso a caso, antigo contra novo|Bloquear quando=um caso crítico quebra
 anchors: avaliação de LLM para iniciantes|como avaliar um prompt|teste de regressão de prompts|comparar dois prompts
 sources: Claude: definir critérios de sucesso e criar avaliações|https://platform.claude.com/docs/en/test-and-evaluate/develop-tests;;OpenAI: boas práticas de avaliação|https://developers.openai.com/api/docs/guides/evaluation-best-practices;;Manual do NIST: intervalos de confiança para uma proporção|https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
-related: prompts, prompt-engineering-guide, system-prompts, choosing-an-ai-model
+related: prompts, prompt-engineering-guide, ai-regex, system-prompts, choosing-an-ai-model
 level: Iniciante
 value: Um corretor em Python executável com dados de amostra que mostra uma versão com nota maior que mesmo assim precisa ser bloqueada, com intervalo de confiança e teste dos sinais calculados.
 format: mini-project-walkthrough

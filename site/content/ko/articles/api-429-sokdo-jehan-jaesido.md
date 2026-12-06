@@ -10,7 +10,7 @@ flow: 상태와 본문 읽기>재시도할 수 있나>Retry-After 사용>없으�
 glance: 첫 번째 선택=Retry-After 따르기|대안=지터를 둔 지수 백오프|재시도 금지=지출·할당량 오류
 anchors: 429 속도 제한|429 Too Many Requests API|지수 백오프 파이썬|LLM API 재시도 백오프
 sources: Claude: rate limits|https://platform.claude.com/docs/en/api/rate-limits;;Claude: errors and retries|https://platform.claude.com/docs/en/api/errors;;OpenAI: rate limits|https://developers.openai.com/api/docs/guides/rate-limits;;Gemini API: rate limits|https://aistudio.google.com/docs/rate-limits;;RFC 6585: status 429|https://www.rfc-editor.org/rfc/rfc6585#section-4;;RFC 9110: Retry-After|https://www.rfc-editor.org/rfc/rfc9110.html;;Python: urllib.error|https://docs.python.org/3/library/urllib.error.html
-related: function-calling, caching, tokens, agent-cost
+related: function-calling, caching, llm-tokens-per-second, agent-skills, tokens, agent-cost
 level: 중급자
 value: Retry-After 파싱, 지터, 시간 예산, 지출 한도 감지를 갖춘 테스트한 재시도 함수와 429의 종류를 구분하는 표.
 format: decision-tree

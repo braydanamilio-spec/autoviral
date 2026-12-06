@@ -12,7 +12,7 @@ flow: Один и тот же баг>Одинаковый запрос>Срав�
 glance: Метод=один баг, два ассистента, одни условия|Ключевая проверка=запуск и тесты, а не впечатление|Вывод=выбор зависит от задачи и привычного окружения
 anchors: ChatGPT или Claude для программирования|ChatGPT vs Claude для кода|что лучше для программирования|ассистент для программирования|ИИ для программирования
 sources: Обзор Claude Code (документация)|https://code.claude.com/docs/en/overview;;Расширение Codex для IDE (OpenAI)|https://learn.chatgpt.com/docs/codex/ide;;Модели Claude: обзор (документация Anthropic)|https://platform.claude.com/docs/en/about-claude/models/overview;;Что такое артефакты в Claude (справка)|https://support.claude.com/en/articles/17153992
-related: compare, claude-code, agents
+related: compare, claude-code, vibe-coding-checklist, agents
 level: Средний
 value: A runnable failing-test harness (pytest, cp1251 encoding bug) and a minimal-patch prompt for a fair two-assistant bug comparison, plus a repeat-run scoring protocol and decision table.
 verified: 2026-12-02

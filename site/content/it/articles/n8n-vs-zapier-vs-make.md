@@ -12,7 +12,7 @@ flow: Definisci il compito>Costruiscilo in ogni strumento>Confronta l'impegno>Co
 glance: Stesso compito=modulo, foglio, riassunto, chat|Compromesso principale=facilità o controllo|Regola=controlla i prezzi attuali
 anchors: n8n vs Zapier|Zapier vs Make|n8n vs Zapier vs Make|piattaforme di automazione|Zapier o Make
 sources: Zapier Help: glossary (Zap, task)|https://help.zapier.com/hc/en-us/articles/8496181725453;;Make Help Center: operations|https://help.make.com/operations;;n8n Docs: license FAQ|https://docs.n8n.io/n8n-community-license/community-license/license-faq;;n8n Docs: choose how to use n8n|https://docs.n8n.io/choose-how-to-use-n8n
-related: automation, free-workflow, n8n-tutorial-beginners, agents
+related: automation, free-workflow, ai-changelog-2026-12, n8n-docker, n8n-tutorial-beginners, agents
 level: Principiante
 verified: 2026-12-02
 value: Un metodo di conteggio dei costi con ipotesi dichiarate per la fatturazione a task e a operazioni, uno snippet eseguibile per il nodo Code di n8n che normalizza le etichette dell'IA e una tabella decisionale, incluso quando non automatizzare.

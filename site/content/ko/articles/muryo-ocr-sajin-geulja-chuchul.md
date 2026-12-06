@@ -11,7 +11,7 @@ flow: 깨끗한 이미지 준비>도구 선택>텍스트 추출>숫자와 이름
 glance: 사진 한 장=휴대폰이나 Windows 텍스트 도구|스캔 PDF=OCRmyPDF|항상 확인=숫자, 이름, 표
 anchors: 무료 OCR|이미지에서 글자 복사|스캔 PDF 검색 가능하게|OCR 오류 확인
 sources: Google Drive Help: convert PDF and photo files to text|https://support.google.com/drive/answer/176692?hl=en;;Apple: copy text from a photo with Live Text|https://support.apple.com/guide/iphone/interact-with-content-in-a-photo-or-video-iph37fdd714b/ios;;Microsoft: use Snipping Tool|https://support.microsoft.com/en-us/windows/use-snipping-tool-to-capture-screenshots-00246869-1843-655f-f220-97299b865f6b;;Microsoft: copy text from pictures in OneNote|https://support.microsoft.com/en-us/office/copy-text-from-pictures-and-file-printouts-using-ocr-in-onenote-93a70a2f-ebcd-42dc-9f0b-19b09fd775b4;;Tesseract: improving the quality of the output|https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html;;Tesseract: command line usage|https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html;;Tesseract: language data files|https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions.html;;OCRmyPDF: introduction|https://ocrmypdf.readthedocs.io/en/latest/introduction.html;;OCRmyPDF: cookbook|https://ocrmypdf.readthedocs.io/en/latest/cookbook.html
-related: ai-summarize-documents, ai-for-excel, hallucination, ai-privacy-checklist
+related: ai-summarize-documents, ai-for-excel, canva-ai-slides, hallucination, ai-privacy-checklist
 level: 초급
 value: 무료 OCR 경로를 고르는 결정표와, 문자 오류율, 글자와 숫자가 섞인 단어, 합계 재계산으로 틀린 숫자를 찾는 실행 가능한 Python 점검.
 format: troubleshooting

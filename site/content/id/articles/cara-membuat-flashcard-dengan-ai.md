@@ -10,7 +10,7 @@ flow: Pilih catatan>Minta kartu dengan kutipan>Periksa tiap kartu>Impor>Jadwalka
 glance: Setiap kartu butuh=kutipan dari catatanmu|Format=teks dipisah tab|Rencana=sebar ulasan, lalu ingat kembali
 anchors: membuat flashcard dengan AI|pembuat flashcard AI|rencana belajar dengan AI|catatan ke kartu Anki
 sources: Anki Manual: importing text files|https://docs.ankiweb.net/importing/text-files.html;;Anki Manual: background|https://docs.ankiweb.net/background.html;;Dunlosky: Strengthening the Student Toolbox (American Educator)|https://www.aft.org/ae/fall2013/dunlosky;;Gemini Notebook Help: flashcards and quizzes|https://support.google.com/gemininotebook/answer/16958963?hl=en
-related: ai-tools-for-students, notebooklm-guide, hallucination, ai-summarize-documents
+related: ai-tools-for-students, notebooklm-guide, ai-essay-rules, ai-music-rights, hallucination, ai-summarize-documents
 level: Pemula
 value: Skrip yang bisa dijalankan untuk menolak kartu AI tanpa dukungan di catatanmu, mengekspor file teks Anki, dan menempatkan putaran ulasan sebelum tanggal ujian.
 format: checklist

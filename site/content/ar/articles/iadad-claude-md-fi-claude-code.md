@@ -12,7 +12,7 @@ flow: شغّل ‎/init>اختصر المسودة>أضف القواعد>استو
 glance: الأنسب لـ=تعليمات المشروع المتكررة|الهدف=قصير ومحدد|تذكّر=إنه سياق وليس إلزامًا
 anchors: CLAUDE.md|إعداد CLAUDE.md في Claude Code|ملف CLAUDE.md|إعداد مشروع Claude Code
 sources: How Claude remembers your project (Claude Code docs)|https://code.claude.com/docs/en/memory;;Claude Code overview|https://code.claude.com/docs/en/overview;;Model Context Protocol|https://modelcontextprotocol.io;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents
-related: claude-code, context, mcp-server-tutorial, ai-agents-examples
+related: claude-code, context, claude-code-vs-codex-copilot, mcp-server-tutorial, ai-agents-examples
 level: متوسط
 verified: 2026-12-02
 format: teardown

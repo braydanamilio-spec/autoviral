@@ -11,7 +11,7 @@ flow: Soruları seçin>Ölçütleri yazın>Yanıtları kaydedin>Kodla puanlayın
 glance: Başlangıç seti=12 vaka|Karşılaştırma=vaka vaka, eski ve yeni|Ne zaman engellenir=kritik bir vaka bozulursa
 anchors: yeni başlayanlar için LLM eval|istem nasıl değerlendirilir|istem regresyon testi|iki istemi karşılaştırma
 sources: Claude: define success criteria and build evaluations|https://platform.claude.com/docs/en/test-and-evaluate/develop-tests;;OpenAI: evaluation best practices|https://developers.openai.com/api/docs/guides/evaluation-best-practices;;NIST Handbook: confidence intervals for a proportion|https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
-related: prompts, prompt-engineering-guide, system-prompts, choosing-an-ai-model
+related: prompts, prompt-engineering-guide, ai-regex, system-prompts, choosing-an-ai-model
 level: Başlangıç
 value: Daha yüksek puan alan bir sürümün yine de engellenmesi gerektiğini örnek veriyle gösteren, güven aralığı ve işaret testi hesaplayan çalıştırılabilir bir Python puanlayıcı.
 format: mini-project-walkthrough

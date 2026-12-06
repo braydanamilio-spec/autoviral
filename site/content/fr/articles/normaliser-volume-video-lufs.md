@@ -11,7 +11,7 @@ flow: Mesurer>Choisir une cible>Vérifier les crêtes>Normaliser>Mesurer à nouv
 glance: Coût=outils gratuits|Unité=LUFS (intégré)|À surveiller=crête vraie et fréquence d'échantillonnage
 anchors: normaliser le volume audio|c'est quoi LUFS|ffmpeg loudnorm en deux passes|vidéo au son trop faible
 sources: Recommandation ITU-R BS.1770|https://www.itu.int/rec/R-REC-BS.1770;;EBU R 128 (2023)|https://tech.ebu.ch/docs/r/r128.pdf;;Apple Podcasts : exigences audio|https://podcasters.apple.com/support/893-audio-requirements;;Spotify : normalisation du volume|https://support.spotify.com/us/artists/article/loudness-normalization/;;Filtres FFmpeg : loudnorm, ebur128|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg : streamcopy|https://ffmpeg.org/ffmpeg.html;;Manuel Audacity : Loudness Normalization|https://manual.audacityteam.org/man/loudness_normalization.html;;Aide YouTube : encodage recommandé à la mise en ligne|https://support.google.com/youtube/answer/1722171
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, vertical-video
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, text-to-speech, srt-subtitles, vertical-video
 level: Débutant
 value: Un mesureur de sonie et calculateur de gain testé avec la bibliothèque standard, plus une exécution FFmpeg en deux passes que nous avons mesurée, y compris les cas où il change de mode ou de fréquence d'échantillonnage sans prévenir.
 format: experiment

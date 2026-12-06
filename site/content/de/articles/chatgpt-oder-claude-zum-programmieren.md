@@ -12,7 +12,7 @@ flow: Bug beschreiben>Beiden denselben Kontext geben>Lösungen vergleichen>Tests
 glance: Urteil=Kein genereller Sieger|Bester Test=Dein eigener Code|Immer=Tests ausführen
 anchors: ChatGPT oder Claude zum Programmieren|ChatGPT vs Claude|KI-Programmierassistent|KI zum Programmieren|Coding-Assistenten
 sources: Überblick zu Claude Code|https://code.claude.com/docs/en/overview;;Dokumentation zu OpenAI Codex|https://learn.chatgpt.com/docs;;Preisseite von ChatGPT|https://chatgpt.com/pricing;;Preisseite von Claude|https://claude.com/pricing
-related: compare, claude-code, agents, prompt-engineering-guide
+related: compare, claude-code, vibe-coding-checklist, agents, prompt-engineering-guide
 level: Fortgeschrittene Einsteiger
 value: Ein wiederholbarer Ablauf mit einem Branch je Assistent, vorab geschriebenem Abnahmetest und Bewertungsbogen statt eines Urteils nach Bauchgefühl.
 format: story-case

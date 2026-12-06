@@ -12,7 +12,7 @@ flow: Подготовить файл>Задать структуру>Потре
 glance: Лучше всего для=Длинных отчётов и статей|Главное правило=Цитировать и проверять|Осторожно=Пропущенные или выдуманные детали
 anchors: краткое содержание PDF с ИИ|сделать пересказ PDF нейросетью|ИИ-сводка документа|сжать длинный отчёт с ИИ
 sources: Лимиты загрузки файлов в приложениях Gemini|https://support.google.com/gemini/answer/14903178;;О Gemini Notebook (ранее NotebookLM)|https://support.google.com/notebooklm/answer/16164461;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Справка по приложениям Gemini|https://support.google.com/gemini/answer/13275745
-related: context, hallucination, notebooklm-guide, ai-for-research-papers
+related: context, hallucination, ai-email-writer, notebooklm-guide, ai-for-research-papers
 level: Начинающий
 verified: 2026-12-02
 value: Промпт «сначала цитата, потом проверка», небольшой скрипт, который механически сверяет каждую цитату ИИ с текстом PDF, и оценка времени на проверку с явно названными допущениями.

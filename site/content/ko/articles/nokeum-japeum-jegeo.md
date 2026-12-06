@@ -11,7 +11,7 @@ flow: 원본 보관>소음 파악>샘플 추출>약하게 줄이기>들어 보�
 glance: 비용=무료|도구=Audacity 또는 FFmpeg|주의=물속 같고 속 빈 목소리
 anchors: 녹음 배경 소음 제거|무료 노이즈 제거|ffmpeg afftdn|audacity 노이즈 프로파일
 sources: FFmpeg filters: afftdn, arnndn, anlmdn, highpass|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity manual: Noise Reduction|https://manual.audacityteam.org/man/noise_reduction.html;;MDN: noiseSuppression constraint|https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/noiseSuppression
-related: audio-loudness, srt-subtitles, ai-meeting-notes, free-ai-video-tools, compress-video
+related: audio-loudness, srt-subtitles, sharpen-photo, ai-meeting-notes, free-ai-video-tools, compress-video
 level: 초급
 value: 증상별 표, 노이즈 플로어 설정이 중요한 이유를 보여 주는 afftdn 실측, 표준 라이브러리 노이즈 플로어 측정기.
 format: troubleshooting

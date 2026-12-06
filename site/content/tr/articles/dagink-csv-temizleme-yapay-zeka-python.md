@@ -10,7 +10,7 @@ flow: Ham dosyayı kopyalayın>Güvenle örnekleyin>Yapay zeka kural önersin>Py
 glance: Yapay zeka yapar=kural önerir|Python yapar=her seferinde aynı biçimde uygular|Asla=sessizce silme ya da tahmin
 anchors: dağınık CSV temizleme|Python ile CSV temizleme|yapay zeka ile veri temizleme|CSV temizleme betiği
 sources: Python: csv module|https://docs.python.org/3/library/csv.html;;RFC 4180: CSV format|https://www.rfc-editor.org/rfc/rfc4180;;Python: utf-8-sig codec|https://docs.python.org/3/library/codecs.html#module-encodings.utf_8_sig;;OWASP: CSV injection|https://community.owasp.org/attacks/CSV_Injection;;Python: unicodedata|https://docs.python.org/3/library/unicodedata.html
-related: ai-for-excel, structured-output, prompts, safety
+related: ai-for-excel, structured-output, faq-chatbot, prompts, safety
 level: Orta düzey
 value: Açık tarih ve ondalık kuralları, reddedilen satır raporu, kayıt mutabakatı ve elektronik tablo formül koruması olan, test edilmiş bir stdlib temizleyici.
 format: mini-project

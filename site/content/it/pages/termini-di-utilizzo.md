@@ -23,7 +23,7 @@ L'utente deve avere un'età sufficiente per concludere un contratto vincolante n
 
 Il Sito fornisce informazioni educative di carattere generale su strumenti e flussi di lavoro basati sull'intelligenza artificiale. Non costituisce consulenza professionale. In particolare, nulla sul Sito costituisce consulenza in materia di investimenti, finanza, medicina, diritto, fisco, sicurezza o altra consulenza professionale, e non si deve fare affidamento su di esso in tal senso. Prima di assumere decisioni in questi ambiti, occorre rivolgersi a un professionista qualificato. Si veda la nostra [Esclusione di responsabilità](@page:disclaimer).
 
-Parte dei Contenuti è redatta con l'assistenza dell'IA e rivista da una persona, e la voce narrante dei video è generata dall'IA. Gli strumenti di IA possono commettere errori, e strumenti e prezzi cambiano rapidamente. L'utente è responsabile di verificare le informazioni prima di agire. Si veda la nostra [Informativa sui contenuti IA](@page:ai).
+Parte dei Contenuti è redatta con l'assistenza dell'IA e verificata dall'IA e da test automatici, e la voce narrante dei video è generata dall'IA. Gli strumenti di IA possono commettere errori, e strumenti e prezzi cambiano rapidamente. L'utente è responsabile di verificare le informazioni prima di agire. Si veda la nostra [Informativa sui contenuti IA](@page:ai).
 
 ## 4. Proprietà intellettuale
 

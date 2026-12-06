@@ -5,7 +5,7 @@ description: RAG (генерация с поиском) через вопрос�
 date: 2026-11-22
 order: 5
 resource: rag
-related: context, caching, agents
+related: context, caching, choose-approach, agents
 value: A measurable retrieval check, a decision table for paste vs RAG vs fine-tuning, and sourced failure modes.
 verified: 2026-12-02
 format: qa-interview

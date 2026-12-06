@@ -10,7 +10,7 @@ flow: Ton programme>Requête avec clé>Le serveur la vérifie>Réponse avec stat
 glance: API=un contrat entre programmes|Requête=méthode, adresse, en-têtes, corps|Clé=à traiter comme un mot de passe
 anchors: c'est quoi une API|API expliquée aux débutants|clé d'API d'IA|comment fonctionne une API
 sources: MDN : API (glossaire)|https://developer.mozilla.org/en-US/docs/Glossary/API;;MDN : aperçu de HTTP|https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview;;MDN : codes de statut HTTP|https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status;;Aperçu de l'API Claude|https://platform.claude.com/docs/en/api/overview;;Centre d'aide Claude : pourquoi l'API est facturée à part|https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console
-related: api-key-safety, tokens, function-calling, automation
+related: api-key-safety, tokens, n8n-pricing-api-community, function-calling, automation
 level: Débutant
 value: Explique l'API à travers les choix d'une personne qui utilise des outils d'IA (chat ou API, clés, facturation), avec une démo hors ligne de requête et réponse couvrant neuf cas d'échec.
 format: explainer-deep

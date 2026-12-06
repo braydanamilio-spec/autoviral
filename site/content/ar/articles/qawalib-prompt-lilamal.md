@@ -12,7 +12,7 @@ flow: التقط مهمة متكررة>اختر هيكلًا>املأ الفرا
 glance: القوالب=ثمانية هياكل قابلة لإعادة الاستخدام|تعمل مع=ChatGPT وClaude وGemini|العادة الأهم=المراجعة قبل الإرسال
 anchors: برومبتات ChatGPT للعمل|قوالب برومبت للعمل|برومبتات قابلة لإعادة الاستخدام|أوامر الذكاء الاصطناعي للعمل
 sources: OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic Docs: Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Google Gemini API: Prompt design strategies|https://aistudio.google.com/docs/prompting-strategies;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: prompts, context, hallucination, safety
+related: prompts, context, ai-presentations, hallucination, safety
 level: مبتدئ
 verified: 2026-12-02
 value: هيكل برومبت محصّن جاهز للنسخ بفواصل وقائمة ادعاءات للتحقق، مع جدول قرار بين برومبت لمرة واحدة وقالب وتعليمات دائمة.

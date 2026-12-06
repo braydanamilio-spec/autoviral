@@ -10,7 +10,7 @@ flow: นับโทเคนคงที่>นับโทเคนต่อ�
 glance: ต้นเหตุ=ประวัติถูกส่งซ้ำทุกขั้น|20 ขั้น=โทเคนขาเข้า 595,000 (ตามสมมติฐาน)|แก้ข้อแรก=จำกัดจำนวนขั้น
 anchors: ค่าใช้จ่าย AI เอเจนต์|ต้นทุนการรันเอเจนต์|คำนวณค่า Claude API|prompt caching ประหยัดแค่ไหน
 sources: Claude API pricing|https://platform.claude.com/docs/en/about-claude/pricing;;Claude: prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Claude: tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: token counting|https://platform.claude.com/docs/en/build-with-claude/token-counting
-related: agents, caching, context, tokens
+related: agents, caching, claude-api-errors-and-cost, context, tokens
 level: ระดับกลาง
 value: โมเดลต้นทุนตามจำนวนขั้นที่รันได้ ตารางเทียบ Claude สามรุ่นแบบมีและไม่มีแคช และวิธีลดต้นทุนเรียงตามผลที่ได้
 format: experiment

@@ -12,7 +12,7 @@ flow: Mesajı yaz>Sunucuya gider>İşlenir ve saklanır>Ayarlara göre kullanıl
 glance: Kısa cevap=Yeterince güvenli, ama sınırlı|Asıl risk=Ne paylaştığınız|Kontrol=Eğitim, geçmiş, bellek ayarları
 anchors: chatgpt güvenli mi|ChatGPT güvenli mi|chatgpt güvenliği|chatgpt gizlilik|yapay zeka sohbetleri güvenli mi
 sources: OpenAI veri denetimleri SSS|https://help.openai.com/en/articles/7730893-data-controls-faq;;OpenAI bellek SSS|https://help.openai.com/en/articles/8590148-memory-faq;;OpenAI gizlilik politikası|https://openai.com/policies/privacy-policy/;;Kişisel Verileri Koruma Kurumu|https://www.kvkk.gov.tr/
-related: safety, hallucination, context, prompts
+related: safety, hallucination, ai-writing-detectors, context, prompts
 level: Başlangıç
 verified: 2026-12-02
 value: A tested copy-paste Python masking script for Turkish identifiers (e-mail, IBAN, national ID format, mobile phone) before pasting into ChatGPT, plus a data-class decision table and the verified 30-day retention caveats.

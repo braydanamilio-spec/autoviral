@@ -11,7 +11,7 @@ flow: Notizen auswählen>Karten mit Zitaten anfordern>Jede Karte prüfen>Importi
 glance: Jede Karte braucht=ein Zitat aus deinen Notizen|Format=tabulatorgetrennter Text|Plan=Wiederholungen verteilen, dann abrufen
 anchors: Karteikarten mit KI erstellen|KI Karteikarten Generator|Lernplan mit KI|Notizen in Anki Karten
 sources: Anki Manual: importing text files|https://docs.ankiweb.net/importing/text-files.html;;Anki Manual: background|https://docs.ankiweb.net/background.html;;Dunlosky: Strengthening the Student Toolbox (American Educator)|https://www.aft.org/ae/fall2013/dunlosky;;Gemini Notebook Help: flashcards and quizzes|https://support.google.com/gemininotebook/answer/16958963?hl=en
-related: ai-tools-for-students, notebooklm-guide, hallucination, ai-summarize-documents
+related: ai-tools-for-students, notebooklm-guide, ai-essay-rules, ai-music-rights, hallucination, ai-summarize-documents
 level: Einsteiger
 value: Ein lauffähiges Skript, das KI-Karten ohne Beleg in deinen Notizen ablehnt, eine Textdatei für Anki exportiert und Wiederholungsrunden vor einem Prüfungstermin einplant.
 format: checklist

@@ -12,7 +12,7 @@ flow: Rough idea>Outline>Script draft>Titles and thumbnail ideas>Publish checkli
 glance: Best for=Solo and small channels|Use AI for=Drafts and checklists|Keep human=Voice, facts, final cut
 anchors: AI for YouTube creators|AI for YouTube|YouTube script with AI|AI YouTube workflow
 sources: Disclosing use of altered or synthetic content (YouTube Help)|https://support.google.com/youtube/answer/14328491;;How we are helping creators disclose altered or synthetic content (YouTube Blog)|https://blog.youtube/news-and-events/disclosing-ai-generated-content;;Understanding How this content was made disclosures (YouTube Help)|https://support.google.com/youtube/answer/15447836;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745
-related: prompts, safety, best-free-ai-tools, prompt-engineering-guide
+related: prompts, safety, youtube-subtitles-fix, best-free-ai-tools, prompt-engineering-guide
 level: Beginner
 verified: 2026-12-02
 format: mistakes

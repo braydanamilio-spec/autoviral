@@ -12,7 +12,7 @@ flow: Rencanakan minggu>Rangkum catatan>Uji diri sendiri>Cek ke sumber>Tinjau ke
 glance: Pemakaian terbaik=Menjelaskan, menguji, merapikan|Jangan pernah=Menyerahkan cara berpikirmu|Cek=Aturan AI sekolah
 anchors: tools AI untuk pelajar|AI untuk belajar|belajar dengan AI|AI untuk mahasiswa|AI untuk persiapan ujian
 sources: UNESCO guidance on generative AI in education|https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research;;NotebookLM Help|https://support.google.com/notebooklm/answer/16164461;;OpenAI prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;Claude pricing page|https://claude.com/pricing
-related: hallucination, prompts, safety, best-free-ai-tools
+related: hallucination, prompts, ai-flashcards, safety, best-free-ai-tools
 level: Pemula
 value: Tabel keputusan hijau/kuning/merah, log pemakaian AI dengan kalimat pengungkapan, dan pola kegagalan kebiasaan belajar agar AI tidak mengambil alih cara berpikir.
 verified: 2026-12-02

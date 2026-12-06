@@ -11,7 +11,7 @@ flow: framing चुनें>क्लिप काटें>नया frame �
 glance: लागत=मुफ़्त|आम आउटपुट=1080 x 1920|समझौता=crop में लगभग एक-तिहाई चौड़ाई बचती है
 anchors: horizontal वीडियो को vertical बनाएँ|16:9 से 9:16|लंबे वीडियो से Shorts बनाएँ|ffmpeg crop 9:16
 sources: YouTube Help: three-minute Shorts|https://support.google.com/youtube/answer/15424877;;YouTube Help: get started with Shorts|https://support.google.com/youtube/answer/10059070;;TikTok Ads: auction in-feed ad specifications|https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads;;Instagram Platform: IG User Media (Reels specifications)|https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media;;FFmpeg filters: crop, scale, pad, overlay, boxblur|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, audio-loudness
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, srt-subtitles, audio-loudness
 level: शुरुआती
 value: crop, blur या layout के लिए निर्णय तालिका, परखे हुए FFmpeg कमांड, और एक stdlib स्क्रिप्ट जो crop window निकालती है और बताती है कि तस्वीर का कितना हिस्सा खोता है।
 format: decision-tree

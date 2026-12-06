@@ -12,7 +12,7 @@ flow: اجمع إنجازاتك الحقيقية>حلّل الإعلان الو�
 glance: الفائدة=صياغة أوضح وأسرع|الخطر=مبالغات ومعلومات مختلقة|القاعدة=لا تضع في سيرتك ما لا تستطيع شرحه في مقابلة
 anchors: أداة بناء السيرة الذاتية بالذكاء الاصطناعي|السيرة الذاتية بالذكاء الاصطناعي|كتابة السيرة الذاتية|تحسين السيرة الذاتية|نظام تتبع المتقدمين
 sources: نظام تتبع المتقدمين (ويكيبيديا)|https://en.wikipedia.org/wiki/Applicant_tracking_system;;السيرة الذاتية (ويكيبيديا)|https://en.wikipedia.org/wiki/R%C3%A9sum%C3%A9;;مقدمة هندسة البرومبت من Anthropic|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;إطار إدارة مخاطر الذكاء الاصطناعي من NIST|https://www.nist.gov/itl/ai-risk-management-framework
-related: prompts, hallucination, safety, free-workflow
+related: prompts, hallucination, ai-interview-practice, safety, free-workflow
 value: A fact-locked resume-rewrite prompt, a claim ledger that ties every CV line to evidence, and a decision table for when to tailor vs rewrite vs not use AI at all.
 level: مبتدئ
 verified: 2026-12-02

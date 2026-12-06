@@ -11,7 +11,7 @@ flow: Drop retired habits>Check CLAUDE.md with the script>Add a check Claude can
 glance: Token usage=/usage (alias /cost)|Context map=/context|Hard rules=hooks and deny rules, not CLAUDE.md
 anchors: Claude Code best practices|Claude Code how to check token usage|Claude Code habits|Claude Code commands
 sources: Claude Code: best practices|https://code.claude.com/docs/en/best-practices;;Claude Code: manage costs|https://code.claude.com/docs/en/costs;;Claude Code: commands|https://code.claude.com/docs/en/commands;;Claude Code: CLI reference|https://code.claude.com/docs/en/cli-reference;;Claude Code overview|https://code.claude.com/docs/en/overview
-related: claude-code, claude-md-project-setup, claude-code-vs-codex-copilot, context, agent-cost
+related: claude-code, claude-md-project-setup, claude-api-errors-and-cost, claude-code-vs-codex-copilot, context, agent-cost
 level: Intermediate
 value: Maps each section of the official best-practices page to our existing guides, adds a stdlib CLAUDE.md habit checker with real output, and a command list checked against the official CLI and command references on 2026-12-06.
 format: myth-vs-fact

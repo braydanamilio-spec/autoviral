@@ -11,7 +11,7 @@ flow: ノートを選ぶ>引用付きでカードを依頼>1枚ずつ確認>取�
 glance: 各カードに必要=ノートからの引用|形式=タブ区切りテキスト|計画=復習を分散して思い出す
 anchors: AIで暗記カードを作る|AI 単語カード 作成|AIで学習計画|ノートからAnkiカード
 sources: Anki Manual: importing text files|https://docs.ankiweb.net/importing/text-files.html;;Anki Manual: background|https://docs.ankiweb.net/background.html;;Dunlosky: Strengthening the Student Toolbox (American Educator)|https://www.aft.org/ae/fall2013/dunlosky;;Gemini Notebook Help: flashcards and quizzes|https://support.google.com/gemininotebook/answer/16958963?hl=en
-related: ai-tools-for-students, notebooklm-guide, hallucination, ai-summarize-documents
+related: ai-tools-for-students, notebooklm-guide, ai-essay-rules, ai-music-rights, hallucination, ai-summarize-documents
 level: 初心者
 value: ノートに根拠のないAIカードを除外し、Anki用テキストファイルを書き出し、試験日前に復習の回を配置する実行可能なスクリプト。
 format: checklist

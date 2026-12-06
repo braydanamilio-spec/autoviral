@@ -10,7 +10,7 @@ flow: आपका प्रोग्राम>key के साथ रिक्
 glance: API=प्रोग्रामों के बीच अनुबंध|रिक्वेस्ट=method, पता, header, body|Key=इसे पासवर्ड की तरह रखें
 anchors: API क्या है|शुरुआती लोगों के लिए API|AI API key|API कैसे काम करता है
 sources: MDN: API (glossary)|https://developer.mozilla.org/en-US/docs/Glossary/API;;MDN: Overview of HTTP|https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview;;MDN: HTTP status codes|https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status;;Claude API overview|https://platform.claude.com/docs/en/api/overview;;Claude Help Center: why the API is billed separately|https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console
-related: api-key-safety, tokens, function-calling, automation
+related: api-key-safety, tokens, n8n-pricing-api-community, function-calling, automation
 level: शुरुआती
 value: AI टूल यूज़र के सामने आने वाले फ़ैसलों (चैट ऐप या API, key, बिलिंग) के ज़रिए API समझाता है, साथ में नौ विफलता-मामलों वाला ऑफ़लाइन रिक्वेस्ट और रिस्पॉन्स डेमो।
 format: explainer-deep

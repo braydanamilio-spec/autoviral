@@ -10,7 +10,7 @@ flow: Tu programa>Petición con clave>El servidor la revisa>Respuesta con estado
 glance: API=un contrato entre programas|Petición=método, dirección, cabeceras, cuerpo|Clave=trátala como una contraseña
 anchors: qué es una API|API explicada para principiantes|clave de API de IA|cómo funciona una API
 sources: MDN: API (glosario)|https://developer.mozilla.org/en-US/docs/Glossary/API;;MDN: visión general de HTTP|https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview;;MDN: códigos de estado HTTP|https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status;;Visión general de la API de Claude|https://platform.claude.com/docs/en/api/overview;;Centro de ayuda de Claude: por qué la API se factura aparte|https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console
-related: api-key-safety, tokens, function-calling, automation
+related: api-key-safety, tokens, n8n-pricing-api-community, function-calling, automation
 level: Principiante
 value: Explica qué es una API a través de las decisiones de quien usa herramientas de IA (chat o API, claves, facturación), con una demo de petición y respuesta sin conexión que cubre nueve casos de fallo.
 format: explainer-deep

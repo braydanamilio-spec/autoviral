@@ -11,7 +11,7 @@ flow: Quelle finden>Herkunft lesen>Wasserzeichen prüfen>Pixel ansehen>Entscheid
 glance: Bester erster Schritt=die Quelle finden|Kein Treffer beweist=sehr wenig|Unsicher=nicht teilen
 anchors: wie erkennt man KI-generierte Bilder|KI-Bilder erkennen|ist dieses Foto KI|Content Credentials prüfen
 sources: C2PA: Explainer|https://spec.c2pa.org/specifications/specifications/2.2/explainer/Explainer.html;;C2PA: FAQ|https://c2pa.org/faqs/;;Google: KI-generierte Inhalte in Gemini prüfen|https://support.google.com/gemini/answer/16722517;;IPTC: Leitfaden zu Foto-Metadaten|https://www.iptc.org/std/photometadata/documentation/userguide/;;FBI IC3: generative KI und Betrug|https://www.ic3.gov/PSA/2024/PSA241203
-related: safety, hallucination, free-ai-image-generators, ai-privacy-checklist, voice-clone-scams
+related: safety, hallucination, ai-crawlers, free-ai-image-generators, ai-privacy-checklist, voice-clone-scams
 level: Einsteiger
 value: Eine Tabelle zu Treffer und Nicht-Treffer für jede Prüfung und ein Offline-Skript, das nach Herkunftsmarkierungen sucht, samt klar benannten Grenzen.
 format: checklist

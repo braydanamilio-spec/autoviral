@@ -11,7 +11,7 @@ flow: Scegli le domande>Scrivi i criteri>Registra le risposte>Valuta con il codi
 glance: Set iniziale=12 casi|Confronto=caso per caso, vecchio contro nuovo|Blocca se=si rompe un caso critico
 anchors: eval LLM per principianti|come valutare un prompt|test di regressione dei prompt|confrontare due prompt
 sources: Claude: define success criteria and build evaluations|https://platform.claude.com/docs/en/test-and-evaluate/develop-tests;;OpenAI: evaluation best practices|https://developers.openai.com/api/docs/guides/evaluation-best-practices;;NIST Handbook: confidence intervals for a proportion|https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
-related: prompts, prompt-engineering-guide, system-prompts, choosing-an-ai-model
+related: prompts, prompt-engineering-guide, ai-regex, system-prompts, choosing-an-ai-model
 level: Principiante
 value: Un valutatore Python eseguibile su dati di esempio che mostra una versione con punteggio più alto che va comunque bloccata, con intervallo di confidenza e test dei segni calcolati.
 format: mini-project-walkthrough

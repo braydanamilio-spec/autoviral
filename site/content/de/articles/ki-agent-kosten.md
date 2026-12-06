@@ -10,7 +10,7 @@ flow: Fixe Tokens zählen>Tokens pro Schritt zählen>Schrittzahl wählen>Mit und
 glance: Ursache=Verlauf wird bei jedem Schritt erneut gesendet|20 Schritte=595.000 Input-Tokens (angenommen)|Erste Maßnahme=Schritte begrenzen
 anchors: KI-Agent Kosten|Kosten eines KI-Agenten|Claude API Kostenrechner|Prompt-Caching Ersparnis
 sources: Claude API pricing|https://platform.claude.com/docs/en/about-claude/pricing;;Claude: prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Claude: tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: token counting|https://platform.claude.com/docs/en/build-with-claude/token-counting
-related: agents, caching, context, tokens
+related: agents, caching, claude-api-errors-and-cost, context, tokens
 level: Fortgeschrittene
 value: Ein lauffähiges Kostenmodell nach Schrittzahl, eine Tabelle für drei Claude-Modelle mit und ohne Caching und nach Wirkung geordnete Hebel.
 format: experiment

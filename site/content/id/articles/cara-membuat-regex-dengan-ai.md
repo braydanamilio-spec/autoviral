@@ -11,7 +11,7 @@ flow: Jelaskan format>Daftar contoh>Minta pola>Jalankan tes>Ukur kasus terburuk
 glance: Minta dengan=contoh yang cocok dan ditolak|Periksa dengan=re.fullmatch|Waspadai=backtracking lambat
 anchors: menulis regex dengan AI|generator regex AI|menguji regex|regex dari prompt
 sources: Python docs: re module|https://docs.python.org/3/library/re.html;;OWASP: Regular expression Denial of Service|https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS;;Claude: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: prompts, prompt-engineering-guide, llm-eval, hallucination
+related: prompts, prompt-engineering-guide, vibe-coding-checklist, llm-eval, hallucination
 level: Pemula
 value: Harness stdlib yang bisa dijalankan, menunjukkan regex yang tampak masuk akal tetapi menerima dua masukan yang seharusnya ditolak, plus uji batas waktu yang menangkap pola tak terkendali.
 format: mini-project

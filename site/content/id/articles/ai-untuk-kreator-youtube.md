@@ -12,7 +12,7 @@ flow: Ide kasar>Kerangka>Draf naskah>Ide judul dan thumbnail>Daftar periksa terb
 glance: Cocok untuk=Kanal solo dan kecil|Pakai AI untuk=Draf dan daftar periksa|Tetap manusia=Suara, fakta, potongan akhir
 anchors: AI untuk kreator YouTube|AI untuk YouTube|naskah YouTube dengan AI|alur kerja YouTube dengan AI
 sources: Disclosing use of altered or synthetic content (YouTube Help)|https://support.google.com/youtube/answer/14328491;;How we are helping creators disclose altered or synthetic content (YouTube Blog)|https://blog.youtube/news-and-events/disclosing-ai-generated-content;;Understanding How this content was made disclosures (YouTube Help)|https://support.google.com/youtube/answer/15447836;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745
-related: prompts, safety, best-free-ai-tools, prompt-engineering-guide
+related: prompts, safety, youtube-subtitles-fix, best-free-ai-tools, prompt-engineering-guide
 level: Pemula
 verified: 2026-12-02
 format: mistakes

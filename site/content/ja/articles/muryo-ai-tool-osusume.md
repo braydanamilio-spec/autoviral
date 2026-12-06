@@ -12,7 +12,7 @@ flow: 仕事を書き出す>用途別に無料枠を選ぶ>1週間の運用表�
 glance: 考え方=ツールではなく作業から選ぶ|無料枠=上限と機能は変わるので公式で確認|注意=機密情報は入れない
 anchors: 無料AIツール|無料で使えるAI|おすすめの無料AI|AIツールの選び方|無料プラン
 sources: ChatGPT Free Tier FAQ|https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq;;OpenAI Data Controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;NotebookLM ヘルプ|https://support.google.com/notebooklm/answer/16164461;;YouTube ヘルプ 改変・合成コンテンツの開示|https://support.google.com/youtube/answer/14328491
-related: compare,safety,free-workflow
+related: compare, safety, ai-learning-roadmap, free-workflow
 level: 初心者
 value: A one-week usage ledger (copy-paste CSV) with a break-even formula and decision table for when to stay free, add a second free tool, or pay for exactly one.
 verified: 2026-12-02

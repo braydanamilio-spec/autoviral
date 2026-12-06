@@ -12,7 +12,7 @@ flow: Elenca le incombenze>Scegli uno strumento>Scrivi le regole di voce>Prova s
 glance: Ideale per=Titolari che lavorano da soli e team minuscoli|Inizia con=Bozze di risposta e FAQ|Regola chiave=L'umano invia, l'IA abbozza
 anchors: strumenti IA per piccole imprese|IA per piccole imprese|intelligenza artificiale per piccole attività|IA per un piccolo negozio
 sources: FTC: stretta sulle affermazioni ingannevoli sull'IA (set. 2024)|https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes;;Guida di Gemini Apps|https://support.google.com/gemini/answer/13275745;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents
-related: automation, safety, best-free-ai-tools, prompts
+related: automation, safety, faq-chatbot, best-free-ai-tools, prompts
 level: Principiante
 verified: 2026-12-02
 value: Un prompt da copiare per le risposte ai clienti con la protezione della scheda dei fatti, una tabella per decidere tra bozza e invio automatico e un calcolo del tempo risparmiato con le ipotesi dichiarate.

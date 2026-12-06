@@ -11,7 +11,7 @@ flow: Выбрать кадрирование>Вырезать клип>Пере
 glance: Цена=бесплатно|Обычный размер=1080 x 1920|Компромисс=обрезка оставляет около трети ширины
 anchors: горизонтальное видео в вертикальное|16:9 в 9:16|сделать Shorts из длинного видео|ffmpeg crop 9:16
 sources: Справка YouTube: трёхминутные Shorts|https://support.google.com/youtube/answer/15424877;;Справка YouTube: начало работы с Shorts|https://support.google.com/youtube/answer/10059070;;TikTok Ads: требования к аукционной рекламе в ленте|https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads;;Instagram Platform: IG User Media (требования к Reels)|https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media;;Фильтры FFmpeg: crop, scale, pad, overlay, boxblur|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: копирование потоков|https://ffmpeg.org/ffmpeg.html
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, audio-loudness
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, srt-subtitles, audio-loudness
 level: Начинающий
 value: Таблица решений между обрезкой, размытием и компоновкой, проверенные команды FFmpeg и скрипт на стандартной библиотеке, вычисляющий окно обрезки и долю теряемого изображения.
 format: decision-tree

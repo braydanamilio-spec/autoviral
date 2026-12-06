@@ -11,7 +11,7 @@ flow: Bỏ thói quen cũ>Soát CLAUDE.md bằng script>Cho Claude một phép k
 glance: Xem token=/usage (tên khác /cost)|Xem ngữ cảnh=/context|Luật cứng=hook và deny rule, không phải CLAUDE.md
 anchors: thói quen tốt khi dùng Claude Code|Claude Code best practice|cách xem token Claude Code|lệnh Claude Code
 sources: Claude Code - Best practices|https://code.claude.com/docs/en/best-practices;;Claude Code - Quản lý chi phí|https://code.claude.com/docs/en/costs;;Claude Code - Commands|https://code.claude.com/docs/en/commands;;Claude Code - CLI reference|https://code.claude.com/docs/en/cli-reference;;Claude Code - Overview|https://code.claude.com/docs/en/overview
-related: claude-code, claude-md-project-setup, claude-code-vs-codex-copilot, context, agent-cost
+related: claude-code, claude-md-project-setup, claude-api-errors-and-cost, claude-code-vs-codex-copilot, context, agent-cost
 level: Trung cấp
 value: Đối chiếu từng phần trang best practices chính thức với các bài sẵn có, thêm script soát CLAUDE.md bằng thư viện chuẩn có kết quả chạy thật, và bảng lệnh đã so với tài liệu CLI ngày 6/12/2026.
 format: myth-vs-fact

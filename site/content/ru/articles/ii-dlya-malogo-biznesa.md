@@ -12,7 +12,7 @@ flow: Перечислить рутину>Выбрать один инструм
 glance: Лучше всего для=Одиночек и крошечных команд|Начать с=Черновиков ответов и FAQ|Главное правило=Человек отправляет, ИИ пишет черновик
 anchors: ИИ для малого бизнеса|ИИ-инструменты для малого бизнеса|нейросети для малого бизнеса|ИИ для небольшого магазина
 sources: FTC: борьба с обманчивыми заявлениями об ИИ (сентябрь 2024)|https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes;;Справка Gemini Apps|https://support.google.com/gemini/answer/13275745;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents
-related: automation, safety, best-free-ai-tools, prompts
+related: automation, safety, faq-chatbot, best-free-ai-tools, prompts
 level: Начинающий
 verified: 2026-12-02
 value: Готовый промпт для ответов клиентам с защитой через лист фактов, таблица решений «черновик или автоотправка» и разобранный расчёт экономии времени с указанными допущениями.

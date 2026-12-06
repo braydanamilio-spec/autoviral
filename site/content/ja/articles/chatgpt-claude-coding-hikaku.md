@@ -12,7 +12,7 @@ flow: バグを説明>両方に同じ文脈を渡す>修正案を比べる>テ�
 glance: 結論=万能の勝者はいない|最良のテスト=自分のコード|必ず=テストを実行
 anchors: ChatGPT Claude コーディング 比較|ChatGPTとClaude|AIコーディングアシスタント|プログラミングにAI|コーディング支援AI
 sources: Claude Code overview|https://code.claude.com/docs/en/overview;;OpenAI Codex documentation|https://learn.chatgpt.com/docs;;ChatGPT pricing page|https://chatgpt.com/pricing;;Claude pricing page|https://claude.com/pricing
-related: compare, claude-code, agents, prompt-engineering-guide
+related: compare, claude-code, vibe-coding-checklist, agents, prompt-engineering-guide
 level: 中級者
 value: 印象で決めるのではなく、アシスタントごとのブランチ、事前に書く受け入れテスト、採点表を使う再現可能な手順書。
 format: story-case

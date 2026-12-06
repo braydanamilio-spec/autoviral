@@ -171,7 +171,7 @@ Não realizamos tomada de decisão automatizada nem criação de perfis que prod
 
 ## 16. Conteúdo criado com IA
 
-Parte do nosso conteúdo é redigida com apoio de IA e revisada por uma pessoa, e a narração dos nossos vídeos é gerada por IA. Isso não envolve o tratamento de dados pessoais de visitantes. Veja mais na nossa [Divulgação de Conteúdo de IA](/pt/divulgacao-de-conteudo-ia/).
+Parte do nosso conteúdo é redigida com apoio de IA e verificada por IA e por testes automatizados, e a narração dos nossos vídeos é gerada por IA. Isso não envolve o tratamento de dados pessoais de visitantes. Veja mais na nossa [Divulgação de Conteúdo de IA](/pt/divulgacao-de-conteudo-ia/).
 
 ## 17. Alterações nesta política
 

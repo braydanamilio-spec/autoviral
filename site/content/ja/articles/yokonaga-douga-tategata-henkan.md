@@ -11,7 +11,7 @@ flow: 構図を選ぶ>クリップを切り出す>構図を作り直す>字幕�
 glance: 費用=無料|一般的な出力=1080 x 1920|代償=切り抜きで残る幅は約3分の1
 anchors: 横長動画を縦型に変換|16:9を9:16に|長尺動画からShorts作成|ffmpeg crop 9:16
 sources: YouTube Help: three-minute Shorts|https://support.google.com/youtube/answer/15424877;;YouTube Help: get started with Shorts|https://support.google.com/youtube/answer/10059070;;TikTok Ads: auction in-feed ad specifications|https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads;;Instagram Platform: IG User Media (Reels specifications)|https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media;;FFmpeg filters: crop, scale, pad, overlay, boxblur|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, audio-loudness
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, srt-subtitles, audio-loudness
 level: 初心者
 value: 切り抜き・ぼかし・レイアウトを選ぶ判断表、テスト済みのFFmpegコマンド、切り抜き範囲と失われる映像の割合を計算する標準ライブラリのスクリプト。
 format: decision-tree

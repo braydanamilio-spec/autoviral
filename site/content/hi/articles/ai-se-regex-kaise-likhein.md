@@ -11,7 +11,7 @@ flow: format बताएँ>उदाहरण लिखें>pattern मा�
 glance: क्या देकर पूछें=match और reject वाले उदाहरण|किससे जाँचें=re.fullmatch|किस पर नज़र=धीमी backtracking
 anchors: AI से regex लिखें|AI regex generator|regex टेस्ट करें|prompt से regex
 sources: Python docs: re module|https://docs.python.org/3/library/re.html;;OWASP: Regular expression Denial of Service|https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS;;Claude: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: prompts, prompt-engineering-guide, llm-eval, hallucination
+related: prompts, prompt-engineering-guide, vibe-coding-checklist, llm-eval, hallucination
 level: शुरुआती
 value: चलने लायक stdlib harness, जो दिखाता है कि सही लगने वाला regex दो ऐसे input स्वीकार करता है जिन्हें ठुकराना चाहिए था, और एक timeout test जो बेकाबू pattern पकड़ता है।
 format: mini-project

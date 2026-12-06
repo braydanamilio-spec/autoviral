@@ -12,7 +12,7 @@ flow: 한 주 계획하기>노트 요약하기>스스로 문제 풀기>출처와
 glance: 가장 좋은 용도=설명, 문제 출제, 정리|절대 금지=생각을 통째로 맡기기|확인할 것=학교의 AI 규정
 anchors: 학생용 AI 도구|공부할 때 AI|AI로 공부하기|AI 학습 도구|시험 준비 AI
 sources: UNESCO guidance on generative AI in education|https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research;;NotebookLM Help|https://support.google.com/notebooklm/answer/16164461;;OpenAI prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;Claude pricing page|https://claude.com/pricing
-related: hallucination, prompts, safety, best-free-ai-tools
+related: hallucination, prompts, ai-flashcards, safety, best-free-ai-tools
 level: 초급
 value: 초록·노랑·빨강 판단표, 공개 문구가 포함된 AI 사용 기록, 그리고 AI에게 생각을 넘기지 않게 해 주는 공부 습관의 실패 유형.
 verified: 2026-12-02

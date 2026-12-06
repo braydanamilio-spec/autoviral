@@ -39,6 +39,9 @@ jobs:
           python3 scripts/web_gate.py run --apply
           keys=$(python3 -c "import json,os;p='pipeline/data/web_gate.json';print(' '.join(json.load(open(p))['published']) if os.path.exists(p) else '')")
           echo "KEYS=$keys" >> "$GITHUB_ENV"
+      - name: Give each new article its inbound links (2 topical neighbours' related:)
+        if: env.KEYS != ''
+        run: python3 scripts/link_orphans.py --apply || true
       - name: Whole-site gates on the result (language mixing, SEO audit, images, size)
         if: env.KEYS != ''
         run: |
@@ -60,6 +63,7 @@ jobs:
             git add -A "site/content/$lang/articles/$slug.md" "site/drafts/$lang/$slug.md"
             git commit -qm "auto-publish: $k"
           done
+          git add -A site/content; git diff --cached --quiet || git commit -qm "auto-publish: inbound links for new articles"
           if [ -n "$MSG" ]; then git add -A site/content config/web_publish.json; git commit -qm "$MSG"; fi
           [ ! -f pipeline/data/web_gate.json ] || { git add -f pipeline/data/web_gate.json; git diff --cached --quiet || git commit -qm "web-publish: gate report"; }
           git checkout -q -- . && git pull -q --rebase origin main && git push -q origin HEAD:main

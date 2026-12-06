@@ -11,7 +11,7 @@ flow: Baca lisensi>Cek input>Dengarkan kemiripan>Ungkapkan>Simpan catatan
 glance: Dua pertanyaan=boleh dipakai, dan apakah milik saya|Cek dulu=ketentuan paket pada hari Anda membuat|Simpan=catatan bertanggal per lagu
 anchors: hak cipta musik AI|bolehkah menerbitkan musik buatan AI|lagu AI untuk komersial|pengungkapan musik AI
 sources: U.S. Copyright Office: pengumuman laporan AI Bagian 2|https://www.copyright.gov/newsnet/2025/1060.html;;Government News (Vietnam): syarat perlindungan karya berbantuan AI|https://baochinhphu.vn/dieu-kien-de-tac-pham-do-ai-ho-tro-tao-ra-duoc-phap-luat-bao-ho-quyen-tac-gia-102260415163902936.htm;;Ketentuan Layanan Suno|https://suno.com/terms;;Ketentuan ElevenLabs Eleven Music|https://elevenlabs.io/music-terms;;Bantuan YouTube: mengungkapkan konten yang diubah atau sintetis|https://support.google.com/youtube/answer/14328491;;Bantuan YouTube: klaim Content ID|https://support.google.com/youtube/answer/6013276
-related: ai-for-youtube-creators, free-ai-video-tools, free-ai-image-generators, voice-clone-scams
+related: ai-for-youtube-creators, free-ai-video-tools, ai-interview-practice, free-ai-image-generators, voice-clone-scams
 level: Pemula
 value: Checklist pra-terbit dan templat catatan per lagu yang memisahkan soal lisensi dari soal hak cipta, disusun dari ketentuan resmi dan halaman pemerintah.
 format: checklist

@@ -12,7 +12,7 @@ flow: सहमति लें>ट्रांसक्रिप्ट बन�
 glance: आउटपुट=फ़ैसले, ज़िम्मेदार, समय-सीमा|अहम कदम=पहले सहमति लें|हमेशा=भेजने से पहले जाँचें
 anchors: AI मीटिंग नोट्स|AI से नोट्स|मीटिंग सारांश|AI मीटिंग सारांश|ऑटोमैटिक मीटिंग नोट्स
 sources: Google Meet Help: take notes with Gemini|https://support.google.com/meet/answer/14754931;;OpenAI prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: safety, prompts, best-free-ai-tools, ai-tools-for-students
+related: safety, prompts, prompt-templates-for-work, best-free-ai-tools, ai-tools-for-students
 level: शुरुआती
 value: JSON नोट टेम्पलेट जो हर फ़ैसले और काम के साथ सबूत का उद्धरण माँगता है, ताकि सारांश जाँचा जा सके और टास्क टूल में भेजा जा सके।
 format: teardown

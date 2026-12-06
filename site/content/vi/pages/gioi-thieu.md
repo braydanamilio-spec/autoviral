@@ -21,7 +21,7 @@ AI Step Guide là trang chủ của hệ thống kênh giáo dục **AI Step by 
 
 1. **Nội dung gốc.** Bài viết và kịch bản được viết riêng cho dự án này, không sao chép của người khác.
 2. **Nguồn và độ chính xác.** Chúng tôi giải thích những khái niệm bền vững và nói rõ khi giá, giới hạn hoặc câu lệnh hay thay đổi. Không bịa số liệu, lời chứng thực hay tình huống. Khi nhắc tin tức, chúng tôi ghi nguồn và ngày.
-3. **AI là một phần quy trình, và chúng tôi nói rõ điều đó.** Bản nháp được soạn với sự hỗ trợ của AI, và một người duyệt nội dung trước khi đăng. Giọng đọc trong video do AI tạo, và phần mô tả video có ghi rõ.
+3. **AI là một phần quy trình, và chúng tôi nói rõ điều đó.** Bản nháp được soạn với sự hỗ trợ của AI và được một AI thứ hai cùng các bài kiểm tra tự động kiểm tra trước khi đăng; không có người đọc từng trang trước, nhưng có người đọc các báo cáo và sửa những gì được báo. Giọng đọc trong video do AI tạo, và phần mô tả video có ghi rõ.
 4. **Ưu tiên miễn phí.** Chúng tôi cố xây quy trình quanh các gói miễn phí để ai cũng làm theo được.
 5. **Sửa lỗi.** Nếu thấy sai sót, hãy báo qua các kênh ở trên, chúng tôi sẽ sửa và ghi ngày cập nhật.
 

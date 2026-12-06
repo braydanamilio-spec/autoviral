@@ -22,7 +22,7 @@ AI Step Guide, **AI Step by Step** eğitim kanallarının web sitesidir. Modern 
 
 1. **Özgün içerik.** Rehberler ve senaryolar bu proje için yazılır. Başka içerik üreticilerinin senaryolarını ya da yazılarını kopyalamayız.
 2. **Kaynaklar ve doğruluk.** Kalıcı kavramları anlatırız; fiyat, limit veya komutlar sık değiştiğinde bunu belirtiriz. İstatistik, kullanıcı yorumu ya da vaka çalışması uydurmayız. Bir habere atıf yaptığımızda kaynağı ve tarihi yazarız.
-3. **Yapay zeka sürecimizin bir parçasıdır ve bunu açıkça söyleriz.** Taslaklar yapay zeka desteğiyle hazırlanır. İçerik yayımlanmadan önce bir kişi tarafından gözden geçirilir. Videolarımızdaki seslendirme yapay zekayla üretilir ve video açıklamalarında bunu belirtiriz.
+3. **Yapay zeka sürecimizin bir parçasıdır ve bunu açıkça söyleriz.** Taslaklar yapay zeka desteğiyle hazırlanır ve yayımlanmadan önce ikinci bir yapay zeka ve otomatik testlerle kontrol edilir; bir kişi her sayfayı önceden okumaz, ancak raporları okur ve bildirilenleri düzeltir. Videolarımızdaki seslendirme yapay zekayla üretilir ve video açıklamalarında bunu belirtiriz.
 4. **Önce ücretsiz olan.** İş akışlarını mümkün olduğunca ücretsiz planlar üzerine kurarız; böylece herkes bizimle birlikte uygulayabilir.
 5. **Düzeltmeler.** Bir hata bulursanız yukarıdaki kanallardan bize bildirin. Hatayı düzeltir ve güncelleme tarihini sayfada belirtiriz.
 

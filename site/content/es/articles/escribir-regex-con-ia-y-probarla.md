@@ -10,7 +10,7 @@ flow: Describe el formato>Lista ejemplos>Pide un patrón>Ejecuta las pruebas>Cro
 glance: Pide con=ejemplos que coincidan y que se rechacen|Comprueba con=re.fullmatch|Vigila=el retroceso lento
 anchors: escribir regex con IA|generador de regex con IA|probar una regex|regex a partir de un prompt
 sources: Documentación de Python: módulo re|https://docs.python.org/3/library/re.html;;OWASP: denegación de servicio por expresiones regulares|https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS;;Claude: buenas prácticas de prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: prompts, prompt-engineering-guide, llm-eval, hallucination
+related: prompts, prompt-engineering-guide, vibe-coding-checklist, llm-eval, hallucination
 level: Principiante
 value: Un banco de pruebas ejecutable, solo con la biblioteca estándar, que muestra una regex plausible que acepta dos entradas que debería rechazar, más una prueba con límite de tiempo que atrapa un patrón desbocado.
 format: mini-project

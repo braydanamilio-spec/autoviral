@@ -36,7 +36,7 @@ Il nostro pubblico è fatto di persone che stanno imparando a usare gli strument
 2. **Indipendenza.** I partner non approvano le nostre conclusioni. Possiamo segnalare i limiti di uno strumento.
 3. **Accuratezza.** Proviamo ciò che consigliamo e non inventiamo affermazioni, numeri o testimonianze.
 4. **Pertinenza.** Preferiamo strumenti utili a chi sta imparando, con un piano gratuito o una prova quando possibile.
-5. **Onestà sull'IA.** La voce dei nostri video è generata dall'IA e i contenuti sono rivisti da una persona prima della pubblicazione.
+5. **Onestà sull'IA.** La voce dei nostri video è generata dall'IA e i contenuti sono verificati dall'IA e da test automatici prima della pubblicazione, e una persona si occupa delle correzioni.
 
 ## Come iniziare
 

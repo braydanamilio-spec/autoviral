@@ -11,7 +11,7 @@ flow: Find CC button>Pick language>Test another video>Check Studio>Publish
 glance: No CC button=usually no captions on that video|Viewer fix=language and settings|Uploader fix=Subtitles page in Studio
 anchors: subtitles not showing on YouTube|YouTube captions not working|YouTube CC button missing|automatic captions not appearing
 sources: YouTube Help: use automatic captioning|https://support.google.com/youtube/answer/6373554;;YouTube Help: manage caption settings|https://support.google.com/youtube/answer/100078;;YouTube Help: captions on TV and game consoles|https://support.google.com/youtube/answer/15921047;;YouTube Help: add subtitles and captions|https://support.google.com/youtube/answer/2734796;;YouTube Help: edit or remove captions|https://support.google.com/youtube/answer/2734705;;YouTube Help: supported subtitle files|https://support.google.com/youtube/answer/2734698
-related: srt-subtitles, ai-for-youtube-creators, transcribe-audio, denoise-audio
+related: srt-subtitles, ai-for-youtube-creators, schedule-scripts, transcribe-audio, denoise-audio
 level: Beginner
 value: A split diagnosis for viewers and uploaders that starts from what the CC button does, with separate checks for phone, computer, TV and YouTube Studio.
 format: decision-tree

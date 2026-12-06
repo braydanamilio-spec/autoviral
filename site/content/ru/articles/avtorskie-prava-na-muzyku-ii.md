@@ -11,7 +11,7 @@ flow: Прочитать лицензию>Проверить исходники>
 glance: Два вопроса=можно ли использовать и принадлежит ли это вам|Сначала проверить=условия тарифа в день генерации|Хранить=датированную запись о каждом треке
 anchors: авторские права на музыку ИИ|можно ли публиковать музыку от ИИ|коммерческое использование песни ИИ|раскрытие музыки от ИИ
 sources: U.S. Copyright Office: AI report Part 2 announcement|https://www.copyright.gov/newsnet/2025/1060.html;;Government News (Vietnam): conditions for protecting AI-assisted works|https://baochinhphu.vn/dieu-kien-de-tac-pham-do-ai-ho-tro-tao-ra-duoc-phap-luat-bao-ho-quyen-tac-gia-102260415163902936.htm;;Suno Terms of Service|https://suno.com/terms;;ElevenLabs Eleven Music terms|https://elevenlabs.io/music-terms;;YouTube Help: disclosing altered or synthetic content|https://support.google.com/youtube/answer/14328491;;YouTube Help: Content ID claims|https://support.google.com/youtube/answer/6013276
-related: ai-for-youtube-creators, free-ai-video-tools, free-ai-image-generators, voice-clone-scams
+related: ai-for-youtube-creators, free-ai-video-tools, ai-interview-practice, free-ai-image-generators, voice-clone-scams
 level: Начинающий
 value: Чек-лист перед публикацией и шаблон записи о треке, которые отделяют вопрос лицензии от вопроса авторского права, на основе официальных условий и государственных страниц.
 format: checklist

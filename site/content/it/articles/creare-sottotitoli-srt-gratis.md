@@ -11,7 +11,7 @@ flow: Trascrivi>Correggi le parole>Correggi la lunghezza delle righe>Correggi i 
 glance: Costo=gratis, funziona nel browser|File=.srt in UTF-8 semplice|Obbligo=leggere ogni riga di persona
 anchors: come creare sottotitoli SRT|generatore SRT gratis|correggere i tempi dei sottotitoli|sottotitoli da voce a testo
 sources: YouTube Help: supported subtitle files|https://support.google.com/youtube/answer/2734698;;Netflix: Timed Text general requirements|https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements;;Netflix: English (USA) timed text style guide|https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide;;OpenAI Whisper model card|https://github.com/openai/whisper/blob/main/model-card.md;;MDN: WebVTT format|https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format;;YouTube Help: add subtitles|https://support.google.com/youtube/answer/2734796
-related: free-ai-video-tools, ai-for-youtube-creators, free-workflow, ai-meeting-notes
+related: free-ai-video-tools, ai-for-youtube-creators, youtube-subtitles-fix, free-workflow, ai-meeting-notes
 level: Principiante
 value: Uno script testato, solo con la libreria standard, che trova sovrapposizioni e sottotitoli difficili da leggere e sposta i tempi, più una tabella di riparazione sintomo per sintomo.
 format: troubleshooting-walkthrough

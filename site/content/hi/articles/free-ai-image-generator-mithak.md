@@ -12,7 +12,7 @@ flow: इस्तेमाल तय करें>प्रॉम्प्ट �
 glance: लक्ष्य=बिना खर्च काम की तस्वीरें|मुख्य पेच=कोटा, watermark, लाइसेंस शर्तें|ज़रूरी आदत=प्रकाशन से पहले शर्तें पढ़ें
 anchors: free AI image generator|मुफ़्त AI इमेज जनरेटर|AI से फ्री तस्वीर बनाएँ|AI आर्ट जनरेटर
 sources: U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;Coalition for Content Provenance and Authenticity (C2PA)|https://c2pa.org/;;YouTube Help: Disclosing use of altered or synthetic content|https://support.google.com/youtube/answer/14328491;;Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
-related: prompts, safety, free-workflow, hallucination
+related: prompts, safety, text-to-speech, free-workflow, hallucination
 level: शुरुआती
 verified: 2026-12-02
 value: AI तस्वीरों के लिए कॉपी करने लायक provenance log और यह निर्णय-तालिका कि कब generate करें, stock लें या खुद बनाएँ, आपके प्लान से जुड़ी लाइसेंस जाँच के साथ।

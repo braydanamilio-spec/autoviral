@@ -10,7 +10,7 @@ flow: Olay gerçekleşir>Gönderen gövdeyi imzalar>Ham baytları doğrularsın�
 glance: Önce doğrulayın=ayrıştırmadan ve işlem yapmadan önce|Karşılaştırma=hmac.compare_digest|Ayrıca ele alın=tekrar saldırıları ve yinelemeler
 anchors: webhook nedir|webhook imzası doğrulama|Python webhook HMAC|webhook tekrar saldırısı
 sources: GitHub: validating webhook deliveries|https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries;;GitHub: best practices for webhooks|https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks;;Stripe: receive events in your webhook endpoint|https://docs.stripe.com/webhooks;;Python: hmac module|https://docs.python.org/3/library/hmac.html;;Python: http.server module|https://docs.python.org/3/library/http.server.html
-related: api-key-safety, automation, rate-limit-429, prompt-injection
+related: api-key-safety, automation, n8n-pricing-api-community, rate-limit-429, prompt-injection
 level: Orta düzey
 value: GitHub'ın yayımladığı test vektörünü kontrol eden, ardından kurcalama, tekrar, yineleme, bozuk başlık ve anahtar döndürme durumlarını çevrimdışı sınayan, test edilmiş bir standart kütüphane alıcısı.
 format: mini-project

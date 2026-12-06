@@ -35,7 +35,7 @@ Our audience is people learning to use AI tools: students, freelancers, small-bu
 2. **Independence.** Partners do not approve our conclusions. We may point out limitations.
 3. **Accuracy.** We test what we recommend and do not invent claims, numbers or testimonials.
 4. **Fit.** We prefer tools useful to learners, with a free tier or trial where possible.
-5. **Honesty about AI.** Narration in our videos is AI-generated and content is reviewed by a person before publishing.
+5. **Honesty about AI.** Narration in our videos is AI-generated and content is checked by AI and automated tests before publishing, and a person handles corrections.
 
 ## How to start
 

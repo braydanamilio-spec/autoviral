@@ -12,7 +12,7 @@ flow: Du sendest eine Nachricht>Mit deinem Konto gespeichert>Eventuell zum Train
 glance: Kurze Antwort=mit guten Gewohnheiten sicher genug|Größtes Risiko=was du einfügst|Beste Kontrolle=Datenkontrollen und temporärer Chat
 anchors: ist ChatGPT sicher|ChatGPT Sicherheit|ChatGPT sicher nutzen|ChatGPT Datenschutz|ChatGPT Datenkontrollen
 sources: OpenAI Help: Data controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;OpenAI: How your data is used to improve model performance|https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/;;OpenAI Help: Temporary Chat FAQ|https://help.openai.com/en/articles/8914046-temporary-chat-faq;;Walters and Wilder, Scientific Reports: fabrication and errors in ChatGPT citations|https://www.nature.com/articles/s41598-023-41032-5
-related: safety, hallucination, prompts, best-free-ai-tools
+related: safety, hallucination, ai-writing-detectors, prompts, best-free-ai-tools
 level: Einsteiger
 verified: 2026-12-02
 value: Eine Entscheidungstabelle, die Datensensibilität bestimmten ChatGPT-Kontrollen zuordnet (mit dem Vorbehalt der 30-tägigen Aufbewahrung beim temporären Chat), plus ein kleines Offline-Schwärzungsskript, das vor dem Einfügen läuft.

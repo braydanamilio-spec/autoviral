@@ -12,7 +12,7 @@ flow: Idea en bruto>Esquema>Borrador del guion>Ideas de títulos y miniaturas>Li
 glance: Ideal para=Creadores solos y canales pequeños|Usa la IA para=Borradores y listas|Queda en manos humanas=Voz, datos, montaje final
 anchors: IA para creadores de YouTube|IA para YouTube|guion de YouTube con IA|flujo de trabajo de YouTube con IA
 sources: Declarar el uso de contenido alterado o sintético (Ayuda de YouTube)|https://support.google.com/youtube/answer/14328491;;Cómo ayudamos a los creadores a declarar contenido alterado o sintético (blog de YouTube)|https://blog.youtube/news-and-events/disclosing-ai-generated-content;;Entender las declaraciones «How this content was made» (Ayuda de YouTube)|https://support.google.com/youtube/answer/15447836;;Ayuda de las aplicaciones de Gemini|https://support.google.com/gemini/answer/13275745
-related: prompts, safety, best-free-ai-tools, prompt-engineering-guide
+related: prompts, safety, youtube-subtitles-fix, best-free-ai-tools, prompt-engineering-guide
 level: Principiante
 verified: 2026-12-02
 format: mistakes

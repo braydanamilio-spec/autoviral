@@ -11,7 +11,7 @@ flow: Сохранить оригинал>Определить шум>Взять
 glance: Цена=бесплатно|Инструменты=Audacity или FFmpeg|Следите=водянистый, пустой голос
 anchors: убрать фоновый шум из аудио|бесплатное шумоподавление|ffmpeg afftdn|профиль шума Audacity
 sources: Фильтры FFmpeg: afftdn, arnndn, anlmdn, highpass|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: копирование потоков|https://ffmpeg.org/ffmpeg.html;;Руководство Audacity: Noise Reduction|https://manual.audacityteam.org/man/noise_reduction.html;;MDN: ограничение noiseSuppression|https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/noiseSuppression
-related: audio-loudness, srt-subtitles, ai-meeting-notes, free-ai-video-tools, compress-video
+related: audio-loudness, srt-subtitles, sharpen-photo, ai-meeting-notes, free-ai-video-tools, compress-video
 level: Начинающий
 value: Таблица симптомов, измеренный прогон afftdn, показывающий, почему важна настройка уровня шума, и измеритель уровня шума на стандартной библиотеке.
 format: troubleshooting

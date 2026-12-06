@@ -10,7 +10,7 @@ flow: Definisikan skema>Pakai structured output>Cek stop reason>Validasi di kode
 glance: Opsi terbaik=skema yang ditegakkan API|Tetap perlu=pemeriksaan di kode Anda|Awasi=penolakan dan jawaban terpotong
 anchors: LLM structured output|mendapatkan JSON dari LLM|JSON schema LLM|AI mengembalikan JSON
 sources: Claude: structured outputs|https://platform.claude.com/docs/en/build-with-claude/structured-outputs;;OpenAI: structured outputs|https://developers.openai.com/api/docs/guides/structured-outputs;;Gemini API: structured output|https://aistudio.google.com/docs/structured-output;;Python: json module|https://docs.python.org/3/library/json.html
-related: prompts, system-prompts, agents, prompt-injection
+related: prompts, system-prompts, system-vs-user-prompt, ai-regex, agents, prompt-injection
 level: Menengah
 value: Validator stdlib dan loop retry yang sudah diuji, yang menolak masukan yang secara bawaan diterima Python, plus tabel gejala ke perbaikan.
 format: troubleshooting

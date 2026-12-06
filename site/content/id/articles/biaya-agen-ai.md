@@ -10,7 +10,7 @@ flow: Hitung token tetap>Hitung token per langkah>Pilih jumlah langkah>Hitung bi
 glance: Akar masalah=riwayat dikirim ulang tiap langkah|20 langkah=595.000 token input (asumsi)|Perbaikan pertama=batasi langkah
 anchors: biaya AI agent|biaya menjalankan agen AI|kalkulator biaya Claude API|penghematan prompt caching
 sources: Harga Claude API|https://platform.claude.com/docs/en/about-claude/pricing;;Claude: prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Claude: ikhtisar tool use|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: penghitungan token|https://platform.claude.com/docs/en/build-with-claude/token-counting
-related: agents, caching, context, tokens
+related: agents, caching, claude-api-errors-and-cost, context, tokens
 level: Menengah
 value: Model biaya per jumlah langkah yang bisa dijalankan, tabel tiga model Claude dengan dan tanpa caching, serta tuas penghematan yang diurutkan menurut dampak.
 format: experiment

@@ -11,7 +11,7 @@ flow: Kadrajı seçin>Klibi kesin>Yeniden kadrajlayın>Altyazı ekleyin>Telefond
 glance: Maliyet=ücretsiz|Yaygın çıktı=1080 x 1920|Ödünleşim=kırpma genişliğin yaklaşık üçte birini tutar
 anchors: yatay videoyu dikeye çevirme|16:9'dan 9:16'ya|uzun videodan Shorts yapma|ffmpeg crop 9:16
 sources: YouTube Help: three-minute Shorts|https://support.google.com/youtube/answer/15424877;;YouTube Help: get started with Shorts|https://support.google.com/youtube/answer/10059070;;TikTok Ads: auction in-feed ad specifications|https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads;;Instagram Platform: IG User Media (Reels specifications)|https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media;;FFmpeg filters: crop, scale, pad, overlay, boxblur|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, audio-loudness
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, srt-subtitles, audio-loudness
 level: Başlangıç
 value: Kırpma, bulanık arka plan veya düzen için bir karar tablosu, test edilmiş FFmpeg komutları ve kırpma penceresini ve görüntünün ne kadarını kaybettiğinizi hesaplayan standart kitaplık betiği.
 format: decision-tree

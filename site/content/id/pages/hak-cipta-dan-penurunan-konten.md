@@ -11,7 +11,7 @@ Kami menghormati hak para pencipta dan berharap pihak lain melakukan hal yang sa
 
 ## 1. Konten kami sendiri
 
-Artikel, diagram, tata letak, dan video di AI Step Guide dibuat oleh atau untuk {{operator}}, dengan bantuan AI dan peninjauan manusia (lihat [Pengungkapan Konten AI](@page:ai)). Kami tidak dengan sengaja menyalin karya orang lain. Jika kami mengutip atau menampilkan materi pihak ketiga, seperti kutipan singkat, nama produk, atau tangkapan layar sebuah alat, materi itu dipakai untuk komentar, kritik, edukasi, atau identifikasi dan dicantumkan sumbernya jika praktis. Merek dagang adalah milik pemiliknya. Jika berlaku, kami juga memperhatikan pembatasan dan pengecualian hak cipta menurut Undang-Undang Nomor 28 Tahun 2014 tentang Hak Cipta (UU Hak Cipta), seperti pengutipan dengan menyebut sumber secara lengkap.
+Artikel, diagram, tata letak, dan video di AI Step Guide dibuat oleh atau untuk {{operator}}, dengan bantuan AI dan pemeriksaan otomatis, dengan manusia yang menangani koreksi (lihat [Pengungkapan Konten AI](@page:ai)). Kami tidak dengan sengaja menyalin karya orang lain. Jika kami mengutip atau menampilkan materi pihak ketiga, seperti kutipan singkat, nama produk, atau tangkapan layar sebuah alat, materi itu dipakai untuk komentar, kritik, edukasi, atau identifikasi dan dicantumkan sumbernya jika praktis. Merek dagang adalah milik pemiliknya. Jika berlaku, kami juga memperhatikan pembatasan dan pengecualian hak cipta menurut Undang-Undang Nomor 28 Tahun 2014 tentang Hak Cipta (UU Hak Cipta), seperti pengutipan dengan menyebut sumber secara lengkap.
 
 ## 2. Cara mengirim pemberitahuan hak cipta
 

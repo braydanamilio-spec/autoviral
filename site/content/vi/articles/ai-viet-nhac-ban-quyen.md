@@ -11,7 +11,7 @@ flow: Đọc điều khoản>Xét đầu vào>Nghe độ giống>Khai báo AI>L�
 glance: Hai câu hỏi=được dùng không, có quyền tác giả không|Xem trước=điều khoản gói tại ngày tạo|Lưu=hồ sơ có ngày cho từng bài
 anchors: AI viết nhạc bản quyền|nhạc AI có được đăng YouTube không|dùng nhạc AI thương mại|khai báo nhạc AI
 sources: U.S. Copyright Office: thông báo báo cáo AI phần 2|https://www.copyright.gov/newsnet/2025/1060.html;;Báo Chính phủ: điều kiện bảo hộ tác phẩm do AI hỗ trợ|https://baochinhphu.vn/dieu-kien-de-tac-pham-do-ai-ho-tro-tao-ra-duoc-phap-luat-bao-ho-quyen-tac-gia-102260415163902936.htm;;Điều khoản dịch vụ Suno|https://suno.com/terms;;Điều khoản Eleven Music của ElevenLabs|https://elevenlabs.io/music-terms;;YouTube Trợ giúp: khai báo nội dung tổng hợp|https://support.google.com/youtube/answer/14328491;;YouTube Trợ giúp: khiếu nại Content ID|https://support.google.com/youtube/answer/6013276
-related: ai-for-youtube-creators, free-ai-video-tools, free-ai-image-generators, voice-clone-scams
+related: ai-for-youtube-creators, free-ai-video-tools, ai-interview-practice, free-ai-image-generators, voice-clone-scams
 level: Người mới
 value: Checklist trước khi đăng và mẫu hồ sơ cho từng bài, tách riêng câu hỏi về giấy phép và câu hỏi về quyền tác giả, dựa trên điều khoản và trang chính thức.
 format: checklist

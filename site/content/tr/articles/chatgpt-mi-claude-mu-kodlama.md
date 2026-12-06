@@ -12,7 +12,7 @@ flow: Hatayı tarif edin>İkisine aynı bağlamı verin>Düzeltmeleri karşıla�
 glance: Hüküm=Evrensel kazanan yok|En iyi test=Kendi kodunuz|Her zaman=Testleri çalıştırın
 anchors: kodlamada ChatGPT mi Claude mu|ChatGPT ve Claude karşılaştırma|yapay zeka kodlama asistanı|kodlama için yapay zeka|kodlama asistanları
 sources: Claude Code overview|https://code.claude.com/docs/en/overview;;OpenAI Codex documentation|https://learn.chatgpt.com/docs;;ChatGPT pricing page|https://chatgpt.com/pricing;;Claude pricing page|https://claude.com/pricing
-related: compare, claude-code, agents, prompt-engineering-guide
+related: compare, claude-code, vibe-coding-checklist, agents, prompt-engineering-guide
 level: Orta düzey
 value: İzlenime dayalı hüküm yerine, her asistana ayrı dal, önceden yazılmış kabul testi ve puanlama tablosu içeren tekrarlanabilir bir uygulama planı.
 format: story-case

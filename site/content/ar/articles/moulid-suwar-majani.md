@@ -12,7 +12,7 @@ flow: حدد الاستخدام>اكتب الأمر>ولّد بدائل>أصلح
 glance: الهدف=صور صالحة للاستخدام دون تكلفة|العقبة الرئيسية=الحصص والعلامات المائية وشروط الترخيص|العادة الأساسية=اقرأ الشروط قبل النشر
 anchors: مولد صور بالذكاء الاصطناعي مجاني|مولدات صور الذكاء الاصطناعي المجانية|توليد الصور مجانًا|مولد رسوم بالذكاء الاصطناعي
 sources: U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;Coalition for Content Provenance and Authenticity (C2PA)|https://c2pa.org/;;YouTube Help: Disclosing use of altered or synthetic content|https://support.google.com/youtube/answer/14328491;;Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
-related: prompts, safety, free-workflow, hallucination
+related: prompts, safety, text-to-speech, free-workflow, hallucination
 level: مبتدئ
 verified: 2026-12-02
 value: سجل منشأ جاهز للنسخ لصور الذكاء الاصطناعي وجدول قرار: متى تولّد ومتى تستخدم صور المخزون أو تصنع أصلًا، مع فحص الترخيص المرتبط بخطتك.

@@ -12,7 +12,7 @@ flow: Accedi>Prova le attività quotidiane>Aggiungi file>Crea un Gem>Controlla l
 glance: Ideale per=Scrittura quotidiana e app Google|Serve=Un account Google|Attenzione=Controlla fatti e limiti
 anchors: guida a Gemini per principianti|come usare Gemini|Google Gemini per principianti|Gemini per chi inizia
 sources: Guida di Gemini Apps|https://support.google.com/gemini/answer/13275745;;Usare i Gem in Gemini Apps|https://support.google.com/gemini/answer/15146780;;Limiti di caricamento file in Gemini Apps|https://support.google.com/gemini/answer/14903178;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: compare, context, best-free-ai-tools, chatgpt-vs-claude-coding
+related: compare, context, markdown-for-ai, best-free-ai-tools, chatgpt-vs-claude-coding
 level: Principiante
 verified: 2026-12-02
 value: Una mappa in parole semplici dei limiti dell'account gratuito di Gemini e del passaggio da Gem a skill, un prompt pronto per fare domande sui file e una routine di controllo per numeri e citazioni.

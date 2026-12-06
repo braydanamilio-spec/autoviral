@@ -10,7 +10,7 @@ flow: Copie o arquivo bruto>Amostre com cuidado>A IA propõe regras>O Python as 
 glance: A IA=propõe regras|O Python=as aplica sempre do mesmo jeito|Nunca=descartar ou adivinhar em silêncio
 anchors: limpar CSV bagunçado|limpar CSV com Python|limpeza de dados com IA|script para limpar CSV
 sources: Python: módulo csv|https://docs.python.org/3/library/csv.html;;RFC 4180: formato CSV|https://www.rfc-editor.org/rfc/rfc4180;;Python: codec utf-8-sig|https://docs.python.org/3/library/codecs.html#module-encodings.utf_8_sig;;OWASP: injeção de CSV|https://community.owasp.org/attacks/CSV_Injection;;Python: unicodedata|https://docs.python.org/3/library/unicodedata.html
-related: ai-for-excel, structured-output, prompts, safety
+related: ai-for-excel, structured-output, faq-chatbot, prompts, safety
 level: Intermediário
 value: Um limpador testado, só com a biblioteca padrão, com regras explícitas de data e decimal, relatório de linhas rejeitadas, conciliação de registros e proteção contra fórmulas.
 format: mini-project

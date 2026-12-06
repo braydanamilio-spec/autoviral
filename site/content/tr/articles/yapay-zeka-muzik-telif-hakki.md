@@ -11,7 +11,7 @@ flow: Lisansı okuyun>Girdileri kontrol edin>Benzerlik için dinleyin>Bildirin>K
 glance: İki soru=kullanabilir miyim, sahibi miyim|Önce=üretim günündeki plan koşulları|Saklayın=parça başına tarihli kayıt
 anchors: yapay zeka müzik telif hakkı|yapay zeka müziği yayımlanabilir mi|AI şarkı ticari kullanım|AI müzik bildirimi
 sources: U.S. Copyright Office: AI report Part 2 announcement|https://www.copyright.gov/newsnet/2025/1060.html;;Government News (Vietnam): conditions for protecting AI-assisted works|https://baochinhphu.vn/dieu-kien-de-tac-pham-do-ai-ho-tro-tao-ra-duoc-phap-luat-bao-ho-quyen-tac-gia-102260415163902936.htm;;Suno Terms of Service|https://suno.com/terms;;ElevenLabs Eleven Music terms|https://elevenlabs.io/music-terms;;YouTube Help: disclosing altered or synthetic content|https://support.google.com/youtube/answer/14328491;;YouTube Help: Content ID claims|https://support.google.com/youtube/answer/6013276
-related: ai-for-youtube-creators, free-ai-video-tools, free-ai-image-generators, voice-clone-scams
+related: ai-for-youtube-creators, free-ai-video-tools, ai-interview-practice, free-ai-image-generators, voice-clone-scams
 level: Başlangıç
 value: Resmi koşullar ve devlet sayfalarından derlenen, lisans sorusunu telif sorusundan ayıran bir yayım öncesi kontrol listesi ve parça başına kayıt şablonu.
 format: checklist

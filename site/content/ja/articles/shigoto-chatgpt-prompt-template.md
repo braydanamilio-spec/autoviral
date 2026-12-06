@@ -12,7 +12,7 @@ flow: 繰り返し作業を見つける>骨組みを選ぶ>空欄を埋める>�
 glance: テンプレート=再利用できる骨組み8つ|使える相手=ChatGPT、Claude、Gemini|大事な習慣=送る前に確認
 anchors: 仕事で使うChatGPTプロンプト|業務用プロンプトテンプレート|再利用できるプロンプト|仕事向けAIプロンプト
 sources: OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic Docs: Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Google Gemini API: Prompt design strategies|https://aistudio.google.com/docs/prompting-strategies;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: prompts, context, hallucination, safety
+related: prompts, context, ai-presentations, hallucination, safety
 level: 初心者
 verified: 2026-12-02
 value: 区切りと「確認すべき主張」の一覧を備えた、コピーして使える堅牢なプロンプトの骨組みと、単発のプロンプト・テンプレート・常設指示を選ぶ判断表。

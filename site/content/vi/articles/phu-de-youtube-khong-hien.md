@@ -11,7 +11,7 @@ flow: Tìm nút CC>Chọn ngôn ngữ>Thử video khác>Mở Studio>Xuất bản
 glance: Không có nút CC=thường là video không có phụ đề|Người xem=ngôn ngữ và cài đặt|Chủ kênh=trang Phụ đề trong Studio
 anchors: phụ đề YouTube không hiện|YouTube không bật được phụ đề|mất nút CC trên YouTube|không có phụ đề tự động
 sources: YouTube Help: use automatic captioning|https://support.google.com/youtube/answer/6373554;;YouTube Help: manage caption settings|https://support.google.com/youtube/answer/100078;;YouTube Help: captions on TV and game consoles|https://support.google.com/youtube/answer/15921047;;YouTube Help: add subtitles and captions|https://support.google.com/youtube/answer/2734796;;YouTube Help: edit or remove captions|https://support.google.com/youtube/answer/2734705;;YouTube Help: supported subtitle files|https://support.google.com/youtube/answer/2734698
-related: srt-subtitles, ai-for-youtube-creators, transcribe-audio, denoise-audio
+related: srt-subtitles, ai-for-youtube-creators, schedule-scripts, transcribe-audio, denoise-audio
 level: Người mới
 value: Cách chẩn đoán tách riêng người xem và chủ kênh, bắt đầu từ nút CC, có bước kiểm tra riêng cho máy tính, điện thoại, TV và YouTube Studio.
 format: decision-tree

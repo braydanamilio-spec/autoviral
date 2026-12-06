@@ -14,7 +14,7 @@ anchors: شرح RAG خطوة بخطوة|تطبيق RAG|بناء RAG|تقسيم �
 sources: ورقة RAG الأصلية (Lewis وآخرون)|https://arxiv.org/abs/2005.11401;;الاسترجاع السياقي من Anthropic|https://www.anthropic.com/news/contextual-retrieval;;التوليد المعزز بالاسترجاع (ويكيبيديا)|https://en.wikipedia.org/wiki/Retrieval-augmented_generation;;مقدمة هندسة البرومبت من Anthropic|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
 code_test: run
 code_data: handbook.md
-related: rag, context, hallucination, prompts
+related: rag, context, embeddings, hallucination, prompts
 value: A tiny runnable hit@k retrieval test harness (standard-library Python, Arabic-aware) to measure retrieval separately from generation, plus a chunking/retrieval decision table and a failure-mode list.
 level: متوسط
 verified: 2026-12-02

@@ -12,7 +12,7 @@ flow: Novo e-mail chega>IA classifica>IA rascunha a resposta>Pessoa aprova>Envio
 glance: Ferramentas=n8n, Gmail e um modelo de IA|Segurança=nenhuma resposta sai sem aprovação|Primeiro passo=só classificar, ainda sem responder
 anchors: automatizar e-mail com IA|automatizar e-mail com n8n|automação de e-mail com IA|n8n
 sources: Nó Text Classifier do n8n|https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.text-classifier/;;Nó Gmail do n8n|https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/;;Human-in-the-loop para ferramentas no n8n|https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools;;Operações de mensagens do Gmail no n8n|https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/message-operations
-related: agents, safety, prompts, mcp
+related: agents, safety, n8n-docker, prompts, mcp
 level: Intermediário
 value: Copy-paste classifier categories and a draft-prompt template hardened against prompt injection, plus the n8n Text Classifier default (silently discarding unmatched emails) and a loop/guardrail checklist for approval-gated email replies.
 verified: 2026-12-02

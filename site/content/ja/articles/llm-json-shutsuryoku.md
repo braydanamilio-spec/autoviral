@@ -10,7 +10,7 @@ flow: スキーマを定義>構造化出力を使う>停止理由を確認>コ�
 glance: 最善の方法=APIが強制するスキーマ|それでも必要=自分のコードでの確認|注意=拒否と途中切れ
 anchors: LLM 構造化出力|LLMからJSONを取得|JSONスキーマ LLM|AIにJSONを返させる
 sources: Claude: structured outputs|https://platform.claude.com/docs/en/build-with-claude/structured-outputs;;OpenAI: structured outputs|https://developers.openai.com/api/docs/guides/structured-outputs;;Gemini API: structured output|https://aistudio.google.com/docs/structured-output;;Python: json module|https://docs.python.org/3/library/json.html
-related: prompts, system-prompts, agents, prompt-injection
+related: prompts, system-prompts, system-vs-user-prompt, ai-regex, agents, prompt-injection
 level: 中級
 value: Pythonが標準では受け入れてしまう入力を拒否する、テスト済みの標準ライブラリ製の検証コードと再試行ループ、そして症状から対処を引ける表。
 format: troubleshooting

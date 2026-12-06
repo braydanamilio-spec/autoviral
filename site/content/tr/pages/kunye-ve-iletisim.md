@@ -38,7 +38,7 @@ Bu platformlar üçüncü taraflarca işletilir ve kendi koşulları ile gizlili
 ## 5. Kısaca editoryal politika
 
 - **Amaç:** yapay zeka araçlarını yeni başlayanlara ve uygulayıcılara açık adımlarla anlatıyoruz.
-- **Süreç:** içerik yapay zeka desteğiyle taslak hâline getirilir ve yayımlanmadan önce bir kişi tarafından gözden geçirilir ([Yapay Zeka İçerik Açıklaması](@page:ai)'na bakın).
+- **Süreç:** içerik yapay zeka desteğiyle taslak hâline getirilir ve yayımlanmadan önce ikinci bir yapay zeka ve otomatik testlerle kontrol edilir; bir kişi raporları okur ve düzeltmeleri yapar ([Yapay Zeka İçerik Açıklaması](@page:ai)'na bakın).
 - **Bağımsızlık:** puanlama satmıyoruz. Her ticari ilişki açıklanır ([Ortaklık ve Kazanç Açıklaması](@page:affiliate)'na bakın).
 - **Doğruluk:** yazarken özellikleri ve sınırları doğruluyoruz, ancak araçlar değişir; [Sorumluluk Reddi](@page:disclaimer)'ne bakın.
 - **Tavsiye yok:** yatırım, tıp, hukuk veya güvenlik tavsiyesi vermiyoruz.

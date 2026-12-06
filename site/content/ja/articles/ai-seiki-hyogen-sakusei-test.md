@@ -11,7 +11,7 @@ flow: 形式を説明する>例を並べる>パターンを頼む>テストを�
 glance: 頼み方=一致する例としない例|確認方法=re.fullmatch|注意点=遅いバックトラック
 anchors: AI 正規表現 作成|正規表現 生成AI|正規表現 テスト|プロンプトから正規表現
 sources: Python docs: re module|https://docs.python.org/3/library/re.html;;OWASP: Regular expression Denial of Service|https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS;;Claude: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: prompts, prompt-engineering-guide, llm-eval, hallucination
+related: prompts, prompt-engineering-guide, vibe-coding-checklist, llm-eval, hallucination
 level: 初心者
 value: もっともらしい正規表現が、除外すべき2つの入力を受け入れてしまう様子を示す実行可能な標準ライブラリのハーネスと、暴走するパターンを捕まえるタイムアウトテスト。
 format: mini-project

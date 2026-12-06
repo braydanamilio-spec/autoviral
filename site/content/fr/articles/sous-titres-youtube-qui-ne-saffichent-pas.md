@@ -11,7 +11,7 @@ flow: Trouver le bouton CC>Choisir la langue>Tester une autre vidéo>Vérifier S
 glance: Pas de bouton CC=en général la vidéo n'a pas de sous-titres|Solution spectateur=langue et réglages|Solution auteur=page Subtitles dans Studio
 anchors: sous-titres YouTube qui ne s'affichent pas|les sous-titres YouTube ne marchent pas|bouton CC absent sur YouTube|sous-titres automatiques qui n'apparaissent pas
 sources: YouTube Help: use automatic captioning|https://support.google.com/youtube/answer/6373554;;YouTube Help: manage caption settings|https://support.google.com/youtube/answer/100078;;YouTube Help: captions on TV and game consoles|https://support.google.com/youtube/answer/15921047;;YouTube Help: add subtitles and captions|https://support.google.com/youtube/answer/2734796;;YouTube Help: edit or remove captions|https://support.google.com/youtube/answer/2734705;;YouTube Help: supported subtitle files|https://support.google.com/youtube/answer/2734698
-related: srt-subtitles, ai-for-youtube-creators, transcribe-audio, denoise-audio
+related: srt-subtitles, ai-for-youtube-creators, schedule-scripts, transcribe-audio, denoise-audio
 level: Débutant
 value: Un diagnostic séparé pour les spectateurs et les auteurs, qui part de ce que fait le bouton CC, avec des vérifications propres au téléphone, à l'ordinateur, à la télé et à YouTube Studio.
 format: decision-tree

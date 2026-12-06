@@ -12,7 +12,7 @@ flow: Fakten sammeln>Stellenanzeige einfügen>Umformulieren>Fakten prüfen>Forma
 glance: Zeitaufwand=etwa ein Abend|Kosten=Gratistarife reichen|Risiko=erfundene Fähigkeiten und Daten
 anchors: KI-Lebenslauf-Generator|Lebenslauf mit KI schreiben|Lebenslauf mit KI überarbeiten|KI-Bewerbungstools|ATS-freundlicher Lebenslauf
 sources: Responsible AI in Recruitment (UK Government)|https://www.gov.uk/government/publications/responsible-ai-in-recruitment-guide/responsible-ai-in-recruitment;;ICO: automated decision-making and profiling for recruitment|https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/recruitment-and-selection/automated-decision-making-and-profiling-for-recruitment-and-selection;;Santa Clara University Career Center: common ATS formatting mistakes|https://www.scu.edu/careercenter/toolkit/job-scan-common-ats-resume-formatting-mistakes/;;Anthropic prompting documentation|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: prompts, hallucination, prompt-engineering-guide, best-free-ai-tools
+related: prompts, hallucination, ai-interview-practice, prompt-engineering-guide, best-free-ai-tools
 level: Einsteiger
 verified: 2026-12-02
 value: Ein Prüfablauf für alle Angaben in KI-bearbeiteten Lebensläufen (Belegliste, Platzhalter [ZAHL?], zweiter Prompt gegen unbelegte Aussagen) samt Entscheidungstabelle: anpassen oder bei einem Master-Lebenslauf bleiben.

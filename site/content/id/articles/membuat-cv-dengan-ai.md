@@ -12,7 +12,7 @@ flow: Kumpulkan fakta>Tempel lowongan>Tulis ulang>Cek fakta>Format dan ekspor
 glance: Waktu=Sekitar satu malam|Biaya=Paket gratis sudah cukup|Risiko=Keterampilan dan tanggal karangan
 anchors: AI pembuat CV|penulis CV AI|tulis ulang CV dengan AI|alat resume AI|CV ramah ATS
 sources: Responsible AI in Recruitment (UK Government)|https://www.gov.uk/government/publications/responsible-ai-in-recruitment-guide/responsible-ai-in-recruitment;;ICO: automated decision-making and profiling for recruitment|https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/recruitment-and-selection/automated-decision-making-and-profiling-for-recruitment-and-selection;;Santa Clara University Career Center: common ATS formatting mistakes|https://www.scu.edu/careercenter/toolkit/job-scan-common-ats-resume-formatting-mistakes/;;Anthropic prompting documentation|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: prompts, hallucination, prompt-engineering-guide, best-free-ai-tools
+related: prompts, hallucination, ai-interview-practice, prompt-engineering-guide, best-free-ai-tools
 level: Pemula
 verified: 2026-12-02
 value: Alur audit klaim untuk CV yang disunting AI (buku bukti, placeholder [NUMBER?], prompt putaran kedua untuk klaim tanpa dukungan) plus tabel keputusan antara menyesuaikan CV atau mempertahankan satu CV induk.

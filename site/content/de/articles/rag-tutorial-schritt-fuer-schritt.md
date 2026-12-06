@@ -14,7 +14,7 @@ anchors: RAG Tutorial|RAG Schritt für Schritt|RAG selbst bauen|Chunking|Eigene 
 sources: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (arXiv)|https://arxiv.org/abs/2005.11401;;Introducing Contextual Retrieval (Anthropic)|https://www.anthropic.com/news/contextual-retrieval;;Building effective agents (Anthropic)|https://www.anthropic.com/engineering/building-effective-agents;;Prompt engineering (OpenAI)|https://developers.openai.com/api/docs/guides/prompt-engineering
 code_test: run
 code_data: handbuch.md
-related: rag, context, hallucination, prompts
+related: rag, context, embeddings, hallucination, prompts
 level: Fortgeschrittene Einsteiger
 verified: 2026-12-02
 value: A tested, dependency-free Python snippet for heading-based chunking with title prefixes and a hit-rate check for retrieval, plus a decision guide for full-prompt vs RAG vs hybrid search with honestly attributed vendor numbers.

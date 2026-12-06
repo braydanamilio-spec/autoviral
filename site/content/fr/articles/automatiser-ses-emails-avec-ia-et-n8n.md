@@ -12,7 +12,7 @@ flow: Déclencheur à l'arrivée d'un e-mail>Classer>Rédiger un brouillon>Valid
 glance: Idéal pour=Boîtes de réception partagées|Règle centrale=Un humain valide chaque réponse|Outil=n8n avec un modèle d'IA
 anchors: automatiser ses e-mails avec l'IA|automatiser les e-mails avec n8n|automatisation des e-mails par IA|workflow e-mail n8n
 sources: Documentation du nœud Gmail de n8n|https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/;;Validation humaine des appels d'outils IA (documentation n8n)|https://docs.n8n.io/advanced-ai/human-in-the-loop-tools;;Construire des agents efficaces (Anthropic)|https://www.anthropic.com/research/building-effective-agents;;Cadre de gestion des risques de l'IA du NIST|https://www.nist.gov/itl/ai-risk-management-framework
-related: automation, safety, n8n-tutorial-beginners, n8n-vs-zapier-make
+related: automation, safety, n8n-docker, n8n-tutorial-beginners, n8n-vs-zapier-make
 level: Intermédiaire
 verified: 2026-12-02
 format: troubleshooting

@@ -12,7 +12,7 @@ flow: Choisir la tâche>Remplir le modèle>Lancer>Vérifier>Améliorer le modèl
 glance: Structure=rôle, contexte, tâche, format, exemple|Gain=un modèle réutilisable par tâche récurrente|Réflexe=vérifier faits et chiffres avant d'envoyer
 anchors: prompts ChatGPT pour le travail|modèles de prompts|prompts pour le travail|exemples de prompts|modèle de prompt
 sources: OpenAI : guide de prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic : bonnes pratiques de prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;CNIL : déployer une IA générative|https://cnil.fr/fr/comment-deployer-une-ia-generative-la-cnil-apporte-de-premieres-precisions
-related: prompts, hallucination, context, safety
+related: prompts, hallucination, ai-presentations, context, safety
 level: Débutant
 format: catalog
 opening: question

@@ -11,7 +11,7 @@ flow: ライセンスを読む>入力を確認する>似た声や旋律を聴き
 glance: 2つの問い=使ってよいか、権利を持つか|最初に確認=生成した日のプラン規約|残すもの=曲ごとの日付入り記録
 anchors: AI音楽 著作権|AIで作った曲 公開できる|AI楽曲 商用利用|AI音楽 開示
 sources: U.S. Copyright Office: AI report Part 2 announcement|https://www.copyright.gov/newsnet/2025/1060.html;;Government News (Vietnam): conditions for protecting AI-assisted works|https://baochinhphu.vn/dieu-kien-de-tac-pham-do-ai-ho-tro-tao-ra-duoc-phap-luat-bao-ho-quyen-tac-gia-102260415163902936.htm;;Suno Terms of Service|https://suno.com/terms;;ElevenLabs Eleven Music terms|https://elevenlabs.io/music-terms;;YouTube Help: disclosing altered or synthetic content|https://support.google.com/youtube/answer/14328491;;YouTube Help: Content ID claims|https://support.google.com/youtube/answer/6013276
-related: ai-for-youtube-creators, free-ai-video-tools, free-ai-image-generators, voice-clone-scams
+related: ai-for-youtube-creators, free-ai-video-tools, ai-interview-practice, free-ai-image-generators, voice-clone-scams
 level: 初心者
 value: 公式の規約と政府のページをもとに、ライセンスの問題と著作権の問題を分けた公開前チェックリストと、曲ごとの記録テンプレート。
 format: checklist

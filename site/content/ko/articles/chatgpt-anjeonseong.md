@@ -12,7 +12,7 @@ flow: 메시지 보내기>계정에 저장>학습에 쓰일 수 있음>제어와
 glance: 짧은 답=습관만 갖추면 충분히 안전|가장 큰 위험=내가 붙여넣는 내용|최선의 제어=데이터 제어와 임시 채팅
 anchors: ChatGPT 안전한가|ChatGPT 안전성|ChatGPT 안전하게 사용|ChatGPT 개인정보|ChatGPT 데이터 제어
 sources: OpenAI 도움말: Data Controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;OpenAI: 모델 성능 개선에 데이터가 쓰이는 방식|https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/;;OpenAI 도움말: Temporary Chat FAQ|https://help.openai.com/en/articles/8914046-temporary-chat-faq;;Walters·Wilder, Scientific Reports: ChatGPT 인용의 날조와 오류|https://www.nature.com/articles/s41598-023-41032-5
-related: safety, hallucination, prompts, best-free-ai-tools
+related: safety, hallucination, ai-writing-detectors, prompts, best-free-ai-tools
 level: 초급
 verified: 2026-12-02
 value: ChatGPT의 구체적인 설정에 대응시킨 데이터 민감도 판단표(임시 채팅 30일 보관 주의 사항 포함)와 붙여넣기 전에 돌리는 작은 오프라인 가림 스크립트.

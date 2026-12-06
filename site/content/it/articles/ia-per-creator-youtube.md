@@ -12,7 +12,7 @@ flow: Idea grezza>Scaletta>Bozza del copione>Idee per titoli e miniature>Checkli
 glance: Ideale per=Canali piccoli e individuali|Usa l'IA per=Bozze e checklist|Resta umano=Voce, fatti, montaggio finale
 anchors: IA per YouTuber|IA per YouTube|copione YouTube con IA|flusso di lavoro YouTube con IA
 sources: Dichiarare l'uso di contenuti alterati o sintetici (Guida di YouTube)|https://support.google.com/youtube/answer/14328491;;Come aiutiamo i creator a dichiarare contenuti alterati o sintetici (Blog di YouTube)|https://blog.youtube/news-and-events/disclosing-ai-generated-content;;Capire le informazioni «How this content was made» (Guida di YouTube)|https://support.google.com/youtube/answer/15447836;;Guida di Gemini Apps|https://support.google.com/gemini/answer/13275745
-related: prompts, safety, best-free-ai-tools, prompt-engineering-guide
+related: prompts, safety, youtube-subtitles-fix, best-free-ai-tools, prompt-engineering-guide
 level: Principiante
 verified: 2026-12-02
 format: mistakes

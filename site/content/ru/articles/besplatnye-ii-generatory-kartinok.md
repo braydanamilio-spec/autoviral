@@ -12,7 +12,7 @@ flow: Определить назначение>Написать промпт>С
 glance: Цель=Пригодные картинки без затрат|Главный подвох=Квоты, водяные знаки, условия лицензии|Ключевая привычка=Читать условия до публикации
 anchors: бесплатный ИИ-генератор изображений|бесплатные генераторы картинок ИИ|создать картинку нейросетью бесплатно|генератор ИИ-арта
 sources: U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;Coalition for Content Provenance and Authenticity (C2PA)|https://c2pa.org/;;YouTube Help: Disclosing use of altered or synthetic content|https://support.google.com/youtube/answer/14328491;;Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
-related: prompts, safety, free-workflow, hallucination
+related: prompts, safety, text-to-speech, free-workflow, hallucination
 level: Начинающий
 verified: 2026-12-02
 value: Готовый журнал происхождения ИИ-изображений для копирования и таблица, помогающая решить, когда генерировать, брать стоковое фото или делать оригинал, с проверкой лицензии по вашему тарифу.

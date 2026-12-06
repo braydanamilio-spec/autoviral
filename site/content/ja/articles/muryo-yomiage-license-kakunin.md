@@ -11,7 +11,7 @@ flow: 用途を決める>方法を選ぶ>規約を読む>一段落で試す>記�
 glance: 聞くだけ=端末の音声|公開する=先にライセンスを読む|無料の意味=自由に再利用できるとは限らない
 anchors: 無料の読み上げソフト|音声合成のライセンス|動画用の無料AI音声|テキストを音声に変換
 sources: Apple: macOS Tahoe software license agreement|https://www.apple.com/legal/sla/docs/macOSTahoe.pdf;;ElevenLabs: can I publish the content I generate|https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform;;Google: Gemini API Additional Terms of Service|https://aistudio.google.com/docs/terms;;Piper: open-source speech engine|https://github.com/OHF-Voice/piper1-gpl;;Piper: voices and model cards|https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/VOICES.md;;Piper: command-line guide|https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/CLI.md;;MDN: SpeechSynthesis|https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis
-related: transcribe-audio, audio-loudness, ai-for-youtube-creators, voice-clone-scams
+related: transcribe-audio, audio-loudness, sharpen-photo, ai-for-youtube-creators, voice-clone-scams
 level: 初心者
 value: 聞くことと公開することを分け、4つの無料の方法をファイルが得られるかで比較し、音声の再利用に関する公式規約の記述を引用します。
 format: decision-tree

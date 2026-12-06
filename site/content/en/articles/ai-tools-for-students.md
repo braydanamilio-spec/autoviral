@@ -12,7 +12,7 @@ flow: Plan the week>Summarise your notes>Quiz yourself>Check against sources>Rev
 glance: Best use=Explain, quiz, organise|Never=Outsource your thinking|Check=School AI rules
 anchors: AI tools for students|AI for studying|study with AI|AI study tools|AI for exam preparation
 sources: UNESCO guidance on generative AI in education|https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research;;NotebookLM Help|https://support.google.com/notebooklm/answer/16164461;;OpenAI prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;Claude pricing page|https://claude.com/pricing
-related: hallucination, prompts, safety, best-free-ai-tools
+related: hallucination, prompts, ai-flashcards, safety, best-free-ai-tools
 level: Beginner
 value: A green/amber/red decision table, an AI-use log with disclosure line, and study-habit failure modes that keep AI from doing the thinking.
 verified: 2026-12-02

@@ -10,7 +10,7 @@ flow: Décris le format>Liste des exemples>Demande un motif>Lance les tests>Chro
 glance: Demander avec=des exemples à accepter et rejeter|Vérifier avec=re.fullmatch|Surveiller=le retour arrière lent
 anchors: écrire une regex avec l'IA|générateur de regex IA|tester une regex|regex à partir d'un prompt
 sources: Documentation Python : module re|https://docs.python.org/3/library/re.html;;OWASP : déni de service par expression régulière|https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS;;Claude : bonnes pratiques de prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: prompts, prompt-engineering-guide, llm-eval, hallucination
+related: prompts, prompt-engineering-guide, vibe-coding-checklist, llm-eval, hallucination
 level: Débutant
 value: Un banc de test exécutable, en bibliothèque standard, montrant une regex plausible qui accepte deux entrées qu'elle devrait rejeter, plus un test avec limite de temps qui attrape un motif emballé.
 format: mini-project

@@ -10,7 +10,7 @@ flow: अपने नोट्स चुनें>उद्धरण वाल�
 glance: हर कार्ड को चाहिए=आपके नोट्स का एक उद्धरण|फ़ॉर्मैट=tab से अलग टेक्स्ट|प्लान=दोहराव फैलाएँ, फिर याद करें
 anchors: AI से फ़्लैशकार्ड बनाएँ|AI फ़्लैशकार्ड मेकर|AI से स्टडी प्लान|नोट्स से Anki कार्ड
 sources: Anki Manual: importing text files|https://docs.ankiweb.net/importing/text-files.html;;Anki Manual: background|https://docs.ankiweb.net/background.html;;Dunlosky: Strengthening the Student Toolbox (American Educator)|https://www.aft.org/ae/fall2013/dunlosky;;Gemini Notebook Help: flashcards and quizzes|https://support.google.com/gemininotebook/answer/16958963?hl=en
-related: ai-tools-for-students, notebooklm-guide, hallucination, ai-summarize-documents
+related: ai-tools-for-students, notebooklm-guide, ai-essay-rules, ai-music-rights, hallucination, ai-summarize-documents
 level: शुरुआती
 value: चलाने योग्य script जो नोट्स में आधार न रखने वाले AI कार्ड खारिज करती है, Anki टेक्स्ट फ़ाइल निर्यात करती है और परीक्षा से पहले दोहराव के दौर बैठाती है।
 format: checklist

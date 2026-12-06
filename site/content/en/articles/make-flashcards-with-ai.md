@@ -11,7 +11,7 @@ flow: Pick your notes>Ask for cards with quotes>Check each card>Import>Schedule 
 glance: Every card needs=a quote from your notes|Format=tab-separated text|Plan=spread reviews, then recall
 anchors: make flashcards with AI|AI flashcard maker|study plan with AI|notes to Anki cards
 sources: Anki Manual: importing text files|https://docs.ankiweb.net/importing/text-files.html;;Anki Manual: background|https://docs.ankiweb.net/background.html;;Dunlosky: Strengthening the Student Toolbox (American Educator)|https://www.aft.org/ae/fall2013/dunlosky;;Gemini Notebook Help: flashcards and quizzes|https://support.google.com/gemininotebook/answer/16958963?hl=en
-related: ai-tools-for-students, notebooklm-guide, hallucination, ai-summarize-documents
+related: ai-tools-for-students, notebooklm-guide, ai-essay-rules, ai-music-rights, hallucination, ai-summarize-documents
 level: Beginner
 value: A runnable script that rejects AI cards with no support in your notes, exports an Anki text file and fits review rounds before an exam date.
 format: checklist

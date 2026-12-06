@@ -12,7 +12,7 @@ flow: 파일 준비>구조 요청>인용문 요구>표본 확인>보고서 작�
 glance: 잘 맞는 용도=긴 보고서와 논문|핵심 규칙=인용하게 하고 검증|주의=빠지거나 지어낸 세부 사항
 anchors: AI PDF 요약|AI로 PDF 요약하기|AI 문서 요약|긴 보고서 AI 요약
 sources: File upload limits in Gemini Apps|https://support.google.com/gemini/answer/14903178;;Learn about Gemini Notebook (formerly NotebookLM)|https://support.google.com/notebooklm/answer/16164461;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745
-related: context, hallucination, notebooklm-guide, ai-for-research-papers
+related: context, hallucination, ai-email-writer, notebooklm-guide, ai-for-research-papers
 level: 초급
 verified: 2026-12-02
 value: 인용하게 한 뒤 검증하는 요약 프롬프트, AI의 모든 인용문을 PDF 본문과 기계적으로 대조하는 작은 스크립트, 가정을 밝힌 검증 시간 추정.

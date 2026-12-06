@@ -12,7 +12,7 @@ flow: Einwilligung einholen>Transkript erfassen>Mit Vorlage zusammenfassen>Detai
 glance: Ergebnis=Entscheidungen, Zuständige, Fristen|Wichtigster Schritt=Zuerst um Einwilligung bitten|Immer=Vor dem Versenden prüfen
 anchors: KI-Meeting-Protokoll|KI-Notizen im Meeting|Besprechungszusammenfassung|KI-Zusammenfassung von Meetings|automatisches Protokoll
 sources: Google-Meet-Hilfe: Notizen mit Gemini|https://support.google.com/meet/answer/14754931;;OpenAI-Leitfaden zum Prompt Engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Best Practices zum Prompting von Anthropic|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: safety, prompts, best-free-ai-tools, ai-tools-for-students
+related: safety, prompts, prompt-templates-for-work, best-free-ai-tools, ai-tools-for-students
 level: Einsteiger
 value: Eine JSON-Notizvorlage, die für jede Entscheidung und Aufgabe ein Belegzitat verlangt, damit Zusammenfassungen prüfbar werden und in Aufgabentools fließen können.
 format: teardown

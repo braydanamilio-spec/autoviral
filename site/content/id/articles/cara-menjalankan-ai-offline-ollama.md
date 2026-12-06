@@ -10,7 +10,7 @@ flow: Pasang Ollama>Tarik model>Matikan cloud>Putus jaringan dan uji>Panggil API
 glance: Alamat lokal=127.0.0.1:11434|Butuh internet=untuk mengunduh|Cek memori=ollama ps
 anchors: menjalankan AI offline|local LLM|Ollama|menjalankan model AI di komputer
 sources: Ollama quickstart|https://docs.ollama.com/quickstart;;Ollama FAQ|https://docs.ollama.com/faq;;Ollama CLI reference|https://docs.ollama.com/cli;;Ollama API: generate|https://docs.ollama.com/api/generate;;Ollama API: list models|https://docs.ollama.com/api/tags;;Ollama API: authentication|https://docs.ollama.com/api/authentication;;Ollama: context length|https://docs.ollama.com/context-length;;Ollama on GitHub|https://github.com/ollama/ollama
-related: llm-explained, choosing-an-ai-model, context, safety
+related: llm-explained, choosing-an-ai-model, ai-glossary, context, safety
 level: Pemula
 value: Klien Python stdlib yang menolak model jarak jauh dan mengukur kecepatan, plus perkiraan memori dan uji pembuktian offline.
 format: mini-project

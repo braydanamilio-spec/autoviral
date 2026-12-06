@@ -10,7 +10,7 @@ flow: กำหนดสคีมา>ใช้ structured output>ตรวจ st
 glance: ตัวเลือกดีที่สุด=สคีมาที่ API บังคับ|ยังต้องมี=การตรวจในโค้ดของคุณ|จับตา=การปฏิเสธและคำตอบถูกตัด
 anchors: LLM structured output|ดึง JSON จาก LLM|JSON schema LLM|ให้ AI ตอบเป็น JSON
 sources: Claude: structured outputs|https://platform.claude.com/docs/en/build-with-claude/structured-outputs;;OpenAI: structured outputs|https://developers.openai.com/api/docs/guides/structured-outputs;;Gemini API: structured output|https://aistudio.google.com/docs/structured-output;;Python: json module|https://docs.python.org/3/library/json.html
-related: prompts, system-prompts, agents, prompt-injection
+related: prompts, system-prompts, system-vs-user-prompt, ai-regex, agents, prompt-injection
 level: ระดับกลาง
 value: ตัวตรวจจาก stdlib และลูปลองใหม่ที่ทดสอบแล้ว ซึ่งปฏิเสธอินพุตที่ Python ยอมรับโดยค่าเริ่มต้น พร้อมตารางอาการและวิธีแก้
 format: troubleshooting

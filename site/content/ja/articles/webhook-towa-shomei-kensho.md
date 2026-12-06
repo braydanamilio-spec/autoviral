@@ -10,7 +10,7 @@ flow: イベントが起きる>送信側が本文に署名>生のバイト列を
 glance: 最初に検証=解析や処理の前に|比較に使う=hmac.compare_digest|あわせて対処=リプレイと重複
 anchors: Webhookとは|Webhook署名の検証|Python Webhook HMAC|Webhookのリプレイ攻撃
 sources: GitHub: validating webhook deliveries|https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries;;GitHub: best practices for webhooks|https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks;;Stripe: receive events in your webhook endpoint|https://docs.stripe.com/webhooks;;Python: hmac module|https://docs.python.org/3/library/hmac.html;;Python: http.server module|https://docs.python.org/3/library/http.server.html
-related: api-key-safety, automation, rate-limit-429, prompt-injection
+related: api-key-safety, automation, n8n-pricing-api-community, rate-limit-429, prompt-injection
 level: 中級者
 value: GitHubが公開するテストベクトルを確認し、改ざん、リプレイ、重複、不正なヘッダー、鍵の切り替えをオフラインで試す、テスト済みの標準ライブラリ製受信処理。
 format: mini-project

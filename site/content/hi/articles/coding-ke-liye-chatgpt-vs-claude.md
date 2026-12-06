@@ -12,7 +12,7 @@ flow: बग समझाएँ>दोनों को एक जैसा स�
 glance: फ़ैसला=कोई सार्वभौमिक विजेता नहीं|सबसे अच्छी जाँच=आपका अपना कोड|हमेशा=टेस्ट चलाएँ
 anchors: कोडिंग के लिए ChatGPT vs Claude|ChatGPT vs Claude|AI कोडिंग असिस्टेंट|कोडिंग के लिए AI|कोडिंग सहायक
 sources: Claude Code overview|https://code.claude.com/docs/en/overview;;OpenAI Codex documentation|https://learn.chatgpt.com/docs;;ChatGPT pricing page|https://chatgpt.com/pricing;;Claude pricing page|https://claude.com/pricing
-related: compare, claude-code, agents, prompt-engineering-guide
+related: compare, claude-code, vibe-coding-checklist, agents, prompt-engineering-guide
 level: मध्यम
 value: हर असिस्टेंट के लिए अलग ब्रांच वाला दोहराने योग्य तरीक़ा, पहले से लिखा स्वीकृति टेस्ट और स्कोर शीट, ताकि फ़ैसला अंदाज़े पर न हो।
 format: story-case

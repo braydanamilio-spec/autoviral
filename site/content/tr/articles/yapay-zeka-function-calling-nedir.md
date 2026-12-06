@@ -10,7 +10,7 @@ flow: Araçları tanımlayın>Model çağrı ister>İsteği kontrol edin>Kodunuz
 glance: Kodu kim çalıştırır=uygulamanız|Çağrı ile sonuç arasındaki bağ=bir çağrı kimliği|Olmazsa olmaz=kontroller ve tur sınırı
 anchors: function calling nedir|LLM araç kullanımı|function calling nasıl çalışır|yapay zeka fonksiyon çağırma
 sources: Claude: tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: define tools|https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools;;Claude: handle tool calls|https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls;;OpenAI: function calling|https://developers.openai.com/api/docs/guides/function-calling;;Gemini API: function calling|https://aistudio.google.com/docs/function-calling
-related: agents, structured-output, mcp, prompt-injection
+related: agents, structured-output, mcp-config-errors, mcp, prompt-injection
 level: Orta düzey
 value: Paralel çağrıları, bilinmeyen araçları, başarısız sorguları ve reddedilen yazma işlemlerini ele alan, test edilmiş çevrimdışı bir araç döngüsü; ayrıca üç API'deki alan adlarının haritası.
 format: explainer-deep

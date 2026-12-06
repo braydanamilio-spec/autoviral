@@ -11,7 +11,7 @@ flow: อ่านสัญญาอนุญาต>ตรวจสิ่งท�
 glance: สองคำถาม=ใช้ได้ไหม และเป็นเจ้าของไหม|ตรวจก่อน=ข้อกำหนดของแพ็กเกจในวันที่สร้าง|เก็บ=บันทึกพร้อมวันที่ต่อหนึ่งเพลง
 anchors: ลิขสิทธิ์เพลง AI|เผยแพร่เพลงที่ AI สร้างได้ไหม|ใช้เพลง AI เชิงพาณิชย์|การเปิดเผยว่าเพลงสร้างด้วย AI
 sources: สำนักงานลิขสิทธิ์สหรัฐ: ประกาศรายงาน AI ส่วนที่ 2|https://www.copyright.gov/newsnet/2025/1060.html;;Government News (เวียดนาม): เงื่อนไขการคุ้มครองงานที่ AI ช่วยสร้าง|https://baochinhphu.vn/dieu-kien-de-tac-pham-do-ai-ho-tro-tao-ra-duoc-phap-luat-bao-ho-quyen-tac-gia-102260415163902936.htm;;ข้อกำหนดการให้บริการของ Suno|https://suno.com/terms;;ข้อกำหนด Eleven Music ของ ElevenLabs|https://elevenlabs.io/music-terms;;YouTube Help: การเปิดเผยเนื้อหาที่ดัดแปลงหรือสังเคราะห์|https://support.google.com/youtube/answer/14328491;;YouTube Help: การอ้างสิทธิ์ Content ID|https://support.google.com/youtube/answer/6013276
-related: ai-for-youtube-creators, free-ai-video-tools, free-ai-image-generators, voice-clone-scams
+related: ai-for-youtube-creators, free-ai-video-tools, ai-interview-practice, free-ai-image-generators, voice-clone-scams
 level: ผู้เริ่มต้น
 value: เช็กลิสต์ก่อนเผยแพร่และแม่แบบบันทึกรายเพลง ที่แยกคำถามเรื่องสัญญาอนุญาตออกจากคำถามเรื่องลิขสิทธิ์ อ้างอิงข้อกำหนดทางการและหน้าเว็บของรัฐ
 format: checklist

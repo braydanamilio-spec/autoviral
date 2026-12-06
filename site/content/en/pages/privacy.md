@@ -172,7 +172,7 @@ We do not carry out automated decision-making or profiling that produces legal o
 
 ## 16. Content created with AI
 
-Some of our content is drafted with AI assistance and reviewed by a person, and our video narration is AI-generated. This does not involve processing visitors' personal data. See our [AI Content Disclosure](/ai-content-disclosure/) for more.
+Some of our content is drafted with AI assistance and checked by AI and automated tests, and our video narration is AI-generated. This does not involve processing visitors' personal data. See our [AI Content Disclosure](/ai-content-disclosure/) for more.
 
 ## 17. Changes to this policy
 

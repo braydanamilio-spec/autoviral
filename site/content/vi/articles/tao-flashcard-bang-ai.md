@@ -11,7 +11,7 @@ flow: Chọn ghi chép>Xin thẻ kèm trích dẫn>Soát từng thẻ>Nhập và
 glance: Mỗi thẻ cần=trích dẫn từ ghi chép|Định dạng=văn bản ngăn bằng tab|Lịch=rải đều, tự nhớ lại
 anchors: tạo flashcard bằng AI|làm thẻ ghi nhớ bằng AI|lập kế hoạch ôn tập bằng AI|chuyển ghi chép thành thẻ Anki
 sources: Anki Manual: importing text files|https://docs.ankiweb.net/importing/text-files.html;;Anki Manual: background|https://docs.ankiweb.net/background.html;;Dunlosky: Strengthening the Student Toolbox (American Educator)|https://www.aft.org/ae/fall2013/dunlosky;;Gemini Notebook Help: flashcards and quizzes|https://support.google.com/gemininotebook/answer/16958963?hl=en
-related: ai-tools-for-students, notebooklm-guide, hallucination, ai-summarize-documents
+related: ai-tools-for-students, notebooklm-guide, ai-essay-rules, ai-music-rights, hallucination, ai-summarize-documents
 level: Người mới
 value: Tệp chạy được: loại thẻ AI không có chỗ dựa trong ghi chép, xuất tệp văn bản cho Anki và xếp các vòng ôn trước ngày thi.
 format: checklist

@@ -12,7 +12,7 @@ flow: आप संदेश भेजते हैं>आपके खाते
 glance: छोटा जवाब=आदतों के साथ काफ़ी सुरक्षित|सबसे बड़ा जोखिम=आप क्या पेस्ट करते हैं|सबसे अच्छा नियंत्रण=Data controls और Temporary Chat
 anchors: क्या ChatGPT सुरक्षित है|ChatGPT सुरक्षा|ChatGPT इस्तेमाल करना सुरक्षित है|ChatGPT निजता|ChatGPT डेटा नियंत्रण
 sources: OpenAI Help: Data controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;OpenAI: How your data is used to improve model performance|https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/;;OpenAI Help: Temporary Chat FAQ|https://help.openai.com/en/articles/8914046-temporary-chat-faq;;Walters and Wilder, Scientific Reports: fabrication and errors in ChatGPT citations|https://www.nature.com/articles/s41598-023-41032-5
-related: safety, hallucination, prompts, best-free-ai-tools
+related: safety, hallucination, ai-writing-detectors, prompts, best-free-ai-tools
 level: शुरुआती
 verified: 2026-12-02
 value: डेटा की संवेदनशीलता के हिसाब से निर्णय तालिका, ChatGPT के ख़ास नियंत्रणों से जोड़ी हुई (Temporary Chat की 30 दिन वाली शर्त के साथ), और पेस्ट करने से पहले चलाने के लिए एक छोटी ऑफ़लाइन redaction स्क्रिप्ट।

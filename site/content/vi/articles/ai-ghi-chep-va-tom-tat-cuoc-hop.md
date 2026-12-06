@@ -12,7 +12,7 @@ flow: Xin phép ghi âm>Ghi hoặc lấy bản chép lời>Tóm tắt có cấu 
 glance: Đầu ra=Quyết định, việc cần làm, người phụ trách|Điều kiện=Xin phép trước khi ghi|Rủi ro=Nhầm tên, thiếu ngữ cảnh
 anchors: AI ghi chép và tóm tắt cuộc họp|tóm tắt cuộc họp bằng AI|ghi chép cuộc họp|biên bản cuộc họp
 sources: Google Meet Help - "Take notes for me"|https://support.google.com/meet/answer/14754931?hl=en;;OpenAI - Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic - Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
-related: safety, prompts, best-free-ai-tools, prompt-engineering-guide
+related: safety, prompts, prompt-templates-for-work, best-free-ai-tools, prompt-engineering-guide
 level: Người mới
 verified: 2026-12-02
 value: A two-pass extract-then-challenge prompt that forces a verbatim quote for every decision and action item, plus a consent and redaction checklist.

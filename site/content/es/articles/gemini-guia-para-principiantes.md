@@ -12,7 +12,7 @@ flow: Inicia sesión>Prueba tareas diarias>Añade archivos>Crea un Gem>Revisa la
 glance: Ideal para=Escritura diaria y apps de Google|Necesitas=Una cuenta de Google|Cuidado con=Revisar datos y límites
 anchors: guía de Gemini para principiantes|cómo usar Gemini|Google Gemini para principiantes|Gemini para principiantes
 sources: Ayuda de las aplicaciones de Gemini|https://support.google.com/gemini/answer/13275745;;Usar Gems en las aplicaciones de Gemini|https://support.google.com/gemini/answer/15146780;;Límites de subida de archivos en Gemini|https://support.google.com/gemini/answer/14903178;;Marco de gestión de riesgos de IA del NIST|https://www.nist.gov/itl/ai-risk-management-framework
-related: compare, context, best-free-ai-tools, chatgpt-vs-claude-coding
+related: compare, context, markdown-for-ai, best-free-ai-tools, chatgpt-vs-claude-coding
 level: Principiante
 verified: 2026-12-02
 value: Un mapa en lenguaje claro de los límites de la cuenta gratuita de Gemini y del cambio de Gems a skills, un prompt para preguntar sobre archivos que puedes copiar y una rutina para comprobar cifras y citas antes de fiarte.

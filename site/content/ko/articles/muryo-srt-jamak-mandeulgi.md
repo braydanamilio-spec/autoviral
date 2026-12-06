@@ -11,7 +11,7 @@ flow: 받아쓰기>단어 고치기>줄 길이 고치기>타이밍 고치기>점
 glance: 비용=무료, 브라우저에서 실행|파일=일반 UTF-8 .srt|필수=모든 줄 직접 읽기
 anchors: SRT 자막 만들기|무료 SRT 생성기|자막 타이밍 수정|음성 인식 자막
 sources: YouTube Help: supported subtitle files|https://support.google.com/youtube/answer/2734698;;Netflix: Timed Text general requirements|https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements;;Netflix: English (USA) timed text style guide|https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide;;OpenAI Whisper model card|https://github.com/openai/whisper/blob/main/model-card.md;;MDN: WebVTT format|https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format;;YouTube Help: add subtitles|https://support.google.com/youtube/answer/2734796
-related: free-ai-video-tools, ai-for-youtube-creators, free-workflow, ai-meeting-notes
+related: free-ai-video-tools, ai-for-youtube-creators, youtube-subtitles-fix, free-workflow, ai-meeting-notes
 level: 초급
 value: 겹침과 읽기 어려운 자막을 찾고 타이밍을 옮기는, 테스트를 마친 표준 라이브러리 스크립트와 증상별 수리 표.
 format: troubleshooting-walkthrough

@@ -11,7 +11,7 @@ flow: Pilih pembingkaian>Potong klip>Bingkai ulang>Tambah takarir>Tonton di pons
 glance: Biaya=gratis|Keluaran umum=1080 x 1920|Konsekuensi=crop menyisakan sekitar sepertiga lebar
 anchors: video horizontal ke vertikal|16:9 ke 9:16|membuat Shorts dari video panjang|ffmpeg crop 9:16
 sources: YouTube Help: three-minute Shorts|https://support.google.com/youtube/answer/15424877;;YouTube Help: get started with Shorts|https://support.google.com/youtube/answer/10059070;;TikTok Ads: auction in-feed ad specifications|https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads;;Instagram Platform: IG User Media (Reels specifications)|https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media;;FFmpeg filters: crop, scale, pad, overlay, boxblur|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, audio-loudness
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, srt-subtitles, audio-loudness
 level: Pemula
 value: Tabel keputusan untuk crop, blur, atau tata letak, perintah FFmpeg yang sudah diuji, dan skrip stdlib yang menghitung jendela crop serta berapa banyak gambar yang hilang.
 format: decision-tree

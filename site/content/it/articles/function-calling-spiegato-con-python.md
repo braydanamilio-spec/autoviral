@@ -10,7 +10,7 @@ flow: Descrivi i tool>Il modello chiede una chiamata>Controlla la richiesta>Eseg
 glance: Chi esegue il codice=la tua applicazione|Legame tra chiamata e risultato=un id di chiamata|Indispensabili=controlli e un limite di turni
 anchors: function calling spiegato|tool use LLM|come funziona il function calling|IA che chiama una funzione
 sources: Claude: tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: define tools|https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools;;Claude: handle tool calls|https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls;;OpenAI: function calling|https://developers.openai.com/api/docs/guides/function-calling;;Gemini API: function calling|https://aistudio.google.com/docs/function-calling
-related: agents, structured-output, mcp, prompt-injection
+related: agents, structured-output, mcp-config-errors, mcp, prompt-injection
 level: Intermedio
 value: Un ciclo di tool offline testato che gestisce chiamate parallele, tool sconosciuti, ricerche fallite e azioni di scrittura rifiutate, più una mappa dei nomi dei campi in tre API.
 format: explainer-deep

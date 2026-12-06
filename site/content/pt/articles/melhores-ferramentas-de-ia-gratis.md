@@ -12,7 +12,7 @@ flow: Escolher a tarefa>Testar o plano grátis>Encadear ferramentas>Revisar>Entr
 glance: Custo=R$ 0 se você respeitar os limites|Foco=escolher pelo que a ferramenta faz bem|Cuidado=planos grátis mudam e têm limites
 anchors: melhores ferramentas de IA grátis|ferramentas de IA grátis|IA grátis|planos gratuitos de IA
 sources: Perguntas frequentes do plano gratuito do ChatGPT|https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq;;Preços do Claude|https://claude.com/pricing;;Gemini no Google Sheets (ajuda do Google)|https://support.google.com/docs/answer/14356410;;NotebookLM|https://notebooklm.google/
-related: free-workflow, compare, safety, prompts
+related: free-workflow, compare, ai-learning-roadmap, safety, prompts
 level: Iniciante
 value: A break-even formula with stated assumptions for when free tiers stop being enough, a copy-paste tool card that records limits, data rules and fallbacks, and a list of the failure modes that break a free-only week.
 verified: 2026-12-02

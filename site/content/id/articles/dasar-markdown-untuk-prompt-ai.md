@@ -11,7 +11,7 @@ glance: Heading=spasi setelah #|Kode tempelan=bungkus fence|Simbol mentah=penamp
 anchors: markdown untuk prompt|dasar markdown|markdown di jawaban ChatGPT|code fence
 sources: CommonMark specification 0.31.2|https://spec.commonmark.org/0.31.2/;;GitHub Flavored Markdown specification|https://github.github.com/gfm/;;GitHub Docs: basic writing and formatting syntax|https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax;;Anthropic: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI: prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering
 resource: prompts
-related: prompts, system-prompts, structured-output, prompt-injection
+related: prompts, system-prompts, ai-for-small-business, ai-email-writer, structured-output, prompt-injection
 level: Pemula
 value: Bedah tanda demi tanda yang dikaitkan dengan menulis prompt dan membaca balasan AI, dengan linter offline untuk tiga kesalahan yang tak bersuara.
 format: teardown

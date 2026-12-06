@@ -12,7 +12,7 @@ flow: Спланировать неделю>Сжать конспекты>Про
 glance: Лучшее применение=Объяснять, спрашивать, упорядочивать|Никогда=Не отдавать мышление на аутсорс|Проверить=Правила вуза об ИИ
 anchors: ИИ для студентов|ИИ для учёбы|учиться с ИИ|ИИ-инструменты для учёбы|ИИ для подготовки к экзаменам
 sources: Руководство ЮНЕСКО о генеративном ИИ в образовании|https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research;;Справка NotebookLM|https://support.google.com/notebooklm/answer/16164461;;Руководство OpenAI по промпт-инжинирингу|https://developers.openai.com/api/docs/guides/prompt-engineering;;Страница тарифов Claude|https://claude.com/pricing
-related: hallucination, prompts, safety, best-free-ai-tools
+related: hallucination, prompts, ai-flashcards, safety, best-free-ai-tools
 level: Начинающий
 value: Таблица решений «зелёный, жёлтый, красный», журнал использования ИИ с фразой о раскрытии и разбор учебных привычек, из-за которых ИИ начинает думать за вас.
 verified: 2026-12-02

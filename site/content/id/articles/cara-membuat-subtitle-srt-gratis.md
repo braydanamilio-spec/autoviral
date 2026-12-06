@@ -11,7 +11,7 @@ flow: Transkripsi>Perbaiki kata>Perbaiki panjang baris>Perbaiki waktu>Periksa>Un
 glance: Biaya=gratis, berjalan di browser|Berkas=.srt UTF-8 polos|Wajib=baca sendiri setiap baris
 anchors: cara membuat subtitle SRT|pembuat SRT gratis|memperbaiki waktu subtitle|subtitle dari suara
 sources: YouTube Help: supported subtitle files|https://support.google.com/youtube/answer/2734698;;Netflix: Timed Text general requirements|https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements;;Netflix: English (USA) timed text style guide|https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide;;OpenAI Whisper model card|https://github.com/openai/whisper/blob/main/model-card.md;;MDN: WebVTT format|https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format;;YouTube Help: add subtitles|https://support.google.com/youtube/answer/2734796
-related: free-ai-video-tools, ai-for-youtube-creators, free-workflow, ai-meeting-notes
+related: free-ai-video-tools, ai-for-youtube-creators, youtube-subtitles-fix, free-workflow, ai-meeting-notes
 level: Pemula
 value: Skrip pustaka standar yang sudah diuji untuk menemukan cue yang tumpang tindih dan sulit dibaca serta menggeser waktu, ditambah tabel perbaikan per gejala.
 format: troubleshooting-walkthrough

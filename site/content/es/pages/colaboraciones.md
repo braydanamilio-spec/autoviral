@@ -36,7 +36,7 @@ Nuestra audiencia son personas que aprenden a usar herramientas de IA: estudiant
 2. **Independencia.** Los socios no aprueban nuestras conclusiones. Podemos señalar limitaciones.
 3. **Precisión.** Probamos lo que recomendamos y no inventamos afirmaciones, cifras ni testimonios.
 4. **Encaje.** Preferimos herramientas útiles para quien aprende, con plan gratuito o prueba siempre que sea posible.
-5. **Honestidad sobre la IA.** La narración de nuestros vídeos se genera con IA y una persona revisa el contenido antes de publicarlo.
+5. **Honestidad sobre la IA.** La narración de nuestros vídeos se genera con IA y el contenido lo comprueban la IA y pruebas automatizadas antes de publicarse, y una persona se ocupa de las correcciones.
 
 ## Cómo empezar
 

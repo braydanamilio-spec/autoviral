@@ -12,7 +12,7 @@ flow: 用途を決める>プロンプトを書く>候補を生成>修正して�
 glance: 目標=費用ゼロで使える画像|主な落とし穴=利用枠、透かし、利用条件|重要な習慣=公開前に規約を読む
 anchors: 無料 AI画像生成|無料のAI画像生成ツール|AI画像生成 無料|AIアート生成
 sources: U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;Coalition for Content Provenance and Authenticity (C2PA)|https://c2pa.org/;;YouTube Help: Disclosing use of altered or synthetic content|https://support.google.com/youtube/answer/14328491;;Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
-related: prompts, safety, free-workflow, hallucination
+related: prompts, safety, text-to-speech, free-workflow, hallucination
 level: 初心者
 verified: 2026-12-02
 value: コピーして使えるAI画像の来歴ログと、生成、ストック利用、自作のどれを選ぶかの判断表。使ったプランに紐づくライセンス確認付き。

@@ -11,7 +11,7 @@ flow: Check publisher>Read data notes>Grant little>Share carefully>Review later
 glance: Permissions=only when a feature needs them|Screenshots=crop first|Uninstall=does not cancel on Google Play
 anchors: AI apps on your phone|are AI apps safe on a phone|AI app permissions|fake AI apps
 sources: Google Play Help: change app permissions on Android|https://support.google.com/googleplay/answer/9431959;;Google Play Help: Data safety section|https://support.google.com/googleplay/answer/11416267;;Apple: control access to information in apps|https://support.apple.com/guide/iphone/control-access-to-information-in-apps-iph251e92810/ios;;Apple: control access to hardware features|https://support.apple.com/guide/iphone/control-access-to-hardware-features-iph168c4bbd5/ios;;Gemini Apps Privacy Hub|https://support.google.com/gemini/answer/13594961;;OpenAI Help: ChatGPT mobile app FAQ|https://help.openai.com/en/articles/7885016-chatgpt-ios-app-faq;;Google Play Help: cancel a subscription|https://support.google.com/googleplay/answer/7018481
-related: safety, is-chatgpt-safe, ai-privacy-checklist, voice-clone-scams
+related: safety, is-chatgpt-safe, get-api-key, ai-privacy-checklist, voice-clone-scams
 level: Beginner
 value: A phone-specific routine that maps each AI feature to the permission it needs, with checks before install, during use and when leaving.
 format: checklist

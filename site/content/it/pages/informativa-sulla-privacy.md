@@ -170,7 +170,7 @@ Non effettuiamo processi decisionali automatizzati né profilazione che producan
 
 ## 16. Contenuti creati con l'IA
 
-Parte dei nostri contenuti viene redatta con l'assistenza dell'IA e rivista da una persona, e la voce narrante dei nostri video è generata dall'IA. Ciò non comporta il trattamento di dati personali dei visitatori. Per maggiori informazioni si veda la nostra [Informativa sui contenuti IA](@page:ai).
+Parte dei nostri contenuti viene redatta con l'assistenza dell'IA e verificata dall'IA e da test automatici, e la voce narrante dei nostri video è generata dall'IA. Ciò non comporta il trattamento di dati personali dei visitatori. Per maggiori informazioni si veda la nostra [Informativa sui contenuti IA](@page:ai).
 
 ## 17. Modifiche alla presente informativa
 

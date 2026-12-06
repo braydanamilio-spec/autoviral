@@ -10,7 +10,7 @@ flow: Baca status dan body>Bisa diulang?>Pakai Retry-After>Jika tidak, backoff d
 glance: Pilihan pertama=patuhi Retry-After|Cadangan=exponential backoff dengan jitter|Jangan pernah retry=error belanja atau kuota
 anchors: 429 rate limit|429 Too Many Requests API|exponential backoff Python|retry dengan backoff API LLM
 sources: Claude: rate limits|https://platform.claude.com/docs/en/api/rate-limits;;Claude: errors and retries|https://platform.claude.com/docs/en/api/errors;;OpenAI: rate limits|https://developers.openai.com/api/docs/guides/rate-limits;;Gemini API: rate limits|https://aistudio.google.com/docs/rate-limits;;RFC 6585: status 429|https://www.rfc-editor.org/rfc/rfc6585#section-4;;RFC 9110: Retry-After|https://www.rfc-editor.org/rfc/rfc9110.html;;Python: urllib.error|https://docs.python.org/3/library/urllib.error.html
-related: function-calling, caching, tokens, agent-cost
+related: function-calling, caching, llm-tokens-per-second, agent-skills, tokens, agent-cost
 level: Menengah
 value: Fungsi retry teruji dengan parsing Retry-After, jitter, batas waktu, dan deteksi batas belanja, plus tabel yang memisahkan jenis-jenis 429.
 format: decision-tree

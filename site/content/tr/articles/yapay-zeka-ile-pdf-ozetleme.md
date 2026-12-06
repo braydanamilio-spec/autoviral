@@ -12,7 +12,7 @@ flow: Dosyayı hazırlayın>Yapı isteyin>Alıntı şartı koyun>Rastgele kontro
 glance: En uygun=Uzun raporlar ve makaleler|Temel kural=Alıntılat ve doğrula|Dikkat=Eksik ya da uydurulmuş ayrıntılar
 anchors: yapay zeka ile PDF özetleme|AI ile PDF özetleme|yapay zeka belge özeti|uzun raporu yapay zeka ile özetleme
 sources: File upload limits in Gemini Apps|https://support.google.com/gemini/answer/14903178;;Learn about Gemini Notebook (formerly NotebookLM)|https://support.google.com/notebooklm/answer/16164461;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745
-related: context, hallucination, notebooklm-guide, ai-for-research-papers
+related: context, hallucination, ai-email-writer, notebooklm-guide, ai-for-research-papers
 level: Başlangıç
 verified: 2026-12-02
 value: Önce alıntılat sonra doğrula mantığındaki bir özet istemi, yapay zekanın her alıntısını PDF metninizle mekanik olarak karşılaştıran küçük bir betik ve varsayımları açıkça belirtilmiş bir doğrulama süresi tahmini.

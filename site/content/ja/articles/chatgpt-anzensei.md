@@ -12,7 +12,7 @@ flow: メッセージを送る>アカウントに保存>学習に使われる場
 glance: 短い答え=習慣次第で十分安全|最大のリスク=自分が貼り付ける内容|最善の対策=データコントロールと一時チャット
 anchors: ChatGPT 安全性|ChatGPTは安全か|ChatGPT 安全に使う|ChatGPT プライバシー|ChatGPT データコントロール
 sources: OpenAIヘルプ：Data Controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;OpenAI：モデル性能向上へのデータの使われ方|https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/;;OpenAIヘルプ：Temporary Chat FAQ|https://help.openai.com/en/articles/8914046-temporary-chat-faq;;WaltersとWilder、Scientific Reports：ChatGPTの引用における捏造と誤り|https://www.nature.com/articles/s41598-023-41032-5
-related: safety, hallucination, prompts, best-free-ai-tools
+related: safety, hallucination, ai-writing-detectors, prompts, best-free-ai-tools
 level: 初心者
 verified: 2026-12-02
 value: ChatGPTの具体的な設定に対応させたデータ機密度の判断表（一時チャットの30日保持という注意点つき）と、貼り付け前に実行する小さなオフライン伏せ字スクリプト。

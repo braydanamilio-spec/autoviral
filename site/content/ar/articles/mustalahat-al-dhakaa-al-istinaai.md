@@ -12,7 +12,7 @@ flow: اسمع المصطلح>اعثر على مجموعته>اقرأ معناه
 glance: المصطلحات المشمولة=نحو 30 كلمة أساسية|التجميع حسب=ما تقوم به|الأنسب لـ=المبتدئين وحضور الاجتماعات
 anchors: مصطلحات الذكاء الاصطناعي|شرح مصطلحات الذكاء الاصطناعي|المفردات التقنية للذكاء الاصطناعي|مصطلحات الذكاء الاصطناعي للمبتدئين
 sources: Google Machine Learning Glossary|https://developers.google.com/machine-learning/glossary;;Anthropic Docs: Glossary|https://platform.claude.com/docs/en/about-claude/glossary;;OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: tokens, context, agents, hallucination
+related: tokens, context, ai-translation, local-llm, agents, hallucination
 level: مبتدئ
 verified: 2026-12-02
 value: مسرد لمصطلحات الذكاء الاصطناعي بلغة بسيطة ومجمّع حسب المهمة، مع جدول قرار بين RAG و fine-tuning وكتابة الأوامر، وقائمة بفخاخ المصطلحات التي تكلف مالًا حقيقيًا.

@@ -11,7 +11,7 @@ flow: รันด้วยมือ>ครอบด้วย log และ lock
 glance: ค่าใช้จ่าย=ฟรีบนคอมของคุณ|ความเสี่ยงหลัก=ล้มเหลวเงียบ ๆ|ตรวจก่อน=เครื่องตื่นอยู่หรือไม่
 anchors: รันสคริปต์ตามเวลา|cron job สำหรับมือใหม่|ตั้งเวลาสคริปต์ Python|launchd กับ cron
 sources: crontab(5) manual page|https://man7.org/linux/man-pages/man5/crontab.5.html;;Apple: scheduling timed jobs (archived)|https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html;;GitHub Docs: schedule event|https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule;;GitHub Docs: Actions billing|https://docs.github.com/en/billing/concepts/product-billing/github-actions
-related: automation, api-key-safety, rate-limit-429, git-for-ai-coding
+related: automation, api-key-safety, ai-crawlers, rate-limit-429, git-for-ai-coding
 level: ผู้เริ่มต้น
 value: ตัวครอบงานที่รันได้ด้วยไลบรารีมาตรฐาน มี lock, log และการตรวจว่าข้อมูลเก่าเกินไป พร้อม runbook ไล่ตามอาการสำหรับงานที่ไม่ได้รัน
 format: incident-runbook

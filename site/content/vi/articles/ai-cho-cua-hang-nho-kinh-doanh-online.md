@@ -12,7 +12,7 @@ flow: Liệt kê việc lặp lại>Viết hướng dẫn giọng shop>AI soạn
 glance: Hợp nhất với=Trả lời khách, mô tả sản phẩm, bài đăng|Nguyên tắc=AI soạn nháp, người quyết định|Cần tránh=Đưa dữ liệu khách hàng nhạy cảm vào công cụ
 anchors: AI cho cửa hàng nhỏ|AI cho kinh doanh online|dùng AI bán hàng online|AI cho shop online|AI cho doanh nghiệp nhỏ
 sources: Anthropic - Building effective agents|https://www.anthropic.com/engineering/building-effective-agents;;n8n Docs|https://docs.n8n.io/;;Gemini Apps Help - Dùng Gemini Apps trên máy tính|https://support.google.com/gemini/answer/13275745
-related: free-workflow, safety, prompts, n8n-tutorial-beginners
+related: free-workflow, safety, faq-chatbot, prompts, n8n-tutorial-beginners
 level: Người mới bắt đầu
 verified: 2026-12-02
 value: A copy-paste grounded reply-drafting prompt that refuses to invent stock or prices, a break-even time calculation with stated assumptions, and a list of message types that must never be auto-answered.

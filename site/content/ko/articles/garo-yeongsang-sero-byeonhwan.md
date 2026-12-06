@@ -11,7 +11,7 @@ flow: 구도 고르기>클립 자르기>구도 다시 잡기>자막 넣기>휴�
 glance: 비용=무료|흔한 출력=1080 x 1920|대가=자르면 너비의 약 3분의 1만 남음
 anchors: 가로 영상 세로로 바꾸기|16:9를 9:16으로|긴 영상으로 Shorts 만들기|ffmpeg crop 9:16
 sources: YouTube Help: three-minute Shorts|https://support.google.com/youtube/answer/15424877;;YouTube Help: get started with Shorts|https://support.google.com/youtube/answer/10059070;;TikTok Ads: auction in-feed ad specifications|https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads;;Instagram Platform: IG User Media (Reels specifications)|https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media;;FFmpeg filters: crop, scale, pad, overlay, boxblur|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, audio-loudness
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, srt-subtitles, audio-loudness
 level: 초급
 value: 자르기, 흐린 배경, 레이아웃을 고르는 결정표, 시험을 마친 FFmpeg 명령, 자르기 영역과 잃는 화면 비율을 계산하는 표준 라이브러리 스크립트.
 format: decision-tree

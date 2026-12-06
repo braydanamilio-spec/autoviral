@@ -10,7 +10,7 @@ flow: 고정 토큰 세기>단계당 토큰 세기>단계 수 정하기>캐시 �
 glance: 근본 원인=단계마다 기록을 다시 전송|20단계=입력 595,000토큰 (가정)|첫 해결책=단계 수 제한
 anchors: AI 에이전트 비용|AI 에이전트 운영 비용|Claude API 비용 계산기|프롬프트 캐싱 절감
 sources: Claude API pricing|https://platform.claude.com/docs/en/about-claude/pricing;;Claude: prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Claude: tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: token counting|https://platform.claude.com/docs/en/build-with-claude/token-counting
-related: agents, caching, context, tokens
+related: agents, caching, claude-api-errors-and-cost, context, tokens
 level: 중급
 value: 단계 수 기준의 실행 가능한 비용 모델, 세 가지 Claude 모델의 캐싱 유무 비교표, 효과 순으로 정리한 개선책.
 format: experiment

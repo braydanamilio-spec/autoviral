@@ -11,7 +11,7 @@ flow: List what you already pay for>Read the decision table>Run the picker scrip
 glance: Cheapest way in=Copilot Free or ChatGPT Free|Claude Code needs=a paid plan or API account|Benchmarks used=none
 anchors: Claude Code vs Codex|Claude Code vs GitHub Copilot|Codex vs Copilot|AI coding assistant comparison
 sources: Claude Code overview|https://code.claude.com/docs/en/overview;;Claude pricing|https://claude.com/pricing;;Claude Code: manage costs|https://code.claude.com/docs/en/costs;;OpenAI Codex docs|https://learn.chatgpt.com/docs;;OpenAI Codex pricing|https://learn.chatgpt.com/docs/pricing;;Codex CLI|https://learn.chatgpt.com/docs/codex/cli;;GitHub Copilot plans|https://github.com/features/copilot/plans;;GitHub Docs: Copilot plans|https://docs.github.com/en/copilot/get-started/plans;;GitHub Docs: about Copilot cloud agent|https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent;;GitHub Docs: install Copilot CLI|https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli
-related: chatgpt-vs-claude-coding, claude-code, claude-code-best-practices, review-ai-code
+related: chatgpt-vs-claude-coding, claude-code, ai-changelog-2026-12, claude-code-best-practices, review-ai-code
 level: Intermediate
 value: A side-by-side table built only from the three vendors' own docs and pricing pages fetched on 2026-12-06, plus an editable Python picker that turns your situation into a ranked shortlist.
 format: decision-tree

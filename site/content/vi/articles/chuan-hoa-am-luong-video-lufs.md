@@ -11,7 +11,7 @@ flow: Đo>Chọn mức>Soát đỉnh>Chuẩn hóa>Đo lại
 glance: Chi phí=công cụ miễn phí|Đơn vị=LUFS tích hợp|Để ý=true peak và tần số lấy mẫu
 anchors: chuẩn hóa âm lượng video|LUFS là gì|ffmpeg loudnorm|video tiếng quá nhỏ
 sources: ITU-R BS.1770 recommendation|https://www.itu.int/rec/R-REC-BS.1770;;EBU R 128 (2023)|https://tech.ebu.ch/docs/r/r128.pdf;;Apple Podcasts: audio requirements|https://podcasters.apple.com/support/893-audio-requirements;;Spotify: loudness normalization|https://support.spotify.com/us/artists/article/loudness-normalization/;;FFmpeg filters: loudnorm, ebur128|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity manual: Loudness Normalization|https://manual.audacityteam.org/man/loudness_normalization.html;;YouTube Help: recommended upload encoding|https://support.google.com/youtube/answer/1722171
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, vertical-video
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, text-to-speech, srt-subtitles, vertical-video
 level: Cơ bản
 value: Bộ đo độ lớn và tính mức khuếch đại bằng thư viện chuẩn đã chạy thử, cùng phép thử FFmpeg hai lượt có số đo, gồm cả lúc nó tự đổi chế độ hoặc tần số lấy mẫu.
 format: experiment

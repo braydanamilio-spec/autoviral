@@ -12,7 +12,7 @@ flow: Begriff hören>Passende Gruppe finden>Einfache Erklärung lesen>Beispiel a
 glance: Aufbau=Begriffe nach Tätigkeit gruppiert|Nutzen=Fachjargon in Alltagssprache|Hinweis=Begriffe ändern sich, Quellen prüfen
 anchors: KI-Glossar|KI-Begriffe erklärt|KI Begriffe|Glossar zur künstlichen Intelligenz|Fachbegriffe KI
 sources: Machine Learning Glossary: Generative AI (Google)|https://developers.google.com/machine-learning/glossary/generative;;Prompt engineering overview (Anthropic)|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Building effective agents (Anthropic)|https://www.anthropic.com/engineering/building-effective-agents;;Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (arXiv)|https://arxiv.org/abs/2005.11401
-related: tokens, context, agents, prompts
+related: tokens, context, ai-translation, local-llm, agents, prompts
 level: Einsteiger
 verified: 2026-12-02
 value: A decision table for the three most confused options (long prompt vs RAG vs fine-tuning), a list of look-alike term pairs that people mix up, and a copy-paste prompt that makes an assistant explain any jargon at three levels with a built-in check against invented definitions.

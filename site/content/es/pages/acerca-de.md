@@ -22,7 +22,7 @@ AI Step Guide es la casa de la familia de canales educativos **AI Step by Step**
 
 1. **Contenido original.** Las guías y los guiones se escriben para este proyecto. No copiamos guiones ni artículos de otros creadores.
 2. **Fuentes y precisión.** Explicamos conceptos estables y avisamos cuando los precios, los límites o los comandos cambian con frecuencia. No inventamos estadísticas, testimonios ni casos de estudio. Cuando citamos una noticia, indicamos la fuente y la fecha.
-3. **La IA forma parte de nuestro proceso y lo decimos.** Los borradores se preparan con ayuda de IA. Una persona revisa el contenido antes de publicarlo. La narración de nuestros vídeos se genera con IA y las descripciones de los vídeos lo indican.
+3. **La IA forma parte de nuestro proceso y lo decimos.** Los borradores se preparan con ayuda de IA y, antes de publicarse, los comprueban una segunda IA y pruebas automatizadas; una persona no lee cada página antes, pero sí lee los informes y corrige lo que se señala. La narración de nuestros vídeos se genera con IA y las descripciones de los vídeos lo indican.
 4. **Primero lo gratis.** Intentamos construir los flujos de trabajo con planes gratuitos para que cualquiera pueda seguirlos.
 5. **Correcciones.** Si encuentras un error, avísanos por cualquiera de los canales de arriba. Lo corregiremos y anotaremos la fecha de actualización en la página.
 

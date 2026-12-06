@@ -12,7 +12,7 @@ flow: Prepare the file>Ask for structure>Require quotes>Spot-check>Write the bri
 glance: Best for=Long reports and papers|Key rule=Quote and verify|Watch out=Missing or invented details
 anchors: AI summarize PDF|summarize PDF with AI|AI document summary|summarize a long report with AI
 sources: File upload limits in Gemini Apps|https://support.google.com/gemini/answer/14903178;;Learn about Gemini Notebook (formerly NotebookLM)|https://support.google.com/notebooklm/answer/16164461;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745
-related: context, hallucination, notebooklm-guide, ai-for-research-papers
+related: context, hallucination, ai-email-writer, notebooklm-guide, ai-for-research-papers
 level: Beginner
 verified: 2026-12-02
 value: A quote-then-verify summary prompt, a small script that mechanically checks every AI quote against your PDF text, and a stated-assumptions estimate of verification time.

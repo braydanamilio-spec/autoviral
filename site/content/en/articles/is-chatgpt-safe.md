@@ -12,7 +12,7 @@ flow: You send a message>Stored with your account>May be used for training>Contr
 glance: Short answer=Safe enough with habits|Biggest risk=What you choose to paste|Best control=Data controls and Temporary Chat
 anchors: is ChatGPT safe|ChatGPT safety|is ChatGPT safe to use|ChatGPT privacy|ChatGPT data controls
 sources: OpenAI Help: Data controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;OpenAI: How your data is used to improve model performance|https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/;;OpenAI Help: Temporary Chat FAQ|https://help.openai.com/en/articles/8914046-temporary-chat-faq;;Walters and Wilder, Scientific Reports: fabrication and errors in ChatGPT citations|https://www.nature.com/articles/s41598-023-41032-5
-related: safety, hallucination, prompts, best-free-ai-tools
+related: safety, hallucination, ai-writing-detectors, prompts, best-free-ai-tools
 level: Beginner
 verified: 2026-12-02
 value: A data-sensitivity decision table mapped to specific ChatGPT controls (with the 30-day Temporary Chat retention caveat), plus a tiny offline redaction script to run before pasting.

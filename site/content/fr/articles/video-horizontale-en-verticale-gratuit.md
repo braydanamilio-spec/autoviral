@@ -11,7 +11,7 @@ flow: Choisir le cadrage>Découper le clip>Recadrer>Ajouter des sous-titres>Rega
 glance: Coût=gratuit|Sortie courante=1080 x 1920|Compromis=le recadrage garde environ un tiers de la largeur
 anchors: vidéo horizontale en verticale|16:9 en 9:16|faire des Shorts à partir d'une longue vidéo|ffmpeg recadrer 9:16
 sources: Aide YouTube : Shorts de trois minutes|https://support.google.com/youtube/answer/15424877;;Aide YouTube : premiers pas avec les Shorts|https://support.google.com/youtube/answer/10059070;;TikTok Ads : spécifications des publicités in-feed aux enchères|https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads;;Instagram Platform : IG User Media (spécifications des Reels)|https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media;;Filtres FFmpeg : crop, scale, pad, overlay, boxblur|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg : streamcopy (copie de flux)|https://ffmpeg.org/ffmpeg.html
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, audio-loudness
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, srt-subtitles, audio-loudness
 level: Débutant
 value: Un tableau de décision entre recadrage, flou ou mise en page, des commandes FFmpeg testées et un script en bibliothèque standard qui calcule la fenêtre de recadrage et la part d'image perdue.
 format: decision-tree

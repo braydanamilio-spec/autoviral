@@ -11,7 +11,7 @@ flow: Tìm nguồn>Đọc xuất xứ>Dò dấu chìm>Soi hình>Quyết định
 glance: Việc đầu tiên=tìm nguồn|Không thấy dấu=chưa chứng minh gì|Chưa chắc=đừng chia sẻ
 anchors: nhận biết ảnh AI|kiểm tra ảnh do AI tạo|ảnh này có phải AI không|Content Credentials là gì
 sources: C2PA: explainer|https://spec.c2pa.org/specifications/specifications/2.2/explainer/Explainer.html;;C2PA: FAQ|https://c2pa.org/faqs/;;Google: verify AI-generated content in Gemini|https://support.google.com/gemini/answer/16722517;;IPTC: photo metadata user guide|https://www.iptc.org/std/photometadata/documentation/userguide/;;FBI IC3: generative AI and fraud|https://www.ic3.gov/PSA/2024/PSA241203
-related: safety, hallucination, free-ai-image-generators, ai-privacy-checklist, voice-clone-scams
+related: safety, hallucination, ai-crawlers, free-ai-image-generators, ai-privacy-checklist, voice-clone-scams
 level: Người mới
 value: Bảng ý nghĩa khi thấy và không thấy tín hiệu cho từng cách kiểm tra, kèm mã quét dấu xuất xứ chạy ngoại tuyến và giới hạn của nó.
 format: checklist

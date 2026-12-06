@@ -11,7 +11,7 @@ flow: Vérifier l'éditeur>Lire les notes sur les données>Accorder peu>Partager
 glance: Autorisations=seulement quand une fonction l'exige|Captures d'écran=recadrer d'abord|Désinstaller=ne résilie pas sur Google Play
 anchors: applis d'IA sur téléphone|les applis d'IA sont-elles sûres sur mobile|autorisations des applis d'IA|fausses applis d'IA
 sources: Aide Google Play : modifier les autorisations des applis sur Android|https://support.google.com/googleplay/answer/9431959;;Aide Google Play : section Sécurité des données|https://support.google.com/googleplay/answer/11416267;;Apple : contrôler l'accès aux informations dans les apps|https://support.apple.com/guide/iphone/control-access-to-information-in-apps-iph251e92810/ios;;Apple : contrôler l'accès aux fonctions matérielles|https://support.apple.com/guide/iphone/control-access-to-hardware-features-iph168c4bbd5/ios;;Centre de confidentialité des applications Gemini|https://support.google.com/gemini/answer/13594961;;Aide OpenAI : FAQ de l'application mobile ChatGPT|https://help.openai.com/en/articles/7885016-chatgpt-ios-app-faq;;Aide Google Play : résilier un abonnement|https://support.google.com/googleplay/answer/7018481
-related: safety, is-chatgpt-safe, ai-privacy-checklist, voice-clone-scams
+related: safety, is-chatgpt-safe, get-api-key, ai-privacy-checklist, voice-clone-scams
 level: Débutant
 value: Une routine propre au téléphone qui relie chaque fonction d'IA à l'autorisation nécessaire, avec des contrôles avant l'installation, pendant l'usage et au départ.
 format: checklist

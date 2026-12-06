@@ -10,7 +10,7 @@ flow: Định nghĩa schema>Bật structured output>Xem lý do dừng>Kiểm tra
 glance: Nên dùng=schema do API ép|Vẫn cần=kiểm tra trong mã|Chú ý=từ chối và bị cắt
 anchors: AI trả về JSON|LLM structured output|ép AI trả về JSON|JSON Schema cho LLM
 sources: Claude: structured outputs|https://platform.claude.com/docs/en/build-with-claude/structured-outputs;;OpenAI: structured outputs|https://developers.openai.com/api/docs/guides/structured-outputs;;Gemini API: structured output|https://aistudio.google.com/docs/structured-output;;Python: json module|https://docs.python.org/3/library/json.html
-related: prompts, system-prompts, agents, prompt-injection
+related: prompts, system-prompts, system-vs-user-prompt, ai-regex, agents, prompt-injection
 level: Trung cấp
 value: Bộ kiểm tra và vòng thử lại chỉ dùng thư viện chuẩn, đã chạy thử, chặn được các giá trị Python mặc định vẫn nhận, kèm bảng triệu chứng và cách sửa.
 format: troubleshooting

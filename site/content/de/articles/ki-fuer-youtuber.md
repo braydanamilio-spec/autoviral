@@ -12,7 +12,7 @@ flow: Idee sammeln>Skript entwerfen>Titel testen>Selbst prüfen und aufnehmen>Ve
 glance: Hilft bei=Ideen, Skriptgerüst, Titelvarianten|Du bleibst zuständig für=Fakten, Stimme, Offenlegung|Beachten=YouTube-Regeln zu KI und Massenware
 anchors: KI für YouTuber|KI für YouTube|YouTube mit KI|Skript mit KI schreiben|YouTube-Titel mit KI
 sources: Offenlegung von verändertem oder synthetischem Inhalt (YouTube-Hilfe)|https://support.google.com/youtube/answer/14328491;;Richtlinien zur Monetarisierung von Kanälen (YouTube-Hilfe)|https://support.google.com/youtube/answer/1311392;;Using generative AI content (Google Search Central)|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content;;Prompt engineering overview (Anthropic)|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
-related: prompts, safety, free-workflow, hallucination
+related: prompts, safety, youtube-subtitles-fix, free-workflow, hallucination
 level: Einsteiger
 verified: 2026-12-02
 value: A disclosure decision table mapped to what YouTube's help page lists as needing or not needing the AI label, a copy-paste script prompt that forces the model to use only the creator's own notes, and a fact-check log to catch AI errors before upload.

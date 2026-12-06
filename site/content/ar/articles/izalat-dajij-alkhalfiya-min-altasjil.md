@@ -11,7 +11,7 @@ flow: احتفظ بالأصل>حدد نوع الضجيج>خذ عينة منه>ق
 glance: التكلفة=مجانًا|الأدوات=Audacity أو FFmpeg|انتبه إلى=صوت مائي أجوف
 anchors: إزالة ضجيج الخلفية من الصوت|تقليل الضجيج مجانًا|ffmpeg afftdn|audacity noise profile
 sources: FFmpeg filters: afftdn, arnndn, anlmdn, highpass|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity manual: Noise Reduction|https://manual.audacityteam.org/man/noise_reduction.html;;MDN: noiseSuppression constraint|https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/noiseSuppression
-related: audio-loudness, srt-subtitles, ai-meeting-notes, free-ai-video-tools, compress-video
+related: audio-loudness, srt-subtitles, sharpen-photo, ai-meeting-notes, free-ai-video-tools, compress-video
 level: مبتدئ
 value: جدول أعراض، وتشغيل مقيس لـafftdn يوضح أهمية إعداد أرضية الضجيج، ومقياس لأرضية الضجيج بالمكتبة القياسية.
 format: troubleshooting

@@ -12,7 +12,7 @@ flow: Ideia bruta>Estrutura>Rascunho do roteiro>Ideias de título e thumbnail>Ch
 glance: Ideal para=Criadores solo e canais pequenos|Use IA para=Rascunhos e checklists|Fica com você=Voz, fatos, corte final
 anchors: IA para criadores do YouTube|IA para YouTube|roteiro de YouTube com IA|fluxo de trabalho no YouTube com IA
 sources: Informar o uso de conteúdo alterado ou sintético (Ajuda do YouTube)|https://support.google.com/youtube/answer/14328491;;Como ajudamos criadores a informar conteúdo alterado ou sintético (Blog do YouTube)|https://blog.youtube/news-and-events/disclosing-ai-generated-content;;Entender as divulgações "How this content was made" (Ajuda do YouTube)|https://support.google.com/youtube/answer/15447836;;Ajuda dos apps do Gemini|https://support.google.com/gemini/answer/13275745
-related: prompts, safety, best-free-ai-tools, prompt-engineering-guide
+related: prompts, safety, youtube-subtitles-fix, best-free-ai-tools, prompt-engineering-guide
 level: Iniciante
 verified: 2026-12-02
 format: mistakes

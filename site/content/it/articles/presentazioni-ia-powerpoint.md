@@ -12,7 +12,7 @@ flow: Scrivi il messaggio>Fai la scaletta>Genera una bozza>Modifica e semplifica
 glance: Ideale per=Prime bozze e struttura|Parti da=La tua scaletta, non un modello|Resta umano=Messaggio, fatti, esposizione
 anchors: presentazioni con l'IA|generatore di presentazioni IA per PowerPoint|creare slide con l'IA|PowerPoint con IA
 sources: Create a new presentation with Copilot in PowerPoint (Microsoft Support)|https://support.microsoft.com/en-us/copilot-powerpoint;;Welcome to Copilot in PowerPoint (Microsoft Support)|https://support.microsoft.com/en-us/powerpoint/welcome-to-copilot-in-powerpoint;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;Learn about Gemini Notebook (formerly NotebookLM)|https://support.google.com/notebooklm/answer/16164461
-related: prompts, free-workflow, best-free-ai-tools, ai-summarize-documents
+related: prompts, free-workflow, canva-ai-slides, markdown-for-ai, best-free-ai-tools, ai-summarize-documents
 level: Principiante
 verified: 2026-12-02
 format: mini-project

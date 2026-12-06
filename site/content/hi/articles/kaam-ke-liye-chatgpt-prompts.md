@@ -12,7 +12,7 @@ flow: दोहराया काम पहचानें>ढाँचा च�
 glance: टेम्पलेट=आठ दोबारा काम आने वाले ढाँचे|चलते हैं=ChatGPT, Claude, Gemini|मुख्य आदत=भेजने से पहले जाँच
 anchors: काम के लिए ChatGPT प्रॉम्प्ट|काम के लिए प्रॉम्प्ट टेम्पलेट|दोबारा इस्तेमाल होने वाले प्रॉम्प्ट|काम के लिए AI प्रॉम्प्ट
 sources: OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic Docs: Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Google Gemini API: Prompt design strategies|https://aistudio.google.com/docs/prompting-strategies;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: prompts, context, hallucination, safety
+related: prompts, context, ai-presentations, hallucination, safety
 level: शुरुआती
 verified: 2026-12-02
 value: delimiters और जाँचने लायक दावों की सूची वाला एक मज़बूत कॉपी-पेस्ट प्रॉम्प्ट ढाँचा, साथ में एक बार के प्रॉम्प्ट, टेम्पलेट और स्थायी निर्देशों के बीच चुनने की निर्णय तालिका।

@@ -11,7 +11,7 @@ flow: อธิบายรูปแบบ>เขียนตัวอย่า�
 glance: ขอพร้อม=ตัวอย่างที่ต้องตรงและต้องปฏิเสธ|ตรวจด้วย=re.fullmatch|ระวัง=การย้อนรอยที่ช้า
 anchors: เขียน regex ด้วย AI|AI สร้าง regex|ทดสอบ regex|regex จากพรอมต์
 sources: Python docs: re module|https://docs.python.org/3/library/re.html;;OWASP: Regular expression Denial of Service|https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS;;Claude: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: prompts, prompt-engineering-guide, llm-eval, hallucination
+related: prompts, prompt-engineering-guide, vibe-coding-checklist, llm-eval, hallucination
 level: ผู้เริ่มต้น
 value: โค้ดทดสอบจากไลบรารีมาตรฐานที่รันได้ แสดง regex ที่ดูสมเหตุสมผลแต่รับข้อมูลสองรายการที่ควรปฏิเสธ พร้อมการทดสอบจับเวลาที่ดักแพตเทิร์นที่วิ่งไม่หยุด
 format: mini-project

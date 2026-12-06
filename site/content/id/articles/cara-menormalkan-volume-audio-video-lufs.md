@@ -11,7 +11,7 @@ flow: Ukur>Pilih target>Periksa puncak>Normalkan>Ukur lagi
 glance: Biaya=alat gratis|Satuan=LUFS (integrated)|Awasi=true peak dan sample rate
 anchors: normalisasi volume audio|apa itu LUFS|ffmpeg loudnorm dua tahap|suara video terlalu pelan
 sources: ITU-R BS.1770 recommendation|https://www.itu.int/rec/R-REC-BS.1770;;EBU R 128 (2023)|https://tech.ebu.ch/docs/r/r128.pdf;;Apple Podcasts: audio requirements|https://podcasters.apple.com/support/893-audio-requirements;;Spotify: loudness normalization|https://support.spotify.com/us/artists/article/loudness-normalization/;;FFmpeg filters: loudnorm, ebur128|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity manual: Loudness Normalization|https://manual.audacityteam.org/man/loudness_normalization.html;;YouTube Help: recommended upload encoding|https://support.google.com/youtube/answer/1722171
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, vertical-video
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, text-to-speech, srt-subtitles, vertical-video
 level: Pemula
 value: Pengukur loudness dan perencana gain tanpa pustaka tambahan yang sudah diuji, plus proses FFmpeg dua tahap yang kami ukur, termasuk kasus saat ia diam-diam mengganti mode atau sample rate.
 format: experiment

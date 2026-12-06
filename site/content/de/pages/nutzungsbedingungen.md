@@ -23,7 +23,7 @@ Sie müssen an Ihrem Wohnort geschäftsfähig genug sein, um einen verbindlichen
 
 Die Website bietet allgemeine Bildungsinformationen über Werkzeuge und Arbeitsabläufe der künstlichen Intelligenz. Sie ist keine professionelle Beratung. Insbesondere stellt nichts auf der Website Anlage-, Finanz-, Medizin-, Rechts-, Steuer-, Sicherheits- oder sonstige Fachberatung dar, und Sie sollten sich nicht als solche darauf verlassen. Ziehen Sie vor Entscheidungen in diesen Bereichen eine qualifizierte Fachperson hinzu. Siehe unseren [Haftungsausschluss](/de/haftungsausschluss/).
 
-Ein Teil der Inhalte wird mit Unterstützung von KI entworfen und von einem Menschen geprüft, und die Sprachausgabe in Videos wird von einer KI erzeugt. KI-Werkzeuge können Fehler machen, und Werkzeuge und Preise ändern sich schnell. Sie sind dafür verantwortlich, Informationen zu prüfen, bevor Sie danach handeln. Siehe den [Hinweis zu KI-Inhalten](/de/ki-inhalte-hinweis/).
+Ein Teil der Inhalte wird mit Unterstützung von KI entworfen und von KI und automatisierten Tests geprüft, und die Sprachausgabe in Videos wird von einer KI erzeugt. KI-Werkzeuge können Fehler machen, und Werkzeuge und Preise ändern sich schnell. Sie sind dafür verantwortlich, Informationen zu prüfen, bevor Sie danach handeln. Siehe den [Hinweis zu KI-Inhalten](/de/ki-inhalte-hinweis/).
 
 ## 4. Geistiges Eigentum
 

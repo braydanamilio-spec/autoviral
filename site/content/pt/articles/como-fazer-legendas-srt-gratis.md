@@ -11,7 +11,7 @@ flow: Transcrever>Corrigir palavras>Ajustar linhas>Ajustar tempos>Verificar>Envi
 glance: Custo=grátis, roda no navegador|Arquivo=.srt em UTF-8 puro|Obrigatório=ler cada linha você mesmo
 anchors: como fazer legendas SRT|gerador de SRT grátis|corrigir sincronia de legendas|legendas por reconhecimento de fala
 sources: Ajuda do YouTube: arquivos de legenda compatíveis|https://support.google.com/youtube/answer/2734698;;Netflix: requisitos gerais de Timed Text|https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements;;Netflix: guia de estilo de legendas em inglês (EUA)|https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide;;Model card do Whisper da OpenAI|https://github.com/openai/whisper/blob/main/model-card.md;;MDN: formato WebVTT|https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format;;Ajuda do YouTube: adicionar legendas|https://support.google.com/youtube/answer/2734796
-related: free-ai-video-tools, ai-for-youtube-creators, free-workflow, ai-meeting-notes
+related: free-ai-video-tools, ai-for-youtube-creators, youtube-subtitles-fix, free-workflow, ai-meeting-notes
 level: Beginner
 value: Um script testado, só com a biblioteca padrão, que encontra sobreposições e legendas difíceis de ler e desloca os tempos, além de uma tabela de reparo sintoma a sintoma.
 format: troubleshooting-walkthrough

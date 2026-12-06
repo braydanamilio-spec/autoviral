@@ -11,7 +11,7 @@ flow: اختر الأسئلة>اكتب المعايير>سجّل الإجابا�
 glance: المجموعة الأولى=12 حالة|المقارنة=حالة بحالة، القديم مقابل الجديد|امنع الإطلاق عند=انكسار حالة حرجة
 anchors: تقييم LLM للمبتدئين|كيف تقيّم البرومبت|اختبار تراجع البرومبت|مقارنة برومبتين
 sources: Claude: define success criteria and build evaluations|https://platform.claude.com/docs/en/test-and-evaluate/develop-tests;;OpenAI: evaluation best practices|https://developers.openai.com/api/docs/guides/evaluation-best-practices;;NIST Handbook: confidence intervals for a proportion|https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
-related: prompts, prompt-engineering-guide, system-prompts, choosing-an-ai-model
+related: prompts, prompt-engineering-guide, ai-regex, system-prompts, choosing-an-ai-model
 level: مبتدئ
 value: مصحّح Python قابل للتشغيل على بيانات نموذجية، يُظهر نسخة أعلى درجة ومع ذلك يجب منعها، مع فترة ثقة محسوبة واختبار إشارة.
 format: mini-project-walkthrough

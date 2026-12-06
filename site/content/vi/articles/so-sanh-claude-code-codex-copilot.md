@@ -11,7 +11,7 @@ flow: Liệt kê gói đang trả tiền>Đọc bảng quyết định>Chạy sc
 glance: Vào cửa rẻ nhất=Copilot Free hoặc ChatGPT Free|Claude Code cần=gói trả phí hoặc tài khoản API|Benchmark dùng=không có
 anchors: so sánh Claude Code|Claude Code hay Codex|Claude Code hay GitHub Copilot|so sánh trợ lý lập trình AI
 sources: Claude Code - Overview|https://code.claude.com/docs/en/overview;;Claude - Bảng giá|https://claude.com/pricing;;Claude Code - Quản lý chi phí|https://code.claude.com/docs/en/costs;;OpenAI Codex - Tài liệu|https://learn.chatgpt.com/docs;;OpenAI Codex - Bảng giá|https://learn.chatgpt.com/docs/pricing;;Codex CLI|https://learn.chatgpt.com/docs/codex/cli;;GitHub Copilot - Các gói|https://github.com/features/copilot/plans;;GitHub Docs - Các gói Copilot|https://docs.github.com/en/copilot/get-started/plans;;GitHub Docs - Copilot cloud agent|https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent;;GitHub Docs - Cài Copilot CLI|https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli
-related: chatgpt-vs-claude-coding, claude-code, claude-code-best-practices, review-ai-code
+related: chatgpt-vs-claude-coding, claude-code, ai-changelog-2026-12, claude-code-best-practices, review-ai-code
 level: Trung cấp
 value: Bảng so sánh chỉ lấy từ tài liệu và trang giá của ba hãng (truy cập ngày 6/12/2026) và một script Python sửa được để xếp hạng theo hoàn cảnh của bạn.
 format: decision-tree

@@ -14,7 +14,7 @@ anchors: RAG ट्यूटोरियल|RAG ट्यूटोरियल �
 sources: Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (arXiv)|https://arxiv.org/abs/2005.11401;;Anthropic: Introducing Contextual Retrieval|https://www.anthropic.com/news/contextual-retrieval;;OpenAI API docs: vector embeddings|https://developers.openai.com/api/docs/guides/embeddings;;Anthropic: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 code_test: run
 code_data: handbook.md
-related: rag, context, mcp-server-tutorial, hallucination
+related: rag, context, embeddings, mcp-server-tutorial, hallucination
 level: मध्यम
 verified: 2026-12-02
 value: बिना किसी बाहरी लाइब्रेरी के चलने वाली chunk-and-retrieve स्क्रिप्ट, recall@k टेस्ट, टुकड़े बनाने और खोज के विकल्पों की निर्णय तालिका, और वे सुरक्षा जोखिम (prompt injection, एक्सेस कंट्रोल) जिन्हें ज़्यादातर ट्यूटोरियल छोड़ देते हैं।

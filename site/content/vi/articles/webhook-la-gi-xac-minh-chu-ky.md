@@ -10,7 +10,7 @@ flow: Sự kiện xảy ra>Bên gửi ký body>Bạn xác minh byte gốc>Kiểm
 glance: Xác minh=trước khi đọc JSON hay hành động|So sánh bằng=hmac.compare_digest|Còn phải lo=gửi lại và trùng lặp
 anchors: webhook là gì|xác minh chữ ký webhook|webhook HMAC Python|tấn công phát lại webhook
 sources: GitHub: validating webhook deliveries|https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries;;GitHub: best practices for webhooks|https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks;;Stripe: receive events in your webhook endpoint|https://docs.stripe.com/webhooks;;Python: hmac module|https://docs.python.org/3/library/hmac.html;;Python: http.server module|https://docs.python.org/3/library/http.server.html
-related: api-key-safety, automation, rate-limit-429, prompt-injection
+related: api-key-safety, automation, n8n-pricing-api-community, rate-limit-429, prompt-injection
 level: Trung cấp
 value: Bộ nhận webhook chỉ dùng thư viện chuẩn, đã chạy thử, đối chiếu mẫu kiểm tra công bố của GitHub và tự thử sửa nội dung, phát lại, trùng lặp, header hỏng, đổi khóa.
 format: mini-project

@@ -11,7 +11,7 @@ flow: Leia a licença>Confira o que entrou>Ouça semelhanças>Declare o uso>Guar
 glance: Duas perguntas=posso usar e é minha|Confira primeiro=os termos do plano no dia em que gerar|Guarde=um registro datado por faixa
 anchors: direitos autorais de música com IA|posso publicar música gerada por IA|uso comercial de música de IA|declarar música feita com IA
 sources: U.S. Copyright Office: AI report Part 2 announcement|https://www.copyright.gov/newsnet/2025/1060.html;;Government News (Vietnam): conditions for protecting AI-assisted works|https://baochinhphu.vn/dieu-kien-de-tac-pham-do-ai-ho-tro-tao-ra-duoc-phap-luat-bao-ho-quyen-tac-gia-102260415163902936.htm;;Suno Terms of Service|https://suno.com/terms;;ElevenLabs Eleven Music terms|https://elevenlabs.io/music-terms;;YouTube Help: disclosing altered or synthetic content|https://support.google.com/youtube/answer/14328491;;YouTube Help: Content ID claims|https://support.google.com/youtube/answer/6013276
-related: ai-for-youtube-creators, free-ai-video-tools, free-ai-image-generators, voice-clone-scams
+related: ai-for-youtube-creators, free-ai-video-tools, ai-interview-practice, free-ai-image-generators, voice-clone-scams
 level: Iniciante
 value: Um checklist antes de publicar e um modelo de registro por faixa que separam a questão da licença da questão do direito autoral, com base em termos e páginas oficiais.
 format: checklist

@@ -12,7 +12,7 @@ flow: /init चलाएँ>ड्राफ़्ट छाँटें>नि�
 glance: सबसे उपयोगी=दोहराए जाने वाले प्रोजेक्ट निर्देश|लक्ष्य=छोटा और सटीक|याद रखें=यह संदर्भ है, ज़बरदस्ती लागू होने वाला नियम नहीं
 anchors: CLAUDE.md|Claude Code CLAUDE.md सेटअप|CLAUDE.md फ़ाइल|Claude Code प्रोजेक्ट सेटअप
 sources: How Claude remembers your project (Claude Code docs)|https://code.claude.com/docs/en/memory;;Claude Code overview|https://code.claude.com/docs/en/overview;;Model Context Protocol|https://modelcontextprotocol.io;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents
-related: claude-code, context, mcp-server-tutorial, ai-agents-examples
+related: claude-code, context, claude-code-vs-codex-copilot, mcp-server-tutorial, ai-agents-examples
 level: मध्यम
 verified: 2026-12-02
 format: teardown

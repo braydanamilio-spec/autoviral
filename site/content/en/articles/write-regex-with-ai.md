@@ -11,7 +11,7 @@ flow: Describe the format>List examples>Ask for a pattern>Run the tests>Time the
 glance: Ask with=examples to match and reject|Check with=re.fullmatch|Watch for=slow backtracking
 anchors: write regex with AI|AI regex generator|test a regex|regex from a prompt
 sources: Python docs: re module|https://docs.python.org/3/library/re.html;;OWASP: Regular expression Denial of Service|https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS;;Claude: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: prompts, prompt-engineering-guide, llm-eval, hallucination
+related: prompts, prompt-engineering-guide, vibe-coding-checklist, llm-eval, hallucination
 level: Beginner
 value: A runnable stdlib harness showing a plausible regex that accepts two inputs it should reject, plus a timeout test that catches a runaway pattern.
 format: mini-project

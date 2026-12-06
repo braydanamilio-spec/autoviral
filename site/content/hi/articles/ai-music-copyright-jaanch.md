@@ -11,7 +11,7 @@ flow: licence पढ़ें>inputs जाँचें>समानता क�
 glance: दो सवाल=क्या इस्तेमाल कर सकता हूँ, और क्या मालिक हूँ|पहले जाँचें=गाना बनाने के दिन प्लान की शर्तें|रखें=हर track का तारीख़ वाला रिकॉर्ड
 anchors: AI music copyright|AI से बना संगीत प्रकाशित कर सकते हैं क्या|AI गाने का व्यावसायिक उपयोग|AI music disclosure
 sources: U.S. Copyright Office: AI रिपोर्ट भाग 2 की घोषणा|https://www.copyright.gov/newsnet/2025/1060.html;;Government News (वियतनाम): AI की मदद से बनी कृतियों के संरक्षण की शर्तें|https://baochinhphu.vn/dieu-kien-de-tac-pham-do-ai-ho-tro-tao-ra-duoc-phap-luat-bao-ho-quyen-tac-gia-102260415163902936.htm;;Suno की सेवा शर्तें|https://suno.com/terms;;ElevenLabs Eleven Music की शर्तें|https://elevenlabs.io/music-terms;;YouTube सहायता: बदली या synthetic सामग्री का disclosure|https://support.google.com/youtube/answer/14328491;;YouTube सहायता: Content ID claims|https://support.google.com/youtube/answer/6013276
-related: ai-for-youtube-creators, free-ai-video-tools, free-ai-image-generators, voice-clone-scams
+related: ai-for-youtube-creators, free-ai-video-tools, ai-interview-practice, free-ai-image-generators, voice-clone-scams
 level: शुरुआती
 value: प्रकाशन से पहले की checklist और हर track का रिकॉर्ड template, जो licence के सवाल को copyright के सवाल से अलग रखते हैं, आधिकारिक शर्तों और सरकारी पेजों पर आधारित।
 format: checklist

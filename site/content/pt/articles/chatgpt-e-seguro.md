@@ -12,7 +12,7 @@ flow: Você envia uma mensagem>Fica salva na sua conta>Pode ser usada em treinam
 glance: Resposta curta=seguro o bastante com bons hábitos|Maior risco=o que você decide colar|Melhor controle=controles de dados e chat temporário
 anchors: ChatGPT é seguro|segurança do ChatGPT|é seguro usar o ChatGPT|privacidade no ChatGPT|controles de dados do ChatGPT
 sources: Ajuda da OpenAI: FAQ sobre controles de dados|https://help.openai.com/en/articles/7730893-data-controls-faq;;OpenAI: como seus dados são usados para melhorar os modelos|https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/;;Ajuda da OpenAI: FAQ sobre o chat temporário|https://help.openai.com/en/articles/8914046-temporary-chat-faq;;Walters e Wilder, Scientific Reports: invenções e erros em citações do ChatGPT|https://www.nature.com/articles/s41598-023-41032-5
-related: safety, hallucination, prompts, best-free-ai-tools
+related: safety, hallucination, ai-writing-detectors, prompts, best-free-ai-tools
 level: Iniciante
 verified: 2026-12-02
 value: Uma tabela de decisão por sensibilidade dos dados ligada a controles específicos do ChatGPT (com a ressalva dos 30 dias do chat temporário) e um pequeno script de anonimização offline para rodar antes de colar.

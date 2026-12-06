@@ -36,7 +36,7 @@ Unser Publikum sind Menschen, die den Umgang mit KI-Tools lernen: Studierende, F
 2. **Unabhängigkeit.** Partner genehmigen unsere Schlussfolgerungen nicht. Wir dürfen Schwächen benennen.
 3. **Genauigkeit.** Wir testen, was wir empfehlen, und erfinden keine Behauptungen, Zahlen oder Erfahrungsberichte.
 4. **Passung.** Wir bevorzugen Tools, die für Lernende nützlich sind, möglichst mit Gratis-Tarif oder Testzeitraum.
-5. **Ehrlichkeit bei KI.** Die Sprecherstimme in unseren Videos ist KI-generiert, und die Inhalte werden vor der Veröffentlichung von einem Menschen geprüft.
+5. **Ehrlichkeit bei KI.** Die Sprecherstimme in unseren Videos ist KI-generiert, und die Inhalte werden vor der Veröffentlichung von KI und automatisierten Tests geprüft; Korrekturen übernimmt ein Mensch.
 
 ## So startest du
 

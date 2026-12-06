@@ -12,7 +12,7 @@ flow: तथ्य जुटाएँ>जॉब पोस्ट पेस्ट 
 glance: समय=लगभग एक शाम|लागत=मुफ़्त प्लान काफ़ी हैं|जोखिम=गढ़े हुए कौशल और तारीख़ें
 anchors: AI रिज़्यूमे बिल्डर|AI CV राइटर|AI से CV दोबारा लिखें|AI रिज़्यूमे टूल|ATS-अनुकूल रिज़्यूमे
 sources: Responsible AI in Recruitment (UK Government)|https://www.gov.uk/government/publications/responsible-ai-in-recruitment-guide/responsible-ai-in-recruitment;;ICO: automated decision-making and profiling for recruitment|https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/recruitment-and-selection/automated-decision-making-and-profiling-for-recruitment-and-selection;;Santa Clara University Career Center: common ATS formatting mistakes|https://www.scu.edu/careercenter/toolkit/job-scan-common-ats-resume-formatting-mistakes/;;Anthropic prompting documentation|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: prompts, hallucination, prompt-engineering-guide, best-free-ai-tools
+related: prompts, hallucination, ai-interview-practice, prompt-engineering-guide, best-free-ai-tools
 level: शुरुआती
 verified: 2026-12-02
 value: AI से संपादित CV के लिए दावा-ऑडिट वर्कफ़्लो (सबूत का बहीखाता, [NUMBER?] प्लेसहोल्डर, बिना सबूत वाले दावे पकड़ने वाला दूसरे दौर का प्रॉम्प्ट) और एक निर्णय तालिका कि हर नौकरी के लिए बदलें या एक मास्टर CV रखें।

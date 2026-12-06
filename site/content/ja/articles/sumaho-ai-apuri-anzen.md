@@ -11,7 +11,7 @@ flow: 提供元を確認>データの説明を読む>権限は最小限>共有�
 glance: 権限=機能が必要とするときだけ|スクショ=先に切り抜く|アンインストール=Google Playの定期購入は解約されない
 anchors: スマホのAIアプリ|AIアプリは安全か|AIアプリの権限|偽のAIアプリ
 sources: Google Play Help: change app permissions on Android|https://support.google.com/googleplay/answer/9431959;;Google Play Help: Data safety section|https://support.google.com/googleplay/answer/11416267;;Apple: control access to information in apps|https://support.apple.com/guide/iphone/control-access-to-information-in-apps-iph251e92810/ios;;Apple: control access to hardware features|https://support.apple.com/guide/iphone/control-access-to-hardware-features-iph168c4bbd5/ios;;Gemini Apps Privacy Hub|https://support.google.com/gemini/answer/13594961;;OpenAI Help: ChatGPT mobile app FAQ|https://help.openai.com/en/articles/7885016-chatgpt-ios-app-faq;;Google Play Help: cancel a subscription|https://support.google.com/googleplay/answer/7018481
-related: safety, is-chatgpt-safe, ai-privacy-checklist, voice-clone-scams
+related: safety, is-chatgpt-safe, get-api-key, ai-privacy-checklist, voice-clone-scams
 level: 初心者
 value: AIの各機能を必要な権限に対応させ、インストール前、利用中、やめるときの確認をまとめたスマホ向けの手順。
 format: checklist

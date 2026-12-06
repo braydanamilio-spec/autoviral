@@ -11,7 +11,7 @@ flow: Rode à mão>Envolva com log e trava>Escolha um agendador>Teste agora>Vigi
 glance: Custo=grátis no seu próprio computador|Principal risco=falha silenciosa|Verifique primeiro=se a máquina estava acordada
 anchors: agendar um script|cron para iniciantes|agendar um script Python|launchd ou cron
 sources: crontab(5) manual page|https://man7.org/linux/man-pages/man5/crontab.5.html;;Apple: scheduling timed jobs (archived)|https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html;;GitHub Docs: schedule event|https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule;;GitHub Docs: Actions billing|https://docs.github.com/en/billing/concepts/product-billing/github-actions
-related: automation, api-key-safety, rate-limit-429, git-for-ai-coding
+related: automation, api-key-safety, ai-crawlers, rate-limit-429, git-for-ai-coding
 level: Iniciante
 value: Um invólucro de tarefas executável, só com a biblioteca padrão, com trava, log e verificação de defasagem, mais um runbook sintoma a sintoma para tarefas que não rodaram.
 format: incident-runbook

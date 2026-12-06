@@ -22,7 +22,7 @@ O AI Step Guide é o site dos canais educativos **AI Step by Step**. Explicamos 
 
 1. **Conteúdo original.** Os guias e roteiros são escritos para este projeto. Não copiamos roteiros nem artigos de outros criadores.
 2. **Fontes e precisão.** Explicamos conceitos estáveis e avisamos quando preços, limites ou comandos mudam com frequência. Não inventamos estatísticas, depoimentos nem estudos de caso. Quando citamos uma notícia, informamos a fonte e a data.
-3. **A IA faz parte do nosso processo, e dizemos isso.** Os rascunhos são preparados com ajuda de IA. Uma pessoa revisa o conteúdo antes da publicação. A narração dos nossos vídeos é gerada por IA, e as descrições dos vídeos deixam isso claro.
+3. **A IA faz parte do nosso processo, e dizemos isso.** Os rascunhos são preparados com ajuda de IA e verificados por uma segunda IA e por testes automatizados antes da publicação; uma pessoa não lê todas as páginas antes, mas lê os relatórios e corrige o que for apontado. A narração dos nossos vídeos é gerada por IA, e as descrições dos vídeos deixam isso claro.
 4. **Primeiro o grátis.** Procuramos montar fluxos de trabalho com planos gratuitos, para que qualquer pessoa possa acompanhar.
 5. **Correções.** Se você encontrar um erro, avise por qualquer um dos canais acima. Vamos corrigir e registrar a data da atualização na página.
 

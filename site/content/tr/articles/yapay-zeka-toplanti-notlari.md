@@ -12,7 +12,7 @@ flow: Toplantıyı kaydet>Transkript al>Yapay zekaya işlet>Kararları doğrula>
 glance: Çıktı=Karar, sorumlu, tarih|Risk=Yanlış atama ve eksik bağlam|Kural=Önce katılımcılardan izin al
 anchors: yapay zeka ile toplantı notları|toplantı notu alma|yapay zeka toplantı özeti|toplantı notları|toplantı özeti
 sources: Google Meet notları yardım sayfası|https://support.google.com/meet/answer/14754931;;Teams'te Copilot ile toplantılara yetişme|https://support.microsoft.com/en-us/copilot-teams;;OpenAI veri denetimleri SSS|https://help.openai.com/en/articles/7730893-data-controls-faq;;Kişisel Verileri Koruma Kurumu|https://www.kvkk.gov.tr/
-related: safety, prompts, free-workflow, hallucination
+related: safety, prompts, prompt-templates-for-work, free-workflow, hallucination
 level: Başlangıç
 verified: 2026-12-02
 value: A two-pass chunked extraction prompt with mandatory transcript quotes for verification, plus a Turkish-specific check that Google Meet's note-taking does not list Turkish as a supported language (checked 2026-12-02).

@@ -12,7 +12,7 @@ flow: Chạy /init>Giữ lại điều cần thiết>Thêm lệnh và quy ước
 glance: CLAUDE.md là gì=Tệp ghi chú dự án Claude đọc mỗi phiên|Nên viết=Lệnh build, test, quy ước, kiến trúc|Giữ gọn=Mục tiêu dưới khoảng 200 dòng mỗi tệp
 anchors: Cấu hình Claude Code cho dự án|CLAUDE.md là gì|tệp CLAUDE.md|cấu hình Claude Code|viết CLAUDE.md
 sources: Claude Code - How Claude remembers your project|https://code.claude.com/docs/en/memory;;Claude Code - Hooks guide|https://code.claude.com/docs/en/hooks-guide;;Claude Code - Skills|https://code.claude.com/docs/en/skills;;Anthropic - Building effective agents|https://www.anthropic.com/engineering/building-effective-agents
-related: claude-code, context, ai-agents-examples, mcp-server-tutorial
+related: claude-code, context, claude-code-vs-codex-copilot, ai-agents-examples, mcp-server-tutorial
 level: Trung cấp
 verified: 2026-12-02
 format: teardown

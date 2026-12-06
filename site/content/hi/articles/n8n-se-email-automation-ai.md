@@ -12,7 +12,7 @@ flow: नए ईमेल पर ट्रिगर>वर्गीकरण>ज
 glance: सबसे उपयोगी=साझा इनबॉक्स|मूल नियम=हर जवाब इंसान मंज़ूर करे|टूल=n8n और एक AI मॉडल
 anchors: AI से ईमेल ऑटोमेट करें|n8n से ईमेल ऑटोमेट करें|AI ईमेल ऑटोमेशन|n8n ईमेल वर्कफ़्लो
 sources: n8n Gmail node documentation|https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/;;Human-in-the-loop for AI tool calls (n8n docs)|https://docs.n8n.io/advanced-ai/human-in-the-loop-tools;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: automation, safety, n8n-tutorial-beginners, n8n-vs-zapier-make
+related: automation, safety, n8n-docker, n8n-tutorial-beginners, n8n-vs-zapier-make
 level: मध्यम
 verified: 2026-12-02
 format: troubleshooting

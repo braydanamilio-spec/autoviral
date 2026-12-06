@@ -11,7 +11,7 @@ flow: Mô tả định dạng>Liệt kê ví dụ>Nhờ AI viết mẫu>Chạy k
 glance: Hỏi kèm=ví dụ khớp và không khớp|Kiểm bằng=re.fullmatch|Đề phòng=quay lui quá chậm
 anchors: viết regex bằng AI|kiểm thử regex|biểu thức chính quy cho người mới|nhờ AI viết regex
 sources: Tài liệu Python: module re|https://docs.python.org/3/library/re.html;;OWASP: Regular expression Denial of Service|https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS;;Claude: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: prompts, prompt-engineering-guide, llm-eval, hallucination
+related: prompts, prompt-engineering-guide, vibe-coding-checklist, llm-eval, hallucination
 level: Người mới
 value: Bộ kiểm thử thư viện chuẩn cho thấy một regex trông đúng vẫn nhận hai chuỗi đáng bị từ chối, và phép thử thời gian bắt mẫu chạy mãi không xong.
 format: mini-project

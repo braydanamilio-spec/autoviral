@@ -11,7 +11,7 @@ glance: Título=espacio tras #|Código pegado=delimítalo|Símbolos a la vista=e
 anchors: markdown para prompts|markdown básico|markdown en respuestas de ChatGPT|bloque de código markdown
 sources: Especificación CommonMark 0.31.2|https://spec.commonmark.org/0.31.2/;;Especificación GitHub Flavored Markdown|https://github.github.com/gfm/;;GitHub Docs: sintaxis básica de escritura y formato|https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax;;Anthropic: buenas prácticas de prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI: guía de ingeniería de prompts|https://developers.openai.com/api/docs/guides/prompt-engineering
 resource: prompts
-related: prompts, system-prompts, structured-output, prompt-injection
+related: prompts, system-prompts, ai-for-small-business, ai-email-writer, structured-output, prompt-injection
 level: Principiante
 value: Un desmontaje marca por marca ligado a escribir prompts y leer respuestas de IA, con un linter ejecutable sin conexión para tres errores silenciosos.
 format: teardown

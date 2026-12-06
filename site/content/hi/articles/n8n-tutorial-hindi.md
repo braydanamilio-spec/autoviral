@@ -12,7 +12,7 @@ flow: ट्रिगर चुनें>नोड जोड़ें>डेट�
 glance: क्या है=वर्कफ़्लो ऑटोमेशन टूल|मुख्य हिस्से=ट्रिगर, नोड और एक्सप्रेशन|पहला क़दम=छोटा वर्कफ़्लो बनाकर टेस्ट करें
 anchors: n8n ट्यूटोरियल|n8n क्या है|n8n वर्कफ़्लो|n8n ऑटोमेशन|वर्कफ़्लो ऑटोमेशन
 sources: n8n Docs: Try it out|https://docs.n8n.io/try-it-out/;;n8n Docs: Error Trigger node|https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger;;n8n Docs: Pin and mock data|https://docs.n8n.io/build/work-with-data/pin-and-mock-data;;Model Context Protocol: परिचय|https://modelcontextprotocol.io/docs/getting-started/intro
-related: agents, safety, free-workflow
+related: agents, safety, automate-email-with-n8n, free-workflow
 value: A copy-paste error-alert workflow for n8n plus a cloud-vs-self-host decision table and a list of beginner failure modes (pinned data, manual-vs-automatic runs) that tutorials usually skip.
 level: शुरुआती
 verified: 2026-12-02

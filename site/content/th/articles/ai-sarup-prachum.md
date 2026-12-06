@@ -12,7 +12,7 @@ flow: ขอความยินยอม>บันทึกถอดควา�
 glance: ผลลัพธ์=มติ ผู้รับผิดชอบ กำหนดเวลา|ขั้นสำคัญ=ขอความยินยอมก่อน|ทำเสมอ=ตรวจก่อนส่ง
 anchors: AI สรุปประชุม|AI จดบันทึกประชุม|สรุปการประชุม|AI สรุปรายงานการประชุม|จดบันทึกประชุมอัตโนมัติ
 sources: Google Meet Help: take notes with Gemini|https://support.google.com/meet/answer/14754931;;OpenAI prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: safety, prompts, best-free-ai-tools, ai-tools-for-students
+related: safety, prompts, prompt-templates-for-work, best-free-ai-tools, ai-tools-for-students
 level: ผู้เริ่มต้น
 value: แม่แบบบันทึกแบบ JSON ที่บังคับให้ทุกมติและงานมีข้อความหลักฐาน ทำให้ตรวจสอบสรุปได้และส่งต่อเข้าเครื่องมือจัดการงานได้
 format: teardown

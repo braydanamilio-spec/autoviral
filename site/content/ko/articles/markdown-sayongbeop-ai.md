@@ -11,7 +11,7 @@ glance: 제목=# 뒤에 공백|붙여 넣은 코드=펜스로 감싸기|기호�
 anchors: 프롬프트 마크다운|마크다운 기초|ChatGPT 답변의 마크다운|코드 펜스
 sources: CommonMark specification 0.31.2|https://spec.commonmark.org/0.31.2/;;GitHub Flavored Markdown specification|https://github.github.com/gfm/;;GitHub Docs: basic writing and formatting syntax|https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax;;Anthropic: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI: prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering
 resource: prompts
-related: prompts, system-prompts, structured-output, prompt-injection
+related: prompts, system-prompts, ai-for-small-business, ai-email-writer, structured-output, prompt-injection
 level: 초급
 value: 프롬프트 작성과 AI 답변 읽기에 맞춘 기호별 해부와, 눈에 안 띄는 실수 세 가지를 찾는 실행 가능한 오프라인 검사기.
 format: teardown

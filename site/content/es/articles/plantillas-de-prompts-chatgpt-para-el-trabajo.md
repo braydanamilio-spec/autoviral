@@ -12,7 +12,7 @@ flow: Detecta una tarea repetida>Elige un esqueleto>Rellena los huecos>Revisa el
 glance: Plantillas=Ocho esqueletos reutilizables|Funciona con=ChatGPT, Claude, Gemini|Hábito clave=Revisar antes de enviar
 anchors: prompts de ChatGPT para el trabajo|plantillas de prompts para el trabajo|prompts reutilizables|prompts de IA para el trabajo
 sources: OpenAI Docs: ingeniería de prompts|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic Docs: introducción a la ingeniería de prompts|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;API de Google Gemini: estrategias de diseño de prompts|https://aistudio.google.com/docs/prompting-strategies;;Marco de gestión de riesgos de IA del NIST|https://www.nist.gov/itl/ai-risk-management-framework
-related: prompts, context, hallucination, safety
+related: prompts, context, ai-presentations, hallucination, safety
 level: Principiante
 verified: 2026-12-02
 value: Un esqueleto de prompt reforzado, listo para copiar, con delimitadores y una lista de afirmaciones por verificar, más una tabla de decisión entre prompt puntual, plantilla e instrucciones permanentes.

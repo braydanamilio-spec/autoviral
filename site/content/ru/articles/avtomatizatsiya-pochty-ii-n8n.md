@@ -12,7 +12,7 @@ flow: Триггер на новое письмо>Классификация>Ч�
 glance: Подходит для=Общих почтовых ящиков|Главное правило=Каждый ответ одобряет человек|Инструмент=n8n с ИИ-моделью
 anchors: автоматизация почты с ИИ|автоматизация почты в n8n|ИИ-автоматизация email|workflow для почты в n8n
 sources: n8n Gmail node documentation|https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/;;Human-in-the-loop for AI tool calls (n8n docs)|https://docs.n8n.io/advanced-ai/human-in-the-loop-tools;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
-related: automation, safety, n8n-tutorial-beginners, n8n-vs-zapier-make
+related: automation, safety, n8n-docker, n8n-tutorial-beginners, n8n-vs-zapier-make
 level: Средний
 verified: 2026-12-02
 format: troubleshooting

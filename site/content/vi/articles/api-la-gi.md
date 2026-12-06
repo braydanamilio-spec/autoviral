@@ -10,7 +10,7 @@ flow: Chương trình của bạn>Gửi request kèm key>Máy chủ kiểm tra>T
 glance: API=hợp đồng giữa các chương trình|Request=phương thức, địa chỉ, header, body|Key=giữ như mật khẩu
 anchors: API là gì|API key AI là gì|giải thích API cho người mới|API hoạt động thế nào
 sources: MDN: API (glossary)|https://developer.mozilla.org/en-US/docs/Glossary/API;;MDN: Overview of HTTP|https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview;;MDN: HTTP status codes|https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status;;Claude API overview|https://platform.claude.com/docs/en/api/overview;;Claude Help Center: why the API is billed separately|https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console
-related: api-key-safety, tokens, function-calling, automation
+related: api-key-safety, tokens, n8n-pricing-api-community, function-calling, automation
 level: Cơ bản
 value: Giải thích API qua đúng các lựa chọn người dùng công cụ AI gặp (chat hay API, key, tính phí), kèm demo gửi và nhận chạy không cần mạng với chín tình huống lỗi.
 format: explainer-deep

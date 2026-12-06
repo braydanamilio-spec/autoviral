@@ -12,7 +12,7 @@ flow: Bir iş seçin>Araç verin>Sınır koyun>Çıktıyı inceleyin>Yavaşça g
 glance: En uygun=Tekrarlanan işler|Ana risk=Fazla özerklik|Başlangıç=Tek araç, salt okunur
 anchors: yapay zeka ajanı örnekleri|AI ajan örnekleri|küçük yapay zeka ajanları|gerçek AI ajanları
 sources: Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents;;Model Context Protocol|https://modelcontextprotocol.io;;Human-in-the-loop for AI tool calls (n8n docs)|https://docs.n8n.io/advanced-ai/human-in-the-loop-tools;;Claude Code overview|https://code.claude.com/docs/en/overview
-related: agents, mcp, mcp-server-tutorial, n8n-tutorial-beginners
+related: agents, mcp, agent-skills, mcp-server-tutorial, n8n-tutorial-beginners
 level: Başlangıç
 verified: 2026-12-02
 value: İş akışı mı ajan mı karar kuralı, UNKNOWN kuralı içeren kopyalanabilir salt okunur bir ajan sözleşmesi ve bir öğleden sonrada yapabileceğiniz kendinden emin hata testi.

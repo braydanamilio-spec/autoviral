@@ -12,7 +12,7 @@ flow: Idée brute>Plan>Brouillon du script>Idées de titres et miniatures>Checkl
 glance: Idéal pour=Les créateurs seuls et petites chaînes|L'IA sert à=Brouillons et checklists|Reste humain=La voix, les faits, le montage final
 anchors: IA pour créateurs YouTube|IA pour YouTube|script YouTube avec l'IA|méthode YouTube avec l'IA
 sources: Signaler les contenus modifiés ou synthétiques (Aide YouTube)|https://support.google.com/youtube/answer/14328491;;Comment nous aidons les créateurs à signaler les contenus modifiés ou synthétiques (blog YouTube)|https://blog.youtube/news-and-events/disclosing-ai-generated-content;;Comprendre les mentions « How this content was made » (Aide YouTube)|https://support.google.com/youtube/answer/15447836;;Aide des applications Gemini|https://support.google.com/gemini/answer/13275745
-related: prompts, safety, best-free-ai-tools, prompt-engineering-guide
+related: prompts, safety, youtube-subtitles-fix, best-free-ai-tools, prompt-engineering-guide
 level: Débutant
 verified: 2026-12-02
 format: mistakes

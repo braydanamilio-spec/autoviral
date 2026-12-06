@@ -12,7 +12,7 @@ flow: 업무 하나 고르기>도구 주기>한계 정하기>결과 검토>천�
 glance: 잘 맞는 일=반복 업무|핵심 위험=과도한 자율성|시작은=도구 하나, 읽기 전용
 anchors: AI 에이전트 사례|AI 에이전트 예시|작은 AI 에이전트|실제 AI 에이전트
 sources: Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents;;Model Context Protocol|https://modelcontextprotocol.io;;Human-in-the-loop for AI tool calls (n8n docs)|https://docs.n8n.io/advanced-ai/human-in-the-loop-tools;;Claude Code overview|https://code.claude.com/docs/en/overview
-related: agents, mcp, mcp-server-tutorial, n8n-tutorial-beginners
+related: agents, mcp, agent-skills, mcp-server-tutorial, n8n-tutorial-beginners
 level: 초급
 verified: 2026-12-02
 value: 워크플로와 에이전트를 가르는 판단 규칙, UNKNOWN 규칙이 들어간 복사용 읽기 전용 에이전트 계약서, 반나절이면 해 볼 수 있는 자신만만한 실수 테스트.

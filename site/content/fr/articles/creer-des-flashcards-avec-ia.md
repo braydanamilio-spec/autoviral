@@ -11,7 +11,7 @@ flow: Choisir ses notes>Demander des cartes avec citations>Vérifier chaque cart
 glance: Chaque carte exige=une citation de tes notes|Format=texte séparé par des tabulations|Plan=révisions espacées puis rappel
 anchors: créer des flashcards avec l'IA|générateur de flashcards IA|plan de révision avec l'IA|notes en cartes Anki
 sources: Manuel Anki : importer des fichiers texte|https://docs.ankiweb.net/importing/text-files.html;;Manuel Anki : principes|https://docs.ankiweb.net/background.html;;Dunlosky : Strengthening the Student Toolbox (American Educator)|https://www.aft.org/ae/fall2013/dunlosky;;Aide Gemini Notebook : flashcards et quiz|https://support.google.com/gemininotebook/answer/16958963?hl=en
-related: ai-tools-for-students, notebooklm-guide, hallucination, ai-summarize-documents
+related: ai-tools-for-students, notebooklm-guide, ai-essay-rules, ai-music-rights, hallucination, ai-summarize-documents
 level: Débutant
 value: Un script exécutable qui rejette les cartes IA sans appui dans tes notes, exporte un fichier texte pour Anki et case les tours de révision avant la date d'examen.
 format: checklist

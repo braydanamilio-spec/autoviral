@@ -12,7 +12,7 @@ flow: Prepara el archivo>Pide estructura>Exige citas>Comprueba al azar>Escribe e
 glance: Ideal para=Informes y artículos largos|Regla clave=Citar y verificar|Cuidado con=Detalles omitidos o inventados
 anchors: resumir PDF con IA|IA para resumir PDF|resumen de documentos con IA|resumir un informe largo con IA
 sources: Límites de subida de archivos en Gemini|https://support.google.com/gemini/answer/14903178;;Información sobre Gemini Notebook (antes NotebookLM)|https://support.google.com/notebooklm/answer/16164461;;Marco de gestión de riesgos de IA del NIST|https://www.nist.gov/itl/ai-risk-management-framework;;Ayuda de las aplicaciones de Gemini|https://support.google.com/gemini/answer/13275745
-related: context, hallucination, notebooklm-guide, ai-for-research-papers
+related: context, hallucination, ai-email-writer, notebooklm-guide, ai-for-research-papers
 level: Principiante
 verified: 2026-12-02
 value: Un prompt de resumen que cita y luego verifica, un pequeño script que comprueba mecánicamente cada cita de la IA contra el texto de tu PDF y una estimación del tiempo de verificación con los supuestos a la vista.

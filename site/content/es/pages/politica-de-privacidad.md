@@ -172,7 +172,7 @@ No realizamos decisiones automatizadas ni elaboración de perfiles que produzcan
 
 ## 16. Contenido creado con IA
 
-Parte de nuestro contenido se redacta con ayuda de IA y es revisado por una persona, y la narración de nuestros vídeos se genera con IA. Esto no implica el tratamiento de datos personales de los visitantes. Consulte nuestra [Divulgación de Contenido de IA](@page:ai) para obtener más información.
+Parte de nuestro contenido se redacta con ayuda de IA y es comprobado por IA y pruebas automatizadas, y la narración de nuestros vídeos se genera con IA. Esto no implica el tratamiento de datos personales de los visitantes. Consulte nuestra [Divulgación de Contenido de IA](@page:ai) para obtener más información.
 
 ## 17. Cambios en esta política
 

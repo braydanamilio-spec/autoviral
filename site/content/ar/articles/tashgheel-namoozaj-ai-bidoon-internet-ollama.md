@@ -10,7 +10,7 @@ flow: ثبّت Ollama>اسحب نموذجًا>أوقف السحابة>افصل �
 glance: العنوان المحلي=127.0.0.1:11434|يحتاج الإنترنت=للتنزيل|فحص الذاكرة=ollama ps
 anchors: تشغيل الذكاء الاصطناعي دون إنترنت|نموذج LLM محلي|Ollama|تشغيل نموذج ذكاء اصطناعي على حاسوبك
 sources: Ollama quickstart|https://docs.ollama.com/quickstart;;Ollama FAQ|https://docs.ollama.com/faq;;Ollama CLI reference|https://docs.ollama.com/cli;;Ollama API: generate|https://docs.ollama.com/api/generate;;Ollama API: list models|https://docs.ollama.com/api/tags;;Ollama API: authentication|https://docs.ollama.com/api/authentication;;Ollama: context length|https://docs.ollama.com/context-length;;Ollama on GitHub|https://github.com/ollama/ollama
-related: llm-explained, choosing-an-ai-model, context, safety
+related: llm-explained, choosing-an-ai-model, ai-glossary, context, safety
 level: مبتدئ
 value: عميل Python بالمكتبة القياسية يرفض النماذج البعيدة ويقيس السرعة، مع تقدير للذاكرة واختبار يثبت العمل دون اتصال.
 format: mini-project

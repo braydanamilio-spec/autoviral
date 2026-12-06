@@ -10,7 +10,7 @@ flow: Происходит событие>Отправитель подписы�
 glance: Сначала проверить=до разбора и действий|Сравнивать через=hmac.compare_digest|Также учесть=повторы и дубликаты
 anchors: что такое вебхук|проверка подписи вебхука|вебхук HMAC Python|атака повторного воспроизведения вебхука
 sources: GitHub: validating webhook deliveries|https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries;;GitHub: best practices for webhooks|https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks;;Stripe: receive events in your webhook endpoint|https://docs.stripe.com/webhooks;;Python: hmac module|https://docs.python.org/3/library/hmac.html;;Python: http.server module|https://docs.python.org/3/library/http.server.html
-related: api-key-safety, automation, rate-limit-429, prompt-injection
+related: api-key-safety, automation, n8n-pricing-api-community, rate-limit-429, prompt-injection
 level: Средний
 value: Протестированный приёмник на стандартной библиотеке, который проверяет опубликованный GitHub тестовый вектор, а затем офлайн отрабатывает подмену, повторное воспроизведение, дубликаты, кривые заголовки и смену ключей.
 format: mini-project

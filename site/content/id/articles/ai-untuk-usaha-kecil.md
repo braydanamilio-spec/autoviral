@@ -12,7 +12,7 @@ flow: Daftar pekerjaan>Pilih satu alat>Tulis aturan gaya bicara>Uji pada kasus n
 glance: Cocok untuk=Pemilik tunggal dan tim mungil|Mulai dengan=Draf balasan dan FAQ|Aturan kunci=Manusia mengirim, AI menyusun draf
 anchors: alat AI untuk usaha kecil|AI untuk UMKM|AI untuk bisnis kecil|AI untuk toko kecil
 sources: FTC: Crackdown on deceptive AI claims (Sept 2024)|https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents
-related: automation, safety, best-free-ai-tools, prompts
+related: automation, safety, faq-chatbot, best-free-ai-tools, prompts
 level: Pemula
 verified: 2026-12-02
 value: Prompt balasan pelanggan siap salin dengan pengaman lembar fakta, tabel keputusan draf versus kirim otomatis, dan hitungan penghematan waktu dengan asumsi yang dinyatakan.

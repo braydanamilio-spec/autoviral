@@ -12,7 +12,7 @@ flow: Describe the bug>Give both the same context>Compare the fixes>Run the test
 glance: Verdict=No universal winner|Best test=Your own code|Always=Run the tests
 anchors: ChatGPT vs Claude for coding|ChatGPT vs Claude|AI coding assistant|AI for coding|coding assistants
 sources: Claude Code overview|https://code.claude.com/docs/en/overview;;OpenAI Codex documentation|https://learn.chatgpt.com/docs;;ChatGPT pricing page|https://chatgpt.com/pricing;;Claude pricing page|https://claude.com/pricing
-related: compare, claude-code, agents, prompt-engineering-guide
+related: compare, claude-code, vibe-coding-checklist, agents, prompt-engineering-guide
 level: Intermediate
 value: A repeatable branch-per-assistant runbook with a pre-written acceptance test and scoring sheet instead of a vibes-based verdict.
 format: story-case

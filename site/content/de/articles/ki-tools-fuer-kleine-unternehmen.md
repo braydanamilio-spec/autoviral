@@ -12,7 +12,7 @@ flow: Aufgaben auflisten>Ein Tool wählen>Stimmregeln schreiben>An echten Fälle
 glance: Ideal für=Solo-Selbstständige und kleine Teams|Start mit=Antwortentwürfen und FAQs|Kernregel=Mensch sendet, KI entwirft
 anchors: KI-Tools für kleine Unternehmen|KI für Kleinunternehmen|Kleinunternehmen KI|KI für einen kleinen Laden
 sources: FTC: Vorgehen gegen irreführende KI-Werbeversprechen (Sept. 2024)|https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes;;Hilfe zu Gemini-Apps|https://support.google.com/gemini/answer/13275745;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents
-related: automation, safety, best-free-ai-tools, prompts
+related: automation, safety, faq-chatbot, best-free-ai-tools, prompts
 level: Einsteiger
 verified: 2026-12-02
 value: Ein kopierfertiger Prompt für Kundenantworten mit Faktenblatt-Absicherung, eine Entscheidungstabelle Entwurf oder Auto-Versand und eine durchgerechnete Zeitersparnis mit offengelegten Annahmen.

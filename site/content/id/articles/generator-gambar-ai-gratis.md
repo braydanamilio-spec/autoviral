@@ -12,7 +12,7 @@ flow: Tentukan kegunaan>Tulis prompt>Buat beberapa varian>Perbaiki dan cek>Catat
 glance: Tujuan=Gambar layak pakai tanpa biaya|Jebakan utama=Kuota, watermark, ketentuan lisensi|Kebiasaan kunci=Baca ketentuan sebelum menerbitkan
 anchors: generator gambar AI gratis|AI pembuat gambar gratis|buat gambar AI gratis|generator seni AI
 sources: U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;Coalition for Content Provenance and Authenticity (C2PA)|https://c2pa.org/;;YouTube Help: Disclosing use of altered or synthetic content|https://support.google.com/youtube/answer/14328491;;Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
-related: prompts, safety, free-workflow, hallucination
+related: prompts, safety, text-to-speech, free-workflow, hallucination
 level: Pemula
 verified: 2026-12-02
 value: Catatan asal-usul gambar AI siap salin dan tabel keputusan kapan membuat dengan AI, memakai stok, atau membuat karya asli, dengan pengecekan lisensi sesuai paket yang Anda pakai.

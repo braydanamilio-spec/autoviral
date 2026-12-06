@@ -12,7 +12,7 @@ flow: 파일 만들기>빌드 명령 적기>규칙 적기>길이 줄이기>계�
 glance: 위치=프로젝트 루트의 CLAUDE.md|시작=/init 명령으로 초안 생성|기준=짧고 구체적으로 200줄 안팎 이하
 anchors: CLAUDE.md|Claude Code CLAUDE.md|CLAUDE.md 설정|프로젝트 메모 파일|Claude Code 설정
 sources: Claude Code 메모리 문서|https://code.claude.com/docs/en/memory;;Claude 프롬프트 작성 모범 사례|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;Anthropic 프롬프트 엔지니어링 모범 사례 글|https://claude.com/blog/best-practices-for-prompt-engineering
-related: claude-code, context, agents, prompts
+related: claude-code, context, claude-code-vs-codex-copilot, agents, prompts
 level: 중급
 verified: 2026-12-02
 value: A commented starter CLAUDE.md with placeholders, a table for choosing CLAUDE.md vs path-scoped rules vs CLAUDE.local.md vs hooks, and a list of real failure modes (stale commands, contradictions, secrets, treating it as enforcement).

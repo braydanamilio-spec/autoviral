@@ -11,7 +11,7 @@ flow: Transcrire>Corriger les mots>Régler les lignes>Régler le calage>Vérifie
 glance: Coût=gratuit, dans ton navigateur|Fichier=.srt en UTF-8 brut|Indispensable=relire chaque ligne toi-même
 anchors: comment faire des sous-titres SRT|générateur SRT gratuit|corriger le décalage des sous-titres|sous-titres par reconnaissance vocale
 sources: Aide YouTube : fichiers de sous-titres pris en charge|https://support.google.com/youtube/answer/2734698;;Netflix : exigences générales Timed Text|https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements;;Netflix : guide de style des sous-titres en anglais (États-Unis)|https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide;;Fiche du modèle Whisper d'OpenAI|https://github.com/openai/whisper/blob/main/model-card.md;;MDN : format WebVTT|https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format;;Aide YouTube : ajouter des sous-titres|https://support.google.com/youtube/answer/2734796
-related: free-ai-video-tools, ai-for-youtube-creators, free-workflow, ai-meeting-notes
+related: free-ai-video-tools, ai-for-youtube-creators, youtube-subtitles-fix, free-workflow, ai-meeting-notes
 level: Beginner
 value: Un script testé, bibliothèque standard uniquement, qui trouve les chevauchements et les sous-titres difficiles à lire et décale les temps, plus un tableau de réparation symptôme par symptôme.
 format: troubleshooting-walkthrough

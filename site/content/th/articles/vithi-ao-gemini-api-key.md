@@ -11,7 +11,7 @@ flow: เลือกผู้ให้บริการ>อ่านเงื�
 glance: ที่ไหน=คอนโซลทางการเท่านั้น|แพ็กเกจแชต Claude=คิดเงินแยกจาก API|กฎข้อแรก=ห้ามวางคีย์ในแชต
 anchors: วิธีขอ Gemini API key|Gemini API key|Claude API key|สร้าง API key
 sources: Gemini API: การใช้ API key|https://aistudio.google.com/docs/api-key;;Gemini API: การเรียกเก็บเงิน|https://aistudio.google.com/docs/billing;;ข้อกำหนดเพิ่มเติมของ Gemini API|https://aistudio.google.com/docs/terms;;เอกสาร Claude: ขอ API key|https://platform.claude.com/docs/en/get-api-key;;เอกสาร Claude: การยืนยันตัวตน|https://platform.claude.com/docs/en/manage-claude/authentication;;เอกสาร Claude: API key สำหรับนักพัฒนา|https://platform.claude.com/docs/en/manage-claude/api-keys;;ศูนย์ช่วยเหลือ Claude: แพ็กเกจแบบชำระเงินกับ API คิดเงินแยกกัน|https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console;;ศูนย์ช่วยเหลือ Claude: แนวปฏิบัติที่ดีของ API key|https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure
-related: api-key-safety, what-is-api, gemini-beginner-guide, rate-limit-429
+related: api-key-safety, what-is-api, ai-on-phone, gemini-beginner-guide, rate-limit-429
 level: ผู้เริ่มต้น
 value: ขั้นตอนสร้างคีย์ของทั้งสองผู้ให้บริการเทียบกัน พร้อมเรื่องที่ต้องตัดสินใจก่อนและหลังสร้างคีย์ทันที
 format: mini-project-walkthrough

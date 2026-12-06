@@ -12,7 +12,7 @@ flow: Definisci l'uso>Scrivi il prompt>Genera varianti>Correggi e controlla>Regi
 glance: Obiettivo=Immagini utilizzabili senza costi|Insidia principale=Quote, filigrane, condizioni di licenza|Abitudine chiave=Leggere le condizioni prima di pubblicare
 anchors: generatore di immagini IA gratis|generatori di immagini IA gratuiti|creare immagini con IA gratis|generatore di arte IA
 sources: U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;Coalition for Content Provenance and Authenticity (C2PA)|https://c2pa.org/;;YouTube Help: Disclosing use of altered or synthetic content|https://support.google.com/youtube/answer/14328491;;Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
-related: prompts, safety, free-workflow, hallucination
+related: prompts, safety, text-to-speech, free-workflow, hallucination
 level: Principiante
 verified: 2026-12-02
 value: Un registro di provenienza per immagini IA da copiare e una tabella per decidere quando generare, usare foto stock o creare un originale, con controlli di licenza legati al piano usato.

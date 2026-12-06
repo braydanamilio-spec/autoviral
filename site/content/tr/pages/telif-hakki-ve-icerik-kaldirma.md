@@ -11,7 +11,7 @@ Yaratıcıların haklarına saygı duyuyor, başkalarından da aynısını bekli
 
 ## 1. Kendi içeriğimiz
 
-AI Step Guide'daki makaleler, diyagramlar, düzenler ve videolar, yapay zeka desteği ve insan denetimi kullanılarak {{operator}} tarafından veya onun için hazırlanır ([Yapay Zeka İçerik Açıklaması](@page:ai)'na bakın). Başkalarının çalışmasını bilerek kopyalamıyoruz. Üçüncü taraf materyalini, örneğin kısa bir alıntıyı, bir ürün adını veya bir aracın ekran görüntüsünü aktardığımız ya da gösterdiğimiz yerde bu; yorum, eleştiri, eğitim veya tanımlama amacıyla kullanılır ve mümkün olduğunda kaynak gösterilir. Markalar sahiplerine aittir.
+AI Step Guide'daki makaleler, diyagramlar, düzenler ve videolar, yapay zeka desteği ve otomatik kontroller kullanılarak, düzeltmeleri bir kişi yaparak {{operator}} tarafından veya onun için hazırlanır ([Yapay Zeka İçerik Açıklaması](@page:ai)'na bakın). Başkalarının çalışmasını bilerek kopyalamıyoruz. Üçüncü taraf materyalini, örneğin kısa bir alıntıyı, bir ürün adını veya bir aracın ekran görüntüsünü aktardığımız ya da gösterdiğimiz yerde bu; yorum, eleştiri, eğitim veya tanımlama amacıyla kullanılır ve mümkün olduğunda kaynak gösterilir. Markalar sahiplerine aittir.
 
 ## 2. Telif hakkı bildirimi nasıl gönderilir
 

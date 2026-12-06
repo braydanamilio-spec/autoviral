@@ -11,7 +11,7 @@ flow: Kullanımı belirleyin>Yol seçin>Koşulları okuyun>Bir paragraf deneyin>
 glance: Yalnızca dinleme=cihaz sesi|Yayımlama=önce lisansı okuyun|Ücretsiz olması=serbestçe kullanılabilir demek değil
 anchors: ücretsiz metinden sese|metinden sese lisansı|videolar için ücretsiz yapay zeka sesi|yazıyı sese çevirme
 sources: Apple: macOS Tahoe software license agreement|https://www.apple.com/legal/sla/docs/macOSTahoe.pdf;;ElevenLabs: can I publish the content I generate|https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform;;Google: Gemini API Additional Terms of Service|https://aistudio.google.com/docs/terms;;Piper: open-source speech engine|https://github.com/OHF-Voice/piper1-gpl;;Piper: voices and model cards|https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/VOICES.md;;Piper: command-line guide|https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/CLI.md;;MDN: SpeechSynthesis|https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis
-related: transcribe-audio, audio-loudness, ai-for-youtube-creators, voice-clone-scams
+related: transcribe-audio, audio-loudness, sharpen-photo, ai-for-youtube-creators, voice-clone-scams
 level: Başlangıç
 value: Dinleme ile yayımlamayı ayırır, dört ücretsiz yolu dosya alıp alamadığınıza göre karşılaştırır ve resmi koşulların sesin yeniden kullanımı hakkında dediklerini aktarır.
 format: decision-tree

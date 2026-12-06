@@ -11,7 +11,7 @@ We respect the rights of creators and expect others to do the same. This page ex
 
 ## 1. Our own content
 
-The articles, diagrams, layouts and videos on AI Step Guide are created by or for {{operator}}, using AI assistance and human review (see the [AI-Content Disclosure](/ai-content-disclosure/)). We do not knowingly copy the work of others. Where we quote or show third-party material, such as a short excerpt, a product name or a screenshot of a tool, it is used for commentary, criticism, education or identification and is credited where practical. Trademarks belong to their owners.
+The articles, diagrams, layouts and videos on AI Step Guide are created by or for {{operator}}, using AI assistance and automated checks, with a person handling corrections (see the [AI-Content Disclosure](/ai-content-disclosure/)). We do not knowingly copy the work of others. Where we quote or show third-party material, such as a short excerpt, a product name or a screenshot of a tool, it is used for commentary, criticism, education or identification and is credited where practical. Trademarks belong to their owners.
 
 ## 2. How to send a copyright notice
 

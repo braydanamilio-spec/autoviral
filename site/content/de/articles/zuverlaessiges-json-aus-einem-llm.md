@@ -12,7 +12,7 @@ flow: Schema definieren>Strukturierte Ausgabe nutzen>Stoppgrund prüfen>Im Code 
 glance: Beste Option=Schema, von der API erzwungen|Trotzdem nötig=Prüfungen in deinem Code|Im Blick=Ablehnungen und Abbrüche
 anchors: strukturierte Ausgabe LLM|JSON von einem LLM bekommen|JSON-Schema LLM|KI JSON zurückgeben
 sources: Claude: strukturierte Ausgaben|https://platform.claude.com/docs/en/build-with-claude/structured-outputs;;OpenAI: strukturierte Ausgaben|https://developers.openai.com/api/docs/guides/structured-outputs;;Gemini API: strukturierte Ausgabe|https://aistudio.google.com/docs/structured-output;;Python: Modul json|https://docs.python.org/3/library/json.html
-related: prompts, system-prompts, agents, prompt-injection
+related: prompts, system-prompts, system-vs-user-prompt, ai-regex, agents, prompt-injection
 level: Fortgeschrittene
 value: Ein getesteter Validator nur mit der Standardbibliothek samt Wiederholschleife, die Eingaben ablehnt, die Python standardmäßig akzeptiert, plus eine Tabelle von Symptom zu Lösung.
 format: troubleshooting

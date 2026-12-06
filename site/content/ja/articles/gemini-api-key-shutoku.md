@@ -11,7 +11,7 @@ flow: 提供元を選ぶ>規約を読む>キーを作る>制限する>変数を�
 glance: 作る場所=公式コンソールのみ|Claudeのチャットプラン=APIとは別請求|第一の規則=キーをチャットに貼らない
 anchors: Gemini APIキー 取得方法|Gemini APIキー|Claude APIキー|APIキー 作成
 sources: Gemini API: using API keys|https://aistudio.google.com/docs/api-key;;Gemini API: billing|https://aistudio.google.com/docs/billing;;Gemini API additional terms|https://aistudio.google.com/docs/terms;;Claude docs: get your API key|https://platform.claude.com/docs/en/get-api-key;;Claude docs: authentication|https://platform.claude.com/docs/en/manage-claude/authentication;;Claude docs: developer API keys|https://platform.claude.com/docs/en/manage-claude/api-keys;;Claude Help: paid plans and the API are billed separately|https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console;;Claude Help: API key best practices|https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure
-related: api-key-safety, what-is-api, gemini-beginner-guide, rate-limit-429
+related: api-key-safety, what-is-api, ai-on-phone, gemini-beginner-guide, rate-limit-429
 level: 初心者
 value: 2社の作成手順を並べ、キーを作る前と直後に決めるべきことをまとめました。
 format: mini-project-walkthrough

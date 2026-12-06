@@ -12,7 +12,7 @@ flow: Planeje a semana>Resuma suas anotações>Teste-se>Confira nas fontes>Revis
 glance: Melhor uso=Explicar, perguntar, organizar|Nunca=Terceirizar o raciocínio|Confira=Regras de IA da escola
 anchors: ferramentas de IA para estudantes|IA para estudar|estudar com IA|ferramentas de estudo com IA|IA para se preparar para provas
 sources: Guia da UNESCO sobre IA generativa na educação|https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research;;Ajuda do NotebookLM|https://support.google.com/notebooklm/answer/16164461;;Guia de engenharia de prompt da OpenAI|https://developers.openai.com/api/docs/guides/prompt-engineering;;Página de preços do Claude|https://claude.com/pricing
-related: hallucination, prompts, safety, best-free-ai-tools
+related: hallucination, prompts, ai-flashcards, safety, best-free-ai-tools
 level: Beginner
 value: Uma tabela de decisão verde/amarelo/vermelho, um registro de uso de IA com linha de declaração e as falhas de hábitos de estudo, para a IA não pensar por você.
 verified: 2026-12-02

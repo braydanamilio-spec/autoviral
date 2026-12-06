@@ -12,7 +12,7 @@ flow: Gerçekleri toplayın>İlanı yapıştırın>Yeniden yazın>Doğrulayın>B
 glance: Süre=Yaklaşık bir akşam|Maliyet=Ücretsiz sürümler yeter|Risk=Uydurma beceriler ve tarihler
 anchors: AI ile CV hazırlama|yapay zeka CV oluşturucu|CV'yi yapay zeka ile yeniden yazma|yapay zeka özgeçmiş araçları|ATS uyumlu CV
 sources: İşe Alımda Sorumlu Yapay Zeka (Birleşik Krallık Hükümeti)|https://www.gov.uk/government/publications/responsible-ai-in-recruitment-guide/responsible-ai-in-recruitment;;ICO: işe alımda otomatik karar verme ve profil çıkarma|https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/recruitment-and-selection/automated-decision-making-and-profiling-for-recruitment-and-selection;;Santa Clara Üniversitesi Kariyer Merkezi: yaygın ATS biçim hataları|https://www.scu.edu/careercenter/toolkit/job-scan-common-ats-resume-formatting-mistakes/;;Anthropic istem yazımı dokümantasyonu|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-related: prompts, hallucination, prompt-engineering-guide, best-free-ai-tools
+related: prompts, hallucination, ai-interview-practice, prompt-engineering-guide, best-free-ai-tools
 level: Başlangıç
 verified: 2026-12-02
 value: Yapay zekayla düzenlenen CV'ler için bir iddia denetimi akışı (kanıt defteri, [NUMBER?] yer tutucuları, desteksiz iddiaları arayan ikinci tur istemi) ve ana CV tutmak mı uyarlamak mı sorusu için karar tablosu.

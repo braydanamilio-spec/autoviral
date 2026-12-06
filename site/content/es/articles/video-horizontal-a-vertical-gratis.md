@@ -11,7 +11,7 @@ flow: Elige el encuadre>Corta el clip>Reencuadra>Añade subtítulos>Míralo en u
 glance: Coste=gratis|Salida habitual=1080 x 1920|Contrapartida=recortar conserva cerca de un tercio de la anchura
 anchors: vídeo horizontal a vertical|16:9 a 9:16|hacer Shorts de un vídeo largo|ffmpeg recortar 9:16
 sources: Ayuda de YouTube: Shorts de tres minutos|https://support.google.com/youtube/answer/15424877;;Ayuda de YouTube: primeros pasos con Shorts|https://support.google.com/youtube/answer/10059070;;TikTok Ads: especificaciones de anuncios in-feed de subasta|https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads;;Instagram Platform: IG User Media (especificaciones de Reels)|https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media;;Filtros de FFmpeg: crop, scale, pad, overlay, boxblur|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy (copia de flujos)|https://ffmpeg.org/ffmpeg.html
-related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, audio-loudness
+related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, srt-subtitles, audio-loudness
 level: Principiante
 value: Una tabla de decisión entre recorte, desenfoque o rediseño, comandos de FFmpeg probados y un script con la biblioteca estándar que calcula la ventana de recorte y cuánta imagen pierdes.
 format: decision-tree

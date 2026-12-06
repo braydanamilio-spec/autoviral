@@ -10,7 +10,7 @@ flow: Rohdatei kopieren>Sicher Stichproben ziehen>KI schlägt Regeln vor>Python 
 glance: KI macht=Regeln vorschlagen|Python macht=sie jedes Mal gleich anwenden|Niemals=still löschen oder raten
 anchors: unordentliche CSV bereinigen|CSV mit Python bereinigen|KI-Datenbereinigung|Skript zur CSV-Bereinigung
 sources: Python: Modul csv|https://docs.python.org/3/library/csv.html;;RFC 4180: CSV-Format|https://www.rfc-editor.org/rfc/rfc4180;;Python: Codec utf-8-sig|https://docs.python.org/3/library/codecs.html#module-encodings.utf_8_sig;;OWASP: CSV-Injection|https://community.owasp.org/attacks/CSV_Injection;;Python: unicodedata|https://docs.python.org/3/library/unicodedata.html
-related: ai-for-excel, structured-output, prompts, safety
+related: ai-for-excel, structured-output, faq-chatbot, prompts, safety
 level: Fortgeschrittene
 value: Ein getesteter Bereiniger nur mit der Standardbibliothek, mit ausdrücklichen Datums- und Dezimalregeln, Bericht über abgelehnte Zeilen, Datensatzabgleich und Schutz vor Tabellenformeln.
 format: mini-project

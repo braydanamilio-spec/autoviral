@@ -10,7 +10,7 @@ flow: Đếm token cố định>Đếm token mỗi bước>Chọn số bước>T
 glance: Gốc rễ=lịch sử gửi lại mỗi bước|20 bước=595.000 token đầu vào (giả định)|Việc đầu tiên=giới hạn số bước
 anchors: chi phí chạy AI agent|giá AI agent|tính tiền Claude API|prompt caching tiết kiệm bao nhiêu
 sources: Claude API pricing|https://platform.claude.com/docs/en/about-claude/pricing;;Claude: prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Claude: tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: token counting|https://platform.claude.com/docs/en/build-with-claude/token-counting
-related: agents, caching, context, tokens
+related: agents, caching, claude-api-errors-and-cost, context, tokens
 level: Trung cấp
 value: Mô hình chi phí chạy được theo số bước, bảng tính cho ba mô hình Claude có và không có caching, và danh sách đòn bẩy xếp theo tác động.
 format: experiment

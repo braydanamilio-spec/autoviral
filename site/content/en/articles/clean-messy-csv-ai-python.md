@@ -10,7 +10,7 @@ flow: Copy the raw file>Sample safely>AI proposes rules>Python applies them>Reco
 glance: AI does=propose rules|Python does=apply them the same way every time|Never=silently drop or guess
 anchors: clean messy CSV|clean CSV with Python|AI data cleaning|CSV cleaning script
 sources: Python: csv module|https://docs.python.org/3/library/csv.html;;RFC 4180: CSV format|https://www.rfc-editor.org/rfc/rfc4180;;Python: utf-8-sig codec|https://docs.python.org/3/library/codecs.html#module-encodings.utf_8_sig;;OWASP: CSV injection|https://community.owasp.org/attacks/CSV_Injection;;Python: unicodedata|https://docs.python.org/3/library/unicodedata.html
-related: ai-for-excel, structured-output, prompts, safety
+related: ai-for-excel, structured-output, faq-chatbot, prompts, safety
 level: Intermediate
 value: A tested stdlib cleaner with explicit date and decimal rules, a rejected-row report, record reconciliation and spreadsheet formula protection.
 format: mini-project

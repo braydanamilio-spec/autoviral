@@ -10,7 +10,7 @@ flow: Mô tả công cụ>Mô hình đề nghị gọi>Kiểm tra đề nghị>C
 glance: Ai chạy mã=ứng dụng của bạn|Nối lời gọi với kết quả=mã định danh lời gọi|Bắt buộc=kiểm tra và giới hạn lượt
 anchors: function calling là gì|tool use LLM|AI gọi hàm|cách dùng function calling
 sources: Claude: tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: define tools|https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools;;Claude: handle tool calls|https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls;;OpenAI: function calling|https://developers.openai.com/api/docs/guides/function-calling;;Gemini API: function calling|https://aistudio.google.com/docs/function-calling
-related: agents, structured-output, mcp, prompt-injection
+related: agents, structured-output, mcp-config-errors, mcp, prompt-injection
 level: Trung cấp
 value: Vòng lặp tool chạy offline đã thử, xử lý gọi song song, tên hàm lạ, tra cứu lỗi và thao tác ghi bị từ chối, kèm bảng tên trường của ba API.
 format: explainer-deep

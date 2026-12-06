@@ -11,7 +11,7 @@ flow: असली फ़ाइल रखें>शोर पहचानें>
 glance: लागत=मुफ़्त|टूल=Audacity या FFmpeg|सावधान=पानी जैसी, खोखली आवाज़
 anchors: ऑडियो से बैकग्राउंड शोर हटाएँ|मुफ़्त noise reduction|ffmpeg afftdn|audacity noise profile
 sources: FFmpeg filters: afftdn, arnndn, anlmdn, highpass|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity manual: Noise Reduction|https://manual.audacityteam.org/man/noise_reduction.html;;MDN: noiseSuppression constraint|https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/noiseSuppression
-related: audio-loudness, srt-subtitles, ai-meeting-notes, free-ai-video-tools, compress-video
+related: audio-loudness, srt-subtitles, sharpen-photo, ai-meeting-notes, free-ai-video-tools, compress-video
 level: शुरुआती
 value: लक्षण तालिका, afftdn का मापा हुआ रन जो दिखाता है कि noise floor सेटिंग क्यों मायने रखती है, और stdlib से बना noise-floor मीटर।
 format: troubleshooting
