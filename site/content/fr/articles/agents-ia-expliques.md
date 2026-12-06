@@ -6,7 +6,7 @@ date: 2026-11-23
 order: 6
 resource: agents
 related: rag, claude-code, prompts
-value: A minimal capped agent loop, a worked token-cost calculation, and security failure modes tied to primary sources.
+value: Une boucle d'agent minimale et plafonnée, un calcul de coût en tokens détaillé et les modes de défaillance de sécurité, rattachés à des sources primaires.
 verified: 2026-12-02
 format: decision-tree
 opening: number-from-a-source
@@ -108,7 +108,7 @@ L'[article ReAct](https://arxiv.org/abs/2210.03629) est l'origine en recherche d
 - Les outils branchés via [MCP](https://modelcontextprotocol.io/specification) ouvrent de nouveaux chemins de code. La spécification dit que les hôtes doivent obtenir le consentement explicite de l'utilisateur avant d'invoquer un outil et traiter les descriptions d'outils comme non fiables, sauf si le serveur est de confiance. Notre [guide MCP](@guide:mcp) explique l'idée pas à pas.
 - Des noms et descriptions d'outils vagues provoquent de mauvais appels. Écris-les comme la docstring destinée à un développeur junior.
 
-**Quand ce conseil ne s'applique PAS.** Si les étapes sont toujours les mêmes, tu n'as jamais eu besoin de la boucle : l'arbre s'arrête à la question 2. Les produits d'agents hébergés gèrent limites et validations à ta place, mais vérifie quand même ce qu'ils peuvent toucher. Et les facteurs 4 et 15 décrivent les données d'un seul éditeur, pas une loi : mesure tes propres exécutions.
+**Quand ce conseil ne s'applique pas :** Si les étapes sont toujours les mêmes, tu n'as jamais eu besoin de la boucle : l'arbre s'arrête à la question 2. Les produits d'agents hébergés gèrent limites et validations à ta place, mais vérifie quand même ce qu'ils peuvent toucher. Et les facteurs 4 et 15 décrivent les données d'un seul éditeur, pas une loi : mesure tes propres exécutions.
 
 Utilise la [checklist gratuite de conception d'agent](@res:agents) ci-dessous avant d'en construire un ou d'en adopter un.
 
@@ -120,7 +120,9 @@ Utilise la [checklist gratuite de conception d'agent](@res:agents) ci-dessous av
 - Commence en lecture seule, avec un plafond d'étapes, des journaux et une validation humaine des actions risquées.
 - Traite tout ce que l'agent lit à l'extérieur comme des données, pas comme des ordres.
 
-**Sources (vérifiées le 2026-12-02)**
+## Sources
+
+Dernière vérification : 2026-12-02.
 
 - [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
 - [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)

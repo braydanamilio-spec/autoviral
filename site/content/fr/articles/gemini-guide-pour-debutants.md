@@ -9,7 +9,7 @@ category: basics
 tags: Gemini|Débutants|Outils gratuits
 tagkeys: gemini|beginners|free-tools
 flow: Se connecter>Essayer des tâches courantes>Ajouter des fichiers>Créer un Gem>Vérifier les réponses
-glance: Idéal pour=La rédaction courante et les applis Google|Il faut=Un compte Google|Attention=Vérifier les faits et les limites
+glance: Idéal pour=La rédaction courante et les applications Google|Il faut=Un compte Google|Attention=Vérifier les faits et les limites
 anchors: guide Gemini pour débutants|comment utiliser Gemini|Google Gemini pour débutants|Gemini pour les débutants
 sources: Aide des applications Gemini|https://support.google.com/gemini/answer/13275745;;Utiliser les Gems dans les applications Gemini|https://support.google.com/gemini/answer/15146780;;Limites d'importation de fichiers dans Gemini|https://support.google.com/gemini/answer/14903178;;Cadre de gestion des risques liés à l'IA du NIST|https://www.nist.gov/itl/ai-risk-management-framework
 related: compare, context, markdown-for-ai, best-free-ai-tools, chatgpt-vs-claude-coding
@@ -55,7 +55,7 @@ Parce que la demande l'était. Compare :
 | « Organise mon voyage » | « Organise un séjour tranquille de deux jours dans une ville côtière, budget moyen, sans conduire, avec une option en cas de pluie » |
 | « Corrige cet e-mail » | « Réécris cet e-mail à mon propriétaire : poli, ferme, moins de 120 mots, garde les dates » |
 
-Notre guide pour [mieux écrire ses prompts](@guide:prompts) explique pourquoi la précision l'emporte, et le guide d'ingénierie de prompt va plus loin.
+Notre guide pour [mieux écrire ses prompts](@guide:prompts) explique pourquoi la précision l'emporte, et le guide d'ingénierie de prompts va plus loin.
 
 ## Fichiers et longs documents
 
@@ -80,7 +80,7 @@ Google décrit les [Gems](https://support.google.com/gemini/answer/15146780) com
 Peut-être pas. Lors de la vérification du 2026-12-02, la même page d'aide indiquait qu'à partir de novembre 2026, les Gems des comptes Google personnels disparaissent et sont automatiquement convertis en skills. Les noms des boutons et les écrans peuvent différer de ce guide. L'idée de fond reste : rédiger une fois de bonnes instructions réutilisables.
 
 **Q : Que vaut-il la peine d'enregistrer comme premier Gem ou skill ?**
-Trois pour commencer : un polisseur d'e-mails (« Réécris mes brouillons sur un ton chaleureux et concis. Ne modifie aucune date ni aucun chiffre. »), un partenaire de révision (« Interroge-moi une question à la fois sur le sujet que je te donne. Attends ma réponse. ») et un résumeur de réunion (« Transforme mes notes en décisions, tâches et questions ouvertes. Écris "non précisé" s'il manque un responsable. »). Briefe-le comme un nouvel assistant : objectif, ton, format et conduite à tenir en cas de doute.
+Trois pour commencer : un polisseur d'e-mails (« Réécris mes brouillons sur un ton chaleureux et concis. Ne modifie aucune date ni aucun chiffre. »), un partenaire de révision (« Interroge-moi une question à la fois sur le sujet que je te donne. Attends ma réponse. ») et un résumeur de réunion (« Transforme mes notes en décisions, tâches et questions ouvertes. Écris « non précisé » s'il manque un responsable. »). Briefe-le comme un nouvel assistant : objectif, ton, format et conduite à tenir en cas de doute.
 
 ## Confiance et comparaison
 
@@ -112,7 +112,7 @@ Teste-le en posant une question dont tu connais déjà la réponse, et regarde s
 
 Pièges : les limites diffèrent selon l'abonnement et changent, et les limites glissantes n'ont pas de chiffres publiés ; si un long travail s'arrête à mi-chemin, attends ou découpe-le. Les résumés de PDF scannés peuvent omettre du texte perdu dans un mauvais scan, donc contrôle trois faits au hasard. Ouvre une nouvelle discussion pour une tâche sans rapport, afin que l'ancien contexte ne déborde pas. Et vérifie ce que ton compte enregistre sous la personnalisation dans tes paramètres Google.
 
-**Quand ce conseil ne s'applique PAS.** Avec un compte professionnel ou scolaire, ton administrateur peut activer des fonctions et des limites différentes. Si la tâche a un poids juridique, médical ou financier, Gemini sert tout au plus à préparer des questions pour un professionnel.
+**Quand ce conseil ne s'applique pas :** Avec un compte professionnel ou scolaire, ton administrateur peut activer des fonctions et des limites différentes. Si la tâche a un poids juridique, médical ou financier, Gemini sert tout au plus à préparer des questions pour un professionnel.
 
 Tu veux une grille de notation comparative pour tes propres tâches ? Télécharge notre [checklist de comparaison](@res:free-workflow) gratuite et teste deux assistants avec les mêmes prompts.
 

@@ -27,7 +27,7 @@ Notre audience, ce sont des personnes qui apprennent à utiliser les outils d'IA
 | Partenariat d'affiliation | Nous recommandons un outil que nous utilisons vraiment, avec un lien d'affiliation signalé dans un guide pertinent. |
 | Guide sponsorisé | Un guide ou un tutoriel écrit sur ton produit. Clairement identifié comme sponsorisé. |
 | Intégration vidéo | Une courte mention ou démonstration, signalée, dans nos vidéos. |
-| Sponsoring de ressource | Ton outil présenté dans une checklist ou une fiche mémo gratuite. Clairement identifié. |
+| Sponsoring de ressource | Ton outil présenté dans une checklist ou une fiche aide-mémoire gratuite. Clairement identifié. |
 | Accès au produit | Un accès gratuit à ton outil pour un test honnête, sans obligation de publier un avis positif. |
 
 ## Nos principes éditoriaux

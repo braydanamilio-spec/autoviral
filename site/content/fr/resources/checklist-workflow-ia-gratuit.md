@@ -1,7 +1,7 @@
 ---
 id: free-workflow
 title: Checklist du workflow IA gratuit (imprimable)
-description: Une checklist en six étapes pour enchaîner des outils IA gratuits, de la planification à la publication, avec limites et confidentialité.
+description: Une checklist en six étapes pour enchaîner des outils d'IA gratuits, de la planification à la publication, avec limites et confidentialité.
 date: 2026-11-25
 ---
 

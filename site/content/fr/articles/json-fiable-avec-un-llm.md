@@ -12,7 +12,7 @@ anchors: sortie structurée d'un LLM|obtenir du JSON d'un LLM|JSON schema LLM|fa
 sources: Claude : sorties structurées|https://platform.claude.com/docs/en/build-with-claude/structured-outputs;;OpenAI : sorties structurées|https://developers.openai.com/api/docs/guides/structured-outputs;;API Gemini : sortie structurée|https://aistudio.google.com/docs/structured-output;;Python : module json|https://docs.python.org/3/library/json.html
 related: prompts, system-prompts, system-vs-user-prompt, ai-regex, agents, prompt-injection
 level: Intermédiaire
-value: Un validateur en bibliothèque standard et une boucle de relance, testés, qui rejettent des entrées que Python accepte par défaut, plus un tableau symptôme et remède.
+value: Un validateur en bibliothèque standard et une boucle de relance, testés, qui rejettent des entrées que Python accepte par défaut, plus un tableau symptôme et solution.
 format: troubleshooting
 opening: answer-first
 date: 2027-01-11
@@ -26,13 +26,13 @@ Pour obtenir un JSON fiable d'un LLM, fais trois choses. D'abord, utilise la fon
 
 ## Pourquoi « renvoie du JSON, s'il te plaît » casse
 
-Un prompt est une demande, pas une contrainte. La réponse peut sembler correcte dans une fenêtre de discussion et quand même faire planter ton analyseur. Symptômes et remèdes typiques :
+Un prompt est une demande, pas une contrainte. La réponse peut sembler correcte dans une fenêtre de discussion et quand même faire planter ton analyseur. Symptômes et solutions typiques :
 
-| Symptôme | Cause probable | Remède |
+| Symptôme | Cause probable | Solution |
 | --- | --- | --- |
 | Du texte avant le JSON | Le modèle fait la conversation | Sortie structurée ; sinon rejeter et relancer |
 | JSON enveloppé dans un bloc de code | Habitude de mise en forme du chat | Retirer un seul bloc extérieur, rien de plus |
-| S'arrête au milieu | Limite de tokens en sortie | Vérifier la raison d'arrêt, relever la limite |
+| S'arrête au milieu | Limite de tokens de sortie | Vérifier la raison d'arrêt, relever la limite |
 | Un nombre arrive en chaîne | Le type n'a jamais été précisé | Mettre les types dans le schéma et les contrôler |
 | Catégorie inventée | Champ ouvert | Utiliser `enum` |
 | Forme valide, valeur fausse | Le modèle a deviné | Contrôles métier, relecture humaine |
@@ -175,19 +175,17 @@ Sur une réponse coupée, relancer avec la même limite échouera probablement e
 
 ## Les pièges qui survivent à un schéma
 
-**Refus et troncature.** La [page d'Anthropic](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) indique qu'un refus renvoie le statut 200 avec `stop_reason: "refusal"`, et que le texte peut ne pas respecter le schéma. Un arrêt `max_tokens` peut le laisser incomplet. OpenAI décrit un champ `refusal` et un statut `incomplete`.
+**Refus et troncature :** la [page d'Anthropic](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) indique qu'un refus renvoie le statut 200 avec `stop_reason: "refusal"`, et que le texte peut ne pas respecter le schéma. Un arrêt `max_tokens` peut le laisser incomplet. OpenAI décrit un champ `refusal` et un statut `incomplete`.
 
-**Casse des enum.** La même page Claude indique que la casse des chaînes `enum` et `const` n'est pas garantie. Compare alors sans tenir compte de la casse, puis ramène à ta valeur canonique. L'exemple ci-dessus est strict exprès.
+**Casse des enum :** la même page Claude indique que la casse des chaînes `enum` et `const` n'est pas garantie. Compare alors sans tenir compte de la casse, puis ramène à ta valeur canonique. L'exemple ci-dessus est strict exprès.
 
-**Python est tolérant.** D'après la [documentation du module json](https://docs.python.org/3/library/json.html), `json.loads` accepte `NaN` et `Infinity`, et ne garde que la dernière valeur d'une clé répétée. Les deux hooks du script rejettent les deux. Un littéral énorme comme `1e999` est quand même lu comme l'infini, et un entier de 400 chiffres est accepté mais trop grand pour être converti en float, d'où la borne supérieure sur `price` (fixe la tienne).
+**Python est tolérant :** d'après la [documentation du module json](https://docs.python.org/3/library/json.html), `json.loads` accepte `NaN` et `Infinity`, et ne garde que la dernière valeur d'une clé répétée. Les deux hooks du script rejettent les deux. Un littéral énorme comme `1e999` est quand même lu comme l'infini, et un entier de 400 chiffres est accepté mais trop grand pour être converti en float, d'où la borne supérieure sur `price` (fixe la tienne).
 
-**`True` est un entier en Python.** `isinstance(True, int)` est vrai, c'est pourquoi le script utilise `type(...) is int`.
+**`True` est un entier en Python :** `isinstance(True, int)` est vrai, c'est pourquoi le script utilise `type(...) is int`.
 
-**Entrée non fiable.** Un JSON valide extrait d'un e-mail peut quand même porter les valeurs d'un attaquant. Lis la [défense contre l'injection de prompt](@guide:prompt-injection) avant d'agir automatiquement sur lui.
+**Entrée non fiable :** un JSON valide extrait d'un e-mail peut quand même porter les valeurs d'un attaquant. Lis la [défense contre l'injection de prompt](@guide:prompt-injection) avant d'agir automatiquement sur lui.
 
-## Quand ce conseil ne convient pas
-
-Si c'est une personne qui lit la réponse, le texte simple vaut généralement mieux. Si la sortie est un long texte, tout mettre dans une seule chaîne JSON ajoute un risque d'échappement pour peu de valeur. Et si une règle ou une expression régulière peut extraire exactement le champ, tu n'as peut-être pas besoin d'un modèle.
+**Quand ce conseil ne s'applique pas :** si c'est une personne qui lit la réponse, le texte simple vaut généralement mieux. Si la sortie est un long texte, tout mettre dans une seule chaîne JSON ajoute un risque d'échappement pour peu de valeur. Et si une règle ou une expression régulière peut extraire exactement le champ, tu n'as peut-être pas besoin d'un modèle.
 
 ## Pour aller plus loin
 

@@ -2,7 +2,7 @@
 id: voice-clone-scams
 title: Arnaques à la voix IA : un plan pour protéger sa famille
 seo_title: Arnaque à la voix clonée par IA : protéger ses proches
-description: Protégez vos proches des appels à voix clonée ou deepfake : mot de code, règle du rappel, signaux d'alerte et que faire si de l'argent est parti.
+description: Protège tes proches des appels à voix clonée ou deepfake : mot de code, règle du rappel, signaux d'alerte et que faire si de l'argent est parti.
 order: 219
 category: workflows
 tags: clonage de voix|hypertrucage|protection contre les arnaques
@@ -10,7 +10,7 @@ tagkeys: voice-cloning|deepfake|scam-safety
 flow: Convenir d'une règle>Raccrocher>Rappeler>Vérifier le mot de code>Signaler
 glance: Règle=jamais d'argent sur la seule foi d'un appel|Vérifier avec=ton numéro enregistré|La vidéo=pas une preuve non plus
 anchors: arnaque téléphonique à la voix IA|arnaque au clonage de voix|mot de code familial|protection contre les appels deepfake
-sources: FTC : IA et arnaques à l'urgence familiale|https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes;;FBI IC3 : IA générative et fraude|https://www.ic3.gov/PSA/2024/PSA241203;;FTC : que faire si vous avez été arnaqué|https://consumer.ftc.gov/articles/what-do-if-you-were-scammed;;Portail de Ha Tinh : alerte policière sur les appels usurpés|https://hatinh.gov.vn/vi/bai-viet/cong-an-canh-bao-dien-thoai-hien-dung-ten-nguoi-than-van-co-the-la-cuoc-goi-lua-dao;;Ministère de la Sécurité publique (Vietnam) : scénarios d'arnaque 2026|https://bocongan.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614
+sources: FTC : IA et arnaques à l'urgence familiale|https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes;;FBI IC3 : IA générative et fraude|https://www.ic3.gov/PSA/2024/PSA241203;;FTC : que faire si tu as été arnaqué|https://consumer.ftc.gov/articles/what-do-if-you-were-scammed;;Portail de Ha Tinh : alerte policière sur les appels usurpés|https://hatinh.gov.vn/vi/bai-viet/cong-an-canh-bao-dien-thoai-hien-dung-ten-nguoi-than-van-co-the-la-cuoc-goi-lua-dao;;Ministère de la Sécurité publique (Vietnam) : scénarios d'arnaque 2026|https://bocongan.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614
 related: safety, ai-privacy-checklist, hallucination, spot-ai-images
 level: Débutant
 value: Une marche à suivre familiale avant, pendant et après, avec une fiche de cinq lignes à imprimer et des alertes officielles américaines et vietnamiennes.
@@ -36,14 +36,14 @@ La police vietnamienne donne des conseils similaires. Un [article sur une alerte
 
 ## Avant : une préparation familiale de 20 minutes
 
-Faites-le une fois, de vive voix si possible.
+Fais-le une fois, de vive voix si possible.
 
-1. **Convenez d'un mot de code.** Le FBI recommande un mot ou une phrase secrète pour vérifier l'identité. Choisis quelque chose d'invisible dans tes publications : ni le nom d'un animal, ni une date d'anniversaire.
-2. **Enregistrez les vrais numéros.** Vérifiez que chacun a les numéros des autres enregistrés, plus un contact de secours par personne, comme un colocataire ou un enseignant.
-3. **Convenez de la règle du rappel.** N'importe qui peut raccrocher et rappeler. Personne ne sera vexé.
-4. **Fixez une règle à deux pour les gros paiements.** Avant tout envoi, un second membre de la famille entend l'histoire.
-5. **Réduisez ce que des inconnus peuvent collecter.** Passez les comptes en privé quand c'est possible et limitez les abonnés aux personnes que vous connaissez.
-6. **Protégez les comptes eux-mêmes.** Utilisez un mot de passe unique et la validation en deux étapes. Un compte piraté rend un faux message bien plus convaincant.
+1. **Conviens d'un mot de code.** Le FBI recommande un mot ou une phrase secrète pour vérifier l'identité. Choisis quelque chose d'invisible dans tes publications : ni le nom d'un animal, ni une date d'anniversaire.
+2. **Enregistre les vrais numéros.** Vérifie que chacun a les numéros des autres enregistrés, plus un contact de secours par personne, comme un colocataire ou un enseignant.
+3. **Conviens de la règle du rappel.** N'importe qui peut raccrocher et rappeler. Personne ne sera vexé.
+4. **Fixe une règle à deux pour les gros paiements.** Avant tout envoi, un second membre de la famille entend l'histoire.
+5. **Réduis ce que des inconnus peuvent collecter.** Passe les comptes en privé quand c'est possible et limite les abonnés aux personnes que tu connais.
+6. **Protège les comptes eux-mêmes.** Utilise un mot de passe unique et la validation en deux étapes. Un compte piraté rend un faux message bien plus convaincant.
 
 Pour les comptes, la [checklist des réglages de confidentialité IA](@guide:ai-privacy-checklist) aide à passer en revue ce que tu partages avec les services d'IA.
 
@@ -67,7 +67,7 @@ Les signaux d'alerte qui justifient de raccrocher tout de suite :
 | « Envoie sur cet autre compte » | L'argent n'irait pas à ton proche |
 | Virement, cryptomonnaie ou numéros de carte cadeau | La FTC note que les escrocs poussent vers des moyens difficiles à annuler |
 | « Lis-moi le code que tu viens de recevoir » | Le code peut ouvrir ton compte |
-| « Installe cette appli pour qu'on t'aide » | Elle peut donner le contrôle de ton téléphone |
+| « Installe cette application pour qu'on t'aide » | Elle peut donner le contrôle de ton téléphone |
 
 ## L'appel vidéo n'est pas un raccourci
 
@@ -94,9 +94,9 @@ Méfie-toi de quiconque propose ensuite de récupérer ton argent contre des fra
 
 ## Ancrer le réflexe : une courte répétition
 
-Une règle évoquée une seule fois s'oublie vite sous le stress. Essayez un exercice de deux minutes : une personne dit « J'ai un problème, envoie de l'argent », l'autre s'entraîne à répondre « Je te rappelle » et à raccrocher. Prévenez tout le monde que c'est un exercice, et n'utilise jamais une voix clonée ou un appel surprise pour tester un proche.
+Une règle évoquée une seule fois s'oublie vite sous le stress. Essaie un exercice de deux minutes : une personne dit « J'ai un problème, envoie de l'argent », l'autre s'entraîne à répondre « Je te rappelle » et à raccrocher. Préviens tout le monde que c'est un exercice, et n'utilise jamais une voix clonée ou un appel surprise pour tester un proche.
 
-Écrivez le plan sur papier et posez-le près du téléphone :
+Écris le plan sur papier et pose-le près du téléphone :
 
 ```text
 1. Raccroche.
@@ -106,7 +106,7 @@ Une règle évoquée une seule fois s'oublie vite sous le stress. Essayez un exe
 5. Ne lis jamais à voix haute un code à usage unique.
 ```
 
-Revoyez-le quand quelqu'un change de numéro, ou après que le mot de code a été utilisé ou entendu par d'autres.
+Revois-le quand quelqu'un change de numéro, ou après que le mot de code a été utilisé ou entendu par d'autres.
 
 ## Aller plus loin : pourquoi la détection est le mauvais objectif
 

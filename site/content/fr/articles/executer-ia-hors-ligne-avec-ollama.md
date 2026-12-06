@@ -11,7 +11,7 @@ glance: Adresse locale=127.0.0.1:11434|Internet nécessaire=pour les télécharg
 anchors: faire tourner une IA hors ligne|LLM local|Ollama|exécuter un modèle d'IA sur son ordinateur
 sources: Démarrage rapide d'Ollama|https://docs.ollama.com/quickstart;;FAQ d'Ollama|https://docs.ollama.com/faq;;Référence de la CLI d'Ollama|https://docs.ollama.com/cli;;API Ollama : generate|https://docs.ollama.com/api/generate;;API Ollama : lister les modèles|https://docs.ollama.com/api/tags;;API Ollama : authentification|https://docs.ollama.com/api/authentication;;Ollama : longueur de contexte|https://docs.ollama.com/context-length;;Ollama sur GitHub|https://github.com/ollama/ollama
 related: llm-explained, choosing-an-ai-model, ai-glossary, context, safety
-level: Beginner
+level: Débutant
 value: Un client Python en bibliothèque standard qui refuse les modèles distants et mesure la vitesse, avec une estimation de mémoire et une preuve de fonctionnement hors ligne.
 format: mini-project
 opening: direct-answer
@@ -228,9 +228,7 @@ OLLAMA_CONTEXT_LENGTH=8192 ollama serve
 - **Le téléchargement échoue derrière le réseau d'une entreprise.** Il te faut peut-être un proxy. Consulte la FAQ et demande d'abord à ton service informatique.
 - **Réponses assurées mais fausses.** Les petits modèles peuvent inventer des faits. Vérifie tout ce qui compte dans une source primaire.
 
-## Quand ce conseil ne s'applique pas
-
-Cette page traite d'une personne sur un ordinateur. Un serveur partagé par une équipe a besoin d'authentification, de journaux, de mises à jour et d'un responsable. Un environnement de travail réglementé peut interdire les logiciels non approuvés, même s'ils tournent hors ligne. Nous n'avons testé que le mode hors ligne du script. Nous n'avons mesuré ni modèles ni matériel pour cette page, nous n'affirmons donc rien sur la vitesse.
+**Quand ce conseil ne s'applique pas :** Cette page traite d'une personne sur un ordinateur. Un serveur partagé par une équipe a besoin d'authentification, de journaux, de mises à jour et d'un responsable. Un environnement de travail réglementé peut interdire les logiciels non approuvés, même s'ils tournent hors ligne. Nous n'avons testé que le mode hors ligne du script. Nous n'avons mesuré ni modèles ni matériel pour cette page, nous n'affirmons donc rien sur la vitesse.
 
 ## Questions fréquentes
 

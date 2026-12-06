@@ -29,9 +29,9 @@ La version courte de la solution est toujours la même. Laisse l'IA raccourcir l
 
 ### Erreur 1 : demander une vidéo au lieu d'affûter une promesse
 
-**Ce qui se passe.** Tu obtiens un script générique qui pourrait appartenir à n'importe quelle chaîne.
-**Pourquoi.** Le modèle ignore ce que tu as testé, ce que tu penses et qui te regarde ; il fait donc la moyenne d'internet.
-**Solution.** Demande d'abord uniquement un angle, en précisant le public :
+**Ce qui se passe :** Tu obtiens un script générique qui pourrait appartenir à n'importe quelle chaîne.
+**Pourquoi :** Le modèle ignore ce que tu as testé, ce que tu penses et qui te regarde ; il fait donc la moyenne d'internet.
+**Solution :** Demande d'abord uniquement un angle, en précisant le public :
 
 > Je fais des vidéos pour débutants sur le montage vidéo à la maison. Idée : « pourquoi mon vieux portable bat le nouveau en montage ». Propose cinq façons d'en faire une promesse claire au spectateur, chacune en une phrase. Puis liste trois questions qu'un spectateur sceptique poserait.
 
@@ -39,37 +39,37 @@ Choisis un angle et écris-le en haut de tes notes. Tout ce qui suit sert cette 
 
 ### Erreur 2 : laisser le modèle inventer la matière
 
-**Ce qui se passe.** Le plan contient des « tests » et des « résultats » que tu n'as jamais réalisés.
-**Pourquoi.** Les modèles comblent les vides avec assurance, un problème expliqué dans notre guide des [hallucinations de l'IA](@guide:hallucination).
-**Solution.** Colle tes propres puces, tes notes de benchmark ou une transcription vocale de deux minutes, puis demande un plan de cinq à sept parties avec la durée parlée estimée de chacune. Termine par : « Quelle partie est la plus faible ou la plus susceptible de faire partir les spectateurs ? » Pour des techniques plus poussées, vois le guide d'ingénierie de prompt.
+**Ce qui se passe :** Le plan contient des « tests » et des « résultats » que tu n'as jamais réalisés.
+**Pourquoi :** Les modèles comblent les vides avec assurance, un problème expliqué dans notre guide des [hallucinations de l'IA](@guide:hallucination).
+**Solution :** Colle tes propres puces, tes notes de benchmark ou une transcription vocale de deux minutes, puis demande un plan de cinq à sept parties avec la durée parlée estimée de chacune. Termine par : « Quelle partie est la plus faible ou la plus susceptible de faire partir les spectateurs ? » Pour des techniques plus poussées, vois le [guide de l'ingénierie de prompts](@guide:prompt-engineering-guide).
 
 ## Les erreurs pendant l'écriture du script
 
 ### Erreur 3 : enregistrer le premier brouillon tel quel
 
-**Ce qui se passe.** Toutes les vidéos finissent par se ressembler, et pas à toi.
-**Pourquoi.** Beaucoup rédiger avec l'IA aplatit la voix vers un style par défaut.
-**Solution.** Donne un échantillon de ta voix (un paragraphe d'une ancienne vidéo) et demande le brouillon par morceaux : accroche, parties principales, conclusion. Fais ensuite une passe humaine. Coupe ce que tu ne dirais pas à voix haute, remplace les exemples génériques par ton vécu, ajoute des détails que toi seul connais (noms de modèles, réglages, tes propres erreurs) et garde dans chaque vidéo une partie entièrement écrite avec tes mots.
+**Ce qui se passe :** Toutes les vidéos finissent par se ressembler, et pas à toi.
+**Pourquoi :** Beaucoup rédiger avec l'IA aplatit la voix vers un style par défaut.
+**Solution :** Donne un échantillon de ta voix (un paragraphe d'une ancienne vidéo) et demande le brouillon par morceaux : accroche, parties principales, conclusion. Fais ensuite une passe humaine. Coupe ce que tu ne dirais pas à voix haute, remplace les exemples génériques par ton vécu, ajoute des détails que toi seul connais (noms de modèles, réglages, tes propres erreurs) et garde dans chaque vidéo une partie entièrement écrite avec tes mots.
 
 ### Erreur 4 : lire des affirmations que personne n'a vérifiées
 
-**Ce qui se passe.** Une caractéristique, un prix ou une affirmation sur la santé erronés passent à l'écran et restent à jamais dans les commentaires.
-**Pourquoi.** Une phrase fluide semble vraie. De plus, caractéristiques et prix changent après l'entraînement du modèle.
-**Solution.** Tiens un registre des affirmations (voir « Sous le capot » plus bas) et dis à l'écran « au moment de l'enregistrement » ou « vérifie le prix actuel ».
+**Ce qui se passe :** Une caractéristique, un prix ou une affirmation sur la santé erronés passent à l'écran et restent à jamais dans les commentaires.
+**Pourquoi :** Une phrase fluide semble vraie. De plus, caractéristiques et prix changent après l'entraînement du modèle.
+**Solution :** Tiens un registre des affirmations (voir « Sous le capot » plus bas) et dis à l'écran « au moment de l'enregistrement » ou « vérifie le prix actuel ».
 
 ### Erreur 5 : se fier à des horodatages inventés
 
-**Ce qui se passe.** Les chapitres renvoient aux mauvais moments.
-**Pourquoi.** Le modèle n'a jamais vu ton montage final, il devine donc.
-**Solution.** Demande une description avec seulement un résumé, puis reconstruis chaque horodatage à partir du montage terminé.
+**Ce qui se passe :** Les chapitres renvoient aux mauvais moments.
+**Pourquoi :** Le modèle n'a jamais vu ton montage final, il devine donc.
+**Solution :** Demande une description avec seulement un résumé, puis reconstruis chaque horodatage à partir du montage terminé.
 
 ## Les erreurs au moment de publier
 
 ### Erreur 6 : choisir le titre le plus accrocheur
 
-**Ce qui se passe.** Tu gagnes un clic et tu perds la confiance quand la vidéo ne tient pas parole.
-**Pourquoi.** Demander vingt options récompense l'exagération si tu ne les juges pas.
-**Solution.** Génères-en vingt, retiens-en deux ou trois et soumets chacun à ces tests :
+**Ce qui se passe :** Tu gagnes un clic et tu perds la confiance quand la vidéo ne tient pas parole.
+**Pourquoi :** Demander vingt options récompense l'exagération si tu ne les juges pas.
+**Solution :** Génères-en vingt, retiens-en deux ou trois et soumets chacun à ces tests :
 
 | Test | Question à poser |
 | --- | --- |
@@ -80,22 +80,22 @@ Choisis un angle et écris-le en haut de tes notes. Tout ce qui suit sert cette 
 
 ### Erreur 7 : deviner la règle de divulgation
 
-**Ce qui se passe.** Une scène synthétique réaliste est mise en ligne sans mention, et tu risques qu'un libellé soit ajouté d'office ou des sanctions.
-**Pourquoi.** La règle porte sur ce que montre le contenu, pas sur le fait que l'IA soit intervenue dans ton travail, et la confusion est facile.
-**Solution.** Relis la page d'aide actuelle avant chaque mise en ligne. La page de YouTube sur le [signalement des contenus modifiés ou synthétiques](https://support.google.com/youtube/answer/14328491) explique ce qui exige une mention et où la définir dans YouTube Studio. L'[article associé du blog YouTube](https://blog.youtube/news-and-events/disclosing-ai-generated-content) donne le contexte, et un autre article explique comment les mentions [« How this content was made »](https://support.google.com/youtube/answer/15447836) (comment ce contenu a été créé) apparaissent aux spectateurs. N'imite jamais la voix ou le visage d'une personne réelle sans autorisation.
+**Ce qui se passe :** Une scène synthétique réaliste est mise en ligne sans mention, et tu risques qu'un libellé soit ajouté d'office ou des sanctions.
+**Pourquoi :** La règle porte sur ce que montre le contenu, pas sur le fait que l'IA soit intervenue dans ton travail, et la confusion est facile.
+**Solution :** Relis la page d'aide actuelle avant chaque mise en ligne. La page de YouTube sur le [signalement des contenus modifiés ou synthétiques](https://support.google.com/youtube/answer/14328491) explique ce qui exige une mention et où la définir dans YouTube Studio. L'[article associé du blog YouTube](https://blog.youtube/news-and-events/disclosing-ai-generated-content) donne le contexte, et un autre article explique comment les mentions [« How this content was made »](https://support.google.com/youtube/answer/15447836) (comment ce contenu a été créé) apparaissent aux spectateurs. N'imite jamais la voix ou le visage d'une personne réelle sans autorisation.
 
 ### Erreur 8 : coller du contenu privé dans un outil dont tu n'as pas lu les conditions
 
-**Ce qui se passe.** Des conditions de sponsoring non publiées ou des messages privés se retrouvent dans un outil grand public.
-**Pourquoi.** C'est le moyen le plus rapide d'obtenir un résumé.
-**Solution.** Vérifie d'abord les réglages de données de l'outil. Notre guide pour [utiliser l'IA en sécurité](@guide:safety) liste des réflexes quotidiens, et notre sélection d'outils d'IA gratuits aide à tester des options sans payer. Pour automatiser des étapes répétitives, comme verser des notes dans un gabarit, le [tutoriel n8n pour débutants](@guide:n8n-tutorial-beginners) est une entrée en douceur.
+**Ce qui se passe :** Des conditions de sponsoring non publiées ou des messages privés se retrouvent dans un outil grand public.
+**Pourquoi :** C'est le moyen le plus rapide d'obtenir un résumé.
+**Solution :** Vérifie d'abord les réglages de données de l'outil. Notre guide pour [utiliser l'IA en sécurité](@guide:safety) liste des réflexes quotidiens, et notre sélection d'[outils d'IA gratuits](@guide:best-free-ai-tools) aide à tester des options sans payer. Pour automatiser des étapes répétitives, comme verser des notes dans un gabarit, le [tutoriel n8n pour débutants](@guide:n8n-tutorial-beginners) est une entrée en douceur.
 
 ## Sous le capot : un registre des affirmations et un tableau de divulgation
 
 L'erreur d'IA la plus coûteuse sur une chaîne est une affirmation fausse, dite avec assurance face caméra. Après le brouillon du script, colle ce prompt en remplaçant les parties entre chevrons.
 
 ```text
-Voici le brouillon de mon script. Ne le réécris PAS.
+Voici le brouillon de mon script. Ne le réécris pas.
 Liste chaque affirmation factuelle dans un tableau avec les colonnes :
 # | affirmation (mots exacts) | type (mon test / caractéristique produit / prix / statistique / opinion) | comment vérifier
 Marque « SOURCE NÉCESSAIRE » tout ce dont je n'ai pas dit qu'il venait de mes propres tests.
@@ -117,9 +117,9 @@ La page indique aussi que le défaut répété de signalement peut entraîner l'
 
 Un calcul qui vaut la peine : générer 20 titres et en tester 3 prend quelques minutes, mais un titre trompeur peut coûter la confiance du public pendant des mois. Deux autres pièges : un plan qui calque point par point la vidéo d'un concurrent (ajoute ton propre test ou ton histoire) et un calendrier sans rythme. Un schéma qui fonctionne en solo : lundi choisir une promesse, mardi faire le plan et réunir les preuves, mercredi rédiger et corriger à la voix, jeudi tourner et monter, vendredi titres, description, checklist et publication.
 
-**Quand cela ne s'applique PAS.** Si ta chaîne repose surtout sur les médias synthétiques, l'actualité ou la santé, l'exigence de divulgation et d'exactitude est plus haute et les détails des règles comptent plus que n'importe quel conseil d'ici. Si tu as déjà une routine d'écriture efficace, n'ajoute l'IA qu'à l'étape qui te ralentit.
+**Quand ce conseil ne s'applique pas :** si ta chaîne repose surtout sur les médias synthétiques, l'actualité ou la santé, l'exigence de divulgation et d'exactitude est plus haute et les détails des règles comptent plus que n'importe quel conseil d'ici. Si tu as déjà une routine d'écriture efficace, n'ajoute l'IA qu'à l'étape qui te ralentit.
 
-Pour transformer tes propres leçons en routine reproductible, télécharge notre [checklist de méthode avec l'IA](@res:free-workflow) gratuite et adapte-la à ta chaîne.
+Pour transformer tes propres leçons en routine reproductible, télécharge notre [checklist gratuite du workflow d'IA](@res:free-workflow) et adapte-la à ta chaîne.
 
 ## À retenir
 

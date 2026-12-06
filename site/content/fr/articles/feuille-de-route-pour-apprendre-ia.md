@@ -13,7 +13,7 @@ glance: Durée=30 jours, environ 20 minutes par jour|Résultat=Un workflow perso
 anchors: feuille de route pour apprendre l'IA|apprendre l'IA pour débutants|apprendre l'IA pas à pas|comment apprendre l'IA de zéro
 sources: Google Machine Learning Crash Course|https://developers.google.com/machine-learning/crash-course;;Glossaire du Machine Learning de Google|https://developers.google.com/machine-learning/glossary;;OpenAI Docs : prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Cadre de gestion des risques de l'IA du NIST|https://www.nist.gov/itl/ai-risk-management-framework
 related: tokens, prompts, agents, free-workflow
-level: Beginner
+level: Débutant
 verified: 2026-12-02
 value: Un calcul de budget temps, un journal d'apprentissage à copier-coller avec une colonne de vérification et un tableau de décision pour les 30 jours suivants (utiliser, automatiser ou construire).
 format: mini-project
@@ -59,7 +59,7 @@ Copie ce tableau dans ta note de feuille de route, ouvre chaque guide une fois p
 | Semaine | Thème et étapes quotidiennes | Projet de la semaine |
 | --- | --- | --- |
 | 1 (jours 1 à 7) | Bases. Parcours le [glossaire de l'IA](@guide:ai-glossary) et repère dix termes inconnus ; lis [ce que sont les tokens](@guide:tokens) et estime les tokens d'un e-mail ; lis [comment fonctionne un LLM](@guide:llm-explained) ; lis le guide sur la [fenêtre de contexte](@guide:context) et teste-la dans une longue discussion ; lis le [guide des hallucinations](@guide:hallucination) et vérifie trois sources données par un assistant ; explique un chatbot en un paragraphe ; révise | Un aide-mémoire d'une page avec tes dix termes |
-| 2 (jours 8 à 14) | Prompts. Lis le guide de prompt engineering et note objectif, contexte, contraintes et format ; réécris un prompt vague avec les quatre ; pose une question de trois façons ; essaie le [guide des prompts pour débutants](@guide:prompts) ; monte un squelette à partir des [modèles de prompts pour le travail](@guide:prompt-templates-for-work) ; demande à l'assistant de contester ton plan ; garde tes cinq meilleurs | Cinq prompts réutilisables pour des tâches que tu fais vraiment (le [guide de prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering) d'OpenAI aide quand l'un d'eux déçoit) |
+| 2 (jours 8 à 14) | Prompts. Lis le guide d'ingénierie de prompts et note objectif, contexte, contraintes et format ; réécris un prompt vague avec les quatre ; pose une question de trois façons ; essaie le [guide des prompts pour débutants](@guide:prompts) ; monte un squelette à partir des [modèles de prompts pour le travail](@guide:prompt-templates-for-work) ; demande à l'assistant de contester ton plan ; garde tes cinq meilleurs | Cinq prompts réutilisables pour des tâches que tu fais vraiment (le [guide d'ingénierie de prompts](https://developers.openai.com/api/docs/guides/prompt-engineering) d'OpenAI aide quand l'un d'eux déçoit) |
 | 3 (jours 15 à 21) | Outils et confiance. Lis le guide des meilleurs outils d'IA gratuits et choisis-en deux ; fais la même tâche avec les deux (notre [guide pour choisir un modèle](@guide:choosing-an-ai-model) donne une méthode) ; passe en revue les réglages de confidentialité avec la [checklist confidentialité IA](@guide:ai-privacy-checklist) ; lis [utiliser l'IA en sécurité](@guide:safety) et écris ta liste « ne jamais coller » ; combine des outils sur une tâche ; lis le guide sur les [agents IA](@guide:agents) ; range tes notes | Une fiche « outils et confiance » d'une page : outils, points forts, réglages vérifiés et données que tu ne colleras jamais |
 | 4 (jours 22 à 28) | Workflow. Choisis une tâche hebdomadaire, comme transformer des notes de réunion en actions ; cartographie entrée, prompt, contrôle, sortie et l'endroit où un humain relit ; exécute-la à la main ; corrige l'étape la plus faible ; rédige un mode d'emploi ; en option, regarde comment [n8n pour débutants](@guide:n8n-tutorial-beginners) pourrait automatiser une étape ; chronomètre face à l'ancienne méthode | Un workflow documenté |
 
@@ -105,15 +105,13 @@ Les jours 29 et 30, tu regarderas en arrière et demanderas : quelles idées pui
 
 L'ordre est voulu : d'abord le vocabulaire, pour que les tokens, les fenêtres de contexte et les hallucinations expliquent la plupart des surprises à venir ; puis les prompts, la compétence au plus fort effet de levier car elle améliore toutes les autres étapes ; ensuite les outils et la confidentialité ; enfin un workflow que tu documentes. Le [glossaire du Machine Learning](https://developers.google.com/machine-learning/glossary) de Google est une bonne référence quand un terme d'un guide t'est inconnu.
 
-### Quand cela ne s'applique PAS
-
-Si tu te reconvertis dans l'ingénierie du machine learning, 30 jours d'usage d'outils ne sont que la première étape, et il te faudra des mathématiques et de la programmation. Si ton employeur restreint les outils d'IA, suis sa politique et entraîne-toi seulement sur du contenu public. Si tu écris déjà de bons prompts, saute la semaine 2 et consacre ce temps à la semaine 4.
+**Quand ce conseil ne s'applique pas :** Si tu te reconvertis dans l'ingénierie du machine learning, 30 jours d'usage d'outils ne sont que la première étape, et il te faudra des mathématiques et de la programmation. Si ton employeur restreint les outils d'IA, suis sa politique et entraîne-toi seulement sur du contenu public. Si tu écris déjà de bons prompts, saute la semaine 2 et consacre ce temps à la semaine 4.
 
 ## Commence ta première semaine aujourd'hui
 
 Ouvre la [ressource gratuite sur le workflow](@res:free-workflow), copie le modèle dans une application de notes à côté de ton journal et planifie pour demain ta première séance de vingt minutes.
 
-## Points clés
+## À retenir
 
 - Un plan court et structuré vaut mieux qu'un flux de contenu sans fin.
 - Les bases d'abord, puis les prompts, puis les outils et la confiance, puis un workflow documenté.

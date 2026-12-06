@@ -1,13 +1,13 @@
 ---
 id: hallucination
-title: Hallucination IA : 7 erreurs fréquentes et leurs remèdes
+title: Hallucination IA : 7 erreurs fréquentes et leurs solutions
 seo_title: Hallucination IA : définition, causes et comment les éviter
 description: Hallucination IA, c'est quoi ? Définition, causes, exemples à risque et réflexes concrets pour repérer et réduire les réponses inventées.
 date: 2026-11-27
 order: 10
 resource: hallucination
 related: rag, prompts, tokens
-value: A stakes-based decision table, a quote-verification snippet and a 10-question probe set that turn hallucination advice into a routine you can run today.
+value: Un tableau de décision selon les enjeux, un script de vérification des citations et un jeu de 10 questions-sondes qui transforment les conseils sur les hallucinations en une routine applicable dès aujourd'hui.
 verified: 2026-12-02
 format: mistakes
 opening: generic-you-situation
@@ -16,7 +16,7 @@ sources: Survey of Hallucination in Natural Language Generation (Ji et al.)|http
 
 Tu demandes une source à un assistant IA, et il te sort une jolie référence, avec auteurs, revue et année. Tu la cherches : l'article n'existe pas. C'est une **hallucination** : une réponse qui paraît fluide et sûre d'elle, mais qui est fausse, non étayée ou inventée. Les chercheurs l'étudient depuis des années, comme dans cette [synthèse sur l'hallucination en génération de langage naturel](https://arxiv.org/abs/2202.03629). Le modèle n'a aucune intention de te tromper : il a produit un texte qui avait l'air juste.
 
-Les hallucinations suivent des schémas, et les erreurs que l'on commet face à elles aussi. Voici sept erreurs que l'on retrouve sans cesse. Pour chacune : ce qui se passe, pourquoi, et le remède.
+Les hallucinations suivent des schémas, et les erreurs que l'on commet face à elles aussi. Voici sept erreurs que l'on retrouve sans cesse. Pour chacune : ce qui se passe, pourquoi, et la solution.
 
 ## Erreurs sur ce qui « a l'air juste » (1 à 3)
 
@@ -26,7 +26,7 @@ Les hallucinations suivent des schémas, et les erreurs que l'on commet face à 
 
 **Pourquoi :** un modèle de langage est entraîné à prédire un texte probable. Sa mission centrale est de produire un texte **plausible**, pas de vérifier qu'il est **vrai**, et il emploie le même ton assuré pour des faits qu'il connaît bien et pour des souvenirs à moitié flous. Sa connaissance est aussi compressée plutôt que rangée dans une base bien propre : les détails rares peuvent être flous ou absents, et elle s'arrête à une date limite.
 
-**Remède :** traite chaque sortie comme un brouillon à vérifier. Commence par les affirmations les plus faciles à falsifier : noms, chiffres, dates, citations et liens.
+**Solution :** traite chaque sortie comme un brouillon à vérifier. Commence par les affirmations les plus faciles à falsifier : noms, chiffres, dates, citations et liens.
 
 ### Erreur 2 : se fier à une référence parce qu'elle ressemble à une référence
 
@@ -34,7 +34,7 @@ Les hallucinations suivent des schémas, et les erreurs que l'on commet face à 
 
 **Pourquoi :** le *format* d'une référence est facile à imiter sans qu'aucun article réel existe derrière. Quand l'information manque, le modèle comble le trou avec quelque chose qui colle au format d'une réponse.
 
-**Remède :** cherche le titre et l'auteur dans une bibliothèque, une base de données ou sur le site de l'éditeur. Si tu ne trouves rien, considère que ça n'existe pas. Ouvre chaque lien et lis le passage censé appuyer l'affirmation.
+**Solution :** cherche le titre et l'auteur dans une bibliothèque, une base de données ou sur le site de l'éditeur. Si tu ne trouves rien, considère que ça n'existe pas. Ouvre chaque lien et lis le passage censé appuyer l'affirmation.
 
 ### Erreur 3 : poser des questions qui orientent la réponse
 
@@ -42,7 +42,7 @@ Les hallucinations suivent des schémas, et les erreurs que l'on commet face à 
 
 **Pourquoi :** la question suppose l'existence du rapport, et le modèle construit sur cette prémisse au lieu de la contester.
 
-**Remède :** pose la question de façon neutre (« Existe-t-il un rapport de 2019 de X sur Y ? ») et autorise le refus : « Si tu n'es pas sûr, dis-le. N'invente pas de sources. »
+**Solution :** pose la question de façon neutre (« Existe-t-il un rapport de 2019 de X sur Y ? ») et autorise le refus : « Si tu n'es pas sûr, dis-le. N'invente pas de sources. »
 
 ## Erreurs sur les relances et les sources (4 et 5)
 
@@ -52,7 +52,7 @@ Les hallucinations suivent des schémas, et les erreurs que l'on commet face à 
 
 **Pourquoi :** une deuxième réponse est une nouvelle génération de texte plausible, pas un audit de la première.
 
-**Remède :** demande le fondement : « Cite la phrase du texte qui appuie cette affirmation. » Ou repose la question autrement : si la réponse change d'un essai à l'autre, considère-la comme incertaine. Mieux encore, recoupe avec une source indépendante.
+**Solution :** demande le fondement : « Cite la phrase du texte qui appuie cette affirmation. » Ou repose la question autrement : si la réponse change d'un essai à l'autre, considère-la comme incertaine. Mieux encore, recoupe avec une source indépendante.
 
 ### Erreur 5 : ne pas fournir le texte source
 
@@ -60,7 +60,7 @@ Les hallucinations suivent des schémas, et les erreurs que l'on commet face à 
 
 **Pourquoi :** sans matière sur laquelle s'appuyer, le modèle retombe sur des schémas généraux.
 
-**Remède :** fournis le texte et demande de répondre **uniquement** à partir de lui :
+**Solution :** fournis le texte et demande de répondre **uniquement** à partir de lui :
 
 ```
 Réponds uniquement à partir du texte entre les balises <document>.
@@ -82,7 +82,7 @@ Quand la source est trop volumineuse pour être collée, la [génération augmen
 
 **Pourquoi :** un assistant connecté au web peut mal lire une page, la résumer abusivement ou citer une source qui n'appuie pas l'affirmation.
 
-**Remède :** ouvre les sources et lis le passage concerné. Préfère les réponses qui montrent leurs sources, et dose ton effort selon l'enjeu :
+**Solution :** ouvre les sources et lis le passage concerné. Préfère les réponses qui montrent leurs sources, et dose ton effort selon l'enjeu :
 
 | Situation | Routine minimale | Contrepartie |
 | --- | --- | --- |
@@ -97,7 +97,7 @@ Quand la source est trop volumineuse pour être collée, la [génération augmen
 
 **Pourquoi :** dans les longues réponses en plusieurs étapes, de petites erreurs initiales se propagent, et les chiffres, statistiques et détails obscurs sont justement l'endroit où se cachent des valeurs plausibles mais fausses.
 
-**Remède :** fais une passe simple. Surligne chaque affirmation vérifiable, marque-la **vérifiée**, **non vérifiée** ou **supprimée**, contrôle auprès d'une source primaire, remplace ce que tu ne peux pas vérifier par une formulation prudente ou supprime-le, et garde une trace des sources.
+**Solution :** fais une passe simple. Surligne chaque affirmation vérifiable, marque-la **vérifiée**, **non vérifiée** ou **supprimée**, contrôle auprès d'une source primaire, remplace ce que tu ne peux pas vérifier par une formulation prudente ou supprime-le, et garde une trace des sources.
 
 ## Pour aller plus loin : pourquoi le plancher n'est pas zéro
 
@@ -127,7 +127,7 @@ for q in quotes:
 
 Écris dix questions dont tu connais déjà les réponses : quatre faits courants, trois faits obscurs, deux avec une prémisse fausse (un rapport qui n'existe pas) et une qui demande une référence. Pose-les à l'assistant que tu utilises, note juste, faux et « a reconnu ne pas savoir », puis recommence après chaque changement de modèle. C'est ta propre mesure : tu n'as pas besoin du score de quelqu'un d'autre.
 
-**Quand ces conseils ne s'appliquent PAS :** pour l'écriture créative, la fiction ou le brainstorming, le contenu « inventé » est justement le but, et vérifier n'a pas de sens. Pour les tâches qui ont un vérificateur automatique (du code avec des tests, un calcul que tu peux refaire), lance ce vérificateur plutôt qu'une routine manuelle.
+**Quand ce conseil ne s'applique pas :** pour l'écriture créative, la fiction ou le brainstorming, le contenu « inventé » est justement le but, et vérifier n'a pas de sens. Pour les tâches qui ont un vérificateur automatique (du code avec des tests, un calcul que tu peux refaire), lance ce vérificateur plutôt qu'une routine manuelle.
 
 Tu veux une version imprimable ? Télécharge [la checklist gratuite de vérification des réponses IA](@res:hallucination) ci-dessous.
 
@@ -139,7 +139,9 @@ Tu veux une version imprimable ? Télécharge [la checklist gratuite de vérific
 - Vérifie les détails précis, ouvre les sources et recoupe les affirmations importantes.
 - Réduis le risque en fournissant le texte source, en autorisant le « je ne sais pas », en resserrant les tâches et en vérifiant selon l'enjeu.
 
-**Sources (vérifiées le 2026-12-02)**
+## Sources
+
+Dernière vérification : 2026-12-02.
 
 - [Survey of Hallucination in Natural Language Generation, Ji et al.](https://arxiv.org/abs/2202.03629)
 - [Calibrated Language Models Must Hallucinate, Kalai et Vempala](https://arxiv.org/abs/2311.14648)

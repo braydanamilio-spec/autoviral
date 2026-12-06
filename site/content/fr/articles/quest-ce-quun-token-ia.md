@@ -6,7 +6,7 @@ date: 2026-11-18
 order: 1
 resource: tokens
 related: context, caching, prompts
-value: Adds a verified token-counting snippet, a worked cost calculation for growing chats, and a failure-mode list with primary-source links.
+value: Un extrait de code vérifié pour compter les tokens, un calcul de coût détaillé pour des conversations qui s'allongent et une liste de pièges avec liens vers les sources primaires.
 verified: 2026-12-02
 format: myth-fact
 opening: generic-you-situation
@@ -21,9 +21,9 @@ Un token (« jeton » en français) est un petit morceau de texte que le modèle
 **Idée reçue 1 : « Un token, c'est un mot »**
 
 
-**Ce qui est vrai.** Un mot court et fréquent tient souvent en un seul token, mais un mot long, un nom propre rare, un nombre ou un signe de ponctuation peuvent en demander plusieurs. La règle empirique d'OpenAI pour l'anglais courant : environ quatre caractères, soit à peu près trois quarts de mot, par token.
+**Ce qui est vrai :** Un mot court et fréquent tient souvent en un seul token, mais un mot long, un nom propre rare, un nombre ou un signe de ponctuation peuvent en demander plusieurs. La règle empirique d'OpenAI pour l'anglais courant : environ quatre caractères, soit à peu près trois quarts de mot, par token.
 
-**Preuve.** L'article d'aide d'OpenAI [What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) donne cette règle et précise que les décomptes varient. Utilise-la pour des ordres de grandeur, pas davantage (valeurs pour de l'anglais) :
+**Preuve :** L'article d'aide d'OpenAI [What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) donne cette règle et précise que les décomptes varient. Utilise-la pour des ordres de grandeur, pas davantage (valeurs pour de l'anglais) :
 
 | Texte | Taille approximative en tokens |
 | --- | --- |
@@ -35,37 +35,37 @@ Un token (« jeton » en français) est un petit morceau de texte que le modèle
 **Idée reçue 2 : « Les tokens, c'est ce que je tape »**
 
 
-**Ce qui est vrai.** Le décompte inclut les instructions système, les messages précédents, les fichiers joints, les résultats d'outils et la réponse elle-même. La plupart des API facturent l'entrée et la sortie séparément, et la sortie coûte en général plus cher par token.
+**Ce qui est vrai :** Le décompte inclut les prompts système, les messages précédents, les fichiers joints, les résultats d'outils et la réponse elle-même. La plupart des API facturent l'entrée et la sortie séparément, et la sortie coûte en général plus cher par token.
 
-**Preuve.** La documentation [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) d'Anthropic liste ce qui remplit la fenêtre, et la page tarifaire de ton fournisseur affiche des prix distincts pour l'entrée et la sortie. C'est aussi pour cela que la [fenêtre de contexte](@guide:context) se remplit plus vite qu'on ne le croit.
+**Preuve :** La documentation [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) d'Anthropic liste ce qui remplit la fenêtre, et la page tarifaire de ton fournisseur affiche des prix distincts pour l'entrée et la sortie. C'est aussi pour cela que la [fenêtre de contexte](@guide:context) se remplit plus vite qu'on ne le croit.
 
 **Idée reçue 3 : « Une réponse courte, c'est une facture légère »**
 
 
-**Ce qui est vrai.** Certains modèles dépensent des tokens en raisonnement interne avant de répondre. Ces tokens de réflexion peuvent compter dans la sortie et dans la fenêtre. Une réponse de deux lignes peut cacher beaucoup de travail.
+**Ce qui est vrai :** Certains modèles dépensent des tokens en raisonnement interne avant de répondre. Ces tokens de réflexion peuvent compter dans la sortie et dans la fenêtre. Une réponse de deux lignes peut cacher beaucoup de travail.
 
-**Preuve.** La page Context windows d'Anthropic décrit le traitement des tokens de réflexion dans la fenêtre. Les règles de facturation diffèrent selon le fournisseur et le modèle : lis les notes tarifaires du tien au lieu de supposer.
+**Preuve :** La page Context windows d'Anthropic décrit le traitement des tokens de réflexion dans la fenêtre. Les règles de facturation diffèrent selon le fournisseur et le modèle : lis les notes tarifaires du tien au lieu de supposer.
 
 **Idée reçue 4 : « Tous les fournisseurs comptent pareil »**
 
 
-**Ce qui est vrai.** Chaque famille de modèles a son tokenizer et son vocabulaire, donc le même texte donne des totaux différents. Les vocabulaires changent aussi d'une génération à l'autre au sein d'une même famille.
+**Ce qui est vrai :** Chaque famille de modèles a son tokenizer et son vocabulaire, donc le même texte donne des totaux différents. Les vocabulaires changent aussi d'une génération à l'autre au sein d'une même famille.
 
-**Preuve.** La documentation [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) d'Anthropic couvre Claude, la bibliothèque open source [tiktoken](https://github.com/openai/tiktoken) couvre les encodages OpenAI, et Google documente séparément les [tokens Gemini](https://aistudio.google.com/docs/tokens). Anthropic indique aussi que Claude 4.7 et les versions suivantes utilisent un tokenizer plus récent, qui produit environ 30 % de tokens en plus pour le même texte : une ancienne estimation peut donc devenir fausse après une mise à jour de modèle.
+**Preuve :** La documentation [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) d'Anthropic couvre Claude, la bibliothèque open source [tiktoken](https://github.com/openai/tiktoken) couvre les encodages OpenAI, et Google documente séparément les [tokens Gemini](https://aistudio.google.com/docs/tokens). Anthropic indique aussi que Claude 4.7 et les versions suivantes utilisent un tokenizer plus récent, qui produit environ 30 % de tokens en plus pour le même texte : une ancienne estimation peut donc devenir fausse après une mise à jour de modèle.
 
 **Idée reçue 5 : « Le français et le code coûtent comme l'anglais »**
 
 
-**Ce qui est vrai.** Les tokenizers sont construits sur de vastes corpus où l'anglais domine souvent. Le français, avec ses accents, ses élisions (« l'», « qu'») et ses mots composés, est fréquemment découpé en davantage de morceaux, comme beaucoup d'autres langues. Le code et le JSON indenté ajoutent des tokens par l'indentation, les accolades, les guillemets et les noms longs. Il n'existe pas de multiplicateur unique fiable.
+**Ce qui est vrai :** Les tokenizers sont construits sur de vastes corpus où l'anglais domine souvent. Le français, avec ses accents, ses élisions (« l' », « qu' ») et ses mots composés, est fréquemment découpé en davantage de morceaux, comme beaucoup d'autres langues. Le code et le JSON indenté ajoutent des tokens par l'indentation, les accolades, les guillemets et les noms longs. Il n'existe pas de multiplicateur unique fiable.
 
-**Preuve.** L'article d'OpenAI cité plus haut note que les décomptes varient selon la langue. Nous n'avons pas fait de benchmark nous-mêmes : le bon réflexe est de mesurer ton propre texte (section suivante).
+**Preuve :** L'article d'OpenAI cité plus haut note que les décomptes varient selon la langue. Nous n'avons pas fait de benchmark nous-mêmes : le bon réflexe est de mesurer ton propre texte (section suivante).
 
 **Idée reçue 6 : « Le décompte est exact »**
 
 
-**Ce qui est vrai.** Les compteurs sont très utiles, mais pas parfaits pour une prévision de facture. Anthropic présente son décompte comme une estimation, et le chiffre réel peut différer légèrement.
+**Ce qui est vrai :** Les compteurs sont très utiles, mais pas parfaits pour une prévision de facture. Anthropic présente son décompte comme une estimation, et le chiffre réel peut différer légèrement.
 
-**Preuve.** La page [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) d'Anthropic le dit en toutes lettres. Sers-toi du compteur pour planifier, et des champs d'usage renvoyés avec chaque réponse pour connaître la vérité.
+**Preuve :** La page [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) d'Anthropic le dit en toutes lettres. Sers-toi du compteur pour planifier, et des champs d'usage renvoyés avec chaque réponse pour connaître la vérité.
 
 ## Vérifie par toi-même en cinq minutes
 
@@ -88,11 +88,11 @@ Comment lire le résultat : compare le nombre de caractères par token d'un exem
 
 ## Ce que coûte une conversation qui s'allonge
 
-Prenons un calcul avec ses hypothèses. Tu colles un rapport de 3 000 mots, soit environ 4 000 tokens d'après la règle empirique (et sans doute davantage en français). Tes 50 mots de consigne font à peu près 70 tokens, le résumé de 200 mots environ 270. Ce premier tour envoie donc environ 4 070 tokens en entrée et en reçoit environ 270 en sortie.
+Prenons un calcul avec ses hypothèses. Tu colles un rapport de 3 000 mots, soit environ 4 000 tokens d'après la règle empirique (et sans doute davantage en français). Tes 50 mots de consigne font à peu près 70 tokens, le résumé de 200 mots environ 270. Ce premier tour envoie donc environ 4 070 tokens d'entrée et en reçoit environ 270 de sortie.
 
 Tu poses une question de suivi dans la même conversation : beaucoup d'applications renvoient tout l'échange précédent, et le tour suivant démarre au-dessus de 4 300 tokens avant même que tu aies écrit un mot. Ouvrir une nouvelle conversation, ou repartir d'un court résumé écrit par toi, évite cette répétition. Si tu envoies les mêmes longues instructions à chaque requête, le [prompt caching](@guide:caching) peut baisser le prix de la partie répétée. Des demandes précises ([nos réflexes de prompt](@guide:prompts)) gardent entrée et sortie courtes, et la [récupération (RAG)](@guide:rag) n'envoie que les passages utiles au lieu du rapport entier.
 
-## Aller plus loin
+## Pour aller plus loin
 
 **Comment le décompte fonctionne vraiment.** La plupart des tokenizers reposent sur une forme de *byte pair encoding* : les suites de caractères fréquentes deviennent une seule entrée du vocabulaire, les rares sont découpées. C'est pourquoi `eau` peut tenir en un token alors qu'un nom de famille peu courant en demande plusieurs.
 
@@ -105,7 +105,7 @@ Tu poses une question de suivi dans la même conversation : beaucoup d'applicati
 - Réutiliser une ancienne estimation après un changement de tokenizer chez le fournisseur.
 - Fixer une limite de sortie trop basse et obtenir une réponse coupée en pleine phrase.
 
-**Quand ce conseil ne s'applique PAS.** Si tu utilises seulement une application de chat à abonnement fixe et que tu n'atteins jamais de limite, compter les tokens ne vaut pas ton temps. La règle des quatre caractères est aussi centrée sur l'anglais : pour le français, mesure.
+**Quand ce conseil ne s'applique pas :** si tu utilises seulement une application de chat à abonnement fixe et que tu n'atteins jamais de limite, compter les tokens ne vaut pas ton temps. La règle des quatre caractères est aussi centrée sur l'anglais : pour le français, mesure.
 
 ## À retenir
 
@@ -116,7 +116,9 @@ Tu poses une question de suivi dans la même conversation : beaucoup d'applicati
 
 Envie d'un aide-mémoire d'une page ? Télécharge la [fiche gratuite sur les tokens](@res:tokens) ci-dessous et garde-la près de ton clavier.
 
-**Sources (vérifiées le 2026-12-02)**
+## Sources
+
+Dernière vérification : 2026-12-02.
 
 - [OpenAI : What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
 - [OpenAI tiktoken sur GitHub](https://github.com/openai/tiktoken)

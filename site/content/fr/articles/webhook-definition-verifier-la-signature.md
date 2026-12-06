@@ -37,7 +37,7 @@ Avec un appel d'[API](@guide:what-is-api) normal, ton programme demande et le se
 | Risque principal | Appels gaspillés, [limites de débit](@guide:rate-limit-429) | Livraisons falsifiées, répétées ou perdues |
 | Comment rattraper | À l'interrogation suivante | Réessais de l'émetteur ou outil de renvoi, s'il existe |
 
-Dans les outils sans code, un webhook est souvent le déclencheur qui lance un flux. Si c'est ton cas, commence par comprendre le flux d'automatisation de ton outil et vérifie quels contrôles de signature ton outil effectue.
+Dans les outils sans code, un webhook est souvent le déclencheur qui lance un workflow. Si c'est ton cas, commence par comprendre le workflow de ton outil et vérifie quels contrôles de signature ton outil effectue.
 
 ## Comment fonctionne la signature
 
@@ -237,7 +237,7 @@ Si tu trouves une erreur dans ce guide, [dis-le-nous](@page:contact).
 
 ### Un jeton secret dans l'URL suffit-il ?
 
-C'est plus faible. Les URL finissent souvent dans des logs et des captures d'écran, et le jeton ne dit rien sur une éventuelle modification du corps. Utilise les signatures quand l'émetteur les propose.
+C'est plus faible. Les URL finissent souvent dans des journaux et des captures d'écran, et le jeton ne dit rien sur une éventuelle modification du corps. Utilise les signatures quand l'émetteur les propose.
 
 ### Et si mon fournisseur ne signe pas ses webhooks ?
 

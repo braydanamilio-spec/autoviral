@@ -268,4 +268,4 @@ Non. N'importe quelle application de flashcards, un tableur ou le papier convien
 
 Elle peut en faire une ébauche. Tu connais tes heures réelles et tes points faibles : modifie-la et revois-la après chaque test blanc.
 
-Pour la suite : prends dix phrases de tes dernières notes et fais cinq cartes. Si tu veux aussi une feuille imprimable, le [créateur de fiches de séance et d'exercices](/fr/apps/worksheet-maker/) permet de saisir dans un document tes questions vérifiées.
+Pour la suite : prends dix phrases de tes dernières notes et fais cinq cartes. Si tu veux aussi une feuille imprimable, le [créateur de fiches de séance et d'exercices](/fr/apps/worksheet-maker/) permet de mettre tes questions vérifiées en page dans un document.

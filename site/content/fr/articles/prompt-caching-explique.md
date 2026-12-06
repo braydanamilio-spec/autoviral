@@ -6,7 +6,7 @@ date: 2026-11-20
 order: 3
 resource: caching
 related: tokens, context, claude-code
-value: Adds a break-even calculation from published price multipliers, a correct cache_control snippet and a hit-rate debugging runbook.
+value: Un calcul de seuil de rentabilité fondé sur les multiplicateurs de prix publiés, un extrait cache_control correct et un pas-à-pas de débogage du taux de hits.
 verified: 2026-12-02
 format: mini-project
 opening: quote-from-docs
@@ -99,7 +99,7 @@ L'ordre compte, voici donc la disposition à garder dans tes vrais projets :
 [ variable ]  la question en cours de l'utilisateur
 ```
 
-Autres briseurs de cache courants : un prénom d'utilisateur ou un identifiant aléatoire en haut, des exemples ou des outils réordonnés d'une requête à l'autre, de menues retouches des instructions, et un élément changeant au milieu (tout ce qui suit la première différence est recalculé).
+Autres causes courantes de rupture du cache : un prénom d'utilisateur ou un identifiant aléatoire en haut, des exemples ou des outils réordonnés d'une requête à l'autre, de menues retouches des instructions, et un élément changeant au milieu (tout ce qui suit la première différence est recalculé).
 
 ## Jalon 5 : calculer ton seuil de rentabilité (5 à 10 minutes)
 
@@ -111,7 +111,7 @@ Avec les multiplicateurs publiés par Anthropic, vérifiés le 2026-12-02 (écri
 | 2 | 2 | 1,35 |
 | 10 | 10 | 2,15 |
 
-La formule est `1,25 + 0,1 x (N - 1)`, en supposant que chaque requête tombe sur le cache. Pour un prompt ponctuel, le caching perd. Si les requêtes arrivent à plus de 5 minutes d'écart, chacune repaie l'écriture, et l'option d'1 heure peut mieux convenir. Refais le calcul avec la grille tarifaire actuelle de ton fournisseur. Les autres diffèrent : le [guide d'OpenAI](https://developers.openai.com/api/docs/guides/prompt-caching) indique que le caching est activé par défaut sur les modèles compatibles et remise l'entrée en cache jusqu'à 95 % selon le modèle, et la [documentation Gemini](https://aistudio.google.com/docs/caching) décrit un cache implicite (sans surcoût d'écriture) et un cache explicite que tu gères toi-même.
+La formule est `1,25 + 0,1 x (N - 1)`, en supposant que chaque requête tombe sur le cache. Pour un prompt ponctuel, le caching perd. Si les requêtes arrivent à plus de 5 minutes d'écart, chacune repaie l'écriture, et l'option d'1 heure peut mieux convenir. Refais le calcul avec la grille tarifaire actuelle de ton fournisseur. Les autres fournisseurs diffèrent : le [guide d'OpenAI](https://developers.openai.com/api/docs/guides/prompt-caching) indique que le caching est activé par défaut sur les modèles compatibles et remise l'entrée en cache jusqu'à 95 % selon le modèle, et la [documentation Gemini](https://aistudio.google.com/docs/caching) décrit un cache implicite (sans surcoût d'écriture) et un cache explicite que tu gères toi-même.
 
 **Résultat attendu :** une valeur de N à partir de laquelle le caching devient gagnant pour ton propre trafic.
 
@@ -122,11 +122,11 @@ Si `lus` reste à 0 alors que tu attends des hits, procède dans cet ordre :
 1. Le préfixe dépasse-t-il la longueur minimale du modèle ? Un prompt trop court n'est pas mis en cache, sans message. Ajoute des phrases répétées et réessaie.
 2. Compare les 500 premiers caractères de deux requêtes. Horodatages et identifiants sont les coupables habituels.
 3. Les définitions d'outils ou leur ordre changent-ils entre deux appels ?
-4. Plus que la durée de vie du cache s'est-il écoulé entre les appels ? Lance a puis b à la suite.
+4. Le délai entre les deux appels dépasse-t-il la durée de vie du cache ? Lance a puis b à la suite.
 5. Le bloc `cache_control` est-il sur le dernier bloc stable, et le nom du modèle est-il identique aux deux appels ?
 6. Chez OpenAI, lis `cached_tokens` dans les détails d'usage et envisage une `prompt_cache_key` stable ; les clés influencent le routage mais ne garantissent pas un hit.
 
-## Aller plus loin
+## Pour aller plus loin
 
 **Où se place le caching.** Le caching est un levier de coût parmi d'autres. Des prompts plus courts économisent des tokens de toute nature, des modèles plus petits baissent le prix par token, le [RAG](@guide:rag) évite d'envoyer des documents entiers, et résumer l'historique allège les longues conversations. Une architecture courante associe un prompt système mis en cache (voir nos [bases du prompt](@guide:prompts)), de la récupération pour les documents pertinents et un court résumé des tours précédents. Les tokens en cache occupent toujours la fenêtre : le caching change ce que tu paies, pas le fait qu'ils comptent. Voir notre guide sur la [fenêtre de contexte](@guide:context).
 
@@ -136,7 +136,7 @@ Si `lus` reste à 0 alors que tu attends des hits, procède dans cet ordre :
 
 **Sécurité et confidentialité.** Un contenu mis en cache reste ta donnée. Lis les conditions de conservation des données du fournisseur, et ne mets jamais de secrets propres à un utilisateur dans un préfixe partagé.
 
-**Quand ce conseil ne s'applique PAS.** Les applications à faible volume, les prompts sous le minimum et le trafic dilué sur des heures en tireront peu de bénéfice. Les utilisateurs d'applications de chat ne contrôlent rien de tout cela. Nos chiffres viennent de multiplicateurs publiés et d'un script illustratif ; nous n'avons pas mesuré la latence : mesure la tienne.
+**Quand ce conseil ne s'applique pas :** les applications à faible volume, les prompts sous le minimum et le trafic dilué sur des heures en tireront peu de bénéfice. Les utilisateurs d'applications de chat ne contrôlent rien de tout cela. Nos chiffres viennent de multiplicateurs publiés et d'un script illustratif ; nous n'avons pas mesuré la latence : mesure la tienne.
 
 ## À retenir
 
@@ -148,7 +148,9 @@ Si `lus` reste à 0 alors que tu attends des hits, procède dans cet ordre :
 
 Récupère la [checklist gratuite du prompt caching](@res:caching) ci-dessous pour auditer tes propres prompts avant de les mettre en production.
 
-**Sources (vérifiées le 2026-12-02)**
+## Sources
+
+Dernière vérification : 2026-12-02.
 
 - [Anthropic : Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [OpenAI : Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)

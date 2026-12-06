@@ -153,13 +153,13 @@ La bonne conclusion est **non vérifié**. Ne la partage pas. Tu n'as pas besoin
 
 ## Quand de l'argent ou la sécurité sont en jeu
 
-Une fausse image n'est souvent qu'une partie d'une arnaque : un « proche » à l'hôpital, un « colis » avec la photo d'un dommage, le profil de quelqu'un que tu n'as jamais rencontré. Dans ces cas, arrête d'analyser les pixels et vérifie la personne par un canal en lequel tu as déjà confiance. Le guide sur les appels frauduleux avec voix IA et deepfakes explique comment mettre cela en place avec ta famille.
+Une fausse image n'est souvent qu'une partie d'une arnaque : un « proche » à l'hôpital, un « colis » avec la photo d'un dommage, le profil de quelqu'un que tu n'as jamais rencontré. Dans ces cas, arrête d'analyser les pixels et vérifie la personne par un canal en lequel tu as déjà confiance. Le guide sur les [appels frauduleux avec voix IA et deepfakes](@guide:voice-clone-scams) explique comment mettre cela en place avec ta famille.
 
 Pour les habitudes quotidiennes avec les outils d'IA, le [guide pour utiliser l'IA en sécurité](@guide:safety) et la [checklist imprimable d'usage sûr de l'IA](@res:safety) sont de bons compagnons. Si tu publies toi-même des images, indique quand l'IA les a créées ou modifiées ; notre page sur le [contenu généré par IA](@page:ai) montre une façon de le déclarer.
 
 ## Pour aller plus loin : vérifier une signature ou deviner
 
-Deux sortes d'outils se confondent facilement. Un **vérificateur de provenance** contrôle une signature : cet enregistrement a-t-il été signé, et correspond-il toujours au fichier ? Un **détecteur** estime quelque chose à partir du contenu ou cherche une marque cachée. Le premier peut être catégorique sur l'enregistrement tout en ne disant rien des fichiers qui n'en ont pas. Le second peut couvrir des fichiers sans métadonnées, mais seulement dans la mesure où porte sa méthode.
+Deux sortes d'outils se confondent facilement. Un **vérificateur de provenance** contrôle une signature : cet enregistrement a-t-il été signé, et correspond-il toujours au fichier ? Un **détecteur** estime quelque chose à partir du contenu ou cherche une marque cachée. Le premier peut être catégorique sur l'enregistrement tout en ne disant rien des fichiers qui n'en ont pas. Le second peut couvrir des fichiers sans métadonnées, mais seulement dans la limite de sa méthode.
 
 Même une signature valide laisse une question : fais-tu confiance au signataire, et qu'a-t-il affirmé exactement ? Le document explicatif de la C2PA n'attribue à un signataire que certaines assertions précises et listées, et indique que l'identité n'est pas couverte par la seule spécification de base. Lis ce que dit l'enregistrement au lieu de t'arrêter à un badge.
 

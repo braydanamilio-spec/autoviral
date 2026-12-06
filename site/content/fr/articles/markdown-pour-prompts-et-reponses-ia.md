@@ -38,7 +38,7 @@ Un tableau avec les colonnes : élément, responsable, date.
 
 Voilà le Markdown qui te sert le plus : **`##` pour les sections, `-` pour les listes, `**gras**` pour la rare limite essentielle, des accents graves pour les chaînes exactes et trois accents graves autour du code collé**. Quand une réponse revient remplie de symboles parasites, c'est en général du Markdown affiché par un programme qui ne l'interprète pas.
 
-Le Markdown est du texte brut avec quelques marques qu'un programme peut transformer en mise en forme. Cette page porte sur la lecture et l'écriture de ces marques. Pour savoir quoi dire dans un prompt, lis la [dissection d'un prompt](@guide:prompts) ou l'expérience de prompt engineering.
+Le Markdown est du texte brut avec quelques marques qu'un programme peut transformer en mise en forme. Cette page porte sur la lecture et l'écriture de ces marques. Pour savoir quoi dire dans un prompt, lis la [dissection d'un prompt](@guide:prompts) ou l'[expérience sur l'ingénierie de prompts](@guide:prompt-engineering-guide).
 
 [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) comme [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) parlent de structure dans leurs guides de prompting. OpenAI indique que les titres et listes Markdown peuvent aider à délimiter des sections distinctes. Anthropic recommande des balises de style XML pour séparer les types de contenu.
 
@@ -50,7 +50,7 @@ Le Markdown est du texte brut avec quelques marques qu'un programme peut transfo
 ### Détails
 ```
 
-La première ligne est un piège. La [spécification CommonMark](https://spec.commonmark.org/0.31.2/) exige un espace ou une tabulation après les caractères `#` : `#Tâche` est donc du texte ordinaire. La deuxième ligne est une section de niveau deux. La troisième se place en dessous.
+La première ligne est un piège. La [spécification CommonMark](https://spec.commonmark.org/0.31.2/) exige une espace ou une tabulation après les caractères `#` : `#Tâche` est donc du texte ordinaire. La deuxième ligne est une section de niveau deux. La troisième se place en dessous.
 
 Dans un prompt, les titres nomment les parties : tâche, règles, contenu, sortie. Deux niveaux suffisent généralement. Dans une réponse, une ligne commençant par `##` que tu vois telle quelle signifie que ton afficheur n'interprète pas le Markdown.
 
@@ -209,7 +209,7 @@ Pour vérifier ton propre prompt, ajoute `print(lint(open("prompt.md", encoding=
 
 ## À retenir
 
-- Mets un espace après `#` et une ligne vide avant les listes, tableaux et clôtures.
+- Mets une espace après `#` et une ligne vide avant les listes, tableaux et clôtures.
 - Utilise des titres pour les parties d'un prompt, et le gras seulement pour ce qu'il ne faut pas manquer.
 - Entoure de clôtures ou de balises le contenu collé pour le séparer de tes instructions.
 - Indique où la réponse sera affichée, puis demande le format correspondant.

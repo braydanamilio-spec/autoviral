@@ -7,7 +7,7 @@ date: 2026-11-24
 order: 7
 resource: claude-code
 related: agents, context, prompts
-value: A verified install path, a CLAUDE.md template, and allow/deny permission rules with their precedence.
+value: Une procédure d'installation vérifiée, un modèle de CLAUDE.md et des règles d'autorisation et de refus avec leur ordre de priorité.
 verified: 2026-12-02
 format: mini-project
 opening: generic-you-situation
@@ -42,7 +42,7 @@ cd chemin/vers/ton-projet
 claude
 ```
 
-**Résultat attendu :** un numéro de version s'affiche, le premier lancement te guide pour te connecter, puis tu arrives sur une invite où tu tapes tes demandes en langage courant.
+**Résultat attendu :** un numéro de version s'affiche, le premier lancement te guide pour te connecter, puis tu arrives sur une invite de commandes où tu tapes tes demandes en langage courant.
 
 ### Jalon 2 : visite en lecture seule (5 min)
 
@@ -114,11 +114,11 @@ Mets l'`*` après la sous-commande : la doc prévient que `Bash(git * main)` cor
 
 ## Pour aller plus loin : mémoire, coût et limites
 
-Claude Code travaille dans une fenêtre de contexte que les longues sessions remplissent de contenu de fichiers et de sorties de commandes, et l'usage est compté en [tokens](@guide:tokens) sur ton forfait ou ta facture d'API. Garde un CLAUDE.md concis, car il est chargé souvent ; les systèmes derrière ces outils s'appuient sur le [prompt caching](@guide:caching) pour que le contexte répété reste abordable. Selon la doc, chaque session démarre avec une fenêtre neuve : les règles durables vont donc dans CLAUDE.md, pas dans le chat. Claude Code est un [agent IA](@guide:agents) spécialisé dans le logiciel ; pour brancher des outils externes, passe par le [guide MCP](@guide:mcp).
+Claude Code travaille dans une fenêtre de contexte que les longues sessions remplissent de contenu de fichiers et de sorties de commandes, et l'usage est compté en [tokens](@guide:tokens) sur ton abonnement ou ta facture d'API. Garde un CLAUDE.md concis, car il est chargé souvent ; les systèmes derrière ces outils s'appuient sur le [prompt caching](@guide:caching) pour que le contexte répété reste abordable. Selon la doc, chaque session démarre avec une fenêtre neuve : les règles durables vont donc dans CLAUDE.md, pas dans le chat. Claude Code est un [agent IA](@guide:agents) spécialisé dans le logiciel ; pour brancher des outils externes, passe par le [guide MCP](@guide:mcp).
 
 **Habitudes de sécurité :** ne laisse pas de secrets dans des fichiers que l'outil peut lire, utilise des variables d'environnement et des listes d'exclusion. Méfie-toi du contenu non fiable (tickets, pages web) : il peut contenir du texte qui cherche à détourner l'outil. Teste les expériences risquées sur une branche.
 
-**Quand ces conseils ne s'appliquent PAS.** Si tu n'utilises pas de terminal, Claude Code existe aussi en application de bureau, sur le web et dans les IDE, où les étapes diffèrent. Si ton équipe impose des réglages gérés, les règles de ton administrateur peuvent écraser les tiennes. Dans tous les cas, traite sa production comme le travail d'un collègue junior très rapide : utile, souvent juste, toujours à relire.
+**Quand ce conseil ne s'applique pas :** si tu n'utilises pas de terminal, Claude Code existe aussi en application de bureau, sur le web et dans les IDE, où les étapes diffèrent. Si ton équipe impose des réglages gérés, les règles de ton administrateur peuvent écraser les tiennes. Dans tous les cas, traite sa production comme le travail d'un collègue junior très rapide : utile, souvent juste, toujours à relire.
 
 Télécharge [l'aide-mémoire gratuit](@res:claude-code) ci-dessous pour garder l'essentiel à côté de ton terminal.
 
@@ -130,7 +130,9 @@ Télécharge [l'aide-mémoire gratuit](@res:claude-code) ci-dessous pour garder 
 - Le refus l'emporte : évite les règles allow trop larges juste pour ne plus voir de demandes.
 - Garde des sessions ciblées : `/clear` entre deux tâches, `/compact` pour les longues.
 
-### Sources (vérifiées le 2026-12-02)
+## Sources
+
+Dernière vérification : 2026-12-02.
 
 - [Claude Code, guide de démarrage](https://code.claude.com/docs/en/quickstart)
 - [Comment Claude retient ton projet (CLAUDE.md)](https://code.claude.com/docs/en/memory)

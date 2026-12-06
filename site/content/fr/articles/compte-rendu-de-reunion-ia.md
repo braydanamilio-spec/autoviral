@@ -13,7 +13,7 @@ glance: Résultat=Décisions, responsables, échéances|Étape clé=Demander le 
 anchors: compte rendu de réunion IA|prise de notes IA|résumé de réunion|résumé de réunion par IA|notes de réunion automatiques
 sources: Aide Google Meet : prendre des notes avec Gemini|https://support.google.com/meet/answer/14754931;;Guide d'ingénierie de prompt d'OpenAI|https://developers.openai.com/api/docs/guides/prompt-engineering;;Bonnes pratiques de prompt d'Anthropic|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 related: safety, prompts, prompt-templates-for-work, best-free-ai-tools, ai-tools-for-students
-level: Beginner
+level: Débutant
 value: Un modèle JSON qui impose une citation à l'appui de chaque décision et action, pour vérifier les résumés et les transférer vers des outils de tâches.
 format: teardown
 opening: mistake
@@ -29,7 +29,7 @@ Tout ce qui est marqué « exemple » ci-dessous a été construit par nous à d
 
 La plupart des dispositifs ont deux étapes. La **capture** transforme la parole en texte : transcription d'un outil de visioconférence, enregistrement importé ou fonction de notes intégrée. Le **résumé** est un modèle de langage qui lit ce texte. Les erreurs de la première étape passent directement dans la seconde.
 
-Certains produits font les deux dans l'application de réunion. La page d'aide de Google sur Gemini dans Google Meet décrit une fonction « Prendre des notes pour moi ». Elle exige une édition Workspace ou un abonnement Google AI éligible, peut être désactivée par un administrateur et se limite aux langues prises en charge. La disponibilité varie, alors consulte la [page d'aide de Meet](https://support.google.com/meet/answer/14754931) pour ton compte. La voie la plus légère consiste à coller dans un assistant généraliste une transcription que tu as le droit de partager ; notre panorama des meilleurs outils IA gratuits peut t'aider à en choisir un.
+Certains produits font les deux dans l'application de réunion. La page d'aide de Google sur Gemini dans Google Meet décrit une fonction « Prendre des notes pour moi ». Elle exige une édition Workspace ou un abonnement Google AI éligible, peut être désactivée par un administrateur et se limite aux langues prises en charge. La disponibilité varie, alors consulte la [page d'aide de Meet](https://support.google.com/meet/answer/14754931) pour ton compte. La voie la plus légère consiste à coller dans un assistant généraliste une transcription que tu as le droit de partager ; notre panorama des meilleurs outils d'IA gratuits peut t'aider à en choisir un.
 
 ## La pièce à examiner : une transcription et un prompt paresseux
 
@@ -112,7 +112,7 @@ Pour comparer des outils, teste avec un vrai enregistrement plutôt qu'avec une 
 
 | Voie | Adaptée quand | Contrepartie |
 | --- | --- | --- |
-| Fonction intégrée de ton appli de réunion | Tout le monde l'utilise déjà | Limites d'offre, d'administrateur et de langue |
+| Fonction intégrée de ton application de réunion | Tout le monde l'utilise déjà | Limites d'offre, d'administrateur et de langue |
 | Transcription collée dans un assistant | Tu veux ton propre modèle | La confidentialité est à ta charge |
 | Notes humaines puis nettoyage par IA | Réunions à fort enjeu | Plus lent, le plus fiable |
 
@@ -120,7 +120,7 @@ La page de Google montre à quoi ressemblent ces limites en pratique : une édit
 
 Autres modes d'échec : erreurs de transcription sur les noms, les accents et les paroles qui se chevauchent ; confusions entre intervenants ; **dérive cumulative** quand tu résumes des résumés (reviens toujours à la transcription) ; et transcriptions oubliées, alors inscris une date de suppression dans l'invitation (30 jours est un exemple ; ta politique décide).
 
-**Quand ce conseil ne s'applique PAS.** Renonce aux notes par IA pour les conversations juridiques, RH, médicales ou sensibles, sauf si ton organisation a approuvé un outil précis, et pour les courtes réunions debout où une liste partagée suffit.
+**Quand ce conseil ne s'applique pas :** renonce aux notes par IA pour les conversations juridiques, RH, médicales ou sensibles, sauf si ton organisation a approuvé un outil précis, et pour les courtes réunions debout où une liste partagée suffit.
 
 Prêt à en faire une routine ? Utilise la [checklist de workflow IA gratuit](@res:free-workflow) pour enchaîner transcription, résumé et suivi des tâches avec des outils qui ne coûtent rien.
 
@@ -128,15 +128,15 @@ Prêt à en faire une routine ? Utilise la [checklist de workflow IA gratuit](@r
 
 - Le compte rendu par IA se fait en deux étapes, capture puis résumé, et les deux peuvent introduire des erreurs.
 - Demande le consentement avant d'enregistrer ou de transcrire, et suis les règles locales et celles de l'entreprise.
-- Utilise un modèle fixe qui sépare décisions, responsables, échéances et questions ouvertes.
+- Utilise un gabarit fixe qui sépare décisions, responsables, échéances et questions ouvertes.
 - Dis au modèle d'écrire « non précisé » au lieu de deviner ce qui manque.
 - Relis chaque résumé avant envoi, surtout les noms, les dates et les engagements.
 
 ## Questions fréquentes
 
-### Quel est le meilleur outil IA pour les comptes rendus ?
+### Quel est le meilleur outil d'IA pour les comptes rendus ?
 
-Il n'y a pas une seule meilleure option. Les fonctions intégrées à ton appli de réunion sont pratiques, et un assistant généraliste avec une transcription collée est souple. Compare-en quelques-uns sur un vrai enregistrement et vérifie l'offre et les langues actuelles de chaque éditeur.
+Il n'y a pas une seule meilleure option. Les fonctions intégrées à ton application de réunion sont pratiques, et un assistant généraliste avec une transcription collée est souple. Compare-en quelques-uns sur un vrai enregistrement et vérifie l'offre et les langues actuelles de chaque éditeur.
 
 ### Est-il légal d'enregistrer une réunion avec l'IA ?
 
@@ -146,10 +146,10 @@ Les règles diffèrent selon le pays, la région et l'entreprise, et certains en
 
 Ils peuvent aider mais ne sont pas toujours exacts. Des erreurs de transcription, des intervenants mal identifiés et des détails inventés peuvent s'y glisser. Traite le résumé comme un brouillon et vérifie décisions, responsables et dates avant de le partager.
 
-### Peut-on utiliser des outils IA gratuits pour les notes ?
+### Peut-on utiliser des outils d'IA gratuits pour les notes ?
 
 Souvent oui, dans les limites de l'offre gratuite sur les messages, la taille des fichiers ou les fonctions. Consulte les plafonds actuels sur la page des tarifs de l'éditeur et évite de coller du contenu confidentiel dans des outils que tu n'as pas examinés.
 
 ### Comment obtenir de meilleurs comptes rendus avec l'IA ?
 
-Fournis un modèle clair, énonce les décisions et responsables pendant la réunion, soigne l'audio et demande au modèle de ne pas ajouter de faits absents de la transcription. Relis ensuite le résultat toi-même.
+Fournis un gabarit clair, énonce les décisions et responsables pendant la réunion, soigne l'audio et demande au modèle de ne pas ajouter de faits absents de la transcription. Relis ensuite le résultat toi-même.

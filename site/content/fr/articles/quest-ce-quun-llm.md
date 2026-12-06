@@ -1,7 +1,7 @@
 ---
 id: llm-explained
 title: C'est quoi un LLM ? Les grands modèles de langage
-description: C'est quoi un LLM ? Découvrez simplement comment un grand modèle de langage prédit le mot suivant, apprend à partir de textes et écrit essais et code.
+description: C'est quoi un LLM ? Découvre simplement comment un grand modèle de langage prédit le mot suivant, apprend à partir de textes et écrit essais et code.
 date: 2026-12-31
 publish_at: 2026-12-31T10:00
 order: 113
@@ -119,9 +119,9 @@ print(random.choices(tokens, weights=softmax(logits, 1.0))[0])
 | Arithmétique exacte, dates, comptages | Code ou calculatrice | Déterministe et testable |
 | Réponses tirées de tes documents | LLM avec recherche documentaire | On lui donne le bon texte à lire |
 
-Les bons réflexes découlent du mécanisme : sois précis (voir [mieux écrire ses prompts](@guide:prompts) et le guide du prompt engineering), fournis le texte source quand les faits comptent, vérifie les noms, les nombres, les dates et les citations, et traite la première réponse comme un brouillon. Notre liste des meilleurs outils d'IA gratuits montre en quoi les assistants diffèrent.
+Les bons réflexes découlent du mécanisme : sois précis (voir [mieux écrire ses prompts](@guide:prompts) et le guide de l'ingénierie de prompts), fournis le texte source quand les faits comptent, vérifie les noms, les nombres, les dates et les citations, et traite la première réponse comme un brouillon. Notre liste des meilleurs outils d'IA gratuits montre en quoi les assistants diffèrent.
 
-**Quand cela ne s'applique PAS.** L'image « prédire le token suivant » est exacte pour le mécanisme central, mais les produits réels ajoutent des étapes d'entraînement, des outils, de la recherche et parfois des étapes de raisonnement supplémentaires. Pour ces systèmes, « il ne fait que deviner le mot suivant » minimise ce que fait le produit entier, tandis que « il comprend » l'exagère. La taille des modèles n'est souvent pas publiée : méfie-toi de tout nombre unique de paramètres que tu vois cité.
+**Quand ce conseil ne s'applique pas :** l'image « prédire le token suivant » est exacte pour le mécanisme central, mais les produits réels ajoutent des étapes d'entraînement, des outils, de la recherche et parfois des étapes de raisonnement supplémentaires. Pour ces systèmes, « il ne fait que deviner le mot suivant » minimise ce que fait le produit entier, tandis que « il comprend » l'exagère. La taille des modèles n'est souvent pas publiée : méfie-toi de tout nombre unique de paramètres que tu vois cité.
 
 ## Entraîne-toi avec les tokens
 

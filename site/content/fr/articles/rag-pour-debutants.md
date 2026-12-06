@@ -6,13 +6,13 @@ date: 2026-11-22
 order: 5
 resource: rag
 related: context, caching, choose-approach, agents
-value: A measurable retrieval check, a decision table for paste vs RAG vs fine-tuning, and sourced failure modes.
+value: Un contrôle mesurable de la récupération, un tableau de décision (coller, RAG ou fine-tuning) et des modes de défaillance sourcés.
 verified: 2026-12-02
 format: qa-interview
 opening: mistake
 ---
 
-L'erreur de RAG la plus courante est de le construire trop tôt : une équipe monte une base vectorielle, un pipeline d'embeddings et un script de découpage pour une politique de trois pages qui aurait tenu dans le prompt. L'erreur inverse est tout aussi fréquente : coller mille pages à chaque requête, puis s'étonner que ce soit lent, cher et flou. Cette page est un entretien, bâti sur les questions qu'un collègue sceptique pose avant de valider un projet RAG. Les réponses sont courtes, exprès.
+L'erreur de RAG la plus courante est de le construire trop tôt : une équipe monte une base de données vectorielle, un pipeline d'embeddings et un script de découpage pour une politique de trois pages qui aurait tenu dans le prompt. L'erreur inverse est tout aussi fréquente : coller mille pages à chaque requête, puis s'étonner que ce soit lent, cher et flou. Cette page est un entretien, bâti sur les questions qu'un collègue sceptique pose avant de valider un projet RAG. Les réponses sont courtes, exprès.
 
 ## Les bases
 
@@ -50,7 +50,7 @@ Généralement pas pour des faits. Le fine-tuning change le comportement et le s
 Non. Il les réduit en ancrant la réponse dans un texte fourni. Le modèle peut encore mal lire un passage, fusionner deux passages à tort ou répondre au-delà de ce que dit le texte. Voir les [hallucinations](@guide:hallucination) pour le tableau général.
 
 **Q : Puis-je faire confiance à une réponse qui cite une source ?**
-Seulement si tu vérifies que le passage cité soutient l'affirmation. Une citation prouve ce qui a été récupéré, pas que le modèle l'a bien lu. Contrôle des citations à la main, par échantillon.
+Seulement si tu vérifies que le passage cité soutient l'affirmation. Une citation prouve ce qui a été récupéré, pas que le modèle l'a bien lu. Contrôle les citations à la main, par échantillon.
 
 **Q : Quelle consigne donner à l'étape de génération ?**
 Quelque chose de brutal :
@@ -100,7 +100,7 @@ Surtout pour cinq raisons, à vérifier à peu près dans cet ordre :
 **Q : Et le contrôle d'accès ?**
 Filtre selon les droits de la personne qui interroge avant la récupération, pas après la génération. Sinon, un utilisateur peut recevoir un texte qu'il n'aurait jamais dû voir.
 
-## Aller plus loin : rendre la récupération mesurable
+## Pour aller plus loin : rendre la récupération mesurable
 
 **Q : Comment savoir si ma récupération est bonne ?**
 Mesure-la avant de toucher au prompt. L'esquisse suivante suppose `pip install sentence-transformers numpy` ; le nom de modèle est un petit choix courant, consulte la [documentation de Sentence Transformers](https://www.sbert.net/) pour les options actuelles.
@@ -131,7 +131,7 @@ Lance-le sur 20 questions que tu as écrites toi-même. Si le bon morceau est ab
 - **Biais de position.** Les modèles exploitent moins bien l'information au milieu de longues entrées qu'au début ou à la fin ([Liu et al.](https://arxiv.org/abs/2307.03172)). Mets les meilleurs morceaux en premier et garde leur nombre faible.
 - **Documents empoisonnés.** Une page récupérée peut contenir des instructions visant le modèle. Traite le texte récupéré comme des données et suis les [consignes de l'OWASP contre l'injection de prompt](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) : moindre privilège, contenu non fiable étiqueté, validation humaine des actions risquées.
 
-**Q : Quand tout cela NE s'applique-t-il PAS ?**
+**Q : Quand tout cela ne s'applique-t-il pas ?**
 Si tout ton corpus tient dans un prompt, saute le pipeline. Si les questions demandent de raisonner sur beaucoup de documents à la fois (par exemple « résume tous les contrats »), une récupération top-k simple convient mal : envisage une recherche par agent ou des pré-résumés. L'idée d'origine est dans [Lewis et al. (2020)](https://arxiv.org/abs/2005.11401) ; prends-la comme contexte, pas comme recette.
 
 ## Ta première réalisation, en sept lignes
@@ -154,7 +154,9 @@ Utilise la [checklist de démarrage gratuite](@res:rag) ci-dessous quand tu pré
 - La qualité dépend surtout du découpage, de la récupération et de consignes sans ambiguïté.
 - Teste avec un jeu de questions fixe avant de lui faire confiance.
 
-**Sources (vérifiées le 2026-12-02)**
+## Sources
+
+Dernière vérification : 2026-12-02.
 
 - [Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)](https://arxiv.org/abs/2005.11401)
 - [Liu et al., Lost in the Middle](https://arxiv.org/abs/2307.03172)

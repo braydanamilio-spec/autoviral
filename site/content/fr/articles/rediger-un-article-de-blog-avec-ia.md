@@ -35,7 +35,7 @@ Un modèle de langage est bon pour la structure, la formulation et la vitesse. I
 
 **Pourquoi :** le modèle comble chaque vide que tu laisses avec le choix le plus moyen. Sans lecteur, sans objectif et sans périmètre, on obtient un article moyen.
 
-**Solution :** passe cinq minutes sur un brief et colle-le dans chaque demande. Il répond à cinq questions : qui est le lecteur et que sait-il déjà, que doit-il pouvoir faire ensuite, quelle est la principale expression recherchée, que sais-tu ou as-tu fait que les autres n'ont pas, et qu'est-ce qui est hors périmètre. Le guide d'ingénierie de prompt montre comment placer du contexte dans une demande, et la [documentation d'OpenAI sur l'ingénierie de prompt](https://developers.openai.com/api/docs/guides/prompt-engineering) dit la même chose à propos des instructions claires.
+**Solution :** passe cinq minutes sur un brief et colle-le dans chaque demande. Il répond à cinq questions : qui est le lecteur et que sait-il déjà, que doit-il pouvoir faire ensuite, quelle est la principale expression recherchée, que sais-tu ou as-tu fait que les autres n'ont pas, et qu'est-ce qui est hors périmètre. Le guide d'ingénierie de prompts montre comment placer du contexte dans une demande, et la [documentation d'OpenAI sur l'ingénierie de prompts](https://developers.openai.com/api/docs/guides/prompt-engineering) dit la même chose à propos des instructions claires.
 
 ### Erreur 2 : laisser le modèle fournir les faits
 
@@ -113,7 +113,7 @@ Le marqueur `[VÉRIFIER]` transforme les lacunes du modèle en liste de tâches 
 
 **Ce qui se passe :** des informations sur des clients ou des projets non publiés finissent dans un outil dont tu n'as jamais lu la politique de données.
 
-**Solution :** retire ou évite les détails sensibles et revois les bases de la confidentialité dans notre [guide de sécurité](@guide:safety). Tu n'as pas non plus besoin d'une panoplie payante : la sélection des meilleurs outils IA gratuits et le [guide du workflow gratuit](@guide:free-workflow) montrent comment combiner des formules gratuites. Une fois le processus rodé à la main, tu peux en automatiser des parties avec le [tutoriel n8n pour débutants](@guide:n8n-tutorial-beginners), et si tes articles deviennent des scripts, [l'IA pour les créateurs YouTube](@guide:ai-for-youtube-creators) prend le relais.
+**Solution :** retire ou évite les détails sensibles et revois les bases de la confidentialité dans notre [guide de sécurité](@guide:safety). Tu n'as pas non plus besoin d'une panoplie payante : la sélection des meilleurs outils d'IA gratuits et le [guide du workflow gratuit](@guide:free-workflow) montrent comment combiner des offres gratuites. Une fois le processus rodé à la main, tu peux en automatiser des parties avec le [tutoriel n8n pour débutants](@guide:n8n-tutorial-beginners), et si tes articles deviennent des scripts, [l'IA pour les créateurs YouTube](@guide:ai-for-youtube-creators) prend le relais.
 
 ## Pour aller plus loin : registre d'affirmations, contrôle des liens et tableau de délégation
 
@@ -154,9 +154,7 @@ Un 200 prouve seulement que la page existe. Il faut quand même l'ouvrir. Un 404
 
 Deux autres modes d'échec : le **périmé affirmé avec assurance**, où les fonctionnalités et les prix sont décrits tels qu'ils étaient à l'époque de l'entraînement du modèle, et le **remplissage consensuel**, correct mais identique à tous les autres articles.
 
-### Quand cela ne s'applique PAS
-
-Pour des notes personnelles, des brouillons internes ou un court message sur un réseau social, le registre complet est excessif. Vérifie les noms et les chiffres et passe à la suite. Pour un conseil médical, juridique ou financier, aucun workflow ne remplace la relecture d'une personne qualifiée.
+**Quand ce conseil ne s'applique pas :** pour des notes personnelles, des brouillons internes ou un court message sur un réseau social, le registre complet est excessif. Vérifie les noms et les chiffres et passe à la suite. Pour un conseil médical, juridique ou financier, aucun workflow ne remplace la relecture d'une personne qualifiée.
 
 ## Construis ta propre chaîne
 

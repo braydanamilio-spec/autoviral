@@ -10,10 +10,10 @@ tags: IA pour e-mails|prompts d'e-mail|écriture professionnelle
 tagkeys: email-writer|email-prompts|professional-writing
 flow: Définir l'objectif>Donner le contexte>Rédiger>Ajuster le ton>Vérifier et envoyer
 glance: Meilleur usage=Brouillons et réglage du ton|À ne jamais partager=Données privées de clients|Dernière étape=Tu relis et tu envoies
-anchors: IA pour rédiger des e-mails|écrire un mail avec l'IA|assistant e-mail IA|prompts pour e-mails|IA pour écrire des mails
+anchors: IA pour rédiger des e-mails|écrire un e-mail avec l'IA|assistant e-mail IA|prompts pour e-mails|IA pour écrire des e-mails
 sources: Anthropic : bonnes pratiques de prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;Aide OpenAI : FAQ sur les contrôles des données|https://help.openai.com/en/articles/7730893-data-controls-faq;;Aide Google Workspace : Help me write dans Gmail|https://support.google.com/mail/answer/13955415;;Support Microsoft : Copilot dans Outlook|https://support.microsoft.com/en-us/copilot-outlook
 related: prompts, safety, prompt-engineering-guide, ai-resume-builder
-level: Beginner
+level: Débutant
 verified: 2026-12-02
 value: Un duo réutilisable de note de style et de prompt d'audit avant envoi pour les e-mails rédigés avec l'IA, un tableau selon les enjeux pour décider quand s'en servir et les pièges de fuite dans les fils de discussion que la plupart des guides ignorent.
 format: teardown
@@ -43,7 +43,7 @@ Un modèle ne peut remplir les blancs qu'avec les choix les plus ordinaires. Att
 | « à mon client » | Relation, niveau hiérarchique, prénom ou nom | Une ouverture guindée envers quelqu'un que tu connais bien |
 | « le projet est en retard » | Pourquoi, de combien, ce qui suit | Motif inventé, date inventée |
 | « Rends-le professionnel » | Chaleureux ou froid, contrit ou ferme | Remplissage d'entreprise générique |
-| (absent) | Règles sur ce qu'il NE faut PAS ajouter | Promesses, remises, aveux de faute |
+| (absent) | Règles sur ce qu'il ne faut pas ajouter | Promesses, remises, aveux de faute |
 
 Chaque ligne correspond à l'une des cinq parties d'un bon brief : qui écrit et qui lit, le but, les faits et seulement les faits, le ton et la longueur, et les règles. C'est tout le système. Le reste de la page est une réécriture annotée.
 
@@ -55,7 +55,7 @@ avec qui je travaille depuis deux ans.                                 <- relati
 But : annoncer que la livraison aura deux semaines de retard et        <- un seul but
 proposer un appel jeudi.
 Faits : ses retours sont arrivés avec une semaine de retard. Nouvelle date : le 28. <- les faits seuls
-Ton : chaleureux, direct, sans se confondre. Moins de 150 mots.        <- ton et longueur
+Ton : chaleureux, direct, sans se confondre en excuses. Moins de 150 mots.        <- ton et longueur
 N'utilise que les faits ci-dessus. N'ajoute ni promesses, ni remises, ni motifs. <- la règle qui sauve
 S'il te manque une information, demande-moi. Propose deux objets.
 ```
@@ -72,7 +72,7 @@ Avant et après, sous forme de diff de ce qui a changé dans le comportement de 
 + Ton : chaleureux, direct, moins de 150 mots. Ces seuls faits ; demande en cas de doute.
 ```
 
-Les deux dernières lignes portent l'essentiel de la valeur. « N'utilise que les faits ci-dessus » arrête l'invention, et « demande-moi » transforme une supposition silencieuse en question à laquelle tu peux répondre. Pour un guide général de cet art, vois notre [guide pour écrire de meilleurs prompts](@guide:prompts) et le guide d'ingénierie des prompts.
+Les deux dernières lignes portent l'essentiel de la valeur. « N'utilise que les faits ci-dessus » arrête l'invention, et « demande-moi » transforme une supposition silencieuse en question à laquelle tu peux répondre. Pour un guide général de cet art, vois notre [guide pour écrire de meilleurs prompts](@guide:prompts) et le [guide de l'ingénierie de prompts](@guide:prompt-engineering-guide).
 
 ## Dissection du problème de la voix
 
@@ -111,7 +111,7 @@ Liste chaque date, montant, nom, engagement et demande du brouillon. Marque chac
 Liste ensuite tout ce qu'un lecteur pourrait prendre pour une promesse. Ne réécris pas.
 ```
 
-Enregistre aussi une note de style réutilisable, à coller au début de chaque conversation : ton rôle, ton style, les expressions que tu n'emploies jamais, ta formule de fin et les règles « n'utilise que les faits que je te donne ; s'il en manque un, demande-moi ». La dose à appliquer dépend du risque :
+Enregistre aussi une note de style réutilisable, à coller au début de chaque conversation : ton rôle, ton style, les expressions que tu n'emploies jamais, ta formule de fin et les règles du type « n'utilise que les faits que je te donne ; s'il en manque un, demande-moi ». La dose à appliquer dépend du risque :
 
 | Enjeux | Exemple | Approche |
 | --- | --- | --- |
@@ -120,17 +120,17 @@ Enregistre aussi une note de style réutilisable, à coller au début de chaque 
 | Élevés | Litige contractuel, RH, avis juridique ou réglementé | Écris-le toi-même ; l'IA peut seulement vérifier le ton ; fais relire |
 | Émotionnels | Condoléances, excuses à un ami | Tes propres mots |
 
-**Confidentialité.** Un e-mail contient les informations d'autrui. Remplace mots de passe, coordonnées bancaires ou de carte, numéros d'identité, données de santé et clauses confidentielles par des repères comme [CLIENT] et [MONTANT], et ne colle que le dernier message d'un fil, pas toute la chaîne, car les anciens textes cités et les données des autres voyagent avec. Vérifie les réglages de données de ton outil ; OpenAI documente ses options dans la [FAQ sur les contrôles des données](https://help.openai.com/en/articles/7730893-data-controls-faq). Respecte les règles IA de ton employeur et vois notre guide pour [utiliser l'IA en sécurité](@guide:safety).
+**Confidentialité :** un e-mail contient les informations d'autrui. Remplace mots de passe, coordonnées bancaires ou de carte, numéros d'identité, données de santé et clauses confidentielles par des repères comme [CLIENT] et [MONTANT], et ne colle que le dernier message d'un fil, pas toute la chaîne, car les anciens textes cités et les données des autres voyagent avec. Vérifie les réglages de données de ton outil ; OpenAI documente ses options dans la [FAQ sur les contrôles des données](https://help.openai.com/en/articles/7730893-data-controls-faq). Respecte les règles de ton employeur sur l'IA et vois notre guide pour [utiliser l'IA en sécurité](@guide:safety).
 
-**Aides intégrées.** Gmail propose l'aide à la rédaction [« Help me write »](https://support.google.com/mail/answer/13955415) et Outlook propose [Copilot](https://support.microsoft.com/en-us/copilot-outlook). La page d'aide de Google indique que « Help me write » exige une offre Google Workspace ou Google AI éligible et que les comptes personnels sont limités à certaines régions (consulté le 2026-12-02) : lis la page de ton fournisseur pour savoir ce qui te concerne.
+**Aides intégrées :** Gmail propose l'aide à la rédaction [« Help me write »](https://support.google.com/mail/answer/13955415) et Outlook propose [Copilot](https://support.microsoft.com/en-us/copilot-outlook). La page d'aide de Google indique que « Help me write » exige une offre Google Workspace ou Google AI éligible et que les comptes personnels sont limités à certaines régions (consulté le 2026-12-02) : lis la page de ton fournisseur pour savoir ce qui te concerne.
 
-**Autres pièges.** Les erreurs de « répondre à tous » et de mauvais destinataire ne se corrigent pas par une meilleure formulation, vérifie donc À et Cc en dernier. Dans une langue étrangère, demande une rétrotraduction dans ta langue pour contrôler le sens. Les faits que le modèle ne peut pas connaître, comme ton contrat ou l'état du projet, sont là où il invente ; vois les [hallucinations de l'IA](@guide:hallucination).
+**Autres pièges :** Les erreurs de « répondre à tous » et de mauvais destinataire ne se corrigent pas par une meilleure formulation, vérifie donc À et Cc en dernier. Dans une langue étrangère, demande une rétrotraduction dans ta langue pour contrôler le sens. Les faits que le modèle ne peut pas connaître, comme ton contrat ou l'état du projet, sont là où il invente ; vois les [hallucinations de l'IA](@guide:hallucination).
 
-**Quand cela ne s'applique PAS.** Les réponses de routine très courtes (« Merci, bien reçu ») n'ont besoin d'aucun système. Les équipes soumises à des règles de communication strictes, comme la finance réglementée ou la santé, ne doivent utiliser que des modèles et des outils approuvés.
+**Quand ce conseil ne s'applique pas :** les réponses de routine très courtes (« Merci, bien reçu ») n'ont besoin d'aucun système. Les équipes soumises à des règles de communication strictes, comme la finance réglementée ou la santé, ne doivent utiliser que des modèles et des outils approuvés.
 
-## Emporte le modèle avec toi
+## Emporte le gabarit avec toi
 
-Notre [modèle de prompt](@res:prompts), gratuit, contient des structures prêtes à adapter aux e-mails, résumés et réponses. Si tu prépares une trousse de recherche d'emploi, associe-le à notre guide pour [créer un CV avec l'IA](@guide:ai-resume-builder) et parcours les meilleurs outils d'IA gratuits pour choisir un assistant.
+Notre [aide-mémoire gratuit des modèles de prompt](@res:prompts) contient des structures prêtes à adapter aux e-mails, résumés et réponses. Si tu prépares une trousse de recherche d'emploi, associe-le à notre guide pour [créer un CV avec l'IA](@guide:ai-resume-builder) et parcours les [meilleurs outils d'IA gratuits](@guide:best-free-ai-tools) pour choisir un assistant.
 
 ## À retenir
 
@@ -144,7 +144,7 @@ Notre [modèle de prompt](@res:prompts), gratuit, contient des structures prête
 
 ### Puis-je utiliser l'IA pour écrire des e-mails au travail ?
 
-Souvent oui, mais vérifie d'abord les règles IA de ton employeur, surtout si l'e-mail contient des données de clients ou de l'entreprise. Utilise des outils approuvés et laisse les détails confidentiels hors du prompt.
+Souvent oui, mais vérifie d'abord les règles de ton employeur sur l'IA, surtout si l'e-mail contient des données de clients ou de l'entreprise. Utilise des outils approuvés et laisse les détails confidentiels hors du prompt.
 
 ### Comment rendre les e-mails d'IA moins robotiques ?
 

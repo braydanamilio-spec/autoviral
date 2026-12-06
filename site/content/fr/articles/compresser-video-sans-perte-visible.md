@@ -107,7 +107,7 @@ grainy crf=28 bytes=  831083 All:0.784016
 
 Les tailles sont en octets. Le SSIM compare la sortie à sa source ; 1 signifie identiques selon cette mesure. Tes chiffres peuvent différer avec une autre version compilée ou une autre machine.
 
-Trois choses à en retenir. Premièrement, le même CRF a donné des tailles très différentes : à 18, le fichier granuleux était environ dix fois plus gros que le propre. Deuxièmement, le fichier granuleux a fondu brusquement entre 18 et 23, et son SSIM a beaucoup chuté au même palier : une grande partie de ce qui a été jeté était du grain. Troisièmement, il s'agit d'images artificielles avec un bruit artificiel. Elles montrent un comportement, pas les chiffres que tu obtiendras.
+Trois choses à en retenir. Premièrement, le même CRF a donné des tailles très différentes : à 18, le fichier granuleux était environ dix fois plus gros que le propre. Deuxièmement, la taille du fichier granuleux a chuté brusquement entre 18 et 23, et son SSIM a beaucoup chuté au même palier : une grande partie de ce qui a été jeté était du grain. Troisièmement, il s'agit d'images artificielles avec un bruit artificiel. Elles montrent un comportement, pas les chiffres que tu obtiendras.
 
 Le SSIM est un chiffre de tri, pas un verdict. Il ignore ce qui compte pour ton public. FFmpeg propose aussi un [filtre libvmaf](https://ffmpeg.org/ffmpeg-filters.html) pour la mesure VMAF, si ta version l'inclut ; nous ne l'avons pas utilisé ici.
 
@@ -158,7 +158,7 @@ Lance `python3 budget.py`. Notre sortie :
 20 min in 100 MB: video 518 kbit/s, 0.008 bits per pixel at 1080p30
 ```
 
-Les 100 Mo ne sont qu'un exemple ; utilise la limite réelle, et vérifie si elle compte un mégaoctet comme 1 000 000 ou 1 048 576 octets. Le script garde une marge de 3 % pour le surpoids du conteneur, ce qui est notre hypothèse. Quand les bits par pixel diminuent, attends-toi à des dégâts visibles et envisage une résolution plus basse.
+Les 100 Mo ne sont qu'un exemple ; utilise la limite réelle, et vérifie si elle compte un mégaoctet comme 1 000 000 ou 1 048 576 octets. Le script garde une marge de 3 % pour la surcharge du conteneur, ce qui est notre hypothèse. Quand les bits par pixel diminuent, attends-toi à des dégâts visibles et envisage une résolution plus basse.
 
 Encode ensuite en deux passes, en remplaçant 2458 par ta valeur (syntaxe macOS et Linux ; sous Windows, écris `NUL` à la place de `/dev/null`) :
 

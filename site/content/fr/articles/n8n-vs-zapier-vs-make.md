@@ -43,7 +43,7 @@ Voici un comparatif en face-à-face. Il commence par les critères, donne un ver
 
 Pour les définitions, le glossaire de Zapier décrit un [Zap comme un workflow automatisé](https://help.zapier.com/hc/en-us/articles/8496181725453) et la tâche comme son unité d'usage, en précisant que la plupart des actions consomment une tâche chacune. L'aide de Make explique qu'une [opération](https://help.make.com/operations) est une exécution de module qui traite ou vérifie des données. La [FAQ sur la licence](https://docs.n8n.io/n8n-community-license/community-license/license-faq) de n8n concerne son édition Community auto-hébergée, placée sous la Sustainable Use License et non sous une licence open source standard, et sa page sur [le choix du mode d'utilisation de n8n](https://docs.n8n.io/choose-how-to-use-n8n) compare le Cloud et l'auto-hébergement.
 
-Si les briques d'une automatisation sont nouvelles pour toi, notre guide des [workflows avec des outils IA gratuits](@guide:free-workflow) et le [tutoriel n8n pour débutants](@guide:n8n-tutorial-beginners) les expliquent calmement.
+Si les briques d'une automatisation sont nouvelles pour toi, notre guide des [workflows avec des outils d'IA gratuits](@guide:free-workflow) et le [tutoriel n8n pour débutants](@guide:n8n-tutorial-beginners) les expliquent calmement.
 
 ## Verdict, critère par critère
 
@@ -67,7 +67,7 @@ Si les briques d'une automatisation sont nouvelles pour toi, notre guide des [wo
 
 **Les outils hébergés gagnent sur l'effort, n8n auto-hébergé gagne sur le contrôle.** Avec Zapier, Make ou n8n Cloud, quelqu'un d'autre fait tourner les serveurs. En auto-hébergeant n8n, tu gères l'installation, les mises à jour, les sauvegardes, la sécurité et la disponibilité. Un logiciel « gratuit » n'est pas sans effort. Pour des informations sensibles, lis les pages sécurité et données de chaque éditeur et consulte notre guide pour [utiliser l'IA en sécurité](@guide:safety).
 
-## Aller plus loin : compte avant de comparer les prix
+## Pour aller plus loin : compte avant de comparer les prix
 
 Les pages de tarifs sont difficiles à comparer parce que les unités diffèrent. Fais le compte toi-même, avec des hypothèses écrites.
 
@@ -94,7 +94,7 @@ return $input.all().map((item) => {
 
 **Modes de panne communs aux trois :** des webhooks qui échouent en silence, des connexions aux applications expirées, une étape d'IA qui renvoie un texte que l'étape suivante ne sait pas lire, et aucune alerte quand une exécution échoue. Ajoute toujours une notification d'erreur.
 
-**Quand ce conseil ne s'applique PAS.** Les grandes équipes ayant des besoins de gouvernance, d'audit ou de conformité doivent évaluer la documentation de sécurité et les offres entreprise de chaque éditeur, pas un comparatif en trois étapes. Même chose pour les pipelines à fort volume, où un petit script maison avec une file d'attente peut être moins cher et plus facile à tester que tout outil visuel. Et si un flux tourne deux fois par semaine, une routine manuelle peut battre les trois, car le temps de construction peut dépasser le temps gagné.
+**Quand ce conseil ne s'applique pas :** les grandes équipes ayant des besoins de gouvernance, d'audit ou de conformité doivent évaluer la documentation de sécurité et les offres entreprise de chaque éditeur, pas un comparatif en trois étapes. Même chose pour les pipelines à fort volume, où un petit script maison avec une file d'attente peut être moins cher et plus facile à tester que tout outil visuel. Et si un flux tourne deux fois par semaine, une routine manuelle peut battre les trois, car le temps de construction peut dépasser le temps gagné.
 
 ## Choisis celui-ci si
 
@@ -106,7 +106,7 @@ Demande-toi qui assurera la maintenance, quelle est la complexité de la logique
 
 **Choisis n8n si** tu as besoin de code, d'appels HTTP sur mesure ou de workflows d'IA de type agent, ou si tes données doivent rester sur tes propres serveurs, et si tu acceptes d'assumer mises à jour, sauvegardes et sécurité (ou de payer le Cloud).
 
-**Si deux outils sont à égalité,** construis ton vrai workflow en trois étapes avec leurs options gratuites et garde celui que tu as compris le plus vite. La qualité du prompt à l'intérieur de ton automatisation compte autant que la plateforme : vois le guide d'ingénierie des prompts et notre panorama des meilleurs outils d'IA gratuits.
+**Si deux outils sont à égalité,** construis ton vrai workflow en trois étapes avec leurs options gratuites et garde celui que tu as compris le plus vite. La qualité du prompt à l'intérieur de ton automatisation compte autant que la plateforme : vois le [guide de l'ingénierie de prompts](@guide:prompt-engineering-guide) et notre panorama des [meilleurs outils d'IA gratuits](@guide:best-free-ai-tools).
 
 ## Planifie avant de construire
 

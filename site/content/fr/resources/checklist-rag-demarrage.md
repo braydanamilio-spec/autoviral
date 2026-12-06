@@ -17,7 +17,7 @@ date: 2026-11-22
 - [ ] Découpage en chunks selon les titres et les paragraphes, avec un léger chevauchement.
 - [ ] Chaque chunk garde son titre et sa source pour pouvoir être cité.
 - [ ] Embeddings créés avec un seul modèle d'embedding, utilisé pour les chunks comme pour les questions.
-- [ ] Chunks et embeddings stockés dans un index (magasin vectoriel ou base avec recherche vectorielle).
+- [ ] Chunks et embeddings stockés dans un index (base de données vectorielle ou base classique avec recherche vectorielle).
 
 ## Répondre
 

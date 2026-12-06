@@ -59,7 +59,7 @@ Beaucoup de questions d'entretien demandent un exemple. Une structure courante e
 - **Action :** les démarches précises que tu as menées.
 - **Résultat :** ce qui s'est passé et ce que tu as appris.
 
-La même page suggère d'adapter les exemples à la fiche de poste et de puiser dans le travail, la vie à la maison ou le bénévolat. Le [service carrières du MIT](https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews) suggère de préparer trois à cinq histoires adaptables. Il suggère aussi de consacrer l'essentiel de la réponse à tes actions, avec environ 60 pour cent comme repère, et de dire « je » pour ta part.
+La même page suggère d'adapter les exemples à la fiche de poste et de puiser dans le travail, la vie à la maison ou le bénévolat. Le [service carrières du MIT](https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews) suggère de préparer trois à cinq histoires adaptables. Il suggère aussi de consacrer l'essentiel de la réponse à tes actions, avec environ 60 % comme repère, et de dire « je » pour ta part.
 
 Écris chaque histoire sous forme de quatre notes courtes, pas d'un texte à réciter. Si tu n'as pas eu d'emploi rémunéré, prends un projet de cours, un club ou une responsabilité familiale. Si un résultat n'a pas de chiffre, dis avec des mots ce qui a changé. N'en invente jamais.
 
@@ -153,7 +153,7 @@ draft ['action part is thin', "more 'we' than 'I' in action", 'unconfirmed numbe
 revised []
 ```
 
-Le débit de 130 mots par minute et la limite de deux minutes sont des hypothèses pour cet exercice, pas des normes. Chronomètre-toi une fois et modifie-les. Le seuil de 40 pour cent est volontairement plus souple que le repère du MIT : il ne signale donc que les parties action nettement trop maigres.
+Le débit de 130 mots par minute et la limite de deux minutes sont des hypothèses pour cet exercice, pas des normes. Chronomètre-toi une fois et modifie-les. Le seuil de 40 % est volontairement plus souple que le repère du MIT : il ne signale donc que les parties action nettement trop maigres.
 
 ## Étape 5 : demande un retour exploitable
 

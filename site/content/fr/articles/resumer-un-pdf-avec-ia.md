@@ -47,7 +47,7 @@ Tu compares deux conditions sur le même PDF : un simple « résume ceci » cont
 
 > Résume le rapport joint pour un responsable pressé. Donne-moi : (1) la conclusion principale en deux phrases, (2) cinq résultats clés, chacun avec un numéro de page et une citation mot à mot de moins de 15 mots, (3) les limites ou réserves mentionnées par les auteurs, (4) les décisions ou actions que le rapport recommande. Si un élément n'est pas dans le document, écris « non précisé ». N'ajoute aucune information extérieure.
 
-Pourquoi chaque élément : le public et la longueur gardent le cap, les numéros de page et les citations rendent chaque affirmation retrouvable, la ligne sur les réserves combat l'habitude de laisser tomber les détails gênants, et « non précisé » donne au modèle une solution sûre plutôt que d'inventer. Pour en savoir plus sur ce type de prompts, vois notre guide pour [mieux écrire ses prompts](@guide:prompts) et le guide d'ingénierie de prompt.
+Pourquoi chaque élément : le public et la longueur gardent le cap, les numéros de page et les citations rendent chaque affirmation retrouvable, la ligne sur les réserves combat l'habitude de laisser tomber les détails gênants, et « non précisé » donne au modèle une solution sûre plutôt que d'inventer. Pour en savoir plus sur ce type de prompts, vois notre guide pour [mieux écrire ses prompts](@guide:prompts) et le guide d'ingénierie de prompts.
 
 **Audite les deux sorties.** Copie les citations de l'essai B dans un fichier texte, une par ligne, et vérifie-les avec le script ci-dessous. Fais ensuite l'audit de dix minutes sur les deux essais :
 
@@ -125,7 +125,7 @@ L'[aide des applications Gemini](https://support.google.com/gemini/answer/132757
 
 Adapte le prompt au document. Pour un article scientifique, demande la question, la méthode, l'échantillon, les résultats et les limites (vois [l'IA pour lire des articles scientifiques](@guide:ai-for-research-papers)). Pour un rapport financier, demande les chiffres exactement tels qu'ils sont écrits, avec unités et périodes. Pour une transcription, demande les décisions, les tâches et les questions ouvertes ([compte rendu de réunion par IA](@guide:ai-meeting-notes)). Pour des tableurs exportés en PDF, pense aux données d'origine ([IA pour Excel](@guide:ai-for-excel)). Les étudiants trouveront des conseils de révision dans [l'IA pour étudiants](@guide:ai-tools-for-students). Pour automatiser certaines parties ensuite, essaie le [tutoriel n8n pour débutants](@guide:n8n-tutorial-beginners) ou notre sélection d'outils d'IA gratuits.
 
-**Quand ce conseil ne s'applique PAS.** Si le document est court, lis-le tout simplement. Si un résumé faux peut nuire à quelqu'un, comme pour un texte médical ou juridique, n'utilise la sortie de l'IA que pour repérer des passages que tu liras ensuite toi-même. Rédige toi-même la recommandation finale de ta note ; la décision revient à un humain.
+**Quand ce conseil ne s'applique pas :** si le document est court, lis-le tout simplement. Si un résumé faux peut nuire à quelqu'un, comme pour un texte médical ou juridique, n'utilise la sortie de l'IA que pour repérer des passages que tu liras ensuite toi-même. Rédige toi-même la recommandation finale de ta note ; la décision revient à un humain.
 
 Avant de partager une note préparée avec l'IA, passe-la dans notre [checklist gratuite hallucinations et vérification des faits](@res:hallucination) pour que chaque chiffre et chaque affirmation soient vérifiés.
 

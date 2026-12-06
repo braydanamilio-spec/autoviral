@@ -201,7 +201,7 @@ Regarde la dernière ligne. Le script a modifié `.env` et aucune étape n'a ré
 
 Pour ces cas, la défense intervient plus tôt. Limite ce que l'outil peut exécuter et tiens les vrais identifiants à l'écart. Le texte que lit l'outil peut aussi tenter de l'orienter, comme l'explique la page sur [l'injection de prompt](@guide:prompt-injection). Les réflexes généraux sont dans [utiliser l'IA en sécurité](@guide:safety).
 
-## Aller plus loin : points de contrôle intégrés et règles du projet
+## Pour aller plus loin : points de contrôle intégrés et règles du projet
 
 Certains outils gardent leurs propres points de restauration. La [page sur le checkpointing](https://code.claude.com/docs/en/checkpointing) de Claude Code indique que `/rewind` restaure les fichiers modifiés par ses outils d'édition de fichiers. Un fichier modifié uniquement par des commandes shell n'est pas suivi, et la page précise que ces points de contrôle ne remplacent pas la gestion de versions. D'autres outils diffèrent : lis leur documentation avant de compter sur un bouton d'annulation.
 

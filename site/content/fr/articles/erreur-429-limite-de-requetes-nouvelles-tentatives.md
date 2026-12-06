@@ -8,10 +8,10 @@ tags: limite de débit|HTTP 429|nouvelle tentative
 tagkeys: rate-limit|http-429|retry
 flow: Lire statut et corps>Peut-on réessayer ?>Utiliser Retry-After>Sinon backoff avec jitter>S'arrêter au budget
 glance: Premier choix=respecter Retry-After|Repli=backoff exponentiel avec jitter|Ne jamais réessayer=erreurs de dépense ou de quota
-anchors: erreur 429 rate limit|429 Too Many Requests API|backoff exponentiel en Python|réessayer une API LLM
+anchors: erreur 429 limite de débit|429 Too Many Requests API|backoff exponentiel en Python|réessayer une API LLM
 sources: Claude : limites de débit|https://platform.claude.com/docs/en/api/rate-limits;;Claude : erreurs et nouvelles tentatives|https://platform.claude.com/docs/en/api/errors;;OpenAI : limites de débit|https://developers.openai.com/api/docs/guides/rate-limits;;Gemini API : limites de débit|https://aistudio.google.com/docs/rate-limits;;RFC 6585 : statut 429|https://www.rfc-editor.org/rfc/rfc6585#section-4;;RFC 9110 : Retry-After|https://www.rfc-editor.org/rfc/rfc9110.html;;Python : urllib.error|https://docs.python.org/3/library/urllib.error.html
 related: function-calling, caching, llm-tokens-per-second, agent-skills, tokens, agent-cost
-level: Intermediate
+level: Intermédiaire
 value: Une fonction de nouvelle tentative testée avec analyse de Retry-After, jitter, budget de temps et détection du plafond de dépense, plus un tableau qui distingue les types de 429.
 format: decision-tree
 opening: question
@@ -208,9 +208,7 @@ Répéter une lecture est sans danger. Répéter une action peut ne pas l'être.
 
 C'est important dans les boucles d'agents. Si un [agent qui utilise des outils](@guide:function-calling) a déjà envoyé un e-mail et que la requête suivante au modèle renvoie 429, ne réessaie que la requête au modèle. Ne relance pas toute la boucle et n'envoie pas l'e-mail de nouveau. Note ce qui a été fait, avec une clé d'idempotence si le service visé la prend en charge.
 
-## Quand ce conseil ne convient pas
-
-Si une personne attend devant l'écran, de longues pauses sont un mauvais service. Indique que le service est occupé et propose de réessayer. Si tu exécutes des tâches sans surveillance, par exemple dans un premier workflow d'automatisation, mets l'élément en échec dans une file et alerte quelqu'un s'il continue d'échouer.
+**Quand ce conseil ne s'applique pas :** Si une personne attend devant l'écran, de longues pauses sont un mauvais service. Indique que le service est occupé et propose de réessayer. Si tu exécutes des tâches sans surveillance, par exemple dans un premier workflow d'automatisation, mets l'élément en échec dans une file et alerte quelqu'un s'il continue d'échouer.
 
 ## Pour aller plus loin
 

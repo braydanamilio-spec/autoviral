@@ -11,7 +11,7 @@ glance: Qui exécute le code=ton application|Lien entre appel et résultat=un id
 anchors: c'est quoi le function calling|appel d'outils par un LLM|comment fonctionne le function calling|IA qui appelle une fonction
 sources: Claude : présentation de l'appel d'outils|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude : définir des outils|https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools;;Claude : traiter les appels d'outils|https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls;;OpenAI : function calling|https://developers.openai.com/api/docs/guides/function-calling;;Gemini API : function calling|https://aistudio.google.com/docs/function-calling
 related: agents, structured-output, mcp-config-errors, mcp, prompt-injection
-level: Intermediate
+level: Intermédiaire
 value: Une boucle d'outils testée hors ligne qui gère les appels parallèles, les outils inconnus, les recherches en échec et les écritures refusées, avec une correspondance des noms de champs dans trois API.
 format: explainer-deep
 opening: definition-contrast

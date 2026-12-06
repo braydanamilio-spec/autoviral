@@ -242,3 +242,24 @@ Two workflows check main: `ci-fast` (light checks, one run per commit, never rep
 2. No waiting and no "one push per N minutes" rule: push when the pre-push check is green. Batch related commits because each push costs CI minutes, not because pushes collide.
 3. If `ci-fast` is red on your commit, fix it first. If `ci` is red on the newest commit, the owner of the red job fixes it (render/** is the render session's; site, workflows and tests are ci-web's). Do not widen a gate to get green.
 4. `ci-sweeper` opens "CI: main has no full green run for 30+ minutes" when `ci` stays unresolved; superseded runs are never reported as red.
+
+## 17. Translation quality pass state (2026-12-07; guides-writer session)
+- vi, de, fr editorial passes are pushed (docs/GLOSSARY-vi.md, GLOSSARY-de.md, GLOSSARY-fr.md; `python3 scripts/article_qa.py lang <vi|de|fr>` is the light gate: English leftovers in front matter = error, glossary variants = warning). Not started: es, pt-BR, then the other 8 languages. Method per language: glossary agent, then 6 Sonnet editors (chunks of 17 files, not the translator), one push, legal pages keep their register.
+- **TODO after weekly quota reset: de/fr/es resources are short stale versions.** en resources total ~21.7k words, de/fr/es ~3.2-3.6k each (word counts include front matter). They need a full re-translation from en (same `id:`), highest value first. Two en resources have no de/fr/es file at all (first-automation-planner, prompt-rag-finetune-decision-sheet). Check the other 10 languages (ja, ko, pt, ru, ar, hi, id, it, th, tr) for the same gap before translating. Order by likely traffic (checklists linked from the most guides first; use `scripts/link_orphans.py` inbound counts):
+
+| en slug | en words | de | fr | es |
+|---|---|---|---|---|
+| rag-starter-checklist | 2007 | 310 | 373 | 363 |
+| agent-design-checklist | 1912 | 289 | 336 | 337 |
+| claude-code-cheat-sheet | 1910 | 315 | 357 | 349 |
+| safe-ai-use-checklist | 1905 | 437 | 505 | 511 |
+| first-automation-planner | 1854 | 0 | 0 | 0 |
+| free-ai-workflow-checklist | 1831 | 372 | 378 | 377 |
+| ai-fact-check-checklist | 1803 | 354 | 384 | 372 |
+| prompt-caching-checklist | 1771 | 247 | 307 | 302 |
+| tokens-cheat-sheet | 1750 | 298 | 367 | 333 |
+| prompt-rag-finetune-decision-sheet | 1700 | 0 | 0 | 0 |
+| prompt-template-cheat-sheet | 1629 | 270 | 316 | 292 |
+| context-window-checklist | 1585 | 267 | 297 | 280 |
+
+- Other open items: fr/de `verified:` dates lag en (2026-12-02 vs 2026-12-06) in a few re-synced files; en nits found by editors (compare article lacks a source for the long-input claim; claude-md deny-rule example text vs rule; ai-glossary says about 30 terms but has 29).

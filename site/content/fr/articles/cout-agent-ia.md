@@ -4,14 +4,14 @@ title: Coût d'un agent IA : pourquoi il grimpe et comment l'estimer
 description: Une formule et un script Python pour chiffrer une exécution d'agent selon le nombre d'étapes, aux tarifs de l'API Claude, avec et sans cache.
 order: 202
 category: agents-tools
-tags: agent IA|coût d'API|cache de prompt
+tags: agent IA|coût d'API|prompt caching
 tagkeys: ai-agent|cost|prompt-caching
 flow: Compter les tokens fixes>Compter les tokens par étape>Choisir le nombre d'étapes>Chiffrer avec et sans cache>Poser des limites
-glance: Cause première=l'historique est renvoyé à chaque étape|20 étapes=595 000 tokens en entrée (hypothèse)|Premier remède=plafonner les étapes
-anchors: coût d'un agent IA|combien coûte un agent IA|calculateur de coût de l'API Claude|économies avec le cache de prompt
-sources: Tarifs de l'API Claude|https://platform.claude.com/docs/en/about-claude/pricing;;Claude : cache de prompt|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Claude : utilisation d'outils|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude : comptage des tokens|https://platform.claude.com/docs/en/build-with-claude/token-counting
+glance: Cause première=l'historique est renvoyé à chaque étape|20 étapes=595 000 tokens d'entrée (hypothèse)|Premier remède=plafonner les étapes
+anchors: coût d'un agent IA|combien coûte un agent IA|calculateur de coût de l'API Claude|économies avec le prompt caching
+sources: Tarifs de l'API Claude|https://platform.claude.com/docs/en/about-claude/pricing;;Claude : prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Claude : utilisation d'outils|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude : comptage des tokens|https://platform.claude.com/docs/en/build-with-claude/token-counting
 related: agents, caching, claude-api-errors-and-cost, context, tokens
-level: Intermediate
+level: Intermédiaire
 value: Un modèle de coût exécutable selon le nombre d'étapes, un tableau pour trois modèles Claude avec et sans cache et des leviers classés par effet.
 format: experiment
 opening: number-from-a-source
@@ -22,15 +22,15 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Claude Sonnet 5.5 coûte 2 $ par million de tokens en entrée et 10 $ par million de tokens en sortie ([page des tarifs](https://platform.claude.com/docs/en/about-claude/pricing), consultée le 5 décembre 2026). Cela paraît bon marché. Pourtant, une exécution d'agent en 20 étapes, avec les hypothèses ci-dessous, lit **595 000 tokens en entrée** et coûte environ **1,29 $** sans cache, ou **0,29 $** avec. À cent exécutions par jour, l'écart est d'environ 100 $.
+Claude Sonnet 5.5 coûte 2 $ par million de tokens d'entrée et 10 $ par million de tokens de sortie ([page des tarifs](https://platform.claude.com/docs/en/about-claude/pricing), consultée le 2026-12-05). Cela paraît bon marché. Pourtant, une exécution d'agent en 20 étapes, avec les hypothèses ci-dessous, lit **595 000 tokens d'entrée** et coûte environ **1,29 $** sans cache, ou **0,29 $** avec. À cent exécutions par jour, l'écart est d'environ 100 $.
 
 C'est un calcul à partir d'hypothèses explicites, pas une vraie facture. La formule suit, pour y mettre tes propres chiffres. Pour un formulaire rapide, utilise l'[estimateur de coût d'agent](/fr/apps/agent-cost-estimator/).
 
 ## Pourquoi la facture croît plus vite que les étapes
 
-L'API ne se souvient pas à ta place. À chaque étape, un [agent](@guide:agents) renvoie les instructions système, les définitions d'outils et tous les appels et résultats précédents. L'étape 20 paie pour tout ce qui vient des 19 précédentes.
+L'API ne se souvient pas à ta place. À chaque étape, un [agent](@guide:agents) renvoie le prompt système, les définitions d'outils et tous les appels et résultats précédents. L'étape 20 paie pour tout ce qui vient des 19 précédentes.
 
-Soit `S` la partie fixe, `H` ce que chaque étape ajoute à l'historique et `n` le nombre d'étapes. Total des tokens en entrée :
+Soit `S` la partie fixe, `H` ce que chaque étape ajoute à l'historique et `n` le nombre d'étapes. Total des tokens d'entrée :
 
 ```text
 n × S + H × n × (n − 1) / 2
@@ -47,11 +47,11 @@ Le second terme croît avec le carré. Avec `S` = 6 000 et `H` = 2 500 : 5 étap
 | Sortie par étape | 500 tokens | Le champ `usage` |
 | Cache | Écritures de 5 minutes, chaque étape en moins de 5 minutes | Champs de lecture et d'écriture du cache dans `usage` |
 
-Les définitions d'outils sont aussi des tokens en entrée. La page des tarifs mentionne en plus un prompt système d'utilisation d'outils ajouté par l'API, par exemple 286 tokens sur Sonnet 5.5 avec `auto`. Nous le comptons dans les 6 000.
+Les définitions d'outils sont aussi des tokens d'entrée. La page des tarifs mentionne en plus un prompt système d'utilisation d'outils ajouté par l'API, par exemple 286 tokens sur Sonnet 5.5 avec `auto`. Nous le comptons dans les 6 000.
 
 ## Les tarifs utilisés ici
 
-En USD par million de tokens, d'après la [page des tarifs d'Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) au 5 décembre 2026 :
+En USD par million de tokens, d'après la [page des tarifs d'Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) au 2026-12-05 :
 
 | Modèle | Entrée | Écriture en cache 5 minutes | Lecture du cache | Sortie |
 | --- | --- | --- | --- | --- |
@@ -113,7 +113,7 @@ Sur Sonnet 5.5 à 40 étapes, le cache revient près de 7 fois moins cher. À 5 
 ## Les leviers, dans l'ordre
 
 1. **Plafonne les étapes.** Mets `max_steps` dans ta boucle. Cela arrête un agent bloqué.
-2. **Active le [cache de prompt](@guide:caching).** Garde le début du prompt inchangé : un horodatage en tête des instructions suffit à le casser. Consulte la [documentation](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) pour la longueur minimale et la durée de vie.
+2. **Active le [prompt caching](@guide:caching).** Garde le début du prompt inchangé : un horodatage en tête des instructions suffit à le casser. Consulte la [documentation](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) pour la longueur minimale et la durée de vie.
 3. **Élague les résultats d'outils.** Renvoie les 20 lignes utiles, pas le fichier entier. `H` est dans le terme au carré.
 4. **Résume l'historique ancien** quand la [fenêtre de contexte](@guide:context) se remplit, en acceptant que le cache soit ensuite réécrit.
 5. **Adapte le modèle à la tâche.** Classification ou extraction peuvent aller vers un modèle moins cher, une fois la qualité mesurée. Reste ensuite à choisir le bon modèle.
@@ -122,15 +122,15 @@ Vérification rapide du levier 3 avec la formule : réduire les résultats d'out
 
 ## Mesure avant de t'y fier
 
-Chaque réponse de l'API contient un champ `usage`. Journalise pour chaque exécution : étapes, tokens en entrée, écritures en cache, lectures du cache, tokens en sortie. Si les lectures du cache restent à zéro dès la deuxième étape, le cache ne fonctionne pas.
+Chaque réponse de l'API contient un champ `usage`. Journalise pour chaque exécution : étapes, tokens d'entrée, écritures en cache, lectures du cache, tokens de sortie. Si les lectures du cache restent à zéro dès la deuxième étape, le cache ne fonctionne pas.
 
 Compare l'estimation aux journaux après 20 à 50 exécutions réelles. La dispersion compte plus que la moyenne : quelques exécutions de 60 étapes peuvent représenter l'essentiel de la facture.
 
 ## Pour aller plus loin
 
-Le modèle laisse des éléments de côté : les écritures en cache d'1 heure coûtent plus cher et les outils côté serveur ajoutent des frais (la page des tarifs indique la recherche web à 10 $ les 1 000 recherches, plus les tokens). Il y a aussi les nouvelles tentatives après erreur et les [tokens de réflexion](https://platform.claude.com/docs/en/build-with-claude/thinking). Ceux-ci sont activés par défaut sur ces trois modèles et facturés comme sortie (les 500 tokens de sortie par étape doivent les inclure). Si l'intervalle entre deux étapes dépasse la durée de vie du cache, tu paies une nouvelle écriture.
+Ce calcul laisse des éléments de côté : les écritures en cache d'1 heure coûtent plus cher et les outils côté serveur ajoutent des frais (la page des tarifs indique la recherche web à 10 $ les 1 000 recherches, plus les tokens). Il y a aussi les nouvelles tentatives après erreur et les [tokens de réflexion](https://platform.claude.com/docs/en/build-with-claude/thinking). Ceux-ci sont activés par défaut sur ces trois modèles et facturés comme sortie (les 500 tokens de sortie par étape doivent les inclure). Si l'intervalle entre deux étapes dépasse la durée de vie du cache, tu paies une nouvelle écriture.
 
-Pour continuer : [ce que sont les tokens](@guide:tokens), [as-tu besoin d'un agent](@guide:agents) et le [calculateur de cache de prompt](/fr/apps/prompt-caching-calculator/).
+Pour continuer : [ce que sont les tokens](@guide:tokens), [as-tu besoin d'un agent](@guide:agents) et le [calculateur de prompt caching](/fr/apps/prompt-caching-calculator/).
 
 ## Questions fréquentes
 

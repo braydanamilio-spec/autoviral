@@ -26,5 +26,5 @@ Nous ne pouvons pas donner de conseils personnalisés sur tes comptes, tes achat
 
 ## Autres adresses
 
-- Assistance: support@aistepguide.com
+- Assistance : support@aistepguide.com
 - Signalements de sécurité: security@aistepguide.com ([security.txt](/.well-known/security.txt))

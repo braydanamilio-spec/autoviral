@@ -38,7 +38,7 @@ Colle le résultat comme premier message d'une nouvelle conversation.
 
 | Élément | Compte-t-il ? |
 | --- | --- |
-| Instructions système | Oui |
+| Prompt système | Oui |
 | Tous les messages précédents | Oui |
 | Fichiers collés ou joints | Oui |
 | Résultats d'outils et de recherche | Oui |

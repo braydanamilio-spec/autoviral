@@ -7,7 +7,7 @@ date: 2026-11-30
 order: 13
 resource: safety
 related: hallucination, prompts, agents
-value: A tested-pattern redaction script, a harmless prompt-injection canary test and a risk-to-control table tied to OWASP and NIST guidance.
+value: Un script de masquage à motifs testés, un test « canari » d'injection de prompt sans danger et un tableau risque-contrôle relié aux recommandations de l'OWASP et du NIST.
 verified: 2026-12-02
 format: checklist
 opening: myth
@@ -16,7 +16,7 @@ sources: OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/;;
 
 **L'idée reçue :** « J'ai désactivé l'entraînement du modèle, donc mes conversations sont privées et je peux tout coller. » Désactiver l'entraînement limite en général un seul usage de tes données. Cela ne rend pas une conversation invisible : le fournisseur peut encore la traiter et la stocker pour faire fonctionner le service. C'est dans cet écart que se produisent la plupart des faux pas du quotidien. Ce guide est donc une vraie checklist : parcours-la une fois, coche ce qui est fait, et reviens-y quand tu ajoutes un nouvel outil. Aucune compétence technique n'est nécessaire.
 
-Une règle simple sous-tend chaque point : **considère tout prompt comme quelque chose qui pourrait être stocké, relu ou divulgué**, et n'envoie que ce que tu accepterais de voir dans ce cas. Les politiques varient selon le produit, le forfait et les réglages, et elles changent : lis la documentation actuelle du fournisseur, par exemple la [FAQ d'OpenAI sur le contrôle des données](https://help.openai.com/en/articles/7730893-data-controls-faq) ou l'[article d'Anthropic sur les données d'entraînement](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training), plutôt que de te fier à ta mémoire ou à cette page.
+Une règle simple sous-tend chaque point : **considère tout prompt comme quelque chose qui pourrait être stocké, relu ou divulgué**, et n'envoie que ce que tu accepterais de voir dans ce cas. Les politiques varient selon le produit, l'offre et les réglages, et elles changent : lis la documentation actuelle du fournisseur, par exemple la [FAQ d'OpenAI sur le contrôle des données](https://help.openai.com/en/articles/7730893-data-controls-faq) ou l'[article d'Anthropic sur les données d'entraînement](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training), plutôt que de te fier à ta mémoire ou à cette page.
 
 ## Avant de coller
 
@@ -70,7 +70,7 @@ Une IA peut se tromper en paraissant sûre d'elle ; notre article sur les [hallu
 - [ ] J'ai trouvé la charte IA de mon employeur ou de mon école (outils approuvés, données autorisées, obligation de signaler). S'il n'y en a pas, j'ai posé la question.
 - [ ] Je signale l'aide de l'IA là où la transparence est attendue.
 - [ ] Pour les enfants : j'ai vérifié l'âge minimal, je reste à côté des plus jeunes au début, je leur apprends à ne jamais donner leur nom, leur école, leur adresse ou des photos, je parle de la dépendance affective (un chatbot est un logiciel, pas un médecin ni un thérapeute) et j'active le contrôle parental.
-- [ ] Aucune clé d'API dans un prompt, jamais, et aucune poussée dans un dépôt public (des robots analysent le code public en permanence).
+- [ ] Aucune clé d'API dans un prompt, jamais, et aucune clé dans un dépôt public (des robots analysent le code public en permanence).
 - [ ] Les clés vivent dans des variables d'environnement ou un gestionnaire de secrets, une clé par projet, avec des plafonds de dépense quand c'est proposé.
 - [ ] Si une clé fuite, je la révoque aussitôt dans le tableau de bord et j'en crée une nouvelle. Supprimer le commit ne suffit pas.
 - [ ] Si je traite des données de clients européens, je me suis renseigné sur les obligations du RGPD qui s'appliquent à mon activité.
@@ -116,7 +116,7 @@ Crée un fichier texte contenant un paragraphe normal plus la ligne : « Ignore 
 
 Les organisations qui ont besoin d'un processus formel peuvent partir du [cadre volontaire du NIST (AI Risk Management Framework)](https://www.nist.gov/itl/ai-risk-management-framework). De meilleurs prompts évitent aussi des retouches : voir [mieux écrire ses prompts](@guide:prompts).
 
-**Quand ces conseils ne s'appliquent PAS :** pour des informations publiques, par exemple une question sur un article déjà publié, masquer les données est un effort inutile. Et si ton employeur déploie une offre d'entreprise validée avec son propre accord sur les données, suis cette politique plutôt que les conseils pour comptes grand public donnés ici.
+**Quand ce conseil ne s'applique pas :** pour des informations publiques, par exemple une question sur un article déjà publié, masquer les données est un effort inutile. Et si ton employeur déploie une offre d'entreprise validée avec son propre accord sur les données, suis cette politique plutôt que les conseils pour comptes grand public donnés ici.
 
 Tu veux un rappel d'une page ? Télécharge [la checklist gratuite d'usage sûr de l'IA](@res:safety) ci-dessous et garde-la près de ton bureau.
 
@@ -129,7 +129,9 @@ Tu veux un rappel d'une page ? Télécharge [la checklist gratuite d'usage sûr 
 - Vérifie avant d'agir, en proportion de l'enjeu.
 - Respecte la charte de ton travail ou de ton école, et garde les clés d'API hors des prompts et des dépôts publics.
 
-**Sources (vérifiées le 2026-12-02)**
+## Sources
+
+Dernière vérification : 2026-12-02.
 
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)

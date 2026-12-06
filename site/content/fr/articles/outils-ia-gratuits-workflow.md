@@ -1,13 +1,13 @@
 ---
 id: free-workflow
-title: Outils IA gratuits : la checklist de l'idée à la publication
-seo_title: Outils IA gratuits : workflow pour rechercher, écrire, créer
-description: Enchaîne des outils IA gratuits pour rechercher, rédiger, relire et illustrer, et apprends à rester dans les limites des offres gratuites.
+title: Outils d'IA gratuits : la checklist de l'idée à la publication
+seo_title: Outils d'IA gratuits : workflow pour rechercher, écrire, créer
+description: Enchaîne des outils d'IA gratuits pour rechercher, rédiger, relire et illustrer, et apprends à rester dans les limites des offres gratuites.
 date: 2026-11-25
 order: 8
 resource: free-workflow
 related: prompts, tokens, rag
-value: A limits-log template and a pay-or-rotate rule, backed by the vendors' own current limits and data-control pages.
+value: Un modèle de journal des limites et une règle pour décider de payer ou de changer d'outil, appuyés sur les pages officielles des éditeurs (limites actuelles et contrôle des données).
 verified: 2026-12-02
 format: checklist
 opening: command-or-code
@@ -31,7 +31,7 @@ Cette ligne est l'habitude la plus utile de tout le guide : un **journal des lim
 
 - [ ] Écris quatre lignes avec tes mots : l'objectif, le public, le format et les contraintes (longueur, échéance, ton).
 - [ ] Colle-les dans un assistant généraliste et demande un plan, plus la liste des questions dont il a besoin. Applique les réflexes de notre [guide pour mieux écrire ses prompts](@guide:prompts) : objectif clair, contexte, format.
-- [ ] Charge des sources fiables dans un outil de recherche sur documents comme NotebookLM de Google : c'est le principe du [RAG](@guide:rag) emballé dans un produit.
+- [ ] Charge des sources fiables dans un outil de recherche sur documents comme NotebookLM de Google : c'est le principe du [RAG](@guide:rag) intégré à un produit.
 - [ ] Demande des résumés, des comparaisons et des citations **avec leur emplacement**, puis ouvre vraiment ces emplacements.
 - [ ] Privilégie les sources primaires : documentation officielle, articles scientifiques, communiqués d'entreprises.
 - [ ] Considère toute statistique sans source comme non vérifiée et ne la publie pas. Le [cadre de gestion des risques de l'IA du NIST](https://www.nist.gov/itl/ai-risk-management-framework) est une bonne référence primaire pour réfléchir aux risques.
@@ -74,7 +74,7 @@ Cette ligne est l'habitude la plus utile de tout le guide : un **journal des lim
 
 ## Pour aller plus loin : ce que disent les sources primaires, et quand payer
 
-**Vérifié le 2026-12-02.** Les pages d'aide de Google appellent désormais NotebookLM « Gemini Notebook ». Sa [page sur les limites d'usage](https://support.google.com/notebooklm/answer/17670842) ne donne aucun chiffre fixe pour l'offre gratuite « standard », indique que le quota se renouvelle toutes les 5 heures jusqu'à une limite hebdomadaire, et prévient que les limites peuvent changer. Sa [page des forfaits](https://support.google.com/notebooklm/answer/16213268) mentionne 100 carnets par utilisateur et 50 sources par carnet sans forfait payant. Côté OpenAI, la [page sur le contrôle des données](https://help.openai.com/en/articles/7730893-data-controls-faq) précise que l'option « Améliorer le modèle pour tous » est activée par défaut sur les comptes personnels et qu'on peut la désactiver tout en gardant son historique. Pour choisir entre les grands assistants, lis notre [comparatif ChatGPT, Claude, Gemini](@guide:compare).
+**Dernière vérification : 2026-12-02.** Les pages d'aide de Google appellent désormais NotebookLM « Gemini Notebook ». Sa [page sur les limites d'usage](https://support.google.com/notebooklm/answer/17670842) ne donne aucun chiffre fixe pour l'offre gratuite « standard », indique que le quota se renouvelle toutes les 5 heures jusqu'à une limite hebdomadaire, et prévient que les limites peuvent changer. Sa [page des offres](https://support.google.com/notebooklm/answer/16213268) mentionne 100 carnets par utilisateur et 50 sources par carnet sans offre payante. Côté OpenAI, la [page sur le contrôle des données](https://help.openai.com/en/articles/7730893-data-controls-faq) précise que l'option « Améliorer le modèle pour tous » est activée par défaut sur les comptes personnels et qu'on peut la désactiver tout en gardant son historique. Pour choisir entre les grands assistants, lis notre [comparatif ChatGPT, Claude, Gemini](@guide:compare).
 
 **Règle de décision : quand payer.** Ne paie que si les trois conditions sont réunies : la même limite te bloque au moins une fois par semaine, la tâche te rapporte ou te fait économiser de l'argent, et aucune alternative gratuite ne couvre cette étape. Sinon, fais tourner les outils selon les étapes. Contrepartie : la rotation coûte du temps de copier-coller, et tes notes doivent vivre dans un fichier simple que tu maîtrises.
 
@@ -85,7 +85,7 @@ Cette ligne est l'habitude la plus utile de tout le guide : un **journal des lim
 - Mélanger des documents de clients dans un compte gratuit grand public.
 - Publier un chiffre produit par l'assistant sans avoir ouvert sa source.
 
-**Quand ces conseils ne s'appliquent PAS.** Si tu travailles avec un compte fourni par ton employeur ou ton école, ce sont les conditions et les contrôles de données de l'organisation qui remplacent les règles grand public ci-dessus : demande à ton administrateur. Les équipes qui ont besoin de traçabilité ou de limites garanties doivent plutôt regarder les forfaits professionnels.
+**Quand ce conseil ne s'applique pas :** si tu travailles avec un compte fourni par ton employeur ou ton école, ce sont les conditions et les contrôles de données de l'organisation qui remplacent les règles grand public ci-dessus : demande à ton administrateur. Les équipes qui ont besoin de traçabilité ou de limites garanties doivent plutôt regarder les offres professionnelles.
 
 Télécharge [la checklist gratuite du workflow](@res:free-workflow) ci-dessous et réutilise-la pour chaque projet.
 
@@ -97,16 +97,18 @@ Télécharge [la checklist gratuite du workflow](@res:free-workflow) ci-dessous 
 - Paie pour un blocage prouvé, pas pour chaque outil.
 - Protège ta vie privée et indique le recours à l'IA quand c'est approprié.
 
-### Sources (vérifiées le 2026-12-02)
+## Sources
+
+Dernière vérification : 2026-12-02.
 
 - [Gemini Notebook (NotebookLM), limites d'usage](https://support.google.com/notebooklm/answer/17670842)
-- [Gemini Notebook (NotebookLM), forfaits](https://support.google.com/notebooklm/answer/16213268)
+- [Gemini Notebook (NotebookLM), offres](https://support.google.com/notebooklm/answer/16213268)
 - [OpenAI, contrôle des données dans ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-faq)
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## Questions fréquentes
 
-### Quel est le meilleur outil IA gratuit ?
+### Quel est le meilleur outil d'IA gratuit ?
 
 Il n'y a pas de meilleur outil unique. Chaque assistant est plus fort sur certaines tâches, et leurs offres gratuites comme leurs modèles changent souvent. Essaie-en deux ou trois sur tes propres tâches et garde ceux qui te conviennent.
 
@@ -120,7 +122,7 @@ Demande des sources, ouvre-les, recoupe avec des documents primaires et ne publi
 
 ### Les offres gratuites protègent-elles mes données ?
 
-Pas forcément : les conditions varient. Vérifie les paramètres de confidentialité et évite de coller des éléments confidentiels.
+Pas forcément : les conditions varient. Vérifie les réglages de confidentialité et évite de coller des éléments confidentiels.
 
 ### Que faire si je n'ai plus de quota gratuit en plein projet ?
 

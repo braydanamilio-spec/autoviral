@@ -12,7 +12,7 @@ glance: Coût=gratuit, dans ton navigateur|Fichier=.srt en UTF-8 brut|Indispensa
 anchors: comment faire des sous-titres SRT|générateur SRT gratuit|corriger le décalage des sous-titres|sous-titres par reconnaissance vocale
 sources: Aide YouTube : fichiers de sous-titres pris en charge|https://support.google.com/youtube/answer/2734698;;Netflix : exigences générales Timed Text|https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements;;Netflix : guide de style des sous-titres en anglais (États-Unis)|https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide;;Fiche du modèle Whisper d'OpenAI|https://github.com/openai/whisper/blob/main/model-card.md;;MDN : format WebVTT|https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format;;Aide YouTube : ajouter des sous-titres|https://support.google.com/youtube/answer/2734796
 related: free-ai-video-tools, ai-for-youtube-creators, youtube-subtitles-fix, free-workflow, ai-meeting-notes
-level: Beginner
+level: Débutant
 value: Un script testé, bibliothèque standard uniquement, qui trouve les chevauchements et les sous-titres difficiles à lire et décale les temps, plus un tableau de réparation symptôme par symptôme.
 format: troubleshooting-walkthrough
 opening: direct-answer
@@ -95,7 +95,7 @@ Le Studio de sous-titres utilise par défaut 42 caractères et 2 lignes. Un bloc
 
 **Décalage** s'exprime en secondes. Une valeur positive fait apparaître les sous-titres plus tard, une valeur négative plus tôt, et les temps ne passent jamais sous zéro.
 
-Le menu de fréquence d'images multiplie chaque temps par un rapport fixe. L'entrée « 23.976 → 25 » multiplie par environ 1,0427, ce qui retarde les temps. « 25 → 23.976 » multiplie par environ 0,959. Ne te fie pas au seul libellé : après ton choix, teste une ligne près de la **fin** de la vidéo. Si la dérive a doublé, prends l'entrée inverse.
+Le menu de fréquence d'images multiplie chaque temps par un rapport fixe. L'entrée `23.976 → 25` multiplie par environ 1,0427, ce qui retarde les temps. `25 → 23.976` multiplie par environ 0,959. Ne te fie pas au seul libellé : après ton choix, teste une ligne près de la **fin** de la vidéo. Si la dérive a doublé, prends l'entrée inverse.
 
 ## Vérifier le fichier avec Python
 
@@ -214,7 +214,7 @@ L'analyseur est volontairement strict : il s'arrête sur une ligne vide manquant
 
 Dans YouTube Studio, [les étapes documentées](https://support.google.com/youtube/answer/2734796) sont : ouvrir **Sous-titres** (Subtitles), choisir la vidéo, ajouter la langue, appuyer sur **Ajouter** (Add), choisir **Importer un fichier** (Upload file), sélectionner **Avec codes temporels** (With timing), appuyer sur **Continuer** (Continue), choisir le fichier et enregistrer. Regarde ensuite la vidéo avec les sous-titres activés.
 
-Si tu montes aussi la vidéo elle-même, vois les outils vidéo d'IA gratuits, l'IA pour les créateurs YouTube et notre [checklist d'outils IA gratuits](@guide:free-workflow). Pour les enregistrements d'appels, le [compte rendu de réunion IA](@guide:ai-meeting-notes) couvre le volet résumé, et [ce que sont les tokens](@guide:tokens) explique comment les modèles découpent le texte en morceaux.
+Si tu montes aussi la vidéo elle-même, vois les outils vidéo d'IA gratuits, l'IA pour les créateurs YouTube et notre [checklist d'outils d'IA gratuits](@guide:free-workflow). Pour les enregistrements d'appels, le [compte rendu de réunion IA](@guide:ai-meeting-notes) couvre le volet résumé, et [ce que sont les tokens](@guide:tokens) explique comment les modèles découpent le texte en morceaux.
 
 ## Pour aller plus loin
 

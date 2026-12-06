@@ -1,7 +1,7 @@
 ---
 id: choosing-an-ai-model
 title: Quel modèle d'IA utiliser ? Un arbre de décision
-description: Quel modèle d'IA utiliser ? Réponds à quelques questions oui/non sur ta tâche et tes contraintes pour trouver le bon niveau, sans courir après les sorties.
+description: Quel modèle d'IA utiliser ? Réponds à quelques questions oui/non sur ta tâche et tes contraintes pour trouver le bon niveau, sans courir après chaque nouveauté.
 date: 2027-01-21
 publish_at: 2027-01-21T10:00
 order: 129
@@ -21,9 +21,9 @@ opening: definition-contrast
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Choisir un modèle, ce n'est pas choisir une marque. Une marque, c'est un logo et un abonnement. Un modèle est une combinaison précise de qualité, de vitesse, de prix, de quantité de texte qu'il peut prendre en compte, d'outils qu'il peut utiliser et de politique de données applicable, et tout cela varie selon le niveau, même au sein d'une seule entreprise. Demander « quel est le meilleur modèle ? » mélange les deux, et aucun classement ne peut répondre pour ta tâche de mardi.
+Choisir un modèle, ce n'est pas choisir une marque. Une marque, c'est un logo et un abonnement. Un modèle est une combinaison précise de qualité, de vitesse, de prix, de quantité de texte qu'il peut prendre en compte, d'outils qu'il peut utiliser et de politique de données applicable, et tout cela varie selon le niveau, même au sein d'une seule entreprise. Demander « quel est le meilleur modèle ? » mélange la marque et le modèle, et aucun classement ne peut répondre pour ta tâche de mardi.
 
-Ce guide part donc de ta situation. Réponds aux questions ci-dessous dans l'ordre, suis la branche, et tu arrives à un niveau et à un petit test, pas à un nom de produit. Les noms changent toutes les quelques semaines : pour les gammes actuelles, va sur les pages des éditeurs : l'[aperçu des modèles d'Anthropic](https://platform.claude.com/docs/en/models/overview), la [page des modèles d'OpenAI](https://developers.openai.com/api/docs/models) et la [page des modèles Gemini de Google](https://aistudio.google.com/docs/models). Les benchmarks publics servent à établir une présélection, mais ils testent des choses précises dans des conditions précises et reflètent rarement tes documents, ton style ou ta tolérance au risque.
+Ce guide part donc de ta situation. Réponds aux questions ci-dessous dans l'ordre, suis la branche, et tu arrives à un niveau et à un petit test, pas à un nom de produit. Les noms changent toutes les quelques semaines : pour les gammes actuelles, consulte les pages des éditeurs : l'[aperçu des modèles d'Anthropic](https://platform.claude.com/docs/en/models/overview), la [page des modèles d'OpenAI](https://developers.openai.com/api/docs/models) et la [page des modèles Gemini de Google](https://aistudio.google.com/docs/models). Les benchmarks publics servent à établir une présélection, mais ils testent des choses précises dans des conditions précises et reflètent rarement tes documents, ton style ou ta tolérance au risque.
 
 ## L'arbre
 
@@ -72,7 +72,7 @@ Une question par jour ou dix mille requêtes par mois ? À fort volume, le coût
 
 ### Q5 : les outils et le reste
 
-Tous les modèles et applications ne proposent pas tous les outils. La vitesse et le budget (gratuit, abonnement ou paiement à l'usage, donc consulte la page tarifaire actuelle) départagent. Certaines applications choisissent le modèle automatiquement ; les niveaux ci-dessous décrivent tout de même le principe.
+Tous les modèles et applications ne proposent pas les mêmes outils. La vitesse et le budget (gratuit, abonnement ou paiement à l'usage, donc consulte la page tarifaire actuelle) départagent. Certaines applications choisissent le modèle automatiquement ; les niveaux ci-dessous décrivent tout de même le principe.
 
 ## Les feuilles : ce que tu choisis et ce que cela coûte
 
@@ -86,32 +86,32 @@ La plupart des fournisseurs proposent à peu près trois niveaux. Les noms diff�
 
 La règle pratique : **commence au milieu, descends si c'est plus qu'il n'en faut, et monte seulement si les résultats ne sont pas à la hauteur sur ton test.** Monter doit répondre à des preuves, pas à l'engouement.
 
-Où tombent en général les tâches courantes : reformuler un paragraphe sur un ton plus amical, c'est A ou B. Résumer un long rapport, B ou C avec vérification. Déboguer un script, B ou C, idéalement avec exécution de code ou intégration à l'éditeur (pour une comparaison sur le code, vois [ChatGPT vs Claude pour coder](@guide:chatgpt-vs-claude-coding)). Les questions du quotidien et l'apprentissage conviennent à un assistant gratuit, et notre [guide Gemini pour débutants](@guide:gemini-beginner-guide) montre une façon d'explorer un compte gratuit. Classer des centaines de messages d'assistance, c'est A avec une liste d'étiquettes claire. Pour un face-à-face des grands assistants, lis notre [comparatif ChatGPT vs Claude vs Gemini](@guide:compare), et pour la boîte à outils élargie, les meilleurs outils IA gratuits.
+Où tombent en général les tâches courantes : reformuler un paragraphe sur un ton plus amical, c'est A ou B. Résumer un long rapport, B ou C avec vérification. Déboguer un script, B ou C, idéalement avec exécution de code ou intégration à l'éditeur (pour une comparaison sur le code, vois [ChatGPT vs Claude pour coder](@guide:chatgpt-vs-claude-coding)). Les questions du quotidien et l'apprentissage conviennent à un assistant gratuit, et notre [guide Gemini pour débutants](@guide:gemini-beginner-guide) montre une façon d'explorer un compte gratuit. Classer des centaines de messages d'assistance, c'est A avec une liste d'étiquettes claire. Pour un face-à-face des grands assistants, lis notre [comparatif ChatGPT vs Claude vs Gemini](@guide:compare), et pour la boîte à outils élargie, les meilleurs outils d'IA gratuits.
 
 ## Teste avant de t'engager
 
 L'arbre te donne un candidat. Un test de dix minutes le confirme.
 
 1. Réunis **trois à cinq exemples réels** de ta tâche, sans les détails sensibles.
-2. Écris **un prompt clair**, formulé à l'identique pour chaque modèle. Vois le guide d'ingénierie de prompt pour débutants.
+2. Écris **un prompt clair**, formulé à l'identique pour chaque modèle. Vois le guide d'ingénierie de prompts pour débutants.
 3. Passe chaque exemple dans deux ou trois modèles ou niveaux candidats.
 4. **Note les résultats** sur l'exactitude, l'utilité, le ton et l'effort de correction.
 5. Note la **vitesse et le coût** à côté de la qualité.
 6. **Choisis l'option la moins chère qui atteint ton exigence,** et écris pourquoi.
 
-Note les résultats toi-même, ou au moins par sondage, plutôt que de laisser un modèle évaluer ses propres réponses. Puis donne une durée de vie à la décision : revois-la chaque mois ou quand un prix, une politique, un niveau ou une tâche change, et ignore les annonces de sorties entre-temps. Changer sans cesse te coûte tes habitudes de prompt et tes instructions enregistrées.
+Note les résultats toi-même, ou au moins par sondage, plutôt que de laisser un modèle évaluer ses propres réponses. Puis donne une durée de vie à la décision : revois-la chaque mois ou quand un prix, une politique, un niveau ou une tâche change, et ignore les annonces de nouveaux modèles entre-temps. Changer sans cesse te coûte tes habitudes de prompt et tes instructions enregistrées.
 
 ## Pour aller plus loin : chiffrer la décision
 
 ### Estimer le coût avec des hypothèses annoncées
 
-Pour une API ou toute formule à l'usage, le coût mensuel vaut à peu près requêtes x (tokens en entrée x prix d'entrée + tokens en sortie x prix de sortie). Les prix ci-dessous sont des **valeurs fictives d'illustration**, pas les prix réels d'un éditeur. Remplace-les par les chiffres de la page tarifaire actuelle.
+Pour une API ou toute offre facturée à l'usage, le coût mensuel vaut à peu près requêtes x (tokens d'entrée x prix d'entrée + tokens de sortie x prix de sortie). Les prix ci-dessous sont des **valeurs fictives d'illustration**, pas les prix réels d'un éditeur. Remplace-les par les chiffres de la page tarifaire actuelle.
 
 | | Niveau A (fictif) | Niveau B (fictif) |
 | --- | --- | --- |
 | Prix d'entrée par million de tokens | 1 | 5 |
 | Prix de sortie par million de tokens | 4 | 20 |
-| Charge : 10 000 requêtes, 2 000 tokens en entrée et 500 en sortie chacune (20M en entrée, 5M en sortie) | 20 + 20 = 40 par mois | 100 + 100 = 200 par mois |
+| Charge : 10 000 requêtes, 2 000 tokens d'entrée et 500 de sortie chacune (20 M d'entrée, 5 M de sortie) | 20 + 20 = 40 par mois | 100 + 100 = 200 par mois |
 
 L'écart est de 160 par mois. Ne monte que si les meilleurs résultats valent davantage. Si les mêmes longues instructions se répètent dans chaque requête, le [prompt caching](@guide:caching) peut changer ce calcul.
 
@@ -133,9 +133,7 @@ Utilise le même prompt pour chaque ligne. Tout manquement à la règle élimina
 - **Oublier les retraits :** les éditeurs retirent les anciennes versions selon des calendriers publiés (vois la [page des obsolescences d'Anthropic](https://platform.claude.com/docs/en/about-claude/model-deprecations)), donc fige une version dans les automatisations et planifie un contrôle.
 - **La politique de données en dernier :** c'est pourquoi Q1 est en haut de l'arbre.
 
-### Quand cela ne s'applique PAS
-
-Si ton application choisit le modèle à ta place, ou si ton employeur en impose un, tu ne peux pas choisir de niveau, et la partie utile est le test : repère ce qu'il fait mal et compense dans ton prompt. Les prix de cet article ne sont volontairement pas réels : consulte toujours les pages des éditeurs.
+**Quand ce conseil ne s'applique pas :** si ton application choisit le modèle à ta place, ou si ton employeur en impose un, tu ne peux pas choisir de niveau, et la partie utile est le test : repère ce qu'il fait mal et compense dans ton prompt. Les prix de cet article ne sont volontairement pas réels : consulte toujours les pages des éditeurs.
 
 ## Récupère la grille de comparaison
 

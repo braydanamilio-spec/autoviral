@@ -124,7 +124,7 @@ Résultat attendu : la réponse contient les lignes de tes propres tâches. Ce q
 | Résultat peu utile | Sortie trop longue ou sans libellés | Renvoie un texte court et clairement étiqueté |
 | Cassé après une mise à jour | MCP et les SDK évoluent | Relis la documentation de ta version |
 
-## Aller plus loin : la sécurité et le moment de passer à autre chose
+## Pour aller plus loin : la sécurité et le moment de passer à autre chose
 
 Un serveur est du code qui agit pour une IA, donc applique la prudence que tu aurais envers tout programme ayant accès à tes fichiers. Nos guides sur [l'utilisation de l'IA en sécurité](@guide:safety) et sur [les agents IA](@guide:agents) vont plus loin. L'essentiel : moindre privilège (un dossier, pas ton disque), la lecture seule d'abord, les approbations actives tant que tu n'as pas confiance, n'exécuter que des serveurs de sources que tu reconnais après avoir lu leur code, et garder les secrets dans des variables d'environnement.
 
@@ -143,7 +143,7 @@ Avant d'ajouter un deuxième outil, passe cette vérification des menaces :
 
 Prochaines étapes : ajoute un deuxième outil, expose un fichier comme ressource ou écris un modèle de prompt. La [vue d'ensemble de Claude Code](https://code.claude.com/docs/en/overview) cite MCP parmi les moyens de l'étendre, et l'[accueil de la documentation MCP](https://modelcontextprotocol.io) renvoie vers le reste. Pour des outils gratuits avec lesquels t'exercer, vois les meilleurs outils d'IA gratuits.
 
-**Quand ce conseil ne s'applique PAS.** Si tu veux seulement des serveurs prêts à l'emploi, tu n'as pas besoin d'en écrire un. Et un serveur stdio sur ton ordinateur portable est un montage d'apprentissage ; un serveur distant partagé demande une authentification, une journalisation et une revue qui dépassent largement cette checklist.
+**Quand ce conseil ne s'applique pas :** si tu veux seulement des serveurs prêts à l'emploi, tu n'as pas besoin d'en écrire un. Et un serveur stdio sur ton ordinateur portable est un montage d'apprentissage ; un serveur distant partagé demande une authentification, une journalisation et une revue qui dépassent largement cette checklist.
 
 Avant de donner un nouveau pouvoir à un assistant, lis la [checklist des agents IA](@res:agents), qui t'aide à décider ce qu'un agent peut faire, ce qui nécessite une approbation et ce qui doit rester interdit.
 

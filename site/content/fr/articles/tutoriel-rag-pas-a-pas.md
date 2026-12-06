@@ -15,7 +15,7 @@ sources: Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NL
 code_test: run
 code_data: handbook.md
 related: rag, context, embeddings, mcp-server-tutorial, hallucination
-level: Intermediate
+level: Intermédiaire
 verified: 2026-12-02
 value: Un script exécutable et sans dépendances de découpage et de récupération, avec un banc d'essai recall@k, un tableau de décision pour le découpage et la récupération et les failles de sécurité (injection de prompt, contrôle d'accès) que la plupart des tutoriels oublient.
 format: mini-project
@@ -31,7 +31,7 @@ Si tu veux d'abord le concept, lis notre [explication du RAG pour débutants](@g
 
 Tu vas construire un petit assistant qui répond à des questions sur un manuel du personnel et cite la section utilisée. Il comporte deux phases : l'**indexation** (découper le document en passages, transformer chacun en une empreinte numérique appelée embedding, les stocker) et la **réponse** (vectoriser la question, trouver les passages les plus proches, les coller dans le prompt et dire au modèle de répondre uniquement à partir d'eux).
 
-Il te faut Python 3 (bibliothèque standard seulement), un éditeur de texte et éventuellement un assistant conversationnel où coller le prompt final. Durée : 30 à 60 minutes. L'étape d'embedding de ce projet est un substitut jouet de type sac de mots, pour que tout fonctionne hors ligne ; le jalon 5 montre où se branche un vrai modèle d'embeddings. Si tu doutes que le RAG soit le bon outil, vois la note « quand cela ne s'applique pas » vers la fin.
+Il te faut Python 3 (bibliothèque standard seulement), un éditeur de texte et éventuellement un assistant conversationnel où coller le prompt final. Durée : 30 à 60 minutes. L'étape d'embedding de ce projet est un substitut jouet de type sac de mots, pour que tout fonctionne hors ligne ; le jalon 5 montre où se branche un vrai modèle d'embeddings. Si tu doutes que le RAG soit le bon outil, vois la note « quand ce conseil ne s'applique pas » vers la fin.
 
 Tout ce qui suit a été exécuté par nous dans un environnement Python 3 le 2026-12-02. Les sorties montrées sont ce que nous avons observé sur le petit fichier d'exemple, pas des affirmations sur tes documents.
 
@@ -118,7 +118,7 @@ for i in search(q, chunks, vectors, 2):
     print("[%s] %s" % (chunks[i]["heading"], chunks[i]["text"]))
 ```
 
-Résultat attendu (ce que nous avons vu) : la première ligne commence par `[Remote work]` et contient "up to 3 days per week". Le deuxième résultat était `[Annual leave]`, rappel que le rang 2 est souvent du bruit.
+Résultat attendu (ce que nous avons vu) : la première ligne commence par `[Remote work]` et contient « up to 3 days per week ». Le deuxième résultat était `[Annual leave]`, rappel que le rang 2 est souvent du bruit.
 
 ### Jalon 4 : tester en sceptique
 
@@ -136,11 +136,11 @@ print("recall@1", recall_at_k(tests, chunks, vectors, 1))
 print("recall@3", recall_at_k(tests, chunks, vectors, 3))
 ```
 
-Résultat attendu (ce que nous avons vu) : `recall@1 0.8` et `recall@3 1.0`. Une question a manqué le rang 1 : celle sur les repas est allée vers "Security", parce que l'embedding jouet rapproche les mots communs et que "meals", "business" et "trip" n'apparaissent pas dans le texte d'Expenses, qui dit "travelling". Ce raté est la leçon, pas un bogue dans ta copie. Un vrai modèle d'embeddings saisit le sens et devrait mieux s'en sortir ; mesure pour le savoir au lieu de le supposer. Utilise 15 à 30 vraies questions sur tes propres documents, dont certaines sans aucune réponse. Vérifie la récupération, la fidélité, les refus, les citations et la façon dont tu mettras l'index à jour quand une règle change.
+Résultat attendu (ce que nous avons vu) : `recall@1 0.8` et `recall@3 1.0`. Une question a manqué le rang 1 : celle sur les repas est allée vers « Security », parce que l'embedding jouet rapproche les mots communs et que « meals », « business » et « trip » n'apparaissent pas dans le texte d'Expenses, qui dit « travelling ». Ce raté est la leçon, pas un bogue dans ta copie. Un vrai modèle d'embeddings saisit le sens et devrait mieux s'en sortir ; mesure pour le savoir au lieu de le supposer. Utilise 15 à 30 vraies questions sur tes propres documents, dont certaines sans aucune réponse. Vérifie la récupération, la fidélité, les refus, les citations et la façon dont tu mettras l'index à jour quand une règle change.
 
 ### Jalon 5 : assembler le prompt de réponse
 
-Colle les meilleurs passages dans ce modèle et envoie-le à n'importe quel assistant. Notre [guide pour rédiger des prompts](@guide:prompts) et le guide d'ingénierie des prompts expliquent le rôle de chaque partie, tout comme les [bonnes pratiques de prompting d'Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) :
+Colle les meilleurs passages dans ce modèle et envoie-le à n'importe quel assistant. Notre [guide pour rédiger des prompts](@guide:prompts) et le guide d'ingénierie de prompts expliquent le rôle de chaque partie, tout comme les [bonnes pratiques de prompting d'Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) :
 
 ```text
 You are an assistant for our staff handbook. Answer the question using only the
@@ -153,7 +153,7 @@ Excerpts:
 Question: How many days can I work from home?
 ```
 
-Résultat attendu : une réponse du type "Up to 3 days per week [Remote work]". Pose ensuite une question que le manuel ne couvre pas, par exemple la politique de congé parental. Attendu : la phrase de refus. Si le modèle répond de mémoire, durcis la consigne « uniquement les extraits ». Pour aller plus loin, remplace `embed` par un appel à un vrai modèle d'embeddings ; utilise le même modèle pour les passages et les questions, note son nom et revectorise tout si tu en changes. Le [guide des embeddings d'OpenAI](https://developers.openai.com/api/docs/guides/embeddings) est une référence lisible.
+Résultat attendu : une réponse du type « Up to 3 days per week [Remote work] ». Pose ensuite une question que le manuel ne couvre pas, par exemple la politique de congé parental. Attendu : la phrase de refus. Si le modèle répond de mémoire, durcis la consigne « uniquement les extraits ». Pour aller plus loin, remplace `embed` par un appel à un vrai modèle d'embeddings ; utilise le même modèle pour les passages et les questions, note son nom et revectorise tout si tu en changes. Le [guide des embeddings d'OpenAI](https://developers.openai.com/api/docs/guides/embeddings) est une référence lisible.
 
 ## Ça n'a pas marché
 
@@ -178,7 +178,7 @@ N'ajoute la recherche hybride ou le reranking qu'une fois la version de base fon
 
 **Données en direct.** Si tu veux que l'assistant aille chercher des données dans des outils plutôt que dans un dossier statique, vois notre [tutoriel de serveur MCP](@guide:mcp-server-tutorial). Le RAG diminue les hallucinations sans les supprimer ; vois les [hallucinations de l'IA](@guide:hallucination).
 
-**Quand cela ne s'applique PAS.** Si tout ton manuel tient à l'aise dans la fenêtre de contexte du modèle et change rarement, le coller peut valoir mieux que bâtir un pipeline. Si tu as besoin de réponses exactes et structurées, comme des totaux, une requête sur une base de données est le meilleur outil. Une voie sans code, comme téléverser des fichiers dans un assistant ancré sur les sources, convient aux essais personnels mais te donne moins de contrôle sur le découpage et la récupération ; les coûts et les limites varient, donc vérifie les tarifs et vois les meilleurs outils d'IA gratuits.
+**Quand ce conseil ne s'applique pas :** si tout ton manuel tient à l'aise dans la fenêtre de contexte du modèle et change rarement, le coller peut valoir mieux que bâtir un pipeline. Si tu as besoin de réponses exactes et structurées, comme des totaux, une requête sur une base de données est le meilleur outil. Une voie sans code, comme téléverser des fichiers dans un assistant ancré sur les sources, convient aux essais personnels mais te donne moins de contrôle sur le découpage et la récupération ; les coûts et les limites varient, donc vérifie les tarifs et vois les meilleurs outils d'IA gratuits.
 
 ## Commencer par une checklist
 

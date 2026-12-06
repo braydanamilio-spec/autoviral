@@ -16,15 +16,15 @@ related: prompts, hallucination, ai-presentations, context, safety
 level: Débutant
 format: catalog
 opening: question
-value: A delimiter-based master template with a built-in "missing information" rule, a decision table (one prompt vs example vs chain), and a pitfall list for reusable work prompts.
+value: Un modèle maître à délimiteurs avec une règle intégrée pour les informations manquantes, un tableau de décision (un prompt, un exemple ou un enchaînement) et une liste de pièges pour les prompts de travail réutilisables.
 verified: 2026-12-02
 ---
 
-Pourquoi retaper presque la même demande chaque lundi, alors que seules les notes à coller changent ? C'est toute l'idée des **prompts ChatGPT pour le travail** : un prompt est un petit document composé de parties, et des parties, cela se réutilise. Le guide d'OpenAI décrit un message de développeur type en quatre sections : identité, instructions, exemples et contexte ([guide de prompt engineering d'OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering)). Voici un catalogue de huit modèles à compléter pour des tâches que beaucoup de gens répètent chaque semaine. Chaque fiche a le même format : quand l'utiliser, le modèle, une variante. Ils fonctionnent aussi avec Claude et Gemini.
+Pourquoi retaper presque la même demande chaque lundi, alors que seules les notes à coller changent ? C'est toute l'idée des **prompts ChatGPT pour le travail** : un prompt est un petit document composé de parties, et des parties, cela se réutilise. Le guide d'OpenAI décrit un message de développeur type en quatre sections : identité, instructions, exemples et contexte ([guide d'OpenAI sur l'ingénierie de prompts](https://developers.openai.com/api/docs/guides/prompt-engineering)). Voici un catalogue de huit modèles à compléter pour des tâches que beaucoup de gens répètent chaque semaine. Chaque fiche a le même format : quand l'utiliser, le modèle, une variante. Ils fonctionnent aussi avec Claude et Gemini.
 
 ## Comment lire le catalogue
 
-Tous les modèles suivent cinq emplacements : situation, tâche, contexte, contraintes et format de sortie. Les crochets sont vos blancs à remplir. Les guides des éditeurs, chez [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) ou dans la [stratégie de conception de prompts de Google Gemini](https://aistudio.google.com/docs/prompting-strategies), donnent les mêmes conseils de base : être clair et précis, donner du contexte, dire le format voulu et itérer. Un modèle intègre tout cela d'avance. Pour le savoir-faire général, lisez notre guide des [prompts efficaces](@guide:prompts).
+Tous les modèles suivent cinq emplacements : situation, tâche, contexte, contraintes et format de sortie. Les crochets sont les blancs à remplir. Les guides des éditeurs, chez [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) ou dans la [stratégie de conception de prompts de Google Gemini](https://aistudio.google.com/docs/prompting-strategies), donnent les mêmes conseils de base : être clair et précis, donner du contexte, dire le format voulu et itérer. Un modèle intègre tout cela d'avance. Pour le savoir-faire général, lis notre guide des [prompts efficaces](@guide:prompts).
 
 Le cadre générique dont découlent les huit modèles :
 
@@ -42,7 +42,7 @@ Contenu :
 
 ### 1. Point hebdomadaire
 
-**Quand l'utiliser :** vous transformez des notes en vrac en compte rendu d'avancement.
+**Quand l'utiliser :** tu transformes des notes en vrac en compte rendu d'avancement.
 
 ```
 Transforme mes notes en point hebdomadaire pour [public].
@@ -52,7 +52,7 @@ N'utilise que des faits présents dans mes notes ; si un point est flou, liste-l
 Notes : [coller]
 ```
 
-**Variante :** ajoutez « Place en premier la décision dont j'ai besoin de la part du lecteur. » La dernière contrainte de la version de base est la plus utile, car elle réduit les suppositions qui comblent les trous.
+**Variante :** ajoute « Place en premier la décision dont j'ai besoin de la part du lecteur. » La dernière contrainte de la version de base est la plus utile, car elle réduit les suppositions qui comblent les trous.
 
 ### 2. E-mail courtois mais ferme
 
@@ -65,7 +65,7 @@ Propose deux versions : une courte, une avec une brève explication.
 Brouillon : [coller]
 ```
 
-**Variante :** remplacez le ton par « neutre, sans excuses » quand vous déclinez une demande.
+**Variante :** remplace le ton par « neutre, sans excuses » quand tu déclines une demande.
 
 ### 3. Réécrire pour un autre public
 
@@ -77,11 +77,11 @@ Explique le texte ci-dessous à [public, par exemple un nouvel arrivant ou un cl
 Texte : [coller]
 ```
 
-**Variante :** demandez « trois phrases, puis une version plus longue » pour choisir le niveau de détail.
+**Variante :** demande « trois phrases, puis une version plus longue » pour choisir le niveau de détail.
 
 ### 4. Relecture d'un brouillon
 
-**Quand l'utiliser :** vous voulez un relecteur, pas une réécriture complète.
+**Quand l'utiliser :** tu veux un relecteur, pas une réécriture complète.
 
 ```
 Agis comme un relecteur attentif. Examine le brouillon ci-dessous pour la clarté, la structure et le ton.
@@ -89,13 +89,13 @@ Donne tes cinq principales suggestions classées par impact, puis une version co
 Brouillon : [coller]
 ```
 
-**Variante :** nommez une chose à laisser intacte, par exemple « ne change pas les intertitres ».
+**Variante :** nomme une chose à laisser intacte, par exemple « ne change pas les intertitres ».
 
 ## Réunions, documents et décisions
 
 ### 5. Notes de réunion vers actions
 
-**Quand l'utiliser :** vous avez une transcription ou des notes brouillonnes.
+**Quand l'utiliser :** tu as une transcription ou des notes brouillonnes.
 
 ```
 À partir de la transcription ou des notes ci-dessous, liste les décisions, les actions (responsable et échéance si indiqués) et les questions ouvertes.
@@ -103,7 +103,7 @@ Si un responsable ou une date n'est pas indiqué, écris « non précisé » au 
 Notes : [coller]
 ```
 
-**Variante :** demandez un tableau avec les colonnes Responsable, Action, Échéance, Statut.
+**Variante :** demande un tableau avec les colonnes Responsable, Action, Échéance, Statut.
 
 ### 6. Synthèse d'un document pour un lecteur pressé
 
@@ -116,11 +116,11 @@ Cite les termes exacts seulement quand c'est indispensable, en les marquant comm
 Document : [coller]
 ```
 
-**Variante :** ajoutez « liste les trois questions auxquelles ce document ne répond pas ».
+**Variante :** ajoute « liste les trois questions auxquelles ce document ne répond pas ».
 
 ### 7. Comparer des options
 
-**Quand l'utiliser :** vous devez choisir entre des outils, des fournisseurs ou des formules.
+**Quand l'utiliser :** tu dois choisir entre des outils, des fournisseurs ou des offres.
 
 ```
 Compare [option A], [option B] et [option C] pour [objectif].
@@ -129,11 +129,11 @@ Présente un tableau, puis une courte recommandation avec le principal compromis
 Indique quelles affirmations je dois vérifier sur les pages officielles.
 ```
 
-**Variante :** attribuez un poids de 1 à 3 à chaque critère et demandez le raisonnement.
+**Variante :** attribue un poids de 1 à 3 à chaque critère et demande le raisonnement.
 
 ### 8. Remue-méninges sous contraintes
 
-**Quand l'utiliser :** vous voulez des idées, mais seulement réalistes.
+**Quand l'utiliser :** tu veux des idées, mais seulement réalistes.
 
 ```
 Donne-moi 10 idées pour [objectif] destinées à [public].
@@ -141,7 +141,7 @@ Contraintes : [budget, délai, outils déjà disponibles].
 Classe-les en gains rapides et paris plus ambitieux, une ligne chacune.
 ```
 
-**Variante :** demandez « trois idées à l'opposé de l'idée évidente ».
+**Variante :** demande « trois idées à l'opposé de l'idée évidente ».
 
 ## Demande floue ou demande structurée
 
@@ -154,19 +154,19 @@ Classe-les en gains rapides et paris plus ambitieux, une ligne chacune.
 
 La différence n'a rien de magique : le modèle a simplement moins de choses à deviner.
 
-## Fabriquer votre propre fiche
+## Fabriquer ta propre fiche
 
-Suivez ces étapes une fois et vous aurez un catalogue personnel.
+Suis ces étapes une fois et tu auras un catalogue personnel.
 
-1. **Listez vos tâches répétées.** Tout ce que vous avez fait trois fois en deux semaines est candidat.
-2. **Écrivez le squelette** avec les cinq emplacements.
-3. **Testez sur du vrai contenu**, après avoir retiré les données sensibles.
-4. **Corrigez le modèle, pas le résultat.** Si le ton est mauvais, ajoutez une ligne de ton au modèle.
-5. **Enregistrez-le** avec une date et une ligne de changement, par exemple « 26/12/2026 : ajout de la règle NON PRÉCISÉ ».
+1. **Liste tes tâches répétées.** Tout ce que tu as fait trois fois en deux semaines est candidat.
+2. **Écris le squelette** avec les cinq emplacements.
+3. **Teste sur du vrai contenu**, après avoir retiré les données sensibles.
+4. **Corrige le modèle, pas le résultat.** Si le ton est mauvais, ajoute une ligne de ton au modèle.
+5. **Enregistre-le** avec une date et une ligne de changement, par exemple « 2026-12-26 : ajout de la règle NON PRÉCISÉ ».
 
-Vérifiez les faits vous-même : les modèles peuvent affirmer des erreurs avec assurance (voir le guide sur les [hallucinations](@guide:hallucination)). Ne collez pas de données confidentielles ou personnelles sans l'accord de votre employeur et vérifiez les réglages de confidentialité de votre compte, comme l'explique notre guide pour [utiliser l'IA en sécurité](@guide:safety) ; la CNIL propose aussi de [premiers repères sur le déploiement d'une IA générative](https://cnil.fr/fr/comment-deployer-une-ia-generative-la-cnil-apporte-de-premieres-precisions). Les très longs collages peuvent dépasser ce qu'un modèle gère bien : la [fenêtre de contexte](@guide:context) explique pourquoi. Pour piocher parmi des outils gratuits, voyez notre [méthode de travail gratuite](@guide:free-workflow).
+Vérifie les faits toi-même : les modèles peuvent affirmer des erreurs avec assurance (voir le guide sur les [hallucinations](@guide:hallucination)). Ne colle pas de données confidentielles ou personnelles sans l'accord de ton employeur et vérifie les réglages de confidentialité de ton compte, comme l'explique notre guide pour [utiliser l'IA en sécurité](@guide:safety) ; la CNIL propose aussi de [premiers repères sur le déploiement d'une IA générative](https://cnil.fr/fr/comment-deployer-une-ia-generative-la-cnil-apporte-de-premieres-precisions). Les très longs collages peuvent dépasser ce qu'un modèle gère bien : la [fenêtre de contexte](@guide:context) explique pourquoi. Pour piocher parmi des outils gratuits, consulte notre [méthode de travail gratuite](@guide:free-workflow).
 
-## Aller plus loin : rendre les modèles sûrs à réutiliser
+## Pour aller plus loin : rendre les modèles sûrs à réutiliser
 
 Un modèle réutilisé chaque semaine mérite plus de soin qu'un prompt ponctuel, car ses défauts se répètent aussi chaque semaine. Les guides des éditeurs recommandent de séparer les instructions du contenu collé, par exemple avec des balises ou des délimiteurs. Cette version renforcée le fait et impose une auto-vérification :
 
@@ -183,30 +183,30 @@ Un modèle réutilisé chaque semaine mérite plus de soin qu'un prompt ponctuel
 </contenu>
 ```
 
-La règle 3 compte quand vous collez un texte écrit par quelqu'un d'autre : des instructions cachées dedans peuvent orienter la réponse (injection de prompt). La règle réduit le risque sans le supprimer.
+La règle 3 compte quand tu colles un texte écrit par quelqu'un d'autre : des instructions cachées dedans peuvent orienter la réponse (injection de prompt). La règle réduit le risque sans le supprimer.
 
 | Usage | Meilleur emplacement | Pourquoi |
 | --- | --- | --- |
 | Tâche ponctuelle | Un simple message dans le chat | Aucun entretien |
 | Tâche hebdomadaire, contenus variables | Un modèle enregistré | Seuls les blancs changent |
-| Préférences stables (ton, lecteur, termes à éviter) | Instructions personnalisées ou projet, si votre outil en propose | S'applique automatiquement ; le nom des fonctions change |
+| Préférences stables (ton, lecteur, termes à éviter) | Instructions personnalisées ou projet, si ton outil en propose | S'applique automatiquement ; le nom des fonctions change |
 | Même tâche sur de nombreux éléments | Un script ou une automatisation | Régularité, et le coût de chaque exécution devient visible |
 
-Défauts à surveiller : la **dérive du modèle** (vous corrigez dans le chat sans jamais enregistrer), les **contraintes trop longues** (vingt règles se concurrencent ; gardez les cinq qui comptent), les **faits périmés** (mettez les faits dans le contenu, pas dans le modèle) et les **changements de modèle** (relancez deux exemples réels après tout changement).
+Défauts à surveiller : la **dérive du modèle** (tu corriges dans le chat sans jamais enregistrer), les **contraintes trop longues** (vingt règles se concurrencent ; garde les cinq qui comptent), les **faits périmés** (mets les faits dans le contenu, pas dans le modèle) et les **changements de modèle** (relance deux exemples réels après tout changement).
 
-**Quand ces conseils ne s'appliquent pas.** Pour une demande vraiment unique, un modèle est une charge : écrivez une phrase claire. Un modèle ne répare pas non plus un manque de matière : des notes maigres donnent un résultat maigre, aussi bien structurée que soit la demande.
+**Quand ce conseil ne s'applique pas :** pour une demande vraiment unique, un modèle est une charge : écris une phrase claire. Un modèle ne répare pas non plus un manque de matière : des notes maigres donnent un résultat maigre, aussi bien structurée que soit la demande.
 
 ## Prendre le kit de départ
 
-Ouvrez la [ressource gratuite sur les prompts](@res:prompts), copiez les squelettes qui correspondent à votre semaine et remplacez les crochets par vos propres informations.
+Ouvre la [ressource gratuite sur les prompts](@res:prompts), copie les squelettes qui correspondent à ta semaine et remplace les crochets par tes propres informations.
 
 ## À retenir
 
 - Un modèle transforme la page blanche en exercice à trous.
 - Cinq emplacements couvrent la plupart des prompts : situation, tâche, contexte, contraintes et format.
-- Ajoutez une règle explicite « n'invente pas » dès que l'exactitude compte.
-- Corrigez le modèle, pas chaque résultat, pour que les améliorations durent.
-- Vérifiez les faits et protégez les données privées avant d'envoyer ou de partager.
+- Ajoute une règle explicite « n'invente pas » dès que l'exactitude compte.
+- Corrige le modèle, pas chaque résultat, pour que les améliorations durent.
+- Vérifie les faits et protège les données privées avant d'envoyer ou de partager.
 
 ## Questions fréquentes
 
@@ -216,16 +216,16 @@ Il n'existe pas de meilleur prompt unique, mais les plus utiles indiquent le pub
 
 ### Ces modèles marchent-ils aussi avec Claude et Gemini ?
 
-Oui, la structure ne dépend pas de l'outil. Une formulation qui fonctionne dans un assistant fonctionne en général dans un autre, mais les résultats diffèrent : testez chaque modèle avec votre propre contenu.
+Oui, la structure ne dépend pas de l'outil. Une formulation qui fonctionne dans un assistant fonctionne en général dans un autre, mais les résultats diffèrent : teste chaque modèle avec ton propre contenu.
 
 ### Quelle longueur pour un prompt de travail ?
 
-Aussi long que nécessaire pour supprimer les suppositions, pas davantage. Quelques lignes claires et votre contenu suffisent souvent ; n'en ajoutez que si le résultat continue de manquer quelque chose.
+Aussi long que nécessaire pour supprimer les suppositions, pas davantage. Quelques lignes claires et ton contenu suffisent souvent ; n'en ajoute que si le résultat continue de manquer quelque chose.
 
 ### Peut-on coller des documents de travail dans un assistant ?
 
-Cela dépend des règles de votre employeur et des réglages de votre compte. Retirez les informations confidentielles ou personnelles en cas de doute, et vérifiez les paramètres de confidentialité et d'utilisation des données du fournisseur.
+Cela dépend des règles de ton employeur et des réglages de ton compte. Retire les informations confidentielles ou personnelles en cas de doute, et vérifie les réglages de confidentialité et d'utilisation des données du fournisseur.
 
 ### Comment empêcher l'IA d'inventer des faits dans un résumé ?
 
-Demandez-lui de n'utiliser que le contenu fourni, de signaler comme question tout point flou et de citer avec parcimonie. Vérifiez ensuite noms, dates et chiffres par rapport à l'original.
+Demande-lui de n'utiliser que le contenu fourni, de signaler comme question tout point flou et de citer avec parcimonie. Vérifie ensuite noms, dates et chiffres par rapport à l'original.

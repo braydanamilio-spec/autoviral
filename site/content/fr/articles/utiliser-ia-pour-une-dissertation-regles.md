@@ -36,7 +36,7 @@ Il n'existe pas de règle unique dans le monde. Deux pages officielles d'univers
 | Que faut-il déclarer ? | L'usage de l'IA, y compris les outils de traduction, de paraphrase et de référencement ; la correction élémentaire de l'orthographe et de la grammaire est exclue | Si l'IA a servi à soutenir l'évaluation, en nommant l'outil et en décrivant son usage |
 | Que peut-on te demander de montrer ? | Il est conseillé de garder des traces d'usage et des copies des réponses de l'IA | Les prompts, les réponses et les modifications que tu as faites |
 
-Les deux pages ont été consultées le 5 décembre 2026 et peuvent changer. Elles s'appliquent à leurs propres étudiants, pas à toi, sauf si tu étudies là-bas. C'est la consigne de ton enseignant pour ce devoir qui compte.
+Les deux pages ont été consultées le 2026-12-05 et peuvent changer. Elles s'appliquent à leurs propres étudiants, pas à toi, sauf si tu étudies là-bas. C'est la consigne de ton enseignant pour ce devoir qui compte.
 
 ## Avant d'ouvrir l'outil d'IA
 
@@ -135,7 +135,7 @@ Si une réponse est non, corrige avant de rendre. Si tu as déjà fait quelque c
 
 **Les outils de traduction et de grammaire comptent aussi, parfois.** Les étudiants qui écrivent dans une seconde langue doivent vérifier ce point avec soin. Sydney demande la mention des outils de traduction et de paraphrase, tout en excluant la correction grammaticale élémentaire. Un autre établissement peut tracer la limite ailleurs. Le guide pour [traduire des documents avec l'IA](@guide:ai-translation) traite de l'exactitude, pas de l'autorisation.
 
-**Travail de groupe.** Convenez d'une seule règle pour tout le groupe et d'un journal commun. L'usage non déclaré d'un membre peut toucher le rendu de tous.
+**Travail de groupe.** Fixe une seule règle pour tout le groupe et un journal commun. L'usage non déclaré d'un membre peut toucher le rendu de tous.
 
 **Apprendre, pas seulement se conformer.** Un usage autorisé peut tout de même affaiblir ta compétence s'il fait la partie que tu es censé travailler. Essaie d'écrire un paragraphe brut avant de demander un retour. Pour réviser, les [flashcards avec l'IA](@guide:ai-flashcards) et d'autres [outils d'IA pour étudiants](@guide:ai-tools-for-students) peuvent t'aider à tester ta mémoire.
 

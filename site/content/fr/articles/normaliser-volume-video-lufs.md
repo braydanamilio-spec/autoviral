@@ -202,7 +202,7 @@ Pour mesurer ton propre fichier, exporte un WAV 48 kHz 16 bits (`ffmpeg -i in.mp
 
 [Studio script vers vidéo](/fr/apps/script-to-video-studio/) ajuste au niveau **RMS** la voix off IA qu'il génère (cible -16 dBFS, crête maintenue à -1 dBFS ou moins). Le RMS n'est pas le LUFS : mesure donc la vidéo exportée si tu as une exigence de sonie. [Clips verticaux](/fr/apps/vertical-clipper/) n'a pas de réglage de volume ; règle d'abord le niveau de ta source, puis vois comment transformer une vidéo horizontale en vidéo verticale.
 
-Pour le reste du flux de travail, lis [les outils vidéo IA gratuits](@guide:free-ai-video-tools), [l'IA pour créateurs YouTube](@guide:ai-for-youtube-creators), [la création de sous-titres SRT](@guide:srt-subtitles) et notre [checklist de flux IA gratuit](@res:free-workflow). Si des voix IA font partie de ta vidéo, consulte [notre page sur le contenu généré par IA](@page:ai) pour voir comment nous signalons les nôtres.
+Pour le reste de la chaîne de production, lis [les outils vidéo IA gratuits](@guide:free-ai-video-tools), [l'IA pour créateurs YouTube](@guide:ai-for-youtube-creators), [la création de sous-titres SRT](@guide:srt-subtitles) et notre [checklist gratuite du workflow d'IA](@res:free-workflow). Si des voix IA font partie de ta vidéo, consulte [notre page sur le contenu généré par IA](@page:ai) pour voir comment nous signalons les nôtres.
 
 ## Pour aller plus loin
 

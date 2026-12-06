@@ -174,7 +174,7 @@ Beaucoup de projets utiles avec des embeddings n'ont besoin d'aucun modèle de d
 
 **Normalise une fois.** Divise chaque vecteur par sa longueur au moment de le stocker. Ensuite, la similarité cosinus n'est qu'un produit scalaire, moins coûteux.
 
-**Les dimensions coûtent de la mémoire.** Un calcul simple : 100 000 vecteurs fois 1 024 nombres fois 4 octets font environ 410 mégaoctets, avant tout index. Des vecteurs plus courts économisent de la place ; mesure la précision que tu perds. Si tu raccourcis toi-même des vecteurs OpenAI, son guide demande de les normaliser à nouveau.
+**Les dimensions coûtent de la mémoire.** Un calcul simple : 100 000 vecteurs fois 1 024 nombres fois 4 octets font environ 410 Mo, avant tout index. Des vecteurs plus courts économisent de la place ; mesure la précision que tu perds. Si tu raccourcis toi-même des vecteurs OpenAI, son guide demande de les normaliser à nouveau.
 
 **Chercher à grande échelle.** Comparer la requête à chaque vecteur est simple et exact. La page de Sentence Transformers suggère cette approche pour des collections allant jusqu'à environ un million d'entrées ; au-delà, regarde les index des plus proches voisins approximatifs, qui échangent un peu de précision contre de la vitesse.
 

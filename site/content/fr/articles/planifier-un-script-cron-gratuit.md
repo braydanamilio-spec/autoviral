@@ -13,7 +13,7 @@ anchors: planifier un script|cron pour débutants|planifier un script Python|lau
 sources: crontab(5) manual page|https://man7.org/linux/man-pages/man5/crontab.5.html;;Apple: scheduling timed jobs (archived)|https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html;;GitHub Docs: schedule event|https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule;;GitHub Docs: Actions billing|https://docs.github.com/en/billing/concepts/product-billing/github-actions
 related: automation, api-key-safety, ai-crawlers, rate-limit-429, git-for-ai-coding
 level: Débutant
-value: Un enveloppeur de tâche exécutable, en bibliothèque standard, avec verrou, log et contrôle de fraîcheur, plus un runbook symptôme par symptôme pour les tâches qui ne se sont pas lancées.
+value: Un script d'encadrement de tâche exécutable, en bibliothèque standard, avec verrou, log et contrôle de fraîcheur, plus un runbook symptôme par symptôme pour les tâches qui ne se sont pas lancées.
 format: incident-runbook
 opening: question
 date: 2027-02-26
@@ -25,7 +25,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Comment lancer un script chaque matin sans payer de serveur ? Utilise le planificateur que ton système possède déjà : **cron** sous Linux, **launchd** sur Mac, **Task Scheduler** (le Planificateur de tâches) sous Windows. Si ton ordinateur est souvent éteint, l'alternative gratuite à examiner est un workflow GitHub Actions planifié. Dans tous les cas, appelle le script par son chemin complet, écris un log et garde la trace du dernier succès pour remarquer quand il s'arrête.
 
-Nous avons exécuté l'enveloppeur Python ci-dessous. Les extraits cron, launchd, Task Scheduler et GitHub Actions suivent la documentation et les pages de manuel citées, mais nous ne les avons pas exécutés comme tâches planifiées : teste donc chacun sur ton propre système.
+Nous avons exécuté le script d'encadrement Python ci-dessous. Les extraits cron, launchd, Task Scheduler et GitHub Actions suivent la documentation et les pages de manuel citées, mais nous ne les avons pas exécutés comme tâches planifiées : teste donc chacun sur ton propre système.
 
 Cette page est un runbook. D'abord, tu configures la tâche pour que l'échec soit visible. Ensuite, quand quelque chose ne va pas, tu remontes du symptôme à la cause.
 
@@ -50,7 +50,7 @@ Un planificateur lance ton script sans que personne regarde. Vérifie d'abord ce
 - Il ne fait aucun dégât s'il tourne deux fois le même jour.
 - Il lit les secrets depuis un endroit protégé, pas depuis la ligne de commande. Voir [comment stocker ses clés d'API en sécurité](@guide:api-key-safety).
 
-L'enveloppeur ci-dessous gère les parties qu'on a tendance à sauter. Il prend un verrou pour que deux copies ne se chevauchent pas. Il écrit un log avec rotation, pour que le fichier ne grossisse pas indéfiniment. Il enregistre le dernier succès et peut te dire quand cette trace est trop ancienne. Enregistre-le sous `job.py` et lance `python3 job.py`. Il n'utilise que la bibliothèque standard et n'a pas besoin de réseau.
+Le script d'encadrement ci-dessous gère les parties qu'on a tendance à sauter. Il prend un verrou pour que deux copies ne se chevauchent pas. Il écrit un log avec rotation, pour que le fichier ne grossisse pas indéfiniment. Il enregistre le dernier succès et peut te dire quand cette trace est trop ancienne. Enregistre-le sous `job.py` et lance `python3 job.py`. Il n'utilise que la bibliothèque standard et n'a pas besoin de réseau.
 
 ```python
 import logging
@@ -210,7 +210,7 @@ jobs:
 
 La [documentation de l'événement schedule](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) indique que les heures sont en UTC sauf si tu définis un fuseau horaire, et que l'intervalle le plus court est de cinq minutes. Les exécutions planifiées utilisent uniquement la branche par défaut. Elles peuvent être retardées en cas de charge, surtout au début de chaque heure, et certaines peuvent être abandonnées. Dans un dépôt public, la planification est désactivée après 60 jours sans activité.
 
-Côté coût, la [page de facturation de GitHub](https://docs.github.com/en/billing/concepts/product-billing/github-actions) dit que les exécuteurs hébergés standard sont gratuits pour les dépôts publics. Les dépôts privés de l'offre gratuite disposent d'un quota mensuel limité. Consulte la page avant d'y compter. N'espère pas retrouver à l'exécution suivante les fichiers écrits par la précédente, enregistre donc les résultats dans un endroit durable. Les dépôts sont nouveaux pour toi ? Commence par les [bases de Git](@guide:git-for-ai-coding).
+Côté coût, la [page de facturation de GitHub](https://docs.github.com/en/billing/concepts/product-billing/github-actions) dit que les exécuteurs hébergés standard sont gratuits pour les dépôts publics. Les dépôts privés de l'offre gratuite disposent d'un quota mensuel limité. Consulte la page avant d'y compter. N'espère pas retrouver à l'exécution suivante les fichiers écrits par la précédente, enregistre donc les résultats dans un endroit durable. Les dépôts sont une nouveauté pour toi ? Commence par les [bases de Git](@guide:git-for-ai-coding).
 
 ## Runbook : la tâche ne s'est pas exécutée
 
@@ -267,4 +267,4 @@ Oui. Utilise le planificateur de ton propre ordinateur, ou un workflow GitHub Ac
 
 ### Comment savoir qu'une tâche planifiée s'est arrêtée sans bruit ?
 
-Enregistre l'heure de chaque succès et vérifie son ancienneté depuis un autre endroit. Une boîte mail sans erreur ne prouve pas que la tâche a tourné.
+Enregistre l'heure de chaque succès et vérifie son ancienneté depuis un autre endroit. Une boîte e-mail sans erreur ne prouve pas que la tâche a tourné.

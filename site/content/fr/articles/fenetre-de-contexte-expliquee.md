@@ -6,7 +6,7 @@ date: 2026-11-19
 order: 2
 resource: context
 related: tokens, caching, claude-code
-value: Adds a context-budget formula, a long-document prompt template, a position self-test and a failure-mode list, all tied to primary sources.
+value: Une formule de budget de contexte, un gabarit de prompt pour les longs documents, un auto-test de position et une liste de modes de défaillance, le tout appuyé sur des sources primaires.
 verified: 2026-12-02
 format: troubleshooting
 opening: mistake
@@ -34,9 +34,9 @@ Cette page est organisée par symptôme. Repère le tien, lis les causes probabl
 2. La consigne est toujours là, mais noyée sous de nombreux messages plus récents.
 3. Une fonction de « mémoire » a inséré d'autre texte qui lui fait concurrence. La mémoire enregistre des faits choisis et les réinsère dans les futures conversations : elle consomme donc de nouveau de la fenêtre.
 
-**Pour confirmer.** Demande : « Cite ma première consigne mot pour mot. » S'il en est incapable, le texte a disparu (cause 1). S'il la cite mais l'ignore, soupçonne la cause 2.
+**Pour confirmer :** Demande : « Cite ma première consigne mot pour mot. » S'il en est incapable, le texte a disparu (cause 1). S'il la cite mais l'ignore, soupçonne la cause 2.
 
-**Remède.** Reformule les règles clés dans un message récent, garde-les courtes, et place les règles permanentes dans un prompt système là où le produit le permet. Pour un long projet, repars d'une conversation neuve avec un résumé : « Résume nos décisions, les questions ouvertes et les contraintes en moins de 200 mots. » C'est de la compression de contexte manuelle, et elle marche dans n'importe quelle application.
+**Solution :** Reformule les règles clés dans un message récent, garde-les courtes, et place les règles permanentes dans un prompt système là où le produit le permet. Pour un long projet, repars d'une conversation neuve avec un résumé : « Résume nos décisions, les questions ouvertes et les contraintes en moins de 200 mots. » C'est de la compression de contexte manuelle, et elle marche dans n'importe quelle application.
 
 ## Symptôme 2 : « Les réponses se dégradent quand la conversation s'allonge »
 
@@ -46,9 +46,9 @@ Cette page est organisée par symptôme. Repère le tien, lis les causes probabl
 2. Des contradictions entre consignes anciennes et récentes.
 3. De grosses sorties d'outils ou de recherche collées dans la conversation et jamais retirées.
 
-**Pour confirmer.** Colle ta dernière question dans une conversation toute neuve, avec seulement les faits nécessaires. Si la réponse est nettement meilleure, l'encombrement était le problème.
+**Pour confirmer :** Colle ta dernière question dans une conversation toute neuve, avec seulement les faits nécessaires. Si la réponse est nettement meilleure, l'encombrement était le problème.
 
-**Remède.** Nouvelle tâche, nouvelle conversation, avec un court résumé en guise de bagage. Ne remplis pas la fenêtre sous prétexte que tu le peux : une grande fenêtre permet d'en mettre plus, mais elle peut rendre chaque tour plus lent et plus coûteux.
+**Solution :** Nouvelle tâche, nouvelle conversation, avec un court résumé en guise de bagage. Ne remplis pas la fenêtre sous prétexte que tu le peux : une grande fenêtre permet d'en mettre plus, mais elle peut rendre chaque tour plus lent et plus coûteux.
 
 ## Symptôme 3 : « Message trop long » ou erreur 400 de l'API
 
@@ -58,9 +58,9 @@ Cette page est organisée par symptôme. Repère le tien, lis les causes probabl
 2. L'entrée tient, mais pas avec la place réservée à la réponse.
 3. De l'entrée cachée que tu n'as pas comptée : prompt système, définitions d'outils, documents récupérés, images, tokens de réflexion.
 
-**Pour confirmer.** Compte avec l'outil de ton fournisseur au lieu de deviner. Comme ordre de grandeur, l'[article d'aide d'OpenAI sur les tokens](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) estime 100 tokens à environ 75 mots anglais : 100 000 tokens, c'est donc de l'ordre de 75 000 mots, et un peu moins en français. Les tailles varient selon le modèle et l'offre : la [documentation d'Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows) mentionne jusqu'à 1 million de tokens sur certains modèles et 200 000 sur d'autres. Vérifie le modèle exact que tu utilises.
+**Pour confirmer :** Compte avec l'outil de ton fournisseur au lieu de deviner. Comme ordre de grandeur, l'[article d'aide d'OpenAI sur les tokens](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) estime 100 tokens à environ 75 mots anglais : 100 000 tokens, c'est donc de l'ordre de 75 000 mots, et un peu moins en français. Les tailles varient selon le modèle et l'offre : la [documentation d'Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows) mentionne jusqu'à 1 million de tokens sur certains modèles et 200 000 sur d'autres. Vérifie le modèle exact que tu utilises.
 
-**Remède.** Envoie la tranche utile, pas tout le fichier : colle le chapitre 3 si seul le chapitre 3 compte, ou une fonction et ses dépendances directes plutôt que tout le dépôt. Pour de grandes collections de documents, la [récupération (RAG)](@guide:rag) retrouve les passages pertinents à ta place. Réduis la longueur de réponse demandée si c'est elle qui fait déborder.
+**Solution :** Envoie la tranche utile, pas tout le fichier : colle le chapitre 3 si seul le chapitre 3 compte, ou une fonction et ses dépendances directes plutôt que tout le dépôt. Pour de grandes collections de documents, la [récupération (RAG)](@guide:rag) retrouve les passages pertinents à ta place. Réduis la longueur de réponse demandée si c'est elle qui fait déborder.
 
 ## Symptôme 4 : « Il a ignoré un fait que j'avais collé »
 
@@ -70,9 +70,9 @@ Cette page est organisée par symptôme. Repère le tien, lis les causes probabl
 2. La question est loin du passage auquel elle renvoie.
 3. Le fait était ambigu ou formulé autrement que la question.
 
-**Pour confirmer.** Fais le test de position de la section « Aller plus loin » ci-dessous : une dizaine de minutes pour obtenir une preuve sur ton propre modèle.
+**Pour confirmer :** Fais le test de position de la section « Pour aller plus loin » ci-dessous : une dizaine de minutes pour obtenir une preuve sur ton propre modèle.
 
-**Remède.** Place la matière longue d'abord et la question en dernier, répète la question à la fin, et demande au modèle de citer le passage sur lequel il s'appuie. Un gabarit suit.
+**Solution :** Place la matière longue d'abord et la question en dernier, répète la question à la fin, et demande au modèle de citer le passage sur lequel il s'appuie. Un gabarit suit.
 
 ## Symptôme 5 : « La conversation est lente et chère »
 
@@ -82,11 +82,11 @@ Cette page est organisée par symptôme. Repère le tien, lis les causes probabl
 2. De grosses sorties d'outils sont renvoyées à chaque tour d'une boucle d'[agent](@guide:agents).
 3. Un long préfixe inchangé est recalculé à chaque fois.
 
-**Pour confirmer.** Regarde les chiffres d'usage renvoyés par l'API ou affichés par ton application. Des tokens d'entrée qui grossissent à chaque tour confirment la cause 1.
+**Pour confirmer :** Regarde les chiffres d'usage renvoyés par l'API ou affichés par ton application. Des tokens d'entrée qui grossissent à chaque tour confirment la cause 1.
 
-**Remède.** Résume l'historique, élague les résultats d'outils, et réutilise le texte stable avec le [prompt caching](@guide:caching) quand le fournisseur le propose. Le caching change ce que tu paies, pas le fait que le texte compte dans la fenêtre.
+**Solution :** Résume l'historique, élague les résultats d'outils, et réutilise le texte stable avec le [prompt caching](@guide:caching) quand le fournisseur le propose. Le caching change ce que tu paies, pas le fait que le texte compte dans la fenêtre.
 
-## Aller plus loin
+## Pour aller plus loin
 
 **Formule de budget.** Entrée utilisable = fenêtre - sortie réservée - prompt système - définitions d'outils. Tout ce qui figure dans une requête compte, y compris résultats d'outils, images et, sur beaucoup de modèles, tokens de réflexion. Exemple avec des chiffres supposés : fenêtre de 200 000, 8 000 réservés pour la réponse, 2 000 de prompt système et 3 000 d'outils laissent environ 187 000 pour les documents et l'historique.
 
@@ -120,7 +120,7 @@ C'est ta preuve à toi, sur ton modèle à toi. Cet article ne publie aucun benc
 - Renvoi de sorties d'outils énormes à chaque tour d'un agent.
 - Fonctions de mémoire qui ajoutent du texte caché.
 
-**Quand ce conseil ne s'applique PAS.** Pour les conversations courtes et les petits fichiers, rien de tout cela n'a d'importance. Et si un fournisseur résume côté serveur les anciens tours, vérifie comment avant de bricoler le tien. Pour les sessions de programmation, la façon dont fichiers de projet et sessions occupent la fenêtre est détaillée dans notre [guide de Claude Code](@guide:claude-code).
+**Quand ce conseil ne s'applique pas :** Pour les conversations courtes et les petits fichiers, rien de tout cela n'a d'importance. Et si un fournisseur résume côté serveur les anciens tours, vérifie comment avant de bricoler le tien. Pour les sessions de programmation, la façon dont fichiers de projet et sessions occupent la fenêtre est détaillée dans notre [guide de Claude Code](@guide:claude-code).
 
 ## À retenir
 
@@ -132,7 +132,9 @@ C'est ta preuve à toi, sur ton modèle à toi. Cet article ne publie aucun benc
 
 Notre [checklist gratuite sur la fenêtre de contexte](@res:context) ci-dessous te donne une courte routine à suivre avant de coller un gros document ou de poursuivre une longue conversation. Pour structurer tes consignes, vois nos [réflexes de prompt](@guide:prompts).
 
-**Sources (vérifiées le 2026-12-02)**
+## Sources
+
+Dernière vérification : 2026-12-02.
 
 - [Anthropic : Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 - [Anthropic : Prompting best practices (long context)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)

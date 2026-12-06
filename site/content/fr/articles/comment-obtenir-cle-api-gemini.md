@@ -1,15 +1,15 @@
 ---
 id: get-api-key
-title: Comment obtenir une clé API Gemini, ou Claude, en toute sécurité
-seo_title: Comment obtenir une clé API Gemini (et Claude)
-description: Obtenir une clé API dans Google AI Studio ou la console Claude : étapes officielles, facturation, données, limites et premières vérifications.
+title: Comment obtenir une clé d'API Gemini, ou Claude, en toute sécurité
+seo_title: Comment obtenir une clé d'API Gemini (et Claude)
+description: Obtenir une clé d'API dans Google AI Studio ou la console Claude : étapes officielles, facturation, données, limites et premières vérifications.
 order: 239
 category: workflows
 tags: clés d'API|sécurité de l'IA|Gemini API
 tagkeys: api-keys|ai-security
 flow: Choisir le fournisseur>Lire les conditions>Créer la clé>La restreindre>Définir la variable
 glance: Où=uniquement la console officielle|Abonnement chat Claude=facturé séparément de l'API|Première règle=ne jamais coller la clé dans un chat
-anchors: comment obtenir une clé API Gemini|clé API Gemini|clé API Claude|créer une clé API
+anchors: comment obtenir une clé d'API Gemini|clé d'API Gemini|clé d'API Claude|créer une clé d'API
 sources: Gemini API: using API keys|https://aistudio.google.com/docs/api-key;;Gemini API: billing|https://aistudio.google.com/docs/billing;;Gemini API additional terms|https://aistudio.google.com/docs/terms;;Claude docs: get your API key|https://platform.claude.com/docs/en/get-api-key;;Claude docs: authentication|https://platform.claude.com/docs/en/manage-claude/authentication;;Claude docs: developer API keys|https://platform.claude.com/docs/en/manage-claude/api-keys;;Claude Help: paid plans and the API are billed separately|https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console;;Claude Help: API key best practices|https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure
 related: api-key-safety, what-is-api, ai-on-phone, gemini-beginner-guide, rate-limit-429
 level: Débutant
@@ -22,7 +22,7 @@ verified: 2026-12-05
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Voici comment obtenir une clé API Gemini : **connecte-toi à Google AI Studio, ouvre sa [page des clés API](https://aistudio.google.com/apikey), crée une clé, restreins-la et range-la en dehors de ton code**. Pour Claude, connecte-toi à la Claude Console, ouvre la page des clés API, choisis Create key, définis son expiration et sa portée, puis copie-la aussitôt, car elle n'est affichée qu'une fois. Les sections suivantes expliquent les décisions à prendre en chemin, pour que la clé ne te réserve pas de surprise plus tard.
+Voici comment obtenir une clé d'API Gemini : **connecte-toi à Google AI Studio, ouvre sa [page des clés d'API](https://aistudio.google.com/apikey), crée une clé, restreins-la et range-la en dehors de ton code**. Pour Claude, connecte-toi à la Claude Console, ouvre la page des clés d'API, choisis Create key, définis son expiration et sa portée, puis copie-la aussitôt, car elle n'est affichée qu'une fois. Les sections suivantes expliquent les décisions à prendre en chemin, pour que la clé ne te réserve pas de surprise plus tard.
 
 Les noms des boutons et les écrans changent. Quand cette page et celle du fournisseur ne disent pas la même chose, suis le fournisseur.
 
@@ -34,35 +34,35 @@ Une clé permet à un programme d'appeler un modèle. Il t'en faut une pour lanc
 | --- | --- | --- |
 | Où les clés sont créées | Google AI Studio | Claude Console |
 | Variable lue par les outils | `GEMINI_API_KEY` ou `GOOGLE_API_KEY` | `ANTHROPIC_API_KEY` |
-| Facturation | Un niveau gratuit existe ; le niveau payant exige la facturation | Distincte des abonnements chat Claude |
+| Facturation | Une offre gratuite existe ; l'offre payante exige la facturation | Distincte des abonnements chat Claude |
 | Limiter une clé | Restreindre à l'API Gemini, et par origine | Expiration et portée d'espace de travail |
 
 ## À vérifier avant de cliquer
 
 - **Âge et conditions.** Les [conditions de l'API Gemini](https://aistudio.google.com/docs/terms) de Google exigent que les utilisateurs aient 18 ans ou plus. Lis les conditions en vigueur du fournisseur que tu choisis.
-- **Ce que deviennent tes prompts.** Sur les services Gemini non payants, Google dit utiliser les prompts et les réponses pour améliorer ses produits, que des relecteurs humains peuvent les lire, et que tu ne devrais pas envoyer d'informations sensibles, confidentielles ou personnelles. Les services payants sont traités différemment, et les conditions ont leurs propres règles pour les utilisateurs de l'EEE, de la Suisse et du Royaume-Uni. Elles disent aussi que seuls les services payants peuvent être utilisés quand tu mets une application ou un client API à la disposition d'utilisateurs situés là.
-- **Qui paie.** Le [centre d'aide de Claude](https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console) indique que l'usage de l'API est facturé séparément des abonnements chat payants. Certains abonnements peuvent inclure un crédit API : vérifie ce que dit le tien.
+- **Ce que deviennent tes prompts.** Sur les services Gemini non payants, Google dit utiliser les prompts et les réponses pour améliorer ses produits, que des relecteurs humains peuvent les lire, et que tu ne devrais pas envoyer d'informations sensibles, confidentielles ou personnelles. Les services payants sont traités différemment, et les conditions ont leurs propres règles pour les utilisateurs de l'EEE, de la Suisse et du Royaume-Uni. Elles disent aussi que seuls les services payants peuvent être utilisés quand tu mets une application ou un client d'API à la disposition d'utilisateurs situés là.
+- **Qui paie.** Le [centre d'aide de Claude](https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console) indique que l'usage de l'API est facturé séparément des abonnements chat payants. Certains abonnements peuvent inclure un crédit d'API : vérifie ce que dit le tien.
 - **À qui est le compte.** Un compte professionnel ou scolaire peut bloquer la création de clés ou exiger une autorisation. Demande d'abord, au lieu d'utiliser une clé personnelle pour des données de travail.
 
-## Obtenir une clé API Gemini
+## Obtenir une clé d'API Gemini
 
 1. Va sur Google AI Studio en tapant l'adresse ou en utilisant un favori, et connecte-toi.
-2. Ouvre la page des clés API. D'après le [guide officiel des clés](https://aistudio.google.com/docs/api-key), c'est là qu'elles sont créées. Si tu as déjà un projet Google Cloud, il faudra peut-être d'abord l'importer dans AI Studio.
+2. Ouvre la page des clés d'API. D'après le [guide officiel des clés](https://aistudio.google.com/docs/api-key), c'est là qu'elles sont créées. Si tu as déjà un projet Google Cloud, il faudra peut-être d'abord l'importer dans AI Studio.
 3. Crée une clé et choisis ou confirme le projet. Donne-lui un nom qui dit à quoi elle sert, si l'écran le permet.
 4. Copie la clé dans un gestionnaire de mots de passe ou de secrets. Ne la laisse pas dans une application de notes, un brouillon d'e-mail ou une discussion avec toi-même.
 5. Vérifie ses restrictions.
 
 Le guide de Google dit que les nouvelles clés créées dans AI Studio sont des « auth keys », liées à un compte de service et limitées à l'API Gemini par défaut. Il dit aussi que les anciennes clés sans restriction sont rejetées. Si tu réutilises une vieille clé et que les appels échouent, regarde cela avant tout le reste. Pour une clé sans restriction, le guide montre comment la restreindre à la seule API Gemini. Tu peux en plus limiter les adresses IP ou les applications autorisées à utiliser une clé, depuis la page des identifiants de Google Cloud.
 
-Côté coût, [la page de facturation](https://aistudio.google.com/docs/billing) dit que les nouveaux comptes commencent sur un niveau gratuit avec certains modèles et certaines limites. Passer au niveau payant implique de lier un compte de facturation, et lors de la consultation la page décrivait un prépaiement minimal de 5 dollars américains ou l'équivalent. Elle décrit aussi des plafonds de dépense et précise que les frais peuvent dépasser le plafond d'un projet, car les données de facturation arrivent avec du retard. Un plafond est un frein à retardement, pas un mur.
+Côté coût, [la page de facturation](https://aistudio.google.com/docs/billing) dit que les nouveaux comptes commencent sur une offre gratuite avec certains modèles et certaines limites. Passer à l'offre payante implique de lier un compte de facturation, et lors de la consultation la page décrivait un prépaiement minimal de 5 $ (dollars américains) ou l'équivalent. Elle décrit aussi des plafonds de dépense et précise que les frais peuvent dépasser le plafond d'un projet, car les données de facturation arrivent avec du retard. Un plafond est un frein qui réagit avec retard, pas un mur.
 
-## Obtenir une clé API Claude
+## Obtenir une clé d'API Claude
 
 1. Connecte-toi à la [Claude Console](https://platform.claude.com/), ou crée un compte là.
-2. Ouvre la page des clés API.
+2. Ouvre la page des clés d'API.
 3. Choisis **Create key**. Les [étapes officielles](https://platform.claude.com/docs/en/get-api-key) précisent que la fenêtre peut d'abord proposer d'autres façons de se connecter.
 4. Nomme la clé, puis choisis sa durée, sous quelle identité elle agit et quel espace de travail elle couvre.
-5. Copie-la immédiatement. La Console n'affiche la clé complète qu'une fois. Si tu la perds, crées-en une nouvelle.
+5. Copie-la immédiatement. La Console n'affiche la clé complète qu'une fois. Si tu la perds, crée-en une nouvelle.
 
 L'expiration ne peut plus être modifiée après la création, d'après la [référence sur les clés](https://platform.claude.com/docs/en/manage-claude/api-keys). Pour une expérience de week-end, choisis-en une courte. Pour quelque chose qui tourne sans surveillance, décide qui la renouvellera avant de choisir sans expiration. La même référence recommande une clé personnelle pour un outil que tu es seul à lancer, et une clé de compte de service pour un travail partagé ou sans surveillance.
 
@@ -119,17 +119,17 @@ Pour des réponses « trop de requêtes » répétées, vois [les limites 429 et
 
 ## Questions fréquentes
 
-### Une clé API Gemini est-elle gratuite ?
+### Une clé d'API Gemini est-elle gratuite ?
 
-Google décrit un niveau gratuit avec des modèles et des limites de débit restreints. Les limites et l'éligibilité peuvent changer : lis la page de facturation de ton compte avant de compter dessus.
+Google décrit une offre gratuite avec des modèles et des limites de débit restreints. Les limites et l'éligibilité peuvent changer : lis la page de facturation de ton compte avant de compter dessus.
 
-### Un abonnement chat Claude payant inclut-il une clé API ?
+### Un abonnement chat Claude payant inclut-il une clé d'API ?
 
-L'API est facturée séparément des abonnements chat payants. Les clés se créent dans la Claude Console. Vérifie si ton abonnement inclut un crédit API.
+L'API est facturée séparément des abonnements chat payants. Les clés se créent dans la Claude Console. Vérifie si ton abonnement inclut un crédit d'API.
 
 ### J'ai fermé la fenêtre sans copier la clé Claude. Puis-je la revoir ?
 
-Non. La clé complète n'est montrée qu'une fois. Supprime celle qui ne sert pas et crées-en une autre.
+Non. La clé complète n'est montrée qu'une fois. Supprime celle qui ne sert pas et crée-en une autre.
 
 ### Puis-je utiliser la même clé sur deux ordinateurs ?
 

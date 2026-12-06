@@ -206,7 +206,7 @@ Renvoie le changement, ou recommence, quand tu ne peux pas l'expliquer, quand il
 
 Adapte l'effort au risque. Un script jetable sur des données copiées supporte une relecture plus légère. La connexion, les paiements, les droits d'accès, la suppression de données et les migrations exigent une personne qui connaît ce domaine. Si ce n'est pas toi, dis-le et demande-en une.
 
-## Aller plus loin : un second relecteur
+## Pour aller plus loin : un second relecteur
 
 Un relecteur neuf aide parce qu'il n'a pas suivi le raisonnement qui a produit le code. Les [bonnes pratiques de Claude Code](https://code.claude.com/docs/en/best-practices) décrivent la relecture d'un diff par un sous-agent neuf, et préviennent aussi qu'un relecteur à qui l'on demande de trouver des problèmes aura tendance à en trouver. Demande-lui de signaler les manques qui affectent l'exactitude, et vérifie toi-même chaque constat.
 

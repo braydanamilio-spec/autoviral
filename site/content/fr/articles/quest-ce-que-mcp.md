@@ -6,7 +6,7 @@ description: C'est quoi MCP en IA ? Un standard ouvert pour relier assistants et
 date: 2026-11-29
 order: 12
 related: agents, claude-code, rag
-value: A copy-paste minimal MCP server, a threat-to-mitigation table based on the spec's own security principles and a pre-install checklist for third-party servers.
+value: Un serveur MCP minimal à copier-coller, un tableau risques et parades fondé sur les principes de sécurité de la spécification et une checklist à passer avant d'installer un serveur tiers.
 verified: 2026-12-02
 format: explainer-deep
 opening: mistake
@@ -97,7 +97,7 @@ L'**injection de prompt**, c'est du texte lu par le modèle, dans une page web, 
 
 Avant d'installer un serveur tiers, réponds à cinq questions : qui le maintient, et peux-tu lire le code source ? Quelles permissions ou portées demande-t-il exactement ? Tourne-t-il en local avec tes droits d'utilisateur, ou à distance avec tes données qui quittent la machine ? Peux-tu commencer avec un compte jetable et un accès en lecture seule ? Sais-tu comment le désinstaller et révoquer son jeton ? Démarre ensuite petit : un cas d'usage peu risqué comme un dossier de notes non sensibles, un accès en lecture seule, l'approbation manuelle activée, des données de test sans importance, puis élargis étape par étape.
 
-**Quand ces conseils ne s'appliquent PAS :** si tu n'utilises que les connecteurs intégrés d'une application hébergée avec une politique gérée par un administrateur, une bonne partie de tout cela est déjà prise en charge, même si l'idée du moindre privilège reste valable. Et pour une tâche ponctuelle, un simple script ou un appel d'API peut être plus simple que MCP.
+**Quand ce conseil ne s'applique pas :** si tu n'utilises que les connecteurs intégrés d'une application hébergée avec une politique gérée par un administrateur, une bonne partie de tout cela est déjà prise en charge, même si l'idée du moindre privilège reste valable. Et pour une tâche ponctuelle, un simple script ou un appel d'API peut être plus simple que MCP.
 
 Tu prévois de donner des outils à un assistant ? Télécharge [la checklist gratuite de conception d'agent](@res:agents) et passe en revue objectif, outils, limites et points de contrôle avant de connecter quoi que ce soit.
 
@@ -109,7 +109,9 @@ Tu prévois de donner des outils à un assistant ? Télécharge [la checklist gr
 - Les serveurs locaux tournent sur ta machine, les serveurs distants en ligne. Aucun n'est sûr par nature.
 - Applique le moindre privilège, ne fais confiance qu'aux serveurs de confiance, surveille l'injection de prompt et garde les approbations actives.
 
-**Sources (vérifiées le 2026-12-02)**
+## Sources
+
+Dernière vérification : 2026-12-02.
 
 - [Introducing the Model Context Protocol, Anthropic, 25 novembre 2024](https://www.anthropic.com/news/model-context-protocol)
 - [Spécification MCP](https://modelcontextprotocol.io/specification/latest)

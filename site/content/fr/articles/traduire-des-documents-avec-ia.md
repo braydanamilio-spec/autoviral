@@ -63,7 +63,7 @@ Conserve sans en changer le sens les sauts de paragraphe, les nombres, les dates
 Si une phrase est ambiguë ou qu'un terme manque au glossaire, signale-le après la traduction.
 ```
 
-Le [guide de prompting d'Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) recommande des balises de style XML pour séparer les instructions de l'entrée, de placer les longs documents vers le début et d'expliquer la raison d'une instruction. Pour aller plus loin, vois [mieux écrire ses prompts](@guide:prompts). Si tu appelles un modèle par API, place les règles permanentes dans un system prompt.
+Le [guide de prompting d'Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) recommande des balises de style XML pour séparer les instructions de l'entrée, de placer les longs documents vers le début et d'expliquer la raison d'une instruction. Pour aller plus loin, vois [mieux écrire ses prompts](@guide:prompts). Si tu appelles un modèle par API, place les règles permanentes dans un prompt système.
 
 ## Erreur 3 : supposer que le glossaire de l'outil se comporte comme tu le crois
 
@@ -196,7 +196,7 @@ Avant tout envoi, demande-toi si le document a le droit de quitter ton organisat
 
 Si ta source est un document scanné, [transforme l'image en texte](@guide:ocr-text) et relis d'abord ce texte. Si tu n'as besoin que de l'essentiel et non d'une traduction, [résumer le document](@guide:ai-summarize-documents) est une tâche différente et plus petite.
 
-## Aller plus loin : rester cohérent d'une version à l'autre
+## Pour aller plus loin : rester cohérent d'une version à l'autre
 
 Traite le glossaire comme du code source. Donne-lui une version, note qui a approuvé chaque changement et conserve la version utilisée pour chaque fichier traduit. Quand le document source est révisé, ne traduis que les sections modifiées, mais lance le vérificateur sur le document entier pour que les anciennes sections soient comparées au nouveau glossaire.
 

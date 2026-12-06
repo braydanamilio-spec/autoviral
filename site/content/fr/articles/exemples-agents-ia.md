@@ -53,7 +53,7 @@ Chaque agent qui passe le test a les quatre mêmes éléments : un objectif en u
 
 **Trieur de reçus.** Il lit chaque fichier d'un dossier dédié, extrait la date, le fournisseur, le montant et une catégorie proposée, et écrit une ligne par reçu. Donne-lui accès à ce seul dossier, un jeu fixe de colonnes et une colonne « à vérifier » qu'il remplit dès qu'un champ est douteux. Il échoue sur les photos floues, les devises inhabituelles et les totaux incluant un pourboire, car un modèle peut deviner au lieu d'avouer son doute. Le remède est une règle : si une valeur est illisible, écrire UNKNOWN et ne jamais estimer. Notre article sur [les hallucinations de l'IA](@guide:hallucination) explique pourquoi cette règle compte.
 
-**Des notes aux tâches.** Il transforme une transcription en actions, avec un responsable et une échéance seulement quand ils ont réellement été énoncés. C'est un bon premier agent, car l'entrée est un texte que tu as déjà et la sortie se compare facilement à la source. Fais-lui citer la phrase d'où vient chaque tâche, marquer « non précisé » les responsables non mentionnés, et au début colle toi-même les tâches à tes coéquipiers. Pour les longues transcriptions, le guide de la [fenêtre de contexte](@guide:context) explique quand découper l'entrée.
+**Des notes aux tâches.** Il transforme une transcription en actions, avec un responsable et une échéance seulement quand ils ont réellement été énoncés. C'est un bon premier agent, car l'entrée est un texte que tu as déjà et la sortie se compare facilement à la source. Fais-lui citer la phrase d'où vient chaque tâche, marquer « non précisé » les responsables non mentionnés, et, au début, transmets toi-même les tâches à tes coéquipiers. Pour les longues transcriptions, le guide de la [fenêtre de contexte](@guide:context) explique quand découper l'entrée.
 
 **Vérificateur de liens et de fichiers.** Il ouvre un dossier de brouillons, trouve chaque lien, teste s'il répond et signale ceux qui sont cassés. Des outils comme [Claude Code](@guide:claude-code) sont conçus pour cette boucle lire, exécuter et rendre compte, et la [présentation officielle de Claude Code](https://code.claude.com/docs/en/overview) décrit comment il travaille avec les fichiers et les commandes sur ta machine. Celui-ci enseigne l'idée de sécurité principale : commence en lecture seule. Laisse-le d'abord rapporter, puis proposer des modifications, et relis un *diff* avant d'accepter quoi que ce soit.
 
@@ -67,7 +67,7 @@ Un agent qui lit chaque message client et répond seul cumule d'un coup les troi
 
 L'injection de prompt est une vraie préoccupation dès qu'un agent lit un texte non fiable et peut agir en conséquence. Notre guide pour [utiliser l'IA en sécurité](@guide:safety) l'aborde. La meilleure conception rédige les réponses dans ton dossier de brouillons, signale les messages urgents et attend que tu appuies sur envoyer. La documentation de n8n décrit ce schéma comme une [validation humaine des appels d'outils par l'IA](https://docs.n8n.io/advanced-ai/human-in-the-loop-tools) (*human-in-the-loop*) : une personne approuve ou refuse un appel d'outil précis, via des canaux comme Slack, Gmail ou Telegram, avant son exécution.
 
-## Aller plus loin : workflow ou agent, et un contrat à coller
+## Pour aller plus loin : workflow ou agent, et un contrat à coller
 
 La plupart des corvées n'ont pas besoin d'un agent en roue libre. Applique cette règle empirique, qui suit la distinction du texte d'Anthropic.
 
@@ -96,7 +96,7 @@ Des pièges qui reviennent sans cesse :
 - **Croire la ligne de résumé.** « Tout est fait » est une affirmation, pas une preuve. Vérifie au hasard des lignes en les comparant aux originaux.
 - **Du texte non fiable à côté d'outils puissants.** E-mails, pages web et documents partagés peuvent contenir des instructions destinées au modèle. Ne mets jamais un contenu que tu ne contrôles pas dans le même agent qu'un outil d'envoi, de suppression ou de paiement.
 
-**Quand ce conseil ne s'applique PAS.** Si une tâche est purement déterministe, comme renommer des fichiers selon un modèle fixe, un script ordinaire est plus sûr que n'importe quel agent. Et dans les contextes réglementés comme la paie ou les dossiers médicaux, la politique de ton organisation prime sur tout conseil donné ici.
+**Quand ce conseil ne s'applique pas :** Si une tâche est purement déterministe, comme renommer des fichiers selon un modèle fixe, un script ordinaire est plus sûr que n'importe quel agent. Et dans les contextes réglementés comme la paie ou les dossiers médicaux, la politique de ton organisation prime sur tout conseil donné ici.
 
 ## Donner ses outils à un agent
 

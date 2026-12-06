@@ -30,7 +30,7 @@ Si les trois points sont vrais, le caching a de bonnes chances de t'aider.
 ## Schéma du préfixe
 
 ```
-[ stable ]   instructions système
+[ stable ]   prompt système
 [ stable ]   documents de référence
 [ stable ]   exemples
 [ variable ] question en cours   <- seule cette partie est nouvelle

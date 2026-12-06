@@ -11,7 +11,7 @@ AI Step Guide est le site de la famille de chaînes pédagogiques **AI Step by S
 ## Ce que nous publions
 
 - **Des guides écrits** sur ce site, en 15 langues, dont le français, sur des sujets comme les tokens, la fenêtre de contexte, le prompt caching, le prompting, la récupération d'informations (RAG), les agents IA et les assistants de programmation.
-- **Des ressources gratuites** : des checklists et fiches mémo imprimables, associées à chaque guide.
+- **Des ressources gratuites** : des checklists et fiches aide-mémoire imprimables, associées à chaque guide.
 - **De courtes vidéos** d'environ 60 secondes sur YouTube et Facebook, en cinq langues.
 
 ## Nos chaînes

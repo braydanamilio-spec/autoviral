@@ -4,7 +4,7 @@ title: C'est quoi une API ? Guide simple pour utiliser l'IA
 description: Une API permet à un programme d'en solliciter un autre. Requêtes, clés, codes de statut et coûts, avec une démo Python hors ligne.
 order: 228
 category: basics
-tags: API|HTTP|outils IA
+tags: API|HTTP|outils d'IA
 tagkeys: api|http|ai-tools
 flow: Ton programme>Requête avec clé>Le serveur la vérifie>Réponse avec statut>Ton code la lit
 glance: API=un contrat entre programmes|Requête=méthode, adresse, en-têtes, corps|Clé=à traiter comme un mot de passe
@@ -159,15 +159,15 @@ Change une chose à la fois et prédis le code avant de lancer. Les assertions a
 
 Une clé d'API fonctionne comme un mot de passe capable de dépenser de l'argent. Garde-la hors des captures d'écran, des documents partagés, du code front-end et de Git. Notre guide pour [stocker ses clés d'API en sécurité](@guide:api-key-safety) explique où la placer et que faire après une fuite.
 
-Les API d'IA sont généralement facturées selon la quantité de texte traitée, comptée en [tokens](@guide:tokens). La [fiche aide-mémoire sur les tokens](@res:tokens) t'aide à estimer. Les fournisseurs limitent aussi la vitesse des appels et, pour certains, le montant dépensable ; l'aperçu de Claude cité plus haut mentionne les deux types de limite.
+Les API d'IA sont généralement facturées selon la quantité de texte traitée, comptée en [tokens](@guide:tokens). L'[aide-mémoire des tokens](@res:tokens) t'aide à estimer. Les fournisseurs limitent aussi la vitesse des appels et, pour certains, le montant dépensable ; l'aperçu de Claude cité plus haut mentionne les deux types de limite.
 
 Tout ce que tu mets dans une requête quitte ton ordinateur. Avant d'envoyer des données de clients ou des données personnelles, lis les conditions de traitement des données du fournisseur et parcours la [checklist d'usage sûr de l'IA](@res:safety).
 
 ## Où tu croises des API sans écrire de code
 
-Les outils d'automatisation relient des applications par leurs API et cachent la requête derrière un formulaire. Quand un tel outil demande une clé, il appellera le service avec ton compte. Le guide de l'automatisation par l'IA pour débutants montre comment les étapes s'assemblent.
+Les outils d'automatisation relient des applications par leurs API et cachent la requête derrière un formulaire. Quand un tel outil demande une clé, il appelle le service avec ton compte. Le guide de l'automatisation par l'IA pour débutants montre comment les étapes s'assemblent.
 
-Les modèles d'IA peuvent aussi demander à ton programme d'exécuter une fonction, qui peut à son tour appeler une API. C'est le [function calling](@guide:function-calling). Et [MCP](@guide:mcp) est un protocole commun pour connecter des applications d'IA à des outils et à des données, afin de ne pas réinventer chaque connexion de zéro.
+Les modèles d'IA peuvent aussi demander à ton programme d'exécuter une fonction, qui peut à son tour appeler une API. C'est le [function calling](@guide:function-calling). Et [MCP](@guide:mcp) est un protocole commun pour connecter des applications d'IA à des outils et à des données, afin de ne pas réinventer chaque connexion à partir de zéro.
 
 Il existe aussi le sens inverse. Avec une API, ton programme demande. Avec un webhook, c'est l'autre service qui t'appelle quand quelque chose se produit.
 

@@ -247,9 +247,7 @@ Note pour chaque clé : son nom, le service qui l'utilise, son responsable et l'
 
 **Se méfier des outils d'IA.** Un assistant de programmation peut lire des fichiers de ton projet. Dans [Claude Code](@guide:claude-code), une règle de refus peut bloquer la lecture de `.env` ; vois aussi [la configuration de CLAUDE.md](@guide:claude-md-project-setup) et l'[aide-mémoire Claude Code](@res:claude-code). Une règle limite les lectures de cet outil, pas celles de chaque programme que tu le laisses exécuter. Pour les serveurs d'outils, notre page sur les [erreurs de configuration MCP](@guide:mcp-config-errors) montre comment partager une configuration sans partager de valeurs. Le contenu lu par un agent peut porter des instructions hostiles : lis aussi notre page sur l'[injection de prompt](@guide:prompt-injection).
 
-## Quand ces conseils ne s'appliquent pas
-
-Cette page convient aux particuliers et aux petites équipes. Les organisations réglementées ou de grande taille ont généralement des règles obligatoires de stockage des secrets, de rotation et de signalement des incidents. Suis-les et préviens vite ton équipe de sécurité en cas de fuite. Notre scanner est un outil pédagogique, pas un remplacement d'un scanner maintenu. Pour des habitudes plus larges, vois [utiliser l'IA en sécurité](@guide:safety) et la [checklist d'usage sûr de l'IA](@res:safety).
+**Quand ce conseil ne s'applique pas :** cette page convient aux particuliers et aux petites équipes. Les organisations réglementées ou de grande taille ont généralement des règles obligatoires de stockage des secrets, de rotation et de signalement des incidents. Suis-les et préviens vite ton équipe de sécurité en cas de fuite. Notre scanner est un outil pédagogique, pas un remplacement d'un scanner maintenu. Pour des habitudes plus larges, vois [utiliser l'IA en sécurité](@guide:safety) et la [checklist d'usage sûr de l'IA](@res:safety).
 
 ## Questions fréquentes
 

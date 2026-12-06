@@ -1,7 +1,7 @@
 ---
 id: ai-for-excel
 title: IA pour Excel : corriger les formules et vérifier
-description: Utilisez l'IA pour Excel pour expliquer, corriger et écrire des formules, puis vérifiez le résultat avant qu'une erreur n'atteigne votre rapport.
+description: Utilise l'IA pour Excel pour expliquer, corriger et écrire des formules, puis vérifie le résultat avant qu'une erreur n'atteigne ton rapport.
 date: 2027-01-01
 publish_at: 2027-01-01T10:00
 order: 114
@@ -46,7 +46,7 @@ Formule : [formule]. Erreur : [message exact].
 Explique ce qui ne va pas, donne une formule corrigée pour la ligne 2 et trois cas de test que je peux vérifier à la main.
 ```
 
-La dernière phrase est la plus importante : elle oblige l'assistant à dire à quoi ressemble une réponse correcte. Utilise dix lignes anonymisées au maximum. Remplace les noms, les e-mails et les montants, vérifie les contrôles de données de ton outil (OpenAI décrit ses options dans la [FAQ sur le contrôle des données](https://help.openai.com/en/articles/7730893-data-controls-faq)) et respecte les règles de ton employeur ; voir [utiliser l'IA en sécurité](@guide:safety). Notre [guide des prompts](@guide:prompts) et les [bonnes pratiques de prompting d'Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) expliquent pourquoi le contexte change les résultats. L'assistant de Microsoft est décrit dans [Get started with Copilot in Excel](https://support.microsoft.com/en-us/copilot-excel) ; ce que tu obtiens dépend de ta formule d'abonnement, de ta plateforme et de tes réglages.
+La dernière phrase est la plus importante : elle oblige l'assistant à dire à quoi ressemble une réponse correcte. Utilise dix lignes anonymisées au maximum. Remplace les noms, les e-mails et les montants, vérifie les contrôles de données de ton outil (OpenAI décrit ses options dans la [FAQ sur le contrôle des données](https://help.openai.com/en/articles/7730893-data-controls-faq)) et respecte les règles de ton employeur ; voir [utiliser l'IA en sécurité](@guide:safety). Notre [guide des prompts](@guide:prompts) et les [bonnes pratiques de prompting d'Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) expliquent pourquoi le contexte change les résultats. L'assistant de Microsoft est décrit dans [Get started with Copilot in Excel](https://support.microsoft.com/en-us/copilot-excel) ; ce que tu obtiens dépend de ton offre, de ta plateforme et de tes réglages.
 
 ## Symptôme 1 : #VALUE! sur de nombreuses lignes
 
@@ -57,7 +57,7 @@ La dernière phrase est la plus importante : elle oblige l'assistant à dire à 
 3. Une espace parasite ou une espace insécable dans une cellule numérique.
 4. Une plage utilisée là où une seule valeur est attendue.
 
-**Confirmer.** Clique sur une cellule en erreur, puis utilise Formules > Évaluer la formule (Formulas > Evaluate Formula), que Microsoft décrit dans [Evaluate a nested formula one step at a time](https://support.microsoft.com/en-us/excel/evaluate-a-nested-formula-one-step-at-a-time). Avance pas à pas jusqu'à la première partie qui devient une erreur ou du texte. Pour compter les nombres stockés comme texte (ajuste la plage) :
+**Pour confirmer :** Clique sur une cellule en erreur, puis utilise Formules > Évaluer la formule (Formulas > Evaluate Formula), que Microsoft décrit dans [Evaluate a nested formula one step at a time](https://support.microsoft.com/en-us/excel/evaluate-a-nested-formula-one-step-at-a-time). Avance pas à pas jusqu'à la première partie qui devient une erreur ou du texte. Pour compter les nombres stockés comme texte (ajuste la plage) :
 
 ```excel
 =SUMPRODUCT(NOT(ISNUMBER(B2:B100))*(B2:B100<>""))
@@ -65,7 +65,7 @@ La dernière phrase est la plus importante : elle oblige l'assistant à dire à 
 
 Tout résultat supérieur à 0 signifie que certaines saisies sont du texte.
 
-**Corriger.** Pour la cause 1, renvoie 0 au lieu de `""` et masque les zéros avec un format de nombre, ou protège la formule qui consomme la valeur : `=IF(C2="", "", C2*D2)`. Pour les causes 2 et 3, convertis dans une colonne auxiliaire et fais pointer la formule dessus.
+**Solution :** Pour la cause 1, renvoie 0 au lieu de `""` et masque les zéros avec un format de nombre, ou protège la formule qui consomme la valeur : `=IF(C2="", "", C2*D2)`. Pour les causes 2 et 3, convertis dans une colonne auxiliaire et fais pointer la formule dessus.
 
 ## Symptôme 2 : le total est faux, ou seule la ligne 2 semble juste
 
@@ -73,14 +73,14 @@ Aucune erreur ne s'affiche, ce qui en fait le cas dangereux.
 
 **Causes probables**
 
-1. Des noms suivis d'espaces : SUMIFS ne fait pas correspondre "Acme " avec "Acme".
+1. Des noms suivis d'espaces : SUMIFS ne fait pas correspondre « Acme » suivi d'une espace avec « Acme ».
 2. Une plage qui s'arrête avant les nouvelles lignes, ou des références à des colonnes entières mélangées à des références fixes.
 3. Un arrondi appliqué trop tôt, de sorte que de petits écarts s'accumulent.
 4. Des doublons comptés deux fois, ou des vides traités comme des zéros alors qu'il faudrait les ignorer.
 
-**Confirmer.** Filtre un client et additionne les montants à la main. Teste ensuite les lignes limites : une vide, un doublon, un négatif, une valeur texte, un client sans commande (affiche-t-il 0 plutôt qu'une erreur ?).
+**Pour confirmer :** Filtre un client et additionne les montants à la main. Teste ensuite les lignes limites : une vide, un doublon, un négatif, une valeur texte, un client sans commande (affiche-t-il 0 plutôt qu'une erreur ?).
 
-**Corriger.** Nettoie les noms dans une colonne auxiliaire avec `=TRIM(A2)`, utilise un tableau pour que les nouvelles lignes soient incluses automatiquement, et arrondis une seule fois à la fin. Demande à l'assistant « une version qu'un débutant pourrait maintenir » plutôt qu'une formule astucieuse sur une seule ligne.
+**Solution :** Nettoie les noms dans une colonne auxiliaire avec `=TRIM(A2)`, utilise un tableau pour que les nouvelles lignes soient incluses automatiquement, et arrondis une seule fois à la fin. Demande à l'assistant « une version qu'un débutant pourrait maintenir » plutôt qu'une formule astucieuse sur une seule ligne.
 
 ## Symptôme 3 : #N/A, #NAME?, ou la formule est refusée
 
@@ -91,9 +91,9 @@ Aucune erreur ne s'affiche, ce qui en fait le cas dangereux.
 3. **#N/A** provenant d'une recherche exacte qui ne trouve pas la clé : encore des espaces en fin de cellule, ou des nombres d'un côté et du texte de l'autre.
 4. Un ordre d'arguments inversé, ce que les modèles produisent parfois.
 
-**Confirmer.** Indique à l'assistant ta version et tes paramètres régionaux, et demande une variante avec INDEX/MATCH si le problème vient de XLOOKUP. Vérifie la clé de recherche avec `=ISNUMBER(A2)` des deux côtés.
+**Pour confirmer :** Indique à l'assistant ta version et tes paramètres régionaux, et demande une variante avec INDEX/MATCH si le problème vient de XLOOKUP. Vérifie la clé de recherche avec `=ISNUMBER(A2)` des deux côtés.
 
-**Corriger.** Utilise la fonction compatible, remplace les virgules par des points-virgules si tes paramètres l'exigent, et nettoie les colonnes clés.
+**Solution :** Utilise la fonction compatible, remplace les virgules par des points-virgules si tes paramètres l'exigent, et nettoie les colonnes clés.
 
 ## Prouver le correctif : des cellules de contrôle qui ne croient pas l'auteur
 
@@ -105,7 +105,7 @@ Quel que soit l'auteur de la formule, ajoute une seconde méthode indépendante.
 
 Un client absent de la liste ou un nom avec une espace parasite fera afficher MISMATCH. Garde une feuille de données brutes que tu ne modifies jamais, construis les formules sur une autre feuille, colore les saisies différemment des formules et écris en commentaire le but des formules complexes. Si tu ne sais pas expliquer une formule à un collègue après que l'IA te l'a expliquée, simplifie-la.
 
-## Aller plus loin : quel outil, et quand cela ne s'applique pas
+## Pour aller plus loin : quel outil, et quand ce conseil ne s'applique pas
 
 Demande à l'assistant quelle approche convient avant qu'il n'écrive une formule de 400 caractères.
 
@@ -115,15 +115,13 @@ Demande à l'assistant quelle approche convient avant qu'il n'écrive une formul
 | Nettoyage répété d'imports désordonnés | Power Query (Get & Transform) | Étapes reproductibles ; courbe d'apprentissage |
 | Traitements volumineux ou récurrents | Un script ou une base de données | Plus de mise en place, tests plus faciles |
 
-Pièges voisins : les fonctions volatiles qui ralentissent les gros fichiers, et les « corrections » de l'IA qui changent en silence une plage ou un arrondi. Le même réflexe, vérifier avant de croire, s'applique aux données de recherche, comme dans [IA pour lire des articles scientifiques](@guide:ai-for-research-papers). Les réponses fausses mais assurées sont le schéma décrit dans [les hallucinations de l'IA](@guide:hallucination), et un assistant gratuit se trouve facilement dans notre liste des meilleurs outils d'IA gratuits.
+Pièges voisins : les fonctions volatiles qui ralentissent les gros fichiers, et les « corrections » de l'IA qui changent en silence une plage ou un arrondi. Le même réflexe, vérifier avant de croire, s'applique aux données de recherche, comme dans [IA pour lire des articles scientifiques](@guide:ai-for-research-papers). Les réponses fausses mais assurées sont le schéma décrit dans [les hallucinations de l'IA](@guide:hallucination), et un assistant gratuit se trouve facilement dans notre liste des [meilleurs outils d'IA gratuits](@guide:best-free-ai-tools).
 
-**Quand cela ne s'applique PAS.** Si le tableur alimente des rapports financiers, des audits ou des chiffres réglementés, la procédure de revue et de gestion des changements de ton organisation passe d'abord, et les suggestions de l'IA ne sont que des brouillons. Pour une liste personnelle à usage unique, autant de contrôles dépasse le nécessaire.
+**Quand ce conseil ne s'applique pas :** si le tableur alimente des rapports financiers, des audits ou des chiffres réglementés, la procédure de revue et de gestion des changements de ton organisation passe d'abord, et les suggestions de l'IA ne sont que des brouillons. Pour une liste personnelle à usage unique, autant de contrôles dépasse le nécessaire.
 
 ## Passer à l'étape suivante
 
-Imprime ou enregistre notre [checklist gratuite de vérification des réponses IA](@res:hallucination) et garde-la à côté du tableur sur lequel tu travailles. Les questions sont les mêmes que celles qui gardent honnêtes les formules assistées par l'IA : d'où cela vient-il, puis-je le confirmer avec une seconde méthode, et que se passe-t-il aux cas limites. Associe-la au guide du prompt engineering pour une routine réutilisable sur chaque feuille.
-
-→ [C'est quoi un LLM ?](@guide:llm-explained)
+Imprime ou enregistre notre [checklist gratuite de vérification des réponses IA](@res:hallucination) et garde-la à côté du tableur sur lequel tu travailles. Les questions sont les mêmes que celles qui gardent honnêtes les formules assistées par l'IA : d'où cela vient-il, puis-je le confirmer avec une seconde méthode, et que se passe-t-il aux cas limites. Associe-la au [guide de l'ingénierie de prompts](@guide:prompt-engineering-guide) pour une routine réutilisable sur chaque feuille.
 
 ## À retenir
 

@@ -51,7 +51,7 @@ R : En partie. Il n'apparaît pas dans l'historique et ne sert pas à entraîner
 R : Les boutons d'avis. D'après les pages d'aide d'OpenAI, si tu mets un pouce vers le haut ou vers le bas, toute la conversation liée à cet avis peut servir à entraîner les modèles, même si tu as refusé l'entraînement en général. Évite-les sur les chats sensibles.
 
 **Q : Que ne dois-je jamais coller ?**
-R : Considère la zone de saisie comme une carte postale, pas comme une enveloppe cachetée. Ne colle pas de mots de passe, codes à usage unique, phrases de récupération ou clés d'API ; de numéros d'identité complets ni de coordonnées bancaires ou de carte ; d'informations privées sur d'autres personnes, comme les données médicales ou juridiques d'un client ; de documents d'entreprise confidentiels, sauf si ton organisation a approuvé l'outil et l'offre ; ni quoi que ce soit que tu ne voudrais pas entendre lu à voix haute en réunion. Quand tu as besoin d'aide sur un texte sensible, remplace les noms, chiffres et lieux par des marqueurs comme [CLIENT] et [MONTANT], puis remets les vraies données toi-même. Notre guide pour [utiliser l'IA en sécurité](@guide:safety) détaille ce réflexe.
+R : Considère la zone de saisie comme une carte postale, pas comme une enveloppe cachetée. Ne colle ni mots de passe, codes à usage unique, phrases de récupération ou clés d'API, ni numéros d'identité complets, coordonnées bancaires ou numéros de carte, ni informations privées sur d'autres personnes (par exemple les données médicales ou juridiques d'un client), ni documents d'entreprise confidentiels, sauf si ton organisation a approuvé l'outil et l'offre, ni quoi que ce soit que tu ne voudrais pas entendre lu à voix haute en réunion. Quand tu as besoin d'aide sur un texte sensible, remplace les noms, chiffres et lieux par des marqueurs comme [CLIENT] et [MONTANT], puis remets les vraies données toi-même. Notre guide pour [utiliser l'IA en sécurité](@guide:safety) détaille ce réflexe.
 
 ## Questions d'exactitude
 
@@ -102,14 +102,14 @@ Il n'attrapera ni les noms, ni les adresses, ni le contexte qui identifie une pe
 
 **Les pièges vus en pratique :** croire les boutons d'avis inoffensifs sur des chats privés, laisser la mémoire active pour des sujets professionnels, installer des extensions de navigateur imitées qui lisent tes pages, et coller un fil entier quand un paragraphe suffisait.
 
-**Quand ce conseil ne s'applique PAS.** Si ton organisation dispose d'un assistant sous licence avec son propre contrat et ses conditions de traitement des données, ce sont ces conditions, et non ces conseils grand public, qui décident de ce que tu peux coller. D'autres assistants comme Claude ou Gemini ont des réglages par défaut différents, et l'usage par API relève de conditions distinctes.
+**Quand ce conseil ne s'applique pas :** si ton organisation dispose d'un assistant sous licence avec son propre contrat et ses conditions de traitement des données, ce sont ces conditions, et non ces conseils grand public, qui décident de ce que tu peux coller. D'autres assistants comme Claude ou Gemini ont des réglages par défaut différents, et l'usage par API relève de conditions distinctes.
 
 ## Une dernière question : concrètement, je fais quoi ?
 
 **Q : Donne-moi une routine à suivre.**
 R : Déroule-la avant d'appuyer sur Entrée. (1) Le texte contient-il des données privées sur quelqu'un ? Remplace-les. (2) Est-ce un secret, une clé ou un mot de passe ? Ne le colle pas. (3) La conversation est-elle sensible ? Utilise le chat temporaire ou vérifie d'abord tes contrôles des données. (4) Suis-je au travail ? Suis la politique IA de mon organisation. (5) Vais-je agir d'après la réponse ? Vérifie-la. (6) La réponse me demande-t-elle de cliquer, d'exécuter ou d'installer quelque chose ? Arrête-toi et contrôle. (7) Vais-je donner un avis sur un chat privé ? Mieux vaut peut-être s'abstenir.
 
-Pour une version imprimable, utilise notre [checklist d'usage sûr de l'IA](@res:safety), gratuite. Elle se partage facilement avec ta famille, des étudiants ou une équipe qui débute avec les chatbots. Si tu choisis encore tes outils, notre liste des meilleurs outils d'IA gratuits donne un point de départ, et le guide d'ingénierie des prompts t'aide à en tirer davantage sans trop en dire.
+Pour une version imprimable, utilise notre [checklist d'usage sûr de l'IA](@res:safety), gratuite. Elle se partage facilement avec ta famille, des étudiants ou une équipe qui débute avec les chatbots. Si tu choisis encore tes outils, notre liste des meilleurs outils d'IA gratuits donne un point de départ, et le guide d'ingénierie de prompts t'aide à en tirer davantage sans trop en dire.
 
 ## À retenir
 
@@ -133,7 +133,7 @@ Les chats ordinaires sont enregistrés dans l'historique de ton compte pour que 
 
 Il ne travaille qu'avec ce que tu téléverses ou colles dans la conversation, ou avec les connecteurs que tu as choisi d'activer. Il ne voit pas automatiquement ton appareil ni tes mots de passe enregistrés : ne colle donc jamais un mot de passe ou un secret dans un chat.
 
-### La version payante est-elle plus sûre que la gratuite ?
+### L'offre payante est-elle plus sûre que l'offre gratuite ?
 
 Les offres individuelles payantes et les offres entreprise sont deux choses différentes. OpenAI décrit les espaces professionnels comme Business, Enterprise et Edu comme non utilisés pour l'entraînement par défaut, tandis que les offres individuelles dépendent de tes réglages de données. Consulte la page de l'offre au lieu de supposer que payer change la confidentialité.
 

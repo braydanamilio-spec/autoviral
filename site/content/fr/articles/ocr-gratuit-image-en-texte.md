@@ -187,7 +187,7 @@ line 3: 1 x 12000 is 12000, text says 12O00
 line 4: items add to 57000, text says 51000
 ```
 
-Trois caractères faux donnent un taux d'erreur de seulement 3,4 pour cent, ce qui paraît correct. Pourtant le total est faux. La troisième erreur, 57000 lu comme 51000, ne mêle aucune lettre aux chiffres : seul le contrôle arithmétique la détecte. C'est pourquoi un seul score ne suffit pas.
+Trois caractères faux donnent un taux d'erreur de seulement 3,4 %, ce qui paraît correct. Pourtant le total est faux. La troisième erreur, 57000 lu comme 51000, ne mêle aucune lettre aux chiffres : seul le contrôle arithmétique la détecte. C'est pourquoi un seul score ne suffit pas.
 
 Adapte les motifs de `check_sums` à ta propre mise en page et remplace `TRUTH` et `OCR` par ton texte. Mets à jour ou supprime les lignes `assert`, qui figent les résultats de l'échantillon.
 

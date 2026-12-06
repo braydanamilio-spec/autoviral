@@ -31,7 +31,7 @@ C'est un mini-projet à terminer en 30 à 60 minutes : transformer un vrai expos
 - Tes notes brutes, même désordonnées.
 - N'importe quel assistant de chat, plus PowerPoint (avec Copilot si ta licence l'inclut) ou un autre outil de diapos.
 
-Les offres et les fonctions changent vite, alors lis les pages d'aide actuelles de ton outil. La [page d'assistance de Microsoft sur la création d'une présentation](https://support.microsoft.com/en-us/copilot-powerpoint) précise que Copilot n'est peut-être pas inclus dans ton abonnement Microsoft 365 ou qu'il peut être désactivé par ton organisation, et que la création à partir d'un fichier Word fonctionne mieux avec des styles Word clairs et, d'après cette page lors de notre consultation le 2026-12-02, avec des fichiers de moins de 24 Mo. L'[aide des applications Gemini](https://support.google.com/gemini/answer/13275745) de Google décrit une aide pour les plans, les résumés et les brouillons. Notre sélection d'outils IA gratuits liste des options à essayer sans payer.
+Les offres et les fonctions changent vite, alors lis les pages d'aide actuelles de ton outil. La [page d'assistance de Microsoft sur la création d'une présentation](https://support.microsoft.com/en-us/copilot-powerpoint) précise que Copilot n'est peut-être pas inclus dans ton abonnement Microsoft 365 ou qu'il peut être désactivé par ton organisation, et que la création à partir d'un fichier Word fonctionne mieux avec des styles Word clairs et, d'après cette page lors de notre consultation le 2026-12-02, avec des fichiers de moins de 24 Mo. L'[aide des applications Gemini](https://support.google.com/gemini/answer/13275745) de Google décrit une aide pour les plans, les résumés et les brouillons. Notre sélection d'[outils d'IA gratuits](@guide:best-free-ai-tools) liste des options à essayer sans payer.
 
 ## Les étapes
 
@@ -49,7 +49,7 @@ Colle tes quatre réponses et tes notes. Compare une demande faible et une deman
 | --- | --- |
 | « Fais une présentation sur le télétravail » | « Crée un plan de 10 diapos pour un exposé de 15 minutes devant une équipe de managers sur la conduite de réunions à distance efficaces. Pour chaque diapo, donne un titre de moins de 10 mots, trois puces courtes et une note de présentation. N'utilise que les points que je colle ci-dessous. » |
 
-Demande aussi des titres rédigés comme des phrases complètes qui énoncent l'essentiel, une suggestion visuelle par diapo (tu la construiras avec de vraies données) et la mention « source nécessaire » partout où une affirmation exige une preuve. Nos guides pour [écrire de meilleurs prompts](@guide:prompts) et sur le prompt engineering montrent comment ajouter du contexte et des contraintes.
+Demande aussi des titres rédigés comme des phrases complètes qui énoncent l'essentiel, une suggestion visuelle par diapo (tu la construiras avec de vraies données) et la mention « source nécessaire » partout où une affirmation exige une preuve. Nos guides pour [écrire de meilleurs prompts](@guide:prompts) et sur l'[ingénierie de prompts](@guide:prompt-engineering-guide) montrent comment ajouter du contexte et des contraintes.
 
 **Résultat attendu :** un plan numéroté avec un titre, des puces et une note par diapo.
 
@@ -61,7 +61,7 @@ Supprime les diapos faibles, réordonne, renomme. Corriger la structure ici coû
 
 ### Étape 4 : générer le brouillon (5 minutes)
 
-Donne à l'outil ton plan retravaillé, pas un sujet vague. Plusieurs options : les fonctions IA de ton logiciel de présentation, des outils dédiés, ou l'export du plan pour l'importer en diapos. Si ton exposé repose sur de longues sources, résume-les et vérifie-les d'abord avec notre guide pour [résumer des documents avec l'IA](@guide:ai-summarize-documents) ; les outils construits autour de tes propres sources, comme Gemini Notebook (anciennement NotebookLM, voir sa [page d'aide](https://support.google.com/notebooklm/answer/16164461)), peuvent aider à organiser la matière. Les étudiants peuvent aussi consulter les [outils IA pour étudiants](@guide:ai-tools-for-students).
+Donne à l'outil ton plan retravaillé, pas un sujet vague. Plusieurs options : les fonctions IA de ton logiciel de présentation, des outils dédiés, ou l'export du plan pour l'importer en diapos. Si ton exposé repose sur de longues sources, résume-les et vérifie-les d'abord avec notre guide pour [résumer des documents avec l'IA](@guide:ai-summarize-documents) ; les outils construits autour de tes propres sources, comme Gemini Notebook (anciennement NotebookLM, voir sa [page d'aide](https://support.google.com/notebooklm/answer/16164461)), peuvent aider à organiser la matière. Les étudiants peuvent aussi consulter les [outils d'IA pour étudiants](@guide:ai-tools-for-students).
 
 **Résultat attendu :** un brouillon avec une diapo par ligne du plan. Il aura l'air propre et générique. C'est normal.
 
@@ -107,7 +107,7 @@ Fais <10> diapos à partir du plan ci-dessous. Pour chaque diapo, donne :
 2. Jusqu'à 3 puces, chacune de moins de 12 mots
 3. Une note de présentation (ce que je dis, 2 à 3 phrases)
 4. Une suggestion visuelle (type de graphique ou schéma ; aucune fausse donnée)
-Règles : utilise UNIQUEMENT les faits du plan. Quand une affirmation exige une preuve, écris « source nécessaire ».
+Règles : utilise uniquement les faits du plan. Quand une affirmation exige une preuve, écris « source nécessaire ».
 PLAN : <coller>
 ```
 
@@ -120,9 +120,9 @@ PLAN : <coller>
 
 Les brouillons d'IA peuvent contenir des statistiques inventées, des affirmations dépassées ou des sources fictives, un problème expliqué dans notre guide sur l'[hallucination IA](@guide:hallucination). Considère chaque chiffre comme non vérifié tant que tu ne l'as pas contrôlé à la source, et cite-la sur la diapo ou dans les notes. Vérifie les licences des images de banque ou générées et évite les images synthétiques réalistes de personnes réelles. Dans un cadre universitaire ou professionnel, vérifie si le règlement impose de mentionner l'aide de l'IA. Ne colle pas de contenu confidentiel dans un outil sans avoir lu ses conditions de confidentialité et sans l'accord de ton organisation ; voir [utiliser l'IA en sécurité](@guide:safety).
 
-**Quand cela ne s'applique PAS.** Si ta présentation est surtout faite de captures d'écran ou de tableaux de données, ou s'il s'agit d'un exposé juridique ou financier à la formulation stricte, construis-la à la main et n'utilise l'IA que pour des questions de répétition. Pour un exposé informel de cinq minutes, un simple plan d'une page peut valoir mieux que n'importe quelles diapos.
+**Quand ce conseil ne s'applique pas :** si ta présentation est surtout faite de captures d'écran ou de tableaux de données, ou s'il s'agit d'un exposé juridique ou financier à la formulation stricte, construis-la à la main et n'utilise l'IA que pour des questions de répétition. Pour un exposé informel de cinq minutes, un simple plan d'une page peut valoir mieux que n'importe quelles diapos.
 
-Pour rendre toute la routine reproductible, télécharge gratuitement notre [checklist de workflow IA](@res:free-workflow) et réutilise-la pour chaque exposé.
+Pour rendre toute la routine reproductible, télécharge gratuitement notre [checklist du workflow d'IA](@res:free-workflow) et réutilise-la pour chaque exposé.
 
 ## À retenir
 

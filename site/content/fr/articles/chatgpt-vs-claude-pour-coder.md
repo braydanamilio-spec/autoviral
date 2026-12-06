@@ -13,7 +13,7 @@ glance: Verdict=Pas de gagnant universel|Meilleur test=Ton propre code|Toujours=
 anchors: ChatGPT vs Claude pour coder|ChatGPT vs Claude|assistant de code IA|IA pour programmer|assistants de programmation
 sources: Présentation de Claude Code|https://code.claude.com/docs/en/overview;;Documentation OpenAI Codex|https://learn.chatgpt.com/docs;;Page des tarifs de ChatGPT|https://chatgpt.com/pricing;;Page des tarifs de Claude|https://claude.com/pricing
 related: compare, claude-code, vibe-coding-checklist, agents, prompt-engineering-guide
-level: Intermediate
+level: Intermédiaire
 value: Une procédure répétable avec une branche par assistant, un test d'acceptation écrit à l'avance et une grille de notation au lieu d'un verdict au ressenti.
 format: story-case
 opening: myth
@@ -35,7 +35,7 @@ Rien dans cette histoire ne montre quel assistant est le meilleur. Les entrées 
 
 Trois choses ruinent d'ordinaire une comparaison, et le scénario les réunissait toutes.
 
-1. **Un contexte inégal.** Un outil a vu le fichier, l'autre un extrait. Donne aux deux le même objectif, le même code, la même sortie d'erreur et les mêmes contraintes, comme la version du langage et les règles de style. Notre guide d'ingénierie de prompt aide à formuler.
+1. **Un contexte inégal.** Un outil a vu le fichier, l'autre un extrait. Donne aux deux le même objectif, le même code, la même sortie d'erreur et les mêmes contraintes, comme la version du langage et les règles de style. Notre guide d'ingénierie de prompts aide à formuler.
 2. **Aucun juge fixe.** Elle n'avait pas écrit de test à l'avance, donc « quel correctif semble juste » est devenu le verdict. Un test écrit avant qu'un assistant voie le bug ne peut pas être tordu pour coller à un correctif.
 3. **Une seule exécution.** Les réponses varient d'une fois à l'autre, et les limites de l'offre peuvent changer ce que tu peux essayer en une journée.
 
@@ -87,7 +87,7 @@ Remplis une ligne par assistant et par exécution. Le test d'acceptation est une
 | Questions posées avant d'agir | Faible | | |
 | Coût ou limite atteinte pendant l'essai | À noter | | |
 
-Une exécution chanceuse ne prouve rien. Si A gagne deux tâches sur trois sur deux jours différents, c'est un signal pour ton code, pas un classement des modèles. Si les résultats s'inversent d'un jour à l'autre, considère-les comme à peu près égaux et décide selon le flux de travail, les intégrations et les limites de l'offre. Le coût compte aussi. Compare les pages actuelles des [tarifs de ChatGPT](https://chatgpt.com/pricing) et des [tarifs de Claude](https://claude.com/pricing) à la fréquence à laquelle tu atteindrais les plafonds dans une vraie journée, au lieu de juger sur les impressions de l'offre gratuite.
+Une exécution chanceuse ne prouve rien. Si A gagne deux tâches sur trois sur deux jours différents, c'est un signal pour ton code, pas un classement des modèles. Si les résultats s'inversent d'un jour à l'autre, considère-les comme à peu près égaux et décide selon ta façon de travailler, les intégrations et les limites de l'offre. Le coût compte aussi. Compare les pages actuelles des [tarifs de ChatGPT](https://chatgpt.com/pricing) et des [tarifs de Claude](https://claude.com/pricing) à la fréquence à laquelle tu atteindrais les plafonds dans une vraie journée, au lieu de juger sur les impressions de l'offre gratuite.
 
 ## Pour aller plus loin : les pièges et l'usage du résultat
 
@@ -101,7 +101,7 @@ Les pièges qui invalident l'expérience :
 
 Si le test montre une différence nette, utilise ce cadre de décision. Le chat convient aux explications et à un second avis sur un extrait. Un agent convient aux tâches qui touchent plusieurs fichiers et se vérifient par un test, alors lance-le sur une branche jetable. Pour les bugs coriaces, laisse un assistant proposer et l'autre relire le diff ; beaucoup de développeurs font exactement cela. Notre comparaison plus large de [ChatGPT, Claude et Gemini](@guide:compare) met les assistants côte à côte.
 
-**Quand ce conseil ne s'applique PAS.** Pour un tout petit script ou un correctif d'une ligne, la procédure coûte plus que le bug. Et si ton équipe impose un outil, la vraie question est de bien l'utiliser, pas de savoir lequel gagne.
+**Quand ce conseil ne s'applique pas :** pour un tout petit script ou un correctif d'une ligne, la procédure coûte plus que le bug. Et si ton équipe impose un outil, la vraie question est de bien l'utiliser, pas de savoir lequel gagne.
 
 Envie d'essayer la voie de l'agent sans risque ? Utilise la [checklist Claude Code](@res:claude-code) pour monter un projet jetable, approuver les changements pas à pas et relire chaque diff avant de le garder.
 

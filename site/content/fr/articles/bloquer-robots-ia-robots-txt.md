@@ -11,7 +11,7 @@ glance: Entraînement=GPTBot, ClaudeBot|Recherche=OAI-SearchBot, Claude-SearchBo
 anchors: bloquer les robots IA|robots.txt pour les robots IA|bloquer GPTBot|c'est quoi llms.txt
 sources: OpenAI : présentation des robots d'exploration|https://developers.openai.com/api/docs/bots;;Anthropic : exploration du web et blocage|https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler;;Google : robots d'exploration courants|https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers;;Perplexity : robots d'exploration|https://docs.perplexity.ai/guides/bots;;RFC 9309 : protocole d'exclusion des robots|https://www.rfc-editor.org/rfc/rfc9309;;Python : urllib.robotparser|https://docs.python.org/3/library/urllib.robotparser.html;;Google : les fonctionnalités IA et votre site|https://developers.google.com/search/docs/appearance/ai-features;;La proposition llms.txt|https://llmstxt.org/
 related: safety, mcp, tokens
-level: Beginner
+level: Débutant
 value: Un robots.txt qui sépare robots d'entraînement et robots de recherche, un comparateur RFC 9309 exécutable et une mesure montrant que Python 3.9.6 et 3.15.2 lisent différemment le même fichier.
 format: mini-project
 opening: question
@@ -42,7 +42,7 @@ Remplace `/private/` et l'adresse du sitemap par les tiens. Si tu préfères un 
 
 ## Ce que fait chaque robot
 
-Ce tableau résume la documentation de chaque entreprise, lue le 5 décembre 2026. Les noms et les politiques évoluent : ouvre la source avant de modifier un fichier en production.
+Ce tableau résume la documentation de chaque entreprise, lue le 2026-12-05. Les noms et les politiques évoluent : ouvre la source avant de modifier un fichier en production.
 
 | Nom dans robots.txt | Entreprise | Usage documenté | Remarque |
 | --- | --- | --- | --- |
@@ -141,7 +141,7 @@ for bot in ["GPTBot", "OAI-SearchBot", "Claude-SearchBot", "ClaudeBot", "Perplex
 
 Ce qu'il faut regarder avec le fichier d'exemple (tes valeurs dépendent de tes règles) : `GPTBot` doit afficher `False` pour tous les chemins, et `OAI-SearchBot` doit afficher `True` pour `/guide/`. Si les deux colonnes diffèrent, le résultat dépend de qui lit ton fichier : réordonne les lignes.
 
-Une erreur facile : quand un robot a son propre groupe, il utilise **uniquement** ce groupe et n'ajoute pas les règles de `*`. Dans l'exemple, `GPTBot` est bloqué partout, donc rien n'est perdu. Si tu crées un groupe juste pour ajouter `Crawl-delay`, recopies-y tes lignes `Disallow`.
+Une erreur facile : quand un robot a son propre groupe, il utilise **uniquement** ce groupe et n'ajoute pas les règles de `*`. Dans l'exemple, `GPTBot` est bloqué partout, donc rien n'est perdu. Si tu crées un groupe juste pour ajouter `Crawl-delay`, recopie-y tes lignes `Disallow`.
 
 ## As-tu besoin de llms.txt ?
 

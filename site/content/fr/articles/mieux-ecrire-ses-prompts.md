@@ -6,7 +6,7 @@ date: 2026-11-21
 order: 4
 resource: prompts
 related: tokens, agents, free-workflow
-value: Adds a quick decision framework for which habit to apply, a delimiter-based template for pasted text, a five-case test routine and a failure-mode list with vendor guide links.
+value: Un cadre de décision pour choisir le bon réflexe, un gabarit à délimiteurs pour le texte collé, une routine de test en cinq cas et une liste des modes de défaillance avec les liens vers les guides des éditeurs.
 verified: 2026-12-02
 format: teardown
 opening: question
@@ -84,7 +84,7 @@ Ton premier prompt est un brouillon. Lis la réponse, repère l'écart, puis ré
 
 Quand la réponse reste faible, ce tableau t'aide à trouver la cause :
 
-| Symptôme | Cause probable | Remède |
+| Symptôme | Cause probable | Solution |
 | --- | --- | --- |
 | Trop générique | Public ou contexte manquant | Ajoute pour qui c'est et un scénario concret |
 | Mauvais format | Format non précisé | Précise structure et longueur |
@@ -108,7 +108,7 @@ Critère de qualité : [règles à suivre ; dis-le en cas de doute].
 
 Les règles permanentes valables pour toutes tes conversations relèvent d'un prompt système, qui compte dans la fenêtre de contexte comme ton propre message.
 
-## Aller plus loin
+## Pour aller plus loin
 
 **Cadre de décision : quelle correction en premier ?**
 
@@ -143,9 +143,9 @@ Cela aide mais ne te met pas à l'abri. Si le texte collé vient d'une page web 
 - Des exemples tous identiques : le modèle sur-apprend le motif.
 - Faire confiance à un prompt qui a marché une fois. Varie les entrées.
 
-**Confidentialité.** Ne colle pas de mots de passe, de données clients privées ni de documents confidentiels dans un outil sans comprendre et accepter sa politique de données, et vérifie si les conversations peuvent servir à améliorer les modèles. Notre guide sur l'[usage sûr de l'IA](@guide:safety) détaille ces réflexes.
+**Confidentialité :** ne colle pas de mots de passe, de données clients privées ni de documents confidentiels dans un outil sans comprendre et accepter sa politique de données, et vérifie si les conversations peuvent servir à améliorer les modèles. Notre guide sur l'[usage sûr de l'IA](@guide:safety) détaille ces réflexes.
 
-**Quand ce conseil ne s'applique PAS.** Pour une question ponctuelle et sans enjeu, une phrase simple suffit. Pour des chaînes automatisées, ajoute sortie structurée et évaluation. Les modèles de raisonnement ont parfois besoin de moins de guidage pas à pas : consulte le guide actuel de ton éditeur. Nous n'avons pas mesuré ces réflexes nous-mêmes ; ils viennent des guides des éditeurs et de la pratique, et le prompt d'exemple ci-dessus est illustratif.
+**Quand ce conseil ne s'applique pas :** pour une question ponctuelle et sans enjeu, une phrase simple suffit. Pour des chaînes automatisées, ajoute sortie structurée et évaluation. Les modèles de raisonnement ont parfois besoin de moins de guidage pas à pas : consulte le guide actuel de ton éditeur. Nous n'avons pas mesuré ces réflexes nous-mêmes ; ils viennent des guides des éditeurs et de la pratique, et le prompt d'exemple ci-dessus est illustratif.
 
 ## À retenir
 
@@ -158,7 +158,9 @@ Cela aide mais ne te met pas à l'abri. Si le texte collé vient d'une page web 
 
 Télécharge ci-dessous la [fiche gratuite avec le gabarit de prompt et le diagnostic](@res:prompts) pour garder ces réflexes à portée de main. Pour enchaîner des outils gratuits autour de tes prompts, vois notre [workflow gratuit](@guide:free-workflow).
 
-**Sources (vérifiées le 2026-12-02)**
+## Sources
+
+Dernière vérification : 2026-12-02.
 
 - [Anthropic : Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 - [OpenAI : Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)
