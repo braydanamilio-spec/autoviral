@@ -24,6 +24,19 @@ tmp = tempfile.mkdtemp(); dash = os.path.join(tmp, "dashboard"); shutil.copytree
 today = {"sys": L("pipeline/data/metrics/system.json"), "gr": L("pipeline/data/metrics/growth.json"), "web": L("pipeline/data/metrics/web.json"), "content": L("pipeline/data/metrics/content.json"),
          "seo": {"status": "completed", "conclusion": "success", "updated_at": iso(2)}, "probes": [{"path": "/", "http": 200, "ms": 84}, {"path": "/vi/", "http": 200, "ms": 77}, {"path": "/sitemap.xml", "http": 200, "ms": 90}, {"path": "/robots.txt", "http": 200, "ms": 60}]}
 open(os.path.join(dash, "config.js"), "w").write("window.__DEV=true;window.__DEV_FLOW=%s;window.__DEV_TODAY=%s;" % (json.dumps(data), json.dumps(today)))
+AUDIT = """(function(){var o=[],seen={};
+ function rgba(c){var m=c.match(/rgba?\\(([^)]+)\\)/);if(!m)return null;var a=m[1].split(/[ ,\\/]+/).filter(Boolean).map(parseFloat);return [a[0],a[1],a[2],a.length>3?a[3]:1]}
+ function lum(c){var f=c.slice(0,3).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*f[0]+.7152*f[1]+.0722*f[2]}
+ function bg(e){while(e){var c=rgba(getComputedStyle(e).backgroundColor);if(c&&c[3]>=.95)return c;e=e.parentElement}return rgba(getComputedStyle(document.body).backgroundColor)||[0,0,0,1]}
+ var v=document.getElementById('view');if(!v)return ['no #view'];
+ var w=document.createTreeWalker(v,NodeFilter.SHOW_TEXT);var n;
+ while(n=w.nextNode()){if(!n.nodeValue.trim())continue;var e=n.parentElement;if(!e||e.closest('[hidden]'))continue;var r=e.getBoundingClientRect();if(!r.width||!r.height)continue;var cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')continue;
+  var fg=rgba(cs.color),b=bg(e);if(!fg||!b)continue;var op=parseFloat(cs.opacity)||1;var a=fg[3]*op;var f=[0,1,2].map(function(i){return fg[i]*a+b[i]*(1-a)});var L1=lum(f),L2=lum(b),cr=(Math.max(L1,L2)+.05)/(Math.min(L1,L2)+.05);
+  var sz=parseFloat(cs.fontSize),big=sz>=24||(sz>=18.66&&+cs.fontWeight>=700);if(cr<(big?3:4.5)){var k=e.tagName+'.'+(e.className||'')+' '+cr.toFixed(1);if(!seen[k]){seen[k]=1;o.push('contrast '+cr.toFixed(1)+' '+e.tagName.toLowerCase()+'.'+String(e.className).slice(0,24)+' "'+n.nodeValue.trim().slice(0,22)+'"')}}}
+ if(window.innerWidth<800)v.querySelectorAll('button,a[href],input,select,[role=button],[role=tab]').forEach(function(e){var r=e.getBoundingClientRect();if(r.width&&r.height&&(r.height<40||r.width<40)&&!e.closest('[hidden]')){var k='tap '+e.tagName+(e.className||'');if(!seen[k]){seen[k]=1;o.push('tap '+Math.round(r.width)+'x'+Math.round(r.height)+' '+e.tagName.toLowerCase()+'.'+String(e.className).slice(0,24)+' "'+(e.textContent||e.getAttribute('aria-label')||'').trim().slice(0,18)+'"')}}});
+ var em=v.querySelectorAll('.empty').length;if(em)o.push('empty-states '+em);
+ v.querySelectorAll('*').forEach(function(e){if(e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).overflowX==='visible'&&e.clientWidth>0&&!e.closest('.fl-scroll,table,pre,code')){var k='ovf'+e.tagName+e.className;if(!seen[k]){seen[k]=1;o.push('overflow '+e.tagName.toLowerCase()+'.'+String(e.className).slice(0,24)+' '+e.scrollWidth+'>'+e.clientWidth)}}});
+ return o.slice(0,14)})()"""
 A11Y = """(function(){var o=[],nm=function(e){return (e.getAttribute('aria-label')||e.getAttribute('title')||e.textContent||'').trim()};
  document.querySelectorAll('#view button,#view a[href],#view input,#view select').forEach(function(e){if(e.type==='hidden')return;if(!nm(e)&&!(e.labels&&e.labels.length)&&!e.getAttribute('aria-labelledby'))o.push('no name: '+e.outerHTML.slice(0,80))});
  document.querySelectorAll('#view img:not([alt])').forEach(function(e){o.push('img without alt')});
@@ -35,7 +48,7 @@ H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=dash)
 H.log_message = lambda *a, **k: None
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H); threading.Thread(target=srv.serve_forever, daemon=True).start()
 base = "http://127.0.0.1:%d/index.html?demo=1" % srv.server_address[1]
-os.makedirs(OUT, exist_ok=True); bad = []
+os.makedirs(OUT, exist_ok=True); bad = []; audit = []
 def run():
   with sync_playwright() as pw:
       br = pw.chromium.launch()
@@ -60,10 +73,32 @@ def run():
               for a in pg.evaluate(A11Y): bad.append("%s: a11y %s" % (tag, a))
               if errs: bad.append("%s: console errors %s" % (tag, errs[:3]))
               pg.screenshot(path=os.path.join(OUT, "%s-%s-%s.png" % (pgn, name, lang)), full_page=True); ctx.close()
+      # ---- audit: every main page x 375/768/1280 x light/dark; findings go into ONE annotation (warning) + audit.txt, shots to $OUT/audit
+      os.makedirs(os.path.join(OUT, "audit"), exist_ok=True)
+      for pgn in ("today", "growth", "flow", "calendar", "review", "users", "settings", "overview"):
+          for vw, vh in ((375, 812), (768, 1024), (1280, 800)):
+              for theme in ("light", "dark"):
+                  for lang in (("vi", "en") if pgn in ("today", "growth") else ("vi",)):
+                      tag = "%s-%d-%s-%s" % (pgn, vw, theme, lang)
+                      try:
+                          ctx = br.new_context(viewport={"width": vw, "height": vh}); pg = ctx.new_page(); errs = []
+                          pg.on("pageerror", lambda e: errs.append(str(e)))
+                          pg.add_init_script("localStorage.setItem('av2lang','%s');localStorage.setItem('theme','%s')" % (lang, theme))
+                          pg.goto(base + "#" + pgn)
+                          pg.evaluate("new Promise(function(ok,no){var s=document.createElement('script');s.src='js/app/main.js';s.onload=ok;s.onerror=no;document.body.appendChild(s)})"); pg.evaluate("document.getElementById('gate').style.display='none';document.body.classList.add('authed')")
+                          pg.wait_for_function("document.getElementById('view')&&document.getElementById('view').innerText.length>40", timeout=15000); pg.wait_for_timeout(700)
+                          for f in pg.evaluate(AUDIT): audit.append("%s: %s" % (tag, f))
+                          ov = pg.evaluate("document.documentElement.scrollWidth-window.innerWidth")
+                          if ov > 1: audit.append("%s: PAGE OVERFLOW %dpx" % (tag, ov))
+                          for e in errs[:2]: audit.append("%s: JS error %s" % (tag, e[:120]))
+                          pg.screenshot(path=os.path.join(OUT, "audit", tag + ".png"), full_page=True); ctx.close()
+                      except Exception as e: audit.append("%s: render failed %r" % (tag, str(e)[:120]))
       br.close()
 try: run()
 except Exception as e: bad.append("exception: %r" % (e,))
 srv.shutdown(); shutil.rmtree(tmp, ignore_errors=True)
+open(os.path.join(OUT, "audit.txt"), "w").write("\n".join(audit))
+if audit: print("::warning title=admin-audit (%d)::" % len(audit) + "%0A".join(a.replace("\n", " ")[:160] for a in audit)[:12000])
 if bad:
     for b in bad: print("::error title=admin-shots::" + b.replace("\n", " ")[:900])   # annotations are readable without a log download
     sys.exit(1)
