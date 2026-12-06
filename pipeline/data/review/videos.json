@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T14:27:03Z",
+ "updated": "2026-12-06T14:27:37Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1273,6 +1273,29 @@
     ]
    },
    "updated": "2026-12-06T14:21:49Z"
+  },
+  {
+   "id": "context-windows.en.v3",
+   "slug": "context-windows",
+   "lang": "en.v3",
+   "kind": "short",
+   "title": "Why your AI chat gets worse the longer it runs",
+   "stage": "draft_silent",
+   "script_sha": "24fbebe1b25be17a",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 47660953961,
+    "since": "2026-12-06T14:27:37Z",
+    "sig": "2d6108ddf4aeeda4",
+    "script_sha": "24fbebe1b25be17a",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-06T14:27:37Z"
+    ]
+   },
+   "updated": "2026-12-06T14:27:37Z"
   }
  ]
 }
