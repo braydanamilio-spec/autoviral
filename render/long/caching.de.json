@@ -311,14 +311,16 @@
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
     },
     {
-     "v": "quote",
+     "v": "meter",
      "say": "31.500 statt 200.000, das spart rund 84 Prozent beim festen Anfang. Neue Frage und Antwort werden normal berechnet.",
-     "tag": "ERSPARNIS ≈ 84 %",
-     "text": "84% · Gilt nur für den gecachten Anfang",
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "label": "ERSPARNIS ≈ 84 %",
+     "pct": 84,
+     "color": "green",
+     "caption": "Gilt nur für den gecachten Anfang",
      "beats": [
       "Neue"
-     ]
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
     },
     {
      "v": "stat",

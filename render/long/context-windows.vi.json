@@ -1,9 +1,5 @@
 {
- "outro": {
-  "takeaway": "Chat càng dài càng dễ quên: cửa sổ có hạn.",
-  "action": "Mở chat mới, dán tóm tắt vào đầu.",
-  "next": "AI agent chạy thế nào?"
- },
+ "outro": {"takeaway": "Chat càng dài càng dễ quên: cửa sổ có hạn.", "action": "Mở chat mới, dán tóm tắt vào đầu.", "next": "AI agent chạy thế nào?"},
  "lang": "vi",
  "tts": "auto",
  "series": "AI TỪNG BƯỚC",
@@ -30,19 +26,11 @@
      "tag": "VÌ SAO AI QUÊN KHI CHAT DÀI"
     },
     {
-     "v": "flow",
+     "v": "quote",
      "say": "Mình đi từ cửa sổ ngữ cảnh, đến token, rồi mẹo dùng.",
-     "title": "LỘ TRÌNH",
-     "nodes": [
-      "Cửa sổ",
-      "Token",
-      "Bên trong mô hình",
-      "Mẹo thực tế"
-     ],
-     "beats": [
-      "token",
-      "mẹo"
-     ]
+     "tag": "LỘ TRÌNH",
+     "text": "Cửa sổ → Token → Bên trong mô hình → Mẹo thực tế",
+     "beats": ["token", "mẹo"]
     }
    ]
   },
@@ -171,24 +159,17 @@
      "value": "≈ 600–800 từ",
      "label": "tương đương khoảng 1.000 token tiếng Anh (theo Gemini)",
      "src": "https://ai.google.dev/gemini-api/docs/tokens",
-     "beats": [
-      "Vậy"
-     ]
+     "beats": ["Vậy"]
     },
     {
-     "v": "flow",
+     "v": "stat",
      "say": "Hãy tính thử. Giả sử cửa sổ là hai trăm nghìn token. Bạn dán một tài liệu 50000 token, và đã chat được 30000 token. Còn lại 120000 token cho câu trả lời và mọi thứ sắp tới. Đây là phép tính bạn nên làm trước khi dán.",
-     "title": "VÍ DỤ TÍNH: CÒN LẠI BAO NHIÊU TOKEN CHO CÂU TRẢ LỜI",
-     "nodes": [
-      "200K",
-      "− 50K",
-      "− 30K",
-      "= 120K"
-     ],
+     "value": "200K − 50K − 30K = 120K",
+     "label": "Ví dụ tính: còn lại bao nhiêu token cho câu trả lời",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
      "beats": [
       "tính"
-     ],
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+     ]
     },
     {
      "v": "points",
@@ -232,11 +213,12 @@
      ]
     },
     {
-     "v": "stat",
+     "v": "meter",
      "say": "Và cửa sổ là dùng chung. Câu hỏi, tệp, lịch sử và câu trả lời đang viết đều tính vào cùng một tổng. Một câu trả lời rất dài sẽ để lại ít chỗ cho mọi thứ còn lại.",
-     "title": "MỘT NGÂN SÁCH CHUNG",
-     "value": "70%",
-     "label": "Đầu vào + lịch sử + đầu ra = cửa sổ",
+     "label": "MỘT NGÂN SÁCH CHUNG",
+     "pct": 70,
+     "color": "cyan",
+     "caption": "Đầu vào + lịch sử + đầu ra = cửa sổ",
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
      "beats": [
       "vào"
@@ -299,11 +281,12 @@
      ]
     },
     {
-     "v": "stat",
+     "v": "meter",
      "say": "Bộ đệm cũng có giá. Để khỏi tính lại quá khứ, mô hình lưu giá trị trung gian cho từng token. Bộ nhớ đó tăng theo độ dài cuộc trò chuyện và phải nằm trên card đồ họa.",
-     "title": "BỘ ĐỆM KEY-VALUE",
-     "value": "55%",
-     "label": "Nhiều token hơn nghĩa là nhiều bộ nhớ hơn cho mỗi người dùng",
+     "label": "BỘ ĐỆM KEY-VALUE",
+     "pct": 55,
+     "color": "yellow",
+     "caption": "Nhiều token hơn nghĩa là nhiều bộ nhớ hơn cho mỗi người dùng",
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
      "beats": [
       "token"
@@ -449,10 +432,10 @@
    "title": "Cách làm việc cùng nó",
    "scenes": [
     {
-     "v": "flow",
+     "v": "points",
      "say": "Thứ nhất, hãy mở chat mới cho mỗi việc mới. Một cuốn sổ sạch tốt hơn một cuốn sổ chen chúc, và không gì từ chủ đề cũ can thiệp được.",
      "title": "MẸO 1 · GIỮ TẬP TRUNG",
-     "nodes": [
+     "items": [
       "Mỗi chat một việc",
       "Đổi chủ đề thì mở chat mới",
       "Đừng dán thứ không cần"
@@ -579,10 +562,7 @@
      "say": "Vậy vì sao nó quên? Vì mọi thứ phải chen trong một cửa sổ có hạn, gửi lại mỗi lượt. Việc làm ngay: mở chat mới, dán tóm tắt ý chính vào đầu. Tập sau, mình xem AI agent chạy thế nào, nơi cửa sổ đầy lên còn nhanh hơn. Đăng ký kênh để không lỡ.",
      "value": "4 QUY TẮC",
      "label": "Chat ngắn · Tóm tắt · Hai đầu · Chỉ gửi thứ cần",
-     "beats": [
-      "Việc làm ngay",
-      "Tập sau"
-     ],
+     "beats": ["Việc làm ngay", "Tập sau"],
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
     }
    ]

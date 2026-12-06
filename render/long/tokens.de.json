@@ -361,10 +361,12 @@
      ]
     },
     {
-     "v": "quote",
+     "v": "meter",
      "say": "Schau genau hin: Die Ausgabe hat nur ein Viertel der Tokens, macht aber 56 Prozent der Rechnung aus. Wer sparen will, kürzt zuerst ausschweifende Antworten.",
-     "tag": "ANTEIL DER AUSGABE",
-     "text": "Ein Viertel der Tokens, 56 % der Kosten",
+     "label": "ANTEIL DER AUSGABE",
+     "pct": 56,
+     "color": "red",
+     "caption": "Ein Viertel der Tokens, 56 % der Kosten",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
       "Wer sparen"
@@ -471,8 +473,8 @@
     {
      "v": "stat",
      "say": "Ein Richtwert zum Schätzen: Laut Anthropic hat eine durchschnittliche Webseite mit 10 KB etwa 2500 Tokens. Ein Forschungs-PDF mit 500 KB kann rund 125.000 Tokens haben.",
-     "value": "2500 Tokens",
-     "label": "10 KB: Durchschnittliche Webseite laut Anthropic",
+     "value": "10 KB ≈ 2500 Tokens",
+     "label": "Durchschnittliche Webseite laut Anthropic",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
       "Forschungs-PDF"
@@ -568,8 +570,8 @@
     {
      "v": "stat",
      "say": "Zurück zum Chatbot. Angenommen, 1500 der 2000 Eingabe-Tokens sind feste Anweisungen aus dem Cache, zu einem Zwanzigstel des Preises. Dann sinkt die Eingabe von 4 auf etwa 1 Dollar 15 pro Tag, Schreibkosten nicht mitgerechnet.",
-     "value": "4 → 1,15",
-     "label": "USD/Tag · Annahme: 1500 von 2000 aus Cache, Faktor 0,05",
+     "value": "4 → ≈ 1,15 USD/Tag",
+     "label": "Annahme: 1500 von 2000 aus Cache, Faktor 0,05",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
       "Dann sinkt"
