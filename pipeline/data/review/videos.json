@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T07:44:00Z",
+ "updated": "2026-12-06T07:45:11Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -877,7 +877,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-06T07:18:39Z"
+   "updated": "2026-12-06T07:18:39Z",
+   "qc": {
+    "draft": {
+     "total": 64.0,
+     "visual": 23.64,
+     "pacing": 8.0,
+     "run_id": "47622211326",
+     "updated": "2026-12-06T07:45:11Z"
+    }
+   }
   },
   {
    "id": "tokens.fr",
