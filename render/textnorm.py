@@ -11,7 +11,7 @@ VERSION goes into the audio hash cache: change a rule -> bump VERSION -> pages a
 """
 import re
 
-VERSION = "tn1"
+VERSION = "tn2"
 LANGS = ("en", "vi", "pt", "es", "fr", "de", "it", "id")
 
 
@@ -315,16 +315,20 @@ def _say_num(tok, lang, frac_sep=None):
 NUMTOK = r"\d{1,3}(?:[.,   ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?"
 
 
+SAYDOT = {"ru": ("точка", "собака"), "tr": ("nokta", "et"), "ar": ("نقطة", "آت"), "hi": ("डॉट", "एट"), "ja": ("ドット", "アット"),
+          "ko": ("닷", "골뱅이"), "th": ("ดอท", "แอท"), "zh": ("点", "艾特")}   # the other languages: only URLs / e-mails / acronyms (their engines read digits and % natively)
+
+
 def _urls(t, lang):
-    w = W[lang]
+    w = W[lang] if lang in W else {"dot": SAYDOT.get(lang, ("dot", "at"))[0], "at": SAYDOT.get(lang, ("dot", "at"))[1]}
     def dom(m):
         host = re.sub(r"^www\.", "", m.group(1).lower())
         return (" " + w["dot"] + " ").join(host.split("."))
-    t = re.sub(r"https?://([A-Za-z0-9.-]+\.[A-Za-z]{2,})(?:[/?#][^\s)\]]*)?", dom, t)
+    t = re.sub(r"https?://([A-Za-z0-9.-]+\.[A-Za-z]{2,})(?:[/?#][^\s)\]\u0080-\uffff]*)?", dom, t)
     def mail(m):
         return m.group(1) + " " + w["at"] + " " + (" " + w["dot"] + " ").join(m.group(2).lower().split("."))
     t = re.sub(r"\b([\w.+-]+)@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)\b", mail, t)
-    t = re.sub(r"\b(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|io|ai|dev|app|vn|br|de|fr|co|info|edu|gov))\b(?:/[^\s)\]]*)?", lambda m: (" " + w["dot"] + " ").join(m.group(1).split(".")), t)
+    t = re.sub(r"\b(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|io|ai|dev|app|vn|br|de|fr|co|info|edu|gov))\b(?:/[^\s)\]\u0080-\uffff]*)?", lambda m: (" " + w["dot"] + " ").join(m.group(1).split(".")), t)
     return t
 
 
@@ -406,10 +410,10 @@ def normalize(text, lang="en"):
         t = t.replace("&", {"en": " and ", "vi": " và ", "pt": " e ", "es": " y ", "fr": " et ", "de": " und ", "it": " e ", "id": " dan "}[lang])
         t = re.sub(r"\s*[→⇒]\s*", {"en": " to ", "vi": " thành ", "pt": " para ", "es": " a ", "fr": " vers ", "de": " zu ", "it": " a ", "id": " ke "}[lang], t)
     else:
-        t = _urls(t, "en")
+        t = _urls(t, lang)
         t = re.sub(r"\b([vV])?(\d+(?:\.\d+){2,})\b", lambda m: m.group(0), t)
     # acronyms: spell the ones engines tend to read as a word
-    t = re.sub(r"\b(%s)\b" % "|".join(SPELL), lambda m: " ".join(m.group(1)), t)
+    t = re.sub(r"(?<![A-Za-z0-9])(%s)(?![A-Za-z0-9])" % "|".join(SPELL), lambda m: " ".join(m.group(1)), t)
     return re.sub(r"[ \t]{2,}", " ", t).strip()
 
 

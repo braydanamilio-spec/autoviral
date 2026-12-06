@@ -50,6 +50,12 @@ for i in range(3000):
         try: T.normalize(t, lang)
         except Exception as e: fails.append("crash %s %r: %r" % (lang, t, e)); break
 eq(T.normalize("a  b", "en"), "a b", "spaces")
+for lang, t, want in (("ru", "Цена 12,5% на https://openai.com/api в 2026 году", "openai точка com в 2026 году"), ("tr", "API için foo@bar.com", "A P I için foo et bar nokta com"),
+                      ("ja", "APIはhttps://x.dev/aを参照", "A P Iはx ドット devを参照"), ("ko", "문서 example.co 와 API", "문서 example 닷 co 와 A P I"),
+                      ("ar", "السعر 1,200 على example.org", "السعر 1,200 على example نقطة org"), ("hi", "कीमत 500 है example.com पर", "कीमत 500 है example डॉट com पर"),
+                      ("th", "ราคา 1,500 บาท example.io", "ราคา 1,500 บาท example ดอท io")):
+    n += 1
+    if want not in T.normalize(t, lang): fails.append("other-lang %s: %r -> %r" % (lang, t, T.normalize(t, lang)))
 if fails:
     print("FAIL check_textnorm (%d of %d):\n" % (len(fails), n) + "\n".join(fails[:20])); sys.exit(1)
 print("check_textnorm: ok (%d checks)" % n)
