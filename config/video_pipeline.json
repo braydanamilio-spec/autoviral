@@ -2,7 +2,16 @@
  "_note": "scripts/video_pipeline.py (workflow video-pipeline). Renders and stores to Drive only; publishing has its own switches (config/publish_schedule.json, config/auto_publish.json), which stay untouched. heard = voices the owner has listened to and chosen (docs/VOICE-LAB.md). approved_by_gate = NOBODY has listened: on 2026-12-06 the owner delegated these voices (relayed answer to the coordinating session) and the decision was to accept them only through the automatic gates (ASR CER, QC POST >= 92, no critical). Never describe them as heard or reviewed by a person.",
  "enabled": true,
  "topics": [
-  "context-windows"
+  "tokens",
+  "context-windows",
+  "caching",
+  "agents",
+  "rag",
+  "hallucination",
+  "mcp",
+  "prompt-injection",
+  "prompt-writing",
+  "voice-clone-scams"
  ],
  "all_topics_after": true,
  "languages": [
@@ -59,9 +68,19 @@
  "shorts": {
   "enabled": true,
   "topics": [
-   "agents"
+   "tokens",
+   "context-windows",
+   "caching",
+   "agents",
+   "rag",
+   "hallucination",
+   "mcp",
+   "prompt-injection",
+   "prompt-writing",
+   "voice-clone-scams"
   ],
   "all_topics_after": true,
   "_note": "render/<slug>.<lang>.v3.json via render.yml, free voice, no silent draft, POST QC --short >= 92 decides; stored to Drive like the long videos"
- }
+ },
+ "_topics": "Order = docs/TOPIC-SCHEDULE-30D.md days 1-10; a new batch's slugs are picked up by all_topics_after (alphabetical, after these): append them here to fix the order."
 }
