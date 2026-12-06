@@ -68,22 +68,47 @@
  ],
  "chapters": [
   {
-   "title": "Intro",
+   "title": "Why your AI bill depends on language",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Why can one idea cost 15 times more tokens? A 2023 study found gaps that big between some languages. By the end, you'll know how to measure what your own text costs.",
+     "say": "Why does one idea cost fifteen times more tokens? Your AI bill pays for it.",
      "lines": [
       "TOKENS",
       "AND YOUR AI BILL"
      ],
      "tag": "WHY SOME LANGUAGES COST MORE",
-     "src": "https://arxiv.org/abs/2305.15425"
+     "src": "https://arxiv.org/abs/2305.15425",
+     "hook": {
+      "from": 1,
+      "to": 15,
+      "from_label": "TOKENS IN ENGLISH",
+      "to_label": "SAME IDEA, OTHER LANGUAGE"
+     },
+     "beats": [
+      "fifteen times",
+      "AI bill"
+     ]
     },
     {
+     "id": "s01b",
+     "v": "quote",
+     "say": "A study from two thousand twenty-three measured it: the same text, in many languages, gave very different token counts.",
+     "tag": "A 2023 STUDY",
+     "text": "Same text, many languages: up to 15× the tokens",
+     "src": "https://arxiv.org/abs/2305.15425",
+     "beats": [
+      "study",
+      "same text",
+      "languages"
+     ]
+    },
+    {
+     "id": "s02",
      "v": "flow",
-     "say": "We'll see how text is cut, priced, and trimmed.",
+     "say": "Five stops today: how text is cut, why languages differ, money, counting, and trimming.",
      "title": "THE ROUTE",
      "nodes": [
       "Cut",
@@ -93,38 +118,85 @@
       "Trim"
      ],
      "beats": [
-      "priced",
-      "trimmed"
+      "cut",
+      "languages",
+      "money",
+      "trimming"
      ]
     }
    ]
   },
   {
-   "title": "How are tokens cut?",
+   "title": "How text gets cut into tokens",
    "scenes": [
     {
+     "id": "s03",
      "v": "quote",
-     "say": "A quick refresher. A model doesn't read letters, it reads tokens, small pieces of text. The context window is measured in tokens, and so is your bill. Today we look closely at the scissors that cut them.",
+     "say": "A model reads tokens, not letters. Tokens are small pieces of text.",
      "tag": "QUICK REFRESHER",
-     "text": "Tokens are pieces of text. Window and bill are both measured in them.",
+     "text": "A model reads tokens, not letters: small pieces of text.",
+     "beats": [
+      "tokens",
+      "letters",
+      "pieces of text"
+     ],
+     "src": "https://aistudio.google.com/docs/tokens"
+    },
+    {
+     "id": "s03b",
+     "v": "compare",
+     "say": "Two things are measured in tokens: the context window a model can hold, and your bill.",
+     "title": "TWO THINGS COUNTED IN TOKENS",
+     "left": {
+      "title": "Context window",
+      "items": [
+       "What the model can hold",
+       "Measured in tokens"
+      ]
+     },
+     "right": {
+      "title": "Your bill",
+      "items": [
+       "Priced per token",
+       "Input and output"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
       "context window",
-      "Today"
+      "bill"
      ]
     },
     {
+     "id": "s04",
      "v": "stat",
-     "say": "Google's Gemini docs say one token is about 4 characters, and 100 tokens is roughly 60 to 80 English words. That's English. In other languages the numbers can be very different, and you'll see why.",
-     "value": "1 token ≈ 4 characters",
-     "label": "Gemini: 100 tokens ≈ 60–80 English words",
+     "say": "Google gives a handy yardstick: one token is about four characters of text.",
+     "value": "≈ 4 chars",
+     "label": "Gemini docs: one token is about four characters",
      "src": "https://aistudio.google.com/docs/tokens",
      "beats": [
-      "100 tokens"
+      "one token",
+      "four characters"
      ]
     },
     {
+     "id": "s04b",
+     "v": "quote",
+     "say": "A hundred tokens is sixty to eighty English words. Other languages differ.",
+     "tag": "GOOGLE'S YARDSTICK",
+     "text": "100 tokens ≈ 60–80 English words. Other languages differ.",
+     "src": "https://aistudio.google.com/docs/tokens",
+     "beats": [
+      "hundred tokens",
+      "English words",
+      "Other languages"
+     ]
+    },
+    {
+     "id": "s05",
      "v": "flow",
-     "say": "Many tokenizers build on BPE, byte pair encoding. In 2015, a machine translation paper used it to handle rare words. The idea: start from characters, count which pairs appear together, merge them into a new piece, and repeat.",
+     "say": "Byte pair encoding, or BPE, dates from two thousand fifteen. Start from characters, count pairs, merge, repeat.",
      "title": "BPE: MERGE FREQUENT PAIRS",
      "nodes": [
       "Start from characters",
@@ -135,14 +207,16 @@
      "caption": "Common words stay compact, rare words break apart",
      "src": "https://arxiv.org/abs/1508.07909",
      "beats": [
+      "characters",
       "count",
       "merge",
       "repeat"
      ]
     },
     {
+     "id": "s06",
      "v": "compare",
-     "say": "The result: common words usually fit in one token. Rare words, names and product codes break into several. The tokenizer doesn't understand meaning. It only remembers statistics from the data used to build it.",
+     "say": "Common words fit in one token. Rare words, names and codes break into several pieces.",
      "title": "COMMON vs RARE WORDS",
      "left": {
       "title": "Common words",
@@ -161,12 +235,25 @@
      "bad_left": false,
      "src": "https://arxiv.org/abs/1508.07909",
      "beats": [
+      "one token",
       "Rare words",
-      "break",
-      "statistics"
+      "pieces"
      ]
     },
     {
+     "id": "s06b",
+     "v": "quote",
+     "say": "A tokenizer does not understand words. It only knows statistics: frequent pieces stay whole.",
+     "tag": "NO MEANING, ONLY COUNTS",
+     "text": "Only statistics: frequent pieces stay whole, rare ones split.",
+     "src": "https://arxiv.org/abs/1508.07909",
+     "beats": [
+      "statistics",
+      "frequent pieces stay whole"
+     ]
+    },
+    {
+     "id": "s07",
      "v": "points",
      "title": "EACH PROVIDER CUTS DIFFERENTLY",
      "items": [
@@ -175,21 +262,37 @@
       "Gemini: Google's tokenizer",
       "Same text, different counts"
      ],
-     "say": "Important: tokenizers differ between providers. The same sentence sent to Claude, GPT or Gemini can give different token counts. So don't carry one provider's count over to another.",
+     "say": "Claude, GPT and Gemini each cut text their own way. The same sentence gives different counts.",
      "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
      "beats": [
+      "Claude",
       "GPT",
       "Gemini",
-      "don't carry"
+      "different counts"
      ]
     },
     {
+     "id": "s07b",
+     "v": "quote",
+     "say": "So never carry a token count from one model over to another. Recount whenever you switch.",
+     "tag": "RULE OF THUMB",
+     "text": "Switched models? Never carry the old count. Recount.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "never carry",
+      "Recount"
+     ]
+    },
+    {
+     "id": "s08",
      "v": "stat",
-     "say": "It even varies inside one company. Anthropic says Claude 4.7 and later models use a newer tokenizer. For the same text, it produces about 30 percent more tokens than earlier models.",
+     "say": "Even one company changes. Claude four point seven and later need about thirty percent more tokens for the same text.",
      "value": "+30% tokens",
      "label": "Claude 4.7 and later: newer tokenizer, more tokens for the same text",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
+      "Claude four point seven",
+      "thirty percent",
       "same text"
      ]
     }
@@ -199,8 +302,9 @@
    "title": "Why some languages cost more",
    "scenes": [
     {
+     "id": "s09",
      "v": "flow",
-     "say": "Reason one is bytes. Many modern tokenizers start from UTF-8 bytes. A plain letter a is just 1 byte. But the Vietnamese letter ệ, with a hat and a dot below, takes 3 bytes.",
+     "say": "In UTF-8, a plain letter a takes one byte. The Vietnamese letter ệ takes three bytes.",
      "title": "ACCENTED LETTERS IN BYTES",
      "nodes": [
       "Letter ệ",
@@ -211,19 +315,35 @@
      "caption": "Plain letter a: only 1 byte",
      "src": "https://datatracker.ietf.org/doc/html/rfc3629",
      "beats": [
-      "plain letter",
+      "letter a",
       "Vietnamese letter",
-      "3 bytes"
+      "three bytes"
      ]
     },
     {
+     "id": "s09b",
+     "v": "stat",
+     "say": "It is in the standard: in UTF-8, a large range of characters, including Korean and Japanese, takes three bytes each.",
+     "value": "3 bytes",
+     "label": "UTF-8 (RFC 3629): U+0800 to U+FFFF, e.g. Korean, Japanese",
+     "src": "https://datatracker.ietf.org/doc/html/rfc3629",
+     "beats": [
+      "UTF-8",
+      "three bytes",
+      "Korean and Japanese"
+     ]
+    },
+    {
+     "id": "s10",
      "v": "terminal",
-     "say": "I measured it in Python. The Vietnamese phrase for artificial intelligence has 16 characters but takes 22 bytes. The English phrase has 23 characters and exactly 23 bytes. Bytes are not tokens, but they are the raw material the tokenizer works on.",
+     "say": "In Python, the Vietnamese phrase for artificial intelligence has sixteen characters but twenty-two bytes.",
      "value": "16 characters → 22 bytes",
      "label": "\"Trí tuệ nhân tạo\" encoded as UTF-8 (measured in Python)",
      "src": "https://datatracker.ietf.org/doc/html/rfc3629",
      "beats": [
-      "English phrase"
+      "Vietnamese phrase",
+      "sixteen characters",
+      "twenty-two bytes"
      ],
      "title": "16 CHARACTERS, 22 BYTES",
      "term": {
@@ -259,8 +379,53 @@
      }
     },
     {
+     "id": "s10b",
      "v": "compare",
-     "say": "Reason two is data. A tokenizer learns its merges from data, and English often dominates that data. Letter pairs from other languages get merged less, so one short word can break into several pieces.",
+     "say": "The English phrase has twenty-three characters and twenty-three bytes. One byte per letter.",
+     "title": "SAME MEANING, DIFFERENT BYTES",
+     "left": {
+      "title": "Trí tuệ nhân tạo",
+      "items": [
+       "16 characters",
+       "22 bytes"
+      ]
+     },
+     "right": {
+      "title": "artificial intelligence",
+      "items": [
+       "23 characters",
+       "23 bytes"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://datatracker.ietf.org/doc/html/rfc3629",
+     "beats": [
+      "English phrase",
+      "twenty-three characters",
+      "twenty-three bytes"
+     ]
+    },
+    {
+     "id": "s11",
+     "v": "flow",
+     "say": "Tokenizers learn their merges from training data, and English dominates that data.",
+     "title": "WHERE MERGES COME FROM",
+     "nodes": [
+      "Training data",
+      "Mostly English",
+      "Its pairs merged most"
+     ],
+     "src": "https://arxiv.org/abs/2305.15425",
+     "beats": [
+      "merges",
+      "training data",
+      "English dominates"
+     ]
+    },
+    {
+     "id": "s11b",
+     "v": "compare",
+     "say": "Other languages get fewer merges, so even short words break into pieces.",
      "title": "WHY SOME LANGUAGES COST MORE",
      "left": {
       "title": "English",
@@ -281,24 +446,41 @@
      "bad_left": false,
      "src": "https://arxiv.org/abs/2305.15425",
      "beats": [
-      "dominates",
-      "merged less",
-      "break into"
+      "fewer merges",
+      "short words",
+      "break into pieces"
      ]
     },
     {
+     "id": "s12",
      "v": "stat",
-     "say": "The 2023 study from the intro translated the same text into many languages. Token length differed by up to 15 times in some cases. So for the same content, some people pay more and fit less into the window.",
+     "say": "A two thousand twenty-three study translated the same text into many languages. Token length differed by up to fifteen times.",
      "value": "Up to 15×",
      "label": "Token length gap between languages for the same content, in some cases",
      "src": "https://arxiv.org/abs/2305.15425",
      "beats": [
-      "So for"
+      "same text",
+      "many languages",
+      "fifteen times"
      ]
     },
     {
+     "id": "s12b",
+     "v": "quote",
+     "say": "For you, that means the same request can cost several times more, just because of its language.",
+     "tag": "WHAT IT MEANS FOR YOU",
+     "text": "Same request, other language, several times the bill.",
+     "src": "https://arxiv.org/abs/2305.15425",
+     "beats": [
+      "same request",
+      "several times more",
+      "language"
+     ]
+    },
+    {
+     "id": "s13",
      "v": "points",
-     "say": "So if you work beyond English, don't rely on the English ratio. Measure your own text. Normalize Unicode to the composed form, NFC, because split apart, that ệ becomes 3 characters and 5 bytes. And you can test long system instructions in English, then check quality again.",
+     "say": "Four rules beyond English. Measure real text. Normalize to NFC. Drop the English ratio. Test English instructions, then recheck quality.",
      "title": "BEYOND ENGLISH, DO THIS",
      "items": [
       "Measure real text",
@@ -308,9 +490,28 @@
      ],
      "src": "https://unicode.org/reports/tr15/",
      "beats": [
-      "Normalize",
-      "split apart",
-      "test long"
+      "Measure real text",
+      "Normalize to NFC",
+      "English ratio",
+      "Test English instructions"
+     ]
+    },
+    {
+     "id": "s13b",
+     "v": "flow",
+     "say": "Why NFC? It stores a letter with its accent as one character. NFD splits them into separate pieces.",
+     "title": "NFC vs NFD",
+     "nodes": [
+      "Letter + accent",
+      "NFC: one character",
+      "NFD: separate pieces"
+     ],
+     "src": "https://unicode.org/reports/tr15/",
+     "beats": [
+      "NFC",
+      "one character",
+      "NFD",
+      "separate pieces"
      ]
     }
    ]
@@ -319,8 +520,9 @@
    "title": "Deep dive: tokens into money",
    "scenes": [
     {
+     "id": "s14",
      "v": "compare",
-     "say": "Now the deep part: how tokens turn into money. Input and output have separate prices. On Claude Sonnet 5.5, input is 2 dollars per million tokens, and output is 10 dollars. Output costs 5 times more.",
+     "say": "Input and output are priced separately. On Sonnet five point five: two dollars per million in, ten dollars out.",
      "title": "INPUT vs OUTPUT",
      "left": {
       "title": "Input tokens",
@@ -339,57 +541,125 @@
      "bad_left": false,
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
-      "input is",
-      "output is",
-      "5 times"
+      "Input and output",
+      "two dollars",
+      "ten dollars"
      ]
     },
     {
-     "v": "stat",
-     "say": "Let's price a small chatbot. Assume 1000 questions a day, each with 2000 input tokens and 500 output tokens. Input is 2 million tokens, costing 4 dollars. Output is only 500000 tokens, but costs 5 dollars. That's 9 dollars a day.",
-     "value": "$4 + $5 = $9 a day",
-     "label": "Assumed: 1,000 calls/day, 2,000 in + 500 out, Sonnet 5.5 prices",
+     "id": "s14b",
+     "v": "quote",
+     "say": "So every output token costs five times as much as an input token. Answers are the expensive part.",
+     "tag": "SONNET 5.5 PRICE LIST",
+     "text": "Output tokens cost 5× the input price. Answers are the expensive part.",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
-      "Input is"
+      "five times",
+      "output token",
+      "expensive part"
      ]
     },
     {
+     "id": "s15",
+     "v": "flow",
+     "say": "Assume a thousand questions a day, each with two thousand tokens in and five hundred out.",
+     "title": "ASSUMED WORKLOAD",
+     "nodes": [
+      "1,000 questions a day",
+      "2,000 tokens in each",
+      "500 tokens out each"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "thousand questions",
+      "two thousand tokens",
+      "five hundred out"
+     ]
+    },
+    {
+     "id": "s15b",
+     "v": "stat",
+     "say": "Input is two million tokens, four dollars. Output is half a million, five dollars. Nine dollars a day.",
+     "value": "$9 a day",
+     "label": "Assumed workload: $4 input + $5 output at Sonnet 5.5 prices",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "four dollars",
+      "five dollars",
+      "Nine dollars a day"
+     ]
+    },
+    {
+     "id": "s16",
      "v": "quote",
-     "say": "Look closely. Output has 4 times fewer tokens, yet it is 56 percent of the bill. To save money, trim wordy answers first, then the prompt.",
+     "say": "Output has four times fewer tokens, yet it is fifty-six percent of the bill. Trim wordy answers first.",
      "tag": "OUTPUT SHARE OF THE BILL",
      "text": "4× fewer tokens, 56% of the cost",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
-      "trim"
+      "four times fewer",
+      "fifty-six percent",
+      "Trim wordy answers"
      ]
     },
     {
+     "id": "s17",
      "v": "flow",
-     "say": "There are two official discounts. A repeated prompt start can be cached, and reading it back costs a tenth of the input price on most Claude models, less on a few. Work that can wait goes in a batch, 50 percent off input and output.",
-     "title": "TWO DISCOUNT SWITCHES",
+     "say": "First discount: caching. Put the repeated start of your prompt in cache; reading it costs a tenth of input or less.",
+     "title": "DISCOUNT 1: CACHE",
      "nodes": [
       "Repeated prompt start",
-      "Cache read: 0.1× or less",
-      "Work that can wait",
-      "Batch: 50% off"
+      "Cache it once",
+      "Reading: 0.1× or less"
      ],
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
-      "reading",
-      "can wait",
-      "50 percent"
+      "caching",
+      "repeated start",
+      "a tenth"
      ]
     },
     {
-     "v": "quote",
-     "say": "Some tokens you never see. When you enable tools, the API adds a hidden system prompt. On Claude Sonnet 5.5 that is 286 tokens per request, before your own tool descriptions. Thinking tokens are billed as output too.",
-     "tag": "INVISIBLE TOKENS",
-     "text": "Tool definitions and thinking tokens are on the bill too.",
+     "id": "s17b",
+     "v": "stat",
+     "say": "Second discount: batch. Work that can wait for its results gets fifty percent off.",
+     "value": "50% off",
+     "label": "Batch: work that can wait for results, half price",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
-      "When you",
-      "Thinking tokens"
+      "batch",
+      "can wait",
+      "fifty percent off"
+     ]
+    },
+    {
+     "id": "s18",
+     "v": "quote",
+     "say": "Some tokens are invisible. Using tools adds a hidden system prompt of two hundred eighty-six tokens per request.",
+     "tag": "INVISIBLE TOKENS",
+     "text": "Tools add a hidden 286-token system prompt to every request.",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "invisible",
+      "hidden system prompt",
+      "two hundred eighty-six tokens"
+     ]
+    },
+    {
+     "id": "s18b",
+     "v": "points",
+     "say": "Three invisible costs: the tool system prompt, your tool definitions, and thinking tokens, which bill as output.",
+     "title": "3 INVISIBLE COSTS",
+     "items": [
+      "Tool system prompt: 286 tokens",
+      "Your tool definitions",
+      "Thinking tokens, billed as output"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "tool system prompt",
+      "tool definitions",
+      "thinking tokens"
      ]
     }
    ]
@@ -398,8 +668,9 @@
    "title": "How to count tokens properly",
    "scenes": [
     {
+     "id": "s19",
      "v": "terminal",
-     "say": "The safest way is to let the provider count. Anthropic has a token counting API that takes the same kind of input as a real message. It is free, limited only in requests per minute, and the result is an estimate.",
+     "say": "Let the provider count. Anthropic's token counting API is free to use.",
      "title": "COUNT BEFORE YOU SEND",
      "nodes": [
       "Write the prompt",
@@ -410,9 +681,8 @@
      "caption": "Free, and the result is an estimate",
      "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
      "beats": [
-      "token counting",
-      "free",
-      "estimate"
+      "token counting API",
+      "free"
      ],
      "term": {
       "title": "python3 — SDK",
@@ -437,6 +707,19 @@
      }
     },
     {
+     "id": "s19b",
+     "v": "quote",
+     "say": "Two caveats: it is rate limited, and the number it returns is only an estimate.",
+     "tag": "TOKEN COUNTING API",
+     "text": "Free, but rate limited. The result is an estimate.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "rate limited",
+      "estimate"
+     ]
+    },
+    {
+     "id": "s20",
      "v": "points",
      "title": "4 WAYS TO COUNT",
      "items": [
@@ -445,27 +728,76 @@
       "OpenAI: tiktoken library",
       "Usage in each response"
      ],
-     "say": "Each provider has its own tool. Claude has a token counting API. Gemini has a count tokens function in its library. For OpenAI models there is the tiktoken library. And API responses report the real tokens used, so log them.",
+     "say": "Four ways to count. Claude has a counting API, Gemini has count tokens, OpenAI has tiktoken. Responses report real usage.",
      "src": "https://aistudio.google.com/docs/tokens",
      "beats": [
+      "Claude",
       "Gemini",
       "OpenAI",
-      "responses"
+      "real usage"
      ]
     },
     {
+     "id": "s20b",
+     "v": "compare",
+     "say": "Count before sending for an estimate. After sending, the usage in each response shows the real number.",
+     "title": "BEFORE vs AFTER SENDING",
+     "left": {
+      "title": "Before sending",
+      "items": [
+       "Count API",
+       "An estimate"
+      ]
+     },
+     "right": {
+      "title": "After sending",
+      "items": [
+       "Usage in each response",
+       "The real number"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "before sending",
+      "estimate",
+      "usage",
+      "real number"
+     ]
+    },
+    {
+     "id": "s21",
      "v": "stat",
-     "say": "A handy yardstick. Anthropic's docs put an average 10 kilobyte web page at about 2500 tokens. A 500 kilobyte research paper in PDF can reach about 125000 tokens.",
+     "say": "Anthropic's yardstick: an average ten kilobyte web page is about two thousand five hundred tokens.",
      "value": "2,500 tokens",
      "label": "10 kB: An average web page, per Anthropic's docs",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
-      "research paper"
+      "ten kilobyte web page",
+      "two thousand five hundred tokens"
      ]
     },
     {
+     "id": "s21b",
+     "v": "flow",
+     "say": "Scale it up: a five hundred kilobyte research paper can reach a hundred twenty-five thousand tokens.",
+     "title": "SCALE IT UP",
+     "nodes": [
+      "10 kB web page: ≈2,500",
+      "50× the size",
+      "500 kB paper: ≈125,000"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "five hundred kilobyte",
+      "research paper",
+      "hundred twenty-five thousand"
+     ]
+    },
+    {
+     "id": "s22",
      "v": "compare",
-     "say": "So when do you estimate, and when do you count? Dividing characters by 4 is fine for a rough English guess. For other languages, or a new model, count with that model's API. Anthropic says it plainly: don't reuse counts from an older model.",
+     "say": "Characters divided by four is a quick English guess. For other languages or new models, count with the API.",
      "title": "ESTIMATE vs REAL COUNT",
      "left": {
       "title": "Characters ÷ 4",
@@ -484,9 +816,22 @@
      "bad_left": false,
      "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
      "beats": [
-      "Dividing",
+      "divided by four",
       "other languages",
-      "don't reuse"
+      "count with the API"
+     ]
+    },
+    {
+     "id": "s22b",
+     "v": "quote",
+     "say": "Recount whenever something changes: a new model, a new language, or a new prompt template.",
+     "tag": "WHEN TO RECOUNT",
+     "text": "New model, new language, new prompt template: count again.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "new model",
+      "new language",
+      "prompt template"
      ]
     }
    ]
@@ -495,113 +840,201 @@
    "title": "Cutting tokens: five tips and the common traps",
    "scenes": [
     {
+     "id": "s23",
      "v": "points",
-     "say": "Five ways to cut tokens. One, cap answer length, since output costs most. Two, send only the passages you need, where RAG from last episode helps. Three, put the fixed part first so it caches. Four, strip HTML and extra whitespace from web pages. Five, summarize long chat history.",
-     "title": "5 WAYS TO CUT TOKENS",
+     "say": "Five ways to cut tokens. Cap answer length. Send only the passages you need. Put the fixed part first.",
+     "title": "5 WAYS TO CUT (1–3)",
      "items": [
       "Cap answer length",
-      "Send only what's needed",
-      "Fixed part first, cache it",
-      "Strip HTML and extra spaces",
-      "Summarize chat history"
+      "Send only needed passages",
+      "Fixed part first, cache it"
      ],
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
-      "Two,",
-      "Three,",
-      "Four,",
-      "Five,"
+      "Cap answer length",
+      "passages you need",
+      "fixed part first"
      ]
     },
     {
+     "id": "s23b",
      "v": "compare",
-     "say": "But watch out for three traps. Forcing answers too short loses ideas, or cuts them off at the output limit. Using the English ratio for another language wrecks your budget. And squeezing the prompt too hard can delete important instructions.",
-     "title": "TRAPS WHEN CUTTING TOKENS",
+     "say": "Tips four and five: strip HTML and extra spaces, and replace long chat history with a summary.",
+     "title": "TIPS 4–5: TRIM THE INPUT",
+     "left": {
+      "title": "Raw input",
+      "items": [
+       "HTML tags, extra spaces",
+       "Full chat history"
+      ]
+     },
+     "right": {
+      "title": "Trimmed input",
+      "items": [
+       "Plain text only",
+       "A short summary"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "strip HTML",
+      "extra spaces",
+      "summary"
+     ]
+    },
+    {
+     "id": "s24",
+     "v": "points",
+     "say": "Three traps. Answers forced too short lose ideas. The English ratio wrecks other budgets. Squeezed prompts lose instructions.",
+     "title": "3 TRAPS WHEN CUTTING",
+     "items": [
+      "Answers forced too short",
+      "English ratio everywhere",
+      "Instructions squeezed out"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "too short",
+      "English ratio",
+      "Squeezed prompts"
+     ]
+    },
+    {
+     "id": "s24b",
+     "v": "compare",
+     "say": "The fixes: keep a sensible cap, count with the API, and check answer quality after every cut.",
+     "title": "TRAP vs BETTER",
      "left": {
       "title": "Trap",
       "items": [
-       "Answers forced too short",
-       "English ratio everywhere",
-       "Instructions squeezed out"
+       "Too short, ratio guess",
+       "Squeezed prompt"
       ]
      },
      "right": {
       "title": "Better",
       "items": [
-       "A sensible cap",
-       "Count with the API",
+       "Sensible cap, count API",
        "Check quality after cuts"
       ]
      },
      "bad_left": true,
      "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
      "beats": [
-      "English ratio",
-      "squeezing"
+      "sensible cap",
+      "count with the API",
+      "check answer quality"
      ]
     },
     {
+     "id": "s25",
      "v": "quote",
-     "say": "A tip for developers. When you only need data, ask for compact JSON with just the fields you need. No greeting, no repeating the question. A few output tokens saved per call, across thousands of calls, adds up to money.",
+     "say": "Developers: when you need data, ask for compact JSON. No greeting, no echo of the question.",
      "tag": "DEV TIP",
      "text": "Need data? Ask for compact JSON, no greeting, no echo.",
      "beats": [
+      "compact JSON",
       "No greeting",
-      "across"
+      "no echo"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+     "id": "s26",
+     "v": "flow",
+     "say": "Back to our example. Cache fifteen hundred of the two thousand input tokens, read at one twentieth price.",
+     "title": "ASSUMED: CACHE THE FIXED PART",
+     "nodes": [
+      "2,000 input tokens",
+      "1,500 cached",
+      "Read at 0.05× price"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "fifteen hundred",
+      "two thousand input tokens",
+      "one twentieth price"
      ]
     },
     {
+     "id": "s26b",
      "v": "stat",
-     "say": "Back to the chatbot. Assume 1500 of the 2000 input tokens are fixed instructions, read from cache at one twentieth of the price. Input drops from 4 dollars to about 1 dollar 15 a day, before cache write fees. The answers don't change at all.",
+     "say": "Daily input drops from four dollars to one dollar fifteen, for the same questions. Saved tokens add up.",
      "value": "$4 → $1.15",
-     "label": "a day · Assumed: 1,500 of 2,000 input tokens read from cache at 0.05×",
+     "label": "Input per day · assumed workload, cache read at 0.05×",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
-      "Input drops"
+      "four dollars",
+      "one dollar fifteen",
+      "Saved tokens"
      ]
     }
    ]
   },
   {
-   "title": "Recap: tokens are money, measure first then cut",
+   "title": "From now on you measure first, then cut",
    "scenes": [
     {
+     "id": "s26c",
+     "v": "points",
+     "say": "Quick recap: language changes token counts, output costs most, cache and batch give discounts, and the API counts.",
+     "title": "RECAP",
+     "items": [
+      "Language changes token counts",
+      "Output costs most: 5× input",
+      "Cache and batch: discounts",
+      "The API counts, not guesses"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "language changes token counts",
+      "output costs most",
+      "cache and batch",
+      "the API counts"
+     ]
+    },
+    {
+     "id": "s27",
      "v": "flow",
-     "say": "Let's recap. BPE cuts text by statistics. Many languages break into more pieces than English. Output costs 5 times more than input here. And counting, caching and batching are three ways to keep the bill in hand.",
-     "title": "TOKENS: FROM TEXT TO MONEY",
+     "say": "Try this today: take ten real prompts, count them with your model's API, and compare with characters divided by four.",
+     "title": "DO THIS TODAY",
      "nodes": [
-      "BPE cuts the text",
-      "Other languages: more pieces",
-      "Output costs 5× input",
-      "Count, cache, batch"
+      "Take 10 real prompts",
+      "Count with the API",
+      "Compare with characters ÷ 4",
+      "Spot what to cut"
      ],
      "caption": "Always measure your own text",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
-      "languages",
-      "Output",
-      "counting"
+      "ten real prompts",
+      "count them",
+      "characters divided by four"
      ]
     },
     {
+     "id": "s28",
      "v": "quote",
-     "say": "If you remember one thing, make it this. Tokens are the currency of AI. You can't manage what you don't measure.",
-     "tag": "REMEMBER",
-     "text": "Tokens are money. Measure first, then cut.",
+     "say": "Next episode: context windows, and why long chats cost so much and forget. Subscribe so you don't miss it.",
+     "tag": "NEXT EPISODE",
+     "text": "Next: context windows, why AI forgets",
      "beats": [
-      "Tokens are",
-      "You can't"
+      "context windows",
+      "long chats",
+      "Subscribe"
      ]
     },
     {
+     "id": "s29",
      "v": "stat",
-     "say": "So how many tokens does your language cost? Don't guess, measure. Try this today: take 10 real prompts, count them with your model's API, and compare with characters divided by 4. Why do long chats cost so much and forget? Watch the context window episode next. Subscribe so you don't miss it.",
-     "value": "10 real prompts",
-     "label": "Do it now: count with the API, compare with characters ÷ 4",
+     "say": "Tokens are money, so measure first, then cut.",
+     "value": "Measure first, then cut",
+     "label": "Recap: tokens are money. Count before you trim.",
      "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
      "beats": [
-      "Try this",
-      "Why do"
+      "Tokens are money",
+      "measure first"
      ]
     }
    ]

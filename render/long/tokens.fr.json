@@ -68,164 +68,284 @@
  ],
  "chapters": [
   {
-   "title": "Introduction",
+   "title": "Pourquoi la langue change la facture",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Une même phrase peut-elle coûter 15 fois plus ? Une étude de 2023 a mesuré cet écart entre langues. À la fin, vous saurez mesurer combien coûte votre français.",
+     "say": "Pourquoi la même idée coûte quinze fois plus de tokens ? C'est votre facture d'IA qui paie.",
      "lines": [
       "TOKENS",
       "ET FACTURE IA"
      ],
-     "tag": "COMBIEN COÛTE LE FRANÇAIS ?",
-     "src": "https://arxiv.org/abs/2305.15425"
+     "tag": "POURQUOI CERTAINES LANGUES COÛTENT PLUS",
+     "src": "https://arxiv.org/abs/2305.15425",
+     "hook": {
+      "from": 1,
+      "to": 15,
+      "from_label": "TOKENS EN ANGLAIS",
+      "to_label": "MÊME IDÉE, AUTRE LANGUE"
+     },
+     "beats": [
+      "quinze fois",
+      "facture d'IA"
+     ]
     },
     {
+     "id": "s01b",
+     "v": "quote",
+     "say": "Une étude de deux mille vingt-trois l'a mesuré : même texte, plusieurs langues, des nombres de tokens très différents.",
+     "tag": "UNE ÉTUDE DE 2023",
+     "text": "Même texte, plusieurs langues : 15× de tokens au maximum",
+     "src": "https://arxiv.org/abs/2305.15425",
+     "beats": [
+      "étude",
+      "même texte",
+      "langues"
+     ]
+    },
+    {
+     "id": "s02",
      "v": "flow",
-     "say": "Au programme : découper, payer, puis économiser.",
+     "say": "Cinq étapes au programme : la découpe du texte, l'écart entre langues, l'argent, le comptage et la réduction.",
      "title": "LE PARCOURS",
      "nodes": [
       "Découpe",
-      "Français",
+      "Langues",
       "Argent",
       "Comptage",
       "Réduire"
      ],
      "beats": [
-      "payer",
-      "économiser"
+      "découpe",
+      "langues",
+      "argent",
+      "réduction"
      ]
     }
    ]
   },
   {
-   "title": "Comment un token est-il découpé ?",
+   "title": "Comment le texte devient des tokens",
    "scenes": [
     {
+     "id": "s03",
      "v": "quote",
-     "say": "Rappel rapide. Le modèle ne lit pas des lettres, il lit des tokens, de petits morceaux de texte. La fenêtre de contexte se mesure en tokens, et la facture aussi. Examinons les ciseaux.",
-     "tag": "RAPPEL",
-     "text": "Un token est un morceau de texte. Fenêtre et facture le comptent.",
+     "say": "Un modèle lit des tokens, pas des lettres. Un token est un petit morceau de texte.",
+     "tag": "RAPPEL RAPIDE",
+     "text": "Un modèle lit des tokens, pas des lettres : de petits morceaux de texte.",
      "beats": [
-      "La fenêtre",
-      "Examinons"
-     ]
-    },
-    {
-     "v": "stat",
-     "say": "Google l'écrit pour Gemini : un token vaut environ 4 caractères, et 100 tokens font à peu près 60 à 80 mots anglais. C'est de l'anglais. Pour le français, ne reprenez pas ce ratio sans vérifier.",
-     "value": "1 token ≈ 4 caractères",
-     "label": "Gemini : 100 tokens ≈ 60 à 80 mots anglais",
-     "src": "https://ai.google.dev/gemini-api/docs/tokens",
-     "beats": [
-      "100 tokens"
-     ]
-    },
-    {
-     "v": "flow",
-     "say": "Beaucoup de tokeniseurs reposent sur le BPE, un encodage par paires. En 2015, une étude de traduction automatique l'a utilisé pour les mots rares. On part des caractères, on repère la paire fréquente, on la fusionne, puis on recommence.",
-     "title": "BPE : FUSIONNER LES PAIRES",
-     "nodes": [
-      "Partir des caractères",
-      "Compter les paires",
-      "Fusionner la plus fréquente",
-      "Recommencer"
+      "tokens",
+      "lettres",
+      "morceau de texte"
      ],
-     "caption": "Mot courant : compact. Mot rare : en plusieurs morceaux",
-     "src": "https://arxiv.org/abs/1508.07909",
-     "beats": [
-      "paire fréquente",
-      "fusionne",
-      "recommence"
-     ]
+     "src": "https://aistudio.google.com/docs/tokens"
     },
     {
+     "id": "s03b",
      "v": "compare",
-     "say": "Résultat : un mot courant tient fréquemment en un token. Un mot rare, un nom propre ou une référence produit se fragmente. Le tokeniseur ne comprend pas le sens. Il retient des statistiques de ses données.",
-     "title": "COURANT vs RARE",
+     "say": "Deux choses se mesurent en tokens : la fenêtre de contexte que le modèle peut tenir, et votre facture.",
+     "title": "DEUX CHOSES COMPTÉES EN TOKENS",
      "left": {
-      "title": "Mot courant",
+      "title": "Fenêtre de contexte",
       "items": [
-       "Vu très souvent",
-       "Un seul token, souvent"
+       "Ce que le modèle retient",
+       "Mesurée en tokens"
       ]
      },
      "right": {
-      "title": "Mot rare, nom propre",
+      "title": "Votre facture",
       "items": [
-       "Peu vu à la construction",
-       "En plusieurs morceaux"
+       "Prix par token",
+       "Entrée et sortie"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "fenêtre de contexte",
+      "facture"
+     ]
+    },
+    {
+     "id": "s04",
+     "v": "stat",
+     "say": "Google donne un repère pratique : un token vaut environ quatre caractères de texte.",
+     "value": "≈ 4 caractères",
+     "label": "Docs Gemini : un token ≈ 4 caractères",
+     "src": "https://ai.google.dev/gemini-api/docs/tokens",
+     "beats": [
+      "un token",
+      "quatre caractères"
+     ]
+    },
+    {
+     "id": "s04b",
+     "v": "quote",
+     "say": "Cent tokens font soixante à quatre-vingts mots anglais. Les autres langues diffèrent.",
+     "tag": "REPÈRE DE GOOGLE",
+     "text": "100 tokens ≈ 60–80 mots anglais. Autres langues : écart.",
+     "src": "https://aistudio.google.com/docs/tokens",
+     "beats": [
+      "Cent tokens",
+      "mots anglais",
+      "autres langues"
+     ]
+    },
+    {
+     "id": "s05",
+     "v": "flow",
+     "say": "Le BPE date de deux mille quinze. On part des caractères, on compte les paires, on fusionne, on répète.",
+     "title": "BPE : FUSIONNER LES PAIRES",
+     "nodes": [
+      "Partir des caractères",
+      "Compter les paires fréquentes",
+      "Fusionner en un morceau",
+      "Répéter encore et encore"
+     ],
+     "caption": "Mots courants : compacts. Mots rares : éclatés",
+     "src": "https://arxiv.org/abs/1508.07909",
+     "beats": [
+      "caractères",
+      "compte",
+      "fusionne",
+      "répète"
+     ]
+    },
+    {
+     "id": "s06",
+     "v": "compare",
+     "say": "Un mot courant tient en un token. Un mot rare, un nom ou un code se coupe en plusieurs morceaux.",
+     "title": "MOTS COURANTS vs RARES",
+     "left": {
+      "title": "Mots courants",
+      "items": [
+       "Très souvent vus",
+       "Souvent un seul token"
+      ]
+     },
+     "right": {
+      "title": "Mots rares, noms",
+      "items": [
+       "Peu vus à la construction",
+       "Coupés en morceaux"
       ]
      },
      "bad_left": false,
      "src": "https://arxiv.org/abs/1508.07909",
      "beats": [
+      "un token",
       "mot rare",
-      "fragmente",
-      "statistiques"
+      "morceaux"
      ]
     },
     {
+     "id": "s06b",
+     "v": "quote",
+     "say": "Un tokeniseur ne comprend pas les mots. Il ne connaît que des statistiques : les morceaux fréquents restent entiers.",
+     "tag": "PAS DE SENS, SEULEMENT DES STATS",
+     "text": "Que des statistiques : les morceaux fréquents restent entiers, les rares se coupent.",
+     "src": "https://arxiv.org/abs/1508.07909",
+     "beats": [
+      "statistiques",
+      "morceaux fréquents restent entiers"
+     ]
+    },
+    {
+     "id": "s07",
      "v": "points",
-     "title": "UN TOKENISEUR CHACUN",
+     "title": "CHAQUE ÉDITEUR DÉCOUPE À SA FAÇON",
      "items": [
-      "Claude : celui d'Anthropic",
-      "GPT : celui d'OpenAI",
-      "Gemini : celui de Google",
-      "Même phrase, autre total"
+      "Claude : tokeniseur d'Anthropic",
+      "GPT : tokeniseur d'OpenAI",
+      "Gemini : tokeniseur de Google",
+      "Même texte, totaux différents"
      ],
-     "say": "Point important : chaque éditeur a son propre tokeniseur. La même phrase donne des totaux différents chez Claude, chez GPT ou chez Gemini. Ne transposez donc pas un comptage d'un éditeur à l'autre.",
+     "say": "Claude, GPT et Gemini découpent chacun le texte à leur façon. La même phrase donne des totaux différents.",
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/token-counting",
      "beats": [
+      "Claude",
       "GPT",
       "Gemini",
-      "Ne transposez"
+      "totaux différents"
      ]
     },
     {
+     "id": "s07b",
+     "v": "quote",
+     "say": "Ne reportez donc jamais un nombre de tokens d'un modèle à l'autre. Recomptez à chaque changement.",
+     "tag": "RÈGLE D'OR",
+     "text": "Changement de modèle ? Ne reprenez pas l'ancien total. Recomptez.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "jamais",
+      "Recomptez"
+     ]
+    },
+    {
+     "id": "s08",
      "v": "stat",
-     "say": "Même chez un seul éditeur, cela change. Anthropic indique que ses modèles depuis Claude 4.7 utilisent un nouveau tokeniseur. Pour un même texte, il produit environ 30 % de tokens en plus.",
+     "say": "Même chez un éditeur, cela change : dès Claude quatre point sept, il faut environ trente pour cent de tokens en plus.",
      "value": "+30 % de tokens",
-     "label": "Tokeniseur depuis Claude 4.7 : même texte, plus de tokens",
+     "label": "Dès Claude 4.7 : nouveau tokeniseur, plus de tokens pour le même texte",
      "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
      "beats": [
-      "même texte"
+      "Claude quatre point sept",
+      "trente pour cent",
+      "tokens en plus"
      ]
     }
    ]
   },
   {
-   "title": "Et le français ?",
+   "title": "Pourquoi certaines langues coûtent plus",
    "scenes": [
     {
+     "id": "s09",
      "v": "flow",
-     "say": "Première raison : les octets. Beaucoup de tokeniseurs partent des octets UTF-8. La lettre e sans accent tient sur 1 octet. La lettre é, avec son accent, en occupe 2.",
-     "title": "LES ACCENTS EN OCTETS",
+     "say": "En UTF-8, la lettre a simple tient sur un octet. La lettre vietnamienne ệ en occupe trois.",
+     "title": "LES LETTRES ACCENTUÉES EN OCTETS",
      "nodes": [
-      "Lettre é",
+      "Lettre ệ",
       "1 caractère",
-      "2 octets UTF-8",
-      "Parfois plus de tokens"
+      "3 octets en UTF-8",
+      "Plus à fusionner"
      ],
-     "caption": "e sans accent : 1 seul octet",
+     "caption": "Lettre a simple : 1 seul octet",
      "src": "https://datatracker.ietf.org/doc/html/rfc3629",
      "beats": [
-      "lettre e",
-      "lettre é",
-      "2"
+      "lettre a simple",
+      "lettre vietnamienne",
+      "trois"
      ]
     },
     {
-     "v": "terminal",
-     "say": "Mesurons avec Python. L'expression Mémoire élevée compte 14 caractères mais 17 octets. En anglais, artificial intelligence compte 23 caractères et 23 octets. L'octet n'est pas un token, mais c'est la matière première du tokeniseur.",
-     "value": "14 caractères → 17 octets",
-     "label": "\"Mémoire élevée\" en UTF-8 (mesuré avec Python)",
+     "id": "s09b",
+     "v": "stat",
+     "say": "C'est dans la norme : en UTF-8, une vaste plage de caractères, dont le coréen et le japonais, prend trois octets chacun.",
+     "value": "3 octets",
+     "label": "UTF-8 (RFC 3629) : U+0800 à U+FFFF, ex. coréen, japonais",
      "src": "https://datatracker.ietf.org/doc/html/rfc3629",
      "beats": [
-      "En anglais"
+      "UTF-8",
+      "trois octets",
+      "coréen et le japonais"
+     ]
+    },
+    {
+     "id": "s10",
+     "v": "terminal",
+     "say": "En Python, l'expression vietnamienne pour intelligence artificielle compte seize caractères mais vingt-deux octets.",
+     "value": "16 caractères → 22 octets",
+     "label": "\"Trí tuệ nhân tạo\" encodé en UTF-8 (mesuré avec Python)",
+     "src": "https://datatracker.ietf.org/doc/html/rfc3629",
+     "beats": [
+      "expression vietnamienne",
+      "seize caractères",
+      "vingt-deux octets"
      ],
-     "title": "14 CARACTÈRES, 17 OCTETS",
+     "title": "16 CARACTÈRES, 22 OCTETS",
      "term": {
       "title": "python3",
       "cwd": "~",
@@ -234,7 +354,7 @@
         "cmd": "python3"
        },
        {
-        "cmd": "s = \"Mémoire élevée\"",
+        "cmd": "s = \"Trí tuệ nhân tạo\"",
         "prompt": ">>> "
        },
        {
@@ -242,7 +362,7 @@
         "prompt": ">>> "
        },
        {
-        "out": "(14, 17)"
+        "out": "(16, 22)"
        },
        {
         "cmd": "e = \"artificial intelligence\"",
@@ -259,58 +379,139 @@
      }
     },
     {
+     "id": "s10b",
      "v": "compare",
-     "say": "Deuxième raison : les données. Le tokeniseur apprend ses fusions sur des textes, souvent dominés par l'anglais. Les suites de lettres moins vues sont moins fusionnées. Un mot accentué peut alors se couper en plusieurs morceaux.",
-     "title": "POURQUOI L'ÉCART",
+     "say": "L'expression anglaise compte vingt-trois caractères et vingt-trois octets. Un octet par lettre.",
+     "title": "MÊME SENS, OCTETS DIFFÉRENTS",
      "left": {
-      "title": "Anglais",
+      "title": "Trí tuệ nhân tạo",
       "items": [
-       "Très présent dans les données",
-       "Souvent fusionné",
-       "Sans accent : 1 octet"
+       "16 caractères",
+       "22 octets"
       ]
      },
      "right": {
-      "title": "Français",
+      "title": "artificial intelligence",
       "items": [
-       "Moins présent",
-       "Parfois moins fusionné",
-       "Accents : 2 octets"
+       "23 caractères",
+       "23 octets"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://datatracker.ietf.org/doc/html/rfc3629",
+     "beats": [
+      "expression anglaise",
+      "vingt-trois caractères",
+      "vingt-trois octets"
+     ]
+    },
+    {
+     "id": "s11",
+     "v": "flow",
+     "say": "Les tokeniseurs apprennent leurs fusions sur des données d'entraînement, et l'anglais domine ces données.",
+     "title": "D'OÙ VIENNENT LES FUSIONS",
+     "nodes": [
+      "Données d'entraînement",
+      "Surtout de l'anglais",
+      "Ses paires fusionnées le plus"
+     ],
+     "src": "https://arxiv.org/abs/2305.15425",
+     "beats": [
+      "fusions",
+      "données d'entraînement",
+      "l'anglais domine"
+     ]
+    },
+    {
+     "id": "s11b",
+     "v": "compare",
+     "say": "Les autres langues reçoivent moins de fusions, donc même des mots courts se coupent en morceaux.",
+     "title": "POURQUOI CERTAINES LANGUES COÛTENT PLUS",
+     "left": {
+      "title": "Anglais",
+      "items": [
+       "Courant dans les données",
+       "Fusionné plus souvent",
+       "Lettres simples : 1 octet"
+      ]
+     },
+     "right": {
+      "title": "Beaucoup d'autres langues",
+      "items": [
+       "Plus rare dans les données",
+       "Fusionné moins",
+       "Non latin : 2 octets et plus"
       ]
      },
      "bad_left": false,
      "src": "https://arxiv.org/abs/2305.15425",
      "beats": [
-      "dominés",
-      "moins fusionnées",
-      "se couper"
+      "moins de fusions",
+      "mots courts",
+      "se coupent en morceaux"
      ]
     },
     {
+     "id": "s12",
      "v": "stat",
-     "say": "L'étude de 2023 a comparé un même texte traduit en de nombreuses langues. La longueur en tokens varie parfois d'un facteur 15. À contenu égal, on peut payer plus et faire entrer moins dans la fenêtre.",
-     "value": "15 fois au max.",
-     "label": "Écart de longueur en tokens entre langues, même contenu",
+     "say": "Une étude de deux mille vingt-trois a traduit un même texte en plusieurs langues. La longueur en tokens pouvait atteindre quinze fois.",
+     "value": "15× au maximum",
+     "label": "Écart de longueur en tokens entre langues, même contenu, dans certains cas",
      "src": "https://arxiv.org/abs/2305.15425",
      "beats": [
-      "À contenu"
+      "même texte",
+      "plusieurs langues",
+      "quinze fois"
      ]
     },
     {
+     "id": "s12b",
+     "v": "quote",
+     "say": "Pour vous, la même requête peut coûter plusieurs fois plus, uniquement à cause de sa langue.",
+     "tag": "CE QUE CELA CHANGE POUR VOUS",
+     "text": "Même requête, autre langue, une facture multipliée.",
+     "src": "https://arxiv.org/abs/2305.15425",
+     "beats": [
+      "même requête",
+      "plusieurs fois plus",
+      "langue"
+     ]
+    },
+    {
+     "id": "s13",
      "v": "points",
-     "say": "Pour le français, mesurez donc vos propres textes. Normalisez en Unicode NFC, la forme composée : en forme décomposée, é devient 2 caractères et 3 octets. Et testez un long prompt système en anglais, en vérifiant la qualité.",
-     "title": "EN FRANÇAIS, FAITES CECI",
+     "say": "Quatre règles hors anglais. Mesurez de vrais textes. Normalisez en NFC. Oubliez le ratio anglais. Testez des consignes en anglais.",
+     "title": "HORS ANGLAIS, FAITES CECI",
      "items": [
       "Mesurer sur de vrais textes",
       "Normaliser en NFC",
       "Oublier le ratio anglais",
-      "Tester des consignes en anglais"
+      "Tester des consignes en anglais, revérifier"
      ],
      "src": "https://unicode.org/reports/tr15/",
      "beats": [
-      "Normalisez",
-      "décomposée",
-      "testez"
+      "Mesurez de vrais textes",
+      "Normalisez en NFC",
+      "ratio anglais",
+      "Testez des consignes en anglais"
+     ]
+    },
+    {
+     "id": "s13b",
+     "v": "flow",
+     "say": "Pourquoi NFC ? Il stocke une lettre et son accent en un seul caractère. NFD les sépare en morceaux distincts.",
+     "title": "NFC vs NFD",
+     "nodes": [
+      "Lettre + accent",
+      "NFC : un seul caractère",
+      "NFD : morceaux distincts"
+     ],
+     "src": "https://unicode.org/reports/tr15/",
+     "beats": [
+      "NFC",
+      "un seul caractère",
+      "NFD",
+      "morceaux distincts"
      ]
     }
    ]
@@ -319,100 +520,169 @@
    "title": "En profondeur : des tokens à l'argent",
    "scenes": [
     {
+     "id": "s14",
      "v": "compare",
-     "say": "Passons au concret : les tokens deviennent de l'argent. Le prix a toujours deux parties. Avec Claude Sonnet 5.5, l'entrée coûte 2 dollars par million de tokens, la sortie 10. La sortie est 5 fois plus chère.",
+     "say": "Entrée et sortie se facturent séparément. Avec Sonnet cinq point cinq : deux dollars le million en entrée, dix en sortie.",
      "title": "ENTRÉE vs SORTIE",
      "left": {
       "title": "Tokens d'entrée",
       "items": [
-       "2 USD / million",
+       "2 $ / million de tokens",
        "Prompt, fichiers, historique"
       ]
      },
      "right": {
       "title": "Tokens de sortie",
       "items": [
-       "10 USD / million",
+       "10 $ / million de tokens",
        "Réponse, raisonnement"
       ]
      },
      "bad_left": false,
      "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
      "beats": [
-      "l'entrée coûte",
-      "la sortie",
-      "5 fois"
+      "Entrée et sortie",
+      "deux dollars",
+      "dix en sortie"
      ]
     },
     {
-     "v": "stat",
-     "say": "Prenons un petit chatbot. Hypothèse : 1000 questions par jour, avec 2000 tokens d'entrée et 500 de sortie. L'entrée fait 2 millions de tokens, soit 4 dollars. La sortie, seulement 500 000 tokens, coûte 5 dollars. Total : 9 dollars par jour.",
-     "value": "4 + 5 = 9 USD",
-     "label": "Hypothèse : 1000 requêtes/jour, 2000 tokens en entrée + 500 en sortie",
-     "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
-     "beats": [
-      "L'entrée"
-     ]
-    },
-    {
+     "id": "s14b",
      "v": "quote",
-     "say": "Regardez bien. La sortie compte 4 fois moins de tokens, mais pèse environ 56 % de la facture. Pour économiser, raccourcissez d'abord les réponses bavardes, puis les prompts.",
-     "tag": "PART DE LA SORTIE",
-     "text": "4 fois moins de tokens, 56 % du coût",
-     "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+     "say": "Chaque token de sortie coûte donc cinq fois plus qu'un token d'entrée. Les réponses sont la partie chère.",
+     "tag": "GRILLE TARIFAIRE SONNET 5.5",
+     "text": "La sortie coûte 5× le prix d'entrée. Les réponses sont la partie chère.",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
-      "Pour économiser"
+      "cinq fois",
+      "token de sortie",
+      "partie chère"
      ]
     },
     {
+     "id": "s15",
      "v": "flow",
-     "say": "Deux leviers officiels existent. Un début de prompt répété peut être mis en cache, puis relu au dixième du prix d'entrée sur la plupart des modèles Claude, moins sur certains. Et le travail différé envoyé par lots coûte 50 % de moins.",
-     "title": "DEUX LEVIERS DE REMISE",
+     "say": "Supposons mille questions par jour, chacune avec deux mille tokens en entrée et cinq cents en sortie.",
+     "title": "CHARGE SUPPOSÉE",
      "nodes": [
-      "Début répété",
-      "Lecture cache : 0,1× ou moins",
-      "Travail différé",
-      "Par lots : −50 %"
+      "1 000 questions par jour",
+      "2 000 tokens en entrée chacune",
+      "500 tokens en sortie chacune"
      ],
      "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
      "beats": [
-      "relu",
-      "différé",
-      "50"
+      "mille questions",
+      "deux mille tokens",
+      "cinq cents en sortie"
      ]
     },
     {
+     "id": "s15b",
+     "v": "stat",
+     "say": "L'entrée fait deux millions de tokens, quatre dollars. La sortie, un demi-million, cinq dollars. Neuf dollars par jour.",
+     "value": "9 $ par jour",
+     "label": "Charge supposée : 4 $ d'entrée + 5 $ de sortie au tarif Sonnet 5.5",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "quatre dollars",
+      "cinq dollars",
+      "Neuf dollars par jour"
+     ]
+    },
+    {
+     "id": "s16",
      "v": "quote",
-     "say": "Certains tokens sont invisibles. Dès que vous activez des outils, un prompt système caché s'ajoute. Pour Claude Sonnet 5.5 en mode auto, il pèse 286 tokens, sans compter vos descriptions. Le raisonnement est aussi facturé en sortie.",
-     "tag": "TOKENS INVISIBLES",
-     "text": "Outils et raisonnement apparaissent aussi sur la facture.",
+     "say": "La sortie a quatre fois moins de tokens, mais pèse cinquante-six pour cent de la facture. Raccourcissez d'abord les réponses bavardes.",
+     "tag": "PART DE LA SORTIE DANS LA FACTURE",
+     "text": "4 fois moins de tokens, 56 % du coût",
      "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
      "beats": [
-      "Dès que",
-      "raisonnement"
+      "quatre fois moins",
+      "cinquante-six pour cent",
+      "Raccourcissez d'abord"
+     ]
+    },
+    {
+     "id": "s17",
+     "v": "flow",
+     "say": "Première remise : le cache. Mettez en cache le début répété du prompt ; le relire coûte un dixième ou moins.",
+     "title": "REMISE 1 : LE CACHE",
+     "nodes": [
+      "Début de prompt répété",
+      "Mis en cache une fois",
+      "Lecture : 0,1× ou moins"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+     "beats": [
+      "le cache",
+      "début répété",
+      "un dixième"
+     ]
+    },
+    {
+     "id": "s17b",
+     "v": "stat",
+     "say": "Deuxième remise : les lots. Un travail qui peut attendre ses résultats coûte cinquante pour cent de moins.",
+     "value": "−50 %",
+     "label": "Lots : travail qui peut attendre, moitié prix",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "les lots",
+      "peut attendre",
+      "cinquante pour cent"
+     ]
+    },
+    {
+     "id": "s18",
+     "v": "quote",
+     "say": "Certains tokens sont invisibles. Les outils ajoutent un prompt système caché de deux cent quatre-vingt-six tokens par requête.",
+     "tag": "TOKENS INVISIBLES",
+     "text": "Les outils ajoutent un prompt système caché de 286 tokens à chaque requête.",
+     "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+     "beats": [
+      "invisibles",
+      "prompt système caché",
+      "deux cent quatre-vingt-six tokens"
+     ]
+    },
+    {
+     "id": "s18b",
+     "v": "points",
+     "say": "Trois coûts invisibles : le prompt système des outils, vos définitions d'outils, et les tokens de réflexion, facturés en sortie.",
+     "title": "3 COÛTS INVISIBLES",
+     "items": [
+      "Prompt système des outils : 286 tokens",
+      "Vos définitions d'outils",
+      "Tokens de réflexion, facturés en sortie"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "prompt système des outils",
+      "définitions d'outils",
+      "tokens de réflexion"
      ]
     }
    ]
   },
   {
-   "title": "Comment bien compter ?",
+   "title": "Comment bien compter les tokens",
    "scenes": [
     {
+     "id": "s19",
      "v": "terminal",
-     "say": "Le plus fiable : laisser le fournisseur compter. L'API de comptage d'Anthropic accepte les mêmes données qu'un message. Elle est gratuite, avec des limites de débit, et le résultat reste une estimation.",
+     "say": "Laissez le fournisseur compter. L'API de comptage d'Anthropic est gratuite.",
      "title": "COMPTER AVANT D'ENVOYER",
      "nodes": [
       "Écrire le prompt",
-      "Appeler le comptage",
+      "Appeler l'API de comptage",
       "Lire le total",
       "Ajuster, puis envoyer"
      ],
-     "caption": "Gratuit, résultat estimatif",
+     "caption": "Gratuit, et le résultat est une estimation",
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/token-counting",
      "beats": [
-      "L'API",
-      "gratuite",
-      "estimation"
+      "API de comptage",
+      "gratuite"
      ],
      "term": {
       "title": "python3 — SDK",
@@ -437,171 +707,334 @@
      }
     },
     {
+     "id": "s19b",
+     "v": "quote",
+     "say": "Deux réserves : elle est limitée en débit, et le nombre renvoyé n'est qu'une estimation.",
+     "tag": "API DE COMPTAGE DE TOKENS",
+     "text": "Gratuite, mais limitée en débit. Le résultat est une estimation.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "limitée en débit",
+      "estimation"
+     ]
+    },
+    {
+     "id": "s20",
      "v": "points",
      "title": "4 FAÇONS DE COMPTER",
      "items": [
-      "API de comptage de Claude",
-      "count_tokens de Gemini",
-      "tiktoken d'OpenAI",
-      "Le champ usage des réponses"
+      "Claude : API de comptage",
+      "Gemini : count_tokens",
+      "OpenAI : bibliothèque tiktoken",
+      "Usage dans chaque réponse"
      ],
-     "say": "Chaque éditeur a son outil. Claude propose une API de comptage. Gemini a une fonction dans sa bibliothèque. OpenAI publie tiktoken, un tokeniseur libre. Et les réponses d'API indiquent les tokens réellement utilisés : notez-les.",
+     "say": "Quatre façons de compter. Claude a une API de comptage, Gemini count_tokens, OpenAI tiktoken. Les réponses indiquent l'usage réel.",
      "src": "https://github.com/openai/tiktoken",
      "beats": [
+      "Claude",
       "Gemini",
       "OpenAI",
-      "réponses"
+      "usage réel"
      ]
     },
     {
+     "id": "s20b",
+     "v": "compare",
+     "say": "Avant l'envoi, on compte pour une estimation. Après l'envoi, l'usage de chaque réponse donne le nombre réel.",
+     "title": "AVANT vs APRÈS L'ENVOI",
+     "left": {
+      "title": "Avant l'envoi",
+      "items": [
+       "API de comptage",
+       "Une estimation"
+      ]
+     },
+     "right": {
+      "title": "Après l'envoi",
+      "items": [
+       "Usage dans chaque réponse",
+       "Le nombre réel"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "Avant l'envoi",
+      "estimation",
+      "usage",
+      "nombre réel"
+     ]
+    },
+    {
+     "id": "s21",
      "v": "stat",
-     "say": "Quelques repères rapides. Selon Anthropic, une page web moyenne de 10 ko représente environ 2500 tokens. Un article de recherche en PDF de 500 ko, environ 125 000.",
-     "value": "2500 tokens",
-     "label": "10 ko: Page web moyenne, d'après la documentation d'Anthropic",
+     "say": "Repère d'Anthropic : une page web moyenne de dix kilo-octets fait environ deux mille cinq cents tokens.",
+     "value": "2 500 tokens",
+     "label": "10 Ko : page web moyenne, d'après la documentation d'Anthropic",
      "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
      "beats": [
-      "Un article"
+      "dix kilo-octets",
+      "deux mille cinq cents tokens"
      ]
     },
     {
+     "id": "s21b",
+     "v": "flow",
+     "say": "Changeons d'échelle : un article de recherche de cinq cents kilo-octets peut atteindre cent vingt-cinq mille tokens.",
+     "title": "CHANGER D'ÉCHELLE",
+     "nodes": [
+      "Page web de 10 Ko : ≈ 2 500",
+      "50× la taille",
+      "Article de 500 Ko : ≈ 125 000"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "cinq cents kilo-octets",
+      "article de recherche",
+      "cent vingt-cinq mille"
+     ]
+    },
+    {
+     "id": "s22",
      "v": "compare",
-     "say": "Alors, estimer ou compter ? Diviser les caractères par 4 suffit pour dégrossir un texte anglais. En français, ou après un changement de modèle, comptez avec l'API de ce modèle. Anthropic recommande de ne pas réutiliser d'anciens totaux.",
+     "say": "Les caractères divisés par quatre donnent une estimation rapide en anglais. Pour d'autres langues ou de nouveaux modèles, comptez avec l'API.",
      "title": "ESTIMER vs COMPTER",
      "left": {
       "title": "Caractères ÷ 4",
       "items": [
        "Rapide, sans réseau",
-       "Peu fiable en français"
+       "Faux pour beaucoup de langues"
       ]
      },
      "right": {
       "title": "Compter par l'API",
       "items": [
-       "Le bon tokeniseur",
-       "Recompter si modèle changé"
+       "Le tokeniseur du modèle",
+       "Recompter si le modèle change"
       ]
      },
      "bad_left": false,
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/token-counting",
      "beats": [
-      "Diviser",
-      "En français",
-      "ne pas réutiliser"
+      "divisés par quatre",
+      "autres langues",
+      "comptez avec l'API"
+     ]
+    },
+    {
+     "id": "s22b",
+     "v": "quote",
+     "say": "Recomptez dès que quelque chose change : un nouveau modèle, une nouvelle langue ou un nouveau gabarit de prompt.",
+     "tag": "QUAND RECOMPTER",
+     "text": "Nouveau modèle, nouvelle langue, nouveau gabarit : recomptez.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "nouveau modèle",
+      "nouvelle langue",
+      "gabarit de prompt"
      ]
     }
    ]
   },
   {
-   "title": "Couper les tokens : astuces et pièges",
+   "title": "Réduire les tokens : astuces et pièges",
    "scenes": [
     {
+     "id": "s23",
      "v": "points",
-     "say": "Cinq astuces. Une : limitez la longueur de sortie, la plus chère. Deux : n'envoyez que les passages utiles, comme avec le RAG. Trois : placez le fixe au début pour le cache. Quatre : retirez le HTML inutile. Cinq : résumez les longs historiques.",
-     "title": "5 ASTUCES POUR COUPER",
+     "say": "Cinq façons de couper. Limitez la longueur des réponses. N'envoyez que les passages utiles. Mettez le fixe d'abord.",
+     "title": "5 FAÇONS DE COUPER (1–3)",
      "items": [
-      "Limiter la sortie",
-      "N'envoyer que l'utile",
-      "Le fixe au début, en cache",
-      "Retirer HTML et vides",
-      "Résumer l'historique"
+      "Limiter la longueur des réponses",
+      "N'envoyer que les passages utiles",
+      "Le fixe d'abord, en cache"
      ],
      "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
      "beats": [
-      "Deux",
-      "Trois",
-      "Quatre",
-      "Cinq"
+      "Limitez la longueur",
+      "passages utiles",
+      "le fixe d'abord"
      ]
     },
     {
+     "id": "s23b",
      "v": "compare",
-     "say": "Attention à trois pièges. Une réponse trop contrainte perd des idées, ou se coupe net à la limite de sortie. Le ratio anglais appliqué au français fausse le budget. Et un prompt trop compressé peut perdre une consigne clé.",
-     "title": "PIÈGES DE LA COUPE",
+     "say": "Astuces quatre et cinq : retirez le HTML et les espaces en trop, et remplacez l'historique par un résumé.",
+     "title": "ASTUCES 4–5 : ALLÉGER LE PROMPT",
      "left": {
-      "title": "Piège",
+      "title": "Entrée brute",
       "items": [
-       "Réponse trop courte",
-       "Ratio anglais",
-       "Consigne perdue"
+       "Balises HTML, espaces en trop",
+       "Historique complet"
       ]
      },
      "right": {
-      "title": "À faire",
+      "title": "Entrée allégée",
       "items": [
-       "Une limite raisonnable",
-       "Compter par l'API",
-       "Tester la qualité après"
+       "Texte brut seulement",
+       "Un court résumé"
       ]
      },
      "bad_left": true,
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "retirez le HTML",
+      "espaces en trop",
+      "résumé"
+     ]
+    },
+    {
+     "id": "s24",
+     "v": "points",
+     "say": "Trois pièges. Des réponses trop courtes perdent des idées. Le ratio anglais fausse les autres budgets. Les prompts comprimés perdent des consignes.",
+     "title": "3 PIÈGES EN COUPANT",
+     "items": [
+      "Réponses trop courtes",
+      "Ratio anglais partout",
+      "Consignes écrasées"
+     ],
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/token-counting",
      "beats": [
-      "Le ratio",
-      "compressé"
+      "trop courtes",
+      "ratio anglais",
+      "prompts comprimés"
      ]
     },
     {
-     "v": "quote",
-     "say": "Une astuce pour les développeurs. Si vous voulez des données, demandez un JSON compact avec les seuls champs utiles. Pas de politesses, pas de question répétée. Quelques tokens en moins, multipliés par des milliers d'appels, finissent par compter.",
-     "tag": "ASTUCE DEV",
-     "text": "Des données ? Un JSON compact, sans politesses ni répétition.",
+     "id": "s24b",
+     "v": "compare",
+     "say": "Les remèdes : une limite raisonnable, un comptage par l'API, et un contrôle de la qualité après chaque coupe.",
+     "title": "PIÈGE vs MIEUX",
+     "left": {
+      "title": "Piège",
+      "items": [
+       "Trop court, ratio supposé",
+       "Prompt comprimé"
+      ]
+     },
+     "right": {
+      "title": "Mieux",
+      "items": [
+       "Limite raisonnable, API de comptage",
+       "Qualité vérifiée après coupe"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
      "beats": [
-      "Pas de politesses",
-      "multipliés"
+      "limite raisonnable",
+      "comptage par l'API",
+      "qualité"
      ]
     },
     {
-     "v": "stat",
-     "say": "Revenons au chatbot. Supposons que 1500 des 2000 tokens d'entrée soient des consignes fixes lues en cache au vingtième du prix. Le coût d'entrée passe de 4 dollars à environ 1 dollar 15 par jour, hors frais d'écriture. La réponse ne change pas d'un mot.",
-     "value": "4 → 1,15",
-     "label": "USD/jour · Hypothèse : 1500/2000 tokens lus en cache à 0,05× le prix",
+     "id": "s25",
+     "v": "quote",
+     "say": "Développeurs : quand il vous faut des données, demandez du JSON compact. Pas de salutation, pas d'écho de la question.",
+     "tag": "ASTUCE DEV",
+     "text": "Besoin de données ? JSON compact, sans salutation ni écho.",
+     "beats": [
+      "JSON compact",
+      "Pas de salutation",
+      "pas d'écho"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+     "id": "s26",
+     "v": "flow",
+     "say": "Revenons à notre exemple. Mettez en cache quinze cents des deux mille tokens d'entrée, lus au vingtième du prix.",
+     "title": "SUPPOSÉ : METTRE LE FIXE EN CACHE",
+     "nodes": [
+      "2 000 tokens d'entrée",
+      "1 500 en cache",
+      "Lecture à 0,05× le prix"
+     ],
      "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
      "beats": [
-      "coût d'entrée"
+      "quinze cents",
+      "deux mille tokens d'entrée",
+      "vingtième du prix"
+     ]
+    },
+    {
+     "id": "s26b",
+     "v": "stat",
+     "say": "L'entrée quotidienne passe de quatre dollars à un dollar quinze, pour les mêmes questions. Les tokens économisés s'additionnent.",
+     "value": "4 $ → 1,15 $",
+     "label": "Entrée par jour · charge supposée, lecture du cache à 0,05×",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "quatre dollars",
+      "un dollar quinze",
+      "tokens économisés"
      ]
     }
    ]
   },
   {
-   "title": "Résumé",
+   "title": "Mesurer d'abord, puis couper",
    "scenes": [
     {
-     "v": "flow",
-     "say": "En résumé. Le BPE découpe selon des statistiques. Le français peut se fragmenter davantage. Chez Claude Sonnet 5.5, la sortie coûte 5 fois l'entrée. Compter, mettre en cache et grouper par lots aident à tenir la facture.",
-     "title": "DU TEXTE À L'ARGENT",
-     "nodes": [
-      "Le BPE découpe",
-      "Français : mesurer",
-      "Sortie 5× plus chère",
-      "Compter, cache, lots"
+     "id": "s26c",
+     "v": "points",
+     "say": "Récapitulons : la langue change le nombre de tokens, la sortie coûte le plus, cache et lots font des remises, et l'API compte.",
+     "title": "RÉCAP",
+     "items": [
+      "La langue change le nombre de tokens",
+      "La sortie coûte le plus : 5× l'entrée",
+      "Cache et lots : des remises",
+      "L'API compte, sans deviner"
      ],
-     "caption": "Mesurez toujours vos vrais textes",
-     "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
-      "français",
-      "sortie",
-      "Compter"
+      "la langue change",
+      "la sortie coûte le plus",
+      "cache et lots",
+      "l'API compte"
      ]
     },
     {
-     "v": "quote",
-     "say": "Si vous ne retenez qu'une phrase. Le token est la monnaie de l'IA. On ne pilote pas ce qu'on ne mesure pas.",
-     "tag": "À RETENIR",
-     "text": "Un token, c'est de l'argent. Mesurez, puis coupez.",
-     "beats": [
-      "Le token",
-      "On ne pilote"
-     ]
-    },
-    {
-     "v": "stat",
-     "say": "Alors, combien coûte votre français ? Ne devinez pas. À faire maintenant : prenez 10 vrais prompts, comptez-les avec l'API de votre modèle, puis comparez avec la division par 4. Pourquoi l'IA oublie-t-elle ? Voyez la vidéo sur la fenêtre de contexte. Abonnez-vous.",
-     "value": "10 vrais prompts",
-     "label": "Compter par l'API, comparer avec caractères ÷ 4",
+     "id": "s27",
+     "v": "flow",
+     "say": "À faire maintenant : prenez dix vrais prompts, comptez-les avec l'API de votre modèle, puis comparez avec les caractères divisés par quatre.",
+     "title": "À FAIRE MAINTENANT",
+     "nodes": [
+      "Prendre 10 vrais prompts",
+      "Compter avec l'API",
+      "Comparer avec caractères ÷ 4",
+      "Repérer quoi couper"
+     ],
+     "caption": "Mesurez toujours vos propres textes",
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/token-counting",
      "beats": [
-      "À faire",
-      "Pourquoi"
+      "dix vrais prompts",
+      "comptez-les",
+      "divisés par quatre"
+     ]
+    },
+    {
+     "id": "s28",
+     "v": "quote",
+     "say": "Prochain épisode : les fenêtres de contexte, et pourquoi les longues conversations coûtent cher et oublient. Abonnez-vous pour ne pas le rater.",
+     "tag": "PROCHAIN ÉPISODE",
+     "text": "Prochain épisode : fenêtres de contexte, pourquoi l'IA oublie",
+     "beats": [
+      "fenêtres de contexte",
+      "longues conversations",
+      "Abonnez-vous"
+     ]
+    },
+    {
+     "id": "s29",
+     "v": "stat",
+     "say": "Un token, c'est de l'argent : mesurez d'abord, puis coupez. Comptez dix vrais prompts dès maintenant.",
+     "value": "Mesurer d'abord, puis couper",
+     "label": "Résumé : un token, c'est de l'argent. Comptez avant de couper.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "Un token",
+      "mesurez d'abord"
      ]
     }
    ]

@@ -68,81 +68,155 @@
  ],
  "chapters": [
   {
-   "title": "Giới thiệu",
+   "title": "Vì sao hóa đơn AI lệ thuộc ngôn ngữ",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Vì sao cùng một ý, có ngôn ngữ tốn token gấp tới 15 lần? Một nghiên cứu năm 2023 đã đo được mức đó. Cuối video, bạn biết cách đo tiếng Việt của mình tốn bao nhiêu.",
+     "say": "Vì sao cùng một ý lại tốn token gấp mười lăm lần? Chính hóa đơn AI của bạn phải trả.",
      "lines": [
       "TOKEN",
       "VÀ HÓA ĐƠN AI"
      ],
-     "tag": "VÌ SAO TIẾNG VIỆT TỐN HƠN",
-     "src": "https://arxiv.org/abs/2305.15425"
+     "tag": "VÌ SAO MỘT SỐ NGÔN NGỮ TỐN HƠN",
+     "src": "https://arxiv.org/abs/2305.15425",
+     "hook": {
+      "from": 1,
+      "to": 15,
+      "from_label": "TOKEN TIẾNG ANH",
+      "to_label": "CÙNG Ý, NGÔN NGỮ KHÁC"
+     },
+     "beats": [
+      "mười lăm lần",
+      "hóa đơn AI"
+     ]
     },
     {
+     "id": "s01b",
+     "v": "quote",
+     "say": "Một nghiên cứu năm hai nghìn không trăm hai mươi ba đã đo: cùng văn bản, mỗi ngôn ngữ ra số token khác hẳn.",
+     "tag": "NGHIÊN CỨU NĂM 2023",
+     "text": "Cùng văn bản, nhiều ngôn ngữ: tới 15 lần token",
+     "src": "https://arxiv.org/abs/2305.15425",
+     "beats": [
+      "nghiên cứu",
+      "cùng văn bản",
+      "ngôn ngữ"
+     ]
+    },
+    {
+     "id": "s02",
      "v": "flow",
-     "say": "Mình xem cách cắt token, tính tiền, rồi cắt giảm.",
-     "title": "LỘ TRÌNH",
+     "say": "Hôm nay có năm chặng: cách cắt chữ, vì sao ngôn ngữ khác nhau, tiền, cách đếm và cắt giảm.",
+     "title": "CHẶNG ĐƯỜNG",
      "nodes": [
       "Cắt",
-      "Tiếng Việt",
+      "Ngôn ngữ",
       "Tiền",
       "Đếm",
       "Cắt giảm"
      ],
      "beats": [
-      "tính tiền",
+      "cắt",
+      "ngôn ngữ",
+      "tiền",
       "cắt giảm"
      ]
     }
    ]
   },
   {
-   "title": "Token được cắt ra thế nào?",
+   "title": "Văn bản được cắt thành token thế nào",
    "scenes": [
     {
+     "id": "s03",
      "v": "quote",
-     "say": "Nhắc nhanh từ tập trước. Mô hình không đọc chữ, nó đọc token, những mảnh văn bản nhỏ. Cửa sổ ngữ cảnh đo bằng token, và hóa đơn cũng tính bằng token. Hôm nay mình soi kỹ cái kéo cắt ra chúng.",
+     "say": "Mô hình đọc token, không đọc chữ cái. Token là những mảnh văn bản nhỏ.",
      "tag": "NHẮC LẠI NHANH",
-     "text": "Token là mảnh văn bản. Cửa sổ và hóa đơn đều đo bằng nó.",
+     "text": "Mô hình đọc token, không đọc chữ cái: các mảnh văn bản nhỏ.",
      "beats": [
-      "Cửa sổ",
-      "Hôm nay"
+      "token",
+      "chữ cái",
+      "mảnh văn bản"
+     ],
+     "src": "https://aistudio.google.com/docs/tokens"
+    },
+    {
+     "id": "s03b",
+     "v": "compare",
+     "say": "Có hai thứ đo bằng token: cửa sổ ngữ cảnh mà mô hình chứa được, và hóa đơn của bạn.",
+     "title": "HAI THỨ ĐO BẰNG TOKEN",
+     "left": {
+      "title": "Cửa sổ ngữ cảnh",
+      "items": [
+       "Mô hình chứa được bao nhiêu",
+       "Đo bằng token"
+      ]
+     },
+     "right": {
+      "title": "Hóa đơn",
+      "items": [
+       "Tính tiền theo token",
+       "Cả đầu vào và đầu ra"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "cửa sổ ngữ cảnh",
+      "hóa đơn"
      ]
     },
     {
+     "id": "s04",
      "v": "stat",
-     "say": "Google ghi trong tài liệu Gemini: một token khoảng 4 ký tự, và 100 token chừng 60 đến 80 từ tiếng Anh. Đó là tiếng Anh. Với tiếng Việt, con số này khác hẳn, và mình sẽ thấy vì sao.",
-     "value": "1 token ≈ 4 ký tự",
-     "label": "Gemini: 100 token ≈ 60–80 từ tiếng Anh",
-     "src": "https://ai.google.dev/gemini-api/docs/tokens",
+     "say": "Google đưa ra một thước đo tiện: một token khoảng bốn ký tự văn bản.",
+     "value": "≈ 4 ký tự",
+     "label": "Tài liệu Gemini: một token khoảng bốn ký tự",
+     "src": "https://aistudio.google.com/docs/tokens",
      "beats": [
-      "100 token"
+      "một token",
+      "bốn ký tự"
      ]
     },
     {
+     "id": "s04b",
+     "v": "quote",
+     "say": "Cứ một trăm token là sáu mươi đến tám mươi từ tiếng Anh. Ngôn ngữ khác thì lệch.",
+     "tag": "THƯỚC ĐO CỦA GOOGLE",
+     "text": "100 token ≈ 60–80 từ tiếng Anh. Ngôn ngữ khác thì lệch.",
+     "src": "https://aistudio.google.com/docs/tokens",
+     "beats": [
+      "một trăm token",
+      "từ tiếng Anh",
+      "Ngôn ngữ khác"
+     ]
+    },
+    {
+     "id": "s05",
      "v": "flow",
-     "say": "Phần lớn bộ tách token hiện nay dựa trên BPE, mã hóa gộp cặp byte. Năm 2015, một bài báo về dịch máy dùng nó để xử lý từ hiếm. Ý tưởng: bắt đầu từ ký tự, đếm cặp nào hay đi cùng nhau, gộp thành mảnh mới, rồi lặp lại.",
+     "say": "BPE ra đời năm hai nghìn không trăm mười lăm: bắt đầu từ ký tự, đếm cặp, gộp lại, rồi lặp lại.",
      "title": "BPE: GỘP CẶP HAY GẶP",
      "nodes": [
       "Bắt đầu từ ký tự",
-      "Đếm cặp hay đi cùng",
+      "Đếm cặp hay gặp",
       "Gộp thành mảnh mới",
       "Lặp đến đủ từ vựng"
      ],
-     "caption": "Từ phổ biến gọn trong 1 token, từ hiếm vỡ thành nhiều mảnh",
+     "caption": "Từ phổ biến gọn lại, từ hiếm vỡ ra",
      "src": "https://arxiv.org/abs/1508.07909",
      "beats": [
+      "ký tự",
       "đếm cặp",
-      "gộp thành",
+      "gộp",
       "lặp lại"
      ]
     },
     {
+     "id": "s06",
      "v": "compare",
-     "say": "Kết quả là từ phổ biến thường gọn trong một token. Từ hiếm, tên riêng, mã sản phẩm thì vỡ thành nhiều mảnh. Bộ tách token không hiểu nghĩa. Nó chỉ nhớ thống kê của dữ liệu dùng để dựng nó.",
+     "say": "Từ phổ biến gọn trong một token, còn từ hiếm, tên riêng, mã sản phẩm vỡ thành nhiều mảnh.",
      "title": "TỪ PHỔ BIẾN vs TỪ HIẾM",
      "left": {
       "title": "Từ phổ biến",
@@ -161,69 +235,115 @@
      "bad_left": false,
      "src": "https://arxiv.org/abs/1508.07909",
      "beats": [
-      "Từ hiếm",
-      "vỡ thành",
-      "thống kê"
+      "một token",
+      "từ hiếm",
+      "nhiều mảnh"
      ]
     },
     {
+     "id": "s06b",
+     "v": "quote",
+     "say": "Bộ tách token không hiểu nghĩa của từ. Nó chỉ biết thống kê: mảnh gặp nhiều thì giữ nguyên.",
+     "tag": "KHÔNG NGHĨA, CHỈ SỐ ĐẾM",
+     "text": "Chỉ có thống kê: mảnh hay gặp thì giữ nguyên, mảnh hiếm thì tách ra.",
+     "src": "https://arxiv.org/abs/1508.07909",
+     "beats": [
+      "thống kê",
+      "giữ nguyên"
+     ]
+    },
+    {
+     "id": "s07",
      "v": "points",
      "title": "MỖI HÃNG MỘT BỘ TÁCH",
      "items": [
       "Claude: bộ tách của Anthropic",
       "GPT: bộ tách của OpenAI",
       "Gemini: bộ tách của Google",
-      "Cùng câu, số token khác"
+      "Cùng câu, số token khác nhau"
      ],
-     "say": "Quan trọng: mỗi hãng có bộ tách riêng. Cùng một câu đưa vào Claude, GPT hay Gemini sẽ ra số token khác nhau. Nên đừng mang con số đếm của hãng này sang hãng khác.",
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/token-counting",
+     "say": "Claude, GPT và Gemini mỗi bên cắt chữ một kiểu riêng. Cùng một câu cho số token khác nhau.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
      "beats": [
+      "Claude",
       "GPT",
       "Gemini",
-      "đừng mang"
+      "số token khác nhau"
      ]
     },
     {
-     "v": "stat",
-     "say": "Ngay trong một hãng cũng vậy. Anthropic ghi rằng các mô hình từ Claude 4.7 dùng bộ tách mới. Cùng một văn bản, nó tạo ra khoảng 30% token nhiều hơn so với mô hình cũ.",
-     "value": "+30% token",
-     "label": "Bộ tách mới từ Claude 4.7: cùng văn bản, nhiều token hơn",
-     "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+     "id": "s07b",
+     "v": "quote",
+     "say": "Vì vậy đừng bao giờ mang số token của mô hình này sang mô hình khác. Đổi mô hình là đếm lại.",
+     "tag": "QUY TẮC NHỚ NHANH",
+     "text": "Đổi mô hình? Đừng bao giờ mang số cũ theo. Đếm lại.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
      "beats": [
-      "Cùng một"
+      "đừng bao giờ mang",
+      "đếm lại"
+     ]
+    },
+    {
+     "id": "s08",
+     "v": "stat",
+     "say": "Ngay một hãng cũng đổi. Từ Claude bốn chấm bảy, cùng văn bản cần thêm khoảng ba mươi phần trăm token.",
+     "value": "+30% token",
+     "label": "Từ Claude 4.7: bộ tách mới, cùng văn bản nhiều token hơn",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "Claude bốn chấm bảy",
+      "ba mươi phần trăm",
+      "cùng văn bản"
      ]
     }
    ]
   },
   {
-   "title": "Vì sao tiếng Việt tốn token hơn?",
+   "title": "Vì sao một số ngôn ngữ tốn token hơn",
    "scenes": [
     {
+     "id": "s09",
      "v": "flow",
-     "say": "Lý do thứ nhất nằm ở byte. Nhiều bộ tách hiện đại bắt đầu từ byte UTF-8. Chữ a không dấu chỉ là 1 byte. Còn chữ ệ, có cả mũ lẫn dấu nặng, chiếm tới 3 byte.",
+     "say": "Trong UTF-8, chữ a thường chỉ chiếm một byte. Chữ ệ của tiếng Việt chiếm tới ba byte.",
      "title": "CHỮ CÓ DẤU THÀNH BYTE",
      "nodes": [
       "Chữ ệ",
       "1 ký tự",
-      "3 byte UTF-8",
+      "3 byte trong UTF-8",
       "Nhiều mảnh hơn"
      ],
-     "caption": "Chữ a không dấu: chỉ 1 byte",
+     "caption": "Chữ a thường: chỉ 1 byte",
      "src": "https://datatracker.ietf.org/doc/html/rfc3629",
      "beats": [
-      "Chữ a",
-      "chữ ệ",
-      "3 byte"
+      "chữ a",
+      "tiếng Việt",
+      "ba byte"
      ]
     },
     {
+     "id": "s09b",
+     "v": "stat",
+     "say": "Chuẩn quy định rõ: trong UTF-8, cả một dải ký tự, gồm tiếng Hàn và tiếng Nhật, chiếm ba byte mỗi chữ.",
+     "value": "3 byte",
+     "label": "UTF-8 (RFC 3629): U+0800 đến U+FFFF, ví dụ tiếng Hàn và tiếng Nhật",
+     "src": "https://datatracker.ietf.org/doc/html/rfc3629",
+     "beats": [
+      "UTF-8",
+      "ba byte",
+      "tiếng Hàn và tiếng Nhật"
+     ]
+    },
+    {
+     "id": "s10",
      "v": "terminal",
-     "say": "Mình đo thử bằng Python. Cụm trí tuệ nhân tạo có 16 ký tự nhưng chiếm 22 byte. Cụm tiếng Anh cùng nghĩa có 23 ký tự và đúng 23 byte. Byte chưa phải token, nhưng là nguyên liệu đầu vào của bộ tách.",
+     "say": "Trong Python, cụm tiếng Việt trí tuệ nhân tạo có mười sáu ký tự nhưng tới hai mươi hai byte.",
      "value": "16 ký tự → 22 byte",
      "label": "\"Trí tuệ nhân tạo\" mã hóa UTF-8 (đo bằng Python)",
      "src": "https://datatracker.ietf.org/doc/html/rfc3629",
      "beats": [
-      "Cụm tiếng Anh"
+      "cụm tiếng Việt",
+      "mười sáu ký tự",
+      "hai mươi hai byte"
      ],
      "title": "16 KÝ TỰ, 22 BYTE",
      "term": {
@@ -259,68 +379,150 @@
      }
     },
     {
+     "id": "s10b",
      "v": "compare",
-     "say": "Lý do thứ hai là dữ liệu. Bộ tách học cách gộp từ dữ liệu, mà phần lớn dữ liệu là tiếng Anh. Cặp chữ tiếng Việt ít được gộp hơn, nên một âm tiết có dấu có thể vỡ thành vài mảnh.",
-     "title": "VÌ SAO TIẾNG VIỆT TỐN HƠN",
+     "say": "Còn cụm tiếng Anh có hai mươi ba ký tự và hai mươi ba byte. Mỗi chữ một byte.",
+     "title": "CÙNG NGHĨA, KHÁC SỐ BYTE",
+     "left": {
+      "title": "Trí tuệ nhân tạo",
+      "items": [
+       "16 ký tự",
+       "22 byte"
+      ]
+     },
+     "right": {
+      "title": "artificial intelligence",
+      "items": [
+       "23 ký tự",
+       "23 byte"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://datatracker.ietf.org/doc/html/rfc3629",
+     "beats": [
+      "cụm tiếng Anh",
+      "hai mươi ba ký tự",
+      "hai mươi ba byte"
+     ]
+    },
+    {
+     "id": "s11",
+     "v": "flow",
+     "say": "Bộ tách token học cách gộp từ dữ liệu huấn luyện, mà dữ liệu đó chủ yếu là tiếng Anh.",
+     "title": "CÁCH GỘP ĐẾN TỪ ĐÂU",
+     "nodes": [
+      "Dữ liệu huấn luyện",
+      "Chủ yếu là tiếng Anh",
+      "Cặp của nó được gộp nhiều nhất"
+     ],
+     "src": "https://arxiv.org/abs/2305.15425",
+     "beats": [
+      "gộp",
+      "dữ liệu huấn luyện",
+      "tiếng Anh"
+     ]
+    },
+    {
+     "id": "s11b",
+     "v": "compare",
+     "say": "Ngôn ngữ khác được gộp ít hơn, nên đến từ ngắn cũng vỡ thành nhiều mảnh.",
+     "title": "VÌ SAO MỘT SỐ NGÔN NGỮ TỐN HƠN",
      "left": {
       "title": "Tiếng Anh",
       "items": [
        "Nhiều trong dữ liệu",
        "Hay được gộp",
-       "Không dấu: 1 byte"
+       "Chữ cái thường: 1 byte"
       ]
      },
      "right": {
-      "title": "Tiếng Việt",
+      "title": "Nhiều ngôn ngữ khác",
       "items": [
        "Ít hơn trong dữ liệu",
-       "Ít được gộp hơn",
-       "Có dấu: tới 3 byte"
+       "Được gộp ít hơn",
+       "Ngoài Latin: 2 byte trở lên mỗi chữ"
       ]
      },
      "bad_left": false,
      "src": "https://arxiv.org/abs/2305.15425",
      "beats": [
-      "phần lớn",
-      "Cặp chữ",
-      "vỡ thành"
+      "gộp ít hơn",
+      "từ ngắn",
+      "vỡ thành nhiều mảnh"
      ]
     },
     {
+     "id": "s12",
      "v": "stat",
-     "say": "Nghiên cứu năm 2023 mình nhắc ở đầu đã đo cùng một văn bản trên nhiều ngôn ngữ. Số token có khi chênh nhau tới 15 lần. Nghĩa là cùng nội dung, có người trả nhiều tiền hơn và nhét được ít hơn vào cửa sổ.",
+     "say": "Nghiên cứu năm hai nghìn không trăm hai mươi ba: cùng văn bản, nhiều ngôn ngữ, token chênh tới mười lăm lần.",
      "value": "Tới 15 lần",
-     "label": "Chênh lệch độ dài token giữa các ngôn ngữ, cùng một nội dung",
+     "label": "Chênh lệch độ dài token giữa các ngôn ngữ cho cùng nội dung, trong một số trường hợp",
      "src": "https://arxiv.org/abs/2305.15425",
      "beats": [
-      "Nghĩa là"
+      "cùng văn bản",
+      "nhiều ngôn ngữ",
+      "mười lăm lần"
      ]
     },
     {
+     "id": "s12b",
+     "v": "quote",
+     "say": "Với bạn, điều đó nghĩa là cùng một yêu cầu có thể đắt gấp nhiều lần, chỉ vì ngôn ngữ.",
+     "tag": "ĐIỀU NÀY NGHĨA LÀ GÌ VỚI BẠN",
+     "text": "Cùng một yêu cầu, ngôn ngữ khác, hóa đơn gấp nhiều lần.",
+     "src": "https://arxiv.org/abs/2305.15425",
+     "beats": [
+      "cùng một yêu cầu",
+      "gấp nhiều lần",
+      "ngôn ngữ"
+     ]
+    },
+    {
+     "id": "s13",
      "v": "points",
-     "say": "Vậy với tiếng Việt, đừng dùng tỉ lệ ba phần tư từ của tiếng Anh. Hãy đo trên chính văn bản của bạn. Chuẩn hóa Unicode về dạng dựng sẵn NFC, vì ở dạng tách rời, chữ ệ thành 3 ký tự và 5 byte. Và thử viết chỉ dẫn hệ thống dài bằng tiếng Anh, rồi đo lại chất lượng.",
-     "title": "VỚI TIẾNG VIỆT, HÃY",
+     "say": "Bốn việc nên làm. Đo văn bản thật. Chuẩn hóa NFC. Bỏ tỉ lệ tiếng Anh. Thử chỉ dẫn tiếng Anh.",
+     "title": "NGOÀI TIẾNG ANH, HÃY LÀM",
      "items": [
-      "Đo trên văn bản thật",
-      "Chuẩn hóa về NFC",
-      "Bỏ tỉ lệ của tiếng Anh",
-      "Thử chỉ dẫn tiếng Anh, đo lại"
+      "Đo văn bản thật",
+      "Chuẩn hóa NFC",
+      "Bỏ tỉ lệ tiếng Anh",
+      "Thử chỉ dẫn tiếng Anh, kiểm lại"
      ],
      "src": "https://unicode.org/reports/tr15/",
      "beats": [
-      "Chuẩn hóa",
-      "tách rời",
-      "thử viết"
+      "Đo văn bản thật",
+      "Chuẩn hóa NFC",
+      "tỉ lệ tiếng Anh",
+      "Thử chỉ dẫn tiếng Anh"
+     ]
+    },
+    {
+     "id": "s13b",
+     "v": "flow",
+     "say": "Vì sao là NFC? Nó lưu chữ cùng dấu thành một ký tự. NFD thì tách thành các mảnh riêng.",
+     "title": "NFC vs NFD",
+     "nodes": [
+      "Chữ + dấu",
+      "NFC: một ký tự",
+      "NFD: các mảnh riêng"
+     ],
+     "src": "https://unicode.org/reports/tr15/",
+     "beats": [
+      "NFC",
+      "một ký tự",
+      "NFD",
+      "mảnh riêng"
      ]
     }
    ]
   },
   {
-   "title": "Chuyên sâu: token thành tiền",
+   "title": "Chuyên sâu: từ token đến tiền",
    "scenes": [
     {
+     "id": "s14",
      "v": "compare",
-     "say": "Vào phần chuyên sâu: token biến thành tiền thế nào. Giá luôn tách hai phần. Với Claude Sonnet 5.5, đầu vào là 2 đô mỗi triệu token, đầu ra là 10 đô. Đầu ra đắt gấp 5 lần.",
+     "say": "Đầu vào và đầu ra tính giá riêng. Sonnet năm chấm năm: hai đô mỗi triệu token vào, mười đô ra.",
      "title": "ĐẦU VÀO vs ĐẦU RA",
      "left": {
       "title": "Token đầu vào",
@@ -337,71 +539,138 @@
       ]
      },
      "bad_left": false,
-     "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
-      "đầu vào là",
-      "đầu ra là",
-      "gấp 5"
+      "Đầu vào và đầu ra",
+      "hai đô",
+      "mười đô"
      ]
     },
     {
-     "v": "stat",
-     "say": "Tính thử một chatbot nhỏ. Giả định mỗi ngày 1000 lượt hỏi, mỗi lượt 2000 token đầu vào và 500 token đầu ra. Đầu vào là 2 triệu token, tốn 4 đô. Đầu ra chỉ 500000 token, nhưng tốn 5 đô. Tổng 9 đô mỗi ngày.",
-     "value": "4 + 5 = 9 USD",
-     "label": "Giả định: 1000 lượt/ngày, mỗi lượt 2000 token vào + 500 token ra",
-     "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+     "id": "s14b",
+     "v": "quote",
+     "say": "Nên mỗi token đầu ra đắt gấp năm lần token đầu vào. Câu trả lời mới là phần đắt.",
+     "tag": "BẢNG GIÁ SONNET 5.5",
+     "text": "Token đầu ra đắt gấp 5 lần đầu vào. Câu trả lời là phần đắt.",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
-      "Đầu vào là"
+      "gấp năm lần",
+      "token đầu ra",
+      "phần đắt"
      ]
     },
     {
-     "v": "meter",
-     "say": "Nhìn kỹ nhé. Đầu ra ít hơn 4 lần về số token, nhưng chiếm 56% hóa đơn. Muốn tiết kiệm, hãy cắt câu trả lời dài dòng trước, rồi mới tới prompt.",
-     "label": "PHẦN ĐẦU RA TRONG HÓA ĐƠN",
-     "pct": 56,
-     "color": "red",
-     "caption": "Ít token hơn 4 lần nhưng chiếm 56% chi phí",
-     "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
-     "beats": [
-      "Muốn tiết kiệm"
-     ]
-    },
-    {
+     "id": "s15",
      "v": "flow",
-     "say": "Có hai nút giảm giá chính thức. Phần đầu prompt lặp lại có thể lưu cache, đọc lại chỉ bằng một phần mười giá đầu vào trên hầu hết mô hình Claude, vài mô hình còn thấp hơn. Việc không gấp thì gửi theo lô, giảm 50% cả đầu vào lẫn đầu ra.",
-     "title": "HAI NÚT GIẢM GIÁ",
+     "say": "Giả định mỗi ngày một nghìn câu hỏi, mỗi câu hai nghìn token vào và năm trăm token ra.",
+     "title": "KHỐI LƯỢNG GIẢ ĐỊNH",
+     "nodes": [
+      "1000 câu hỏi mỗi ngày",
+      "2000 token vào mỗi câu",
+      "500 token ra mỗi câu"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "một nghìn câu hỏi",
+      "hai nghìn token",
+      "năm trăm token ra"
+     ]
+    },
+    {
+     "id": "s15b",
+     "v": "stat",
+     "say": "Đầu vào hai triệu token, bốn đô. Đầu ra nửa triệu token, năm đô. Tổng cộng chín đô mỗi ngày.",
+     "value": "9 USD mỗi ngày",
+     "label": "Khối lượng giả định: 4 USD đầu vào + 5 USD đầu ra theo giá Sonnet 5.5",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "bốn đô",
+      "năm đô",
+      "chín đô mỗi ngày"
+     ]
+    },
+    {
+     "id": "s16",
+     "v": "quote",
+     "say": "Đầu ra ít token hơn bốn lần, mà chiếm năm mươi sáu phần trăm hóa đơn. Hãy cắt câu trả lời dài trước.",
+     "tag": "PHẦN ĐẦU RA TRONG HÓA ĐƠN",
+     "text": "Ít token hơn 4 lần, chiếm 56% chi phí",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "ít token hơn bốn lần",
+      "năm mươi sáu phần trăm",
+      "cắt câu trả lời dài"
+     ]
+    },
+    {
+     "id": "s17",
+     "v": "flow",
+     "say": "Giảm giá thứ nhất: cache. Lưu phần đầu lặp lại, đọc lại chỉ tốn một phần mười giá đầu vào hoặc ít hơn.",
+     "title": "GIẢM GIÁ 1: CACHE",
      "nodes": [
       "Phần đầu lặp lại",
-      "Đọc cache: ≤ 0,1 lần giá",
-      "Việc không gấp",
-      "Theo lô: giảm 50%"
+      "Lưu vào cache một lần",
+      "Đọc: 0,1 lần giá hoặc ít hơn"
      ],
-     "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
-      "đọc lại",
-      "Việc không gấp",
-      "giảm 50%"
+      "cache",
+      "phần đầu lặp lại",
+      "một phần mười"
      ]
     },
     {
-     "v": "quote",
-     "say": "Và có những token bạn không nhìn thấy. Khi bật công cụ, hệ thống tự thêm một chỉ dẫn ẩn. Với Claude Sonnet 5.5, phần đó là 286 token mỗi yêu cầu, chưa tính mô tả công cụ của bạn. Token suy luận cũng tính tiền như đầu ra.",
-     "tag": "TOKEN VÔ HÌNH",
-     "text": "Định nghĩa công cụ và token suy luận cũng nằm trên hóa đơn.",
-     "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+     "id": "s17b",
+     "v": "stat",
+     "say": "Giảm giá thứ hai: gửi theo lô. Việc có thể chờ kết quả được giảm năm mươi phần trăm.",
+     "value": "Giảm 50%",
+     "label": "Gửi theo lô: việc có thể chờ kết quả, nửa giá",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
-      "Khi bật",
-      "Token suy luận"
+      "gửi theo lô",
+      "có thể chờ",
+      "giảm năm mươi phần trăm"
+     ]
+    },
+    {
+     "id": "s18",
+     "v": "quote",
+     "say": "Có token vô hình. Bật công cụ thêm chỉ dẫn hệ thống ẩn, hai trăm tám mươi sáu token mỗi yêu cầu.",
+     "tag": "TOKEN VÔ HÌNH",
+     "text": "Công cụ thêm chỉ dẫn hệ thống ẩn 286 token vào mọi yêu cầu.",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "vô hình",
+      "chỉ dẫn hệ thống ẩn",
+      "hai trăm tám mươi sáu token"
+     ]
+    },
+    {
+     "id": "s18b",
+     "v": "points",
+     "say": "Ba chi phí ẩn: chỉ dẫn của công cụ, định nghĩa công cụ của bạn, và token suy luận tính như đầu ra.",
+     "title": "3 CHI PHÍ VÔ HÌNH",
+     "items": [
+      "Chỉ dẫn của công cụ: 286 token",
+      "Định nghĩa công cụ của bạn",
+      "Token suy luận, tính như đầu ra"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "chỉ dẫn của công cụ",
+      "định nghĩa công cụ",
+      "token suy luận"
      ]
     }
    ]
   },
   {
-   "title": "Đếm token thế nào cho đúng?",
+   "title": "Cách đếm token cho thật chính xác",
    "scenes": [
     {
+     "id": "s19",
      "v": "terminal",
-     "say": "Cách chắc nhất là để chính nhà cung cấp đếm. Anthropic có API đếm token, nhận đúng dữ liệu như khi gửi tin nhắn. Nó miễn phí, chỉ giới hạn số lần gọi mỗi phút, và kết quả là ước lượng rất sát.",
+     "say": "Hãy để nhà cung cấp đếm. API đếm token của Anthropic dùng miễn phí.",
      "title": "ĐẾM TRƯỚC KHI GỬI",
      "nodes": [
       "Soạn prompt",
@@ -410,11 +679,10 @@
       "Chỉnh rồi gửi"
      ],
      "caption": "Miễn phí, kết quả là ước lượng",
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/token-counting",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
      "beats": [
-      "API đếm",
-      "miễn phí",
-      "ước lượng"
+      "API đếm token",
+      "miễn phí"
      ],
      "term": {
       "title": "python3 — SDK",
@@ -434,64 +702,136 @@
        {
         "cmd": "client.messages.count_tokens(**req)",
         "prompt": ">>> "
-       },
-       {
-        "out": "MessageTokensCount(input_tokens=2095)"
        }
       ]
      }
     },
     {
+     "id": "s19b",
+     "v": "quote",
+     "say": "Hai lưu ý: có giới hạn số lần gọi, và con số trả về chỉ là ước lượng.",
+     "tag": "API ĐẾM TOKEN",
+     "text": "Miễn phí, nhưng có giới hạn số lần gọi. Kết quả là ước lượng.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "giới hạn số lần gọi",
+      "ước lượng"
+     ]
+    },
+    {
+     "id": "s20",
      "v": "points",
      "title": "4 CÁCH ĐẾM",
      "items": [
-      "API đếm token của Claude",
-      "Hàm đếm token của Gemini",
-      "Trang tách token của OpenAI",
-      "Số token trong mỗi phản hồi"
+      "Claude: API đếm token",
+      "Gemini: hàm count_tokens",
+      "OpenAI: thư viện tiktoken",
+      "Mỗi phản hồi báo số token thật"
      ],
-     "say": "Mỗi hãng có công cụ riêng. Claude có API đếm token. Gemini có hàm đếm token trong thư viện. OpenAI có trang tách token để xem văn bản bị cắt thế nào. Và mỗi phản hồi đều trả về số token thật đã dùng, hãy ghi lại.",
-     "src": "https://ai.google.dev/gemini-api/docs/tokens",
+     "say": "Bốn cách đếm. Claude có API đếm, Gemini có hàm count tokens, OpenAI có thư viện tiktoken. Phản hồi báo số token thật.",
+     "src": "https://aistudio.google.com/docs/tokens",
      "beats": [
+      "Claude",
       "Gemini",
       "OpenAI",
-      "mỗi phản hồi"
+      "số token thật"
      ]
     },
     {
-     "v": "stat",
-     "say": "Một mốc để ước lượng nhanh. Tài liệu của Anthropic ghi một trang web trung bình 10 KB vào khoảng 2500 token. Một bài báo PDF 500 KB có thể tới 125000 token.",
-     "value": "2500 token",
-     "label": "10 KB: Một trang web trung bình, theo tài liệu của Anthropic",
-     "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
-     "beats": [
-      "bài báo"
-     ]
-    },
-    {
+     "id": "s20b",
      "v": "compare",
-     "say": "Vậy khi nào ước lượng, khi nào đếm thật? Chia số ký tự cho 4 đủ để ước chừng tiếng Anh. Với tiếng Việt, hay khi đổi mô hình, hãy đếm bằng API của đúng mô hình đó. Anthropic dặn rõ: đừng dùng lại số đếm từ mô hình cũ.",
+     "say": "Đếm trước khi gửi cho ra số ước lượng. Gửi xong, mục usage trong mỗi phản hồi cho số thật.",
+     "title": "TRƯỚC vs SAU KHI GỬI",
+     "left": {
+      "title": "Trước khi gửi",
+      "items": [
+       "API đếm token",
+       "Một ước lượng"
+      ]
+     },
+     "right": {
+      "title": "Sau khi gửi",
+      "items": [
+       "Usage trong mỗi phản hồi",
+       "Con số thật"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "trước khi gửi",
+      "ước lượng",
+      "usage",
+      "số thật"
+     ]
+    },
+    {
+     "id": "s21",
+     "v": "stat",
+     "say": "Thước đo của Anthropic: một trang web trung bình mười kilobyte khoảng hai nghìn năm trăm token.",
+     "value": "2500 token",
+     "label": "10 KB: một trang web trung bình, theo tài liệu của Anthropic",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "trang web trung bình",
+      "hai nghìn năm trăm token"
+     ]
+    },
+    {
+     "id": "s21b",
+     "v": "flow",
+     "say": "Nhân lên: một bài nghiên cứu năm trăm kilobyte có thể tới một trăm hai mươi lăm nghìn token.",
+     "title": "NHÂN LÊN",
+     "nodes": [
+      "Trang web 10 KB: ≈ 2500",
+      "Gấp 50 lần",
+      "Bài nghiên cứu 500 KB: ≈ 125.000"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "năm trăm kilobyte",
+      "bài nghiên cứu",
+      "một trăm hai mươi lăm nghìn"
+     ]
+    },
+    {
+     "id": "s22",
+     "v": "compare",
+     "say": "Ký tự chia bốn chỉ là cách đoán nhanh cho tiếng Anh. Với ngôn ngữ khác, mô hình mới thì đếm bằng API.",
      "title": "ƯỚC LƯỢNG vs ĐẾM THẬT",
      "left": {
-      "title": "Chia 4 ký tự",
+      "title": "Ký tự ÷ 4",
       "items": [
        "Nhanh, không cần mạng",
-       "Lệch với tiếng Việt"
+       "Lệch với nhiều ngôn ngữ"
       ]
      },
      "right": {
       "title": "Đếm bằng API",
       "items": [
-       "Đúng bộ tách của model",
-       "Đếm lại khi đổi model"
+       "Đúng bộ tách của mô hình",
+       "Đếm lại khi đổi mô hình"
       ]
      },
      "bad_left": false,
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/token-counting",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
      "beats": [
-      "Chia số",
-      "Với tiếng Việt",
-      "đừng dùng"
+      "chia bốn",
+      "ngôn ngữ khác",
+      "đếm bằng API"
+     ]
+    },
+    {
+     "id": "s22b",
+     "v": "quote",
+     "say": "Hãy đếm lại mỗi khi có gì đổi: mô hình mới, ngôn ngữ mới, hoặc mẫu prompt mới.",
+     "tag": "KHI NÀO ĐẾM LẠI",
+     "text": "Mô hình mới, ngôn ngữ mới, mẫu prompt mới: đếm lại.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "mô hình mới",
+      "ngôn ngữ mới",
+      "mẫu prompt"
      ]
     }
    ]
@@ -500,113 +840,201 @@
    "title": "Cắt token: năm mẹo và những cái bẫy",
    "scenes": [
     {
+     "id": "s23",
      "v": "points",
-     "say": "Năm mẹo cắt token. Một, giới hạn độ dài câu trả lời, vì đầu ra đắt nhất. Hai, chỉ gửi đoạn cần, đây là lúc RAG ở tập trước có ích. Ba, đặt phần cố định ở đầu để lưu cache. Bốn, bỏ HTML và khoảng trắng thừa khi dán trang web. Năm, tóm tắt lịch sử chat dài.",
-     "title": "5 MẸO CẮT TOKEN",
+     "say": "Năm cách cắt token. Giới hạn độ dài trả lời. Chỉ gửi đoạn cần. Đặt phần cố định lên đầu.",
+     "title": "5 CÁCH CẮT (1–3)",
      "items": [
       "Giới hạn độ dài trả lời",
       "Chỉ gửi đoạn cần",
-      "Phần cố định để đầu, lưu cache",
-      "Bỏ HTML, khoảng trắng thừa",
-      "Tóm tắt lịch sử chat"
+      "Phần cố định để đầu, lưu cache"
      ],
-     "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
-      "Hai,",
-      "Ba,",
-      "Bốn,",
-      "Năm,"
+      "Giới hạn độ dài trả lời",
+      "đoạn cần",
+      "phần cố định"
      ]
     },
     {
+     "id": "s23b",
      "v": "compare",
-     "say": "Nhưng cẩn thận ba bẫy. Ép câu trả lời quá ngắn làm mất ý, hoặc bị cắt giữa chừng khi chạm giới hạn token đầu ra. Dùng tỉ lệ tiếng Anh cho văn bản tiếng Việt làm sai ngân sách. Và nén prompt quá tay có thể xóa mất chỉ dẫn quan trọng.",
-     "title": "BẪY KHI CẮT TOKEN",
+     "say": "Mẹo bốn và năm: bỏ HTML và khoảng trắng thừa, rồi thay lịch sử chat dài bằng một bản tóm tắt.",
+     "title": "MẸO 4–5: GỌT ĐẦU VÀO",
+     "left": {
+      "title": "Đầu vào thô",
+      "items": [
+       "Thẻ HTML, khoảng trắng thừa",
+       "Cả lịch sử chat"
+      ]
+     },
+     "right": {
+      "title": "Đầu vào đã gọt",
+      "items": [
+       "Chỉ văn bản thuần",
+       "Một bản tóm tắt ngắn"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "bỏ HTML",
+      "khoảng trắng thừa",
+      "tóm tắt"
+     ]
+    },
+    {
+     "id": "s24",
+     "v": "points",
+     "say": "Ba bẫy. Ép trả lời quá ngắn mất ý. Tỉ lệ tiếng Anh sai ngân sách. Nén prompt quá tay mất chỉ dẫn.",
+     "title": "3 BẪY KHI CẮT TOKEN",
+     "items": [
+      "Ép trả lời quá ngắn",
+      "Tỉ lệ tiếng Anh cho mọi thứ",
+      "Prompt bị nén mất chỉ dẫn"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "Ép trả lời quá ngắn",
+      "Tỉ lệ tiếng Anh",
+      "Nén prompt"
+     ]
+    },
+    {
+     "id": "s24b",
+     "v": "compare",
+     "say": "Cách sửa: giữ giới hạn vừa phải, đếm bằng API, và kiểm tra chất lượng sau mỗi lần cắt.",
+     "title": "BẪY vs NÊN LÀM",
      "left": {
       "title": "Bẫy",
       "items": [
-       "Ép trả lời quá ngắn",
-       "Dùng tỉ lệ tiếng Anh",
-       "Nén mất chỉ dẫn"
+       "Quá ngắn, đoán theo tỉ lệ",
+       "Prompt bị nén quá tay"
       ]
      },
      "right": {
       "title": "Nên làm",
       "items": [
-       "Giới hạn vừa đủ",
-       "Đếm bằng API",
-       "Đo chất lượng sau khi cắt"
+       "Giới hạn vừa phải, đếm bằng API",
+       "Kiểm tra chất lượng sau khi cắt"
       ]
      },
      "bad_left": true,
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/token-counting",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
      "beats": [
-      "Dùng tỉ lệ",
-      "nén prompt"
+      "giới hạn vừa phải",
+      "đếm bằng API",
+      "kiểm tra chất lượng"
      ]
     },
     {
+     "id": "s25",
      "v": "quote",
-     "say": "Một mẹo nhỏ cho lập trình viên. Khi chỉ cần dữ liệu, hãy yêu cầu mô hình trả về JSON gọn với đúng các trường cần thiết. Không lời chào, không nhắc lại câu hỏi. Mỗi lượt bớt được ít token đầu ra, nhân lên hàng nghìn lượt là thành tiền.",
+     "say": "Dành cho lập trình viên: cần dữ liệu thì đòi JSON gọn, không lời chào, không nhắc lại câu hỏi.",
      "tag": "MẸO CHO DEV",
      "text": "Cần dữ liệu? Đòi JSON gọn, không lời chào, không nhắc lại câu hỏi.",
      "beats": [
-      "Không lời chào",
-      "nhân lên"
+      "JSON gọn",
+      "không lời chào",
+      "không nhắc lại"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+     "id": "s26",
+     "v": "flow",
+     "say": "Ví dụ trên: cache một nghìn năm trăm trong hai nghìn token vào, đọc lại bằng một phần hai mươi giá.",
+     "title": "GIẢ ĐỊNH: CACHE PHẦN CỐ ĐỊNH",
+     "nodes": [
+      "2000 token đầu vào",
+      "1500 token được cache",
+      "Đọc với giá 0,05 lần"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "một nghìn năm trăm",
+      "hai nghìn token vào",
+      "một phần hai mươi giá"
      ]
     },
     {
+     "id": "s26b",
      "v": "stat",
-     "say": "Áp vào ví dụ chatbot. Giả định 1500 trong 2000 token đầu vào là chỉ dẫn cố định, đọc từ cache với giá bằng một phần hai mươi. Phần đầu vào giảm từ 4 đô còn khoảng 1,15 đô mỗi ngày, chưa tính phí ghi cache. Không đổi một chữ nào trong câu trả lời.",
-     "value": "4 → 1,15",
-     "label": "USD/ngày · Giả định: 1500/2000 token đầu vào đọc từ cache, giá 0,05 lần",
-     "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+     "say": "Đầu vào mỗi ngày giảm từ bốn đô còn một đô mười lăm xu. Mỗi token tiết kiệm đều cộng dồn.",
+     "value": "4 → 1,15 USD",
+     "label": "Đầu vào mỗi ngày · khối lượng giả định, đọc cache giá 0,05 lần",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
-      "Phần đầu vào"
+      "bốn đô",
+      "một đô mười lăm xu",
+      "token tiết kiệm"
      ]
     }
    ]
   },
   {
-   "title": "Tóm tắt: token là tiền, đo trước rồi cắt",
+   "title": "Từ giờ bạn đo trước rồi mới cắt",
    "scenes": [
     {
-     "v": "flow",
-     "say": "Tóm tắt lại. BPE cắt văn bản theo thống kê. Tiếng Việt có dấu thường vỡ nhiều mảnh hơn. Đầu ra đắt gấp 5 lần đầu vào. Và đếm thật, lưu cache, gửi theo lô là ba cách giữ hóa đơn trong tầm tay.",
-     "title": "TOKEN: TỪ CHỮ ĐẾN TIỀN",
-     "nodes": [
-      "BPE cắt văn bản",
-      "Tiếng Việt: nhiều mảnh hơn",
-      "Đầu ra đắt gấp 5",
-      "Đếm, cache, theo lô"
+     "id": "s26c",
+     "v": "points",
+     "say": "Tóm lại: ngôn ngữ làm đổi số token, đầu ra đắt nhất, cache và theo lô giảm giá, còn API thì đếm thật.",
+     "title": "TÓM LẠI",
+     "items": [
+      "Ngôn ngữ làm đổi số token",
+      "Đầu ra đắt nhất: 5 lần đầu vào",
+      "Cache và theo lô: giảm giá",
+      "API thì đếm thật, không đoán"
      ],
-     "caption": "Luôn đo trên văn bản thật của bạn",
-     "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
-      "Tiếng Việt",
-      "Đầu ra",
-      "đếm thật"
+      "ngôn ngữ làm đổi số token",
+      "đầu ra đắt nhất",
+      "cache và theo lô",
+      "API thì đếm"
      ]
     },
     {
+     "id": "s27",
+     "v": "flow",
+     "say": "Hãy làm ngay: lấy mười prompt thật, đếm bằng API của mô hình bạn, rồi so với số ký tự chia bốn.",
+     "title": "LÀM NGAY HÔM NAY",
+     "nodes": [
+      "Lấy 10 prompt thật",
+      "Đếm bằng API",
+      "So với ký tự ÷ 4",
+      "Tìm chỗ cần cắt"
+     ],
+     "caption": "Luôn đo văn bản của chính bạn",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "mười prompt thật",
+      "đếm bằng API",
+      "chia bốn"
+     ]
+    },
+    {
+     "id": "s28",
      "v": "quote",
-     "say": "Nếu chỉ nhớ một câu, hãy nhớ câu này. Token là đơn vị tiền tệ của AI. Bạn không quản lý được thứ bạn không đo.",
-     "tag": "HÃY NHỚ",
-     "text": "Token là tiền. Đo trước, rồi mới cắt.",
+     "say": "Tập sau: cửa sổ ngữ cảnh, vì sao chat dài tốn nhiều tiền và hay quên. Đăng ký kênh để không lỡ.",
+     "tag": "TẬP SAU",
+     "text": "Tập sau: cửa sổ ngữ cảnh, vì sao AI quên",
      "beats": [
-      "Token là",
-      "Bạn không"
+      "cửa sổ ngữ cảnh",
+      "chat dài",
+      "Đăng ký"
      ]
     },
     {
+     "id": "s29",
      "v": "stat",
-     "say": "Vậy tiếng Việt của bạn tốn bao nhiêu? Đừng đoán, hãy đo. Việc làm ngay: lấy 10 prompt thật, đếm bằng API của mô hình bạn dùng, rồi so với cách chia 4. Vì sao chat dài lại tốn và hay quên? Xem tập cửa sổ ngữ cảnh ngay sau đây. Đăng ký kênh để không lỡ.",
-     "value": "10 prompt thật",
-     "label": "Làm ngay: đếm bằng API, so với cách chia 4 ký tự",
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/token-counting",
+     "say": "Token là tiền, nên hãy đo trước rồi mới cắt.",
+     "value": "Đo trước, rồi mới cắt",
+     "label": "Tóm lại: token là tiền. Đếm trước khi cắt.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
      "beats": [
-      "Việc làm ngay",
-      "Vì sao chat"
+      "Token là tiền",
+      "đo trước"
      ]
     }
    ]

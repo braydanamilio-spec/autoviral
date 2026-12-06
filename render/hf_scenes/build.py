@@ -371,16 +371,42 @@ def kit(sc, i, t0, dur, out):
     js += f"tl.fromTo(s+' .kitw',{{scale:1}},{{scale:1.03,duration:{dur:.2f},ease:'none'}},{t0:.3f});"   # slow push-in: the page never sits still
     return title_of(sc) + f'<div class="kitw">{imgs}</div>' + cap, js + "})();"
 
+def _merge(base, patch):
+    """Deep merge of a per-language label patch into the shared visual data: dicts by key, lists element by element."""
+    if isinstance(base, dict) and isinstance(patch, dict):
+        out = dict(base)
+        for k, v in patch.items(): out[k] = _merge(base[k], v) if k in base else v
+        return out
+    if isinstance(base, list) and isinstance(patch, list):
+        return [(_merge(base[i], patch[i]) if i < len(patch) and patch[i] is not None else base[i]) for i in range(len(base))] + patch[len(base):]
+    return patch
+
+def load_overlay(src, S, items):
+    """Expert-visual overlay keyed by flatten index. Preferred: visuals/<slug>.json = shared data keyed by stable scene `id` (numbers, bars, code), with
+    "base_lang" (language of the labels in it) and "i18n": {lang: {id: patch}} translating only labels. A language that is neither base_lang nor in i18n
+    gets no overlay (plain cards) rather than foreign labels. Fallback: legacy visuals/<slug>.<lang>.json keyed by index with an 'expect' type guard."""
+    here = os.path.dirname(os.path.abspath(__file__)); name = os.path.basename(src)[:-5]; slug = name.rsplit(".", 1)[0]; lang = S.get("lang") or name.rsplit(".", 1)[-1]
+    shared = os.path.join(here, "visuals", slug + ".json")
+    if os.path.exists(shared):
+        D = json.load(open(shared, encoding="utf-8")); ids = {it["id"]: i for i, it in enumerate(items) if it.get("id")}
+        patches = D.get("i18n", {}).get(lang, {}); ok = lang == D.get("base_lang") or lang in D.get("i18n", {}); out = {}
+        for sid, v in D.items():
+            if sid.startswith("_") or sid in ("i18n", "base_lang") or sid not in ids or not ok: continue
+            out[str(ids[sid])] = _merge(v, patches[sid]) if sid in patches else v
+        if out: return out
+    legacy = os.path.join(here, "visuals", name + ".json")
+    return json.load(open(legacy, encoding="utf-8")) if os.path.exists(legacy) else {}
+
 def main():
     """build.py SCRIPT.json OUTDIR [--durs DURS.json]   DURS = {"durs": [...]} from render_long (HF_DURS_OUT); without it every slot is 2 s (preview)."""
     src, out = sys.argv[1], sys.argv[2]; S = json.load(open(src)); items = RL.flatten(S)
     durs = json.load(open(sys.argv[sys.argv.index("--durs") + 1]))["durs"] if "--durs" in sys.argv else [SLOT] * len(items)
     durs = [round(d * FPS) / FPS for d in durs]                     # whole frames, same as render_long's nfr
     starts = [sum(durs[:i]) for i in range(len(durs))]
-    ov_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "visuals", os.path.basename(src))
-    OV = json.load(open(ov_path)) if os.path.exists(ov_path) else {}
+    OV = load_overlay(src, S, items)
     import expert as X
     os.makedirs(os.path.join(out, "assets", "fonts"), exist_ok=True)
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "vendor", "gsap.min.js"), os.path.join(out, "assets", "gsap.min.js"))   # GSAP 3.12.5 vendored (no CDN at render time), licence note in vendor/GSAP-LICENSE.md
     for _f in ("BeVietnamPro-Medium.ttf", "BeVietnamPro-Bold.ttf", "BeVietnamPro-ExtraBold.ttf", "BeVietnamPro-Black.ttf"):   # Vietnamese-complete font (OFL), bundled: no fallback glyph mixing
         shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "fonts", _f), os.path.join(out, "assets", "fonts"))
     shutil.copy(os.path.join(os.path.dirname(RL.__file__), "assets", "fonts", "IBMPlexMono-Bold.ttf"), os.path.join(out, "assets", "fonts"))
@@ -406,7 +432,7 @@ def main():
         slots += f'<div class="slot clip" id="s{i}" data-start="{t0:.4f}" data-duration="{durs[i]:.4f}" data-track-index="0">{hud(S, sc)}<div class="cam">{h}</div></div>'
     page = f"""<!doctype html><html lang="{e(S['lang'])}"><head><meta charset="utf-8"><style>@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-Medium.ttf");font-weight:500}}@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-Bold.ttf");font-weight:600 700}}@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-ExtraBold.ttf");font-weight:800}}@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-Black.ttf");font-weight:900}}@font-face{{font-family:"PlexMono";src:url("assets/fonts/IBMPlexMono-Bold.ttf");font-weight:700}}{CSS}{X.CSS.split('/* chart */', 1)[1]}.cam{{position:absolute;inset:0;transform-origin:50% 47%}}.src{{position:absolute;left:130px;top:254px;font:600 34px BVP,sans-serif;color:#9aa8c4}}</style></head><body>
 <div id="stage" data-composition-id="hero" data-start="0" data-duration="{sum(durs):.4f}" data-width="1920" data-height="1080">{slots}
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="assets/gsap.min.js"></script>
 <script>const STARTS={json.dumps(starts)},DURS={json.dumps(durs)};const fmt=v=>v>=1e6?(v/1e6).toFixed(v%1e6?1:0)+'M':v>=1e3?Math.round(v/1e3)+'K':Math.round(v)+'';
 {JS % (json.dumps(kinds), ANIM)}
 {xjs}
