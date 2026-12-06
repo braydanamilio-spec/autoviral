@@ -1,0 +1,695 @@
+{
+ "outro": {
+  "takeaway": "Três tarefas seguras, quatro regras, e você confere antes.",
+  "action": "Escolha uma tarefa e teste hoje num produto só.",
+  "next": "Mais ferramentas de IA para lojas"
+ },
+ "lang": "pt-BR",
+ "tts": "auto",
+ "series": "IA PASSO A PASSO",
+ "ep": "LONGO 14",
+ "title": "3 jeitos seguros de usar IA numa lojinha",
+ "thumb": {
+  "line1": "IA NA SUA LOJA:",
+  "line2": "É SEGURO?",
+  "badge": "3",
+  "tag": "USOS SEGUROS"
+ },
+ "format": "qa",
+ "value_types": [
+  "decision_framework",
+  "checklist",
+  "comparison_table",
+  "pitfalls",
+  "runnable_code"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Exemplos marcados como inventados ou supostos são ilustrações. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+   "verified": "2026-12-06",
+   "claim": "Perguntas e respostas da FTC sobre a regra de avaliações e depoimentos de consumidores: quem escreve, cria ou vende uma avaliação falsa pode ser responsabilizado; não há proibição geral de avatares gerados por IA, mas depoimentos falsos continuam proibidos"
+  },
+  {
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "verified": "2026-12-06",
+   "claim": "Comunicado da FTC sobre a regra final contra avaliações falsas: busca coibir avaliações falsas geradas por IA; proíbe criar ou vender avaliações falsas, pagar por opinião e avaliações de pessoas internas sem divulgação"
+  },
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business",
+   "verified": "2026-12-06",
+   "claim": "Guia da FTC para proteger informações pessoais: cinco princípios; se você não tem necessidade legítima de negócio para informações pessoais sensíveis, não as guarde"
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/14328491",
+   "verified": "2026-12-06",
+   "claim": "Ajuda do YouTube sobre conteúdo alterado ou sintético: avise sobre conteúdo realista que faz uma pessoa real parecer dizer ou fazer algo, altera um lugar real ou mostra uma cena realista que não aconteceu; não é preciso para ideias, roteiros, títulos e miniaturas"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Guia para reduzir alucinações: as técnicas reduzem bastante, mas não eliminam as alucinações, então sempre valide as informações críticas"
+  }
+ ],
+ "native_review": false,
+ "chapters": [
+  {
+   "title": "Introdução",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "A IA é segura para a sua lojinha? Sim, para 3 tarefas e com 4 regras. No fim, você terá um plano curto para começar esta semana, sem orçamento grande.",
+     "lines": [
+      "IA NA SUA LOJA:",
+      "É SEGURO?"
+     ],
+     "tag": "3 USOS SEGUROS",
+     "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+    },
+    {
+     "v": "compare",
+     "say": "Há dois jeitos de usar a IA. Se você a trata como oráculo, confia em toda resposta e publica na hora. Se a trata como assistente, pede um rascunho, confere cada detalhe e edita com a sua própria voz.",
+     "title": "DOIS JEITOS DE USAR A IA",
+     "left": {
+      "title": "Oráculo",
+      "items": [
+       "Confiar em toda resposta",
+       "Publicar na hora",
+       "Pular a conferência",
+       "Passar dados de clientes"
+      ]
+     },
+     "right": {
+      "title": "Assistente",
+      "items": [
+       "Pedir um rascunho",
+       "Conferir cada detalhe",
+       "Editar com a sua voz",
+       "Usar só texto seu"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "oráculo",
+      "assistente"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Os três usos seguros são estes. Rascunhar descrições de produtos e respostas a clientes. Resumir o retorno dos clientes que você já tem. E planejar um calendário semanal de conteúdo. Cada um parte de material seu, e cada um termina com você conferindo o resultado.",
+     "title": "3 USOS SEGUROS",
+     "items": [
+      "Rascunhar descrições e respostas",
+      "Resumir o retorno dos clientes",
+      "Planejar o calendário da semana"
+     ],
+     "beats": [
+      "descrições",
+      "retorno",
+      "calendário"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Uso 1: rascunhos",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Uso um: rascunhos. Você traz os fatos, a IA traz as palavras. Ela é boa em transformar algumas anotações soltas numa descrição de produto arrumada ou numa resposta educada. Isso poupa tempo, desde que os fatos venham de você.",
+     "tag": "USO 1: RASCUNHOS",
+     "text": "Você traz os fatos, a IA traz as palavras.",
+     "beats": [
+      "fatos",
+      "palavras"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "terminal",
+     "say": "Eis um pedido para copiar. Dê os seus fatos, diga o tom e mande não acrescentar nenhuma outra afirmação.",
+     "title": "UM PEDIDO PARA COPIAR",
+     "nodes": [
+      "Seus fatos",
+      "O tom",
+      "Nada extra"
+     ],
+     "caption": "Copie e troque pelo seu produto",
+     "beats": [
+      "fatos",
+      "afirmação"
+     ],
+     "term": {
+      "title": "ilustração",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Escreva uma descrição curta e acolhedora de uma vela de cera de soja."
+       },
+       {
+        "out": "Fatos: feita à mão, aroma de cedro."
+       },
+       {
+        "out": "Não acrescente outras afirmações."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Um pedido vago, como faça soar incrível, convida a IA a preencher as lacunas, e ela pode inventar promessas. Um pedido com fatos é muito mais fácil de conferir.",
+     "title": "FATOS ENTRAM, FATOS SAEM",
+     "left": {
+      "title": "Pedido vago",
+      "items": [
+       "Faça soar incrível",
+       "A IA preenche os buracos",
+       "Pode inventar promessas"
+      ]
+     },
+     "right": {
+      "title": "Com fatos",
+      "items": [
+       "Seus próprios detalhes",
+       "Tom e tamanho",
+       "Sem promessas extras"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "vago",
+      "fatos"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Mensagens de clientes funcionam do mesmo jeito. O cliente pergunta sobre entrega ou troca. A IA rascunha a resposta. Você confere com a política da sua loja e só então envia. Se o rascunho promete algo que a sua loja não faz, corrija antes de sair da sua mão.",
+     "title": "RASCUNHAR RESPOSTAS",
+     "nodes": [
+      "O cliente pergunta",
+      "A IA rascunha",
+      "Você confere e envia"
+     ],
+     "caption": "Quem aperta enviar é você",
+     "beats": [
+      "entrega",
+      "política"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Antes de publicar, faça quatro conferências. Compare cada detalhe com o produto real. Confira preço e estoque você mesmo. Leia em voz alta para ouvir se soa como você. E apague toda promessa que você não consegue provar.",
+     "title": "ANTES DE PUBLICAR",
+     "items": [
+      "Bata com o produto real",
+      "Confira preço e estoque",
+      "Leia em voz alta",
+      "Apague promessas sem prova"
+     ],
+     "beats": [
+      "produto real",
+      "preço",
+      "promessa"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "quote",
+     "say": "A IA não sabe os seus preços, o seu estoque nem os seus prazos de entrega. Isso mora na sua loja, não no modelo. A tabela de preços é você.",
+     "tag": "ELA NÃO SABE",
+     "text": "A tabela de preços é você.",
+     "beats": [
+      "preços",
+      "tabela de preços"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Uso 2: resumos",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Uso dois: resumir o retorno que você já tem. Isso quer dizer mensagens, comentários, e-mails dos seus próprios clientes, e não material tirado de outro lugar.",
+     "tag": "USO 2: RESUMOS",
+     "text": "O seu retorno, em minutos.",
+     "beats": [
+      "retorno",
+      "e-mails"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "O fluxo tem quatro passos. Junte as mensagens que são suas. Tire nomes e contatos. Peça à IA para agrupar em temas. Depois confira os temas com os originais. Se um tema surpreender, vá ler os comentários de verdade por trás dele.",
+     "title": "DO RETORNO À AÇÃO",
+     "nodes": [
+      "Junte as mensagens",
+      "Tire nomes e contatos",
+      "Peça os temas",
+      "Confira os originais"
+     ],
+     "caption": "Tire os dados pessoais antes",
+     "beats": [
+      "Tire",
+      "temas"
+     ],
+     "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+    },
+    {
+     "v": "terminal",
+     "say": "Eis o pedido. Cole os comentários sem os nomes. Peça temas, com as palavras exatas. E mande dizer não está claro quando não tiver certeza. Essa frase ajuda a resposta a ficar honesta.",
+     "title": "UM PEDIDO DE RESUMO",
+     "nodes": [
+      "Sem nomes",
+      "Agrupar temas",
+      "Dizer: não está claro"
+     ],
+     "caption": "Copie do jeito que está",
+     "beats": [
+      "sem nomes",
+      "palavras exatas"
+     ],
+     "term": {
+      "title": "ilustração",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Estes são comentários de clientes, sem os nomes."
+       },
+       {
+        "out": "Agrupe em temas. Cite as palavras exatas."
+       },
+       {
+        "out": "Se não tiver certeza, diga: não está claro."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "compare",
+     "say": "Conheça o limite. Um resumo é bom para notar temas que se repetem, mas não é prova. Toda contagem e toda citação você precisa achar de novo nos comentários de verdade.",
+     "title": "RESUMO OU PROVA",
+     "left": {
+      "title": "Serve para",
+      "items": [
+       "Notar temas repetidos",
+       "Agrupar comentários",
+       "Sugerir perguntas"
+      ]
+     },
+     "right": {
+      "title": "Não é prova",
+      "items": [
+       "Contagem que você não conferiu",
+       "Palpite sobre o motivo",
+       "Citação não achada de novo"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "temas",
+      "prova"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "E os dados pessoais? O guia da FTC diz que, sem necessidade legítima de negócio para dados sensíveis, não os guarde. Deixe-os fora dos pedidos também. Um comentário vale o mesmo sem o nome.",
+     "value": "MENOS",
+     "label": "dados pessoais: se não precisa, não guarde",
+     "beats": [
+      "FTC",
+      "necessidade legítima"
+     ],
+     "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+    }
+   ]
+  },
+  {
+   "title": "Uso 3: calendário",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Uso três: planejar o calendário de conteúdo da semana. Você trava na hora de decidir o que postar. A IA pode dar uma lista de ideias em poucos minutos, e a página em branco deixa de ser a parte difícil.",
+     "tag": "USO 3: CALENDÁRIO",
+     "text": "O que eu posto nesta semana?",
+     "beats": [
+      "semana",
+      "ideias"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "flow",
+     "say": "Você dá o seu objetivo e os seus produtos. A IA rascunha um plano. Você escolhe o que serve e ajusta. Só depois agenda as postagens. Mantenha o plano curto, para conseguir segui-lo de verdade.",
+     "title": "O PLANO DA SEMANA",
+     "nodes": [
+      "Objetivo e produtos",
+      "A IA rascunha o plano",
+      "Você escolhe e edita",
+      "Agende as postagens"
+     ],
+     "caption": "O plano continua sendo seu",
+     "beats": [
+      "objetivo",
+      "plano"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "terminal",
+     "say": "Um pedido de exemplo. Peça uma semana de postagens. Use só os produtos que você listar. E sem ofertas, sem preços.",
+     "title": "UM PEDIDO DE CALENDÁRIO",
+     "nodes": [
+      "Uma semana",
+      "Tipos variados",
+      "Só produtos reais"
+     ],
+     "caption": "Copie e troque pela sua loja",
+     "beats": [
+      "semana",
+      "produtos"
+     ],
+     "term": {
+      "title": "ilustração",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Planeje uma semana de postagens de uma loja de velas."
+       },
+       {
+        "out": "Misture: passo a passo, bastidores, pergunta de cliente."
+       },
+       {
+        "out": "Use só os produtos que eu listar. Sem preços."
+       }
+      ]
+     },
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "points",
+     "say": "Mantenha o conteúdo com a sua cara. Use fotos reais dos seus produtos. Conte as suas histórias de verdade. Confira as datas das postagens com o seu estoque. E nunca prometa o que você não consegue entregar.",
+     "title": "FIQUE COM A SUA CARA",
+     "items": [
+      "Fotos reais do produto",
+      "Suas histórias de verdade",
+      "Datas batem com o estoque",
+      "Sem exagerar nas promessas"
+     ],
+     "beats": [
+      "fotos reais",
+      "estoque"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "compare",
+     "say": "Divida o trabalho com clareza. A IA sugere assuntos, tipos de postagem e dias para postar. Ofertas, preços e datas de entrega são decisão só sua. Uma postagem que promete uma data que você não cumpre custa mais que um espaço vazio.",
+     "title": "PLANEJAR OU PROMETER",
+     "left": {
+      "title": "A IA sugere",
+      "items": [
+       "Assuntos das postagens",
+       "Tipos de postagem",
+       "Dias para postar"
+      ]
+     },
+     "right": {
+      "title": "Você decide",
+      "items": [
+       "Ofertas",
+       "Preços",
+       "Datas de entrega"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Ofertas",
+      "preços"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    }
+   ]
+  },
+  {
+   "title": "Quatro regras",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Regra um: nunca invente. Nada de avaliação inventada, nada de depoimento inventado, nenhuma afirmação que você não prova. Se uma frase daria vergonha diante de um cliente, corte.",
+     "tag": "REGRA 1: NUNCA INVENTE",
+     "text": "Nem avaliações inventadas. Nem afirmações inventadas.",
+     "beats": [
+      "avaliações",
+      "depoimento"
+     ],
+     "src": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+    },
+    {
+     "v": "stat",
+     "say": "Não é só ética. A FTC, a Comissão Federal de Comércio dos EUA, tem uma regra que alcança quem escreve, cria ou vende avaliação falsa. Ela quer coibir as feitas por IA.",
+     "value": "SEM FALSAS",
+     "label": "avaliações inventadas, até as escritas por IA, entram na regra da FTC",
+     "beats": [
+      "Comissão Federal",
+      "falsa"
+     ],
+     "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+    },
+    {
+     "v": "compare",
+     "say": "Uma avaliação real foi escrita por um cliente e citada como ele escreveu. Uma falsa foi escrita por uma IA, vem de um cliente que não existe ou foi premiada só por elogiar.",
+     "title": "REAL OU FALSA",
+     "left": {
+      "title": "Real",
+      "items": [
+       "Um cliente escreveu",
+       "Citada como escrita",
+       "Inclui também o ruim"
+      ]
+     },
+     "right": {
+      "title": "Falsa",
+      "items": [
+       "A IA escreveu",
+       "Cliente que não existe",
+       "Premiada só por elogio"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "cliente escreveu",
+      "IA escreveu"
+     ],
+     "src": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+    },
+    {
+     "v": "quote",
+     "say": "Regra dois: confira você mesmo fatos e preços. O guia para reduzir alucinações diz que as técnicas reduzem, mas não eliminam, então sempre valide as informações críticas. Para uma loja, isso quer dizer preços, ingredientes, tamanhos e prazos de entrega.",
+     "tag": "REGRA 2: CONFIRA",
+     "text": "Fatos e preços: quem confere é você.",
+     "beats": [
+      "alucinações",
+      "valide"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Regra três: nada de dados pessoais de clientes nos pedidos. Sem nomes nem e-mails. Sem endereço nem telefone. Sem dados de pagamento. Use só texto limpo.",
+     "title": "REGRA 3: PRIVACIDADE",
+     "items": [
+      "Sem nomes ou e-mails",
+      "Sem endereço ou telefone",
+      "Sem dados de pagamento",
+      "Só texto limpo"
+     ],
+     "beats": [
+      "nomes",
+      "pagamento"
+     ],
+     "src": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+    },
+    {
+     "v": "quote",
+     "say": "Regra quatro: avise quando a plataforma exigir que você diga que usou IA. Cada plataforma tem as suas regras, então leia a página oficial de ajuda do lugar onde você posta. As regras mudam, e a página é a fonte.",
+     "tag": "REGRA 4: AVISE",
+     "text": "Leia as regras de onde você posta.",
+     "beats": [
+      "plataforma",
+      "regras"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "v": "compare",
+     "say": "Um exemplo do YouTube. É preciso avisar se um conteúdo realista faz uma pessoa real parecer dizer ou fazer algo, altera um lugar real ou mostra uma cena que nunca aconteceu. Mas usar IA para ideias, roteiros ou títulos não exige aviso. Outras plataformas diferem, então confira cada uma.",
+     "title": "YOUTUBE: AVISAR",
+     "left": {
+      "title": "Precisa avisar",
+      "items": [
+       "Pessoa real citada errado",
+       "Lugar real alterado",
+       "Cena que nunca ocorreu"
+      ]
+     },
+     "right": {
+      "title": "Não precisa",
+      "items": [
+       "Buscar ideias",
+       "Rascunhar um roteiro",
+       "Títulos e miniaturas"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "avisar",
+      "roteiro"
+     ],
+     "src": "https://support.google.com/youtube/answer/14328491"
+    }
+   ]
+  },
+  {
+   "title": "Aprofundando",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Agora, um exemplo trabalhado. Imagine que uma lojinha de velas pede a uma IA uma descrição. A loja e o rascunho são inventados para esta ilustração.",
+     "lines": [
+      "UM EXEMPLO",
+      "NA PRÁTICA"
+     ],
+     "tag": "UMA LOJA INVENTADA",
+     "src": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "O rascunho da IA diz queima para sempre, não causa alergia e a melhor da cidade. Nada disso está nos fatos da dona. Ela mantém os detalhes reais, do rótulo e do fornecedor, e usa só avaliações reais. Essa é toda a diferença entre um rascunho e um anúncio.",
+     "title": "RASCUNHO DA IA OU FATOS REAIS",
+     "left": {
+      "title": "Rascunho da IA (inventado)",
+      "items": [
+       "Queima para sempre",
+       "Não causa alergia",
+       "A melhor da cidade"
+      ]
+     },
+     "right": {
+      "title": "Seus fatos",
+      "items": [
+       "Tempo de queima do rótulo",
+       "Ingredientes do fornecedor",
+       "Só avaliações reais"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "queima para sempre",
+      "fatos"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Uma rotina semanal. Rascunhe com a IA. Confira fatos e preços. Tire os dados pessoais antes de colar. Avise onde for preciso. E anote o que você editou.",
+     "title": "ROTINA SEMANAL",
+     "items": [
+      "Rascunhe com a IA",
+      "Confira fatos e preços",
+      "Tire dados pessoais antes",
+      "Avise onde for preciso"
+     ],
+     "beats": [
+      "rotina",
+      "dados pessoais"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Limites honestos. Para afirmações de saúde ou segurança, e para conselho jurídico ou tributário, a IA não substitui uma pessoa qualificada. Consulte uma também. As regras variam de lugar para lugar.",
+     "title": "QUANDO CONSULTAR UM PROFISSIONAL",
+     "nodes": [
+      "Saúde ou segurança",
+      "Jurídico ou tributário",
+      "Consulte alguém qualificado"
+     ],
+     "caption": "Muita coisa em jogo: pergunte a uma pessoa",
+     "beats": [
+      "saúde",
+      "jurídico"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Resumo",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Resumindo. Três tarefas: rascunhos, resumos do seu próprio retorno e um calendário de conteúdo. Quatro regras: nunca invente, confira você mesmo, deixe dados de clientes fora dos pedidos e avise quando for preciso.",
+     "title": "RESUMO",
+     "items": [
+      "Rascunhos",
+      "Resumos do seu retorno",
+      "Um calendário de conteúdo",
+      "Quatro regras, sempre"
+     ],
+     "beats": [
+      "Três tarefas",
+      "Quatro regras"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Uma semana inicial simples, que é sugestão nossa, não um estudo. Rascunhe uma descrição. Resuma o retorno já limpo. Depois planeje a semana seguinte.",
+     "title": "SEMANA INICIAL (SUGESTÃO)",
+     "nodes": [
+      "Rascunhar uma descrição",
+      "Resumir o retorno limpo",
+      "Planejar a próxima semana"
+     ],
+     "caption": "Sugestão nossa, ajuste como quiser",
+     "beats": [
+      "descrição",
+      "semana"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Então, a IA é segura para a sua lojinha? Para essas três tarefas, sim, desde que você confira antes. Experimente hoje: escolha uma tarefa e teste num produto só.",
+     "title": "EXPERIMENTE AGORA",
+     "items": [
+      "Escolha uma das três",
+      "Dê os seus fatos",
+      "Confira cada detalhe",
+      "Só então publique"
+     ],
+     "beats": [
+      "IA",
+      "segura"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  }
+ ]
+}

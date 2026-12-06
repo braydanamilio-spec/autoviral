@@ -1,0 +1,203 @@
+{
+ "outro": {
+  "takeaway": "Uma tarefa, três partes, conferência humana.",
+  "action": "Escreva hoje uma tarefa em uma frase.",
+  "next": "Golpes feitos com IA"
+ },
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA PASSO A PASSO",
+ "ep": "EP 14",
+ "title": "Automatize uma tarefa chata, com segurança",
+ "steps": [
+  "TAREFA",
+  "PARTES",
+  "SEGURO",
+  "RESUMO"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Uma tarefa chata?",
+    "Só 3 partes."
+   ],
+   "say": "Uma tarefa chata? Só 3 partes.",
+   "src": "https://docs.n8n.io/workflows/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "CONFIRA",
+   "sub": "e não só rode",
+   "say": "Automatize e depois confira.",
+   "src": "https://docs.n8n.io/workflows/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "sub": "Um exemplo inventado",
+   "caption": "A TAREFA",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "quando: toda segunda"
+     },
+     {
+      "out": "fazer: copiar linhas novas ✓"
+     }
+    ]
+   },
+   "say": "Comece pequeno. Toda segunda, copie as respostas novas para uma planilha.",
+   "src": "https://docs.n8n.io/workflows/"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "1+",
+   "label": "gatilho para rodar sozinho",
+   "sub": "A documentação oficial",
+   "say": "Todo fluxo em produção precisa de pelo menos um gatilho.",
+   "src": "https://docs.n8n.io/workflows/components/nodes/"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 1,
+   "title": "3 PARTES",
+   "items": [
+    "Gatilho: o que dá a partida",
+    "Ação: o que ela faz",
+    "Conferência: o que houve"
+   ],
+   "sub": "Parte 1",
+   "say": "Um: um gatilho dá a partida.",
+   "src": "https://docs.n8n.io/workflows/components/nodes/"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 2,
+   "title": "3 PARTES",
+   "items": [
+    "Gatilho: o que dá a partida",
+    "Ação: o que ela faz",
+    "Conferência: o que houve"
+   ],
+   "sub": "Parte 2",
+   "say": "Dois: uma ação faz o serviço.",
+   "src": "https://docs.n8n.io/workflows/components/nodes/"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "sub": "Um exemplo inventado",
+   "caption": "DADOS FALSOS",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "teste: só linhas falsas"
+     },
+     {
+      "out": "dados reais intactos ✓"
+     }
+    ]
+   },
+   "say": "Teste antes com dados falsos, para o erro não custar nada. Dado fixado serve só para teste, a execução real o ignora.",
+   "src": "https://docs.n8n.io/data/data-pinning/",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 3,
+   "title": "3 PARTES",
+   "items": [
+    "Gatilho: o que dá a partida",
+    "Ação: o que ela faz",
+    "Conferência: o que houve"
+   ],
+   "sub": "Parte 3",
+   "say": "Três: uma conferência mostra o que rodou.",
+   "src": "https://docs.n8n.io/workflows/executions/",
+   "layer": "expert"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "ENVIAR, GASTAR, APAGAR?",
+   "sub": "Pergunte a uma pessoa antes",
+   "say": "E enviar, gastar ou apagar? Pergunte antes a uma pessoa.",
+   "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 3,
+   "title": "RESUMO",
+   "items": [
+    "Uma tarefa pequena",
+    "Gatilho, ação, conferência",
+    "Uma pessoa aprova o risco"
+   ],
+   "sub": "Resumo",
+   "say": "Resumindo: uma tarefa pequena, três partes, uma conferência humana.",
+   "src": "https://docs.n8n.io/workflows/"
+  },
+  {
+   "v": "next",
+   "step": 3,
+   "title": "EXPERIMENTE",
+   "hint": "Escreva uma tarefa chata em uma frase",
+   "sub": "Próximo: golpes feitos com IA",
+   "say": "E aquela tarefa chata, quais são as três partes? Experimente: escreva em uma frase.",
+   "src": "https://docs.n8n.io/workflows/"
+  }
+ ],
+ "format": "mini_project",
+ "value_types": [
+  "runnable_code",
+  "checklist",
+  "pitfalls"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Exemplos marcados como inventados ou supostos são ilustrações. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://docs.n8n.io/workflows/",
+   "verified": "2026-12-06",
+   "claim": "Um fluxo é um conjunto de nós ligados para automatizar um processo; ele começa quando uma condição de gatilho acontece"
+  },
+  {
+   "url": "https://docs.n8n.io/workflows/executions/",
+   "verified": "2026-12-06",
+   "claim": "Dois modos de execução (manual e produção); gatilhos de agendamento, webhook e consulta; lista de execuções por fluxo ou de todos os fluxos"
+  },
+  {
+   "url": "https://docs.n8n.io/data/data-pinning/",
+   "verified": "2026-12-06",
+   "claim": "Fixar dados guarda a saída de um nó para reuso durante o desenvolvimento e evita consumir limites de recursos externos; não vale em produção"
+  },
+  {
+   "url": "https://docs.n8n.io/workflows/components/nodes/",
+   "verified": "2026-12-06",
+   "claim": "Nós são os blocos de construção; todo fluxo em produção precisa de pelo menos um gatilho; ações são operações específicas"
+  },
+  {
+   "url": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+   "verified": "2026-12-06",
+   "claim": "Revisão humana antes de uma ferramenta de IA rodar: o fluxo pausa, a pessoa vê a ação e aprova ou nega; serve para ações irreversíveis"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

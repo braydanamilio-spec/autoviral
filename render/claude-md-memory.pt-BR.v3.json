@@ -1,0 +1,201 @@
+{
+ "outro": {
+  "takeaway": "Bilhete orienta, cadeado impõe.",
+  "action": "Hoje, transforme uma regra dura em deny.",
+  "next": "Agentes de IA"
+ },
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA PASSO A PASSO",
+ "ep": "EP 14",
+ "title": "A IA quebrou a sua regra: bilhete ou cadeado?",
+ "steps": [
+  "BILHETE",
+  "A REGRA",
+  "CADEADO",
+  "3 REGRAS"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "A IA quebrou a regra 1.",
+    "De novo?"
+   ],
+   "say": "A sua IA quebrou a regra número 1. De novo?",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "BILHETE",
+   "sub": "e não cadeado",
+   "say": "Arquivo de memória é bilhete, não cadeado.",
+   "src": "https://code.claude.com/docs/en/memory"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "sub": "Da página de boas práticas",
+   "caption": "A REGRA",
+   "tone": "cyan",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Nunca leia o .env"
+     },
+     {
+      "out": "IA: quase sempre obedece ✓"
+     }
+    ]
+   },
+   "say": "Você escreve: nunca leia o arquivo de senhas. A IA trata como conselho.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "QUASE",
+   "label": "toda vez, não sempre",
+   "sub": "A página de boas práticas",
+   "say": "Quase toda vez. Mas quase não é sempre.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "PRECISA SER SEMPRE?",
+   "sub": "Use um cadeado",
+   "say": "E se precisar ser sempre? Use um cadeado.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 REGRAS",
+   "items": [
+    "Só o que ela não acha",
+    "Regra dura: hook ou deny",
+    "Menos de 200 linhas"
+   ],
+   "sub": "Regra 1",
+   "say": "Um: escreva só o que a IA não acha sozinha.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 REGRAS",
+   "items": [
+    "Só o que ela não acha",
+    "Regra dura: hook ou deny",
+    "Menos de 200 linhas"
+   ],
+   "sub": "Regra 2",
+   "say": "Dois: regra sem exceção pede um hook ou uma regra deny.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "sub": "Encurtado da documentação",
+   "caption": "SAÍDA 2",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "exit 2"
+     },
+     {
+      "out": "Bloqueado: .env protegido ✗"
+     }
+    ]
+   },
+   "say": "Um hook é um script. Se o caminho é protegido, ele sai com o código 2: bloqueado.",
+   "src": "https://code.claude.com/docs/en/hooks-guide",
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "200",
+   "label": "linhas por arquivo, a meta da documentação",
+   "sub": "A documentação de memória",
+   "say": "Três: mantenha o arquivo abaixo de 200 linhas.",
+   "src": "https://code.claude.com/docs/en/memory",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 REGRAS",
+   "items": [
+    "Só o que ela não acha",
+    "Regra dura: hook ou deny",
+    "Menos de 200 linhas"
+   ],
+   "sub": "Regra 3",
+   "say": "Três: menos de 200 linhas, para cada linha contar.",
+   "src": "https://code.claude.com/docs/en/memory",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 3,
+   "title": "RESUMO",
+   "items": [
+    "Bilhete orienta",
+    "Cadeado para regra dura",
+    "Mantenha curto"
+   ],
+   "sub": "Resumo",
+   "say": "Resumindo: bilhete orienta, cadeado impõe, e o arquivo fica curto.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "v": "next",
+   "step": 3,
+   "title": "EXPERIMENTE",
+   "hint": "Transforme uma regra dura em regra deny",
+   "sub": "Próximo: agentes de IA",
+   "say": "Ela vai quebrar a regra de novo? Tranque as duras. Experimente com uma.",
+   "src": "https://code.claude.com/docs/en/best-practices"
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "runnable_code",
+  "analysis"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Exemplos marcados como inventados ou supostos são ilustrações. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://code.claude.com/docs/en/memory",
+   "verified": "2026-12-06",
+   "claim": "Documentação de memória: o arquivo de instruções é contexto, não configuração imposta; menos de 200 linhas por arquivo"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "verified": "2026-12-06",
+   "claim": "Boas práticas: regras sem exceção pertencem a um hook ou regra deny; a IA segue instruções escritas quase sempre, não sempre"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/hooks-guide",
+   "verified": "2026-12-06",
+   "claim": "Guia de hooks: um hook PreToolUse pode bloquear edições em arquivos protegidos saindo com o código 2"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

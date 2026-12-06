@@ -1,0 +1,618 @@
+{
+ "outro": {
+  "takeaway": "Uma tarefa: um gatilho, uma ação e uma conferência.",
+  "action": "Escreva hoje uma tarefa chata em uma frase.",
+  "next": "Golpes feitos com IA"
+ },
+ "lang": "pt-BR",
+ "tts": "auto",
+ "series": "IA PASSO A PASSO",
+ "ep": "LONGO 14",
+ "title": "Automatize uma tarefa chata, com segurança",
+ "thumb": {
+  "line1": "UMA TAREFA CHATA:",
+  "line2": "TRÊS PARTES",
+  "badge": "!",
+  "tag": "BÁSICO DE AUTOMAÇÃO"
+ },
+ "format": "mini_project",
+ "value_types": [
+  "runnable_code",
+  "decision_framework",
+  "checklist",
+  "comparison_table",
+  "pitfalls"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Exemplos marcados como inventados ou supostos são ilustrações. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://docs.n8n.io/workflows/",
+   "verified": "2026-12-06",
+   "claim": "Um fluxo é um conjunto de nós ligados para automatizar um processo; ele começa quando uma condição de gatilho acontece"
+  },
+  {
+   "url": "https://docs.n8n.io/glossary/",
+   "verified": "2026-12-06",
+   "claim": "Glossário: execução é uma única rodada; nó de gatilho inicia o fluxo; credencial são dados de autenticação guardados; dados fixados são ignorados em produção; execução manual e de produção"
+  },
+  {
+   "url": "https://docs.n8n.io/workflows/executions/",
+   "verified": "2026-12-06",
+   "claim": "Dois modos de execução (manual e produção); gatilhos de agendamento, webhook e consulta; lista de execuções por fluxo ou de todos os fluxos"
+  },
+  {
+   "url": "https://docs.n8n.io/data/data-pinning/",
+   "verified": "2026-12-06",
+   "claim": "Fixar dados guarda a saída de um nó para reuso durante o desenvolvimento e evita consumir limites de recursos externos; não vale em produção; dados de teste podem ser montados com os nós Code ou Edit Fields"
+  },
+  {
+   "url": "https://docs.n8n.io/flow-logic/error-handling/",
+   "verified": "2026-12-06",
+   "claim": "O fluxo de erro começa com um Error Trigger, um fluxo de erro pode atender vários fluxos, exemplos de alertas; nó Stop and Error"
+  },
+  {
+   "url": "https://docs.n8n.io/workflows/components/nodes/",
+   "verified": "2026-12-06",
+   "claim": "Nós são os blocos de construção; gatilhos começam com eventos; todo fluxo em produção precisa de pelo menos um gatilho; ações são operações específicas; opções Retry On Fail e On Error"
+  },
+  {
+   "url": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+   "verified": "2026-12-06",
+   "claim": "Revisão humana antes de uma ferramenta de IA rodar: o fluxo pausa, a pessoa vê a ação e aprova ou nega; serve para ações irreversíveis; comece com a revisão ligada e reduza a supervisão conforme a confiança cresce"
+  }
+ ],
+ "native_review": false,
+ "chapters": [
+  {
+   "title": "Introdução",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Toda semana a mesma tarefa chata, e se ela rodasse sozinha? São só 3 partes. Neste vídeo você vai planejar uma automação bem pequena: um gatilho, uma ação e uma conferência.",
+     "lines": [
+      "UMA TAREFA CHATA.",
+      "TRÊS PARTES."
+     ],
+     "tag": "BÁSICO DE AUTOMAÇÃO",
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "compare",
+     "say": "Olha a diferença. No manual, você precisa lembrar, faz cada passo e torce para nada ter escapado. No fluxo automático, um gatilho dá a partida, as ações fazem o serviço e uma conferência avisa o resultado.",
+     "title": "MANUAL OU AUTOMÁTICO",
+     "left": {
+      "title": "No manual",
+      "items": [
+       "Você lembra",
+       "Você faz cada passo",
+       "Você torce para dar certo"
+      ]
+     },
+     "right": {
+      "title": "Automático",
+      "items": [
+       "Um gatilho dá a partida",
+       "Ações fazem os passos",
+       "Uma conferência avisa"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "lembrar",
+      "avisa"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "points",
+     "say": "Este é o plano. Escolha uma tarefa pequena. Defina o gatilho. Some uma ação e uma conferência. Teste com dados falsos. E peça o aval de uma pessoa antes de qualquer passo que envia, gasta ou apaga.",
+     "title": "O PLANO",
+     "items": [
+      "Escolha uma tarefa pequena",
+      "Defina o gatilho",
+      "Ação e conferência",
+      "Teste com dados falsos",
+      "Passo de risco: uma pessoa aprova"
+     ],
+     "beats": [
+      "tarefa pequena",
+      "dados falsos"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    }
+   ]
+  },
+  {
+   "title": "Escolha uma tarefa",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Passo um: comece pequeno. Escolha uma tarefa chata, repetida e fácil de contar numa frase só. Se você não consegue explicar em uma frase, ela é grande demais para a primeira vez.",
+     "tag": "PASSO 1: COMECE PEQUENO",
+     "text": "Uma tarefa. Uma frase.",
+     "beats": [
+      "pequeno",
+      "uma frase"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "points",
+     "say": "Uma boa tarefa para começar tem três marcas. Ela se repete com frequência. Os passos são sempre os mesmos. E, se der erro, é barato desfazer. Copiar linhas, arquivar um relatório ou arrumar uma lista servem bem.",
+     "title": "BOA PRIMEIRA TAREFA",
+     "items": [
+      "Repete com frequência",
+      "Mesmos passos sempre",
+      "Errar sai barato"
+     ],
+     "beats": [
+      "repete",
+      "mesmos",
+      "barato"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "compare",
+     "say": "Compare duas ideias, ambas inventadas. Copiar as respostas novas de um formulário para uma planilha, toda segunda, é pequeno e seguro. Deixar um robô responder todo cliente e devolver dinheiro de pedidos é grande, e mexe com dinheiro. Comece pelo primeiro.",
+     "title": "PEQUENA OU GRANDE DEMAIS",
+     "left": {
+      "title": "Comece aqui",
+      "items": [
+       "Copiar respostas novas",
+       "Rodar toda segunda",
+       "Fácil de desfazer"
+      ]
+     },
+     "right": {
+      "title": "Grande demais por ora",
+      "items": [
+       "Responder clientes",
+       "Devolver dinheiro",
+       "Difícil de desfazer"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "segunda",
+      "devolver dinheiro"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "flow",
+     "say": "Escreva em uma frase com três lacunas. Quando isto acontecer, faça aquilo e me conte o resultado. Por exemplo: toda segunda, copie as respostas novas para uma planilha e anote quantas linhas foram.",
+     "title": "O TESTE DA FRASE",
+     "nodes": [
+      "Quando isto acontecer",
+      "Faça aquilo",
+      "Me conte o resultado"
+     ],
+     "caption": "Modelo nosso, ajuste à vontade",
+     "beats": [
+      "segunda",
+      "linhas"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    }
+   ]
+  },
+  {
+   "title": "Gatilho e ação",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Passo dois: o gatilho. É o que faz o fluxo começar. A documentação do n8n diz que os gatilhos iniciam um fluxo em resposta a eventos ou condições específicas nos seus serviços.",
+     "tag": "PASSO 2: O GATILHO",
+     "text": "O que dá a partida?",
+     "beats": [
+      "começar",
+      "eventos"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/"
+    },
+    {
+     "v": "stat",
+     "say": "Existe uma regra na documentação do n8n. Todo fluxo em produção precisa de pelo menos um gatilho, que decide quando o fluxo roda. Sem gatilho, nada roda automaticamente.",
+     "value": "PELO MENOS UM",
+     "label": "gatilho em todo fluxo em produção",
+     "beats": [
+      "pelo menos um",
+      "gatilho"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/"
+    },
+    {
+     "v": "points",
+     "say": "A página sobre execuções cita três tipos comuns de gatilho. O agendamento, que dispara em horários marcados. O webhook, que dispara quando outro serviço manda um pedido. E a consulta periódica, que fica olhando se chegou dado novo.",
+     "title": "3 TIPOS DE GATILHO",
+     "items": [
+      "Agendamento: horários marcados",
+      "Webhook: chega um pedido",
+      "Consulta: busca dado novo"
+     ],
+     "beats": [
+      "agendamento",
+      "webhook",
+      "consulta"
+     ],
+     "src": "https://docs.n8n.io/workflows/executions/"
+    },
+    {
+     "v": "quote",
+     "say": "Passo três: a ação. Ações são operações que cumprem uma tarefa específica, como buscar dados, mudar um valor ou enviar para algum lugar. No primeiro fluxo, fique com duas ou três ações.",
+     "tag": "PASSO 3: A AÇÃO",
+     "text": "Um serviço por passo.",
+     "beats": [
+      "específica",
+      "duas ou três"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/"
+    },
+    {
+     "v": "flow",
+     "say": "Pense em linha reta. Busque os dados. Arrume os valores. Coloque tudo no lugar certo. Cada passo é um nó, e cada nó faz uma coisinha só. Assim você enxerga onde o problema começa.",
+     "title": "UMA LINHA RETA",
+     "nodes": [
+      "Buscar as linhas novas",
+      "Arrumar os valores",
+      "Gravar na planilha"
+     ],
+     "caption": "Um nó, uma tarefa",
+     "beats": [
+      "Busque",
+      "nó"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/"
+    },
+    {
+     "v": "compare",
+     "say": "Passos só de leitura são os mais seguros. Ler e copiar não machuca ninguém. Já enviar, pagar e apagar mexem com o mundo lá fora, e nem sempre dá para voltar atrás. Marque esses passos desde já.",
+     "title": "AÇÕES SEGURAS OU ARRISCADAS",
+     "left": {
+      "title": "Seguras",
+      "items": [
+       "Ler uma lista",
+       "Copiar um valor",
+       "Anotar um lembrete"
+      ]
+     },
+     "right": {
+      "title": "Arriscadas",
+      "items": [
+       "Enviar mensagem",
+       "Gastar dinheiro",
+       "Apagar qualquer coisa"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "leitura",
+      "apagar"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/"
+    }
+   ]
+  },
+  {
+   "title": "Conferir e registrar",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Passo quatro: a conferência. Uma automação que você não enxerga é uma automação em que você não confia. Depois de cada rodada, você quer saber: começou, o que fez e se terminou.",
+     "tag": "PASSO 4: CONFERIR E REGISTRAR",
+     "text": "O que rodou? Deu certo?",
+     "beats": [
+      "enxerga",
+      "terminou"
+     ],
+     "src": "https://docs.n8n.io/workflows/executions/"
+    },
+    {
+     "v": "stat",
+     "say": "No n8n, uma rodada de um fluxo se chama execução. A documentação define a execução como uma única rodada do fluxo, e a lista de execuções mostra cada uma delas.",
+     "value": "EXECUÇÃO",
+     "label": "uma única rodada de um fluxo",
+     "beats": [
+      "execução",
+      "única rodada"
+     ],
+     "src": "https://docs.n8n.io/glossary/"
+    },
+    {
+     "v": "points",
+     "say": "Então registre o que rodou. Em cada rodada, anote quando começou, como terminou e quantos itens tocou. A lista de execuções do n8n mostra as rodadas de um fluxo ou de todos eles.",
+     "title": "O QUE REGISTRAR",
+     "items": [
+      "Quando começou",
+      "Como terminou",
+      "Quantos itens tocou",
+      "O que mudou"
+     ],
+     "beats": [
+      "começou",
+      "terminou"
+     ],
+     "src": "https://docs.n8n.io/workflows/executions/"
+    },
+    {
+     "v": "flow",
+     "say": "Quando falhar, você quer ficar sabendo. No n8n dá para definir um fluxo de erro. Ele começa com um gatilho de erro, e um mesmo fluxo de erro pode atender vários fluxos. Um uso comum é mandar um alerta.",
+     "title": "QUANDO FALHA",
+     "nodes": [
+      "Uma rodada falha",
+      "O fluxo de erro entra",
+      "Você recebe um alerta"
+     ],
+     "caption": "Visto na documentação do n8n",
+     "beats": [
+      "falhar",
+      "alerta"
+     ],
+     "src": "https://docs.n8n.io/flow-logic/error-handling/"
+    }
+   ]
+  },
+  {
+   "title": "Dados falsos",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Passo cinco: teste com dados falsos. Nunca aponte uma automação nova para clientes de verdade ou dinheiro de verdade. Monte algumas linhas de mentira, com casos esquisitos, como um campo vazio ou um nome enorme.",
+     "tag": "PASSO 5: DADOS FALSOS",
+     "text": "Primeiro, linhas de mentira.",
+     "beats": [
+      "mentira",
+      "vazio"
+     ],
+     "src": "https://docs.n8n.io/data/data-pinning/"
+    },
+    {
+     "v": "stat",
+     "say": "O n8n tem um recurso para isso, o fixar dados. Ele guarda a saída de um nó para as próximas rodadas reaproveitarem, em vez de buscar tudo de novo. E assim você não gasta os limites de serviços externos.",
+     "value": "FIXE",
+     "label": "e reaproveite dados salvos enquanto monta",
+     "beats": [
+      "fixar",
+      "limites"
+     ],
+     "src": "https://docs.n8n.io/data/data-pinning/"
+    },
+    {
+     "v": "terminal",
+     "say": "Eis uma ilustração de arquivo de teste. Três linhas de mentira, uma delas quebrada de propósito. Rode o fluxo e leia o resultado antes de chegar perto dos dados reais. O esperado: duas gravadas e uma sinalizada.",
+     "title": "UM TESTE FALSO",
+     "nodes": [
+      "Linhas falsas",
+      "Rodar",
+      "Ler o resultado"
+     ],
+     "caption": "Dados inventados",
+     "beats": [
+      "linhas",
+      "sinalizada"
+     ],
+     "term": {
+      "title": "ilustração",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "linhas de teste: ana, (vazio), ana"
+       },
+       {
+        "out": "esperado: 2 gravadas, 1 sinalizada"
+       }
+      ]
+     },
+     "src": "https://docs.n8n.io/data/data-pinning/"
+    },
+    {
+     "v": "compare",
+     "say": "Rodar para testar é diferente de rodar de verdade. No n8n, a execução manual é a que você inicia no editor. A execução de produção começa quando o gatilho dispara num fluxo publicado. Teste primeiro à mão.",
+     "title": "TESTE OU PRODUÇÃO",
+     "left": {
+      "title": "Execução manual",
+      "items": [
+       "Você aperta o botão",
+       "Dado fixado vale",
+       "Pode repetir à vontade"
+      ]
+     },
+     "right": {
+      "title": "Execução de produção",
+      "items": [
+       "O gatilho dispara",
+       "Dado fixado é ignorado",
+       "Efeito de verdade"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "manual",
+      "produção"
+     ],
+     "src": "https://docs.n8n.io/glossary/"
+    }
+   ]
+  },
+  {
+   "title": "Uma pessoa aprova",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Passo seis: uma pessoa dá o aval. O que envia, gasta ou apaga espera por um humano. O guia do n8n sobre revisão humana aconselha: comece com a revisão ligada e reduza quando a confiança crescer.",
+     "tag": "PASSO 6: UMA PESSOA APROVA",
+     "text": "Enviar, gastar, apagar: pergunte antes.",
+     "beats": [
+      "pessoa",
+      "confiança"
+     ],
+     "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+    },
+    {
+     "v": "flow",
+     "say": "Veja como a aprovação funciona nesse guia. O fluxo faz uma pausa. Um pedido chega a uma pessoa, mostrando o que vai acontecer. A pessoa aprova ou nega. Se negar, a ação é cancelada.",
+     "title": "O CICLO DE APROVAÇÃO",
+     "nodes": [
+      "O fluxo pausa",
+      "A pessoa vê a ação",
+      "Aprova ou nega"
+     ],
+     "caption": "Negar cancela a ação",
+     "beats": [
+      "pausa",
+      "negar"
+     ],
+     "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+    },
+    {
+     "v": "points",
+     "say": "Quais passos pedem aprovação? Mandar mensagem para outras pessoas. Gastar qualquer valor. Apagar ou sobrescrever dados. Mudar quem tem acesso. Se você ficou em dúvida, ponha a aprovação.",
+     "title": "PEÇA O AVAL ANTES",
+     "items": [
+      "Enviar a outras pessoas",
+      "Gastar qualquer valor",
+      "Apagar ou sobrescrever",
+      "Mudar acessos"
+     ],
+     "beats": [
+      "Mandar mensagem",
+      "Apagar"
+     ],
+     "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+    }
+   ]
+  },
+  {
+   "title": "Aprofundando",
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Agora, um olhar mais fundo no que costuma dar errado. Três armadilhas pegam a maioria dos iniciantes: testar com dado de verdade, falhas silenciosas e dar poder demais à automação.",
+     "lines": [
+      "APROFUNDANDO:",
+      "3 ARMADILHAS"
+     ],
+     "tag": "PARA QUEM JÁ TEM EXPERIÊNCIA",
+     "src": "https://docs.n8n.io/glossary/",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Armadilha um: dado fixado esconde mudanças. A documentação diz que fluxos em produção ignoram dados fixados e buscam dados novos a cada rodada. Então um teste que passou com dado fixado ainda pode falhar de verdade. Solte o dado e teste de novo com uma amostra real pequena, só de leitura.",
+     "title": "ARMADILHA 1: DADO FIXADO",
+     "items": [
+      "Dado fixado passa no teste",
+      "A produção o ignora",
+      "Solte e teste só leitura"
+     ],
+     "beats": [
+      "ignoram",
+      "Solte"
+     ],
+     "src": "https://docs.n8n.io/glossary/",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Armadilha dois: tentar de novo não é consertar. O n8n tem a opção de tentar novamente em caso de falha, que repete o nó até dar certo, e uma opção de erro para parar ou continuar. Repetir uma leitura é tranquilo. Repetir um envio pode mandar duas vezes. Esse raciocínio é nosso, então escolha passo a passo.",
+     "title": "TENTAR DE NOVO OU PARAR",
+     "left": {
+      "title": "Repetir é tranquilo",
+      "items": [
+       "Ler uma lista",
+       "Buscar uma página",
+       "Consultar um status"
+      ]
+     },
+     "right": {
+      "title": "Repetir é arriscado",
+      "items": [
+       "Enviar mensagem",
+       "Criar um registro",
+       "Pagar uma fatura"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Repetir",
+      "duas vezes"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Armadilha três: poder demais. Credenciais são dados de acesso guardados que deixam um nó entrar num serviço. Dê a cada fluxo o acesso mais estreito que resolve o serviço, e nunca cole uma senha numa anotação ou num chat.",
+     "title": "MENOS PODER",
+     "nodes": [
+      "Nomeie o serviço",
+      "Dê só esse acesso",
+      "Senhas fora das notas"
+     ],
+     "caption": "O acesso mais estreito que funciona",
+     "beats": [
+      "Credenciais",
+      "senha"
+     ],
+     "src": "https://docs.n8n.io/glossary/",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Resumo",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Resumindo. Escolha uma tarefa pequena. Defina o gatilho. Some uma ação. Some uma conferência que registre a rodada. Teste com dados falsos. E peça o aval de uma pessoa antes do que envia, gasta ou apaga.",
+     "title": "RESUMO",
+     "items": [
+      "Uma tarefa pequena",
+      "Defina o gatilho",
+      "Ação e conferência",
+      "Teste com dados falsos",
+      "Pessoa aprova o risco"
+     ],
+     "beats": [
+      "tarefa pequena",
+      "dados falsos"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "flow",
+     "say": "Experimente hoje. Escreva uma tarefa chata em uma frase: quando isto acontecer, faça aquilo e me conte o resultado. Não monte nada ainda. Só marque qual passo é arriscado.",
+     "title": "EXPERIMENTE HOJE",
+     "nodes": [
+      "Escreva a frase",
+      "Marque o passo de risco",
+      "Ponha uma pessoa para aprovar"
+     ],
+     "caption": "Dez minutos bastam",
+     "beats": [
+      "frase",
+      "arriscado"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "v": "points",
+     "say": "Então, uma tarefa chata, três partes: gatilho, ação e conferência. Já dá para começar, com segurança. Experimente hoje. No próximo vídeo: golpes feitos com IA.",
+     "title": "UMA TAREFA, TRÊS PARTES",
+     "items": [
+      "Gatilho: o que dá a partida",
+      "Ação: o que ela faz",
+      "Conferência: o que aconteceu"
+     ],
+     "beats": [
+      "uma tarefa",
+      "três partes"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    }
+   ]
+  }
+ ]
+}

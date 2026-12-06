@@ -1,0 +1,222 @@
+{
+ "outro": {
+  "takeaway": "Pergunte antes de a IA ouvir.",
+  "action": "Escreva hoje a sua frase de abertura.",
+  "next": "Escolher um modelo"
+ },
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA PASSO A PASSO",
+ "ep": "EP 14",
+ "title": "A IA na sua reunião: quem concordou?",
+ "steps": [
+  "OUVIR",
+  "PERGUNTAR",
+  "CONFERIR",
+  "COMPARTILHAR"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "QUEM CONCORDOU",
+    "COM A ATA DE IA?"
+   ],
+   "say": "Quem concordou com a ata de IA? Nunca presuma.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "PERGUNTE",
+   "sub": "antes de a IA ouvir",
+   "say": "Pergunte antes de a IA ouvir.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "sub": "Texto sugerido por nós",
+   "caption": "DIGA EM VOZ ALTA",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Quero ata com IA hoje."
+     },
+     {
+      "out": "Alguém se opõe? ✓"
+     }
+    ]
+   },
+   "say": "Diga no começo: quero uma ata com IA hoje. Alguém se opõe?",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "CERCA DE 11",
+   "label": "estados dos EUA exigem consentimento de todos",
+   "sub": "As leis variam de lugar para lugar, não é aconselhamento jurídico",
+   "say": "Nos EUA, cerca de 11 estados exigem que todos concordem. As leis variam de lugar para lugar.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "A IA FALA POR ELES?",
+   "sub": "Não, eles precisam dizer sim",
+   "say": "A IA fala por eles? Não. Na dúvida, siga a regra mais rígida.",
+   "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "4 PASSOS",
+   "items": [
+    "Peça licença a todos",
+    "Pedido com responsáveis e datas",
+    "Confira a transcrição",
+    "Compartilhe só o combinado"
+   ],
+   "sub": "Passo 1",
+   "say": "Um: peça licença a todos primeiro.",
+   "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "4 PASSOS",
+   "items": [
+    "Peça licença a todos",
+    "Pedido com responsáveis e datas",
+    "Confira a transcrição",
+    "Compartilhe só o combinado"
+   ],
+   "sub": "Passo 2",
+   "say": "Dois: dê nomes e datas no pedido.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "sub": "Um exemplo inventado",
+   "caption": "DATA ERRADA",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Ata: prazo na sexta"
+     },
+     {
+      "out": "Transcrição: sem data dita ✗"
+     }
+    ]
+   },
+   "say": "Três: confira. Um caso inventado: a ata diz sexta, a transcrição não tem data.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "4 PASSOS",
+   "items": [
+    "Peça licença a todos",
+    "Pedido com responsáveis e datas",
+    "Confira a transcrição",
+    "Compartilhe só o combinado"
+   ],
+   "sub": "Passo 3",
+   "say": "Três: confira com a transcrição.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 4,
+   "title": "4 PASSOS",
+   "items": [
+    "Peça licença a todos",
+    "Pedido com responsáveis e datas",
+    "Confira a transcrição",
+    "Compartilhe só o combinado"
+   ],
+   "sub": "Passo 4",
+   "say": "Quatro: compartilhe só o que foi combinado.",
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMO",
+   "items": [
+    "Pergunte antes",
+    "Peça com clareza",
+    "Confira",
+    "Compartilhe com cuidado"
+   ],
+   "sub": "Resumo",
+   "say": "Resumindo: pergunte, peça, confira, compartilhe.",
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "EXPERIMENTE",
+   "hint": "Escreva a sua frase de abertura da próxima reunião",
+   "sub": "Próximo: escolher um modelo",
+   "say": "Então, quem concordou com a ata de IA? Experimente: pergunte primeiro na próxima reunião.",
+   "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "runnable_code",
+  "checklist",
+  "pitfalls"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Exemplos marcados como inventados ou supostos são ilustrações. Nenhum falante nativo revisou o texto. Isto não é aconselhamento jurídico; as leis variam de lugar para lugar.",
+ "sources": [
+  {
+   "url": "https://www.law.cornell.edu/uscode/text/18/2511",
+   "verified": "2026-12-06",
+   "claim": "Lei federal dos EUA, 18 U.S.C. 2511(2)(d): a interceptação não é ilegal se a pessoa é parte da conversa ou tem consentimento prévio de uma das partes, salvo fim criminoso ou ilícito civil"
+  },
+  {
+   "url": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+   "verified": "2026-12-06",
+   "claim": "Guia de gravação do Comitê de Repórteres pela Liberdade de Imprensa: a lei federal exige consentimento de pelo menos uma parte; cerca de 11 estados exigem em regra o de todas; em chamadas entre estados, presuma a lei mais rígida"
+  },
+  {
+   "url": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+   "verified": "2026-12-06",
+   "claim": "Orientação do Estado da Geórgia para organizações estaduais: gravações e transcrições viram registros públicos; a IA apenas complementa o julgamento humano"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-06",
+   "claim": "Boas práticas de prompts: o teste do colega com pouco contexto, etiquetas separadas por parte"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Guia para reduzir alucinações: citações diretas, retirar afirmações sem apoio, validar as informações críticas"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

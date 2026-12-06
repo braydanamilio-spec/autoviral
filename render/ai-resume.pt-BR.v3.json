@@ -1,0 +1,185 @@
+{
+ "outro": {
+  "takeaway": "Fatos primeiro, IA depois.",
+  "action": "Escreva hoje cinco fatos verdadeiros de um trabalho.",
+  "next": "E-mail com IA"
+ },
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA PASSO A PASSO",
+ "ep": "EP 14",
+ "title": "A IA me deu um emprego que eu nunca tive",
+ "steps": [
+  "EMPREGO",
+  "FATOS",
+  "CONFERIR",
+  "3 PASSOS"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "A IA me deu um emprego",
+    "que eu nunca tive."
+   ],
+   "say": "A IA me deu um emprego que eu nunca tive. Você enviaria?",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "FATOS",
+   "sub": "primeiro, depois a IA",
+   "say": "Traga os fatos primeiro. A IA só enxuga as palavras.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 PASSOS",
+   "items": [
+    "Escreva fatos reais",
+    "A IA enxuga as palavras",
+    "Confira cada linha"
+   ],
+   "sub": "Passo 1",
+   "say": "Um: escreva primeiro os seus fatos reais.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "sub": "Um exemplo inventado",
+   "caption": "ENXUGAR",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "Fato: conduzi um clube de leitura"
+     },
+     {
+      "out": "IA: Conduzi um clube aos sábados ✓"
+     }
+    ]
+   },
+   "say": "A Camila Exemplo, uma pessoa inventada, conduziu um clube de leitura. A IA resumiu numa linha clara.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 PASSOS",
+   "items": [
+    "Escreva fatos reais",
+    "A IA enxuga as palavras",
+    "Confira cada linha"
+   ],
+   "sub": "Passo 2",
+   "say": "Dois: deixe a IA enxugar o texto, nunca acrescentar.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "sub": "Um exemplo inventado",
+   "caption": "FALSO: APAGUE",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "IA: liderei uma equipe de 10"
+     },
+     {
+      "out": "Não está na minha lista ✗"
+     }
+    ]
+   },
+   "say": "Depois a IA acrescentou uma equipe de dez. Está errado: a Camila nunca liderou uma. Apague.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 PASSOS",
+   "items": [
+    "Escreva fatos reais",
+    "A IA enxuga as palavras",
+    "Confira cada linha"
+   ],
+   "sub": "Passo 3",
+   "say": "Três: confira nomes, datas e números com a sua lista.",
+   "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "SEM FATO",
+   "label": "sem linha no currículo",
+   "sub": "A sua lista de fatos decide",
+   "say": "Sem fato na sua lista, sem linha no currículo.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMO",
+   "items": [
+    "Escreva fatos reais",
+    "Enxugue, nunca acrescente",
+    "Confira cada linha"
+   ],
+   "sub": "Resumo",
+   "say": "Resumindo: escreva fatos, enxugue as palavras, confira as linhas.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "EXPERIMENTE",
+   "hint": "Escreva cinco fatos verdadeiros de um trabalho",
+   "sub": "Próximo: e-mail com IA",
+   "say": "Então, você enviaria um emprego que nunca teve? Experimente: escreva cinco fatos verdadeiros hoje.",
+   "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+  }
+ ],
+ "format": "case_study",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Exemplos marcados como inventados ou supostos são ilustrações. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://careers.unc.edu/unc-resume-guide-for-students",
+   "verified": "2026-12-06",
+   "claim": "Guia de currículo de uma universidade dos EUA: verbos de ação, quantificar com resultados reais, a IA pode reescrever tópicos e revisar, mas você revisa todas as sugestões quanto a exatidão e autenticidade"
+  },
+  {
+   "url": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+   "verified": "2026-12-06",
+   "claim": "Página de CV do serviço nacional de carreiras do Reino Unido: adapte ao anúncio, peça a outra pessoa que confira ortografia e gramática"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-06",
+   "claim": "Guia para reduzir alucinações: permitir o não sei, basear-se em citações diretas, retirar afirmações sem apoio, validar as informações críticas"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}
