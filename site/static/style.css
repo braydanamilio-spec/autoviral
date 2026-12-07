@@ -453,6 +453,7 @@ html:not([data-theme=light]) .paper{background:#dfe5f2}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .btn.listen{padding:8px 14px;font-size:.88rem;margin:4px 0 10px;gap:8px}
 .btn.listen[disabled]{opacity:.55;cursor:not-allowed}
+.btn.listen[hidden][data-audio]{display:inline-flex;visibility:hidden}html.embed .btn.listen[hidden]{display:none}   /* listen.js reveals the button after load: keep its box so the article below does not jump (CLS 0.14 on guides with audio) */
 .btn.listen .ls-dur{color:var(--muted);font-weight:600}
 .ls-bar{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:flex;justify-content:center;pointer-events:none}
 .ls-bar[hidden]{display:none}
