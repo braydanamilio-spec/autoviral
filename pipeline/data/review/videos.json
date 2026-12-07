@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T14:30:37Z",
+ "updated": "2026-12-07T14:31:20Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2489,6 +2489,35 @@
     ]
    },
    "updated": "2026-12-07T14:25:31Z"
+  },
+  {
+   "id": "caching.fr.v3",
+   "slug": "caching",
+   "lang": "fr.v3",
+   "kind": "short",
+   "title": "Payer moins pour l'IA : le prompt caching",
+   "stage": "draft_silent",
+   "script_sha": "583c88bc20d4c29e",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 47842864998,
+    "since": "2026-12-07T14:31:20Z",
+    "sig": "625b6f4a12a51242",
+    "sig_parts": {
+     "script": "583c88bc20d4c29e",
+     "render": "3894b669985ebfcc",
+     "qc": "40aa2453bc81a186",
+     "visual": "2d88cc95e8ea283a"
+    },
+    "script_sha": "583c88bc20d4c29e",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-07T14:31:20Z"
+    ]
+   },
+   "updated": "2026-12-07T14:31:20Z"
   }
  ]
 }
