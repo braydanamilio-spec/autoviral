@@ -623,6 +623,7 @@ html .lh,html footer.site h2,html .bnav a,html .tag,html .free,html .tool-card .
 .quiz .qb,.quiz .qres{display:none}.js .quiz .qb{display:inline-flex}.js .quiz .qres{display:block;margin:10px 0 0;font-weight:700}
 /* My library (site/static/mine.js) + light identity: a three-dot "step trail" before section titles, tinted selection */
 .share [data-mine-read][aria-pressed=true],.share [data-mine-save][aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+@media (max-width:600px){.share[data-mine-art]{min-height:96px;align-content:flex-start}}   /* mine.js fills the read/save buttons after load and they wrap to a 2nd row: reserve it (2x44px + gap) - measured CLS 0.14 on every guide (cls_probe: button.btn.sm y+52, div.art y+52) */
 .path li.done{border-color:color-mix(in srgb,var(--c) 45%,var(--bd))}
 .path li.done .pn{color:var(--free)}
 .mprog{display:flex;align-items:center;gap:12px;margin:0 0 var(--sp3);color:var(--muted);font-size:.875rem}
