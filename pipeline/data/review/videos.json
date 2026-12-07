@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T13:51:31Z",
+ "updated": "2026-12-07T14:02:57Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2356,13 +2356,13 @@
    "lang": "ja",
    "kind": "long",
    "title": "AIエージェントの本当の仕組み（10ステップで壊れやすい理由）",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "1f730b1d57888069",
    "pipe": {
     "voiced": [
      "2026-12-07T13:31:46Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 47831519609,
     "since": "2026-12-07T13:31:46Z",
@@ -2378,12 +2378,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 98.7
+     "draft": 98.7,
+     "post": 97.1
     },
     "fails": 0,
-    "updated": "2026-12-07T13:30:16Z"
+    "updated": "2026-12-07T14:02:57Z",
+    "stored": true
    },
-   "updated": "2026-12-07T13:31:46Z",
+   "updated": "2026-12-07T14:02:57Z",
    "qc": {
     "draft": {
      "total": 67.5,
@@ -2391,8 +2393,32 @@
      "pacing": 8.0,
      "run_id": "47829095108",
      "updated": "2026-12-07T13:29:41Z"
+    },
+    "post": {
+     "score": 97.1,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.98,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 0.996,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.912,
+      "visual": 0.995,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "1f730b1d57888069",
+   "voiced_at": "2026-12-07T14:02:57Z",
+   "run_id": "47831519609",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47831519609",
+   "artifact": "long-agents-ja"
   }
  ]
 }
