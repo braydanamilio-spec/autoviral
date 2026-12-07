@@ -42,7 +42,7 @@ Sitemap: https://example.com/sitemap.xml
 
 ## 各ボットの役割
 
-この表は、2026年12月5日に読んだ各社の公式ドキュメントをまとめたものです。名前や方針は変わるので、本番のファイルを編集する前に出典を開いてください。
+この表は、2026-12-05に読んだ各社の公式ドキュメントをまとめたものです。名前や方針は変わるので、本番のファイルを編集する前に出典を開いてください。
 
 | robots.txtでの名前 | 会社 | 公式に示された目的 | 補足 |
 | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ Sitemap: https://example.com/sitemap.xml
 | `PerplexityBot` | [Perplexity](https://docs.perplexity.ai/guides/bots) | Perplexityの検索結果 | 基盤モデルの学習には使わないと明記 |
 | `Perplexity-User` | Perplexity | ユーザーが依頼した取得 | 一般にrobots.txtを無視すると明記 |
 
-ユーザー起点の行が限界を示しています。robots.txtは、どの機械もページを読まないことを保証しません。
+ユーザー起点の取得の行が、限界を示しています。robots.txtは、どの機械もページを読まないことを保証しません。
 
 ## robots.txtにできない3つのこと
 
@@ -155,7 +155,7 @@ Google検索については、[公式ドキュメント](https://developers.goog
 
 次にサーバーログを読みます。ユーザーエージェント文字列は偽装できるので、ファイアウォールで絞る場合は、各社が公開するIPリスト（OpenAIとPerplexityは公開しています）と照合してください。Anthropicは、IPブロックではオプトアウトが確実に維持されない可能性があるとしています。
 
-関連記事: [AIを安全に使う](@guide:safety)、[トークンとは](@guide:tokens)、[MCPとは](@guide:mcp)、AIのプライバシー設定、[AIのハルシネーション](@guide:hallucination)。
+関連記事：[AIを安全に使う](@guide:safety)、[トークンとは](@guide:tokens)、[MCPとは](@guide:mcp)、AIのプライバシー設定、[AIのハルシネーション](@guide:hallucination)。
 
 → [AIエージェントは要る？分岐図で判断する](@guide:agents)
 

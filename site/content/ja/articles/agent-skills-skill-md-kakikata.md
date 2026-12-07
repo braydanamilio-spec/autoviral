@@ -76,7 +76,7 @@ Follow references/format.md.
 
 **`name: Weekly_Report`**は形式違反です。名前は最大64文字で、小文字、数字、ハイフンを使い、先頭や末尾にハイフンを置かず、ハイフンを連続させず、フォルダ名と一致させる必要があります。Claudeのプラットフォームでは、さらに「claude」と「anthropic」という[語が予約されています](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)。
 
-**`description: Helps with reports.`**は有効ですが役に立ちません。エージェントがあなたの依頼と照らし合わせるのはこの行です。スキルが何をするかに加えて、**いつ使うか**を、人が実際に入力しそうな言葉で書くべきです。最大1024文字です。Anthropicの[作成ガイド](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)は、三人称で書くよう述べています。
+**`description: Helps with reports.`**は有効ですが役に立ちません。エージェントが依頼と照らし合わせるのはこの行です。スキルが何をするかに加えて、**いつ使うか**を、人が実際に入力しそうな言葉で書くべきです。最大1024文字です。Anthropicの[作成ガイド](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)は、三人称で書くよう述べています。
 
 **本文**は別の場所を指すだけで、参照先のファイルはこの例には存在しません。読んだ側は、手順も制限も出力の形も学べません。
 
@@ -205,7 +205,7 @@ Claude Codeのドキュメントに記載された場所は、自分のプロジ
 - 事前承認されたツールは慎重に確認します。`allowed-tools`欄は仕様上、実験的とされています。Claude Codeでは、リポジトリ内のスキルがこれを使い、あなたに確認せずにツールを実行できます。他人のリポジトリで作業する前に確認してください。
 - `!`のあとにコマンドが続く行や、3つのバッククォートと`!`で始まるコードブロックを探してください。Claude Codeは、モデルがスキルを読む前にこれらを実行することがあります。
 
-[AIが書いたコードをレビューする](@guide:review-ai-code)習慣は、同梱されたスクリプトにも当てはまります。ツール自体の1ページの早見表は、[Claude Codeチートシート](@res:claude-code)をご覧ください。
+[AIが書いたコードをレビューする](@guide:review-ai-code)習慣は、同梱されたスクリプトにも当てはまります。ツール自体を1ページにまとめたものが必要なら、[Claude Codeチートシート](@res:claude-code)をご覧ください。
 
 ## 深掘り
 

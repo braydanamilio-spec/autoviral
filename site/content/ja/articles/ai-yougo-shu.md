@@ -14,7 +14,7 @@ anchors: AI用語|AI用語集|AIの用語|生成AIの用語|AI用語を解説
 sources: Google 機械学習用語集|https://developers.google.com/machine-learning/glossary;;Claude ドキュメント コンテキストウィンドウ|https://platform.claude.com/docs/en/build-with-claude/context-windows;;OpenAI Embeddings ガイド|https://developers.openai.com/api/docs/guides/embeddings;;Model Context Protocol 公式|https://modelcontextprotocol.io/introduction
 related: tokens, context, ai-translation, local-llm, agents
 level: 初心者
-value: A table of commonly confused AI term pairs (RAG vs fine-tuning, workflow vs agent, tokens vs characters) with a rule for choosing, plus three questions to ask when someone throws jargon at you.
+value: 混同しやすいAI用語の対比表（RAGとファインチューニング、ワークフローとエージェント、トークンと文字数）と選び方のルール、専門用語を投げかけられたときに確かめる3つの質問。
 verified: 2026-12-02
 format: glossary
 opening: number-from-a-source
@@ -88,7 +88,7 @@ opening: number-from-a-source
 - **学習データ**。*意味*：モデルが利用前にパターンを学んだ、膨大な資料と過程。*混同*：自分の会話が将来の学習に使われるかは、提供者と設定によります。確認の習慣は[AIを安全に使うためのガイド](@guide:safety)にまとめています。
 - **オープンウェイトモデル**。*意味*：学習済みの重みが公開され、他の人がダウンロードして動かせるモデル。*例*：自分のパソコンで動かすモデル。*混同*：「オープンソース」と呼ばれがちですが、データ、コード、使える用途に制限が残る場合があります。
 
-## さらに深く：判断を左右する言葉
+## 深掘り：判断を左右する言葉
 
 ほとんどの用語は、知らなくても困りません。ただし数語は、費用、リスク、作るものを左右します。
 
@@ -120,13 +120,13 @@ opening: number-from-a-source
 
 AIは間違えることがあるので、答えは下書きとして扱い、この記事の出典などと照らしてください。リスクに関する言葉は、[NISTのフレームワーク](https://www.nist.gov/itl/ai-risk-management-framework)が中立な参照先になります。埋め込み（文章を数値にして近さを測る仕組み）は、[OpenAIのEmbeddingsガイド](https://developers.openai.com/api/docs/guides/embeddings)に詳しい説明があります。
 
-**当てはまらない場合**：チャットアプリで日常の文章を書くだけなら、上の表は読み飛ばして構いません。また、ここでの定義は簡略化したものなので、論文や契約では、その文書の定義を使ってください。
+**このアドバイスが当てはまらない場合：**チャットアプリで日常の文章を書くだけなら、上の表は読み飛ばして構いません。また、ここでの定義は簡略化したものなので、論文や契約では、その文書の定義を使ってください。
 
 ## 主要な言葉を1枚に
 
 よく使う言葉だけを手元に置きたい方は、[トークンの資料](@res:tokens)に、自分の用語メモを書き足して使えます。トークンの数え方や料金の考え方を、1枚で見直せます。まずは、最近聞いて分からなかった言葉を1つ選び、上のプロンプトで説明させてみてください。
 
-## この記事のポイント（Key takeaways）
+## まとめ
 
 - 言葉は、出会ったときに調べる。2回目には覚えている。
 - プロンプト、トークン、コンテキストウィンドウ、ハルシネーションを押さえれば、初心者に必要な話の大半に対応できる。
@@ -134,7 +134,7 @@ AIは間違えることがあるので、答えは下書きとして扱い、こ
 - 定義は製品の変化で動くので、詳細は公式資料で確認する。
 - 新しい言葉を自分の作業で1回使うと、定着しやすい。
 
-## FAQ
+## よくある質問（FAQ）
 
 ### LLMとは何の略で、なぜよく使われるのですか？
 

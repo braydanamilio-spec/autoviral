@@ -5,7 +5,7 @@ description: MCPはAIアプリとツールやデータをつなぐオープン�
 date: 2026-11-29
 order: 12
 related: agents, claude-code, rag
-value: A copy-paste minimal MCP server, a threat-to-mitigation table based on the spec's own security principles and a pre-install checklist for third-party servers.
+value: そのままコピーして動かせる最小のMCPサーバー、仕様書自身のセキュリティ原則にもとづく「脅威と対策」の表、そして第三者のサーバーを入れる前のチェックリスト。
 verified: 2026-12-02
 seo_title: MCPとは？仕組みを図と例で解説
 format: explainer-deep
@@ -94,7 +94,7 @@ if __name__ == "__main__":
 
 アシスタントにツールを持たせる予定があるなら、無料の[エージェント設計チェックリスト](@res:agents)で、目標、ツール、制限、確認のポイントを、接続する前に順に確かめておきましょう。
 
-## この記事のまとめ
+## まとめ
 
 - MCPは、2024年11月にAnthropicが発表した、AIアプリ（クライアント）とツールやデータ（サーバー）をつなぐオープンな標準規格です。
 - 多数の個別の連携を、共通の接続方法に置き換えます。

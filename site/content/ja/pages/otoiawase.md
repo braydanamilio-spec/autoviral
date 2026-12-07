@@ -26,5 +26,5 @@ updated: 2026-12-02
 
 ## その他の連絡先
 
-- サポート: support@aistepguide.com
-- セキュリティ報告: security@aistepguide.com ([security.txt](/.well-known/security.txt))
+- サポート：support@aistepguide.com
+- セキュリティ報告：security@aistepguide.com ([security.txt](/.well-known/security.txt))

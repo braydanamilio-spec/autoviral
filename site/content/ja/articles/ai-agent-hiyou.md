@@ -1,7 +1,7 @@
 ---
 id: agent-cost
 title: AIエージェントの費用：なぜ膨らみ、どう見積もるか
-description: ステップ数から1回のエージェント実行を値付けする式とPythonスクリプト。2026年12月5日時点のClaude API料金で、プロンプトキャッシュの有無を比較します。
+description: ステップ数から1回のエージェント実行を値付けする式とPythonスクリプト。2026-12-06時点のClaude API料金で、プロンプトキャッシュの有無を比較します。
 order: 202
 category: agents-tools
 tags: AIエージェント|API料金|プロンプトキャッシュ
@@ -12,7 +12,7 @@ anchors: AIエージェント 費用|AIエージェント 運用コスト|Claude
 sources: Claude API pricing|https://platform.claude.com/docs/en/about-claude/pricing;;Claude: prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Claude: tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: token counting|https://platform.claude.com/docs/en/build-with-claude/token-counting
 related: agents, caching, claude-api-errors-and-cost, context, tokens
 level: 中級者
-value: ステップ数で見る実行可能なコストモデル、Claude 3モデルのキャッシュ有無の比較表、効果の順に並べた対策。
+value: ステップ数で見る実行可能なコストモデル、Claudeの3モデルについてキャッシュ有無の比較表、効果の順に並べた対策。
 format: experiment
 opening: number-from-a-source
 date: 2026-12-07
@@ -22,13 +22,13 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Claude Sonnet 5.5の料金は、入力100万トークンあたり$2、出力100万トークンあたり$10です（[料金ページ](https://platform.claude.com/docs/en/about-claude/pricing)、2026年12月5日確認）。安く聞こえます。ところが下の仮定で20ステップのエージェントを実行すると、**入力595,000トークン**を読み、費用はキャッシュなしで約**$1.29**、ありで**$0.29**になります。1日100回実行すると、差は約$100です。
+Claude Sonnet 5.5の料金は、入力100万トークンあたり2ドル、出力100万トークンあたり10ドルです（[料金ページ](https://platform.claude.com/docs/en/about-claude/pricing)、2026-12-06確認）。安く聞こえます。ところが下の仮定で20ステップのエージェントを実行すると、**入力595,000トークン**を読み、費用はキャッシュなしで約**1.29ドル**、ありで**0.29ドル**になります。1日100回実行すると、差は約100ドルです。
 
-これは仮定を明示した計算で、実際の請求書ではありません。自分の数字を入れられるように、下に式を示します。手早くフォームで試すなら[エージェント費用の見積もりツール](/ja/apps/agent-cost-estimator/)を使ってください。
+これは仮定を明示した計算で、実際の請求書ではありません。自分の数字を入れられるように、下に式を示します。手早く試したいなら[エージェント費用の見積もりツール](/ja/apps/agent-cost-estimator/)を使ってください。
 
 ## 請求がステップ数より速く増える理由
 
-APIは代わりに覚えていてくれません。[エージェント](@guide:agents)は各ステップで、システム指示、ツール定義、それまでのすべてのツール呼び出しと結果を再送します。ステップ20では、それ以前の19ステップで積み上がった分すべてに料金がかかります。
+APIは代わりに覚えていてくれません。[エージェント](@guide:agents)は各ステップで、システムプロンプト、ツール定義、それまでのすべてのツール呼び出しと結果を再送します。ステップ20では、それ以前の19ステップで積み上がった分すべてに料金がかかります。
 
 `S`を固定部分、`H`を1ステップごとに履歴に足される量、`n`をステップ数とします。入力トークンの合計は次のとおりです。
 
@@ -47,11 +47,11 @@ n × S + H × n × (n − 1) / 2
 | 1ステップの出力 | 500トークン | `usage`フィールド |
 | キャッシュ | 5分の書き込み、全ステップが5分以内 | `usage`のキャッシュ読み取り・書き込みフィールド |
 
-ツール定義も入力トークンです。料金ページには、APIが追加するツール使用のシステムプロンプトも載っています。たとえばSonnet 5.5の`auto`では286トークンです。ここでは6,000に含めて数えます。
+ツール定義も入力トークンです。料金ページには、APIが追加するツール利用のシステムプロンプトも載っています。たとえばSonnet 5.5の`auto`では286トークンです。ここでは6,000に含めて数えます。
 
 ## 使用した料金
 
-100万トークンあたりのUSD。2026年12月5日の[Anthropicの料金ページ](https://platform.claude.com/docs/en/about-claude/pricing)より。
+100万トークンあたりのUSD。2026-12-06時点の[Anthropicの料金ページ](https://platform.claude.com/docs/en/about-claude/pricing)より。
 
 | モデル | 入力 | 5分キャッシュ書き込み | キャッシュ読み取り | 出力 |
 | --- | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ n × S + H × n × (n − 1) / 2
 | Claude Sonnet 5.5 | 2 | 2.50 | 0.10 | 10 |
 | Claude Opus 5.5 | 4 | 5 | 0.20 | 20 |
 
-Haiku 5.5は、100,000トークンを超えるプロンプトに上位の料金区分があります（入力$0.50、出力$2.50）。長いエージェント実行は簡単に超えます。
+キャッシュ読み取りの料金は、料金ページによると、Sonnet 5.5とOpus 5.5では入力料金の0.05倍、Haiku 5.5では0.1倍です。Haiku 5.5は、100,000トークンを超えるプロンプトに上位の料金区分があります（入力0.50ドル、出力2.50ドル）。長いエージェント実行は簡単に超えます。
 
 ## 実際に計算する
 
@@ -100,7 +100,7 @@ for model in PRICES:
         print(f"{model:18} {steps:2} steps: {tokens:>9,} input tokens  no cache ${plain:.4f}  cache ${cached:.4f}")
 ```
 
-こちらの出力（1回の実行あたりUSD）:
+実行結果（1回の実行あたりUSD）は次のとおりです。
 
 | モデル | 5ステップ | 20ステップ | 40ステップ |
 | --- | --- | --- | --- |
@@ -128,9 +128,9 @@ Sonnet 5.5の40ステップでは、キャッシュを使うと7倍近く安く�
 
 ## 深掘り
 
-この試算モデルには省いた点があります。1時間キャッシュの書き込みは高く、サーバー側ツールには追加料金があり（料金ページではウェブ検索は1,000回あたり$10、別途トークン）、エラー後の再試行もあります。さらに[思考トークン](https://platform.claude.com/docs/en/build-with-claude/thinking)は、この3モデルでは既定で有効で、出力として課金されます（1ステップ500の出力トークンに含める必要があります）。ステップの間隔がキャッシュの有効期間を超えると、書き込み料金が再びかかります。
+この試算モデルには省いた点があります。1時間キャッシュの書き込みは高く、サーバー側ツールには追加料金があり（料金ページではウェブ検索は1,000回あたり10ドル、別途トークン）、エラー後の再試行もあります。さらに[思考トークン](https://platform.claude.com/docs/en/build-with-claude/thinking)は、この3モデルでは既定で有効で、出力として課金されます（1ステップ500の出力トークンに含める必要があります）。ステップの間隔がキャッシュの有効期間を超えると、書き込み料金が再びかかります。
 
-関連記事: [トークンとは](@guide:tokens)、[エージェントは必要か](@guide:agents)、[プロンプトキャッシュ計算ツール](/ja/apps/prompt-caching-calculator/)。
+関連記事：[トークンとは](@guide:tokens)、[エージェントは必要か](@guide:agents)、[プロンプトキャッシュ計算ツール](/ja/apps/prompt-caching-calculator/)。
 
 ## よくある質問（FAQ）
 
@@ -140,7 +140,7 @@ Sonnet 5.5の40ステップでは、キャッシュを使うと7倍近く安く�
 
 ### 入力と出力、どちらが重要ですか
 
-上のモデルでは出力の単価は入力の5倍ですが、複数ステップのエージェントは大量に読みます。キャッシュなしのSonnet 20ステップ実行では、入力が$1.19、出力が$0.10です。
+上のモデルでは出力の単価は入力の5倍ですが、複数ステップのエージェントは大量に読みます。キャッシュなしのSonnet 20ステップ実行では、入力が1.19ドル、出力が0.10ドルです。
 
 ### キャッシュを使うと回答の質は落ちますか
 

@@ -8,7 +8,7 @@ category: workflows
 tags: 縦型動画|ショート動画|動画
 tagkeys: vertical-video|shorts|video
 flow: 構図を選ぶ>クリップを切り出す>構図を作り直す>字幕を付ける>スマホで確認
-glance: 費用=無料|一般的な出力=1080 x 1920|代償=切り抜きで残る幅は約3分の1
+glance: 費用=無料|一般的な出力=1080 × 1920|代償=切り抜きで残る幅は約3分の1
 anchors: 横長動画を縦型に変換|16:9を9:16に|長尺動画からShorts作成|ffmpeg crop 9:16
 sources: YouTube Help: three-minute Shorts|https://support.google.com/youtube/answer/15424877;;YouTube Help: get started with Shorts|https://support.google.com/youtube/answer/10059070;;TikTok Ads: auction in-feed ad specifications|https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads;;Instagram Platform: IG User Media (Reels specifications)|https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media;;FFmpeg filters: crop, scale, pad, overlay, boxblur|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html
 related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, srt-subtitles, audio-loudness
@@ -23,7 +23,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-手元に良いワイド画面の動画があり、スマートフォンで縦向きに見せたい。無料の方法は2つあります。被写体が一か所にとどまるなら9:16の枠に**切り抜く**、端も重要なら映像全体をぼかした背景の上に**収める**方法です。[縦型クリップ作成](/ja/apps/vertical-clipper/)は、ファイルをアップロードせずにブラウザ内でどちらもできます。FFmpegならコマンドラインでどちらもできます。一般的な出力サイズは1080 x 1920です。
+手元に良いワイド画面の動画があり、スマートフォンで縦向きに見せたい。無料の方法は2つあります。被写体が一か所にとどまるなら9:16の枠に**切り抜く**、端も重要なら映像全体をぼかした背景の上に**収める**方法です。[縦型クリップ作成](/ja/apps/vertical-clipper/)は、ファイルをアップロードせずにブラウザ内でどちらもできます。FFmpegならコマンドラインでどちらもできます。一般的な出力サイズは1080 × 1920です。
 
 ## まず構図を選ぶ
 
@@ -48,9 +48,9 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 2026-12-05に確認しました。プラットフォームのページは変更されます。
 
-- **YouTube:** [Shortsのヘルプページ](https://support.google.com/youtube/answer/15424877)によると、記載された日付以降にアップロードされた**正方形または縦長**で**最長3分**の動画は、Shortsに分類されます。別の[ヘルプページ](https://support.google.com/youtube/answer/10059070)では、Shortsの最大解像度は1080pとされています。
-- **TikTok広告:** [インフィードのオークション広告仕様](https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads)は、縦型9:16と、Spark以外の広告では少なくとも540 x 960を推奨しています。これは広告の仕様であり、通常の投稿のルールではありません。
-- **APIによるInstagram Reels:** [公開用リファレンス](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media)は、切れや余白を避けるために9:16、23〜60 FPSを推奨しています。アプリからのアップロードには別の制限がある場合があります。
+- **YouTube：** [Shortsのヘルプページ](https://support.google.com/youtube/answer/15424877)によると、記載された日付以降にアップロードされた**正方形または縦長**で**最長3分**の動画は、Shortsに分類されます。別の[ヘルプページ](https://support.google.com/youtube/answer/10059070)では、Shortsの最大解像度は1080pとされています。
+- **TikTok広告：** [インフィードのオークション広告仕様](https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads)は、縦型9:16と、Spark以外の広告では少なくとも540 × 960を推奨しています。これは広告の仕様であり、通常の投稿のルールではありません。
+- **APIによるInstagram Reels：** [公開用リファレンス](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media)は、切れや余白を避けるために9:16、23〜60 FPSを推奨しています。アプリからのアップロードには別の制限がある場合があります。
 
 「セーフゾーン」のピクセル値は掲載しません。ボタンやキャプションが画面を覆う場所はアプリや形式によって違うので、実機のスマートフォンで確認してください。
 
@@ -60,10 +60,10 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 2. クリップの**開始（秒）**と**終了（秒）**を設定します。最初は先頭30秒で、クリップは20本まで作れます。
 3. **構図**で**全面に切り抜く**を選んで横の位置、縦の位置、拡大（最大4倍）を調整するか、**全体表示＋ぼかし背景**を選びます。
 4. 必要ならSRTまたはWebVTTファイルを添付します。字幕の時刻はクリップの先頭から数えるため、ファイルが動画全体に合わせてある場合はずれ（オフセット）を指定します。
-5. 出力サイズを720 x 1280（既定）か1080 x 1920から選び、**このクリップを書き出す**または**すべて書き出す**を押します。
+5. 出力サイズを720 × 1280（既定）か1080 × 1920から選び、**このクリップを書き出す**または**すべて書き出す**を押します。
 6. 各ファイルをダウンロードして再生確認します。
 
-始める前に知っておくこと:
+始める前に知っておくこと：
 
 - 書き出しは**実時間**で行われます。1分のクリップは約1分かかり、タブは表示したままにする必要があります。
 - 切り抜き位置はクリップごとに固定で、顔を追いかけません。
@@ -73,21 +73,21 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 ## 方法2：FFmpegを使う
 
-次の3つのコマンドは、FFmpeg 8.1.2と1920 x 1080の人工テスト動画で実行し、いずれも1080 x 1920のファイルができました。使用している各フィルターは[フィルター文書](https://ffmpeg.org/ffmpeg-filters.html)で説明されています。
+次の3つのコマンドは、FFmpeg 8.1.2と1920 × 1080の人工テスト動画で実行し、いずれも1080 × 1920のファイルができました。使用している各フィルターは[フィルター文書](https://ffmpeg.org/ffmpeg-filters.html)で説明されています。
 
-**中央を切り抜く:**
+**中央を切り抜く：**
 
 ```bash
 ffmpeg -i in.mp4 -vf "crop=ih*9/16:ih,scale=1080:1920,setsar=1" -c:v libx264 -c:a copy crop.mp4
 ```
 
-**黒帯を付けて全体を表示:**
+**黒帯を付けて全体を表示：**
 
 ```bash
 ffmpeg -i in.mp4 -vf "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1" -c:v libx264 -c:a copy bars.mp4
 ```
 
-**ぼかしたコピーの上に全体を表示:**
+**ぼかしたコピーの上に全体を表示：**
 
 ```bash
 ffmpeg -i in.mp4 -vf "split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=20:2[bg];[b]scale=1080:1920:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1" -c:v libx264 -c:a copy blur.mp4
@@ -161,13 +161,13 @@ ffmpeg -i in.mp4 -vf crop=606:1080:272:0,scale=1080:1920,setsar=1 -c:v libx264 -
 - 端にある**ロゴやテロップ**は消えるか半分になります。
 - **速い動き**は枠から外れることがあります。サムネイルだけでなくクリップ全体を見てください。
 - **音声**は構図を変えても良くなりません。[音量ガイド](@guide:audio-loudness)で確認してください。
-- **権利。** 自分が所有するか使用を許可された映像と音楽だけを再利用してください。
+- **権利：** 自分が所有するか使用を許可された映像と音楽だけを再利用してください。
 
-良いクリップには、単独で意味が通じる始まりも必要です。企画については[YouTuber向けAI活用](@guide:ai-for-youtube-creators)、[無料のAI動画ツール](@guide:free-ai-video-tools)、[無料AIワークフロー・チェックリスト](@res:free-workflow)をお読みください。合成音声や合成画像を含むものを公開する前に、当サイトの[AIコンテンツ開示](@page:ai)の扱い方もご覧ください。
+良いクリップには、単独で意味が通じる始まりも必要です。企画については[YouTuber向けAI活用](@guide:ai-for-youtube-creators)、[無料のAI動画ツール](@guide:free-ai-video-tools)、[無料AIワークフローのチェックリスト](@res:free-workflow)をお読みください。合成音声や合成画像を含むものを公開する前に、当サイトの[AIコンテンツ開示](@page:ai)の扱い方もご覧ください。
 
 ## 深掘り
 
-**偶数にする理由。** このスクリプトはサイズとオフセットを偶数に切り下げます。一般的な4:2:0の画素形式にとって安全な選択です。そのため切り抜き幅は厳密な607.5ではなく606ピクセルになり、1080 x 1920へ拡大するとごくわずかに引き伸ばされます。
+**偶数にする理由。** このスクリプトはサイズとオフセットを偶数に切り下げます。一般的な4:2:0の画素形式にとって安全な選択です。そのため切り抜き幅は厳密な607.5ではなく606ピクセルになり、1080 × 1920へ拡大するとごくわずかに引き伸ばされます。
 
 **サンプルアスペクト比。** `setsar=1`は画素を正方形として記録するので、プレーヤーが映像を引き伸ばしません。私たちの切り抜きテストでは、解析ツールは9:16の表示比率を報告しました。
 
@@ -179,22 +179,22 @@ ffmpeg -i in.mp4 -vf crop=606:1080:272:0,scale=1080:1920,setsar=1 -c:v libx264 -
 
 ## よくある質問（FAQ）
 
-### Shortsは1:1の正方形でも大丈夫ですか
+### Shortsは1:1の正方形でも大丈夫ですか？
 
 YouTubeのページでは、最長3分の正方形または縦長の動画が対象です。ただし正方形は縦長のスマホ画面を埋めません。
 
-### 720 x 1280と1080 x 1920のどちらで書き出すべきですか
+### 720 × 1280と1080 × 1920のどちらで書き出すべきですか？
 
-素材に十分な細部があり、端末がなめらかに録画できるなら1080 x 1920を使い、そうでなければ720 x 1280を試してください。
+素材に十分な細部があり、端末がなめらかに録画できるなら1080 × 1920を使い、そうでなければ720 × 1280を試してください。
 
-### 縦型クリップ作成に動画はアップロードされますか
+### 縦型クリップ作成に動画はアップロードされますか？
 
 いいえ。ブラウザのタブ内で読み込み、再生し、録画します。
 
-### 代わりに動画を90度回転させてもいいですか
+### 代わりに動画を90度回転させてもいいですか？
 
 視聴者にはすべてが横向きに見えます。縦で撮影して横向きに保存された映像の場合だけ回転してください。
 
-### 文字を打たずに字幕を付けられますか
+### 文字を打たずに字幕を付けられますか？
 
 [字幕スタジオ](/ja/apps/subtitle-studio/)は、ブラウザ内で音声から下書きを作れます。焼き込む前に必ず読み直してください。

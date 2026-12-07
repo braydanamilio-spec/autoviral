@@ -13,7 +13,7 @@ anchors: 無料OCR|画像から文字をコピー|スキャンPDFを検索可能
 sources: Google Drive Help: convert PDF and photo files to text|https://support.google.com/drive/answer/176692?hl=en;;Apple: copy text from a photo with Live Text|https://support.apple.com/guide/iphone/interact-with-content-in-a-photo-or-video-iph37fdd714b/ios;;Microsoft: use Snipping Tool|https://support.microsoft.com/en-us/windows/use-snipping-tool-to-capture-screenshots-00246869-1843-655f-f220-97299b865f6b;;Microsoft: copy text from pictures in OneNote|https://support.microsoft.com/en-us/office/copy-text-from-pictures-and-file-printouts-using-ocr-in-onenote-93a70a2f-ebcd-42dc-9f0b-19b09fd775b4;;Tesseract: improving the quality of the output|https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html;;Tesseract: command line usage|https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html;;Tesseract: language data files|https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions.html;;OCRmyPDF: introduction|https://ocrmypdf.readthedocs.io/en/latest/introduction.html;;OCRmyPDF: cookbook|https://ocrmypdf.readthedocs.io/en/latest/cookbook.html
 related: ai-summarize-documents, ai-for-excel, canva-ai-slides, hallucination, ai-privacy-checklist
 level: 初心者
-value: 無料OCRの選び方の早見表と、文字誤り率、文字種が混ざった語、合計の再計算で誤った数字を見つける実行可能なPythonチェック。
+value: 無料OCRの選び方を一覧にした表と、文字誤り率、文字種が混ざった語、合計の再計算で誤った数字を見つける実行可能なPythonチェック。
 format: troubleshooting
 opening: question
 date: 2027-02-02
@@ -23,9 +23,9 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-写真やスキャンの文字を打ち直さずに取り出したいですか。まずは手元にあるものを使いましょう。写真1枚なら、スマホやパソコンの文字認識ツールを使います。アップロードしてよい画像や小さなPDFなら、Google DriveからGoogle Docsで開きます。非公開のまま検索できるようにしたいスキャンPDFは、自分のパソコンで**OCRmyPDF**を実行します。そのあと、OCRは静かに間違えるので、すべての数字と名前を原本と照らし合わせてください。
+写真やスキャンの文字を打ち直さずに取り出したいですか。まずは手元にあるものを使いましょう。写真1枚なら、スマホやパソコンの文字認識ツールを使います。アップロードしてよい画像や小さなPDFなら、Google DriveからGoogle Docsで開きます。非公開のまま検索できるようにしたいスキャンPDFは、自分のパソコンで**OCRmyPDF**を実行します。ただしOCRは気づかないうちに間違えるので、すべての数字と名前を原本と照らし合わせてください。
 
-OCRは光学文字認識のことで、ソフトウェアが文字の画像を見て、どの文字かを推測します。「推測」という点が重要です。あなたには完璧に見えるスキャンでも、7が1になることがあります。
+OCRは光学文字認識のことで、ソフトウェアが文字の画像を見て、どの文字かを推測します。「推測」という点が重要です。人の目には完璧に見えるスキャンでも、7が1に読まれることがあります。
 
 ## 1つの表で方法を選ぶ
 
@@ -87,7 +87,7 @@ tesseract page.png - -l eng
 
 [言語一覧](https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions.html)には各言語のコードがあり、たとえばベトナム語は`vie`です。コマンドの末尾に`tsv`を追加すると、認識した単語ごとの信頼度を示す`conf`列を持つ表が得られます。値が低い箇所は最初に確認すべき場所です。値が高くても正しい証拠にはなりません。
 
-## 結果がめちゃくちゃなとき
+## 結果が乱れているとき
 
 ツールを変える前に画像を直します。[Tesseractの品質ガイド](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html)にはよくある原因が挙げられています。
 
@@ -96,7 +96,7 @@ tesseract page.png - -l eng
 | あちこちで文字の誤りが多い | 解像度が低い | 300 DPI以上で再スキャン |
 | 行がつながる、乱れる | ページが傾いている | 傾き補正か、正面から撮り直す |
 | 端に変な記号が出る | スキャナーの黒い縁 | 切り取る |
-| ぎりぎりに切り抜くと空や低品質 | 余白がない、または大きすぎる | 小さな余白を残す |
+| ぎりぎりに切り抜くと結果が空、または低品質 | 余白がない、または大きすぎる | 小さな余白を残す |
 | 汚れが句読点と読まれる | ノイズ | 明るい光、きれいなスキャン |
 | 表の値がごちゃ混ぜ | レイアウトが理解されていない | 列を切り出すか、表を手入力 |
 
@@ -106,7 +106,7 @@ tesseract page.png - -l eng
 
 ## 流し読みではなく誤りを確認する
 
-流し読みでは、まさにお金に関わる誤りを見落とします。手軽な確認を3つ使いましょう。
+流し読みでは、お金に関わる誤りこそ見落としてしまいます。手軽な確認を3つ使いましょう。
 
 1. サンプルで**測定する**：数行を手で打って比較する。
 2. `B1ue`のように英字と数字が混ざった**怪しい語に印を付ける**。
@@ -187,7 +187,7 @@ line 3: 1 x 12000 is 12000, text says 12O00
 line 4: items add to 57000, text says 51000
 ```
 
-3文字の誤りで文字誤り率はわずか3.4パーセントとなり、良さそうに聞こえます。それでも合計は間違っています。3つ目の誤り（57000が51000と読まれた）は英字と数字が混ざらないため、計算チェックでしか見つかりません。1つの指標だけでは足りないのはこのためです。
+3文字の誤りで文字誤り率はわずか3.4%で、一見よさそうに見えます。それでも合計は間違っています。3つ目の誤り（57000が51000と読まれた）は英字と数字が混ざらないため、計算チェックでしか見つかりません。1つの指標だけでは足りないのはこのためです。
 
 `check_sums`のパターンを自分のレイアウトに合わせ、`TRUTH`と`OCR`を自分のテキストに置き換えてください。サンプル結果を固定している`assert`行は、更新するか削除します。
 
@@ -203,7 +203,7 @@ line 4: items add to 57000, text says 51000
 
 **アクセント記号のある言語ではUnicodeが重要です。**同じアクセント付きの文字は、1つのコードポイントとしても、文字と記号の組み合わせとしても保存できます。スクリプトは先に両方のテキストを同じ形式に正規化するので、見た目が同じ文字が誤りに数えられることはありません。
 
-**問題が出やすい所から抜き取る。**大量の保管資料では、最初のページだけでなく、状態の悪いスキャンのページを確認します。法律、医療、金融に関わるものは、誤り率の結果にかかわらずすべての数字を確認してください。
+**問題が出やすい所から抜き取って確認する。**大量の保管資料では、最初のページだけでなく、状態の悪いスキャンのページを確認します。法律、医療、金融に関わるものは、誤り率の結果にかかわらずすべての数字を確認してください。
 
 **原本を残す。**OCRの出力は便利な写しにすぎません。証拠はスキャンのほうなので、両方を保存し、同じ名前の付け方にします。
 

@@ -78,7 +78,7 @@ SRTファイルはプレーンテキストです。各字幕（「キュー」�
 
 ## 行の長さと読む速さを直す
 
-Netflixは自社作品向けの納品ルールを公開しています。あなたのチャンネルの法律ではありませんが、目安として役立ちます。[一般要件](https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements)では最大2行、1つのキューの表示は6分の5秒から7秒までです。[英語版スタイルガイド](https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide)では1行42文字、大人向け番組は毎秒20文字までとしています。
+Netflixは自社作品向けの納品ルールを公開しています。あなたのチャンネルに課される決まりではありませんが、目安として役立ちます。[一般要件](https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements)では最大2行、1つのキューの表示は6分の5秒から7秒までです。[英語版スタイルガイド](https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide)では1行42文字、大人向け番組は毎秒20文字までとしています。
 
 字幕スタジオの初期設定は42文字、2行です。収まらないキューは複数のキューに分けられ、単語のタイミングがない場合は文字数に比例して時間が配分されます。新しい区切り位置は耳で確認してください。速すぎて読めないキューは、このツールでは直りません。文を短くするか、表示時間を延ばします。
 
@@ -214,7 +214,7 @@ Hello and welcome.
 
 YouTube Studioでの[公式の手順](https://support.google.com/youtube/answer/2734796)は次のとおりです。**字幕**（Subtitles）を開き、動画を選び、言語を追加し、**追加**（Add）を押し、**ファイルをアップロード**（Upload file）を選び、**タイムコードあり**（With timing）を選んで**続行**（Continue）を押し、ファイルを選択して保存します。そのあと、字幕を表示して動画を見てください。
 
-動画そのものも編集するなら、無料のAI動画ツール、[YouTuber向けAI活用](@guide:ai-for-youtube-creators)、[無料AIツール活用チェックリスト](@guide:free-workflow)を参照してください。通話の録音には、要約の面を[AI議事録](@guide:ai-meeting-notes)で扱っており、モデルが文章をどう区切るかは[AIのトークン](@guide:tokens)で説明しています。
+動画そのものも編集するなら、[無料のAI動画ツール](@guide:free-ai-video-tools)、[YouTuber向けAI活用](@guide:ai-for-youtube-creators)、[無料AIツールのワークフロー](@guide:free-workflow)を参照してください。通話の録音には、要約の面を[AI議事録](@guide:ai-meeting-notes)で扱っています。モデルが文章をどう区切るかは、[トークンとは何か](@guide:tokens)で説明しています。
 
 ## 深掘り
 
@@ -227,8 +227,6 @@ YouTube Studioでの[公式の手順](https://support.google.com/youtube/answer/
 **モデルの選択。** [Whisperのリポジトリ](https://github.com/openai/whisper)にはtinyやbaseより大きいモデルが載っており、言語によって性能が大きく異なるとしています。ブラウザのツールで使えるのは小さい2つだけです。下書きの出来が悪い場合は、導入の手間とメモリはかかりますが、より大きなモデルをローカルで動かす選択肢があります。
 
 **チェッカーの限界。** 単語が正しいか、キューが声と合っているかは判定できません。文字数はPythonのコードポイントで数えるため、分解されたアクセント付き文字は先に正規化（NFC）してください。
-
-→ [プロンプト添削：弱い1本を1行ずつ直す](@guide:prompts) · [無料AIツールおすすめの選び方](@guide:best-free-ai-tools) · [AI議事録](@guide:ai-meeting-notes)
 
 ## よくある質問（FAQ）
 
