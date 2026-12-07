@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T13:18:13Z",
+ "updated": "2026-12-07T13:18:26Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2306,6 +2306,33 @@
     "alert": false
    },
    "updated": "2026-12-07T13:18:13Z"
+  },
+  {
+   "id": "agents.ja",
+   "slug": "agents",
+   "lang": "ja",
+   "kind": "long",
+   "title": "AIエージェントの本当の仕組み（10ステップで壊れやすい理由）",
+   "stage": "draft_silent",
+   "script_sha": "1f730b1d57888069",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 47829095108,
+    "since": "2026-12-07T13:18:26Z",
+    "sig": "a20532edb83675b3",
+    "sig_parts": {
+     "script": "1f730b1d57888069",
+     "render": "3894b669985ebfcc",
+     "qc": "40aa2453bc81a186",
+     "visual": "2d88cc95e8ea283a"
+    },
+    "script_sha": "1f730b1d57888069",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-07T13:18:26Z"
   }
  ]
 }
