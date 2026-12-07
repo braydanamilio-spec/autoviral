@@ -82,6 +82,7 @@ function article() {
   setTimeout(function () { wait = true; auto(); }, 12000);
   if (end && "IntersectionObserver" in window) new IntersectionObserver(function (e) { if (e[0].isIntersecting) { seen = true; auto(); } }).observe(end);
 }
+function sameLang(u) { var m = /^\/(vi|pt|de|fr|es|it|ru|ja|ko|hi|id|th|tr|ar)\//.exec(u || ""); return (m ? "/" + m[1] : "") === (S._p || ""); }
 /* ---- home: path progress, "continue", favorite tools ---- */
 function home() {
   var steps = qa("[data-mine-step]"); if (!steps.length) return;
@@ -103,7 +104,7 @@ function home() {
   });
   var box = q("[data-mine-cont]"); if (!box) return;
   var last = get("presets", "last"), target = null, a;
-  if (last && last.id && !isDone(last.id)) target = {ti: last.ti, u: last.u};
+  if (last && last.id && !isDone(last.id) && sameLang(last.u)) target = {ti: last.ti, u: last.u};   /* storage is shared by every language: never offer another language's article here */
   if (!target) {
     var started = byPanel.filter(function (o) { return o.li.some(function (li) { return li.classList.contains("done"); }); });
     (started.length ? byPanel : []).some(function (o) {
