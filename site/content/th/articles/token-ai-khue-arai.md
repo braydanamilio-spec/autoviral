@@ -6,7 +6,7 @@ date: 2026-11-18
 order: 1
 resource: tokens
 related: context, caching, prompts
-value: Adds a verified token-counting snippet, a worked cost calculation for growing chats, and a failure-mode list with primary-source links.
+value: สคริปต์นับ token ที่ตรวจสอบแล้ว ตัวอย่างคำนวณค่าใช้จ่ายเมื่อแชตยาวขึ้น และรายการจุดที่พลาดบ่อย พร้อมลิงก์แหล่งข้อมูลหลัก
 verified: 2026-12-02
 format: myth-fact
 opening: generic-you-situation

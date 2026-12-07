@@ -7,7 +7,7 @@ category: workflows
 tags: ไฟล์ CSV|ทำความสะอาดข้อมูล|ภาษา Python
 tagkeys: csv|data-cleaning|python
 flow: คัดลอกไฟล์ดิบ>สุ่มตัวอย่างอย่างปลอดภัย>AI เสนอกฎ>Python ใช้กฎ>กระทบยอดจำนวน
-glance: AI ทำ=เสนอกฎ|Python ทำ=ใช้กฎแบบเดิมทุกครั้ง|ห้ามเด็ดขาด=ลบหรือเดาเงียบๆ
+glance: AI ทำ=เสนอกฎ|Python ทำ=ใช้กฎแบบเดิมทุกครั้ง|ห้ามเด็ดขาด=ลบหรือเดาเงียบ ๆ
 anchors: ทำความสะอาดไฟล์ CSV|ทำความสะอาด CSV ด้วย Python|AI ทำความสะอาดข้อมูล|สคริปต์ทำความสะอาด CSV
 sources: Python: csv module|https://docs.python.org/3/library/csv.html;;RFC 4180: CSV format|https://www.rfc-editor.org/rfc/rfc4180;;Python: utf-8-sig codec|https://docs.python.org/3/library/codecs.html#module-encodings.utf_8_sig;;OWASP: CSV injection|https://community.owasp.org/attacks/CSV_Injection;;Python: unicodedata|https://docs.python.org/3/library/unicodedata.html
 related: ai-for-excel, structured-output, faq-chatbot, prompts, safety
@@ -221,7 +221,7 @@ with open("orders_clean.csv", "w", newline="", encoding="utf-8-sig") as f:
 
 เวอร์ชันนี้เก็บทั้งไฟล์ไว้ในหน่วยความจำ ซึ่งพอสำหรับไฟล์ส่งออกขนาดปานกลาง สำหรับไฟล์ใหญ่ ให้อ่านและเขียนทีละเรคคอร์ด และเก็บเฉพาะชุดคีย์ไว้ตรวจข้อมูลซ้ำ ไลบรารีอย่าง pandas มีเครื่องมือมากกว่า แลกกับการต้องพึ่งไลบรารีเพิ่ม และการเดาชนิดข้อมูลที่คุณต้องควบคุม
 
-เก็บกฎกับไฟล์ทดสอบเล็กๆ ไว้ข้างสคริปต์ เมื่อเจอความยุ่งเหยิงแบบใหม่ ให้เพิ่มแถวในไฟล์ทดสอบก่อน แล้วค่อยแก้กฎ ถ้างานอยู่ในสเปรดชีตและปัญหาอยู่ที่สูตรมากกว่าการนำเข้า ใช้คู่มือ[AI ช่วยใช้ Excel](@guide:ai-for-excel) กฎที่ AI เสนออาจผิดอย่างมั่นใจ เช่นเดียวกับ[อาการหลอน](@guide:hallucination)แบบอื่น [เช็กลิสต์ตรวจข้อเท็จจริง](@res:hallucination)เป็นนิสัยที่มีประโยชน์
+เก็บกฎกับไฟล์ทดสอบเล็ก ๆ ไว้ข้างสคริปต์ เมื่อเจอความยุ่งเหยิงแบบใหม่ ให้เพิ่มแถวในไฟล์ทดสอบก่อน แล้วค่อยแก้กฎ ถ้างานอยู่ในสเปรดชีตและปัญหาอยู่ที่สูตรมากกว่าการนำเข้า ใช้คู่มือ[AI ช่วยใช้ Excel](@guide:ai-for-excel) กฎที่ AI เสนออาจผิดอย่างมั่นใจ เช่นเดียวกับ[อาการหลอน](@guide:hallucination)แบบอื่น [เช็กลิสต์ตรวจข้อเท็จจริง](@res:hallucination)เป็นนิสัยที่มีประโยชน์
 
 ## คำถามที่พบบ่อย
 

@@ -11,7 +11,7 @@ glance: บอตฝึกโมเดล=GPTBot, ClaudeBot|บอตค้น�
 anchors: บล็อกบอต AI|robots.txt สำหรับบอต AI|บล็อก GPTBot|llms.txt คืออะไร
 sources: OpenAI: Overview of crawlers|https://developers.openai.com/api/docs/bots;;Anthropic: web crawling and how to block it|https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler;;Google: common crawlers|https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers;;Perplexity: crawlers|https://docs.perplexity.ai/guides/bots;;RFC 9309: Robots Exclusion Protocol|https://www.rfc-editor.org/rfc/rfc9309;;Python: urllib.robotparser|https://docs.python.org/3/library/urllib.robotparser.html;;Google: AI features and your website|https://developers.google.com/search/docs/appearance/ai-features;;The llms.txt proposal|https://llmstxt.org/
 related: safety, mcp, tokens
-level: เริ่มต้น
+level: ผู้เริ่มต้น
 value: robots.txt ที่แยกบอตฝึกโมเดลออกจากบอตค้นหา ตัวจับคู่กฎตาม RFC 9309 ที่รันได้ และผลวัดจริงว่า Python 3.9.6 กับ 3.15.2 อ่านไฟล์เดียวกันต่างกัน
 format: mini-project
 opening: question
@@ -22,7 +22,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-จะกันงานเขียนของคุณออกจากข้อมูลฝึก AI แต่ยังถูกอ้างอิงเวลาคนถาม ChatGPT หรือ Claude ได้อย่างไร คำตอบสั้นๆ คือ ใน `robots.txt` ให้**บล็อกบอตฝึกโมเดล** (`GPTBot`, `ClaudeBot` และโทเคน `Google-Extended`) และ**ปล่อยบอตค้นหาไว้** (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`) วางไฟล์นี้ไว้ที่รากของโดเมน
+จะกันงานเขียนของคุณออกจากข้อมูลฝึก AI แต่ยังถูกอ้างอิงเวลาคนถาม ChatGPT หรือ Claude ได้อย่างไร คำตอบสั้น ๆ คือ ใน `robots.txt` ให้**บล็อกบอตฝึกโมเดล** (`GPTBot`, `ClaudeBot` และ `Google-Extended` token) และ**ปล่อยบอตค้นหาไว้** (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`) วางไฟล์นี้ไว้ที่รากของโดเมน
 
 ```text
 # Training crawlers: blocked
@@ -42,7 +42,7 @@ Sitemap: https://example.com/sitemap.xml
 
 ## บอตแต่ละตัวทำอะไร
 
-ตารางนี้สรุปจากเอกสารของแต่ละบริษัทเอง อ่านเมื่อวันที่ 5 ธันวาคม 2026 ชื่อและนโยบายเปลี่ยนได้ จึงควรเปิดแหล่งที่มาก่อนแก้ไฟล์ที่ใช้งานจริง
+ตารางนี้สรุปจากเอกสารของแต่ละบริษัทเอง อ่านเมื่อ 2026-12-05 ชื่อและนโยบายเปลี่ยนได้ จึงควรเปิดแหล่งที่มาก่อนแก้ไฟล์ที่ใช้งานจริง
 
 | ชื่อใน robots.txt | บริษัท | จุดประสงค์ตามเอกสาร | หมายเหตุ |
 | --- | --- | --- | --- |
@@ -75,11 +75,11 @@ RFC 9309 กำหนดว่า**กฎที่ตรงกันยาวท
 | 3.9.6 | ไม่ได้ (กฎที่มาก่อนชนะ) |
 | 3.15.2 | ได้ (ตรงกันยาวที่สุด) |
 
-เราทดสอบเพียงสองเวอร์ชันนี้บน macOS ประเด็นในทางปฏิบัติคือ อย่าเชื่อตัวตรวจจนกว่าจะรู้ว่ามันจับคู่กฎอย่างไร เพื่อให้ปลอดภัยกับการอ่านทั้งสองแบบ ให้วางบรรทัด `Allow` ที่แคบ**ไว้ก่อน** `Disallow` ที่กว้าง
+เราทดสอบเพียงสองเวอร์ชันนี้บน macOS ประเด็นในทางปฏิบัติคือ อย่าเชื่อตัวตรวจจนกว่าจะรู้ว่าจับคู่กฎอย่างไร เพื่อให้ปลอดภัยกับการอ่านทั้งสองแบบ ให้วางบรรทัด `Allow` ที่แคบ**ไว้ก่อน** `Disallow` ที่กว้าง
 
 ## ตรวจไฟล์ของคุณในห้านาที
 
-สคริปต์ด้านล่างใช้เฉพาะไลบรารีมาตรฐาน แทน `ROBOTS` ด้วยไฟล์ของคุณแล้วรัน `python3 check_robots.py` คอลัมน์ `rfc` คือตัวจับคู่สั้นๆ ที่เราเขียนจาก RFC 9309 (พอสำหรับ `*` และ `$`) คอลัมน์ `stdlib` คือคำตอบจาก Python ของคุณ
+สคริปต์ด้านล่างใช้เฉพาะไลบรารีมาตรฐาน แทน `ROBOTS` ด้วยไฟล์ของคุณแล้วรัน `python3 check_robots.py` คอลัมน์ `rfc` คือตัวจับคู่สั้น ๆ ที่เราเขียนจาก RFC 9309 (พอสำหรับ `*` และ `$`) คอลัมน์ `stdlib` คือคำตอบจาก Python ของคุณ
 
 ```python
 import re
@@ -141,21 +141,21 @@ for bot in ["GPTBot", "OAI-SearchBot", "Claude-SearchBot", "ClaudeBot", "Perplex
 
 สิ่งที่ควรดูในไฟล์ตัวอย่าง (ค่าของคุณขึ้นกับกฎของคุณเอง) คือ `GPTBot` ควรเป็น `False` ทุกพาธ และ `OAI-SearchBot` ควรเป็น `True` สำหรับ `/guide/` ถ้าสองคอลัมน์ต่างกัน แปลว่าผลของไฟล์ขึ้นกับว่าใครเป็นผู้อ่าน ให้จัดลำดับบรรทัดใหม่
 
-จุดที่พลาดได้ง่าย เมื่อบอตมีกลุ่มของตัวเอง มันจะใช้**เฉพาะ**กลุ่มนั้นและไม่รวมกฎของ `*` ในตัวอย่างข้างบน `GPTBot` ถูกบล็อกทุกที่ จึงไม่เสียอะไร ถ้าคุณสร้างกลุ่มเพียงเพื่อเพิ่ม `Crawl-delay` ให้คัดลอกบรรทัด `Disallow` เข้าไปด้วย
+จุดที่พลาดได้ง่าย เมื่อบอตมีกลุ่มของตัวเอง บอตจะใช้**เฉพาะ**กลุ่มนั้นและไม่รวมกฎของ `*` ในตัวอย่างข้างบน `GPTBot` ถูกบล็อกทุกที่ จึงไม่เสียอะไร ถ้าคุณสร้างกลุ่มเพียงเพื่อเพิ่ม `Crawl-delay` ให้คัดลอกบรรทัด `Disallow` เข้าไปด้วย
 
 ## จำเป็นต้องมี llms.txt ไหม
 
-[llms.txt](https://llmstxt.org/) เป็น**ข้อเสนอ**ที่เผยแพร่ในเดือนกันยายน 2024 คือไฟล์ Markdown ซึ่งปกติอยู่ที่รากของเว็บไซต์ มีหัวข้อ H1 ที่บังคับ ตามด้วยบทสรุปและรายการลิงก์ที่จะมีหรือไม่ก็ได้ มันไม่บล็อกอะไรเลย
+[llms.txt](https://llmstxt.org/) เป็น**ข้อเสนอ**ที่เผยแพร่ในเดือนกันยายน 2024 คือไฟล์ Markdown ซึ่งปกติอยู่ที่รากของเว็บไซต์ มีหัวข้อ H1 ที่บังคับ ตามด้วยบทสรุปและรายการลิงก์ที่จะมีหรือไม่ก็ได้ ไฟล์นี้ไม่บล็อกอะไรเลย
 
 สำหรับ Google Search [เอกสารทางการ](https://developers.google.com/search/docs/appearance/ai-features)ระบุว่าไม่ได้ใช้ไฟล์เหล่านี้ และไม่ช่วยหรือทำร้ายอันดับ ให้มองเป็นของเสริมสำหรับเครื่องมือที่เลือกอ่าน ไม่ใช่เคล็ดลับ SEO
 
 ## เจาะลึก
 
-หลังนำขึ้นใช้งาน เปิด `https://example.com/robots.txt` (ใช้โดเมนของคุณ) แล้วยืนยันว่าเซิร์ฟเวอร์ส่งข้อความที่ถูกต้อง ตาม RFC 9309 ครอว์เลอร์ไม่ควรใช้สำเนาแคชเกิน 24 ชั่วโมง เว้นแต่เข้าถึงไฟล์ไม่ได้ และ OpenAI ระบุว่าการเปลี่ยนแปลงด้านการค้นหาใช้เวลาประมาณ 24 ชั่วโมง
+หลังนำขึ้นใช้งาน เปิด `https://example.com/robots.txt` (ใช้โดเมนของคุณ) แล้วยืนยันว่าเซิร์ฟเวอร์ส่งข้อความที่ถูกต้อง ตาม RFC 9309 บอตไม่ควรใช้สำเนาแคชเกิน 24 ชั่วโมง เว้นแต่เข้าถึงไฟล์ไม่ได้ และ OpenAI ระบุว่าการเปลี่ยนแปลงด้านการค้นหาใช้เวลาประมาณ 24 ชั่วโมง
 
 จากนั้นอ่านล็อกเซิร์ฟเวอร์ สตริง user agent ปลอมได้ ถ้าคุณกรองที่ไฟร์วอลล์ ให้เทียบกับรายการ IP ที่บริษัทเผยแพร่ (OpenAI และ Perplexity มีให้) Anthropic ระบุว่าการบล็อก IP อาจไม่รักษาการปฏิเสธของคุณได้อย่างน่าเชื่อถือ
 
-อ่านต่อ: [ใช้ AI อย่างปลอดภัย](@guide:safety), [โทเคนคืออะไร](@guide:tokens), [MCP คืออะไร](@guide:mcp), การตั้งค่าความเป็นส่วนตัวของ AI และ[อาการหลอนของ AI](@guide:hallucination)
+อ่านต่อ: [ใช้ AI อย่างปลอดภัย](@guide:safety), [token คืออะไร](@guide:tokens), [MCP คืออะไร](@guide:mcp), การตั้งค่าความเป็นส่วนตัวของ AI และ[อาการหลอนของ AI](@guide:hallucination)
 
 → [คุณต้องใช้ AI เอเจนต์จริงไหม: แผนผังตัดสินใจ](@guide:agents)
 
@@ -167,7 +167,7 @@ OpenAI ระบุว่า `GPTBot` และ `OAI-SearchBot` ตั้งค�
 
 ### บล็อก Google-Extended แล้วอันดับ Google จะเสียไหม
 
-Google อธิบายว่า `Google-Extended` เป็นโทเคนควบคุม แยกจาก `Googlebot` ที่ให้บริการ Search อย่าบล็อก `Googlebot` ถ้าคุณอยากอยู่บน Google
+Google อธิบายว่า `Google-Extended` เป็น token ควบคุม แยกจาก `Googlebot` ที่ให้บริการ Search อย่าบล็อก `Googlebot` ถ้าคุณอยากอยู่บน Google
 
 ### ถ้าอยากบล็อกบอต AI ทุกตัวล่ะ
 

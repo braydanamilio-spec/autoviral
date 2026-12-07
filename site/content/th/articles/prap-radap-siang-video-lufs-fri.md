@@ -13,7 +13,7 @@ anchors: ปรับความดังเสียง|LUFS คืออะ�
 sources: ITU-R BS.1770 recommendation|https://www.itu.int/rec/R-REC-BS.1770;;EBU R 128 (2023)|https://tech.ebu.ch/docs/r/r128.pdf;;Apple Podcasts: audio requirements|https://podcasters.apple.com/support/893-audio-requirements;;Spotify: loudness normalization|https://support.spotify.com/us/artists/article/loudness-normalization/;;FFmpeg filters: loudnorm, ebur128|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity manual: Loudness Normalization|https://manual.audacityteam.org/man/loudness_normalization.html;;YouTube Help: recommended upload encoding|https://support.google.com/youtube/answer/1722171
 related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, text-to-speech, srt-subtitles, vertical-video
 level: ผู้เริ่มต้น
-value: ตัววัดความดังและตัววางแผน gain ที่ใช้แค่ไลบรารีมาตรฐานและทดสอบแล้ว พร้อมการรัน FFmpeg สองรอบที่เราวัดผลจริง รวมกรณีที่มันเปลี่ยนโหมดหรือ sample rate แบบเงียบๆ
+value: ตัววัดความดังและตัววางแผน gain ที่ใช้แค่ไลบรารีมาตรฐานและทดสอบแล้ว พร้อมการรัน FFmpeg สองรอบที่เราวัดผลจริง รวมกรณีที่มันเปลี่ยนโหมดหรือ sample rate แบบเงียบ ๆ
 format: experiment
 opening: number-from-a-source
 date: 2027-02-02
@@ -25,15 +25,15 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Spotify ระบุว่าเล่นเพลงกลับที่ [-14 LUFS](https://support.spotify.com/us/artists/article/loudness-normalization/) ส่วน Apple แนะนำให้ผู้ทำพอดแคสต์รักษาระดับไว้ [ประมาณ -16 LKFS](https://podcasters.apple.com/support/893-audio-requirements) ถ้าจะปรับความดังวิดีโอของคุณเองฟรี ให้วัด integrated loudness เลือกเป้าหมายที่ปลายทางเผยแพร่ไว้จริง รันฟิลเตอร์ `loudnorm` ของ FFmpeg สองรอบ (หรือใช้ Loudness Normalization ใน Audacity) ไม่แตะต้องภาพ แล้ววัดผลลัพธ์อีกครั้ง
 
-## LUFS แบบภาษาง่ายๆ
+## LUFS แบบภาษาง่าย ๆ
 
 LUFS ย่อมาจาก "loudness units relative to full scale" หมายถึงหน่วยความดังเทียบกับระดับเต็มสเกล เป็นตัวเลขบอกว่าทั้งรายการ**ฟังดู**ดังแค่ไหน ไม่ใช่ว่ารูปคลื่นสูงแค่ไหน ในไฟล์ปกติค่าทั้งหมดเป็นลบ และยิ่งใกล้ศูนย์ยิ่งดัง คือ -14 ดังกว่า -23 ส่วน LKFS คือหน่วยเดียวกันในอีกชื่อหนึ่ง
 
-วิธีวัดกำหนดไว้ใน [ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770) ฉบับที่ระบุว่ามีผลบังคับใช้ตอนที่เราตรวจคือ BS.1770-5 สรุปสั้นๆ คือ สัญญาณถูกกรองให้คล้ายกับการได้ยินของเรา หาค่าเฉลี่ยเป็นบล็อกสั้นๆ และตัดบล็อกที่เบามากทิ้ง เพื่อไม่ให้ช่วงเว้นวรรคดึงตัวเลขลง
+วิธีวัดกำหนดไว้ใน [ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770) ฉบับที่ระบุว่ามีผลบังคับใช้ตอนที่เราตรวจคือ BS.1770-5 สรุปสั้น ๆ คือ สัญญาณถูกกรองให้คล้ายกับการได้ยินของเรา หาค่าเฉลี่ยเป็นบล็อกสั้น ๆ และตัดบล็อกที่เบามากทิ้ง เพื่อไม่ให้ช่วงเว้นวรรคดึงตัวเลขลง
 
 มีสามตัวเลขที่สับสนกันง่าย
 
-- **Integrated loudness (LUFS):** ทั้งไฟล์สรุปเป็นค่าเดียว เป้าหมายต่างๆ หมายถึงค่านี้
+- **Integrated loudness (LUFS):** ทั้งไฟล์สรุปเป็นค่าเดียว เป้าหมายต่าง ๆ หมายถึงค่านี้
 - **True peak (dBTP):** ระดับสูงสุดของรูปคลื่นที่สร้างขึ้นใหม่ รวมสิ่งที่เกิดระหว่างตัวอย่างสัญญาณ
 - **Sample peak (dBFS):** ตัวอย่างสัญญาณที่เก็บไว้ซึ่งสูงสุด อาจต่ำกว่า true peak
 
@@ -47,7 +47,7 @@ LUFS ย่อมาจาก "loudness units relative to full scale" หมา�
 | [Apple Podcasts](https://podcasters.apple.com/support/893-audio-requirements) | เสียงพอดแคสต์ | ราว -16 LKFS, ±1 dB | true peak ไม่เกิน -1 dB FS |
 | [Spotify for Artists](https://support.spotify.com/us/artists/article/loudness-normalization/) | มาสเตอร์เพลงและการเล่นกลับ | -14 LUFS | true peak ต่ำกว่า -1 dB และ -2 ถ้าดังกว่า -14 |
 
-**แล้ว YouTube, TikTok หรือ Reels ล่ะ** เราไม่ให้ตัวเลข [หน้าการเข้ารหัสสำหรับอัปโหลดของ YouTube](https://support.google.com/youtube/answer/1722171) ที่เราตรวจระบุ codec เสียง ช่องสัญญาณ sample rate และ bitrate แต่ไม่มีเป้าหมายความดัง ตัวเลขที่บล็อกต่างๆ พูดซ้ำกันสำหรับแพลตฟอร์มเหล่านี้ไม่ใช่สิ่งที่เราตรวจยืนยันได้
+**แล้ว YouTube, TikTok หรือ Reels ล่ะ** เราไม่ให้ตัวเลข [หน้าการเข้ารหัสสำหรับอัปโหลดของ YouTube](https://support.google.com/youtube/answer/1722171) ที่เราตรวจระบุ codec เสียง ช่องสัญญาณ sample rate และ bitrate แต่ไม่มีเป้าหมายความดัง ตัวเลขที่บล็อกต่าง ๆ พูดซ้ำกันสำหรับแพลตฟอร์มเหล่านี้ไม่ใช่สิ่งที่เราตรวจยืนยันได้
 
 ถ้าลูกค้าหรือแพลตฟอร์มให้เป้าหมายเป็นลายลักษณ์อักษร ให้ใช้ค่านั้น ถ้าไม่มีใครให้ ให้เลือกค่าเดียว ใช้กับวิดีโอทุกชิ้นของคุณ แล้วฟังเทียบกับวิดีโอที่คุณคิดว่าฟังสบาย นั่นเป็นสไตล์ประจำของคุณ ไม่ใช่กฎ
 
@@ -60,7 +60,7 @@ LUFS ย่อมาจาก "loudness units relative to full scale" หมา�
 - รายงาน **sample peak** ไม่ใช่ true peak
 - วัดเสียงได้ไม่เกิน 15 นาทีและ 500 MB เท่านั้น หลังจากเบราว์เซอร์ resample เป็น 48 kHz แล้ว
 
-ถ้าติดตั้ง FFmpeg แล้ว คำสั่งนี้จะพิมพ์ตัวเลขที่ต้องใช้ในขั้นต่อไป และไม่เขียนไฟล์ใดๆ
+ถ้าติดตั้ง FFmpeg แล้ว คำสั่งนี้จะพิมพ์ตัวเลขที่ต้องใช้ในขั้นต่อไป และไม่เขียนไฟล์ใด ๆ
 
 ```bash
 ffmpeg -hide_banner -i in.mp4 -af loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json -vn -f null -
@@ -80,7 +80,7 @@ ffmpeg -i in.mp4 -af "loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=-21.57:measured_T
 
 ### สิ่งที่เกิดขึ้นเมื่อเรารัน
 
-เราสร้างวิดีโอทดสอบยาว 40 วินาที มีโทนสังเคราะห์ 997 Hz ที่เปลี่ยนระดับทุก 10 วินาที และใช้ FFmpeg 8.1.2 คำสั่งนี้สร้างไฟล์ดังกล่าว คุณจึงทำการทดสอบซ้ำได้
+เราสร้างวิดีโอทดสอบยาว 40 วินาที มีโทนสังเคราะห์ 997 Hz ที่เปลี่ยนระดับทุก 10 วินาที และใช้ FFmpeg 8.1.2 คำสั่งนี้สร้างไฟล์ดังกล่าว คุณจึงทดสอบซ้ำได้
 
 ```bash
 ffmpeg -f lavfi -i "testsrc2=size=640x360:rate=30:duration=40" -f lavfi -i "aevalsrc='if(lt(t,10),0.1,if(lt(t,20),0.18,if(lt(t,30),0.07,0.1)))*sin(2*PI*997*t)':s=48000:d=40" -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 192k -ac 2 in.mp4
@@ -108,7 +108,7 @@ ffmpeg -f lavfi -i "testsrc2=size=640x360:rate=30:duration=40" -f lavfi -i "aeva
 
 ## ตรวจการคำนวณด้วย Python
 
-สคริปต์นี้ต้องการแค่ไลบรารีมาตรฐาน ไม่ต้องใช้ FFmpeg มันทำการวัดแบบ 48 kHz แล้วถามว่า ถ้าเพียงเร่งเสียงให้ถึงเป้าหมาย ค่า peak ยังอยู่ในขอบเขตหรือไม่
+สคริปต์นี้ต้องการแค่ไลบรารีมาตรฐาน ไม่ต้องใช้ FFmpeg สคริปต์วัดที่ 48 kHz แล้วถามว่า ถ้าเพียงเร่งเสียงให้ถึงเป้าหมาย ค่า peak ยังอยู่ในขอบเขตหรือไม่
 
 ```python
 import array, json, math, wave
@@ -193,7 +193,7 @@ quiet tone: -26.0 LUFS, peak -26.0 dBFS, gain +10.0 dB, new peak -16.0 dBFS, ok
 same + click: -26.0 LUFS, peak -0.9 dBFS, gain +10.0 dB, new peak 9.1 dBFS, TOO HIGH
 ```
 
-สัญญาณทั้งสองดังเท่ากัน แต่อันหนึ่งจะเร่งเฉยๆ ไม่ได้ เพราะเสียงคลิกเพียงครั้งเดียวอยู่ใกล้ระดับเต็มสเกลอยู่แล้ว gain ได้จากการลบ (เป้าหมายลบค่าที่วัดได้) และทุก peak ขยับไปด้วยปริมาณเท่ากัน เมื่อไม่พอดี คุณต้องซ่อมเสียงคลิก จำกัด peak หรือยอมรับเป้าหมายที่ต่ำลง
+สัญญาณทั้งสองดังเท่ากัน แต่อันหนึ่งจะเร่งเฉย ๆ ไม่ได้ เพราะเสียงคลิกเพียงครั้งเดียวอยู่ใกล้ระดับเต็มสเกลอยู่แล้ว gain ได้จากการลบ (เป้าหมายลบค่าที่วัดได้) และทุก peak ขยับไปด้วยปริมาณเท่ากัน เมื่อไม่พอดี คุณต้องซ่อมเสียงคลิก จำกัด peak หรือยอมรับเป้าหมายที่ต่ำลง
 
 ถ้าจะวัดไฟล์ของคุณเอง ให้ส่งออกเป็น WAV 48 kHz 16 บิต (`ffmpeg -i in.mp4 -vn -ar 48000 -ac 2 -c:a pcm_s16le a.wav`) แล้วเรียก `lufs(read_wav("a.wav"))` กับไฟล์ทดสอบข้างต้น สคริปต์นี้ให้ -21.44 LUFS และฟิลเตอร์ `ebur128` ของ FFmpeg รายงาน -21.4 สำหรับต้นฉบับ AAC ไฟล์ที่เงียบสนิทจะทำให้ `lufs` คืนค่า `None` และ Python ล้วนจะช้าเมื่อไฟล์ยาว
 
@@ -226,7 +226,7 @@ same + click: -26.0 LUFS, peak -0.9 dBFS, gain +10.0 dB, new peak 9.1 dBFS, TOO 
 
 ### ยิ่งดังยิ่งดีเสมอไหม
 
-ไม่ ถ้าบริการลดเสียงไฟล์ที่ดังลง ความดังส่วนเกินก็ไม่ได้อะไรเพิ่ม และการใช้ limiter หนักๆ อาจทำให้คุณภาพเสีย
+ไม่ ถ้าบริการลดเสียงไฟล์ที่ดังลง ความดังส่วนเกินก็ไม่ได้อะไรเพิ่ม และการใช้ limiter หนัก ๆ อาจทำให้คุณภาพเสีย
 
 ### การปรับตาม peak เหมือนกันไหม
 
