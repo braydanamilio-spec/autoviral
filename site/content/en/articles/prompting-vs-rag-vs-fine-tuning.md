@@ -6,11 +6,15 @@ date: 2026-12-02
 order: 16
 resource: choose-approach
 related: rag, prompts, context
-value: Adds a trade-off table, a worked break-even calculation for fine-tuning versus a long prompt, and a failure-mode list tied to primary sources.
-verified: 2026-12-06
-sources: Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks|https://arxiv.org/abs/2005.11401;;OpenAI, model optimization guide|https://developers.openai.com/api/docs/guides/model-optimization;;Anthropic prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching
 format: decision-tree
 opening: command-or-code
+value: Two calculations we ran: whether a pass-rate gain on 30 test cases is distinguishable from noise, and a break-even comparison where a cached long prompt beats fine-tuning under stated assumptions.
+verified: 2026-12-04
+updated: 2026-12-07
+code_test: run
+sources: OpenAI: Optimizing LLM accuracy|https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy;;OpenAI: Model optimization|https://developers.openai.com/api/docs/guides/model-optimization;;OpenAI: Deprecations (self-serve fine-tuning timeline)|https://developers.openai.com/api/docs/deprecations;;Lewis et al.: Retrieval-Augmented Generation|https://arxiv.org/abs/2005.11401;;Anthropic: Prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+ai_review: a6ca3a1f2fa294db 2026-12-05 AI reviewer (not the author)
+auto_published: 2026-12-07
 ---
 
 ```
@@ -71,6 +75,44 @@ Whichever branch you take, you need a way to know whether it worked.
 
 If you cannot measure improvement, you cannot know whether a costly approach was worth it.
 
+### Is 27 out of 30 really better than 24 out of 30?
+
+Before you credit a change, check how much 30 cases can tell you. We computed a Wilson 95% interval for each score, and a sign test for the cases that flipped between two versions. The scores are examples, and the maths assumes the cases are independent and representative.
+
+```python
+import math
+
+def wilson(passed, n, z=1.96):
+    p = passed / n
+    d = 1 + z * z / n
+    mid = (p + z * z / (2 * n)) / d
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return mid - half, mid + half
+
+for passed, n in [(24, 30), (27, 30), (160, 200), (180, 200)]:
+    lo, hi = wilson(passed, n)
+    print(f"{passed}/{n}: 95% interval {lo:.0%} to {hi:.0%}")
+
+def sign_test(fixed, broke):   # only cases whose result changed
+    n, k = fixed + broke, min(fixed, broke)
+    return min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n)
+
+for fixed, broke in [(3, 0), (4, 1), (8, 0)]:
+    print(f"fixed {fixed}, broke {broke}: p = {sign_test(fixed, broke):.3f}")
+```
+
+```
+24/30: 95% interval 63% to 90%
+27/30: 95% interval 74% to 97%
+160/200: 95% interval 74% to 85%
+180/200: 95% interval 85% to 93%
+fixed 3, broke 0: p = 0.250
+fixed 4, broke 1: p = 0.375
+fixed 8, broke 0: p = 0.008
+```
+
+The intervals for 24/30 and 27/30 overlap widely. Running both versions on the same cases helps, yet three fixes and no breakage still gives p = 0.25. Eight clean fixes is much stronger evidence. A small set is excellent for finding failures and weak for ranking two close options, so grow it before spending on training.
+
 ## Reading the branches: recommendations and trade-offs
 
 | | Prompting | RAG | Fine-tuning |
@@ -96,11 +138,37 @@ Many real systems combine them: a good prompt, RAG for facts and, occasionally, 
 
 ## Under the hood: sources, break-even and failure modes
 
-The original RAG paper, [Lewis et al. 2020](https://arxiv.org/abs/2005.11401), framed the problem this way: facts stored in model weights are hard to access and update, so a retriever supplies them at question time. OpenAI's optimization guide puts evals and prompt engineering first and lists fine-tuning for needs such as consistent formatting, shorter prompts, a smaller cheaper model for one task, and more examples than fit in one context window.
+The original RAG paper, [Lewis et al. 2020](https://arxiv.org/abs/2005.11401), framed the problem this way: facts stored in model weights are hard to access and update, so a retriever supplies them at question time. OpenAI's [accuracy guide](https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy) separates context problems (RAG) from behavior problems (fine-tuning). Its optimization guide puts evals and prompt engineering first and lists fine-tuning for needs such as consistent formatting, shorter prompts and a smaller model for one task.
 
-**Worked break-even calculation (assumptions are made up, replace with yours).** Suppose a long prompt of 1,500 tokens could shrink to 300 tokens after fine-tuning, at 100,000 calls a month. Saved input: 1,200 x 100,000 = 120 million tokens a month. Monthly saving = 120 x (your input price per million tokens). Subtract the one-off data and training effort, and check that the fine-tuned model's per-token price is not higher. Also compare [prompt caching](@guide:caching), which may cut the same cost with no training (see [Anthropic's caching docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) for how the prefix is cached). If the saving does not clearly beat the effort, stay with prompting.
+**Break-even with the cache included (all prices invented, replace with yours).** A 1,500-token prompt might shrink to 300 tokens after fine-tuning, at 100,000 calls a month. The comparison most people skip is the third one: the same long prompt, cached.
 
-**Failure modes:** fine-tuning on facts that change monthly; RAG over messy documents with no test of retrieval quality; no held-out test set, so gains are imagined; changing prompt, retrieval and model at once so nothing can be attributed; and fine-tuning a model that the provider is retiring. Check availability: the OpenAI guide says eligible existing customers can create new training jobs until December 15, 2026, provided the base model is still available, and that inference ends when the base model shuts down.
+```python
+CALLS = 100_000        # per month, assumed
+PRICE = 1.00           # made-up price per million input tokens
+ONE_OFF = 2_000.00     # made-up cost of data preparation and training
+
+def monthly(tokens, mult=1.0):
+    return tokens * CALLS * PRICE * mult / 1_000_000
+
+options = {"long prompt": monthly(1500),
+           "long prompt, cache reads 0.1x": monthly(1500, 0.1),
+           "short prompt after fine-tune": monthly(300)}
+for name, cost in options.items():
+    print(f"{name:30} {cost:7.2f} per month")
+saving = options["long prompt"] - options["short prompt after fine-tune"]
+print(f"months to repay fine-tuning, no cache: {ONE_OFF / saving:.1f}")
+```
+
+```
+long prompt                     150.00 per month
+long prompt, cache reads 0.1x    15.00 per month
+short prompt after fine-tune     30.00 per month
+months to repay fine-tuning, no cache: 16.7
+```
+
+Under these assumptions the cached long prompt costs less per month than the short fine-tuned one, with nothing to train. The sketch ignores cache writes and expiry, output tokens, and any different price for a fine-tuned model. Real read multipliers and minimum cacheable lengths depend on the model (some require 2,048 or 4,096 tokens, so a 1,500-token prompt would not be cached there), see [Anthropic's caching docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) and our [caching guide](@guide:caching).
+
+**Failure modes:** fine-tuning on facts that change monthly; RAG over messy documents with no test of retrieval quality; no held-out test set, so gains are imagined; changing prompt, retrieval and model at once so nothing can be attributed; and fine-tuning a model that the provider is retiring. Check availability: OpenAI's [deprecations page](https://developers.openai.com/api/docs/deprecations) shows self-serve fine-tuning winding down. Organizations that never ran a fine-tuning job can no longer create one, no organization can create new self-serve jobs starting December 15, 2026, and inference on a tuned model lasts only until its base model is retired. So a new fine-tune there is not a realistic plan for most readers.
 
 **When this does NOT apply:** tiny volumes where any engineering costs more than the tokens saved, or regulated settings where policy dictates the approach. For retrieval details, see the [hands-on RAG tutorial](@guide:rag-hands-on-tutorial) and the [context window guide](@guide:context).
 
@@ -113,12 +181,13 @@ Want a printable version of the tree? Download the free [Prompt, RAG or Fine-Tun
 - Use fine-tuning for consistent behavior, style or format at scale, not to inject facts.
 - Build a small evaluation set before you start, and compare after every change.
 
-**Sources (checked 2026-12-06)**
+**Sources (checked 2026-12-04)**
 
-- Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks: [https://arxiv.org/abs/2005.11401](https://arxiv.org/abs/2005.11401)
-- OpenAI, model optimization and fine-tuning guide: [https://developers.openai.com/api/docs/guides/model-optimization](https://developers.openai.com/api/docs/guides/model-optimization)
-- Anthropic prompt caching: [https://platform.claude.com/docs/en/build-with-claude/prompt-caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
-
+- [OpenAI: Optimizing LLM accuracy](https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy)
+- [OpenAI: Model optimization](https://developers.openai.com/api/docs/guides/model-optimization)
+- [OpenAI: Deprecations (self-serve fine-tuning timeline)](https://developers.openai.com/api/docs/deprecations)
+- [Lewis et al.: Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)
+- [Anthropic: Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 
 ## FAQ
 
