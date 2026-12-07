@@ -24,6 +24,7 @@ Google allows AI-assisted content when it is helpful, original and not made main
 - **/apps/c/<category>/** listings (1-9 tool cards, 146-353 words): `noindex,follow`, out of the sitemap, all 15 languages. Tool pages stay indexable only with a real FAQ (`seo_audit.py` fails on an indexable tool page without FAQPage).
 - **Never cut a page that has impressions:** `config/seo_keep_indexed.txt` (one path per line) overrides both rules. `scripts/gsc_ctr.py <GSC export> --keep` prints the lines to add. Until a Search Console export exists the rule is count-based only.
 - **Tool pages (/apps/) and /resources/ outside en/vi** are `noindex,follow`, out of the sitemap and without hreflang until Search Console shows impressions; add the paths to `config/seo_keep_indexed.txt` to index them. `seo_audit.py` fails on an indexable one.
+  - Lighthouse follows this policy: `tests/lh_policy.py` builds the live assertions from `CORE_LANGS` and `config/seo_keep_indexed.txt`. For those noindex URLs only, `is-crawlable` cannot pass, so the SEO category is replaced by every other SEO audit at 1.0; all other categories and every indexable URL (en/vi, kept paths) keep SEO >= 0.95 plus `is-crawlable`. `lh-policy` in ci-fast self-tests that en/vi URLs stay gated.
 - `seo_audit.py` fails if an indexable tag page lists < 3 articles or an indexable /apps/c/ page exists (unless kept).
 
 ## 4. Early warning (after every deploy and every 6 h)

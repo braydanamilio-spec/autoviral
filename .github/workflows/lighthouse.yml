@@ -71,6 +71,8 @@ jobs:
           sparse-checkout: |
             tests
             .github
+            config
+            site/build.py
       - name: Wait for CDN
         if: github.event_name == 'workflow_run'
         run: sleep 60
@@ -87,12 +89,16 @@ jobs:
               curl -s --compressed -o /dev/null "$a" || true
             done
           done
+      - name: Assertions that follow the noindex policy (docs/SEO-POLICY.md)
+        # apps/resources outside en/vi are noindex on purpose, so is-crawlable cannot pass there: for exactly those URLs (derived from CORE_LANGS +
+        # config/seo_keep_indexed.txt, not listed here) the SEO category is replaced by all other SEO audits at 1.0; every other URL keeps SEO>=0.95 AND is-crawlable.
+        run: python3 tests/lh_policy.py "tests/lighthouserc.live${{ matrix.form == 'mobile' && '.mobile' || '' }}.json" > "$RUNNER_TEMP/lhrc.json"
       - name: Lighthouse (${{ matrix.form }})
         id: lh
         uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # 12.6.2
         with:
           urls: ${{ steps.u.outputs.urls }}
-          configPath: ${{ matrix.form == 'mobile' && 'tests/lighthouserc.live.mobile.json' || 'tests/lighthouserc.live.json' }}
+          configPath: ${{ runner.temp }}/lhrc.json
           artifactName: lighthouse-${{ matrix.form }}-${{ matrix.shard }}
           uploadArtifacts: true
           temporaryPublicStorage: true
