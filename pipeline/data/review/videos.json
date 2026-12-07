@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T03:18:07Z",
+ "updated": "2026-12-07T03:18:11Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1041,13 +1041,13 @@
    "lang": "fr",
    "kind": "long",
    "title": "Les tokens, du texte à la facture : mesurer le français et réduire le coût de l'IA",
-   "stage": "draft_silent",
-   "script_sha": "9d6da93babc58fa2",
+   "stage": "final_review",
+   "script_sha": "80650899c42172cf",
    "pipe": {
     "voiced": [
      "2026-12-07T02:42:30Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 47737400082,
     "since": "2026-12-07T02:42:30Z",
@@ -1063,12 +1063,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 97.8
+     "draft": 97.8,
+     "post": 92.8
     },
     "fails": 0,
-    "updated": "2026-12-07T02:41:24Z"
+    "updated": "2026-12-07T03:18:11Z",
+    "stored": true
    },
-   "updated": "2026-12-07T02:42:30Z",
+   "updated": "2026-12-07T03:18:11Z",
    "qc": {
     "draft": {
      "total": 67.0,
@@ -1076,8 +1078,32 @@
      "pacing": 7.61,
      "run_id": "47734751704",
      "updated": "2026-12-07T02:38:18Z"
+    },
+    "post": {
+     "score": 92.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.91,
+      "silence": 0.833,
+      "voice_asr": 0.902,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.904,
+      "pacing": 0.87
+     }
     }
-   }
+   },
+   "voiced_sha": "80650899c42172cf",
+   "voiced_at": "2026-12-07T03:18:11Z",
+   "run_id": "47737400082",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47737400082",
+   "artifact": "long-tokens-fr"
   },
   {
    "id": "tokens.es",
