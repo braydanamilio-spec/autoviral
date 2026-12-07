@@ -12,7 +12,7 @@ image: /img/resources/prompt-template-cheat-sheet.svg
 image_alt: "Gegenüberstellung eines schwachen Ein-Zeilen-Prompts und eines verbesserten Prompts mit den vier wichtigsten Änderungen."
 ---
 
-Die meisten schwachen KI-Antworten kommen von einem dünnen Prompt, nicht von einem schwachen Modell. „Write a post about our new app“ besteht aus neun Wörtern, und das Modell muss Zielgruppe, Länge, Ton und Funktionen erraten. Diese Seite zerlegt genau diesen einen Prompt, baut ihn in vier Schritten neu auf und zeigt, was jeder Schritt behebt.
+Die meisten schwachen KI-Antworten kommen von einem dünnen Prompt, nicht von einem schwachen Modell. „Write a post about our new app“ besteht aus sieben Wörtern, und das Modell muss Zielgruppe, Länge, Ton und Funktionen erraten. Diese Seite zerlegt genau diesen einen Prompt, baut ihn in vier Schritten neu auf und zeigt, was jeder Schritt behebt.
 
 ![Ein Ein-Zeilen-Prompt, in vier Schritten neu aufgebaut|Vorher und nachher. Der Prompt rechts liefert Fakten, Zielgruppe, Format und einen Ausweg für fehlende Informationen.](/img/resources/prompt-template-cheat-sheet.svg)
 

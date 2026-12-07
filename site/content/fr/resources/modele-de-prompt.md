@@ -12,7 +12,7 @@ image: /img/resources/prompt-template-cheat-sheet.svg
 image_alt: Comparaison côte à côte d'un prompt faible d'une ligne et d'un prompt amélioré, avec les quatre changements qui comptent le plus.
 ---
 
-La plupart des réponses d'IA décevantes viennent d'un prompt trop mince, pas d'un modèle faible. « Écris un post sur notre nouvelle application » tient en neuf mots, et le modèle doit deviner le public, la longueur, le ton et les fonctions. Cette page décompose ce prompt, le reconstruit en quatre étapes et montre ce que chaque étape corrige.
+La plupart des réponses d'IA décevantes viennent d'un prompt trop mince, pas d'un modèle faible. « Écris un post sur notre nouvelle application » tient en sept mots, et le modèle doit deviner le public, la longueur, le ton et les fonctions. Cette page décompose ce prompt, le reconstruit en quatre étapes et montre ce que chaque étape corrige.
 
 ![Un prompt d'une ligne, reconstruit en quatre étapes|Avant et après. Le prompt de droite fournit des faits, un public, un format et une issue pour les informations manquantes.](/img/resources/prompt-template-cheat-sheet.svg)
 

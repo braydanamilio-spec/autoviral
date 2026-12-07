@@ -12,7 +12,7 @@ image: /img/resources/prompt-template-cheat-sheet.svg
 image_alt: Side-by-side comparison of a one-line weak prompt and an improved prompt, with the four changes that matter most.
 ---
 
-Most weak AI answers come from a thin prompt, not a weak model. "Write a post about our new app" is nine words, and the model has to guess the audience, the length, the tone and the features. This page takes that one prompt apart, rebuilds it in four moves, and shows what each move fixes.
+Most weak AI answers come from a thin prompt, not a weak model. "Write a post about our new app" is seven words, and the model has to guess the audience, the length, the tone and the features. This page takes that one prompt apart, rebuilds it in four moves, and shows what each move fixes.
 
 ![A one-line prompt, rebuilt in four moves|Before and after. The right-hand prompt supplies facts, audience, format and an exit for missing information.](/img/resources/prompt-template-cheat-sheet.svg)
 

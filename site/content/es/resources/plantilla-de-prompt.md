@@ -12,7 +12,7 @@ image: /img/resources/prompt-template-cheat-sheet.svg
 image_alt: Comparación lado a lado de un prompt débil de una línea y un prompt mejorado, con los cuatro cambios que más importan.
 ---
 
-La mayoría de las respuestas flojas de la IA vienen de un prompt escaso, no de un modelo débil. «Escribe una publicación sobre nuestra nueva app» son nueve palabras, y el modelo tiene que adivinar el público, la extensión, el tono y las funciones. Esta página desmonta ese prompt, lo reconstruye en cuatro pasos y muestra qué arregla cada uno.
+La mayoría de las respuestas flojas de la IA vienen de un prompt escaso, no de un modelo débil. «Escribe una publicación sobre nuestra nueva app» son siete palabras, y el modelo tiene que adivinar el público, la extensión, el tono y las funciones. Esta página desmonta ese prompt, lo reconstruye en cuatro pasos y muestra qué arregla cada uno.
 
 ![Un prompt de una línea, reconstruido en cuatro pasos|Antes y después. El prompt de la derecha aporta datos, público, formato y una salida para la información que falta.](/img/resources/prompt-template-cheat-sheet.svg)
 
