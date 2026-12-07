@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T08:57:44Z",
+ "updated": "2026-12-07T09:27:01Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1996,13 +1996,13 @@
    "lang": "ja",
    "kind": "long",
    "title": "プロンプトキャッシュ：同じプロンプトを安くする（Anthropic・OpenAI・Gemini）",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "7ad6b71aa612a85a",
    "pipe": {
     "voiced": [
      "2026-12-07T08:57:06Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 47785096618,
     "since": "2026-12-07T08:57:06Z",
@@ -2018,12 +2018,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 97.2
+     "draft": 97.2,
+     "post": 96.2
     },
     "fails": 0,
-    "updated": "2026-12-07T08:55:52Z"
+    "updated": "2026-12-07T09:27:01Z",
+    "stored": true
    },
-   "updated": "2026-12-07T08:57:06Z",
+   "updated": "2026-12-07T09:27:01Z",
    "qc": {
     "draft": {
      "total": 66.7,
@@ -2031,8 +2033,32 @@
      "pacing": 8.0,
      "run_id": "47756706916",
      "updated": "2026-12-07T05:43:28Z"
+    },
+    "post": {
+     "score": 96.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.987,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 0.951,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.961,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "7ad6b71aa612a85a",
+   "voiced_at": "2026-12-07T09:27:01Z",
+   "run_id": "47785096618",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47785096618",
+   "artifact": "long-caching-ja"
   },
   {
    "id": "agents.en",
