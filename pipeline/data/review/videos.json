@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T01:46:37Z",
+ "updated": "2026-12-07T01:46:54Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -950,13 +950,13 @@
     "voiced": [
      "2026-12-06T11:23:58Z"
     ],
-    "state": "store_pending",
+    "state": "done",
     "step": "voice",
     "run": 47643594247,
     "since": "2026-12-06T11:23:58Z",
     "sig": "91002467e40fc5b3",
     "script_sha": "6ba63109756068eb",
-    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: Drive upload_session -> 429 d1-budget | body {\"error\": \"d1-budget\"} | retry-after None | reset None",
+    "reason": "",
     "alert": false,
     "tries": 0,
     "scores": {
@@ -964,13 +964,13 @@
      "post": 96.0
     },
     "fails": 0,
-    "updated": "2026-12-06T20:29:38Z",
-    "stored": false,
+    "updated": "2026-12-07T01:46:54Z",
+    "stored": true,
     "store_since": "2026-12-06T12:05:24Z",
-    "store_at": "2026-12-06T20:29:37Z",
-    "store_note": "Drive upload_session -> 429 d1-budget | body {\"error\": \"d1-budget\"} | retry-after None | reset None"
+    "store_at": "2026-12-07T01:46:53Z",
+    "store_note": "stored"
    },
-   "updated": "2026-12-06T20:29:38Z",
+   "updated": "2026-12-07T01:46:54Z",
    "qc": {
     "draft": {
      "total": 64.1,
