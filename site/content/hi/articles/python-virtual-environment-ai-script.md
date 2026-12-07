@@ -112,30 +112,30 @@ PROBE = (
     "'in_venv': sys.prefix != sys.base_prefix, 'prefix': sys.prefix}))"
 )
 
-def इंटरप्रेटर(env_dir):
-    """Path to the Python inside an एनवायरनमेंट, without activating it."""
+def interpreter(env_dir):
+    """Path to the Python inside an environment, without activating it."""
     if os.name == "nt":
-        return os.पाथ.join(env_dir, "Scripts", "python.exe")
-    return os.पाथ.join(env_dir, "bin", "python")
+        return os.path.join(env_dir, "Scripts", "python.exe")
+    return os.path.join(env_dir, "bin", "python")
 
 def probe(python):
     done = subprocess.run([python, "-c", PROBE], capture_output=True, text=True, check=True)
     return json.loads(done.stdout)
 
 def demo():
-    print("current इंटरप्रेटर in a venv:", sys.prefix != sys.base_prefix)
+    print("current interpreter in a venv:", sys.prefix != sys.base_prefix)
     with tempfile.TemporaryDirectory() as tmp:
-        env_dir = os.पाथ.join(os.पाथ.realpath(tmp), ".venv")
+        env_dir = os.path.join(os.path.realpath(tmp), ".venv")
         venv.EnvBuilder(with_pip=False, symlinks=os.name != "nt").create(env_dir)
-        info = probe(इंटरप्रेटर(env_dir))
+        info = probe(interpreter(env_dir))
         assert info["in_venv"]
-        assert os.पाथ.samefile(info["prefix"], env_dir)
-        with open(os.पाथ.join(env_dir, "pyvenv.cfg"), encoding="utf-8") as f:
+        assert os.path.samefile(info["prefix"], env_dir)
+        with open(os.path.join(env_dir, "pyvenv.cfg"), encoding="utf-8") as f:
             cfg = dict(line.split("=", 1) for line in f if "=" in line)
         cfg = {k.strip(): v.strip() for k, v in cfg.items()}
-        print("new एनवायरनमेंट is a venv:", info["in_venv"])
-        print("sees system पैकेज:", cfg["include-system-site-पैकेज"])
-    print("temporary एनवायरनमेंट removed:", not os.पाथ.exists(env_dir))
+        print("new environment is a venv:", info["in_venv"])
+        print("sees system packages:", cfg["include-system-site-packages"])
+    print("temporary environment removed:", not os.path.exists(env_dir))
 
 demo()
 ```
@@ -143,10 +143,10 @@ demo()
 `python3 venv_check.py` चलाएँ। सामान्य, गैर-सक्रिय इंटरप्रेटर से शुरू करने पर आउटपुट यह है:
 
 ```text
-current इंटरप्रेटर in a venv: False
-new एनवायरनमेंट is a venv: True
-sees system पैकेज: false
-temporary एनवायरनमेंट removed: True
+current interpreter in a venv: False
+new environment is a venv: True
+sees system packages: false
+temporary environment removed: True
 ```
 
 अगर आप इसे किसी एनवायरनमेंट के अंदर चलाएँ तो पहली पंक्ति में `True` आएगा। तीसरी पंक्ति दिखाती है कि पूरे सिस्टम वाले पैकेज नए एनवायरनमेंट से छिपे हैं।
