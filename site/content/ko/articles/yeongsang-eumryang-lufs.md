@@ -94,7 +94,7 @@ ffmpeg -f lavfi -i "testsrc2=size=640x360:rate=30:duration=40" -f lavfi -i "aeva
 
 교훈은 두 가지예요. 첫째, "Normalization Type" 줄을 읽으세요. 문서에 따르면 선형(linear) 모드에는 측정값 네 개 모두, 원본보다 낮지 않은 목표 라우드니스 범위, 그리고 트루 피크가 한도를 넘지 않는 게인이 필요해요. 그렇지 않으면 시간에 따라 레벨을 바꾸는 **다이내믹** 모드로 돌아가요. 둘째, 다이내믹 모드는 극단적인 목표에 정확히 맞추지 못했어요. 목표 -5에 대해 출력은 -5.24 LUFS였고 트루 피크는 -1.5 한도에 걸렸어요. 출력 파일은 항상 측정하세요.
 
-`-ar 48000` 없이 -16으로 1패스도 실행했더니 출력 오디오가 **96000 Hz**로 나왔어요. 문서는 다이내믹 모드가 트루 피크를 감지하려고 192 kHz로 업샘플링한다고 설명하며, 출력 레이트를 명시하라고 해요.
+`-ar 48000` 없이 -16으로 1패스도 실행했더니 출력 오디오가 **96,000 Hz**로 나왔어요. 문서는 다이내믹 모드가 트루 피크를 감지하려고 192 kHz로 업샘플링한다고 설명하며, 출력 레이트를 명시하라고 해요.
 
 ## Audacity로 노멀라이즈하기
 
@@ -202,7 +202,7 @@ same + click: -26.0 LUFS, peak -0.9 dBFS, gain +10.0 dB, new peak 9.1 dBFS, TOO 
 
 [대본으로 영상 만들기 스튜디오](/ko/apps/script-to-video-studio/)는 생성한 AI 내레이션을 **RMS** 기준으로 맞춰요(목표 -16 dBFS, 피크는 -1 dBFS 이하). RMS는 LUFS가 아니므로, 라우드니스 요건이 있다면 내보낸 영상을 측정하세요. [세로 클립 만들기](/ko/apps/vertical-clipper/)에는 음량 조절이 없어요. 원본 레벨을 먼저 맞춘 다음 가로 영상을 세로로 바꾸는 방법을 확인하세요.
 
-작업 흐름의 나머지는 [무료 AI 영상 도구](@guide:free-ai-video-tools), [유튜브 크리에이터 AI 활용](@guide:ai-for-youtube-creators), [SRT 자막 만들기](@guide:srt-subtitles), [무료 AI 작업 흐름 체크리스트](@res:free-workflow)를 읽어 보세요. 영상에 AI 음성이 들어간다면 우리가 어떻게 표시하는지 [AI 콘텐츠 고지](@page:ai)를 확인하세요.
+나머지 작업 과정은 [무료 AI 영상 도구](@guide:free-ai-video-tools), [유튜브 크리에이터 AI 활용](@guide:ai-for-youtube-creators), [SRT 자막 만들기](@guide:srt-subtitles), [무료 AI 도구 워크플로 체크리스트](@res:free-workflow)를 읽어 보세요. 영상에 AI 음성이 들어간다면 우리가 어떻게 표시하는지 [AI 콘텐츠 고지](@page:ai)를 확인하세요.
 
 ## 더 깊이 알아보기
 
@@ -232,7 +232,7 @@ same + click: -26.0 LUFS, peak -0.9 dBFS, gain +10.0 dB, new peak 9.1 dBFS, TOO 
 
 ### 휴대폰에서도 할 수 있나요?
 
-모바일 브라우저가 파일을 디코딩할 수 있다면 영상 검사기로 측정할 수 있어요. 위의 FFmpeg 방법은 컴퓨터용이에요.
+휴대폰 브라우저가 파일을 디코딩할 수 있다면 영상 검사기로 측정할 수 있어요. 위의 FFmpeg 방법은 컴퓨터용이에요.
 
 ### 두 측정기 값이 왜 다른가요?
 

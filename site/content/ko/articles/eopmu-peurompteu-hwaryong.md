@@ -11,22 +11,22 @@ tagkeys: work-prompts|templates|productivity
 flow: 반복 업무 고르기>뼈대 만들기>빈칸 채우기>결과 점검>템플릿 저장
 glance: 구성=역할, 목표, 자료, 형식, 기준|사용법=빈칸만 바꿔 재사용|주의=사실과 개인정보는 직접 확인
 anchors: ChatGPT 업무 프롬프트|업무용 프롬프트|프롬프트 템플릿|업무 프롬프트 모음|프롬프트 틀
-sources: OpenAI 프롬프트 엔지니어링 가이드|https://developers.openai.com/api/docs/guides/prompt-engineering;;Claude 프롬프트 작성 모범 사례|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;Anthropic 프롬프트 엔지니어링 모범 사례 글|https://claude.com/resources/articles/best-practices-for-prompt-engineering;;OpenAI 데이터 제어 FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq
+sources: OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic Docs: Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Google Gemini API: Prompt design strategies|https://aistudio.google.com/docs/prompting-strategies;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 related: prompts, tokens, ai-presentations, context, safety
-level: 입문
+level: 초급
 verified: 2026-12-02
-value: A delimiter-hardened template skeleton that treats pasted text as data, a versioned template test routine, and a decision table for single template vs chained prompts.
+value: 구분자로 보강해 붙여 넣은 글을 데이터로만 다루는 복사용 프롬프트 뼈대, "확인할 주장" 목록, 그리고 일회성 프롬프트와 템플릿, 상시 지침 중 무엇을 쓸지 정하는 판단표.
 format: catalog
 opening: question
 ---
 
-매주 월요일마다 거의 같은 요청을 처음부터 다시 타이핑하고 있지 않나요? 바뀌는 건 붙여 넣는 메모뿐인데 말이에요. **ChatGPT 업무 프롬프트**의 핵심은 여기에 있어요. 프롬프트는 여러 부분으로 된 작은 문서이고, 부분은 재사용할 수 있습니다. OpenAI 가이드는 개발자 메시지를 보통 정체성, 지침, 예시, 맥락의 네 부분으로 구성한다고 설명해요([OpenAI 프롬프트 엔지니어링 가이드](https://developers.openai.com/api/docs/guides/prompt-engineering)).
+매주 월요일마다 거의 같은 요청을 처음부터 다시 타이핑하고 있지 않나요? 바뀌는 건 붙여 넣는 메모뿐인데 말이에요. **ChatGPT 업무 프롬프트**의 핵심은 여기에 있어요. 프롬프트는 여러 부분으로 된 작은 문서이고, 부분은 재사용할 수 있어요. OpenAI 가이드는 개발자 메시지를 보통 정체성, 지침, 예시, 맥락의 네 부분으로 구성한다고 설명해요([OpenAI 프롬프트 엔지니어링 가이드](https://developers.openai.com/api/docs/guides/prompt-engineering)).
 
 이 글은 설명보다 **카탈로그**예요. 직장인이 매주 반복하는 일 여덟 가지를 골라, 블록마다 "언제 쓰나", "템플릿", "변형" 세 가지를 같은 순서로 담았어요. Claude와 Gemini에서도 그대로 쓸 수 있어요.
 
 ## 카탈로그 읽는 법
 
-모든 템플릿은 다섯 칸으로 이뤄져요. 상황, 작업, 맥락, 제약, 출력 형식이고, 대괄호는 내가 채울 빈칸입니다. [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering)와 [Google](https://aistudio.google.com/docs/prompting-strategies) 가이드의 공통 조언은 명확하고 구체적으로 쓰고, 맥락을 주고, 원하는 형식을 말하고, 반복해서 고치라는 거예요. 템플릿은 이 조언을 틀에 미리 심어 두는 방법이에요. 기본기가 궁금하다면 [프롬프트 작성법](@guide:prompts)을 먼저 읽어 보세요.
+모든 템플릿은 다섯 칸으로 이뤄져요. 상황, 작업, 맥락, 제약, 출력 형식이고, 대괄호는 내가 채울 빈칸이에요. [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering)와 [Google](https://aistudio.google.com/docs/prompting-strategies) 가이드의 공통 조언은 명확하고 구체적으로 쓰고, 맥락을 주고, 원하는 형식을 말하고, 반복해서 고치라는 거예요. 템플릿은 이 조언을 틀에 미리 심어 두는 방법이에요. 더 넓은 기본기는 [프롬프트 엔지니어링 가이드](@guide:prompt-engineering-guide)와 [초보자용 프롬프트 작성법](@guide:prompts)을 보세요.
 
 아래 여덟 개는 모두 이 공통 틀에서 잘라 낸 거예요.
 
@@ -166,11 +166,11 @@ opening: question
 4. **결과가 아니라 템플릿을 고치세요.** 어조가 어긋나면 템플릿에 어조 줄을 추가해요.
 5. **날짜와 한 줄 변경 기록을 붙여 저장하세요.** 예: "2026-12-26: '미정' 규칙 추가".
 
-사실은 직접 검토하세요. 모델은 틀린 말도 자신 있게 하니까요([AI 환각 현상](@guide:hallucination) 참고). 직장이 허용하지 않는다면 비공개나 개인 자료는 붙여 넣지 말고, 계정의 개인정보 설정도 확인하세요. 예를 들어 OpenAI는 [데이터 제어 FAQ](https://help.openai.com/en/articles/7730893-data-controls-faq)에 옵션을 안내해 둬요. 자세한 기준은 [AI를 안전하게 사용하는 법](@guide:safety)에 있어요. 자료를 너무 길게 붙이면 [토큰](@guide:tokens)을 많이 쓰고 [컨텍스트 윈도우](@guide:context)의 한도에 가까워질 수 있어요.
+사실은 직접 검토하세요. 모델은 틀린 말도 자신 있게 하니까요([AI 환각 현상](@guide:hallucination) 참고). 직장이 허용하지 않는다면 비공개나 개인 자료는 붙여 넣지 말고, 계정의 개인정보 설정도 확인하세요. 계정의 개인정보 설정은 [AI를 안전하게 사용하는 법](@guide:safety)에서 다뤄요. 너무 길게 붙이면 모델이 제대로 처리하지 못할 수 있는데, 이유는 [컨텍스트 윈도우](@guide:context) 가이드에 있어요. 템플릿을 이어 붙여 자동화하려면 [초보자를 위한 n8n](@guide:n8n-tutorial-beginners)을 보고, 무료 도구는 [무료 AI 도구 추천](@guide:best-free-ai-tools)에서 고르세요.
 
-## 더 깊이 보기: 오래 쓸 템플릿을 안전하게 만들기
+## 더 깊이 알아보기: 오래 쓸 템플릿을 안전하게 만들기
 
-매주 쓰는 템플릿은 일회용 프롬프트보다 더 신경 써야 해요. 결함도 매주 반복되기 때문이에요. 공식 가이드는 지침과 붙여 넣는 자료를 태그나 구분자로 분리하라고 권해요([Anthropic 모범 사례 글](https://claude.com/resources/articles/best-practices-for-prompt-engineering)도 참고하세요). 아래 강화판은 그것을 지키고 스스로 점검하게 만들어요.
+매주 쓰는 템플릿은 일회용 프롬프트보다 더 신경 써야 해요. 결함도 매주 반복되기 때문이에요. 공식 가이드는 지침과 붙여 넣는 자료를 태그나 구분자로 분리하라고 권해요. 아래 강화판은 그것을 지키고 스스로 점검하게 만들어요.
 
 ```
 <지시>
@@ -198,13 +198,13 @@ opening: question
 
 살펴볼 실패 유형도 있어요. **템플릿 표류**(채팅에서만 고치고 저장하지 않음), **지나치게 긴 제약**(스무 개가 서로 다투니 중요한 다섯 개만), **낡은 사실**(사실은 템플릿이 아닌 자료에 넣기), **모델 교체**(바꾼 뒤에는 실제 예시 두 개로 다시 시험)예요.
 
-**이 조언이 맞지 않는 경우.** 정말 한 번만 하는 요청에는 템플릿이 오히려 부담이니 명확한 문장 하나면 충분해요. 템플릿은 빠진 입력도 채워 주지 못해요. 메모가 부실하면 아무리 구조를 잘 짜도 결과도 부실해요.
+**이 조언이 맞지 않는 경우:** 정말 한 번만 하는 요청에는 템플릿이 오히려 부담이니 명확한 문장 하나면 충분해요. 템플릿은 빠진 입력도 채워 주지 못해요. 메모가 부실하면 아무리 구조를 잘 짜도 결과도 부실해요.
 
 ## 스타터 팩 가져가기
 
-[프롬프트 무료 체크리스트](@res:prompts)에서 이번 주에 맞는 틀을 복사하고, 대괄호를 내 사정으로 바꿔 보세요.
+무료 [프롬프트 템플릿 해부](@res:prompts) 자료에서 이번 주에 맞는 틀을 복사하고, 대괄호를 내 사정으로 바꿔 보세요.
 
-## 핵심 요약
+## 핵심 정리
 
 - 템플릿은 빈 화면을 빈칸 채우기로 바꿔 줘요.
 - 상황, 작업, 맥락, 제약, 형식 다섯 칸이면 대부분의 프롬프트를 덮어요.
@@ -212,7 +212,7 @@ opening: question
 - 개별 결과가 아니라 템플릿을 고쳐야 개선이 남아요.
 - 보내거나 공유하기 전에 사실을 검토하고 개인정보를 지키세요.
 
-## FAQ
+## 자주 묻는 질문 (FAQ)
 
 ### 업무용으로 가장 좋은 ChatGPT 프롬프트는 무엇인가요?
 

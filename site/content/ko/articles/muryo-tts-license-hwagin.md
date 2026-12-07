@@ -2,7 +2,7 @@
 id: text-to-speech
 title: 무료 텍스트 음성 변환(TTS): 선택지와 라이선스 확인
 seo_title: 무료 TTS: 선택 방법과 라이선스 확인
-description: 기기 음성, 오픈소스 엔진, 클라우드 서비스의 무료 텍스트 음성 변환과, 음성을 공개하기 전에 라이선스에서 확인해야 할 것을 정리했어요.
+description: 기기 음성, 오픈 소스 엔진, 클라우드 서비스의 무료 텍스트 음성 변환과, 음성을 공개하기 전에 라이선스에서 확인해야 할 것을 정리했어요.
 order: 236
 category: workflows
 tags: 텍스트 음성 변환|AI 음성|라이선스
@@ -13,7 +13,7 @@ anchors: 무료 TTS|TTS 라이선스|영상용 무료 AI 음성|텍스트를 음
 sources: Apple: macOS Tahoe software license agreement|https://www.apple.com/legal/sla/docs/macOSTahoe.pdf;;ElevenLabs: can I publish the content I generate|https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform;;Google: Gemini API Additional Terms of Service|https://aistudio.google.com/docs/terms;;Piper: open-source speech engine|https://github.com/OHF-Voice/piper1-gpl;;Piper: voices and model cards|https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/VOICES.md;;Piper: command-line guide|https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/CLI.md;;MDN: SpeechSynthesis|https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis
 related: transcribe-audio, audio-loudness, sharpen-photo, ai-for-youtube-creators, voice-clone-scams
 level: 초급
-value: 듣기와 공개를 구분하고, 네 가지 무료 방법을 파일을 얻을 수 있는지로 비교하며, 음성 재사용에 대한 공식 약관 내용을 인용합니다.
+value: 듣기와 공개를 구분하고, 네 가지 무료 방법을 파일을 얻을 수 있는지로 비교하며, 음성 재사용에 대한 공식 약관 내용을 인용해요.
 format: decision-tree
 opening: question
 date: 2027-03-08
@@ -24,14 +24,14 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 어떤 **무료 텍스트 음성 변환** 방법을 써야 할까요? 질문 하나에 달려 있어요. 나 말고 다른 사람이 결과를 듣게 되나요? 글을 소리로 듣기만 하려면 휴대폰이나 컴퓨터에 이미 있는 음성으로 대개 충분해요. 영상, 강의, 쇼핑몰, 팟캐스트에 쓸 오디오 파일이 필요하다면, 도구를 라이선스로 먼저, 소리로 그다음에 고르세요.
 
-"무료로 사용"과 "무료로 공개"는 다른 약속이에요. 비용 없이 읽어 주는 버튼도 그 녹음으로 할 수 있는 일을 제한할 수 있어요. 이 가이드는 선택 과정을 안내한 뒤 무엇을 확인해야 하는지 보여줘요. 위 날짜에 공식 페이지에 적힌 내용을 전하는 것이며 법률 자문이 아니에요.
+"무료로 사용"과 "무료로 공개"는 다른 약속이에요. 비용 없이 읽어 주는 버튼도 그 녹음으로 할 수 있는 일을 제한할 수 있어요. 이 가이드는 선택 과정을 안내한 뒤 무엇을 확인해야 하는지 보여 줘요. 위 날짜에 공식 페이지에 적힌 내용을 전하는 것이며 법률 자문이 아니에요.
 
 ## 여기서 시작: 오디오의 용도는?
 
 순서대로 답하고 처음 해당하는 곳에서 멈추세요.
 
 1. **내 글을 듣기만 하면 돼요** (교정, 공부, 접근성). 기기의 소리 내어 읽기 기능이나 브라우저 음성을 쓰세요. 파일은 필요 없어요.
-2. **개인 프로젝트용 파일이 필요해요.** 내 컴퓨터에서 돌아가는 엔진이나 클라우드 무료 등급이 가능해요. 요금제는 바뀔 수 있으니 약관은 확인하세요.
+2. **개인 프로젝트용 파일이 필요해요.** 내 컴퓨터에서 돌아가는 엔진이나 클라우드 무료 요금제이 가능해요. 요금제는 바뀔 수 있으니 약관은 확인하세요.
 3. **공개하지만 돈은 관련 없어요.** 공유가 허용되는지, 제공업체를 표기해야 하는지 확인하세요.
 4. **사업용이나 수익 창출 콘텐츠로 공개해요.** 상업적 이용을 분명히 허용하는 약관이 필요해요. 그 문장을 찾지 못하면 허용된다고 가정하지 마세요.
 5. **특정 실존 인물처럼 들리게 하고 싶어요.** 멈추세요. 당사자의 허락이 필요하며, 흉내 낸 목소리는 사기에도 쓰여요. [AI 목소리 복제 사기 수법](@guide:voice-clone-scams)을 참고하세요.
@@ -43,7 +43,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 | 운영체제 음성 | 시스템에 따라 다름 | 시스템과 음성에 따라 다름 | 시스템 라이선스 계약 |
 | 브라우저 음성 기능 | 웹 API로는 불가 | 음성에 따라 다름 | 브라우저와 시스템 약관 |
 | 내 컴퓨터의 Piper | 예, WAV 파일 | 아니요, 설치와 다운로드 후에는 | 엔진 라이선스와 각 음성의 모델 카드 |
-| 클라우드 무료 등급 | 대개 가능 | 예 | 서비스 약관과 요금제 규칙 |
+| 클라우드 무료 요금제 | 대개 가능 | 예 | 서비스 약관과 요금제 규칙 |
 
 ### 운영체제 음성
 
@@ -57,9 +57,9 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 ### 로컬에서 실행하는 Piper
 
-[Piper](https://github.com/OHF-Voice/piper1-gpl)는 스스로를 빠른 로컬 신경망 TTS 엔진이라고 소개하며, 저장소에는 GPL-3.0 라이선스가 표시돼 있어요. 음성 목록에는 베트남어를 포함한 여러 언어가 있어요. 중요한 문장은 [음성 페이지](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/VOICES.md)에 있어요. 각 음성에는 라이선스 정보가 담긴 MODEL_CARD 파일이 있고, 일부 음성은 제한적인 라이선스일 수 있어요. 엔진이 오픈소스라고 해서 특정 음성이 무엇을 허용하는지 정해지는 것은 아니에요.
+[Piper](https://github.com/OHF-Voice/piper1-gpl)는 스스로를 빠른 로컬 신경망 TTS 엔진이라고 소개하며, 저장소에는 GPL-3.0 라이선스가 표시돼 있어요. 음성 목록에는 베트남어를 포함한 여러 언어가 있어요. 중요한 문장은 [음성 페이지](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/VOICES.md)에 있어요. 각 음성에는 라이선스 정보가 담긴 MODEL_CARD 파일이 있고, 일부 음성은 제한적인 라이선스일 수 있어요. 엔진이 오픈 소스라고 해서 특정 음성이 무엇을 허용하는지 정해지는 것은 아니에요.
 
-터미널이 익숙하다면 설치 명령은 `pip install piper-tts`예요. [명령줄 가이드](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/CLI.md)는 다음 두 단계를 보여주며, 시간이 지나면 바뀔 수 있어요.
+터미널이 익숙하다면 설치 명령은 `pip install piper-tts`예요. [명령줄 가이드](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/CLI.md)는 다음 두 단계를 보여 주며, 시간이 지나면 바뀔 수 있어요.
 
 ```sh
 python3 -m piper_tts.download_voices en_US-lessac-medium
@@ -70,17 +70,17 @@ python3 -m piper_tts -m en_US-lessac-medium -f test.wav -- 'This is a test.'
 
 ### 클라우드 서비스
 
-대개 더 자연스럽게 들리며, 약관을 가장 꼼꼼히 읽어야 해요. 두 가지 예가 답이 얼마나 다른지 보여줘요.
+대개 더 자연스럽게 들리며, 약관을 가장 꼼꼼히 읽어야 해요. 두 가지 예가 답이 얼마나 다른지 보여 줘요.
 
 ElevenLabs는 [도움말 글](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform)에서 무료 요금제는 상업적 이용을 허용하지 않는다고 밝혀요. 무료 요금제 콘텐츠를 공개한다면 제목에 "elevenlabs.io" 또는 "11.ai"를 넣어 회사를 표기해야 해요. 또한 유료 구독 밖에서 만든 콘텐츠는 나중에 구독해도 상업적으로 쓸 수 없다고 해요. 유료 요금제에는 상업 라이선스가 포함되지만 베타 서비스로 만든 콘텐츠는 제외되며, 다른 약관도 계속 적용돼요.
 
 Google의 [Gemini API 약관](https://aistudio.google.com/docs/terms)은 Google이 생성 콘텐츠의 소유권을 주장하지 않는다고 해요. 무료 서비스의 경우 제출한 콘텐츠와 응답을 제품 제공과 개선에 사용한다고도 밝히며, 민감하거나 기밀이거나 개인적인 정보를 제출하지 말라고 해요. 소유권을 주장하지 않는 것은 여러분의 이용이 합법이라고 약속하는 것과 같지 않아요.
 
-## 저희 도구가 하는 일과 하지 않는 일
+## 우리 도구가 하는 일과 하지 않는 일
 
-저희에게는 독립된 TTS 변환기가 없어요. 가장 가까운 것은 음성 기능이 있는 영상 제작 도구 [대본으로 영상 만들기 스튜디오](/ko/apps/script-to-video-studio/)예요.
+우리에게는 독립된 TTS 변환기가 없어요. 가장 가까운 것은 음성 기능이 있는 영상 제작 도구 [대본으로 영상 만들기 스튜디오](/ko/apps/script-to-video-studio/)예요.
 
-- 브라우저에 내장된 음성으로 대본을 미리 들을 수 있어요. 이 미리듣기 음성은 영상에 녹음되**지 않고** 파일로 저장되지도 않아요.
+- 브라우저에 내장된 음성으로 대본을 미리 들을 수 있어요. 이 미리 듣기 음성은 영상에 녹음되**지 않고** 파일로 저장되지도 않아요.
 - 본인의 Gemini 또는 ElevenLabs API 키가 있으면 AI 음성을 생성해 영상에 녹음하고 WAV 파일로 내려받을 수 있어요.
 - 이때 대본 글은 브라우저에서 해당 제공업체로 전송되며, 그 업체의 약관과 여러분의 요금제가 적용돼요.
 - 대신 직접 녹음한 음성을 업로드할 수도 있어요.
@@ -142,7 +142,7 @@ Google의 [Gemini API 약관](https://aistudio.google.com/docs/terms)은 Google�
 
 ### 무료로 글을 오디오 파일로 만들려면 어떻게 하나요?
 
-Piper는 내 컴퓨터에 WAV 파일을 만들어요. 일부 클라우드 서비스는 무료 등급에서 오디오 다운로드를 허용해요. MDN에 문서화된 브라우저 음성 인터페이스는 말을 재생할 뿐 파일을 돌려주지 않아요.
+Piper는 내 컴퓨터에 WAV 파일을 만들어요. 일부 클라우드 서비스는 무료 요금제에서 오디오 다운로드를 허용해요. MDN에 문서화된 브라우저 음성 인터페이스는 말을 재생할 뿐 파일을 돌려주지 않아요.
 
 ### 출처를 표기하면 상업적 이용이 되나요?
 

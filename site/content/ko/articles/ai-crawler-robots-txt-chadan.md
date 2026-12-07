@@ -42,7 +42,7 @@ Sitemap: https://example.com/sitemap.xml
 
 ## 각 봇이 하는 일
 
-이 표는 2026년 12월 5일에 읽은 각 회사의 공식 문서를 요약한 거예요. 이름과 정책은 바뀌므로, 운영 중인 파일을 고치기 전에 출처를 열어 보세요.
+이 표는 각 회사의 공식 문서를 요약한 거예요. 문서는 2026-12-05에 읽었어요. 이름과 정책은 바뀌므로, 운영 중인 파일을 고치기 전에 출처를 열어 보세요.
 
 | robots.txt 이름 | 회사 | 문서에 적힌 목적 | 비고 |
 | --- | --- | --- | --- |
@@ -155,9 +155,7 @@ Google 검색에 대해서는 [공식 문서](https://developers.google.com/sear
 
 그다음 서버 로그를 읽으세요. 사용자 에이전트 문자열은 위조할 수 있으니, 방화벽에서 거른다면 회사가 공개한 IP 목록(OpenAI와 Perplexity는 공개해요)과 대조하세요. Anthropic은 IP 차단으로는 거부 의사가 확실히 유지되지 않을 수 있다고 말해요.
 
-함께 읽기: [AI 안전하게 쓰기](@guide:safety), [토큰이란](@guide:tokens), [MCP란](@guide:mcp), AI 개인정보 설정, [AI 환각](@guide:hallucination).
-
-→ [AI 에이전트가 정말 필요할까? 판단 트리](@guide:agents)
+함께 읽기: [AI 안전하게 쓰기](@guide:safety), [토큰이란](@guide:tokens), [MCP란](@guide:mcp), [AI 개인정보 설정](@guide:ai-privacy-checklist), [AI 환각](@guide:hallucination).
 
 ## 자주 묻는 질문 (FAQ)
 

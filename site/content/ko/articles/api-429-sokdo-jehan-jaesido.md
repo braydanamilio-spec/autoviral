@@ -1,7 +1,7 @@
 ---
 id: rate-limit-429
 title: API 429 속도 제한: 파이썬 백오프 재시도
-description: Retry-After가 있으면 기다리고, 없으면 무작위 지터를 둔 백오프를 하고, 할당량 오류에서는 멈추세요. LLM API용 테스트한 stdlib 재시도 함수.
+description: Retry-After가 있으면 기다리고, 없으면 무작위 지터를 둔 백오프를 하고, 할당량 오류에서는 멈추세요. 표준 라이브러리만으로 만들어 테스트한 LLM API용 재시도 함수예요.
 order: 209
 category: agents-tools
 tags: 속도 제한|HTTP 429|재시도
@@ -11,7 +11,7 @@ glance: 첫 번째 선택=Retry-After 따르기|대안=지터를 둔 지수 백�
 anchors: 429 속도 제한|429 Too Many Requests API|지수 백오프 파이썬|LLM API 재시도 백오프
 sources: Claude: rate limits|https://platform.claude.com/docs/en/api/rate-limits;;Claude: errors and retries|https://platform.claude.com/docs/en/api/errors;;OpenAI: rate limits|https://developers.openai.com/api/docs/guides/rate-limits;;Gemini API: rate limits|https://aistudio.google.com/docs/rate-limits;;RFC 6585: status 429|https://www.rfc-editor.org/rfc/rfc6585#section-4;;RFC 9110: Retry-After|https://www.rfc-editor.org/rfc/rfc9110.html;;Python: urllib.error|https://docs.python.org/3/library/urllib.error.html
 related: function-calling, caching, llm-tokens-per-second, agent-skills, tokens, agent-cost
-level: 중급자
+level: 중급
 value: Retry-After 파싱, 지터, 시간 예산, 지출 한도 감지를 갖춘 테스트한 재시도 함수와 429의 종류를 구분하는 표.
 format: decision-tree
 opening: question
@@ -26,9 +26,9 @@ API에서 `429 Too Many Requests`를 받았나요? **기다린 다음, 제한된
 
 ## 이 상태 코드가 실제로 말하는 것
 
-[RFC 6585](https://www.rfc-editor.org/rfc/rfc6585#section-4)는 429를 사용자가 정해진 시간에 너무 많은 요청을 보낸 것으로 정의해요. 응답에는 `Retry-After`가 포함될 수 있어요. 표준은 서버가 요청을 어떻게 세고 여러분을 어떻게 식별하는지 말하지 않으므로, API마다 자체 규칙이 있어요.
+[RFC 6585](https://www.rfc-editor.org/rfc/rfc6585#section-4)는 429를 사용자가 정해진 시간에 너무 많은 요청을 보낸 것으로 정의해요. 응답에는 `Retry-After`가 포함될 수 있어요. 표준은 서버가 요청을 어떻게 세고 나를 어떻게 식별하는지 말하지 않으니까, API마다 자체 규칙이 있어요.
 
-언어 모델 API에서 "너무 많음"은 요청 수가 아닌 경우가 많아요. [Claude API](https://platform.claude.com/docs/en/api/rate-limits)는 분당 요청 수, 입력 토큰, 출력 토큰을 측정해요. [OpenAI](https://developers.openai.com/api/docs/guides/rate-limits)는 분당·일당 요청 수와 토큰 등을 나열해요. [Gemini](https://aistudio.google.com/docs/rate-limits)는 보통 분당 요청 수, 분당 입력 토큰, 일당 요청 수를 측정하며 API 키별이 아니라 프로젝트별로 적용해요. 어느 한도든 먼저 닿는 것이 여러분을 멈춰요.
+언어 모델 API에서 "너무 많음"은 요청 수가 아닌 경우가 많아요. [Claude API](https://platform.claude.com/docs/en/api/rate-limits)는 분당 요청 수, 입력 토큰, 출력 토큰을 측정해요. [OpenAI](https://developers.openai.com/api/docs/guides/rate-limits)는 분당·일당 요청 수와 토큰 등을 나열해요. [Gemini](https://aistudio.google.com/docs/rate-limits)는 보통 분당 요청 수, 분당 입력 토큰, 일당 요청 수를 측정하며 API 키별이 아니라 프로젝트별로 적용해요. 어느 한도든 먼저 닿는 쪽이 요청을 멈춰요.
 
 그래서 아주 긴 요청 열 개는 제한되는데 짧은 요청 백 개는 통과할 수 있어요. 단위는 [토큰이란](@guide:tokens)에서 설명하고, [AI 토큰 계산기](/ko/apps/ai-token-counter/)로 프롬프트 크기를 추정할 수 있어요.
 
@@ -49,7 +49,7 @@ API에서 `429 Too Many Requests`를 받았나요? **기다린 다음, 제한된
 | OpenAI `insufficient_quota` 또는 `billing_hard_limit_reached` | 할당량 또는 결제 | 사람이 조치해야 함 |
 | Claude `ramp_limit_exceeded` | 사용량이 너무 가파르게 증가 | 기다린 뒤 점진적으로 늘리기 |
 | OpenAI `slow_down` | 요청 속도가 너무 빨리 증가 | 트래픽을 줄이고 천천히 올리기 |
-| Claude 529 `overloaded_error` | 서비스 과부하 | 백오프. 여러분의 할당량 문제가 아님 |
+| Claude 529 `overloaded_error` | 서비스 과부하 | 백오프. 내 할당량 문제가 아님 |
 
 이 이름들은 2026-12-05에 공식 페이지에서 읽은 그대로예요. Claude의 지출 상한과 일반 속도 제한은 오류 유형 `rate_limit_error`를 함께 쓴다는 점에 주의하세요. Messages API에서는 `error.details.error_code`로 구분해요.
 
@@ -178,7 +178,7 @@ attempts used up: gave up with HTTP 429
 ## 각 줄이 있는 이유
 
 - **`Retry-After`는 두 가지 형식이에요.** [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)은 초 단위 숫자나 HTTP 날짜를 허용해요. 파서는 둘 다 처리하고 잘못된 값은 무시해요.
-- **서버의 힌트가 여러분의 공식보다 우선해요.** 예제는 알려 준 시간에 약간의 지터를 더해 기다리며, 그보다 적게 기다리지 않아요.
+- **서버의 힌트가 내 공식보다 우선해요.** 예제는 알려 준 시간에 약간의 지터를 더해 기다리며, 그보다 적게 기다리지 않아요.
 - **지터는 클라이언트를 흩어 놓아요.** 여러 워커가 함께 실패하고 모두 정확히 2초를 자면 다시 함께 부딪혀요.
 - **한도는 하나가 아니라 둘이에요.** 최대 시도 횟수와 전체 시간 예산이에요. 서버가 한 시간을 요청해도 웹 요청이 한 시간 매달려 있으면 안 돼요.
 - **마지막 오류는 다시 일으켜요.** 호출하는 쪽은 모호한 "실패" 대신 실제 상태를 볼 수 있어요. 그때쯤 본문은 이미 읽혔으니, 로그로 남기려면 `error_codes` 안에서 저장하세요.
@@ -210,7 +210,7 @@ attempts used up: gave up with HTTP 429
 
 ## 이 조언이 맞지 않는 경우
 
-사람이 화면 앞에서 기다린다면 긴 대기는 나쁜 서비스예요. 서비스가 바쁘다고 보여 주고 재시도를 제안하세요. 예를 들어 첫 자동화 워크플로처럼 무인으로 작업을 돌린다면, 실패한 항목을 큐에 넣고 계속 실패하면 누군가에게 알리세요.
+사람이 화면 앞에서 기다린다면 긴 대기는 나쁜 서비스예요. 서비스가 바쁘다고 보여 주고 재시도를 제안하세요. 예를 들어 [첫 자동화 워크플로](@guide:automation)처럼 무인으로 작업을 돌린다면, 실패한 항목을 큐에 넣고 계속 실패하면 누군가에게 알리세요.
 
 ## 더 깊이 알아보기
 
@@ -242,4 +242,4 @@ Claude는 **램프 제한**도 설명해요. 사용량이 급증하면 분당 �
 
 ### 429는 503이나 529와 같은 건가요?
 
-아니요. 429는 여러분의 사용량에 관한 거예요. 503과 Claude의 529는 서비스가 일시적으로 처리할 수 없거나 과부하라는 뜻이에요. 둘 다 백오프로 재시도할 수 있어요.
+아니요. 429는 내 사용량에 관한 거예요. 503과 Claude의 529는 서비스가 일시적으로 처리할 수 없거나 과부하라는 뜻이에요. 둘 다 백오프로 재시도할 수 있어요.

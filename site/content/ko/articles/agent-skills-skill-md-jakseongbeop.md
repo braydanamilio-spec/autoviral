@@ -76,7 +76,7 @@ Follow references/format.md.
 
 **`name: Weekly_Report`**는 형식을 어겨요. 이름은 최대 64자이고, 소문자, 숫자, 하이픈을 쓰며, 하이픈으로 시작하거나 끝나지 않고, 하이픈을 연달아 쓰지 않으며, 폴더 이름과 같아야 해요. Claude 플랫폼은 "claude"와 "anthropic"이라는 [단어를 예약](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)해 두기도 해요.
 
-**`description: Helps with reports.`**는 유효하지만 쓸모가 없어요. 에이전트가 내 요청과 비교하는 것이 바로 이 줄이에요. 스킬이 무엇을 하는지**와 언제 쓰는지**를 사람들이 실제로 입력할 만한 단어로 써야 해요. 최대 1024자예요. Anthropic의 [작성 가이드](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)는 3인칭으로 쓰라고 해요.
+**`description: Helps with reports.`**는 유효하지만 쓸모가 없어요. 에이전트가 내 요청과 비교하는 것이 바로 이 줄이에요. 스킬이 **무엇을 하는지와 언제 쓰는지**를 사람들이 실제로 입력할 만한 단어로 써야 해요. 최대 1024자예요. Anthropic의 [작성 가이드](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)는 3인칭으로 쓰라고 해요.
 
 **본문**은 다른 곳만 가리키고, 참조한 파일은 예시에 존재하지 않아요. 파일을 읽어도 단계, 한계, 출력 형태를 알 수 없어요.
 
@@ -173,7 +173,7 @@ draft ['name: 1-64 of a-z, 0-9, single hyphens inside', 'name must match the fol
 fixed OK
 ```
 
-"Use when" 검사는 형식의 규칙이 아니라 저희가 습관적으로 하는 확인이에요. 더 완전한 형식 검사를 위해 사양은 참조 라이브러리 `skills-ref`를 안내해요.
+"Use when" 검사는 형식의 규칙이 아니라 우리가 습관적으로 하는 확인이에요. 더 완전한 형식 검사를 위해 사양은 참조 라이브러리 `skills-ref`를 안내해요.
 
 ## 어디에 둘까
 

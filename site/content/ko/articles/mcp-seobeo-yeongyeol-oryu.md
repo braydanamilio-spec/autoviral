@@ -24,7 +24,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 MCP 서버가 연결되지 않는다면 원인은 보통 네 곳 중 하나예요. **잘못된 설정 파일, 깨진 JSON이나 틀린 필드, 실패하는 실행 명령, 재시작하지 않은 클라이언트**예요. 이 순서대로 확인하세요. Claude Code에서는 `claude mcp list`부터 시작해요. Claude Desktop에서는 Settings, Developer, Edit Config에서 설정을 열고 로그를 읽으세요.
 
-이 페이지는 수리에만 집중해요. 개념은 [MCP란](@guide:mcp)을 읽으세요. 서버를 처음부터 만들려면 [MCP 서버 만들기](@guide:mcp-server-tutorial)를 따라가세요.
+이 페이지는 문제 해결에만 집중해요. 개념은 [MCP란](@guide:mcp)을 읽으세요. 서버를 처음부터 만들려면 [MCP 서버 만들기](@guide:mcp-server-tutorial)를 따라가세요.
 
 ## 먼저 증상 맞춰 보기
 

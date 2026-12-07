@@ -13,7 +13,7 @@ anchors: AI 정규식 작성|AI 정규식 생성기|정규식 테스트|프롬�
 sources: Python docs: re module|https://docs.python.org/3/library/re.html;;OWASP: Regular expression Denial of Service|https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS;;Claude: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 related: prompts, prompt-engineering-guide, vibe-coding-checklist, llm-eval, hallucination
 level: 초급
-value: 그럴듯한 정규식이 거부해야 할 입력 두 개를 받아들이는 것을 보여주는 실행 가능한 표준 라이브러리 하네스와, 폭주하는 패턴을 잡는 타임아웃 테스트.
+value: 그럴듯한 정규식이 거부해야 할 입력 두 개를 받아들이는 모습을 보여 주는 실행 가능한 표준 라이브러리 하네스와, 폭주하는 패턴을 잡는 타임아웃 테스트.
 format: mini-project
 opening: command-or-code
 date: 2027-02-17
@@ -33,7 +33,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 ## AI가 만든 정규식에 테스트가 필요한 이유
 
-정규식은 촘촘한 표기예요. 문자 하나가 받아들이는 범위를 바꾸고, 잘못된 패턴은 대개 오류를 내지 않아요. 나쁜 데이터를 들여보내거나 좋은 데이터를 버릴 뿐이에요. AI 어시스턴트는 읽기에는 그럴듯하지만 여러분의 규칙을 놓친 패턴을 만들 수 있어요. [틀린 사실을 자신 있게 말하는 것](@guide:hallucination)과 같아요. 알려주지 않은 규칙은 알 수 없어요.
+정규식은 촘촘한 표기예요. 문자 하나가 받아들이는 범위를 바꾸고, 잘못된 패턴은 대개 오류를 내지 않아요. 나쁜 데이터를 들여보내거나 좋은 데이터를 버릴 뿐이에요. AI 어시스턴트는 읽기에는 그럴듯하지만 여러분의 규칙을 놓친 패턴을 만들 수 있어요. [틀린 사실을 자신 있게 말하는 것](@guide:hallucination)과 같아요. 알려 주지 않은 규칙은 알 수 없어요.
 
 좋은 소식은 정규식이 검증하기 가장 쉬운 것 중 하나라는 점이에요. 어떤 입력이든 답은 예 아니면 아니요예요. 패턴에 딸려 온 설명을 믿을 필요가 없어요. 필요한 건 사례예요.
 
@@ -61,7 +61,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 ## 2단계: AI에게 요청하기
 
-정규식은 방언이 다르므로 패턴을 실행할 언어나 도구를 알려주세요. 자바스크립트용 패턴은 파이썬, 데이터베이스, 텍스트 편집기에서 다르게 동작할 수 있어요.
+정규식은 방언이 다르니까 패턴을 실행할 언어나 도구를 알려 주세요. 자바스크립트용 패턴은 파이썬, 데이터베이스, 텍스트 편집기에서 다르게 동작할 수 있어요.
 
 ```text
 re.fullmatch와 함께 쓸 Python 3용 정규식을 작성해 주세요.
@@ -74,11 +74,11 @@ re.fullmatch와 함께 쓸 Python 3용 정규식을 작성해 주세요.
 
 [Anthropic의 프롬프트 가이드](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)는 예시를 출력을 이끄는 가장 믿을 만한 방법 중 하나로 설명하고, 모델에게 테스트 기준에 비추어 답을 확인하라고 요청하는 것을 권해요. 도움은 되지만, 모델의 자기 점검은 테스트가 아니에요. 프롬프트의 마지막 줄은 추가 사례 아이디어를 얻는 용도일 뿐이에요. 각 사례의 기대 답은 직접 정하세요. 요청을 구성하는 법은 [더 좋은 프롬프트 작성법](@guide:prompts)을 보거나 [프롬프트 빌더](/ko/apps/prompt-builder/)에서 초안을 만들어 보세요.
 
-실제 고객 레코드를 예시로 붙여넣지 마세요. [안전한 AI 사용 체크리스트](@res:safety)가 개인 데이터 전반에 권하듯, 모양이 같은 값을 지어내세요.
+실제 고객 레코드를 예시로 붙여 넣지 마세요. [안전한 AI 사용 체크리스트](@res:safety)가 개인 데이터 전반에 권하듯, 모양이 같은 값을 지어내세요.
 
 ## 3단계: 테스트 실행하기
 
-아래 파일의 `DRAFT`는 **그럴듯한 첫 답을 보여주려고 직접 손으로 쓴** 패턴이에요. 어떤 모델이 만든 것이 아니며, 어떤 제품에 대해서도 말해 주지 않아요. 여러분의 어시스턴트가 돌려준 것으로 바꾸세요. 파일을 `regex_test.py`로 저장하고 `python3 regex_test.py`를 실행하세요.
+아래 파일의 `DRAFT`는 **그럴듯한 첫 답을 보여 주려고 직접 손으로 쓴** 패턴이에요. 어떤 모델이 만든 것이 아니며, 어떤 제품에 대해서도 말해 주지 않아요. 여러분의 어시스턴트가 돌려준 것으로 바꾸세요. 파일을 `regex_test.py`로 저장하고 `python3 regex_test.py`를 실행하세요.
 
 ```python
 import re
@@ -192,7 +192,7 @@ HTML, JSON, 따옴표 필드가 있는 CSV처럼 입력에 중첩 구조나 공�
 
 **이스케이프.** 파이썬 패턴은 원시 문자열 `r"..."`로 써야 백슬래시가 정규식 엔진에 그대로 전달돼요. 사용자 텍스트로 패턴을 만든다면 그 텍스트를 `re.escape`에 통과시키세요.
 
-**길이 제한.** 매칭 전에 입력 길이를 확인하세요. 느린 패턴이 얼마나 나빠질 수 있는지를 제한하는 값싼 방법이에요. 다만 40글자 사례가 보여주듯 지수적 패턴은 짧은 입력에서도 멈출 수 있어요.
+**길이 제한.** 매칭 전에 입력 길이를 확인하세요. 느린 패턴이 얼마나 나빠질 수 있는지를 제한하는 값싼 방법이에요. 다만 40글자 사례가 보여 주듯 지수적 패턴은 짧은 입력에서도 멈출 수 있어요.
 
 **무작위 입력.** 손으로 고른 사례 외에도, 형식이 쓰는 문자로 문자열을 많이 생성해서 정규식 결과를 `split`과 `isdigit`으로 쓴 더 단순한 두 번째 검사와 비교하세요. `isdigit`은 ASCII가 아닌 숫자도 받아들이니 `isascii`도 함께 확인하세요.
 
@@ -216,7 +216,7 @@ HTML, JSON, 따옴표 필드가 있는 CSV처럼 입력에 중첩 구조나 공�
 
 정해진 수는 없어요. 각 규칙마다 그 규칙만 어기는 입력을 최소 하나 두고, 빈 입력, 양 끝의 추가 문자, 거의 일치하는 긴 입력도 넣으세요.
 
-### 내 데이터를 프롬프트에 붙여넣어도 안전한가요?
+### 내 데이터를 프롬프트에 붙여 넣어도 안전한가요?
 
 모양이 같은 지어낸 값을 쓰세요. 실제 데이터를 공유하기 전에 서비스의 데이터 약관을 읽고, 이 사이트가 AI를 어떻게 쓰는지는 [AI 콘텐츠 페이지](@page:ai)에서 확인하세요.
 

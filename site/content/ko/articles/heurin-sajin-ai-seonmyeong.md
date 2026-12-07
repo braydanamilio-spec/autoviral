@@ -13,7 +13,7 @@ anchors: 흐린 사진 선명하게|AI로 사진 흐림 제거|AI 업스케일�
 sources: Google Photos: editing features|https://www.google.com/photos/editing/;;Pillow: ImageFilter reference|https://pillow.readthedocs.io/en/stable/reference/ImageFilter.html;;Real-ESRGAN repository|https://github.com/xinntao/Real-ESRGAN;;PULSE repository and note|https://github.com/adamian98/pulse;;Google: image generation and editing with Gemini|https://aistudio.google.com/docs/image-generation
 related: free-ai-image-generators, spot-ai-images, ocr-text, ai-privacy-checklist
 level: 초급
-value: 서로 다른 두 신호가 흐려지면 같은 값이 될 수 있음을 보여주는 실행 가능한 예제, 증상별 해결 방법 표, 지어낸 디테일 확인법.
+value: 서로 다른 두 신호가 흐려지면 같은 값이 될 수 있음을 보여 주는 실행 가능한 예제, 증상별 해결 방법 표, 지어낸 디테일 확인법.
 format: troubleshooting
 opening: myth
 date: 2027-03-05
@@ -37,7 +37,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 - 인화된 사진은 예전 스캔을 확대하지 말고, 유리를 깨끗이 닦고 다시 스캔하세요.
 - 원본은 건드리지 말고 사본을 편집하세요.
 
-실제로 더 선명한 컷은 어떤 재구성보다 낫습니다. 실제로 기록된 정보를 담고 있기 때문이에요.
+실제로 더 선명한 컷은 어떤 재구성보다 나아요. 실제로 기록된 정보를 담고 있기 때문이에요.
 
 ## 문제 파악하기
 
@@ -87,7 +87,7 @@ Google은 [포토 편집 페이지](https://www.google.com/photos/editing/)에�
 
 ## 사라진 디테일이 그냥 돌아올 수 없는 이유
 
-흐림은 이웃한 값들을 섞어요. 서로 다른 원본이 정확히 같은 흐린 결과를 낼 수 있고, 그러면 그 결과만 보고는 어떤 방법으로도 어느 원본이었는지 알 수 없어요. 아래 작은 스크립트는 픽셀 밝기 한 줄로 이를 보여줘요.
+흐림은 이웃한 값들을 섞어요. 서로 다른 원본이 정확히 같은 흐린 결과를 낼 수 있고, 그러면 그 결과만 보고는 어떤 방법으로도 어느 원본이었는지 알 수 없어요. 아래 작은 스크립트는 픽셀 밝기 한 줄로 이를 보여 줘요.
 
 ```python
 def blur(row):
@@ -104,9 +104,9 @@ print("original B:", striped)
 print("both blur to:", blur(flat))
 ```
 
-단순한 회색 줄과 뚜렷한 줄무늬가 똑같아져요. 실제 카메라 흐림은 더 복잡하고, 특히 흐림이 약하고 성질이 잘 파악된 경우 일부는 되돌릴 수 있어요. 그래도 요점은 같아요. 디테일이 사라진 곳에 디테일을 보여주는 도구는 그것을 학습 데이터 같은 다른 곳에서 가져온 거예요.
+단순한 회색 줄과 뚜렷한 줄무늬가 똑같아져요. 실제 카메라 흐림은 더 복잡하고, 특히 흐림이 약하고 성질이 잘 파악된 경우 일부는 되돌릴 수 있어요. 그래도 요점은 같아요. 디테일이 사라진 곳에 디테일을 보여 주는 도구는 그것을 학습 데이터 같은 다른 곳에서 가져온 거예요.
 
-얼굴 업스케일링 프로젝트 [PULSE](https://github.com/adamian98/pulse)는 이를 분명히 말해요. 존재하지 않는 사람의 가상 얼굴을 만들며, 원본 이미지를 식별하거나 재구성하는 데 도움이 되지 않는다고 안내해요. 이 안내는 PULSE에 대한 것이지 모든 제품에 대한 것은 아니에요. 그래도 어떤 얼굴 보정 도구를 쓰든 새겨둘 만한 경고예요.
+얼굴 업스케일링 프로젝트 [PULSE](https://github.com/adamian98/pulse)는 이를 분명히 말해요. 존재하지 않는 사람의 가상 얼굴을 만들며, 원본 이미지를 식별하거나 재구성하는 데 도움이 되지 않는다고 안내해요. 이 안내는 PULSE에 대한 것이지 모든 제품에 대한 것은 아니에요. 그래도 어떤 얼굴 보정 도구를 쓰든 새겨 둘 만한 경고예요.
 
 ## 결과에서 지어낸 디테일 확인하기
 
@@ -122,7 +122,7 @@ print("both blur to:", blur(flat))
 
 ## 언제 멈춰야 할까
 
-새로 처리할 때마다 확인할 수 있는 것은 늘지 않고 거칠기만 더해지면 멈추세요. 여러 도구를 연달아 돌리면 추측이 겹겹이 쌓이기 쉬워요. 때로는 더 작게 인화하는 것이 정직한 답이에요. 흐린 사진을 작게 보여주는 편이 플라스틱 같은 얼굴의 큰 사진보다 나아 보이는 경우가 많아요.
+새로 처리할 때마다 확인할 수 있는 것은 늘지 않고 거칠기만 더해지면 멈추세요. 여러 도구를 연달아 돌리면 추측이 겹겹이 쌓이기 쉬워요. 때로는 더 작게 인화하는 것이 정직한 답이에요. 흐린 사진을 작게 보여 주는 편이 플라스틱 같은 얼굴의 큰 사진보다 나아 보이는 경우가 많아요.
 
 AI로 보정한 이미지를 용의자 식별, 분쟁 해결, 의료 영상 판독, 문서 확인에 쓰지 마세요. 원본을 보관해 검토할 자격이 있는 사람에게 전달하세요.
 

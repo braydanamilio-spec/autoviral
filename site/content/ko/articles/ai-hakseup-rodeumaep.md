@@ -13,7 +13,7 @@ glance: 기간=30일, 하루 약 20분|결과=나만의 워크플로 1개|수준
 anchors: AI 학습 로드맵|초보자 AI 학습 로드맵|AI 단계별 공부|AI 처음부터 배우는 법
 sources: Google Machine Learning Crash Course|https://developers.google.com/machine-learning/crash-course;;Google Machine Learning Glossary|https://developers.google.com/machine-learning/glossary;;OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 related: tokens, prompts, agents, free-workflow
-level: 초보자
+level: 초급
 verified: 2026-12-02
 value: 시간 예산 계산, "제대로 됐는지 확인한 방법" 열이 있는 복사용 학습 기록, 다음 30일(활용, 자동화, 개발)을 고르는 결정 표.
 format: mini-project
@@ -59,9 +59,9 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 | 주차 | 주제와 매일 할 일 | 주간 프로젝트 |
 | --- | --- | --- |
 | 1(1~7일) | 기초. [AI 용어 사전](@guide:ai-glossary)을 훑고 모르는 용어 10개 표시하기, [토큰이란](@guide:tokens)을 읽고 이메일 한 통의 토큰 수 추정하기, [LLM의 작동 원리](@guide:llm-explained) 읽기, [컨텍스트 윈도우](@guide:context)를 읽고 긴 대화에서 시험하기, [환각 가이드](@guide:hallucination)를 읽고 어시스턴트가 준 출처 3개 확인하기, 챗봇을 한 문단으로 설명하기, 복습 | 용어 10개를 담은 한 쪽짜리 요약표 |
-| 2(8~14일) | 프롬프트. [프롬프트 엔지니어링 가이드](@guide:prompt-engineering-guide)를 읽고 목표, 맥락, 제약, 형식 메모하기, 모호한 프롬프트 하나를 네 가지를 모두 넣어 다시 쓰기, 같은 질문을 세 가지 방식으로 하기, [초보자 프롬프트 가이드](@guide:prompts) 해 보기, [업무용 프롬프트 템플릿](@guide:prompt-templates-for-work)에서 뼈대 만들기, 어시스턴트에게 내 계획을 반박해 달라고 하기, 가장 좋은 5개 남기기 | 실제로 하는 작업에 쓸 재사용 프롬프트 5개(하나가 잘 안 되면 OpenAI의 [prompt engineering 가이드](https://developers.openai.com/api/docs/guides/prompt-engineering)가 도움이 돼요) |
-| 3(15~21일) | 도구와 신뢰. 최고의 무료 AI 도구 가이드를 읽고 두 개 고르기, 한 작업을 두 도구에서 하기([모델 선택 가이드](@guide:choosing-an-ai-model)가 방법을 알려 줘요), [AI 개인정보 체크리스트](@guide:ai-privacy-checklist)로 개인정보 설정 점검하기, [AI 안전하게 사용하기](@guide:safety)를 읽고 "절대 붙여 넣지 않기" 목록 쓰기, 한 작업에서 도구 섞어 쓰기, [AI 에이전트](@guide:agents) 읽기, 메모 정리 | 한 쪽짜리 "도구와 신뢰" 시트: 도구, 강점, 확인한 설정, 절대 붙여 넣지 않을 데이터 |
-| 4(22~28일) | 워크플로. 회의 메모를 실행 항목으로 바꾸는 것처럼 매주 하는 작업 하나 고르기, 입력, 프롬프트, 확인, 출력, 사람이 검토하는 지점 그리기, 손으로 직접 돌려 보기, 가장 약한 단계 고치기, 사용 설명 쓰기, 원하면 초보자용 n8n으로 한 단계를 자동화하는 방법 살펴보기, 예전 방식과 시간 비교하기 | 문서화한 워크플로 하나 |
+| 2(8~14일) | 프롬프트. [프롬프트 엔지니어링 가이드](@guide:prompt-engineering-guide)를 읽고 목표, 맥락, 제약, 형식 메모하기, 모호한 프롬프트 하나를 네 가지를 모두 넣어 다시 쓰기, 같은 질문을 세 가지 방식으로 하기, [초보자 프롬프트 가이드](@guide:prompts) 따라 해 보기, [업무용 프롬프트 템플릿](@guide:prompt-templates-for-work)에서 뼈대 만들기, 어시스턴트에게 내 계획을 반박해 달라고 하기, 가장 좋은 5개 남기기 | 실제로 하는 작업에 쓸 재사용 프롬프트 5개(하나가 잘 안 되면 OpenAI의 [prompt engineering 가이드](https://developers.openai.com/api/docs/guides/prompt-engineering)가 도움이 돼요) |
+| 3(15~21일) | 도구와 신뢰. [무료 AI 도구 추천](@guide:best-free-ai-tools)을 읽고 두 개 고르기, 한 작업을 두 도구에서 하기([모델 선택 가이드](@guide:choosing-an-ai-model)가 방법을 알려 줘요), [AI 개인정보 체크리스트](@guide:ai-privacy-checklist)로 개인정보 설정 점검하기, [AI 안전하게 사용하기](@guide:safety)를 읽고 "절대 붙여 넣지 않기" 목록 쓰기, 한 작업에서 도구 섞어 쓰기, [AI 에이전트](@guide:agents) 읽기, 메모 정리 | 한 쪽짜리 "도구와 신뢰" 시트: 도구, 강점, 확인한 설정, 절대 붙여 넣지 않을 데이터 |
+| 4(22~28일) | 워크플로. 회의 메모를 실행 항목으로 바꾸는 것처럼 매주 하는 작업 하나 고르기, 입력, 프롬프트, 확인, 출력, 사람이 검토하는 지점 그리기, 손으로 직접 돌려 보기, 가장 약한 단계 고치기, 사용 설명 쓰기, 원하면 [초보자를 위한 n8n](@guide:n8n-tutorial-beginners)으로 한 단계를 자동화하는 방법 살펴보기, 예전 방식과 시간 비교하기 | 문서화한 워크플로 하나 |
 
 29일과 30일은 돌아보기예요(마일스톤 6 참고).
 
@@ -105,7 +105,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 순서는 의도된 거예요. 먼저 어휘를 배우면 토큰, 컨텍스트 윈도우, 환각이 나중에 겪는 놀라움 대부분을 설명해 줘요. 그다음은 다른 모든 단계를 개선하기 때문에 효과가 가장 큰 기술인 프롬프트, 그다음은 도구와 개인정보, 마지막은 문서화하는 워크플로 하나예요. 어느 가이드에서든 낯선 용어가 나오면 Google의 [Machine Learning Glossary](https://developers.google.com/machine-learning/glossary)가 좋은 참고 자료예요.
 
-### 이 방법이 맞지 않는 경우
+### 이 조언이 맞지 않는 경우
 
 머신러닝 엔지니어로 직업을 바꾸려 한다면 30일의 도구 사용은 첫 단계일 뿐이고, 수학과 프로그래밍이 필요해요. 회사에서 AI 도구를 제한한다면 정책을 따르고 공개 자료로만 연습하세요. 이미 프롬프트를 잘 쓴다면 2주차를 건너뛰고 그 시간을 4주차에 쓰세요.
 
@@ -124,16 +124,21 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 ## 자주 묻는 질문 (FAQ)
 
 ### 초보자가 AI를 배우는 데 얼마나 걸리나요?
+
 짧게 매일 공부하면 약 한 달 만에 AI 도구를 잘 쓰는 법을 배울 수 있어요. AI 엔지니어나 연구자가 되려면 훨씬 오래 걸리고 수학과 프로그래밍이 더 필요해요.
 
 ### AI를 배우려면 코딩을 알아야 하나요?
+
 어시스턴트를 쓰고, 프롬프트를 작성하고, 간단한 워크플로를 만드는 데는 필요 없어요. 모델이나 맞춤 애플리케이션을 만들고 싶다면 코딩이 중요해져요.
 
 ### AI는 무엇부터 배워야 하나요?
+
 기본 어휘인 토큰, 컨텍스트 윈도우, 환각부터 시작하세요. 그다음 프롬프트로 넘어가면 거의 모든 작업이 좋아져요.
 
 ### 초보자는 어떤 AI 도구로 시작해야 하나요?
+
 무료 요금제가 있는 주요 어시스턴트라면 어느 것이든 괜찮은 출발점이에요. 두 개를 써 보고 중요하게 여기는 작업에서 비교한 뒤, 결정하기 전에 현재 요금제 한도와 개인정보 설정을 확인하세요.
 
 ### 빠르게 변하는 AI 소식은 어떻게 따라가나요?
+
 매일 따라갈 필요는 없어요. 기초를 배우고, 도구는 매달 점검하고, 최신 기능과 가격은 공급사의 공식 문서를 확인하세요.

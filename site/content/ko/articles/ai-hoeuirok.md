@@ -25,7 +25,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 이 글은 현실적인 예시 하나를 한 줄씩 뜯어서 무엇이 잘못되고 더 나은 프롬프트가 어떻게 고치는지 보여 드려요.
 
-아래에서 "예시"라고 표시한 것은 모두 설명을 위해 저희가 만든 것이에요. 실제 도구를 실행한 결과가 아니고, 실제 도구의 표현은 다를 거예요.
+아래에서 "예시"라고 표시한 것은 모두 설명을 위해 우리가 만든 것이에요. 실제 도구를 실행한 결과가 아니고, 실제 도구의 표현은 다를 거예요.
 
 ## 기록과 요약이 맞물리는 방식
 
@@ -33,7 +33,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 회의 앱 안에서 두 가지를 모두 하는 제품도 있어요. Google Meet의 Gemini 도움말은 "Take notes for me(나를 위해 메모 작성)" 기능을 설명하는데, 해당되는 Workspace 버전이나 Google AI 요금제가 필요하고, 관리자가 꺼 두었을 수 있으며, 지원 언어가 제한돼요.
 
-제공 여부는 다르니 내 계정은 [Meet 도움말](https://support.google.com/meet/answer/14754931)에서 확인하세요. 더 가벼운 방법은 공유가 허용된 받아쓰기 글을 범용 도우미에 붙여 넣는 거예요. 도구를 고를 때는 [무료 AI 도구 워크플로](@guide:free-workflow)가 도움이 돼요.
+제공 여부는 다르니 내 계정은 [Meet 도움말](https://support.google.com/meet/answer/14754931)에서 확인하세요. 더 가벼운 방법은 공유가 허용된 받아쓰기 글을 범용 도우미에 붙여 넣는 거예요. 도구를 고를 때는 [무료 AI 도구 추천](@guide:best-free-ai-tools)이 도움이 돼요.
 
 ## 살펴볼 재료: 받아쓰기와 성의 없는 프롬프트
 
@@ -101,7 +101,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 결정 목록이 비어 있는 점을 눈여겨보세요. 아직 아무도 아무것도 결정하지 않았으니 이 발췌에서는 그게 정답이에요.
 
-[OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering)와 [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)의 프롬프트 지침은 여기서 쓴 원칙, 즉 명확한 지시, 구조화된 출력, 예시에 대해 같은 입장이에요. 더 많은 패턴은 [프롬프트 작성법](@guide:prompts)에 있어요. 구조화된 JSON은 작업 도구나 n8n 같은 자동화 도구로 쉽게 가져올 수 있어요.
+[OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering)와 [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)의 프롬프트 지침은 여기서 쓴 원칙, 즉 명확한 지시, 구조화된 출력, 예시에 대해 같은 입장이에요. 더 많은 패턴은 [프롬프트 작성법](@guide:prompts)에 있어요. 구조화된 JSON은 작업 도구나 [n8n 튜토리얼](@guide:n8n-tutorial-beginners)에서 다루는 것 같은 자동화 도구로 쉽게 가져올 수 있어요.
 
 ## 회의 전과 후
 
@@ -126,7 +126,7 @@ Google의 페이지는 이런 제한이 실제로 어떤 모습인지 보여 줘
 
 그 밖의 실패 유형도 있어요. 이름, 억양, 겹치는 발언에서 오는 받아쓰기 오류, 화자 혼동, 요약을 다시 요약할 때 쌓이는 **누적 왜곡**(항상 받아쓰기로 돌아가세요), 그리고 잊힌 받아쓰기예요. 초대장에 삭제 날짜를 적어 두세요(30일은 예시이고 정책이 우선해요).
 
-**이 조언이 적용되지 않는 경우.** 법률, 인사, 의료 등 민감한 대화에서는 조직이 특정 도구를 승인하지 않았다면 AI 회의록을 쓰지 마세요. 공유 체크리스트로 충분한 짧은 스탠드업 회의도 마찬가지예요.
+**이 조언이 맞지 않는 경우:** 법률, 인사, 의료 등 민감한 대화에서는 조직이 특정 도구를 승인하지 않았다면 AI 회의록을 쓰지 마세요. 공유 체크리스트로 충분한 짧은 스탠드업 회의도 마찬가지예요.
 
 이것을 루틴으로 만들 준비가 됐나요? [무료 AI 워크플로 체크리스트](@res:free-workflow)를 써서 돈이 들지 않는 도구로 받아쓰기, 요약, 작업 추적을 이어 보세요.
 

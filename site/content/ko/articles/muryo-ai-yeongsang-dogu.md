@@ -13,7 +13,7 @@ glance: 목표=60~90초 설명 영상|비용=제한이 있는 무료 요금제|�
 anchors: 무료 AI 영상 도구|무료 AI 영상 생성기|AI 영상 제작 프로그램|AI로 무료 영상 만들기
 sources: YouTube Help: Disclosing use of altered or synthetic content|https://support.google.com/youtube/answer/14328491;;U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content;;Coalition for Content Provenance and Authenticity (C2PA)|https://c2pa.org/
 related: free-workflow, safety, prompts, hallucination
-level: 입문
+level: 초급
 verified: 2026-12-02
 value: 장면별 화면 소스 선택표, 복사해 쓰는 촬영 목록, 생성 클립이 예외여야 하는 이유를 보여 주는 할당량 계산 예시(가정 수치 명시).
 format: head-to-head
@@ -55,7 +55,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 - **B를 고르세요:** 작동 원리를 설명하거나, 소프트웨어를 보여 주거나, 숫자를 제시할 때.
 - **C를 고르세요:** 실제 사람, 손, 장소가 필요할 때. 조용한 방에서 휴대폰으로 직접 녹화하면 합성 음성의 라이선스 문제도 피할 수 있어요.
 
-좋은 무료 설명 영상은 대부분 B에 약간의 C, 그리고 양념 정도의 A예요. 아직 도구를 고르는 중이라면 무료 AI 도구 모음 가이드와 [무료 AI 도구 활용 가이드](@guide:free-workflow)부터 보세요. 이미지라면 [무료 AI 이미지 생성 도구](@guide:free-ai-image-generators)를 참고하세요.
+좋은 무료 설명 영상은 대부분 B에 약간의 C, 그리고 양념 정도의 A예요. 아직 도구를 고르는 중이라면 [최고의 무료 AI 도구](@guide:best-free-ai-tools)와 [무료 AI 도구 활용 가이드](@guide:free-workflow)부터 보세요. 이미지라면 [무료 AI 이미지 생성 도구](@guide:free-ai-image-generators)를 참고하세요.
 
 ## 화면 소스를 둘러싼 도구 구성
 
@@ -100,7 +100,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 실전의 함정도 있어요. 음악은 자동 저작권 신고를 부를 수 있으니 라이선스를 증명할 수 있는 곡을 쓰세요. 음성 도구는 이름과 약어를 잘못 읽으니 발음대로 적고 전체를 들어 보세요. 영상에 박아 넣은 자막은 나중에 고칠 수 없으니 자막 파일을 따로 보관하세요. 도구 약관이 바뀔 수 있으니 대본, 프로젝트 파일, 내보낸 파일을 남기세요.
 
-**적용되지 않는 경우.** 일관된 화면 캐릭터, 사실적인 사람, 광고 수준의 완성도가 필요하다면 무료 생성 클립은 답답할 거예요. 실제 영상을 찍거나, 약관을 확인한 뒤 유료 요금제 예산을 잡으세요.
+**이 조언이 맞지 않는 경우:** 일관된 화면 캐릭터, 사실적인 사람, 광고 수준의 완성도가 필요하다면 무료 생성 클립은 답답할 거예요. 실제 영상을 찍거나, 약관을 확인한 뒤 유료 요금제 예산을 잡으세요.
 
 ## 첫 무료 설명 영상 계획하기
 

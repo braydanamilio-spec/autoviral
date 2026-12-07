@@ -1,7 +1,7 @@
 ---
 id: llm-explained
 title: LLM이란? 대규모 언어 모델 쉽게 이해하기
-description: LLM이란 무엇일까요? 대규모 언어 모델이 다음 단어를 어떻게 예측하고, 글에서 어떻게 배우며, 글과 코드까지 쓰는지 쉽게 설명합니다.
+description: LLM이란 무엇일까요? 대규모 언어 모델이 다음 단어를 어떻게 예측하고, 글에서 어떻게 배우며, 글과 코드까지 쓰는지 쉽게 설명해요.
 date: 2027-01-01
 publish_at: 2027-01-01T00:00
 order: 113
@@ -10,7 +10,7 @@ tags: LLM이란|대규모 언어 모델|AI 작동 원리
 tagkeys: llm|language-models|how-ai-works
 flow: 글이 토큰이 된다>모델이 다음 토큰을 예측>여러 번 반복>학습이 예측을 다듬는다>도구와 확인
 glance: 핵심 원리=다음 토큰 예측|배운 곳=엄청난 양의 글|주요 한계=유창함이 곧 사실은 아님
-anchors: LLM이란|대규모 언어 모델|LLM 설명|LLM 작동 원리|거대 언어 모델
+anchors: LLM이란|대규모 언어 모델|LLM 설명|LLM 작동 원리|LLM 뜻
 sources: Vaswani et al., Attention Is All You Need (arXiv)|https://arxiv.org/abs/1706.03762;;Ouyang et al., Training language models to follow instructions with human feedback (arXiv)|https://arxiv.org/abs/2203.02155;;Google for Developers: Machine Learning Crash Course|https://developers.google.com/machine-learning/crash-course;;Anthropic: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 related: tokens, context, hallucination, prompts
 level: 초급
@@ -119,9 +119,9 @@ print(random.choices(tokens, weights=softmax(logits, 1.0))[0])
 | 정확한 계산, 날짜, 개수 | 코드나 계산기 | 결과가 정해져 있고 검증 가능 |
 | 내 문서를 바탕으로 한 답 | LLM과 검색(retrieval) | 읽어야 할 올바른 글을 제공 |
 
-실용적인 습관은 원리에서 나와요. 구체적으로 요청하고([더 좋은 프롬프트 쓰기](@guide:prompts)와 [프롬프트 엔지니어링 가이드](@guide:prompt-engineering-guide) 참고), 사실이 중요하면 원문을 주고, 이름·숫자·날짜·인용을 확인하고, 첫 답은 초안으로 여기세요. 무료 AI 도구 모음을 보면 도우미마다 어떻게 다른지 알 수 있어요.
+실용적인 습관은 원리에서 나와요. 구체적으로 요청하고([더 좋은 프롬프트 쓰기](@guide:prompts)와 [프롬프트 엔지니어링 가이드](@guide:prompt-engineering-guide) 참고), 사실이 중요하면 원문을 주고, 이름·숫자·날짜·인용을 확인하고, 첫 답은 초안으로 여기세요. [무료 AI 도구 모음](@guide:best-free-ai-tools)을 보면 도우미마다 어떻게 다른지 알 수 있어요.
 
-**적용되지 않는 경우.** "다음 토큰 예측"이라는 그림은 핵심 원리로는 정확하지만, 실제 제품은 추가 학습 단계, 도구, 검색, 때로는 추가 추론 단계를 더해요. 그런 시스템에 "다음 단어만 맞힐 뿐"이라고 하면 제품 전체가 하는 일을 낮춰 말하는 것이고, "이해한다"고 하면 과장이에요. 모델 크기는 공개되지 않는 경우가 많으니, 인용된 매개변수 수 하나를 그대로 믿지는 마세요.
+**이 조언이 맞지 않는 경우:** "다음 토큰 예측"이라는 그림은 핵심 원리로는 정확하지만, 실제 제품은 추가 학습 단계, 도구, 검색, 때로는 추가 추론 단계를 더해요. 그런 시스템에 "다음 단어만 맞힐 뿐"이라고 하면 제품 전체가 하는 일을 낮춰 말하는 것이고, "이해한다"고 하면 과장이에요. 모델 크기는 공개되지 않는 경우가 많으니, 인용된 매개변수 수 하나를 그대로 믿지는 마세요.
 
 ## 토큰으로 연습하기
 

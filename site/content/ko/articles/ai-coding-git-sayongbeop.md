@@ -22,7 +22,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-AI 코딩 도구를 안전하게 쓰려면 **도구가 손대기 전에 작업 상태를 커밋하고, 별도 브랜치에서 작업하고, diff를 읽은 다음 유지하거나 되돌리세요**. 추적 파일의 커밋하지 않은 편집은 `git restore`를 써요. 새 파일은 `git clean -n`으로 미리 보세요. 이미 만든 커밋은 `git revert`를 써요. 커밋이 여러분의 체크포인트예요. Git이 추적하지 않는 것은 그 바깥이에요.
+AI 코딩 도구를 안전하게 쓰려면 **도구가 손대기 전에 작업 상태를 커밋하고, 별도 브랜치에서 작업하고, diff를 읽은 다음 유지하거나 되돌리세요.** 추적 파일의 커밋하지 않은 편집은 `git restore`를 써요. 새 파일은 `git clean -n`으로 미리 보세요. 이미 만든 커밋은 `git revert`를 써요. 커밋이 여러분의 체크포인트예요. Git이 추적하지 않는 것은 그 바깥이에요.
 
 이 글은 Git만 다루므로 폴더 안의 파일을 편집하는 모든 도구에 적용돼요. 도구별 안내는 [Claude Code 첫 세션](@guide:claude-code)을 보세요. 변경이 괜찮은지 판단하려면 [AI가 작성한 코드 리뷰하는 법](@guide:review-ai-code)을 읽으세요.
 
@@ -78,7 +78,7 @@ restore는 추적되지 않는 파일을 지우지 않아요. [`git clean`](http
 
 ### 삭제 대신 보관하기
 
-[`git stash push -u`](https://git-scm.com/docs/git-stash)는 추적 중인 변경과 추적되지 않는 파일을 저장한 뒤 폴더를 깨끗이 해요. `git stash pop`으로 되가져오세요. pop에서 충돌이 나면 Git은 stash 항목을 남겨 두므로, 해결하는 동안 아무것도 사라지지 않아요.
+[`git stash push -u`](https://git-scm.com/docs/git-stash)는 추적 중인 변경과 추적되지 않는 파일을 저장한 뒤 폴더를 깨끗이 해요. `git stash pop`으로 다시 꺼내세요. pop에서 충돌이 나면 Git은 stash 항목을 남겨 두므로, 해결하는 동안 아무것도 사라지지 않아요.
 
 ### 커밋
 
@@ -204,7 +204,7 @@ ignored .env was never restored by any step
 
 자체 복원 지점을 두는 도구도 있어요. Claude Code의 [checkpointing 페이지](https://code.claude.com/docs/en/checkpointing)는 `/rewind`가 파일 편집 도구로 편집한 파일을 복원한다고 해요. 셸 명령으로만 바뀐 파일은 추적되지 않으며, 체크포인트는 버전 관리를 대신하지 않는다고 적혀 있어요. 다른 도구는 다를 수 있으니 되돌리기 버튼에 의존하기 전에 문서를 읽으세요.
 
-도구가 읽는 곳에 Git 규칙을 적을 수도 있어요. 예를 들어 "묻지 않고 커밋하거나 push하지 마"처럼요. [CLAUDE.md 설정 안내](@guide:claude-md-project-setup)는 한 도구에서의 방법을 보여 줘요. 지시는 자물쇠가 아니니 이후에도 `git log`를 확인하세요. [Claude Code 치트 시트](@res:claude-code)에는 세션 명령과 Git 습관이 나란히 정리돼 있어요.
+도구가 읽는 곳에 Git 규칙을 적을 수도 있어요. 예를 들어 "묻지 않고 커밋하거나 push하지 마"처럼요. [CLAUDE.md 설정 안내](@guide:claude-md-project-setup)는 한 도구에서의 방법을 보여 줘요. 지시는 자물쇠가 아니니 이후에도 `git log`를 확인하세요. [Claude Code 치트시트](@res:claude-code)에는 세션 명령과 Git 습관이 나란히 정리돼 있어요.
 
 ## 자주 묻는 질문 (FAQ)
 

@@ -12,7 +12,7 @@ glance: 시작 세트=12건|비교 방식=사례별 이전 대 새 버전|차단
 anchors: 초보자 LLM 평가|프롬프트 평가 방법|프롬프트 회귀 테스트|두 프롬프트 비교
 sources: Claude: define success criteria and build evaluations|https://platform.claude.com/docs/en/test-and-evaluate/develop-tests;;OpenAI: evaluation best practices|https://developers.openai.com/api/docs/guides/evaluation-best-practices;;NIST Handbook: confidence intervals for a proportion|https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
 related: prompts, prompt-engineering-guide, ai-regex, system-prompts, choosing-an-ai-model
-level: 입문
+level: 초급
 value: 점수가 더 높은 버전도 차단해야 하는 경우를 샘플 데이터로 보여 주는 실행 가능한 Python 채점기. 신뢰구간과 부호검정도 계산해요.
 format: mini-project-walkthrough
 opening: situation
@@ -37,7 +37,7 @@ eval은 프롬프트를 위한 시험이에요. 문제마다 입력, 합격 기�
 
 ## 1단계: 질문 고르기
 
-이 연습에서 제가 권하는 시작 크기는 12건이고, 업계 표준은 아니에요. 종류를 섞으세요.
+이 연습에서 제가 권하는 시작 크기는 12건이에요. 업계 표준은 아니에요. 종류를 섞으세요.
 
 | 그룹 | 이 예시 | 넣는 이유 |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ eval은 프롬프트를 위한 시험이에요. 문제마다 입력, 합격 기�
 
 ## 3단계: 답변 기록하기
 
-이전 프롬프트로 모델을 호출해 모든 답변을 저장하세요. 새 프롬프트로 반복하세요. 모델과 temperature(온도) 같은 설정은 그대로 두어 한 가지만 바뀌게 하세요.
+이전 프롬프트로 모델을 호출해 모든 답변을 저장하세요. 새 프롬프트로 반복하세요. 모델과 [temperature(온도) 같은 설정](@guide:settings)은 그대로 두어 한 가지만 바뀌게 하세요.
 
 아래 코드의 답변은 **방법을 보여 주려고 제가 직접 지어 쓴 샘플**이에요. 어떤 모델도 만들지 않았고, 점수는 어떤 제품에 대해서도 말해 주지 않아요. 직접 기록한 답변으로 바꾸세요.
 
@@ -221,13 +221,13 @@ decision: BLOCK
 
 ## 대신 모델을 바꿀 때
 
-절차는 같아요. 프롬프트는 그대로 두고 모델만 바꿔 다시 실행하세요. Anthropic도 흔한 성공 기준으로 꼽는 비용과 지연 시간 열을 두 개 추가하세요. 비용은 [AI 모델 가격 비교](/ko/apps/ai-model-price-compare/)로 추정한 뒤, 모델 고르는 방법을 살펴보세요.
+절차는 같아요. 프롬프트는 그대로 두고 모델만 바꿔 다시 실행하세요. Anthropic도 흔한 성공 기준으로 꼽는 비용과 지연 시간 열을 두 개 추가하세요. 비용은 [AI 모델 가격 비교](/ko/apps/ai-model-price-compare/)로 추정한 뒤, [AI 모델 고르는 방법](@guide:choosing-an-ai-model)을 살펴보세요.
 
 더 싼 모델은 내 세트에서 중요 사례를 하나도 깨뜨리지 않을 때만 바꿀 가치가 있어요. 여전히 합격하는 답변도 확인하세요. 새 모델은 문자열 검사가 알아채지 못하는 더 길거나 차가운 답을 쓸 수 있어요.
 
 ## "더 나은" 프롬프트가 옛 사례를 깨는 이유
 
-이 지어낸 예시에서 "고객 문제를 적극적으로 해결해" 같은 지시는, 봇이 할 수 없는 일에 대해 "done"(완료)이라고 말하게 만들 수 있어요. 흔한 해결책은 사람에게 넘겨야 하는 요청을 명시하고 그 규칙을 시스템 프롬프트에 넣는 거예요.
+이 지어낸 예시에서 "고객 문제를 적극적으로 해결해" 같은 지시는, 봇이 할 수 없는 일에 대해 "done"(완료)이라고 말하게 만들 수 있어요. 흔한 해결책은 사람에게 넘겨야 하는 요청을 명시하고 그 규칙을 [시스템 프롬프트](@guide:system-prompts)에 넣는 거예요.
 
 환불 같은 실제 작업은 문구에만 의존하지 마세요. [프롬프트 인젝션 가이드](@guide:prompt-injection)처럼 한도를 코드로 강제하세요.
 
@@ -259,8 +259,6 @@ decision: BLOCK
 - 실제로 만난 실패는 모두 세트에 추가하세요.
 
 다음은 [프롬프트 엔지니어링 입문](@guide:prompt-engineering-guide) 가이드예요.
-
-→ [프롬프트 해부: 약한 프롬프트 한 편을 줄별로 고치기](@guide:prompts) · [프롬프트 인젝션이란 무엇이고 어떻게 줄일까](@guide:prompt-injection) · [LLM에서 안정적으로 JSON 받는 방법](@guide:structured-output)
 
 ## 자주 묻는 질문 (FAQ)
 

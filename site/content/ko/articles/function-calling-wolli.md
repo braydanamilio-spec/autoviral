@@ -1,7 +1,7 @@
 ---
 id: function-calling
 title: Function Calling(도구 사용) 파이썬으로 이해하기
-description: 모델은 함수를 실행하지 않아요. 요청하면 여러분의 코드가 실행하고 결과를 돌려줘요. 안전 검사를 갖춘 실행 가능한 stdlib 도구 루프.
+description: 모델은 함수를 실행하지 않아요. 요청하면 여러분의 코드가 실행하고 결과를 돌려줘요. 안전 검사를 갖춘 실행 가능한 표준 라이브러리 도구 루프.
 order: 208
 category: agents-tools
 tags: function calling|도구 사용|AI 에이전트
@@ -11,7 +11,7 @@ glance: 코드를 실행하는 쪽=여러분의 애플리케이션|호출과 결
 anchors: function calling 이란|LLM 도구 사용|function calling 작동 원리|AI 함수 호출
 sources: Claude: tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: define tools|https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools;;Claude: handle tool calls|https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls;;OpenAI: function calling|https://developers.openai.com/api/docs/guides/function-calling;;Gemini API: function calling|https://aistudio.google.com/docs/function-calling
 related: agents, structured-output, mcp-config-errors, mcp, prompt-injection
-level: 중급자
+level: 중급
 value: 병렬 호출, 알 수 없는 도구, 조회 실패, 거부된 쓰기 작업을 처리하는 테스트한 오프라인 도구 루프와 세 API의 필드 이름 대응표.
 format: explainer-deep
 opening: definition-contrast
@@ -52,7 +52,7 @@ get_order: 주문 ID(문자 하나 뒤에 숫자)로 주문 하나를 조회한�
 사용한다. 고객 이름으로는 검색할 수 없고 아무것도 바꾸지 않는다.
 ```
 
-어시스턴트 전체의 행동 규칙은 시스템 프롬프트에, 함수 하나에 관한 규칙은 그 함수의 설명에 두세요.
+어시스턴트 전체의 행동 규칙은 [시스템 프롬프트](@guide:system-prompts)에, 함수 하나에 관한 규칙은 그 함수의 설명에 두세요.
 
 ## 같은 개념, 세 가지 이름 체계
 

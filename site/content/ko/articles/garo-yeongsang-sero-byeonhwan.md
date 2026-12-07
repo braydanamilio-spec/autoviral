@@ -23,7 +23,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-잘 찍은 와이드 화면 영상이 있는데 휴대폰에서 세로로 보여 주고 싶으시죠. 무료 방법은 두 가지예요. 피사체가 한 영역에 머무른다면 9:16 창으로 **자르기**, 가장자리도 중요하다면 흐린 배경 위에 전체 화면을 **맞춰 넣기**예요. [세로 클립 만들기](/ko/apps/vertical-clipper/)는 파일을 업로드하지 않고 브라우저에서 두 가지를 모두 해 주고, FFmpeg는 명령줄에서 두 가지를 모두 해 줘요. 흔히 쓰는 출력 크기는 1080 x 1920이에요.
+잘 찍은 와이드 화면 영상이 있는데 휴대폰에서 세로로 보여 주고 싶죠. 무료 방법은 두 가지예요. 피사체가 한 영역에 머무른다면 9:16 창으로 **자르기**, 가장자리도 중요하다면 흐린 배경 위에 전체 화면을 **맞춰 넣기**예요. [세로 클립 만들기](/ko/apps/vertical-clipper/)는 파일을 업로드하지 않고 브라우저에서 두 가지를 모두 해 주고, FFmpeg는 명령줄에서 두 가지를 모두 해 줘요. 흔히 쓰는 출력 크기는 1080 x 1920이에요.
 
 ## 먼저 구도를 고르세요
 
@@ -143,7 +143,7 @@ if __name__ == "__main__":
     assert crop_window(1080, 1920)[:2] == (1080, 1920)
 ```
 
-`vertical.py`로 저장하고 `python3 vertical.py`를 실행하세요. 저희 실행 결과예요.
+`vertical.py`로 저장하고 `python3 vertical.py`를 실행하세요. 우리 실행 결과예요.
 
 ```text
 1280x720: crop 404x720 at x=438, keeps 31.6%, scale x2.67
@@ -161,9 +161,9 @@ ffmpeg -i in.mp4 -vf crop=606:1080:272:0,scale=1080:1920,setsar=1 -c:v libx264 -
 - 가장자리의 **로고와 하단 자막띠**는 사라지거나 반쯤 잘려요.
 - **빠른 움직임**은 화면을 벗어날 수 있어요. 섬네일만 보지 말고 클립 전체를 보세요.
 - **소리**는 구도를 바꿔도 좋아지지 않아요. [음량 가이드](@guide:audio-loudness)로 확인하세요.
-- **권리.** 내가 소유하거나 사용 허락을 받은 영상과 음악만 다시 사용하세요.
+- **권리:** 내가 소유하거나 사용 허락을 받은 영상과 음악만 다시 사용하세요.
 
-좋은 클립은 그것만 봐도 이해되는 도입부도 필요해요. 기획은 [유튜브 크리에이터 AI 활용](@guide:ai-for-youtube-creators), [무료 AI 영상 도구](@guide:free-ai-video-tools), [무료 AI 워크플로 체크리스트](@res:free-workflow)를 읽어 보세요. 합성 음성이나 이미지가 포함된 것을 게시하기 전에는 저희가 [AI 콘텐츠 고지](@page:ai)를 어떻게 다루는지 확인하세요.
+좋은 클립은 그것만 봐도 이해되는 도입부도 필요해요. 기획은 [유튜브 크리에이터 AI 활용](@guide:ai-for-youtube-creators), [무료 AI 영상 도구](@guide:free-ai-video-tools), [무료 AI 워크플로 체크리스트](@res:free-workflow)를 읽어 보세요. 합성 음성이나 이미지가 포함된 것을 게시하기 전에는 우리가 [AI 콘텐츠 고지](@page:ai)를 어떻게 다루는지 확인하세요.
 
 ## 더 깊이 알아보기
 

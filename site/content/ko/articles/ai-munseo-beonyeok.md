@@ -41,11 +41,11 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 | billing account | compte de facturation | "compte"로 줄이지 않기 |
 | workspace owner | propriétaire de l'espace de travail | 추가 권한이 있는 역할 |
 
-## 실수 2: 거대한 요청 하나, 또는 낱낱의 문장 보내기
+## 실수 2: 요청 하나에 다 넣거나, 문장을 하나씩 따로 보내기
 
-거대한 요청 하나는 확인하기 어렵고 출력 한도에 걸릴 수 있어요. [토큰이란 무엇인지](@guide:tokens)와 [컨텍스트 윈도우의 작동](@guide:context)을 참고하세요. 낱문장은 "it"이나 "charge"의 뜻을 결정하는 문맥을 잃어요. 제목이나 섹션 단위로 나누고, 문단 구분을 유지하고, 파일에 번호를 매기세요.
+요청 하나에 다 넣으면 확인하기 어렵고 출력 한도에 걸릴 수 있어요. [토큰이란 무엇인지](@guide:tokens)와 [컨텍스트 윈도우의 작동](@guide:context)을 참고하세요. 문장 하나씩 보내면 "it"이나 "charge"의 뜻을 결정하는 문맥을 잃어요. 제목이나 섹션 단위로 나누고, 문단 구분을 유지하고, 파일에 번호를 매기세요.
 
-응용할 수 있는 프롬프트예요.
+가져다 고쳐 쓸 수 있는 프롬프트예요.
 
 ```text
 <glossary>
@@ -61,7 +61,7 @@ billing account => compte de facturation
 문장이 모호하거나 용어집에 없는 용어가 있으면 번역 뒤에 목록으로 적어 주세요.
 ```
 
-[Anthropic의 프롬프트 안내](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)는 지시와 입력을 구분하는 XML 형식 태그, 긴 문서를 앞쪽에 두기, 지시의 이유 설명을 권해요. 더 자세한 것은 [명확한 프롬프트 쓰기](@guide:prompts)를 보세요. API로 모델을 호출한다면 상시 규칙은 시스템 프롬프트에 넣으세요.
+[Anthropic의 프롬프트 안내](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)는 지시와 입력을 구분하는 XML 형식 태그, 긴 문서를 앞쪽에 두기, 지시의 이유 설명을 권해요. 더 자세한 것은 [명확한 프롬프트 쓰기](@guide:prompts)를 보세요. API로 모델을 호출한다면 상시 규칙은 [시스템 프롬프트](@guide:system-prompts)에 넣으세요.
 
 ## 실수 3: 도구의 용어집이 생각대로 동작한다고 가정하기
 
@@ -69,12 +69,12 @@ billing account => compte de facturation
 
 | 서비스 | 해당 페이지의 설명 |
 | --- | --- |
-| [DeepL API](https://developers.deepl.com/api-reference/multilingual-glossaries) | 용어집은 언어 쌍마다 dictionary를 하나씩 담으며 `glossary_id`로 선택해요. 용어집을 쓰는 문서 번역에는 `source_lang`이 필요해요. 최대 크기는 10 MiB이고, 태국어는 용어집을 지원하지 않아요. |
+| [DeepL API](https://developers.deepl.com/api-reference/multilingual-glossaries) | 용어집은 언어 쌍마다 사전(dictionary)을 하나씩 담으며 `glossary_id`로 선택해요. 용어집을 쓰는 문서 번역에는 `source_lang`이 필요해요. 최대 크기는 10 MiB이고, 태국어는 용어집을 지원하지 않아요. |
 | [Google Cloud Translation](https://docs.cloud.google.com/translate/docs/advanced/glossary) | 매칭은 기본적으로 대소문자를 구분하며 끌 수 있어요. 단방향 CSV 또는 TSV 용어집은 두 열이고 머리글 행이 없어요. 1024바이트보다 긴 용어는 무시되고, 일부 불용어도 무시돼요. |
 
 이것들은 개발자용 API예요. 같은 회사의 일반 사용자용 앱이나 웹사이트는 기능이 다를 수 있으니 실제로 쓰는 제품의 도움말을 확인하세요. 요금제, 가격, 지원 언어는 바뀌어요.
 
-## 실수 4: 통독으로만 확인하기
+## 실수 4: 눈으로 읽는 것만으로 확인하기
 
 매끄러운 번역도 문장을 빠뜨리거나, 30일을 60일로 바꾸거나, 역할 이름을 뒤바꿀 수 있어요. 스크립트는 문체를 판단할 수 없지만 셀 수 있는 것은 비교할 수 있어요. 아래 스크립트는 Python 3.9 이상만 있으면 되고 네트워크도 키도 필요 없어요. 하는 일은 이래요.
 
@@ -184,7 +184,7 @@ bad: paragraph 2: numbers differ
 
 ### 스크립트가 잡지 못하는 것
 
-단어 형태를 정확히 일치시켜요. 복수형, 격 어미, 그 밖의 활용형은 맞더라도 누락으로 보고되니, 예상 형태를 나열하거나 보고서를 확인 목록으로 여기세요. 일본어, 중국어, 태국어처럼 단어 사이에 띄어쓰기가 없는 언어에는 동작하지 않아요. 숫자 비교는 1,000.5와 1.000,5가 일치하도록 점과 쉼표를 무시하므로 1.5와 15도 같게 보여요. 글자로 쓴 숫자, 환산한 단위, 형식을 바꾼 날짜는 사람이 확인해야 해요.
+단어 형태가 정확히 같을 때만 일치로 봐요. 복수형, 격 어미, 그 밖의 활용형은 맞더라도 누락으로 보고되니, 예상 형태를 나열하거나 보고서를 확인 목록으로 여기세요. 일본어, 중국어, 태국어처럼 단어 사이에 띄어쓰기가 없는 언어에는 동작하지 않아요. 숫자 비교는 1,000.5와 1.000,5가 일치하도록 점과 쉼표를 무시하니까 1.5와 15도 같게 보여요. 글자로 쓴 숫자, 환산한 단위, 형식을 바꾼 날짜는 사람이 확인해야 해요.
 
 ## 실수 5: 사람 검토와 개인정보 질문 건너뛰기
 
@@ -218,4 +218,4 @@ bad: paragraph 2: numbers differ
 
 ### 일반 챗봇과 번역 서비스 중 어느 쪽이 낫나요?
 
-언어 쌍과 글에 따라 달라요. 대표적인 같은 한 페이지를 둘 다로 번역한 뒤, 대상 언어를 읽는 사람에게 어느 쪽이 무엇인지 알리지 않고 비교하게 하세요.
+언어 쌍과 글에 따라 달라요. 대표적인 페이지 하나를 둘 다로 번역한 뒤, 대상 언어를 읽는 사람이 어느 쪽이 어느 결과인지 모르는 상태에서 비교하게 하세요.

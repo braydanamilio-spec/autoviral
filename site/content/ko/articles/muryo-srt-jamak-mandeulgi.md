@@ -78,7 +78,7 @@ SRT 파일은 일반 텍스트예요. 자막 하나(큐)마다 번호, 시간 �
 
 ## 줄 길이와 읽는 속도 고치기
 
-Netflix는 자사 작품의 납품 규칙을 공개해요. 여러분 채널의 법은 아니지만 쓸 만한 기준이에요. [일반 요건](https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements)은 최대 두 줄, 큐 표시 시간 6분의 5초에서 7초를 허용해요. [영어 스타일 가이드](https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide)는 줄당 42자, 성인 프로그램은 초당 최대 20자를 정해요.
+Netflix는 자사 작품의 납품 규칙을 공개해요. 여러분 채널에 적용되는 법은 아니지만 쓸 만한 기준이에요. [일반 요건](https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements)은 최대 두 줄, 큐 표시 시간 6분의 5초에서 7초를 허용해요. [영어 스타일 가이드](https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide)는 줄당 42자, 성인 프로그램은 초당 최대 20자를 정해요.
 
 자막 스튜디오의 기본값은 42자, 2줄이에요. 들어가지 않는 큐는 여러 큐로 나뉘고, 단어 타이밍이 없으면 글자 수에 비례해 시간을 나눠요. 새로 끊긴 지점은 귀로 확인하세요. 너무 빨라 못 읽는 큐는 도구가 고쳐 주지 않아요. 문장을 줄이거나 표시 시간을 늘리세요.
 
@@ -99,7 +99,7 @@ Netflix는 자사 작품의 납품 규칙을 공개해요. 여러분 채널의 �
 
 ## Python으로 파일 점검하기
 
-위 도구들은 겹침이나 읽는 속도를 알려주지 않아요. 이 스크립트는 표준 라이브러리만 쓰고 네트워크가 필요 없으며, 시간을 옮기거나 늘릴 수도 있어요.
+위 도구들은 겹침이나 읽는 속도를 알려 주지 않아요. 이 스크립트는 표준 라이브러리만 쓰고 네트워크가 필요 없으며, 시간을 옮기거나 늘릴 수도 있어요.
 
 ```python
 import re
@@ -214,7 +214,7 @@ Hello and welcome.
 
 YouTube 스튜디오에서 [공식 안내 순서](https://support.google.com/youtube/answer/2734796)는 다음과 같아요. **자막**(Subtitles)을 열고, 영상을 고르고, 언어를 추가하고, **추가**(Add)를 누르고, **파일 업로드**(Upload file)를 선택하고, **타이밍 포함**(With timing)을 고른 뒤 **계속**(Continue)을 누르고, 파일을 선택해 저장하세요. 그런 다음 자막을 켠 채 영상을 보세요.
 
-영상 자체도 편집한다면 무료 AI 영상 도구, YouTube 크리에이터를 위한 AI, 그리고 [무료 AI 도구 활용법](@guide:free-workflow)을 참고하세요. 통화 녹음의 요약 쪽은 [AI 회의록](@guide:ai-meeting-notes)에서 다루고, 모델이 글을 조각으로 자르는 방식은 [AI 토큰](@guide:tokens)에서 설명해요.
+영상 자체도 편집한다면 [무료 AI 영상 도구](@guide:free-ai-video-tools), [유튜브 크리에이터 AI 활용](@guide:ai-for-youtube-creators), [무료 AI 도구 활용법](@guide:free-workflow)을 참고하세요. 통화 녹음의 요약 쪽은 [AI 회의록](@guide:ai-meeting-notes)에서 다루고, 모델이 글을 조각으로 자르는 방식은 [AI 토큰](@guide:tokens)에서 설명해요.
 
 ## 더 깊이 알아보기
 
@@ -250,4 +250,4 @@ YouTube 스튜디오에서 [공식 안내 순서](https://support.google.com/you
 
 ### 얼마나 걸리나요?
 
-녹음 길이, 모델, 기기에 따라 달라요. 수치는 드리지 않으니 1분짜리 클립으로 먼저 시험해 보세요.
+녹음 길이, 모델, 기기에 따라 달라요. 수치는 안내하지 않으니 1분짜리 클립으로 먼저 시험해 보세요.

@@ -11,7 +11,7 @@ glance: 로컬 주소=127.0.0.1:11434|인터넷 필요=다운로드할 때|메�
 anchors: AI 오프라인 실행|로컬 LLM|Ollama|내 컴퓨터에서 AI 모델 실행
 sources: Ollama quickstart|https://docs.ollama.com/quickstart;;Ollama FAQ|https://docs.ollama.com/faq;;Ollama CLI reference|https://docs.ollama.com/cli;;Ollama API: generate|https://docs.ollama.com/api/generate;;Ollama API: list models|https://docs.ollama.com/api/tags;;Ollama API: authentication|https://docs.ollama.com/api/authentication;;Ollama: context length|https://docs.ollama.com/context-length;;Ollama on GitHub|https://github.com/ollama/ollama
 related: llm-explained, choosing-an-ai-model, ai-glossary, context, safety
-level: 초보자
+level: 초급
 value: 원격 모델을 거부하고 속도를 재는 표준 라이브러리 파이썬 클라이언트, 메모리 추정, 오프라인 증명 시험.
 format: mini-project
 opening: direct-answer
@@ -185,7 +185,7 @@ if __name__ == "__main__":
 python3 local_llm.py
 ```
 
-다음은 저희 실행 결과예요.
+다음은 우리가 실행한 결과예요.
 
 ```text
 blocked: not an installed local model: demo:remote
@@ -228,9 +228,9 @@ OLLAMA_CONTEXT_LENGTH=8192 ollama serve
 - **회사 네트워크에서 다운로드 실패.** 프록시가 필요할 수 있어요. FAQ를 보고, 먼저 IT 팀에 문의하세요.
 - **자신 있지만 틀린 답.** 작은 모델은 사실을 지어낼 수 있어요. 중요한 것은 1차 출처로 확인하세요.
 
-## 이 조언이 적용되지 않는 경우
+## 이 조언이 맞지 않는 경우
 
-이 페이지는 컴퓨터 한 대를 한 사람이 쓰는 경우를 다뤄요. 팀이 공유하는 서버에는 인증, 로깅, 업데이트, 담당자가 필요해요. 규제를 받는 직장은 오프라인으로 작동하더라도 승인되지 않은 소프트웨어를 금지할 수 있어요. 저희는 스크립트의 오프라인 모드만 시험했어요. 이 페이지를 위해 모델이나 하드웨어를 벤치마크하지 않았으므로 속도에 대한 주장은 하지 않아요.
+이 페이지는 컴퓨터 한 대를 한 사람이 쓰는 경우를 다뤄요. 팀이 공유하는 서버에는 인증, 로깅, 업데이트, 담당자가 필요해요. 규제를 받는 직장은 오프라인으로 작동하더라도 승인되지 않은 소프트웨어를 금지할 수 있어요. 우리는 스크립트의 오프라인 모드만 시험했어요. 이 페이지를 위해 모델이나 하드웨어를 벤치마크하지 않았으므로 속도에 대한 주장은 하지 않아요.
 
 ## 자주 묻는 질문 (FAQ)
 

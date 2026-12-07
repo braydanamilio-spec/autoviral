@@ -1,21 +1,21 @@
 ---
 id: claude-md-project-setup
 title: Claude Code CLAUDE.md 설정법: 프로젝트 메모 파일 만들기
-description: Claude Code CLAUDE.md 설정을 처음 하는 분을 위해 파일 위치, /init 사용법, 쓸 내용과 길이 기준을 단계별로 정리했어요.
+description: Claude Code가 매 세션마다 프로젝트 규칙을 기억하도록 CLAUDE.md를 설정해 보세요. 파일 위치, 쓸 내용, 피할 내용을 정리했어요.
 date: 2026-12-20
 publish_at: 2026-12-20T00:00
 order: 120
 category: agents-tools
 tags: Claude Code|CLAUDE.md|프로젝트 설정
 tagkeys: claude-code|claude-md|project-setup
-flow: 파일 만들기>빌드 명령 적기>규칙 적기>길이 줄이기>계속 갱신
-glance: 위치=프로젝트 루트의 CLAUDE.md|시작=/init 명령으로 초안 생성|기준=짧고 구체적으로 200줄 안팎 이하
+flow: /init 실행>초안 줄이기>규칙 추가>파일 임포트>자주 점검
+glance: 알맞은 용도=반복되는 프로젝트 지침|목표=짧고 구체적으로|기억하세요=강제가 아니라 컨텍스트
 anchors: CLAUDE.md|Claude Code CLAUDE.md|CLAUDE.md 설정|프로젝트 메모 파일|Claude Code 설정
-sources: Claude Code 메모리 문서|https://code.claude.com/docs/en/memory;;Claude 프롬프트 작성 모범 사례|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;Anthropic 프롬프트 엔지니어링 모범 사례 글|https://claude.com/resources/articles/best-practices-for-prompt-engineering
+sources: How Claude remembers your project (Claude Code docs)|https://code.claude.com/docs/en/memory;;Claude Code overview|https://code.claude.com/docs/en/overview;;Model Context Protocol|https://modelcontextprotocol.io;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents
 related: claude-code, context, claude-code-vs-codex-copilot, agents, prompts
 level: 중급
 verified: 2026-12-02
-value: A commented starter CLAUDE.md with placeholders, a table for choosing CLAUDE.md vs path-scoped rules vs CLAUDE.local.md vs hooks, and a list of real failure modes (stale commands, contradictions, secrets, treating it as enforcement).
+value: 확인할 수 있는 규칙으로 채운 CLAUDE.md 템플릿, 경로 지정 규칙 파일, 무엇을 CLAUDE.md와 규칙, 권한, 훅 중 어디에 둘지 정하는 판단표, 그리고 파일이 실제로 지켜지는지 증명하는 테스트.
 format: teardown
 opening: number-from-a-source
 ---
@@ -118,17 +118,17 @@ paths:
 5. 시험해요. 새 세션에서 "이 프로젝트에서 아는 명령이 뭐야?"라고 묻고, 규칙 하나를 건드릴 일을 시켜 보세요(예: generated 폴더 수정). Claude가 거절하거나 되묻는지 보세요. 규칙이 무시되면 강조를 더하기 전에 더 짧고 구체적으로 고쳐요.
 6. 파일을 커밋해요. 개인 메모는 로컬 파일에 두고 `.gitignore`에 추가해요.
 
-관리 요령도 있어요. 같은 일로 Claude를 두 번 바로잡았다면 줄을 추가하고, 한 달에 한 번은 더 이상 맞지 않는 규칙을 지우세요. `/memory`를 열면 메모리 설정을 관리할 수 있어요. CLAUDE.md와 자동 메모리도 달라요. CLAUDE.md는 내가 쓴 것이고, 자동 메모리는 Claude가 배운 것이에요. 파일은 [프롬프트 작성법](@guide:prompts)의 습관과 함께 써야 효과가 커요. [Claude 프롬프트 작성 모범 사례](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)와 [Anthropic 블로그 글](https://claude.com/resources/articles/best-practices-for-prompt-engineering)도 함께 보세요.
+관리 요령도 있어요. 같은 일로 Claude를 두 번 바로잡았다면 줄을 추가하고, 한 달에 한 번은 더 이상 맞지 않는 규칙을 지우세요. `/memory`를 열면 메모리 설정을 관리할 수 있어요. CLAUDE.md와 자동 메모리도 달라요. CLAUDE.md는 내가 쓴 것이고, 자동 메모리는 Claude가 배운 것이에요. 파일은 [프롬프트 작성법](@guide:prompts)과 [프롬프트 엔지니어링 가이드](@guide:prompt-engineering-guide)의 좋은 습관과 함께 써야 효과가 커요.
 
-## 더 깊이 보기: 에이전트, AGENTS.md, 한계
+## 더 깊이 알아보기: 에이전트, AGENTS.md, 한계
 
-Claude Code는 파일을 읽고 명령을 실행하고 연결된 도구를 쓰는 에이전트로 동작할 수 있어요. Anthropic의 [효과적인 에이전트 구축](https://www.anthropic.com/research/building-effective-agents) 글은 명확한 지침과 적절한 한계를 권하는데, 프로젝트 메모 파일이 바로 그 역할이에요. 도구가 닿는 범위를 넓히려면 [Model Context Protocol](https://modelcontextprotocol.io)과 [MCP란 무엇인가](@guide:mcp)를 읽어 보세요. 에이전트 전반은 [AI 에이전트란](@guide:agents)에서 다뤄요. 저장소에 이미 `AGENTS.md`가 있다면, 문서에 따르면 CLAUDE.md가 없을 때 Claude가 그것을 읽을 수 있고, CLAUDE.md가 임포트해서 중복 규칙을 피할 수도 있어요. 자세한 동작은 버전에 따라 다르니 문서를 확인하세요.
+Claude Code는 파일을 읽고 명령을 실행하고 연결된 도구를 쓰는 에이전트로 동작할 수 있어요. Anthropic의 [효과적인 에이전트 구축](https://www.anthropic.com/research/building-effective-agents) 글은 명확한 지침과 적절한 한계를 권하는데, 프로젝트 메모 파일이 바로 그 역할이에요. 도구가 닿는 범위를 넓히려면 [Model Context Protocol](https://modelcontextprotocol.io)과 [MCP 서버 튜토리얼](@guide:mcp-server-tutorial)을 읽어 보세요. 작은 에이전트의 실제 사례는 [AI 에이전트 예시](@guide:ai-agents-examples)에 있어요. 저장소에 이미 `AGENTS.md`가 있다면, 문서에 따르면 CLAUDE.md가 없을 때 Claude가 그것을 읽을 수 있고, CLAUDE.md가 임포트해서 중복 규칙을 피할 수도 있어요. 자세한 동작은 버전에 따라 다르니 문서를 확인하세요.
 
-**이 조언이 맞지 않는 경우.** 한 번 쓰고 버릴 스크립트나 임시 폴더에는 메모 파일이 과해요. 작업만 말하면 돼요. 그리고 메모 파일은 위험한 작업에 대한 테스트, 코드 리뷰, 권한을 대신하지 못해요.
+**이 조언이 맞지 않는 경우:** 한 번 쓰고 버릴 스크립트나 임시 폴더에는 메모 파일이 과해요. 작업만 말하면 돼요. 그리고 메모 파일은 위험한 작업에 대한 테스트, 코드 리뷰, 권한을 대신하지 못해요.
 
-파일을 정리하는 동안 곁에 둘 참고용으로 [Claude Code 무료 체크리스트](@res:claude-code)를 내려받아 명령과 설정 단계를 터미널 옆에 두세요.
+파일을 정리하는 동안 빠르게 찾아볼 자료가 필요한가요? 무료 [Claude Code 치트시트](@res:claude-code)를 내려받아 명령과 설정 단계를 터미널 옆에 두세요.
 
-## 핵심 요약
+## 핵심 정리
 
 - CLAUDE.md는 Claude가 매 세션 시작 때 읽는 지침을 담아요.
 - `/init`으로 초안을 만들고, 줄이고, 뻔하지 않은 것을 더하세요.
@@ -137,7 +137,7 @@ Claude Code는 파일을 읽고 명령을 실행하고 연결된 도구를 쓰�
 - 사용자, 프로젝트, 로컬 파일로 범위를 나누고 비밀은 넣지 마세요.
 - 낡거나 충돌하는 규칙은 정기적으로 점검해 지우세요.
 
-## FAQ
+## 자주 묻는 질문 (FAQ)
 
 ### Claude Code의 CLAUDE.md는 무엇인가요?
 
@@ -153,7 +153,7 @@ Claude Code가 매 세션 시작 때 읽는 마크다운 지침 파일이에요.
 
 ### Claude는 CLAUDE.md를 항상 따르나요?
 
-보장되지는 않아요. 파일은 강제 설정이 아닌 컨텍스트로 취급되므로 구체적이고 간결한 지침이 가장 잘 먹혀요. 절대 일어나면 안 되는 동작에는 글에 기대지 말고 권한이나 훅을 쓰세요.
+보장되지는 않아요. 파일은 강제 설정이 아닌 컨텍스트로 취급되므로 구체적이고 간결한 지침이 가장 잘 통해요. 절대 일어나면 안 되는 동작에는 글에 기대지 말고 권한이나 훅을 쓰세요.
 
 ### CLAUDE.md를 자동으로 만들 수 있나요?
 

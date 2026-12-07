@@ -23,7 +23,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-설명할 수업이나 보여줄 버그가 있어서 녹화를 눌러요. 그런데 재생하니 아무 소리가 없어요. 브라우저에서 목소리와 함께 화면을 무료로 녹화하려면 [화면 녹화기](/ko/apps/screen-recorder/)를 열고, **마이크 녹음**을 체크한 채 **녹화 시작**을 누르고, 화면, 창, 탭 중 하나를 고른 뒤 마이크를 허용하세요. 본 녹화 전에 10초를 녹화하고 **정지**를 눌러 재생해 보세요.
+설명할 수업이나 보여 줄 버그가 있어서 녹화를 눌러요. 그런데 재생하니 아무 소리가 없어요. 브라우저에서 목소리와 함께 화면을 무료로 녹화하려면 [화면 녹화기](/ko/apps/screen-recorder/)를 열고, **마이크 녹음**을 체크한 채 **녹화 시작**을 누르고, 화면, 창, 탭 중 하나를 고른 뒤 마이크를 허용하세요. 본 녹화 전에 10초를 녹화하고 **정지**를 눌러 재생해 보세요.
 
 ## 녹화 도구 고르기
 
@@ -31,7 +31,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 | --- | --- | --- |
 | 데스크톱 브라우저 | [화면 녹화기](/ko/apps/screen-recorder/) | 마이크 체크란, 기본으로 켜짐 |
 | Mac | [스크린샷 도구 막대](https://support.apple.com/en-us/102618), Shift-Command-5 | Options(옵션)에서 마이크 선택 |
-| Windows | [캡처 도구(Snipping Tool)](https://support.microsoft.com/en-us/windows/use-snipping-tool-to-capture-screenshots-00246869-1843-655f-f220-97299b865f6b), Windows 키 + Shift + R | 저희가 읽은 도움말에는 오디오 설정 설명이 없으니 테스트하세요 |
+| Windows | [캡처 도구(Snipping Tool)](https://support.microsoft.com/en-us/windows/use-snipping-tool-to-capture-screenshots-00246869-1843-655f-f220-97299b865f6b), Windows 키 + Shift + R | 우리가 읽은 도움말에는 오디오 설정 설명이 없으니 테스트하세요 |
 | iPhone | [제어 센터의 화면 기록](https://support.apple.com/en-us/102653) | 기록 버튼을 길게 누르고 마이크 켜기 |
 
 메뉴는 시스템 버전에 따라 달라요. 다르게 보이면 링크한 페이지를 따르세요. 이 웹 도구는 iPhone이나 iPad의 화면을 캡처할 수 없어요. 해당 브라우저들이 웹 페이지에 화면 캡처를 제공하지 않기 때문이에요.
@@ -62,9 +62,9 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 목소리와 컴퓨터에서 나는 소리는 별개의 두 음원이에요. 두 번째를 제공할 수 있는지는 브라우저가 결정해요. [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getDisplayMedia)에 따르면 오디오 트랙은 공유하기로 고른 대상에서 오디오가 지원되고 사용 가능할 때만 포함돼요.
 
-그러니 공유 창에서 오디오 공유 스위치를 찾아보세요. 소리가 웹 페이지에서 난다면 전체 화면 대신 브라우저 탭을 공유해 보세요. 공유 오디오가 들어오지 않으면 도구가 녹화에 그 소리가 포함되지 않는다는 경고를 보여줘요. 20분 동안 말하기 전에 그 경고를 읽으세요.
+그러니 공유 창에서 오디오 공유 스위치를 찾아보세요. 소리가 웹 페이지에서 난다면 전체 화면 대신 브라우저 탭을 공유해 보세요. 공유 오디오가 들어오지 않으면 도구가 녹화에 그 소리가 포함되지 않는다는 경고를 보여 줘요. 20분 동안 말하기 전에 그 경고를 읽으세요.
 
-브라우저가 두 음원을 섞지 못하면 도구는 마이크만 녹음하고 그렇게 알려줘요. 섞을 수 있으면 둘을 한 트랙으로 합쳐요. 나중에 균형을 다시 맞출 수 없으니, 목소리가 또렷하게 남도록 다른 소리의 볼륨을 충분히 낮추세요.
+브라우저가 두 음원을 섞지 못하면 도구는 마이크만 녹음하고 그렇게 알려 줘요. 섞을 수 있으면 둘을 한 트랙으로 합쳐요. 나중에 균형을 다시 맞출 수 없으니, 목소리가 또렷하게 남도록 다른 소리의 볼륨을 충분히 낮추세요.
 
 ## 해결: 시작되지 않을 때
 
@@ -147,7 +147,7 @@ unknown: no tracks recognised
 
 ## 본 녹화 전에
 
-알림과 개인적인 것은 모두 닫으세요. 전체 화면 녹화는 나타나는 모든 것을 담으니, 창이나 탭 하나를 고르는 편이 좋아요. 비밀번호나 키를 보여주지 마세요. 목소리나 얼굴이 녹화되는 사람에게는 알리세요. 이 사이트에 대해서는 [개인정보 처리방침](@page:privacy)에서 다루며, 나중에 파일을 AI 서비스에 보낼 거라면 [안전한 AI 사용 체크리스트](@res:safety)가 도움이 돼요.
+알림과 개인적인 것은 모두 닫으세요. 전체 화면 녹화는 나타나는 모든 것을 담으니, 창이나 탭 하나를 고르는 편이 좋아요. 비밀번호나 키를 보여 주지 마세요. 목소리나 얼굴이 녹화되는 사람에게는 알리세요. 이 사이트에 대해서는 [개인정보 처리방침](@page:privacy)에서 다루며, 나중에 파일을 AI 서비스에 보낼 거라면 [안전한 AI 사용 체크리스트](@res:safety)가 도움이 돼요.
 
 녹화 후에는 [음량 고르게 하기](@guide:audio-loudness), [배경 소음 줄이기](@guide:denoise-audio), [녹음을 텍스트로 받아쓰기](@guide:transcribe-audio)를 할 수 있어요. 게시하려면 [유튜브 크리에이터 AI 활용](@guide:ai-for-youtube-creators)과 [무료 워크플로 체크리스트](@res:free-workflow)를 보세요.
 

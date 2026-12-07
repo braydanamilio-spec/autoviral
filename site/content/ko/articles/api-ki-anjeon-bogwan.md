@@ -35,7 +35,7 @@ API 키는 프로그램용 비밀번호처럼 작동해요. 키를 가진 사람
 | Git이 무시하는 `.env` 파일 | 개발자 한 명의 컴퓨터 | 디스크에 남는 평문 파일 |
 | 비밀 관리 도구 | 팀과 운영 환경 | 설정이 더 필요하고 자체 접근 규칙이 있음 |
 
-환경 변수는 하드코딩보다 한 단계 나은 방법이지만 금고는 아니에요. [OWASP 치트 시트](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)는 프로세스 목록, 자식 프로세스, 로그, 크래시 덤프를 통해 노출될 수 있다고 경고해요. 운영 환경에서는 전용 비밀 관리 도구를 쓸 만한 가치가 있어요.
+환경 변수는 하드코딩보다 한 단계 나은 방법이지만 금고는 아니에요. [OWASP 치트시트](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)는 프로세스 목록, 자식 프로세스, 로그, 크래시 덤프를 통해 노출될 수 있다고 경고해요. 운영 환경에서는 전용 비밀 관리 도구를 쓸 만한 가치가 있어요.
 
 ## 환경 변수 사용하기
 
@@ -245,11 +245,11 @@ git log --all --oneline -S"sk-FAKE"
 
 **플랫폼도 감시하게 하세요.** GitHub에 따르면 [비밀 검사(secret scanning)](https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning)는 공개 저장소의 전체 기록을 무료로 검사해요. [푸시 보호](https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection)는 지원하는 종류의 비밀이 담긴 푸시를 차단할 수 있어요. 모든 비밀을 알아보지는 못하고, 차단은 우회할 수 있어요.
 
-**AI 도구를 조심하세요.** 코딩 도우미는 프로젝트의 파일을 읽을 수 있어요. [Claude Code](@guide:claude-code)에서는 거부(deny) 규칙으로 `.env` 읽기를 막을 수 있어요. [CLAUDE.md 프로젝트 설정](@guide:claude-md-project-setup)과 [Claude Code 치트 시트](@res:claude-code)도 참고하세요. 규칙은 그 도구의 읽기를 제한할 뿐, 실행을 허용한 모든 프로그램을 제한하지는 않아요. 도구 서버에 관해서는 [MCP 설정 오류](@guide:mcp-config-errors) 글에서 값을 공유하지 않고 설정을 공유하는 방법을 보여 줘요. 에이전트가 읽는 콘텐츠에는 악의적인 지시가 담길 수 있으니 [프롬프트 인젝션](@guide:prompt-injection)도 읽어 보세요.
+**AI 도구를 조심하세요.** 코딩 도우미는 프로젝트의 파일을 읽을 수 있어요. [Claude Code](@guide:claude-code)에서는 거부(deny) 규칙으로 `.env` 읽기를 막을 수 있어요. [CLAUDE.md 프로젝트 설정](@guide:claude-md-project-setup)과 [Claude Code 치트시트](@res:claude-code)도 참고하세요. 규칙은 그 도구의 읽기를 제한할 뿐, 실행을 허용한 모든 프로그램을 제한하지는 않아요. 도구 서버에 관해서는 [MCP 설정 오류](@guide:mcp-config-errors) 글에서 값을 공유하지 않고 설정을 공유하는 방법을 보여 줘요. 에이전트가 읽는 콘텐츠에는 악의적인 지시가 담길 수 있으니 [프롬프트 인젝션](@guide:prompt-injection)도 읽어 보세요.
 
 ## 이 조언이 맞지 않는 경우
 
-이 글은 개인과 소규모 팀에 맞아요. 규제 대상이거나 큰 조직에는 보통 비밀 보관, 교체, 사고 보고에 대한 의무 규칙이 있어요. 그 규칙을 따르고, 유출은 보안팀에 빨리 알리세요. 이 스캐너는 학습용 도구이며, 관리되는 스캐너를 대신하지 않아요. 더 넓은 습관은 [AI 안전하게 사용하기](@guide:safety)와 [안전한 AI 사용 체크리스트](@res:safety)를 보세요.
+이 글은 개인과 소규모 팀에 맞아요. 규제 대상이거나 큰 조직에는 보통 비밀 보관, 교체, 사고 보고에 대한 의무 규칙이 있어요. 그 규칙을 따르고, 유출은 보안팀에 빨리 알리세요. 이 스캐너는 학습용 도구라서 관리되는 스캐너를 대신하지 못해요. 더 넓은 습관은 [AI 안전하게 사용하기](@guide:safety)와 [안전한 AI 사용 체크리스트](@res:safety)를 보세요.
 
 ## 자주 묻는 질문 (FAQ)
 
