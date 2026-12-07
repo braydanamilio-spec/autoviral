@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T01:41:23Z",
+ "updated": "2026-12-07T01:42:31Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -628,15 +628,15 @@
    "kind": "long",
    "title": "Estafa con voz clonada por IA: 3 pasos para frenarla",
    "stage": "draft_silent",
-   "script_sha": "00a57298b32b59dd",
-   "run_id": "47541526523",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47541526523",
+   "script_sha": "711addbb896e773a",
+   "run_id": "47727589392",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47727589392",
    "artifact": "long-voice-clone-scams-es",
-   "drafted_at": "2026-12-05T16:47:21Z",
-   "updated": "2026-12-05T16:47:21Z",
+   "drafted_at": "2026-12-07T01:42:31Z",
+   "updated": "2026-12-07T01:42:31Z",
    "qc": {
     "pre": {
-     "score": 99.9,
+     "score": 98.4,
      "pass": true,
      "critical": 0
     },
@@ -645,7 +645,7 @@
      "visual": 22.87,
      "pacing": 7.73,
      "run_id": "47727589392",
-     "updated": "2026-12-07T01:41:23Z"
+     "updated": "2026-12-07T01:42:31Z"
     }
    }
   },
@@ -1420,6 +1420,90 @@
      "pacing": 8.0,
      "run_id": "47672653597",
      "updated": "2026-12-06T16:52:27Z"
+    }
+   }
+  },
+  {
+   "id": "ai-for-excel.hi",
+   "slug": "ai-for-excel",
+   "lang": "hi",
+   "kind": "long",
+   "title": "Excel में AI का सुरक्षित इस्तेमाल: हर संख्या जाँचें",
+   "stage": "draft_silent",
+   "script_sha": "5ebae9d40a5f824f",
+   "run_id": "47727530062",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47727530062",
+   "artifact": "long-ai-for-excel-hi",
+   "drafted_at": "2026-12-07T01:42:31Z",
+   "updated": "2026-12-07T01:42:31Z",
+   "qc": {
+    "pre": {
+     "score": 98.2,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 66.2,
+     "visual": 25.91,
+     "pacing": 8.0,
+     "run_id": "47727530062",
+     "updated": "2026-12-07T01:42:31Z"
+    }
+   }
+  },
+  {
+   "id": "agents.de",
+   "slug": "agents",
+   "lang": "de",
+   "kind": "long",
+   "title": "Wie KI-Agenten wirklich arbeiten (und warum 10 Schritte leicht scheitern)",
+   "stage": "draft_silent",
+   "script_sha": "5f6aaf5ab5eaf718",
+   "run_id": "47727545047",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47727545047",
+   "artifact": "long-agents-de",
+   "drafted_at": "2026-12-07T01:42:31Z",
+   "updated": "2026-12-07T01:42:31Z",
+   "qc": {
+    "pre": {
+     "score": 99.0,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 61.8,
+     "visual": 21.64,
+     "pacing": 7.82,
+     "run_id": "47727545047",
+     "updated": "2026-12-07T01:42:31Z"
+    }
+   }
+  },
+  {
+   "id": "prompt-writing.en",
+   "slug": "prompt-writing",
+   "lang": "en",
+   "kind": "long",
+   "title": "Prompt writing that works: one skeleton and one test",
+   "stage": "draft_silent",
+   "script_sha": "6b0cae5bee1a951a",
+   "run_id": "47727572915",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47727572915",
+   "artifact": "long-prompt-writing-en",
+   "drafted_at": "2026-12-07T01:42:31Z",
+   "updated": "2026-12-07T01:42:31Z",
+   "qc": {
+    "pre": {
+     "score": 98.5,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 64.7,
+     "visual": 22.24,
+     "pacing": 7.8,
+     "run_id": "47727572915",
+     "updated": "2026-12-07T01:42:31Z"
     }
    }
   }
