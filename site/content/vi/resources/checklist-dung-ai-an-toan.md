@@ -120,7 +120,7 @@ Kiểm tra lần cuối: 2026-12-02.
 ## Xem thêm
 
 - [Dùng AI an toàn](@guide:safety)
-- [Checklist cài đặt riêng tư AI](@guide:settings)
+- [Checklist cài đặt riêng tư AI](@guide:ai-privacy-checklist)
 - [ChatGPT có an toàn không?](@guide:is-chatgpt-safe)
 - [Checklist kiểm tra thông tin AI](@res:hallucination)
 - [AI agent là gì?](@guide:agents)

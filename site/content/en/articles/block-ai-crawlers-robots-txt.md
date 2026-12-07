@@ -155,7 +155,7 @@ After deploying, open `https://example.com/robots.txt` (with your own domain) an
 
 Then read your server logs. A user-agent string can be faked, so if you filter at the firewall, compare against the IP lists a company publishes (OpenAI and Perplexity do). Anthropic notes that IP blocking may not reliably preserve your opt-out.
 
-Related reading: [using AI safely](@guide:safety), [what tokens are](@guide:tokens), [what MCP is](@guide:mcp), [AI privacy settings](@guide:settings) and [AI hallucinations](@guide:hallucination).
+Related reading: [using AI safely](@guide:safety), [what tokens are](@guide:tokens), [what MCP is](@guide:mcp), [AI privacy settings](@guide:ai-privacy-checklist) and [AI hallucinations](@guide:hallucination).
 
 ## Frequently asked questions
 

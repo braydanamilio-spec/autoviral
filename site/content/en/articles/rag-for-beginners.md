@@ -8,7 +8,7 @@ resource: rag
 value: A measurable retrieval check, a decision table for paste vs RAG vs fine-tuning, and sourced failure modes.
 verified: 2026-12-06
 sources: Lewis et al., Retrieval-Augmented Generation (2020)|https://arxiv.org/abs/2005.11401;;Liu et al., Lost in the Middle|https://arxiv.org/abs/2307.03172;;Anthropic, Introducing Contextual Retrieval|https://www.anthropic.com/news/contextual-retrieval;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;Sentence Transformers documentation|https://www.sbert.net/
-related: context, caching, choose-approach, agents
+related: context, caching, settings, choose-approach, agents
 format: qa-interview
 opening: mistake
 ---

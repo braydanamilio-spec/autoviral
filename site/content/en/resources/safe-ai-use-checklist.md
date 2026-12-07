@@ -120,7 +120,7 @@ Last verified: 2026-12-02.
 ## Related
 
 - [Using AI safely](@guide:safety)
-- [AI privacy settings checklist](@guide:settings)
+- [AI privacy settings checklist](@guide:ai-privacy-checklist)
 - [Is ChatGPT safe?](@guide:is-chatgpt-safe)
 - [AI fact-check checklist](@res:hallucination)
 - [What are AI agents?](@guide:agents)

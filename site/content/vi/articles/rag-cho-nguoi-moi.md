@@ -5,7 +5,7 @@ description: RAG là gì, khi nào nên bỏ qua, hỏng ở đâu và đo chấ
 date: 2026-11-22
 order: 5
 resource: rag
-related: context, caching, choose-approach, agents
+related: context, caching, settings, choose-approach, agents
 value: Phép kiểm tra truy xuất đo được bằng con số, bảng quyết định giữa dán thẳng, RAG và fine-tuning, cùng các kiểu lỗi có dẫn nguồn.
 verified: 2026-12-02
 format: qa-interview

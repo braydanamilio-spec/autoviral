@@ -155,7 +155,7 @@ Sau khi đưa tệp lên, mở `https://example.com/robots.txt` (thay bằng tê
 
 Sau đó đọc nhật ký (log) của máy chủ. Chuỗi user-agent có thể bị giả mạo, nên nếu chặn ở tường lửa, hãy đối chiếu với danh sách IP mà hãng công bố (OpenAI và Perplexity có công bố). Anthropic lưu ý chặn theo IP có thể không giữ được lựa chọn từ chối của bạn một cách đáng tin cậy.
 
-Đọc thêm: [dùng AI an toàn](@guide:safety), [token là gì](@guide:tokens), [MCP là gì](@guide:mcp), [bảo mật dữ liệu và cài đặt riêng tư](@guide:settings) và [lỗi bịa thông tin của AI](@guide:hallucination).
+Đọc thêm: [dùng AI an toàn](@guide:safety), [token là gì](@guide:tokens), [MCP là gì](@guide:mcp), [bảo mật dữ liệu và cài đặt riêng tư](@guide:ai-privacy-checklist) và [lỗi bịa thông tin của AI](@guide:hallucination).
 
 ## Câu hỏi thường gặp
 

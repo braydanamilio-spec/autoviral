@@ -5,7 +5,7 @@ description: Le RAG expliqué par les questions d'un collègue sceptique : de qu
 date: 2026-11-22
 order: 5
 resource: rag
-related: context, caching, choose-approach, agents
+related: context, caching, settings, choose-approach, agents
 value: Un contrôle mesurable de la récupération, un tableau de décision (coller, RAG ou fine-tuning) et des modes de défaillance sourcés.
 verified: 2026-12-02
 format: qa-interview
