@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T04:45:17Z",
+ "updated": "2026-12-07T04:45:29Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1804,6 +1804,33 @@
     "alert": false
    },
    "updated": "2026-12-07T04:45:17Z"
+  },
+  {
+   "id": "caching.es",
+   "slug": "caching",
+   "lang": "es",
+   "kind": "long",
+   "title": "Prompt caching: paga menos por el mismo prompt (Anthropic, OpenAI, Gemini)",
+   "stage": "draft_silent",
+   "script_sha": "56a02763661303e8",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 47751481813,
+    "since": "2026-12-07T04:45:29Z",
+    "sig": "be09aa8ea5053ebb",
+    "sig_parts": {
+     "script": "56a02763661303e8",
+     "render": "3894b669985ebfcc",
+     "qc": "40aa2453bc81a186",
+     "visual": "2d88cc95e8ea283a"
+    },
+    "script_sha": "56a02763661303e8",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-07T04:45:29Z"
   }
  ]
 }
