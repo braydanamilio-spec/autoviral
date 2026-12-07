@@ -74,10 +74,15 @@ for u in subs:
     s, h, b = get(u)
     if s != 200:
         bad("%s: HTTP %s" % (u, s))
-    locs += re.findall(r"<loc>([^<]+)</loc>", b)
+    sub_locs = re.findall(r"<loc>([^<]+)</loc>", b)
+    if s == 200 and len(sub_locs) < 20:
+        bad("%s: only %d URLs (a language sitemap should not collapse below 20)" % (u, len(sub_locs)))
+    locs += sub_locs
 locs = [u for u in dict.fromkeys(locs) if u.startswith(BASE)]
-if len(locs) < 1000:
-    bad("only %d sitemap URLs (expected > 1000)" % len(locs))
+# Floor lowered from 1000 on purpose: thin tag/apps pages and non-core-language tool pages are noindex and out of the sitemap
+# (docs/SEO-POLICY.md 3.1); live had 641 URLs after that, 15 languages x >= 32. 500 still catches a collapsed sitemap.
+if len(locs) < 500:
+    bad("only %d sitemap URLs (expected > 500)" % len(locs))
 if any("/trap/" in u or "/search/" in u for u in locs):
     bad("sitemap lists /search/ or /trap/")
 homes = [BASE + ("" if l == "en" else "/" + l) + "/" for l in LANGS]
