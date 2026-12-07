@@ -17,96 +17,159 @@
  },
  "chapters": [
   {
-   "title": "Intro",
+   "title": "Why ten-step AI agents so often break",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "An AI agent is 95% right per step. And after 10 steps? Only about 60%, if the steps are independent. By the end, you'll know how to stop that compounding error.",
+     "say": "Why do ten-step agents fail so often? Each step is ninety-five percent right, but four runs in ten fail.",
      "lines": [
       "AI AGENTS",
       "INSIDE THE LOOP"
      ],
      "tag": "95% PER STEP → 60% AFTER 10",
-     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
+     "hook": {
+      "from": 95,
+      "to": 60,
+      "from_label": "% RIGHT PER STEP",
+      "to_label": "% RIGHT AFTER 10 STEPS"
+     },
+     "beats": [
+      "ten-step agents",
+      "ninety-five percent",
+      "four runs in ten"
+     ]
     },
     {
+     "id": "s01b",
      "v": "quote",
-     "say": "We'll see one run, its cost, then the traps.",
-     "tag": "THE ROUTE",
-     "text": "Difference → One run → Cost → Traps → When to use",
+     "say": "That assumes independent steps. Small errors multiply, and the agent loop is where they hide.",
+     "tag": "IF STEPS ARE INDEPENDENT",
+     "text": "Small per-step errors multiply across the loop.",
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
      "beats": [
-      "cost",
+      "independent steps",
+      "multiply"
+     ]
+    },
+    {
+     "id": "s02",
+     "v": "points",
+     "say": "Four stops today: chatbot versus agent, one run opened up, cost and reliability, then traps.",
+     "title": "THE ROUTE",
+     "items": [
+      "Chatbot vs agent",
+      "One run, opened up",
+      "Cost and reliability",
+      "Traps, and when to use"
+     ],
+     "beats": [
+      "chatbot versus agent",
+      "one run",
+      "cost and reliability",
       "traps"
      ]
     }
    ]
   },
   {
-   "title": "Chatbot vs agent",
+   "title": "Chatbot vs agent: who is driving?",
    "scenes": [
     {
+     "id": "s03",
      "v": "compare",
-     "say": "A chatbot answers once and stops. You ask, it replies, and you take the next step yourself. An agent gets a goal. It picks the next step, calls tools, and decides when it's done.",
+     "say": "A chatbot answers once, and you drive every step. An agent gets a goal and picks its next step.",
      "title": "CHATBOT vs AGENT",
      "left": {
       "title": "Chatbot",
       "items": [
        "One question, one answer",
-       "You drive every step",
-       "Takes no action"
+       "You drive every step"
       ]
      },
      "right": {
       "title": "Agent",
       "items": [
        "Gets a goal",
-       "Picks the next step",
-       "Calls tools, stops itself"
+       "Picks the next step"
       ]
      },
      "bad_left": false,
      "beats": [
-      "you ask",
-      "agent",
-      "picks",
-      "calls"
+      "answers once",
+      "drive every step",
+      "gets a goal",
+      "picks its next step"
      ],
      "src": "https://www.anthropic.com/engineering/building-effective-agents"
     },
     {
+     "id": "s03b",
+     "v": "points",
+     "say": "An agent also acts. It calls tools, reads what comes back, and decides when it's done.",
+     "title": "WHAT AN AGENT ADDS",
+     "items": [
+      "Calls tools",
+      "Reads the results",
+      "Decides when it's done"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
+     "beats": [
+      "calls tools",
+      "reads what comes back",
+      "decides when it's done"
+     ]
+    },
+    {
+     "id": "s04",
      "v": "quote",
-     "say": "Anthropic splits these systems into two kinds. A workflow follows code paths written in advance, and the model fills in the steps. An agent lets the model itself direct the process and choose its tools. The difference is who's driving.",
+     "say": "Anthropic names two kinds. In a workflow, code drives. In an agent, the model directs the process.",
      "tag": "DEFINITION",
      "text": "Workflow: code drives. Agent: the model drives.",
      "beats": [
-      "An agent",
-      "difference"
+      "In a workflow, code drives",
+      "the model directs the process"
      ],
      "src": "https://www.anthropic.com/engineering/building-effective-agents"
     },
     {
+     "id": "s05",
      "v": "flow",
-     "say": "At the core of an agent is a loop. The model thinks about what to do. It calls a tool. It reads the result. Then it repeats until the goal is reached. A 2022 paper called ReAct described this mix of reasoning and acting.",
+     "say": "At its core is a loop: think, call a tool, read the result, then repeat until done.",
      "title": "THE AGENT LOOP",
      "nodes": [
-      "Goal",
       "Think",
       "Call a tool",
-      "Read the result"
+      "Read the result",
+      "Repeat until done"
      ],
      "caption": "Repeat until done or a limit is hit",
      "beats": [
-      "thinks",
-      "calls",
-      "reads",
-      "repeats"
+      "think",
+      "call a tool",
+      "read the result",
+      "repeat until done"
      ],
-     "src": "https://arxiv.org/abs/2210.03629"
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
     },
     {
+     "id": "s05b",
+     "v": "quote",
+     "say": "A two thousand twenty-two paper called ReAct described this mix of reasoning and acting.",
+     "tag": "REACT, 2022",
+     "text": "Reasoning and acting, interleaved in one loop",
+     "src": "https://arxiv.org/abs/2210.03629",
+     "beats": [
+      "ReAct",
+      "reasoning and acting"
+     ]
+    },
+    {
+     "id": "s06",
      "v": "points",
-     "say": "An agent needs four parts. A model that reasons well enough. A set of clearly described tools. A history of results from earlier steps. And a stop condition, so it doesn't run forever.",
+     "say": "An agent needs four parts: a capable model, clearly described tools, step history, and a stop condition.",
      "title": "4 PARTS OF AN AGENT",
      "items": [
       "A capable model",
@@ -115,20 +178,22 @@
       "A stop condition"
      ],
      "beats": [
-      "tools",
-      "history",
-      "stop"
+      "capable model",
+      "described tools",
+      "step history",
+      "stop condition"
      ],
      "src": "https://www.anthropic.com/engineering/building-effective-agents"
     }
    ]
   },
   {
-   "title": "Anatomy of one run",
+   "title": "Anatomy of one run, step by step",
    "scenes": [
     {
+     "id": "s07",
      "v": "flow",
-     "say": "Let's open up one tool call. You send a question plus a list of tools. For your own tools, the model runs nothing. It returns a request to call a tool, with arguments. Your app runs the tool, then sends the result back to the model.",
+     "say": "You send a question with tools. The model asks for a tool, your app runs it, then sends the result back.",
      "title": "ONE TOOL CALL",
      "nodes": [
       "Question + tools",
@@ -138,97 +203,145 @@
      ],
      "caption": "The model proposes. Your code executes.",
      "beats": [
-      "runs nothing",
-      "returns",
-      "app runs",
-      "sends"
+      "question with tools",
+      "asks for a tool",
+      "your app runs it",
+      "result back"
      ],
      "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
     },
     {
+     "id": "s07b",
+     "v": "compare",
+     "say": "With your own tools, the model runs nothing. It returns a request with arguments; your app works.",
+     "title": "WHO DOES WHAT",
+     "left": {
+      "title": "The model",
+      "items": [
+       "Returns a tool request",
+       "Runs nothing itself"
+      ]
+     },
+     "right": {
+      "title": "Your app",
+      "items": [
+       "Runs the tool",
+       "Sends back the result"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+     "beats": [
+      "runs nothing",
+      "request with arguments",
+      "your app works"
+     ]
+    },
+    {
+     "id": "s08",
      "v": "quote",
-     "say": "Many people get this wrong. With your own tools, the agent has no hands. Every real action is performed by your code. That means you always have a place to check, block, or ask for confirmation first.",
+     "say": "Many people get this wrong. With your own tools, the agent has no hands. Your code performs every real action.",
      "tag": "COMMON MISCONCEPTION",
      "text": "The model proposes. Your code decides whether to run it.",
      "beats": [
       "no hands",
-      "real action",
-      "That means"
+      "every real action"
      ],
      "src": "https://developers.openai.com/api/docs/guides/function-calling"
     },
     {
-     "v": "claudecode",
-     "say": "For example, you ask it to fix a failing test. First, the agent lists the files. Next, it opens the suspicious one. Then it runs the tests. Finally, it edits the code and runs the tests again. Each step is one turn of the loop.",
-     "title": "EXAMPLE: FIND AND FIX A BUG",
+     "id": "s08b",
+     "v": "points",
+     "say": "So before any action runs, your code gets three options: check it, block it, or ask for confirmation.",
+     "title": "BEFORE ANY ACTION, YOU CAN",
      "items": [
+      "Check it",
+      "Block it",
+      "Ask for confirmation"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/function-calling",
+     "beats": [
+      "check it",
+      "block it",
+      "ask for confirmation"
+     ]
+    },
+    {
+     "id": "s09",
+     "v": "flow",
+     "say": "Ask it to fix a failing test. It lists files, opens the suspect, runs the tests, then fixes.",
+     "title": "EXAMPLE: FIND AND FIX A BUG",
+     "nodes": [
       "List the files",
       "Open the suspect",
       "Run the tests",
-      "Fix and test again"
+      "Fix, test again"
      ],
+     "caption": "Each step is one turn of the loop",
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
      "beats": [
-      "opens",
-      "runs",
-      "edits"
-     ],
-     "cc": {
-      "cwd": "~/shop-api",
-      "prompt": "Find and fix the failing test",
-      "events": [
-       {
-        "tool": "Bash",
-        "arg": "ls src tests",
-        "result": "cart.py  orders.py  test_cart.py"
-       },
-       {
-        "tool": "Read",
-        "arg": "src/cart.py",
-        "result": "Read 88 lines"
-       },
-       {
-        "tool": "Bash",
-        "arg": "pytest -q",
-        "result": "1 failed, 23 passed"
-       },
-       {
-        "tool": "Update",
-        "arg": "src/cart.py",
-        "diff": [
-         [
-          42,
-          "-",
-          "    return total * 0.9"
-         ],
-         [
-          42,
-          "+",
-          "    return round(total * 0.9, 2)"
-         ]
-        ]
-       },
-       {
-        "tool": "Bash",
-        "arg": "pytest -q",
-        "result": "24 passed"
-       }
-      ]
-     }
+      "lists files",
+      "opens the suspect",
+      "runs the tests",
+      "fixes"
+     ]
     },
     {
+     "id": "s09b",
+     "v": "terminal",
+     "say": "Each step is one turn of the loop. The tests go from one failure to twenty-four passing.",
+     "title": "ONE BUG, FOUR TURNS",
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+     "items": [
+      "pytest: 1 failed, 23 passed",
+      "Edit src/cart.py line 42",
+      "pytest: 24 passed"
+     ],
+     "term": {
+      "title": "zsh — test run (illustration)",
+      "cwd": "~/shop-api",
+      "lines": [
+       {
+        "cmd": "pytest -q"
+       },
+       {
+        "out": "1 failed, 23 passed"
+       },
+       {
+        "out": "Update src/cart.py:42  return round(total * 0.9, 2)"
+       },
+       {
+        "cmd": "pytest -q"
+       },
+       {
+        "out": "24 passed"
+       }
+      ]
+     },
+     "beats": [
+      "one turn of the loop",
+      "one failure",
+      "twenty-four passing"
+     ]
+    },
+    {
+     "id": "s10",
      "v": "stat",
-     "say": "There is an important detail. Each step's result goes back into the history. So after a few loops, the context window fills fast. The longer an agent runs, the heavier each call gets.",
+     "say": "Each step's result goes back into the history, so the context window fills fast and every call gets heavier.",
      "title": "CONTEXT AFTER MANY LOOPS",
      "value": "75%",
      "label": "Illustration: tool results stay in the history",
      "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
      "beats": [
+      "back into the history",
+      "fills fast",
       "heavier"
      ]
     },
     {
+     "id": "s11",
      "v": "points",
-     "say": "So when does an agent stop? When the model answers without asking for another tool. When it hits the maximum number of loops you set. Or when it meets an error you've marked as a hard stop.",
+     "say": "When does an agent stop? No more tool requests, the loop limit you set, or a hard-stop error.",
      "title": "WHEN AN AGENT STOPS",
      "items": [
       "No more tool requests",
@@ -236,20 +349,43 @@
       "Hits a hard-stop error"
      ],
      "beats": [
-      "maximum",
-      "error"
+      "No more tool requests",
+      "loop limit",
+      "hard-stop error"
      ],
      "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
     },
     {
+     "id": "s12",
      "v": "stat",
-     "say": "Your tool list isn't free either. Each tool's name, description and parameters count as input tokens, on every call. Attach 10 tools with long descriptions, and you add a fixed overhead to every loop.",
+     "say": "Your tool list isn't free. Each tool's name, description and parameters count as input tokens, on every call.",
      "value": "TOOLS = TOKENS",
      "label": "Tool definitions count as input tokens on every call",
      "beats": [
-      "count"
+      "isn't free",
+      "input tokens",
+      "every call"
      ],
      "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+    },
+    {
+     "id": "s12b",
+     "v": "flow",
+     "say": "Attach ten tools with long descriptions, and you pay that fixed overhead again on every loop.",
+     "title": "TEN TOOLS, EVERY LOOP",
+     "nodes": [
+      "10 tools attached",
+      "Long descriptions",
+      "Fixed overhead",
+      "Paid every loop"
+     ],
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+     "beats": [
+      "ten tools",
+      "long descriptions",
+      "fixed overhead",
+      "every loop"
+     ]
     }
    ]
   },
@@ -257,117 +393,216 @@
    "title": "Under the hood: cost and reliability",
    "scenes": [
     {
+     "id": "s13",
      "v": "stat",
-     "say": "Back to the opening question, now inside the math. Suppose each step is 95 percent correct and steps are independent. The chance all 10 are right is 0.95 to the power of 10. That comes to about 60 percent.",
+     "say": "Back to the opening math. At ninety-five percent per step, ten correct steps come to about sixty percent.",
      "value": "0.95^10 ≈ 60%",
      "label": "Assumed: 95% per step, independent steps",
      "beats": [
-      "chance"
+      "ninety-five percent",
+      "ten correct steps",
+      "about sixty percent"
      ],
      "src": "https://www.anthropic.com/engineering/building-effective-agents"
     },
     {
+     "id": "s13b",
+     "v": "compare",
+     "say": "One step fails five percent of the time. Across ten steps, about forty percent of runs hit an error.",
+     "title": "ONE STEP vs TEN STEPS",
+     "left": {
+      "title": "1 step",
+      "items": [
+       "95% right",
+       "5% wrong"
+      ]
+     },
+     "right": {
+      "title": "10 steps",
+      "items": [
+       "≈ 60% fully right",
+       "≈ 40% hit an error"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
+     "beats": [
+      "five percent",
+      "ten steps",
+      "forty percent"
+     ]
+    },
+    {
+     "id": "s14",
      "v": "quote",
-     "say": "Stretch the chain to 20 steps with the same assumption, and the chance of a fully correct run is only about 36 percent. That is why good agents check and correct themselves along the way, instead of charging straight through.",
+     "say": "Stretch the chain to twenty steps, same assumption, and a fully correct run drops to about thirty-six percent.",
      "tag": "20 STEPS, 95% EACH",
      "text": "0.95^20 ≈ 36%: check along the way",
      "src": "https://www.anthropic.com/engineering/building-effective-agents",
      "beats": [
-      "check"
+      "twenty steps",
+      "thirty-six percent"
      ]
     },
     {
+     "id": "s14b",
+     "v": "points",
+     "say": "That's why good agents check each result and correct mistakes early, instead of charging straight through.",
+     "title": "HOW GOOD AGENTS COPE",
+     "items": [
+      "Check each result",
+      "Correct mistakes early",
+      "Don't charge straight through"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
+     "beats": [
+      "check each result",
+      "correct mistakes early",
+      "charging straight through"
+     ]
+    },
+    {
+     "id": "s15",
      "v": "flow",
-     "say": "Now the cost. Assume the first call sends 5000 tokens. Each step adds 2000 tokens of tool results, and the whole history is sent again. By call 10, a single request is 23000 tokens. All 10 calls add up to 140000 input tokens.",
+     "say": "Now cost. Call one: five thousand tokens, plus two thousand each step. Call ten: twenty-three thousand. Total: one hundred forty thousand.",
      "title": "WORKED EXAMPLE: 10 STEPS",
      "nodes": [
       "Call 1: 5K tokens",
-      "+2K per call",
+      "+2K each step",
       "Call 10: 23K",
       "Total: 140K tokens"
      ],
      "caption": "5,000 × 10 + 2,000 × (0+1+…+9) = 140,000",
      "beats": [
-      "Each step",
-      "By call",
-      "add up"
+      "five thousand",
+      "two thousand each step",
+      "twenty-three thousand",
+      "one hundred forty thousand"
      ],
      "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
     },
     {
+     "id": "s16",
      "v": "stat",
-     "say": "Here are published figures. Anthropic reports that in its data, agents typically use about 4 times more tokens than chats. Multi-agent systems use about 15 times more. That's the price of autonomy.",
+     "say": "Published figures: Anthropic reports multi-agent systems use about fifteen times more tokens than chats.",
      "value": "≈ 15×",
      "label": "Multi-agent token use vs chat (single agents ≈ 4×)",
      "beats": [
-      "Multi-agent"
+      "multi-agent systems",
+      "fifteen times"
      ],
      "src": "https://www.anthropic.com/engineering/built-multi-agent-research-system"
     },
     {
+     "id": "s16b",
+     "v": "quote",
+     "say": "Even a single agent typically uses about four times the tokens of a chat. That's the price of autonomy.",
+     "tag": "ANTHROPIC'S DATA",
+     "text": "Single agents ≈ 4× chat tokens: the price of autonomy",
+     "src": "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+     "beats": [
+      "single agent",
+      "four times",
+      "price of autonomy"
+     ]
+    },
+    {
+     "id": "s17",
      "v": "compare",
-     "say": "So when do you pick a workflow, and when an agent? A workflow is cheaper, faster and easier to test, good for well-defined jobs. An agent is flexible for open-ended work where you can't predict the steps. The trade-off is latency, cost and compounding errors.",
+     "say": "Workflow or agent? Workflows are cheap, fast and easy to test. Agents flex on open-ended work.",
      "title": "WORKFLOW vs AGENT",
      "left": {
       "title": "Workflow",
       "items": [
        "Cheap and fast",
-       "Easy to test",
-       "Fits clear tasks"
+       "Easy to test"
       ]
      },
      "right": {
       "title": "Agent",
       "items": [
-       "Flexible on open tasks",
-       "More tokens, slower",
-       "Errors can compound"
+       "Flexible, open-ended",
+       "Steps hard to predict"
       ]
      },
      "bad_left": false,
      "beats": [
-      "cheaper",
-      "flexible",
-      "trade-off"
+      "cheap, fast",
+      "easy to test",
+      "open-ended"
      ],
      "src": "https://www.anthropic.com/engineering/building-effective-agents"
     },
     {
+     "id": "s17b",
      "v": "points",
-     "say": "How do engineers make agents more reliable? Cap the number of loops. Check the result after each step. Run tools in a sandboxed environment. And log every call, so you can investigate when something breaks.",
-     "title": "MAKING AGENTS RELIABLE",
+     "say": "The agent trade-off has three costs: more latency, more tokens, and errors that compound.",
+     "title": "THE PRICE OF AN AGENT",
      "items": [
+      "More latency",
+      "More tokens",
+      "Compounding errors"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
+     "beats": [
+      "latency",
+      "more tokens",
+      "compound"
+     ]
+    },
+    {
+     "id": "s18",
+     "v": "flow",
+     "say": "Four reliability habits: cap the loops, check each step, use a sandbox, log every call.",
+     "title": "MAKING AGENTS RELIABLE",
+     "beats": [
+      "cap the loops",
+      "check each step",
+      "sandbox",
+      "log every call"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
+     "nodes": [
       "Cap the loop count",
       "Check after each step",
       "Run in a sandbox",
       "Log every call"
      ],
-     "beats": [
-      "Check",
-      "sandboxed",
-      "log"
-     ],
-     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+     "caption": "Reliability is built around the model"
     }
    ]
   },
   {
-   "title": "Common traps",
+   "title": "Common traps that break real agents",
    "scenes": [
     {
+     "id": "s19",
      "v": "quote",
-     "say": "The nastiest trap is prompt injection. The agent reads a web page or an email carrying hidden instructions. The model may follow them as if they came from you. OWASP lists this as the top risk, LLM01, for language model apps.",
+     "say": "The nastiest trap is prompt injection. A web page or email the agent reads carries hidden instructions.",
      "tag": "TRAP NUMBER ONE",
      "text": "Data an agent reads can carry fake orders.",
      "beats": [
-      "agent reads",
-      "model may"
+      "prompt injection",
+      "hidden instructions"
      ],
      "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
     },
     {
+     "id": "s19b",
+     "v": "stat",
+     "say": "The model may obey them as if they came from you. OWASP lists this as LLM zero one.",
+     "value": "LLM01",
+     "label": "OWASP 2025: prompt injection, top risk for LLM apps",
+     "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+     "beats": [
+      "as if they came from you",
+      "LLM zero one"
+     ]
+    },
+    {
+     "id": "s20",
      "v": "flow",
-     "say": "How to reduce the risk. Treat all outside content as data, not commands. Separate permission to read from permission to act. And require human approval for sensitive actions, like sending money or deleting data.",
+     "say": "To reduce the risk: treat outside content as data, split read and act rights, approve sensitive actions.",
      "title": "BLOCKING FAKE ORDERS",
      "nodes": [
       "Outside content = data",
@@ -376,14 +611,28 @@
      ],
      "caption": "No single layer blocks 100%",
      "beats": [
-      "Separate",
-      "human"
+      "as data",
+      "read and act",
+      "approve sensitive actions"
      ],
      "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
     },
     {
+     "id": "s20b",
+     "v": "quote",
+     "say": "OWASP admits no single fix is fool-proof, so stack these layers rather than trusting one.",
+     "tag": "NO FOOL-PROOF FIX",
+     "text": "No single layer blocks 100%. Stack them.",
+     "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+     "beats": [
+      "fool-proof",
+      "stack these layers"
+     ]
+    },
+    {
+     "id": "s21",
      "v": "points",
-     "say": "Four more mistakes. A loop with no stop, burning tokens endlessly. Vague tool descriptions, so the model calls the wrong one. Permissions that are too broad, like deleting files or sending email. And trusting the final result without checking.",
+     "say": "Four more mistakes: no stop condition, vague tool descriptions, permissions too broad, and results trusted unchecked.",
      "title": "4 COMMON MISTAKES",
      "items": [
       "No stop condition",
@@ -392,15 +641,29 @@
       "Result trusted unchecked"
      ],
      "beats": [
-      "descriptions",
-      "Permissions",
-      "trusting"
+      "no stop condition",
+      "vague tool descriptions",
+      "permissions too broad",
+      "trusted unchecked"
      ],
      "src": "https://www.anthropic.com/engineering/building-effective-agents"
     },
     {
+     "id": "s21b",
+     "v": "quote",
+     "say": "Take the vague tool description. It makes the model call the wrong tool. Here is the fix.",
+     "tag": "MISTAKE: VAGUE DESCRIPTIONS",
+     "text": "Vague description → the model calls the wrong tool.",
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
+     "beats": [
+      "vague tool description",
+      "wrong tool"
+     ]
+    },
+    {
+     "id": "s22",
      "v": "compare",
-     "say": "More on tool descriptions. A bad one just says: search. A good one says what the tool does, which inputs it takes, what it returns, and when not to use it. Anthropic suggests writing it as if for a junior developer on your team.",
+     "say": "A bad description just says search. A good one says what it does, its inputs, and when not to use it.",
      "title": "TOOL DESCRIPTIONS",
      "left": {
       "title": "Bad description",
@@ -420,50 +683,80 @@
      },
      "bad_left": true,
      "beats": [
-      "good",
+      "just says search",
+      "what it does",
       "inputs",
-      "when not"
+      "when not to use it"
      ],
      "src": "https://www.anthropic.com/engineering/building-effective-agents"
     },
     {
-     "v": "claudecode",
-     "say": "And one simple safety rule. Actions you can't undo, like sending money, deleting data or sending messages, need a person to confirm. The agent proposes, a human presses the button.",
-     "value": "HUMAN APPROVAL",
-     "label": "Irreversible actions always need a person to confirm",
+     "id": "s22b",
+     "v": "quote",
+     "say": "Anthropic's tip: write each tool description as if for a junior developer on your team.",
+     "tag": "ANTHROPIC'S TIP",
+     "text": "Document every tool as if for a junior developer.",
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
      "beats": [
-      "agent proposes"
+      "junior developer",
+      "tool description"
+     ]
+    },
+    {
+     "id": "s23",
+     "v": "points",
+     "say": "Actions you can't undo, like sending money, deleting data or messaging, need a human to confirm.",
+     "title": "NEEDS A HUMAN TO CONFIRM",
+     "items": [
+      "Sending money",
+      "Deleting data",
+      "Sending messages"
      ],
      "src": "https://www.anthropic.com/engineering/building-effective-agents",
+     "beats": [
+      "sending money",
+      "deleting data",
+      "messaging",
+      "human to confirm"
+     ]
+    },
+    {
+     "id": "s23b",
+     "v": "compare",
+     "say": "The agent proposes and waits. A human presses the button, and only then does the action run.",
      "title": "APPROVE IRREVERSIBLE ACTIONS",
-     "cc": {
-      "cwd": "~/shop-api",
-      "prompt": "Clean up old test data in the database",
-      "events": [
-       {
-        "tool": "Bash",
-        "arg": "psql -c \"SELECT count(*) FROM orders_test\"",
-        "result": "12408"
-       },
-       {
-        "say": "The next command deletes data for good. Please confirm before I run it."
-       },
-       {
-        "tool": "Bash",
-        "arg": "psql -c \"DROP TABLE orders_test\"",
-        "result": "Waiting for approval: Yes / No"
-       }
+     "left": {
+      "title": "Agent",
+      "items": [
+       "Proposes the action",
+       "Waits for approval"
       ]
-     }
+     },
+     "right": {
+      "title": "Human",
+      "items": [
+       "Presses the button",
+       "Then it runs"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
+     "beats": [
+      "agent proposes",
+      "waits",
+      "presses the button",
+      "action run"
+     ]
     }
    ]
   },
   {
-   "title": "When to use an agent",
+   "title": "When to use an agent, and when not",
    "scenes": [
     {
+     "id": "s24",
      "v": "flow",
-     "say": "Here is a decision frame I suggest. Can the task be written as fixed steps? If yes, use a workflow. If not, ask: is a wrong step expensive? If it is, add human approval before letting the agent run.",
+     "say": "My decision frame: fixed steps possible? Use a workflow. If not, are errors costly? Then add human approval.",
      "title": "DECISION FRAME",
      "nodes": [
       "Fixed steps possible?",
@@ -473,43 +766,98 @@
      ],
      "caption": "Start simple, add autonomy only when needed",
      "beats": [
-      "If yes",
-      "If not",
-      "If it is"
+      "fixed steps possible",
+      "Use a workflow",
+      "errors costly",
+      "human approval"
      ],
      "src": "https://www.anthropic.com/engineering/building-effective-agents"
     },
     {
+     "id": "s24b",
+     "v": "quote",
+     "say": "Anthropic's advice: start with the simplest solution, and add autonomy only when it's needed.",
+     "tag": "START SIMPLE",
+     "text": "Start simple. Add autonomy only when needed.",
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
+     "beats": [
+      "simplest solution",
+      "only when it's needed"
+     ]
+    },
+    {
+     "id": "s25",
      "v": "points",
-     "say": "Agents suit open-ended work. Think fixing bugs across many files, research that needs several sources, or customer support with lookups. The common thread: results you can verify.",
+     "say": "Agents suit open-ended work: bug fixes across many files, research from several sources, support with lookups.",
      "title": "GOOD JOBS FOR AGENTS",
      "items": [
       "Multi-file bug fixes",
       "Multi-source research",
-      "Support with lookups",
-      "Verifiable results"
+      "Support with lookups"
      ],
      "beats": [
-      "research",
-      "customer",
-      "thread"
+      "many files",
+      "several sources",
+      "support with lookups"
      ],
      "src": "https://www.anthropic.com/engineering/building-effective-agents"
     },
     {
+     "id": "s25b",
+     "v": "stat",
+     "say": "The common thread is verification: you can check whether the agent got the result right.",
+     "value": "Verifiable",
+     "label": "Common thread of good agent jobs: results you can check",
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
+     "beats": [
+      "common thread",
+      "check whether"
+     ]
+    },
+    {
+     "id": "s26",
      "v": "quote",
-     "say": "And when should you skip them? When a single model call is enough. When one mistake costs real money. Or when you can't measure whether the result is right. Then an agent only makes things pricier and harder to predict.",
+     "say": "Skip them when one model call is enough, one mistake costs real money, or results can't be measured.",
      "tag": "WHEN NOT TO",
      "text": "One call is enough? Don't build an agent.",
      "beats": [
-      "one mistake",
-      "Or when"
+      "one model call is enough",
+      "real money",
+      "can't be measured"
      ],
      "src": "https://www.anthropic.com/engineering/building-effective-agents"
     },
     {
+     "id": "s26b",
+     "v": "compare",
+     "say": "In those cases an agent just makes things pricier and harder to predict than a single call.",
+     "title": "UNNEEDED AGENT vs ONE CALL",
+     "left": {
+      "title": "Unneeded agent",
+      "items": [
+       "Pricier",
+       "Harder to predict"
+      ]
+     },
+     "right": {
+      "title": "Single call",
+      "items": [
+       "Cheaper",
+       "Predictable"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
+     "beats": [
+      "pricier",
+      "harder to predict",
+      "single call"
+     ]
+    },
+    {
+     "id": "s27",
      "v": "terminal",
-     "say": "Want to try it in 10 minutes? Write one tiny tool, say a weather lookup. Send it with its description to a model through the API. Set a limit of 5 loops. Then print every call to watch the loop work.",
+     "say": "Try it in ten minutes: write one tiny tool, send it with a description, cap five loops, print every call.",
      "title": "TRY IT IN 10 MINUTES",
      "items": [
       "Write 1 tiny tool",
@@ -518,9 +866,10 @@
       "Print every call"
      ],
      "beats": [
-      "Send",
-      "Set",
-      "print"
+      "one tiny tool",
+      "description",
+      "five loops",
+      "print every call"
      ],
      "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
      "term": {
@@ -544,15 +893,28 @@
        }
       ]
      }
+    },
+    {
+     "id": "s27b",
+     "v": "stat",
+     "say": "In this illustration, the weather agent finished in just two of its five allowed loops.",
+     "value": "2/5 loops",
+     "label": "Illustration: the weather agent finished well under its cap",
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+     "beats": [
+      "weather agent",
+      "two of its five"
+     ]
     }
    ]
   },
   {
-   "title": "Recap",
+   "title": "From now on you cap, check and approve",
    "scenes": [
     {
+     "id": "s28",
      "v": "flow",
-     "say": "Let's recap. An agent is a model running in a loop: think, call a tool, observe. Your code is what actually executes. Each loop adds tokens, and adds risk of compounding errors.",
+     "say": "Recap: an agent is a model in a loop, your code executes, tokens grow, and errors compound.",
      "title": "RECAP IN 4 IDEAS",
      "nodes": [
       "Loop: think, act, look",
@@ -562,20 +924,69 @@
      ],
      "caption": "Autonomy has a price: cost and reliability",
      "beats": [
-      "code",
-      "tokens",
-      "risk"
+      "model in a loop",
+      "your code executes",
+      "tokens grow",
+      "errors compound"
      ],
      "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
     },
     {
-     "v": "stat",
-     "say": "Back to the opening number: 95 percent per step drops to about 60 percent after 10 steps. To fight it: keep things simple, cap the loops, check every step. Try this now: build a small agent with a 5 loop limit. Next, how prompt caching makes agents cheaper. Subscribe so you don't miss it.",
-     "value": "95% → 60%",
-     "label": "Simple first · Cap the loops · Check every step",
+     "id": "s28b",
+     "v": "points",
+     "say": "Three defenses: keep things simple, cap the loops, and check the result of every step.",
+     "title": "THREE DEFENSES",
+     "items": [
+      "Keep it simple",
+      "Cap the loops",
+      "Check every step"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
      "beats": [
-      "To fight",
-      "Try this"
+      "keep things simple",
+      "cap the loops",
+      "check the result of every step"
+     ]
+    },
+    {
+     "id": "s28c",
+     "v": "flow",
+     "say": "Try this today: build a small agent, cap it at five loops, and print every call it makes.",
+     "title": "TRY THIS TODAY",
+     "nodes": [
+      "Build a small agent",
+      "Cap at 5 loops",
+      "Print every call"
+     ],
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+     "beats": [
+      "Try this today",
+      "small agent",
+      "five loops",
+      "print every call"
+     ]
+    },
+    {
+     "id": "s28d",
+     "v": "quote",
+     "say": "Next episode: prompt caching, and how it makes agents cheaper. Subscribe so you don't miss it.",
+     "tag": "NEXT EPISODE",
+     "text": "Next: prompt caching, cheaper agents",
+     "beats": [
+      "prompt caching",
+      "Subscribe"
+     ]
+    },
+    {
+     "id": "s29",
+     "v": "stat",
+     "say": "Ninety-five percent per step becomes sixty after ten, so keep your agents short and checked.",
+     "value": "95% → 60%",
+     "label": "Recap: keep agents short, capped and checked",
+     "beats": [
+      "Ninety-five percent",
+      "sixty after ten",
+      "short and checked"
      ],
      "src": "https://www.anthropic.com/engineering/building-effective-agents"
     }
