@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T21:12:11Z",
+ "updated": "2026-12-07T21:12:45Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -404,15 +404,15 @@
    "kind": "long",
    "title": "Comment fonctionne vraiment un agent IA (et pourquoi 10 étapes, c'est fragile)",
    "stage": "draft_silent",
-   "script_sha": "ff5706afe9079053",
-   "run_id": "47311226978",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47311226978",
+   "script_sha": "3d1c6050eed99912",
+   "run_id": "47915057326",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47915057326",
    "artifact": "long-agents-fr",
-   "drafted_at": "2026-12-04T10:28:34Z",
-   "updated": "2026-12-07T13:16:33Z",
+   "drafted_at": "2026-12-07T21:12:45Z",
+   "updated": "2026-12-07T21:12:45Z",
    "qc": {
     "pre": {
-     "score": 99.9,
+     "score": 99.0,
      "pass": true,
      "critical": 0
     },
@@ -421,7 +421,7 @@
      "visual": 22.26,
      "pacing": 6.35,
      "run_id": "47915057326",
-     "updated": "2026-12-07T21:12:11Z"
+     "updated": "2026-12-07T21:12:45Z"
     }
    },
    "auto_voice": {
@@ -845,15 +845,15 @@
    "kind": "long",
    "title": "Menulis prompt yang berhasil: satu kerangka dan satu tes",
    "stage": "draft_silent",
-   "script_sha": "0caefcf11eea5f0b",
-   "run_id": "47590844734",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47590844734",
+   "script_sha": "cc0973339080fd46",
+   "run_id": "47915086342",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47915086342",
    "artifact": "long-prompt-writing-id",
-   "drafted_at": "2026-12-06T01:39:26Z",
-   "updated": "2026-12-06T01:39:26Z",
+   "drafted_at": "2026-12-07T21:12:45Z",
+   "updated": "2026-12-07T21:12:45Z",
    "qc": {
     "pre": {
-     "score": 98.7,
+     "score": 98.6,
      "pass": true,
      "critical": 0
     },
@@ -862,7 +862,7 @@
      "visual": 20.98,
      "pacing": 7.77,
      "run_id": "47915086342",
-     "updated": "2026-12-07T21:07:14Z"
+     "updated": "2026-12-07T21:12:45Z"
     }
    }
   },
@@ -2545,6 +2545,62 @@
     "updated": "2026-12-07T14:53:13Z"
    },
    "updated": "2026-12-07T14:53:13Z"
+  },
+  {
+   "id": "prompt-writing.de",
+   "slug": "prompt-writing",
+   "lang": "de",
+   "kind": "long",
+   "title": "Prompts, die funktionieren: ein Gerüst und ein Test",
+   "stage": "draft_silent",
+   "script_sha": "e95a969ce5728013",
+   "run_id": "47915024357",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47915024357",
+   "artifact": "long-prompt-writing-de",
+   "drafted_at": "2026-12-07T21:12:45Z",
+   "updated": "2026-12-07T21:12:45Z",
+   "qc": {
+    "pre": {
+     "score": 98.5,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 65.6,
+     "visual": 25.45,
+     "pacing": 7.84,
+     "run_id": "47915024357",
+     "updated": "2026-12-07T21:12:45Z"
+    }
+   }
+  },
+  {
+   "id": "prompt-writing.pt-BR",
+   "slug": "prompt-writing",
+   "lang": "pt-BR",
+   "kind": "long",
+   "title": "Prompts que funcionam: um esqueleto e um teste",
+   "stage": "draft_silent",
+   "script_sha": "59ed2d4399e0c16e",
+   "run_id": "47915116338",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47915116338",
+   "artifact": "long-prompt-writing-pt-BR",
+   "drafted_at": "2026-12-07T21:12:45Z",
+   "updated": "2026-12-07T21:12:45Z",
+   "qc": {
+    "pre": {
+     "score": 98.5,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 62.8,
+     "visual": 22.65,
+     "pacing": 7.8,
+     "run_id": "47915116338",
+     "updated": "2026-12-07T21:12:45Z"
+    }
+   }
   }
  ]
 }
