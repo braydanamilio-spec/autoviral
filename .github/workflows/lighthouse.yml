@@ -102,7 +102,7 @@ jobs:
           artifactName: lighthouse-${{ matrix.form }}-${{ matrix.shard }}
           uploadArtifacts: true
           temporaryPublicStorage: true
-      - name: CLS probe (diagnostic, never fails: which elements move, with before/after rectangles)
+      - name: CLS probe (diagnostic only, never fails - which elements move, with before/after rectangles)
         if: always() && matrix.form == 'mobile' && matrix.shard == 0
         continue-on-error: true
         timeout-minutes: 8
