@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T09:27:12Z",
+ "updated": "2026-12-07T09:28:15Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1736,7 +1736,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47727545047",
    "artifact": "long-agents-de",
    "drafted_at": "2026-12-07T01:42:31Z",
-   "updated": "2026-12-07T01:42:31Z",
+   "updated": "2026-12-07T09:28:15Z",
    "qc": {
     "pre": {
      "score": 99.0,
@@ -1750,6 +1750,23 @@
      "run_id": "47727545047",
      "updated": "2026-12-07T01:42:31Z"
     }
+   },
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 47790241980,
+    "since": "2026-12-07T09:28:15Z",
+    "sig": "42010ef0877d536e",
+    "sig_parts": {
+     "script": "5f6aaf5ab5eaf718",
+     "render": "3894b669985ebfcc",
+     "qc": "40aa2453bc81a186",
+     "visual": "2d88cc95e8ea283a"
+    },
+    "script_sha": "5f6aaf5ab5eaf718",
+    "reason": "",
+    "alert": false
    }
   },
   {
