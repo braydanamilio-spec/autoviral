@@ -9,7 +9,8 @@ drags the SEO category to 0.69. For exactly those URLs the SEO category is repla
 import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OTHER_SEO = ["document-title", "meta-description", "http-status-code", "link-text", "crawlable-anchors", "robots-txt", "image-alt", "hreflang", "canonical", "font-size", "tap-targets", "viewport", "html-has-lang", "html-lang-valid"]
+# tap-targets is gone in Lighthouse 12 (auditRan failure if asserted); the rest are the SEO category's current audits
+OTHER_SEO = ["document-title", "meta-description", "http-status-code", "link-text", "crawlable-anchors", "robots-txt", "image-alt", "hreflang", "canonical", "font-size", "viewport", "html-has-lang", "html-lang-valid"]
 
 
 def core_langs():
