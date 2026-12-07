@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T05:43:28Z",
+ "updated": "2026-12-07T08:55:42Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -808,13 +808,13 @@
    "lang": "pt-BR",
    "kind": "long",
    "title": "Prompt caching: pague menos pelo mesmo prompt (Anthropic, OpenAI, Gemini)",
-   "stage": "draft_silent",
-   "script_sha": "54be0e6e8ee13b29",
-   "run_id": "47590873361",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47590873361",
+   "stage": "final_review",
+   "script_sha": "5b97d59f720ac768",
+   "run_id": "47756684227",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47756684227",
    "artifact": "long-caching-pt-BR",
    "drafted_at": "2026-12-06T01:39:26Z",
-   "updated": "2026-12-07T05:29:49Z",
+   "updated": "2026-12-07T08:55:42Z",
    "qc": {
     "pre": {
      "score": 99.9,
@@ -827,13 +827,32 @@
      "pacing": 7.47,
      "run_id": "47751432369",
      "updated": "2026-12-07T05:23:51Z"
+    },
+    "post": {
+     "score": 92.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.883,
+      "pacing": 0.784
+     }
     }
    },
    "pipe": {
     "voiced": [
      "2026-12-07T05:29:49Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 47756684227,
     "since": "2026-12-07T05:29:49Z",
@@ -849,11 +868,15 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 98.0
+     "draft": 98.0,
+     "post": 92.7
     },
     "fails": 0,
-    "updated": "2026-12-07T05:28:24Z"
-   }
+    "updated": "2026-12-07T08:55:42Z",
+    "stored": true
+   },
+   "voiced_sha": "5b97d59f720ac768",
+   "voiced_at": "2026-12-07T08:55:42Z"
   },
   {
    "id": "context-windows.en",
