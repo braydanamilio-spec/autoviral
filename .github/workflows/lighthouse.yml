@@ -103,7 +103,7 @@ jobs:
           uploadArtifacts: true
           temporaryPublicStorage: true
       - name: CLS probe (diagnostic, never fails: which elements move, with before/after rectangles)
-        if: always() && matrix.form == 'mobile' && matrix.shard == 0 && github.event_name == 'workflow_run'
+        if: always() && matrix.form == 'mobile' && matrix.shard == 0
         continue-on-error: true
         timeout-minutes: 8
         run: |
