@@ -1909,7 +1909,7 @@ def build_article(lang, a):
         end = h2[k + 1] if k + 1 < len(h2) else len(lines)
         bl = [re.sub(r"^(?:[-*]|\d+\.)\s+", "", x) for x in lines[i + 1:end] if re.match(r"^(?:[-*]|\d+\.)\s+", x)]
         if len(bl) >= 3:
-            cands.append((i, bl, bool(re.search(r"takeaway|ghi nhớ|điểm chính|tóm lại|cần nhớ|chốt|pontos-chave|pontos chave|wichtigste|kernpunkte|à retenir|a retenir|points clés", lines[i], re.I))))
+            cands.append((i, bl, bool(re.search(r"takeaway|ghi nhớ|điểm chính|tóm lại|cần nhớ|chốt|pontos-chave|pontos chave|wichtigste|kernpunkte|à retenir|a retenir|points clés|ideas clave|ideas principales|principais pontos|punti chiave|главное|要点|まとめ|핵심|मुख्य बातें|poin penting|ประเด็นสำคัญ|สรุป|önemli|çıkarım|öne çıkan|الخلاصات|أهم النقاط", lines[i], re.I))))
     if cands:
         pick = next((c for c in cands if c[2]), cands[-1])   # known heading words first, else the last bullet section (the takeaways come last by convention)
         take_i, bullets, take_title = pick[0], pick[1], plain(lines[pick[0]][3:].strip())
