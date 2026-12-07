@@ -1,5 +1,6 @@
 name: check-links
 # Weekly + on demand: verify external links in articles/resources (needs network; never blocks deploys)
+# A push touching this file or site/check_links.py also runs it (that is how a fix gets re-checked without a token to dispatch).
 on:
   schedule: [{ cron: '0 5 * * 1' }]
   workflow_dispatch:
