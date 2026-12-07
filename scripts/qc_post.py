@@ -629,7 +629,7 @@ def glyphs_ok(word):
             if ch.isalpha() and _gm(f, ch) == nd: return False
     return True
 
-def ocr_cards(path, dur, w, S, n=24):
+def ocr_cards(path, dur, w, S, n=24, h=0):
     """OCR the card/content zone on n evenly spaced frames and compare every OCR word with the script's own words:
     exact match = ok; same letters but different diacritics/accents = glyph error; letter'letter joins of two script
     words = stray glyph. Words the script never uses are OCR noise and ignored. None if tesseract is missing."""
@@ -805,7 +805,7 @@ def evaluate(mp4, script=None, srt=None, thumb=None, words_file=None, model="sma
             bad_o = [x for x in og if x["cer"] > 0.2]; meas["ocr_checked"] = len(og)
             c.add("HUD/subtitle glyphs read back correctly (OCR CER <= 20%)", 2, 1 - len(bad_o) / max(1, len(og)), "%d/%d regions off" % (len(bad_o), len(og)))
             if bad_o: fix("visual", "OCR does not read the on-screen text (stray marks / broken diacritics, e.g. %s): fix font/glyph fallback" % [(x["t"], x["expected"][:30], x["got"][:30]) for x in bad_o][:3])
-        oc = ocr_cards(mp4, dur, w, S)
+        oc = ocr_cards(mp4, dur, w, S, h=h)
         if oc is None: c.skip("on-screen card text matches the script (OCR)", 3, "tesseract not installed" if S else "no --script")
         else:
             meas["card_ocr"] = {"ok": oc["ok"], "bad": len(oc["bad"]), "stray": len(oc["stray"]), "fidelity": round(oc["fidelity"], 3), "ocr_misread_tolerated": oc.get("misread", [])[:8]}
