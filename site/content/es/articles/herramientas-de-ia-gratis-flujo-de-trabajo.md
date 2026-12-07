@@ -6,8 +6,8 @@ date: 2026-11-25
 order: 8
 resource: free-workflow
 related: prompts, tokens, rag
-value: A limits-log template and a pay-or-rotate rule, backed by the vendors' own current limits and data-control pages.
-verified: 2026-12-02
+value: Una plantilla de registro de límites y una regla para decidir cuándo pagar o rotar de herramienta, respaldadas por las páginas oficiales de límites y controles de datos de cada proveedor.
+verified: 2026-12-06
 format: checklist
 opening: command-or-code
 ---
@@ -61,7 +61,7 @@ Esa sola línea es el hábito más útil de esta guía: un **registro de límite
 - [ ] Usa la herramienta más pequeña que resuelva la tarea.
 - [ ] Abre chats nuevos para tareas nuevas, para que no se acumule contexto viejo (mira la guía de la [ventana de contexto](@guide:context)).
 - [ ] Agrupa las preguntas en un solo mensaje bien estructurado.
-- [ ] Limita la salida: "cinco viñetas" o "menos de 150 palabras".
+- [ ] Limita la salida: «cinco viñetas» o «menos de 150 palabras».
 - [ ] Guarda una biblioteca de prompts con plantillas que ya funcionan.
 - [ ] Planifica las tareas pesadas en torno a los reinicios de cuota.
 
@@ -69,12 +69,11 @@ Esa sola línea es el hábito más útil de esta guía: un **registro de límite
 
 - [ ] Lee los ajustes de privacidad de cada herramienta gratuita. Los servicios gratuitos pueden tratar los datos de otra forma que los planes de pago o de empresa.
 - [ ] No pegues nunca contraseñas, listas de clientes, resultados financieros sin publicar ni otro material confidencial en una herramienta que no hayas evaluado.
-- [ ] Repasa los hábitos de [uso seguro de la IA](@guide:safety) para el recorrido completo por los ajustes.
-- [ ] Si dudas entre varios asistentes, haz antes la prueba de [ChatGPT, Claude y Gemini](@guide:compare).
+- [ ] Usa la [lista de verificación de privacidad](@guide:ai-privacy-checklist) para el recorrido completo por los ajustes.
 
 ## Para ir más a fondo: lo que dicen las fuentes primarias y cuándo pagar
 
-**Revisado el 2026-12-02.** Las páginas de ayuda de Google ya titulan NotebookLM como "Gemini Notebook". Su [página de límites de uso](https://support.google.com/notebooklm/answer/17670842) no da una cifra fija para el nivel gratuito "estándar", dice que la cuota se renueva cada 5 horas hasta un límite semanal y advierte de que los límites pueden cambiar. Su [página de planes](https://support.google.com/notebooklm/answer/16213268) indica 100 cuadernos por usuario y 50 fuentes por cuaderno sin plan de pago. La [página de controles de datos](https://help.openai.com/en/articles/7730893-data-controls-faq) de OpenAI dice que el ajuste "Improve the model for everyone" viene activado por defecto en cuentas personales y se puede desactivar conservando el historial. Para una comparación producto por producto mira las mejores herramientas de IA gratis.
+**Revisado el 2026-12-06.** Las páginas de ayuda de Google ya titulan NotebookLM como «Gemini Notebook». Su [página de límites de uso](https://support.google.com/notebooklm/answer/17670842) no da una cifra fija para el plan gratuito «estándar», dice que la cuota se renueva cada 5 horas hasta un límite semanal y advierte de que los límites pueden cambiar. Su [página de planes](https://support.google.com/notebooklm/answer/16213268) indica 100 cuadernos por usuario y 50 fuentes por cuaderno sin plan de pago. La [página de controles de datos](https://help.openai.com/en/articles/7730893-data-controls-faq) de OpenAI dice que el ajuste «Improve the model for everyone» viene activado por defecto en cuentas personales y se puede desactivar conservando el historial, y describe el uso compartido de datos como activado por defecto en los espacios de trabajo personales de ChatGPT Free, Plus y Pro. Para una comparación producto por producto, mira las [mejores herramientas de IA gratis](@guide:best-free-ai-tools).
 
 **Regla de decisión: cuándo pagar.** Paga solo si se cumplen las tres condiciones: el mismo límite te bloquea al menos una vez por semana, la tarea te da o te ahorra dinero y ninguna alternativa gratuita cubre esa etapa. Si no, rota herramientas por etapa. La contrapartida: rotar cuesta tiempo de copiar y pegar, y tus notas deben vivir en un archivo plano que controles.
 
@@ -85,11 +84,11 @@ Esa sola línea es el hábito más útil de esta guía: un **registro de límite
 - Mezclar material de clientes en una cuenta gratuita de consumo.
 - Publicar una cifra que produjo el asistente sin abrir su fuente.
 
-**Cuándo esto NO aplica.** Si trabajas con una cuenta de tu empresa o de tu centro educativo, las condiciones y los controles de datos de la organización sustituyen a las reglas de consumo de arriba; consulta a tu administrador. Los equipos que necesitan registros de auditoría o límites garantizados deberían mirar los planes de empresa.
+**Cuándo esto no se aplica:** Si trabajas con una cuenta de tu empresa o de tu centro educativo, las condiciones y los controles de datos de la organización sustituyen a las reglas de consumo de arriba; consulta a tu administrador. Los equipos que necesitan registros de auditoría o límites garantizados deberían mirar los planes de empresa.
 
 Descarga la lista de verificación gratuita del flujo de trabajo que aparece más abajo (@res:free-workflow) y reutilízala en cada proyecto.
 
-## Conclusiones clave
+## Ideas clave
 
 - Encadena herramientas por etapas: planificar, investigar, redactar, editar, imágenes y publicar.
 - Mantén un registro de límites rellenado con páginas oficiales y revísalo cada mes.
@@ -97,7 +96,9 @@ Descarga la lista de verificación gratuita del flujo de trabajo que aparece má
 - Paga por un cuello de botella demostrado, no por todas las herramientas.
 - Protege la privacidad e indica la ayuda de la IA cuando corresponda.
 
-### Fuentes (revisadas el 2026-12-02)
+## Fuentes
+
+**Última verificación: 2026-12-06.**
 
 - [Gemini Notebook (NotebookLM) usage limits](https://support.google.com/notebooklm/answer/17670842)
 - [Gemini Notebook (NotebookLM) plans](https://support.google.com/notebooklm/answer/16213268)

@@ -5,7 +5,7 @@ description: MCP es un estándar abierto para conectar apps de IA con herramient
 date: 2026-11-29
 order: 12
 related: agents, claude-code, rag
-value: A copy-paste minimal MCP server, a threat-to-mitigation table based on the spec's own security principles and a pre-install checklist for third-party servers.
+value: Un servidor MCP mínimo listo para copiar y pegar, una tabla de amenazas y mitigaciones basada en los principios de seguridad de la propia especificación y una lista de verificación previa a instalar servidores de terceros.
 verified: 2026-12-02
 sources: Presentación del Model Context Protocol (Anthropic, 25 nov 2024)|https://www.anthropic.com/news/model-context-protocol;;Especificación de MCP|https://modelcontextprotocol.io/specification/latest;;Crear un servidor MCP (guía oficial)|https://modelcontextprotocol.io/docs/develop/build-server;;OWASP Top 10 para aplicaciones LLM|https://genai.owasp.org/llm-top-10/
 format: explainer-deep
@@ -13,7 +13,7 @@ opening: mistake
 
 ---
 
-El error más común al empezar con MCP suele ser este: encuentras un servidor de archivos, lo apuntas a toda tu carpeta personal, desactivas los avisos de aprobación "para ahorrar clics" y le pides al asistente que "ordene un poco". Nada en el protocolo te lo impidió, porque MCP es fontanería, no un sistema de seguridad. Para evitar ese error necesitas una imagen clara de qué es MCP y dónde encaja cada pieza. Eso es lo que construye esta guía, partiendo de una analogía y terminando en los detalles del cable.
+El error más común al empezar con MCP suele ser este: encuentras un servidor de archivos, lo apuntas a toda tu carpeta personal, desactivas los avisos de aprobación «para ahorrar clics» y le pides al asistente que «ordene un poco». Nada en el protocolo te lo impidió, porque MCP es fontanería, no un sistema de seguridad. Para evitar ese error necesitas una imagen clara de qué es MCP y dónde encaja cada pieza. Eso es lo que construye esta guía, partiendo de una analogía y terminando en los detalles del cable.
 
 **MCP** significa **Model Context Protocol** (protocolo de contexto de modelos). Es un estándar abierto que Anthropic [presentó el 25 de noviembre de 2024](https://www.anthropic.com/news/model-context-protocol) para dar a las aplicaciones de IA una forma común de conectarse con herramientas y datos. Desde entonces, muchas otras empresas y proyectos de código abierto han incorporado su compatibilidad.
 
@@ -52,9 +52,9 @@ El flujo tiene cinco pasos. Configuras un servidor en tu aplicación de IA. La a
 
 | Concepto | Qué es | Quién lo controla | Ejemplo sencillo |
 | --- | --- | --- | --- |
-| **Herramientas (tools)** | Acciones que el modelo puede pedir ejecutar | El modelo propone, tú apruebas | "Crear un evento de calendario", "ejecutar una consulta a una base de datos" |
+| **Herramientas (tools)** | Acciones que el modelo puede pedir ejecutar | El modelo propone, tú apruebas | «Crear un evento de calendario», «ejecutar una consulta a una base de datos» |
 | **Recursos (resources)** | Datos que la aplicación puede leer como contexto | La aplicación o el usuario los selecciona | Un archivo, un documento, un registro de base de datos |
-| **Prompts** | Plantillas de prompt reutilizables | El usuario elige una | "Resume este informe con un formato estándar" |
+| **Prompts** | Plantillas de prompt reutilizables | El usuario elige una | «Resume este informe con un formato estándar» |
 
 Regla práctica: **las herramientas hacen cosas, los recursos aportan información y los prompts aportan puntos de partida.** Un servidor puede ofrecer una sola de las tres o todas, y no todas las aplicaciones admiten todos los conceptos, así que consulta la documentación de la que uses.
 
@@ -97,11 +97,11 @@ La **inyección de prompts** es texto que el modelo lee, en una página web, un 
 
 Antes de instalar un servidor de terceros, responde cinco preguntas: quién lo mantiene y si puedes leer el código fuente; qué permisos o ámbitos pide exactamente; si corre en local con tus derechos de usuario o en remoto con tus datos saliendo de la máquina; si puedes empezar con una cuenta desechable y acceso de solo lectura; y si sabes cómo quitarlo y revocar su token. Después empieza poco a poco: un caso de uso de bajo riesgo, como una carpeta de notas no sensibles, acceso de solo lectura, aprobación manual activada, datos de prueba inofensivos, y amplía paso a paso.
 
-**Cuándo este consejo NO aplica:** si solo usas los conectores integrados de una aplicación alojada con una política gestionada por un administrador, buena parte de esto ya está resuelto, aunque la idea de mínimo privilegio sigue valiendo. Y para una tarea puntual, un script normal o una llamada a una API pueden ser más simples que MCP.
+**Cuándo esto no se aplica:** si solo usas los conectores integrados de una aplicación alojada con una política gestionada por un administrador, buena parte de esto ya está resuelto, aunque la idea de mínimo privilegio sigue valiendo. Y para una tarea puntual, un script normal o una llamada a una API pueden ser más simples que MCP.
 
 ¿Piensas darle herramientas a un asistente? Descarga nuestra [lista gratuita de diseño de agentes](@res:agents) y repasa objetivo, herramientas, límites y puntos de revisión antes de conectar nada.
 
-## Conclusiones clave
+## Ideas clave
 
 - MCP es un estándar abierto, presentado por Anthropic en noviembre de 2024, para conectar aplicaciones de IA (clientes) con herramientas y datos (servidores).
 - Sustituye muchas integraciones a medida por una forma común de conectar.
@@ -109,7 +109,9 @@ Antes de instalar un servidor de terceros, responde cinco preguntas: quién lo m
 - Los servidores locales corren en tu máquina; los remotos, en línea. Ninguno es seguro por sí mismo.
 - Aplica mínimo privilegio, confía solo en servidores de confianza, vigila la inyección de prompts y mantén las aprobaciones activadas.
 
-**Fuentes (revisadas el 2026-12-02)**
+## Fuentes
+
+**Última verificación: 2026-12-02.**
 
 - [Introducing the Model Context Protocol, Anthropic, 25 Nov 2024](https://www.anthropic.com/news/model-context-protocol)
 - [MCP specification](https://modelcontextprotocol.io/specification/latest)

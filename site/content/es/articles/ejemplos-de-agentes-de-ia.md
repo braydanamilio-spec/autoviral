@@ -47,7 +47,7 @@ Pon las cuatro ideas una junto a otra y el patrón se ve enseguida.
 | Revisor de enlaces | Tus borradores | Tiempo perdido | Bien, mantenlo de solo lectura |
 | Respuesta automática a clientes | Mensajes externos | Confianza perdida, datos filtrados | Descártalo, solo borradores |
 
-Todos los agentes que aprueban tienen las mismas cuatro partes: un objetivo en una frase sencilla, una lista corta de herramientas, límites sobre lo que pueden tocar y un punto de control humano antes de cualquier cosa irreversible. Además, las tres ideas seguras leen tu propio material y escriben en un sitio que mirarás antes que nadie.
+Todos los agentes que superan el análisis tienen las mismas cuatro partes: un objetivo en una frase sencilla, una lista corta de herramientas, límites sobre lo que pueden tocar y un punto de control humano antes de cualquier cosa irreversible. Además, las tres ideas seguras leen tu propio material y escriben en un sitio que mirarás antes que nadie.
 
 ## Análisis 2: cómo se construye cada agente seguro
 
@@ -55,7 +55,7 @@ Todos los agentes que aprueban tienen las mismas cuatro partes: un objetivo en u
 
 **De notas a tareas.** Convierte una transcripción en acciones, con responsable y fecha límite solo cuando realmente se dijeron. Es un buen primer agente porque la entrada es texto que ya tienes y la salida es fácil de contrastar con la fuente. Haz que cite la frase de la que salió cada tarea, que marque como «no indicado» al responsable que no se mencionó, y al principio pega tú las tareas a tus compañeros. Para transcripciones largas, la guía de la [ventana de contexto](@guide:context) explica cuándo dividir la entrada.
 
-**Revisor de enlaces y archivos.** Abre una carpeta de borradores, encuentra cada enlace, prueba si responde e informa de los rotos. Herramientas como [Claude Code](@guide:claude-code) están hechas para este bucle de leer, ejecutar e informar, y la [descripción general oficial de Claude Code](https://code.claude.com/docs/en/overview) explica cómo trabaja con archivos y comandos en tu equipo. Este enseña la principal idea de seguridad: empieza en solo lectura. Que primero informe, después proponga cambios, y revisa un *diff* antes de aceptar nada.
+**Revisor de enlaces y archivos.** Abre una carpeta de borradores, encuentra cada enlace, prueba si responde e informa de los rotos. Herramientas como [Claude Code](@guide:claude-code) están hechas para este bucle de leer, ejecutar e informar, y la [descripción general oficial de Claude Code](https://code.claude.com/docs/en/overview) explica cómo trabaja con archivos y comandos en tu equipo. Este ejemplo enseña la idea de seguridad principal: empieza en solo lectura. Haz que primero informe y después proponga cambios, y revisa el *diff* antes de aceptar nada.
 
 ## Análisis 3: por qué falla la cuarta idea
 
@@ -74,10 +74,10 @@ La mayoría de las tareas no necesitan un agente que actúe a sus anchas. Usa es
 | Si los pasos son... | Construye un... | Por qué |
 | --- | --- | --- |
 | Siempre en el mismo orden (leer archivo, extraer, escribir fila) | Flujo fijo con una sola llamada al modelo dentro | Más barato, repetible, fácil de depurar |
-| Mismo objetivo, pero el camino depende de lo que encuentre | Agente con una lista corta de herramientas y un tope de pasos | La flexibilidad compensa el costo y la variabilidad extra |
+| Mismo objetivo, pero el camino depende de lo que encuentre | Agente con una lista corta de herramientas y un tope de pasos | La flexibilidad compensa el coste y la variabilidad extra |
 | Toca dinero, clientes o borrados | Flujo o agente que solo redacta, más un paso de aprobación | Una acción equivocada no se puede deshacer |
 
-Este es un contrato reutilizable para el clasificador de recibos. Pégalo como prompt de sistema y cambia las partes entre corchetes angulares.
+Este es un contrato reutilizable para el clasificador de recibos. Pégalo como prompt del sistema y cambia las partes entre corchetes angulares.
 
 ```text
 Objetivo: lee cada recibo de <CARPETA> y genera una fila CSV.
@@ -91,12 +91,12 @@ Reglas:
 
 Errores que aparecen una y otra vez:
 
-- **Sin tope de pasos.** Un agente que da vueltas sobre una herramienta que falla puede gastar tiempo y uso de pago. Fija un número máximo de pasos.
+- **Sin tope de pasos.** Un agente que da vueltas sobre una herramienta que falla puede gastar tiempo y consumo de pago. Fija un número máximo de pasos.
 - **Herramientas amplias «por si acaso».** Cada herramienta de más es superficie de ataque de más.
 - **Fiarse de la línea de resumen.** «Todo listo» es una afirmación, no una prueba. Revisa filas al azar contra los originales.
 - **Texto no fiable junto a herramientas potentes.** Correos, páginas web y documentos compartidos pueden contener instrucciones dirigidas al modelo. Nunca pongas contenido que no controlas en el mismo agente que una herramienta de enviar, borrar o pagar.
 
-**Cuándo este consejo NO se aplica.** Si una tarea es puramente determinista, como renombrar archivos con un patrón fijo, un script normal es más seguro que cualquier agente. Y en entornos regulados, como nóminas o historiales médicos, la política de tu organización está por encima de cualquier consejo de esta página.
+**Cuándo esto no se aplica:** Si una tarea es puramente determinista, como renombrar archivos con un patrón fijo, un script normal es más seguro que cualquier agente. Y en entornos regulados, como nóminas o historiales médicos, la política de tu organización está por encima de cualquier consejo de esta página.
 
 ## Dar herramientas a un agente
 

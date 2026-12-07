@@ -15,7 +15,7 @@ sources: Microsoft Support: Get started with Copilot in Excel|https://support.mi
 related: prompts, hallucination, best-free-ai-tools, ai-for-research-papers
 level: Principiante
 verified: 2026-12-02
-value: Un manual de fallos de fórmulas (la trampa del #VALUE! al multiplicar "" por un número, números guardados como texto, espacios finales, disponibilidad según la versión) con fórmulas de comprobación para copiar y pegar que demuestran si una fórmula escrita por IA es correcta.
+value: Un manual de fallos de fórmulas (la trampa del #VALUE! al multiplicar `""` por un número, números guardados como texto, espacios finales, disponibilidad según la versión) con fórmulas de comprobación para copiar y pegar que demuestran si una fórmula escrita por IA es correcta.
 format: troubleshooting
 opening: myth
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
@@ -36,7 +36,7 @@ Por eso esta página está organizada como llegan los problemas de verdad: por s
 
 ## Empieza aquí: qué darle al asistente
 
-Un modelo no puede ver tu libro salvo que se lo muestres, así que adivina columnas, rangos y tipos de datos. Dale esto, con valores ficticios en lugar de los reales:
+Un modelo no ve tu libro salvo que se lo muestres, así que adivina columnas, rangos y tipos de datos. Dale esto, con valores ficticios en lugar de los reales:
 
 ```text
 Uso Excel para Microsoft 365 en Windows. Columna A: códigos de producto (texto). Columna B: cantidades
@@ -57,7 +57,7 @@ La última frase es la que más importa: obliga al asistente a decir cómo es un
 3. Un espacio suelto o un espacio de no separación dentro de una celda numérica.
 4. Usar un rango donde se espera un único valor.
 
-**Confirma.** Haz clic en una celda que falle y usa Fórmulas > Evaluar fórmula (Formulas > Evaluate Formula), que Microsoft describe en [Evaluate a nested formula one step at a time](https://support.microsoft.com/en-us/excel/evaluate-a-nested-formula-one-step-at-a-time). Avanza paso a paso hasta la primera parte que se convierta en error o en texto. Para contar los números guardados como texto (ajusta el rango):
+**Cómo confirmarlo:** Haz clic en una celda que falle y usa Fórmulas > Evaluar fórmula (Formulas > Evaluate Formula), que Microsoft describe en [Evaluate a nested formula one step at a time](https://support.microsoft.com/en-us/excel/evaluate-a-nested-formula-one-step-at-a-time). Avanza paso a paso hasta la primera parte que se convierta en error o en texto. Para contar los números guardados como texto (ajusta el rango):
 
 ```excel
 =SUMPRODUCT(NOT(ISNUMBER(B2:B100))*(B2:B100<>""))
@@ -65,7 +65,7 @@ La última frase es la que más importa: obliga al asistente a decir cómo es un
 
 Cualquier resultado mayor que 0 significa que algunas entradas son texto.
 
-**Solución.** Para la causa 1, devuelve 0 en lugar de `""` y oculta los ceros con un formato de número, o protege la fórmula que consume el valor: `=IF(C2="", "", C2*D2)`. Para las causas 2 y 3, convierte en una columna auxiliar y apunta la fórmula a ella.
+**Solución:** Para la causa 1, devuelve 0 en lugar de `""` y oculta los ceros con un formato de número, o protege la fórmula que consume el valor: `=IF(C2="", "", C2*D2)`. Para las causas 2 y 3, convierte en una columna auxiliar y apunta la fórmula a ella.
 
 ## Síntoma 2: el total está mal, o solo la fila 2 parece correcta
 
@@ -73,14 +73,14 @@ No aparece ningún error, y por eso este es el peligroso.
 
 **Causas probables**
 
-1. Nombres con espacios al final: SUMIFS no hace coincidir "Acme " con "Acme".
+1. Nombres con espacios al final: SUMIFS no hace coincidir «Acme » con «Acme».
 2. Un rango que no llega a las filas nuevas, o referencias a columnas enteras mezcladas con referencias fijas.
 3. Redondeo aplicado demasiado pronto, de modo que se acumulan pequeñas diferencias.
 4. Duplicados contados dos veces, o celdas vacías tratadas como cero cuando deberían omitirse.
 
-**Confirma.** Filtra un cliente y suma los importes a mano. Después prueba las filas límite: una vacía, una duplicada, una negativa, un valor de texto, un cliente sin pedidos (¿muestra 0 en lugar de un error?).
+**Cómo confirmarlo:** Filtra un cliente y suma los importes a mano. Después prueba las filas límite: una vacía, una duplicada, una negativa, un valor de texto, un cliente sin pedidos (¿muestra 0 en lugar de un error?).
 
-**Solución.** Limpia los nombres en una columna auxiliar con `=TRIM(A2)`, usa una tabla para que las filas nuevas se incluyan solas y redondea una sola vez al final. Pide al asistente «una versión que un principiante pueda mantener» en lugar de una fórmula ingeniosa de una sola línea.
+**Solución:** Limpia los nombres en una columna auxiliar con `=TRIM(A2)`, usa una tabla para que las filas nuevas se incluyan solas y redondea una sola vez al final. Pide al asistente «una versión que un principiante pueda mantener» en lugar de una fórmula ingeniosa de una sola línea.
 
 ## Síntoma 3: #N/A, #NAME?, o la fórmula es rechazada
 
@@ -91,13 +91,13 @@ No aparece ningún error, y por eso este es el peligroso.
 3. **#N/A** en una búsqueda de coincidencia exacta que no encuentra la clave: otra vez espacios finales, o números en un lado y texto en el otro.
 4. Argumentos en orden cambiado, algo que los modelos a veces producen.
 
-**Confirma.** Dile al asistente tu versión y configuración regional, y pide una alternativa con INDEX/MATCH si el problema es XLOOKUP. Comprueba la clave de búsqueda con `=ISNUMBER(A2)` en ambos lados.
+**Cómo confirmarlo:** Dile al asistente tu versión y configuración regional, y pide una alternativa con INDEX/MATCH si el problema es XLOOKUP. Comprueba la clave de búsqueda con `=ISNUMBER(A2)` en ambos lados.
 
-**Solución.** Usa la función compatible, cambia las comas por punto y coma si tu configuración regional lo exige y limpia las columnas clave.
+**Solución:** Usa la función compatible, cambia las comas por punto y coma si tu configuración regional lo exige y limpia las columnas clave.
 
 ## Demuestra la solución: celdas de control que no se fían del autor
 
-La haya escrito quien la haya escrito, añade un segundo método independiente. Si la columna F contiene totales por cliente calculados con SUMIFS a partir de una hoja Orders:
+Sea quien sea el autor de la fórmula, añade un segundo método independiente. Si la columna F contiene totales por cliente calculados con SUMIFS a partir de una hoja Orders:
 
 ```excel
 =IF(ROUND(SUM(Orders!C:C)-SUM(F2:F50),2)=0, "OK", "MISMATCH")
@@ -117,11 +117,11 @@ Pregunta al asistente qué enfoque encaja antes de que escriba una fórmula de 4
 
 Trampas relacionadas: funciones volátiles que ralentizan los archivos grandes, y «arreglos» de la IA que cambian en silencio un rango o un redondeo. El mismo hábito de verificar antes de confiar se aplica a los datos de investigación, como en [IA para leer artículos científicos](@guide:ai-for-research-papers). Las respuestas erróneas dichas con seguridad son el patrón descrito en [alucinaciones de IA](@guide:hallucination), y es fácil encontrar un asistente gratuito en nuestra lista de las [mejores herramientas de IA gratis](@guide:best-free-ai-tools).
 
-**Cuándo esto NO se aplica.** Si la hoja de cálculo alimenta informes financieros, auditorías o cifras reguladas, primero va el proceso de revisión y control de cambios de tu organización, y las sugerencias de la IA son solo borradores. Para una lista personal de un solo uso, tanta comprobación es más de lo que necesitas.
+**Cuándo esto no se aplica:** Si la hoja de cálculo alimenta informes financieros, auditorías o cifras reguladas, primero va el proceso de revisión y control de cambios de tu organización, y las sugerencias de la IA son solo borradores. Para una lista personal de un solo uso, tanta comprobación es más de lo que necesitas.
 
 ## El siguiente paso
 
-Imprime o guarda nuestra [lista gratuita de verificación de datos de IA](@res:hallucination) y tenla junto a la hoja en la que trabajas. Las preguntas son las mismas que mantienen honestas las fórmulas hechas con ayuda de la IA: de dónde salió esto, puedo confirmarlo con un segundo método y qué pasa en los casos límite. Combínala con la guía de ingeniería de prompts para tener una rutina que puedas reutilizar en cada hoja.
+Imprime o guarda nuestra [lista gratuita de verificación de datos de IA](@res:hallucination) y tenla junto a la hoja en la que trabajas. Las preguntas son las mismas que mantienen honestas las fórmulas hechas con ayuda de la IA: de dónde salió esto, puedo confirmarlo con un segundo método y qué pasa en los casos límite. Combínala con nuestra guía de ingeniería de prompts para tener una rutina que puedas reutilizar en cada hoja.
 
 → [¿Qué es un LLM?](@guide:llm-explained) · [Cómo escribir prompts](@guide:prompts)
 

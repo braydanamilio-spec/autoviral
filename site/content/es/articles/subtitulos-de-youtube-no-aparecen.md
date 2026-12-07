@@ -1,6 +1,6 @@
 ---
 id: youtube-subtitles-fix
-title: Los subtítulos no aparecen en YouTube: soluciones con sentido
+title: Los subtítulos no aparecen en YouTube: qué revisar y cómo arreglarlo
 seo_title: ¿No aparecen los subtítulos en YouTube? Solución
 description: ¿No se ven los subtítulos en YouTube? Revisa el botón CC, el idioma y los ajustes, o arregla subtítulos ausentes o sin publicar en tus vídeos.
 order: 245
@@ -40,7 +40,7 @@ Los nombres de menús y botones que aparecen en inglés pueden mostrarse traduci
 
 La [ayuda sobre ajustes de subtítulos](https://support.google.com/youtube/answer/100078) de YouTube dice que el botón aparece cuando hay subtítulos disponibles. Su [página sobre televisores y consolas](https://support.google.com/youtube/answer/15921047) añade que puede que el autor no haya proporcionado subtítulos y que YouTube no los haya generado automáticamente.
 
-Prueba otro vídeo que sepas que tiene subtítulos. Si allí aparece el botón, tu reproductor está bien y el problema es el primer vídeo. Puedes pedir al autor que añada subtítulos. Esperar solo puede servir si el vídeo se subió hace muy poco.
+Prueba otro vídeo que sepas que tiene subtítulos. Si allí aparece el botón, tu reproductor está bien y el problema es el primer vídeo. Puedes pedir al autor que añada subtítulos. Esperar solo sirve si el vídeo se subió hace muy poco.
 
 ## Soluciones en un ordenador
 
@@ -51,7 +51,7 @@ Prueba otro vídeo que sepas que tiene subtítulos. Si allí aparece el botón, 
 5. Prueba una ventana privada, que a menudo se ejecuta sin extensiones. Si allí aparecen los subtítulos, desactiva las extensiones una a una.
 6. Prueba otro navegador o actualiza el actual.
 
-Los pasos 4 a 6 son resolución de problemas general, no una solución oficial de YouTube.
+Los pasos 4 a 6 son consejos generales para resolver problemas, no una solución oficial de YouTube.
 
 ## Soluciones en un móvil o una tableta
 
@@ -120,14 +120,14 @@ Si fallan muchos vídeos en varios dispositivos, busca un problema conocido en l
 
 Los espectadores deben enviar el enlace del vídeo, el dispositivo, la aplicación o el navegador y si aparece el botón CC. Los autores deben responder con los idiomas publicados. Así se ahorran varias rondas de suposiciones.
 
-Los creadores que quieran incorporar los subtítulos a su rutina pueden leer [IA para creadores de YouTube](@guide:ai-for-youtube-creators) y tener nuestra [lista de verificación del flujo de IA gratis](@res:free-workflow) junto a los pasos de subida. Si usas una herramienta de IA para corregir subtítulos, revisa tú los nombres y los números, por el riesgo de [texto inventado](@guide:hallucination).
+Los creadores que quieran incorporar los subtítulos a su rutina pueden leer [IA para creadores de YouTube](@guide:ai-for-youtube-creators) y tener nuestra [lista de verificación del flujo de trabajo de IA gratuito](@res:free-workflow) junto a los pasos de subida. Si usas una herramienta de IA para corregir subtítulos, revisa tú los nombres y los números, por el riesgo de [texto inventado](@guide:hallucination).
 
 ## Ideas clave
 
 - El botón CC te dice si hay subtítulos disponibles.
 - Revisa el idioma, el estilo y el ajuste predeterminado antes de reinstalar nada.
 - Los subtítulos automáticos pueden retrasarse o no aparecer nunca.
-- Los autores deberían publicar una pista revisada.
+- Si el vídeo es tuyo, publica una pista revisada.
 
 ## Preguntas frecuentes
 

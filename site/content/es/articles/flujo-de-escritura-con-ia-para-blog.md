@@ -21,7 +21,7 @@ opening: mistake
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-El error más común en una entrada de blog hecha con ayuda de la IA es también el más rápido de cometer: pedir "una entrada de blog sobre X", pegar el resultado bajo un título nuevo y publicar. Nada en esa secuencia comprueba un solo número, nombre o enlace. Cuando alguno está mal, un lector lo encuentra antes que tú, y el daño cae sobre lo único de lo que vive un blog: la confianza.
+El error más común en una entrada de blog hecha con ayuda de la IA es también el más rápido de cometer: pedir «una entrada de blog sobre X», pegar el resultado bajo un título nuevo y publicar. Nada en esa secuencia comprueba un solo número, nombre o enlace. Cuando alguno está mal, un lector lo encuentra antes que tú, y el daño cae sobre lo único de lo que vive un blog: la confianza.
 
 Esta guía está organizada en torno a los errores que se cometen habitualmente en un **flujo de escritura con IA para un blog**, en el orden en que ocurren. Cada uno tiene las mismas tres partes: qué pasa, por qué pasa y cómo arreglarlo. Junta las soluciones y obtienes un proceso de cinco pasos (brief, esquema, borrador, verificación, edición y publicación) en el que la IA redacta y tú respondes de cada afirmación. Es más lento que pulsar un botón y más rápido que escribirlo todo solo.
 
@@ -39,7 +39,7 @@ Un modelo de lenguaje es bueno en estructura, redacción y velocidad. Es más d�
 
 ### Error 2: dejar que el modelo aporte los datos
 
-**Qué pasa:** en el borrador aparecen estadísticas, citas y frases del tipo "los estudios muestran" sin un origen que nadie pueda nombrar.
+**Qué pasa:** en el borrador aparecen estadísticas, citas y frases del tipo «los estudios muestran» sin un origen que nadie pueda nombrar.
 
 **Por qué:** el modelo genera texto verosímil, no texto recuperado. Un número que suena bien le cuesta lo mismo producirlo que uno correcto.
 
@@ -79,13 +79,13 @@ La marca `[VERIFICAR]` convierte los huecos del propio modelo en una lista de ta
 
 ## Errores en la fase de verificación
 
-### Error 6: confundir "suena bien" con "está bien"
+### Error 6: confundir «suena bien» con «está bien»
 
 **Qué pasa:** se publica una fecha equivocada, un nombre mal escrito o una cita inventada.
 
 **Por qué:** un texto fluido parece autorizado. Nuestro cerebro lee por encima buscando el tono, no las pruebas.
 
-**Solución:** repasa el borrador con un marcador. Los números y las fechas deben encontrarse en una fuente o borrarse. En nombres y cargos se confirman la grafía y el puesto. Las citas se quedan solo si puedes rastrearlas. Las funciones y los precios de los productos cambian, así que consulta la página oficial vigente o escribe "consulta la página de precios actual". Los consejos de salud, legales, de dinero y de seguridad merecen un cuidado extra, a veces un revisor experto.
+**Solución:** repasa el borrador con un marcador. Los números y las fechas deben encontrarse en una fuente o borrarse. En nombres y cargos se confirman la grafía y el puesto. Las citas se quedan solo si puedes rastrearlas. Las funciones y los precios de los productos cambian, así que consulta la página oficial vigente o escribe «consulta la página de precios actual». Los consejos de salud, legales, de dinero y de seguridad merecen un cuidado extra, a veces un revisor experto.
 
 ### Error 7: publicar enlaces que nunca abriste
 
@@ -128,7 +128,7 @@ Copia esto en una nota y rellena una fila por cada afirmación comprobable:
 1 | [p. ej. "El compost frío necesita..."] | número | [URL]                        | [pega la línea]          | ok / corregir / cortar
 ```
 
-Una afirmación sin fuente abierta se corta o se reescribe como experiencia tuya. "Estado ok" significa que viste el número en la fuente, no que la IA dijo que estaba allí.
+Una afirmación sin fuente abierta se corta o se reescribe como experiencia tuya. «Estado ok» significa que viste el número en la fuente, no que la IA dijo que estaba allí.
 
 ### Una revisión rápida de enlaces
 
@@ -154,9 +154,7 @@ Un 200 solo demuestra que la página existe. Aun así tienes que abrirla. Un 404
 
 Otros dos modos de fallo: la **desactualización con aplomo**, en la que funciones y precios de productos se describen tal como estaban en el periodo de entrenamiento del modelo, y la **paja de consenso**, que es correcta pero idéntica a todos los demás artículos.
 
-### Cuándo NO aplica
-
-Para notas personales, borradores internos o una publicación corta en redes, el registro completo es excesivo. Comprueba nombres y números y sigue. Para consejos médicos, legales o financieros, ningún flujo de trabajo sustituye la revisión de una persona cualificada.
+**Cuándo esto no se aplica:** Para notas personales, borradores internos o una publicación corta en redes, el registro completo es excesivo. Comprueba nombres y números y sigue. Para consejos médicos, legales o financieros, ningún flujo de trabajo sustituye la revisión de una persona cualificada.
 
 ## Construye tu propio proceso
 

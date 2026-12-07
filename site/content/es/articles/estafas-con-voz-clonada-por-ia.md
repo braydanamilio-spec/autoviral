@@ -38,12 +38,12 @@ La policía vietnamita da consejos parecidos. Una [noticia sobre un aviso polici
 
 Hazlo una vez con tu familia, en persona si es posible.
 
-1. **Acuerden una palabra clave.** El FBI recomienda una palabra o frase secreta para verificar la identidad. Elige algo que no se vea en tus publicaciones: ni el nombre de una mascota ni un cumpleaños.
-2. **Guarden los números reales.** Que todos tengan guardados los números de los demás, más un contacto de respaldo por persona, como un compañero de piso o un profesor.
-3. **Acuerden la regla de devolver la llamada.** Cualquiera puede colgar y volver a llamar. Nadie se va a ofender.
-4. **Fijen una regla de dos personas para pagos grandes.** Antes de enviar, un segundo miembro de la familia escucha la historia.
-5. **Reduzcan lo que pueden recopilar los desconocidos.** Hagan privadas las cuentas donde se pueda y limiten los seguidores a gente que conozcan.
-6. **Protejan las propias cuentas.** Usen una contraseña única y verificación en dos pasos. Una cuenta secuestrada hace mucho más convincente un mensaje falso.
+1. **Acuerda una palabra clave.** El FBI recomienda una palabra o frase secreta para verificar la identidad. Elige algo que no se vea en tus publicaciones: ni el nombre de una mascota ni un cumpleaños.
+2. **Guarda los números reales.** Que todos tengan guardados los números de los demás, más un contacto de respaldo por persona, como un compañero de piso o un profesor.
+3. **Acuerda la regla de devolver la llamada.** Cualquiera puede colgar y volver a llamar. Nadie se va a ofender.
+4. **Fija una regla de dos personas para pagos grandes.** Antes de enviar, un segundo miembro de la familia escucha la historia.
+5. **Reduce lo que pueden recopilar los desconocidos.** Haz privadas las cuentas donde se pueda y limita los seguidores a gente que conozcas.
+6. **Protege tus cuentas.** Usa una contraseña única y verificación en dos pasos. Una cuenta secuestrada hace mucho más convincente un mensaje falso.
 
 Para la parte de las cuentas, la [lista de ajustes de privacidad en IA](@guide:ai-privacy-checklist) te ayuda a revisar qué compartes con los servicios de IA.
 
@@ -94,9 +94,9 @@ Desconfía de quien después se ofrezca a recuperar tu dinero a cambio de una co
 
 ## Que se quede grabado: un ensayo corto
 
-Una regla comentada una sola vez se olvida fácilmente bajo estrés. Prueben un simulacro de dos minutos: una persona dice «Estoy en apuros, envíame dinero» y la otra practica decir «Te devuelvo la llamada» y colgar. Avisen a todos de antemano de que es una práctica, y nunca usen una voz clonada ni una llamada sorpresa para poner a prueba a un familiar.
+Una regla comentada una sola vez se olvida fácilmente bajo estrés. Prueba un simulacro de dos minutos con tu familia: una persona dice «Estoy en apuros, envíame dinero» y la otra practica decir «Te devuelvo la llamada» y colgar. Avisa a todos de antemano de que es una práctica, y nunca uses una voz clonada ni una llamada sorpresa para poner a prueba a un familiar.
 
-Escriban el plan en papel y pónganlo junto al teléfono:
+Escribe el plan en papel y ponlo junto al teléfono:
 
 ```text
 1. Cuelga.
@@ -106,9 +106,9 @@ Escriban el plan en papel y pónganlo junto al teléfono:
 5. Nunca leas en voz alta un código de un solo uso.
 ```
 
-Revísenlo cuando alguien cambie de número, o después de que la palabra clave se haya usado u otros la hayan oído.
+Revísalo cuando alguien cambie de número, o después de que la palabra clave se haya usado u otros la hayan oído.
 
-## Más a fondo: por qué detectar es el objetivo equivocado
+## Para ir más a fondo: por qué detectar es el objetivo equivocado
 
 Intentar oír tonos robóticos te pide ganar un concurso técnico mientras estás asustado. Verificar por un canal separado no depende de lo buena que sea la imitación. El estafador puede controlar la llamada que recibiste; le resulta mucho más difícil controlar además la llamada que tú haces a un número guardado mucho antes.
 
@@ -128,7 +128,7 @@ Llamar al número guardado lleva poco tiempo. Si no consigues hablar con tu fami
 
 ### ¿Y si olvidamos la palabra clave?
 
-Haz igualmente las preguntas de verificación al devolver la llamada y mete a un segundo familiar. Olvidar la palabra es motivo para verificar más, no para pagar.
+Haz igualmente las preguntas de verificación al devolver la llamada y incluye a un segundo familiar. Olvidar la palabra es motivo para verificar más, no para pagar.
 
 ### ¿Debería dejar de publicar vídeos del todo?
 

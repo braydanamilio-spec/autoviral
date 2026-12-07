@@ -42,7 +42,7 @@ El resto explica cada línea.
 
 Las condiciones de un generador son un contrato. Dos servicios muestran lo distinto que puede redactarse.
 
-Las [condiciones de Suno](https://suno.com/terms) vinculan los derechos al plan. Los usuarios del nivel gratuito aceptan usar los resultados solo con fines personales y no comerciales. A los suscriptores de pago, Suno les cede los derechos que tenga sobre el resultado, y el uso comercial se limita a lo obtenido mediante una descarga permitida. Los remixes hechos con sus funciones de remix se limitan a un uso personal y no comercial, incluso para suscriptores. Las mismas condiciones dicen que Suno no garantiza que vaya a existir derecho de autor sobre el resultado ni que usarlo no infrinja derechos de otros.
+Las [condiciones de Suno](https://suno.com/terms) vinculan los derechos al plan. Los usuarios del plan gratuito aceptan usar los resultados solo con fines personales y no comerciales. A los suscriptores de pago, Suno les cede los derechos que tenga sobre el resultado, y el uso comercial se limita a lo obtenido mediante una descarga permitida. Los remixes hechos con sus funciones de remix se limitan a un uso personal y no comercial, incluso para suscriptores. Las mismas condiciones dicen que Suno no garantiza que vaya a existir derecho de autor sobre el resultado ni que usarlo no infrinja derechos de otros.
 
 Las [condiciones de música de ElevenLabs](https://elevenlabs.io/music-terms) dicen que, entre tú y la empresa, conservas los derechos que tengas sobre lo que aportas y lo que obtienes. Lo que puedes hacer con el resultado lo fija además una tabla según tu plan, que enumera exclusiones e indica dónde se permite publicar en servicios de streaming. Las condiciones también te hacen responsable de revisar el resultado en cuanto a autorizaciones antes de publicarlo.
 
@@ -57,7 +57,7 @@ Son dos ejemplos, no una clasificación. Uses la herramienta que uses, busca la 
 | ¿Qué pasa si cancelo? | Los derechos sobre pistas antiguas pueden continuar o no |
 | ¿Quién responde si alguien reclama? | A menudo eres tú |
 
-Palabras como «libre de regalías» o «es tuya» en un anuncio no son el contrato. Lee el contrato. Si buscas una vía de banda sonora más barata para un vídeo, compárala con las opciones de [herramientas de IA para video gratis](@guide:free-ai-video-tools).
+Palabras como «libre de regalías» o «es tuya» en un anuncio no son el contrato. Lee el contrato. Si buscas una vía de banda sonora más barata para un vídeo, compárala con las opciones de [herramientas de IA para vídeo gratis](@guide:free-ai-video-tools).
 
 ## Pregunta 2: ¿puede la canción estar protegida por derechos de autor?
 

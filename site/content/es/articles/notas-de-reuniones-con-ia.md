@@ -13,7 +13,7 @@ glance: Resultado=Decisiones, responsables, plazos|Paso clave=Pedir consentimien
 anchors: notas de reuniones con IA|tomar notas con IA|resumen de reuniones|resumen de reunión con IA|actas automáticas
 sources: Ayuda de Google Meet: tomar notas con Gemini|https://support.google.com/meet/answer/14754931;;Guía de ingeniería de prompts de OpenAI|https://developers.openai.com/api/docs/guides/prompt-engineering;;Buenas prácticas de prompts de Anthropic|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 related: safety, prompts, prompt-templates-for-work, best-free-ai-tools, ai-tools-for-students
-level: Beginner
+level: Principiante
 value: Una plantilla JSON que exige una cita de evidencia por cada decisión y tarea, para poder verificar los resúmenes y enviarlos a herramientas de tareas.
 format: teardown
 opening: mistake
@@ -21,7 +21,7 @@ verified: 2026-12-02
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-El error más común con las **notas de reuniones con IA** es también el más fácil de cometer: pegar la transcripción, escribir «resume esto» y reenviar el resultado sin leerlo. El resumen suena seguro, así que nadie lo comprueba, y un «quizá deberíamos mirarlo» se convierte sin ruido en «acordado». Esta guía desmonta un ejemplo realista línea por línea para mostrar qué falla y cómo lo corrige un prompt mejor.
+El error más común con las **notas de reuniones con IA** es también el más fácil de cometer: pegar la transcripción, escribir «resume esto» y reenviar el resultado sin leerlo. El resumen suena seguro, así que nadie lo comprueba, y un «quizá deberíamos mirarlo» se convierte sin que nadie lo note en «acordado». Esta guía desmonta un ejemplo realista línea por línea para mostrar qué falla y cómo lo corrige un prompt mejor.
 
 Todo lo que abajo lleva la etiqueta «ejemplo» lo hemos construido nosotros para enseñar. No es la salida de una ejecución real, y las herramientas reales lo redactarán de otra forma.
 
@@ -106,7 +106,7 @@ El desmontaje muestra por qué la calidad del prompt es solo la mitad. La otra m
 3. **Después:** pasa la plantilla, compara la salida con tus notas, confirma con la persona lo que no esté claro y envíalo en un día.
 4. **Cada semana:** borra las transcripciones que ya no necesites, según tu política de conservación.
 
-## Ir más a fondo: herramientas, límites y fallos
+## Para ir más a fondo: herramientas, límites y fallos
 
 Al comparar herramientas, prueba con una grabación real en lugar de una lista de funciones. Pregúntate si avisa a los participantes y permite el consentimiento, dónde se guardan los datos y quién puede verlos, qué idiomas maneja, si puedes editar la transcripción y el resumen, cuáles son los límites gratuitos y si exporta a tu herramienta de tareas. Verifica los planes en las páginas de cada proveedor.
 
@@ -120,9 +120,9 @@ La página de Google muestra cómo son estos límites en la práctica: una edici
 
 Otros fallos: errores de transcripción por nombres, acentos y voces solapadas; confusiones entre hablantes; la **deriva acumulativa** al resumir resúmenes (vuelve siempre a la transcripción); y transcripciones olvidadas, así que pon una fecha de borrado en la invitación (30 días es un ejemplo; decide tu política).
 
-**Cuándo este consejo NO se aplica.** Prescinde de las notas con IA en conversaciones legales, de RR. HH., médicas o sensibles salvo que tu organización haya aprobado una herramienta concreta, y en reuniones diarias muy breves donde basta una lista compartida.
+**Cuándo esto no se aplica:** Prescinde de las notas con IA en conversaciones legales, de RR. HH., médicas o sensibles salvo que tu organización haya aprobado una herramienta concreta, y en reuniones diarias muy breves donde basta una lista compartida.
 
-¿Quieres convertirlo en rutina? Usa la [lista de flujo de trabajo gratuito con IA](@res:free-workflow) para encadenar transcripción, resumen y seguimiento de tareas con herramientas que no cuestan nada.
+¿Quieres convertirlo en rutina? Usa la [lista de verificación del flujo de trabajo con IA gratis](@res:free-workflow) para encadenar transcripción, resumen y seguimiento de tareas con herramientas que no cuestan nada.
 
 ## Ideas clave
 

@@ -134,7 +134,7 @@ Un orden práctico para una imagen fija:
 
 1. Manos, orejas, dientes y ojos.
 2. Texto en carteles, placas identificativas y envases.
-3. Sombras y reflejos: ¿coinciden sobre de dónde viene la luz?
+3. Sombras y reflejos: ¿coinciden con la dirección de la luz?
 4. Bordes donde el pelo, las gafas o las joyas se juntan con el fondo.
 5. Detalles repetidos o derretidos en multitudes y estampados.
 
@@ -167,7 +167,7 @@ Incluso una firma válida deja una pregunta: ¿confías en quien firma y qué af
 
 - Empieza por la fuente, no por los píxeles.
 - Un positivo puede informarte; un negativo prueba muy poco.
-- Sabe qué generadores cubre un detector.
+- Averigua qué generadores cubre un detector.
 - Cuando alguien quiera dinero o una acción urgente, verifica a la persona en vez de la imagen.
 
 ## Preguntas frecuentes

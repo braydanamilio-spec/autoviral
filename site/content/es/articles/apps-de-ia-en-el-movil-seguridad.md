@@ -30,7 +30,7 @@ Un teléfono se diferencia de un portátil en algo práctico. Reúne en un solo 
 
 Empieza por quién hizo la app. Un logotipo conocido prueba muy poco, porque los logotipos se imitan con facilidad.
 
-- **Lee el nombre del editor, no solo el de la app.** Para ChatGPT, la [página de ayuda de OpenAI](https://help.openai.com/en/articles/7885016-chatgpt-ios-app-faq) dice que confirmes que el desarrollador es "OpenAI OpCo, LLC" en la App Store, u "OpenAI" en Google Play.
+- **Lee el nombre del editor, no solo el de la app.** Para ChatGPT, la [página de ayuda de OpenAI](https://help.openai.com/en/articles/7885016-chatgpt-ios-app-faq) dice que confirmes que el desarrollador es «OpenAI OpCo, LLC» en la App Store, u «OpenAI» en Google Play.
 - **Parte de la web de la propia empresa** si dudas, y sigue su enlace a la tienda.
 - **Desconfía de los enlaces en anuncios, grupos de chat y mensajes de texto**, sobre todo los que ofrecen un archivo para instalar fuera de la tienda.
 - **Mira la pantalla de precios** antes de tocar nada. Fíjate en si una prueba pasa a plan de pago y con qué frecuencia cobra.
@@ -80,7 +80,7 @@ El centro de privacidad de Google advierte que no introduzcas información confi
 - Resultados médicos o mensajes privados de otras personas.
 - Archivos de trabajo que tu empresa no haya autorizado para esa herramienta.
 
-Si necesitas ayuda con una carta que contiene esos datos, sustitúyelos antes. "Persona A" y "cuenta X" suelen funcionar igual de bien. Nuestra [lista de control de seguridad en IA](@res:safety) cabe en una pantalla, y [usar la IA con seguridad](@guide:safety) explica el porqué.
+Si necesitas ayuda con una carta que contiene esos datos, sustitúyelos antes. «Persona A» y «cuenta X» suelen funcionar igual de bien. Nuestra [lista de verificación de seguridad en IA](@res:safety) cabe en una pantalla, y [usar la IA con seguridad](@guide:safety) explica el porqué.
 
 ## Ajusta el historial y el entrenamiento
 
@@ -96,7 +96,7 @@ Quitar el icono no es lo mismo que irse. La [Ayuda de Google Play](https://suppo
 
 Después, decide sobre tus datos. Borra los chats que no quieras conservar. Si no vas a volver, busca la eliminación de la cuenta y lee primero qué borra. Por último, revoca desde la página de seguridad de la otra cuenta cualquier conexión que hayas hecho con el correo, el calendario o el almacenamiento en la nube.
 
-## Para profundizar
+## Para ir más a fondo
 
 **Separa los usos.** Algunas personas reservan un asistente para preguntas informales sin ningún permiso y usan otra cuenta para el trabajo. Reduce lo que un solo error puede exponer.
 

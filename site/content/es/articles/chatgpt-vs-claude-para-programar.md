@@ -15,7 +15,7 @@ sources: Claude Code: documentación oficial|https://code.claude.com/docs/en/ove
 related: compare, claude-code, vibe-coding-checklist, hallucination, safety
 level: Intermedio
 verified: 2026-12-02
-value: A runnable decimal-rounding test (the exact bug in the story), a copy-paste diagnosis prompt and a scoring rubric for comparing any two coding assistants on your own repo.
+value: Una prueba ejecutable de redondeo decimal (el mismo bug de la historia), un prompt de diagnóstico listo para copiar y una rúbrica de puntuación para comparar dos asistentes de programación cualesquiera en tu propio repositorio.
 format: story-case
 opening: myth
 ---
@@ -123,13 +123,13 @@ Comportamiento real: <...>. Código: <fragmento mínimo>. Test que falla: <test>
 
 Si la prueba muestra una diferencia clara, aplica este marco: el chat sirve para explicaciones y para una segunda opinión sobre un fragmento; un agente conviene en tareas que cruzan archivos y que una prueba puede verificar, en una rama desechable. Para bugs difíciles, deja que uno proponga y el otro revise el diff; muchos desarrolladores lo hacen así. Para ver a los asistentes generalistas lado a lado, tenemos la comparativa [ChatGPT, Claude y Gemini](@guide:compare). Y si el modelo se inventa una función, es el fenómeno que explicamos en [alucinaciones de la IA](@guide:hallucination).
 
-**Cuándo esto NO se aplica.** Para un script minúsculo o un arreglo de una línea, el proceso cuesta más que el bug. Y si tu equipo ya impuso una herramienta, tu pregunta real es cómo usarla bien, no cuál gana. Si tu código es muy especializado (embebido, hardware) o confidencial, haz la prueba con una versión anonimizada o revisa antes las políticas de datos.
+**Cuándo esto no se aplica:** Para un script minúsculo o un arreglo de una línea, el proceso cuesta más que el bug. Y si tu equipo ya impuso una herramienta, tu pregunta real es cómo usarla bien, no cuál gana. Si tu código es muy especializado (embebido, hardware) o confidencial, haz la prueba con una versión anonimizada o revisa antes las políticas de datos.
 
 ## Prueba el camino del agente sin riesgo
 
 Si quieres probar un agente en tu terminal, descarga la [hoja de referencia de Claude Code](@res:claude-code): te guía para montar un proyecto desechable, aprobar los cambios paso a paso y revisar cada diff antes de conservarlo.
 
-## Conclusiones clave
+## Ideas clave
 
 - No hay un ganador permanente en ChatGPT vs Claude para programar: depende de tu tarea, tu código y tu flujo de trabajo.
 - Compara con tus propios bugs, el mismo contexto y el mismo prompt, y juzga ejecutando el código, no por la seguridad con que suena la respuesta.

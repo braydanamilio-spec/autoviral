@@ -38,7 +38,7 @@ OCR significa reconocimiento óptico de caracteres: un software mira una imagen 
 | PDF escaneado, muchas páginas | OCRmyPDF | Sí | Instalación y terminal |
 | Imágenes sueltas en un script | Tesseract | Sí | La calidad de imagen importa mucho |
 
-Antes de subir documentos de identidad, historiales médicos o contratos a cualquier sitio, lee la [lista de ajustes de privacidad](@guide:ai-privacy-checklist). Si el documento no es tuyo para compartirlo, mantenlo en local.
+Antes de subir documentos de identidad, historiales médicos o contratos a cualquier sitio, lee la [lista de verificación de ajustes de privacidad](@guide:ai-privacy-checklist). Si el documento no es tuyo para compartirlo, mantenlo en local.
 
 ## Vía 1: la herramienta que ya tienes
 
@@ -104,9 +104,9 @@ Con el móvil, sostenlo paralelo a la página, ilumínala de lado para evitar re
 
 La escritura a mano es otro problema. La documentación de OCRmyPDF dice que no puede reconocer manuscritos. También advierte de que el orden de lectura en varias columnas puede salir mal y de que puede producir galimatías.
 
-## Revisa los errores, no te limites a ojear
+## Revisa los errores, no te limites a echar un vistazo
 
-Ojear pasa por alto justo los errores que cuestan dinero. Usa tres comprobaciones baratas:
+Un vistazo rápido pasa por alto justo los errores que cuestan dinero. Usa tres comprobaciones baratas:
 
 1. **Mide** en una muestra: teclea unas líneas a mano y compara.
 2. **Marca las palabras sospechosas** que mezclan letras y cifras, como `B1ue`.
@@ -187,7 +187,7 @@ line 3: 1 x 12000 is 12000, text says 12O00
 line 4: items add to 57000, text says 51000
 ```
 
-Tres caracteres erróneos dan una tasa de error de solo el 3,4 por ciento, que suena bien. Sin embargo, el total está mal. El tercer error, 57000 leído como 51000, no mezcla letras con cifras, así que solo lo detecta la comprobación aritmética. Por eso una sola puntuación no basta.
+Tres caracteres erróneos dan una tasa de error de solo el 3,4 %, que suena bien. Sin embargo, el total está mal. El tercer error, 57.000 leído como 51.000, no mezcla letras con cifras, así que solo lo detecta la comprobación aritmética. Por eso una sola puntuación no basta.
 
 Adapta los patrones de `check_sums` a tu propio formato y sustituye `TRUTH` y `OCR` por tu texto. Actualiza o elimina las líneas `assert`, que fijan los resultados de la muestra.
 

@@ -42,7 +42,7 @@ Dedica un minuto a escribir el formato en frases sencillas. Para el código de p
 
 - Empieza con las letras mayúsculas `ORD`.
 - Después un guion, cuatro dígitos, un guion y cuatro dígitos.
-- Dígitos significa solo del 0 al 9.
+- Por dígitos se entiende solo del 0 al 9.
 - No puede haber nada antes ni después, incluidos espacios y saltos de línea.
 
 Luego lista ejemplos de ambos lados. Los rechazos son los que más importan, porque un patrón que lo acepta todo supera todos los ejemplos positivos.
@@ -56,7 +56,7 @@ Luego lista ejemplos de ambos lados. Los rechazos son los que más importan, por
 | `ord-2026-0042` | No | Minúsculas |
 | `ORD-2026-0042` más un espacio | No | Caracteres al final |
 | `ORD-2026-0042` más un salto de línea | No | Salto de línea final |
-| Dígitos arábigo-índicos | No | "Dígito" más amplio que 0-9 |
+| Dígitos arábigo-índicos | No | «Dígito» más amplio que 0-9 |
 
 ## Paso 2: pregunta a la IA
 
@@ -169,7 +169,7 @@ Los dos patrones no son idénticos. El arriesgado acepta un espacio final y el m
 
 Una prueba con límite de tiempo es un indicio sobre las entradas que probaste, no una demostración. Prueba series largas de cada clase de caracteres que tu patrón repite, cada una terminada en un carácter que fuerce el fallo.
 
-## Pide una reparación, no una nueva suposición
+## Pide una corrección, no otra suposición
 
 Cuando un caso falle, devuelve el patrón, la entrada que falla, lo que ocurrió y lo que esperabas:
 
@@ -179,7 +179,7 @@ Entrada: "ORD-2026-0042\n"  resultado: coincide  esperado: no coincide
 Corrige solo esto y explica qué parte lo causó.
 ```
 
-Tras la reparación, ejecuta **todos** los casos de nuevo. Arreglar una entrada puede romper otra. Es el mismo hábito que [probar un prompt antes de cambiarlo](@guide:llm-eval), solo que más barato, porque la calificación es exacta.
+Tras la corrección, ejecuta **todos** los casos de nuevo. Arreglar una entrada puede romper otra. Es el mismo hábito que [probar un prompt antes de cambiarlo](@guide:llm-eval), solo que más barato, porque la calificación es exacta.
 
 Guarda los casos junto al código. Cuando alguien edite el patrón más adelante, las reglas antiguas seguirán comprobándose. Si usas un asistente de programación dentro de tu proyecto, la [guía de Claude Code para principiantes](@guide:claude-code) muestra cómo dejar que ejecute un archivo así por ti; lee sus cambios en los casos con tanto cuidado como sus cambios en el patrón.
 
@@ -191,7 +191,7 @@ Usa un analizador o una biblioteca cuando la entrada tenga anidamiento o una gra
 
 **Escapado.** Escribe los patrones de Python como cadenas sin procesar, `r"..."`, para que las barras invertidas lleguen intactas al motor de regex. Si construyes un patrón a partir de texto del usuario, pasa ese texto por `re.escape`.
 
-**Límites de longitud.** Comprueba la longitud de la entrada antes de buscar coincidencias. Es un límite barato a lo mal que puede ponerse un patrón lento, aunque los patrones exponenciales también pueden atascarse con entradas cortas, como muestra el caso de las 40 letras.
+**Límites de longitud.** Comprueba la longitud de la entrada antes de buscar coincidencias. Es un tope barato a lo mal que puede portarse un patrón lento, aunque los patrones exponenciales también pueden atascarse con entradas cortas, como muestra el caso de las 40 letras.
 
 **Entradas aleatorias.** Además de los casos elegidos a mano, genera muchas cadenas con los caracteres que usa tu formato y compara la regex con una segunda comprobación más simple escrita con `split` e `isdigit`. Recuerda que `isdigit` también acepta dígitos no ASCII, así que comprueba también `isascii`.
 

@@ -5,7 +5,7 @@ seo_title: Crear flashcards y plan de estudio con IA
 description: Convierte tus apuntes en flashcards con IA verificadas, expórtalas para Anki y arma un plan de repaso espaciado con un script de Python.
 order: 225
 category: workflows
-tags: Tarjetas de estudio|Estudio|Estudiantes
+tags: tarjetas de estudio|estudio|estudiantes
 tagkeys: flashcards|study|students
 flow: Elige tus apuntes>Pide tarjetas con citas>Revisa cada tarjeta>Importa>Programa repasos
 glance: Cada tarjeta necesita=una cita de tus apuntes|Formato=texto separado por tabuladores|Plan=repasos espaciados y recuerdo
@@ -59,7 +59,7 @@ Otra vía es una herramienta anclada en tus fuentes. Según la [página de ayuda
 
 ## Paso 3: revisa las tarjetas, expórtalas y planifica los repasos
 
-Guarda esto como `cards.py` y ejecuta `python3 cards.py`. Solo usa la biblioteca estándar. Los apuntes y las seis tarjetas en borrador son **datos de ejemplo que escribí a mano**; ningún modelo los produjo. Copia tu respuesta en `DRAFT` como tuplas de pregunta, respuesta y cita.
+Guarda esto como `cards.py` y ejecuta `python3 cards.py`. Solo usa la biblioteca estándar. Los apuntes y las seis tarjetas en borrador son **datos de ejemplo que escribimos a mano**; ningún modelo los produjo. Copia tu respuesta en `DRAFT` como tuplas de pregunta, respuesta y cita.
 
 ```python
 import csv
@@ -190,7 +190,7 @@ Una tarjeta puede citar tus apuntes a la perfección y aun así estar mal. La ci
 | Tarjeta floja | Problema | Mejor tarjeta |
 | --- | --- | --- |
 | «Háblame de los tokens» | No hay respuesta clara | «¿Qué es un token?» |
-| «¿Es un embedding una lista de números?» | Sí o no que se adivina | «¿De qué está hecho un embedding?» |
+| «¿Es un embedding una lista de números?» | Sí o no que se responde adivinando | «¿De qué está hecho un embedding?» |
 | «Enumera todas las propiedades de la ventana de contexto» | Demasiados datos | Una tarjeta por propiedad |
 
 ## Paso 4: importa en una app de flashcards
@@ -203,7 +203,7 @@ El papel también sirve. Escribe la pregunta en una cara y la respuesta en la ot
 
 ## Paso 5: arma el plan de estudio
 
-La función `plan` da a cada tema cuatro rondas. Cada ronda posterior llega al menos 1, luego 3 y luego 7 días después de la anterior, con un máximo de tres elementos por día. **Esos intervalos son un ejemplo que elegí, no un resultado de investigación.** Cámbialos según tu calendario. Lo que sí respaldan las fuentes de arriba es que los repasos se reparten en el tiempo e implican recordar.
+La función `plan` da a cada tema cuatro rondas. Cada ronda posterior llega al menos 1, luego 3 y luego 7 días después de la anterior, con un máximo de tres elementos por día. **Esos intervalos son un ejemplo que elegimos, no un resultado de investigación.** Cámbialos según tu calendario. Lo que sí respaldan las fuentes de arriba es que los repasos se reparten en el tiempo e implican recordar.
 
 Si el examen está demasiado cerca, la función enumera lo que no cabe en lugar de ocultarlo. Entonces decide: menos temas, menos rondas o más elementos al día. Llena los días siguiendo el orden de tu lista de temas, así que pon primero los más difíciles o los que más puntúan.
 

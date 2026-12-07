@@ -12,7 +12,7 @@ glance: Coste=gratis, funciona en tu navegador|Archivo=.srt en UTF-8 plano|Impre
 anchors: cómo hacer subtítulos SRT|generador de SRT gratis|corregir tiempos de subtítulos|subtítulos de voz a texto
 sources: Ayuda de YouTube: archivos de subtítulos admitidos|https://support.google.com/youtube/answer/2734698;;Netflix: requisitos generales de Timed Text|https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements;;Netflix: guía de estilo de subtítulos en inglés (EE. UU.)|https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide;;Ficha del modelo Whisper de OpenAI|https://github.com/openai/whisper/blob/main/model-card.md;;MDN: formato WebVTT|https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format;;Ayuda de YouTube: añadir subtítulos|https://support.google.com/youtube/answer/2734796
 related: free-ai-video-tools, ai-for-youtube-creators, youtube-subtitles-fix, free-workflow, ai-meeting-notes
-level: Beginner
+level: Principiante
 value: Un script probado, solo con la biblioteca estándar, que encuentra solapamientos y subtítulos difíciles de leer y desplaza los tiempos, más una tabla de reparación síntoma por síntoma.
 format: troubleshooting-walkthrough
 opening: direct-answer
@@ -88,14 +88,14 @@ El Estudio de subtítulos usa por defecto 42 caracteres y 2 líneas. Un bloque q
 | --- | --- | --- |
 | Todas las líneas llegan con el mismo retraso | Desfase constante, por ejemplo se quitó una intro nueva | Número negativo en **Desplazar** |
 | Todas las líneas llegan con el mismo adelanto | Se añadió algo al principio | Número positivo en **Desplazar** |
-| Bien al principio, cada vez peor después | Distinta tasa de fotogramas o velocidad de reproducción | Estirar todos los tiempos por un factor |
+| Bien al principio, cada vez peor después | Distinta frecuencia de fotogramas o velocidad de reproducción | Estirar todos los tiempos por un factor |
 | Una sección se desfasa tras un corte | El vídeo fue editado | Reajustar desde el corte o transcribir de nuevo |
 | Dos subtítulos en pantalla a la vez | Tiempos solapados | Terminar el primero antes de que empiece el siguiente |
 | Caracteres extraños | Codificación de texto equivocada | Guardar como UTF-8 |
 
 **Desplazar** se expresa en segundos. Positivo hace que los subtítulos aparezcan más tarde, negativo antes, y los tiempos nunca bajan de cero.
 
-El menú de fotogramas multiplica cada tiempo por una proporción fija. La entrada etiquetada "23.976 → 25" multiplica por aproximadamente 1,0427, lo que retrasa los tiempos. "25 → 23.976" multiplica por unos 0,959. No te fíes solo de la etiqueta: después de elegir, prueba una línea cerca del **final** del vídeo. Si la deriva se ha duplicado, usa la entrada contraria.
+El menú de fotogramas multiplica cada tiempo por una proporción fija. La entrada etiquetada «23,976 → 25» multiplica por aproximadamente 1,0427, lo que retrasa los tiempos. «25 → 23,976» multiplica por unos 0,959. No te fíes solo de la etiqueta: después de elegir, prueba una línea cerca del **final** del vídeo. Si la deriva se ha duplicado, usa la entrada contraria.
 
 ## Comprueba el archivo con Python
 

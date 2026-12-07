@@ -11,7 +11,7 @@ glance: Primera opción=obedecer Retry-After|Alternativa=backoff exponencial con
 anchors: error 429 rate limit|429 Too Many Requests en una API|backoff exponencial en Python|reintentos en una API de LLM
 sources: Claude: límites de uso|https://platform.claude.com/docs/en/api/rate-limits;;Claude: errores y reintentos|https://platform.claude.com/docs/en/api/errors;;OpenAI: límites de uso|https://developers.openai.com/api/docs/guides/rate-limits;;Gemini API: límites de uso|https://aistudio.google.com/docs/rate-limits;;RFC 6585: estado 429|https://www.rfc-editor.org/rfc/rfc6585#section-4;;RFC 9110: Retry-After|https://www.rfc-editor.org/rfc/rfc9110.html;;Python: urllib.error|https://docs.python.org/3/library/urllib.error.html
 related: function-calling, caching, llm-tokens-per-second, agent-skills, tokens, agent-cost
-level: Intermediate
+level: Intermedio
 value: Una función de reintento probada con lectura de Retry-After, jitter, presupuesto de tiempo y detección de límite de gasto, más una tabla que separa los tipos de 429.
 format: decision-tree
 opening: question
@@ -28,7 +28,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 [RFC 6585](https://www.rfc-editor.org/rfc/rfc6585#section-4) define el 429 como el estado que indica que el usuario ha enviado demasiadas peticiones en un tiempo dado. La respuesta puede incluir `Retry-After`. El estándar no dice cómo cuenta un servidor las peticiones ni cómo te identifica, así que cada API tiene sus propias reglas.
 
-Con las API de modelos de lenguaje, "demasiadas" a menudo no se refiere al número de peticiones. La [API de Claude](https://platform.claude.com/docs/en/api/rate-limits) mide peticiones, tokens de entrada y tokens de salida por minuto. [OpenAI](https://developers.openai.com/api/docs/guides/rate-limits) enumera peticiones y tokens por minuto y por día, entre otros. [Gemini](https://aistudio.google.com/docs/rate-limits) suele medir peticiones por minuto, tokens de entrada por minuto y peticiones por día, aplicados por proyecto y no por clave de API. El primer límite que alcances es el que te detiene.
+Con las API de modelos de lenguaje, «demasiadas» a menudo no se refiere al número de peticiones. La [API de Claude](https://platform.claude.com/docs/en/api/rate-limits) mide peticiones, tokens de entrada y tokens de salida por minuto. [OpenAI](https://developers.openai.com/api/docs/guides/rate-limits) enumera peticiones y tokens por minuto y por día, entre otros. [Gemini](https://aistudio.google.com/docs/rate-limits) suele medir peticiones por minuto, tokens de entrada por minuto y peticiones por día, aplicados por proyecto y no por clave de API. El primer límite que alcances es el que te detiene.
 
 Así que diez peticiones muy largas pueden quedar limitadas mientras cien cortas pasan. [Qué son los tokens](@guide:tokens) explica la unidad, y el [contador de tokens de IA](/es/apps/ai-token-counter/) te ayuda a estimar el tamaño de un prompt.
 
@@ -40,7 +40,7 @@ Recorre esta lista y detente en la primera coincidencia.
 2. **¿La respuesta dice `Retry-After`?** Espera al menos ese tiempo.
 3. **¿El error es temporal (429, 500, 502, 503, 504 o el 529 de Claude)?** Aplica backoff con jitter.
 4. **¿Es otra cosa, como 400, 401 o 403?** Corrige la petición o la clave. Reintentar repite el error.
-5. **¿Sin intentos o sin tiempo?** Abandona limpiamente y guarda el trabajo para más tarde.
+5. **¿Sin intentos o sin tiempo?** Abandona de forma ordenada y guarda el trabajo para más tarde.
 
 | Lo que ves | Significado | Acción |
 | --- | --- | --- |
@@ -181,7 +181,7 @@ Para llamar a una API en vivo, haz que `send` sea una función que realice una s
 - **La indicación del servidor gana a tu fórmula.** El ejemplo espera el tiempo indicado más un poco de jitter, nunca menos.
 - **El jitter dispersa a los clientes.** Si muchos procesos fallan a la vez y todos duermen exactamente dos segundos, vuelven a chocar juntos.
 - **Dos límites, no uno.** Un máximo de intentos y un presupuesto total de tiempo. Si el servidor pide una hora, una petición web no debería quedarse colgada una hora.
-- **Se vuelve a lanzar el último error.** Quien llama ve el estado real en lugar de un vago "falló". Su cuerpo ya se ha leído para entonces, así que guárdalo dentro de `error_codes` si quieres registrarlo.
+- **Se vuelve a lanzar el último error.** Quien llama ve el estado real en lugar de un vago «falló». Su cuerpo ya se ha leído para entonces, así que guárdalo dentro de `error_codes` si quieres registrarlo.
 
 ## Revisa tu SDK antes de añadir un bucle
 
@@ -196,11 +196,11 @@ El backoff es recuperación, no planificación de capacidad.
 - **Dosifica las peticiones.** La página de Claude dice que un límite por minuto puede aplicarse en intervalos más cortos, así que una ráfaga puede fallar. Reparte el trabajo.
 - **Limita la concurrencia.** Usa un número pequeño y fijo de procesos y comparte una sola visión del periodo de enfriamiento.
 - **Lee las cabeceras de capacidad restante.** Claude envía cabeceras `anthropic-ratelimit-*`; OpenAI envía `x-ratelimit-*`. Frena antes de llegar a cero.
-- **Envía menos tokens.** Recorta el historial y los documentos sin usar. En la API de Claude, los tokens leídos de la caché no cuentan para el límite de tokens de entrada en sus límites por defecto; consulta el [prompt caching](@guide:caching) y la [lista de control de caché](@res:caching).
+- **Envía menos tokens.** Recorta el historial y los documentos sin usar. En la API de Claude, los tokens leídos de la caché no cuentan para el límite de tokens de entrada en sus límites por defecto; consulta el [prompt caching](@guide:caching) y la [lista de verificación de caché](@res:caching).
 - **Saca el trabajo masivo del camino en vivo.** Las API por lotes tienen sus propios límites.
 - **Pide un límite más alto** cuando el tráfico sea real y estable.
 
-Recuerda que las peticiones fallidas no son capacidad gratis: OpenAI indica que las peticiones sin éxito cuentan para tu límite por minuto, así que martillear el endpoint empeora las cosas.
+Recuerda que las peticiones fallidas no son capacidad gratis: OpenAI indica que las peticiones sin éxito cuentan para tu límite por minuto, así que bombardear el endpoint con peticiones empeora las cosas.
 
 ## Reintentos y efectos secundarios
 
@@ -208,7 +208,7 @@ Repetir una lectura es inofensivo. Repetir una acción quizá no. RFC 9110 enume
 
 Esto importa en los bucles de agentes. Si un [agente que usa herramientas](@guide:function-calling) ya ha enviado un correo y la siguiente petición al modelo devuelve 429, reintenta solo la petición al modelo. No reinicies todo el bucle ni vuelvas a enviar el correo. Registra lo que ya se hizo, usando una clave de idempotencia si el servicio de destino la admite.
 
-## Cuándo este consejo no encaja
+## Cuándo esto no se aplica
 
 Si una persona espera ante la pantalla, las esperas largas son un mal servicio. Muestra que el servicio está ocupado y ofrece reintentar. Si ejecutas trabajos desatendidos, por ejemplo en un primer flujo de automatización, pon el elemento fallido en una cola y avisa a alguien cuando siga fallando.
 
@@ -220,7 +220,7 @@ Claude también describe los **límites de rampa**, que pueden devolver 429 aunq
 
 Para los tokens de salida, la misma página dice que `max_tokens` no cuenta para el límite de salida de Claude; solo cuentan los tokens realmente generados. No supongas que otros proveedores lo calculan igual.
 
-Por último, registra cada 429 con la hora, el modelo, el código de error, la espera elegida y el identificador de petición si existe. Cuéntalos por hora. Uno aislado es normal; un goteo constante significa que el diseño necesita dosificación, no más reintentos. Las ejecuciones largas de agentes lo hacen más probable porque el historial crece, como se muestra en el [costo de un agente de IA](@guide:agent-cost).
+Por último, registra cada 429 con la hora, el modelo, el código de error, la espera elegida y el identificador de petición si existe. Cuéntalos por hora. Uno aislado es normal; un goteo constante significa que el diseño necesita dosificación, no más reintentos. Las ejecuciones largas de agentes lo hacen más probable porque el historial crece, como se muestra en el [coste de un agente de IA](@guide:agent-cost).
 
 ## Preguntas frecuentes
 

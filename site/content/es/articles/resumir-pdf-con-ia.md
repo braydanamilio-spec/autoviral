@@ -29,7 +29,7 @@ Así que, en lugar de decirte que un método funciona, esta página te da un exp
 
 Pedir números de página y citas literales, y luego comprobar esas citas, detecta más errores de resumen que leer un resumen simple y juzgarlo a ojo.
 
-Vas a comparar dos condiciones sobre el mismo PDF: un prompt simple de "resume esto" frente a un prompt estructurado con citas y páginas. Lo que mides es cuántos errores encuentras y cuánto tardas en encontrarlos.
+Vas a comparar dos condiciones sobre el mismo PDF: un prompt simple de «resume esto» frente a un prompt estructurado con citas y páginas. Lo que mides es cuántos errores encuentras y cuánto tardas en encontrarlos.
 
 ## Montaje
 
@@ -41,13 +41,13 @@ Vas a comparar dos condiciones sobre el mismo PDF: un prompt simple de "resume e
 
 ## Pasos
 
-**Ejecución A (control).** Sube el PDF y envía: "Resume este documento".
+**Ejecución A (control).** Sube el PDF y envía: «Resume este documento».
 
 **Ejecución B (tratamiento).** En un chat nuevo, envía:
 
-> Resume el informe adjunto para un responsable con poco tiempo. Dame: (1) la conclusión principal en dos frases, (2) cinco hallazgos clave, cada uno con número de página y una cita literal de menos de 15 palabras, (3) las limitaciones o salvedades que mencionen los autores, (4) las decisiones o acciones que recomienda el informe. Si algo no está en el documento, escribe "no consta". No añadas información externa.
+> Resume el informe adjunto para un responsable con poco tiempo. Dame: (1) la conclusión principal en dos frases, (2) cinco hallazgos clave, cada uno con número de página y una cita literal de menos de 15 palabras, (3) las limitaciones o salvedades que mencionen los autores, (4) las decisiones o acciones que recomienda el informe. Si algo no está en el documento, escribe «no consta». No añadas información externa.
 
-Por qué está cada parte: el público y la extensión lo mantienen enfocado, los números de página y las citas hacen que cada afirmación se pueda buscar, la línea de las salvedades contrarresta la costumbre de soltar los detalles incómodos y "no consta" le da al modelo una alternativa segura a inventar. Para más sobre cómo construir prompts así, mira nuestra guía para [escribir mejores prompts](@guide:prompts) y la guía de ingeniería de prompts.
+Por qué está cada parte: el público y la extensión lo mantienen enfocado, los números de página y las citas hacen que cada afirmación se pueda buscar, la línea de las salvedades contrarresta la costumbre de soltar los detalles incómodos y «no consta» le da al modelo una alternativa segura a inventar. Para más sobre cómo construir prompts así, mira nuestra guía para [escribir mejores prompts](@guide:prompts) y la guía de ingeniería de prompts.
 
 **Audita las dos salidas.** Copia las citas de la ejecución B en un archivo de texto, una por línea, y compruébalas con el script de abajo. Después haz la auditoría de diez minutos en ambas ejecuciones:
 
@@ -56,10 +56,10 @@ Por qué está cada parte: el público y la extensión lo mantienen enfocado, lo
 | Cifras | Verifica cada número, porcentaje y fecha contra la fuente |
 | Sentido | Confirma palabras como aumento, descenso, más, menos |
 | Nombres y términos | Asegúrate de que personas, lugares y términos técnicos son correctos |
-| Piezas que faltan | Repasa el índice y pregunta "¿qué no está en el resumen?" |
+| Piezas que faltan | Repasa el índice y pregunta «¿qué no está en el resumen?» |
 | Conclusión | Lee la conclusión de los propios autores y compara |
 
-Por último, en cada chat pide: "Enumera todo lo que en el documento contradiga o limite las conclusiones de tu resumen". Esto suele sacar a la luz salvedades omitidas.
+Por último, en cada chat pide: «Enumera todo lo que en el documento contradiga o limite las conclusiones de tu resumen». Esto suele sacar a la luz salvedades omitidas.
 
 ## El script para comprobar citas
 
@@ -108,9 +108,9 @@ Rellénala tú. La hemos dejado en blanco a propósito: las cifras tienen que sa
 
 Si la ejecución B muestra menos afirmaciones erróneas o te permite encontrarlas más rápido, la hipótesis se cumple para ese documento. Un PDF es un solo dato, así que repite con un segundo documento de otro tipo antes de generalizar.
 
-## Para profundizar: ampliar la prueba y trampas habituales
+## Para ir más a fondo: ampliar la prueba y trampas habituales
 
-En archivos largos, divídelos en secciones, resume cada una y luego resume los resúmenes. Así se saltan menos partes centrales, pero los errores pueden acumularse y las salvedades caerse sin avisar, así que conserva las citas en cada fase. Las entradas muy largas pueden forzar la memoria de trabajo del modelo, algo que cubre nuestra explicación sobre la [ventana de contexto](@guide:context).
+En archivos largos, divídelos en secciones, resume cada una y luego resume los resúmenes. Así se saltan menos partes centrales, pero los errores pueden acumularse y las salvedades caerse sin avisar, así que conserva las citas en cada fase. Las entradas muy largas pueden sobrecargar la memoria de trabajo del modelo, algo que cubre nuestra explicación sobre la [ventana de contexto](@guide:context).
 
 | Situación | Enfoque | Contrapartida |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ La propia [Ayuda de las aplicaciones de Gemini](https://support.google.com/gemin
 
 Ajusta el prompt al documento. En artículos científicos pide pregunta, método, muestra, hallazgos y limitaciones (mira [IA para leer artículos científicos](@guide:ai-for-research-papers)). En informes financieros pide las cifras exactamente como están escritas, con unidades y periodos. En transcripciones pide decisiones, tareas y preguntas abiertas ([notas de reuniones con IA](@guide:ai-meeting-notes)). Con hojas de cálculo exportadas a PDF, valora usar los datos originales ([IA para Excel](@guide:ai-for-excel)). Los estudiantes pueden sumar consejos de estudio en [IA para estudiantes](@guide:ai-tools-for-students). Para automatizar partes más adelante, prueba el tutorial de n8n para principiantes o nuestra selección de [herramientas de IA gratis](@guide:best-free-ai-tools).
 
-**Cuándo NO se aplica este consejo.** Si el documento es corto, simplemente léelo. Si un resumen erróneo puede perjudicar a alguien, como en un texto médico o legal, usa la salida de la IA solo para localizar pasajes que luego leas tú. Escribe tú la recomendación final de tu informe; la decisión es trabajo humano.
+**Cuándo esto no se aplica:** Si el documento es corto, simplemente léelo. Si un resumen erróneo puede perjudicar a alguien, como en un texto médico o legal, usa la salida de la IA solo para localizar pasajes que luego leas tú. Escribe tú la recomendación final de tu informe; la decisión es trabajo humano.
 
 Antes de compartir cualquier informe hecho con ayuda de IA, pásalo por nuestra [lista gratuita de alucinaciones y verificación de datos](@res:hallucination) para que cada cifra y afirmación se verifique antes.
 
@@ -133,7 +133,7 @@ Antes de compartir cualquier informe hecho con ayuda de IA, pásalo por nuestra 
 
 - Un resumen rápido no es un resumen fiable; el trabajo de verdad es verificar.
 - Prepara el archivo: texto legible, límites de tamaño respetados y datos sensibles eliminados.
-- Pide público, estructura, números de página y "no consta" para lo que falte.
+- Pide público, estructura, números de página y «no consta» para lo que falte.
 - Exige una cita breve para cada afirmación clave y búscala en el PDF.
 - Comprueba al azar cifras, palabras de sentido, nombres y lo que el resumen dejó fuera.
 - Haz el experimento con tu documento y anota tus propios resultados.
@@ -146,7 +146,7 @@ Puede producir un borrador útil, pero la exactitud varía según la herramienta
 
 ### ¿Cuál es el mejor prompt para resumir un PDF?
 
-Un buen prompt indica el público, la estructura que quieres, la regla de escribir "no consta" cuando falte información y la petición de números de página. Añadir "no uses información externa" reduce la invención. Adapta las secciones al tipo de documento.
+Un buen prompt indica el público, la estructura que quieres, la regla de escribir «no consta» cuando falte información y la petición de números de página. Añadir «no uses información externa» reduce la invención. Adapta las secciones al tipo de documento.
 
 ### ¿Es seguro subir documentos confidenciales a una herramienta de IA?
 
@@ -154,7 +154,7 @@ No automáticamente. Lee las condiciones de privacidad y tratamiento de datos de
 
 ### ¿Por qué la IA se salta partes de un PDF largo?
 
-Los documentos largos pueden superar o forzar la memoria de trabajo del modelo, y las páginas escaneadas o las tablas complejas pueden no leerse bien. Dividir el archivo en secciones y resumir cada una por separado suele dar mejor cobertura.
+Los documentos largos pueden superar o sobrecargar la memoria de trabajo del modelo, y las páginas escaneadas o las tablas complejas pueden no leerse bien. Dividir el archivo en secciones y resumir cada una por separado suele dar mejor cobertura.
 
 ### ¿Cómo compruebo rápido un resumen hecho con IA?
 

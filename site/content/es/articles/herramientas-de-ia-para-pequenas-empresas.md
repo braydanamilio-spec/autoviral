@@ -21,7 +21,7 @@ opening: definition-contrast
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Las **herramientas de IA para pequeñas empresas** no son un robot que dirige tu negocio. Son un primer borrador más rápido de un trabajo que ya haces: la respuesta que habrías escrito, la descripción de producto que habrías tecleado, las notas que habrías ordenado. Esa diferencia decide todo lo que viene después, porque un borrador se puede revisar antes de que llegue a un cliente y una acción autónoma no se puede desenviar.
+Las **herramientas de IA para pequeñas empresas** no son un robot que dirige tu negocio. Son un primer borrador más rápido de un trabajo que ya haces: la respuesta que habrías escrito, la descripción de producto que habrías tecleado, las notas que habrías ordenado. Esa diferencia decide todo lo que viene después, porque un borrador se puede revisar antes de que llegue a un cliente y una acción autónoma no se puede deshacer una vez enviada.
 
 Así que, en lugar de una lista de herramientas, esta guía es un árbol de decisión. Parte de tu situación, responde sí o no y termina en una recomendación con sus contrapartidas. Los nombres de productos, planes y precios cambian a menudo, así que consulta las páginas actuales de cada proveedor antes de pagar nada.
 
@@ -105,7 +105,7 @@ MENSAJE DEL CLIENTE:
 | Seguridad, alergias, temas legales, quejas | Sí, y reescribe a mano | No |
 | Cliente nuevo o enfadado | Sí | No |
 
-Una cuenta de rentabilidad, con supuestos que debes sustituir por los tuyos: si respondes 20 mensajes al día y un borrador ahorra 2 minutos por mensaje después de editar, son unos 40 minutos al día. Ponles el valor de tu propia hora, resta el precio del plan y los 15 minutos semanales que dedicas a actualizar la hoja de datos. Si el resultado no es claramente positivo al cabo de un mes, usa un plan gratuito o déjalo. Estas cifras son una ilustración, no una medición que hayamos hecho.
+Una cuenta de rentabilidad, con supuestos que debes sustituir por los tuyos: si respondes 20 mensajes al día y un borrador ahorra 2 minutos por mensaje después de editar, son unos 40 minutos al día. Valora esos minutos al precio de tu propia hora, resta el precio del plan y los 15 minutos semanales que dedicas a actualizar la hoja de datos. Si el resultado no es claramente positivo al cabo de un mes, usa un plan gratuito o déjalo. Estas cifras son una ilustración, no una medición que hayamos hecho.
 
 Fallos que conviene vigilar:
 
@@ -116,7 +116,7 @@ Fallos que conviene vigilar:
 
 Para conservar tu voz, añade a cada mensaje un detalle que solo tú sabrías, mantén en el prompt una lista de «nunca decir» y lee cada borrador en voz alta una vez.
 
-**Cuándo este consejo NO se aplica.** Si manejas datos regulados, como historiales de salud o financieros, o vendes productos en los que una información errónea podría hacer daño a alguien, pide asesoramiento profesional antes de dar cualquier paso con IA. Y si solo recibes unos pocos mensajes a la semana, las respuestas guardadas son más simples.
+**Cuándo esto no se aplica:** Si manejas datos regulados, como historiales de salud o financieros, o vendes productos en los que una información errónea podría hacer daño a alguien, pide asesoramiento profesional antes de dar cualquier paso con IA. Y si solo recibes unos pocos mensajes a la semana, las respuestas guardadas son más simples.
 
 ## Privacidad, honestidad y normas
 

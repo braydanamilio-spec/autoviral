@@ -6,23 +6,23 @@ date: 2026-11-18
 order: 1
 resource: tokens
 related: context, caching, prompts
-value: Adds a verified token-counting snippet, a worked cost calculation for growing chats, and a failure-mode list with primary-source links.
+value: Un fragmento verificado para contar tokens, un cálculo de coste resuelto para chats que crecen y una lista de fallos habituales con enlaces a fuentes primarias.
 verified: 2026-12-02
 format: myth-fact
 opening: generic-you-situation
 ---
 
-Pegas un informe largo en un chat, pides un resumen, recibes una respuesta corta y das por hecho que el trabajo fue barato. Entonces aparece un aviso de uso, una factura de API más alta de lo esperado o un error que dice "maximum context length exceeded". Nada se rompió. Simplemente contaste en palabras, y el modelo cuenta en **tokens**.
+Pegas un informe largo en un chat, pides un resumen, recibes una respuesta corta y das por hecho que el trabajo fue barato. Entonces aparece un aviso de uso, una factura de API más alta de lo esperado o un error que dice «maximum context length exceeded». Nada se rompió. Simplemente contaste en palabras, y el modelo cuenta en **tokens**.
 
 Un token es un trozo pequeño de texto que el modelo lee y escribe; lo produce un programa llamado tokenizador. Abajo tienes las seis creencias que más se repiten. Después de cada una verás qué es cierto y dónde puedes comprobarlo tú mismo.
 
 ## Seis mitos sobre los tokens
 
-### Mito 1: "Un token es una palabra"
+### Mito 1: «Un token es una palabra»
 
-**Lo que es cierto.** Las palabras cortas y comunes suelen ser un solo token, pero las palabras largas, los nombres raros, los números y los signos de puntuación pueden ocupar varios. La regla práctica de OpenAI para inglés corriente es de unos cuatro caracteres, o tres cuartas partes de una palabra, por token.
+**Lo cierto:** Las palabras cortas y comunes suelen ser un solo token, pero las palabras largas, los nombres raros, los números y los signos de puntuación pueden ocupar varios. La regla práctica de OpenAI para inglés corriente es de unos cuatro caracteres, o tres cuartas partes de una palabra, por token.
 
-**Evidencia.** El artículo [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) da la regla y avisa de que los recuentos varían. Úsala solo como orden de magnitud:
+**Evidencia:** El artículo [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) da la regla y avisa de que los recuentos varían. Úsala solo como orden de magnitud:
 
 | Texto | Tamaño aproximado en tokens |
 | --- | --- |
@@ -31,35 +31,35 @@ Un token es un trozo pequeño de texto que el modelo lee y escribe; lo produce u
 | Una página de unas 500 palabras | de 650 a 700 |
 | Un artículo de 5000 palabras | de 6500 a 7000 |
 
-### Mito 2: "Los tokens son solo lo que yo escribo"
+### Mito 2: «Los tokens son solo lo que yo escribo»
 
-**Lo que es cierto.** El recuento incluye las instrucciones del sistema, los mensajes anteriores, los archivos adjuntos, los resultados de herramientas y la propia respuesta. La mayoría de las API facturan la entrada y la salida por separado, y la salida suele costar más por token.
+**Lo cierto:** El recuento incluye el prompt del sistema, los mensajes anteriores, los archivos adjuntos, los resultados de herramientas y la propia respuesta. La mayoría de las API facturan la entrada y la salida por separado, y la salida suele costar más por token.
 
-**Evidencia.** La [documentación de ventanas de contexto de Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows) enumera qué ocupa la ventana, y la página de precios de tu proveedor muestra tarifas distintas para entrada y salida. Por eso la [ventana de contexto](@guide:context) se llena más rápido de lo que imaginas.
+**Evidencia:** La [documentación de ventanas de contexto de Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows) enumera qué ocupa la ventana, y la página de precios de tu proveedor muestra tarifas distintas para entrada y salida. Por eso la [ventana de contexto](@guide:context) se llena más rápido de lo que imaginas.
 
-### Mito 3: "Una respuesta corta significa una factura pequeña"
+### Mito 3: «Una respuesta corta significa una factura pequeña»
 
-**Lo que es cierto.** Algunos modelos gastan tokens extra en razonamiento interno antes de responder, y esos tokens de razonamiento pueden contar como salida y contra la ventana. Una respuesta de dos líneas puede esconder mucho trabajo.
+**Lo cierto:** Algunos modelos gastan tokens extra en razonamiento interno antes de responder, y esos tokens de razonamiento pueden contar como salida y contra la ventana. Una respuesta de dos líneas puede esconder mucho trabajo.
 
-**Evidencia.** La página de Anthropic citada arriba describe cómo se tratan los tokens de razonamiento en la ventana. Las reglas de facturación cambian según proveedor y modelo, así que lee las notas de precios del que usas en vez de suponer.
+**Evidencia:** La página de Anthropic citada arriba describe cómo se tratan los tokens de razonamiento en la ventana. Las reglas de facturación cambian según proveedor y modelo, así que lee las notas de precios del que usas en vez de suponer.
 
-### Mito 4: "Todos los proveedores cuentan igual"
+### Mito 4: «Todos los proveedores cuentan igual»
 
-**Lo que es cierto.** Cada familia de modelos tiene su tokenizador y su vocabulario, de modo que un mismo texto da recuentos distintos. Además, los vocabularios cambian entre generaciones de una misma familia.
+**Lo cierto:** Cada familia de modelos tiene su tokenizador y su vocabulario, de modo que un mismo texto da recuentos distintos. Además, los vocabularios cambian entre generaciones de una misma familia.
 
-**Evidencia.** La [documentación de conteo de tokens de Anthropic](https://platform.claude.com/docs/en/build-with-claude/token-counting) cubre Claude, la biblioteca de código abierto [tiktoken](https://github.com/openai/tiktoken) cubre las codificaciones de OpenAI y Google documenta por separado los [tokens de Gemini](https://aistudio.google.com/docs/tokens). Anthropic indica además que Claude 4.7 y los modelos posteriores usan un tokenizador nuevo que produce cerca de un 30 % más de tokens para el mismo texto, así que una estimación vieja puede quedar desfasada tras un cambio de modelo.
+**Evidencia:** La [documentación de conteo de tokens de Anthropic](https://platform.claude.com/docs/en/build-with-claude/token-counting) cubre Claude, la biblioteca de código abierto [tiktoken](https://github.com/openai/tiktoken) cubre las codificaciones de OpenAI y Google documenta por separado los [tokens de Gemini](https://aistudio.google.com/docs/tokens). Anthropic indica además que Claude 4.7 y los modelos posteriores usan un tokenizador nuevo que produce cerca de un 30 % más de tokens para el mismo texto, así que una estimación vieja puede quedar desfasada tras un cambio de modelo.
 
-### Mito 5: "Otros idiomas y el código cuestan lo mismo que el inglés"
+### Mito 5: «Otros idiomas y el código cuestan lo mismo que el inglés»
 
-**Lo que es cierto.** Los tokenizadores se construyen con grandes colecciones de texto donde suele dominar el inglés, por lo que el español, el portugués, el alemán o el vietnamita a menudo se parten en más piezas. El código y el JSON con formato "bonito" suman tokens por la sangría, los corchetes, las comillas y los nombres largos. No existe un multiplicador único en el que confiar.
+**Lo cierto:** Los tokenizadores se construyen con grandes colecciones de texto donde suele dominar el inglés, por lo que el español, el portugués, el alemán o el vietnamita a menudo se parten en más piezas. El código y el JSON con formato «bonito» suman tokens por la sangría, los corchetes, las comillas y los nombres largos. No existe un multiplicador único en el que confiar.
 
-**Evidencia.** El artículo de ayuda de OpenAI ya citado señala que los recuentos varían según el idioma. Aquí no hicimos un benchmark propio, así que el hábito seguro es medir tu propio texto (ver la sección siguiente).
+**Evidencia:** El artículo de ayuda de OpenAI ya citado señala que los recuentos varían según el idioma. Aquí no hicimos un benchmark propio, así que el hábito seguro es medir tu propio texto (ver la sección siguiente).
 
-### Mito 6: "El conteo de tokens es exacto"
+### Mito 6: «El conteo de tokens es exacto»
 
-**Lo que es cierto.** Los contadores son muy útiles, pero no perfectos para prever una factura. Anthropic describe su cifra como una estimación y el número real puede diferir un poco.
+**Lo cierto:** Los contadores son muy útiles, pero no perfectos para prever una factura. Anthropic describe su cifra como una estimación y el número real puede diferir un poco.
 
-**Evidencia.** La página de [conteo de tokens de Anthropic](https://platform.claude.com/docs/en/build-with-claude/token-counting) lo dice de forma directa. Usa el contador para planificar y los campos de uso que devuelve cada respuesta para saber la verdad.
+**Evidencia:** La página de [conteo de tokens de Anthropic](https://platform.claude.com/docs/en/build-with-claude/token-counting) lo dice de forma directa. Usa el contador para planificar y los campos de uso que devuelve cada respuesta para saber la verdad.
 
 ## Compruébalo tú en cinco minutos
 
@@ -90,16 +90,16 @@ Si haces una pregunta de seguimiento en el mismo chat, muchas aplicaciones reenv
 
 **Cómo se cuenta de verdad.** La mayoría de los tokenizadores usan alguna variante de codificación por pares de bytes (BPE): las secuencias de caracteres frecuentes pasan a ser una sola entrada del vocabulario y las raras se parten. Por eso `agua` puede ser un token y un apellido poco común, varios.
 
-**Costo de un chat largo (con supuestos).** Imagina un chat que empieza con un prompt de sistema de 1000 tokens y en el que cada turno añade 500 tokens (tu mensaje más la respuesta), sin caché. El turno *n* envía unos 1000 + 500 x (n - 1) tokens de entrada. En 10 turnos te facturan unos 32500 tokens de entrada, aunque el chat termine en unos 6000. El costo es `(entrada x precio_in + salida x precio_out) / 1000000`, con los precios por millón de tokens de la página de tu proveedor.
+**Coste de un chat largo (con supuestos).** Imagina un chat que empieza con un prompt del sistema de 1000 tokens y en el que cada turno añade 500 tokens (tu mensaje más la respuesta), sin caché. El turno *n* envía unos 1000 + 500 x (n - 1) tokens de entrada. En 10 turnos te facturan unos 32.500 tokens de entrada, aunque el chat termine en unos 6000. El coste es `(entrada x precio_in + salida x precio_out) / 1000000`, con los precios por millón de tokens de la página de tu proveedor.
 
 **Fallos típicos que conviene vigilar:**
 
 - Estimar a partir del número de palabras en español, portugués, código o JSON.
-- Olvidar la entrada oculta: definiciones de herramientas, prompts de sistema y documentos recuperados.
+- Olvidar la entrada oculta: definiciones de herramientas, prompts del sistema y documentos recuperados.
 - Poner un límite de salida muy bajo y recibir la respuesta cortada a media frase.
 - Reutilizar una estimación vieja después de que el proveedor cambió el tokenizador.
 
-**Cuándo esto NO aplica.** Si usas una aplicación de chat de tarifa plana y nunca llegas a los límites, contar tokens no te compensa el tiempo. Además, la regla de los cuatro caracteres está pensada para el inglés; en otros idiomas, mide.
+**Cuándo esto no se aplica:** Si usas una aplicación de chat de tarifa plana y nunca llegas a los límites, contar tokens no te compensa el tiempo. Además, la regla de los cuatro caracteres está pensada para el inglés; en otros idiomas, mide.
 
 ¿Quieres un recordatorio de una sola página? Descarga la [guía rápida gratuita de tokens](@res:tokens) que encontrarás más abajo y tenla junto al teclado.
 
@@ -110,7 +110,9 @@ Si haces una pregunta de seguimiento en el mismo chat, muchas aplicaciones reenv
 - El idioma, el código, el formato y el tokenizador del modelo cambian el recuento: usa un contador real cuando importe.
 - Chats nuevos, prompts enfocados y caching son los ahorros más fáciles.
 
-**Fuentes (revisadas el 2026-12-02)**
+## Fuentes
+
+**Última verificación: 2026-12-02.**
 
 - [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
 - [OpenAI tiktoken en GitHub](https://github.com/openai/tiktoken)

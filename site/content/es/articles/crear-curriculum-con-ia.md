@@ -25,7 +25,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 Reescribe mi CV. Hazlo increíble.
 ```
 
-Ese prompt de una línea es el primer error más común y explica casi todos los demás. Un modelo sin hechos y sin reglas describirá al candidato que mejor suene, y ese candidato puede haber "liderado un equipo de doce" y "dominado Kubernetes" cuando tú no hiciste ninguna de las dos cosas. Las herramientas para **crear un currículum con IA** no son máquinas de la verdad. Son editores que predicen texto fluido a partir de lo que les entregas.
+Ese prompt de una línea es el primer error más común y explica casi todos los demás. Un modelo sin hechos y sin reglas describirá al candidato que mejor suene, y ese candidato puede haber «liderado un equipo de doce» y «dominado Kubernetes» cuando tú no hiciste ninguna de las dos cosas. Las herramientas para **crear un currículum con IA** no son máquinas de la verdad. Son editores que predicen texto fluido a partir de lo que les entregas.
 
 Esta página está organizada como una lista de errores que se cometen, cada uno con qué pasa, por qué pasa y cómo arreglarlo. Corrígelos en orden y acabarás con un CV que pueden leer tanto un reclutador como una herramienta de filtrado, y que puedes defender línea por línea en una entrevista. El mismo consejo vale tanto si lo llamas currículum como CV, y tanto si usas un chatbot gratuito como un creador especializado.
 
@@ -41,12 +41,12 @@ Nuestra guía sobre [alucinaciones de la IA](@guide:hallucination) explica por q
 
 **Qué pasa:** pegas un CV antiguo y escaso y pides mejoras, así que el modelo completa los huecos con relleno verosímil.
 **Por qué:** un modelo de lenguaje tiene que producir algo, y sin hechos el texto más probable es el genérico.
-**Solución:** antes de abrir ninguna herramienta, escribe un documento sencillo llamado "hechos de origen". Recoge, para cada empleo, la empresa, tu cargo, el mes de inicio y de fin y de qué eras responsable. Añade los resultados que puedas respaldar, las herramientas divididas en "a diario", "a veces" y "solo un poco", y la formación con fechas. Marca con un signo de interrogación todo lo que no tengas claro. Si no sabes una cifra, déjala fuera o ve a buscarla en un informe o panel antiguo. Una frase creíble sin número vale más que un invento con apariencia de precisión.
+**Solución:** antes de abrir ninguna herramienta, escribe un documento sencillo llamado «hechos de origen». Recoge, para cada empleo, la empresa, tu cargo, el mes de inicio y de fin y de qué eras responsable. Añade los resultados que puedas respaldar, las herramientas divididas en «a diario», «a veces» y «solo un poco», y la formación con fechas. Marca con un signo de interrogación todo lo que no tengas claro. Si no sabes una cifra, déjala fuera o ve a buscarla en un informe o panel antiguo. Una frase creíble sin número vale más que un invento con apariencia de precisión.
 
 ### Error 2: saltarte la oferta de empleo
 
 **Qué pasa:** la reescritura suena pulida pero no usa nada del lenguaje de la empresa, así que un reclutador cansado o una búsqueda por palabras clave no encuentra nada que coincida.
-**Por qué:** si la oferta dice "gestión de stakeholders" y tu CV dice "tratar con personas", puede que describas la misma habilidad con otras palabras.
+**Por qué:** si la oferta dice «gestión de stakeholders» y tu CV dice «tratar con personas», puede que describas la misma habilidad con otras palabras.
 **Solución:** pega la oferta en un chat nuevo y pide solo una lista, sin reescribir nada todavía:
 
 ```text
@@ -61,7 +61,7 @@ Después decides tú qué puntos son ciertos en tu caso. Usar las palabras de la
 
 **Qué pasa:** detalles de un empleo se cuelan en otro y no puedes saber de dónde salió cada línea.
 **Por qué:** un prompt largo con muchos puestos le da al modelo más margen para mezclar y suavizar.
-**Solución:** reescribe un puesto cada vez. Dale al modelo los hechos de origen de ese empleo, la lista de palabras clave y reglas estrictas: "Eres un editor. No añades hechos. Usa solo la información que te he dado. Si falta una cifra, escribe [NUMBER?] en lugar de adivinar. Empieza cada viñeta con un verbo fuerte, máximo 20 palabras. Da de 4 a 6 viñetas y enumera todo aquello de lo que no estés seguro". Nuestra [guía para escribir prompts](@guide:prompts) explica por qué las reglas ganan a las peticiones vagas, y la guía de ingeniería de prompts profundiza más. El marcador es la parte más útil: cada [NUMBER?] señala un punto donde el modelo quería inventar algo, así que puedes aportar una cifra real o quitar la afirmación.
+**Solución:** reescribe un puesto cada vez. Dale al modelo los hechos de origen de ese empleo, la lista de palabras clave y reglas estrictas: «Eres un editor. No añades hechos. Usa solo la información que te he dado. Si falta una cifra, escribe [NUMBER?] en lugar de adivinar. Empieza cada viñeta con un verbo fuerte, máximo 20 palabras. Da de 4 a 6 viñetas y enumera todo aquello de lo que no estés seguro». Nuestra [guía para escribir prompts](@guide:prompts) explica por qué las reglas ganan a las peticiones vagas, y la guía de ingeniería de prompts profundiza más. El marcador es la parte más útil: cada [NUMBER?] señala un punto donde el modelo quería inventar algo, así que puedes aportar una cifra real o quitar la afirmación.
 
 ## Errores en la salida
 
@@ -78,7 +78,7 @@ Después decides tú qué puntos son ciertos en tu caso. Usar las palabras de la
 + Usé Kubernetes para despliegues, unas pocas veces al mes
 ```
 
-Las mentiras silenciosas habituales son que "ayudé con" pase a "lideré", "usé" a "dominé" y "asistí a" a "gestioné".
+Las mentiras silenciosas habituales son que «ayudé con» pase a «lideré», «usé» a «dominé» y «asistí a» a «gestioné».
 
 ### Error 5: ignorar cómo lee el archivo el software
 
@@ -88,7 +88,7 @@ Las mentiras silenciosas habituales son que "ayudé con" pase a "lideré", "usé
 
 ### Error 6: perder tu propia voz
 
-**Qué pasa:** el resumen parece un folleto, con frases como "profesional orientado a resultados" que los responsables de contratación ven en muchos CV.
+**Qué pasa:** el resumen parece un folleto, con frases como «profesional orientado a resultados» que los responsables de contratación ven en muchos CV.
 **Por qué:** el modelo tira de la formulación más común.
 **Solución:** lee el resumen en voz alta. Si suena a anuncio, reescríbelo con sencillez: qué haces y para quién. Pide tres opciones y combina las partes que más te gusten, o pega dos párrafos que hayas escrito con naturalidad y pide al modelo que iguale ese tono. Tú sigues siendo el autor; la herramienta es el editor.
 
@@ -102,7 +102,7 @@ Las mentiras silenciosas habituales son que "ayudé con" pase a "lideré", "usé
 
 La revisión en verde, amarillo y rojo basta para una tarde. Si te presentas a muchos empleos, necesitas algo más sólido, porque cada versión adaptada es otra ocasión para que se cuele una pequeña mentira.
 
-**Lleva un registro de pruebas.** Un archivo, una fila por afirmación: el texto de la viñeta, la fuente real (un informe antiguo, una evaluación de desempeño, un repositorio, un compañero que pueda confirmarlo) y una nota de confianza. Una viñeta sin fila de fuente no sale de casa. Cuando un reclutador pregunte "¿cómo mediste eso?", el registro es tu respuesta.
+**Lleva un registro de pruebas.** Un archivo, una fila por afirmación: el texto de la viñeta, la fuente real (un informe antiguo, una evaluación de desempeño, un repositorio, un compañero que pueda confirmarlo) y una nota de confianza. Una viñeta sin fila de fuente no sale de casa. Cuando un reclutador pregunte «¿cómo mediste eso?», el registro es tu respuesta.
 
 **Haz una segunda pasada con un prompt de auditoría.** Tras la reescritura, abre un chat nuevo y pega solo los hechos y las viñetas finales:
 
@@ -124,18 +124,18 @@ Trátalo como una prueba rápida, no como una demostración. Un modelo que revis
 | Puestos que valoran habilidades distintas | Resumen y habilidades adaptados, mismos hechos | Cambia la redacción, no los hechos |
 | Cientos de candidaturas | CV maestro más una breve carta adaptada | Las reescrituras completas no escalan e invitan a errores |
 
-Otros modos de fallo: el relleno de palabras clave que hace ilegibles las viñetas, las fechas "suavizadas" para ocultar un hueco, las listas de herramientas que mezclan el uso diario con un único tutorial y todas las viñetas empezando con el mismo verbo porque el prompt lo decía. Además, una afirmación inflada es fácil de poner a prueba en una entrevista o en un filtro técnico.
+Otros modos de fallo: el relleno de palabras clave que hace ilegibles las viñetas, las fechas «suavizadas» para ocultar un hueco, las listas de herramientas que mezclan el uso diario con un único tutorial y todas las viñetas empezando con el mismo verbo porque el prompt lo decía. Además, una afirmación inflada es fácil de poner a prueba en una entrevista o en un filtro técnico.
 
-**Cuándo este consejo NO se aplica.** Los CV académicos, las candidaturas médicas, jurídicas y de la administración pública, y cualquier país o sector con formatos fijos y credenciales verificadas siguen sus propias reglas, y algunos exigen formularios concretos. Las recomendaciones y las redes personales también cambian el panorama, porque primero lee tu CV una persona. En esos casos usa la IA solo para corregir y sigue la plantilla oficial.
+**Cuándo esto no se aplica:** Los CV académicos, las candidaturas médicas, jurídicas y de la administración pública, y cualquier país o sector con formatos fijos y credenciales verificadas siguen sus propias reglas, y algunos exigen formularios concretos. Las recomendaciones y las redes personales también cambian el panorama, porque primero lee tu CV una persona. En esos casos usa la IA solo para corregir y sigue la plantilla oficial.
 
 ## Pruébalo con un prompt reutilizable
 
-No tienes que inventar estos prompts desde cero. Llévate nuestra hoja gratuita de plantillas de prompts, que incluye un prompt de estilo editor con la regla "no añadas hechos" que puedes adaptar. Descarga la [hoja de plantillas de prompts](@res:prompts), pega tus hechos de origen y trabaja un puesto cada vez. Si estás comparando herramientas donde ejecutarlo, nuestra lista de las [mejores herramientas de IA gratis](@guide:best-free-ai-tools) es un buen punto de partida, y si más adelante quieres automatizar tareas repetitivas de la búsqueda de empleo, el tutorial de n8n para principiantes muestra cómo se construye un flujo sencillo.
+No tienes que inventar estos prompts desde cero. Llévate nuestra hoja gratuita de plantillas de prompts, que incluye un prompt de estilo editor con la regla «no añadas hechos» que puedes adaptar. Descarga la [hoja de plantillas de prompts](@res:prompts), pega tus hechos de origen y trabaja un puesto cada vez. Si estás comparando herramientas donde ejecutarlo, nuestra lista de las [mejores herramientas de IA gratis](@guide:best-free-ai-tools) es un buen punto de partida, y si más adelante quieres automatizar tareas repetitivas de la búsqueda de empleo, el tutorial de n8n para principiantes muestra cómo se construye un flujo sencillo.
 
 ## Ideas clave
 
 - La IA funciona mejor para crear un currículum cuando edita hechos que tú aportas, no cuando escribe otros nuevos.
-- Empieza con un documento de "hechos de origen" y prohíbe al modelo usar nada que no esté en él.
+- Empieza con un documento de «hechos de origen» y prohíbe al modelo usar nada que no esté en él.
 - Usa marcadores como [NUMBER?] para que cada suposición se vea y se pueda comprobar.
 - Marca cada línea en verde, amarillo o rojo y borra todo lo que no puedas respaldar.
 - Usa un formato sencillo y las palabras de la empresa para las habilidades que de verdad tienes; ninguna herramienta puede garantizar cómo tratará tu CV un sistema de filtrado concreto.
@@ -152,7 +152,7 @@ No hay pruebas fiables de que los sistemas rechacen automáticamente un texto so
 
 ### ¿Qué IA es mejor para escribir un CV?
 
-Varios asistentes generales, como ChatGPT, Claude y Gemini, pueden hacer el trabajo, y los creadores especializados añaden plantillas y exportación. Las funciones y los límites gratuitos cambian a menudo, así que prueba la versión gratuita de uno o dos y compara cómo respetan tu regla de "no añadas hechos".
+Varios asistentes generales, como ChatGPT, Claude y Gemini, pueden hacer el trabajo, y los creadores especializados añaden plantillas y exportación. Las funciones y los límites gratuitos cambian a menudo, así que prueba la versión gratuita de uno o dos y compara cómo respetan tu regla de «no añadas hechos».
 
 ### ¿Debo poner en mi currículum palabras clave de la oferta?
 

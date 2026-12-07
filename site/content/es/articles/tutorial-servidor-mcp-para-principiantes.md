@@ -41,7 +41,7 @@ Usamos **stdio**, un proceso local que arranca el host. No tiene exposición a l
 
 ## Hito 1: crea el archivo de tareas
 
-Crea una carpeta y un archivo `tasks.txt` con tres o cuatro líneas, por ejemplo "Enviar informe - mar" y "Pedir cita con el dentista - jue".
+Crea una carpeta y un archivo `tasks.txt` con tres o cuatro líneas, por ejemplo «Enviar informe - mar» y «Pedir cita con el dentista - jue».
 
 Resultado esperado: `cat tasks.txt` muestra tus líneas. Anota su ruta absoluta.
 
@@ -106,11 +106,11 @@ En un host como Claude Desktop, la configuración usa una entrada `mcpServers` c
 
 Reinicia el host por completo.
 
-Resultado esperado: el host muestra una nueva herramienta o conector llamado "tasks".
+Resultado esperado: el host muestra una nueva herramienta o conector llamado «tasks».
 
 ## Hito 5: haz una pregunta que necesite la herramienta
 
-Pregunta: "¿Qué vence esta semana?". El host debería mostrar una solicitud de aprobación para `list_tasks`. Así está diseñado: las herramientas son funciones que el modelo puede llamar con la aprobación del usuario. Apruébala.
+Pregunta: «¿Qué vence esta semana?». El host debería mostrar una petición de aprobación para `list_tasks`. Así está diseñado: las herramientas son funciones que el modelo puede llamar con la aprobación del usuario. Apruébala.
 
 Resultado esperado: la respuesta contiene las líneas de tus propias tareas. Lo que ocurrió por debajo: el cliente descubrió la lista de herramientas, el host dio al modelo los nombres, las descripciones y los esquemas, el modelo generó una llamada, el host la envió a tu servidor y el modelo usó el resultado. La salida de las herramientas también consume [ventana de contexto](@guide:context), así que devuelve solo lo necesario.
 
@@ -139,13 +139,13 @@ Antes de añadir una segunda herramienta, haz esta revisión de amenazas:
 | --- | --- |
 | Un archivo o script local para ti | Un pequeño servidor stdio como este |
 | Integración estándar con una app | Un servidor existente en el que confíes, después de leer su código |
-| Tareas programadas basadas en reglas | Un flujo de trabajo fijo, como los de nuestro tutorial de n8n |
+| Tareas programadas basadas en reglas | Un flujo de trabajo fijo, como los de nuestro [tutorial de n8n](@guide:n8n-tutorial-beginners) |
 
-Siguientes pasos: añade una segunda herramienta, expón un archivo como recurso o escribe una plantilla de prompt. La [visión general de Claude Code](https://code.claude.com/docs/en/overview) menciona MCP entre las formas de ampliarlo, y el [inicio de la documentación de MCP](https://modelcontextprotocol.io) enlaza el resto. Para practicar con herramientas sin coste, mira las [mejores herramientas de IA gratis](@guide:best-free-ai-tools).
+Siguientes pasos: añade una segunda herramienta, expón un archivo como recurso o escribe una plantilla de prompt. La [visión general de Claude Code](https://code.claude.com/docs/en/overview) menciona MCP entre las formas de ampliarlo, y el [inicio de la documentación de MCP](https://modelcontextprotocol.io) enlaza el resto. Para practicar con herramientas sin coste, mira las [mejores herramientas de IA gratuitas](@guide:best-free-ai-tools).
 
-**Cuándo este consejo NO se aplica.** Si solo quieres servidores ya hechos, no necesitas escribir uno. Y un servidor stdio en tu portátil es un montaje para aprender; un servidor remoto compartido necesita autenticación, registros y una revisión que van mucho más allá de esta lista.
+**Cuándo esto no se aplica:** Si solo quieres servidores ya hechos, no necesitas escribir uno. Y un servidor stdio en tu portátil es un montaje para aprender; un servidor remoto compartido necesita autenticación, registros y una revisión que van mucho más allá de esta lista.
 
-Antes de dar a cualquier asistente un nuevo poder, lee la [lista de comprobación para agentes de IA](@res:agents), que te ayuda a decidir qué puede hacer un agente, qué necesita aprobación y qué debe quedar fuera de su alcance.
+Antes de dar a cualquier asistente un nuevo poder, lee la [lista de verificación para agentes de IA](@res:agents), que te ayuda a decidir qué puede hacer un agente, qué necesita aprobación y qué debe quedar fuera de su alcance.
 
 ## Ideas clave
 

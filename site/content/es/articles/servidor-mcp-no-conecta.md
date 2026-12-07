@@ -222,9 +222,9 @@ No pegues tu configuración en un chat ni en una incidencia pública para pedir 
 
 ## Prueba el propio comando de arranque
 
-Copia `command` y `args` en un terminal. La [guía de servidores locales](https://modelcontextprotocol.io/docs/develop/connect-local-servers) propone exactamente esto. Un programa que arranca y luego espera entrada es buena señal. Un error suele decir qué falta, como Node.js. Ejecuta solo paquetes en los que confíes, porque corren con tus permisos.
+Copia `command` y `args` en una terminal. La [guía de servidores locales](https://modelcontextprotocol.io/docs/develop/connect-local-servers) propone exactamente esto. Un programa que arranca y luego espera entrada es buena señal. Un error suele decir qué falta, como Node.js. Ejecuta solo paquetes en los que confíes, porque corren con tus permisos.
 
-Si funciona en el terminal pero no en el cliente, compara el entorno:
+Si funciona en la terminal pero no en el cliente, compara el entorno:
 
 - Un servidor stdio hereda solo un conjunto limitado de variables de entorno. Pásale lo que necesita mediante `env`.
 - Puede que el cliente no encuentre el programa. Ejecuta `which npx` (macOS, Linux) y usa la ruta completa en `command`.

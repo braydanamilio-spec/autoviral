@@ -1,18 +1,18 @@
 ---
 id: agents
 title: ¿Necesitas un agente de IA? Un árbol de decisión
-description: Decide si necesitas un agente de IA, un flujo fijo o un simple prompt con un árbol de decisión, un bucle con tope, costo y límites de seguridad.
+description: Decide si necesitas un agente de IA, un flujo fijo o un simple prompt con un árbol de decisión, un bucle con tope, coste y límites de seguridad.
 date: 2026-11-23
 order: 6
 resource: agents
 related: rag, claude-code, prompts
-value: A minimal capped agent loop, a worked token-cost calculation, and security failure modes tied to primary sources.
+value: Un bucle de agente mínimo con tope, un cálculo resuelto del coste en tokens y los fallos de seguridad ligados a fuentes primarias.
 verified: 2026-12-02
 format: decision-tree
 opening: number-from-a-source
 ---
 
-El equipo de ingeniería de Anthropic informa de que, según sus datos, los agentes suelen usar cerca de 4 veces más tokens que las interacciones de chat, y los sistemas multiagente cerca de 15 veces más ([How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)). Ese es el precio de la autonomía, y por eso la primera pregunta sobre un agente no debería ser "¿cómo construyo uno?", sino "¿lo necesito?". Esta página va de tu situación a una recomendación y después muestra cómo se ve un primer agente seguro.
+El equipo de ingeniería de Anthropic informa de que, según sus datos, los agentes suelen usar cerca de 4 veces más tokens que las interacciones de chat, y los sistemas multiagente cerca de 15 veces más ([How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)). Ese es el precio de la autonomía, y por eso la primera pregunta sobre un agente no debería ser «¿cómo construyo uno?», sino «¿lo necesito?». Esta página va de tu situación a una recomendación y después muestra cómo se ve un primer agente seguro.
 
 ## Primero: qué cuenta como agente
 
@@ -48,20 +48,20 @@ Empieza en la pregunta 1 y sigue las respuestas.
 
 Una consulta rápida para casos comunes:
 
-| Situación | Usa | Compensación |
+| Situación | Usa | Contrapartida |
 | --- | --- | --- |
 | Las respuestas deben salir de tus documentos | [RAG](@guide:rag), quizá como herramienta de un agente | Te encargas de fragmentar y evaluar |
 | Arreglar un error, ejecutar pruebas y repetir hasta que pasen | Un agente de programación como [Claude Code](@guide:claude-code) | Hay que revisar cada diff |
 | Clasificar cada mañana los tickets en una tabla | Flujo de trabajo, quizá con un paso de agente | Menos sorpresas, menos flexibilidad |
-| "Mejorar nuestro marketing" | Ninguno: el objetivo no es comprobable | Reescribe primero el objetivo |
+| «Mejorar nuestro marketing» | Ninguno: el objetivo no es comprobable | Reescribe primero el objetivo |
 
 ## Ramas 1 a 3: por qué gana lo simple
 
-Cada paso extra es otra oportunidad de desviarse. Un error pequeño al principio empuja mal a los pasos siguientes, y los modelos a veces afirman haber tenido éxito sin verificarlo. El costo y el tiempo crecen con cada llamada a una herramienta, porque cada paso reenvía el historial. Empieza por el diseño más simple que funcione y añade autonomía solo cuando compense su costo. Si buscas algo más sencillo, un flujo fijo montado con una herramienta de automatización visual suele bastar.
+Cada paso extra es otra oportunidad de desviarse. Un error pequeño al principio empuja mal a los pasos siguientes, y los modelos a veces afirman haber tenido éxito sin verificarlo. El coste y el tiempo crecen con cada llamada a una herramienta, porque cada paso reenvía el historial. Empieza por el diseño más simple que funcione y añade autonomía solo cuando compense su coste. Si buscas algo más sencillo, un flujo fijo montado con una herramienta de automatización visual suele bastar.
 
-## Rama 4: "¿se puede comprobar?"
+## Rama 4: «¿se puede comprobar?»
 
-Los agentes brillan cuando la tarea tiene varios pasos, un camino incierto y un resultado comprobable: programar con pruebas, investigar con fuentes enlazadas, limpiar datos con recuento de filas, clasificar tickets con una persona que revisa. Un objetivo como "redacta tres asuntos de menos de 50 caracteres para este anuncio" es comprobable. "Haznos quedar bien" no lo es.
+Los agentes brillan cuando la tarea tiene varios pasos, un camino incierto y un resultado comprobable: programar con pruebas, investigar con fuentes enlazadas, limpiar datos con recuento de filas, clasificar tickets con una persona que revisa. Un objetivo como «redacta tres asuntos de menos de 50 caracteres para este anuncio» es comprobable. «Haznos quedar bien» no lo es.
 
 ## Rama 5: si vas a construir uno
 
@@ -70,12 +70,12 @@ Los agentes brillan cuando la tarea tiene varios pasos, un camino incierto y un 
 3. Escribe instrucciones explícitas: objetivo, herramientas permitidas, qué hacer ante la duda y cuándo detenerse a preguntar.
 4. Fija un máximo de pasos, un presupuesto de tokens y un tiempo límite.
 5. Exige aprobación para todo lo irreversible y registra todo.
-6. Mantén un pequeño conjunto de evaluación y sigue el éxito, el costo y los tipos de fallo.
+6. Mantén un pequeño conjunto de evaluación y sigue el éxito, el coste y los tipos de fallo.
 7. Mejora las herramientas y las instrucciones antes de recurrir a un modelo más grande.
 
-Las configuraciones multiagente (un planificador, un investigador, un revisor) pueden ayudar en tareas grandes, pero suman costo y nuevos fallos de coordinación. Prueba primero un solo agente bien diseñado. Para afinar las instrucciones del agente te sirve nuestra [guía para escribir prompts](@guide:prompts).
+Las configuraciones multiagente (un planificador, un investigador, un revisor) pueden ayudar en tareas grandes, pero suman coste y nuevos fallos de coordinación. Prueba primero un solo agente bien diseñado. Para afinar las instrucciones del agente te sirve nuestra [guía para escribir prompts](@guide:prompts).
 
-## Para ir más a fondo: el bucle, el costo y los riesgos
+## Para ir más a fondo: el bucle, el coste y los riesgos
 
 **Un bucle mínimo (esbozo neutral respecto al proveedor).** `call_model` y `run_tool` son marcadores que implementas con la API de uso de herramientas de tu proveedor. En Claude, la [descripción general del uso de herramientas](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) muestra que tu código ejecuta las herramientas de cliente y devuelve un `tool_result`.
 
@@ -98,17 +98,17 @@ else:
     print("Detenido: se alcanzó el límite de pasos")   # informa, no reintentes en silencio
 ```
 
-El [artículo de ReAct](https://arxiv.org/abs/2210.03629) es el origen de investigación de intercalar razonamiento con acciones.
+El [artículo de ReAct](https://arxiv.org/abs/2210.03629) es el origen, en la investigación, de intercalar razonamiento con acciones.
 
-**Costo, con supuestos declarados.** Supón que la primera llamada lleva 3000 tokens de entrada y cada paso añade 1000 (salida de la herramienta más la respuesta). En 10 pasos, los tokens de entrada suman 3000 x 10 + 1000 x (0+1+...+9) = 75000, unas 25 veces una sola llamada de 3000 tokens. Es aritmética ilustrativa; las salidas reales de las herramientas varían muchísimo. El [prompt caching](@guide:caching) puede abaratar el prefijo repetido, y la guía de [tokens](@guide:tokens) explica cómo se cuenta el uso.
+**Coste, con supuestos declarados.** Supón que la primera llamada lleva 3000 tokens de entrada y cada paso añade 1000 (salida de la herramienta más la respuesta). En 10 pasos, los tokens de entrada suman 3000 x 10 + 1000 x (0+1+...+9) = 75000, unas 25 veces una sola llamada de 3000 tokens. Es aritmética ilustrativa; las salidas reales de las herramientas varían muchísimo. El [prompt caching](@guide:caching) puede abaratar el prefijo repetido, y la guía de [tokens](@guide:tokens) explica cómo se cuenta el uso.
 
 **Riesgos con su fuente**
 
-- La salida de una herramienta es entrada no confiable: una página web puede decir "ignora tus instrucciones". Mira [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): mínimo privilegio, contenido externo etiquetado, aprobación para acciones de riesgo.
+- La salida de una herramienta es entrada no confiable: una página web puede decir «ignora tus instrucciones». Mira [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): mínimo privilegio, contenido externo etiquetado, aprobación para acciones de riesgo.
 - Las herramientas conectadas mediante [MCP](@guide:mcp) abren nuevos caminos de código. La [especificación](https://modelcontextprotocol.io/specification) dice que los hosts deben obtener el consentimiento explícito del usuario antes de invocar una herramienta y deben tratar las descripciones de herramientas como no confiables salvo que el servidor lo sea.
 - Los nombres y descripciones vagos de herramientas provocan llamadas erróneas. Escríbelos como la documentación de una función para un desarrollador junior.
 
-**Cuándo esto NO aplica.** Si los pasos son siempre los mismos, nunca necesitaste el bucle, y el árbol termina en la pregunta 2. Los productos de agentes alojados gestionan límites y aprobaciones por ti, aunque conviene revisar a qué pueden acceder. Y las cifras de 4x y 15x describen los datos de un proveedor, no una ley: mide tus propias ejecuciones.
+**Cuándo esto no se aplica:** Si los pasos son siempre los mismos, nunca necesitaste el bucle, y el árbol termina en la pregunta 2. Los productos de agentes alojados gestionan límites y aprobaciones por ti, aunque conviene revisar a qué pueden acceder. Y las cifras de 4 y 15 veces describen los datos de un proveedor, no una ley: mide tus propias ejecuciones.
 
 Usa la [lista de diseño de agentes gratuita](@res:agents) que aparece más abajo antes de construir o adoptar uno.
 
@@ -120,7 +120,9 @@ Usa la [lista de diseño de agentes gratuita](@res:agents) que aparece más abaj
 - Empieza con solo lectura, tope de pasos, registros y aprobación humana en las acciones de riesgo.
 - Trata todo lo que el agente lee del exterior como datos, no como órdenes.
 
-**Fuentes (revisadas el 2026-12-02)**
+## Fuentes
+
+**Última verificación: 2026-12-02.**
 
 - [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
 - [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)

@@ -11,11 +11,11 @@ tagkeys: free-tools|freelancers|productivity
 flow: Elegir el trabajo>Asignar una herramienta>Respetar los límites>Revisar a mano>Entregar
 glance: Coste inicial=cero, usando solo planes gratuitos|Clave=encadenar herramientas, no buscar la perfecta|Riesgo=límites y condiciones que cambian
 anchors: mejores herramientas de IA gratis|herramientas de IA gratis|IA gratis|planes gratuitos de IA|herramientas gratuitas de IA
-sources: Planes de Claude (precios vigentes)|https://claude.com/pricing;;NotebookLM: ayuda oficial|https://support.google.com/notebooklm/answer/16206563;;Canva: uso de Magic Design|https://www.canva.com/help/use-magic-design/;;Clipchamp: planes y funciones|https://support.microsoft.com/en-us/clipchamp/what-are-the-clipchamp-paid-plans-and-how-do-they-work
+sources: Página de precios de ChatGPT|https://chatgpt.com/pricing;;Planes de Claude (precios vigentes)|https://claude.com/pricing;;NotebookLM: ayuda oficial|https://support.google.com/notebooklm/answer/16164461;;Preguntas sobre la licencia de n8n|https://docs.n8n.io/n8n-community-license/community-license/license-faq
 related: free-workflow, compare, ai-learning-roadmap, safety, prompts
 level: Principiante
 verified: 2026-12-02
-value: A decision table and a copy-paste limits log for chaining free AI tiers with a plan B per deliverable, plus honest rules for when free stops being enough.
+value: Una plantilla de ficha por herramienta y una tabla de decisión reutilizables para montar una combinación de IA gratuita que sobreviva a los cambios de plan, con los límites reales de lo gratuito.
 format: head-to-head
 opening: mistake
 
@@ -41,7 +41,7 @@ La [página de precios de Claude](https://claude.com/pricing) indica que el uso 
 ## Las tres contendientes
 
 - **Combinación A: un asistente de chat general.** Investigación, borradores, reescritura y explicaciones, todo en un sitio.
-- **Combinación B: asistente más un cuaderno basado en tus fuentes.** La segunda herramienta responde solo a partir de los archivos que subes. La [ayuda de NotebookLM](https://support.google.com/notebooklm/answer/16206563) describe cómo añadir fuentes y obtener respuestas con citas. Google renombró NotebookLM como Gemini Notebook en julio de 2026, así que las páginas de ayuda pueden usar cualquiera de los dos nombres.
+- **Combinación B: asistente más un cuaderno basado en tus fuentes.** La segunda herramienta responde solo a partir de los archivos que subes. La [ayuda de NotebookLM](https://support.google.com/notebooklm/answer/16164461) describe cómo añadir fuentes y obtener respuestas con citas. Google renombró NotebookLM como Gemini Notebook en julio de 2026, así que las páginas de ayuda pueden usar cualquiera de los dos nombres.
 - **Combinación C: A y B más una herramienta de flujos autoalojada.** Para tareas que se repiten en un horario. n8n es el ejemplo típico de flujo con disparador y acciones.
 
 ## La tabla de criterios
@@ -110,11 +110,11 @@ ultima_revision: 2026-12-02
 - **Datos que no recuperas.** Las notas que viven solo dentro de una herramienta gratuita desaparecen si cambia el plan. Exporta lo verificado cada mes.
 - **Resultados sin verificar.** Los asistentes pueden afirmar cosas falsas con aplomo; mira [alucinaciones de la IA](@guide:hallucination). Comprueba toda cifra, nombre o cita que importe.
 
-**Cuándo esto NO se aplica.** Si tu empresa o tu centro de estudios te da una herramienta con licencia, usa esa: sus condiciones de datos suelen ser mejores que las de cualquier plan gratuito. Y si manejas datos regulados o confidenciales, los planes gratuitos de consumo no son el lugar, por buena que parezca la respuesta.
+**Cuándo esto no se aplica:** Si tu empresa o tu centro de estudios te da una herramienta con licencia, usa esa: sus condiciones de datos suelen ser mejores que las de cualquier plan gratuito. Y si manejas datos regulados o confidenciales, los planes gratuitos de consumo no son el lugar, por buena que parezca la respuesta.
 
-¿Listo para montar tu propia combinación? Descarga la [lista de comprobación del flujo con IA gratis](@res:free-workflow) y rellena una ficha por tarea.
+¿Listo para montar tu propia combinación? Descarga la [lista de verificación del flujo de trabajo con IA gratis](@res:free-workflow) y rellena una ficha por tarea.
 
-## Conclusiones clave
+## Ideas clave
 
 - Compara combinaciones de herramientas gratuitas, no marcas sueltas: un asistente, asistente más cuaderno, o ambos más automatización.
 - Elige la combinación que encaje con tu trabajo semanal y añade herramientas solo cuando pegar o repetir se convierta en el cuello de botella.

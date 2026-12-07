@@ -15,7 +15,7 @@ sources: Anthropic: panorama de modelos|https://platform.claude.com/docs/en/abou
 related: compare, tokens, caching, context
 level: Intermedio
 verified: 2026-12-02
-value: A copy-paste blind-evaluation sheet and a stated-assumptions cost formula, plus the effort-versus-model lever and a when-not-to-bother rule.
+value: Una hoja de evaluación a ciegas lista para copiar y pegar, una fórmula de coste con los supuestos a la vista, la palanca del esfuerzo frente al modelo y una regla para saber cuándo no merece la pena.
 format: decision-tree
 opening: definition-contrast
 ---
@@ -64,7 +64,7 @@ Una regla sencilla: si una respuesta errónea te cuesta una hora de arreglos aun
 
 ### P3: la longitud
 
-¿Cuánto texto tiene que sostener el modelo a la vez? Lee sobre la [ventana de contexto](@guide:context) y los [tokens](@guide:tokens): las entradas largas cuestan más y pueden forzar a los modelos. Con un informe largo, entrega el texto completo y comprueba los puntos clave contra el original.
+¿Cuánto texto tiene que sostener el modelo a la vez? Lee sobre la [ventana de contexto](@guide:context) y los [tokens](@guide:tokens): las entradas largas cuestan más y pueden poner a prueba a los modelos. Con un informe largo, entrega el texto completo y comprueba los puntos clave contra el original.
 
 ### P4: el volumen
 
@@ -133,15 +133,13 @@ Usa el mismo prompt en todas las filas. Si un modelo incumple la regla obligator
 - **Ignorar las retiradas:** los fabricantes retiran versiones antiguas según calendarios publicados (mira la [página de retiradas de Anthropic](https://platform.claude.com/docs/en/about-claude/model-deprecations)); fija una versión en tus automatizaciones y pon un recordatorio.
 - **Dejar la política de datos para el final:** por eso P1 está arriba del árbol.
 
-### Cuándo esto NO se aplica
-
-Si tu aplicación elige el modelo por ti, o tu empresa impone uno, no puedes escoger nivel, y lo útil es la prueba: aprende en qué falla y compénsalo en tu prompt. Los precios de este artículo no son cifras reales a propósito, así que consulta siempre las páginas de los fabricantes.
+**Cuándo esto no se aplica:** si tu aplicación elige el modelo por ti, o tu empresa impone uno, no puedes escoger nivel, y lo útil es la prueba: aprende en qué falla y compénsalo en tu prompt. Los precios de este artículo no son cifras reales a propósito, así que consulta siempre las páginas de los fabricantes.
 
 ## Descarga la hoja de comparación
 
 ¿Quieres una estructura para tus propias pruebas? Usa el [recurso gratuito](@res:free-workflow) para anotar en un solo sitio tu tarea, tus restricciones, las puntuaciones y la elección final.
 
-## Conclusiones clave
+## Ideas clave
 
 - Empieza por la tarea y las restricciones, no por una clasificación ni una marca.
 - Resuelve primero la sensibilidad de los datos; luego el coste del error, la longitud, el volumen y las herramientas.

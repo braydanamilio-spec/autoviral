@@ -40,12 +40,12 @@ El ejemplo siguiente va de inglés a francés:
 | Término de origen | Francés aprobado | Nota |
 | --- | --- | --- |
 | workspace | espace de travail | El área compartida, no un escritorio |
-| billing account | compte de facturation | No abreviar como "compte" |
+| billing account | compte de facturation | No abreviar como «compte» |
 | workspace owner | propriétaire de l'espace de travail | Un rol con permisos adicionales |
 
 ## Error 2: enviar una petición enorme o frases sueltas
 
-Una petición enorme es difícil de comprobar y puede topar con un límite de salida; mira [qué son los tokens](@guide:tokens) y [cómo funciona la ventana de contexto](@guide:context). Las frases sueltas pierden el contexto que decide qué significa «it» o «charge». Divide por título o por sección, conserva los saltos de párrafo y numera los archivos.
+Una petición enorme es difícil de comprobar y puede toparse con un límite de salida; mira [qué son los tokens](@guide:tokens) y [cómo funciona la ventana de contexto](@guide:context). Las frases sueltas pierden el contexto que decide qué significa «it» o «charge». Divide por título o por sección, conserva los saltos de párrafo y numera los archivos.
 
 Un prompt que puedes adaptar:
 
@@ -63,7 +63,7 @@ Mantén sin cambios de significado los saltos de párrafo, los números, las fec
 Si una frase es ambigua o falta un término en el glosario, indícalo después de la traducción.
 ```
 
-La [guía de prompts de Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) recomienda etiquetas de estilo XML para separar las instrucciones de la entrada, colocar los documentos largos cerca del principio y explicar el motivo de cada instrucción. Hay más en [cómo escribir prompts](@guide:prompts). Si llamas a un modelo por API, pon las reglas permanentes en un system prompt.
+La [guía de prompts de Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) recomienda etiquetas de estilo XML para separar las instrucciones de la entrada, colocar los documentos largos cerca del principio y explicar el motivo de cada instrucción. Hay más en [cómo escribir prompts](@guide:prompts). Si llamas a un modelo por API, pon las reglas permanentes en un [prompt del sistema](@guide:system-prompts).
 
 ## Error 3: suponer que el glosario de la herramienta se comporta como crees
 
@@ -81,7 +81,7 @@ Son API para desarrolladores. Una app o web de consumo de la misma empresa puede
 Una traducción fluida puede aun así saltarse una frase, convertir 30 días en 60 o intercambiar el nombre de un rol. Un script no puede juzgar el estilo, pero sí comparar cosas contables. El siguiente necesita solo Python 3.9 o posterior, sin red ni clave. Hace esto:
 
 1. carga un glosario de dos columnas y rechaza duplicados o celdas vacías;
-2. cuenta primero los términos más largos, para que "workspace" dentro de "workspace owner" no se cuente dos veces;
+2. cuenta primero los términos más largos, para que «workspace» dentro de «workspace owner» no se cuente dos veces;
 3. compara números y `{placeholders}`;
 4. comprueba párrafo por párrafo, tras confirmar que coincide el número de párrafos.
 
@@ -196,7 +196,7 @@ Antes de subir nada, pregunta si el documento puede salir de tu organización. C
 
 Si tu original es un escaneado, [convierte la imagen en texto](@guide:ocr-text) y corrige primero ese texto. Si solo necesitas la idea general y no una traducción, [resumir el documento](@guide:ai-summarize-documents) es una tarea distinta y más pequeña.
 
-## Más a fondo: mantener la consistencia entre versiones
+## Para ir más a fondo: mantener la consistencia entre versiones
 
 Trata el glosario como código fuente. Ponle versión, registra quién aprobó cada cambio y guarda qué versión se usó en cada archivo traducido. Cuando se revise el documento original, traduce solo las secciones cambiadas, pero ejecuta el verificador sobre el documento completo para comparar las secciones antiguas con el glosario nuevo.
 

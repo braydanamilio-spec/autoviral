@@ -5,14 +5,14 @@ description: Un método con criterios para elegir asistente de IA: tarea, contex
 date: 2026-11-26
 order: 9
 related: context, prompts, free-workflow
-value: A routing table, a worked token-cost calculation with stated assumptions and a pitfall list that make the 3-task test faster and harder to bias.
+value: Una tabla de enrutamiento, un cálculo resuelto del coste en tokens con supuestos declarados y una lista de trampas que hacen la prueba de 3 tareas más rápida y más difícil de sesgar.
 verified: 2026-12-02
 sources: Anthropic: panorama de modelos y precios|https://platform.claude.com/docs/en/about-claude/models/overview;;OpenAI: documentación de modelos|https://developers.openai.com/api/docs/models;;Gemini: modelos|https://aistudio.google.com/docs/models;;OpenAI: preguntas frecuentes sobre controles de datos|https://help.openai.com/en/articles/7730893-data-controls-faq;;Anthropic: ¿se usan mis datos para entrenar modelos?|https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training;;NIST: marco de gestión de riesgos de IA|https://www.nist.gov/itl/ai-risk-management-framework
 format: head-to-head
 opening: question
 ---
 
-Cuando tres asistentes responden con fluidez a tu pregunta, ¿qué estás comparando exactamente? La fluidez no, porque los tres la tienen. Las diferencias que importan aparecen en cinco sitios, y casi todas dependen de ti y no del producto. Además, los modelos, los límites y los planes de OpenAI, Anthropic y Google cambian a menudo, de modo que cualquier clasificación fija, incluida la nuestra, caduca. Por eso esta página te da primero los criterios, luego un veredicto sobre cómo juzgar cada uno y una guía breve de "elige esto si". Al final te propone una prueba de una hora para que la decisión descanse en tu propia evidencia.
+Cuando tres asistentes responden con fluidez a tu pregunta, ¿qué estás comparando exactamente? La fluidez no, porque los tres la tienen. Las diferencias que importan aparecen en cinco sitios, y casi todas dependen de ti y no del producto. Además, los modelos, los límites y los planes de OpenAI, Anthropic y Google cambian a menudo, de modo que cualquier clasificación fija, incluida la nuestra, caduca. Por eso esta página te da primero los criterios, luego un veredicto sobre cómo juzgar cada uno y una guía breve de «elige esto si». Al final te propone una prueba de una hora para que la decisión descanse en tu propia evidencia.
 
 ## Los criterios de un vistazo
 
@@ -21,7 +21,7 @@ Cuando tres asistentes responden con fluidez a tu pregunta, ¿qué estás compar
 | Ajuste a la tarea | Tono, estructura y obediencia a las instrucciones en tus tareas | Tu propia prueba lado a lado | Tú |
 | Contexto y archivos | Tamaño de entrada, reglas de archivos, comportamiento al pasarse del límite | Páginas de modelos de [Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview), [OpenAI](https://developers.openai.com/api/docs/models) y [Gemini](https://aistudio.google.com/docs/models) | Tus documentos |
 | Privacidad y datos | Interruptor de entrenamiento, retención, chats temporales, diferencias entre planes | [Controles de datos de OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq), [artículo de Anthropic sobre entrenamiento](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training) | Tus datos y tu empresa |
-| Modelo de precios | Límites del plan gratis, tarifa fija o por uso, chat frente a API | Cada página de precios vigente | Tu volumen |
+| Modelo de precios | Límites del plan gratuito, tarifa fija o por uso, chat frente a API | Cada página de precios vigente | Tu volumen |
 | Ecosistema | Conectores, aplicaciones, API, la suite en la que ya trabajas | La documentación de integraciones de cada producto | Tus herramientas diarias |
 
 Lee la tabla como un mapa, no como un marcador. Ninguna de las cinco filas tiene un ganador permanente.
@@ -61,7 +61,7 @@ Lleva una hora aproximadamente y sustituye opiniones por evidencia.
 2. Escribe un prompt por tarea y mantenlo idéntico en todos los asistentes (mira [cómo escribir mejores prompts](@guide:prompts)).
 3. Ejecuta cada prompt en cada asistente, con el plan que de verdad pagarías. Guarda las respuestas.
 4. Puntúa cada resultado de 1 a 5, a ser posible a ciegas: un amigo mezcla los archivos para que no sepas qué asistente escribió cuál.
-5. Repite una vez con una petición de seguimiento como "hazlo más corto y más formal", para ver cómo gestiona cada uno la edición.
+5. Repite una vez con una petición de seguimiento como «hazlo más corto y más formal», para ver cómo gestiona cada uno la edición.
 
 | Criterio (1-5) | Asistente A | Asistente B | Asistente C |
 | --- | --- | --- | --- |
@@ -79,7 +79,7 @@ Comprueba los datos de cada respuesta. Una respuesta segura de sí misma no es n
 
 ### Cálculo de coste resuelto (con supuestos explícitos)
 
-Supón que resumes informes a través de una API. Supuestos: 15 000 tokens de entrada y 1000 de salida por informe, 100 informes al mes y un precio de 2 USD por millón de tokens de entrada y 10 USD por millón de salida, que es lo que la [descripción de modelos](https://platform.claude.com/docs/en/about-claude/models/overview) de Anthropic indicaba para un modelo el 2026-12-02. Entrada: 15 000 x 100 = 1,5 M de tokens = 3,00 USD. Salida: 1000 x 100 = 0,1 M de tokens = 1,00 USD. Total, unos 4 USD al mes. Sustituye por el precio vigente de cada candidato en su propia página y por tus recuentos reales de tokens (mira [qué son los tokens](@guide:tokens)). Con un uso ligero la API puede costar menos que una suscripción, mientras que con un uso interactivo intenso puede ganar un plan fijo.
+Supón que resumes informes a través de una API. Supuestos: 15.000 tokens de entrada y 1000 de salida por informe, 100 informes al mes y un precio de 2 USD por millón de tokens de entrada y 10 USD por millón de salida, que es lo que la [descripción de modelos](https://platform.claude.com/docs/en/about-claude/models/overview) de Anthropic indicaba para un modelo el 2026-12-02. Entrada: 15.000 x 100 = 1,5 M de tokens = 3,00 USD. Salida: 1000 x 100 = 0,1 M de tokens = 1,00 USD. Total, unos 4 USD al mes. Sustituye por el precio vigente de cada candidato en su propia página y por tus recuentos reales de tokens (mira [qué son los tokens](@guide:tokens)). Con un uso ligero la API puede costar menos que una suscripción, mientras que con un uso interactivo intenso puede ganar un plan fijo.
 
 ### Trampas que sesgan una comparación
 
@@ -91,11 +91,11 @@ Supón que resumes informes a través de una API. Supuestos: 15 000 tokens de en
 
 Si en tu trabajo te piden justificar la elección, el [Marco de Gestión de Riesgos de IA del NIST](https://www.nist.gov/itl/ai-risk-management-framework), de carácter voluntario, te da un vocabulario para hacerlo.
 
-**Cuándo este consejo NO aplica:** si tu empresa ya impone una herramienta, o solo un producto está aprobado para tus datos, la comparación no tiene sentido. Si chateas unas pocas veces por semana, una prueba de una hora es más esfuerzo del que merece la elección.
+**Cuándo esto no se aplica:** si tu empresa ya impone una herramienta, o solo un producto está aprobado para tus datos, la comparación no tiene sentido. Si chateas unas pocas veces por semana, una prueba de una hora es más esfuerzo del que merece la elección.
 
 ¿Quieres una hoja de puntuación reutilizable? Descarga nuestra [lista de comparación gratuita](@res:free-workflow) y prueba dos asistentes con los mismos prompts.
 
-## Conclusiones clave
+## Ideas clave
 
 - Las clasificaciones y las tablas de funciones envejecen rápido; los criterios y tus propias pruebas, no.
 - Juzga cinco cosas: ajuste a la tarea, tamaño de contexto, ajustes de privacidad, modelo de precios y ecosistema.
@@ -103,7 +103,9 @@ Si en tu trabajo te piden justificar la elección, el [Marco de Gestión de Ries
 - Lee la documentación vigente de cada proveedor sobre límites, planes y políticas de datos.
 - Verifica los datos elijas el asistente que elijas y evita pegar información sensible si no entiendes los ajustes.
 
-**Fuentes (revisadas el 2026-12-02)**
+## Fuentes
+
+**Última verificación: 2026-12-02.**
 
 - [Claude models overview and pricing, Anthropic docs](https://platform.claude.com/docs/en/about-claude/models/overview)
 - [OpenAI models, API docs](https://developers.openai.com/api/docs/models)
@@ -116,7 +118,7 @@ Si en tu trabajo te piden justificar la elección, el [Marco de Gestión de Ries
 
 ### ¿Cuál es el mejor asistente?
 
-No hay una respuesta única, porque "mejor" depende de tus tareas, tu presupuesto y tus necesidades de privacidad. Haz la prueba de 3 tareas con tu propio trabajo y deja que decidan las puntuaciones.
+No hay una respuesta única, porque «mejor» depende de tus tareas, tu presupuesto y tus necesidades de privacidad. Haz la prueba de 3 tareas con tu propio trabajo y deja que decidan las puntuaciones.
 
 ### ¿Vale la pena el plan de pago?
 

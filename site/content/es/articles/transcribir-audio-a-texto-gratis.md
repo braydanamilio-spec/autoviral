@@ -53,15 +53,15 @@ Desmóntalo pieza a pieza.
 
 **La forma de bloque.** La herramienta muestra la transcripción como un solo bloque de texto. No añade encabezados ni nombres de hablantes. La puntuación y las mayúsculas vienen del modelo y pueden ser irregulares. Los párrafos son cosa tuya.
 
-**Las horas y las cantidades.** "14:30" y "25" parecen precisos, lo que hace fácil fiarse de ellos. Vuelve a reproducir esos momentos. Un dígito erróneo se lee con la misma fluidez que uno correcto.
+**Las horas y las cantidades.** «14:30» y «25» parecen precisos, lo que hace fácil fiarse de ellos. Vuelve a reproducir esos momentos. Un dígito erróneo se lee con la misma fluidez que uno correcto.
 
-**La frase intrusa.** "Gracias por ver el vídeo" no encaja en una reunión. La [ficha del modelo Whisper](https://github.com/openai/whisper/blob/main/model-card.md) dice que la salida puede incluir texto que en realidad no se dijo, y que puede haber texto repetido. Escucha ese punto. Si nadie lo dijo, borra las dos copias.
+**La frase intrusa.** «Gracias por ver el vídeo» no encaja en una reunión. La [ficha del modelo Whisper](https://github.com/openai/whisper/blob/main/model-card.md) dice que la salida puede incluir texto que en realidad no se dijo, y que puede haber texto repetido. Escucha ese punto. Si nadie lo dijo, borra las dos copias.
 
-**El sentido invertido.** "El presupuesto ya está aprobado todavía" es raro. Probablemente quien hablaba dijo "no". Una palabra corta invierte la decisión, así que comprueba de oído cada negación.
+**El sentido invertido.** «El presupuesto ya está aprobado todavía» es raro. Probablemente quien hablaba dijo «no». Una palabra corta invierte la decisión, así que comprueba de oído cada negación.
 
 **Los nombres.** Un modelo solo puede adivinar cómo se escribe el nombre de una persona o de un producto. Ten a mano una lista con las grafías correctas y busca cada una.
 
-**El hablante.** Nada muestra quién dijo "pregunta a Lan". La misma ficha del modelo dice que la clasificación de hablantes y la diarización no se han evaluado de forma robusta. Añade los nombres tú, y solo donde estés seguro.
+**El hablante.** Nada muestra quién dijo «pregunta a Lan». La misma ficha del modelo dice que la clasificación de hablantes y la diarización no se han evaluado de forma robusta. Añade los nombres tú, y solo donde estés seguro.
 
 ## Compara las vías gratuitas
 
@@ -71,7 +71,7 @@ Desmóntalo pieza a pieza.
 | [Escritura por voz de Documentos de Google](https://support.google.com/docs/answer/4492226) | La página de ayuda solo describe voz en directo por micrófono | Consulta las condiciones de Google | Necesita Chrome, Edge o Safari |
 | [Transcripción de Word](https://support.microsoft.com/en-us/office/transcribe-your-recordings-7fc2efec-245e-45f0-b053-2a97531ecf57) | Sí: WAV, MP4, M4A, MP3 | Se guarda en tu OneDrive | Necesita una suscripción a Microsoft 365, así que es gratis solo si ya la tienes |
 
-Word separa a los hablantes como "Speaker 1", "Speaker 2" y así sucesivamente, y su página indica un límite mensual de audio subido. Los planes cambian, así que lee la página enlazada antes de confiar en ello. Reproducir un archivo por los altavoces hacia un cuadro de escritura por voz se puede probar, pero añade ruido de la sala y no lo recomendamos.
+Word separa a los hablantes como «Speaker 1», «Speaker 2» y así sucesivamente, y su página indica un límite mensual de audio subido. Los planes cambian, así que lee la página enlazada antes de confiar en ello. Reproducir un archivo por los altavoces hacia un cuadro de escritura por voz se puede probar, pero añade ruido de la sala y no lo recomendamos.
 
 ## Mejora el audio antes de repetir
 
@@ -136,11 +136,11 @@ Para tu propia transcripción, sustituye `SAMPLE` por `open("transcript.txt", en
 
 ## Termina y guárdalo
 
-Lee todo el texto una vez con el audio sonando. Marca lo que no consigas entender como "[ininteligible 12:40]" en lugar de adivinar. Conserva la grabación original hasta que el texto haya sido aceptado.
+Lee todo el texto una vez con el audio sonando. Marca lo que no consigas entender como «[ininteligible 12:40]» en lugar de adivinar. Conserva la grabación original hasta que el texto haya sido aceptado.
 
 En un ordenador compartido, ten en cuenta que este sitio también guarda los primeros 80 caracteres de un resultado en el almacenamiento local de tu navegador, para mostrar lo último que hiciste. Borra los datos del sitio si eso importa.
 
-Piensa en las personas de la grabación. Pide permiso antes de grabarlas o transcribirlas. Si piensas pegar el texto en un chatbot para ordenarlo, repasa la [lista de uso seguro de la IA](@res:safety) y la [guía de ajustes de privacidad en IA](@guide:ai-privacy-checklist). Pídele que no cambie los nombres ni los números, y compara después con tu borrador usando la [lista de verificación de datos](@res:hallucination). Nuestra [política de privacidad](@page:privacy) explica cómo trata los datos este sitio.
+Piensa en las personas de la grabación. Pide permiso antes de grabarlas o transcribirlas. Si piensas pegar el texto en un chatbot para ordenarlo, repasa la [lista de uso seguro de la IA](@res:safety) y la [guía de ajustes de privacidad en IA](@guide:ai-privacy-checklist). Pídele que no cambie los nombres ni los números, y compara después con tu borrador usando la [lista de verificación de datos](@res:hallucination). Nuestra [Política de Privacidad](@page:privacy) explica cómo trata los datos este sitio.
 
 ## Para ir más a fondo
 

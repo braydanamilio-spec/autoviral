@@ -48,7 +48,7 @@ No des por hecho que una suscripción de chat cubre el uso de la API. En el caso
 
 ## Qué hay dentro de una petición
 
-La [visión general de HTTP de MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview) enumera las partes. En términos cotidianos:
+La [visión general de HTTP de MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview) enumera las partes. Dicho en lenguaje cotidiano:
 
 - **Método:** el tipo de acción. `GET` suele leer algo; `POST` envía datos para que se procesen.
 - **Dirección (URL):** qué servicio y qué función. La dirección de cada función suele llamarse endpoint.
@@ -59,7 +59,7 @@ Un ejemplo real del contrato: la [visión general de la API de Claude](https://p
 
 JSON es simplemente texto con campos con nombre, como `{"text": "hello"}`. Si quieres que la propia respuesta de un modelo siga una forma fija, eso es otro tema: consulta [JSON fiable de un LLM](@guide:structured-output).
 
-## Qué vuelve
+## Qué recibes de vuelta
 
 Una respuesta lleva un **código de estado**, cabeceras y normalmente un cuerpo. Lee primero el código. Estos significados siguen la [referencia de códigos de estado de MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status):
 

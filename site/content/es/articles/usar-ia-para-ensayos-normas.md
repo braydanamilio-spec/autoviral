@@ -32,15 +32,15 @@ No existe una norma única para todo el mundo. Dos páginas oficiales de univers
 
 | Pregunta | Página para estudiantes de la University of Sydney | Página de orientación de la University of Birmingham |
 |---|---|---|
-| ¿Dónde se puede usar la IA? | Las evaluaciones abiertas la permiten; las supervisadas ("seguras") en general la prohíben salvo que la guía de la asignatura la permita | La tarea o el módulo decide si está permitida |
+| ¿Dónde se puede usar la IA? | Las evaluaciones abiertas la permiten; las supervisadas («seguras») en general la prohíben salvo que la guía de la asignatura la permita | La tarea o el módulo decide si está permitida |
 | ¿Qué hay que declarar? | El uso de IA, incluidas las herramientas de traducción, paráfrasis y referencias; queda excluida la corrección básica de ortografía y gramática | Si se usó IA como apoyo en la evaluación, nombrando la herramienta y describiendo su uso |
 | ¿Qué te pueden pedir que muestres? | Se aconseja guardar registros de uso y copias de las respuestas de la IA | Los prompts, las respuestas y los cambios que hiciste |
 
-Ambas páginas se consultaron el 5 de diciembre de 2026 y pueden cambiar. Se aplican a sus propios estudiantes, no a ti salvo que estudies allí. La que cuenta es la indicación de tu docente para este trabajo.
+Ambas páginas se consultaron el 2026-12-05 y pueden cambiar. Se aplican a sus propios estudiantes, no a ti salvo que estudies allí. La que cuenta es la indicación de tu docente para este trabajo.
 
 ## Antes de abrir la herramienta de IA
 
-- Lee el enunciado del trabajo, el programa del curso y la normativa de integridad de tu centro. Busca en cada uno "IA", "generativa" y "asistencia".
+- Lee el enunciado del trabajo, el programa del curso y la normativa de integridad de tu centro. Busca en cada uno «IA», «generativa» y «asistencia».
 - Averigua qué usos se permiten: explicar un tema, lluvia de ideas, esquema, comentarios sobre un borrador, corrección lingüística o traducción. El permiso para uno no es permiso para todos.
 - Comprueba cómo debes declarar el uso y si tienes que conservar o entregar tus chats.
 - Si la norma no dice nada, no interpretes el silencio como un sí. Pregunta.
@@ -63,11 +63,11 @@ Cuando estos usos están permitidos, el pensamiento sigue siendo tuyo. Cuando no
 
 | Fase | Petición razonable | Lo que sigue siendo tu trabajo |
 |---|---|---|
-| Comprensión | "Explica esta idea y luego ponme preguntas sobre ella" | Leer los textos asignados |
-| Pregunta | "¿Qué resulta vago en mi pregunta de investigación?" | Elegir la pregunta |
-| Esquema | "¿Qué objeción ignora mi esquema?" | Decidir el argumento |
-| Borrador | "Enumera los párrafos donde la tesis no está clara. No reescribas" | Escribir y revisar |
-| Fuentes | "Sugiere términos de búsqueda para este tema" | Encontrar, leer y citar las fuentes |
+| Comprensión | «Explica esta idea y luego ponme preguntas sobre ella» | Leer los textos asignados |
+| Pregunta | «¿Qué resulta vago en mi pregunta de investigación?» | Elegir la pregunta |
+| Esquema | «¿Qué objeción ignora mi esquema?» | Decidir el argumento |
+| Borrador | «Enumera los párrafos donde la tesis no está clara. No reescribas» | Escribir y revisar |
+| Fuentes | «Sugiere términos de búsqueda para este tema» | Encontrar, leer y citar las fuentes |
 
 Un prompt que fija el límite desde el principio:
 
@@ -89,7 +89,7 @@ Las herramientas de IA pueden afirmar cosas falsas con seguridad, incluidos libr
 
 Usa una regla sencilla: nada entra en tu ensayo hasta que hayas abierto el original y encontrado allí la afirmación. MLA da un consejo equivalente para las fuentes que menciona una respuesta de IA: consulta y cita la fuente original, no el resumen que hace la IA. La guía sobre [usar la IA para artículos científicos](@guide:ai-for-research-papers) muestra una forma de leer por capas y comprobar cada referencia. Si usas una herramienta para [resumir un documento largo](@guide:ai-summarize-documents), vuelve a las páginas que piensas citar.
 
-Ten cuidado con lo que subes. La página de Sydney pide a los estudiantes que no introduzcan materiales del curso, trabajos de otros estudiantes ni datos personales. Repasa una [lista de privacidad en IA](@guide:ai-privacy-checklist) antes de pegar un borrador que nombre a personas reales.
+Ten cuidado con lo que subes. La página de Sydney pide a los estudiantes que no introduzcan materiales del curso, trabajos de otros estudiantes ni datos personales. Repasa una [lista de verificación de privacidad en IA](@guide:ai-privacy-checklist) antes de pegar un borrador que nombre a personas reales.
 
 ## Lleva un registro sobre la marcha
 
@@ -100,7 +100,7 @@ Un registro cuesta un minuto por sesión y responde a casi todas las preguntas p
 | (fecha) | (nombre y versión) | Huecos en mi esquema | Añadí un contraargumento que escribí yo |
 | (fecha) | (nombre y versión) | Significado de un término | Lo comprobé en el manual del curso |
 
-Esto también ayuda si alguien duda de que escribiste el trabajo. Los programas de detección pueden equivocarse, porque la fiabilidad de los detectores de texto de IA es limitada. Tus borradores y notas muestran cómo fue creciendo el ensayo.
+Esto también ayuda si alguien duda de que escribiste el trabajo. Los programas de detección pueden equivocarse, como se explica en [qué fiabilidad tienen los detectores de texto de IA](@guide:ai-writing-detectors). Tus borradores y notas muestran cómo fue creciendo el ensayo.
 
 ## Declara y cita lo que usaste
 
@@ -135,7 +135,7 @@ Si alguna respuesta es no, arréglalo antes de entregar. Si ya hiciste algo que 
 
 **Las herramientas de traducción y gramática también cuentan, a veces.** Quienes escriben en una segunda lengua deben revisar bien este punto. Sydney pide reconocer las herramientas de traducción y paráfrasis, y excluye la corrección gramatical básica. Otro centro puede poner el límite en otro sitio. La guía sobre [traducir documentos con IA](@guide:ai-translation) trata de la precisión, no del permiso.
 
-**Trabajo en grupo.** Acordad una sola norma para todo el grupo y un registro compartido. El uso no declarado de un miembro puede afectar a la entrega de todos.
+**Trabajo en grupo.** Acuerda con tu grupo una sola norma y un registro compartido. El uso no declarado de un miembro puede afectar a la entrega de todos.
 
 **Aprender, no solo cumplir.** Un uso permitido puede igualmente debilitar tu destreza si hace la parte que se supone que debes practicar. Prueba a escribir un párrafo en bruto antes de pedir comentarios. Para repasar, las [flashcards con IA](@guide:ai-flashcards) y otras [herramientas de IA para estudiantes](@guide:ai-tools-for-students) pueden ayudarte a poner a prueba la memoria.
 

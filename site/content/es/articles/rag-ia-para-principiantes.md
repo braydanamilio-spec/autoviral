@@ -6,7 +6,7 @@ date: 2026-11-22
 order: 5
 resource: rag
 related: context, caching, settings, choose-approach, agents
-value: A measurable retrieval check, a decision table for paste vs RAG vs fine-tuning, and sourced failure modes.
+value: Una comprobación medible de la recuperación, una tabla de decisión entre pegar el texto, usar RAG o hacer fine-tuning, y modos de fallo con fuentes.
 verified: 2026-12-02
 format: qa-interview
 opening: mistake
@@ -32,11 +32,11 @@ pregunta -> embedding -> búsqueda en el índice -> mejores fragmentos
 ```
 
 **P: ¿Qué es un embedding, de verdad?**
-Una lista de números que coloca un texto en un mapa de significado. "¿Cómo restablezco mi contraseña?" y "Olvidé mi clave de acceso" quedan cerca aunque compartan pocas palabras. Por eso la recuperación encuentra pasajes que una búsqueda por palabras clave no ve. Muchos sistemas en producción combinan ambas, lo que suele llamarse búsqueda híbrida, para que términos exactos como los códigos de producto sigan coincidiendo.
+Una lista de números que coloca un texto en un mapa de significado. «¿Cómo restablezco mi contraseña?» y «Olvidé mi clave de acceso» quedan cerca aunque compartan pocas palabras. Por eso la recuperación encuentra pasajes que una búsqueda por palabras clave no ve. Muchos sistemas en producción combinan ambas, lo que suele llamarse búsqueda híbrida, para que términos exactos como los códigos de producto sigan coincidiendo.
 
 ## Las objeciones del escéptico
 
-**P: ¿No es el fine-tuning la forma "correcta" de enseñarle nuestros datos al modelo?**
+**P: ¿No es el fine-tuning la forma «correcta» de enseñarle nuestros datos al modelo?**
 Normalmente no para datos factuales. El fine-tuning cambia el comportamiento y el estilo; no te da conocimiento fiable, citable y fácil de actualizar.
 
 | | RAG | Fine-tuning |
@@ -79,7 +79,7 @@ Cuando el material cabe cómodamente en el prompt (quizá con [prompt caching](@
 
 | Tu situación | Prueba primero | Compensación |
 | --- | --- | --- |
-| Hasta unas pocas docenas de páginas, que casi no cambian | Pégalo todo y cachéalo | Simple, pero el costo crece con cada pregunta |
+| Hasta unas pocas docenas de páginas, que casi no cambian | Pégalo todo y cachéalo | Simple, pero el coste crece con cada pregunta |
 | Cientos de páginas, que cambian cada semana | RAG con búsqueda híbrida | Te encargas de fragmentar, indexar y evaluar |
 | Las respuestas necesitan un estilo de la casa, no datos | Mejores prompts y después fine-tuning | El fine-tuning no añade datos fiables ni citables |
 
@@ -127,12 +127,12 @@ Ejecútalo con 20 preguntas que hayas escrito tú. Si el fragmento correcto no a
 
 **P: ¿Qué fallos preocupan a los expertos?**
 
-- **Fragmentos huérfanos.** Un fragmento que dice "los ingresos crecieron un 3 %" no nombra la empresa. El texto de Anthropic sobre [contextual retrieval](https://www.anthropic.com/news/contextual-retrieval) antepone una breve explicación a cada fragmento; en sus propios conjuntos de prueba informa de que los fallos de recuperación entre los 20 primeros bajan del 5,7 % al 2,9 % al combinarlo con búsqueda por palabras clave (tus resultados serán distintos).
+- **Fragmentos huérfanos.** Un fragmento que dice «los ingresos crecieron un 3 %» no nombra la empresa. El texto de Anthropic sobre [contextual retrieval](https://www.anthropic.com/news/contextual-retrieval) antepone una breve explicación a cada fragmento; en sus propios conjuntos de prueba informa de que los fallos de recuperación entre los 20 primeros bajan del 5,7 % al 2,9 % al combinarlo con búsqueda por palabras clave (tus resultados serán distintos).
 - **Sesgo de posición.** Los modelos usan con menos fiabilidad la información del medio de una entrada larga que la del principio o del final ([Liu et al.](https://arxiv.org/abs/2307.03172)). Pon primero los mejores fragmentos y mantén pocos.
 - **Documentos envenenados.** Una página recuperada puede contener instrucciones dirigidas al modelo. Trata el texto recuperado como datos y sigue la [guía de OWASP sobre inyección de prompts](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): mínimo privilegio, contenido no confiable etiquetado, aprobación humana para acciones de riesgo.
 
-**P: ¿Cuándo NO aplica nada de esto?**
-Si toda tu colección cabe en un prompt, sáltate la canalización. Si las preguntas exigen razonar sobre muchos documentos a la vez (por ejemplo, "resume todos los contratos"), la recuperación top-k simple encaja mal; considera una búsqueda con agentes o resumir antes. La idea original está en [Lewis et al. (2020)](https://arxiv.org/abs/2005.11401); tómalo como contexto, no como receta.
+**P: ¿Cuándo no se aplica nada de esto?**
+Si toda tu colección cabe en un prompt, sáltate la canalización. Si las preguntas exigen razonar sobre muchos documentos a la vez (por ejemplo, «resume todos los contratos»), la recuperación top-k simple encaja mal; considera una búsqueda con agentes o resumir antes. La idea original está en [Lewis et al. (2020)](https://arxiv.org/abs/2005.11401); tómalo como contexto, no como receta.
 
 ## Tu primera versión, en siete líneas
 
@@ -154,7 +154,9 @@ Usa la [lista de arranque gratuita de RAG](@res:rag) que encontrarás más abajo
 - La calidad depende sobre todo de la fragmentación, la recuperación y las instrucciones tajantes.
 - Pruébalo con un conjunto fijo de preguntas antes de fiarte.
 
-**Fuentes (revisadas el 2026-12-02)**
+## Fuentes
+
+**Última verificación: 2026-12-02.**
 
 - [Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)](https://arxiv.org/abs/2005.11401)
 - [Liu et al., Lost in the Middle](https://arxiv.org/abs/2307.03172)

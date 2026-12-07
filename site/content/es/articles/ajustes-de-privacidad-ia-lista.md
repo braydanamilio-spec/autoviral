@@ -1,6 +1,6 @@
 ---
 id: ai-privacy-checklist
-title: Ajustes de privacidad en IA: lista de control de 10 minutos
+title: Ajustes de privacidad en IA: lista de verificación de 10 minutos
 description: Lista de ajustes de privacidad en IA para ChatGPT, Claude y Gemini. Revisa entrenamiento, memoria, historial y enlaces compartidos en unos diez minutos.
 date: 2027-01-18
 publish_at: 2027-01-18T11:00
@@ -10,7 +10,7 @@ tags: privacidad|ajustes|seguridad
 tagkeys: privacy|settings|safety
 flow: Abre los ajustes>Revisa el entrenamiento>Revisa la memoria>Limpia el historial>Fija hábitos
 glance: Tiempo necesario=Unos diez minutos|Cubre=ChatGPT, Claude, Gemini|Idea clave=Ajustes más hábitos
-anchors: lista de ajustes de privacidad en IA|ajustes de privacidad de la IA|privacidad en ChatGPT|checklist de privacidad en IA
+anchors: lista de ajustes de privacidad en IA|ajustes de privacidad de la IA|privacidad en ChatGPT|lista de verificación de privacidad en IA
 sources: Ayuda de OpenAI: controles de datos en ChatGPT|https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt;;Centro de privacidad de Claude: ¿se usan mis datos para entrenar modelos?|https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training;;Ayuda de Google Gemini: actividad de las aplicaciones de Gemini|https://support.google.com/gemini/answer/13278892;;Marco de gestión de riesgos de IA del NIST|https://www.nist.gov/itl/ai-risk-management-framework
 related: safety, hallucination, context, prompts
 level: Principiante
@@ -21,11 +21,11 @@ opening: myth
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-El mito: "Desactivé el entrenamiento, así que mis chats son privados". Desactivar la mejora del modelo cambia cómo pueden usarse las conversaciones futuras. No borra los chats guardados, no los oculta de todos los sistemas ni protege una cuenta en la que otra persona puede iniciar sesión. Esta **lista de control de ajustes de privacidad en IA** es una puesta a punto de diez minutos para las cuentas que ya tienes, agrupada para que puedas ir marcando puntos. Los nombres de los menús y los valores predeterminados cambian, así que toma los pasos como términos de búsqueda y confirma cada uno en la página de ayuda vigente del proveedor.
+El mito: «Desactivé el entrenamiento, así que mis chats son privados». Desactivar la mejora del modelo cambia cómo pueden usarse las conversaciones futuras. No borra los chats guardados, no los oculta de todos los sistemas ni protege una cuenta en la que otra persona puede iniciar sesión. Esta **lista de verificación de ajustes de privacidad en IA** es una puesta a punto de diez minutos para las cuentas que ya tienes, agrupada para que puedas ir marcando puntos. Los nombres de los menús y los valores predeterminados cambian, así que toma los pasos como términos de búsqueda y confirma cada uno en la página de ayuda vigente del proveedor.
 
 Ningún ajuste hace que compartir datos sensibles esté libre de riesgo. La mejor medida de privacidad sigue siendo no pegar nada cuya filtración no puedas permitirte. Nuestra guía sobre [usar la IA con seguridad](@guide:safety) y el artículo [¿es seguro ChatGPT?](@guide:is-chatgpt-safe) tratan esa mentalidad.
 
-## La lista de control
+## La lista de verificación
 
 Pon un temporizador y recorre cada grupo para cada asistente que uses.
 
@@ -38,7 +38,7 @@ Pon un temporizador y recorre cada grupo para cada asistente que uses.
 
 ### Grupo 2: Entrenamiento y memoria
 
-- [ ] Encontré el ajuste de entrenamiento o de "mejorar el modelo" y elegí a propósito.
+- [ ] Encontré el ajuste de entrenamiento o de «mejorar el modelo» y elegí a propósito.
 - [ ] Encontré el ajuste de memoria y decidí si quiero personalización entre chats.
 - [ ] Sé qué modo de chat es temporal o de incógnito, y lo uso para preguntas sensibles puntuales.
 
@@ -57,13 +57,13 @@ Pon un temporizador y recorre cada grupo para cada asistente que uses.
 
 ## Dónde están los ajustes, por asistente
 
-Los nombres provienen de las páginas de ayuda de los proveedores en el momento de escribir, pero ya han cambiado antes. Las etiquetas de la interfaz se muestran en inglés.
+Los nombres salen de las páginas de ayuda de los proveedores en el momento de escribir, pero ya han cambiado antes. Las etiquetas de la interfaz se muestran en inglés.
 
 | Asistente | Dónde mirar | Qué dice la página de ayuda | Fuente |
 | --- | --- | --- | --- |
-| ChatGPT | Settings, Data controls | En los espacios personales Free, Plus y Pro, compartir para mejorar el modelo está activado por defecto; desactiva "Improve the model for everyone" y conservas el historial. La memoria es un control aparte. Los chats temporales no usan historial, memorias ni mejora del modelo, pero pueden conservarse hasta 30 días por seguridad. | [OpenAI](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) |
+| ChatGPT | Settings, Data controls | En los espacios personales Free, Plus y Pro, compartir para mejorar el modelo está activado por defecto; desactiva «Improve the model for everyone» y conservas el historial. La memoria es un control aparte. Los chats temporales no usan historial, memorias ni mejora del modelo, pero pueden conservarse hasta 30 días por seguridad. | [OpenAI](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) |
 | Claude | Privacy settings | En los planes de consumo (Free, Pro, Max) tú eliges si los chats y las sesiones de programación pueden mejorar Claude (llamado Model Improvement). Los chats de incógnito no se usan aunque esté activado. Las conversaciones marcadas aún pueden usarse para trabajo de seguridad. Claude for Work y la API tienen condiciones aparte. | [Anthropic](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training) |
-| Gemini | Gemini Apps Activity (Keep Activity) | Controla si las conversaciones se guardan en tu cuenta de Google. Los valores predeterminados dependen de la cuenta y la región. Con la opción desactivada, las conversaciones aún pueden conservarse un periodo limitado. Existen el borrado automático y "desactivar y borrar". Las cuentas de trabajo y escolares pueden no permitir cambios. | [Google](https://support.google.com/gemini/answer/13278892) |
+| Gemini | Gemini Apps Activity (Keep Activity) | Controla si las conversaciones se guardan en tu cuenta de Google. Los valores predeterminados dependen de la cuenta y la región. Con la opción desactivada, las conversaciones aún pueden conservarse un periodo limitado. Existen el borrado automático y «desactivar y borrar». Las cuentas de trabajo y escolares pueden no permitir cambios. | [Google](https://support.google.com/gemini/answer/13278892) |
 
 ## Qué hace y qué no hace cada control
 
@@ -115,11 +115,11 @@ Detalles que sorprenden, tomados de las páginas de los proveedores citadas arri
 
 Si usas IA en el trabajo, sigue primero la política de tu empresa. Para prompts que evitan por completo los datos privados, consulta la [guía de prompts](@guide:prompts) y la guía de ingeniería de prompts. El artículo sobre [las mejores herramientas de IA gratis](@guide:best-free-ai-tools) señala lo que los planes gratuitos suelen sacrificar. El [Marco de gestión de riesgos de IA del NIST](https://www.nist.gov/itl/ai-risk-management-framework) es una referencia neutral para pensar en los riesgos.
 
-**Cuándo NO aplica.** En una cuenta de trabajo o escolar administrada, la política y el contrato de tu administrador prevalecen sobre los interruptores personales, así que pregúntale primero. Y ningún ajuste ayuda si alguien entra en tu cuenta, así que la verificación en dos pasos va primero.
+**Cuándo esto no se aplica:** En una cuenta de trabajo o escolar administrada, la política y el contrato de tu administrador prevalecen sobre los interruptores personales, así que pregúntale primero. Y ningún ajuste ayuda si alguien entra en tu cuenta, así que la verificación en dos pasos va primero.
 
 ## Haz tu puesta a punto ahora
 
-Imprime o guarda la [lista de control de seguridad](@res:safety) gratuita, abre los ajustes de cada asistente y marca los grupos mientras corre el temporizador.
+Imprime o guarda la [lista de verificación de seguridad](@res:safety) gratuita, abre los ajustes de cada asistente y marca los grupos mientras corre el temporizador.
 
 ## Ideas clave
 

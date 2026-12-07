@@ -34,7 +34,7 @@ Una clave permite que un programa llame a un modelo. La necesitas para ejecutar 
 | --- | --- | --- |
 | Dónde se crean las claves | Google AI Studio | Claude Console |
 | Variable que leen las herramientas | `GEMINI_API_KEY` o `GOOGLE_API_KEY` | `ANTHROPIC_API_KEY` |
-| Facturación | Hay un nivel gratuito; el de pago requiere facturación | Aparte de los planes de chat de Claude |
+| Facturación | Hay un plan gratuito; el de pago requiere facturación | Aparte de los planes de chat de Claude |
 | Limitar una clave | Restringirla a la API de Gemini y por origen | Caducidad y alcance de espacio de trabajo |
 
 ## Comprueba esto antes de hacer clic
@@ -54,7 +54,7 @@ Una clave permite que un programa llame a un modelo. La necesitas para ejecutar 
 
 La guía de Google dice que las claves nuevas creadas en AI Studio son «auth keys», vinculadas a una cuenta de servicio y limitadas por defecto a la API de Gemini. También dice que las claves antiguas sin restricciones se rechazan. Si reutilizas una clave vieja y las llamadas fallan, mira esto antes que nada. Para una clave sin restricciones, la guía muestra cómo restringirla solo a la API de Gemini. Además puedes limitar qué direcciones IP o aplicaciones pueden usar una clave, desde la página de credenciales de Google Cloud.
 
-Sobre el coste, [la página de facturación](https://aistudio.google.com/docs/billing) dice que las cuentas nuevas empiezan en un nivel gratuito con ciertos modelos y límites. Pasar al nivel de pago implica vincular una cuenta de facturación, y cuando se consultó, la página describía un prepago mínimo de 5 dólares estadounidenses o su equivalente. También describe topes de gasto y dice que los cargos pueden superar el tope de un proyecto porque los datos de facturación llegan con retraso. Un tope es un freno con retardo, no un muro.
+Sobre el coste, [la página de facturación](https://aistudio.google.com/docs/billing) dice que las cuentas nuevas empiezan en un plan gratuito con ciertos modelos y límites. Pasar al plan de pago implica vincular una cuenta de facturación, y cuando se consultó, la página describía un prepago mínimo de 5 USD o su equivalente. También describe topes de gasto y dice que los cargos pueden superar el tope de un proyecto porque los datos de facturación llegan con retraso. Un tope es un freno con retardo, no un muro.
 
 ## Obtén una clave de API de Claude
 
@@ -100,7 +100,7 @@ Guardar la clave más allá de una sesión, usar un archivo `.env`, mantenerla f
 | Error de autenticación | Variable vacía, nombre equivocado, espacio de más, clave caducada o desactivada |
 | Error de permisos | Rol, espacio de trabajo o restricciones de la clave |
 | Error que menciona una cabecera de espacio de trabajo | Una clave de Claude con alcance a toda la organización |
-| Demasiadas peticiones | Límite de frecuencia o cuota de tu nivel |
+| Demasiadas peticiones | Límite de frecuencia o cuota de tu plan |
 | Mensaje de facturación o crédito | Configuración de facturación de ese proyecto o cuenta |
 
 Si recibes repetidamente respuestas de «demasiadas peticiones», consulta [los límites 429 y el backoff](@guide:rate-limit-429). Cuando pidas ayuda, envía el tipo de error y el ID de la petición, nunca la clave.
@@ -121,7 +121,7 @@ Si recibes repetidamente respuestas de «demasiadas peticiones», consulta [los 
 
 ### ¿Es gratis una clave de API de Gemini?
 
-Google describe un nivel gratuito con una selección limitada de modelos y de límites de frecuencia. Los límites y los requisitos pueden cambiar, así que lee la página de facturación de tu cuenta antes de depender de él.
+Google describe un plan gratuito con una selección limitada de modelos y de límites de frecuencia. Los límites y los requisitos pueden cambiar, así que lee la página de facturación de tu cuenta antes de depender de él.
 
 ### ¿Un plan de chat de pago de Claude incluye una clave de API?
 

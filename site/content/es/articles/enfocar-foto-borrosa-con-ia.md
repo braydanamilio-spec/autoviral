@@ -23,13 +23,13 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Las películas hacen creer que puedes ampliar un borrón y pulsar "mejorar" hasta que aparezca la verdad. El software real no puede prometer eso. Para **enfocar una foto borrosa**, busca primero un original mejor, luego averigua qué tipo de desenfoque tienes y después prueba el arreglo más suave que funcione. Las herramientas de IA pueden hacer que una imagen parezca mucho más nítida, pero parte de esa nitidez puede ser una suposición del modelo.
+Las películas hacen creer que puedes ampliar un borrón y pulsar «mejorar» hasta que aparezca la verdad. El software real no puede prometer eso. Para **enfocar una foto borrosa**, busca primero un original mejor, luego averigua qué tipo de desenfoque tienes y después prueba el arreglo más suave que funcione. Las herramientas de IA pueden hacer que una imagen parezca mucho más nítida, pero parte de esa nitidez puede ser una suposición del modelo.
 
 Eso está bien para una foto de vacaciones que quieres imprimir. No está bien cuando alguien usará la imagen para decidir quién es una persona, qué dice un número o qué pasó.
 
 ## Antes de cualquier herramienta: busca un archivo mejor
 
-Muchas fotos "borrosas" son solo copias pequeñas o muy comprimidas.
+Muchas fotos «borrosas» son solo copias pequeñas o muy comprimidas.
 
 - Busca en el carrete original de la cámara o en la biblioteca en la nube, no en la copia enviada por una app de chat.
 - Pide a quien la envió el archivo en sí, no una captura de pantalla.
@@ -58,7 +58,7 @@ Ampliar y enfocar son tareas distintas. Ampliar añade píxeles. Enfocar o quita
 
 Un filtro clásico no inventa objetos. Sube el contraste alrededor de los bordes que ya existen. En la biblioteca Pillow de Python, la [referencia de ImageFilter](https://pillow.readthedocs.io/en/stable/reference/ImageFilter.html) incluye `UnsharpMask` con tres ajustes: radio (radius), porcentaje (percent, la intensidad) y un umbral (threshold) para el cambio de brillo mínimo que se enfoca. Los editores de fotos ofrecen controles parecidos con nombres que varían.
 
-Empieza bajo. Busca contornos claros alrededor de bordes oscuros, piel crujiente y grano más marcado. Eso significa que te has pasado. Valóralo a tamaño real y otra vez al tamaño en que la gente lo verá.
+Empieza bajo. Busca contornos claros alrededor de bordes oscuros, piel áspera y grano más marcado. Eso significa que te has pasado. Valóralo a tamaño real y otra vez al tamaño en que la gente lo verá.
 
 ## Arreglo 2: el botón de quitar desenfoque de una app de fotos
 
@@ -122,19 +122,19 @@ Si un detalle solo existe en la versión procesada, trátalo como no confirmado.
 
 ## Cuándo parar
 
-Para cuando cada pasada nueva añada aspereza sin añadir nada que puedas verificar. Encadenar varias herramientas tiende a acumular sus conjeturas. A veces el resultado honesto es una impresión más pequeña: una foto suave mostrada en pequeño suele verse mejor que una grande con cara de plástico.
+Detente cuando cada pasada nueva añada aspereza sin añadir nada que puedas verificar. Encadenar varias herramientas tiende a acumular sus conjeturas. A veces el resultado honesto es una impresión más pequeña: una foto suave mostrada en pequeño suele verse mejor que una grande con cara de plástico.
 
 No uses una imagen mejorada con IA para identificar a un sospechoso, resolver una disputa, interpretar una imagen médica o confirmar un documento. Conserva el original y entrégalo a la persona cualificada para examinarlo.
 
 ## Privacidad y honestidad
 
-Muchas herramientas suben tu foto. Antes de enviar fotos familiares, de menores, documentos de identidad o material de trabajo, lee cómo trata el servicio las subidas. La [lista de control de privacidad en IA](@guide:ai-privacy-checklist) ayuda, y la [política de privacidad](@page:privacy) de este sitio cubre nuestras páginas. Actualmente no ofrecemos una herramienta para enfocar fotos. Nuestro [compresor de imágenes](/es/apps/image-compressor/) sirve para redimensionar y reducir archivos. No restaura detalle.
+Muchas herramientas suben tu foto. Antes de enviar fotos familiares, de menores, documentos de identidad o material de trabajo, lee cómo trata el servicio las subidas. La [lista de verificación de privacidad en IA](@guide:ai-privacy-checklist) ayuda, y la [Política de Privacidad](@page:privacy) de este sitio cubre nuestras páginas. Actualmente no ofrecemos una herramienta para enfocar fotos. Nuestro [compresor de imágenes](/es/apps/image-compressor/) sirve para redimensionar y reducir archivos. No restaura detalle.
 
-Cuando compartas una imagen mejorada donde la exactitud importe, di que se procesó con IA y conserva el original. Los lectores pueden conocer la otra cara de este problema en [cómo saber si una imagen está generada por IA](@guide:spot-ai-images).
+Cuando compartas una imagen mejorada donde la exactitud importe, di que se procesó con IA y conserva el original. Si te interesa la otra cara de este problema, mira [cómo saber si una imagen está generada por IA](@guide:spot-ai-images).
 
-## Para profundizar
+## Para ir más a fondo
 
-**Orden de las operaciones.** Un orden sensato es recortar, reducir ruido, quitar desenfoque o ampliar, y luego aplicar un enfoque ligero para el tamaño final. Enfocar primero el ruido hace que parezca detalle.
+**Orden de las operaciones.** Un orden sensato es recortar, reducir ruido, quitar desenfoque o ampliar, y luego aplicar un enfoque ligero para el tamaño final. Si enfocas antes de reducir el ruido, el ruido parecerá detalle.
 
 **Guarda sin dañar más.** Conserva una copia de trabajo sin pérdida y exporta una comprimida solo al final.
 

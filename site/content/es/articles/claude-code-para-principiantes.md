@@ -6,7 +6,7 @@ date: 2026-11-24
 order: 7
 resource: claude-code
 related: agents, context, prompts
-value: A verified install path, a CLAUDE.md template, and allow/deny permission rules with their precedence.
+value: Un camino de instalación verificado, una plantilla de CLAUDE.md y reglas de permiso de permitir y denegar con su orden de precedencia.
 verified: 2026-12-02
 seo_title: Claude Code para principiantes: guía de la 1.ª sesión
 format: mini-project
@@ -46,7 +46,7 @@ claude
 
 ### Hito 2: recorrido de solo lectura (5 min)
 
-Pregunta: "Dame una visión general de este proyecto: qué hace, cómo está organizado y cómo se ejecuta." Compruebas si entiende tu código y ves cómo lee los archivos. No debería cambiar nada en disco.
+Pregunta: «Dame una visión general de este proyecto: qué hace, cómo está organizado y cómo se ejecuta.» Compruebas si entiende tu código y ves cómo lee los archivos. No debería cambiar nada en disco.
 
 **Resultado esperado:** un resumen en lenguaje claro. Confirma con `git status` que el árbol sigue limpio.
 
@@ -68,9 +68,9 @@ Ejecuta `/init`. Analiza el proyecto y escribe un **CLAUDE.md** con comandos de 
 
 ### Hito 4: un cambio pequeño, con plan (10 min)
 
-Elige algo de bajo riesgo: "Añade una prueba unitaria para la función que interpreta fechas." Empieza pidiendo un plan: "Propón un plan con los archivos que cambiarías. No edites nada todavía." Tu terminal puede ofrecer un modo de planificación en el que Claude propone y espera tu aprobación; con `Shift+Tab` se recorren los modos de permisos, según la guía de inicio rápido. Después aprueba.
+Elige algo de bajo riesgo: «Añade una prueba unitaria para la función que interpreta fechas.» Empieza pidiendo un plan: «Propón un plan con los archivos que cambiarías. No edites nada todavía.» Tu terminal puede ofrecer un modo de planificación en el que Claude propone y espera tu aprobación; con `Shift+Tab` se recorren los modos de permisos, según la guía de inicio rápido. Después aprueba.
 
-Un buen prompt tiene cuatro partes: el objetivo y el síntoma ("El inicio de sesión falla con un error 500 cuando el correo lleva un signo +"), cómo verificarlo ("Ejecuta las pruebas de `tests/auth`"), los límites ("Toca solo archivos de `src/billing`") y los nombres de archivo relevantes. Más en nuestra [guía de prompts](@guide:prompts).
+Un buen prompt tiene cuatro partes: el objetivo y el síntoma («El inicio de sesión falla con un error 500 cuando el correo lleva un signo +»), cómo verificarlo («Ejecuta las pruebas de `tests/auth`»), los límites («Toca solo archivos de `src/billing`») y los nombres de archivo relevantes. Más en nuestra [guía de prompts](@guide:prompts).
 
 En cada solicitud de permiso, lee lo que pide. Puedes aprobar una vez, aprobar para la sesión o rechazar y explicar qué quieres. Extrema el cuidado con los comandos que borran, instalan paquetes, cambian la configuración del sistema o usan la red.
 
@@ -83,7 +83,7 @@ git diff
 [tu comando de pruebas]
 ```
 
-Lee el diff. Ejecuta las pruebas tú, en vez de fiarte de un "las pruebas pasan". Pídele que te explique lo que no entiendas. Si algo está mal, di con precisión qué.
+Lee el diff. Ejecuta las pruebas tú, en vez de fiarte de un «las pruebas pasan». Pídele que te explique lo que no entiendas. Si algo está mal, di con precisión qué.
 
 **Resultado esperado:** las pruebas pasan en tu propia terminal y puedes explicar cada línea cambiada. Entonces haz `git commit` en tu rama de prueba.
 
@@ -107,8 +107,8 @@ Pon el `*` después del subcomando: la documentación advierte de que `Bash(git 
 ## No funcionó: arreglos rápidos
 
 - **`claude` no se encuentra tras instalar.** Abre una terminal nueva para que se actualice el PATH y vuelve a comprobar `claude --version` con la guía de inicio rápido.
-- **Edita más archivos de los que pediste.** Rechaza, repite el límite ("toca solo `src/billing`") y pide un plan primero.
-- **Dice que las pruebas pasan, pero a ti te fallan.** Cree a tu terminal. Pega el fallo y pide una corrección.
+- **Edita más archivos de los que pediste.** Rechaza, repite el límite («toca solo `src/billing`») y pide un plan primero.
+- **Dice que las pruebas pasan, pero a ti te fallan.** Fíate de tu terminal. Pega el fallo y pide una corrección.
 - **Las respuestas se desvían en una sesión larga.** Usa `/clear` para una tarea nueva o `/compact` para resumir una larga, siguiendo los hábitos de la [ventana de contexto](@guide:context).
 - **Los avisos no paran.** Resiste una regla amplia como `Bash(git *)`: permite todos los subcomandos de git.
 
@@ -118,11 +118,11 @@ Claude Code trabaja dentro de una ventana de contexto que las sesiones largas ll
 
 **Hábitos de seguridad:** no guardes secretos en archivos que la herramienta pueda leer; usa variables de entorno y listas de exclusión. Desconfía del contenido no fiable, como incidencias o páginas web, que puede incluir texto que intente dirigir a la herramienta. Haz los experimentos arriesgados en una rama.
 
-**Cuándo esto NO aplica.** Si no usas terminal, Claude Code también existe en la aplicación de escritorio, en la web y en integraciones con IDE, donde los pasos difieren. Si tu equipo usa configuración gestionada, las reglas de tu administrador pueden prevalecer sobre las tuyas. Trata su resultado como el trabajo de un compañero junior muy rápido: útil, a menudo acertado, siempre digno de revisión.
+**Cuándo esto no se aplica:** Si no usas terminal, Claude Code también existe en la aplicación de escritorio, en la web y en integraciones con IDE, donde los pasos difieren. Si tu equipo usa configuración gestionada, las reglas de tu administrador pueden prevalecer sobre las tuyas. Trata su resultado como el trabajo de un compañero junior muy rápido: útil, a menudo acertado, siempre digno de revisión.
 
 Descarga la [hoja de referencia gratuita](@res:claude-code) que aparece más abajo para tener lo esencial junto a tu terminal.
 
-## Conclusiones clave
+## Ideas clave
 
 - Trabaja en una rama de Git, empieza en solo lectura, ejecuta `/init` y haz un único cambio pequeño.
 - Pide un plan antes de las ediciones y lee cada solicitud de permiso.
@@ -130,7 +130,9 @@ Descarga la [hoja de referencia gratuita](@res:claude-code) que aparece más aba
 - Las reglas deny ganan; evita patrones allow amplios solo para silenciar avisos.
 - Mantén las sesiones centradas: `/clear` entre tareas y `/compact` para las largas.
 
-### Fuentes (revisadas el 2026-12-02)
+## Fuentes
+
+**Última verificación: 2026-12-02.**
 
 - [Claude Code quickstart](https://code.claude.com/docs/en/quickstart)
 - [How Claude remembers your project (CLAUDE.md)](https://code.claude.com/docs/en/memory)

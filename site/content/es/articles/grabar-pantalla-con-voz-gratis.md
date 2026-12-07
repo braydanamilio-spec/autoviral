@@ -46,13 +46,13 @@ Los menús cambian según la versión del sistema. Sigue la página enlazada si 
 6. Pulsa **Empezar a grabar**, elige qué compartir y acepta las peticiones de permiso.
 7. Pulsa **Detener**, reproduce el resultado y pulsa **Descargar**.
 
-Detener la compartición con el control propio del navegador también termina la grabación. Descarga antes de cerrar la página, porque la grabación se guarda en memoria. **Probar un ejemplo** hace una grabación corta con una animación dibujada y un tono, sin peticiones de permiso. Así sabrás si tu navegador es capaz de grabar.
+Si dejas de compartir con el control del propio navegador, la grabación también termina. Descarga antes de cerrar la página, porque la grabación se guarda en memoria. **Probar un ejemplo** hace una grabación corta con una animación dibujada y un tono, sin peticiones de permiso. Así sabrás si tu navegador es capaz de grabar.
 
 ## Solución: no hay voz
 
 - Comprueba que **Grabar micrófono** estaba marcado antes de empezar. La casilla se bloquea durante la grabación.
 - Comprueba el permiso del sitio en el navegador. En Chrome, la [ruta documentada](https://support.google.com/chrome/answer/2693767) es (nombres en inglés) Settings, Privacy and security, Site settings y luego Microphone.
-- Comprueba que tu sistema usa el micrófono al que estás hablando. Puede estar seleccionado en su lugar un auricular conectado o el micrófono de una webcam.
+- Comprueba que tu sistema usa el micrófono al que estás hablando. Puede que esté seleccionado otro, como un auricular conectado o el micrófono de una webcam.
 - Cierra las aplicaciones de llamadas que puedan estar ocupando el dispositivo y vuelve a intentarlo.
 - Si la página dice que se bloqueó el acceso, permítelo y empieza de nuevo. Si dice que no se encontró ningún micrófono, conecta uno.
 
@@ -70,13 +70,13 @@ Si el navegador no puede mezclar dos fuentes, la herramienta graba solo el micr�
 
 | Síntoma | Causa probable | Qué probar |
 | --- | --- | --- |
-| Mensaje "Se canceló o bloqueó el compartir pantalla" | Cerraste la ventana de compartir, o el sistema lo bloquea | Empieza de nuevo; revisa el permiso del sistema |
+| Mensaje «Se canceló o bloqueó el compartir pantalla» | Cerraste la ventana de compartir, o el sistema lo bloquea | Empieza de nuevo; revisa el permiso del sistema |
 | No hay nada que elegir en un Mac | El navegador no tiene permiso de pantalla | Menú Apple, System Settings, Privacy & Security, [Screen & System Audio Recording](https://support.apple.com/guide/mac-help/control-access-screen-system-audio-recording-mchld6aa7d23/mac) (nombres en inglés) |
 | Botón de empezar en gris | Al navegador le falta una función necesaria | Lee el aviso encima de los controles; prueba otro navegador actualizado |
 | Se rechaza la webcam superpuesta | Grabación de canvas o cámara no disponible | Desmarca la superposición y graba solo la pantalla |
-| "No se encontró cámara ni micrófono" | Falta el dispositivo | Conéctalo o desmarca esa opción |
+| «No se encontró cámara ni micrófono» | Falta el dispositivo | Conéctalo o desmarca esa opción |
 
-La compartición de pantalla debe empezar con un clic y debes concederla cada vez. Así está diseñada la interfaz del navegador, no es un fallo.
+Compartir la pantalla exige un clic para empezar y tienes que conceder el permiso cada vez. Así está diseñada la interfaz del navegador, no es un fallo.
 
 ## Solución: el vídeo va a saltos o es raro
 
@@ -147,7 +147,7 @@ Si no hay pista de audio, la fuente nunca se capturó: vuelve al permiso y a las
 
 ## Antes de la toma real
 
-Cierra las notificaciones y todo lo privado. Una grabación de pantalla completa captura lo que aparezca, así que mejor una sola ventana o pestaña. No muestres contraseñas ni claves. Avisa a las personas si se va a grabar su voz o su cara. Nuestra [política de privacidad](@page:privacy) cubre este sitio, y la [lista de uso seguro de la IA](@res:safety) ayuda si después envías el archivo a un servicio de IA.
+Cierra las notificaciones y todo lo privado. Una grabación de pantalla completa captura lo que aparezca, así que mejor una sola ventana o pestaña. No muestres contraseñas ni claves. Avisa a las personas si se va a grabar su voz o su cara. Nuestra [Política de Privacidad](@page:privacy) cubre este sitio, y la [lista de uso seguro de la IA](@res:safety) ayuda si después envías el archivo a un servicio de IA.
 
 Después puede que quieras [igualar el volumen](@guide:audio-loudness), [reducir el ruido de fondo](@guide:denoise-audio) o [convertir la grabación en texto](@guide:transcribe-audio). Para publicar, mira [IA para creadores de YouTube](@guide:ai-for-youtube-creators) y la [lista del flujo de trabajo gratuito](@res:free-workflow).
 

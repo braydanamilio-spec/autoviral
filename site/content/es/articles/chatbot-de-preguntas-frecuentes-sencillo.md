@@ -151,7 +151,7 @@ Relacionar por significado en vez de por palabras exactas es posible con [embedd
 
 ## Mantenlo correcto
 
-Haz responsable de las respuestas a una persona. Cuando cambie una regla de precios, la empresa de reparto o el calendario de festivos, actualiza el bot ese mismo día y vuelve a ejecutar las pruebas. Una respuesta automática equivocada puede costar más que una tardía. Ten una forma fácil de apagar el bot.
+Nombra a una persona responsable de las respuestas. Cuando cambie una regla de precios, la empresa de reparto o el calendario de festivos, actualiza el bot ese mismo día y vuelve a ejecutar las pruebas. Una respuesta automática equivocada puede costar más que una tardía. Ten una forma fácil de apagar el bot.
 
 ## Preguntas frecuentes
 

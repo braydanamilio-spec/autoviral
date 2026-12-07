@@ -31,7 +31,7 @@ Esta página es una guía de operación (runbook). Primero configuras la tarea p
 
 ## Elige dónde se ejecuta la tarea
 
-| Opción | Sirve para | Principal pega |
+| Opción | Sirve para | Mayor inconveniente |
 | --- | --- | --- |
 | cron | Equipos Linux que quedan encendidos | Las ejecuciones perdidas durante la suspensión se omiten |
 | launchd | macOS | Un archivo de lista de propiedades es más verboso |
@@ -217,7 +217,7 @@ Sobre el coste, la [página de facturación de GitHub](https://docs.github.com/e
 Avanza en este orden y detente en la primera respuesta.
 
 1. **Ejecútala a mano** con el comando exacto que usa el programador. Si falla aquí, es un problema del script.
-2. **Mira los logs.** Si no hay ninguna línea nueva, el script nunca arrancó. Una línea "skipped" significa que el bloqueo estaba ocupado. Una línea "failed" viene con el error. Un "start" sin "done" ni "failed" significa que sigue ejecutándose, está colgado o lo mataron.
+2. **Mira los logs.** Si no hay ninguna línea nueva, el script nunca arrancó. Una línea «skipped» significa que el bloqueo estaba ocupado. Una línea «failed» viene con el error. Un «start» sin «done» ni «failed» significa que sigue ejecutándose, está colgado o lo mataron.
 3. **Comprueba el equipo.** ¿Estaba encendido y despierto a esa hora?
 4. **Comprueba la programación.** Confirma la zona horaria y los cinco campos.
 5. **Comprueba el entorno.** Compara rutas completas, carpeta de trabajo, cuenta de usuario y permisos.
@@ -227,9 +227,9 @@ Avanza en este orden y detente en la primera respuesta.
 
 | Síntoma | Causa probable | Primera acción |
 | --- | --- | --- |
-| "command not found" | `PATH` corto en el programador | Usa rutas completas |
-| "file not found" | Carpeta de trabajo distinta | Construye las rutas desde `__file__` |
-| Siempre "skipped" | Bloqueo dejado por una ejecución matada | Confirma que no hay nada en marcha y borra el bloqueo |
+| «command not found» | `PATH` corto en el programador | Usa rutas completas |
+| «file not found» | Carpeta de trabajo distinta | Construye las rutas desde `__file__` |
+| Siempre «skipped» | Bloqueo dejado por una ejecución matada | Confirma que no hay nada en marcha y borra el bloqueo |
 | Solo funciona a mano | Faltan variables o permisos | Registra el usuario y los nombres de las variables, nunca los valores |
 | Las llamadas web fallan en ráfagas | Límite de frecuencia | Añade [reintentos con backoff](@guide:rate-limit-429) |
 | Salida duplicada | Dos programadores tienen la misma tarea | Elimina uno |

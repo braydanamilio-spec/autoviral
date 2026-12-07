@@ -8,7 +8,7 @@ updated: 2026-12-02
 
 ## Formulario de contacto
 
-Usa el formulario de abajo para enviar una duda, una corrección o una propuesta de colaboración, o escribe a {{contact}}. Usamos tus datos solo para responderte. Consulta la [Política de privacidad](@page:privacy) para saber cómo funciona el formulario. También puedes escribirnos por nuestros canales.
+Usa el formulario de abajo para enviar una duda, una corrección o una propuesta de colaboración, o escribe a {{contact}}. Usamos tus datos solo para responderte. Consulta la [Política de Privacidad](@page:privacy) para saber cómo funciona el formulario. También puedes escribirnos por nuestros canales.
 
 ## Nuestros canales
 
@@ -27,4 +27,4 @@ No podemos dar asesoramiento personalizado sobre tus cuentas, compras o inversio
 ## Otras direcciones
 
 - Soporte: support@aistepguide.com
-- Reportes de seguridad: security@aistepguide.com ([security.txt](/.well-known/security.txt))
+- Informes de seguridad: security@aistepguide.com ([security.txt](/.well-known/security.txt))

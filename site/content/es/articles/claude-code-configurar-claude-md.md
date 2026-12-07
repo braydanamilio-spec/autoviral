@@ -46,13 +46,13 @@ Aquí no hay nada malintencionado. Cada línea la añadió alguien con una buena
 
 | Línea del ejemplo | Problema | Por qué perjudica |
 | --- | --- | --- |
-| "Usa TypeScript y React y un backend en Node." | Claude puede leerlo en el código | Cuesta contexto y no aporta información |
-| "Escribe buen código y ten cuidado." | No es verificable | Nadie, ni siquiera Claude, puede saber si se cumplió |
+| «Usa TypeScript y React y un backend en Node.» | Claude puede leerlo en el código | Cuesta contexto y no aporta información |
+| «Escribe buen código y ten cuidado.» | No es verificable | Nadie, ni siquiera Claude, puede saber si se cumplió |
 | Una lista con todos los archivos | Duplica el repositorio | Se queda obsoleta; la documentación indica que la poda de `/doctor` elimina los árboles de directorios y otro contenido que Claude puede deducir del código |
-| "Usa siempre tabuladores. Nunca uses tabuladores." | Contradicción | La documentación advierte de que Claude puede elegir cualquiera de las dos |
-| "La contraseña de la base de datos es hunter2" | Un secreto en un archivo versionado | Acaba en el control de versiones; usa variables de entorno o reglas de permisos |
-| "¡¡¡Por favor, no toques la carpeta generada!!!" | Una regla estricta escrita como texto | La documentación trata CLAUDE.md como contexto, no como imposición |
-| "(180 líneas de ensayo)" | Explicación larga incrustada | Empuja el archivo más allá de la guía de 200 líneas; mejor enlazar o importar |
+| «Usa siempre tabuladores. Nunca uses tabuladores.» | Contradicción | La documentación advierte de que Claude puede elegir cualquiera de las dos |
+| «La contraseña de la base de datos es hunter2» | Un secreto en un archivo versionado | Acaba en el control de versiones; usa variables de entorno o reglas de permisos |
+| «¡¡¡Por favor, no toques la carpeta generada!!!» | Una regla estricta escrita como texto | La documentación trata CLAUDE.md como contexto, no como imposición |
+| «(180 líneas de ensayo)» | Explicación larga incrustada | Empuja el archivo más allá de la guía de 200 líneas; mejor enlazar o importar |
 
 Dos datos de la documentación explican casi toda la tabla. Primero, CLAUDE.md es **contexto, no configuración impuesta**; para las acciones que nunca deben ocurrir remite a los hooks y los permisos. Segundo, **lo específico y conciso funciona mejor**: cuanto más precisa es la instrucción, con más constancia se sigue. Nuestra explicación de la [ventana de contexto](@guide:context) muestra por qué cada línea de más tiene un coste, y la [guía de tokens](@guide:tokens) explica por qué ese coste se repite en cada sesión.
 
@@ -75,7 +75,7 @@ Dos datos de la documentación explican casi toda la tabla. Primero, CLAUDE.md e
 @docs/architecture.md
 ```
 
-Cada línea que sobrevive se puede comprobar ("¿se ejecutaron las pruebas?"), es algo que Claude no puede adivinar o apunta a un archivo más largo. Sustituye las partes entre corchetes angulares y borra cualquier línea que no puedas verificar.
+Cada línea que sobrevive se puede comprobar («¿se ejecutaron las pruebas?»), es algo que Claude no puede adivinar o apunta a un archivo más largo. Sustituye las partes entre corchetes angulares y borra cualquier línea que no puedas verificar.
 
 Las importaciones no salen gratis. La sintaxis `@path/to/file` expande el archivo importado dentro del contexto junto al archivo que lo importa, así que, como deja claro la documentación, ayuda a organizar pero no reduce el coste de contexto. Si solo quieres mencionar una ruta, ponla entre comillas invertidas.
 
@@ -104,7 +104,7 @@ paths:
 - Cada endpoint valida la entrada y devuelve la estructura de error estándar.
 ```
 
-Y la regla de permisos que sustituye a "¡¡¡por favor, no lo toques!!!". Esta bloquea la lectura de un archivo de secretos; consulta la sección de permisos de la documentación oficial, accesible desde la [visión general](https://code.claude.com/docs/en/overview), para conocer la sintaxis actual antes de confiar en ella.
+Y la regla de permisos que sustituye a «¡¡¡por favor, no lo toques!!!». Esta bloquea la lectura de un archivo de secretos; consulta la sección de permisos de la documentación oficial, accesible desde la [visión general](https://code.claude.com/docs/en/overview), para conocer la sintaxis actual antes de confiar en ella.
 
 ```json
 { "permissions": { "deny": ["Read(./.env)"] } }
@@ -116,7 +116,7 @@ Y la regla de permisos que sustituye a "¡¡¡por favor, no lo toques!!!". Esta 
 2. Ejecuta `/init`. Según la documentación, analiza el código y redacta un borrador con comandos y convenciones; si ya existe un CLAUDE.md, sugiere mejoras en lugar de sobrescribirlo.
 3. Aplica la tabla de disección al borrador: borra lo obvio, resuelve contradicciones y elimina secretos.
 4. Añade lo que Claude no puede adivinar: hábitos del equipo, trampas ocultas, rarezas intencionadas.
-5. Pruébalo. Abre una sesión nueva y pregunta "¿Qué comandos conoces para este proyecto?". Luego pide una tarea que deba activar una regla, como editar la carpeta generada, y observa si Claude se niega o pregunta. Si ignora una regla, hazla más corta y concreta antes de añadir énfasis.
+5. Pruébalo. Abre una sesión nueva y pregunta «¿Qué comandos conoces para este proyecto?». Luego pide una tarea que deba activar una regla, como editar la carpeta generada, y observa si Claude se niega o pregunta. Si ignora una regla, hazla más corta y concreta antes de añadir énfasis.
 6. Haz commit del archivo; guarda las notas privadas en el archivo local y añádelo a `.gitignore`.
 
 Mantenlo sano: cuando corrijas a Claude dos veces sobre lo mismo, añade una línea; una vez al mes borra las reglas que ya no valen; abre `/memory` para gestionar los ajustes de memoria. CLAUDE.md también es distinto de la memoria automática: CLAUDE.md es lo que tú escribes, la memoria automática es lo que Claude aprende. Combina el archivo con buenos hábitos de [escritura de prompts](@guide:prompts) y la guía de ingeniería de prompts.
@@ -125,16 +125,16 @@ Mantenlo sano: cuando corrijas a Claude dos veces sobre lo mismo, añade una lí
 
 Claude Code puede actuar como un agente que lee archivos, ejecuta comandos y usa herramientas conectadas. El artículo de Anthropic sobre [cómo crear agentes eficaces](https://www.anthropic.com/research/building-effective-agents) recomienda instrucciones claras y límites sensatos, que es justo lo que aporta un archivo de notas del proyecto. Para ampliar el alcance de la herramienta, lee sobre el [Model Context Protocol](https://modelcontextprotocol.io) y nuestro [tutorial de servidor MCP](@guide:mcp-server-tutorial); para ver agentes pequeños en la práctica, consulta los [ejemplos de agentes de IA](@guide:ai-agents-examples). Si tu repositorio ya tiene un `AGENTS.md`, la documentación dice que Claude puede leerlo cuando no existe CLAUDE.md, y un CLAUDE.md puede importarlo para no duplicar reglas. Los detalles dependen de tu versión, así que consulta la documentación.
 
-**Cuándo esto NO se aplica.** Para un script puntual o una carpeta desechable, un archivo de notas es excesivo; basta con explicar la tarea. Un archivo de notas nunca sustituye a las pruebas, la revisión de código ni los permisos en nada arriesgado.
+**Cuándo esto no se aplica:** Para un script puntual o una carpeta desechable, un archivo de notas es excesivo; basta con explicar la tarea. Un archivo de notas nunca sustituye a las pruebas, la revisión de código ni los permisos en nada arriesgado.
 
 ¿Quieres una referencia rápida mientras ordenas tu archivo? Descarga gratis nuestra [hoja de referencia de Claude Code](@res:claude-code) y ten los comandos y pasos de configuración junto al terminal.
 
-## Conclusiones clave
+## Ideas clave
 
 - CLAUDE.md guarda instrucciones que Claude lee al comienzo de cada sesión.
 - Ejecuta `/init` para generar un borrador; después recórtalo y añade lo que no es obvio.
 - Mantenlo corto y específico, por debajo de unas 200 líneas.
-- Orienta el comportamiento pero no lo impone; usa hooks o permisos para las reglas estrictas.
+- CLAUDE.md orienta el comportamiento, pero no lo impone; usa hooks o permisos para las reglas estrictas.
 - Usa archivos de usuario, de proyecto y locales para distintos ámbitos, y deja fuera los secretos.
 - Revisa el archivo con regularidad para quitar reglas obsoletas o contradictorias.
 

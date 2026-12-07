@@ -13,7 +13,7 @@ anchors: practicar una entrevista de trabajo con IA|simulacro de entrevista con 
 sources: National Careers Service: the STAR method|https://nationalcareers.service.gov.uk/careers-advice/interview-advice/the-star-method;;MIT CAPD: STAR method for behavioral interviews|https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews;;Anthropic: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI Help: data controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq
 related: ai-resume-builder, prompts, hallucination, ai-privacy-checklist
 level: Principiante
-value: Un prompt de entrevistador simulado que puedes copiar y un comprobador ejecutable sin conexión que marca partes STAR ausentes, respuestas solo en "nosotros" y cifras que no puedes respaldar.
+value: Un prompt de entrevistador simulado que puedes copiar y un comprobador ejecutable sin conexión que marca partes STAR ausentes, respuestas solo en «nosotros» y cifras que no puedes respaldar.
 format: mini-project
 opening: generic-you-situation
 date: 2027-03-03
@@ -59,7 +59,7 @@ Muchas preguntas de entrevista piden un ejemplo. Una estructura habitual es STAR
 - **Acción:** los pasos concretos que diste.
 - **Resultado:** qué pasó y qué aprendiste.
 
-La misma página sugiere ajustar los ejemplos a la descripción del puesto y recurrir al trabajo, al hogar o al voluntariado. La [oficina de orientación profesional del MIT](https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews) sugiere preparar de tres a cinco historias adaptables. También sugiere dedicar la mayor parte de la respuesta a tus acciones, con un 60 por ciento aproximadamente como guía, y decir "yo" para tu parte.
+La misma página sugiere ajustar los ejemplos a la descripción del puesto y recurrir al trabajo, al hogar o al voluntariado. La [oficina de orientación profesional del MIT](https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews) sugiere preparar de tres a cinco historias adaptables. También sugiere dedicar la mayor parte de la respuesta a tus acciones, con un 60 % aproximadamente como guía, y decir «yo» para tu parte.
 
 Escribe cada historia como cuatro notas breves, no como un guion. Si no tienes experiencia remunerada, usa un proyecto de un curso, un club o una responsabilidad familiar. Si un resultado no tiene cifra, di con palabras qué cambió. Nunca te inventes una.
 
@@ -153,7 +153,7 @@ draft ['action part is thin', "more 'we' than 'I' in action", 'unconfirmed numbe
 revised []
 ```
 
-La velocidad al hablar de 130 palabras por minuto y el límite de dos minutos son supuestos de este ejercicio, no normas. Cronométrate una vez y cámbialos. El umbral del 40 por ciento es deliberadamente más laxo que la guía del MIT, así que solo marca las partes de acción claramente escasas.
+La velocidad al hablar de 130 palabras por minuto y el límite de dos minutos son supuestos de este ejercicio, no normas. Cronométrate una vez y cámbialos. El umbral del 40 % es deliberadamente más laxo que la guía del MIT, así que solo marca las partes de acción claramente escasas.
 
 ## Paso 5: pide comentarios que puedas aprovechar
 
@@ -180,15 +180,15 @@ Haz una segunda ronda con cambios:
 4. Pide una pregunta que no sepas responder y practica decirlo con honestidad.
 5. Termina haciendo tus dos preguntas sobre el puesto.
 
-Para el "no lo sé", funciona un patrón sencillo: di lo que no sabes, lo que sí sabes que se le acerca y cómo lo averiguarías.
+Para el «no lo sé», funciona un patrón sencillo: di lo que no sabes, lo que sí sabes que se le acerca y cómo lo averiguarías.
 
 ## Protege tu privacidad
 
-Quita tu dirección, número de teléfono, números de identificación y nombres de otras personas antes de pegar. Deja fuera todo lo que tu empleador actual o anterior consideraría confidencial. En ChatGPT, la [página de controles de datos de OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) describe un ajuste para que los chats nuevos no se usen en el entrenamiento y una opción de chat temporal. Otras herramientas son distintas, así que revisa cada una. La [lista de ajustes de privacidad](@guide:ai-privacy-checklist) y la [lista de uso seguro de la IA](@res:safety) cubren el resto.
+Quita tu dirección, número de teléfono, números de identificación y nombres de otras personas antes de pegar. Deja fuera todo lo que tu empleador actual o anterior consideraría confidencial. En ChatGPT, la [página de controles de datos de OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) describe un ajuste para que los chats nuevos no se usen en el entrenamiento y una opción de chat temporal. Otras herramientas son distintas, así que revisa cada una. La [lista de verificación de ajustes de privacidad](@guide:ai-privacy-checklist) y la [lista de uso seguro de la IA](@res:safety) cubren el resto.
 
 ## Para ir más a fondo
 
-**Pide un entrevistador escéptico.** Un modelo amable puede aceptar respuestas vagas. Dile que pregunte "¿qué hiciste exactamente?" siempre que una acción no esté clara.
+**Pide un entrevistador escéptico.** Un modelo amable puede aceptar respuestas vagas. Dile que pregunte «¿qué hiciste exactamente?» siempre que una acción no esté clara.
 
 **Compara dos sesiones.** Usa las mismas cinco preguntas con un día de diferencia. Anota qué repreguntas todavía te pillan.
 
@@ -203,7 +203,7 @@ Quita tu dirección, número de teléfono, números de identificación y nombres
 - Quita las cifras que no puedas respaldar.
 - Para antes de que tus respuestas suenen memorizadas.
 
-Si el simulacro destapó una carencia, planifícala con la [hoja de ruta de aprendizaje de 30 días](@guide:ai-learning-roadmap). Para más formas de prompt reutilizables, mira la [chuleta de plantillas de prompts](@res:prompts).
+Si el simulacro destapó una carencia, planifícala con la [hoja de ruta de aprendizaje de 30 días](@guide:ai-learning-roadmap). Para más plantillas de prompts reutilizables, mira la [hoja de referencia de plantillas de prompts](@res:prompts).
 
 ## Preguntas frecuentes
 

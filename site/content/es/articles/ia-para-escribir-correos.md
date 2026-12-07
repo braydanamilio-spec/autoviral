@@ -13,7 +13,7 @@ glance: Mejor uso=Borradores y ajuste de tono|No compartas=Datos privados de cli
 anchors: IA para escribir correos|escribir emails con IA|asistente de correo con IA|prompts para correos|IA para redactar correos
 sources: Anthropic: buenas prácticas de prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;Ayuda de OpenAI: preguntas sobre controles de datos|https://help.openai.com/en/articles/7730893-data-controls-faq;;Ayuda de Google Workspace: Ayúdame a escribir (Help me write) en Gmail|https://support.google.com/mail/answer/13955415;;Soporte de Microsoft: Copilot en Outlook|https://support.microsoft.com/en-us/copilot-outlook
 related: prompts, safety, prompt-engineering-guide, ai-resume-builder
-level: Beginner
+level: Principiante
 verified: 2026-12-02
 value: Una pareja reutilizable de nota de estilo y prompt de auditoría previa al envío para correos redactados con IA, una tabla según lo que esté en juego para decidir cuándo usarla y las trampas de filtración en hilos que la mayoría de guías ignora.
 format: teardown
@@ -25,7 +25,7 @@ La guía de prompting de Anthropic resume el oficio en un hábito que ya tienes:
 
 La forma más rápida de verlo es desmontar una petición realista. Abajo hay un primer intento típico, marcado como ejemplo, y lo diseccionamos línea a línea: qué pide, qué se ve obligado a adivinar el modelo y la reescritura que cubre cada hueco.
 
-## El espécimen: un correo de retraso, primer intento
+## La muestra: un correo de retraso, primer intento
 
 Ejemplo ilustrativo (inventado para este análisis; la situación es típica, no un caso real). Una diseñadora freelance tiene que decirle a un cliente de muchos años que la entrega llegará dos semanas tarde. El primer prompt:
 
@@ -43,7 +43,7 @@ El modelo solo puede rellenar los huecos con las opciones más corrientes. Esper
 | «a mi cliente» | Relación, jerarquía, nombre o apellido | Un saludo rígido a alguien que conoces bien |
 | «el proyecto se retrasa» | Por qué, cuánto, qué pasa después | Motivo inventado, fecha inventada |
 | «Que sea profesional» | Cálido o frío, apologético o firme | Relleno corporativo genérico |
-| (falta) | Reglas sobre lo que NO debe añadir | Promesas, descuentos, admisiones de culpa |
+| (falta) | Reglas sobre lo que no debe añadir | Promesas, descuentos, admisiones de culpa |
 
 Cada fila corresponde a una de las cinco partes de un buen encargo: quién escribe y quién lee, el objetivo, los hechos y solo los hechos, el tono y la extensión, y las reglas. Ese es todo el sistema. El resto de la página es una reescritura anotada.
 
@@ -126,7 +126,7 @@ Guarda también una nota de estilo reutilizable y pégala al empezar cada chat: 
 
 **Otras trampas.** Los errores de «responder a todos» y de destinatario equivocado no se arreglan con mejor redacción, así que revisa Para y CC al final. En un segundo idioma, pide una retrotraducción a tu idioma para comprobar el sentido. Los hechos que el modelo no puede saber, como tu contrato o el estado del proyecto, son donde inventa; consulta las [alucinaciones de la IA](@guide:hallucination).
 
-**Cuándo NO aplica esto.** Las respuestas rutinarias muy cortas («Gracias, recibido») no necesitan ningún sistema. Los equipos con normas de comunicación estrictas, como finanzas reguladas o sanidad, deben usar solo plantillas y herramientas aprobadas.
+**Cuándo esto no se aplica:** Las respuestas rutinarias muy cortas («Gracias, recibido») no necesitan ningún sistema. Los equipos con normas de comunicación estrictas, como finanzas reguladas o sanidad, deben usar solo plantillas y herramientas aprobadas.
 
 ## Llévate la plantilla
 

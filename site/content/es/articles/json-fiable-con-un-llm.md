@@ -22,9 +22,9 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Para obtener JSON fiable de un LLM, haz tres cosas. Primero, usa la función de **salida estructurada** de tu proveedor con un JSON Schema, no solo la frase "responde en JSON". Segundo, comprueba por qué se detuvo la respuesta. Tercero, **valida el resultado en tu propio código** y reintenta un número limitado de veces, devolviendo el error exacto. Un esquema fija la forma de la respuesta. No demuestra que los valores sean correctos.
+Para obtener JSON fiable de un LLM, haz tres cosas. Primero, usa la función de **salida estructurada** de tu proveedor con un JSON Schema, no solo la frase «responde en JSON». Segundo, comprueba por qué se detuvo la respuesta. Tercero, **valida el resultado en tu propio código** y reintenta un número limitado de veces, devolviendo el error exacto. Un esquema fija la forma de la respuesta. No demuestra que los valores sean correctos.
 
-## Por qué falla "devuelve JSON, por favor"
+## Por qué falla «devuelve JSON, por favor»
 
 Un prompt es una petición, no una restricción. La respuesta puede verse bien en una ventana de chat y aun así romper tu analizador. Síntomas y soluciones habituales:
 
@@ -185,7 +185,7 @@ Ante una respuesta cortada, reintentar con el mismo límite probablemente volver
 
 **Entrada no fiable.** Un JSON válido extraído de un correo puede seguir llevando los valores de un atacante. Lee sobre la [defensa contra la inyección de prompts](@guide:prompt-injection) antes de actuar sobre él automáticamente.
 
-## Cuándo este consejo no encaja
+## Cuándo no conviene este enfoque
 
 Si la respuesta la lee una persona, el texto plano suele ser mejor. Si la salida es prosa larga, meterla toda en una cadena JSON añade riesgo de escapado y poco valor. Y si una regla o una expresión regular puede extraer el campo exactamente, quizá no necesites ningún modelo.
 

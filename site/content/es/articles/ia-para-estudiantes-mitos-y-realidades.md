@@ -6,14 +6,14 @@ date: 2026-12-11
 publish_at: 2026-12-11T11:00
 order: 102
 category: workflows
-tags: Estudiantes|Estudio|Herramientas gratis
+tags: Estudiantes|Estudio|Herramientas gratuitas
 tagkeys: students|study|free-tools
 flow: Planifica la semana>Resume tus apuntes>Ponte a prueba>Comprueba con las fuentes>Revisa los errores
 glance: Mejor uso=Explicar, preguntar, organizar|Nunca=Delegar tu pensamiento|Comprueba=Normas de IA de tu centro
 anchors: herramientas de IA para estudiantes|IA para estudiar|estudiar con IA|herramientas de estudio con IA|IA para preparar exámenes
 sources: Guía de la UNESCO sobre IA generativa en la educación|https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research;;Ayuda de NotebookLM|https://support.google.com/notebooklm/answer/16164461;;Guía de ingeniería de prompts de OpenAI|https://developers.openai.com/api/docs/guides/prompt-engineering;;Página de precios de Claude|https://claude.com/pricing
 related: hallucination, prompts, ai-flashcards, safety, best-free-ai-tools
-level: Beginner
+level: Principiante
 value: Una tabla de decisión verde/ámbar/rojo, un registro de uso de IA con línea de declaración y los fallos de hábitos de estudio que evitan que la IA piense por ti.
 verified: 2026-12-02
 format: myth-fact
@@ -21,7 +21,7 @@ opening: generic-you-situation
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Se acercan los exámenes, tienes un portátil lleno de diapositivas de clase que apenas has abierto y un asistente de IA gratuito a una pestaña de distancia. Todo lo que has oído sobre usarlo para estudiar es «es hacer trampa» o «te hace el trabajo». Ambas cosas son mitos. A continuación tienes seis creencias comunes sobre las **herramientas de IA para estudiantes**, cada una con lo que es realmente cierto y la evidencia que podemos señalar. Cuando no tenemos un estudio ni una fuente oficial, lo decimos y lo marcamos como razonamiento propio.
+Se acercan los exámenes, tienes un portátil lleno de diapositivas de clase que apenas has abierto y un asistente de IA gratuito a una pestaña de distancia. Todo lo que has oído sobre usarlo para estudiar se reduce a «es hacer trampa» o «te hace el trabajo». Ambas cosas son mitos. A continuación tienes seis creencias comunes sobre las **herramientas de IA para estudiantes**, cada una con lo que hay de cierto y la evidencia que podemos señalar. Cuando no tenemos un estudio ni una fuente oficial, lo decimos y lo marcamos como razonamiento propio.
 
 ## Primero, la regla que está por encima de todo
 
@@ -31,37 +31,37 @@ Las políticas cambian entre centros, asignaturas e incluso entre trabajos concr
 
 ### Mito 1: usar IA para estudiar es hacer trampa
 
-**La realidad:** depende de las normas de tu centro y de cómo la uses. Pedir una explicación, preguntas de práctica o un calendario de repaso suele estar permitido. Entregar como propio un texto escrito por la IA normalmente no, salvo que tu asignatura lo permita expresamente y lo declares.
+**Lo cierto:** depende de las normas de tu centro y de cómo la uses. Pedir una explicación, preguntas de práctica o un calendario de repaso suele estar permitido. Entregar como propio un texto escrito por la IA normalmente no, salvo que tu asignatura lo permita expresamente y lo declares.
 
 **Evidencia:** la guía de la UNESCO (enlazada arriba) plantea el uso en torno a la capacidad de decisión humana, la privacidad y la adecuación a la edad, más que en un sí o un no generales. El documento que decide es la guía de tu asignatura, no una entrada de blog.
 
 ### Mito 2: un resumen claro de la IA significa que ya te sabes la materia
 
-**La realidad:** leer un resumen fluido da sensación de aprendizaje, pero es pasivo. Ciérralo y escribe lo que recuerdas; luego pide cinco preguntas y respóndelas de memoria antes de ver la corrección. El aprendizaje está en recordar.
+**Lo cierto:** leer un resumen fluido da sensación de aprendizaje, pero es pasivo. Ciérralo y escribe lo que recuerdas; luego pide cinco preguntas y respóndelas de memoria antes de ver la corrección. El aprendizaje está en recordar.
 
 **Evidencia:** es un consejo de estudio nuestro, no un resultado que hayamos medido ni un estudio que citemos. Trátalo como un hábito que probar contigo, por ejemplo comparando tu nota en un examen antiguo tras practicar el recuerdo y tras releer.
 
 ### Mito 3: las respuestas, fórmulas y referencias de la IA son fiables tal cual
 
-**La realidad:** los modelos pueden afirmar datos erróneos, fórmulas equivocadas y referencias falsas con tono seguro. Tu libro, tus apuntes y tu docente siguen siendo la referencia. En matemáticas y ciencias, rehaz tú el desarrollo. Nunca copies una cita sin abrir la fuente y confirmar que dice lo que la IA afirma.
+**Lo cierto:** los modelos pueden afirmar datos erróneos, fórmulas equivocadas y referencias falsas con tono seguro. Tu libro, tus apuntes y tu docente siguen siendo la referencia. En matemáticas y ciencias, rehaz tú el desarrollo. Nunca copies una cita sin abrir la fuente y confirmar que dice lo que la IA afirma.
 
 **Evidencia:** ese fallo se describe en nuestra guía sobre las [alucinaciones de la IA](@guide:hallucination). Una herramienta basada en fuentes reduce el problema: la [página de ayuda](https://support.google.com/notebooklm/answer/16164461) de NotebookLM de Google describe respuestas basadas en las fuentes que subes, con citas en línea, además de guías de estudio, cuestionarios y tarjetas. Basarse en fuentes te ayuda a comprobar más rápido; no hace que una respuesta sea correcta automáticamente. Consulta nuestra [guía de NotebookLM](@guide:notebooklm-guide).
 
 ### Mito 4: un detector de texto de IA puede demostrar si la usaste
 
-**La realidad:** no des por hecho que la puntuación de un detector te absolverá o te condenará, y no construyas tus hábitos de estudio en torno a engañarlo. Guarda tus borradores, apuntes y fuentes para poder mostrar tu propio proceso.
+**Lo cierto:** no des por hecho que la puntuación de un detector te absolverá o te condenará, y no construyas tus hábitos de estudio en torno a engañarlo. Guarda tus borradores, apuntes y fuentes para poder mostrar tu propio proceso.
 
 **Evidencia:** aquí no citamos ningún estudio sobre la precisión de los detectores ni afirmamos una tasa de error concreta. Nuestra postura es un razonamiento, no un dato: las pruebas de tu proceso las controlas tú, una puntuación no. El enfoque centrado en las personas de la UNESCO apunta en la misma dirección.
 
 ### Mito 5: los planes gratuitos son ilimitados, así que me basta una herramienta
 
-**La realidad:** los planes gratuitos tienen límites de mensajes, subidas y funciones avanzadas, y esos límites cambian. Reparte tus sesiones y ten una herramienta de reserva.
+**Lo cierto:** los planes gratuitos tienen límites de mensajes, subidas y funciones avanzadas, y esos límites cambian. Reparte tus sesiones y ten una herramienta de reserva.
 
 **Evidencia:** la [página de precios](https://claude.com/pricing) de Anthropic dice que el uso gratuito es limitado y depende del modelo, la longitud de las conversaciones y el tamaño de los archivos. Consulta la comparativa de las [mejores herramientas de IA gratis](@guide:best-free-ai-tools) para elegir un conjunto gratuito y su respaldo.
 
 ### Mito 6: las herramientas de IA gratuitas son privadas por defecto
 
-**La realidad:** las herramientas gratuitas pueden usar lo que introduces de las formas descritas en sus políticas, así que léelas. No pegues contraseñas, números de identificación, mensajes privados ni información de otras personas. Si no alcanzas la edad mínima de un servicio, pregunta antes a tu centro o tutor legal.
+**Lo cierto:** las herramientas gratuitas pueden usar lo que introduces de las formas descritas en sus políticas, así que léelas. No pegues contraseñas, números de identificación, mensajes privados ni información de otras personas. Si no alcanzas la edad mínima de un servicio, pregunta antes a tu centro o tutor legal.
 
 **Evidencia:** la guía de la UNESCO pide expresamente atención a la privacidad de los datos y a un uso adecuado a la edad. Nuestra guía para [usar la IA con seguridad](@guide:safety) cubre lo básico, y el artículo sobre [notas de reuniones con IA](@guide:ai-meeting-notes) trata el consentimiento al grabar sesiones en grupo.
 
@@ -88,7 +88,7 @@ Hazme primero preguntas para aclarar.
 | Organizar fechas | Calendario o app de tareas, el asistente esboza el plan | Ajusta el plan a tus mejores horas |
 | Practicar la escritura | Asistente como revisor, no como redactor fantasma | Escribe tú cada frase |
 
-## Ir más a fondo: un sistema de estudio acorde con las normas
+## Para ir más a fondo: un sistema de estudio acorde con las normas
 
 La mayoría de los problemas empiezan en la zona gris entre «ayuda» y «hazlo por mí». Usa una prueba repetible en lugar de una corazonada.
 
@@ -121,7 +121,7 @@ Línea de declaración (si se exige): "Usé <herramienta> para <fin>; toda la re
 
 Las preguntas de práctica que inventa un modelo pueden no ajustarse al estilo de tu examen, así que da prioridad a exámenes antiguos y al material de tu docente. Una regla práctica semanal habitual es dedicar la mayor parte del tiempo a recordar y practicar, y una minoría a leer lo que produce la IA. Esa proporción es una sugerencia nuestra, no un resultado de investigación.
 
-**Cuándo este consejo NO se aplica.** Si tu asignatura prohíbe totalmente la IA, ninguna fila ámbar te afecta. Si no alcanzas la edad mínima de un servicio, pregunta antes a tu centro o tutor, y nunca subas datos de otras personas.
+**Cuándo esto no se aplica:** Si tu asignatura prohíbe totalmente la IA, ninguna fila ámbar te afecta. Si no alcanzas la edad mínima de un servicio, pregunta antes a tu centro o tutor, y nunca subas datos de otras personas.
 
 ¿Quieres usar la IA sin cruzar la línea? Lee la [lista de seguridad con IA](@res:safety) antes de tu próxima sesión y colócala junto a tu calendario.
 

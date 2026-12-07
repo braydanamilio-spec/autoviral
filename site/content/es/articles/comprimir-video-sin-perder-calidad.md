@@ -57,7 +57,7 @@ La [documentación de códecs de FFmpeg](https://ffmpeg.org/ffmpeg-codecs.html) 
 ## El comando, opción por opción
 
 - `-c:v libx264` codifica en H.264, una opción ampliamente compatible. La [página de subida de YouTube](https://support.google.com/youtube/answer/1722171) recomienda H.264 en MP4 con croma 4:2:0 y la misma frecuencia de fotogramas que la grabación.
-- `-crf 20` es el mando de calidad.
+- `-crf 20` fija el nivel de calidad.
 - `-preset slow` cambia tiempo por eficiencia.
 - `-pix_fmt yuv420p` produce vídeo 4:2:0.
 - `-c:a copy` deja el audio exactamente como estaba. Si MP4 no admite tu códec de audio, usa `-c:a aac -b:a 192k`.

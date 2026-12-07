@@ -9,7 +9,7 @@ tags: revisión de código|programación|pruebas
 tagkeys: code-review|coding
 flow: Revisar el alcance>Revisar las pruebas>Revisar los paquetes>Leer las líneas>Ejecutarlo
 glance: Lee primero=la lista de archivos cambiados|Señal roja=una prueba borrada|Prueba real=lo ejecutaste tú
-anchors: revisar código generado por IA|cómo revisar código de IA|puedo confiar en el código de IA|lista de revisión de código IA
+anchors: revisar código generado por IA|cómo revisar código de IA|puedo confiar en el código de IA|lista de verificación de código IA
 sources: Google: qué buscar en una revisión de código|https://google.github.io/eng-practices/review/reviewer/looking-for.html;;GitHub Docs: revisar código generado por IA|https://docs.github.com/en/copilot/tutorials/review-ai-generated-code;;Claude Code: buenas prácticas|https://code.claude.com/docs/en/best-practices;;git-diff|https://git-scm.com/docs/git-diff
 related: git-for-ai-coding, claude-code, chatgpt-vs-claude-coding, prompt-injection
 level: Intermedio
@@ -27,7 +27,7 @@ Tu herramienta de IA acaba de cambiar varios archivos y asegura que todo funcion
 
 Esta página trata de juzgar un cambio. No depende de qué herramienta lo escribió. Si antes necesitas una vía para deshacer, crea un [punto de control en Git](@guide:git-for-ai-coding).
 
-## La lista de revisión
+## La lista de verificación
 
 - Los archivos cambiados corresponden a la tarea, sin extras sin explicar.
 - No se borró, omitió ni debilitó ninguna prueba.
@@ -206,7 +206,7 @@ Devuelve el cambio, o empieza de nuevo, cuando no puedas explicarlo, cuando toqu
 
 Ajusta el esfuerzo al riesgo. Un script desechable sobre datos copiados admite una pasada más ligera. El inicio de sesión, los pagos, los permisos, el borrado de datos y las migraciones necesitan a alguien que conozca esa área. Si no eres esa persona, dilo y pide una.
 
-## Más a fondo: un segundo revisor
+## Para ir más a fondo: un segundo revisor
 
 Un revisor nuevo ayuda porque no ha seguido el razonamiento que produjo el código. Las [buenas prácticas de Claude Code](https://code.claude.com/docs/en/best-practices) describen revisar un diff en un subagente nuevo, y advierten también de que un revisor al que se le pide encontrar problemas tenderá a encontrar algo. Pídele que informe de las carencias que afectan a la exactitud del código, y verifica tú cada hallazgo.
 

@@ -22,7 +22,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-El sistema de pedidos de tu tienda necesita saber en el momento en que se confirma un pago, así que le das al servicio de pagos una URL de tu servidor. A partir de entonces, cualquiera que conozca esa URL también puede enviarle un mensaje que diga "pagado". Ese es todo el problema de los webhooks en una sola escena.
+El sistema de pedidos de tu tienda necesita saber en el momento en que se confirma un pago, así que le das al servicio de pagos una URL de tu servidor. A partir de entonces, cualquiera que conozca esa URL también puede enviarle un mensaje que diga «pagado». Ese es todo el problema de los webhooks en una sola escena.
 
 Un **webhook** es una petición HTTP, normalmente un `POST`, que un servicio envía a tu URL cuando ocurre algo. Para aceptarlo con seguridad: calcula un HMAC del **cuerpo sin procesar de la petición** con el secreto que compartes con el emisor, compáralo en tiempo constante con la cabecera de firma, rechaza las entregas antiguas o repetidas y solo entonces actúa. En este miniproyecto construyes esas comprobaciones y las atacas tú mismo.
 
@@ -41,7 +41,7 @@ En las herramientas sin código, un webhook suele ser el disparador que inicia u
 
 ## Cómo funciona la firma
 
-Tú y el emisor compartís un secreto. El emisor pasa el cuerpo por HMAC con SHA-256, usando ese secreto como clave, y pone el resultado en una cabecera. Tú repites el cálculo. Si coinciden, queda demostrado que el emisor conocía el secreto y que los bytes firmados no se modificaron. No oculta el contenido; de eso se encarga HTTPS.
+Un secreto, que solo conocen tú y el emisor, es la base. El emisor pasa el cuerpo por HMAC con SHA-256, usando ese secreto como clave, y pone el resultado en una cabecera. Tú repites el cálculo. Si coinciden, queda demostrado que el emisor conocía el secreto y que los bytes firmados no se modificaron. No oculta el contenido; de eso se encarga HTTPS.
 
 Los proveedores difieren, así que copia la receta exacta de la página del tuyo:
 
@@ -212,7 +212,7 @@ El esquema de GitHub firma la carga útil sin marca de tiempo. Sus [buenas prác
 - Sirve solo por HTTPS y mantén activadas las comprobaciones de certificado en el emisor.
 - Carga el secreto desde el entorno o un almacén de secretos, nunca desde el código. Consulta [cómo guardar claves de forma segura](@guide:api-key-safety).
 - Limita el tamaño del cuerpo mientras lees, no después de cargarlo todo en memoria.
-- Sustituye el conjunto y la lista en memoria por una base de datos y una cola reales. Haz que "registrar el ID" y "encolar" tengan éxito o fallen juntos, con una restricción de unicidad en el ID.
+- Sustituye el conjunto y la lista en memoria por una base de datos y una cola reales. Haz que «registrar el ID» y «encolar» tengan éxito o fallen juntos, con una restricción de unicidad en el ID.
 - Responde rápido. GitHub espera una respuesta 2xx en un máximo de 10 segundos; Stripe la pide antes de cualquier trabajo lento.
 - No construyas un receptor público sobre `http.server`; su [documentación](https://docs.python.org/3/library/http.server.html) dice que no se recomienda para producción.
 - Registra los rechazos con un motivo, pero no el secreto ni la carga útil completa.
@@ -221,13 +221,13 @@ Algunos frameworks bloquean las peticiones `POST` externas con su protección co
 
 ## Lo que una firma válida no demuestra
 
-No vuelve inofensivo el contenido. La nota de un cliente dentro de un evento auténtico sigue siendo texto escrito por un desconocido. Si se lo pasas a un modelo, lee sobre la [inyección de prompts](@guide:prompt-injection) y mantén las acciones de riesgo detrás de una comprobación humana. La [lista de uso seguro de la IA](@res:safety) es una útil segunda revisión. Si los datos son personales, decide cuánto tiempo los conservas y dilo en tu aviso de privacidad.
+No vuelve inofensivo el contenido. La nota de un cliente dentro de un evento auténtico sigue siendo texto escrito por un desconocido. Si se lo pasas a un modelo, lee sobre la [inyección de prompts](@guide:prompt-injection) y mantén las acciones de riesgo detrás de una comprobación humana. La [lista de uso seguro de la IA](@res:safety) es una segunda revisión útil. Si los datos son personales, decide cuánto tiempo los conservas y dilo en tu aviso de privacidad.
 
 Si encuentras un error en esta guía, [avísanos](@page:contact).
 
 ## Para ir más a fondo
 
-**El orden no está garantizado.** Stripe dice que los eventos pueden no llegar en el orden en que se generaron. No dejes que un evento "creado" que llega tarde sobrescriba un estado "pagado" más reciente. En caso de duda, pide el objeto actual a la API.
+**El orden no está garantizado.** Stripe dice que los eventos pueden no llegar en el orden en que se generaron. No dejes que un evento «creado» que llega tarde sobrescriba un estado «pagado» más reciente. En caso de duda, pide el objeto actual a la API.
 
 **Hay entregas que se pierden.** El comportamiento de los reintentos varía. Stripe documenta reintentos automáticos con espera exponencial durante hasta tres días en modo real (live); la página de GitHub te indica que reenvíes los webhooks perdidos tras una caída. No des por hecho que tu proveedor reintenta hasta que hayas leído su página. Una tarea periódica de conciliación que compare tus registros con los del proveedor es una sensata red de seguridad.
 

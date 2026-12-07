@@ -13,7 +13,7 @@ glance: Ideal para=Preguntas sobre tus archivos|Función clave=Citas en línea|C
 anchors: tutorial de NotebookLM|NotebookLM|guía de NotebookLM|cuaderno basado en fuentes|chatear con tus PDF
 sources: Ayuda de NotebookLM|https://support.google.com/notebooklm/answer/16164461;;Google: NotebookLM ahora es Gemini Notebook|https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/;;Google Workspace Updates: NotebookLM ahora es Gemini Notebook|https://workspaceupdates.googleblog.com/2026/07/notebooklm-now-gemini-notebook.html
 related: rag, context, hallucination, best-free-ai-tools
-level: Beginner
+level: Principiante
 value: Una plantilla de registro de afirmaciones y una lista de fallos por deriva de citas que hacen verificables las respuestas basadas en fuentes, no solo citadas.
 format: story-case
 opening: definition-contrast
@@ -59,9 +59,9 @@ Hay tres cosas que sirven para tu propio trabajo.
 
 **Acotar funciona mejor que volver a preguntar.** El paso 5 cambió la instrucción, no solo las palabras. Pedir las fuentes contrarias obliga a la herramienta a mostrar lo que dejó fuera. Los buenos prompts para buscar evidencia son así:
 
-- "Enumera cada afirmación sobre X, con la fuente de cada una."
-- "Compara cómo definen Y la fuente A y la fuente B. Cita las palabras exactas."
-- "¿Qué dice este documento sobre Z? Si no lo dice, indícamelo."
+- «Enumera cada afirmación sobre X, con la fuente de cada una.»
+- «Compara cómo definen Y la fuente A y la fuente B. Cita las palabras exactas.»
+- «¿Qué dice este documento sobre Z? Si no lo dice, indícamelo.»
 
 El último es el más importante. Una herramienta basada en fuentes reduce el riesgo de datos inventados, pero no puede eliminarlo. Para afinar tus peticiones, consulta nuestra guía de ingeniería de prompts.
 
@@ -86,7 +86,7 @@ Si la estudiante hubiera estado en alguna de estas situaciones, el mismo flujo h
 
 Para alternativas y complementos gratuitos, consulta las [mejores herramientas de IA gratis](@guide:best-free-ai-tools). Si alcanzas un límite de fuentes o de tamaño de archivo, mira las páginas de ayuda actuales de Google, porque los límites y las funciones de cada plan cambian.
 
-## Ir más a fondo: registro de afirmaciones y deriva de citas
+## Para ir más a fondo: registro de afirmaciones y deriva de citas
 
 Nunca copies la salida de la herramienta directamente en tu trabajo. Anota cada afirmación que uses de verdad.
 
@@ -114,9 +114,9 @@ Qué herramienta encaja en cada situación:
 | Datos que no están en tus archivos | Asistente general más búsquedas en la web | Más riesgo de detalles inventados |
 | Material confidencial | Ninguna, hasta revisar las normas | Anonimiza o descarta |
 
-**Cuándo este consejo NO se aplica.** Si tus fuentes son minúsculas o necesitas una respuesta que no está en ellas, un cuaderno añade fricción. Y un registro de afirmaciones es excesivo para una lectura informal; úsalo cuando vayas a citar, mencionar o decidir con el resultado.
+**Cuándo esto no se aplica:** Si tus fuentes son minúsculas o necesitas una respuesta que no está en ellas, un cuaderno añade fricción. Y un registro de afirmaciones es excesivo para una lectura informal; úsalo cuando vayas a citar, mencionar o decidir con el resultado.
 
-Antes de fiarte de cualquier respuesta, repasa la [lista contra alucinaciones](@res:hallucination), que te da una rutina sencilla para detectar afirmaciones seguras pero erróneas.
+Antes de fiarte de cualquier respuesta, repasa la [lista de verificación contra alucinaciones](@res:hallucination), que te da una rutina sencilla para detectar afirmaciones seguras pero erróneas.
 
 ## Ideas clave
 

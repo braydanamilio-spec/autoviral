@@ -42,28 +42,28 @@ Para cualquier cosa más allá del chat de texto simple, sí. La página de ayud
 ## Qué probar primero
 
 **P: ¿Cómo sería una primera sesión sensata?**
-Inicia sesión, elige una tarea de poco riesgo, como reescribir un párrafo con un tono más cortés, lee la respuesta y contesta con una corrección como "más corto, más amable, sin signos de exclamación". La segunda respuesta suele ser mejor. Conversar es la habilidad principal.
+Inicia sesión, elige una tarea de poco riesgo, como reescribir un párrafo con un tono más cortés, lee la respuesta y contesta con una corrección como «más corto, más amable, sin signos de exclamación». La segunda respuesta suele ser mejor. Conversar es la habilidad principal.
 
 **P: ¿Qué se le da bien?**
-El trabajo con texto que puedes verificar tú: reescribir correos y publicaciones, planificar itinerarios u horarios de estudio, explicar una idea "como si yo no supiera nada del tema", convertir notas sueltas en títulos o listas de comprobación y proponer nombres o preguntas.
+El trabajo con texto que puedes verificar tú: reescribir correos y publicaciones, planificar itinerarios u horarios de estudio, explicar una idea «como si yo no supiera nada del tema», convertir notas sueltas en títulos o listas de verificación y proponer nombres o preguntas.
 
 **P: ¿Por qué mis respuestas son vagas?**
 Porque la petición lo era. Compara:
 
 | Prompt flojo | Prompt más sólido |
 | --- | --- |
-| "Planifica mi viaje" | "Planifica un viaje tranquilo de dos días a un pueblo costero, presupuesto medio, sin conducir, e incluye una opción para un día de lluvia" |
-| "Arregla este correo" | "Reescribe este correo a mi casero: cortés, firme, menos de 120 palabras, mantén las fechas" |
+| «Planifica mi viaje» | «Planifica un viaje tranquilo de dos días a un pueblo costero, presupuesto medio, sin conducir, e incluye una opción para un día de lluvia» |
+| «Arregla este correo» | «Reescribe este correo a mi casero: cortés, firme, menos de 120 palabras, mantén las fechas» |
 
 Nuestra guía para [escribir mejores prompts](@guide:prompts) explica por qué ganan los detalles concretos, y la guía de ingeniería de prompts va más allá.
 
 ## Archivos y documentos largos
 
 **P: ¿Puede leer mi PDF?**
-Con la sesión iniciada, usa la opción "Add files" (añadir archivos). Google indica los límites en su [página de ayuda sobre límites de archivos](https://support.google.com/gemini/answer/14903178). Cuando la consultamos el 2026-12-02 indicaba hasta 10 archivos por prompt, hasta 100 MB por archivo en la mayoría de los tipos y hasta 2 GB por vídeo, además de topes de duración más cortos para audio y vídeo en el nivel básico y límites de uso móviles sin cifras publicadas. Esto puede cambiar, así que lee esa página en vez de fiarte de una entrada de blog, incluida esta.
+Con la sesión iniciada, usa la opción «Add files» (añadir archivos). Google indica los límites en su [página de ayuda sobre límites de archivos](https://support.google.com/gemini/answer/14903178). Cuando la consultamos el 2026-12-02 indicaba hasta 10 archivos por prompt, hasta 100 MB por archivo en la mayoría de los tipos y hasta 2 GB por vídeo, además de topes de duración más cortos para audio y vídeo en el nivel básico y límites de uso móviles sin cifras publicadas. Esto puede cambiar, así que lee esa página en vez de fiarte de una entrada de blog, incluida esta.
 
 **P: ¿Cómo obtengo respuestas fiables a partir de un archivo?**
-Haz primero una pregunta acotada, como "enumera los plazos de este documento". Pídele que señale de dónde sale cada respuesta. En documentos largos, trabaja sección por sección, porque incluso los modelos potentes tienen una memoria de trabajo limitada; nuestra explicación sobre la [ventana de contexto](@guide:context) cuenta por qué.
+Haz primero una pregunta acotada, como «enumera los plazos de este documento». Pídele que señale de dónde sale cada respuesta. En documentos largos, trabaja sección por sección, porque incluso los modelos potentes tienen una memoria de trabajo limitada; nuestra explicación sobre la [ventana de contexto](@guide:context) cuenta por qué.
 
 **P: ¿Puede devolverme archivos?**
 La página de ayuda dice que Gemini puede crear archivos en varios formatos, como Docs, Sheets, PDF, DOCX y CSV, y que la mayoría se pueden descargar o exportar a Google Drive. La disponibilidad depende de tu cuenta y tu plan.
@@ -80,7 +80,7 @@ Google describe los [Gems](https://support.google.com/gemini/answer/15146780) co
 Puede que no. Según lo comprobado el 2026-12-02, la misma página de ayuda dice que a partir de noviembre de 2026 los Gems de las cuentas personales de Google desaparecen y pasan automáticamente a skills. Los nombres de los botones y las pantallas pueden diferir de esta guía. La idea de fondo se mantiene: escribe una vez unas instrucciones buenas y reutilizables.
 
 **P: ¿Qué merece la pena guardar como primer Gem o skill?**
-Tres para empezar: un pulidor de correos ("Reescribe mis borradores con un tono cálido y conciso. No cambies ninguna fecha ni cifra."), un compañero de estudio ("Hazme preguntas de una en una sobre el tema que te dé. Espera mi respuesta.") y un resumidor de reuniones ("Convierte mis notas en decisiones, tareas y preguntas abiertas. Di 'no consta' si falta un responsable."). Dale instrucciones como a un asistente nuevo: objetivo, tono, formato y qué hacer cuando dude.
+Tres para empezar: un pulidor de correos («Reescribe mis borradores con un tono cálido y conciso. No cambies ninguna fecha ni cifra»), un compañero de estudio («Hazme preguntas de una en una sobre el tema que te dé. Espera mi respuesta») y un resumidor de reuniones («Convierte mis notas en decisiones, tareas y preguntas abiertas. Di 'no consta' si falta un responsable»). Dale instrucciones como a un asistente nuevo: objetivo, tono, formato y qué hacer cuando dude.
 
 ## Confianza y comparación
 
@@ -90,7 +90,7 @@ Tres comprobaciones. Pide fuentes y ábrelas; si una fuente no existe o no dice 
 **P: ¿Gemini, ChatGPT o Claude?**
 Se solapan mucho, difieren en estilo y no dejan de cambiar. Gemini encaja de forma natural si ya vives en las apps de Google. Haz las mismas tres tareas reales en dos asistentes y compara; nuestra [comparación de ChatGPT, Claude y Gemini](@guide:compare) muestra cómo. Para programar, mira la [comparación de ChatGPT y Claude para programar](@guide:chatgpt-vs-claude-coding), y para opciones sin coste, repasa la [selección de herramientas de IA gratis](@guide:best-free-ai-tools).
 
-## Para profundizar: un prompt para preguntar sobre archivos y cuándo Gemini no es la mejor opción
+## Para ir más a fondo: un prompt para preguntar sobre archivos y cuándo Gemini no es la mejor opción
 
 La mayoría de las malas respuestas sobre documentos vienen de preguntas vagas. Esta plantilla obliga a aportar pruebas. Pégala después de adjuntar un archivo y sustituye las partes entre ángulos.
 
@@ -112,7 +112,7 @@ Ponla a prueba preguntando algo cuya respuesta ya conozcas y comprueba si admite
 
 Trampas habituales: los límites varían según el plan y cambian, y los límites móviles no tienen cifras publicadas, así que si un trabajo largo se detiene a la mitad, espera o divídelo. Los resúmenes de PDF escaneados pueden omitir texto perdido en un mal escaneo, así que comprueba tres datos al azar. Abre un chat nuevo para una tarea sin relación, para que no se cuele el contexto anterior. Y revisa qué guarda tu cuenta en la personalización dentro de tus ajustes de Google.
 
-**Cuándo NO se aplica este consejo.** Si usas una cuenta del trabajo o del centro de estudios, tu administrador puede activar funciones y límites distintos. Si la tarea tiene peso legal, médico o financiero, Gemini es como mucho una forma de preparar preguntas para un profesional.
+**Cuándo esto no se aplica:** Si usas una cuenta del trabajo o del centro de estudios, tu administrador puede activar funciones y límites distintos. Si la tarea tiene peso legal, médico o financiero, Gemini es como mucho una forma de preparar preguntas para un profesional.
 
 ¿Quieres una hoja de puntuación comparativa para tus propias tareas? Descarga nuestra [lista de comparación](@res:free-workflow) gratuita y prueba dos asistentes con los mismos prompts.
 

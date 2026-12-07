@@ -11,7 +11,7 @@ glance: Quién ejecuta el código=tu aplicación|Enlace entre llamada y resultad
 anchors: qué es function calling|uso de herramientas en LLM|cómo funciona function calling|que la IA llame a una función
 sources: Claude: visión general del uso de herramientas|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: definir herramientas|https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools;;Claude: gestionar llamadas a herramientas|https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls;;OpenAI: function calling|https://developers.openai.com/api/docs/guides/function-calling;;Gemini API: function calling|https://aistudio.google.com/docs/function-calling
 related: agents, structured-output, mcp-config-errors, mcp, prompt-injection
-level: Intermediate
+level: Intermedio
 value: Un bucle de herramientas probado sin conexión que gestiona llamadas paralelas, herramientas desconocidas, búsquedas fallidas y acciones de escritura rechazadas, más un mapa de los nombres de campo en tres API.
 format: explainer-deep
 opening: definition-contrast
@@ -31,7 +31,7 @@ Esa diferencia importa. El modelo propone; tu aplicación actúa, y tu aplicaci�
 Imagina que un cliente pregunta a un bot de soporte dónde está el pedido A100. El modelo nunca ha visto tu base de datos. El intercambio es así:
 
 1. Tu app envía la pregunta junto con la descripción de una herramienta `get_order`.
-2. El modelo responde, en la práctica, "llama a `get_order` con `order_id` A100".
+2. El modelo responde, en la práctica, «llama a `get_order` con `order_id` A100».
 3. Tu código busca el pedido.
 4. Tu app envía una nueva petición que contiene los mensajes anteriores y el resultado.
 5. El modelo escribe la respuesta o pide otra herramienta.
@@ -44,7 +44,7 @@ Esto es distinto de la [salida JSON estructurada](@guide:structured-output). La 
 
 Una definición tiene tres partes: un nombre, una descripción y un esquema para los parámetros. En la API de Claude son `name`, `description` e `input_schema`, y la [documentación](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) dice que las descripciones detalladas son con diferencia el factor más importante en el rendimiento de las herramientas.
 
-Una descripción débil dice "Obtiene un pedido". Una útil dice qué devuelve la herramienta, cuándo usarla, cuándo no y qué forma tiene cada argumento. Por ejemplo:
+Una descripción débil dice «Obtiene un pedido». Una útil dice qué devuelve la herramienta, cuándo usarla, cuándo no y qué forma tiene cada argumento. Por ejemplo:
 
 ```text
 get_order: Busca un pedido por su identificador (una letra seguida de dígitos).
@@ -71,7 +71,7 @@ Claude también ofrece **herramientas de servidor**, como la búsqueda web, que 
 
 ## Un bucle de herramientas que puedes ejecutar
 
-El script usa solo la biblioteca estándar de Python, sin clave y sin red. Un sustituto guionizado hace de modelo y usa bloques al estilo de Claude. Pide dos búsquedas a la vez, luego una cancelación y después una herramienta que no existe.
+El script usa solo la biblioteca estándar de Python, sin clave y sin red. Un modelo simulado con respuestas fijas hace de sustituto y usa bloques al estilo de Claude. Pide dos búsquedas a la vez, luego una cancelación y después una herramienta que no existe.
 
 ```python
 import json
@@ -179,17 +179,15 @@ El esquema le dice al modelo qué enviar. Tu código aún tiene que comprobarlo.
 
 Los resultados de las herramientas a menudo traen texto de fuera, como correos o páginas web. La recomendación de Anthropic es tratar ese contenido como no fiable, porque puede contener instrucciones dirigidas al modelo. Lee sobre la [defensa contra la inyección de prompts](@guide:prompt-injection) antes de conectar una herramienta que lee texto de otras personas con una herramienta que puede actuar.
 
-Para una versión imprimible de las preguntas de diseño, consulta la [lista de control de diseño de agentes](@res:agents).
+Para una versión imprimible de las preguntas de diseño, consulta la [lista de verificación de diseño de agentes](@res:agents).
 
-## Cuándo no deberías usarlo
-
-Si tu programa ya sabe qué función llamar, llámala. Un paso fijo como "obtén el pedido y luego resúmelo" no necesita que el modelo decida: haz tú la búsqueda y pon el resultado en el prompt. Es más barato de probar y tiene menos formas de fallar.
+**Cuándo esto no se aplica:** Si tu programa ya sabe qué función llamar, llámala. Un paso fijo como «obtén el pedido y luego resúmelo» no necesita que el modelo decida: haz tú la búsqueda y pon el resultado en el prompt. Es más barato de probar y tiene menos formas de fallar.
 
 El uso de herramientas se gana su sitio cuando la elección depende de lo que escribió la persona. Si quieres compartir las mismas herramientas entre varias aplicaciones de IA, mira [MCP](@guide:mcp), un protocolo para exponerlas.
 
 ## Para ir más a fondo
 
-**Las definiciones cuestan tokens.** Los nombres, las descripciones y los esquemas se envían como entrada, igual que los bloques de llamada y resultado. Mira [qué son los tokens](@guide:tokens) y usa el [estimador de costo de agentes](/es/apps/agent-cost-estimator/) para ver cómo crece un bucle que reenvía el historial.
+**Las definiciones cuestan tokens.** Los nombres, las descripciones y los esquemas se envían como entrada, igual que los bloques de llamada y resultado. Mira [qué son los tokens](@guide:tokens) y usa el [estimador de coste de agentes](/es/apps/agent-cost-estimator/) para ver cómo crece un bucle que reenvía el historial.
 
 **Demasiadas herramientas perjudican la selección.** OpenAI sugiere, como orientación flexible, mantener menos de 20 funciones disponibles al comienzo de un turno. La página de Gemini dice que la precisión de selección baja a medida que crecen los candidatos. Fusiona las casi duplicadas y carga las herramientas raras solo cuando hagan falta.
 

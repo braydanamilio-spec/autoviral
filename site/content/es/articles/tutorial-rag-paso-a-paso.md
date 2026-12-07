@@ -15,7 +15,7 @@ sources: Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NL
 code_test: run
 code_data: handbook.md
 related: rag, context, embeddings, mcp-server-tutorial, hallucination
-level: Intermediate
+level: Intermedio
 verified: 2026-12-02
 value: Un script ejecutable y sin dependencias para fragmentar y recuperar, con un banco de pruebas de recall@k, una tabla de decisión para fragmentación y recuperación y los fallos de seguridad (inyección de prompts, control de acceso) que la mayoría de tutoriales omite.
 format: mini-project
@@ -23,7 +23,7 @@ opening: quote-from-docs
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-El artículo de investigación que dio nombre a RAG, de [Lewis y colaboradores](https://arxiv.org/abs/2005.11401), combina un generador de texto preentrenado con una memoria de documentos en la que se puede buscar, de modo que el modelo puede consultar cosas en lugar de depender solo de lo que memorizó (es nuestra paráfrasis del abstract del artículo). Esa es toda la idea de la generación aumentada por recuperación, y puedes construir una miniatura que funcione en menos de una hora. Este **tutorial de RAG paso a paso** es un miniproyecto: cinco hitos, cada uno con un resultado que puedes comprobar.
+El artículo de investigación que dio nombre a RAG, de [Lewis y colaboradores](https://arxiv.org/abs/2005.11401), combina un generador de texto preentrenado con una memoria de documentos en la que se puede buscar, de modo que el modelo puede consultar cosas en lugar de depender solo de lo que memorizó (es nuestra paráfrasis del resumen del artículo). Esa es toda la idea de la generación aumentada por recuperación, y puedes construir una miniatura que funcione en menos de una hora. Este **tutorial de RAG paso a paso** es un miniproyecto: cinco hitos, cada uno con un resultado que puedes comprobar.
 
 Si antes quieres el concepto, lee nuestra [explicación de RAG para principiantes](@guide:rag).
 
@@ -31,7 +31,7 @@ Si antes quieres el concepto, lee nuestra [explicación de RAG para principiante
 
 Construirás un pequeño asistente que responde preguntas sobre un manual del personal y cita la sección que usó. Tiene dos fases: **indexación** (dividir el documento en fragmentos, convertir cada uno en una huella numérica llamada embedding y guardarlos) y **respuesta** (convertir la pregunta en embedding, encontrar los fragmentos más cercanos, pegarlos en el prompt y decir al modelo que responda solo con ellos).
 
-Necesitas Python 3 (solo la biblioteca estándar), un editor de texto y, opcionalmente, un asistente de chat donde pegar el prompt final. Tiempo: de 30 a 60 minutos. El paso de embeddings de este proyecto es un sustituto de juguete tipo bolsa de palabras para que todo funcione sin conexión; el hito 5 muestra dónde se conecta un modelo de embeddings real. Si no tienes claro que RAG sea la herramienta adecuada, mira la nota «cuándo no aplica» cerca del final.
+Necesitas Python 3 (solo la biblioteca estándar), un editor de texto y, opcionalmente, un asistente de chat donde pegar el prompt final. Tiempo: de 30 a 60 minutos. El paso de embeddings de este proyecto es un sustituto de juguete tipo bolsa de palabras para que todo funcione sin conexión; el hito 5 muestra dónde se conecta un modelo de embeddings real. Si no tienes claro que RAG sea la herramienta adecuada, mira la nota «cuándo esto no se aplica» cerca del final.
 
 Todo lo que sigue lo ejecutamos en un entorno de Python 3 el 2026-12-02. Las salidas mostradas son las que observamos en el pequeño archivo de muestra, no afirmaciones sobre tus documentos.
 
@@ -118,7 +118,7 @@ for i in search(q, chunks, vectors, 2):
     print("[%s] %s" % (chunks[i]["heading"], chunks[i]["text"]))
 ```
 
-Resultado esperado (lo que vimos): la primera línea empieza con `[Remote work]` y contiene "up to 3 days per week". El segundo resultado fue `[Annual leave]`, un recordatorio de que el puesto 2 suele ser ruido.
+Resultado esperado (lo que vimos): la primera línea empieza con `[Remote work]` y contiene «up to 3 days per week». El segundo resultado fue `[Annual leave]`, un recordatorio de que el puesto 2 suele ser ruido.
 
 ### Hito 4: prueba como un escéptico
 
@@ -136,11 +136,11 @@ print("recall@1", recall_at_k(tests, chunks, vectors, 1))
 print("recall@3", recall_at_k(tests, chunks, vectors, 3))
 ```
 
-Resultado esperado (lo que vimos): `recall@1 0.8` y `recall@3 1.0`. Una pregunta falló en el puesto 1: la de las comidas fue a "Security", porque el embedding de juguete empareja palabras compartidas y "meals", "business" y "trip" no aparecen en el texto de Expenses, que dice "travelling". Ese fallo es la lección, no un error en tu copia. Un modelo de embeddings real capta el significado y debería manejarlo mejor; mide para averiguarlo en lugar de suponerlo. Usa de 15 a 30 preguntas reales sobre tus documentos e incluye algunas sin respuesta alguna. Comprueba la recuperación, la fidelidad, las negativas, las citas y cómo actualizarás el índice cuando cambie una norma.
+Resultado esperado (lo que vimos): `recall@1 0.8` y `recall@3 1.0`. Una pregunta falló en el puesto 1: la de las comidas fue a «Security», porque el embedding de juguete empareja palabras compartidas y «meals», «business» y «trip» no aparecen en el texto de Expenses, que dice «travelling». Ese fallo es la lección, no un error en tu copia. Un modelo de embeddings real capta el significado y debería manejarlo mejor; mide para averiguarlo en lugar de suponerlo. Usa de 15 a 30 preguntas reales sobre tus documentos e incluye algunas sin respuesta alguna. Comprueba la recuperación, la fidelidad, las negativas, las citas y cómo actualizarás el índice cuando cambie una norma.
 
 ### Hito 5: monta el prompt de respuesta
 
-Pega los mejores fragmentos en esta plantilla y envíala a cualquier asistente de chat. Nuestra [guía para escribir prompts](@guide:prompts) y la guía de ingeniería de prompts explican por qué está cada parte, igual que las [buenas prácticas de prompting de Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices):
+Pega los mejores fragmentos en esta plantilla y envíala a cualquier asistente de chat. Nuestra [guía para escribir prompts](@guide:prompts) y la [guía de ingeniería de prompts](@guide:prompt-engineering-guide) explican por qué está cada parte, igual que las [buenas prácticas de prompting de Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices):
 
 ```text
 You are an assistant for our staff handbook. Answer the question using only the
@@ -153,11 +153,11 @@ Excerpts:
 Question: How many days can I work from home?
 ```
 
-Resultado esperado: una respuesta como "Up to 3 days per week [Remote work]". Después pregunta algo que el manual no cubra, como la política de permiso parental. Esperado: la frase de negativa. Si el modelo responde de memoria, endurece la instrucción de usar «solo los extractos». Para ir más allá, sustituye `embed` por una llamada a un modelo de embeddings real; usa el mismo modelo para fragmentos y preguntas, anota su nombre y vuelve a calcular todos los embeddings si lo cambias. La [guía de embeddings de OpenAI](https://developers.openai.com/api/docs/guides/embeddings) es una referencia legible.
+Resultado esperado: una respuesta como «Up to 3 days per week [Remote work]». Después pregunta algo que el manual no cubra, como la política de permiso parental. Esperado: la frase de negativa. Si el modelo responde de memoria, endurece la instrucción de usar «solo los extractos». Para ir más allá, sustituye `embed` por una llamada a un modelo de embeddings real; usa el mismo modelo para fragmentos y preguntas, anota su nombre y vuelve a calcular todos los embeddings si lo cambias. La [guía de embeddings de OpenAI](https://developers.openai.com/api/docs/guides/embeddings) es una referencia legible.
 
 ## No ha funcionado
 
-| Síntoma | Causa probable | Prueba |
+| Síntoma | Causa probable | Qué probar |
 | --- | --- | --- |
 | Documento correcto, párrafo equivocado | Fragmentos demasiado grandes | Fragmentos más pequeños siguiendo los encabezados |
 | Respuesta cortada a media idea | Fragmentos demasiado pequeños, sin solapamiento | Más solapamiento, conservar el encabezado en el fragmento |
@@ -178,11 +178,11 @@ Añade búsqueda híbrida o reranking solo cuando la versión básica funcione y
 
 **Datos en vivo.** Si quieres que el asistente obtenga datos de herramientas en lugar de una carpeta estática, mira nuestro [tutorial de servidor MCP](@guide:mcp-server-tutorial). RAG reduce las alucinaciones, pero no las elimina; consulta las [alucinaciones de la IA](@guide:hallucination).
 
-**Cuándo NO aplica esto.** Si todo tu manual cabe holgadamente en la ventana de contexto del modelo y rara vez cambia, pegarlo puede ser mejor que montar una canalización. Si necesitas respuestas exactas y estructuradas, como totales, una consulta a una base de datos es mejor herramienta. Una vía sin código, como subir archivos a un asistente basado en fuentes, está bien para experimentos personales, pero te da menos control sobre la fragmentación y la recuperación; los costes y límites varían, así que consulta los precios y mira nuestras [mejores herramientas de IA gratis](@guide:best-free-ai-tools).
+**Cuándo esto no se aplica:** Si todo tu manual cabe holgadamente en la ventana de contexto del modelo y rara vez cambia, pegarlo puede ser mejor que montar una canalización. Si necesitas respuestas exactas y estructuradas, como totales, una consulta a una base de datos es mejor herramienta. Una vía sin código, como subir archivos a un asistente basado en fuentes, está bien para experimentos personales, pero te da menos control sobre la fragmentación y la recuperación; los costes y límites varían, así que consulta los precios y mira nuestras [mejores herramientas de IA gratuitas](@guide:best-free-ai-tools).
 
-## Empieza con una lista de control
+## Empieza con una lista de verificación
 
-Antes de apuntar esto a documentos reales, repasa nuestra [lista de control inicial de RAG](@res:rag), gratuita. Convierte los hitos anteriores en un plan de una página que cubre documentos, fragmentación, pruebas y seguridad, para que detectes los problemas sobre el papel y no delante de tus colegas.
+Antes de apuntar esto a documentos reales, repasa nuestra [lista de verificación inicial de RAG](@res:rag), gratuita. Convierte los hitos anteriores en un plan de una página que cubre documentos, fragmentación, pruebas y seguridad, para que detectes los problemas sobre el papel y no delante de tus colegas.
 
 ## Ideas clave
 
@@ -200,7 +200,7 @@ RAG significa generación aumentada por recuperación. El sistema busca en tus d
 
 ### ¿Necesito programar para construir un sistema RAG?
 
-No para un primer experimento. Algunos asistentes permiten subir archivos y preguntar con citas. Para tener más control sobre la fragmentación, la búsqueda y los costes, el siguiente paso es un pequeño script o un flujo low-code.
+No para un primer experimento. Algunos asistentes permiten subir archivos y preguntar con citas. Para tener más control sobre la fragmentación, la búsqueda y los costes, el siguiente paso es un pequeño script o un flujo de trabajo de poco código.
 
 ### ¿Cuál es la diferencia entre RAG y el fine-tuning?
 

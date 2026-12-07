@@ -11,11 +11,11 @@ tagkeys: presentations|powerpoint|productivity
 flow: Esquema de la charla>Borrador con IA>Ajuste de diseño>Revisión de contenido>Ensayo
 glance: Punto de partida=tu esquema, no la plantilla|Resultado de la IA=un borrador que hay que editar|Revisión=datos, imágenes y notas del orador
 anchors: IA para hacer presentaciones|presentaciones con IA|hacer presentaciones con IA|IA para PowerPoint|crear diapositivas con IA
-sources: Microsoft: crear una presentación con Copilot en PowerPoint|https://support.microsoft.com/en-us/copilot-powerpoint;;Canva: usar Magic Design|https://www.canva.com/help/use-magic-design/;;NotebookLM: ayuda oficial|https://support.google.com/notebooklm/answer/16206563
+sources: Microsoft: crear una presentación con Copilot en PowerPoint|https://support.microsoft.com/en-us/copilot-powerpoint;;Canva: usar Magic Design|https://www.canva.com/help/use-magic-design/;;Gemini Notebook (antes NotebookLM): ayuda oficial|https://support.google.com/notebooklm/answer/16164461
 related: prompts, free-workflow, canva-ai-slides, markdown-for-ai, hallucination, safety
 level: Principiante
 verified: 2026-12-02
-value: A copy-paste outline-to-deck prompt with a slide-density checklist and a decision table for choosing Copilot, a design platform or a sources notebook by where the truth of your content lives.
+value: Un prompt para copiar y pegar que convierte un esquema en diapositivas, con la regla «falta fuente», una tabla de decisión entre Copilot y esquema en chat con diapositivas manuales, y una auditoría del borrador de quince minutos.
 format: mini-project
 opening: quote-from-docs
 ---
@@ -60,7 +60,7 @@ Elimina las diapositivas débiles, reordena y renombra. Arreglar la estructura a
 
 ### Hito 4: genera el borrador (5 minutos)
 
-Dale a la herramienta tu esquema corregido, no un tema vago. Puedes usar las funciones de IA de tu programa de presentaciones, herramientas específicas, o exportar el esquema para importarlo en las diapositivas. Si tu charla se apoya en fuentes largas, resúmelas y verifícalas antes; los cuadernos basados en tus propias fuentes, como Gemini Notebook (antes NotebookLM, mira su [página de ayuda](https://support.google.com/notebooklm/answer/16206563)), ayudan a organizar el material y funcionan con la idea de [RAG](@guide:rag), que responde a partir de documentos concretos. Con textos muy largos, repasa cómo funciona la [ventana de contexto](@guide:context).
+Dale a la herramienta tu esquema corregido, no un tema vago. Puedes usar las funciones de IA de tu programa de presentaciones, herramientas específicas, o exportar el esquema para importarlo en las diapositivas. Si tu charla se apoya en fuentes largas, resúmelas y verifícalas antes; los cuadernos basados en tus propias fuentes, como Gemini Notebook (antes NotebookLM, mira su [página de ayuda](https://support.google.com/notebooklm/answer/16164461)), ayudan a organizar el material y funcionan con la idea de [RAG](@guide:rag), que responde a partir de documentos concretos. Con textos muy largos, repasa cómo funciona la [ventana de contexto](@guide:context).
 
 **Resultado esperado:** una presentación en bruto con una diapositiva por fila del esquema. Se verá ordenada y genérica. Es normal.
 
@@ -106,7 +106,7 @@ Crea <10> diapositivas a partir del esquema de abajo. Para cada una devuelve:
 2. Hasta 3 viñetas de menos de 12 palabras cada una
 3. Nota del orador (lo que digo, 2 o 3 frases)
 4. Sugerencia visual (tipo de gráfico o diagrama; sin datos falsos)
-Reglas: usa SOLO hechos del esquema. Si una afirmación necesita pruebas, escribe "falta fuente".
+Reglas: usa solo hechos del esquema. Si una afirmación necesita pruebas, escribe "falta fuente".
 ESQUEMA: <pega aquí>
 ```
 
@@ -117,13 +117,13 @@ ESQUEMA: <pega aquí>
 | Charla basada en fuentes largas | Resumir y verificar primero, luego la especificación | Arranque más lento, muchas menos diapositivas erróneas |
 | Charla de alto riesgo o pública | IA solo para el esquema; las diapositivas las escribes tú | La más lenta, la de menor riesgo |
 
-Un borrador de IA puede incluir estadísticas inventadas, afirmaciones obsoletas o fuentes ficticias, un problema que explicamos en [alucinaciones de la IA](@guide:hallucination). Considera cada cifra no verificada hasta cotejarla con el original y cítala en la diapositiva o en las notas. Revisa las licencias de las imágenes de stock o generadas y evita imágenes sintéticas realistas de personas reales. En entornos académicos o profesionales, valora si las normas exigen mencionar la ayuda de IA. No pegues material confidencial en una herramienta sin haber leído sus condiciones de privacidad y sin permiso de tu organización; mira [cómo usar la IA con seguridad](@guide:safety).
+Un borrador de IA puede incluir estadísticas inventadas, afirmaciones obsoletas o fuentes ficticias, un problema que explicamos en [alucinaciones de la IA](@guide:hallucination). Trata cada cifra como no verificada hasta cotejarla con el original y cítala en la diapositiva o en las notas. Revisa las licencias de las imágenes de stock o generadas y evita imágenes sintéticas realistas de personas reales. En entornos académicos o profesionales, valora si las normas exigen mencionar la ayuda de IA. No pegues material confidencial en una herramienta sin haber leído sus condiciones de privacidad y sin permiso de tu organización; mira [cómo usar la IA con seguridad](@guide:safety).
 
-**Cuándo esto NO se aplica.** Si tu presentación son sobre todo capturas de pantalla o tablas de datos, o es jurídica o financiera con redacción estricta, constrúyela a mano y usa la IA solo para preguntas de ensayo. Para una charla informal de cinco minutos, un esquema sencillo de una página puede ser mejor que cualquier presentación.
+**Cuándo esto no se aplica:** Si tu presentación son sobre todo capturas de pantalla o tablas de datos, o es jurídica o financiera con redacción estricta, constrúyela a mano y usa la IA solo para preguntas de ensayo. Para una charla informal de cinco minutos, un esquema sencillo de una página puede ser mejor que cualquier presentación.
 
-Para que toda la rutina sea repetible, descarga nuestra [lista de comprobación del flujo con IA](@res:free-workflow) y reutilízala en cada charla.
+Para que toda la rutina sea repetible, descarga nuestra [lista de verificación del flujo de trabajo con IA](@res:free-workflow) y reutilízala en cada charla.
 
-## Conclusiones clave
+## Ideas clave
 
 - Escribe el mensaje, el público y el límite de tiempo antes de tocar ninguna herramienta.
 - Genera primero un esquema claro, corrígelo tú y luego conviértelo en diapositivas.

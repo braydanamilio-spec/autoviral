@@ -94,7 +94,7 @@ Es un tono, no voz, así que toma los resultados como una demostración de compo
 
 Dos lecciones. Primera, lee la línea «Normalization Type». La documentación dice que el modo lineal necesita los cuatro valores medidos, un rango de sonoridad objetivo no inferior al del origen y una ganancia que no empuje el pico real por encima de tu límite; en caso contrario vuelve al modo **dinámico**, que cambia el nivel a lo largo del tiempo. Segunda, el modo dinámico no dio exactamente en el objetivo extremo: la salida midió -5,24 LUFS para un objetivo de -5, con el pico real en el límite de -1,5. Mide siempre el archivo de salida.
 
-También ejecutamos una sola pasada a -16 sin `-ar 48000`: el audio de salida quedó a **96000 Hz**. La documentación explica que el modo dinámico sobremuestrea a 192 kHz para detectar picos reales y te pide que fijes explícitamente la frecuencia de salida.
+También ejecutamos una sola pasada a -16 sin `-ar 48000`: el audio de salida quedó a **96.000 Hz**. La documentación explica que el modo dinámico sobremuestrea a 192 kHz para detectar picos reales y te pide que fijes explícitamente la frecuencia de salida.
 
 ## Normaliza con Audacity como alternativa
 
@@ -228,7 +228,7 @@ No. Escala según el pico más alto. Dos archivos con picos iguales pueden sonar
 
 ### ¿Normalizar reduce la calidad del vídeo?
 
-Con `-c:v copy` el vídeo no se recodifica. En nuestro comando el audio sí se recodifica a AAC, así que conserva el original.
+Con `-c:v copy` el vídeo no se recodifica. En nuestro comando el audio sí se recodifica a AAC, así que guarda una copia del original.
 
 ### ¿Puedo hacerlo en un teléfono?
 

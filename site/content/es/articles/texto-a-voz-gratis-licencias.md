@@ -24,7 +24,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 ¿Qué opción de **texto a voz gratis** deberías usar? Depende de una pregunta: ¿oirá el resultado alguien más que tú? Si solo quieres que te lean un texto en voz alta, la voz que ya tiene tu teléfono u ordenador suele bastar. Si quieres un archivo de audio para un vídeo, un curso, una tienda o un pódcast, elige la herramienta primero por su licencia y después por cómo suena.
 
-"Gratis de usar" y "gratis de publicar" son promesas distintas. Un botón que lee en voz alta sin coste puede limitar igualmente lo que haces con una grabación. Esta guía recorre la elección y luego muestra qué revisar. Informa de lo que decían las páginas oficiales en la fecha indicada arriba. No es asesoramiento legal.
+«Gratis de usar» y «gratis de publicar» son promesas distintas. Un botón que lee en voz alta sin coste puede limitar igualmente lo que haces con una grabación. Esta guía recorre la elección y luego muestra qué revisar. Informa de lo que decían las páginas oficiales en la fecha indicada arriba. No es asesoramiento legal.
 
 ## Empieza aquí: ¿para qué es el audio?
 
@@ -47,7 +47,7 @@ Responde en orden y detente en la primera que encaje.
 
 ### Voces del sistema operativo
 
-Son la forma más rápida de escuchar. En la reutilización es donde la gente tropieza. La licencia de macOS Tahoe de Apple es un ejemplo claro. Su sección sobre voces permite usar las voces del sistema para tu propio contenido solo para "personal, non-commercial use" (uso personal y no comercial). Dice además que no se permite ningún otro uso y menciona la grabación, publicación y redistribución en contextos con o sin ánimo de lucro, de difusión pública o comerciales.
+Son la forma más rápida de escuchar. En la reutilización es donde la gente tropieza. La licencia de macOS Tahoe de Apple es un ejemplo claro. Su sección sobre voces permite usar las voces del sistema para tu propio contenido solo para «personal, non-commercial use» (uso personal y no comercial). Dice además que no se permite ningún otro uso y menciona la grabación, publicación y redistribución en contextos con o sin ánimo de lucro, de difusión pública o comerciales.
 
 Así que una grabación de pantalla de una voz de Mac leyendo la descripción de tu producto no es algo que publicar con esa base. Otros sistemas tienen sus propios contratos. Lee el de tu dispositivo en lugar de trasladarle la regla de Apple.
 
@@ -72,7 +72,7 @@ La voz que se nombra aquí es solo el ejemplo de la documentación. Lee su ficha
 
 A menudo suenan más naturales, y sus condiciones merecen la lectura más atenta. Dos ejemplos muestran lo distintas que pueden ser las respuestas.
 
-ElevenLabs afirma en su [artículo de ayuda](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform) que el plan gratuito no permite el uso comercial. Si publicas contenido del plan gratuito, debes acreditar a la empresa poniendo "elevenlabs.io" o "11.ai" en el título. También dice que el contenido creado fuera de una suscripción de pago no puede usarse comercialmente, aunque te suscribas después. Los planes de pago incluyen una licencia comercial, pero no para contenido hecho con servicios beta, y siguen aplicándose otras condiciones.
+ElevenLabs afirma en su [artículo de ayuda](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform) que el plan gratuito no permite el uso comercial. Si publicas contenido del plan gratuito, debes acreditar a la empresa poniendo «elevenlabs.io» o «11.ai» en el título. También dice que el contenido creado fuera de una suscripción de pago no puede usarse comercialmente, aunque te suscribas después. Los planes de pago incluyen una licencia comercial, pero no para contenido hecho con servicios beta, y siguen aplicándose otras condiciones.
 
 Las [condiciones de la API de Gemini](https://aistudio.google.com/docs/terms) de Google dicen que Google no reclamará la propiedad del contenido generado. En los servicios no pagados, dicen además que Google usa el contenido enviado y las respuestas para ofrecer y mejorar sus productos, y te piden no enviar información sensible, confidencial o personal. No reclamar la propiedad no es lo mismo que prometer que tu uso es legal.
 
@@ -116,7 +116,7 @@ Si las condiciones cambian más tarde, al menos sabrás en qué te basaste y cu�
 
 Prueba un párrafo difícil antes de convertirlo todo. Incluye un nombre, un número, una fecha, una abreviatura y una palabra extranjera. Son los puntos que hay que escuchar con atención.
 
-Cuando algo se lea mal, cambia el texto de entrada en lugar de pelearte con los ajustes. Escribe "por ejemplo" en vez de una abreviatura. Escribe con letras un símbolo. Parte en dos una frase larga. Pon un punto donde quieras una pausa. Guarda aparte el guion original para que tus trucos de ortografía no acaben en los subtítulos o en la página.
+Cuando algo se lea mal, cambia el texto de entrada en lugar de pelearte con los ajustes. Escribe «por ejemplo» en vez de una abreviatura. Escribe con letras los símbolos. Parte en dos una frase larga. Pon un punto donde quieras una pausa. Guarda aparte el guion original para que tus trucos de ortografía no acaben en los subtítulos o en la página.
 
 Escucha el archivo entero una vez de principio a fin. Una línea saltada o una marca mal pronunciada pasa fácilmente inadvertida si solo revisas el comienzo. Si el nivel es mucho más bajo o alto que el de tus otros clips, sigue la [guía de normalización de volumen](@guide:audio-loudness).
 
@@ -124,11 +124,11 @@ Escucha el archivo entero una vez de principio a fin. Una línea saltada o una m
 
 Una voz sintética puede confundirse con una humana. Si los oyentes pudieran llevarse a engaño, di que la narración está generada por ordenador. Las plataformas pueden tener sus propias normas de divulgación, así que lee las vigentes donde subas el contenido. Los creadores encontrarán hábitos relacionados en [IA para creadores de YouTube](@guide:ai-for-youtube-creators). El camino inverso, de audio a palabras, se trata en [cómo transcribir una grabación gratis](@guide:transcribe-audio).
 
-## Para profundizar
+## Para ir más a fondo
 
 **Tres capas pueden tener sus propias condiciones.** El programa que ejecuta el modelo, el modelo de voz en sí y el servicio que lo aloja son cosas distintas. Con Piper se ve directamente: una licencia en el repositorio e información aparte en cada voz.
 
-**Local no significa automáticamente sin restricciones.** Ejecutar en tu propio equipo mantiene el texto en privado, algo importante con contratos o cartas personales. No cambia la licencia asociada a una voz. Para hábitos más amplios, mira la [lista de control de privacidad en IA](@guide:ai-privacy-checklist).
+**Local no significa automáticamente sin restricciones.** Ejecutar en tu propio equipo mantiene el texto en privado, algo importante con contratos o cartas personales. No cambia la licencia asociada a una voz. Para hábitos más amplios, mira la [lista de verificación de privacidad en IA](@guide:ai-privacy-checklist).
 
 **Grabar la salida de los altavoces no cambia nada.** Si las condiciones limitan el uso de una voz, capturarla con un grabador de pantalla no elimina el límite.
 

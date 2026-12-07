@@ -11,7 +11,7 @@ glance: Dirección local=127.0.0.1:11434|Necesita internet=para las descargas|Re
 anchors: ejecutar IA sin internet|LLM local|Ollama|ejecutar un modelo de IA en tu ordenador
 sources: Inicio rápido de Ollama|https://docs.ollama.com/quickstart;;Preguntas frecuentes de Ollama|https://docs.ollama.com/faq;;Referencia de la CLI de Ollama|https://docs.ollama.com/cli;;API de Ollama: generate|https://docs.ollama.com/api/generate;;API de Ollama: listar modelos|https://docs.ollama.com/api/tags;;API de Ollama: autenticación|https://docs.ollama.com/api/authentication;;Ollama: longitud de contexto|https://docs.ollama.com/context-length;;Ollama en GitHub|https://github.com/ollama/ollama
 related: llm-explained, choosing-an-ai-model, ai-glossary, context, safety
-level: Beginner
+level: Principiante
 value: Un cliente de Python con la biblioteca estándar que rechaza los modelos remotos y mide la velocidad, más una estimación de memoria y una prueba de funcionamiento sin conexión.
 format: mini-project
 opening: direct-answer
@@ -28,7 +28,7 @@ Para ejecutar un modelo de IA sin conexión, **instala Ollama, descarga un model
 
 ## Cuándo un modelo local es la opción correcta
 
-Un modelo local es un intercambio. Ganas control sobre adónde va el texto. Renuncias a comodidad y, a menudo, a calidad de respuesta.
+Un modelo local implica un compromiso. Ganas control sobre adónde va el texto. Renuncias a comodidad y, a menudo, a calidad de respuesta.
 
 | Tu situación | Modelo local | Asistente alojado |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ Un modelo local es un intercambio. Ganas control sobre adónde va el texto. Renu
 | Ordenador viejo o pequeño | Puede ir lento o no cargar | Funciona bien |
 | Quieres noticias actuales | Por sí solo no sabe nada nuevo | Depende del producto |
 
-Buenas primeras tareas son reescribir un párrafo, resumir notas breves, redactar un mensaje de commit o explicar un fragmento de código. Son tareas cuyo resultado puedes comprobar tú. Para una comparación más amplia, mira [qué modelo de IA usar](@guide:choosing-an-ai-model).
+Buenas tareas para empezar son reescribir un párrafo, resumir notas breves, redactar un mensaje de commit o explicar un fragmento de código. Son tareas cuyo resultado puedes comprobar tú. Para una comparación más amplia, mira [qué modelo de IA usar](@guide:choosing-an-ai-model).
 
 ## Instala Ollama y descarga un modelo
 
@@ -69,7 +69,7 @@ Cada modelo tiene su propia licencia. Que Ollama sea de código abierto no decid
 
 Una estimación aproximada necesita dos números: cuántos parámetros tiene el modelo y cuántos bits almacena cada uno. Los pesos ocupan aproximadamente `parámetros × bits ÷ 8` bytes.
 
-Como ejemplo, toma 7.000 millones de parámetros almacenados con 4 bits cada uno. Son 7.000.000.000 × 4 ÷ 8, unos 3,5 GB. Con 8 bits el mismo modelo necesita unos 7 GB. Es aritmética, no una medición. El uso real es mayor, porque el programa en ejecución y la conversación también necesitan memoria.
+Como ejemplo, toma 7000 millones de parámetros almacenados con 4 bits cada uno. Son 7.000.000.000 × 4 ÷ 8, unos 3,5 GB. Con 8 bits el mismo modelo necesita unos 7 GB. Es aritmética, no una medición. El uso real es mayor, porque el programa en ejecución y la conversación también necesitan memoria.
 
 Usar menos bits se llama cuantización. Encoge el archivo y puede costar algo de precisión. Compara las respuestas en tus propias tareas antes de elegir.
 
@@ -226,9 +226,9 @@ OLLAMA_CONTEXT_LENGTH=8192 ollama serve
 - **Modelo no encontrado.** Ejecuta `ollama ls` y copia el nombre exacto, incluida la parte tras los dos puntos.
 - **Respuestas muy lentas.** Revisa `ollama ps`. Prueba un modelo más pequeño o un contexto más corto.
 - **La descarga falla detrás de la red de una empresa.** Puede que necesites un proxy. Mira las preguntas frecuentes y consulta antes a tu equipo de informática.
-- **Respuestas seguras pero erróneas.** Los modelos pequeños pueden inventar datos. Comprueba lo importante en una fuente primaria.
+- **Respuestas convincentes pero erróneas.** Los modelos pequeños pueden inventar datos. Comprueba lo importante en una fuente primaria.
 
-## Cuándo este consejo no se aplica
+## Cuándo esto no se aplica
 
 Esta página trata de una persona en un ordenador. Un servidor compartido por un equipo necesita autenticación, registros, actualizaciones y un responsable. Un entorno de trabajo regulado puede prohibir software no aprobado, aunque funcione sin conexión. Solo probamos el modo sin conexión del script. No hicimos pruebas de rendimiento de modelos ni de hardware para esta página, así que no afirmamos nada sobre velocidad.
 

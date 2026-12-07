@@ -27,7 +27,7 @@ Tienes un buen vídeo panorámico y lo quieres en un móvil, en vertical. Formas
 
 ## Elige primero el encuadre
 
-Pasar a la forma de un móvil no es un simple cambio de tamaño. Conservar toda la altura de un fotograma 16:9 y cortarlo a 9:16 mantiene solo alrededor del 31,6 % de la anchura. Decide qué te puedes permitir perder.
+Adaptar el vídeo a la forma de un móvil no es un simple cambio de tamaño. Conservar toda la altura de un fotograma 16:9 y cortarlo a 9:16 mantiene solo alrededor del 31,6 % de la anchura. Decide qué te puedes permitir perder.
 
 | Tu material | Usa | Por qué |
 | --- | --- | --- |
@@ -50,7 +50,7 @@ Comprobado el 2026-12-05, y las páginas de las plataformas cambian:
 
 - **YouTube:** su [página de ayuda sobre Shorts](https://support.google.com/youtube/answer/15424877) dice que los vídeos subidos después de las fechas indicadas con una relación de aspecto **cuadrada o vertical**, de hasta **tres minutos**, se clasifican como Shorts. Otra [página de ayuda](https://support.google.com/youtube/answer/10059070) indica una resolución máxima de 1080p para Shorts.
 - **Anuncios de TikTok:** la [especificación de anuncios in-feed de subasta](https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads) recomienda vertical 9:16, al menos 540 x 960 para anuncios que no sean Spark. Es una especificación publicitaria, no una norma para las publicaciones normales.
-- **Instagram Reels mediante la API:** la [referencia de publicación](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media) recomienda 9:16 para evitar recortes o espacios en blanco, con 23 a 60 FPS. La subida desde la app puede seguir otros límites.
+- **Instagram Reels mediante la API:** la [referencia de publicación](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media) recomienda 9:16 para evitar recortes o espacios en blanco, con de 23 a 60 FPS. La subida desde la app puede seguir otros límites.
 
 No publicamos cifras en píxeles de «zonas seguras». Los botones y los textos tapan partes de la pantalla de forma distinta según la app y el formato, así que previsualiza en un móvil real.
 
@@ -163,13 +163,13 @@ Lee las cifras como una advertencia de calidad. Un recorte desde 720p se amplía
 - **El sonido** no mejora al reencuadrar. Revísalo con [nuestra guía de volumen](@guide:audio-loudness).
 - **Derechos.** Reutiliza solo material y música que sean tuyos o que tengas permiso para usar.
 
-Un buen clip también necesita un comienzo que se entienda por sí solo. Para planificar, lee [IA para creadores de YouTube](@guide:ai-for-youtube-creators), [herramientas de vídeo con IA gratis](@guide:free-ai-video-tools) y la [lista de verificación gratuita del flujo de IA](@res:free-workflow). Antes de publicar cualquier cosa con voces o imágenes sintéticas, mira cómo tratamos la [divulgación de contenido de IA](@page:ai).
+Un buen clip también necesita un comienzo que se entienda por sí solo. Para planificar, lee [IA para creadores de YouTube](@guide:ai-for-youtube-creators), [herramientas de vídeo con IA gratuitas](@guide:free-ai-video-tools) y la [lista de verificación gratuita del flujo de trabajo de IA](@res:free-workflow). Antes de publicar cualquier cosa con voces o imágenes sintéticas, mira cómo tratamos la [divulgación de contenido de IA](@page:ai).
 
 ## Para ir más a fondo
 
 **Por qué números pares.** El script redondea los tamaños y desplazamientos hacia abajo a valores pares, una opción segura para el formato de píxel 4:2:0, que es el habitual. Eso hace que la ventana tenga 606 píxeles en vez de los 607,5 exactos, un estiramiento muy leve al escalar a 1080 x 1920.
 
-**Relación de aspecto de muestra.** `setsar=1` marca los píxeles como cuadrados, para que los reproductores no estiren el resultado. En nuestra prueba de recorte, la herramienta de análisis informó de una relación de visualización de 9:16.
+**Relación de aspecto del píxel (SAR).** `setsar=1` marca los píxeles como cuadrados, para que los reproductores no estiren el resultado. En nuestra prueba de recorte, la herramienta de análisis informó de una relación de visualización de 9:16.
 
 **Cómo graba la herramienta del navegador.** Reproduce tu archivo, dibuja cada fotograma en un lienzo y graba ese lienzo con el audio mediante MediaRecorder, pidiendo 8 Mbps para 1080p y 5 Mbps para 720p. El navegador decide la codificación real.
 
@@ -191,7 +191,7 @@ Usa 1080 x 1920 cuando tu fuente tenga suficiente detalle y tu dispositivo pueda
 
 No. Se lee, se reproduce y se graba dentro de la pestaña del navegador.
 
-### ¿Puedo girar el vídeo 90 grados en su lugar?
+### ¿Puedo girar el vídeo 90 grados en vez de reencuadrarlo?
 
 Eso obliga a verlo todo de lado. Gíralo solo si el material se grabó en vertical y se guardó de lado.
 

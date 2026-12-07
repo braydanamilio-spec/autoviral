@@ -21,14 +21,14 @@ opening: number-from-a-source
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-**30 días.** Ese es el tiempo que, según las páginas de ayuda de OpenAI, puede conservar una copia de un chat temporal por motivos de seguridad, aunque el chat nunca aparezca en tu historial ([preguntas sobre el chat temporal](https://help.openai.com/en/articles/8914046-temporary-chat-faq), consultado el 2026-12-02). Es un buen ejemplo de por qué "¿es seguro ChatGPT?" no tiene una respuesta de una palabra: el control existe, funciona y aun así tiene letra pequeña.
+**30 días.** Ese es el tiempo que, según las páginas de ayuda de OpenAI, puede conservar una copia de un chat temporal por motivos de seguridad, aunque el chat nunca aparezca en tu historial ([preguntas sobre el chat temporal](https://help.openai.com/en/articles/8914046-temporary-chat-faq), consultado el 2026-12-02). Es un buen ejemplo de por qué «¿es seguro ChatGPT?» no tiene una respuesta de una palabra: el control existe, funciona y aun así tiene letra pequeña.
 
 Lo que sigue es una sesión de preguntas y respuestas construida con lo que preguntaría un compañero escéptico. Las respuestas son cortas y directas. Se apoyan en las propias páginas de ayuda del proveedor, que cambian, así que revisa las versiones actuales antes de fiarte de cualquier detalle.
 
-## La respuesta corta y qué significa "seguro"
+## La respuesta corta y qué significa «seguro»
 
 **P: Entonces, ¿es seguro o no?**
-R: Para tareas cotidianas y de bajo riesgo se usa mucho, y el proveedor publica controles para tus datos. Pero "seguro" no es una etiqueta de sí o no. Se divide en cuatro preguntas distintas: privacidad (quién puede ver y conservar lo que escribes), exactitud (si puedes fiarte de la respuesta), seguridad (si la cuenta o sus herramientas conectadas pueden usarse indebidamente) y comportamiento (si se puede engañar o usar para producir contenido dañino).
+R: Para tareas cotidianas y de bajo riesgo se usa mucho, y el proveedor publica controles para tus datos. Pero «seguro» no es una etiqueta de sí o no. Se divide en cuatro preguntas distintas: privacidad (quién puede ver y conservar lo que escribes), exactitud (si puedes fiarte de la respuesta), seguridad (si la cuenta o sus herramientas conectadas pueden usarse indebidamente) y comportamiento (si se puede engañar o usar para producir contenido dañino).
 
 **P: ¿Por qué separarlo?**
 R: Porque una herramienta puede ser buena en una y débil en otra. Un chat privado con una respuesta equivocada sigue siendo un problema, y una respuesta acertada construida con datos que nunca debiste compartir también lo es.
@@ -39,7 +39,7 @@ R: Porque una herramienta puede ser buena en una y débil en otra. Un chat priva
 R: Tu texto, más cualquier archivo o imagen, viaja a los servidores del proveedor. El modelo genera una respuesta a partir de tu mensaje y de la conversación anterior, lo que se llama [ventana de contexto](@guide:context). En un chat normal, la conversación se guarda en el historial de tu cuenta. Si la memoria está activada, algunos datos pueden pasar de un chat a otro.
 
 **P: ¿Se usan mis datos para entrenar?**
-R: En las cuentas personales Free, Plus y Pro, las páginas de ayuda de OpenAI indican que el ajuste "Improve the model for everyone" (mejorar el modelo para todos) está activado por defecto (consultado el 2026-12-02), así que el contenido puede usarse para mejorar los modelos salvo que lo desactives en Configuración y Controles de datos. Los espacios Business, Enterprise y Edu se describen como no usados para entrenar por defecto. La redacción está en las [preguntas sobre controles de datos](https://help.openai.com/en/articles/7730893-data-controls-faq) y en la página sobre [cómo se usan tus datos para mejorar el rendimiento de los modelos](https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/).
+R: En las cuentas personales Free, Plus y Pro, las páginas de ayuda de OpenAI indican que el ajuste «Improve the model for everyone» (mejorar el modelo para todos) está activado por defecto (consultado el 2026-12-02), así que el contenido puede usarse para mejorar los modelos salvo que lo desactives en Configuración y Controles de datos. Los espacios Business, Enterprise y Edu se describen como no usados para entrenar por defecto. La redacción está en las [preguntas sobre controles de datos](https://help.openai.com/en/articles/7730893-data-controls-faq) y en la página sobre [cómo se usan tus datos para mejorar el rendimiento de los modelos](https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/).
 
 **P: Si me excluyo, ¿se borran mis datos?**
 R: No. Excluirte detiene el uso para entrenamiento; no borra los chats guardados. Borrar un chat lo quita de tu vista, y las páginas del proveedor describen cuánto tiempo pueden conservarse copias por razones de seguridad o legales.
@@ -64,14 +64,14 @@ R: Pide fuentes, grado de incertidumbre y razonamiento paso a paso; nuestra guí
 ## Preguntas sobre la seguridad de la cuenta y las herramientas
 
 **P: ¿Cuál es el riesgo realista para la cuenta?**
-R: La higiene básica de cuentas cubre la mayor parte: una contraseña fuerte y única y verificación en dos pasos; usar la app o el sitio oficial en lugar de clones "gratuitos" parecidos y extensiones de navegador que piden tus credenciales; revisar los conectores, complementos o apps conectados y quitar los que no uses; y cerrar sesión en equipos compartidos.
+R: La higiene básica de cuentas cubre la mayor parte: una contraseña fuerte y única y verificación en dos pasos; usar la app o el sitio oficial en lugar de clones «gratuitos» parecidos y extensiones de navegador que piden tus credenciales; revisar los conectores, complementos o apps conectados y quitar los que no uses; y cerrar sesión en equipos compartidos.
 
 **P: ¿Qué es la inyección de prompts?**
 R: Cuando un asistente lee páginas web o documentos no fiables y además tiene acceso a herramientas, un texto oculto puede intentar dirigirlo. Ten cuidado al dar acceso a herramientas a un asistente así, y detente si una respuesta te pide hacer clic, ejecutar o instalar algo.
 
 ## Para ir más a fondo: ajusta el control a cada tipo de dato
 
-La pregunta "¿es seguro?" se puede responder cuando clasificas lo que vas a pegar. Esta tabla refleja las páginas de ayuda de OpenAI consultadas el 2026-12-02; los planes y los valores por defecto cambian, así que vuelve a leerlas.
+La pregunta «¿es seguro?» se puede responder cuando clasificas lo que vas a pegar. Esta tabla refleja las páginas de ayuda de OpenAI consultadas el 2026-12-02; los planes y los valores por defecto cambian, así que vuelve a leerlas.
 
 | Tipo de dato | Ejemplo | Cómo tratarlo |
 | --- | --- | --- |
@@ -102,20 +102,20 @@ No detectará nombres, direcciones ni el contexto que identifica a alguien, y pu
 
 **Tropiezos habituales en la práctica:** suponer que los botones de valoración son inofensivos en chats privados, dejar la memoria activada para temas de trabajo, instalar extensiones de navegador de imitación que leen tus páginas y pegar un hilo entero cuando bastaba un párrafo.
 
-**Cuándo este consejo NO se aplica.** Si tu organización contrata un asistente con su propio contrato y condiciones de tratamiento de datos, son esas condiciones, y no esta orientación para consumidores, las que deciden qué puedes pegar. Otros asistentes como Claude o Gemini tienen valores por defecto distintos, y el uso por API se rige por condiciones aparte.
+**Cuándo esto no se aplica:** Si tu organización contrata un asistente con su propio contrato y condiciones de tratamiento de datos, son esas condiciones, y no esta orientación para consumidores, las que deciden qué puedes pegar. Otros asistentes como Claude o Gemini tienen valores por defecto distintos, y el uso por API se rige por condiciones aparte.
 
 ## Una última pregunta: ¿qué hago en la práctica?
 
 **P: Dame una rutina que pueda seguir.**
 R: Haz esto antes de pulsar Enter. (1) ¿Contiene datos privados de alguien? Sustitúyelos. (2) ¿Es un secreto, una clave o una contraseña? No lo pegues. (3) ¿El chat es sensible? Usa el chat temporal o revisa antes tus controles de datos. (4) ¿Estoy en el trabajo? Sigue la política de IA de mi organización. (5) ¿Voy a actuar según la respuesta? Verifícala. (6) ¿La respuesta me pide hacer clic, ejecutar o instalar algo? Detente y comprueba. (7) ¿Voy a valorar un chat privado? Quizá mejor no.
 
-Para una versión imprimible, usa nuestra [lista de comprobación para un uso seguro de la IA](@res:safety), gratuita. Es fácil de compartir con tu familia, con estudiantes o con un equipo que acaba de empezar a usar chatbots. Si todavía estás eligiendo herramientas, nuestra lista de las [mejores herramientas de IA gratis](@guide:best-free-ai-tools) ofrece un punto de partida, y la guía de ingeniería de prompts te ayuda a sacarles más partido sin compartir de más.
+Para una versión imprimible, usa nuestra [lista de verificación para un uso seguro de la IA](@res:safety), gratuita. Es fácil de compartir con tu familia, con estudiantes o con un equipo que acaba de empezar a usar chatbots. Si todavía estás eligiendo herramientas, nuestra lista de las [mejores herramientas de IA gratis](@guide:best-free-ai-tools) ofrece un punto de partida, y la guía de ingeniería de prompts te ayuda a sacarles más partido sin compartir de más.
 
 ## Ideas clave
 
-- "¿Es seguro ChatGPT?" son en realidad cuatro preguntas: privacidad, exactitud, seguridad de la cuenta y comportamiento.
+- «¿Es seguro ChatGPT?» son en realidad cuatro preguntas: privacidad, exactitud, seguridad de la cuenta y comportamiento.
 - En los planes individuales, el contenido puede usarse para mejorar los modelos salvo que desactives el control de datos; los planes de empresa se describen como no usados para entrenar por defecto.
-- El chat temporal y el ajuste "Improve the model for everyone" son controles separados, y los botones de valoración pueden tener su propio efecto.
+- El chat temporal y el ajuste «Improve the model for everyone» son controles separados, y los botones de valoración pueden tener su propio efecto.
 - No pegues contraseñas, claves, números de identidad ni información privada de otras personas.
 - Verifica siempre las respuestas importantes y protege tu cuenta con una contraseña fuerte y verificación en dos pasos.
 

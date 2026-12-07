@@ -56,7 +56,7 @@ Cada respuesta es este bucle ejecutado muchas veces. El entrenamiento decide los
 
 ### Tokens: lo que el modelo lee de verdad
 
-Los modelos no leen palabras como tú. El texto se corta en **tokens**: a veces una palabra entera, a veces parte de una palabra, un signo de puntuación o un espacio. Cada token se convierte en una lista de números. Los límites, la velocidad y la facturación suelen contarse en tokens, no en palabras. Nuestra guía sobre [qué son los tokens](@guide:tokens) trae ejemplos, y la [hoja de referencia gratuita sobre tokens](@res:tokens) te ayuda a estimar costos y límites.
+Los modelos no leen palabras como tú. El texto se corta en **tokens**: a veces una palabra entera, a veces parte de una palabra, un signo de puntuación o un espacio. Cada token se convierte en una lista de números. Los límites, la velocidad y la facturación suelen contarse en tokens, no en palabras. Nuestra guía sobre [qué son los tokens](@guide:tokens) trae ejemplos, y la [hoja de referencia gratuita sobre tokens](@res:tokens) te ayuda a estimar costes y límites.
 
 ### Atención: cómo un pronombre encuentra su sustantivo
 
@@ -100,7 +100,7 @@ for t in (0.2, 1.0, 2.0):
 print(random.choices(tokens, weights=softmax(logits, 1.0))[0])
 ```
 
-Con temperatura 0.2, «mat» obtiene cerca de 0.99; con 2.0 cae a cerca de 0.47 y las palabras improbables ganan peso. Una temperatura baja hace la salida más estable; una alta, más variada. Incluso con valores muy bajos, los modelos alojados a menudo no son perfectamente reproducibles, así que no construyas una prueba que necesite dos veces un texto idéntico. Nuestra [guía de prompts](@guide:prompts) muestra cómo experimentar con estos ajustes, y las [buenas prácticas de prompting de Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) cubren la parte de las instrucciones.
+Con temperatura 0,2, «mat» obtiene cerca de 0,99; con 2,0 cae a cerca de 0,47 y las palabras improbables ganan peso. Una temperatura baja hace la salida más estable; una alta, más variada. Incluso con valores muy bajos, los modelos alojados a menudo no son perfectamente reproducibles, así que no construyas una prueba que necesite dos veces un texto idéntico. Nuestra [guía de prompts](@guide:prompts) muestra cómo experimentar con estos ajustes, y las [buenas prácticas de prompting de Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) cubren la parte de las instrucciones.
 
 ## Donde se rompe la analogía: límites y la herramienta adecuada
 
@@ -110,7 +110,7 @@ Con temperatura 0.2, «mat» obtiene cerca de 0.99; con 2.0 cae a cerca de 0.47 
 
 **La memoria es la ventana de contexto.** El modelo solo «ve» los tokens que están dentro de su ventana: tus mensajes, sus respuestas y los archivos o resultados de herramientas. No lleva ninguna memoria oculta de chats pasados, salvo que haya una función de memoria activada. Consulta la [guía de la ventana de contexto](@guide:context).
 
-**Costo y límites de conocimiento.** En el diseño transformer estándar, el trabajo de atención crece más que linealmente con la longitud de la entrada, y es una de las razones por las que las entradas largas cuestan más y van más lentas. Los proveedores facturan por tokens y publican sus precios vigentes. Además, el modelo no sabe nada posterior al final de sus datos de entrenamiento, a menos que una herramienta se lo proporcione.
+**Coste y límites de conocimiento.** En el diseño transformer estándar, el trabajo de atención crece más que linealmente con la longitud de la entrada, y es una de las razones por las que las entradas largas cuestan más y van más lentas. Los proveedores facturan por tokens y publican sus precios vigentes. Además, el modelo no sabe nada posterior al final de sus datos de entrenamiento, a menos que una herramienta se lo proporcione.
 
 | Tarea | Lo más adecuado | Por qué |
 | --- | --- | --- |
@@ -121,7 +121,7 @@ Con temperatura 0.2, «mat» obtiene cerca de 0.99; con 2.0 cae a cerca de 0.47 
 
 Los hábitos prácticos se desprenden del mecanismo: sé específico (consulta [cómo escribir mejores prompts](@guide:prompts) y la guía de ingeniería de prompts), aporta el texto fuente cuando importen los hechos, verifica nombres, números, fechas y citas, y trata la primera respuesta como un borrador. Nuestra lista de las [mejores herramientas de IA gratis](@guide:best-free-ai-tools) muestra en qué se diferencian los asistentes.
 
-**Cuándo esto NO se aplica.** La imagen de «predecir el siguiente token» es exacta para el mecanismo central, pero los productos reales añaden etapas de entrenamiento, herramientas, búsqueda y a veces pasos extra de razonamiento. Para esos sistemas, «solo adivina la siguiente palabra» se queda corto sobre lo que hace el producto completo, mientras que «lo entiende» lo exagera. El tamaño de los modelos a menudo no se publica, así que desconfía de cualquier cifra concreta de parámetros que veas citada.
+**Cuándo esto no se aplica:** La imagen de «predecir el siguiente token» es exacta para el mecanismo central, pero los productos reales añaden etapas de entrenamiento, herramientas, búsqueda y a veces pasos extra de razonamiento. Para esos sistemas, «solo adivina la siguiente palabra» se queda corto sobre lo que hace el producto completo, mientras que «lo entiende» lo exagera. El tamaño de los modelos a menudo no se publica, así que desconfía de cualquier cifra concreta de parámetros que veas citada.
 
 ## Practica con tokens
 

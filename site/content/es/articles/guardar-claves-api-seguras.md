@@ -1,6 +1,6 @@
 ---
 id: api-key-safety
-title: Guardar claves de API seguras y actuar ante filtraciones
+title: Guardar claves de API con seguridad y actuar ante filtraciones
 description: Guarda claves de API con seguridad: variables de entorno, archivos .env, revisiones en Git, rotación y respuesta a filtraciones, con un escáner en Python.
 order: 211
 category: workflows
@@ -247,9 +247,7 @@ Anota para cada clave: su nombre, qué servicio la usa, quién es su responsable
 
 **Cuidado con las herramientas de IA.** Un asistente de programación puede leer archivos de tu proyecto. En [Claude Code](@guide:claude-code), una regla de denegación puede bloquear la lectura de `.env`; consulta también [la configuración de CLAUDE.md](@guide:claude-md-project-setup) y la [hoja de referencia de Claude Code](@res:claude-code). Una regla limita las lecturas de esa herramienta, no las de todos los programas que le dejes ejecutar. Para servidores de herramientas, nuestra página sobre [errores de configuración de MCP](@guide:mcp-config-errors) muestra cómo compartir una configuración sin compartir valores. El contenido que lee un agente puede llevar instrucciones hostiles, así que lee también sobre la [inyección de prompts](@guide:prompt-injection).
 
-## Cuándo no se aplica este consejo
-
-Esta página está pensada para particulares y equipos pequeños. Las organizaciones reguladas o grandes suelen tener normas obligatorias de almacenamiento de secretos, rotación y notificación de incidentes. Síguelas e informa pronto de una filtración a tu equipo de seguridad. Nuestro escáner es una herramienta didáctica, no un sustituto de un escáner mantenido. Para hábitos más generales, consulta [usar la IA con seguridad](@guide:safety) y la [lista de uso seguro de la IA](@res:safety).
+**Cuándo esto no se aplica:** Esta página está pensada para particulares y equipos pequeños. Las organizaciones reguladas o grandes suelen tener normas obligatorias de almacenamiento de secretos, rotación y notificación de incidentes. Síguelas e informa pronto de una filtración a tu equipo de seguridad. Nuestro escáner es una herramienta didáctica, no un sustituto de un escáner mantenido. Para hábitos más generales, consulta [usar la IA con seguridad](@guide:safety) y la [lista de uso seguro de la IA](@res:safety).
 
 ## Preguntas frecuentes
 

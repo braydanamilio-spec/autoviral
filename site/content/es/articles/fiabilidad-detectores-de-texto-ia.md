@@ -23,7 +23,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-26% y 9%. Son las cifras que OpenAI publicó sobre su propio clasificador con un conjunto de pruebas en inglés. Etiquetó el 26% de los textos escritos por IA como "likely AI-written" (probablemente escrito por IA) y puso esa misma etiqueta al 9% de los textos escritos por personas. OpenAI retiró la herramienta el 20 de julio de 2023 citando su baja tasa de acierto.
+26 % y 9 %. Son las cifras que OpenAI publicó sobre su propio clasificador con un conjunto de pruebas en inglés. Etiquetó el 26 % de los textos escritos por IA como «likely AI-written» (probablemente escrito por IA) y puso esa misma etiqueta al 9 % de los textos escritos por personas. OpenAI retiró la herramienta el 20 de julio de 2023 citando su baja tasa de acierto.
 
 Era una herramienta antigua, así que las cifras no describen todos los productos actuales. La lección sigue en pie: un **detector de texto IA** devuelve una conjetura sobre un texto. No observa quién lo escribió. Usa la puntuación como motivo para mirar más a fondo, nunca como la prueba misma.
 
@@ -45,7 +45,7 @@ Las dos últimas filas se olvidan con facilidad. Un estudiante puede haber usado
 - **Una prueba con muchas herramientas.** Weber-Wulff y colaboradores probaron 12 herramientas públicas y dos sistemas comerciales con textos de la época de ChatGPT. Concluyeron que las herramientas no eran precisas ni fiables y que tendían a etiquetar el texto como escrito por personas.
 - **Escritores no nativos.** Liang y colaboradores probaron varios detectores muy usados. Los textos de personas cuyo inglés no es nativo se clasificaban sistemáticamente mal como generados por IA, mientras que los textos de nativos se identificaban correctamente. Los autores pidieron cautela en contextos de evaluación o educativos.
 - **El creador de ChatGPT.** Un artículo de ayuda de OpenAI para docentes dice que su investigación no mostró que los detectores fueran lo bastante fiables para juzgar a estudiantes. También advierte que a veces se marca como generado por IA un texto humano.
-- **Textos cortos o poco habituales.** OpenAI informó que su clasificador no era fiable con textos breves, funcionaba peor fuera del inglés y no era fiable con código.
+- **Textos cortos o poco habituales.** OpenAI informó de que su clasificador no era fiable con textos breves, funcionaba peor fuera del inglés y no era fiable con código.
 
 Estos estudios son de 2023. Desde entonces las herramientas y los modelos han cambiado, en ambos sentidos. Toma los resultados como evidencia de tipos de fallo conocidos, no como una clasificación actual. Ante cualquier herramienta que valores, pregunta en qué idiomas, longitudes de texto y grupos de escritores se probó su cifra de precisión.
 
@@ -53,7 +53,7 @@ Estos estudios son de 2023. Desde entonces las herramientas y los modelos han ca
 
 Importan dos números. La **tasa de falsos positivos** es la proporción de textos humanos que quedan marcados. La **tasa de detección** es la proporción de textos de IA que quedan marcados. Ninguna te dice la probabilidad de que un texto marcado concreto sea realmente de IA. Eso depende además de lo común que sea el texto de IA en el montón.
 
-La Universidad Vanderbilt señaló esto cuando desactivó el detector de IA de Turnitin en 2023. Observó que Turnitin afirmaba tener una tasa de falsos positivos del 1%. Aplicada a los 75.000 trabajos que la universidad había enviado en 2022, esa tasa podría haber supuesto unos 750 trabajos mal etiquetados.
+La Universidad Vanderbilt señaló esto cuando desactivó el detector de IA de Turnitin en 2023. Observó que Turnitin afirmaba tener una tasa de falsos positivos del 1 %. Aplicada a los 75.000 trabajos que la universidad había enviado en 2022, esa tasa podría haber supuesto unos 750 trabajos mal etiquetados.
 
 Puedes probar tus propios supuestos con este breve script. Todos los datos de entrada son inventados a modo de ejemplo. Ninguno mide un producto.
 
@@ -97,7 +97,7 @@ Para docentes, editores y responsables de equipo, una alerta debe iniciar un pro
 
 La página para estudiantes de la Universidad de Sídney dice que la puntuación de un detector no es la única prueba que se usa en sus casos de integridad. Otras instituciones tienen sus propios procedimientos, así que lee el tuyo.
 
-Piensa también en la privacidad. Pegar el trabajo de alguien en una web de terceros lo envía a esa empresa. Vanderbilt incluyó entre sus preocupaciones un tratamiento de datos poco claro. Consulta primero las herramientas aprobadas por tu institución y la [lista de control de privacidad en IA](@guide:ai-privacy-checklist).
+Piensa también en la privacidad. Pegar el trabajo de alguien en una web de terceros lo envía a esa empresa. Vanderbilt incluyó entre sus preocupaciones un tratamiento de datos poco claro. Consulta primero las herramientas aprobadas por tu institución y la [lista de verificación de privacidad en IA](@guide:ai-privacy-checklist).
 
 ## Si han marcado tu propio texto
 
@@ -105,11 +105,11 @@ No entres en pánico ni inventes nada. Pregunta qué herramienta se usó, qué d
 
 No pases tu texto por un detector tras otro reescribiéndolo hasta que baje la puntuación. Eso altera las pruebas y no enseña nada sobre la autoría. Para trabajos futuros, aprende las normas de tu curso y guarda un registro, como se explica en [cómo usar la IA en ensayos sin saltarte las normas](@guide:ai-essay-rules).
 
-## Para profundizar
+## Para ir más a fondo
 
 **La precisión no es un solo número.** Una herramienta se puede ajustar para marcar menos. Entonces acusa a menos autores reales y deja pasar más texto de IA. Un proveedor que cita solo una cara te cuenta media historia.
 
-**Autoría mixta.** Muchos textos son en parte humanos y en parte de una herramienta: una sugerencia gramatical aquí, una frase traducida allá. La pregunta "¿esto lo escribió una IA?" puede no tener respuesta de sí o no. Una política clara sobre la ayuda permitida funciona mejor que un veredicto sobre el estilo.
+**Autoría mixta.** Muchos textos son en parte humanos y en parte de una herramienta: una sugerencia gramatical aquí, una frase traducida allá. La pregunta «¿esto lo escribió una IA?» puede no tener respuesta de sí o no. Una política clara sobre la ayuda permitida funciona mejor que un veredicto sobre el estilo.
 
 **Diseño de la evaluación.** Los borradores por etapas, las breves preguntas orales de seguimiento y las consignas ligadas al trabajo de clase dan pruebas directas de aprendizaje. Se puede avisar de ellas al alumnado de antemano.
 
@@ -133,4 +133,4 @@ El precio por sí solo no lo indica. El estudio de 2023 con varias herramientas 
 
 ### ¿Funciona un detector en vietnamita u otros idiomas?
 
-No lo des por hecho. OpenAI informó un rendimiento más débil fuera del inglés en su propio clasificador. Con cualquier otra herramienta, busca pruebas en tu idioma antes de confiar en ella.
+No lo des por hecho. OpenAI informó de un rendimiento más débil fuera del inglés en su propio clasificador. Con cualquier otra herramienta, busca pruebas en tu idioma antes de confiar en ella.

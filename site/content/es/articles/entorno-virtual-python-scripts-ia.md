@@ -27,11 +27,11 @@ El error habitual es ejecutar `pip install` para un script de IA directamente en
 
 Un entorno virtual es una carpeta con su propio sitio para los paquetes instalados. La [documentación de venv de Python](https://docs.python.org/3/library/venv.html) dice que por defecto está aislado de los paquetes de la instalación base. Así, un proyecto puede tener las versiones de bibliotecas que necesita sin cambiar lo que ven los demás proyectos.
 
-No es una caja de arena de seguridad. Un script dentro de él puede seguir leyendo tus archivos y usando tu red con tus permisos. [Revisa el código escrito por IA](@guide:review-ai-code) antes de ejecutarlo.
+No es un sandbox de seguridad. Un script dentro de él puede seguir leyendo tus archivos y usando tu red con tus permisos. [Revisa el código escrito por IA](@guide:review-ai-code) antes de ejecutarlo.
 
 ## Decide qué necesitas
 
-Recorre las preguntas y párate en el primer «sí».
+Recorre las preguntas y detente en el primer «sí».
 
 ```text
 1. ¿Instalas una aplicación de línea de comandos que quieres en todas partes (no una biblioteca)?
@@ -75,7 +75,7 @@ py -m venv .venv
 python -m pip install requests
 ```
 
-En el antiguo Símbolo del sistema, ejecuta `.venv\Scripts\activate.bat`. Con el shell fish, usa `source .venv/bin/activate.fish`. `requests` es solo un paquete de ejemplo, y para instalarlo hace falta conexión de red.
+En el antiguo Símbolo del sistema, ejecuta `.venv\Scripts\activate.bat`. Con la shell fish, usa `source .venv/bin/activate.fish`. `requests` es solo un paquete de ejemplo, y para instalarlo hace falta conexión de red.
 
 Si PowerShell se niega a ejecutar el script de activación, la documentación de Python señala que quizá debas permitirlo para tu usuario:
 
@@ -87,7 +87,7 @@ Eso cambia un ajuste de seguridad de Windows para tu cuenta. En un ordenador del
 
 Cuando termines, escribe `deactivate`. La próxima vez solo activas de nuevo; no recreas ni reinstalas.
 
-Escribir `python -m pip` en lugar de `pip` a secas es un hábito útil. Instala en el intérprete que sea `python`, así que solo tienes que comprobar esa cosa.
+Escribir `python -m pip` en lugar de `pip` a secas es un hábito útil. Instala en el intérprete al que apunte `python`, así que solo hay una cosa que comprobar.
 
 ## Omite la activación cuando estorbe
 
@@ -174,9 +174,9 @@ Algunos sistemas operativos marcan su Python para que pip no instale en él fuer
 
 No recurras a `--break-system-packages`. La especificación considera arriesgada esa anulación y advierte que mezclar herramientas puede, en el peor caso, romper el sistema operativo. Crea un venv en su lugar. Para aplicaciones de línea de comandos, usa pipx.
 
-Evita también `sudo pip install` para sortear un error de permisos. Coloca archivos donde tu sistema espera mandar.
+Evita también `sudo pip install` para sortear un error de permisos. Eso coloca archivos en lugares que el sistema quiere gestionar él mismo.
 
-## Arregla problemas comunes
+## Soluciona los problemas más comunes
 
 | Síntoma | Causa probable | Qué hacer |
 | --- | --- | --- |
@@ -208,7 +208,7 @@ Tercero, crea el entorno, instala solo lo que el script necesita y ejecútalo so
 
 ## Para ir más a fondo
 
-**En qué se basa el aislamiento.** El entorno tiene un archivo `pyvenv.cfg`. Su entrada `include-system-site-packages` es `false` salvo que lo crearas con `--system-site-packages`.
+**En qué se basa el aislamiento.** El entorno tiene un archivo `pyvenv.cfg`. Su entrada `include-system-site-packages` es `false` salvo que lo hayas creado con `--system-site-packages`.
 
 **Un pip actualizado desde el principio.** `python3 -m venv --upgrade-deps .venv` actualiza pip al crear el entorno. Necesita conexión de red.
 

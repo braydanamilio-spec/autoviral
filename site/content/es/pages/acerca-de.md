@@ -6,12 +6,12 @@ description: Quiénes somos, qué publicamos, cómo creamos nuestras guías y v�
 updated: 2026-12-02
 ---
 
-AI Step Guide es la casa de la familia de canales educativos **AI Step by Step**. Explicamos cómo funcionan las herramientas de IA actuales y cómo usarlas, un concepto cada vez, en un lenguaje claro.
+AI Step Guide es el hogar de la familia de canales educativos **AI Step by Step**. Explicamos cómo funcionan las herramientas de IA actuales y cómo usarlas, un concepto cada vez, en un lenguaje claro.
 
 ## Qué publicamos
 
-- **Guías escritas** en este sitio, en 15 idiomas, entre ellos español, sobre temas como tokens, ventanas de contexto, prompt caching, prompts, recuperación de información (RAG), agentes de IA y asistentes de programación.
-- **Recursos gratuitos**: listas de verificación y chuletas imprimibles que acompañan a cada guía.
+- **Guías escritas** en este sitio, en 15 idiomas, entre ellos español, sobre temas como tokens, ventanas de contexto, prompt caching, prompts, generación aumentada por recuperación (RAG), agentes de IA y asistentes de programación.
+- **Recursos gratuitos**: listas de verificación y hojas de referencia imprimibles que acompañan a cada guía.
 - **Vídeos cortos** de unos 60 segundos en YouTube y Facebook, en cinco idiomas.
 
 ## Nuestros canales
@@ -28,7 +28,7 @@ AI Step Guide es la casa de la familia de canales educativos **AI Step by Step**
 
 ## Independencia
 
-No tenemos ningún vínculo con Anthropic, OpenAI, Google ni ninguna otra empresa de IA, ni nos respaldan ni nos patrocinan, salvo que una página lo diga de forma expresa. Los nombres de producto pertenecen a sus propietarios y solo se usan para describir las herramientas. Lee nuestra [divulgación de afiliados](@page:affiliate) para saber cómo gestionamos los enlaces y las colaboraciones.
+No tenemos ningún vínculo con Anthropic, OpenAI, Google ni ninguna otra empresa de IA, ni nos respaldan ni nos patrocinan, salvo que una página lo diga de forma expresa. Los nombres de producto pertenecen a sus propietarios y solo se usan para describir las herramientas. Lee nuestra [Divulgación de Afiliados](@page:affiliate) para saber cómo gestionamos los enlaces y las colaboraciones.
 
 ## Colabora con nosotros
 

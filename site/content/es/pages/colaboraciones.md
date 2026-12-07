@@ -27,12 +27,12 @@ Nuestra audiencia son personas que aprenden a usar herramientas de IA: estudiant
 | Alianza de afiliados | Recomendamos una herramienta que usamos de verdad, con un enlace de afiliado indicado como tal en una guía relevante. |
 | Guía patrocinada | Una guía o tutorial escrito sobre tu producto. Claramente señalado como patrocinado. |
 | Integración en vídeo | Una mención o demostración breve y señalada en nuestros vídeos. |
-| Patrocinio de recursos | Tu herramienta destacada en una lista de verificación o chuleta gratuita. Claramente señalado. |
+| Patrocinio de recursos | Tu herramienta destacada en una lista de verificación o hoja de referencia gratuita. Claramente señalado. |
 | Acceso al producto | Acceso gratuito a tu herramienta para probarla con honestidad, sin obligación de publicar una reseña positiva. |
 
 ## Nuestros principios editoriales
 
-1. **Transparencia.** El contenido patrocinado y los enlaces de afiliado siempre se señalan. Consulta nuestra [divulgación de afiliados](@page:affiliate).
+1. **Transparencia.** El contenido patrocinado y los enlaces de afiliado siempre se señalan. Consulta nuestra [Divulgación de Afiliados](@page:affiliate).
 2. **Independencia.** Los socios no aprueban nuestras conclusiones. Podemos señalar limitaciones.
 3. **Precisión.** Probamos lo que recomendamos y no inventamos afirmaciones, cifras ni testimonios.
 4. **Encaje.** Preferimos herramientas útiles para quien aprende, con plan gratuito o prueba siempre que sea posible.

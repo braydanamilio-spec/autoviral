@@ -6,7 +6,7 @@ order: 220
 category: workflows
 tags: Git|programación|deshacer cambios
 tagkeys: git|coding
-flow: Punto de control>Deja trabajar a la herramienta>Lee el diff>Conservar o deshacer>Verificar
+flow: Punto de control>Deja trabajar a la herramienta>Lee el diff>Conserva o deshaz>Verificar
 glance: Antes de la herramienta=commit en una rama|Archivos nuevos=restore los deja|Nunca cubiertos=archivos ignorados
 anchors: git para programar con IA|deshacer cambios de código de IA|checkpoint de git antes de la IA|git restore vs revert
 sources: git-restore|https://git-scm.com/docs/git-restore;;git-stash|https://git-scm.com/docs/git-stash;;git-revert|https://git-scm.com/docs/git-revert;;git-reset|https://git-scm.com/docs/git-reset;;git-clean|https://git-scm.com/docs/git-clean;;git-reflog|https://git-scm.com/docs/git-reflog;;git-diff|https://git-scm.com/docs/git-diff;;Claude Code: checkpointing|https://code.claude.com/docs/en/checkpointing
@@ -200,7 +200,7 @@ Fíjate en la última línea. El script cambió `.env` y ningún paso recuperó 
 
 Para estos casos, la defensa va antes. Limita lo que la herramienta puede ejecutar y mantén las credenciales reales lejos de ella. El texto que la herramienta lee también puede intentar dirigirla, como explica la página sobre [inyección de prompts](@guide:prompt-injection). Los hábitos generales están en [usar la IA con seguridad](@guide:safety).
 
-## Más a fondo: puntos de control integrados y reglas del proyecto
+## Para ir más a fondo: puntos de control integrados y reglas del proyecto
 
 Algunas herramientas guardan sus propios puntos de restauración. La [página de checkpointing](https://code.claude.com/docs/en/checkpointing) de Claude Code dice que `/rewind` restaura los archivos editados con sus herramientas de edición de archivos. Un archivo cambiado solo por comandos de shell no se rastrea, y la página afirma que los checkpoints no sustituyen al control de versiones. Otras herramientas difieren, así que lee su documentación antes de confiar en un botón de deshacer.
 

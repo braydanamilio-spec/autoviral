@@ -13,7 +13,7 @@ anchors: qué son los embeddings|embeddings explicados|ejemplo de similitud del 
 sources: Curso intensivo de ML de Google: espacio de embeddings|https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space;;Documentación de la API de OpenAI: embeddings vectoriales|https://developers.openai.com/api/docs/guides/embeddings;;Documentación de Claude: embeddings|https://platform.claude.com/docs/en/build-with-claude/embeddings;;Sentence Transformers: búsqueda semántica|https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html;;Sentence Transformers: modelos preentrenados|https://www.sbert.net/docs/sentence_transformer/pretrained_models.html
 related: llm-explained, tokens, rag, rag-hands-on-tutorial
 level: Principiante
-value: Un experimento ejecutable que contrasta vectores de significado con vectores solo de ortografía, mostrando por qué compartir palabras no es significado, más un método para probar un modelo real.
+value: Un experimento ejecutable que contrasta embeddings de significado con vectores solo de ortografía, mostrando por qué compartir palabras no es significado, más un método para probar un modelo real.
 format: experiment
 opening: definition-contrast
 date: 2027-02-03
