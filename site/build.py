@@ -1992,7 +1992,7 @@ def build_article(lang, a):
     cat_url = "%s/topics/%s/" % (PREFIX[lang], tx["category"])
     crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_guides"], PREFIX[lang] + "/guides/"), (cat[lang], cat_url), (a["title"], a["url"])]
     tags_html = '<ul class="tagrow">%s</ul>' % "".join(
-        '<li><a href="%s">#%s</a></li>' % (tag_url(lang, t), esc(tag_label(lang, t))) if len(tag_ids(lang, t)) >= 2 else "<li><span>#%s</span></li>" % esc(tag_label(lang, t))
+        '<li><a href="%s">#%s</a></li>' % (tag_url(lang, t), esc(tag_label(lang, t))) if tag_built(lang, t) else "<li><span>#%s</span></li>" % esc(tag_label(lang, t))
         for t in tx["tagkeys"])
     ver = tx.get("verified", a.get("updated", a["date"]))
     img = og_image(lang, a["slug"], a["title"], cat[lang], color, article=a)
@@ -2146,6 +2146,11 @@ def tag_thin(lang, t):
     return len(tag_ids(lang, t)) < TAG_MIN_INDEX and tag_url(lang, t) not in keep_indexed()
 
 
+def tag_built(lang, t):
+    """A tag page exists for 2+ articles; outside CORE_LANGS a thin one (noindex anyway) is not generated or linked: ~700 files and ~10 MB of the size budget."""
+    return len(tag_ids(lang, t)) >= 2 and not (lang not in CORE_LANGS and tag_thin(lang, t))
+
+
 def listing(lang, url, h1, sub, cards_html, crumbs, alt, active, desc=None, extra="", noindex=False):
     cards_html = cards_html.replace("<h3>", "<h2>").replace("</h3>", "</h2>")
     if not desc or len(desc) < 60:
@@ -2188,14 +2193,14 @@ def build_indexes(lang):
         listing(lang, "%s/topics/%s/" % (PREFIX[lang], c), CATS[c][lang], CATS[c]["d_" + lang], "".join(card_article(a, lang) for a in items), crumbs,
                 {l: "%s/topics/%s/" % (PREFIX[l], c) for l in FULL}, "guides")
     for t, info in TAGS.items():
-        if len(tag_ids(lang, t)) < 2:
+        if not tag_built(lang, t):
             continue
         items = [DATA[lang]["article"][i] for i in tag_ids(lang, t)]
         label = tag_label(lang, t)
         crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_topics"], PREFIX[lang] + "/topics/"), ("#" + label, tag_url(lang, t))]
         thin = tag_thin(lang, t)   # < TAG_MIN_INDEX articles: still built and linked (noindex,follow), out of the sitemap, no hreflang
         listing(lang, tag_url(lang, t), (s["tag_h1"] % label), (s["tag_desc"] % label), "".join(card_article(a, lang) for a in items), crumbs,
-                {lang: tag_url(lang, t)} if thin else {l: tag_url(l, t) for l in FULL if not tag_thin(l, t) and len(tag_ids(l, t)) >= 2}, "guides", noindex=thin)
+                {lang: tag_url(lang, t)} if thin else {l: tag_url(l, t) for l in FULL if not tag_thin(l, t) and tag_built(l, t)}, "guides", noindex=thin)
 
 
 APPS = [{"id": "video-maker", "src": "tools/video-maker", "url": "/tools/video-maker/", "t": "vm_title", "d": "vm_card_desc", "cta": "vm_cta"}]
