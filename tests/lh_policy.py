@@ -33,8 +33,8 @@ def build(base):
     a = dict(base["ci"]["assert"]["assertions"])
     if "assertMatrix" in base["ci"]["assert"]: raise SystemExit("base config already has assertMatrix")
     noindex = {k: v for k, v in a.items() if k != "categories:seo"}
-    noindex.update({"audits:" + i: ["error", {"minScore": 1}] for i in OTHER_SEO})
-    indexable = dict(a); indexable["audits:is-crawlable"] = ["error", {"minScore": 1}]
+    noindex.update({i: ["error", {"minScore": 1}] for i in OTHER_SEO})   # LHCI keys audit assertions by the bare audit id; "audits:x" is read as an audit named "audits" -> auditRan failures
+    indexable = dict(a); indexable["is-crawlable"] = ["error", {"minScore": 1}]
     out = json.loads(json.dumps(base)); out["ci"]["assert"] = {"assertMatrix": [{"matchingUrlPattern": noindex_pattern(), "assertions": noindex}, {"matchingUrlPattern": "^(?!" + noindex_pattern()[1:] + ").*", "assertions": indexable}]}
     return out
 
@@ -50,9 +50,13 @@ def check():
     if "en" not in core_langs() or "vi" not in core_langs(): bad.append("CORE_LANGS lost en/vi")
     for rc in ("lighthouserc.live.json", "lighthouserc.live.mobile.json"):
         o = build(json.load(open(os.path.join(ROOT, "tests", rc)))); m = o["ci"]["assert"]["assertMatrix"]
-        if "categories:seo" in m[0]["assertions"] or "audits:is-crawlable" in m[0]["assertions"]: bad.append(rc + ": noindex entry must drop only the SEO category")
-        if "categories:seo" not in m[1]["assertions"] or "audits:is-crawlable" not in m[1]["assertions"]: bad.append(rc + ": indexable entry lost the SEO gate")
+        if "categories:seo" in m[0]["assertions"] or "is-crawlable" in m[0]["assertions"]: bad.append(rc + ": noindex entry must drop only the SEO category")
+        if "categories:seo" not in m[1]["assertions"] or "is-crawlable" not in m[1]["assertions"]: bad.append(rc + ": indexable entry lost the SEO gate")
         if set(m[0]["assertions"]) - {"categories:seo"} < set(json.load(open(os.path.join(ROOT, "tests", rc)))["ci"]["assert"]["assertions"]) - {"categories:seo"}: bad.append(rc + ": other categories dropped")
+    for rc in ("lighthouserc.live.json", "lighthouserc.live.mobile.json"):   # every assertion key must be categories:<id> or a bare audit id
+        for e in build(json.load(open(os.path.join(ROOT, "tests", rc))))["ci"]["assert"]["assertMatrix"]:
+            for k in e["assertions"]:
+                if ":" in k and not k.startswith("categories:"): bad.append(rc + ": invalid assertion key " + k)
     print("\n".join("FAIL " + b for b in bad) or "lh_policy: ok"); return 1 if bad else 0
 
 
