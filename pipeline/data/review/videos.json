@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T08:57:32Z",
+ "updated": "2026-12-07T08:57:44Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2060,6 +2060,33 @@
     "alert": false
    },
    "updated": "2026-12-07T08:57:32Z"
+  },
+  {
+   "id": "agents.pt-BR",
+   "slug": "agents",
+   "lang": "pt-BR",
+   "kind": "long",
+   "title": "Como um agente de IA funciona de verdade (e por que 10 passos quebram fácil)",
+   "stage": "draft_silent",
+   "script_sha": "faf00271b9c2616e",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 47785194196,
+    "since": "2026-12-07T08:57:44Z",
+    "sig": "770b9098c53a961f",
+    "sig_parts": {
+     "script": "faf00271b9c2616e",
+     "render": "3894b669985ebfcc",
+     "qc": "40aa2453bc81a186",
+     "visual": "2d88cc95e8ea283a"
+    },
+    "script_sha": "faf00271b9c2616e",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-07T08:57:44Z"
   }
  ]
 }
