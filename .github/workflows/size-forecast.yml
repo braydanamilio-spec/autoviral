@@ -26,7 +26,7 @@ jobs:
         run: |
           python3 site/build.py >/dev/null
           npx -y pagefind@1.6.0 --site site/public --output-subdir pagefind >/dev/null
-          echo "TODAY_MB=$(du -sm site/public | cut -f1)" >> "$GITHUB_ENV"
+          echo "TODAY_B=$(find site/public -type f -printf '%s\n' | awk '{t+=$1} END{print t}')" >> "$GITHUB_ENV"
       - name: Build as of today + 120 days
         run: |
           export BUILD_NOW="$(date -u -d '+120 days' +%Y-%m-%dT%H:%M)"
@@ -38,12 +38,14 @@ jobs:
         if: always()
         run: |
           python3 - <<'PY'
-          import os, subprocess, re
+          import os, re
           lim = int(re.search(r"PUBLIC_MB\s*=\s*(\d+)", open("tests/budget_limits.py").read()).group(1))
-          today = int(os.environ["TODAY_MB"]); fc = int(subprocess.check_output("du -sm site/public | cut -f1", shell=True))
+          # bytes, like tests/check_budget.py (du counts disk blocks and overstates 18k small files)
+          size = lambda: sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk("site/public") for f in fs) / 1e6
+          today = float(os.environ["TODAY_B"]) / 1e6; fc = size()
           rate = (fc - today) / 120.0
           left = "never at this pace" if rate <= 0 else "about %d days" % max(0, (lim - today) / rate)
-          print("::notice title=size runway::today %d MB, +120 days %d MB, budget %d MB: budget reached in %s (%.2f MB/day)" % (today, fc, lim, left, rate))
+          print("::notice title=size runway::today %.0f MB, +120 days %.0f MB, budget %d MB: budget reached in %s (%.2f MB/day)" % (today, fc, lim, left, rate))
           PY
       - name: Budget gate on the forecast build (size, files, 25 MiB per file)
         run: python3 tests/check_budget.py site/public
