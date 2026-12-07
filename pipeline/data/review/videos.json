@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T14:24:51Z",
+ "updated": "2026-12-07T14:25:20Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2425,6 +2425,35 @@
    "run_id": "47831519609",
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47831519609",
    "artifact": "long-agents-ja"
+  },
+  {
+   "id": "caching.vi.v3",
+   "slug": "caching",
+   "lang": "vi.v3",
+   "kind": "short",
+   "title": "Làm sao trả ít tiền hơn cho AI? (Prompt caching)",
+   "stage": "draft_silent",
+   "script_sha": "73aaef8c3015c1bc",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 47841656129,
+    "since": "2026-12-07T14:25:20Z",
+    "sig": "5dbff8e498ed7381",
+    "sig_parts": {
+     "script": "73aaef8c3015c1bc",
+     "render": "3894b669985ebfcc",
+     "qc": "40aa2453bc81a186",
+     "visual": "2d88cc95e8ea283a"
+    },
+    "script_sha": "73aaef8c3015c1bc",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-07T14:25:20Z"
+    ]
+   },
+   "updated": "2026-12-07T14:25:20Z"
   }
  ]
 }
