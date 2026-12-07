@@ -1,6 +1,8 @@
 name: size-forecast
 # Weekly: build the site as it will look when everything scheduled for the next 120 days is published, add the Pagefind index
 # and run the same budget gate (tests/check_budget.py). Catches the size / file-count ceiling months before a deploy fails.
+# Red only when today is over a limit or the 200 MB / 20,000-file limit is reached in < 60 days at the forecast pace (tests/check_budget.py);
+# 60-120 days = warning annotation, job green. The forecast is an early warning, not a content gate.
 # Red -> one tracking issue. Free runner; nothing is deployed.
 on:
   schedule: [{ cron: '43 4 * * 1' }]
@@ -26,7 +28,7 @@ jobs:
         run: |
           python3 site/build.py >/dev/null
           npx -y pagefind@1.6.0 --site site/public --output-subdir pagefind >/dev/null
-          echo "TODAY_B=$(find site/public -type f -printf '%s\n' | awk '{t+=$1} END{print t}')" >> "$GITHUB_ENV"
+          echo "FORECAST_TODAY=$(find site/public -type f -printf '%s\n' | awk '{t+=$1} END{printf "%d,%d", t, NR}')" >> "$GITHUB_ENV"
       - name: Build as of today + 120 days
         run: |
           export BUILD_NOW="$(date -u -d '+120 days' +%Y-%m-%dT%H:%M)"
@@ -34,20 +36,7 @@ jobs:
           python3 site/build.py
       - name: Pagefind index (same version as site-deploy)
         run: npx -y pagefind@1.6.0 --site site/public --output-subdir pagefind
-      - name: Days left at the forecast pace (annotation)
-        if: always()
-        run: |
-          python3 - <<'PY'
-          import os, re
-          lim = int(re.search(r"PUBLIC_MB\s*=\s*(\d+)", open("tests/budget_limits.py").read()).group(1))
-          # bytes, like tests/check_budget.py (du counts disk blocks and overstates 18k small files)
-          size = lambda: sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk("site/public") for f in fs) / 1e6
-          today = float(os.environ["TODAY_B"]) / 1e6; fc = size()
-          rate = (fc - today) / 120.0
-          left = "never at this pace" if rate <= 0 else "about %d days" % max(0, (lim - today) / rate)
-          print("::notice title=size runway::today %.0f MB, +120 days %.0f MB, budget %d MB: budget reached in %s (%.2f MB/day)" % (today, fc, lim, left, rate))
-          PY
-      - name: Budget gate on the forecast build (size, files, 25 MiB per file)
+      - name: Budget gate on the forecast build (runway for size and files, 25 MiB per file, heavy media, page weight)
         run: python3 tests/check_budget.py site/public
       - name: Open or update the tracking issue
         if: failure() && github.event_name != 'push'
