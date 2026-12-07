@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T08:57:18Z",
+ "updated": "2026-12-07T08:57:32Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2033,6 +2033,33 @@
      "updated": "2026-12-07T05:43:28Z"
     }
    }
+  },
+  {
+   "id": "agents.en",
+   "slug": "agents",
+   "lang": "en",
+   "kind": "long",
+   "title": "How AI agents really work (and why 10 steps often break)",
+   "stage": "draft_silent",
+   "script_sha": "50d344f18ff28abb",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 47785161926,
+    "since": "2026-12-07T08:57:32Z",
+    "sig": "20377f8929c8d461",
+    "sig_parts": {
+     "script": "50d344f18ff28abb",
+     "render": "3894b669985ebfcc",
+     "qc": "40aa2453bc81a186",
+     "visual": "2d88cc95e8ea283a"
+    },
+    "script_sha": "50d344f18ff28abb",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-07T08:57:32Z"
   }
  ]
 }
