@@ -12,7 +12,7 @@ anchors: حجب زواحف الذكاء الاصطناعي|robots.txt لروبو
 sources: OpenAI: نظرة عامة على الزواحف|https://developers.openai.com/api/docs/bots;;Anthropic: الزحف على الويب وكيفية حجبه|https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler;;Google: الزواحف الشائعة|https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers;;Perplexity: الزواحف|https://docs.perplexity.ai/guides/bots;;RFC 9309: بروتوكول استبعاد الروبوتات|https://www.rfc-editor.org/rfc/rfc9309;;Python: urllib.robotparser|https://docs.python.org/3/library/urllib.robotparser.html;;Google: ميزات الذكاء الاصطناعي وموقعك|https://developers.google.com/search/docs/appearance/ai-features;;مقترح llms.txt|https://llmstxt.org/
 related: safety, mcp, tokens
 level: مبتدئ
-value: ملف robots.txt يفصل روبوتات التدريب عن روبوتات البحث، ومطابق قابل للتشغيل وفق RFC 9309، ونتيجة مقاسة تبيّن أن Python 3.9.6 و3.15.2 يقرآن الملف نفسه بشكل مختلف.
+value: ملف robots.txt يفصل روبوتات التدريب عن روبوتات البحث، ومطابق قابل للتشغيل وفق RFC 9309، ونتيجة مقاسة تبيّن أن Python 3.9.6 و3.15.2 يقرآن الملف نفسه قراءتين مختلفتين.
 format: mini-project
 opening: question
 date: 2026-12-09
@@ -38,17 +38,17 @@ Disallow: /private/
 Sitemap: https://example.com/sitemap.xml
 ```
 
-غيّر `/private/` وعنوان خريطة الموقع إلى ما يخصك. وإن كنت تفضّل أداة تملأ خاناتها، فاستخدم [مولّد robots.txt و llms.txt](/ar/apps/llms-txt-robots-generator/).
+غيّر `/private/` وعنوان خريطة الموقع إلى ما يخصك. وإن كنت تفضّل أداة تملأ خاناتها، فاستخدم [مولّد robots.txt وllms.txt](/ar/apps/llms-txt-robots-generator/).
 
 ## ماذا يفعل كل روبوت
 
-يلخّص هذا الجدول توثيق كل شركة نفسها، كما قُرئ في 5 ديسمبر 2026. الأسماء والسياسات تتغير، فافتح المصدر قبل تعديل ملف يعمل فعليًا.
+يلخّص هذا الجدول توثيق كل شركة نفسها، كما قُرئ في 2026-12-05. الأسماء والسياسات تتغير، فافتح المصدر قبل تعديل ملف يعمل فعليًا.
 
 | الاسم في robots.txt | الشركة | الغرض الموثّق | ملاحظة |
 | --- | --- | --- | --- |
 | `GPTBot` | [OpenAI](https://developers.openai.com/api/docs/bots) | محتوى قد يُستخدم في التدريب | يُضبط بمعزل عن روبوت البحث |
 | `OAI-SearchBot` | OpenAI | عرض الصفحات في بحث ChatGPT | الانسحاب يُخرجك من إجابات البحث؛ وقد تبقى الروابط التنقلية |
-| `ChatGPT-User` | OpenAI | جلب طلبه المستخدم | robots.txt "may not apply" (قد لا ينطبق) |
+| `ChatGPT-User` | OpenAI | جلب طلبه المستخدم | robots.txt «may not apply» (قد لا ينطبق) |
 | `ClaudeBot` | [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) | محتوى قد يساهم في التدريب | `Crawl-delay` مدعوم |
 | `Claude-SearchBot` | Anthropic | تحسين نتائج البحث | الحجب قد يقلل الظهور |
 | `Claude-User` | Anthropic | جلب الصفحات للإجابة على مستخدم | الحجب يوقف ذلك الجلب |
@@ -153,9 +153,9 @@ for bot in ["GPTBot", "OAI-SearchBot", "Claude-SearchBot", "ClaudeBot", "Perplex
 
 بعد النشر افتح `https://example.com/robots.txt` (بنطاقك أنت) وتأكد أن الخادم يعيد النص الصحيح. وفق RFC 9309 ينبغي ألا تستخدم الزواحف نسخة مخزنة أكثر من 24 ساعة إلا إذا تعذّر الوصول إلى الملف، وتذكر OpenAI أن تغييرات البحث تستغرق نحو 24 ساعة.
 
-ثم اقرأ سجلات خادمك. يمكن تزوير سلسلة user-agent، فإن كنت ترشّح على جدار الحماية فقارن بقوائم عناوين IP التي تنشرها الشركة (OpenAI و Perplexity تنشرانها). وتشير Anthropic إلى أن حجب IP قد لا يحفظ انسحابك بشكل موثوق.
+ثم اقرأ سجلات خادمك. يمكن تزوير سلسلة user-agent، فإن كنت ترشّح على جدار الحماية فقارن بقوائم عناوين IP التي تنشرها الشركة (تنشرها OpenAI وPerplexity). وتشير Anthropic إلى أن حجب IP قد لا يحفظ انسحابك حفظًا موثوقًا.
 
-قراءات ذات صلة: [استخدام الذكاء الاصطناعي بأمان](@guide:safety)، و[ما هي الرموز (tokens)](@guide:tokens)، و[ما هو MCP](@guide:mcp)، وإعدادات خصوصية الذكاء الاصطناعي، و[هلوسات الذكاء الاصطناعي](@guide:hallucination).
+قراءات ذات صلة: [استخدام الذكاء الاصطناعي بأمان](@guide:safety)، و[ما هي التوكنات (tokens)](@guide:tokens)، و[ما هو MCP](@guide:mcp)، و[قائمة إعدادات خصوصية الذكاء الاصطناعي](@guide:ai-privacy-checklist)، و[هلوسات الذكاء الاصطناعي](@guide:hallucination).
 
 → [هل تحتاج وكيل ذكاء اصطناعي؟ شجرة قرار](@guide:agents)
 
@@ -171,7 +171,7 @@ for bot in ["GPTBot", "OAI-SearchBot", "Claude-SearchBot", "ClaudeBot", "Perplex
 
 ### ماذا لو أردت حجب كل روبوتات الذكاء الاصطناعي؟
 
-الجدول لا يشمل إلا OpenAI و Anthropic و Google و Perplexity. أضف تلك الأسماء إلى مجموعة `Disallow: /`، مع غيرها مما تجده في سجلاتك؛ فلا يمكن لـ robots.txt أن يضمن حجب كل روبوت ذكاء اصطناعي. المقابل أنك تتخلى عن الاستشهاد بك في بحث الذكاء الاصطناعي، وقد يستمر الجلب الذي يبدؤه المستخدم.
+الجدول لا يشمل إلا OpenAI وAnthropic وGoogle وPerplexity. أضف تلك الأسماء إلى مجموعة `Disallow: /`، مع غيرها مما تجده في سجلاتك؛ فلا يمكن لـ robots.txt أن يضمن حجب كل روبوت ذكاء اصطناعي. المقابل أنك تتخلى عن الاستشهاد بك في بحث الذكاء الاصطناعي، وقد يستمر الجلب الذي يبدؤه المستخدم.
 
 ### كم مرة أراجع الملف؟
 

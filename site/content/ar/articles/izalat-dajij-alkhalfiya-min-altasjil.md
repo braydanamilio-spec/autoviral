@@ -13,7 +13,7 @@ anchors: إزالة ضجيج الخلفية من الصوت|تقليل الضج�
 sources: FFmpeg filters: afftdn, arnndn, anlmdn, highpass|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity manual: Noise Reduction|https://manual.audacityteam.org/man/noise_reduction.html;;MDN: noiseSuppression constraint|https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/noiseSuppression
 related: audio-loudness, srt-subtitles, sharpen-photo, ai-meeting-notes, free-ai-video-tools, compress-video
 level: مبتدئ
-value: جدول أعراض، وتشغيل مقيس لـafftdn يوضح أهمية إعداد أرضية الضجيج، ومقياس لأرضية الضجيج بالمكتبة القياسية.
+value: جدول أعراض، وتشغيل مقيس لـ afftdn يوضح أهمية إعداد أرضية الضجيج، ومقياس لأرضية الضجيج بالمكتبة القياسية.
 format: troubleshooting
 opening: definition-contrast
 date: 2027-02-09
@@ -168,7 +168,7 @@ floor -40.1 dBFS, loudest -17.0 dBFS, gap 23.2 dB, try nf=-40
 python3 -c "from floor import *; f, l = report(*read_mono('a.wav')); print(f, l, suggest_nf(f))"
 ```
 
-يفترض أن في ملفك نصف ثانية على الأقل بلا كلام. وإن لم يكن، فإن «الأرضية» هي في الحقيقة كلام هادئ والاقتراح أعلى من اللازم. وملف فيه صمت رقمي سيبلغ عن أرضية منخفضة بشكل غير واقعي. عامل الرقم على أنه تخمين أول.
+يفترض أن في ملفك نصف ثانية على الأقل بلا كلام. وإن لم يكن، فإن «الأرضية» هي في الحقيقة كلام هادئ والاقتراح أعلى من اللازم. وملف فيه صمت رقمي سيبلغ عن أرضية أخفض بكثير مما هي عليه فعلًا. عامل الرقم على أنه تخمين أول.
 
 ## استمع كناقد
 

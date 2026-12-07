@@ -7,8 +7,9 @@ order: 7
 resource: claude-code
 related: agents, context, prompts
 seo_title: شرح Claude Code للمبتدئين: الجلسة الأولى خطوة بخطوة
-value: A verified install path, a CLAUDE.md template, and allow/deny permission rules with their precedence.
+value: مسار تثبيت متحقَّق منه، وقالب CLAUDE.md، وقواعد سماح ومنع للصلاحيات مع أسبقية كل منها.
 verified: 2026-12-02
+sources: Claude Code quickstart|https://code.claude.com/docs/en/quickstart;;How Claude remembers your project (CLAUDE.md)|https://code.claude.com/docs/en/memory;;Configure permissions|https://code.claude.com/docs/en/permissions;;Claude Code commands reference|https://code.claude.com/docs/en/commands
 format: mini-project
 opening: generic-you-situation
 ---
@@ -34,7 +35,7 @@ git switch -c claude-trial
 
 ### المرحلة 1: التثبيت والتشغيل (10 دقائق)
 
-حتى تاريخ 2026-12-02 يدرج [دليل البدء السريع](https://code.claude.com/docs/en/quickstart) مُثبِّتًا أصليًا بوصفه الخيار الموصى به لأنظمة macOS وLinux وWSL (`curl -fsSL https://claude.ai/install.sh | bash`)، إضافة إلى Homebrew وWinGet وصيغ Windows. الأوامر تتغير، فتأكد من الصفحة قبل النسخ. وانتبه إلى أن `curl | bash` ينفّذ سكربتًا بعيدًا، فاقرأه أولًا إن كانت سياسة عملك تشترط ذلك.
+حتى تاريخ 2026-12-06 يدرج [دليل البدء السريع](https://code.claude.com/docs/en/quickstart) مُثبِّتًا أصليًا بوصفه الخيار الموصى به لأنظمة macOS وLinux وWSL (`curl -fsSL https://claude.ai/install.sh | bash`)، إضافة إلى Homebrew وWinGet وصيغ Windows. الأوامر تتغير، فتأكد من الصفحة قبل النسخ. وانتبه إلى أن `curl | bash` ينفّذ سكربتًا بعيدًا، فاقرأه أولًا إن كانت سياسة عملك تشترط ذلك.
 
 ```
 claude --version
@@ -114,11 +115,11 @@ git diff
 
 ## نظرة أعمق: الذاكرة والتكلفة والحدود
 
-يعمل Claude Code داخل نافذة سياق تمتلئ في الجلسات الطويلة بمحتوى الملفات ومخرجات الأوامر، ويُحتسب الاستخدام بوحدة [التوكنات](@guide:tokens) على باقتك أو فاتورة الواجهة البرمجية. أبقِ CLAUDE.md موجزًا لأنه يُحمَّل كثيرًا؛ وتعتمد الأنظمة وراء هذه الأدوات على [التخزين المؤقت للبرومبت](@guide:caching) لإبقاء السياق المتكرر بتكلفة معقولة. وتذكر الوثائق أن كل جلسة تبدأ بنافذة سياق جديدة، فالقواعد الدائمة مكانها CLAUDE.md لا المحادثة. Claude Code [وكيل ذكاء اصطناعي](@guide:agents) متخصص في البرمجيات، ولربط الأدوات الخارجية راجع [دليل MCP](@guide:mcp). وللخلفية النظرية اقرأ مقال Anthropic [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents).
+يعمل Claude Code داخل نافذة سياق تمتلئ في الجلسات الطويلة بمحتوى الملفات ومخرجات الأوامر، ويُحتسب الاستخدام بوحدة [التوكنات](@guide:tokens) على باقتك أو فاتورة الواجهة البرمجية. أبقِ CLAUDE.md موجزًا لأنه يُحمَّل كثيرًا؛ وتعتمد الأنظمة وراء هذه الأدوات على [التخزين المؤقت للبرومبت](@guide:caching) لإبقاء السياق المتكرر بتكلفة معقولة. وتذكر الوثائق أن كل جلسة تبدأ بنافذة سياق جديدة، فالقواعد الدائمة مكانها CLAUDE.md لا المحادثة. Claude Code [وكيل ذكاء اصطناعي](@guide:agents) متخصص في البرمجيات، ولشرح كامل لملف CLAUDE.md انظر [إعداد CLAUDE.md للمشروع](@guide:claude-md-project-setup)، ولربط الأدوات الخارجية راجع [دليل MCP](@guide:mcp).
 
 **عادات الأمان:** لا تحفظ الأسرار في ملفات تستطيع الأداة قراءتها؛ استخدم متغيرات البيئة وقوائم التجاهل. واحذر المحتوى غير الموثوق مثل بلاغات المشكلات وصفحات الويب، فقد يحمل نصًا يحاول توجيه الأداة. وجرّب التجارب الخطرة في فرع منفصل.
 
-**متى لا تنطبق هذه الخطوات؟** إن كنت لا تستخدم الطرفية فـ Claude Code متوفر أيضًا في تطبيق سطح المكتب وعلى الويب وفي تكاملات IDE، وتختلف الخطوات هناك. وإن كان فريقك يفرض إعدادات مُدارة فقد تتغلب قواعد المسؤول على قواعدك. تعامل مع ناتج الأداة كما تتعامل مع عمل زميل مبتدئ سريع: مفيد وصائب غالبًا ويستحق المراجعة دائمًا.
+**متى لا ينطبق هذا:** إن كنت لا تستخدم الطرفية فـ Claude Code متوفر أيضًا في تطبيق سطح المكتب وعلى الويب وفي تكاملات IDE، وتختلف الخطوات هناك. وإن كان فريقك يفرض إعدادات مُدارة فقد تتغلب قواعد المسؤول على قواعدك. تعامل مع ناتج الأداة كما تتعامل مع عمل زميل مبتدئ سريع: مفيد وصائب غالبًا ويستحق المراجعة دائمًا.
 
 يمكنك تنزيل [البطاقة المرجعية المجانية](@res:claude-code) أدناه لتبقى الأساسيات بجوار طرفيتك.
 
@@ -130,12 +131,12 @@ git diff
 - المنع يغلب السماح، فلا تضع قواعد سماح واسعة لمجرد إسكات الطلبات.
 - أبقِ الجلسات مركّزة: `/clear` بين المهام و`/compact` للطويلة.
 
-**المصادر (روجعت في 2026-12-02)**
+**المصادر (روجعت في 2026-12-06)**
 
 - [Claude Code quickstart](https://code.claude.com/docs/en/quickstart)
 - [How Claude remembers your project (CLAUDE.md)](https://code.claude.com/docs/en/memory)
 - [Configure permissions](https://code.claude.com/docs/en/permissions)
-- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Claude Code commands reference](https://code.claude.com/docs/en/commands)
 
 ## الأسئلة الشائعة
 

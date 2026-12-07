@@ -60,7 +60,7 @@ Keep paragraph breaks, numbers, dates and text in {curly braces} unchanged in me
 If a sentence is ambiguous or a term is missing from the glossary, list it after the translation.
 ```
 
-يوصي [دليل Anthropic لكتابة البرومبت](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) بوسوم على طريقة XML لفصل التعليمات عن المدخلات، ووضع المستندات الطويلة قرب الأعلى، وشرح السبب وراء التعليمة. المزيد في [إصلاح برومبت ضعيف](@guide:prompts). وإذا كنت تستدعي نموذجًا عبر API، فضع القواعد الثابتة في system prompt.
+يوصي [دليل Anthropic لكتابة البرومبت](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) بوسوم على طريقة XML لفصل التعليمات عن المدخلات، ووضع المستندات الطويلة قرب الأعلى، وشرح السبب وراء التعليمة. المزيد في [إصلاح برومبت ضعيف](@guide:prompts). وإذا كنت تستدعي نموذجًا عبر API، فضع القواعد الثابتة في [برومبت النظام (system prompt)](@guide:system-prompts).
 
 ## الخطأ 3: افتراض أن مسرد الأداة يعمل كما تظن
 

@@ -8,9 +8,9 @@ category: workflows
 tags: مفاتيح API|أمن الذكاء الاصطناعي|Gemini API
 tagkeys: api-keys|ai-security
 flow: اختر المزوّد>اقرأ الشروط>أنشئ المفتاح>قيّده>اضبط المتغير
-glance: أين=في وحدة التحكم الرسمية فقط|اشتراك محادثة Claude=يُحاسب منفصلًا عن API|القاعدة الأولى=لا تلصق المفتاح في محادثة
+glance: أين=في وحدة التحكم الرسمية فقط|اشتراك محادثة Claude=فوترته منفصلة عن API|القاعدة الأولى=لا تلصق المفتاح في محادثة
 anchors: كيف تحصل على مفتاح Gemini API|مفتاح Gemini API|مفتاح Claude API|إنشاء مفتاح API
-sources: Gemini API: استخدام مفاتيح API|https://aistudio.google.com/docs/api-key;;Gemini API: الفوترة|https://aistudio.google.com/docs/billing;;الشروط الإضافية لـ Gemini API|https://aistudio.google.com/docs/terms;;وثائق Claude: الحصول على مفتاح API|https://platform.claude.com/docs/en/get-api-key;;وثائق Claude: المصادقة|https://platform.claude.com/docs/en/manage-claude/authentication;;وثائق Claude: مفاتيح API للمطورين|https://platform.claude.com/docs/en/manage-claude/api-keys;;مركز مساعدة Claude: الاشتراكات المدفوعة وAPI تُحاسب منفصلة|https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console;;مركز مساعدة Claude: أفضل ممارسات مفاتيح API|https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure
+sources: Gemini API: using API keys|https://aistudio.google.com/docs/api-key;;Gemini API: billing|https://aistudio.google.com/docs/billing;;Gemini API additional terms|https://aistudio.google.com/docs/terms;;Claude docs: get your API key|https://platform.claude.com/docs/en/get-api-key;;Claude docs: authentication|https://platform.claude.com/docs/en/manage-claude/authentication;;Claude docs: developer API keys|https://platform.claude.com/docs/en/manage-claude/api-keys;;Claude Help: paid plans and the API are billed separately|https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console;;Claude Help: API key best practices|https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure
 related: api-key-safety, what-is-api, ai-on-phone, gemini-beginner-guide, rate-limit-429
 level: مبتدئ
 value: خطوات إنشاء المفتاح لدى المزوّدَين جنبًا إلى جنب، مع القرارات التي تُتخذ قبل إنشائه وبعده مباشرة.
@@ -22,7 +22,7 @@ verified: 2026-12-05
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-إليك طريقة الحصول على مفتاح Gemini API: **سجّل الدخول إلى Google AI Studio، وافتح [صفحة API keys](https://aistudio.google.com/apikey)، وأنشئ مفتاحًا، وقيّده، واحفظه خارج الكود**. أما Claude فسجّل الدخول إلى Claude Console، وافتح صفحة API keys، واختر Create key، وحدّد مدة صلاحيته ونطاقه، وانسخه فورًا لأنه يُعرض مرة واحدة فقط. الأقسام التالية تشرح ما عليك تقريره في الطريق، حتى لا يفاجئك المفتاح لاحقًا.
+إليك طريقة الحصول على مفتاح Gemini API: **سجّل الدخول إلى Google AI Studio، وافتح [صفحة مفاتيح API](https://aistudio.google.com/apikey)، وأنشئ مفتاحًا، وقيّده، واحفظه خارج الكود**. أما Claude فسجّل الدخول إلى Claude Console، وافتح صفحة المفاتيح، واختر Create key، وحدّد مدة صلاحيته ونطاقه، وانسخه فورًا لأنه يُعرض مرة واحدة فقط. الأقسام التالية تشرح ما عليك تقريره في الطريق، حتى لا يفاجئك المفتاح لاحقًا.
 
 أسماء الأزرار والشاشات تتغير. وإذا اختلفت هذه الصفحة عن صفحة المزوّد، فاتبع المزوّد.
 
@@ -34,32 +34,32 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 | --- | --- | --- |
 | أين تُنشأ المفاتيح | Google AI Studio | Claude Console |
 | المتغير الذي تقرؤه الأدوات | `GEMINI_API_KEY` أو `GOOGLE_API_KEY` | `ANTHROPIC_API_KEY` |
-| الفوترة | توجد طبقة مجانية؛ والمدفوعة تحتاج فوترة | منفصلة عن اشتراكات محادثة Claude |
+| الفوترة | توجد خطة مجانية؛ والمدفوعة تحتاج فوترة | منفصلة عن اشتراكات محادثة Claude |
 | تقييد المفتاح | قصره على Gemini API، وحسب المصدر | مدة الصلاحية ونطاق الـ workspace |
 
 ## تحقق من هذا قبل أن تنقر
 
 - **العمر والشروط.** تشترط [شروط Gemini API](https://aistudio.google.com/docs/terms) من Google أن يكون المستخدم في الثامنة عشرة أو أكبر. اقرأ الشروط الحالية لأي مزوّد تختاره.
-- **ما يحدث لما تكتبه.** في خدمات Gemini غير المدفوعة تقول Google إنها تستخدم المدخلات والردود لتحسين منتجاتها، وقد يقرؤها مراجعون بشريون، ولا ينبغي أن ترسل معلومات حساسة أو سرية أو شخصية. الخدمات المدفوعة تُعامل بشكل مختلف، وللشروط قواعدها الخاصة بمستخدمي المنطقة الاقتصادية الأوروبية وسويسرا والمملكة المتحدة. وتقول الشروط أيضًا إنه لا يجوز استخدام غير الخدمات المدفوعة عند إتاحة تطبيق أو عميل API لمستخدمين هناك.
-- **من يدفع.** يقول [مركز مساعدة Claude](https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console) إن استخدام API يُحاسب منفصلًا عن اشتراكات المحادثة المدفوعة. قد تتضمن بعض الخطط رصيدًا لـ API، فراجع ما تقوله خطتك.
+- **ما يحدث لما تكتبه.** في خدمات Gemini غير المدفوعة تقول Google إنها تستخدم المدخلات والردود لتحسين منتجاتها، وقد يقرؤها مراجعون بشريون، ولا ينبغي أن ترسل معلومات حساسة أو سرية أو شخصية. تُعامل الخدمات المدفوعة معاملة مختلفة، وللشروط قواعدها الخاصة بمستخدمي المنطقة الاقتصادية الأوروبية وسويسرا والمملكة المتحدة. وتقول الشروط أيضًا إنه لا يجوز استخدام غير الخدمات المدفوعة عند إتاحة تطبيق أو عميل API لمستخدمين هناك.
+- **من يدفع.** يقول [مركز مساعدة Claude](https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console) إن فوترة استخدام API منفصلة عن اشتراكات المحادثة المدفوعة. قد تتضمن بعض الخطط رصيدًا لـ API، فراجع ما تقوله خطتك.
 - **حساب من.** قد يمنع حساب العمل أو المدرسة إنشاء المفاتيح، أو يشترط موافقة. اسأل أولًا بدل استخدام مفتاح شخصي لبيانات العمل.
 
 ## الحصول على مفتاح Gemini API
 
 1. اذهب إلى Google AI Studio بكتابة العنوان أو من إشارة مرجعية، وسجّل الدخول.
-2. افتح صفحة API keys. وفق [دليل المفاتيح الرسمي](https://aistudio.google.com/docs/api-key) تُنشأ المفاتيح هناك. وإذا كان لديك مشروع في Google Cloud، فقد تحتاج إلى استيراده إلى AI Studio أولًا.
+2. افتح صفحة مفاتيح API. وفق [دليل المفاتيح الرسمي](https://aistudio.google.com/docs/api-key) تُنشأ المفاتيح هناك. وإذا كان لديك مشروع في Google Cloud، فقد تحتاج إلى استيراده إلى AI Studio أولًا.
 3. أنشئ مفتاحًا واختر المشروع أو أكّده. سمّه باسم يوضح غرضه، إن سمحت الشاشة.
 4. انسخ المفتاح إلى مدير كلمات مرور أو مدير أسرار. لا تتركه في تطبيق ملاحظات أو مسودة بريد أو محادثة مع نفسك.
 5. تحقق من قيوده.
 
-يقول دليل Google إن المفاتيح الجديدة المنشأة في AI Studio هي "auth keys"، وهي مرتبطة بحساب خدمة ومقصورة على Gemini API افتراضيًا. ويقول أيضًا إن المفاتيح القديمة الطراز غير المقيدة تُرفض. إذا أعدت استخدام مفتاح قديم وفشلت الاستدعاءات، فانظر في هذا قبل أي شيء آخر. وللمفتاح غير المقيد يبيّن الدليل كيف تقصره على Gemini API وحده. ويمكنك أيضًا تحديد عناوين IP أو التطبيقات التي يحق لها استخدام المفتاح، من صفحة credentials في Google Cloud.
+يقول دليل Google إن المفاتيح الجديدة المنشأة في AI Studio هي «auth keys»، وهي مرتبطة بحساب خدمة ومقصورة على Gemini API افتراضيًا. ويقول أيضًا إن المفاتيح القديمة الطراز غير المقيدة تُرفض. إذا أعدت استخدام مفتاح قديم وفشلت الاستدعاءات، فانظر في هذا قبل أي شيء آخر. وللمفتاح غير المقيد يبيّن الدليل كيف تقصره على Gemini API وحده. ويمكنك أيضًا تحديد عناوين IP أو التطبيقات التي يحق لها استخدام المفتاح، من صفحة credentials في Google Cloud.
 
-أما التكلفة، فتقول [صفحة الفوترة](https://aistudio.google.com/docs/billing) إن الحسابات الجديدة تبدأ بطبقة مجانية فيها نماذج وحدود معينة. الانتقال إلى الطبقة المدفوعة يعني ربط حساب فوترة، وكانت الصفحة وقت الفحص تذكر دفعة مسبقة حدها الأدنى 5 دولارات أمريكية أو ما يعادلها. وتشرح أيضًا سقوف الإنفاق، وتقول إن الرسوم قد تتجاوز سقف المشروع لأن بيانات الفوترة تتأخر. السقف مكبح متأخر الاستجابة، لا جدار.
+أما التكلفة، فتقول [صفحة الفوترة](https://aistudio.google.com/docs/billing) إن الحسابات الجديدة تبدأ بخطة مجانية فيها نماذج وحدود معينة. الانتقال إلى الخطة المدفوعة يعني ربط حساب فوترة، وكانت الصفحة وقت الفحص تذكر دفعة مسبقة حدها الأدنى 5 دولارات أمريكية أو ما يعادلها. وتشرح أيضًا سقوف الإنفاق، وتقول إن الرسوم قد تتجاوز سقف المشروع لأن بيانات الفوترة تتأخر. السقف مكبح متأخر الاستجابة، لا جدار.
 
 ## الحصول على مفتاح Claude API
 
 1. سجّل الدخول إلى [Claude Console](https://platform.claude.com/)، أو أنشئ حسابًا هناك.
-2. افتح صفحة API keys.
+2. افتح صفحة المفاتيح.
 3. اختر **Create key**. تشير [الخطوات الرسمية](https://platform.claude.com/docs/en/get-api-key) إلى أن النافذة قد تعرض أولًا طرقًا أخرى للاتصال.
 4. سمِّ المفتاح، ثم اختر مدة بقائه، ومن يتصرف باسمه، وأي workspace يغطيه.
 5. انسخه فورًا. تعرض Console المفتاح كاملًا مرة واحدة فقط. وإذا ضاع، فأنشئ آخر.
@@ -100,10 +100,10 @@ test -n "$GEMINI_API_KEY" && echo "set" || echo "missing"
 | خطأ مصادقة | متغير فارغ، اسم خاطئ، مسافة زائدة، مفتاح منتهٍ أو معطّل |
 | خطأ صلاحيات | الدور أو الـ workspace أو قيود المفتاح |
 | خطأ يذكر ترويسة workspace | مفتاح Claude نطاقه المؤسسة كلها |
-| طلبات كثيرة جدًا | حد المعدل أو الحصة في طبقتك |
+| طلبات كثيرة جدًا | حد معدل الطلبات أو الحصة في خطتك |
 | رسالة فوترة أو رصيد | إعداد الفوترة لذلك المشروع أو الحساب |
 
-عند تكرار رد "طلبات كثيرة جدًا" راجع [حدود المعدل 429 وbackoff](@guide:rate-limit-429). وحين تطلب المساعدة أرسل نوع الخطأ ومعرّف الطلب، ولا ترسل المفتاح أبدًا.
+عند تكرار رد «طلبات كثيرة جدًا» راجع [حد معدل الطلبات 429 والتراجع الأسي](@guide:rate-limit-429). وحين تطلب المساعدة أرسل نوع الخطأ ومعرّف الطلب، ولا ترسل المفتاح أبدًا.
 
 ## نظرة أعمق
 
@@ -111,7 +111,7 @@ test -n "$GEMINI_API_KEY" && echo "set" || echo "missing"
 
 **أدوات الطرف الثالث.** لصق مفتاح في موقع أو تطبيق لغيرك يمنحه القدرة على الإنفاق من حسابك. تنصح Anthropic بفعل ذلك فقط إن كنت تثق بالمطور. وعروض المفاتيح المجانية أو الرخيصة من غرباء سبب للانصراف.
 
-**لا تشحن مفتاحًا داخل تطبيق.** يقول دليل Google ألا تكتب المفاتيح ثابتة داخل تطبيقات الويب أو الجوال. ضع خادمك الخاص بين التطبيق والمزوّد.
+**لا تشحن مفتاحًا داخل تطبيق.** يقول دليل Google ألا تكتب المفاتيح ثابتة داخل تطبيقات الويب أو الهاتف. ضع خادمك الخاص بين التطبيق والمزوّد.
 
 **قدّر قبل أن تكرر.** السكربت الذي يعيد المحاولة أو يعمل بجدول قد يستهلك أكثر بكثير من اختبار واحد. تعلّم [كيف تُحسب التوكنات](@guide:tokens) ولماذا [تتضخم تكلفة الوكلاء](@guide:agent-cost). واضبط أي حد إنفاق يتيحه حسابك قبل ترك أي شيء دون مراقبة.
 
@@ -121,11 +121,11 @@ test -n "$GEMINI_API_KEY" && echo "set" || echo "missing"
 
 ### هل مفتاح Gemini API مجاني؟
 
-تصف Google طبقة مجانية بنماذج وحدود معدل محدودة. قد تتغير الحدود وشروط الأهلية، فاقرأ صفحة الفوترة لحسابك قبل الاعتماد عليها.
+تصف Google خطة مجانية بنماذج محدودة وحدود معدل طلبات محدودة. قد تتغير الحدود وشروط الأهلية، فاقرأ صفحة الفوترة لحسابك قبل الاعتماد عليها.
 
 ### هل يشمل اشتراك محادثة Claude المدفوع مفتاح API؟
 
-تُحاسب API منفصلة عن اشتراكات المحادثة المدفوعة. تُنشئ المفاتيح في Claude Console. وتحقق هل تتضمن خطتك رصيدًا لـ API.
+فوترة API منفصلة عن اشتراكات المحادثة المدفوعة. تُنشئ المفاتيح في Claude Console. وتحقق هل تتضمن خطتك رصيدًا لـ API.
 
 ### أغلقت النافذة دون نسخ مفتاح Claude. هل أستطيع رؤيته مجددًا؟
 
