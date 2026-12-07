@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T05:29:49Z",
+ "updated": "2026-12-07T05:30:01Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1928,6 +1928,33 @@
     "alert": false
    },
    "updated": "2026-12-07T05:23:19Z"
+  },
+  {
+   "id": "caching.ja",
+   "slug": "caching",
+   "lang": "ja",
+   "kind": "long",
+   "title": "プロンプトキャッシュ：同じプロンプトを安くする（Anthropic・OpenAI・Gemini）",
+   "stage": "draft_silent",
+   "script_sha": "7ad6b71aa612a85a",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 47756706916,
+    "since": "2026-12-07T05:30:01Z",
+    "sig": "a9cdd9d7e64681f2",
+    "sig_parts": {
+     "script": "7ad6b71aa612a85a",
+     "render": "3894b669985ebfcc",
+     "qc": "40aa2453bc81a186",
+     "visual": "2d88cc95e8ea283a"
+    },
+    "script_sha": "7ad6b71aa612a85a",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-07T05:30:01Z"
   }
  ]
 }
