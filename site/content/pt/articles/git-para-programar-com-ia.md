@@ -4,7 +4,7 @@ title: Git para programar com IA: salvar e desfazer com segurança
 description: Git básico para ferramentas de código com IA: faça um commit antes de o agente agir e desfaça edições, arquivos ou commits com o comando certo.
 order: 220
 category: workflows
-tags: Git|Programação|desfazer mudanças
+tags: Git|programação|desfazer mudanças
 tagkeys: git|coding
 flow: Ponto de restauração>Deixar a ferramenta trabalhar>Ler o diff>Manter ou desfazer>Verificar
 glance: Antes da ferramenta=commit em uma branch|Arquivos novos=o restore os deixa|Nunca cobertos=arquivos ignorados
@@ -200,7 +200,7 @@ Repare na última linha. O script alterou o `.env` e nenhum passo trouxe o valor
 
 Para esses casos, a defesa vem antes. Limite o que a ferramenta pode executar e mantenha as credenciais reais longe dela. Textos que a ferramenta lê também podem tentar conduzi-la, como explica a página sobre [prompt injection](@guide:prompt-injection). Os hábitos gerais estão em [como usar IA com segurança](@guide:safety).
 
-## Para aprofundar: checkpoints embutidos e regras do projeto
+## Para se aprofundar: checkpoints embutidos e regras do projeto
 
 Algumas ferramentas mantêm os próprios pontos de restauração. A [página de checkpointing](https://code.claude.com/docs/en/checkpointing) do Claude Code diz que o `/rewind` restaura arquivos editados pelas ferramentas de edição de arquivos. Um arquivo alterado apenas por comandos de shell não é rastreado, e a página afirma que os checkpoints não substituem o controle de versão. Outras ferramentas são diferentes, então leia a documentação antes de confiar em um botão de desfazer.
 

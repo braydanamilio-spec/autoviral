@@ -28,9 +28,9 @@ execuções por mês x passos por execução = unidades cobráveis
 
 A conta é trivial. A pergunta entre parênteses não é, e ela decide boa parte do debate **n8n vs Zapier vs Make**. Os três conectam aplicativos com um editor visual, mas cada um conta o uso numa unidade diferente, então só a página de preços não diz qual sai mais barato para o seu caso.
 
-Esta é uma comparação frente a frente. Começa pelos critérios, dá um veredito por critério e termina com regras do tipo "escolha este se". Para ser justa, usamos uma tarefa de referência que contém os blocos de quase toda automação: chega uma resposta de formulário, uma linha é adicionada a uma planilha, um modelo de IA resume a mensagem em duas frases e a rotula como vendas, suporte ou outro (`sales`, `support`, `other`), e o resumo é publicado no chat da equipe. Descrevemos como cada ferramenta foi desenhada para lidar com isso, com base na documentação dos fabricantes, não num benchmark que tenhamos rodado. Telas, limites e preços mudam com frequência, então confirme os detalhes no site de cada fornecedor.
+Esta é uma comparação frente a frente. Começa pelos critérios, dá um veredito por critério e termina com regras do tipo “escolha este se”. Para ser justa, usamos uma tarefa de referência que contém os blocos de quase toda automação: chega uma resposta de formulário, uma linha é adicionada a uma planilha, um modelo de IA resume a mensagem em duas frases e a rotula como vendas, suporte ou outro (`sales`, `support`, `other`), e o resumo é publicado no chat da equipe. Descrevemos como cada ferramenta foi desenhada para lidar com isso, com base na documentação dos fabricantes, não num benchmark que tenhamos rodado. Telas, limites e preços mudam com frequência, então confirme os detalhes no site de cada fornecedor.
 
-## Os critérios de relance
+## Os critérios num relance
 
 | Critério | Zapier | Make | n8n |
 | --- | --- | --- | --- |
@@ -39,11 +39,11 @@ Esta é uma comparação frente a frente. Começa pelos critérios, dá um vered
 | Onde roda | Hospedado pelo Zapier | Hospedado pelo Make | n8n Cloud ou auto-hospedado |
 | Estilo do editor | Guiado, lista passo a passo | Tela visual com círculos conectados | Tela de nós com nós de código e HTTP |
 | Conforto técnico necessário | Menor | Médio | Maior |
-| Manutenção | Fornecedor | Fornecedor | Fornecedor na Cloud, você se auto-hospedar |
+| Manutenção | Fornecedor | Fornecedor | Fornecedor na Cloud; você, se auto-hospedar |
 
 Quanto às definições, o glossário do Zapier descreve um [Zap como um fluxo automatizado](https://help.zapier.com/hc/en-us/articles/8496181725453) e a tarefa como sua unidade de uso, observando que a maioria das ações consome uma tarefa cada. A ajuda do Make explica que uma [operação](https://help.make.com/operations) é uma execução de módulo que processa ou verifica dados. O [FAQ da licença](https://docs.n8n.io/n8n-community-license/community-license/license-faq) do n8n trata da edição Community auto-hospedada, que está sob a Sustainable Use License em vez de uma licença open source padrão, e a página sobre [como escolher a forma de usar o n8n](https://docs.n8n.io/choose-how-to-use-n8n) compara Cloud e auto-hospedagem.
 
-Se as peças de uma automação são novidade para você, nosso guia sobre [fluxo de trabalho com IA grátis](@guide:free-workflow) e o tutorial de n8n para iniciantes explicam com calma.
+Se as peças de uma automação são novidade para você, nosso guia sobre [workflow com IA grátis](@guide:free-workflow) e o tutorial de n8n para iniciantes explicam com calma.
 
 ## Veredito, critério por critério
 
@@ -57,7 +57,7 @@ Se as peças de uma automação são novidade para você, nosso guia sobre [flux
 
 ### Flexibilidade para exigências incomuns
 
-**n8n.** Ele permite inserir um nó de código, chamar qualquer serviço web com um nó de requisição HTTP e encadear passos de IA. Seus recursos voltados a IA servem para fluxos do tipo agente, que combinam bem com as ideias do nosso [guia de agentes de IA](@guide:agents). O Make tem ferramentas de dados nativas fortes para iterar sobre listas e transformar texto. O Zapier tem o catálogo muito grande de conexões com apps, mas menos controles de baixo nível.
+**n8n.** Ele permite inserir um nó de código, chamar qualquer serviço web com um nó de requisição HTTP e encadear passos de IA. Seus recursos voltados a IA servem para fluxos do tipo agente, que combinam bem com as ideias do nosso [guia de agentes de IA](@guide:agents). O Make tem ferramentas de dados nativas fortes para iterar sobre listas e transformar texto. O Zapier tem um catálogo muito grande de conexões com apps, mas menos controles de baixo nível.
 
 ### Modelo de custo
 
@@ -65,7 +65,7 @@ Se as peças de uma automação são novidade para você, nosso guia sobre [flux
 
 ### Manutenção e controle dos dados
 
-**Ferramentas hospedadas vencem em esforço, o n8n auto-hospedado vence em controle.** Com Zapier, Make ou n8n Cloud, outra pessoa mantém os servidores no ar. No n8n auto-hospedado, você cuida de instalação, atualizações, backups, segurança e disponibilidade. Software "gratuito" não é livre de esforço. Para informações sensíveis, leia as páginas de segurança e dados de cada fornecedor e veja nosso guia sobre [como usar IA com segurança](@guide:safety).
+**Ferramentas hospedadas vencem em esforço, o n8n auto-hospedado vence em controle.** Com Zapier, Make ou n8n Cloud, outra pessoa mantém os servidores no ar. No n8n auto-hospedado, você cuida de instalação, atualizações, backups, segurança e disponibilidade. Software “gratuito” não é livre de esforço. Para informações sensíveis, leia as páginas de segurança e dados de cada fornecedor e veja nosso guia sobre [como usar IA com segurança](@guide:safety).
 
 ## Para se aprofundar: conte antes de comparar preços
 
@@ -79,7 +79,7 @@ Páginas de preços são difíceis de comparar porque as unidades são diferente
 
 Se o fluxo mais tarde percorrer uma lista de 20 itens, as contagens do Make e do Zapier se multiplicam por cerca de 20 nos passos em loop. Essa única decisão de desenho costuma importar mais que a marca da ferramenta.
 
-**Um trecho para o passo de IA de qualquer um deles.** Rótulos de IA são bagunçados: "Sales.", "sales", "Sales team". Normalize antes de rotear. No n8n, um nó Code definido como "Run Once for All Items" faz isso (Zapier e Make têm passos de formatação de texto para a mesma tarefa):
+**Um trecho para o passo de IA de qualquer um deles.** Rótulos de IA são bagunçados: “Sales.”, “sales”, “Sales team”. Normalize antes de rotear. No n8n, um nó Code definido como “Run Once for All Items” faz isso (Zapier e Make têm passos de formatação de texto para a mesma tarefa):
 
 ```javascript
 // Nó Code do n8n, modo: Run Once for All Items
@@ -94,7 +94,7 @@ return $input.all().map((item) => {
 
 **Modos de falha nos três:** webhooks que falham em silêncio, logins de apps expirados, um passo de IA que devolve um texto que o passo seguinte não consegue interpretar e nenhum alerta quando uma execução falha. Sempre adicione uma notificação de erro.
 
-**Quando este conselho NÃO se aplica.** Equipes grandes com necessidades de governança, auditoria ou conformidade devem avaliar a documentação de segurança e os planos corporativos de cada fornecedor, não uma comparação de três passos. O mesmo vale para pipelines de alto volume, em que um pequeno script próprio com uma fila pode ser mais barato e fácil de testar que qualquer ferramenta visual. E se um fluxo roda duas vezes por semana, uma rotina manual pode vencer os três, porque o tempo de construção pode superar o tempo economizado.
+**Quando isto não se aplica:** Equipes grandes com necessidades de governança, auditoria ou conformidade devem avaliar a documentação de segurança e os planos corporativos de cada fornecedor, não uma comparação de três passos. O mesmo vale para pipelines de alto volume, em que um pequeno script próprio com uma fila pode ser mais barato e fácil de testar que qualquer ferramenta visual. E se um fluxo roda duas vezes por semana, uma rotina manual pode vencer os três, porque o tempo de construção pode superar o tempo economizado.
 
 ## Escolha este se
 
@@ -106,7 +106,7 @@ Pergunte quem vai manter, quão complexa é a lógica, com que frequência vai r
 
 **Escolha o n8n se** você precisa de código, chamadas HTTP personalizadas ou fluxos de IA em estilo agente, ou seus dados precisam ficar nos seus próprios servidores, e você aceita assumir atualizações, backups e segurança (ou pagar pela Cloud).
 
-**Se duas ferramentas empatarem,** monte seu fluxo real de três passos nas opções gratuitas das duas e fique com a que você entendeu mais rápido. A qualidade do prompt dentro da automação importa tanto quanto a plataforma, então veja o guia de engenharia de prompt e o nosso panorama das [melhores ferramentas de IA grátis](@guide:best-free-ai-tools).
+**Se duas ferramentas empatarem,** monte seu fluxo real de três passos nas opções gratuitas das duas e fique com a que você entendeu mais rápido. A qualidade do prompt dentro da automação importa tanto quanto a plataforma, então veja o guia de engenharia de prompts e o nosso panorama das [melhores ferramentas de IA grátis](@guide:best-free-ai-tools).
 
 ## Planeje antes de construir
 

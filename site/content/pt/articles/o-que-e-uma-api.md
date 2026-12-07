@@ -22,7 +22,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Por que uma ferramenta pede para você colar uma "chave de API" se você já tem uma conta de chat que funciona? Porque são duas portas diferentes. Uma **API** (interface de programação de aplicações) é a porta para o software: um conjunto de regras que permite que um programa peça algo a outro programa e receba uma resposta previsível. A janela de chat é a porta para as pessoas. A chave diz ao serviço qual conta está batendo na porta do software.
+Por que uma ferramenta pede para você colar uma “chave de API” se você já tem uma conta de chat que funciona? Porque são duas portas diferentes. Uma **API** (interface de programação de aplicativos) é a porta para o software: um conjunto de regras que permite que um programa peça algo a outro programa e receba uma resposta previsível. A janela de chat é a porta para as pessoas. A chave diz ao serviço qual conta está batendo na porta do software.
 
 Na prática, usar uma API de IA significa que o seu programa envia uma **requisição** pela web, o serviço confere a chave, faz o trabalho e devolve uma **resposta** com um código de status e dados. O restante deste guia desmonta essa frase.
 
@@ -30,9 +30,9 @@ Na prática, usar uma API de IA significa que o seu programa envia uma **requisi
 
 O [glossário da MDN](https://developer.mozilla.org/en-US/docs/Glossary/API) descreve uma API como recursos e regras dentro de um programa que permitem que outro software interaja com ele, em vez de uma pessoa usando a tela. Ele também a chama de um contrato simples.
 
-"Contrato" é a palavra útil. O provedor declara o que você pode pedir, em que formato e o que volta. Você não precisa saber como o trabalho é feito por dentro. Enquanto os dois lados cumprirem o contrato, o provedor pode mudar o funcionamento interno e o seu programa continua funcionando.
+“Contrato” é a palavra útil. O provedor declara o que você pode pedir, em que formato e o que volta. Você não precisa saber como o trabalho é feito por dentro. Enquanto os dois lados cumprirem o contrato, o provedor pode mudar o funcionamento interno e o seu programa continua funcionando.
 
-O termo é mais amplo do que serviços web. Um navegador oferece APIs para a câmera ou para a sua localização. Quando as ferramentas de IA dizem "API", geralmente querem dizer uma **API web**: o contrato é usado enviando mensagens por HTTP, o mesmo protocolo que o seu navegador usa para carregar páginas.
+O termo é mais amplo do que serviços web. Um navegador oferece APIs para a câmera ou para a sua localização. Quando as ferramentas de IA dizem “API”, geralmente querem dizer uma **API web**: o contrato é usado enviando mensagens por HTTP, o mesmo protocolo que o seu navegador usa para carregar páginas.
 
 ## Aplicativo de chat ou API?
 
@@ -48,7 +48,7 @@ Não presuma que uma assinatura de chat cobre o uso da API. No caso do Claude, o
 
 ## O que há dentro de uma requisição
 
-A [visão geral do HTTP da MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview) lista as partes. Em termos do dia a dia:
+A [visão geral do HTTP da MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview) lista as partes. No dia a dia:
 
 - **Método:** o tipo de ação. `GET` normalmente lê algo; `POST` envia dados para serem processados.
 - **Endereço (URL):** qual serviço e qual função. O endereço de cada função costuma ser chamado de endpoint.
@@ -77,7 +77,7 @@ Um 200 significa que a troca funcionou. Não significa que a resposta de uma IA 
 
 ## Teste offline (executável)
 
-Este script precisa de Python 3.9 ou mais recente, sem rede e sem chave real. Ele monta um objeto de requisição de verdade, mas nunca o envia. Uma função chamada `fake_server` faz o outro lado e "resume" devolvendo a primeira frase. Não há IA envolvida: a ideia é enxergar o contrato.
+Este script precisa de Python 3.9 ou mais recente, sem rede e sem chave real. Ele monta um objeto de requisição de verdade, mas nunca o envia. Uma função chamada `fake_server` faz o outro lado e “resume” devolvendo a primeira frase. Não há IA envolvida: a ideia é enxergar o contrato.
 
 ```python
 import json
@@ -199,4 +199,4 @@ Melhor não. Dê a cada pessoa ou ferramenta a própria chave quando o provedor 
 
 ### Por que minha requisição funcionou ontem e falha hoje?
 
-Leia primeiro o código de status e a mensagem de erro. Lugares comuns para olhar: uma chave expirada ou revogada, um limite de taxa ou de gasto, um endereço ou nome de modelo que mudou e um problema do lado do provedor.
+Leia primeiro o código de status e a mensagem de erro. Lugares comuns para olhar: uma chave expirada ou revogada, um limite de requisições ou de gasto, um endereço ou nome de modelo que mudou e um problema do lado do provedor.

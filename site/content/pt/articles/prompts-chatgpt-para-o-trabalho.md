@@ -25,7 +25,7 @@ Por que você digita quase o mesmo pedido toda segunda-feira, se só mudam as an
 
 ## Como ler o catálogo
 
-Todo modelo segue cinco espaços: situação, tarefa, contexto, restrições e formato de saída. Os colchetes são as suas lacunas. Os guias dos fornecedores, da [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) e da [Google](https://aistudio.google.com/docs/prompting-strategies), dão o mesmo conselho básico: seja claro e específico, dê contexto, diga o formato que quer e itere. O modelo já traz isso embutido. Para o ofício de forma mais ampla, veja o guia de engenharia de prompts e o [artigo de prompts para iniciantes](@guide:prompts).
+Todo modelo segue cinco espaços: situação, tarefa, contexto, restrições e formato de saída. Os colchetes são as suas lacunas. Os guias dos fornecedores, da [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) e do [Google](https://aistudio.google.com/docs/prompting-strategies), dão o mesmo conselho básico: seja claro e específico, dê contexto, diga o formato que quer e itere. O modelo já traz isso embutido. Para uma visão mais ampla da prática, veja o guia de engenharia de prompts e o [artigo de prompts para iniciantes](@guide:prompts).
 
 A estrutura genérica da qual os oito abaixo são derivados:
 
@@ -52,7 +52,7 @@ Use apenas fatos que aparecem nas minhas anotações; se algo estiver confuso, l
 Anotações: [cole]
 ```
 
-**Variação:** acrescente "Coloque primeiro a única decisão que preciso do leitor." A última restrição da versão base é a mais importante, porque reduz palpites para preencher lacunas.
+**Variação:** acrescente “Coloque primeiro a única decisão que preciso do leitor.” A última restrição da versão base é a mais importante, porque reduz palpites para preencher lacunas.
 
 ### 2. E-mail educado, mas firme
 **Use quando:** a mensagem é delicada e o tom importa.
@@ -64,7 +64,7 @@ Dê duas versões: uma curta e uma com uma breve explicação.
 Rascunho: [cole]
 ```
 
-**Variação:** troque o tom por "neutro, sem pedir desculpas" quando estiver recusando algo.
+**Variação:** troque o tom por “neutro, sem pedir desculpas” quando estiver recusando algo.
 
 ### 3. Reescrever para outro público
 **Use quando:** os mesmos fatos precisam chegar a um novo contratado, um cliente ou um gestor.
@@ -75,7 +75,7 @@ Evite jargão, defina qualquer termo que precise manter e fique abaixo de [taman
 Texto: [cole]
 ```
 
-**Variação:** peça "três frases e depois uma versão mais longa" para poder escolher a profundidade.
+**Variação:** peça “três frases e depois uma versão mais longa” para poder escolher a profundidade.
 
 ### 4. Revisão de rascunho
 **Use quando:** você quer um editor, não uma reescrita.
@@ -86,7 +86,7 @@ Dê suas cinco principais sugestões, ordenadas por impacto, e depois uma versã
 Rascunho: [cole]
 ```
 
-**Variação:** diga a única coisa a ignorar, como "não mude os títulos".
+**Variação:** diga a única coisa a ignorar, como “não mude os títulos”.
 
 ## Reuniões, documentos e decisões
 
@@ -111,7 +111,7 @@ Cite o texto exato só quando for crítico, e marque como citação.
 Documento: [cole]
 ```
 
-**Variação:** acrescente "liste as três perguntas que este documento não responde".
+**Variação:** acrescente “liste as três perguntas que este documento não responde”.
 
 ### 7. Comparar opções
 **Use quando:** você precisa escolher entre ferramentas, fornecedores ou planos.
@@ -134,13 +134,13 @@ Restrições: [orçamento, tempo, ferramentas que já tenho].
 Agrupe em ganhos rápidos e apostas maiores, uma linha cada.
 ```
 
-**Variação:** peça "três ideias que sejam o oposto da óbvia".
+**Variação:** peça “três ideias que sejam o oposto da óbvia”.
 
 ## Pedido vago contra pedido com modelo
 
 | | Pedido vago | Pedido com modelo |
 | --- | --- | --- |
-| Prompt | "Resuma isto" | Público, tamanho, formato, regra de não inventar |
+| Prompt | “Resuma isto” | Público, tamanho, formato, regra de não inventar |
 | Resultado | Parágrafo genérico | Saída estruturada que você reutiliza |
 | Tempo de edição | Muitas vezes longo | Geralmente menor, embora ainda necessário |
 | Detalhes inventados | Mais prováveis | Menos prováveis, se você acrescentar uma restrição |
@@ -155,7 +155,7 @@ Siga estes passos uma vez e você terá um catálogo pessoal.
 2. **Escreva o esqueleto** com os cinco espaços.
 3. **Teste com material real,** depois de remover detalhes sensíveis.
 4. **Edite o modelo, não a saída.** Se o tom estiver errado, acrescente uma linha de tom ao modelo.
-5. **Salve** com uma data e um registro de mudanças de uma linha, como "2026-12-26: adicionada a regra NÃO INFORMADO".
+5. **Salve** com uma data e um registro de mudanças de uma linha, como “2026-12-26: adicionada a regra NÃO INFORMADO”.
 
 Confira os fatos você mesmo, pois modelos podem afirmar coisas erradas com segurança (veja o [guia de alucinação](@guide:hallucination)). Não cole material confidencial ou pessoal sem aprovação do seu trabalho, e confira as configurações de privacidade da sua conta, como explicado em [como usar IA com segurança](@guide:safety). Colagens muito longas podem passar do que um modelo processa bem; o [guia da janela de contexto](@guide:context) explica por quê. Para encadear modelos em uma automação, experimente o n8n para iniciantes, e escolha ferramentas grátis em [melhores ferramentas de IA grátis](@guide:best-free-ai-tools).
 
@@ -185,9 +185,9 @@ A regra 3 importa quando você cola um texto escrito por outra pessoa. Instruç�
 | Preferências estáveis (tom, leitor, termos a evitar) | Instruções personalizadas ou um projeto, se sua ferramenta tiver | Aplicam-se sozinhas; os nomes dos recursos mudam |
 | A mesma tarefa para muitos itens | Um script ou uma automação | Consistência, e o custo de cada execução fica visível |
 
-Modos de falha para vigiar: **desvio do modelo** (você edita no chat e nunca salva), **restrições longas demais** (vinte regras competem; mantenha as cinco que importam), **fatos desatualizados** (ponha os fatos no material, não no modelo) e **mudanças de modelo de IA** (rode de novo dois exemplos reais após qualquer troca).
+Falhas para vigiar: **desvio do modelo** (você edita no chat e nunca salva), **restrições longas demais** (vinte regras competem; mantenha as cinco que importam), **fatos desatualizados** (ponha os fatos no material, não no modelo) e **mudanças de modelo de IA** (rode de novo dois exemplos reais após qualquer troca).
 
-**Quando isso NÃO se aplica.** Para pedidos realmente avulsos, um modelo é peso extra, então escreva uma frase clara. Modelos também não consertam informação faltando: anotações ralas geram saída rala, por melhor que você estruture o pedido.
+**Quando isto não se aplica:** Para pedidos realmente avulsos, um modelo é peso extra, então escreva uma frase clara. Modelos também não consertam informação faltando: anotações ralas geram saída rala, por melhor que você estruture o pedido.
 
 ## Pegue o pacote inicial
 
@@ -197,7 +197,7 @@ Abra o [material de prompts](@res:prompts) gratuito, copie os esqueletos que cab
 
 - Um modelo transforma uma página em branco em uma tarefa de preencher lacunas.
 - Cinco espaços cobrem a maioria dos prompts: situação, tarefa, contexto, restrições e formato.
-- Acrescente uma regra explícita de "não invente" sempre que a precisão importar.
+- Acrescente uma regra explícita de “não invente” sempre que a precisão importar.
 - Conserte o modelo, não cada saída, para as melhorias permanecerem.
 - Confira os fatos e proteja dados privados antes de enviar ou compartilhar qualquer coisa.
 

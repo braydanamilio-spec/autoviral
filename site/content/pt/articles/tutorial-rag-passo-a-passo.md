@@ -15,7 +15,7 @@ sources: Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NL
 code_test: run
 code_data: handbook.md
 related: rag, context, embeddings, mcp-server-tutorial, hallucination
-level: Intermediate
+level: Intermediário
 verified: 2026-12-02
 value: Um script executável e sem dependências para dividir e recuperar trechos, com um teste de recall@k, uma tabela de decisão para divisão e recuperação e as falhas de segurança (prompt injection, controle de acesso) que a maioria dos tutoriais ignora.
 format: mini-project
@@ -118,7 +118,7 @@ for i in search(q, chunks, vectors, 2):
     print("[%s] %s" % (chunks[i]["heading"], chunks[i]["text"]))
 ```
 
-Resultado esperado (o que vimos): a primeira linha começa com `[Remote work]` e contém "up to 3 days per week". O segundo resultado foi `[Annual leave]`, um lembrete de que a posição 2 costuma ser ruído.
+Resultado esperado (o que vimos): a primeira linha começa com `[Remote work]` e contém “up to 3 days per week”. O segundo resultado foi `[Annual leave]`, um lembrete de que a posição 2 costuma ser ruído.
 
 ### Marco 4: teste como um cético
 
@@ -136,11 +136,11 @@ print("recall@1", recall_at_k(tests, chunks, vectors, 1))
 print("recall@3", recall_at_k(tests, chunks, vectors, 3))
 ```
 
-Resultado esperado (o que vimos): `recall@1 0.8` e `recall@3 1.0`. Uma pergunta errou na posição 1: a das refeições foi para "Security", porque o embedding de brinquedo casa palavras em comum e "meals", "business" e "trip" não aparecem no texto de Expenses, que diz "travelling". Esse erro é a lição, não um bug na sua cópia. Um modelo de embeddings real captura o significado e deve lidar melhor com isso; meça para descobrir em vez de presumir. Use de 15 a 30 perguntas reais sobre os seus documentos e inclua algumas sem resposta nenhuma. Verifique a recuperação, a fidelidade, as recusas, as citações e como você vai atualizar o índice quando uma regra mudar.
+Resultado esperado (o que vimos): `recall@1 0.8` e `recall@3 1.0`. Uma pergunta errou na posição 1: a das refeições foi para “Security”, porque o embedding de brinquedo casa palavras em comum e “meals”, “business” e “trip” não aparecem no texto de Expenses, que diz “travelling”. Esse erro é a lição, não um bug na sua cópia. Um modelo de embeddings real captura o significado e deve lidar melhor com isso; meça para descobrir em vez de presumir. Use de 15 a 30 perguntas reais sobre os seus documentos e inclua algumas sem resposta nenhuma. Verifique a recuperação, a fidelidade, as recusas, as citações e como você vai atualizar o índice quando uma regra mudar.
 
 ### Marco 5: monte o prompt de resposta
 
-Cole os melhores trechos neste modelo e envie a qualquer assistente de chat. Nosso [guia para escrever prompts](@guide:prompts) e o guia de engenharia de prompts explicam por que cada parte está ali, assim como as [boas práticas de prompting da Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices):
+Cole os melhores trechos neste modelo e envie a qualquer assistente de chat. Nosso [guia para escrever prompts](@guide:prompts) e o [guia de engenharia de prompts](@guide:prompt-engineering-guide) explicam por que cada parte está ali, assim como as [boas práticas de prompting da Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices):
 
 ```text
 You are an assistant for our staff handbook. Answer the question using only the
@@ -153,7 +153,7 @@ Excerpts:
 Question: How many days can I work from home?
 ```
 
-Resultado esperado: uma resposta como "Up to 3 days per week [Remote work]". Depois pergunte algo que o manual não cobre, como a política de licença parental. Esperado: a frase de recusa. Se o modelo responder de memória, aperte a instrução de usar "somente os trechos". Para ir além, troque `embed` por uma chamada a um modelo de embeddings real; use o mesmo modelo para trechos e perguntas, registre o nome dele e gere novamente todos os embeddings se trocar. O [guia de embeddings da OpenAI](https://developers.openai.com/api/docs/guides/embeddings) é uma referência fácil de ler.
+Resultado esperado: uma resposta como “Up to 3 days per week [Remote work]”. Depois pergunte algo que o manual não cobre, como a política de licença parental. Esperado: a frase de recusa. Se o modelo responder de memória, aperte a instrução de usar “somente os trechos”. Para ir além, troque `embed` por uma chamada a um modelo de embeddings real; use o mesmo modelo para trechos e perguntas, registre o nome dele e gere novamente todos os embeddings se trocar. O [guia de embeddings da OpenAI](https://developers.openai.com/api/docs/guides/embeddings) é uma referência fácil de ler.
 
 ## Não funcionou
 
@@ -163,7 +163,7 @@ Resultado esperado: uma resposta como "Up to 3 days per week [Remote work]". Dep
 | Resposta cortada no meio da ideia | Trechos pequenos demais, sem sobreposição | Mais sobreposição, manter o título no trecho |
 | Não acha códigos e termos exatos | Os embeddings os borram | Adicionar busca por palavra-chave (híbrida) |
 | Trecho certo aparece em 6º | Ranqueamento fraco | Reranking, ou aumentar k |
-| O modelo ignora os trechos | Falta um limite no prompt | Adicionar "somente os trechos" e a frase de recusa |
+| O modelo ignora os trechos | Falta um limite no prompt | Adicionar “somente os trechos” e a frase de recusa |
 | `FileNotFoundError` | Pasta errada | Rodar a partir da pasta que contém `handbook.md` |
 
 Adicione busca híbrida ou reranking só depois que a versão básica funcionar e você puder medir a diferença.
@@ -178,7 +178,7 @@ Adicione busca híbrida ou reranking só depois que a versão básica funcionar 
 
 **Dados ao vivo.** Se quiser que o assistente busque dados em ferramentas em vez de uma pasta estática, veja nosso [tutorial de servidor MCP](@guide:mcp-server-tutorial). O RAG reduz alucinações, mas não as elimina; veja [alucinação de IA](@guide:hallucination).
 
-**Quando isto NÃO se aplica.** Se o seu manual inteiro cabe com folga na janela de contexto do modelo e raramente muda, colá-lo pode ser melhor do que montar um pipeline. Se você precisa de respostas exatas e estruturadas, como totais, uma consulta a banco de dados é a ferramenta melhor. Um caminho sem código, como enviar arquivos a um assistente baseado em fontes, serve para experimentos pessoais, mas dá menos controle sobre a divisão e a recuperação; custos e limites variam, então confira os preços e veja as [melhores ferramentas de IA grátis](@guide:best-free-ai-tools).
+**Quando isto não se aplica:** Se o seu manual inteiro cabe com folga na janela de contexto do modelo e raramente muda, colá-lo pode ser melhor do que montar um pipeline. Se você precisa de respostas exatas e estruturadas, como totais, uma consulta a banco de dados é a ferramenta melhor. Um caminho sem código, como enviar arquivos a um assistente baseado em fontes, serve para experimentos pessoais, mas dá menos controle sobre a divisão e a recuperação; custos e limites variam, então confira os preços e veja as [melhores ferramentas de IA grátis](@guide:best-free-ai-tools).
 
 ## Comece com um checklist
 

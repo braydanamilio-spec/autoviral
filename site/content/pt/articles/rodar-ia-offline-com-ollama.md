@@ -11,7 +11,7 @@ glance: Endereço local=127.0.0.1:11434|Precisa de internet=para downloads|Ver a
 anchors: rodar IA offline|LLM local|Ollama|rodar modelo de IA no computador
 sources: Início rápido do Ollama|https://docs.ollama.com/quickstart;;FAQ do Ollama|https://docs.ollama.com/faq;;Referência da CLI do Ollama|https://docs.ollama.com/cli;;API do Ollama: generate|https://docs.ollama.com/api/generate;;API do Ollama: listar modelos|https://docs.ollama.com/api/tags;;API do Ollama: autenticação|https://docs.ollama.com/api/authentication;;Ollama: tamanho de contexto|https://docs.ollama.com/context-length;;Ollama no GitHub|https://github.com/ollama/ollama
 related: llm-explained, choosing-an-ai-model, ai-glossary, context, safety
-level: Beginner
+level: Iniciante
 value: Um cliente Python só com a biblioteca padrão que recusa modelos remotos e mede a velocidade, mais uma estimativa de memória e um teste que prova o funcionamento offline.
 format: mini-project
 opening: direct-answer
@@ -24,11 +24,11 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Para rodar um modelo de IA offline, **instale o Ollama, baixe um modelo enquanto estiver online, desligue os recursos de nuvem e depois converse com esse modelo no seu próprio computador**. O download precisa de internet. Rodar um modelo local já baixado não envia seus prompts ao Ollama, segundo o [FAQ](https://docs.ollama.com/faq) dele. O restante desta página mostra os passos, como provar que funciona offline e onde um modelo local vai decepcionar.
 
-A ideia de modelo é nova para você? Leia antes [o que é um grande modelo de linguagem](@guide:llm-explained). Explica por que um arquivo no disco consegue responder perguntas.
+A ideia de modelo é nova para você? Leia antes [o que é um grande modelo de linguagem](@guide:llm-explained). Ele explica por que um arquivo no disco consegue responder perguntas.
 
 ## Quando um modelo local é a escolha certa
 
-Um modelo local é uma troca. Você ganha controle sobre para onde o texto vai. Abre mão de comodidade e, muitas vezes, de qualidade de resposta.
+Um modelo local é uma escolha com prós e contras. Você ganha controle sobre para onde o texto vai. Abre mão de comodidade e, muitas vezes, de qualidade de resposta.
 
 | Sua situação | Modelo local | Assistente hospedado |
 | --- | --- | --- |
@@ -61,7 +61,7 @@ ollama stop MODEL_NAME
 ollama rm MODEL_NAME
 ```
 
-`ls` lista os modelos instalados. `ps` mostra os modelos carregados na memória agora. `stop` descarrega um, e `rm` o apaga do disco. A lista completa está na [referência da CLI](https://docs.ollama.com/cli).
+`ls` lista os modelos instalados. `ps` mostra os modelos carregados na memória agora. `stop` tira um da memória, e `rm` o apaga do disco. A lista completa está na [referência da CLI](https://docs.ollama.com/cli).
 
 Cada modelo tem sua própria licença. O Ollama ser de código aberto não decide o que você pode fazer com a saída de um modelo. Leia a licença do modelo antes de qualquer uso no trabalho.
 
@@ -212,7 +212,7 @@ Você pode defini-lo ao iniciar o servidor:
 OLLAMA_CONTEXT_LENGTH=8192 ollama serve
 ```
 
-**Memória após uma resposta.** O FAQ diz que um modelo fica carregado por alguns minutos por padrão. A configuração `keep_alive` muda isso, e `ollama stop` descarrega na hora.
+**Memória após uma resposta.** O FAQ diz que um modelo fica carregado por alguns minutos por padrão. A configuração `keep_alive` muda isso, e `ollama stop` libera a memória na hora.
 
 **Quem pode acessar a API.** A [página de autenticação](https://docs.ollama.com/api/authentication) afirma que a API local não precisa de autenticação. O endereço padrão só aceita conexões do seu próprio computador. Mudar `OLLAMA_HOST` para `0.0.0.0` a expõe à sua rede. Não faça isso a menos que tenha colocado controle de acesso na frente.
 
@@ -228,7 +228,7 @@ OLLAMA_CONTEXT_LENGTH=8192 ollama serve
 - **O download falha na rede da empresa.** Talvez você precise de um proxy. Veja o FAQ e fale antes com a equipe de TI.
 - **Respostas confiantes mas erradas.** Modelos pequenos podem inventar fatos. Confira tudo que for importante em uma fonte primária.
 
-## Quando este conselho não se aplica
+## Quando isto não se aplica
 
 Esta página trata de uma pessoa em um computador. Um servidor compartilhado por uma equipe precisa de autenticação, logs, atualizações e um responsável. Um ambiente de trabalho regulado pode proibir software não aprovado, mesmo que rode offline. Testamos apenas o modo offline do script. Não fizemos benchmark de modelos nem de hardware para esta página, então não fazemos afirmações sobre velocidade.
 

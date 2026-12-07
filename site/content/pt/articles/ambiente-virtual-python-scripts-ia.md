@@ -31,7 +31,7 @@ Ele não é uma sandbox de segurança. Um script dentro dele ainda pode ler seus
 
 ## Decida do que você precisa
 
-Percorra as perguntas e pare no primeiro "sim".
+Percorra as perguntas e pare no primeiro “sim”.
 
 ```text
 1. Está instalando um aplicativo de linha de comando que quer em todo lugar (não uma biblioteca)?
@@ -101,7 +101,7 @@ No Windows o caminho é `.venv\Scripts\python.exe`. Isso é prático para tarefa
 
 ## Confira qual Python você está usando de verdade
 
-A maior parte da confusão de "módulo não encontrado" é um interpretador instalando e outro executando. O teste documentado é que `sys.prefix` difere de `sys.base_prefix` dentro de um ambiente virtual.
+A maior parte da confusão de “módulo não encontrado” é um interpretador instalando e outro executando. O teste documentado é que `sys.prefix` difere de `sys.base_prefix` dentro de um ambiente virtual.
 
 O programa abaixo usa só a biblioteca padrão e funciona offline. Ele informa se o interpretador atual está em um venv, cria um temporário sem pip, faz a mesma pergunta ao interpretador dele e o remove. Salve como `venv_check.py`.
 

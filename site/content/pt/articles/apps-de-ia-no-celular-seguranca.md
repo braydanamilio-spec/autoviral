@@ -22,7 +22,7 @@ verified: 2026-12-05
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Você procura um assistente na loja de apps e recebe uma página de ícones e nomes parecidos. Para usar apps de IA no celular com segurança, **instale só pela loja oficial depois de conferir o desenvolvedor, dê cada permissão apenas quando um recurso que você quer precisar dela, trate tudo o que digitar, falar ou fotografar como dados que saem das suas mãos e revise os ajustes depois**. A rotina inteira leva alguns minutos por app.
+Você procura um assistente na loja de apps e recebe uma página de ícones e nomes parecidos. Para usar apps de IA no celular com segurança, **instale só pela loja oficial depois de conferir o desenvolvedor, dê cada permissão apenas quando um recurso que você quer precisar dela, trate tudo o que digitar, falar ou fotografar como dados que saem das suas mãos e revise as configurações depois**. A rotina inteira leva alguns minutos por app.
 
 O celular difere do notebook de um jeito prático. Ele reúne em um só lugar sua câmera, microfone, localização, contatos, fotos e mensagens. Um assistente só pode ser tão privado quanto o acesso que você dá e o que você coloca nele.
 
@@ -30,7 +30,7 @@ O celular difere do notebook de um jeito prático. Ele reúne em um só lugar su
 
 Comece por quem fez o app. Um logotipo conhecido prova muito pouco, porque logotipos são fáceis de imitar.
 
-- **Leia o nome do desenvolvedor, não só o do app.** Para o ChatGPT, a [página de ajuda da OpenAI](https://help.openai.com/en/articles/7885016-chatgpt-ios-app-faq) diz para confirmar que o desenvolvedor é "OpenAI OpCo, LLC" na App Store, ou "OpenAI" no Google Play.
+- **Leia o nome do desenvolvedor, não só o do app.** Para o ChatGPT, a [página de ajuda da OpenAI](https://help.openai.com/en/articles/7885016-chatgpt-ios-app-faq) diz para confirmar que o desenvolvedor é “OpenAI OpCo, LLC” na App Store, ou “OpenAI” no Google Play.
 - **Parta do site da própria empresa** quando tiver dúvida e siga o link dela para a loja.
 - **Desconfie de links em anúncios, grupos de conversa e mensagens de texto**, sobretudo os que oferecem um arquivo para instalar fora da loja.
 - **Olhe a tela de preços** antes de tocar em qualquer coisa. Veja se um teste vira plano pago e com que frequência cobra.
@@ -80,11 +80,11 @@ A central de privacidade do Google avisa para não inserir informações confide
 - Resultados médicos ou mensagens privadas de outras pessoas.
 - Arquivos de trabalho que seu empregador não liberou para essa ferramenta.
 
-Se precisar de ajuda com uma carta que tem esses dados, substitua-os antes. "Pessoa A" e "conta X" costumam funcionar tão bem quanto. Nosso [checklist de segurança em IA](@res:safety) cabe em uma tela, e [como usar IA com segurança](@guide:safety) explica o motivo.
+Se precisar de ajuda com uma carta que tem esses dados, substitua-os antes. “Pessoa A” e “conta X” costumam funcionar tão bem quanto. Nosso [checklist de segurança em IA](@res:safety) cabe em uma tela, e [como usar IA com segurança](@guide:safety) explica o motivo.
 
 ## Defina histórico e treinamento
 
-Gaste dois minutos nos ajustes do app depois do primeiro login. Procure histórico de conversas, treinamento ou melhoria do modelo, conversas temporárias, serviços conectados e links compartilhados. Os nomes diferem e mudam de lugar.
+Gaste dois minutos nas configurações do app depois do primeiro login. Procure histórico de conversas, treinamento ou melhoria do modelo, conversas temporárias, serviços conectados e links compartilhados. Os nomes diferem e mudam de lugar.
 
 Não presuma que desligar o histórico significa que nada é armazenado. O Google diz que o Gemini guarda conversas por um período limitado mesmo com o histórico desligado, para responder a você e tratar feedback. As conversas temporárias são descritas como não usadas para treino, mas também são guardadas por um tempo. Para um relato mais completo de um serviço, veja [o ChatGPT é seguro](@guide:is-chatgpt-safe). Para passar por várias contas, use o [checklist de privacidade em IA](@guide:ai-privacy-checklist).
 
@@ -96,7 +96,7 @@ Remover o ícone não é o mesmo que sair. A [Ajuda do Google Play](https://supp
 
 Em seguida, decida sobre seus dados. Apague as conversas que não quer guardar. Se não vai voltar, procure a exclusão da conta e leia antes o que ela remove. Por fim, revogue pela página de segurança da outra conta qualquer conexão que tenha feito com e-mail, agenda ou armazenamento na nuvem.
 
-## Para ir além
+## Para se aprofundar
 
 **Separe os papéis.** Algumas pessoas mantêm um assistente para perguntas casuais sem permissão nenhuma e usam outra conta para o trabalho. Isso reduz o que um único erro pode expor.
 
@@ -106,7 +106,7 @@ Em seguida, decida sobre seus dados. Apague as conversas que não quer guardar. 
 
 **A voz também é um risco no sentido contrário.** Golpistas podem imitar pessoas que você conhece. Combinem uma checagem em família, como descrito em [golpes de voz com IA](@guide:voice-clone-scams).
 
-**Quando este conselho não basta.** Um celular de trabalho pode ter regras e software de gerenciamento do empregador. O celular de uma criança precisa seguir os termos de idade do app e os controles parentais. Siga isso primeiro.
+**Quando isto não se aplica:** um celular de trabalho pode ter regras e software de gerenciamento do empregador. O celular de uma criança precisa seguir os termos de idade do app e os controles parentais. Siga isso primeiro.
 
 ## Perguntas frequentes
 

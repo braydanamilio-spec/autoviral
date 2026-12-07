@@ -14,7 +14,7 @@ anchors: IA para Excel|IA no Excel|IA para planilhas|corrigir fórmulas com IA
 sources: Perguntas frequentes sobre o Copilot no Excel (Microsoft)|https://support.microsoft.com/pt-br/excel/copilot/frequently-asked-questions-about-copilot-in-excel;;Gemini no Google Planilhas (ajuda do Google)|https://support.google.com/docs/answer/14356410;;Perguntas frequentes do plano gratuito do ChatGPT|https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq
 related: prompts, hallucination, free-workflow, safety
 level: Iniciante
-value: A lookup decision table (PROCV vs PROCX vs INDICE/CORRESP) with copy-paste pt-BR formulas, three reconciliation checks, and the silent-failure cases (approximate match, text numbers, SEERRO) where AI formulas look right but are wrong.
+value: Uma tabela de decisão para buscas (PROCV, PROCX e ÍNDICE/CORRESP) com fórmulas em português do Brasil prontas para copiar, três verificações de conciliação e os casos de falha silenciosa (correspondência aproximada, números como texto, SEERRO) em que fórmulas de IA parecem certas e estão erradas.
 verified: 2026-12-02
 format: troubleshooting
 opening: myth
@@ -57,7 +57,7 @@ Sobre IA dentro do programa: o [Copilot no Excel](https://support.microsoft.com/
 3. Espaço comum ou espaço não separável dentro da célula do número.
 4. Um intervalo onde a função esperava um valor único.
 
-**Como confirmar.** Clique numa célula com erro e use Fórmulas > Avaliar Fórmula (a Microsoft descreve o recurso em [Evaluate a nested formula one step at a time](https://support.microsoft.com/en-us/excel/evaluate-a-nested-formula-one-step-at-a-time)), que executa a conta por etapas e mostra em que ponto aparece o texto ou o erro. Para contar números gravados como texto (ajuste o intervalo):
+**Como confirmar:** Clique numa célula com erro e use Fórmulas > Avaliar Fórmula (a Microsoft descreve o recurso em [Evaluate a nested formula one step at a time](https://support.microsoft.com/en-us/excel/evaluate-a-nested-formula-one-step-at-a-time)), que executa a conta por etapas e mostra em que ponto aparece o texto ou o erro. Para contar números gravados como texto (ajuste o intervalo):
 
 ```
 =SOMARPRODUTO((B2:B100<>"")*NÃO(ÉNÚM(B2:B100)))
@@ -65,7 +65,7 @@ Sobre IA dentro do programa: o [Copilot no Excel](https://support.microsoft.com/
 
 Qualquer resultado acima de 0 indica texto onde deveria haver número.
 
-**Como corrigir.** Na causa 1, devolva 0 em vez de `""` e esconda os zeros com formato de número, ou proteja quem consome: `=SE(C2="";"";C2*D2)`. Nas causas 2 e 3, converta numa coluna auxiliar (`=VALOR(ARRUMAR(SUBSTITUIR(B2;CARACT(160);"")))`) e aponte a fórmula para ela. Se o arquivo veio com vírgula decimal diferente da sua configuração, a conversão também falha: confira o separador.
+**Correção:** Na causa 1, devolva 0 em vez de `""` e esconda os zeros com formato de número, ou proteja quem consome: `=SE(C2="";"";C2*D2)`. Nas causas 2 e 3, converta numa coluna auxiliar (`=VALOR(ARRUMAR(SUBSTITUIR(B2;CARACT(160);"")))`) e aponte a fórmula para ela. Se o arquivo veio com vírgula decimal diferente da sua configuração, a conversão também falha: confira o separador.
 
 ## Sintoma 2: o total está errado, ou só a linha 2 parece certa
 
@@ -73,15 +73,15 @@ Não aparece erro nenhum, e é por isso que este é o perigoso.
 
 **Causas prováveis**
 
-1. Nomes com espaço no fim: `SOMASES` não casa "Padaria Central " com "Padaria Central".
+1. Nomes com espaço no fim: `SOMASES` não casa “Padaria Central ” com “Padaria Central”.
 2. Intervalo que para antes das linhas novas, ou referências de coluna inteira misturadas com intervalos fixos.
 3. Arredondamento feito cedo demais, acumulando pequenas diferenças.
 4. Duplicatas contadas duas vezes, ou células vazias tratadas como zero quando deveriam ser ignoradas.
 5. Busca com `PROCV` sem o quarto argumento: sem `FALSO`, a correspondência é aproximada e exige a primeira coluna ordenada, então o valor devolvido parece plausível e está errado.
 
-**Como confirmar.** Filtre um cliente e some os valores à mão. Depois teste as linhas de borda: uma célula vazia, uma duplicata, um valor negativo, um texto, um cliente sem pedidos (aparece 0 ou um erro?).
+**Como confirmar:** Filtre um cliente e some os valores à mão. Depois teste as linhas de borda: uma célula vazia, uma duplicata, um valor negativo, um texto, um cliente sem pedidos (aparece 0 ou um erro?).
 
-**Como corrigir.** Limpe os nomes numa coluna auxiliar com `=ARRUMAR(A2)`, converta a base numa Tabela (Ctrl+T) para que linhas novas entrem sozinhas, arredonde uma vez só, no fim, e acrescente `FALSO` ao `PROCV`. Peça ao assistente "uma versão que um iniciante consiga manter" em vez de uma fórmula de uma linha só, cheia de truques.
+**Correção:** Limpe os nomes numa coluna auxiliar com `=ARRUMAR(A2)`, converta a base numa Tabela (Ctrl+T) para que linhas novas entrem sozinhas, arredonde uma vez só, no fim, e acrescente `FALSO` ao `PROCV`. Peça ao assistente “uma versão que um iniciante consiga manter” em vez de uma fórmula de uma linha só, cheia de truques.
 
 ## Sintoma 3: `#N/D`, `#NOME?` ou a fórmula é recusada
 
@@ -93,9 +93,9 @@ Não aparece erro nenhum, e é por isso que este é o perigoso.
 4. **`#N/D`** em busca exata que não acha a chave: espaço no fim, ou número de um lado e texto do outro.
 5. Argumentos em ordem trocada, erro que os modelos às vezes cometem.
 
-**Como confirmar.** Diga ao assistente a sua versão e o separador, e peça uma alternativa com `ÍNDICE`/`CORRESP` se o `PROCX` for o problema. Teste a chave dos dois lados com `=ÉNÚM(A2)`.
+**Como confirmar:** Diga ao assistente a sua versão e o separador, e peça uma alternativa com `ÍNDICE`/`CORRESP` se o `PROCX` for o problema. Teste a chave dos dois lados com `=ÉNÚM(A2)`.
 
-**Como corrigir.** Use a função compatível, troque vírgulas por ponto e vírgula, limpe as colunas de chave. Esta é a equivalência que mais salva tempo:
+**Correção:** Use a função compatível, troque vírgulas por ponto e vírgula, limpe as colunas de chave. Esta é a equivalência que mais salva tempo:
 
 ```
 PROCV exato:     =PROCV(A2;Preços!A:B;2;FALSO)
@@ -116,7 +116,7 @@ Não importa quem escreveu a fórmula, acrescente um segundo método independent
 
 Cliente faltando na lista ou nome com espaço sobrando faz a célula mostrar DIVERGE. Mantenha uma aba de dados brutos que você nunca edita, monte as fórmulas em outra, pinte entradas e fórmulas de cores diferentes e registre em um comentário o propósito das fórmulas complexas. Se, depois de a IA explicar, você não consegue explicar a fórmula a um colega, simplifique.
 
-## Para ir mais fundo: qual ferramenta, e quando isto não vale
+## Para se aprofundar: qual ferramenta, e quando isto não vale
 
 Pergunte ao assistente qual abordagem cabe antes de ele escrever uma fórmula de 400 caracteres; dar função, formato e regras claras ao pedido é prática padrão, descrita nas [boas práticas de prompt da Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices). Contexto demais ou de menos também pesa, tema de [janela de contexto](@guide:context).
 
@@ -126,9 +126,9 @@ Pergunte ao assistente qual abordagem cabe antes de ele escrever uma fórmula de
 | Limpeza repetida de importações bagunçadas | Power Query (Obter e Transformar) | Passos repetíveis; exige aprender |
 | Rotinas grandes ou recorrentes | Script ou banco de dados | Mais preparo, teste mais fácil |
 
-Outros riscos: funções voláteis que deixam arquivos grandes lentos e "correções" da IA que mudam um intervalo ou um arredondamento sem avisar. Resposta confiante e errada é exatamente o padrão das [alucinações](@guide:hallucination).
+Outros riscos: funções voláteis que deixam arquivos grandes lentos e “correções” da IA que mudam um intervalo ou um arredondamento sem avisar. Resposta confiante e errada é exatamente o padrão das [alucinações](@guide:hallucination).
 
-**Quando este conselho NÃO se aplica.** Se a planilha alimenta balanço, auditoria ou números regulados, o processo de revisão e controle de mudanças da sua empresa vem primeiro, e a sugestão da IA é só rascunho. Para uma lista pessoal feita uma vez, esse nível de conferência é exagero.
+**Quando isto não se aplica:** Se a planilha alimenta balanço, auditoria ou números regulados, o processo de revisão e controle de mudanças da sua empresa vem primeiro, e a sugestão da IA é só rascunho. Para uma lista pessoal feita uma vez, esse nível de conferência é exagero.
 
 ## Próximo passo
 
@@ -141,8 +141,7 @@ Salve o nosso [checklist de checagem de fatos em IA](@res:hallucination) e deixe
 - Informe versão, idioma, conteúdo das colunas e a mensagem de erro exata, e peça casos de teste.
 - Acrescente uma célula de conciliação e anonimize os dados que enviar.
 
-## FAQ
-
+## Perguntas frequentes
 ### A IA consegue corrigir fórmulas do Excel?
 
 Em geral, sim: se você enviar a fórmula, o erro e a descrição das colunas, ela explica por que falha e sugere uma versão corrigida. Ela não vê o seu arquivo, então teste o resultado em linhas que você consegue calcular à mão.

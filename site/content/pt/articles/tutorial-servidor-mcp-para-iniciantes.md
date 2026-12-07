@@ -1,184 +1,177 @@
 ---
 id: mcp-server-tutorial
-title: Tutorial de servidor MCP para iniciantes: crie o seu
-description: Tutorial de servidor MCP para iniciantes: crie uma ferramenta simples em Python, conecte a um assistente e veja a IA usá-la com segurança.
-date: 2026-12-08
-publish_at: 2026-12-08T12:00
+title: Tutorial de servidor MCP para iniciantes: 1ª ferramenta
+description: Tutorial de servidor MCP para iniciantes: crie uma ferramenta pequena e segura, conecte a um app de IA, veja a chamada e aprenda o básico de segurança.
+date: 2026-12-14
+publish_at: 2026-12-14T14:00
 order: 106
 category: agents-tools
-tags: MCP|servidor MCP|agentes
-tagkeys: mcp|mcp-server|agents
-flow: Definir uma ferramenta pequena>Criar o servidor>Testar>Conectar ao assistente>Revisar permissões
-glance: Nível=iniciante com noções de Python|Transporte=stdio, rodando na sua máquina|Regra de ouro=somente leitura e aprovação manual
-anchors: tutorial de servidor MCP|servidor MCP|criar um servidor MCP|MCP server
-sources: Build an MCP server (documentação oficial)|https://modelcontextprotocol.io/docs/develop/build-server;;Site oficial do Model Context Protocol|https://modelcontextprotocol.io/;;SDK oficial de MCP para Python (GitHub)|https://github.com/modelcontextprotocol/python-sdk
-related: mcp, agents, claude-code, safety
-level: Iniciante
-value: A complete, copy-paste read-only MCP tool (world clock) with the exact Claude Desktop config, a stdio-vs-remote decision table, and a pitfall list covering PATH, stdout and tool-description issues.
-verified: 2026-12-02
+tags: MCP|Agentes|Iniciantes
+tagkeys: mcp|agents|beginners
+flow: Escolher uma ferramenta minúscula>Criar o servidor>Conectar a um host>Testar com aprovações>Apertar as permissões
+glance: Primeiro objetivo=Uma ferramenta somente leitura|Transporte=stdio para uso local|Hábito essencial=Manter as aprovações ligadas
+anchors: tutorial de servidor MCP|servidor MCP|criar um servidor MCP|ferramenta MCP|MCP para iniciantes
+sources: MCP architecture overview|https://modelcontextprotocol.io/docs/learn/architecture;;Build an MCP server|https://modelcontextprotocol.io/docs/develop/build-server;;Claude Code overview|https://code.claude.com/docs/en/overview;;MCP documentation home|https://modelcontextprotocol.io
+related: mcp, agents, safety, n8n-tutorial-beginners
+level: Intermediário
+value: Um servidor MCP em Python, executável e somente leitura, com configuração do host e uma checklist de ameaças, pensado para uma primeira ferramenta que não pode causar dano.
 format: mini-project
 opening: quote-from-docs
+verified: 2026-12-02
 ---
 
-Em resumo, o que a documentação oficial diz: o MCP (Model Context Protocol) é um padrão aberto para ligar aplicativos de IA a ferramentas e dados externos, e as *tools* são funções que o modelo pode chamar, com aprovação do usuário ([Build an MCP server](https://modelcontextprotocol.io/docs/develop/build-server)). Este **tutorial de servidor MCP para iniciantes** é um miniprojeto em cima dessa ideia. Em 30 a 60 minutos você escreve uma ferramenta somente leitura, conecta a um aplicativo de IA e vê o assistente chamá-la. Se quiser o contexto antes, leia [o que é MCP](@guide:mcp).
+Dá para criar um servidor MCP funcional em menos de uma hora sem dar à IA nada perigoso para mexer? Dá, se a primeira ferramenta for somente leitura. Este **tutorial de servidor MCP para iniciantes** guia você por uma pequena ferramenta em Python, `list_tasks`, que lê um arquivo de texto, e depois a conecta a um app de IA e mostra o assistente chamando-a. O MCP, o Model Context Protocol, é um padrão aberto para conectar aplicativos de IA a ferramentas e dados externos, e a [visão geral da arquitetura](https://modelcontextprotocol.io/docs/learn/architecture) oficial o divide em hosts, clientes e servidores. Para ver o contexto antes, leia nossa introdução sobre [o que é MCP](@guide:mcp).
 
 ## O que você vai construir
 
-Um servidor pode oferecer três tipos de capacidade: **tools** (funções que o modelo chama), **resources** (dados para leitura) e **prompts** (modelos reutilizáveis). Você fará uma única tool, `hora_em`, que só consulta o relógio do sistema. Ela nunca toca em arquivos nem na rede, então não há como apagar, enviar ou alterar nada. Os participantes:
+Um servidor pode oferecer três primitivos: **ferramentas** (funções que o modelo pode chamar), **recursos** (dados para leitura) e **prompts** (modelos reutilizáveis). Você vai criar uma ferramenta, `list_tasks`, que lê um arquivo de texto curto com tarefas. Nada ali pode apagar, enviar ou alterar coisa alguma. Os três participantes:
 
 ```text
- [ Host: Claude Desktop ou outro app de IA ]
-        |  contém
- [ Cliente ] ---- uma conexão ---- [ Servidor: seu servidor.py ]
-                                         |
-                                   relógio do sistema (só leitura)
+ [ Host: Claude Desktop / IDE ]
+        |  contains
+ [ Client ] ---- one connection ---- [ Server: your tasks_server.py ]
+                                              |
+                                        tasks.txt (read-only)
 ```
 
-Pré-requisitos: Python e o gerenciador **uv**, usados no tutorial oficial, mais o [SDK oficial para Python](https://github.com/modelcontextprotocol/python-sdk). Nomes de pacotes e comandos mudam entre versões, então siga o guia oficial para os comandos atuais. A lógica da função abaixo foi testada por nós; o decorador e a execução seguem o guia, e não testamos o conjunto em todas as versões do SDK.
+Pré-requisitos: Python 3.10 ou mais recente e o SDK de MCP para Python, como descrito no guia oficial [build an MCP server](https://modelcontextprotocol.io/docs/develop/build-server). Os nomes no SDK mudam entre versões, então siga esse guia para os comandos atuais. Adaptamos o código abaixo do quickstart em Python do guia, mas não o testamos em todas as versões do SDK.
 
-Usaremos **stdio**: um processo local iniciado pelo próprio aplicativo. Não há exposição de rede nem login para projetar. O outro transporte, HTTP, é para servidores remotos e exige autenticação de verdade, então fica para depois. Para ver o panorama dos [agentes de IA](@guide:agents), que é onde ferramentas como esta entram, leia o guia correspondente; a divisão em hosts, clientes e servidores está na [visão geral da arquitetura do MCP](https://modelcontextprotocol.io/docs/learn/architecture).
+Usamos **stdio**, um processo local iniciado pelo host. Ele não tem exposição à rede nem login para projetar. O outro transporte, Streamable HTTP, serve para servidores remotos e exige autenticação de verdade (a documentação recomenda OAuth para tokens), então deixe para depois.
 
-## Marco 1: criar o projeto
+## Marco 1: criar o arquivo de tarefas
 
-Numa pasta nova, rode `uv init` e depois `uv add "mcp[cli]"`, conforme o guia oficial.
+Crie uma pasta e um arquivo `tasks.txt` com três ou quatro linhas, por exemplo “Enviar relatório - ter” e “Marcar dentista - qui”.
 
-Resultado esperado: a pasta tem um `pyproject.toml` e o comando termina sem erro.
+Resultado esperado: `cat tasks.txt` mostra as suas linhas. Anote o caminho absoluto do arquivo.
 
 ## Marco 2: escrever o servidor
 
-Salve como `servidor.py`:
+Salve isto como `tasks_server.py`, trocando o caminho de exemplo:
 
 ```python
-# servidor.py  (rodar: uv run servidor.py)
+# tasks_server.py - one read-only tool. Replace the placeholder path.
 import logging
-import sys
-from datetime import datetime
-from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+from pathlib import Path
 
 from mcp.server import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 
-# Logs vão para stderr: com stdio, stdout é reservado ao protocolo.
-logging.basicConfig(stream=sys.stderr, level=logging.INFO)
-
-mcp = MCPServer("hora-mundial")
+logger = logging.getLogger(__name__)      # stderr only: never print() in a stdio server
+mcp = MCPServer("tasks")
+TASKS_FILE = Path("/ABSOLUTE/PATH/TO/tasks.txt")   # placeholder
 
 @mcp.tool()
-def hora_em(fuso: str) -> str:
-    """Devolve a data e a hora atuais em um fuso horário.
-
-    Args:
-        fuso: nome IANA no formato Area/Cidade, por exemplo Europe/Lisbon.
-    """
+def list_tasks(max_lines: int = 50) -> str:
+    """List tasks from the user's task file. Read-only. Use when asked what is due."""
+    if not 1 <= max_lines <= 200:
+        raise ToolError("max_lines must be between 1 and 200.")
     try:
-        agora = datetime.now(ZoneInfo(fuso))
-    except (ZoneInfoNotFoundError, ValueError):
-        return f"Fuso desconhecido: {fuso}. Use o formato Area/Cidade."
-    return agora.strftime("%Y-%m-%d %H:%M:%S %Z")
+        lines = TASKS_FILE.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        raise ToolError("Cannot read the task file.")
+    logger.info("list_tasks called")
+    return "\n".join(lines[:max_lines]) or "The task list is empty."
 
 if __name__ == "__main__":
     mcp.run(transport="stdio")
 ```
 
-Por que está assim: a função só lê o relógio, o argumento é um texto validado, o erro volta como mensagem legível e a *docstring* diz quando usar a ferramenta. O modelo escolhe ferramentas pelo nome e pela descrição, então descrição vaga leva a chamadas erradas. E, num servidor stdio, nunca use `print()`: a documentação oficial avisa que isso corrompe as mensagens JSON-RPC e quebra o servidor. Para depurar, escreva em arquivo ou na saída de erro.
+Por que ele foi montado assim: o caminho é fixo no código, então o modelo não consegue desviá-lo para outro arquivo. O argumento tem limites, os erros são legíveis e a docstring diz quando usar a ferramenta. O modelo escolhe ferramentas pelo nome e pela descrição, então um texto vago leva a chamadas erradas. Um servidor stdio conversa pela entrada e saída padrão, então nunca use `print()`; grave logs no erro padrão, ou as mensagens do protocolo podem ser corrompidas.
 
-Resultado esperado: ao rodar `uv run servidor.py` num terminal, o programa fica esperando entrada em silêncio, sem erro. Encerre com Ctrl+C.
+Resultado esperado: ao rodar o arquivo num terminal, ele espera em silêncio por entrada, sem erro. Pare com Ctrl+C.
 
-## Marcos 3 e 4: testar e conectar
+## Marcos 3 e 4: testar e depois conectar
 
-### Marco 3: testar sem modelo de IA
+### Marco 3: testar sem um modelo de IA
 
-O ecossistema do MCP tem o **MCP Inspector**, ferramenta de depuração que a documentação cita para listar e chamar as tools de um servidor, sem nenhum modelo envolvido. Siga o guia oficial para o comando atual. Teste três coisas: a ferramenta aparece com nome e descrição certos? Com argumento válido (`Europe/Lisbon`), o resultado é o esperado? Com argumento inválido (`Lisboa`), o erro é claro e o servidor não cai?
+O projeto MCP lista um Inspector entre as ferramentas de desenvolvimento, que mostra a lista de ferramentas e deixa você testar uma chamada sem nenhum modelo envolvido. Siga o guia de construção para o comando atual.
 
-Resultado esperado: uma tool, `hora_em`, com sua descrição e o argumento `fuso`; a chamada devolve data e hora com o fuso.
+Resultado esperado: você vê uma ferramenta, `list_tasks`, com a descrição e o argumento `max_lines`, e a chamada devolve as linhas das suas tarefas.
 
-### Marco 4: registrar no aplicativo
+### Marco 4: registrar em um host
 
-No Claude Desktop, a configuração fica em `claude_desktop_config.json`. Segundo a documentação, no macOS o arquivo está em `~/Library/Application Support/Claude/` e, no Windows, na pasta `AppData\Claude`; se não existir, crie-o. Troque `/CAMINHO/ABSOLUTO/` pela pasta do projeto:
+Em um host como o Claude Desktop, a configuração usa uma entrada `mcpServers` com um comando e argumentos (os caminhos são exemplos; o local do arquivo muda conforme o host, então consulte a documentação dele):
 
 ```json
 {
   "mcpServers": {
-    "hora-mundial": {
+    "tasks": {
       "command": "uv",
-      "args": ["--directory", "/CAMINHO/ABSOLUTO/hora-mundial", "run", "servidor.py"]
+      "args": ["--directory", "/ABSOLUTE/PATH/TO/PROJECT", "run", "tasks_server.py"]
     }
   }
 }
 ```
 
-Reinicie o aplicativo por completo. Se ele não achar o `uv`, coloque o caminho completo do executável, que você descobre com `which uv`.
+Reinicie o host por completo.
 
-Resultado esperado: o aplicativo mostra uma ferramenta ou conector novo chamado "hora-mundial". Outros aplicativos têm seus próprios arquivos e telas; no [Claude Code](@guide:claude-code), por exemplo, a adição de servidores segue outro caminho, descrito na documentação dele.
+Resultado esperado: o host mostra uma nova ferramenta ou conector chamado “tasks”.
 
 ## Marco 5: fazer uma pergunta que exige a ferramenta
 
-Pergunte: "Que horas são em Lisboa agora?" O aplicativo deve mostrar um pedido de permissão para `hora_em`. É o desenho esperado: o modelo pede, a pessoa aprova. Leia o que será executado, observe o argumento escolhido pelo modelo e aprove.
+Pergunte: “O que vence esta semana?” O host deve mostrar um pedido de aprovação para `list_tasks`. Esse é o desenho: ferramentas são funções que o modelo pode chamar com a aprovação do usuário. Aprove.
 
-Resultado esperado: a resposta traz a hora que a sua função devolveu. Por baixo: o cliente descobriu a lista de ferramentas, o aplicativo entregou ao modelo nomes, descrições e esquemas, o modelo gerou a chamada, o aplicativo a enviou ao seu servidor e o modelo usou o resultado. A saída da ferramenta também ocupa a [janela de contexto](@guide:context), então devolva só o necessário.
+Resultado esperado: a resposta contém as suas próprias linhas de tarefas. O que aconteceu por baixo: o cliente descobriu a lista de ferramentas, o host entregou ao modelo os nomes, as descrições e os esquemas, o modelo gerou uma chamada, o host a enviou ao seu servidor e o modelo usou o resultado. A saída da ferramenta também consome a [janela de contexto](@guide:context), então devolva só o necessário.
 
 ## Não funcionou: causas em ordem
 
-| Sintoma | Causa mais provável | Como checar |
+| Sintoma | Causa mais provável | Verificação |
 | --- | --- | --- |
-| Servidor não aparece no aplicativo | Caminho relativo, JSON de configuração com erro ou aplicativo não reiniciado de verdade | Usar caminho absoluto, validar o JSON e rodar o comando à mão para ler o erro |
-| Servidor conecta e cai logo | `print()` esquecido com stdio | Procurar `print(` e trocar por log em stderr |
-| Aplicativo gráfico não acha o `uv` | Ele não herda o PATH do seu terminal | Usar o caminho completo do executável |
-| A ferramenta aparece, mas a IA não a chama | Descrição vaga | Dizer quando usar e dar um exemplo de entrada |
-| Erro ao iniciar | Dependências ou versão do Python | Reinstalar no ambiente do projeto e ler a documentação |
-| Quebrou depois de uma atualização | O protocolo e os SDKs evoluem | Reler a documentação da sua versão |
+| A ferramenta nunca aparece | Host não reiniciado por completo, comando de início errado ou o servidor travou | Rode o comando manualmente e leia a mensagem de erro |
+| A ferramenta aparece, mas nunca é chamada | Descrição vaga | Diga quando usá-la e acrescente um exemplo de entrada |
+| Erros estranhos de protocolo | Algo imprime na saída padrão | Procure por `print(`; grave logs em stderr |
+| Resultado pouco útil | Saída longa demais ou sem rótulos | Devolva texto curto e bem rotulado |
+| Quebrou após uma atualização | O MCP e os SDKs evoluem | Releia a documentação da sua versão |
 
-## Para ir mais fundo: segurança e quando ir além
+## Para se aprofundar: segurança e quando ir além
 
-Um servidor é código que age em nome de uma IA, então aplique o cuidado que teria com qualquer programa com acesso à sua máquina. O guia de [uso seguro de IA](@guide:safety) aprofunda. O essencial: privilégio mínimo (uma pasta, não o disco todo), somente leitura primeiro, aprovação manual ligada até você confiar, servidores de terceiros só de fontes conhecidas e depois de ler o código, e segredos fora do código e do prompt.
+Um servidor é código que age em nome de uma IA, então aplique o cuidado que você teria com qualquer programa com acesso aos seus arquivos. Nossos guias sobre [uso seguro de IA](@guide:safety) e [agentes de IA](@guide:agents) aprofundam o tema. O essencial: privilégio mínimo (uma pasta, não o disco todo), somente leitura primeiro, aprovações ligadas até você confiar, rodar só servidores de fontes que você conhece depois de ler o código, e guardar segredos em variáveis de ambiente.
 
 Antes de acrescentar uma segunda ferramenta, faça esta checagem de ameaças:
 
-1. Alguma ferramenta lê texto não confiável e também escreve ou envia algo? Separe-as. Textos de páginas, arquivos e e-mails podem trazer instruções dirigidas ao modelo (*prompt injection*).
-2. Todo argumento é validado e limitado? Uma ferramenta que aceita "qualquer caminho de arquivo" é um risco.
-3. A saída pode conter instruções? Trate a saída como dado.
-4. A aprovação continua ligada para tudo o que muda estado?
+1. Alguma ferramenta lê texto não confiável e também escreve ou envia algo? Separe as duas. Texto em arquivos ou e-mails pode trazer instruções dirigidas ao modelo (prompt injection).
+2. Todo argumento é validado e limitado?
+3. A saída poderia conter instruções? Trate a saída da ferramenta como dado.
+4. As aprovações continuam ligadas para tudo que muda estado?
 
 | Necessidade | Melhor escolha |
 | --- | --- |
-| Um arquivo ou script local, só para você | Um servidor stdio pequeno como este |
-| Integração com aplicativo comum | Um servidor existente em que você confia, depois de ler o código |
-| Tarefas agendadas e com regras fixas | Um fluxo fixo de automação, sem modelo decidindo |
+| Um arquivo ou script local só para você | Um pequeno servidor stdio como este |
+| Integração padrão com um app | Um servidor existente em que você confia, depois de ler o código |
+| Tarefas agendadas, baseadas em regras | Um workflow fixo, como no nosso tutorial de n8n |
 
-**Local (stdio) ou remoto (HTTP)?** Local é o ponto de partida: nada sai da sua máquina, não há autenticação a montar e a aprovação acontece no aplicativo. Remoto faz sentido quando várias pessoas ou aplicativos precisam do mesmo servidor, mas aí você assume autenticação, controle de acesso, registro de uso e a exposição de uma porta.
+Próximos passos: acrescente uma segunda ferramenta, exponha um arquivo como recurso ou escreva um modelo de prompt. A [visão geral do Claude Code](https://code.claude.com/docs/en/overview) lista o MCP entre as formas de estendê-lo, e a [página inicial da documentação do MCP](https://modelcontextprotocol.io) leva ao restante. Para ferramentas gratuitas com que praticar, veja as [melhores ferramentas de IA grátis](@guide:best-free-ai-tools).
 
-Próximos passos (a [visão geral do Claude Code](https://code.claude.com/docs/en/overview) lista o MCP entre as formas de estendê-lo): adicione uma segunda função, exponha um *resource* de leitura e escreva testes. Para entender como [agentes](@guide:agents) encadeiam ferramentas e como o [RAG](@guide:rag) pode usar um servidor como ponte para buscar dados, leia os guias. Escrever boas descrições se parece com escrever bons pedidos: veja [como escrever melhores prompts](@guide:prompts). E, para praticar com assistentes sem gastar, há o roteiro de [ferramentas de IA grátis](@guide:free-workflow).
+**Quando isto não se aplica:** se você só quer usar servidores prontos, não precisa escrever um. E um servidor stdio no seu notebook é um ambiente de aprendizado; um servidor remoto compartilhado exige autenticação, logs e revisão muito além desta checklist.
 
-**Quando este conselho NÃO se aplica.** Se você só quer usar servidores prontos, não precisa escrever um: instale de fonte confiável, leia o que ele pode acessar e dê o mínimo de permissão. E um servidor stdio no seu notebook é um ambiente de aprendizado; para integrações que mexem em dados de clientes, dinheiro ou produção, peça revisão de segurança a quem opera esses sistemas.
-
-Antes de dar um novo poder a qualquer assistente, baixe o [checklist de agentes de IA](@res:agents): ele ajuda a decidir o que o agente pode fazer, o que exige aprovação e o que fica fora dos limites.
+Antes de dar a qualquer assistente um novo poder, leia a [checklist de agentes de IA](@res:agents), que ajuda a decidir o que um agente pode fazer, o que precisa de aprovação e o que deve ficar fora dos limites.
 
 ## Principais pontos
 
-- Um servidor MCP expõe ferramentas, dados ou modelos de prompt a um aplicativo de IA, de forma padronizada, por meio de um cliente.
-- Comece com uma ferramenta somente leitura e conexão local stdio.
-- Em servidores stdio, nunca escreva na saída padrão: use logs.
-- Nomes e descrições claros são o que permite ao modelo usar bem a sua ferramenta.
-- Teste com o Inspector antes de conectar ao assistente e siga o guia oficial para o código atual.
-- Mantenha privilégio mínimo, aprovação manual ligada e trate toda entrada como não confiável.
+- Um servidor MCP é um programa pequeno que expõe ferramentas, recursos ou prompts a um app de IA por meio de um cliente.
+- Comece com uma ferramenta somente leitura e uma conexão local via stdio.
+- Nomes e descrições claros de ferramentas são o que permite ao modelo usá-las corretamente.
+- Teste com uma ferramenta de desenvolvimento antes de envolver um assistente e siga o guia oficial para o código atual.
+- Use privilégio mínimo, mantenha as aprovações ligadas e trate toda entrada como não confiável.
 
-## FAQ
+## Perguntas frequentes
 
-### Preciso saber programar para criar um servidor MCP?
+### O que é um servidor MCP?
 
-Para criar o seu próprio, sim: o exemplo usa Python e exige noções básicas da linguagem. Para apenas usar servidores prontos, muitos aplicativos permitem adicioná-los pelas configurações, sem código. Em ambos os casos, leia antes o que o servidor pode acessar.
+É um programa que disponibiliza ferramentas, dados ou modelos de prompt a aplicativos de IA por meio do Model Context Protocol. O app de IA se conecta por um cliente, descobre o que o servidor oferece e pode chamá-lo quando for relevante.
 
-### Qual linguagem devo usar para criar um servidor MCP?
+### Preciso programar para criar um servidor MCP?
 
-A documentação oficial traz guias para várias linguagens, incluindo Python e TypeScript. Escolha a que você já conhece, porque o protocolo é o mesmo.
+Sim, criar o seu próprio servidor exige programação. Usar servidores prontos pode exigir só configuração nas definições de um app. Qualquer que seja a escolha, leia antes o que o servidor pode acessar.
 
-### Qual a diferença entre uma ferramenta, um resource e um prompt no MCP?
+### Qual a diferença entre um servidor MCP local e um remoto?
 
-Ferramentas são ações que o modelo pode pedir para executar, resources são dados que o aplicativo pode ler como contexto e prompts são modelos reutilizáveis que o usuário escolhe. Um servidor pode oferecer um, dois ou os três tipos.
+Um servidor local roda na sua própria máquina, em geral pelo transporte stdio. Um servidor remoto roda numa rede e é acessado por Streamable HTTP, normalmente com autenticação. Nenhum dos dois é automaticamente mais seguro, então avalie cada um por quem o opera e pelo que ele alcança.
 
-### Um servidor MCP local é seguro?
+### Quais apps de IA podem usar servidores MCP?
 
-Não automaticamente. Ele roda com as permissões da sua conta e alcança o que ela alcança. A segurança depende de quem escreveu o código, do que ele acessa e das suas configurações, por isso aplique privilégio mínimo.
+O MCP é um padrão aberto, e vários hosts, entre eles o Claude Desktop e o Claude Code, são citados na documentação oficial. O suporte varia por app e versão, então confira a documentação do seu app.
 
-### Posso usar o mesmo servidor em mais de um aplicativo?
+### É seguro conectar um servidor MCP ao meu assistente?
 
-Em princípio sim, porque o MCP é um padrão aberto, mas cada aplicativo suporta partes diferentes do protocolo e se configura de um jeito. Confira a documentação do aplicativo que você usa.
+Pode ser, se você limitar o acesso, usar servidores de fontes em que confia e manter as aprovações ligadas. O risco vem do que o servidor pode fazer e do conteúdo que o modelo lê, não só do protocolo.

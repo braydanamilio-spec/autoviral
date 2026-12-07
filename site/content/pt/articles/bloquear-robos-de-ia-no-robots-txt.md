@@ -11,7 +11,7 @@ glance: Treinamento=GPTBot, ClaudeBot|Busca=OAI-SearchBot, Claude-SearchBot|Não
 anchors: bloquear robôs de IA|robots.txt para bots de IA|bloquear GPTBot|o que é llms.txt
 sources: OpenAI: visão geral dos crawlers|https://developers.openai.com/api/docs/bots;;Anthropic: rastreamento da web e como bloquear|https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler;;Google: crawlers comuns|https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers;;Perplexity: crawlers|https://docs.perplexity.ai/guides/bots;;RFC 9309: Protocolo de exclusão de robôs|https://www.rfc-editor.org/rfc/rfc9309;;Python: urllib.robotparser|https://docs.python.org/3/library/urllib.robotparser.html;;Google: recursos de IA e o seu site|https://developers.google.com/search/docs/appearance/ai-features;;A proposta llms.txt|https://llmstxt.org/
 related: safety, mcp, tokens
-level: Beginner
+level: Iniciante
 value: Um robots.txt que separa robôs de treinamento de robôs de busca, um verificador RFC 9309 executável e a medição de que Python 3.9.6 e 3.15.2 leem o mesmo arquivo de formas diferentes.
 format: mini-project
 opening: question
@@ -42,13 +42,13 @@ Troque `/private/` e o endereço do sitemap pelos seus. Se preferir um formulár
 
 ## O que cada robô faz
 
-A tabela resume a documentação de cada empresa, lida em 5 de dezembro de 2026. Nomes e políticas mudam, então abra a fonte antes de editar um arquivo em produção.
+A tabela resume a documentação de cada empresa, lida em 2026-12-05. Nomes e políticas mudam, então abra a fonte antes de editar um arquivo em produção.
 
 | Nome no robots.txt | Empresa | Finalidade documentada | Observação |
 | --- | --- | --- | --- |
 | `GPTBot` | [OpenAI](https://developers.openai.com/api/docs/bots) | Conteúdo que pode ser usado em treinamento | Configurado de forma independente do robô de busca |
 | `OAI-SearchBot` | OpenAI | Exibir páginas na busca do ChatGPT | Quem se exclui sai das respostas de busca; links de navegação podem continuar |
-| `ChatGPT-User` | OpenAI | Acessos pedidos por um usuário | robots.txt "pode não se aplicar" |
+| `ChatGPT-User` | OpenAI | Acessos pedidos por um usuário | robots.txt “pode não se aplicar” |
 | `ClaudeBot` | [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) | Conteúdo que pode contribuir para o treinamento | Há suporte a `Crawl-delay` |
 | `Claude-SearchBot` | Anthropic | Melhorar resultados de busca | Bloquear pode reduzir a visibilidade |
 | `Claude-User` | Anthropic | Buscar páginas para responder a um usuário | Bloquear impede essa recuperação |

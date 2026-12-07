@@ -22,9 +22,9 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Para obter JSON confiável de um LLM, faça três coisas. Primeiro, use o recurso de **saída estruturada** do seu provedor com um JSON Schema, não apenas a frase "responda em JSON". Segundo, verifique por que a resposta parou. Terceiro, **valide o resultado no seu próprio código** e tente de novo um número limitado de vezes, devolvendo o erro exato. Um esquema fixa o formato da resposta. Ele não prova que os valores estão certos.
+Para obter JSON confiável de um LLM, faça três coisas. Primeiro, use o recurso de **saída estruturada** do seu provedor com um JSON Schema, não apenas a frase “responda em JSON”. Segundo, verifique por que a resposta parou. Terceiro, **valide o resultado no seu próprio código** e tente de novo um número limitado de vezes, devolvendo o erro exato. Um esquema fixa o formato da resposta. Ele não prova que os valores estão certos.
 
-## Por que "por favor, retorne JSON" quebra
+## Por que “por favor, retorne JSON” quebra
 
 Um prompt é um pedido, não uma restrição. A resposta pode parecer boa numa janela de chat e ainda assim derrubar seu parser. Sintomas e correções típicos:
 
@@ -69,7 +69,7 @@ Se o modelo deve chamar a sua função em vez de responder a você, use chamada 
 - Mantenha pouco aninhamento. A página do Gemini avisa que esquemas muito grandes ou muito aninhados podem ser rejeitados.
 - Adicione texto em `description` onde um campo for ambíguo.
 
-Coloque as regras da tarefa no seu prompt de sistema e o formato no esquema. Não mantenha duas descrições diferentes dos mesmos campos.
+Coloque as regras da tarefa no seu prompt do sistema e o formato no esquema. Não mantenha duas descrições diferentes dos mesmos campos.
 
 ## Valide e tente de novo (executável)
 
@@ -185,11 +185,10 @@ Numa resposta cortada, tentar de novo com o mesmo limite provavelmente vai falha
 
 **Entrada não confiável.** Um JSON válido extraído de um e-mail ainda pode carregar valores de um atacante. Leia sobre [defesa contra prompt injection](@guide:prompt-injection) antes de agir sobre ele automaticamente.
 
-## Quando este conselho não serve
-
+## Quando isto não se aplica
 Se é uma pessoa que lê a resposta, texto simples costuma ser melhor. Se a saída é um texto longo, colocar tudo numa única string JSON aumenta o risco de escape e agrega pouco. E se uma regra ou expressão regular consegue extrair o campo com exatidão, talvez você nem precise de um modelo.
 
-## Para ir além
+## Para se aprofundar
 
 A decodificação restrita limita quais tokens o modelo pode produzir para que a saída caiba numa gramática construída a partir do seu esquema. A Anthropic documenta consequências para as quais vale se preparar: o primeiro uso de um esquema adiciona latência de compilação, as gramáticas compiladas ficam em cache por 24 horas desde o último uso e esquemas complexos podem ser rejeitados com erro 400. Campos opcionais e tipos de união aumentam a complexidade.
 

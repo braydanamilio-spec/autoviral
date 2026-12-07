@@ -62,7 +62,7 @@ A ferramenta pede o microfone com cancelamento de eco e supressão de ruído lig
 
 A sua voz e o som do computador são duas fontes separadas. O navegador decide se pode oferecer a segunda. A [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getDisplayMedia) explica que uma faixa de áudio só é incluída se o áudio for compatível e estiver disponível para o que você escolheu compartilhar.
 
-Então procure na janela de compartilhamento uma chave para compartilhar o áudio. Tente compartilhar uma aba do navegador em vez da tela inteira, se o som vem de uma página web. Se nenhum áudio compartilhado chegar, a ferramenta mostra um aviso de que a gravação não vai incluí-lo. Leia esse aviso antes de falar por vinte minutos.
+Então procure na janela de compartilhamento uma opção para compartilhar o áudio. Tente compartilhar uma aba do navegador em vez da tela inteira, se o som vem de uma página web. Se nenhum áudio compartilhado chegar, a ferramenta mostra um aviso de que a gravação não vai incluí-lo. Leia esse aviso antes de falar por vinte minutos.
 
 Se o navegador não conseguir misturar duas fontes, a ferramenta grava apenas o microfone e avisa. Quando consegue, mistura as duas em uma só faixa. Não dá para reequilibrá-las depois, então deixe o volume do outro som baixo o bastante para a sua voz ficar clara.
 
@@ -70,11 +70,11 @@ Se o navegador não conseguir misturar duas fontes, a ferramenta grava apenas o 
 
 | Sintoma | Causa provável | O que tentar |
 | --- | --- | --- |
-| Mensagem "O compartilhamento de tela foi cancelado ou bloqueado" | Você fechou a janela de compartilhamento, ou o sistema bloqueia | Comece de novo; confira a permissão do sistema |
+| Mensagem “O compartilhamento de tela foi cancelado ou bloqueado” | Você fechou a janela de compartilhamento, ou o sistema bloqueia | Comece de novo; confira a permissão do sistema |
 | Nada para escolher em um Mac | O navegador não tem permissão de tela | Menu Apple, System Settings, Privacy & Security, [Screen & System Audio Recording](https://support.apple.com/guide/mac-help/control-access-screen-system-audio-recording-mchld6aa7d23/mac) (nomes em inglês) |
 | Botão de começar acinzentado | Falta ao navegador um recurso necessário | Leia o aviso acima dos controles; tente outro navegador atual |
 | Webcam sobreposta recusada | Gravação de canvas ou câmera indisponível | Desmarque a sobreposição e grave só a tela |
-| "Nenhuma câmera ou microfone encontrado" | Falta o dispositivo | Conecte-o ou desmarque essa opção |
+| “Nenhuma câmera ou microfone encontrado” | Falta o dispositivo | Conecte-o ou desmarque essa opção |
 
 O compartilhamento de tela precisa começar com um clique e você precisa autorizar toda vez. É assim que a interface do navegador foi projetada, não é um defeito.
 
@@ -143,17 +143,17 @@ unknown: no tracks recognised
 
 Para o seu próprio arquivo, substitua tudo do comentário da amostra para baixo por `print(report(open("recording.webm", "rb").read()))`. Ele lê o arquivo inteiro na memória. É uma busca rápida por marcadores, não um parser completo, então pode deixar passar outros codecs ou casar bytes por acaso. Para uma resposta completa, o [ffprobe com `-show_streams`](https://ffmpeg.org/ffprobe.html) lista cada fluxo.
 
-Sem faixa de áudio significa que a fonte nunca foi capturada: volte à permissão e às caixas de seleção. Uma faixa silenciosa aponta para o microfone errado ou mudo.
+Ausência de faixa de áudio significa que a fonte nunca foi capturada: volte à permissão e às caixas de seleção. Uma faixa silenciosa aponta para o microfone errado ou mudo.
 
 ## Antes da gravação valendo
 
 Feche notificações e qualquer coisa privada. Uma gravação da tela inteira captura tudo o que aparecer, então prefira uma única janela ou aba. Não mostre senhas nem chaves. Avise as pessoas se a voz ou o rosto delas for gravado. Nossa [política de privacidade](@page:privacy) cobre este site, e o [checklist de uso seguro de IA](@res:safety) ajuda se depois você enviar o arquivo a um serviço de IA.
 
-Depois, você pode querer [nivelar o volume](@guide:audio-loudness), [reduzir o ruído de fundo](@guide:denoise-audio) ou [transformar a gravação em texto](@guide:transcribe-audio). Para publicar, veja [IA para criadores do YouTube](@guide:ai-for-youtube-creators) e o [checklist do fluxo grátis](@res:free-workflow).
+Depois, você pode querer [nivelar o volume](@guide:audio-loudness), [reduzir o ruído de fundo](@guide:denoise-audio) ou [transformar a gravação em texto](@guide:transcribe-audio). Para publicar, veja [IA para criadores do YouTube](@guide:ai-for-youtube-creators) e o [checklist do workflow grátis](@res:free-workflow).
 
 ## Para se aprofundar
 
-**Por que o cronômetro continua correndo.** A ferramenta conduz o cronômetro e o desenho da sobreposição a partir de um processo em segundo plano, porque os temporizadores da página ficam mais lentos em abas ocultas. Isso ajuda, mas não promete a taxa de quadros completa.
+**Por que o cronômetro continua correndo.** A ferramenta controla o cronômetro e o desenho da sobreposição a partir de um processo em segundo plano, porque os temporizadores da página ficam mais lentos em abas ocultas. Isso ajuda, mas não promete a taxa de quadros completa.
 
 **Memória.** O gravador coleta dados a cada segundo e monta um único arquivo no final. Gravações longas precisam de mais memória. Grave em partes qualquer coisa importante.
 

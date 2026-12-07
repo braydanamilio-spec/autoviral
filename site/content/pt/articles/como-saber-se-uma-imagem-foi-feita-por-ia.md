@@ -25,7 +25,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Não dá para saber com segurança se uma imagem foi gerada por IA só de olhar para ela. A abordagem mais útil combina quatro verificações, nesta ordem: **descobrir de onde a imagem veio**, **ler os dados de procedência do arquivo**, **consultar um detector de marca d'água que cubra a ferramenta provável** e, só então, **procurar falhas visuais**. Um resultado positivo de um sinal confiável pode lhe dizer algo. Um resultado negativo quase nunca prova que a imagem é real.
 
-Por isso, a resposta honesta para "isto é IA?" muitas vezes é "não dá para saber". Isso continua sendo útil: se uma imagem quer fazer você pagar, compartilhar ou entrar em pânico, não conseguir confirmá-la já é motivo suficiente para esperar.
+Por isso, a resposta honesta para “isto é IA?” muitas vezes é “não dá para saber”. Isso continua sendo útil: se uma imagem quer fazer você pagar, compartilhar ou entrar em pânico, não conseguir confirmá-la já é motivo suficiente para esperar.
 
 ## O que cada verificação pode e não pode dizer
 
@@ -122,9 +122,9 @@ O Google incorpora uma marca d'água invisível chamada SynthID no conteúdo dos
 - O Gemini também pode ler Content Credentials da versão 2.2 em diante de produtos listados; metadados armazenados remotamente não são aceitos.
 - Há limites de tamanho de arquivo e uma cota diária.
 
-Ou seja, "o Gemini não encontrou SynthID" é uma afirmação restrita, não um atestado de que está tudo certo. Além disso, enviar o arquivo o entrega a um terceiro. Não envie documentos de identidade, imagens médicas ou fotos privadas de outras pessoas sem pensar; veja o [checklist de configurações de privacidade em IA](@guide:ai-privacy-checklist).
+Ou seja, “o Gemini não encontrou SynthID” é uma afirmação restrita, não um atestado de que está tudo certo. Além disso, enviar o arquivo o entrega a um terceiro. Não envie documentos de identidade, imagens médicas ou fotos privadas de outras pessoas sem pensar; veja o [checklist de configurações de privacidade em IA](@guide:ai-privacy-checklist).
 
-Sites que prometem uma única nota de "probabilidade de IA" merecem cautela. Pergunte com quais geradores foram testados, o que fazem com arquivos redimensionados ou recomprimidos e onde as evidências estão publicadas. Se você não conseguir descobrir, não trate a nota como prova.
+Sites que prometem uma única nota de “probabilidade de IA” merecem cautela. Pergunte com quais geradores foram testados, o que fazem com arquivos redimensionados ou recomprimidos e onde as evidências estão publicadas. Se você não conseguir descobrir, não trate a nota como prova.
 
 ## Passo 4: olhe a imagem, como último passo
 
@@ -153,7 +153,7 @@ A conclusão correta é **não verificado**. Não compartilhe. Você não precis
 
 ## Quando há dinheiro ou segurança em jogo
 
-Uma imagem falsa muitas vezes é só uma parte de um golpe: um "parente" no hospital, uma "encomenda" com foto de avaria, o perfil de alguém que você nunca encontrou. Nesses casos, pare de analisar pixels e confirme quem é a pessoa por um canal em que você já confia. O guia sobre ligações de golpe com voz de IA e deepfake explica como combinar isso com a sua família.
+Uma imagem falsa muitas vezes é só uma parte de um golpe: um “parente” no hospital, uma “encomenda” com foto de avaria, o perfil de alguém que você nunca encontrou. Nesses casos, pare de analisar pixels e confirme quem é a pessoa por um canal em que você já confia. O guia sobre [golpes por ligação com voz de IA e deepfake](@guide:voice-clone-scams) explica como combinar isso com a sua família.
 
 Para os hábitos do dia a dia com ferramentas de IA, o [guia de uso seguro de IA](@guide:safety) e o [checklist de uso seguro de IA para imprimir](@res:safety) são bons companheiros. Se você mesmo publica imagens, diga quando a IA as criou ou alterou; a nossa [divulgação de conteúdo de IA](@page:ai) mostra um jeito de declarar isso.
 
@@ -163,7 +163,7 @@ Dois tipos de ferramenta são fáceis de confundir. Um **verificador de procedê
 
 Mesmo uma assinatura válida deixa uma pergunta: você confia em quem assinou, e o que exatamente essa pessoa ou entidade afirmou? O documento explicativo da C2PA atribui a um signatário apenas afirmações específicas listadas e diz que a identidade não é coberta pela especificação principal por si só. Leia o que o registro diz em vez de parar no selo.
 
-## Pontos principais
+## Principais pontos
 
 - Comece pela fonte, não pelos pixels.
 - Um acerto pode informar; uma ausência prova muito pouco.
@@ -186,4 +186,4 @@ Use-os para levantar dúvidas, não para resolvê-las. Verifique a fonte e, dian
 
 ### O que escrever se eu não conseguir decidir?
 
-Diga "Não consegui verificar esta imagem" e liste o que você conferiu. Isso é mais útil do que um palpite confiante.
+Diga “Não consegui verificar esta imagem” e liste o que você conferiu. Isso é mais útil do que um palpite confiante.

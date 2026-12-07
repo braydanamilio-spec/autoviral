@@ -21,13 +21,13 @@ opening: definition-contrast
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-**Ferramentas de IA para pequenas empresas** não são um robô que toca o seu negócio. São um primeiro rascunho mais rápido de um trabalho que você já faz: a resposta que você teria escrito, a descrição de produto que teria digitado, as anotações que teria arrumado. Essa diferença decide tudo o que vem a seguir, porque um rascunho pode ser conferido antes de chegar ao cliente, e uma ação autônoma não pode ser "desenviada".
+**Ferramentas de IA para pequenas empresas** não são um robô que toca o seu negócio. São um primeiro rascunho mais rápido de um trabalho que você já faz: a resposta que você teria escrito, a descrição de produto que teria digitado, as anotações que teria arrumado. Essa diferença decide tudo o que vem a seguir, porque um rascunho pode ser conferido antes de chegar ao cliente, e uma ação autônoma não pode ser “desenviada”.
 
 Por isso, em vez de uma lista de ferramentas, este guia é uma árvore de decisão. Parta da sua situação, responda sim ou não e termine em uma recomendação com suas contrapartidas. Nomes de produtos, planos e preços mudam com frequência, então consulte as páginas atuais de cada fornecedor antes de pagar por qualquer coisa.
 
 ## Passo 1: qual é a tarefa?
 
-Responda na ordem. Pare no primeiro "sim".
+Responda na ordem. Pare no primeiro “sim”.
 
 - **Você escreve quase a mesma mensagem várias e várias vezes (respostas, anúncios, legendas)?**
   - Sim: vá para o Ramo A, rascunhos de respostas.
@@ -52,7 +52,7 @@ Responda na ordem. Pare no primeiro "sim".
    - Sim: só rascunho, quem envia é você.
    - Não: primeiro rascunhos por algumas semanas; considere o envio automático só para respostas com link de rastreamento depois de um período sem falhas.
 
-A montagem são seis movimentos: reunir de dez a vinte das suas melhores respostas antigas, escrever cinco regras de voz, escrever a ficha de fatos, combinar tudo em um prompt reutilizável, testar em mensagens antigas e entrar no ar em modo rascunho. O prompt está na seção "Para se aprofundar", mais abaixo.
+A montagem são seis movimentos: reunir de dez a vinte das suas melhores respostas antigas, escrever cinco regras de voz, escrever a ficha de fatos, combinar tudo em um prompt reutilizável, testar em mensagens antigas e entrar no ar em modo rascunho. O prompt está na seção “Para se aprofundar”, mais abaixo.
 
 ### Ramo B: automação
 
@@ -61,11 +61,11 @@ A montagem são seis movimentos: reunir de dez a vinte das suas melhores respost
 
 ### Ramo C: resumos
 
-Use um assistente (por exemplo o Gemini, que o Google descreve na [ajuda dos apps do Gemini](https://support.google.com/gemini/answer/13275745) como capaz de resumir temas complexos) para achar os fatos e depois confira no original os que importam. Peça que ele diga de qual seção veio cada fato e que escreva "não informado" quando faltar algo.
+Use um assistente (por exemplo o Gemini, que o Google descreve na [ajuda dos apps do Gemini](https://support.google.com/gemini/answer/13275745) como capaz de resumir temas complexos) para achar os fatos e depois confira no original os que importam. Peça que ele diga de qual seção veio cada fato e que escreva “não informado” quando faltar algo.
 
 ### Ramo D: peso jurídico, financeiro ou de segurança
 
-Deixe a decisão com uma pessoa qualificada. A IA pode, no máximo, ajudar você a preparar perguntas para ela. Este é o único ramo em que a recomendação correta é "não automatize".
+Deixe a decisão com uma pessoa qualificada. A IA pode, no máximo, ajudar você a preparar perguntas para ela. Este é o único ramo em que a recomendação correta é “não automatize”.
 
 ## Passo 2: qual categoria de ferramenta?
 
@@ -114,21 +114,21 @@ Modos de falha que vale vigiar:
 - **Desvio de voz.** Depois de muitas edições o prompt fica contraditório. Releia todo mês.
 - **Exagero nos anúncios.** O texto de produto redigido pode acrescentar benefícios que você não consegue sustentar. Confira cada afirmação.
 
-Para manter a sua voz, acrescente em cada mensagem um detalhe que só você saberia, mantenha no prompt uma lista de "nunca dizer" e leia cada rascunho em voz alta uma vez.
+Para manter a sua voz, acrescente em cada mensagem um detalhe que só você saberia, mantenha no prompt uma lista de “nunca dizer” e leia cada rascunho em voz alta uma vez.
 
-**Quando este conselho NÃO se aplica.** Se você lida com dados regulados, como registros de saúde ou financeiros, ou vende produtos em que uma informação errada pode machucar alguém, busque orientação profissional antes de qualquer passo com IA. E se você recebe só um punhado de mensagens por semana, respostas salvas são mais simples.
+**Quando isto não se aplica:** Se você lida com dados regulados, como registros de saúde ou financeiros, ou vende produtos em que uma informação errada pode machucar alguém, busque orientação profissional antes de qualquer passo com IA. E se você recebe só um punhado de mensagens por semana, respostas salvas são mais simples.
 
 ## Privacidade, honestidade e regras
 
-Antes de colar qualquer coisa em uma ferramenta, remova nomes, endereços e dados de pagamento, a menos que você tenha verificado os termos de tratamento de dados, leia as configurações de privacidade (inclusive se as conversas podem ser usadas para melhorar o produto) e nunca cole senhas ou números de cartão. Em marketing, a Comissão Federal de Comércio dos EUA (FTC) já [moveu ações contra alegações enganosas sobre IA](https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes); o princípio geral é que o que você afirma sobre o que seu produto ou serviço faz precisa ser verdadeiro, tenha a IA escrito a frase ou não. As regras variam por país e setor. Nosso guia sobre [como usar IA com segurança](@guide:safety) cobre os hábitos do dia a dia, e o [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) é uma referência gratuita para uma visão mais formal de risco. Para instruções mais afiadas, veja o [guia para escrever prompts](@guide:prompts) e o guia de engenharia de prompts.
+Antes de colar qualquer coisa em uma ferramenta, remova nomes, endereços e dados de pagamento, a menos que você tenha verificado os termos de tratamento de dados, leia as configurações de privacidade (inclusive se as conversas podem ser usadas para melhorar o produto) e nunca cole senhas ou números de cartão. Em marketing, a Comissão Federal de Comércio dos EUA (FTC) já [moveu ações contra alegações enganosas sobre IA](https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes); o princípio geral é que o que você afirma sobre o que seu produto ou serviço faz precisa ser verdadeiro, tenha a IA escrito a frase ou não. As regras variam por país e setor. Nosso guia sobre [como usar IA com segurança](@guide:safety) cobre os hábitos do dia a dia, e o [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) é uma referência gratuita para uma visão mais formal de risco. Para prompts mais precisos, veja o [guia para escrever prompts](@guide:prompts) e o guia de engenharia de prompts.
 
 ## Como saber se está funcionando
 
 Acompanhe dois números por um mês: o tempo até a primeira resposta e os segundos gastos editando cada rascunho. Se os rascunhos precisam de muita reescrita, conserte a ficha de fatos e as regras de voz antes de culpar a ferramenta. Se o tempo economizado é pequeno, tente outra tarefa. Mude uma coisa de cada vez.
 
-Pronto para colocar em prática? Baixe nosso [checklist gratuito de fluxo de trabalho com IA](@res:free-workflow) e mapeie sua primeira tarefa, a ferramenta e a etapa de revisão de uma só vez.
+Pronto para colocar em prática? Baixe nosso [checklist gratuito de workflow com IA](@res:free-workflow) e mapeie sua primeira tarefa, a ferramenta e a etapa de revisão de uma só vez.
 
-## Pontos-chave
+## Principais pontos
 
 - Parta de tarefas repetitivas, com muito texto e baixo risco, não de uma lista de ferramentas.
 - Dê ao assistente uma ficha de fatos e regras de voz, e mande sinalizar o que ele não sabe.

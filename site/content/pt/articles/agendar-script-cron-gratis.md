@@ -217,7 +217,7 @@ Sobre custo, a [página de cobrança do GitHub](https://docs.github.com/en/billi
 Siga esta ordem e pare na primeira resposta.
 
 1. **Rode à mão** com o comando exato que o agendador usa. Se falhar aqui, é um problema do script.
-2. **Olhe os logs.** Nenhuma linha nova significa que o script nem começou. Uma linha "skipped" significa que a trava estava ocupada. Uma linha "failed" vem com o erro. Um "start" sem "done" nem "failed" significa que ela ainda está rodando, travou ou foi morta.
+2. **Olhe os logs.** Nenhuma linha nova significa que o script nem começou. Uma linha “skipped” significa que a trava estava ocupada. Uma linha “failed” vem com o erro. Um “start” sem “done” nem “failed” significa que ela ainda está rodando, travou ou foi morta.
 3. **Verifique a máquina.** Ela estava ligada e acordada naquele horário?
 4. **Verifique o agendamento.** Confirme o fuso horário e os cinco campos.
 5. **Verifique o ambiente.** Compare caminhos completos, pasta de trabalho, conta de usuário e permissões.
@@ -227,11 +227,11 @@ Siga esta ordem e pare na primeira resposta.
 
 | Sintoma | Causa provável | Primeira ação |
 | --- | --- | --- |
-| "command not found" | `PATH` curto no agendador | Use caminhos completos |
-| "file not found" | Pasta de trabalho diferente | Monte os caminhos a partir de `__file__` |
-| Sempre "skipped" | Trava deixada por uma execução morta | Confirme que nada está rodando e apague a trava |
+| “command not found” | `PATH` curto no agendador | Use caminhos completos |
+| “file not found” | Pasta de trabalho diferente | Monte os caminhos a partir de `__file__` |
+| Sempre “skipped” | Trava deixada por uma execução morta | Confirme que nada está rodando e apague a trava |
 | Só funciona à mão | Variáveis ou permissões faltando | Registre o usuário e os nomes das variáveis, nunca os valores |
-| Chamadas web falham em rajadas | Limite de taxa | Adicione [novas tentativas com backoff](@guide:rate-limit-429) |
+| Chamadas web falham em rajadas | Limite de requisições | Adicione [novas tentativas com backoff](@guide:rate-limit-429) |
 | Saída duplicada | Dois agendadores têm a mesma tarefa | Remova um |
 
 Depois de cada correção, dispare uma execução e leia o log. Escreva uma linha sobre o que quebrou e o que você mudou.

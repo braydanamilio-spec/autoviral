@@ -43,7 +43,7 @@ O [manual do Audacity](https://manual.audacityteam.org/man/noise_reduction.html)
 Seguindo o manual (não rodamos o Audacity para este guia):
 
 1. Abra uma cópia da sua gravação.
-2. Selecione uma parte com **apenas ruído**, como uma pausa antes de você falar. O manual pede pelo menos 2048 amostras; quanto mais longa, melhor.
+2. Selecione uma parte com **apenas ruído**, como uma pausa antes de você falar. O manual pede pelo menos 2.048 amostras; quanto mais longa, melhor.
 3. Abra **Effect > Noise Removal and Repair > Noise Reduction** e clique em **Get Noise Profile**.
 4. Selecione o áudio a limpar e abra o efeito de novo.
 5. Ajuste, clique em **Preview** e depois aplique.
@@ -68,7 +68,7 @@ A [documentação de filtros](https://ffmpeg.org/ffmpeg-filters.html) informa o 
 - `tn`: acompanha um piso de ruído variável; desligado por padrão.
 - `om`: modo de saída; `om=n` entrega apenas o ruído removido, útil como conferência de ouvido.
 
-O filtro `highpass` remove o conteúdo abaixo de uma frequência de corte. O padrão documentado é 3000 Hz, o que arruinaria a fala, então sempre defina `f` você mesmo. Os 80 Hz usados aqui são o nosso valor inicial cauteloso; ouça com atenção as vozes graves.
+O filtro `highpass` remove o conteúdo abaixo de uma frequência de corte. O padrão documentado é 3.000 Hz, o que arruinaria a fala, então sempre defina `f` você mesmo. Os 80 Hz usados aqui são o nosso valor inicial cauteloso; ouça com atenção as vozes graves.
 
 O FFmpeg também tem o `anlmdn`, para ruído de banda larga usando médias não locais, e o `arnndn`, um removedor de ruído de fala por rede neural. O `arnndn` exige um arquivo de modelo que você precisa fornecer; use apenas um de uma fonte em que confie. Não testamos nenhum dos dois.
 
@@ -156,7 +156,7 @@ if __name__ == "__main__":
     assert db([0.0] * 10) == -120.0
 ```
 
-Rode `python3 floor.py`. Ele gera o próprio sinal de teste e imprimiu:
+Rode `python3 floor.py`. Ele gera o próprio sinal de teste e imprime:
 
 ```text
 floor -40.1 dBFS, loudest -17.0 dBFS, gap 23.2 dB, try nf=-40
@@ -168,7 +168,7 @@ Para a sua gravação, converta-a com `ffmpeg -i in.mp4 -vn -ac 1 -c:a pcm_s16le
 python3 -c "from floor import *; f, l = report(*read_mono('a.wav')); print(f, l, suggest_nf(f))"
 ```
 
-O comando presume que o arquivo tem pelo menos meio segundo sem fala. Se não tiver, o "piso" é na verdade fala baixa, e a sugestão sai alta demais. Um arquivo com silêncio digital vai indicar um piso irrealmente baixo. Trate o número como um primeiro palpite.
+O comando presume que o arquivo tem pelo menos meio segundo sem fala. Se não tiver, o “piso” é na verdade fala baixa, e a sugestão sai alta demais. Um arquivo com silêncio digital vai indicar um piso irrealmente baixo. Trate o número como um primeiro palpite.
 
 ## Ouça como um crítico
 
@@ -187,7 +187,7 @@ Aproxime o microfone da boca, desligue ventiladores quando for seguro, feche as 
 
 ## Onde a redução de ruído entra na ordem do trabalho
 
-Limpe o ruído primeiro e depois ajuste o nível, porque aumentar uma gravação aumenta também o ruído dela. Veja [como normalizar o volume](@guide:audio-loudness). Depois [faça as legendas](@guide:srt-subtitles) e só no fim [comprima o vídeo](@guide:compress-video). Para chamadas, veja [ata de reunião com IA](@guide:ai-meeting-notes); para o conjunto de ferramentas, [ferramentas de vídeo com IA grátis](@guide:free-ai-video-tools) e o [checklist gratuito do fluxo de trabalho](@res:free-workflow). O [Verificador de vídeo](/pt/apps/video-checker/) pode medir o loudness do resultado, embora não meça o ruído.
+Limpe o ruído primeiro e depois ajuste o nível, porque aumentar uma gravação aumenta também o ruído dela. Veja [como normalizar o volume](@guide:audio-loudness). Depois [faça as legendas](@guide:srt-subtitles) e só no fim [comprima o vídeo](@guide:compress-video). Para chamadas, veja [ata de reunião com IA](@guide:ai-meeting-notes); para o conjunto de ferramentas, [ferramentas de vídeo com IA grátis](@guide:free-ai-video-tools) e o [checklist gratuito de workflow](@res:free-workflow). O [Verificador de vídeo](/pt/apps/video-checker/) pode medir o loudness do resultado, embora não meça o ruído.
 
 ## Para se aprofundar
 

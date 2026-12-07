@@ -11,7 +11,7 @@ glance: Primeira escolha=obedecer ao Retry-After|Alternativa=backoff exponencial
 anchors: erro 429 rate limit|429 Too Many Requests em API|backoff exponencial em Python|retry em API de LLM
 sources: Claude: limites de uso|https://platform.claude.com/docs/en/api/rate-limits;;Claude: erros e novas tentativas|https://platform.claude.com/docs/en/api/errors;;OpenAI: limites de uso|https://developers.openai.com/api/docs/guides/rate-limits;;Gemini API: limites de uso|https://aistudio.google.com/docs/rate-limits;;RFC 6585: status 429|https://www.rfc-editor.org/rfc/rfc6585#section-4;;RFC 9110: Retry-After|https://www.rfc-editor.org/rfc/rfc9110.html;;Python: urllib.error|https://docs.python.org/3/library/urllib.error.html
 related: function-calling, caching, llm-tokens-per-second, agent-skills, tokens, agent-cost
-level: Intermediate
+level: Intermediário
 value: Uma função de retry testada com leitura de Retry-After, jitter, orçamento de tempo e detecção de limite de gasto, além de uma tabela que separa os tipos de 429.
 format: decision-tree
 opening: question
@@ -28,7 +28,7 @@ Recebeu `429 Too Many Requests` de uma API? **Espere e tente de novo um número 
 
 A [RFC 6585](https://www.rfc-editor.org/rfc/rfc6585#section-4) define o 429 como o status que indica que o usuário enviou requisições demais em um dado período. A resposta pode incluir `Retry-After`. O padrão não diz como um servidor conta requisições ou identifica você, então cada API tem suas próprias regras.
 
-Nas APIs de modelos de linguagem, "demais" muitas vezes não se refere à contagem de requisições. A [API do Claude](https://platform.claude.com/docs/en/api/rate-limits) mede requisições, tokens de entrada e tokens de saída por minuto. A [OpenAI](https://developers.openai.com/api/docs/guides/rate-limits) lista requisições e tokens por minuto e por dia, entre outros. O [Gemini](https://aistudio.google.com/docs/rate-limits) costuma medir requisições por minuto, tokens de entrada por minuto e requisições por dia, aplicados por projeto e não por chave de API. O primeiro limite que você atingir é o que o barra.
+Nas APIs de modelos de linguagem, “demais” muitas vezes não se refere à contagem de requisições. A [API do Claude](https://platform.claude.com/docs/en/api/rate-limits) mede requisições, tokens de entrada e tokens de saída por minuto. A [OpenAI](https://developers.openai.com/api/docs/guides/rate-limits) lista requisições e tokens por minuto e por dia, entre outros. O [Gemini](https://aistudio.google.com/docs/rate-limits) costuma medir requisições por minuto, tokens de entrada por minuto e requisições por dia, aplicados por projeto e não por chave de API. O primeiro limite que você atingir é o que o barra.
 
 Assim, dez requisições muito longas podem ser limitadas enquanto cem curtas passam. [O que são tokens](@guide:tokens) explica a unidade, e o [contador de tokens de IA](/pt/apps/ai-token-counter/) ajuda a estimar o tamanho de um prompt.
 
@@ -181,7 +181,7 @@ Para chamar uma API ao vivo, faça de `send` uma função que execute uma única
 - **A dica do servidor vence sua fórmula.** O exemplo espera o tempo indicado mais um pouco de jitter, nunca menos.
 - **O jitter espalha os clientes.** Se muitos workers falham juntos e todos dormem exatamente dois segundos, colidem de novo juntos.
 - **Dois limites, não um.** Um número máximo de tentativas e um orçamento total de tempo. Se o servidor pede uma hora, uma requisição web não deve ficar pendurada por uma hora.
-- **O último erro é relançado.** Quem chama vê o status real em vez de um vago "falhou". O corpo já foi lido a essa altura, então salve-o dentro de `error_codes` se quiser registrá-lo.
+- **O último erro é relançado.** Quem chama vê o status real em vez de um vago “falhou”. O corpo já foi lido a essa altura, então salve-o dentro de `error_codes` se quiser registrá-lo.
 
 ## Confira seu SDK antes de adicionar um loop
 
@@ -208,9 +208,9 @@ Repetir uma leitura é inofensivo. Repetir uma ação pode não ser. A RFC 9110 
 
 Isso importa em loops de agentes. Se um [agente que usa ferramentas](@guide:function-calling) já enviou um e-mail e a próxima requisição ao modelo retorna 429, repita apenas a requisição ao modelo. Não reinicie o loop inteiro nem envie o e-mail de novo. Registre o que já foi feito, usando uma chave de idempotência se o serviço de destino aceitar.
 
-## Quando este conselho não serve
+## Quando isto não se aplica
 
-Se uma pessoa está esperando na tela, esperas longas são um atendimento ruim. Mostre que o serviço está ocupado e ofereça tentar de novo. Se você roda tarefas sem supervisão, por exemplo em um primeiro fluxo de automação, coloque o item com falha em uma fila e avise alguém quando ele continuar falhando.
+Se uma pessoa está esperando na tela, esperas longas são um atendimento ruim. Mostre que o serviço está ocupado e ofereça tentar de novo. Se você roda tarefas sem supervisão, por exemplo no seu primeiro workflow de automação, coloque o item com falha em uma fila e avise alguém quando ele continuar falhando.
 
 ## Para se aprofundar
 

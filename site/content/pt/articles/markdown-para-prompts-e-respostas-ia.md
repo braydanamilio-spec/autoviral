@@ -37,7 +37,7 @@ Uma tabela com as colunas: item, responsável, data.
 
 Esse é o Markdown de que você mais precisa: **`##` para seções, `-` para listas, `**negrito**` para o raro limite essencial, crases para trechos exatos e três crases em volta de código colado**. Quando uma resposta volta cheia de símbolos soltos, geralmente é Markdown exibido por um programa que não o renderiza.
 
-Markdown é texto puro com algumas marcas que um programa pode transformar em formatação. Esta página é sobre ler e escrever essas marcas. Para saber o que dizer em um prompt, leia a [dissecação de um prompt](@guide:prompts) ou o experimento de engenharia de prompt.
+Markdown é texto puro com algumas marcas que um programa pode transformar em formatação. Esta página é sobre ler e escrever essas marcas. Para saber o que dizer em um prompt, leia a [dissecação de um prompt](@guide:prompts) ou o experimento de engenharia de prompts.
 
 Tanto a [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) quanto a [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) falam de estrutura nos guias de prompting. A OpenAI diz que cabeçalhos e listas em Markdown podem ajudar a marcar seções distintas. A Anthropic recomenda tags no estilo XML para separar tipos de conteúdo.
 
@@ -65,7 +65,7 @@ Confira estes:
 
 Use números quando a ordem importa e traços quando não importa. O [guia de escrita do GitHub](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) aninha um item recuando o marcador até ficar sob o primeiro caractere do texto do item pai.
 
-Uma regra discreta: no CommonMark, uma lista numerada só pode interromper um parágrafo se começar em 1. Se você continuar em "3." logo abaixo de uma frase, ele pode ficar dentro dessa frase. Uma linha em branco antes de cada lista evita a dúvida.
+Uma regra discreta: no CommonMark, uma lista numerada só pode interromper um parágrafo se começar em 1. Se você continuar em “3.” logo abaixo de uma frase, ele pode ficar dentro dessa frase. Uma linha em branco antes de cada lista evita a dúvida.
 
 ## Dissecação: ênfase, links e quebras de linha
 
@@ -90,7 +90,7 @@ total = price * quantity
 ~~~
 ```
 
-Uma cerca é uma linha com três ou mais crases ou tis antes e depois de um bloco. A palavra depois da cerca de abertura nomeia a linguagem. No CommonMark, a cerca de fechamento precisa usar o mesmo caractere e ser pelo menos tão longa quanto a de abertura.
+Uma cerca é uma linha com três ou mais crases ou til (~) antes e depois de um bloco. A palavra depois da cerca de abertura nomeia a linguagem. No CommonMark, a cerca de fechamento precisa usar o mesmo caractere e ser pelo menos tão longa quanto a de abertura.
 
 Isso importa quando o próprio material contém cercas. Envolva o lado de fora em uma cerca mais longa, ou no outro caractere, para que a interna não encerre o bloco cedo. Uma cerca que nunca é fechada transforma o resto da mensagem em código.
 
@@ -120,11 +120,11 @@ Peça uma tabela quando for comparar itens nos mesmos campos. Se outro programa 
 
 ## Controle o formato da resposta
 
-Diga para onde o texto vai. "Vou colar isto em um campo de e-mail de texto puro, então escreva parágrafos simples sem símbolos de Markdown" é mais claro do que "sem formatação".
+Diga para onde o texto vai. “Vou colar isto em um campo de e-mail de texto puro, então escreva parágrafos simples sem símbolos de Markdown” é mais claro do que “sem formatação”.
 
 O guia da Anthropic sugere dizer ao modelo o que fazer, em vez de só o que evitar. Diz também que o estilo do seu prompt pode influenciar o estilo da resposta, então um prompt com menos Markdown pode levar a menos Markdown de volta. Trate isso como algo a testar na sua própria ferramenta, não como garantia.
 
-Se você quer o mesmo formato em toda conversa, coloque a regra em um prompt de sistema ou nas instruções personalizadas da ferramenta.
+Se você quer o mesmo formato em toda conversa, coloque a regra em um prompt do sistema ou nas instruções personalizadas da ferramenta.
 
 ## Leia uma resposta de IA com o mesmo olhar
 

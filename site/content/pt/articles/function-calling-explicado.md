@@ -11,7 +11,7 @@ glance: Quem executa o código=sua aplicação|Ligação entre chamada e resulta
 anchors: o que é function calling|uso de ferramentas em LLM|como funciona function calling|IA chamar uma função
 sources: Claude: visão geral do uso de ferramentas|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: definir ferramentas|https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools;;Claude: tratar chamadas de ferramentas|https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls;;OpenAI: function calling|https://developers.openai.com/api/docs/guides/function-calling;;Gemini API: function calling|https://aistudio.google.com/docs/function-calling
 related: agents, structured-output, mcp-config-errors, mcp, prompt-injection
-level: Intermediate
+level: Intermediário
 value: Um loop de ferramentas testado offline que trata chamadas paralelas, ferramentas desconhecidas, buscas com falha e ações de escrita recusadas, além de um mapa dos nomes de campos em três APIs.
 format: explainer-deep
 opening: definition-contrast
@@ -31,7 +31,7 @@ Essa diferença importa. O modelo propõe; sua aplicação age, e sua aplicaçã
 Imagine que um cliente pergunta a um bot de suporte onde está o pedido A100. O modelo nunca viu seu banco de dados. A troca acontece assim:
 
 1. Seu app envia a pergunta junto com a descrição de uma ferramenta `get_order`.
-2. O modelo responde, na prática, "chame `get_order` com `order_id` A100".
+2. O modelo responde, na prática, “chame `get_order` com `order_id` A100”.
 3. Seu código procura o pedido.
 4. Seu app envia uma nova requisição com as mensagens anteriores e o resultado.
 5. O modelo escreve a resposta ou pede outra ferramenta.
@@ -44,7 +44,7 @@ Isso é diferente de [saída JSON estruturada](@guide:structured-output). A saí
 
 Uma definição tem três partes: um nome, uma descrição e um esquema para os parâmetros. Na API do Claude, são `name`, `description` e `input_schema`, e a [documentação](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) afirma que descrições detalhadas são, de longe, o fator mais importante no desempenho das ferramentas.
 
-Uma descrição fraca diz "Obtém um pedido". Uma útil diz o que a ferramenta retorna, quando usá-la, quando não usar e como é cada argumento. Por exemplo:
+Uma descrição fraca diz “Obtém um pedido”. Uma útil diz o que a ferramenta retorna, quando usá-la, quando não usar e como é cada argumento. Por exemplo:
 
 ```text
 get_order: Consulta um pedido pelo seu id (uma letra seguida de dígitos).
@@ -52,7 +52,7 @@ Retorna o status e a cidade de destino. Use quando o usuário perguntar sobre
 um pedido específico. Não busca por nome de cliente e não altera nada.
 ```
 
-Coloque as regras de comportamento do assistente inteiro no prompt de sistema, e as regras sobre uma função na descrição dessa função.
+Coloque as regras de comportamento do assistente inteiro no prompt do sistema, e as regras sobre uma função na descrição dessa função.
 
 ## A mesma ideia, três conjuntos de nomes
 
@@ -183,7 +183,7 @@ Para uma versão imprimível das perguntas de projeto, veja o [checklist de dese
 
 ## Quando você não deve usar
 
-Se seu programa já sabe qual função chamar, chame. Um passo fixo como "busque o pedido e depois resuma" não precisa de decisão do modelo: faça a consulta você mesmo e coloque o resultado no prompt. É mais barato de testar e tem menos formas de falhar.
+Se seu programa já sabe qual função chamar, chame. Um passo fixo como “busque o pedido e depois resuma” não precisa de decisão do modelo: faça a consulta você mesmo e coloque o resultado no prompt. É mais barato de testar e tem menos formas de falhar.
 
 O uso de ferramentas se justifica quando a escolha depende do que a pessoa escreveu. Se quiser compartilhar as mesmas ferramentas entre várias aplicações de IA, veja o [MCP](@guide:mcp), um protocolo para expô-las.
 
@@ -193,7 +193,7 @@ O uso de ferramentas se justifica quando a escolha depende do que a pessoa escre
 
 **Ferramentas demais prejudicam a seleção.** A OpenAI sugere, como diretriz flexível, manter menos de 20 funções disponíveis no início de um turno. A página do Gemini diz que a precisão da seleção cai à medida que os candidatos aumentam. Una as quase duplicadas e carregue ferramentas raras só quando necessário.
 
-**Esquemas estritos.** Claude e OpenAI oferecem `strict: true`. Na OpenAI, o modo estrito exige `additionalProperties: false` em cada objeto e todas as propriedades listadas em `required`; um valor opcional é expresso permitindo `null`. O modo estrito restringe o formato, não se os valores fazem sentido. Se os argumentos chegarem como uma string quebrada enquanto você depura à mão, o [corretor de JSON](/pt/apps/llm-json-fixer/) pode ajudar a ver por quê.
+**Esquemas estritos.** Claude e OpenAI oferecem `strict: true`. Na OpenAI, o modo estrito exige `additionalProperties: false` em cada objeto e todas as propriedades listadas em `required`; um valor opcional é expresso permitindo `null`. O modo estrito restringe o formato, não se os valores têm sentido. Se os argumentos chegarem como uma string quebrada enquanto você depura à mão, o [corretor de JSON](/pt/apps/llm-json-fixer/) pode ajudar a ver por quê.
 
 **Controlar a escolha.** Cada API tem uma configuração `tool_choice`: automática, forçada ou nenhuma, com grafias diferentes. A Anthropic documenta que alguns modelos rejeitam o uso forçado de ferramentas, então verifique antes de depender disso.
 

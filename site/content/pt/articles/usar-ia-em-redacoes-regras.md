@@ -32,15 +32,15 @@ Não existe uma regra única no mundo todo. Duas páginas oficiais de universida
 
 | Pergunta | Página para estudantes da University of Sydney | Página de orientação da University of Birmingham |
 |---|---|---|
-| Onde a IA pode ser usada? | Avaliações abertas permitem; as supervisionadas ("seguras") em geral proíbem, a menos que o programa da disciplina permita | O trabalho ou o módulo decide se é permitido |
+| Onde a IA pode ser usada? | Avaliações abertas permitem; as supervisionadas (“seguras”) em geral proíbem, a menos que o programa da disciplina permita | O trabalho ou o módulo decide se é permitido |
 | O que precisa ser declarado? | O uso de IA, incluindo ferramentas de tradução, paráfrase e referências; a correção básica de ortografia e gramática fica de fora | Se a IA foi usada como apoio à avaliação, com o nome da ferramenta e a descrição do uso |
 | O que podem pedir que você mostre? | Recomenda-se guardar registros de uso e cópias das respostas da IA | Prompts, respostas e as mudanças que você fez |
 
-As duas páginas foram lidas em 5 de dezembro de 2026 e podem mudar. Elas valem para os próprios alunos dessas universidades, não para você, a menos que estude lá. O que conta é a instrução do seu professor para este trabalho.
+As duas páginas foram lidas em 2026-12-05 e podem mudar. Elas valem para os próprios alunos dessas universidades, não para você, a menos que estude lá. O que conta é a instrução do seu professor para este trabalho.
 
 ## Antes de abrir a ferramenta de IA
 
-- Leia o enunciado do trabalho, o programa da disciplina e a política de integridade da sua instituição. Procure em cada um por "IA", "generativa" e "assistência".
+- Leia o enunciado do trabalho, o programa da disciplina e a política de integridade da sua instituição. Procure em cada um por “IA”, “generativa” e “assistência”.
 - Descubra quais usos são permitidos: explicar um tema, brainstorming, roteiro, comentários sobre um rascunho, correção de linguagem ou tradução. Permissão para um não é permissão para todos.
 - Confira como declarar o uso e se você precisa guardar ou entregar suas conversas.
 - Se a regra não diz nada, não leia o silêncio como um sim. Pergunte.
@@ -63,11 +63,11 @@ Quando esses usos são permitidos, o raciocínio continua com você. Quando não
 
 | Etapa | Pedido razoável | O que continua sendo trabalho seu |
 |---|---|---|
-| Compreensão | "Explique esta ideia e depois me faça perguntas sobre ela" | Ler os textos indicados |
-| Pergunta | "O que está vago na minha pergunta de pesquisa?" | Escolher a pergunta |
-| Roteiro | "Que objeção o meu roteiro ignora?" | Decidir o argumento |
-| Rascunho | "Liste os parágrafos em que a tese não está clara. Não reescreva" | Escrever e revisar |
-| Fontes | "Sugira termos de busca para este tema" | Encontrar, ler e citar as fontes |
+| Compreensão | “Explique esta ideia e depois me faça perguntas sobre ela” | Ler os textos indicados |
+| Pergunta | “O que está vago na minha pergunta de pesquisa?” | Escolher a pergunta |
+| Roteiro | “Que objeção o meu roteiro ignora?” | Decidir o argumento |
+| Rascunho | “Liste os parágrafos em que a tese não está clara. Não reescreva” | Escrever e revisar |
+| Fontes | “Sugira termos de busca para este tema” | Encontrar, ler e citar as fontes |
 
 Um prompt que define o limite logo no começo:
 
@@ -100,7 +100,7 @@ Um registro custa um minuto por sessão e responde à maioria das perguntas depo
 | (data) | (nome e versão) | Lacunas no meu roteiro | Acrescentei um contra-argumento que eu mesmo escrevi |
 | (data) | (nome e versão) | Significado de um termo | Conferi no livro da disciplina |
 
-Isso também ajuda se alguém duvidar de que você escreveu o trabalho. Programas de detecção podem errar, porque a confiabilidade dos detectores de texto de IA é limitada. Seus rascunhos e notas mostram como a redação cresceu.
+Isso também ajuda se alguém duvidar de que você escreveu o trabalho. Programas de detecção podem errar, como explica o guia sobre [a confiabilidade dos detectores de texto de IA](@guide:ai-writing-detectors). Seus rascunhos e notas mostram como a redação cresceu.
 
 ## Declare e cite o que você usou
 

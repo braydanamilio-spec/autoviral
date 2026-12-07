@@ -22,7 +22,7 @@ verified: 2026-12-05
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Você pode publicar uma música que uma IA fez para você? Muitas vezes sim, mas a expressão "direitos autorais de música com IA" esconde duas perguntas diferentes, e você precisa das duas respostas. **Você pode usá-la?** Isso depende principalmente do contrato com a ferramenta que a criou. **Você é titular de um direito autoral sobre ela?** Isso depende da lei do lugar onde você quer proteção e de quanto um ser humano realmente criou. Um plano pago pode responder à primeira sem resolver a segunda.
+Você pode publicar uma música que uma IA fez para você? Muitas vezes sim, mas a expressão “direitos autorais de música com IA” esconde duas perguntas diferentes, e você precisa das duas respostas. **Você pode usá-la?** Isso depende principalmente do contrato com a ferramenta que a criou. **Você é titular de um direito autoral sobre ela?** Isso depende da lei do lugar onde você quer proteção e de quanto um ser humano realmente criou. Um plano pago pode responder à primeira sem resolver a segunda.
 
 Este guia relata o que as páginas oficiais diziam na data de verificação indicada. Não é aconselhamento jurídico. Termos e regras mudam, então releia antes de um lançamento e consulte um advogado quando houver dinheiro de verdade ou o trabalho de outra pessoa envolvido.
 
@@ -42,7 +42,7 @@ O restante explica cada linha.
 
 Os termos de um gerador são um contrato. Dois serviços mostram como eles podem ser escritos de formas diferentes.
 
-Os [termos da Suno](https://suno.com/terms) ligam os direitos ao plano. Usuários do nível gratuito concordam em usar os resultados apenas para fins pessoais e não comerciais. Para assinantes pagos, a Suno cede os direitos que ela tiver sobre o resultado, e o uso comercial é limitado ao que foi obtido por um download permitido. Remixes feitos pelos recursos de remix são limitados a uso pessoal e não comercial, mesmo para assinantes. Os mesmos termos afirmam que a Suno não garante que existirá qualquer direito autoral sobre o resultado, nem que usá-lo não violará direitos de terceiros.
+Os [termos da Suno](https://suno.com/terms) ligam os direitos ao plano. Usuários do plano gratuito concordam em usar os resultados apenas para fins pessoais e não comerciais. Para assinantes pagos, a Suno cede os direitos que ela tiver sobre o resultado, e o uso comercial é limitado ao que foi obtido por um download permitido. Remixes feitos pelos recursos de remix são limitados a uso pessoal e não comercial, mesmo para assinantes. Os mesmos termos afirmam que a Suno não garante que existirá qualquer direito autoral sobre o resultado, nem que usá-lo não violará direitos de terceiros.
 
 Os [termos de música da ElevenLabs](https://elevenlabs.io/music-terms) dizem que, entre você e a empresa, você mantém os direitos que tiver sobre o que envia e o que recebe. O que você pode fazer com o resultado ainda é definido por uma tabela do seu plano, que lista exclusões e diz onde é permitido lançar em serviços de streaming. Os termos também tornam você responsável por revisar o resultado quanto a liberações antes de publicar.
 
@@ -57,7 +57,7 @@ São dois exemplos, não um ranking. Seja qual for a ferramenta, encontre as res
 | O que acontece depois que eu cancelar? | Os direitos de faixas antigas podem continuar ou não |
 | Quem responde se alguém reclamar? | Muitas vezes é você |
 
-Expressões como "livre de royalties" ou "é sua" em uma propaganda não são o contrato. Leia o contrato. Se você quer um caminho mais barato para a trilha de um vídeo, compare com as opções em [ferramentas de vídeo com IA grátis](@guide:free-ai-video-tools).
+Expressões como “livre de royalties” ou “é sua” em uma propaganda não são o contrato. Leia o contrato. Se você quer um caminho mais barato para a trilha de um vídeo, compare com as opções em [ferramentas de vídeo com IA grátis](@guide:free-ai-video-tools).
 
 ## Pergunta 2: a música pode ser protegida por direito autoral?
 
@@ -65,7 +65,7 @@ A resposta muda de país para país.
 
 **Estados Unidos.** O [anúncio do Copyright Office sobre a Parte 2 do relatório sobre IA](https://www.copyright.gov/newsnet/2025/1060.html) diz que o material generativo só pode ser protegido quando um autor humano determinou elementos expressivos suficientes. Isso pode incluir uma obra escrita por uma pessoa que continue perceptível no resultado, ou um arranjo ou modificação criativa feitos por uma pessoa. Apenas fornecer prompts não basta. Usar IA como auxílio não elimina, por si só, a proteção.
 
-**Vietnã.** Segundo o [resumo do Government News sobre o Decreto 134/2026/ND-CP](https://baochinhphu.vn/dieu-kien-de-tac-pham-do-ai-ho-tro-tao-ra-duoc-phap-luat-bao-ho-quyen-tac-gia-102260415163902936.htm) (em vietnamita, em vigor desde 9 de abril de 2026), uma obra feita com um sistema de IA só é protegida se um ser humano deu uma contribuição criativa significativa e decisiva, assume a responsabilidade pelo conteúdo e pela legalidade, e a obra não prejudica direitos sobre o material usado como entrada. O criador precisa conseguir demonstrar sua contribuição e declarar o uso de IA com honestidade quando uma autoridade competente pedir. Um produto feito inteiramente por IA não gera direito autoral. O mesmo resumo lista o que a contribuição humana inclui, entre outras coisas: fornecer material original próprio, escrever os comandos que guiam o sistema, avaliar, selecionar e editar os resultados, organizá-los e decidir o resultado final. Essa redação não é igual à posição americana sobre prompts, e esta página não pode dizer como uma autoridade a aplicaria à sua música. Guarde o histórico de prompts e os rascunhos, que o resumo cita como possíveis provas.
+**Vietnã.** Segundo o [resumo do Government News sobre o Decreto 134/2026/ND-CP](https://baochinhphu.vn/dieu-kien-de-tac-pham-do-ai-ho-tro-tao-ra-duoc-phap-luat-bao-ho-quyen-tac-gia-102260415163902936.htm) (em vietnamita, em vigor desde 2026-04-09), uma obra feita com um sistema de IA só é protegida se um ser humano deu uma contribuição criativa significativa e decisiva, assume a responsabilidade pelo conteúdo e pela legalidade, e a obra não prejudica direitos sobre o material usado como entrada. O criador precisa conseguir demonstrar sua contribuição e declarar o uso de IA com honestidade quando uma autoridade competente pedir. Um produto feito inteiramente por IA não gera direito autoral. O mesmo resumo lista o que a contribuição humana inclui, entre outras coisas: fornecer material original próprio, escrever os comandos que guiam o sistema, avaliar, selecionar e editar os resultados, organizá-los e decidir o resultado final. Essa redação não é igual à posição americana sobre prompts, e esta página não pode dizer como uma autoridade a aplicaria à sua música. Guarde o histórico de prompts e os rascunhos, que o resumo cita como possíveis provas.
 
 Em outros lugares, consulte o órgão nacional de direitos autorais. Não presuma que a resposta de um país vale para outro.
 
@@ -76,8 +76,8 @@ Na prática, uma faixa que você obteve com um único prompt e deixou sem altera
 A licença de uma ferramenta não pode dar direitos que nem você nem a ferramenta jamais tiveram.
 
 - **Letra.** Cole apenas palavras que você escreveu ou para as quais tem licença. Os termos da ElevenLabs, por exemplo, proíbem prompts que contenham uma parte substancial ou característica da letra de uma música.
-- **Nomes de artistas.** Os mesmos termos proíbem prompts que citem um artista. Pedir "uma música igual à de" um intérprete real é convite a problemas, mesmo quando a ferramenta aceita.
-- **Áudio enviado.** Um recurso de cover, remix ou "estenda este trecho" exige direitos sobre o trecho que você envia.
+- **Nomes de artistas.** Os mesmos termos proíbem prompts que citem um artista. Pedir “uma música igual à de” um intérprete real é convite a problemas, mesmo quando a ferramenta aceita.
+- **Áudio enviado.** Um recurso de cover, remix ou “estenda este trecho” exige direitos sobre o trecho que você envia.
 - **Vozes.** Não clone nem imite a voz de uma pessoa real sem permissão clara. Os riscos mais amplos estão em [golpes com voz de IA](@guide:voice-clone-scams).
 - **Capa.** A arte tem licença própria; veja [geradores de imagem com IA grátis](@guide:free-ai-image-generators).
 

@@ -56,7 +56,7 @@ Depois liste exemplos dos dois lados. As rejeições importam mais, porque um pa
 | `ord-2026-0042` | Não | Minúsculas |
 | `ORD-2026-0042` mais um espaço | Não | Caracteres no final |
 | `ORD-2026-0042` mais uma quebra de linha | Não | Quebra de linha final |
-| Algarismos indo-arábicos orientais | Não | "Dígito" mais amplo que 0-9 |
+| Algarismos indo-arábicos orientais | Não | “Dígito” mais amplo que 0-9 |
 
 ## Passo 2: pergunte à IA
 
@@ -197,7 +197,7 @@ Use um parser ou uma biblioteca quando a entrada tiver aninhamento ou uma gramá
 
 **Outros motores.** Este script de testes verifica apenas o comportamento do Python. Se o padrão for rodar em um navegador ou em um banco de dados, rode os mesmos casos lá.
 
-## Principais lições
+## Principais pontos
 
 - Escreva as regras e os casos de rejeição antes de ler o padrão da IA.
 - Valide com `re.fullmatch`, e use `[0-9]` quando quiser dizer dígitos ASCII.

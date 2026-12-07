@@ -1,7 +1,7 @@
 ---
 id: free-ai-image-generators
 title: Geradores de imagem com IA grátis: 6 mitos
-description: Seis mitos sobre geradores de imagem com IA grátis, de "grátis não tem condições" a "meu prompt me faz dono", conferidos em fontes oficiais.
+description: Seis mitos sobre geradores de imagem com IA grátis, de “grátis não tem condições” a “meu prompt me faz dono”, conferidos em fontes oficiais.
 date: 2027-01-20
 publish_at: 2027-01-20T12:00
 order: 128
@@ -23,13 +23,13 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 O U.S. Copyright Office (escritório de direitos autorais dos EUA), em suas páginas sobre direito autoral e inteligência artificial, afirma que o direito autoral protege a autoria humana e que um prompt sozinho em geral não torna você autor do que o modelo devolve (paráfrase; leia as [páginas sobre IA do Copyright Office](https://www.copyright.gov/ai/) para ver a redação exata). Esse único ponto corrige uma crença que muita gente tem ao experimentar pela primeira vez um **gerador de imagem com IA grátis**, e não é a única.
 
-Abaixo estão seis mitos comuns, cada um com o que é verdade e as evidências que você mesmo pode conferir. O guia não aponta uma ferramenta vencedora, porque recursos, cotas e termos mudam com frequência. Quando a evidência é "leia os termos", essa é a resposta honesta: os termos do seu plano são a fonte.
+Abaixo estão seis mitos comuns, cada um com o que é verdade e as evidências que você mesmo pode conferir. O guia não aponta uma ferramenta vencedora, porque recursos, cotas e termos mudam com frequência. Quando a evidência é “leia os termos”, essa é a resposta honesta: os termos do seu plano são a fonte.
 
 ## Seis mitos sobre geradores de imagem com IA grátis
 
-### Mito 1: "Grátis significa sem condições"
+### Mito 1: “Grátis significa sem condições”
 
-**A verdade:** os planos gratuitos normalmente trocam comodidade por restrições. Os números exatos variam de produto para produto e mudam, então leia a página de planos atual de cada ferramenta.
+**O que é verdade:** os planos gratuitos normalmente trocam comodidade por restrições. Os números exatos variam de produto para produto e mudam, então leia a página de planos atual de cada ferramenta.
 
 | Limite típico do plano gratuito | O que fazer |
 | --- | --- |
@@ -37,19 +37,19 @@ Abaixo estão seis mitos comuns, cada um com o que é verdade e as evidências q
 | Marcas d'água nas exportações | Veja se você pode removê-las ou precisa mantê-las |
 | Resolução menor | Serve para a web, arriscado para impressão |
 | Uso comercial restrito | Leia a licença antes de usar imagens num negócio |
-| Galerias públicas | Alguns serviços exibem publicamente as criações do plano grátis; confira antes de enviar material privado |
+| Galerias públicas | Alguns serviços exibem publicamente as criações do plano gratuito; confira antes de enviar material privado |
 
-**Evidência:** as páginas de planos e termos da ferramenta que você usa, na data em que gera. Guarde uma cópia. Para uma visão mais ampla de opções gratuitas em escrita, imagens e automação, veja as [melhores ferramentas de IA grátis](@guide:best-free-ai-tools) e nosso [guia do fluxo gratuito](@guide:free-workflow).
+**Evidência:** as páginas de planos e termos da ferramenta que você usa, na data em que gera. Guarde uma cópia. Para uma visão mais ampla de opções gratuitas em escrita, imagens e automação, veja as [melhores ferramentas de IA grátis](@guide:best-free-ai-tools) e nosso guia [Fluxo com IA grátis](@guide:free-workflow).
 
-### Mito 2: "Eu digitei o prompt, então o direito autoral é meu"
+### Mito 2: “Eu digitei o prompt, então o direito autoral é meu”
 
-**A verdade:** os termos da ferramenta podem conceder certos direitos a você, mas termos são um contrato, não a lei de direito autoral. O U.S. Copyright Office declarou que o direito autoral protege material com autoria humana suficiente, que prompts sozinhos em geral não bastam e que modificações ou arranjos feitos por pessoas podem ser protegidos. As regras diferem em outros países.
+**O que é verdade:** os termos da ferramenta podem conceder certos direitos a você, mas termos são um contrato, não a lei de direito autoral. O U.S. Copyright Office declarou que o direito autoral protege material com autoria humana suficiente, que prompts sozinhos em geral não bastam e que modificações ou arranjos feitos por pessoas podem ser protegidos. As regras diferem em outros países.
 
 **Evidência:** as [páginas sobre IA do Copyright Office](https://www.copyright.gov/ai/). Na prática, suas próprias edições, composições e seleções importam, e uma imagem puramente gerada pode ter proteção limitada.
 
-### Mito 3: "Um prompt bom o bastante conserta mãos, rostos e texto"
+### Mito 3: “Um prompt bom o bastante conserta mãos, rostos e texto”
 
-**A verdade:** prompts melhores melhoram composição, estilo e clima, mas os modelos de imagem aprendem padrões visuais, não as regras de ortografia ou anatomia. Eles costumam ter dificuldade com texto dentro de imagens, mãos e rostos, logotipos e marcas reais, personagens idênticos em várias imagens e diagramas ou gráficos precisos. Saem-se razoavelmente bem em ilustrações, fundos abstratos, imagens de clima e esboços rápidos de conceito.
+**O que é verdade:** prompts melhores melhoram composição, estilo e atmosfera, mas os modelos de imagem aprendem padrões visuais, não as regras de ortografia ou anatomia. Eles costumam ter dificuldade com texto dentro de imagens, mãos e rostos, logotipos e marcas reais, personagens idênticos em várias imagens e diagramas ou gráficos precisos. Saem-se razoavelmente bem em ilustrações, fundos abstratos, imagens de ambientação e esboços rápidos de conceito.
 
 **Evidência:** amplie qualquer resultado ao tamanho total e olhe mãos, olhos, bordas e letras. Um prompt estruturado ainda ajuda em todo o resto:
 
@@ -62,23 +62,23 @@ Clima e cor: [calmo, verdes quentes]
 Evitar: [texto, logotipos, rostos de pessoas]
 ```
 
-Pedir "espaço vazio para um título" permite acrescentar texto de verdade num editor, o que é melhor do que pedir ao modelo que desenhe letras. Gere várias variações, mude uma coisa de cada vez, recorte defeitos ou use um recurso de edição para redesenhar uma área pequena. Nosso [guia de prompts para iniciantes](@guide:prompts) e o guia de engenharia de prompts explicam a lógica da iteração.
+Pedir “espaço vazio para um título” permite acrescentar texto de verdade num editor, o que é melhor do que pedir ao modelo que desenhe letras. Gere várias variações, mude uma coisa de cada vez, recorte defeitos ou use um recurso de edição para redesenhar uma área pequena. Nosso [guia de prompts para iniciantes](@guide:prompts) e o guia de engenharia de prompts explicam a lógica da iteração.
 
-### Mito 4: "Se o plano permite uso comercial, estou coberto"
+### Mito 4: “Se o plano permite uso comercial, estou coberto”
 
-**A verdade:** uma cláusula de uso comercial responde a uma só pergunta. Ela não diz nada sobre a imagem se parecer com um artista vivo, uma marca ou uma pessoa real. Prompts que imitam o estilo de um artista nomeado, incluem marcas registradas ou retratam pessoas reais sem permissão podem causar problemas de reputação e jurídicos mesmo onde a lei ainda não está definida. Enviar fotos de outras pessoas, de crianças ou material confidencial também levanta questões de dados: veja se o serviço usa prompts ou envios para melhorar seus modelos.
+**O que é verdade:** uma cláusula de uso comercial responde a uma só pergunta. Ela não diz nada sobre a imagem se parecer com um artista vivo, uma marca ou uma pessoa real. Prompts que imitam o estilo de um artista nomeado, incluem marcas registradas ou retratam pessoas reais sem permissão podem causar problemas de reputação e jurídicos mesmo onde a lei ainda não está definida. Enviar fotos de outras pessoas, de crianças ou material confidencial também levanta questões de dados: veja se o serviço usa prompts ou envios para melhorar seus modelos.
 
 **Evidência:** os termos do plano que você usou, mais a sua própria revisão da imagem pronta. Veja [como usar IA com segurança](@guide:safety) para o básico de privacidade. Se a imagem é central para um produto, um anúncio ou um contrato, fale com um profissional qualificado. Nada disto é aconselhamento jurídico.
 
-### Mito 5: "Ninguém precisa saber que foi gerada por IA"
+### Mito 5: “Ninguém precisa saber que foi gerada por IA”
 
-**A verdade:** algumas plataformas pedem divulgação, e uma imagem de IA de um evento, resultado de produto ou pessoa "reais" pode enganar leitores. O YouTube, por exemplo, tem regras sobre conteúdo realista alterado ou sintético. À parte, a orientação do Google diz que conteúdo gerado por IA é avaliado pela utilidade e que conteúdo de baixo valor em escala pode violar regras de spam, então as imagens devem servir à página em vez de apenas preenchê-la.
+**O que é verdade:** algumas plataformas pedem divulgação, e uma imagem de IA de um evento, resultado de produto ou pessoa “reais” pode enganar leitores. O YouTube, por exemplo, tem regras sobre conteúdo realista alterado ou sintético. À parte, a orientação do Google diz que conteúdo gerado por IA é avaliado pela utilidade e que conteúdo de baixo valor em escala pode violar regras de spam, então as imagens devem servir à página em vez de apenas preenchê-la.
 
 **Evidência:** a [página de ajuda do YouTube sobre divulgação](https://support.google.com/youtube/answer/14328491) e a [orientação do Google sobre conteúdo com IA generativa](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content). Rotule imagens que possam ser confundidas com fotografias.
 
-### Mito 6: "Credenciais de conteúdo sempre vão provar de onde veio uma imagem"
+### Mito 6: “Credenciais de conteúdo sempre vão provar de onde veio uma imagem”
 
-**A verdade:** algumas ferramentas anexam dados de procedência no formato descrito pelo [padrão C2PA](https://c2pa.org/). O suporte varia, e os metadados podem se perder quando a imagem é salva de novo, editada ou enviada a algumas plataformas. É um extra útil, não o seu único registro.
+**O que é verdade:** algumas ferramentas anexam dados de procedência no formato descrito pelo [padrão C2PA](https://c2pa.org/). O suporte varia, e os metadados podem se perder quando a imagem é salva de novo, editada ou enviada a algumas plataformas. É um extra útil, não o seu único registro.
 
 **Evidência:** abra o arquivo exportado num visualizador de metadados ou credenciais, salve-o de novo e confira outra vez. Se os dados sumiram, a prova tem de estar no seu próprio registro (modelo abaixo).
 
@@ -114,24 +114,24 @@ edicoes_humanas: [recorte, texto adicionado no editor, fundo redesenhado]
 divulgado: [sim/não, onde]
 ```
 
-Os termos mudam, e "os termos diziam isso quando fiz" só pode ser provado se você os salvou.
+Os termos mudam, e “os termos diziam isso quando fiz” só pode ser provado se você os salvou.
 
 ### Armadilhas da prática
 
-- **Plano errado:** você gera no plano grátis, depois faz upgrade ou downgrade e esquece quais termos valiam para cada imagem.
+- **Plano errado:** você gera no plano gratuito, depois faz upgrade ou downgrade e esquece quais termos valiam para cada imagem.
 - **Remover marcas d'água** a não ser que os termos digam que pode.
 - **Acessibilidade:** escreva um texto alternativo que descreva o que a imagem mostra, não o prompt.
 - **Surpresas ao ampliar:** uma exportação de baixa resolução ampliada para impressão fica borrada, então escolha o tamanho de saída antes.
 
-### Quando isto NÃO se aplica
+### Quando isto não se aplica
 
 Os pontos sobre direito autoral descrevem a posição publicada pelo U.S. Copyright Office e não cobrem todos os países. Se a imagem está no centro de um produto, de uma publicidade ou de um contrato, busque orientação jurídica qualificada em vez de confiar num post de blog ou na página de marketing de uma ferramenta.
 
 ## Coloque em prática
 
-Pronto para montar uma cadeia de ferramentas gratuitas em torno das suas imagens? Abra o [material gratuito de fluxo de trabalho](@res:free-workflow) e acrescente uma linha de "licença da imagem" ao seu checklist.
+Pronto para montar uma cadeia de ferramentas gratuitas em torno das suas imagens? Abra o [material gratuito de workflow](@res:free-workflow) e acrescente uma linha de “licença da imagem” ao seu checklist.
 
-## Pontos principais
+## Principais pontos
 
 - Planos gratuitos têm cotas, marcas d'água e limites de licença, então leia os termos do seu plano exato e guarde uma cópia.
 - Prompts não fazem de você o titular do direito autoral; suas próprias edições e seleções humanas contam.
@@ -142,16 +142,21 @@ Pronto para montar uma cadeia de ferramentas gratuitas em torno das suas imagens
 ## Perguntas frequentes
 
 ### Posso usar comercialmente imagens de um gerador de IA gratuito?
+
 Às vezes, mas depende da ferramenta e do plano. Leia os termos do plano que você usou e guarde uma cópia, porque planos gratuitos muitas vezes têm permissões diferentes dos pagos.
 
 ### Quem é dono de uma imagem gerada por IA?
+
 Os termos da ferramenta podem conceder certos direitos, mas o direito autoral é uma questão separada que varia por país. O U.S. Copyright Office diz que a autoria humana é exigida, então imagens puramente geradas podem ter proteção limitada.
 
 ### Por que a IA erra texto e mãos nas imagens?
+
 Modelos de imagem aprendem padrões visuais e não as regras de ortografia ou anatomia, então detalhes finos costumam sair errados. Recorte, edite a região ou acrescente o texto você mesmo numa ferramenta de design.
 
 ### Preciso rotular imagens geradas por IA?
+
 Não em todo lugar, mas algumas plataformas exigem divulgação de conteúdo sintético realista, e rotular é uma boa prática se o público puder ser enganado. Confira as regras de cada plataforma onde você publica.
 
 ### Como deixar as imagens de IA menos genéricas?
+
 Seja específico sobre assunto, estilo, composição e luz, acrescente uma linha do que evitar e itere mudando uma coisa por vez. Combinar uma base gerada com sua própria edição ou fotografia também ajuda.

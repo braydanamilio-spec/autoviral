@@ -13,7 +13,7 @@ anchors: o que são embeddings|embeddings explicados|exemplo de similaridade de 
 sources: Curso intensivo de ML do Google: espaço de embeddings|https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space;;Documentação da API da OpenAI: embeddings vetoriais|https://developers.openai.com/api/docs/guides/embeddings;;Documentação do Claude: embeddings|https://platform.claude.com/docs/en/build-with-claude/embeddings;;Sentence Transformers: busca semântica|https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html;;Sentence Transformers: modelos pré-treinados|https://www.sbert.net/docs/sentence_transformer/pretrained_models.html
 related: llm-explained, tokens, rag, rag-hands-on-tutorial
 level: Iniciante
-value: Um experimento executável que contrasta vetores de significado com vetores só de grafia, mostrando por que palavras em comum não são significado, mais um método para testar um modelo real.
+value: Um experimento executável que contrasta vetores que representam significado com vetores só de grafia, mostrando por que palavras em comum não são significado, mais um método para testar um modelo real.
 format: experiment
 opening: definition-contrast
 date: 2027-02-03
@@ -25,13 +25,13 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Um **embedding** é uma lista de números que representa um trecho de texto (ou uma imagem, ou outro item), produzida por um modelo de forma que itens com significado relacionado recebam listas próximas entre si. Não é um resumo, nem as próprias palavras. Você compara duas listas com um pouco de aritmética, e a pontuação diz o quanto o modelo as considera relacionadas. Esse é o motor da busca por significado.
 
-O contraste com a busca comum é o ponto principal. A busca por palavra-chave pergunta "esses textos têm palavras em comum?". A busca por embeddings pergunta "o modelo colocou esses textos perto um do outro?". "Não consigo entrar na conta" e "Redefina sua senha" não têm nenhuma palavra relevante em comum, mas uma pessoa vê a ligação na hora.
+O contraste com a busca comum é o ponto principal. A busca por palavra-chave pergunta “esses textos têm palavras em comum?”. A busca por embeddings pergunta “o modelo colocou esses textos perto um do outro?”. “Não consigo entrar na conta” e “Redefina sua senha” não têm nenhuma palavra relevante em comum, mas uma pessoa vê a ligação na hora.
 
 ## Um mapa, em palavras simples
 
 Imagine alfinetar frases em um mapa. As frases sobre senhas se agrupam em um canto, as sobre reembolso em outro. Um embedding são as coordenadas de um alfinete. Mapas reais têm duas coordenadas; embeddings têm muitas mais, frequentemente centenas ou milhares.
 
-O [curso intensivo de Machine Learning do Google](https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space) descreve um embedding como um vetor em um espaço de embeddings, no qual a distância entre dois itens pode ser lida como a similaridade relativa entre eles. Ele também avisa que dimensões isoladas raramente são tão compreensíveis quanto rótulos do tipo "grau de sobremesa". Portanto, não espere que a posição 17 signifique "dinheiro".
+O [curso intensivo de Machine Learning do Google](https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space) descreve um embedding como um vetor em um espaço de embeddings, no qual a distância entre dois itens pode ser lida como a similaridade relativa entre eles. Ele também avisa que dimensões isoladas raramente são tão compreensíveis quanto rótulos do tipo “grau de sobremesa”. Portanto, não espere que a posição 17 signifique “dinheiro”.
 
 Modelos de embeddings são parentes dos [grandes modelos de linguagem](@guide:llm-explained), mas a saída é diferente. Um modelo de chat escreve texto. Um modelo de embeddings devolve números. Ambos leem o texto primeiro como [tokens](@guide:tokens).
 
@@ -61,7 +61,7 @@ A OpenAI recomenda a similaridade de cosseno para seus embeddings e observa que 
 
 Aqui está uma busca minúscula que você roda só com Python. Ela tem duas partes:
 
-- **Vetores no estilo significado** que defini à mão, com três posições rotuladas. Nenhum modelo os fez. Eles mostram o que um bom modelo de embeddings tenta fazer.
+- **Vetores que simulam significado**, definidos por mim à mão, com três posições rotuladas. Nenhum modelo os fez. Eles mostram o que um bom modelo de embeddings tenta fazer.
 - **Vetores só de grafia** calculados a partir do texto: contagens de pedaços de três letras. São cálculos de verdade, e não sabem nada de significado.
 
 Salve como `embed_demo.py` e execute `python3 embed_demo.py`.
@@ -143,7 +143,7 @@ O primeiro bloco acerta porque eu escrevi a resposta dentro dos números. Isso n
 
 O segundo bloco é a lição de verdade. Usando só a grafia, as três consultas escolhem a frase errada, com pontuações perto de zero. Os pares que combinam têm pouquíssimos pedaços de três letras em comum. Fechar essa lacuna é o trabalho de um modelo de embeddings treinado: ele aprende, com grandes quantidades de texto, quais expressões andam juntas, então você não rotula as posições.
 
-Repare também que toda busca devolve algo. Mesmo uma pontuação de 0,07 gera uma "melhor correspondência". Um sistema que nunca diz "nada relevante" vai mostrar bobagem com toda a confiança. Defina uma pontuação mínima e escolha-a a partir das suas próprias perguntas de teste, porque as faixas de pontuação variam entre modelos.
+Repare também que toda busca devolve algo. Mesmo uma pontuação de 0,07 gera uma “melhor correspondência”. Um sistema que nunca diz “nada relevante” vai mostrar bobagem com toda a confiança. Defina uma pontuação mínima e escolha-a a partir das suas próprias perguntas de teste, porque as faixas de pontuação variam entre modelos.
 
 ## Troque por um modelo real
 
@@ -156,7 +156,7 @@ Para idiomas além do inglês, procure um modelo multilíngue. A [página de mod
 
 Há uma regra sem exceções: converta os documentos e a consulta com o **mesmo modelo**. Vetores de modelos diferentes vivem em mapas diferentes. Se você trocar de modelo, gere tudo de novo.
 
-Alguns modelos querem saber se um texto é uma consulta ou um documento. A [página da Sentence Transformers](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html) chama de "assimétrica" a busca de pergunta curta para trecho longo e oferece métodos separados para consulta e documento. O parâmetro `input_type` da Voyage tem finalidade parecida.
+Alguns modelos querem saber se um texto é uma consulta ou um documento. A [página da Sentence Transformers](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html) chama de “assimétrica” a busca de pergunta curta para trecho longo e oferece métodos separados para consulta e documento. O parâmetro `input_type` da Voyage tem finalidade parecida.
 
 ## Teste antes de confiar
 
@@ -178,7 +178,7 @@ Muitos projetos úteis com embeddings não precisam de modelo de chat: agrupar c
 
 **Busca em escala.** Comparar a consulta com todos os vetores é simples e exato. A página da Sentence Transformers sugere essa abordagem para coleções de até cerca de um milhão de itens; acima disso, veja índices de vizinhos mais próximos aproximados, que trocam um pouco de precisão por velocidade.
 
-**Parecido não é verdadeiro.** "A loja abre no domingo" e "A loja fecha no domingo" tratam do mesmo assunto e podem pontuar bem perto. Similaridade não é concordância nem checagem de fatos.
+**Parecido não é verdadeiro.** “A loja abre no domingo” e “A loja fecha no domingo” tratam do mesmo assunto e podem pontuar bem perto. Similaridade não é concordância nem checagem de fatos.
 
 **Vetores armazenados são dados.** Trate-os com o mesmo cuidado e as mesmas regras de acesso do texto de onde vieram.
 
@@ -186,8 +186,7 @@ Muitos projetos úteis com embeddings não precisam de modelo de chat: agrupar c
 
 Os vetores definidos à mão ilustram apenas a geometria. Não rodei aqui um modelo real de embeddings, então esta página não faz nenhuma afirmação sobre como qualquer modelo pontua as suas frases. Rode a sua própria lista de testes antes de depender de um.
 
-## Ideias principais
-
+## Principais pontos
 - Um embedding é uma lista de números disposta para que itens relacionados fiquem perto.
 - A similaridade de cosseno compara direção, não comprimento.
 - Use um único modelo para documentos e consultas.

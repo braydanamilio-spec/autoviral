@@ -40,7 +40,7 @@ O exemplo abaixo vai do inglês para o francês:
 | Termo de origem | Francês aprovado | Observação |
 | --- | --- | --- |
 | workspace | espace de travail | A área compartilhada, não uma mesa |
-| billing account | compte de facturation | Não abreviar para "compte" |
+| billing account | compte de facturation | Não abreviar para “compte” |
 | workspace owner | propriétaire de l'espace de travail | Um papel com direitos extras |
 
 ## Erro 2: mandar uma requisição gigante, ou frases isoladas
@@ -63,7 +63,7 @@ Mantenha sem mudança de sentido as quebras de parágrafo, os números, as datas
 Se uma frase for ambígua ou faltar um termo no glossário, liste isso depois da tradução.
 ```
 
-O [guia de prompts da Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) recomenda tags no estilo XML para separar instruções da entrada, colocar documentos longos perto do topo e explicar o motivo de uma instrução. Há mais em [como escrever melhores prompts](@guide:prompts). Se você chama um modelo por API, coloque as regras permanentes em um system prompt.
+O [guia de prompts da Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) recomenda tags no estilo XML para separar instruções da entrada, colocar documentos longos perto do topo e explicar o motivo de uma instrução. Há mais em [como escrever melhores prompts](@guide:prompts). Se você chama um modelo por API, coloque as regras permanentes em um [prompt do sistema](@guide:system-prompts).
 
 ## Erro 3: presumir que o glossário da ferramenta se comporta como você imagina
 
@@ -72,7 +72,7 @@ Serviços de tradução dedicados têm recursos de glossário, com regras que va
 | Serviço | O que a página diz |
 | --- | --- |
 | [DeepL API](https://developers.deepl.com/api-reference/multilingual-glossaries) | Um glossário contém dicionários, um por par de idiomas, e é selecionado com `glossary_id`. A tradução de documentos com glossário exige `source_lang`. Tamanho máximo de 10 MiB; o tailandês não é compatível com glossários. |
-| [Google Cloud Translation](https://docs.cloud.google.com/translate/docs/advanced/glossary) | A correspondência diferencia maiúsculas e minúsculas por padrão, e isso pode ser desativado. Um glossário CSV ou TSV de uma direção tem duas colunas e nenhuma linha de cabeçalho. Termos com mais de 1024 bytes são ignorados, assim como certas stopwords. |
+| [Google Cloud Translation](https://docs.cloud.google.com/translate/docs/advanced/glossary) | A correspondência diferencia maiúsculas e minúsculas por padrão, e isso pode ser desativado. Um glossário CSV ou TSV de uma direção tem duas colunas e nenhuma linha de cabeçalho. Termos com mais de 1.024 bytes são ignorados, assim como certas stopwords. |
 
 Estas são APIs para desenvolvedores. Um app ou site de consumo da mesma empresa pode oferecer recursos diferentes, então confira a ajuda do produto que você realmente usa. Planos, preços e idiomas compatíveis mudam.
 
@@ -81,7 +81,7 @@ Estas são APIs para desenvolvedores. Um app ou site de consumo da mesma empresa
 Uma tradução fluente ainda pode omitir uma frase, transformar 30 dias em 60 ou trocar o nome de um papel. Um script não julga estilo, mas compara o que dá para contar. O abaixo precisa apenas de Python 3.9 ou mais recente, sem rede e sem chave. Ele:
 
 1. carrega um glossário de duas colunas e rejeita duplicatas ou células vazias;
-2. conta primeiro os termos mais longos, para que "workspace" dentro de "workspace owner" não seja contado duas vezes;
+2. conta primeiro os termos mais longos, para que “workspace” dentro de “workspace owner” não seja contado duas vezes;
 3. compara números e `{placeholders}`;
 4. confere parágrafo por parágrafo, depois de confirmar que as contagens de parágrafos batem.
 
@@ -196,7 +196,7 @@ Antes de enviar qualquer coisa, pergunte se o documento pode sair da sua organiz
 
 Se o original é um documento digitalizado, [transforme a imagem em texto](@guide:ocr-text) e revise esse texto primeiro. Se você só precisa da ideia geral e não de uma tradução, [resumir o documento](@guide:ai-summarize-documents) é uma tarefa diferente e menor.
 
-## Para aprofundar: manter a consistência entre versões
+## Para se aprofundar: manter a consistência entre versões
 
 Trate o glossário como código-fonte. Dê a ele uma versão, registre quem aprovou cada mudança e guarde qual versão foi usada em cada arquivo traduzido. Quando o documento original for revisado, traduza apenas as seções alteradas, mas rode o verificador no documento inteiro, para que as seções antigas sejam comparadas com o novo glossário.
 

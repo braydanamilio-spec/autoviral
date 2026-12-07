@@ -12,7 +12,7 @@ glance: Custo=grátis, roda no navegador|Arquivo=.srt em UTF-8 puro|Obrigatório
 anchors: como fazer legendas SRT|gerador de SRT grátis|corrigir sincronia de legendas|legendas por reconhecimento de fala
 sources: Ajuda do YouTube: arquivos de legenda compatíveis|https://support.google.com/youtube/answer/2734698;;Netflix: requisitos gerais de Timed Text|https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements;;Netflix: guia de estilo de legendas em inglês (EUA)|https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide;;Model card do Whisper da OpenAI|https://github.com/openai/whisper/blob/main/model-card.md;;MDN: formato WebVTT|https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format;;Ajuda do YouTube: adicionar legendas|https://support.google.com/youtube/answer/2734796
 related: free-ai-video-tools, ai-for-youtube-creators, youtube-subtitles-fix, free-workflow, ai-meeting-notes
-level: Beginner
+level: Iniciante
 value: Um script testado, só com a biblioteca padrão, que encontra sobreposições e legendas difíceis de ler e desloca os tempos, além de uma tabela de reparo sintoma a sintoma.
 format: troubleshooting-walkthrough
 opening: direct-answer
@@ -23,11 +23,11 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Para fazer legendas SRT grátis, abra o [Estúdio de legendas](/pt/apps/subtitle-studio/), adicione seu vídeo ou áudio em "Legendas automáticas a partir de áudio ou vídeo", escolha o idioma falado, aperte **Criar legendas**, corrija o texto na caixa de entrada e baixe o arquivo `.srt`. O reconhecimento de fala (Whisper) roda no seu navegador: o modelo é baixado, sua gravação não é enviada. O rascunho ainda vai precisar de uma leitura humana.
+Para fazer legendas SRT grátis, abra o [Estúdio de legendas](/pt/apps/subtitle-studio/), adicione seu vídeo ou áudio em “Legendas automáticas a partir de áudio ou vídeo”, escolha o idioma falado, aperte **Criar legendas**, corrija o texto na caixa de entrada e baixe o arquivo `.srt`. O reconhecimento de fala (Whisper) roda no seu navegador: o modelo é baixado, sua gravação não é enviada. O rascunho ainda vai precisar de uma leitura humana.
 
 ## O que há dentro de um arquivo SRT
 
-Um arquivo SRT é texto puro. Cada legenda (um bloco, ou "cue") tem um número, um intervalo de tempo, uma ou mais linhas de texto e depois uma linha em branco:
+Um arquivo SRT é texto puro. Cada legenda (um bloco, ou “cue”) tem um número, um intervalo de tempo, uma ou mais linhas de texto e depois uma linha em branco:
 
 ```text
 1
@@ -70,7 +70,7 @@ Uma armadilha no Fala para texto: os botões `.srt` e `.vtt` montam o arquivo a 
 O [model card do Whisper](https://github.com/openai/whisper/blob/main/model-card.md) avisa que o modelo pode escrever texto que nunca foi dito, pode se repetir e é menos preciso em alguns idiomas, sotaques e dialetos. Então assista ao vídeo e vá lendo junto. Olhe com atenção especial:
 
 - nomes de pessoas, de produtos e termos técnicos;
-- números, preços, datas e negações ("pode" contra "não pode");
+- números, preços, datas e negações (“pode” contra “não pode”);
 - frases que aparecem durante silêncio ou música;
 - a mesma frase repetida várias vezes.
 
@@ -95,7 +95,7 @@ O Estúdio de legendas usa por padrão 42 caracteres e 2 linhas. Um bloco que n�
 
 **Deslocar** é em segundos. Positivo faz as legendas aparecerem mais tarde, negativo mais cedo, e os tempos nunca ficam abaixo de zero.
 
-O menu de taxa de quadros multiplica cada tempo por uma razão fixa. A opção rotulada "23.976 → 25" multiplica por cerca de 1,0427, o que atrasa os tempos. "25 → 23.976" multiplica por cerca de 0,959. Não confie só no rótulo: depois de escolher, teste uma linha perto do **fim** do vídeo. Se o desvio dobrou, use a opção oposta.
+O menu de taxa de quadros multiplica cada tempo por uma razão fixa. A opção rotulada “23.976 → 25” multiplica por cerca de 1,0427, o que atrasa os tempos. “25 → 23.976” multiplica por cerca de 0,959. Não confie só no rótulo: depois de escolher, teste uma linha perto do **fim** do vídeo. Se o desvio dobrou, use a opção oposta.
 
 ## Verifique o arquivo com Python
 
@@ -214,7 +214,7 @@ O analisador é rigoroso de propósito: ele para quando falta uma linha em branc
 
 No YouTube Studio, [os passos documentados](https://support.google.com/youtube/answer/2734796) são: abra **Legendas** (Subtitles), escolha o vídeo, adicione o idioma, aperte **Adicionar** (Add), escolha **Enviar arquivo** (Upload file), marque **Com marcação de tempo** (With timing), aperte **Continuar** (Continue), selecione o arquivo e salve. Depois assista ao vídeo com as legendas ligadas.
 
-Se você também edita o próprio vídeo, veja as ferramentas de vídeo com IA grátis, a IA para criadores do YouTube e um [fluxo com ferramentas de IA grátis](@guide:free-workflow). Para gravações de chamadas, [ata de reunião com IA](@guide:ai-meeting-notes) cobre a parte do resumo, e [o que são tokens](@guide:tokens) explica como os modelos cortam o texto em pedaços.
+Se você também edita o próprio vídeo, veja as [ferramentas de vídeo com IA grátis](@guide:free-ai-video-tools), a [IA para criadores do YouTube](@guide:ai-for-youtube-creators) e um [workflow com ferramentas de IA grátis](@guide:free-workflow). Para gravações de chamadas, [ata de reunião com IA](@guide:ai-meeting-notes) cobre a parte do resumo, e [o que são tokens](@guide:tokens) explica como os modelos cortam o texto em pedaços.
 
 ## Para se aprofundar
 

@@ -5,10 +5,10 @@ seo_title: Criar flashcards e plano de estudos com IA
 description: Use IA para transformar anotações em flashcards conferidos, exporte para o Anki e monte um plano de revisão espaçada com um script em Python.
 order: 225
 category: workflows
-tags: Cartões de estudo|Estudo|Estudantes
+tags: cartões de estudo|estudo|estudantes
 tagkeys: flashcards|study|students
 flow: Escolha as anotações>Peça cartões com citações>Confira cada cartão>Importe>Agende as revisões
-glance: Todo cartão precisa de=uma citação das anotações|Formato=texto separado por tabulações|Plano=revisões espaçadas e lembrança
+glance: Todo cartão precisa de=uma citação das anotações|Formato=texto separado por tabulações|Plano=revisões espaçadas e recordação ativa
 anchors: criar flashcards com IA|gerador de flashcards com IA|plano de estudos com IA|anotações para cartões do Anki
 sources: Manual do Anki: importação de arquivos de texto|https://docs.ankiweb.net/importing/text-files.html;;Manual do Anki: fundamentos|https://docs.ankiweb.net/background.html;;Dunlosky: Strengthening the Student Toolbox (American Educator)|https://www.aft.org/ae/fall2013/dunlosky;;Ajuda do Gemini Notebook: flashcards e testes|https://support.google.com/gemininotebook/answer/16958963?hl=en
 related: ai-tools-for-students, notebooklm-guide, ai-essay-rules, ai-music-rights, hallucination, ai-summarize-documents
@@ -53,7 +53,7 @@ INÍCIO DAS ANOTAÇÕES
 FIM DAS ANOTAÇÕES
 ```
 
-A citação é a parte importante. Ela transforma "isso é verdade?" em "essa frase está nas minhas anotações e diz isso?". A primeira metade um script consegue conferir. A segunda precisa de você.
+A citação é a parte importante. Ela transforma “isso é verdade?” em “essa frase está nas minhas anotações e diz isso?”. A primeira metade um script consegue conferir. A segunda precisa de você.
 
 Outro caminho é uma ferramenta ancorada nas fontes. Segundo a [página de ajuda do Google](https://support.google.com/gemininotebook/answer/16958963?hl=en), o Gemini Notebook (antigo NotebookLM) pode gerar flashcards a partir das fontes que você envia, permite definir a dificuldade e excluir cartões e oferece download em CSV. O download pode ser bloqueado em algumas fontes restritas. Veja o [tutorial do NotebookLM](@guide:notebooklm-guide). Ancorar nas fontes reduz o risco de [conteúdo inventado](@guide:hallucination); não elimina a sua revisão.
 
@@ -189,9 +189,9 @@ Um cartão pode citar suas anotações perfeitamente e ainda estar errado. A cit
 
 | Cartão fraco | Problema | Cartão melhor |
 | --- | --- | --- |
-| "Fale sobre tokens" | Sem resposta clara | "O que é um token?" |
-| "Um embedding é uma lista de números?" | Sim ou não fácil de chutar | "Do que é feito um embedding?" |
-| "Liste todas as propriedades da janela de contexto" | Fatos demais | Um cartão por propriedade |
+| “Fale sobre tokens” | Sem resposta clara | “O que é um token?” |
+| “Um embedding é uma lista de números?” | Sim ou não fácil de chutar | “Do que é feito um embedding?” |
+| “Liste todas as propriedades da janela de contexto” | Fatos demais | Um cartão por propriedade |
 
 ## Passo 4: importe em um aplicativo de flashcards
 
@@ -203,7 +203,7 @@ Papel também funciona. Escreva a pergunta de um lado e a resposta do outro.
 
 ## Passo 5: monte o plano de estudos
 
-A função `plan` dá quatro rodadas a cada tópico. Cada rodada seguinte vem pelo menos 1, depois 3 e depois 7 dias após a anterior, com no máximo três itens por dia. **Esses intervalos são um exemplo que eu escolhi, não um resultado de pesquisa.** Mude-os para caber no seu calendário. O que as fontes acima sustentam é que as revisões são espalhadas e envolvem lembrar.
+A função `plan` dá quatro rodadas a cada tópico. Cada rodada seguinte vem pelo menos 1, depois 3 e depois 7 dias após a anterior, com no máximo três itens por dia. **Esses intervalos são um exemplo que eu escolhi, não um resultado de pesquisa.** Mude-os para caber no seu calendário. O que as fontes acima sustentam é que as revisões são espalhadas e exigem recordar a resposta.
 
 Se a prova está perto demais, a função lista o que não cabe em vez de esconder. Aí decida: menos tópicos, menos rodadas ou mais itens por dia. Ela preenche os dias na ordem da sua lista de tópicos, então coloque primeiro os mais difíceis ou de maior peso.
 
@@ -214,14 +214,14 @@ Você também pode pedir que um assistente rascunhe o plano, mas dê a ele os fa
 ```text
 Data da prova: <data>. Dias de estudo e minutos: <lista>.
 Tópicos com a minha autoavaliação de 1 a 5: <lista>.
-Rascunhe um plano que revisite cada tópico em dias separados e comece pela lembrança.
+Rascunhe um plano que revisite cada tópico em dias separados e comece pela recordação ativa.
 Liste o que não couber. Não suponha tempo extra.
 ```
 
 ## Uma sessão que aproveita bem os cartões
 
 1. Leia a pergunta e diga ou escreva a resposta antes de virar.
-2. Marque com honestidade. "Eu teria acertado" conta como erro.
+2. Marque com honestidade. “Eu teria acertado” conta como erro.
 3. Se errou, abra as anotações originais na frase citada.
 4. Reescreva o cartão que confundiu você em vez de decorar o texto dele.
 5. Termine resolvendo um problema ou explicando uma ideia sem nenhum cartão.

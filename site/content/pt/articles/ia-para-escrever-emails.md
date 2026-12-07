@@ -13,7 +13,7 @@ glance: Melhor uso=Rascunhos e ajuste de tom|Nunca compartilhe=Dados privados de
 anchors: IA para escrever e-mails|escrever emails com IA|assistente de e-mail com IA|prompts para e-mail|IA para redigir e-mail
 sources: Anthropic: boas práticas de prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;Ajuda da OpenAI: perguntas sobre controles de dados|https://help.openai.com/en/articles/7730893-data-controls-faq;;Ajuda do Google Workspace: Me ajude a escrever (Help me write) no Gmail|https://support.google.com/mail/answer/13955415;;Suporte da Microsoft: Copilot no Outlook|https://support.microsoft.com/en-us/copilot-outlook
 related: prompts, safety, prompt-engineering-guide, ai-resume-builder
-level: Beginner
+level: Iniciante
 verified: 2026-12-02
 value: Uma dupla reutilizável de nota de estilo e prompt de auditoria antes do envio para e-mails rascunhados com IA, uma tabela baseada no que está em jogo para decidir quando usar a IA e as armadilhas de vazamento em conversas que a maioria dos guias ignora.
 format: teardown
@@ -33,17 +33,17 @@ Exemplo ilustrativo (inventado para esta análise; a situação é típica, não
 Escreva um e-mail para meu cliente dizendo que o projeto está atrasado. Deixe profissional.
 ```
 
-O modelo só consegue preencher as lacunas com as escolhas mais comuns. Espere um rascunho com "Espero que este e-mail o encontre bem", umas vagas "circunstâncias imprevistas", um pedido de desculpas que soa maior que o problema e, muitas vezes, uma nova data inventada ou uma oferta que você nunca fez. Não há nada de errado com o modelo aqui. O prompt deixou quatro decisões em aberto, e o modelo as tomou por você.
+O modelo só consegue preencher as lacunas com as escolhas mais comuns. Espere um rascunho com “Espero que este e-mail o encontre bem”, umas vagas “circunstâncias imprevistas”, um pedido de desculpas que soa maior que o problema e, muitas vezes, uma nova data inventada ou uma oferta que você nunca fez. Não há nada de errado com o modelo aqui. O prompt deixou quatro decisões em aberto, e o modelo as tomou por você.
 
 ## Dissecação linha por linha
 
 | Fragmento do prompt | O que o modelo precisa adivinhar | Falha que você verá |
 | --- | --- | --- |
-| "Escreva um e-mail" | Tamanho, estrutura, assunto | Cinco parágrafos onde três frases bastariam |
-| "para meu cliente" | Relação, hierarquia, nome ou sobrenome | Uma abertura engessada para alguém que você conhece bem |
-| "o projeto está atrasado" | Por quê, quanto, o que acontece depois | Motivo inventado, data inventada |
-| "Deixe profissional" | Caloroso ou frio, apologético ou firme | Enchimento corporativo genérico |
-| (ausente) | Regras sobre o que NÃO acrescentar | Promessas, descontos, admissão de culpa |
+| “Escreva um e-mail” | Tamanho, estrutura, assunto | Cinco parágrafos onde três frases bastariam |
+| “para meu cliente” | Relação, hierarquia, nome ou sobrenome | Uma abertura engessada para alguém que você conhece bem |
+| “o projeto está atrasado” | Por quê, quanto, o que acontece depois | Motivo inventado, data inventada |
+| “Deixe profissional” | Caloroso ou frio, apologético ou firme | Enchimento corporativo genérico |
+| (ausente) | Regras sobre o que não acrescentar | Promessas, descontos, admissão de culpa |
 
 Cada linha corresponde a uma das cinco partes de um bom pedido: quem escreve e quem lê, o objetivo, os fatos e somente os fatos, tom e tamanho, e regras. Esse é o sistema inteiro. O resto da página é reescrita comentada.
 
@@ -72,7 +72,7 @@ Antes e depois, como um diff do que mudou no comportamento da saída:
 + Tom: cordial, direto, menos de 150 palavras. Só estes fatos; pergunte se tiver dúvida.
 ```
 
-As duas últimas linhas carregam a maior parte do valor. "Use apenas os fatos acima" impede a invenção, e "pergunte" transforma um palpite silencioso em uma pergunta que você pode responder. Para um guia geral desse ofício, veja nosso [guia para escrever prompts melhores](@guide:prompts) e o guia de engenharia de prompts.
+As duas últimas linhas carregam a maior parte do valor. “Use apenas os fatos acima” impede a invenção, e “pergunte” transforma um palpite silencioso em uma pergunta que você pode responder. Para um guia geral desse ofício, veja nosso [guia para escrever prompts melhores](@guide:prompts) e o guia de engenharia de prompts.
 
 ## Análise do problema da voz
 
@@ -80,9 +80,9 @@ Mesmo o pedido reescrito pode gerar um rascunho que soa como um estranho. Veja t
 
 | No rascunho | Por que está ali | Correção para colocar no prompt |
 | --- | --- | --- |
-| "Espero que esteja bem" | Abertura mais comum no texto de treinamento | "Nunca use: espero que esteja bem, vamos alinhar, pontos de exclamação" |
-| Frases longas e uniformes | Não há amostra de voz | Cole dois e-mails curtos seus: "Imite o tamanho das frases e a cordialidade" |
-| Desculpas pesadas | Os modelos tendem a agradar | "Factual, sem admitir culpa" (e, se importar, peça a uma pessoa qualificada para revisar o texto jurídico) |
+| “Espero que esteja bem” | Abertura mais comum no texto de treinamento | “Nunca use: espero que esteja bem, vamos alinhar, pontos de exclamação” |
+| Frases longas e uniformes | Não há amostra de voz | Cole dois e-mails curtos seus: “Imite o tamanho das frases e a cordialidade” |
+| Desculpas pesadas | Os modelos tendem a agradar | “Factual, sem admitir culpa” (e, se importar, peça a uma pessoa qualificada para revisar o texto jurídico) |
 
 Depois edite duas ou três palavras à mão, para o e-mail levar as suas digitais. Se o rascunho continuar desviando após muitas edições, recomece a partir dos seus próprios tópicos em vez de remendar.
 
@@ -92,11 +92,11 @@ Com os fatos fixados, você pode pedir vários tons em segundos e escolher. Uma 
 
 | Situação | Tom a pedir | Cuidado com |
 | --- | --- | --- |
-| Má notícia | "Honesto, calmo, focado em solução" | Esconder a notícia ou pedir desculpas demais |
-| Pagamento atrasado | "Educado mas firme, próximo passo claro" | Soar ameaçador |
-| Recusar | "Gentil, breve, sem falsa esperança" | Um "talvez" vago |
-| Escrever para um superior | "Respeitoso, conciso, o pedido primeiro" | Contexto demais |
-| Cobrar resposta | "Leve, sem culpa, fácil de responder" | Frases passivo-agressivas |
+| Má notícia | “Honesto, calmo, focado em solução” | Esconder a notícia ou pedir desculpas demais |
+| Pagamento atrasado | “Educado mas firme, próximo passo claro” | Soar ameaçador |
+| Recusar | “Gentil, breve, sem falsa esperança” | Um “talvez” vago |
+| Escrever para um superior | “Respeitoso, conciso, o pedido primeiro” | Contexto demais |
+| Cobrar resposta | “Leve, sem culpa, fácil de responder” | Frases passivo-agressivas |
 
 Para qualquer coisa com consequências jurídicas, financeiras ou de RH, use a IA só na redação e peça a uma pessoa qualificada que revise o conteúdo.
 
@@ -111,7 +111,7 @@ Liste cada data, valor, nome, compromisso e pedido do rascunho. Marque cada um c
 Depois liste tudo que um leitor poderia entender como promessa. Não reescreva.
 ```
 
-Salve também uma nota de estilo reutilizável e cole-a no início de cada chat: sua função, seu estilo, as expressões que você nunca usa, sua despedida e as regras "use apenas os fatos que eu der; se faltar um fato, pergunte". Quanto disso aplicar depende do risco:
+Salve também uma nota de estilo reutilizável e cole-a no início de cada chat: sua função, seu estilo, as expressões que você nunca usa, sua despedida e as regras “use apenas os fatos que eu der; se faltar um fato, pergunte”. Quanto disso aplicar depende do risco:
 
 | O que está em jogo | Exemplo | Abordagem |
 | --- | --- | --- |
@@ -124,9 +124,9 @@ Salve também uma nota de estilo reutilizável e cole-a no início de cada chat:
 
 **Recursos integrados.** O Gmail tem o [Me ajude a escrever (Help me write)](https://support.google.com/mail/answer/13955415) e o Outlook tem o [Copilot](https://support.microsoft.com/en-us/copilot-outlook). A página de ajuda do Google diz que o Me ajude a escrever exige um plano elegível do Google Workspace ou do Google AI e que contas pessoais são limitadas a certas regiões (consultado em 2026-12-02), então leia a página do seu provedor para ver o que vale para você.
 
-**Outras armadilhas.** Erros de "responder a todos" e destinatário errado não se resolvem com um texto melhor, então confira Para e Cc por último. Em um segundo idioma, peça uma retrotradução para o seu idioma para checar o sentido. Fatos que o modelo não tem como saber, como seu contrato ou a situação do projeto, são onde ele inventa; veja [alucinação de IA](@guide:hallucination).
+**Outras armadilhas.** Erros de “responder a todos” e destinatário errado não se resolvem com um texto melhor, então confira Para e Cc por último. Em um segundo idioma, peça uma retrotradução para o seu idioma para checar o sentido. Fatos que o modelo não tem como saber, como seu contrato ou a situação do projeto, são onde ele inventa; veja [alucinação de IA](@guide:hallucination).
 
-**Quando isto NÃO se aplica.** Respostas rotineiras muito curtas ("Obrigado, recebido") não precisam de sistema nenhum. Equipes com regras rígidas de comunicação, como finanças reguladas ou saúde, devem usar apenas modelos e ferramentas aprovados.
+**Quando isto não se aplica:** Respostas rotineiras muito curtas (“Obrigado, recebido”) não precisam de sistema nenhum. Equipes com regras rígidas de comunicação, como finanças reguladas ou saúde, devem usar apenas modelos e ferramentas aprovados.
 
 ## Leve o modelo com você
 
@@ -135,7 +135,7 @@ Nosso [modelo de prompt](@res:prompts), gratuito, traz estruturas prontas que vo
 ## Principais pontos
 
 - Um e-mail fraco de IA costuma ser um pedido fraco: cada expressão vaga obriga o modelo a adivinhar.
-- Use cinco partes: quem, objetivo, fatos, tom e tamanho, e regras como "use apenas estes fatos".
+- Use cinco partes: quem, objetivo, fatos, tom e tamanho, e regras como “use apenas estes fatos”.
 - Corrija a voz genérica com uma amostra da sua escrita e uma lista de expressões proibidas.
 - Rode um prompt de auditoria separado no rascunho, depois leia, confira Para e Cc e envie você mesmo.
 - Ajuste o esforço ao que está em jogo e nunca cole dados privados que você não compartilharia.

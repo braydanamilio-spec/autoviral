@@ -13,7 +13,7 @@ glance: Saída=Decisões, responsáveis, prazos|Passo-chave=Pedir consentimento 
 anchors: ata de reunião com IA|anotações com IA|resumo de reunião|resumo de reunião com IA|notas automáticas de reunião
 sources: Ajuda do Google Meet: anotações com o Gemini|https://support.google.com/meet/answer/14754931;;Guia de engenharia de prompt da OpenAI|https://developers.openai.com/api/docs/guides/prompt-engineering;;Boas práticas de prompt da Anthropic|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 related: safety, prompts, prompt-templates-for-work, best-free-ai-tools, ai-tools-for-students
-level: Beginner
+level: Iniciante
 value: Um modelo JSON que exige uma citação de evidência por decisão e tarefa, para que os resumos possam ser verificados e enviados a ferramentas de tarefas.
 format: teardown
 opening: mistake
@@ -21,15 +21,15 @@ verified: 2026-12-02
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-O erro mais comum na **ata de reunião com IA** é também o mais fácil de cometer: colar a transcrição, digitar «resuma isto» e encaminhar o resultado sem ler. O resumo soa confiante, então ninguém confere, e um «talvez devêssemos olhar isso» vira silenciosamente «combinado». Este guia desmonta um exemplo realista linha por linha para mostrar o que dá errado e como um prompt melhor resolve.
+O erro mais comum na **ata de reunião com IA** é também o mais fácil de cometer: colar a transcrição, digitar “resuma isto” e encaminhar o resultado sem ler. O resumo soa confiante, então ninguém confere, e um “talvez devêssemos olhar isso” vira silenciosamente “combinado”. Este guia desmonta um exemplo realista linha por linha para mostrar o que dá errado e como um prompt melhor resolve.
 
-Tudo o que abaixo está marcado como «exemplo» foi montado por nós para ensinar. Não é a saída de uma execução real, e as ferramentas reais vão redigir de outro jeito.
+Tudo o que abaixo está marcado como “exemplo” foi montado por nós para ensinar. Não é a saída de uma execução real, e as ferramentas reais vão redigir de outro jeito.
 
 ## Como captura e resumo se encaixam
 
 A maioria dos arranjos tem duas etapas. A **captura** transforma fala em texto: uma transcrição de uma ferramenta de videochamada, uma gravação enviada ou um recurso de anotações embutido. O **resumo** é um modelo de linguagem lendo esse texto. Erros da primeira etapa passam direto para a segunda.
 
-Alguns produtos fazem as duas dentro do app de reunião. A página de ajuda do Google sobre o Gemini no Google Meet descreve um recurso «Anote para mim» que exige uma edição do Workspace ou um plano Google AI qualificado, pode estar desativado por um administrador e se limita aos idiomas compatíveis. A disponibilidade varia, então consulte a [página de ajuda do Meet](https://support.google.com/meet/answer/14754931) para a sua conta. O caminho mais leve é colar em um assistente geral uma transcrição que você tenha permissão para compartilhar; nossa seleção das [melhores ferramentas de IA grátis](@guide:best-free-ai-tools) ajuda a escolher um.
+Alguns produtos fazem as duas dentro do app de reunião. A página de ajuda do Google sobre o Gemini no Google Meet descreve um recurso “Anote para mim” que exige uma edição do Workspace ou um plano Google AI qualificado, pode estar desativado por um administrador e se limita aos idiomas compatíveis. A disponibilidade varia, então consulte a [página de ajuda do Meet](https://support.google.com/meet/answer/14754931) para a sua conta. O caminho mais leve é colar em um assistente geral uma transcrição que você tenha permissão para compartilhar; nossa seleção das [melhores ferramentas de IA grátis](@guide:best-free-ai-tools) ajuda a escolher um.
 
 ## O material: uma transcrição e um prompt preguiçoso
 
@@ -56,14 +56,14 @@ A equipe concordou em lançar na sexta. Ben vai terminar o QA. A página de pre�
 
 | Linha da saída | O que a transcrição realmente diz | Problema |
 | --- | --- | --- |
-| «A equipe concordou em lançar na sexta.» | «Sexta pode dar certo, se o QA estiver pronto.» | Uma condição virou decisão. |
-| «Ben vai terminar o QA.» | «Eu pego isso», e há dois Ben. | Responsável ambíguo; «isso» nunca foi definido. |
-| «A página de preços será revisada.» | «Talvez devesse olhar... em algum momento.» | Um desejo vago virou compromisso. Sem responsável nem data. |
-| (ausente) | «Vamos falar de preços na semana que vem.» | Um acompanhamento real foi perdido. |
+| “A equipe concordou em lançar na sexta.” | “Sexta pode dar certo, se o QA estiver pronto.” | Uma condição virou decisão. |
+| “Ben vai terminar o QA.” | “Eu pego isso”, e há dois Ben. | Responsável ambíguo; “isso” nunca foi definido. |
+| “A página de preços será revisada.” | “Talvez devesse olhar... em algum momento.” | Um desejo vago virou compromisso. Sem responsável nem data. |
+| (ausente) | “Vamos falar de preços na semana que vem.” | Um acompanhamento real foi perdido. |
 
 O padrão é o mesmo em todas as linhas: o modelo alisa a incerteza até virar certeza. Não é um bug de um produto; é o que um resumo faz quando você não proíbe. É a mesma família de problemas descrita no nosso [guia de alucinação de IA](@guide:hallucination).
 
-## A reescrita: estrutura, «não informado» e evidência
+## A reescrita: estrutura, “não informado” e evidência
 
 A solução é um prompt que nomeia as seções, diz o que fazer com informação ausente e exige prova. Cole antes da transcrição:
 
@@ -83,8 +83,8 @@ Comentado, é isto que cada parte entrega:
 
 - `"decided_by": "não informado"` impede o modelo de adivinhar responsáveis.
 - `evidence_quote` transforma a conferência em busca: cole a citação na transcrição e confirme que a pessoa realmente disse aquilo.
-- «deixe o item de fora» evita enchimento.
-- `open_questions` é onde ficam o «qual Ben?» e o acompanhamento sobre preços.
+- “deixe o item de fora” evita enchimento.
+- `open_questions` é onde ficam o “qual Ben?” e o acompanhamento sobre preços.
 
 Exemplo da saída corrigida (inventado):
 
@@ -102,7 +102,7 @@ Repare que a lista de decisões está vazia. É a resposta certa para este trech
 A desmontagem mostra por que a qualidade do prompt é só metade. A outra metade acontece em volta da chamada.
 
 1. **Antes:** avise os participantes de que a IA vai criar anotações ou transcrição, pergunte se alguém se opõe e ofereça deixar um trecho sensível fora do registro. As regras variam por país e local de trabalho; siga a política da empresa e consulte o jurídico ou o RH na dúvida. A página de ajuda do Google diz que o Meet informa os participantes quando as anotações estão ativas e que administradores podem exigir consentimento explícito, mas a cortesia continua valendo. Veja [como usar IA com segurança](@guide:safety).
-2. **Durante:** diga em voz alta decisões e responsáveis com nomes completos: «Decisão: lançamos na sexta. Responsável: Ben, do QA.» É o truque de precisão mais barato que existe.
+2. **Durante:** diga em voz alta decisões e responsáveis com nomes completos: “Decisão: lançamos na sexta. Responsável: Ben, do QA.” É o truque de precisão mais barato que existe.
 3. **Depois:** rode o modelo, compare a saída com suas anotações, confirme com a pessoa o que estiver confuso e envie em até um dia.
 4. **Toda semana:** apague transcrições de que não precisa mais, seguindo a política de retenção.
 
@@ -120,16 +120,16 @@ A página do Google mostra como esses limites aparecem na prática: uma edição
 
 Outras falhas: erros de transcrição com nomes, sotaques e falas sobrepostas; troca de quem falou; **desvio acumulado** quando você resume resumos (volte sempre à transcrição); e transcrições esquecidas, então coloque uma data de exclusão no convite (30 dias é um exemplo; quem decide é a sua política).
 
-**Quando este conselho NÃO se aplica.** Dispense anotações por IA em conversas jurídicas, de RH, médicas ou sensíveis, a menos que a organização tenha aprovado uma ferramenta específica, e em reuniões rápidas em pé onde uma lista compartilhada basta.
+**Quando isto não se aplica:** Dispense anotações por IA em conversas jurídicas, de RH, médicas ou sensíveis, a menos que a organização tenha aprovado uma ferramenta específica, e em reuniões rápidas em pé onde uma lista compartilhada basta.
 
 Pronto para transformar isso em rotina? Use o [checklist de fluxo com IA grátis](@res:free-workflow) para encadear transcrição, resumo e acompanhamento de tarefas com ferramentas sem custo.
 
-## Pontos principais
+## Principais pontos
 
 - A ata com IA funciona em duas etapas, captura e resumo, e ambas podem introduzir erros.
 - Peça consentimento antes de gravar ou transcrever e siga as regras locais e a política da empresa.
 - Use um modelo fixo que separe decisões, responsáveis, prazos e perguntas em aberto.
-- Mande o modelo escrever «não informado» em vez de adivinhar o que falta.
+- Mande o modelo escrever “não informado” em vez de adivinhar o que falta.
 - Revise todo resumo antes de enviar, sobretudo nomes, datas e compromissos.
 
 ## Perguntas frequentes
@@ -148,7 +148,7 @@ Podem ajudar, mas nem sempre são precisos. Erros de transcrição, falantes mal
 
 ### Dá para usar ferramentas de IA grátis para a ata?
 
-Muitas vezes sim, dentro dos limites do plano grátis em mensagens, tamanho de arquivo ou recursos. Consulte os limites atuais na página de preços do fornecedor e não cole conteúdo confidencial em ferramentas que você não avaliou.
+Muitas vezes sim, dentro dos limites do plano gratuito em mensagens, tamanho de arquivo ou recursos. Consulte os limites atuais na página de preços do fornecedor e não cole conteúdo confidencial em ferramentas que você não avaliou.
 
 ### Como conseguir atas melhores com IA?
 

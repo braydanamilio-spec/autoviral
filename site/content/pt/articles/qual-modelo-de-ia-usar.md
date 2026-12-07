@@ -21,7 +21,7 @@ opening: definition-contrast
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Escolher um modelo não é escolher uma marca. Uma marca é um logotipo e uma assinatura. Um modelo é uma combinação específica de qualidade, velocidade, preço, quanto texto ele consegue considerar, quais ferramentas pode usar e qual política de dados se aplica, e isso varia por nível mesmo dentro de uma mesma empresa. Perguntar "qual é o melhor modelo?" mistura as duas coisas, e nenhum ranking consegue responder isso para a sua tarefa de terça-feira.
+Escolher um modelo não é escolher uma marca. Uma marca é um logotipo e uma assinatura. Um modelo é uma combinação específica de qualidade, velocidade, preço, quanto texto ele consegue considerar, quais ferramentas pode usar e qual política de dados se aplica, e isso varia por nível mesmo dentro de uma mesma empresa. Perguntar “qual é o melhor modelo?” mistura as duas coisas, e nenhum ranking consegue responder isso para a sua tarefa de terça-feira.
 
 Por isso este guia parte da sua situação. Responda às perguntas abaixo na ordem, siga o ramo e você termina num nível e num pequeno teste, não num nome de produto. Os nomes mudam a cada poucas semanas, então para as linhas atuais vá às páginas dos próprios fornecedores: a [visão geral de modelos da Anthropic](https://platform.claude.com/docs/en/models/overview), a [página de modelos da OpenAI](https://developers.openai.com/api/docs/models) e a [página de modelos Gemini do Google](https://aistudio.google.com/docs/models). Benchmarks públicos servem para montar uma lista curta, mas testam coisas específicas em condições específicas e raramente refletem seus documentos, seu tom ou sua tolerância a risco.
 
@@ -33,23 +33,23 @@ Leia de cima para baixo. Pare no primeiro ramo que se aplicar.
 P1  A entrada contém dados privados ou confidenciais?
  |- SIM -> Confira PRIMEIRO o tipo de conta e os termos de dados. Não aceitável?
  |         Pare, ou remova os dados. Aceitável? Vá à P2 só com ferramentas aprovadas.
- '- NÃO -> P2
+ '- não -> P2
 
 P2  Uma resposta errada custa mais do que cerca de uma hora de retrabalho?
  |- SIM -> Folha C (mais capaz) + verificação independente
- '- NÃO -> P3
+ '- não -> P3
 
 P3  A entrada é longa (relatório inteiro, contrato ou muitas páginas)?
  |- SIM -> Escolha um modelo com contexto suficiente; Folha B ou C. Confira com a fonte.
- '- NÃO -> P4
+ '- não -> P4
 
 P4  Você vai rodar centenas ou milhares de vezes (classificar, etiquetar, extrair)?
  |- SIM -> Folha A (rápido, barato) + lista clara de rótulos + teste em uma amostra
- '- NÃO -> P5
+ '- não -> P5
 
 P5  Você precisa de busca na web, arquivos, imagens, planilhas ou execução de código?
  |- SIM -> Escolha o app/plano que oferece a ferramenta, e o nível equilibrado dele (Folha B)
- '- NÃO -> Folha B (equilibrado), desça para A se for mais do que precisa
+ '- não -> Folha B (equilibrado), desça para A se for mais do que precisa
 ```
 
 ## Como ler cada ramo
@@ -60,7 +60,7 @@ Testar qualidade é desperdício se o tipo de conta ou os termos de dados descar
 
 ### P2: o custo esperado de um erro
 
-Uma regra simples: se uma resposta errada custa uma hora de retrabalho mesmo em poucos por cento dos casos, um nível mais capaz pode se pagar. Para uma decisão de alto risco, use a opção mais capaz a que você tem acesso, depois verifique de forma independente e envolva uma pessoa qualificada. Nosso [guia sobre alucinação](@guide:hallucination) mostra como conferir a saída.
+Uma regra simples: se uma resposta errada custa uma hora de retrabalho mesmo em uma pequena fração dos casos, um nível mais capaz pode se pagar. Para uma decisão de alto risco, use a opção mais capaz a que você tem acesso, depois verifique de forma independente e envolva uma pessoa qualificada. Nosso [guia sobre alucinação](@guide:hallucination) mostra como conferir a saída.
 
 ### P3: tamanho
 
@@ -103,7 +103,7 @@ Pontue você mesmo os resultados, ou ao menos confira por amostragem, em vez de 
 
 ## Para se aprofundar: coloque números na decisão
 
-### Estime o custo com premissas declaradas
+### Estime o custo com hipóteses declaradas
 
 Numa API ou em qualquer plano de pagamento por uso, o custo mensal é aproximadamente requisições x (tokens de entrada x preço de entrada + tokens de saída x preço de saída). Os preços abaixo são **valores hipotéticos de exemplo**, não os preços reais de nenhum fornecedor. Substitua-os pelos números da página de preços atual.
 
@@ -130,19 +130,17 @@ Use o mesmo prompt em todas as linhas. Qualquer falha na regra eliminatória des
 
 - **Julgar por um único exemplo:** use ao menos três a cinco.
 - **Prompt ajustado para um modelo:** uma hora no prompt A e depois uma comparação injusta com o prompt B sem ajuste.
-- **Ignorar a aposentadoria:** os fornecedores desativam versões antigas em cronogramas publicados (veja a [página de descontinuações da Anthropic](https://platform.claude.com/docs/en/about-claude/model-deprecations)), então fixe a versão nas automações e marque uma checagem no calendário.
+- **Ignorar a descontinuação:** os fornecedores desativam versões antigas em cronogramas publicados (veja a [página de descontinuações da Anthropic](https://platform.claude.com/docs/en/about-claude/model-deprecations)), então fixe a versão nas automações e marque uma checagem no calendário.
 - **Política de dados por último:** é por isso que a P1 fica no topo da árvore.
 
-### Quando isto NÃO se aplica
-
+### Quando isto não se aplica
 Se o seu app de assistente escolhe o modelo por você, ou o seu empregador impõe um, você não pode escolher o nível, e a parte útil é o teste: descubra o que ele faz mal e compense no prompt. Os preços deste artigo não são reais de propósito, então sempre confira as páginas dos fornecedores.
 
 ## Pegue a planilha de comparação
 
 Quer uma estrutura para os seus testes? Use o [material gratuito de comparação](@res:free-workflow) para registrar tarefa, restrições, notas e a escolha final num só lugar.
 
-## Pontos principais
-
+## Principais pontos
 - Comece pela tarefa e pelas restrições, não por um ranking ou uma marca.
 - Resolva primeiro a sensibilidade dos dados, depois o custo do erro, o tamanho, o volume e as ferramentas.
 - Pense em níveis (rápido, equilibrado, mais capaz) e suba só quando seu teste exigir.
@@ -161,7 +159,7 @@ Em geral, não. O modelo mais novo ou mais capaz pode ser mais lento e caro, e u
 Servem para montar uma lista curta, mas medem tarefas específicas em condições específicas. Seus próprios documentos e critérios são um guia melhor.
 
 ### Devo usar um assistente para tudo ou vários?
-Um só é mais simples, e muita gente se vira bem com um único assistente equilibrado. Usar um segundo para trabalhos específicos, como documentos longos ou código, faz sentido quando você tem evidência de que ajuda.
+Um só é mais simples, e muita gente se vira bem com um único assistente equilibrado. Usar um segundo para trabalhos específicos, como documentos longos ou código, vale a pena quando você tem evidência de que ajuda.
 
 ### Com que frequência rever a escolha?
 Uma checagem mensal ou trimestral basta para a maioria das pessoas. Reveja antes se preços, políticas ou suas tarefas mudarem.

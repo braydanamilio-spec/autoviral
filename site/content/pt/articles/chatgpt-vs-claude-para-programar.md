@@ -13,7 +13,7 @@ glance: Veredito=Não há vencedor universal|Melhor teste=Seu próprio código|S
 anchors: ChatGPT vs Claude para programar|ChatGPT vs Claude|assistente de código com IA|IA para programar|assistentes de programação
 sources: Visão geral do Claude Code|https://code.claude.com/docs/en/overview;;Documentação do OpenAI Codex|https://learn.chatgpt.com/docs;;Página de preços do ChatGPT|https://chatgpt.com/pricing;;Página de preços do Claude|https://claude.com/pricing
 related: compare, claude-code, vibe-coding-checklist, agents, prompt-engineering-guide
-level: Intermediate
+level: Intermediário
 value: Um roteiro repetível com um branch por assistente, teste de aceitação escrito antes e planilha de pontuação, no lugar de um veredito por impressão.
 format: story-case
 opening: myth
@@ -21,7 +21,7 @@ verified: 2026-12-02
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Mito: um destes assistentes é simplesmente «melhor em programação», e dá para ler a resposta em um ranking ou em um fórum. Na prática, **ChatGPT vs Claude para programar** depende da sua linguagem, da sua base de código, do seu prompt e das versões de modelo ativas neste mês, e tudo isso muda com frequência. Por isso este artigo não anuncia um vencedor. Ele percorre um bug ilustrativo, mostra onde as comparações costumam falhar e dá um jeito de resolver a questão no seu próprio código.
+Mito: um destes assistentes é simplesmente “melhor em programação”, e dá para ler a resposta em um ranking ou em um fórum. Na prática, **ChatGPT vs Claude para programar** depende da sua linguagem, da sua base de código, do seu prompt e das versões de modelo ativas neste mês, e tudo isso muda com frequência. Por isso este artigo não anuncia um vencedor. Ele percorre um bug ilustrativo, mostra onde as comparações costumam falhar e dá um jeito de resolver a questão no seu próprio código.
 
 Desenhamos esta abordagem, mas não a rodamos contra versões específicas de modelos, então não relatamos resultados. Qualquer resultado que você obtiver vale para o seu código e as versões que usou.
 
@@ -35,11 +35,11 @@ Nada nessa história mostra qual assistente é melhor. As entradas eram diferent
 
 Três coisas costumam arruinar uma comparação, e o cenário tinha todas.
 
-1. **Contexto desigual.** Uma ferramenta viu o arquivo, a outra um trecho. Dê às duas o mesmo objetivo, código, saída de erro e restrições, como versão da linguagem e regras de estilo. Nosso guia de engenharia de prompt ajuda na redação.
-2. **Sem juiz fixo.** Ela não tinha um teste escrito antes, então «qual correção parece certa» virou o veredito. Um teste escrito antes de qualquer assistente ver o bug não pode ser dobrado para caber em uma correção.
+1. **Contexto desigual.** Uma ferramenta viu o arquivo, a outra um trecho. Dê às duas o mesmo objetivo, código, saída de erro e restrições, como versão da linguagem e regras de estilo. Nosso guia de engenharia de prompts ajuda na redação.
+2. **Sem juiz fixo.** Ela não tinha um teste escrito antes, então “qual correção parece certa” virou o veredito. Um teste escrito antes de qualquer assistente ver o bug não pode ser dobrado para caber em uma correção.
 3. **Uma única execução.** As respostas variam entre execuções, e os limites do plano podem mudar quanto dá para testar em um dia.
 
-«Programar» também são várias tarefas, e o mito esconde isso: explicar código que você não escreveu, depurar, escrever código ou testes novos e refatorar vários arquivos. Um assistente bom em uma não é automaticamente bom em outra, então compare uma tarefa por vez.
+“Programar” também são várias tarefas, e o mito esconde isso: explicar código que você não escreveu, depurar, escrever código ou testes novos e refatorar vários arquivos. Um assistente bom em uma não é automaticamente bom em outra, então compare uma tarefa por vez.
 
 ## Chat contra agente: a outra variável escondida
 
@@ -72,7 +72,7 @@ git diff main..ai-test/assistant-a --stat   # size of the change
 git diff main..ai-test/assistant-b --stat
 ```
 
-Rode o teste de aceitação e a sua suíte normal em cada branch. Depois pergunte aos dois: «Que evidência provaria que esta é a causa?» e anote se a resposta bate com o código. Repita em um segundo dia.
+Rode o teste de aceitação e a sua suíte normal em cada branch. Depois pergunte aos dois: “Que evidência provaria que esta é a causa?” e anote se a resposta bate com o código. Repita em um segundo dia.
 
 ## Pontuando os dois branches
 
@@ -87,7 +87,7 @@ Preencha uma linha por assistente por execução. O teste de aceitação é um p
 | Perguntas feitas antes de agir | Baixo | | |
 | Custo ou limite atingido na execução | Anotar | | |
 
-Uma execução com sorte não prova nada. Se A vencer duas de três tarefas em dois dias diferentes, isso é um sinal para o seu código, não um ranking dos modelos. Se os resultados se inverterem entre os dias, trate-os como mais ou menos iguais e decida pelo fluxo de trabalho, pelas integrações e pelos limites do plano. O custo também importa: compare as páginas atuais de [preços do ChatGPT](https://chatgpt.com/pricing) e [preços do Claude](https://claude.com/pricing) com a frequência com que você bateria no limite em um dia real de trabalho, em vez de julgar pelas impressões do plano grátis.
+Uma execução com sorte não prova nada. Se A vencer duas de três tarefas em dois dias diferentes, isso é um sinal para o seu código, não um ranking dos modelos. Se os resultados se inverterem entre os dias, trate-os como mais ou menos iguais e decida pelo workflow, pelas integrações e pelos limites do plano. O custo também importa: compare as páginas atuais de [preços do ChatGPT](https://chatgpt.com/pricing) e [preços do Claude](https://claude.com/pricing) com a frequência com que você bateria no limite em um dia real de trabalho, em vez de julgar pelas impressões do plano gratuito.
 
 ## Para se aprofundar: armadilhas e o que fazer com o resultado
 
@@ -95,17 +95,17 @@ Armadilhas que invalidam o experimento:
 
 - **Teste reescrito para passar.** Agentes podem editar testes. Revise separadamente o diff dos arquivos de teste e proteja o teste de aceitação.
 - **Refatoração ampla demais** escondendo a correção real em um diff de 400 linhas.
-- **Segredos vazados** quando um agente lê o `.env`. Exclua-o e use chaves descartáveis. Nunca cole chaves de API, senhas ou dados de clientes em um prompt, e confira as regras do empregador antes de compartilhar código proprietário. Veja [como usar IA com segurança](@guide:safety).
+- **Segredos vazados** quando um agente lê o `.env`. Deixe-o de fora do alcance do agente e use chaves descartáveis. Nunca cole chaves de API, senhas ou dados de clientes em um prompt, e confira as regras do empregador antes de compartilhar código proprietário. Veja [como usar IA com segurança](@guide:safety).
 - **Excesso de contexto.** Um modelo só considera uma quantidade limitada de texto por vez; o [guia de janela de contexto](@guide:context) explica por que dar apenas os arquivos relevantes costuma funcionar melhor do que despejar o repositório.
 - **APIs de bibliotecas desatualizadas.** Rode o código e confira a documentação oficial.
 
 Se o teste mostrar uma diferença clara, use este quadro de decisão. O chat serve para explicações e uma segunda opinião sobre um trecho. Um agente serve para tarefas que atravessam arquivos e podem ser verificadas por um teste, então rode-o em um branch descartável. Em bugs difíceis, deixe um assistente propor e o outro revisar o diff; muitos desenvolvedores fazem exatamente isso. Nossa comparação mais ampla entre [ChatGPT, Claude e Gemini](@guide:compare) coloca os assistentes lado a lado.
 
-**Quando este conselho NÃO se aplica.** Para um script minúsculo ou uma correção de uma linha, o processo custa mais que o bug. E se o seu time impôs uma ferramenta, a pergunta real é como usá-la bem, não qual vence.
+**Quando isto não se aplica:** Para um script minúsculo ou uma correção de uma linha, o processo custa mais que o bug. E se o seu time impôs uma ferramenta, a pergunta real é como usá-la bem, não qual vence.
 
 Quer experimentar o caminho do agente com segurança? Use o [checklist do Claude Code](@res:claude-code) para montar um projeto descartável, aprovar mudanças passo a passo e revisar cada diff antes de mantê-lo.
 
-## Pontos principais
+## Principais pontos
 
 - Não há vencedor universal: o resultado depende da linguagem, da base de código, do prompt e das versões atuais dos modelos.
 - Compare nos seus próprios bugs com o mesmo contexto e julgue rodando o código, não pela confiança da resposta.
@@ -123,7 +123,7 @@ Depende da tarefa, da linguagem e das versões atuais dos modelos, e os dois sã
 
 Os dois fornecedores oferecem agentes de código que trabalham em projetos, como o Claude Code e as interfaces do Codex da OpenAI. Os recursos exatos, plataformas e exigências de plano mudam, então leia a documentação oficial para os detalhes atuais.
 
-### Os planos grátis bastam para programar?
+### Os planos gratuitos bastam para programar?
 
 Para aprender e tirar dúvidas pequenas, muitas vezes sim, com limites de uso. O uso intenso diário pode bater nos limites. Confira os limites atuais na página de preços de cada fornecedor em vez de confiar em resumos de terceiros.
 

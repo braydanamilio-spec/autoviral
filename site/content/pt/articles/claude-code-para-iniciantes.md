@@ -5,7 +5,7 @@ description: O que é o Claude Code, como instalar e começar, os comandos e há
 date: 2026-11-24
 order: 7
 resource: claude-code
-value: A verified install path, a CLAUDE.md template, and allow/deny permission rules with their precedence.
+value: Um caminho de instalação conferido, um modelo de CLAUDE.md e regras de permissão allow/deny com a ordem de precedência.
 verified: 2026-12-02
 related: agents, context, prompts
 seo_title: Claude Code para iniciantes: guia da 1ª sessão
@@ -46,7 +46,7 @@ claude
 
 ### Marco 2: passeio só de leitura (5 min)
 
-Peça: "Faça uma visão geral deste projeto: o que ele faz, como está organizado e como executá-lo." Você está testando se ele entende a sua base de código e aprendendo como ele lê arquivos. Nada deve mudar no disco.
+Peça: “Faça uma visão geral deste projeto: o que ele faz, como está organizado e como executá-lo.” Você está testando se ele entende a sua base de código e aprendendo como ele lê arquivos. Nada deve mudar no disco.
 
 **Resultado esperado:** um resumo em linguagem simples. Confirme com `git status` que a árvore continua limpa.
 
@@ -68,9 +68,9 @@ Rode `/init`. O comando analisa o projeto e escreve um **CLAUDE.md** com comando
 
 ### Marco 4: uma mudança pequena, com plano (10 min)
 
-Escolha algo de baixo risco: "Adicione um teste unitário para a função que interpreta datas." Comece pedindo um plano: "Proponha um plano com os arquivos que você alteraria. Não edite nada ainda." O seu terminal pode oferecer um modo de planejamento em que o Claude propõe e espera a aprovação. Segundo o guia de início rápido, `Shift+Tab` alterna entre os modos de permissão. Depois aprove.
+Escolha algo de baixo risco: “Adicione um teste unitário para a função que interpreta datas.” Comece pedindo um plano: “Proponha um plano com os arquivos que você alteraria. Não edite nada ainda.” O seu terminal pode oferecer um modo de planejamento em que o Claude propõe e espera a aprovação. Segundo o guia de início rápido, `Shift+Tab` alterna entre os modos de permissão. Depois aprove.
 
-Um bom pedido tem quatro partes: o objetivo e o sintoma ("O login falha com erro 500 quando o e-mail tem um sinal de +"), como verificar ("Rode os testes em `tests/auth`"), os limites ("Mexa só em arquivos de `src/billing`") e os nomes dos arquivos relevantes. Há mais no nosso [guia de prompts](@guide:prompts).
+Um bom pedido tem quatro partes: o objetivo e o sintoma (“O login falha com erro 500 quando o e-mail tem um sinal de +”), como verificar (“Rode os testes em `tests/auth`”), os limites (“Mexa só em arquivos de `src/billing`”) e os nomes dos arquivos relevantes. Há mais no nosso [guia de prompts](@guide:prompts).
 
 A cada pedido de permissão, leia o que está sendo solicitado. Você pode aprovar uma vez, aprovar para a sessão ou recusar e dizer o que prefere. Tenha mais cuidado com comandos que apagam, instalam pacotes, mudam configurações do sistema ou usam a rede.
 
@@ -83,7 +83,7 @@ git diff
 [seu comando de teste]
 ```
 
-Leia o diff. Rode os testes você mesmo em vez de confiar em "os testes passaram". Peça ao Claude que explique o que você não entendeu. Se ele errou, diga com precisão o que está errado.
+Leia o diff. Rode os testes você mesmo em vez de confiar em “os testes passaram”. Peça ao Claude que explique o que você não entendeu. Se ele errou, diga com precisão o que está errado.
 
 **Resultado esperado:** os testes passam no seu terminal e você consegue explicar cada linha alterada. Então faça `git commit` na branch de teste.
 
@@ -107,22 +107,22 @@ Coloque o `*` depois do subcomando: a documentação avisa que `Bash(git * main)
 ## Não funcionou? Correções rápidas
 
 - **O `claude` não é encontrado depois da instalação.** Abra um terminal novo para o caminho ser atualizado e confira `claude --version` de novo, comparando com o guia de início rápido.
-- **Ele edita mais arquivos do que você pediu.** Recuse, repita o limite ("só `src/billing`") e peça um plano antes.
+- **Ele edita mais arquivos do que você pediu.** Recuse, repita o limite (“só `src/billing`”) e peça um plano antes.
 - **Ele diz que os testes passam, mas no seu terminal falham.** Acredite no seu terminal. Cole a falha de volta e peça a correção.
 - **As respostas se desviam em uma sessão longa.** Use `/clear` para uma tarefa nova ou `/compact` para resumir uma sessão longa, seguindo os hábitos da [janela de contexto](@guide:context).
 - **Os pedidos de permissão nunca acabam.** Resista a uma regra ampla como `Bash(git *)`: ela libera todos os subcomandos do git.
 
-## Para ir mais fundo: memória, custo e limites
+## Para se aprofundar: memória, custo e limites
 
-O Claude Code trabalha dentro de uma janela de contexto que as sessões longas vão enchendo com conteúdo de arquivos e saída de comandos, e o uso é contado em [tokens](@guide:tokens) contra o seu plano ou a sua fatura da API. Mantenha o CLAUDE.md enxuto, já que ele é carregado com frequência. Os sistemas por trás dessas ferramentas dependem do [cache de prompt](@guide:caching) para manter o contexto repetido barato. A documentação diz que cada sessão começa com uma janela de contexto nova, então regras duradouras pertencem ao CLAUDE.md, não ao chat. O Claude Code é um [agente de IA](@guide:agents) especializado em software. Para conectá-lo a outras ferramentas, veja o [guia de MCP](@guide:mcp).
+O Claude Code trabalha dentro de uma janela de contexto que as sessões longas vão enchendo com conteúdo de arquivos e saída de comandos, e o uso é contado em [tokens](@guide:tokens) contra o seu plano ou a sua fatura da API. Mantenha o CLAUDE.md enxuto, já que ele é carregado com frequência. Os sistemas por trás dessas ferramentas dependem do [prompt caching](@guide:caching) para manter o contexto repetido barato. A documentação diz que cada sessão começa com uma janela de contexto nova, então regras duradouras pertencem ao CLAUDE.md, não ao chat. O Claude Code é um [agente de IA](@guide:agents) especializado em software. Para um passo a passo completo do CLAUDE.md, veja [como configurar o CLAUDE.md do projeto](@guide:claude-md-project-setup); para conectá-lo a outras ferramentas, veja o [guia de MCP](@guide:mcp).
 
 **Hábitos de segurança:** não deixe segredos em arquivos que a ferramenta consegue ler. Use variáveis de ambiente e listas de exclusão. Cuidado com conteúdo não confiável, como issues ou páginas da web, que podem trazer texto tentando direcionar a ferramenta. Faça experimentos arriscados em uma branch.
 
-**Quando isto NÃO se aplica.** Se você não usa terminal, o Claude Code também existe no aplicativo desktop, na web e em integrações com IDEs, onde os passos são diferentes. Se a sua equipe usa configurações gerenciadas, as regras do administrador podem se sobrepor às suas. Trate o resultado como o trabalho de um colega júnior muito rápido: útil, muitas vezes certo e sempre digno de revisão.
+**Quando isto não se aplica:** Se você não usa terminal, o Claude Code também existe no aplicativo desktop, na web e em integrações com IDEs, onde os passos são diferentes. Se a sua equipe usa configurações gerenciadas, as regras do administrador podem se sobrepor às suas. Trate o resultado como o trabalho de um colega júnior muito rápido: útil, muitas vezes certo e sempre digno de revisão.
 
 Baixe o guia rápido gratuito logo abaixo (@res:claude-code) para manter o essencial ao lado do seu terminal.
 
-## Pontos-chave
+## Principais pontos
 
 - Trabalhe em uma branch do Git, comece só com leitura, rode `/init` e faça uma única mudança pequena.
 - Peça um plano antes das edições e leia cada pedido de permissão.
@@ -130,7 +130,9 @@ Baixe o guia rápido gratuito logo abaixo (@res:claude-code) para manter o essen
 - O deny vence: evite padrões amplos de allow só para calar os pedidos.
 - Mantenha as sessões focadas: `/clear` entre tarefas e `/compact` nas longas.
 
-### Fontes (conferidas em 2026-12-02)
+## Fontes
+
+**Última conferência: 2026-12-02.**
 
 - [Guia de início rápido do Claude Code](https://code.claude.com/docs/en/quickstart)
 - [Como o Claude lembra do seu projeto (CLAUDE.md)](https://code.claude.com/docs/en/memory)

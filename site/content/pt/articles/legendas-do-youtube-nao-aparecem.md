@@ -1,6 +1,6 @@
 ---
 id: youtube-subtitles-fix
-title: Legendas não aparecem no YouTube: soluções que fazem sentido
+title: Legendas não aparecem no YouTube: soluções que funcionam
 seo_title: Legendas não aparecem no YouTube? Como resolver
 description: As legendas não aparecem no YouTube? Confira o botão CC, o idioma e as configurações, ou corrija legendas ausentes ou não publicadas nos seus vídeos.
 order: 245
@@ -30,7 +30,7 @@ Os nomes de menus e botões citados em inglês podem aparecer traduzidos no seu 
 
 | O que você vê | Significado mais provável | Vá para |
 | --- | --- | --- |
-| Sem botão CC ou ícone de legendas | Não há legendas disponíveis | "Nenhum botão" |
+| Sem botão CC ou ícone de legendas | Não há legendas disponíveis | “Nenhum botão” |
 | Há botão, mas nada aparece | Desligadas, idioma errado ou falha de reprodução | Soluções para quem assiste |
 | Legendas só em um dispositivo | Configurações diferem por dispositivo ou aplicativo | Soluções para quem assiste |
 | Seu vídeo não tem legendas automáticas | Ainda não ficaram prontas ou não foram geradas | Soluções para quem publica |
@@ -57,7 +57,7 @@ Os passos 4 a 6 são soluções de problemas gerais, não uma correção oficial
 
 No Android, a ajuda do YouTube diz para tocar no player para mostrar os controles e depois tocar no ícone de legendas. Para escolher um idioma, abra as configurações do player e depois Captions. Se o seu idioma não estiver na lista, toque em **Auto-translate** (traduzir automaticamente) e escolha-o ali.
 
-Para manter as legendas ligadas, toque na sua foto de perfil, abra Settings, depois Captions, e ative **Show captions**. A mesma página de ajuda descreve um botão **Show when muted** (mostrar quando sem som), que explica por que as legendas podem aparecer apenas com o som desligado. O item "Size and style" abre as configurações de legendas do próprio aparelho, então confira essas também.
+Para manter as legendas ligadas, toque na sua foto de perfil, abra Settings, depois Captions, e ative **Show captions**. A mesma página de ajuda descreve um botão **Show when muted** (mostrar quando sem som), que explica por que as legendas podem aparecer apenas com o som desligado. O item “Size and style” abre as configurações de legendas do próprio aparelho, então confira essas também.
 
 Os menus no iPhone e no iPad podem ser diferentes dos do Android. Selecione o seu aparelho na página de ajuda. Se o aplicativo se comportar mal, atualize-o, reinicie o aparelho e teste de novo.
 
@@ -90,7 +90,7 @@ Segundo [a página de ajuda para adicionar legendas](https://support.google.com/
 3. Em legendas, escolha **Add** e um método: enviar um arquivo, sincronizar automaticamente uma transcrição ou digitar manualmente.
 4. Publique a faixa.
 
-Escolha "with timing" (com marcação de tempo) somente se o seu arquivo tiver marcações. A sincronização automática precisa de uma transcrição no mesmo idioma da fala, e o YouTube desaconselha usá-la em vídeos com mais de uma hora ou com áudio ruim.
+Escolha “with timing” (com marcação de tempo) somente se o seu arquivo tiver marcações. A sincronização automática precisa de uma transcrição no mesmo idioma da fala, e o YouTube desaconselha usá-la em vídeos com mais de uma hora ou com áudio ruim.
 
 Para envio de arquivos, os [formatos suportados](https://support.google.com/youtube/answer/2734698) incluem SubRip (.srt), que precisa ser UTF-8 simples e sem marcação de estilo. Se letras acentuadas virarem símbolos estranhos, confira a codificação. Não repetimos aqui como montar o arquivo: veja [como fazer legendas SRT](@guide:srt-subtitles). Para obter uma primeira transcrição, veja [como transcrever áudio de graça](@guide:transcribe-audio).
 
@@ -122,8 +122,7 @@ Quem assiste deve enviar o link do vídeo, o dispositivo, o aplicativo ou navega
 
 Criadores que querem incluir legendas na rotina podem ler [IA para criadores do YouTube](@guide:ai-for-youtube-creators) e manter o nosso [checklist do fluxo de IA grátis](@res:free-workflow) ao lado dos passos de envio. Se você usar uma ferramenta de IA para corrigir legendas, confira nomes e números você mesmo, por causa do risco de [texto inventado](@guide:hallucination).
 
-## Pontos principais
-
+## Principais pontos
 - O botão CC informa se há legendas disponíveis.
 - Confira idioma, estilo e a configuração padrão antes de reinstalar qualquer coisa.
 - Legendas automáticas podem atrasar ou nunca aparecer.

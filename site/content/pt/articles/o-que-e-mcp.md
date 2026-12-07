@@ -5,7 +5,7 @@ description: O que é MCP: um padrão aberto para conectar apps de IA a ferramen
 date: 2026-11-29
 order: 12
 related: agents, claude-code, rag
-value: A copy-paste minimal MCP server, a threat-to-mitigation table based on the spec's own security principles and a pre-install checklist for third-party servers.
+value: Um servidor MCP mínimo para copiar e colar, uma tabela de ameaças e mitigações baseada nos próprios princípios de segurança da especificação e um checklist de pré-instalação para servidores de terceiros.
 verified: 2026-12-02
 format: explainer-deep
 opening: mistake
@@ -13,7 +13,7 @@ sources: Apresentando o Model Context Protocol (Anthropic, 25 nov 2024)|https://
 seo_title: O que é MCP em IA? Guia do Model Context Protocol
 ---
 
-O erro mais comum de quem começa com MCP é mais ou menos assim: você encontra um servidor de arquivos, aponta para a sua pasta pessoal inteira, desliga os pedidos de aprovação "para economizar cliques" e manda o assistente "arrumar tudo". Nada no protocolo impediu isso, porque o MCP é encanamento, não um sistema de segurança. Para evitar o erro, é preciso ter uma imagem clara do que o MCP é e de onde fica cada peça. É isso que este guia monta, partindo de uma analogia e chegando aos detalhes de baixo nível.
+O erro mais comum de quem começa com MCP é mais ou menos assim: você encontra um servidor de arquivos, aponta para a sua pasta pessoal inteira, desliga os pedidos de aprovação “para economizar cliques” e manda o assistente “arrumar tudo”. Nada no protocolo impediu isso, porque o MCP é encanamento, não um sistema de segurança. Para evitar o erro, é preciso ter uma imagem clara do que o MCP é e de onde fica cada peça. É isso que este guia monta, partindo de uma analogia e chegando aos detalhes de baixo nível.
 
 **MCP** significa **Model Context Protocol** (protocolo de contexto de modelo). É um padrão aberto que a Anthropic [anunciou em 25 de novembro de 2024](https://www.anthropic.com/news/model-context-protocol) para dar aos aplicativos de IA uma forma comum de se conectar a ferramentas e dados. Desde então, muitas outras empresas e projetos de código aberto passaram a oferecer suporte a ele.
 
@@ -51,9 +51,9 @@ O fluxo tem cinco passos. Você configura um servidor no seu aplicativo de IA. O
 
 | Conceito | O que é | Quem controla | Exemplo simples |
 | --- | --- | --- | --- |
-| **Tools** (ferramentas) | Ações que o modelo pode pedir para executar | O modelo propõe, você aprova | "Criar um evento na agenda", "rodar uma consulta no banco" |
+| **Tools** (ferramentas) | Ações que o modelo pode pedir para executar | O modelo propõe, você aprova | “Criar um evento na agenda”, “rodar uma consulta no banco” |
 | **Resources** (recursos) | Dados que o aplicativo pode ler como contexto | O aplicativo ou o usuário seleciona | Um arquivo, um documento, um registro do banco |
-| **Prompts** | Modelos de prompt reutilizáveis | O usuário escolhe um | "Resumir este relatório em um formato padrão" |
+| **Prompts** | Modelos de prompt reutilizáveis | O usuário escolhe um | “Resumir este relatório em um formato padrão” |
 
 Regra prática: **tools fazem coisas, resources fornecem informação, prompts fornecem pontos de partida.** Um servidor pode oferecer um dos três ou todos, e nem todo aplicativo aceita todos os conceitos, então confira a documentação do aplicativo que você usa.
 
@@ -88,27 +88,28 @@ Os [princípios de segurança](https://modelcontextprotocol.io/specification/lat
 | --- | --- | --- |
 | Escopo amplo demais | Servidor de arquivos apontado para o disco inteiro | Uma pasta, somente leitura |
 | Texto de ferramenta não confiável | Uma descrição ou resultado com instruções escondidas | Só fontes confiáveis, aprovações ligadas |
-| Injeção de prompt via conteúdo | Uma página da web lida pelo assistente | Não combine entrada não confiável, dados privados e ferramentas que enviam para fora |
+| Prompt injection via conteúdo | Uma página da web lida pelo assistente | Não combine entrada não confiável, dados privados e ferramentas que enviam para fora |
 | Autonomia excessiva | Uma ferramenta que pode apagar ou pagar | Separe ferramentas de leitura e de escrita, exija confirmação |
 | Segredos vazados | Token em uma configuração compartilhada | Variáveis de ambiente, tokens curtos e restritos |
 
-**Injeção de prompt** é um texto que o modelo lê, em uma página da web, e-mail ou documento, e que contém instruções tentando fazê-lo executar algo que você não pediu. Esses riscos correspondem a itens como Prompt Injection e Excessive Agency no [OWASP Top 10 para aplicações com LLM](https://genai.owasp.org/llm-top-10/).
+**Prompt injection** é um texto que o modelo lê, em uma página da web, e-mail ou documento, e que contém instruções tentando fazê-lo executar algo que você não pediu. Esses riscos correspondem a itens como Prompt Injection e Excessive Agency no [OWASP Top 10 para aplicações com LLM](https://genai.owasp.org/llm-top-10/).
 
 Antes de instalar um servidor de terceiros, responda a cinco perguntas: quem o mantém e dá para ler o código-fonte; que permissões ou escopos exatos ele pede; se ele roda localmente com os seus direitos de usuário ou remotamente, com os seus dados saindo da máquina; se você pode começar com uma conta descartável e acesso somente leitura; e se você sabe removê-lo e revogar o token dele. Depois comece pequeno: um caso de uso de baixo risco, como uma pasta de notas não sensíveis, acesso somente leitura, aprovação manual ligada, dados de teste inofensivos, e vá ampliando aos poucos.
 
-**Quando este conselho NÃO se aplica:** se você só usa os conectores embutidos de um aplicativo hospedado, com uma política gerenciada por um administrador, boa parte disso já é tratada por você, embora a ideia do menor privilégio continue valendo. E, para uma tarefa pontual, um script simples ou uma chamada de API pode ser mais fácil do que o MCP.
+**Quando isto não se aplica:** se você só usa os conectores embutidos de um aplicativo hospedado, com uma política gerenciada por um administrador, boa parte disso já é tratada por você, embora a ideia do menor privilégio continue valendo. E, para uma tarefa pontual, um script simples ou uma chamada de API pode ser mais fácil do que o MCP.
 
 Vai dar ferramentas a um assistente? Baixe o nosso [checklist gratuito de desenho de agentes](@res:agents) e percorra objetivo, ferramentas, limites e pontos de revisão antes de conectar qualquer coisa.
 
-## Pontos-chave
-
+## Principais pontos
 - O MCP é um padrão aberto, apresentado pela Anthropic em novembro de 2024, para conectar aplicativos de IA (clientes) a ferramentas e dados (servidores).
 - Ele troca muitas integrações sob medida por uma forma comum de conectar.
 - Servidores podem oferecer tools (ações), resources (dados) e prompts (modelos).
 - Servidores locais rodam na sua máquina e remotos rodam online. Nenhum é seguro por padrão.
-- Use o menor privilégio, confie só em servidores em que confia, fique atento à injeção de prompt e mantenha as aprovações ligadas.
+- Use o menor privilégio, confie só em servidores em que confia, fique atento à prompt injection e mantenha as aprovações ligadas.
 
-**Fontes (conferidas em 2026-12-02)**
+## Fontes
+
+**Última conferência: 2026-12-02.**
 
 - [Apresentando o Model Context Protocol, Anthropic, 25 nov 2024](https://www.anthropic.com/news/model-context-protocol)
 - [Especificação do MCP](https://modelcontextprotocol.io/specification/latest)
@@ -133,6 +134,6 @@ Uma API é uma interface específica de um serviço. O MCP é um protocolo comum
 
 O protocolo é uma forma de conectar coisas, então a segurança depende dos servidores que você escolhe, das permissões que concede e das suas configurações. Aplique o menor privilégio e mantenha as aprovações ligadas.
 
-### O que é injeção de prompt?
+### O que é prompt injection?
 
 É quando um texto que a IA lê, como uma página da web ou um e-mail, contém instruções que tentam fazer a IA executar algo que você não pediu. É um bom motivo para ter cuidado com ferramentas poderosas e conteúdo não confiável.

@@ -8,23 +8,23 @@ order: 101
 category: workflows
 tags: ferramentas grátis|freelancers|produtividade
 tagkeys: free-tools|freelancers|productivity
-flow: Escolher a tarefa>Testar o plano grátis>Encadear ferramentas>Revisar>Entregar
-glance: Custo=R$ 0 se você respeitar os limites|Foco=escolher pelo que a ferramenta faz bem|Cuidado=planos grátis mudam e têm limites
+flow: Escolher a tarefa>Testar o plano gratuito>Encadear ferramentas>Revisar>Entregar
+glance: Custo=R$ 0 se você respeitar os limites|Foco=escolher pelo que a ferramenta faz bem|Cuidado=planos gratuitos mudam e têm limites
 anchors: melhores ferramentas de IA grátis|ferramentas de IA grátis|IA grátis|planos gratuitos de IA
 sources: Perguntas frequentes do plano gratuito do ChatGPT|https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq;;Preços do Claude|https://claude.com/pricing;;Gemini no Google Sheets (ajuda do Google)|https://support.google.com/docs/answer/14356410;;NotebookLM|https://notebooklm.google/
 related: free-workflow, compare, ai-learning-roadmap, safety, prompts
 level: Iniciante
-value: A break-even formula with stated assumptions for when free tiers stop being enough, a copy-paste tool card that records limits, data rules and fallbacks, and a list of the failure modes that break a free-only week.
+value: Uma fórmula de ponto de equilíbrio, com premissas declaradas, para saber quando os planos gratuitos deixam de bastar, uma ficha de ferramenta para copiar que registra limites, regras de dados e alternativas, e a lista de falhas que quebram uma semana só com ferramentas grátis.
 verified: 2026-12-02
 format: head-to-head
 opening: mistake
 ---
 
-O erro mais comum com ferramentas de IA grátis é criar conta em seis delas numa tarde, rodar um único pedido fácil em cada uma e ficar com a que "pareceu" mais esperta. Duas semanas depois, um limite de mensagens ou um recurso que mudou de lugar quebra a rotina, e não há nada anotado que permita trocar de ferramenta. A pergunta melhor não é "qual ferramenta ganha?", e sim "qual combinação pequena de ferramentas grátis sobrevive a uma mudança de plano?"
+O erro mais comum com ferramentas de IA grátis é criar conta em seis delas numa tarde, rodar um único pedido fácil em cada uma e ficar com a que “pareceu” mais esperta. Duas semanas depois, um limite de mensagens ou um recurso que mudou de lugar quebra a rotina, e não há nada anotado que permita trocar de ferramenta. A pergunta melhor não é “qual ferramenta ganha?”, e sim “qual combinação pequena de ferramentas grátis sobrevive a uma mudança de plano?”
 
 Este confronto compara três pilhas de ferramentas gratuitas, não marcas isoladas, porque marcas e limites mudam o tempo todo. Não fizemos benchmark de nenhum produto para esta página: cada veredito abaixo é raciocínio a partir da documentação dos fornecedores e de como cada pilha é construída, com as fontes linkadas.
 
-## O que "grátis" significa antes de comparar
+## O que “grátis” significa antes de comparar
 
 Grátis vem em quatro formatos, e cada um quebra de um jeito.
 
@@ -45,7 +45,7 @@ A [página de preços do Claude](https://claude.com/pricing) diz que o uso gratu
 
 ## A tabela de critérios
 
-As notas são nosso julgamento qualitativo a partir de como cada pilha funciona, não medições. "Baixo / Médio / Alto" é relativo entre as três.
+As notas são nosso julgamento qualitativo a partir de como cada pilha funciona, não medições. “Baixo / Médio / Alto” é relativo entre as três.
 
 | Critério | Pilha A | Pilha B | Pilha C |
 | --- | --- | --- | --- |
@@ -78,11 +78,11 @@ As notas são nosso julgamento qualitativo a partir de como cada pilha funciona,
 
 **Escolha C se** uma tarefa se repete num horário, com regras claras, e você aceita manter uma ferramenta. Se um limite começa a custar horas pagas do seu trabalho, é o único caso em que pagar um único plano e manter o resto grátis é claramente racional. Para comparar os assistentes entre si, veja [ChatGPT, Claude e Gemini lado a lado](@guide:compare).
 
-## Para ir mais fundo: uma pilha grátis que sobrevive a mudanças
+## Para se aprofundar: uma pilha grátis que sobrevive a mudanças
 
 ### O teste de 20 minutos
 
-Escolha uma tarefa que você realmente faz, como "resumir este relatório em cinco tópicos e três perguntas". Rode com texto idêntico em duas ou três ferramentas. Dê nota para exatidão, utilidade e quanto de edição precisou, anote qualquer limite atingido e fique com a que mais poupa tempo de edição. Salve o prompt vencedor; o guia de [prompts](@guide:prompts) ajuda a escrevê-lo em linguagem simples e neutra em relação à ferramenta.
+Escolha uma tarefa que você realmente faz, como “resumir este relatório em cinco tópicos e três perguntas”. Rode com texto idêntico em duas ou três ferramentas. Dê nota para exatidão, utilidade e quanto de edição precisou, anote qualquer limite atingido e fique com a que mais poupa tempo de edição. Salve o prompt vencedor; o guia de [prompts](@guide:prompts) ajuda a escrevê-lo em linguagem simples e neutra em relação à ferramenta.
 
 ### Uma ficha por tarefa
 
@@ -102,15 +102,15 @@ ultima_conferencia: 2026-12-02
 
 ### Como a semana grátis quebra
 
-- **Queda silenciosa de modelo.** Um plano grátis pode cair para um modelo mais fraco ao bater o limite. Rode seu teste de novo quando a qualidade despencar.
+- **Queda silenciosa de modelo.** Um plano gratuito pode cair para um modelo mais fraco ao bater o limite. Rode seu teste de novo quando a qualidade despencar.
 - **Prompt preso a uma ferramenta.** Pedidos que dependem das manias de um serviço falham em outro.
 - **Dados que você não recupera.** Anotações que vivem só dentro de uma ferramenta grátis somem se o plano mudar. Exporte os resultados verificados todo mês.
 - **Saída sem verificação.** Assistentes afirmam coisas erradas com segurança, tema da [alucinação](@guide:hallucination). Confira números, nomes e citações que importam.
 - **Conversa gigante.** Chats enormes gastam mais e perdem detalhes; entenda por quê em [janela de contexto](@guide:context). Abra um chat por tarefa.
 
-**Quando este conselho NÃO se aplica.** Se o seu empregador ou a escola oferece uma ferramenta licenciada, use essa: os termos de dados costumam ser melhores que os de qualquer plano gratuito. E se você lida com dados regulados ou confidenciais (de clientes, saúde, finanças), contas pessoais gratuitas são o lugar errado, por melhor que pareça a resposta. Quem usa IA por horas todos os dias também vai esbarrar no grátis: aí a conta de quanto o seu tempo vale decide.
+**Quando isto não se aplica:** Se o seu empregador ou a escola oferece uma ferramenta licenciada, use essa: os termos de dados costumam ser melhores que os de qualquer plano gratuito. E se você lida com dados regulados ou confidenciais (de clientes, saúde, finanças), contas pessoais gratuitas são o lugar errado, por melhor que pareça a resposta. Quem usa IA por horas todos os dias também vai esbarrar no grátis: aí a conta de quanto o seu tempo vale decide.
 
-Quer montar a sua pilha? Pegue o [checklist do fluxo de IA grátis](@res:free-workflow) e preencha uma ficha por tarefa. O roteiro do [fluxo de trabalho com ferramentas grátis](@guide:free-workflow) mostra como encadear as etapas.
+Quer montar a sua pilha? Pegue o [checklist do workflow de IA grátis](@res:free-workflow) e preencha uma ficha por tarefa. O roteiro do [workflow com ferramentas grátis](@guide:free-workflow) mostra como encadear as etapas.
 
 ## Principais pontos
 
@@ -120,17 +120,16 @@ Quer montar a sua pilha? Pegue o [checklist do fluxo de IA grátis](@res:free-wo
 - Guarde prompts e fichas num arquivo de notas para trocar de ferramenta em minutos.
 - Nunca cole dados confidenciais numa ferramenta que você não avaliou.
 
-## FAQ
-
+## Perguntas frequentes
 ### Quais são as melhores ferramentas de IA grátis para iniciantes?
 
-Comece com um assistente de chat generalista e acrescente uma ferramenta que responde a partir dos seus arquivos quando colar texto ficar lento. Qual marca é a "melhor" muda com o tempo: compare duas ou três com uma tarefa sua e confira os limites atuais nas páginas de preços.
+Comece com um assistente de chat generalista e acrescente uma ferramenta que responde a partir dos seus arquivos quando colar texto ficar lento. Qual marca é a “melhor” muda com o tempo: compare duas ou três com uma tarefa sua e confira os limites atuais nas páginas de preços.
 
 ### Ferramentas de IA grátis são seguras para o trabalho?
 
 Podem ser, se você tiver cuidado com o que cola. Evite dados confidenciais de clientes, senhas e informações pessoais, a menos que tenha conferido a política de dados da ferramenta e as regras da sua empresa.
 
-### Dá para tocar um negócio só com planos grátis?
+### Dá para tocar um negócio só com planos gratuitos?
 
 Para uso leve, sim, e muitos freelancers fazem isso. Espere limites de mensagens, envios e recursos avançados, e espere que mudem. Monte rotinas que possam migrar entre ferramentas e só pense em plano pago quando um limite custar tempo de verdade.
 

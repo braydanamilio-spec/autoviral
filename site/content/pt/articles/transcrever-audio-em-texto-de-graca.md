@@ -13,7 +13,7 @@ anchors: transcrever áudio em texto grátis|transformar gravação em texto|tra
 sources: Ficha do modelo Whisper da OpenAI|https://github.com/openai/whisper/blob/main/model-card.md;;Repositório do Whisper da OpenAI|https://github.com/openai/whisper;;MDN: decodeAudioData|https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData;;Ajuda do Documentos Google: digitar por voz|https://support.google.com/docs/answer/4492226;;Suporte da Microsoft: transcrever gravações|https://support.microsoft.com/en-us/office/transcribe-your-recordings-7fc2efec-245e-45f0-b053-2a97531ecf57
 related: srt-subtitles, ai-meeting-notes, denoise-audio, audio-loudness
 level: Iniciante
-value: Uma dissecação, parte por parte, de uma transcrição bruta e um script testado, só com a biblioteca padrão, que lista números e frases repetidas para conferir.
+value: Uma análise, parte por parte, de uma transcrição bruta e um script testado, só com a biblioteca padrão, que lista números e frases repetidas para conferir.
 format: teardown
 opening: direct-answer
 date: 2027-02-18
@@ -40,7 +40,7 @@ O botão do microfone grava apenas para que a ferramenta possa transcrever. A p�
 
 O navegador precisa ler e decodificar o [arquivo completo](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData) antes de a transcrição começar. Por isso uma gravação muito longa exige muita memória. Corte em partes se a página tiver dificuldade, e teste um minuto antes de se comprometer com uma hora.
 
-## Dissecação de uma transcrição bruta
+## Anatomia de uma transcrição bruta
 
 Este é um exemplo inventado do tipo de rascunho que você pode receber. Foi escrito para este guia, não é saída de um teste:
 
@@ -49,19 +49,19 @@ então a reunião passa para as 14:30 na sexta precisamos de 25 cadeiras obrigad
 obrigado por assistir o orçamento já está aprovado ainda pergunte à lan antes do dia 12
 ```
 
-Desmonte-o peça por peça.
+Desmonte-a peça por peça.
 
 **O formato em bloco.** A ferramenta mostra a transcrição como um único bloco de texto. Não adiciona títulos nem nomes de quem fala. A pontuação e as maiúsculas vêm do modelo e podem ser irregulares. Os parágrafos são trabalho seu.
 
-**Os horários e as quantidades.** "14:30" e "25" parecem precisos, o que facilita confiar neles. Ouça esses momentos de novo. Um dígito errado se lê tão bem quanto um certo.
+**Os horários e as quantidades.** “14:30” e “25” parecem precisos, o que facilita confiar neles. Ouça esses momentos de novo. Um dígito errado se lê tão bem quanto um certo.
 
-**A frase intrusa.** "Obrigado por assistir" não cabe em uma reunião. A [ficha do modelo Whisper](https://github.com/openai/whisper/blob/main/model-card.md) diz que a saída pode incluir texto que não foi realmente falado, e que pode haver texto repetido. Ouça esse ponto. Se ninguém disse aquilo, apague as duas cópias.
+**A frase intrusa.** “Obrigado por assistir” não cabe em uma reunião. A [ficha do modelo Whisper](https://github.com/openai/whisper/blob/main/model-card.md) diz que a saída pode incluir texto que não foi realmente falado, e que pode haver texto repetido. Ouça esse ponto. Se ninguém disse aquilo, apague as duas cópias.
 
-**O sentido invertido.** "O orçamento já está aprovado ainda" é estranho. A pessoa provavelmente disse "não". Uma palavra curta inverte a decisão, então confira de ouvido cada negação.
+**O sentido invertido.** “O orçamento já está aprovado ainda” é estranho. A pessoa provavelmente disse “não”. Uma palavra curta inverte a decisão, então confira de ouvido cada negação.
 
 **Os nomes.** Um modelo só pode adivinhar como se escreve o nome de uma pessoa ou de um produto. Tenha ao lado uma lista com as grafias corretas e procure cada uma.
 
-**Quem fala.** Nada mostra quem disse "pergunte à Lan". A mesma ficha do modelo diz que a classificação de falantes e a diarização não foram avaliadas de forma robusta. Adicione os nomes você mesmo, e só onde tiver certeza.
+**Quem fala.** Nada mostra quem disse “pergunte à Lan”. A mesma ficha do modelo diz que a classificação de falantes e a diarização não foram avaliadas de forma robusta. Adicione os nomes você mesmo, e só onde tiver certeza.
 
 ## Compare os caminhos gratuitos
 
@@ -71,7 +71,7 @@ Desmonte-o peça por peça.
 | [Digitação por voz do Documentos Google](https://support.google.com/docs/answer/4492226) | A página de ajuda descreve apenas fala ao vivo pelo microfone | Confira os termos do Google | Precisa de Chrome, Edge ou Safari |
 | [Transcrição do Word](https://support.microsoft.com/en-us/office/transcribe-your-recordings-7fc2efec-245e-45f0-b053-2a97531ecf57) | Sim: WAV, MP4, M4A, MP3 | Salvo no seu OneDrive | Precisa de assinatura do Microsoft 365, então só é grátis se você já tiver uma |
 
-O Word separa os falantes como "Speaker 1", "Speaker 2" e assim por diante, e a página dele informa um limite mensal para áudio enviado. Os planos mudam, então leia a página indicada antes de contar com isso. Tocar um arquivo pelas caixas de som para dentro de uma caixa de digitação por voz é possível de tentar, mas adiciona ruído do ambiente e não recomendamos.
+O Word separa os falantes como “Speaker 1”, “Speaker 2” e assim por diante, e a página dele informa um limite mensal para áudio enviado. Os planos mudam, então leia a página indicada antes de contar com isso. Tocar um arquivo pelas caixas de som para dentro de uma caixa de digitação por voz é possível de tentar, mas adiciona ruído do ambiente e não recomendamos.
 
 ## Melhore o áudio antes de rodar de novo
 
@@ -136,7 +136,7 @@ Para a sua própria transcrição, troque `SAMPLE` por `open("transcript.txt", e
 
 ## Finalize e guarde
 
-Leia o texto inteiro uma vez com o áudio tocando. Marque o que não conseguir entender como "[inaudível 12:40]" em vez de adivinhar. Guarde a gravação original até o texto ser aceito.
+Leia o texto inteiro uma vez com o áudio tocando. Marque o que não conseguir entender como “[inaudível 12:40]” em vez de adivinhar. Guarde a gravação original até o texto ser aceito.
 
 Em um computador compartilhado, saiba que este site também salva os primeiros 80 caracteres de um resultado no armazenamento local do navegador, para mostrar o que você fez por último. Limpe os dados do site se isso importar.
 

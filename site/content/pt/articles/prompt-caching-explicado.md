@@ -6,15 +6,15 @@ date: 2026-11-20
 order: 3
 resource: caching
 related: tokens, context, claude-code
-value: Adds a break-even calculation from published price multipliers, a correct cache_control snippet and a hit-rate debugging runbook.
+value: Acrescenta um cálculo de ponto de equilíbrio a partir dos multiplicadores de preço publicados, um trecho correto de cache_control e um roteiro para depurar a taxa de acertos.
 verified: 2026-12-02
 format: mini-project
 opening: quote-from-docs
 ---
 
-A documentação de prompt caching da Anthropic diz, em essência (paráfrase nossa), que o provedor pode reaproveitar um prefixo guardado do seu prompt em vez de processá-lo outra vez, e que o relatório de uso informa quanto foi gravado e quanto foi lido. Os guias da OpenAI e do Google descrevem a mesma ideia, cada um com seus detalhes. Ler isso é fácil de aceitar com a cabeça. Ver os números mudarem na sua própria tela é melhor.
+A documentação de prompt caching da Anthropic diz, em essência (paráfrase nossa), que o provedor pode reaproveitar um prefixo guardado do seu prompt em vez de processá-lo outra vez, e que o relatório de uso informa quanto foi gravado e quanto foi lido. Os guias da OpenAI e do Google descrevem a mesma ideia, cada um com seus detalhes. Entender isso na teoria é fácil. Ver os números mudarem na sua própria tela é melhor.
 
-Neste mini-projeto você monta um script pequeno em Python, roda quatro vezes e observa o cache ser gravado, acertado, quebrado e recuperado. Reserve de 30 a 45 minutos e alguns centavos de uso da API. Você precisa de uma chave da API da Anthropic no ambiente e de Python 3. Se você só usa aplicativos de chat, não controla o cache (as ferramentas podem usá-lo por baixo dos panos), mas o modelo mental abaixo ainda ajuda a estruturar prompts longos.
+Neste mini-projeto você monta um script pequeno em Python, roda quatro vezes e observa o cache ser gravado, acertado, quebrado e recuperado. Reserve de 30 a 45 minutos e alguns centavos de uso da API. Você precisa de uma chave de API da Anthropic no ambiente e de Python 3. Se você só usa aplicativos de chat, não controla o cache (as ferramentas podem usá-lo por baixo dos panos), mas o modelo mental abaixo ainda ajuda a estruturar prompts longos.
 
 ## Por que vale a pena: o problema em um parágrafo
 
@@ -97,7 +97,7 @@ Rode `python teste_cache.py c`, que coloca um horário variável bem no topo.
 A ordem importa, então este é o desenho a manter em projetos reais:
 
 ```
-[ estável   ] instruções de sistema
+[ estável   ] prompt do sistema
 [ estável   ] documentos de referência
 [ estável   ] exemplos
 [ variável  ] a pergunta atual do usuário
@@ -107,7 +107,7 @@ Outros quebra-caches comuns: nome de usuário ou ID aleatório perto do topo, tr
 
 ## Marco 5: calcular o seu ponto de equilíbrio (5 a 10 minutos)
 
-Com os multiplicadores publicados pela Anthropic, conferidos em 02/12/2026 (gravação 1,25x para a vida padrão de 5 minutos, 2x para a opção de 1 hora e leitura 0,1x por padrão), o custo em unidades de tamanho do prefixo vezes o preço-base de entrada é:
+Com os multiplicadores publicados pela Anthropic, conferidos em 2026-12-02 (gravação 1,25x para a vida padrão de 5 minutos, 2x para a opção de 1 hora e leitura 0,1x por padrão), o custo em unidades de tamanho do prefixo vezes o preço-base de entrada é:
 
 | Requisições dentro da vida do cache (N) | Sem cache | Com cache |
 | --- | --- | --- |
@@ -130,29 +130,30 @@ Se `lido` fica em 0 quando você esperava acertos, siga esta ordem:
 5. O bloco `cache_control` está no último bloco estável, e o modelo é o mesmo nas duas chamadas?
 6. Na OpenAI, leia `cached_tokens` nos detalhes de uso e considere uma `prompt_cache_key` estável; as chaves influenciam o roteamento, mas não garantem o acerto.
 
-## Para ir mais fundo
+## Para se aprofundar
 
-**Onde o cache se encaixa.** Cache é uma alavanca de custo entre várias. Prompts menores economizam tokens de todo tipo, modelos menores baixam o preço por token, a [RAG](@guide:rag) evita enviar documentos inteiros e resumir o histórico enxuga chats longos. Um desenho comum, depois de aplicar os [hábitos de prompt](@guide:prompts), combina um prompt de sistema em cache, recuperação para os documentos relevantes e um resumo curto dos turnos anteriores. Tokens em cache continuam ocupando a janela: o cache muda o que você paga, não se eles contam. Veja o [guia da janela de contexto](@guide:context).
+**Onde o cache se encaixa.** Cache é uma alavanca de custo entre várias. Prompts menores economizam tokens de todo tipo, modelos menores baixam o preço por token, o [RAG](@guide:rag) evita enviar documentos inteiros e resumir o histórico enxuga chats longos. Um desenho comum, depois de aplicar os [hábitos de prompt](@guide:prompts), combina um prompt do sistema em cache, recuperação para os documentos relevantes e um resumo curto dos turnos anteriores. Tokens em cache continuam ocupando a janela: o cache muda o que você paga, não se eles contam. Veja o [guia da janela de contexto](@guide:context).
 
 **Vida útil e limites.** O estado guardado é temporário, geralmente de minutos, e é renovado quando reutilizado. Os provedores também limitam quantos pontos de cache você pode marcar. Durações e mínimos mudam com frequência, então leia a documentação atual do seu modelo.
 
-**Cache que você já usa.** Muitos assistentes de programação usam cache nos bastidores para que sessões longas fiquem acessíveis. Manter uma descrição estável do projeto no começo do contexto ajuda a reaproveitá-la. O [guia do Claude Code](@guide:claude-code) explica como arquivos de projeto e sessões entram nisso.
+**Cache que você já usa.** Muitos assistentes de programação usam cache nos bastidores para que sessões longas saiam mais baratas. Manter uma descrição estável do projeto no começo do contexto ajuda a reaproveitá-la. O [guia do Claude Code](@guide:claude-code) explica como arquivos de projeto e sessões entram nisso.
 
 **Segurança e privacidade.** O conteúdo em cache continua sendo dado seu. Leia os termos de retenção do provedor e nunca coloque segredos de um usuário específico num prefixo compartilhado.
 
-**Quando isto NÃO se aplica.** Aplicações de baixo volume, prompts abaixo do mínimo e tráfego espalhado ao longo de horas quase não ganham nada. Quem usa só aplicativo de chat não controla nada disso. Além disso, os nossos números vêm de multiplicadores publicados e de um script ilustrativo: não medimos latência, então meça a sua.
+**Quando isto não se aplica:** Aplicações de baixo volume, prompts abaixo do mínimo e tráfego espalhado ao longo de horas quase não ganham nada. Quem usa só aplicativo de chat não controla nada disso. Além disso, os nossos números vêm de multiplicadores publicados e de um script ilustrativo: não medimos latência, então meça a sua.
 
-Baixe a [lista de verificação gratuita de prompt caching](@res:caching) abaixo para auditar seus prompts antes de colocá-los em produção.
+Baixe o [checklist gratuito de prompt caching](@res:caching) abaixo para auditar seus prompts antes de colocá-los em produção.
 
-## Pontos-chave
-
+## Principais pontos
 - O prompt caching reaproveita a forma já processada de um prefixo idêntico do prompt.
 - Reduz custo e latência para conteúdo repetido, não para prompts de uso único.
 - Coloque o conteúdo estável primeiro e o variável por último.
 - Não confie em preços e prazos exatos de um artigo: confira a documentação atual do provedor.
 - Verifique pelos números de uso que os acertos estão acontecendo, como nos marcos 2 a 4.
 
-**Fontes (conferidas em 02/12/2026)**
+## Fontes
+
+**Última conferência: 2026-12-02.**
 
 - [Anthropic: Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [OpenAI: Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)

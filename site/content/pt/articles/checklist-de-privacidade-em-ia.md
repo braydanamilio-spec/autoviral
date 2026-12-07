@@ -21,7 +21,7 @@ opening: myth
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-O mito: "Desliguei o treinamento, então minhas conversas são privadas". Desligar a melhoria do modelo muda como as conversas futuras podem ser usadas. Não apaga conversas salvas, não as esconde de todos os sistemas nem protege uma conta em que outra pessoa consegue entrar. Este **checklist de configurações de privacidade em IA** é um ajuste de dez minutos para as contas que você já tem, agrupado para você ir marcando os itens. Nomes de menus e padrões mudam, então trate os passos como termos de busca e confirme cada um na página de ajuda atual do fornecedor.
+O mito: “Desliguei o treinamento, então minhas conversas são privadas”. Desligar a melhoria do modelo muda como as conversas futuras podem ser usadas. Não apaga conversas salvas, não as esconde de todos os sistemas nem protege uma conta em que outra pessoa consegue entrar. Este **checklist de configurações de privacidade em IA** é um ajuste de dez minutos para as contas que você já tem, agrupado para você ir marcando os itens. Nomes de menus e padrões mudam, então trate os passos como termos de busca e confirme cada um na página de ajuda atual do fornecedor.
 
 Nenhuma configuração torna o compartilhamento de dados sensíveis livre de risco. A melhor medida de privacidade ainda é não colar nada cujo vazamento você não possa suportar. Nosso guia sobre [como usar IA com segurança](@guide:safety) e o artigo [ChatGPT é seguro?](@guide:is-chatgpt-safe) tratam dessa mentalidade.
 
@@ -38,7 +38,7 @@ Ligue um cronômetro e passe por cada grupo para cada assistente que você usa.
 
 ### Grupo 2: Treinamento e memória
 
-- [ ] Encontrei a configuração de treinamento ou de "melhorar o modelo" e escolhi de propósito.
+- [ ] Encontrei a configuração de treinamento ou de “melhorar o modelo” e escolhi de propósito.
 - [ ] Encontrei a configuração de memória e decidi se quero personalização entre conversas.
 - [ ] Sei qual modo de conversa é temporário ou anônimo, e uso para perguntas sensíveis pontuais.
 
@@ -61,9 +61,9 @@ Os nomes vêm das páginas de ajuda dos fornecedores no momento da escrita, mas 
 
 | Assistente | Onde procurar | O que diz a página de ajuda | Fonte |
 | --- | --- | --- | --- |
-| ChatGPT | Settings, Data controls | Nos espaços pessoais Free, Plus e Pro, o compartilhamento para melhorar o modelo vem ativado por padrão; desligue "Improve the model for everyone" e o histórico é mantido. A memória é um controle separado. Conversas temporárias não usam histórico, memórias nem melhoria do modelo, mas podem ser guardadas por até 30 dias por segurança. | [OpenAI](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) |
+| ChatGPT | Settings, Data controls | Nos espaços pessoais Free, Plus e Pro, o compartilhamento para melhorar o modelo vem ativado por padrão; desligue “Improve the model for everyone” e o histórico é mantido. A memória é um controle separado. Conversas temporárias não usam histórico, memórias nem melhoria do modelo, mas podem ser guardadas por até 30 dias por segurança. | [OpenAI](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) |
 | Claude | Privacy settings | Nos planos de consumidor (Free, Pro, Max) você escolhe se conversas e sessões de programação podem melhorar o Claude (chamado Model Improvement). Conversas anônimas não são usadas mesmo com a opção ligada. Conversas sinalizadas ainda podem ser usadas em trabalho de segurança. Claude for Work e a API têm termos separados. | [Anthropic](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training) |
-| Gemini | Gemini Apps Activity (Keep Activity) | Controla se as conversas são salvas na sua conta Google. Os padrões dependem da conta e da região. Com a opção desligada, as conversas ainda podem ser mantidas por um período limitado. Há exclusão automática e "desativar e excluir". Contas de trabalho e escolares podem não permitir mudanças. | [Google](https://support.google.com/gemini/answer/13278892) |
+| Gemini | Gemini Apps Activity (Keep Activity) | Controla se as conversas são salvas na sua conta Google. Os padrões dependem da conta e da região. Com a opção desligada, as conversas ainda podem ser mantidas por um período limitado. Há exclusão automática e “desativar e excluir”. Contas de trabalho e escolares podem não permitir mudanças. | [Google](https://support.google.com/gemini/answer/13278892) |
 
 ## O que cada controle faz e não faz
 
@@ -115,7 +115,7 @@ Detalhes que surpreendem, tirados das páginas dos fornecedores acima e conferid
 
 Se você usa IA no trabalho, siga primeiro a política da sua empresa. Para prompts que evitam de vez dados privados, veja o [guia de prompts](@guide:prompts) e o guia de engenharia de prompts. O artigo sobre as [melhores ferramentas de IA grátis](@guide:best-free-ai-tools) aponta o que os planos gratuitos costumam cobrar em troca. A [Estrutura de gestão de riscos de IA do NIST](https://www.nist.gov/itl/ai-risk-management-framework) é uma referência neutra para pensar em risco.
 
-**Quando isso NÃO se aplica.** Em uma conta de trabalho ou escolar gerenciada, a política e o contrato do administrador valem mais que as opções pessoais, então pergunte a ele primeiro. E nenhuma configuração ajuda se outra pessoa entrar na sua conta, então a verificação em duas etapas vem primeiro.
+**Quando isto não se aplica:** Em uma conta de trabalho ou escolar gerenciada, a política e o contrato do administrador valem mais que as opções pessoais, então pergunte a ele primeiro. E nenhuma configuração ajuda se outra pessoa entrar na sua conta, então a verificação em duas etapas vem primeiro.
 
 ## Faça seu ajuste agora
 

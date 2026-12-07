@@ -23,7 +23,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-26% e 9%. Esses são os números que a OpenAI publicou sobre o próprio classificador em um conjunto de testes em inglês. Ele rotulou 26% dos textos escritos por IA como "likely AI-written" (provavelmente escrito por IA) e deu esse mesmo rótulo a 9% dos textos escritos por pessoas. A OpenAI retirou a ferramenta em 20 de julho de 2023, citando sua baixa taxa de acerto.
+26% e 9%. Esses são os números que a OpenAI publicou sobre o próprio classificador em um conjunto de testes em inglês. Ele rotulou 26% dos textos escritos por IA como “likely AI-written” (provavelmente escrito por IA) e deu esse mesmo rótulo a 9% dos textos escritos por pessoas. A OpenAI retirou a ferramenta em 20 de julho de 2023, citando sua baixa taxa de acerto.
 
 Era uma ferramenta antiga, então os números não descrevem todo produto de hoje. A lição continua valendo: um **detector de texto de IA** devolve um palpite sobre um texto. Ele não observa quem escreveu. Use a pontuação como motivo para olhar melhor, nunca como a própria prova.
 
@@ -51,7 +51,7 @@ Esses estudos são de 2023. Ferramentas e modelos mudaram desde então, nos dois
 
 ## Por que uma taxa de erro pequena ainda machuca pessoas
 
-Dois números importam. A **taxa de falsos positivos** é a parcela dos textos humanos que são marcados. A **taxa de detecção** é a parcela dos textos de IA que são marcados. Nenhuma delas diz a chance de um texto marcado específico ser mesmo de IA. Isso depende também de quão comum é o texto de IA na pilha.
+Dois números importam. A **taxa de falsos positivos** é a parcela dos textos humanos que são marcados. A **taxa de detecção** é a parcela dos textos de IA que são marcados. Nenhuma delas diz a chance de um texto marcado específico ser mesmo de IA. Isso depende também de quão comum é o texto de IA no conjunto analisado.
 
 A Universidade Vanderbilt fez essa observação ao desligar o detector de IA do Turnitin em 2023. Notou que o Turnitin alegava 1% de falsos positivos. Aplicada aos 75.000 trabalhos que a universidade havia enviado em 2022, essa taxa poderia significar cerca de 750 trabalhos rotulados de forma errada.
 
@@ -105,11 +105,11 @@ Não entre em pânico nem invente nada. Pergunte qual ferramenta foi usada, o qu
 
 Não passe seu texto por um detector atrás do outro, reescrevendo até a pontuação cair. Isso altera a evidência e não ensina nada sobre autoria. Para trabalhos futuros, conheça as regras do curso e guarde registros, como em [como usar IA em redações sem quebrar as regras](@guide:ai-essay-rules).
 
-## Para ir além
+## Para se aprofundar
 
 **Precisão não é um número só.** Uma ferramenta pode ser ajustada para marcar menos. Então acusa menos autores reais e deixa passar mais texto de IA. Um fornecedor que cita só um lado conta metade da história.
 
-**Autoria mista.** Muitos textos são em parte humanos e em parte de ferramenta: uma sugestão gramatical aqui, uma frase traduzida ali. A pergunta "isto foi escrito por IA?" pode não ter resposta de sim ou não. Uma política clara sobre a ajuda permitida funciona melhor que um veredito sobre estilo.
+**Autoria mista.** Muitos textos são em parte humanos e em parte de ferramenta: uma sugestão gramatical aqui, uma frase traduzida ali. A pergunta “isto foi escrito por IA?” pode não ter resposta de sim ou não. Uma política clara sobre a ajuda permitida funciona melhor que um veredito sobre estilo.
 
 **Desenho da avaliação.** Rascunhos em etapas, pequenas conversas orais de acompanhamento e perguntas ligadas ao trabalho em aula dão evidência direta de aprendizado. Os estudantes podem ser avisados antes.
 

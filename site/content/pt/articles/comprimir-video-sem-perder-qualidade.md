@@ -180,7 +180,7 @@ Para reduzir também a resolução, adicione `-vf "scale=-2:720"` às duas passa
 - Aumentar a taxa de bits de uma fonte ruim esperando que o detalhe volte.
 - Comprimir antes de editar. Edite primeiro, comprima por último.
 
-Se o problema é o som, comprimir não resolve. Veja [como remover o ruído de fundo](@guide:denoise-audio) e [como normalizar o volume](@guide:audio-loudness). Para o enquadramento, veja [de vídeo horizontal para vertical](@guide:vertical-video), e para legendas, [como fazer legendas SRT](@guide:srt-subtitles). O nosso guia de [ferramentas de vídeo com IA grátis](@guide:free-ai-video-tools), o de [IA para criadores do YouTube](@guide:ai-for-youtube-creators) e o [checklist gratuito do fluxo de trabalho](@res:free-workflow) cobrem o restante do processo.
+Se o problema é o som, comprimir não resolve. Veja [como remover o ruído de fundo](@guide:denoise-audio) e [como normalizar o volume](@guide:audio-loudness). Para o enquadramento, veja [de vídeo horizontal para vertical](@guide:vertical-video), e para legendas, [como fazer legendas SRT](@guide:srt-subtitles). O nosso guia de [ferramentas de vídeo com IA grátis](@guide:free-ai-video-tools), o de [IA para criadores do YouTube](@guide:ai-for-youtube-creators) e o [checklist gratuito do workflow](@res:free-workflow) cobrem o restante do processo.
 
 ## Para se aprofundar
 

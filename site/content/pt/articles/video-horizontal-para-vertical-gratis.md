@@ -52,7 +52,7 @@ Conferido em 2026-12-05, e as páginas das plataformas mudam:
 - **Anúncios no TikTok:** a [especificação de anúncios in-feed de leilão](https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads) recomenda vertical 9:16, com pelo menos 540 x 960 para anúncios que não sejam Spark. É uma especificação publicitária, não uma regra para publicações comuns.
 - **Instagram Reels pela API:** a [referência de publicação](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media) recomenda 9:16 para evitar cortes ou espaços em branco, com 23 a 60 FPS. O envio pelo aplicativo pode seguir outros limites.
 
-Não publicamos números em pixels de "zona segura". Botões e legendas cobrem partes da tela de maneiras diferentes conforme o app e o formato, então faça a prévia em um celular de verdade.
+Não publicamos números em pixels de “zona segura”. Botões e legendas cobrem partes da tela de maneiras diferentes conforme o app e o formato, então faça a prévia em um celular de verdade.
 
 ## Opção 1: no navegador, com o Cortes verticais
 

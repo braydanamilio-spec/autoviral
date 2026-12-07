@@ -6,7 +6,7 @@ date: 2027-01-19
 publish_at: 2027-01-19T12:00
 order: 127
 category: workflows
-tags: escrita|blogs|Fluxo de trabalho
+tags: escrita|blogs|workflow
 tagkeys: writing|blogging|workflow
 flow: Briefing>Estrutura>Rascunho com IA>Verificar afirmações>Editar e publicar
 glance: Regra=a IA rascunha, você responde por cada afirmação|Passos=cinco, do briefing à publicação|Checagem principal=verificar fatos e somar experiência
@@ -21,7 +21,7 @@ opening: mistake
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-O erro mais comum em um post de blog feito com ajuda de IA é também o mais rápido de cometer: pedir "um post de blog sobre X", colar o resultado sob um título novo e publicar. Nada nessa sequência confere um único número, nome ou link. Quando um deles está errado, um leitor descobre antes de você, e o dano recai sobre a única coisa de que um blog vive: a confiança.
+O erro mais comum em um post de blog feito com ajuda de IA é também o mais rápido de cometer: pedir “um post de blog sobre X”, colar o resultado sob um título novo e publicar. Nada nessa sequência confere um único número, nome ou link. Quando um deles está errado, um leitor descobre antes de você, e o dano recai sobre a única coisa de que um blog vive: a confiança.
 
 Este guia está organizado em torno dos erros que as pessoas costumam cometer em um **fluxo de escrita com IA para blog**, na ordem em que acontecem. Cada um tem as mesmas três partes: o que acontece, por que acontece e a correção. Junte as correções e você tem um processo de cinco passos (briefing, esboço, rascunho, verificação, edição e publicação) em que a IA rascunha e você responde por cada afirmação. Isso é mais lento do que apertar um botão e mais rápido do que escrever tudo sozinho.
 
@@ -39,7 +39,7 @@ Um modelo de linguagem é bom em estrutura, redação e velocidade. É mais frac
 
 ### Erro 2: deixar o modelo fornecer os fatos
 
-**O que acontece:** estatísticas, citações e frases do tipo "estudos mostram" aparecem no rascunho sem uma origem que alguém saiba nomear.
+**O que acontece:** estatísticas, citações e frases do tipo “estudos mostram” aparecem no rascunho sem uma origem que alguém saiba nomear.
 
 **Por quê:** o modelo gera texto plausível, não texto recuperado. Um número que soa certo é tão fácil de produzir quanto um que está certo.
 
@@ -79,13 +79,13 @@ O marcador `[CONFERIR]` transforma as lacunas do próprio modelo numa lista de t
 
 ## Erros na etapa de verificação
 
-### Erro 6: tratar "parece certo" como "está certo"
+### Erro 6: tratar “parece certo” como “está certo”
 
 **O que acontece:** uma data errada, um nome mal grafado ou uma citação inventada vai ao ar.
 
 **Por quê:** um texto fluente parece ter autoridade. Nosso cérebro passa os olhos pelo tom, não pelas evidências.
 
-**Correção:** percorra o rascunho com um marca-texto. Números e datas precisam ser achados numa fonte ou apagados. Nomes e cargos têm grafia e função confirmadas. Citações ficam só se você puder rastreá-las. Recursos e preços de produtos mudam, então confira a página oficial atual ou escreva "consulte a página de preços atual". Conselhos de saúde, jurídicos, de dinheiro e de segurança merecem cuidado extra, às vezes um revisor especialista.
+**Correção:** percorra o rascunho com um marca-texto. Números e datas precisam ser achados numa fonte ou apagados. Nomes e cargos têm grafia e função confirmadas. Citações ficam só se você puder rastreá-las. Recursos e preços de produtos mudam, então confira a página oficial atual ou escreva “consulte a página de preços atual”. Conselhos de saúde, jurídicos, de dinheiro e de segurança merecem cuidado extra, às vezes um revisor especialista.
 
 ### Erro 7: publicar links que você nunca abriu
 
@@ -113,7 +113,7 @@ O marcador `[CONFERIR]` transforma as lacunas do próprio modelo numa lista de t
 
 **O que acontece:** dados de clientes ou planos não publicados vão parar numa ferramenta cuja política de dados você nunca leu.
 
-**Correção:** retire ou evite detalhes sensíveis e revise o básico de privacidade no nosso [guia de segurança](@guide:safety). Você também não precisa de um conjunto pago de ferramentas: a seleção das [melhores ferramentas de IA grátis](@guide:best-free-ai-tools) e o [guia do fluxo gratuito](@guide:free-workflow) mostram como combinar planos gratuitos. Quando o processo funcionar manualmente, dá para automatizar partes dele com o n8n para iniciantes, e se seus posts virarem roteiros, [IA para criadores do YouTube](@guide:ai-for-youtube-creators) continua daqui.
+**Correção:** retire ou evite detalhes sensíveis e revise o básico de privacidade no nosso [guia de segurança](@guide:safety). Você também não precisa de um conjunto pago de ferramentas: a seleção das [melhores ferramentas de IA grátis](@guide:best-free-ai-tools) e o guia [Fluxo com IA grátis](@guide:free-workflow) mostram como combinar planos gratuitos. Quando o processo funcionar manualmente, dá para automatizar partes dele com o n8n (veja o tutorial para iniciantes), e se seus posts virarem roteiros, [IA para criadores do YouTube](@guide:ai-for-youtube-creators) continua daqui.
 
 ## Para se aprofundar: registro de afirmações, checagem de links e tabela de delegação
 
@@ -128,7 +128,7 @@ Copie isto para uma nota e preencha uma linha por afirmação verificável:
 1 | [ex.: "A compostagem fria precisa..."] | número | [URL]                       | [cole a linha]          | ok / corrigir / cortar
 ```
 
-Uma afirmação sem fonte aberta é cortada ou reescrita como experiência sua. "Status ok" significa que você viu o número na fonte, não que a IA disse que ele estava lá.
+Uma afirmação sem fonte aberta é cortada ou reescrita como experiência sua. “Status ok” significa que você viu o número na fonte, não que a IA disse que ele estava lá.
 
 ### Uma checagem rápida de links
 
@@ -154,15 +154,15 @@ Um 200 só prova que a página existe. Você ainda precisa abri-la. Um 404 ou um
 
 Outras duas falhas: a **desatualização confiante**, em que recursos e preços de produtos são descritos como estavam no período de treinamento do modelo, e o **enchimento de consenso**, que está correto mas é idêntico a todos os outros artigos.
 
-### Quando isto NÃO se aplica
+### Quando isto não se aplica
 
 Para anotações pessoais, rascunhos internos ou um post curto em rede social, o registro completo é exagero. Confira nomes e números e siga em frente. Para conselhos médicos, jurídicos ou financeiros, nenhum fluxo substitui a revisão de uma pessoa qualificada.
 
 ## Monte seu próprio processo
 
-Quer uma estrutura pronta? Baixe o [material gratuito de fluxo de trabalho](@res:free-workflow) e distribua seus cinco passos pelas ferramentas que você já usa, com uma coluna para quem confere o quê.
+Quer uma estrutura pronta? Baixe o [material gratuito de workflow](@res:free-workflow) e distribua seus cinco passos pelas ferramentas que você já usa, com uma coluna para quem confere o quê.
 
-## Pontos principais
+## Principais pontos
 
 - Use a IA para estrutura e velocidade e deixe fatos, experiência e julgamento com você.
 - Escreva um briefing primeiro e dê ao modelo trechos de fontes, com a regra de não inventar números, citações ou links.
@@ -173,16 +173,21 @@ Quer uma estrutura pronta? Baixe o [material gratuito de fluxo de trabalho](@res
 ## Perguntas frequentes
 
 ### Posso usar IA para escrever posts e ainda aparecer no Google?
+
 O Google diz que a IA generativa pode ser útil, mas que o conteúdo é julgado por utilidade e confiabilidade, e produzir em massa páginas sem agregar valor pode violar sua política de spam sobre abuso de conteúdo em escala. Valor original e precisão importam mais do que a ferramenta.
 
 ### Devo contar aos leitores que usei IA?
+
 O Google sugere informar quando os leitores possam razoavelmente se perguntar como o conteúdo foi feito, e algumas plataformas exigem isso para certos conteúdos. Uma nota curta e simples é um bom hábito quando a IA moldou o texto de forma relevante.
 
 ### Como impedir que uma IA invente fatos num rascunho?
+
 Dê a ela trechos de fontes, mande usar só esse material e peça que marque as afirmações sem sustentação. Depois confira você mesmo nomes, números, citações e links.
 
 ### Quem é dono de um artigo rascunhado com IA?
+
 Depende do seu país e de quanto trabalho criativo humano entrou nele. O U.S. Copyright Office diz que a autoria humana é exigida, então para qualquer coisa valiosa consulte a orientação oficial ou um advogado.
 
 ### Quanto tempo a edição deve levar?
+
 Não há uma proporção fixa. Em temas factuais, espere que a verificação e os acréscimos pessoais ocupem boa parte do seu tempo, e não os pule para economizar minutos.

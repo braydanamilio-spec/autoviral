@@ -23,7 +23,7 @@ id: faq-chatbot
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Um cliente escreve à noite perguntando se vocês fazem entregas, e ninguém responde até de manhã. Para uma loja pequena, um **chatbot de perguntas frequentes** simples pode resolver isso: ele guarda uma lista curta de respostas aprovadas, associa a pergunta a uma delas e passa todo o resto para uma pessoa. Não precisa de um modelo de linguagem e não consegue inventar uma política de trocas, porque só repete o texto que você escreveu.
+Um cliente escreve à noite perguntando se a loja faz entregas, e ninguém responde até de manhã. Para uma loja pequena, um **chatbot de perguntas frequentes** simples pode resolver isso: ele guarda uma lista curta de respostas aprovadas, associa a pergunta a uma delas e passa todo o resto para uma pessoa. Não precisa de um modelo de linguagem e não consegue inventar uma política de trocas, porque só repete o texto que você escreveu.
 
 Abaixo você constrói um em Python puro, testa e decide como colocá-lo na frente dos clientes.
 
@@ -116,15 +116,15 @@ for message, expected in TESTS:
 print("all", len(TESTS), "tests passed")
 ```
 
-A função `words` passa a mensagem para minúsculas e remove os acentos com o módulo [`unicodedata`](https://docs.python.org/3/library/unicodedata.html) do Python. `reply` primeiro procura palavras de passagem. Se não houver, conta as palavras-chave em comum e só responde quando um tema vence. Um empate ou nenhuma correspondência resultam em "unsure" (dúvida). Neste script, "unsure" apenas envia uma mensagem, então a sua versão real também deve colocar essa conversa na fila da equipe. As palavras de passagem precisam bater exatamente: "refunds" não corresponde a "refund" até você acrescentá-la.
+A função `words` passa a mensagem para minúsculas e remove os acentos com o módulo [`unicodedata`](https://docs.python.org/3/library/unicodedata.html) do Python. `reply` primeiro procura palavras de passagem. Se não houver, conta as palavras-chave em comum e só responde quando um tema vence. Um empate ou nenhuma correspondência resultam em “unsure” (dúvida). Neste script, “unsure” apenas envia uma mensagem, então a sua versão real também deve colocar essa conversa na fila da equipe. As palavras de passagem precisam bater exatamente: “refunds” não corresponde a “refund” até você acrescentá-la.
 
 ## Passo 4: tente quebrar de propósito
 
-Os oito testes só mostram que essas oito mensagens se comportam como esperado. Não dizem nada sobre quantas vezes o bot acerta com clientes reais. Tente erros de digitação, duas perguntas em uma mensagem, gírias e negações como "I do not want to return it" (não quero devolver). Essa última ainda receberá a resposta sobre devoluções, porque contar palavras ignora o significado.
+Os oito testes só mostram que essas oito mensagens se comportam como esperado. Não dizem nada sobre quantas vezes o bot acerta com clientes reais. Tente erros de digitação, duas perguntas em uma mensagem, gírias e negações como “I do not want to return it” (não quero devolver). Essa última ainda receberá a resposta sobre devoluções, porque contar palavras ignora o significado.
 
 Cada vez que encontrar um erro, acrescente a mensagem a `TESTS` e mude as palavras-chave até todos os testes passarem de novo. É o mesmo hábito de [um pequeno conjunto de avaliação](@guide:llm-eval). Revise regularmente as mensagens sem correspondência: elas mostram quais respostas estão faltando.
 
-Resista a acrescentar palavras muito comuns, como "the" ou "you", como palavras-chave. Elas aumentam a pontuação de temas errados.
+Resista a acrescentar palavras muito comuns, como “the” ou “you”, como palavras-chave. Elas aumentam a pontuação de temas errados.
 
 ## Passo 5: coloque na frente dos clientes
 
@@ -141,7 +141,7 @@ Sobre transparência, o [artigo 50 do Regulamento de IA da UE](https://ai-act-se
 
 ## Se depois você acrescentar um modelo de linguagem
 
-Um modelo lida melhor com variações de escrita, mas traz novas formas de falha. O guia da Anthropic sobre [reduzir alucinações](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) sugere permitir explicitamente que o modelo diga que não sabe. A OWASP descreve a [injeção de prompt](https://genai.owasp.org/llmrisk/llm01-prompt-injection/), em que uma entrada muda o comportamento do modelo de formas não pretendidas, e diz que não está claro se existe alguma prevenção infalível. As mitigações dela incluem limitar os privilégios do modelo e exigir aprovação humana para ações de alto risco.
+Um modelo lida melhor com variações de escrita, mas traz novas formas de falha. O guia da Anthropic sobre [reduzir alucinações](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) sugere permitir explicitamente que o modelo diga que não sabe. A OWASP descreve a [prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/), em que uma entrada muda o comportamento do modelo de formas não pretendidas, e diz que não está claro se existe alguma prevenção infalível. As mitigações dela incluem limitar os privilégios do modelo e exigir aprovação humana para ações de alto risco.
 
 Um desenho cauteloso mantém as suas respostas aprovadas como única fonte, deixa o modelo escolher entre elas em vez de escrever livremente e nunca permite que ele emita reembolsos ou altere pedidos. Veja [como limitar o prompt injection](@guide:prompt-injection) para saber mais.
 

@@ -5,14 +5,14 @@ description: RAG explicado pelas perguntas de um colega cético: o que é, quand
 date: 2026-11-22
 order: 5
 resource: rag
-value: A measurable retrieval check, a decision table for paste vs RAG vs fine-tuning, and sourced failure modes.
+value: Uma checagem mensurável da recuperação, uma tabela de decisão entre colar, RAG e fine-tuning e falhas comuns com fontes.
 verified: 2026-12-02
 related: context, caching, settings, choose-approach, agents
 format: qa-interview
 opening: mistake
 ---
 
-O erro mais comum com RAG é montá-lo cedo demais: a equipe sobe um banco vetorial, um pipeline de embeddings e um script de divisão em trechos para uma política de três páginas que cabia no prompt. O erro inverso é igualmente frequente: colar mil páginas em toda requisição e depois estranhar que ficou lento, caro e vago. Esta página é um bate-papo de perguntas e respostas, montado a partir do que um colega cético costuma perguntar antes de aprovar um projeto de RAG. As respostas são curtas de propósito.
+O erro mais comum com RAG é montá-lo cedo demais: a equipe sobe um banco de dados vetorial, um pipeline de embeddings e um script de divisão em trechos para uma política de três páginas que cabia no prompt. O erro inverso é igualmente frequente: colar mil páginas em toda requisição e depois estranhar que ficou lento, caro e vago. Esta página é um bate-papo de perguntas e respostas, montado a partir do que um colega cético costuma perguntar antes de aprovar um projeto de RAG. As respostas são curtas de propósito.
 
 ## O básico
 
@@ -23,7 +23,7 @@ Antes de o modelo responder, o seu software busca texto relevante numa fonte con
 Se couberem, faça exatamente isso. Todo modelo tem uma [janela de contexto](@guide:context) limitada e, mesmo quando uma coleção grande cabe, enviá-la inteira a cada pergunta é lento, caro e pode enterrar a passagem relevante. O RAG envia só os poucos trechos mais relevantes para cada pergunta.
 
 **P: Quais são as peças?**
-Duas fases. Antes, você coleta, limpa, divide em trechos (chunks), gera embeddings e guarda os documentos. A cada pergunta, você gera o embedding da pergunta, recupera os trechos mais próximos, monta o prompt e gera a resposta.
+Duas fases. Antes, você coleta, limpa, divide em trechos, gera embeddings e guarda os documentos. A cada pergunta, você gera o embedding da pergunta, recupera os trechos mais próximos, monta o prompt e gera a resposta.
 
 ```
 pergunta -> embedding -> busca no índice -> melhores trechos
@@ -32,11 +32,11 @@ pergunta -> embedding -> busca no índice -> melhores trechos
 ```
 
 **P: O que é, de fato, um embedding?**
-Uma lista de números que posiciona um trecho de texto num mapa de significado. "Como redefino minha senha?" e "esqueci meu login" caem perto uma da outra, apesar de dividirem poucas palavras. Por isso a recuperação acha passagens que a busca por palavra-chave perde. Muitos sistemas em produção combinam as duas, o que se chama busca híbrida, para que termos exatos, como códigos de produto, continuem casando.
+Uma lista de números que posiciona um trecho de texto num mapa de significado. “Como redefino minha senha?” e “esqueci meu login” caem perto uma da outra, apesar de terem poucas palavras em comum. Por isso a recuperação acha passagens que a busca por palavra-chave perde. Muitos sistemas em produção combinam as duas, o que se chama busca híbrida, para que termos exatos, como códigos de produto, continuem casando.
 
 ## As objeções do cético
 
-**P: Ajustar o modelo (fine-tuning) não é a forma "certa" de ensinar nossos dados?**
+**P: Ajustar o modelo (fine-tuning) não é a forma “certa” de ensinar nossos dados?**
 Em geral, não para fatos. O fine-tuning muda comportamento e estilo; não entrega conhecimento confiável, citável e fácil de atualizar.
 
 | | RAG | Fine-tuning |
@@ -73,7 +73,7 @@ Depende de onde ficam os documentos e os embeddings e de quais serviços os proc
 ## Decisões
 
 **P: Quando devo dispensar o RAG?**
-Quando o material cabe com folga no prompt (talvez com [cache de prompt](@guide:caching) para manter barata a releitura), quando a tarefa é de raciocínio ou redação e não de consulta a fatos, ou quando o conhecimento é pequeno e estável o bastante para morar nas instruções.
+Quando o material cabe com folga no prompt (talvez com [prompt caching](@guide:caching) para manter barata a releitura), quando a tarefa é de raciocínio ou redação e não de consulta a fatos, ou quando o conhecimento é pequeno e estável o bastante para morar nas instruções.
 
 **P: Como escolher entre colar, RAG e fine-tuning?**
 
@@ -100,7 +100,7 @@ Sobretudo por cinco motivos, na ordem em que vale conferir:
 **P: E o controle de acesso?**
 Filtre pelas permissões de quem pergunta antes da recuperação, não depois da geração. Caso contrário, um usuário pode receber texto que nunca deveria ver.
 
-## Para ir mais fundo: torne a recuperação mensurável
+## Para se aprofundar: torne a recuperação mensurável
 
 **P: Como saber se a minha recuperação é boa?**
 Meça antes de mexer no prompt. O esboço abaixo pressupõe `pip install sentence-transformers numpy`; o nome do modelo é uma opção pequena e comum, então consulte a [documentação do Sentence Transformers](https://www.sbert.net/) para as escolhas atuais.
@@ -127,12 +127,12 @@ Rode com 20 perguntas que você mesmo escreveu. Se o trecho certo não aparece e
 
 **P: Que falhas preocupam os especialistas?**
 
-- **Trechos órfãos.** Um trecho que diz "a receita cresceu 3%" não nomeia a empresa. O texto da Anthropic sobre [recuperação contextual](https://www.anthropic.com/news/contextual-retrieval) acrescenta uma breve explicação no começo de cada trecho; nos conjuntos de teste dela, combinado com busca por palavra-chave, as falhas na recuperação dos 20 primeiros caíram de 5,7% para 2,9% (os seus resultados serão outros).
+- **Trechos órfãos.** Um trecho que diz “a receita cresceu 3%” não nomeia a empresa. O texto da Anthropic sobre [recuperação contextual](https://www.anthropic.com/news/contextual-retrieval) acrescenta uma breve explicação no começo de cada trecho; nos conjuntos de teste dela, combinado com busca por palavra-chave, as falhas na recuperação dos 20 primeiros caíram de 5,7% para 2,9% (os seus resultados serão outros).
 - **Viés de posição.** Os modelos usam com menos confiabilidade a informação do meio de entradas longas do que a do início ou do fim ([Liu et al.](https://arxiv.org/abs/2307.03172)). Ponha os melhores trechos primeiro e mantenha a quantidade pequena.
-- **Documentos envenenados.** Uma página recuperada pode conter instruções dirigidas ao modelo. Trate o texto recuperado como dado e siga a [orientação da OWASP sobre injeção de prompt](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): privilégio mínimo, conteúdo rotulado como não confiável e aprovação humana para ações arriscadas.
+- **Documentos envenenados.** Uma página recuperada pode conter instruções dirigidas ao modelo. Trate o texto recuperado como dado e siga a [orientação da OWASP sobre prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): privilégio mínimo, conteúdo rotulado como não confiável e aprovação humana para ações arriscadas.
 
 **P: Quando nada disso se aplica?**
-Se a sua coleção inteira cabe num prompt, dispense o pipeline. Se as perguntas exigem raciocínio sobre muitos documentos de uma vez (por exemplo, "resuma todos os contratos"), a recuperação simples dos k melhores é um mau encaixe; considere busca com agente ou pré-resumos. A ideia original está em [Lewis et al. (2020)](https://arxiv.org/abs/2005.11401); encare-a como contexto histórico, não como receita.
+Se a sua coleção inteira cabe num prompt, dispense o pipeline. Se as perguntas exigem raciocínio sobre muitos documentos de uma vez (por exemplo, “resuma todos os contratos”), a recuperação simples dos k melhores é um mau encaixe; considere busca com agente ou pré-resumos. A ideia original está em [Lewis et al. (2020)](https://arxiv.org/abs/2005.11401); encare-a como contexto histórico, não como receita.
 
 ## Sua primeira montagem, em sete passos
 
@@ -144,17 +144,18 @@ Se a sua coleção inteira cabe num prompt, dispense o pipeline. Se as perguntas
 6. Mude uma coisa de cada vez: tamanho dos trechos, busca híbrida, reordenação, redação.
 7. Mostre as fontes aos usuários e dê a eles um jeito de relatar respostas ruins.
 
-Use a [lista inicial gratuita de RAG](@res:rag) abaixo ao planejar o seu primeiro projeto.
+Use o [checklist inicial gratuito de RAG](@res:rag) abaixo ao planejar o seu primeiro projeto.
 
-## Pontos-chave
-
+## Principais pontos
 - O RAG recupera o texto relevante primeiro e depois pede ao modelo que responda a partir dele.
 - Dispense-o quando o material couber no prompt.
 - Ele vence o fine-tuning para fatos que mudam e pode mostrar fontes.
 - A qualidade depende sobretudo da divisão em trechos, da recuperação e de instruções diretas.
 - Teste com um conjunto fixo de perguntas antes de confiar.
 
-**Fontes (conferidas em 02/12/2026)**
+## Fontes
+
+**Última conferência: 2026-12-02.**
 
 - [Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)](https://arxiv.org/abs/2005.11401)
 - [Liu et al., Lost in the Middle](https://arxiv.org/abs/2307.03172)
@@ -174,7 +175,7 @@ Não. Ele as reduz ao ancorar as respostas no texto fornecido, mas o modelo aind
 
 ### Preciso de um banco de dados vetorial?
 
-Para um protótipo pequeno, não necessariamente: um arquivo simples ou um índice em memória pode bastar. Para coleções grandes ou atualizadas com frequência, um banco vetorial ou um banco com busca vetorial é prático.
+Para um protótipo pequeno, não necessariamente: um arquivo simples ou um índice em memória pode bastar. Para coleções grandes ou atualizadas com frequência, um banco de dados vetorial ou um banco com busca vetorial é prático.
 
 ### Qual deve ser o tamanho dos trechos?
 

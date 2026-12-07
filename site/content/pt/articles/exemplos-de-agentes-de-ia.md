@@ -15,7 +15,7 @@ sources: Building effective agents (Anthropic)|https://www.anthropic.com/researc
 related: agents, mcp, agent-skills, mcp-server-tutorial, n8n-tutorial-beginners
 level: Iniciante
 verified: 2026-12-02
-value: Uma regra para decidir entre fluxo de trabalho e agente, um contrato de agente somente leitura pronto para copiar com a regra UNKNOWN e um teste de erros confiantes que dá para rodar em uma tarde.
+value: Uma regra para decidir entre workflow e agente, um contrato de agente somente leitura pronto para copiar com a regra UNKNOWN e um teste de erros confiantes que dá para rodar em uma tarde.
 format: story-case
 opening: question
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
@@ -23,7 +23,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Qual das suas tarefas semanais um agente de IA poderia assumir hoje, e qual você se arrependeria de entregar? A maioria dos **exemplos de agentes de IA** na internet responde só a primeira metade. Este artigo responde as duas, usando um cenário e depois uma análise simples de por que o resultado é esse.
 
-Se você quer as definições primeiro, leia nosso [guia de agentes de IA em linguagem simples](@guide:agents) e volte. A versão curta, seguindo o texto de engenharia da Anthropic sobre [como construir agentes eficazes](https://www.anthropic.com/research/building-effective-agents): fluxos de trabalho seguem caminhos que você escreveu antes, enquanto agentes decidem os próprios passos. O mesmo artigo aconselha começar pela coisa mais simples que funcione e acrescentar autonomia só quando isso claramente ajuda.
+Se você quer as definições primeiro, leia nosso [guia de agentes de IA em linguagem simples](@guide:agents) e volte. A versão curta, seguindo o texto de engenharia da Anthropic sobre [como construir agentes eficazes](https://www.anthropic.com/research/building-effective-agents): workflows seguem caminhos que você escreveu antes, enquanto agentes decidem os próprios passos. O mesmo artigo aconselha começar pela coisa mais simples que funcione e acrescentar autonomia só quando isso claramente ajuda.
 
 ## O cenário (ilustrativo)
 
@@ -51,9 +51,9 @@ Todo agente aprovado tem as mesmas quatro partes: um objetivo em uma frase simpl
 
 ## Análise 2: como cada agente seguro é montado
 
-**Organizador de recibos.** Ele lê cada arquivo de uma pasta dedicada, extrai data, fornecedor, valor e uma categoria sugerida, e grava uma linha por recibo. Dê acesso só a essa pasta, um conjunto fixo de colunas e uma coluna "precisa de revisão" que ele preenche sempre que um campo não estiver claro. Ele falha com fotos borradas, moedas incomuns e totais com gorjeta, porque um modelo pode chutar em vez de admitir a dúvida. A correção é uma regra: se um valor não puder ser lido, escreva UNKNOWN e nunca estime. Nosso texto sobre [alucinação de IA](@guide:hallucination) explica por que essa regra importa.
+**Organizador de recibos.** Ele lê cada arquivo de uma pasta dedicada, extrai data, fornecedor, valor e uma categoria sugerida, e grava uma linha por recibo. Dê acesso só a essa pasta, um conjunto fixo de colunas e uma coluna “precisa de revisão” que ele preenche sempre que um campo não estiver claro. Ele falha com fotos borradas, moedas incomuns e totais com gorjeta, porque um modelo pode chutar em vez de admitir a dúvida. A correção é uma regra: se um valor não puder ser lido, escreva UNKNOWN e nunca estime. Nosso texto sobre [alucinação de IA](@guide:hallucination) explica por que essa regra importa.
 
-**Anotações para tarefas.** Ele transforma uma transcrição em itens de ação, com responsável e prazo só quando realmente foram ditos. É um bom primeiro agente porque a entrada é um texto que você já tem e a saída é fácil de conferir com a fonte. Faça-o citar a frase de onde veio cada tarefa, marcar como "não informado" o responsável que não foi mencionado e, no começo, cole você mesmo as tarefas para os colegas. Para transcrições longas, o guia da [janela de contexto](@guide:context) explica quando dividir a entrada.
+**Anotações para tarefas.** Ele transforma uma transcrição em itens de ação, com responsável e prazo só quando realmente foram ditos. É um bom primeiro agente porque a entrada é um texto que você já tem e a saída é fácil de conferir com a fonte. Faça-o citar a frase de onde veio cada tarefa, marcar como “não informado” o responsável que não foi mencionado e, no começo, cole você mesmo as tarefas para os colegas. Para transcrições longas, o guia da [janela de contexto](@guide:context) explica quando dividir a entrada.
 
 **Verificador de links e arquivos.** Ele abre uma pasta de rascunhos, encontra cada link, testa se responde e relata os quebrados. Ferramentas como o [Claude Code](@guide:claude-code) são feitas para esse ciclo de ler, executar e relatar, e a [visão geral oficial do Claude Code](https://code.claude.com/docs/en/overview) descreve como ele trabalha com arquivos e comandos no seu computador. Este ensina a principal ideia de segurança: comece em somente leitura. Deixe-o primeiro relatar, depois propor edições, e revise um *diff* antes de aceitar qualquer coisa.
 
@@ -61,23 +61,23 @@ Todo agente aprovado tem as mesmas quatro partes: um objetivo em uma frase simpl
 
 Um agente que lê cada mensagem de cliente e responde sozinho combina de uma vez as três propriedades mais arriscadas:
 
-- **Ações irreversíveis**: um e-mail enviado não pode ser "desenviado".
+- **Ações irreversíveis**: um e-mail enviado não pode ser “desenviado”.
 - **Entrada aberta**: clientes podem escrever qualquer coisa, inclusive texto que tenta conduzir o modelo.
 - **Muito em jogo**: um preço, uma promessa ou um tom errado pode estragar um relacionamento.
 
-A injeção de prompt (*prompt injection*) é uma preocupação real sempre que um agente lê texto não confiável e pode agir com base nele. Nosso guia sobre [como usar IA com segurança](@guide:safety) trata disso. O desenho melhor redige as respostas na sua pasta de rascunhos, sinaliza mensagens urgentes e espera você apertar enviar. A documentação do n8n descreve esse padrão como [revisão humana de chamadas de ferramentas de IA](https://docs.n8n.io/advanced-ai/human-in-the-loop-tools) (*human-in-the-loop*): uma pessoa aprova ou nega uma chamada específica de ferramenta, por canais como Slack, Gmail ou Telegram, antes de ela rodar.
+A *prompt injection* é uma preocupação real sempre que um agente lê texto não confiável e pode agir com base nele. Nosso guia sobre [como usar IA com segurança](@guide:safety) trata disso. O desenho melhor redige as respostas na sua pasta de rascunhos, sinaliza mensagens urgentes e espera você apertar enviar. A documentação do n8n descreve esse padrão como [revisão humana de chamadas de ferramentas de IA](https://docs.n8n.io/advanced-ai/human-in-the-loop-tools) (*human-in-the-loop*): uma pessoa aprova ou nega uma chamada específica de ferramenta, por canais como Slack, Gmail ou Telegram, antes de ela rodar.
 
-## Para se aprofundar: fluxo ou agente, e um contrato para colar
+## Para se aprofundar: workflow ou agente, e um contrato para colar
 
 A maioria das tarefas não precisa de um agente solto. Use esta regra prática, que segue a distinção do texto da Anthropic.
 
 | Se os passos são... | Construa um... | Por quê |
 | --- | --- | --- |
-| Sempre na mesma ordem (ler arquivo, extrair, gravar linha) | Fluxo fixo com uma única chamada ao modelo dentro | Mais barato, repetível, fácil de depurar |
+| Sempre na mesma ordem (ler arquivo, extrair, gravar linha) | Workflow fixo com uma única chamada ao modelo dentro | Mais barato, repetível, fácil de depurar |
 | Mesmo objetivo, mas o caminho depende do que ele encontra | Agente com lista curta de ferramentas e limite de passos | A flexibilidade compensa o custo e a variação extras |
-| Mexe com dinheiro, clientes ou exclusão | Fluxo ou agente que só redige, mais uma etapa de aprovação | Uma ação errada não pode ser desfeita |
+| Mexe com dinheiro, clientes ou exclusão | Workflow ou agente que só redige, mais uma etapa de aprovação | Uma ação errada não pode ser desfeita |
 
-Aqui está um contrato reutilizável para o organizador de recibos. Cole como prompt de sistema e troque as partes entre colchetes angulares.
+Aqui está um contrato reutilizável para o organizador de recibos. Cole como prompt do sistema e troque as partes entre colchetes angulares.
 
 ```text
 Objetivo: leia cada recibo em <PASTA> e gere uma linha CSV.
@@ -89,14 +89,14 @@ Regras:
 - Pare depois de <20> arquivos e informe quantas linhas você gravou.
 ```
 
-Armadilhas que aparecem de novo e de novo:
+Armadilhas que se repetem o tempo todo:
 
 - **Sem limite de passos.** Um agente em loop sobre uma ferramenta que falha pode queimar tempo e uso pago. Defina um número máximo de passos.
-- **Ferramentas amplas "por via das dúvidas".** Cada ferramenta extra é superfície de ataque extra.
-- **Confiar na linha de resumo.** "Tudo pronto" é uma afirmação, não uma prova. Confira linhas por amostragem contra os originais.
+- **Ferramentas amplas “por via das dúvidas”.** Cada ferramenta extra é superfície de ataque extra.
+- **Confiar na linha de resumo.** “Tudo pronto” é uma afirmação, não uma prova. Confira linhas por amostragem contra os originais.
 - **Texto não confiável ao lado de ferramentas poderosas.** E-mails, páginas web e documentos compartilhados podem conter instruções dirigidas ao modelo. Nunca coloque conteúdo que você não controla no mesmo agente que uma ferramenta de enviar, apagar ou pagar.
 
-**Quando este conselho NÃO se aplica.** Se a tarefa é puramente determinística, como renomear arquivos por um padrão fixo, um script comum é mais seguro que qualquer agente. E em ambientes regulados, como folha de pagamento ou prontuários médicos, a política da sua organização vem antes de qualquer dica daqui.
+**Quando isto não se aplica:** Se a tarefa é puramente determinística, como renomear arquivos por um padrão fixo, um script comum é mais seguro que qualquer agente. E em ambientes regulados, como folha de pagamento ou prontuários médicos, a política da sua organização vem antes de qualquer dica daqui.
 
 ## Dando ferramentas a um agente
 
@@ -111,16 +111,16 @@ Listas de ferramentas e recursos mudam com frequência, então consulte a docume
 
 ## Teste antes de confiar
 
-Rode o agente dez vezes em exemplos reais cujas respostas você já conhece. Conte quantas vezes acertou, quantas disse "não tenho certeza" e quantas errou com total confiança. O último número é o que importa: um total errado dito com confiança dói mais que dez células UNKNOWN honestas. Anote também quanto a supervisão custa a você. Um agente que economiza dez minutos mas exige dez minutos de conferência ainda não é um ganho. Para transformar um objetivo vago em instruções precisas, o [guia para escrever prompts](@guide:prompts) ajuda; essa é a maior parte do trabalho em um bom agente.
+Rode o agente dez vezes em exemplos reais cujas respostas você já conhece. Conte quantas vezes acertou, quantas disse “não tenho certeza” e quantas errou com total confiança. O último número é o que importa: um total errado dito com confiança dói mais que dez células UNKNOWN honestas. Anote também quanto a supervisão custa a você. Um agente que economiza dez minutos mas exige dez minutos de conferência ainda não é um ganho. Para transformar um objetivo vago em instruções precisas, o [guia para escrever prompts](@guide:prompts) ajuda; essa é a maior parte do trabalho em um bom agente.
 
 Pronto para desenhar o seu? Baixe nosso [checklist gratuito de design de agentes](@res:agents) e passe por objetivo, ferramentas, limites e pontos de revisão antes de construir qualquer coisa.
 
-## Pontos-chave
+## Principais pontos
 
 - Bons agentes pequenos têm um objetivo claro, poucas ferramentas e limites firmes.
 - Comece em somente leitura, depois permita rascunhos e só então ações, nessa ordem.
 - Mantenha uma etapa de aprovação humana antes de enviar, apagar ou pagar.
-- Peça ao agente que diga "desconhecido" em vez de chutar, e confira com as fontes.
+- Peça ao agente que diga “desconhecido” em vez de chutar, e confira com as fontes.
 - Evite respostas totalmente autônomas a mensagens de fora; redija e revise.
 - Meça os erros confiantes, não apenas a precisão média.
 

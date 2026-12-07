@@ -13,7 +13,7 @@ glance: Ideal para=Perguntas sobre seus arquivos|Recurso central=Citações no t
 anchors: tutorial do NotebookLM|NotebookLM|guia do NotebookLM|caderno baseado em fontes|conversar com seus PDFs
 sources: Ajuda do NotebookLM|https://support.google.com/notebooklm/answer/16164461;;Google: o NotebookLM agora é Gemini Notebook|https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/;;Google Workspace Updates: NotebookLM agora é Gemini Notebook|https://workspaceupdates.googleblog.com/2026/07/notebooklm-now-gemini-notebook.html
 related: rag, context, hallucination, best-free-ai-tools
-level: Beginner
+level: Iniciante
 value: Um modelo de registro de afirmações e uma lista de falhas por desvio de citação que tornam as respostas baseadas em fontes verificáveis, não apenas citadas.
 format: story-case
 opening: definition-contrast
@@ -59,11 +59,11 @@ Três coisas valem para o seu próprio trabalho.
 
 **Restringir funciona melhor do que perguntar de novo.** O passo 5 mudou a instrução, não só as palavras. Pedir as fontes contrárias obriga a ferramenta a mostrar o que deixou de fora. Bons prompts para buscar evidências são assim:
 
-- "Liste cada afirmação sobre X, com a fonte de cada uma."
-- "Compare como a Fonte A e a Fonte B definem Y. Cite as palavras exatas."
-- "O que este documento diz sobre Z? Se não diz, me avise."
+- “Liste cada afirmação sobre X, com a fonte de cada uma.”
+- “Compare como a Fonte A e a Fonte B definem Y. Cite as palavras exatas.”
+- “O que este documento diz sobre Z? Se não diz, me avise.”
 
-O último é o mais importante. Uma ferramenta baseada em fontes reduz o risco de fatos inventados, mas não o elimina. Para pedidos mais precisos, veja nosso guia de engenharia de prompt.
+O último é o mais importante. Uma ferramenta baseada em fontes reduz o risco de fatos inventados, mas não o elimina. Para pedidos mais precisos, veja nosso [guia de engenharia de prompts](@guide:prompt-engineering-guide).
 
 **O material gerado é rascunho.** A página de ajuda lista tipos de saída como guias de estudo, relatórios, resumos em áudio e mapas mentais, e páginas relacionadas tratam de flashcards e quizzes. A disponibilidade muda, então veja as opções dentro do seu caderno.
 
@@ -114,11 +114,11 @@ Qual ferramenta serve para cada situação:
 | Fatos fora dos seus arquivos | Assistente geral mais conferência na web | Mais risco de detalhes inventados |
 | Material confidencial | Nenhuma, até checar a política | Anonimize ou deixe de fora |
 
-**Quando este conselho NÃO se aplica.** Se as fontes são minúsculas, ou se você precisa de uma resposta que não está nelas, um caderno só atrapalha. E um registro de afirmações é exagero para leitura casual; use quando for citar, referenciar ou decidir com base no resultado.
+**Quando isto não se aplica:** Se as fontes são minúsculas, ou se você precisa de uma resposta que não está nelas, um caderno só atrapalha. E um registro de afirmações é exagero para leitura casual; use quando for citar, referenciar ou decidir com base no resultado.
 
 Antes de confiar em qualquer resposta, passe pelo [checklist contra alucinações](@res:hallucination), que dá uma rotina simples para pegar afirmações confiantes, porém erradas.
 
-## Pontos principais
+## Principais pontos
 
 - O NotebookLM, agora chamado Gemini Notebook, responde a partir das fontes que você adiciona e mostra citações no texto.
 - Um caderno por assunto dá respostas mais claras do que uma pilha misturada de arquivos.

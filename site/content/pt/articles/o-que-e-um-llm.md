@@ -21,11 +21,11 @@ opening: question
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Se um grande modelo de linguagem apenas adivinha a próxima palavra, como ele consegue escrever uma redação inteira? A resposta honesta é que "adivinhar a próxima palavra" é uma tarefa muito mais rica do que parece, e este guia explica **o que é um LLM** desmontando a máquina em camadas. Um LLM (*large language model*), ou grande modelo de linguagem, é a tecnologia por trás do ChatGPT, do Claude, do Gemini e de muitos outros assistentes. Você não precisa de matemática, mas vamos até uma demonstração que dá para rodar.
+Se um grande modelo de linguagem apenas adivinha a próxima palavra, como ele consegue escrever uma redação inteira? A resposta honesta é que “adivinhar a próxima palavra” é uma tarefa muito mais rica do que parece, e este guia explica **o que é um LLM** desmontando a máquina em camadas. Um LLM (*large language model*), ou grande modelo de linguagem, é a tecnologia por trás do ChatGPT, do Claude, do Gemini e de muitos outros assistentes. Você não precisa de matemática, mas vamos até uma demonstração que dá para rodar.
 
 ## Uma analogia: um autocompletar que leu uma biblioteca
 
-Imagine a barra de sugestões acima do teclado do celular. Depois de "até" ela oferece três palavras. Agora imagine uma versão treinada não com as suas mensagens, mas com uma enorme coleção de livros, artigos, código e conversas, e treinada para seguir instruções em vez de apenas continuar frases. Dê a ela "O gato sentou no" e ela vai preferir "tapete" ou "chão". Dê um parágrafo, peça para continuar, e ela segue escolhendo o próximo pedaço, de novo e de novo.
+Imagine a barra de sugestões acima do teclado do celular. Depois de “até” ela oferece três palavras. Agora imagine uma versão treinada não com as suas mensagens, mas com uma enorme coleção de livros, artigos, código e conversas, e treinada para seguir instruções em vez de apenas continuar frases. Dê a ela “O gato sentou no” e ela vai preferir “tapete” ou “chão”. Dê um parágrafo, peça para continuar, e ela segue escolhendo o próximo pedaço, de novo e de novo.
 
 A analogia tem limites, e vamos apontá-los pelo caminho. O teclado do celular olha a última ou as duas últimas palavras. Um LLM olha tudo o que há na conversa até ali. É dessa diferença que sai a redação.
 
@@ -56,11 +56,11 @@ Cada resposta é esse ciclo executado muitas vezes. O treinamento decide os núm
 
 ### Tokens: o que o modelo realmente lê
 
-Os modelos não leem palavras como você. O texto é cortado em **tokens**: às vezes uma palavra inteira, às vezes parte de uma palavra, um sinal de pontuação ou um espaço. Cada token vira uma lista de números. Limites, velocidade e cobrança costumam ser contados em tokens, não em palavras. Nosso guia sobre [o que são tokens](@guide:tokens) traz exemplos, e a [folha de referência gratuita sobre tokens](@res:tokens) ajuda a estimar custos e limites.
+Os modelos não leem palavras como você. O texto é cortado em **tokens**: às vezes uma palavra inteira, às vezes parte de uma palavra, um sinal de pontuação ou um espaço. Cada token vira uma lista de números. Limites, velocidade e cobrança costumam ser contados em tokens, não em palavras. Nosso guia sobre [o que são tokens](@guide:tokens) traz exemplos, e o [guia rápido gratuito sobre tokens](@res:tokens) ajuda a estimar custos e limites.
 
 ### Atenção: como um pronome encontra o seu substantivo
 
-A invenção central é o **transformer**, apresentado no artigo de 2017 [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Seu mecanismo de atenção permite ao modelo pesar quais tokens anteriores importam mais para o próximo. Em "O troféu não coube na mala porque ele era grande demais", a atenção ajuda a ligar "ele" a "troféu", e não a "mala". Empilhar muitas camadas desse tipo permite ao modelo manter o fio de uma redação por vários parágrafos. É essa a parte que a analogia do teclado não consegue explicar.
+A invenção central é o **transformer**, apresentado no artigo de 2017 [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Seu mecanismo de atenção permite ao modelo pesar quais tokens anteriores importam mais para o próximo. Em “O troféu não coube na mala porque ele era grande demais”, a atenção ajuda a ligar “ele” a “troféu”, e não a “mala”. Empilhar muitas camadas desse tipo permite ao modelo manter o fio de uma redação por vários parágrafos. É essa a parte que a analogia do teclado não consegue explicar.
 
 ### Treinamento: de onde vêm os números
 
@@ -100,7 +100,7 @@ for t in (0.2, 1.0, 2.0):
 print(random.choices(tokens, weights=softmax(logits, 1.0))[0])
 ```
 
-Com temperatura 0,2, "mat" recebe cerca de 0,99; com 2,0, cai para cerca de 0,47 e as palavras improváveis ganham espaço. Temperatura baixa deixa a saída mais estável; alta, mais variada. Mesmo em ajustes muito baixos, modelos hospedados muitas vezes não são perfeitamente reproduzíveis, então não crie um teste que exija texto idêntico duas vezes. Nosso [guia de prompts](@guide:prompts) mostra como experimentar esses ajustes, e as [boas práticas de prompting da Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) cobrem o lado das instruções.
+Com temperatura 0,2, “mat” recebe cerca de 0,99; com 2,0, cai para cerca de 0,47 e as palavras improváveis ganham espaço. Temperatura baixa deixa a saída mais estável; alta, mais variada. Mesmo em ajustes muito baixos, modelos hospedados muitas vezes não são perfeitamente reproduzíveis, então não crie um teste que exija texto idêntico duas vezes. Nosso [guia de prompts](@guide:prompts) mostra como experimentar esses ajustes, e as [boas práticas de prompting da Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) cobrem o lado das instruções.
 
 ## Onde a analogia quebra: limites e a ferramenta certa
 
@@ -108,7 +108,7 @@ Com temperatura 0,2, "mat" recebe cerca de 0,99; com 2,0, cai para cerca de 0,47
 
 **Por que ele inventa coisas.** O objetivo é uma continuação plausível; quando falta informação confiável, o texto mais plausível pode ser falso. Isso é mais provável com fatos obscuros, acontecimentos recentes, citações exatas, números e referências. Veja [alucinação de IA](@guide:hallucination).
 
-**A memória é a janela de contexto.** O modelo só "vê" os tokens dentro da janela: suas mensagens, as respostas dele e quaisquer arquivos ou resultados de ferramentas. Ele não carrega memória escondida de conversas passadas, a menos que um recurso de memória esteja ligado. Veja o [guia da janela de contexto](@guide:context).
+**A memória é a janela de contexto.** O modelo só “vê” os tokens dentro da janela: suas mensagens, as respostas dele e quaisquer arquivos ou resultados de ferramentas. Ele não carrega memória escondida de conversas passadas, a menos que um recurso de memória esteja ligado. Veja o [guia da janela de contexto](@guide:context).
 
 **Custo e limites de conhecimento.** No desenho transformer padrão, o trabalho de atenção cresce mais que linearmente com o tamanho da entrada, e essa é uma das razões pelas quais entradas longas custam mais e ficam mais lentas. Os provedores cobram por token e publicam os preços atuais. O modelo também não sabe nada posterior ao fim dos seus dados de treinamento, a menos que uma ferramenta forneça.
 
@@ -121,14 +121,13 @@ Com temperatura 0,2, "mat" recebe cerca de 0,99; com 2,0, cai para cerca de 0,47
 
 Os hábitos práticos decorrem do mecanismo: seja específico (veja [como escrever melhores prompts](@guide:prompts) e o guia de engenharia de prompts), forneça o texto de origem quando os fatos importam, confira nomes, números, datas e citações, e trate a primeira resposta como rascunho. Nossa lista das [melhores ferramentas de IA grátis](@guide:best-free-ai-tools) mostra como os assistentes se diferenciam.
 
-**Quando isto NÃO se aplica.** A imagem de "prever o próximo token" é precisa para o mecanismo central, mas os produtos reais acrescentam etapas de treinamento, ferramentas, busca e às vezes passos extras de raciocínio. Para esses sistemas, "ele só adivinha a próxima palavra" subestima o que o produto inteiro faz, enquanto "ele entende" exagera. O tamanho dos modelos muitas vezes não é publicado, então desconfie de qualquer contagem única de parâmetros que você vir citada.
+**Quando isto não se aplica:** A imagem de “prever o próximo token” é precisa para o mecanismo central, mas os produtos reais acrescentam etapas de treinamento, ferramentas, busca e às vezes passos extras de raciocínio. Para esses sistemas, “ele só adivinha a próxima palavra” subestima o que o produto inteiro faz, enquanto “ele entende” exagera. O tamanho dos modelos muitas vezes não é publicado, então desconfie de qualquer contagem única de parâmetros que você vir citada.
 
 ## Pratique com tokens
 
-O jeito mais rápido de sentir como um LLM funciona é olhar tokens e contexto na prática. Abra nossa [folha de referência gratuita sobre tokens](@res:tokens), teste um prompt seu e veja como uma mensagem mais longa ocupa mais da janela. Depois de ver isso, a previsão do próximo token deixa de ser uma abstração.
+O jeito mais rápido de sentir como um LLM funciona é olhar tokens e contexto na prática. Abra nosso [guia rápido gratuito sobre tokens](@res:tokens), teste um prompt seu e veja como uma mensagem mais longa ocupa mais da janela. Depois de ver isso, a previsão do próximo token deixa de ser uma abstração.
 
-## Pontos-chave
-
+## Principais pontos
 - Um LLM é um grande modelo de linguagem treinado para prever o próximo token em um texto.
 - A atenção sobre os tokens anteriores, repetida em ciclo, é o que transforma previsão em redações, código e conversa.
 - O treinamento combina a leitura de grandes quantidades de texto com exemplos de instruções e feedback.

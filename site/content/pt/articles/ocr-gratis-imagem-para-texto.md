@@ -25,7 +25,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Precisa das palavras de uma foto ou digitalização sem digitar tudo de novo? Use o que você já tem. Para uma única foto, use a ferramenta de texto do celular ou do computador. Para uma imagem ou um PDF pequeno que você tem permissão de enviar, abra-o com o Google Docs a partir do Google Drive. Para um PDF digitalizado que você quer manter privado e pesquisável, rode o **OCRmyPDF** no seu próprio computador. Depois confira cada número e nome com o original, porque o OCR comete erros silenciosos.
 
-OCR significa reconhecimento óptico de caracteres: um software olha uma imagem de letras e adivinha quais são os caracteres. A palavra "adivinha" importa. Uma digitalização que parece perfeita para você ainda pode transformar um 7 em 1.
+OCR significa reconhecimento óptico de caracteres: um software olha uma imagem de letras e adivinha quais são os caracteres. A palavra “adivinha” importa. Uma digitalização que parece perfeita para você ainda pode transformar um 7 em 1.
 
 ## Escolha o caminho em uma tabela
 
@@ -187,13 +187,13 @@ line 3: 1 x 12000 is 12000, text says 12O00
 line 4: items add to 57000, text says 51000
 ```
 
-Três caracteres errados dão uma taxa de erro de apenas 3,4 por cento, o que parece bom. Mesmo assim, o total está errado. O terceiro erro, 57000 lido como 51000, não mistura letras com dígitos, então só a checagem aritmética o pega. Por isso uma única pontuação não basta.
+Três caracteres errados dão uma taxa de erro de apenas 3,4%, o que parece bom. Mesmo assim, o total está errado. O terceiro erro, 57.000 lido como 51.000, não mistura letras com dígitos, então só a checagem aritmética o pega. Por isso uma única pontuação não basta.
 
 Adapte os padrões de `check_sums` ao seu layout e substitua `TRUTH` e `OCR` pelo seu texto. Atualize ou remova as linhas `assert`, que fixam os resultados da amostra.
 
 ## Limpando com um assistente de IA
 
-Um assistente de chat consegue consertar quebras de linha ou transformar linhas em tabela. Ele também pode "corrigir" um número em silêncio ou inventar uma palavra que falta, uma forma de [alucinação](@guide:hallucination). Peça que mantenha cada caractere inalterado, a menos que você aprove, que marque trechos ilegíveis como `[?]`, e depois compare a saída com o texto do OCR, não só com a sua memória.
+Um assistente de chat consegue consertar quebras de linha ou transformar linhas em tabela. Ele também pode “corrigir” um número em silêncio ou inventar uma palavra que falta, uma forma de [alucinação](@guide:hallucination). Peça que mantenha cada caractere inalterado, a menos que você aprove, que marque trechos ilegíveis como `[?]`, e depois compare a saída com o texto do OCR, não só com a sua memória.
 
 Para documentos longos, veja [como resumir PDFs com IA](@guide:ai-summarize-documents) e rode o OCR antes. Para levar tabelas a uma planilha, leia [IA para Excel](@guide:ai-for-excel). Mantenha por perto o [checklist de checagem de fatos](@res:hallucination) para os números que for citar.
 
@@ -205,14 +205,13 @@ Para documentos longos, veja [como resumir PDFs com IA](@guide:ai-summarize-docu
 
 **Amostre onde dói.** Em um acervo longo, confira páginas das piores digitalizações, não só a primeira. Confira cada número em qualquer documento jurídico, médico ou financeiro, seja qual for a taxa de erro.
 
-**Guarde o original.** A saída do OCR é uma cópia de conveniência. A digitalização continua sendo a prova, então guarde as duas e nomeie-as de forma igual.
+**Guarde o original.** A saída do OCR é uma cópia de conveniência. A digitalização continua sendo a prova, então guarde as duas e dê a elas nomes que combinem.
 
 ## Onde isto não funciona
 
 Fontes estilizadas, carimbos sobre o texto, papel térmico desbotado, letra de mão e layouts densos de várias colunas costumam derrotar ferramentas grátis. Nesses casos, digitar à mão pode ser mais rápido que corrigir. A checagem aritmética só ajuda onde os números precisam bater; ela não verifica um número de conta errado nem um nome mal lido.
 
-## Ideias principais
-
+## Principais pontos
 - Use a ferramenta embutida do celular ou do Windows para uma única imagem.
 - Use o OCRmyPDF quando um PDF digitalizado precisar ficar no seu computador.
 - Melhore a imagem antes de trocar de ferramenta.

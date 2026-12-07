@@ -34,7 +34,7 @@ Uma chave permite que um programa chame um modelo. Você precisa dela para rodar
 | --- | --- | --- |
 | Onde as chaves são criadas | Google AI Studio | Claude Console |
 | Variável que as ferramentas leem | `GEMINI_API_KEY` ou `GOOGLE_API_KEY` | `ANTHROPIC_API_KEY` |
-| Cobrança | Há nível gratuito; o nível pago exige faturamento | Separada dos planos de chat do Claude |
+| Cobrança | Há plano gratuito; o plano pago exige faturamento | Separada dos planos de chat do Claude |
 | Como limitar uma chave | Restringir à API do Gemini e por origem | Validade e escopo de workspace |
 
 ## Confira isto antes de clicar
@@ -52,9 +52,9 @@ Uma chave permite que um programa chame um modelo. Você precisa dela para rodar
 4. Copie a chave para um gerenciador de senhas ou de segredos. Não a deixe em um aplicativo de notas, em um rascunho de e-mail ou em uma conversa com você mesmo.
 5. Confira as restrições dela.
 
-O guia do Google diz que as chaves novas criadas no AI Studio são "auth keys", vinculadas a uma conta de serviço e limitadas à API do Gemini por padrão. Também diz que chaves no formato antigo sem restrições são rejeitadas. Se você reaproveitar uma chave antiga e as chamadas falharem, olhe isso antes de qualquer outra coisa. Para uma chave sem restrições, o guia mostra como restringi-la somente à API do Gemini. Você pode ainda limitar quais endereços IP ou aplicativos podem usar uma chave, pela página de credenciais do Google Cloud.
+O guia do Google diz que as chaves novas criadas no AI Studio são “auth keys”, vinculadas a uma conta de serviço e limitadas à API do Gemini por padrão. Também diz que chaves no formato antigo sem restrições são rejeitadas. Se você reaproveitar uma chave antiga e as chamadas falharem, olhe isso antes de qualquer outra coisa. Para uma chave sem restrições, o guia mostra como restringi-la somente à API do Gemini. Você pode ainda limitar quais endereços IP ou aplicativos podem usar uma chave, pela página de credenciais do Google Cloud.
 
-Sobre custo, [a página de cobrança](https://aistudio.google.com/docs/billing) diz que contas novas começam em um nível gratuito com certos modelos e limites. Passar para o nível pago significa vincular uma conta de faturamento, e, quando consultada, a página descrevia um pré-pagamento mínimo de 5 dólares americanos ou equivalente. Ela também descreve tetos de gasto e diz que as cobranças podem ultrapassar o teto de um projeto porque os dados de faturamento chegam com atraso. Um teto é um freio com atraso, não um muro.
+Sobre custo, [a página de cobrança](https://aistudio.google.com/docs/billing) diz que contas novas começam em um plano gratuito, com certos modelos e limites. Passar para o plano pago significa vincular uma conta de faturamento, e, quando consultada, a página descrevia um pré-pagamento mínimo de US$ 5 ou equivalente. Ela também descreve tetos de gasto e diz que as cobranças podem ultrapassar o teto de um projeto porque os dados de faturamento chegam com atraso. Um teto é um freio com atraso, não um muro.
 
 ## Obtenha uma chave de API do Claude
 
@@ -100,10 +100,10 @@ Guardar a chave por mais de uma sessão, usar um arquivo `.env`, mantê-la fora 
 | Erro de autenticação | Variável vazia, nome errado, espaço a mais, chave expirada ou desativada |
 | Erro de permissão | Função, workspace ou restrições da chave |
 | Erro citando um cabeçalho de workspace | Uma chave do Claude com escopo na organização inteira |
-| Pedidos demais | Limite de taxa ou cota do seu nível |
+| Pedidos demais | Limite de requisições ou cota do seu plano |
 | Mensagem de cobrança ou crédito | Configuração de faturamento daquele projeto ou conta |
 
-Para respostas repetidas de "pedidos demais", veja [limites 429 e backoff](@guide:rate-limit-429). Ao pedir ajuda, envie o tipo de erro e o ID da requisição, nunca a chave.
+Para respostas repetidas de “pedidos demais”, veja [limites 429 e backoff](@guide:rate-limit-429). Ao pedir ajuda, envie o tipo de erro e o ID da requisição, nunca a chave.
 
 ## Para se aprofundar
 
@@ -113,7 +113,7 @@ Para respostas repetidas de "pedidos demais", veja [limites 429 e backoff](@guid
 
 **Nunca embuta uma chave em um aplicativo.** O guia do Google diz para não deixar chaves fixas no código de aplicativos web ou móveis. Coloque o seu próprio servidor entre o aplicativo e o provedor.
 
-**Estime antes de fazer loops.** Um script que tenta de novo ou roda em agendamento pode usar muito mais que um único teste. Aprenda [como os tokens são contados](@guide:tokens) e por que [os custos de um agente crescem](@guide:agent-cost). Defina o limite de gasto que sua conta oferecer antes de deixar qualquer coisa sem supervisão.
+**Estime o custo antes de rodar loops.** Um script que tenta de novo ou roda em agendamento pode usar muito mais que um único teste. Aprenda [como os tokens são contados](@guide:tokens) e por que [os custos de um agente crescem](@guide:agent-cost). Defina o limite de gasto que sua conta oferecer antes de deixar qualquer coisa sem supervisão.
 
 **Remova o que você não usa.** O Claude Console permite desativar uma chave, o que pode ser desfeito, ou excluí-la, o que é permanente. O Google aconselha criar e implantar uma substituta antes de desativar uma chave antiga que ainda esteja em serviço. Se uma chave vazou, trate a rapidez como mais importante que a disponibilidade.
 
@@ -121,7 +121,7 @@ Para respostas repetidas de "pedidos demais", veja [limites 429 e backoff](@guid
 
 ### Uma chave de API do Gemini é grátis?
 
-O Google descreve um nível gratuito com modelos restritos e limites de taxa. Limites e elegibilidade podem mudar, então leia a página de cobrança da sua conta antes de contar com ele.
+O Google descreve um plano gratuito com modelos restritos e limites de requisições. Limites e elegibilidade podem mudar, então leia a página de cobrança da sua conta antes de contar com ele.
 
 ### Um plano de chat pago do Claude inclui uma chave de API?
 

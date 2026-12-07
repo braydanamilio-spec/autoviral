@@ -14,7 +14,7 @@ anchors: resumir PDF com IA|resumir documentos com IA|resumo de PDF|resumir rela
 sources: Envio de arquivos ao Claude (ajuda)|https://support.claude.com/en/articles/8241126;;Suporte a PDF na API do Claude|https://platform.claude.com/docs/en/build-with-claude/pdf-support;;Lost in the Middle: How Language Models Use Long Contexts (arXiv)|https://arxiv.org/abs/2307.03172;;NotebookLM|https://notebooklm.google/
 related: context, hallucination, ai-email-writer, prompts, rag
 level: Iniciante
-value: A map-reduce summarization prompt pair plus a tested shell loop that checks every number in an AI summary against the PDF text, and a rule for when not to summarize at all.
+value: Um par de prompts de resumo por partes (map-reduce), um loop de shell testado que confere cada número de um resumo de IA com o texto do PDF e uma regra para quando nem resumir.
 verified: 2026-12-02
 format: experiment
 opening: definition-contrast
@@ -28,7 +28,7 @@ Por isso, em vez de afirmar que um método funciona, esta página entrega um exp
 
 Pedir número de página e citação literal, e depois conferir essas citações, pega mais erros do que ler um resumo comum e julgá-lo por impressão.
 
-Você compara duas condições sobre o mesmo PDF: o pedido simples "resuma este documento" contra um pedido estruturado com citação e página. O que se mede é quantos erros você encontra e quanto tempo leva para encontrá-los.
+Você compara duas condições sobre o mesmo PDF: o pedido simples “resuma este documento” contra um pedido estruturado com citação e página. O que se mede é quantos erros você encontra e quanto tempo leva para encontrá-los.
 
 ## Preparação
 
@@ -40,13 +40,13 @@ Você compara duas condições sobre o mesmo PDF: o pedido simples "resuma este 
 
 ## Passos
 
-**Rodada A (controle).** Envie o PDF e escreva: "Resuma este documento."
+**Rodada A (controle).** Envie o PDF e escreva: “Resuma este documento.”
 
 **Rodada B (tratamento).** Em outra conversa, envie:
 
-> Resuma o relatório anexo para um gestor sem tempo. Entregue: (1) a conclusão principal em duas frases, (2) cinco achados-chave, cada um com número da página e uma citação literal de menos de 15 palavras, (3) as limitações e ressalvas que os autores mencionam, (4) decisões ou ações que o relatório recomenda. Se algo não estiver no documento, escreva "não informado". Não acrescente informação externa.
+> Resuma o relatório anexo para um gestor sem tempo. Entregue: (1) a conclusão principal em duas frases, (2) cinco achados-chave, cada um com número da página e uma citação literal de menos de 15 palavras, (3) as limitações e ressalvas que os autores mencionam, (4) decisões ou ações que o relatório recomenda. Se algo não estiver no documento, escreva “não informado”. Não acrescente informação externa.
 
-Por que cada parte existe: público e tamanho mantêm o foco; página e citação tornam cada afirmação pesquisável; a linha das ressalvas combate o hábito de cortar o que incomoda; e "não informado" dá ao modelo uma saída segura em vez de inventar. Para montar pedidos assim, veja [como escrever melhores prompts](@guide:prompts).
+Por que cada parte existe: público e tamanho mantêm o foco; página e citação tornam cada afirmação pesquisável; a linha das ressalvas combate o hábito de cortar o que incomoda; e “não informado” dá ao modelo uma saída segura em vez de inventar. Para montar pedidos assim, veja [como escrever melhores prompts](@guide:prompts).
 
 **Audite as duas respostas.** Copie as citações da Rodada B para um arquivo de texto, uma por linha, e confira com o script abaixo. Depois faça a auditoria de dez minutos nas duas rodadas:
 
@@ -55,10 +55,10 @@ Por que cada parte existe: público e tamanho mantêm o foco; página e citaçã
 | Números | Confira cada valor, percentual e data no original |
 | Direção | Confirme palavras como aumento, queda, mais, menos |
 | Nomes e termos | Veja se pessoas, lugares e termos técnicos estão corretos |
-| O que faltou | Passe os olhos no sumário e pergunte "o que não está no resumo?" |
+| O que faltou | Passe os olhos no sumário e pergunte “o que não está no resumo?” |
 | Conclusão | Leia a conclusão dos próprios autores e compare |
 
-Por fim, em cada conversa pergunte: "Liste tudo no documento que contradiz ou limita as conclusões do seu resumo." Isso costuma trazer à tona ressalvas que foram cortadas.
+Por fim, em cada conversa pergunte: “Liste tudo no documento que contradiz ou limita as conclusões do seu resumo.” Isso costuma trazer à tona ressalvas que foram cortadas.
 
 ## O script de conferência de citações
 
@@ -107,7 +107,7 @@ Preencha você mesmo. Deixamos em branco de propósito: os números precisam vir
 
 Se a Rodada B mostrar menos afirmações erradas ou permitir achá-las mais rápido, a hipótese se sustenta para aquele documento. Um PDF é um único ponto: repita com um segundo documento de outro tipo antes de generalizar.
 
-## Para ir mais fundo: documentos longos e armadilhas
+## Para se aprofundar: documentos longos e armadilhas
 
 Em arquivos longos, divida em seções, resuma cada uma e depois resuma os resumos. Há menos meios ignorados, mas os erros se acumulam e as ressalvas somem em silêncio, então mantenha as citações em cada etapa. Entradas muito grandes pressionam a memória de trabalho do modelo, assunto da explicação sobre [janela de contexto](@guide:context).
 
@@ -122,7 +122,7 @@ Uma estimativa de tempo, com nossas próprias suposições e não medições: se
 
 Armadilhas da prática: números em tabelas e gráficos são os que mais erram; percentuais sem a base se confundem; e o texto enviado pode conter instruções dirigidas ao modelo, então não dê a uma ferramenta de resumo o poder de enviar ou apagar coisas. Ajuste o pedido ao documento: para artigos científicos, peça pergunta, método, amostra, achados e limitações; para relatórios financeiros, números exatamente como escritos, com unidade e período; para transcrições, decisões, tarefas e pendências. Opções sem custo estão no guia de [ferramentas de IA grátis](@guide:free-workflow).
 
-**Quando este conselho NÃO se aplica.** Se o documento é curto, leia. Se um resumo errado pode causar dano, como em texto médico ou jurídico, use a IA só para localizar trechos que você mesmo vai ler. Se o documento é confidencial e o serviço não está aprovado pela sua organização, nenhum método compensa o risco de enviá-lo. A recomendação final do seu resumo escreva você: decidir é tarefa humana.
+**Quando isto não se aplica:** Se o documento é curto, leia. Se um resumo errado pode causar dano, como em texto médico ou jurídico, use a IA só para localizar trechos que você mesmo vai ler. Se o documento é confidencial e o serviço não está aprovado pela sua organização, nenhum método compensa o risco de enviá-lo. A recomendação final do resumo, escreva você mesmo: decidir é tarefa humana.
 
 Antes de compartilhar qualquer resumo feito com IA, passe-o pelo [checklist de checagem de fatos em IA](@res:hallucination) para verificar cada número e afirmação.
 
@@ -130,12 +130,12 @@ Antes de compartilhar qualquer resumo feito com IA, passe-o pelo [checklist de c
 
 - Resumo rápido não é resumo confiável; a verificação é o trabalho de verdade.
 - Prepare o arquivo: texto legível, limites respeitados, dados sensíveis removidos.
-- Peça público, estrutura, número de página e "não informado" para o que faltar.
+- Peça público, estrutura, número de página e “não informado” para o que faltar.
 - Exija uma citação curta para cada afirmação central e procure-a no PDF.
 - Confira números, palavras de direção, nomes e o que ficou de fora.
 - Rode o experimento no seu documento e anote os seus resultados.
 
-## FAQ
+## Perguntas frequentes
 
 ### A IA resume PDF com precisão?
 
@@ -143,7 +143,7 @@ Ela produz um bom rascunho, mas a precisão varia com a ferramenta, o documento 
 
 ### Qual é o melhor pedido para resumir um PDF?
 
-Um bom pedido diz quem vai ler, qual estrutura você quer, manda escrever "não informado" quando faltar informação e pede número de página. Acrescentar "não use informação externa" reduz invenções. Adapte as seções ao tipo de documento.
+Um bom pedido diz quem vai ler, qual estrutura você quer, manda escrever “não informado” quando faltar informação e pede número de página. Acrescentar “não use informação externa” reduz invenções. Adapte as seções ao tipo de documento.
 
 ### É seguro enviar documentos confidenciais para uma ferramenta de IA?
 

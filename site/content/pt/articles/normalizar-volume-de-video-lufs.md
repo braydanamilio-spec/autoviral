@@ -27,7 +27,7 @@ O Spotify diz que reproduz as faixas a [-14 LUFS](https://support.spotify.com/us
 
 ## LUFS em palavras simples
 
-LUFS significa "unidades de loudness relativas à escala total". É um número que indica o quão alto um programa inteiro **soa**, não a altura da forma de onda. Em arquivos comuns todos os valores são negativos, e quanto mais perto de zero, mais alto: -14 é mais alto que -23. LKFS é a mesma unidade com outro nome.
+LUFS significa “unidades de loudness relativas à escala total”. É um número que indica o quão alto um programa inteiro **soa**, não a altura da forma de onda. Em arquivos comuns todos os valores são negativos, e quanto mais perto de zero, mais alto: -14 é mais alto que -23. LKFS é a mesma unidade com outro nome.
 
 A medição é definida na [ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770); a versão marcada como em vigor quando conferimos era a BS.1770-5. Resumindo, o sinal é filtrado para se parecer com a nossa audição, a média é calculada em blocos curtos, e blocos muito silenciosos são ignorados para que as pausas não puxem o número para baixo.
 
@@ -92,13 +92,13 @@ ffmpeg -f lavfi -i "testsrc2=size=640x360:rate=30:duration=40" -f lavfi -i "aeva
 | Meta -16 | Linear | -15,97 LUFS | -12,31 dBTP |
 | Meta -5 (extrema de propósito) | Dynamic | -5,24 LUFS | -1,50 dBTP |
 
-Duas lições. Primeira, leia a linha "Normalization Type". A documentação diz que o modo linear precisa dos quatro valores medidos, de uma faixa de loudness alvo não menor que a da origem e de um ganho que não empurre o pico real além do seu limite; caso contrário, ele volta ao modo **dinâmico**, que muda o nível ao longo do tempo. Segunda, o modo dinâmico não acertou exatamente a meta extrema: a saída mediu -5,24 LUFS para uma meta de -5, com o pico real no limite de -1,5. Sempre meça o arquivo de saída.
+Duas lições. Primeira, leia a linha “Normalization Type”. A documentação diz que o modo linear precisa dos quatro valores medidos, de uma faixa de loudness alvo não menor que a da origem e de um ganho que não empurre o pico real além do seu limite; caso contrário, ele volta ao modo **dinâmico**, que muda o nível ao longo do tempo. Segunda, o modo dinâmico não acertou exatamente a meta extrema: a saída mediu -5,24 LUFS para uma meta de -5, com o pico real no limite de -1,5. Sempre meça o arquivo de saída.
 
-Também rodamos uma única passagem a -16 sem `-ar 48000`: o áudio de saída ficou em **96000 Hz**. A documentação explica que o modo dinâmico faz upsampling para 192 kHz a fim de detectar picos reais e orienta a definir explicitamente a taxa de saída.
+Também rodamos uma única passagem a -16 sem `-ar 48000`: o áudio de saída ficou em **96.000 Hz**. A documentação explica que o modo dinâmico faz upsampling para 192 kHz a fim de detectar picos reais e orienta a definir explicitamente a taxa de saída.
 
 ## Normalize com o Audacity
 
-Se você prefere botões e trabalha com um arquivo de áudio, o [manual do Audacity](https://manual.audacityteam.org/man/loudness_normalization.html) coloca a função em **Effect > Volume and Compression > Loudness Normalization**. Escolha o loudness percebido e digite a sua meta; o padrão é -23 LUFS. Repare na opção "dual mono": ela vem ligada e muda a forma de medir uma faixa mono, então outro medidor pode divergir em cerca de 3 LU. Não executamos o Audacity para este guia; este parágrafo segue o manual. Coloque o áudio exportado de volta no vídeo com o seu editor.
+Se você prefere botões e trabalha com um arquivo de áudio, o [manual do Audacity](https://manual.audacityteam.org/man/loudness_normalization.html) coloca a função em **Effect > Volume and Compression > Loudness Normalization**. Escolha o loudness percebido e digite a sua meta; o padrão é -23 LUFS. Repare na opção “dual mono”: ela vem ligada e muda a forma de medir uma faixa mono, então outro medidor pode divergir em cerca de 3 LU. Não executamos o Audacity para este guia; este parágrafo segue o manual. Coloque o áudio exportado de volta no vídeo com o seu editor.
 
 ## Confira a aritmética com Python
 

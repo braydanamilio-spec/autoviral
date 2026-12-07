@@ -25,7 +25,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Um prompt diz ao modelo o que fazer **desta vez**. Uma skill de agente é um procedimento salvo que o agente pode pegar **sempre que aparecer uma tarefa compatível**. Na prática, uma skill é uma pasta com um arquivo chamado `SKILL.md`: um nome e uma descrição curtos no topo, depois instruções em Markdown, além de scripts e arquivos de referência opcionais. O agente vê primeiro o nome e a descrição e só abre o resto quando a tarefa pede.
 
-O formato foi desenvolvido pela Anthropic e publicado como um [padrão aberto](https://agentskills.io/home) que vários produtos de agentes suportam. O suporte a cada recurso varia, então consulte a documentação da sua ferramenta.
+O formato foi desenvolvido pela Anthropic e publicado como um [padrão aberto](https://agentskills.io/home) que vários produtos de agentes aceitam. O suporte a cada recurso varia, então consulte a documentação da sua ferramenta.
 
 ## O que há dentro de uma skill
 
@@ -76,7 +76,7 @@ description: Helps with reports.
 Follow references/format.md.
 ```
 
-**`name: Weekly_Report`** quebra o formato. Um nome tem no máximo 64 caracteres, usa letras minúsculas, números e hífens, não começa nem termina com hífen, não tem hífen duplo e precisa ser igual ao nome da pasta. A plataforma do Claude também [reserva as palavras](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) "claude" e "anthropic".
+**`name: Weekly_Report`** quebra o formato. Um nome tem no máximo 64 caracteres, usa letras minúsculas, números e hífens, não começa nem termina com hífen, não tem hífen duplo e precisa ser igual ao nome da pasta. A plataforma do Claude também [reserva as palavras](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) “claude” e “anthropic”.
 
 **`description: Helps with reports.`** é válida, mas inútil. Essa linha é o que o agente compara com o seu pedido. Ela deve dizer o que a skill faz **e quando usá-la**, com palavras que as pessoas realmente digitariam. Pode ter até 1024 caracteres. O [guia de autoria](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) da Anthropic diz para escrevê-la na terceira pessoa.
 
@@ -175,7 +175,7 @@ draft ['name: 1-64 of a-z, 0-9, single hyphens inside', 'name must match the fol
 fixed OK
 ```
 
-A verificação do "Use when" é um hábito nosso, não uma regra do formato. Para uma checagem de formato mais completa, a especificação indica a biblioteca de referência `skills-ref`.
+A verificação do “Use when” é um hábito nosso, não uma regra do formato. Para uma checagem de formato mais completa, a especificação indica a biblioteca de referência `skills-ref`.
 
 ## Onde colocar
 
@@ -187,10 +187,10 @@ Abra uma sessão nova, para que a conversa anterior não ajude, e tente:
 
 | Você digita | A skill deve ser carregada? |
 | --- | --- |
-| "Write my weekly report from these notes" | Sim |
-| "Summarize what I finished this week" | Sim |
-| "Summarize this research paper" | Não |
-| "What is a status code?" | Não |
+| “Write my weekly report from these notes” | Sim |
+| “Summarize what I finished this week” | Sim |
+| “Summarize this research paper” | Não |
+| “What is a status code?” | Não |
 
 Se ela não carregar, acrescente à descrição as palavras que você de fato usou e confirme que o arquivo está em um local carregado, com o frontmatter na linha 1. Se ela carregar demais, restrinja a descrição. No Claude Code, uma skill com efeitos colaterais pode definir `disable-model-invocation: true`, para que só você possa iniciá-la.
 

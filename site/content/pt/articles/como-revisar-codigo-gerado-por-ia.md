@@ -5,7 +5,7 @@ seo_title: Como revisar código gerado por IA antes de confiar
 description: Revise código de IA em ordem fixa: escopo, testes, dependências, linhas de risco e execução própria. Com um scanner de diff em Python.
 order: 221
 category: workflows
-tags: revisão de código|Programação|testes de software
+tags: revisão de código|programação|testes de software
 tagkeys: code-review|coding
 flow: Conferir o escopo>Conferir os testes>Conferir os pacotes>Ler as linhas>Executar
 glance: Leia primeiro=a lista de arquivos alterados|Alerta=um teste apagado|Prova=você executou
@@ -206,7 +206,7 @@ Devolva a mudança, ou recomece, quando não conseguir explicá-la, quando ela m
 
 Ajuste o esforço ao risco. Um script descartável sobre dados copiados pede uma passada mais leve. Login, pagamentos, permissões, exclusão de dados e migrações precisam de alguém que conheça a área. Se você não é essa pessoa, diga isso e peça uma.
 
-## Para aprofundar: um segundo revisor
+## Para se aprofundar: um segundo revisor
 
 Um revisor novo ajuda porque não acompanhou o raciocínio que produziu o código. As [boas práticas do Claude Code](https://code.claude.com/docs/en/best-practices) descrevem a revisão de um diff em um subagente novo, e também avisam que um revisor a quem se pede para achar problemas tende a achar alguma coisa. Peça que ele relate lacunas que afetem a corretude do código e verifique você mesmo cada achado.
 

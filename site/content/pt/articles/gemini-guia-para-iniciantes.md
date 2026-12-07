@@ -6,7 +6,7 @@ date: 2027-01-05
 publish_at: 2027-01-05T12:00
 order: 117
 category: basics
-tags: Gemini|Iniciantes|Ferramentas grátis
+tags: Gemini|iniciantes|ferramentas grátis
 tagkeys: gemini|beginners|free-tools
 flow: Faça login>Teste tarefas do dia a dia>Adicione arquivos>Crie um Gem>Confira as respostas
 glance: Ideal para=Escrita diária e apps do Google|Precisa de=Uma conta Google|Cuidado=Conferir fatos e limites
@@ -42,28 +42,28 @@ Para qualquer coisa além do chat de texto simples, sim. A página de ajuda expl
 ## O que testar primeiro
 
 **P: Como seria uma primeira sessão sensata?**
-Faça login, escolha uma tarefa de baixo risco, como reescrever um parágrafo de forma mais educada, leia a resposta e devolva uma correção como "mais curto, mais simpático, sem pontos de exclamação". A segunda resposta costuma ser melhor. Conversar é a principal habilidade.
+Faça login, escolha uma tarefa de baixo risco, como reescrever um parágrafo de forma mais educada, leia a resposta e devolva uma correção como “mais curto, mais simpático, sem pontos de exclamação”. A segunda resposta costuma ser melhor. Conversar é a principal habilidade.
 
 **P: No que ele se sai bem?**
-Em trabalho com texto que você consegue verificar: reescrever e-mails e publicações, planejar roteiros de viagem ou horários de estudo, explicar uma ideia "como se eu nunca tivesse visto isso", transformar anotações soltas em títulos ou checklists e sugerir nomes ou perguntas.
+Em trabalho com texto que você consegue verificar: reescrever e-mails e publicações, planejar roteiros de viagem ou horários de estudo, explicar uma ideia “como se eu nunca tivesse visto isso”, transformar anotações soltas em títulos ou checklists e sugerir nomes ou perguntas.
 
 **P: Por que minhas respostas saem vagas?**
 Porque o pedido estava vago. Compare:
 
 | Prompt fraco | Prompt mais forte |
 | --- | --- |
-| "Planeje minha viagem" | "Planeje uma viagem tranquila de dois dias a uma cidade litorânea, orçamento médio, sem dirigir, com uma opção para dia de chuva" |
-| "Arrume este e-mail" | "Reescreva este e-mail para o meu senhorio: educado, firme, com menos de 120 palavras, mantenha as datas" |
+| “Planeje minha viagem” | “Planeje uma viagem tranquila de dois dias a uma cidade litorânea, orçamento médio, sem dirigir, com uma opção para dia de chuva” |
+| “Arrume este e-mail” | “Reescreva este e-mail para o meu locador: educado, firme, com menos de 120 palavras, mantenha as datas” |
 
 Nosso guia para [escrever prompts melhores](@guide:prompts) explica por que o específico vence, e o guia de engenharia de prompts vai mais longe.
 
 ## Arquivos e documentos longos
 
 **P: Ele consegue ler meu PDF?**
-Com login feito, use a opção "Add files" (adicionar arquivos). O Google lista os limites na [página de ajuda sobre limites de arquivos](https://support.google.com/gemini/answer/14903178). Quando conferimos em 2026-12-02, ela indicava até 10 arquivos por prompt, até 100 MB por arquivo para a maioria dos tipos e até 2 GB por vídeo, além de limites de duração menores para áudio e vídeo no nível básico e limites de uso rotativos sem números publicados. Isso pode mudar, então leia essa página em vez de confiar num post de blog, inclusive este.
+Com login feito, use a opção “Add files” (adicionar arquivos). O Google lista os limites na [página de ajuda sobre limites de arquivos](https://support.google.com/gemini/answer/14903178). Quando conferimos em 2026-12-02, ela indicava até 10 arquivos por prompt, até 100 MB por arquivo para a maioria dos tipos e até 2 GB por vídeo, além de limites de duração menores para áudio e vídeo no plano básico e limites de uso rotativos sem números publicados. Isso pode mudar, então leia essa página em vez de confiar num post de blog, inclusive este.
 
 **P: Como consigo respostas confiáveis a partir de um arquivo?**
-Faça primeiro uma pergunta específica, como "liste os prazos deste documento". Peça que ele aponte de onde saiu cada resposta. Em documentos longos, trabalhe seção por seção, porque até modelos fortes têm memória de trabalho limitada; nosso texto sobre a [janela de contexto](@guide:context) explica por quê.
+Faça primeiro uma pergunta específica, como “liste os prazos deste documento”. Peça que ele aponte de onde saiu cada resposta. Em documentos longos, trabalhe seção por seção, porque até modelos fortes têm memória de trabalho limitada; nosso texto sobre a [janela de contexto](@guide:context) explica por quê.
 
 **P: Ele consegue devolver arquivos?**
 A página de ajuda diz que o Gemini pode criar arquivos em vários formatos, como Docs, Sheets, PDF, DOCX e CSV, e que a maioria pode ser baixada ou exportada para o Google Drive. A disponibilidade depende da sua conta e do seu plano.
@@ -80,7 +80,7 @@ O Google descreve os [Gems](https://support.google.com/gemini/answer/15146780) c
 Talvez não. Conforme conferido em 2026-12-02, a mesma página de ajuda diz que, a partir de novembro de 2026, os Gems em contas pessoais do Google deixam de existir e passam automaticamente a skills. Nomes de botões e telas podem ser diferentes deste guia. A ideia por baixo continua: escreva uma vez instruções boas e reutilizáveis.
 
 **P: O que vale salvar como primeiro Gem ou skill?**
-Três para começar: um lapidador de e-mails ("Reescreva meus rascunhos num tom cordial e conciso. Não altere nenhuma data nem número."), um parceiro de estudos ("Faça uma pergunta por vez sobre o tema que eu der. Espere minha resposta.") e um resumidor de reuniões ("Transforme minhas anotações em decisões, tarefas e questões em aberto. Diga 'não informado' se faltar um responsável."). Instrua como faria com um assistente novo: objetivo, tom, formato e o que fazer em caso de dúvida.
+Três para começar: um lapidador de e-mails (“Reescreva meus rascunhos num tom cordial e conciso. Não altere nenhuma data nem número.”), um parceiro de estudos (“Faça uma pergunta por vez sobre o tema que eu der. Espere minha resposta.”) e um resumidor de reuniões (“Transforme minhas anotações em decisões, tarefas e questões em aberto. Diga 'não informado' se faltar um responsável.”). Instrua como faria com um assistente novo: objetivo, tom, formato e o que fazer em caso de dúvida.
 
 ## Confiança e comparação
 
@@ -90,7 +90,7 @@ Três verificações. Peça as fontes e abra cada uma; se uma fonte não existe 
 **P: Gemini, ChatGPT ou Claude?**
 Eles se sobrepõem bastante, diferem no estilo e mudam o tempo todo. O Gemini se encaixa naturalmente se você já vive nos apps do Google. Rode as mesmas três tarefas reais em dois assistentes e compare; nossa [comparação entre ChatGPT, Claude e Gemini](@guide:compare) mostra como. Para programação, veja a [comparação de ChatGPT e Claude para programar](@guide:chatgpt-vs-claude-coding), e para opções sem custo, confira a [seleção de ferramentas de IA grátis](@guide:best-free-ai-tools).
 
-## Para ir além: um prompt para perguntar sobre arquivos e quando o Gemini é a escolha errada
+## Para se aprofundar: um prompt para perguntar sobre arquivos e quando o Gemini é a escolha errada
 
 A maioria das respostas ruins sobre documentos vem de perguntas vagas. Este modelo força a apresentação de evidências. Cole depois de anexar um arquivo e substitua as partes entre sinais de menor e maior.
 
@@ -112,7 +112,7 @@ Teste perguntando algo cuja resposta você já sabe e veja se ele admite que o a
 
 Armadilhas: os limites variam conforme o plano e mudam, e os limites rotativos não têm números publicados, então se um trabalho longo parar no meio, espere ou divida. Resumos de PDFs digitalizados podem perder texto de digitalizações ruins, então confira três fatos por amostragem. Abra uma conversa nova para uma tarefa sem relação, para que o contexto anterior não vaze. E verifique o que sua conta salva em personalização nas configurações do Google.
 
-**Quando este conselho NÃO se aplica.** Se você usa uma conta de trabalho ou escola, o administrador pode habilitar recursos e limites diferentes. Se a tarefa tem peso jurídico, médico ou financeiro, o Gemini é no máximo um jeito de preparar perguntas para um profissional.
+**Quando isto não se aplica:** Se você usa uma conta de trabalho ou escola, o administrador pode habilitar recursos e limites diferentes. Se a tarefa tem peso jurídico, médico ou financeiro, o Gemini é no máximo um jeito de preparar perguntas para um profissional.
 
 Quer um quadro de pontuação lado a lado para suas próprias tarefas? Baixe nosso [checklist de comparação](@res:free-workflow) gratuito e teste dois assistentes com os mesmos prompts.
 

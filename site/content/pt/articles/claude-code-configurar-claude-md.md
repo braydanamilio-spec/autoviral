@@ -46,13 +46,13 @@ Nada aqui é mal-intencionado. Cada linha foi adicionada por alguém com um bom 
 
 | Linha do exemplo | Problema | Por que atrapalha |
 | --- | --- | --- |
-| "Usa TypeScript e React e um backend em Node." | O Claude consegue ler isso no código | Custa contexto e não acrescenta informação |
-| "Escreva bom código e tenha cuidado." | Não é verificável | Ninguém, nem o Claude, sabe dizer se foi seguida |
+| “Usa TypeScript e React e um backend em Node.” | O Claude consegue ler isso no código | Custa contexto e não acrescenta informação |
+| “Escreva bom código e tenha cuidado.” | Não é verificável | Ninguém, nem o Claude, sabe dizer se foi seguida |
 | Uma lista de todos os arquivos | Duplica o repositório | Fica desatualizada; a documentação diz que a poda do `/doctor` remove layouts de diretórios e outros conteúdos que o Claude consegue deduzir do código |
-| "Sempre use tabs. Nunca use tabs." | Contradição | A documentação avisa que o Claude pode escolher qualquer uma |
-| "A senha do banco é hunter2" | Segredo em arquivo versionado | Vai parar no controle de versão; use variáveis de ambiente ou regras de permissão |
-| "Por favor, não toque na pasta gerada!!!" | Regra rígida escrita como texto | A documentação trata o CLAUDE.md como contexto, não imposição |
-| "(180 linhas de texto)" | Longa explicação embutida | Empurra o arquivo além do guia de 200 linhas; prefira linkar ou importar |
+| “Sempre use tabs. Nunca use tabs.” | Contradição | A documentação avisa que o Claude pode escolher qualquer uma |
+| “A senha do banco é hunter2” | Segredo em arquivo versionado | Vai parar no controle de versão; use variáveis de ambiente ou regras de permissão |
+| “Por favor, não toque na pasta gerada!!!” | Regra rígida escrita como texto | A documentação trata o CLAUDE.md como contexto, não imposição |
+| “(180 linhas de texto)” | Longa explicação embutida | Empurra o arquivo além do guia de 200 linhas; prefira linkar ou importar |
 
 Dois fatos da documentação explicam quase toda a tabela. Primeiro, o CLAUDE.md é **contexto, não configuração imposta**; para ações que nunca podem acontecer, ela indica hooks e permissões. Segundo, **específico e conciso funciona melhor**: quanto mais precisa a instrução, mais consistente o cumprimento. Nossa explicação sobre a [janela de contexto](@guide:context) mostra por que cada linha extra tem custo, e o [guia de tokens](@guide:tokens) explica por que esse custo se repete em toda sessão.
 
@@ -75,7 +75,7 @@ Dois fatos da documentação explicam quase toda a tabela. Primeiro, o CLAUDE.md
 @docs/architecture.md
 ```
 
-Cada linha que sobrou é verificável ("os testes rodaram?"), é algo que o Claude não consegue adivinhar ou aponta para um arquivo mais longo. Substitua as partes entre sinais de menor e maior e apague qualquer linha que você não possa verificar.
+Cada linha que sobrou é verificável (“os testes rodaram?”), é algo que o Claude não consegue adivinhar ou aponta para um arquivo mais longo. Substitua as partes entre sinais de menor e maior e apague qualquer linha que você não possa verificar.
 
 Importações não são de graça. A sintaxe `@path/to/file` expande o arquivo importado dentro do contexto junto com o arquivo que o importa, então, como a documentação deixa claro, ela ajuda na organização, mas não reduz o custo de contexto. Coloque um caminho entre crases se você só quer mencioná-lo.
 
@@ -104,7 +104,7 @@ paths:
 - Todo endpoint valida a entrada e retorna o formato padrão de erro.
 ```
 
-E a regra de permissão que substitui o "por favor, não toque!!!". Ela bloqueia a leitura de um arquivo de segredos; confira a seção de permissões da documentação oficial, acessível pela [visão geral](https://code.claude.com/docs/en/overview), para ver a sintaxe atual antes de confiar nela.
+E a regra de permissão que substitui o “por favor, não toque!!!”. Ela bloqueia a leitura de um arquivo de segredos; confira a seção de permissões da documentação oficial, acessível pela [visão geral](https://code.claude.com/docs/en/overview), para ver a sintaxe atual antes de confiar nela.
 
 ```json
 { "permissions": { "deny": ["Read(./.env)"] } }
@@ -116,7 +116,7 @@ E a regra de permissão que substitui o "por favor, não toque!!!". Ela bloqueia
 2. Rode `/init`. Segundo a documentação, ele analisa a base de código e rascunha comandos e convenções; se já existir um CLAUDE.md, sugere melhorias em vez de sobrescrever.
 3. Aplique a tabela de dissecação ao rascunho: apague o óbvio, resolva contradições, remova segredos.
 4. Acrescente o que o Claude não consegue adivinhar: hábitos da equipe, armadilhas escondidas, esquisitices intencionais.
-5. Teste. Abra uma sessão nova e pergunte "Quais comandos você conhece para este projeto?". Depois dê uma tarefa que deveria acionar uma regra, como editar a pasta gerada, e veja se o Claude recusa ou pergunta. Se uma regra for ignorada, deixe-a mais curta e concreta antes de acrescentar ênfase.
+5. Teste. Abra uma sessão nova e pergunte “Quais comandos você conhece para este projeto?”. Depois dê uma tarefa que deveria acionar uma regra, como editar a pasta gerada, e veja se o Claude recusa ou pergunta. Se uma regra for ignorada, deixe-a mais curta e concreta antes de acrescentar ênfase.
 6. Faça commit do arquivo; guarde notas privadas no arquivo local e adicione-o ao `.gitignore`.
 
 Mantenha-o saudável: quando você corrigir o Claude duas vezes sobre a mesma coisa, adicione uma linha; uma vez por mês, apague regras que não valem mais; abra `/memory` para gerenciar as configurações de memória. O CLAUDE.md também é diferente da memória automática: o CLAUDE.md é o que você escreve, a memória automática é o que o Claude aprende. Combine o arquivo com bons hábitos de [escrita de prompts](@guide:prompts) e o guia de engenharia de prompts.
@@ -125,7 +125,7 @@ Mantenha-o saudável: quando você corrigir o Claude duas vezes sobre a mesma co
 
 O Claude Code pode agir como um agente que lê arquivos, roda comandos e usa ferramentas conectadas. O artigo da Anthropic sobre [como criar agentes eficazes](https://www.anthropic.com/research/building-effective-agents) recomenda instruções claras e limites sensatos, que é o que um arquivo de notas do projeto fornece. Para ampliar o alcance da ferramenta, leia sobre o [Model Context Protocol](https://modelcontextprotocol.io) e o nosso [tutorial de servidor MCP](@guide:mcp-server-tutorial); para ver agentes pequenos na prática, veja os [exemplos de agentes de IA](@guide:ai-agents-examples). Se o seu repositório já tem um `AGENTS.md`, a documentação diz que o Claude pode lê-lo quando não existe CLAUDE.md, e um CLAUDE.md pode importá-lo para evitar regras duplicadas. Os detalhes dependem da sua versão, então consulte a documentação.
 
-**Quando isto NÃO se aplica.** Para um script pontual ou uma pasta descartável, um arquivo de notas é exagero; basta dizer a tarefa. Um arquivo de notas nunca substitui testes, revisão de código ou permissões em nada arriscado.
+**Quando isto não se aplica:** Para um script pontual ou uma pasta descartável, um arquivo de notas é exagero; basta dizer a tarefa. Um arquivo de notas nunca substitui testes, revisão de código ou permissões em nada arriscado.
 
 Quer uma referência rápida enquanto arruma o seu arquivo? Baixe de graça o nosso [guia rápido do Claude Code](@res:claude-code) e deixe os comandos e passos de configuração ao lado do terminal.
 

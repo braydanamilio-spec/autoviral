@@ -38,7 +38,7 @@ A polícia vietnamita dá orientação parecida. Uma [notícia sobre um alerta p
 
 Façam isso uma vez, pessoalmente se puderem.
 
-1. **Combinem uma palavra-chave.** O FBI recomenda uma palavra ou frase secreta para verificar a identidade. Escolha algo que não apareça nas suas publicações: nem nome de bicho de estimação, nem data de aniversário.
+1. **Combinem uma palavra-chave.** O FBI recomenda uma palavra ou frase secreta para verificar a identidade. Escolham algo que não apareça nas suas publicações: nem nome de animal de estimação, nem data de aniversário.
 2. **Salvem os números verdadeiros.** Garanta que todos tenham os números uns dos outros salvos, mais um contato reserva por pessoa, como um colega de apartamento ou um professor.
 3. **Combinem a regra de ligar de volta.** Qualquer um pode desligar e ligar de volta. Ninguém vai se ofender.
 4. **Criem uma regra de duas pessoas para pagamentos grandes.** Antes de enviar, um segundo familiar ouve a história.
@@ -47,7 +47,7 @@ Façam isso uma vez, pessoalmente se puderem.
 
 Na parte das contas, o [checklist de configurações de privacidade em IA](@guide:ai-privacy-checklist) ajuda a revisar o que você compartilha com serviços de IA.
 
-Explique a regra aos mais velhos e às crianças em uma frase para cada um: “Se alguém pedir dinheiro e disser que sou eu, desligue e me ligue”.
+Expliquem a regra aos mais velhos e às crianças em uma frase para cada um: “Se alguém pedir dinheiro e disser que sou eu, desligue e me ligue”.
 
 ## Durante: o que fazer na ligação
 
@@ -67,7 +67,7 @@ Sinais de alerta que pedem desligar na hora:
 | “Mande para esta outra conta” | O dinheiro não iria para o seu parente |
 | Transferência bancária, criptomoeda ou números de cartão-presente | A FTC observa que golpistas empurram meios difíceis de reverter |
 | “Leia para mim o código que você acabou de receber” | O código pode abrir a sua conta |
-| “Instale este app para podermos ajudar” | Pode entregar o controle do seu telefone |
+| “Instale este app para podermos ajudar” | Pode entregar o controle do seu celular |
 
 ## Videochamada não é atalho
 
@@ -83,7 +83,7 @@ Aja rápido e não culpe quem foi enganado.
 
 1. Contate imediatamente o banco, a operadora do cartão ou o app de pagamento, usando o número no cartão ou dentro do app oficial. Peça para bloquear ou reverter o pagamento.
 2. Se uma senha ou um código foi compartilhado, troque a senha, encerre as outras sessões e avise o provedor.
-3. Se um app foi instalado a pedido do golpista, desconecte o telefone da rede e peça ajuda ao banco e a alguém de confiança antes de voltar a usar o banco nele.
+3. Se um app foi instalado a pedido do golpista, desconecte o celular da rede e peça ajuda ao banco e a alguém de confiança antes de voltar a usar o banco nele.
 4. Guarde registros de chamadas, números, mensagens, dados de contas e comprovantes.
 5. Denuncie. No Vietnã, a página do Ministério da Segurança Pública citada acima orienta informar a delegacia mais próxima. Nos EUA, a FTC recebe denúncias em ReportFraud.ftc.gov.
 6. Avise a família e a pessoa cuja voz ou conta foi imitada.
@@ -94,7 +94,7 @@ Desconfie de quem depois se oferecer para recuperar seu dinheiro mediante uma ta
 
 ## Para fixar: um ensaio curto
 
-Uma regra conversada uma única vez é fácil de esquecer sob estresse. Façam um treino de dois minutos: uma pessoa diz “Estou com um problema, manda dinheiro”, e a outra pratica dizer “Vou te ligar de volta” e desligar. Avisem a todos antes que é um treino, e nunca use uma voz clonada nem uma ligação surpresa para testar um parente.
+Uma regra conversada uma única vez é fácil de esquecer sob estresse. Façam um treino de dois minutos: uma pessoa diz “Estou com um problema, manda dinheiro”, e a outra pratica dizer “Vou te ligar de volta” e desligar. Avisem a todos antes que é um treino, e nunca usem uma voz clonada nem uma ligação surpresa para testar um parente.
 
 Escrevam o plano no papel e deixem perto do telefone:
 
@@ -108,11 +108,11 @@ Escrevam o plano no papel e deixem perto do telefone:
 
 Revisem quando alguém mudar de número, ou depois que a palavra-chave tiver sido usada ou ouvida por outros.
 
-## Para aprofundar: por que detectar é o objetivo errado
+## Para se aprofundar: por que detectar é o objetivo errado
 
 Tentar ouvir um tom robótico exige que você vença uma disputa técnica enquanto está com medo. Verificar por um canal separado não depende de quão boa é a imitação. O golpista pode controlar a ligação que você recebeu; é muito mais difícil controlar também a ligação que você faz para um número salvo há muito tempo.
 
-Não é perfeito. Um telefone perdido ou roubado, ou uma conta de mensagens invadida, pode derrotar o retorno da ligação. Por isso existem a palavra-chave e um segundo contato: cada um cobre uma falha do outro.
+Não é perfeito. Um celular perdido ou roubado, ou uma conta de mensagens invadida, pode derrotar o retorno da ligação. Por isso existem a palavra-chave e um segundo contato: cada um cobre uma falha do outro.
 
 A mesma ideia de “não confie no conteúdo, verifique por outro caminho” aparece no nosso [guia para usar IA com segurança](@guide:safety), e o [checklist de uso seguro de IA](@res:safety) é um complemento de uma página. Se uma ferramenta de IA der conselho sobre uma ligação suspeita, lembre que ela pode errar: veja [alucinação de IA](@guide:hallucination).
 

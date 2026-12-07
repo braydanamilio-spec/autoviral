@@ -17,11 +17,11 @@ level: Iniciante
 verified: 2026-12-02
 format: mini-project
 opening: quote-from-docs
-value: Um prompt de roteiro para slides pronto para copiar, com a regra "precisa de fonte", uma tabela para decidir entre o Copilot e o roteiro por chat com montagem manual e uma auditoria de slides em quinze minutos.
+value: Um prompt de roteiro para slides pronto para copiar, com a regra “precisa de fonte”, uma tabela para decidir entre o Copilot e o roteiro por chat com montagem manual e uma auditoria de slides em quinze minutos.
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-As páginas de suporte da Microsoft dizem, em paráfrase, que o Copilot no PowerPoint pode criar um primeiro rascunho de apresentação a partir de um prompt ou de um documento do Word e pode resumir uma apresentação ([página de boas-vindas](https://support.microsoft.com/en-us/powerpoint/welcome-to-copilot-in-powerpoint)). A expressão-chave é "primeiro rascunho". Uma **IA para fazer apresentações no PowerPoint** entrega estrutura rápido e deixa com você a mensagem, as evidências e a forma de apresentar.
+As páginas de suporte da Microsoft dizem, em paráfrase, que o Copilot no PowerPoint pode criar um primeiro rascunho de apresentação a partir de um prompt ou de um documento do Word e pode resumir uma apresentação ([página de boas-vindas](https://support.microsoft.com/en-us/powerpoint/welcome-to-copilot-in-powerpoint)). A expressão-chave é “primeiro rascunho”. Uma **IA para fazer apresentações no PowerPoint** entrega estrutura rápido e deixa com você a mensagem, as evidências e a forma de apresentar.
 
 Este é um miniprojeto que você termina em 30 a 60 minutos: transformar uma palestra real em slides ensaiados. No fim, você terá uma mensagem de uma frase, um roteiro editado, um rascunho gerado, uma apresentação enxuta e um ensaio cronometrado. Use uma apresentação que você realmente vai fazer; um tema inventado esconde justamente os problemas que você quer descobrir.
 
@@ -47,9 +47,9 @@ Cole suas quatro respostas e as notas. Compare um pedido fraco e um forte:
 
 | Fraco | Forte |
 | --- | --- |
-| "Faça uma apresentação sobre trabalho remoto" | "Crie um roteiro de 10 slides para uma apresentação de 15 minutos a uma equipe de gestores sobre como conduzir reuniões remotas eficazes. Para cada slide, dê um título com menos de 10 palavras, três tópicos curtos e uma nota do apresentador. Use apenas os pontos que colo abaixo." |
+| “Faça uma apresentação sobre trabalho remoto” | “Crie um roteiro de 10 slides para uma apresentação de 15 minutos a uma equipe de gestores sobre como conduzir reuniões remotas eficazes. Para cada slide, dê um título com menos de 10 palavras, três tópicos curtos e uma nota do apresentador. Use apenas os pontos que colo abaixo.” |
 
-Peça também títulos escritos como frases completas que digam a conclusão, uma sugestão visual por slide (você vai montá-la com dados reais) e as palavras "precisa de fonte" sempre que uma afirmação exigir evidência. Nossos guias para [escrever prompts melhores](@guide:prompts) e de engenharia de prompts mostram como acrescentar contexto e restrições.
+Peça também títulos escritos como frases completas que digam a conclusão, uma sugestão visual por slide (você vai montá-la com dados reais) e as palavras “precisa de fonte” sempre que uma afirmação exigir evidência. Nossos guias para [escrever prompts melhores](@guide:prompts) e de engenharia de prompts mostram como acrescentar contexto e restrições.
 
 **Resultado esperado:** um roteiro numerado com título, tópicos e uma nota por slide.
 
@@ -75,7 +75,7 @@ Faça a auditoria, nesta ordem:
 4. Confira o texto alternativo das imagens principais.
 5. Apague cerca de um terço das palavras.
 
-Depois confira o design: uma ideia por slide (se o título precisar de um "e", considere dois slides), texto legível do fundo da sala, fontes e cores consistentes com o seu tema, nenhuma imagem decorativa que não diga nada, algum espaço em branco e nenhum significado transmitido só pela cor.
+Depois confira o design: uma ideia por slide (se o título precisar de um “e”, considere dois slides), texto legível do fundo da sala, fontes e cores consistentes com o seu tema, nenhuma imagem decorativa que não diga nada, algum espaço em branco e nenhum significado transmitido só pela cor.
 
 **Resultado esperado:** menos slides, menos palavras e cada número rastreado até uma fonte.
 
@@ -90,7 +90,7 @@ Leia as notas do apresentador em voz alta, cronometre um slide e multiplique pel
 | O que você vê | Causa provável | Solução |
 | --- | --- | --- |
 | A opção do Copilot não aparece | Não está na sua assinatura ou foi desativada pela organização | Consulte a página de suporte e o administrador; use o roteiro por chat e monte os slides manualmente |
-| Slides genéricos cheios de "benefícios" | A entrada era um tema, não um roteiro | Apague o enchimento e gere de novo a partir do roteiro editado |
+| Slides genéricos cheios de “benefícios” | A entrada era um tema, não um roteiro | Apague o enchimento e gere de novo a partir do roteiro editado |
 | Um gráfico parece convincente, mas os números são inventados | Uma sugestão visual não é dado | Refaça o gráfico com números que você conferiu |
 | Fontes e cores ignoram sua marca | Tema aplicado depois da geração | Aplique o tema primeiro, depois edite |
 | As notas do apresentador parecem uma redação | O prompt pediu um texto corrido | Peça 2 a 3 frases em formato de lembrete |
@@ -120,7 +120,7 @@ ROTEIRO: <cole aqui>
 
 Rascunhos de IA podem incluir estatísticas inventadas, afirmações desatualizadas ou fontes fictícias, um problema que explicamos em [alucinação de IA](@guide:hallucination). Trate todo número como não verificado até conferir no original, e cite a fonte no slide ou nas notas. Verifique a licença de imagens de banco ou geradas e evite imagens sintéticas realistas de pessoas reais. Em ambientes acadêmicos ou profissionais, veja se a política exige que você mencione a ajuda da IA. Não cole material confidencial numa ferramenta sem ter lido os termos de privacidade e sem a organização permitir; veja [como usar IA com segurança](@guide:safety).
 
-**Quando isto NÃO se aplica.** Se a apresentação é basicamente capturas de tela ou tabelas de dados, ou é jurídica ou financeira com redação estrita, monte-a manualmente e use a IA só para perguntas de ensaio. Para uma conversa informal de cinco minutos, um roteiro simples de uma página pode ser melhor do que qualquer apresentação.
+**Quando isto não se aplica:** Se a apresentação é basicamente capturas de tela ou tabelas de dados, ou é jurídica ou financeira com redação estrita, monte-a manualmente e use a IA só para perguntas de ensaio. Para uma conversa informal de cinco minutos, um roteiro simples de uma página pode ser melhor do que qualquer apresentação.
 
 Para repetir a rotina inteira, baixe de graça o nosso [checklist de fluxo de IA](@res:free-workflow) e reutilize em toda apresentação.
 
@@ -128,7 +128,7 @@ Para repetir a rotina inteira, baixe de graça o nosso [checklist de fluxo de IA
 
 - Escreva a mensagem, o público e o limite de tempo antes de abrir uma ferramenta.
 - Gere primeiro um roteiro claro, edite você mesmo e só então transforme em slides.
-- Peça títulos curtos, poucos tópicos e "precisa de fonte" em vez de fatos inventados.
+- Peça títulos curtos, poucos tópicos e “precisa de fonte” em vez de fatos inventados.
 - Consulte as páginas de ajuda atuais sobre recursos, tipos de arquivo e requisitos de licença.
 - Simplifique o rascunho: uma ideia por slide, texto legível, visuais com sentido.
 - Verifique cada estatística e imagem e depois ensaie em voz alta.

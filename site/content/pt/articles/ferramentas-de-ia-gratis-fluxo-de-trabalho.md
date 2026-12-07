@@ -5,7 +5,7 @@ description: Um fluxo prático e sem custo que encadeia ferramentas de IA gráti
 date: 2026-11-25
 order: 8
 resource: free-workflow
-value: A limits-log template and a pay-or-rotate rule, backed by the vendors' own current limits and data-control pages.
+value: Um modelo de registro de limites e uma regra de pagar ou alternar, com base nas páginas atuais de limites e de controle de dados dos próprios fornecedores.
 verified: 2026-12-02
 related: prompts, tokens, rag
 seo_title: Ferramentas de IA grátis: fluxo para pesquisar e criar
@@ -17,11 +17,11 @@ opening: command-or-code
 Ferramenta | Etapa | Tipo de limite | Renovação | Treina com meus dados? | Uso comercial? | URL da fonte | Data da checagem
 ```
 
-Essa linha única é o hábito mais útil deste guia: um **registro de limites**, com uma linha por ferramenta gratuita. Os planos grátis mudam o tempo todo, então a habilidade durável é conferi-los rápido, e não decorar números. Abaixo está o fluxo inteiro como uma lista para marcar em cada projeto: planejar, pesquisar, redigir, revisar, criar imagens e publicar. Evitamos de propósito citar limites exatos. Abra a página de cada fornecedor e anote o que ela diz hoje.
+Essa linha única é o hábito mais útil deste guia: um **registro de limites**, com uma linha por ferramenta gratuita. Os planos gratuitos mudam o tempo todo, então a habilidade que dura é conferi-los rápido, e não decorar números. Abaixo está o workflow inteiro como uma lista para marcar em cada projeto: planejar, pesquisar, redigir, revisar, criar imagens e publicar. De propósito, não citamos limites exatos: abra a página de cada fornecedor e anote o que ela diz hoje.
 
 ## Preparação: antes de começar qualquer projeto
 
-- [ ] Crie o registro de limites (acima) em um arquivo de texto simples que seja seu, para as anotações poderem circular entre as ferramentas.
+- [ ] Crie o registro de limites (acima) em um arquivo de texto simples que seja seu, para que as anotações possam passar de uma ferramenta a outra.
 - [ ] Para cada ferramenta que pretende usar, preencha a linha com a página oficial, não com um blog.
 - [ ] Reconfira qualquer linha com mais de um mês antes de depender dela.
 - [ ] Desative o treinamento ou o histórico onde a ferramenta permitir (veja o grupo de privacidade abaixo).
@@ -31,7 +31,7 @@ Essa linha única é o hábito mais útil deste guia: um **registro de limites**
 
 - [ ] Escreva quatro linhas com as suas palavras: objetivo, público, formato e restrições (tamanho, prazo, tom).
 - [ ] Cole-as em um assistente geral e peça um roteiro e as perguntas que ele precisa que você responda. Use os hábitos do nosso [guia de prompts](@guide:prompts): objetivo claro, contexto e formato.
-- [ ] Carregue fontes confiáveis em uma ferramenta de pesquisa baseada em documentos, como o NotebookLM do Google. É a ideia de [RAG](@guide:rag) embalada como produto.
+- [ ] Carregue fontes confiáveis em uma ferramenta de pesquisa baseada em documentos, como o NotebookLM do Google. É a ideia do [RAG](@guide:rag) embalada como produto.
 - [ ] Peça resumos, comparações e citações **com a localização**, e então abra as localizações.
 - [ ] Prefira fontes primárias: documentação oficial, artigos científicos, comunicados das empresas.
 - [ ] Trate qualquer estatística sem fonte como não verificada e não a publique. O [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) é uma boa referência primária para pensar em risco de IA.
@@ -62,34 +62,34 @@ Essa linha única é o hábito mais útil deste guia: um **registro de limites**
 - [ ] Use a menor ferramenta que dá conta do serviço.
 - [ ] Abra conversas novas para tarefas novas, para o contexto antigo não se acumular (veja o guia da [janela de contexto](@guide:context)).
 - [ ] Agrupe as perguntas em uma única mensagem bem estruturada.
-- [ ] Limite a resposta: "cinco tópicos" ou "até 150 palavras".
+- [ ] Limite a resposta: “cinco tópicos” ou “até 150 palavras”.
 - [ ] Mantenha uma biblioteca de prompts com modelos que já funcionaram.
 - [ ] Programe as tarefas pesadas em torno das renovações da cota.
 
 ## Grupo da privacidade
 
 - [ ] Leia as configurações de privacidade de cada ferramenta gratuita. Serviços grátis podem tratar os dados de forma diferente dos planos pagos ou empresariais.
-- [ ] Nunca cole senhas, listas de clientes, resultados financeiros ainda não divulgados ou outro material confidencial em uma ferramenta que você não avaliou. Lembre que, no Brasil, dados pessoais de terceiros também são cobertos pela LGPD.
-- [ ] Veja a [lista de privacidade](@guide:safety) para o passo a passo completo das configurações.
+- [ ] Nunca cole senhas, listas de clientes, resultados financeiros ainda não divulgados ou outro material confidencial em uma ferramenta que você não avaliou.
+- [ ] Use o [checklist de privacidade](@guide:ai-privacy-checklist) para o passo a passo completo das configurações.
 
-## Para ir mais fundo: o que dizem as fontes primárias e quando pagar
+## Para se aprofundar: o que dizem as fontes primárias e quando pagar
 
-**Conferido em 2026-12-02.** As páginas de ajuda do Google agora chamam o NotebookLM de "Gemini Notebook". A [página de limites de uso](https://support.google.com/notebooklm/answer/17670842) não dá um número fixo para o nível "standard" gratuito, diz que a cota é renovada a cada 5 horas até um limite semanal e avisa que os limites podem mudar. A [página de planos](https://support.google.com/notebooklm/answer/16213268) lista 100 cadernos por usuário e 50 fontes por caderno sem um plano. A [página de controle de dados](https://help.openai.com/en/articles/7730893-data-controls-faq) da OpenAI diz que a opção "Improve the model for everyone" vem ativada por padrão em contas pessoais e pode ser desligada sem perder o histórico.
+**Conferido em 2026-12-06.** As páginas de ajuda do Google agora chamam o NotebookLM de “Gemini Notebook”. A [página de limites de uso](https://support.google.com/notebooklm/answer/17670842) não dá um número fixo para o plano gratuito “standard”, diz que a cota é renovada a cada 5 horas até um limite semanal e avisa que os limites podem mudar. A [página de planos](https://support.google.com/notebooklm/answer/16213268) lista 100 cadernos por usuário e 50 fontes por caderno sem um plano. A [página de controle de dados](https://help.openai.com/en/articles/7730893-data-controls-faq) da OpenAI diz que a opção “Improve the model for everyone” vem ativada por padrão em contas pessoais e pode ser desligada sem perder o histórico, e descreve o compartilhamento de dados como ativado por padrão nos workspaces pessoais do ChatGPT Free, Plus e Pro. Para uma comparação produto a produto, veja as [melhores ferramentas de IA grátis](@guide:best-free-ai-tools).
 
 **Regra de decisão: quando pagar.** Pague só se as três condições forem verdadeiras: o mesmo limite o bloqueia pelo menos uma vez por semana, a tarefa rende ou economiza dinheiro e nenhuma alternativa gratuita cobre aquela etapa. Caso contrário, alterne as ferramentas por etapa. O custo dessa escolha: alternar consome tempo de copiar e colar, e as suas anotações precisam morar em um arquivo simples que seja seu.
 
 **Armadilhas**
 
 - Confiar no limite citado por um blog: números ficam velhos em semanas.
-- Botões de feedback podem mudar o que é elegível para treinamento em alguns serviços. Leia a página de configurações, não só o nome do interruptor.
+- Os botões de feedback podem mudar o que pode ser usado para treinamento em alguns serviços. Leia a página de configurações, não só o nome do interruptor.
 - Misturar material de clientes em uma conta gratuita de consumidor.
 - Publicar um número que o assistente gerou sem abrir a fonte dele.
 
-**Quando isto NÃO se aplica.** Se você trabalha com uma conta de empresa ou de escola, os termos e os controles de dados da organização substituem as regras de consumidor acima. Pergunte ao administrador. Equipes que precisam de trilha de auditoria ou de limites garantidos devem olhar os planos empresariais.
+**Quando isto não se aplica:** Se você trabalha com uma conta de empresa ou de escola, os termos e os controles de dados da organização substituem as regras de consumidor acima. Pergunte ao administrador. Equipes que precisam de trilha de auditoria ou de limites garantidos devem olhar os planos empresariais.
 
-Baixe a checklist gratuita do fluxo logo abaixo (@res:free-workflow) e reutilize em cada projeto.
+Baixe o checklist gratuito do workflow logo abaixo (@res:free-workflow) e reutilize em cada projeto.
 
-## Pontos-chave
+## Principais pontos
 
 - Encadeie as ferramentas por etapa: planejar, pesquisar, redigir, revisar, imagens e publicar.
 - Mantenha um registro de limites preenchido com páginas oficiais e reconferido todo mês.
@@ -97,7 +97,9 @@ Baixe a checklist gratuita do fluxo logo abaixo (@res:free-workflow) e reutilize
 - Pague por um gargalo comprovado, não por todas as ferramentas.
 - Proteja a privacidade e informe o uso de IA quando for adequado.
 
-### Fontes (conferidas em 2026-12-02)
+## Fontes
+
+**Última conferência: 2026-12-06.**
 
 - [Limites de uso do Gemini Notebook (NotebookLM)](https://support.google.com/notebooklm/answer/17670842)
 - [Planos do Gemini Notebook (NotebookLM)](https://support.google.com/notebooklm/answer/16213268)

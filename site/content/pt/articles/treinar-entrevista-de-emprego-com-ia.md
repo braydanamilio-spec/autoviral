@@ -13,7 +13,7 @@ anchors: treinar entrevista de emprego com IA|entrevista simulada com IA|prompt 
 sources: National Careers Service: the STAR method|https://nationalcareers.service.gov.uk/careers-advice/interview-advice/the-star-method;;MIT CAPD: STAR method for behavioral interviews|https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews;;Anthropic: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI Help: data controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq
 related: ai-resume-builder, prompts, hallucination, ai-privacy-checklist
 level: Iniciante
-value: Um prompt de entrevistador simulado para copiar e um verificador offline executável que aponta partes STAR ausentes, respostas só com "nós" e números que você não consegue comprovar.
+value: Um prompt de entrevistador simulado para copiar e um verificador offline executável que aponta partes STAR ausentes, respostas só com “nós” e números que você não consegue comprovar.
 format: mini-project
 opening: generic-you-situation
 date: 2027-03-03
@@ -59,7 +59,7 @@ Muitas perguntas de entrevista pedem um exemplo. Uma estrutura comum é a STAR. 
 - **Ação:** os passos específicos que você deu.
 - **Resultado:** o que aconteceu e o que você aprendeu.
 
-A mesma página sugere ajustar os exemplos à descrição da vaga e recorrer ao trabalho, à casa ou ao voluntariado. O [escritório de carreiras do MIT](https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews) sugere preparar de três a cinco histórias adaptáveis. Também sugere gastar a maior parte da resposta nas suas ações, com cerca de 60 por cento como referência, e dizer "eu" para a sua parte.
+A mesma página sugere ajustar os exemplos à descrição da vaga e recorrer ao trabalho, à casa ou ao voluntariado. O [escritório de carreiras do MIT](https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews) sugere preparar de três a cinco histórias adaptáveis. Também sugere gastar a maior parte da resposta nas suas ações, com cerca de 60% como referência, e dizer “eu” para a sua parte.
 
 Escreva cada história como quatro notas curtas, não como um roteiro decorado. Se você não tem trabalho remunerado, use um projeto de curso, um clube ou uma responsabilidade familiar. Se um resultado não tem número, diga em palavras o que mudou. Nunca invente um.
 
@@ -86,7 +86,7 @@ Responda em voz alta com um cronômetro e depois digite ou dite mais ou menos o 
 
 ## Passo 4: confira suas respostas offline
 
-Um script não sabe dizer se uma história convence. Ele consegue pegar lacunas mecânicas sem enviar nada para lugar nenhum. Salve isto como `interview_check.py` e rode `python3 interview_check.py`. A história de exemplo é **inventada para demonstrar o código**. Troque pela sua. Atenção: o padrão `[a-z0-9']+` e a contagem de "i" e "we" só servem para texto em inglês; em português, ele quebra palavras com acentos ou cedilha, distorce as contagens e não compara "eu" com "nós".
+Um script não sabe dizer se uma história convence. Ele consegue pegar lacunas mecânicas sem enviar nada para lugar nenhum. Salve isto como `interview_check.py` e rode `python3 interview_check.py`. A história de exemplo é **inventada para demonstrar o código**. Troque pela sua. Atenção: o padrão `[a-z0-9']+` e a contagem de “i” e “we” só servem para texto em inglês; em português, ele quebra palavras com acentos ou cedilha, distorce as contagens e não compara “eu” com “nós”.
 
 ```python
 import re
@@ -153,7 +153,7 @@ draft ['action part is thin', "more 'we' than 'I' in action", 'unconfirmed numbe
 revised []
 ```
 
-A velocidade de fala de 130 palavras por minuto e o limite de dois minutos são premissas deste exercício, não padrões. Cronometre-se uma vez e mude os valores. A linha de 40 por cento é de propósito mais frouxa que o guia do MIT, então só marca partes de ação claramente fracas.
+A velocidade de fala de 130 palavras por minuto e o limite de dois minutos são premissas deste exercício, não padrões. Cronometre-se uma vez e mude os valores. A linha de 40% é de propósito mais frouxa que o guia do MIT, então só marca partes de ação claramente fracas.
 
 ## Passo 5: peça um retorno que dê para usar
 
@@ -180,7 +180,7 @@ Faça uma segunda rodada com mudanças:
 4. Peça uma pergunta que você não sabe responder e treine dizer isso com honestidade.
 5. Termine fazendo suas duas perguntas sobre a função.
 
-Para o "não sei", um padrão simples funciona: diga o que você não sabe, o que sabe de parecido e como descobriria.
+Para o “não sei”, um padrão simples funciona: diga o que você não sabe, o que sabe de parecido e como descobriria.
 
 ## Proteja sua privacidade
 
@@ -188,7 +188,7 @@ Remova endereço, telefone, números de documentos e nomes de outras pessoas ant
 
 ## Para se aprofundar
 
-**Peça um entrevistador cético.** Um modelo amigável pode aceitar respostas vagas. Mande-o perguntar "o que exatamente você fez?" sempre que uma ação não estiver clara.
+**Peça um entrevistador cético.** Um modelo amigável pode aceitar respostas vagas. Mande-o perguntar “o que exatamente você fez?” sempre que uma ação não estiver clara.
 
 **Compare duas sessões.** Use as mesmas cinco perguntas com um dia de intervalo. Anote quais perguntas de acompanhamento ainda pegam você.
 
@@ -203,7 +203,7 @@ Remova endereço, telefone, números de documentos e nomes de outras pessoas ant
 - Remova números que você não consegue comprovar.
 - Pare antes que as respostas soem decoradas.
 
-Se a simulação expôs uma lacuna de habilidade, planeje-a com o [roteiro de aprendizado de 30 dias](@guide:ai-learning-roadmap). Para mais formatos de prompt reutilizáveis, veja a [folha de modelos de prompt](@res:prompts).
+Se a simulação expôs uma lacuna de habilidade, planeje-a com o [roteiro de aprendizado de 30 dias](@guide:ai-learning-roadmap). Para mais formatos de prompt reutilizáveis, veja o [modelo de prompt](@res:prompts).
 
 ## Perguntas frequentes
 

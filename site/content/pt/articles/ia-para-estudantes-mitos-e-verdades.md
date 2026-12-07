@@ -13,7 +13,7 @@ glance: Melhor uso=Explicar, perguntar, organizar|Nunca=Terceirizar o raciocíni
 anchors: ferramentas de IA para estudantes|IA para estudar|estudar com IA|ferramentas de estudo com IA|IA para se preparar para provas
 sources: Guia da UNESCO sobre IA generativa na educação|https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research;;Ajuda do NotebookLM|https://support.google.com/notebooklm/answer/16164461;;Guia de engenharia de prompt da OpenAI|https://developers.openai.com/api/docs/guides/prompt-engineering;;Página de preços do Claude|https://claude.com/pricing
 related: hallucination, prompts, ai-flashcards, safety, best-free-ai-tools
-level: Beginner
+level: Iniciante
 value: Uma tabela de decisão verde/amarelo/vermelho, um registro de uso de IA com linha de declaração e as falhas de hábitos de estudo, para a IA não pensar por você.
 verified: 2026-12-02
 format: myth-fact
@@ -21,7 +21,7 @@ opening: generic-you-situation
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-As provas estão chegando, o notebook está cheio de slides de aula que você mal abriu e há um assistente de IA gratuito a uma aba de distância. Tudo o que você ouviu sobre usá-lo para estudar é «isso é cola» ou «ele faz o trabalho por você». Os dois são mitos. Abaixo estão seis crenças comuns sobre **ferramentas de IA para estudantes**, cada uma com o que é de fato verdade e a evidência que podemos apontar. Quando não temos estudo nem fonte oficial, dizemos isso e marcamos como raciocínio nosso.
+As provas estão chegando, o notebook está cheio de slides de aula que você mal abriu e há um assistente de IA gratuito a uma aba de distância. Tudo o que você ouviu sobre usá-lo para estudar é “isso é cola” ou “ele faz o trabalho por você”. Os dois são mitos. Abaixo estão seis crenças comuns sobre **ferramentas de IA para estudantes**, cada uma com o que é de fato verdade e a evidência que podemos apontar. Quando não temos estudo nem fonte oficial, dizemos isso e marcamos como raciocínio nosso.
 
 ## Primeiro, a regra que vale acima de tudo
 
@@ -53,9 +53,9 @@ As políticas mudam entre escolas, disciplinas e até entre trabalhos específic
 
 **Evidência:** não citamos aqui estudo sobre a precisão de detectores nem afirmamos uma taxa de erro específica. Nossa posição é raciocínio, não dado: a evidência do processo está sob seu controle, uma pontuação não. A abordagem centrada no ser humano da UNESCO aponta na mesma direção.
 
-### Mito 5: planos grátis são ilimitados, então uma ferramenta basta
+### Mito 5: planos gratuitos são ilimitados, então uma ferramenta basta
 
-**O que é verdade:** os planos grátis têm limites de mensagens, envios e recursos avançados, e esses limites mudam. Distribua suas sessões e tenha uma ferramenta reserva.
+**O que é verdade:** os planos gratuitos têm limites de mensagens, envios e recursos avançados, e esses limites mudam. Distribua suas sessões e tenha uma ferramenta reserva.
 
 **Evidência:** a [página de preços](https://claude.com/pricing) da Anthropic diz que o uso gratuito é limitado e depende do modelo, do tamanho das conversas e do tamanho dos arquivos. Veja a comparação das [melhores ferramentas de IA grátis](@guide:best-free-ai-tools) para escolher um conjunto gratuito e sua reserva.
 
@@ -67,7 +67,7 @@ As políticas mudam entre escolas, disciplinas e até entre trabalhos específic
 
 ## Colocando os fatos em uma sessão de estudo
 
-Bons prompts mantêm você no comando. O texto abaixo segue o básico do [guia de engenharia de prompt](https://developers.openai.com/api/docs/guides/prompt-engineering) da OpenAI: instruções claras e um formato definido. Nosso guia de engenharia de prompt e o de [como escrever melhores prompts](@guide:prompts) explicam o porquê.
+Bons prompts mantêm você no comando. O texto abaixo segue o básico do [guia de engenharia de prompts](https://developers.openai.com/api/docs/guides/prompt-engineering) da OpenAI: instruções claras e um formato definido. Nosso guia de engenharia de prompts e o de [como escrever melhores prompts](@guide:prompts) explicam o porquê.
 
 ```text
 Me faça um quiz sobre <tema>, uma pergunta por vez. Espere minha resposta antes de comentar.
@@ -90,7 +90,7 @@ Antes, me faça perguntas para esclarecer.
 
 ## Para se aprofundar: um sistema de estudo dentro das regras
 
-A maioria dos problemas começa na zona cinzenta entre «ajuda» e «faça por mim». Use um teste repetível em vez de uma intuição.
+A maioria dos problemas começa na zona cinzenta entre “ajuda” e “faça por mim”. Use um teste repetível em vez de uma intuição.
 
 ### Verde, amarelo, vermelho
 
@@ -102,7 +102,7 @@ A maioria dos problemas começa na zona cinzenta entre «ajuda» e «faça por m
 | Gerar texto que você entrega como seu | Vermelho, salvo permissão expressa | Falha no teste de explicar em voz alta |
 | Citações falsas ou não conferidas | Vermelho | Sempre abra a fonte você mesmo |
 
-O «geralmente» pesa de verdade: o plano de ensino prevalece sobre esta tabela.
+O “geralmente” pesa de verdade: o plano de ensino prevalece sobre esta tabela.
 
 ### Registro de uso de IA e linha de declaração
 
@@ -121,12 +121,11 @@ Linha de declaração (se exigida): "Usei <ferramenta> para <finalidade>; toda a
 
 Perguntas de treino inventadas por um modelo podem não bater com o estilo da sua prova, então prefira provas antigas e o material do professor. Uma regra prática semanal comum é passar a maior parte do tempo lembrando e praticando e a menor parte lendo o que a IA produz. Essa proporção é uma sugestão nossa, não um resultado de pesquisa.
 
-**Quando este conselho NÃO se aplica.** Se a disciplina proíbe IA por completo, nenhuma linha amarela vale para você. Se você está abaixo da idade mínima de um serviço, fale antes com a escola ou o responsável, e nunca envie dados de outras pessoas.
+**Quando isto não se aplica:** Se a disciplina proíbe IA por completo, nenhuma linha amarela vale para você. Se você está abaixo da idade mínima de um serviço, fale antes com a escola ou o responsável, e nunca envie dados de outras pessoas.
 
 Pronto para usar IA sem passar do limite? Leia o [checklist de segurança com IA](@res:safety) antes da próxima sessão de estudo e deixe-o ao lado do cronograma.
 
-## Pontos principais
-
+## Principais pontos
 - Confira a política de IA da escola antes de usar qualquer ferramenta em trabalhos da disciplina.
 - Use IA para explicar, perguntar, organizar e revisar; lembrar e escrever é com você.
 - Verifique fatos e citações no livro e com professores; os modelos podem inventá-los.
@@ -149,7 +148,7 @@ Sim, como parceiras de estudo: explicam temas, montam cronogramas e fazem pergun
 
 ### Ferramentas de IA grátis bastam para um estudante?
 
-Para a maioria das tarefas de estudo, os planos grátis podem bastar, com limites de mensagens, arquivos ou recursos avançados. Se bater no limite, distribua as sessões ou tenha uma ferramenta reserva. Consulte os limites atuais na página de preços de cada fornecedor.
+Para a maioria das tarefas de estudo, os planos gratuitos podem bastar, com limites de mensagens, arquivos ou recursos avançados. Se bater no limite, distribua as sessões ou tenha uma ferramenta reserva. Consulte os limites atuais na página de preços de cada fornecedor.
 
 ### Posso confiar nas respostas da IA?
 

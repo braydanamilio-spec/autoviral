@@ -22,7 +22,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-O sistema de pedidos da sua loja precisa saber no instante em que um pagamento é confirmado, então você dá ao serviço de pagamento uma URL no seu servidor. A partir daí, qualquer pessoa que descubra essa URL também pode mandar para ela uma mensagem dizendo "pago". Esse é todo o problema dos webhooks em uma cena.
+O sistema de pedidos da sua loja precisa saber no instante em que um pagamento é confirmado, então você dá ao serviço de pagamento uma URL no seu servidor. A partir daí, qualquer pessoa que descubra essa URL também pode mandar para ela uma mensagem dizendo “pago”. Esse é todo o problema dos webhooks em uma cena.
 
 Um **webhook** é uma requisição HTTP, geralmente um `POST`, que um serviço envia à sua URL quando algo acontece. Para aceitá-lo com segurança: calcule um HMAC do **corpo bruto da requisição** com o segredo que você compartilha com o remetente, compare-o em tempo constante com o cabeçalho de assinatura, rejeite entregas antigas ou repetidas e só então aja. Neste miniprojeto você constrói essas verificações e as ataca você mesmo.
 
@@ -34,10 +34,10 @@ Em uma chamada normal de [API](@guide:what-is-api), seu programa pergunta e o se
 | --- | --- | --- |
 | Quem começa | Você | O remetente |
 | Você precisa de | Um agendador | Um endereço HTTPS público |
-| Principal risco | Chamadas desperdiçadas, [limites de taxa](@guide:rate-limit-429) | Entregas falsificadas, repetidas ou perdidas |
+| Principal risco | Chamadas desperdiçadas, [limites de requisições](@guide:rate-limit-429) | Entregas falsificadas, repetidas ou perdidas |
 | Como você se atualiza | No próximo polling | Novas tentativas do remetente ou uma ferramenta de reenvio, se houver |
 
-Em ferramentas sem código, um webhook costuma ser o gatilho que inicia um fluxo de trabalho. Se for o seu caso, comece entendendo o fluxo de automação da sua ferramenta e confira quais verificações de assinatura a sua ferramenta faz.
+Em ferramentas sem código, um webhook costuma ser o gatilho que inicia um workflow. Se for o seu caso, veja como a sua ferramenta automatiza as etapas e confira quais verificações de assinatura ela faz.
 
 ## Como a assinatura funciona
 
@@ -212,7 +212,7 @@ O esquema do GitHub assina o payload sem carimbo de data/hora. Suas [boas práti
 - Atenda apenas por HTTPS e mantenha a verificação de certificado ligada no remetente.
 - Carregue o segredo do ambiente ou de um cofre de segredos, nunca do código. Veja [como guardar chaves com segurança](@guide:api-key-safety).
 - Limite o tamanho do corpo durante a leitura, não depois de carregar tudo na memória.
-- Troque o conjunto e a lista em memória por um banco de dados e uma fila de verdade. Faça "registrar o ID" e "enfileirar" terem sucesso ou falharem juntos, com uma restrição de unicidade no ID.
+- Troque o conjunto e a lista em memória por um banco de dados e uma fila de verdade. Faça “registrar o ID” e “enfileirar” terem sucesso ou falharem juntos, com uma restrição de unicidade no ID.
 - Responda rápido. O GitHub espera uma resposta 2xx em até 10 segundos; a Stripe a pede antes de qualquer trabalho lento.
 - Não construa um receptor público sobre `http.server`; a [documentação](https://docs.python.org/3/library/http.server.html) diz que ele não é recomendado para produção.
 - Registre as rejeições com um motivo, mas não o segredo nem o payload completo.
@@ -227,7 +227,7 @@ Se encontrar um erro neste guia, [conte para nós](@page:contact).
 
 ## Para se aprofundar
 
-**A ordem não é garantida.** A Stripe diz que os eventos podem não chegar na ordem em que foram gerados. Não deixe um evento "criado" atrasado sobrescrever um estado "pago" mais recente. Na dúvida, busque o objeto atual na API.
+**A ordem não é garantida.** A Stripe diz que os eventos podem não chegar na ordem em que foram gerados. Não deixe um evento “criado” atrasado sobrescrever um estado “pago” mais recente. Na dúvida, busque o objeto atual na API.
 
 **Entregas perdidas acontecem.** O comportamento de novas tentativas varia. A Stripe documenta tentativas automáticas com recuo exponencial por até três dias no modo real (live); a página do GitHub orienta a reenviar webhooks perdidos após uma indisponibilidade. Não presuma que seu provedor tenta de novo antes de ler a página dele. Uma tarefa periódica de reconciliação que compare seus registros com os do provedor é uma boa rede de segurança.
 

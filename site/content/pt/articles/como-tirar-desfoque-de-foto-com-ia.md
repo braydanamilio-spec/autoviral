@@ -23,13 +23,13 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Os filmes sugerem que dá para ampliar um borrão e apertar "melhorar" até a verdade aparecer. O software real não pode prometer isso. Para **deixar uma foto borrada nítida**, primeiro procure um original melhor, depois descubra que tipo de desfoque você tem e então tente a correção mais suave que funcione. Ferramentas de IA podem fazer uma imagem parecer muito mais nítida, mas parte dessa nitidez pode ser um palpite do modelo.
+Os filmes sugerem que dá para ampliar um borrão e apertar “melhorar” até a verdade aparecer. O software real não pode prometer isso. Para **deixar uma foto borrada nítida**, primeiro procure um original melhor, depois descubra que tipo de desfoque você tem e então tente a correção mais suave que funcione. Ferramentas de IA podem fazer uma imagem parecer muito mais nítida, mas parte dessa nitidez pode ser um palpite do modelo.
 
 Isso não é problema em uma foto de férias que você quer imprimir. É problema quando alguém vai usar a imagem para decidir quem é uma pessoa, o que diz um número ou o que aconteceu.
 
 ## Antes de qualquer ferramenta: ache um arquivo melhor
 
-Muitas fotos "borradas" são apenas cópias pequenas ou muito comprimidas.
+Muitas fotos “borradas” são apenas cópias pequenas ou muito comprimidas.
 
 - Procure no rolo da câmera original ou na biblioteca na nuvem, não na cópia enviada por um app de conversa.
 - Peça ao remetente o arquivo em si, não uma captura de tela dele.
@@ -113,7 +113,7 @@ O projeto de ampliação de rostos [PULSE](https://github.com/adamian98/pulse) d
 Coloque as duas versões lado a lado no mesmo zoom e passe por esta lista.
 
 - **Rostos:** formato dos olhos, dentes, pintas, rugas. Pergunte a quem conhece a pessoa se ainda parece com ela.
-- **Texto:** placas, rótulos, placas de carro. Uma letra nítida pode ser a letra errada.
+- **Texto:** letreiros, rótulos, placas de carro. Uma letra nítida pode ser a letra errada.
 - **Padrões:** tecido, cabelo, folhas, tijolos. Fique atento a texturas repetidas ou com cara de cera.
 - **Mãos e objetos pequenos:** conte dedos, botões e vidros de janela.
 - **Bordas:** procure halos e contornos que se deslocaram.
@@ -130,9 +130,9 @@ Não use uma imagem melhorada por IA para identificar um suspeito, resolver uma 
 
 Muitas ferramentas enviam sua foto para um servidor. Antes de mandar fotos de família, de crianças, documentos de identidade ou material de trabalho, leia como o serviço trata os envios. O [checklist de privacidade em IA](@guide:ai-privacy-checklist) ajuda, e a [política de privacidade](@page:privacy) deste site cobre nossas páginas. No momento não oferecemos uma ferramenta para dar nitidez em fotos. Nosso [compressor de imagens](/pt/apps/image-compressor/) serve para redimensionar e reduzir arquivos. Ele não restaura detalhes.
 
-Quando compartilhar uma imagem melhorada em que a exatidão importa, diga que ela foi processada com IA e guarde o original. Os leitores podem conhecer o outro lado do problema em [como saber se uma imagem foi gerada por IA](@guide:spot-ai-images).
+Ao compartilhar uma imagem melhorada em que a exatidão importa, diga que ela foi processada com IA e guarde o original. Os leitores podem conhecer o outro lado do problema em [como saber se uma imagem foi gerada por IA](@guide:spot-ai-images).
 
-## Para ir além
+## Para se aprofundar
 
 **Ordem das operações.** Uma ordem sensata é cortar, reduzir ruído, remover desfoque ou ampliar e depois aplicar uma leve nitidez para o tamanho final. Dar nitidez no ruído primeiro faz o ruído parecer detalhe.
 
