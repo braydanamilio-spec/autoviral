@@ -168,8 +168,8 @@ def prune(store, now):
             del store[k]
 
 
-def run(only=None, force=False, max_sources=None, fetch=None, items_path=ITEMS, health_path=HEALTH, cache_path=HTTP_CACHE):
-    now = C.now()
+def run(only=None, force=False, max_sources=None, fetch=None, items_path=ITEMS, health_path=HEALTH, cache_path=HTTP_CACHE, now=None):
+    now = now or C.now()
     srcs = C.load(os.path.join(C.ROOT, "sources.json"))["sources"]
     health = C.load(health_path, {})
     cache = C.load(cache_path, {})
@@ -251,6 +251,7 @@ def selftest():
     # end-to-end with injected fetcher into temp paths
     import tempfile
     d = tempfile.mkdtemp()
+    t0 = C.parse_ts("2026-12-02T00:00:00Z")   # fixtures are dated 2026-11-20..12-01: pin the clock so the 7-day prune cannot age them out
     calls = []
     def fetch(url, etag, lm):
         calls.append((url, etag))
@@ -268,12 +269,12 @@ def selftest():
     C.load = lambda p, default=None: {"sources": srcs} if p == real else orig(p, default)
     try:
         ip, hp, cp = os.path.join(d, "i.json"), os.path.join(d, "h.json"), os.path.join(d, "c.json")
-        log, ch = run(fetch=fetch, items_path=ip, health_path=hp, cache_path=cp)
+        log, ch = run(fetch=fetch, items_path=ip, health_path=hp, cache_path=cp, now=t0)
         items = json.load(open(ip))["items"]
         assert ch and len(items) == 3 + 1 + 1, (len(items), log)
         hn = [i for i in items if i["source"] == "t-hn"]
         assert len(hn) == 1 and hn[0]["hn"]["points"] == 175, hn
-        log2, ch2 = run(fetch=fetch, items_path=ip, health_path=hp, cache_path=cp)
+        log2, ch2 = run(fetch=fetch, items_path=ip, health_path=hp, cache_path=cp, now=t0)
         assert not ch2, "second identical run must not change files: %s" % log2
         assert any(e == "W/1" for _, e in calls), "conditional GET sends ETag"
         # failures persist + auto-disable; failed parse does not store ETag
@@ -281,7 +282,7 @@ def selftest():
         C.load = lambda p, default=None: {"sources": bad_src} if p == real else orig(p, default)
         junk = lambda url, etag, lm: (200, {"etag": "BAD"}, b"<rss><channel><item>")
         for _ in range(MAX_FAILS):
-            run(fetch=junk, force=True, items_path=ip, health_path=hp, cache_path=cp)
+            run(fetch=junk, force=True, items_path=ip, health_path=hp, cache_path=cp, now=t0)
         assert json.load(open(hp)).get("dead", {}).get("disabled") is True, json.load(open(hp))
         assert json.load(open(cp))["dead"].get("etag") != "BAD", "ETag stored after failed parse"
     finally:
