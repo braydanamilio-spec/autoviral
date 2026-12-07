@@ -4,15 +4,15 @@ title: Yapay Zekanın Yazdığı Koda Güvenmeden Önce İnceleme Rehberi
 description: Yapay zeka kodunu sırayla inceleyin: kapsam, testler, bağımlılıklar, riskli satırlar ve kendi çalıştırdığınız davranış. Python diff tarayıcısı dahil.
 order: 221
 category: workflows
-tags: kod inceleme|Kodlama
+tags: kod inceleme|kodlama
 tagkeys: code-review|coding
-flow: Kapsamı kontrol et>Testleri kontrol et>Paketleri kontrol et>Satırları oku>Çalıştır
+flow: Kapsamı kontrol edin>Testleri kontrol edin>Paketleri kontrol edin>Satırları okuyun>Çalıştırın
 glance: Önce oku=değişen dosya listesi|Kırmızı bayrak=silinmiş test|Kanıt=kendiniz çalıştırdınız
-anchors: yapay zeka kodu inceleme|AI kodu nasıl incelenir|yapay zeka koduna güvenilir mi|AI kod inceleme kontrol listesi
+anchors: yapay zeka kodu inceleme|yapay zeka kodu nasıl incelenir|yapay zeka koduna güvenilir mi|yapay zeka kod inceleme kontrol listesi
 sources: Google: What to look for in a code review|https://google.github.io/eng-practices/review/reviewer/looking-for.html;;GitHub Docs: Review AI-generated code|https://docs.github.com/en/copilot/tutorials/review-ai-generated-code;;Claude Code: Best practices|https://code.claude.com/docs/en/best-practices;;git-diff|https://git-scm.com/docs/git-diff
 related: git-for-ai-coding, claude-code, chatgpt-vs-claude-coding, prompt-injection
 level: Orta düzey
-value: Durma koşulları olan bir inceleme sırası ve önce okunacak diff satırlarını gösteren, yalnızca standart kütüphane kullanan bir Python tarayıcısı.
+value: Durma koşulları olan bir inceleme sırası ve önce okunacak diff satırlarını gösteren, yalnızca standart kitaplık kullanan bir Python tarayıcısı.
 format: checklist
 opening: situation
 date: 2027-02-11
@@ -30,12 +30,12 @@ Bu sayfa bir değişikliği değerlendirmekle ilgili. Hangi aracın yazdığına
 
 - Değişen dosyalar görevle uyuşuyor, açıklanmayan fazlalık yok.
 - Hiçbir test silinmemiş, atlanmamış ya da zayıflatılmamış.
-- Her yeni bağımlılık var, kastettiğiniz paket o ve gerçekten gerekli.
+- Her yeni bağımlılık gerçekten var olan, kastettiğiniz ve gerçekten gerekli bir paket.
 - Gizli anahtar, kapatılmış güvenlik kontrolü ya da sessizce yutulan hata yok.
 - Değişen her satırı kendi sözlerinizle açıklayabiliyorsunuz.
 - Testleri çalıştırdınız ve özelliği, hatalı bir girdi dahil, denediniz.
 
-Sıra bilinçli. İlk kontroller hızlıdır ve siz yakından okumaya zaman harcamadan bir değişikliği reddedebilir.
+Sıra bilinçli. İlk kontroller hızlıdır ve yakından okumaya zaman harcamadan bir değişikliği reddedebilirsiniz.
 
 ## 1. Kapsamı kontrol edin
 
@@ -58,13 +58,13 @@ Geçen testler yalnızca test edilen durumların geçtiğini gösterir. Kodu ve 
 
 ## 3. Her yeni bağımlılığı kontrol edin
 
-`requirements.txt`, `pyproject.toml`, `package.json` ya da dengine ve yeni import satırlarına bakın. Üretilen kod var olmayan bir paketi ya da fonksiyonu adlandırabilir. GitHub'ın rehberi slopsquatting'i de anıyor ve bunu sahte ya da kötü amaçlı paketler kullanan teorik bir saldırı olarak adlandırıyor. Endişe, birinin modellerin sık uydurduğu bir adla paket yayımlamasıdır.
+`requirements.txt`, `pyproject.toml`, `package.json` ya da dengi dosyalara ve yeni import satırlarına bakın. Üretilen kod var olmayan bir paketi ya da fonksiyonu adlandırabilir. GitHub'ın rehberi slopsquatting'i de anıyor ve bunu sahte ya da kötü amaçlı paketler kullanan teorik bir saldırı olarak adlandırıyor. Endişe, birinin modellerin sık uydurduğu bir adla paket yayımlamasıdır.
 
-Kurmadan önce paketi resmi kayıt deposunda bulun. Yazımını, projenin kaynak bağlantısını, bakımını ve lisansını doğrulayın. Var olması yetmez, çünkü kötü amaçlı paket de vardır. Standart kütüphanenin ya da zaten kullandığınız bir paketin iş görüp görmeyeceğini sorun.
+Kurmadan önce paketi resmi kayıt deposunda bulun. Yazımını, projenin kaynak bağlantısını, bakımını ve lisansını doğrulayın. Var olması yetmez, çünkü kötü amaçlı paket de vardır. Standart kitaplığın ya da zaten kullandığınız bir paketin iş görüp görmeyeceğini sorun.
 
 ## 4. Tarayın, sonra riskli satırları okuyun
 
-Aşağıdaki betik bir diff okur ve ilk dikkat edilmesi gereken satırları gösterir. Yalnızca standart kütüphaneyi kullanır, çevrimdışı çalışır ve kodunuzu çalıştırmaz.
+Aşağıdaki betik bir diff okur ve ilk dikkat edilmesi gereken satırları gösterir. Yalnızca standart kitaplığı kullanır, çevrimdışı çalışır ve kodunuzu çalıştırmaz.
 
 ```python
 import re

@@ -23,7 +23,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Bir kaydı ücretsiz yazıya dökmek için [Sesi Yazıya Dökme](/tr/apps/speech-to-text/) aracını açın, ses veya video dosyanızı ekleyin, konuşulan dili seçin, **Yazıya dök** düğmesine basın, sonra metni kopyalayın ya da `.txt` olarak indirin. Araç, OpenAI'ın Whisper modelini tarayıcınızda çalıştırır. Model dosyaları indirilir, ama sesiniz yüklenmez. Elde ettiğiniz bir taslaktır ve işe yarayan uğraş onu kontrol etmektir.
+Bir kaydı ücretsiz yazıya dökmek için [Sesi Yazıya Dökme](/tr/apps/speech-to-text/) aracını açın, ses veya video dosyanızı ekleyin, konuşulan dili seçin, **Yazıya dök** düğmesine basın, sonra metni kopyalayın ya da `.txt` olarak indirin. Araç, OpenAI'ın Whisper modelini tarayıcınızda çalıştırır. Model dosyaları indirilir, ama sesiniz yüklenmez. Ortaya çıkan bir taslaktır; asıl emek onu kontrol etmektir.
 
 Hedefiniz bir altyazı dosyasıysa [SRT altyazı yapma](@guide:srt-subtitles) yazısını okuyun. Hedefiniz bir görüşmeden karar ve eylem maddeleri çıkarmaksa [yapay zeka toplantı notları](@guide:ai-meeting-notes) yazısına bakın. Bu sayfa tek bir şey hakkında: okunabilir, güvenilir metin.
 
@@ -46,7 +46,7 @@ Yazıya dökme başlamadan önce tarayıcının [dosyanın tamamını](https://d
 
 ```text
 yani toplantı cuma günü 14:30'a alındı 25 sandalye lazım izlediğiniz için teşekkürler
-izlediğiniz için teşekkürler bütçe henüz onaylandı ayın 12'sinden önce Lan'a sorun
+izlediğiniz için teşekkürler bütçe henüz onaylandı ayın 12'sinden önce Ayşe'ye sorun
 ```
 
 Parça parça ele alalım.
@@ -61,7 +61,7 @@ Parça parça ele alalım.
 
 **Adlar.** Model bir kişi ya da ürün adının yazılışını yalnızca tahmin edebilir. Doğru yazımların listesini yanınızda tutup her birini arayın.
 
-**Konuşmacı.** "Lan'a sorun" sözünü kimin söylediğini gösteren bir şey yok. Aynı model kartı, konuşmacı sınıflandırma ve diarization'ın sağlam biçimde değerlendirilmediğini söyler. Adları kendiniz ve yalnızca emin olduğunuz yerlere ekleyin.
+**Konuşmacı.** "Ayşe'ye sorun" sözünü kimin söylediğini gösteren bir şey yok. Aynı model kartı, konuşmacı sınıflandırma ve diarization'ın sağlam biçimde değerlendirilmediğini söyler. Adları kendiniz ve yalnızca emin olduğunuz yerlere ekleyin.
 
 ## Ücretsiz yolları karşılaştırın
 
@@ -140,7 +140,7 @@ Metnin tamamını ses çalarken bir kez okuyun. Anlayamadığınız yerleri tahm
 
 Paylaşılan bir bilgisayarda, bu sitenin en son ne yaptığınızı göstermek için sonucun ilk 80 karakterini tarayıcınızın yerel depolamasına da kaydettiğini unutmayın. Bu önemliyse site verilerini temizleyin.
 
-Kayıttaki insanları düşünün. Onları kaydetmeden ya da yazıya dökmeden önce izin alın. Metni düzenlemesi için bir sohbet botuna yapıştırmayı düşünüyorsanız [güvenli yapay zeka kullanımı kontrol listesini](@res:safety) ve [yapay zeka gizlilik ayarları rehberini](@guide:ai-privacy-checklist) gözden geçirin. Adları ve sayıları değiştirmemesini isteyin, sonra [doğrulama kontrol listesiyle](@res:hallucination) taslağınızla karşılaştırın. [Gizlilik politikamız](@page:privacy) bu sitenin verileri nasıl işlediğini açıklar.
+Kayıttaki insanları düşünün. Onları kaydetmeden ya da yazıya dökmeden önce izin alın. Metni düzenlemesi için bir sohbet botuna yapıştırmayı düşünüyorsanız [güvenli yapay zeka kullanımı kontrol listesini](@res:safety) ve [yapay zeka gizlilik ayarları rehberini](@guide:ai-privacy-checklist) gözden geçirin. Adları ve sayıları değiştirmemesini isteyin, sonra [doğrulama kontrol listesiyle](@res:hallucination) taslağınızla karşılaştırın. [Gizlilik Politikamız](@page:privacy) bu sitenin verileri nasıl işlediğini açıklar.
 
 ## Derine inin
 

@@ -15,12 +15,12 @@ sources: OpenAI veri denetimleri SSS|https://help.openai.com/en/articles/7730893
 related: safety, hallucination, ai-writing-detectors, context, prompts
 level: Başlangıç
 verified: 2026-12-02
-value: A tested copy-paste Python masking script for Turkish identifiers (e-mail, IBAN, national ID format, mobile phone) before pasting into ChatGPT, plus a data-class decision table and the verified 30-day retention caveats.
+value: ChatGPT'ye yapıştırmadan önce Türkçe kimlik bilgileri (e-posta, IBAN, T.C. kimlik numarası biçimi, cep telefonu) için denenmiş, kopyalayıp çalıştırılabilir bir Python maskeleme betiği; ayrıca veri sınıfı karar tablosu ve doğrulanmış 30 günlük saklama uyarıları.
 format: qa-interview
 opening: number-from-a-source
 ---
 
-**30 gün.** OpenAI'nin yardım sayfalarına göre geçici bir sohbet geçmişinizde hiç görünmese bile güvenlik amacıyla bir kopyası bu süre kadar tutulabiliyor ([Geçici Sohbet SSS](https://help.openai.com/en/articles/8914046-temporary-chat-faq), 2026-12-02'de kontrol edildi). "ChatGPT güvenli mi?" sorusunun tek kelimelik cevabı olmamasının iyi bir örneği bu: kontrol var, işe yarıyor ve yine de dipnotu var.
+**30 gün.** OpenAI'ın yardım sayfalarına göre geçici bir sohbet geçmişinizde hiç görünmese bile güvenlik amacıyla bir kopyası bu süre kadar tutulabiliyor ([Geçici Sohbet SSS](https://help.openai.com/en/articles/8914046-temporary-chat-faq), 2026-12-02'de kontrol edildi). "ChatGPT güvenli mi?" sorusunun tek kelimelik cevabı olmamasının iyi bir örneği bu: kontrol var, işe yarıyor ve yine de dipnotu var.
 
 Aşağıda şüpheci bir iş arkadaşınızın soracağı sorulardan oluşan bir soru-cevap oturumu var. Cevaplar kısa ve doğrudan. Dayanakları sağlayıcının kendi yardım sayfaları; bunlar değişir, bu yüzden bir ayrıntıya güvenmeden önce güncel hâline bakın.
 
@@ -38,7 +38,7 @@ C: Bir araç birinde iyi, ötekinde zayıf olabilir. Yanlış cevap veren özel 
 C: Metniniz, varsa dosya ya da görselle birlikte sağlayıcının sunucularına gider. Model yanıtı, mesajınızdan ve önceki konuşmadan, yani [bağlam penceresinden](@guide:context) üretir. Normal sohbette konuşma hesabınızın geçmişine kaydedilir. Bellek açıksa bilgiler sohbetler arasında taşınabilir.
 
 **S: Verilerim model eğitiminde kullanılıyor mu?**
-C: OpenAI'nin yardım sayfalarına göre kişisel Free, Plus ve Pro hesaplarda "Modeli herkes için geliştir" ayarı varsayılan olarak açık (2026-12-02'de kontrol edildi); Ayarlar altındaki Veri denetimleri'nden kapatmadıkça içerik modelleri geliştirmek için kullanılabilir. Business, Enterprise ve Edu çalışma alanlarının varsayılan olarak eğitimde kullanılmadığı belirtiliyor. Ayrıntılar [Veri denetimleri SSS](https://help.openai.com/en/articles/7730893-data-controls-faq) sayfasında ve [OpenAI gizlilik politikasında](https://openai.com/policies/privacy-policy/).
+C: OpenAI'ın yardım sayfalarına göre kişisel Free, Plus ve Pro hesaplarda "Modeli herkes için geliştir" ayarı varsayılan olarak açık (2026-12-02'de kontrol edildi); Ayarlar altındaki Veri denetimleri'nden kapatmadıkça içerik modelleri geliştirmek için kullanılabilir. Business, Enterprise ve Edu çalışma alanlarının varsayılan olarak eğitimde kullanılmadığı belirtiliyor. Ayrıntılar [Veri denetimleri SSS](https://help.openai.com/en/articles/7730893-data-controls-faq) sayfasında ve [verilerinizin model performansını iyileştirmek için nasıl kullanıldığını anlatan sayfada](https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/).
 
 **S: Eğitimi kapatırsam veriler silinir mi?**
 C: Hayır. Kapatmak yalnızca eğitimde kullanımı durdurur; kayıtlı sohbetleri silmez. Sohbeti silmek onu görünümünüzden kaldırır; güvenlik ya da yasal nedenlerle kopyaların ne kadar tutulabileceğini sağlayıcının sayfaları anlatır.
@@ -47,13 +47,13 @@ C: Hayır. Kapatmak yalnızca eğitimde kullanımı durdurur; kayıtlı sohbetle
 C: Kısmen. Geçmişte görünmez ve model eğitiminde kullanılmaz, ama yukarıdaki 30 günlük güvenlik kopyası yüzünden kasa değildir.
 
 **S: Beklemediğim bir tuzak var mı?**
-C: Beğen ve beğenme düğmeleri. OpenAI'nin yardım sayfalarına göre bir yanıta geri bildirim verirseniz, o geri bildirime bağlı konuşmanın tamamı, genel eğitimi kapatmış olsanız bile modelleri eğitmek için kullanılabilir. Hassas sohbetlerde bunlara basmayın.
+C: Beğen ve beğenme düğmeleri. OpenAI'ın yardım sayfalarına göre bir yanıta geri bildirim verirseniz, o geri bildirime bağlı konuşmanın tamamı, genel eğitimi kapatmış olsanız bile modelleri eğitmek için kullanılabilir. Hassas sohbetlerde bunlara basmayın.
 
 **S: Bellek ne olacak?**
 C: [Bellek SSS](https://help.openai.com/en/articles/8590148-memory-faq) sayfası belleği Ayarlar, Kişiselleştirme, Bellek yolundan görüntüleyip tek tek silebileceğinizi ya da kapatabileceğinizi anlatıyor. Bir anıyı silmek geldiği sohbeti silmez; ikisini ayrı temizlemeniz gerekebilir.
 
 **S: Asla neyi yapıştırmamalıyım?**
-C: Sohbet kutusunu kapalı zarf değil, açık kart gibi düşünün. Parola, tek kullanımlık kod, kurtarma ifadesi ve API anahtarı; kimlik numarası, banka ve kart bilgisi; başkalarının sağlık ya da hukuki bilgileri; kurumunuzun onaylamadığı araçta gizli şirket belgeleri; bir toplantıda sesli okunmasını istemeyeceğiniz her şey. Türkiye'deki çerçeve için [Kişisel Verileri Koruma Kurumu](https://www.kvkk.gov.tr/) sayfalarına bakabilirsiniz; bu yazı hukuki tavsiye değildir. Alışkanlığın tamamı için [güvenli kullanım rehberimize](@guide:safety) göz atın.
+C: Sohbet kutusunu kapalı zarf değil, açık kart gibi düşünün. Parola, tek kullanımlık kod, kurtarma ifadesi ve API anahtarı; kimlik numarası, banka ve kart bilgisi; başkalarının sağlık ya da hukuki bilgileri; kurumunuzun onaylamadığı araçta gizli şirket belgeleri; bir toplantıda sesli okunmasını istemeyeceğiniz her şey. Hassas bir metin için yardım istediğinizde adları, sayıları ve yerleri [MÜŞTERİ] ve [TUTAR] gibi yer tutucularla değiştirin, gerçek ayrıntıları sonra kendiniz geri koyun. Türkiye'deki çerçeve için [Kişisel Verileri Koruma Kurumu](https://www.kvkk.gov.tr/) sayfalarına bakabilirsiniz; bu yazı hukuki tavsiye değildir. Alışkanlığın tamamı için [güvenli kullanım rehberimize](@guide:safety) göz atın.
 
 ## Doğruluk soruları
 
@@ -71,9 +71,9 @@ C: Çoğunu temel hesap hijyeni karşılar: güçlü ve benzersiz parola ile iki
 **S: İstem enjeksiyonu nedir?**
 C: Asistan güvenilmeyen web sayfaları ya da belgeler okuyor ve araçlara erişimi de varsa, gizli metin onu yönlendirmeye çalışabilir. Böyle bir asistana araç erişimi verirken dikkatli olun; bir yanıt sizden tıklamanızı, çalıştırmanızı ya da kurmanızı istiyorsa durun.
 
-## Daha derine: veriyi kontrole eşleyin
+## Derine inin: veriyi kontrole eşleyin
 
-"Güvenli mi?" sorusu, yapıştıracağınız şeyi sınıflandırınca cevaplanabilir hâle gelir. Tablo OpenAI'nin yardım sayfalarını 2026-12-02 itibarıyla yansıtır; planlar ve varsayılanlar değişir, yeniden okuyun.
+"Güvenli mi?" sorusu, yapıştıracağınız şeyi sınıflandırınca cevaplanabilir hâle gelir. Tablo OpenAI'ın yardım sayfalarını 2026-12-02 itibarıyla yansıtır; planlar ve varsayılanlar değişir, yeniden okuyun.
 
 | Veri sınıfı | Örnek | Önerilen davranış |
 | --- | --- | --- |
@@ -109,14 +109,14 @@ print(maskele(input("Metni yapıştırın: ")))
 
 **Pratikten tuzaklar:** özel sohbetlerde geri bildirim düğmelerinin zararsız olduğunu varsaymak, iş konularında belleği açık bırakmak, sayfalarınızı okuyan taklit tarayıcı eklentileri kurmak ve tek paragraf yeterken bütün yazışmayı yapıştırmak.
 
-**Bu öneri ne zaman geçerli değil?** Kurumunuz kendi sözleşmesi ve veri işleme şartlarıyla lisanslı bir asistan sunuyorsa, ne yapıştırabileceğinizi bu bireysel düzeydeki öneriler değil o şartlar belirler. Claude ya da Gemini gibi diğer asistanların varsayılanları farklıdır ve API kullanımı ayrı şartlara tabidir; karşılaştırma için [ChatGPT, Claude ve Gemini karşılaştırmamıza](@guide:compare) bakın.
+**Bu ne zaman geçerli değil?** Kurumunuz kendi sözleşmesi ve veri işleme şartlarıyla lisanslı bir asistan sunuyorsa, ne yapıştırabileceğinizi bu bireysel düzeydeki öneriler değil o şartlar belirler. Claude ya da Gemini gibi diğer asistanların varsayılanları farklıdır ve API kullanımı ayrı şartlara tabidir; karşılaştırma için [ChatGPT, Claude ve Gemini karşılaştırmamıza](@guide:compare) bakın.
 
 ## Son soru: ben ne yapacağım?
 
 **S: Takip edebileceğim bir rutin verin.**
 C: Enter'a basmadan önce şunu çalıştırın. (1) Birinin özel bilgisi var mı? Değiştirin. (2) Sır, anahtar ya da parola mı? Yapıştırmayın. (3) Sohbet hassas mı? Geçici sohbet kullanın ya da önce veri ayarlarına bakın. (4) İş yerinde miyim? Kurumun yapay zeka politikasına uyun. (5) Yanıta göre hareket edecek miyim? Doğrulayın. (6) Yanıt tıklamamı, çalıştırmamı ya da kurmamı istiyor mu? Durup kontrol edin. (7) Özel bir sohbette geri bildirim verdim mi? Belki vermeyin.
 
-Yazdırılabilir bir sürüm için [güvenli yapay zeka kullanımı kontrol listesini](@res:safety) indirin; aileniz, öğrencileriniz ya da sohbet botlarına yeni başlayan ekibinizle paylaşmak kolay.
+Yazdırılabilir bir sürüm için [güvenli yapay zeka kullanımı kontrol listesini](@res:safety) indirin; aileniz, öğrencileriniz ya da sohbet botlarına yeni başlayan ekibinizle paylaşmak kolay. Araç seçmeye hâlâ devam ediyorsanız [en iyi ücretsiz yapay zeka araçları](@guide:best-free-ai-tools) listesi bir başlangıç noktası sunar; [prompt mühendisliği rehberi](@guide:prompt-engineering-guide) ise onlardan fazla bilgi paylaşmadan daha çok verim almanıza yardım eder.
 
 ## Önemli çıkarımlar
 
@@ -134,7 +134,7 @@ Genel sorular için yaygın kullanılıyor; Veri denetimlerinden eğitimi kapata
 
 ### ChatGPT konuşmalarımı saklıyor mu?
 
-Normal sohbetler, geri dönebilmeniz için hesap geçmişinize kaydedilir. Sohbeti silmek onu görünümünüzden kaldırır; bazı verilerin güvenlik ya da yasal nedenlerle ne kadar tutulabileceğini OpenAI'nin yardım sayfaları anlatır. Değişebileceği için güncel metni okuyun.
+Normal sohbetler, geri dönebilmeniz için hesap geçmişinize kaydedilir. Sohbeti silmek onu görünümünüzden kaldırır; bazı verilerin güvenlik ya da yasal nedenlerle ne kadar tutulabileceğini OpenAI'ın yardım sayfaları anlatır. Değişebileceği için güncel metni okuyun.
 
 ### ChatGPT dosyalarımı ve parolalarımı okuyabilir mi?
 

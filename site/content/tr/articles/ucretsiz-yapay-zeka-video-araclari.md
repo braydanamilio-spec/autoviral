@@ -9,7 +9,7 @@ category: workflows
 tags: video|ücretsiz araçlar|içerik üreticileri
 tagkeys: video|free-tools|creators
 flow: Senaryo>Ses>Görseller>Kurgu>Açıklayın ve yayınlayın
-glance: Hedef=60 ila 90 saniyelik anlatım videosu|Maliyet=Sınırlı ücretsiz katmanlar|En büyük tuzak=Kotalar, filigranlar, lisans koşulları
+glance: Hedef=60 ila 90 saniyelik anlatım videosu|Maliyet=Sınırlı ücretsiz planlar|En büyük tuzak=Kotalar, filigranlar, lisans koşulları
 anchors: ücretsiz yapay zeka video araçları|ücretsiz yapay zeka video oluşturucu|yapay zeka video yapma programı|yapay zeka ile ücretsiz video yapma
 sources: YouTube Help: Disclosing use of altered or synthetic content|https://support.google.com/youtube/answer/14328491;;U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content;;Coalition for Content Provenance and Authenticity (C2PA)|https://c2pa.org/
 related: free-workflow, safety, prompts, hallucination
@@ -23,14 +23,14 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Efsane şu: "Ücretsiz yapay zeka video araçları tek bir istemle koca bir anlatım videosu üretebilir." Pratikte ücretsiz planlar kredileri, süreyi, çözünürlüğü ve dışa aktarmayı sınırlar; üretilen klipler de çoğu anlatım videosunun en zayıf parçasıdır. **Ücretsiz yapay zeka video araçları** işe yarar, ama kazandıran hamle birkaç sahnede üretimi, kalanında daha basit bir şeyi kullanmaktır. Bu sayfa 60 ila 90 saniyelik bir anlatım videosu için gerçekten arasında seçim yapacağınız üç görsel kaynağı karşılaştırır, ardından her ölçüt için hüküm verir.
 
-Yarışanlar: **A, üretilen klipler** (ücretsiz katmanda bir metinden videoya aracı), **B, ekran kayıtları ve hareketli slaytlar** (ücretsiz bir editörde ya da slayt uygulamasında yapılır) ve **C, kendi görüntüleriniz ya da lisanslı stok**. Kesin sınırlar üründen ürüne değişir ve sık güncellenir; bu yazı dahil bir blog yazısına güvenmek yerine her aracın güncel fiyat ve koşul sayfasına bakın.
+Yarışanlar: **A, üretilen klipler** (ücretsiz planda bir metinden videoya aracı), **B, ekran kayıtları ve hareketli slaytlar** (ücretsiz bir editörde ya da slayt uygulamasında yapılır) ve **C, kendi görüntüleriniz ya da lisanslı stok**. Kesin sınırlar üründen ürüne değişir ve sık güncellenir; bu yazı dahil bir blog yazısına güvenmek yerine her aracın güncel fiyat ve koşul sayfasına bakın.
 
 ## Ölçüt tablosu
 
 | Ölçüt | A: Üretilen klipler | B: Ekran kaydı / slayt | C: Kendi görüntünüz / stok |
 | --- | --- | --- | --- |
 | Ücretsiz planda maliyet | Kredi ya da günlük kota | Ücretsiz | Ücretsizden düşüğe, stok lisansları değişir |
-| Filigran riski | Ücretsiz katmanlarda yaygın | Yok | Yok |
+| Filigran riski | Ücretsiz planlarda yaygın | Yok | Yok |
 | Gösterilenin doğruluğu | Düşükten ortaya | Yüksek | Yüksek |
 | Ekran yazısının okunurluğu | Çoğu zaman bozuk | Kusursuz | Editörde eklenirse kusursuz |
 | Tekrarlanabilirlik | Aynı istem, farklı klip | Tamamen tekrarlanabilir | Çekildiği gibi sabit |
@@ -40,7 +40,7 @@ Yarışanlar: **A, üretilen klipler** (ücretsiz katmanda bir metinden videoya 
 
 ## Ölçüt ölçüt hüküm
 
-- **Maliyet ve kota:** B kazanır. Ücretsiz katmanlar üretimi denemeniz için tasarlanmıştır, projeyi bitirmeniz için değil.
+- **Maliyet ve kota:** B kazanır. Ücretsiz planlar üretimi denemeniz için tasarlanmıştır, projeyi bitirmeniz için değil.
 - **Doğruluk:** B ve C berabere. Üretilen klipler ince biçimde yanlış şeyler gösterebilir; bir süreci ya da ürünü anlatırken bu önemlidir.
 - **Ekrandaki yazı:** B kazanır. Üreteçler çoğu zaman harfleri bozar; kaynak ne olursa olsun yazıyı editörde ekleyin.
 - **Atmosfer ve kavram çekimleri:** A burada kabul edilebilir, çünkü küçük hatalar kimseyi yanıltmaz.
@@ -53,7 +53,7 @@ Yarışanlar: **A, üretilen klipler** (ücretsiz katmanda bir metinden videoya 
 - **B'yi seçin:** bir şeyin nasıl çalıştığını anlatıyor, yazılım gösteriyor ya da sayı sunuyorsanız.
 - **C'yi seçin:** sahnede gerçek insanlar, eller ya da gerçek bir yer gerekiyorsa. Sessiz bir odada kendinizi telefonla kaydedin; bu, sentetik seslerle ilgili lisans sorularını da önler.
 
-İyi ücretsiz anlatım videolarının çoğu ağırlıklı olarak B, biraz C ve çeşni niyetine A'dır. Genel olarak hâlâ araç seçiyorsanız [en iyi ücretsiz yapay zeka araçları](@guide:best-free-ai-tools) ve [ücretsiz iş akışı rehberi](@guide:free-workflow) ile başlayın. Görseller için ücretsiz yapay zeka görsel üreteçlerine de bakabilirsiniz.
+İyi ücretsiz anlatım videolarının çoğu ağırlıklı olarak B, biraz C ve çeşni niyetine A'dır. Genel olarak hâlâ araç seçiyorsanız [en iyi ücretsiz yapay zeka araçları](@guide:best-free-ai-tools) ve [ücretsiz iş akışı rehberi](@guide:free-workflow) ile başlayın. Görseller için [ücretsiz yapay zeka görsel oluşturucular](@guide:free-ai-image-generators) yazısına bakın.
 
 ## Görsellerin çevresindeki araç zinciri
 
@@ -83,7 +83,7 @@ Hiçbir aracın gerçek sınırları olmayan, varsayımsal sayılarla bir örnek
 
 - Hedef: 60 saniye, altışar saniyelik yaklaşık on sahne.
 - Sahnelerin yalnızca yarısını ürettiğinizi varsayın: beş klip.
-- Ücretsiz katmanın günde 5 üretim verdiğini ve kullanılabilir klip başına yaklaşık 3 deneme gerektiğini varsayın.
+- Ücretsiz planın günde 5 üretim verdiğini ve kullanılabilir klip başına yaklaşık 3 deneme gerektiğini varsayın.
 - Gereken üretim: 5 klip x 3 deneme = 15, yani 3 günlük kota.
 
 Üretilen sahneleri ikiye indirirseniz aynı proje bir güne sığar. Çözüm genellikle daha zekice bir istem değil, daha az üretilmiş sahnedir.
@@ -98,7 +98,7 @@ sahne | saniye | anlatım satırı         | görsel kaynak       | lisans not e
 
 Uygulamadan tuzaklar: müzik otomatik telif iddialarını tetikleyebilir, o yüzden lisansını belgeleyebileceğiniz bir parça kullanın; ses araçları adları ve kısaltmaları yanlış söyler, fonetik yazın ve kaydın tamamını dinleyin; videoya gömülü altyazı sonradan düzenlenemez, ayrı bir altyazı dosyası tutun; araç koşullarını değiştirebilir diye senaryonuzu, proje dosyanızı ve dışa aktarımlarınızı saklayın.
 
-**Ne zaman geçerli DEĞİL.** Tutarlı bir ekran karakteri, gerçekçi insanlar ya da reklam kalitesinde cila gerekiyorsa ücretsiz üretilmiş klipler sizi yorar. Gerçek görüntü çekin ya da koşullarını kontrol ettikten sonra ücretli bir plana bütçe ayırın.
+**Bu ne zaman geçerli değil?** Tutarlı bir ekran karakteri, gerçekçi insanlar ya da reklam kalitesinde cila gerekiyorsa ücretsiz üretilmiş klipler sizi yorar. Gerçek görüntü çekin ya da koşullarını kontrol ettikten sonra ücretli bir plana bütçe ayırın.
 
 ## İlk ücretsiz anlatım videonuzu planlayın
 

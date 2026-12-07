@@ -80,7 +80,7 @@ Her model ya da uygulama her aracı sunmaz. Hız ve bütçe (ücretsiz, abonelik
 
 | Yaprak | Katman | Uygun olduğu işler | Ödünleşim |
 | --- | --- | --- | --- |
-| A | Hızlı ve küçük | Yeniden yazma, etiketleme, kısa özetler, düzenleyeceğiniz taslaklar | İnce akıl yürütmede ya da uzun belgelerde hayal kırıklığı yaratabilir |
+| A | Hızlı ve küçük | Yeniden yazma, etiketleme, kısa özetler, düzenleyeceğiniz taslaklar | İnce akıl yürütmede ya da uzun belgelerde yetersiz kalabilir |
 | B | Dengeli | Günlük yazım, analiz, kodlama yardımı | Makul bir varsayılan; en ucuz ya da en güçlü değil |
 | C | En yetenekli (çoğu zaman genişletilmiş akıl yürütmeli) | Zor problemler, uzun belgeler, pahalıya patlayan hatalar | Daha yavaş ve pahalı |
 
@@ -105,13 +105,13 @@ Bir modelin kendi yanıtlarını notlamasına izin vermek yerine sonuçları ken
 
 ### Belirtilen varsayımlarla maliyet tahmini
 
-API ya da kullandıkça öde planlarında aylık maliyet kabaca istek sayısı x (girdi tokeni x girdi fiyatı + çıktı tokeni x çıktı fiyatı) kadardır. Aşağıdaki fiyatlar **varsayımsal yer tutuculardır**, hiçbir üreticinin gerçek fiyatı değildir. Onları güncel fiyat sayfasındaki rakamlarla değiştirin.
+API ya da kullandıkça öde planlarında aylık maliyet kabaca istek sayısı x (girdi token'ı x girdi fiyatı + çıktı token'ı x çıktı fiyatı) kadardır. Aşağıdaki fiyatlar **varsayımsal yer tutuculardır**, hiçbir üreticinin gerçek fiyatı değildir. Onları güncel fiyat sayfasındaki rakamlarla değiştirin.
 
 | | Katman A (yer tutucu) | Katman B (yer tutucu) |
 | --- | --- | --- |
 | Milyon token başına girdi fiyatı | 1 | 5 |
 | Milyon token başına çıktı fiyatı | 4 | 20 |
-| İş yükü: her biri 2.000 girdi ve 500 çıktı tokenlı 10.000 istek (20M girdi, 5M çıktı) | ayda 20 + 20 = 40 | ayda 100 + 100 = 200 |
+| İş yükü: her biri 2.000 girdi ve 500 çıktı token'lık 10.000 istek (20M girdi, 5M çıktı) | ayda 20 + 20 = 40 | ayda 100 + 100 = 200 |
 
 Fark ayda 160'tır. Yalnızca daha iyi sonuçlar bundan fazlasına değiyorsa yukarı çıkın. Aynı uzun talimatlar her istekte tekrarlanıyorsa [prompt caching](@guide:caching) bu hesabı değiştirebilir.
 
@@ -133,7 +133,7 @@ Her satırda aynı istemi kullanın. Geçmesi şart kuralın herhangi bir ihlali
 - **Emekliliği göz ardı etmek:** üreticiler eski sürümleri yayımlanmış takvimlerle emekliye ayırır ([Anthropic'in kullanımdan kaldırma sayfasına](https://platform.claude.com/docs/en/about-claude/model-deprecations) bakın); otomasyonlarda bir sürümü sabitleyin ve takvime kontrol koyun.
 - **Veri politikasını en sona bırakmak:** S1'in ağacın tepesinde durmasının nedeni budur.
 
-### Bunun GEÇERLİ OLMADIĞI durumlar
+### Bu ne zaman geçerli değil?
 
 Asistan uygulamanız modeli sizin yerinize seçiyorsa ya da işvereniniz birini zorunlu kılıyorsa katman seçemezsiniz; yararlı kısım testtir: neyi kötü yaptığını öğrenin ve isteminizde telafi edin. Bu yazıdaki fiyatlar bilerek gerçek rakamlar değildir; üreticilerin sayfalarını her zaman kontrol edin.
 
@@ -141,7 +141,7 @@ Asistan uygulamanız modeli sizin yerinize seçiyorsa ya da işvereniniz birini 
 
 Kendi testleriniz için bir yapı ister misiniz? Görevinizi, kısıtlarınızı, puanlarınızı ve nihai seçiminizi tek yerde kaydetmek için ücretsiz [karşılaştırma kaynağını](@res:free-workflow) kullanın.
 
-## Önemli noktalar
+## Önemli çıkarımlar
 
 - Sıralama tablosu ya da marka ile değil, görev ve kısıtlarla başlayın.
 - Önce veri hassasiyetini, sonra hata maliyetini, uzunluğu, hacmi ve araçları netleştirin.

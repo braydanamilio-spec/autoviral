@@ -23,7 +23,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Sınavlarınız yaklaşıyor, neredeyse hiç açmadığınız ders slaytlarıyla dolu bir bilgisayarınız var ve ücretsiz bir yapay zeka asistanı bir sekme ötede. Bunu ders çalışmak için kullanmak hakkında duyduğunuz her şey ya "bu kopya" ya da "işi senin yerine yapıyor" şeklinde. İkisi de efsane.
 
-Aşağıda **öğrenciler için yapay zeka araçları** hakkında altı yaygın inanış, her birinin gerçekte doğru olan yanı ve gösterebildiğimiz dayanak yer alıyor. Elimizde bir araştırma ya da resmi kaynak olmayan yerde bunu söylüyor ve görüşün kendi akıl yürütmemiz olduğunu belirtiyoruz.
+Aşağıda **öğrenciler için yapay zeka araçları** hakkında altı yaygın inanış, her birinin gerçekte doğru olan yanı ve gösterebildiğimiz dayanak yer alıyor. Elimizde bir araştırma ya da resmi kaynak olmayan yerde bunu açıkça söylüyor ve görüşün kendi akıl yürütmemiz olduğunu belirtiyoruz.
 
 ## Önce, her şeyin üstündeki kural
 
@@ -61,7 +61,7 @@ Kaynağa dayanmak daha hızlı kontrol etmenizi sağlar; bir cevabı kendiliğin
 
 ### Efsane 5: Ücretsiz planlar sınırsızdır, tek araç yeter
 
-**Doğrusu:** ücretsiz planlarda mesaj, yükleme ve gelişmiş özellik sınırları vardır ve bu sınırlar değişir. Oturumlarınızı yayın ve yedek bir araç bulundurun.
+**Doğrusu:** ücretsiz planlarda mesaj, yükleme ve gelişmiş özellik sınırları vardır ve bu sınırlar değişir. Oturumlarınızı güne yayın ve yedek bir araç bulundurun.
 
 **Dayanak:** Anthropic'in [fiyatlandırma sayfası](https://claude.com/pricing), ücretsiz kullanımın sınırlı olduğunu ve modele, sohbetlerin uzunluğuna ve dosya boyutuna bağlı olduğunu söylüyor. Ücretsiz araç setini nasıl seçip yedekleyeceğiniz için [en iyi ücretsiz yapay zeka araçları](@guide:best-free-ai-tools) karşılaştırmasına bakın.
 
@@ -127,11 +127,11 @@ Beyan satırı (gerekiyorsa): "<araç> aracını <amaç> için kullandım; tüm 
 
 Modelin uydurduğu alıştırma soruları sınavınızın tarzına uymayabilir; bu yüzden çıkmış soruları ve öğretmeninizin materyallerini tercih edin. Yaygın bir haftalık pratik kural, zamanın çoğunu hatırlama ve alıştırmaya, azını yapay zeka çıktısı okumaya ayırmaktır; bu oran bir araştırma sonucu değil, bizim önerimizdir.
 
-**Bu tavsiyenin geçerli OLMADIĞI durumlar.** Dersiniz yapay zekayı tamamen yasaklıyorsa sarı satırların hiçbiri sizin için geçerli değildir. Bir hizmetin yaş sınırının altındaysanız önce okulunuza ya da velinize sorun ve asla başkalarının verilerini yüklemeyin.
+**Bu ne zaman geçerli değil?** Dersiniz yapay zekayı tamamen yasaklıyorsa sarı satırların hiçbiri sizin için geçerli değildir. Bir hizmetin yaş sınırının altındaysanız önce okulunuza ya da velinize sorun ve asla başkalarının verilerini yüklemeyin.
 
 Çizgiyi aşmadan yapay zeka kullanmaya hazır mısınız? Bir sonraki çalışma oturumundan önce [yapay zeka güvenlik kontrol listesini](@res:safety) okuyun ve ders programınızın yanına asın.
 
-## Öne çıkanlar
+## Önemli çıkarımlar
 
 - Ders işlerinde herhangi bir araç kullanmadan önce okulunuzun yapay zeka politikasını kontrol edin.
 - Yapay zekayı açıklama, sınama, düzenleme ve tekrar için kullanın; hatırlamayı ve yazmayı kendiniz yapın.
@@ -155,7 +155,7 @@ Evet, bir çalışma arkadaşı olarak: konuları açıklayabilir, program çık
 
 ### Ücretsiz yapay zeka araçları bir öğrenciye yeter mi?
 
-Çoğu çalışma işi için ücretsiz planlar yeterli olabilir; mesaj, dosya ya da gelişmiş özellik sınırları vardır. Sınıra takılırsanız oturumları yayın ya da yedek araç bulundurun. Güncel sınırlar için her sağlayıcının fiyatlandırma sayfasına bakın.
+Çoğu çalışma işi için ücretsiz planlar yeterli olabilir; mesaj, dosya ya da gelişmiş özellik sınırları vardır. Sınıra takılırsanız oturumları güne yayın ya da yedek bir araç bulundurun. Güncel sınırlar için her sağlayıcının fiyatlandırma sayfasına bakın.
 
 ### Yapay zekanın verdiği cevaplara güvenebilir miyim?
 

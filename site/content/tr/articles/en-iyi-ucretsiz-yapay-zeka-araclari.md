@@ -8,21 +8,21 @@ order: 101
 category: workflows
 tags: ücretsiz araçlar|serbest çalışanlar|iş akışı
 tagkeys: free-tools|freelancers|workflow
-flow: İşi tanımla>Aracı seç>Taslağı üret>Kendin doğrula>Teslim et
-glance: Odak=Araç değil iş akışı|Maliyet=Ücretsiz katmanlar, değişebilir|Kural=Gizli veri yapıştırma
+flow: İşi tanımlayın>Aracı seçin>Küçük bir test yapın>Çıktıyı doğrulayın>Rutini kaydedin
+glance: Odak=Araç değil iş akışı|Maliyet=Ücretsiz planlar, değişebilir|Kural=Gizli veri yapıştırmayın
 anchors: en iyi ücretsiz yapay zeka araçları|ücretsiz yapay zeka araçları|ücretsiz yapay zeka|ücretsiz yapay zeka asistanı|bütçesiz yapay zeka
 sources: ChatGPT fiyatlandırma ve plan sayfası|https://chatgpt.com/pricing;;Claude fiyatlandırma sayfası|https://claude.com/pricing;;Gemini abonelikleri|https://gemini.google/subscriptions/;;OpenAI veri denetimleri SSS|https://help.openai.com/en/articles/7730893-data-controls-faq
 related: compare, safety, ai-learning-roadmap, prompts, tokens
 level: Başlangıç
 verified: 2026-12-02
-value: A decision table plus a copy-paste quota log for running a week of work on free tiers, with honest limits on when free tiers stop being the right base.
+value: Ücretsiz planlarla bir haftalık işi yürütmek için karar tablosu ve kopyalayıp kullanabileceğiniz bir kota günlüğü; ücretsiz planların ne zaman doğru temel olmaktan çıktığına dair açık sınırlarla.
 format: head-to-head
 opening: mistake
 ---
 
 Ücretsiz yapay zeka araçlarında en sık yapılan hata şudur: bir öğleden sonra altı araca üye olmak, her birinde tek bir kolay istem denemek ve "en akıllı hissettireni" tutmak. İki hafta sonra bir mesaj sınırı dolar ya da bir özellik ücretli plana taşınır, elinizde de başka araca geçmenizi sağlayacak tek satır not olmaz. Doğru soru "hangi araç kazanır?" değil, "plan değişse bile ayakta kalan küçük ücretsiz araç seti hangisi?" sorusudur.
 
-Bu karşılaştırma tek tek markaları değil, üç ücretsiz araç setini karşılaştırıyor; çünkü markalar ve limitler sık değişiyor. Bu sayfa için hiçbir ürünü ölçmedik. Aşağıdaki hükümler, üretici belgelerinden ve her setin nasıl kurulduğundan çıkan akıl yürütmedir; kaynaklar bağlantılı.
+Bu karşılaştırma tek tek markaları değil, üç ücretsiz araç setini karşılaştırıyor; çünkü markalar ve sınırlar sık değişiyor. Bu sayfa için hiçbir ürünü ölçmedik. Aşağıdaki hükümler, üretici belgelerinden ve her setin nasıl kurulduğundan çıkan akıl yürütmedir; kaynaklar bağlantılı.
 
 ## Karşılaştırmadan önce: "ücretsiz" ne demek?
 
@@ -30,9 +30,9 @@ Bu karşılaştırma tek tek markaları değil, üç ücretsiz araç setini kar�
 
 | Biçim | Örnek | Nasıl bozulur |
 | --- | --- | --- |
-| Ücretli ürünün ücretsiz katmanı | Mesaj ve yükleme sınırı olan sohbet asistanı | Sınırlar sıkılaşır, özellik ücretli plana geçer |
+| Ücretli ürünün ücretsiz planı | Mesaj ve yükleme sınırı olan sohbet asistanı | Sınırlar sıkılaşır, özellik ücretli plana geçer |
 | Ücretsiz ama kendi sunucunuzda | n8n topluluk sürümü | Bakımı size aittir, lisans bazı ticari kullanımları kısıtlar |
-| Deneme süresi | Kısa süre tam özellik | Süre bitince ödeme duvarı çıkar; günlük alışkanlık için riskli |
+| Deneme süresi | Kısa süre tam özellik | Süre bitince ödeme duvarı çıkar; günlük alışkanlık olarak riskli |
 | Veriyle ödenen ücretsizlik | Gevşek veri şartlı araçlar | Girdileriniz beklemediğiniz biçimde kullanılabilir |
 
 Anthropic'in [fiyatlandırma sayfası](https://claude.com/pricing) ücretsiz kullanımın sınırlı olduğunu ve sınıra ne kadar çabuk ulaşacağınızın modele, sohbet uzunluğuna ve dosya boyutuna bağlı olduğunu söylüyor. Her ücretsiz planı "gelecek ay değişebilir" diye düşünün. Veri tarafı için [güvenli yapay zeka kullanımı rehberimize](@guide:safety) bakın.
@@ -40,8 +40,8 @@ Anthropic'in [fiyatlandırma sayfası](https://claude.com/pricing) ücretsiz kul
 ## Üç aday
 
 - **Set A: tek bir genel sohbet asistanı.** Araştırma, taslak, yeniden yazım ve açıklama tek yerde.
-- **Set B: asistan artı kaynağa dayalı not defteri.** İkinci araç yalnızca yüklediğiniz dosyalardan yanıt verir. Google'ın NotebookLM [yardım sayfası](https://support.google.com/notebooklm/answer/16164461) PDF, web sitesi, YouTube videosu, ses dosyası, Google Docs ve Slides gibi kaynakların eklenebildiğini ve yanıtlarda satır içi atıf bulunduğunu anlatıyor. Google, NotebookLM adını Temmuz 2026'da Gemini Notebook olarak değiştirdi; yardım sayfalarında iki ad da geçebilir.
-- **Set C: A ve B artı kendi sunucunuzda çalışan bir iş akışı aracı.** Zamanlanmış, tekrar eden işler için.
+- **Set B: asistan artı kaynağa dayalı not defteri.** İkinci araç yalnızca yüklediğiniz dosyalardan yanıt verir. Google'ın NotebookLM [yardım sayfası](https://support.google.com/notebooklm/answer/16164461) PDF, web sitesi, YouTube videosu, ses dosyası, Google Docs ve Slides gibi kaynakların eklenebildiğini ve yanıtlarda satır içi atıf bulunduğunu anlatıyor. Google, NotebookLM adını Temmuz 2026'da Gemini Notebook olarak değiştirdi; yardım sayfalarında iki ad da geçebilir. [NotebookLM rehberimize](@guide:notebooklm-guide) bakın.
+- **Set C: A ve B artı kendi sunucunuzda çalışan bir iş akışı aracı.** Zamanlanmış, tekrar eden işler için. [Yeni başlayanlar için n8n eğitimi](@guide:n8n-tutorial-beginners), tetikleyici ve eylemden oluşan bir iş akışının nasıl kurulduğunu gösterir.
 
 ## Ölçüt tablosu
 
@@ -51,7 +51,7 @@ Puanlar ölçüm değil, her setin çalışma biçiminden çıkardığımız nit
 | --- | --- | --- | --- |
 | Kurulum süresi | Düşük | Orta | Yüksek |
 | Kendi belgelerinizle çalışma | Zayıf (yalnızca yapıştırma) | Güçlü | Güçlü |
-| İş ortasında limite takılma riski | Yüksek | Orta | Orta |
+| İş ortasında sınıra takılma riski | Yüksek | Orta | Orta |
 | Plan değişince değiştirmesi kolay mı | En kolay | Kolay | En zor |
 | Veri maruziyeti | Yapıştırdığınız her şey | Yüklediğiniz her şey | Akıştan geçen her şey, artı kimlik bilgileri |
 | Lisans veya bakım yükü | Yok | Yok | Sunucu, güncelleme, lisans şartları |
@@ -62,7 +62,7 @@ Puanlar ölçüm değil, her setin çalışma biçiminden çıkardığımız nit
 
 **Kendi belgeleriniz: B kazanır.** Sohbet asistanı yapıştırdığınız metne göre yanıt verir ve uzun yapıştırmalar kotayı hızla yer. Kaynağa dayalı not defteri yüklenen dosyalar etrafında kurulur ve her iddianın nereden geldiğini gösterir; kontrol hızlanır. Yine de kontrol şart: atıf yapılsa bile yanıt yanlış olabilir. Nedenini [halüsinasyon rehberinde](@guide:hallucination) anlattık.
 
-**Limit riski: net kazanan yok.** 2026-12-02 itibarıyla ChatGPT'nin [fiyat sayfası](https://chatgpt.com/pricing) ücretsiz kullanıcılar için kötüye kullanım korumalarına bağlı sınırsız metin sohbeti, buna karşılık yükleme, görsel oluşturma, ses ve derin araştırmada sınır listeliyor; Claude'un sayfası ise rakam vermiyor. İkisini de anlık görüntü sayın. İşi iki araca bölmek (B) riski dağıtır ama ortadan kaldırmaz. Limitlerin arkasındaki birimi [token rehberinde](@guide:tokens) açıkladık.
+**Sınır riski: net kazanan yok.** 2026-12-02 itibarıyla ChatGPT'nin [fiyat sayfası](https://chatgpt.com/pricing) ücretsiz kullanıcılar için kötüye kullanım korumalarına bağlı sınırsız metin sohbeti, buna karşılık yükleme, görsel oluşturma, ses ve derin araştırmada sınır listeliyor; Claude'un sayfası ise rakam vermiyor. İkisini de anlık görüntü sayın. İşi iki araca bölmek (B) riski dağıtır ama ortadan kaldırmaz. Sınırların arkasındaki birimi [token rehberinde](@guide:tokens) açıkladık.
 
 **Değiştirilebilirlik: A kazanır, C kaybeder.** Bir istem dosyasında yaşayan rutin dakikalar içinde başka asistana taşınır. Kimlik bilgisi, zamanlama ve hata yönetimi olan bir iş akışını yeniden kurmak bir öğleden sonra ya da daha fazlasını alır.
 
@@ -78,13 +78,13 @@ Puanlar ölçüm değil, her setin çalışma biçiminden çıkardığımız nit
 
 **C'yi seçin:** bir iş net kurallarla zamanlanmış biçimde tekrar ediyorsa ve bir aracın bakımını üstlenmeye razıysanız. Bir limit ücretli saatlerinize mal olmaya başladıysa, tek bir planı ödeyip geri kalanı ücretsiz tutmak açıkça mantıklı olan tek durumdur.
 
-Asistanlar arasında nasıl seçeceksiniz? Lansman gürültüsüne güvenmeyin; aşağıdaki 20 dakikalık testi yapın. Büyük asistanların genel görünümü için [ChatGPT, Claude ve Gemini karşılaştırmasına](@guide:compare) bakabilirsiniz.
+A setinin içinde asistanlar arasında nasıl seçeceksiniz? Lansman gürültüsüne güvenmeyin; aşağıdaki 20 dakikalık testi yapın. Büyük asistanların genel görünümü için [ChatGPT, Claude ve Gemini karşılaştırmasına](@guide:compare), yazdırılabilir bir plan için [ücretsiz yapay zeka araçları iş akışımıza](@guide:free-workflow) bakabilirsiniz.
 
-## Daha derine: değişime dayanan ücretsiz set
+## Derine inin: değişime dayanan ücretsiz set
 
 ### 20 dakikalık test
 
-Gerçekten yaptığınız tek bir iş seçin; örneğin "bu raporu beş madde ve üç soruya özetle". Aynı cümlelerle iki üç araçta çalıştırın. Doğruluğu, kullanışlılığı ve ne kadar düzenleme gerektirdiğini puanlayın, takıldığınız limiti yazın ve en çok düzenleme süresi kazandıranı tutun. Kazanan istemi kaydedin; araçtan bağımsız, sade bir dille yazmak için [istem yazma rehberine](@guide:prompts) bakın.
+Gerçekten yaptığınız tek bir iş seçin; örneğin "bu raporu beş madde ve üç soruya özetle". Aynı cümlelerle iki üç araçta çalıştırın. Doğruluğu, kullanışlılığı ve ne kadar düzenleme gerektirdiğini puanlayın, takıldığınız limiti yazın ve en çok düzenleme süresi kazandıranı tutun. Kazanan istemi kaydedin; araçtan bağımsız, sade bir dille yazmak için [istem yazma rehberine](@guide:prompts) ve [prompt mühendisliği rehberine](@guide:prompt-engineering-guide) bakın.
 
 ### Her iş için bir araç kartı
 
@@ -109,15 +109,15 @@ son_kontrol: 2026-12-02
 - **Geri alamadığınız veri.** Yalnızca ücretsiz bir aracın içinde duran notlar plan değişince kaybolur. Doğrulanmış sonuçları ayda bir dışa aktarın.
 - **Doğrulanmamış çıktı.** Rakam, isim ve alıntıyı kontrol edin; uzun belgelerde modelin görebildiği metin sınırlıdır, bkz. [bağlam penceresi rehberi](@guide:context).
 
-**Bu öneri ne zaman geçerli değil?** İşvereniniz ya da okulunuz lisanslı bir araç sunuyorsa onu kullanın; veri şartları genellikle her ücretsiz katmandan güçlüdür. Düzenlemeye tabi veya gizli veri işliyorsanız, çıktı ne kadar iyi görünürse görünsün ücretsiz bireysel planlar doğru yer değildir.
+**Bu ne zaman geçerli değil?** İşvereniniz ya da okulunuz lisanslı bir araç sunuyorsa onu kullanın; veri şartları genellikle her ücretsiz plandan güçlüdür. Düzenlemeye tabi veya gizli veri işliyorsanız, çıktı ne kadar iyi görünürse görünsün ücretsiz bireysel planlar doğru yer değildir. Toplantı kayıtları da onay gerektirir; bunu [yapay zeka toplantı notları](@guide:ai-meeting-notes) yazısında anlattık.
 
-Kendi setinizi kurmaya hazırsanız [ücretsiz yapay zeka iş akışı kontrol listesini](@res:free-workflow) indirip her iş için bir araç kartı doldurun. Rehber sürümü için [ücretsiz iş akışı rehberine](@guide:free-workflow) de göz atabilirsiniz.
+Kendi setinizi kurmaya hazırsanız [ücretsiz yapay zeka iş akışı kontrol listesini](@res:free-workflow) indirip her iş için bir araç kartı doldurun.
 
 ## Önemli çıkarımlar
 
 - Tek tek markaları değil araç setlerini karşılaştırın: tek asistan, asistan artı not defteri ya da ikisi artı otomasyon.
 - Haftalık işinize uyan seti seçin; yeni aracı yalnızca kopyala-yapıştır veya tekrar darboğaz olunca ekleyin.
-- Ücretsiz limitler değişir: her sağlayıcının fiyat sayfasına bakın ve yedek araç tutun.
+- Ücretsiz sınırlar değişir: her sağlayıcının fiyat sayfasına bakın ve yedek araç tutun.
 - İstemlerinizi ve araç kartlarını bir not dosyasında saklayın; geçiş dakikalara insin.
 - İncelemediğiniz bir araca gizli veri yapıştırmayın.
 

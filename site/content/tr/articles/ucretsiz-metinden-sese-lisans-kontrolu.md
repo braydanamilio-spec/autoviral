@@ -31,7 +31,7 @@ Hangi **ücretsiz metinden sese** seçeneğini kullanmalısınız? Bu tek bir so
 Soruları sırayla yanıtlayın ve ilk uyanda durun.
 
 1. **Yalnızca kendi metnimi dinlemek istiyorum**; düzelti, çalışma ya da erişilebilirlik için. Cihazınızın sesli okuma özelliğini veya tarayıcınızın seslerini kullanın. Dosyaya ihtiyacınız yok.
-2. **Özel bir proje için dosyaya ihtiyacım var.** Bilgisayarınızda çalışan bir motor ya da bir bulut ücretsiz katmanı işinizi görebilir. Planlar değişebildiği için koşulları yine de kontrol edin.
+2. **Özel bir proje için dosyaya ihtiyacım var.** Bilgisayarınızda çalışan bir motor ya da bir bulut hizmetinin ücretsiz planı işinizi görebilir. Planlar değişebildiği için koşulları yine de kontrol edin.
 3. **Yayımlayacağım, para işin içinde değil.** Paylaşıma izin verilip verilmediğini ve sağlayıcıya atıf yapmanız gerekip gerekmediğini kontrol edin.
 4. **İş için ya da para kazandıran içerikte yayımlayacağım.** Ticari kullanıma açıkça izin veren koşullara ihtiyacınız var. O cümleyi bulamıyorsanız var saymayın.
 5. **Belirli, gerçek bir kişi gibi ses çıkarsın istiyorum.** Durun. Bu o kişinin iznini gerektirir ve taklit sesler dolandırıcılıkta da kullanılır. Bkz. [yapay zeka ses klonlama dolandırıcılığı nasıl işler](@guide:voice-clone-scams).
@@ -43,7 +43,7 @@ Soruları sırayla yanıtlayın ve ilk uyanda durun.
 | İşletim sistemi sesi | Sisteme bağlı | Sisteme ve sese bağlı | Sistemin lisans sözleşmesi |
 | Tarayıcı konuşma özelliği | Web API ile hayır | Sese bağlı | Tarayıcı ve sistem koşulları |
 | Bilgisayarınızda Piper | Evet, WAV dosyası | Hayır, kurulup indirildikten sonra | Motor lisansı ve her sesin model kartı |
-| Bulut hizmeti ücretsiz katmanı | Genellikle | Evet | Hizmetin koşulları ve plan kuralları |
+| Bulut hizmetinin ücretsiz planı | Genellikle | Evet | Hizmetin koşulları ve plan kuralları |
 
 ### İşletim sistemi sesleri
 
@@ -124,7 +124,7 @@ Dosyanın tamamını baştan sona bir kez dinleyin. Yalnızca açılışı kontr
 
 Sentetik bir ses insan sesi sanılabilir. Dinleyiciler yanılabilecekse anlatımın bilgisayarla üretildiğini söyleyin. Platformların kendi açıklama kuralları olabilir; yüklediğiniz yerde güncel olanları okuyun. İçerik üreticileri ilgili alışkanlıkları [YouTube üreticileri için yapay zeka](@guide:ai-for-youtube-creators) yazısında bulabilir. Ters yön, yani sesten yazıya, [bir kaydı ücretsiz yazıya dökme](@guide:transcribe-audio) yazısında anlatılıyor.
 
-## Derine inelim
+## Derine inin
 
 **Üç katmanın her biri koşul taşıyabilir.** Modeli çalıştıran yazılım, ses modelinin kendisi ve onu barındıran hizmet ayrı şeylerdir. Piper'da bunu doğrudan görebilirsiniz: depoda bir lisans, her ses için ayrı bilgi.
 
@@ -142,7 +142,7 @@ Yalnızca o sesin ve planın koşulları ticari kullanıma izin veriyorsa. Eleve
 
 ### Yazıyı ücretsiz olarak ses dosyasına nasıl çeviririm?
 
-Piper kendi bilgisayarınızda WAV dosyaları yazar. Bazı bulut hizmetleri ücretsiz katmanda ses indirmenize izin verir. MDN'in belgelediği tarayıcı konuşma arayüzü konuşmayı çalar ama dosya vermez.
+Piper kendi bilgisayarınızda WAV dosyaları yazar. Bazı bulut hizmetleri ücretsiz planda ses indirmenize izin verir. MDN'in belgelediği tarayıcı konuşma arayüzü konuşmayı çalar ama dosya vermez.
 
 ### Atıf yapmak ticari kullanıma izin verir mi?
 

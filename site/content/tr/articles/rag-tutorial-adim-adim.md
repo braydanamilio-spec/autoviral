@@ -174,11 +174,11 @@ Hibrit arama veya yeniden sıralamayı ancak temel sürüm çalıştıktan ve fa
 
 **Güvenlik.** Getirilen metni güvenilmez sayın: bir belge modele yönelik talimatlar içerebilir (prompt injection). Erişim denetimini getirme anında uygulayın ki insanlar yalnızca okuyabilecekleri parçaları alsın. Her yanıt için hangi parçaların kullanıldığını kaydedin.
 
-**Hesap olarak maliyet.** Gömme maliyeti kabaca (tüm parçalardaki toplam token sayısı) x (sağlayıcının token başına fiyatı) kadardır; bir kez ve değişiklik olduğunda yeniden gömme için. Token'ları bir tokenizer ile sayın (bkz. [tokenlar](@guide:tokens)) ve güncel fiyatı kontrol edin. Yanıtlama maliyeti soru başına k x parça boyutu ile büyür ve parçalar [bağlam penceresini](@guide:context) kaplar.
+**Hesap olarak maliyet.** Gömme maliyeti kabaca (tüm parçalardaki toplam token sayısı) x (sağlayıcının token başına fiyatı) kadardır; bir kez ve değişiklik olduğunda yeniden gömme için. Token'ları bir tokenizer ile sayın (bkz. [token'lar](@guide:tokens)) ve güncel fiyatı kontrol edin. Yanıtlama maliyeti soru başına k x parça boyutu ile büyür ve parçalar [bağlam penceresini](@guide:context) kaplar.
 
 **Canlı veri.** Asistanın sabit bir klasör yerine araçlardan veri çekmesini istiyorsanız [MCP sunucusu eğitimimize](@guide:mcp-server-tutorial) bakın. RAG halüsinasyonları azaltır ama ortadan kaldırmaz; bkz. [yapay zeka halüsinasyonları](@guide:hallucination).
 
-**Bunun geçerli OLMADIĞI durumlar.** El kitabınızın tamamı modelin bağlam penceresine rahatça sığıyor ve nadiren değişiyorsa, yapıştırmak bir boru hattı kurmaktan daha iyi olabilir. Toplamlar gibi kesin ve yapılandırılmış yanıtlar gerekiyorsa veritabanı sorgusu daha iyi araçtır. Dosyaları kaynağa dayalı bir asistana yüklemek gibi kodsuz bir yol kişisel denemeler için yeterlidir ama parçalama ve getirme üzerinde daha az denetim verir; maliyetler ve sınırlar değişir, bu yüzden fiyatlandırmayı kontrol edin ve [en iyi ücretsiz yapay zeka araçlarımıza](@guide:best-free-ai-tools) bakın.
+**Bu ne zaman geçerli değil?** El kitabınızın tamamı modelin bağlam penceresine rahatça sığıyor ve nadiren değişiyorsa, yapıştırmak bir boru hattı kurmaktan daha iyi olabilir. Toplamlar gibi kesin ve yapılandırılmış yanıtlar gerekiyorsa veritabanı sorgusu daha iyi araçtır. Dosyaları kaynağa dayalı bir asistana yüklemek gibi kodsuz bir yol kişisel denemeler için yeterlidir ama parçalama ve getirme üzerinde daha az denetim verir; maliyetler ve sınırlar değişir, bu yüzden fiyatlandırmayı kontrol edin ve [en iyi ücretsiz yapay zeka araçlarımıza](@guide:best-free-ai-tools) bakın.
 
 ## Bir kontrol listesiyle başlayın
 

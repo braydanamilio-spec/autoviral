@@ -10,7 +10,7 @@ tags: özetleme|PDF|doğruluk kontrolü
 tagkeys: summarizing|pdf|fact-checking
 flow: Dosyayı hazırlayın>Yapı isteyin>Alıntı şartı koyun>Rastgele kontrol edin>Notu yazın
 glance: En uygun=Uzun raporlar ve makaleler|Temel kural=Alıntılat ve doğrula|Dikkat=Eksik ya da uydurulmuş ayrıntılar
-anchors: yapay zeka ile PDF özetleme|AI ile PDF özetleme|yapay zeka belge özeti|uzun raporu yapay zeka ile özetleme
+anchors: yapay zeka ile PDF özetleme|yapay zeka ile PDF özetleme|yapay zeka belge özeti|uzun raporu yapay zeka ile özetleme
 sources: File upload limits in Gemini Apps|https://support.google.com/gemini/answer/14903178;;Learn about Gemini Notebook (formerly NotebookLM)|https://support.google.com/notebooklm/answer/16164461;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745
 related: context, hallucination, ai-email-writer, notebooklm-guide, ai-for-research-papers
 level: Başlangıç
@@ -41,13 +41,13 @@ Aynı PDF üzerinde iki koşulu karşılaştırıyorsunuz: düz bir "bunu özetl
 
 ## Adımlar
 
-**A çalıştırması (kontrol).** PDF'i yükleyin ve şunu gönderin: "Bu belgeyi özetle."
+**A çalıştırması (kontrol).** PDF'yi yükleyin ve şunu gönderin: "Bu belgeyi özetle."
 
 **B çalıştırması (uygulama).** Yeni bir sohbette şunu gönderin:
 
 > Ekteki raporu yoğun bir yönetici için özetle. Bana şunları ver: (1) iki cümleyle ana sonuç, (2) her biri sayfa numarası ve 15 kelimenin altında kelimesi kelimesine bir alıntı içeren beş temel bulgu, (3) yazarların belirttiği sınırlılıklar ya da çekinceler, (4) raporun önerdiği kararlar ya da eylemler. Belgede olmayan bir şey varsa "belirtilmemiş" yaz. Dışarıdan bilgi ekleme.
 
-Her parçanın nedeni: okur kitlesi ve uzunluk özeti odaklı tutar, sayfa numaraları ve alıntılar her iddiayı aranabilir yapar, çekince satırı rahatsız edici ayrıntıları atma alışkanlığına karşı çıkar, "belirtilmemiş" de modele uydurmak yerine güvenli bir seçenek verir. Bu tür istemler kurma üzerine daha fazlası için [daha iyi istem yazma](@guide:prompts) rehberimize ve prompt engineering rehberine bakın.
+Her parçanın nedeni: okur kitlesi ve uzunluk özeti odaklı tutar, sayfa numaraları ve alıntılar her iddiayı aranabilir yapar, çekince satırı rahatsız edici ayrıntıları atma alışkanlığına karşı çıkar, "belirtilmemiş" de modele uydurmak yerine güvenli bir seçenek verir. Bu tür istemleri kurma hakkında daha fazlası için [daha iyi istem yazma](@guide:prompts) rehberimize ve [prompt mühendisliği rehberine](@guide:prompt-engineering-guide) bakın.
 
 **İki çıktıyı da denetleyin.** B çalıştırmasındaki alıntıları, her satırda bir tane olacak şekilde bir metin dosyasına kopyalayın ve aşağıdaki betikle kontrol edin. Sonra iki çalıştırma için de on dakikalık denetimi yapın:
 
@@ -89,7 +89,7 @@ for q in open(sys.argv[2], encoding="utf-8"):
 - **FOUND, ama alıntı iddiayı desteklemiyor:** özet çarpıtmış. Hata sayın.
 - **İddia edilenden farklı bir sayfada FOUND:** özensiz atıf. Sayfa numarasını düzeltin.
 - **NOT FOUND:** başka sözlerle anlatım ya da uydurma. Elle kontrol edin ve edene kadar iddiayı çıkarın.
-- **Taranmış dosyada her şey NOT FOUND:** PDF'in metin katmanı yoktur ve betik yardımcı olamaz.
+- **Taranmış dosyada her şey NOT FOUND:** PDF'nin metin katmanı yoktur ve betik yardımcı olamaz.
 
 Kaynağa dayalı bir araç izlemeyi kolaylaştırabilir. Google'ın eski adı NotebookLM olan Gemini Notebook aracı, [yardım sayfasının](https://support.google.com/notebooklm/answer/16164461) anlattığı gibi PDF yükleyip satır içi atıflarla sohbet etmenizi sağlar; [NotebookLM rehberimiz](@guide:notebooklm-guide) nasıl kullanılacağını gösterir. O zaman bile atıf yapılan pasajı açın; atıf bir işaretçidir, garanti değil.
 
@@ -108,13 +108,13 @@ Bunu kendiniz doldurun. Bilerek boş bıraktık: sayılar sizin belgenizden ve a
 
 B çalıştırması daha az yanlış iddia gösteriyorsa ya da onları daha hızlı bulmanızı sağlıyorsa hipotez o belge için tutuyor demektir. Tek PDF tek veri noktasıdır; genellemeden önce farklı türde ikinci bir belgede tekrarlayın.
 
-## Daha derine: testi ölçeklemek ve tuzaklar
+## Derine inin: testi ölçeklemek ve tuzaklar
 
 Uzun dosyalarda bölümlere ayırın, her birini özetleyin, sonra özetleri özetleyin. Böylece daha az orta bölüm atlanır, ama hatalar birikebilir ve çekinceler sessizce düşebilir; her aşamada alıntıları koruyun. Çok uzun girdiler modelin çalışma belleğini zorlayabilir; [bağlam penceresi](@guide:context) açıklamamız bunu anlatır.
 
 | Durum | Yaklaşım | Bedeli |
 | --- | --- | --- |
-| Yaklaşık 30 sayfanın altında, metin PDF'i | Alıntı ve sayfa numarasıyla tek geçiş | Hızlı, ama rastgele kontrol yine gerekli |
+| Yaklaşık 30 sayfanın altında, metin PDF'si | Alıntı ve sayfa numarasıyla tek geçiş | Hızlı, ama rastgele kontrol yine gerekli |
 | Uzun rapor | Bölüm bölüm, sonra birleştirme | Daha çok adım; her aşamada alıntı saklayın |
 | Çok kaynak, atıf gerekiyor | Kaynağa dayalı bir araç | İzlemek kolay; pasajı yine siz açarsınız |
 | Sözleşme ya da düzenlemeye tabi metin | Yalnızca soru hazırlamak için özet | Kararı yetkin bir insan verir |
@@ -123,24 +123,24 @@ Uzun dosyalarda bölümlere ayırın, her birini özetleyin, sonra özetleri öz
 
 Google'ın [Gemini Apps Help](https://support.google.com/gemini/answer/13275745) sayfası da kullanıcılara yanıtları iki kez kontrol etmelerini hatırlatır. Uygulamadan tuzaklar: tablo ve grafiklerdeki sayılar en sık yanlış olanlardır, tabanı belirtilmeyen yüzdeler karışır ve yüklenen metin modele yönelik talimatlar içerebilir; bu yüzden özetleme aracına bir şey gönderme ya da silme yeteneği vermeyin. [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework), doğrulamanın neden önemli olduğuna dair yararlı ve herkese açık bir başvurudur.
 
-İstemi belgeye göre uyarlayın. Araştırma makaleleri için soru, yöntem, örneklem, bulgular ve sınırlılıkları isteyin ([makale okumada yapay zeka](@guide:ai-for-research-papers)). Finansal raporlarda rakamları birimleri ve dönemleriyle aynen yazıldığı gibi isteyin. Döküm metinleri için kararları, görevleri ve açık soruları isteyin ([yapay zeka toplantı notları](@guide:ai-meeting-notes)). PDF'e aktarılmış tablolar için özgün veriyi düşünün ([Excel için yapay zeka](@guide:ai-for-excel)). Öğrenciler [öğrenciler için yapay zeka araçları](@guide:ai-tools-for-students) yazısından çalışmaya özel ipuçları ekleyebilir. Daha sonra bazı kısımları otomatikleştirmek için n8n başlangıç eğitimini ya da [ücretsiz yapay zeka araçları](@guide:best-free-ai-tools) derlememizi deneyin.
+İstemi belgeye göre uyarlayın. Araştırma makaleleri için soru, yöntem, örneklem, bulgular ve sınırlılıkları isteyin ([makale okumada yapay zeka](@guide:ai-for-research-papers)). Finansal raporlarda rakamları birimleri ve dönemleriyle aynen yazıldığı gibi isteyin. Döküm metinleri için kararları, görevleri ve açık soruları isteyin ([yapay zeka toplantı notları](@guide:ai-meeting-notes)). PDF'e aktarılmış tablolar için özgün veriyi düşünün ([Excel için yapay zeka](@guide:ai-for-excel)). Öğrenciler [öğrenciler için yapay zeka araçları](@guide:ai-tools-for-students) yazısından çalışmaya özel ipuçları ekleyebilir. Daha sonra bazı kısımları otomatikleştirmek için [n8n başlangıç eğitimini](@guide:n8n-tutorial-beginners) ya da [ücretsiz yapay zeka araçları](@guide:best-free-ai-tools) derlememizi deneyin.
 
-**Bu tavsiyenin GEÇERLİ OLMADIĞI durumlar.** Belge kısaysa okuyun gitsin. Yanlış bir özet birine zarar verebilecekse, örneğin tıbbi ya da hukuki bir metinde, yapay zeka çıktısını yalnızca sonradan kendiniz okuyacağınız pasajları bulmak için kullanın. Notunuzdaki nihai öneriyi kendiniz yazın; karar bir insanın işidir.
+**Bu ne zaman geçerli değil?** Belge kısaysa okuyun gitsin. Yanlış bir özet birine zarar verebilecekse, örneğin tıbbi ya da hukuki bir metinde, yapay zeka çıktısını yalnızca sonradan kendiniz okuyacağınız pasajları bulmak için kullanın. Notunuzdaki nihai öneriyi kendiniz yazın; karar bir insanın işidir.
 
 Yapay zeka yardımıyla hazırlanmış bir notu paylaşmadan önce her sayı ve iddia doğrulansın diye ücretsiz [yapay zeka doğrulama kontrol listemizden](@res:hallucination) geçirin.
 
-## Önemli noktalar
+## Önemli çıkarımlar
 
 - Hızlı özet güvenilir özet değildir; asıl iş doğrulamadır.
 - Dosyayı hazırlayın: okunabilir metin, boyut sınırlarına uyum, hassas verilerin çıkarılması.
 - Okur kitlesi, yapı, sayfa numaraları ve eksikler için "belirtilmemiş" isteyin.
-- Her temel iddia için kısa bir alıntı şart koşun ve PDF'te arayın.
+- Her temel iddia için kısa bir alıntı şart koşun ve PDF'de arayın.
 - Sayıları, yön bildiren kelimeleri, adları ve özetin dışarıda bıraktıklarını rastgele kontrol edin.
 - Deneyi kendi belgenizde yürütün ve kendi sonuçlarınızı kaydedin.
 
 ## Sık sorulan sorular
 
-### Yapay zeka bir PDF'i doğru özetleyebilir mi?
+### Yapay zeka bir PDF'yi doğru özetleyebilir mi?
 
 İşe yarar bir taslak üretebilir, ama doğruluk araca, belgeye ve isteminize göre değişir. Sayılar, çekinceler ve tablolar genellikle zayıf noktalardır. Sayfa referansı ve alıntı isteyin, sonra temel iddiaları aslıyla doğrulayın.
 
@@ -152,10 +152,10 @@ Yapay zeka yardımıyla hazırlanmış bir notu paylaşmadan önce her sayı ve 
 
 Kendiliğinden değil. Aracın gizlilik ve veri işleme koşullarını okuyun, yapabildiğiniz yerde hassas ayrıntıları çıkarın ve kuruluşunuzun politikasına uyun. Belge gizli kalmak zorundaysa onaylanmış bir kurum içi araç olup olmadığını değerlendirin.
 
-### Yapay zeka uzun bir PDF'in bazı kısımlarını neden atlıyor?
+### Yapay zeka uzun bir PDF'nin bazı kısımlarını neden atlıyor?
 
 Uzun belgeler modelin çalışma belleğini aşabilir ya da zorlayabilir; taranmış sayfalar veya karmaşık tablolar da iyi okunamayabilir. Dosyayı bölümlere ayırıp her birini ayrı özetlemek genellikle daha iyi kapsama sağlar.
 
 ### Yapay zeka özetini hızlıca nasıl kontrol ederim?
 
-Her temel nokta için kısa bir alıntı isteyin, bu alıntıları PDF'te arayın ve her sayıyla yön bildiren kelimeyi doğrulayın. Sonra yazarların kendi sonuç bölümünü okuyun ve asistandan özetini sınırlayan ya da onunla çelişen her şeyi listelemesini isteyin.
+Her temel nokta için kısa bir alıntı isteyin, bu alıntıları PDF'de arayın ve her sayıyla yön bildiren kelimeyi doğrulayın. Sonra yazarların kendi sonuç bölümünü okuyun ve asistandan özetini sınırlayan ya da onunla çelişen her şeyi listelemesini isteyin.

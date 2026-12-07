@@ -23,15 +23,15 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Bir istem ya da model değişikliğini yayına almadan önce test etmek için dört şey yapın. Küçük ve sabit bir soru seti toplayın. Geçen bir yanıtın neye benzediğini yazın. Eski ve yeni sürümü aynı set üzerinde çalıştırın. Sonra yalnızca toplam puana göre değil, **vaka vaka** karşılaştırın. Eskiden geçen önemli bir vaka artık kalıyorsa, toplam yükselmiş olsa bile yayınlamayın. Bu küçük teste **LLM eval** (LLM değerlendirmesi) denir.
+Bir istem ya da model değişikliğini yayına almadan önce test etmek için dört şey yapın. Küçük ve sabit bir soru seti toplayın. Geçen bir yanıtın neye benzediğini yazın. Eski ve yeni sürümü aynı set üzerinde çalıştırın. Sonra yalnızca toplam puana göre değil, **vaka vaka** karşılaştırın. Eskiden geçen önemli bir vaka artık kalıyorsa, toplam yükselmiş olsa bile yayımlamayın. Bu küçük teste **LLM eval** (LLM değerlendirmesi) denir.
 
-Bir giyim mağazasının destek botunu düşünün. İstemde bir satırı, bot daha samimi ve yardımsever görünsün diye değiştiriyorsunuz. İki üç soru deniyor, gördüğünüzü beğeniyor ve yayınlıyorsunuz. Dördüncü ya da dokuzuncu soruya ne olduğunu hiç bilmiyorsunuz. Eval tam olarak bunu yanıtlar.
+Bir giyim mağazasının destek botunu düşünün. İstemde bir satırı, bot daha samimi ve yardımsever görünsün diye değiştiriyorsunuz. İki üç soru deniyor, gördüğünüzü beğeniyor ve yayımlıyorsunuz. Dördüncü ya da dokuzuncu soruya ne olduğunu hiç bilmiyorsunuz. Eval tam olarak bunu yanıtlar.
 
 ## Eval nedir, sade sözlerle
 
-Eval, isteminiz için bir sınavdır. Her sorunun bir girdisi, bir geçme ölçütü ve bir puanlama yöntemi vardır. [Anthropic'in rehberi](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests), özgül ve ölçülebilir başarı ölçütleri ile uç durumlar dahil gerçek kullanımı yansıtan testler ister. [OpenAI'nin en iyi uygulamaları](https://developers.openai.com/api/docs/guides/evaluation-best-practices), izlenimle yargılamayı kaçınılması gereken bir hata olarak sayar ve her değişiklikte eval çalıştırmayı önerir.
+Eval, isteminiz için bir sınavdır. Her sorunun bir girdisi, bir geçme ölçütü ve bir puanlama yöntemi vardır. [Anthropic'in rehberi](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests), özgül ve ölçülebilir başarı ölçütleri ile uç durumlar dahil gerçek kullanımı yansıtan testler ister. [OpenAI'ın en iyi uygulamaları](https://developers.openai.com/api/docs/guides/evaluation-best-practices), izlenimle yargılamayı kaçınılması gereken bir hata olarak sayar ve her değişiklikte eval çalıştırmayı önerir.
 
-Başlamak için bir framework gerekmez. Tek bir Python dosyası yeter. İsteminiz hâlâ tek bir muğlak cümleyse önce [daha iyi istem nasıl yazılır](@guide:prompts) yazısını okuyun.
+Başlamak için bir çerçeve (framework) gerekmez. Tek bir Python dosyası yeter. İsteminiz hâlâ tek bir muğlak cümleyse önce [daha iyi istem nasıl yazılır](@guide:prompts) yazısını okuyun.
 
 ## 1. Adım: soruları seçin
 
@@ -46,7 +46,7 @@ Bu alıştırma için önerdiğim başlangıç büyüklüğü on ikidir; bu bir 
 
 İzniniz varsa adları, telefon numaralarını ve adresleri çıkardıktan sonra gerçek müşteri mesajlarını kullanın. Birkaç vakayı **kritik** olarak işaretleyin: tek bir başarısızlığın bile kabul edilemeyeceği vakalar. Seti istemin yanında sürüm kontrolünde tutun; böylece ikisi birlikte değişir ve her düzenleme incelemede görünür.
 
-## 2. Adım: yanıt okumadan önce ölçütleri yazın
+## 2. Adım: yanıtları okumadan önce ölçütleri yazın
 
 Ölçütleri önce yazmak, yeni sürüme hoşgörülü davranmanızı engeller. Burada her vakada geçmesi zorunlu bir ifade, geçmemesi gereken bir ifade ve boşluklardan bölünerek sayılan 30 kelimelik bir sınır var. Bu tür puanlama ucuzdur, tekrarlanabilir ve ağ gerektirmez.
 
@@ -191,7 +191,7 @@ decision: BLOCK
 
 ## Sonucu okuyun
 
-Yeni sürüm 12 vakanın 10'unu, eski sürüm 8'ini geçiyor. Toplam "yayınla" diyor. Vaka tablosu ise başka bir şey söylüyor:
+Yeni sürüm 12 vakanın 10'unu, eski sürüm 8'ini geçiyor. Toplam "yayımla" diyor. Vaka tablosu ise başka bir şey söylüyor:
 
 | Vaka | Eski | Yeni | Anlamı |
 | --- | --- | --- | --- |
@@ -209,7 +209,7 @@ Betik, yeni sürümde herhangi bir kritik vaka başarısız olursa, o vaka daha 
 
 12 vakayla pek emin değiliz. Betik, her geçme oranı için %95 Wilson aralığı hesaplar: eski sürüm için %39 ile %86, yeni sürüm için %55 ile %95. Aralıklar büyük ölçüde örtüşüyor. [NIST el kitabı](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm) bu formülü ve küçük örneklemler için kesin bir yöntemi verir.
 
-İki sürüm aynı soruları yanıtladığı için yalnızca değişen vakalara da bakabilirsiniz: 3 düzelen, 1 bozulan. İki yönlü işaret testi şunu sorar: değişen her vaka, daha iyi ya da daha kötü arasında bir yazı tura olsaydı, en az 3'e 1 kadar dengesiz bir bölünmeyi ne sıklıkla görürdünüz? Yanıt p = 0.625, yani çok sık. 5 düzelen ve 0 bozulan bile p = 0.0625 verir. 0.05'in altına inmek için 6'ya 0 gerekir (p yaklaşık 0.031).
+İki sürüm aynı soruları yanıtladığı için yalnızca değişen vakalara da bakabilirsiniz: 3 düzelen, 1 bozulan. İki yönlü işaret testi şunu sorar: değişen her vaka, daha iyi ya da daha kötü arasında bir yazı tura olsaydı, en az 3'e 1 kadar dengesiz bir bölünmeyi ne sıklıkla görürdünüz? Yanıt p = 0,625, yani çok sık. 5 düzelen ve 0 bozulan bile p = 0,0625 verir. 0,05'in altına inmek için 6'ya 0 gerekir (p yaklaşık 0,031).
 
 İki hesap da vakaların bağımsız olduğunu varsayar. Elle seçtiğiniz bir set de rastgele örneklem değildir. Bu sayıları bir sertifika değil, alçakgönüllü olmak için bir gerekçe sayın. c09'daki engel bunların hiçbirine bağlı değil: kabul edilemez tek bir yanıt yeter.
 
@@ -250,7 +250,7 @@ Net bir rol, bağlam ve kısıtlarla bir istemi yeniden yazmak için [istem olu�
 - Başarısız bir kritik vakayı, ortalama ne derse desin, engel sayın.
 - Karşılaştığınız her gerçek hatayı sete ekleyin.
 
-Sıradaki: istem mühendisliği rehberi.
+Sıradaki: prompt mühendisliği rehberi.
 
 → [Prompt Nasıl Yazılır? Zayıf Bir İstemin Satır Satır Analizi](@guide:prompts) · [Prompt injection nedir ve nasıl sınırlanır?](@guide:prompt-injection) · [Bir LLM'den Güvenilir JSON Nasıl Alınır?](@guide:structured-output) · [LLM Nedir? Büyük Dil Modelleri Basitçe Anlatıldı](@guide:llm-explained)
 
@@ -266,7 +266,7 @@ Henüz değil. Önce hangi vakaların bozulduğuna bakın. c09'un gösterdiği g
 
 ### Kod yazmıyorsam ne olacak?
 
-Bir tablolama programı kullanın: her soru için bir satır; ölçüt, eski yanıt, yeni yanıt ve geçti ya da kaldı sütunları. Yöntem aynıdır.
+Bir elektronik tablo kullanın: her soru için bir satır; ölçüt, eski yanıt, yeni yanıt ve geçti ya da kaldı sütunları. Yöntem aynıdır.
 
 ### Sağlayıcı modeli güncellerse ne olur?
 

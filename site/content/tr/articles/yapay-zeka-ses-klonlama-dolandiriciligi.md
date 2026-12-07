@@ -52,7 +52,7 @@ Yaşlı akrabalara ve çocuklara kuralı birer cümleyle anlatın: "Biri benim a
 ## Sırasında: arama anında ne yapmalı
 
 - **Durun.** Aciliyet, size uygulanan baskıdır. Birkaç dakika kontrol etmek makuldür.
-- **Ayrıntıları doğrulamayın.** İsimleri arayan söylesin. "Sen misin, Minh?" demeyin.
+- **Ayrıntıları doğrulamayın.** İsimleri arayan söylesin. "Sen misin, Mehmet?" demeyin.
 - **Parolayı sorun.** Yanlışsa, yoksa ya da geçiştiriliyorsa aramayı doğrulanmamış sayın.
 - **Kapatın ve geri arayın.** Arayanın verdiği numarayı değil, kayıtlı numaranızı kullanın; bilinmeyen bir arama için yeniden arama tuşuna da basmayın.
 - **Yanıt yok mu? Başkalarını deneyin.** Başka bir akraba, bir arkadaş, iş yeri ya da okul.

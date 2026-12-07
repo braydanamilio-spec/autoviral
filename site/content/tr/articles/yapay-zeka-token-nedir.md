@@ -6,7 +6,7 @@ date: 2026-11-18
 order: 1
 resource: tokens
 related: context, caching, prompts
-value: Adds a verified token-counting snippet, a worked cost calculation for growing chats, and a failure-mode list with primary-source links.
+value: Doğrulanmış bir token sayma kodu, büyüyen sohbetler için adım adım maliyet hesabı ve birincil kaynak bağlantılarıyla bir hata biçimleri listesi ekler.
 verified: 2026-12-02
 format: myth-fact
 opening: generic-you-situation
@@ -14,7 +14,7 @@ opening: generic-you-situation
 
 Uzun bir raporu sohbet penceresine yapıştırıyor, özet istiyor, kısa bir cevap alıyorsunuz ve işin ucuz geçtiğini varsayıyorsunuz. Sonra bir kullanım uyarısı, beklediğinizden yüksek bir API faturası ya da "maximum context length exceeded" hatası görüyorsunuz. Hiçbir şey bozulmadı. Siz sözcükle sayıyorsunuz, model ise **token** ile sayıyor.
 
-Token, modelin okuyup yazdığı küçük bir metin parçasıdır; metni bu parçalara **tokenizer** (belirteçleyici) adlı bir program ayırır. Aşağıda en sık duyduğumuz altı yanlış inanışı sıraladık. Her birinin ardından doğrusunu ve nereden kontrol edebileceğinizi yazdık.
+Token, modelin okuyup yazdığı küçük bir metin parçasıdır; metni bu parçalara **tokenizer** (belirteçleyici) adlı bir program ayırır (bunun nereye oturduğunu [sade anlatımlı LLM rehberimizde](@guide:llm-explained) görebilirsiniz). Aşağıda en sık duyduğumuz altı yanlış inanışı sıraladık. Her birinin ardından doğrusunu ve nereden kontrol edebileceğinizi yazdık.
 
 ## Token hakkında altı yanlış inanış
 
@@ -22,11 +22,10 @@ Token, modelin okuyup yazdığı küçük bir metin parçasıdır; metni bu par�
 
 **Doğrusu.** Kısa ve yaygın sözcükler çoğu zaman tek token olur; uzun sözcükler, nadir özel adlar, sayılar ve noktalama birkaç token tutabilir. OpenAI'ın sıradan İngilizce için verdiği kaba kural, token başına yaklaşık dört karakter ya da sözcüğün yaklaşık dörtte üçüdür.
 
-**Kanıt.** [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) bu kuralı verir ve sayıların değişebileceğini söyler. Aşağıdakileri yalnızca kaba tahmin sayın:
+**Kanıt.** [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) bu kuralı verir ve sayıların değişebileceğini söyler. Aşağıdaki boyutlar bu kuraldan çıkardığımız hesaptır, ölçüm değildir; yalnızca kaba tahmin olarak kullanın:
 
-| Metin | Yaklaşık token |
+| İngilizce metin | Yaklaşık token |
 | --- | --- |
-| Kısa bir cümle | 15 ile 25 |
 | 100 sözcüklük bir paragraf | 130 ile 140 |
 | 500 sözcüklük bir sayfa | 650 ile 700 |
 | 5.000 sözcüklük bir makale | 6.500 ile 7.000 |
@@ -35,7 +34,7 @@ Token, modelin okuyup yazdığı küçük bir metin parçasıdır; metni bu par�
 
 **Doğrusu.** Sayıma sistem talimatları, önceki mesajlar, eklediğiniz dosyalar, araç sonuçları ve modelin cevabı da girer. API'ler çoğunlukla girdiyi ve çıktıyı ayrı faturalar; çıktının token başı fiyatı genelde daha yüksektir.
 
-**Kanıt.** Anthropic'in [bağlam pencereleri dokümantasyonu](https://platform.claude.com/docs/en/build-with-claude/context-windows) pencereyi neyin doldurduğunu sıralar; sağlayıcınızın fiyat sayfasında da girdi ve çıktı oranları ayrı yazar. [Bağlam penceresinin](@guide:context) beklediğinizden hızlı dolmasının nedeni de budur.
+**Kanıt.** Anthropic'in [bağlam pencereleri belgeleri](https://platform.claude.com/docs/en/build-with-claude/context-windows) pencereyi neyin doldurduğunu sıralar; sağlayıcınızın fiyat sayfasında da girdi ve çıktı oranları ayrı yazar. [Bağlam penceresinin](@guide:context) beklediğinizden hızlı dolmasının nedeni de budur.
 
 ### Yanlış 3: "Kısa cevap, küçük fatura demektir"
 
@@ -49,11 +48,19 @@ Token, modelin okuyup yazdığı küçük bir metin parçasıdır; metni bu par�
 
 **Kanıt.** Anthropic'in [token sayma sayfası](https://platform.claude.com/docs/en/build-with-claude/token-counting) Claude sayımlarını, açık kaynak [tiktoken](https://github.com/openai/tiktoken) OpenAI kodlamalarını kapsar; Google ise [Gemini token'larını](https://aistudio.google.com/docs/tokens) ayrıca belgeler. Anthropic'e göre Claude 4.7 ve sonrası yeni bir tokenizer kullanıyor ve aynı metin için yaklaşık yüzde 30 daha fazla token üretiyor; yani model yükseltmesinden sonra eski bir tahmin yanlış çıkabilir.
 
-### Yanlış 5: "Türkçe ve kod, İngilizce ile aynı maliyetli"
+### Yanlış 5: "Diğer diller ve kod, İngilizce ile aynı maliyetlidir"
 
-**Doğrusu.** Tokenizer'lar büyük metin koleksiyonlarından kurulur ve bunlarda genellikle İngilizce baskındır; Türkçe gibi sondan eklemeli bir dilde bir köke birden çok ek gelince sözcük daha çok parçaya bölünebilir. Kod ve düzgün girintili JSON ise girinti, parantez, tırnak ve uzun değişken adlarıyla token ekler. Güvenebileceğiniz tek bir çarpan yoktur.
+**Doğrusu.** Tokenizer'lar büyük metin koleksiyonlarından kurulur ve bunlarda genellikle İngilizce baskındır; bu yüzden Vietnamca ve diğer birçok dil çoğu zaman daha çok parçaya bölünür. Kod ve düzgün girintili JSON ise girinti, parantez, tırnak ve uzun adlarla token ekler. Güvenebileceğiniz tek bir çarpan yoktur.
 
-**Kanıt.** OpenAI'ın yukarıdaki yardım makalesi sayıların dile göre değiştiğini not eder. Biz burada kendi kıyaslamamızı yapmadık; güvenli alışkanlık kendi metninizi ölçmektir (sonraki bölüm).
+**Kanıt.** Aynı anlama gelen 5 İngilizce ve Vietnamca cümle çifti yazdık ve tiktoken 0.14.0 ile saydık (2026-12-03). Toplamlar:
+
+| Aynı 5 cümle | cl100k_base | o200k_base |
+| --- | --- | --- |
+| İngilizce | 53 | 53 |
+| Vietnamca (NFC, olağan biçim) | 111 (2,09 kat) | 77 (1,45 kat) |
+| Vietnamca (NFD, ayrı vurgu işaretleri) | 227 (4,28 kat) | 191 (3,60 kat) |
+
+Cümleler ve betik [sitenin kaynak kodunda](https://github.com/braydanamilio-spec/autoviral/blob/main/scripts/measure_vi_tokens.py) var. Bu, yalnızca iki OpenAI kodlamasında yapılmış küçük bir örneklemdir; örnek olarak okuyun ve kendi metninizi ölçün (sonraki bölüm). Bir sayı olağandışı yüksek görünüyorsa `unicodedata.normalize("NFC", text)` ile NFC biçimine çevirmeyi deneyin.
 
 ### Yanlış 6: "Token sayısı kesindir"
 
@@ -78,7 +85,7 @@ for name, text in samples.items():
     print(name, len(text), "karakter ->", len(enc.encode(text)), "token")
 ```
 
-Nasıl okunur: örneklerinizde token başına düşen karakter sayısını karşılaştırın. Türkçe ya da kod satırı İngilizce satırdan daha az karakter/token veriyorsa, 5. yanlış inanışın o kodlama için doğru olduğunu kendi verinizle görmüş olursunuz. Claude ya da Gemini için yukarıdaki sağlayıcı uç noktalarını kullanın. Bizim örneklerimizi değil, gerçek istemlerinizi ölçün.
+Nasıl okunur: örneklerinizde token başına düşen karakter sayısını karşılaştırın. Türkçe ya da kod satırı İngilizce satırdan token başına daha az karakter veriyorsa, 5. yanlış inanışın o kodlama için doğru olduğunu kendi verinizle görmüş olursunuz. Claude ya da Gemini için yukarıdaki sağlayıcı uç noktalarını kullanın. Bizim örneklerimizi değil, gerçek istemlerinizi ölçün.
 
 ## Büyüyen bir sohbetin gerçek maliyeti
 
@@ -90,16 +97,16 @@ Aynı sohbette bir soru daha sorarsanız birçok uygulama önceki yazışmanın 
 
 **Sayım nasıl işler?** Çoğu tokenizer bayt çifti kodlaması (byte pair encoding) benzeri bir yöntem kullanır: sık geçen karakter dizileri sözlükte tek kayıt olur, nadir olanlar parçalanır. `water` kelimesinin tek token, alışılmadık bir özel adın birkaç token olmasının nedeni budur.
 
-**Uzun sohbetin maliyeti (varsayımlar açık).** Sohbetin 1.000 token'lık bir sistem istemiyle başladığını, her turun (mesajınız artı cevap) 500 token eklediğini ve önbellek olmadığını varsayalım. *n*. tur yaklaşık 1.000 + 500 x (n - 1) girdi token'ı gönderir. 10 turda sohbet yaklaşık 6.000 token'da bitse bile yaklaşık 32.500 girdi token'ı için ücretlendirilirsiniz. Maliyet: `(girdi x girdi_fiyatı + çıktı x çıktı_fiyatı) / 1.000.000`; fiyatları sağlayıcınızın sayfasındaki milyon token başına değerlerden alın.
+**Uzun sohbetin maliyeti (varsayımlar açık).** Sohbetin 1.000 token'lık bir sistem istemiyle başladığını, her turun (mesajınız artı cevap) 500 token eklediğini ve önbellek olmadığını varsayalım. *n*. tur yaklaşık 1.000 + 500 x (n - 1) girdi token'ı gönderir. (Bu sadeleştirme, gönderilen turdaki yeni mesajınızı hesaba katmaz.) 10 turda sohbet yaklaşık 6.000 token'da bitse bile yaklaşık 32.500 girdi token'ı için ücretlendirilirsiniz. Maliyet: `(girdi x girdi_fiyatı + çıktı x çıktı_fiyatı) / 1.000.000`; fiyatları sağlayıcınızın sayfasındaki milyon token başına değerlerden alın.
 
 **Dikkat edilecek hata biçimleri:**
 
-- Türkçe, kod ya da JSON için sözcük sayısından token tahmin etmek.
-- Gizli girdiyi unutmak: araç tanımları, sistem istemleri, getirilen belgeler (özellikle [ajanlarda](@guide:agents), araç çıktıları her turda geri gelir).
+- Vietnamca, Portekizce, kod ya da JSON için sözcük sayısından token tahmin etmek.
+- Gizli girdiyi unutmak: araç tanımları, sistem istemleri ve getirilen belgeler.
 - Çıktı sınırını düşük tutup cevabın cümle ortasında kesilmesine yol açmak.
 - Sağlayıcı tokenizer'ı değiştirdikten sonra eski tahmini kullanmak.
 
-**Bu ne zaman geçerli değil?** Sabit ücretli bir sohbet uygulaması kullanıyor ve hiç limite takılmıyorsanız token saymak zamanınıza değmez. Dört karakter kuralı da İngilizce odaklıdır; Türkçe için ölçün.
+**Bu ne zaman geçerli değil?** Sabit ücretli bir sohbet uygulaması kullanıyor ve hiç limite takılmıyorsanız token saymak zamanınıza değmez. Dört karakter kuralı da İngilizce odaklıdır. Başka diller için ölçün.
 
 ## Önemli çıkarımlar
 
@@ -108,9 +115,11 @@ Aynı sohbette bir soru daha sorarsanız birçok uygulama önceki yazışmanın 
 - Dil, kod, biçimlendirme ve modelin tokenizer'ı sayıyı değiştirir; önemli olduğunda gerçek bir sayaç kullanın.
 - Yeni sohbetler, odaklı istemler ve önbellekleme en kolay tasarruf yollarıdır.
 
-Tek sayfalık bir hatırlatıcı mı istiyorsunuz? Aşağıdaki ücretsiz [token hızlı rehberini](@res:tokens) indirip klavyenizin yanında tutabilirsiniz.
+Tek sayfalık bir hatırlatıcı mı istiyorsunuz? Aşağıdaki ücretsiz [token kopya kağıdını](@res:tokens) indirip klavyenizin yanında tutabilirsiniz.
 
-**Kaynaklar (kontrol: 2026-12-02)**
+*Güncelleme 2026-12-04: Vietnamca ölçümümüz eklendi, kaynaksız bir tahmin çıkarıldı.*
+
+**Kaynaklar (2026-12-04'te kontrol edildi)**
 
 - [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
 - [OpenAI tiktoken, GitHub](https://github.com/openai/tiktoken)
@@ -130,7 +139,7 @@ Evet, tokenizer'ın işlediği metnin parçasıdırlar. Boşluk genellikle kendi
 
 ### Görseller ve dosyalar da token harcar mı?
 
-Çoğu modern model görsel, PDF ve benzeri dosyaları kabul eder ve bunlar da token'a dönüştürülür. Miktar dosya türüne, boyutuna ve sağlayıcının kurallarına bağlıdır; modelinizin dokümantasyonuna bakın.
+Çoğu modern model görsel, PDF ve benzeri dosyaları kabul eder ve bunlar da token'a dönüştürülür. Miktar dosya türüne, boyutuna ve sağlayıcının kurallarına bağlıdır; modelinizin belgelerine bakın.
 
 ### Aynı metin neden farklı araçlarda farklı token sayısı verir?
 

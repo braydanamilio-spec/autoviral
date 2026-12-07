@@ -1,14 +1,14 @@
 ---
 id: ai-crawlers
-title: robots.txt ile AI botlarını engelle, AI araması kalsın
-description: Hangi AI botu eğitim, hangisi arama için? Kopyalanabilir robots.txt ve Python kontrolü; standart kütüphane sürüme göre farklı yanıt verebiliyor.
+title: robots.txt ile yapay zeka botlarını engelleyin, yapay zeka aramasında kalın
+description: Hangi yapay zeka botu eğitim, hangisi arama için? Kopyalanabilir robots.txt ve Python kontrolü; standart kütüphane sürüme göre farklı yanıt verebiliyor.
 order: 201
 category: workflows
-tags: robots.txt|AI tarayıcıları|SEO
+tags: robots.txt|yapay zeka botları|SEO
 tagkeys: robots-txt|ai-crawlers|seo
 flow: Hedefi seçin>Bot adlarına bakın>robots.txt yazın>Kontrolü çalıştırın>Sunucu günlüklerini okuyun
 glance: Eğitim=GPTBot, ClaudeBot|Arama=OAI-SearchBot, Claude-SearchBot|Ne değildir=güvenlik önlemi
-anchors: AI botlarını engelleme|AI botları için robots.txt|GPTBot engelleme|llms.txt nedir
+anchors: yapay zeka botlarını engelleme|yapay zeka botları için robots.txt|GPTBot engelleme|llms.txt nedir
 sources: OpenAI: Overview of crawlers|https://developers.openai.com/api/docs/bots;;Anthropic: web crawling and how to block it|https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler;;Google: common crawlers|https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers;;Perplexity: crawlers|https://docs.perplexity.ai/guides/bots;;RFC 9309: Robots Exclusion Protocol|https://www.rfc-editor.org/rfc/rfc9309;;Python: urllib.robotparser|https://docs.python.org/3/library/urllib.robotparser.html;;Google: AI features and your website|https://developers.google.com/search/docs/appearance/ai-features;;The llms.txt proposal|https://llmstxt.org/
 related: safety, mcp, tokens
 level: Başlangıç
@@ -22,7 +22,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Yazılarınızı AI eğitim verisinin dışında tutarken, insanlar ChatGPT ya da Claude'a soru sorduğunda yine de nasıl kaynak gösterilirsiniz? Kısa cevap: `robots.txt` içinde **eğitim botlarını engelleyin** (`GPTBot`, `ClaudeBot`, `Google-Extended` belirteci) ve **arama botlarına dokunmayın** (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`). Bu dosyayı alan adınızın kök dizinine koyun:
+Yazılarınızı yapay zeka eğitim verisinin dışında tutarken, insanlar ChatGPT ya da Claude'a soru sorduğunda yine de nasıl kaynak gösterilirsiniz? Kısa cevap: `robots.txt` içinde **eğitim botlarını engelleyin** (`GPTBot`, `ClaudeBot`, `Google-Extended` belirteci) ve **arama botlarına dokunmayın** (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`). Bu dosyayı alan adınızın kök dizinine koyun:
 
 ```text
 # Training crawlers: blocked
@@ -42,7 +42,7 @@ Sitemap: https://example.com/sitemap.xml
 
 ## Her bot ne yapıyor?
 
-Bu tablo, 5 Aralık 2026 tarihinde okunan şirket belgelerini özetler. Adlar ve politikalar değişir; canlı bir dosyayı düzenlemeden önce kaynağı açın.
+Bu tablo, 2026-12-05'te okunan şirket belgelerini özetler. Adlar ve politikalar değişir; canlı bir dosyayı düzenlemeden önce kaynağı açın.
 
 | robots.txt adı | Şirket | Belgelenen amaç | Not |
 | --- | --- | --- | --- |
@@ -75,7 +75,7 @@ Tek bir dosyayı [Python standart kütüphanesindeki](https://docs.python.org/3/
 | 3.9.6 | Hayır (önceki kural kazanıyor) |
 | 3.15.2 | Evet (en uzun eşleşme) |
 
-Yalnızca bu iki sürümü, macOS üzerinde denedik. Pratik sonuç: kuralları nasıl eşleştirdiğini bilmediğiniz bir denetleyiciye güvenmeyin. İki okumada da güvende olmak için dar `Allow` satırını geniş `Disallow` satırının **önüne** koyun.
+Yalnızca bu iki sürümü macOS üzerinde denedik. Pratik sonuç: kuralları nasıl eşleştirdiğini bilmediğiniz bir denetleyiciye güvenmeyin. İki okumada da güvende olmak için dar `Allow` satırını geniş `Disallow` satırının **önüne** koyun.
 
 ## Dosyanızı beş dakikada kontrol edin
 
@@ -155,7 +155,7 @@ Yayına aldıktan sonra `https://example.com/robots.txt` adresini (kendi alan ad
 
 Sonra sunucu günlüklerinizi okuyun. User-agent dizesi taklit edilebilir; güvenlik duvarında filtreliyorsanız şirketlerin yayımladığı IP listeleriyle karşılaştırın (OpenAI ve Perplexity yayımlıyor). Anthropic, IP engellemenin hariç tutulma tercihinizi güvenilir biçimde korumayabileceğini belirtiyor.
 
-İlgili okumalar: [yapay zekayı güvenli kullanmak](@guide:safety), [token nedir](@guide:tokens), [MCP nedir](@guide:mcp), AI gizlilik ayarları ve [AI halüsinasyonları](@guide:hallucination).
+İlgili okumalar: [yapay zekayı güvenli kullanmak](@guide:safety), [token nedir](@guide:tokens), [MCP nedir](@guide:mcp), [yapay zeka gizlilik ayarları](@guide:ai-privacy-checklist) ve [yapay zeka halüsinasyonları](@guide:hallucination).
 
 → [Yapay Zeka Ajanı Gerekli mi? Karar Ağacı](@guide:agents)
 
@@ -169,9 +169,9 @@ OpenAI, `GPTBot` ile `OAI-SearchBot`'u bağımsız ayarlar olarak belgeliyor. İ
 
 Google, `Google-Extended`'i Arama'ya hizmet eden `Googlebot`'tan ayrı bir kontrol belirteci olarak tanımlıyor. Google'da kalmak istiyorsanız `Googlebot`'u engellemeyin.
 
-### Her AI botunu engellemek istersem ne yapmalıyım?
+### Her yapay zeka botunu engellemek istersem ne yapmalıyım?
 
-Tablo yalnızca OpenAI, Anthropic, Google ve Perplexity'yi kapsıyor. Bu adları ve günlüklerinizde bulduğunuz diğerlerini bir `Disallow: /` grubuna ekleyin; robots.txt her AI botunun engellendiğini garanti edemez. Karşılığında AI aramasındaki alıntılardan vazgeçersiniz ve kullanıcının başlattığı getirmeler yine de olabilir.
+Tablo yalnızca OpenAI, Anthropic, Google ve Perplexity'yi kapsıyor. Bu adları ve günlüklerinizde bulduğunuz diğerlerini bir `Disallow: /` grubuna ekleyin; robots.txt her yapay zeka botunun engellendiğini garanti edemez. Karşılığında yapay zeka aramasındaki alıntılardan vazgeçersiniz ve kullanıcının başlattığı getirmeler yine de olabilir.
 
 ### Dosyayı ne sıklıkla gözden geçirmeliyim?
 

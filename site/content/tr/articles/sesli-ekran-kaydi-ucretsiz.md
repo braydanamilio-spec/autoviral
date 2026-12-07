@@ -2,7 +2,7 @@
 id: screen-recording
 title: Sesli Ekran Kaydı Ücretsiz Nasıl Yapılır?
 seo_title: Sesli Ekran Kaydı Ücretsiz Nasıl Yapılır?
-description: Ekranınızı sesinizle ücretsiz kaydedin, sonra alışılmış sorunları giderin: ses yok, sistem sesi yok, engellenen izin, düşen kareler, tuhaf biçimler.
+description: Ekranınızı sesinizle ücretsiz kaydedin, sonra sık karşılaşılan sorunları giderin: ses yok, sistem sesi yok, engellenen izin, düşen kareler, tuhaf biçimler.
 order: 227
 category: workflows
 tags: ekran kaydı|video|ses
@@ -60,7 +60,7 @@ Araç mikrofonu yankı giderme ve gürültü bastırma açık olacak şekilde is
 
 ## Çözüm: bilgisayar sesi yok
 
-Sesiniz ve bilgisayardan gelen ses iki ayrı kaynaktır. İkincisini sunup sunamayacağına tarayıcı karar verir. [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getDisplayMedia), ses izinin yalnızca paylaşmayı seçtiğiniz şey için ses destekleniyor ve mevcutsa eklendiğini açıklar.
+Sesiniz ve bilgisayardan gelen ses iki ayrı kaynaktır. İkincisini sunup sunamayacağına tarayıcı karar verir. [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getDisplayMedia), ses izinin yalnızca, paylaşmayı seçtiğiniz kaynak için ses destekleniyor ve mevcutsa eklendiğini açıklar.
 
 Bu yüzden paylaşım penceresinde bir ses paylaşma anahtarı arayın. Ses bir web sayfasından geliyorsa tüm ekran yerine bir tarayıcı sekmesi paylaşmayı deneyin. Paylaşılan ses gelmezse araç, kaydın onu içermeyeceğine dair bir uyarı gösterir. Yirmi dakika konuşmadan önce o uyarıyı okuyun.
 
@@ -147,7 +147,7 @@ Ses izi yoksa kaynak hiç yakalanmamıştır: izne ve onay kutularına dönün. 
 
 ## Asıl çekimden önce
 
-Bildirimleri ve özel her şeyi kapatın. Tüm ekran kaydı, görünen her şeyi yakalar; tek bir pencere ya da sekmeyi tercih edin. Parola ya da anahtar göstermeyin. Sesleri veya yüzleri kaydedilecekse insanlara söyleyin. [Gizlilik politikamız](@page:privacy) bu siteyi kapsar; dosyayı sonradan bir yapay zeka hizmetine gönderecekseniz [güvenli yapay zeka kullanımı kontrol listesi](@res:safety) yardımcı olur.
+Bildirimleri ve özel her şeyi kapatın. Tüm ekran kaydı, görünen her şeyi yakalar; tek bir pencere ya da sekmeyi tercih edin. Parola ya da anahtar göstermeyin. Sesleri veya yüzleri kaydedilecekse insanlara söyleyin. [Gizlilik Politikamız](@page:privacy) bu siteyi kapsar; dosyayı sonradan bir yapay zeka hizmetine gönderecekseniz [güvenli yapay zeka kullanımı kontrol listesi](@res:safety) yardımcı olur.
 
 Sonrasında [ses yüksekliğini dengelemek](@guide:audio-loudness), [arka plan gürültüsünü azaltmak](@guide:denoise-audio) ya da [kaydı yazıya dökmek](@guide:transcribe-audio) isteyebilirsiniz. Yayımlamak için [YouTube üreticileri için yapay zeka](@guide:ai-for-youtube-creators) yazısına ve [ücretsiz iş akışı kontrol listesine](@res:free-workflow) bakın.
 

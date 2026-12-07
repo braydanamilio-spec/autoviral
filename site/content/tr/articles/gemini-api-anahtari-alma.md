@@ -34,7 +34,7 @@ Anahtar, bir programın modeli çağırmasını sağlar. Kendi betiğinizi çal�
 | --- | --- | --- |
 | Anahtarlar nerede oluşturulur | Google AI Studio | Claude Console |
 | Araçların okuduğu değişken | `GEMINI_API_KEY` veya `GOOGLE_API_KEY` | `ANTHROPIC_API_KEY` |
-| Faturalama | Ücretsiz katman var; ücretli katman faturalama gerektirir | Claude sohbet planlarından ayrı |
+| Faturalama | Ücretsiz plan var; ücretli plan faturalama gerektirir | Claude sohbet planlarından ayrı |
 | Anahtarı sınırlama | Gemini API ile ve kaynağa göre kısıtlama | Son kullanma süresi ve çalışma alanı kapsamı |
 
 ## Tıklamadan önce şunları kontrol edin
@@ -54,7 +54,7 @@ Anahtar, bir programın modeli çağırmasını sağlar. Kendi betiğinizi çal�
 
 Google'ın rehberi, AI Studio'da oluşturulan yeni anahtarların "auth key" olduğunu, bir hizmet hesabına bağlı olduğunu ve varsayılan olarak Gemini API ile sınırlandığını söyler. Ayrıca kısıtlanmamış eski tarz anahtarların reddedildiğini belirtir. Eski bir anahtarı yeniden kullanıyor ve çağrılarınız başarısız oluyorsa her şeyden önce buna bakın. Kısıtlanmamış bir anahtar için rehber, onu yalnızca Gemini API ile sınırlamayı gösterir. Google Cloud kimlik bilgileri sayfasından, anahtarı hangi IP adreslerinin veya uygulamaların kullanabileceğini de sınırlayabilirsiniz.
 
-Maliyete gelince, [faturalama sayfası](https://aistudio.google.com/docs/billing) yeni hesapların belirli modeller ve sınırlarla ücretsiz katmanda başladığını söyler. Ücretli katmana geçmek bir faturalama hesabı bağlamak demektir; kontrol edildiği sırada sayfada en az 5 ABD doları veya eşdeğeri bir ön ödeme anlatılıyordu. Sayfa harcama tavanlarını da açıklar ve faturalama verisi gecikmeli geldiği için ücretlerin proje tavanını aşabileceğini belirtir. Tavan, duvar değil, gecikmeli bir frendir.
+Maliyete gelince, [faturalama sayfası](https://aistudio.google.com/docs/billing) yeni hesapların belirli modeller ve sınırlarla ücretsiz planda başladığını söyler. Ücretli plana geçmek bir faturalama hesabı bağlamak demektir; kontrol edildiği sırada sayfada en az 5 ABD doları veya eşdeğeri bir ön ödeme anlatılıyordu. Sayfa harcama tavanlarını da açıklar ve faturalama verisi gecikmeli geldiği için ücretlerin proje tavanını aşabileceğini belirtir. Tavan, duvar değil, gecikmeli bir frendir.
 
 ## Claude API anahtarı alın
 
@@ -99,8 +99,8 @@ Anahtarı bir oturumdan uzun süre saklamak, `.env` dosyası kullanmak, Git'in d
 | --- | --- |
 | Kimlik doğrulama hatası | Değişken boş, adı yanlış, fazladan boşluk, süresi dolmuş veya devre dışı anahtar |
 | İzin hatası | Rol, çalışma alanı veya anahtar kısıtlamaları |
-| Çalışma alanı başlığını anan hata | Kapsamı tüm kuruluş olan bir Claude anahtarı |
-| Çok fazla istek | Katmanınızın hız sınırı veya kotası |
+| Çalışma alanı başlığından söz eden hata | Kapsamı tüm kuruluş olan bir Claude anahtarı |
+| Çok fazla istek | Planınızın hız sınırı veya kotası |
 | Faturalama veya kredi mesajı | O proje veya hesabın faturalama ayarı |
 
 "Too many requests" (çok fazla istek) yanıtları tekrarlanıyorsa [429 hız sınırı ve backoff](@guide:rate-limit-429) yazısına bakın. Yardım isterken hata türünü ve istek kimliğini gönderin, anahtarı asla.
@@ -109,19 +109,19 @@ Anahtarı bir oturumdan uzun süre saklamak, `.env` dosyası kullanmak, Git'in d
 
 **Her kullanım için bir anahtar.** Test ve gerçek işler için ayrı anahtarlar, birini kapatırken diğerini bozmamanızı sağlar. Anthropic'in [en iyi uygulamalar yazısı](https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure) bunu, kullanım ve günlük sayfalarını izlemekle birlikte önerir.
 
-**Üçüncü taraf araçlar.** Anahtarı başkasının web sitesine veya uygulamasına yapıştırmak, ona hesabınızdan harcama yapma imkânı verir. Anthropic bunu yalnızca geliştiriciye güveniyorsanız yapmanızı öğütler. Yabancıların ücretsiz veya ucuz anahtar teklifleri uzaklaşmak için bir nedendir.
+**Üçüncü taraf araçlar.** Anahtarı başkasının web sitesine veya uygulamasına yapıştırmak, ona hesabınızdan harcama yapma imkânı verir. Anthropic bunu yalnızca geliştiriciye güveniyorsanız yapmanızı öğütler. Yabancıların ücretsiz veya ucuz anahtar teklifleri uzak durmak için bir nedendir.
 
 **Anahtarı asla bir uygulamayla birlikte dağıtmayın.** Google'ın rehberi, anahtarları web veya mobil uygulamalara sabit olarak gömmemeyi söyler. Uygulama ile sağlayıcı arasına kendi sunucunuzu koyun.
 
-**Döngüye sokmadan önce tahmin edin.** Yeniden deneyen veya zamanlanmış çalışan bir betik, tek bir testten çok daha fazlasını kullanabilir. [Tokenların nasıl sayıldığını](@guide:tokens) ve [ajan maliyetlerinin neden büyüdüğünü](@guide:agent-cost) öğrenin. Bir şeyi gözetimsiz bırakmadan önce hesabınızın sunduğu harcama sınırını ayarlayın.
+**Döngüye sokmadan önce tahmin edin.** Yeniden deneyen veya zamanlanmış çalışan bir betik, tek bir testten çok daha fazlasını kullanabilir. [Token'ların nasıl sayıldığını](@guide:tokens) ve [ajan maliyetlerinin neden büyüdüğünü](@guide:agent-cost) öğrenin. Bir şeyi gözetimsiz bırakmadan önce hesabınızın sunduğu harcama sınırını ayarlayın.
 
-**Kullanmadığınızı kaldırın.** Claude Console, bir anahtarı devre dışı bırakmanıza (geri alınabilir) veya silmenize (kalıcıdır) izin verir. Google, hâlâ kullanımda olan eski anahtarı devre dışı bırakmadan önce yenisini oluşturup dağıtmanızı öğütler. Bir anahtar sızdıysa hızı kesintisizlikten daha önemli sayın.
+**Kullanmadığınızı kaldırın.** Claude Console, bir anahtarı devre dışı bırakmanıza (geri alınabilir) veya silmenize (kalıcıdır) izin verir. Google, hâlâ kullanımda olan eski anahtarı devre dışı bırakmadan önce yenisini oluşturup dağıtmanızı öğütler. Bir anahtar sızdıysa hızı kesintisiz çalışmanın önüne koyun.
 
 ## Sık sorulan sorular
 
 ### Gemini API anahtarı ücretsiz mi?
 
-Google, sınırlı modeller ve hız sınırlarıyla bir ücretsiz katman anlatır. Sınırlar ve uygunluk değişebilir; güvenmeden önce hesabınız için faturalama sayfasını okuyun.
+Google, sınırlı modeller ve hız sınırlarıyla bir ücretsiz plan anlatır. Sınırlar ve uygunluk değişebilir; güvenmeden önce hesabınız için faturalama sayfasını okuyun.
 
 ### Ücretli Claude sohbet planı API anahtarı içerir mi?
 

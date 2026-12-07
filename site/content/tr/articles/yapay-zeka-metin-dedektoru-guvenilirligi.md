@@ -29,7 +29,7 @@ Bu, eski bir araçtı; dolayısıyla rakamlar bugünkü her ürünü anlatmaz. Y
 
 ## Bir dedektör neyi bilebilir, neyi bilemez
 
-Dedektör bitmiş metni okur ve örüntülerini örneklerden öğrendiği örüntülerle karşılaştırır. Metin yazılırken orada değildi. Taslakları, notları ya da yazarı göremez.
+Dedektör bitmiş metni okur ve metnin örüntülerini örneklerden öğrendiği örüntülerle karşılaştırır. Metin yazılırken orada değildi. Taslakları, notları ya da yazarı göremez.
 
 | Bir sonuç şunu düşündürebilir | Bir sonuç şunu göstermez |
 |---|---|
@@ -105,7 +105,7 @@ Paniğe kapılmayın ve hiçbir şey uydurmayın. Hangi aracın kullanıldığı
 
 Metninizi dedektör üstüne dedektörden geçirip skor düşene kadar yeniden yazmayın. Bu, kanıtı değiştirir ve yazarlık hakkında hiçbir şey öğretmez. Gelecekteki çalışmalar için ders kurallarınızı öğrenin ve kayıt tutun; [okul kuralları içinde ödevde yapay zeka kullanımı](@guide:ai-essay-rules) yazısında anlatıldığı gibi.
 
-## Derine inelim
+## Derine inin
 
 **Doğruluk tek bir sayı değildir.** Bir araç daha az işaretleyecek şekilde ayarlanabilir. O zaman daha az gerçek yazarı suçlar ve daha çok yapay zeka metnini kaçırır. Yalnızca bir tarafı söyleyen satıcı, hikayenin yarısını anlatır.
 
@@ -131,6 +131,6 @@ Genellikle bilemezsiniz, çünkü birçok araç sonucunu açıklamaz. Yayımlanm
 
 Fiyat tek başına bunu söylemez. 2023 tarihli çok araçlı çalışma iki ticari sistemi de içeriyordu ve yine de eleştirel bir genel sonuca ulaştı. Sizinkine benzer metinler üzerinde bağımsız test isteyin.
 
-### Dedektör Vietnamca ya da başka dillerde çalışır mı?
+### Dedektör Türkçe ya da başka dillerde çalışır mı?
 
 Öyle varsaymayın. OpenAI, kendi sınıflandırıcısının İngilizce dışında daha zayıf performans gösterdiğini bildirdi. Başka bir araç için, ona güvenmeden önce kendi dilinizde yapılmış testler arayın.

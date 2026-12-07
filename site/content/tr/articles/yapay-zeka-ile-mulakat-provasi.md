@@ -23,7 +23,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Birkaç gün sonra görüşmeniz var, prova yapacak müsait kimse yok ve yanıtlarınızın yanlış sırayla çıkacağı hissi içinizde. **Yapay zeka ile iş görüşmesi provasını** şöyle yapabilirsiniz: ona iş ilanını verin, mülakatçı rolüne girip her seferinde tek soru sormasını isteyin, sesli yanıtlayın ve ancak ondan sonra geri bildirim isteyin. Yalnızca gerçek hikayeler kullanın. Yapay zeka bir antrenman partneridir, işe alınıp alınmayacağınızın hakimi değil.
+Birkaç gün sonra görüşmeniz var, prova yapacak müsait kimse yok ve yanıtlarınızın yanlış sırayla çıkacağı kaygısı içinizde. **Yapay zeka ile iş görüşmesi provasını** şöyle yapabilirsiniz: ona iş ilanını verin, mülakatçı rolüne girip her seferinde tek soru sormasını isteyin, sesli yanıtlayın ve ancak ondan sonra geri bildirim isteyin. Yalnızca gerçek hikayeler kullanın. Yapay zeka bir antrenman partneridir, işe alınıp alınmayacağınızın hakimi değil.
 
 Bu mini proje yaklaşık bir akşam sürer. Sonunda küçük bir hikaye bankanız, bir deneme mülakatının dökümü ve yazılı yanıtlarınızı denetleyen bir betiğiniz olur.
 
@@ -80,7 +80,7 @@ Kurallar:
 Hikaye notlarım: [adlar çıkarılmış olarak yapıştırın]
 ```
 
-Bir rol ve açık, belirli talimatlar vermek [Anthropic'in prompt tavsiyesini](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) izler ve bu fikir diğer asistanlara da taşınır. Herhangi bir sohbet asistanı bunu deneyebilir. Hâlâ bir seferde üç soru soruyorsa 1. kuralı yineleyin. İfadenin davranışı neden değiştirdiğini anlamak için [daha iyi prompt nasıl yazılır](@guide:prompts) yazısına bakın.
+Bir rol ve açık, belirli talimatlar vermek [Anthropic'in istem tavsiyesini](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) izler ve bu fikir diğer asistanlara da taşınır. Herhangi bir sohbet asistanı bunu deneyebilir. Hâlâ bir seferde üç soru soruyorsa 1. kuralı yineleyin. İfadenin davranışı neden değiştirdiğini anlamak için [daha iyi istem nasıl yazılır](@guide:prompts) yazısına bakın.
 
 Süre tutarak sesli yanıtlayın, sonra söylediklerinizi kabaca yazın veya dikte edin. Ekrandan cilalanmış bir yanıt okumak yanlış beceriyi çalıştırır. Aracınızda varsa sesli mod yardımcı olur, ama gizlilik ayarlarını ayrıca kontrol edin.
 
@@ -174,7 +174,7 @@ Ton veya özgüven hakkındaki yorumlara temkinli yaklaşın. Metin sohbeti sesi
 
 Değişikliklerle ikinci bir tur yapın:
 
-1. Notlarınızı gözden kaldırın.
+1. Notlarınızı gözünüzün önünden kaldırın.
 2. Yapay zekadan soru sırasını karıştırmasını isteyin.
 3. Yaptığınız bir hata hakkında bir soru isteyin.
 4. Yanıtlayamayacağınız bir soru isteyin ve bunu dürüstçe söyleme alıştırması yapın.
@@ -196,14 +196,14 @@ Yapıştırmadan önce adresinizi, telefon numaranızı, kimlik numaralarınız�
 
 **Sınırları bilin.** Yapay zeka bu işverenin puanlamasını bilmez ve bir şirket hakkında söylediği kamuya açık bilgiler eski veya yanlış olabilir. Şirketin kendi sayfalarından doğrulayın. Bir arkadaş, mentor veya kariyer danışmanı, sohbetin fark edemeyeceği şeyleri fark edebilir.
 
-## Temel çıkarımlar
+## Önemli çıkarımlar
 
 - Önce gerçek hikayeler yazın, sonra yapay zekanın onları sorgulamasına izin verin.
 - Her seferinde tek soru, sesli yanıt, geri bildirim sonra.
 - Kanıtlayamayacağınız sayıları çıkarın.
-- Yanıtlarınız ezberlenmiş gibi duyulmadan durun.
+- Yanıtlarınız ezber gibi duyulmaya başlamadan önce durun.
 
-Deneme bir beceri açığı ortaya çıkardıysa [30 günlük öğrenme yol haritasıyla](@guide:ai-learning-roadmap) planlayın. Yeniden kullanılabilir daha fazla istem kalıbı için [prompt şablonu kopya kağıdına](@res:prompts) bakın.
+Deneme bir beceri açığı ortaya çıkardıysa [30 günlük öğrenme yol haritasıyla](@guide:ai-learning-roadmap) planlayın. Yeniden kullanılabilir daha fazla istem kalıbı için [istem şablonu kopya kağıdına](@res:prompts) bakın.
 
 ## Sık sorulan sorular
 

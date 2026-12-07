@@ -5,9 +5,9 @@ seo_title: Telefonda Yapay Zeka Uygulamaları: Güvenlik Kontrolü
 description: Telefonda yapay zeka uygulamalarını güvenle kullanın: yayıncıyı kontrol edin, kamera, mikrofon ve rehber erişimini kısın, aboneliği doğru iptal edin.
 order: 238
 category: basics
-tags: AI güvenliği|telefon gizliliği|uygulama izinleri
+tags: yapay zeka güvenliği|telefon gizliliği|uygulama izinleri
 tagkeys: ai-security|ai-privacy
-flow: Yayıncıyı kontrol et>Veri notlarını oku>Az izin ver>Dikkatli paylaş>Sonra gözden geçir
+flow: Yayıncıyı kontrol edin>Veri notlarını okuyun>Az izin verin>Dikkatli paylaşın>Sonra gözden geçirin
 glance: İzinler=yalnızca bir özellik gerektirince|Ekran görüntüleri=önce kırpın|Kaldırmak=Google Play aboneliğini iptal etmez
 anchors: telefonda yapay zeka uygulamaları|yapay zeka uygulamaları telefonda güvenli mi|yapay zeka uygulama izinleri|sahte yapay zeka uygulamaları
 sources: Google Play Help: change app permissions on Android|https://support.google.com/googleplay/answer/9431959;;Google Play Help: Data safety section|https://support.google.com/googleplay/answer/11416267;;Apple: control access to information in apps|https://support.apple.com/guide/iphone/control-access-to-information-in-apps-iph251e92810/ios;;Apple: control access to hardware features|https://support.apple.com/guide/iphone/control-access-to-hardware-features-iph168c4bbd5/ios;;Gemini Apps Privacy Hub|https://support.google.com/gemini/answer/13594961;;OpenAI Help: ChatGPT mobile app FAQ|https://help.openai.com/en/articles/7885016-chatgpt-ios-app-faq;;Google Play Help: cancel a subscription|https://support.google.com/googleplay/answer/7018481
@@ -96,7 +96,7 @@ Simgeyi kaldırmak ayrılmakla aynı şey değildir. [Google Play Yardım](https
 
 Ardından verilerinize karar verin. Saklanmasını istemediğiniz sohbetleri silin. Geri dönmeyecekseniz hesap silme seçeneğini arayın ve önce neleri kaldırdığını okuyun. Son olarak, e-posta, takvim veya bulut depolamaya kurduğunuz bağlantıları o diğer hesabın güvenlik sayfasından geri alın.
 
-## Derine inelim
+## Derine inin
 
 **Rolleri ayırın.** Bazı kişiler gündelik sorular için hiç izni olmayan bir asistan tutar, iş için ise başka bir hesap kullanır. Bu, tek bir hatanın açığa çıkarabileceklerini azaltır.
 

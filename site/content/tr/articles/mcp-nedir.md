@@ -5,11 +5,11 @@ description: MCP, yapay zeka uygulamalarını araçlara ve verilere bağlayan a�
 date: 2026-11-29
 order: 12
 related: agents, claude-code, rag
-value: A copy-paste minimal MCP server, a threat-to-mitigation table based on the spec's own security principles and a pre-install checklist for third-party servers.
+value: Kopyalayıp yapıştırabileceğiniz asgari bir MCP sunucusu, spesifikasyonun kendi güvenlik ilkelerine dayanan bir tehdit-önlem tablosu ve üçüncü taraf sunucular için kurulum öncesi kontrol listesi.
 verified: 2026-12-02
 format: explainer-deep
 opening: mistake
-sources: Introducing the Model Context Protocol (Anthropic, 25 Kasım 2024)|https://www.anthropic.com/news/model-context-protocol;;MCP spesifikasyonu|https://modelcontextprotocol.io/specification/latest;;Build an MCP server (resmî hızlı başlangıç)|https://modelcontextprotocol.io/docs/develop/build-server;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/
+sources: Introducing the Model Context Protocol (Anthropic, 25 Kasım 2024)|https://www.anthropic.com/news/model-context-protocol;;MCP spesifikasyonu|https://modelcontextprotocol.io/specification/latest;;Build an MCP server (resmi hızlı başlangıç)|https://modelcontextprotocol.io/docs/develop/build-server;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/
 ---
 
 MCP ile yapılan en yaygın ilk hata şöyle işler: bir dosya sunucusu bulursunuz, onu tüm kullanıcı klasörünüze yöneltirsiniz, "tıklama kazanmak için" onay isteklerini kapatırsınız ve asistana "ortalığı topla" dersiniz. Protokolde sizi durduran hiçbir şey yoktur, çünkü MCP bir tesisattır, güvenlik sistemi değil. Bu hatadan kaçınmak için MCP'nin ne olduğunu ve her parçanın nerede durduğunu net görmeniz gerekir. Bu rehber tam olarak bunu kuruyor: tek bir benzetmeyle başlayıp tel seviyesindeki ayrıntılarda bitiyor.
@@ -18,7 +18,7 @@ MCP ile yapılan en yaygın ilk hata şöyle işler: bir dosya sunucusu bulursun
 
 ## Tek bir benzetme: evrensel priz
 
-Ortak bir standarttan önce her yapay zeka uygulamasının her araç için özel bir entegrasyona ihtiyacı vardı. Beş uygulama ve on araçla, kurulup bakımı yapılacak elli kadar ayrı bağlantı çıkabilirdi. Sahip olduğunuz her cihaz için ayrı bir soketi olan bir dizüstü bilgisayar düşünün. MCP tek ortak girişdir: bir aracı bir kez MCP sunucusu olarak sararsınız ve MCP konuşan her uygulama ona bağlanabilir. [Spesifikasyon](https://modelcontextprotocol.io/specification/latest), mesajların JSON-RPC 2.0 olduğunu ve tasarımın Language Server Protocol'den ilham aldığını söyler.
+Ortak bir standarttan önce her yapay zeka uygulamasının her araç için özel bir entegrasyona ihtiyacı vardı. Beş uygulama ve on araçla, kurulup bakımı yapılacak elli kadar ayrı bağlantı çıkabilirdi. Her cihaz için ayrı bir soketi olan bir dizüstü bilgisayar düşünün. MCP ise tek bir ortak giriştir: bir aracı bir kez MCP sunucusu olarak sararsınız ve MCP konuşan her uygulama ona bağlanabilir. [Spesifikasyon](https://modelcontextprotocol.io/specification/latest), mesajların JSON-RPC 2.0 olduğunu ve tasarımın Language Server Protocol'den ilham aldığını söyler.
 
 Benzetmenin hatırlanması gereken bir sınırı var: priz yalnızca veri taşır. Öbür uçtaki cihazın güvenilir olup olmadığına karar vermez.
 
@@ -57,14 +57,14 @@ Akış beş adımdır. Sunucuyu yapay zeka uygulamanızda yapılandırırsınız
 
 Pratik kural: **araçlar iş yapar, kaynaklar bilgi sağlar, istemler başlangıç noktası sunar.** Bir sunucu birini ya da üçünü birden sunabilir; her uygulama her kavramı desteklemez, bu yüzden kullandığınız uygulamanın belgelerine bakın.
 
-Sunucular ayrıca iki yerde çalışır. **Yerel sunucular** kendi bilgisayarınızda çalışır, çoğu zaman uygulamanızca başlatılır ve kullanıcı hesabınızın erişebildiği her yere erişebilir. **Uzak sunucular** internette çalışır, genelde bir sağlayıcı tarafından işletilir; yani isteklerinizi ve verilerinizi o sağlayıcıya emanet edersiniz. Hiçbiri kendiliğinden daha güvenli değildir. Sorun: bu sunucuyu kim yazdı, neye erişebilir, verilerimle ne yapıyor? Pratikte MCP, bir [yapay zeka ajanının](@guide:agents) el ve gözlerini edinme yollarından biridir; [Claude Code](@guide:claude-code) gibi araçlar yeteneklerini genişletmek için sunucular kullanabilir ve bir sunucu, asistanın veri getirdiği köprü olarak [RAG](@guide:rag) yaklaşımını tamamlayabilir.
+Sunucular ayrıca iki yerde çalışır. **Yerel sunucular** kendi bilgisayarınızda çalışır, çoğu zaman uygulamanızca başlatılır ve kullanıcı hesabınızın erişebildiği her yere erişebilir. **Uzak sunucular** internette çalışır, genelde bir sağlayıcı tarafından işletilir; yani isteklerinizi ve verilerinizi o sağlayıcıya emanet edersiniz. Hiçbiri kendiliğinden daha güvenli değildir. Asıl soru şu: bu sunucuyu kim yazdı, neye erişebilir, verilerimle ne yapıyor? Pratikte MCP, bir [yapay zeka ajanının](@guide:agents) el ve gözlerini edinme yollarından biridir; [Claude Code](@guide:claude-code) gibi araçlar yeteneklerini genişletmek için sunucular kullanabilir ve bir sunucu, asistanın veri getirdiği köprü olarak [RAG](@guide:rag) yaklaşımını tamamlayabilir.
 
 ## Asgari bir sunucu (Python, stdio)
 
-[Resmî hızlı başlangıç](https://modelcontextprotocol.io/docs/develop/build-server) `mcp[cli]` paketini `uv` ile kurar, Python 3.10 veya üstünü gerektirir ve Python SDK 2.0.0 veya üstünün kullanılmasını söyler. SDK sınıf adları sürümler arasında değiştiği için kopyalamadan önce **güncel belgeyi kontrol edin**.
+[Resmi hızlı başlangıç](https://modelcontextprotocol.io/docs/develop/build-server) `mcp[cli]` paketini `uv` ile kurar, Python 3.10 veya üstünü gerektirir ve Python SDK 2.0.0 veya üstünün kullanılmasını söyler. SDK sınıf adları sürümler arasında değiştiği için kopyalamadan önce **güncel belgeyi kontrol edin**.
 
 ```python
-# Resmî hızlı başlangıca dayanan taslak. Tırnak içindeki adlar yer tutucudur.
+# Resmi hızlı başlangıca dayanan taslak. Tırnak içindeki adlar yer tutucudur.
 from mcp.server import MCPServer
 
 mcp = MCPServer("notes-demo")          # istemcide görünen sunucu adı
@@ -82,17 +82,17 @@ if __name__ == "__main__":
 
 ## Benzetmenin bozulduğu yer: güvenlik iç yüzü
 
-Spesifikasyonun [güvenlik ilkeleri](https://modelcontextprotocol.io/specification/latest), kullanıcıların veri paylaşılmadan ya da herhangi bir araç çağrılmadan önce onay vermesi gerektiğini, araçların keyfi kod çalıştırmayı temsil ettiğini ve sunucuya güvenilmedikçe araç açıklamalarının güvenilmeyen sayılması gerektiğini söyler. Protokol bunu zorlayamaz; host ve siz zorlamalısınız. Genel alışkanlıklar [güvenli kullanım rehberimizde](@guide:safety).
+Spesifikasyonun [güvenlik ilkeleri](https://modelcontextprotocol.io/specification/latest), kullanıcıların veri paylaşılmadan ya da herhangi bir araç çağrılmadan önce onay vermesi gerektiğini, araçların keyfi kod çalıştırmayı temsil ettiğini ve sunucuya güvenilmedikçe araç açıklamalarının güvenilmeyen sayılması gerektiğini söyler. Protokol bunu zorlayamaz; host ve siz zorlamalısınız. Genel alışkanlıkları [güvenli kullanım rehberimizde](@guide:safety) bulabilirsiniz.
 
 | Risk | Örnek | Önlem |
 | --- | --- | --- |
 | Fazla geniş kapsam | Tüm diskinize yöneltilmiş dosya sunucusu | Tek klasör, salt okunur |
 | Güvenilmeyen araç metni | Gizli talimat içeren açıklama ya da sonuç | Yalnızca güvenilir kaynaklar, onayları açık tutun |
-| İçerik yoluyla istem enjeksiyonu | Asistanın okuduğu bir web sayfası | Güvenilmeyen girdi, özel veri ve dışarı gönderen araçları bir arada kullanmayın |
+| İçerik yoluyla prompt injection | Asistanın okuduğu bir web sayfası | Güvenilmeyen girdi, özel veri ve dışarı gönderen araçları bir arada kullanmayın |
 | Aşırı yetki | Silebilen ya da ödeme yapabilen araç | Okuma ve yazma araçlarını ayırın, onay isteyin |
-| Sızan sırlar | Paylaştığınız yapılandırmada token | Ortam değişkenleri, kısa ömürlü ve dar kapsamlı tokenlar |
+| Sızan sırlar | Paylaştığınız yapılandırmada token | Ortam değişkenleri, kısa ömürlü ve dar kapsamlı token'lar |
 
-**İstem enjeksiyonu (prompt injection)**, modelin okuduğu bir web sayfası, e-posta ya da belgedeki metnin, istemediğiniz bir şeyi yaptırmaya çalışan talimatlar içermesidir. Bu riskler [OWASP LLM Uygulamaları İlk 10](https://genai.owasp.org/llm-top-10/) listesindeki Prompt Injection ve Excessive Agency gibi maddelere denk düşer.
+**Prompt injection (istem enjeksiyonu)**, modelin okuduğu bir web sayfası, e-posta ya da belgedeki metnin, istemediğiniz bir şeyi yaptırmaya çalışan talimatlar içermesidir. Bu riskler [OWASP LLM Uygulamaları İlk 10](https://genai.owasp.org/llm-top-10/) listesindeki Prompt Injection ve Excessive Agency gibi maddelere denk düşer.
 
 Üçüncü taraf bir sunucu kurmadan önce beş soruyu cevaplayın: onu kim sürdürüyor ve kaynağı okuyabiliyor musunuz; tam olarak hangi izinleri ya da kapsamları istiyor; kullanıcı haklarınızla yerelde mi, yoksa verileriniz makineden çıkarak uzakta mı çalışıyor; tek kullanımlık bir hesap ve salt okunur erişimle başlayabilir misiniz; onu nasıl kaldıracağınızı ve token'ını nasıl iptal edeceğinizi biliyor musunuz? Sonra küçük başlayın: hassas olmayan notlardan oluşan bir klasör gibi tek bir düşük riskli kullanım, salt okunur erişim, elle onay açık, zararsız test verisi; adım adım genişletin.
 
@@ -106,13 +106,15 @@ Bir asistana araç vermeyi mi planlıyorsunuz? Herhangi bir şeyi bağlamadan ö
 - Pek çok özel entegrasyonun yerine tek bir ortak bağlanma yolu koyar.
 - Sunucular araçlar (eylemler), kaynaklar (veri) ve istemler (şablonlar) sunabilir.
 - Yerel sunucular makinenizde, uzak sunucular çevrimiçi çalışır. Hiçbiri kendiliğinden güvenli değildir.
-- En az yetki ilkesini uygulayın, yalnızca güvendiğiniz sunuculara güvenin, istem enjeksiyonuna dikkat edin ve onayları açık tutun.
+- En az yetki ilkesini uygulayın, yalnızca güvendiğiniz sunuculara güvenin, prompt injection'a dikkat edin ve onayları açık tutun.
 
-**Kaynaklar (kontrol: 2026-12-02)**
+## Kaynaklar
+
+**Son doğrulama: 2026-12-02.**
 
 - [Introducing the Model Context Protocol, Anthropic, 25 Kasım 2024](https://www.anthropic.com/news/model-context-protocol)
 - [MCP spesifikasyonu](https://modelcontextprotocol.io/specification/latest)
-- [Build an MCP server, resmî hızlı başlangıç](https://modelcontextprotocol.io/docs/develop/build-server)
+- [Build an MCP server, resmi hızlı başlangıç](https://modelcontextprotocol.io/docs/develop/build-server)
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
 
 ## Sık sorulan sorular
@@ -133,6 +135,6 @@ API, tek bir hizmetin kendine özgü arayüzüdür. MCP ise yapay zeka uygulamal
 
 Protokol bir şeyleri bağlama yoludur; güvenlik, seçtiğiniz sunuculara, verdiğiniz izinlere ve ayarlarınıza bağlıdır. En az yetkiyi uygulayın ve onayları açık tutun.
 
-### İstem enjeksiyonu nedir?
+### Prompt injection nedir?
 
 Yapay zekanın okuduğu bir web sayfası ya da e-posta gibi metnin, yapay zekaya istemediğiniz bir şeyi yaptırmaya çalışan talimatlar içermesidir. Güçlü araçlar ve güvenilmeyen içerik konusunda dikkatli olmak için iyi bir nedendir.

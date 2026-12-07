@@ -26,7 +26,7 @@ Zaten çalışan bir sohbet hesabınız varken bir araç neden "API anahtarı" y
 
 Uygulamada bir yapay zeka API'si kullanmak şu demektir: programınız web üzerinden bir **istek** gönderir, hizmet anahtarı kontrol eder, işi yapar ve durum kodu ile veri içeren bir **yanıt** döndürür. Rehberin geri kalanı bu cümleyi parçalarına ayırıyor.
 
-## Jargonsuz anlatımla fikir
+## Jargonsuz anlatımla ana fikir
 
 [MDN sözlüğü](https://developer.mozilla.org/en-US/docs/Glossary/API), API'yi bir programın içinde, ekranı kullanan bir kişinin aksine başka yazılımların onunla etkileşmesine izin veren özellikler ve kurallar olarak tanımlar. Ona basit bir sözleşme de der.
 
@@ -165,11 +165,11 @@ Bir isteğe koyduğunuz her şey bilgisayarınızdan çıkar. Müşteri verisi v
 
 ## Kod yazmadan API'lerle nerede karşılaşırsınız
 
-Otomasyon araçları uygulamaları API'leri üzerinden bağlar ve isteği bir formun arkasına gizler. Böyle bir araç anahtar istediğinde, hizmeti sizin hesabınızla çağıracaktır. Yeni başlayanlara yönelik yapay zeka otomasyonu rehberi, adımların nasıl birleştiğini gösterir.
+Otomasyon araçları uygulamaları API'leri üzerinden bağlar ve isteği bir formun arkasına gizler. Böyle bir araç anahtar istediğinde, hizmeti sizin hesabınızla çağıracaktır. [Yeni başlayanlar için yapay zeka otomasyonu](@guide:automation) rehberi, adımların nasıl birleştiğini gösterir.
 
 Yapay zeka modelleri de programınızdan bir işlev çalıştırmasını isteyebilir; bu işlev de bir API çağırabilir. Buna [function calling](@guide:function-calling) denir. [MCP](@guide:mcp) ise yapay zeka uygulamalarını araçlara ve verilere bağlamak için ortak bir protokoldür; böylece her bağlantıyı sıfırdan icat etmek gerekmez.
 
-Bir de ters yön vardır. API'de soran sizin programınızdır. Webhook'ta ise bir şey olduğunda diğer hizmet sizin programınızı çağırır.
+Bir de ters yön vardır. API'de soran sizin programınızdır. [Webhook](@guide:webhook)'ta ise bir şey olduğunda diğer hizmet sizin programınızı çağırır.
 
 ## API'ye ne zaman ihtiyacınız yoktur
 

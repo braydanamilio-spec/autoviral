@@ -6,7 +6,8 @@ date: 2026-11-24
 order: 7
 resource: claude-code
 related: agents, context, prompts
-value: A verified install path, a CLAUDE.md template, and allow/deny permission rules with their precedence.
+value: Doğrulanmış bir kurulum yolu, bir CLAUDE.md şablonu ve öncelik sıralarıyla birlikte izin verme/reddetme kuralları.
+sources: Claude Code hızlı başlangıç|https://code.claude.com/docs/en/quickstart;;Claude projenizi nasıl hatırlar (CLAUDE.md)|https://code.claude.com/docs/en/memory;;İzinleri yapılandırma|https://code.claude.com/docs/en/permissions;;Claude Code komutları başvurusu|https://code.claude.com/docs/en/commands
 verified: 2026-12-02
 format: mini-project
 opening: generic-you-situation
@@ -16,9 +17,11 @@ Terminal açık, önünüzde yarı yarıya anladığınız bir kod klasörü var
 
 **Ortaya çıkacak şey:** atılabilir bir Git deposunda küçük ve test edilmiş bir değişiklik, kısa bir CLAUDE.md ve iki izin kuralı.
 
-**Süre:** 30-60 dakika. **Gerekenler:** bir terminal (macOS, Linux ya da desteklenen bir kurulumla Windows), Git ve Claude Code'u kapsayan bir hesap. [Hızlı başlangıç sayfasına](https://code.claude.com/docs/en/quickstart) göre bu, bir Claude aboneliği (Pro, Max, Ultra, Team veya Enterprise), bir Claude Console hesabı ya da desteklenen bir bulut sağlayıcısı demek. Planlar ve limitler değiştiği için güncel sayfaya bakın.
+**Süre:** 30-60 dakika. **Gerekenler:** bir terminal (macOS, Linux ya da desteklenen bir kurulumla Windows), Git ve Claude Code'u kapsayan bir hesap. [Hızlı başlangıç sayfasına](https://code.claude.com/docs/en/quickstart) göre bu, bir Claude aboneliği (Pro, Max, Ultra, Team veya Enterprise), bir Claude Console hesabı ya da desteklenen bir bulut sağlayıcısı demek. Planlar ve sınırlar değiştiği için güncel sayfaya bakın.
 
-## Kilometre taşı 0: güvenli bir deneme alanı (5 dk)
+## Projeyi kilometre taşı kilometre taşı kurun
+
+### Kilometre taşı 0: güvenli bir deneme alanı (5 dk)
 
 Bozulmasına gönlünüzün razı olduğu küçük bir proje seçin: yan projenizin bir kopyası ya da tek bir fonksiyon ve tek bir test içeren yeni bir klasör. Git altına alıp commit atın; böylece her değişikliği incelemek ve geri almak kolay olur.
 
@@ -29,7 +32,7 @@ git switch -c claude-deneme
 
 **Beklenen sonuç:** yeni bir dalda temiz bir çalışma ağacı. `git status` değişiklik gösteriyorsa önce commit atın ya da stash'leyin.
 
-## Kilometre taşı 1: kurulum ve başlatma (10 dk)
+### Kilometre taşı 1: kurulum ve başlatma (10 dk)
 
 2026-12-02 itibarıyla [hızlı başlangıç](https://code.claude.com/docs/en/quickstart) macOS, Linux ve WSL için yerel yükleyiciyi (`curl -fsSL https://claude.ai/install.sh | bash`) önerilen yol olarak listeliyor; Homebrew, WinGet ve Windows seçenekleri de var. Komutlar değişebildiği için kopyalamadan önce o sayfayı doğrulayın. `curl | bash` uzak bir betiği çalıştırır; kuruluşunuzun politikası gerektiriyorsa önce betiği okuyun.
 
@@ -41,13 +44,13 @@ claude
 
 **Beklenen sonuç:** bir sürüm numarası yazılır; ilk çalıştırmada oturum açma adımları size yol gösterir, ardından isteklerinizi günlük dille yazabileceğiniz bir komut istemi görürsünüz.
 
-## Kilometre taşı 2: salt okunur tur (5 dk)
+### Kilometre taşı 2: salt okunur tur (5 dk)
 
 Şunu yazın: "Bu projeye genel bir bakış ver: ne yapıyor, nasıl organize edilmiş ve nasıl çalıştırılır?" Hem kod tabanınızı anlayıp anlamadığını hem de dosyaları nasıl okuduğunu görürsünüz. Diskte hiçbir şey değişmemeli.
 
 **Beklenen sonuç:** sade bir özet. `git status` ile ağacın hâlâ temiz olduğunu doğrulayın.
 
-## Kilometre taşı 3: CLAUDE.md oluşturma (5 dk)
+### Kilometre taşı 3: CLAUDE.md oluşturma (5 dk)
 
 `/init` komutunu çalıştırın. Proje analiz edilir ve derleme ile test komutlarını, kuralları ve önemli klasörleri içeren bir **CLAUDE.md** yazılır. Dosyayı açıp yanlış ya da belirsiz her şeyi silin. Anthropic'in [bellek belgeleri](https://code.claude.com/docs/en/memory) dosyanın zorlama değil bağlam olarak ele alındığını söylüyor ve her dosyayı yaklaşık 200 satırın altında tutmayı öneriyor. Başlangıç şablonu (köşeli parantezler yer tutucudur):
 
@@ -63,7 +66,7 @@ claude
 
 **Beklenen sonuç:** proje kökünde kısa bir CLAUDE.md ve gerçekten testlerinizi çalıştıran bir komut.
 
-## Kilometre taşı 4: önce plan, sonra küçük bir değişiklik (10 dk)
+### Kilometre taşı 4: önce plan, sonra küçük bir değişiklik (10 dk)
 
 Düşük riskli bir iş seçin: "Tarihleri ayrıştıran fonksiyon için bir birim testi ekle." Önce plan isteyin: "Değiştireceğin dosyaları içeren bir plan öner. Henüz hiçbir şeyi düzenleme." Terminaliniz Claude'un plan önerip onayınızı beklediği bir plan modu sunabilir; hızlı başlangıca göre `Shift+Tab` izin modları arasında geçiş yapar. Sonra onaylayın.
 
@@ -73,7 +76,7 @@ Her izin isteğini okuyun. Bir kez onaylayabilir, oturum boyunca onaylayabilir y
 
 **Beklenen sonuç:** anladığınız bir plan, ardından yalnızca beklediğiniz dosyalara dokunan küçük bir fark (diff).
 
-## Kilometre taşı 5: doğrulamayı kendiniz yapın (5 dk)
+### Kilometre taşı 5: doğrulamayı kendiniz yapın (5 dk)
 
 ```
 git diff
@@ -84,7 +87,7 @@ Farkı okuyun. "Testler geçti" sözüne güvenmek yerine testleri kendiniz çal
 
 **Beklenen sonuç:** testler kendi terminalinizde geçiyor ve değişen her satırı açıklayabiliyorsunuz. Sonra deneme dalınıza `git commit` atın.
 
-## Kilometre taşı 6: iki kural sabitleyin (5 dk)
+### Kilometre taşı 6: iki kural sabitleyin (5 dk)
 
 [İzin belgeleri](https://code.claude.com/docs/en/permissions) izin ver (allow), sor (ask) ve reddet (deny) kurallarını anlatır; denetim sırası reddet, sor, izin ver şeklindedir, yani reddetme her zaman kazanır. Belgenin kendi sözdizimine dayanan bir örnek (dosya konumu ve anahtarlar değişebilir, belgeye bakın):
 
@@ -109,13 +112,13 @@ Farkı okuyun. "Testler geçti" sözüne güvenmek yerine testleri kendiniz çal
 - **Uzun oturumda cevaplar sapıyor.** Yeni görevde `/clear`, uzun görevde `/compact` kullanın; bu, [bağlam penceresi](@guide:context) alışkanlıklarının parçasıdır.
 - **İzin soruları bitmiyor.** `Bash(git *)` gibi geniş bir kurala sığınmayın; her git alt komutuna izin verir.
 
-## Derinlemesine: bellek, maliyet ve sınırlar
+## Derine inin: bellek, maliyet ve sınırlar
 
-Claude Code, uzun oturumlarda dosya içerikleri ve komut çıktılarıyla dolan bir bağlam penceresinde çalışır; kullanım da planınız ya da API faturanız üzerinden [token](@guide:tokens) olarak sayılır. CLAUDE.md dosyasını kısa tutun, çünkü sık yüklenir; bu tür araçların arkasındaki sistemler tekrarlanan bağlamı uygun maliyetli tutmak için [prompt caching](@guide:caching) yöntemine dayanır. Belgeye göre her oturum taze bir bağlam penceresiyle başlar; kalıcı kurallar sohbette değil CLAUDE.md içinde durmalıdır. Claude Code, yazılım işine uzmanlaşmış bir [yapay zeka ajanıdır](@guide:agents); araçları bağlamak için [MCP rehberine](@guide:mcp) bakın.
+Claude Code, uzun oturumlarda dosya içerikleri ve komut çıktılarıyla dolan bir bağlam penceresinde çalışır; kullanım da planınız ya da API faturanız üzerinden [token](@guide:tokens) olarak sayılır. CLAUDE.md dosyasını kısa tutun, çünkü sık yüklenir; bu tür araçların arkasındaki sistemler tekrarlanan bağlamı uygun maliyetli tutmak için [prompt caching](@guide:caching) yöntemine dayanır. Belgeye göre her oturum taze bir bağlam penceresiyle başlar; kalıcı kurallar sohbette değil CLAUDE.md içinde durmalıdır. Claude Code, yazılım işine uzmanlaşmış bir [yapay zeka ajanıdır](@guide:agents); CLAUDE.md'nin tam anlatımı için [CLAUDE.md proje kurulumu](@guide:claude-md-project-setup), araçları bağlamak için [MCP rehberi](@guide:mcp) sayfalarına bakın.
 
 **Güvenlik alışkanlıkları:** sırları aracın okuyabileceği dosyalarda tutmayın; ortam değişkenlerini ve yok sayma listelerini kullanın. Issue ya da web sayfası gibi güvenilmeyen içeriklere dikkat edin, çünkü aracı yönlendirmeye çalışan metin barındırabilirler. Riskli denemeleri bir dalda yapın.
 
-**Bu öneriler ne zaman geçerli değil?** Terminal kullanmıyorsanız Claude Code masaüstü uygulamasında, web'de ve IDE entegrasyonlarında da bulunur; oradaki adımlar farklıdır. Ekibinizin yönetilen ayarları varsa yöneticinizin kuralları sizinkileri geçersiz kılabilir. Çıktıya, hızlı çalışan bir genç meslektaşın işi gibi yaklaşın: faydalı, çoğu zaman doğru, ama her zaman gözden geçirmeye değer.
+**Bu ne zaman geçerli değil?** Terminal kullanmıyorsanız Claude Code masaüstü uygulamasında, web'de ve IDE entegrasyonlarında da bulunur; oradaki adımlar farklıdır. Ekibinizin yönetilen ayarları varsa yöneticinizin kuralları sizinkileri geçersiz kılabilir. Çıktıya, hızlı çalışan bir genç meslektaşın işi gibi yaklaşın: faydalı, çoğu zaman doğru, ama her zaman gözden geçirmeye değer.
 
 Temel bilgileri terminalinizin yanında tutmak için aşağıdaki ücretsiz [özet kılavuzu](@res:claude-code) indirin.
 
@@ -132,7 +135,7 @@ Temel bilgileri terminalinizin yanında tutmak için aşağıdaki ücretsiz [öz
 - [Claude Code hızlı başlangıç](https://code.claude.com/docs/en/quickstart)
 - [Claude projenizi nasıl hatırlar (CLAUDE.md)](https://code.claude.com/docs/en/memory)
 - [İzinleri yapılandırma](https://code.claude.com/docs/en/permissions)
-- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Claude Code komutları başvurusu](https://code.claude.com/docs/en/commands)
 
 ## Sık sorulan sorular
 
@@ -142,7 +145,7 @@ Temel aşinalık çok yardımcı olur, çünkü değişikliklerin doğru ve güv
 
 ### Claude Code ücretsiz mi?
 
-Erişim, Anthropic'in güncel planlarına ve API fiyatlarına bağlıdır; bunlar değişir. Nelerin dahil olduğunu ve kullanım limitlerini resmî siteden kontrol edin.
+Erişim, Anthropic'in güncel planlarına ve API fiyatlarına bağlıdır; bunlar değişir. Nelerin dahil olduğunu ve kullanım sınırlarını resmî siteden kontrol edin.
 
 ### Claude Code projemi bozabilir mi?
 

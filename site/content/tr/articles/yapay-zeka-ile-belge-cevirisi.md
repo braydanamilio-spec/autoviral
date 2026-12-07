@@ -8,11 +8,11 @@ tags: yapay zeka çevirisi|sözlük|belgeler
 tagkeys: ai-translation|glossary|documents
 flow: Metni çıkarın>Sözlükte anlaşın>Bölüm bölüm çevirin>Kodla kontrol edin>İnsan incelemesi
 glance: Temel araç=onaylı bir sözlük|Kontrol=terimler, sayılar, yer tutucular|Yine gerekli=hedef dili bilen bir okur
-anchors: yapay zeka ile belge çevirisi|yapay zeka çeviri sözlüğü|tutarlı terminoloji çevirisi|AI belge çevirisi
+anchors: yapay zeka ile belge çevirisi|yapay zeka çeviri sözlüğü|tutarlı terminoloji çevirisi|yapay zeka belge çevirisi
 sources: DeepL API: glossaries|https://developers.deepl.com/api-reference/multilingual-glossaries;;Google Cloud Translation: glossaries|https://docs.cloud.google.com/translate/docs/advanced/glossary;;Claude: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;Python: unicodedata|https://docs.python.org/3/library/unicodedata.html
 related: prompts, ai-summarize-documents, hallucination, safety
 level: Başlangıç
-value: Sözlükle başlayan bir rutin ve örtüşen terimleri ele alıp eksik terimleri, değişen sayıları ve kaybolan yer tutucuları bildiren test edilmiş bir standart kütüphane denetleyicisi.
+value: Sözlükle başlayan bir rutin ve örtüşen terimleri ele alıp eksik terimleri, değişen sayıları ve kaybolan yer tutucuları bildiren, test edilmiş, standart kitaplıkla yazılmış bir denetleyici.
 format: mistakes
 opening: mistake
 date: 2027-02-15
@@ -61,11 +61,11 @@ Paragraf aralarını, sayıları, tarihleri ve {süslü parantez} içindeki metn
 Bir cümle belirsizse ya da bir terim sözlükte yoksa, çeviriden sonra listele.
 ```
 
-[Anthropic'in istem rehberi](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), talimatları girdiden ayırmak için XML tarzı etiketler kullanmayı, uzun belgeleri başa yakın koymayı ve bir talimatın gerekçesini açıklamayı önerir. Bu konuda daha fazlası [daha net istem yazmak](@guide:prompts) yazısında. Modeli bir API üzerinden çağırıyorsanız kalıcı kuralları bir sistem istemine koyun.
+[Anthropic'in istem rehberi](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), talimatları girdiden ayırmak için XML tarzı etiketler kullanmayı, uzun belgeleri başa yakın koymayı ve bir talimatın gerekçesini açıklamayı önerir. Bu konuda daha fazlası [daha net istem yazmak](@guide:prompts) yazısında. Modeli bir API üzerinden çağırıyorsanız kalıcı kuralları bir [sistem istemine](@guide:system-prompts) koyun.
 
 ## Hata 3: aracın sözlüğünün sandığınız gibi davrandığını varsaymak
 
-Özel çeviri hizmetlerinde sözlük özellikleri vardır ve önce okumaya değer kuralları olur. Aşağıdaki noktalar 2026-12-05 tarihinde resmi sayfalarda yer alıyordu.
+Özel çeviri hizmetlerinde sözlük özellikleri vardır ve önce okumaya değer kuralları olur. Aşağıdaki noktalar 2026-12-05'te resmi sayfalarda yer alıyordu.
 
 | Hizmet | Sayfası ne diyor |
 | --- | --- |
@@ -76,7 +76,7 @@ Bunlar geliştirici API'leridir. Aynı şirketin tüketici uygulaması ya da web
 
 ## Hata 4: yalnızca baştan sona okuyarak kontrol etmek
 
-Akıcı bir çeviri yine de bir cümleyi düşürebilir, 30 günü 60 yapabilir ya da bir rol adını değiştirebilir. Betik üslubu yargılayamaz ama sayılabilir şeyleri karşılaştırabilir. Aşağıdaki yalnızca Python 3.9 ya da üstünü gerektirir; ağ ve anahtar istemez. Şunları yapar:
+Akıcı bir çeviri yine de bir cümleyi düşürebilir, 30 günü 60 yapabilir ya da bir rol adını değiştirebilir. Betik üslubu yargılayamaz ama sayılabilir şeyleri karşılaştırabilir. Aşağıdaki betik yalnızca Python 3.9 ya da üstünü gerektirir; ağ ve anahtar istemez. Şunları yapar:
 
 1. iki sütunlu bir sözlük yükler ve yinelenen ya da boş hücreleri reddeder;
 2. önce uzun terimleri sayar, böylece "workspace owner" içindeki "workspace" iki kez sayılmaz;
@@ -200,11 +200,11 @@ Sözlüğe kaynak kod gibi davranın. Sürüm verin, her değişikliği kimin on
 
 Çok sayıda dosyada yalnızca kaynak terimi o bölümde geçen sözlük satırlarını gönderin. Bu istekleri kısa tutar ve inceleyicinin hangi kuralların uygulandığını görmesini kolaylaştırır. Birkaç zor paragraf için onaylı bir çeviri çifti saklayın ve model ya da istem değiştirdiğinizde [yapay zeka yanıtlarını test etme](@guide:llm-eval) yazısındaki gibi yeniden çalıştırın.
 
-Bu yaklaşımın yetmediği durumlar: onaylı, yeminli ya da düzenlemeye tabi çevirilerin kendi gereklilikleri vardır ve yapay zeka taslağı bunları tek başına karşılamaz. Belgeyi alacak kuruma neyi kabul ettiğini sorun.
+Bu yaklaşım ne zaman yetmez? Onaylı, yeminli ya da düzenlemeye tabi çevirilerin kendi gereklilikleri vardır ve yapay zeka taslağı bunları tek başına karşılamaz. Belgeyi alacak kuruma neyi kabul ettiğini sorun.
 
 ## Sık sorulan sorular
 
-### Yapay zeka bütün bir PDF'i düzeni koruyarak çevirebilir mi?
+### Yapay zeka bütün bir PDF'yi düzeni koruyarak çevirebilir mi?
 
 Bazı hizmetler belge dosyalarını doğrudan çevirir, ama sonuç biçime ve ürüne bağlıdır. Güvenmeden önce tablolu, dipnotlu ve üstbilgili birkaç sayfayı kontrol edin ve sayıları orijinalle karşılaştırın.
 
@@ -218,4 +218,4 @@ Sözlük uzun bir istemin içine gömülmüş olabilir, terim başka bir dilbilg
 
 ### Genel bir sohbet botu mu, çeviri hizmeti mi daha iyi?
 
-Dil çiftine ve metne bağlıdır. Aynı temsili sayfayı ikisiyle de çevirin, sonra hedef dili okuyan birine hangisinin hangisi olduğunu bilmeden karşılaştırtın.
+Dil çiftine ve metne bağlıdır. Aynı örnek sayfayı ikisiyle de çevirin, sonra hedef dili okuyan birine hangisinin hangisi olduğunu bilmeden karşılaştırtın.

@@ -22,7 +22,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Dükkanınızın sipariş sistemi bir ödemenin ne zaman gerçekleştiğini anında bilmek zorunda, bu yüzden ödeme servisine sunucunuzdaki bir URL'yi veriyorsunuz. O andan sonra o URL'yi öğrenen herkes de ona "ödendi" diyen bir mesaj gönderebilir. Webhook sorununun tamamı bu tek sahnededir.
+Dükkânınızın sipariş sistemi bir ödemenin ne zaman gerçekleştiğini anında bilmek zorunda, bu yüzden ödeme servisine sunucunuzdaki bir URL'yi veriyorsunuz. O andan sonra o URL'yi öğrenen herkes de ona "ödendi" diyen bir mesaj gönderebilir. Webhook sorununun tamamı bu tek sahnededir.
 
 **Webhook**, bir şey olduğunda bir servisin URL'nize gönderdiği HTTP isteğidir, genellikle bir `POST`. Onu güvenle kabul etmek için: gönderenle paylaştığınız sırla **ham istek gövdesinin** HMAC'ini hesaplayın, imza başlığıyla sabit sürede karşılaştırın, eski veya yinelenen teslimatları reddedin ve ancak ondan sonra harekete geçin. Bu mini projede bu denetimleri kurup onlara kendiniz saldıracaksınız.
 
@@ -37,7 +37,7 @@ Normal bir [API](@guide:what-is-api) çağrısında programınız sorar, servis 
 | Ana risk | Boşa çağrılar, [hız sınırları](@guide:rate-limit-429) | Sahte, yinelenen veya kaçırılan teslimatlar |
 | Nasıl yetişirsiniz | Sonraki sorgu | Sunuluyorsa gönderenin yeniden denemesi veya yeniden teslim aracı |
 
-Kodsuz araçlarda webhook çoğu zaman bir iş akışını başlatan tetikleyicidir. Durumunuz buysa yapay zeka otomasyonu temelleri ve ilk otomasyon planlayıcısıyla başlayın ve aracınızın hangi imza denetimlerini yaptığına bakın.
+Kodsuz araçlarda webhook çoğu zaman bir iş akışını başlatan tetikleyicidir. Durumunuz buysa [yapay zeka otomasyonu temelleri](@guide:automation) ve [ilk otomasyon planlayıcısıyla](@res:automation) başlayın ve aracınızın hangi imza denetimlerini yaptığına bakın.
 
 ## İmza nasıl çalışır
 
@@ -215,7 +215,7 @@ GitHub'ın şeması yükü zaman damgası olmadan imzalar. [En iyi uygulamalar](
 - Bellekteki küme ve listeyi bir veritabanı ve gerçek bir kuyrukla değiştirin. "Kimliği kaydet" ile "kuyruğa al" işlemlerinin, kimlik üzerinde benzersizlik kısıtıyla birlikte başarılı veya başarısız olmasını sağlayın.
 - Hızlı yanıt verin. GitHub 10 saniye içinde 2xx yanıtı bekler; Stripe yavaş işlerden önce yanıt ister.
 - Herkese açık bir alıcıyı `http.server` üzerine kurmayın; [belgeleri](https://docs.python.org/3/library/http.server.html) üretim için önerilmediğini söyler.
-- Reddedilen istekleri nedenleriyle birlikte loglayın, ama sırrı veya yükün tamamını değil.
+- Reddedilen istekleri nedenleriyle birlikte günlüğe yazın, ama sırrı veya yükün tamamını değil.
 
 Bazı çatılar, siteler arası istek sahteciliği (CSRF) korumasıyla dışarıdan gelen `POST` isteklerini engeller. Stripe, webhook rotasını muaf tutmanız gerekebileceğini belirtir. Bunu yalnızca bu rota için ve yalnızca imza denetimi yerindeyken yapın.
 
@@ -239,13 +239,13 @@ Bu rehberde bir hata bulursanız lütfen [bize bildirin](@page:contact).
 
 ### URL'deki gizli bir token yeterli mi?
 
-Daha zayıftır. URL'ler loglara ve ekran görüntülerine düşme eğilimindedir ve token, gövdenin değiştirilip değiştirilmediği hakkında hiçbir şey söylemez. Gönderen imza sunuyorsa imza kullanın.
+Daha zayıftır. URL'ler günlüklere ve ekran görüntülerine düşme eğilimindedir ve token, gövdenin değiştirilip değiştirilmediği hakkında hiçbir şey söylemez. Gönderen imza sunuyorsa imza kullanın.
 
 ### Sağlayıcım webhook'ları imzalamıyorsa ne yapmalıyım?
 
 Çağrıyı yalnızca bir ipucu sayın. İşlem yapmadan önce gerçek nesneyi kendi kimlik bilgilerinizle sağlayıcının API'sinden çekin ve erişimi sağlayıcının belgelediği diğer yollarla kısıtlayın.
 
-### Sır doğru olduğu halde doğrulama neden başarısız oluyor?
+### Sır doğru olduğu hâlde doğrulama neden başarısız oluyor?
 
 Ham baytları imzaladığınızı, tam bu uç nokta ve moda ait sırrı kullandığınızı, zaman damgasını veya öneki sağlayıcının anlattığı gibi eklediğinizi ve hex'i hex ile karşılaştırdığınızı kontrol edin.
 

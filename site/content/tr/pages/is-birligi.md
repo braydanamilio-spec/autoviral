@@ -26,7 +26,7 @@ Kitlemiz yapay zeka araçlarını öğrenen kişilerden oluşur: öğrenciler, s
 | --- | --- |
 | Ortaklık (affiliate) programı | Gerçekten kullandığımız bir aracı, ilgili bir rehberde açıkça belirtilmiş bir ortaklık bağlantısıyla öneririz. |
 | Sponsorlu rehber | Ürününüz hakkında yazılı bir rehber veya eğitim. Sponsorlu olduğu açıkça belirtilir. |
-| Video entegrasyonu | Videolarımızda kısa, etiketli bir bahsetme ya da gösterim. |
+| Video entegrasyonu | Videolarımızda kısa, etiketli bir anma ya da gösterim. |
 | Kaynak sponsorluğu | Aracınızın ücretsiz bir kontrol listesinde ya da kopya kağıdında yer alması. Açıkça etiketlenir. |
 | Ürün erişimi | Dürüst bir test için aracınıza ücretsiz erişim; olumlu yorum yayımlama zorunluluğu yoktur. |
 

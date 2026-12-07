@@ -1,20 +1,20 @@
 ---
 id: caching
-title: Prompt Caching Mini Proje: 45 Dakikada Önbellek İsabeti
+title: Prompt Caching Mini Projesi: 45 Dakikada Önbellek İsabeti
 description: Prompt caching'in çalıştığını kanıtlayan küçük bir betik yazın: önbelleği oluşturun, okuyun, bilerek bozun ve kendi başa baş noktanızı hesaplayın.
 date: 2026-11-20
 order: 3
 resource: caching
 related: tokens, context, claude-code
-value: Adds a break-even calculation from published price multipliers, a correct cache_control snippet and a hit-rate debugging runbook.
+value: Yayımlanmış fiyat çarpanlarından başa baş hesabı, doğru bir cache_control örneği ve isabet oranı için hata ayıklama sırası.
 verified: 2026-12-02
 format: mini-project
 opening: quote-from-docs
 ---
 
-Anthropic'in prompt caching dokümantasyonu, kendi cümlelerimizle özetlersek, sağlayıcının isteminizin saklanmış bir önekini yeniden işlemek yerine yeniden kullanabildiğini ve kullanım raporunun ne kadarının yazıldığını, ne kadarının okunduğunu gösterdiğini söylüyor. OpenAI ve Google'ın rehberleri aynı fikri kendi ayrıntılarıyla anlatıyor. Bunu okuyup onaylamak kolay; ama rakamların kendi ekranınızda değiştiğini görmek çok daha iyi.
+Anthropic'in prompt caching belgeleri, kendi cümlelerimizle özetlersek, sağlayıcının isteminizin saklanmış bir önekini yeniden işlemek yerine yeniden kullanabildiğini ve kullanım raporunun ne kadarının yazıldığını, ne kadarının okunduğunu gösterdiğini söylüyor. OpenAI ve Google'ın rehberleri aynı fikri kendi ayrıntılarıyla anlatıyor. Bunu okuyup onaylamak kolay; ama rakamların kendi ekranınızda değiştiğini görmek çok daha iyi.
 
-Bu mini projede küçük bir Python betiği yazacak, dört kez çalıştıracak ve önbelleğin yazılmasını, isabet almasını, bozulmasını ve toparlanmasını izleyeceksiniz. 30 ile 45 dakika ve birkaç kuruşluk API kullanımı yeterli. Ortamda bir Anthropic API anahtarına ve Python 3'e ihtiyacınız var. Yalnızca sohbet uygulamaları kullanıyorsanız önbelleği kendiniz yönetemezsiniz (kullandığınız araçlar arka planda yapıyor olabilir); yine de aşağıdaki zihinsel model uzun istemlerinizi kurgulamanıza yardım eder.
+Bu mini projede küçük bir Python betiği yazacak, dört kez çalıştıracak ve önbelleğin yazılmasını, isabet almasını, bozulmasını ve toparlanmasını izleyeceksiniz. 30 ile 45 dakika ve birkaç kuruşluk API kullanımı yeterli. Ortamda bir Anthropic API anahtarı ve Python 3 gerekir. Yalnızca sohbet uygulamaları kullanıyorsanız önbelleği kendiniz yönetemezsiniz (kullandığınız araçlar arka planda yapıyor olabilir); yine de aşağıdaki zihinsel model uzun istemlerinizi kurgulamanıza yardım eder.
 
 ## Neden uğraşmalı? Sorun tek paragrafta
 
@@ -78,7 +78,7 @@ elif mode == "c":   # öneki bilerek bozar
 
 `python cache_test.py a` çalıştırın.
 
-**Beklenen sonuç:** `olusturulan` büyük bir sayıdır (önekinizin boyutu), `okunan` 0'dır, `onbelleksiz` küçüktür (yalnızca sorunuz). Dokümantasyona göre toplam girdi okunan, oluşturulan ve önbelleksiz token'ların toplamıdır. Yazma normal girdiden biraz pahalı olabilir; giriş bileti budur.
+**Beklenen sonuç:** `olusturulan` büyük bir sayıdır (önekinizin boyutu), `okunan` 0'dır, `onbelleksiz` küçüktür (yalnızca sorunuz). Belgelere göre toplam girdi okunan, oluşturulan ve önbelleksiz token'ların toplamıdır. Yazma normal girdiden biraz pahalı olabilir; giriş bileti budur.
 
 ### Adım 3: Önbellekten okuyun (5 dakika)
 
@@ -105,7 +105,7 @@ Diğer yaygın bozucular: üst kısma konan kullanıcı adı ya da rastgele kiml
 
 ### Adım 5: Kendi başa baş noktanızı hesaplayın (5 ile 10 dakika)
 
-Anthropic'in 2026-12-02'de kontrol ettiğimiz yayımlı çarpanlarıyla (varsayılan 5 dakikalık ömür için yazma 1,25x, 1 saatlik seçenek için 2x, okuma varsayılan olarak 0,1x), maliyet "önek boyutu x temel girdi fiyatı" birimiyle şöyledir:
+Anthropic'in 2026-12-06'da kontrol ettiğimiz yayımlı çarpanlarıyla (varsayılan 5 dakikalık ömür için yazma 1,25x, 1 saatlik seçenek için 2x, çoğu modelde okuma 0,1x; belgeler bazı yeni modeller için daha düşük okuma çarpanları listeler, Opus 5.5 ve Sonnet 5.5 için 0,05x, bu yüzden kendi modelinizin satırını kullanın), maliyet "önek boyutu x temel girdi fiyatı" birimiyle şöyledir:
 
 | Önbellek ömrü içindeki istek sayısı (N) | Önbelleksiz | Önbellekli |
 | --- | --- | --- |
@@ -113,7 +113,7 @@ Anthropic'in 2026-12-02'de kontrol ettiğimiz yayımlı çarpanlarıyla (varsay�
 | 2 | 2 | 1,35 |
 | 10 | 10 | 2,15 |
 
-Formül `1,25 + 0,1 x (N - 1)`; her isteğin isabet aldığını varsayar. Tek seferlik istemlerde önbellek kaybettirir. İstekler 5 dakikadan seyrek gelirse her biri yeniden yazma bedelini öder; bu durumda 1 saatlik seçenek daha uygun olabilir. Hesabı sağlayıcınızın güncel fiyat listesiyle yenileyin. Diğer sağlayıcılar farklıdır: OpenAI'ın [prompt caching rehberi](https://developers.openai.com/api/docs/guides/prompt-caching), desteklenen modellerde önbelleğin varsayılan olarak açık olduğunu ve önbellekli girdide modele göre yüzde 95'e varan indirim uygulandığını söyler; Google'ın [Gemini önbellek dokümanları](https://aistudio.google.com/docs/caching) ise örtük önbelleği (yazma ek ücreti yok) ve sizin yönettiğiniz açık önbelleği anlatır.
+Formül `1,25 + 0,1 x (N - 1)`; her isteğin isabet aldığını varsayar. Tek seferlik istemlerde önbellek kaybettirir. İstekler 5 dakikadan seyrek gelirse her biri yeniden yazma bedelini öder; bu durumda 1 saatlik seçenek daha uygun olabilir. Hesabı sağlayıcınızın güncel fiyat listesiyle yenileyin. Diğer sağlayıcılar farklıdır: OpenAI'ın [prompt caching rehberi](https://developers.openai.com/api/docs/guides/prompt-caching), desteklenen modellerde önbelleğin varsayılan olarak açık olduğunu ve önbellekli girdide modele göre yüzde 95'e varan indirim uygulandığını söyler; Google'ın [Gemini önbellek belgeleri](https://aistudio.google.com/docs/caching) ise örtük önbelleği (yazma ek ücreti yok) ve sizin yönettiğiniz açık önbelleği anlatır.
 
 **Beklenen sonuç:** kendi trafiğiniz için önbelleğin kazanmaya başladığı N değeri.
 
@@ -130,9 +130,9 @@ Beklediğiniz hâlde `okunan` 0 kalıyorsa şu sırayla gidin:
 
 ## Derine inin
 
-**Önbellek nereye oturur?** Önbellek, birkaç maliyet kolundan biridir. Kısa istemler her türden token'ı azaltır, küçük modeller token başı fiyatı düşürür, [RAG](@guide:rag) belgenin tamamını göndermeyi önler, geçmişi özetlemek uzun sohbetleri kısaltır. Yaygın bir tasarım; önbellekli sabit bir sistem istemi, ilgili belgeler için getirme ve önceki turların kısa özetini birleştirir ([istem alışkanlıkları](@guide:prompts) de burada işe yarar). Önbellekteki token'lar yine de pencerede yer kaplar: önbellek ne ödediğinizi değiştirir, sayılıp sayılmadığını değil. [Bağlam penceresi rehberimize](@guide:context) bakın.
+**Önbellek nereye oturur?** Önbellek, birkaç maliyet kolundan biridir. Kısa istemler her türden token'ı azaltır, küçük modeller token başı fiyatı düşürür, [RAG](@guide:rag) belgenin tamamını göndermeyi önler, geçmişi özetlemek uzun sohbetleri kısaltır. Yaygın bir tasarım; önbellekli sabit bir [sistem istemi](@guide:system-prompts), ilgili belgeler için getirme ve önceki turların kısa özetini birleştirir ([istem alışkanlıkları](@guide:prompts) de burada işe yarar). Önbellekteki token'lar yine de pencerede yer kaplar: önbellek ne ödediğinizi değiştirir, sayılıp sayılmadığını değil. [Bağlam penceresi rehberimize](@guide:context) bakın.
 
-**Ömür ve sınırlar.** Saklanan durum geçicidir, çoğu zaman dakikalarla ölçülür ve yeniden kullanıldıkça tazelenir. Sağlayıcılar işaretleyebileceğiniz önbellek noktası sayısını da sınırlar. Süreler ve asgari değerler sık değişir; modeliniz için güncel dokümana bakın.
+**Ömür ve sınırlar.** Saklanan durum geçicidir, çoğu zaman dakikalarla ölçülür ve yeniden kullanıldıkça tazelenir. Sağlayıcılar işaretleyebileceğiniz önbellek noktası sayısını da sınırlar. Süreler ve asgari değerler sık değişir; modeliniz için güncel belgelere bakın.
 
 **Zaten kullandığınız önbellek.** Birçok kodlama asistanı uzun oturumlar ucuz kalsın diye arka planda önbellek kullanır. Bağlamın başında sabit bir proje tanımı tutmak yeniden kullanımı kolaylaştırır. Proje dosyalarının ve oturumların nasıl işlediğini [Claude Code rehberimizde](@guide:claude-code) bulabilirsiniz.
 
@@ -145,12 +145,14 @@ Beklediğiniz hâlde `okunan` 0 kalıyorsa şu sırayla gidin:
 - Prompt caching, birebir aynı istem önekinin işlenmiş hâlini yeniden kullanır.
 - Tekrar eden içerikte maliyeti ve gecikmeyi düşürür; tek seferlik istemde düşürmez.
 - Sabit içeriği başa, değişeni sona koyun.
-- Bir yazıdaki kesin fiyatlara ya da sürelere güvenmeyin; sağlayıcının güncel dokümanına bakın.
+- Bir yazıdaki kesin fiyatlara ya da sürelere güvenmeyin; sağlayıcının güncel belgelerine bakın.
 - İsabetlerin gerçekten olduğunu 2 ile 4. adımlardaki gibi kullanım rakamlarından doğrulayın.
 
 Aşağıdaki ücretsiz [prompt caching kontrol listesi](@res:caching) ile istemlerinizi yayına almadan önce denetleyebilirsiniz.
 
-**Kaynaklar (kontrol: 2026-12-02)**
+## Kaynaklar
+
+**Son doğrulama: 2026-12-06.**
 
 - [Anthropic: Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [OpenAI: Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)
@@ -165,7 +167,7 @@ Hayır. Girdinin nasıl işlendiğini ve faturalandığını değiştirir, model
 
 ### Önbelleğe alınmış bir istem ne kadar kalır?
 
-Sağlayıcıya ve ayarlara göre değişir. Birçok önbellek birkaç dakika kalır ve her kullanımda tazelenir; bazı sağlayıcılar daha uzun seçenekler sunar. Kesin rakamlar için dokümana bakın.
+Sağlayıcıya ve ayarlara göre değişir. Birçok önbellek birkaç dakika kalır ve her kullanımda tazelenir; bazı sağlayıcılar daha uzun seçenekler sunar. Kesin rakamlar için belgelere bakın.
 
 ### Kullanmak için geliştirici olmam gerekir mi?
 

@@ -187,7 +187,7 @@ line 3: 1 x 12000 is 12000, text says 12O00
 line 4: items add to 57000, text says 51000
 ```
 
-Üç yanlış karakter yalnızca %3,4 hata oranı verir ve bu kulağa iyi gelir. Yine de toplam yanlıştır. Üçüncü hata, yani 57000'in 51000 okunması, harfle rakamı karıştırmaz; onu yalnızca aritmetik kontrol yakalar. Tek bir puanın yetmemesinin nedeni budur.
+Üç yanlış karakter yalnızca %3,4 hata oranı verir ve bu kulağa iyi gelir. Yine de toplam yanlıştır. Üçüncü hata, yani 57.000'in 51.000 okunması, harfle rakamı karıştırmaz; onu yalnızca aritmetik kontrol yakalar. Tek bir puanın yetmemesinin nedeni budur.
 
 `check_sums` içindeki kalıpları kendi düzeninize uyarlayın ve `TRUTH` ile `OCR` yerine kendi metninizi koyun. Örnek sonuçları sabitleyen `assert` satırlarını güncelleyin veya kaldırın.
 

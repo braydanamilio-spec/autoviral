@@ -6,7 +6,7 @@ date: 2026-11-25
 order: 8
 resource: free-workflow
 related: prompts, tokens, rag
-value: A limits-log template and a pay-or-rotate rule, backed by the vendors' own current limits and data-control pages.
+value: Bir limit günlüğü şablonu ve "öde ya da döndür" kuralı; ikisi de satıcıların kendi güncel limit ve veri kontrolü sayfalarına dayanır.
 verified: 2026-12-02
 format: checklist
 opening: command-or-code
@@ -16,12 +16,12 @@ opening: command-or-code
 Araç | Aşama | Limit türü | Sıfırlanma | Verilerimle eğitiyor mu? | Ticari kullanım uygun mu? | Kaynak URL | Kontrol tarihi
 ```
 
-Bu tek satır, rehberin en işe yarar alışkanlığıdır: **limit günlüğü**, yani her ücretsiz araç için bir satır. Ücretsiz katmanlar sık değişir; kalıcı beceri sayıları ezberlemek değil, onları hızla kontrol edebilmektir. Aşağıda tüm iş akışı, her projede baştan sona işaretleyebileceğiniz bir kontrol listesi olarak duruyor: planlama, araştırma, taslak, düzenleme, görseller, yayın. Kesin limit rakamlarını bilerek yazmıyoruz; her satıcının sayfasını açıp bugün ne yazdığını günlüğünüze not edin.
+Bu tek satır, rehberin en işe yarar alışkanlığıdır: **limit günlüğü**, yani her ücretsiz araç için bir satır. Ücretsiz planlar sık değişir; kalıcı beceri sayıları ezberlemek değil, onları hızla kontrol edebilmektir. Aşağıda tüm iş akışı, her projede baştan sona işaretleyebileceğiniz bir kontrol listesi olarak duruyor: planlama, araştırma, taslak, düzenleme, görseller, yayın. Kesin limit rakamlarını bilerek yazmıyoruz; her satıcının sayfasını açıp bugün ne yazdığını günlüğünüze not edin.
 
 ## Kurulum: her projeden önce
 
 - [ ] Limit günlüğünü (yukarıdaki satır) kendi kontrol ettiğiniz düz bir metin dosyasında oluşturun; notlar araçlar arasında taşınabilsin.
-- [ ] Kullanacağınız her aracın satırını bir blogdan değil, resmî sayfadan doldurun.
+- [ ] Kullanacağınız her aracın satırını bir blogdan değil, resmi sayfadan doldurun.
 - [ ] Bir aydan eski her satırı, ona güvenmeden önce yeniden kontrol edin.
 - [ ] Araç izin veriyorsa eğitim ya da geçmiş kaydını kapatın (aşağıdaki gizlilik grubuna bakın).
 - [ ] Hangi aracın hangi aşama için olduğuna önceden karar verin; en güçlü modeli zor adıma saklayın.
@@ -32,7 +32,7 @@ Bu tek satır, rehberin en işe yarar alışkanlığıdır: **limit günlüğü*
 - [ ] Bunları genel amaçlı bir asistana yapıştırın ve bir taslak ile cevaplamanız gereken soruları isteyin. [İstem rehberimizdeki](@guide:prompts) alışkanlıkları kullanın: net hedef, bağlam, biçim.
 - [ ] Güvenilir kaynaklarınızı Google'ın NotebookLM'i gibi belge tabanlı bir araştırma aracına yükleyin. Bu, [RAG](@guide:rag) fikrinin ürün hâline getirilmiş biçimidir.
 - [ ] Özet, karşılaştırma ve alıntıları **yerleriyle birlikte** isteyin, sonra o yerleri açıp bakın.
-- [ ] Birincil kaynakları tercih edin: resmî belgeler, makaleler, şirket duyuruları.
+- [ ] Birincil kaynakları tercih edin: resmi belgeler, makaleler, şirket duyuruları.
 - [ ] Kaynağı olmayan her istatistiği doğrulanmamış sayın ve yayımlamayın. Yapay zeka riskini düşünmek için [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) iyi bir birincil kaynaktır.
 - [ ] Hızlı değişen her bilginin kontrol tarihini not edin.
 
@@ -73,9 +73,9 @@ Bu tek satır, rehberin en işe yarar alışkanlığıdır: **limit günlüğü*
 
 ## Derinlemesine: birincil kaynaklar ne diyor, ne zaman ödemeli?
 
-**Kontrol: 2026-12-02.** Google'ın yardım sayfaları NotebookLM'i artık "Gemini Notebook" başlığıyla yayımlıyor. [Kullanım limitleri sayfası](https://support.google.com/notebooklm/answer/17670842) ücretsiz "standart" katman için sabit bir sayı vermiyor, kotanın haftalık bir sınıra kadar her 5 saatte yenilendiğini söylüyor ve limitlerin değişebileceği uyarısını yapıyor. [Planlar sayfası](https://support.google.com/notebooklm/answer/16213268) plan olmadan kullanıcı başına 100 not defteri ve not defteri başına 50 kaynak listeliyor. OpenAI'ın [veri kontrolleri sayfası](https://help.openai.com/en/articles/7730893-data-controls-faq), "Improve the model for everyone" ayarının kişisel hesaplarda varsayılan olarak açık olduğunu ve geçmişi koruyarak kapatılabildiğini belirtiyor. Üç büyük asistanın yan yana karşılaştırması için [karşılaştırma rehberimize](@guide:compare) bakın.
+**Kontrol: 2026-12-06.** Google'ın yardım sayfaları NotebookLM'i artık "Gemini Notebook" başlığıyla yayımlıyor. [Kullanım limitleri sayfası](https://support.google.com/notebooklm/answer/17670842) ücretsiz "standart" plan için sabit bir sayı vermiyor, kotanın haftalık bir sınıra kadar her 5 saatte yenilendiğini söylüyor ve limitlerin değişebileceği uyarısını yapıyor. [Planlar sayfası](https://support.google.com/notebooklm/answer/16213268) plan olmadan kullanıcı başına 100 not defteri ve not defteri başına 50 kaynak listeliyor. OpenAI'ın [veri kontrolleri sayfası](https://help.openai.com/en/articles/7730893-data-controls-faq), "Improve the model for everyone" ayarının kişisel hesaplarda varsayılan olarak açık olduğunu ve geçmişi koruyarak kapatılabildiğini belirtiyor; veri paylaşımının kişisel ChatGPT Free, Plus ve Pro çalışma alanlarında varsayılan olarak açık olduğunu da anlatıyor. Ürün ürün karşılaştırma için [en iyi ücretsiz yapay zeka araçları](@guide:best-free-ai-tools) yazısına bakın.
 
-**Karar kuralı: ne zaman ödemeli?** Yalnızca üçü de geçerliyse ödeyin: aynı limit sizi en az haftada bir engelliyor, görev size kazanç sağlıyor ya da para tasarrufu getiriyor ve o aşamayı karşılayan ücretsiz bir alternatif yok. Aksi hâlde araçları aşamaya göre döndürün. Takas: döndürmek kopyala-yapıştır zamanına mal olur ve notlarınızın kendi kontrol ettiğiniz düz bir dosyada durmasını gerektirir.
+**Karar kuralı: ne zaman ödemeli?** Yalnızca üçü de geçerliyse ödeyin: aynı limit sizi en az haftada bir engelliyor, görev size kazanç sağlıyor ya da para tasarrufu getiriyor ve o aşamayı karşılayan ücretsiz bir alternatif yok. Aksi hâlde araçları aşamaya göre döndürün. Ödünleşim: döndürmek kopyala-yapıştır zamanına mal olur ve notlarınızın kendi kontrol ettiğiniz düz bir dosyada durmasını gerektirir.
 
 **Tuzaklar**
 
@@ -96,7 +96,9 @@ Her proje için yeniden kullanabileceğiniz hazır liste için aşağıdaki ücr
 - Her aracı değil, kanıtlanmış tek bir darboğazı ödeyin.
 - Gizliliği koruyun ve uygun yerlerde yapay zeka desteğini belirtin.
 
-**Kaynaklar (kontrol: 2026-12-02)**
+### Kaynaklar
+
+**Son doğrulama: 2026-12-06.**
 
 - [Gemini Notebook (NotebookLM) kullanım limitleri](https://support.google.com/notebooklm/answer/17670842)
 - [Gemini Notebook (NotebookLM) planları](https://support.google.com/notebooklm/answer/16213268)

@@ -68,7 +68,7 @@ ffmpeg -i in.mp4 -c:v copy -af "highpass=f=80,afftdn=nr=12:nf=-40" -c:a aac -b:a
 - `tn`: değişen gürültü tabanını izleme, varsayılan olarak kapalı.
 - `om`: çıktı modu; `om=n` yalnızca çıkarılan gürültüyü verir, dinleyerek kontrol için yararlıdır.
 
-`highpass` filtresi bir kesim frekansının altını atar. Belgelenen varsayılanı 3000 Hz'dir ve konuşmayı mahveder, bu yüzden `f` değerini her zaman kendiniz belirleyin. Buradaki 80 Hz temkinli başlangıç değerimizdir; kalın sesleri dinleyerek kontrol edin.
+`highpass` filtresi bir kesim frekansının altını atar. Belgelenen varsayılanı 3.000 Hz'dir ve konuşmayı mahveder, bu yüzden `f` değerini her zaman kendiniz belirleyin. Buradaki 80 Hz temkinli başlangıç değerimizdir; kalın sesleri dinleyerek kontrol edin.
 
 FFmpeg'de ayrıca geniş bantlı gürültü için yerel olmayan ortalamalar kullanan `anlmdn` ve sinir ağlı bir konuşma temizleyici olan `arnndn` vardır. `arnndn`, sizin sağlamanız gereken bir model dosyası ister; yalnızca güvendiğiniz bir kaynaktan olanı kullanın. İkisini de test etmedik.
 

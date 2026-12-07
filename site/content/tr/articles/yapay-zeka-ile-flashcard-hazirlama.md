@@ -5,7 +5,7 @@ seo_title: Yapay Zeka ile Bilgi Kartı ve Çalışma Planı
 description: Notlarınızı kontrol edilmiş yapay zeka kartlarına çevirin, Anki için dışa aktarın ve çevrimdışı çalışan Python betiğiyle aralıklı plan kurun.
 order: 225
 category: workflows
-tags: bilgi kartı|Ders çalışma|Öğrenciler
+tags: bilgi kartı|ders çalışma|öğrenciler
 tagkeys: flashcards|study|students
 flow: Notlarınızı seçin>Alıntılı kart isteyin>Her kartı kontrol edin>İçe aktarın>Tekrarları planlayın
 glance: Her kartta=notlarınızdan bir alıntı|Biçim=sekmeyle ayrılmış metin|Plan=tekrarları yayın, sonra hatırlayın
@@ -53,7 +53,7 @@ NOTLAR BAŞLANGIÇ
 NOTLAR BİTİŞ
 ```
 
-Önemli olan kısım alıntıdır. "Bu doğru mu?" sorusunu "Bu cümle notlarımda var mı ve bunu mu söylüyor?" sorusuna çevirir. İlk yarısını bir betik kontrol edebilir. İkinci yarısı için siz gereklisiniz.
+Önemli olan kısım alıntıdır. "Bu doğru mu?" sorusunu "Bu cümle notlarımda var mı ve bunu mu söylüyor?" sorusuna çevirir. İlk yarısını bir betik kontrol edebilir. İkinci yarısı sizin işiniz.
 
 Kaynağa dayalı bir araç başka bir yoldur. [Google'ın yardım sayfasına](https://support.google.com/gemininotebook/answer/16958963?hl=en) göre Gemini Notebook (eski adıyla NotebookLM) yüklediğiniz kaynaklardan bilgi kartı üretebilir, zorluk düzeyi ayarlamanıza ve kart silmenize izin verir ve CSV indirme sunar. Bazı kısıtlı kaynaklarda indirme engellenebilir. [NotebookLM rehberine](@guide:notebooklm-guide) bakın. Kaynağa dayandırmak [uydurma içerik](@guide:hallucination) riskini daraltır; gözden geçirme işinizi ortadan kaldırmaz.
 
@@ -189,7 +189,7 @@ Bir kart notlarınızı kusursuz alıntılayıp yine de yanlış olabilir. Alın
 
 | Zayıf kart | Sorun | Daha iyi kart |
 | --- | --- | --- |
-| "Bana tokenları anlat" | Net bir yanıt yok | "Token nedir?" |
+| "Bana token'ları anlat" | Net bir yanıt yok | "Token nedir?" |
 | "Gömme (embedding) bir sayı listesi midir?" | Tahmin edilebilir evet/hayır | "Bir gömme neyden oluşur?" |
 | "Bağlam penceresinin tüm özelliklerini sırala" | Çok fazla bilgi | Her özellik için bir kart |
 
@@ -242,7 +242,7 @@ Son adım önemlidir, çünkü kartlar küçük bilgileri kapsar. Kompozisyonlar
 
 **Ders kuralları.** Bazı dersler, ders materyalinin çevrimiçi hizmetlere yüklenmesini kısıtlar. Yüklemeden önce sorun; kendi kullanımımızı nasıl etiketlediğimiz için de bu sitenin [yapay zeka içeriği açıklamasına](@page:ai) bakın.
 
-## Temel çıkarımlar
+## Önemli çıkarımlar
 
 - Yapay zekaya yalnızca notlarınızı verin ve her kartta destekleyici bir alıntı isteyin.
 - Dayanaksız kartları betikle reddedin, kalanları kendiniz okuyun.

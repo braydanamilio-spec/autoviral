@@ -185,11 +185,11 @@ Yarıda kesilen bir yanıtta aynı sınırla yeniden denemek büyük olasılıkl
 
 **Güvenilmeyen girdi.** Bir e-postadan çıkarılan geçerli JSON yine de saldırganın değerlerini taşıyabilir. Üzerinde otomatik işlem yapmadan önce [prompt injection savunması](@guide:prompt-injection) yazısını okuyun.
 
-## Bu tavsiye ne zaman uymaz
+## Bu ne zaman geçerli değil?
 
 Yanıtı bir insan okuyacaksa düz metin genellikle daha iyidir. Çıktı uzun bir yazıysa hepsini tek bir JSON dizesine koymak kaçış karakteri riski ekler ve pek değer katmaz. Bir kural ya da düzenli ifade alanı tam olarak çıkarabiliyorsa bir modele hiç ihtiyacınız olmayabilir.
 
-## Daha derine
+## Derine inin
 
 Kısıtlı kod çözme (constrained decoding), modelin üretebileceği token'ları sınırlar; böylece çıktı şemanızdan oluşturulan bir dilbilgisine uyar. Anthropic planlamaya değer sonuçları belgeler: bir şemanın ilk kullanımı derleme gecikmesi ekler, derlenen dilbilgileri son kullanımdan itibaren 24 saat önbellekte tutulur ve karmaşık şemalar 400 hatasıyla reddedilebilir. İsteğe bağlı alanlar ve birleşim türleri karmaşıklık ekler.
 

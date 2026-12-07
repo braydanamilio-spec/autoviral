@@ -21,7 +21,7 @@ opening: quote-from-docs
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Anthropic'in istem yazma rehberi işin özünü zaten sahip olduğunuz bir alışkanlığa indirger: modele, projenizi hiç görmemiş yetenekli yeni bir iş arkadaşına bilgi verir gibi, açık talimatlar ve eksik olan bağlamla bilgi verin ([Anthropic: prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), kendi sözlerimizle). **Yapay zeka ile e-posta yazma** hayal kırıklıklarının çoğu zayıf modelden değil, eksik bir bilgilendirmeden gelir.
+Anthropic'in istem yazma rehberi işin özünü zaten bildiğiniz bir alışkanlığa indirger: modele, projenizi hiç görmemiş yetenekli yeni bir iş arkadaşına bilgi verir gibi, açık talimatlar ve eksik olan bağlamla bilgi verin ([Anthropic: prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), kendi sözlerimizle). **Yapay zeka ile e-posta yazma** hayal kırıklıklarının çoğu zayıf modelden değil, eksik bir bilgilendirmeden gelir.
 
 Bunu görmenin en hızlı yolu gerçekçi bir isteği parçalarına ayırmaktır. Aşağıda örnek olarak etiketlenmiş tipik bir ilk deneme var; onu satır satır inceliyoruz: ne istiyor, model neyi tahmin etmek zorunda kalıyor ve her boşluğu kapatan yeniden yazım.
 
@@ -43,7 +43,7 @@ Model boşlukları yalnızca en sıradan seçeneklerle doldurabilir. "Umarım iy
 | "müşterime" | İlişki, kıdem, ad mı soyad mı | İyi tanıdığınız birine resmi bir açılış |
 | "projenin geciktiğini" | Neden, ne kadar, sonra ne olacak | Uydurma neden, uydurma tarih |
 | "Profesyonel olsun" | Sıcak mı soğuk mu, özür dileyen mi kararlı mı | Sıradan kurumsal dolgu |
-| (eksik) | NE EKLENMEYECEĞİNE dair kurallar | Vaatler, indirimler, kusur kabulü |
+| (eksik) | Nelerin eklenmeyeceğine dair kurallar | Vaatler, indirimler, kusur kabulü |
 
 Her satır iyi bir bilgilendirmenin beş parçasından birine denk gelir: kimin yazdığı ve kimin okuduğu, hedef, olgular ve yalnızca olgular, ton ve uzunluk, ve kurallar. Sistemin tamamı budur. Sayfanın geri kalanı açıklamalı yeniden yazımdır.
 
@@ -62,7 +62,7 @@ Bilgiye ihtiyacın olursa bana sor. İki konu satırı seçeneği ver.
 
 (İstemi göndermeden önce ok işaretli yorumları silin; onlar bu sayfa için açıklamadır.)
 
-Çıktı davranışında neyin değiştiğinin diff halinde öncesi ve sonrası:
+Çıktıyı neyin değiştirdiğine diff olarak bakın, öncesi ve sonrası:
 
 ```diff
 - Müşterime projenin geciktiğini söyleyen bir e-posta yaz. Profesyonel olsun.
@@ -72,7 +72,7 @@ Bilgiye ihtiyacın olursa bana sor. İki konu satırı seçeneği ver.
 + Ton: sıcak, net, 150 kelimeden az. Yalnızca bu olguları kullan; emin değilsen sor.
 ```
 
-Değerin çoğunu son iki satır taşır. "Yalnızca yukarıdaki olguları kullan" uydurmayı durdurur, "bana sor" ise sessiz bir tahmini yanıtlayabileceğiniz bir soruya çevirir. Bu zanaatın genel rehberi için [daha iyi istem yazma rehberimize](@guide:prompts) ve prompt mühendisliği rehberine bakın.
+Değerin çoğunu son iki satır taşır. "Yalnızca yukarıdaki olguları kullan" uydurmayı durdurur, "bana sor" ise sessiz bir tahmini yanıtlayabileceğiniz bir soruya çevirir. Bu zanaatın genel rehberi için [daha iyi istem yazma rehberimize](@guide:prompts) ve [prompt mühendisliği rehberine](@guide:prompt-engineering-guide) bakın.
 
 ## Ses sorununun incelemesi
 
@@ -95,7 +95,7 @@ Olgular sabitlendikten sonra saniyeler içinde birkaç ton isteyip seçebilirsin
 | Kötü haber | "Dürüst, sakin, çözüm odaklı" | Haberi gizlemek veya aşırı özür |
 | Geciken ödeme | "Kibar ama kararlı, net sonraki adım" | Tehditkâr görünmek |
 | Reddetme | "Nazik, kısa, boş umut yok" | Muğlak belki'ler |
-| Üste yazmak | "Saygılı, öz, önce sor" | Fazla arka plan |
+| Amire yazmak | "Saygılı, öz, önce sor" | Fazla arka plan |
 | Sessizliği takip | "Hafif, suçlamasız, yanıtlaması kolay" | Pasif agresif ifadeler |
 
 Hukuki, mali veya insan kaynakları sonuçları olan her şeyde yapay zekayı yalnızca ifade için kullanın ve içeriği yetkin bir kişiye inceletin.
@@ -126,7 +126,7 @@ Yeniden kullanılabilir bir üslup notu da saklayın ve her sohbetin başında y
 
 **Diğer tuzaklar.** Herkese yanıtla ve yanlış alıcı hataları daha iyi ifadeyle düzelmez; Kime (To) ve Bilgi (Cc) alanlarını en son kontrol edin. İkinci bir dil için anlamı kontrol etmek üzere kendi dilinize geri çeviri isteyin. Sözleşmeniz veya proje durumunuz gibi modelin bilemeyeceği olgular, uydurduğu yerlerdir; bkz. [yapay zeka halüsinasyonları](@guide:hallucination).
 
-**Bunun geçerli OLMADIĞI durumlar.** Çok kısa rutin yanıtlar ("Teşekkürler, aldım") bir sistem gerektirmez. Düzenlemeye tabi finans veya sağlık gibi sıkı iletişim kuralları olan ekipler yalnızca onaylı şablon ve araçları kullanmalıdır.
+**Bu ne zaman geçerli değil?** Çok kısa rutin yanıtlar ("Teşekkürler, aldım") bir sistem gerektirmez. Düzenlemeye tabi finans veya sağlık gibi sıkı iletişim kuralları olan ekipler yalnızca onaylı şablon ve araçları kullanmalıdır.
 
 ## Şablonu yanınıza alın
 

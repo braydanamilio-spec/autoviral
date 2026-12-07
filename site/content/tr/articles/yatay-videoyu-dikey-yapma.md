@@ -171,9 +171,9 @@ Sayıları bir kalite uyarısı olarak okuyun. 720p'den kırpma 2,67 kat, 1080p'
 
 **Örnek en-boy oranı.** `setsar=1` pikselleri kare olarak işaretler, böylece oynatıcılar sonucu esnetmez. Kırpma testimizde inceleme aracı 9:16 görüntüleme oranı bildirdi.
 
-**Tarayıcı aracı nasıl kaydeder.** Dosyanızı oynatır, her kareyi bir tuvale çizer ve bu tuvali sesle birlikte MediaRecorder ile kaydeder; istenen değerler 1080p için 8 Mbps, 720p için 5 Mbps'dir. Gerçek kodlamaya tarayıcı karar verir.
+**Tarayıcı aracı nasıl kaydeder.** Dosyanızı oynatır, her kareyi bir tuvale çizer ve bu tuvali sesle birlikte MediaRecorder ile kaydeder; istenen değerler 1080p için 8 Mbps, 720p için 5 Mbps'tir. Gerçek kodlamaya tarayıcı karar verir.
 
-**Hareketli konular.** Buradaki iki yöntem de yüz takibi yapmaz. Klibe bölmek elle yapılan ikamedir. Kesintisiz hareket için anahtar kareli bir video düzenleyici kullanın.
+**Hareketli konular.** Buradaki iki yöntem de yüz takibi yapmaz. Klibe bölmek elle yapılan geçici çözümdür. Kesintisiz hareket için anahtar kareli bir video düzenleyici kullanın.
 
 **Testimizin sınırları.** Yapay görüntüde çıktı boyutlarını kontrol ettik. Görüntü kalitesini karşılaştırmadık, döndürülmüş telefon dosyalarını ya da HDR kaynakları test etmedik, sonuçları herhangi bir platforma yüklemedik.
 

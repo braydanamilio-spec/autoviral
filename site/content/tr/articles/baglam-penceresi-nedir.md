@@ -6,7 +6,7 @@ date: 2026-11-19
 order: 2
 resource: context
 related: tokens, caching, claude-code
-value: Adds a context-budget formula, a long-document prompt template, a position self-test and a failure-mode list, all tied to primary sources.
+value: Birincil kaynaklara bağlı bir bağlam bütçesi formülü, uzun belgeler için istem şablonu, konum testi ve hata biçimleri listesi.
 verified: 2026-12-02
 format: troubleshooting
 opening: mistake
@@ -34,15 +34,15 @@ Bu sayfa belirtiye göre düzenlendi. Kendi belirtinizi bulun, olası nedenleri 
 2. Talimat duruyor ama sonraki birçok mesajın altında gömülü.
 3. Bir "bellek" özelliği, onunla yarışan başka metin ekledi. Bellek seçilmiş bilgileri saklar ve sonraki sohbetlere yeniden ekler; yani her seferinde pencereden yer harcar.
 
-**Nasıl doğrularsınız.** Şunu sorun: "İlk talimatımı kelimesi kelimesine alıntıla." Alıntılayamıyorsa metin gitmiştir (neden 1). Alıntılıyor ama uymuyorsa neden 2'den şüphelenin.
+**Nasıl doğrularsınız.** Şunu sorun: "İlk talimatımı sözcüğü sözcüğüne alıntıla." Alıntılayamıyorsa metin gitmiştir (neden 1). Alıntılıyor ama uymuyorsa neden 2'den şüphelenin.
 
-**Çözüm.** Kilit kuralları yakın bir mesajda yeniden yazın, kuralları kısa tutun. Uzun projelerde özetle yeni sohbet açın: "Kararlarımızı, açık sorularımızı ve kısıtlarımızı 200 sözcüğün altında özetle." Bu, elle yapılan bağlam sıkıştırmasıdır ve her uygulamada çalışır.
+**Çözüm.** Kilit kuralları yakın bir mesajda yeniden yazın, kuralları kısa tutun ve ürün izin veriyorsa kalıcı kuralları [sistem istemine](@guide:system-prompts) koyun. Uzun projelerde özetle yeni sohbet açın: "Kararlarımızı, açık sorularımızı ve kısıtlarımızı 200 sözcüğün altında özetle." Bu, elle yapılan bağlam sıkıştırmasıdır ve her uygulamada çalışır.
 
 ## Belirti 2: "Sohbet uzadıkça cevaplar kötüleşiyor"
 
 **Olası nedenler, sıralı**
 
-1. Dağınıklık. Eski ve yarı ilgili metin, güncel sorunuzla dikkat için yarışır. Anthropic'in dokümantasyonu bunu "context rot" diye tanımlar: token sayısı arttıkça doğruluk ve hatırlama düşer.
+1. Dağınıklık. Eski ve yarı ilgili metin, güncel sorunuzla dikkat için yarışır. Anthropic'in belgeleri bunu "context rot" diye tanımlar: token sayısı arttıkça doğruluk ve hatırlama düşer.
 2. Erken ve geç talimatlar arasındaki çelişkiler.
 3. Sohbete yapıştırılıp hiç temizlenmeyen büyük araç ya da arama çıktıları.
 
@@ -58,7 +58,7 @@ Bu sayfa belirtiye göre düzenlendi. Kendi belirtinizi bulun, olası nedenleri 
 2. Girdi sığıyor ama girdi artı ayrılan cevap payı sığmıyor.
 3. Saymadığınız gizli girdi: sistem istemi, araç tanımları, getirilen belgeler, görseller, düşünme token'ları.
 
-**Nasıl doğrularsınız.** Tahmin yerine sağlayıcınızın aracıyla sayın. Kaba bir fikir için OpenAI'ın [token yardım makalesi](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) 100 token'ı yaklaşık 75 İngilizce sözcük sayar; yani 100.000 token yaklaşık 75.000 sözcük mertebesindedir. Boyutlar modele ve plana göre değişir: Anthropic'in [bağlam penceresi dokümantasyonu](https://platform.claude.com/docs/en/build-with-claude/context-windows) bazı modellerde 1 milyon, bazılarında 200.000 token'a kadar çıktığını söyler. Kullandığınız modelin kendi değerine bakın. Türkçe metinde İngilizceden daha fazla token çıkması beklenir; ölçün.
+**Nasıl doğrularsınız.** Tahmin yerine sağlayıcınızın aracıyla sayın. Kaba bir fikir için OpenAI'ın [token yardım makalesi](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) 100 token'ı yaklaşık 75 İngilizce sözcük sayar; yani 100.000 token yaklaşık 75.000 sözcük mertebesindedir. Boyutlar modele ve plana göre değişir: Anthropic'in [bağlam penceresi belgeleri](https://platform.claude.com/docs/en/build-with-claude/context-windows) bazı modellerde 1 milyon, bazılarında 200.000 token'a kadar çıktığını söyler. Kullandığınız modelin kendi değerine bakın. Türkçe metinde İngilizceden daha fazla token çıkması beklenir; ölçün.
 
 **Çözüm.** Tüm dosyayı değil ilgili dilimi gönderin: yalnızca 3. bölüm önemliyse 3. bölümü yapıştırın, kod için tüm depo yerine bir fonksiyonu ve doğrudan bağımlılıklarını verin. Büyük belge koleksiyonlarında [RAG](@guide:rag) ilgili pasajları sizin yerinize bulur. Pencereyi aşıran cevap payıysa istenen cevap uzunluğunu düşürün.
 
@@ -90,7 +90,7 @@ Bu sayfa belirtiye göre düzenlendi. Kendi belirtinizi bulun, olası nedenleri 
 
 **Bütçe formülü.** Kullanılabilir girdi = pencere - ayrılan çıktı payı - sistem istemi - araç tanımları. İstekteki her şey sayılır: araç sonuçları, görseller ve birçok modelde düşünme token'ları. Varsayımsal örnek: 200.000'lik pencere, cevap için ayrılan 8.000, sistem istemi 2.000, araçlar 3.000 token ise belgeler ve geçmiş için yaklaşık 187.000 token kalır. Önbelleğe alınmış önekler de pencerede yer kaplar.
 
-**Sınır davranışı (Anthropic API, kendi dokümantasyonuna göre).** Yalnızca girdi pencereyi aşarsa API 400 hatası verir. Daha yeni modellerde girdi artı en yüksek çıktı pencereyi aşabilir ve üretim ayrı bir durdurma nedeniyle sona erer. Diğer sağlayıcılar farklıdır; deneyin.
+**Sınır davranışı (Anthropic API, kendi belgelerine göre).** Yalnızca girdi pencereyi aşarsa API 400 hatası verir. Daha yeni modellerde girdi artı en yüksek çıktı pencereyi aşabilir ve üretim ayrı bir durdurma nedeniyle sona erer. Diğer sağlayıcılar farklıdır; deneyin.
 
 **Uzun belgeler için şablon.** Materyal önce, soru en sonda:
 
@@ -128,7 +128,7 @@ Bu, kendi modeliniz için kendi kanıtınızdır; yazımızda bir kıyaslama son
 - Talimatlar, geçmiş, dosyalar, araç sonuçları ve cevap aynı alanı paylaşır.
 - Uzun sohbetler sınıra gelmeden de bozulabilir; odaklı tutun.
 - Özetler, yeni sohbetler, hedefli alıntılar ve önbellekleme başlıca çözümlerdir.
-- Pencere boyutları sık değişir; tam modelinizin dokümantasyonuna bakın.
+- Pencere boyutları sık değişir; tam modelinizin belgelerine bakın.
 
 Aşağıdaki ücretsiz [bağlam penceresi kontrol listesi](@res:context), büyük bir belge yapıştırmadan ya da uzun bir sohbeti sürdürmeden önce izleyeceğiniz kısa bir rutin verir. İstem yapısı için [istem alışkanlıklarımıza](@guide:prompts) bakabilirsiniz.
 

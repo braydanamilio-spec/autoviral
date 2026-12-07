@@ -41,7 +41,7 @@ Sağ sütunu iki kez okuyun. Hataların çoğu orada yapılır.
 
 ## 1. adım: yakınlaştırmadan önce kaynağı bulun
 
-İlk kimin, ne zaman paylaştığını ve neyi gösterdiğini söylediğini sorun. Zaten kullandığınız bir arama motorunda ters görsel arama yapın. Daha eski bir kopya, daha büyük bir sürüm ya da sorumluluğunu üstlenen bir haber kuruluşu veya resmi hesap arayın.
+Görseli ilk kimin, ne zaman paylaştığını ve ne iddia ettiğini sorun. Zaten kullandığınız bir arama motorunda ters görsel arama yapın. Daha eski bir kopya, daha büyük bir sürüm ya da sorumluluğunu üstlenen bir haber kuruluşu veya resmi hesap arayın.
 
 Bu adım hiçbir yapay zeka dedektörünün yakalayamayacağı bir sorunu da yakalar: **yanlış açıklamalı gerçek fotoğraf**. Eski bir sel fotoğrafının bugünkü sel diye sunulması hiç de yapay değildir, yine de yanıltır.
 
@@ -153,7 +153,7 @@ Doğru sonuç **doğrulanmamış** olduğudur. Paylaşmayın. İletmemek için s
 
 ## Para ya da güvenlik söz konusuysa
 
-Sahte bir resim çoğu zaman bir dolandırıcılığın parçalarından biridir: hastanedeki bir "akraba", hasar fotoğraflı bir "koli", hiç tanışmadığınız birinin profili. Böyle durumlarda pikselleri incelemeyi bırakın ve kişiyi zaten güvendiğiniz bir kanaldan doğrulayın. Yapay zeka sesli ve deepfake dolandırıcılık aramaları rehberi, bunu ailenizle nasıl kuracağınızı anlatır.
+Sahte bir resim çoğu zaman bir dolandırıcılığın parçalarından biridir: hastanedeki bir "akraba", hasar fotoğraflı bir "koli", hiç tanışmadığınız birinin profili. Böyle durumlarda pikselleri incelemeyi bırakın ve kişiyi zaten güvendiğiniz bir kanaldan doğrulayın. [Yapay zeka sesli ve deepfake dolandırıcılık aramaları](@guide:voice-clone-scams) rehberi, bunu ailenizle nasıl kuracağınızı anlatır.
 
 Yapay zeka araçlarıyla ilgili günlük alışkanlıklar için [yapay zekayı güvenli kullanma rehberi](@guide:safety) ve yazdırılabilir [güvenli yapay zeka kullanımı kontrol listesi](@res:safety) iyi yardımcılardır. Kendiniz görsel yayımlıyorsanız yapay zekanın onu ne zaman ürettiğini ya da değiştirdiğini belirtin; [yapay zeka içerik açıklamamız](@page:ai) bunu belirtmenin bir yolunu gösterir.
 
@@ -163,7 +163,7 @@ Yapay zeka araçlarıyla ilgili günlük alışkanlıklar için [yapay zekayı g
 
 Geçerli bir imza bile bir soru bırakır: imzalayana güveniyor musunuz ve tam olarak neyi öne sürdü? C2PA açıklayıcı belgesi imzalayana yalnızca belirli, listelenmiş beyanları atfeder ve kimliğin çekirdek belirtim tarafından tek başına kapsanmadığını söyler. Bir rozette durmak yerine kaydın ne dediğini okuyun.
 
-## Önemli noktalar
+## Önemli çıkarımlar
 
 - Piksellerden değil kaynaktan başlayın.
 - Bulgu bilgi verebilir; bulgusuzluk çok az şey kanıtlar.

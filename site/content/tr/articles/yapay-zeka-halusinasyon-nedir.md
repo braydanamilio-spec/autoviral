@@ -6,11 +6,11 @@ date: 2026-11-27
 order: 10
 resource: hallucination
 related: rag, prompts, tokens
-value: A stakes-based decision table, a quote-verification snippet and a 10-question probe set that turn hallucination advice into a routine you can run today.
+value: Halüsinasyon önerilerini bugün uygulayabileceğiniz bir rutine çeviren riske göre karar tablosu, alıntı doğrulama kodu ve 10 soruluk sınama seti.
 verified: 2026-12-02
 format: mistakes
 opening: generic-you-situation
-sources: Survey of Hallucination in Natural Language Generation (Ji ve ark.)|https://arxiv.org/abs/2202.03629;;Calibrated Language Models Must Hallucinate (Kalai ve Vempala)|https://arxiv.org/abs/2311.14648;;Reduce hallucinations (Anthropic dokümanları)|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
+sources: Survey of Hallucination in Natural Language Generation (Ji ve ark.)|https://arxiv.org/abs/2202.03629;;Calibrated Language Models Must Hallucinate (Kalai ve Vempala)|https://arxiv.org/abs/2311.14648;;Reduce hallucinations (Anthropic belgeleri)|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 ---
 
 Bir yapay zeka asistanından kaynak istiyorsunuz ve size yazar, dergi ve yıl içeren derli toplu bir atıf veriyor. Aratıyorsunuz ve makale yok. İşte bu bir **halüsinasyon**: akıcı ve kendinden emin duran ama yanlış, desteksiz veya uydurma çıktı. Araştırmacılar bunu yıllardır inceliyor; örneğin [doğal dil üretiminde halüsinasyon taraması](https://arxiv.org/abs/2202.03629) bunlardan biri. Modelin kandırma niyeti yoktur; yalnızca doğru görünen bir metin üretmiştir.
@@ -71,7 +71,7 @@ Kullandığın cümleyi alıntıla.
 </document>
 ```
 
-Kaynak yapıştırılamayacak kadar büyükse [erişimle güçlendirilmiş üretim](@guide:rag) ilgili bölümleri kendisi getirir. Uzun yapıştırmalarda [bağlam penceresi](@guide:context) sınırını ve uzun girdilerin eşit kullanılmayabileceğini unutmayın. Belirsiz bir istek de dolgu metni davet eder; görevi [istem rehberimizde](@guide:prompts) anlatıldığı gibi daraltın.
+Kaynak yapıştırılamayacak kadar büyükse [RAG (getirmeyle desteklenen üretim)](@guide:rag) ilgili bölümleri kendisi getirir. Uzun yapıştırmalarda [bağlam penceresi](@guide:context) sınırını ve uzun girdilerin eşit kullanılmayabileceğini unutmayın. Belirsiz bir istek de dolgu metni davet eder; görevi [istem rehberimizde](@guide:prompts) anlatıldığı gibi daraltın.
 
 ## Ne kadar kontrol edileceğine dair hatalar (6-7)
 
@@ -83,7 +83,7 @@ Kaynak yapıştırılamayacak kadar büyükse [erişimle güçlendirilmiş üret
 
 **Çözüm:** kaynakları açıp ilgili bölümü okuyun. Kaynaklarını gösteren cevapları tercih edin ve emeğinizi riske göre ayarlayın:
 
-| Durum | Asgari rutin | Takas |
+| Durum | Asgari rutin | Ödünleşim |
 | --- | --- | --- |
 | Fikir üretme, kendi metninizi yeniden yazma | Göz gezdirme | Hızlı, düşük koruma |
 | İç not için olgular | Her kaynağı açın, sayıları örnekleyerek kontrol edin | Sayfa başına dakikalar |
@@ -98,15 +98,15 @@ Kaynak yapıştırılamayacak kadar büyükse [erişimle güçlendirilmiş üret
 
 **Çözüm:** basit bir tur yapın. Kontrol edilebilir her iddiayı işaretleyin, her birini **kontrol edildi**, **kontrol edilmedi** ya da **çıkarıldı** diye etiketleyin, birincil kaynakla doğrulayın, doğrulayamadıklarınızı çekincelerle yumuşatın ya da silin ve kaynak notlarını saklayın.
 
-## Derinlemesine: taban neden sıfır değil?
+## Derine inin: taban neden sıfır değil?
 
-[Kalai ve Vempala](https://arxiv.org/abs/2311.14648) tarafından ortaya konan kuramsal bir sonuç, istatistiksel olarak kalibre edilmiş bir dil modelinin, eğitim verisinden türetilemeyen "keyfi" olgularda, bu olguların eğitimde yalnızca bir kez görünme oranına yakın bir sıklıkta halüsinasyon görmek zorunda olduğunu savunur. Sade söyleyelim: **tek seferlik olgular (küçük bir şirketin kuruluş tarihi, ikinci planda bir makalenin sayfa numarası) tahminin yapıya gömülü olduğu yerlerdir.** Bunu bir ölçüm değil, temkin gerekçesi olarak alın; hiçbir ürünün ölçümü değildir.
+[Kalai ve Vempala](https://arxiv.org/abs/2311.14648) tarafından ortaya konan kuramsal bir sonuç, istatistiksel olarak kalibre edilmiş bir dil modelinin, eğitim verisinden türetilemeyen "keyfi" olgularda, bu olguların eğitimde yalnızca bir kez görünme oranına yakın bir sıklıkta halüsinasyon görmek zorunda olduğunu savunur. Sade söyleyelim: **tek seferlik olgular (küçük bir şirketin kuruluş tarihi, az bilinen bir makalenin sayfa numarası) tahminin işin doğasında olduğu yerlerdir.** Bunu bir ölçüm değil, temkin gerekçesi olarak alın; hiçbir ürünün ölçümü değildir.
 
 Anthropic'in kendi [halüsinasyon rehberi](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) aynı temel hamleleri sıralar: "bilmiyorum" demeye izin vermek, önce kelimesi kelimesine alıntı çıkarmak ve her iddiayı bir alıntıya dayandırmak; bunların halüsinasyonu azalttığını ama ortadan kaldırmadığını da belirtir. [OWASP LLM Uygulamaları İlk 10](https://genai.owasp.org/llm-top-10/) listesi yanlış bilgiyi başlı başına bir risk kategorisi sayar; olguların ötesindeki güvenli alışkanlıklar için [güvenli kullanım rehberimize](@guide:safety) bakın.
 
 ### Hissi değil, alıntıyı doğrulayın
 
-Model "alıntı" da uydurabilir. Bu küçük betik (düz Python, kütüphanesiz), metninizde olmayan alıntıları işaretler:
+Model "alıntı" da uydurabilir. Bu küçük betik (düz Python, ek kitaplık gerektirmez), metninizde olmayan alıntıları işaretler:
 
 ```python
 # Yer tutucular: document.txt dosyasını ve quotes listesini değiştirin.
@@ -144,7 +144,7 @@ Yazdırılabilir bir sürüm ister misiniz? Aşağıdaki ücretsiz [yapay zeka d
 
 - [Survey of Hallucination in Natural Language Generation, Ji ve ark.](https://arxiv.org/abs/2202.03629)
 - [Calibrated Language Models Must Hallucinate, Kalai ve Vempala](https://arxiv.org/abs/2311.14648)
-- [Reduce hallucinations, Anthropic dokümanları](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
+- [Reduce hallucinations, Anthropic belgeleri](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
 - [OWASP Top 10 for LLM Applications (LLM09 Misinformation)](https://genai.owasp.org/llm-top-10/)
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 

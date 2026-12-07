@@ -13,7 +13,7 @@ anchors: kalite kaybı olmadan video sıkıştırma|ücretsiz video boyutu küç
 sources: FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;FFmpeg codecs: libx264 options|https://ffmpeg.org/ffmpeg-codecs.html;;FFmpeg formats: mov/mp4 faststart|https://ffmpeg.org/ffmpeg-formats.html;;FFmpeg filters: libvmaf|https://ffmpeg.org/ffmpeg-filters.html;;YouTube Help: recommended upload encoding|https://support.google.com/youtube/answer/1722171
 related: free-ai-video-tools, ai-for-youtube-creators, vertical-video, audio-loudness, denoise-audio
 level: Başlangıç
-value: Aynı CRF değerinde grenin dosya boyutunu ve SSIM'i nasıl değiştirdiğini gösteren yinelenebilir bir test ve boyut sınırına sığdırmak için standart kitaplıkla yazılmış bir betik.
+value: Aynı CRF değerinde grenin dosya boyutunu ve SSIM'i nasıl değiştirdiğini gösteren yinelenebilir bir test ve boyut sınırına sığdırmak için standart kütüphaneyle yazılmış bir betik.
 format: head-to-head
 opening: command-or-code
 date: 2027-02-04
@@ -113,7 +113,7 @@ SSIM bir eleme sayısıdır, hüküm değil. İzleyicilerinizin neyi önemsediğ
 
 ## Kesin bir boyut sınırı olduğunda
 
-Bir form ya da sohbet belirli boyutun üzerini reddediyorsa geriye doğru hesaplayın: boyut bölü süre, toplam bit hızını verir. Sesi çıkarın; kalan videonundur. Bu betik yalnızca standart kitaplığı kullanır.
+Bir form ya da sohbet belirli boyutun üzerini reddediyorsa geriye doğru hesaplayın: boyut bölü süre, toplam bit hızını verir. Sesi çıkarın; kalan videonundur. Bu betik yalnızca standart kütüphaneyi kullanır.
 
 ```python
 def video_kbps(target_mb, seconds, audio_kbps=128, margin=0.03):

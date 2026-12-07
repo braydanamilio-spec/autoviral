@@ -46,7 +46,7 @@ Formül: [formül]. Hata: [tam hata iletisi].
 Neyin yanlış olduğunu açıkla, 2. satır için düzeltilmiş bir formül ver ve elle kontrol edebileceğim üç test durumu ver.
 ```
 
-En önemlisi son cümledir: asistanı doğru cevabın nasıl görüneceğini söylemeye zorlar. On ya da daha az anonimleştirilmiş satır kullanın. Adları, e-postaları ve tutarları değiştirin, aracınızın veri denetimlerine bakın (OpenAI seçeneklerini [veri denetimleri SSS](https://help.openai.com/en/articles/7730893-data-controls-faq) sayfasında anlatır) ve işvereninizin kurallarına uyun; [yapay zekayı güvenli kullanma](@guide:safety) rehberine bakın. [Prompt rehberimiz](@guide:prompts) ve [Anthropic'in istem yazma önerileri](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) bağlamın sonucu neden değiştirdiğini açıklar. Microsoft'un kendi asistanı [Excel'de Copilot'u kullanmaya başlama](https://support.microsoft.com/en-us/copilot-excel) sayfasında anlatılır; neye erişebileceğiniz planınıza, platformunuza ve ayarlarınıza bağlıdır.
+En önemlisi son cümledir: asistanı doğru cevabın nasıl görüneceğini söylemeye zorlar. On ya da daha az anonimleştirilmiş satır kullanın. Adları, e-postaları ve tutarları değiştirin, aracınızın veri denetimlerine bakın (OpenAI seçeneklerini [veri denetimleri SSS](https://help.openai.com/en/articles/7730893-data-controls-faq) sayfasında anlatır) ve işvereninizin kurallarına uyun; [yapay zekayı güvenli kullanma](@guide:safety) rehberine bakın. [İstem yazma rehberimiz](@guide:prompts) ve [Anthropic'in istem yazma önerileri](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) bağlamın sonucu neden değiştirdiğini açıklar. Microsoft'un kendi asistanı [Excel'de Copilot'u kullanmaya başlama](https://support.microsoft.com/en-us/copilot-excel) sayfasında anlatılır; neye erişebileceğiniz planınıza, platformunuza ve ayarlarınıza bağlıdır.
 
 ## Belirti 1: birçok satırda #VALUE!
 
@@ -117,11 +117,11 @@ Listede eksik bir müşteri ya da fazladan boşluk içeren bir ad, bu hücrede M
 
 İlgili tuzaklar: büyük dosyaları yavaşlatan uçucu (volatile) işlevler ve bir aralığı ya da yuvarlamayı sessizce değiştiren yapay zeka "düzeltmeleri". Güvenmeden önce doğrulama alışkanlığı, [yapay zeka ile makale okumada](@guide:ai-for-research-papers) olduğu gibi araştırma verisine de uygulanır. Kendinden emin yanlış cevaplar, [yapay zeka halüsinasyonları](@guide:hallucination) rehberinde anlatılan örüntüdür; ücretsiz bir asistanı da [en iyi ücretsiz yapay zeka araçları](@guide:best-free-ai-tools) listemizde kolayca bulursunuz.
 
-**Ne zaman geçerli DEĞİL.** Tablo finansal raporlamayı, denetimleri ya da düzenlemeye tabi rakamları besliyorsa, önce kurumunuzun inceleme ve değişiklik kontrol süreci gelir; yapay zeka önerileri yalnızca taslaktır. Tek seferlik kişisel bir liste için bu kadar kontrol gereğinden fazladır.
+**Bu ne zaman geçerli değil?** Tablo finansal raporlamayı, denetimleri ya da düzenlemeye tabi rakamları besliyorsa, önce kurumunuzun inceleme ve değişiklik kontrol süreci gelir; yapay zeka önerileri yalnızca taslaktır. Tek seferlik kişisel bir liste için bu kadar kontrol gereğinden fazladır.
 
 ## Sonraki adımı atın
 
-Ücretsiz [yapay zeka doğrulama kontrol listemizi](@res:hallucination) yazdırın ya da kaydedin ve üzerinde çalıştığınız tablonun yanında tutun. Sorular, yapay zeka destekli formülleri dürüst tutan sorularla aynıdır: bu nereden geldi, ikinci bir yöntemle doğrulayabilir miyim ve uç durumlarda ne oluyor? Her tabloda yeniden kullanabileceğiniz bir rutin için bunu prompt mühendisliği rehberiyle birlikte kullanın.
+Ücretsiz [yapay zeka doğrulama kontrol listemizi](@res:hallucination) yazdırın ya da kaydedin ve üzerinde çalıştığınız tablonun yanında tutun. Sorular, yapay zeka destekli formülleri dürüst tutan sorularla aynıdır: bu nereden geldi, ikinci bir yöntemle doğrulayabilir miyim ve uç durumlarda ne oluyor? Her tabloda yeniden kullanabileceğiniz bir rutin için bunu [prompt mühendisliği rehberiyle](@guide:prompt-engineering-guide) birlikte kullanın.
 
 ## Önemli çıkarımlar
 

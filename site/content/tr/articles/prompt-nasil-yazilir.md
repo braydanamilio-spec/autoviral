@@ -6,7 +6,7 @@ date: 2026-11-21
 order: 4
 resource: prompts
 related: tokens, agents, free-workflow
-value: Adds a quick decision framework for which habit to apply, a delimiter-based template for pasted text, a five-case test routine and a failure-mode list with vendor guide links.
+value: Hangi alışkanlığın önce uygulanacağını gösteren hızlı bir karar çerçevesi, yapıştırılan metin için sınırlayıcılı bir şablon, beş vakalı bir test rutini ve sağlayıcı rehberi bağlantılarıyla hata biçimleri listesi.
 verified: 2026-12-02
 format: teardown
 opening: question
@@ -41,7 +41,7 @@ Aşağıdaki alışkanlık numaraları: 1 amaç ve hedef kitle, 2 eksik bağlam,
 
 **Satır 2: "Yeni kahve aboneliğimiz hakkında bir şeyler yaz."** "Bir şeyler" türü, amacı ve harekete çağrıyı şansa bırakır. Model tahmin etmek zorunda kalır ve tahminleri sıklıkla sizinkinden farklıdır. *Çözüm: sonucun ne için olduğunu ve görevin tek bir işi olduğunu yazın (alışkanlık 1 ve 3).*
 
-**Satır 3: "İyi olsun, çok uzun olmasın, yaratıcı ama profesyonel olsun."** Her sıfat ölçülemez. "Çok uzun olmasın"ın sayısı, "iyi"nin testi yok; "yaratıcı ama profesyonel" iki ayrı yöne çekiyor. *Çözüm: biçimi tarif edin ve kontrol edilebilir sınırlar verin: bir tablo, beş madde, 150 sözcüklük e-posta, adlandırılmış alanlar (alışkanlık 3).* Daha da iyisi bir örnek gösterin (alışkanlık 4). Anthropic'in [istem yazma rehberi](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) örnekleri biçimi, tonu ve yapıyı yönlendirmenin en güvenilir yollarından biri olarak anar ve birkaç çeşitli örnek önerir. OpenAI'ın [prompt engineering rehberi](https://developers.openai.com/api/docs/guides/prompt-engineering) de birkaç çeşitli girdi-çıktı çifti önerir.
+**Satır 3: "İyi olsun, çok uzun olmasın, yaratıcı ama profesyonel olsun."** Her sıfat ölçülemez. "Çok uzun olmasın"ın sayısı, "iyi"nin testi yok; "yaratıcı ama profesyonel" iki ayrı yöne çekiyor. *Çözüm: biçimi tarif edin ve kontrol edilebilir sınırlar verin: bir tablo, beş madde, 150 sözcüklük e-posta, adlandırılmış alanlar (alışkanlık 3).* Daha da iyisi bir örnek gösterin (alışkanlık 4). Anthropic'in [istem yazma rehberi](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) örnekleri biçimi, tonu ve yapıyı yönlendirmenin en güvenilir yollarından biri olarak anar ve birkaç çeşitli örnek önerir. OpenAI'ın [prompt mühendisliği rehberi](https://developers.openai.com/api/docs/guides/prompt-engineering) de birkaç çeşitli girdi-çıktı çifti önerir.
 
 ```
 Ürün adlarını bu tarzda yeniden yaz:
@@ -112,7 +112,7 @@ Her sohbette geçerli sürekli kurallar, bir sistem istemine konur; o da kendi m
 
 **Karar çerçevesi: önce hangi düzeltme?**
 
-| Sorununuz | Önce deneyin | Ödün |
+| Sorununuz | Önce deneyin | Ödünleşim |
 | --- | --- | --- |
 | Çıktı genel | Hedef kitle ve bağlam (alışkanlık 1 ve 2) | Daha uzun istem, daha çok token |
 | Biçim sürekli kayıyor | Biçim, sonra örnek (alışkanlık 3 ve 4) | Model örneğinizdeki tesadüfi ayrıntıları kopyalayabilir |
@@ -157,9 +157,11 @@ Bu yardımcı olur ama sizi güvende kılmaz. Yapıştırılan metin bir web say
 - Modelden belirsizliği işaretlemesini isteyin, önemli olguları doğrulayın.
 - İşe yarayan istemleri şablon olarak kaydedin.
 
-Aşağıdaki ücretsiz [istem şablonu ve teşhis kopya kâğıdını](@res:prompts) indirip bu alışkanlıkları elinizin altında tutabilirsiniz.
+Aşağıdaki ücretsiz [istem şablonu ve teşhis kopya kağıdını](@res:prompts) indirip bu alışkanlıkları elinizin altında tutabilirsiniz.
 
-**Kaynaklar (kontrol: 2026-12-02)**
+## Kaynaklar
+
+**Son doğrulama: 2026-12-02.**
 
 - [Anthropic: Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 - [OpenAI: Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)

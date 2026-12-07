@@ -57,7 +57,7 @@ Araçta yeni misiniz? [İlk Claude Code oturumuna](@guide:claude-code) bakın. [
 
 ## Doğru bir dosya neye benzer
 
-Resmî hızlı başlangıçtan alınan bu `.mcp.json`, bir uzak ve bir yerel sunucu içerir:
+Resmi hızlı başlangıçtan alınan bu `.mcp.json`, bir uzak ve bir yerel sunucu içerir:
 
 ```json
 {
@@ -75,7 +75,7 @@ Resmî hızlı başlangıçtan alınan bu `.mcp.json`, bir uzak ve bir yerel sun
 }
 ```
 
-Uzak girişlerin `type` ve `url` alanlarına ihtiyacı vardır. Yerel (stdio) girişlerin `command` alanına, genellikle `args` ile, isteğe bağlı olarak da `env` alanına ihtiyacı vardır. Claude Code, `type` içermeyen bir girişi stdio olarak okur; yalın bir `url` bu yüzden başarısız olur. Resmî Claude Desktop rehberi yerel girişleri `command` ve `args` ile gösterir; bu yüzden Claude Code'dan kopyalanan bir uzak girişin orada çalışacağını varsaymayın.
+Uzak girişlerin `type` ve `url` alanlarına ihtiyacı vardır. Yerel (stdio) girişlerin `command` alanına, genellikle `args` ile, isteğe bağlı olarak da `env` alanına ihtiyacı vardır. Claude Code, `type` içermeyen bir girişi stdio olarak okur; yalın bir `url` bu yüzden başarısız olur. Resmi Claude Desktop rehberi yerel girişleri `command` ve `args` ile gösterir; bu yüzden Claude Code'dan kopyalanan bir uzak girişin orada çalışacağını varsaymayın.
 
 Aranacak tipik hatalar:
 
@@ -274,7 +274,7 @@ npx @modelcontextprotocol/inspector node /absolute/path/to/server.js
 
 Kontrol ettiğimizde Node.js 22.23.4+, 24.22.1+ veya 26.12.1+ gerektiriyordu. Inspector bağlanıyor ama istemciniz bağlanmıyorsa yapılandırmaya, ortama ve istemci günlüklerine bakın. İkisi de başarısızsa sunucuya bakın. Belgeleri ayrıca `env` sırlarını saklayabileceği konusunda uyarır; önce o notu okuyun.
 
-**`.mcp.json` içindeki değişkenler.** Claude Code, `command`, `args`, `env`, `url` ve `headers` içinde `${VAR}` ve `${VAR:-default}` ifadelerini genişletir. Böylece bir ekip, dosyayı tokenları işlemeden commit edebilir. Varsayılanı olmayan, ayarlanmamış bir değişken düz metin olarak kalır ve uyarı üretir. [MCP başvurusuna](https://code.claude.com/docs/en/mcp) bakın.
+**`.mcp.json` içindeki değişkenler.** Claude Code, `command`, `args`, `env`, `url` ve `headers` içinde `${VAR}` ve `${VAR:-default}` ifadelerini genişletir. Böylece bir ekip, dosyayı token'ları işlemeden commit edebilir. Varsayılanı olmayan, ayarlanmamış bir değişken düz metin olarak kalır ve uyarı üretir. [MCP başvurusuna](https://code.claude.com/docs/en/mcp) bakın.
 
 **Bağlı olmak güvenli olmak demek değildir.** Araç sonuçları modelin okuduğu metindir; bu yüzden [ajanlara](@guide:agents) yazma erişimi vermeden önce [prompt injection](@guide:prompt-injection) risklerini ve [yapay zekayı güvenli kullanma](@guide:safety) alışkanlıklarını gözden geçirin.
 

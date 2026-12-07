@@ -6,7 +6,7 @@ date: 2026-11-22
 order: 5
 resource: rag
 related: context, caching, settings, choose-approach, agents
-value: A measurable retrieval check, a decision table for paste vs RAG vs fine-tuning, and sourced failure modes.
+value: Ölçülebilir bir getirme testi, yapıştırma, RAG ve ince ayar için karar tablosu ve kaynaklı hata biçimleri.
 verified: 2026-12-02
 format: qa-interview
 opening: mistake
@@ -17,7 +17,7 @@ RAG'de en sık yapılan hata, onu çok erken kurmaktır: bir ekip, isteme rahat�
 ## Temeller
 
 **S: RAG tek cümleyle nedir?**
-Model cevap vermeden önce yazılımınız güvenilir bir kaynaktan ilgili metni bulur ve isteme koyar; böylece model yalnızca belleğinden değil, o materyalden yanıt verir. Adı retrieval-augmented generation, yani getirmeyle zenginleştirilmiş üretim.
+Model cevap vermeden önce yazılımınız güvenilir bir kaynaktan ilgili metni bulur ve isteme koyar; böylece model yalnızca belleğinden değil, o materyalden yanıt verir. Adı retrieval-augmented generation, yani getirmeyle desteklenen üretim.
 
 **S: Neden tüm belgelerimizi isteme yapıştırmıyoruz?**
 Sığıyorsa tam olarak bunu yapın. Her modelin sınırlı bir [bağlam penceresi](@guide:context) vardır; büyük bir koleksiyon sığsa bile her soruyla hepsini göndermek yavaş, pahalıdır ve ilgili pasajı gömebilir. RAG her soru için yalnızca en ilgili birkaç parçayı gönderir.
@@ -32,7 +32,7 @@ soru -> göm -> dizinde ara -> en iyi parçalar
 ```
 
 **S: Embedding aslında nedir?**
-Bir metin parçasını anlam haritasında konumlandıran bir sayı listesi. "Parolamı nasıl sıfırlarım?" ile "Giriş bilgimi unuttum" az ortak sözcüğe rağmen birbirine yakın düşer. Arama motorunun kaçırdığı pasajları retrieval'ın bulmasının nedeni budur. Birçok üretim sistemi ikisini birleştirir (hibrit arama); böylece ürün kodu gibi birebir terimler de eşleşir.
+Bir metin parçasını anlam haritasında konumlandıran bir sayı listesi. "Parolamı nasıl sıfırlarım?" ile "Giriş bilgimi unuttum" az ortak sözcüğe rağmen birbirine yakın düşer. Arama motorunun kaçırdığı pasajları getirme adımının bulmasının nedeni budur. Birçok üretim sistemi ikisini birleştirir (hibrit arama); böylece ürün kodu gibi birebir terimler de eşleşir.
 
 ## Şüphecinin itirazları
 
@@ -77,14 +77,14 @@ Materyal isteme rahatça sığıyorsa (tekrarlayan okumaları ucuz tutmak için 
 
 **S: Yapıştırma, RAG ve ince ayar arasında nasıl seçerim?**
 
-| Durumunuz | Önce deneyin | Ödün |
+| Durumunuz | Önce deneyin | Ödünleşim |
 | --- | --- | --- |
 | Birkaç düzine sayfanın altında, nadiren değişiyor | Hepsini yapıştırın, önbelleğe alın | Basit ama maliyet her soruyla büyür |
 | Yüzlerce sayfa, haftalık değişiyor | Hibrit aramalı RAG | Bölümleme, dizinleme ve değerlendirme size ait |
 | Cevaplar olgu değil kurumsal üslup istiyor | Daha iyi istemler, sonra ince ayar | İnce ayar güvenilir, alıntılanabilir olgu eklemez |
 
 **S: RAG ajanlarla nasıl ilişkili?**
-Bir [yapay zeka ajanı](@guide:agents) retrieval'ı araçlarından biri olarak kullanabilir: ne zaman arayacağına, neyi arayacağına ve sonuçlar zayıfsa yeniden arayıp aramayacağına kendisi karar verir. Birçok modern sistem ikisini karıştırır.
+Bir [yapay zeka ajanı](@guide:agents) getirmeyi araçlarından biri olarak kullanabilir: ne zaman arayacağına, neyi arayacağına ve sonuçlar zayıfsa yeniden arayıp aramayacağına kendisi karar verir. Birçok modern sistem ikisini karıştırır.
 
 ## Nasıl başarısız olur?
 
@@ -103,7 +103,7 @@ Bir [yapay zeka ajanı](@guide:agents) retrieval'ı araçlarından biri olarak k
 ## Derine inin: getirmeyi ölçülebilir kılın
 
 **S: Getirmem iyi mi, nasıl bilirim?**
-İstemi kurcalamadan önce ölçün. Aşağıdaki taslak `pip install sentence-transformers numpy` kurulu olduğunu varsayar; model adı yaygın küçük bir seçenektir, güncel seçenekler için [Sentence Transformers dokümanlarına](https://www.sbert.net/) bakın.
+İstemi kurcalamadan önce ölçün. Aşağıdaki taslak `pip install sentence-transformers numpy` kurulu olduğunu varsayar; model adı yaygın küçük bir seçenektir, güncel seçenekler için [Sentence Transformers belgelerine](https://www.sbert.net/) bakın.
 
 ```python
 from sentence_transformers import SentenceTransformer
@@ -154,13 +154,15 @@ Tüm derleminiz tek isteme sığıyorsa hattı atlayın. Sorular birçok belge �
 - Kalite çoğunlukla bölümlemeye, getirmeye ve açık sözlü talimatlara bağlıdır.
 - Güvenmeden önce sabit bir soru kümesiyle test edin.
 
-**Kaynaklar (kontrol: 2026-12-02)**
+## Kaynaklar
+
+**Son doğrulama: 2026-12-06.**
 
 - [Lewis ve ark., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)](https://arxiv.org/abs/2005.11401)
 - [Liu ve ark., Lost in the Middle](https://arxiv.org/abs/2307.03172)
 - [Anthropic, Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)
 - [OWASP GenAI, LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
-- [Sentence Transformers dokümantasyonu](https://www.sbert.net/)
+- [Sentence Transformers belgeleri](https://www.sbert.net/)
 
 ## Sık sorulan sorular
 

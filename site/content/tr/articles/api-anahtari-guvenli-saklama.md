@@ -248,7 +248,7 @@ Her anahtar için şunları yazın: adı, hangi servisin kullandığı, sahibi v
 
 **Yapay zeka araçlarına dikkat edin.** Bir kodlama asistanı projenizdeki dosyaları okuyabilir. [Claude Code](@guide:claude-code) içinde bir reddetme (deny) kuralı `.env` okunmasını engelleyebilir; ayrıca [CLAUDE.md proje kurulumu](@guide:claude-md-project-setup) rehberine ve [Claude Code özet sayfasına](@res:claude-code) bakın. Bir kural o aracın okumalarını sınırlar, çalışmasına izin verdiğiniz her programı değil. Araç sunucuları için [MCP yapılandırma hataları](@guide:mcp-config-errors) sayfamız, değerleri paylaşmadan yapılandırma paylaşmayı gösterir. Bir ajanın okuduğu içerik düşmanca talimatlar taşıyabilir; bu yüzden [prompt injection](@guide:prompt-injection) hakkında da okuyun.
 
-## Bu tavsiyenin geçerli olmadığı durumlar
+## Bu ne zaman geçerli değil?
 
 Bu sayfa bireyler ve küçük ekipler için uygundur. Düzenlemeye tabi veya büyük kuruluşların genellikle zorunlu sır saklama, yenileme ve olay bildirimi kuralları vardır. Onlara uyun ve bir sızıntıyı güvenlik ekibinize hızla bildirin. Tarayıcımız bir öğretim aracıdır, bakımı yapılan bir tarayıcının yerine geçmez. Daha geniş alışkanlıklar için [yapay zekayı güvenli kullanmak](@guide:safety) rehberine ve [güvenli yapay zeka kullanımı kontrol listesine](@res:safety) bakın.
 

@@ -1,6 +1,6 @@
 ---
 id: notebooklm-guide
-title: NotebookLM Kullanımı: PDF'leri Çalışma Arkadaşına Çevirin
+title: NotebookLM Kullanımı: PDF'leri Çalışma Ortağınıza Çevirin
 description: Yeni başlayanlar için NotebookLM rehberi: PDF ve notları kaynak ekleyin, atıflı sorular sorun, çalışma kılavuzu üretin ve cevapları kendiniz doğrulayın.
 date: 2026-12-14
 publish_at: 2026-12-14T06:00
@@ -29,7 +29,7 @@ NotebookLM bir şeyler bilen bir sohbet botu değildir. Yalnızca eline verdiği
 
 Google'ın [yardım sayfası](https://support.google.com/notebooklm/answer/16164461), bir not defterine PDF, web sitesi, YouTube videosu, ses dosyası, Google Dokümanlar ve Google Slaytlar gibi kaynaklar eklemeyi ve sohbet cevaplarının bu kaynaklara dayanıp satır içi atıflarla gösterilmesini anlatır. Yani bu, yükleme de kabul eden genel bir asistan değil, kaynağa dayalı bir not defteridir.
 
-Ad değişikliği Google'ın kendi yazısında, [NotebookLM is now Gemini Notebook](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/), ve mevcut paylaşılan not defterleriyle bağlantıların çalışmaya devam edeceğini söyleyen bir [Workspace Updates notunda](https://workspaceupdates.googleblog.com/2026/07/notebooklm-now-gemini-notebook.html) ele alınıyor. Menüler, planlar ve erişilebilirlik hesaba ve bölgeye göre değişir; bizimki dahil her adım listesini bir kalıp olarak görün ve ekranınızın gösterdiğini izleyin.
+Ad değişikliği Google'ın kendi yazısında, [NotebookLM is now Gemini Notebook](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/), ve mevcut paylaşılan not defterleriyle bağlantıların çalışmaya devam edeceğini söyleyen bir [Workspace Updates notunda](https://workspaceupdates.googleblog.com/2026/07/notebooklm-now-gemini-notebook.html) ele alınıyor. Menüler, planlar ve kullanılabilirlik hesaba ve bölgeye göre değişir; bizimki dahil her adım listesini bir kalıp olarak görün ve ekranınızın gösterdiğini izleyin.
 
 Alttaki mekanizma geri getirmedir (retrieval): dosyalarınızda ilgili pasajları bulur, onlardan cevap verir. Fikri [RAG rehberimiz](@guide:rag) anlatıyor; bir modelin neden aynı anda sınırsız metin okuyamadığını ise [bağlam penceresi rehberi](@guide:context) açıklıyor.
 
@@ -41,12 +41,12 @@ Hikâyenin zaman çizelgesi:
 
 ```text
 1. Yalnızca bu tarama için bir not defteri açın. On iki dosyayı ekleyin. Yeniden adlandırın ("scan_0034" değil, "Smith 2023 anket").
-2. Geniş sorun: "Bu kaynaklardaki ana argümanlar neler ve nerede ayrışıyorlar?"
+2. Geniş soru:  "Bu kaynaklardaki ana argümanlar neler ve nerede ayrışıyorlar?"
 3. Cevap:       her biri atıflı dört tema.
 4. 2. temanın atfına tıklayın. Pasaj KARŞIT bir görüşü anlatıyor.
    -> cevap uzlaşmayı olduğundan fazla göstermiş.
 5. Yeniden sorun: "2. temayı yalnızca onu destekleyen kaynaklarla yeniden yaz ve karşısını savunan kaynakları listele."
-6. Sorun:       "<anahtar terim> her kaynakta nasıl tanımlanıyor? İfadeyi aynen alıntıla."
+6. Soru:        "<anahtar terim> her kaynakta nasıl tanımlanıyor? İfadeyi aynen alıntıla."
    -> iki yazar terimi farklı kullanıyor. Bu, taramada bir paragrafa dönüşür.
 7. Öğrenci kendi analizini yazar ve özgün çalışmalara atıf yapar. Araç ona nereyi okuyacağını söyledi; makaleyi yazmadı.
 ```
@@ -65,7 +65,7 @@ Hikâyenin zaman çizelgesi:
 
 En önemlisi sonuncusu. Kaynağa dayalı bir araç uydurma bilgi riskini azaltır ama ortadan kaldıramaz. Daha keskin istekler hakkında daha fazlası için [istem yazma yazımıza](@guide:prompts) bakın.
 
-**Üretilen materyaller taslaktır.** Yardım sayfası çalışma kılavuzu, brifing, Sesli Genel Bakış ve zihin haritası gibi çıktı türlerini sayar; ilgili sayfalar bilgi kartlarını ve testleri anlatır. Erişilebilirlik değiştiği için kendi not defterinizdeki seçeneklere bakın.
+**Üretilen materyaller taslaktır.** Yardım sayfası çalışma kılavuzu, brifing, Sesli Genel Bakış ve zihin haritası gibi çıktı türlerini sayar; ilgili sayfalar bilgi kartlarını ve testleri anlatır. Kullanılabilirlik değiştiği için kendi not defterinizdeki seçeneklere bakın.
 
 | Çıktı | Güvenmeden önce kontrol edin |
 | --- | --- |
@@ -114,11 +114,11 @@ Hangi araç hangi duruma uyar:
 | Dosyalarınızın ötesinde bilgi | Genel asistan artı web kontrolü | Uydurma ayrıntı riski daha yüksek |
 | Gizli materyal | Politika kontrol edilene kadar hiçbiri | Anonimleştirin ya da vazgeçin |
 
-**Bu tavsiyenin geçerli OLMADIĞI durumlar.** Kaynaklarınız çok küçükse ya da içlerinde olmayan bir cevaba ihtiyacınız varsa not defteri yalnızca zahmet ekler. Rahat okumalar için iddia defteri de fazladır; sonucu alıntılayacağınız, atıf yapacağınız ya da ona göre karar vereceğiniz zaman kullanın.
+**Bu ne zaman geçerli değil?** Kaynaklarınız çok küçükse ya da içlerinde olmayan bir cevaba ihtiyacınız varsa not defteri yalnızca zahmet ekler. Rahat okumalar için iddia defteri de fazladır; sonucu alıntılayacağınız, atıf yapacağınız ya da ona göre karar vereceğiniz zaman kullanın.
 
 Herhangi bir cevaba güvenmeden önce [halüsinasyon kontrol listesini](@res:hallucination) uygulayın; kendinden emin ama yanlış ifadeleri yakalamak için basit bir rutin verir.
 
-## Öne çıkanlar
+## Önemli çıkarımlar
 
 - Artık Gemini Notebook adını taşıyan NotebookLM, eklediğiniz kaynaklardan cevap verir ve satır içi atıf gösterir.
 - Her not defterinde tek konu tutmak, karışık bir dosya yığınına göre daha net cevaplar sağlar.
@@ -138,7 +138,7 @@ Google, Temmuz 2026'da NotebookLM'in artık Gemini Notebook adını taşıdığ�
 
 ### NotebookLM ücretsiz mi?
 
-Erişilebilirlik ve sınırlar Google hesap türünüze bağlıdır ve zamanla değişir; bu yüzden burada hiçbir rakam vermiyoruz. Nelerin dahil olduğunu görmek için Google'ın güncel yardım sayfalarına ve hesabınızın plan ayrıntılarına bakın.
+Kullanılabilirlik ve sınırlar Google hesap türünüze bağlıdır ve zamanla değişir; bu yüzden burada hiçbir rakam vermiyoruz. Nelerin dahil olduğunu görmek için Google'ın güncel yardım sayfalarına ve hesabınızın plan ayrıntılarına bakın.
 
 ### NotebookLM hata yapabilir mi?
 

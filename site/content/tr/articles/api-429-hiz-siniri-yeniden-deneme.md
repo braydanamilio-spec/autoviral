@@ -208,9 +208,9 @@ Bir okumayı tekrarlamak zararsızdır. Bir eylemi tekrarlamak öyle olmayabilir
 
 Bu, ajan döngülerinde önemlidir. [Araç kullanan bir ajan](@guide:function-calling) zaten bir e-posta göndermişse ve sonraki model isteği 429 döndürürse yalnızca model isteğini yeniden deneyin. Tüm döngüyü baştan başlatıp e-postayı tekrar göndermeyin. Hedef hizmet destekliyorsa bir idempotency anahtarı kullanarak yapılanları kaydedin.
 
-## Bu tavsiye ne zaman uymaz?
+## Bu ne zaman geçerli değil?
 
-Ekranda bekleyen bir insan varsa uzun uykular kötü hizmettir. Hizmetin meşgul olduğunu gösterin ve yeniden denemeyi önerin. Gözetimsiz işler çalıştırıyorsanız, örneğin ilk bir otomasyon iş akışında, başarısız öğeyi bir kuyruğa koyun ve başarısızlık sürerse birine uyarı gönderin.
+Ekranda bekleyen bir insan varsa uzun uykular kötü hizmettir. Hizmetin meşgul olduğunu gösterin ve yeniden denemeyi önerin. Gözetimsiz işler çalıştırıyorsanız, örneğin ilk bir [otomasyon iş akışında](@guide:automation), başarısız öğeyi bir kuyruğa koyun ve başarısızlık sürerse birine uyarı gönderin.
 
 ## Derine inin
 

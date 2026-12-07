@@ -6,7 +6,7 @@ date: 2026-11-23
 order: 6
 resource: agents
 related: rag, claude-code, prompts
-value: A minimal capped agent loop, a worked token-cost calculation, and security failure modes tied to primary sources.
+value: Adım sınırlı asgari bir ajan döngüsü, adım adım işlenmiş bir token maliyeti hesabı ve birincil kaynaklara bağlanmış güvenlik hata biçimleri.
 verified: 2026-12-02
 format: decision-tree
 opening: number-from-a-source
@@ -120,7 +120,9 @@ Ajan kurmadan ya da benimsemeden önce aşağıdaki ücretsiz [ajan tasarım kon
 - Salt okunur, adım sınırlı, günlüklü ve riskli eylemlerde insan onaylı başlayın.
 - Ajanın dışarıdan okuduğu her şeyi komut değil veri sayın.
 
-**Kaynaklar (kontrol: 2026-12-02)**
+### Kaynaklar
+
+**Son doğrulama: 2026-12-06.**
 
 - [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
 - [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)

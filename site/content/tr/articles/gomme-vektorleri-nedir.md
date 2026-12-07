@@ -47,13 +47,13 @@ Embedding modelleri [büyük dil modellerinin](@guide:llm-explained) akrabasıd�
 | Anomali tespiti | Hangi öğe diğerlerine benzemiyor? |
 | Sınıflandırma | Bu metin hangi etikete en yakın? |
 
-Beşi de aynı hamledir: şeyleri vektöre çevirin, sonra mesafeleri karşılaştırın.
+Beşi de aynı adımdır: şeyleri vektöre çevirin, sonra mesafeleri karşılaştırın.
 
-## Bir kez kosinüs benzerliği
+## Kosinüs benzerliği, kısaca
 
 Yaygın puan **kosinüs benzerliğidir**: iki okun ne ölçüde aynı yönü gösterdiği. Karşılıklı konumları çarpın, toplayın, sonra iki uzunluğa bölün. Aynı yön 1 verir. Dik açı 0 verir. Uzunluk yok sayılır; bu yüzden `[1, 2]` ve `[10, 20]` 1 puan alır.
 
-İki konumlu işlenmiş bir örnek: `a = [3, 4]` ve `b = [4, 3]` alın. Karşılıklı çarpımlar 12 ve 12, toplam 24'tür. Her okun uzunluğu 5'tir. Yani puan 24 bölü 25, yani 0.96'dır.
+İki konumlu işlenmiş bir örnek: `a = [3, 4]` ve `b = [4, 3]` alın. Karşılıklı çarpımlar 12 ve 12, toplam 24'tür. Her okun uzunluğu 5'tir. Yani puan 24 bölü 25, yani 0,96'dır.
 
 OpenAI, kendi embedding'leri için kosinüs benzerliğini önerir ve bunların uzunluğu 1 olacak şekilde normalleştirildiğini, dolayısıyla düz iç çarpımın aynı değeri verdiğini belirtir. [Claude'un belgeleri](https://platform.claude.com/docs/en/build-with-claude/embeddings) Voyage AI embedding'leri için aynısını söyler ve Anthropic'in kendi embedding modelini sunmadığını belirtir.
 
@@ -143,7 +143,7 @@ spelling-only vectors (computed):
 
 Asıl ders ikinci bloktur. Yalnızca yazımla, üç sorgunun üçü de sıfıra yakın puanlarla yanlış cümleyi seçiyor. Birbirine ait çiftler çok az üç harflik parça paylaşıyor. Bu açığı kapatmak eğitilmiş bir embedding modelinin işidir: büyük miktarda metinden hangi ifadelerin birlikte geçtiğini öğrenir, böylece konumları siz etiketlemezsiniz.
 
-Ayrıca her aramanın bir şey döndürdüğüne dikkat edin. 0.07 puanı bile bir "en iyi eşleşme" üretir. "İlgili bir şey yok" demeyen bir sistem, güvenle saçmalık gösterir. Bir alt puan eşiği belirleyin ve onu kendi test sorularınızdan seçin, çünkü puan aralıkları modeller arasında farklılaşır.
+Ayrıca her aramanın bir şey döndürdüğüne dikkat edin. 0,07 puanı bile bir "en iyi eşleşme" üretir. "İlgili bir şey yok" demeyen bir sistem, güvenle saçmalık gösterir. Bir alt puan eşiği belirleyin ve onu kendi test sorularınızdan seçin, çünkü puan aralıkları modeller arasında farklılaşır.
 
 ## Gerçek bir model takın
 
@@ -162,7 +162,7 @@ Bazı modeller bir metnin sorgu mu belge mi olduğunu bilmek ister. [Sentence Tr
 
 20 gerçek sorgu yazın ve her biri için ilk hangi metnin gelmesi gerektiğini işaretleyin. Aramayı çalıştırın; doğru metnin kaç kez ilk sırada, kaç kez ilk üçte olduğunu sayın. Hiçbir şeyle eşleşmemesi gereken birkaç sorgu ekleyin. Sonra aynı listede iki modeli karşılaştırın. Bu, her [küçük değerlendirmedeki](@guide:llm-eval) alışkanlığın aynısıdır.
 
-Hatalı sonuçları inceleyin. Tipik nedenler çok kısa metinler, birkaç konuyu karıştıran uzun metinler, kurum içi jargon ve tam kodlardır. `ERR-4012` gibi kodlar için yanına sıradan anahtar sözcük araması ekleyin.
+Hatalı sonuçları inceleyin. Tipik nedenler çok kısa metinler, birkaç konuyu karıştıran uzun metinler, kurum içi jargon ve birebir kodlardır. `ERR-4012` gibi kodlar için yanına sıradan anahtar sözcük araması ekleyin.
 
 ## RAG ile ilişkisi
 

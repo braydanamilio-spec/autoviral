@@ -10,7 +10,7 @@ tags: yapay zeka ajanı|örnekler|otomasyon
 tagkeys: ai-agents|examples|automation
 flow: Bir iş seçin>Araç verin>Sınır koyun>Çıktıyı inceleyin>Yavaşça genişletin
 glance: En uygun=Tekrarlanan işler|Ana risk=Fazla özerklik|Başlangıç=Tek araç, salt okunur
-anchors: yapay zeka ajanı örnekleri|AI ajan örnekleri|küçük yapay zeka ajanları|gerçek AI ajanları
+anchors: yapay zeka ajanı örnekleri|yapay zeka ajanı örnekleri|küçük yapay zeka ajanları|gerçek yapay zeka ajanları
 sources: Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents;;Model Context Protocol|https://modelcontextprotocol.io;;Human-in-the-loop for AI tool calls (n8n docs)|https://docs.n8n.io/advanced-ai/human-in-the-loop-tools;;Claude Code overview|https://code.claude.com/docs/en/overview
 related: agents, mcp, agent-skills, mcp-server-tutorial, n8n-tutorial-beginners
 level: Başlangıç
@@ -27,7 +27,7 @@ Haftalık işlerinizden hangisini bir yapay zeka ajanı bugün devralabilir, han
 
 ## Senaryo (temsili)
 
-Bu uydurma bir vakadır, ölçtüğümüz bir şey değil. Küçük bir tasarım stüdyosunun sahibi, ona Mara diyelim, bir ajan için dört fikre sahip:
+Bu uydurma bir vakadır, ölçtüğümüz bir şey değil. Küçük bir tasarım stüdyosunun sahibi, ona Mara diyelim, bir ajan için dört fikri var:
 
 1. Haftanın fişlerini bir tabloya dökmek.
 2. Dağınık toplantı notlarını görev listesine çevirmek.
@@ -65,7 +65,7 @@ Her müşteri mesajını okuyup kendi başına yanıtlayan ajan, en riskli üç 
 - **Açık uçlu girdi**: müşteriler her şeyi yazabilir; modeli yönlendirmeye çalışan metin dahil.
 - **Yüksek bahis**: yanlış bir fiyat, söz ya da ton ilişkiye zarar verebilir.
 
-Bir ajan güvenilmeyen metin okuyup ona göre hareket edebiliyorsa istem enjeksiyonu (prompt injection) gerçek bir kaygıdır. [Yapay zekayı güvenli kullanma](@guide:safety) rehberimiz bunu ele alır. Daha iyi tasarım, yanıtları taslak klasörünüze yazar, acil mesajları işaretler ve sizin gönder düğmesine basmanızı bekler. n8n belgeleri bu örüntüyü [yapay zeka araç çağrıları için insan onaylı inceleme](https://docs.n8n.io/advanced-ai/human-in-the-loop-tools) olarak anlatır: bir kişi, belirli bir araç çağrısını çalışmadan önce Slack, Gmail ya da Telegram gibi kanallardan onaylar ya da reddeder.
+Bir ajan güvenilmeyen metin okuyup ona göre hareket edebiliyorsa prompt injection (istem enjeksiyonu) gerçek bir kaygıdır. [Yapay zekayı güvenli kullanma](@guide:safety) rehberimiz bunu ele alır. Daha iyi tasarım, yanıtları taslak klasörünüze yazar, acil mesajları işaretler ve sizin gönder düğmesine basmanızı bekler. n8n belgeleri bu örüntüyü [yapay zeka araç çağrıları için insan onaylı inceleme](https://docs.n8n.io/advanced-ai/human-in-the-loop-tools) olarak anlatır: bir kişi, belirli bir araç çağrısını çalışmadan önce Slack, Gmail ya da Telegram gibi kanallardan onaylar ya da reddeder.
 
 ## Derine inin: iş akışı mı ajan mı, ve yapıştırılabilir bir sözleşme
 
@@ -96,14 +96,14 @@ Tekrar tekrar karşılaşılan tuzaklar:
 - **Özet satırına güvenmek.** "Hepsi tamam" bir iddiadır, kanıt değil. Satırları asıllarıyla örnekleyerek kontrol edin.
 - **Güçlü araçların yanında güvenilmeyen metin.** E-postalar, web sayfaları ve paylaşılan belgeler modele yönelik talimatlar içerebilir. Denetiminizde olmayan içeriği asla gönderme, silme ya da ödeme aracı olan ajanla aynı yere koymayın.
 
-**Bu tavsiye ne zaman geçerli DEĞİL.** Bir görev tamamen belirlenimciyse, örneğin dosyaları sabit bir kalıba göre yeniden adlandırmaksa, normal bir betik her ajandan güvenlidir. Bordro ya da tıbbi kayıtlar gibi düzenlemeye tabi alanlarda ise kurumunuzun politikası buradaki her ipucundan önce gelir.
+**Bu ne zaman geçerli değil?** Bir görev tamamen belirlenimciyse, örneğin dosyaları sabit bir kalıba göre yeniden adlandırmaksa, normal bir betik her ajandan güvenlidir. Bordro ya da tıbbi kayıtlar gibi düzenlemeye tabi alanlarda ise kurumunuzun politikası buradaki her ipucundan önce gelir.
 
 ## Ajana araçlarını vermek
 
 Ajanlar gerçek sistemlere ulaşabildiğinde daha yararlı olur; standartlar da yardımcı olur. [Model Context Protocol](https://modelcontextprotocol.io), yapay zeka uygulamalarını araçlara ve verilere bağlamak için açık bir standarttır. [MCP](@guide:mcp) yazımız sunucuların eylemleri nasıl sunduğunu gösterir; [MCP sunucusu eğitimi](@guide:mcp-server-tutorial) de bir tane kurmayı adım adım anlatır. Görsel bir kurucu tercih ederseniz, yeni başlayanlara da uygun olan n8n, bir modeli az kodla uygulamalara bağlar. Hangi yolu seçerseniz seçin:
 
 1. Mümkünse salt okunur, gereken en az erişimi verin.
-2. Dar yetkili ayrı bir hesap ya da belirteç (token) kullanın.
+2. Dar yetkili ayrı bir hesap ya da token kullanın.
 3. Ne olduğunu görebilmek için her eylemi kaydedin.
 4. Gönderen, silen ya da ödeyen her şeyden önce insan onayı adımı tutun.
 
@@ -140,7 +140,7 @@ Tam olarak değil. Sohbet botu bir isteme yanıt verir; ajan ise bir hedefe doğ
 
 ### Yapay zeka ajanları hesaplarımla kullanmak için güvenli mi?
 
-Neye ulaşabileceklerini sınırlarsanız olabilir. Dar yetkiler, ayrı belirteçler, mümkün olduğunda salt okunur erişim ve hassas eylemler için insan onayı kullanın. Bir ajana asla ana yönetici girişinizi vermeyin.
+Neye ulaşabileceklerini sınırlarsanız olabilir. Dar yetkiler, ayrı token'lar, mümkün olduğunda salt okunur erişim ve hassas eylemler için insan onayı kullanın. Bir ajana asla ana yönetici girişinizi vermeyin.
 
 ### Yeni başlayan biri önce hangi ajanı kurmalı?
 

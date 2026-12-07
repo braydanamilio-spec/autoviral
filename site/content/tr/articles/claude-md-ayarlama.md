@@ -21,7 +21,7 @@ value: Doğrulanabilir kurallardan oluşan bir CLAUDE.md şablonu, yola bağlı 
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Claude Code belgeleri her CLAUDE.md dosyasını yaklaşık 200 satırın altında tutmanızı öneriyor, çünkü uzun dosyalar daha fazla bağlam tüketir ve talimatlara uyumu azaltabilir ([memory belgeleri](https://code.claude.com/docs/en/memory)). Bu sınırı aşan dosyaların çoğu tek bir büyük hata yüzünden bozulmaz. Onlarca küçük, makul görünen satır yüzünden bozulur.
+Claude Code belgeleri her CLAUDE.md dosyasını yaklaşık 200 satırın altında tutmanızı öneriyor, çünkü uzun dosyalar daha fazla bağlam tüketir ve talimatlara uyumu azaltabilir ([bellek belgeleri](https://code.claude.com/docs/en/memory)). Bu sınırı aşan dosyaların çoğu tek bir büyük hata yüzünden bozulmaz. Onlarca küçük, makul görünen satır yüzünden bozulur.
 
 Bu yüzden bu yazıda bir genel bakış daha sunmak yerine bir dosyayı söküp inceliyoruz. Aşağıda **örnek** olarak işaretlenmiş gerçekçi bir dosya var (bu yazı için biz yazdık; gerçek bir projeden alınmadı). Onu satır satır ayırıyor, sonra onarılmış hâlini gösteriyoruz. Araçla yeni tanışıyorsanız [Claude Code başlangıç rehberimizle](@guide:claude-code) ve resmi [genel bakış](https://code.claude.com/docs/en/overview) sayfasıyla başlayın.
 
@@ -81,7 +81,7 @@ Ayakta kalan her satır ya kontrol edilebilir ("testler çalıştı mı?"), ya C
 
 ### Düzeltilen her satır nerede durmalı
 
-Örnekteki satırların birkaçı aslında yanlış yerdeydi. Bu tablo memory belgelerini izliyor.
+Örnekteki satırların birkaçı aslında yanlış yerdeydi. Bu tablo bellek belgelerini izliyor.
 
 | Yapmak istediğiniz | Kullanın | Neden |
 | --- | --- | --- |
@@ -119,11 +119,11 @@ Ve "lütfen dokunma!!!" yerine geçen izin kuralı. Bu kural bir sır dosyasın�
 5. Test edin. Yeni bir oturum açıp "Bu proje için hangi komutları biliyorsun?" diye sorun. Ardından generated klasörünü düzenlemek gibi bir kuralı tetiklemesi gereken bir görev verin ve Claude'un reddedip etmediğine ya da sorup sormadığına bakın. Bir kural yok sayılıyorsa vurgu eklemeden önce onu daha kısa ve somut yapın.
 6. Dosyayı commit edin; özel notları yerel dosyada tutup `.gitignore` dosyasına ekleyin.
 
-Dosyayı sağlıklı tutun: Claude'u aynı konuda iki kez düzelttiyseniz bir satır ekleyin; ayda bir artık geçerli olmayan kuralları silin; bellek ayarlarını yönetmek için `/memory` komutunu çalıştırın. CLAUDE.md otomatik bellekten de farklıdır: CLAUDE.md sizin yazdığınız, otomatik bellek ise Claude'un öğrendiğidir. Dosyayı [daha iyi prompt yazma](@guide:prompts) alışkanlıklarıyla ve prompt mühendisliği yöntemleriyle birlikte kullanın.
+Dosyayı sağlıklı tutun: Claude'u aynı konuda iki kez düzelttiyseniz bir satır ekleyin; ayda bir artık geçerli olmayan kuralları silin; bellek ayarlarını yönetmek için `/memory` komutunu çalıştırın. CLAUDE.md otomatik bellekten de farklıdır: CLAUDE.md sizin yazdığınız, otomatik bellek ise Claude'un öğrendiğidir. Dosyayı [daha iyi istem yazma](@guide:prompts) alışkanlıklarıyla ve [prompt mühendisliği rehberindeki](@guide:prompt-engineering-guide) yöntemlerle birlikte kullanın.
 
-## Meraklısına: ajanlar, AGENTS.md ve sınırlar
+## Derine inin: ajanlar, AGENTS.md ve sınırlar
 
-Claude Code dosya okuyan, komut çalıştıran ve bağlı araçları kullanan bir ajan gibi davranabilir. Anthropic'in [etkili ajanlar kurma](https://www.anthropic.com/research/building-effective-agents) yazısı net talimatlar ve makul sınırlar öneriyor; proje notları dosyasının sağladığı da budur. Aracın erişebildiklerini genişletmek için [Model Context Protocol](https://modelcontextprotocol.io) hakkında okuyun ve [MCP server eğitimimize](@guide:mcp-server-tutorial) bakın; küçük ajanların uygulamadaki hâli için [yapay zeka ajanı örnekleri](@guide:ai-agents-examples) yazısını inceleyin. Deponuzda zaten bir `AGENTS.md` varsa, belgelere göre CLAUDE.md yoksa Claude onu okuyabilir; ayrıca bir CLAUDE.md, kuralları tekrarlamamak için onu içe aktarabilir. Ayrıntılar sürümünüze göre değişir, belgelere bakın.
+Claude Code dosya okuyan, komut çalıştıran ve bağlı araçları kullanan bir ajan gibi davranabilir. Anthropic'in [etkili ajanlar kurma (Building effective agents)](https://www.anthropic.com/research/building-effective-agents) yazısı net talimatlar ve makul sınırlar öneriyor; proje notları dosyasının sağladığı da budur. Aracın erişebildiklerini genişletmek için [Model Context Protocol](https://modelcontextprotocol.io) hakkında okuyun ve [MCP sunucusu eğitimimize](@guide:mcp-server-tutorial) bakın; küçük ajanların uygulamadaki hâli için [yapay zeka ajanı örnekleri](@guide:ai-agents-examples) yazısını inceleyin. Deponuzda zaten bir `AGENTS.md` varsa, belgelere göre CLAUDE.md yoksa Claude onu okuyabilir; ayrıca bir CLAUDE.md, kuralları tekrarlamamak için onu içe aktarabilir. Ayrıntılar sürümünüze göre değişir, belgelere bakın.
 
 **Bu ne zaman geçerli değil?** Tek seferlik bir betik ya da geçici bir klasör için not dosyası fazladır; görevi doğrudan söyleyin. Not dosyası, riskli hiçbir şeyde testlerin, kod incelemesinin ya da izinlerin yerini tutmaz.
 

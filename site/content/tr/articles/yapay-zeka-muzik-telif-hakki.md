@@ -1,15 +1,15 @@
 ---
 id: ai-music-rights
 title: Yapay Zeka Müziğinde Telif: Yayımlamadan Önce Neler Kontrol Edilir
-seo_title: AI Müzik Telif Hakkı: Yayım Öncesi Kontroller
+seo_title: Yapay Zeka Müzik Telifi: Yayım Öncesi Kontroller
 description: Yapay zeka şarkısını yayımlamadan önce aracın lisansını, telifin kapsamını, platform bildirim kurallarını ve girdilerinizi kontrol edip kayıt tutun.
 order: 242
 category: workflows
-tags: AI müzik|telif hakkı|YouTube üreticileri
+tags: yapay zeka müziği|telif hakkı|YouTube üreticileri
 tagkeys: ai-music|copyright|youtube-creators
 flow: Lisansı okuyun>Girdileri kontrol edin>Benzerlik için dinleyin>Bildirin>Kayıt tutun
 glance: İki soru=kullanabilir miyim, sahibi miyim|Önce=üretim günündeki plan koşulları|Saklayın=parça başına tarihli kayıt
-anchors: yapay zeka müzik telif hakkı|yapay zeka müziği yayımlanabilir mi|AI şarkı ticari kullanım|AI müzik bildirimi
+anchors: yapay zeka müzik telif hakkı|yapay zeka müziği yayımlanabilir mi|yapay zeka şarkı ticari kullanım|yapay zeka müzik bildirimi
 sources: U.S. Copyright Office: AI report Part 2 announcement|https://www.copyright.gov/newsnet/2025/1060.html;;Government News (Vietnam): conditions for protecting AI-assisted works|https://baochinhphu.vn/dieu-kien-de-tac-pham-do-ai-ho-tro-tao-ra-duoc-phap-luat-bao-ho-quyen-tac-gia-102260415163902936.htm;;Suno Terms of Service|https://suno.com/terms;;ElevenLabs Eleven Music terms|https://elevenlabs.io/music-terms;;YouTube Help: disclosing altered or synthetic content|https://support.google.com/youtube/answer/14328491;;YouTube Help: Content ID claims|https://support.google.com/youtube/answer/6013276
 related: ai-for-youtube-creators, free-ai-video-tools, ai-interview-practice, free-ai-image-generators, voice-clone-scams
 level: Başlangıç
@@ -42,7 +42,7 @@ Gerisi her satırı açıklıyor.
 
 Bir üretim aracının koşulları bir sözleşmedir. İki hizmet, bunların ne kadar farklı yazılabileceğini gösteriyor.
 
-[Suno'nun koşulları](https://suno.com/terms) hakları plana bağlar. Ücretsiz katman kullanıcıları, çıktıları yalnızca kişisel ve ticari olmayan amaçlarla kullanmayı kabul eder. Ücretli aboneler için Suno, çıktıda sahip olduğu hakları (varsa) devreder ve ticari kullanım, izin verilen bir indirme yoluyla elde edilen çıktıyla sınırlıdır. Remiks özellikleriyle yapılan remiksler, aboneler için bile kişisel ve ticari olmayan kullanımla sınırlıdır. Aynı koşullar, Suno'nun çıktıda herhangi bir telif hakkının doğacağına veya çıktıyı kullanmanın başkasının haklarını ihlal etmeyeceğine dair garanti vermediğini belirtir.
+[Suno'nun koşulları](https://suno.com/terms) hakları plana bağlar. Ücretsiz plan kullanıcıları, çıktıları yalnızca kişisel ve ticari olmayan amaçlarla kullanmayı kabul eder. Ücretli aboneler için Suno, çıktıda sahip olduğu hakları (varsa) devreder ve ticari kullanım, izin verilen bir indirme yoluyla elde edilen çıktıyla sınırlıdır. Remiks özellikleriyle yapılan remiksler, aboneler için bile kişisel ve ticari olmayan kullanımla sınırlıdır. Aynı koşullar, Suno'nun çıktıda herhangi bir telif hakkının doğacağına veya çıktıyı kullanmanın başkasının haklarını ihlal etmeyeceğine dair garanti vermediğini belirtir.
 
 [ElevenLabs'in müzik koşulları](https://elevenlabs.io/music-terms), sizinle şirket arasında girdiniz ve çıktınız üzerinde sahip olduğunuz hakları koruduğunuzu söyler. Çıktıyla ne yapabileceğiniz yine de planınıza ait bir tabloyla belirlenir; tablo istisnaları listeler ve dijital platformlarda yayıma nerede izin verildiğini söyler. Koşullar ayrıca yayımlamadan önce çıktıyı hak temizliği açısından incelemeyi sizin sorumluluğunuza verir.
 

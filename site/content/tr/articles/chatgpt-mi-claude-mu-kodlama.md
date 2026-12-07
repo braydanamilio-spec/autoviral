@@ -31,7 +31,7 @@ Bu yaklaşımı tasarladık ama belirli model sürümleriyle çalıştırmadık;
 
 Bu uydurulmuş bir vakadır, ölçtüğümüz bir şey değil. Bir geliştiricinin Kaydet düğmesi yavaş bağlantılarda bazen aynı kaydı iki kez yazıyor. Hatayı iki asistana yapıştırıyor. Biri tüm işleyici dosyasını ve hata günlüğünü alıyor. Acelesi olduğu için öteki beş satırlık bir parça alıyor.
 
-İlk cevap, tekrar ayıklaması olmayan bir yeniden deneme yolu buluyor. İkincisi, istek sürerken düğmeyi devre dışı bırakmayı öneriyor. Geliştirici ilk asistanın daha zeki olduğuna karar verip ekibine de öyle söylüyor.
+İlk cevap, tekrar ayıklaması olmayan bir yeniden deneme yolu buluyor. İkincisi, istek sürerken düğmeyi devre dışı bırakmayı öneriyor. Geliştirici ilk asistanın daha zeki olduğu sonucuna varıp ekibine de öyle söylüyor.
 
 Bu hikâyedeki hiçbir şey hangi asistanın daha iyi olduğunu göstermez. Girdiler farklıydı, hükmü açıklamanın ne kadar ikna edici göründüğüne göre verdi ve her cevabı yalnızca bir kez çalıştırdı. Yazının geri kalanı bu senaryoyu parçalarına ayırıyor.
 
@@ -39,8 +39,8 @@ Bu hikâyedeki hiçbir şey hangi asistanın daha iyi olduğunu göstermez. Gird
 
 Bir karşılaştırmayı genellikle üç şey bozar; senaryoda üçü de vardı.
 
-1. **Eşit olmayan bağlam.** Bir araç dosyayı, öteki bir parçayı gördü. İkisine de aynı hedefi, kodu, hata çıktısını ve dil sürümü ile stil kuralları gibi kısıtları verin. İfade için [istem yazma yazımız](@guide:prompts) yardımcı olur.
-2. **Sabit hakem yok.** Önceden yazılmış bir testi yoktu; "hangi düzeltme doğru hissettiriyor" hükme dönüştü. Asistanlar hatayı görmeden yazılan bir test, bir düzeltmeye uydurmak için bükülemez.
+1. **Eşit olmayan bağlam.** Bir araç dosyayı, öteki bir parçayı gördü. İkisine de aynı hedefi, kodu, hata çıktısını ve dil sürümü ile stil kuralları gibi kısıtları verin. İfade için [prompt mühendisliği rehberimiz](@guide:prompt-engineering-guide) yardımcı olur.
+2. **Sabit hakem yok.** Önceden yazılmış bir testi yoktu; "hangi düzeltme doğru hissettiriyor" hükme dönüştü. Asistanlardan hiçbiri hatayı görmeden önce yazılmış bir test, bir düzeltmeye uyacak şekilde bükülemez.
 3. **Tek çalıştırma.** Cevaplar çalıştırmadan çalıştırmaya değişir ve plan sınırları bir günde ne kadar deneyebileceğinizi etkileyebilir.
 
 "Kodlama" aynı zamanda birkaç ayrı iştir ve efsane bunu gizler: yazmadığınız kodu açıklamak, hata ayıklamak, yeni kod ya da test yazmak ve dosyalar arasında yeniden düzenleme yapmak. Birinde iyi olan asistan ötekinde kendiliğinden iyi değildir; her seferinde tek bir işi karşılaştırın.
@@ -111,11 +111,11 @@ Test net bir fark gösterirse şu karar çerçevesini kullanın. Sohbet, açıkl
 
 Zor hatalarda bir asistan önersin, öteki diff'i incelesin; birçok geliştirici tam da böyle yapar. Daha geniş [ChatGPT, Claude ve Gemini](@guide:compare) karşılaştırmamız asistanları yan yana koyuyor.
 
-**Bu tavsiyenin geçerli OLMADIĞI durumlar.** Küçücük bir betik ya da tek satırlık bir düzeltme için bu süreç hatadan pahalıdır. Ekibiniz bir aracı zorunlu kıldıysa asıl sorunuz hangisinin kazandığı değil, onu nasıl iyi kullanacağınızdır.
+**Bu ne zaman geçerli değil?** Küçücük bir betik ya da tek satırlık bir düzeltme için bu süreç hatadan pahalıdır. Ekibiniz bir aracı zorunlu kıldıysa asıl sorunuz hangisinin kazandığı değil, onu nasıl iyi kullanacağınızdır.
 
 Ajan yolunu güvenle denemek ister misiniz? [Claude Code kontrol listesi](@res:claude-code) ile atılabilir bir proje kurun, değişiklikleri adım adım onaylayın ve saklamadan önce her diff'i inceleyin.
 
-## Öne çıkanlar
+## Önemli çıkarımlar
 
 - Evrensel bir kazanan yoktur: sonuçlar dilinize, kod tabanınıza, isteminize ve güncel model sürümlerine bağlıdır.
 - Kendi hatalarınız üzerinde aynı bağlamla karşılaştırın ve özgüvene göre değil, kodu çalıştırarak hüküm verin.

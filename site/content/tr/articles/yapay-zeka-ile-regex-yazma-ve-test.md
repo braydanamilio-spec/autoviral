@@ -2,10 +2,10 @@
 id: ai-regex
 title: Yapay Zeka ile Regex Yazın, Kullanmadan Önce Test Edin
 seo_title: Yapay Zeka ile Regex Yazma ve Kullanmadan Önce Test
-description: Yapay zekadan regex'i doğru biçimde isteyin, sonra stdlib Python düzeneğiyle test edin: eşleşme ve ret vakaları, gizli tuzaklar, yavaş kalıp zaman aşımı.
+description: Yapay zekadan regex'i doğru biçimde isteyin, sonra standart kitaplıkla yazılmış bir Python düzeneğiyle test edin: eşleşme ve ret vakaları, gizli tuzaklar, yavaş kalıp zaman aşımı.
 order: 224
 category: prompting
-tags: düzenli ifade|yapay zeka ile kodlama|AI kalitesi
+tags: düzenli ifade|yapay zeka ile kodlama|yapay zeka kalitesi
 tagkeys: regex|ai-coding|ai-testing
 flow: Biçimi anlatın>Örnekleri listeleyin>Kalıp isteyin>Testleri çalıştırın>En kötü durumu ölçün
 glance: İsterken=eşleşecek ve reddedilecek örnekler|Kontrol=re.fullmatch|Dikkat=yavaş geri izleme
@@ -13,7 +13,7 @@ anchors: yapay zeka ile regex yazma|yapay zeka regex oluşturucu|regex test etme
 sources: Python docs: re module|https://docs.python.org/3/library/re.html;;OWASP: Regular expression Denial of Service|https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS;;Claude: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 related: prompts, prompt-engineering-guide, vibe-coding-checklist, llm-eval, hallucination
 level: Başlangıç
-value: Reddetmesi gereken iki girdiyi kabul eden akla yatkın bir regex'i gösteren çalıştırılabilir stdlib düzeneği ve kontrolden çıkan kalıbı yakalayan zaman aşımı testi.
+value: Reddetmesi gereken iki girdiyi kabul eden akla yatkın bir regex'i gösteren çalıştırılabilir, standart kitaplıkla yazılmış düzenek ve kontrolden çıkan kalıbı yakalayan zaman aşımı testi.
 format: mini-project
 opening: command-or-code
 date: 2027-02-17
@@ -29,11 +29,11 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Bu satır, `ORD-2026-0042` gibi bir sipariş kodu için doğru bir kalıba benziyor. Python'da `re.match` ile kullanıldığında, ardından satır sonu gelen kodu ve Arap-Hint rakamlarıyla yazılmış bir kodu da kabul eder. Yani **yapay zeka ile regex nasıl yazılır** sorusunun kısa yanıtı şu: yapay zekaya biçimi tam olarak ve eşleşmesi gereken, eşleşmemesi gereken örnekleri verin, kendi diliniz için bir kalıp isteyin, sonra kalıp gerçek veriye dokunmadan önce o örnekleri test olarak çalıştırın. Ayrıca neredeyse eşleşen uzun bir girdiye karşı süresini ölçün.
 
-Bu rehber o testi tek bir Python dosyasında kurar. Yalnızca standart kütüphaneyi kullanır ve ağ gerektirmez.
+Bu rehber o testi tek bir Python dosyasında kurar. Yalnızca standart kitaplığı kullanır ve ağ gerektirmez.
 
 ## Yapay zekadan gelen regex neden test ister
 
-Düzenli ifade yoğun bir yazımdır. Tek bir karakter neyi kabul ettiğini değiştirir ve yanlış bir kalıp çoğunlukla hata vermez. Sadece kötü veriyi içeri alır ya da iyi veriyi dışarıda bırakır. Bir yapay zeka asistanı, okunuşu düzgün olduğu halde kurallarınızı kaçıran bir kalıp üretebilir; tıpkı [yanlış bir bilgiyi güvenle söyleyebildiği](@guide:hallucination) gibi. Ona hiç söylemediğiniz kuralları bilemez.
+Düzenli ifade yoğun bir yazımdır. Tek bir karakter neyi kabul ettiğini değiştirir ve yanlış bir kalıp çoğunlukla hata vermez. Yalnızca kötü veriyi içeri alır ya da iyi veriyi dışarıda bırakır. Bir yapay zeka asistanı, okunuşu düzgün olduğu halde kurallarınızı kaçıran bir kalıp üretebilir; tıpkı [yanlış bir bilgiyi güvenle söyleyebildiği](@guide:hallucination) gibi. Ona hiç söylemediğiniz kuralları bilemez.
 
 İyi haber: regex doğrulaması en kolay şeylerden biridir. Her girdi için yanıt evet ya da hayırdır. Kalıpla birlikte gelen açıklamaya güvenmeniz gerekmez. Vakalara ihtiyacınız var.
 
@@ -72,7 +72,7 @@ Eşleşmemeli: ORD-2026-42, ord-2026-0042, "ORD-2026-0042 " (sonda boşluk)
 Sonra kalıbını bozabilecek beş girdi daha listele.
 ```
 
-[Anthropic'in istem rehberi](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), örnekleri çıktıyı yönlendirmenin en güvenilir yollarından biri olarak tanımlar ve modelden yanıtını test ölçütlerine göre kontrol etmesini istemeyi önerir. Bu yardımcı olur, ama modelin kendini kontrol etmesi test değildir. İstemin son satırı yalnızca ek vaka fikirleri kaynağıdır. Her biri için beklenen yanıta kendiniz karar verin. İstekleri yapılandırma hakkında daha fazlası için [daha iyi istem yazma](@guide:prompts) yazısına bakın ya da [istem oluşturucuda](/tr/apps/prompt-builder/) bir taslak hazırlayın.
+[Anthropic'in istem rehberi](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), örnekleri çıktıyı yönlendirmenin en güvenilir yollarından biri olarak tanımlar ve modelden yanıtını test ölçütlerine göre kontrol etmesini istemeyi önerir. Bu yardımcı olur, ama modelin kendini kontrol etmesi test değildir. İstemin son satırı yalnızca ek vaka fikirleri kaynağıdır. Her biri için beklenen yanıta kendiniz karar verin. İstemleri yapılandırma hakkında daha fazlası için [daha iyi istem yazma](@guide:prompts) yazısına bakın ya da [istem oluşturucuda](/tr/apps/prompt-builder/) bir taslak hazırlayın.
 
 Örnek olarak gerçek müşteri kayıtlarını yapıştırmayın. [Güvenli yapay zeka kullanımı kontrol listesinin](@res:safety) özel veriler için genel olarak önerdiği gibi, aynı biçimde uydurma değerler üretin.
 
@@ -154,7 +154,7 @@ Riskli kalıp zaman aşımıyla durdurulduğu için çalıştırma yaklaşık ik
 
 **Satır sonu.** [Python belgeleri](https://docs.python.org/3/library/re.html), `$` işaretinin dizenin sonunda ya da sondaki bir satır sonunun hemen öncesinde eşleştiğini söyler. Bu yüzden `re.match` ile `^...$`, satır sonu taşıyan bir kodu kabul eder. `re.fullmatch` ise dizenin tamamının eşleşmesini ister; bir doğrulayıcının ihtiyacı budur.
 
-**Rakamlar.** Aynı belgeler, metin kalıplarında `\d` ifadesinin yalnızca 0-9 değil, her Unicode ondalık rakamıyla eşleştiğini söyler. Aşağı akıştaki sistem düz rakam bekliyorsa `[0-9]` yazın ya da `re.ASCII` bayrağını verin.
+**Rakamlar.** Aynı belgeler, metin kalıplarında `\d` ifadesinin yalnızca 0-9 değil, her Unicode ondalık rakamıyla eşleştiğini söyler. Veriyi sonradan alan sistem düz rakam bekliyorsa `[0-9]` yazın ya da `re.ASCII` bayrağını verin.
 
 Yalnızca olağan durumu denediğinizde iki hata da görünmez. İkisi de ortaya çıkar, çünkü vaka listesi kalıba göre değil kurallara göre yazılmıştır.
 
@@ -164,7 +164,7 @@ Gerçekten Unicode rakamları istiyorsanız vaka listesindeki beklenen değeri d
 
 Bazı kalıplar doğrudur ve yine de tehlikelidir. Birçok regex motoru geri izlemeyle çalışır: eşleşme başarısız olunca metni bölmenin başka yollarını dener. [OWASP'ın ReDoS sayfası](https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS), bazı kalıplarda yol sayısının girdi uzunluğuyla üstel olarak büyüdüğünü açıklar. Uyarı işareti, içinde başka bir tekrar ya da örtüşen seçenekler bulunan tekrarlı bir gruptur; örneğin `(a+)+$`.
 
-`(\w+\s?)+` bu biçimdedir. Boşluk isteğe bağlı olduğundan, bir harf dizisi grubun turları arasında muazzam sayıda yolla bölünebilir. 40 harf ve ardından `!` ile eşleşme, tanınan iki saniye içinde bitmedi. `\w+(?:\s\w+)*` biçimindeki yeniden yazım her yeni sözcükten önce bir ayırıcı ister; bu da belirsizliği kaldırır.
+`(\w+\s?)+` bu biçimdedir. Boşluk isteğe bağlı olduğundan, bir harf dizisi grubun turları arasında muazzam sayıda yolla bölünebilir. 40 harf ve ardından `!` ile eşleşme, verilen iki saniye içinde bitmedi. `\w+(?:\s\w+)*` biçimindeki yeniden yazım her yeni sözcükten önce bir ayırıcı ister; bu da belirsizliği kaldırır.
 
 İki kalıp özdeş değildir. Riskli olan sondaki boşluğu kabul eder, güvenli olan etmez. Hız için bir kalıbı her değiştirdiğinizde, başka ne değiştiğini görmek için eşleşme ve ret vakalarını yeniden çalıştırın.
 
@@ -186,7 +186,7 @@ Vakaları kodun yanında tutun. İleride biri kalıbı düzenlediğinde eski kur
 
 ## Regex'in yanlış araç olduğu durumlar
 
-Girdi iç içe yapı ya da yayımlanmış bir dilbilgisi içeriyorsa, örneğin HTML, JSON ya da tırnaklı alanlı CSV, bir ayrıştırıcı veya kütüphane kullanın. Tarihlerde bir kalıp biçimi denetleyebilir, ama 30 Şubat'ın var olmadığını anlayamaz; değeri `datetime` ile ayrıştırın. E-posta adreslerinde gevşek bir biçim kontrolü ve bir onay iletisi, çok uzun bir kalıptan daha fazlasını söyler.
+Girdi iç içe yapı ya da yayımlanmış bir dilbilgisi içeriyorsa, örneğin HTML, JSON ya da tırnaklı alanlı CSV, bir ayrıştırıcı veya kitaplık kullanın. Tarihlerde bir kalıp biçimi denetleyebilir, ama 30 Şubat'ın var olmadığını anlayamaz; değeri `datetime` ile ayrıştırın. E-posta adreslerinde gevşek bir biçim kontrolü ve bir onay iletisi, çok uzun bir kalıptan daha fazlasını söyler.
 
 ## Derine inin
 
@@ -198,7 +198,7 @@ Girdi iç içe yapı ya da yayımlanmış bir dilbilgisi içeriyorsa, örneğin 
 
 **Diğer motorlar.** Bu düzenek yalnızca Python davranışını test eder. Kalıp bir tarayıcıda ya da veritabanında çalışacaksa aynı vakaları orada çalıştırın.
 
-## Özet
+## Önemli çıkarımlar
 
 - Yapay zekanın kalıbını okumadan önce kuralları ve ret vakalarını yazın.
 - `re.fullmatch` ile doğrulayın; ASCII rakam kastediyorsanız `[0-9]` kullanın.

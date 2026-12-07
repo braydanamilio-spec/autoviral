@@ -1,7 +1,7 @@
 ---
 id: free-ai-image-generators
 title: Ücretsiz Yapay Zeka Görsel Oluşturucu: Sınanan 6 Efsane
-description: Ücretsiz yapay zeka görsel oluşturucularla ilgili "ücretsizse koşul yok"tan "istemi yazdım, telif benim"e altı efsaneyi resmî kaynaklarla sınadık.
+description: Ücretsiz yapay zeka görsel oluşturucularla ilgili "ücretsizse koşul yok"tan "istemi yazdım, telif benim"e altı efsaneyi resmi kaynaklarla sınadık.
 date: 2027-01-21
 publish_at: 2027-01-21T06:00
 order: 128
@@ -10,7 +10,7 @@ tags: görseller|ücretsiz araçlar|lisanslama
 tagkeys: images|free-tools|licensing
 flow: Kullanımı belirleyin>İstemi yazın>Varyantlar üretin>Düzeltip kontrol edin>Lisansı kaydedin
 glance: Amaç=Maliyetsiz kullanılabilir görseller|Asıl tuzak=Kotalar, filigranlar, lisans koşulları|Ana alışkanlık=Yayımlamadan önce koşulları okuyun
-anchors: ücretsiz yapay zeka görsel oluşturucu|ücretsiz yapay zeka resim oluşturma|ücretsiz AI görsel üretici|yapay zeka sanat oluşturucu
+anchors: ücretsiz yapay zeka görsel oluşturucu|ücretsiz yapay zeka resim oluşturma|ücretsiz yapay zeka görsel üretici|yapay zeka sanat oluşturucu
 sources: U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;Coalition for Content Provenance and Authenticity (C2PA)|https://c2pa.org/;;YouTube Help: Disclosing use of altered or synthetic content|https://support.google.com/youtube/answer/14328491;;Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
 related: prompts, safety, text-to-speech, free-workflow, hallucination
 level: Başlangıç
@@ -21,7 +21,7 @@ opening: quote-from-docs
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-ABD Telif Hakkı Ofisi, telif hakkı ve yapay zeka ile ilgili sayfalarında, telifin insan yazarlığını koruduğunu ve bir istemin tek başına genellikle sizi modelin döndürdüğü şeyin yazarı yapmadığını belirtir (özetlenmiştir; tam ifade için [Telif Hakkı Ofisi'nin yapay zeka sayfalarını](https://www.copyright.gov/ai/) okuyun). Bu tek nokta, birçok kişinin **ücretsiz yapay zeka görsel oluşturucuyu** ilk denediğinde sahip olduğu bir inancı düzeltir ve tek yanılgı bu değildir.
+ABD Telif Hakkı Ofisi, telif hakkı ve yapay zeka ile ilgili sayfalarında, telifin insan yazarlığını koruduğunu ve bir istemin tek başına genellikle sizi modelin döndürdüğü şeyin yazarı yapmadığını belirtir (özetlenmiştir; tam ifade için [Telif Hakkı Ofisi'nin yapay zeka sayfalarını](https://www.copyright.gov/ai/) okuyun). Bu tek nokta, birçok kişinin **ücretsiz yapay zeka görsel oluşturucuyu** ilk denediğinde taşıdığı bir inancı düzeltir ve tek yanılgı bu değildir.
 
 Aşağıda altı yaygın efsane, her biri neyin doğru olduğu ve kendiniz kontrol edebileceğiniz kanıtla birlikte yer alıyor. Rehber kazanan bir araç adı vermiyor, çünkü özellikler, kotalar ve koşullar sık değişir. Kanıt "koşulları okuyun" olduğunda dürüst yanıt budur: kaynak, planınızın koşullarıdır.
 
@@ -31,13 +31,13 @@ Aşağıda altı yaygın efsane, her biri neyin doğru olduğu ve kendiniz kontr
 
 **Doğrusu:** ücretsiz planlar normalde kolaylık karşılığında kısıtlama getirir. Kesin sayılar ürüne göre değişir ve zamanla farklılaşır; her aracın güncel plan sayfasını okuyun.
 
-| Tipik ücretsiz katman sınırı | Ne yapmalı |
+| Tipik ücretsiz plan sınırı | Ne yapmalı |
 | --- | --- |
 | Sınırlı günlük ya da aylık kredi | İstemleri planlayın; belirsiz denemelerde kredi harcamayın |
 | Dışa aktarmalarda filigran | Kaldırmaya izniniz olup olmadığını ya da korumanız gerekip gerekmediğini kontrol edin |
 | Düşük çözünürlük | Web için yeterli, baskı için riskli |
 | Kısıtlı ticari kullanım | Görselleri bir işletme için kullanmadan önce lisansı okuyun |
-| Herkese açık galeriler | Bazı hizmetler ücretsiz katman üretimlerini herkese açık gösterir; özel malzeme yüklemeden önce kontrol edin |
+| Herkese açık galeriler | Bazı hizmetler ücretsiz plan üretimlerini herkese açık gösterir; özel malzeme yüklemeden önce kontrol edin |
 
 **Kanıt:** kullandığınız aracın, ürettiğiniz tarihteki plan ve koşul sayfaları. Bir kopyasını saklayın. Yazma, görsel ve otomasyon alanlarındaki ücretsiz seçeneklere daha geniş bakış için [en iyi ücretsiz yapay zeka araçları](@guide:best-free-ai-tools) ve [ücretsiz iş akışı rehberimize](@guide:free-workflow) bakın.
 
@@ -62,7 +62,7 @@ Hava ve renk: [sakin, sıcak yeşiller]
 Kaçınılacaklar: [yazı, logo, insan yüzü]
 ```
 
-"Başlık için boş alan" istemek, gerçek yazıyı bir düzenleyicide eklemenizi sağlar; bu, modelden harf çizmesini istemekten iyidir. Birkaç varyant üretin, her seferinde tek bir şeyi değiştirin, kusurları kırpın ya da küçük bir bölgeyi yeniden çizmek için düzenleme özelliğini kullanın. [Başlangıç istem rehberimiz](@guide:prompts) ve prompt mühendisliği rehberi yineleme mantığını anlatır.
+"Başlık için boş alan" istemek, gerçek yazıyı bir düzenleyicide eklemenizi sağlar; bu, modelden harf çizmesini istemekten iyidir. Birkaç varyant üretin, her seferinde tek bir şeyi değiştirin, kusurları kırpın ya da küçük bir bölgeyi yeniden çizmek için düzenleme özelliğini kullanın. [Başlangıç istem rehberimiz](@guide:prompts) ve [prompt mühendisliği rehberi](@guide:prompt-engineering-guide) yineleme mantığını anlatır.
 
 ### Efsane 4: "Plan ticari kullanıma izin veriyorsa güvendeyim"
 
@@ -118,12 +118,12 @@ Koşullar değişir; "yaptığımda koşullar böyle diyordu" yalnızca onları 
 
 ### Uygulamadan tuzaklar
 
-- **Yanlış plan:** ücretsiz katmanda üretirsiniz, sonra yükseltir ya da düşürürsünüz ve hangi görsele hangi koşulların uygulandığını unutursunuz.
+- **Yanlış plan:** ücretsiz planda üretirsiniz, sonra yükseltir ya da düşürürsünüz ve hangi görsele hangi koşulların uygulandığını unutursunuz.
 - Koşullar izin vermedikçe **filigran kaldırmak**.
 - **Erişilebilirlik:** istemi değil, görselin ne gösterdiğini anlatan alternatif metin yazın.
 - **Büyütme sürprizleri:** baskı için şişirilen düşük çözünürlüklü bir çıktı yumuşak görünür; çıktı boyutunu önceden seçin.
 
-### Bunun GEÇERLİ OLMADIĞI durumlar
+### Bu ne zaman geçerli değil?
 
 Telifle ilgili noktalar ABD Telif Hakkı Ofisi'nin yayımlanmış tutumunu anlatır ve her ülkeyi kapsamaz. Görsel bir ürünün, reklamın ya da sözleşmenin merkezindeyse bir blog yazısına ya da aracın pazarlama sayfasına değil, yetkin bir hukuk danışmanından tavsiye alın.
 
@@ -131,9 +131,9 @@ Telifle ilgili noktalar ABD Telif Hakkı Ofisi'nin yayımlanmış tutumunu anlat
 
 Görselleriniz etrafında tam bir ücretsiz araç zinciri kurmaya hazır mısınız? Ücretsiz [iş akışı kaynağını](@res:free-workflow) açın ve kontrol listenize bir "görsel lisansı" satırı ekleyin.
 
-## Önemli noktalar
+## Önemli çıkarımlar
 
-- Ücretsiz katmanların kota, filigran ve lisans sınırları vardır; tam planınızın koşullarını okuyup bir kopyasını saklayın.
+- Ücretsiz planların kota, filigran ve lisans sınırları vardır; tam planınızın koşullarını okuyup bir kopyasını saklayın.
 - İstemler sizi telif sahibi yapmaz; kendi insan eliyle yaptığınız düzenleme ve seçimler sayılır.
 - Yapılandırılmış istemler yardımcı olur, ama eller ve harfler için kırpın, yeniden çizin ya da yazıyı kendiniz ekleyin.
 - Açıklama, benzerlik ve marka kuralları değişir; kayıt tutun ve önemli olduğunda bir uzmana sorun.
@@ -142,7 +142,7 @@ Görselleriniz etrafında tam bir ücretsiz araç zinciri kurmaya hazır mısın
 ## Sık sorulan sorular
 
 ### Ücretsiz bir yapay zeka görsel oluşturucudan çıkan görselleri ticari olarak kullanabilir miyim?
-Bazen, ama araca ve plana bağlı. Kullandığınız planın koşullarını okuyup bir kopyasını saklayın, çünkü ücretsiz katmanların izinleri ücretlilerden çoğu zaman farklıdır.
+Bazen, ama araca ve plana bağlı. Kullandığınız planın koşullarını okuyup bir kopyasını saklayın, çünkü ücretsiz planların izinleri ücretlilerden çoğu zaman farklıdır.
 
 ### Yapay zeka ile üretilmiş bir görsel kimindir?
 Araç koşulları size belirli haklar tanıyabilir, ama telif hukuku ülkeden ülkeye değişen ayrı bir sorudur. ABD Telif Hakkı Ofisi insan yazarlığının gerektiğini söyler; bu yüzden tamamen üretilmiş görsellerin koruması sınırlı olabilir.

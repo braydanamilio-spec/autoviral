@@ -9,24 +9,24 @@ category: basics
 tags: gizlilik|ayarlar|veri koruma
 tagkeys: privacy|settings|data-protection
 flow: Hesapları listele>Eğitim ayarına bak>Geçmişi ve belleği temizle>Bağlantıları denetle>Alışkanlık kur
-glance: Süre=Yaklaşık 10 dakika|Kapsam=Eğitim, geçmiş, bellek, bağlantılar|Kural=Ayarlar değişir, resmî sayfaya bakın
+glance: Süre=Yaklaşık 10 dakika|Kapsam=Eğitim, geçmiş, bellek, bağlantılar|Kural=Ayarlar değişir, resmi sayfaya bakın
 anchors: yapay zeka gizlilik ayarları|gizlilik ayarları kontrol listesi|yapay zeka gizlilik|yapay zekada veri gizliliği|sohbet geçmişi ayarları
-sources: OpenAI veri denetimleri SSS|https://help.openai.com/en/articles/7730893-data-controls-faq;;OpenAI bellek SSS|https://help.openai.com/en/articles/8590148-memory-faq;;Claude gizlilik ayarlarını değiştirme|https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-privacy-settings;;Gemini Uygulamaları etkinliği|https://support.google.com/gemini/answer/13594961;;Kişisel Verileri Koruma Kurumu|https://www.kvkk.gov.tr/
+sources: OpenAI Help: Data controls in ChatGPT|https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt;;Claude Privacy Center: Is my data used for model training?|https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training;;Google Gemini Help: Gemini Apps Activity|https://support.google.com/gemini/answer/13278892;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Kişisel Verileri Koruma Kurumu|https://www.kvkk.gov.tr/
 related: safety, hallucination, context, prompts
 level: Başlangıç
 verified: 2026-12-02
-value: A data-sensitivity decision table plus a copy-paste account inventory, with provider retention periods (Gemini, OpenAI) checked against official pages and a list of settings people confuse (training vs deletion vs memory).
+value: Kopyalayıp kullanabileceğiniz yerel bir maskeleme betiği ve yeşil, sarı, kırmızı renkli bir veri sınıflandırma tablosu; ayar ayrıntıları 2026-12-02'de sağlayıcıların yardım sayfalarından yeniden doğrulandı.
 format: checklist
 opening: myth
 ---
 
-Yaygın bir yanlış inanış var: "Eğitimi kapattım, sohbetlerim artık özel." Model geliştirme ayarını kapatmak, gelecekteki konuşmaların nasıl kullanılabileceğini değiştirir. Kayıtlı sohbetleri silmez, onları her sistemden gizlemez ve hesabınıza giren başka birine karşı koruma sağlamaz. Bu **yapay zeka gizlilik ayarları kontrol listesi**, zaten sahip olduğunuz hesaplar için on dakikalık bir bakımdır ve işaretleyebilmeniz için gruplara ayrıldı. Menü adları ve varsayılanlar değişir; adımları arama terimi sayın ve her birini sağlayıcının güncel yardım sayfasında doğrulayın.
+Yaygın bir yanlış inanış var: "Eğitimi kapattım, sohbetlerim artık özel." Model geliştirme ayarını kapatmak, gelecekteki konuşmaların nasıl kullanılabileceğini değiştirir. Kayıtlı sohbetleri silmez, onları her sistemden gizlemez ve hesabınıza giren başka birine karşı koruma sağlamaz. Bu **yapay zeka gizlilik ayarları kontrol listesi**, zaten kullandığınız hesaplar için on dakikalık bir bakımdır ve işaretleyebilmeniz için gruplara ayrıldı. Menü adları ve varsayılanlar değişir; adımları arama terimi sayın ve her birini sağlayıcının güncel yardım sayfasında doğrulayın.
 
-Hiçbir ayar hassas veri paylaşmayı risksiz yapmaz. En iyi gizlilik hamlesi, sızması göze alamayacağınız bir şeyi yapıştırmamaktır. Bu bakış açısı için [güvenli yapay zeka kullanımı rehberimize](@guide:safety) bakın.
+Hiçbir ayar hassas veri paylaşmayı risksiz yapmaz. En iyi gizlilik hamlesi, sızması göze alamayacağınız bir şeyi yapıştırmamaktır. Bu bakış açısı için [güvenli yapay zeka kullanımı rehberimize](@guide:safety) ve [ChatGPT güvenli mi](@guide:is-chatgpt-safe) yazısına bakın.
 
 ## Kontrol listesi
 
-Bir sayaç kurun ve kullandığınız her asistan için grupları sırayla geçin.
+Bir zamanlayıcı kurun ve kullandığınız her asistan için grupları sırayla geçin.
 
 ### Grup 1: Hesap
 
@@ -34,20 +34,19 @@ Bir sayaç kurun ve kullandığınız her asistan için grupları sırayla geçi
 - [ ] Hesapta güçlü, benzersiz bir parola ve iki adımlı doğrulama var.
 - [ ] Artık gerekmeyen paylaşım bağlantılarını kaldırdım.
 - [ ] Bağlı uygulamaları, eklentileri ve tarayıcı uzantılarını gözden geçirdim; kullanmadıklarımı çıkardım.
-- [ ] Kullanmadığım eski hesapları kapattım ya da geçmişini sildim.
+
 
 ### Grup 2: Eğitim ve bellek
 
 - [ ] Eğitim ya da "modeli geliştir" ayarını buldum ve bilerek seçim yaptım.
 - [ ] Bellek ayarını buldum; sohbetler arası kişiselleştirme isteyip istemediğime karar verdim.
-- [ ] Bellekte sağlık, finans, aile ya da iş sırrı olup olmadığına baktım; yanlış ve eski kayıtları sildim.
-- [ ] Geçici ya da gizli sohbet modunun nerede olduğunu biliyorum; tek seferlik hassas sorular için kullanıyorum.
+- [ ] Geçici ya da gizli sohbet modunun hangisi olduğunu biliyorum; tek seferlik hassas sorular için kullanıyorum.
 
 ### Grup 3: Geçmiş
 
 - [ ] Sohbetlerin ne kadar kalacağına karar verdim; ürün sunuyorsa otomatik silmeyi kurdum.
 - [ ] Kişisel bilgi içeren eski sohbetleri sildim.
-- [ ] Bir sohbeti silmenin onu yalnızca görünümümden kaldırdığını, her yerden aynı anda silmeyi garanti etmediğini biliyorum.
+- [ ] Bir sohbeti silmenin onu görünümümden kaldırdığını, ama illa her yerden aynı anda silmediğini biliyorum.
 
 ### Grup 4: Alışkanlıklar
 
@@ -58,13 +57,13 @@ Bir sayaç kurun ve kullandığınız her asistan için grupları sırayla geçi
 
 ## Ayarlar hangi asistanda nerede?
 
-Adlar yazım anında sağlayıcıların yardım sayfalarından alındı; daha önce de yeniden adlandırıldılar. Kontrol tarihi 2026-12-02.
+Adlar yazım anında sağlayıcıların yardım sayfalarından alındı; daha önce de yeniden adlandırıldılar.
 
 | Asistan | Nereye bakmalı | Yardım sayfası ne diyor | Kaynak |
 | --- | --- | --- | --- |
-| ChatGPT | Ayarlar, Veri denetimleri | "Modeli herkes için geliştir" ayarını kapatabilirsiniz; kapatmak kayıtlı sohbetleri silmez. Bellek ayrı bir kontroldür (Ayarlar, Kişiselleştirme, Bellek). Geçici sohbet geçmişte görünmez, bellek oluşturmaz, model geliştirmede kullanılmaz; güvenlik amacıyla en fazla 30 gün tutulabilir. | [OpenAI veri denetimleri](https://help.openai.com/en/articles/7730893-data-controls-faq), [bellek SSS](https://help.openai.com/en/articles/8590148-memory-faq) |
-| Claude | Ayarlar, Gizlilik | "Help Improve our AI models" anahtarı istediğiniz zaman açılıp kapanır; kapatmak yeni sohbetlerin gelecekteki eğitimde kullanılmasını önler. Güvenlik sınıflandırıcılarının işaretlediği konuşmalar güvenlik çalışmaları için yine kullanılabilir. Tüketici (Free, Pro, Max) ve ticari planların şartları farklıdır. | [Anthropic](https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-privacy-settings) |
-| Gemini | Gemini Uygulamaları etkinliği | Sohbetlerin kaydedilip kaydedilmeyeceğini ve hizmetleri geliştirmede kullanılıp kullanılamayacağını etkiler. Geçmiş kapalıyken de kayıtlar bir süre tutulabilir. | [Google](https://support.google.com/gemini/answer/13594961) |
+| ChatGPT | Ayarlar, Veri denetimleri | Kişisel Free, Plus ve Pro çalışma alanlarında model geliştirme için paylaşım varsayılan olarak açıktır; "Modeli herkes için geliştir" ayarını kapatın ve geçmişi koruyun. Bellek ayrı bir kontroldür. Geçici sohbetler geçmişi, bellekleri ve model geliştirmeyi atlar, ama güvenlik için en fazla 30 gün tutulabilir. | [OpenAI](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) |
+| Claude | Gizlilik ayarları | Tüketici planlarında (Free, Pro, Max) sohbetlerin ve kodlama oturumlarının Claude'u geliştirmek için kullanılıp kullanılmayacağını (Model Improvement) siz seçersiniz. Gizli sohbetler, ayar açık olsa bile kullanılmaz. İşaretlenen konuşmalar güvenlik çalışmaları için yine kullanılabilir. Claude for Work ve API'nin şartları ayrıdır. | [Anthropic](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training) |
+| Gemini | Gemini Uygulamaları etkinliği (Etkinliği Sakla) | Konuşmaların Google hesabınıza kaydedilip kaydedilmeyeceğini belirler. Varsayılanlar hesaba ve bölgeye göre değişir. Kapalıyken de konuşmalar sınırlı bir süre saklanabilir. Otomatik silme ve "kapat ve sil" seçenekleri vardır. İş ve okul hesaplarında değişikliğe izin verilmeyebilir. | [Google](https://support.google.com/gemini/answer/13278892) |
 
 ## Her kontrol neyi yapar, neyi yapmaz?
 
@@ -109,19 +108,20 @@ print(metin, end="")
 
 Sağlayıcı sayfalarından, 2026-12-02'de kontrol edilen ve insanları şaşırtan ayrıntılar (şartlar değişir):
 
-- **Saklama süreleri sağlayıcıya göre farklıdır.** Google'ın Gemini sayfasına göre geçmiş açıkken sohbetler varsayılan olarak 18 ay sonra silinir (3, 36 ay ya da süresiz olarak değiştirilebilir); geçmiş kapalıyken ve geçici sohbetlerde kayıtlar yaklaşık iki ay tutulur; insan incelemesine giren sohbetler hesabınızdan ayrılsa da 3 yıla kadar saklanabilir ve geçmişi silmek bunları kaldırmaz.
-- **Geçici, sıfır saklama demek değildir.** OpenAI'ye göre geçici sohbetler eğitimde kullanılmasa da güvenlik amacıyla en fazla 30 gün tutulabilir; silinen kayıtlı belleklere ait günlükler de 30 güne kadar saklanabilir.
-- **Geri bildirim düğmeleri bütün konuşmayı kopyalayabilir.** OpenAI'ye göre beğen ya da beğenme verdiğiniz konuşmanın tamamı eğitimde kullanılabilir. Anthropic'in [model eğitimi sayfası](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training) da geri bildirim verilen konuşmanın uzun süre saklanabildiğini belirtiyor; süreyi orada okuyun.
-- **Geçici sohbeti kaydetmek durumunu değiştirir.** Kaydedilen geçici sohbet normal ayarlarınıza tabi olabilir.
-- **Yapıştırdığınız içerik talimat taşıyabilir.** Belge ya da web sayfalarındaki gizli metin bir asistanı yönlendirebilir; buna istem enjeksiyonu denir. Yanıtları da doğrulayın: nasıl yapılacağı [halüsinasyon rehberimizde](@guide:hallucination), önceden yazdıklarınızın sohbet bağlamında kalması ise [bağlam penceresi rehberimizde](@guide:context) anlatılıyor. Daha az kişisel veriyle istem yazmak için [istem rehberine](@guide:prompts) bakın.
+- **Geçici, sıfır saklama demek değildir.** OpenAI, geçici sohbetlerin model geliştirmede kullanılmasa da güvenlik amacıyla en fazla 30 gün tutulabileceğini söylüyor.
+- **Geri bildirim düğmeleri bütün konuşmayı kopyalayabilir.** Anthropic'in sayfasına göre beğen ya da beğenme işareti, ilgili konuşmayı en fazla beş yıl saklar.
+- **Geçici sohbeti kaydetmek durumunu değiştirir.** OpenAI, kaydedilen geçici sohbetin normal ayarlarınıza tabi olduğunu belirtiyor.
+- **Yapıştırdığınız içerik talimat taşıyabilir.** Belge ya da web sayfalarındaki gizli metin bir asistanı yönlendirebilir; bu riske prompt injection denir. Yanıtları da doğrulayın: nasıl yapılacağı [halüsinasyon rehberimizde](@guide:hallucination), önceden yazdıklarınızın sohbet bağlamında kalması ise [bağlam penceresi rehberimizde](@guide:context) anlatılıyor.
 
-Türkiye'de yaşıyorsanız kişisel verilerin işlenmesiyle ilgili haklarınız ve yükümlülükleriniz için [Kişisel Verileri Koruma Kurumu](https://www.kvkk.gov.tr/) sayfalarına göz atabilirsiniz; bu yazı hukuki tavsiye değildir. Asistanları karşılaştırırken gizlilik varsayılanlarına da bakmak için [ChatGPT, Claude ve Gemini karşılaştırmasını](@guide:compare) kullanın. Risk düşüncesi için tarafsız bir kaynak olarak [NIST Yapay Zeka Risk Yönetimi Çerçevesi](https://www.nist.gov/itl/ai-risk-management-framework) de işe yarar.
+İş yerinde yapay zeka kullanıyorsanız önce işvereninizin politikasına uyun. Özel ayrıntılar içermeyen istemler için [istem rehberine](@guide:prompts) ve [prompt mühendisliği rehberine](@guide:prompt-engineering-guide) bakın. [En iyi ücretsiz yapay zeka araçları](@guide:best-free-ai-tools) yazısı, ücretsiz planların genellikle nelerden ödün verdiğini anlatır. [NIST Yapay Zeka Risk Yönetimi Çerçevesi](https://www.nist.gov/itl/ai-risk-management-framework) risk düşüncesi için tarafsız bir kaynaktır.
 
-**Bu öneri ne zaman geçerli değil?** Yönetilen bir iş ya da okul hesabında yöneticinizin politikası ve sözleşme kişisel anahtarların önüne geçer; önce onlara sorun. Ayrıca başka biri hesabınıza girebiliyorsa hiçbir ayar yardımcı olmaz, bu yüzden iki adımlı doğrulama her şeyden önce gelir.
+Türkiye'de yaşıyorsanız kişisel verilerin işlenmesiyle ilgili haklarınız ve yükümlülükleriniz için [Kişisel Verileri Koruma Kurumu](https://www.kvkk.gov.tr/) sayfalarına göz atabilirsiniz; bu yazı hukuki tavsiye değildir.
+
+**Bu ne zaman geçerli değil?** Yönetilen bir iş ya da okul hesabında yöneticinizin politikası ve sözleşme kişisel ayarların önüne geçer; önce onlara sorun. Ayrıca başka biri hesabınıza girebiliyorsa hiçbir ayar yardımcı olmaz, bu yüzden iki adımlı doğrulama her şeyden önce gelir.
 
 ## Bakımı şimdi yapın
 
-[Güvenli yapay zeka kullanımı kontrol listesini](@res:safety) yazdırın ya da kaydedin, her asistanın ayarlarını açın ve sayaç çalışırken grupları işaretleyin.
+[Güvenli yapay zeka kullanımı kontrol listesini](@res:safety) yazdırın ya da kaydedin, her asistanın ayarlarını açın ve zamanlayıcı çalışırken grupları işaretleyin.
 
 ## Önemli çıkarımlar
 

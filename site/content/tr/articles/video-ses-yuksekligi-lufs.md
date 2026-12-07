@@ -43,7 +43,7 @@ Dosyayı alacak yerin yayımladığı değeri kullanın. 2026-12-05 tarihinde re
 
 | Yayımlayan | Kapsam | Ses yüksekliği | Tepe |
 | --- | --- | --- | --- |
-| [EBU R 128](https://tech.ebu.ch/docs/r/r128.pdf) | Yayın programları | -23.0 LUFS | üretimde -1 dBTP |
+| [EBU R 128](https://tech.ebu.ch/docs/r/r128.pdf) | Yayın programları | -23,0 LUFS | üretimde -1 dBTP |
 | [Apple Podcasts](https://podcasters.apple.com/support/893-audio-requirements) | Podcast sesi | yaklaşık -16 LKFS, ±1 dB | gerçek tepe -1 dB FS'nin üstünde değil |
 | [Spotify for Artists](https://support.spotify.com/us/artists/article/loudness-normalization/) | Müzik master'ları ve çalma | -14 LUFS | gerçek tepe -1 dB'nin altında; -14'ten yüksekse -2 |
 
@@ -88,11 +88,11 @@ Bu bir tondur, konuşma değil; bu yüzden sonuçları davranışın bir göster
 
 | Çalıştırma | Bildirilen mod | Yeniden ölçülen ses yüksekliği | Yeniden ölçülen gerçek tepe |
 | --- | --- | --- | --- |
-| Önce | yok | -21.57 LUFS | -17.88 dBTP |
-| Hedef -16 | Linear | -15.97 LUFS | -12.31 dBTP |
-| Hedef -5 (bilerek aşırı) | Dynamic | -5.24 LUFS | -1.50 dBTP |
+| Önce | yok | -21,57 LUFS | -17,88 dBTP |
+| Hedef -16 | Linear | -15,97 LUFS | -12,31 dBTP |
+| Hedef -5 (bilerek aşırı) | Dynamic | -5,24 LUFS | -1,50 dBTP |
 
-İki ders çıkıyor. Birincisi, "Normalization Type" satırını okuyun. Belgelere göre doğrusal (linear) mod için ölçülen dört değerin tümü, kaynağınkinden düşük olmayan bir hedef ses yüksekliği aralığı ve gerçek tepeyi sınırınızın ötesine itmeyen bir kazanç gerekir; aksi halde zaman içinde düzeyi değiştiren **dinamik** moda döner. İkincisi, dinamik mod aşırı hedefe tam oturmadı: -5 hedefi için çıktı -5.24 LUFS ölçüldü, gerçek tepesi ise -1.5 sınırındaydı. Çıktı dosyasını her zaman ölçün.
+İki ders çıkıyor. Birincisi, "Normalization Type" satırını okuyun. Belgelere göre doğrusal (linear) mod için ölçülen dört değerin tümü, kaynağınkinden düşük olmayan bir hedef ses yüksekliği aralığı ve gerçek tepeyi sınırınızın ötesine itmeyen bir kazanç gerekir; aksi halde zaman içinde düzeyi değiştiren **dinamik** moda döner. İkincisi, dinamik mod aşırı hedefe tam oturmadı: -5 hedefi için çıktı -5,24 LUFS ölçüldü, gerçek tepesi ise -1,5 sınırındaydı. Çıktı dosyasını her zaman ölçün.
 
 Ayrıca `-ar 48000` olmadan -16 için tek geçiş çalıştırdık: çıktı sesi **96000 Hz** olarak çıktı. Belgeler, dinamik modun gerçek tepeleri saptamak için 192 kHz'e yükselttiğini açıklar ve çıktı hızını açıkça belirtmenizi söyler.
 
@@ -189,7 +189,7 @@ same + click: -26.0 LUFS, peak -0.9 dBFS, gain +10.0 dB, new peak 9.1 dBFS, TOO 
 
 İki sinyal eşit yükseklikte duyulur, ama biri öylece açılamaz: tek bir tık zaten tam ölçeğe yakındır. Kazanç bir çıkarmadır (hedef eksi ölçülen) ve her tepe aynı miktarda kayar. Sığmıyorsa tıkı onarmanız, tepeleri sınırlamanız veya daha düşük bir hedefi kabul etmeniz gerekir.
 
-Kendi dosyanızı ölçmek için 48 kHz 16 bit WAV dışa aktarın (`ffmpeg -i in.mp4 -vn -ar 48000 -ac 2 -c:a pcm_s16le a.wav`), sonra `lufs(read_wav("a.wav"))` çağırın. Yukarıdaki test dosyasında bu betik -21.44 LUFS verdi, FFmpeg'in `ebur128` filtresi ise AAC özgün dosya için -21.4 bildirdi. Sessiz bir dosyada `lufs`, `None` döndürür. Saf Python uzun dosyalarda yavaştır.
+Kendi dosyanızı ölçmek için 48 kHz 16 bit WAV dışa aktarın (`ffmpeg -i in.mp4 -vn -ar 48000 -ac 2 -c:a pcm_s16le a.wav`), sonra `lufs(read_wav("a.wav"))` çağırın. Yukarıdaki test dosyasında bu betik -21,44 LUFS verdi, FFmpeg'in `ebur128` filtresi ise AAC özgün dosya için -21,4 bildirdi. Sessiz bir dosyada `lufs`, `None` döndürür. Saf Python uzun dosyalarda yavaştır.
 
 ## Normalizasyonun çözemeyeceği sorunlar
 
@@ -210,7 +210,7 @@ Kendi dosyanızı ölçmek için 48 kHz 16 bit WAV dışa aktarın (`ffmpeg -i i
 
 **Kanallar.** Aynı mono sinyal iki kanalda, tek kanala göre yaklaşık 3 LU daha yüksek ölçülür. Araçları karşılaştırmadan önce hangisini ölçtüğünüze karar verin.
 
-**Ses yüksekliği aralığı.** LRA, ses yüksekliğinin ne kadar değiştiğini tanımlar. Testimizde ölçülen LRA'sı 0.00 olan sabit bir ton, ölçülen tüm değerler verilmiş ve `linear=true` iken -16 hedefinde bile dinamik modda kaldı. Bu tonu `ffmpeg -f lavfi -i "sine=frequency=997:sample_rate=48000:duration=40" -ac 2 c.wav` ile ürettik. Bunu görürseniz doğrusal mod olduğunu varsaymayın: özeti okuyun.
+**Ses yüksekliği aralığı.** LRA, ses yüksekliğinin ne kadar değiştiğini tanımlar. Testimizde ölçülen LRA'sı 0,00 olan sabit bir ton, ölçülen tüm değerler verilmiş ve `linear=true` iken -16 hedefinde bile dinamik modda kaldı. Bu tonu `ffmpeg -f lavfi -i "sine=frequency=997:sample_rate=48000:duration=40" -ac 2 c.wav` ile ürettik. Bunu görürseniz doğrusal mod olduğunu varsaymayın: özeti okuyun.
 
 **Çalma sırasındaki normalizasyon sizin normalizasyonunuz değildir.** Spotify, çalma sırasında kazanç uyguladığını ve tepe payı nedeniyle kısık bir parçayı ne kadar yükselteceğini sınırlayabileceğini belirtiyor. Diğer servisler farklı davranabilir; kontrol etmediklerimiz hakkında bir iddiada bulunmuyoruz.
 

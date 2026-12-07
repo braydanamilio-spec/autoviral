@@ -21,13 +21,13 @@ opening: question
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Değişen tek şey yapıştırdığınız notlarken, neden her pazartesi neredeyse aynı isteği baştan yazıyorsunuz? **İş için ChatGPT promptları** fikrinin tamamı budur: istem, parçalardan oluşan küçük bir belgedir ve parçalar yeniden kullanılabilir. OpenAI'nin rehberi, tipik bir geliştirici mesajını dört bölümden oluşan bir yapı olarak anlatır: Kimlik, Talimatlar, Örnekler ve Bağlam ([OpenAI istem mühendisliği rehberi](https://developers.openai.com/api/docs/guides/prompt-engineering)). Aşağıda birçok kişinin haftalık tekrarladığı işler için sekiz boşluk doldurmalı şablonluk bir katalog var. Her birinde aynı blok bulunur: ne zaman kullanılır, şablon ve bir varyasyon. Claude ve Gemini'de de çalışırlar.
+Değişen tek şey yapıştırdığınız notlarsa, neden her pazartesi neredeyse aynı isteği baştan yazıyorsunuz? **İş için ChatGPT istemleri** fikrinin tamamı budur: istem, parçalardan oluşan küçük bir belgedir ve parçalar yeniden kullanılabilir. OpenAI'ın rehberi, tipik bir geliştirici mesajını dört bölümden oluşan bir yapı olarak anlatır: Kimlik, Talimatlar, Örnekler ve Bağlam ([OpenAI istem mühendisliği rehberi](https://developers.openai.com/api/docs/guides/prompt-engineering)). Aşağıda birçok kişinin haftalık tekrarladığı işler için boşluk doldurmalı sekiz şablondan oluşan bir katalog var. Her birinde aynı blok bulunur: ne zaman kullanılır, şablon ve bir varyasyon. Claude ve Gemini'de de çalışırlar.
 
 ## Katalog nasıl okunur
 
-Her şablon beş yuvayı izler: durum, görev, bağlam, kısıtlar ve çıktı biçimi. Köşeli parantezler sizin dolduracağınız boşluklardır. [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) ve [Google](https://aistudio.google.com/docs/prompting-strategies) rehberleri aynı temel öğüdü verir: açık ve özgül olun, bağlam verin, istediğiniz biçimi söyleyin ve yineleyerek geliştirin. Şablon bunu hazır olarak içine koyar. İşin daha geniş yanı için istem mühendisliği rehberine ve [yeni başlayanlar için istem yazısına](@guide:prompts) bakın.
+Her şablon beş yuvayı izler: durum, görev, bağlam, kısıtlar ve çıktı biçimi. Köşeli parantezler sizin dolduracağınız boşluklardır. [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) ve [Google](https://aistudio.google.com/docs/prompting-strategies) rehberleri aynı temel öğüdü verir: açık ve özgül olun, bağlam verin, istediğiniz biçimi söyleyin ve yineleyerek geliştirin. Şablon bunu en baştan içerir. İşin daha geniş yanı için prompt mühendisliği rehberine ve [yeni başlayanlar için istem yazısına](@guide:prompts) bakın.
 
-Aşağıdaki sekiz şablonun kesildiği genel kalıp:
+Sekiz şablonun da dayandığı genel kalıp:
 
 ```
 Bana [durum] konusunda yardım ediyorsun.
@@ -147,7 +147,7 @@ Hızlı kazanımlar ve büyük hamleler olarak grupla, her biri tek satır.
 
 Fark sihir değil. Modelin tahmin etmesi gereken şeylerin sayısı azalır, hepsi bu.
 
-## Kendi kaydınızı oluşturun
+## Kendi şablonunuzu ekleyin
 
 Bu adımları bir kez izleyin, kişisel bir kataloğunuz olsun.
 
@@ -187,7 +187,7 @@ Başkasının yazdığı metni yapıştırdığınızda 3. kural önem kazanır.
 
 Dikkat edilecek hata biçimleri: **şablon kayması** (sohbette düzenleyip hiç kaydetmemek), **aşırı uzun kısıtlar** (yirmi kural birbiriyle yarışır; önemli beşini tutun), **eskimiş bilgiler** (bilgileri şablona değil materyale koyun) ve **model değişiklikleri** (her geçişten sonra iki gerçek örneği yeniden çalıştırın).
 
-**Ne zaman geçerli DEĞİL.** Gerçekten tek seferlik isteklerde şablon ek yüktür; net bir cümle yazın. Şablonlar eksik girdiyi de gideremez: isteği ne kadar iyi yapılandırırsanız yapılandırın, cılız notlar cılız çıktı verir.
+**Bu ne zaman geçerli değil?** Gerçekten tek seferlik isteklerde şablon ek yüktür; net bir cümle yazın. Şablonlar eksik girdiyi de gideremez: isteği ne kadar iyi yapılandırırsanız yapılandırın, cılız notlar cılız çıktı verir.
 
 ## Başlangıç paketini alın
 
@@ -203,7 +203,7 @@ Dikkat edilecek hata biçimleri: **şablon kayması** (sohbette düzenleyip hiç
 
 ## Sık sorulan sorular
 
-### İş için en iyi ChatGPT promptları hangileri?
+### İş için en iyi ChatGPT istemleri hangileri?
 Tek bir en iyi istem yoktur; en işe yarayanlar okuyucuyu, görevi, kısıtları ve biçimi belirtir. Haftalık güncelleme, e-posta yeniden yazımı, toplantı eylem maddeleri ve özet şablonları iyi başlangıç noktalarıdır.
 
 ### Bu şablonlar Claude ve Gemini'de de çalışır mı?

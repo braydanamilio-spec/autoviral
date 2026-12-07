@@ -55,12 +55,12 @@ Kendiniz doğrulayabileceğiniz metin işlerini: e-posta ve gönderileri yeniden
 | "Gezimi planla" | "Sahil kasabasına iki günlük, sakin bir gezi planla; orta bütçeli, araba kullanmadan, bir de yağmurlu gün seçeneği olsun" |
 | "Bu e-postayı düzelt" | "Ev sahibime yazdığım bu e-postayı yeniden yaz: kibar, kararlı, 120 kelimenin altında, tarihler kalsın" |
 
-[Daha iyi istem yazma](@guide:prompts) rehberimiz ayrıntının neden kazandığını anlatır; prompt engineering rehberi ise daha ileri gider.
+[Daha iyi istem yazma](@guide:prompts) rehberimiz ayrıntının neden kazandığını anlatır; prompt mühendisliği rehberi ise daha ileri gider.
 
 ## Dosyalar ve uzun belgeler
 
-**S: PDF'imi okuyabilir mi?**
-Oturum açtığınızda "Add files" (dosya ekle) seçeneğini kullanın. Google sınırları [dosya sınırları yardım sayfasında](https://support.google.com/gemini/answer/14903178) listeler. 2026-12-02 tarihinde baktığımızda istem başına en fazla 10 dosya, çoğu tür için dosya başına en fazla 100 MB ve video başına en fazla 2 GB, ayrıca temel katmanda daha kısa ses ve video uzunluk üst sınırları ile sayıları yayımlanmamış, dönemsel olarak yenilenen kullanım sınırları yazıyordu. Bunlar değişebilir; bu yazı dahil bir blog yazısına güvenmek yerine o sayfayı okuyun.
+**S: PDF dosyamı okuyabilir mi?**
+Oturum açtığınızda "Add files" (dosya ekle) seçeneğini kullanın. Google sınırları [dosya sınırları yardım sayfasında](https://support.google.com/gemini/answer/14903178) listeler. 2026-12-02 tarihinde baktığımızda istem başına en fazla 10 dosya, çoğu tür için dosya başına en fazla 100 MB ve video başına en fazla 2 GB, ayrıca temel planda daha kısa ses ve video uzunluk üst sınırları ile sayıları yayımlanmamış, dönemsel olarak yenilenen kullanım sınırları yazıyordu. Bunlar değişebilir; bu yazı dahil bir blog yazısına güvenmek yerine o sayfayı okuyun.
 
 **S: Bir dosyadan güvenilir yanıtları nasıl alırım?**
 Önce dar bir soru sorun, örneğin "bu belgedeki son tarihleri listele". Her yanıtın nereden geldiğini göstermesini isteyin. Uzun belgelerde bölüm bölüm ilerleyin, çünkü güçlü modellerin bile çalışma belleği sınırlıdır; [bağlam penceresi](@guide:context) açıklamamız bunun nedenini anlatır.
@@ -90,7 +90,7 @@ Belki de hayır. 2026-12-02 tarihinde kontrol ettiğimizde aynı yardım sayfas�
 **S: Gemini mi, ChatGPT mi, Claude mu?**
 Büyük ölçüde örtüşürler, üslupları farklıdır ve değişmeye devam ederler. Zaten Google uygulamaları içinde yaşıyorsanız Gemini doğal biçimde uyar. İki asistanda aynı üç gerçek işi çalıştırıp karşılaştırın; [ChatGPT, Claude ve Gemini karşılaştırmamız](@guide:compare) bunun nasıl yapılacağını gösterir. Kodlama için [ChatGPT ile Claude kodlama karşılaştırmasına](@guide:chatgpt-vs-claude-coding), ücretsiz seçenekler için [ücretsiz yapay zeka araçları derlemesine](@guide:best-free-ai-tools) bakın.
 
-## Daha derine: dosya sorusu istemi ve Gemini'nin yanlış tercih olduğu durumlar
+## Derine inin: dosya sorusu istemi ve Gemini'nin yanlış tercih olduğu durumlar
 
 Belgelerle ilgili kötü yanıtların çoğu muğlak sorulardan gelir. Bu şablon kanıt zorunluluğu getirir. Bir dosya ekledikten sonra yapıştırın ve köşeli parantezli kısımları değiştirin.
 
@@ -112,11 +112,11 @@ Yanıtını zaten bildiğiniz bir şey sorarak test edin ve dosyanın bir noktay
 
 Tuzaklar: sınırlar plana göre farklılaşır ve değişir, dönemsel sınırların yayımlanmış sayıları yoktur; uzun bir iş yarıda kalırsa bekleyin ya da bölün. Taranmış PDF'lerin özetleri kötü taramada kaybolan metni atlayabilir; bu yüzden üç bilgiyi rastgele kontrol edin. İlgisiz bir iş için yeni sohbet açın ki önceki bağlam sızmasın. Ayrıca Google ayarlarınızda hesabınızın kişiselleştirme altında neleri kaydettiğini kontrol edin.
 
-**Bu tavsiyenin GEÇERLİ OLMADIĞI durumlar.** İş veya okul hesabı kullanıyorsanız yöneticiniz farklı özellik ve sınırlar tanımlamış olabilir. İşin hukuki, tıbbi ya da mali ağırlığı varsa Gemini en fazla bir uzmana soracağınız soruları hazırlama aracıdır.
+**Bu ne zaman geçerli değil?** İş veya okul hesabı kullanıyorsanız yöneticiniz farklı özellik ve sınırlar tanımlamış olabilir. İşin hukuki, tıbbi ya da mali ağırlığı varsa Gemini en fazla bir uzmana soracağınız soruları hazırlama aracıdır.
 
 Kendi işleriniz için yan yana puan tablosu ister misiniz? Ücretsiz [karşılaştırma kontrol listemizi](@res:free-workflow) indirin ve iki asistanı aynı istemlerle test edin.
 
-## Önemli noktalar
+## Önemli çıkarımlar
 
 - Dosyaların, Gem'lerin ve kayıtlı sohbetlerin kilidini açmak için bir Google hesabıyla oturum açın.
 - Riski düşük günlük işlerle başlayın ve yanıtları takip mesajlarıyla iyileştirin.

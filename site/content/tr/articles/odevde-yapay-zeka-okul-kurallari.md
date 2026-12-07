@@ -36,7 +36,7 @@ Dünya çapında tek bir kural yoktur. İki resmi üniversite sayfası ayrıntı
 | Ne beyan edilmeli? | Çeviri, yeniden ifade ve kaynakça araçları dahil yapay zeka kullanımı; temel yazım ve dil bilgisi düzeltmesi hariç | Değerlendirmeyi desteklemek için yapay zeka kullanılıp kullanılmadığı, aracın adı ve kullanımının tarifiyle |
 | Sizden ne göstermeniz istenebilir? | Kullanım kayıtları ve yapay zeka çıktılarının kopyaları tavsiye edilir | İstemler, çıktılar ve yaptığınız değişiklikler |
 
-Her iki sayfa 5 Aralık 2026'da okundu ve değişebilir. Kendi öğrencileri için geçerlidir; orada okumuyorsanız sizin için değil. Bu görev için öğretmeninizin talimatı esas olandır.
+Her iki sayfa 2026-12-05'te okundu ve değişebilir. Kendi öğrencileri için geçerlidir; orada okumuyorsanız sizin için değil. Bu görev için öğretmeninizin talimatı esas olandır.
 
 ## Yapay zeka aracını açmadan önce
 
@@ -79,7 +79,7 @@ Bir olgudan ya da kaynaktan söz edersen, onu doğrulamam gerektiğini söyle.
 Ödev kuralım şu: [kuralı yapıştırın].
 ```
 
-Araç yine de sınırın dışına çıkıp yeniden yazılmış bir paragraf önerebilir. Onu yapıştırmayın. İstekleri ifade etme hakkında daha fazlası için [daha iyi prompt nasıl yazılır](@guide:prompts) rehberine bakın.
+Araç yine de sınırın dışına çıkıp yeniden yazılmış bir paragraf önerebilir. Onu yapıştırmayın. İstekleri ifade etme hakkında daha fazlası için [daha iyi istem nasıl yazılır](@guide:prompts) rehberine bakın.
 
 Bitmiş bir ödev isteyip onu kendinizinmiş gibi teslim etmek farklı bir eylemdir. Yapay zeka metnini bir yeniden ifade aracından geçirmek de öyle. İkisi de işi sizin yapmaz.
 

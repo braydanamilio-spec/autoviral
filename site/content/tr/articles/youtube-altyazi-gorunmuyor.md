@@ -118,7 +118,7 @@ Birçok video birkaç cihazda birden başarısız oluyorsa YouTube Yardım Toplu
 
 İzleyiciler video bağlantısını, cihazı, uygulama veya tarayıcıyı ve CC düğmesinin görünüp görünmediğini göndermeli. Yükleyenler yayımlanan dilleri yazarak yanıt vermeli. Bu, birkaç tur tahmini önler.
 
-Altyazıyı rutinine katmak isteyen üreticiler [YouTube üreticileri için yapay zeka](@guide:ai-for-youtube-creators) yazısını okuyabilir ve [ücretsiz yapay zeka iş akışı kontrol listemizi](@res:free-workflow) yükleme adımlarının yanında tutabilir. Altyazıyı düzeltmek için bir yapay zeka aracı kullanıyorsanız [uydurma metin](@guide:hallucination) riski nedeniyle adları ve sayıları kendiniz kontrol edin.
+Altyazıyı rutinlerine katmak isteyen üreticiler [YouTube üreticileri için yapay zeka](@guide:ai-for-youtube-creators) yazısını okuyabilir ve [ücretsiz yapay zeka iş akışı kontrol listemizi](@res:free-workflow) yükleme adımlarının yanında tutabilir. Altyazıyı düzeltmek için bir yapay zeka aracı kullanıyorsanız [uydurma metin](@guide:hallucination) riski nedeniyle adları ve sayıları kendiniz kontrol edin.
 
 ## Önemli çıkarımlar
 

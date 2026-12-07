@@ -1,10 +1,10 @@
 ---
 id: function-calling
-title: Function calling (araç kullanımı): Python ile anlatım
-description: Model fonksiyonunuzu çalıştırmaz. İster, kodunuz çalıştırır ve sonucu geri gönderir. Güvenlik kontrolleri olan, çalışan bir stdlib araç döngüsü.
+title: Function calling (araç çağırma): Python ile anlatım
+description: Model fonksiyonunuzu çalıştırmaz. İster, kodunuz çalıştırır ve sonucu geri gönderir. Güvenlik kontrolleri olan, çalışan bir standart kütüphane araç döngüsü.
 order: 208
 category: agents-tools
-tags: function calling|araç kullanımı|AI ajanı
+tags: function calling|araç kullanımı|yapay zeka ajanı
 tagkeys: function-calling|tool-use|ai-agent
 flow: Araçları tanımlayın>Model çağrı ister>İsteği kontrol edin>Kodunuzu çalıştırın>Sonucu döndürün
 glance: Kodu kim çalıştırır=uygulamanız|Çağrı ile sonuç arasındaki bağ=bir çağrı kimliği|Olmazsa olmaz=kontroller ve tur sınırı
@@ -22,7 +22,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Function calling, diğer adıyla araç kullanımı (tool use), bir dil modelinin programınızdan bir fonksiyonu çalıştırmasını **istemesine** olanak verir. Modelin fonksiyonu kendisinin çalıştırmasına olanak vermez. Fonksiyonları siz tanımlarsınız, model bir ad ve argümanlarla yanıt verir, kodunuz çalıştırıp çalıştırmayacağına karar verir ve modelin yanıtını tamamlayabilmesi için sonucu geri gönderirsiniz.
+Function calling, diğer adıyla araç çağırma ya da araç kullanımı (tool use), bir dil modelinin programınızdan bir fonksiyonu çalıştırmasını **istemesine** olanak verir. Modelin fonksiyonu kendisinin çalıştırmasına olanak vermez. Fonksiyonları siz tanımlarsınız, model bir ad ve argümanlarla yanıt verir, kodunuz çalıştırıp çalıştırmayacağına karar verir ve modelin yanıtını tamamlayabilmesi için sonucu geri gönderirsiniz.
 
 Bu fark önemlidir. Model önerir; uygulamanız eyleme geçer ve olanlardan uygulamanız sorumludur.
 
@@ -52,7 +52,7 @@ Durumu ve varış şehrini döndürür. Kullanıcı belirli bir siparişi
 sorduğunda kullanın. Müşteri adıyla arayamaz ve hiçbir şeyi değiştirmez.
 ```
 
-Asistanın tamamına ilişkin davranış kurallarını sistem istemine, tek bir fonksiyonla ilgili kuralları ise o fonksiyonun açıklamasına koyun.
+Asistanın tamamına ilişkin davranış kurallarını [sistem istemine](@guide:system-prompts), tek bir fonksiyonla ilgili kuralları ise o fonksiyonun açıklamasına koyun.
 
 ## Aynı fikir, üç ayrı ad takımı
 

@@ -15,7 +15,7 @@ sources: Google Meet notları yardım sayfası|https://support.google.com/meet/a
 related: safety, prompts, prompt-templates-for-work, free-workflow, hallucination
 level: Başlangıç
 verified: 2026-12-02
-value: A two-pass chunked extraction prompt with mandatory transcript quotes for verification, plus a Turkish-specific check that Google Meet's note-taking does not list Turkish as a supported language (checked 2026-12-02).
+value: Doğrulama için zorunlu transkript alıntıları içeren, parçalara bölünmüş iki aşamalı bir çıkarma istemi ve Google Meet'in not alma özelliğinin Türkçeyi desteklenen diller arasında saymadığına dair Türkçeye özgü bir kontrol (2026-12-02'de kontrol edildi).
 format: teardown
 opening: mistake
 ---
@@ -133,7 +133,7 @@ Sonra bütün bölüm çıktılarını tek mesajda birleştirip "Çelişen veya 
 
 Diğer hata biçimleri: isimlerin, aksanların ve üst üste konuşmaların yanlış yazılması; konuşmacı karışıklığı; Türkçe ve İngilizcenin aynı toplantıda karışmasıyla kalitenin düşmesi; unutulan transkriptler (davete bir silme tarihi koyun; 30 gün bir örnektir, kararı politikanız verir).
 
-**Bu öneri ne zaman geçerli değil?** Hukuki, insan kaynakları, tıbbi ya da diğer hassas görüşmelerde, kurumunuz belirli bir aracı onaylamadıkça yapay zeka notu kullanmayın. Paylaşılan bir kontrol listesinin yettiği küçük ayaküstü toplantılarda da gerek yok. Kayıt iznini alamıyorsanız ya da kurum kaydı yasaklıyorsa yöntemi hiç uygulamayın.
+**Bu ne zaman geçerli değil?** Hukuki, insan kaynakları, tıbbi ya da diğer hassas görüşmelerde, kurumunuz belirli bir aracı onaylamadıkça yapay zeka notu kullanmayın. Paylaşılan bir kontrol listesinin yettiği küçük ayaküstü toplantılarda da gerek yok. Kayıt iznini alamıyorsanız ya da kurum kaydı yasaklıyorsa yöntemi hiç uygulamayın.
 
 Bunu bir rutine çevirmeye hazırsanız transkript, özet ve görev takibini ücretsiz araçlarla zincirlemek için [ücretsiz yapay zeka iş akışı kontrol listesini](@res:free-workflow) kullanın.
 

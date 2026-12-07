@@ -9,7 +9,7 @@ category: workflows
 tags: yazarlık|blog yazarlığı|iş akışı
 tagkeys: writing|blogging|workflow
 flow: Brief>Taslak plan>Yapay zeka ile taslak>İddiaları doğrulayın>Düzenleyip yayımlayın
-glance: Kural=Taslağı yapay zeka yazar, her iddia sizindir|Adımlar=Briefden yayına beş adım|Ana kontrol=Gerçekleri doğrulayın ve deneyim ekleyin
+glance: Kural=Taslağı yapay zeka yazar, her iddia sizindir|Adımlar=Brief'ten yayına beş adım|Ana kontrol=Gerçekleri doğrulayın ve deneyim ekleyin
 anchors: yapay zeka yazma iş akışı|yapay zeka ile blog yazma iş akışı|yapay zeka ile blog yazısı yazma|yapay zeka içerik yazma iş akışı
 sources: Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content;;Google Search Central: Creating helpful, reliable, people-first content|https://developers.google.com/search/docs/fundamentals/creating-helpful-content;;U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering
 related: prompts, hallucination, free-workflow, safety
@@ -35,7 +35,7 @@ Bir dil modeli yapıda, ifadede ve hızda iyidir. Neyin doğru, neyin güncel ve
 
 **Neden:** model bıraktığınız her boşluğu en ortalama seçenekle doldurur. Okur yok, amaç yok ve kapsam yoksa ortalama bir yazı çıkar.
 
-**Çözüm:** bir brief için beş dakika ayırın ve onu her isteğe yapıştırın. Brief beş soruyu yanıtlar: okur kim ve neyi zaten biliyor, sonrasında ne yapabilmeli, ana arama ifadesi nedir, başkalarının bilmediği ne biliyorsunuz ya da ne yaptınız ve kapsam dışında ne var. Prompt mühendisliği rehberi, bağlamın bir isteğe nasıl sığdırılacağını gösterir; OpenAI'ın [prompt engineering belgeleri](https://developers.openai.com/api/docs/guides/prompt-engineering) de açık talimatlar konusunda aynı noktayı vurgular.
+**Çözüm:** bir brief için beş dakika ayırın ve onu her isteğe yapıştırın. Brief beş soruyu yanıtlar: okur kim ve neyi zaten biliyor, sonrasında ne yapabilmeli, ana arama ifadesi nedir, başkalarının bilmediği ne biliyorsunuz ya da ne yaptınız ve kapsam dışında ne var. [Prompt mühendisliği rehberi](@guide:prompt-engineering-guide), bağlamın bir isteğe nasıl sığdırılacağını gösterir; OpenAI'ın [prompt mühendisliği belgeleri](https://developers.openai.com/api/docs/guides/prompt-engineering) de açık talimatlar konusunda aynı noktayı vurgular.
 
 ### Hata 2: Gerçekleri modelin sağlamasına izin vermek
 
@@ -55,7 +55,7 @@ Bir dil modeli yapıda, ifadede ve hızda iyidir. Neyin doğru, neyin güncel ve
 
 ### Hata 4: Yazının tamamını tek istekte istemek
 
-**Ne olur:** bitmiş görünen ve incelemesi zor 1.500 kelime elde edersiniz. Hatalar hacmin içinde saklanır.
+**Ne olur:** bitmiş görünen ve incelemesi zor 1.500 sözcük elde edersiniz. Hatalar hacmin içinde saklanır.
 
 **Neden:** uzun çıktılar size daha az kontrol verir ve çok uzun bir sohbette önceki ayrıntılar görüş alanından çıkabilir; [bağlam penceresi rehberimiz](@guide:context) bunu açıklar.
 
@@ -113,7 +113,7 @@ Kaynaklar: [yapıştır]
 
 **Ne olur:** müşteri ayrıntıları ya da yayımlanmamış planlar, veri politikasını hiç okumadığınız bir araca girer.
 
-**Çözüm:** hassas ayrıntıları çıkarın ya da hiç girmeyin ve [güvenlik rehberimizdeki](@guide:safety) gizlilik temellerini gözden geçirin. Ücretli bir araç setine de ihtiyacınız yok: [en iyi ücretsiz yapay zeka araçları](@guide:best-free-ai-tools) derlemesi ve [ücretsiz iş akışı rehberi](@guide:free-workflow) ücretsiz katmanların nasıl birleştirileceğini gösterir. Süreç elle çalıştıktan sonra parçalarını yeni başlayanlar için n8n rehberiyle otomatikleştirebilirsiniz; yazılarınız senaryoya dönüşüyorsa [YouTube üreticileri için yapay zeka](@guide:ai-for-youtube-creators) buradan devam eder.
+**Çözüm:** hassas ayrıntıları çıkarın ya da hiç girmeyin ve [güvenlik rehberimizdeki](@guide:safety) gizlilik temellerini gözden geçirin. Ücretli bir araç setine de ihtiyacınız yok: [en iyi ücretsiz yapay zeka araçları](@guide:best-free-ai-tools) derlemesi ve [ücretsiz iş akışı rehberi](@guide:free-workflow) ücretsiz planların nasıl birleştirileceğini gösterir. Süreç elle çalıştıktan sonra parçalarını [yeni başlayanlar için n8n](@guide:n8n-tutorial-beginners) rehberiyle otomatikleştirebilirsiniz; yazılarınız senaryoya dönüşüyorsa [YouTube üreticileri için yapay zeka](@guide:ai-for-youtube-creators) buradan devam eder.
 
 ## Derine inin: iddia defteri, bağlantı kontrolü ve devretme tablosu
 
@@ -150,11 +150,11 @@ done
 | Bir bölümün ilk taslağı | Evet | Yalnızca sizin verdiğiniz kaynak alıntılarından |
 | İstatistikler, alıntılar, hukuki ya da tıbbi iddialar | Hayır | Önce kaynak, sonra yazım |
 | Örnekler ve görüşler | Hayır | Sizin olmalı |
-| Son okuma | Hayır | Yayınla düğmesi sizindir |
+| Son okuma | Hayır | Yayımla düğmesi sizindir |
 
 İki hata biçimi daha: ürün özellikleri ve fiyatların modelin eğitim dönemindeki haliyle anlatıldığı **kendinden emin bayatlık** ve doğru ama diğer her makaleyle aynı olan **uzlaşı dolgusu**.
 
-### Bunun GEÇERLİ OLMADIĞI durumlar
+### Bu ne zaman geçerli değil?
 
 Kişisel notlar, iç taslaklar ya da kısa bir sosyal medya paylaşımı için tam defter gereğinden fazladır. Adları ve sayıları kontrol edip devam edin. Tıbbi, hukuki ya da finansal tavsiyede ise hiçbir iş akışı yetkin bir kişinin incelemesinin yerini tutmaz.
 
@@ -162,7 +162,7 @@ Kişisel notlar, iç taslaklar ya da kısa bir sosyal medya paylaşımı için t
 
 Hazır bir yapı ister misiniz? Ücretsiz [iş akışı kaynağını](@res:free-workflow) indirin ve beş adımınızı zaten kullandığınız araçlarla eşleştirin; kimin neyi kontrol ettiğine dair bir sütun ekleyin.
 
-## Önemli noktalar
+## Önemli çıkarımlar
 
 - Yapay zekayı yapı ve hız için kullanın; gerçekleri, deneyimi ve muhakemeyi kendinize saklayın.
 - Önce bir brief yazın ve modele kaynak alıntıları ile sayı, alıntı ya da bağlantı uydurmama kuralı verin.

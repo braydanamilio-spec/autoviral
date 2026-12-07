@@ -6,7 +6,7 @@ tags: sohbet botu|küçük işletme|Python
 tagkeys: chatbot|small-business|python
 flow: Soruları toplayın>Devri belirleyin>Kodu çalıştırın>Bozmayı deneyin>Yayımlayın
 glance: Gereken=Python standart kütüphanesi|Yanıtlar=yalnızca onaylı metin|Emin değilse=sorun veya devredin
-anchors: SSS sohbet botu|web sitesi için basit chatbot|küçük dükkan için müşteri hizmetleri botu|chatbot insana devir
+anchors: SSS sohbet botu|web sitesi için basit sohbet botu|küçük dükkan için müşteri hizmetleri botu|sohbet botu insana devir
 level: Başlangıç
 value: Beraberlik ve devir durumlarını da içeren testli, çalıştırılabilir bir eşleştirici ve anahtar sözcük eşleştirmenin nerede başarısız olduğunun dürüst anlatımı.
 order: 241
@@ -149,7 +149,7 @@ Temkinli bir tasarım, onaylı yanıtlarınızı tek kaynak olarak tutar, modeli
 
 ## Derine inin
 
-Tam sözcükler yerine anlama göre eşleştirme [embedding'lerle](@guide:embeddings) mümkündür. Daha uzun belgelerden yanıt vermek ise [adım adım kurulan retrieval](@guide:rag-hands-on-tutorial) konusuna götürür. İkisinden de önce basit sürümün gerçekten yetersiz kaldığını kontrol edin: eşleşmeyen mesaj günlüğü bunu söyler. Yapay zekanın bir dükkana yardım edebileceği başka alanlar için [küçük işletmeler için yapay zeka](@guide:ai-for-small-business) yazısına bakın.
+Tam sözcükler yerine anlama göre eşleştirme [embedding'lerle](@guide:embeddings) mümkündür. Daha uzun belgelerden yanıt vermek ise [adım adım RAG kurulumu](@guide:rag-hands-on-tutorial) konusuna götürür. İkisinden de önce basit sürümün gerçekten yetersiz kaldığını kontrol edin: eşleşmeyen mesaj günlüğü bunu söyler. Yapay zekanın bir dükkana yardım edebileceği başka alanlar için [küçük işletmeler için yapay zeka](@guide:ai-for-small-business) yazısına bakın.
 
 ## Doğru kalmasını sağlayın
 

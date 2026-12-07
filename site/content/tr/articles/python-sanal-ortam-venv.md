@@ -24,7 +24,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Sık yapılan hata, bir yapay zeka betiği için `pip install` komutunu doğrudan bilgisayarınızın zaten kullandığı Python üzerinde çalıştırmaktır. Çözüm: **her projeye kendi sanal ortamını verin**. Proje klasöründe `python3 -m venv .venv` ile oluşturun, `source .venv/bin/activate` ile etkinleştirin (Windows: `.venv\Scripts\activate`), sonra `python -m pip install` ile kurun. Bir şey bozulursa `.venv` klasörünü silip yeniden oluşturun.
 
-Sanal ortam, kurulan paketler için kendine ait yeri olan bir klasördür. [Python venv belgeleri](https://docs.python.org/3/library/venv.html), varsayılan olarak temel kurulumun paketlerinden yalıtıldığını söyler. Böylece bir proje, diğer projelerin gördüklerini değiştirmeden ihtiyaç duyduğu kitaplık sürümlerine sahip olabilir.
+Sanal ortam, kurulan paketler için kendine ait yeri olan bir klasördür. [Python venv belgeleri](https://docs.python.org/3/library/venv.html), varsayılan olarak temel kurulumun paketlerinden yalıtıldığını söyler. Böylece bir proje, diğer projelerin gördüklerini değiştirmeden kendi kitaplık sürümlerini kullanabilir.
 
 Bu bir güvenlik sandbox'ı değildir. İçindeki bir betik yine de sizin izinlerinizle dosyalarınızı okuyabilir ve ağınızı kullanabilir. Çalıştırmadan önce [yapay zekanın yazdığı kodu inceleyin](@guide:review-ai-code).
 
@@ -175,7 +175,7 @@ Bazı işletim sistemleri, pip'in sanal ortam dışında kurulum yapmaması içi
 
 İzin hatasını aşmak için `sudo pip install` kullanmaktan da kaçının. Dosyaları, sisteminizin yetkili olmayı beklediği yerlere koyar.
 
-## Sık sorunları giderin
+## Sık karşılaşılan sorunları giderin
 
 | Belirti | Olası neden | Ne yapmalı |
 | --- | --- | --- |
@@ -197,7 +197,7 @@ Bir yapay zeka aracından yardım isterken hatanın aynısını ve `python --ver
 
 Üçüncü olarak ortamı oluşturun, yalnızca betiğin ihtiyacını kurun ve verinizin bir kopyası üzerinde çalıştırın. Çalışırsa paket listesini, kullandığınız Python sürümüne dair kısa bir notla kodun yanına kaydedin. Altı ay sonraki siz dahil, sonraki kişi tahmin yürütmek zorunda kalmaz.
 
-## Temel çıkarımlar
+## Önemli çıkarımlar
 
 - Bir proje, bir `.venv` klasörü; ilk kurulumdan önce oluşturulur.
 - Paketi hangi yorumlayıcının aldığını bilmek için `python -m pip` ile kurun.

@@ -11,7 +11,7 @@ tagkeys: mcp|agents|beginners
 flow: Küçük bir araç seçin>Sunucuyu yazın>Bir host'a bağlayın>Onaylarla test edin>İzinleri sıkılaştırın
 glance: İlk hedef=Salt okunur tek araç|Taşıma=yerel için stdio|Temel alışkanlık=Onaylar açık kalsın
 anchors: MCP server eğitimi|MCP server|MCP server yapımı|MCP aracı|yeni başlayanlar için MCP
-sources: MCP mimarisine genel bakış|https://modelcontextprotocol.io/docs/learn/architecture;;MCP sunucusu oluşturma|https://modelcontextprotocol.io/docs/develop/build-server;;Claude Code genel bakış|https://code.claude.com/docs/en/overview;;MCP dokümantasyon ana sayfası|https://modelcontextprotocol.io
+sources: MCP mimarisine genel bakış|https://modelcontextprotocol.io/docs/learn/architecture;;MCP sunucusu oluşturma|https://modelcontextprotocol.io/docs/develop/build-server;;Claude Code genel bakış|https://code.claude.com/docs/en/overview;;MCP belgeleri ana sayfası|https://modelcontextprotocol.io
 related: mcp, agents, safety, n8n-tutorial-beginners
 level: Orta düzey
 value: Host yapılandırmasıyla birlikte çalıştırılabilir, salt okunur bir Python MCP sunucusu ve zarar veremeyecek bir ilk araç için tehdit kontrol listesi.
@@ -37,7 +37,7 @@ Bir sunucu üç temel yapı sunabilir: **araçlar** (modelin çağırabildiği i
 
 Ön koşullar: Python 3.10 veya daha yenisi ve resmi [MCP sunucusu oluşturma](https://modelcontextprotocol.io/docs/develop/build-server) rehberinde anlatılan Python MCP SDK'sı. SDK adları sürümden sürüme değişir; güncel komutlar için o rehberi izleyin. Aşağıdaki kodu rehberdeki Python hızlı başlangıcından uyarladık, ancak her SDK sürümünde test etmedik.
 
-Biz **stdio** kullanıyoruz: host'un başlattığı yerel bir süreç. Ağa açık bir yüzeyi ve tasarlanacak bir oturum açma adımı yoktur. Diğer taşıma yöntemi Streamable HTTP uzak sunucular içindir ve düzgün bir kimlik doğrulama gerektirir (dokümanlar token'lar için OAuth önerir); bu yüzden onu sonraya bırakın.
+Biz **stdio** kullanıyoruz: host'un başlattığı yerel bir süreç. Ağa açık bir yüzeyi ve tasarlanacak bir oturum açma adımı yoktur. Diğer taşıma yöntemi Streamable HTTP uzak sunucular içindir ve düzgün bir kimlik doğrulama gerektirir (belgeler token'lar için OAuth önerir); bu yüzden onu sonraya bırakın.
 
 ## 1. aşama: görev dosyasını oluşturun
 
@@ -91,7 +91,7 @@ Beklenen sonuç: açıklaması ve `max_lines` argümanıyla tek bir araç, `list
 
 ### 4. aşama: bir host'a kaydedin
 
-Claude Desktop gibi bir host'ta yapılandırma, komut ve argümanlar içeren bir `mcpServers` girdisi kullanır (yollar yer tutucudur; dosyanın konumu host'a göre değişir, dokümanlarına bakın):
+Claude Desktop gibi bir host'ta yapılandırma, komut ve argümanlar içeren bir `mcpServers` girdisi kullanır (yollar yer tutucudur; dosyanın konumu host'a göre değişir, belgelerine bakın):
 
 ```json
 {
@@ -122,9 +122,9 @@ Beklenen sonuç: yanıtta kendi görev satırlarınız yer alır. Perde arkasın
 | Araç görünüyor ama hiç çağrılmıyor | Muğlak açıklama | Ne zaman kullanılacağını yazın, örnek bir girdi ekleyin |
 | Tuhaf protokol hataları | Bir şey standart çıktıya yazıyor | `print(` arayın; günlükleri stderr'e yazın |
 | İşe yaramayan sonuç | Çıktı çok uzun ya da etiketsiz | Kısa, açıkça etiketlenmiş metin döndürün |
-| Güncellemeden sonra bozuldu | MCP ve SDK'lar gelişiyor | Sürümünüzün dokümanlarını yeniden okuyun |
+| Güncellemeden sonra bozuldu | MCP ve SDK'lar gelişiyor | Sürümünüzün belgelerini yeniden okuyun |
 
-## Daha derine: güvenlik ve ne zaman ileri gidilmeli
+## Derine inin: güvenlik ve ne zaman ileri gidilmeli
 
 Sunucu, bir yapay zeka adına iş gören koddur; dosyalarınıza erişimi olan herhangi bir programa göstereceğiniz dikkati gösterin. [Yapay zekayı güvenli kullanma](@guide:safety) ve [yapay zeka ajanları](@guide:agents) rehberlerimiz daha ayrıntılıdır. Temel kurallar: en az yetki (diskiniz değil, tek bir klasör), önce salt okunur, güvenene kadar onaylar açık, yalnızca tanıdığınız kaynaklardan gelen sunucuları kodunu okuduktan sonra çalıştırın ve gizli anahtarları ortam değişkenlerinde tutun.
 
@@ -141,13 +141,13 @@ Sunucu, bir yapay zeka adına iş gören koddur; dosyalarınıza erişimi olan h
 | Standart uygulama entegrasyonu | Güvendiğiniz hazır bir sunucu, kodunu okuduktan sonra |
 | Zamanlanmış, kurala dayalı işler | n8n eğitimimizdeki gibi sabit bir iş akışı |
 
-Sonraki adımlar: ikinci bir araç ekleyin, bir dosyayı kaynak olarak sunun ya da bir istem şablonu yazın. [Claude Code genel bakışı](https://code.claude.com/docs/en/overview), onu genişletme yolları arasında MCP'yi de sayar; [MCP dokümantasyon ana sayfası](https://modelcontextprotocol.io) ise gerisine bağlantı verir. Pratik yapacağınız ücretsiz araçlar için [en iyi ücretsiz yapay zeka araçları](@guide:best-free-ai-tools) yazısına bakın.
+Sonraki adımlar: ikinci bir araç ekleyin, bir dosyayı kaynak olarak sunun ya da bir istem şablonu yazın. [Claude Code genel bakışı](https://code.claude.com/docs/en/overview), onu genişletme yolları arasında MCP'yi de sayar; [MCP belgeleri ana sayfası](https://modelcontextprotocol.io) ise gerisine bağlantı verir. Pratik yapacağınız ücretsiz araçlar için [en iyi ücretsiz yapay zeka araçları](@guide:best-free-ai-tools) yazısına bakın.
 
-**Bu tavsiye ne zaman GEÇERLİ DEĞİL.** Yalnızca hazır sunucular istiyorsanız kendiniz yazmanız gerekmez. Dizüstü bilgisayarınızdaki bir stdio sunucusu da bir öğrenme kurulumudur; paylaşılan uzak bir sunucu bu kontrol listesinin çok ötesinde kimlik doğrulama, günlük kaydı ve inceleme ister.
+**Bu ne zaman geçerli değil?** Yalnızca hazır sunucular istiyorsanız kendiniz yazmanız gerekmez. Dizüstü bilgisayarınızdaki bir stdio sunucusu da bir öğrenme kurulumudur; paylaşılan uzak bir sunucu bu kontrol listesinin çok ötesinde kimlik doğrulama, günlük kaydı ve inceleme ister.
 
 Herhangi bir asistana yeni bir yetki vermeden önce [yapay zeka ajanı kontrol listesini](@res:agents) okuyun; bir ajanın ne yapabileceğine, neyin onay gerektirdiğine ve neyin yasak kalması gerektiğine karar vermenize yardım eder.
 
-## Öne çıkanlar
+## Önemli çıkarımlar
 
 - MCP server, bir istemci aracılığıyla bir yapay zeka uygulamasına araç, kaynak ya da istem sunan küçük bir programdır.
 - Salt okunur tek bir araç ve yerel bir stdio bağlantısıyla başlayın.
@@ -171,7 +171,7 @@ Yerel sunucu kendi makinenizde, genellikle stdio taşımasıyla çalışır. Uza
 
 ### Hangi yapay zeka uygulamaları MCP server kullanabilir?
 
-MCP açık bir standarttır ve resmi dokümantasyonda Claude Desktop ile Claude Code dahil birkaç host adıyla anılır. Destek uygulamaya ve sürüme göre değişir; kendi uygulamanızın dokümanlarına bakın.
+MCP açık bir standarttır ve resmi belgelerde Claude Desktop ile Claude Code dahil birkaç host adıyla anılır. Destek uygulamaya ve sürüme göre değişir; kendi uygulamanızın belgelerine bakın.
 
 ### Asistanıma bir MCP server bağlamak güvenli mi?
 

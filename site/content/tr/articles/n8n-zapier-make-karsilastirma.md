@@ -28,7 +28,7 @@ runs per month x steps per run = billable units
 
 Aritmetik çok basit. Parantez içindeki soru ise öyle değil ve **n8n vs Zapier vs Make** tartışmasının çoğunu o soru belirliyor. Üçü de uygulamaları görsel bir düzenleyiciyle birbirine bağlar, ama her biri kullanımı farklı bir birimle sayar; bu yüzden yalnızca fiyat sayfasına bakarak işiniz için hangisinin daha ucuz olduğunu söyleyemezsiniz.
 
-Bu birebir bir karşılaştırma. Ölçütlerle başlıyor, her ölçüt için bir hüküm veriyor ve "bunu seçin eğer" kurallarıyla bitiyor. Adil olsun diye, neredeyse her otomasyonun yapı taşlarını içeren tek bir referans iş kullanıyoruz: bir form yanıtı gelir, bir e-tabloya satır eklenir, bir yapay zeka modeli mesajı iki cümleyle özetleyip sales, support ya da other olarak etiketler ve özet bir ekip sohbetine gönderilir. Her aracın bunu nasıl ele alacak şekilde tasarlandığını, kendi yaptığımız bir kıyaslamaya değil sağlayıcı dokümantasyonuna dayanarak anlatıyoruz. Ürün ekranları, sınırlar ve fiyatlar sık değişir; ayrıntıları her sağlayıcının sitesinden doğrulayın.
+Bu birebir bir karşılaştırma. Ölçütlerle başlıyor, her ölçüt için bir hüküm veriyor ve "bunu seçin eğer" kurallarıyla bitiyor. Adil olsun diye, neredeyse her otomasyonun yapı taşlarını içeren tek bir referans iş kullanıyoruz: bir form yanıtı gelir, bir e-tabloya satır eklenir, bir yapay zeka modeli mesajı iki cümleyle özetleyip sales, support ya da other olarak etiketler ve özet bir ekip sohbetine gönderilir. Her aracın bunu nasıl ele alacak şekilde tasarlandığını, kendi yaptığımız bir kıyaslamaya değil sağlayıcı belgelerine dayanarak anlatıyoruz. Ürün ekranları, sınırlar ve fiyatlar sık değişir; ayrıntıları her sağlayıcının sitesinden doğrulayın.
 
 ## Ölçütlere bir bakış
 
@@ -67,7 +67,7 @@ Bir otomasyonun parçaları size yeniyse, [ücretsiz yapay zeka iş akışları 
 
 **Zahmet açısından barındırılan araçlar, kontrol açısından kendi sunucunuzdaki n8n kazanır.** Zapier, Make ya da n8n Cloud'da sunucuları başkası ayakta tutar. n8n'i kendi sunucunuzda barındırırsanız kurulum, güncelleme, yedekleme, güvenlik ve çalışma süresi sizdedir. "Ücretsiz" yazılım emeksiz değildir. Hassas bilgiler için her sağlayıcının güvenlik ve veri sayfalarını okuyun ve [yapay zekayı güvenli kullanma](@guide:safety) rehberimize bakın.
 
-## Daha derine: fiyatları karşılaştırmadan önce sayın
+## Derine inin: fiyatları karşılaştırmadan önce sayın
 
 Birimler farklı olduğu için fiyat sayfalarını karşılaştırmak zordur. Sayımı varsayımları yazarak kendiniz yapın.
 
@@ -94,11 +94,11 @@ return $input.all().map((item) => {
 
 **Üçünde de görülen hata biçimleri:** sessizce başarısız olan webhook'lar, süresi dolmuş uygulama oturumları, sonraki adımın ayrıştıramadığı metin döndüren bir yapay zeka adımı ve bir çalıştırma başarısız olduğunda uyarı gelmemesi. Her zaman bir hata bildirimi ekleyin.
 
-**Bu tavsiye ne zaman GEÇERLİ DEĞİL.** Yönetişim, denetim ya da uyumluluk gereksinimi olan büyük ekipler, üç adımlı bir karşılaştırmayı değil her sağlayıcının güvenlik dokümanlarını ve kurumsal planlarını değerlendirmelidir. Aynısı yüksek hacimli veri hatları için de geçerli: küçük bir özel betik ve bir kuyruk, herhangi bir görsel araçtan daha ucuz ve test etmesi daha kolay olabilir. Bir akış haftada iki kez çalışıyorsa elle yapılan bir rutin üçünü de geçebilir, çünkü kurma süresi kazanılan süreyi aşabilir.
+**Bu ne zaman geçerli değil?** Yönetişim, denetim ya da uyumluluk gereksinimi olan büyük ekipler, üç adımlı bir karşılaştırmayı değil her sağlayıcının güvenlik belgelerini ve kurumsal planlarını değerlendirmelidir. Aynısı yüksek hacimli veri hatları için de geçerli: küçük bir özel betik ve bir kuyruk, herhangi bir görsel araçtan daha ucuz ve test etmesi daha kolay olabilir. Bir akış haftada iki kez çalışıyorsa elle yapılan bir rutin üçünü de geçebilir, çünkü kurma süresi kazanılan süreyi aşabilir.
 
 ## Bunu seçin eğer
 
-Bakımını kimin yapacağını, mantığın ne kadar karmaşık olduğunu, ne sıklıkla çalışacağını (çalıştırma çarpı adım, her fiyat modeliyle karşılaştırılmış hâlde) ve uygulamalarınızın istediğiniz tam eylemi yapabilen bağlayıcılara sahip olup olmadığını sorun. Sonra:
+Bakımını kimin yapacağını, mantığın ne kadar karmaşık olduğunu, ne sıklıkla çalışacağını (çalıştırma çarpı adım, her fiyat modeliyle karşılaştırılmış hâlde) ve uygulamalarınızın istediğiniz tam eylemi yapabilen bağlayıcısı olup olmadığını sorun. Sonra:
 
 **Zapier'i seçin**, teknik değilseniz, birkaç basit doğrusal akışınız varsa, en hızlı ilk sonucu ve geniş bir uygulama kataloğu istiyorsanız ve yüksek hacimde adım başına ödemeyi kabul ediyorsanız.
 
@@ -106,21 +106,21 @@ Bakımını kimin yapacağını, mantığın ne kadar karmaşık olduğunu, ne s
 
 **n8n'i seçin**, koda, özel HTTP çağrılarına ya da ajan tarzı yapay zeka iş akışlarına ihtiyacınız varsa veya verileriniz kendi sunucularınızda kalmak zorundaysa ve güncellemelerin, yedeklerin ve güvenliğin sorumluluğunu üstleniyorsanız (ya da Cloud için ödeme yapıyorsanız).
 
-**İki araç berabere kalırsa,** gerçek üç adımlı iş akışınızı ikisinin de ücretsiz seçeneğinde kurun ve en hızlı anladığınızı tutun. Otomasyonun içindeki istemin kalitesi platform kadar önemlidir; istem mühendisliği rehberine ve [en iyi ücretsiz yapay zeka araçları](@guide:best-free-ai-tools) derlememize bakın.
+**İki araç berabere kalırsa,** gerçek üç adımlı iş akışınızı ikisinin de ücretsiz seçeneğinde kurun ve en hızlı anladığınızı tutun. Otomasyonun içindeki istemin kalitesi platform kadar önemlidir; prompt mühendisliği rehberine ve [en iyi ücretsiz yapay zeka araçları](@guide:best-free-ai-tools) derlememize bakın.
 
 ## Kurmadan önce planlayın
 
-Hangi platformu seçerseniz seçin, önce iş akışını yazın: tetikleyici, girdiler, her adım, beklenen çıktı, hata olduğunda ne olacağı ve kime haber verileceği. Sahte veriyle test edin, müşterilere bir şey gönderilmeden önce elle onay ekleyin ve ilk hafta çalıştırma geçmişini gözden geçirin. Ücretsiz İlk Otomasyon Planlayıcımız tam da bunun için tek sayfalık bir çalışma kâğıdıdır ve üç araçtan herhangi biriyle kullanılabilir. Bir düzenleyici açmadan önce indirin.
+Hangi platformu seçerseniz seçin, önce iş akışını yazın: tetikleyici, girdiler, her adım, beklenen çıktı, hata olduğunda ne olacağı ve kime haber verileceği. Sahte veriyle test edin, müşterilere bir şey gönderilmeden önce elle onay ekleyin ve ilk hafta çalıştırma geçmişini gözden geçirin. Ücretsiz İlk Otomasyon Planlayıcımız tam da bunun için tek sayfalık bir çalışma kağıdıdır ve üç araçtan herhangi biriyle kullanılabilir. Bir düzenleyici açmadan önce indirin.
 
 → [Prompt Nasıl Yazılır? Zayıf Bir İstemin Satır Satır Analizi](@guide:prompts) · [Yapay Zeka Halüsinasyonu: 7 Sık Hata ve Çözümleri](@guide:hallucination)
 
-## Öne çıkanlar
+## Önemli çıkarımlar
 
 - Zapier, Make ve n8n'in üçü de iş akışlarını görsel olarak kurar, ama terimleri, kontrol düzeyleri ve faturalandırmaları farklıdır.
 - Zapier görev sayar, Make işlem sayar, n8n ise sürüme, buluta ya da kendi sunucunuza bağlıdır; her zaman güncel fiyat sayfalarından doğrulayın.
 - Zapier genellikle en hızlı öğrenilendir, Make veri akışını görselleştirmede güçlüdür, n8n ise en çok sorumlulukla birlikte en fazla teknik özgürlüğü sunar.
 - Kendi sunucunuzda barındırmak emeksiz değildir; sunucuyu, güncellemeleri ve güvenliği siz yürütürsünüz.
-- Önce kâğıt üzerinde planlayın ve herhangi bir şeye para ödemeden önce ücretsiz seçeneklerle test edin.
+- Önce kağıt üzerinde planlayın ve herhangi bir şeye para ödemeden önce ücretsiz seçeneklerle test edin.
 
 ## Sık sorulan sorular
 

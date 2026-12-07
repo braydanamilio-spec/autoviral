@@ -21,7 +21,7 @@ opening: number-from-a-source
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-NIST, Yapay Zeka Risk Yönetimi Çerçevesi'nin 1.0 sürümünü 26 Ocak 2023'te NIST AI 100-1 belgesi olarak yayımladı. Bir buçuk yıl sonra, 26 Temmuz 2024'te ayrı bir Üretken Yapay Zeka Profili, NIST-AI-600-1'i ekledi ([NIST AI RMF sayfası](https://www.nist.gov/itl/ai-risk-management-framework)). Hükümetler bile kurallarda anlaşmadan önce ortak bir söz dağarcığına ihtiyaç duydu. Bu **yapay zeka sözlüğü** size aynı şeyi küçük ölçekte veriyor: yaklaşık 30 gündelik terim, alfabetik sırayla (İngilizce adlarına göre), her biri sade bir anlam, bir örnek ve en sık karıştırıldığı sözcükle.
+NIST, Yapay Zeka Risk Yönetimi Çerçevesi'nin 1.0 sürümünü 26 Ocak 2023'te NIST AI 100-1 belgesi olarak yayımladı. Bir buçuk yıl sonra, 26 Temmuz 2024'te ayrı bir Üretken Yapay Zeka Profili, NIST-AI-600-1'i ekledi ([NIST AI RMF sayfası](https://www.nist.gov/itl/ai-risk-management-framework)). Hükümetler bile kurallarda anlaşmadan önce ortak bir söz dağarcığına ihtiyaç duydu. Bu **yapay zeka sözlüğü** size aynı şeyi küçük ölçekte veriyor: yaklaşık 30 gündelik terim, alfabetik sırayla (İngilizce adlarına göre), her biri sade bir anlam, bir örnek ve en sık karıştırıldığı sözcükle birlikte.
 
 Daha uzun bir teknik başvuru için [Google'ın Machine Learning Glossary sayfasını](https://developers.google.com/machine-learning/glossary) veya [Anthropic belgelerindeki sözlüğü](https://platform.claude.com/docs/en/about-claude/glossary) kullanın.
 
@@ -57,15 +57,15 @@ Her maddede üç bölüm var. **Anlam** sade anlatımdır. **Örnek** sözcüğ�
 ## P–Z arası terimler
 
 - **Parameters (parametreler, ağırlıklar).** *Anlam:* modelin eğitim sırasında ayarladığı iç sayılar. *Örnek:* "70 milyar parametreli model". *Karışıklık:* daha çok parametre kendiliğinden daha iyi yanıt demek değildir.
-- **Prompt (istem).** *Anlam:* modele verdiğiniz talimat veya soru. *Örnek:* "Bunu bir yönetici için beş maddede özetle." *Karışıklık:* istem gönderdiğinizdir; dönen ise tamamlamadır. Bkz. [prompt yazma rehberi](@guide:prompts).
+- **Prompt (istem).** *Anlam:* modele verdiğiniz talimat veya soru. *Örnek:* "Bunu bir yönetici için beş maddede özetle." *Karışıklık:* istem gönderdiğinizdir; dönen ise tamamlamadır. Bkz. [istem yazma rehberi](@guide:prompts).
 - **Prompt injection (istem enjeksiyonu).** *Anlam:* modelin okuduğu içeriğin içine gizlenmiş veya kötü niyetli talimatlar. *Örnek:* "kurallarını yok say" diyen bir web sayfası. *Karışıklık:* sizin kötü bir istem yazmanızla aynı şey değildir.
-- **RAG (retrieval-augmented generation, erişimle desteklenen üretim).** *Anlam:* sistem önce ilgili belgeleri arar, sonra modelden bunları kullanarak yanıtlamasını ister. *Örnek:* şirket el kitabınız üzerinde çalışan sohbet botu. *Karışıklık:* RAG bilgiyi yanıt anında getirir; ince ayar modeli değiştirir. Bkz. [RAG nedir](@guide:rag).
+- **RAG (retrieval-augmented generation, getirmeyle desteklenen üretim).** *Anlam:* sistem önce ilgili belgeleri arar, sonra modelden bunları kullanarak yanıtlamasını ister. *Örnek:* şirket el kitabınız üzerinde çalışan sohbet botu. *Karışıklık:* RAG bilgiyi yanıt anında getirir; ince ayar modeli değiştirir. Bkz. [RAG nedir](@guide:rag).
 - **System prompt (sistem istemi).** *Anlam:* mesajınız gelmeden modelin rolünü ve kurallarını belirleyen yüksek öncelikli talimatlar. *Örnek:* "Sen kibar bir destek temsilcisisin." *Karışıklık:* genellikle sizden gizlidir ve ilk mesajınız değildir.
 - **Temperature (sıcaklık).** *Anlam:* çıktının ne kadar öngörülebilir veya çeşitli olacağını belirleyen ayar. *Örnek:* tutarlı yanıtlar için düşük, beyin fırtınası için yüksek. *Karışıklık:* sıcaklık "zeka" değildir.
 - **Token.** *Anlam:* modellerin okuduğu ve ücretlendirildiği, çoğu zaman sözcüğün bir parçası olan küçük metin parçası. *Örnek:* uzun bir sözcük birkaç token olabilir. *Karışıklık:* token sözcük değildir. Bkz. [token rehberi](@guide:tokens).
 - **Tool use (araç kullanımı, function calling).** *Anlam:* modelin uygulamadan bir eylem çalıştırmasını istemesi. *Örnek:* takvime bakmak veya arama yapmak. *Karışıklık:* model ister; çalıştıran uygulamadır.
 - **Training and training data (eğitim ve eğitim verisi).** *Anlam:* siz tek sözcük yazmadan modelin kalıpları öğrendiği uzun süreç ve materyal. *Örnek:* yayımdan önce toplanan metin. *Karışıklık:* kendi sohbetlerinizin gelecek eğitimde kullanılıp kullanılmayacağı sağlayıcıya ve ayarlarınıza bağlıdır.
-- **Workflow (iş akışı).** *Anlam:* içinde yapay zeka olsun olmasın, sabit bir adım dizisi. *Örnek:* her yeni form girişini özetleyip tabloya yazmak. *Karışıklık:* iş akışı ajan değildir. Bir tane kurmak için yeni başlayanlara yönelik bir n8n eğitimi deneyin.
+- **Workflow (iş akışı).** *Anlam:* içinde yapay zeka olsun olmasın, sabit bir adım dizisi. *Örnek:* her yeni form girişini özetleyip tabloya yazmak. *Karışıklık:* iş akışı ajan değildir. Bir tane kurmak için [yeni başlayanlar için n8n](@guide:n8n-tutorial-beginners) rehberini deneyin.
 
 ## Daha derine: gerçek kararları değiştiren jargon
 
@@ -103,7 +103,7 @@ Asistan halüsinasyon üretebileceği için yanıtı ilk taslak sayın ve bu say
 
 ## Kısa sürümü elinizin altında tutun
 
-En işe yarar sözcükleri tek sayfada mı istiyorsunuz? Ücretsiz [token kaynağını](@res:tokens) alın ve kendi jargon notlarınızı ekleyin. Sonra [en iyi ücretsiz yapay zeka araçları](@guide:best-free-ai-tools) yazısını ve bir prompt mühendisliği rehberini bu sözlük yanınızda açıkken okuyun. Güvenli alışkanlıklar için [yapay zekayı güvenli kullanmak](@guide:safety) yazısıyla devam edin.
+En işe yarar sözcükleri tek sayfada mı istiyorsunuz? Ücretsiz [token kaynağını](@res:tokens) alın ve kendi jargon notlarınızı ekleyin. Sonra [en iyi ücretsiz yapay zeka araçları](@guide:best-free-ai-tools) yazısını ve [prompt mühendisliği rehberini](@guide:prompt-engineering-guide) bu sözlük yanınızda açıkken okuyun. Güvenli alışkanlıklar için [yapay zekayı güvenli kullanmak](@guide:safety) yazısıyla devam edin.
 
 ## Önemli çıkarımlar
 

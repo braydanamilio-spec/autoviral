@@ -52,12 +52,12 @@ Sırayla cevaplayın. İlk "evet"te durun.
    - Evet: yalnız taslak, gönderen sizsiniz.
    - Hayır: ilk birkaç hafta taslakla çalışın; otomatik gönderimi yalnızca temiz bir dönemden sonra, kargo takip bağlantısı yanıtları için düşünün.
 
-Kurulum altı hamledir: geçmişteki en iyi yanıtlarınızdan on ila yirmi tane toplayın, beş ses kuralı yazın, bilgi sayfasını yazın, hepsini yeniden kullanılabilir tek istemde birleştirin, eski mesajlarda deneyin ve taslak kipinde yayına alın. İstem aşağıdaki "Derine inin" bölümünde.
+Kurulum altı adımdır: geçmişteki en iyi yanıtlarınızdan on ila yirmi tane toplayın, beş ses kuralı yazın, bilgi sayfasını yazın, hepsini yeniden kullanılabilir tek istemde birleştirin, eski mesajlarda deneyin ve taslak kipinde yayına alın. İstem aşağıdaki "Derine inin" bölümünde.
 
 ### B kolu: otomasyon
 
-1. **Adım sıralama, etiketleme ya da kayıt tutma mı?** İyi bir otomasyon hedefidir. Yeni başlayanlar için yapay zeka otomasyonu girişimiz ve n8n başlangıç eğitimimiz uygulamaları görsel olarak bağlamayı gösterir.
-2. **Adım gönderiyor, iade ediyor, fiyat değiştiriyor ya da tarih sözü veriyor mu?** Önüne bir insan onayı adımı koyun. Anthropic'in [etkili ajanlar kurma](https://www.anthropic.com/research/building-effective-agents) yazısı basit başlamayı ve özerkliği yalnızca açıkça karşılığını verdiğinde eklemeyi önerir; bu, her müşterinin önemli olduğu bir işe uygundur.
+1. **Bu adım sıralama, etiketleme ya da kayıt tutma mı?** İyi bir otomasyon hedefidir. Yeni başlayanlar için yapay zeka otomasyonu girişimiz ve n8n başlangıç eğitimimiz uygulamaları görsel olarak bağlamayı gösterir.
+2. **Bu adım bir şey gönderiyor, iade ediyor, fiyat değiştiriyor ya da tarih sözü veriyor mu?** Önüne bir insan onayı adımı koyun. Anthropic'in [etkili ajanlar kurma](https://www.anthropic.com/research/building-effective-agents) yazısı basit başlamayı ve özerkliği yalnızca açıkça karşılığını verdiğinde eklemeyi önerir; bu, her müşterinin önemli olduğu bir işe uygundur.
 
 ### C kolu: özetler
 
@@ -65,7 +65,7 @@ Bilgileri bulmak için bir asistan kullanın (örneğin Google'ın [Gemini Uygul
 
 ### D kolu: hukuki, mali ya da güvenlik ağırlığı
 
-Kararı nitelikli bir kişide bırakın. Yapay zeka en fazla ona soracağınız soruları hazırlamanıza yardım eder. Doğru önerinin "otomatikleştirme" olduğu tek kol budur.
+Kararı nitelikli bir kişide bırakın. Yapay zeka en fazla ona soracağınız soruları hazırlamanıza yardım eder. Doğru önerinin "otomatikleştirmeyin" olduğu tek kol budur.
 
 ## Adım 2: hangi araç kategorisi?
 
@@ -105,7 +105,7 @@ Bir taslak siz olmadan ne zaman çıkabilir?
 | Güvenlik, alerji, hukuk, şikayet | Evet, ve elle yeniden yazın | Hayır |
 | Yeni ya da kızgın müşteri | Evet | Hayır |
 
-Yerine kendi sayılarınızı koymanız gereken varsayımlarla bir başa baş hesabı: günde 20 mesaj yanıtlıyorsanız ve taslak, düzenlemeden sonra mesaj başına 2 dakika kazandırıyorsa, günde yaklaşık 40 dakika eder. Kendi saat ücretinizi koyun, plan fiyatını ve bilgi sayfasını güncellemeye haftada harcadığınız 15 dakikayı çıkarın. Bir ay sonunda sonuç açıkça olumlu değilse ücretsiz katmanı kullanın ya da bırakın. Bu sayılar bir örnektir, bizim yaptığımız bir ölçüm değil.
+Yerine kendi sayılarınızı koymanız gereken varsayımlarla bir başa baş hesabı: günde 20 mesaj yanıtlıyorsanız ve taslak, düzenlemeden sonra mesaj başına 2 dakika kazandırıyorsa, günde yaklaşık 40 dakika eder. Kendi saat ücretinizi koyun, plan fiyatını ve bilgi sayfasını güncellemeye haftada harcadığınız 15 dakikayı çıkarın. Bir ay sonunda sonuç açıkça olumlu değilse ücretsiz planı kullanın ya da bırakın. Bu sayılar bir örnektir, bizim yaptığımız bir ölçüm değil.
 
 İzlemeye değer hata biçimleri:
 
@@ -116,11 +116,11 @@ Yerine kendi sayılarınızı koymanız gereken varsayımlarla bir başa baş he
 
 Sesinizi korumak için her mesaja yalnızca sizin bileceğiniz bir ayrıntı ekleyin, istemde sürekli güncellenen bir "asla deme" listesi tutun ve her taslağı bir kez sesli okuyun.
 
-**Bu tavsiye ne zaman geçerli DEĞİL.** Sağlık ya da finans kayıtları gibi düzenlemeye tabi veriler işliyorsanız veya yanlış bilginin birine zarar verebileceği ürünler satıyorsanız, herhangi bir yapay zeka adımından önce profesyonel destek alın. Haftada yalnızca bir avuç mesaj alıyorsanız hazır yanıtlar daha basittir.
+**Bu ne zaman geçerli değil?** Sağlık ya da finans kayıtları gibi düzenlemeye tabi veriler işliyorsanız veya yanlış bilginin birine zarar verebileceği ürünler satıyorsanız, herhangi bir yapay zeka adımından önce profesyonel destek alın. Haftada yalnızca bir avuç mesaj alıyorsanız hazır yanıtlar daha basittir.
 
 ## Gizlilik, dürüstlük ve kurallar
 
-Bir araca bir şey yapıştırmadan önce, veri işleme şartlarını kontrol etmediyseniz adları, adresleri ve ödeme bilgilerini çıkarın. Gizlilik ayarlarını okuyun (sohbetlerin ürünü geliştirmek için kullanılıp kullanılmadığı dahil) ve asla parola ya da kart numarası yapıştırmayın. Pazarlama için, ABD Federal Ticaret Komisyonu [aldatıcı yapay zeka iddialarına karşı işlem başlatmıştır](https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes). Genel ilke şudur: cümleyi yapay zeka yazsa da yazmasa da, ürün ya da hizmetinizin yapabileceklerine dair iddialar doğru olmalıdır. Kurallar ülkeye ve sektöre göre değişir. [Yapay zekayı güvenli kullanma](@guide:safety) rehberimiz günlük alışkanlıkları ele alır; [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) ise riske daha resmi bakış için ücretsiz bir başvuru kaynağıdır. Daha keskin talimatlar için [prompt yazma rehberine](@guide:prompts) ve prompt mühendisliği rehberine bakın.
+Bir araca bir şey yapıştırmadan önce, veri işleme şartlarını kontrol etmediyseniz adları, adresleri ve ödeme bilgilerini çıkarın. Gizlilik ayarlarını okuyun (sohbetlerin ürünü geliştirmek için kullanılıp kullanılmadığı dahil) ve asla parola ya da kart numarası yapıştırmayın. Pazarlama için, ABD Federal Ticaret Komisyonu [aldatıcı yapay zeka iddialarına karşı işlem başlatmıştır](https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes). Genel ilke şudur: cümleyi yapay zeka yazsa da yazmasa da, ürün ya da hizmetinizin yapabileceklerine dair iddialar doğru olmalıdır. Kurallar ülkeye ve sektöre göre değişir. [Yapay zekayı güvenli kullanma](@guide:safety) rehberimiz günlük alışkanlıkları ele alır; [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) ise riske daha resmi bakış için ücretsiz bir başvuru kaynağıdır. Daha keskin talimatlar için [istem yazma rehberine](@guide:prompts) ve prompt mühendisliği rehberine bakın.
 
 ## İşe yaradığını nasıl anlarsınız
 
@@ -153,7 +153,7 @@ Ancak aracın gizlilik şartlarını ve ayarlarını kontrol ettikten ve tam ad,
 
 ### Küçük işletmede yapay zeka kullanmak ne kadara mal olur?
 
-Pek çok asistan ücretsiz katman sunar; ücretli planlar daha yüksek sınırlar ve ek özellikler getirir. Fiyatlar ve sınırlar sık değişir; her satıcının güncel fiyat sayfasına bakın. Ücretsiz başlayın, kazanılan zamanı ölçün ve yalnızca açıkça karşılığını veriyorsa yükseltin.
+Pek çok asistan ücretsiz plan sunar; ücretli planlar daha yüksek sınırlar ve ek özellikler getirir. Fiyatlar ve sınırlar sık değişir; her satıcının güncel fiyat sayfasına bakın. Ücretsiz başlayın, kazanılan zamanı ölçün ve yalnızca açıkça karşılığını veriyorsa yükseltin.
 
 ### Yapay zeka işletmemin sesini sıradanlaştırır mı?
 

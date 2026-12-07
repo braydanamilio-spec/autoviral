@@ -32,12 +32,12 @@ Notları ekip için bir güncellemeye dönüştür.
 - En fazla **120 kelime**.
 
 ## Çıktı
-Şu sütunlara sahip bir tablo: madde, sorumlu, tarih.
+Sütunları şunlar olan bir tablo: madde, sorumlu, tarih.
 ```
 
-İhtiyaç duyacağınız Markdown'un çoğu budur: **bölümler için `##`, listeler için `-`, nadir ve kritik sınır için `**kalın**`, birebir dizeler için ters tırnak, yapıştırılan kodun çevresine üçlü ters tırnak**. Bir yanıt gelişigüzel simgelerle dolu dönerse metin genellikle Markdown'u işlemeyen bir programda gösterilen Markdown'dur.
+Gerekecek Markdown'un çoğu bundan ibaret: **bölümler için `##`, listeler için `-`, nadir ve kritik sınır için `**kalın**`, birebir dizeler için ters tırnak, yapıştırılan kodun çevresine üçlü ters tırnak**. Bir yanıt gelişigüzel simgelerle dolu dönerse metin genellikle Markdown'u işlemeyen bir programda gösterilen Markdown'dur.
 
-Markdown, bir programın biçimlendirmeye çevirebileceği birkaç işaret içeren düz metindir. Bu sayfa o işaretleri okumak ve yazmak hakkındadır. İstemde ne söyleneceği için [istem incelemesini](@guide:prompts) veya istem mühendisliği deneyini okuyun.
+Markdown, bir programın biçimlendirmeye çevirebileceği birkaç işaret içeren düz metindir. Bu sayfa o işaretleri okumak ve yazmak hakkındadır. İstemde ne söyleneceği için [istem incelemesini](@guide:prompts) veya [prompt mühendisliği deneyini](@guide:prompt-engineering-guide) okuyun.
 
 Hem [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) hem [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) istem rehberlerinde yapıyı ele alır. OpenAI, Markdown başlıklarının ve listelerin ayrı bölümleri belirtmeye yardımcı olabileceğini söyler. Anthropic, farklı içerik türlerini ayırmak için XML tarzı etiketler önerir.
 
@@ -124,7 +124,7 @@ Metnin nereye gideceğini söyleyin. "Bunu düz bir e-posta alanına yapıştır
 
 Anthropic'in rehberi, modele yalnızca nelerden kaçınacağını değil, ne yapacağını da söylemeyi önerir. Ayrıca istem tarzınızın yanıtın tarzını etkileyebileceğini, yani daha az Markdown'lu bir istemin daha az Markdown'lu yanıta yol açabileceğini belirtir. Bunu garanti değil, kendi aracınızda sınanacak bir şey olarak görün.
 
-Her konuşmada aynı biçimi istiyorsanız kuralı sistem istemine ya da aracınızın özel talimatlarına koyun.
+Her konuşmada aynı biçimi istiyorsanız kuralı [sistem istemine](@guide:system-prompts) ya da aracınızın özel talimatlarına koyun.
 
 ## Yapay zeka yanıtını da aynı gözle okuyun
 
@@ -206,7 +206,7 @@ self-test passed
 
 Kendi isteminizi kontrol etmek için sona `print(lint(open("prompt.md", encoding="utf-8").read()))` ekleyip yeniden çalıştırın.
 
-## Temel çıkarımlar
+## Önemli çıkarımlar
 
 - `#` sonrasına boşluk, listelerden, tablolardan ve çitlerden önce boş satır koyun.
 - İstemin parçaları için başlık, yalnızca kaçırılmaması gerekenler için kalın kullanın.

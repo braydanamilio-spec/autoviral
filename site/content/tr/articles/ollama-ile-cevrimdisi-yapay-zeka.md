@@ -28,7 +28,7 @@ Model fikri size yeni mi? Önce [büyük dil modeli nedir](@guide:llm-explained)
 
 ## Yerel model ne zaman doğru seçimdir?
 
-Yerel model bir takastır. Metnin nereye gittiği üzerinde denetim kazanırsınız. Rahatlıktan ve çoğu zaman yanıt kalitesinden vazgeçersiniz.
+Yerel model bir ödünleşimdir. Metnin nereye gittiği üzerinde denetim kazanırsınız. Rahatlıktan ve çoğu zaman yanıt kalitesinden vazgeçersiniz.
 
 | Durumunuz | Yerel model | Barındırılan asistan |
 | --- | --- | --- |
@@ -200,7 +200,7 @@ python3 local_llm.py list
 python3 local_llm.py ask MODEL_NAME "Rewrite this politely: send me the file now."
 ```
 
-Hız, `eval_count` değerinin `eval_duration` değerine bölümüdür. [Generate API](https://docs.ollama.com/api/generate) süreyi nanosaniye olarak bildirir, bu yüzden betik bir milyara böler. API varsayılan olarak akış halinde yanıt verir. Betik tek bir JSON yanıtı almak için `stream` değerini false yapar. Uzak model kontrolü, [model listesinin](https://docs.ollama.com/api/tags) `remote_host` ve `remote_model` alanlarına dayanır. Bu bir güvenlik ağıdır; “yalnızca yerel” modunun yerine geçmez.
+Hız, `eval_count` değerinin `eval_duration` değerine bölümüdür. [Generate API](https://docs.ollama.com/api/generate) süreyi nanosaniye olarak bildirir, bu yüzden betik bir milyara böler. API varsayılan olarak akış halinde yanıt verir. Betik tek bir JSON yanıtı almak için `stream` değerini false yapar. Uzak model kontrolü, [model listesinin](https://docs.ollama.com/api/tags) `remote_host` ve `remote_model` alanlarına dayanır. Bu bir güvenlik ağıdır; "yalnızca yerel" modunun yerine geçmez.
 
 ## Derine inin
 

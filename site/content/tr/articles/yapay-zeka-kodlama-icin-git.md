@@ -5,15 +5,15 @@ seo_title: Yapay Zeka ile Kodlamada Git: Güvenli Geri Alma
 description: Yapay zeka kodlama araçları için Git: ajan çalışmadan commit atın, sonra düzenlemeleri, yeni dosyaları veya hatalı commit'leri doğru komutla geri alın.
 order: 220
 category: workflows
-tags: git|Kodlama|geri alma
+tags: git|kodlama|geri alma
 tagkeys: git|coding
 flow: Kontrol noktası>Araç çalışsın>Diff'i oku>Tut ya da geri al>Doğrula
 glance: Araç çalışmadan=bir dalda commit|Yeni dosyalar=restore onları bırakır|Hiç kapsanmayan=yok sayılan dosyalar
-anchors: yapay zeka kodlama için git|AI kod değişikliklerini geri alma|yapay zeka öncesi git kontrol noktası|git restore ve revert farkı
+anchors: yapay zeka kodlama için git|yapay zeka kod değişikliklerini geri alma|yapay zeka öncesi git kontrol noktası|git restore ve revert farkı
 sources: git-restore|https://git-scm.com/docs/git-restore;;git-stash|https://git-scm.com/docs/git-stash;;git-revert|https://git-scm.com/docs/git-revert;;git-reset|https://git-scm.com/docs/git-reset;;git-clean|https://git-scm.com/docs/git-clean;;git-reflog|https://git-scm.com/docs/git-reflog;;git-diff|https://git-scm.com/docs/git-diff;;Claude Code: Checkpointing|https://code.claude.com/docs/en/checkpointing
 related: review-ai-code, claude-code, claude-md-project-setup, api-key-safety
 level: Başlangıç
-value: Duruma göre geri alma tablosu ve her geri alma komutunu geçici bir depoda, neyi geride bıraktığıyla birlikte kanıtlayan standart kütüphaneli bir Python demosu.
+value: Duruma göre geri alma tablosu ve her geri alma komutunu geçici bir depoda, neyi geride bıraktığıyla birlikte kanıtlayan standart kitaplıkla yazılmış bir Python demosu.
 format: incident-runbook
 opening: direct-answer
 date: 2027-02-12
@@ -41,7 +41,7 @@ git switch -c ai-attempt
 
 İkinci `git status` önemlidir. `git add -A` yok sayılmayan her değişikliği hazırlar, bu yüzden commit'lemeden önce listeyi okuyun. Bir `.env` dosyası, bir anahtar ya da büyük bir veri dosyası görürseniz `git restore --staged <file>` ile hazırlıktan çıkarıp `.gitignore` dosyasına ekleyin. Henüz hiç commit'i olmayan yepyeni bir depoda bu komutun geri yükleyeceği bir şey yoktur, bu yüzden onun yerine `git rm --cached <file>` kullanın. Bir anahtar zaten commit'lendiyse ne yapılacağını [API anahtarlarını güvenle saklama](@guide:api-key-safety) rehberi açıklar.
 
-Commit'lenecek bir şey yoksa zaten bir kontrol noktanız var: son commit. Kısa hash'ini `git log --oneline -1` ile not edin. Yeni dal, araç deneme yaparken ana hattınızın olduğu gibi kalması demektir.
+Commit'lenecek bir şey yoksa zaten bir kontrol noktanız var: son commit. Kısa hash'ini `git log --oneline -1` ile not edin. Yeni dal, araç deneme yaparken ana hattınızın olduğu gibi kalmasını sağlar.
 
 İstekleri küçük tutun. Commit başına tek görev, bütünüyle kabul ya da reddetmek zorunda olduğunuz büyük bir değişiklik yerine size dönülecek birçok nokta verir.
 
@@ -53,7 +53,7 @@ git diff HEAD
 git diff --staged
 ```
 
-[git diff kılavuzuna](https://git-scm.com/docs/git-diff) göre yalın `git diff` dosyalarınızı hazırlık alanıyla, `--staged` hazırlık alanını son commit'le karşılaştırır, `git diff HEAD` ise ikisini birlikte gösterir. Hiçbiri izlenmeyen dosyaları göstermez. Yepyeni bir dosya `git status` içinde görünür ama diff'te görünmez. İşaretlemek için `git add -N <file>` çalıştırın, içeriği görünür. **Ardından işareti kaldırmak için `git restore --staged <file>` çalıştırın.** İşaret dururken Git dosyayı hazırlık alanının parçası sayar: `git restore --staged --worktree` ve `git reset --hard` onu diskten siler, `git stash` ise başarısız olur.
+[git diff kılavuzuna](https://git-scm.com/docs/git-diff) göre yalın `git diff` dosyalarınızı hazırlık alanıyla, `--staged` hazırlık alanını son commit'le karşılaştırır, `git diff HEAD` ise ikisini birlikte gösterir. Hiçbiri izlenmeyen dosyaları göstermez. Yepyeni bir dosya `git status` içinde görünür ama diff'te görünmez. İşaretlemek için `git add -N <file>` çalıştırın; içeriği görünür olur. **Ardından işareti kaldırmak için `git restore --staged <file>` çalıştırın.** İşaret dururken Git dosyayı hazırlık alanının parçası sayar: `git restore --staged --worktree` ve `git reset --hard` onu diskten siler, `git stash` ise başarısız olur.
 
 Kabuk komutu çalıştıran araçlar kendi başlarına commit de atabilir. `git log --oneline` çıktısını da kontrol edin. İş dalınızda zaten commit'liyse `git diff <checkpoint>..HEAD` ile kontrol noktasıyla karşılaştırın.
 
@@ -100,7 +100,7 @@ git branch rescue "HEAD@{1}"
 
 ## Atılabilir bir depoda kanıtlayın
 
-Bunu `undo_demo.py` olarak kaydedin. Python ve `git` programını gerektirir, yalnızca standart kütüphaneyi kullanır, çevrimdışı çalışır ve sonunda sildiği kendi geçici klasörünü oluşturur. Genel Git ayarlarınızı yok sayar ve projenize hiç dokunmaz.
+Bunu `undo_demo.py` olarak kaydedin. Python ve `git` programını gerektirir, yalnızca standart kitaplığı kullanır, çevrimdışı çalışır ve sonunda sildiği kendi geçici klasörünü oluşturur. Genel Git ayarlarınızı yok sayar ve projenize hiç dokunmaz.
 
 ```python
 import os, shutil, subprocess, tempfile
@@ -195,7 +195,7 @@ Son satıra bakın. Betik `.env` dosyasını değiştirdi ve hiçbir adım eski 
 
 - `.gitignore` içinde listelenen `.env` ya da yerel veritabanları gibi yok sayılan dosyalar.
 - Genel yapılandırma dahil, depo klasörü dışındaki her şey.
-- Komutların etkileri: veritabanı değişiklikleri, gönderilen e-postalar, yayınlanan sürümler, kurulan paketler.
+- Komutların etkileri: veritabanı değişiklikleri, gönderilen e-postalar, yayımlanan sürümler, kurulan paketler.
 - Başkalarının çekmiş olabileceği, zaten push'lanmış commit'ler.
 - Sızmış bir gizli anahtar. Dosyayı silmek anahtarı yeniden güvenli yapmaz; anahtarı iptal edin.
 

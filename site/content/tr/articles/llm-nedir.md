@@ -73,7 +73,7 @@ Eğitim aşamalar halinde yapılır; ayrıntılar şirketten şirkete değişir.
 | Geri bildirim eğitimi | İnsan ya da otomatik geri bildirim cevapları sıralar; model tercih edilenlere doğru itilir | Daha yararlı, daha güvenli, daha iyi biçimlenmiş |
 | Değerlendirme | Ekipler hata, önyargı ve kötüye kullanım testleri yapar | Düzeltmeler ve yeni sürümler |
 
-[Dil modellerini insan geri bildirimiyle talimatlara uymaya eğitme](https://arxiv.org/abs/2203.02155) makalesi, geri bildirim aşamasını yapmanın etkili yollarından birini anlatır. Google'ın ücretsiz [Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course) kursu, sırada atabileceğiniz düzenli bir adımdır.
+[Dil modellerini insan geri bildirimiyle talimatlara uymaya eğitme](https://arxiv.org/abs/2203.02155) makalesi, geri bildirim aşamasını yapmanın etkili yollarından birini anlatır. Google'ın ücretsiz [Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course) kursu, bir sonraki adım olarak izleyebileceğiniz düzenli bir kurstur.
 
 ### Kompozisyon neden ortaya çıkıyor
 
@@ -100,7 +100,7 @@ for t in (0.2, 1.0, 2.0):
 print(random.choices(tokens, weights=softmax(logits, 1.0))[0])
 ```
 
-Sıcaklık 0,2 iken "mat" yaklaşık 0,99 alır; 2,0 iken yaklaşık 0,47'ye düşer ve olası olmayan kelimelerin payı artar. Düşük sıcaklık çıktıyı daha istikrarlı, yüksek sıcaklık daha çeşitli yapar. Çok düşük ayarlarda bile barındırılan modeller çoğu zaman birebir yinelenebilir değildir. Bu yüzden iki kez aynı metni gerektiren bir test kurmayın. [Prompt yazma rehberimiz](@guide:prompts) bu ayarlarla nasıl deney yapılacağını gösterir. Talimat tarafını ise [Anthropic'in istem yazma önerileri](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) ele alır.
+Sıcaklık 0,2 iken "mat" yaklaşık 0,99 alır; 2,0 iken yaklaşık 0,47'ye düşer ve olası olmayan kelimelerin payı artar. Düşük sıcaklık çıktıyı daha istikrarlı, yüksek sıcaklık daha çeşitli yapar. Çok düşük ayarlarda bile barındırılan modeller çoğu zaman birebir yinelenebilir değildir. Bu yüzden iki kez aynı metni gerektiren bir test kurmayın. [İstem yazma rehberimiz](@guide:prompts) bu ayarlarla nasıl deney yapılacağını gösterir. Talimat tarafını ise [Anthropic'in istem yazma önerileri](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) ele alır.
 
 ## Benzetmenin bozulduğu yer: sınırlar ve doğru araç
 
@@ -119,9 +119,9 @@ Sıcaklık 0,2 iken "mat" yaklaşık 0,99 alır; 2,0 iken yaklaşık 0,47'ye dü
 | Kesin aritmetik, tarih, sayım | Kod ya da hesap makinesi | Belirlenimci ve test edilebilir |
 | Kendi belgelerinizden cevap | LLM ve geri getirme (retrieval) | Okuyacağı doğru metni verir |
 
-Pratik alışkanlıklar mekanizmadan çıkar: net olun (bkz. [daha iyi prompt yazmak](@guide:prompts) ve prompt mühendisliği rehberi), gerçekler önemliyse kaynak metni verin, adları, sayıları, tarihleri ve alıntıları doğrulayın ve ilk cevabı taslak sayın. [En iyi ücretsiz yapay zeka araçları](@guide:best-free-ai-tools) listemiz asistanların nasıl ayrıştığını gösterir.
+Pratik alışkanlıklar mekanizmadan çıkar: net olun (bkz. [daha iyi istem yazmak](@guide:prompts) ve prompt mühendisliği rehberi), gerçekler önemliyse kaynak metni verin, adları, sayıları, tarihleri ve alıntıları doğrulayın ve ilk cevabı taslak sayın. [En iyi ücretsiz yapay zeka araçları](@guide:best-free-ai-tools) listemiz asistanların nasıl ayrıştığını gösterir.
 
-**Ne zaman geçerli DEĞİL.** "Sonraki token'ı tahmin eder" resmi çekirdek mekanizma için doğrudur; ancak gerçek ürünler ek eğitim aşamaları, araçlar, arama ve bazen fazladan akıl yürütme adımları ekler. Bu sistemler için "yalnızca sonraki kelimeyi tahmin ediyor" demek ürünün tamamının yaptığını küçümser, "anlıyor" demek ise abartır. Model boyutları çoğu zaman yayımlanmaz; bu yüzden alıntılanan tek bir parametre sayısına şüpheyle bakın.
+**Bu ne zaman geçerli değil?** "Sonraki token'ı tahmin eder" resmi çekirdek mekanizma için doğrudur; ancak gerçek ürünler ek eğitim aşamaları, araçlar, arama ve bazen fazladan akıl yürütme adımları ekler. Bu sistemler için "yalnızca sonraki kelimeyi tahmin ediyor" demek ürünün tamamının yaptığını küçümser, "anlıyor" demek ise abartır. Model boyutları çoğu zaman yayımlanmaz; bu yüzden alıntılanan tek bir parametre sayısına şüpheyle bakın.
 
 ## Token'larla alıştırma yapın
 

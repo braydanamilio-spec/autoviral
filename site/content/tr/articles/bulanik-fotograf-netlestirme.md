@@ -25,7 +25,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Filmler, lekeli bir görüntüye yakınlaşıp gerçek ortaya çıkana kadar "iyileştir"e basabileceğinizi düşündürür. Gerçek yazılım bunu vaat edemez. **Bulanık bir fotoğrafı netleştirmek** için önce daha iyi bir orijinal arayın, sonra elinizdeki bulanıklığın türünü belirleyin, ardından işe yarayan en yumuşak düzeltmeyi deneyin. Yapay zeka araçları bir resmi çok daha keskin gösterebilir, ama bu keskinliğin bir kısmı modelin tahmini olabilir.
 
-Bastırmak istediğiniz bir tatil fotoğrafı için bu sorun değildir. Biri o resme bakarak bir kişinin kim olduğuna, bir sayının ne yazdığına ya da ne olduğuna karar verecekse sorundur.
+Yazdırmak istediğiniz bir tatil fotoğrafı için bu sorun değildir. Biri o resme bakarak bir kişinin kim olduğuna, bir sayının ne yazdığına ya da ne olduğuna karar verecekse sorundur.
 
 ## Her araçtan önce: daha iyi bir dosya bulun
 
@@ -122,9 +122,9 @@ Bir ayrıntı yalnızca işlenmiş sürümde varsa, onu doğrulanmamış sayın.
 
 ## Ne zaman durmalı
 
-Her yeni geçiş doğrulayabileceğiniz bir şey eklemeden yalnızca sertlik eklediğinde durun. Birkaç aracı art arda çalıştırmak tahminlerini üst üste yığma eğilimindedir. Bazen dürüst sonuç daha küçük bir baskıdır: küçük gösterilen yumuşak bir fotoğraf, plastik yüzlü büyük bir fotoğraftan çoğu zaman daha iyi görünür.
+Her yeni geçiş doğrulayabileceğiniz bir şey eklemeden yalnızca sertlik eklediğinde durun. Birkaç aracı art arda çalıştırmak tahminlerini üst üste yığma eğilimindedir. Bazen dürüst sonuç daha küçük bir baskıdır: küçük boyutta gösterilen yumuşak bir fotoğraf, plastik yüzlü büyük bir fotoğraftan çoğu zaman daha iyi görünür.
 
-Yapay zekayla iyileştirilmiş bir görüntüyü şüpheli teşhisi, anlaşmazlık çözümü, tıbbi görüntü okuma ya da belge doğrulama için kullanmayın. Orijinali saklayın ve incelemeye yetkin kişiye verin.
+Yapay zekayla iyileştirilmiş bir görüntüyü bir şüphelinin kimliğini belirlemek, bir anlaşmazlığı çözmek, tıbbi görüntü okumak ya da bir belgeyi doğrulamak için kullanmayın. Orijinali saklayın ve incelemeye yetkin kişiye verin.
 
 ## Gizlilik ve dürüstlük
 
@@ -132,7 +132,7 @@ Birçok araç resminizi sunucusuna yükler. Aile fotoğrafları, çocuklar, kiml
 
 Doğruluğun önemli olduğu bir yerde iyileştirilmiş bir resim paylaşırken yapay zekayla işlendiğini söyleyin ve orijinali saklayın. Okurlar bu sorunun diğer yüzünü [bir görselin yapay zeka üretimi olup olmadığı nasıl anlaşılır](@guide:spot-ai-images) yazısında öğrenebilir.
 
-## Derine inelim
+## Derine inin
 
 **İşlem sırası.** Mantıklı sıra şudur: kırpın, gürültüyü azaltın, bulanıklığı giderin ya da büyütün, sonra son boyut için hafif netleştirme uygulayın. Önce gürültüyü netleştirmek, gürültüyü ayrıntı gibi gösterir.
 

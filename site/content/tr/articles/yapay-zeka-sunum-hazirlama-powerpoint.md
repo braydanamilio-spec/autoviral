@@ -49,7 +49,7 @@ Dört yanıtınızı ve notlarınızı yapıştırın. Zayıf ve güçlü bir is
 | --- | --- |
 | "Uzaktan çalışma hakkında sunum yap" | "Yöneticilerden oluşan bir ekibe etkili uzaktan toplantı yürütme üzerine 15 dakikalık konuşma için 10 slaytlık taslak oluştur. Her slayt için 10 kelimeden kısa bir başlık, üç kısa madde ve bir konuşmacı notu ver. Yalnızca aşağıya yapıştırdığım noktaları kullan." |
 
-Ayrıca çıkarımı söyleyen tam cümle başlıklar, her slayt için bir görsel önerisi (görseli gerçek veriden siz yapacaksınız) ve kanıt gerektiren her iddiada "kaynak gerekli" ifadesini isteyin. [Daha iyi prompt yazma](@guide:prompts) rehberimiz ve prompt mühendisliği yaklaşımı, bağlam ve kısıt eklemeyi gösterir.
+Ayrıca çıkarımı söyleyen tam cümle başlıklar, her slayt için bir görsel önerisi (görseli gerçek veriden siz yapacaksınız) ve kanıt gerektiren her iddiada "kaynak gerekli" ifadesini isteyin. [Daha iyi istem yazma](@guide:prompts) ve [prompt mühendisliği](@guide:prompt-engineering-guide) rehberlerimiz bağlam ve kısıt eklemeyi gösterir.
 
 **Beklenen sonuç:** her slayt için başlık, maddeler ve not içeren numaralı bir taslak.
 
@@ -145,7 +145,7 @@ Sağlam bir ilk taslak oluşturabilir, ama mesaj, kanıt ve sunuş sizde kalmal�
 
 ### Yapay zeka ile slayt yapmak ücretsiz mi?
 
-Bazı araçlar ücretsiz katman veya deneme sunar, bazıları ücretli plan ya da lisans ister. Fiyat ve sınırlar sık değişir, her sağlayıcının güncel sayfalarına bakın. Ücretsiz bir sohbet asistanı yine de her slayt aracı için taslağı kurmanıza yardım eder.
+Bazı araçlar ücretsiz plan veya deneme sunar, bazıları ücretli plan ya da lisans ister. Fiyat ve sınırlar sık değişir, her sağlayıcının güncel sayfalarına bakın. Ücretsiz bir sohbet asistanı yine de her slayt aracı için taslağı kurmanıza yardım eder.
 
 ### Yapay zeka slaytlarının sıradan görünmesini nasıl önlerim?
 

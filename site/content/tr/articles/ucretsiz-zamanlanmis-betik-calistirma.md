@@ -2,18 +2,18 @@
 id: schedule-scripts
 title: Bir betiği ücretsiz zamanlayarak çalıştırma: işletim kılavuzu
 seo_title: Betiği Ücretsiz Zamanlayarak Çalıştırma Kılavuzu
-description: Betiğinizi cron, launchd, Görev Zamanlayıcı veya GitHub Actions ile zamanlayın, log ve canlılık işareti ekleyin, iş sessizce durunca kılavuzu izleyin.
+description: Betiğinizi cron, launchd, Görev Zamanlayıcı veya GitHub Actions ile zamanlayın, günlük ve canlılık işareti ekleyin, iş sessizce durunca kılavuzu izleyin.
 order: 232
 category: workflows
 tags: cron görevi|görev zamanlayıcı|betik yazma
 tagkeys: cron|task-scheduling|scripting
-flow: Elle çalıştırın>Log ve kilitle sarın>Zamanlayıcı seçin>Hemen test edin>Canlılık işaretini izleyin
+flow: Elle çalıştırın>Günlük ve kilitle sarın>Zamanlayıcı seçin>Hemen test edin>Canlılık işaretini izleyin
 glance: Maliyet=Kendi bilgisayarınızda ücretsiz|Ana risk=Sessiz başarısızlık|İlk kontrol=Makine uyanık mıydı
 anchors: betiği zamanlayarak çalıştırma|yeni başlayanlar için cron görevi|Python betiği zamanlama|launchd ve cron farkı
 sources: crontab(5) manual page|https://man7.org/linux/man-pages/man5/crontab.5.html;;Apple: scheduling timed jobs (archived)|https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html;;GitHub Docs: schedule event|https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule;;GitHub Docs: Actions billing|https://docs.github.com/en/billing/concepts/product-billing/github-actions
 related: automation, api-key-safety, ai-crawlers, rate-limit-429, git-for-ai-coding
 level: Başlangıç
-value: Kilit, log ve bayatlık denetimi olan, çalıştırılabilir bir standart kütüphane sarmalayıcısı ve çalışmayan işler için belirti belirti ilerleyen bir kılavuz.
+value: Kilit, günlük ve bayatlık denetimi olan, çalıştırılabilir bir standart kütüphane sarmalayıcısı ve çalışmayan işler için belirti belirti ilerleyen bir kılavuz.
 format: incident-runbook
 opening: question
 date: 2027-02-26
@@ -23,7 +23,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Sunucuya para ödemeden bir betiği her sabah nasıl çalıştırırsınız? Sisteminizde zaten bulunan zamanlayıcıyı kullanın: Linux'ta **cron**, Mac'te **launchd**, Windows'ta **Görev Zamanlayıcı** (Task Scheduler). Bilgisayarınız çoğu zaman kapalıysa, bakılacak ücretsiz alternatif zamanlanmış bir GitHub Actions iş akışıdır. Her durumda betiği tam yoluyla çağırın, log yazın ve son başarılı çalışmanın kaydını tutun; böylece durduğunda fark edersiniz.
+Sunucuya para ödemeden bir betiği her sabah nasıl çalıştırırsınız? Sisteminizde zaten bulunan zamanlayıcıyı kullanın: Linux'ta **cron**, Mac'te **launchd**, Windows'ta **Görev Zamanlayıcı** (Task Scheduler). Bilgisayarınız çoğu zaman kapalıysa, bakılacak ücretsiz alternatif zamanlanmış bir GitHub Actions iş akışıdır. Her durumda betiği tam yoluyla çağırın, günlük tutun ve son başarılı çalışmanın kaydını tutun; böylece durduğunda fark edersiniz.
 
 Aşağıdaki Python sarmalayıcısını çalıştırdık. cron, launchd, Görev Zamanlayıcı ve GitHub Actions parçaları bağlantı verilen belgelere ve kılavuz sayfalarına uyar, ancak onları zamanlanmış iş olarak çalıştırmadık; bu yüzden her birini kendi sisteminizde test edin.
 
@@ -38,7 +38,7 @@ Bu sayfa bir işletim kılavuzudur (runbook). Önce işi, başarısızlık gör�
 | Görev Zamanlayıcı | Windows | Hesap ve oturum açma ayarları önemlidir |
 | GitHub Actions | Yerel dosya gerektirmeyen işler | Çalışmalar gecikebilir veya düşebilir |
 
-İş dizüstü bilgisayarınızdaki dosyaları okuyorsa dizüstünde kalsın. Yalnızca herkese açık web servislerini çağırıyorsa barındırılan bir çalıştırıcı işe yarayabilir. Uygulamaları kodsuz bağlayan akışlar için, betik yazmadan önce yapay zeka otomasyonunun nasıl çalıştığını okuyun. İlk otomasyon planlayıcısı tetikleyiciyi, adımları ve başarısızlık planını yazmanıza yardım eder.
+İş dizüstü bilgisayarınızdaki dosyaları okuyorsa dizüstünde kalsın. Yalnızca herkese açık web servislerini çağırıyorsa barındırılan bir çalıştırıcı işe yarayabilir. Uygulamaları kodsuz bağlayan akışlar için, betik yazmadan önce [yapay zeka otomasyonunun nasıl çalıştığını](@guide:automation) okuyun. [İlk otomasyon planlayıcısı](@res:automation) tetikleyiciyi, adımları ve başarısızlık planını yazmanıza yardım eder.
 
 ## Zamanlamadan önce: işi gözetimsiz çalışmaya hazırlayın
 
@@ -50,7 +50,7 @@ Zamanlayıcı betiğinizi kimse bakmazken başlatır. Önce şunları kontrol ed
 - Aynı gün iki kez çalışırsa zarar vermez.
 - Sırları komut satırından değil, korunan bir yerden okur. Bkz. [API anahtarları güvenle nasıl saklanır](@guide:api-key-safety).
 
-Aşağıdaki sarmalayıcı insanların atlamaya eğilimli olduğu kısımları halleder. İki kopya üst üste binemesin diye bir kilit alır. Dosya sonsuza kadar büyümesin diye döndürmeli (rotation) log yazar. Son başarılı çalışmayı kaydeder ve bu kayıt çok eskidiğinde size söyleyebilir. `job.py` olarak kaydedin ve `python3 job.py` çalıştırın. Yalnızca standart kütüphaneyi kullanır ve ağ gerektirmez.
+Aşağıdaki sarmalayıcı insanların atlamaya eğilimli olduğu kısımları halleder. İki kopya üst üste binemesin diye bir kilit alır. Dosya sonsuza kadar büyümesin diye döndürmeli (rotation) günlük yazar. Son başarılı çalışmayı kaydeder ve bu kayıt çok eskidiğinde size söyleyebilir. `job.py` olarak kaydedin ve `python3 job.py` çalıştırın. Yalnızca standart kütüphaneyi kullanır ve ağ gerektirmez.
 
 ```python
 import logging
@@ -217,11 +217,11 @@ Maliyet konusunda [GitHub'ın faturalandırma sayfası](https://docs.github.com/
 Bu sırayla ilerleyin ve ilk yanıtta durun.
 
 1. Zamanlayıcının kullandığı komutun aynısıyla **elle çalıştırın**. Burada başarısız oluyorsa sorun betiktedir.
-2. **Loglara bakın.** Hiç yeni satır yoksa betik hiç başlamamıştır. "skipped" satırı kilidin tutulduğu anlamına gelir. "failed" satırı hatayla birlikte gelir. Ne "done" ne "failed" olan bir "start", işin hâlâ çalıştığı, takıldığı veya sonlandırıldığı anlamına gelir.
+2. **Günlüğe bakın.** Hiç yeni satır yoksa betik hiç başlamamıştır. "skipped" satırı kilidin tutulduğu anlamına gelir. "failed" satırı hatayla birlikte gelir. Ne "done" ne "failed" olan bir "start", işin hâlâ çalıştığı, takıldığı veya sonlandırıldığı anlamına gelir.
 3. **Makineyi kontrol edin.** O saatte açık ve uyanık mıydı?
 4. **Zamanlamayı kontrol edin.** Saat dilimini ve beş alanı doğrulayın.
 5. **Ortamı kontrol edin.** Tam yolları, çalışma klasörünü, kullanıcı hesabını ve izinleri karşılaştırın.
-6. Zamanlayıcının kendi çalıştırma komutuyla **şimdi tetikleyin**, sonra logu yeniden okuyun.
+6. Zamanlayıcının kendi çalıştırma komutuyla **şimdi tetikleyin**, sonra günlüğü yeniden okuyun.
 
 ## Kılavuz: çalıştı ama yanlış şey yaptı
 
@@ -230,11 +230,11 @@ Bu sırayla ilerleyin ve ilk yanıtta durun.
 | "command not found" | Zamanlayıcıda kısa `PATH` | Tam yollar kullanın |
 | "file not found" | Farklı çalışma klasörü | Yolları `__file__` üzerinden oluşturun |
 | Sürekli "skipped" | Sonlandırılan bir çalışmadan kalan kilit | Hiçbir şeyin çalışmadığını doğrulayıp kilidi silin |
-| Yalnızca elle çalışıyor | Eksik değişkenler veya izinler | Kullanıcıyı ve değişken adlarını loglayın, değerleri asla |
+| Yalnızca elle çalışıyor | Eksik değişkenler veya izinler | Kullanıcıyı ve değişken adlarını günlüğe yazın, değerleri asla |
 | Web çağrıları toplu halde başarısız | Hız sınırı | [Backoff ile yeniden deneme](@guide:rate-limit-429) ekleyin |
 | Yinelenen çıktı | Aynı iş iki zamanlayıcıda | Birini kaldırın |
 
-Her düzeltmeden sonra bir çalışma tetikleyin ve logu okuyun. Neyin bozulduğunu ve neyi değiştirdiğinizi tek satırla not edin.
+Her düzeltmeden sonra bir çalışma tetikleyin ve günlüğü okuyun. Neyin bozulduğunu ve neyi değiştirdiğinizi tek satırla not edin.
 
 ## Derine inin
 
@@ -247,7 +247,7 @@ Yaz saati değişiklikleri bir yerel saatin iki kez yaşanmasına veya hiç yaş
 ## Temel çıkarımlar
 
 - Önce betiği zamanlayıcının komutunun aynısıyla elle çalıştırın.
-- Başlangıcı, sonucu ve son başarıyı loglayın.
+- Başlangıcı, sonucu ve son başarıyı günlüğe yazın.
 - Makinenin uykuda olabileceğini varsayın ve kaçırılan bir çalışmanın önemli olup olmadığına karar verin.
 - Yapay zekanın yazdığı bir betiği gözetimsiz bırakmadan önce şu [kod inceleme rutiniyle](@guide:review-ai-code) gözden geçirin.
 

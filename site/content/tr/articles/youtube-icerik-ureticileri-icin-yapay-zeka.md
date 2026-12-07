@@ -29,9 +29,9 @@ Yarım kalmış fikirlerle dolu bir defteriniz, motivasyon geldiğinde yayın ya
 
 ### Hata 1: Vaadi netleştirmek yerine video istemek
 
-**Ne olur.** Herhangi bir kanala ait olabilecek jenerik bir senaryo alırsınız.
-**Neden.** Model neyi test ettiğinizi, neye inandığınızı ya da kimin izlediğini bilmez; bu yüzden internetin ortalamasını alır.
-**Çözüm.** Önce yalnızca çerçeve isteyin ve izleyiciyi belirtin:
+**Ne olur:** Herhangi bir kanala ait olabilecek jenerik bir senaryo alırsınız.
+**Neden:** Model neyi test ettiğinizi, neye inandığınızı ya da kimin izlediğini bilmez; bu yüzden internetin ortalamasını alır.
+**Çözüm:** Önce yalnızca çerçeve isteyin ve izleyiciyi belirtin:
 
 > Ev videosu kurgusuna yeni başlayanlar için video yapıyorum. Fikir: "eski dizüstüm kurguda yenisini neden yeniyor". Bunu izleyiciye net bir vaat olarak çerçevelemenin beş yolunu ver, her biri tek cümle olsun. Sonra şüpheci bir izleyicinin soracağı üç soruyu listele.
 
@@ -39,37 +39,37 @@ Bir çerçeve seçin ve notlarınızın en üstüne yazın. Sonraki her şey o v
 
 ### Hata 2: Malzemeyi modelin uydurmasına izin vermek
 
-**Ne olur.** Ana hatta hiç yapmadığınız "testler" ve "sonuçlar" belirir.
-**Neden.** Modeller boşlukları kendinden emin biçimde doldurur; bu sorunu [yapay zeka halüsinasyonları](@guide:hallucination) yazımızda anlatıyoruz.
-**Çözüm.** Kendi maddelerinizi, karşılaştırma testi notlarınızı ya da iki dakikalık sesli not dökümünüzü yapıştırın, sonra her birinin tahmini konuşma süresiyle beş ila yedi bölümlük bir ana hat isteyin. Şununla bitirin: "Hangi kısım en zayıf ya da izleyici kaybetmeye en yatkın?" Daha derin teknikler için prompt engineering rehberine bakın.
+**Ne olur:** Ana hatta hiç yapmadığınız "testler" ve "sonuçlar" belirir.
+**Neden:** Modeller boşlukları kendinden emin biçimde doldurur; bu sorunu [yapay zeka halüsinasyonları](@guide:hallucination) yazımızda anlatıyoruz.
+**Çözüm:** Kendi maddelerinizi, karşılaştırma testi notlarınızı ya da iki dakikalık sesli not dökümünüzü yapıştırın, sonra her birinin tahmini konuşma süresiyle beş ila yedi bölümlük bir ana hat isteyin. Şununla bitirin: "Hangi kısım en zayıf ya da izleyici kaybetmeye en yatkın?" Daha derin teknikler için [prompt mühendisliği rehberine](@guide:prompt-engineering-guide) bakın.
 
 ## Senaryo yazarken yapılan hatalar
 
 ### Hata 3: İlk taslağı olduğu gibi kaydetmek
 
-**Ne olur.** Her video aynı, size benzemeyen bir tonda duyulmaya başlar.
-**Neden.** Yoğun taslak üretimi sesi varsayılan bir üsluba doğru düzleştirir.
-**Çözüm.** Bir ses örneği verin (eski bir videodan bir paragraf) ve taslağı parça parça isteyin: giriş kancası, ana bölümler, kapanış. Sonra insan eliyle bir geçiş yapın. Yüksek sesle söylemeyeceklerinizi kesin, jenerik örnekleri kendi hikayenizle değiştirin, yalnızca sizin bileceğiniz ayrıntıları ekleyin (model adları, ayarlar, kendi hatalarınız) ve her videoda bir bölümü tamamen kendi sözlerinizle bırakın.
+**Ne olur:** Her video aynı, size benzemeyen bir tonda duyulmaya başlar.
+**Neden:** Yoğun taslak üretimi sesi varsayılan bir üsluba doğru düzleştirir.
+**Çözüm:** Bir ses örneği verin (eski bir videodan bir paragraf) ve taslağı parça parça isteyin: giriş kancası, ana bölümler, kapanış. Sonra insan eliyle bir geçiş yapın. Yüksek sesle söylemeyeceklerinizi kesin, jenerik örnekleri kendi hikayenizle değiştirin, yalnızca sizin bileceğiniz ayrıntıları ekleyin (model adları, ayarlar, kendi hatalarınız) ve her videoda bir bölümü tamamen kendi sözlerinizle bırakın.
 
 ### Hata 4: Kimsenin kontrol etmediği iddiaları okumak
 
-**Ne olur.** Yanlış bir teknik özellik, fiyat ya da sağlık iddiası kameraya girer ve yorumlarda sonsuza dek kalır.
-**Neden.** Akıcı cümle doğru gibi hissettirir. Ayrıca özellikler ve fiyatlar model eğitildikten sonra değişir.
-**Çözüm.** Bir iddia defteri kullanın (aşağıdaki "Kaputun altında" bölümüne bakın) ve ekranda "kayıt anında" ya da "güncel fiyatı kontrol edin" deyin.
+**Ne olur:** Yanlış bir teknik özellik, fiyat ya da sağlık iddiası kameraya girer ve yorumlarda sonsuza dek kalır.
+**Neden:** Akıcı cümle doğru gibi hissettirir. Ayrıca özellikler ve fiyatlar model eğitildikten sonra değişir.
+**Çözüm:** Bir iddia defteri kullanın (aşağıdaki "Kaputun altında" bölümüne bakın) ve ekranda "kayıt anında" ya da "güncel fiyatı kontrol edin" deyin.
 
 ### Hata 5: Uydurulmuş zaman damgalarına güvenmek
 
-**Ne olur.** Bölümler yanlış anları gösterir.
-**Neden.** Model nihai kurgunuzu hiç görmedi, bu yüzden tahmin eder.
-**Çözüm.** Yalnızca özetli bir açıklama isteyin, ardından her zaman damgasını bitmiş kurgudan yeniden çıkarın.
+**Ne olur:** Bölümler yanlış anları gösterir.
+**Neden:** Model nihai kurgunuzu hiç görmedi, bu yüzden tahmin eder.
+**Çözüm:** Yalnızca özetli bir açıklama isteyin, ardından her zaman damgasını bitmiş kurgudan yeniden çıkarın.
 
 ## Yayın anındaki hatalar
 
 ### Hata 6: En dikkat çekici başlığı seçmek
 
-**Ne olur.** Tıklama kazanır, video karşılığını vermeyince güven kaybedersiniz.
-**Neden.** Yirmi seçenek istemek, siz yargılamazsanız abartıyı ödüllendirir.
-**Çözüm.** Yirmi tane üretin, iki üçünü kısa listeye alın ve her birini test edin:
+**Ne olur:** Tıklama kazanır, video karşılığını vermeyince güven kaybedersiniz.
+**Neden:** Yirmi seçenek istemek, siz yargılamazsanız abartıyı ödüllendirir.
+**Çözüm:** Yirmi tane üretin, iki üçünü kısa listeye alın ve her birini test edin:
 
 | Test | Sorulacak soru |
 | --- | --- |
@@ -80,15 +80,15 @@ Bir çerçeve seçin ve notlarınızın en üstüne yazın. Sonraki her şey o v
 
 ### Hata 7: Açıklama kuralını tahmin etmek
 
-**Ne olur.** Gerçekçi bir sentetik sahne etiketsiz yayınlanır ve sizin yerinize etiket eklenmesi ya da yaptırım riski doğar.
-**Neden.** Kural, yapay zekanın iş akışınıza dokunup dokunmadığıyla değil, içeriğin neyi gösterdiğiyle ilgilidir ve bunları karıştırmak kolaydır.
-**Çözüm.** Her yüklemeden önce güncel yardım sayfasını yeniden okuyun. YouTube'un [değiştirilmiş ya da sentetik içeriği açıklama](https://support.google.com/youtube/answer/14328491) sayfası neyin etiket gerektirdiğini ve YouTube Studio'da nerede ayarlanacağını anlatır. İlgili [YouTube Blog yazısı](https://blog.youtube/news-and-events/disclosing-ai-generated-content) arka planı verir; ayrı bir makale de ["How this content was made" açıklamalarının](https://support.google.com/youtube/answer/15447836) izleyicilere nasıl göründüğünü açıklar. Gerçek bir kişinin sesini ya da yüzünü izinsiz asla taklit etmeyin.
+**Ne olur:** Gerçekçi bir sentetik sahne etiketsiz yayınlanır ve sizin yerinize etiket eklenmesi ya da yaptırım riski doğar.
+**Neden:** Kural, yapay zekanın iş akışınıza dokunup dokunmadığıyla değil, içeriğin neyi gösterdiğiyle ilgilidir ve bunları karıştırmak kolaydır.
+**Çözüm:** Her yüklemeden önce güncel yardım sayfasını yeniden okuyun. YouTube'un [değiştirilmiş ya da sentetik içeriği açıklama](https://support.google.com/youtube/answer/14328491) sayfası neyin etiket gerektirdiğini ve YouTube Studio'da nerede ayarlanacağını anlatır. İlgili [YouTube Blog yazısı](https://blog.youtube/news-and-events/disclosing-ai-generated-content) arka planı verir; ayrı bir makale de ["How this content was made" açıklamalarının](https://support.google.com/youtube/answer/15447836) izleyicilere nasıl göründüğünü açıklar. Gerçek bir kişinin sesini ya da yüzünü izinsiz asla taklit etmeyin.
 
 ### Hata 8: Koşullarını okumadığınız bir araca özel materyal yapıştırmak
 
-**Ne olur.** Yayımlanmamış sponsor koşulları ya da özel mesajlar bir tüketici aracına düşer.
-**Neden.** Özet almanın en hızlı yolu budur.
-**Çözüm.** Önce aracın veri ayarlarını kontrol edin. [Yapay zekayı güvenli kullanma](@guide:safety) rehberimiz günlük alışkanlıkları listeler; [ücretsiz yapay zeka araçları](@guide:best-free-ai-tools) derlememiz de para ödemeden seçenekleri denemenize yardım eder. Notları şablona taşımak gibi tekrarlayan adımları otomatikleştirmek için n8n başlangıç eğitimi yumuşak bir başlangıçtır.
+**Ne olur:** Yayımlanmamış sponsor koşulları ya da özel mesajlar bir tüketici aracına düşer.
+**Neden:** Özet almanın en hızlı yolu budur.
+**Çözüm:** Önce aracın veri ayarlarını kontrol edin. [Yapay zekayı güvenli kullanma](@guide:safety) rehberimiz günlük alışkanlıkları listeler; [ücretsiz yapay zeka araçları](@guide:best-free-ai-tools) derlememiz de para ödemeden seçenekleri denemenize yardım eder. Notları şablona taşımak gibi tekrarlayan adımları otomatikleştirmek için [yeni başlayanlar için n8n eğitimi](@guide:n8n-tutorial-beginners) yumuşak bir başlangıçtır.
 
 ## Kaputun altında: iddia defteri ve açıklama tablosu
 
@@ -117,11 +117,11 @@ Sayfa ayrıca açıklama yapmamanın tekrarlanmasının etiket eklenmesine ve i�
 
 Yapmaya değer bir maliyet hesabı: 20 başlık üretip 3 tanesini test etmek dakikalar sürer, ama yanıltıcı bir başlık aylarca izleyici güvenine mal olabilir. İki tuzak daha: bir rakibin videosunu vuruş vuruş yansıtan ana hat (kendi testinizi ya da hikayenizi ekleyin) ve ritmi olmayan bir takvim. İşe yarayan tek kişilik bir düzen: pazartesi vaadi seçin, salı ana hattı çıkarıp kanıt toplayın, çarşamba taslağı yazıp sese göre düzeltin, perşembe kaydedip kurgulayın, cuma başlıklar, açıklama, kontrol listesi ve yayın.
 
-**Bu ne zaman GEÇERLİ DEĞİL.** Kanalınız ağırlıklı olarak sentetik medya, haber ya da sağlık içeriğiyse açıklama ve doğruluk çıtası daha yüksektir ve politika ayrıntıları buradaki her ipucundan önemlidir. İşleyen sıkı bir senaryo rutininiz varsa yapay zekayı yalnızca sizi yavaşlatan adıma ekleyin.
+**Bu ne zaman geçerli değil?** Kanalınız ağırlıklı olarak sentetik medya, haber ya da sağlık içeriğiyse açıklama ve doğruluk çıtası daha yüksektir ve politika ayrıntıları buradaki her ipucundan önemlidir. İşleyen sıkı bir senaryo rutininiz varsa yapay zekayı yalnızca sizi yavaşlatan adıma ekleyin.
 
 Kendi derslerinizi tekrarlanabilir bir rutine dönüştürmek için ücretsiz [yapay zeka iş akışı kontrol listemizi](@res:free-workflow) indirip kanalınıza uyarlayın.
 
-## Önemli noktalar
+## Önemli çıkarımlar
 
 - Yapay zekayı beyin fırtınası, yapı, taslak ve kontrol listeleri için kullanın; görüşler ve bilgiler insanda kalsın.
 - Senaryo size benzesin diye kendi notlarınızı ya da döküm metninizi verin.
