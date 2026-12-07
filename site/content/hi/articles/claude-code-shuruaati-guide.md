@@ -6,7 +6,7 @@ date: 2026-11-24
 order: 7
 resource: claude-code
 related: agents, context, prompts
-value: A verified install path, a CLAUDE.md template, and allow/deny permission rules with their precedence.
+value: जाँचा हुआ इंस्टॉल का रास्ता, CLAUDE.md का टेम्पलेट, और allow/deny अनुमति-नियम उनकी प्राथमिकता के साथ।
 verified: 2026-12-02
 format: mini-project
 opening: generic-you-situation
@@ -113,7 +113,7 @@ diff पढ़ें। "टेस्ट पास हो गए" पर भर�
 
 ## गहराई में: मेमोरी, ख़र्च और सीमाएँ
 
-Claude Code एक कॉन्टेक्स्ट विंडो के भीतर काम करता है, जिसे लंबे सेशन फ़ाइलों की सामग्री और कमांड के आउटपुट से भर देते हैं। इस्तेमाल को आपके प्लान या API बिल के हिसाब से [टोकन](@guide:tokens) में गिना जाता है। CLAUDE.md संक्षिप्त रखें, क्योंकि वह बार-बार लोड होती है, और ऐसे टूल के पीछे के सिस्टम दोहराए जाने वाले कॉन्टेक्स्ट को किफ़ायती रखने के लिए [प्रॉम्प्ट कैशिंग](@guide:caching) पर निर्भर करते हैं। दस्तावेज़ों के अनुसार हर सेशन नई कॉन्टेक्स्ट विंडो से शुरू होता है, इसलिए टिकाऊ नियम CLAUDE.md में रखें, चैट में नहीं। Claude Code सॉफ़्टवेयर के काम के लिए बना एक [AI एजेंट](@guide:agents) है। बाहरी टूल जोड़ने के लिए हमारी [MCP गाइड](@guide:mcp) देखें।
+Claude Code एक कॉन्टेक्स्ट विंडो के भीतर काम करता है, जिसे लंबे सेशन फ़ाइलों की सामग्री और कमांड के आउटपुट से भर देते हैं। इस्तेमाल को आपके प्लान या API बिल के हिसाब से [टोकन](@guide:tokens) में गिना जाता है। CLAUDE.md संक्षिप्त रखें, क्योंकि वह बार-बार लोड होती है, और ऐसे टूल के पीछे के सिस्टम दोहराए जाने वाले कॉन्टेक्स्ट को किफ़ायती रखने के लिए [प्रॉम्प्ट कैशिंग](@guide:caching) पर निर्भर करते हैं। दस्तावेज़ों के अनुसार हर सेशन नई कॉन्टेक्स्ट विंडो से शुरू होता है, इसलिए टिकाऊ नियम CLAUDE.md में रखें, चैट में नहीं। Claude Code सॉफ़्टवेयर के काम के लिए बना एक [AI एजेंट](@guide:agents) है। CLAUDE.md की पूरी जानकारी के लिए [CLAUDE.md प्रोजेक्ट सेटअप](@guide:claude-md-project-setup) देखें, और बाहरी टूल जोड़ने के लिए हमारी [MCP गाइड](@guide:mcp)।
 
 **सुरक्षा की आदतें:** सीक्रेट उन फ़ाइलों में न रखें जिन्हें टूल पढ़ सकता है। एनवायरनमेंट वेरिएबल और ignore सूची इस्तेमाल करें। अविश्वसनीय सामग्री, जैसे इश्यू या वेब पेज, से सावधान रहें, क्योंकि उनमें ऐसा टेक्स्ट हो सकता है जो टूल को भटकाने की कोशिश करे। जोखिम भरे प्रयोग अलग ब्रांच पर करें।
 
@@ -129,12 +129,14 @@ Claude Code एक कॉन्टेक्स्ट विंडो के भ�
 - deny नियम जीतते हैं। प्रॉम्प्ट चुप कराने के लिए चौड़े allow पैटर्न न लगाएँ।
 - सेशन केंद्रित रखें: काम बदलते समय `/clear`, लंबे काम में `/compact`।
 
-### स्रोत (2026-12-02 को जाँचे गए)
+## स्रोत
+
+**अंतिम बार जाँचा गया: 2026-12-02।**
 
 - [Claude Code quickstart](https://code.claude.com/docs/en/quickstart)
 - [How Claude remembers your project (CLAUDE.md)](https://code.claude.com/docs/en/memory)
 - [Configure permissions](https://code.claude.com/docs/en/permissions)
-- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Claude Code commands reference](https://code.claude.com/docs/en/commands)
 
 ## अक्सर पूछे जाने वाले सवाल
 

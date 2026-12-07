@@ -2,18 +2,18 @@
 id: screen-recording
 title: मुफ़्त में आवाज़ के साथ स्क्रीन रिकॉर्ड कैसे करें
 seo_title: मुफ़्त में आवाज़ के साथ स्क्रीन रिकॉर्ड कैसे करें
-description: आवाज़ के साथ मुफ़्त स्क्रीन रिकॉर्ड करें, फिर आम दिक्कतें ठीक करें: आवाज़ नहीं, system audio नहीं, अनुमति blocked, frames गिरना, अजीब format।
+description: आवाज़ के साथ मुफ़्त स्क्रीन रिकॉर्ड करें, फिर आम दिक्कतें ठीक करें: आवाज़ नहीं, सिस्टम ऑडियो नहीं, अनुमति रुकी हुई, फ़्रेम गिरना, अजीब फ़ॉर्मैट।
 order: 227
 category: workflows
-tags: वीडियो|ऑडियो
+tags: स्क्रीन रिकॉर्डिंग|वीडियो|ऑडियो
 tagkeys: video|audio
-flow: स्रोत चुनें>microphone की अनुमति दें>छोटा test>रिकॉर्ड करें>आवाज़ जाँचें>डाउनलोड करें
-glance: खर्च=मुफ़्त, system या browser में मौजूद|ज़रूरत=screen capture कर सकने वाला browser|ज़रूरी=असली take से पहले छोटा test
-anchors: आवाज़ के साथ स्क्रीन रिकॉर्ड मुफ़्त|screen recording में आवाज़ नहीं|microphone वाला मुफ़्त screen recorder|screen और audio रिकॉर्ड करें
+flow: स्रोत चुनें>माइक्रोफ़ोन की अनुमति दें>छोटा टेस्ट>रिकॉर्ड करें>आवाज़ जाँचें>डाउनलोड करें
+glance: खर्च=मुफ़्त, सिस्टम या ब्राउज़र में मौजूद|ज़रूरत=स्क्रीन कैप्चर कर सकने वाला ब्राउज़र|ज़रूरी=असली टेक से पहले छोटा टेस्ट
+anchors: आवाज़ के साथ स्क्रीन रिकॉर्ड मुफ़्त|स्क्रीन रिकॉर्डिंग में आवाज़ नहीं|माइक्रोफ़ोन वाला मुफ़्त स्क्रीन रिकॉर्डर|स्क्रीन और ऑडियो रिकॉर्ड करें
 sources: MDN: getDisplayMedia|https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getDisplayMedia;;MDN: MediaRecorder.isTypeSupported|https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/isTypeSupported_static;;Apple Support: Mac पर स्क्रीन रिकॉर्ड करें|https://support.apple.com/en-us/102618;;Apple Support: screen और system audio अनुमति|https://support.apple.com/guide/mac-help/control-access-screen-system-audio-recording-mchld6aa7d23/mac;;Apple Support: iPhone पर स्क्रीन रिकॉर्ड करें|https://support.apple.com/en-us/102653;;Microsoft Support: Snipping Tool|https://support.microsoft.com/en-us/windows/use-snipping-tool-to-capture-screenshots-00246869-1843-655f-f220-97299b865f6b;;Chrome Help: camera और microphone अनुमतियाँ|https://support.google.com/chrome/answer/2693767;;Matroska: codec IDs|https://www.matroska.org/technical/codec_specs.html;;MP4 Registration Authority: handlers|https://mp4ra.org/registered-types/handlers;;FFmpeg: ffprobe दस्तावेज़|https://ffmpeg.org/ffprobe.html
 related: compress-video, audio-loudness, denoise-audio, ai-for-youtube-creators
 level: शुरुआती
-value: बिना आवाज़ या विफल screen recording के लिए लक्षण-दर-लक्षण सुधार सूची, और जाँची हुई stdlib स्क्रिप्ट जो फ़ाइल में audio track ढूँढती है।
+value: बिना आवाज़ या विफल स्क्रीन रिकॉर्डिंग के लिए लक्षण-दर-लक्षण सुधार सूची, और जाँची हुई Python स्क्रिप्ट जो फ़ाइल में ऑडियो ट्रैक ढूँढती है।
 format: troubleshooting
 opening: situation
 date: 2027-02-19
@@ -23,7 +23,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-आपको कोई पाठ समझाना है या bug दिखाना है, और आप record दबाते हैं। फिर video बिना आवाज़ के चलता है। browser में आवाज़ के साथ मुफ़्त screen record करने के लिए [स्क्रीन रिकॉर्डर](/hi/apps/screen-recorder/) खोलें, **माइक्रोफ़ोन रिकॉर्ड करें** पर टिक रहने दें, **रिकॉर्डिंग शुरू करें** दबाएँ, screen, window या tab चुनें, और microphone की अनुमति दें। दस सेकंड रिकॉर्ड करें, **बंद करें** दबाएँ और असली take से पहले उसे चलाकर सुनें।
+आपको कोई पाठ समझाना है या बग दिखाना है, और आप रिकॉर्ड दबाते हैं। फिर वीडियो बिना आवाज़ के चलता है। ब्राउज़र में आवाज़ के साथ मुफ़्त screen record करने के लिए [स्क्रीन रिकॉर्डर](/hi/apps/screen-recorder/) खोलें, **माइक्रोफ़ोन रिकॉर्ड करें** पर टिक रहने दें, **रिकॉर्डिंग शुरू करें** दबाएँ, screen, window या tab चुनें, और microphone की अनुमति दें। दस सेकंड रिकॉर्ड करें, **बंद करें** दबाएँ और असली take से पहले उसे चलाकर सुनें।
 
 ## recorder चुनें
 
@@ -143,7 +143,7 @@ unknown: no tracks recognised
 
 अपनी फ़ाइल के लिए sample वाली comment से नीचे का सब कुछ `print(report(open("recording.webm", "rb").read()))` से बदल दें। यह पूरी फ़ाइल memory में पढ़ती है। यह निशानों की तेज़ खोज है, पूरा parser नहीं, इसलिए दूसरे codecs चूक सकती है या संयोग से bytes match कर सकती है। पक्के जवाब के लिए [`-show_streams` के साथ ffprobe](https://ffmpeg.org/ffprobe.html) हर stream गिनाता है।
 
-audio track न होने का मतलब है कि स्रोत कभी capture ही नहीं हुआ: अनुमति और tick boxes पर लौटें। खामोश track गलत या mute microphone की ओर इशारा करता है।
+audio track न होने का मतलब है कि स्रोत कभी capture ही नहीं हुआ: अनुमति और tick boxes पर लौटें। खामोश ट्रैक ग़लत या mute microphone की ओर इशारा करता है।
 
 ## असली take से पहले
 

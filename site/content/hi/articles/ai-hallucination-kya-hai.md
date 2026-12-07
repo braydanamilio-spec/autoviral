@@ -6,14 +6,14 @@ date: 2026-11-27
 order: 10
 resource: hallucination
 related: rag, prompts, tokens
-value: A stakes-based decision table, a quote-verification snippet and a 10-question probe set that turn hallucination advice into a routine you can run today.
+value: जोखिम के आधार पर निर्णय तालिका, उद्धरण जाँचने वाला स्निपेट और 10 सवालों का परीक्षण-सेट, जो हैलुसिनेशन की सलाह को ऐसी दिनचर्या बना देते हैं जिसे आप आज ही चला सकते हैं।
 verified: 2026-12-02
 format: mistakes
 opening: generic-you-situation
 sources: Survey of Hallucination in Natural Language Generation (Ji et al.)|https://arxiv.org/abs/2202.03629;;Calibrated Language Models Must Hallucinate (Kalai and Vempala)|https://arxiv.org/abs/2311.14648;;Reduce hallucinations (Anthropic docs)|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 ---
 
-आप किसी AI असिस्टेंट से स्रोत माँगते हैं और वह लेखकों, पत्रिका और साल के साथ एक सुघड़ उद्धरण दे देता है। आप उसे खोजते हैं और वह शोध-पत्र है ही नहीं। यही **हैलुसिनेशन** (hallucination) है: ऐसा आउटपुट जो धाराप्रवाह और आत्मविश्वास से भरा लगता है, पर असल में ग़लत, बिना आधार का या गढ़ा हुआ होता है। शोधकर्ता इस पर सालों से काम कर रहे हैं, जैसे [natural language generation में हैलुसिनेशन का सर्वेक्षण](https://arxiv.org/abs/2202.03629)। मॉडल का धोखा देने का कोई इरादा नहीं होता। उसने बस ऐसा टेक्स्ट बना दिया जो सही दिखता था।
+आप किसी AI असिस्टेंट से स्रोत माँगते हैं और वह लेखकों, पत्रिका और साल के साथ एक सुघड़ उद्धरण दे देता है। आप उसे खोजते हैं और वह शोध-पत्र है ही नहीं। यही **हैलुसिनेशन** (हैलुसिनेशन) है: ऐसा आउटपुट जो धाराप्रवाह और आत्मविश्वास से भरा लगता है, पर असल में ग़लत, बिना आधार का या गढ़ा हुआ होता है। शोधकर्ता इस पर सालों से काम कर रहे हैं, जैसे [natural language generation में हैलुसिनेशन का सर्वेक्षण](https://arxiv.org/abs/2202.03629)। मॉडल का धोखा देने का कोई इरादा नहीं होता। उसने बस ऐसा टेक्स्ट बना दिया जो सही दिखता था।
 
 हैलुसिनेशन तय पैटर्न में होते हैं, और उनसे निपटते समय लोगों की ग़लतियाँ भी। नीचे सात ग़लतियाँ हैं जो लोग बार-बार करते हैं। हर एक में बताया गया है कि क्या होता है, क्यों होता है और हल क्या है।
 
@@ -126,7 +126,7 @@ for q in quotes:
 
 दस ऐसे सवाल लिखें जिनके जवाब आप पहले से जानते हैं: चार आम तथ्य, तीन दुर्लभ, दो झूठी पूर्वधारणा वाले (ऐसी रिपोर्ट के बारे में जो है ही नहीं) और एक जिसमें उद्धरण माँगा गया हो। इन्हें अपने इस्तेमाल के असिस्टेंट में चलाएँ, सही, ग़लत और "पता नहीं माना" दर्ज करें, और मॉडल बदलने पर दोहराएँ। यह आपका अपना माप है, इसलिए किसी और के स्कोर की ज़रूरत नहीं।
 
-**यह सलाह कब लागू नहीं होती:** रचनात्मक लेखन, कहानी या आइडिया-मंथन में "गढ़ी हुई" सामग्री ही असल मक़सद है, वहाँ जाँच बेमतलब है। जिन कामों के लिए निश्चित जाँचकर्ता मौजूद है (टेस्ट वाला कोड, ऐसा गणित जिसे आप दोबारा हल कर सकें), वहाँ हाथ की दिनचर्या के बजाय वही जाँचकर्ता चलाएँ।
+**यह सलाह कब लागू नहीं होती।** रचनात्मक लेखन, कहानी या आइडिया-मंथन में "गढ़ी हुई" सामग्री ही असल मक़सद है, वहाँ जाँच बेमतलब है। जिन कामों के लिए निश्चित जाँचकर्ता मौजूद है (टेस्ट वाला कोड, ऐसा गणित जिसे आप दोबारा हल कर सकें), वहाँ हाथ की दिनचर्या के बजाय वही जाँचकर्ता चलाएँ।
 
 छपाई वाला रूप चाहिए? नीचे दी गई मुफ़्त [AI फ़ैक्ट-चेक चेकलिस्ट](@res:hallucination) डाउनलोड करें।
 
@@ -138,11 +138,13 @@ for q in quotes:
 - ख़ास ब्योरे जाँचें, स्रोत खोलें और अहम दावों का दूसरे स्रोत से मिलान करें।
 - स्रोत टेक्स्ट देकर, "मुझे नहीं पता" की छूट देकर, काम को सीमित करके और दाँव के अनुपात में जाँच करके जोखिम घटाएँ।
 
-**स्रोत (2026-12-02 को जाँचे गए)**
+## स्रोत
+
+**अंतिम बार जाँचा गया: 2026-12-02।**
 
 - [Survey of Hallucination in Natural Language Generation, Ji et al.](https://arxiv.org/abs/2202.03629)
 - [Calibrated Language Models Must Hallucinate, Kalai and Vempala](https://arxiv.org/abs/2311.14648)
-- [Reduce hallucinations, Anthropic docs](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
+- [Reduce Hallucinations, Anthropic docs](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
 - [OWASP Top 10 for LLM Applications (LLM09 Misinformation)](https://genai.owasp.org/llm-top-10/)
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 

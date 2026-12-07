@@ -10,7 +10,7 @@ tags: AI एजेंट|उदाहरण|ऑटोमेशन
 tagkeys: ai-agents|examples|automation
 flow: एक काम चुनें>टूल दें>सीमाएँ तय करें>नतीजा जाँचें>धीरे-धीरे बढ़ाएँ
 glance: किसके लिए बढ़िया=दोहराए जाने वाले काम|मुख्य जोखिम=बहुत ज़्यादा स्वायत्तता|शुरुआत=एक टूल, सिर्फ़ पढ़ने वाला
-anchors: AI एजेंट के उदाहरण|AI agent examples|छोटे AI एजेंट|असली AI एजेंट
+anchors: AI एजेंट के उदाहरण|AI एजेंट examples|छोटे AI एजेंट|असली AI एजेंट
 sources: Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents;;Model Context Protocol|https://modelcontextprotocol.io;;Human-in-the-loop for AI tool calls (n8n docs)|https://docs.n8n.io/advanced-ai/human-in-the-loop-tools;;Claude Code overview|https://code.claude.com/docs/en/overview
 related: agents, mcp, agent-skills, mcp-server-tutorial, n8n-tutorial-beginners
 level: शुरुआती
