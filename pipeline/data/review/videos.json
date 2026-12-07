@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T14:36:25Z",
+ "updated": "2026-12-07T14:36:28Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2447,7 +2447,7 @@
    "stage": "draft_silent",
    "script_sha": "73aaef8c3015c1bc",
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 47841656129,
     "since": "2026-12-07T14:25:20Z",
@@ -2459,13 +2459,20 @@
      "visual": "2d88cc95e8ea283a"
     },
     "script_sha": "73aaef8c3015c1bc",
-    "reason": "",
+    "reason": "POST 50.2: layout: 30/40 sampled frames have text outside safe area/zone; [layout] text near/over safe-area or zone gaps at t=[8.5, 10.1, 11.6, 13.2, 14.7, 16.3, 17.9, 19.4] s (['hud/content gap']); [visual] 11/40 scenes are mostly empty cards (t=[4.3, 5.9, 10.6, 12.1, 16.8, 18.3, 19.9, 23.0, 26.1, 27.6] s): fill the card (bigger type, add a diagram/number/example) or merge scenes; [visual] lopsided scenes (",
     "alert": false,
     "voiced": [
      "2026-12-07T14:25:20Z"
-    ]
+    ],
+    "fail_kind": "visual",
+    "tries": 0,
+    "scores": {
+     "post": 50.2
+    },
+    "fails": 1,
+    "updated": "2026-12-07T14:36:28Z"
    },
-   "updated": "2026-12-07T14:25:20Z"
+   "updated": "2026-12-07T14:36:28Z"
   },
   {
    "id": "caching.de.v3",
