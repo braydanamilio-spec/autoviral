@@ -241,13 +241,13 @@ Catat untuk setiap key: namanya, layanan mana yang memakainya, siapa pemiliknya,
 
 **Persempit dampak kerusakan.** Pakai satu key per proyek dan per orang. Tetapkan batas pengeluaran jika penyedia menawarkannya, dan periksa apakah batas itu memblokir permintaan atau hanya mengirim peringatan. [Saran OpenAI](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety) juga mencakup tanggal kedaluwarsa dan daftar IP yang diizinkan.
 
-**Jauhkan key dari sisi klien.** Apa pun yang dikirim ke peramban atau aplikasi seluler bisa diekstrak. Tempatkan server Anda sendiri di antara aplikasi dan penyedia.
+**Jauhkan key dari sisi klien.** Apa pun yang dikirim ke browser atau aplikasi seluler bisa diekstrak. Tempatkan server Anda sendiri di antara aplikasi dan penyedia.
 
 **Biarkan platform ikut mengawasi.** GitHub menyatakan [secret scanning](https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning) mencakup seluruh riwayat repositori publik tanpa biaya. [Push protection](https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection) dapat memblokir push yang berisi jenis rahasia yang didukung. Fitur ini tidak mengenali semua rahasia, dan pemblokirannya bisa dilewati.
 
 **Waspadai alat AI.** Asisten pemrograman bisa membaca file di proyek Anda. Di [Claude Code](@guide:claude-code), aturan deny dapat memblokir pembacaan `.env`; lihat juga [setup CLAUDE.md di proyek](@guide:claude-md-project-setup) dan [lembar contekan Claude Code](@res:claude-code). Aturan itu membatasi pembacaan oleh alat tersebut, bukan oleh setiap program yang Anda izinkan berjalan. Untuk server alat, halaman kami tentang [error konfigurasi MCP](@guide:mcp-config-errors) menunjukkan cara berbagi konfigurasi tanpa membagikan nilainya. Konten yang dibaca agen bisa membawa instruksi jahat, jadi baca juga tentang [prompt injection](@guide:prompt-injection).
 
-## Kapan saran ini tidak berlaku
+## Kapan ini tidak berlaku
 
 Halaman ini cocok untuk perorangan dan tim kecil. Organisasi besar atau yang diatur regulasi biasanya punya aturan wajib soal penyimpanan rahasia, rotasi, dan pelaporan insiden. Ikuti aturan itu, dan segera beri tahu tim keamanan Anda tentang kebocoran. Pemindai kami adalah alat belajar, bukan pengganti pemindai yang dipelihara secara aktif. Untuk kebiasaan yang lebih luas, lihat [cara menggunakan AI dengan aman](@guide:safety) dan [daftar periksa penggunaan AI yang aman](@res:safety).
 

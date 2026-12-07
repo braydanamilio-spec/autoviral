@@ -31,7 +31,7 @@ Jawab berurutan. Berhenti pada "ya" pertama.
 
 - **Apakah Anda menulis pesan yang hampir sama berulang kali (balasan, daftar produk, caption)?**
   - Ya: ke Cabang A, draf balasan.
-- **Apakah Anda memindahkan informasi antaraplikasi secara manual (pesan ke sheet, pesanan ke folder)?**
+- **Apakah Anda memindahkan informasi antar aplikasi secara manual (pesan ke sheet, pesanan ke folder)?**
   - Ya: ke Cabang B, otomatisasi.
 - **Apakah Anda membaca dokumen panjang (syarat pemasok, laporan) hanya untuk mencari beberapa fakta?**
   - Ya: ke Cabang C, ringkasan.
@@ -52,11 +52,11 @@ Jawab berurutan. Berhenti pada "ya" pertama.
    - Ya: draf saja, Anda yang mengirim.
    - Tidak: draf dulu beberapa minggu; pertimbangkan kirim otomatis hanya untuk balasan tautan pelacakan setelah rekam jejak bersih.
 
-Penyiapannya enam gerakan: kumpulkan sepuluh sampai dua puluh balasan terbaik Anda di masa lalu, tulis lima aturan gaya bicara, tulis lembar fakta, gabungkan menjadi satu prompt yang bisa dipakai ulang, uji pada pesan lama, dan jalankan dalam mode draf. Prompt-nya ada di bagian "Pembahasan lebih dalam" di bawah.
+Penyiapannya enam gerakan: kumpulkan sepuluh sampai dua puluh balasan terbaik Anda di masa lalu, tulis lima aturan gaya bicara, tulis lembar fakta, gabungkan menjadi satu prompt yang bisa dipakai ulang, uji pada pesan lama, dan jalankan dalam mode draf. Prompt-nya ada di bagian "Lebih dalam" di bawah.
 
 ### Cabang B: otomatisasi
 
-1. **Apakah langkahnya menyortir, memberi label, atau mencatat?** Sasaran otomatisasi yang bagus. Pengantar otomatisasi AI untuk pemula dan tutorial n8n untuk pemula menunjukkan cara menghubungkan aplikasi secara visual.
+1. **Apakah langkahnya menyortir, memberi label, atau mencatat?** Sasaran otomatisasi yang bagus. Pengantar [otomatisasi AI untuk pemula](@guide:automation) dan [tutorial n8n untuk pemula](@guide:n8n-tutorial-beginners) menunjukkan cara menghubungkan aplikasi secara visual.
 2. **Apakah langkahnya mengirim, mengembalikan dana, mengubah harga, atau menjanjikan tanggal?** Pasang langkah persetujuan manusia di depannya. Artikel Anthropic tentang [membangun agen yang efektif](https://www.anthropic.com/research/building-effective-agents) menyarankan mulai sederhana dan menambah otonomi hanya bila jelas terbayar, yang cocok untuk usaha di mana setiap pelanggan berarti.
 
 ### Cabang C: ringkasan
@@ -72,13 +72,13 @@ Biarkan keputusan pada orang yang berkualifikasi. AI paling banter membantu Anda
 | Jawaban Anda | Kategori | Konsekuensi |
 | --- | --- | --- |
 | Menyusun draf, menulis ulang, merangkum | Asisten AI umum | Luwes, tetapi Anda harus memasok fakta dan memeriksa hasil |
-| Memindahkan data antaraplikasi | Pembangun otomatisasi | Menghemat klik, menambah penyiapan dan satu hal baru yang bisa rusak |
+| Memindahkan data antar aplikasi | Pembangun otomatisasi | Menghemat klik, menambah penyiapan dan satu hal baru yang bisa rusak |
 | Sudah memakai email, dokumen, atau platform toko dengan AI bawaan | Fitur bawaan | Penyiapan paling sedikit, kendali atas kata-kata paling kecil |
 | Caption, tata letak, ide gambar | Pembantu menulis dan desain | Ide cepat, risiko hasil generik |
 
-Kumpulan alat AI gratis kami adalah tempat yang masuk akal untuk mencoba beberapa tanpa membayar, dan [perbandingan ChatGPT, Claude, dan Gemini](@guide:compare) menunjukkan bagaimana gaya asisten utama berbeda. Uji dua alat pada tugas nyata yang sama sebelum memilih.
+[Rangkuman alat AI gratis](@guide:best-free-ai-tools) kami adalah tempat yang masuk akal untuk mencoba beberapa tanpa membayar, dan [perbandingan ChatGPT, Claude, dan Gemini](@guide:compare) menunjukkan bagaimana gaya asisten utama berbeda. Uji dua alat pada tugas nyata yang sama sebelum memilih.
 
-## Pembahasan lebih dalam: prompt balasan, aturan kirim, dan hitungan impas
+## Lebih dalam: prompt balasan, aturan kirim, dan hitungan impas
 
 Tempel ini ke asisten mana pun, ganti bagian dalam kurung sudut, dan jaga lembar fakta tetap pendek serta mutakhir.
 
@@ -114,9 +114,9 @@ Pola kegagalan yang perlu diawasi:
 - **Gaya bicara melenceng.** Setelah banyak suntingan, prompt menjadi saling bertentangan. Baca ulang tiap bulan.
 - **Klaim berlebihan di daftar produk.** Teks produk hasil draf bisa menambahkan manfaat yang tak bisa Anda buktikan. Periksa setiap klaim.
 
-Agar gaya bicara Anda terjaga, tambahkan satu detail yang hanya Anda yang tahu ke setiap pesan, simpan daftar "jangan pernah bilang" yang terus diperbarui di prompt, dan baca setiap draf dengan suara keras sekali.
+Agar gaya bicara Anda terjaga, tambahkan satu detail yang hanya Anda yang tahu ke setiap pesan, simpan daftar "jangan pernah bilang" yang terus diperbarui di prompt, dan baca setiap draf dengan suara keras satu kali.
 
-**Kapan saran ini TIDAK berlaku.** Jika Anda menangani data yang diatur seperti rekam kesehatan atau keuangan, atau menjual produk yang informasi salahnya bisa melukai orang, dapatkan panduan profesional sebelum langkah AI apa pun. Dan jika Anda hanya menerima segelintir pesan per minggu, balasan tersimpan lebih sederhana.
+**Kapan ini tidak berlaku:** Jika Anda menangani data yang diatur seperti rekam kesehatan atau keuangan, atau menjual produk yang informasi salahnya bisa melukai orang, dapatkan panduan profesional sebelum langkah AI apa pun. Dan jika Anda hanya menerima segelintir pesan per minggu, balasan tersimpan lebih sederhana.
 
 ## Privasi, kejujuran, dan aturan
 

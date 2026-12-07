@@ -4,7 +4,7 @@ title: Blokir Bot AI di robots.txt, Tetap di Pencarian AI
 description: Bot AI mana yang melatih dan mana yang mencari, robots.txt siap salin, serta cek Python, karena pustaka standar bisa menjawab beda antar versi.
 order: 201
 category: workflows
-tags: robots.txt|perayap AI|SEO
+tags: robots.txt|crawler AI|SEO
 tagkeys: robots-txt|ai-crawlers|seo
 flow: Tentukan tujuan>Cari nama bot>Tulis robots.txt>Jalankan pengecekan>Baca log server
 glance: Pelatihan=GPTBot, ClaudeBot|Pencarian=OAI-SearchBot, Claude-SearchBot|Bukan=pagar keamanan
@@ -42,12 +42,12 @@ Ganti `/private/` dan alamat sitemap dengan milik Anda. Kalau lebih suka mengisi
 
 ## Apa tugas tiap bot
 
-Tabel ini merangkum dokumentasi masing-masing perusahaan, dibaca pada 5 Desember 2026. Nama dan kebijakan bisa berubah, jadi buka sumbernya sebelum mengubah berkas yang sedang aktif.
+Tabel ini merangkum dokumentasi masing-masing perusahaan, dibaca pada 2026-12-05. Nama dan kebijakan bisa berubah, jadi buka sumbernya sebelum mengubah berkas yang sedang aktif.
 
 | Nama di robots.txt | Perusahaan | Tujuan menurut dokumentasi | Catatan |
 | --- | --- | --- | --- |
 | `GPTBot` | [OpenAI](https://developers.openai.com/api/docs/bots) | Konten yang mungkin dipakai untuk pelatihan | Diatur terpisah dari bot pencarian |
-| `OAI-SearchBot` | OpenAI | Menampilkan halaman di pencarian ChatGPT | Jika menolak, Anda hilang dari jawaban pencarian; tautan navigasi bisa tetap ada |
+| `OAI-SearchBot` | OpenAI | Menampilkan halaman di pencarian ChatGPT | Jika Anda menolak, situs Anda hilang dari jawaban pencarian; tautan navigasi bisa tetap ada |
 | `ChatGPT-User` | OpenAI | Pengambilan atas permintaan pengguna | robots.txt "may not apply" (mungkin tidak berlaku) |
 | `ClaudeBot` | [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) | Konten yang mungkin berkontribusi pada pelatihan | `Crawl-delay` didukung |
 | `Claude-SearchBot` | Anthropic | Meningkatkan hasil pencarian | Memblokirnya bisa mengurangi visibilitas |
@@ -155,9 +155,7 @@ Setelah deploy, buka `https://example.com/robots.txt` (dengan domain Anda) dan p
 
 Lalu baca log server Anda. String user-agent bisa dipalsukan, jadi jika memfilter di firewall, bandingkan dengan daftar IP yang diterbitkan perusahaan (OpenAI dan Perplexity menerbitkannya). Anthropic mencatat bahwa pemblokiran IP mungkin tidak mempertahankan opt-out Anda secara andal.
 
-Bacaan terkait: [memakai AI dengan aman](@guide:safety), [apa itu token](@guide:tokens), [apa itu MCP](@guide:mcp), pengaturan privasi AI, dan [halusinasi AI](@guide:hallucination).
-
-→ [Perlu Agen AI? Pohon Keputusan dari Prompt sampai Agen](@guide:agents)
+Bacaan terkait: [memakai AI dengan aman](@guide:safety), [apa itu token](@guide:tokens), [apa itu MCP](@guide:mcp), [pengaturan privasi AI](@guide:ai-privacy-checklist), dan [halusinasi AI](@guide:hallucination).
 
 ## Pertanyaan yang sering diajukan
 

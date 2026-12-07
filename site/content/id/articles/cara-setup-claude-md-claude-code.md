@@ -125,7 +125,7 @@ Jaga tetap sehat: saat Anda mengoreksi Claude untuk hal yang sama dua kali, tamb
 
 Claude Code bisa bertindak sebagai agen yang membaca file, menjalankan perintah, dan memakai alat yang terhubung. Artikel Anthropic tentang [membangun agen yang efektif](https://www.anthropic.com/research/building-effective-agents) menyarankan instruksi yang jelas dan batas yang wajar, dan itulah yang disediakan file catatan proyek. Untuk memperluas jangkauan alat, baca tentang [Model Context Protocol](https://modelcontextprotocol.io) dan [tutorial server MCP](@guide:mcp-server-tutorial) kami; untuk contoh agen kecil dalam praktik, lihat [contoh agen AI](@guide:ai-agents-examples). Jika repositori Anda sudah punya `AGENTS.md`, dokumentasi menyatakan Claude bisa membacanya ketika tidak ada CLAUDE.md, dan CLAUDE.md bisa mengimpornya agar aturan tidak dobel. Rinciannya tergantung versi, jadi periksa dokumentasi.
 
-**Kapan ini TIDAK berlaku.** Untuk skrip sekali pakai atau folder sementara, file catatan itu berlebihan; cukup sebutkan tugasnya. File catatan tidak pernah menggantikan tes, tinjauan kode, atau izin untuk hal yang berisiko.
+**Kapan ini tidak berlaku:** Untuk skrip sekali pakai atau folder sementara, file catatan itu berlebihan; cukup sebutkan tugasnya. File catatan tidak pernah menggantikan tes, tinjauan kode, atau izin untuk hal yang berisiko.
 
 Ingin referensi cepat saat merapikan file Anda? Unduh [lembar contekan Claude Code](@res:claude-code) gratis dan letakkan perintah serta langkah setup di samping terminal Anda.
 

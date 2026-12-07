@@ -143,7 +143,7 @@ Soal pengungkapan, [Pasal 50 EU AI Act](https://ai-act-service-desk.ec.europa.eu
 
 Model lebih baik menangani ragam susunan kata, tetapi membawa mode kegagalan baru. Panduan Anthropic tentang [mengurangi halusinasi](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) menyarankan secara eksplisit mengizinkan model mengatakan bahwa ia tidak tahu. OWASP menjelaskan [prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/), yaitu input yang mengubah perilaku model dengan cara yang tidak diinginkan, dan menyatakan tidak jelas apakah ada pencegahan yang sepenuhnya ampuh. Mitigasinya mencakup membatasi hak akses model dan mewajibkan persetujuan manusia untuk aksi berisiko tinggi.
 
-Desain yang hati-hati menjaga jawaban yang Anda setujui sebagai satu-satunya sumber, membiarkan model memilih di antaranya alih-alih menulis bebas, dan tidak pernah membiarkannya memberikan refund atau mengubah pesanan. Lihat [membatasi prompt injection](@guide:prompt-injection) untuk lebih lanjut.
+Desain yang hati-hati menjaga jawaban yang Anda setujui sebagai satu-satunya sumber, membiarkan model memilih di antaranya alih-alih menulis bebas, dan tidak pernah membiarkannya mengembalikan dana atau mengubah pesanan. Lihat [membatasi prompt injection](@guide:prompt-injection) untuk lebih lanjut.
 
 ## Lebih dalam
 

@@ -13,7 +13,7 @@ anchors: detektor tulisan AI|seberapa akurat detektor AI|positif palsu detektor 
 sources: OpenAI: AI classifier for indicating AI-written text|https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/;;OpenAI Help: educators and AI-generated content|https://help.openai.com/en/articles/8313351-how-can-educators-respond-to-students-presenting-ai-generated-content-as-their-own;;Weber-Wulff et al.: testing of detection tools|https://arxiv.org/abs/2306.15666;;Liang et al.: GPT detectors and non-native writers|https://arxiv.org/abs/2304.02819;;University of Sydney: responsible AI use for students|https://www.sydney.edu.au/students/exams-assessments/responsible-ai-use.html;;Vanderbilt University: disabling Turnitin's AI detector|https://www.vanderbilt.edu/brightspace/2023/08/16/guidance-on-ai-detection-and-why-were-disabling-turnitins-ai-detector/
 related: ai-essay-rules, hallucination, spot-ai-images, safety
 level: Pemula
-value: Kalkulator base rate yang bisa dijalankan untuk menunjukkan berapa banyak tanda yang mengenai penulis asli pada asumsi tingkat kesalahan tertentu, ditambah checklist peninjauan yang adil.
+value: Kalkulator base rate yang bisa dijalankan untuk menunjukkan berapa banyak tanda yang mengenai penulis asli pada asumsi tingkat kesalahan tertentu, ditambah daftar periksa untuk peninjauan yang adil.
 format: explainer-deep
 opening: number-from-a-source
 date: 2027-03-04
@@ -115,7 +115,7 @@ Jangan memasukkan teks Anda ke detektor demi detektor lalu menulis ulang sampai 
 
 **Chatbot sebagai hakim.** Bertanya kepada ChatGPT apakah ia yang menulis suatu paragraf bukanlah pengujian. OpenAI menyatakan jawaban semacam itu tidak punya dasar yang andal dan bisa saja dikarang.
 
-**Gambar adalah masalah terpisah.** Detektor teks tidak mengatakan apa pun tentang foto atau gambar. Lihat [cara mengetahui apakah gambar dibuat AI](@guide:spot-ai-images). Untuk kebiasaan sehari-hari, baca [memakai AI dengan aman](@guide:safety), dan untuk bantuan belajar, [tools AI untuk pelajar](@guide:ai-tools-for-students).
+**Gambar adalah masalah terpisah.** Detektor teks tidak mengatakan apa pun tentang foto atau gambar. Lihat [cara mengetahui apakah gambar dibuat AI](@guide:spot-ai-images). Untuk kebiasaan sehari-hari, baca [memakai AI dengan aman](@guide:safety), dan untuk bantuan belajar, [alat AI untuk pelajar](@guide:ai-tools-for-students).
 
 ## Pertanyaan yang sering diajukan
 

@@ -43,7 +43,7 @@ Model hanya bisa mengisi kekosongan dengan pilihan yang paling rata-rata. Bersia
 | "ke klien saya" | Hubungan, senioritas, nama depan atau nama keluarga | Pembukaan kaku untuk orang yang Anda kenal baik |
 | "proyeknya terlambat" | Mengapa, berapa lama, apa selanjutnya | Alasan karangan, tanggal karangan |
 | "Buat profesional" | Hangat atau dingin, minta maaf atau tegas | Basa-basi korporat generik |
-| (tidak ada) | Aturan tentang apa yang TIDAK boleh ditambahkan | Janji, diskon, pengakuan salah |
+| (tidak ada) | Aturan tentang apa yang tidak boleh ditambahkan | Janji, diskon, pengakuan salah |
 
 Setiap baris terkait satu dari lima bagian pengarahan yang baik: siapa penulis dan pembaca, tujuan, fakta dan hanya fakta, nada dan panjang, serta aturan. Itulah seluruh sistemnya. Sisa halaman ini adalah penulisan ulang beranotasi.
 
@@ -126,11 +126,11 @@ Simpan juga catatan gaya yang bisa dipakai ulang, dan tempel di awal tiap chat: 
 
 **Jebakan lain.** Salah reply-all dan salah penerima tidak bisa diperbaiki dengan redaksi yang lebih baik, jadi cek To dan Cc paling akhir. Untuk bahasa kedua, minta terjemahan balik ke bahasa Anda untuk mengecek maknanya. Fakta yang tidak mungkin diketahui model, seperti kontrak atau status proyek Anda, adalah tempat ia mengarang; lihat [halusinasi AI](@guide:hallucination).
 
-**Kapan ini TIDAK berlaku.** Balasan rutin yang sangat pendek ("Terima kasih, sudah diterima") tidak butuh sistem. Tim dengan aturan komunikasi ketat, seperti keuangan atau layanan kesehatan yang teregulasi, sebaiknya hanya memakai templat dan alat yang disetujui.
+**Kapan ini tidak berlaku:** Balasan rutin yang sangat pendek ("Terima kasih, sudah diterima") tidak butuh sistem. Tim dengan aturan komunikasi ketat, seperti keuangan atau layanan kesehatan yang teregulasi, sebaiknya hanya memakai templat dan alat yang disetujui.
 
 ## Bawa templatnya
 
-[Contekan templat prompt](@res:prompts) gratis kami berisi struktur siap pakai yang bisa disesuaikan untuk email, ringkasan, dan balasan. Jika Anda sedang menyiapkan perlengkapan cari kerja, padukan dengan panduan [membuat CV dengan AI](@guide:ai-resume-builder), dan telusuri tools AI gratis terbaik untuk memilih asisten.
+[Lembar contekan templat prompt](@res:prompts) gratis kami berisi struktur siap pakai yang bisa disesuaikan untuk email, ringkasan, dan balasan. Jika Anda sedang menyiapkan perlengkapan cari kerja, padukan dengan panduan [membuat CV dengan AI](@guide:ai-resume-builder), dan telusuri [alat AI gratis terbaik](@guide:best-free-ai-tools) untuk memilih asisten.
 
 ## Poin penting
 

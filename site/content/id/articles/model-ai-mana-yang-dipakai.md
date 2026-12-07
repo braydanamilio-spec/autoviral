@@ -21,7 +21,7 @@ opening: definition-contrast
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Memilih model bukan memilih merek. Merek adalah logo dan langganan. Model adalah kombinasi spesifik antara kualitas, kecepatan, harga, seberapa banyak teks yang bisa dipertimbangkan, tool apa yang bisa dipakai, dan kebijakan data mana yang berlaku, dan semua itu berbeda antartier bahkan dalam satu perusahaan. Bertanya "model mana yang terbaik?" mencampur keduanya, dan tidak ada papan peringkat yang bisa menjawabnya untuk tugas hari Selasa Anda.
+Memilih model bukan memilih merek. Merek adalah logo dan langganan. Model adalah kombinasi spesifik antara kualitas, kecepatan, harga, seberapa banyak teks yang bisa dipertimbangkan, alat apa yang bisa dipakai, dan kebijakan data mana yang berlaku, dan semua itu berbeda antartier bahkan dalam satu perusahaan. Bertanya "model mana yang terbaik?" mencampur keduanya, dan tidak ada papan peringkat yang bisa menjawabnya untuk tugas hari Selasa Anda.
 
 Karena itu panduan ini berangkat dari situasi Anda. Jawab pertanyaan di bawah secara berurutan, ikuti cabangnya, dan Anda berakhir pada sebuah tier dan uji kecil, bukan nama produk. Nama berubah tiap beberapa minggu, jadi untuk jajaran terkini buka halaman vendor sendiri: [ikhtisar model Anthropic](https://platform.claude.com/docs/en/models/overview), [halaman model OpenAI](https://developers.openai.com/api/docs/models), dan [halaman model Gemini Google](https://aistudio.google.com/docs/models). Benchmark publik berguna untuk menyusun daftar pendek, tetapi menguji hal tertentu dalam kondisi tertentu dan jarang mencerminkan dokumen, nada, atau toleransi risiko Anda.
 
@@ -32,7 +32,7 @@ Baca dari atas ke bawah. Berhenti di cabang pertama yang terpenuhi.
 ```
 Q1  Apakah masukan berisi data pribadi atau rahasia?
  |- YA    -> Cek DULU jenis akun dan ketentuan data. Tidak bisa diterima? Berhenti,
- |           atau buang datanya. Bisa diterima? Lanjut ke Q2 hanya dengan tool yang disetujui.
+ |           atau buang datanya. Bisa diterima? Lanjut ke Q2 hanya dengan alat yang disetujui.
  '- TIDAK -> Q2
 
 Q2  Apakah jawaban salah merugikan Anda lebih dari sekitar satu jam pembenahan?
@@ -48,7 +48,7 @@ Q4  Apakah dijalankan ratusan atau ribuan kali (klasifikasi, tag, ekstraksi)?
  '- TIDAK -> Q5
 
 Q5  Apakah Anda butuh pencarian web, file, gambar, spreadsheet, atau eksekusi kode?
- |- YA    -> Pilih aplikasi/paket yang menyediakan tool itu, lalu tier seimbangnya (Daun B)
+ |- YA    -> Pilih aplikasi/paket yang menyediakan alat itu, lalu tier seimbangnya (Daun B)
  '- TIDAK -> Daun B (seimbang), turun ke A jika lebih dari yang Anda butuhkan
 ```
 
@@ -56,7 +56,7 @@ Q5  Apakah Anda butuh pencarian web, file, gambar, spreadsheet, atau eksekusi ko
 
 ### Q1: Sensitivitas lebih dulu
 
-Menguji kualitas percuma jika jenis akun atau ketentuan data sudah menggugurkan alatnya, jadi tuntaskan ini sebelum yang lain. [Checklist privasi](@guide:ai-privacy-checklist) dan [panduan keamanan](@guide:safety) kami membahas apa yang perlu dilihat. Jika ketentuannya tidak bisa Anda pastikan, buang detail sensitif atau pakai alat lain yang disetujui.
+Menguji kualitas percuma jika jenis akun atau ketentuan data sudah menggugurkan alatnya, jadi tuntaskan ini sebelum yang lain. [Daftar periksa privasi](@guide:ai-privacy-checklist) dan [panduan keamanan](@guide:safety) kami membahas apa yang perlu dilihat. Jika ketentuannya tidak bisa Anda pastikan, buang detail sensitif atau pakai alat lain yang disetujui.
 
 ### Q2: Biaya kesalahan yang diharapkan
 
@@ -64,15 +64,15 @@ Aturan sederhana: jika jawaban salah memakan satu jam pembenahan bahkan hanya pa
 
 ### Q3: Panjang
 
-Berapa banyak teks yang harus dipegang model sekaligus? Baca tentang [context window](@guide:context) dan [token](@guide:tokens), karena masukan panjang lebih mahal dan bisa membebani model. Untuk laporan panjang, berikan teks lengkap dan verifikasi poin kunci ke dokumen asli.
+Berapa banyak teks yang harus dipegang model sekaligus? Baca tentang [jendela konteks](@guide:context) dan [token](@guide:tokens), karena masukan panjang lebih mahal dan bisa membebani model. Untuk laporan panjang, berikan teks lengkap dan verifikasi poin kunci ke dokumen asli.
 
 ### Q4: Volume
 
 Satu pertanyaan per hari atau sepuluh ribu permintaan per bulan? Pada volume tinggi, biaya dan caching yang dominan; lihat [penjelasan prompt caching](@guide:caching).
 
-### Q5: Tool dan sisanya
+### Q5: Alat dan sisanya
 
-Tidak semua model atau aplikasi menyediakan semua tool. Kecepatan dan anggaran (gratis, langganan, atau bayar sesuai pemakaian, jadi cek halaman harga terbaru) menjadi penentu bila pilihannya seimbang. Sebagian aplikasi memilih model untuk Anda secara otomatis; dalam hal itu label tier di bawah tetap menggambarkan polanya.
+Tidak semua model atau aplikasi menyediakan semua alat. Kecepatan dan anggaran (gratis, langganan, atau bayar sesuai pemakaian, jadi cek halaman harga terbaru) menjadi penentu bila pilihannya seimbang. Sebagian aplikasi memilih model untuk Anda secara otomatis; dalam hal itu label tier di bawah tetap menggambarkan polanya.
 
 ## Daunnya: apa yang Anda pilih dan apa konsekuensinya
 
@@ -86,7 +86,7 @@ Sebagian besar penyedia menawarkan kira-kira tiga tier. Labelnya beda, tetapi pe
 
 Aturan praktisnya: **mulai di tengah, turun jika lebih dari yang Anda butuhkan, dan naik hanya jika hasilnya kurang pada uji Anda.** Naik tier harus merupakan respons terhadap bukti, bukan terhadap hype.
 
-Tempat tugas umum biasanya mendarat: menulis ulang paragraf dengan nada lebih ramah itu A atau B. Meringkas laporan panjang itu B atau C dengan verifikasi. Men-debug skrip itu B atau C, idealnya dengan eksekusi kode atau integrasi editor (untuk perbandingan koding, lihat [ChatGPT vs Claude untuk koding](@guide:chatgpt-vs-claude-coding)). Pertanyaan sehari-hari dan belajar cukup dengan asisten gratis, dan [panduan Gemini untuk pemula](@guide:gemini-beginner-guide) kami menunjukkan satu cara menjelajahi akun gratis. Mengklasifikasikan ratusan pesan dukungan itu A dengan daftar label jelas. Untuk perbandingan berdampingan asisten besar, baca [perbandingan ChatGPT vs Claude vs Gemini](@guide:compare), dan untuk kotak alat yang lebih luas lihat tools AI gratis terbaik.
+Tugas umum biasanya jatuh begini: menulis ulang paragraf dengan nada lebih ramah itu A atau B. Meringkas laporan panjang itu B atau C dengan verifikasi. Men-debug skrip itu B atau C, idealnya dengan eksekusi kode atau integrasi editor (untuk perbandingan koding, lihat [ChatGPT vs Claude untuk koding](@guide:chatgpt-vs-claude-coding)). Pertanyaan sehari-hari dan belajar cukup dengan asisten gratis, dan [panduan Gemini untuk pemula](@guide:gemini-beginner-guide) kami menunjukkan satu cara menjelajahi akun gratis. Mengklasifikasikan ratusan pesan dukungan itu A dengan daftar label jelas. Untuk perbandingan berdampingan asisten besar, baca [perbandingan ChatGPT vs Claude vs Gemini](@guide:compare), dan untuk kotak alat yang lebih luas lihat alat AI gratis terbaik.
 
 ## Uji sebelum berkomitmen
 
@@ -133,7 +133,7 @@ Pakai prompt yang sama untuk setiap baris. Satu kegagalan pada aturan wajib lolo
 - **Mengabaikan pensiun model:** vendor memensiunkan versi lama sesuai jadwal yang dipublikasikan (lihat [halaman deprecation Anthropic](https://platform.claude.com/docs/en/about-claude/model-deprecations)), jadi kunci versi di otomasi dan jadwalkan pengecekan di kalender.
 - **Kebijakan data paling akhir:** itu sebabnya Q1 ada di puncak pohon.
 
-### Kapan ini TIDAK berlaku
+### Kapan ini tidak berlaku
 
 Jika aplikasi asisten memilihkan model, atau perusahaan Anda mewajibkan satu model, Anda tidak bisa memilih tier, dan bagian yang berguna adalah ujinya: pelajari apa kelemahannya dan kompensasikan lewat prompt. Harga dalam artikel ini sengaja bukan angka asli, jadi selalu cek halaman vendor.
 
@@ -144,7 +144,7 @@ Mau struktur untuk uji Anda sendiri? Pakai [sumber daya perbandingan](@res:free-
 ## Poin penting
 
 - Mulai dari tugas dan batasan, bukan dari papan peringkat atau merek.
-- Tuntaskan sensitivitas data dulu, lalu biaya kesalahan, panjang, volume, dan tool.
+- Tuntaskan sensitivitas data dulu, lalu biaya kesalahan, panjang, volume, dan alat.
 - Berpikirlah dalam tier (cepat, seimbang, paling mampu) dan naik hanya saat uji Anda menuntutnya.
 - Uji dua atau tiga opsi pada tiga sampai lima contoh nyata sebelum memutuskan.
 - Tetapkan tanggal tinjauan, dan abaikan hype rilis di antaranya.
@@ -152,7 +152,7 @@ Mau struktur untuk uji Anda sendiri? Pakai [sumber daya perbandingan](@res:free-
 ## Pertanyaan yang sering diajukan
 
 ### Model AI mana yang terbaik secara keseluruhan?
-Tidak ada satu model terbaik untuk semua tugas. Kualitas, kecepatan, biaya, dan dukungan tool bervariasi, jadi pilihan terbaik bergantung pada pekerjaan Anda, batasan Anda, dan uji cepat dengan contoh Anda sendiri.
+Tidak ada satu model terbaik untuk semua tugas. Kualitas, kecepatan, biaya, dan dukungan alat bervariasi, jadi pilihan terbaik bergantung pada pekerjaan Anda, batasan Anda, dan uji cepat dengan contoh Anda sendiri.
 
 ### Apakah saya selalu butuh model terbaru?
 Biasanya tidak. Model terbaru atau paling mampu bisa lebih lambat dan mahal, dan model lebih kecil mungkin menangani tugas sederhana dengan sangat baik. Naik kelas saat uji Anda menunjukkan selisih nyata.

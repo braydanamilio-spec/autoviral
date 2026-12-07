@@ -47,7 +47,7 @@ Jawab secara berurutan dan berhenti pada kecocokan pertama.
 
 ### Suara sistem operasi
 
-Ini cara tercepat untuk mendengarkan. Pemakaian ulang adalah tempat orang sering tersandung. Lisensi macOS Tahoe dari Apple contoh yang jelas. Bagian tentang suara mengizinkan suara sistem dipakai untuk konten Anda sendiri bagi "personal, non-commercial use" (penggunaan pribadi, nonkomersial). Di sana juga dinyatakan bahwa penggunaan lain tidak diizinkan, dan disebutkan perekaman, publikasi, serta redistribusi dalam konteks laba, nirlaba, berbagi publik, atau komersial.
+Ini cara tercepat untuk mendengarkan. Pemakaian ulang adalah tempat orang sering tersandung. Lisensi macOS Tahoe dari Apple adalah contoh yang jelas. Bagian tentang suara mengizinkan suara sistem dipakai untuk konten Anda sendiri bagi "personal, non-commercial use" (penggunaan pribadi, nonkomersial). Di sana juga dinyatakan bahwa penggunaan lain tidak diizinkan, dan disebutkan perekaman, publikasi, serta redistribusi dalam konteks laba, nirlaba, berbagi publik, atau komersial.
 
 Jadi rekaman layar suara Mac yang membacakan deskripsi produk Anda bukan sesuatu yang bisa dipublikasikan atas dasar tersebut. Sistem lain punya perjanjiannya sendiri. Baca perjanjian untuk perangkat Anda, jangan sekadar membawa aturan Apple ke sana.
 
@@ -116,7 +116,7 @@ Jika ketentuan berubah di kemudian hari, setidaknya Anda tahu apa yang Anda jadi
 
 Uji satu paragraf yang sulit sebelum mengonversi semuanya. Sertakan sebuah nama, angka, tanggal, singkatan, dan kata asing. Di situlah Anda perlu menyimak dengan saksama.
 
-Ketika sesuatu dibaca salah, ubah teks masukannya daripada bergulat dengan pengaturan. Tulis "sebagai contoh" menggantikan singkatan. Eja sebuah simbol. Pecah kalimat panjang menjadi dua. Tambahkan titik di tempat Anda ingin jeda. Simpan naskah asli secara terpisah supaya trik ejaan Anda tidak berakhir di takarir atau di halaman.
+Ketika sesuatu dibaca salah, ubah teks masukannya daripada bergulat dengan pengaturan. Tulis "sebagai contoh" menggantikan singkatan. Eja sebuah simbol. Pecah kalimat panjang menjadi dua. Tambahkan titik di tempat Anda ingin jeda. Simpan naskah asli secara terpisah supaya trik ejaan Anda tidak berakhir di subtitle atau di halaman.
 
 Dengarkan seluruh file sekali dari awal sampai akhir. Baris yang terlewat atau nama merek yang salah ucap mudah lolos jika Anda hanya memeriksa bagian pembuka. Jika levelnya jauh lebih pelan atau keras daripada klip Anda yang lain, ikuti [panduan normalisasi loudness](@guide:audio-loudness).
 

@@ -46,7 +46,7 @@ Mengapa kegagalan ini terjadi dibahas dalam panduan kami tentang [halusinasi AI]
 
 **Cara memastikan:** cari judul persis dalam tanda kutip di indeks ilmiah atau katalog perpustakaan. Telusuri DOI dengan perintah di atas atau di [pencarian Crossref](https://search.crossref.org/). Lalu cek bahwa penulis, tahun, jurnal, dan halaman cocok. Respons 404 dari API berarti Crossref tidak menyimpan DOI itu. Bisa jadi salah ketik, DOI karangan, atau milik lembaga lain, jadi cari berdasarkan judul berikutnya. DOI yang tidak ada adalah isyarat untuk menelusuri lebih jauh, bukan bukti pengarangan.
 
-**Perbaikan:** jika referensi tidak ditemukan dalam dua atau tiga pencarian, anggap tidak andal dan hapus. Jangan pernah mengutip yang belum Anda buka; kutip sumber aslinya, bukan deskripsi AI tentangnya. Studi Walters dan Wilder di [Scientific Reports](https://www.nature.com/articles/s41598-023-41032-5) meneliti sitasi bibliografi yang dibuat ChatGPT dan menemukan pengarangan serta kesalahan; baca makalahnya untuk angka persis dan model yang diuji. Alat terus membaik, tetapi kebiasaan ini tetap berlaku. [Checklist cek fakta AI](@res:hallucination) gratis kami mengubah pengecekan menjadi rutinitas yang bisa dicetak.
+**Perbaikan:** jika referensi tidak ditemukan dalam dua atau tiga pencarian, anggap tidak andal dan hapus. Jangan pernah mengutip yang belum Anda buka; kutip sumber aslinya, bukan deskripsi AI tentangnya. Studi Walters dan Wilder di [Scientific Reports](https://www.nature.com/articles/s41598-023-41032-5) meneliti sitasi bibliografi yang dibuat ChatGPT dan menemukan pengarangan serta kesalahan; baca makalahnya untuk angka persis dan model yang diuji. Alat terus membaik, tetapi kebiasaan ini tetap berlaku. [Daftar periksa cek fakta AI](@res:hallucination) gratis kami mengubah pengecekan menjadi rutinitas yang bisa dicetak.
 
 ## Gejala 2: ringkasan yang terdengar benar tetapi terasa tipis atau meleset
 
@@ -57,7 +57,7 @@ Mengapa kegagalan ini terjadi dibahas dalam panduan kami tentang [halusinasi AI]
 2. Hanya abstrak yang dipakai, sehingga ringkasan mengulang abstrak.
 3. Tidak ada instruksi untuk menandai celah, sehingga informasi yang hilang diisi dengan mulus.
 
-**Cara memastikan:** pilih tiga klaim dari ringkasan dan coba cari di PDF. Jika tidak cepat ketemu, ringkasan itu tidak berjangkar.
+**Cara memastikan:** pilih tiga klaim dari ringkasan dan coba cari di PDF. Jika tidak cepat ditemukan, ringkasan itu tidak berjangkar.
 
 **Perbaikan: baca dalam tiga lapis, masing-masing dengan pengecekan bawaan.**
 
@@ -104,7 +104,7 @@ Mengapa kegagalan ini terjadi dibahas dalam panduan kami tentang [halusinasi AI]
 
 **Cara memastikan:** buka makalah dan temukan kalimat yang mendukung klaim Anda. Cek halaman penerbit untuk pemberitahuan koreksi atau penarikan serta status tinjauan sejawat.
 
-**Perbaikan:** tulis catatan dengan kata-kata sendiri dari makalahnya, dan lampirkan kutipan serta halaman pada tiap klaim. Jika buktinya tidak ada, ubah klaimnya, bukan sitasinya. Panduan kami tentang [notulen rapat dengan AI](@guide:ai-meeting-notes) dan [tools AI untuk pelajar](@guide:ai-tools-for-students) memakai rutinitas "verifikasi keluaran" yang serupa.
+**Perbaikan:** tulis catatan dengan kata-kata sendiri dari makalahnya, dan lampirkan kutipan serta halaman pada tiap klaim. Jika buktinya tidak ada, ubah klaimnya, bukan sitasinya. Panduan kami tentang [notulen rapat dengan AI](@guide:ai-meeting-notes) dan [alat AI untuk pelajar](@guide:ai-tools-for-students) memakai rutinitas "verifikasi keluaran" yang serupa.
 
 ## Lebih dalam: prompt ekstraksi, pilihan alat, dan integritas
 
@@ -123,17 +123,17 @@ Untuk tiap sel, tambahkan bagian atau halaman dan kutipan kata demi kata yang si
 | Menggali klaim dari makalah yang Anda pegang | Alat berbasis sumber atau teks tempelan | Buktinya ada di depan model |
 | Mencari makalah terkait | Mesin pencari ilmiah atau basis data perpustakaan | Chatbot bisa mengarang judul |
 | Mengecek referensi | Crossref atau halaman penerbit | Independen dari chatbot |
-| Menilai mutu studi | Anda sendiri, dengan checklist metode | Butuh pertimbangan bidang ilmu |
+| Menilai mutu studi | Anda sendiri, dengan daftar periksa metode | Butuh pertimbangan bidang ilmu |
 
 Memberi model peran, format, dan aturan seperti "katakan 'not stated' jika makalah tidak menyebutkannya" adalah praktik baku; lihat [praktik terbaik prompting dari Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 
 **Integritas dan privasi.** Universitas dan jurnal punya kebijakan pemakaian AI, dan isinya berbeda-beda. Baca kebijakan lembaga Anda, ungkapkan bantuan AI jika diwajibkan, dan jangan menyajikan teks buatan AI sebagai analisis Anda sendiri. Jika makalah sedang dalam tinjauan sejawat, dilindungi perjanjian kerahasiaan, atau berisi data pribadi, cek apakah boleh diunggah ke alat pihak ketiga. Jika ragu, tanyakan.
 
-**Kapan saran ini TIDAK berlaku.** Jika Anda membaca makalah pendek yang sudah akrab, rutinitas penuh ini berlebihan: baca sendiri saja. Tinjauan sistematis serta riset klinis atau hukum punya metode dan aturan pelaporan formal yang tidak bisa digantikan ringkasan AI.
+**Kapan ini tidak berlaku:** Jika Anda membaca makalah pendek yang sudah akrab, rutinitas penuh ini berlebihan: baca sendiri saja. Tinjauan sistematis serta riset klinis atau hukum punya metode dan aturan pelaporan formal yang tidak bisa digantikan ringkasan AI.
 
 ## Jadikan kebiasaan
 
-Anda tidak perlu alat baru tiap bulan; Anda perlu rutinitas yang mencegah kelima gejala. Pakai templat catatan dengan kolom pertanyaan, metode, hasil, keterbatasan, kutipan dan halaman, serta "terverifikasi: ya atau tidak", lalu isi dari lapis 1 sampai 3. Baca sendiri abstrak dan kesimpulan sebelum melibatkan AI, verifikasi tiga kutipan dan angka terpenting di PDF, dan cek setiap referensi sebelum masuk ke draf. [Checklist cek fakta AI](@res:hallucination) kami cocok disimpan di samping catatan Anda. Jika masih memilih alat, daftar tools AI gratis terbaik kami bisa menjadi titik awal.
+Anda tidak perlu alat baru tiap bulan; Anda perlu rutinitas yang mencegah kelima gejala. Pakai templat catatan dengan kolom pertanyaan, metode, hasil, keterbatasan, kutipan dan halaman, serta "terverifikasi: ya atau tidak", lalu isi dari lapis 1 sampai 3. Baca sendiri abstrak dan kesimpulan sebelum melibatkan AI, verifikasi tiga kutipan dan angka terpenting di PDF, dan cek setiap referensi sebelum masuk ke draf. [Daftar periksa cek fakta AI](@res:hallucination) kami cocok disimpan di samping catatan Anda. Jika masih memilih alat, daftar [alat AI gratis terbaik](@guide:best-free-ai-tools) kami bisa menjadi titik awal.
 
 ## Poin penting
 

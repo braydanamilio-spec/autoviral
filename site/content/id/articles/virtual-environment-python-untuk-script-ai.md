@@ -22,18 +22,18 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Kesalahan umum adalah menjalankan `pip install` untuk skrip AI langsung ke Python yang sudah dipakai komputermu. Solusinya: **beri setiap proyek virtual environment sendiri**. Di folder proyek, buat dengan `python3 -m venv .venv`, aktifkan dengan `source .venv/bin/activate` (Windows: `.venv\Scripts\activate`), lalu instal dengan `python -m pip install`. Jika ada yang rusak, hapus `.venv` dan bangun lagi.
+Kesalahan umum adalah menjalankan `pip install` untuk skrip AI langsung ke Python yang sudah dipakai komputer Anda. Solusinya: **beri setiap proyek virtual environment sendiri**. Di folder proyek, buat dengan `python3 -m venv .venv`, aktifkan dengan `source .venv/bin/activate` (Windows: `.venv\Scripts\activate`), lalu instal dengan `python -m pip install`. Jika ada yang rusak, hapus `.venv` dan bangun lagi.
 
 Virtual environment adalah folder dengan tempat sendiri untuk paket yang terpasang. [Dokumentasi venv Python](https://docs.python.org/3/library/venv.html) menyatakan secara bawaan ia terisolasi dari paket instalasi dasar. Jadi satu proyek bisa memakai versi library yang dibutuhkannya tanpa mengubah apa yang dilihat proyek lain.
 
-Ini bukan sandbox keamanan. Skrip di dalamnya tetap bisa membaca filemu dan memakai jaringanmu dengan izinmu. [Review kode buatan AI](@guide:review-ai-code) sebelum menjalankannya.
+Ini bukan sandbox keamanan. Skrip di dalamnya tetap bisa membaca file Anda dan memakai jaringan Anda dengan izin Anda. [Tinjau kode buatan AI](@guide:review-ai-code) sebelum menjalankannya.
 
-## Tentukan apa yang kamu butuhkan
+## Tentukan apa yang Anda butuhkan
 
 Telusuri pertanyaan dari atas dan berhenti pada "ya" pertama.
 
 ```text
-1. Apakah kamu memasang aplikasi command line yang ingin dipakai di mana saja (bukan library)?
+1. Apakah Anda memasang aplikasi command line yang ingin dipakai di mana saja (bukan library)?
    ya -> pertimbangkan pipx
 2. Apakah pip menolak dengan pesan "externally managed"?
    ya -> buat venv, jangan dipaksa
@@ -45,14 +45,14 @@ Telusuri pertanyaan dari atas dan berhenti pada "ya" pertama.
    ya -> venv bersifat opsional
 ```
 
-| Situasimu | Pilihan | Alasan |
+| Situasi Anda | Pilihan | Alasan |
 | --- | --- | --- |
 | Skrip yang memanggil layanan AI lewat library | venv di dalam proyek | Versinya tetap bersama proyek |
 | Dua proyek butuh versi berbeda dari satu library | Dua venv | Satu environment menampung satu versi |
-| Tool jadi seperti formatter | pipx | Ia membuat satu environment per aplikasi |
+| Alat jadi seperti formatter | pipx | Ia membuat satu environment per aplikasi |
 | Skrip pendek dengan pustaka standar | Tidak perlu, atau venv | Tidak ada yang perlu diinstal |
 
-[pipx](https://pipx.pypa.io/stable/) ditujukan untuk aplikasi yang kamu jalankan sebagai perintah. Ia bukan pengganti environment proyek tempat kodemu sendiri mengimpor library.
+[pipx](https://pipx.pypa.io/stable/) ditujukan untuk aplikasi yang Anda jalankan sebagai perintah. Ia bukan pengganti environment proyek tempat kode Anda sendiri mengimpor library.
 
 ## Buat dan aktifkan environment
 
@@ -76,29 +76,29 @@ python -m pip install requests
 
 Di Command Prompt lama, jalankan `.venv\Scripts\activate.bat`. Dengan shell fish, pakai `source .venv/bin/activate.fish`. `requests` hanya contoh paket, dan menginstalnya butuh koneksi jaringan.
 
-Jika PowerShell menolak menjalankan skrip aktivasi, dokumentasi Python mencatat kamu mungkin perlu mengizinkannya untuk penggunamu:
+Jika PowerShell menolak menjalankan skrip aktivasi, dokumentasi Python mencatat Anda mungkin perlu mengizinkannya untuk pengguna Anda:
 
 ```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
 
-Itu mengubah pengaturan keamanan Windows untuk akunmu. Di komputer kantor, tanyakan dulu kepada pengelolanya, atau lewati aktivasi seperti dijelaskan di bawah.
+Itu mengubah pengaturan keamanan Windows untuk akun Anda. Di komputer kantor, tanyakan dulu kepada pengelolanya, atau lewati aktivasi seperti dijelaskan di bawah.
 
-Setelah selesai, ketik `deactivate`. Lain kali kamu cukup mengaktifkan lagi; tidak perlu membuat atau menginstal ulang.
+Setelah selesai, ketik `deactivate`. Lain kali Anda cukup mengaktifkan lagi; tidak perlu membuat atau menginstal ulang.
 
-Menulis `python -m pip` alih-alih `pip` saja adalah kebiasaan yang berguna. Paket dipasang ke interpreter mana pun yang menjadi `python`, jadi cukup satu hal itu yang perlu kamu periksa.
+Menulis `python -m pip` alih-alih `pip` saja adalah kebiasaan yang berguna. Paket dipasang ke interpreter mana pun yang menjadi `python`, jadi cukup satu hal itu yang perlu Anda periksa.
 
 ## Lewati aktivasi jika mengganggu
 
-Aktivasi hanyalah kemudahan untuk terminalmu. Dokumentasi mengatakan kamu bisa memanggil interpreter environment lewat path lengkapnya:
+Aktivasi hanyalah kemudahan untuk terminal Anda. Dokumentasi mengatakan Anda bisa memanggil interpreter environment lewat path lengkapnya:
 
 ```bash
 .venv/bin/python my_script.py
 ```
 
-Di Windows path-nya `.venv\Scripts\python.exe`. Ini berguna untuk tugas terjadwal dan task editor, tempat tidak ada yang mengetik `activate`. Di editor, pilih interpreter di dalam `.venv` agar tombol Run memakai yang sama dengan terminalmu.
+Di Windows path-nya `.venv\Scripts\python.exe`. Ini berguna untuk tugas terjadwal dan tugas di editor, tempat tidak ada yang mengetik `activate`. Di editor, pilih interpreter di dalam `.venv` agar tombol Run memakai yang sama dengan terminal Anda.
 
-## Periksa Python mana yang sebenarnya kamu pakai
+## Periksa Python mana yang sebenarnya Anda pakai
 
 Kebanyakan kebingungan "module not found" terjadi karena satu interpreter menginstal dan interpreter lain menjalankan. Tes yang terdokumentasi: di dalam virtual environment, `sys.prefix` berbeda dari `sys.base_prefix`.
 
@@ -149,11 +149,11 @@ sees system packages: false
 temporary environment removed: True
 ```
 
-Baris pertama berbunyi `True` jika kamu menjalankannya di dalam environment. Baris ketiga menunjukkan paket tingkat sistem disembunyikan dari environment baru.
+Baris pertama berbunyi `True` jika Anda menjalankannya di dalam environment. Baris ketiga menunjukkan paket tingkat sistem disembunyikan dari environment baru.
 
-## Simpan dan bangun ulang dependensimu
+## Simpan dan bangun ulang dependensi Anda
 
-Environment bisa dibuang. Dokumentasi mengatakan jangan memindahkan atau menyalinnya, dan jangan memasukkannya ke Git. Yang kamu simpan adalah daftar paket.
+Environment bisa dibuang. Dokumentasi mengatakan jangan memindahkan atau menyalinnya, dan jangan memasukkannya ke Git. Yang Anda simpan adalah daftar paket.
 
 ```bash
 python -m pip freeze > requirements.txt
@@ -163,15 +163,15 @@ python -m pip install -r requirements.txt
 
 [Referensi pip freeze](https://pip.pypa.io/en/stable/cli/pip_freeze/) mengatakan keluarannya mendaftar paket terpasang dalam format requirements. Disebutkan juga bahwa ini bukan lockfile atau hasil dependency solver. Daftar yang dibuat di satu sistem mungkin perlu diubah di sistem lain.
 
-Mulai Python 3.13, `venv` menulis `.gitignore` di dalam environment untuk Git. Pada versi lebih lama, tambahkan `.venv/` ke file ignore proyekmu. Lihat [Git untuk coding AI](@guide:git-for-ai-coding) untuk checkpoint.
+Mulai Python 3.13, `venv` menulis `.gitignore` di dalam environment untuk Git. Pada versi lebih lama, tambahkan `.venv/` ke file ignore proyek Anda. Lihat [Git untuk coding AI](@guide:git-for-ai-coding) untuk checkpoint.
 
 Skrip AI sering membutuhkan API key. Jangan tulis di dalam kode atau `requirements.txt`, dan jangan simpan di dalam `.venv`. Ikuti [cara menyimpan API key dengan aman](@guide:api-key-safety).
 
 ## Saat pip bilang sistemnya externally managed
 
-Sebagian sistem operasi menandai Python-nya sehingga pip tidak akan menginstal ke dalamnya di luar virtual environment. [Spesifikasi packaging](https://packaging.python.org/en/latest/specifications/externally-managed-environments/) menjelaskan bahwa tool lain, biasanya manajer paket sistem, yang memiliki paket-paket itu.
+Sebagian sistem operasi menandai Python-nya sehingga pip tidak akan menginstal ke dalamnya di luar virtual environment. [Spesifikasi packaging](https://packaging.python.org/en/latest/specifications/externally-managed-environments/) menjelaskan bahwa alat lain, biasanya manajer paket sistem, yang memiliki paket-paket itu.
 
-Jangan buru-buru memakai `--break-system-packages`. Spesifikasi memperlakukan penimpaan itu sebagai berisiko dan memperingatkan bahwa mencampur tools bisa merusak sistem operasi dalam kasus terburuk. Buat venv saja. Untuk aplikasi command line, pakai pipx.
+Jangan buru-buru memakai `--break-system-packages`. Spesifikasi memperlakukan penimpaan itu sebagai berisiko dan memperingatkan bahwa mencampur alat bisa merusak sistem operasi dalam kasus terburuk. Buat venv saja. Untuk aplikasi command line, pakai pipx.
 
 Hindari juga `sudo pip install` untuk melewati error izin. Perintah itu menaruh file di tempat yang diharapkan sistem berada di bawah kendalinya.
 
@@ -181,37 +181,37 @@ Hindari juga `sudo pip install` untuk melewati error izin. Perintah itu menaruh 
 | --- | --- | --- |
 | `ModuleNotFoundError` setelah menginstal | Terpasang di interpreter lain | Jalankan pemeriksa, lalu instal ulang dengan `python -m pip` |
 | Environment rusak setelah folder diganti nama | Environment tidak bisa dipindah | Hapus `.venv`, buat ulang, instal ulang dari daftar |
-| Berhenti berfungsi setelah Python diupgrade | Ia menunjuk Python dasar lama | Buat ulang |
+| Berhenti berfungsi setelah Python diperbarui | Ia menunjuk Python dasar lama | Buat ulang |
 | `python` tidak ditemukan di macOS atau Linux | Perintahnya `python3` | Buat dengan `python3`; setelah aktivasi `python` berfungsi |
-| Instalasi gagal saat membangun paket | Versi Python atau build tools | Baca baris error pertama dan persyaratan paket |
+| Instalasi gagal saat membangun paket | Versi Python atau alat build | Baca baris error pertama dan persyaratan paket |
 
-Saat meminta bantuan tool AI, berikan error persisnya dan keluaran `python --version`. Hapus dulu key dan path pribadi.
+Saat meminta bantuan alat AI, berikan error persisnya dan keluaran `python --version`. Hapus dulu key dan path pribadi.
 
 ## Sebelum menjalankan skrip dari orang lain
 
 Entah datang dari rekan, tutorial, atau asisten, perlakukan skrip baru dengan urutan ini.
 
-Pertama, baca baris import di bagian atas. Apa pun yang bukan bagian dari pustaka standar harus diinstal, jadi ini memberi tahu apakah kamu perlu environment sama sekali. Perhatikan bahwa nama yang kamu instal bisa berbeda dari nama yang kamu impor. Ambil nama instalasi dari dokumentasi library itu sendiri, bukan dari tebakan.
+Pertama, baca baris import di bagian atas. Apa pun yang bukan bagian dari pustaka standar harus diinstal, jadi ini memberi tahu apakah Anda perlu environment sama sekali. Perhatikan bahwa nama yang Anda instal bisa berbeda dari nama yang Anda impor. Ambil nama instalasi dari dokumentasi library itu sendiri, bukan dari tebakan.
 
-Kedua, periksa setiap nama paket sebelum menginstal. Nama yang salah ketik atau dikarang mungkin tidak ada, atau mungkin milik orang yang tidak ingin kamu percayai. Virtual environment tidak melindungimu dari paket yang berbahaya.
+Kedua, periksa setiap nama paket sebelum menginstal. Nama yang salah ketik atau dikarang mungkin tidak ada, atau mungkin milik orang yang tidak ingin Anda percayai. Virtual environment tidak melindungi Anda dari paket yang berbahaya.
 
-Ketiga, buat environment, instal hanya yang dibutuhkan skrip, dan jalankan pada salinan datamu. Jika berhasil, simpan daftar paket di samping kode, dengan catatan singkat versi Python yang kamu pakai. Orang berikutnya, termasuk kamu enam bulan lagi, tidak perlu menebak.
+Ketiga, buat environment, instal hanya yang dibutuhkan skrip, dan jalankan pada salinan data Anda. Jika berhasil, simpan daftar paket di samping kode, dengan catatan singkat versi Python yang Anda pakai. Orang berikutnya, termasuk Anda enam bulan lagi, tidak perlu menebak.
 
 ## Poin penting
 
 - Satu proyek, satu folder `.venv`, dibuat sebelum instalasi pertama.
-- Instal dengan `python -m pip` agar kamu tahu interpreter mana yang menerima paket.
+- Instal dengan `python -m pip` agar Anda tahu interpreter mana yang menerima paket.
 - Simpan `requirements.txt`; anggap `.venv` bisa dibuang.
 - Virtual environment memisahkan paket, bukan izin.
 - Jangan memaksa instalasi ke Python yang dikelola sistem.
 
 ## Lebih dalam
 
-**Dasar isolasinya.** Environment punya file `pyvenv.cfg`. Entri `include-system-site-packages` di dalamnya bernilai `false` kecuali kamu membuatnya dengan `--system-site-packages`.
+**Dasar isolasinya.** Environment punya file `pyvenv.cfg`. Entri `include-system-site-packages` di dalamnya bernilai `false` kecuali Anda membuatnya dengan `--system-site-packages`.
 
-**pip terbaru sejak awal.** `python3 -m venv --upgrade-deps .venv` mengupgrade pip saat membuat environment. Ini butuh koneksi jaringan.
+**pip terbaru sejak awal.** `python3 -m venv --upgrade-deps .venv` memperbarui pip saat membuat environment. Ini butuh koneksi jaringan.
 
-**Langkah berikutnya.** Jika skripmu memanggil model hosted, tambahkan [retry dengan backoff untuk error 429](@guide:rate-limit-429). Jika kamu lebih suka model di mesin sendiri, lihat [menjalankan model offline](@guide:local-llm). Untuk skrip data, coba [membersihkan CSV berantakan](@guide:clean-csv). Jika asisten menulis skrip bersamamu, mulai dengan [sesi pertama Claude Code yang aman](@guide:claude-code).
+**Langkah berikutnya.** Jika skrip Anda memanggil model di layanan cloud, tambahkan [retry dengan backoff untuk error 429](@guide:rate-limit-429). Jika Anda lebih suka model di mesin sendiri, lihat [menjalankan model offline](@guide:local-llm). Untuk skrip data, coba [membersihkan CSV berantakan](@guide:clean-csv). Jika asisten menulis skrip bersama Anda, mulai dengan [sesi pertama Claude Code yang aman](@guide:claude-code).
 
 ## Pertanyaan yang sering diajukan
 
@@ -221,12 +221,12 @@ Tidak. Pakai satu per proyek. Beberapa skrip yang memakai library yang sama bisa
 
 ### Bolehkah saya menghapus folder .venv?
 
-Boleh, jika file milikmu tidak ada di dalamnya. Simpan kode di luar `.venv` dan simpan daftar paket, lalu buat ulang kapan saja.
+Boleh, jika file milik Anda tidak ada di dalamnya. Simpan kode di luar `.venv` dan simpan daftar paket, lalu buat ulang kapan saja.
 
 ### Apakah venv memasang versi Python yang berbeda?
 
-Tidak. Ia dibangun di atas Python yang sudah kamu punya. Untuk versi lain, instal dulu interpreter itu, lalu buat environment dengannya.
+Tidak. Ia dibangun di atas Python yang sudah Anda punya. Untuk versi lain, instal dulu interpreter itu, lalu buat environment dengannya.
 
 ### Apakah virtual environment membuat skrip tak dikenal aman dijalankan?
 
-Tidak. Ia hanya memisahkan paket. Skrip dan paket apa pun yang kamu instal berjalan dengan izin penggunamu.
+Tidak. Ia hanya memisahkan paket. Skrip dan paket apa pun yang Anda instal berjalan dengan izin pengguna Anda.

@@ -1,18 +1,18 @@
 ---
 id: ai-flashcards
 title: Cara Membuat Flashcard dan Rencana Belajar dengan AI
-description: Ubah catatanmu menjadi flashcard AI yang sudah diperiksa, ekspor ke Anki, dan susun jadwal belajar berjarak dengan skrip Python offline.
+description: Ubah catatan Anda menjadi flashcard AI yang sudah diperiksa, ekspor ke Anki, dan susun jadwal belajar berjarak dengan skrip Python offline.
 order: 225
 category: workflows
 tags: Flashcard|Belajar|Pelajar
 tagkeys: flashcards|study|students
 flow: Pilih catatan>Minta kartu dengan kutipan>Periksa tiap kartu>Impor>Jadwalkan ulasan
-glance: Setiap kartu butuh=kutipan dari catatanmu|Format=teks dipisah tab|Rencana=sebar ulasan, lalu ingat kembali
+glance: Setiap kartu butuh=kutipan dari catatan Anda|Format=teks dipisah tab|Rencana=sebar ulasan, lalu ingat kembali
 anchors: membuat flashcard dengan AI|pembuat flashcard AI|rencana belajar dengan AI|catatan ke kartu Anki
 sources: Anki Manual: importing text files|https://docs.ankiweb.net/importing/text-files.html;;Anki Manual: background|https://docs.ankiweb.net/background.html;;Dunlosky: Strengthening the Student Toolbox (American Educator)|https://www.aft.org/ae/fall2013/dunlosky;;Gemini Notebook Help: flashcards and quizzes|https://support.google.com/gemininotebook/answer/16958963?hl=en
 related: ai-tools-for-students, notebooklm-guide, ai-essay-rules, ai-music-rights, hallucination, ai-summarize-documents
 level: Pemula
-value: Skrip yang bisa dijalankan untuk menolak kartu AI tanpa dukungan di catatanmu, mengekspor file teks Anki, dan menempatkan putaran ulasan sebelum tanggal ujian.
+value: Skrip yang bisa dijalankan untuk menolak kartu AI tanpa dukungan di catatan Anda, mengekspor file teks Anki, dan menempatkan putaran ulasan sebelum tanggal ujian.
 format: checklist
 opening: question
 date: 2027-02-23
@@ -22,21 +22,21 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Bisakah AI mengubah setumpuk catatan menjadi flashcard yang bisa diandalkan? Bisa, asal kamu memperlakukan keluarannya sebagai draf. Cara singkat **membuat flashcard dengan AI** adalah: beri hanya catatanmu sendiri, minta satu fakta per kartu beserta kalimat persis yang mendukungnya, tolak setiap kartu yang kalimatnya tidak ada di catatanmu, baca sisanya sendiri, lalu sebar ulasan pada hari-hari sebelum ujian. AI menghemat pengetikan. Mengingatnya tetap tugasmu.
+Bisakah AI mengubah setumpuk catatan menjadi flashcard yang bisa diandalkan? Bisa, asal Anda memperlakukan keluarannya sebagai draf. Cara singkat **membuat flashcard dengan AI** adalah: beri hanya catatan Anda sendiri, minta satu fakta per kartu beserta kalimat persis yang mendukungnya, tolak setiap kartu yang kalimatnya tidak ada di catatan Anda, baca sisanya sendiri, lalu sebar ulasan pada hari-hari sebelum ujian. AI menghemat pengetikan. Mengingatnya tetap tugas Anda.
 
-Panduan ini hanya tentang kartu dan kalender ulasan. Untuk apa yang diizinkan di sekolah dan di bagian mana AI tidak boleh menggantikan pikiranmu, baca [tools AI untuk pelajar](@guide:ai-tools-for-students) terlebih dahulu.
+Panduan ini hanya tentang kartu dan kalender ulasan. Untuk apa yang diizinkan di sekolah dan di bagian mana AI tidak boleh menggantikan pikiran Anda, baca [alat AI untuk pelajar](@guide:ai-tools-for-students) terlebih dahulu.
 
 ## Apa kata penelitian tentang belajar dengan kartu
 
-Flashcard berguna karena membuatmu mengambil jawaban dari ingatan, bukan membacanya lagi. Dalam [artikel American Educator yang merangkum sebuah tinjauan penelitian](https://www.aft.org/ae/fall2013/dunlosky), John Dunlosky menilai latihan tes dan latihan terdistribusi (menyebar belajar sepanjang waktu) termasuk strategi paling efektif, dan melaporkan bahwa membaca ulang memberi efek yang tidak konsisten. [Manual Anki](https://docs.ankiweb.net/background.html) bertumpu pada dua gagasan yang sama, yang disebutnya active recall dan spaced repetition.
+Flashcard berguna karena membuat Anda mengambil jawaban dari ingatan, bukan membacanya lagi. Dalam [artikel American Educator yang merangkum sebuah tinjauan penelitian](https://www.aft.org/ae/fall2013/dunlosky), John Dunlosky menilai latihan tes dan latihan terdistribusi (menyebar belajar sepanjang waktu) termasuk strategi paling efektif, dan melaporkan bahwa membaca ulang memberi efek yang tidak konsisten. [Manual Anki](https://docs.ankiweb.net/background.html) bertumpu pada dua gagasan yang sama, yang disebutnya active recall dan spaced repetition.
 
 Penelitian itu tentang cara orang belajar. Penelitian itu bukan tentang kartu buatan AI, dan tidak menjanjikan nilai.
 
 ## Langkah 1: pilih sumber yang kecil
 
-Pilih satu kuliah atau satu bagian bab. Sumber pendek mudah diperiksa, dan memeriksa adalah bagian yang lambat. Pakai catatanmu sendiri atau materi yang boleh kamu unggah. Hapus nama, nomor induk, dan detail orang lain; [checklist penggunaan AI yang aman](@res:safety) membahas ini. Penanganan data pribadi oleh sebuah situs dijelaskan dalam kebijakannya, seperti kebijakan kami di [halaman privasi](@page:privacy).
+Pilih satu kuliah atau satu bagian bab. Sumber pendek mudah diperiksa, dan memeriksa adalah bagian yang lambat. Pakai catatan Anda sendiri atau materi yang boleh Anda unggah. Hapus nama, nomor induk, dan detail orang lain; [Checklist Pemakaian AI yang Aman](@res:safety) membahas ini. Penanganan data pribadi oleh sebuah situs dijelaskan dalam kebijakannya, seperti kebijakan kami di [halaman privasi](@page:privacy).
 
-Jika sumbermu PDF panjang, [merangkumnya dengan AI](@guide:ai-summarize-documents) bisa membantumu menentukan bagian mana yang penting. Buat kartu dari teks asli, bukan dari rangkuman, agar kesalahan tidak menumpuk.
+Jika sumber Anda PDF panjang, [merangkumnya dengan AI](@guide:ai-summarize-documents) bisa membantu Anda menentukan bagian mana yang penting. Buat kartu dari teks asli, bukan dari rangkuman, agar kesalahan tidak menumpuk.
 
 ## Langkah 2: minta kartu yang bisa diperiksa
 
@@ -48,17 +48,17 @@ Aturan:
 - Lewati apa pun yang tidak dinyatakan catatan. Jangan mengisi celah.
 - Tulis baris dengan format: pertanyaan | jawaban | kutipan
 AWAL CATATAN
-(tempel catatanmu)
+(tempel catatan Anda)
 AKHIR CATATAN
 ```
 
-Kutipan adalah bagian pentingnya. Ia mengubah pertanyaan "apakah ini benar?" menjadi "apakah kalimat ini ada di catatan saya, dan apakah isinya memang begitu?". Bagian pertama bisa diperiksa skrip. Bagian kedua membutuhkanmu.
+Kutipan adalah bagian pentingnya. Ia mengubah pertanyaan "apakah ini benar?" menjadi "apakah kalimat ini ada di catatan saya, dan apakah isinya memang begitu?". Bagian pertama bisa diperiksa skrip. Bagian kedua membutuhkan Anda.
 
-Tool yang berpijak pada sumber adalah jalur lain. Menurut [halaman bantuan Google](https://support.google.com/gemininotebook/answer/16958963?hl=en), Gemini Notebook (dulu NotebookLM) bisa membuat flashcard dari sumber yang kamu unggah, memungkinkanmu mengatur tingkat kesulitan dan menghapus kartu, serta menawarkan unduhan CSV. Unduhan mungkin diblokir untuk sebagian sumber yang dibatasi. Lihat [panduan NotebookLM](@guide:notebooklm-guide). Berpijak pada sumber mempersempit risiko [konten karangan](@guide:hallucination); itu tidak menghapus kewajiban memeriksa.
+Alat yang berpijak pada sumber adalah jalur lain. Menurut [halaman bantuan Google](https://support.google.com/gemininotebook/answer/16958963?hl=en), Gemini Notebook (dulu NotebookLM) bisa membuat flashcard dari sumber yang Anda unggah, memungkinkan Anda mengatur tingkat kesulitan dan menghapus kartu, serta menawarkan unduhan CSV. Unduhan mungkin diblokir untuk sebagian sumber yang dibatasi. Lihat [panduan NotebookLM](@guide:notebooklm-guide). Berpijak pada sumber mempersempit risiko [konten karangan](@guide:hallucination); itu tidak menghapus kewajiban memeriksa.
 
 ## Langkah 3: periksa kartu, ekspor, rencanakan ulasan
 
-Simpan ini sebagai `cards.py` lalu jalankan `python3 cards.py`. Skrip hanya memakai pustaka standar. Catatan dan enam draf kartunya adalah **data contoh yang saya tulis sendiri**; tidak ada model yang membuatnya. Salin balasanmu ke `DRAFT` sebagai tuple berisi pertanyaan, jawaban, dan kutipan.
+Simpan ini sebagai `cards.py` lalu jalankan `python3 cards.py`. Skrip hanya memakai pustaka standar. Catatan dan enam draf kartunya adalah **data contoh yang saya tulis sendiri**; tidak ada model yang membuatnya. Salin balasan Anda ke `DRAFT` sebagai tuple berisi pertanyaan, jawaban, dan kutipan.
 
 ```python
 import csv
@@ -178,37 +178,37 @@ Tiga kartu lolos. Kartu 4 mengutip kalimat yang tidak ada di catatan. Kartu 5 me
 
 ## Apa yang tidak bisa ditangkap skrip
 
-Sebuah kartu bisa mengutip catatanmu dengan sempurna dan tetap salah. Kutipannya mungkin tidak mendukung jawaban, pertanyaannya mungkin ambigu, atau catatanmu sendiri mungkin mengandung kekeliruan. Baca setiap kartu yang lolos dan jalankan checklist ini:
+Sebuah kartu bisa mengutip catatan Anda dengan sempurna dan tetap salah. Kutipannya mungkin tidak mendukung jawaban, pertanyaannya mungkin ambigu, atau catatan Anda sendiri mungkin mengandung kekeliruan. Baca setiap kartu yang lolos dan jalankan daftar periksa ini:
 
 - Apakah kutipan itu benar-benar menjawab pertanyaan ini?
 - Apakah hanya ada satu jawaban yang masuk akal?
-- Bisakah kamu memahami pertanyaannya sebulan lagi, tanpa membuka materi kuliah?
+- Bisakah Anda memahami pertanyaannya sebulan lagi, tanpa membuka materi kuliah?
 - Apakah isinya satu fakta, bukan daftar lima?
-- Apakah rumus, tanggal, atau nama cocok dengan buku teksmu?
+- Apakah rumus, tanggal, atau nama cocok dengan buku teks Anda?
 
 | Kartu lemah | Masalah | Kartu lebih baik |
 | --- | --- | --- |
 | "Jelaskan tentang token" | Tidak ada jawaban yang jelas | "Apa itu token?" |
 | "Apakah embedding itu daftar angka?" | Bisa ditebak ya atau tidak | "Embedding terdiri dari apa?" |
-| "Sebutkan semua sifat context window" | Terlalu banyak fakta | Satu kartu per sifat |
+| "Sebutkan semua sifat jendela konteks" | Terlalu banyak fakta | Satu kartu per sifat |
 
 ## Langkah 4: impor ke aplikasi flashcard
 
 Keluaran skrip adalah file teks yang dipisah tab dengan dua baris header. Untuk menuliskannya ke disk, simpan hasil `to_anki(good)` dengan encoding UTF-8, misalnya `open("cards.txt", "w", encoding="utf-8").write(to_anki(good))`.
 
-[Manual Anki tentang impor teks](https://docs.ankiweb.net/importing/text-files.html) mengatakan agar memakai file teks UTF-8 biasa, dan mendokumentasikan baris header seperti `#separator` dan `#html` untuk Anki 2.1.54 ke atas. Manual itu juga mengatakan Anki memakai kolom pertama untuk menemukan duplikat dan, secara bawaan, memperbarui note yang cocok dengan tipe yang sama. Periksa opsi impor sebelum mengonfirmasi, terutama jika kamu sudah punya deck.
+[Manual Anki tentang impor teks](https://docs.ankiweb.net/importing/text-files.html) mengatakan agar memakai file teks UTF-8 biasa, dan mendokumentasikan baris header seperti `#separator` dan `#html` untuk Anki 2.1.54 ke atas. Manual itu juga mengatakan Anki memakai kolom pertama untuk menemukan duplikat dan, secara bawaan, memperbarui note yang cocok dengan tipe yang sama. Periksa opsi impor sebelum mengonfirmasi, terutama jika Anda sudah punya deck.
 
 Kertas juga bisa. Tulis pertanyaan di satu sisi dan jawaban di sisi lain.
 
 ## Langkah 5: susun rencana belajar
 
-Fungsi `plan` memberi setiap topik empat putaran. Setiap putaran berikutnya datang setidaknya 1, lalu 3, lalu 7 hari setelah putaran sebelumnya, dengan maksimal tiga item per hari. **Jarak itu hanya contoh pilihan saya, bukan hasil penelitian.** Ubah agar sesuai kalendermu. Hal yang didukung sumber di atas adalah bahwa ulasan disebar dan melibatkan mengingat kembali.
+Fungsi `plan` memberi setiap topik empat putaran. Setiap putaran berikutnya datang setidaknya 1, lalu 3, lalu 7 hari setelah putaran sebelumnya, dengan maksimal tiga item per hari. **Jarak itu hanya contoh pilihan saya, bukan hasil penelitian.** Ubah agar sesuai kalender Anda. Hal yang didukung sumber di atas adalah bahwa ulasan disebar dan melibatkan mengingat kembali.
 
-Jika ujian terlalu dekat, fungsi ini mencantumkan apa yang tidak muat, bukan menyembunyikannya. Lalu putuskan: kurangi topik, kurangi putaran, atau tambah item per hari. Fungsi mengisi hari menurut urutan daftar topikmu, jadi taruh topik tersulit atau berbobot paling besar di awal.
+Jika ujian terlalu dekat, fungsi ini mencantumkan apa yang tidak muat, bukan menyembunyikannya. Lalu putuskan: kurangi topik, kurangi putaran, atau tambah item per hari. Fungsi mengisi hari menurut urutan daftar topik Anda, jadi taruh topik tersulit atau berbobot paling besar di awal.
 
-Jika kamu memakai aplikasi dengan penjadwal spaced repetition sendiri, biarkan aplikasi mengatur waktu tiap kartu. Pakai kalender hanya untuk materi baru dan soal ujian lama.
+Jika Anda memakai aplikasi dengan penjadwal spaced repetition bawaan, biarkan aplikasi mengatur waktu tiap kartu. Pakai kalender hanya untuk materi baru dan soal ujian lama.
 
-Kamu juga bisa meminta asisten menyusun draf rencana, tetapi beri ia fakta lalu periksa hitungannya:
+Anda juga bisa meminta asisten menyusun draf rencana, tetapi beri ia fakta lalu periksa hitungannya:
 
 ```text
 Tanggal ujian: <tanggal>. Hari dan menit belajar: <daftar>.
@@ -219,10 +219,10 @@ Cantumkan apa pun yang tidak muat. Jangan berasumsi ada waktu tambahan.
 
 ## Sesi yang memanfaatkan kartu dengan baik
 
-1. Baca pertanyaannya dan ucapkan atau tulis jawabanmu sebelum membalik kartu.
+1. Baca pertanyaannya dan ucapkan atau tulis jawaban Anda sebelum membalik kartu.
 2. Nilai dengan jujur. "Sebenarnya saya bisa" dihitung sebagai meleset.
 3. Untuk yang meleset, buka catatan asli di kalimat yang dikutip.
-4. Tulis ulang kartu yang membingungkanmu daripada menghafal susunan katanya.
+4. Tulis ulang kartu yang membingungkan Anda daripada menghafal susunan katanya.
 5. Akhiri dengan mengerjakan satu soal atau menjelaskan satu gagasan tanpa kartu apa pun.
 
 Langkah terakhir penting karena kartu mencakup fakta-fakta kecil. Esai, pembuktian, dan pemecahan masalah perlu latihan dalam bentuknya sendiri.
@@ -235,15 +235,15 @@ Langkah terakhir penting karena kartu mencakup fakta-fakta kecil. Esai, pembukti
 
 **Kutipan pendek.** Kutipan satu kata lolos tes tetapi hampir tidak membuktikan apa-apa. Jika sering terjadi, wajibkan panjang minimum.
 
-**Dua arah.** Untuk kosakata, kamu mungkin ingin istilah ke definisi dan definisi ke istilah. Tambahkan pasangan terbalik setelah diperiksa, dan pastikan setiap pertanyaan terbalik tetap punya satu jawaban.
+**Dua arah.** Untuk kosakata, Anda mungkin ingin istilah ke definisi dan definisi ke istilah. Tambahkan pasangan terbalik setelah diperiksa, dan pastikan setiap pertanyaan terbalik tetap punya satu jawaban.
 
-**Simpan penanda sumber.** Tambahkan bab atau halaman pada setiap kartu agar kamu bisa menemukan bagian itu nanti.
+**Simpan penanda sumber.** Tambahkan bab atau halaman pada setiap kartu agar Anda bisa menemukan bagian itu nanti.
 
 **Aturan mata kuliah.** Sebagian mata kuliah membatasi pengunggahan materi kuliah ke layanan online. Tanyakan sebelum mengunggah, dan lihat [pengungkapan konten AI](@page:ai) di situs ini tentang cara kami melabeli pemakaian kami sendiri.
 
 ## Poin penting
 
-- Beri AI hanya catatanmu dan minta kutipan pendukung di setiap kartu.
+- Beri AI hanya catatan Anda dan minta kutipan pendukung di setiap kartu.
 - Tolak kartu tanpa dukungan dengan skrip, lalu baca sisanya sendiri.
 - Pertahankan satu fakta per kartu dengan satu jawaban jelas.
 - Sebar ulasan ke beberapa hari dan jawab sebelum melihat.
@@ -253,11 +253,11 @@ Langkah terakhir penting karena kartu mencakup fakta-fakta kecil. Esai, pembukti
 
 ### Apakah flashcard buatan AI akurat?
 
-Tidak otomatis. Kartu bisa salah menyatakan sumber atau menambahkan hal yang tidak pernah dikatakan. Pemeriksaan kutipan menangkap sumber yang hilang, dan pembacaanmu menangkap yang salah.
+Tidak otomatis. Kartu bisa salah menyatakan sumber atau menambahkan hal yang tidak pernah dikatakan. Pemeriksaan kutipan menangkap sumber yang hilang, dan pembacaan Anda menangkap yang salah.
 
 ### Berapa banyak kartu yang sebaiknya saya buat?
 
-Tidak ada angka universal. Buat sebanyak yang bisa kamu periksa dan benar-benar ulas. Hapus kartu yang menguji hal remeh yang tidak dibutuhkan mata kuliahmu.
+Tidak ada angka universal. Buat sebanyak yang bisa Anda periksa dan benar-benar ulas. Hapus kartu yang menguji hal remeh yang tidak dibutuhkan mata kuliah Anda.
 
 ### Apakah saya perlu Anki?
 
@@ -265,6 +265,6 @@ Tidak. Aplikasi flashcard apa pun, spreadsheet, atau kertas bisa dipakai. File t
 
 ### Bisakah AI merencanakan seluruh persiapan ujian saya?
 
-Ia bisa membuat drafnya. Kamu yang tahu jam nyata dan topik lemahmu, jadi sunting, dan susun ulang setelah setiap latihan ujian.
+Ia bisa membuat drafnya. Anda yang tahu jam nyata dan topik lemah Anda, jadi sunting, dan susun ulang setelah setiap latihan ujian.
 
-Selanjutnya: ambil sepuluh kalimat dari catatan terbarumu dan buat lima kartu. Jika kamu juga ingin lembar yang bisa dicetak, [Pembuat RPP & Lembar Kerja](/id/apps/worksheet-maker/) memungkinkanmu mengetik pertanyaan yang sudah diperiksa ke dalam dokumen.
+Selanjutnya: ambil sepuluh kalimat dari catatan terbaru Anda dan buat lima kartu. Jika Anda juga ingin lembar yang bisa dicetak, [Pembuat RPP & Lembar Kerja](/id/apps/worksheet-maker/) memungkinkan Anda mengetik pertanyaan yang sudah diperiksa ke dalam dokumen.

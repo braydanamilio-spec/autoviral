@@ -4,7 +4,7 @@ title: Menjalankan Model AI Offline di Komputer dengan Ollama
 description: Jalankan model AI offline dengan Ollama: pasang, tarik model, matikan fitur cloud, cek pemakaian memori, dan panggil API lokal dari Python.
 order: 210
 category: basics
-tags: Ollama|local LLM|pemula
+tags: Ollama|local LLM|AI offline
 tagkeys: local-llm|beginners
 flow: Pasang Ollama>Tarik model>Matikan cloud>Putus jaringan dan uji>Panggil API lokal
 glance: Alamat lokal=127.0.0.1:11434|Butuh internet=untuk mengunduh|Cek memori=ollama ps
@@ -24,7 +24,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Untuk menjalankan model AI secara offline, **pasang Ollama, unduh satu model saat Anda online, matikan fitur cloud-nya, lalu mengobrol dengan model itu di komputer sendiri**. Pengunduhan butuh internet. Menjalankan model lokal yang sudah diunduh tidak mengirim prompt Anda ke Ollama, menurut [FAQ](https://docs.ollama.com/faq) mereka. Sisa halaman ini menunjukkan langkahnya, cara membuktikan ia bekerja offline, dan di mana model lokal akan mengecewakan Anda.
 
-Baru mengenal konsep model? Baca dulu [apa itu large language model](@guide:llm-explained). Di sana dijelaskan mengapa satu berkas di disk bisa menjawab pertanyaan.
+Baru mengenal konsep model? Baca dulu [apa itu model bahasa besar (LLM)](@guide:llm-explained). Di sana dijelaskan mengapa satu berkas di disk bisa menjawab pertanyaan.
 
 ## Kapan model lokal adalah pilihan tepat
 
@@ -71,7 +71,7 @@ Perkiraan kasar butuh dua angka: berapa parameter yang dimiliki model, dan berap
 
 Sebagai contoh hitungan, ambil 7 miliar parameter yang disimpan 4 bit masing-masing. Itu 7.000.000.000 × 4 ÷ 8, atau sekitar 3,5 GB. Pada 8 bit, model yang sama butuh sekitar 7 GB. Ini aritmetika, bukan pengukuran. Pemakaian nyata lebih tinggi, karena program yang berjalan dan percakapan juga butuh memori.
 
-Jumlah bit yang lebih rendah disebut quantisation. Berkasnya mengecil, dan bisa mengorbankan sedikit akurasi. Bandingkan jawaban pada tugas Anda sendiri sebelum memilih.
+Jumlah bit yang lebih rendah disebut kuantisasi (quantization). Berkasnya mengecil, dan bisa mengorbankan sedikit akurasi. Bandingkan jawaban pada tugas Anda sendiri sebelum memilih.
 
 Setelah memuat model, jalankan `ollama ps` dan baca kolom processor. FAQ menjelaskannya: semua GPU berarti model sepenuhnya di memori grafis, semua CPU berarti di memori sistem, dan terbagi berarti keduanya. Eksekusi terbagi atau CPU biasanya lebih lambat.
 
@@ -97,7 +97,7 @@ Sekarang uji sendiri klaimnya:
 - Ajukan pertanyaan dengan `ollama run`. Jika dijawab, susunan ini bekerja tanpa jaringan.
 - Sambungkan kembali hanya setelah Anda memeriksa setiap fitur yang akan dipakai.
 
-Lokal tidak berarti rahasia. Perangkat lunak lain di komputer, cadangan, dan riwayat shell masih bisa menyimpan teks Anda. Kebiasaan di [cara menggunakan AI dengan aman](@guide:safety) dan [checklist penggunaan AI aman](@res:safety) tetap berlaku.
+Lokal tidak berarti rahasia. Perangkat lunak lain di komputer, cadangan, dan riwayat shell masih bisa menyimpan teks Anda. Kebiasaan di [cara menggunakan AI dengan aman](@guide:safety) dan [Checklist Pemakaian AI yang Aman](@res:safety) tetap berlaku.
 
 ## Panggil model lokal dari Python
 
@@ -185,7 +185,7 @@ Jalankan dulu tanpa argumen. Mode ini memakai balasan buatan, sehingga bekerja t
 python3 local_llm.py
 ```
 
-Ini output eksekusi kami:
+Ini keluaran dari eksekusi kami:
 
 ```text
 blocked: not an installed local model: demo:remote
@@ -248,7 +248,7 @@ Tidak untuk API lokal. Masuk akun diperlukan untuk model cloud dan sebagian fitu
 
 ### Bisakah model lokal membaca berkas saya?
 
-Tidak dengan sendirinya. Model hanya melihat teks yang Anda kirim. Alat atau agent yang Anda hubungkan bisa membaca berkas, jadi periksa izinnya.
+Tidak dengan sendirinya. Model hanya melihat teks yang Anda kirim. Alat atau agen yang Anda hubungkan bisa membaca berkas, jadi periksa izinnya.
 
 ### Bagaimana cara memperbarui atau menghapusnya?
 

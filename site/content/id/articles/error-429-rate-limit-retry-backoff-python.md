@@ -48,7 +48,7 @@ Telusuri daftar ini dan berhenti pada kecocokan pertama.
 | Claude `enforced_spend_limit_reached` | Batas belanja bulanan tier | Berhenti; `retry-after` tidak dikirim |
 | OpenAI `insufficient_quota` atau `billing_hard_limit_reached` | Kuota atau penagihan | Seseorang harus bertindak |
 | Claude `ramp_limit_exceeded` | Pemakaian naik terlalu tajam | Tunggu, lalu naikkan bertahap |
-| OpenAI `slow_down` | Laju permintaan naik terlalu cepat | Kurangi trafik, naikkan perlahan |
+| OpenAI `slow_down` | Kecepatan permintaan naik terlalu cepat | Kurangi trafik, naikkan perlahan |
 | Claude 529 `overloaded_error` | Layanan kelebihan beban | Backoff; ini bukan kuota Anda |
 
 Nama-nama ini berasal dari halaman resmi seperti yang dibaca pada 2026-12-05. Perhatikan bahwa batas belanja Claude dan rate limit biasanya berbagi tipe error `rate_limit_error`; di Messages API, `error.details.error_code` yang membedakannya.
@@ -156,7 +156,7 @@ assert retry_after({"Retry-After": "Thu, 01 Jan 1970 00:00:30 GMT"}, 10) == 20
 assert retry_after({"Retry-After": "soon"}, 0) is None
 ```
 
-Simpan sebagai `retry429.py` dan jalankan `python3 retry429.py`. Eksekusi kami pada 2026-12-05 mencetak:
+Simpan sebagai `retry429.py` dan jalankan `python3 retry429.py`. Saat kami menjalankannya pada 2026-12-05, hasilnya:
 
 ```text
 attempt 1: HTTP 429, waiting 8.0s
@@ -193,10 +193,10 @@ Retry juga menumpuk antar lapisan. Antrean job yang mengulang worker yang mengul
 
 Backoff adalah pemulihan, bukan perencanaan kapasitas.
 
-- **Atur laju permintaan.** Halaman Claude menyebut batas per menit bisa ditegakkan pada interval lebih pendek, jadi lonjakan bisa gagal. Sebarkan pekerjaannya.
+- **Atur kecepatan kirim permintaan.** Halaman Claude menyebut batas per menit bisa ditegakkan pada interval lebih pendek, jadi lonjakan bisa gagal. Sebarkan pekerjaannya.
 - **Batasi konkurensi.** Pakai jumlah worker kecil dan tetap, serta bagikan satu pandangan tentang masa jeda.
 - **Baca header sisa kapasitas.** Claude mengirim header `anthropic-ratelimit-*`; OpenAI mengirim `x-ratelimit-*`. Pelankan sebelum mencapai nol.
-- **Kirim lebih sedikit token.** Pangkas riwayat dan dokumen tak terpakai. Di Claude API, token yang dibaca dari cache tidak dihitung dalam batas token input untuk batas default-nya; lihat [prompt caching](@guide:caching) dan [checklist caching](@res:caching).
+- **Kirim lebih sedikit token.** Pangkas riwayat dan dokumen tak terpakai. Di Claude API, token yang dibaca dari cache tidak dihitung dalam batas token input untuk batas default-nya; lihat [prompt caching](@guide:caching) dan [daftar periksa caching](@res:caching).
 - **Pindahkan pekerjaan massal dari jalur langsung.** Batch API punya batasnya sendiri.
 - **Minta batas lebih tinggi** setelah trafiknya nyata dan stabil.
 
@@ -206,11 +206,11 @@ Ingat bahwa permintaan gagal bukan kapasitas gratis: OpenAI menyatakan permintaa
 
 Mengulang operasi baca tidak berbahaya. Mengulang aksi mungkin berbahaya. RFC 9110 mencantumkan PUT, DELETE, dan metode safe sebagai idempoten; POST tidak termasuk. 429 biasanya berarti permintaan ditolak, tetapi timeout membuat Anda tidak yakin apakah pekerjaannya sudah terjadi.
 
-Ini penting dalam loop agent. Jika [agent yang memakai alat](@guide:function-calling) sudah mengirim email dan permintaan model berikutnya mengembalikan 429, ulangi hanya permintaan model. Jangan memulai ulang seluruh loop lalu mengirim email lagi. Catat apa yang sudah dilakukan, dengan idempotency key jika layanan tujuan mendukungnya.
+Ini penting dalam loop agen. Jika [agen yang memakai alat](@guide:function-calling) sudah mengirim email dan permintaan model berikutnya mengembalikan 429, ulangi hanya permintaan model. Jangan memulai ulang seluruh loop lalu mengirim email lagi. Catat apa yang sudah dilakukan, dengan idempotency key jika layanan tujuan mendukungnya.
 
-## Kapan saran ini tidak cocok
+## Kapan ini tidak berlaku
 
-Jika ada orang menunggu di layar, tidur panjang adalah layanan yang buruk. Tunjukkan bahwa layanan sedang sibuk dan tawarkan coba lagi. Jika Anda menjalankan job tanpa pengawasan, misalnya dalam alur otomatisasi pertama Anda, masukkan item gagal ke antrean dan beri peringatan seseorang saat terus gagal.
+Jika ada orang menunggu di layar, tidur panjang adalah layanan yang buruk. Tunjukkan bahwa layanan sedang sibuk dan tawarkan coba lagi. Jika Anda menjalankan job tanpa pengawasan, misalnya dalam [alur otomatisasi](@guide:automation) pertama Anda, masukkan item gagal ke antrean dan beri peringatan seseorang saat terus gagal.
 
 ## Lebih dalam
 
@@ -220,7 +220,7 @@ Claude juga menjelaskan **ramp limit**, yang bisa mengembalikan 429 saat Anda ma
 
 Untuk token output, halaman yang sama menyebut `max_tokens` tidak dihitung dalam batas output Claude; hanya token yang benar-benar dihasilkan. Jangan berasumsi penyedia lain menghitungnya dengan cara sama.
 
-Terakhir, catat setiap 429 beserta waktu, model, kode error, jeda yang dipilih, dan request id bila ada. Hitung per jam. Yang sesekali itu normal; aliran yang terus-menerus berarti desainnya butuh pengaturan laju, bukan lebih banyak retry. Proses agent yang panjang membuat ini lebih mungkin karena riwayat membesar, seperti ditunjukkan di [biaya AI agent](@guide:agent-cost).
+Terakhir, catat setiap 429 beserta waktu, model, kode error, jeda yang dipilih, dan request id bila ada. Hitung per jam. Yang sesekali itu normal; aliran yang terus-menerus berarti desainnya butuh pengaturan laju, bukan lebih banyak retry. Proses agen yang panjang membuat ini lebih mungkin karena riwayat membesar, seperti ditunjukkan di [biaya agen AI](@guide:agent-cost).
 
 ## Pertanyaan yang sering diajukan
 

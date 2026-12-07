@@ -26,9 +26,9 @@ run per bulan x langkah per run = unit yang ditagih
 200 x 3 = 600   (task Zapier, operation Make, atau execution n8n?)
 ```
 
-Aritmetikanya sepele. Pertanyaan di dalam kurung tidak, dan itulah yang menentukan sebagian besar debat **n8n vs Zapier vs Make**. Ketiganya menghubungkan aplikasi dengan editor visual, tetapi masing-masing menghitung pemakaian dalam satuan berbeda, sehingga halaman harga saja tidak bisa memberi tahu mana yang lebih murah untuk pekerjaan Anda.
+Aritmetikanya sepele. Pertanyaan di dalam kurung tidak, dan itulah yang menentukan sebagian besar debat **n8n vs Zapier vs Make**. Ketiganya menghubungkan aplikasi dengan editor visual, tetapi masing-masing menghitung pemakaian dalam satuan berbeda, sehingga halaman harga saja tidak bisa menunjukkan mana yang lebih murah untuk pekerjaan Anda.
 
-Ini perbandingan head-to-head. Dimulai dari kriteria, lalu vonis per kriteria, dan diakhiri aturan "pilih ini jika". Agar adil, kami memakai satu pekerjaan acuan yang memuat blok penyusun hampir semua otomasi: jawaban formulir masuk, satu baris ditambahkan ke spreadsheet, sebuah model AI meringkas pesan dalam dua kalimat dan melabelinya sales, support, atau other, lalu ringkasan dikirim ke chat tim. Kami menggambarkan bagaimana tiap alat dirancang menanganinya berdasarkan dokumentasi vendor, bukan benchmark yang kami jalankan. Tampilan produk, batas, dan harga sering berubah, jadi pastikan detailnya di situs masing-masing vendor.
+Ini perbandingan head-to-head. Dimulai dari kriteria, lalu penilaian per kriteria, dan diakhiri aturan "pilih ini jika". Agar adil, kami memakai satu pekerjaan acuan yang memuat blok penyusun hampir semua otomasi: jawaban formulir masuk, satu baris ditambahkan ke spreadsheet, sebuah model AI meringkas pesan dalam dua kalimat dan melabelinya sales, support, atau other, lalu ringkasan dikirim ke chat tim. Kami menggambarkan bagaimana tiap alat dirancang menanganinya berdasarkan dokumentasi vendor, bukan benchmark yang kami jalankan. Tampilan produk, batas, dan harga sering berubah, jadi pastikan detailnya di situs masing-masing vendor.
 
 ## Kriteria sekilas
 
@@ -45,7 +45,7 @@ Untuk definisinya, glosarium Zapier menggambarkan [Zap sebagai alur kerja otomat
 
 Jika bagian-bagian otomasi masih baru bagi Anda, [panduan alur kerja AI gratis](@guide:free-workflow) kami menjelaskannya pelan-pelan, begitu juga tutorial n8n untuk pemula.
 
-## Vonis, kriteria demi kriteria
+## Penilaian, kriteria demi kriteria
 
 ### Kecepatan menuju hasil pertama yang berfungsi
 
@@ -57,7 +57,7 @@ Jika bagian-bagian otomasi masih baru bagi Anda, [panduan alur kerja AI gratis](
 
 ### Fleksibilitas untuk kebutuhan yang tidak biasa
 
-**n8n.** Anda bisa menyisipkan node code, memanggil layanan web apa pun dengan node HTTP request, dan merangkai langkah AI. Fitur berorientasi AI-nya cocok untuk alur mirip agen, yang berpadu baik dengan gagasan di [panduan AI agent](@guide:agents) kami. Make punya alat data bawaan yang kuat untuk mengiterasi daftar dan mengubah teks. Zapier punya katalog koneksi aplikasi yang sangat besar, tetapi kendali tingkat rendahnya lebih sedikit.
+**n8n.** Anda bisa menyisipkan node code, memanggil layanan web apa pun dengan node HTTP request, dan merangkai langkah AI. Fitur berorientasi AI-nya cocok untuk alur mirip agen, yang berpadu baik dengan gagasan di [panduan agen AI](@guide:agents) kami. Make punya alat data bawaan yang kuat untuk mengiterasi daftar dan mengubah teks. Zapier punya katalog koneksi aplikasi yang sangat besar, tetapi kendali tingkat rendahnya lebih sedikit.
 
 ### Model biaya
 
@@ -65,7 +65,7 @@ Jika bagian-bagian otomasi masih baru bagi Anda, [panduan alur kerja AI gratis](
 
 ### Pemeliharaan dan kendali data
 
-**Alat hosted menang dalam usaha, n8n self-hosted menang dalam kendali.** Dengan Zapier, Make, atau n8n Cloud, orang lain yang menjaga server tetap berjalan. n8n self-hosted berarti Anda mengurus instalasi, pembaruan, backup, keamanan, dan uptime. Perangkat lunak "gratis" tidak berarti bebas usaha. Untuk informasi sensitif, baca halaman keamanan dan data tiap penyedia dan lihat panduan [menggunakan AI dengan aman](@guide:safety).
+**Alat hosted menang dalam usaha, n8n self-hosted menang dalam kendali.** Dengan Zapier, Make, atau n8n Cloud, orang lain yang menjaga server tetap berjalan. n8n self-hosted berarti Anda mengurus instalasi, pembaruan, cadangan, keamanan, dan uptime. Perangkat lunak "gratis" tidak berarti bebas usaha. Untuk informasi sensitif, baca halaman keamanan dan data tiap penyedia dan lihat panduan [menggunakan AI dengan aman](@guide:safety).
 
 ## Lebih dalam: hitung dulu sebelum membandingkan harga
 
@@ -94,7 +94,7 @@ return $input.all().map((item) => {
 
 **Pola kegagalan pada ketiganya:** webhook yang gagal diam-diam, login aplikasi yang kedaluwarsa, langkah AI yang mengembalikan teks yang tidak bisa diurai langkah berikutnya, dan tidak ada peringatan saat run gagal. Selalu tambahkan notifikasi galat.
 
-**Kapan saran ini TIDAK berlaku.** Tim besar dengan kebutuhan tata kelola, audit, atau kepatuhan sebaiknya mengevaluasi dokumentasi keamanan dan paket enterprise tiap vendor, bukan perbandingan tiga langkah. Sama halnya untuk pipeline bervolume tinggi, di mana skrip kustom kecil plus antrean bisa lebih murah dan lebih mudah diuji daripada alat visual mana pun. Dan jika sebuah alur berjalan dua kali seminggu, rutinitas manual bisa mengalahkan ketiganya, karena waktu membangunnya bisa melebihi waktu yang dihemat.
+**Kapan ini tidak berlaku:** Tim besar dengan kebutuhan tata kelola, audit, atau kepatuhan sebaiknya mengevaluasi dokumentasi keamanan dan paket enterprise tiap vendor, bukan perbandingan tiga langkah. Sama halnya untuk pipeline bervolume tinggi, di mana skrip kustom kecil plus antrean bisa lebih murah dan lebih mudah diuji daripada alat visual mana pun. Dan jika sebuah alur berjalan dua kali seminggu, rutinitas manual bisa mengalahkan ketiganya, karena waktu membangunnya bisa melebihi waktu yang dihemat.
 
 ## Pilih ini jika
 
@@ -104,9 +104,9 @@ Tanyakan siapa yang akan memeliharanya, serumit apa logikanya, seberapa sering b
 
 **Pilih Make jika** alur Anda bercabang, mengulang daftar, atau membentuk ulang data, Anda suka melihat data bergerak di kanvas, dan bersedia mempelajari kosakatanya: scenario, module, bundle, dan operation.
 
-**Pilih n8n jika** Anda butuh code, panggilan HTTP kustom, atau alur AI bergaya agen, atau data Anda harus tetap di server sendiri, dan Anda menerima tanggung jawab atas pembaruan, backup, dan keamanan (atau membayar Cloud).
+**Pilih n8n jika** Anda butuh code, panggilan HTTP kustom, atau alur AI bergaya agen, atau data Anda harus tetap di server sendiri, dan Anda menerima tanggung jawab atas pembaruan, cadangan, dan keamanan (atau membayar Cloud).
 
-**Jika dua alat seri,** bangun alur tiga langkah Anda yang sebenarnya di opsi gratis keduanya dan pertahankan yang paling cepat Anda pahami. Kualitas prompt di dalam otomasi sama pentingnya dengan platformnya, jadi lihat [panduan prompt engineering](@guide:prompt-engineering-guide) dan ikhtisar tools AI gratis terbaik.
+**Jika dua alat seri,** bangun alur tiga langkah Anda yang sebenarnya di opsi gratis keduanya dan pertahankan yang paling cepat Anda pahami. Kualitas prompt di dalam otomasi sama pentingnya dengan platformnya, jadi lihat [panduan prompt engineering](@guide:prompt-engineering-guide) dan ikhtisar alat AI gratis terbaik.
 
 ## Rencanakan sebelum membangun
 

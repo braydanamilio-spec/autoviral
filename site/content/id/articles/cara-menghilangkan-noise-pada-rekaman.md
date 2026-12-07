@@ -13,7 +13,7 @@ anchors: menghilangkan noise pada audio|pengurangan noise gratis|ffmpeg afftdn|n
 sources: FFmpeg filters: afftdn, arnndn, anlmdn, highpass|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity manual: Noise Reduction|https://manual.audacityteam.org/man/noise_reduction.html;;MDN: noiseSuppression constraint|https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/noiseSuppression
 related: audio-loudness, srt-subtitles, sharpen-photo, ai-meeting-notes, free-ai-video-tools, compress-video
 level: Pemula
-value: Tabel gejala, hasil uji afftdn terukur yang menunjukkan pentingnya setelan noise floor, dan pengukur noise floor berbasis stdlib.
+value: Tabel gejala, hasil uji afftdn terukur yang menunjukkan pentingnya pengaturan noise floor, dan pengukur noise floor berbasis stdlib.
 format: troubleshooting
 opening: definition-contrast
 date: 2027-02-08
@@ -43,7 +43,7 @@ Pengurangan noise menurunkan suara tak diinginkan yang berada **di belakang** su
 Mengikuti manual (kami tidak menjalankan Audacity untuk panduan ini):
 
 1. Buka salinan rekaman Anda.
-2. Pilih bagian yang **hanya berisi noise**, misalnya jeda sebelum Anda bicara. Manual meminta minimal 2048 sampel; lebih panjang lebih baik.
+2. Pilih bagian yang **hanya berisi noise**, misalnya jeda sebelum Anda bicara. Manual meminta minimal 2.048 sampel; lebih panjang lebih baik.
 3. Buka **Effect > Noise Removal and Repair > Noise Reduction** dan tekan **Get Noise Profile**.
 4. Pilih audio yang akan dibersihkan lalu buka efeknya lagi.
 5. Sesuaikan, **Preview**, lalu terapkan.
@@ -63,12 +63,12 @@ ffmpeg -i in.mp4 -c:v copy -af "highpass=f=80,afftdn=nr=12:nf=-40" -c:a aac -b:a
 
 [Dokumentasi filter](https://ffmpeg.org/ffmpeg-filters.html) memberikan ini untuk `afftdn`:
 
-- `nr`: besar pengurangan dalam dB, bawaan 12, dari 0.01 hingga 97.
-- `nf`: perkiraan noise floor, bawaan -50, dari -80 hingga -20.
+- `nr`: besar pengurangan dalam dB, bawaan 12, dari 0,01 sampai 97.
+- `nf`: perkiraan noise floor, bawaan -50, dari -80 sampai -20.
 - `tn`: melacak noise floor yang berubah, bawaan nonaktif.
 - `om`: mode keluaran; `om=n` hanya mengeluarkan noise yang dibuang, berguna sebagai pemeriksaan dengar.
 
-Filter `highpass` membuang konten di bawah frekuensi cutoff. Nilai bawaan yang terdokumentasi adalah 3000 Hz, yang akan merusak ucapan, jadi selalu atur `f` sendiri. Nilai 80 Hz yang dipakai di sini adalah titik awal hati-hati dari kami; dengarkan suara yang berat.
+Filter `highpass` membuang konten di bawah frekuensi cutoff. Nilai bawaan yang terdokumentasi adalah 3.000 Hz, yang akan merusak ucapan, jadi selalu atur `f` sendiri. Nilai 80 Hz yang dipakai di sini adalah titik awal hati-hati dari kami; dengarkan suara yang berat.
 
 FFmpeg juga punya `anlmdn`, untuk noise broadband dengan metode non-local means, dan `arnndn`, denoiser ucapan berbasis jaringan saraf. `arnndn` membutuhkan berkas model yang harus Anda sediakan sendiri; pakai hanya yang berasal dari sumber tepercaya. Kami tidak menguji keduanya.
 
@@ -86,7 +86,7 @@ done
 echo "before noise=$(rms noisy.wav 0.5 1.5) tone=$(rms noisy.wav 4 6)"
 ```
 
-Hasil cetak dari proses kami:
+Keluaran dari proses kami:
 
 ```text
 highpass=f=80 noise=-38.767793 tone=-21.026134
@@ -98,7 +98,7 @@ before noise=-38.740530 tone=-21.002609
 
 Nilainya adalah level RMS dalam dBFS; semakin negatif semakin pelan.
 
-| Setelan | Bagian noise saja menjadi lebih pelan | Bagian nada berubah |
+| Pengaturan | Bagian noise saja menjadi lebih pelan | Bagian nada berubah |
 | --- | --- | --- |
 | High-pass pada 80 Hz | hampir tidak ada | hampir tidak ada |
 | `afftdn`, floor bawaan | sekitar 1 dB | hampir tidak ada |
@@ -187,7 +187,7 @@ Dekatkan mikrofon ke mulut, matikan kipas bila aman, tutup jendela, tambahkan pe
 
 ## Letak pengurangan noise dalam urutan kerja
 
-Bersihkan noise dulu, baru atur level, karena menaikkan volume rekaman juga menaikkan noisenya. Lihat [menormalkan volume](@guide:audio-loudness). Setelah itu [buat subtitle](@guide:srt-subtitles), dan baru di akhir [kompres videonya](@guide:compress-video). Untuk panggilan, lihat [AI untuk notulen rapat](@guide:ai-meeting-notes); untuk perangkat yang lebih luas, [tools AI video gratis](@guide:free-ai-video-tools) dan [checklist alur kerja gratis](@res:free-workflow). [Video Checker](/id/apps/video-checker/) bisa mengukur volume hasilnya, meski tidak mengukur noise.
+Bersihkan noise dulu, baru atur level, karena menaikkan volume rekaman juga menaikkan noisenya. Lihat [menormalkan volume](@guide:audio-loudness). Setelah itu [buat subtitle](@guide:srt-subtitles), dan baru di akhir [kompres videonya](@guide:compress-video). Untuk panggilan, lihat [AI untuk notulen rapat](@guide:ai-meeting-notes); untuk perangkat yang lebih luas, [alat AI video gratis](@guide:free-ai-video-tools) dan [Checklist alur kerja gratis](@res:free-workflow). [Video Checker](/id/apps/video-checker/) bisa mengukur volume hasilnya, meski tidak mengukur noise.
 
 ## Lebih dalam
 

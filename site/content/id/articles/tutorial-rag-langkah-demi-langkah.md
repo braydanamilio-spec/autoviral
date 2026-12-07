@@ -153,7 +153,7 @@ Excerpts:
 Question: How many days can I work from home?
 ```
 
-Hasil yang diharapkan: jawaban seperti "Up to 3 days per week [Remote work]". Lalu tanyakan hal yang tidak dibahas handbook, misalnya kebijakan cuti orang tua. Yang diharapkan: kalimat penolakan. Jika model menjawab dari ingatan, perketat instruksi "hanya dari kutipan". Untuk melangkah lebih jauh, ganti `embed` dengan panggilan model embedding sungguhan; pakai model yang sama untuk potongan dan pertanyaan, catat namanya, dan embed ulang semuanya jika diganti. [Panduan embeddings OpenAI](https://developers.openai.com/api/docs/guides/embeddings) adalah salah satu referensi yang mudah dibaca.
+Hasil yang diharapkan: jawaban seperti "Up to 3 days per week [Remote work]". Lalu tanyakan hal yang tidak dibahas handbook, misalnya kebijakan cuti orang tua. Yang diharapkan: kalimat penolakan. Jika model menjawab dari ingatan, perketat instruksi "hanya dari kutipan". Untuk melangkah lebih jauh, ganti `embed` dengan panggilan model embedding sungguhan; pakai model yang sama untuk potongan dan pertanyaan, catat namanya, dan embed ulang semuanya jika diganti. [Panduan embedding OpenAI](https://developers.openai.com/api/docs/guides/embeddings) adalah salah satu referensi yang mudah dibaca.
 
 ## Tidak berhasil
 
@@ -178,11 +178,11 @@ Tambahkan pencarian hybrid atau reranking hanya setelah versi dasar berfungsi da
 
 **Data langsung.** Jika ingin asisten mengambil data dari alat, bukan dari folder statis, lihat [tutorial server MCP](@guide:mcp-server-tutorial) kami. RAG menurunkan halusinasi tetapi tidak menghapusnya; lihat [halusinasi AI](@guide:hallucination).
 
-**Kapan ini TIDAK berlaku.** Jika seluruh handbook muat dengan nyaman di jendela konteks model dan jarang berubah, menempelkannya langsung bisa lebih baik daripada membangun pipeline. Jika Anda butuh jawaban terstruktur yang persis, seperti total, kueri basis data adalah alat yang lebih baik. Jalur tanpa kode, seperti mengunggah berkas ke asisten berbasis sumber, cukup untuk eksperimen pribadi tetapi memberi kendali lebih sedikit atas pemotongan dan pengambilan; biaya dan batasan bervariasi, jadi cek harga, dan lihat daftar tools AI gratis terbaik kami.
+**Kapan ini tidak berlaku:** Jika seluruh handbook muat dengan nyaman di jendela konteks model dan jarang berubah, menempelkannya langsung bisa lebih baik daripada membangun pipeline. Jika Anda butuh jawaban terstruktur yang persis, seperti total, kueri basis data adalah alat yang lebih baik. Jalur tanpa kode, seperti mengunggah berkas ke asisten berbasis sumber, cukup untuk eksperimen pribadi tetapi memberi kendali lebih sedikit atas pemotongan dan pengambilan; biaya dan batasan bervariasi, jadi cek harga, dan lihat [alat AI gratis terbaik](@guide:best-free-ai-tools) kami.
 
-## Mulai dengan checklist
+## Mulai dengan daftar periksa
 
-Sebelum mengarahkan ini ke dokumen sungguhan, telusuri [checklist awal RAG](@res:rag) gratis kami. Checklist itu mengubah tonggak di atas menjadi rencana satu halaman yang mencakup dokumen, pemotongan, pengujian, dan keamanan, sehingga masalah tertangkap di atas kertas, bukan di depan rekan kerja.
+Sebelum mengarahkan ini ke dokumen sungguhan, telusuri [Checklist RAG untuk Pemula](@res:rag) gratis kami. Daftar periksa itu mengubah tonggak di atas menjadi rencana satu halaman yang mencakup dokumen, pemotongan, pengujian, dan keamanan, sehingga masalah tertangkap di atas kertas, bukan di depan rekan kerja.
 
 ## Poin penting
 

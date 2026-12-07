@@ -59,7 +59,7 @@ Alasan tiap bagian: pembaca dan panjang menjaga fokus, nomor halaman dan kutipan
 | Bagian yang hilang | Lihat sekilas daftar isi dan tanyakan "apa yang tidak ada di ringkasan?" |
 | Kesimpulan | Baca kesimpulan penulis sendiri lalu bandingkan |
 
-Terakhir, di tiap chat tanyakan: "Daftar apa pun di dokumen yang bertentangan dengan atau membatasi kesimpulan di ringkasanmu." Ini sering memunculkan catatan yang sempat terbuang.
+Terakhir, di tiap chat tanyakan: "Daftar apa pun di dokumen yang bertentangan dengan atau membatasi kesimpulan di ringkasan Anda." Ini sering memunculkan catatan yang sempat terbuang.
 
 ## Skrip pemeriksa kutipan
 
@@ -123,13 +123,13 @@ Perkiraan waktu kasar, memakai asumsi kami sendiri dan bukan pengukuran: bila ri
 
 [Gemini Apps Help](https://support.google.com/gemini/answer/13275745) milik Google sendiri mengingatkan pengguna untuk memeriksa ulang jawaban. Jebakan dari praktik: angka dalam tabel dan grafik paling sering salah, persentase tanpa basisnya tercampur, dan teks yang diunggah bisa berisi instruksi yang ditujukan ke model, jadi jangan beri alat perangkum kemampuan mengirim atau menghapus apa pun. [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) adalah rujukan publik yang berguna tentang mengapa verifikasi penting.
 
-Sesuaikan prompt dengan dokumennya. Untuk makalah penelitian, minta pertanyaan, metode, sampel, temuan, dan keterbatasan (lihat [AI untuk jurnal penelitian](@guide:ai-for-research-papers)). Untuk laporan keuangan, minta angka persis seperti tertulis, dengan satuan dan periode. Untuk transkrip, minta keputusan, tugas, dan pertanyaan terbuka ([AI notulen rapat](@guide:ai-meeting-notes)). Untuk spreadsheet yang diekspor ke PDF, pertimbangkan data aslinya ([AI untuk Excel](@guide:ai-for-excel)). Pelajar dapat menambah tips belajar dari [tools AI untuk pelajar](@guide:ai-tools-for-students). Untuk mengotomatiskan sebagian nanti, coba tutorial n8n untuk pemula atau rangkuman alat AI gratis kami.
+Sesuaikan prompt dengan dokumennya. Untuk makalah penelitian, minta pertanyaan, metode, sampel, temuan, dan keterbatasan (lihat [AI untuk jurnal penelitian](@guide:ai-for-research-papers)). Untuk laporan keuangan, minta angka persis seperti tertulis, dengan satuan dan periode. Untuk transkrip, minta keputusan, tugas, dan pertanyaan terbuka ([AI notulen rapat](@guide:ai-meeting-notes)). Untuk spreadsheet yang diekspor ke PDF, pertimbangkan data aslinya ([AI untuk Excel](@guide:ai-for-excel)). Pelajar dapat menambah tips belajar dari [alat AI untuk pelajar](@guide:ai-tools-for-students). Untuk mengotomatiskan sebagian nanti, coba [tutorial n8n untuk pemula](@guide:n8n-tutorial-beginners) atau rangkuman [alat AI gratis](@guide:best-free-ai-tools) kami.
 
-**Kapan saran ini TIDAK berlaku.** Bila dokumennya pendek, baca saja. Bila ringkasan yang salah bisa merugikan seseorang, seperti teks medis atau hukum, gunakan keluaran AI hanya untuk menemukan bagian yang lalu Anda baca sendiri. Tulis sendiri rekomendasi akhir di ringkasan Anda; keputusan adalah pekerjaan manusia.
+**Kapan ini tidak berlaku:** Bila dokumennya pendek, baca saja. Bila ringkasan yang salah bisa merugikan seseorang, seperti teks medis atau hukum, gunakan keluaran AI hanya untuk menemukan bagian yang lalu Anda baca sendiri. Tulis sendiri rekomendasi akhir di ringkasan Anda; keputusan adalah pekerjaan manusia.
 
 Sebelum membagikan ringkasan apa pun yang dibantu AI, lewatkan dulu ke [daftar periksa cek fakta dan halusinasi](@res:hallucination) gratis kami agar setiap angka dan klaim diverifikasi lebih dulu.
 
-## Poin utama
+## Poin penting
 
 - Ringkasan cepat bukan ringkasan tepercaya; verifikasi adalah pekerjaan sebenarnya.
 - Siapkan berkas: teks terbaca, batas ukuran dipatuhi, data sensitif dihapus.

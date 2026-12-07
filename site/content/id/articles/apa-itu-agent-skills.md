@@ -5,7 +5,7 @@ seo_title: Apa Itu Agent Skills? Tulis SKILL.md Pertama
 description: Agent skills adalah folder instruksi yang dimuat agen AI saat perlu. Lihat format SKILL.md, perbaiki draf lemah, cek dengan Python, lalu uji.
 order: 243
 category: agents-tools
-tags: skill agen AI|berkas SKILL.md|Agen AI
+tags: skill agen AI|berkas SKILL.md|Agen
 tagkeys: agent-skills|skill-md|ai-agents
 flow: Temukan tugas berulang>Tulis deskripsi>Tulis langkah>Periksa berkas>Uji pemicuan
 glance: Skill adalah=folder berisi SKILL.md|Wajib=name dan description|Pemuatan=bertahap, hanya saat perlu
@@ -205,7 +205,7 @@ Skill adalah instruksi ditambah, mungkin, kode. Perlakukan pemasangannya seperti
 - Tinjau alat yang sudah disetujui di muka dengan cermat; bidang `allowed-tools` ditandai eksperimental dalam spesifikasi. Di Claude Code, skill di dalam repositori bisa memakainya untuk menjalankan alat tanpa bertanya kepada Anda, jadi periksa sebelum bekerja di repositori orang lain.
 - Cari baris yang diawali `!` diikuti perintah, atau blok kode yang dibuka dengan tiga backtick dan `!`. Claude Code bisa menjalankannya sebelum model membaca skill.
 
-Kebiasaan dalam [mereview kode buatan AI](@guide:review-ai-code) juga berlaku untuk skrip yang disertakan. Untuk referensi satu halaman tentang alatnya, lihat [cheat sheet Claude Code](@res:claude-code).
+Kebiasaan dalam [meninjau kode buatan AI](@guide:review-ai-code) juga berlaku untuk skrip yang disertakan. Untuk referensi satu halaman tentang alatnya, lihat [lembar contekan Claude Code](@res:claude-code).
 
 ## Lebih dalam
 

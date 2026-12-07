@@ -29,9 +29,9 @@ Versi singkat perbaikannya sama setiap kali. Biarkan AI memendekkan bagian membo
 
 ### Kesalahan 1: Meminta video alih-alih menajamkan janji
 
-**Yang terjadi.** Anda mendapat naskah generik yang bisa milik kanal mana saja.
-**Mengapa.** Model tidak tahu apa yang Anda uji, apa yang Anda yakini, atau siapa penontonnya, jadi ia merata-ratakan internet.
-**Perbaikan.** Minta dulu hanya pembingkaiannya, dan sebut penontonnya:
+**Yang terjadi:** Anda mendapat naskah generik yang bisa milik kanal mana saja.
+**Mengapa:** Model tidak tahu apa yang Anda uji, apa yang Anda yakini, atau siapa penontonnya, jadi ia merata-ratakan internet.
+**Perbaikan:** Minta dulu hanya pembingkaiannya, dan sebut penontonnya:
 
 > Saya membuat video untuk pemula tentang menyunting video di rumah. Ide: "mengapa laptop lama saya mengalahkan yang baru untuk menyunting". Beri saya lima cara membingkai ini sebagai janji yang jelas kepada penonton, masing-masing satu kalimat. Lalu daftar tiga pertanyaan yang akan diajukan penonton skeptis.
 
@@ -39,37 +39,37 @@ Pilih satu bingkai dan tulis di bagian atas catatan Anda. Semua setelahnya melay
 
 ### Kesalahan 2: Membiarkan model mengarang materi
 
-**Yang terjadi.** Kerangka berisi "tes" dan "hasil" yang tidak pernah Anda jalankan.
-**Mengapa.** Model mengisi celah dengan yakin, masalah yang kami jelaskan di [halusinasi AI](@guide:hallucination).
-**Perbaikan.** Tempel poin-poin Anda sendiri, catatan benchmark, atau transkrip suara dua menit, lalu minta kerangka lima sampai tujuh bagian dengan perkiraan durasi bicara tiap bagian. Akhiri dengan: "Bagian mana paling lemah atau paling mungkin membuat penonton pergi?" Untuk teknik lebih dalam lihat [panduan prompt engineering](@guide:prompt-engineering-guide).
+**Yang terjadi:** Kerangka berisi "tes" dan "hasil" yang tidak pernah Anda jalankan.
+**Mengapa:** Model mengisi celah dengan yakin, masalah yang kami jelaskan di [halusinasi AI](@guide:hallucination).
+**Perbaikan:** Tempel poin-poin Anda sendiri, catatan benchmark, atau transkrip suara dua menit, lalu minta kerangka lima sampai tujuh bagian dengan perkiraan durasi bicara tiap bagian. Akhiri dengan: "Bagian mana paling lemah atau paling mungkin membuat penonton pergi?" Untuk teknik lebih dalam lihat [panduan prompt engineering](@guide:prompt-engineering-guide).
 
 ## Kesalahan saat menulis naskah
 
 ### Kesalahan 3: Merekam draf pertama persis seperti tertulis
 
-**Yang terjadi.** Semua video mulai terdengar sama, dan tidak seperti Anda.
-**Mengapa.** Terlalu banyak mengandalkan draf AI meratakan suara ke gaya bawaan.
-**Perbaikan.** Berikan sampel suara (satu paragraf dari video lama) dan minta draf per potongan: hook, bagian utama, penutup. Lalu lakukan sentuhan manusia. Buang yang tidak akan Anda ucapkan, ganti contoh generik dengan cerita Anda, tambahkan detail yang hanya Anda tahu (nama model, pengaturan, kesalahan Anda sendiri), dan biarkan satu bagian tiap video sepenuhnya dengan kata-kata Anda.
+**Yang terjadi:** Semua video mulai terdengar sama, dan tidak seperti Anda.
+**Mengapa:** Terlalu banyak mengandalkan draf AI meratakan suara ke gaya bawaan.
+**Perbaikan:** Berikan sampel suara (satu paragraf dari video lama) dan minta draf per potongan: hook, bagian utama, penutup. Lalu lakukan sentuhan manusia. Buang yang tidak akan Anda ucapkan, ganti contoh generik dengan cerita Anda, tambahkan detail yang hanya Anda tahu (nama model, pengaturan, kesalahan Anda sendiri), dan biarkan satu bagian tiap video sepenuhnya dengan kata-kata Anda.
 
 ### Kesalahan 4: Membacakan klaim yang tidak diperiksa siapa pun
 
-**Yang terjadi.** Spesifikasi, harga, atau klaim kesehatan yang salah terekam kamera dan menetap di komentar selamanya.
-**Mengapa.** Kalimat yang lancar terasa benar. Spesifikasi dan harga juga berubah setelah model dilatih.
-**Perbaikan.** Gunakan buku klaim (lihat "Di balik layar" di bawah) dan tampilkan atau ucapkan "pada saat rekaman" atau "cek harga terkini".
+**Yang terjadi:** Spesifikasi, harga, atau klaim kesehatan yang salah terekam kamera dan menetap di komentar selamanya.
+**Mengapa:** Kalimat yang lancar terasa benar. Spesifikasi dan harga juga berubah setelah model dilatih.
+**Perbaikan:** Gunakan buku klaim (lihat "Di balik layar" di bawah) dan tampilkan atau ucapkan "pada saat rekaman" atau "cek harga terkini".
 
 ### Kesalahan 5: Percaya pada stempel waktu karangan
 
-**Yang terjadi.** Chapter mengarah ke momen yang salah.
-**Mengapa.** Model tidak pernah melihat suntingan akhir Anda, jadi ia menebak.
-**Perbaikan.** Minta deskripsi berisi ringkasan saja, lalu susun ulang semua stempel waktu dari potongan jadi.
+**Yang terjadi:** Chapter mengarah ke momen yang salah.
+**Mengapa:** Model tidak pernah melihat suntingan akhir Anda, jadi ia menebak.
+**Perbaikan:** Minta deskripsi berisi ringkasan saja, lalu susun ulang semua stempel waktu dari potongan jadi.
 
 ## Kesalahan saat terbit
 
 ### Kesalahan 6: Memilih judul paling memikat
 
-**Yang terjadi.** Anda menang klik tetapi kehilangan kepercayaan saat video tidak memenuhi janji judulnya.
-**Mengapa.** Meminta dua puluh opsi menghadiahi hype kecuali Anda menilainya.
-**Perbaikan.** Buat dua puluh, saring dua atau tiga, dan uji masing-masing:
+**Yang terjadi:** Anda menang klik tetapi kehilangan kepercayaan saat video tidak memenuhi janji judulnya.
+**Mengapa:** Meminta dua puluh opsi menghadiahi hype kecuali Anda menilainya.
+**Perbaikan:** Buat dua puluh, saring dua atau tiga, dan uji masing-masing:
 
 | Uji | Pertanyaan |
 | --- | --- |
@@ -80,15 +80,15 @@ Pilih satu bingkai dan tulis di bagian atas catatan Anda. Semua setelahnya melay
 
 ### Kesalahan 7: Menebak aturan pengungkapan
 
-**Yang terjadi.** Adegan sintetis realistis terbit tanpa label, dan Anda berisiko diberi label atau terkena sanksi.
-**Mengapa.** Aturannya menyangkut apa yang digambarkan konten, bukan apakah AI menyentuh alur kerja Anda, dan itu mudah tertukar.
-**Perbaikan.** Baca ulang halaman bantuan terkini sebelum tiap unggahan. Halaman YouTube tentang [pengungkapan konten yang diubah atau sintetis](https://support.google.com/youtube/answer/14328491) menjelaskan apa yang perlu label dan di mana mengaturnya di YouTube Studio. [Tulisan YouTube Blog](https://blog.youtube/news-and-events/disclosing-ai-generated-content) terkait memberi latar belakang, dan artikel terpisah menjelaskan bagaimana [pengungkapan "How this content was made"](https://support.google.com/youtube/answer/15447836) tampil bagi penonton. Jangan pernah meniru suara atau wajah orang nyata tanpa izin.
+**Yang terjadi:** Adegan sintetis realistis terbit tanpa label, dan Anda berisiko diberi label atau terkena sanksi.
+**Mengapa:** Aturannya menyangkut apa yang digambarkan konten, bukan apakah AI menyentuh alur kerja Anda, dan itu mudah tertukar.
+**Perbaikan:** Baca ulang halaman bantuan terkini sebelum tiap unggahan. Halaman YouTube tentang [pengungkapan konten yang diubah atau sintetis](https://support.google.com/youtube/answer/14328491) menjelaskan apa yang perlu label dan di mana mengaturnya di YouTube Studio. [Tulisan YouTube Blog](https://blog.youtube/news-and-events/disclosing-ai-generated-content) terkait memberi latar belakang, dan artikel terpisah menjelaskan bagaimana [pengungkapan "How this content was made"](https://support.google.com/youtube/answer/15447836) tampil bagi penonton. Jangan pernah meniru suara atau wajah orang nyata tanpa izin.
 
 ### Kesalahan 8: Menempel materi pribadi ke alat yang ketentuannya belum Anda baca
 
-**Yang terjadi.** Syarat sponsor yang belum diumumkan atau pesan pribadi berakhir di alat konsumen.
-**Mengapa.** Itu cara tercepat mendapat ringkasan.
-**Perbaikan.** Periksa dulu pengaturan data alat itu. Panduan kami tentang [memakai AI dengan aman](@guide:safety) mendaftar kebiasaan harian, dan rangkuman alat AI gratis kami membantu Anda menguji opsi tanpa membayar. Untuk mengotomatiskan langkah berulang seperti memindahkan catatan ke template, tutorial n8n untuk pemula adalah awal yang ringan.
+**Yang terjadi:** Syarat sponsor yang belum diumumkan atau pesan pribadi berakhir di alat konsumen.
+**Mengapa:** Itu cara tercepat mendapat ringkasan.
+**Perbaikan:** Periksa dulu pengaturan data alat itu. Panduan kami tentang [memakai AI dengan aman](@guide:safety) mendaftar kebiasaan harian, dan rangkuman [alat AI gratis](@guide:best-free-ai-tools) kami membantu Anda menguji opsi tanpa membayar. Untuk mengotomatiskan langkah berulang seperti memindahkan catatan ke templat, [tutorial n8n untuk pemula](@guide:n8n-tutorial-beginners) adalah awal yang ringan.
 
 ## Di balik layar: buku klaim dan tabel pengungkapan
 
@@ -117,11 +117,11 @@ Halaman itu juga menyebut bahwa kegagalan berulang untuk mengungkap dapat beruju
 
 Hitungan yang layak dilakukan: membuat 20 judul dan menguji 3 butuh beberapa menit, tetapi judul menyesatkan bisa menggerus kepercayaan penonton berbulan-bulan. Dua jebakan lagi: kerangka yang meniru video pesaing ketukan demi ketukan (tambahkan uji atau cerita Anda sendiri), dan kalender tanpa ritme. Pola solo yang bekerja: Senin pilih janji, Selasa kerangka dan kumpulkan bukti, Rabu draf dan perbaiki lewat suara, Kamis rekam dan sunting, Jumat judul, deskripsi, daftar periksa, dan terbit.
 
-**Kapan ini TIDAK berlaku.** Bila kanal Anda terutama media sintetis, berita, atau konten kesehatan, standar pengungkapan dan akurasinya lebih tinggi dan detail kebijakan lebih penting daripada tips mana pun di sini. Bila Anda sudah punya rutinitas naskah ringkas yang berhasil, tambahkan AI hanya pada langkah yang memperlambat Anda.
+**Kapan ini tidak berlaku:** Bila kanal Anda terutama media sintetis, berita, atau konten kesehatan, standar pengungkapan dan akurasinya lebih tinggi dan detail kebijakan lebih penting daripada tips mana pun di sini. Bila Anda sudah punya rutinitas naskah ringkas yang berhasil, tambahkan AI hanya pada langkah yang memperlambat Anda.
 
 Untuk mengubah pelajaran Anda sendiri menjadi rutinitas yang bisa diulang, unduh [daftar periksa alur kerja AI](@res:free-workflow) gratis kami dan sesuaikan dengan kanal Anda.
 
-## Poin utama
+## Poin penting
 
 - Pakai AI untuk bertukar ide, struktur, draf, dan daftar periksa; opini dan fakta tetap manusia.
 - Beri ia catatan atau transkrip Anda agar naskah terdengar seperti Anda.

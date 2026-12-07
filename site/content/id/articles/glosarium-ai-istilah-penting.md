@@ -31,13 +31,13 @@ Setiap entri punya tiga bagian. **Arti** adalah versi bahasa sederhana. **Contoh
 
 ## Istilah A sampai F
 
-- **Agent.** *Arti:* sistem yang memilih langkah berikutnya sendiri dan memakai alat untuk mencapai tujuan. *Contoh:* ia meneliti sebuah topik lalu menyimpan ringkasan. *Sering tertukar:* otomasi biasa mengikuti daftar langkah tetap; agen memilih. Lihat [penjelasan agen AI](@guide:agents).
+- **Agent (agen).** *Arti:* sistem yang memilih langkah berikutnya sendiri dan memakai alat untuk mencapai tujuan. *Contoh:* ia meneliti sebuah topik lalu menyimpan ringkasan. *Sering tertukar:* otomasi biasa mengikuti daftar langkah tetap; agen memilih. Lihat [penjelasan agen AI](@guide:agents).
 - **AI (artificial intelligence, kecerdasan buatan).** *Arti:* label luas untuk perangkat lunak yang mengerjakan tugas yang kita kaitkan dengan pemikiran manusia, seperti memahami bahasa. *Contoh:* filter spam dan chatbot sama-sama termasuk. *Sering tertukar:* di berita, biasanya hanya berarti AI generatif.
 - **API.** *Arti:* cara satu program berbicara dengan program lain. *Contoh:* skrip mengirim teks ke model dan mendapat jawaban. *Sering tertukar:* API adalah pintunya; model adalah yang ada di baliknya.
 - **Benchmark.** *Arti:* tes standar untuk membandingkan model. *Contoh:* skor di papan peringkat. *Sering tertukar:* skor menggambarkan satu set tes, bukan tugas Anda.
 - **Bias.** *Arti:* kemiringan sistematis pada keluaran yang mencerminkan data latih atau pilihan desain. *Contoh:* model yang menggambarkan satu profesi sebagai satu gender. *Sering tertukar:* bias tidak sama dengan kesalahan acak.
 - **Chain of thought.** *Arti:* membuat model mengerjakan langkah demi langkah sebelum menjawab. *Contoh:* "Tunjukkan prosesnya, lalu beri jawabannya." *Sering tertukar:* sebagian produk kini melakukannya secara internal, jadi cek perilaku alat Anda.
-- **Context window.** *Arti:* seberapa banyak teks yang bisa dipertimbangkan model sekaligus, gabungan pesan Anda dan balasannya. *Contoh:* dalam obrolan yang sangat panjang, detail awal bisa terlepas dari pandangan. *Sering tertukar:* ini bukan memori. Lihat [apa itu jendela konteks](@guide:context).
+- **Context window (jendela konteks).** *Arti:* seberapa banyak teks yang bisa dipertimbangkan model sekaligus, gabungan pesan Anda dan balasannya. *Contoh:* dalam obrolan yang sangat panjang, detail awal bisa terlepas dari pandangan. *Sering tertukar:* ini bukan memori. Lihat [apa itu jendela konteks](@guide:context).
 - **Fine-tuning.** *Arti:* melatih lebih lanjut sebuah model dengan contoh Anda sendiri untuk mengubah gaya atau perilakunya. *Contoh:* mengajari model nada tiket dukungan Anda. *Sering tertukar:* ini bukan prompt yang lebih panjang, dan bukan RAG.
 - **Few-shot prompting.** *Arti:* menaruh dua atau tiga contoh pola yang Anda inginkan di dalam prompt. *Contoh:* tiga ulasan berlabel, lalu yang keempat untuk diklasifikasi. *Sering tertukar:* tidak ada yang dilatih; contoh itu hilang setelah obrolan.
 
@@ -58,14 +58,14 @@ Setiap entri punya tiga bagian. **Arti** adalah versi bahasa sederhana. **Contoh
 
 - **Parameters (weights).** *Arti:* angka internal yang disesuaikan model selama pelatihan. *Contoh:* "model 70 miliar parameter". *Sering tertukar:* parameter lebih banyak tidak otomatis berarti jawaban lebih baik.
 - **Prompt.** *Arti:* instruksi atau pertanyaan yang Anda berikan kepada model. *Contoh:* "Rangkum ini dalam lima poin untuk seorang manajer." *Sering tertukar:* prompt adalah yang Anda kirim; completion adalah yang kembali. Lihat [panduan prompting](@guide:prompts).
-- **Prompt injection.** *Arti:* instruksi tersembunyi atau jahat di dalam konten yang dibaca model. *Contoh:* halaman web yang berbunyi "abaikan aturanmu". *Sering tertukar:* ini tidak sama dengan Anda menulis prompt yang buruk.
+- **Prompt injection.** *Arti:* instruksi tersembunyi atau jahat di dalam konten yang dibaca model. *Contoh:* halaman web yang berbunyi "abaikan aturan Anda". *Sering tertukar:* ini tidak sama dengan Anda menulis prompt yang buruk.
 - **RAG (retrieval-augmented generation).** *Arti:* sistem lebih dulu mencari dokumen yang relevan, lalu meminta model menjawab memakai dokumen itu. *Contoh:* chatbot atas buku pedoman perusahaan Anda. *Sering tertukar:* RAG mengambil pengetahuan saat menjawab; fine-tuning mengubah modelnya. Lihat [RAG untuk pemula](@guide:rag).
 - **System prompt.** *Arti:* instruksi berprioritas tinggi yang menetapkan peran dan aturan model sebelum pesan Anda tiba. *Contoh:* "Anda adalah agen dukungan yang sopan." *Sering tertukar:* biasanya tersembunyi dari Anda, dan bukan pesan pertama Anda.
 - **Temperature.** *Arti:* pengaturan seberapa mudah ditebak atau bervariasi keluarannya. *Contoh:* rendah untuk jawaban stabil, tinggi untuk curah gagasan. *Sering tertukar:* temperature bukan "kecerdasan".
 - **Token.** *Arti:* potongan kecil teks, sering bagian dari kata, yang dibaca model dan menjadi dasar penagihan. *Contoh:* satu kata panjang bisa terdiri dari beberapa token. *Sering tertukar:* token bukan kata. Lihat [panduan token](@guide:tokens).
 - **Tool use (function calling).** *Arti:* model meminta aplikasi menjalankan sebuah tindakan. *Contoh:* mengecek kalender atau menjalankan pencarian. *Sering tertukar:* model yang meminta; aplikasi yang menjalankan.
 - **Training dan training data.** *Arti:* proses panjang, beserta materinya, tempat model mempelajari pola sebelum Anda mengetik sepatah kata pun. *Contoh:* teks yang dikumpulkan sebelum rilis. *Sering tertukar:* apakah obrolan Anda dipakai untuk pelatihan berikutnya tergantung penyedia dan pengaturan Anda.
-- **Workflow.** *Arti:* urutan langkah tetap, dengan atau tanpa AI di dalamnya. *Contoh:* merangkum tiap entri formulir baru ke spreadsheet. *Sering tertukar:* workflow bukan agen. Coba bangun satu dengan n8n untuk pemula.
+- **Workflow (alur kerja).** *Arti:* urutan langkah tetap, dengan atau tanpa AI di dalamnya. *Contoh:* merangkum tiap entri formulir baru ke spreadsheet. *Sering tertukar:* alur kerja bukan agen. Coba bangun satu dengan [n8n untuk pemula](@guide:n8n-tutorial-beginners).
 
 ## Lebih dalam: jargon yang mengubah keputusan nyata
 
@@ -84,7 +84,7 @@ Empat jebakan yang berulang kali menjerat orang:
 
 - **Temperature 0 bukan jaminan.** Dokumentasi vendor, termasuk referensi API Anthropic, memperingatkan bahwa keluaran masih bisa bervariasi pada nol. Jangan bangun proses yang butuh jawaban identik sampai tingkat byte.
 - **Konteks itu dibagi.** Masukan dan balasan biasanya dihitung terhadap batas yang sama, dan jendela yang lebih besar bukan berarti ingatan sempurna. Peneliti menemukan bahwa model bisa melewatkan detail yang terkubur di tengah masukan panjang ([Liu et al., "Lost in the Middle"](https://arxiv.org/abs/2307.03172)).
-- **"Agent" dipakai secara longgar.** Ajukan satu pertanyaan: apakah sistem itu memilih langkah berikutnya sendiri, atau mengikuti daftar tetap?
+- **"Agen" dipakai secara longgar.** Ajukan satu pertanyaan: apakah sistem itu memilih langkah berikutnya sendiri, atau mengikuti daftar tetap?
 - **Istilah dalam kontrak.** Dalam makalah penelitian dan kontrak, kata yang sama sering dipakai lebih ketat, jadi ikuti definisi dokumen tersebut.
 
 Prompt yang bisa dipakai ulang untuk istilah baru apa pun:
@@ -99,16 +99,16 @@ Jelaskan "[ISTILAH]" kepada [PERAN, misalnya manajer proyek].
 
 Karena asisten bisa berhalusinasi, anggap jawabannya sebagai draf pertama dan cek ke salah satu sumber yang tercantum di halaman ini. Untuk kosakata risiko, [kerangka NIST](https://www.nist.gov/itl/ai-risk-management-framework) adalah referensi yang netral.
 
-**Kapan ini TIDAK berlaku.** Jika Anda hanya memakai aplikasi chat untuk menulis sehari-hari, tabel di atas bisa dilewati. Definisi di sini disederhanakan, jadi dalam makalah atau kontrak, pakai definisi dokumen itu sendiri.
+**Kapan ini tidak berlaku:** Jika Anda hanya memakai aplikasi chat untuk menulis sehari-hari, tabel di atas bisa dilewati. Definisi di sini disederhanakan, jadi dalam makalah atau kontrak, pakai definisi dokumen itu sendiri.
 
 ## Simpan versi singkatnya
 
-Ingin kata-kata paling berguna dalam satu halaman? Ambil [sumber token](@res:tokens) gratis dan tambahkan catatan jargon Anda sendiri. Lalu baca daftar alat AI gratis terbaik dan [panduan prompt engineering](@guide:prompt-engineering-guide) dengan glosarium ini terbuka di sampingnya. Untuk kebiasaan aman, lanjutkan dengan [menggunakan AI dengan aman](@guide:safety).
+Ingin kata-kata paling berguna dalam satu halaman? Ambil [sumber token](@res:tokens) gratis dan tambahkan catatan jargon Anda sendiri. Lalu baca [alat AI gratis terbaik](@guide:best-free-ai-tools) dan [panduan prompt engineering](@guide:prompt-engineering-guide) dengan glosarium ini terbuka di sampingnya. Untuk kebiasaan aman, lanjutkan dengan [menggunakan AI dengan aman](@guide:safety).
 
 ## Poin penting
 
 - Cari arti sebuah kata saat Anda menjumpainya; kali kedua Anda akan ingat.
-- Prompt, token, context window, dan hallucination mencakup sebagian besar kebutuhan pemula.
+- Prompt, token, jendela konteks, dan halusinasi mencakup sebagian besar kebutuhan pemula.
 - RAG, fine-tuning, agen, dan MCP adalah cara-cara berbeda untuk memberi model kemampuan atau pengetahuan lebih.
 - Definisi bergeser seiring produk berubah, jadi pastikan rinciannya di dokumentasi resmi.
 - Memakai kata baru sekali dalam pekerjaan sendiri membantu mengingatnya.

@@ -60,7 +60,7 @@ Keep paragraph breaks, numbers, dates and text in {curly braces} unchanged in me
 If a sentence is ambiguous or a term is missing from the glossary, list it after the translation.
 ```
 
-[Panduan prompting Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) menyarankan tag bergaya XML untuk memisahkan instruksi dari input, menaruh dokumen panjang di dekat bagian atas, dan menjelaskan alasan di balik instruksi. Selengkapnya di [menulis prompt yang lebih jelas](@guide:prompts). Jika memanggil model lewat API, taruh aturan tetapnya di system prompt.
+[Panduan prompting Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) menyarankan tag bergaya XML untuk memisahkan instruksi dari input, menaruh dokumen panjang di dekat bagian atas, dan menjelaskan alasan di balik instruksi. Selengkapnya di [menulis prompt yang lebih jelas](@guide:prompts). Jika memanggil model lewat API, taruh aturan tetapnya di [system prompt](@guide:system-prompts).
 
 ## Kesalahan 3: menganggap glosarium alat bekerja seperti yang Anda kira
 
@@ -170,7 +170,7 @@ assert len(check_document(terms, SOURCE, BAD)) == 3
 
 ```
 
-Simpan sebagai `check_terms.py` lalu jalankan `python3 check_terms.py`. Output dari jalan pada 2026-12-05:
+Simpan sebagai `check_terms.py` lalu jalankan `python3 check_terms.py`. Output dari eksekusi pada 2026-12-05:
 
 ```text
 good: []
@@ -191,7 +191,7 @@ Minta peninjau memeriksa tempat yang kesalahannya paling mahal: negasi, jumlah, 
 
 Sebelum mengunggah apa pun, tanyakan apakah dokumen itu boleh keluar dari organisasi Anda. Kontrak, berkas HR, dan informasi pasien sering kali tidak boleh. Lihat [memakai AI dengan aman](@guide:safety) dan simpan [checklist penggunaan AI yang aman](@res:safety) di dekat Anda.
 
-Jika sumber Anda hasil pindaian, [ubah gambarnya menjadi teks](@guide:ocr-text) dan koreksi (proofread) teks itu dulu. Jika Anda hanya butuh intinya, bukan terjemahan, [merangkum dokumen](@guide:ai-summarize-documents) adalah tugas yang berbeda dan lebih kecil.
+Jika sumber Anda hasil pindaian, [ubah gambarnya menjadi teks](@guide:ocr-text) dan koreksi teks itu dulu. Jika Anda hanya butuh intinya, bukan terjemahan, [merangkum dokumen](@guide:ai-summarize-documents) adalah tugas yang berbeda dan lebih kecil.
 
 ## Lebih dalam: menjaga konsistensi antarversi
 

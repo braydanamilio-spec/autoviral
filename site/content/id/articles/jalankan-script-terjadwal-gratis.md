@@ -1,15 +1,15 @@
 ---
 id: schedule-scripts
-title: Menjalankan Script Terjadwal Gratis: Sebuah Runbook
-seo_title: Menjalankan Script Terjadwal Gratis: Sebuah Runbook
-description: Jadwalkan script dengan cron, launchd, Task Scheduler, atau GitHub Actions, tambahkan log dan heartbeat, lalu ikuti runbook saat job diam-diam berhenti.
+title: Menjalankan Skrip Terjadwal Gratis: Sebuah Runbook
+seo_title: Menjalankan Skrip Terjadwal Gratis: Sebuah Runbook
+description: Jadwalkan skrip dengan cron, launchd, Task Scheduler, atau GitHub Actions, tambahkan log dan heartbeat, lalu ikuti runbook saat job diam-diam berhenti.
 order: 232
 category: workflows
 tags: tugas cron|penjadwalan tugas|pembuatan skrip
 tagkeys: cron|task-scheduling|scripting
 flow: Jalankan manual>Bungkus dengan log dan lock>Pilih penjadwal>Uji sekarang>Pantau heartbeat
 glance: Biaya=Gratis di komputer sendiri|Risiko utama=Gagal tanpa suara|Cek dulu=Apakah mesinnya menyala
-anchors: menjalankan script terjadwal|cron job untuk pemula|jadwalkan script Python|launchd vs cron
+anchors: menjalankan skrip terjadwal|cron job untuk pemula|jadwalkan skrip Python|launchd vs cron
 sources: crontab(5) manual page|https://man7.org/linux/man-pages/man5/crontab.5.html;;Apple: scheduling timed jobs (archived)|https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html;;GitHub Docs: schedule event|https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule;;GitHub Docs: Actions billing|https://docs.github.com/en/billing/concepts/product-billing/github-actions
 related: automation, api-key-safety, ai-crawlers, rate-limit-429, git-for-ai-coding
 level: Pemula
@@ -23,7 +23,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Bagaimana menjalankan script setiap pagi tanpa membayar server? Pakai penjadwal yang sudah ada di sistem Anda: **cron** di Linux, **launchd** di Mac, **Task Scheduler** di Windows. Jika komputer Anda sering mati, workflow GitHub Actions terjadwal adalah alternatif gratis yang patut dilihat. Dalam semua kasus, panggil script dengan path lengkap, tulis log, dan catat kapan terakhir berhasil agar Anda tahu saat ia berhenti.
+Bagaimana menjalankan skrip setiap pagi tanpa membayar server? Pakai penjadwal yang sudah ada di sistem Anda: **cron** di Linux, **launchd** di Mac, **Task Scheduler** di Windows. Jika komputer Anda sering mati, alur kerja GitHub Actions terjadwal adalah alternatif gratis yang patut dilihat. Dalam semua kasus, panggil skrip dengan path lengkap, tulis log, dan catat kapan terakhir berhasil agar Anda tahu saat ia berhenti.
 
 Kami menjalankan pembungkus Python di bawah. Potongan cron, launchd, Task Scheduler, dan GitHub Actions mengikuti dokumentasi dan halaman manual yang ditautkan, tetapi tidak kami jalankan sebagai job terjadwal, jadi ujilah masing-masing di sistem Anda sendiri.
 
@@ -38,11 +38,11 @@ Halaman ini adalah runbook. Pertama, siapkan job sehingga kegagalan terlihat. La
 | Task Scheduler | Windows | Pengaturan akun dan logon berpengaruh |
 | GitHub Actions | Job yang tidak butuh berkas lokal | Eksekusi bisa terlambat atau dibatalkan |
 
-Jika job membaca berkas di laptop Anda, biarkan di laptop. Jika hanya memanggil layanan web publik, runner yang di-hosting bisa dipakai. Untuk alur yang menghubungkan aplikasi tanpa kode, baca cara kerja otomatisasi AI sebelum menulis script sama sekali. Perencana otomatisasi pertama membantu Anda mencatat pemicu, langkah, dan rencana kegagalan.
+Jika job membaca berkas di laptop Anda, biarkan di laptop. Jika hanya memanggil layanan web publik, runner yang di-hosting bisa dipakai. Untuk alur yang menghubungkan aplikasi tanpa kode, baca [cara kerja otomatisasi AI](@guide:automation) sebelum menulis skrip sama sekali. [Perencana otomatisasi pertama](@res:automation) membantu Anda mencatat pemicu, langkah, dan rencana kegagalan.
 
 ## Sebelum menjadwalkan: buat job aman berjalan tanpa pengawasan
 
-Penjadwal menjalankan script Anda tanpa ada yang menonton. Periksa poin-poin ini dulu:
+Penjadwal menjalankan skrip Anda tanpa ada yang menonton. Periksa poin-poin ini dulu:
 
 - Bisa dijalankan dari folder mana pun, karena path dibangun dari lokasinya sendiri.
 - Tidak pernah menunggu input keyboard.
@@ -174,7 +174,7 @@ Buka tabel Anda dengan `crontab -e`. Setiap baris berisi lima kolom waktu lalu p
 
 Muat dengan `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.daily-job.plist`. Jalankan segera dengan `launchctl kickstart gui/$(id -u)/local.daily-job`. Periksa dengan `launchctl print` dan target yang sama. `launchctl bootout` dengan target itu menghapusnya.
 
-macOS dapat menghalangi job latar belakang membaca folder Desktop, Documents, atau Downloads Anda, jadi simpan script dan berkasnya di tempat lain, misalnya `~/jobs`.
+macOS dapat menghalangi job latar belakang membaca folder Desktop, Documents, atau Downloads Anda, jadi simpan skrip dan berkasnya di tempat lain, misalnya `~/jobs`.
 
 Menurut manual `launchd.plist` di macOS, job kalender yang terlewat saat tidur akan dimulai ketika Mac bangun. Job `StartInterval` melewatkan pemicuan itu. Keduanya tidak berjalan saat Mac dimatikan.
 
@@ -192,7 +192,7 @@ Ganti path Python dengan yang ditampilkan `where python`. Untuk percobaan pertam
 
 ## Gunakan GitHub Actions saat komputer Anda mati
 
-Letakkan berkas workflow di `.github/workflows/`:
+Letakkan berkas alur kerja di `.github/workflows/`:
 
 ```yaml
 name: daily-job
@@ -216,8 +216,8 @@ Soal biaya, [halaman penagihan GitHub](https://docs.github.com/en/billing/concep
 
 Kerjakan berurutan dan berhenti pada jawaban pertama.
 
-1. **Jalankan manual** dengan perintah persis yang dipakai penjadwal. Jika gagal di sini, masalahnya ada pada script.
-2. **Lihat log.** Tidak ada baris baru sama sekali berarti script tidak pernah dimulai. Baris "skipped" berarti lock sedang dipegang. Baris "failed" disertai errornya. "start" tanpa "done" maupun "failed" berarti masih berjalan, macet, atau dimatikan paksa.
+1. **Jalankan manual** dengan perintah persis yang dipakai penjadwal. Jika gagal di sini, masalahnya ada pada skrip.
+2. **Lihat log.** Tidak ada baris baru sama sekali berarti skrip tidak pernah dimulai. Baris "skipped" berarti lock sedang dipegang. Baris "failed" disertai errornya. "start" tanpa "done" maupun "failed" berarti masih berjalan, macet, atau dimatikan paksa.
 3. **Periksa mesin.** Apakah menyala dan tidak tidur pada waktu itu?
 4. **Periksa jadwal.** Pastikan zona waktu dan kelima kolomnya.
 5. **Periksa lingkungan.** Bandingkan path lengkap, folder kerja, akun pengguna, dan izin.
@@ -244,12 +244,12 @@ Lock di sini sengaja dibuat sederhana. Ia menganggap lock yang lebih tua dari sa
 
 Perubahan waktu musim panas (daylight saving) bisa membuat suatu waktu lokal terjadi dua kali atau tidak sama sekali. Menjadwalkan di luar jam pergantian, atau memakai UTC, menghindari persoalan ini.
 
-## Poin utama
+## Poin penting
 
-- Jalankan dulu script secara manual dengan perintah persis milik penjadwal.
+- Jalankan dulu skrip secara manual dengan perintah persis milik penjadwal.
 - Catat awal, hasil, dan keberhasilan terakhir.
 - Anggap mesin bisa saja tidur, dan putuskan apakah jadwal yang terlewat itu penting.
-- Tinjau setiap script buatan AI sebelum membiarkannya tanpa pengawasan, dengan [rutinitas review kode](@guide:review-ai-code) ini.
+- Tinjau setiap skrip buatan AI sebelum membiarkannya tanpa pengawasan, dengan [rutinitas review kode](@guide:review-ai-code) ini.
 
 ## Pertanyaan yang sering diajukan
 
@@ -261,12 +261,11 @@ Cron biasa melewatinya dan menunggu jadwal berikutnya, menurut panduan Apple. Di
 
 Apple menyarankan launchd. Cron masih cocok untuk percobaan pribadi singkat, tetapi launchd menangani mode tidur lebih baik untuk job kalender.
 
-### Bisakah saya menjadwalkan script Python gratis tanpa server?
+### Bisakah saya menjadwalkan skrip Python gratis tanpa server?
 
-Bisa. Gunakan penjadwal komputer Anda sendiri, atau workflow GitHub Actions terjadwal dalam batas yang dijelaskan di atas.
+Bisa. Gunakan penjadwal komputer Anda sendiri, atau alur kerja GitHub Actions terjadwal dalam batas yang dijelaskan di atas.
 
 ### Bagaimana saya tahu job terjadwal diam-diam berhenti?
 
 Catat waktu setiap keberhasilan dan periksa usianya dari tempat lain. Kotak masuk tanpa pesan error tidak membuktikan job berjalan.
 
-→ [Cara Menyimpan API Key dengan Aman dan Menangani Kebocoran](@guide:api-key-safety) · [Git untuk Coding AI: Checkpoint dan Undo Aman](@guide:git-for-ai-coding) · [Checklist Penggunaan AI yang Aman (siap cetak)](@res:safety)

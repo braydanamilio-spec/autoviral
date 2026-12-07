@@ -11,20 +11,20 @@ tagkeys: llm|language-models|ai-basics
 flow: Teks dipecah jadi token>Model menghitung kemungkinan>Memilih token berikutnya>Mengulang>Jawaban utuh
 glance: Definisi=model bahasa besar yang dilatih dari banyak teks|Cara kerja=memprediksi token berikutnya|Batasan=bisa keliru dan terbatas pada konteks
 anchors: LLM adalah|apa itu LLM|model bahasa besar|large language model|LLM itu apa
-sources: Dokumentasi Claude, ikhtisar model|https://platform.claude.com/docs/en/about-claude/models/overview;;Google, panduan machine learning tentang model bahasa besar|https://developers.google.com/machine-learning/resources/intro-llms;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;OpenAI Help Center, praktik terbaik prompt|https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api
+sources: Vaswani et al., Attention Is All You Need (arXiv)|https://arxiv.org/abs/1706.03762;;Ouyang et al., Training language models to follow instructions with human feedback (arXiv)|https://arxiv.org/abs/2203.02155;;Google for Developers: Machine Learning Crash Course|https://developers.google.com/machine-learning/crash-course;;Anthropic: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 related: tokens, context, hallucination
 level: Pemula
-value: A runnable 15-line bigram next-word toy in Python that shows why the same prompt gives different answers, plus a when-to-use-an-LLM-vs-search-calculator-rules decision list.
+value: Demo temperature dan softmax 15 baris yang bisa dijalankan untuk membuat pengambilan token berikutnya terasa nyata, plus tabel keputusan kapan LLM, mesin pencari, atau kode biasa yang tepat.
 verified: 2026-12-02
 format: explainer-deep
 opening: question
 ---
 
-Kalau model bahasa besar hanya menebak kata berikutnya, bagaimana ia bisa menulis satu esai utuh? Jawaban jujurnya: "menebak kata berikutnya" jauh lebih kaya daripada kedengarannya. Panduan ini menjelaskan **apa itu LLM** dengan membongkar mesinnya lapis demi lapis. LLM, atau large language model (model bahasa besar), adalah teknologi di balik ChatGPT, Claude, Gemini, dan banyak asisten lain. Kamu tidak perlu matematika, tetapi kita turun sampai demo yang bisa dijalankan.
+Kalau model bahasa besar hanya menebak kata berikutnya, bagaimana ia bisa menulis satu esai utuh? Jawaban jujurnya: "menebak kata berikutnya" jauh lebih kaya daripada kedengarannya. Panduan ini menjelaskan **apa itu LLM** dengan membongkar mesinnya lapis demi lapis. LLM, atau large language model (model bahasa besar), adalah teknologi di balik ChatGPT, Claude, Gemini, dan banyak asisten lain. Anda tidak perlu matematika, tetapi kita turun sampai demo yang bisa dijalankan.
 
 ## Satu analogi: pelengkap otomatis yang membaca satu perpustakaan
 
-Bayangkan baris saran kata di atas keyboard ponsel. Setelah "selamat pagi" ia menawarkan tiga kata. Sekarang bayangkan versi yang dilatih bukan dari pesanmu, melainkan dari kumpulan raksasa buku, artikel, kode, dan percakapan, serta dilatih mengikuti instruksi, bukan sekadar melanjutkan kalimat. Beri ia "Kucing itu duduk di atas" dan ia condong ke "tikar" atau "lantai". Beri satu paragraf lalu minta melanjutkan, dan ia terus memilih potongan berikutnya, berulang-ulang.
+Bayangkan baris saran kata di atas keyboard ponsel. Setelah "selamat pagi" ia menawarkan tiga kata. Sekarang bayangkan versi yang dilatih bukan dari pesan Anda, melainkan dari kumpulan raksasa buku, artikel, kode, dan percakapan, serta dilatih mengikuti instruksi, bukan sekadar melanjutkan kalimat. Beri ia "Kucing itu duduk di atas" dan ia condong ke "tikar" atau "lantai". Beri satu paragraf lalu minta melanjutkan, dan ia terus memilih potongan berikutnya, berulang-ulang.
 
 Analogi ini punya batas, dan kami tandai di sepanjang jalan. Keyboard ponsel hanya melihat satu-dua kata terakhir. LLM melihat seluruh percakapan sejauh ini. Perbedaan itulah yang melahirkan esai.
 
@@ -55,7 +55,7 @@ Setiap jawaban adalah putaran ini yang dijalankan berkali-kali. Pelatihan menent
 
 ### Token: yang sebenarnya dibaca model
 
-Model tidak membaca kata seperti kamu. Teks dipotong menjadi **token**: kadang satu kata utuh, kadang bagian kata, tanda baca, atau spasi. Tiap token menjadi deretan angka. Batas, kecepatan, dan tagihan biasanya dihitung dalam token, bukan kata. Panduan [apa itu token](@guide:tokens) punya contohnya, dan [lembar contekan token](@res:tokens) gratis membantu memperkirakan biaya dan batas.
+Model tidak membaca kata seperti Anda. Teks dipotong menjadi **token**: kadang satu kata utuh, kadang bagian kata, tanda baca, atau spasi. Tiap token menjadi deretan angka. Batas, kecepatan, dan tagihan biasanya dihitung dalam token, bukan kata. Panduan [apa itu token](@guide:tokens) punya contohnya, dan [lembar contekan token](@res:tokens) gratis membantu memperkirakan biaya dan batas.
 
 ### Attention: bagaimana "-nya" menemukan bendanya
 
@@ -72,7 +72,7 @@ Pelatihan berlangsung bertahap, dan rinciannya berbeda antarperusahaan.
 | Pelatihan umpan balik | Umpan balik manusia atau otomatis meranking jawaban; model diarahkan ke yang disukai | Lebih membantu, lebih aman, format lebih rapi |
 | Evaluasi | Tim menguji kesalahan, bias, dan penyalahgunaan | Perbaikan dan versi baru |
 
-Makalah tentang [melatih model mengikuti instruksi dengan umpan balik manusia](https://arxiv.org/abs/2203.02155) menggambarkan satu cara berpengaruh untuk tahap umpan balik. Untuk dasar yang lebih luas, ada [panduan Google tentang LLM](https://developers.google.com/machine-learning/resources/intro-llms) dan [ikhtisar model Claude](https://platform.claude.com/docs/en/about-claude/models/overview) sebagai contoh dokumentasi penyedia.
+Makalah tentang [melatih model mengikuti instruksi dengan umpan balik manusia](https://arxiv.org/abs/2203.02155) menggambarkan satu cara berpengaruh untuk tahap umpan balik. [Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course) gratis dari Google adalah langkah lanjutan yang terstruktur.
 
 ### Mengapa sebuah esai bisa muncul
 
@@ -99,15 +99,15 @@ for t in (0.2, 1.0, 2.0):
 print(random.choices(tokens, weights=softmax(logits, 1.0))[0])
 ```
 
-Pada temperature 0,2 "tikar" mendapat sekitar 0,99; pada 2,0 turun ke sekitar 0,47 dan kata yang kecil kemungkinannya mendapat bagian lebih besar. Temperature rendah membuat keluaran lebih stabil, yang tinggi lebih bervariasi. Bahkan pada pengaturan sangat rendah, model yang di-host sering tidak sepenuhnya bisa direproduksi, jadi jangan membuat uji yang menuntut teks identik dua kali. [Panduan prompt](@guide:prompts) menunjukkan cara bereksperimen dengan pengaturan ini.
+Pada temperature 0,2 "tikar" mendapat sekitar 0,99; pada 2,0 turun ke sekitar 0,47 dan kata yang kecil kemungkinannya mendapat bagian lebih besar. Temperature rendah membuat keluaran lebih stabil, yang tinggi lebih bervariasi. Bahkan pada pengaturan sangat rendah, model yang di-host sering tidak sepenuhnya bisa direproduksi, jadi jangan membuat uji yang menuntut teks identik dua kali. [Panduan prompt](@guide:prompts) kami menunjukkan cara bereksperimen dengan pengaturan ini, dan [praktik terbaik prompting dari Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) membahas sisi instruksinya.
 
 ## Di mana analogi patah: batas dan alat yang tepat
 
-**Apa yang bukan LLM.** Ia bukan mesin pencari: kecuali tersambung ke alat pencarian atau dokumen, ia menghasilkan teks dari pola, bukan mencari rujukan. Ia bukan basis data fakta: ia menyimpan pola statistik, sehingga bisa mencampur atau mengarang detail. Kefasihannya adalah sifat tulisannya, bukan jaminan akurasi. Kerangka seperti [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) mengingatkan agar risiko ini dikelola, bukan diabaikan.
+**Apa yang bukan LLM.** Ia bukan mesin pencari: kecuali tersambung ke alat pencarian atau dokumen, ia menghasilkan teks dari pola, bukan mencari rujukan. Ia bukan basis data fakta: ia menyimpan pola statistik, sehingga bisa mencampur atau mengarang detail. Kefasihannya adalah sifat tulisannya, bukan jaminan akurasi.
 
 **Mengapa ia mengarang.** Tujuannya adalah kelanjutan yang masuk akal, jadi ketika informasi andal tidak ada, teks yang paling masuk akal bisa salah. Lebih mungkin terjadi pada fakta langka, peristiwa terbaru, kutipan persis, angka, dan referensi. Lihat [halusinasi AI](@guide:hallucination).
 
-**Ingatan adalah jendela konteks.** Model hanya "melihat" token di dalam jendelanya: pesanmu, balasannya, serta berkas atau hasil alat. Ia tidak membawa ingatan tersembunyi dari chat lalu kecuali fitur memori aktif. Lihat [jendela konteks](@guide:context).
+**Ingatan adalah jendela konteks.** Model hanya "melihat" token di dalam jendelanya: pesan Anda, balasannya, serta berkas atau hasil alat. Ia tidak membawa ingatan tersembunyi dari chat lalu kecuali fitur memori aktif. Lihat [jendela konteks](@guide:context).
 
 **Biaya dan batas pengetahuan.** Pada desain transformer standar, kerja attention tumbuh lebih cepat daripada linear terhadap panjang masukan, salah satu sebab masukan panjang lebih mahal dan lebih lambat. Penyedia menagih per token dan menerbitkan harga terkini. Model juga tidak tahu apa pun setelah data pelatihannya berakhir kecuali ada alat yang memasoknya.
 
@@ -116,15 +116,15 @@ Pada temperature 0,2 "tikar" mendapat sekitar 0,99; pada 2,0 turun ke sekitar 0,
 | Menyusun draf, menulis ulang, merangkum teks yang diberikan | LLM | Bahasa adalah kekuatannya |
 | Mencari fakta terbaru | Mesin pencari, atau LLM dengan pencarian | Butuh sumber segar yang bisa dikutip |
 | Hitungan, tanggal, jumlah yang pasti | Kode atau kalkulator | Deterministik dan bisa diuji |
-| Jawaban dari dokumenmu | LLM plus pengambilan dokumen ([RAG](@guide:rag)) | Memberinya teks yang tepat untuk dibaca |
+| Jawaban dari dokumen Anda | LLM plus pengambilan dokumen ([RAG](@guide:rag)) | Memberinya teks yang tepat untuk dibaca |
 
-Kebiasaan praktis mengikuti mekanismenya: bersikap spesifik (lihat [menulis prompt yang lebih baik](@guide:prompts) dan [OpenAI tentang praktik terbaik prompt](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api)), sertakan teks sumber saat fakta penting, periksa nama, angka, tanggal, dan kutipan, dan perlakukan jawaban pertama sebagai draf. Bila model diberi alat untuk bertindak, itu masuk wilayah [agen AI](@guide:agents), dan kebiasaan di [memakai AI dengan aman](@guide:safety) makin penting.
+Kebiasaan praktis mengikuti mekanismenya: bersikap spesifik (lihat [menulis prompt yang lebih baik](@guide:prompts) dan [panduan prompt engineering](@guide:prompt-engineering-guide)), sertakan teks sumber saat fakta penting, periksa nama, angka, tanggal, dan kutipan, dan perlakukan jawaban pertama sebagai draf. Daftar [alat AI gratis terbaik](@guide:best-free-ai-tools) kami menunjukkan perbedaan antar asisten.
 
-**Kapan ini tidak berlaku.** Gambaran "menebak token berikutnya" akurat untuk mekanisme inti, tetapi produk nyata menambahkan tahap pelatihan, alat, pencarian, dan kadang langkah penalaran tambahan. Untuk sistem seperti itu, "ia hanya menebak kata berikutnya" meremehkan apa yang dilakukan produknya, sedangkan "ia memahami" melebih-lebihkan. Ukuran model sering tidak dipublikasikan, jadi skeptislah pada satu angka parameter yang dikutip.
+**Kapan ini tidak berlaku:** Gambaran "menebak token berikutnya" akurat untuk mekanisme inti, tetapi produk nyata menambahkan tahap pelatihan, alat, pencarian, dan kadang langkah penalaran tambahan. Untuk sistem seperti itu, "ia hanya menebak kata berikutnya" meremehkan apa yang dilakukan produknya, sedangkan "ia memahami" melebih-lebihkan. Ukuran model sering tidak dipublikasikan, jadi skeptislah pada satu angka parameter yang dikutip.
 
 ## Latihan dengan token
 
-Cara tercepat merasakan cara kerja LLM adalah melihat token dan konteks dalam praktik. Buka [lembar contekan token](@res:tokens) gratis kami, coba satu prompt milikmu, dan lihat bagaimana pesan lebih panjang memakai lebih banyak jendela. Setelah itu, prediksi token berikutnya tak lagi abstrak.
+Cara tercepat merasakan cara kerja LLM adalah melihat token dan konteks dalam praktik. Buka [lembar contekan token](@res:tokens) gratis kami, coba satu prompt milik Anda, dan lihat bagaimana pesan lebih panjang memakai lebih banyak jendela. Setelah itu, prediksi token berikutnya tak lagi abstrak.
 
 ## Poin penting
 
@@ -134,7 +134,7 @@ Cara tercepat merasakan cara kerja LLM adalah melihat token dan konteks dalam pr
 - LLM bukan mesin pencari atau basis data, dan teks yang fasih tetap bisa salah.
 - Beri konteks dan teks sumber, lalu verifikasi detail penting.
 
-## FAQ
+## Pertanyaan yang sering diajukan
 
 ### Apa itu LLM dengan kata sederhana?
 
@@ -154,4 +154,4 @@ Mereka menghasilkan teks yang masuk akal, bukan mengambil fakta terverifikasi. B
 
 ### Apakah LLM berpikir atau memahami?
 
-Ini diperdebatkan. Ia bisa mengerjakan tugas yang tampak seperti penalaran, tetapi bekerja dengan memproses angka yang dipelajari dari teks dan bisa gagal dengan cara mengejutkan. Paling aman memperlakukannya sebagai alat teks yang kuat dan hasilnya kamu periksa, bukan pikiran yang tak pernah salah.
+Ini diperdebatkan. Ia bisa mengerjakan tugas yang tampak seperti penalaran, tetapi bekerja dengan memproses angka yang dipelajari dari teks dan bisa gagal dengan cara mengejutkan. Paling aman memperlakukannya sebagai alat teks yang kuat dan hasilnya Anda periksa, bukan pikiran yang tak pernah salah.

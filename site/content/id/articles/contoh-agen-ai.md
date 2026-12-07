@@ -6,11 +6,11 @@ date: 2027-01-01
 publish_at: 2027-01-01T03:00
 order: 115
 category: agents-tools
-tags: Agen AI|Contoh|Otomatisasi
+tags: Agen|Contoh|Otomatisasi
 tagkeys: ai-agents|examples|automation
 flow: Pilih pekerjaan>Beri alat>Tetapkan batas>Tinjau hasil>Perluas pelan-pelan
 glance: Cocok untuk=Pekerjaan rutin berulang|Risiko utama=Otonomi berlebihan|Mulai dengan=Satu alat, hanya baca
-anchors: contoh agen AI|contoh AI agent|agen AI kecil|agen AI nyata
+anchors: contoh agen AI|contoh-contoh agen|agen AI kecil|agen AI nyata
 sources: Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents;;Model Context Protocol|https://modelcontextprotocol.io;;Human-in-the-loop for AI tool calls (n8n docs)|https://docs.n8n.io/advanced-ai/human-in-the-loop-tools;;Claude Code overview|https://code.claude.com/docs/en/overview
 related: agents, mcp, agent-skills, mcp-server-tutorial, n8n-tutorial-beginners
 level: Pemula
@@ -96,11 +96,11 @@ Jebakan yang muncul berulang kali:
 - **Memercayai baris ringkasan.** "Semua selesai" adalah klaim, bukan bukti. Cek acak baris terhadap aslinya.
 - **Teks tak tepercaya di samping alat kuat.** Email, halaman web, dan dokumen bersama bisa berisi instruksi yang ditujukan ke model. Jangan pernah menaruh konten di luar kendali Anda dalam agen yang sama dengan alat kirim, hapus, atau bayar.
 
-**Kapan saran ini TIDAK berlaku.** Jika tugasnya sepenuhnya deterministik, misalnya mengganti nama berkas dengan pola tetap, skrip biasa lebih aman daripada agen apa pun. Dan di lingkungan yang diatur ketat seperti penggajian atau rekam medis, kebijakan organisasi Anda didahulukan atas tips apa pun di sini.
+**Kapan ini tidak berlaku:** Jika tugasnya sepenuhnya deterministik, misalnya mengganti nama berkas dengan pola tetap, skrip biasa lebih aman daripada agen apa pun. Dan di lingkungan yang diatur ketat seperti penggajian atau rekam medis, kebijakan organisasi Anda didahulukan atas tips apa pun di sini.
 
 ## Memberi agen alatnya
 
-Agen menjadi lebih berguna ketika bisa menjangkau sistem nyata, dan standar membantu. [Model Context Protocol](https://modelcontextprotocol.io) adalah standar terbuka untuk menghubungkan aplikasi AI dengan alat dan data; penjelasan [MCP](@guide:mcp) kami menunjukkan bagaimana server menyediakan aksi, dan [tutorial server MCP](@guide:mcp-server-tutorial) memandu cara membangunnya. Jika Anda lebih suka pembangun visual, n8n untuk pemula menghubungkan model ke aplikasi dengan sedikit kode. Jalur mana pun yang dipilih:
+Agen menjadi lebih berguna ketika bisa menjangkau sistem nyata, dan standar membantu. [Model Context Protocol](https://modelcontextprotocol.io) adalah standar terbuka untuk menghubungkan aplikasi AI dengan alat dan data; penjelasan [MCP](@guide:mcp) kami menunjukkan bagaimana server menyediakan aksi, dan [tutorial server MCP](@guide:mcp-server-tutorial) memandu cara membangunnya. Jika Anda lebih suka pembangun visual, [n8n untuk pemula](@guide:n8n-tutorial-beginners) menghubungkan model ke aplikasi dengan sedikit kode. Jalur mana pun yang dipilih:
 
 1. Berikan akses minimum yang diperlukan, idealnya hanya baca.
 2. Pakai akun atau token terpisah dengan izin sempit.

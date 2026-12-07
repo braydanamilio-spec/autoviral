@@ -8,11 +8,11 @@ tags: review kode|Coding
 tagkeys: code-review|coding
 flow: Cek cakupan>Cek tes>Cek paket>Baca baris>Jalankan
 glance: Baca dulu=daftar file yang berubah|Tanda bahaya=tes dihapus|Bukti=Anda menjalankannya
-anchors: review kode buatan AI|cara review kode AI|bisakah percaya kode AI|checklist review kode AI
+anchors: review kode buatan AI|cara review kode AI|bisakah percaya kode AI|daftar periksa review kode AI
 sources: Google: What to look for in a code review|https://google.github.io/eng-practices/review/reviewer/looking-for.html;;GitHub Docs: Review AI-generated code|https://docs.github.com/en/copilot/tutorials/review-ai-generated-code;;Claude Code: Best practices|https://code.claude.com/docs/en/best-practices;;git-diff|https://git-scm.com/docs/git-diff
 related: git-for-ai-coding, claude-code, chatgpt-vs-claude-coding, prompt-injection
 level: Menengah
-value: Urutan review dengan syarat berhenti dan pemindai Python stdlib yang menunjuk baris diff yang perlu dibaca lebih dulu.
+value: Urutan review dengan syarat berhenti dan pemindai Python berpustaka standar yang menunjuk baris diff yang perlu dibaca lebih dulu.
 format: checklist
 opening: situation
 date: 2027-02-11
@@ -25,7 +25,7 @@ Alat AI Anda baru saja mengubah beberapa file dan melaporkan semuanya berjalan. 
 
 Halaman ini tentang menilai sebuah perubahan. Tidak bergantung pada alat mana yang menulisnya. Jika Anda perlu jalur undo dulu, siapkan [checkpoint Git](@guide:git-for-ai-coding).
 
-## Checklist review
+## Daftar periksa review
 
 - File yang berubah sesuai tugas, tanpa tambahan yang tak bisa dijelaskan.
 - Tidak ada tes yang dihapus, dilewati, atau dilemahkan.
@@ -59,11 +59,11 @@ Tes yang lolos hanya menunjukkan bahwa kasus yang diuji lolos. Jika alat yang sa
 
 Lihat `requirements.txt`, `pyproject.toml`, `package.json` atau padanannya, serta baris import baru. Kode hasil generate bisa menyebut paket atau fungsi yang tidak ada. Panduan GitHub juga menyebut slopsquatting, yang disebutnya serangan teoretis memakai paket palsu atau berbahaya. Kekhawatirannya, seseorang menerbitkan paket dengan nama yang cenderung dikarang model.
 
-Sebelum memasang, cari paketnya di registry resmi. Pastikan ejaan, tautan sumber proyek, pemeliharaan, dan lisensinya. Sekadar ada belum cukup, karena paket berbahaya juga ada. Tanyakan apakah standard library atau paket yang sudah Anda pakai bisa melakukannya.
+Sebelum memasang, cari paketnya di registry resmi. Pastikan ejaan, tautan sumber proyek, pemeliharaan, dan lisensinya. Sekadar ada belum cukup, karena paket berbahaya juga ada. Tanyakan apakah pustaka standar atau paket yang sudah Anda pakai bisa melakukannya.
 
 ## 4. Pindai, lalu baca baris berisiko
 
-Skrip di bawah membaca diff dan menunjuk baris yang pantas diperhatikan dulu. Ia hanya memakai standard library, berjalan offline, dan tidak mengeksekusi kode Anda.
+Skrip di bawah membaca diff dan menunjuk baris yang pantas diperhatikan dulu. Ia hanya memakai pustaka standar, berjalan offline, dan tidak mengeksekusi kode Anda.
 
 ```python
 import re

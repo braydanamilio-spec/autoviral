@@ -22,7 +22,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Function calling, disebut juga tool use, membuat model bahasa bisa **meminta** program Anda menjalankan sebuah fungsi. Model tidak menjalankannya sendiri. Anda mendeskripsikan fungsi, model membalas dengan nama dan argumen, kode Anda memutuskan apakah dieksekusi, lalu Anda mengirim hasilnya agar model bisa menyelesaikan jawabannya.
+Function calling, disebut juga pemanggilan alat, membuat model bahasa bisa **meminta** program Anda menjalankan sebuah fungsi. Model tidak menjalankannya sendiri. Anda mendeskripsikan fungsi, model membalas dengan nama dan argumen, kode Anda memutuskan apakah dieksekusi, lalu Anda mengirim hasilnya agar model bisa menyelesaikan jawabannya.
 
 Perbedaan itu penting. Model mengusulkan; aplikasi Anda yang bertindak, dan aplikasi Anda yang bertanggung jawab atas apa yang terjadi.
 
@@ -36,7 +36,7 @@ Bayangkan pelanggan bertanya kepada bot dukungan di mana pesanan A100. Model tid
 4. Aplikasi Anda mengirim permintaan baru berisi pesan sebelumnya dan hasilnya.
 5. Model menulis jawaban, atau meminta alat lain.
 
-Langkah 2 sampai 4 bisa berulang. Loop yang terus berjalan sampai model berhenti meminta adalah inti sebagian besar [AI agent](@guide:agents).
+Langkah 2 sampai 4 bisa berulang. Loop yang terus berjalan sampai model berhenti meminta adalah inti sebagian besar [agen AI](@guide:agents).
 
 Ini berbeda dari [output JSON terstruktur](@guide:structured-output). Output terstruktur membentuk **jawaban** yang Anda terima. Function calling adalah **permintaan untuk bertindak** di tengah percakapan.
 
@@ -52,7 +52,7 @@ Mengembalikan status dan kota tujuan. Pakai saat pengguna menanyakan
 pesanan tertentu. Tidak bisa mencari berdasarkan nama pelanggan dan tidak mengubah apa pun.
 ```
 
-Letakkan aturan perilaku untuk seluruh asisten di system prompt, dan aturan tentang satu fungsi di deskripsi fungsi tersebut.
+Letakkan aturan perilaku untuk seluruh asisten di [system prompt](@guide:system-prompts), dan aturan tentang satu fungsi di deskripsi fungsi tersebut.
 
 ## Ide sama, tiga set nama
 
@@ -147,7 +147,7 @@ print(answer)
 assert sent == []
 ```
 
-Simpan sebagai `tool_loop.py` dan jalankan `python3 tool_loop.py`. Eksekusi kami pada 2026-12-05 mencetak:
+Simpan sebagai `tool_loop.py` dan jalankan `python3 tool_loop.py`. Saat kami menjalankannya pada 2026-12-05, hasilnya:
 
 ```text
 t1 ok {"status": "shipped", "city": "Da Nang"}
@@ -179,13 +179,13 @@ Schema memberi tahu model apa yang harus dikirim. Kode Anda tetap harus memeriks
 
 Hasil alat sering membawa teks dari luar, seperti email atau halaman web. Panduan Anthropic adalah memperlakukan konten itu sebagai tidak tepercaya, karena bisa berisi instruksi yang ditujukan ke model. Baca [pertahanan prompt injection](@guide:prompt-injection) sebelum menghubungkan alat yang membaca teks orang lain dengan alat yang bisa bertindak.
 
-Untuk versi cetak pertanyaan desainnya, lihat [checklist desain agent](@res:agents).
+Untuk versi cetak pertanyaan desainnya, lihat [daftar periksa desain agen](@res:agents).
 
 ## Kapan sebaiknya tidak dipakai
 
 Jika program Anda sudah tahu fungsi mana yang harus dipanggil, panggil saja. Langkah tetap seperti "ambil pesanan, lalu rangkum" tidak butuh keputusan model: jalankan sendiri pencariannya dan taruh hasilnya di prompt. Lebih murah diuji dan lebih sedikit cara gagalnya.
 
-Tool use layak dipakai saat pilihannya bergantung pada apa yang ditulis orang. Jika Anda ingin berbagi alat yang sama ke beberapa aplikasi AI, lihat [MCP](@guide:mcp), protokol untuk menyediakannya.
+Pemanggilan alat layak dipakai saat pilihannya bergantung pada apa yang ditulis orang. Jika Anda ingin berbagi alat yang sama ke beberapa aplikasi AI, lihat [MCP](@guide:mcp), protokol untuk menyediakannya.
 
 ## Lebih dalam
 
@@ -209,9 +209,9 @@ Tool use layak dipakai saat pilihannya bergantung pada apa yang ditulis orang. J
 
 Tidak, untuk alat yang Anda definisikan. Model mengembalikan permintaan, dan aplikasi Anda yang menjalankannya. Server tools dari vendor adalah pengecualian: berjalan di infrastruktur vendor.
 
-### Apakah function calling sama dengan agent?
+### Apakah function calling sama dengan agen?
 
-Tidak. Satu panggilan dan satu balasan adalah function calling. Agent biasanya mengulang loop, memilih langkah berikutnya dari hasil sebelumnya sampai tujuan atau batas tercapai.
+Tidak. Satu panggilan dan satu balasan adalah function calling. Agen biasanya mengulang loop, memilih langkah berikutnya dari hasil sebelumnya sampai tujuan atau batas tercapai.
 
 ### Apa yang harus dikembalikan saat alat gagal?
 

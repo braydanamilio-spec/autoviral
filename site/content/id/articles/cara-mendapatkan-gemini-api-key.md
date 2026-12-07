@@ -34,13 +34,13 @@ Kunci memungkinkan sebuah program memanggil model. Anda membutuhkannya untuk men
 | --- | --- | --- |
 | Tempat kunci dibuat | Google AI Studio | Claude Console |
 | Variabel yang dibaca alat | `GEMINI_API_KEY` atau `GOOGLE_API_KEY` | `ANTHROPIC_API_KEY` |
-| Penagihan | Ada tingkat gratis; tingkat berbayar perlu penagihan | Terpisah dari paket chat Claude |
+| Penagihan | Ada paket gratis; paket berbayar perlu penagihan | Terpisah dari paket chat Claude |
 | Membatasi kunci | Batasi ke Gemini API, dan menurut asal (origin) | Masa berlaku dan cakupan workspace |
 
 ## Periksa ini sebelum mengklik
 
 - **Usia dan ketentuan.** [Ketentuan Gemini API](https://aistudio.google.com/docs/terms) dari Google mensyaratkan pengguna berusia 18 tahun atau lebih. Baca ketentuan terbaru dari penyedia mana pun yang Anda pilih.
-- **Nasib prompt Anda.** Pada layanan Gemini yang tidak berbayar, Google menyatakan memakai prompt dan respons untuk meningkatkan produknya, peninjau manusia dapat membacanya, dan Anda tidak boleh mengirim informasi sensitif, rahasia, atau pribadi. Layanan berbayar ditangani berbeda, dan ketentuannya punya aturan sendiri bagi pengguna di EEA, Swiss, dan Britania Raya. Ketentuan itu juga menyatakan bahwa hanya layanan berbayar yang boleh dipakai ketika Anda menyediakan aplikasi atau klien API bagi pengguna di wilayah tersebut.
+- **Apa yang terjadi pada prompt Anda.** Pada layanan Gemini yang tidak berbayar, Google menyatakan memakai prompt dan respons untuk meningkatkan produknya, peninjau manusia dapat membacanya, dan Anda tidak boleh mengirim informasi sensitif, rahasia, atau pribadi. Layanan berbayar ditangani berbeda, dan ketentuannya punya aturan sendiri bagi pengguna di EEA, Swiss, dan Britania Raya. Ketentuan itu juga menyatakan bahwa hanya layanan berbayar yang boleh dipakai ketika Anda menyediakan aplikasi atau klien API bagi pengguna di wilayah tersebut.
 - **Siapa yang membayar.** [Pusat bantuan Claude](https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console) menyatakan pemakaian API ditagih terpisah dari paket chat berbayar. Beberapa paket mungkin menyertakan kredit API, jadi periksa apa yang tertulis di paket Anda.
 - **Akun siapa.** Akun kantor atau sekolah mungkin memblokir pembuatan kunci, atau mewajibkan persetujuan. Tanyakan dulu, jangan memakai kunci pribadi untuk data pekerjaan.
 
@@ -54,7 +54,7 @@ Kunci memungkinkan sebuah program memanggil model. Anda membutuhkannya untuk men
 
 Panduan Google menyatakan bahwa kunci baru yang dibuat di AI Studio adalah "auth keys", yang terikat pada service account dan secara bawaan dibatasi ke Gemini API. Panduan itu juga menyatakan kunci gaya lama yang tidak dibatasi akan ditolak. Jika Anda memakai ulang kunci lama dan panggilan gagal, periksa hal ini sebelum yang lain. Untuk kunci yang belum dibatasi, panduan menunjukkan cara membatasinya hanya ke Gemini API. Anda juga bisa membatasi alamat IP atau aplikasi mana yang boleh memakai kunci, lewat halaman credentials di Google Cloud.
 
-Soal biaya, [halaman penagihan](https://aistudio.google.com/docs/billing) menyatakan akun baru dimulai di tingkat gratis dengan model dan batas tertentu. Pindah ke tingkat berbayar berarti menautkan akun penagihan, dan saat diperiksa halaman itu menyebut prabayar minimum 5 dolar AS atau setara. Halaman itu juga menjelaskan batas belanja (spend cap), dan menyatakan tagihan bisa melampaui batas project karena data penagihan terlambat. Batas adalah rem dengan jeda, bukan tembok.
+Soal biaya, [halaman penagihan](https://aistudio.google.com/docs/billing) menyatakan akun baru dimulai di paket gratis dengan model dan batas tertentu. Pindah ke paket berbayar berarti menautkan akun penagihan, dan saat diperiksa halaman itu menyebut prabayar minimum 5 dolar AS atau setara. Halaman itu juga menjelaskan batas belanja (spend cap), dan menyatakan tagihan bisa melampaui batas project karena data penagihan terlambat. Batas adalah rem dengan jeda, bukan tembok.
 
 ## Mendapatkan Claude API key
 
@@ -89,7 +89,7 @@ Untuk memastikan variabel ada tanpa mencetaknya, jalankan:
 test -n "$GEMINI_API_KEY" && echo "set" || echo "missing"
 ```
 
-Ini hanya membuktikan variabelnya tidak kosong. Ini tidak membuktikan kuncinya valid. Untuk itu, ikuti quickstart milik penyedia, misalnya [Get started with Claude](https://platform.claude.com/docs/en/get-started), dengan permintaan yang sangat kecil. Pasang library apa pun di dalam [virtual environment Python](@guide:python-venv) agar sistem Anda tetap bersih.
+Ini hanya membuktikan variabelnya tidak kosong. Ini tidak membuktikan kuncinya valid. Untuk itu, ikuti quickstart milik penyedia, misalnya [Get started with Claude](https://platform.claude.com/docs/en/get-started), dengan permintaan yang sangat kecil. Pasang pustaka apa pun di dalam [virtual environment Python](@guide:python-venv) agar sistem Anda tetap bersih.
 
 Menyimpan kunci lebih lama dari satu sesi, memakai berkas `.env`, menjaganya di luar Git, dan menangani kebocoran adalah topik terpisah. Semuanya dibahas langkah demi langkah di [cara menyimpan API key dengan aman](@guide:api-key-safety). Baca sebelum commit pertama Anda.
 
@@ -100,7 +100,7 @@ Menyimpan kunci lebih lama dari satu sesi, memakai berkas `.env`, menjaganya di 
 | Error autentikasi | Variabel kosong, nama salah, spasi berlebih, kunci kedaluwarsa atau dinonaktifkan |
 | Error izin | Peran, workspace, atau pembatasan kunci |
 | Error yang menyebut header workspace | Kunci Claude yang cakupannya seluruh organisasi |
-| Terlalu banyak permintaan | Rate limit atau kuota untuk tingkat Anda |
+| Terlalu banyak permintaan | Rate limit atau kuota untuk paket Anda |
 | Pesan penagihan atau kredit | Pengaturan penagihan project atau akun itu |
 
 Untuk balasan "terlalu banyak permintaan" yang berulang, lihat [429 rate limit dan backoff](@guide:rate-limit-429). Saat meminta bantuan, kirim jenis error dan request ID, jangan pernah kuncinya.
@@ -113,15 +113,15 @@ Untuk balasan "terlalu banyak permintaan" yang berulang, lihat [429 rate limit d
 
 **Jangan pernah menyertakan kunci di dalam aplikasi.** Panduan Google menyatakan jangan menanam kunci di aplikasi web atau seluler. Taruh server Anda sendiri di antara aplikasi dan penyedia.
 
-**Perkirakan sebelum melakukan loop.** Skrip yang mencoba ulang atau berjalan terjadwal bisa memakai jauh lebih banyak daripada satu uji. Pelajari [cara token dihitung](@guide:tokens) dan mengapa [biaya agent membengkak](@guide:agent-cost). Atur batas belanja apa pun yang ditawarkan akun Anda sebelum meninggalkan sesuatu tanpa pengawasan.
+**Perkirakan biaya sebelum membuat loop.** Skrip yang mencoba ulang atau berjalan terjadwal bisa memakai jauh lebih banyak daripada satu uji. Pelajari [cara token dihitung](@guide:tokens) dan mengapa [biaya agen membengkak](@guide:agent-cost). Atur batas belanja apa pun yang ditawarkan akun Anda sebelum meninggalkan sesuatu tanpa pengawasan.
 
-**Hapus yang tidak dipakai.** Claude Console memungkinkan Anda menonaktifkan kunci, yang bisa dibatalkan, atau menghapusnya, yang permanen. Google menyarankan membuat dan memasang pengganti sebelum menonaktifkan kunci lama yang masih dipakai. Jika kunci sudah bocor, anggap kecepatan lebih penting daripada uptime.
+**Hapus yang tidak dipakai.** Claude Console memungkinkan Anda menonaktifkan kunci, yang bisa dibatalkan, atau menghapusnya, yang permanen. Google menyarankan membuat dan memasang pengganti sebelum menonaktifkan kunci lama yang masih dipakai. Jika kunci sudah bocor, anggap kecepatan lebih penting daripada menjaga layanan tetap hidup.
 
 ## Pertanyaan yang sering diajukan
 
 ### Apakah Gemini API key gratis?
 
-Google menjelaskan adanya tingkat gratis dengan model dan rate limit terbatas. Batas dan syaratnya bisa berubah, jadi baca halaman penagihan akun Anda sebelum mengandalkannya.
+Google menjelaskan adanya paket gratis dengan model dan rate limit terbatas. Batas dan syaratnya bisa berubah, jadi baca halaman penagihan akun Anda sebelum mengandalkannya.
 
 ### Apakah paket chat Claude berbayar menyertakan API key?
 

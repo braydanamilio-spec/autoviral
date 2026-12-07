@@ -59,7 +59,7 @@ Langkah di Studio Takarir:
 1. Gulir ke bagian takarir otomatis dan tambahkan berkas Anda.
 2. Pilih model. Coba base dulu jika perangkat kuat, dan tiny jika terlalu lambat.
 3. Jika tahu bahasa yang diucapkan, pilih bahasanya alih-alih deteksi otomatis.
-4. Tekan **Buat takarir** dan tunggu. Jalan pertama mengunduh modelnya.
+4. Tekan **Buat takarir** dan tunggu. Proses pertama mengunduh modelnya.
 5. Cue muncul di kotak masukan. Kotak keluaran di bawahnya mengikuti suntingan Anda.
 6. Tekan **Unduh**.
 
@@ -74,11 +74,11 @@ Satu jebakan di Suara ke Teks: tombol `.srt` dan `.vtt` menyusun berkas dari seg
 - kalimat yang muncul saat hening atau saat musik;
 - frasa yang sama diulang beberapa kali.
 
-Jika ingin chatbot membantu tanda baca, suruh ia membiarkan nomor dan rentang waktu tidak berubah, lalu jalankan pemeriksa di bawah. Jangan tempel rekaman pribadi ke layanan yang belum Anda periksa. Lihat [memakai AI dengan aman](@guide:safety).
+Jika ingin chatbot membantu tanda baca, minta ia membiarkan nomor dan rentang waktu tidak berubah, lalu jalankan pemeriksa di bawah. Jangan tempel rekaman pribadi ke layanan yang belum Anda periksa. Lihat [memakai AI dengan aman](@guide:safety).
 
 ## Memperbaiki panjang baris dan kecepatan baca
 
-Netflix menerbitkan aturan penyerahan untuk produksinya sendiri. Itu tolok ukur yang berguna, bukan hukum untuk kanal Anda. [Persyaratan umum](https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements) mengizinkan paling banyak dua baris dan cue berdurasi dari lima perenam detik sampai 7 detik. [Panduan gaya bahasa Inggris](https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide) menetapkan 42 karakter per baris dan sampai 20 karakter per detik untuk program dewasa.
+Netflix menerbitkan aturan penyerahan untuk produksinya sendiri. Itu tolok ukur yang berguna, bukan aturan wajib untuk kanal Anda. [Persyaratan umum](https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements) mengizinkan paling banyak dua baris dan cue berdurasi dari lima perenam detik sampai 7 detik. [Panduan gaya bahasa Inggris](https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide) menetapkan 42 karakter per baris dan sampai 20 karakter per detik untuk program dewasa.
 
 Studio Takarir secara bawaan memakai 42 karakter dan 2 baris. Cue yang tidak muat dipecah menjadi beberapa cue, dan waktunya dibagi sebanding jumlah karakter jika timestamp kata tidak tersedia. Cek titik potong baru dengan telinga. Alat ini tidak memperbaiki cue yang terlalu cepat dibaca: pendekkan kalimatnya atau panjangkan cue-nya.
 
@@ -208,13 +208,13 @@ Hello and welcome.
 
 Untuk memakainya pada berkas Anda, ganti `SAMPLE` dengan `open("video.srt", encoding="utf-8-sig").read()`, hapus baris `assert` (baris itu menggambarkan contoh), dan simpan hasilnya ke berkas baru dengan `open("fixed.srt", "w", encoding="utf-8").write(write(retime(cues, shift_ms=1500)))`. Tanpa `encoding`, sebagian sistem (sering Windows) gagal pada teks beraksen atau menyimpannya dengan encoding salah. Simpan berkas aslinya.
 
-Parser ini sengaja ketat: ia berhenti jika baris kosong hilang atau titik dipakai alih-alih koma. Pembaca yang longgar bisa melewati cue seperti itu diam-diam, jadi galat yang lantang lebih berguna di sini. Nomor cue di laporannya dihitung dari awal berkas.
+Parser ini sengaja ketat: ia berhenti jika baris kosong hilang atau titik dipakai alih-alih koma. Pembaca yang longgar bisa melewati cue seperti itu diam-diam, jadi galat yang jelas terlihat lebih berguna di sini. Nomor cue di laporannya dihitung dari awal berkas.
 
 ## Mengunggah ke YouTube
 
 Di YouTube Studio, [langkah yang terdokumentasi](https://support.google.com/youtube/answer/2734796) adalah: buka **Subtitles**, pilih video, tambahkan bahasa, tekan **Add**, pilih **Upload file**, ambil **With timing**, tekan **Continue**, pilih berkas, dan simpan. Lalu tonton videonya dengan takarir aktif.
 
-Jika Anda juga menyunting videonya, lihat alat video AI gratis, AI untuk kreator YouTube, dan [alur kerja tools AI gratis](@guide:free-workflow). Untuk rekaman panggilan, [notulen rapat dengan AI](@guide:ai-meeting-notes) membahas sisi ringkasannya, dan [apa itu token](@guide:tokens) menjelaskan cara model memotong teks menjadi bagian.
+Jika Anda juga menyunting videonya, lihat [alat AI video gratis](@guide:free-ai-video-tools), [AI untuk kreator YouTube](@guide:ai-for-youtube-creators), dan [alur kerja alat AI gratis](@guide:free-workflow). Untuk rekaman panggilan, [notulen rapat dengan AI](@guide:ai-meeting-notes) membahas sisi ringkasannya, dan [apa itu token](@guide:tokens) menjelaskan cara model memotong teks menjadi bagian.
 
 ## Lebih dalam
 

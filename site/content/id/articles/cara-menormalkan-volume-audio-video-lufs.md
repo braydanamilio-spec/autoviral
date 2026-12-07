@@ -51,12 +51,12 @@ Gunakan angka yang dipublikasikan oleh pihak penerima file. Berikut yang bisa ka
 
 ## Ukur sebelum mengubah apa pun
 
-Cara tercepat tidak memerlukan instalasi. [Video Checker](/id/apps/video-checker/) kami membaca file video atau audio di peramban Anda, tanpa mengunggahnya, dan menampilkan integrated loudness serta sample peak. Kenali batasnya:
+Cara tercepat tidak memerlukan instalasi. [Video Checker](/id/apps/video-checker/) kami membaca file video atau audio di browser Anda, tanpa mengunggahnya, dan menampilkan integrated loudness serta sample peak. Kenali batasnya:
 
 - ia hanya mengukur; tidak mengubah file Anda;
 - kotak target dimulai di -14 sebagai acuan umum, bukan aturan, jadi ketik target Anda sendiri;
 - ia melaporkan **sample peak**, bukan true peak;
-- ia hanya mengukur audio hingga 15 menit dan 500 MB, setelah peramban melakukan resampling ke 48 kHz.
+- ia hanya mengukur audio hingga 15 menit dan 500 MB, setelah browser melakukan resampling ke 48 kHz.
 
 Jika FFmpeg sudah terpasang, perintah ini mencetak angka yang dibutuhkan untuk langkah berikutnya dan tidak menulis file:
 
@@ -94,7 +94,7 @@ Ini nada, bukan ucapan, jadi anggap hasilnya sebagai peragaan perilaku. Kami men
 
 Dua pelajaran. Pertama, baca baris "Normalization Type". Dokumentasi menyatakan mode linear memerlukan keempat nilai hasil pengukuran, target loudness range yang tidak lebih rendah daripada milik sumber, dan gain yang tidak mendorong true peak melewati batas Anda; jika tidak, ia kembali ke mode **dynamic**, yang mengubah level seiring waktu. Kedua, mode dynamic tidak tepat mencapai target ekstrem: keluarannya terukur -5,24 LUFS untuk target -5, dengan true peak di batas -1,5. Selalu ukur file keluaran.
 
-Kami juga menjalankan satu tahap pada -16 tanpa `-ar 48000`: audio keluarannya menjadi **96000 Hz**. Dokumentasi menjelaskan bahwa mode dynamic melakukan upsampling ke 192 kHz untuk mendeteksi true peak dan meminta Anda menetapkan sample rate keluaran secara eksplisit.
+Kami juga menjalankan satu tahap pada -16 tanpa `-ar 48000`: audio keluarannya menjadi **96.000 Hz**. Dokumentasi menjelaskan bahwa mode dynamic melakukan upsampling ke 192 kHz untuk mendeteksi true peak dan meminta Anda menetapkan sample rate keluaran secara eksplisit.
 
 ## Normalkan dengan Audacity sebagai alternatif
 
@@ -200,9 +200,9 @@ Untuk mengukur file Anda sendiri, ekspor WAV 48 kHz 16-bit (`ffmpeg -i in.mp4 -v
 
 ## Di mana alat kami yang lain berperan
 
-[Script to Video Studio](/id/apps/script-to-video-studio/) meratakan narasi AI yang dihasilkannya berdasarkan **RMS** (target -16 dBFS, puncak dijaga pada atau di bawah -1 dBFS). RMS bukan LUFS, jadi ukur video hasil ekspor jika Anda punya persyaratan loudness. [Vertical Clipper](/id/apps/vertical-clipper/) tidak punya pengatur volume; atur dulu level sumber Anda, lalu lihat panduan mengubah video horizontal menjadi vertikal.
+[Script to Video Studio](/id/apps/script-to-video-studio/) meratakan narasi AI yang dihasilkannya berdasarkan **RMS** (target -16 dBFS, puncak dijaga pada atau di bawah -1 dBFS). RMS bukan LUFS, jadi ukur video hasil ekspor jika Anda punya persyaratan loudness. [Vertical Clipper](/id/apps/vertical-clipper/) tidak punya pengatur volume; atur dulu level sumber Anda, lalu lihat [mengubah video horizontal menjadi vertikal](@guide:vertical-video).
 
-Untuk sisa alur kerjanya, baca [tools AI video gratis](@guide:free-ai-video-tools), [AI untuk kreator YouTube](@guide:ai-for-youtube-creators), [membuat subtitle SRT](@guide:srt-subtitles), dan [daftar periksa alur kerja AI gratis](@res:free-workflow) kami. Jika suara AI menjadi bagian video Anda, lihat [pengungkapan konten AI kami](@page:ai) untuk cara kami memberi label pada konten kami sendiri.
+Untuk sisa alur kerjanya, baca [alat AI video gratis](@guide:free-ai-video-tools), [AI untuk kreator YouTube](@guide:ai-for-youtube-creators), [membuat subtitle SRT](@guide:srt-subtitles), dan [daftar periksa alur kerja AI gratis](@res:free-workflow) kami. Jika suara AI menjadi bagian video Anda, lihat [pengungkapan konten AI kami](@page:ai) untuk cara kami memberi label pada konten kami sendiri.
 
 ## Lebih dalam
 
@@ -232,7 +232,7 @@ Dengan `-c:v copy` videonya tidak di-encode ulang. Audionya di-encode ulang ke A
 
 ### Bisakah saya melakukannya di ponsel?
 
-Anda bisa mengukur dengan Video Checker di peramban seluler jika ia dapat mendekode file Anda. Cara FFmpeg di atas ditujukan untuk komputer.
+Anda bisa mengukur dengan Video Checker di browser seluler jika ia dapat mendekode file Anda. Cara FFmpeg di atas ditujukan untuk komputer.
 
 ### Mengapa dua pengukur berbeda hasilnya?
 

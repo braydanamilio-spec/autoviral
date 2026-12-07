@@ -128,7 +128,7 @@ Jangan memakai gambar yang disempurnakan AI untuk mengidentifikasi tersangka, me
 
 ## Privasi dan kejujuran
 
-Banyak alat mengunggah gambar Anda. Sebelum mengirim foto keluarga, anak-anak, dokumen identitas, atau materi kantor, baca bagaimana layanan itu menangani unggahan. [Checklist privasi AI](@guide:ai-privacy-checklist) bisa membantu, dan [kebijakan privasi](@page:privacy) situs ini mencakup halaman kami sendiri. Saat ini kami tidak menyediakan alat penajam foto. [Kompresor gambar](/id/apps/image-compressor/) kami berfungsi untuk mengubah ukuran dan memperkecil file. Alat itu tidak memulihkan detail.
+Banyak alat mengunggah gambar Anda. Sebelum mengirim foto keluarga, anak-anak, dokumen identitas, atau materi kantor, baca bagaimana layanan itu menangani unggahan. [Daftar periksa privasi AI](@guide:ai-privacy-checklist) bisa membantu, dan [kebijakan privasi](@page:privacy) situs ini mencakup halaman kami sendiri. Saat ini kami tidak menyediakan alat penajam foto. [Kompresor gambar](/id/apps/image-compressor/) kami berfungsi untuk mengubah ukuran dan memperkecil file. Alat itu tidak memulihkan detail.
 
 Saat Anda membagikan gambar yang disempurnakan dalam konteks yang menuntut akurasi, katakan bahwa gambar itu diproses dengan AI dan simpan aslinya. Pembaca bisa mempelajari sisi lain masalah ini dalam [cara mengetahui apakah gambar dibuat AI](@guide:spot-ai-images).
 

@@ -2,7 +2,7 @@
 id: ai-interview-practice
 title: Latihan Wawancara Kerja dengan AI: Proyek Mini
 seo_title: Latihan Wawancara Kerja dengan AI: Proyek Mini
-description: Berlatih wawancara kerja dengan AI: susun bank cerita, jalankan simulasi satu pertanyaan per giliran, dan cek jawaban dengan script Python offline kecil.
+description: Berlatih wawancara kerja dengan AI: susun bank cerita, jalankan simulasi satu pertanyaan per giliran, dan cek jawaban dengan skrip Python offline kecil.
 order: 233
 category: workflows
 tags: latihan wawancara kerja|simulasi wawancara|mencari kerja
@@ -25,7 +25,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Anda punya wawancara beberapa hari lagi, tidak ada yang bisa diajak berlatih, dan merasa jawaban Anda akan keluar dengan urutan berantakan. Anda bisa **berlatih wawancara kerja dengan AI** seperti ini: berikan lowongannya, minta ia berperan sebagai pewawancara dan mengajukan satu pertanyaan per giliran, jawab dengan suara, dan baru setelah itu minta umpan balik. Gunakan cerita nyata saja. AI adalah mitra latihan, bukan juri yang menentukan apakah Anda akan diterima.
 
-Proyek mini ini memakan waktu sekitar satu malam. Di akhir Anda punya bank cerita kecil, satu transkrip wawancara simulasi, dan script yang memeriksa jawaban tertulis Anda.
+Proyek mini ini memakan waktu sekitar satu malam. Di akhir Anda punya bank cerita kecil, satu transkrip wawancara simulasi, dan skrip yang memeriksa jawaban tertulis Anda.
 
 ## Yang Anda bangun
 
@@ -34,7 +34,7 @@ Proyek mini ini memakan waktu sekitar satu malam. Di akhir Anda punya bank cerit
 | Daftar pertanyaan | Pertanyaan yang diambil dari lowongan | Masing-masing terkait satu persyaratan |
 | Bank cerita | Empat contoh nyata dari hidup Anda | Masing-masing punya empat bagian pendek |
 | Sesi simulasi | Obrolan yang mengajukan satu pertanyaan per giliran | Anda menjawab lima dengan suara |
-| Pemeriksa | Script Python offline | Setiap tanda sudah diperbaiki atau dijelaskan |
+| Pemeriksa | Skrip Python offline | Setiap tanda sudah diperbaiki atau dijelaskan |
 
 CV adalah pekerjaan terpisah. Jika masih perlu dikerjakan, selesaikan dulu dengan panduan [menyunting CV dengan AI secara jujur](@guide:ai-resume-builder). Di sini kita hanya berlatih berbicara tentang hal yang sudah benar adanya.
 
@@ -59,7 +59,7 @@ Banyak pertanyaan wawancara meminta contoh. Struktur yang umum adalah STAR. [Nat
 - **Action (tindakan):** langkah spesifik yang Anda ambil.
 - **Result (hasil):** apa yang terjadi dan apa yang Anda pelajari.
 
-Halaman yang sama menyarankan mencocokkan contoh dengan deskripsi pekerjaan dan mengambil dari pekerjaan, rumah, atau kegiatan sukarela. [Kantor karier MIT](https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews) menyarankan menyiapkan tiga sampai lima cerita yang bisa disesuaikan. Mereka juga menyarankan menghabiskan sebagian besar jawaban pada tindakan Anda, dengan patokan kira-kira 60 persen, dan mengatakan "saya" untuk bagian Anda sendiri.
+Halaman yang sama menyarankan mencocokkan contoh dengan deskripsi pekerjaan dan mengambil dari pekerjaan, rumah, atau kegiatan sukarela. [Kantor karier MIT](https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews) menyarankan menyiapkan tiga sampai lima cerita yang bisa disesuaikan. Mereka juga menyarankan menghabiskan sebagian besar jawaban pada tindakan Anda, dengan patokan kira-kira 60%, dan mengatakan "saya" untuk bagian Anda sendiri.
 
 Tulis setiap cerita sebagai empat catatan pendek, bukan naskah. Jika Anda belum punya pekerjaan berbayar, gunakan proyek kuliah, klub, atau tanggung jawab keluarga. Jika hasilnya tidak berupa angka, jelaskan apa yang berubah dengan kata-kata. Jangan pernah mengarang angka.
 
@@ -86,7 +86,7 @@ Jawab dengan suara memakai pengatur waktu, lalu ketik atau diktekan kira-kira ap
 
 ## Langkah 4: periksa jawaban secara offline
 
-Script tidak bisa menilai apakah sebuah cerita meyakinkan. Ia bisa menangkap celah mekanis tanpa mengirim apa pun ke mana pun. Simpan ini sebagai `interview_check.py` dan jalankan `python3 interview_check.py`. Cerita contohnya **dikarang untuk mendemonstrasikan kode**. Ganti dengan milik Anda. Catatan: script ini dibuat untuk teks bahasa Inggris (ia menghitung "i" dan "we").
+Skrip tidak bisa menilai apakah sebuah cerita meyakinkan. Ia bisa menangkap celah mekanis tanpa mengirim apa pun ke mana pun. Simpan ini sebagai `interview_check.py` dan jalankan `python3 interview_check.py`. Cerita contohnya **dikarang untuk mendemonstrasikan kode**. Ganti dengan milik Anda. Catatan: skrip ini dibuat untuk teks bahasa Inggris (ia menghitung "i" dan "we").
 
 ```python
 import re
@@ -153,7 +153,7 @@ draft ['action part is thin', "more 'we' than 'I' in action", 'unconfirmed numbe
 revised []
 ```
 
-Kecepatan bicara 130 kata per menit dan batas dua menit adalah asumsi untuk latihan ini, bukan standar. Ukur waktu Anda sekali lalu ubah angkanya. Garis 40 persen sengaja lebih longgar daripada panduan MIT, sehingga hanya menandai bagian tindakan yang jelas-jelas tipis.
+Kecepatan bicara 130 kata per menit dan batas dua menit adalah asumsi untuk latihan ini, bukan standar. Ukur waktu Anda sekali lalu ubah angkanya. Garis 40% sengaja lebih longgar daripada panduan MIT, sehingga hanya menandai bagian tindakan yang jelas-jelas tipis.
 
 ## Langkah 5: minta umpan balik yang bisa dipakai
 
@@ -184,7 +184,7 @@ Untuk "saya tidak tahu", pola sederhana berhasil: katakan apa yang tidak Anda ke
 
 ## Lindungi privasi Anda
 
-Hapus alamat, nomor telepon, nomor identitas, dan nama orang lain sebelum menempel. Tinggalkan apa pun yang akan dianggap rahasia oleh pemberi kerja Anda sekarang atau sebelumnya. Di ChatGPT, [halaman data controls OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) menjelaskan pengaturan untuk menghentikan obrolan baru dipakai untuk pelatihan, serta opsi obrolan sementara. Alat lain berbeda, jadi cek masing-masing. [Checklist pengaturan privasi](@guide:ai-privacy-checklist) dan [checklist penggunaan AI yang aman](@res:safety) mencakup sisanya.
+Hapus alamat, nomor telepon, nomor identitas, dan nama orang lain sebelum menempel. Tinggalkan apa pun yang akan dianggap rahasia oleh pemberi kerja Anda sekarang atau sebelumnya. Di ChatGPT, [halaman data controls OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) menjelaskan pengaturan untuk menghentikan obrolan baru dipakai untuk pelatihan, serta opsi obrolan sementara. Alat lain berbeda, jadi cek masing-masing. [Daftar periksa pengaturan privasi](@guide:ai-privacy-checklist) dan [daftar periksa penggunaan AI yang aman](@res:safety) mencakup sisanya.
 
 ## Lebih dalam
 
@@ -196,14 +196,14 @@ Hapus alamat, nomor telepon, nomor identitas, dan nama orang lain sebelum menemp
 
 **Kenali batasnya.** AI tidak tahu cara pemberi kerja ini menilai, dan informasi publik tentang perusahaan yang ia sebutkan bisa usang atau salah. Verifikasi di halaman perusahaan itu sendiri. Teman, mentor, atau penasihat karier bisa menangkap hal yang tidak bisa ditangkap obrolan.
 
-## Poin utama
+## Poin penting
 
 - Tulis cerita nyata dulu, lalu biarkan AI mempertanyakannya.
 - Satu pertanyaan per giliran, dijawab dengan suara, umpan balik belakangan.
 - Hapus angka yang tidak bisa Anda buktikan.
 - Berhenti sebelum jawaban terdengar seperti hafalan.
 
-Jika simulasi menyingkap kekurangan keterampilan, rencanakan dengan [roadmap belajar 30 hari](@guide:ai-learning-roadmap). Untuk bentuk prompt lain yang bisa dipakai ulang, lihat [lembar contekan template prompt](@res:prompts).
+Jika simulasi menyingkap kekurangan keterampilan, rencanakan dengan [roadmap belajar 30 hari](@guide:ai-learning-roadmap). Untuk bentuk prompt lain yang bisa dipakai ulang, lihat [lembar contekan templat prompt](@res:prompts).
 
 ## Pertanyaan yang sering diajukan
 

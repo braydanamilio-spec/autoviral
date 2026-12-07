@@ -13,7 +13,7 @@ anchors: cara pakai AI untuk esai|aturan AI untuk esai mahasiswa|menyatakan peng
 sources: University of Sydney: responsible AI use for students|http://www.sydney.edu.au/students/exams-assessments/responsible-ai-use.html;;University of Birmingham: acknowledging and citing generative AI|https://www.birmingham.ac.uk/university/hefi/gai/acknowledging-and-citing-the-use-of-generative-ai-by-students.aspx;;MLA Style Center: citing generative AI (updated)|https://style.mla.org/citing-generative-ai-updated-revised/
 related: ai-writing-detectors, ai-tools-for-students, ai-for-research-papers, hallucination
 level: Pemula
-value: Checklist sebelum, selama, dan sesudah menulis, dengan pertanyaan izin, prompt yang aman, catatan penggunaan, dan pernyataan yang bisa disalin dan disesuaikan.
+value: Daftar periksa sebelum, selama, dan sesudah menulis, dengan pertanyaan izin, prompt yang aman, catatan penggunaan, dan pernyataan yang bisa disalin dan disesuaikan.
 format: checklist
 opening: direct-answer
 date: 2027-03-01
@@ -36,7 +36,7 @@ Tidak ada satu aturan yang berlaku di seluruh dunia. Dua halaman resmi universit
 | Apa yang harus dinyatakan? | Penggunaan AI, termasuk alat terjemahan, parafrasa, dan referensi; koreksi ejaan dan tata bahasa dasar dikecualikan | Apakah AI dipakai untuk mendukung asesmen, dengan nama alat dan penjelasan pemakaiannya |
 | Apa yang mungkin diminta untuk ditunjukkan? | Disarankan menyimpan catatan penggunaan dan salinan keluaran AI | Prompt, keluaran, dan perubahan yang Anda buat |
 
-Kedua halaman dibaca pada 5 Desember 2026 dan bisa berubah. Aturan itu berlaku bagi mahasiswa mereka sendiri, bukan bagi Anda kecuali Anda kuliah di sana. Instruksi pengajar Anda untuk tugas inilah yang berlaku.
+Kedua halaman dibaca pada 2026-12-05 dan bisa berubah. Aturan itu berlaku bagi mahasiswa mereka sendiri, bukan bagi Anda kecuali Anda kuliah di sana. Instruksi pengajar Anda untuk tugas inilah yang berlaku.
 
 ## Sebelum membuka alat AI
 
@@ -89,7 +89,7 @@ Alat AI bisa menyatakan hal yang salah dengan penuh keyakinan, termasuk buku, ar
 
 Pakai aturan sederhana: tidak ada yang masuk ke esai sebelum Anda membuka sumber aslinya dan menemukan klaim itu di sana. MLA memberi saran serupa untuk sumber yang disebut dalam respons AI: rujuk dan kutip sumber aslinya, bukan ringkasan AI. Panduan [memakai AI untuk jurnal penelitian](@guide:ai-for-research-papers) menunjukkan cara membaca berlapis dan memeriksa setiap referensi. Jika Anda memakai alat untuk [merangkum dokumen panjang](@guide:ai-summarize-documents), kembalilah ke halaman yang akan Anda kutip.
 
-Hati-hati dengan apa yang Anda unggah. Halaman Sydney meminta mahasiswa tidak memasukkan materi kuliah, karya mahasiswa lain, atau informasi pribadi. Jalankan [checklist privasi AI](@guide:ai-privacy-checklist) sebelum menempel draf yang menyebut orang sungguhan.
+Hati-hati dengan apa yang Anda unggah. Halaman Sydney meminta mahasiswa tidak memasukkan materi kuliah, karya mahasiswa lain, atau informasi pribadi. Jalankan [daftar periksa privasi AI](@guide:ai-privacy-checklist) sebelum menempel draf yang menyebut orang sungguhan.
 
 ## Catat sambil berjalan
 
@@ -100,7 +100,7 @@ Catatan hanya butuh semenit per sesi dan menjawab sebagian besar pertanyaan di k
 | (tanggal) | (nama dan versi) | Celah dalam kerangka saya | Menambahkan argumen tandingan yang saya tulis sendiri |
 | (tanggal) | (nama dan versi) | Arti suatu istilah | Mengeceknya di buku teks mata kuliah |
 
-Ini juga membantu jika ada yang meragukan bahwa Anda penulisnya. Perangkat pendeteksi bisa salah, seperti dijelaskan dalam pembahasan seberapa andal pendeteksi tulisan AI. Draf dan catatan Anda memperlihatkan bagaimana esai itu tumbuh.
+Ini juga membantu jika ada yang meragukan bahwa Anda penulisnya. Perangkat pendeteksi bisa salah, seperti dijelaskan dalam [seberapa andal pendeteksi tulisan AI](@guide:ai-writing-detectors). Draf dan catatan Anda memperlihatkan bagaimana esai itu tumbuh.
 
 ## Nyatakan dan kutip yang Anda pakai
 
@@ -137,7 +137,7 @@ Jika satu jawaban adalah tidak, perbaiki sebelum menyerahkan. Jika Anda sudah me
 
 **Kerja kelompok.** Sepakati satu aturan untuk seluruh kelompok dan satu catatan bersama. Penggunaan yang tidak dinyatakan oleh satu anggota bisa berdampak pada pengumpulan semua orang.
 
-**Belajar, bukan sekadar patuh.** Penggunaan yang diizinkan pun bisa melemahkan kemampuan Anda jika ia mengerjakan bagian yang seharusnya Anda latih. Coba tulis paragraf kasar sebelum meminta umpan balik. Untuk mengulang materi, [flashcard buatan AI](@guide:ai-flashcards) dan [tools AI untuk pelajar](@guide:ai-tools-for-students) lainnya bisa membantu menguji ingatan.
+**Belajar, bukan sekadar patuh.** Penggunaan yang diizinkan pun bisa melemahkan kemampuan Anda jika ia mengerjakan bagian yang seharusnya Anda latih. Coba tulis paragraf kasar sebelum meminta umpan balik. Untuk mengulang materi, [flashcard buatan AI](@guide:ai-flashcards) dan [alat AI untuk pelajar](@guide:ai-tools-for-students) lainnya bisa membantu menguji ingatan.
 
 ## Pertanyaan yang sering diajukan
 

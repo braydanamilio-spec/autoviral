@@ -5,7 +5,7 @@ seo_title: Kompres Video Tanpa Penurunan Kualitas Terlihat
 description: Perkecil video secara gratis dengan FFmpeg: pilih setelan kualitas, uji sampel pendek, bandingkan dengan mata dan SSIM, lalu simpan berkas asli.
 order: 216
 category: workflows
-tags: kompresi video|FFmpeg|video
+tags: kompresi video|FFmpeg|CRF
 tagkeys: compression|ffmpeg|video
 flow: Simpan yang asli>Uji sampel>Pilih kualitas>Encode>Bandingkan>Bagikan
 glance: Biaya=gratis|Alat=FFmpeg dengan libx264|Aturan=nilai dengan mata sendiri
@@ -92,7 +92,7 @@ for src in clean grainy; do
 done
 ```
 
-Hasil cetak dari proses kami:
+Keluaran dari proses kami:
 
 ```text
 clean source  3833059
@@ -180,7 +180,7 @@ Untuk sekaligus mengurangi resolusi, tambahkan `-vf "scale=-2:720"` pada kedua p
 - Menaikkan bitrate dari sumber yang buruk dan berharap detailnya kembali.
 - Mengompres sebelum mengedit. Edit dulu, kompres paling akhir.
 
-Jika masalahnya ada pada suara, kompresi tidak akan memperbaikinya. Lihat [menghilangkan noise latar](@guide:denoise-audio) dan [menormalkan volume](@guide:audio-loudness). Untuk pembingkaian, lihat [video horizontal ke vertikal](@guide:vertical-video), dan untuk takarir, [membuat subtitle SRT](@guide:srt-subtitles). Panduan [tools AI video gratis](@guide:free-ai-video-tools), [AI untuk kreator YouTube](@guide:ai-for-youtube-creators), dan [checklist alur kerja gratis](@res:free-workflow) membahas sisa prosesnya.
+Jika masalahnya ada pada suara, kompresi tidak akan memperbaikinya. Lihat [menghilangkan noise latar](@guide:denoise-audio) dan [menormalkan volume](@guide:audio-loudness). Untuk pembingkaian, lihat [video horizontal ke vertikal](@guide:vertical-video), dan untuk takarir, [membuat subtitle SRT](@guide:srt-subtitles). Panduan [alat AI video gratis](@guide:free-ai-video-tools), [AI untuk kreator YouTube](@guide:ai-for-youtube-creators), dan [checklist alur kerja gratis](@res:free-workflow) membahas sisa prosesnya.
 
 ## Lebih dalam
 

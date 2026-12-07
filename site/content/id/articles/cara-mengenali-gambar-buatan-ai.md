@@ -138,7 +138,7 @@ Urutan praktis untuk gambar diam:
 4. Tepian tempat rambut, kacamata, atau perhiasan bertemu latar.
 5. Detail yang berulang atau meleleh pada kerumunan dan pola.
 
-Ini petunjuk, bukan tes. Foto asli bisa terlihat aneh karena motion blur, filter, kompresi, atau setelan kecantikan. Generator terus berubah, jadi cacat yang dulu umum mungkin tidak muncul pada gambar berikutnya yang Anda lihat. Jika ingin memahami bagaimana gambar semacam ini dihasilkan, baca panduan [generator gambar AI gratis](@guide:free-ai-image-generators).
+Ini petunjuk, bukan tes. Foto asli bisa terlihat aneh karena motion blur, filter, kompresi, atau pengaturan kecantikan. Generator terus berubah, jadi cacat yang dulu umum mungkin tidak muncul pada gambar berikutnya yang Anda lihat. Jika ingin memahami bagaimana gambar semacam ini dihasilkan, baca panduan [generator gambar AI gratis](@guide:free-ai-image-generators).
 
 ## Contoh pengambilan keputusan
 
@@ -153,9 +153,9 @@ Kesimpulan yang benar adalah **belum terverifikasi**. Jangan bagikan. Anda tidak
 
 ## Ketika menyangkut uang atau keselamatan
 
-Gambar palsu sering menjadi bagian dari penipuan: "kerabat" di rumah sakit, "paket" dengan foto kerusakan, profil orang yang belum pernah Anda temui. Dalam kasus seperti itu, berhentilah menganalisis piksel dan verifikasi orangnya lewat saluran yang sudah Anda percayai. Panduan tentang panggilan penipuan dengan suara AI dan deepfake menjelaskan cara menyiapkannya bersama keluarga.
+Gambar palsu sering menjadi bagian dari penipuan: "kerabat" di rumah sakit, "paket" dengan foto kerusakan, profil orang yang belum pernah Anda temui. Dalam kasus seperti itu, berhentilah menganalisis piksel dan verifikasi orangnya lewat saluran yang sudah Anda percayai. Panduan [panggilan penipuan dengan suara AI dan deepfake](@guide:voice-clone-scams) menjelaskan cara menyiapkannya bersama keluarga.
 
-Untuk kebiasaan sehari-hari seputar alat AI, [panduan memakai AI dengan aman](@guide:safety) dan [checklist penggunaan AI aman](@res:safety) yang bisa dicetak adalah pendamping yang baik. Jika Anda sendiri menerbitkan gambar, sebutkan bila AI membuat atau mengubahnya; [pengungkapan konten AI](@page:ai) kami menunjukkan salah satu cara menyatakannya.
+Untuk kebiasaan sehari-hari seputar alat AI, [panduan memakai AI dengan aman](@guide:safety) dan [Checklist Pemakaian AI yang Aman](@res:safety) yang bisa dicetak adalah pendamping yang baik. Jika Anda sendiri menerbitkan gambar, sebutkan bila AI membuat atau mengubahnya; [pengungkapan konten AI](@page:ai) kami menunjukkan salah satu cara menyatakannya.
 
 ## Lebih dalam: pemeriksaan tanda tangan versus tebakan
 
@@ -163,7 +163,7 @@ Dua jenis alat mudah tertukar. **Verifikator asal-usul** memeriksa tanda tangan:
 
 Bahkan tanda tangan yang valid masih menyisakan pertanyaan: apakah Anda memercayai penandatangannya, dan apa tepatnya yang mereka nyatakan? Penjelasan C2PA hanya mengatribusikan kepada penandatangan pernyataan tertentu yang tercantum, dan menyatakan bahwa identitas tidak dicakup oleh spesifikasi inti dengan sendirinya. Baca apa isi catatannya, jangan berhenti pada lencananya.
 
-## Poin utama
+## Poin penting
 
 - Mulai dari sumber, bukan piksel.
 - Temuan bisa memberi informasi; hasil nihil membuktikan sangat sedikit.

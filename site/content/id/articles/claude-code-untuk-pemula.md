@@ -1,23 +1,24 @@
 ---
 id: claude-code
 title: Mini Proyek Claude Code: Sesi Pertama yang Aman
-description: Mini proyek 45 menit dari instalasi sampai perubahan kode teruji yang kamu tinjau sendiri dengan Claude Code, plus aturan izin dan perbaikan bila gagal.
+description: Mini proyek 45 menit dari instalasi sampai perubahan kode teruji yang Anda tinjau sendiri dengan Claude Code, plus aturan izin dan perbaikan bila gagal.
 date: 2026-11-24
 order: 7
 resource: claude-code
 related: agents, context, prompts
 seo_title: Mini Proyek Claude Code: Sesi Pertama yang Aman
-value: A verified install path, a CLAUDE.md template, and allow/deny permission rules with their precedence.
+value: Jalur instalasi yang sudah diverifikasi, templat CLAUDE.md, dan aturan izin allow/deny beserta urutan prioritasnya.
+sources: Claude Code quickstart|https://code.claude.com/docs/en/quickstart;;How Claude remembers your project (CLAUDE.md)|https://code.claude.com/docs/en/memory;;Configure permissions|https://code.claude.com/docs/en/permissions;;Claude Code commands reference|https://code.claude.com/docs/en/commands
 verified: 2026-12-02
 format: mini-project
 opening: generic-you-situation
 ---
 
-Kamu sedang membuka terminal di depan folder kode yang baru setengah kamu pahami. Kamu pernah dengar ada asisten pemrograman yang bisa membaca proyek, mengubah file, dan menjalankan tes sendiri, dan kamu ingin mencobanya tanpa mempertaruhkan pekerjaanmu. Mini proyek ini dibuat untuk momen itu. Dalam sekitar 45 menit kamu akan memasang Claude Code, membiarkannya menjelaskan sebuah proyek, menambah satu perubahan kecil yang teruji, lalu meninjau hasilnya sendiri. Fitur dan perintah terus berkembang, jadi anggap dokumentasi resmi sebagai sumber kebenaran dan halaman ini sebagai peta.
+Anda sedang membuka terminal di depan folder kode yang baru setengah Anda pahami. Anda pernah dengar ada asisten pemrograman yang bisa membaca proyek, mengubah file, dan menjalankan tes sendiri, dan Anda ingin mencobanya tanpa mempertaruhkan pekerjaan Anda. Mini proyek ini dibuat untuk momen itu. Dalam sekitar 45 menit Anda akan memasang Claude Code, membiarkannya menjelaskan sebuah proyek, menambah satu perubahan kecil yang teruji, lalu meninjau hasilnya sendiri. Fitur dan perintah terus berkembang, jadi anggap dokumentasi resmi sebagai sumber kebenaran dan halaman ini sebagai peta.
 
-**Yang akan kamu hasilkan:** satu perubahan kecil yang teruji di repositori Git percobaan, ditambah CLAUDE.md pendek dan dua aturan izin.
+**Yang akan Anda hasilkan:** satu perubahan kecil yang teruji di repositori Git percobaan, ditambah CLAUDE.md pendek dan dua aturan izin.
 
-**Waktu:** 30 sampai 60 menit. **Yang kamu butuhkan:** terminal (macOS, Linux, atau Windows dengan pengaturan yang didukung), Git, dan akun yang mencakup Claude Code. Menurut [quickstart](https://code.claude.com/docs/en/quickstart), itu berarti langganan Claude (Pro, Max, Ultra, Team, atau Enterprise), akun Claude Console, atau penyedia cloud yang didukung. Paket dan batas pemakaian bisa berubah, jadi cek halaman terbarunya.
+**Waktu:** 30 sampai 60 menit. **Yang Anda butuhkan:** terminal (macOS, Linux, atau Windows dengan pengaturan yang didukung), Git, dan akun yang mencakup Claude Code. Menurut [quickstart](https://code.claude.com/docs/en/quickstart), itu berarti langganan Claude (Pro, Max, Ultra, Team, atau Enterprise), akun Claude Console, atau penyedia cloud yang didukung. Paket dan batas pemakaian bisa berubah, jadi cek halaman terbarunya.
 
 ## Pembuatannya, tonggak demi tonggak
 
@@ -34,19 +35,19 @@ git switch -c claude-trial
 
 ### Tonggak 1: instal dan mulai (10 menit)
 
-Per 2026-12-02, [quickstart](https://code.claude.com/docs/en/quickstart) mencantumkan installer bawaan sebagai yang direkomendasikan untuk macOS, Linux, dan WSL (`curl -fsSL https://claude.ai/install.sh | bash`), plus varian Homebrew, WinGet, dan Windows. Perintah bisa berubah, jadi konfirmasi di halaman itu sebelum menyalin. Perhatikan bahwa `curl | bash` menjalankan skrip dari jarak jauh, jadi baca dulu bila kebijakanmu mengharuskan.
+Per 2026-12-06, [quickstart](https://code.claude.com/docs/en/quickstart) mencantumkan installer bawaan sebagai yang direkomendasikan untuk macOS, Linux, dan WSL (`curl -fsSL https://claude.ai/install.sh | bash`), plus varian Homebrew, WinGet, dan Windows. Perintah bisa berubah, jadi konfirmasi di halaman itu sebelum menyalin. Perhatikan bahwa `curl | bash` menjalankan skrip dari jarak jauh, jadi baca dulu bila kebijakan Anda mengharuskan.
 
 ```
 claude --version
-cd path/ke/proyek-kamu
+cd path/ke/proyek-anda
 claude
 ```
 
-**Hasil yang diharapkan:** nomor versi tercetak, lalu saat pertama dijalankan kamu dipandu masuk ke akun, dan muncul kolom tempat kamu mengetik permintaan dengan bahasa biasa.
+**Hasil yang diharapkan:** nomor versi tercetak, lalu saat pertama dijalankan Anda dipandu masuk ke akun, dan muncul kolom tempat Anda mengetik permintaan dengan bahasa biasa.
 
 ### Tonggak 2: tur hanya-baca (5 menit)
 
-Ketik: "Berikan gambaran umum proyek ini: apa fungsinya, bagaimana strukturnya, dan cara menjalankannya." Kamu sedang menguji apakah ia memahami basis kodemu, sekaligus belajar bagaimana ia membaca file. Tidak ada yang boleh berubah di disk.
+Ketik: "Berikan gambaran umum proyek ini: apa fungsinya, bagaimana strukturnya, dan cara menjalankannya." Anda sedang menguji apakah ia memahami basis kode Anda, sekaligus belajar bagaimana ia membaca file. Tidak ada yang boleh berubah di disk.
 
 **Hasil yang diharapkan:** ringkasan dengan bahasa mudah dipahami. Pastikan dengan `git status` bahwa direktori kerja masih bersih.
 
@@ -57,35 +58,35 @@ Jalankan `/init`. Perintah ini menganalisis proyek dan menulis **CLAUDE.md** ber
 ```markdown
 # Catatan proyek
 ## Perintah
-- Tes: [perintah tesmu]
-- Lint: [perintah lintmu]
+- Tes: [perintah tes Anda]
+- Lint: [perintah lint Anda]
 ## Aturan
 - Jangan edit [folder hasil generate]/
 - Tanya dulu sebelum menambah dependensi
 ```
 
-**Hasil yang diharapkan:** CLAUDE.md pendek di akar proyek, dengan perintah yang benar-benar menjalankan tesmu.
+**Hasil yang diharapkan:** CLAUDE.md pendek di akar proyek, dengan perintah yang benar-benar menjalankan tes Anda.
 
 ### Tonggak 4: satu perubahan kecil, dengan rencana (10 menit)
 
-Pilih yang berisiko rendah: "Tambahkan unit test untuk fungsi yang mem-parsing tanggal." Mulai dengan meminta rencana: "Usulkan rencana beserta file yang akan kamu ubah. Jangan edit apa pun dulu." Terminalmu mungkin menawarkan mode rencana, tempat Claude mengusulkan lalu menunggu persetujuan; tekan `Shift+Tab` untuk berganti mode izin, menurut quickstart. Setelah itu setujui.
+Pilih yang berisiko rendah: "Tambahkan unit test untuk fungsi yang mem-parsing tanggal." Mulai dengan meminta rencana: "Usulkan rencana beserta file yang akan Anda ubah. Jangan edit apa pun dulu." Terminal Anda mungkin menawarkan mode rencana, tempat Claude mengusulkan lalu menunggu persetujuan; tekan `Shift+Tab` untuk berganti mode izin, menurut quickstart. Setelah itu setujui.
 
 Prompt yang baik punya empat bagian: tujuan dan gejala ("Login gagal dengan galat 500 saat email memuat tanda plus"), cara memverifikasi ("Jalankan tes di `tests/auth`"), batasan ("Hanya sentuh file di `src/billing`"), dan nama file yang relevan. Selengkapnya di [panduan prompt](@guide:prompts).
 
-Untuk setiap permintaan izin, baca isinya. Kamu bisa menyetujui sekali, menyetujui untuk satu sesi, atau menolak dan menjelaskan apa yang kamu inginkan. Paling hati-hati dengan perintah yang menghapus sesuatu, memasang paket, mengubah pengaturan sistem, atau mengakses jaringan.
+Untuk setiap permintaan izin, baca isinya. Anda bisa menyetujui sekali, menyetujui untuk satu sesi, atau menolak dan menjelaskan apa yang Anda inginkan. Paling hati-hati dengan perintah yang menghapus sesuatu, memasang paket, mengubah pengaturan sistem, atau mengakses jaringan.
 
-**Hasil yang diharapkan:** rencana yang kamu pahami, lalu diff kecil yang hanya menyentuh file yang kamu duga.
+**Hasil yang diharapkan:** rencana yang Anda pahami, lalu diff kecil yang hanya menyentuh file yang Anda duga.
 
 ### Tonggak 5: verifikasi sendiri (5 menit)
 
 ```
 git diff
-[perintah tesmu]
+[perintah tes Anda]
 ```
 
-Baca diff-nya. Jalankan tes sendiri, jangan hanya percaya kata "tes lulus". Minta Claude menjelaskan bagian yang belum kamu pahami. Kalau salah, sebutkan dengan spesifik apa yang salah.
+Baca diff-nya. Jalankan tes sendiri, jangan hanya percaya kata "tes lulus". Minta Claude menjelaskan bagian yang belum Anda pahami. Kalau salah, sebutkan dengan spesifik apa yang salah.
 
-**Hasil yang diharapkan:** tes lulus di terminalmu sendiri, dan kamu bisa menjelaskan setiap baris yang berubah. Setelah itu lakukan `git commit` di cabang percobaan.
+**Hasil yang diharapkan:** tes lulus di terminal Anda sendiri, dan Anda bisa menjelaskan setiap baris yang berubah. Setelah itu lakukan `git commit` di cabang percobaan.
 
 ### Tonggak 6: kunci dua aturan (5 menit)
 
@@ -100,27 +101,27 @@ Baca diff-nya. Jalankan tes sendiri, jangan hanya percaya kata "tes lulus". Mint
 }
 ```
 
-Taruh `*` setelah subperintah: dokumentasi memperingatkan bahwa `Bash(git * main)` juga cocok dengan opsi git yang tidak kamu maksudkan.
+Taruh `*` setelah subperintah: dokumentasi memperingatkan bahwa `Bash(git * main)` juga cocok dengan opsi git yang tidak Anda maksudkan.
 
 **Hasil yang diharapkan:** perintah rutin tidak lagi menanyakan izin, sementara push dan pembacaan `.env` tetap terblokir.
 
 ## Kalau tidak berhasil: perbaikan cepat
 
 - **`claude` tidak ditemukan setelah instal.** Buka terminal baru agar path diperbarui, lalu cek ulang `claude --version` dengan quickstart.
-- **Ia mengubah lebih banyak file dari yang kamu minta.** Tolak, nyatakan ulang batasannya ("hanya sentuh `src/billing`") dan minta rencana lebih dulu.
-- **Ia bilang tes lulus tetapi di tempatmu gagal.** Percayai terminalmu. Tempel kegagalannya kembali dan minta perbaikan.
+- **Ia mengubah lebih banyak file dari yang Anda minta.** Tolak, nyatakan ulang batasannya ("hanya sentuh `src/billing`") dan minta rencana lebih dulu.
+- **Ia bilang tes lulus tetapi di tempat Anda gagal.** Percayai terminal Anda. Tempel kegagalannya kembali dan minta perbaikan.
 - **Jawaban melenceng di sesi yang panjang.** Pakai `/clear` untuk tugas baru atau `/compact` untuk merangkum yang panjang, sesuai kebiasaan [jendela konteks](@guide:context).
 - **Permintaan izin tak pernah berhenti.** Tahan diri dari aturan luas seperti `Bash(git *)`: itu mengizinkan setiap subperintah git.
 
 ## Pembahasan lebih dalam: memori, biaya, dan batas
 
-Claude Code bekerja di dalam jendela konteks yang di sesi panjang terisi isi file dan keluaran perintah, dan pemakaiannya dihitung dalam [token](@guide:tokens) terhadap paket atau tagihan API-mu. Jaga CLAUDE.md tetap ringkas karena sering dimuat; sistem di balik alat seperti ini mengandalkan [prompt caching](@guide:caching) agar konteks yang berulang tetap terjangkau. Menurut dokumentasi, setiap sesi dimulai dengan jendela konteks baru, jadi aturan yang harus awet ditaruh di CLAUDE.md, bukan di chat. Claude Code adalah [agen AI](@guide:agents) yang dikhususkan untuk pekerjaan perangkat lunak; untuk menyambungkan alat eksternal lihat [panduan MCP](@guide:mcp).
+Claude Code bekerja di dalam jendela konteks yang di sesi panjang terisi isi file dan keluaran perintah, dan pemakaiannya dihitung dalam [token](@guide:tokens) terhadap paket atau tagihan API Anda. Jaga CLAUDE.md tetap ringkas karena sering dimuat; sistem di balik alat seperti ini mengandalkan [prompt caching](@guide:caching) agar konteks yang berulang tetap terjangkau. Menurut dokumentasi, setiap sesi dimulai dengan jendela konteks baru, jadi aturan yang harus awet ditaruh di CLAUDE.md, bukan di chat. Claude Code adalah [agen AI](@guide:agents) yang dikhususkan untuk pekerjaan perangkat lunak; untuk panduan CLAUDE.md lengkap lihat [setup CLAUDE.md di proyek](@guide:claude-md-project-setup), dan untuk menyambungkan alat eksternal lihat [panduan MCP](@guide:mcp).
 
 **Kebiasaan aman:** jangan simpan rahasia di file yang bisa dibaca alat; pakai variabel lingkungan dan daftar abaikan. Waspadai konten tak tepercaya seperti isu atau halaman web, yang bisa memuat teks yang berusaha mengarahkan alat. Coba eksperimen berisiko di cabang tersendiri. Kebiasaan keamanan yang lebih luas ada di [panduan menggunakan AI dengan aman](@guide:safety).
 
-**Kapan ini TIDAK berlaku.** Kalau kamu tidak memakai terminal, Claude Code juga ada di aplikasi desktop, web, dan integrasi IDE, tempat langkah-langkahnya berbeda. Kalau timmu memakai pengaturan terkelola, aturan administrator bisa menimpa aturanmu. Perlakukan keluarannya seperti pekerjaan rekan junior yang sangat cepat: berguna, sering benar, dan selalu layak ditinjau.
+**Kapan ini tidak berlaku:** Kalau Anda tidak memakai terminal, Claude Code juga ada di aplikasi desktop, web, dan integrasi IDE, tempat langkah-langkahnya berbeda. Kalau tim Anda memakai pengaturan terkelola, aturan administrator bisa menimpa aturan Anda. Perlakukan keluarannya seperti pekerjaan rekan junior yang sangat cepat: berguna, sering benar, dan selalu layak ditinjau.
 
-Unduh [lembar contekan Claude Code](@res:claude-code) gratis di bawah ini untuk menyimpan hal-hal penting di samping terminalmu.
+Unduh [lembar contekan Claude Code](@res:claude-code) gratis di bawah ini untuk menyimpan hal-hal penting di samping terminal Anda.
 
 ## Poin penting
 
@@ -130,18 +131,20 @@ Unduh [lembar contekan Claude Code](@res:claude-code) gratis di bawah ini untuk 
 - Aturan deny menang; hindari pola allow yang luas hanya demi menghentikan pertanyaan.
 - Jaga sesi tetap terfokus: `/clear` antar-tugas, `/compact` untuk yang panjang.
 
-### Sumber (diperiksa 2026-12-02)
+## Sumber
 
-- [Quickstart Claude Code](https://code.claude.com/docs/en/quickstart)
-- [Cara Claude mengingat proyekmu (CLAUDE.md)](https://code.claude.com/docs/en/memory)
-- [Konfigurasi izin](https://code.claude.com/docs/en/permissions)
-- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+**Terakhir diverifikasi: 2026-12-06.**
+
+- [Claude Code quickstart](https://code.claude.com/docs/en/quickstart)
+- [How Claude remembers your project (CLAUDE.md)](https://code.claude.com/docs/en/memory)
+- [Configure permissions](https://code.claude.com/docs/en/permissions)
+- [Claude Code commands reference](https://code.claude.com/docs/en/commands)
 
 ## Pertanyaan yang sering diajukan
 
 ### Apakah saya harus bisa coding untuk memakai Claude Code?
 
-Pemahaman dasar sangat membantu, karena kamu sendiri yang harus menilai apakah perubahan itu benar dan aman. Pemula bisa memakainya untuk belajar dengan meminta penjelasan, tetapi sebaiknya menjaga perubahan tetap kecil dan selalu ditinjau.
+Pemahaman dasar sangat membantu, karena Anda sendiri yang harus menilai apakah perubahan itu benar dan aman. Pemula bisa memakainya untuk belajar dengan meminta penjelasan, tetapi sebaiknya menjaga perubahan tetap kecil dan selalu ditinjau.
 
 ### Apakah Claude Code gratis?
 
@@ -149,12 +152,12 @@ Akses bergantung pada paket dan harga API Anthropic saat ini, yang bisa berubah.
 
 ### Bisakah Claude Code merusak proyek saya?
 
-Ia bisa membuat kesalahan, seperti alat lainnya. Kontrol versi, permintaan izin, dan menjalankan tes adalah perlindunganmu. Lakukan commit sebelum perubahan besar agar kamu bisa membatalkannya.
+Ia bisa membuat kesalahan, seperti alat lainnya. Kontrol versi, permintaan izin, dan menjalankan tes adalah perlindungan Anda. Lakukan commit sebelum perubahan besar agar Anda bisa membatalkannya.
 
 ### Apa itu CLAUDE.md?
 
-File teks biasa di proyekmu yang berisi instruksi dan catatan untuk Claude Code, misalnya cara menjalankan tes dan konvensi apa yang harus diikuti. Kamu bisa mengeditnya seperti dokumen apa pun.
+File teks biasa di proyek Anda yang berisi instruksi dan catatan untuk Claude Code, misalnya cara menjalankan tes dan konvensi apa yang harus diikuti. Anda bisa mengeditnya seperti dokumen apa pun.
 
 ### Apa bedanya dengan chatbot yang bisa menulis kode?
 
-Chatbot memberimu teks untuk disalin. Claude Code bekerja di dalam proyekmu: ia membaca file, mengedit, menjalankan perintah, dan memeriksa hasilnya dalam satu siklus, sambil meminta izin di sepanjang jalan.
+Chatbot memberi Anda teks untuk disalin. Claude Code bekerja di dalam proyek Anda: ia membaca file, mengedit, menjalankan perintah, dan memeriksa hasilnya dalam satu siklus, sambil meminta izin di sepanjang jalan.

@@ -149,8 +149,8 @@ Perhatikan juga bahwa setiap pencarian selalu mengembalikan sesuatu. Skor 0,07 p
 
 Ganti vektor buatan manual dengan pemanggilan model. Yang lainnya (`cosine` dan `search`) tetap. Anda punya dua pilihan besar:
 
-- **API yang di-hosting.** Anda mengirim teks dan menerima vektor. Periksa ketentuan data dan biaya terkini penyedia sebelum mengirim apa pun yang privat.
-- **Pustaka lokal** seperti Sentence Transformers. [Halaman pencarian semantiknya](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html) menjelaskan cara membuat embedding untuk koleksi dan kueri ke ruang yang sama. File model harus diunduh sekali, dan kualitasnya bervariasi.
+- **API yang di-host.** Anda mengirim teks dan menerima vektor. Periksa ketentuan data dan biaya terkini penyedia sebelum mengirim apa pun yang privat.
+- **Pustaka lokal** seperti Sentence Transformers. [Halaman pencarian semantiknya](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html) menjelaskan cara membuat embedding untuk koleksi dan kueri ke ruang yang sama. Berkas model harus diunduh sekali, dan kualitasnya bervariasi.
 
 Untuk bahasa selain Inggris, cari model multibahasa. [Halaman model pralatih](https://www.sbert.net/docs/sentence_transformer/pretrained_models.html) mencantumkan beberapa yang mencakup bahasa Vietnam di antara banyak bahasa, dan menyarankan menguji kandidat pada tugas Anda sendiri alih-alih memercayai papan peringkat.
 
@@ -166,7 +166,7 @@ Baca yang meleset. Penyebab yang lazim: teks sangat pendek, teks panjang yang me
 
 ## Hubungannya dengan RAG
 
-Retrieval-augmented generation (RAG) memakai pencarian embedding untuk menemukan bagian teks lalu menyerahkannya ke model obrolan. Halaman ini berhenti di tahap pencarian. Untuk keseluruhan alurnya, baca [RAG untuk pemula](@guide:rag) lalu bangun [tutorial RAG praktik langsung](@guide:rag-hands-on-tutorial). Jika Anda ragu apakah perlu retrieval sama sekali, bandingkan dengan opsi lain dalam pilihan antara prompting, RAG, atau fine-tuning. [Daftar periksa awal RAG](@res:rag) membantu merencanakan proyek pertama.
+Retrieval-augmented generation (RAG) memakai pencarian embedding untuk menemukan bagian teks lalu menyerahkannya ke model obrolan. Halaman ini berhenti di tahap pencarian. Untuk keseluruhan alurnya, baca [RAG untuk pemula](@guide:rag) lalu bangun [tutorial RAG praktik langsung](@guide:rag-hands-on-tutorial). Jika Anda ragu apakah perlu retrieval sama sekali, bandingkan dengan opsi lain dalam [pilihan antara prompting, RAG, atau fine-tuning](@guide:choose-approach). [Daftar periksa awal RAG](@res:rag) membantu merencanakan proyek pertama.
 
 Banyak proyek embedding yang berguna tidak memerlukan model obrolan: mengelompokkan tiket dukungan, menemukan pertanyaan yang nyaris duplikat, atau menyarankan artikel terkait. Masing-masing menghasilkan daftar yang bisa Anda periksa.
 
@@ -200,7 +200,7 @@ Vektor yang diisi manual hanya menggambarkan geometrinya. Saya tidak menjalankan
 
 Tidak. Token adalah potongan teks yang dibaca model. Embedding adalah vektor yang menggambarkan sebuah item, yang bisa berupa satu kalimat atau dokumen utuh.
 
-### Apakah saya perlu database vektor?
+### Apakah saya perlu basis data vektor?
 
 Tidak untuk koleksi kecil. Daftar di memori dan fungsi `search` di atas sudah cukup untuk belajar dan menguji.
 

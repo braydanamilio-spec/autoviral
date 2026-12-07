@@ -100,9 +100,9 @@ Perbaiki gambarnya sebelum ganti alat. [Panduan kualitas Tesseract](https://tess
 | Bintik terbaca sebagai tanda baca | Derau | Cahaya lebih baik, pindaian lebih bersih |
 | Nilai tabel campur aduk | Tata letak tidak dipahami | Potong per kolom, atau ketik tabelnya |
 
-Dengan ponsel, pegang sejajar dengan halaman, beri cahaya dari samping untuk menghindari silau, dan penuhi bingkai dengan halaman itu.
+Dengan ponsel, pegang ponsel sejajar dengan halaman, beri cahaya dari samping untuk menghindari silau, dan penuhi bingkai dengan halaman itu.
 
-Tulisan tangan adalah masalah tersendiri. Dokumentasi OCRmyPDF menyatakan ia tidak bisa mengenali tulisan tangan. Dokumentasi itu juga memperingatkan bahwa urutan baca multikolom bisa keluar salah dan program bisa melaporkan teks ngawur.
+Tulisan tangan adalah masalah tersendiri. Dokumentasi OCRmyPDF menyatakan ia tidak bisa mengenali tulisan tangan. Dokumentasi itu juga memperingatkan bahwa urutan baca multikolom bisa keluar salah dan program bisa melaporkan teks tak bermakna.
 
 ## Periksa kesalahannya, jangan hanya membaca sekilas
 
@@ -187,7 +187,7 @@ line 3: 1 x 12000 is 12000, text says 12O00
 line 4: items add to 57000, text says 51000
 ```
 
-Tiga karakter salah hanya menghasilkan tingkat kesalahan 3,4 persen, yang terdengar baik-baik saja. Padahal totalnya salah. Kesalahan ketiga, 57000 terbaca 51000, tidak mencampur huruf dengan angka, sehingga hanya pemeriksaan aritmetika yang menangkapnya. Itu sebabnya satu skor saja tidak cukup.
+Tiga karakter salah hanya menghasilkan tingkat kesalahan 3,4%, yang terdengar baik-baik saja. Padahal totalnya salah. Kesalahan ketiga, 57.000 terbaca 51.000, tidak mencampur huruf dengan angka, sehingga hanya pemeriksaan aritmetika yang menangkapnya. Itu sebabnya satu skor saja tidak cukup.
 
 Sesuaikan pola di `check_sums` dengan tata letak Anda sendiri, dan ganti `TRUTH` serta `OCR` dengan teks Anda. Perbarui atau hapus baris `assert`, yang mengunci hasil contoh.
 

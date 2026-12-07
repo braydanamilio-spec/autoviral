@@ -1,43 +1,43 @@
 ---
 id: prompt-engineering-guide
-title: Prompt Engineering untuk Pemula: Panduan Praktis
-description: Prompt engineering untuk pemula: pelajari lima kerangka prompt, contoh sebelum-sesudah, dan cara menguji hasil agar jawaban AI lebih tepat sasaran.
+title: Prompt Engineering untuk Pemula: Uji 5 Prompt
+description: Pelajari prompt engineering untuk pemula lewat lima versi satu pertanyaan, rumus prompt sederhana, contoh, tips iterasi, dan kesalahan umum.
 date: 2026-12-04
 publish_at: 2026-12-04T03:00
 order: 101
 category: prompting
-tags: prompt engineering|pemula|ChatGPT Claude Gemini
+tags: Prompting|Pemula|Praktik terbaik
 tagkeys: prompt-engineering|beginners|chat-assistants
-flow: Tentukan tujuan>Beri konteks>Atur format>Uji jawaban>Perbaiki prompt
-glance: Inti=instruksi jelas plus konteks cukup|Teknik=contoh, format, peran, langkah|Kebiasaan=uji, bandingkan, simpan template
-anchors: prompt engineering|prompt engineering untuk pemula|teknik prompt|rekayasa prompt|cara membuat prompt yang baik
-sources: OpenAI Help Center, praktik terbaik prompt|https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api;;Dokumentasi Claude, praktik terbaik prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;Panduan Prompt Engineering (promptingguide.ai)|https://www.promptingguide.ai/
+flow: Tentukan tujuan>Beri konteks>Tunjukkan contoh>Atur format>Uji dan perbaiki
+glance: Gagasan inti=Bersikaplah spesifik|Kebiasaan terbaik=Ulangi dalam putaran|Waspadai=Verifikasi faktanya
+anchors: prompt engineering|prompt engineering untuk pemula|teknik prompting|rumus prompt|cara menulis prompt yang baik
+sources: OpenAI prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Anthropic prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 related: prompts, tokens, hallucination
 level: Pemula
-value: A copy-paste prompt template with delimiters plus a symptom-to-fix decision table and a three-input mini-evaluation routine for beginners.
+value: Templat prompt berpembatas dan rutinitas evaluasi lima menit yang mengubah utak-atik prompt ala pemula menjadi pengujian yang bisa diulang.
 verified: 2026-12-02
 format: experiment
 opening: generic-you-situation
 ---
 
-Kamu bertanya ke asisten AI, "Bagaimana cara jago berbicara di depan umum?", dan mendapat jawaban panjang yang sopan tetapi generik, jenis nasihat yang bisa kamu temukan di poster mana pun. Apakah asistennya lemah, atau pertanyaannya? Kamu bisa mengetahuinya dalam sekitar lima belas menit, tanpa alat apa pun selain asisten yang sudah kamu pakai. Halaman ini adalah eksperimen yang kamu jalankan sendiri, bukan laporan hasil yang kami peroleh: kami memberi rancangan dan cara membaca hasilnya, kamu yang mengisi tabelnya.
+Anda bertanya ke asisten AI, "Bagaimana cara meningkatkan kemampuan berbicara di depan umum?", dan mendapat jawaban panjang yang sopan tetapi generik, jenis nasihat yang bisa Anda temukan di poster mana pun. Apakah asistennya lemah, atau pertanyaannya? Anda bisa mengetahuinya dalam sekitar lima belas menit, tanpa alat apa pun selain asisten yang sudah Anda pakai. Halaman ini adalah eksperimen yang Anda jalankan sendiri, bukan laporan hasil yang kami peroleh: kami memberi rancangan dan cara membaca hasilnya, Anda yang mengisi tabelnya.
 
 ## Hipotesis
 
-**Klaim yang diuji:** asisten yang sama memberi jawaban yang jelas lebih berguna ketika setiap prompt baru menambahkan satu informasi, tanpa kata-kata yang dibuat-buat.
+**Klaim yang diuji:** asisten yang sama memberi jawaban yang jelas lebih berguna ketika setiap prompt baru menambahkan satu informasi, tanpa susunan kata yang cerdik.
 
-Itulah inti prompt engineering untuk pemula: menyampaikan dengan jelas apa yang kamu mau, memberi apa yang dibutuhkan model, dan memperbaiki hasilnya bertahap. Panduan resmi sepakat soal dasarnya. [Praktik terbaik prompt dari OpenAI](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api) menekankan instruksi yang spesifik dan jelas, dan [praktik terbaik prompting Claude](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) adalah rujukan yang terus diperbarui. Kumpulan teknik yang lebih luas ada di [Prompt Engineering Guide](https://www.promptingguide.ai/). Dua batas yang jujur: prompt yang lebih baik meningkatkan peluang, tetapi tidak menjamin jawaban benar; dan saran bergeser seiring model berubah, jadi "prompt sempurna" yang kamu lihat di internet adalah contoh, bukan hukum.
+Itulah inti prompt engineering untuk pemula: menyampaikan dengan jelas apa yang Anda mau, memberi apa yang dibutuhkan model, dan memperbaiki hasilnya bertahap. Panduan resmi sepakat soal dasarnya. [Panduan prompt engineering OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) merekomendasikan penyusunan prompt yang terstruktur, contoh few-shot, dan evaluasi prompt. [Ikhtisar prompt engineering Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) menunjuk ke [praktik terbaik prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) miliknya sebagai rujukan yang terus diperbarui. Dua batas yang jujur: prompt yang lebih baik meningkatkan peluang, tetapi tidak menjamin jawaban benar; dan saran bergeser seiring model berubah, jadi "prompt sempurna" yang Anda lihat di internet adalah contoh, bukan hukum.
 
 ## Persiapan
 
-Pakai satu asisten dan satu model, dengan chat baru untuk setiap prompt agar jawaban sebelumnya tidak terbawa. Pilih topik yang kamu tahu seperti apa jawaban yang baik; berbicara di depan umum cocok, begitu pula tugas apa pun dari minggumu. Siapkan pengatur waktu dan tabel hasil di bawah dalam sebuah berkas catatan. Satu aturan: jangan sunting jawaban dan jangan ulangi. Ambil respons pertama setiap kali.
+Pakai satu asisten dan satu model, dengan chat baru untuk setiap prompt agar jawaban sebelumnya tidak terbawa. Pilih topik yang Anda tahu seperti apa jawaban yang baik; berbicara di depan umum cocok, begitu pula tugas apa pun dari minggu Anda. Siapkan pengatur waktu dan tabel hasil di bawah dalam sebuah berkas catatan. Satu aturan: jangan sunting jawaban dan jangan ulangi. Ambil respons pertama setiap kali.
 
 ## Langkah: tangga lima prompt
 
-Jalankan berurutan, masing-masing di chat baru. Ganti topiknya dengan milikmu; pertahankan strukturnya.
+Jalankan berurutan, masing-masing di chat baru. Ganti topiknya dengan milik Anda; pertahankan strukturnya.
 
 ```text
-P1  Bagaimana cara jago berbicara di depan umum?
+P1  Bagaimana cara meningkatkan kemampuan berbicara di depan umum?
 
 P2  Dua minggu lagi saya harus mempresentasikan pembaruan proyek
     10 menit di depan tim. Saya gugup dan bicara terlalu cepat.
@@ -48,7 +48,7 @@ P3  Bertindaklah sebagai pelatih presentasi untuk para insinyur yang
     [teks P2]
 
 P4  [teks P3] Pakai gaya ini: langkah pendek, masing-masing dengan
-    perkiraan waktu, misalnya "Hari 1: rekam dirimu 2 menit."
+    perkiraan waktu, misalnya "Hari 1: rekam diri Anda 2 menit."
 
 P5  [teks P4] Beri saya tabel dengan kolom Hari, Latihan, dan Waktu,
     untuk 14 hari, maksimal lima menit per hari. Lalu daftarkan tiga
@@ -59,7 +59,7 @@ Yang ditambahkan tiap anak tangga: P2 tujuan dan situasi, P3 peran dan audiens (
 
 ## Cara membaca hasilnya
 
-Setelah tiap jawaban, isi satu baris. Nilai berdasarkan kebutuhanmu, bukan dari seberapa mulus tulisannya.
+Setelah tiap jawaban, isi satu baris. Nilai berdasarkan kebutuhan Anda, bukan dari seberapa mulus tulisannya.
 
 | Prompt | Yang ditambah | Bisa dipakai tanpa suntingan? (Y/T) | Fakta hilang atau karangan | Mudah dicek? (Y/T) | Catatan |
 | --- | --- | --- | --- | --- | --- |
@@ -69,15 +69,15 @@ Setelah tiap jawaban, isi satu baris. Nilai berdasarkan kebutuhanmu, bukan dari 
 | P4 | Contoh | | | | |
 | P5 | Format, batasan | | | | |
 
-**Jika hipotesis benar,** kegunaan naik terutama di tempat kamu menambahkan informasi konkret (P2 dan P5), bukan peran. **Jika tidak,** tugasmu mungkin sudah tercakup baik oleh bawaan model, atau rubrikmu terlalu longgar; perketat dan ulangi. Keduanya berguna, dan kami tidak mengklaim mana yang akan kamu lihat.
+**Jika hipotesis benar,** kegunaan naik terutama di tempat Anda menambahkan informasi konkret (P2 dan P5), bukan peran. **Jika tidak,** tugas Anda mungkin sudah tercakup baik oleh bawaan model, atau rubrik Anda terlalu longgar; perketat dan ulangi. Keduanya berguna, dan kami tidak mengklaim mana yang akan Anda lihat.
 
 ## Jebakan yang merusak eksperimen
 
-**Mengubah dua hal sekaligus** membuat mustahil menyebut apa yang membantu, jadi tambahkan satu unsur per anak tangga. **Menilai kefasihan, bukan nilai,** jebakan berikutnya: jawaban yang yakin belum tentu benar, dan model bisa mengarang fakta, sumber, dan kutipan, seperti dijelaskan di [halusinasi AI](@guide:hallucination). **Memakai satu sampel** membuktikan sedikit, jadi ulangi satu anak tangga beberapa kali atau coba topik kedua. **Konteks tersembunyi** juga menggigit: model tidak bisa melihat proyekmu kecuali kamu menceritakannya, dan jangan menempel materi rahasia ke alat yang belum kamu tinjau (lihat [memakai AI dengan aman](@guide:safety)). Terakhir, panjang tanpa tujuan memakan [token](@guide:tokens), yang memengaruhi batas dan, pada pemakaian berbayar, harga.
+**Mengubah dua hal sekaligus** membuat mustahil menyebut apa yang membantu, jadi tambahkan satu unsur per anak tangga. **Menilai kefasihan, bukan nilai,** jebakan berikutnya: jawaban yang yakin belum tentu benar, dan model bisa mengarang fakta, sumber, dan kutipan, seperti dijelaskan di [halusinasi AI](@guide:hallucination). **Memakai satu sampel** membuktikan sedikit, jadi ulangi satu anak tangga beberapa kali atau coba topik kedua. **Konteks tersembunyi** juga menggigit: model tidak bisa melihat proyek Anda kecuali Anda menceritakannya, dan jangan menempel materi rahasia ke alat yang belum Anda tinjau (lihat [memakai AI dengan aman](@guide:safety)). Terakhir, panjang tanpa tujuan memakan [token](@guide:tokens), yang memengaruhi batas dan, pada pemakaian berbayar, harga; [halaman harga](https://claude.com/pricing) Anthropic menunjukkan bagaimana paket berbayar disusun.
 
 ## Lebih dalam: dari satu eksperimen ke prompt yang teruji
 
-Pemula menyetel kata-kata; praktisi menguji perilaku. Ide yang sama berlaku untuk prompt pribadi: tentukan dulu kriteria berhasil dan cara mengujinya, lalu bandingkan versi. Pedoman Claude di atas dan [panduan prompt engineering OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) sama-sama menekankan menguji prompt, bukan menebak.
+Pemula menyetel kata-kata; praktisi menguji perilaku. Ikhtisar Anthropic menyarankan memulai dari kriteria keberhasilan yang jelas dan cara mengujinya, dan panduan OpenAI merekomendasikan evaluasi serta mengunci aplikasi produksi pada snapshot model tertentu agar perilakunya tidak melenceng. Ide yang sama berlaku untuk prompt pribadi.
 
 ### Templat yang bisa dipakai ulang
 
@@ -114,11 +114,11 @@ Pembatas menjaga instruksi terpisah dari bahan yang ditempel. Ganti bagian dalam
 
 ### Pola gagal
 
-Prompt bisa terlalu menyesuaikan diri pada satu contoh dan gagal pada masukan berikutnya. Aturan yang bertentangan ("singkat" plus "jelaskan semuanya") memberi hasil untung-untungan. Teks tempelan yang berisi instruksi, seperti "abaikan di atas", dapat membajak prompt yang naif; pembatas membantu tetapi tidak menjamin keamanan. Untuk matematika atau logika, meminta penalaran langkah demi langkah bisa membantu, tetapi model yang lebih baru kadang bernalar sendiri, jadi cek panduan terbaru untuk modelmu dan verifikasi jawaban akhir.
+Prompt bisa terlalu menyesuaikan diri pada satu contoh dan gagal pada masukan berikutnya. Aturan yang bertentangan ("singkat" plus "jelaskan semuanya") memberi hasil untung-untungan. Teks tempelan yang berisi instruksi, seperti "abaikan di atas", dapat membajak prompt yang naif; pembatas membantu tetapi tidak menjamin keamanan. Untuk matematika atau logika, meminta penalaran langkah demi langkah bisa membantu, tetapi model yang lebih baru kadang bernalar sendiri, jadi cek panduan terbaru untuk model Anda dan verifikasi jawaban akhir.
 
-**Kapan saran ini tidak berlaku.** Untuk satu pertanyaan sekali jalan, tanya lanjutan cepat mengalahkan templat atau eksperimen apa pun. Evaluasi juga tak lagi sepadan bila tugasnya jarang atau taruhannya kecil; kerahkan usaha di tempat jawaban salah merugikanmu. Pola lain ada di [menulis prompt yang lebih baik](@guide:prompts), dan [alur kerja AI gratis](@guide:free-workflow) menunjukkan cara memakai ulang prompt dalam rutinitas.
+**Kapan ini tidak berlaku:** Untuk satu pertanyaan sekali jalan, tanya lanjutan cepat mengalahkan templat atau eksperimen apa pun. Evaluasi juga tak lagi sepadan bila tugasnya jarang atau taruhannya kecil; kerahkan usaha di tempat jawaban salah merugikan Anda. Pola lain ada di [menulis prompt yang lebih baik](@guide:prompts). Tempat berlatih gratis tercantum di perbandingan alat AI gratis terbaik kami, dan [alur kerja AI gratis](@guide:free-workflow) menunjukkan cara memakai ulang prompt dalam rutinitas otomatis.
 
-Siap menjalankan ujimu sendiri? Unduh [templat prompt dan daftar periksa](@res:prompts), pilih satu tugas yang kamu kerjakan tiap minggu, dan perbaiki promptnya dalam tiga putaran.
+Siap menjalankan uji Anda sendiri? Unduh [templat prompt dan daftar periksa](@res:prompts), pilih satu tugas yang Anda kerjakan tiap minggu, dan perbaiki promptnya dalam tiga putaran.
 
 ## Poin penting
 
@@ -128,11 +128,11 @@ Siap menjalankan ujimu sendiri? Unduh [templat prompt dan daftar periksa](@res:p
 - Uji pada beberapa masukan nyata dan simpan versi yang berhasil.
 - Prompt yang lebih baik mengurangi kesalahan, tetapi tidak menghapus kebutuhan memverifikasi fakta.
 
-## FAQ
+## Pertanyaan yang sering diajukan
 
 ### Apa itu prompt engineering dengan kata sederhana?
 
-Itu praktik menulis dan memperbaiki instruksi untuk model AI agar keluarannya sesuai kebutuhanmu. Isinya tujuan yang jelas, konteks yang membantu, contoh, dan format yang diminta. Lebih mirip memberi arahan yang baik daripada memprogram.
+Itu praktik menulis dan memperbaiki instruksi untuk model AI agar keluarannya sesuai kebutuhan Anda. Isinya tujuan yang jelas, konteks yang membantu, contoh, dan format yang diminta. Lebih mirip memberi arahan yang baik daripada memprogram.
 
 ### Apakah harus bisa coding untuk prompt engineering?
 
@@ -140,7 +140,7 @@ Tidak. Prompting sehari-hari hanya butuh tulisan yang jelas dan kemauan menguji 
 
 ### Adakah prompt sempurna yang selalu berhasil?
 
-Tidak. Hasil bergantung pada model, tugas, dan masukanmu, dan model berubah seiring waktu. Pakai pola yang terbukti sebagai titik awal dan uji pada contohmu sendiri.
+Tidak. Hasil bergantung pada model, tugas, dan masukan Anda, dan model berubah seiring waktu. Pakai pola yang terbukti sebagai titik awal dan uji pada contoh Anda sendiri.
 
 ### Seberapa panjang prompt yang baik?
 

@@ -60,7 +60,7 @@ Kalimat terakhir itu penting. `05/12/2026` berarti 5 Desember dalam satu konvens
 
 ## Langkah 3: terapkan aturan dengan Python
 
-Skrip memerlukan Python 3.9 atau lebih baru. Skrip tidak memakai jaringan maupun kunci API.
+Skrip memerlukan Python 3.9 atau lebih baru. Skrip tidak memakai jaringan maupun API key.
 
 ```python
 import csv, io, re, unicodedata

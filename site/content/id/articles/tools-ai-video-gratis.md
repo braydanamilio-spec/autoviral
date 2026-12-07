@@ -1,12 +1,12 @@
 ---
 id: free-ai-video-tools
-title: Tools AI Video Gratis: Bikin Video Penjelasan Hemat
-description: Tools AI video gratis untuk video penjelasan pendek, dari ide sampai ekspor: alat bertahap, batasan jujur, dan dasar pengungkapan AI.
+title: Alat AI Video Gratis: Bikin Video Penjelasan Hemat
+description: Alat AI video gratis untuk video penjelasan pendek, dari ide sampai ekspor: alat bertahap, batasan jujur, dan dasar pengungkapan AI.
 date: 2027-01-18
 publish_at: 2027-01-18T03:00
 order: 125
 category: workflows
-tags: video|tools gratis|kreator
+tags: video|alat gratis|kreator
 tagkeys: video|free-tools|creators
 flow: Naskah>Suara>Visual>Sunting>Ungkapkan dan terbitkan
 glance: Target=Video penjelasan 60 sampai 90 detik|Biaya=Paket gratis dengan batasan|Jebakan terbesar=Kuota, watermark, syarat lisensi
@@ -21,7 +21,7 @@ opening: myth
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Mitosnya: "Tools AI video gratis bisa membuat satu video penjelasan utuh dari satu prompt." Kenyataannya, paket gratis membatasi kredit, durasi, resolusi, dan ekspor, dan klip hasil generasi adalah bagian terlemah di kebanyakan video penjelasan. **Tools AI video gratis** berguna, tetapi langkah pemenangnya adalah memakai generasi untuk beberapa adegan dan sesuatu yang lebih sederhana untuk sisanya. Halaman ini membandingkan tiga sumber visual yang benar-benar akan kamu pilih untuk video penjelasan 60 sampai 90 detik, lalu memberi putusan per kriteria.
+Mitosnya: "Alat AI video gratis bisa membuat satu video penjelasan utuh dari satu prompt." Kenyataannya, paket gratis membatasi kredit, durasi, resolusi, dan ekspor, dan klip hasil generasi adalah bagian terlemah di kebanyakan video penjelasan. **Alat AI video gratis** berguna, tetapi langkah pemenangnya adalah memakai generasi untuk beberapa adegan dan sesuatu yang lebih sederhana untuk sisanya. Halaman ini membandingkan tiga sumber visual yang benar-benar akan Anda pilih untuk video penjelasan 60 sampai 90 detik, lalu memberi putusan per kriteria.
 
 Para pesaing: **A, klip hasil generasi** (alat teks ke video di paket gratis), **B, rekaman layar dan slide beranimasi** (dibuat di editor atau aplikasi slide gratis), dan **C, rekaman sendiri atau stok berlisensi**. Batas persisnya berbeda tiap produk dan sering berubah, jadi cek halaman harga dan ketentuan terkini tiap alat daripada percaya pada artikel blog, termasuk yang ini.
 
@@ -34,15 +34,15 @@ Para pesaing: **A, klip hasil generasi** (alat teks ke video di paket gratis), *
 | Akurasi yang ditampilkan | Rendah sampai sedang | Tinggi | Tinggi |
 | Teks di layar terbaca | Sering kacau | Sempurna | Sempurna, jika ditambahkan di editor |
 | Bisa diulang | Prompt sama, klip beda | Sepenuhnya bisa diulang | Tetap setelah direkam |
-| Kejelasan lisensi | Baca ketentuan tiap alat | Milikmu | Milikmu atau ketentuan situs stok |
+| Kejelasan lisensi | Baca ketentuan tiap alat | Milik Anda | Milik Anda atau ketentuan situs stok |
 | Waktu per detik layak pakai | Tertinggi (coba ulang) | Rendah | Sedang |
 | Orang, tangan, tempat nyata | Melenceng dan bisa menyesatkan | Tidak berlaku | Terbaik |
 
 ## Putusan per kriteria
 
-- **Biaya dan kuota:** B menang. Paket gratis dibuat agar kamu mencoba generasi, bukan menuntaskan proyek.
-- **Akurasi:** B dan C seri. Klip generasi bisa menampilkan hal yang salah secara halus, dan itu penting saat kamu menjelaskan proses atau produk.
-- **Teks di layar:** B menang. Generator sering mengacaukan huruf, jadi tambahkan teks di editormu apa pun sumbernya.
+- **Biaya dan kuota:** B menang. Paket gratis dibuat agar Anda mencoba generasi, bukan menuntaskan proyek.
+- **Akurasi:** B dan C seri. Klip generasi bisa menampilkan hal yang salah secara halus, dan itu penting saat Anda menjelaskan proses atau produk.
+- **Teks di layar:** B menang. Generator sering mengacaukan huruf, jadi tambahkan teks di editor Anda apa pun sumbernya.
 - **Shot suasana dan konsep:** A bisa diterima di sini, karena kesalahan kecil tidak akan menyesatkan siapa pun.
 - **Kejelasan lisensi:** B menang, C menempel. Untuk A, aturan pemakaian komersial tergantung paket, jadi baca sebelum terbit.
 - **Kecepatan:** B menang. Generasi berarti antre dan coba ulang.
@@ -50,10 +50,10 @@ Para pesaing: **A, klip hasil generasi** (alat teks ke video di paket gratis), *
 ## Pilih A jika, pilih B jika, pilih C jika
 
 - **Pilih A** jika adegannya shot suasana atau konsep, dan cacat tidak akan mengubah makna.
-- **Pilih B** jika kamu menjelaskan cara kerja sesuatu, menampilkan software, atau menyajikan angka.
-- **Pilih C** jika adegan butuh orang, tangan, atau tempat nyata. Rekam dirimu dengan ponsel di ruangan tenang; ini juga menghindari pertanyaan lisensi soal suara sintetis.
+- **Pilih B** jika Anda menjelaskan cara kerja sesuatu, menampilkan perangkat lunak, atau menyajikan angka.
+- **Pilih C** jika adegan butuh orang, tangan, atau tempat nyata. Rekam diri Anda dengan ponsel di ruangan tenang; ini juga menghindari pertanyaan lisensi soal suara sintetis.
 
-Video penjelasan gratis yang bagus kebanyakan B, sedikit C, dan A sebagai bumbu. Kalau kamu masih memilih alat secara umum, mulai dari artikel tools AI gratis terbaik dan [panduan alur kerja gratis](@guide:free-workflow). Untuk gambar, lihat panduan generator gambar AI gratis.
+Video penjelasan gratis yang bagus kebanyakan B, sedikit C, dan A sebagai bumbu. Kalau Anda masih memilih alat secara umum, mulai dari [alat AI gratis terbaik](@guide:best-free-ai-tools) dan [panduan alur kerja gratis](@guide:free-workflow). Untuk gambar, lihat [generator gambar AI gratis](@guide:free-ai-image-generators).
 
 ## Rangkaian alat di sekitar visual
 
@@ -61,8 +61,8 @@ Anggap produksi sebagai lima pekerjaan, bukan satu alat: naskah, suara, visual, 
 
 1. **Naskah.** Minta draf ke asisten dengan menyebut audiens, satu hal yang harus diingat penonton, dan jatah kata. Bahasa Inggris lisan berjalan kira-kira dua sampai tiga kata per detik, jadi video 60 detik sekitar 120 sampai 180 kata; pastikan dengan membacanya keras sambil menghitung waktu.
 2. **Cek fakta.** Asisten bisa menyatakan hal salah. Verifikasi setiap klaim, angka, dan nama sebelum merekam. [Panduan halusinasi](@guide:hallucination) kami punya rutinitas singkat. Ini murah sekarang dan mahal setelah render.
-3. **Suara.** Rekam sendiri, atau pakai alat teks ke suara yang ketentuannya mengizinkan pemakaianmu. Jangan pernah mengkloning suara siapa pun tanpa izin.
-4. **Sunting dan beri takarir.** DaVinci Resolve dan CapCut sama-sama menawarkan versi gratis saat tulisan ini dibuat; cek halaman terkininya. Tambahkan takarir, karena banyak orang menonton tanpa suara.
+3. **Suara.** Rekam sendiri, atau pakai alat teks ke suara yang ketentuannya mengizinkan pemakaian Anda. Jangan pernah mengkloning suara siapa pun tanpa izin.
+4. **Sunting dan beri subtitle.** DaVinci Resolve dan CapCut sama-sama menawarkan versi gratis saat tulisan ini dibuat; cek halaman terkininya. Tambahkan subtitle, karena banyak orang menonton tanpa suara.
 5. **Tinjau.** Tonton sekali dengan suara dan sekali tanpa. Cek pengucapan, ejaan teks layar, dan klip generasi apa pun yang bisa menyesatkan.
 
 ## Pengungkapan, hak, dan kepercayaan
@@ -73,22 +73,22 @@ Anggap produksi sebagai lima pekerjaan, bukan satu alat: naskah, suara, visual, 
 - **Asal-usul.** [Standar C2PA](https://c2pa.org/) menjelaskan content credentials yang mencatat bagaimana media dibuat. Dukungannya berbeda tiap alat.
 - **Kemiripan.** Jangan meniru orang nyata atau memakai suara atau wajahnya tanpa izin.
 
-Untuk keamanan akun terkait unggahan, baca [memakai AI dengan aman](@guide:safety). Kalau kamu rutin menerbitkan, [AI untuk kreator YouTube](@guide:ai-for-youtube-creators) membahas judul dan naskah.
+Untuk keamanan akun terkait unggahan, baca [memakai AI dengan aman](@guide:safety). Kalau Anda rutin menerbitkan, [AI untuk kreator YouTube](@guide:ai-for-youtube-creators) membahas judul dan naskah.
 
 ## Lebih dalam: rencanakan dari kuota, bukan dari angan
 
-Rencanakan video mundur dari berapa detik hasil generasi layak pakai yang bisa kamu dapatkan.
+Rencanakan video mundur dari berapa detik hasil generasi layak pakai yang bisa Anda dapatkan.
 
 Contoh perhitungan, dengan angka contoh yang bukan batas nyata alat mana pun:
 
 - Target: 60 detik, sekitar sepuluh adegan berdurasi enam detik.
-- Anggap kamu hanya menggenerasi separuh adegan, jadi lima klip.
-- Anggap paket gratis memberi 5 generasi per hari dan kamu butuh sekitar 3 percobaan per klip layak pakai.
+- Anggap Anda hanya membuat separuh adegan dengan AI, jadi lima klip.
+- Anggap paket gratis memberi 5 generasi per hari dan Anda butuh sekitar 3 percobaan per klip layak pakai.
 - Generasi yang dibutuhkan: 5 klip x 3 percobaan = 15, yaitu kuota 3 hari.
 
 Pangkas adegan generasi menjadi dua dan proyek yang sama muat dalam sehari. Solusinya biasanya lebih sedikit adegan generasi, bukan prompt yang lebih pintar.
 
-Isi satu baris per adegan sebelum menggenerasi apa pun. Ini sekaligus menjadi catatan lisensimu:
+Isi satu baris per adegan sebelum membuat klip apa pun. Ini sekaligus menjadi catatan lisensi Anda:
 
 ```
 adegan | detik | baris narasi        | sumber visual          | lisensi dicatat?  | teks ditambah di editor
@@ -96,11 +96,11 @@ adegan | detik | baris narasi        | sumber visual          | lisensi dicatat?
 2      | 6     | [BARIS]             | klip stok [SITUS]      | [TAUTAN/KETENTUAN]| tidak ada
 ```
 
-Jebakan dari pengalaman: musik bisa memicu klaim hak cipta otomatis, jadi pakai trek yang lisensinya bisa kamu buktikan; alat suara salah mengucapkan nama dan akronim, jadi tulis sesuai bunyinya dan dengarkan seluruh rekaman; takarir yang menyatu di gambar tidak bisa diedit lagi, jadi simpan berkas takarir terpisah; simpan naskah, berkas proyek, dan ekspormu kalau-kalau suatu alat mengubah ketentuannya.
+Jebakan dari pengalaman: musik bisa memicu klaim hak cipta otomatis, jadi pakai trek yang lisensinya bisa Anda buktikan; alat suara salah mengucapkan nama dan akronim, jadi tulis sesuai bunyinya dan dengarkan seluruh rekaman; subtitle yang menyatu di gambar tidak bisa diedit lagi, jadi simpan berkas subtitle terpisah; simpan naskah, berkas proyek, dan ekspor Anda kalau-kalau suatu alat mengubah ketentuannya.
 
-**Kapan ini TIDAK berlaku.** Kalau kamu butuh karakter layar yang konsisten, orang realistis, atau polesan kelas iklan, klip generasi gratis akan membuatmu frustrasi. Rekam footage asli, atau anggarkan paket berbayar setelah mengecek ketentuannya.
+**Kapan ini tidak berlaku:** Kalau Anda butuh karakter layar yang konsisten, orang realistis, atau polesan kelas iklan, klip generasi gratis akan membuat Anda frustrasi. Rekam footage asli, atau anggarkan paket berbayar setelah mengecek ketentuannya.
 
-## Rencanakan video penjelasan gratis pertamamu
+## Rencanakan video penjelasan gratis pertama Anda
 
 Buka [sumber alur kerja](@res:free-workflow) gratis, pilih satu sumber per adegan memakai tabel di atas, dan targetkan draf pertama 60 detik sebelum memoles apa pun.
 
@@ -108,23 +108,23 @@ Buka [sumber alur kerja](@res:free-workflow) gratis, pilih satu sumber per adega
 
 - Klip generasi adalah pengecualian dalam video penjelasan gratis; rekaman layar dan slide mengerjakan sebagian besar.
 - Paket gratis biasanya disertai kuota, watermark, batas, dan batasan lisensi, jadi cek ketentuan terkini.
-- Cek fakta naskah sebelum menggenerasi visual apa pun.
+- Cek fakta naskah sebelum membuat visual apa pun.
 - Catat sumber dan lisensi setiap aset.
 - Ikuti aturan pengungkapan tiap platform dan hindari meniru orang nyata.
 
 ## Pertanyaan yang sering diajukan
 
-### Adakah tools AI video gratis yang benar-benar layak dipakai?
+### Adakah alat AI video gratis yang benar-benar layak dipakai?
 Ada, untuk klip pendek dan video penjelasan sederhana. Harapkan batas kredit, durasi, resolusi, atau watermark, dan cek paket terkini tiap alat sebelum mulai.
 
-### Bolehkah tools AI video gratis dipakai untuk proyek komersial?
-Kadang, tetapi tergantung ketentuan tiap alat. Baca lisensi paket yang kamu pakai, dan catat dari mana setiap aset berasal.
+### Bolehkah alat AI video gratis dipakai untuk proyek komersial?
+Kadang, tetapi tergantung ketentuan tiap alat. Baca lisensi paket yang Anda pakai, dan catat dari mana setiap aset berasal.
 
 ### Haruskah saya memberi tahu penonton bahwa video memakai AI?
-Aturan platform berbeda-beda. YouTube, misalnya, meminta kreator mengungkapkan konten realistis yang diubah secara berarti atau dihasilkan secara sintetis. Cek aturan platform tempat kamu menerbitkan.
+Aturan platform berbeda-beda. YouTube, misalnya, meminta kreator mengungkapkan konten realistis yang diubah secara berarti atau dihasilkan secara sintetis. Cek aturan platform tempat Anda menerbitkan.
 
 ### Mengapa klip buatan AI terlihat tidak konsisten?
 Generator saat ini bisa memberi hasil berbeda dari prompt yang sama, dan detail seperti tangan, wajah, dan teks layar adalah titik lemah yang umum. Klip pendek yang dicampur rekaman layar atau slide membantu.
 
 ### Apakah video buatan AI dilindungi hak cipta?
-Itu tergantung negaramu dan seberapa banyak karya kreatif manusia di dalamnya. U.S. Copyright Office menyatakan kepengarangan manusia diperlukan, jadi konsultasikan panduan resmi atau pengacara untuk hal penting.
+Itu tergantung negara Anda dan seberapa banyak karya kreatif manusia di dalamnya. U.S. Copyright Office menyatakan kepengarangan manusia diperlukan, jadi konsultasikan panduan resmi atau pengacara untuk hal penting.

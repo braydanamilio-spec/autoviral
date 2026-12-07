@@ -6,7 +6,7 @@ date: 2027-01-05
 publish_at: 2027-01-05T03:00
 order: 117
 category: basics
-tags: Gemini|Pemula|Tools gratis
+tags: Gemini|Pemula|Alat gratis
 tagkeys: gemini|beginners|free-tools
 flow: Masuk akun>Coba tugas harian>Tambahkan berkas>Buat Gem>Periksa jawaban
 glance: Cocok untuk=Tulisan harian dan aplikasi Google|Butuh=Akun Google|Waspadai=Cek fakta dan batasan
@@ -27,27 +27,34 @@ Berikut ini tanya jawab, disusun dari pertanyaan yang biasa diajukan rekan kerja
 
 ## Dasar-dasarnya
 
-**T: Sebenarnya apa yang dilakukan Gemini?**
+### Sebenarnya apa yang dilakukan Gemini?
+
 Menurut [Gemini Apps Help](https://support.google.com/gemini/answer/13275745) dari Google, ia membantu bertukar ide, menyusun kerangka dan email, merangkum topik rumit, dan membuat rencana. Anda mengetik atau mengucapkan permintaan, lalu ia membalas dengan teks, rencana, kode, atau konten lain.
 
-**T: Model mana yang saya ajak bicara?**
+### Model mana yang saya ajak bicara?
+
 Halaman bantuan yang sama menyebut Gemini memilih model otomatis untuk tiap prompt, dan pengguna yang sudah masuk dapat berganti model secara manual.
 
-**T: Jadi, bisakah saya percaya perkataannya?**
+### Jadi, bisakah saya percaya perkataannya?
+
 Jangan mentah-mentah. Ia memperkirakan teks yang berguna, bukan mencari fakta, sehingga bisa terdengar yakin tetapi salah. Halaman bantuan Google sendiri mengingatkan pengguna untuk memeriksa ulang jawaban dan tidak mengandalkannya sebagai nasihat profesional.
 
-**T: Apakah perlu akun?**
+### Apakah perlu akun?
+
 Untuk apa pun di luar chat teks biasa, ya. Halaman bantuan menjelaskan bahwa pemakaian tanpa masuk umumnya terbatas pada percakapan teks, sedangkan unggah berkas, Gems, riwayat chat, dan personalisasi perlu masuk. Fitur juga berbeda menurut negara, usia, dan paket, jadi tampilan Anda mungkin berbeda dari tangkapan layar di internet.
 
 ## Yang dicoba dulu
 
-**T: Sesi pertama yang masuk akal seperti apa?**
+### Sesi pertama yang masuk akal seperti apa?
+
 Masuk, pilih tugas berisiko rendah seperti menulis ulang satu paragraf agar lebih sopan, baca jawabannya, lalu balas dengan koreksi seperti "lebih pendek, lebih ramah, tanpa tanda seru". Jawaban kedua biasanya lebih baik. Melanjutkan percakapan adalah keterampilan utamanya.
 
-**T: Apa yang ia kerjakan dengan baik?**
+### Apa yang ia kerjakan dengan baik?
+
 Pekerjaan teks yang bisa Anda verifikasi sendiri: menulis ulang email dan unggahan, merencanakan perjalanan atau jadwal belajar, menjelaskan ide "seolah saya baru mengenalnya", mengubah catatan kasar menjadi judul atau daftar periksa, dan mencari ide nama atau pertanyaan.
 
-**T: Mengapa jawaban saya terasa samar?**
+### Mengapa jawaban saya terasa samar?
+
 Karena permintaannya samar. Bandingkan:
 
 | Prompt lemah | Prompt lebih kuat |
@@ -59,40 +66,49 @@ Panduan kami tentang [menulis prompt yang lebih baik](@guide:prompts) menjelaska
 
 ## Berkas dan dokumen panjang
 
-**T: Bisakah ia membaca PDF saya?**
+### Bisakah ia membaca PDF saya?
+
 Setelah masuk, gunakan opsi "Add files". Google mencantumkan batasan di [halaman bantuan batas berkas](https://support.google.com/gemini/answer/14903178). Saat kami memeriksa pada 2026-12-02, tercantum hingga 10 berkas per prompt, hingga 100 MB per berkas untuk sebagian besar jenis, dan hingga 2 GB per video, ditambah batas durasi audio dan video yang lebih pendek pada paket dasar serta batas pemakaian bergulir tanpa angka yang dipublikasikan. Ini bisa berubah, jadi bacalah halaman itu alih-alih memercayai artikel blog, termasuk yang ini.
 
-**T: Bagaimana mendapat jawaban yang andal dari berkas?**
+### Bagaimana mendapat jawaban yang andal dari berkas?
+
 Ajukan pertanyaan sempit lebih dulu, misalnya "daftar tenggat di dokumen ini". Minta ia menunjukkan asal tiap jawaban. Untuk dokumen panjang, kerjakan per bagian, karena model yang kuat pun punya memori kerja terbatas; penjelasan kami tentang [jendela konteks](@guide:context) menerangkan alasannya.
 
-**T: Bisakah ia menghasilkan berkas?**
+### Bisakah ia menghasilkan berkas?
+
 Halaman bantuan menyebut Gemini dapat membuat berkas dalam beberapa format, seperti Docs, Sheets, PDF, DOCX, dan CSV, dan sebagian besar dapat diunduh atau diekspor ke Google Drive. Ketersediaan bergantung pada akun dan paket Anda.
 
-**T: Adakah yang sebaiknya tidak diunggah?**
+### Adakah yang sebaiknya tidak diunggah?
+
 Rahasia, dan data pribadi orang lain, kecuali Anda sudah memeriksa pengaturan privasi dan ketentuannya.
 
 ## Gems, dan perubahan yang perlu diketahui
 
-**T: Apa itu Gem?**
+### Apa itu Gem?
+
 Google menjelaskan [Gems](https://support.google.com/gemini/answer/15146780) sebagai versi kustom Gemini yang Anda buat dan simpan untuk kebutuhan tertentu. Di komputer: buka Gemini, pilih Settings, lalu Gems, klik New Gem, tambahkan nama dan instruksi, bila perlu tambahkan berkas di Knowledge, lalu simpan.
 
-**T: Apakah masih begitu cara kerjanya?**
+### Apakah masih begitu cara kerjanya?
+
 Mungkin tidak. Saat diperiksa pada 2026-12-02, halaman bantuan yang sama menyebut bahwa mulai November 2026, Gems pada akun Google pribadi dihapus dan otomatis beralih menjadi skills. Nama tombol dan tampilan mungkin berbeda dari panduan ini. Ide dasarnya tetap: tulis instruksi yang baik dan bisa dipakai ulang, cukup sekali.
 
-**T: Apa yang layak disimpan sebagai Gem atau skill pertama?**
+### Apa yang layak disimpan sebagai Gem atau skill pertama?
+
 Tiga pembuka: pemoles email ("Tulis ulang draf saya dengan nada hangat dan ringkas. Biarkan semua tanggal dan angka."), teman belajar ("Beri saya satu pertanyaan per giliran tentang topik yang saya berikan. Tunggu jawaban saya.") dan perangkum rapat ("Ubah catatan saya menjadi keputusan, tugas, dan pertanyaan terbuka. Tulis 'tidak disebutkan' bila penanggung jawabnya tidak ada."). Beri pengarahan seperti kepada asisten baru: tujuan, nada, format, dan apa yang dilakukan saat ragu.
 
 ## Kepercayaan dan perbandingan
 
-**T: Rutinitas pemeriksaan minimalnya apa?**
+### Rutinitas pemeriksaan minimalnya apa?
+
 Tiga pemeriksaan. Minta sumber, lalu buka; bila sumbernya tidak ada atau tidak mengatakan hal itu, buang klaimnya. Verifikasi angka, tanggal, dan kutipan dengan halaman asli. Minta ia mendaftar hal yang ia ragukan sebelum Anda mengandalkan jawabannya. Panduan kami tentang [halusinasi AI](@guide:hallucination) menjelaskan mengapa kesalahan terjadi. Untuk kesehatan, hukum, atau uang, gunakan sumber resmi dan profesional yang kompeten; [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) adalah rujukan publik gratis tentang risiko.
 
-**T: Gemini, ChatGPT, atau Claude?**
+### Gemini, ChatGPT, atau Claude?
+
 Ketiganya banyak tumpang tindih, berbeda gaya, dan terus berubah. Gemini cocok secara alami bila Anda sudah hidup di aplikasi Google. Jalankan tiga tugas nyata yang sama di dua asisten lalu bandingkan; [perbandingan ChatGPT, Claude, dan Gemini](@guide:compare) kami menunjukkan caranya. Untuk coding lihat [ChatGPT versus Claude untuk coding](@guide:chatgpt-vs-claude-coding), dan untuk opsi tanpa biaya, telusuri rangkuman alat AI gratis.
 
 ## Lebih dalam: prompt tanya-berkas dan kapan Gemini bukan pilihan tepat
 
-Sebagian besar jawaban buruk tentang dokumen datang dari pertanyaan samar. Template ini memaksa adanya bukti. Tempel setelah melampirkan berkas dan ganti bagian dalam kurung sudut.
+Sebagian besar jawaban buruk tentang dokumen datang dari pertanyaan samar. Templat ini memaksa adanya bukti. Tempel setelah melampirkan berkas dan ganti bagian dalam kurung sudut.
 
 ```text
 Gunakan HANYA berkas terlampir. Pertanyaan: <pertanyaan Anda>.
@@ -112,11 +128,11 @@ Ujilah dengan menanyakan sesuatu yang jawabannya sudah Anda ketahui, dan lihat a
 
 Jebakan: batas berbeda menurut paket dan berubah, dan batas bergulir tidak punya angka terpublikasi, jadi bila pekerjaan panjang berhenti di tengah, tunggu atau pecah. Rangkuman PDF hasil pindaian bisa melewatkan teks yang hilang karena pindaian buruk, jadi cek acak tiga fakta. Mulai chat baru untuk tugas yang tidak berkaitan agar konteks lama tidak bocor masuk. Dan periksa apa yang disimpan akun Anda di bagian personalisasi pada pengaturan Google.
 
-**Kapan saran ini TIDAK berlaku.** Bila Anda memakai akun kantor atau sekolah, administrator mungkin mengaktifkan fitur dan batas yang berbeda. Bila tugasnya berbobot hukum, medis, atau keuangan, Gemini paling banter menjadi cara menyiapkan pertanyaan untuk profesional.
+**Kapan ini tidak berlaku:** Bila Anda memakai akun kantor atau sekolah, administrator mungkin mengaktifkan fitur dan batas yang berbeda. Bila tugasnya berbobot hukum, medis, atau keuangan, Gemini paling banter menjadi cara menyiapkan pertanyaan untuk profesional.
 
 Ingin kartu skor berdampingan untuk tugas Anda sendiri? Unduh [daftar periksa perbandingan](@res:free-workflow) gratis kami dan uji dua asisten dengan prompt yang sama.
 
-## Poin utama
+## Poin penting
 
 - Masuk ke akun Google untuk membuka fitur berkas, Gems, dan chat tersimpan.
 - Mulai dari tugas harian berisiko rendah dan perbaiki jawaban lewat pesan lanjutan.

@@ -9,7 +9,7 @@ category: workflows
 tags: Presentasi|PowerPoint|AI produktivitas
 tagkeys: presentations|powerpoint|productivity
 flow: Tulis pesan utama>Susun outline slide>Buat draf>Sunting dan sederhanakan>Latihan
-glance: Cocok untuk=Draf awal dan struktur|Mulai dari=Outline Anda, bukan template|Tetap tugas manusia=Pesan, fakta, penyampaian
+glance: Cocok untuk=Draf awal dan struktur|Mulai dari=Outline Anda, bukan templat|Tetap tugas manusia=Pesan, fakta, penyampaian
 anchors: AI pembuat presentasi|AI pembuat presentasi PowerPoint|membuat slide dengan AI|AI PowerPoint
 sources: Create a new presentation with Copilot in PowerPoint (Microsoft Support)|https://support.microsoft.com/en-us/copilot-powerpoint;;Welcome to Copilot in PowerPoint (Microsoft Support)|https://support.microsoft.com/en-us/powerpoint/welcome-to-copilot-in-powerpoint;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;Learn about Gemini Notebook (formerly NotebookLM)|https://support.google.com/notebooklm/answer/16164461
 related: prompts, free-workflow, canva-ai-slides, markdown-for-ai, best-free-ai-tools, ai-summarize-documents
@@ -31,7 +31,7 @@ Ini proyek mini yang bisa diselesaikan dalam 30 sampai 60 menit: ubah satu prese
 - Catatan mentah Anda, meski berantakan.
 - Asisten chat apa saja, ditambah PowerPoint (dengan Copilot jika lisensi Anda mencakupnya) atau alat slide lain.
 
-Paket dan fitur cepat berubah, jadi baca halaman bantuan terkini untuk alat Anda. [Halaman dukungan tentang membuat presentasi](https://support.microsoft.com/en-us/copilot-powerpoint) dari Microsoft mencatat bahwa Copilot mungkin tidak termasuk dalam langganan Microsoft 365 Anda atau dimatikan oleh organisasi. Halaman itu juga mencatat bahwa pembuatan dari file Word paling baik dengan Word Styles yang jelas dan, menurut halaman tersebut saat kami cek pada 2026-12-02, file di bawah 24 MB. [Bantuan Aplikasi Gemini](https://support.google.com/gemini/answer/13275745) dari Google menjelaskan bantuan untuk outline, ringkasan, dan draf. Daftar alat AI gratis kami memuat pilihan yang bisa dicoba tanpa membayar.
+Paket dan fitur cepat berubah, jadi baca halaman bantuan terkini untuk alat Anda. [Halaman dukungan tentang membuat presentasi](https://support.microsoft.com/en-us/copilot-powerpoint) dari Microsoft mencatat bahwa Copilot mungkin tidak termasuk dalam langganan Microsoft 365 Anda atau dimatikan oleh organisasi. Halaman itu juga mencatat bahwa pembuatan dari file Word paling baik dengan Word Styles yang jelas dan, menurut halaman tersebut saat kami cek pada 2026-12-02, file di bawah 24 MB. [Bantuan Aplikasi Gemini](https://support.google.com/gemini/answer/13275745) dari Google menjelaskan bantuan untuk outline, ringkasan, dan draf. Rangkuman alat AI gratis kami memuat pilihan yang bisa dicoba tanpa membayar.
 
 ## Tahapan
 
@@ -79,9 +79,9 @@ Lalu periksa desain: satu gagasan per slide (jika Anda butuh kata "dan" di judul
 
 **Hasil yang diharapkan:** slide lebih sedikit, kata lebih sedikit, setiap angka terlacak ke sumber.
 
-### Tahap 6: Latihan dengan bersuara (10 menit)
+### Tahap 6: Latihan dengan suara keras (10 menit)
 
-Bacakan catatan pembicara dan ukur waktu satu slide, lalu kalikan dengan jumlah slide. Jika melewati alokasi, kurangi slide, bukan mempercepat bicara. Minta rekan, atau asisten AI, berperan sebagai pendengar yang skeptis dan menyebutkan tiga pertanyaan tersulit, lalu siapkan jawaban singkat.
+Bacakan catatan pembicara dengan suara keras dan ukur waktu satu slide, lalu kalikan dengan jumlah slide. Jika melewati alokasi, kurangi slide, bukan mempercepat bicara. Minta rekan, atau asisten AI, berperan sebagai pendengar yang skeptis dan menyebutkan tiga pertanyaan tersulit, lalu siapkan jawaban singkat.
 
 **Hasil yang diharapkan:** satu latihan berwaktu dan tiga jawaban siap pakai.
 
@@ -90,10 +90,10 @@ Bacakan catatan pembicara dan ukur waktu satu slide, lalu kalikan dengan jumlah 
 | Yang Anda lihat | Kemungkinan penyebab | Perbaikan |
 | --- | --- | --- |
 | Opsi Copilot tidak ada | Tidak termasuk langganan, atau dimatikan organisasi | Cek halaman dukungan dan admin Anda; beralih ke outline dari chat plus slide manual |
-| Slide berisi isian "manfaat" yang generik | Masukannya topik, bukan outline | Hapus isian, buat ulang dari outline yang sudah disunting |
+| Slide berisi basa-basi "manfaat" yang generik | Masukannya topik, bukan outline | Hapus basa-basi itu, buat ulang dari outline yang sudah disunting |
 | Grafik tampak meyakinkan tetapi angkanya karangan | Saran visual bukan data | Bangun ulang grafik dari angka yang sudah Anda cek |
 | Font dan warna mengabaikan merek Anda | Tema diterapkan setelah pembuatan | Terapkan tema dulu, baru sunting |
-| Catatan pembicara terbaca seperti esai | Prompt meminta naskah | Minta 2-3 kalimat bergaya pengingat |
+| Catatan pembicara terbaca seperti esai | Prompt meminta naskah | Minta 2 sampai 3 kalimat bergaya pengingat |
 | Impor file Word buruk | Word Styles lemah atau file terlalu besar | Terapkan gaya Heading, jaga file di bawah batas yang disebutkan |
 
 ## Lebih dalam: prompt spesifikasi slide dan rute yang dipilih
@@ -105,7 +105,7 @@ Audiens: <siapa>. Durasi: <15 menit>. Tujuan: <satu kalimat yang harus diingat a
 Buat <10> slide dari outline di bawah. Untuk tiap slide keluarkan:
 1. Judul (kalimat lengkap yang menyatakan kesimpulan, kurang dari 10 kata)
 2. Maksimal 3 poin, masing-masing kurang dari 12 kata
-3. Catatan pembicara (yang saya ucapkan, 2-3 kalimat)
+3. Catatan pembicara (yang saya ucapkan, 2 sampai 3 kalimat)
 4. Saran visual (jenis grafik atau diagram; tanpa data palsu)
 Aturan: gunakan HANYA fakta dalam outline. Jika sebuah klaim butuh bukti, tulis "needs source".
 OUTLINE: <tempel>
@@ -113,14 +113,14 @@ OUTLINE: <tempel>
 
 | Situasi | Rute | Kompromi |
 | --- | --- | --- |
-| Punya Copilot dan template merek | Buat di PowerPoint dari outline atau file Word | Cepat dan sesuai merek, tetapi tetap perlu disunting; ketersediaan tergantung lisensi |
+| Punya Copilot dan templat merek | Buat di PowerPoint dari outline atau file Word | Cepat dan sesuai merek, tetapi tetap perlu disunting; ketersediaan tergantung lisensi |
 | Tanpa Copilot | Asisten chat untuk spesifikasi, slide dibuat tangan | Lebih banyak klik, kendali penuh, cocok dengan alat gratis apa pun |
 | Presentasi berbasis sumber panjang | Rangkum dan verifikasi dulu, baru spesifikasi | Awalnya lebih lambat, slide keliru jauh lebih sedikit |
 | Presentasi publik atau berisiko tinggi | AI hanya untuk outline, slide Anda tulis sendiri | Paling lambat, risiko terendah |
 
 Draf AI bisa memuat statistik karangan, klaim usang, atau sumber fiktif, masalah yang kami jelaskan di [halusinasi AI](@guide:hallucination). Anggap setiap angka belum terverifikasi sampai dicek ke sumber aslinya, dan cantumkan sumbernya di slide atau catatan. Periksa lisensi gambar stok atau gambar buatan, dan hindari gambar sintetis realistis dari orang nyata. Di lingkungan akademik atau profesional, pertimbangkan apakah kebijakan mewajibkan Anda menyebutkan bantuan AI. Jangan tempel materi rahasia ke alat kecuali Anda sudah membaca ketentuan privasinya dan organisasi mengizinkan; lihat [menggunakan AI dengan aman](@guide:safety).
 
-**Kapan ini TIDAK berlaku.** Jika deck Anda sebagian besar berupa tangkapan layar atau tabel data, atau merupakan presentasi hukum atau keuangan dengan redaksi ketat, buat secara manual dan pakai AI hanya untuk pertanyaan latihan. Untuk obrolan informal lima menit, outline satu halaman biasa bisa mengalahkan deck apa pun.
+**Kapan ini tidak berlaku:** Jika deck Anda sebagian besar berupa tangkapan layar atau tabel data, atau merupakan presentasi hukum atau keuangan dengan redaksi ketat, buat secara manual dan pakai AI hanya untuk pertanyaan latihan. Untuk obrolan informal lima menit, outline satu halaman biasa bisa mengalahkan deck apa pun.
 
 Agar rutinitas ini bisa diulang, unduh [daftar periksa alur kerja AI](@res:free-workflow) gratis dan pakai ulang untuk setiap presentasi.
 
@@ -131,7 +131,7 @@ Agar rutinitas ini bisa diulang, unduh [daftar periksa alur kerja AI](@res:free-
 - Minta judul pendek, poin terbatas, dan "needs source" alih-alih fakta karangan.
 - Cek halaman bantuan terkini untuk fitur, jenis file, dan syarat lisensi.
 - Sederhanakan draf: satu gagasan per slide, teks terbaca, visual bermakna.
-- Verifikasi setiap statistik dan gambar, lalu latihan dengan bersuara.
+- Verifikasi setiap statistik dan gambar, lalu latihan dengan suara keras.
 
 ## Pertanyaan yang sering diajukan
 
@@ -149,7 +149,7 @@ Sebagian alat menawarkan paket gratis atau uji coba, sebagian lain perlu paket b
 
 ### Bagaimana agar slide AI tidak terlihat generik?
 
-Beri alat itu outline, contoh, dan nada Anda sendiri, lalu sunting drafnya: pendekkan teks, ganti frasa klise, serta tambahkan data dan cerita Anda. Memakai tema atau template organisasi juga menjaga deck tetap konsisten.
+Beri alat itu outline, contoh, dan nada Anda sendiri, lalu sunting drafnya: pendekkan teks, ganti frasa klise, serta tambahkan data dan cerita Anda. Memakai tema atau templat organisasi juga menjaga deck tetap konsisten.
 
 ### Apakah presentasi buatan AI akurat?
 

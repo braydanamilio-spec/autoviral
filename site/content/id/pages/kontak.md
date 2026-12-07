@@ -8,7 +8,7 @@ updated: 2026-12-02
 
 ## Formulir kontak
 
-Pakai formulir di bawah untuk mengirim pertanyaan, koreksi, atau tawaran kemitraan, atau tulis ke {{contact}}. Kami memakai datamu hanya untuk membalas. Lihat [Kebijakan Privasi](@page:privacy) untuk mengetahui cara kerja formulir ini. Kamu juga bisa menghubungi kami lewat kanal kami.
+Pakai formulir di bawah untuk mengirim pertanyaan, koreksi, atau tawaran kemitraan, atau tulis ke {{contact}}. Kami memakai data Anda hanya untuk membalas. Lihat [Kebijakan Privasi](@page:privacy) untuk mengetahui cara kerja formulir ini. Anda juga bisa menghubungi kami lewat kanal kami.
 
 ## Kanal kami
 
@@ -17,12 +17,12 @@ Pakai formulir di bawah untuk mengirim pertanyaan, koreksi, atau tawaran kemitra
 ## Apa yang perlu disertakan
 
 - **Koreksi:** alamat halaman dan bagian yang salah.
-- **Permintaan topik:** alat atau konsep yang ingin kamu pelajari dan tingkat kemampuanmu.
-- **Kemitraan:** siapa kamu, apa yang kamu tawarkan, dan rencana yang kamu bayangkan. Baca dulu halaman [kerja sama](@page:partnerships).
+- **Permintaan topik:** alat atau konsep yang ingin Anda pelajari dan tingkat kemampuan Anda.
+- **Kemitraan:** siapa Anda, apa yang Anda tawarkan, dan rencana yang Anda bayangkan. Baca dulu halaman [kerja sama](@page:partnerships).
 
 ## Perlu diketahui
 
-Kami tidak dapat memberikan saran yang dipersonalisasi tentang akun, pembelian, atau investasimu. Jangan pernah mengirim kata sandi, kunci API, atau data pribadi.
+Kami tidak dapat memberikan saran yang dipersonalisasi tentang akun, pembelian, atau investasi Anda. Jangan pernah mengirim kata sandi, API key, atau data pribadi.
 
 ## Alamat lain
 

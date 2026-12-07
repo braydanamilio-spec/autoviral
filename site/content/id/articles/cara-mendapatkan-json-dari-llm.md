@@ -4,7 +4,7 @@ title: Cara Mendapatkan JSON yang Andal dari LLM
 description: Gunakan structured output berbatas skema, lalu validasi di kode. Validator Python yang bisa dijalankan dengan retry, dan kasus gagalnya.
 order: 204
 category: prompting
-tags: structured output|JSON|Prompting
+tags: structured output|JSON|prompting
 tagkeys: structured-output|json|prompting
 flow: Definisikan skema>Pakai structured output>Cek stop reason>Validasi di kode>Coba lagi dengan errornya
 glance: Opsi terbaik=skema yang ditegakkan API|Tetap perlu=pemeriksaan di kode Anda|Awasi=penolakan dan jawaban terpotong
@@ -59,7 +59,7 @@ Nama di bawah dibaca dari halaman resmi pada 2026-12-05. Nama berubah, jadi buka
 
 Masing-masing mendukung **subset** JSON Schema, dan subsetnya berbeda. Untuk Claude API, helper SDK dapat menghapus batasan yang tidak didukung dari yang dikirim dan tetap memvalidasi yang asli; dengan skema mentah, fitur yang tidak didukung menghasilkan error 400.
 
-Bila model seharusnya memanggil fungsi Anda alih-alih menjawab Anda, gunakan tool calling. Itulah kasus umum dalam setelan [AI agent](@guide:agents) dan [MCP](@guide:mcp).
+Bila model seharusnya memanggil fungsi Anda alih-alih menjawab Anda, gunakan pemanggilan alat. Itulah kasus umum dalam pengaturan [agen AI](@guide:agents) dan [MCP](@guide:mcp).
 
 ## Rancang skema yang bisa diisi model
 
@@ -69,11 +69,11 @@ Bila model seharusnya memanggil fungsi Anda alih-alih menjawab Anda, gunakan too
 - Jaga kedalaman bersarang tetap dangkal. Halaman Gemini memperingatkan bahwa skema yang sangat besar atau bersarang dalam bisa ditolak.
 - Tambahkan teks `description` bila field ambigu.
 
-Taruh aturan tugas di system prompt dan bentuknya di skema. Jangan memelihara dua deskripsi berbeda untuk field yang sama.
+Taruh aturan tugas di [system prompt](@guide:system-prompts) dan bentuknya di skema. Jangan memelihara dua deskripsi berbeda untuk field yang sama.
 
 ## Validasi dan coba lagi (bisa dijalankan)
 
-Skrip ini hanya butuh Python 3.9 atau lebih baru. Tanpa jaringan dan tanpa kunci. Model palsu mengembalikan tiga jawaban tetap: satu dengan basa-basi, satu dengan tipe salah, satu berfence tetapi benar.
+Skrip ini hanya butuh Python 3.9 atau lebih baru. Tanpa jaringan dan tanpa kunci. Model palsu mengembalikan tiga jawaban tetap: satu dengan basa-basi, satu dengan tipe salah, satu dibungkus code fence tetapi benar.
 
 ```python
 import json
@@ -160,7 +160,7 @@ for text in bad:
 print("all", len(bad), "bad inputs rejected")
 ```
 
-Simpan sebagai `check_json.py` dan jalankan `python3 check_json.py`. Keluaran dari run kami pada 2026-12-05:
+Simpan sebagai `check_json.py` dan jalankan `python3 check_json.py`. Keluaran dari eksekusi kami pada 2026-12-05:
 
 ```text
 attempt 1 rejected: Expecting value: line 1 column 1 (char 0)
@@ -195,7 +195,7 @@ Constrained decoding membatasi token mana yang boleh dihasilkan model agar kelua
 
 Urutan juga bisa berpengaruh. Pada Claude API, properti wajib dikeluarkan dulu, lalu yang opsional. Jangan bergantung pada urutan key di parser Anda.
 
-JSON schema itu sendiri bisa di-cache terpisah dari pesan Anda, jadi jangan taruh data pribadi atau rahasia pada nama properti atau nilai enum.
+JSON Schema itu sendiri bisa di-cache terpisah dari pesan Anda, jadi jangan taruh data pribadi atau rahasia pada nama properti atau nilai enum.
 
 Terakhir, ukur pada data Anda sendiri. Simpan berkas berisi masukan nyata dengan keluaran yang diharapkan, jalankan setelah setiap perubahan prompt, skema, atau model, dan hitung dua angka secara terpisah: jawaban yang gagal validasi, dan jawaban yang lolos tetapi salah.
 

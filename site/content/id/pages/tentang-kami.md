@@ -11,7 +11,7 @@ AI Step Guide adalah rumah bagi keluarga kanal edukasi **AI Step by Step**. Kami
 ## Apa yang kami terbitkan
 
 - **Panduan tertulis** di situs ini, dalam 15 bahasa, termasuk bahasa Indonesia, tentang topik seperti token, jendela konteks, prompt caching, penulisan prompt, retrieval (RAG), agen AI, dan asisten coding.
-- **Sumber gratis**: checklist dan cheat sheet siap cetak yang mendampingi setiap panduan.
+- **Sumber gratis**: checklist dan lembar contekan siap cetak yang mendampingi setiap panduan.
 - **Video singkat** sekitar 60 detik di YouTube dan Facebook, dalam lima bahasa.
 
 ## Kanal kami
@@ -24,7 +24,7 @@ AI Step Guide adalah rumah bagi keluarga kanal edukasi **AI Step by Step**. Kami
 2. **Sumber dan akurasi.** Kami menjelaskan konsep yang stabil, dan kami menyebutkannya bila harga, batas pemakaian, atau perintah sering berubah. Kami tidak mengarang statistik, testimoni, atau studi kasus. Saat mengutip berita, kami menyebut sumber dan tanggalnya.
 3. **AI adalah bagian dari proses kami, dan kami terbuka soal itu.** Draf disusun dengan bantuan AI dan diperiksa oleh AI kedua serta pengujian otomatis sebelum diterbitkan; seorang manusia tidak membaca setiap halaman terlebih dahulu, tetapi membaca laporannya dan memperbaiki apa yang dilaporkan. Narasi di video kami dibuat dengan AI, dan deskripsi video kami menyatakannya.
 4. **Gratis lebih dulu.** Kami berusaha menyusun alur kerja di sekitar paket gratis agar siapa pun bisa mengikutinya.
-5. **Koreksi.** Jika kamu menemukan kesalahan, beri tahu kami lewat kanal di atas. Kami akan memperbaikinya dan mencatat tanggal pembaruan di halaman.
+5. **Koreksi.** Jika Anda menemukan kesalahan, beri tahu kami lewat kanal di atas. Kami akan memperbaikinya dan mencatat tanggal pembaruan di halaman.
 
 ## Independensi
 

@@ -10,7 +10,7 @@ tags: menulis|blogging|alur kerja
 tagkeys: writing|blogging|workflow
 flow: Brief>Outline>Draf dengan AI>Verifikasi klaim>Sunting dan terbitkan
 glance: Aturan=AI membuat draf, Anda bertanggung jawab atas setiap klaim|Langkah=Lima, dari brief sampai terbit|Cek utama=Verifikasi fakta dan tambahkan pengalaman
-anchors: alur kerja menulis dengan AI|alur kerja blog dengan AI|menulis artikel blog dengan AI|workflow konten AI
+anchors: alur kerja menulis dengan AI|alur kerja blog dengan AI|menulis artikel blog dengan AI|alur kerja konten AI
 sources: Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content;;Google Search Central: Creating helpful, reliable, people-first content|https://developers.google.com/search/docs/fundamentals/creating-helpful-content;;U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering
 related: prompts, hallucination, free-workflow, safety
 level: Menengah
@@ -57,7 +57,7 @@ Model bahasa pandai dalam struktur, pilihan kalimat, dan kecepatan. Ia lebih lem
 
 **Yang terjadi:** Anda mendapat 1.500 kata yang tampak selesai dan sulit diperiksa. Kesalahan bersembunyi di balik banyaknya teks.
 
-**Mengapa:** keluaran panjang memberi Anda kendali lebih sedikit, dan dalam obrolan yang sangat panjang detail awal bisa hilang dari jangkauan, seperti dijelaskan [panduan context window](@guide:context) kami.
+**Mengapa:** keluaran panjang memberi Anda kendali lebih sedikit, dan dalam obrolan yang sangat panjang detail awal bisa hilang dari jangkauan, seperti dijelaskan [panduan jendela konteks](@guide:context) kami.
 
 **Solusi:** buat draf satu bagian per permintaan, dengan menyertakan brief, outline, dan hanya cuplikan sumber yang dibutuhkan bagian itu. Bentuk yang bisa dipakai ulang:
 
@@ -75,7 +75,7 @@ Penanda `[CHECK]` mengubah celah milik model menjadi daftar tugas untuk Anda.
 
 **Yang terjadi:** bagian tiga santai seperti ngobrol, bagian empat terbaca seperti buku manual.
 
-**Solusi:** taruh catatan singkat tentang suara tulisan di brief (dua atau tiga ciri, plus satu paragraf contoh tulisan Anda sendiri) dan bacalah artikel yang sudah digabung dengan suara keras sekali, dalam satu kali duduk.
+**Solusi:** taruh catatan singkat tentang suara tulisan di brief (dua atau tiga ciri, plus satu paragraf contoh tulisan Anda sendiri) dan bacalah artikel yang sudah digabung dengan suara keras satu kali, dalam satu kali duduk.
 
 ## Kesalahan pada tahap verifikasi
 
@@ -113,7 +113,7 @@ Penanda `[CHECK]` mengubah celah milik model menjadi daftar tugas untuk Anda.
 
 **Yang terjadi:** detail klien atau rencana yang belum dipublikasikan berakhir di alat yang kebijakan datanya tidak pernah Anda baca.
 
-**Solusi:** buang atau hindari detail sensitif dan tinjau dasar-dasar privasi di [panduan keamanan](@guide:safety) kami. Anda juga tidak perlu rangkaian alat berbayar: rangkuman tools AI gratis terbaik dan [panduan alur kerja gratis](@guide:free-workflow) menunjukkan cara menggabungkan paket gratis. Setelah prosesnya jalan secara manual, Anda bisa mengotomatiskan sebagiannya dengan n8n untuk pemula, dan jika artikel Anda menjadi naskah video, [AI untuk kreator YouTube](@guide:ai-for-youtube-creators) melanjutkan dari sini.
+**Solusi:** buang atau hindari detail sensitif dan tinjau dasar-dasar privasi di [panduan keamanan](@guide:safety) kami. Anda juga tidak perlu rangkaian alat berbayar: rangkuman [alat AI gratis terbaik](@guide:best-free-ai-tools) dan [panduan alur kerja gratis](@guide:free-workflow) menunjukkan cara menggabungkan paket gratis. Setelah prosesnya jalan secara manual, Anda bisa mengotomatiskan sebagiannya dengan [n8n untuk pemula](@guide:n8n-tutorial-beginners), dan jika artikel Anda menjadi naskah video, [AI untuk kreator YouTube](@guide:ai-for-youtube-creators) melanjutkan dari sini.
 
 ## Lebih dalam: buku catatan klaim, cek tautan, dan tabel delegasi
 
@@ -154,7 +154,7 @@ Angka 200 hanya membuktikan halamannya ada. Anda tetap harus membukanya. 404 ata
 
 Dua pola kegagalan lain: **usang tapi percaya diri**, ketika fitur dan harga produk digambarkan sesuai masa pelatihan model, dan **basa-basi konsensus**, yang benar tetapi identik dengan semua artikel lain.
 
-### Kapan ini TIDAK berlaku
+### Kapan ini tidak berlaku
 
 Untuk catatan pribadi, draf internal, atau unggahan media sosial pendek, buku catatan lengkap itu berlebihan. Cek nama dan angka lalu lanjutkan. Untuk saran medis, hukum, atau keuangan, tidak ada alur kerja yang menggantikan tinjauan oleh orang yang kompeten.
 

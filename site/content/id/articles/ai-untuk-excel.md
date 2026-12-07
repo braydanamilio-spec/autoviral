@@ -55,7 +55,7 @@ Kalimat terakhir paling penting: ia memaksa asisten menyatakan seperti apa jawab
 3. Spasi nyasar atau spasi tak terputus di dalam sel angka.
 4. Memasukkan rentang di tempat yang membutuhkan satu nilai.
 
-**Pastikan.** Klik sel yang gagal, lalu pakai Formulas > Evaluate Formula, yang dijelaskan Microsoft di [Evaluate a nested formula one step at a time](https://support.microsoft.com/en-us/excel/evaluate-a-nested-formula-one-step-at-a-time). Jika antarmuka Excel Anda berbahasa Indonesia, nama menunya tampil terjemahan, tetapi nama fungsi dalam rumus tetap berbahasa Inggris. Lanjutkan langkah demi langkah sampai bagian pertama yang berubah menjadi galat atau teks. Untuk menghitung angka yang tersimpan sebagai teks (sesuaikan rentangnya):
+**Cara memastikan:** Klik sel yang gagal, lalu pakai Formulas > Evaluate Formula, yang dijelaskan Microsoft di [Evaluate a nested formula one step at a time](https://support.microsoft.com/en-us/excel/evaluate-a-nested-formula-one-step-at-a-time). Jika antarmuka Excel Anda berbahasa Indonesia, nama menunya tampil terjemahan, tetapi nama fungsi dalam rumus tetap berbahasa Inggris. Lanjutkan langkah demi langkah sampai bagian pertama yang berubah menjadi galat atau teks. Untuk menghitung angka yang tersimpan sebagai teks (sesuaikan rentangnya):
 
 ```excel
 =SUMPRODUCT(NOT(ISNUMBER(B2:B100))*(B2:B100<>""))
@@ -63,7 +63,7 @@ Kalimat terakhir paling penting: ia memaksa asisten menyatakan seperti apa jawab
 
 Hasil di atas 0 berarti ada entri berupa teks.
 
-**Perbaiki.** Untuk penyebab 1, kembalikan 0 alih-alih `""` dan sembunyikan nol dengan format angka, atau lindungi rumus pemakainya: `=IF(C2="", "", C2*D2)`. Untuk penyebab 2 dan 3, konversi di kolom bantu dan arahkan rumus ke sana.
+**Perbaikan:** Untuk penyebab 1, kembalikan 0 alih-alih `""` dan sembunyikan nol dengan format angka, atau lindungi rumus pemakainya: `=IF(C2="", "", C2*D2)`. Untuk penyebab 2 dan 3, konversi di kolom bantu dan arahkan rumus ke sana.
 
 ## Gejala 2: total salah, atau hanya baris 2 yang tampak benar
 
@@ -76,9 +76,9 @@ Tidak ada galat yang muncul, sehingga inilah yang berbahaya.
 3. Pembulatan terlalu dini, sehingga selisih kecil menumpuk.
 4. Duplikat dihitung dua kali, atau sel kosong diperlakukan sebagai nol padahal harus dilewati.
 
-**Pastikan.** Filter satu pelanggan dan jumlahkan nilainya secara manual. Lalu uji baris tepi: kosong, duplikat, negatif, nilai teks, pelanggan tanpa pesanan (apakah tampil 0, bukan galat?).
+**Cara memastikan:** Filter satu pelanggan dan jumlahkan nilainya secara manual. Lalu uji baris tepi: kosong, duplikat, negatif, nilai teks, pelanggan tanpa pesanan (apakah tampil 0, bukan galat?).
 
-**Perbaiki.** Bersihkan nama di kolom bantu dengan `=TRIM(A2)`, pakai tabel agar baris baru otomatis ikut, dan bulatkan sekali di akhir. Minta asisten "versi yang bisa dirawat pemula", bukan rumus satu baris yang terlalu pintar.
+**Perbaikan:** Bersihkan nama di kolom bantu dengan `=TRIM(A2)`, pakai tabel agar baris baru otomatis ikut, dan bulatkan sekali di akhir. Minta asisten "versi yang bisa dirawat pemula", bukan rumus satu baris yang terlalu pintar.
 
 ## Gejala 3: #N/A, #NAME?, atau rumus ditolak
 
@@ -89,9 +89,9 @@ Tidak ada galat yang muncul, sehingga inilah yang berbahaya.
 3. **#N/A** dari pencarian cocok-persis yang tidak menemukan kunci: spasi di akhir lagi, atau angka di satu sisi dan teks di sisi lain.
 4. Urutan argumen tertukar, yang kadang dihasilkan model.
 
-**Pastikan.** Beri tahu asisten versi dan pengaturan regional Anda, dan minta alternatif INDEX/MATCH jika XLOOKUP masalahnya. Periksa kunci pencarian dengan `=ISNUMBER(A2)` di kedua sisi.
+**Cara memastikan:** Beri tahu asisten versi dan pengaturan regional Anda, dan minta alternatif INDEX/MATCH jika XLOOKUP masalahnya. Periksa kunci pencarian dengan `=ISNUMBER(A2)` di kedua sisi.
 
-**Perbaiki.** Pakai fungsi yang kompatibel, ganti koma dengan titik koma bila lokal Anda membutuhkannya, dan bersihkan kolom kunci.
+**Perbaikan:** Pakai fungsi yang kompatibel, ganti koma dengan titik koma bila lokal Anda membutuhkannya, dan bersihkan kolom kunci.
 
 ## Buktikan perbaikannya: sel pemeriksa yang tidak memercayai penulisnya
 
@@ -103,7 +103,7 @@ Siapa pun penulis rumusnya, tambahkan metode kedua yang independen. Jika kolom F
 
 Pelanggan yang hilang dari daftar atau nama dengan spasi nyasar membuat sel ini menampilkan MISMATCH. Simpan sheet data mentah yang tidak pernah Anda ubah, bangun rumus di sheet lain, beri warna berbeda untuk input dan rumus, dan tulis tujuan rumus rumit di komentar. Jika Anda tidak bisa menjelaskan sebuah rumus kepada rekan setelah AI menjelaskannya kepada Anda, sederhanakan.
 
-## Pembahasan lebih dalam: alat mana, dan kapan ini tidak berlaku
+## Lebih dalam: alat mana, dan kapan ini tidak berlaku
 
 Tanyakan kepada asisten pendekatan mana yang cocok sebelum ia menulis rumus sepanjang 400 karakter.
 
@@ -113,9 +113,9 @@ Tanyakan kepada asisten pendekatan mana yang cocok sebelum ia menulis rumus sepa
 | Pembersihan berulang atas impor berantakan | Power Query (Get & Transform) | Langkah bisa diulang; ada kurva belajar |
 | Alur besar atau berkala | Skrip atau basis data | Penyiapan lebih banyak, pengujian lebih mudah |
 
-Jebakan terkait: fungsi volatile yang memperlambat berkas besar, dan "perbaikan" AI yang diam-diam mengubah rentang atau pembulatan. Kebiasaan verifikasi-dulu-baru-percaya yang sama berlaku untuk data penelitian, seperti pada [AI untuk jurnal penelitian](@guide:ai-for-research-papers). Jawaban salah yang penuh percaya diri adalah pola yang dijelaskan di [halusinasi AI](@guide:hallucination), dan asisten gratis mudah ditemukan di daftar alat AI gratis terbaik kami.
+Jebakan terkait: fungsi volatile yang memperlambat berkas besar, dan "perbaikan" AI yang diam-diam mengubah rentang atau pembulatan. Kebiasaan verifikasi-dulu-baru-percaya yang sama berlaku untuk data penelitian, seperti pada [AI untuk jurnal penelitian](@guide:ai-for-research-papers). Jawaban salah yang penuh percaya diri adalah pola yang dijelaskan di [halusinasi AI](@guide:hallucination), dan asisten gratis mudah ditemukan di [alat AI gratis terbaik](@guide:best-free-ai-tools).
 
-**Kapan ini TIDAK berlaku.** Jika spreadsheet menjadi dasar pelaporan keuangan, audit, atau angka yang diatur regulasi, proses peninjauan dan pengendalian perubahan di organisasi Anda didahulukan, dan saran AI hanyalah draf. Untuk daftar pribadi sekali pakai, pemeriksaan sebanyak ini melebihi kebutuhan.
+**Kapan ini tidak berlaku:** Jika spreadsheet menjadi dasar pelaporan keuangan, audit, atau angka yang diatur regulasi, proses peninjauan dan pengendalian perubahan di organisasi Anda didahulukan, dan saran AI hanyalah draf. Untuk daftar pribadi sekali pakai, pemeriksaan sebanyak ini melebihi kebutuhan.
 
 ## Langkah berikutnya
 

@@ -1,6 +1,6 @@
 ---
 id: ai-resume-builder
-title: Membuat CV dengan AI: 7 Kesalahan yang Bikin CV Tidak Jujur
+title: Membuat CV dengan AI: 7 Kesalahan yang Membuat CV Tidak Jujur
 description: Pakai AI pembuat CV secara jujur: tulis ulang CV agar dipahami perekrut maupun perangkat lunak penyaring, tanpa keterampilan atau fakta karangan.
 date: 2026-12-17
 publish_at: 2026-12-17T03:00
@@ -61,7 +61,7 @@ Lalu Anda yang memutuskan poin mana yang benar untuk Anda. Memakai istilah pembe
 
 **Yang terjadi:** detail dari satu pekerjaan merembes ke pekerjaan lain, dan Anda tidak tahu baris mana berasal dari mana.
 **Mengapa:** prompt panjang dengan banyak posisi memberi model lebih banyak ruang untuk mencampur dan memuluskan.
-**Perbaikan:** tulis ulang satu posisi setiap kali. Beri model fakta sumber pekerjaan itu, daftar kata kunci, dan aturan ketat: "Kamu editor. Jangan menambah fakta. Pakai hanya informasi yang saya berikan. Jika ada angka yang tidak ada, tulis [NUMBER?] alih-alih menebak. Awali setiap butir dengan kata kerja yang kuat, maksimum 20 kata. Berikan 4 sampai 6 butir dan daftar apa pun yang kamu ragukan." [Panduan menulis prompt](@guide:prompts) kami menjelaskan mengapa aturan mengalahkan permintaan samar, dan [panduan prompt engineering](@guide:prompt-engineering-guide) membahas lebih dalam. Placeholder adalah bagian paling berguna: setiap [NUMBER?] menandai titik tempat model ingin mengarang, sehingga Anda bisa memberi angka asli atau menghapus klaimnya.
+**Perbaikan:** tulis ulang satu posisi setiap kali. Beri model fakta sumber pekerjaan itu, daftar kata kunci, dan aturan ketat: "Anda editor. Jangan menambah fakta. Pakai hanya informasi yang saya berikan. Jika ada angka yang tidak ada, tulis [NUMBER?] alih-alih menebak. Awali setiap butir dengan kata kerja yang kuat, maksimum 20 kata. Berikan 4 sampai 6 butir dan daftar apa pun yang Anda ragukan." [Panduan menulis prompt](@guide:prompts) kami menjelaskan mengapa aturan mengalahkan permintaan samar, dan [panduan prompt engineering](@guide:prompt-engineering-guide) membahas lebih dalam. Placeholder adalah bagian paling berguna: setiap [NUMBER?] menandai titik tempat model ingin mengarang, sehingga Anda bisa memberi angka asli atau menghapus klaimnya.
 
 ## Kesalahan pada keluaran
 
@@ -107,7 +107,7 @@ Pemeriksaan hijau-kuning-merah cukup untuk satu malam. Jika Anda melamar banyak 
 **Jalankan prompt audit putaran kedua.** Setelah penulisan ulang, mulai obrolan baru dan tempel hanya fakta serta butir akhir:
 
 ```text
-Kamu pemeriksa fakta yang ketat, bukan editor.
+Anda pemeriksa fakta yang ketat, bukan editor.
 FAKTA: <tempel fakta sumber>
 BUTIR DRAF: <tempel butir akhir>
 Untuk setiap butir, jawab SUPPORTED, STRETCHED, atau UNSUPPORTED, dan kutip fakta yang menjadi dasarnya.
@@ -126,11 +126,11 @@ Anggap ini sekadar uji awal (smoke test), bukan bukti. Model yang memeriksa mode
 
 Pola kegagalan lain: menjejalkan kata kunci sampai butir tak terbaca, tanggal "dihaluskan" untuk menyembunyikan jeda, daftar alat yang mencampur pemakaian harian dengan satu tutorial, dan setiap butir diawali kata kerja yang sama karena prompt memintanya. Klaim yang dibesar-besarkan juga mudah diuji dalam wawancara atau seleksi teknis.
 
-**Kapan saran ini TIDAK berlaku.** CV akademik, lamaran medis, hukum, dan pemerintahan, serta negara atau sektor dengan format baku dan kredensial terverifikasi punya aturan sendiri, dan sebagian mewajibkan formulir tertentu. Rekomendasi dan jaringan pribadi juga mengubah gambaran, karena manusia membaca CV Anda lebih dulu. Dalam kasus itu pakai AI hanya untuk proofreading (koreksi akhir) dan ikuti templat resmi.
+**Kapan ini tidak berlaku:** CV akademik, lamaran medis, hukum, dan pemerintahan, serta negara atau sektor dengan format baku dan kredensial terverifikasi punya aturan sendiri, dan sebagian mewajibkan formulir tertentu. Rekomendasi dan jaringan pribadi juga mengubah gambaran, karena manusia membaca CV Anda lebih dulu. Dalam kasus itu pakai AI hanya untuk proofreading (koreksi akhir) dan ikuti templat resmi.
 
 ## Coba dengan prompt yang bisa dipakai ulang
 
-Anda tidak perlu mengarang prompt ini dari nol. Ambil lembar contekan templat prompt gratis kami, yang memuat prompt bergaya editor dengan aturan "jangan menambah fakta" yang bisa Anda adaptasi. Unduh [lembar contekan templat prompt](@res:prompts), tempel fakta sumber Anda, dan kerjakan satu posisi setiap kali. Jika sedang membandingkan alat untuk menjalankannya, daftar tools AI gratis terbaik kami adalah titik awal yang baik, dan jika nanti ingin mengotomatiskan tugas cari kerja yang berulang, tutorial n8n untuk pemula menunjukkan cara membangun alur kerja sederhana.
+Anda tidak perlu mengarang prompt ini dari nol. Ambil lembar contekan templat prompt gratis kami, yang memuat prompt bergaya editor dengan aturan "jangan menambah fakta" yang bisa Anda adaptasi. Unduh [lembar contekan templat prompt](@res:prompts), tempel fakta sumber Anda, dan kerjakan satu posisi setiap kali. Jika sedang membandingkan alat untuk menjalankannya, daftar [alat AI gratis terbaik](@guide:best-free-ai-tools) kami adalah titik awal yang baik, dan jika nanti ingin mengotomatiskan tugas cari kerja yang berulang, [tutorial n8n untuk pemula](@guide:n8n-tutorial-beginners) menunjukkan cara membangun alur kerja sederhana.
 
 ## Poin penting
 

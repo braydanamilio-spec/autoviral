@@ -1,19 +1,20 @@
 ---
 id: hallucination
 title: Halusinasi AI: 7 Kesalahan yang Sering Terjadi
-description: Apa itu halusinasi AI, mengapa terjadi, di mana risikonya tertinggi, dan kebiasaan yang membantu kamu mendeteksi serta mengurangi jawaban karangan.
+description: Apa itu halusinasi AI, mengapa terjadi, di mana risikonya tertinggi, dan kebiasaan yang membantu Anda mendeteksi serta mengurangi jawaban karangan.
 date: 2026-11-27
 order: 10
 resource: hallucination
 related: rag, prompts, tokens
+sources: Survey of Hallucination in Natural Language Generation (Ji et al.)|https://arxiv.org/abs/2202.03629;;Calibrated Language Models Must Hallucinate (Kalai and Vempala)|https://arxiv.org/abs/2311.14648;;Reduce hallucinations (Anthropic docs)|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 seo_title: Halusinasi AI: 7 Kesalahan yang Sering Terjadi
-value: A stakes-based decision table, a quote-verification snippet and a 10-question probe set that turn hallucination advice into a routine you can run today.
+value: Tabel keputusan berdasarkan taruhan, skrip verifikasi kutipan, dan set uji 10 pertanyaan yang mengubah nasihat soal halusinasi menjadi rutinitas yang bisa Anda jalankan hari ini.
 verified: 2026-12-02
 format: mistakes
 opening: generic-you-situation
 ---
 
-Kamu meminta asisten AI menyebutkan sumber untuk bahan skripsi, laporan kantor, atau artikel blog, lalu ia memberi sitasi yang rapi lengkap dengan nama penulis, jurnal, dan tahun terbit. Kamu mencarinya di Google Scholar dan makalah itu tidak ada. Itulah **halusinasi**: keluaran yang terdengar fasih dan meyakinkan, tetapi salah, tidak berdasar, atau dikarang. Peneliti sudah lama mempelajarinya, misalnya dalam [survei halusinasi pada pembangkitan bahasa alami](https://arxiv.org/abs/2202.03629). Model tidak berniat menipu; ia hanya menghasilkan teks yang tampak benar.
+Anda meminta asisten AI menyebutkan sumber untuk bahan skripsi, laporan kantor, atau artikel blog, lalu ia memberi sitasi yang rapi lengkap dengan nama penulis, jurnal, dan tahun terbit. Anda mencarinya di Google Scholar dan makalah itu tidak ada. Itulah **halusinasi**: keluaran yang terdengar fasih dan meyakinkan, tetapi salah, tidak berdasar, atau dikarang. Peneliti sudah lama mempelajarinya, misalnya dalam [survei halusinasi pada pembangkitan bahasa alami](https://arxiv.org/abs/2202.03629). Model tidak berniat menipu; ia hanya menghasilkan teks yang tampak benar.
 
 Halusinasi punya pola, dan kekeliruan orang dalam menghadapinya pun berpola. Berikut tujuh kesalahan yang berulang kali terjadi. Untuk tiap kesalahan, kami uraikan apa yang terjadi, mengapa, dan cara memperbaikinya.
 
@@ -29,25 +30,25 @@ Halusinasi punya pola, dan kekeliruan orang dalam menghadapinya pun berpola. Ber
 
 ### Kesalahan 2: Memercayai sitasi karena bentuknya mirip sitasi
 
-**Yang terjadi:** kamu mempertahankan sebuah rujukan karena ada nama penulis, nama jurnal, dan format DOI yang tampak wajar.
+**Yang terjadi:** Anda mempertahankan sebuah rujukan karena ada nama penulis, nama jurnal, dan format DOI yang tampak wajar.
 
 **Mengapa:** *format* sitasi mudah ditiru tanpa ada makalah sungguhan di baliknya. Saat model tidak punya informasinya, celahnya diisi sesuatu yang cocok dengan pola jawaban.
 
-**Perbaikan:** cari judul dan penulisnya di perpustakaan, basis data jurnal, atau situs penerbit. Kalau tidak ketemu, anggap tidak nyata. Buka setiap tautan dan baca bagian yang katanya mendukung klaim.
+**Perbaikan:** cari judul dan penulisnya di perpustakaan, basis data jurnal, atau situs penerbit. Kalau tidak kete Anda, anggap tidak nyata. Buka setiap tautan dan baca bagian yang katanya mendukung klaim.
 
 ### Kesalahan 3: Mengajukan pertanyaan yang menggiring
 
-**Yang terjadi:** kamu bertanya "Apa isi laporan tahun 2019 oleh X tentang Y?" dan mendapat ringkasan rinci dari laporan yang tidak pernah ada.
+**Yang terjadi:** Anda bertanya "Apa isi laporan tahun 2019 oleh X tentang Y?" dan mendapat ringkasan rinci dari laporan yang tidak pernah ada.
 
 **Mengapa:** pertanyaannya sudah mengandaikan laporan itu ada, sehingga model membangun di atas premis tersebut alih-alih menantangnya.
 
-**Perbaikan:** tanyakan secara netral ("Apakah ada laporan 2019 oleh X tentang Y?") dan beri izin untuk menolak: "Kalau kamu tidak yakin, katakan. Jangan mengarang sumber."
+**Perbaikan:** tanyakan secara netral ("Apakah ada laporan 2019 oleh X tentang Y?") dan beri izin untuk menolak: "Kalau Anda tidak yakin, katakan. Jangan mengarang sumber."
 
 ## Kesalahan soal tindak lanjut dan sumber (4-5)
 
-### Kesalahan 4: Mengandalkan "Kamu yakin?"
+### Kesalahan 4: Mengandalkan "Anda yakin?"
 
-**Yang terjadi:** kamu membantah, lalu model meminta maaf dan mengubah jawaban yang sebenarnya benar, atau malah membela jawaban yang salah.
+**Yang terjadi:** Anda membantah, lalu model meminta maaf dan mengubah jawaban yang sebenarnya benar, atau malah membela jawaban yang salah.
 
 **Mengapa:** jawaban kedua hanyalah pembangkitan teks masuk akal yang lain, bukan audit atas jawaban pertama.
 
@@ -55,7 +56,7 @@ Halusinasi punya pola, dan kekeliruan orang dalam menghadapinya pun berpola. Ber
 
 ### Kesalahan 5: Tidak memberi model teks sumbernya
 
-**Yang terjadi:** kamu bertanya tentang sebuah dokumen hanya dari ingatan model, lalu menerima ringkasan percaya diri yang memuat hal yang tidak ada di dokumen itu.
+**Yang terjadi:** Anda bertanya tentang sebuah dokumen hanya dari ingatan model, lalu menerima ringkasan percaya diri yang memuat hal yang tidak ada di dokumen itu.
 
 **Mengapa:** tanpa bahan untuk bersandar, model jatuh kembali ke pola umum.
 
@@ -64,7 +65,7 @@ Halusinasi punya pola, dan kekeliruan orang dalam menghadapinya pun berpola. Ber
 ```
 Jawab hanya berdasarkan teks di antara tag <dokumen>.
 Jika jawabannya tidak ada di teks, tulis "Tidak ditemukan di dokumen."
-Kutip kalimat yang kamu pakai.
+Kutip kalimat yang Anda pakai.
 
 <dokumen>
 ...tempel teks di sini...
@@ -77,7 +78,7 @@ Kalau sumbernya terlalu besar untuk ditempel, [retrieval-augmented generation](@
 
 ### Kesalahan 6: Mengira pencarian web membuatnya aman
 
-**Yang terjadi:** asisten menampilkan sumber, lalu kamu berhenti memeriksa.
+**Yang terjadi:** asisten menampilkan sumber, lalu Anda berhenti memeriksa.
 
 **Mengapa:** asisten dengan pencarian web bisa salah membaca halaman, meringkas berlebihan, atau mengutip sumber yang tidak mendukung klaimnya.
 
@@ -85,7 +86,7 @@ Kalau sumbernya terlalu besar untuk ditempel, [retrieval-augmented generation](@
 
 | Situasi | Rutinitas minimum | Konsekuensi |
 | --- | --- | --- |
-| Curah gagasan, menulis ulang teksmu sendiri | Baca sekilas | Cepat, perlindungan rendah |
+| Curah gagasan, menulis ulang teks Anda sendiri | Baca sekilas | Cepat, perlindungan rendah |
 | Fakta untuk catatan internal | Buka setiap sumber, cek angka secara acak | Beberapa menit per halaman |
 | Jawaban tentang dokumen panjang | Prompt kutip-dulu plus pengecekan string (di bawah) | Prompt lebih panjang, lebih banyak [token](@guide:tokens) |
 | Terbit, hukum, medis, keuangan | Sumber primer plus manusia berkualifikasi | Paling lambat, satu-satunya yang aman |
@@ -106,7 +107,7 @@ Hasil teoretis dari [Kalai dan Vempala](https://arxiv.org/abs/2311.14648) berarg
 
 ### Verifikasi kutipannya, bukan kesannya
 
-Model bisa mengarang "kutipan". Skrip kecil ini (Python biasa, tanpa pustaka) menandai kutipan yang tidak ada di teksmu:
+Model bisa mengarang "kutipan". Skrip kecil ini (Python biasa, tanpa pustaka) menandai kutipan yang tidak ada di teks Anda:
 
 ```python
 # Placeholder: ganti document.txt dan daftar quotes.
@@ -122,11 +123,11 @@ for q in quotes:
     print(f"{status}: {q[:60]}")
 ```
 
-### Set uji 10 pertanyaan untuk bidangmu sendiri
+### Set uji 10 pertanyaan untuk bidang Anda sendiri
 
-Tulis sepuluh pertanyaan yang jawabannya sudah kamu ketahui: empat fakta umum, tiga fakta langka, dua dengan premis palsu (laporan yang sebenarnya tidak ada), dan satu yang meminta sitasi. Jalankan di asisten yang kamu pakai, catat jumlah benar, salah, dan "mengaku tidak tahu", lalu ulangi setelah model berganti. Ini pengukuranmu sendiri, jadi kamu tidak perlu skor dari orang lain.
+Tulis sepuluh pertanyaan yang jawabannya sudah Anda ketahui: empat fakta umum, tiga fakta langka, dua dengan premis palsu (laporan yang sebenarnya tidak ada), dan satu yang meminta sitasi. Jalankan di asisten yang Anda pakai, catat jumlah benar, salah, dan "mengaku tidak tahu", lalu ulangi setelah model berganti. Ini pengukuran Anda sendiri, jadi Anda tidak perlu skor dari orang lain.
 
-**Kapan saran ini TIDAK berlaku:** untuk tulisan kreatif, fiksi, atau curah gagasan, konten "karangan" justru tujuannya dan verifikasi tidak ada artinya. Untuk tugas yang punya pemeriksa deterministik (kode dengan tes, hitungan yang bisa diulang), jalankan pemeriksa itu, bukan rutinitas manual.
+**Kapan ini tidak berlaku:** untuk tulisan kreatif, fiksi, atau curah gagasan, konten "karangan" justru tujuannya dan verifikasi tidak ada artinya. Untuk tugas yang punya pemeriksa deterministik (kode dengan tes, hitungan yang bisa diulang), jalankan pemeriksa itu, bukan rutinitas manual.
 
 Ingin versi cetak? Unduh [daftar periksa cek fakta AI](@res:hallucination) gratis di bawah ini.
 
@@ -138,7 +139,9 @@ Ingin versi cetak? Unduh [daftar periksa cek fakta AI](@res:hallucination) grati
 - Periksa hal-hal spesifik, buka sumber, dan silangkan klaim yang penting.
 - Kurangi risiko dengan memberi teks sumber, mengizinkan "saya tidak tahu", mempersempit tugas, dan memverifikasi sebanding dengan taruhannya.
 
-**Sumber (diperiksa 2026-12-02)**
+## Sumber
+
+**Terakhir diverifikasi: 2026-12-02.**
 
 - [Survey of Hallucination in Natural Language Generation, Ji dkk.](https://arxiv.org/abs/2202.03629)
 - [Calibrated Language Models Must Hallucinate, Kalai dan Vempala](https://arxiv.org/abs/2311.14648)
@@ -150,15 +153,15 @@ Ingin versi cetak? Unduh [daftar periksa cek fakta AI](@res:hallucination) grati
 
 ### Apakah halusinasi berarti AI berbohong?
 
-Tidak. Berbohong membutuhkan niat. Model menghasilkan teks yang cocok dengan pola, dan kadang teks itu salah. Dampaknya bagimu mirip, jadi verifikasi tetap penting.
+Tidak. Berbohong membutuhkan niat. Model menghasilkan teks yang cocok dengan pola, dan kadang teks itu salah. Dampaknya bagi Anda mirip, jadi verifikasi tetap penting.
 
 ### Apakah model yang lebih baru akan berhenti berhalusinasi sepenuhnya?
 
 Penyedia terus berusaha menguranginya, tetapi tidak bijak mengira halusinasi sudah hilang. Anggap model apa pun mampu salah, dan cek dokumentasi terbarunya untuk batasan yang diketahui.
 
-### Apakah bertanya "Kamu yakin?" memperbaiki jawaban yang salah?
+### Apakah bertanya "Anda yakin?" memperbaiki jawaban yang salah?
 
-Tidak andal. Model bisa mengubah jawaban yang benar atau membela yang salah. Lebih baik minta ia mengutip bagian di teks sumbermu, atau cek klaimnya dengan sumber independen.
+Tidak andal. Model bisa mengubah jawaban yang benar atau membela yang salah. Lebih baik minta ia mengutip bagian di teks sumber Anda, atau cek klaimnya dengan sumber independen.
 
 ### Apakah pencarian web cukup untuk menghindari halusinasi?
 
@@ -166,4 +169,4 @@ Membantu, tetapi bukan jaminan. Asisten bisa salah membaca halaman atau mengutip
 
 ### Bisakah saya memercayai AI untuk meringkas dokumen saya sendiri?
 
-Ringkasan dari teks yang kamu berikan umumnya berisiko lebih rendah daripada menjawab dari ingatan, tetapi kesalahan tetap bisa terjadi, seperti nuansa yang hilang atau detail yang ditambahkan. Cocokkan poin-poin kunci dengan aslinya.
+Ringkasan dari teks yang Anda berikan umumnya berisiko lebih rendah daripada menjawab dari ingatan, tetapi kesalahan tetap bisa terjadi, seperti nuansa yang hilang atau detail yang ditambahkan. Cocokkan poin-poin kunci dengan aslinya.

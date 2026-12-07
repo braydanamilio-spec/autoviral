@@ -5,7 +5,7 @@ seo_title: Menulis Regex dengan AI dan Mengujinya Sebelum Dipakai
 description: Minta regex ke AI dengan cara yang benar, lalu uji dengan harness Python stdlib: kasus cocok dan tolak, jebakan tersembunyi, dan batas waktu pola lambat.
 order: 224
 category: prompting
-tags: regex|coding dengan AI|kualitas AI
+tags: regex|coding dengan AI|pengujian
 tagkeys: regex|ai-coding|ai-testing
 flow: Jelaskan format>Daftar contoh>Minta pola>Jalankan tes>Ukur kasus terburuk
 glance: Minta dengan=contoh yang cocok dan ditolak|Periksa dengan=re.fullmatch|Waspadai=backtracking lambat
@@ -139,7 +139,7 @@ assert not re.fullmatch(SAFER, "red  blue")
 assert not re.fullmatch(SAFER, "red ")
 ```
 
-Hasil cetaknya:
+Keluarannya:
 
 ```text
 draft fails on: ["'ORD-2026-0042\\n'", "'ORD-\\u0662\\u0660\\u0662\\u0666-0042'"]
@@ -196,7 +196,7 @@ Gunakan parser atau pustaka jika masukannya bersarang atau punya tata bahasa yan
 
 **Masukan acak.** Selain kasus pilihan tangan, hasilkan banyak string dari karakter yang dipakai format Anda, dan bandingkan regex dengan pemeriksaan kedua yang lebih polos memakai `split` dan `isdigit`. Ingat bahwa `isdigit` juga menerima digit non-ASCII, jadi uji `isascii` juga.
 
-**Mesin lain.** Harness ini hanya menguji perilaku Python. Jika pola akan berjalan di peramban atau basis data, jalankan kasus yang sama di sana.
+**Mesin lain.** Harness ini hanya menguji perilaku Python. Jika pola akan berjalan di browser atau basis data, jalankan kasus yang sama di sana.
 
 ## Poin penting
 

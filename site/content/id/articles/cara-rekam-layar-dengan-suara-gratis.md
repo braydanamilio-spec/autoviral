@@ -8,12 +8,12 @@ category: workflows
 tags: video|audio
 tagkeys: video|audio
 flow: Pilih sumber>Izinkan mikrofon>Tes singkat>Rekam>Periksa suara>Unduh
-glance: Biaya=gratis, bawaan sistem atau peramban|Butuh=peramban yang bisa menangkap layar|Wajib=tes singkat sebelum rekaman sebenarnya
+glance: Biaya=gratis, bawaan sistem atau browser|Butuh=browser yang bisa menangkap layar|Wajib=tes singkat sebelum rekaman sebenarnya
 anchors: rekam layar dengan suara gratis|rekam layar tidak ada suara|perekam layar gratis dengan mikrofon|rekam layar dan audio
 sources: MDN: getDisplayMedia|https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getDisplayMedia;;MDN: MediaRecorder.isTypeSupported|https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/isTypeSupported_static;;Apple Support: merekam layar di Mac|https://support.apple.com/en-us/102618;;Apple Support: izin rekam layar dan audio sistem|https://support.apple.com/guide/mac-help/control-access-screen-system-audio-recording-mchld6aa7d23/mac;;Apple Support: merekam layar di iPhone|https://support.apple.com/en-us/102653;;Microsoft Support: Snipping Tool|https://support.microsoft.com/en-us/windows/use-snipping-tool-to-capture-screenshots-00246869-1843-655f-f220-97299b865f6b;;Bantuan Chrome: izin kamera dan mikrofon|https://support.google.com/chrome/answer/2693767;;Matroska: ID codec|https://www.matroska.org/technical/codec_specs.html;;MP4 Registration Authority: handlers|https://mp4ra.org/registered-types/handlers;;FFmpeg: dokumentasi ffprobe|https://ffmpeg.org/ffprobe.html
 related: compress-video, audio-loudness, denoise-audio, ai-for-youtube-creators
 level: Pemula
-value: Daftar perbaikan gejala demi gejala untuk rekaman layar yang senyap atau gagal, plus skrip stdlib teruji yang mencari track audio di dalam file.
+value: Daftar perbaikan gejala demi gejala untuk rekaman layar yang senyap atau gagal, plus skrip pustaka standar yang sudah diuji yang mencari track audio di dalam file.
 format: troubleshooting
 opening: situation
 date: 2027-02-19
@@ -23,20 +23,20 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Anda punya pelajaran untuk dijelaskan atau bug untuk ditunjukkan, lalu menekan rekam. Kemudian videonya diputar tanpa suara. Untuk merekam layar beserta suara secara gratis di peramban, buka [Perekam Layar](/id/apps/screen-recorder/), biarkan **Rekam mikrofon** tercentang, tekan **Mulai merekam**, pilih layar, jendela, atau tab, dan izinkan mikrofon. Rekam sepuluh detik, tekan **Berhenti**, dan putar sebelum rekaman sebenarnya.
+Anda punya pelajaran untuk dijelaskan atau bug untuk ditunjukkan, lalu menekan rekam. Kemudian videonya diputar tanpa suara. Untuk merekam layar beserta suara secara gratis di browser, buka [Perekam Layar](/id/apps/screen-recorder/), biarkan **Rekam mikrofon** tercentang, tekan **Mulai merekam**, pilih layar, jendela, atau tab, dan izinkan mikrofon. Rekam sepuluh detik, tekan **Berhenti**, dan putar sebelum rekaman sebenarnya.
 
 ## Pilih perekam
 
 | Posisi Anda | Opsi gratis | Suara |
 | --- | --- | --- |
-| Peramban desktop | [Perekam Layar](/id/apps/screen-recorder/) | Kotak mikrofon, tercentang secara default |
+| Browser desktop | [Perekam Layar](/id/apps/screen-recorder/) | Kotak mikrofon, tercentang secara default |
 | Mac | [Toolbar Screenshot](https://support.apple.com/en-us/102618), Shift-Command-5 | Pilih mikrofon di bawah Options |
 | Windows | [Snipping Tool](https://support.microsoft.com/en-us/windows/use-snipping-tool-to-capture-screenshots-00246869-1843-655f-f220-97299b865f6b), tombol Windows + Shift + R | Halaman bantuan yang kami baca tidak menjelaskan pengaturan audio, jadi tes dulu |
 | iPhone | [Screen Recording di Control Center](https://support.apple.com/en-us/102653) | Tekan dan tahan Record, aktifkan Microphone |
 
-Menu berbeda antar versi sistem. Ikuti halaman tertaut jika tampilan Anda berbeda. Alat web tidak bisa menangkap layar di iPhone atau iPad, karena peramban tersebut tidak menawarkan tangkapan layar kepada halaman web.
+Menu berbeda antar versi sistem. Ikuti halaman tertaut jika tampilan Anda berbeda. Alat web tidak bisa menangkap layar di iPhone atau iPad, karena browser tersebut tidak menawarkan tangkapan layar kepada halaman web.
 
-## Rekam dengan alat peramban
+## Rekam dengan alat browser
 
 1. Atur **Yang direkam** ke layar, jendela, atau tab.
 2. Biarkan **Rekam mikrofon** tercentang untuk suara Anda.
@@ -46,43 +46,43 @@ Menu berbeda antar versi sistem. Ikuti halaman tertaut jika tampilan Anda berbed
 6. Tekan **Mulai merekam**, pilih apa yang akan dibagikan, dan setujui permintaan izin.
 7. Tekan **Berhenti**, putar hasilnya, dan tekan **Unduh**.
 
-Menghentikan berbagi lewat kontrol bawaan peramban juga mengakhiri rekaman. Unduh sebelum menutup halaman, karena rekaman disimpan di memori. **Coba contoh** membuat rekaman singkat berisi animasi dan nada, tanpa permintaan izin. Ini memberi tahu apakah peramban Anda bisa merekam sama sekali.
+Menghentikan berbagi lewat kontrol bawaan browser juga mengakhiri rekaman. Unduh sebelum menutup halaman, karena rekaman disimpan di memori. **Coba contoh** membuat rekaman singkat berisi animasi dan nada, tanpa permintaan izin. Ini memberi tahu apakah browser Anda bisa merekam sama sekali.
 
 ## Perbaikan: tidak ada suara Anda
 
 - Pastikan **Rekam mikrofon** tercentang sebelum Anda menekan **Mulai merekam**. Kotaknya terkunci selama merekam.
-- Periksa izin situs di peramban. Di Chrome, [jalur yang terdokumentasi](https://support.google.com/chrome/answer/2693767) adalah Settings, Privacy and security, Site settings, lalu Microphone.
+- Periksa izin situs di browser. Di Chrome, [jalur yang terdokumentasi](https://support.google.com/chrome/answer/2693767) adalah Settings, Privacy and security, Site settings, lalu Microphone.
 - Pastikan sistem memakai mikrofon yang sedang Anda bicarai. Headset yang baru dicolokkan atau mikrofon webcam bisa saja yang terpilih.
 - Tutup aplikasi panggilan yang mungkin sedang memegang perangkat, lalu coba lagi.
 - Jika halaman menyatakan akses diblokir, izinkan lalu tekan **Mulai merekam** lagi. Jika dikatakan tidak ada mikrofon ditemukan, sambungkan satu.
 
-Alat meminta mikrofon dengan echo cancellation dan noise suppression diaktifkan. Ini adalah permintaan kepada peramban, yang memutuskan apa yang bisa diterapkan.
+Alat meminta mikrofon dengan echo cancellation dan noise suppression diaktifkan. Ini adalah permintaan kepada browser, yang memutuskan apa yang bisa diterapkan.
 
 ## Perbaikan: tidak ada suara komputer
 
-Suara Anda dan suara dari komputer adalah dua sumber terpisah. Peramban yang memutuskan apakah bisa menawarkan sumber kedua. [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getDisplayMedia) menjelaskan bahwa track audio disertakan hanya jika audio didukung dan tersedia untuk apa yang Anda pilih untuk dibagikan.
+Suara Anda dan suara dari komputer adalah dua sumber terpisah. Browser yang memutuskan apakah bisa menawarkan sumber kedua. [MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getDisplayMedia) menjelaskan bahwa track audio disertakan hanya jika audio didukung dan tersedia untuk apa yang Anda pilih untuk dibagikan.
 
-Jadi cari sakelar berbagi audio di jendela berbagi. Coba bagikan sebuah tab peramban alih-alih seluruh layar, jika suaranya berasal dari halaman web. Jika audio bersama tidak masuk, alat menampilkan peringatan bahwa rekaman tidak akan menyertakannya. Baca peringatan itu sebelum Anda berbicara dua puluh menit.
+Jadi cari sakelar berbagi audio di jendela berbagi. Coba bagikan sebuah tab browser alih-alih seluruh layar, jika suaranya berasal dari halaman web. Jika audio bersama tidak masuk, alat menampilkan peringatan bahwa rekaman tidak akan menyertakannya. Baca peringatan itu sebelum Anda berbicara dua puluh menit.
 
-Jika peramban tidak bisa mencampur dua sumber, alat hanya merekam mikrofon dan memberitahukannya. Jika bisa, keduanya dicampur menjadi satu track. Anda tidak bisa menyeimbangkannya ulang sesudahnya, jadi atur volume suara lain cukup rendah agar suara Anda tetap jelas.
+Jika browser tidak bisa mencampur dua sumber, alat hanya merekam mikrofon dan memberitahukannya. Jika bisa, keduanya dicampur menjadi satu track. Anda tidak bisa menyeimbangkannya ulang sesudahnya, jadi atur volume suara lain cukup rendah agar suara Anda tetap jelas.
 
 ## Perbaikan: tidak mau mulai
 
 | Gejala | Kemungkinan penyebab | Yang bisa dicoba |
 | --- | --- | --- |
 | Pesan "Berbagi layar dibatalkan atau diblokir" | Anda menutup jendela berbagi, atau sistem memblokirnya | Tekan **Mulai merekam** lagi; periksa izin sistem |
-| Tidak ada yang bisa dipilih di Mac | Peramban tidak punya izin layar | Menu Apple, System Settings, Privacy & Security, [Screen & System Audio Recording](https://support.apple.com/guide/mac-help/control-access-screen-system-audio-recording-mchld6aa7d23/mac) |
-| Tombol **Mulai merekam** abu-abu | Peramban tidak punya fitur yang dibutuhkan | Baca pemberitahuan di atas kontrol; coba peramban terkini lain |
+| Tidak ada yang bisa dipilih di Mac | Browser tidak punya izin layar | Menu Apple, System Settings, Privacy & Security, [Screen & System Audio Recording](https://support.apple.com/guide/mac-help/control-access-screen-system-audio-recording-mchld6aa7d23/mac) |
+| Tombol **Mulai merekam** abu-abu | Browser tidak punya fitur yang dibutuhkan | Baca pemberitahuan di atas kontrol; coba browser terkini lain |
 | Webcam tumpang ditolak | Perekaman canvas atau kamera tidak tersedia | Hilangkan centang webcam tumpang dan rekam layar saja |
 | "Kamera atau mikrofon tidak ditemukan" | Perangkat tidak ada | Sambungkan atau hilangkan centang opsi itu |
 
-Berbagi layar harus dimulai dari sebuah klik dan Anda harus memberi izin setiap kali. Memang begitu rancangan antarmuka peramban, bukan kerusakan.
+Berbagi layar harus dimulai dari sebuah klik dan Anda harus memberi izin setiap kali. Memang begitu rancangan antarmuka browser, bukan kerusakan.
 
 ## Perbaikan: video patah-patah atau aneh
 
-Dengan webcam overlay, alat menggambar kedua gambar ke canvas sekitar 30 kali per detik. Tab yang tersembunyi atau diminimalkan bisa kehilangan frame, jadi buat tes singkat dengan jendela Anda yang sebenarnya. Tanpa overlay tidak ada langkah canvas. Dengan overlay, gambar gabungan juga dibatasi 1920 piksel pada sisi terpanjangnya.
+Dengan webcam tumpang, alat menggambar kedua gambar ke canvas sekitar 30 kali per detik. Tab yang tersembunyi atau diminimalkan bisa kehilangan frame, jadi buat tes singkat dengan jendela Anda yang sebenarnya. Tanpa overlay tidak ada langkah canvas. Dengan overlay, gambar gabungan juga dibatasi 1920 piksel pada sisi terpanjangnya.
 
-File bisa berupa WebM atau MP4. Alat mencoba format dalam urutan tetap, WebM lebih dulu, dan memakai yang pertama dilaporkan didukung oleh peramban. [Jawaban "didukung" bukanlah jaminan](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/isTypeSupported_static) bahwa perekaman akan berhasil. Sebagian pemutar tidak bisa melompat (seek) pada file yang baru direkam. Jika editor menolaknya, mengonversi atau [mengompres video](@guide:compress-video) mungkin membantu; simpan file aslinya.
+File bisa berupa WebM atau MP4. Alat mencoba format dalam urutan tetap, WebM lebih dulu, dan memakai yang pertama dilaporkan didukung oleh browser. [Jawaban "didukung" bukanlah jaminan](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/isTypeSupported_static) bahwa perekaman akan berhasil. Sebagian pemutar tidak bisa melompat (seek) pada file yang baru direkam. Jika editor menolaknya, mengonversi atau [mengompres video](@guide:compress-video) mungkin membantu; simpan file aslinya.
 
 ## Periksa apakah file punya track audio
 
@@ -171,8 +171,8 @@ Bisa. Atur **Yang direkam** ke mikrofon saja.
 
 ### Bisakah saya menjeda?
 
-Bisa, jika perekam di peramban mendukungnya. Gunakan **Jeda** lalu **Lanjutkan**.
+Bisa, jika perekam di browser mendukungnya. Gunakan **Jeda** lalu **Lanjutkan**.
 
 ### Bisakah saya merekam layar ponsel dengan halaman ini?
 
-Tidak di iPhone atau iPad, dan banyak peramban seluler lain juga tidak menawarkan tangkapan layar. Gunakan perekam bawaan ponsel.
+Tidak di iPhone atau iPad, dan banyak browser seluler lain juga tidak menawarkan tangkapan layar. Gunakan perekam bawaan ponsel.

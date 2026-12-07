@@ -13,7 +13,7 @@ anchors: hak cipta musik AI|bolehkah menerbitkan musik buatan AI|lagu AI untuk k
 sources: U.S. Copyright Office: pengumuman laporan AI Bagian 2|https://www.copyright.gov/newsnet/2025/1060.html;;Government News (Vietnam): syarat perlindungan karya berbantuan AI|https://baochinhphu.vn/dieu-kien-de-tac-pham-do-ai-ho-tro-tao-ra-duoc-phap-luat-bao-ho-quyen-tac-gia-102260415163902936.htm;;Ketentuan Layanan Suno|https://suno.com/terms;;Ketentuan ElevenLabs Eleven Music|https://elevenlabs.io/music-terms;;Bantuan YouTube: mengungkapkan konten yang diubah atau sintetis|https://support.google.com/youtube/answer/14328491;;Bantuan YouTube: klaim Content ID|https://support.google.com/youtube/answer/6013276
 related: ai-for-youtube-creators, free-ai-video-tools, ai-interview-practice, free-ai-image-generators, voice-clone-scams
 level: Pemula
-value: Checklist pra-terbit dan templat catatan per lagu yang memisahkan soal lisensi dari soal hak cipta, disusun dari ketentuan resmi dan halaman pemerintah.
+value: Daftar periksa pra-terbit dan templat catatan per lagu yang memisahkan soal lisensi dari soal hak cipta, disusun dari ketentuan resmi dan halaman pemerintah.
 format: checklist
 opening: question
 date: 2027-03-15
@@ -26,7 +26,7 @@ Bisakah Anda menerbitkan lagu yang dibuatkan AI? Sering kali bisa, tetapi "hak c
 
 Panduan ini melaporkan apa yang tertulis di halaman resmi pada tanggal verifikasi yang ditampilkan. Ini bukan nasihat hukum. Ketentuan dan aturan berubah, jadi baca ulang sebelum rilis, dan tanyakan pengacara jika menyangkut uang sungguhan atau karya orang lain.
 
-## Checklist singkat
+## Daftar periksa singkat
 
 - Baca ketentuan alat musik untuk **paket Anda**, pada hari Anda membuat lagu.
 - Pastikan penggunaan yang Anda inginkan tercakup: video, iklan, rilis streaming, pekerjaan klien.
@@ -42,7 +42,7 @@ Selebihnya menjelaskan tiap baris.
 
 Ketentuan sebuah generator adalah kontrak. Dua layanan berikut menunjukkan betapa berbedanya penulisannya.
 
-[Ketentuan Suno](https://suno.com/terms) mengaitkan hak pada paket. Pengguna tingkat gratis setuju memakai hasil hanya untuk tujuan pribadi nonkomersial. Bagi pelanggan berbayar, Suno mengalihkan hak apa pun yang dimilikinya atas hasil, dan pemakaian komersial dibatasi pada hasil yang diperoleh lewat unduhan yang diizinkan. Remix yang dibuat lewat fitur remix-nya dibatasi untuk pemakaian pribadi nonkomersial, bahkan bagi pelanggan. Ketentuan yang sama menyatakan Suno tidak menjamin akan ada hak cipta atas hasil, atau bahwa memakainya tidak melanggar hak orang lain.
+[Ketentuan Suno](https://suno.com/terms) mengaitkan hak pada paket. Pengguna paket gratis setuju memakai hasil hanya untuk tujuan pribadi nonkomersial. Bagi pelanggan berbayar, Suno mengalihkan hak apa pun yang dimilikinya atas hasil, dan pemakaian komersial dibatasi pada hasil yang diperoleh lewat unduhan yang diizinkan. Remix yang dibuat lewat fitur remix-nya dibatasi untuk pemakaian pribadi nonkomersial, bahkan bagi pelanggan. Ketentuan yang sama menyatakan Suno tidak menjamin akan ada hak cipta atas hasil, atau bahwa memakainya tidak melanggar hak orang lain.
 
 [Ketentuan musik ElevenLabs](https://elevenlabs.io/music-terms) menyatakan bahwa, antara Anda dan perusahaan, Anda mempertahankan hak yang Anda miliki atas input dan output. Apa yang boleh Anda lakukan dengan output tetap ditentukan oleh tabel untuk paket Anda, yang mencantumkan pengecualian dan menyebut di mana rilis ke layanan streaming diizinkan. Ketentuan itu juga membuat Anda bertanggung jawab meninjau output soal clearance sebelum menerbitkannya.
 
@@ -57,7 +57,7 @@ Ini dua contoh, bukan peringkat. Alat apa pun yang Anda pakai, cari jawaban atas
 | Apa yang terjadi setelah berhenti berlangganan? | Hak atas lagu lama bisa berlanjut atau tidak |
 | Siapa yang bertanggung jawab jika ada keluhan? | Sering kali Anda |
 
-Kata seperti "bebas royalti" atau "milik Anda" dalam iklan bukan kontrak. Baca kontraknya. Jika Anda ingin jalur musik latar berbiaya lebih rendah untuk video, bandingkan dengan pilihan di [tools AI video gratis](@guide:free-ai-video-tools).
+Kata seperti "bebas royalti" atau "milik Anda" dalam iklan bukan kontrak. Baca kontraknya. Jika Anda ingin jalur musik latar berbiaya lebih rendah untuk video, bandingkan dengan pilihan di [alat AI video gratis](@guide:free-ai-video-tools).
 
 ## Pertanyaan 2: bisakah lagunya dilindungi hak cipta?
 
@@ -65,7 +65,7 @@ Jawabannya berbeda tiap negara.
 
 **Amerika Serikat.** [Pengumuman Copyright Office untuk Bagian 2 laporan AI-nya](https://www.copyright.gov/newsnet/2025/1060.html) menyatakan output generatif dapat dilindungi hanya jika pengarang manusia menentukan cukup banyak unsur ekspresif. Itu bisa mencakup karya tulisan manusia yang tetap tampak dalam output, atau penataan atau modifikasi kreatif oleh seseorang. Sekadar memberi prompt tidak cukup. Memakai AI sebagai bantuan tidak dengan sendirinya menutup perlindungan.
 
-**Vietnam.** Menurut [ringkasan Government News atas Dekret 134/2026/ND-CP](https://baochinhphu.vn/dieu-kien-de-tac-pham-do-ai-ho-tro-tao-ra-duoc-phap-luat-bao-ho-quyen-tac-gia-102260415163902936.htm) (berbahasa Vietnam, berlaku 9 April 2026), karya yang dibuat dengan sistem AI dilindungi hanya jika manusia memberi kontribusi kreatif yang signifikan dan menentukan, bertanggung jawab atas isi dan legalitasnya, dan karya itu tidak merugikan hak atas materi yang dipakai sebagai input. Pencipta harus mampu menunjukkan kontribusinya dan menyatakan penggunaan AI dengan jujur ketika otoritas berwenang meminta. Produk yang sepenuhnya dibuat AI tidak melahirkan hak cipta. Ringkasan yang sama mencantumkan apa saja kontribusi manusia, antara lain: memasok input asli milik sendiri, menulis perintah yang mengarahkan sistem, mengevaluasi, memilih, dan menyunting hasil, menatanya, dan menentukan hasil akhir. Rumusan itu tidak sama dengan posisi AS tentang prompt, dan halaman ini tidak bisa mengatakan bagaimana otoritas akan menerapkannya pada lagu Anda. Simpan riwayat prompt dan draf Anda, yang disebut ringkasan itu sebagai kemungkinan bukti.
+**Vietnam.** Menurut [ringkasan Government News atas Dekret 134/2026/ND-CP](https://baochinhphu.vn/dieu-kien-de-tac-pham-do-ai-ho-tro-tao-ra-duoc-phap-luat-bao-ho-quyen-tac-gia-102260415163902936.htm) (berbahasa Vietnam, berlaku 2026-04-09), karya yang dibuat dengan sistem AI dilindungi hanya jika manusia memberi kontribusi kreatif yang signifikan dan menentukan, bertanggung jawab atas isi dan legalitasnya, dan karya itu tidak merugikan hak atas materi yang dipakai sebagai input. Pencipta harus mampu menunjukkan kontribusinya dan menyatakan penggunaan AI dengan jujur ketika otoritas berwenang meminta. Produk yang sepenuhnya dibuat AI tidak melahirkan hak cipta. Ringkasan yang sama mencantumkan apa saja kontribusi manusia, antara lain: memasok input asli milik sendiri, menulis perintah yang mengarahkan sistem, mengevaluasi, memilih, dan menyunting hasil, menatanya, dan menentukan hasil akhir. Rumusan itu tidak sama dengan posisi AS tentang prompt, dan halaman ini tidak bisa mengatakan bagaimana otoritas akan menerapkannya pada lagu Anda. Simpan riwayat prompt dan draf Anda, yang disebut ringkasan itu sebagai kemungkinan bukti.
 
 Di negara lain, periksa kantor hak cipta nasional. Jangan menganggap jawaban satu negara berlaku di mana-mana.
 
@@ -116,7 +116,7 @@ Catatan itu tidak membuktikan apa pun dengan sendirinya, tetapi tanpanya Anda mu
 
 Putar seluruh lagu. Catat melodi, hook, atau baris yang terdengar akrab, dan suara yang terdengar seperti orang tertentu. Jika ragu, generate ulang atau tulis ulang. Tidak menyadari kemiripan bukan bukti bahwa kemiripan tidak ada. Minta orang lain ikut mendengarkan.
 
-Lalu periksa sisi teknis, misalnya [kekerasan suara yang konsisten](@guide:audio-loudness), yang merupakan soal kualitas, bukan soal hak.
+Lalu periksa sisi teknis, misalnya [kenyaringan suara yang konsisten](@guide:audio-loudness), yang merupakan soal kualitas, bukan soal hak.
 
 ## Lebih dalam: pekerjaan klien dan rilis
 

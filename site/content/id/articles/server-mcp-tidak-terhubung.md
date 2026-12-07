@@ -35,7 +35,7 @@ Halaman ini hanya tentang perbaikan. Untuk konsepnya, baca [apa itu MCP](@guide:
 | `Pending approval` | Server proyek belum disetujui | Jalankan `claude` dan setujui |
 | `has a "url" but no "type"` | Entri jarak jauh tanpa type | Tambahkan `"type": "http"` (atau `sse`, `ws`) |
 | Timeout saat startup | Jalan pertama lambat, misalnya mengunduh paket | Coba lagi, atau naikkan `MCP_TIMEOUT` |
-| Terhubung, tetapi tidak ada tool | Sering kali variabel lingkungan hilang | Baca dokumentasi server, isi `env` |
+| Terhubung, tetapi tidak ada alat | Sering kali variabel lingkungan hilang | Baca dokumentasi server, isi `env` |
 | Server hilang di Claude Desktop | Sintaks JSON, path salah, belum mulai ulang penuh | Cek sintaks, keluar sepenuhnya, baca log |
 
 Baris Claude Code mengikuti [panduan pemecahan masalah](https://code.claude.com/docs/en/mcp-quickstart)-nya. Status dan pesan berubah antarversi, jadi perbarui dulu jika tampilan Anda berbeda.
@@ -276,7 +276,7 @@ Saat kami cek, ia memerlukan Node.js 22.23.4+, 24.22.1+, atau 26.12.1+. Jika Ins
 
 **Variabel di `.mcp.json`.** Claude Code mengembangkan `${VAR}` dan `${VAR:-default}` di `command`, `args`, `env`, `url`, dan `headers`. Dengan ini tim bisa meng-commit file tanpa meng-commit token. Variabel yang tidak diset dan tanpa default tetap menjadi teks literal dan menghasilkan peringatan. Lihat [referensi MCP](https://code.claude.com/docs/en/mcp).
 
-**Terhubung tidak sama dengan aman.** Hasil tool adalah teks yang dibaca model, jadi tinjau risiko [prompt injection](@guide:prompt-injection) dan kebiasaan dalam [memakai AI dengan aman](@guide:safety) sebelum memberi [agent](@guide:agents) akses tulis.
+**Terhubung tidak sama dengan aman.** Hasil alat adalah teks yang dibaca model, jadi tinjau risiko [prompt injection](@guide:prompt-injection) dan kebiasaan dalam [memakai AI dengan aman](@guide:safety) sebelum memberi [agen](@guide:agents) akses tulis.
 
 ## Pertanyaan yang sering diajukan
 

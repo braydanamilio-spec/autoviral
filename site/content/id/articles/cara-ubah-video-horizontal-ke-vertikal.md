@@ -5,7 +5,7 @@ seo_title: Video Horizontal ke Vertikal 9:16, Gratis
 description: Ubah video 16:9 menjadi 9:16 untuk Shorts, Reels, atau TikTok secara gratis: pilih crop, latar blur, atau bilah, lewat browser atau FFmpeg.
 order: 213
 category: workflows
-tags: video vertikal|Shorts|video
+tags: video vertikal|9:16|Shorts
 tagkeys: vertical-video|shorts|video
 flow: Pilih pembingkaian>Potong klip>Bingkai ulang>Tambah takarir>Tonton di ponsel
 glance: Biaya=gratis|Keluaran umum=1080 x 1920|Konsekuensi=crop menyisakan sekitar sepertiga lebar
@@ -13,7 +13,7 @@ anchors: video horizontal ke vertikal|16:9 ke 9:16|membuat Shorts dari video pan
 sources: YouTube Help: three-minute Shorts|https://support.google.com/youtube/answer/15424877;;YouTube Help: get started with Shorts|https://support.google.com/youtube/answer/10059070;;TikTok Ads: auction in-feed ad specifications|https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads;;Instagram Platform: IG User Media (Reels specifications)|https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media;;FFmpeg filters: crop, scale, pad, overlay, boxblur|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html
 related: free-ai-video-tools, ai-for-youtube-creators, screen-recording, srt-subtitles, audio-loudness
 level: Pemula
-value: Tabel keputusan untuk crop, blur, atau tata letak, perintah FFmpeg yang sudah diuji, dan skrip stdlib yang menghitung jendela crop serta berapa banyak gambar yang hilang.
+value: Tabel keputusan untuk crop, blur, atau tata letak, perintah FFmpeg yang sudah diuji, dan skrip pustaka standar yang menghitung jendela crop serta berapa banyak gambar yang hilang.
 format: decision-tree
 opening: generic-you-situation
 date: 2027-02-05
@@ -163,7 +163,7 @@ Baca angka-angka itu sebagai peringatan kualitas. Crop dari 720p diperbesar 2,67
 - **Suara** tidak menjadi lebih baik karena pembingkaian ulang. Periksa dengan [panduan volume kami](@guide:audio-loudness).
 - **Hak.** Gunakan ulang hanya rekaman dan musik yang Anda miliki atau diizinkan untuk dipakai.
 
-Klip yang bagus juga butuh pembukaan yang masuk akal jika berdiri sendiri. Untuk perencanaan, baca [AI untuk kreator YouTube](@guide:ai-for-youtube-creators), [tools AI video gratis](@guide:free-ai-video-tools), dan [checklist alur kerja AI gratis](@res:free-workflow). Sebelum menerbitkan apa pun dengan suara atau gambar sintetis, lihat cara kami menangani [pengungkapan konten AI](@page:ai).
+Klip yang bagus juga butuh pembukaan yang masuk akal jika berdiri sendiri. Untuk perencanaan, baca [AI untuk kreator YouTube](@guide:ai-for-youtube-creators), [alat AI video gratis](@guide:free-ai-video-tools), dan [daftar periksa alur kerja AI gratis](@res:free-workflow). Sebelum menerbitkan apa pun dengan suara atau gambar sintetis, lihat cara kami menangani [pengungkapan konten AI](@page:ai).
 
 ## Lebih dalam
 

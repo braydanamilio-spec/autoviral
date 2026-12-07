@@ -37,7 +37,7 @@ Dengan panggilan [API](@guide:what-is-api) biasa, program Anda bertanya dan laya
 | Risiko utama | Panggilan sia-sia, [rate limit](@guide:rate-limit-429) | Kiriman palsu, berulang, atau terlewat |
 | Cara mengejar ketertinggalan | Polling berikutnya | Pengiriman ulang oleh pengirim atau alat redelivery, jika ada |
 
-Di alat tanpa kode, webhook sering menjadi pemicu yang memulai workflow. Jika itu kasus Anda, mulailah dari dasar-dasar otomatisasi AI dan perencana otomatisasi pertama, lalu periksa pengecekan signature apa yang dilakukan alat Anda.
+Di alat tanpa kode, webhook sering menjadi pemicu yang memulai alur kerja. Jika itu kasus Anda, mulailah dari [dasar-dasar otomatisasi AI](@guide:automation) dan [perencana otomatisasi pertama](@res:automation), lalu periksa pengecekan signature apa yang dilakukan alat Anda.
 
 ## Cara kerja signature
 
@@ -210,7 +210,7 @@ Skema GitHub menandatangani payload tanpa timestamp. [Praktik terbaiknya](https:
 `receive` hanya memahami header demo di atas. Untuk GitHub, Stripe, atau pengirim sungguhan lain, ganti `verify` dengan resep atau pustaka resmi penyedia itu, atau semua kiriman asli akan ditolak. Berikan string header dan byte body yang tidak disentuh, dengan waktu sekarang dari `int(time.time())`. Lalu:
 
 - Layani hanya lewat HTTPS, dan biarkan pemeriksaan sertifikat aktif di pihak pengirim.
-- Muat secret dari environment atau penyimpanan secret, jangan pernah dari kode. Lihat [menyimpan kunci dengan aman](@guide:api-key-safety).
+- Muat secret dari environment atau penyimpanan secret, jangan pernah dari kode. Lihat [menyimpan API key dengan aman](@guide:api-key-safety).
 - Batasi ukuran body saat membaca, bukan setelah semuanya dimuat ke memori.
 - Ganti set dan list dalam memori dengan database dan antrean sungguhan. Buat "catat ID" dan "antrekan" berhasil atau gagal bersama, dengan unique constraint pada ID.
 - Jawab dengan cepat. GitHub mengharapkan respons 2xx dalam 10 detik; Stripe memintanya sebelum pekerjaan yang lambat.
@@ -229,7 +229,7 @@ Jika Anda menemukan kesalahan dalam panduan ini, silakan [beri tahu kami](@page:
 
 **Urutan tidak dijamin.** Stripe menyatakan event bisa tiba tidak sesuai urutan pembuatannya. Jangan biarkan event "created" yang terlambat menimpa status "paid" yang lebih baru. Jika ragu, ambil objek terkini dari API.
 
-**Kiriman bisa terlewat.** Perilaku percobaan ulang bervariasi. Stripe mendokumentasikan percobaan ulang otomatis dengan exponential backoff hingga tiga hari dalam mode live; halaman GitHub meminta Anda mengirim ulang webhook yang terlewat setelah gangguan. Jangan berasumsi penyedia Anda melakukan percobaan ulang sama sekali sebelum membaca halamannya. Job rekonsiliasi berkala yang membandingkan catatan Anda dengan catatan penyedia adalah pengaman yang masuk akal.
+**Kiriman bisa terlewat.** Perilaku percobaan ulang bervariasi. Stripe mendokumentasikan percobaan ulang otomatis dengan exponential backoff hingga tiga hari dalam mode live; halaman GitHub meminta Anda mengirim ulang webhook yang terlewat setelah gangguan. Jangan berasumsi penyedia Anda melakukan percobaan ulang sama sekali sebelum membaca halamannya. Tugas rekonsiliasi berkala yang membandingkan catatan Anda dengan catatan penyedia adalah pengaman yang masuk akal.
 
 **Mengapa HMAC, bukan hash biasa?** Siapa pun bisa membuat hash dari sebuah body. Hanya pemegang secret yang bisa menghasilkan HMAC yang cocok. Itu juga berarti Anda sendiri bisa menghasilkannya, jadi ia membuktikan asal di antara dua pihak, bukan kepada pihak luar.
 
@@ -249,4 +249,4 @@ Pastikan Anda menandatangani byte mentah, memakai secret untuk endpoint dan mode
 
 ### Bisakah saya menguji tanpa URL publik?
 
-Bisa. Script di atas tidak membutuhkannya. Untuk event nyata, sebagian penyedia menawarkan alat penerusan, seperti Stripe CLI, dan layanan tunneling bisa membuka port lokal untuk pengujian sementara.
+Bisa. Skrip di atas tidak membutuhkannya. Untuk event nyata, sebagian penyedia menawarkan alat penerusan, seperti Stripe CLI, dan layanan tunneling bisa membuka port lokal untuk pengujian sementara.

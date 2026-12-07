@@ -2,18 +2,18 @@
 id: transcribe-audio
 title: Cara Mengubah Rekaman Jadi Teks Secara Gratis
 seo_title: Cara Mengubah Rekaman Jadi Teks Secara Gratis
-description: Ubah rekaman jadi teks gratis dengan Whisper di peramban, lalu bedah draf mentahnya: kesalahan, nama, angka, pengulangan, dan paragraf yang hilang.
+description: Ubah rekaman jadi teks gratis dengan Whisper di browser, lalu bedah draf mentahnya: kesalahan, nama, angka, pengulangan, dan paragraf yang hilang.
 order: 226
 category: workflows
-tags: suara ke teks|audio|audio
+tags: suara ke teks|transkripsi|audio
 tagkeys: speech-to-text|audio
 flow: Rekam>Transkripsi>Baca sambil dengar audio>Betulkan angka dan nama>Pecah paragraf>Simpan
-glance: Biaya=alat gratis di peramban|Unggah=rekaman tetap di perangkat Anda|Wajib=periksa draf terhadap audio
-anchors: transkrip audio ke teks gratis|ubah rekaman jadi teks|transkripsi gratis di peramban|voice note ke teks
+glance: Biaya=alat gratis di browser|Unggah=rekaman tetap di perangkat Anda|Wajib=periksa draf terhadap audio
+anchors: transkrip audio ke teks gratis|ubah rekaman jadi teks|transkripsi gratis di browser|voice note ke teks
 sources: OpenAI Whisper model card|https://github.com/openai/whisper/blob/main/model-card.md;;Repositori OpenAI Whisper|https://github.com/openai/whisper;;MDN: decodeAudioData|https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData;;Bantuan Google Dokumen: mengetik dengan suara|https://support.google.com/docs/answer/4492226;;Microsoft Support: transcribe your recordings|https://support.microsoft.com/en-us/office/transcribe-your-recordings-7fc2efec-245e-45f0-b053-2a97531ecf57
 related: srt-subtitles, ai-meeting-notes, denoise-audio, audio-loudness
 level: Pemula
-value: Pembedahan bagian demi bagian atas transkrip mentah dan skrip stdlib teruji yang mendaftar angka serta kalimat berulang untuk diperiksa.
+value: Pembedahan bagian demi bagian atas transkrip mentah dan skrip pustaka standar yang sudah diuji yang mendaftar angka serta kalimat berulang untuk diperiksa.
 format: teardown
 opening: direct-answer
 date: 2027-02-18
@@ -23,7 +23,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Untuk mengubah rekaman menjadi teks secara gratis, buka [Suara ke Teks](/id/apps/speech-to-text/), tambahkan file audio atau video Anda, pilih bahasa yang diucapkan, tekan **Transkripsikan**, lalu salin teksnya atau unduh sebagai `.txt`. Alat ini menjalankan model Whisper dari OpenAI di peramban Anda. File model diunduh, tetapi audio Anda tidak diunggah. Yang Anda dapatkan adalah draf, dan pekerjaan yang berguna adalah memeriksanya.
+Untuk mengubah rekaman menjadi teks secara gratis, buka [Suara ke Teks](/id/apps/speech-to-text/), tambahkan file audio atau video Anda, pilih bahasa yang diucapkan, tekan **Transkripsikan**, lalu salin teksnya atau unduh sebagai `.txt`. Alat ini menjalankan model Whisper dari OpenAI di browser Anda. File model diunduh, tetapi audio Anda tidak diunggah. Yang Anda dapatkan adalah draf, dan pekerjaan yang berguna adalah memeriksanya.
 
 Jika tujuan Anda adalah file subtitle, baca [cara membuat subtitle SRT](@guide:srt-subtitles). Jika tujuan Anda adalah keputusan dan tindak lanjut dari sebuah panggilan, lihat [AI untuk notulen rapat](@guide:ai-meeting-notes). Halaman ini hanya tentang satu hal: teks yang mudah dibaca dan bisa dipercaya.
 
@@ -33,12 +33,12 @@ Jika tujuan Anda adalah file subtitle, baca [cara membuat subtitle SRT](@guide:s
 2. Pilih model. Tiny tercantum sekitar 44 MB dan base sekitar 80 MB. Base lebih akurat di antara keduanya, dan tiny lebih cepat.
 3. Periksa **Bahasa yang diucapkan**. Menunya mungkin sudah diatur ke bahasa halaman, atau ke pilihan terakhir Anda. Ubah ke bahasa yang benar-benar diucapkan, atau pilih deteksi otomatis.
 4. Tambahkan file audio atau video. Jika file tidak bisa dibaca, halaman menyarankan MP3, WAV, M4A, atau MP4. Anda juga bisa menekan **Rekam dengan mikrofon**.
-5. Tekan **Transkripsikan**. Eksekusi pertama mengunduh model dan sebuah file runtime, jadi gunakan koneksi yang kuotanya rela Anda pakai.
+5. Tekan **Transkripsikan**. Proses pertama mengunduh model dan sebuah file runtime, jadi gunakan koneksi yang kuotanya rela Anda pakai.
 6. Saat teks muncul, salin atau unduh sebelum Anda pergi. Memulai proses baru akan mengosongkan kotak.
 
-Tombol mikrofon merekam hanya agar alat bisa mentranskripsikannya. Halaman tidak menyediakan tombol untuk menyimpan audio itu, jadi gunakan perekam lebih dulu jika Anda perlu menyimpannya. [Screen recorder](/id/apps/screen-recorder/) kami punya mode hanya-mikrofon dengan tombol unduh.
+Tombol mikrofon merekam hanya agar alat bisa mentranskripsikannya. Halaman tidak menyediakan tombol untuk menyimpan audio itu, jadi gunakan perekam lebih dulu jika Anda perlu menyimpannya. [Perekam Layar](/id/apps/screen-recorder/) kami punya mode hanya-mikrofon dengan tombol unduh.
 
-Peramban harus membaca dan mendekode [file secara lengkap](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData) sebelum transkripsi dimulai. Karena itu rekaman yang sangat panjang butuh banyak memori. Potong menjadi beberapa bagian jika halaman kewalahan, dan uji satu menit sebelum Anda berkomitmen pada satu jam.
+Browser harus membaca dan mendekode [file secara lengkap](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData) sebelum transkripsi dimulai. Karena itu rekaman yang sangat panjang butuh banyak memori. Potong menjadi beberapa bagian jika halaman kewalahan, dan uji satu menit sebelum Anda berkomitmen pada satu jam.
 
 ## Membedah transkrip mentah
 
@@ -138,13 +138,13 @@ Untuk transkrip Anda sendiri, ganti `SAMPLE` dengan `open("transcript.txt", enco
 
 Baca seluruh teks sekali sambil memutar audio. Tandai apa pun yang tidak bisa Anda tangkap sebagai "[tidak jelas 12:40]" alih-alih menebak. Simpan rekaman asli sampai teksnya diterima.
 
-Pada komputer bersama, perhatikan bahwa situs ini juga menyimpan 80 karakter pertama dari sebuah hasil di local storage peramban Anda, untuk menampilkan apa yang terakhir Anda kerjakan. Hapus data situs jika itu penting bagi Anda.
+Pada komputer bersama, perhatikan bahwa situs ini juga menyimpan 80 karakter pertama dari sebuah hasil di local storage browser Anda, untuk menampilkan apa yang terakhir Anda kerjakan. Hapus data situs jika itu penting bagi Anda.
 
 Pikirkan orang-orang dalam rekaman. Dapatkan izin sebelum merekam atau mentranskripsikan mereka. Jika Anda berencana menempelkan teks ke chatbot untuk dirapikan, lalui [daftar periksa penggunaan AI yang aman](@res:safety) dan [panduan pengaturan privasi AI](@guide:ai-privacy-checklist). Minta ia mempertahankan nama dan angka tanpa perubahan, lalu bandingkan dengan draf Anda memakai [daftar periksa cek fakta](@res:hallucination). [Kebijakan privasi](@page:privacy) kami menjelaskan bagaimana situs ini menangani data.
 
 ## Lebih dalam
 
-**Apa yang terjadi pada audio.** Alat mendekode ke 16 kHz di peramban. Untuk file dengan dua kanal atau lebih, ia merata-ratakan dua kanal pertama. Lalu ia mentranskripsi dalam jendela 30 detik dengan stride 5 detik, di background worker. Pembicara di kanal ketiga akan terlewat.
+**Apa yang terjadi pada audio.** Alat mendekode ke 16 kHz di browser. Untuk file dengan dua kanal atau lebih, ia merata-ratakan dua kanal pertama. Lalu ia mentranskripsi dalam jendela 30 detik dengan stride 5 detik, di background worker. Pembicara di kanal ketiga akan terlewat.
 
 **Isi tiap unduhan.** File `.txt` mengambil apa pun yang ada di kotak transkrip, termasuk koreksi Anda. Tombol `.srt` dan `.vtt` dibangun dari segmen yang dikenali, sehingga suntingan di kotak tidak ikut masuk.
 
@@ -162,7 +162,7 @@ Tidak. Alat mengembalikan teks tanpa label pembicara. Tambahkan sambil Anda mend
 
 ### Bisakah saya memakai file video?
 
-Bisa. Pemilih file menerima audio dan video. Apakah file tertentu bisa didekode tergantung pada peramban Anda.
+Bisa. Pemilih file menerima audio dan video. Apakah file tertentu bisa didekode tergantung pada browser Anda.
 
 ### Seberapa akurat?
 

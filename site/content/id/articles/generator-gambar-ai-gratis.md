@@ -6,7 +6,7 @@ date: 2027-01-21
 publish_at: 2027-01-21T03:00
 order: 128
 category: workflows
-tags: gambar|tools gratis|lisensi
+tags: gambar|alat gratis|lisensi
 tagkeys: images|free-tools|licensing
 flow: Tentukan kegunaan>Tulis prompt>Buat beberapa varian>Perbaiki dan cek>Catat lisensi
 glance: Tujuan=Gambar layak pakai tanpa biaya|Jebakan utama=Kuota, watermark, ketentuan lisensi|Kebiasaan kunci=Baca ketentuan sebelum menerbitkan
@@ -39,7 +39,7 @@ Di bawah ini enam mitos umum, masing-masing dengan faktanya dan bukti yang bisa 
 | Pemakaian komersial dibatasi | Baca lisensi sebelum memakai gambar untuk bisnis |
 | Galeri publik | Sebagian layanan menampilkan karya paket gratis secara publik; cek sebelum mengunggah materi pribadi |
 
-**Bukti:** halaman paket dan ketentuan alat yang Anda pakai, pada tanggal Anda membuat gambar. Simpan salinannya. Untuk gambaran lebih luas tentang opsi gratis untuk menulis, gambar, dan otomasi, lihat tools AI gratis terbaik dan [panduan alur kerja gratis](@guide:free-workflow) kami.
+**Bukti:** halaman paket dan ketentuan alat yang Anda pakai, pada tanggal Anda membuat gambar. Simpan salinannya. Untuk gambaran lebih luas tentang opsi gratis untuk menulis, gambar, dan otomasi, lihat [alat AI gratis terbaik](@guide:best-free-ai-tools) dan [panduan alur kerja gratis](@guide:free-workflow) kami.
 
 ### Mitos 2: "Saya yang mengetik prompt, jadi hak ciptanya milik saya"
 
@@ -82,7 +82,7 @@ Meminta "ruang kosong untuk judul" memungkinkan Anda menambahkan teks asli di ed
 
 **Bukti:** buka file ekspor Anda di penampil metadata atau kredensial, lalu simpan ulang dan cek lagi. Jika datanya lenyap, catatan Anda sendiri yang harus menjadi bukti (templat di bawah).
 
-Jika gambar Anda bagian dari seri video atau konten, [artikel tools video gratis](@guide:free-ai-video-tools) dan [alur kerja menulis dengan AI](@guide:ai-content-writing-workflow) kami menunjukkan bagaimana semuanya tersambung.
+Jika gambar Anda bagian dari seri video atau konten, [artikel alat video gratis](@guide:free-ai-video-tools) dan [alur kerja menulis dengan AI](@guide:ai-content-writing-workflow) kami menunjukkan bagaimana semuanya tersambung.
 
 ## Lebih dalam: kapan membuat gambar, dan cara menyimpan bukti
 
@@ -123,13 +123,13 @@ Ketentuan berubah, dan "ketentuannya bilang begitu saat saya membuatnya" hanya b
 - **Aksesibilitas:** tulis teks alt yang menjelaskan apa yang ditampilkan gambar, bukan prompt-nya.
 - **Kejutan upscaling:** ekspor resolusi rendah yang diperbesar untuk cetak tampak buram, jadi pilih ukuran keluaran lebih dulu.
 
-### Kapan ini TIDAK berlaku
+### Kapan ini tidak berlaku
 
 Poin tentang hak cipta menggambarkan posisi yang dipublikasikan U.S. Copyright Office dan tidak mencakup semua negara. Jika gambar berada di pusat produk, periklanan, atau kontrak, cari nasihat hukum yang kompeten alih-alih bergantung pada artikel blog atau halaman pemasaran alat.
 
 ## Praktikkan
 
-Siap membangun rangkaian alat gratis lengkap di sekitar gambar Anda? Buka [sumber daya alur kerja](@res:free-workflow) gratis dan tambahkan baris "lisensi gambar" ke checklist Anda.
+Siap membangun rangkaian alat gratis lengkap di sekitar gambar Anda? Buka [sumber daya alur kerja](@res:free-workflow) gratis dan tambahkan baris "lisensi gambar" ke daftar periksa Anda.
 
 ## Poin penting
 

@@ -6,7 +6,7 @@ description: Media kit untuk merek dan pembuat alat: kanal, format, prinsip edit
 updated: 2026-12-02
 ---
 
-AI Step Guide menerbitkan konten AI edukatif yang gratis untuk pemula maupun profesional yang menginginkan penjelasan yang jelas. Jika produkmu membantu orang belajar atau bekerja dengan AI, kami ingin mendengar kabar darimu.
+AI Step Guide menerbitkan konten AI edukatif yang gratis untuk pemula maupun profesional yang menginginkan penjelasan yang jelas. Jika produk Anda membantu orang belajar atau bekerja dengan AI, kami ingin mendengar kabar dari Anda.
 
 ## Siapa kami
 
@@ -25,10 +25,10 @@ Audiens kami adalah orang yang sedang belajar memakai alat AI: pelajar, mahasisw
 | Format | Seperti apa |
 | --- | --- |
 | Kemitraan afiliasi | Kami merekomendasikan alat yang benar-benar kami pakai, dengan tautan afiliasi yang diungkapkan pada panduan yang relevan. |
-| Panduan bersponsor | Panduan atau tutorial tertulis tentang produkmu. Diberi label jelas sebagai konten bersponsor. |
+| Panduan bersponsor | Panduan atau tutorial tertulis tentang produk Anda. Diberi label jelas sebagai konten bersponsor. |
 | Integrasi video | Penyebutan atau demonstrasi singkat yang diberi label di video kami. |
-| Sponsor sumber gratis | Alatmu ditampilkan dalam checklist atau cheat sheet gratis. Diberi label jelas. |
-| Akses produk | Akses gratis ke alatmu untuk pengujian yang jujur, tanpa kewajiban menulis ulasan positif. |
+| Sponsor sumber gratis | Alat Anda ditampilkan dalam checklist atau lembar contekan gratis. Diberi label jelas. |
+| Akses produk | Akses gratis ke alat Anda untuk pengujian yang jujur, tanpa kewajiban menulis ulasan positif. |
 
 ## Prinsip editorial kami
 
@@ -40,4 +40,4 @@ Audiens kami adalah orang yang sedang belajar memakai alat AI: pelajar, mahasisw
 
 ## Cara memulai
 
-Pakai formulir di bawah atau tulis ke {{contact}}. Pilih topik kemitraan dan sertakan produkmu, tujuanmu, dan jadwal yang kamu inginkan. Jangan kirim materi rahasia.
+Pakai formulir di bawah atau tulis ke {{contact}}. Pilih topik kemitraan dan sertakan produk Anda, tujuan Anda, dan jadwal yang Anda inginkan. Jangan kirim materi rahasia.

@@ -25,7 +25,7 @@ Bisakah Anda membangun MCP server yang berfungsi dalam waktu kurang dari satu ja
 
 ## Yang akan Anda bangun
 
-Sebuah server bisa menawarkan tiga primitif: **tools** (fungsi yang bisa dipanggil model), **resources** (data untuk dibaca), dan **prompts** (templat yang bisa dipakai ulang). Anda akan membuat satu alat, `list_tasks`, yang membaca berkas teks pendek berisi tugas. Tidak ada yang bisa menghapus, mengirim, atau mengubah apa pun. Tiga pesertanya:
+Sebuah server bisa menawarkan tiga primitif: **tool** atau alat (fungsi yang bisa dipanggil model), **resource** (data untuk dibaca), dan **prompt** (templat yang bisa dipakai ulang). Anda akan membuat satu alat, `list_tasks`, yang membaca berkas teks pendek berisi tugas. Tidak ada yang bisa menghapus, mengirim, atau mengubah apa pun. Tiga pesertanya:
 
 ```text
  [ Host: Claude Desktop / IDE ]
@@ -110,7 +110,7 @@ Hasil yang diharapkan: host menampilkan alat atau konektor baru bernama "tasks".
 
 ## Tonggak 5: ajukan pertanyaan yang membutuhkan alat itu
 
-Tanyakan: "Apa yang jatuh tempo minggu ini?" Host seharusnya menampilkan permintaan persetujuan untuk `list_tasks`. Memang begitu rancangannya: tools adalah fungsi yang bisa dipanggil model dengan persetujuan pengguna. Setujui.
+Tanyakan: "Apa yang jatuh tempo minggu ini?" Host seharusnya menampilkan permintaan persetujuan untuk `list_tasks`. Memang begitu rancangannya: alat adalah fungsi yang bisa dipanggil model dengan persetujuan pengguna. Setujui.
 
 Hasil yang diharapkan: jawabannya memuat baris tugas Anda sendiri. Yang terjadi di balik layar: client menemukan daftar alat, host memberi model nama, deskripsi, dan skemanya, model menghasilkan panggilan, host mengirimkannya ke server Anda, lalu model memakai hasilnya. Keluaran alat juga memakan [jendela konteks](@guide:context), jadi kembalikan hanya yang dibutuhkan.
 
@@ -126,7 +126,7 @@ Hasil yang diharapkan: jawabannya memuat baris tugas Anda sendiri. Yang terjadi 
 
 ## Lebih dalam: keamanan dan kapan melangkah lebih jauh
 
-Server adalah kode yang bertindak atas nama AI, jadi terapkan kehati-hatian seperti pada program apa pun yang bisa mengakses berkas Anda. Panduan kami tentang [menggunakan AI dengan aman](@guide:safety) dan [AI agent](@guide:agents) membahas lebih jauh. Hal pokok: hak akses seminimal mungkin (satu folder, bukan seluruh disk), mulai dari hanya-baca, persetujuan tetap aktif sampai Anda percaya, jalankan hanya server dari sumber yang Anda kenal setelah membaca kodenya, dan simpan rahasia di environment variable.
+Server adalah kode yang bertindak atas nama AI, jadi terapkan kehati-hatian seperti pada program apa pun yang bisa mengakses berkas Anda. Panduan kami tentang [menggunakan AI dengan aman](@guide:safety) dan [agen AI](@guide:agents) membahas lebih jauh. Hal pokok: hak akses seminimal mungkin (satu folder, bukan seluruh disk), mulai dari hanya-baca, persetujuan tetap aktif sampai Anda percaya, jalankan hanya server dari sumber yang Anda kenal setelah membaca kodenya, dan simpan rahasia di environment variable.
 
 Sebelum menambah alat kedua, lakukan pemeriksaan ancaman ini:
 
@@ -139,17 +139,17 @@ Sebelum menambah alat kedua, lakukan pemeriksaan ancaman ini:
 | --- | --- |
 | Satu berkas atau skrip lokal untuk sendiri | Server stdio kecil seperti ini |
 | Integrasi aplikasi standar | Server yang sudah ada dan Anda percaya, setelah membaca kodenya |
-| Pekerjaan terjadwal berbasis aturan | Alur kerja tetap, seperti dalam tutorial n8n kami |
+| Pekerjaan terjadwal berbasis aturan | Alur kerja tetap, seperti dalam [tutorial n8n](@guide:n8n-tutorial-beginners) kami |
 
-Langkah berikutnya: tambahkan alat kedua, sediakan berkas sebagai resource, atau tulis templat prompt. [Ikhtisar Claude Code](https://code.claude.com/docs/en/overview) mencantumkan MCP sebagai salah satu cara memperluasnya, dan [beranda dokumentasi MCP](https://modelcontextprotocol.io) menautkan sisanya. Untuk alat gratis buat berlatih, lihat tulisan tentang tools AI gratis terbaik.
+Langkah berikutnya: tambahkan alat kedua, sediakan berkas sebagai resource, atau tulis templat prompt. [Ikhtisar Claude Code](https://code.claude.com/docs/en/overview) mencantumkan MCP sebagai salah satu cara memperluasnya, dan [beranda dokumentasi MCP](https://modelcontextprotocol.io) menautkan sisanya. Untuk alat gratis buat berlatih, lihat [alat AI gratis terbaik](@guide:best-free-ai-tools).
 
-**Kapan saran ini TIDAK berlaku.** Jika Anda hanya ingin server siap pakai, Anda tidak perlu menulisnya sendiri. Dan server stdio di laptop adalah setelan untuk belajar; server jarak jauh bersama membutuhkan autentikasi, pencatatan log, dan peninjauan jauh melampaui daftar periksa ini.
+**Kapan ini tidak berlaku:** Jika Anda hanya ingin server siap pakai, Anda tidak perlu menulisnya sendiri. Dan server stdio di laptop adalah rancangan untuk belajar; server jarak jauh bersama membutuhkan autentikasi, pencatatan log, dan peninjauan jauh melampaui daftar periksa ini.
 
 Sebelum memberi asisten kemampuan baru, baca [daftar periksa desain agen AI](@res:agents), yang membantu Anda memutuskan apa yang boleh dilakukan agen, apa yang perlu persetujuan, dan apa yang harus tetap terlarang.
 
 ## Poin penting
 
-- MCP server adalah program kecil yang menyediakan tools, resources, atau prompts bagi aplikasi AI melalui client.
+- MCP server adalah program kecil yang menyediakan alat, resource, atau prompt bagi aplikasi AI melalui client.
 - Mulailah dengan satu alat hanya-baca dan koneksi stdio lokal.
 - Nama dan deskripsi alat yang jelas membuat model bisa memakai alat Anda dengan benar.
 - Uji dengan alat pengembang sebelum melibatkan asisten, dan ikuti panduan resmi untuk kode terkini.
