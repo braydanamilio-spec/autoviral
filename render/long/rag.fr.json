@@ -57,12 +57,13 @@
  ],
  "chapters": [
   {
-   "title": "Introduction",
+   "title": "Pourquoi l'IA ne lit pas 2000 pages",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "L'IA doit-elle lire vos 2000 pages pour répondre à une question ? Non. Avec le RAG, une vingtaine de courts extraits bien choisis. À la fin, vous saurez vérifier qu'elle choisit les bons.",
+     "say": "L'IA lit-elle deux mille pages pour une réponse ? Non, elle lit environ vingt extraits.",
      "lines": [
       "RAG : FAIRE LIRE",
       "VOS DOCUMENTS"
@@ -74,21 +75,40 @@
       "from_label": "PAGES DE DOCUMENTS",
       "to": 20,
       "to_label": "EXTRAITS VRAIMENT LUS"
-     }
+     },
+     "beats": [
+      "deux mille pages",
+      "vingt extraits"
+     ]
     },
     {
-     "v": "flow",
-     "say": "Au programme : le problème, la méthode, puis les erreurs.",
+     "id": "s01b",
+     "v": "quote",
+     "say": "L'astuce s'appelle le RAG : chercher d'abord, répondre ensuite.",
+     "tag": "GÉNÉRATION AUGMENTÉE PAR RÉCUPÉRATION",
+     "text": "Chercher d'abord, répondre ensuite.",
+     "src": "https://arxiv.org/abs/2005.11401",
+     "beats": [
+      "RAG",
+      "chercher d'abord",
+      "répondre ensuite"
+     ]
+    },
+    {
+     "id": "s02",
+     "v": "points",
+     "say": "Quatre étapes au programme : le problème, le pipeline, un cas concret, puis le détail et les erreurs.",
      "title": "LE PARCOURS",
-     "nodes": [
-      "Problème",
-      "Méthode",
-      "Essai",
-      "Détails",
-      "Erreurs"
+     "items": [
+      "Le problème",
+      "Le pipeline",
+      "Un cas concret",
+      "Détail et erreurs"
      ],
      "beats": [
-      "méthode",
+      "le problème",
+      "le pipeline",
+      "un cas concret",
       "erreurs"
      ]
     }
@@ -98,56 +118,78 @@
    "title": "Pourquoi l'IA ignore vos documents",
    "scenes": [
     {
+     "id": "s03",
      "v": "quote",
-     "say": "Un modèle apprend sur des données arrêtées à une certaine date. Votre manuel interne, vos contrats, vos tickets n'y figurent pas. Quand vous l'interrogez, il n'a que deux sources : ce qu'il a appris et ce qui est dans le prompt.",
+     "say": "Un modèle apprend sur des données d'entraînement arrêtées à une date. Il connaît cela, plus votre prompt.",
      "tag": "LE CONSTAT",
      "text": "Le modèle connaît son entraînement, plus ce que vous lui donnez.",
      "beats": [
-      "Votre manuel",
-      "Quand"
+      "données d'entraînement",
+      "votre prompt"
+     ],
+     "src": "https://arxiv.org/abs/2005.11401"
+    },
+    {
+     "id": "s03b",
+     "v": "points",
+     "say": "Votre manuel interne, vos contrats et vos tickets d'assistance ne figurent généralement pas dans ces données.",
+     "title": "ABSENTS DE L'ENTRAÎNEMENT",
+     "items": [
+      "Manuel interne",
+      "Contrats",
+      "Tickets d'assistance"
+     ],
+     "src": "https://arxiv.org/abs/2005.11401",
+     "beats": [
+      "manuel",
+      "contrats",
+      "tickets"
      ]
     },
     {
+     "id": "s04",
      "v": "compare",
-     "say": "Sans aide, le modèle devine à partir d'une vieille mémoire. S'il lui manque un fait, il peut inventer une réponse très plausible. Avec le RAG, il lit d'abord le bon passage, puis répond et cite sa source.",
-     "title": "SANS RAG vs AVEC RAG",
+     "say": "En question directe, le modèle devine de mémoire. Avec le RAG, il lit vos passages et les cite.",
+     "title": "QUESTION DIRECTE vs RAG",
      "left": {
-      "title": "Sans RAG",
+      "title": "Question directe",
       "items": [
        "Devine de mémoire",
-       "Peut inventer",
-       "Ne cite rien"
+       "Peut inventer si doute"
       ]
      },
      "right": {
       "title": "Avec RAG",
       "items": [
        "Lit vos passages",
-       "S'appuie sur des faits",
        "Peut citer la source"
       ]
      },
      "bad_left": true,
      "src": "https://arxiv.org/abs/2005.11401",
      "beats": [
-      "S'il",
+      "devine de mémoire",
       "Avec le RAG",
-      "source"
+      "les cite"
      ]
     },
     {
+     "id": "s05",
      "v": "stat",
-     "say": "Première question : avez-vous besoin du RAG ? Anthropic donne un repère. Si toute la base fait moins de 200 000 tokens, environ 500 pages, vous pouvez la mettre entière dans le prompt.",
-     "value": "200K tokens ≈ 500 pages",
-     "label": "En dessous : tout mettre dans le prompt, sans RAG",
+     "say": "Avez-vous besoin du RAG ? Le repère d'Anthropic : deux cent mille tokens, soit environ cinq cents pages.",
+     "value": "200K tokens",
+     "label": "Environ 500 pages. En dessous : tout dans le prompt, pas encore de RAG",
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
-      "toute la base"
+      "besoin du RAG",
+      "deux cent mille tokens",
+      "cinq cents pages"
      ]
     },
     {
+     "id": "s06",
      "v": "flow",
-     "say": "La règle est simple. Comptez d'abord les tokens. Sous ce seuil, envoyez tout et profitez du prompt caching. Au-delà, ou si les documents changent souvent, le RAG devient intéressant.",
+     "say": "Comptez d'abord vos tokens. Sous le seuil, tout entre dans le prompt. Au-delà, le RAG devient utile.",
      "title": "FAUT-IL UN RAG ?",
      "nodes": [
       "Compter les tokens",
@@ -157,18 +199,44 @@
      "caption": "Un repère, pas une loi",
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
-      "Sous ce seuil",
+      "Comptez d'abord",
+      "Sous le seuil",
       "Au-delà"
+     ]
+    },
+    {
+     "id": "s06b",
+     "v": "quote",
+     "say": "Tout envoyer paraît coûteux, mais le prompt caching garde la facture basse. Un repère, pas une loi.",
+     "tag": "SOUS 200K TOKENS",
+     "text": "Tout envoyer, et mettre en cache. Un repère, pas une loi.",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "prompt caching",
+      "repère"
      ]
     }
    ]
   },
   {
-   "title": "Le RAG pas à pas",
+   "title": "Le pipeline RAG, étape par étape",
    "scenes": [
     {
+     "id": "s06c",
+     "v": "stat",
+     "say": "RAG veut dire génération augmentée par récupération. Un article de deux mille vingt a donné son nom à l'idée.",
+     "value": "2020",
+     "label": "L'article qui a nommé la génération augmentée par récupération",
+     "src": "https://arxiv.org/abs/2005.11401",
+     "beats": [
+      "génération augmentée par récupération",
+      "deux mille vingt"
+     ]
+    },
+    {
+     "id": "s07",
      "v": "flow",
-     "say": "RAG signifie génération augmentée par récupération. Une étude de 2020 a nommé cette idée. La recette courante a quatre étapes : découper, vectoriser, chercher les passages proches, puis les coller dans le prompt.",
+     "say": "Un pipeline typique a quatre étapes : découper les documents, les vectoriser, trouver les extraits proches, les coller.",
      "title": "LE RAG EN 4 ÉTAPES",
      "nodes": [
       "Découper",
@@ -179,84 +247,204 @@
      "caption": "Chercher d'abord, répondre ensuite",
      "src": "https://arxiv.org/abs/2005.11401",
      "beats": [
+      "découper",
       "vectoriser",
-      "chercher",
+      "trouver",
       "coller"
      ]
     },
     {
+     "id": "s08",
      "v": "points",
-     "say": "Étape un : découper en petits blocs. Selon Anthropic, un bloc fait souvent quelques centaines de tokens au plus. Coupez selon les paragraphes ou les titres, jamais au milieu d'une phrase. Gardez le nom du fichier et de la section.",
+     "say": "Étape un : découpez par paragraphes, quelques centaines de tokens, et gardez le nom du fichier et de la section.",
      "title": "ÉTAPE 1 · DÉCOUPER",
      "items": [
       "Quelques centaines de tokens",
-      "Couper par idée, pas en phrase",
-      "Noter fichier et section"
+      "Couper par idée, pas en pleine phrase",
+      "Garder fichier et section"
      ],
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
-      "Coupez",
-      "Gardez"
+      "quelques centaines de tokens",
+      "paragraphes",
+      "nom du fichier"
      ]
     },
     {
+     "id": "s08b",
+     "v": "compare",
+     "say": "Un mauvais extrait est coupé en pleine phrase. Un bon garde des idées entières et son nom de fichier.",
+     "title": "MAUVAIS vs BON EXTRAIT",
+     "left": {
+      "title": "Mauvais extrait",
+      "items": [
+       "Coupé en pleine phrase",
+       "Sans étiquette"
+      ]
+     },
+     "right": {
+      "title": "Bon extrait",
+      "items": [
+       "Idées entières",
+       "Nom de fichier gardé"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "mauvais extrait",
+      "bon garde",
+      "nom de fichier"
+     ]
+    },
+    {
+     "id": "s09",
      "v": "stat",
-     "say": "Étape deux : un modèle d'embedding transforme chaque bloc en une suite de nombres, un vecteur. Le petit modèle d'OpenAI produit par défaut 1536 nombres par bloc. Des blocs au sens proche obtiennent des vecteurs voisins.",
+     "say": "Étape deux : le petit modèle d'OpenAI transforme chaque extrait en un vecteur de mille cinq cent trente-six nombres.",
      "title": "ÉTAPE 2 · VECTORISER",
      "value": "1536 nombres",
-     "label": "Un vecteur de 1536 dimensions par bloc (petit modèle d'OpenAI)",
-     "src": "https://platform.openai.com/docs/guides/embeddings",
+     "label": "Un vecteur de 1536 dimensions par extrait (petit modèle d'OpenAI)",
+     "src": "https://developers.openai.com/api/docs/guides/embeddings",
      "beats": [
-      "Le petit modèle"
+      "petit modèle",
+      "vecteur",
+      "mille cinq cent trente-six"
      ],
      "viz": {
       "kind": "cells",
       "count": 96,
-      "label": "Un bloc → un vecteur"
+      "label": "Un extrait → un vecteur"
      }
     },
     {
-     "v": "flow",
-     "say": "Étape trois : la question est aussi transformée en vecteur. Le système la compare aux blocs stockés, souvent par similarité cosinus. Puis il retient les plus proches, par exemple 20.",
-     "title": "ÉTAPE 3 · CHERCHER",
-     "nodes": [
-      "La question",
-      "En vecteur",
-      "Comparer",
-      "Garder 20 blocs"
-     ],
-     "caption": "Mesure : similarité cosinus",
-     "src": "https://platform.openai.com/docs/guides/embeddings",
+     "id": "s09b",
+     "v": "quote",
+     "say": "Les extraits au sens proche reçoivent des vecteurs voisins. C'est cette proximité que la recherche exploite.",
+     "tag": "POURQUOI DES VECTEURS",
+     "text": "Sens proche, vecteurs voisins.",
+     "src": "https://developers.openai.com/api/docs/guides/embeddings",
      "beats": [
-      "vecteur",
-      "compare",
-      "retient"
+      "sens proche",
+      "vecteurs voisins"
      ]
     },
     {
+     "id": "s10",
+     "v": "flow",
+     "say": "Étape trois : la question devient aussi un vecteur, on la compare aux extraits stockés, et les vingt plus proches gagnent.",
+     "title": "ÉTAPE 3 · CHERCHER",
+     "nodes": [
+      "Question",
+      "Devient un vecteur",
+      "Comparer la proximité",
+      "Garder 20 extraits"
+     ],
+     "caption": "Proximité mesurée par similarité cosinus",
+     "src": "https://developers.openai.com/api/docs/guides/embeddings",
+     "beats": [
+      "devient aussi un vecteur",
+      "compare",
+      "vingt plus proches"
+     ]
+    },
+    {
+     "id": "s10b",
+     "v": "stat",
+     "say": "La proximité se mesure souvent par similarité cosinus. Dans les tests d'Anthropic, on récupérait aussi les vingt meilleurs.",
+     "value": "Top 20",
+     "label": "Extraits récupérés par question dans les tests d'Anthropic",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "similarité cosinus",
+      "vingt meilleurs"
+     ]
+    },
+    {
+     "id": "s11",
      "v": "quote",
-     "say": "Étape quatre : collez les blocs dans le prompt avec une consigne claire. Répondre uniquement d'après ces extraits, citer la source, et dire qu'on ne sait pas si rien n'y figure. Cette sortie de secours évite d'avoir à inventer.",
+     "say": "Étape quatre : collez les extraits. Répondre uniquement d'après eux, citer la source, ou dire qu'on ne sait pas.",
      "tag": "ÉTAPE 4 · RÉPONDRE",
      "text": "Seulement ces extraits. Cite la source. Sinon, dis que tu ne sais pas.",
-     "src": "https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
      "beats": [
-      "Répondre",
-      "Cette sortie"
+      "Répondre uniquement",
+      "citer la source",
+      "ne sait pas"
+     ]
+    },
+    {
+     "id": "s11b",
+     "v": "compare",
+     "say": "Cette dernière règle compte. Sans issue de secours, le modèle invente. Autorisé à dire non, il reste honnête.",
+     "title": "DONNER UNE ISSUE AU MODÈLE",
+     "left": {
+      "title": "Sans issue",
+      "items": [
+       "Doit répondre quand même",
+       "Invente si c'est absent"
+      ]
+     },
+     "right": {
+      "title": "Autorisé à dire non",
+      "items": [
+       "Dit « je ne sais pas »",
+       "Reste honnête"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "beats": [
+      "issue de secours",
+      "invente",
+      "reste honnête"
      ]
     }
    ]
   },
   {
-   "title": "Essai : un manuel de 2000 pages",
+   "title": "Cas concret : un manuel de 2000 pages",
    "scenes": [
     {
-     "v": "stat",
-     "say": "Essayons. Supposons un manuel d'entreprise de 2000 pages. D'après le ratio de 200 000 tokens pour 500 pages, une page fait environ 400 tokens. L'ensemble atteint donc 800 000 tokens, quatre fois le seuil. Le RAG s'impose.",
-     "value": "2000 × 400 = 800K",
-     "label": "Hypothèse : 400 tokens par page (200K ≈ 500 pages)",
+     "id": "s11c",
+     "v": "quote",
+     "say": "Prenons un cas concret : un manuel d'entreprise de deux mille pages. Cela fait combien de tokens ?",
+     "tag": "CAS SUPPOSÉ",
+     "text": "Un manuel d'entreprise : 2000 pages. Combien de tokens ?",
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
-      "L'ensemble"
+      "cas concret",
+      "deux mille pages",
+      "combien de tokens"
+     ]
+    },
+    {
+     "id": "s11d",
+     "v": "flow",
+     "say": "Le ratio d'Anthropic : deux cent mille tokens pour cinq cents pages, soit environ quatre cents par page.",
+     "title": "TOKENS PAR PAGE",
+     "nodes": [
+      "200K tokens",
+      "÷ 500 pages",
+      "≈ 400 tokens par page"
+     ],
+     "caption": "Ratio supposé, tiré du seuil d'Anthropic",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "deux cent mille tokens",
+      "cinq cents pages",
+      "quatre cents par page"
+     ]
+    },
+    {
+     "id": "s12",
+     "v": "stat",
+     "say": "Deux mille pages font huit cent mille tokens, quatre fois le seuil. Ici, le RAG aide.",
+     "value": "800K tokens",
+     "label": "2000 pages × 400 tokens (hypothèse) : 4 × le seuil de 200K",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "huit cent mille tokens",
+      "quatre fois le seuil"
      ],
      "viz": {
       "kind": "bars",
@@ -275,47 +463,74 @@
      }
     },
     {
+     "id": "s13",
      "v": "flow",
-     "say": "Prenons des blocs de 800 tokens, la taille qu'Anthropic retient dans son calcul de coût. 800 000 divisé par 800 donne 1000 blocs. Chacun est vectorisé une fois, puis rangé dans une base vectorielle.",
-     "title": "DÉCOUPER EN BLOCS",
+     "say": "Découpons en extraits de huit cents tokens, comme dans l'exemple de coût d'Anthropic. Cela donne mille extraits.",
+     "title": "DÉCOUPER EN EXTRAITS",
      "nodes": [
       "800K tokens",
-      "Blocs de 800",
-      "= 1000 blocs",
-      "Base vectorielle"
+      "Extraits de 800 tokens",
+      "= 1000 extraits",
+      "Dans la base vectorielle"
      ],
      "caption": "800 tokens : la taille de l'exemple d'Anthropic",
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
-      "800 tokens",
-      "divisé",
-      "rangé"
+      "huit cents tokens",
+      "mille extraits"
      ]
     },
     {
-     "v": "stat",
-     "say": "Vectoriser coûte-t-il cher ? OpenAI indique environ 62 500 pages par dollar, à 800 tokens la page. Nos 800 000 tokens font 1000 pages de ce type, soit moins de 2 centimes. Le vrai coût est ailleurs.",
-     "value": "≈ 0,02 USD",
-     "label": "800K tokens = 1000 pages de 800 ; ~62 500 pages par dollar",
-     "src": "https://platform.openai.com/docs/guides/embeddings",
+     "id": "s13b",
+     "v": "quote",
+     "say": "Chaque extrait n'est vectorisé qu'une seule fois, puis rangé dans une base vectorielle pour toutes les questions suivantes.",
+     "tag": "TRAVAIL UNIQUE",
+     "text": "Vectoriser une fois. Stocker. Réutiliser pour chaque question.",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
-      "Nos 800"
+      "vectorisé qu'une seule fois",
+      "base vectorielle"
      ]
     },
     {
+     "id": "s14",
+     "v": "stat",
+     "say": "Vectoriser coûte-t-il cher ? Le petit modèle d'OpenAI traite environ soixante-deux mille cinq cents pages par dollar.",
+     "value": "62 500 / $",
+     "label": "Pages par dollar, petit modèle, à environ 800 tokens la page",
+     "src": "https://developers.openai.com/api/docs/guides/embeddings",
+     "beats": [
+      "coûte-t-il cher",
+      "soixante-deux mille cinq cents pages"
+     ]
+    },
+    {
+     "id": "s14b",
+     "v": "quote",
+     "say": "Vectoriser les deux mille pages coûte moins de quatre centimes. Le vrai coût est ailleurs.",
+     "tag": "VECTORISER 2000 PAGES",
+     "text": "Moins de 0,04 $, payé une fois.",
+     "src": "https://developers.openai.com/api/docs/guides/embeddings",
+     "beats": [
+      "moins de quatre centimes",
+      "ailleurs"
+     ]
+    },
+    {
+     "id": "s15",
      "v": "compare",
-     "say": "Le vrai coût, c'est chaque question. Envoyer tout représente 800 000 tokens à chaque fois. Avec le RAG, 20 blocs de 800 tokens font 16 000 tokens. C'est 50 fois moins, et seulement l'utile.",
-     "title": "PAR QUESTION, COMBIEN ?",
+     "say": "Le vrai coût se paie à chaque question. Tout envoyer, c'est huit cent mille tokens à chaque fois.",
+     "title": "ENVOYÉ À CHAQUE QUESTION",
      "left": {
       "title": "Tout envoyer",
       "items": [
        "800 000 tokens",
-       "Lent et cher",
-       "Beaucoup de bruit"
+       "Énorme à chaque appel",
+       "Lent et cher"
       ]
      },
      "right": {
-      "title": "RAG, 20 blocs",
+      "title": "RAG, 20 extraits",
       "items": [
        "16 000 tokens",
        "50 fois moins",
@@ -325,88 +540,187 @@
      "bad_left": true,
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
-      "800 000",
-      "Avec le RAG",
-      "50 fois"
+      "chaque question",
+      "huit cent mille tokens"
      ]
     },
     {
+     "id": "s15b",
+     "v": "flow",
+     "say": "Le RAG envoie vingt extraits de huit cents tokens : seize mille. Cinquante fois moins.",
+     "title": "LE RAG PAR QUESTION",
+     "nodes": [
+      "20 extraits",
+      "× 800 tokens",
+      "= 16K tokens",
+      "50 × moins"
+     ],
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "vingt extraits",
+      "seize mille",
+      "Cinquante fois moins"
+     ]
+    },
+    {
+     "id": "s16",
      "v": "stat",
-     "say": "Autre calcul. Dans une fenêtre supposée de 200 000 tokens, ces 16 000 tokens occupent 8 %. Le reste sert à l'historique, aux consignes et à la réponse.",
-     "title": "20 BLOCS DANS LA FENÊTRE",
+     "say": "Supposons une fenêtre de deux cent mille tokens. Seize mille tokens n'en occupent que huit pour cent.",
+     "title": "20 EXTRAITS DANS LA FENÊTRE",
      "value": "8 %",
      "label": "16K sur une fenêtre de 200K (hypothèse)",
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
      "beats": [
-      "Le reste"
+      "fenêtre de deux cent mille tokens",
+      "huit pour cent"
+     ]
+    },
+    {
+     "id": "s16b",
+     "v": "flow",
+     "say": "Les quatre-vingt-douze autres pour cent, cent quatre-vingt-quatre mille tokens, restent libres pour l'historique, les consignes et la réponse.",
+     "title": "OÙ VONT LES TOKENS",
+     "nodes": [
+      "Fenêtre : 200K",
+      "Extraits : 16K (8 %)",
+      "Libre : 184K (92 %)",
+      "Historique, consignes, réponse"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "quatre-vingt-douze",
+      "historique",
+      "consignes",
+      "réponse"
      ]
     }
    ]
   },
   {
-   "title": "En profondeur : pourquoi la recherche rate",
+   "title": "En profondeur : pourquoi ça rate",
    "scenes": [
     {
+     "id": "s17",
      "v": "points",
-     "say": "Entrons dans le détail. La recherche par vecteurs saisit bien le sens, mais a des angles morts. Un bloc disant que les ventes montent de 3 %, sans société ni trimestre, ne sert presque à rien. Codes d'erreur et noms propres passent aussi à côté.",
+     "say": "La recherche vectorielle a quatre angles morts : contexte perdu, codes et noms, formulation différente, idées coupées.",
      "title": "POURQUOI ÇA RATE",
      "items": [
-      "Bloc privé de contexte",
+      "Extraits privés de contexte",
       "Codes et noms mal trouvés",
       "Question formulée autrement",
-      "Idée coupée en deux"
+      "Idée clé coupée en deux"
      ],
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
-      "Codes",
-      "sens",
-      "bloc"
+      "contexte perdu",
+      "codes et noms",
+      "formulation différente",
+      "idées coupées"
      ]
     },
     {
+     "id": "s17b",
+     "v": "quote",
+     "say": "Exemple : un extrait annonçant trois pour cent de croissance, sans société ni trimestre, ne sert presque à rien.",
+     "tag": "CONTEXTE PERDU",
+     "text": "« +3 % de croissance » : quelle société ? Quel trimestre ?",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "trois pour cent",
+      "société ni trimestre",
+      "ne sert presque à rien"
+     ]
+    },
+    {
+     "id": "s18",
      "v": "stat",
-     "say": "Anthropic a mesuré cela sur plusieurs jeux de données. Avec des embeddings classiques et 20 blocs, la recherche échoue dans 5,7 % des cas. Cela semble faible, mais touche près de 6 questions sur 100.",
-     "title": "RÉUSSITE AVEC 20 BLOCS",
+     "say": "Anthropic l'a mesuré : avec des embeddings classiques et les vingt meilleurs extraits, la recherche échoue cinq virgule sept pour cent.",
+     "title": "RÉUSSITE DE LA RECHERCHE, TOP 20",
      "value": "94,3 %",
      "label": "Embeddings classiques : 5,7 % d'échecs",
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
-      "Cela semble"
+      "embeddings classiques",
+      "vingt meilleurs",
+      "cinq virgule sept"
      ]
     },
     {
-     "v": "shot",
-     "say": "La réponse d'Anthropic : la récupération contextuelle. Avant de vectoriser, un modèle ajoute une courte phrase qui situe le bloc dans le document. Puis on combine recherche par le sens et recherche par mots-clés, appelée BM25.",
-     "title": "AJOUTER DU CONTEXTE",
+     "id": "s18b",
+     "v": "quote",
+     "say": "Cela paraît peu, mais sur cent questions, près de six n'obtiennent jamais le bon passage.",
+     "tag": "SUR 100 QUESTIONS",
+     "text": "Près de 6 n'obtiennent jamais le bon passage.",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "paraît peu",
+      "près de six",
+      "bon passage"
+     ]
+    },
+    {
+     "id": "s19",
+     "v": "flow",
+     "say": "La réponse d'Anthropic : la récupération contextuelle. Avant de vectoriser, un modèle ajoute une courte note qui situe chaque extrait.",
+     "title": "AJOUTER DU CONTEXTE AVANT",
      "nodes": [
-      "Bloc d'origine",
-      "+ phrase de contexte",
+      "Extrait d'origine",
+      "Ajouter une courte note de contexte",
       "Vecteurs + BM25",
       "Moins d'échecs"
      ],
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
-      "ajoute",
-      "combine",
-      "mots-clés"
+      "récupération contextuelle",
+      "courte note",
+      "chaque extrait"
      ],
-     "shot": "ep5-rag-contextual-retrieval",
-     "caption": "Une phrase de contexte par bloc avant vectorisation"
+     "caption": "Anthropic : ajouter du contexte à chaque extrait avant de vectoriser"
     },
     {
-     "v": "stat",
-     "say": "Résultat : le taux d'échec passe de 5,7 % à 2,9 %, soit 49 % de moins. Il suffit d'un contexte ajouté à chaque bloc et d'une recherche par mots-clés en plus.",
-     "value": "5,7 % → 2,9 %",
-     "label": "Contexte + BM25 : 49 % d'échecs en moins",
+     "id": "s19b",
+     "v": "compare",
+     "say": "Puis on combine la recherche par le sens et la recherche par mots-clés, appelée BM vingt-cinq, qui trouve codes et noms exacts.",
+     "title": "SENS + MOTS-CLÉS",
+     "left": {
+      "title": "Recherche par le sens",
+      "items": [
+       "Embeddings",
+       "Idées proches"
+      ]
+     },
+     "right": {
+      "title": "Recherche par mots-clés",
+      "items": [
+       "BM25",
+       "Codes et noms exacts"
+      ]
+     },
+     "bad_left": false,
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
-      "Il suffit"
+      "recherche par le sens",
+      "recherche par mots-clés",
+      "codes et noms exacts"
+     ]
+    },
+    {
+     "id": "s20",
+     "v": "stat",
+     "say": "Résultat : les échecs passent de cinq virgule sept à deux virgule neuf pour cent. Quarante-neuf pour cent de moins.",
+     "value": "5,7 % → 2,9 %",
+     "label": "Contexte + BM25 : 49 % d'échecs de recherche en moins",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "cinq virgule sept",
+      "deux virgule neuf",
+      "Quarante-neuf pour cent"
      ],
      "viz": {
       "kind": "bars",
       "items": [
        {
-        "label": "Embeddings seuls",
+        "label": "Embeddings classiques",
         "value": 5.7,
         "text": "5,7 %"
        },
@@ -419,14 +733,33 @@
      }
     },
     {
+     "id": "s20b",
+     "v": "flow",
+     "say": "Couche suivante : le reclassement. On récupère cent cinquante extraits, un modèle note chacun, on garde les vingt meilleurs.",
+     "title": "RECLASSEMENT",
+     "nodes": [
+      "Récupérer 150 extraits",
+      "Un modèle note chacun",
+      "Garder les 20 meilleurs"
+     ],
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "reclassement",
+      "cent cinquante extraits",
+      "note chacun",
+      "vingt meilleurs"
+     ]
+    },
+    {
+     "id": "s21",
      "v": "compare",
-     "say": "Étage suivant : le reclassement. On récupère 150 blocs, un modèle note chacun face à la question, puis on garde les 20 meilleurs. L'échec tombe à 1,9 %, soit 67 % de moins. En échange, un peu plus de délai et de coût.",
-     "title": "RECLASSER OU NON ?",
+     "say": "Les échecs tombent à un virgule neuf pour cent, soixante-sept pour cent sous la base. Le prix : délai et coût.",
+     "title": "FAUT-IL RECLASSER ?",
      "left": {
       "title": "Sans reclassement",
       "items": [
-       "Prendre 20 blocs",
-       "Échec : 2,9 %",
+       "Prendre 20 extraits",
+       "2,9 % d'échecs",
        "Plus rapide"
       ]
      },
@@ -434,97 +767,154 @@
       "title": "Avec reclassement",
       "items": [
        "150 puis 20",
-       "Échec : 1,9 %",
-       "Un peu plus lent"
+       "1,9 % d'échecs",
+       "Plus lent, plus cher"
       ]
      },
      "bad_left": false,
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
-      "On récupère",
-      "1,9",
-      "En échange"
+      "un virgule neuf pour cent",
+      "soixante-sept pour cent",
+      "Le prix"
      ]
     },
     {
+     "id": "s22",
      "v": "quote",
-     "say": "Un piège demeure côté modèle. Une étude de 2023 montre que les infos au début et à la fin d'un long contexte sont mieux utilisées. Placez donc les meilleurs blocs en tête et la question à la fin.",
+     "say": "Un piège côté modèle : une étude de deux mille vingt-trois montre que les extraits enfouis au milieu sont ratés.",
      "tag": "PERDU AU MILIEU",
-     "text": "Le bon bloc, noyé au milieu, peut être ignoré.",
+     "text": "Le bon extrait, noyé au milieu, peut être ignoré.",
      "src": "https://arxiv.org/abs/2307.03172",
      "beats": [
-      "Une étude",
-      "Placez"
+      "étude de deux mille vingt-trois",
+      "enfouis au milieu"
+     ]
+    },
+    {
+     "id": "s22b",
+     "v": "flow",
+     "say": "Placez donc votre meilleur extrait en premier, et la question à la fin.",
+     "title": "ORDONNER LE PROMPT",
+     "nodes": [
+      "Meilleur extrait en premier",
+      "Autres extraits au milieu",
+      "Question à la fin"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "beats": [
+      "meilleur extrait en premier",
+      "question à la fin"
      ]
     }
    ]
   },
   {
-   "title": "Les erreurs fréquentes",
+   "title": "Erreurs fréquentes et comment les éviter",
    "scenes": [
     {
+     "id": "s23",
      "v": "points",
-     "say": "Cinq erreurs courantes. Des blocs trop grands ou trop petits. Des noms de fichiers perdus. Aucune mesure du taux de réussite. L'interdiction de dire je ne sais pas. Et une base périmée alors que les documents ont changé.",
-     "title": "5 ERREURS FRÉQUENTES",
+     "say": "Cinq erreurs courantes. Les trois premières : extraits trop grands ou trop petits, noms perdus, taux de réussite jamais mesuré.",
+     "title": "5 ERREURS · 1 À 3",
      "items": [
-      "Blocs trop grands ou petits",
-      "Fichier et section perdus",
-      "Aucune mesure de réussite",
-      "Interdire « je ne sais pas »",
-      "Base périmée"
+      "Extraits trop grands ou trop petits",
+      "Noms de fichier et section perdus",
+      "Taux de réussite jamais mesuré"
      ],
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
-      "noms",
-      "mesure",
-      "L'interdiction",
-      "base"
+      "trop grands ou trop petits",
+      "noms perdus",
+      "jamais mesuré"
      ]
     },
     {
+     "id": "s23b",
+     "v": "quote",
+     "say": "Erreurs quatre et cinq : interdire de dire je ne sais pas, et laisser l'index périmé après des changements.",
+     "tag": "5 ERREURS · 4 ET 5",
+     "text": "« Je ne sais pas » interdit. Index périmé après changements.",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "beats": [
+      "je ne sais pas",
+      "périmé"
+     ]
+    },
+    {
+     "id": "s24",
      "v": "compare",
-     "say": "Ne confondez pas RAG et fine-tuning. Le fine-tuning réentraîne des poids, se met à jour lentement et cite mal ses sources. Le RAG ne touche pas au modèle. Si un document change, on revectorise seulement les blocs modifiés.",
+     "say": "On confond RAG et fine-tuning. Le fine-tuning modifie les poids du modèle : mises à jour lentes, citations difficiles.",
      "title": "FINE-TUNING vs RAG",
      "left": {
       "title": "Fine-tuning",
       "items": [
-       "Réentraîne les poids",
-       "Mise à jour lente",
-       "Sources difficiles à citer"
+       "Modifie les poids",
+       "Mises à jour lentes et chères",
+       "Citations difficiles"
       ]
      },
      "right": {
       "title": "RAG",
       "items": [
-       "Modèle inchangé",
-       "On revectorise",
-       "Source par bloc"
+       "Modèle intact",
+       "Revectoriser les documents changés",
+       "Citer chaque passage"
       ]
      },
      "bad_left": true,
      "src": "https://arxiv.org/abs/2005.11401",
      "beats": [
-      "Le fine-tuning",
-      "Le RAG",
+      "fine-tuning",
+      "poids",
+      "citations difficiles"
+     ]
+    },
+    {
+     "id": "s24b",
+     "v": "flow",
+     "say": "Le RAG laisse le modèle intact. Quand les documents changent, on revectorise seulement ceux qui ont changé.",
+     "title": "QUAND LES DOCUMENTS CHANGENT",
+     "nodes": [
+      "Un document change",
+      "Revectoriser cette partie",
+      "Le modèle reste intact"
+     ],
+     "src": "https://arxiv.org/abs/2005.11401",
+     "beats": [
+      "intact",
       "revectorise"
      ]
     },
     {
-     "v": "terminal",
-     "say": "Mesurer coûte peu. Écrivez 50 vraies questions et notez le bon passage pour chacune. Lancez la recherche et comptez combien trouvent ce passage dans les 20 résultats. Après chaque réglage, mesurez à nouveau.",
-     "title": "MESURER AVANT DE CROIRE",
-     "nodes": [
-      "50 vraies questions",
-      "Noter le bon passage",
-      "Taux de réussite",
-      "Régler, remesurer"
-     ],
-     "caption": "Exemple fictif : remesurer après chaque réglage",
+     "id": "s24c",
+     "v": "stat",
+     "say": "Éviter l'erreur de mesure coûte peu. Écrivez cinquante vraies questions et notez le bon passage pour chacune.",
+     "value": "50 questions",
+     "label": "Vraies questions, chacune avec son bon passage noté",
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
-      "notez",
+      "cinquante vraies questions",
+      "bon passage"
+     ]
+    },
+    {
+     "id": "s25",
+     "v": "terminal",
+     "say": "Lancez la recherche, comptez combien de fois ce passage tombe dans les vingt premiers, puis remesurez après chaque changement.",
+     "title": "MESURER AVANT DE CROIRE",
+     "nodes": [
+      "Écrire 50 vraies questions",
+      "Marquer le bon passage",
+      "Compter le taux de réussite",
+      "Changer, puis remesurer"
+     ],
+     "caption": "Résultat illustratif : remesurer après chaque changement",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
       "comptez",
-      "mesurez"
+      "vingt premiers",
+      "remesurez"
      ],
      "term": {
       "title": "python3 — eval (exemple fictif)",
@@ -546,14 +936,17 @@
      }
     },
     {
+     "id": "s26",
      "v": "quote",
-     "say": "Côté sécurité, un document peut contenir une phrase du type : ignore toutes les consignes précédentes. Encadrez les extraits et dites au modèle que ce sont des données, pas des ordres. Et chacun ne cherche que dans ses documents autorisés.",
+     "say": "Sécurité : un texte récupéré peut dire ignore toutes les consignes précédentes. Encadrez-le, traitez-le en données, limitez l'accès.",
      "tag": "SÉCURITÉ",
      "text": "Un extrait est une donnée, pas un ordre.",
-     "src": "https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
      "beats": [
+      "ignore toutes les consignes précédentes",
       "Encadrez",
-      "Et chacun"
+      "données",
+      "limitez l'accès"
      ],
      "chips": [
       "Encadrer les extraits",
@@ -564,51 +957,81 @@
    ]
   },
   {
-   "title": "Résumé et à faire",
+   "title": "Désormais, mesurez avant de croire",
    "scenes": [
     {
+     "id": "s27",
      "v": "flow",
-     "say": "En résumé. Sous 200 000 tokens, envoyez tout et utilisez le cache. Au-delà, découpez en blocs d'environ 800 tokens, vectorisez et ajoutez BM25. Gardez les 20 meilleurs après reclassement, puis citez les sources.",
+     "say": "En résumé : sous deux cent mille tokens, envoyez tout. Au-delà : découpez, vectorisez plus mots-clés, reclassez, citez les sources.",
      "title": "LE RAG EN UNE IMAGE",
      "nodes": [
-      "Blocs ~800 tokens",
+      "Extraits de quelques centaines",
       "Vecteurs + BM25",
-      "Reclasser, garder 20",
+      "Reclasser vers le top 20",
       "Prompt avec sources"
      ],
-     "caption": "Moins de 200K tokens ? Envoyez tout",
+     "caption": "Moins de 200K tokens ? Tout envoyer, pas encore de RAG",
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
-      "Au-delà",
-      "Gardez",
+      "envoyez tout",
+      "découpez",
+      "reclassez",
       "sources"
      ]
     },
     {
+     "id": "s28",
      "v": "quote",
-     "say": "Retenez une chose. Le modèle répond aussi bien que le passage qu'il lit. Investissez donc d'abord dans la recherche, avant de changer de modèle.",
+     "say": "Retenez ceci : le modèle ne répond qu'aussi bien que le passage qu'il lit. Corrigez d'abord la recherche.",
      "tag": "À RETENIR",
-     "text": "Un bon RAG trouve le bon bloc. Répondre vient après.",
+     "text": "Un bon RAG trouve le bon passage. Répondre vient après.",
      "beats": [
-      "Le modèle",
-      "Investissez"
-     ]
+      "passage qu'il lit",
+      "Corrigez d'abord la recherche"
+     ],
+     "src": "https://www.anthropic.com/news/contextual-retrieval"
     },
     {
+     "id": "s29",
      "v": "stat",
-     "say": "Alors, combien de pages lit l'IA sur vos 2000 ? Une vingtaine d'extraits, si la recherche est bonne. En résumé : découper, vectoriser, chercher, mesurer. À faire cette semaine : écrivez 50 vraies questions et mesurez la réussite. Ensuite, voyons les tokens et la facture. Abonnez-vous.",
+     "say": "À faire dès maintenant : écrivez cinquante vraies questions et mesurez votre taux de réussite avant d'écrire plus de code.",
      "value": "50 questions",
-     "label": "À faire : mesurer la recherche avant de coder plus",
+     "label": "À faire : mesurer le taux de réussite avant de coder plus",
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
-      "En résumé",
-      "À faire"
+      "À faire dès maintenant",
+      "cinquante vraies questions",
+      "taux de réussite"
      ],
      "viz": {
       "kind": "cells",
       "count": 50,
       "label": "Une case = une vraie question"
      }
+    },
+    {
+     "id": "s29b",
+     "v": "quote",
+     "say": "Prochain épisode : comment les tokens se transforment en argent sur votre facture IA. Abonnez-vous pour ne pas le rater.",
+     "tag": "ÉPISODE SUIVANT",
+     "text": "Ensuite : les tokens et la facture IA",
+     "beats": [
+      "tokens",
+      "Abonnez-vous"
+     ]
+    },
+    {
+     "id": "s29c",
+     "v": "stat",
+     "say": "Deux mille pages, mais l'IA lit environ vingt extraits : mesurez donc votre recherche avant de lui faire confiance.",
+     "value": "2000 → 20",
+     "label": "Bilan : pages du manuel → extraits vraiment lus",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Deux mille pages",
+      "vingt extraits",
+      "mesurez donc votre recherche"
+     ]
     }
    ]
   }
