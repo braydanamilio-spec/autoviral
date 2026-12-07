@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T04:43:24Z",
+ "updated": "2026-12-07T04:43:28Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1266,13 +1266,13 @@
    "lang": "ja",
    "kind": "long",
    "title": "トークンから料金まで：言語で差が出る理由とAIの請求を減らす方法",
-   "stage": "draft_silent",
-   "script_sha": "4e92f4481d3b5427",
+   "stage": "final_review",
+   "script_sha": "674f6ec821cbaafe",
    "pipe": {
     "voiced": [
      "2026-12-07T03:31:45Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 47742984012,
     "since": "2026-12-07T03:31:45Z",
@@ -1288,12 +1288,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 99.2
+     "draft": 99.2,
+     "post": 94.5
     },
     "fails": 0,
-    "updated": "2026-12-07T03:30:39Z"
+    "updated": "2026-12-07T04:43:28Z",
+    "stored": true
    },
-   "updated": "2026-12-07T03:31:45Z",
+   "updated": "2026-12-07T04:43:28Z",
    "qc": {
     "draft": {
      "total": 67.9,
@@ -1301,8 +1303,32 @@
      "pacing": 8.0,
      "run_id": "47741552171",
      "updated": "2026-12-07T03:30:09Z"
+    },
+    "post": {
+     "score": 94.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.987,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 0.979,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.895,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "674f6ec821cbaafe",
+   "voiced_at": "2026-12-07T04:43:28Z",
+   "run_id": "47742984012",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47742984012",
+   "artifact": "long-tokens-ja"
   },
   {
    "id": "context-windows.de",
