@@ -12,7 +12,7 @@ anchors: что такое API|API простыми словами|API-ключ 
 sources: MDN: API (glossary)|https://developer.mozilla.org/en-US/docs/Glossary/API;;MDN: Overview of HTTP|https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview;;MDN: HTTP status codes|https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status;;Claude API overview|https://platform.claude.com/docs/en/api/overview;;Claude Help Center: why the API is billed separately|https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console
 related: api-key-safety, tokens, n8n-pricing-api-community, function-calling, automation
 level: Начинающий
-value: Объясняет API через выбор, который стоит перед пользователем ИИ-инструментов (чат-приложение или API, ключи, оплата), с офлайн-демонстрацией запроса и ответа, охватывающей девять случаев ошибок.
+value: Объясняет API через выбор, который стоит перед пользователем ИИ-инструментов (чат или API, ключи, оплата), и показывает офлайн-демо запроса и ответа с девятью вариантами ошибок.
 format: explainer-deep
 opening: question
 date: 2027-02-22
@@ -44,7 +44,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 | Что вас идентифицирует | Логин | Ключ или токен доступа |
 | Подходит для | Размышлений, черновиков, разовых вопросов | Повторения одной и той же работы, связи между системами |
 
-Не думайте, что подписка на чат покрывает использование API. Для Claude [справочная статья Anthropic](https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console) говорит, что платные тарифы и Console — отдельные продукты, а API оплачивается отдельно; там же сказано, что некоторые тарифы включают ежемесячные кредиты на API. Другие поставщики устанавливают свои условия, поэтому прочитайте страницу с ценами, прежде чем что-то подключать.
+Не рассчитывайте, что подписка на чат покрывает работу через API. Для Claude [справочная статья Anthropic](https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console) говорит, что платные тарифы и Console — отдельные продукты, а API оплачивается отдельно; там же сказано, что некоторые тарифы включают ежемесячные кредиты на API. Другие поставщики устанавливают свои условия, поэтому прочитайте страницу с ценами, прежде чем что-то подключать.
 
 ## Что внутри запроса
 
@@ -61,7 +61,7 @@ JSON — это просто текст с именованными полями
 
 ## Что приходит в ответ
 
-Ответ содержит **код состояния**, заголовки и обычно тело. Сначала читайте код. Значения приведены по [справочнику кодов состояния MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status):
+Ответ содержит **код состояния**, заголовки и обычно тело. Сначала читайте код. Значения даны по [справочнику кодов состояния MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status):
 
 | Код | Значение | Что сделать сначала |
 | --- | --- | --- |
@@ -165,11 +165,11 @@ API ИИ обычно тарифицируются по объёму обраб�
 
 ## Где API встречаются без написания кода
 
-Инструменты автоматизации соединяют приложения через их API и прячут запрос за формой. Когда такой инструмент просит ключ, он будет вызывать сервис от имени вашего аккаунта. Руководство по ИИ-автоматизации для начинающих показывает, как складываются шаги.
+Инструменты автоматизации соединяют приложения через их API и прячут запрос за формой. Когда такой инструмент просит ключ, он будет вызывать сервис от имени вашего аккаунта. В [руководстве по ИИ-автоматизации для начинающих](@guide:automation) показано, как складываются шаги.
 
 Модели ИИ также могут попросить вашу программу выполнить функцию, которая, в свою очередь, может вызвать API. Это [function calling](@guide:function-calling). А [MCP](@guide:mcp) — это общий протокол для подключения ИИ-приложений к инструментам и данным, чтобы не изобретать каждое подключение с нуля.
 
-Есть и обратное направление. С API спрашивает ваша программа. С вебхуком другой сервис сам обращается к вам, когда что-то происходит.
+Есть и обратное направление. С API спрашивает ваша программа. С [вебхуком](@guide:webhook) другой сервис сам обращается к вам, когда что-то происходит.
 
 ## Когда API не нужен
 

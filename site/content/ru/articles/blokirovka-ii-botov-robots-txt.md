@@ -11,7 +11,7 @@ glance: Обучение=GPTBot, ClaudeBot|Поиск=OAI-SearchBot, Claude-Sear
 anchors: блокировать ИИ-краулеры|robots.txt для ИИ-ботов|заблокировать GPTBot|что такое llms.txt
 sources: OpenAI: Overview of crawlers|https://developers.openai.com/api/docs/bots;;Anthropic: web crawling and how to block it|https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler;;Google: common crawlers|https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers;;Perplexity: crawlers|https://docs.perplexity.ai/guides/bots;;RFC 9309: Robots Exclusion Protocol|https://www.rfc-editor.org/rfc/rfc9309;;Python: urllib.robotparser|https://docs.python.org/3/library/urllib.robotparser.html;;Google: AI features and your website|https://developers.google.com/search/docs/appearance/ai-features;;The llms.txt proposal|https://llmstxt.org/
 related: safety, mcp, tokens
-level: Начальный
+level: Начинающий
 value: Файл robots.txt, разделяющий обучающих и поисковых ботов, исполняемый матчер по RFC 9309 и измеренный результат: Python 3.9.6 и 3.15.2 читают один файл по-разному.
 format: mini-project
 opening: question
@@ -42,7 +42,7 @@ Sitemap: https://example.com/sitemap.xml
 
 ## Что делает каждый бот
 
-Таблица сводит документацию самих компаний, прочитанную 5 декабря 2026 года. Имена и правила меняются, поэтому перед правкой рабочего файла откройте источник.
+Таблица сводит документацию самих компаний, прочитанную 2026-12-05. Имена и правила меняются, поэтому перед правкой рабочего файла откройте источник.
 
 | Имя в robots.txt | Компания | Заявленное назначение | Примечание |
 | --- | --- | --- | --- |
@@ -151,11 +151,11 @@ for bot in ["GPTBot", "OAI-SearchBot", "Claude-SearchBot", "ClaudeBot", "Perplex
 
 ## Для тех, кто хочет глубже
 
-После выкладки откройте `https://example.com/robots.txt` (со своим доменом) и убедитесь, что сервер отдаёт нужный текст. По RFC 9309 краулерам не следует использовать кэшированную копию дольше 24 часов, если только файл не стал недоступен, а OpenAI отмечает, что изменения для поиска вступают в силу примерно за 24 часа.
+После выкладки откройте `https://example.com/robots.txt` (со своим доменом) и убедитесь, что сервер отдаёт нужный текст. По RFC 9309 краулерам не следует использовать кешированную копию дольше 24 часов, если только файл не стал недоступен, а OpenAI отмечает, что изменения для поиска вступают в силу примерно за 24 часа.
 
 Затем читайте логи сервера. Строку user-agent можно подделать, поэтому при фильтрации на фаерволе сверяйтесь со списками IP, которые публикует компания (OpenAI и Perplexity это делают). Anthropic отмечает, что блокировка по IP может ненадёжно сохранять ваш отказ.
 
-Читайте также: [безопасное использование ИИ](@guide:safety), [что такое токены](@guide:tokens), [что такое MCP](@guide:mcp), настройки приватности ИИ и [галлюцинации ИИ](@guide:hallucination).
+Читайте также: [безопасное использование ИИ](@guide:safety), [что такое токены](@guide:tokens), [что такое MCP](@guide:mcp), [настройки приватности ИИ](@guide:ai-privacy-checklist) и [галлюцинации ИИ](@guide:hallucination).
 
 → [Нужен ли вам ИИ-агент: дерево решений](@guide:agents)
 
