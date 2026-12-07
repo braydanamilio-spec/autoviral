@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T09:34:51Z",
+ "updated": "2026-12-07T09:35:03Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2210,6 +2210,33 @@
     "alert": false
    },
    "updated": "2026-12-07T09:34:51Z"
+  },
+  {
+   "id": "agents.id",
+   "slug": "agents",
+   "lang": "id",
+   "kind": "long",
+   "title": "Cara kerja AI agent sebenarnya (dan kenapa 10 langkah sering gagal)",
+   "stage": "draft_silent",
+   "script_sha": "28c6a0699853bdd0",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 47791419653,
+    "since": "2026-12-07T09:35:03Z",
+    "sig": "c230ee8eedebb1a2",
+    "sig_parts": {
+     "script": "28c6a0699853bdd0",
+     "render": "3894b669985ebfcc",
+     "qc": "40aa2453bc81a186",
+     "visual": "2d88cc95e8ea283a"
+    },
+    "script_sha": "28c6a0699853bdd0",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-07T09:35:03Z"
   }
  ]
 }
