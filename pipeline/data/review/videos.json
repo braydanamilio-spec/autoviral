@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T09:28:15Z",
+ "updated": "2026-12-07T09:28:27Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2102,7 +2102,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-07T08:57:32Z"
+   "updated": "2026-12-07T08:57:32Z",
+   "qc": {
+    "draft": {
+     "total": 59.3,
+     "visual": 18.96,
+     "pacing": 8.0,
+     "run_id": "47785161926",
+     "updated": "2026-12-07T09:28:27Z"
+    }
+   }
   },
   {
    "id": "agents.pt-BR",
