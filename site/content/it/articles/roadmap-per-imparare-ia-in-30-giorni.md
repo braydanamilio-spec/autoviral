@@ -29,7 +29,7 @@ Questo mini-progetto costruisce esattamente questo, in 45-60 minuti. Alla fine a
 
 Ti servono un'app per le note o un file di testo, un calendario e un account gratuito di un assistente. La roadmap finita è una nota con quattro parti: un budget di tempo, una tabella di quattro settimane, un diario da compilare ogni giorno e una direzione scelta per dopo il giorno 30.
 
-Fa per te se hai usato qualche volta un assistente in chat e vuoi usarlo meglio, se vuoi il vocabolario senza una laurea in informatica e se preferisci piccoli progetti pratici a lunghe lezioni. Se vuoi costruire modelli di machine learning da zero, ti serve un percorso più profondo in matematica e programmazione, e il [Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course) di Google è un punto di partenza stimato da cui cominciare più avanti. Questa roadmap serve per **usare** bene l'IA.
+Fa per te se hai usato qualche volta un assistente in chat e vuoi usarlo meglio, se vuoi il vocabolario senza una laurea in informatica e se preferisci piccoli progetti pratici a lunghe lezioni. Se vuoi costruire modelli di machine learning da zero, ti serve un percorso più profondo in matematica e programmazione, e il [Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course) di Google è un ottimo punto da cui partire più avanti. Questa roadmap serve per **usare** bene l'IA.
 
 ## La costruzione: sei tappe
 
@@ -58,7 +58,7 @@ Copia questa tabella nella nota della roadmap, apri ogni guida una volta per con
 
 | Settimana | Tema e passi quotidiani | Progetto della settimana |
 | --- | --- | --- |
-| 1 (giorni 1-7) | Fondamenta. Scorri il [glossario IA](@guide:ai-glossary) e segna dieci termini sconosciuti; leggi [cosa sono i token](@guide:tokens) e stima i token di un'email; leggi [come funziona un LLM](@guide:llm-explained); leggi della [finestra di contesto](@guide:context) e provala in una chat lunga; leggi la [guida alle allucinazioni](@guide:hallucination) e controlla tre fonti che un assistente ti fornisce; spiega un chatbot in un paragrafo; ripassa | Un foglio riassuntivo di una pagina con i tuoi dieci termini |
+| 1 (giorni 1-7) | Fondamenta. Scorri il [glossario IA](@guide:ai-glossary) e segna dieci termini sconosciuti; leggi [cosa sono i token](@guide:tokens) e stima i token di un'email; leggi [come funziona un LLM](@guide:llm-explained); leggi della [finestra di contesto](@guide:context) e provala in una chat lunga; leggi la [guida alle allucinazioni](@guide:hallucination) e controlla tre fonti che un assistente ti fornisce; spiega un chatbot in un paragrafo; ripassa | Un cheat sheet di una pagina con i tuoi dieci termini |
 | 2 (giorni 8-14) | Prompting. Leggi la [guida al prompt engineering](@guide:prompt-engineering-guide) e annota obiettivo, contesto, vincoli, formato; riscrivi un prompt vago con tutti e quattro; fai una domanda in tre modi; prova la [guida al prompting per principianti](@guide:prompts); costruisci uno scheletro dai [modelli di prompt per il lavoro](@guide:prompt-templates-for-work); chiedi all'assistente di mettere in discussione il tuo piano; tieni i tuoi cinque migliori | Cinque prompt riutilizzabili per compiti che svolgi davvero (la [guida al prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering) di OpenAI aiuta quando uno rende poco) |
 | 3 (giorni 15-21) | Strumenti e fiducia. Leggi dei migliori strumenti IA gratuiti e scegline due; svolgi lo stesso compito in entrambi (la nostra [guida alla scelta del modello](@guide:choosing-an-ai-model) offre un metodo); rivedi le impostazioni di privacy con la [checklist di riservatezza per l'IA](@guide:ai-privacy-checklist); leggi [usare l'IA in sicurezza](@guide:safety) e scrivi la tua lista «mai incollare»; combina gli strumenti in un compito; leggi degli [agenti IA](@guide:agents); riordina le note | Un foglio «strumenti e fiducia» di una pagina: strumenti, punti di forza, impostazioni controllate, dati che non incollerai mai |
 | 4 (giorni 22-28) | Flusso di lavoro. Scegli un compito settimanale, per esempio trasformare gli appunti di una riunione in azioni da fare; mappa input, prompt, controllo, output e dove interviene una persona; eseguilo a mano; correggi il passo più debole; scrivi una procedura; se vuoi, guarda come n8n per principianti potrebbe automatizzare un passo; cronometralo rispetto al vecchio metodo | Un flusso di lavoro documentato |
@@ -105,15 +105,13 @@ Nei giorni 29 e 30 guarderai indietro e ti chiederai: quali idee ora so spiegare
 
 L'ordine è voluto: prima il vocabolario, così token, finestre di contesto e allucinazioni spiegano la maggior parte delle sorprese successive; poi il prompting, la competenza con la leva più alta perché migliora ogni altro passo; poi strumenti e privacy; infine un flusso di lavoro che documenti. Il [Machine Learning Glossary](https://developers.google.com/machine-learning/glossary) di Google è un buon riferimento quando un termine di una guida ti è sconosciuto.
 
-### Quando questo NON vale
-
-Se stai cambiando carriera verso l'ingegneria del machine learning, 30 giorni di uso degli strumenti sono solo il primo passo e ti serviranno matematica e programmazione. Se il tuo datore di lavoro limita gli strumenti di IA, segui la sua policy ed esercitati solo su materiale pubblico. Se sai già scrivere buoni prompt, salta la settimana 2 e dedica il tempo alla settimana 4.
+**Quando questo non vale:** Se stai cambiando carriera verso l'ingegneria del machine learning, 30 giorni di uso degli strumenti sono solo il primo passo e ti serviranno matematica e programmazione. Se il tuo datore di lavoro limita gli strumenti di IA, segui la sua policy ed esercitati solo su materiale pubblico. Se sai già scrivere buoni prompt, salta la settimana 2 e dedica il tempo alla settimana 4.
 
 ## Inizia oggi la tua prima settimana
 
 Apri la [risorsa gratuita sul flusso di lavoro](@res:free-workflow), copia il modello in un'app per le note accanto al diario e programma per domani la tua prima sessione di venti minuti.
 
-## In sintesi
+## Punti chiave
 
 - Un piano breve e strutturato batte un flusso infinito di contenuti.
 - Prima le fondamenta, poi il prompting, poi strumenti e fiducia, poi un flusso di lavoro documentato.

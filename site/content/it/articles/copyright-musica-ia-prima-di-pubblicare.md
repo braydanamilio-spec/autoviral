@@ -42,9 +42,9 @@ Il resto spiega ogni riga.
 
 I termini di un generatore sono un contratto. Due servizi mostrano quanto diversamente possano essere scritti.
 
-I [termini di Suno](https://suno.com/terms) legano i diritti al piano. Gli utenti del livello gratuito accettano di usare i risultati solo per scopi personali e non commerciali. Per gli abbonati paganti, Suno cede gli eventuali diritti che possiede sul risultato, e l'uso commerciale è limitato ai risultati ottenuti tramite un download consentito. I remix fatti con le sue funzioni di remix sono limitati all'uso personale e non commerciale, anche per gli abbonati. Gli stessi termini dichiarano che Suno non garantisce che esisterà un copyright sul risultato, né che usarlo non violerà diritti di altri.
+I [termini di Suno](https://suno.com/terms) legano i diritti al piano. Chi usa il piano gratuito accetta di usare i risultati solo per scopi personali e non commerciali. Per gli abbonati paganti, Suno cede gli eventuali diritti che possiede sul risultato, e l'uso commerciale è limitato ai risultati ottenuti tramite un download consentito. I remix fatti con le sue funzioni di remix sono limitati all'uso personale e non commerciale, anche per gli abbonati. Gli stessi termini dichiarano che Suno non garantisce che esisterà un copyright sul risultato, né che usarlo non violerà diritti di altri.
 
-I [termini musicali di ElevenLabs](https://elevenlabs.io/music-terms) dicono che, tra te e l'azienda, conservi i diritti che hai sul tuo input e sul risultato. Cosa puoi fare con il risultato è comunque stabilito da una tabella del tuo piano, che elenca esclusioni e indica dove è consentita l'uscita sui servizi di streaming. I termini ti rendono inoltre responsabile di verificare il risultato prima di pubblicarlo.
+I [termini musicali di ElevenLabs](https://elevenlabs.io/music-terms) dicono che, tra te e l'azienda, conservi i diritti che hai sul tuo input e sul risultato. Che cosa puoi farne è comunque stabilito da una tabella del tuo piano, che elenca esclusioni e indica dove è consentita l'uscita sui servizi di streaming. I termini ti rendono inoltre responsabile di verificare il risultato prima di pubblicarlo.
 
 Sono due esempi, non una classifica. Qualunque strumento tu usi, trova le risposte a queste domande:
 
@@ -110,7 +110,7 @@ Dove è pubblicato e quale dichiarazione sull'IA:
 Rivendicazioni o lamentele ricevute:
 ```
 
-La scheda da sola non prova nulla, ma senza potresti non riuscire a rispondere mesi dopo a un distributore, a un cliente o a una rivendicazione. Salva i termini com'erano quel giorno, perché la pagina può cambiare.
+La scheda da sola non prova nulla, ma senza di essa potresti non riuscire a rispondere mesi dopo a un distributore, a un cliente o a una rivendicazione. Salva i termini com'erano quel giorno, perché la pagina può cambiare.
 
 ## Ascolta prima di pubblicare
 
@@ -134,7 +134,7 @@ Dipende dai termini del tuo piano per quello strumento e dalle regole di monetiz
 
 ### La canzone è mia se ho scritto il prompt?
 
-Uno strumento può cederti i diritti che ha. Se esista un copyright è una questione legale separata, e il Copyright Office statunitense dice che i soli prompt non bastano. Il Decreto 134 del Vietnam ha condizioni proprie, descritte sopra.
+Uno strumento può cederti i diritti che ha. Se esista un copyright è invece una questione legale separata, e il Copyright Office statunitense dice che i soli prompt non bastano. Il Decreto 134 del Vietnam ha condizioni proprie, descritte sopra.
 
 ### Devo dire che è fatta con l'IA?
 

@@ -2,7 +2,7 @@
 id: ai-on-phone
 title: App di IA sul telefono: controllo di sicurezza prima e dopo
 seo_title: App di IA sul telefono: controllo di sicurezza pratico
-description: Usa le app di IA sul telefono in sicurezza: controlla l'editore, limita fotocamera, microfono e contatti, attento a ciò che condividi e disdici bene.
+description: Usa le app di IA sul telefono in sicurezza: controlla l'editore, limita fotocamera, microfono e contatti, fai attenzione a ciò che condividi e disdici bene.
 order: 238
 category: basics
 tags: sicurezza IA|privacy IA|permessi delle app
@@ -67,7 +67,7 @@ La guida di Apple sull'[accesso alle informazioni](https://support.apple.com/gui
 
 Un assistente che può agire per te può aver bisogno di un accesso più ampio di una semplice app di chat. Il [centro privacy delle app Gemini](https://support.google.com/gemini/answer/13594961) segnala che su Android Gemini funziona attraverso l'app Google e usa i permessi di quella app. Quindi cambiare l'accesso lì significa guardare anche l'app Google. Leggi la pagina equivalente per l'assistente che usi.
 
-## Attento a cosa consegni
+## Attenzione a cosa consegni
 
 I permessi controllano ciò che un'app può raggiungere da sola. Non fanno nulla per ciò che le dai di proposito.
 
@@ -102,11 +102,11 @@ Poi decidi dei tuoi dati. Cancella le chat che non vuoi conservare. Se non torne
 
 **Tratta le risposte come bozze.** Su uno schermo piccolo le risposte lunghe si scorrono facilmente e si controllano male. Verifica nomi, date, importi e affermazioni mediche o legali alla fonte originale. Le [allucinazioni dell'IA](@guide:hallucination) mostrano i modi comuni in cui le risposte sbagliano.
 
-**Attento ai contenuti incollati.** Pagine web e messaggi possono contenere istruzioni rivolte all'assistente. Conta soprattutto quando può inviare o comprare cose per te. Leggi la [prompt injection](@guide:prompt-injection) prima di attivare quelle funzioni e mantieni un passaggio di conferma.
+**Attenzione ai contenuti incollati.** Pagine web e messaggi possono contenere istruzioni rivolte all'assistente. Conta soprattutto quando può inviare o comprare cose per te. Leggi la [prompt injection](@guide:prompt-injection) prima di attivare quelle funzioni e mantieni un passaggio di conferma.
 
 **La voce è un rischio anche nell'altra direzione.** I truffatori possono imitare persone che conosci. Concorda una verifica in famiglia, come descritto nelle [truffe con voce IA](@guide:voice-clone-scams).
 
-**Quando questo consiglio non basta.** Un telefono di lavoro può avere regole e software di gestione del datore di lavoro. Il telefono di un bambino richiede le condizioni di età dell'app e il controllo parentale. Segui prima quelli.
+**Quando questo non vale:** Un telefono di lavoro può avere regole e software di gestione del datore di lavoro. Il telefono di un bambino richiede le condizioni di età dell'app e il controllo parentale. Segui prima quelli.
 
 ## Domande frequenti
 

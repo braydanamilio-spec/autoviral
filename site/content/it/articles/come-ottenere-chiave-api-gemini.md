@@ -34,7 +34,7 @@ Una chiave permette a un programma di chiamare un modello. Ti serve per eseguire
 | --- | --- | --- |
 | Dove si creano le chiavi | Google AI Studio | Claude Console |
 | Variabile letta dagli strumenti | `GEMINI_API_KEY` o `GOOGLE_API_KEY` | `ANTHROPIC_API_KEY` |
-| Fatturazione | Esiste un livello gratuito; il livello a pagamento richiede la fatturazione | Separata dai piani chat di Claude |
+| Fatturazione | Esiste un piano gratuito; il piano a pagamento richiede la fatturazione | Separata dai piani chat di Claude |
 | Limitare una chiave | Restringerla all'API Gemini e per origine | Scadenza e ambito del workspace |
 
 ## Controlla questo prima di fare clic
@@ -54,7 +54,7 @@ Una chiave permette a un programma di chiamare un modello. Ti serve per eseguire
 
 La guida di Google dice che le nuove chiavi create in AI Studio sono "auth keys", legate a un account di servizio e limitate all'API Gemini per impostazione predefinita. Dice anche che le chiavi senza restrizioni del vecchio tipo vengono rifiutate. Se riutilizzi una vecchia chiave e le chiamate falliscono, guarda qui prima di tutto. Per una chiave senza restrizioni, la guida mostra come limitarla alla sola API Gemini. Puoi inoltre limitare quali indirizzi IP o applicazioni possono usare una chiave, dalla pagina delle credenziali di Google Cloud.
 
-Sui costi, la [pagina di fatturazione](https://aistudio.google.com/docs/billing) dice che i nuovi account partono da un livello gratuito con determinati modelli e limiti. Passare al livello a pagamento significa collegare un account di fatturazione, e al momento della verifica la pagina indicava un prepagamento minimo di 5 dollari statunitensi o equivalente. Descrive anche i limiti di spesa e dice che gli addebiti possono superare il limite di un progetto perché i dati di fatturazione arrivano in ritardo. Un limite è un freno con un ritardo, non un muro.
+Sui costi, la [pagina di fatturazione](https://aistudio.google.com/docs/billing) dice che i nuovi account partono da un piano gratuito con determinati modelli e limiti. Passare al piano a pagamento significa collegare un account di fatturazione, e al momento della verifica la pagina indicava un prepagamento minimo di 5 dollari statunitensi o equivalente. Descrive anche i limiti di spesa e dice che gli addebiti possono superare il limite di un progetto perché i dati di fatturazione arrivano in ritardo. Un limite è un freno con un ritardo, non un muro.
 
 ## Ottenere una chiave API Claude
 
@@ -66,7 +66,7 @@ Sui costi, la [pagina di fatturazione](https://aistudio.google.com/docs/billing)
 
 La scadenza non si può cambiare dopo la creazione, secondo il [riferimento sulle chiavi](https://platform.claude.com/docs/en/manage-claude/api-keys). Per un esperimento del fine settimana, scegline una breve. Per qualcosa che gira senza supervisione, decidi chi la ruoterà prima di scegliere nessuna scadenza. Lo stesso riferimento consiglia una chiave personale per uno strumento che esegui solo tu e una chiave di account di servizio per lavori condivisi o non presidiati.
 
-Se il pulsante Create key manca o è disattivato, il tuo ruolo potrebbe non consentirlo, oppure un amministratore dell'organizzazione ha disattivato la creazione di chiavi. Chiedi a lui. Non prendere in prestito la chiave di un collega.
+Se il pulsante Create key manca o è disattivato, il tuo ruolo potrebbe non consentirlo, oppure un amministratore dell'organizzazione ha disattivato la creazione di chiavi. Chiedi all'amministratore. Non prendere in prestito la chiave di un collega.
 
 Potresti anche non aver bisogno di una chiave di lunga durata. La [pagina di Anthropic sull'autenticazione](https://platform.claude.com/docs/en/manage-claude/authentication) dice che sul tuo computer puoi accedere con il suo strumento da riga di comando invece di creare una chiave. Nota che una `ANTHROPIC_API_KEY` impostata ha la precedenza su quell'accesso.
 
@@ -121,7 +121,7 @@ Per risposte ripetute di "troppe richieste", vedi [limiti 429 e backoff](@guide:
 
 ### Una chiave API Gemini è gratuita?
 
-Google descrive un livello gratuito con modelli e limiti di frequenza ridotti. Limiti e idoneità possono cambiare, quindi leggi la pagina di fatturazione del tuo account prima di farci affidamento.
+Google descrive un piano gratuito con modelli e limiti di frequenza ridotti. Limiti e idoneità possono cambiare, quindi leggi la pagina di fatturazione del tuo account prima di farci affidamento.
 
 ### Un abbonamento chat Claude a pagamento include una chiave API?
 

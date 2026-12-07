@@ -111,7 +111,7 @@ Non passare il testo per un rilevatore dopo l'altro riscrivendo finché il punte
 
 **Paternità mista.** Molti testi sono in parte umani e in parte dello strumento: un suggerimento grammaticale qui, una frase tradotta là. "È stato scritto dall'IA?" può non avere un sì o un no. Una regola chiara sugli aiuti permessi funziona meglio di un verdetto sullo stile.
 
-**Progettazione delle verifiche.** Bozze a tappe, brevi domande orali e quesiti legati al lavoro in classe danno prove dirette dell'apprendimento. Gli studenti possono esserne informati in anticipo.
+**Come progettare le verifiche.** Bozze a tappe, brevi domande orali e quesiti legati al lavoro in classe danno prove dirette dell'apprendimento. Gli studenti possono esserne informati in anticipo.
 
 **I chatbot come giudici.** Chiedere a ChatGPT se ha scritto un passaggio non è un test. OpenAI dice che tali risposte non hanno una base affidabile e possono essere inventate.
 

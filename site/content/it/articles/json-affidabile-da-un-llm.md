@@ -31,8 +31,8 @@ Un prompt è una richiesta, non un vincolo. La risposta può sembrare a posto in
 | Sintomo | Causa probabile | Rimedio |
 | --- | --- | --- |
 | Testo prima del JSON | Il modello sta facendo conversazione | Output strutturato; altrimenti rifiuta e riprova |
-| JSON racchiuso in un blocco di codice | Abitudine di formattazione da chat | Togli un solo recinto esterno, nient'altro |
-| Si interrompe a metà | Limite dei token in output | Controlla il motivo di stop, alza il limite |
+| JSON racchiuso in un blocco di codice | Abitudine di formattazione da chat | Togli solo i delimitatori esterni del blocco di codice |
+| Si interrompe a metà | Limite dei token di output | Controlla il motivo di stop, alza il limite |
 | Un numero arriva come stringa | Tipo mai specificato | Metti i tipi nello schema e controllali |
 | Categoria inventata | Campo aperto | Usa `enum` |
 | Forma valida, valore sbagliato | Il modello ha tirato a indovinare | Controlli di business, revisione umana |
@@ -69,11 +69,11 @@ Se il modello deve chiamare una tua funzione invece di risponderti, usa le chiam
 - Tieni l'annidamento poco profondo. La pagina di Gemini avverte che schemi molto grandi o annidati in profondità possono essere rifiutati.
 - Aggiungi testo in `description` dove un campo è ambiguo.
 
-Metti le regole del compito nel system prompt e la forma nello schema. Non mantenere due descrizioni diverse degli stessi campi.
+Metti le regole del compito nel prompt di sistema e la forma nello schema. Non mantenere due descrizioni diverse degli stessi campi.
 
 ## Validare e riprovare (eseguibile)
 
-Questo script richiede solo Python 3.9 o successivo. Non usa rete né chiavi. Un modello finto restituisce tre risposte fisse: una con chiacchiere, una con un tipo sbagliato, una racchiusa nel recinto ma corretta.
+Questo script richiede solo Python 3.9 o successivo. Non usa rete né chiavi. Un modello finto restituisce tre risposte fisse: una con chiacchiere, una con un tipo sbagliato, una racchiusa in un blocco di codice ma corretta.
 
 ```python
 import json
@@ -185,9 +185,7 @@ Con una risposta tagliata, un nuovo tentativo con lo stesso limite probabilmente
 
 **Input non attendibile.** Un JSON valido estratto da un'email può comunque portare i valori di un attaccante. Leggi la [difesa dalla prompt injection](@guide:prompt-injection) prima di agire automaticamente su di esso.
 
-## Quando questi consigli non si applicano
-
-Se la risposta la legge una persona, il testo semplice è di solito migliore. Se l'output è prosa lunga, infilarla tutta in un'unica stringa JSON aggiunge rischi di escaping e poco valore. E se una regola o un'espressione regolare può estrarre il campo esattamente, forse non ti serve affatto un modello.
+**Quando questo non vale:** se la risposta la legge una persona, il testo semplice è di solito migliore. Se l'output è prosa lunga, infilarla tutta in un'unica stringa JSON aggiunge rischi di escaping e poco valore. E se una regola o un'espressione regolare può estrarre il campo esattamente, forse non ti serve affatto un modello.
 
 ## Approfondimento
 
@@ -211,7 +209,7 @@ Puoi chiederlo con un elenco di campi e un esempio. Tratta il risultato come non
 
 ### Il mio codice dovrebbe riparare automaticamente il JSON rotto?
 
-Con cautela. Togliere un recinto di codice esterno è a basso rischio. Indovinare le parentesi mancanti può trasformare una risposta troncata in dati sbagliati che sembrano completi. Meglio riprovare.
+Con cautela. Togliere i delimitatori esterni del blocco di codice è a basso rischio. Indovinare le parentesi mancanti può trasformare una risposta troncata in dati sbagliati che sembrano completi. Meglio riprovare.
 
 ### Quanti nuovi tentativi devo consentire?
 

@@ -14,7 +14,7 @@ anchors: flusso di scrittura con IA|scrivere per il blog con l'IA|flusso di lavo
 sources: Linee guida di Google sui contenuti generati dall'IA|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content;;Panoramica sul prompt engineering (Anthropic)|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Guida al prompt engineering (OpenAI)|https://developers.openai.com/api/docs/guides/prompt-engineering
 related: prompts, hallucination, free-workflow, safety
 level: Intermedio
-value: A role-split table plus a copy-paste claim-extraction prompt and a claim register template, with a decision rule for when to skip the AI draft entirely.
+value: Una tabella con la divisione dei ruoli, un prompt da copiare per estrarre le affermazioni e un modello di registro delle affermazioni, con una regola per decidere quando saltare del tutto la bozza dell'IA.
 verified: 2026-12-02
 format: mistakes
 opening: mistake
@@ -34,7 +34,7 @@ Un modello linguistico è bravo con struttura, formulazione e velocità. È più
 
 **Perché:** il modello riempie ogni vuoto con la scelta più media. Senza lettore, obiettivo e confini, esce un articolo medio.
 
-**Come si corregge:** dedica cinque minuti a una scheda e incollala in ogni richiesta. Deve rispondere a cinque domande: chi è il lettore e che cosa sa già, che cosa deve saper fare alla fine, qual è la ricerca principale a cui risponde, che cosa sai o hai fatto tu che altri non hanno, che cosa resta fuori. Per imparare a mettere contesto in una richiesta ti serve una base di [prompt efficaci](@guide:prompts); anche la [documentazione di OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) insiste sulla chiarezza delle istruzioni.
+**Rimedio:** dedica cinque minuti a una scheda e incollala in ogni richiesta. Deve rispondere a cinque domande: chi è il lettore e che cosa sa già, che cosa deve saper fare alla fine, qual è la ricerca principale a cui risponde, che cosa sai o hai fatto tu che altri non hanno, che cosa resta fuori. La [guida al prompt engineering](@guide:prompt-engineering-guide) mostra come racchiudere il contesto in una richiesta, e la [documentazione di OpenAI sul prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering) dice la stessa cosa sulla chiarezza delle istruzioni.
 
 ### Errore 2: lasciare che sia il modello a fornire i fatti
 
@@ -42,13 +42,13 @@ Un modello linguistico è bravo con struttura, formulazione e velocità. È più
 
 **Perché:** il modello genera testo plausibile, non testo recuperato da un archivio. Un numero che suona giusto gli costa quanto uno giusto.
 
-**Come si corregge:** raccogli prima da tre a cinque fonti affidabili (documentazione ufficiale, enti pubblici, ricerche, appunti tuoi). Incolla brevi estratti e chiedi di usare solo quel materiale per le affermazioni di fatto. Questo solo passaggio fa più per l'accuratezza di qualsiasi cosa tu faccia dopo.
+**Rimedio:** raccogli prima da tre a cinque fonti affidabili (documentazione ufficiale, enti pubblici, ricerche, appunti tuoi). Incolla brevi estratti e chiedi di usare solo quel materiale per le affermazioni di fatto. Questo solo passaggio fa più per l'accuratezza di qualsiasi cosa tu faccia dopo.
 
 ### Errore 3: accettare la prima scaletta
 
 **Che cosa succede:** compaiono sezioni che si ripetono e il punto migliore finisce sepolto sotto il quinto titolo.
 
-**Come si corregge:** chiedi una scaletta con una riga di scopo per ogni titolo, poi modificala tu. Elimina i doppioni, aggiungi la sezione che sai essere utile ai lettori e porta in alto il punto più forte.
+**Rimedio:** chiedi una scaletta con una riga di scopo per ogni titolo, poi modificala tu. Elimina i doppioni, aggiungi la sezione che sai essere utile ai lettori e porta in alto il punto più forte.
 
 ## Errori durante la bozza
 
@@ -58,7 +58,7 @@ Un modello linguistico è bravo con struttura, formulazione e velocità. È più
 
 **Perché:** un output lungo dà meno controllo e, in una conversazione molto lunga, i dettagli iniziali possono sfuggire: lo spiega la guida sulla [finestra di contesto](@guide:context).
 
-**Come si corregge:** scrivi una sezione per richiesta, passando scheda, scaletta e solo gli estratti di fonte che servono a quella sezione. Una forma riutilizzabile:
+**Rimedio:** scrivi una sezione per richiesta, passando scheda, scaletta e solo gli estratti di fonte che servono a quella sezione. Una forma riutilizzabile:
 
 ```
 Usando solo gli estratti qui sotto, scrivi la sezione "[titolo]" per [lettore].
@@ -74,7 +74,7 @@ Il segnaposto `[DA VERIFICARE]` trasforma i vuoti del modello in un elenco di co
 
 **Che cosa succede:** la terza sezione è chiacchierona, la quarta sembra un manuale.
 
-**Come si corregge:** metti nella scheda una breve nota di voce (due o tre tratti e un paragrafo tuo come esempio) e rileggi l'articolo assemblato ad alta voce, in una sola seduta.
+**Rimedio:** metti nella scheda una breve nota di voce (due o tre tratti e un paragrafo tuo come esempio) e rileggi l'articolo assemblato ad alta voce, in una sola seduta.
 
 ## Errori nella verifica
 
@@ -84,19 +84,19 @@ Il segnaposto `[DA VERIFICARE]` trasforma i vuoti del modello in un elenco di co
 
 **Perché:** un testo fluido sembra autorevole, e noi scorriamo cercando il tono, non le prove.
 
-**Come si corregge:** passa la bozza con un evidenziatore. Cifre e date devono trovarsi in una fonte, altrimenti si tolgono. Nomi e ruoli vanno confermati nella grafia. Le citazioni restano solo se rintracciabili. Funzioni e prezzi dei prodotti cambiano: controlla la pagina ufficiale attuale oppure scrivi "controlla il listino aggiornato". Per salute, diritto, soldi e sicurezza serve ancora più cautela, a volte la revisione di un esperto.
+**Rimedio:** passa la bozza con un evidenziatore. Cifre e date devono trovarsi in una fonte, altrimenti si tolgono. Nomi e ruoli vanno confermati nella grafia. Le citazioni restano solo se rintracciabili. Funzioni e prezzi dei prodotti cambiano: controlla la pagina ufficiale attuale oppure scrivi "controlla il listino aggiornato". Per salute, diritto, soldi e sicurezza serve ancora più cautela, a volte la revisione di un esperto.
 
 ### Errore 7: pubblicare link che non hai mai aperto
 
 **Che cosa succede:** una citazione sembra vera, con un nome di fonte credibile e un indirizzo verosimile, ma la pagina non esiste o dice altro.
 
-**Come si corregge:** apri ogni link e verifica che sostenga la frase a cui è legato. Nella sezione di approfondimento trovi un registro e un comando che accelerano il lavoro.
+**Rimedio:** apri ogni link e verifica che sostenga la frase a cui è legato. Nella sezione di approfondimento trovi un registro e un comando che accelerano il lavoro.
 
 ### Errore 8: saltare la parte che puoi scrivere solo tu
 
 **Che cosa succede:** l'articolo è corretto e dimenticabile, uguale al primo risultato di ricerca.
 
-**Come si corregge:** aggiungi almeno un esempio reale per sezione importante: l'errore che hai fatto, la foto che hai scattato, il risultato che hai misurato, l'opinione che hai e perché. Non inventare mai esperienze mai avvenute.
+**Rimedio:** aggiungi almeno un esempio reale per sezione importante: l'errore che hai fatto, la foto che hai scattato, il risultato che hai misurato, l'opinione che hai e perché. Non inventare mai esperienze mai avvenute.
 
 ## Errori al momento di pubblicare
 
@@ -106,13 +106,13 @@ Il segnaposto `[DA VERIFICARE]` trasforma i vuoti del modello in un elenco di co
 
 **Perché:** entrambi saltano la fonte. Le indicazioni pubblicate da Google dicono che l'IA generativa può essere utile, per esempio per documentarsi su un argomento, ma che produrre molte pagine senza valore per gli utenti può violare la norma antispam sull'abuso di contenuti su larga scala (scaled content abuse), e che i contenuti sono valutati in base a utilità e affidabilità. Leggi il testo aggiornato sui [contenuti generati con l'IA](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) e sui [contenuti pensati per le persone](https://developers.google.com/search/docs/fundamentals/creating-helpful-content).
 
-**Come si corregge:** pubblica meno pagine, ma con valore reale. Aggiungi una breve nota chiara su come hai usato l'IA se i lettori potrebbero chiederselo, e non inventare profili d'autore né credenziali. Sulla titolarità, l'Ufficio del copyright degli Stati Uniti ha affermato che serve un autore umano e che i soli prompt di norma non rendono l'utente autore dell'output, mentre l'organizzazione creativa o le modifiche umane dell'output possono essere tutelate. Le regole cambiano da Paese a Paese: in Italia confrontati con la normativa sul diritto d'autore e vedi la [pagina del Copyright Office](https://www.copyright.gov/ai/) per il contesto statunitense.
+**Rimedio:** pubblica meno pagine, ma con valore reale. Aggiungi una breve nota chiara su come hai usato l'IA se i lettori potrebbero chiederselo, e non inventare profili d'autore né credenziali. Sulla titolarità, l'Ufficio del copyright degli Stati Uniti ha affermato che serve un autore umano e che i soli prompt di norma non rendono l'utente autore dell'output, mentre l'organizzazione creativa o le modifiche umane dell'output possono essere tutelate. Le regole cambiano da Paese a Paese: in Italia confrontati con la normativa sul diritto d'autore e vedi la [pagina del Copyright Office](https://www.copyright.gov/ai/) per il contesto statunitense.
 
 ### Errore 10: incollare materiale riservato in uno strumento non verificato
 
 **Che cosa succede:** dettagli di clienti o piani non pubblici finiscono in uno strumento di cui non hai letto la politica sui dati.
 
-**Come si corregge:** togli o evita i dati sensibili e ripassa le basi nella guida a [usare l'IA in sicurezza](@guide:safety). Non serve nemmeno un'attrezzatura a pagamento: il [flusso di lavoro con strumenti gratuiti](@guide:free-workflow) mostra come combinare i piani gratuiti.
+**Rimedio:** togli o evita i dati sensibili e ripassa le basi nella guida a [usare l'IA in sicurezza](@guide:safety). Non serve nemmeno un'attrezzatura a pagamento: la rassegna dei [migliori strumenti di IA gratuiti](@guide:best-free-ai-tools) e la [guida al flusso di lavoro gratuito](@guide:free-workflow) mostrano come combinare i piani gratuiti. Quando il processo funziona a mano, puoi automatizzarne alcune parti con [n8n per principianti](@guide:n8n-tutorial-beginners); e se i tuoi post diventano copioni, [IA per creator YouTube](@guide:ai-for-youtube-creators) continua da qui.
 
 ## Approfondimento: registro delle affermazioni, controllo dei link e delega
 
@@ -153,9 +153,7 @@ Un 200 dimostra solo che la pagina esiste: devi comunque aprirla. Un 404 o un co
 
 Due altri difetti tipici: la **vecchiaia sicura di sé**, per cui funzioni e prezzi sono descritti com'erano nel periodo di addestramento, e il **riempitivo da consenso**, corretto ma identico a tutti gli altri articoli.
 
-### Quando questo metodo non si applica
-
-Per appunti personali, bozze interne o un breve post social, il registro completo è eccessivo: controlla nomi e cifre e vai avanti. Per consigli medici, legali o finanziari nessun flusso sostituisce la revisione di una persona qualificata.
+**Quando questo non vale:** Per appunti personali, bozze interne o un breve post social, il registro completo è eccessivo: controlla nomi e cifre e vai avanti. Per consigli medici, legali o finanziari nessun flusso sostituisce la revisione di una persona qualificata.
 
 ## Costruisci il tuo flusso
 
@@ -169,8 +167,7 @@ Vuoi una struttura già pronta? Scarica il [modello gratuito di flusso di lavoro
 - Verifica ogni affermazione e apri ogni link prima di pubblicare.
 - Aggiungi esempi reali che solo tu puoi fornire e sii onesto su come hai usato l'IA.
 
-## FAQ
-
+## Domande frequenti
 ### Posso usare l'IA per scrivere articoli di blog e posizionarmi su Google?
 
 Google dice che l'IA generativa può essere utile, ma che i contenuti vengono valutati per utilità e affidabilità, e produrre in serie pagine senza valore aggiunto può violare la norma antispam sull'abuso di contenuti su larga scala. Contano il valore originale e l'accuratezza più dello strumento.

@@ -27,7 +27,7 @@ Abbiamo progettato questo approccio ma non l'abbiamo eseguito su versioni specif
 
 ## Uno scenario illustrativo
 
-È un caso inventato, non qualcosa che abbiamo misurato. Una sviluppatrice ha un pulsante Salva che, con connessioni lente, a volte scrive due volte lo stesso record. Incolla il bug in due assistenti. Uno riceve l'intero file del gestore e il log di errore. L'altro riceve un frammento di cinque righe, perché lei andava di fretta. La prima risposta trova un percorso di retry senza deduplicazione. La seconda suggerisce di disattivare il pulsante mentre la richiesta è in corso. Lei conclude che il primo assistente è più intelligente e lo dice al team.
+È un caso inventato, non qualcosa che abbiamo misurato. Una sviluppatrice ha un pulsante Salva che, con connessioni lente, a volte scrive due volte lo stesso record. Incolla il bug in due assistenti. Uno riceve l'intero file del gestore e il log di errore. L'altro riceve un frammento di cinque righe, perché lei andava di fretta. La prima risposta trova un percorso di nuovo tentativo senza deduplicazione. La seconda suggerisce di disattivare il pulsante mentre la richiesta è in corso. Lei conclude che il primo assistente è più intelligente e lo dice al team.
 
 Niente in questa storia mostra quale assistente sia migliore. Gli input erano diversi, ha giudicato da quanto suonava convincente la spiegazione e ha provato ogni risposta una volta sola. Il resto dell'articolo smonta lo scenario.
 
@@ -101,7 +101,7 @@ Trappole che invalidano l'esperimento:
 
 Se la prova mostra una differenza netta, usa questo schema di decisione. La chat è adatta alle spiegazioni e a un secondo parere su un frammento. Un agente è adatto a compiti che toccano più file e si possono verificare con un test, quindi fallo girare su un branch usa e getta. Per i bug difficili, lascia che un assistente proponga e l'altro riveda il diff; molti sviluppatori fanno proprio così. Il nostro [confronto più ampio tra ChatGPT, Claude e Gemini](@guide:compare) mette gli assistenti fianco a fianco.
 
-**Quando questo consiglio NON vale.** Per uno script minuscolo o una correzione di una riga, la procedura costa più del bug. E se il tuo team ha imposto uno strumento, la vera domanda è come usarlo bene, non quale vince.
+**Quando questo non vale:** Per uno script minuscolo o una correzione di una riga, la procedura costa più del bug. E se il tuo team ha imposto uno strumento, la vera domanda è come usarlo bene, non quale vince.
 
 Vuoi provare in sicurezza la strada dell'agente? Usa la [scheda di Claude Code](@res:claude-code) per preparare un progetto usa e getta, approvare le modifiche passo per passo e rivedere ogni diff prima di tenerlo.
 

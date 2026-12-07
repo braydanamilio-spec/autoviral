@@ -11,7 +11,7 @@ glance: Addestramento=GPTBot, ClaudeBot|Ricerca=OAI-SearchBot, Claude-SearchBot|
 anchors: bloccare i crawler IA|robots.txt per i bot IA|bloccare GPTBot|cos'è llms.txt
 sources: OpenAI: panoramica dei crawler|https://developers.openai.com/api/docs/bots;;Anthropic: scansione del web e come bloccarla|https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler;;Google: crawler comuni|https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers;;Perplexity: crawler|https://docs.perplexity.ai/guides/bots;;RFC 9309: protocollo di esclusione dei robot|https://www.rfc-editor.org/rfc/rfc9309;;Python: urllib.robotparser|https://docs.python.org/3/library/urllib.robotparser.html;;Google: funzionalità IA e il tuo sito|https://developers.google.com/search/docs/appearance/ai-features;;La proposta llms.txt|https://llmstxt.org/
 related: safety, mcp, tokens
-level: Beginner
+level: Principiante
 value: Un robots.txt che separa i bot di addestramento da quelli di ricerca, un matcher RFC 9309 eseguibile e la misura che Python 3.9.6 e 3.15.2 leggono lo stesso file in modo diverso.
 format: mini-project
 opening: question
@@ -42,7 +42,7 @@ Sostituisci `/private/` e l'indirizzo della sitemap con i tuoi. Se preferisci un
 
 ## Che cosa fa ciascun bot
 
-La tabella riassume la documentazione di ogni azienda, letta il 5 dicembre 2026. Nomi e regole cambiano, quindi apri la fonte prima di modificare un file in produzione.
+La tabella riassume la documentazione di ogni azienda, letta il 2026-12-05. Nomi e regole cambiano, quindi apri la fonte prima di modificare un file in produzione.
 
 | Nome in robots.txt | Azienda | Scopo documentato | Nota |
 | --- | --- | --- | --- |

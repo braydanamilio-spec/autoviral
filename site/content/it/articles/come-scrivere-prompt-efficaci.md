@@ -6,7 +6,7 @@ date: 2026-11-21
 order: 4
 resource: prompts
 related: tokens, agents, free-workflow
-value: Adds a quick decision framework for which habit to apply, a delimiter-based template for pasted text, a five-case test routine and a failure-mode list with vendor guide links.
+value: Aggiunge un rapido schema per decidere quale abitudine applicare, un modello con delimitatori per il testo incollato, una routine di prova in cinque casi e un elenco di errori tipici con link alle guide dei fornitori.
 verified: 2026-12-02
 format: teardown
 opening: question
@@ -143,9 +143,9 @@ Aiuta, ma non ti mette al sicuro. Se il testo incollato viene da una pagina web 
 
 **Privacy.** Non incollare password, dati privati dei clienti o documenti riservati in uno strumento se non ne comprendi e accetti la politica sui dati. Controlla nelle impostazioni se le conversazioni possono essere usate per migliorare i modelli (le [FAQ di OpenAI sui controlli dei dati](https://help.openai.com/en/articles/7730893-data-controls-faq) spiegano come funziona l'interruttore). Per un quadro completo, leggi la guida a come [usare l'IA in sicurezza](@guide:safety).
 
-**Quando questo NON vale.** Per domande casuali una tantum, una frase semplice basta. Per le pipeline automatizzate servono output strutturato e valutazione. I modelli di ragionamento possono richiedere meno guida passo per passo: controlla la guida attuale del fornitore. Non abbiamo misurato noi queste abitudini: vengono dalle indicazioni dei fornitori e dalla pratica, e il prompt d'esempio qui sopra è illustrativo.
+**Quando questo non vale:** Per domande casuali una tantum, una frase semplice basta. Per le pipeline automatizzate servono output strutturato e valutazione. I modelli di ragionamento possono richiedere meno guida passo per passo: controlla la guida attuale del fornitore. Non abbiamo misurato noi queste abitudini: vengono dalle indicazioni dei fornitori e dalla pratica, e il prompt d'esempio qui sopra è illustrativo.
 
-## Punti chiave da ricordare
+## Punti chiave
 
 - Meglio specifico che furbo: obiettivo, destinatario, contesto, formato e criterio di qualità.
 - Sostituisci gli aggettivi con limiti verificabili.

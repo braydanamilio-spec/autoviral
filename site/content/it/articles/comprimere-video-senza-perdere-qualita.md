@@ -75,7 +75,7 @@ ffmpeg -ss 60 -t 20 -i in.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p
 
 Ripeti con alcuni numeri, per esempio 18, 23 e 28. Poi guarda a schermo intero, a velocità normale, sullo schermo che usa il tuo pubblico. Metti in pausa sullo stesso fotogramma in ciascuna versione. Scegli il numero più alto il cui risultato non riesci a distinguere dall'originale.
 
-## Cosa è successo quando l'abbiamo eseguito
+## Che cosa è successo quando l'abbiamo eseguito
 
 Abbiamo creato con FFmpeg 8.1.2 due video sintetici in 720p da 4 secondi: un segnale di prova pulito e lo stesso segnale con grana casuale aggiunta. Salva questo come `c.sh` in una cartella vuota ed esegui `bash c.sh`. Sovrascrive `clean.mp4`, `grainy.mp4` e `out.mp4`.
 
@@ -107,7 +107,7 @@ grainy crf=28 bytes=  831083 All:0.784016
 
 Le dimensioni sono in byte. SSIM confronta l'output con la sua sorgente; 1 significa identico secondo quella misura. I tuoi numeri possono differire con un'altra build o un altro computer.
 
-Se ne ricavano tre cose. Primo, lo stesso CRF ha dato dimensioni molto diverse: a 18 il file con grana era circa dieci volte quello pulito. Secondo, il file con grana si è ridotto nettamente tra 18 e 23, e il suo SSIM è sceso molto nello stesso passaggio: gran parte di ciò che è stato buttato via era grana. Terzo, si tratta di filmati artificiali con rumore artificiale. Mostrano un comportamento, non i numeri che otterrai.
+Ne ricaviamo tre cose. Primo, lo stesso CRF ha dato dimensioni molto diverse: a 18 il file con grana era circa dieci volte quello pulito. Secondo, il file con grana si è ridotto nettamente tra 18 e 23, e il suo SSIM è sceso molto nello stesso passaggio: gran parte di ciò che è stato buttato via era grana. Terzo, si tratta di filmati artificiali con rumore artificiale. Mostrano un comportamento, non i numeri che otterrai.
 
 SSIM è un numero per fare una prima scrematura, non un verdetto. Non sa cosa interessa ai tuoi spettatori. FFmpeg ha anche un [filtro libvmaf](https://ffmpeg.org/ffmpeg-filters.html) per la misura VMAF, se la tua build lo include; qui non l'abbiamo usato.
 

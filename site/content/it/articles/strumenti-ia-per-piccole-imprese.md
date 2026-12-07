@@ -116,7 +116,7 @@ Modi di fallire da tenere d'occhio:
 
 Per mantenere la tua voce, aggiungi a ogni messaggio un dettaglio che solo tu conosceresti, tieni nel prompt un elenco aggiornato di cose "da non dire mai" e leggi ogni bozza una volta ad alta voce.
 
-**Quando questo consiglio NON vale.** Se tratti dati regolamentati come cartelle sanitarie o finanziarie, o vendi prodotti per cui informazioni sbagliate potrebbero fare del male a qualcuno, chiedi una consulenza professionale prima di qualsiasi passaggio con l'IA. E se ricevi solo una manciata di messaggi a settimana, le risposte salvate sono più semplici.
+**Quando questo non vale:** Se tratti dati regolamentati come cartelle sanitarie o finanziarie, o vendi prodotti per cui informazioni sbagliate potrebbero fare del male a qualcuno, chiedi una consulenza professionale prima di qualsiasi passaggio con l'IA. E se ricevi solo una manciata di messaggi a settimana, le risposte salvate sono più semplici.
 
 ## Privacy, onestà e regole
 

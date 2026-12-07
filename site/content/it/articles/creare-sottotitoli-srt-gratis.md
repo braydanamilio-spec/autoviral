@@ -25,7 +25,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Per creare sottotitoli SRT gratis, apri lo [Studio sottotitoli](/it/apps/subtitle-studio/), aggiungi il video o l'audio in «Sottotitoli automatici da audio o video», scegli la lingua parlata, premi **Crea sottotitoli**, correggi il testo nel riquadro di ingresso e scarica il file `.srt`. Il riconoscimento vocale (Whisper) gira nel tuo browser: il modello viene scaricato, la tua registrazione non viene caricata. La bozza avrà comunque bisogno di una lettura umana.
 
-## Cosa c'è dentro un file SRT
+## Che cosa c'è dentro un file SRT
 
 Un file SRT è testo semplice. Ogni sottotitolo (un «cue») ha un numero, un intervallo di tempo, una o più righe di testo e poi una riga vuota:
 
@@ -84,7 +84,7 @@ Studio sottotitoli usa di default 42 caratteri e 2 righe. Un cue che non ci sta 
 
 ## Correggi i tempi
 
-| Sintomo | Causa probabile | Riparazione |
+| Sintomo | Causa probabile | Rimedio |
 | --- | --- | --- |
 | Ogni riga è in ritardo della stessa quantità | Sfasamento costante, per esempio è stata tolta un'intro | Numero negativo in **Sposta** |
 | Ogni riga è in anticipo della stessa quantità | È stato aggiunto qualcosa all'inizio | Numero positivo in **Sposta** |
@@ -214,7 +214,7 @@ Il parser è volutamente severo: si ferma davanti a una riga vuota mancante o a 
 
 In YouTube Studio, [i passaggi documentati](https://support.google.com/youtube/answer/2734796) sono: apri **Sottotitoli** (Subtitles), scegli il video, aggiungi la lingua, premi **Aggiungi** (Add), scegli **Carica file** (Upload file), seleziona **Con tempi** (With timing), premi **Continua** (Continue), seleziona il file e salva. Poi guarda il video con i sottotitoli attivi.
 
-Se modifichi anche il video stesso, vedi gli strumenti video IA gratuiti, l'IA per chi crea contenuti su YouTube e un [flusso di lavoro con strumenti IA gratuiti](@guide:free-workflow). Per le registrazioni di chiamate, [verbali con l'IA](@guide:ai-meeting-notes) copre la parte di sintesi, e [cosa sono i token](@guide:tokens) spiega come i modelli tagliano il testo in pezzi.
+Se modifichi anche il video stesso, vedi gli [strumenti video IA gratuiti](@guide:free-ai-video-tools), l'[IA per chi crea contenuti su YouTube](@guide:ai-for-youtube-creators) e un [flusso di lavoro con strumenti IA gratuiti](@guide:free-workflow). Per le registrazioni di chiamate, [verbali con l'IA](@guide:ai-meeting-notes) copre la parte di sintesi, e [che cosa sono i token](@guide:tokens) spiega come i modelli tagliano il testo in pezzi.
 
 ## Approfondimento
 
@@ -249,5 +249,3 @@ Questi strumenti trascrivono la lingua parlata; sono impostati per la trascrizio
 ### Quanto tempo ci vuole?
 
 Dipende dalla durata della registrazione, dal modello e dal dispositivo. Non diamo cifre; prova prima un estratto di un minuto.
-
-→ [Strumenti IA gratuiti: checklist di un flusso completo](@guide:free-workflow) · [Verbali con l'IA: dalle riunioni confuse alle azioni](@guide:ai-meeting-notes) · [Token IA: 6 miti che ti fanno spendere di più](@guide:tokens) · [Usare l'IA in sicurezza](@guide:safety) · [Allucinazioni dell'IA: 7 errori comuni e come evitarli](@guide:hallucination)

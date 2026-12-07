@@ -102,12 +102,12 @@ Non intercetta nomi, indirizzi o contesti che identificano qualcuno, e può catt
 
 **Insidie dalla pratica:** pensare che i pulsanti di feedback siano innocui nelle chat private, lasciare attiva la memoria per temi di lavoro, installare estensioni del browser somiglianti che leggono le tue pagine e incollare un intero scambio quando bastava un paragrafo.
 
-**Quando questo consiglio NON si applica.** Se la tua organizzazione concede in licenza un assistente con un proprio contratto e proprie condizioni sul trattamento dei dati, sono quelle condizioni, non queste indicazioni per utenti privati, a stabilire cosa puoi incollare. Altri assistenti come Claude o Gemini hanno impostazioni predefinite diverse, e l'uso delle API è regolato da condizioni separate.
+**Quando questo non vale:** Se la tua organizzazione concede in licenza un assistente con un proprio contratto e proprie condizioni sul trattamento dei dati, sono quelle condizioni, non queste indicazioni per utenti privati, a stabilire cosa puoi incollare. Altri assistenti come Claude o Gemini hanno impostazioni predefinite diverse, e l'uso delle API è regolato da condizioni separate.
 
 ## Un'ultima domanda: in pratica cosa faccio?
 
 **D: Dammi una routine da seguire.**
-R: Eseguila prima di premere Invio. (1) Contiene dati privati di qualcuno? Sostituiscili. (2) È un segreto, una chiave o una password? Non incollarlo. (3) La chat è sensibile? Usa la chat temporanea o verifica prima i controlli dei dati. (4) Sono al lavoro? Segui la politica sull'IA della mia organizzazione. (5) Agirò in base alla risposta? Verificala. (6) La risposta mi chiede di cliccare, eseguire o installare qualcosa? Fermati e controlla. (7) Ho dato un feedback su una chat privata? Forse è meglio evitare.
+R: Eseguila prima di premere Invio. (1) Contiene dati privati di qualcuno? Sostituiscili. (2) È un segreto, una chiave o una password? Non incollarlo. (3) La chat è sensibile? Usa la chat temporanea o verifica prima i controlli dei dati. (4) Sei al lavoro? Segui la politica sull'IA della tua organizzazione. (5) Agirai in base alla risposta? Verificala. (6) La risposta ti chiede di cliccare, eseguire o installare qualcosa? Fermati e controlla. (7) Stai per dare un feedback su una chat privata? Forse è meglio evitare.
 
 Per una versione stampabile usa la nostra [checklist gratuita per l'uso sicuro dell'IA](@res:safety). È facile da condividere con famiglia, studenti o un team che ha appena iniziato a usare i chatbot. Se stai ancora scegliendo gli strumenti, il nostro elenco dei migliori strumenti IA gratuiti offre un punto di partenza, e la [guida al prompt engineering](@guide:prompt-engineering-guide) ti aiuta a ottenere di più senza condividere troppo.
 

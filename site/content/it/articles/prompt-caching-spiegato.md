@@ -6,7 +6,7 @@ date: 2026-11-20
 order: 3
 resource: caching
 related: tokens, context, claude-code
-value: Adds a break-even calculation from published price multipliers, a correct cache_control snippet and a hit-rate debugging runbook.
+value: Aggiunge un calcolo del punto di pareggio dai moltiplicatori di prezzo pubblicati, uno snippet cache_control corretto e un manuale per il debug del tasso di hit.
 verified: 2026-12-02
 format: mini-project
 opening: quote-from-docs
@@ -14,11 +14,11 @@ opening: quote-from-docs
 
 La documentazione di Anthropic sul prompt caching dice in sostanza (la parafrasi è nostra) che il provider può riutilizzare un prefisso memorizzato del tuo prompt invece di rielaborarlo, e che il report di utilizzo indica quanto è stato scritto e quanto è stato letto. Le guide di OpenAI e Google descrivono la stessa idea con i propri dettagli. Leggerlo è facile e si annuisce senza pensarci. Vedere i numeri cambiare sul tuo schermo è meglio.
 
-In questo mini-progetto costruisci un piccolo script Python, lo esegui quattro volte e osservi la cache che si scrive, risponde, si rompe e si ricostruisce. Calcola da 30 a 45 minuti e pochi centesimi di utilizzo dell'API. Ti servono una chiave API Anthropic nell'ambiente e Python 3. Se usi solo app di chat, il caching non lo controlli tu (gli strumenti che usi potrebbero applicarlo dietro le quinte), ma il modello mentale qui sotto ti aiuta comunque a strutturare i prompt lunghi.
+In questo mini-progetto costruisci un piccolo script Python, lo esegui quattro volte e osservi la cache che si scrive, risponde, si rompe e si ricostruisce. Prevedi da 30 a 45 minuti e pochi centesimi di utilizzo dell'API. Ti servono una chiave API Anthropic nell'ambiente e Python 3. Se usi solo app di chat, il caching non lo controlli tu (gli strumenti che usi potrebbero applicarlo dietro le quinte), ma il modello mentale qui sotto ti aiuta comunque a strutturare i prompt lunghi.
 
 ## Perché farlo: il problema in un paragrafo
 
-Un modello linguistico legge tutto l'input a ogni richiesta. Immagina l'assistente di un servizio clienti con 6.000 token di istruzioni e una domanda di 50 token. Senza caching, ognuna delle mille domande al giorno fa elaborare al modello circa 6.050 token, e il 99 percento è identico. L'input si paga a [token](@guide:tokens), e un input lungo richiede anche più tempo. Con il caching, il provider conserva per un tempo limitato lo stato elaborato dell'**inizio** del tuo prompt. Se la richiesta successiva comincia con lo stesso identico testo, carica quello stato ed elabora solo la parte nuova. La risposta resta dello stesso tipo: il caching cambia come l'input viene elaborato e fatturato, non il comportamento del modello.
+Un modello linguistico legge tutto l'input a ogni richiesta. Immagina l'assistente di un servizio clienti con 6.000 token di istruzioni e una domanda di 50 token. Senza caching, ognuna delle mille domande al giorno fa elaborare al modello circa 6.050 token, e il 99% è identico. L'input si paga a [token](@guide:tokens), e un input lungo richiede anche più tempo. Con il caching, il provider conserva per un tempo limitato lo stato elaborato dell'**inizio** del tuo prompt. Se la richiesta successiva comincia con lo stesso identico testo, carica quello stato ed elabora solo la parte nuova. La risposta resta dello stesso tipo: il caching cambia come l'input viene elaborato e fatturato, non il comportamento del modello.
 
 ## Le tappe
 
@@ -115,7 +115,7 @@ Con i moltiplicatori pubblicati da Anthropic, verificati il 2026-12-02 (scrittur
 | 2 | 2 | 1,35 |
 | 10 | 10 | 2,15 |
 
-La formula è `1,25 + 0,1 x (N - 1)`, supponendo che ogni richiesta colpisca la cache. Per i prompt usati una sola volta il caching perde. Se le richieste arrivano a più di 5 minuti l'una dall'altra, ognuna paga di nuovo la scrittura, e l'opzione da 1 ora può essere più adatta. Rifai il conto con il listino aggiornato del tuo provider. Gli altri provider sono diversi: la [guida di OpenAI al prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching) dice che per i modelli supportati il caching è attivo di default e sconta l'input in cache fino al 95 percento a seconda del modello, mentre la [documentazione di Gemini sul caching](https://aistudio.google.com/docs/caching) descrive un caching implicito (senza sovrapprezzo di scrittura) e uno esplicito che gestisci tu.
+La formula è `1,25 + 0,1 x (N - 1)`, supponendo che ogni richiesta colpisca la cache. Per i prompt usati una sola volta il caching perde. Se le richieste arrivano a più di 5 minuti l'una dall'altra, ognuna paga di nuovo la scrittura, e l'opzione da 1 ora può essere più adatta. Rifai il conto con il listino aggiornato del tuo provider. Gli altri provider sono diversi: la [guida di OpenAI al prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching) dice che per i modelli supportati il caching è attivo di default e sconta l'input in cache fino al 95% a seconda del modello, mentre la [documentazione di Gemini sul caching](https://aistudio.google.com/docs/caching) descrive un caching implicito (senza sovrapprezzo di scrittura) e uno esplicito che gestisci tu.
 
 **Risultato atteso:** un valore di N da cui il caching comincia a convenire sul tuo traffico.
 
@@ -140,9 +140,9 @@ Se `letti` resta a 0 quando ti aspetti delle hit, procedi in quest'ordine:
 
 **Sicurezza e privacy.** Il contenuto in cache resta un tuo dato. Leggi le condizioni di conservazione dei dati del provider e non mettere mai segreti di singoli utenti in un prefisso condiviso.
 
-**Quando questo NON vale.** Le app a basso volume, i prompt sotto il minimo e il traffico diluito su molte ore ne ricavano poco. Chi usa le app di chat non controlla nulla di tutto questo. Inoltre i nostri numeri vengono da moltiplicatori pubblicati e da uno script illustrativo: non abbiamo misurato la latenza, quindi misura tu.
+**Quando questo non vale:** Le app a basso volume, i prompt sotto il minimo e il traffico diluito su molte ore ne ricavano poco. Chi usa le app di chat non controlla nulla di tutto questo. Inoltre i nostri numeri vengono da moltiplicatori pubblicati e da uno script illustrativo: non abbiamo misurato la latenza, quindi misura tu.
 
-## Punti chiave da ricordare
+## Punti chiave
 
 - Il prompt caching riutilizza la forma elaborata di un prefisso di prompt identico.
 - Riduce costi e latenza per il contenuto ripetuto, non per i prompt una tantum.

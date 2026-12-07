@@ -7,7 +7,7 @@ order: 7
 resource: claude-code
 related: agents, context, prompts
 seo_title: Claude Code: mini-progetto per la prima sessione
-value: A verified install path, a CLAUDE.md template, and allow/deny permission rules with their precedence.
+value: Un percorso di installazione verificato, un modello di CLAUDE.md e regole di permesso allow/deny con il loro ordine di precedenza.
 verified: 2026-12-02
 format: mini-project
 opening: generic-you-situation
@@ -114,11 +114,11 @@ Metti l'`*` dopo il sottocomando: la documentazione avverte che `Bash(git * main
 
 ## Approfondimento: memoria, costi e limiti
 
-Claude Code lavora dentro una finestra di contesto che le sessioni lunghe riempiono con il contenuto dei file e l'output dei comandi, e l'uso viene conteggiato in [token](@guide:tokens) sul tuo piano o sulla fattura delle API. Tieni il CLAUDE.md conciso, perché viene caricato spesso; i sistemi dietro questi strumenti si appoggiano al [prompt caching](@guide:caching) per rendere sostenibile il contesto ripetuto. Secondo la documentazione ogni sessione parte con una finestra di contesto nuova, quindi le regole durevoli vanno nel CLAUDE.md, non nella chat. Claude Code è un [agente di IA](@guide:agents) specializzato nel software; per collegare strumenti esterni c'è la [guida a MCP](@guide:mcp).
+Claude Code lavora dentro una finestra di contesto che le sessioni lunghe riempiono con il contenuto dei file e l'output dei comandi, e l'uso viene conteggiato in [token](@guide:tokens) sul tuo piano o sulla fattura delle API. Tieni il CLAUDE.md conciso, perché viene caricato spesso; i sistemi dietro questi strumenti si appoggiano al [prompt caching](@guide:caching) per rendere sostenibile il contesto ripetuto. Secondo la documentazione ogni sessione parte con una finestra di contesto nuova, quindi le regole durevoli vanno nel CLAUDE.md, non nella chat. Claude Code è un [agente di IA](@guide:agents) specializzato nel software; per un'introduzione completa al CLAUDE.md vedi [configurare un progetto con CLAUDE.md](@guide:claude-md-project-setup), e per collegare strumenti esterni c'è la [guida a MCP](@guide:mcp).
 
 **Abitudini di sicurezza:** non lasciare segreti nei file che lo strumento può leggere; usa variabili d'ambiente ed elenchi di esclusione. Diffida dei contenuti non fidati, come issue o pagine web, che possono contenere testo pensato per dirottare lo strumento. Prova gli esperimenti rischiosi su un ramo.
 
-**Quando questi consigli NON valgono.** Se non usi il terminale, Claude Code esiste anche nell'app desktop, sul web e nelle integrazioni con gli IDE, dove i passaggi sono diversi. Se il tuo team usa impostazioni gestite, le regole dell'amministratore possono prevalere sulle tue. Tratta il suo lavoro come quello di un collega junior molto veloce: utile, spesso giusto, sempre da rivedere.
+**Quando questo non vale:** Se non usi il terminale, Claude Code esiste anche nell'app desktop, sul web e nelle integrazioni con gli IDE, dove i passaggi sono diversi. Se il tuo team usa impostazioni gestite, le regole dell'amministratore possono prevalere sulle tue. Tratta il suo lavoro come quello di un collega junior molto veloce: utile, spesso giusto, sempre da rivedere.
 
 Scarica qui sotto la [scheda gratuita su Claude Code](@res:claude-code), così tieni l'essenziale accanto al terminale.
 
@@ -130,12 +130,11 @@ Scarica qui sotto la [scheda gratuita su Claude Code](@res:claude-code), così t
 - I deny vincono: evita regole allow troppo larghe solo per far tacere le richieste.
 - Sessioni focalizzate: `/clear` tra un compito e l'altro, `/compact` per quelli lunghi.
 
-### Fonti (controllate il 2026-12-02)
-
+**Fonti (controllate il 2026-12-02)**
 - [Guida rapida di Claude Code](https://code.claude.com/docs/en/quickstart)
 - [Come Claude ricorda il tuo progetto (CLAUDE.md)](https://code.claude.com/docs/en/memory)
 - [Configurare i permessi](https://code.claude.com/docs/en/permissions)
-- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Riferimento dei comandi di Claude Code](https://code.claude.com/docs/en/commands)
 
 ## Domande frequenti
 

@@ -54,7 +54,7 @@ Scrivere prima i criteri ti impedisce di essere indulgente con la nuova versione
 
 ## Passo 3: registra le risposte
 
-Chiama il modello con il prompt vecchio e salva ogni risposta. Ripeti con il prompt nuovo. Mantieni uguali il modello e le impostazioni come la temperatura, così cambia una cosa sola.
+Chiama il modello con il prompt vecchio e salva ogni risposta. Ripeti con il prompt nuovo. Mantieni uguali il modello e le [impostazioni, come la temperatura](@guide:settings), così cambia una cosa sola.
 
 Nel codice qui sotto le risposte sono **esempi inventati che ho scritto a mano per illustrare il metodo**. Nessun modello le ha prodotte e i punteggi non dicono nulla su alcun prodotto. Sostituiscile con le tue registrazioni.
 
@@ -215,17 +215,17 @@ Entrambi i calcoli presumono che i casi siano indipendenti. Inoltre un insieme s
 
 ## Quando invece cambi il modello
 
-La procedura è la stessa: tieni il prompt, cambia il modello, riesegui. Aggiungi due colonne, costo e latenza, che anche Anthropic elenca tra i criteri di successo comuni. Usa il [confronto prezzi dei modelli IA](/it/apps/ai-model-price-compare/) per stimare il lato economico, poi valuta come scegliere un modello.
+La procedura è la stessa: tieni il prompt, cambia il modello, riesegui. Aggiungi due colonne, costo e latenza, che anche Anthropic elenca tra i criteri di successo comuni. Usa il [confronto prezzi dei modelli IA](/it/apps/ai-model-price-compare/) per stimare il lato economico, poi vedi [come scegliere un modello](@guide:choosing-an-ai-model).
 
 Un modello più economico merita il cambio solo se non rompe nessun caso critico del tuo insieme. Controlla anche le risposte che continuano a passare: un modello nuovo può scrivere risposte più lunghe o più fredde che i tuoi controlli sulle stringhe non notano mai.
 
 ## Perché un prompt "migliore" rompe un caso vecchio
 
-In questo esempio inventato, un'istruzione come "risolvi in modo proattivo il problema del cliente" potrebbe portare un bot a dire "fatto" riguardo a qualcosa che non può fare. Una riparazione tipica è nominare le richieste che devono andare a una persona e mettere la regola nel prompt di sistema. Per azioni reali come i rimborsi, non affidarti solo alle parole. Imponi il limite nel codice, come mostrato nella [guida alla prompt injection](@guide:prompt-injection).
+In questo esempio inventato, un'istruzione come "risolvi in modo proattivo il problema del cliente" potrebbe portare un bot a dire "fatto" riguardo a qualcosa che non può fare. Una riparazione tipica è nominare le richieste che devono andare a una persona e mettere la regola nel [prompt di sistema](@guide:system-prompts). Per azioni reali come i rimborsi, non affidarti solo alle parole. Imponi il limite nel codice, come mostrato nella [guida alla prompt injection](@guide:prompt-injection).
 
 Per riscrivere un prompt con ruolo, contesto e vincoli chiari, prova il [costruttore di prompt](/it/apps/prompt-builder/).
 
-## Per approfondire
+## Approfondimento
 
 **I modelli non sono deterministici.** Una sola esecuzione per caso può essere fortunata. Esegui ogni caso più volte e registra un tasso di superamento per caso. Per i casi critici, richiedi che passi ogni esecuzione. Quando calcoli un intervallo, non contare le ripetizioni come domande indipendenti in più.
 
@@ -249,8 +249,6 @@ Il tuo compito da 10 minuti: copia il file, sostituisci le 12 domande con le tue
 - Confronta vecchio e nuovo caso per caso, non solo sul punteggio totale.
 - Considera un caso critico fallito come un blocco, qualunque cosa dica la media.
 - Aggiungi all'insieme ogni errore reale che incontri.
-
-→ [Prompt engineering per principianti: guida pratica](@guide:prompt-engineering-guide) · [Finestra di contesto IA: perché l'IA si dimentica](@guide:context)
 
 ## Domande frequenti
 

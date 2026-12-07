@@ -56,7 +56,7 @@ Ogni risposta è questo ciclo eseguito molte volte. L'addestramento decide i num
 
 ### I token: che cosa legge davvero il modello
 
-I modelli non leggono le parole come te. Il testo viene tagliato in **token**: a volte una parola intera, a volte un pezzo di parola, un segno di punteggiatura o uno spazio. Ogni token diventa un elenco di numeri. Limiti, velocità e costi si contano di solito in token, non in parole. La nostra guida su [che cosa sono i token](@guide:tokens) contiene degli esempi, e il [foglio riassuntivo sui token](@res:tokens), gratuito, ti aiuta a stimare costi e limiti.
+I modelli non leggono le parole come te. Il testo viene tagliato in **token**: a volte una parola intera, a volte un pezzo di parola, un segno di punteggiatura o uno spazio. Ogni token diventa un elenco di numeri. Limiti, velocità e costi si contano di solito in token, non in parole. La nostra guida su [che cosa sono i token](@guide:tokens) contiene degli esempi, e la [Guida rapida ai token](@res:tokens), gratuita, ti aiuta a stimare costi e limiti.
 
 ### L'attenzione: come il pronome trova il suo nome
 
@@ -119,13 +119,13 @@ Alla temperatura 0,2 "mat" ottiene circa 0,99; a 2,0 scende a circa 0,47 e le pa
 | Calcoli esatti, date, conteggi | Codice o calcolatrice | Deterministico e verificabile |
 | Risposte dai tuoi documenti | LLM con recupero (retrieval) | Gli dà il testo giusto da leggere |
 
-Dal meccanismo discendono abitudini pratiche: sii specifico (vedi [scrivere prompt migliori](@guide:prompts) e la [guida al prompt engineering](@guide:prompt-engineering-guide)), fornisci il testo di partenza quando i fatti contano, verifica nomi, numeri, date e citazioni, e tratta la prima risposta come una bozza. La nostra lista dei migliori strumenti di IA gratuiti mostra come si differenziano gli assistenti.
+Dal meccanismo discendono abitudini pratiche: sii specifico (vedi [scrivere prompt migliori](@guide:prompts) e la [guida al prompt engineering](@guide:prompt-engineering-guide)), fornisci il testo di partenza quando i fatti contano, verifica nomi, numeri, date e citazioni, e tratta la prima risposta come una bozza. La nostra lista dei [migliori strumenti di IA gratuiti](@guide:best-free-ai-tools) mostra come si differenziano gli assistenti.
 
-**Quando questo NON vale.** L'immagine del "prevedere il token successivo" è corretta per il meccanismo di base, ma i prodotti reali aggiungono fasi di addestramento, strumenti, ricerca e a volte passaggi di ragionamento in più. Per questi sistemi, dire "indovina solo la parola successiva" sminuisce ciò che fa il prodotto intero, mentre dire "capisce" lo esagera. Le dimensioni dei modelli spesso non sono pubblicate, quindi diffida di qualsiasi singolo numero di parametri che vedi citato.
+**Quando questo non vale:** L'immagine del "prevedere il token successivo" è corretta per il meccanismo di base, ma i prodotti reali aggiungono fasi di addestramento, strumenti, ricerca e a volte passaggi di ragionamento in più. Per questi sistemi, dire "indovina solo la parola successiva" sminuisce ciò che fa il prodotto intero, mentre dire "capisce" lo esagera. Le dimensioni dei modelli spesso non sono pubblicate, quindi diffida di qualsiasi singolo numero di parametri che vedi citato.
 
 ## Fai pratica con i token
 
-Il modo più rapido per sentire come lavora un LLM è guardare token e contesto in pratica. Apri il nostro [foglio riassuntivo sui token](@res:tokens), prova un tuo prompt e osserva come un messaggio più lungo occupa più spazio nella finestra. Dopo averlo visto, la previsione del token successivo smette di essere un'astrazione.
+Il modo più rapido per sentire come lavora un LLM è guardare token e contesto in pratica. Apri la nostra [Guida rapida ai token](@res:tokens), prova un tuo prompt e osserva come un messaggio più lungo occupa più spazio nella finestra. Dopo averlo visto, la previsione del token successivo smette di essere un'astrazione.
 
 ## Punti chiave
 

@@ -24,13 +24,13 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Hai ricevuto `429 Too Many Requests` da un'API? **Aspetta, poi riprova un numero limitato di volte.** Se la risposta ha un'intestazione `Retry-After`, aspetta almeno quel tempo. Se non c'è, raddoppia un ritardo di base dopo ogni fallimento, aggiungi casualità e metti un tetto. Ma leggi prima il corpo dell'errore: alcuni 429 indicano un limite di spesa o di quota, e nessun numero di tentativi li risolve.
 
-## Cosa dice davvero il codice
+## Che cosa dice davvero il codice
 
 La [RFC 6585](https://www.rfc-editor.org/rfc/rfc6585#section-4) definisce 429 come il caso in cui l'utente ha inviato troppe richieste in un dato intervallo. La risposta può includere `Retry-After`. Lo standard non dice come un server conta le richieste o ti identifica, quindi ogni API ha le sue regole.
 
-Con le API dei modelli linguistici, «troppe» spesso non riguarda il numero di richieste. La [Claude API](https://platform.claude.com/docs/en/api/rate-limits) misura richieste, token in ingresso e token in uscita al minuto. [OpenAI](https://developers.openai.com/api/docs/guides/rate-limits) elenca, tra gli altri, richieste e token al minuto e al giorno. [Gemini](https://aistudio.google.com/docs/rate-limits) di solito misura richieste al minuto, token in ingresso al minuto e richieste al giorno, applicati per progetto e non per chiave API. Ti ferma il limite che raggiungi per primo.
+Con le API dei modelli linguistici, «troppe» spesso non riguarda il numero di richieste. La [Claude API](https://platform.claude.com/docs/en/api/rate-limits) misura richieste, token di input e token di output al minuto. [OpenAI](https://developers.openai.com/api/docs/guides/rate-limits) elenca, tra gli altri, richieste e token al minuto e al giorno. [Gemini](https://aistudio.google.com/docs/rate-limits) di solito misura richieste al minuto, token di input al minuto e richieste al giorno, applicati per progetto e non per chiave API. Ti ferma il limite che raggiungi per primo.
 
-Così dieci richieste molto lunghe possono essere limitate mentre cento brevi passano. [Cosa sono i token](@guide:tokens) spiega l'unità, e il [contatore di token IA](/it/apps/ai-token-counter/) ti aiuta a stimare la dimensione del prompt.
+Così dieci richieste molto lunghe possono essere limitate mentre cento brevi passano. [Che cosa sono i token](@guide:tokens) spiega l'unità, e il [contatore di token IA](/it/apps/ai-token-counter/) ti aiuta a stimare la dimensione del prompt.
 
 ## Decidi prima di riprovare
 
@@ -42,7 +42,7 @@ Scorri questa lista e fermati alla prima corrispondenza.
 4. **Qualsiasi altra cosa, come 400, 401 o 403?** Correggi la richiesta o la chiave. Riprovare ripete l'errore.
 5. **Finiti i tentativi o il tempo?** Rinuncia in modo pulito e conserva il lavoro per dopo.
 
-| Cosa vedi | Significato | Azione |
+| Che cosa vedi | Significato | Azione |
 | --- | --- | --- |
 | 429 con `Retry-After` | Limite di frequenza temporaneo | Aspetta, poi riprova |
 | Claude `enforced_spend_limit_reached` | Tetto di spesa mensile del tier | Fermati; non viene inviato alcun `retry-after` |
@@ -196,7 +196,7 @@ Il backoff è recupero, non pianificazione della capacità.
 - **Distribuisci le richieste.** La pagina di Claude dice che un limite al minuto può essere applicato su intervalli più brevi, quindi una raffica può fallire. Distribuisci il lavoro.
 - **Limita la concorrenza.** Usa un numero piccolo e fisso di worker e condividi una sola vista del tempo di pausa.
 - **Leggi le intestazioni della capacità residua.** Claude invia intestazioni `anthropic-ratelimit-*`; OpenAI invia `x-ratelimit-*`. Rallenta prima di arrivare a zero.
-- **Invia meno token.** Accorcia la cronologia e i documenti inutilizzati. Nella Claude API, i token letti dalla cache non contano nel limite dei token in ingresso per i limiti predefiniti; vedi [prompt caching](@guide:caching) e la [checklist sul caching](@res:caching).
+- **Invia meno token.** Accorcia la cronologia e i documenti inutilizzati. Nella Claude API, i token letti dalla cache non contano nel limite dei token di input per i limiti predefiniti; vedi [prompt caching](@guide:caching) e la [checklist sul caching](@res:caching).
 - **Sposta il lavoro massivo fuori dal percorso live.** Le Batch API hanno limiti propri.
 - **Chiedi un limite più alto** quando il traffico è reale e regolare.
 
@@ -206,11 +206,11 @@ Ricorda che le richieste fallite non sono capacità gratuita: OpenAI afferma che
 
 Ripetere una lettura è innocuo. Ripetere un'azione forse no. La RFC 9110 elenca PUT, DELETE e i metodi sicuri come idempotenti; POST non è tra questi. Un 429 di norma significa che la richiesta è stata rifiutata, ma un timeout ti lascia nel dubbio se il lavoro sia avvenuto.
 
-Questo conta nei cicli degli agenti. Se un [agente che usa tool](@guide:function-calling) ha già inviato un'email e la richiesta successiva al modello restituisce 429, ripeti solo la richiesta al modello. Non riavviare l'intero ciclo inviando di nuovo l'email. Registra ciò che è stato fatto, usando una chiave di idempotenza se il servizio di destinazione la supporta.
+Questo conta nei cicli degli agenti. Se un [agente che usa gli strumenti](@guide:function-calling) ha già inviato un'email e la richiesta successiva al modello restituisce 429, ripeti solo la richiesta al modello. Non riavviare l'intero ciclo inviando di nuovo l'email. Registra ciò che è stato fatto, usando una chiave di idempotenza se il servizio di destinazione la supporta.
 
-## Quando questo consiglio non va bene
+## Quando non vale
 
-Se una persona sta aspettando davanti allo schermo, lunghe attese sono un pessimo servizio. Mostra che il servizio è occupato e offri di riprovare. Se esegui lavori non presidiati, per esempio in un primo flusso di automazione, metti l'elemento fallito in una coda e avvisa qualcuno quando continua a fallire.
+Se una persona sta aspettando davanti allo schermo, lunghe attese sono un pessimo servizio. Mostra che il servizio è occupato e offri di riprovare. Se esegui lavori non presidiati, per esempio in un [primo flusso di automazione](@guide:automation), metti l'elemento fallito in una coda e avvisa qualcuno quando continua a fallire.
 
 ## Approfondimento
 
@@ -218,7 +218,7 @@ La documentazione di Claude dice che la sua API usa un **token bucket**: la capa
 
 Claude descrive anche i **ramp limit**, che possono restituire 429 mentre sei ancora sotto i limiti al minuto, perché l'uso è cresciuto bruscamente. Il consiglio è restare su un livello che funziona e poi alzarlo gradualmente.
 
-Per i token in uscita, la stessa pagina dice che `max_tokens` non conta nel limite di output di Claude; contano solo i token realmente generati. Non dare per scontato che altri fornitori calcolino allo stesso modo.
+Per i token di output, la stessa pagina dice che `max_tokens` non conta nel limite di output di Claude; contano solo i token realmente generati. Non dare per scontato che altri fornitori calcolino allo stesso modo.
 
 Infine, registra ogni 429 con ora, modello, codice di errore, attesa scelta e id della richiesta, se presente. Contali per ora. Uno raro è normale; un flusso costante significa che il progetto ha bisogno di regolare il ritmo, non di più retry. Le esecuzioni lunghe degli agenti rendono tutto più probabile perché la cronologia cresce, come mostrato in [costo di un agente IA](@guide:agent-cost).
 

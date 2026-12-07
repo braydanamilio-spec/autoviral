@@ -120,7 +120,7 @@ La pagina di Google mostra in pratica come appaiono questi limiti: un'edizione W
 
 Altri modi di fallire: errori di trascrizione su nomi, accenti e voci sovrapposte; scambi di parlante; **deriva cumulativa** quando riassumi i riassunti (torna sempre alla trascrizione); e trascrizioni dimenticate, quindi metti nell'invito una data di cancellazione (30 giorni è un esempio; decide la tua politica).
 
-**Quando questo consiglio NON vale.** Evita gli appunti con l'IA per conversazioni legali, di risorse umane, mediche o comunque delicate, a meno che la tua organizzazione non abbia approvato uno strumento specifico, e per i brevissimi stand-up dove basta una checklist condivisa.
+**Quando questo non vale:** Evita gli appunti con l'IA per conversazioni legali, di risorse umane, mediche o comunque delicate, a meno che la tua organizzazione non abbia approvato uno strumento specifico, e per i brevissimi stand-up dove basta una checklist condivisa.
 
 Vuoi farne una routine? Usa la [checklist del flusso di lavoro IA gratuito](@res:free-workflow) per collegare trascrizione, riassunto e monitoraggio delle attività con strumenti a costo zero.
 

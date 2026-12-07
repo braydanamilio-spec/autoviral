@@ -108,7 +108,7 @@ Compilala tu. L'abbiamo lasciata vuota di proposito: i numeri devono venire dal 
 
 Se la prova B mostra meno affermazioni errate o te le fa trovare più in fretta, l'ipotesi regge per quel documento. Un PDF è un solo dato, quindi ripeti con un secondo documento di tipo diverso prima di generalizzare.
 
-## Per approfondire: estendere il test e le insidie
+## Approfondimento: estendere il test e le insidie
 
 Per i file lunghi, dividi in sezioni, riassumi ciascuna e poi riassumi i riassunti. Così si saltano meno parti centrali, ma gli errori possono sommarsi e le avvertenze sparire in silenzio, quindi conserva le citazioni a ogni fase. Input molto lunghi possono affaticare la memoria di lavoro di un modello, come spiega la nostra pagina sulla [finestra di contesto](@guide:context).
 
@@ -125,7 +125,7 @@ La stessa [guida di Gemini Apps](https://support.google.com/gemini/answer/132757
 
 Adatta il prompt al documento. Per gli articoli scientifici chiedi domanda, metodo, campione, risultati e limiti (vedi [IA per articoli scientifici](@guide:ai-for-research-papers)). Per i bilanci chiedi le cifre esattamente come scritte, con unità e periodi. Per le trascrizioni chiedi decisioni, compiti e domande aperte ([verbali con l'IA](@guide:ai-meeting-notes)). Per i fogli di calcolo esportati in PDF, considera i dati originali ([IA per Excel](@guide:ai-for-excel)). Gli studenti trovano consigli specifici in [IA per studenti](@guide:ai-tools-for-students). Per automatizzare in seguito alcune parti, prova il tutorial n8n per principianti o la nostra rassegna degli strumenti di IA gratuiti.
 
-**Quando questi consigli NON valgono.** Se il documento è breve, leggilo e basta. Se un riassunto sbagliato potrebbe danneggiare qualcuno, come per un testo medico o legale, usa l'output dell'IA solo per trovare i passaggi che poi leggi tu. Scrivi tu la raccomandazione finale nella sintesi: la decisione è compito di una persona.
+**Quando questo non vale:** Se il documento è breve, leggilo e basta. Se un riassunto sbagliato potrebbe danneggiare qualcuno, come per un testo medico o legale, usa l'output dell'IA solo per trovare i passaggi che poi leggi tu. Scrivi tu la raccomandazione finale nella sintesi: la decisione è compito di una persona.
 
 Prima di condividere una sintesi assistita dall'IA, passala nella nostra [checklist gratuita su allucinazioni e verifica dei fatti](@res:hallucination), così ogni numero e affermazione è controllato prima.
 
@@ -138,7 +138,7 @@ Prima di condividere una sintesi assistita dall'IA, passala nella nostra [checkl
 - Controlla a campione numeri, parole di direzione, nomi e ciò che il riassunto ha omesso.
 - Fai l'esperimento sul tuo documento e annota i tuoi risultati.
 
-## FAQ
+## Domande frequenti
 
 ### L'IA può riassumere un PDF con precisione?
 

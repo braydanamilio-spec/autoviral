@@ -22,7 +22,7 @@ verified: 2026-12-05
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Per proteggere la famiglia dalle truffe con voci IA e chiamate deepfake, concordate una regola prima che succeda qualcosa: **niente soldi, password o codici monouso solo sulla base di una chiamata**. Se un «parente» chiama in difficoltà, riaggancia e richiamalo al numero che hai già. Aggiungete una parola in codice di famiglia e decidete chi chiamare se la persona non risponde. Non bastano né una voce familiare, né un volto familiare in video, né un ID chiamante familiare.
+Per proteggere la famiglia dalle truffe con voci IA e chiamate deepfake, concorda con la famiglia una regola prima che succeda qualcosa: **niente soldi, password o codici monouso solo sulla base di una chiamata**. Se un «parente» chiama in difficoltà, riaggancia e richiamalo al numero che hai già. Aggiungi una parola in codice di famiglia e decidi chi chiamare se la persona non risponde. Non bastano né una voce familiare, né un volto familiare in video, né un ID chiamante familiare.
 
 Non devi riconoscere il falso. Ti serve solo un'abitudine che funzioni anche quando non ci riesci.
 
@@ -36,14 +36,14 @@ La polizia vietnamita dà consigli simili. Una [notizia su un avviso della poliz
 
 ## Prima: 20 minuti di preparazione in famiglia
 
-Fatelo una volta, se possibile di persona.
+Fallo una volta, se possibile di persona con tutta la famiglia.
 
-1. **Concordate una parola in codice.** L'FBI raccomanda una parola o frase segreta per verificare l'identità. Scegliete qualcosa che non si veda nei vostri post: né il nome di un animale domestico né un compleanno.
-2. **Salvate i numeri veri.** Assicuratevi che tutti abbiano memorizzato i numeri degli altri, più un contatto di riserva per ciascuno, come un coinquilino o un insegnante.
-3. **Concordate la regola del richiamare.** Chiunque può riagganciare e richiamare. Nessuno si offenderà.
-4. **Stabilite la regola delle due persone per i pagamenti importanti.** Prima di inviare, un secondo familiare ascolta la storia.
-5. **Riducete ciò che gli estranei possono raccogliere.** Rendete privati gli account dove potete e limitate i follower a persone che conoscete.
-6. **Proteggete gli account stessi.** Usate una password unica e la verifica in due passaggi. Un account rubato rende un messaggio falso molto più convincente.
+1. **Concorda una parola in codice.** L'FBI raccomanda una parola o frase segreta per verificare l'identità. Scegli qualcosa che non si veda nei tuoi post: né il nome di un animale domestico né un compleanno.
+2. **Salva i numeri veri.** Assicurati che tutti abbiano memorizzato i numeri degli altri, più un contatto di riserva per ciascuno, come un coinquilino o un insegnante.
+3. **Concorda la regola del richiamare.** Chiunque può riagganciare e richiamare. Nessuno si offenderà.
+4. **Stabilisci la regola delle due persone per i pagamenti importanti.** Prima di inviare, un secondo familiare ascolta la storia.
+5. **Riduci ciò che gli estranei possono raccogliere.** Rendi privati gli account dove puoi e limita i follower a persone che conoscete.
+6. **Proteggi gli account stessi.** Usa una password unica e la verifica in due passaggi. Un account rubato rende un messaggio falso molto più convincente.
 
 Per gli account, la [checklist delle impostazioni di privacy dell'IA](@guide:ai-privacy-checklist) ti aiuta a rivedere ciò che condividi con i servizi di IA.
 
@@ -71,7 +71,7 @@ Segnali che meritano di riagganciare subito:
 
 ## Le videochiamate non sono una scorciatoia
 
-Neanche un volto sullo schermo è una prova. L'elenco dell'FBI delle cose da controllare comprende movimenti strani, ritardi e imperfezioni visive, ma una chiamata nitida senza difetti visibili non conferma l'identità. Anche una connessione debole causa difetti in chiamate autentiche. Usate parola in codice e richiamata per il video esattamente come per la voce.
+Neanche un volto sullo schermo è una prova. L'elenco dell'FBI delle cose da controllare comprende movimenti strani, ritardi e imperfezioni visive, ma una chiamata nitida senza difetti visibili non conferma l'identità. Anche una connessione debole causa difetti in chiamate autentiche. Usa parola in codice e richiamata per il video esattamente come per la voce.
 
 Lo stesso ragionamento vale per le foto inviate come «prova». Leggi [come capire se un'immagine è generata dall'IA](@guide:spot-ai-images), compreso perché spesso non si può stabilire.
 
@@ -92,11 +92,11 @@ La [guida della FTC per chi è stato truffato](https://consumer.ftc.gov/articles
 
 Diffida di chiunque poi si offra di recuperare il tuo denaro in cambio di un compenso anticipato. Verificalo allo stesso modo.
 
-## Fatela diventare un'abitudine: una breve prova
+## Rendila un'abitudine: una breve prova
 
-Una regola discussa una sola volta si dimentica facilmente sotto stress. Provate un'esercitazione di due minuti: una persona dice «Sono nei guai, manda soldi», l'altra si allena a dire «Ti richiamo» e a riagganciare. Avvisate tutti prima che è un'esercitazione e non usate mai una voce clonata o una chiamata a sorpresa per mettere alla prova un parente.
+Una regola discussa una sola volta si dimentica facilmente sotto stress. Prova un'esercitazione di due minuti: una persona dice «Sono nei guai, manda soldi», l'altra si allena a dire «Ti richiamo» e a riagganciare. Avvisa tutti prima che è un'esercitazione e non usate mai una voce clonata o una chiamata a sorpresa per mettere alla prova un parente.
 
-Scrivete il piano su carta e mettetelo vicino al telefono:
+Scrivi il piano su carta e mettilo vicino al telefono:
 
 ```text
 1. Riaggancia.
@@ -106,7 +106,7 @@ Scrivete il piano su carta e mettetelo vicino al telefono:
 5. Non leggere mai un codice monouso.
 ```
 
-Rivedetelo quando qualcuno cambia numero, o dopo che la parola in codice è stata usata o ascoltata da altri.
+Rivedilo quando qualcuno cambia numero, o dopo che la parola in codice è stata usata o ascoltata da altri.
 
 ## Approfondimento: perché puntare a riconoscere il falso è sbagliato
 

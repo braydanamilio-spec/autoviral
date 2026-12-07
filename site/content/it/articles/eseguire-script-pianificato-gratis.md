@@ -38,7 +38,7 @@ Questa pagina è un runbook. Prima configuri il job in modo che un guasto sia vi
 | Utilità di pianificazione | Windows | Contano le impostazioni di account e accesso |
 | GitHub Actions | Job che non richiedono file locali | Le esecuzioni possono ritardare o saltare |
 
-Se il job legge file sul tuo portatile, tienilo sul portatile. Se chiama soltanto servizi web pubblici, un runner ospitato può andare bene. Per i flussi che collegano app senza codice, leggi come funziona l'automazione con l'IA prima ancora di scrivere uno script. Il [pianificatore gratuito della prima automazione](@res:automation) ti aiuta a mettere per iscritto l'attivatore, i passaggi e il piano in caso di guasto.
+Se il job legge file sul tuo portatile, tienilo sul portatile. Se chiama soltanto servizi web pubblici, un runner ospitato può andare bene. Per i flussi che collegano app senza codice, leggi [come funziona l'automazione con l'IA](@guide:automation) prima ancora di scrivere uno script. Il [pianificatore gratuito della prima automazione](@res:automation) ti aiuta a mettere per iscritto l'attivatore, i passaggi e il piano in caso di guasto.
 
 ## Prima di pianificare: rendi il job sicuro senza sorveglianza
 

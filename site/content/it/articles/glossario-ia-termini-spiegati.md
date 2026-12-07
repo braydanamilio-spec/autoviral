@@ -65,7 +65,7 @@ Ogni voce ha tre parti. **Significato** è la versione in parole semplici. **Ese
 - **Token.** *Significato:* il piccolo pezzo di testo, spesso parte di una parola, che i modelli leggono e su cui si paga. *Esempio:* una parola lunga può valere più token. *Confusione:* un token non è una parola. Vedi la [guida ai token](@guide:tokens).
 - **Tool use (uso di strumenti, function calling).** *Significato:* il modello chiede all'app di eseguire un'azione. *Esempio:* controllare un calendario o fare una ricerca. *Confusione:* il modello chiede; è l'app che esegue.
 - **Training and training data (addestramento e dati di addestramento).** *Significato:* il lungo processo, e il materiale, da cui un modello impara schemi prima che tu scriva una parola. *Esempio:* testo raccolto prima del rilascio. *Confusione:* se le tue chat vengano usate per addestramenti futuri dipende dal fornitore e dalle tue impostazioni.
-- **Workflow (flusso di lavoro).** *Significato:* una sequenza fissa di passi, con o senza IA dentro. *Esempio:* riassumere ogni nuova voce di un modulo in un foglio di calcolo. *Confusione:* un flusso non è un agente. Per costruirne uno puoi provare n8n per principianti.
+- **Workflow (flusso di lavoro).** *Significato:* una sequenza fissa di passi, con o senza IA dentro. *Esempio:* riassumere ogni nuova voce di un modulo in un foglio di calcolo. *Confusione:* un flusso non è un agente. Per costruirne uno puoi provare [n8n per principianti](@guide:n8n-tutorial-beginners).
 
 ## Approfondimento: il gergo che cambia decisioni vere
 
@@ -99,11 +99,11 @@ Spiega "[TERMINE]" a un [RUOLO, es. project manager].
 
 Poiché l'assistente può avere allucinazioni, tratta la risposta come una prima bozza e verificala con una delle fonti elencate in questa pagina. Per il vocabolario del rischio, il [framework del NIST](https://www.nist.gov/itl/ai-risk-management-framework) è un riferimento neutrale.
 
-**Quando questo NON vale.** Se usi un'app di chat solo per scrivere tutti i giorni, puoi saltare la tabella qui sopra. Le definizioni qui sono semplificate, quindi in un paper o in un contratto usa le definizioni di quel documento.
+**Quando questo non vale:** Se usi un'app di chat solo per scrivere tutti i giorni, puoi saltare la tabella qui sopra. Le definizioni qui sono semplificate, quindi in un paper o in un contratto usa le definizioni di quel documento.
 
 ## La versione breve da tenere
 
-Vuoi le parole più utili in una pagina? Prendi la [risorsa gratuita sui token](@res:tokens) e aggiungi le tue note sul gergo. Poi leggi la nostra rassegna dei migliori strumenti IA gratuiti e la [guida al prompt engineering](@guide:prompt-engineering-guide) con questo glossario aperto accanto. Per abitudini sicure, continua con [usare l'IA in sicurezza](@guide:safety).
+Vuoi le parole più utili in una pagina? Prendi la [risorsa gratuita sui token](@res:tokens) e aggiungi le tue note sul gergo. Poi leggi i [migliori strumenti di IA gratuiti](@guide:best-free-ai-tools) e la [guida al prompt engineering](@guide:prompt-engineering-guide) con questo glossario aperto accanto. Per abitudini sicure, continua con [usare l'IA in sicurezza](@guide:safety).
 
 ## Punti chiave
 

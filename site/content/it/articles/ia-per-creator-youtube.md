@@ -29,9 +29,9 @@ La versione breve del rimedio è sempre la stessa. Lascia che l'IA accorci le pa
 
 ### Errore 1: chiedere un video invece di mettere a fuoco una promessa
 
-**Cosa succede.** Ottieni un copione generico che potrebbe appartenere a qualsiasi canale.
-**Perché.** Il modello non sa cosa hai testato, in cosa credi o chi guarda, quindi fa la media di internet.
-**Rimedio.** Chiedi prima solo il taglio da dare all'idea e indica il pubblico:
+**Che cosa succede:** Ottieni un copione generico che potrebbe appartenere a qualsiasi canale.
+**Perché:** Il modello non sa cosa hai testato, in cosa credi o chi guarda, quindi fa la media di internet.
+**Rimedio:** Chiedi prima solo il taglio da dare all'idea e indica il pubblico:
 
 > Faccio video per principianti sul montaggio video amatoriale. Idea: "perché il mio vecchio portatile batte quello nuovo nel montaggio". Dammi cinque modi di presentarla come una promessa chiara allo spettatore, ciascuno in una frase. Poi elenca tre domande che farebbe uno spettatore scettico.
 
@@ -39,37 +39,37 @@ Scegli un taglio e scrivilo in cima agli appunti. Tutto ciò che segue serve que
 
 ### Errore 2: lasciare che il modello inventi il materiale
 
-**Cosa succede.** La scaletta contiene «test» e «risultati» che non hai mai fatto.
-**Perché.** I modelli riempiono i vuoti con sicurezza, un problema che spieghiamo nelle [allucinazioni dell'IA](@guide:hallucination).
-**Rimedio.** Incolla i tuoi punti elenco, gli appunti dei benchmark o la trascrizione di un vocale di due minuti, poi chiedi una scaletta di cinque-sette sezioni con una durata parlata stimata per ciascuna. Chiudi con: «Quale parte è la più debole o quella che più probabilmente fa perdere spettatori?» Per tecniche più avanzate vedi la [guida al prompt engineering](@guide:prompt-engineering-guide).
+**Che cosa succede:** La scaletta contiene «test» e «risultati» che non hai mai fatto.
+**Perché:** I modelli riempiono i vuoti con sicurezza, un problema che spieghiamo nelle [allucinazioni dell'IA](@guide:hallucination).
+**Rimedio:** Incolla i tuoi punti elenco, gli appunti dei benchmark o la trascrizione di un vocale di due minuti, poi chiedi una scaletta di cinque-sette sezioni con una durata parlata stimata per ciascuna. Chiudi con: «Quale parte è la più debole o quella che più probabilmente fa perdere spettatori?» Per tecniche più avanzate vedi la [guida al prompt engineering](@guide:prompt-engineering-guide).
 
 ## Errori durante il copione
 
 ### Errore 3: registrare la prima bozza così com'è
 
-**Cosa succede.** Tutti i video iniziano a sembrare uguali, e non sembrano tuoi.
-**Perché.** Affidarsi molto alle bozze appiattisce la voce verso uno stile predefinito.
-**Rimedio.** Fornisci un campione della tua voce (un paragrafo di un vecchio video) e chiedi la bozza a pezzi: aggancio, sezioni principali, chiusura. Poi fai una passata umana. Taglia ciò che non diresti ad alta voce, sostituisci gli esempi generici con la tua storia, aggiungi dettagli che solo tu conosci (nomi di modelli, impostazioni, i tuoi errori) e tieni una sezione per video interamente con parole tue.
+**Che cosa succede:** Tutti i video iniziano a sembrare uguali, e non sembrano tuoi.
+**Perché:** Affidarsi molto alle bozze appiattisce la voce verso uno stile predefinito.
+**Rimedio:** Fornisci un campione della tua voce (un paragrafo di un vecchio video) e chiedi la bozza a pezzi: aggancio, sezioni principali, chiusura. Poi fai una passata umana. Taglia ciò che non diresti ad alta voce, sostituisci gli esempi generici con la tua storia, aggiungi dettagli che solo tu conosci (nomi di modelli, impostazioni, i tuoi errori) e tieni una sezione per video interamente con parole tue.
 
 ### Errore 4: leggere affermazioni che nessuno ha controllato
 
-**Cosa succede.** Una specifica, un prezzo o un'affermazione sanitaria sbagliata va in video e resta nei commenti per sempre.
-**Perché.** Una frase scorrevole sembra vera. Inoltre specifiche e prezzi cambiano dopo l'addestramento del modello.
-**Rimedio.** Usa un registro delle affermazioni (vedi «Dietro le quinte» più sotto) e di' o mostra a schermo «al momento della registrazione» o «controlla il prezzo attuale».
+**Che cosa succede:** Una specifica, un prezzo o un'affermazione sanitaria sbagliata va in video e resta nei commenti per sempre.
+**Perché:** Una frase scorrevole sembra vera. Inoltre specifiche e prezzi cambiano dopo l'addestramento del modello.
+**Rimedio:** Usa un registro delle affermazioni (vedi «Dietro le quinte» più sotto) e di' o mostra a schermo «al momento della registrazione» o «controlla il prezzo attuale».
 
 ### Errore 5: fidarsi di timestamp inventati
 
-**Cosa succede.** I capitoli puntano ai momenti sbagliati.
-**Perché.** Il modello non ha mai visto il tuo montaggio finale, quindi indovina.
-**Rimedio.** Chiedi una descrizione con il solo riassunto, poi ricostruisci ogni timestamp dal montaggio finito.
+**Che cosa succede:** I capitoli puntano ai momenti sbagliati.
+**Perché:** Il modello non ha mai visto il tuo montaggio finale, quindi indovina.
+**Rimedio:** Chiedi una descrizione con il solo riassunto, poi ricostruisci ogni timestamp dal montaggio finito.
 
 ## Errori al momento della pubblicazione
 
 ### Errore 6: scegliere il titolo più accattivante
 
-**Cosa succede.** Conquisti un clic e perdi la fiducia quando il video non mantiene.
-**Perché.** Chiedere venti opzioni premia l'esagerazione se non le giudichi.
-**Rimedio.** Generane venti, selezionane due o tre e metti alla prova ciascuno:
+**Che cosa succede:** Conquisti un clic e perdi la fiducia quando il video non mantiene.
+**Perché:** Chiedere venti opzioni premia l'esagerazione se non le giudichi.
+**Rimedio:** Generane venti, selezionane due o tre e metti alla prova ciascuno:
 
 | Test | Domanda da porsi |
 | --- | --- |
@@ -80,15 +80,15 @@ Scegli un taglio e scrivilo in cima agli appunti. Tutto ciò che segue serve que
 
 ### Errore 7: indovinare la regola sulla dichiarazione
 
-**Cosa succede.** Una scena sintetica realistica va online senza etichetta, e rischi che l'etichetta venga aggiunta d'ufficio, o delle sanzioni.
-**Perché.** La regola riguarda ciò che il contenuto raffigura, non se l'IA ha toccato il tuo flusso di lavoro, e si confonde facilmente.
-**Rimedio.** Rileggi la pagina di aiuto aggiornata prima di ogni caricamento. La pagina di YouTube su come [dichiarare contenuti alterati o sintetici](https://support.google.com/youtube/answer/14328491) spiega cosa richiede un'etichetta e dove impostarla in YouTube Studio. Il relativo [articolo del Blog di YouTube](https://blog.youtube/news-and-events/disclosing-ai-generated-content) dà il contesto, e un altro articolo spiega come le [informazioni «How this content was made» (come è stato realizzato il contenuto)](https://support.google.com/youtube/answer/15447836) appaiono agli spettatori. Non imitare mai la voce o il volto di una persona reale senza permesso.
+**Che cosa succede:** Una scena sintetica realistica va online senza etichetta, e rischi che l'etichetta venga aggiunta d'ufficio, o delle sanzioni.
+**Perché:** La regola riguarda ciò che il contenuto raffigura, non se l'IA ha toccato il tuo flusso di lavoro, e si confonde facilmente.
+**Rimedio:** Rileggi la pagina di aiuto aggiornata prima di ogni caricamento. La pagina di YouTube su come [dichiarare contenuti alterati o sintetici](https://support.google.com/youtube/answer/14328491) spiega cosa richiede un'etichetta e dove impostarla in YouTube Studio. Il relativo [articolo del Blog di YouTube](https://blog.youtube/news-and-events/disclosing-ai-generated-content) dà il contesto, e un altro articolo spiega come le [informazioni «How this content was made» (come è stato realizzato il contenuto)](https://support.google.com/youtube/answer/15447836) appaiono agli spettatori. Non imitare mai la voce o il volto di una persona reale senza permesso.
 
 ### Errore 8: incollare materiale privato in uno strumento di cui non hai letto le condizioni
 
-**Cosa succede.** Condizioni di sponsorizzazione non pubbliche o messaggi privati finiscono in uno strumento consumer.
-**Perché.** È il modo più veloce per ottenere un riassunto.
-**Rimedio.** Controlla prima le impostazioni sui dati dello strumento. La nostra guida all'[uso sicuro dell'IA](@guide:safety) elenca le abitudini di ogni giorno, e la nostra rassegna degli strumenti di IA gratuiti ti aiuta a provare le opzioni senza pagare. Per automatizzare passaggi ripetitivi, come spostare appunti in un modello, il tutorial n8n per principianti è un inizio dolce.
+**Che cosa succede:** Condizioni di sponsorizzazione non pubbliche o messaggi privati finiscono in uno strumento consumer.
+**Perché:** È il modo più veloce per ottenere un riassunto.
+**Rimedio:** Controlla prima le impostazioni sui dati dello strumento. La nostra guida all'[uso sicuro dell'IA](@guide:safety) elenca le abitudini di ogni giorno, e la nostra rassegna degli [strumenti di IA gratuiti](@guide:best-free-ai-tools) ti aiuta a provare le opzioni senza pagare. Per automatizzare passaggi ripetitivi, come spostare appunti in un modello, il [tutorial n8n per principianti](@guide:n8n-tutorial-beginners) è un inizio morbido.
 
 ## Dietro le quinte: registro delle affermazioni e tabella di dichiarazione
 
@@ -117,7 +117,7 @@ La pagina dice anche che omettere ripetutamente la dichiarazione può portare al
 
 Un calcolo che vale la pena fare: generare 20 titoli e provarne 3 richiede minuti, ma un titolo fuorviante può costare la fiducia del pubblico per mesi. Altre due trappole: una scaletta che ricalca passo per passo il video di un concorrente (aggiungi il tuo test o la tua storia) e un calendario senza ritmo. Uno schema da solista che funziona: lunedì scegli la promessa, martedì scaletta e raccolta delle prove, mercoledì bozza e correzione a orecchio, giovedì registrazione e montaggio, venerdì titoli, descrizione, checklist e pubblicazione.
 
-**Quando questo NON vale.** Se il tuo canale è soprattutto media sintetici, notizie o salute, l'asticella di dichiarazione e accuratezza è più alta e i dettagli delle norme contano più di qualsiasi consiglio qui. Se hai già una routine di scrittura solida che funziona, aggiungi l'IA solo al passaggio che ti rallenta.
+**Quando questo non vale:** Se il tuo canale è soprattutto media sintetici, notizie o salute, l'asticella di dichiarazione e accuratezza è più alta e i dettagli delle norme contano più di qualsiasi consiglio qui. Se hai già una routine di scrittura solida che funziona, aggiungi l'IA solo al passaggio che ti rallenta.
 
 Per trasformare le tue lezioni in una routine ripetibile, scarica la nostra [checklist gratuita del flusso di lavoro con l'IA](@res:free-workflow) e adattala al tuo canale.
 
@@ -130,8 +130,7 @@ Per trasformare le tue lezioni in una routine ripetibile, scarica la nostra [che
 - Leggi le regole attuali di YouTube sulla dichiarazione prima di pubblicare contenuti sintetici realistici.
 - Costruisci una checklist di pubblicazione riutilizzabile, così ogni caricamento fila più liscio.
 
-## FAQ
-
+## Domande frequenti
 ### Posso usare l'IA per scrivere copioni per YouTube?
 
 Sì, come aiuto alla stesura. Dalle i tuoi appunti e un campione della tua voce, poi riscrivi il risultato con parole tue e verifica tutti i fatti. Un copione che suona come te e contiene la tua esperienza di solito serve meglio gli spettatori di una bozza dell'IA mai toccata.

@@ -237,7 +237,7 @@ Rotazione significa sostituire una chiave di proposito. Una procedura tranquilla
 
 Annota per ogni chiave: nome, quale servizio la usa, chi ne è responsabile e dove è conservata. Non annotare mai il valore. Poi scegli una data di revisione adeguata al rischio. OWASP consiglia di adeguare la frequenza di rotazione ai privilegi e all'esposizione della chiave.
 
-## Per approfondire
+## Approfondimento
 
 **Riduci il raggio dei danni.** Usa una chiave per progetto e per persona. Imposta limiti di spesa dove il fornitore li offre e verifica se un limite blocca le richieste o invia solo un avviso. I [consigli di OpenAI](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety) trattano anche date di scadenza e allowlist di indirizzi IP.
 
@@ -247,7 +247,7 @@ Annota per ogni chiave: nome, quale servizio la usa, chi ne è responsabile e do
 
 **Attenzione agli strumenti IA.** Un assistente di programmazione può leggere i file del tuo progetto. In [Claude Code](@guide:claude-code), una regola di negazione può bloccare la lettura di `.env`; vedi anche la [configurazione di CLAUDE.md](@guide:claude-md-project-setup) e il [cheat sheet di Claude Code](@res:claude-code). Una regola limita le letture di quello strumento, non di ogni programma che gli lasci eseguire. Per i server di strumenti, la nostra pagina sugli [errori di configurazione MCP](@guide:mcp-config-errors) mostra come condividere una configurazione senza condividere i valori. I contenuti letti da un agente possono portare istruzioni ostili, quindi leggi anche di [prompt injection](@guide:prompt-injection).
 
-## Quando questi consigli non si applicano
+## Quando non vale
 
 Questa pagina è adatta a singoli e piccoli team. Le organizzazioni grandi o regolamentate hanno di solito regole obbligatorie su conservazione dei segreti, rotazione e segnalazione degli incidenti. Seguile e informa rapidamente il team di sicurezza in caso di fuga. Il nostro scanner è uno strumento didattico, non sostituisce uno scanner mantenuto. Per abitudini più generali, vedi [usare l'IA in sicurezza](@guide:safety) e la [checklist per un uso sicuro dell'IA](@res:safety).
 

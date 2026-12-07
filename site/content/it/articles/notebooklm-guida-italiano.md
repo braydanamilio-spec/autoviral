@@ -114,7 +114,7 @@ Quale strumento per quale situazione:
 | Fatti oltre i tuoi file | Assistente generico più controlli sul web | Più rischio di dettagli inventati |
 | Materiale riservato | Nessuno dei due, finché non verifichi le regole | Anonimizza o rinuncia |
 
-**Quando questo consiglio NON vale.** Se le tue fonti sono minuscole, o ti serve una risposta che lì non c'è, un blocco aggiunge solo attrito. E un registro è eccessivo per la lettura occasionale; usalo quando citerai il risultato o ci baserai una decisione.
+**Quando questo non vale:** Se le tue fonti sono minuscole, o ti serve una risposta che lì non c'è, un blocco aggiunge solo attrito. E un registro è eccessivo per la lettura occasionale; usalo quando citerai il risultato o ci baserai una decisione.
 
 Prima di affidarti a una risposta, scorri la [checklist di verifica delle risposte](@res:hallucination): ti dà una routine semplice per intercettare affermazioni sicure di sé ma sbagliate.
 

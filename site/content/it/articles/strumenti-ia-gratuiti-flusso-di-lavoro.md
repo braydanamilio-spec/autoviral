@@ -7,7 +7,7 @@ order: 8
 resource: free-workflow
 related: prompts, tokens, rag
 seo_title: Strumenti IA gratuiti: flusso di lavoro dalla A alla Z
-value: A limits-log template and a pay-or-rotate rule, backed by the vendors' own current limits and data-control pages.
+value: Un modello di registro dei limiti e una regola per decidere se pagare o ruotare gli strumenti, basati sulle pagine ufficiali dei fornitori su limiti e controlli dei dati.
 verified: 2026-12-02
 format: checklist
 opening: command-or-code
@@ -62,19 +62,19 @@ Questa riga è l'abitudine più utile di tutta la guida: un **registro dei limit
 - [ ] Usa lo strumento più piccolo che basta al compito.
 - [ ] Apri una chat nuova per ogni nuovo compito, così il vecchio contesto non si accumula (vedi la [guida alla finestra di contesto](@guide:context)).
 - [ ] Raggruppa le domande in un unico messaggio ben strutturato.
-- [ ] Limita l'output: "cinque punti" oppure "meno di 150 parole".
+- [ ] Limita l'output: «cinque punti» oppure «meno di 150 parole».
 - [ ] Tieni una libreria di prompt già collaudati.
 - [ ] Pianifica i lavori pesanti attorno ai reset delle quote.
 
 ## Gruppo privacy
 
 - [ ] Leggi le impostazioni di privacy di ogni strumento gratuito: i servizi gratuiti possono trattare i dati in modo diverso dai piani a pagamento o aziendali.
-- [ ] Non incollare mai password, elenchi di clienti, bilanci non ancora pubblicati o altro materiale riservato in uno strumento che non hai valutato. Se tratti dati personali di terzi, ricorda che nell'UE si applica il GDPR.
-- [ ] Per il percorso completo delle impostazioni usa la nostra guida sull'[uso sicuro dell'IA](@guide:safety).
+- [ ] Non incollare mai password, elenchi di clienti, bilanci non ancora pubblicati o altro materiale riservato in uno strumento che non hai valutato.
+- [ ] Per il percorso completo delle impostazioni usa la [checklist sulla privacy](@guide:ai-privacy-checklist).
 
 ## Approfondimento: che cosa dicono le fonti primarie e quando pagare
 
-**Controllato il 2026-12-02.** Le pagine di aiuto di Google ora intitolano NotebookLM "Gemini Notebook". La sua [pagina sui limiti d'uso](https://support.google.com/notebooklm/answer/17670842) non indica un numero fisso per il livello gratuito "standard", dice che la quota si rinnova ogni 5 ore fino a un limite settimanale e avverte che i limiti possono cambiare. La [pagina dei piani](https://support.google.com/notebooklm/answer/16213268) indica 100 quaderni per utente e 50 fonti per quaderno senza un piano a pagamento. La [pagina sui controlli dei dati](https://help.openai.com/en/articles/7730893-data-controls-faq) di OpenAI spiega che l'impostazione "Improve the model for everyone" è attiva per impostazione predefinita sugli account personali e si può disattivare mantenendo la cronologia. Per un confronto assistente per assistente c'è il [confronto tra ChatGPT, Claude e Gemini](@guide:compare).
+**Controllato il 2026-12-06.** Le pagine di aiuto di Google ora intitolano NotebookLM «Gemini Notebook». La sua [pagina sui limiti d'uso](https://support.google.com/notebooklm/answer/17670842) non indica un numero fisso per il piano gratuito «standard», dice che la quota si rinnova ogni 5 ore fino a un limite settimanale e avverte che i limiti possono cambiare. La [pagina dei piani](https://support.google.com/notebooklm/answer/16213268) indica 100 quaderni per utente e 50 fonti per quaderno senza un piano a pagamento. La [pagina sui controlli dei dati](https://help.openai.com/en/articles/7730893-data-controls-faq) di OpenAI spiega che l'impostazione «Improve the model for everyone» è attiva per impostazione predefinita sugli account personali e si può disattivare mantenendo la cronologia, e descrive la condivisione dei dati come attiva per impostazione predefinita sugli spazi di lavoro personali di ChatGPT Free, Plus e Pro. Per un confronto assistente per assistente c'è il [confronto tra ChatGPT, Claude e Gemini](@guide:compare).
 
 **Regola per decidere quando pagare.** Paga solo se valgono tutte e tre: lo stesso limite ti blocca almeno una volta alla settimana, il lavoro ti fa guadagnare o risparmiare denaro e nessuna alternativa gratuita copre quella fase. Altrimenti ruota gli strumenti per fase. Il compromesso: ruotare costa tempo di copia e incolla e obbliga a tenere gli appunti in un file semplice che controlli tu.
 
@@ -85,7 +85,7 @@ Questa riga è l'abitudine più utile di tutta la guida: un **registro dei limit
 - Mescolare materiale di clienti in un account consumer gratuito.
 - Pubblicare un numero prodotto dall'assistente senza aprirne la fonte (vedi le [allucinazioni dell'IA](@guide:hallucination)).
 
-**Quando questi consigli NON valgono.** Se lavori con un account aziendale o scolastico, i termini e i controlli dei dati dell'organizzazione sostituiscono le regole consumer descritte qui: chiedi al tuo amministratore. I team che hanno bisogno di tracce di audit o di limiti garantiti dovrebbero guardare ai piani business.
+**Quando questo non vale:** Se lavori con un account aziendale o scolastico, i termini e i controlli dei dati dell'organizzazione sostituiscono le regole consumer descritte qui: chiedi al tuo amministratore. I team che hanno bisogno di tracce di audit o di limiti garantiti dovrebbero guardare ai piani business.
 
 Scarica qui sotto la [checklist gratuita del flusso di lavoro](@res:free-workflow) e riutilizzala a ogni progetto.
 
@@ -97,8 +97,7 @@ Scarica qui sotto la [checklist gratuita del flusso di lavoro](@res:free-workflo
 - Paga per un collo di bottiglia provato, non per ogni strumento.
 - Proteggi la privacy e dichiara l'uso dell'IA quando è opportuno.
 
-### Fonti (controllate il 2026-12-02)
-
+**Fonti (controllate il 2026-12-06)**
 - [Limiti d'uso di Gemini Notebook (NotebookLM)](https://support.google.com/notebooklm/answer/17670842)
 - [Piani di Gemini Notebook (NotebookLM)](https://support.google.com/notebooklm/answer/16213268)
 - [OpenAI, Controlli dei dati in ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-faq)
@@ -116,7 +115,7 @@ Spesso sì, ma dipende dalle condizioni di ogni strumento, dalla legge locale e 
 
 ### Come evito i dati sbagliati?
 
-Chiedi le fonti, aprile, confrontale con documenti primari e non pubblicare mai statistiche non verificate. I modelli possono sembrare sicuri anche quando sbagliano.
+Chiedi le fonti, aprile una per una, confrontale con documenti primari e non pubblicare mai statistiche non verificate. I modelli possono sembrare sicuri anche quando sbagliano.
 
 ### I piani gratuiti proteggono i miei dati?
 

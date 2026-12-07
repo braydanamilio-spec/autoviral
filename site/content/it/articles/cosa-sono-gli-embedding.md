@@ -35,7 +35,7 @@ Il [Machine Learning Crash Course di Google](https://developers.google.com/machi
 
 I modelli di embedding sono parenti dei [grandi modelli linguistici](@guide:llm-explained), ma l'output è diverso. Un modello di chat scrive testo. Un modello di embedding restituisce numeri. Entrambi leggono prima il testo come [token](@guide:tokens).
 
-## A cosa servono
+## A che cosa servono
 
 La [guida agli embedding di OpenAI](https://developers.openai.com/api/docs/guides/embeddings) elenca usi come questi:
 
@@ -137,7 +137,7 @@ spelling-only vectors (computed):
   'I want my money back' -> 'Refunds go back to the card you paid with.' (0.13)
 ```
 
-## Cosa mostra il risultato
+## Che cosa mostra il risultato
 
 Il primo blocco riesce perché ho scritto la risposta nei numeri. Non è una prova su alcun modello. Mostra solo la meccanica: quando testi correlati hanno vettori vicini, la ricerca è un ordinamento per punteggio.
 
@@ -147,7 +147,7 @@ Nota anche che ogni ricerca restituisce qualcosa. Persino un punteggio di 0,07 p
 
 ## Inserisci un modello vero
 
-Sostituisci i vettori fatti a mano con una chiamata al modello. Tutto il resto (`cosine` e `search`) rimane. Hai due grandi opzioni:
+Sostituisci i vettori fatti a mano con una chiamata al modello. Tutto il resto (`cosine` e `search`) rimane. Hai due opzioni principali:
 
 - **Un'API ospitata.** Invii testo e ricevi vettori. Controlla le condizioni sui dati e i costi attuali del fornitore prima di inviare qualcosa di privato.
 - **Una libreria locale** come Sentence Transformers. La sua [pagina sulla ricerca semantica](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html) spiega come mappare una raccolta e una richiesta nello stesso spazio. I file del modello vanno scaricati una volta, e la qualità varia.
@@ -166,11 +166,11 @@ Leggi gli errori. Le cause tipiche sono testi molto corti, testi lunghi che mesc
 
 ## Dove si inserisce rispetto al RAG
 
-La generazione aumentata dal recupero (RAG) usa la ricerca con embedding per trovare passaggi e li passa a un modello di chat. Questa pagina si ferma al passo di ricerca. Per l'intera pipeline, leggi [RAG per principianti](@guide:rag) e poi costruisci il [tutorial pratico sul RAG](@guide:rag-hands-on-tutorial). Se non sai se ti serve davvero il recupero, confrontalo con le altre opzioni: prompting, RAG o fine-tuning. La [checklist per iniziare con il RAG](@res:rag) aiuta a pianificare un primo progetto.
+La generazione aumentata dal recupero (RAG) usa la ricerca con embedding per trovare passaggi e li passa a un modello di chat. Questa pagina si ferma al passo di ricerca. Per l'intera pipeline, leggi [RAG per principianti](@guide:rag) e poi costruisci il [tutorial pratico sul RAG](@guide:rag-hands-on-tutorial). Se non sai se ti serve davvero il recupero, confrontalo con le altre opzioni in [prompting, RAG o fine-tuning](@guide:choose-approach). La [checklist per iniziare con il RAG](@res:rag) aiuta a pianificare un primo progetto.
 
 Molti progetti utili con gli embedding non richiedono un modello di chat: raggruppare ticket di supporto, individuare domande quasi duplicate o suggerire articoli correlati. Ognuno produce una lista che puoi ispezionare.
 
-## Per approfondire
+## Approfondimento
 
 **Normalizza una volta.** Dividi ogni vettore per la sua lunghezza quando lo memorizzi. In seguito la similarità del coseno è solo un prodotto scalare, che costa meno.
 

@@ -14,7 +14,7 @@ anchors: IA per studenti|strumenti IA per studenti|intelligenza artificiale per 
 sources: Usare la chat in NotebookLM (Google)|https://support.google.com/notebooklm/answer/16179559;;Intelligenza artificiale e istruzione (UNESCO)|https://www.unesco.org/en/digital-education/artificial-intelligence;;Guida al prompt engineering (OpenAI)|https://developers.openai.com/api/docs/guides/prompt-engineering
 related: hallucination, prompts, ai-flashcards, safety, free-workflow
 level: Principiante
-value: A day-by-day exam-week plan where the student, not the AI, produces every answer, plus a copy-paste self-testing prompt and a decision rule for when AI help turns into passive reading.
+value: Un piano giorno per giorno per la settimana degli esami in cui le risposte le produci tu, non l'IA, più un prompt di autoverifica da copiare e una regola per capire quando l'aiuto dell'IA si riduce a lettura passiva.
 verified: 2026-12-02
 format: myth-fact
 opening: generic-you-situation
@@ -120,7 +120,7 @@ Frase di dichiarazione (se richiesta): "Ho usato <strumento> per <scopo>; la scr
 
 Le domande di esercizio inventate da un modello possono non somigliare al tuo esame: preferisci le prove degli anni passati e i materiali del docente. Una regola pratica settimanale diffusa è dedicare la maggior parte del tempo a richiamare e a esercitarti, e una parte minore a leggere l'output dell'IA; quel rapporto è un nostro suggerimento, non un risultato di ricerca. Se incolli molti appunti in una sola chat, tieni presente anche i limiti della [finestra di contesto](@guide:context).
 
-**Quando questo NON vale.** Se il tuo corso vieta del tutto l'IA, nessuna delle righe gialle ti riguarda. Se sei sotto il limite d'età di un servizio, chiedi prima alla scuola o a chi ti rappresenta, e non caricare mai dati di altre persone.
+**Quando questo non vale:** Se il tuo corso vieta del tutto l'IA, nessuna delle righe gialle ti riguarda. Se sei sotto il limite d'età di un servizio, chiedi prima alla scuola o a chi ti rappresenta, e non caricare mai dati di altre persone.
 
 Vuoi usare l'IA senza oltrepassare il limite? Leggi la [checklist per usare l'IA in sicurezza](@res:safety) prima della prossima sessione di studio e tienila accanto al calendario degli esami.
 
@@ -132,7 +132,7 @@ Vuoi usare l'IA senza oltrepassare il limite? Leggi la [checklist per usare l'IA
 - Gli strumenti legati alle fonti aiutano con i tuoi appunti, ma vanno comunque controllati.
 - Proteggi i dati personali e conserva le bozze per mostrare il tuo percorso.
 
-## FAQ
+## Domande frequenti
 
 ### Quali sono i migliori strumenti di IA per studenti?
 

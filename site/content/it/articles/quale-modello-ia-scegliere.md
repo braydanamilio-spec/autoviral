@@ -81,7 +81,7 @@ La maggior parte dei fornitori offre circa tre fasce. Le etichette differiscono,
 | Foglia | Fascia | Adatta a | Compromesso |
 | --- | --- | --- | --- |
 | A | Veloce e piccola | Riscritture, etichettature, brevi riassunti, bozze che correggerai | Può deludere su ragionamenti sottili o documenti lunghi |
-| B | Bilanciata | Scrittura quotidiana, analisi, aiuto nel codice | Un default sensato, né il più economico né il più forte |
+| B | Bilanciata | Scrittura quotidiana, analisi, aiuto nel codice | Un'impostazione predefinita sensata, né il più economico né il più forte |
 | C | La più capace (spesso con ragionamento esteso) | Problemi difficili, documenti lunghi, errori costosi | Più lenta e più cara |
 
 La regola pratica: **parti dal centro, scendi se è più di quanto ti serve, e sali solo se i risultati non bastano nel tuo test.** Salire deve essere una risposta alle prove, non all'entusiasmo.
@@ -105,13 +105,13 @@ Valuta tu i risultati, o almeno controllali a campione, invece di lasciare che u
 
 ### Stimare il costo con ipotesi dichiarate
 
-Per un'API o qualsiasi piano a consumo, il costo mensile è circa richieste x (token in input x prezzo input + token in output x prezzo output). I prezzi qui sotto sono **segnaposto ipotetici**, non i prezzi reali di alcun fornitore. Sostituiscili con le cifre della pagina dei prezzi attuale.
+Per un'API o qualsiasi piano a consumo, il costo mensile è circa richieste x (token di input x prezzo input + token di output x prezzo output). I prezzi qui sotto sono **segnaposto ipotetici**, non i prezzi reali di alcun fornitore. Sostituiscili con le cifre della pagina dei prezzi attuale.
 
 | | Fascia A (segnaposto) | Fascia B (segnaposto) |
 | --- | --- | --- |
 | Prezzo input per milione di token | 1 | 5 |
 | Prezzo output per milione di token | 4 | 20 |
-| Carico: 10.000 richieste, 2.000 token in input e 500 in output ciascuna (20M in, 5M out) | 20 + 20 = 40 al mese | 100 + 100 = 200 al mese |
+| Carico: 10.000 richieste, 2.000 token di input e 500 di output ciascuna (20M in, 5M out) | 20 + 20 = 40 al mese | 100 + 100 = 200 al mese |
 
 La differenza è di 160 al mese. Sali solo se i risultati migliori valgono più di quella cifra. Se le stesse lunghe istruzioni si ripetono in ogni richiesta, il [prompt caching](@guide:caching) può cambiare questa aritmetica.
 
@@ -133,9 +133,7 @@ Usa lo stesso prompt per ogni riga. Qualsiasi violazione della regola obbligator
 - **Ignorare i ritiri:** i fornitori ritirano le versioni vecchie secondo calendari pubblicati (vedi la [pagina di Anthropic sulle deprecazioni](https://platform.claude.com/docs/en/about-claude/model-deprecations)), quindi fissa una versione nelle automazioni e metti in calendario un controllo.
 - **Politica sui dati per ultima:** ecco perché D1 sta in cima all'albero.
 
-### Quando questo NON vale
-
-Se l'app del tuo assistente sceglie il modello per te, o il tuo datore di lavoro ne impone uno, non puoi scegliere la fascia, e la parte utile è il test: scopri cosa fa male e compensa nel prompt. I prezzi in questo articolo sono volutamente non reali, quindi controlla sempre le pagine dei fornitori.
+**Quando questo non vale:** se l'app del tuo assistente sceglie il modello per te, o il tuo datore di lavoro ne impone uno, non puoi scegliere la fascia, e la parte utile è il test: scopri cosa fa male e compensa nel prompt. I prezzi in questo articolo sono volutamente non reali, quindi controlla sempre le pagine dei fornitori.
 
 ## Prendi la scheda di confronto
 

@@ -6,7 +6,7 @@ date: 2026-11-23
 order: 6
 resource: agents
 related: rag, claude-code, prompts
-value: A minimal capped agent loop, a worked token-cost calculation, and security failure modes tied to primary sources.
+value: Un ciclo di agente minimo con tetto ai passi, un calcolo svolto del costo in token e i modi di guasto legati alla sicurezza, collegati a fonti primarie.
 verified: 2026-12-02
 format: decision-tree
 opening: number-from-a-source
@@ -77,7 +77,7 @@ Le configurazioni multi-agente (un pianificatore, un ricercatore, un revisore) p
 
 ## Approfondimento: il ciclo, il costo e i rischi
 
-**Un ciclo minimo (schizzo neutro rispetto al provider).** `call_model` e `run_tool` sono segnaposto da implementare con l'API di uso degli strumenti del tuo provider. Per Claude, la [panoramica sull'uso degli strumenti](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) mostra che è il tuo codice a eseguire gli strumenti client e a restituire un `tool_result`.
+**Un ciclo minimo (schizzo neutro rispetto al provider).** `call_model` e `run_tool` sono segnaposto da scrivere con l'API di uso degli strumenti del tuo provider. Per Claude, la [panoramica sull'uso degli strumenti](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) mostra che è il tuo codice a eseguire gli strumenti client e a restituire un `tool_result`.
 
 ```python
 MAX_STEPS = 8                      # arresto netto: mai un ciclo infinito
@@ -108,11 +108,11 @@ L'[articolo ReAct](https://arxiv.org/abs/2210.03629) è l'origine di ricerca del
 - Gli strumenti collegati tramite [MCP](https://modelcontextprotocol.io/specification) aprono nuovi percorsi di esecuzione. La specifica dice che gli host devono ottenere il consenso esplicito dell'utente prima di invocare uno strumento e dovrebbero considerare non fidate le descrizioni degli strumenti, salvo che il server sia fidato. Per le basi vedi la guida a [MCP](@guide:mcp).
 - Nomi e descrizioni vaghi degli strumenti causano chiamate sbagliate. Scrivili come la documentazione di una funzione per uno sviluppatore alle prime armi.
 
-**Quando questo NON vale.** Se i passi sono sempre gli stessi, il ciclo non ti è mai servito: l'albero finisce alla domanda 2. I prodotti ospitati con agenti gestiscono limiti e approvazioni al posto tuo, ma devi comunque controllare a cosa possono accedere. E le cifre di 4 e 15 volte descrivono i dati di un solo fornitore, non una legge: misura le tue esecuzioni.
+**Quando questo non vale:** Se i passi sono sempre gli stessi, il ciclo non ti è mai servito: l'albero finisce alla domanda 2. I prodotti ospitati con agenti gestiscono limiti e approvazioni al posto tuo, ma devi comunque controllare a cosa possono accedere. E le cifre di 4 e 15 volte descrivono i dati di un solo fornitore, non una legge: misura le tue esecuzioni.
 
 Usa la [checklist gratuita per progettare un agente](@res:agents) qui sotto prima di costruirne o adottarne uno.
 
-## Punti chiave da ricordare
+## Punti chiave
 
 - Un agente è un modello più strumenti più un ciclo, puntati a un obiettivo.
 - Percorri l'albero: prompt semplice, poi flusso fisso, poi agente, solo se serve.

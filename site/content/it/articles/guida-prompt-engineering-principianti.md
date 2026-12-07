@@ -14,7 +14,7 @@ anchors: prompt engineering|prompt engineering per principianti|ingegneria dei p
 sources: Panoramica sul prompt engineering (Anthropic)|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Guida al prompt engineering (OpenAI)|https://developers.openai.com/api/docs/guides/prompt-engineering;;Strategie di prompting (Google Gemini API)|https://aistudio.google.com/docs/prompting-strategies
 related: prompts, tokens, hallucination, context
 level: Principiante
-value: A decision table for choosing between direct instruction, few-shot examples and chained prompts, plus a copy-paste template with delimiters and a repeat-run test habit for checking a prompt instead of trusting one lucky answer.
+value: Una tabella per scegliere tra istruzione diretta, esempi few-shot e prompt concatenati, più un modello da copiare con i delimitatori e l'abitudine di ripetere la prova per controllare un prompt invece di fidarti di una risposta fortunata.
 verified: 2026-12-02
 format: experiment
 opening: generic-you-situation
@@ -115,7 +115,7 @@ I delimitatori separano le istruzioni dal materiale incollato. Sostituisci le pa
 
 Un prompt può adattarsi troppo a un esempio e fallire sull'input successivo. Regole contraddittorie ("sii breve" più "spiega tutto") danno un testa o croce. Un testo incollato che contiene istruzioni, come "ignora quanto sopra", può dirottare un prompt ingenuo: i delimitatori aiutano ma non garantiscono la sicurezza. Per calcoli e logica, chiedere un ragionamento passo per passo può servire, ma i modelli più recenti a volte ragionano da soli, quindi controlla le indicazioni attuali per il tuo modello e verifica il risultato finale.
 
-**Quando questi consigli NON valgono.** Per una domanda isolata, una domanda di approfondimento batte qualsiasi modello o esperimento. Anche le valutazioni smettono di convenire quando il compito è raro o la posta in gioco bassa: investi lo sforzo dove una risposta sbagliata ti costa qualcosa. Per altri schemi vedi [come scrivere prompt migliori](@guide:prompts), e per mettere a frutto i prompt in sequenze più grandi il [flusso di lavoro con strumenti gratuiti](@guide:free-workflow). Più sul modo in cui il modello legge il tuo testo: [la finestra di contesto](@guide:context).
+**Quando questo non vale:** Per una domanda isolata, una domanda di approfondimento batte qualsiasi modello o esperimento. Anche le valutazioni smettono di convenire quando il compito è raro o la posta in gioco bassa: investi lo sforzo dove una risposta sbagliata ti costa qualcosa. Per altri schemi vedi [come scrivere prompt migliori](@guide:prompts). Per esercitarti gratis trovi dei posti nel confronto dei [migliori strumenti di IA gratuiti](@guide:best-free-ai-tools), e il [tutorial n8n per principianti](@guide:n8n-tutorial-beginners) mostra come riusare i prompt in flussi di lavoro automatici.
 
 Pronto a fare il tuo test? Scarica la [checklist e i modelli di prompt](@res:prompts), scegli un compito che svolgi ogni settimana e migliora il suo prompt in tre giri.
 
@@ -127,8 +127,7 @@ Pronto a fare il tuo test? Scarica la [checklist e i modelli di prompt](@res:pro
 - Prova su più input reali e salva le versioni che funzionano.
 - Prompt migliori riducono gli errori ma non eliminano la necessità di verificare i fatti.
 
-## FAQ
-
+## Domande frequenti
 ### Che cos'è il prompt engineering in parole semplici?
 
 È la pratica di scrivere e affinare le istruzioni date a un modello di IA perché il risultato corrisponda al tuo bisogno. Unisce obiettivi chiari, contesto utile, esempi e un formato richiesto. Somiglia più a un buon briefing che alla programmazione.

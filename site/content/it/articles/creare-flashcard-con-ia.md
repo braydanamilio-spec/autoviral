@@ -27,7 +27,7 @@ L'IA può trasformare un mucchio di appunti in flashcard su cui contare? Sì, se
 
 Questa guida parla solo di schede e calendario dei ripassi. Per sapere cosa è consentito a scuola e dove l'IA non dovrebbe pensare al posto tuo, leggi prima [IA per studenti](@guide:ai-tools-for-students).
 
-## Cosa dice la ricerca sullo studio con le schede
+## Che cosa dice la ricerca sullo studio con le schede
 
 Le flashcard sono utili perché ti costringono a richiamare una risposta invece di rileggerla. In un [articolo dell'American Educator che riassume una rassegna di ricerche](https://www.aft.org/ae/fall2013/dunlosky), John Dunlosky valuta le prove di autoverifica e la pratica distribuita (studio diluito nel tempo) tra le strategie più efficaci, e riferisce che la rilettura ha effetti incostanti. Il [manuale di Anki](https://docs.ankiweb.net/background.html) si basa sulle stesse due idee, che chiama richiamo attivo (active recall) e ripetizione dilazionata (spaced repetition).
 
@@ -177,7 +177,7 @@ does not fit: []
 
 Sopravvivono tre schede. La scheda 4 cita una frase che negli appunti non esiste. La scheda 5 ripete una domanda. La scheda 6 mette troppo in una sola risposta.
 
-## Cosa lo script non può cogliere
+## Che cosa lo script non può cogliere
 
 Una scheda può citare perfettamente i tuoi appunti ed essere comunque sbagliata. La citazione potrebbe non sostenere la risposta, la domanda potrebbe essere ambigua, o i tuoi appunti stessi potrebbero contenere un errore. Leggi ogni scheda tenuta e passa questa checklist:
 

@@ -14,7 +14,7 @@ anchors: IA per Excel|IA per i fogli di calcolo|formule Excel con l'IA|corregger
 sources: Copilot in Excel (Supporto Microsoft)|https://support.microsoft.com/en-us/copilot-excel;;Gemini in Fogli Google (Guida di Google)|https://support.google.com/docs/answer/14218565;;Guida al prompt engineering (OpenAI)|https://developers.openai.com/api/docs/guides/prompt-engineering
 related: prompts, hallucination, safety, free-workflow
 level: Principiante
-value: A formula-audit routine with a copy-paste prompt that forces the AI to list its assumptions, a test-table template with edge cases, and a decision rule for when a formula should be replaced by a pivot table or Power Query.
+value: Una routine di controllo delle formule con un prompt da copiare che obbliga l'IA a elencare le proprie ipotesi, un modello di tabella di prova con i casi limite e una regola per decidere quando sostituire una formula con una tabella pivot o con Power Query.
 verified: 2026-12-02
 format: troubleshooting
 opening: myth
@@ -43,7 +43,7 @@ Formula: [formula]. Errore: [messaggio esatto].
 Spiega che cosa non va, dammi una formula corretta per la riga 2 e tre casi di prova da controllare a mano.
 ```
 
-L'ultima frase è la più importante: obbliga l'assistente a dire che aspetto ha una risposta corretta. Usa dieci righe o meno, rese anonime: più dati incolli, più riempi la [finestra di contesto](@guide:context) senza guadagnare precisione. Sostituisci nomi, e-mail e importi, controlla le opzioni sui dati dello strumento (OpenAI le descrive nelle [FAQ sui controlli dei dati](https://help.openai.com/en/articles/7730893-data-controls-faq)) e rispetta le regole del tuo datore di lavoro; vedi [usare l'IA in sicurezza](@guide:safety). La guida ai [prompt efficaci](@guide:prompts) e le [buone pratiche di Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) spiegano perché il contesto cambia i risultati. L'assistente di Microsoft è descritto in [Introduzione a Copilot in Excel](https://support.microsoft.com/en-us/copilot-excel); ciò che ottieni dipende da piano, piattaforma e impostazioni.
+L'ultima frase è la più importante: obbliga l'assistente a dire che aspetto ha una risposta corretta. Usa dieci righe o meno, rese anonime: più dati incolli, più riempi la [finestra di contesto](@guide:context) senza guadagnare precisione. Sostituisci nomi, email e importi, controlla le opzioni sui dati dello strumento (OpenAI le descrive nelle [FAQ sui controlli dei dati](https://help.openai.com/en/articles/7730893-data-controls-faq)) e rispetta le regole del tuo datore di lavoro; vedi [usare l'IA in sicurezza](@guide:safety). La guida ai [prompt efficaci](@guide:prompts) e le [buone pratiche di Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) spiegano perché il contesto cambia i risultati. L'assistente di Microsoft è descritto in [Introduzione a Copilot in Excel](https://support.microsoft.com/en-us/copilot-excel); ciò che ottieni dipende da piano, piattaforma e impostazioni.
 
 ## Sintomo 1: #VALORE! in molte righe
 
@@ -54,7 +54,7 @@ L'ultima frase è la più importante: obbliga l'assistente a dire che aspetto ha
 3. Uno spazio o uno spazio non separabile dentro una cella numerica.
 4. Un intervallo usato dove ci si aspetta un singolo valore.
 
-**Conferma.** Clicca su una cella con errore e usa Formule > Valuta formula, che Microsoft descrive in [Valutare una formula annidata un passaggio alla volta](https://support.microsoft.com/en-us/excel/evaluate-a-nested-formula-one-step-at-a-time). Procedi finché non trovi la prima parte che diventa errore o testo. Per contare i numeri salvati come testo (adatta l'intervallo):
+**Come verificare:** Clicca su una cella con errore e usa Formule > Valuta formula, che Microsoft descrive in [Valutare una formula annidata un passaggio alla volta](https://support.microsoft.com/en-us/excel/evaluate-a-nested-formula-one-step-at-a-time). Procedi finché non trovi la prima parte che diventa errore o testo. Per contare i numeri salvati come testo (adatta l'intervallo):
 
 ```excel
 =SOMMA.PRODOTTO(NON(VAL.NUMERO(B2:B100))*(B2:B100<>""))
@@ -62,7 +62,7 @@ L'ultima frase è la più importante: obbliga l'assistente a dire che aspetto ha
 
 Un valore maggiore di 0 significa che alcune voci sono testo.
 
-**Correzione.** Per la causa 1, restituisci 0 invece di `""` e nascondi gli zeri con un formato numerico, oppure proteggi chi usa il risultato: `=SE(C2="";"";C2*D2)`. Per le cause 2 e 3, converti in una colonna di appoggio e fai puntare la formula lì.
+**Rimedio:** Per la causa 1, restituisci 0 invece di `""` e nascondi gli zeri con un formato numerico, oppure proteggi chi usa il risultato: `=SE(C2="";"";C2*D2)`. Per le cause 2 e 3, converti in una colonna di appoggio e fai puntare la formula lì.
 
 ## Sintomo 2: il totale è sbagliato, o solo la riga 2 sembra giusta
 
@@ -75,9 +75,9 @@ Non compare alcun errore, e per questo è il sintomo pericoloso.
 3. Arrotondamenti applicati troppo presto, che accumulano piccole differenze.
 4. Duplicati contati due volte, o celle vuote trattate come zero quando andrebbero saltate.
 
-**Conferma.** Filtra un cliente e somma gli importi a mano. Poi prova le righe limite: una vuota, un duplicato, un negativo, un valore di testo, un cliente senza ordini (mostra 0 e non un errore?).
+**Come verificare:** Filtra un cliente e somma gli importi a mano. Poi prova le righe limite: una vuota, un duplicato, un negativo, un valore di testo, un cliente senza ordini (mostra 0 e non un errore?).
 
-**Correzione.** Pulisci i nomi in una colonna di appoggio con `=ANNULLA.SPAZI(A2)`, usa una tabella così le righe nuove sono incluse in automatico e arrotonda una sola volta, alla fine. Chiedi all'assistente "una versione che un principiante possa mantenere" invece di una riga astuta.
+**Rimedio:** Pulisci i nomi in una colonna di appoggio con `=ANNULLA.SPAZI(A2)`, usa una tabella così le righe nuove sono incluse in automatico e arrotonda una sola volta, alla fine. Chiedi all'assistente "una versione che un principiante possa mantenere" invece di una riga astuta.
 
 ## Sintomo 3: #N/D, #NOME? o la formula viene rifiutata
 
@@ -88,9 +88,9 @@ Non compare alcun errore, e per questo è il sintomo pericoloso.
 3. **#N/D** da una ricerca a corrispondenza esatta che non trova la chiave: ancora spazi finali, oppure numeri da una parte e testo dall'altra.
 4. Un ordine degli argomenti scambiato, che i modelli producono a volte.
 
-**Conferma.** Di' all'assistente la tua versione e le impostazioni regionali, e chiedi un'alternativa con `INDICE`/`CONFRONTA` se il problema è `CERCA.X`. Controlla la chiave di ricerca con `=VAL.NUMERO(A2)` su entrambi i lati.
+**Come verificare:** Di' all'assistente la tua versione e le impostazioni regionali, e chiedi un'alternativa con `INDICE`/`CONFRONTA` se il problema è `CERCA.X`. Controlla la chiave di ricerca con `=VAL.NUMERO(A2)` su entrambi i lati.
 
-**Correzione.** Usa la funzione compatibile, sostituisci le virgole con il punto e virgola e i nomi inglesi con quelli italiani, e pulisci le colonne chiave. Chiedi direttamente all'assistente: "scrivi la formula con i nomi delle funzioni di Excel in italiano e il punto e virgola".
+**Rimedio:** Usa la funzione compatibile, sostituisci le virgole con il punto e virgola e i nomi inglesi con quelli italiani, e pulisci le colonne chiave. Chiedi direttamente all'assistente: "scrivi la formula con i nomi delle funzioni di Excel in italiano e il punto e virgola".
 
 ## Dimostra la correzione: celle di controllo che non si fidano dell'autore
 
@@ -112,13 +112,13 @@ Chiedi all'assistente quale approccio è adatto prima che scriva una formula di 
 | Pulizia ripetuta di importazioni disordinate | Power Query (Recupera e trasforma dati) | Passaggi ripetibili; richiede un po' di studio |
 | Procedure grandi o ricorrenti | Uno script o un database | Più lavoro iniziale, test più semplici |
 
-Altre insidie: le funzioni volatili che rallentano i file grandi e le "correzioni" dell'IA che cambiano in silenzio un intervallo o un arrotondamento. Le risposte sbagliate dette con sicurezza sono lo schema descritto nella guida alle [allucinazioni dell'IA](@guide:hallucination), e per un assistente gratuito puoi partire dal [flusso di lavoro con strumenti gratuiti](@guide:free-workflow).
+Altre insidie: le funzioni volatili che rallentano i file grandi e le "correzioni" dell'IA che cambiano in silenzio un intervallo o un arrotondamento. La stessa abitudine di verificare prima di fidarsi vale per i dati di ricerca, come in [IA per articoli scientifici](@guide:ai-for-research-papers). Le risposte sbagliate dette con sicurezza sono lo schema descritto nelle [allucinazioni dell'IA](@guide:hallucination), e un assistente gratuito è facile da trovare nella nostra lista dei [migliori strumenti di IA gratuiti](@guide:best-free-ai-tools).
 
-**Quando questo NON vale.** Se il foglio alimenta bilanci, verifiche o cifre regolamentate, prima viene il processo di revisione e di controllo delle modifiche della tua organizzazione, e i suggerimenti dell'IA sono solo bozze. Per un elenco personale usato una volta, questo livello di controllo è più di quanto serva.
+**Quando questo non vale:** Se il foglio alimenta bilanci, verifiche o cifre regolamentate, prima viene il processo di revisione e di controllo delle modifiche della tua organizzazione, e i suggerimenti dell'IA sono solo bozze. Per un elenco personale usato una volta, questo livello di controllo è più di quanto serva.
 
 ## Il passo successivo
 
-Scarica o salva la [checklist gratuita per verificare i fatti dell'IA](@res:hallucination) e tienila accanto al foglio su cui lavori. Le domande sono quelle che tengono onesto il lavoro con le formule dell'IA: da dove viene questo dato, posso confermarlo con un secondo metodo, che cosa succede ai margini.
+Scarica o salva la [checklist gratuita per verificare i fatti dell'IA](@res:hallucination) e tienila accanto al foglio su cui lavori. Le domande sono quelle che tengono onesto il lavoro con le formule dell'IA: da dove viene questo dato, posso confermarlo con un secondo metodo, che cosa succede ai margini. Abbinala alla [guida al prompt engineering](@guide:prompt-engineering-guide) per una routine che puoi riusare su ogni foglio.
 
 ## Punti chiave
 
@@ -127,8 +127,7 @@ Scarica o salva la [checklist gratuita per verificare i fatti dell'IA](@res:hall
 - Dai all'assistente versione, contenuto delle colonne ed errore esatto, e chiedi i casi di prova.
 - Aggiungi una cella di riconciliazione e rendi anonimi i dati che condividi.
 
-## FAQ
-
+## Domande frequenti
 ### ChatGPT può correggere le formule di Excel?
 
 Sì, spesso riesce a spiegare perché una formula fallisce e a proporne una corretta se gli dai la formula, l'errore e una descrizione delle colonne. Non vede il tuo file, quindi prova il risultato su righe che sai calcolare a mano.

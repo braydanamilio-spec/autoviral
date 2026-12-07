@@ -187,7 +187,7 @@ line 3: 1 x 12000 is 12000, text says 12O00
 line 4: items add to 57000, text says 51000
 ```
 
-Tre caratteri sbagliati danno un tasso di errore di appena 3,4 per cento, che sembra buono. Eppure il totale è sbagliato. Il terzo errore, 57000 letto come 51000, non mescola lettere e cifre, quindi lo coglie solo il controllo aritmetico. Per questo un solo punteggio non basta.
+Tre caratteri sbagliati danno un tasso di errore di appena 3,4%, che sembra buono. Eppure il totale è sbagliato. Il terzo errore, 57.000 letto come 51.000, non mescola lettere e cifre, quindi lo coglie solo il controllo aritmetico. Per questo un solo punteggio non basta.
 
 Adatta i pattern di `check_sums` al tuo formato e sostituisci `TRUTH` e `OCR` con il tuo testo. Aggiorna o rimuovi le righe `assert`, che fissano i risultati dell'esempio.
 
@@ -197,7 +197,7 @@ Un assistente in chat può sistemare le righe spezzate o trasformarle in una tab
 
 Per documenti lunghi, vedi [come riassumere PDF con l'IA](@guide:ai-summarize-documents), ed esegui prima l'OCR. Per spostare tabelle in un foglio di calcolo, leggi [IA per Excel](@guide:ai-for-excel). Tieni a portata di mano la [checklist di verifica dei fatti](@res:hallucination) per le cifre che citerai.
 
-## Per approfondire
+## Approfondimento
 
 **Tasso di errore su caratteri e parole.** Lo script calcola la distanza di edit (inserimenti, cancellazioni, sostituzioni) divisa per la lunghezza del testo di riferimento. Il tasso di errore sulle parole fa lo stesso con le parole ed è più severo, perché una sola lettera sbagliata rovina l'intera parola. Entrambi richiedono un riferimento affidabile scritto da una persona.
 

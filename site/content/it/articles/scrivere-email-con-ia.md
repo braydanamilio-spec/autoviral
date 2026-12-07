@@ -33,7 +33,7 @@ Esempio illustrativo (inventato per questa analisi; la situazione è tipica, non
 Scrivi un'email al mio cliente dicendo che il progetto è in ritardo. Rendila professionale.
 ```
 
-Un modello può riempire i vuoti solo con le scelte più medie. Aspettati una bozza con «spero che questa email ti trovi bene», vaghe «circostanze impreviste», delle scuse che sembrano più grandi del problema e spesso una nuova data inventata o un'offerta che non hai mai fatto. Qui il modello non ha niente di sbagliato. Il prompt ha lasciato aperte quattro decisioni, e il modello le ha prese al posto tuo.
+Un modello può riempire i vuoti solo con le scelte più medie. Aspettati una bozza con «spero che questa email ti trovi bene», vaghe «circostanze impreviste», delle scuse che sembrano più grandi del problema e spesso una nuova data inventata o un'offerta che non hai mai fatto. Il difetto non sta nel modello. Il prompt ha lasciato aperte quattro decisioni, e il modello le ha prese al posto tuo.
 
 ## Analisi riga per riga
 
@@ -43,7 +43,7 @@ Un modello può riempire i vuoti solo con le scelte più medie. Aspettati una bo
 | «al mio cliente» | Rapporto, anzianità, nome o cognome | Un'apertura rigida per qualcuno che conosci bene |
 | «il progetto è in ritardo» | Perché, di quanto, cosa succede ora | Motivo inventato, data inventata |
 | «Rendila professionale» | Calda o fredda, di scuse o ferma | Riempitivi aziendali generici |
-| (mancante) | Regole su cosa NON aggiungere | Promesse, sconti, ammissioni di colpa |
+| (mancante) | Regole su cosa non aggiungere | Promesse, sconti, ammissioni di colpa |
 
 Ogni riga corrisponde a una delle cinque parti di una buona richiesta: chi scrive e chi legge, l'obiettivo, i fatti e solo i fatti, tono e lunghezza, e le regole. Il sistema è tutto qui. Il resto della pagina è riscrittura commentata.
 
@@ -120,13 +120,13 @@ Salva anche una nota di stile riutilizzabile e incollala all'inizio di ogni chat
 | Alta | Controversia contrattuale, comunicazione HR, legale o regolamentata | Scrivila tu; l'IA può controllare solo il tono; fai rivedere |
 | Emotiva | Condoglianze, scuse a un amico | Parole tue |
 
-**Privacy.** Le email contengono informazioni di altre persone. Sostituisci password, dati bancari o di carte, numeri di documenti, informazioni sanitarie e condizioni riservate con segnaposto come [CLIENTE] e [IMPORTO], e incolla solo l'ultimo messaggio di una conversazione, non l'intera catena, perché il vecchio testo citato e i dettagli di altri viaggiano con lei. Controlla le impostazioni sui dati del tuo strumento; OpenAI documenta le sue opzioni nelle [FAQ sui controlli dei dati](https://help.openai.com/en/articles/7730893-data-controls-faq). Segui la politica sull'IA del tuo datore di lavoro e leggi la nostra guida a [usare l'IA in sicurezza](@guide:safety).
+**Privacy.** Le email contengono informazioni di altre persone. Sostituisci password, dati bancari o di carte, numeri di documenti, informazioni sanitarie e condizioni riservate con segnaposto come [CLIENTE] e [IMPORTO], e incolla solo l'ultimo messaggio di una conversazione, non l'intera catena, perché il vecchio testo citato e i dettagli di altri viaggiano con essa. Controlla le impostazioni sui dati del tuo strumento; OpenAI documenta le sue opzioni nelle [FAQ sui controlli dei dati](https://help.openai.com/en/articles/7730893-data-controls-faq). Segui la politica sull'IA del tuo datore di lavoro e leggi la nostra guida a [usare l'IA in sicurezza](@guide:safety).
 
 **Aiuti integrati.** Gmail ha [Help me write](https://support.google.com/mail/answer/13955415) e Outlook ha [Copilot](https://support.microsoft.com/en-us/copilot-outlook). La pagina di assistenza di Google dice che Help me write richiede un piano Google Workspace o Google AI idoneo e che gli account personali sono limitati ad alcune regioni (controllato il 2026-12-02), quindi leggi la pagina del tuo fornitore per vedere cosa vale per te.
 
 **Altre insidie.** Gli errori di «rispondi a tutti» e di destinatario sbagliato non si risolvono con parole migliori, quindi controlla A e Cc per ultimi. In una seconda lingua, chiedi una retrotraduzione nella tua per verificare il senso. I fatti che il modello non può conoscere, come il tuo contratto o lo stato del progetto, sono il punto in cui inventa; vedi [allucinazioni dell'IA](@guide:hallucination).
 
-**Quando NON si applica.** Le risposte di routine brevissime («Grazie, ricevuto») non richiedono un sistema. I team con regole di comunicazione rigide, come nella finanza o nella sanità regolamentate, dovrebbero usare solo modelli e strumenti approvati.
+**Quando questo non vale:** Le risposte di routine brevissime («Grazie, ricevuto») non richiedono un sistema. I team con regole di comunicazione rigide, come nella finanza o nella sanità regolamentate, dovrebbero usare solo modelli e strumenti approvati.
 
 ## Porta con te il modello
 

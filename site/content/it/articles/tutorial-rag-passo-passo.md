@@ -15,7 +15,7 @@ sources: Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NL
 code_test: run
 code_data: handbook.md
 related: rag, context, embeddings, mcp-server-tutorial, hallucination
-level: Intermediate
+level: Intermedio
 verified: 2026-12-02
 value: Uno script eseguibile senza dipendenze per chunking e recupero con un banco di prova recall@k, una tabella decisionale per le scelte su chunking e recupero e le falle di sicurezza (prompt injection, controllo degli accessi) che la maggior parte dei tutorial salta.
 format: mini-project
@@ -31,7 +31,7 @@ Se vuoi prima il concetto, leggi la nostra [spiegazione del RAG per principianti
 
 Costruirai un piccolo assistente che risponde a domande su un manuale del personale e cita la sezione usata. Ha due fasi: **indicizzazione** (dividi il documento in chunk, trasformi ciascuno in un'impronta numerica chiamata embedding, li salvi) e **risposta** (calcoli l'embedding della domanda, trovi i chunk più vicini, li incolli nel prompt, dici al modello di rispondere solo a partire da quelli).
 
-Ti servono Python 3 (solo libreria standard), un editor di testo e, facoltativamente, un assistente in chat in cui incollare il prompt finale. Tempo: da 30 a 60 minuti. La fase di embedding in questo progetto è un sostituto giocattolo a bag-of-words, così tutto gira offline; la tappa 5 mostra dove si inserisce un vero modello di embedding. Se non sei sicuro che il RAG sia lo strumento giusto, vedi la nota «quando non si applica» verso la fine.
+Ti servono Python 3 (solo libreria standard), un editor di testo e, facoltativamente, un assistente in chat in cui incollare il prompt finale. Tempo: da 30 a 60 minuti. La fase di embedding in questo progetto è un sostituto giocattolo a bag-of-words, così tutto gira offline; la tappa 5 mostra dove si inserisce un vero modello di embedding. Se non sei sicuro che il RAG sia lo strumento giusto, vedi la nota «Quando questo non vale» verso la fine.
 
 Tutto ciò che segue è stato eseguito da noi in un ambiente Python 3 il 2026-12-02. Gli output mostrati sono quelli che abbiamo osservato sul piccolo file di esempio, non affermazioni sui tuoi documenti. Il manuale di esempio e le domande sono in inglese, come il codice.
 
@@ -162,7 +162,7 @@ Risultato atteso: una risposta come "Fino a 3 giorni a settimana [Remote work]".
 | Documento giusto, paragrafo sbagliato | Chunk troppo grandi | Chunk più piccoli lungo i titoli |
 | Risposta interrotta a metà concetto | Chunk troppo piccoli, nessuna sovrapposizione | Più sovrapposizione, tieni il titolo nel chunk |
 | Non trova codici e termini esatti | Gli embedding li sfumano | Aggiungi la ricerca per parole chiave (ibrida) |
-| Il chunk giusto è sesto | Ordinamento debole | Reranking, oppure alza k |
+| Il chunk giusto arriva solo al sesto posto | Ordinamento debole | Reranking, oppure alza k |
 | Il modello ignora gli estratti | Al prompt manca un confine | Aggiungi "solo gli estratti" e la frase di rifiuto |
 | `FileNotFoundError` | Cartella sbagliata | Esegui dalla cartella che contiene `handbook.md` |
 
@@ -178,7 +178,7 @@ Aggiungi la ricerca ibrida o il reranking solo dopo che la versione base funzion
 
 **Dati in tempo reale.** Se vuoi che l'assistente prenda i dati da strumenti invece che da una cartella statica, vedi il nostro [tutorial sul server MCP](@guide:mcp-server-tutorial). Il RAG riduce le allucinazioni ma non le elimina; vedi [allucinazioni dell'IA](@guide:hallucination).
 
-**Quando NON si applica.** Se l'intero manuale sta comodamente nella finestra di contesto del modello e cambia raramente, incollarlo può essere meglio che costruire una pipeline. Se ti servono risposte esatte e strutturate come dei totali, una query a un database è lo strumento migliore. Una strada senza codice, come caricare file in un assistente basato sulle fonti, va bene per esperimenti personali ma ti dà meno controllo su chunking e recupero; costi e limiti variano, quindi controlla i prezzi, e vedi i migliori strumenti IA gratuiti.
+**Quando questo non vale:** Se l'intero manuale sta comodamente nella finestra di contesto del modello e cambia raramente, incollarlo può essere meglio che costruire una pipeline. Se ti servono risposte esatte e strutturate come dei totali, una query a un database è lo strumento migliore. Una strada senza codice, come caricare file in un assistente basato sulle fonti, va bene per esperimenti personali ma ti dà meno controllo su chunking e recupero; costi e limiti variano, quindi controlla i prezzi, e vedi i [migliori strumenti di IA gratuiti](@guide:best-free-ai-tools).
 
 ## Parti con una checklist
 

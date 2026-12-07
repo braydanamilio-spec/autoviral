@@ -25,7 +25,7 @@ approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when Q
 
 Hai un colloquio tra pochi giorni, nessuno libero per provare e la sensazione che le risposte ti usciranno nell'ordine sbagliato. Puoi **esercitarti a un colloquio di lavoro con l'IA** così: dalle l'annuncio, chiedile di fare l'intervistatore e porre una domanda alla volta, rispondi ad alta voce e solo dopo chiedi un parere. Usa solo storie vere. L'IA è uno sparring partner, non un giudice che stabilisce se verrai assunto.
 
-Questo mini progetto richiede circa una serata. Alla fine avrai una piccola banca di storie, la trascrizione di un colloquio simulato e uno script che controlla le tue risposte scritte.
+Questo mini-progetto richiede circa una serata. Alla fine avrai una piccola banca di storie, la trascrizione di un colloquio simulato e uno script che controlla le tue risposte scritte.
 
 ## Che cosa costruisci
 
@@ -59,7 +59,7 @@ Molte domande da colloquio chiedono un esempio. Una struttura diffusa è STAR. I
 - **Action (azione):** i passi specifici che hai compiuto.
 - **Result (risultato):** che cosa è successo e che cosa hai imparato.
 
-La stessa pagina suggerisce di abbinare gli esempi alla descrizione del ruolo e di attingere a lavoro, casa o volontariato. L'[ufficio carriere del MIT](https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews) consiglia di preparare da tre a cinque storie adattabili. Suggerisce anche di dedicare la maggior parte della risposta alle tue azioni, con circa il 60 per cento come riferimento, e di dire "io" per la tua parte.
+La stessa pagina suggerisce di abbinare gli esempi alla descrizione del ruolo e di attingere a lavoro, casa o volontariato. L'[ufficio carriere del MIT](https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews) consiglia di preparare da tre a cinque storie adattabili. Suggerisce anche di dedicare la maggior parte della risposta alle tue azioni, con circa il 60% come riferimento, e di dire "io" per la tua parte.
 
 Scrivi ogni storia come quattro brevi appunti, non come un copione. Se non hai esperienze retribuite, usa un progetto di un corso, un'associazione o una responsabilità in famiglia. Se un risultato non ha un numero, di' a parole che cosa è cambiato. Non inventarne mai uno.
 
@@ -153,7 +153,7 @@ draft ['action part is thin', "more 'we' than 'I' in action", 'unconfirmed numbe
 revised []
 ```
 
-La velocità di 130 parole al minuto e il limite di due minuti sono ipotesi per questo esercizio, non standard. Cronometrati una volta e cambiali. La soglia del 40 per cento è volutamente più larga di quella indicata dal MIT, così segnala solo le parti di azione chiaramente povere.
+La velocità di 130 parole al minuto e il limite di due minuti sono ipotesi per questo esercizio, non standard. Cronometrati una volta e cambiali. La soglia del 40% è volutamente più larga di quella indicata dal MIT, così segnala solo le parti di azione chiaramente povere.
 
 Attenzione: lo schema `[a-z0-9']+` e il controllo su "I" e "we" sono pensati per l'inglese; in italiano le lettere accentate spezzano le parole e "io" e "noi" non vengono riconosciuti, quindi non fidarti del conteggio delle parole, dei controlli su lunghezza e azione o della segnalazione sul "noi".
 

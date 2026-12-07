@@ -94,7 +94,7 @@ ffmpeg -f lavfi -i "testsrc2=size=640x360:rate=30:duration=40" -f lavfi -i "aeva
 
 Due lezioni. Primo, leggi la riga "Normalization Type". La documentazione dice che la modalità lineare richiede tutti e quattro i valori misurati, un loudness range target non inferiore a quello della sorgente e un guadagno che non spinga il true peak oltre il tuo limite; altrimenti ripiega sulla modalità **dinamica**, che cambia il livello nel tempo. Secondo, la modalità dinamica non ha centrato esattamente il target estremo: l'uscita misurava -5,24 LUFS per un target di -5, con il true peak al limite di -1,5. Misura sempre il file in uscita.
 
-Abbiamo anche eseguito un passaggio singolo a -16 senza `-ar 48000`: l'audio in uscita risultava a **96000 Hz**. La documentazione spiega che la modalità dinamica sovracampiona a 192 kHz per rilevare i true peak e dice di impostare esplicitamente la frequenza di uscita.
+Abbiamo anche eseguito un passaggio singolo a -16 senza `-ar 48000`: l'audio in uscita risultava a **96.000 Hz**. La documentazione spiega che la modalità dinamica sovracampiona a 192 kHz per rilevare i true peak e dice di impostare esplicitamente la frequenza di uscita.
 
 ## In alternativa, normalizza con Audacity
 
@@ -204,7 +204,7 @@ Per misurare un tuo file, esporta un WAV a 48 kHz e 16 bit (`ffmpeg -i in.mp4 -v
 
 Per il resto del flusso di lavoro leggi [strumenti video IA gratuiti](@guide:free-ai-video-tools), [IA per YouTuber](@guide:ai-for-youtube-creators), [creare sottotitoli SRT](@guide:srt-subtitles) e la nostra [checklist del flusso di lavoro IA gratuito](@res:free-workflow). Se le voci IA fanno parte del tuo video, consulta [la nostra informativa sui contenuti IA](@page:ai) per vedere come etichettiamo le nostre.
 
-## Per approfondire
+## Approfondimento
 
 **Gating.** Il misuratore usa blocchi di 400 ms con sovrapposizione del 75%. I blocchi pari o inferiori a -70 LKFS vengono scartati, poi quelli più di 10 LU sotto la media rimanente. Per questo l'ultimo controllo dello script, che aggiunge silenzio, quasi non sposta il risultato.
 

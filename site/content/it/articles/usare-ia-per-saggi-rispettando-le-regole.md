@@ -36,7 +36,7 @@ Non esiste un'unica regola valida in tutto il mondo. Due pagine universitarie uf
 | Che cosa va dichiarato? | L'uso dell'IA, compresi gli strumenti di traduzione, parafrasi e gestione dei riferimenti; la correzione elementare di ortografia e grammatica è esclusa | Se l'IA è stata usata a supporto della prova, indicando lo strumento e descrivendone l'uso |
 | Che cosa ti può essere chiesto di mostrare? | Si consiglia di conservare traccia dell'uso e copie degli output dell'IA | Prompt, output e le modifiche che hai apportato |
 
-Entrambe le pagine sono state lette il 5 dicembre 2026 e possono cambiare. Valgono per i loro studenti, non per te, a meno che tu non studi lì. Quella che conta è l'indicazione del tuo docente per questo compito.
+Entrambe le pagine sono state lette il 2026-12-05 e possono cambiare. Valgono per i loro studenti, non per te, a meno che tu non studi lì. Quella che conta è l'indicazione del tuo docente per questo compito.
 
 ## Prima di aprire lo strumento di IA
 
@@ -100,7 +100,7 @@ Il registro richiede un minuto per sessione e risponde a quasi tutte le domande 
 | (data) | (nome e versione) | Lacune nella mia scaletta | Aggiunto un controargomento scritto da me |
 | (data) | (nome e versione) | Significato di un termine | Verificato sul libro di testo del corso |
 
-Aiuta anche se qualcuno dubita che il lavoro sia tuo. I software di rilevamento possono sbagliare: i rilevatori di testi scritti dall'IA non sono sempre affidabili. Bozze e appunti mostrano come è cresciuto il saggio.
+Aiuta anche se qualcuno dubita che il lavoro sia tuo. I software di rilevamento possono sbagliare, come spiega la guida su [quanto sono affidabili i rilevatori di testi scritti dall'IA](@guide:ai-writing-detectors). Bozze e appunti mostrano come è cresciuto il saggio.
 
 ## Dichiara e cita ciò che hai usato
 
@@ -112,7 +112,7 @@ Ecco una dichiarazione da adattare. Cancella ogni parte che non è vera.
 
 ```text
 Dichiarazione sull'uso dell'IA
-Ho usato [strumento, versione, azienda, link] in data [date].
+Ho usato [strumento, versione, azienda, link] in data [data].
 L'ho usato per: [spiegare concetti / mettere alla prova la scaletta / segnalare frasi poco chiare].
 Non l'ho usato per: [scrivere o riscrivere il testo del saggio].
 Ho verificato tutti i fatti e le fonti nelle pubblicazioni originali.

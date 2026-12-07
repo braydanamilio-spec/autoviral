@@ -6,7 +6,7 @@ date: 2026-11-29
 order: 12
 related: agents, claude-code, rag
 seo_title: Cos'è MCP in ambito IA: guida per principianti
-value: A copy-paste minimal MCP server, a threat-to-mitigation table based on the spec's own security principles and a pre-install checklist for third-party servers.
+value: Un server MCP minimo da copiare e incollare, una tabella che abbina ogni minaccia alla sua contromisura in base ai principi di sicurezza della specifica e una checklist da usare prima di installare server di terzi.
 verified: 2026-12-02
 sources: Introducing the Model Context Protocol (Anthropic, 25 Nov 2024)|https://www.anthropic.com/news/model-context-protocol;;MCP specification|https://modelcontextprotocol.io/specification/latest;;Build an MCP server (official quickstart)|https://modelcontextprotocol.io/docs/develop/build-server;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/
 format: explainer-deep
@@ -58,7 +58,7 @@ Il flusso ha cinque passaggi. Configuri un server nella tua app di IA. L'app chi
 
 Regola pratica: **gli strumenti fanno cose, le risorse forniscono informazioni, i prompt forniscono punti di partenza.** Un server può offrire uno solo dei tre tipi o tutti, e non ogni app supporta ogni concetto, quindi controlla la documentazione dell'app che usi.
 
-I server girano anche in due posti. I **server locali** girano sul tuo computer, spesso avviati dalla tua app, e possono raggiungere tutto ciò che raggiunge il tuo utente. I **server remoti** girano su internet, di solito gestiti da un fornitore, quindi affidi a quel fornitore le tue richieste e i tuoi dati. Nessuno dei due è sicuro per definizione. La domanda giusta è: chi ha scritto questo server, a che cosa può accedere e che cosa fa con i miei dati? In pratica MCP è uno dei modi con cui un [agente di IA](@guide:agents) ottiene mani e occhi, strumenti come [Claude Code](@guide:claude-code) possono usare i server per estendere ciò che sanno fare e un server può essere il ponte attraverso cui un assistente recupera dati, in affiancamento al [RAG](@guide:rag).
+I server possono girare in due posti. I **server locali** girano sul tuo computer, spesso avviati dalla tua app, e possono raggiungere tutto ciò che raggiunge il tuo utente. I **server remoti** girano su internet, di solito gestiti da un fornitore, quindi affidi a quel fornitore le tue richieste e i tuoi dati. Nessuno dei due è sicuro per definizione. La domanda giusta è: chi ha scritto questo server, a che cosa può accedere e che cosa fa con i miei dati? In pratica MCP è uno dei modi con cui un [agente di IA](@guide:agents) ottiene mani e occhi, strumenti come [Claude Code](@guide:claude-code) possono usare i server per estendere ciò che sanno fare e un server può essere il ponte attraverso cui un assistente recupera dati, in affiancamento al [RAG](@guide:rag).
 
 ## Un server minimo (Python, stdio)
 
@@ -97,7 +97,7 @@ La **prompt injection** è il testo che il modello legge, in una pagina web, in 
 
 Prima di installare un server di terzi rispondi a cinque domande: chi lo mantiene e puoi leggerne il codice sorgente; quali permessi o ambiti esatti richiede; se gira in locale con i tuoi diritti di utente o da remoto con i tuoi dati che escono dalla macchina; se puoi partire con un account usa e getta e un accesso in sola lettura; e se sai come rimuoverlo e revocarne il token. Poi parti in piccolo: un caso d'uso a basso rischio, come una cartella di appunti non sensibili, sola lettura, approvazione manuale attiva, dati innocui di prova, e allarga passo dopo passo.
 
-**Quando questi consigli NON valgono:** se usi solo i connettori integrati di un'app ospitata con una policy gestita da un amministratore, buona parte di questo viene gestita per te, anche se l'idea del privilegio minimo resta valida. E per un compito una tantum, un semplice script o una chiamata API può essere più comodo di MCP.
+**Quando questo non vale:** se usi solo i connettori integrati di un'app ospitata con una policy gestita da un amministratore, buona parte di questo viene gestita per te, anche se l'idea del privilegio minimo resta valida. E per un compito una tantum, un semplice script o una chiamata API può essere più comodo di MCP.
 
 Stai per dare degli strumenti a un assistente? Scarica la nostra [checklist gratuita per progettare un agente](@res:agents) e ripassa obiettivo, strumenti, limiti e punti di revisione prima di collegare qualsiasi cosa.
 

@@ -124,7 +124,7 @@ Di' dove andrà il testo. "Lo incollerò in un campo email semplice, quindi scri
 
 La guida di Anthropic suggerisce di dire al modello cosa fare, non solo cosa evitare. Dice anche che lo stile del prompt può influenzare lo stile della risposta, quindi un prompt con meno Markdown può portare a una risposta con meno Markdown. Consideralo qualcosa da provare con il tuo strumento, non una garanzia.
 
-Se vuoi lo stesso formato in ogni conversazione, metti la regola in un system prompt o nelle istruzioni personalizzate del tuo strumento.
+Se vuoi lo stesso formato in ogni conversazione, metti la regola in un prompt di sistema o nelle istruzioni personalizzate del tuo strumento.
 
 ## Leggi una risposta dell'IA con lo stesso occhio
 

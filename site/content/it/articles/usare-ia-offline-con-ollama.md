@@ -228,9 +228,7 @@ OLLAMA_CONTEXT_LENGTH=8192 ollama serve
 - **Il download fallisce dietro una rete aziendale.** Potrebbe servirti un proxy. Vedi le FAQ e chiedi prima al tuo reparto IT.
 - **Risposte sicure ma sbagliate.** I modelli piccoli possono inventare fatti. Verifica tutto ciò che conta su una fonte primaria.
 
-## Quando questo consiglio non vale
-
-Questa pagina riguarda una persona su un computer. Un server condiviso da un team richiede autenticazione, log, aggiornamenti e un responsabile. Un ambiente di lavoro regolamentato può vietare software non approvato, anche se funziona offline. Abbiamo testato solo la modalità offline dello script. Per questa pagina non abbiamo fatto benchmark di modelli o hardware, quindi non facciamo affermazioni sulla velocità.
+**Quando questo non vale:** Questa pagina riguarda una persona su un computer. Un server condiviso da un team richiede autenticazione, log, aggiornamenti e un responsabile. Un ambiente di lavoro regolamentato può vietare software non approvato, anche se funziona offline. Abbiamo testato solo la modalità offline dello script. Per questa pagina non abbiamo fatto benchmark di modelli o hardware, quindi non facciamo affermazioni sulla velocità.
 
 ## Domande frequenti
 

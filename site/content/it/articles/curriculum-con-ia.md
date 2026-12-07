@@ -27,7 +27,7 @@ Riscrivi il mio curriculum. Rendilo fantastico.
 
 Quel prompt di una riga è il primo errore più comune, e spiega quasi tutti gli altri. Un modello senza fatti e senza regole scriverà la persona che suona meglio possibile, e quella persona potrebbe avere "guidato un team di dodici persone" e "padroneggiato Kubernetes" quando tu non hai fatto né l'una né l'altra cosa. Creare un **curriculum con l'IA** non significa avere una macchina della verità. L'IA è un redattore che prevede testo scorrevole a partire da qualunque cosa tu le dia.
 
-Questa pagina è organizzata come un elenco di errori che le persone commettono, ognuno con cosa succede, perché succede e come rimediare. Correggili in ordine e otterrai un CV che sia un recruiter sia uno strumento di screening possono leggere, e che puoi difendere riga per riga in un colloquio. Gli stessi consigli valgono che tu dica curriculum o CV, e che tu usi un chatbot gratuito o un generatore dedicato.
+Questa pagina è organizzata come un elenco di errori che le persone commettono, ognuno con che cosa succede, perché succede e come rimediare. Correggili in ordine e otterrai un CV che sia un recruiter sia uno strumento di screening possono leggere, e che puoi difendere riga per riga in un colloquio. Gli stessi consigli valgono che tu dica curriculum o CV, e che tu usi un chatbot gratuito o un generatore dedicato.
 
 ## Dove l'IA aiuta nel curriculum e dove fa danni
 
@@ -41,13 +41,13 @@ Perché un modello affermi cose false con sicurezza è spiegato nella nostra gui
 
 ### Errore 1: non dare all'IA nulla su cui lavorare
 
-**Cosa succede:** incolli un vecchio CV scarno e chiedi di migliorarlo, così il modello riempie i vuoti con riempitivi plausibili.
+**Che cosa succede:** incolli un vecchio CV scarno e chiedi di migliorarlo, così il modello riempie i vuoti con riempitivi plausibili.
 **Perché:** un modello linguistico deve produrre qualcosa, e senza fatti il testo più probabile è quello generico.
 **Rimedio:** prima di aprire qualsiasi strumento, scrivi un documento semplice chiamato "fatti di partenza". Contiene, per ogni lavoro, il datore di lavoro, il tuo ruolo, mese di inizio e di fine e le tue responsabilità. Aggiungi i risultati che puoi dimostrare, gli strumenti divisi in "ogni giorno", "a volte" e "solo un poco", e la formazione con le date. Segna con un punto interrogativo tutto ciò di cui non sei sicuro. Se non conosci un numero, lascialo fuori, oppure cercalo in un vecchio report o in una dashboard. Una frase credibile senza cifre vale più di un'invenzione dall'aria precisa.
 
 ### Errore 2: saltare l'annuncio di lavoro
 
-**Cosa succede:** la riscrittura suona curata ma non usa nulla del linguaggio del datore di lavoro, così un recruiter stanco o una ricerca per parole chiave non trova nulla che corrisponda.
+**Che cosa succede:** la riscrittura suona curata ma non usa nulla del linguaggio del datore di lavoro, così un recruiter stanco o una ricerca per parole chiave non trova nulla che corrisponda.
 **Perché:** se l'annuncio dice "gestione degli stakeholder" e il tuo CV dice "gestire le persone", forse descrivi la stessa competenza con parole diverse.
 **Rimedio:** incolla l'annuncio in una nuova chat e chiedi solo un elenco, senza ancora riscrivere:
 
@@ -61,7 +61,7 @@ Poi decidi tu quali punti sono veri nel tuo caso. Usare le parole del datore di 
 
 ### Errore 3: riscrivere tutto il CV in un colpo solo
 
-**Cosa succede:** i dettagli di un lavoro finiscono in un altro, e non sai più da dove arrivi ogni riga.
+**Che cosa succede:** i dettagli di un lavoro finiscono in un altro, e non sai più da dove arrivi ogni riga.
 **Perché:** un prompt lungo con molti ruoli dà al modello più spazio per mescolare e levigare.
 **Rimedio:** riscrivi un ruolo alla volta. Dai al modello i fatti di partenza di quel lavoro, l'elenco delle parole chiave e regole severe: "Sei un redattore. Non aggiungi fatti. Usa solo le informazioni che ho fornito. Se manca un numero, scrivi [NUMERO?] invece di indovinare. Inizia ogni punto con un verbo forte, massimo 20 parole. Dai da 4 a 6 punti ed elenca tutto ciò di cui non eri sicuro."
 
@@ -71,7 +71,7 @@ La nostra [guida a scrivere prompt](@guide:prompts) spiega perché le regole fun
 
 ### Errore 4: fidarsi della bozza senza verificare i fatti
 
-**Cosa succede:** passano inosservate piccole promozioni silenziose. È il passaggio che si salta, ed è quello che ti protegge.
+**Che cosa succede:** passano inosservate piccole promozioni silenziose. È il passaggio che si salta, ed è quello che ti protegge.
 **Perché:** i verbi salgono di grado perché i verbi più forti suonano meglio.
 **Rimedio:** affianca la bozza ai fatti di partenza e segna ogni punto verde, giallo o rosso. Verde corrisponde esattamente ai fatti, quindi tienilo. Giallo è più forte o più vago della verità, quindi attenua il verbo o aggiungi il dettaglio reale. Rosso non compare affatto nei tuoi fatti, quindi cancellalo. Controlla anche date, ruoli, dimensioni dei team e nomi degli strumenti. La nostra [checklist di verifica dei fatti](@res:hallucination) è un modo stampabile per farlo. Un tipico giallo è così:
 
@@ -86,7 +86,7 @@ Le bugie silenziose più comuni sono "ho aiutato con" che diventa "ho guidato", 
 
 ### Errore 5: ignorare come il software legge il file
 
-**Cosa succede:** un bel layout perde contenuti quando un sistema di tracciamento delle candidature, o ATS, lo analizza.
+**Che cosa succede:** un bel layout perde contenuti quando un sistema di tracciamento delle candidature, o ATS, lo analizza.
 **Perché:** i sistemi cambiano da azienda ad azienda, e nessuno dall'esterno può promettere come uno di essi ti valuterà, quindi considera i consigli un modo per evitare guasti, non una formula magica.
 **Rimedio:** parti dalle indicazioni di un centro di orientamento. Il [career center della Santa Clara University](https://www.scu.edu/careercenter/toolkit/job-scan-common-ats-resume-formatting-mistakes/) avverte che intestazioni, piè di pagina e tabelle potrebbero non essere letti correttamente e chiede formati di data coerenti.
 
@@ -94,13 +94,13 @@ Altri suggerimenti comuni, che quella pagina non copre necessariamente, sono un 
 
 ### Errore 6: perdere la propria voce
 
-**Cosa succede:** il profilo sembra un volantino, con frasi come "professionista orientato ai risultati" che i selezionatori vedono in tanti CV.
+**Che cosa succede:** il profilo sembra un volantino, con frasi come "professionista orientato ai risultati" che i selezionatori vedono in tanti CV.
 **Perché:** il modello pesca la formulazione più comune.
-**Rimedio:** leggi il profilo ad alta voce. Se suona come una pubblicità, riscrivilo in modo semplice: cosa fai e per chi. Chiedi tre opzioni e combina le parti che preferisci, oppure incolla due paragrafi che hai scritto spontaneamente e chiedi al modello di imitarne il tono. L'autore resti tu; lo strumento è il redattore.
+**Rimedio:** leggi il profilo ad alta voce. Se suona come una pubblicità, riscrivilo in modo semplice: che cosa fai e per chi. Chiedi tre opzioni e combina le parti che preferisci, oppure incolla due paragrafi che hai scritto spontaneamente e chiedi al modello di imitarne il tono. L'autore sei tu; lo strumento è il redattore.
 
 ### Errore 7: caricare tutto senza pensare a privacy o equità
 
-**Cosa succede:** indirizzo, numero di telefono e storia lavorativa finiscono su un sito di cui non hai mai letto l'informativa sui dati.
+**Che cosa succede:** indirizzo, numero di telefono e storia lavorativa finiscono su un sito di cui non hai mai letto l'informativa sui dati.
 **Perché:** i generatori dedicati sono facili da avviare e la pagina sulla privacy è facile da saltare.
 **Rimedio:** leggi l'informativa, togli i dettagli che non servono in fase di bozza e consulta la nostra guida a [usare l'IA in sicurezza](@guide:safety).
 
@@ -134,11 +134,11 @@ Consideralo un test rapido, non una prova. Un modello che controlla un modello p
 
 Altri modi di fallire: parole chiave ammassate che rendono i punti illeggibili, date "levigate" per nascondere un buco, elenchi di strumenti che mescolano l'uso quotidiano con un solo tutorial, e ogni punto che inizia con lo stesso verbo perché lo chiedeva il prompt. Un'affermazione gonfiata, inoltre, è facile da mettere alla prova in un colloquio o in una selezione tecnica.
 
-**Quando questo consiglio NON si applica.** CV accademici, candidature in ambito medico, legale e pubblico, e qualsiasi Paese o settore con formati fissi e titoli verificati seguono regole proprie, e alcuni richiedono moduli specifici. Anche le segnalazioni e le reti personali cambiano il quadro, perché una persona legge il tuo CV per prima. In questi casi usa l'IA solo per correggere le bozze e segui il modello ufficiale.
+**Quando questo non vale:** i CV accademici, candidature in ambito medico, legale e pubblico, e qualsiasi Paese o settore con formati fissi e titoli verificati seguono regole proprie, e alcuni richiedono moduli specifici. Anche le segnalazioni e le reti personali cambiano il quadro, perché una persona legge il tuo CV per prima. In questi casi usa l'IA solo per correggere le bozze e segui il modello ufficiale.
 
 ## Provalo con un prompt riutilizzabile
 
-Non devi inventare questi prompt da zero. Prendi il nostro foglio gratuito di modelli di prompt, che include un prompt in stile redattore con la regola "non aggiungere fatti" da adattare. Scarica il [foglio di modelli di prompt](@res:prompts), incolla i tuoi fatti di partenza e lavora un ruolo alla volta. Se stai confrontando gli strumenti in cui usarlo, il nostro elenco dei migliori strumenti IA gratuiti è un buon punto di partenza, e se più avanti vuoi automatizzare le attività ripetitive della ricerca di lavoro, il tutorial su n8n per principianti mostra come si costruisce un flusso semplice.
+Non devi inventare questi prompt da zero. Prendi il nostro cheat sheet gratuito di modelli di prompt, che include un prompt in stile redattore con la regola "non aggiungere fatti" da adattare. Scarica il [cheat sheet dei modelli di prompt](@res:prompts), incolla i tuoi fatti di partenza e lavora un ruolo alla volta. Se stai confrontando gli strumenti in cui usarlo, il nostro elenco dei [migliori strumenti di IA gratuiti](@guide:best-free-ai-tools) è un buon punto di partenza, e se più avanti vuoi automatizzare le attività ripetitive della ricerca di lavoro, il [tutorial su n8n per principianti](@guide:n8n-tutorial-beginners) mostra come si costruisce un flusso semplice.
 
 ## Punti chiave
 

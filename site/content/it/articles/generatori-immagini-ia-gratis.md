@@ -29,7 +29,7 @@ Di seguito trovi sei miti comuni, ciascuno con ciò che è vero e la prova che p
 
 ### Mito 1: «Gratis vuol dire senza vincoli»
 
-**Cosa è vero:** i piani gratuiti di solito scambiano comodità con restrizioni. I numeri esatti variano da prodotto a prodotto e cambiano, quindi leggi la pagina dei piani aggiornata di ogni strumento.
+**Che cosa è vero:** i piani gratuiti di solito scambiano comodità con restrizioni. I numeri esatti variano da prodotto a prodotto e cambiano, quindi leggi la pagina dei piani aggiornata di ogni strumento.
 
 | Limite tipico del piano gratuito | Cosa fare |
 | --- | --- |
@@ -39,19 +39,19 @@ Di seguito trovi sei miti comuni, ciascuno con ciò che è vero e la prova che p
 | Uso commerciale limitato | Leggi la licenza prima di usare le immagini per un'attività |
 | Gallerie pubbliche | Alcuni servizi mostrano pubblicamente le creazioni del piano gratuito; controlla prima di caricare materiale privato |
 
-**Prova:** le pagine dei piani e delle condizioni dello strumento che usi, alla data in cui generi. Salvane una copia. Per una panoramica più ampia delle opzioni gratuite per scrittura, immagini e automazione, esistono raccolte dei migliori strumenti IA gratuiti e c'è la nostra [guida al flusso di lavoro gratuito](@guide:free-workflow).
+**Prove:** le pagine dei piani e delle condizioni dello strumento che usi, alla data in cui generi. Salvane una copia. Per una panoramica più ampia delle opzioni gratuite per scrittura, immagini e automazione, vedi i [migliori strumenti di IA gratuiti](@guide:best-free-ai-tools) e la nostra [guida al flusso di lavoro gratuito](@guide:free-workflow).
 
 ### Mito 2: «Ho scritto io il prompt, quindi il copyright è mio»
 
-**Cosa è vero:** le condizioni dello strumento possono concederti certi diritti, ma le condizioni sono un contratto, non il diritto d'autore. L'U.S. Copyright Office ha affermato che il diritto d'autore protegge materiale con sufficiente paternità umana, che i soli prompt in genere non bastano e che le modifiche o le composizioni fatte da persone possono essere protette. In altri paesi le regole sono diverse.
+**Che cosa è vero:** le condizioni dello strumento possono concederti certi diritti, ma le condizioni sono un contratto, non il diritto d'autore. L'U.S. Copyright Office ha affermato che il diritto d'autore protegge materiale con sufficiente paternità umana, che i soli prompt in genere non bastano e che le modifiche o le composizioni fatte da persone possono essere protette. In altri paesi le regole sono diverse.
 
-**Prova:** le [pagine sull'IA del Copyright Office](https://www.copyright.gov/ai/). In pratica contano le tue modifiche, il tuo compositing e la tua selezione, e un'immagine puramente generata può avere una protezione limitata.
+**Prove:** le [pagine sull'IA del Copyright Office](https://www.copyright.gov/ai/). In pratica contano le tue modifiche, il tuo compositing e la tua selezione, e un'immagine puramente generata può avere una protezione limitata.
 
 ### Mito 3: «Un prompt abbastanza buono sistema mani, volti e testo»
 
-**Cosa è vero:** prompt migliori migliorano composizione, stile e atmosfera, ma i modelli di immagini imparano schemi visivi, non le regole dell'ortografia o dell'anatomia. Tendono a faticare con il testo dentro le immagini, mani e volti, loghi e marchi reali, personaggi identici in molte immagini e diagrammi o grafici precisi. Se la cavano discretamente con illustrazioni, sfondi astratti, immagini d'atmosfera e schizzi di concetto rapidi.
+**Che cosa è vero:** prompt migliori migliorano composizione, stile e atmosfera, ma i modelli di immagini imparano schemi visivi, non le regole dell'ortografia o dell'anatomia. Tendono a faticare con il testo dentro le immagini, mani e volti, loghi e marchi reali, personaggi identici in molte immagini e diagrammi o grafici precisi. Se la cavano discretamente con illustrazioni, sfondi astratti, immagini d'atmosfera e schizzi di concetto rapidi.
 
-**Prova:** ingrandisci qualunque output a grandezza piena e guarda mani, occhi, bordi e lettere. Un prompt strutturato aiuta comunque con tutto il resto:
+**Prove:** ingrandisci qualunque output a grandezza piena e guarda mani, occhi, bordi e lettere. Un prompt strutturato aiuta comunque con tutto il resto:
 
 ```
 Soggetto: [cosa c'è nell'immagine]
@@ -66,21 +66,21 @@ Chiedere «spazio vuoto per un titolo» ti permette di aggiungere testo vero in 
 
 ### Mito 4: «Se il piano consente l'uso commerciale, sono coperto»
 
-**Cosa è vero:** una clausola sull'uso commerciale risponde a una sola domanda. Non dice nulla sul fatto che l'immagine somigli a un artista vivente, a un marchio o a una persona reale. Prompt che imitano lo stile di un artista nominato, includono marchi registrati o ritraggono persone reali senza permesso possono causare problemi di reputazione e legali anche dove la legge è incerta. Anche caricare foto di altre persone, di bambini o materiale riservato solleva questioni sui dati: controlla se il servizio usa prompt o caricamenti per migliorare i propri modelli.
+**Che cosa è vero:** una clausola sull'uso commerciale risponde a una sola domanda. Non dice nulla sul fatto che l'immagine somigli a un artista vivente, a un marchio o a una persona reale. Prompt che imitano lo stile di un artista nominato, includono marchi registrati o ritraggono persone reali senza permesso possono causare problemi di reputazione e legali anche dove la legge è incerta. Anche caricare foto di altre persone, di bambini o materiale riservato solleva questioni sui dati: controlla se il servizio usa prompt o caricamenti per migliorare i propri modelli.
 
-**Prova:** le condizioni del piano che hai usato, più la tua revisione dell'immagine finita. Per le basi sulla privacy vedi [usare l'IA in sicurezza](@guide:safety). Se l'immagine è centrale per un prodotto, una pubblicità o un contratto, parlane con un professionista qualificato. Niente di tutto questo è consulenza legale.
+**Prove:** le condizioni del piano che hai usato, più la tua revisione dell'immagine finita. Per le basi sulla privacy vedi [usare l'IA in sicurezza](@guide:safety). Se l'immagine è centrale per un prodotto, una pubblicità o un contratto, parlane con un professionista qualificato. Niente di tutto questo è consulenza legale.
 
 ### Mito 5: «Nessuno ha bisogno di sapere che è generata dall'IA»
 
-**Cosa è vero:** alcune piattaforme chiedono di dichiararlo, e un'immagine IA di un evento, di un risultato di prodotto o di una persona «reale» può ingannare i lettori. YouTube, per esempio, ha regole sui contenuti realistici alterati o sintetici. Separatamente, le indicazioni di Google dicono che i contenuti generati dall'IA sono valutati in base all'utilità e che contenuti di scarso valore prodotti in massa possono violare le regole antispam, quindi le immagini dovrebbero servire la pagina e non solo riempirla.
+**Che cosa è vero:** alcune piattaforme chiedono di dichiararlo, e un'immagine IA di un evento, di un risultato di prodotto o di una persona «reale» può ingannare i lettori. YouTube, per esempio, ha regole sui contenuti realistici alterati o sintetici. Separatamente, le indicazioni di Google dicono che i contenuti generati dall'IA sono valutati in base all'utilità e che contenuti di scarso valore prodotti in massa possono violare le regole antispam, quindi le immagini dovrebbero servire la pagina e non solo riempirla.
 
-**Prova:** la [pagina di aiuto di YouTube sulla dichiarazione](https://support.google.com/youtube/answer/14328491) e le [indicazioni di Google sui contenuti di IA generativa](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content). Etichetta le immagini che potrebbero essere scambiate per fotografie.
+**Prove:** la [pagina di aiuto di YouTube sulla dichiarazione](https://support.google.com/youtube/answer/14328491) e le [indicazioni di Google sui contenuti di IA generativa](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content). Etichetta le immagini che potrebbero essere scambiate per fotografie.
 
 ### Mito 6: «Le content credentials dimostreranno sempre da dove viene un'immagine»
 
-**Cosa è vero:** alcuni strumenti allegano dati di provenienza nel formato descritto dallo [standard C2PA](https://c2pa.org/). Il supporto varia, e i metadati possono andare persi quando le immagini vengono risalvate, modificate o caricate su certe piattaforme. È un extra utile, non la tua unica prova.
+**Che cosa è vero:** alcuni strumenti allegano dati di provenienza nel formato descritto dallo [standard C2PA](https://c2pa.org/). Il supporto varia, e i metadati possono andare persi quando le immagini vengono risalvate, modificate o caricate su certe piattaforme. È un extra utile, non la tua unica prova.
 
-**Prova:** apri il file esportato in un visualizzatore di metadati o credenziali, poi risalvalo e controlla di nuovo. Se i dati sono spariti, deve essere il tuo registro a portare la prova (modello qui sotto).
+**Prove:** apri il file esportato in un visualizzatore di metadati o credenziali, poi risalvalo e controlla di nuovo. Se i dati sono spariti, deve essere il tuo registro a portare la prova (modello qui sotto).
 
 Se le tue immagini fanno parte di un video o di una serie di contenuti, il nostro [articolo sugli strumenti video gratuiti](@guide:free-ai-video-tools) e il [flusso di scrittura con IA](@guide:ai-content-writing-workflow) mostrano come si incastrano i pezzi.
 
@@ -123,9 +123,7 @@ Le condizioni cambiano, e «le condizioni dicevano così quando l'ho creata» è
 - **Accessibilità:** scrivi un testo alternativo che descriva ciò che l'immagine mostra, non il prompt.
 - **Sorprese nell'ingrandimento:** un'esportazione a bassa risoluzione ingrandita per la stampa appare sfocata, quindi scegli prima la dimensione di output.
 
-### Quando questo NON vale
-
-I punti sul diritto d'autore descrivono la posizione pubblicata dell'U.S. Copyright Office e non coprono tutti i paesi. Se l'immagine è al centro di un prodotto, di una pubblicità o di un contratto, chiedi una consulenza legale qualificata invece di affidarti a un post di blog o alla pagina promozionale di uno strumento.
+**Quando questo non vale:** I punti sul diritto d'autore descrivono la posizione pubblicata dell'U.S. Copyright Office e non coprono tutti i paesi. Se l'immagine è al centro di un prodotto, di una pubblicità o di un contratto, chiedi una consulenza legale qualificata invece di affidarti a un post di blog o alla pagina promozionale di uno strumento.
 
 ## Mettilo in pratica
 

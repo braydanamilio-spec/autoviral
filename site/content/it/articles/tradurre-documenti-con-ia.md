@@ -62,7 +62,7 @@ Mantieni invariati nel significato interruzioni di paragrafo, numeri, date e tes
 Se una frase è ambigua o un termine manca nel glossario, elencalo dopo la traduzione.
 ```
 
-La [guida al prompting di Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) consiglia tag in stile XML per separare le istruzioni dall'input, di mettere i documenti lunghi vicino all'inizio e di spiegare il motivo di un'istruzione. Ne parliamo in [scrivere prompt più chiari](@guide:prompts). Se chiami un modello tramite API, metti le regole permanenti in un system prompt.
+La [guida al prompting di Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) consiglia tag in stile XML per separare le istruzioni dall'input, di mettere i documenti lunghi vicino all'inizio e di spiegare il motivo di un'istruzione. Ne parliamo in [scrivere prompt più chiari](@guide:prompts). Se chiami un modello tramite API, metti le regole permanenti in un prompt di sistema.
 
 ## Errore 3: presumere che il glossario dello strumento si comporti come credi
 
@@ -77,7 +77,7 @@ Queste sono API per sviluppatori. Un'app o un sito per consumatori della stessa 
 
 ## Errore 4: controllare solo rileggendo
 
-Una traduzione scorrevole può comunque saltare una frase, trasformare 30 giorni in 60 o scambiare il nome di un ruolo. Uno script non può giudicare lo stile, ma può confrontare ciò che si conta. Quello qui sotto richiede solo Python 3.9 o successivo, senza rete e senza chiavi. Esso:
+Una traduzione scorrevole può comunque saltare una frase, trasformare 30 giorni in 60 o scambiare il nome di un ruolo. Uno script non può giudicare lo stile, ma può confrontare ciò che si conta. Quello qui sotto richiede solo Python 3.9 o successivo, senza rete e senza chiavi. Lo script:
 
 1. carica un glossario a due colonne e rifiuta duplicati o celle vuote;
 2. conta prima i termini più lunghi, così «workspace» dentro «workspace owner» non viene contato due volte;
@@ -201,7 +201,7 @@ Tratta il glossario come codice sorgente. Assegnagli una versione, registra chi 
 
 Con molti file, invia solo le righe del glossario il cui termine di partenza compare nella sezione corrente. Così le richieste restano brevi e il revisore vede più facilmente quali regole si applicavano. Conserva una coppia di traduzioni approvata per alcuni paragrafi difficili e rieseguili quando cambi modello o prompt, nel modo descritto in [testare le risposte dell'IA](@guide:llm-eval).
 
-Quando questo approccio non basta: traduzioni certificate, giurate o regolamentate hanno requisiti propri, e una bozza dell'IA da sola non li soddisfa. Chiedi all'ente destinatario cosa accetta.
+**Quando questo non vale:** traduzioni certificate, giurate o regolamentate hanno requisiti propri, e una bozza dell'IA da sola non li soddisfa. Chiedi all'ente destinatario cosa accetta.
 
 ## Domande frequenti
 

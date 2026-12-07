@@ -11,7 +11,7 @@ glance: Causa di fondo=la cronologia viene reinviata a ogni passo|20 passi=595.0
 anchors: costo di un agente IA|quanto costa eseguire un agente IA|calcolatore dei costi dell'API Claude|risparmio con il prompt caching
 sources: Prezzi dell'API di Claude|https://platform.claude.com/docs/en/about-claude/pricing;;Claude: prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Claude: panoramica sull'uso degli strumenti|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: conteggio dei token|https://platform.claude.com/docs/en/build-with-claude/token-counting
 related: agents, caching, claude-api-errors-and-cost, context, tokens
-level: Intermediate
+level: Intermedio
 value: Un modello di costo eseguibile in base al numero di passi, una tabella per tre modelli Claude con e senza cache e le leve ordinate per effetto.
 format: experiment
 opening: number-from-a-source
@@ -22,7 +22,7 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Claude Sonnet 5.5 costa $2 per milione di token di input e $10 per milione di token di output ([pagina dei prezzi](https://platform.claude.com/docs/en/about-claude/pricing), consultata il 5 dicembre 2026). Sembra poco. Eppure un'esecuzione di agente da 20 passi, con le ipotesi qui sotto, legge **595.000 token di input** e costa circa **$1,29** senza cache, oppure **$0,29** con la cache. Con cento esecuzioni al giorno la differenza è di circa $100.
+Claude Sonnet 5.5 costa 2 dollari per milione di token di input e 10 dollari per milione di token di output ([pagina dei prezzi](https://platform.claude.com/docs/en/about-claude/pricing), consultata il 2026-12-06). Sembra poco. Eppure un'esecuzione di agente da 20 passi, con le ipotesi qui sotto, legge **595.000 token di input** e costa circa **1,29 dollari** senza cache, oppure **0,29 dollari** con la cache. Con cento esecuzioni al giorno la differenza è di circa 100 dollari.
 
 È un calcolo basato su ipotesi dichiarate, non una fattura reale. Sotto trovi la formula per inserire i tuoi numeri. Per un modulo rapido usa lo [stimatore dei costi degli agenti](/it/apps/agent-cost-estimator/).
 
@@ -51,7 +51,7 @@ Anche le definizioni degli strumenti sono token di input. La pagina dei prezzi i
 
 ## Prezzi usati qui
 
-USD per milione di token, dalla [pagina dei prezzi di Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) al 5 dicembre 2026:
+USD per milione di token, dalla [pagina dei prezzi di Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) al 2026-12-06:
 
 | Modello | Input | Scrittura in cache da 5 minuti | Lettura dalla cache | Output |
 | --- | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ USD per milione di token, dalla [pagina dei prezzi di Anthropic](https://platfor
 | Claude Sonnet 5.5 | 2 | 2,50 | 0,10 | 10 |
 | Claude Opus 5.5 | 4 | 5 | 0,20 | 20 |
 
-Haiku 5.5 ha una fascia più alta per i prompt oltre 100.000 token ($0,50 input, $2,50 output). Una lunga esecuzione di agente può superarla facilmente.
+Come indica la pagina dei prezzi, la lettura dalla cache costa 0,05 volte il prezzo dell'input su Sonnet 5.5 e Opus 5.5 e 0,1 volte su Haiku 5.5. Haiku 5.5 ha una fascia più alta per i prompt oltre 100.000 token (0,50 dollari di input, 2,50 dollari di output). Una lunga esecuzione di agente può superarla facilmente.
 
 ## Fai i conti
 
@@ -116,7 +116,7 @@ Su Sonnet 5.5 a 40 passi, con la cache si spende quasi 7 volte meno. A 5 passi s
 2. **Attiva il [prompt caching](@guide:caching).** Tieni invariato l'inizio del prompt: un timestamp in cima alle istruzioni basta a romperlo. Vedi la [documentazione](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) per lunghezza minima e durata.
 3. **Sfoltisci i risultati degli strumenti.** Restituisci le 20 righe pertinenti, non l'intero file. `H` sta nel termine al quadrato.
 4. **Riassumi la cronologia vecchia** quando la [finestra di contesto](@guide:context) si riempie, accettando che dopo la cache venga riscritta.
-5. **Abbina modello e compito.** Classificazione o estrazione possono andare a un modello più economico, dopo aver misurato la qualità. La scelta del modello viene dopo la misurazione.
+5. **Abbina modello e compito.** Classificazione o estrazione possono andare a un modello più economico, dopo aver misurato la qualità. Vedi [come scegliere un modello di IA](@guide:choosing-an-ai-model).
 
 Verifica rapida della leva 3 con la formula: ridurre i risultati degli strumenti da 2.000 a 500 token su 20 passi porta l'input da 595.000 a 310.000, quasi la metà.
 
@@ -128,9 +128,9 @@ Confronta la stima con i log dopo 20-50 esecuzioni reali. La dispersione conta p
 
 ## Approfondimento
 
-Il modello tralascia alcune cose: le scritture in cache da 1 ora costano di più e gli strumenti lato server aggiungono tariffe (la pagina dei prezzi indica la ricerca web a $10 ogni 1.000 ricerche, più i token). Ci sono poi i tentativi ripetuti dopo gli errori e i [token di ragionamento](https://platform.claude.com/docs/en/build-with-claude/thinking), attivi per impostazione predefinita su questi tre modelli e fatturati come output (i 500 token di output per passo devono includerli). Se l'intervallo tra i passi supera la durata della cache, paghi per riscriverla.
+Il modello tralascia alcune cose: le scritture in cache da 1 ora costano di più e gli strumenti lato server aggiungono tariffe (la pagina dei prezzi indica la ricerca web a 10 dollari ogni 1.000 ricerche, più i token). Ci sono poi i tentativi ripetuti dopo gli errori e i [token di ragionamento](https://platform.claude.com/docs/en/build-with-claude/thinking), attivi per impostazione predefinita su questi tre modelli e fatturati come output (i 500 token di output per passo devono includerli). Se l'intervallo tra i passi supera la durata della cache, paghi per riscriverla.
 
-Letture correlate: [cosa sono i token](@guide:tokens), [ti serve un agente](@guide:agents) e il [calcolatore del prompt caching](/it/apps/prompt-caching-calculator/).
+Letture correlate: [che cosa sono i token](@guide:tokens), [ti serve un agente](@guide:agents) e il [calcolatore del prompt caching](/it/apps/prompt-caching-calculator/).
 
 ## Domande frequenti
 
@@ -140,7 +140,7 @@ No. Questo articolo calcola l'API a consumo per token. Gli abbonamenti hanno lim
 
 ### Conta di più l'input o l'output?
 
-L'output costa 5 volte di più per token sui modelli sopra, ma un agente a più passi legge molto. Nell'esecuzione Sonnet da 20 passi senza cache, l'input vale $1,19 e l'output $0,10.
+L'output costa 5 volte di più per token sui modelli sopra, ma un agente a più passi legge molto. Nell'esecuzione Sonnet da 20 passi senza cache, l'input vale 1,19 dollari e l'output 0,10 dollari.
 
 ### La cache peggiora le risposte?
 

@@ -6,7 +6,7 @@ date: 2026-11-22
 order: 5
 resource: rag
 related: context, caching, settings, choose-approach, agents
-value: A measurable retrieval check, a decision table for paste vs RAG vs fine-tuning, and sourced failure modes.
+value: Un controllo misurabile del recupero, una tabella decisionale tra incollare, RAG e fine-tuning, e modi di fallire documentati con fonti.
 verified: 2026-12-02
 format: qa-interview
 opening: mistake
@@ -32,7 +32,7 @@ domanda -> embedding -> ricerca nell'indice -> blocchi migliori
 ```
 
 **D: Cos'è davvero un embedding?**
-Un elenco di numeri che colloca un pezzo di testo su una mappa dei significati. "Come reimposto la password?" e "Ho dimenticato le credenziali di accesso" finiscono vicine pur condividendo poche parole. Per questo il recupero trova passaggi che la ricerca per parole chiave perde. Molti sistemi in produzione uniscono le due cose, spesso chiamata ricerca ibrida, così codici prodotto e altri termini esatti trovano comunque corrispondenza.
+Un elenco di numeri che colloca un pezzo di testo su una mappa dei significati. "Come reimposto la password?" e "Ho dimenticato le credenziali di accesso" finiscono vicine pur condividendo poche parole. Per questo il recupero trova passaggi che la ricerca per parole chiave perde. Molti sistemi in produzione uniscono le due cose, in un approccio spesso chiamato ricerca ibrida, così codici prodotto e altri termini esatti trovano comunque corrispondenza.
 
 ## Le obiezioni dello scettico
 
@@ -68,7 +68,7 @@ Domanda: ...
 ```
 
 **D: È privato?**
-Dipende da dove sono archiviati documenti ed embedding e da quali servizi li elaborano. Leggi le politiche sui dati di ciascun provider e mantieni i controlli di accesso. Per le basi vedi anche come [usare l'IA in sicurezza](@guide:safety).
+Dipende da dove sono archiviati documenti ed embedding e da quali servizi li elaborano. Leggi le politiche sui dati di ciascun fornitore e mantieni i controlli di accesso. Per le basi vedi anche come [usare l'IA in sicurezza](@guide:safety).
 
 ## Le decisioni
 
@@ -131,7 +131,7 @@ Eseguilo su 20 domande scritte da te. Se il blocco giusto non compare nei primi 
 - **Bias di posizione.** I modelli usano in modo meno affidabile le informazioni a metà di un input lungo rispetto a inizio o fine ([Liu et al.](https://arxiv.org/abs/2307.03172)). Metti i blocchi migliori per primi e tieni il numero basso.
 - **Documenti avvelenati.** Una pagina recuperata può contenere istruzioni rivolte al modello. Tratta il testo recuperato come dati e segui le [indicazioni OWASP sulla prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): privilegi minimi, contenuto non fidato etichettato, approvazione umana per le azioni a rischio.
 
-**D: Quando tutto questo NON vale?**
+**D: Quando tutto questo non vale?**
 Se l'intero corpus entra in un solo prompt, salta la pipeline. Se le domande richiedono ragionamento su molti documenti insieme (per esempio "riassumi tutti i contratti"), il semplice recupero dei primi k blocchi non è adatto: valuta una ricerca di tipo agente o riassunti preparati in anticipo. L'idea originale è in [Lewis et al. (2020)](https://arxiv.org/abs/2005.11401); consideralo un riferimento di base, non una ricetta.
 
 ## La tua prima costruzione, in sette righe
@@ -146,7 +146,7 @@ Se l'intero corpus entra in un solo prompt, salta la pipeline. Se le domande ric
 
 Usa la [checklist di partenza gratuita](@res:rag) qui sotto quando pianifichi il tuo primo progetto.
 
-## Punti chiave da ricordare
+## Punti chiave
 
 - Il RAG recupera prima il testo pertinente, poi chiede al modello di rispondere da quello.
 - Saltalo quando il materiale sta nel prompt.
@@ -182,4 +182,4 @@ Non esiste un numero universale. Molti progetti partono da alcune centinaia di p
 
 ### Il RAG è privato?
 
-Dipende da dove sono archiviati documenti ed embedding e da quali servizi li elaborano. Leggi le politiche sui dati di tutti i provider coinvolti e mantieni i controlli di accesso.
+Dipende da dove sono archiviati documenti ed embedding e da quali servizi li elaborano. Leggi le politiche sui dati di tutti i fornitori coinvolti e mantieni i controlli di accesso.

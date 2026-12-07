@@ -11,10 +11,10 @@ tagkeys: mcp-server|tutorial|tools
 flow: Scegli un compito piccolo>Scrivi il tool>Avvia il server>Collega l'assistente>Prova e limita i permessi
 glance: Cosa costruisci=un server con un solo tool in sola lettura|Serve=Python e un client MCP|Regola d'oro=permessi minimi e niente output su stdout
 anchors: server MCP|tutorial server MCP|creare un server MCP|server MCP per principianti|primo tool MCP
-sources: Cos'è MCP (documentazione ufficiale)|https://modelcontextprotocol.io/docs/getting-started/intro;;Costruire un server MCP (documentazione ufficiale)|https://modelcontextprotocol.io/docs/develop/build-server;;SDK Python ufficiale per MCP|https://github.com/modelcontextprotocol/python-sdk
+sources: Panoramica sull'architettura di MCP|https://modelcontextprotocol.io/docs/learn/architecture;;Costruire un server MCP|https://modelcontextprotocol.io/docs/develop/build-server;;Panoramica di Claude Code|https://code.claude.com/docs/en/overview;;Pagina principale della documentazione MCP|https://modelcontextprotocol.io
 related: mcp, agents, safety, claude-code
 level: Intermedio
-value: A read-only MCP tool pattern that hard-codes its path, plus a decision table for what a first tool should and should not be allowed to do and a pre-install security checklist for third-party servers.
+value: Un server MCP in Python in sola lettura che funziona davvero, con la configurazione dell'host e una checklist delle minacce, pensato per un primo tool che non può fare danni.
 verified: 2026-12-02
 format: mini-project
 opening: quote-from-docs
@@ -129,7 +129,7 @@ Un server è codice che agisce per conto di un'IA, quindi usa la cautela che use
 
 Prima di aggiungere un secondo tool, fai questa verifica delle minacce:
 
-1. Esiste un tool che legge testo non attendibile e insieme scrive o invia qualcosa? Separali. Il testo in file o e-mail può contenere istruzioni rivolte al modello (prompt injection).
+1. Esiste un tool che legge testo non attendibile e insieme scrive o invia qualcosa? Separali. Il testo in file o email può contenere istruzioni rivolte al modello (prompt injection).
 2. Ogni argomento è validato e limitato?
 3. L'output potrebbe contenere istruzioni? Tratta l'output dei tool come dati.
 4. Le approvazioni restano attive per tutto ciò che cambia uno stato?
@@ -138,13 +138,13 @@ Prima di aggiungere un secondo tool, fai questa verifica delle minacce:
 | --- | --- |
 | Un file o uno script locale per te | Un piccolo server stdio come questo |
 | Integrazione standard con un'app | Un server esistente di cui ti fidi, dopo aver letto il codice |
-| Faccende programmate e basate su regole | Un flusso fisso di automazione, non un server |
+| Faccende programmate e basate su regole | Un flusso fisso, come nel nostro [tutorial su n8n](@guide:n8n-tutorial-beginners) |
 
-Prossimi passi: aggiungere un secondo tool, esporre un file come risorsa o scrivere un modello di prompt. La [panoramica di Claude Code](https://code.claude.com/docs/en/overview) elenca MCP tra i modi per estenderlo (vedi anche la guida a [Claude Code](@guide:claude-code)), e la [pagina principale della documentazione MCP](https://modelcontextprotocol.io) rimanda al resto.
+Prossimi passi: aggiungere un secondo tool, esporre un file come risorsa o scrivere un modello di prompt. La [panoramica di Claude Code](https://code.claude.com/docs/en/overview) elenca MCP tra i modi per estenderlo, e la [pagina principale della documentazione MCP](https://modelcontextprotocol.io) rimanda al resto. Per strumenti gratuiti con cui esercitarti, vedi i [migliori strumenti di IA gratuiti](@guide:best-free-ai-tools).
 
-**Quando questo NON vale.** Se vuoi solo usare server già pronti, non devi scriverne uno. E un server stdio sul tuo portatile è un ambiente di apprendimento: un server remoto condiviso richiede autenticazione, registrazione e revisione ben oltre questo elenco.
+**Quando questo non vale:** Se vuoi solo usare server già pronti, non devi scriverne uno. E un server stdio sul tuo portatile è un ambiente di apprendimento: un server remoto condiviso richiede autenticazione, registrazione e revisione ben oltre questo elenco.
 
-Prima di dare a un assistente un nuovo potere, leggi la [checklist sugli agenti di IA](@res:agents), che ti aiuta a decidere che cosa un agente può fare, che cosa richiede approvazione e che cosa deve restare off-limits.
+Prima di dare a un assistente un nuovo potere, leggi la [checklist sugli agenti di IA](@res:agents), che ti aiuta a decidere che cosa un agente può fare, che cosa richiede approvazione e che cosa deve restare fuori limite.
 
 ## Punti chiave
 
@@ -154,7 +154,7 @@ Prima di dare a un assistente un nuovo potere, leggi la [checklist sugli agenti 
 - Prova con uno strumento da sviluppatore prima di coinvolgere un assistente e segui la guida ufficiale per il codice aggiornato.
 - Usa il privilegio minimo, tieni attive le approvazioni e tratta ogni input come non attendibile.
 
-## FAQ
+## Domande frequenti
 
 ### Che cos'è un server MCP?
 

@@ -88,7 +88,7 @@ Tre idee di partenza: un lucidatore di email («Riscrivi le mie bozze con un ton
 Tre controlli. Chiedi le fonti, poi aprile; se una fonte non esiste o non dice quella cosa, scarta l'affermazione. Verifica numeri, date e citazioni su una pagina originale. Chiedi di elencare ciò di cui non è sicuro prima di affidarti alla risposta. La nostra guida sulle [allucinazioni dell'IA](@guide:hallucination) spiega perché accadono gli errori. Per salute, legge o denaro usa fonti ufficiali e un professionista qualificato; il [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) è un riferimento pubblico e gratuito sul rischio.
 
 **D: Gemini, ChatGPT o Claude?**
-Si sovrappongono molto, differiscono nello stile e continuano a cambiare. Gemini si integra in modo naturale se già vivi nelle app di Google. Fai le stesse tre attività reali in due assistenti e confronta; il nostro [confronto tra ChatGPT, Claude e Gemini](@guide:compare) mostra come. Per programmare vedi il [confronto tra ChatGPT e Claude sul codice](@guide:chatgpt-vs-claude-coding), e per le opzioni a costo zero consulta la rassegna degli strumenti di IA gratuiti.
+Si sovrappongono molto, differiscono nello stile e continuano a cambiare. Gemini si integra in modo naturale se già vivi nelle app di Google. Fai le stesse tre attività reali in due assistenti e confronta; il nostro [confronto tra ChatGPT, Claude e Gemini](@guide:compare) mostra come. Per programmare vedi il [confronto tra ChatGPT e Claude sul codice](@guide:chatgpt-vs-claude-coding), e per le opzioni a costo zero consulta la rassegna degli [strumenti di IA gratuiti](@guide:best-free-ai-tools).
 
 ## Per approfondire: un prompt per le domande sui file e quando Gemini è la scelta sbagliata
 
@@ -112,7 +112,7 @@ Mettilo alla prova chiedendo qualcosa di cui conosci già la risposta e guarda s
 
 Insidie: i limiti differiscono per piano e cambiano, e quelli a finestra mobile non hanno numeri pubblicati, quindi se un lavoro lungo si ferma a metà, aspetta o spezzalo. I riassunti di PDF scansionati possono perdere testo illeggibile nelle scansioni di scarsa qualità, quindi controlla a campione tre fatti. Apri una nuova chat per un compito non collegato, così il contesto precedente non si infiltra. E controlla nelle impostazioni Google cosa salva il tuo account sotto la personalizzazione.
 
-**Quando questi consigli NON valgono.** Se usi un account di lavoro o di scuola, l'amministratore può abilitare funzioni e limiti diversi. Se il compito ha peso legale, medico o finanziario, Gemini è al massimo un modo per preparare le domande da fare a un professionista.
+**Quando questo non vale:** Se usi un account di lavoro o di scuola, l'amministratore può abilitare funzioni e limiti diversi. Se il compito ha peso legale, medico o finanziario, Gemini è al massimo un modo per preparare le domande da fare a un professionista.
 
 Vuoi una scheda di valutazione affiancata per le tue attività? Scarica la nostra [checklist gratuita di confronto](@res:free-workflow) e metti alla prova due assistenti con gli stessi prompt.
 
@@ -125,8 +125,7 @@ Vuoi una scheda di valutazione affiancata per le tue attività? Scarica la nostr
 - Salva come Gem o skill ogni istruzione che continui a ripetere, se il tuo account lo consente.
 - Verifica fatti, numeri e fonti prima di affidarti a una risposta.
 
-## FAQ
-
+## Domande frequenti
 ### Gemini è gratis?
 
 Puoi usare l'app Gemini con un account Google gratuito, con alcune funzioni limitate o variabili per piano, paese ed età. Google offre anche piani a pagamento con limiti estesi. Controlla le pagine aggiornate di aiuto e prezzi di Google per sapere cosa include il tuo account.

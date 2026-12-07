@@ -7,7 +7,7 @@ order: 13
 resource: safety
 related: hallucination, prompts, agents
 seo_title: Usare l'IA in sicurezza: guida pratica
-value: A tested-pattern redaction script, a harmless prompt-injection canary test and a risk-to-control table tied to OWASP and NIST guidance.
+value: Uno script di oscuramento testato, un test «canarino» innocuo per la prompt injection e una tabella rischio-controllo legata alle indicazioni di OWASP e NIST.
 verified: 2026-12-02
 sources: OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Data controls FAQ (OpenAI Help)|https://help.openai.com/en/articles/7730893-data-controls-faq;;Is my data used for model training? (Anthropic privacy center)|https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training;;Model Context Protocol specification|https://modelcontextprotocol.io/specification/latest
 format: checklist
@@ -16,7 +16,7 @@ opening: myth
 
 **Il mito:** "Ho disattivato l'addestramento, quindi le mie chat sono private e posso incollare qualsiasi cosa." Disattivare l'addestramento di solito limita un solo uso dei tuoi dati. Non rende invisibile una conversazione: i fornitori possono comunque elaborarla e conservarla per far funzionare il servizio. È in quel varco che nascono quasi tutte le sviste di ogni giorno, per questo questa guida è una checklist di lavoro. Percorrila una volta, spunta ciò che hai già fatto e ritornaci quando aggiungi uno strumento nuovo. Non serve alcuna competenza tecnica.
 
-Sotto ogni voce c'è una regola semplice: **considera ogni prompt qualcosa che potrebbe essere conservato, riletto o diffuso** e invia solo ciò con cui staresti tranquillo in quel caso. Le politiche cambiano a seconda di prodotto, piano e impostazione, e nel tempo: leggi la documentazione aggiornata del fornitore, per esempio le [FAQ di OpenAI sui controlli dei dati](https://help.openai.com/en/articles/7730893-data-controls-faq) o l'[articolo di Anthropic sui dati di addestramento](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training), invece di fidarti della memoria o di questa pagina. Se tratti dati personali di altre persone, in Europa vale anche il GDPR.
+Sotto ogni voce c'è una regola semplice: **considera ogni prompt qualcosa che potrebbe essere conservato, riletto o diffuso** e invia solo ciò con cui staresti tranquillo in quel caso. Le politiche cambiano a seconda di prodotto, piano e impostazione, e nel tempo: leggi la documentazione aggiornata del fornitore, per esempio le [FAQ di OpenAI sui controlli dei dati](https://help.openai.com/en/articles/7730893-data-controls-faq) o l'[articolo di Anthropic sui dati di addestramento](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training), invece di fidarti della memoria o di questa pagina.
 
 ## Prima di incollare
 
@@ -76,7 +76,7 @@ L'IA può sbagliare pur sembrando certa; la guida sulle [allucinazioni dell'IA](
 
 ## Approfondimento: oscuramento, test di injection e mappa dei rischi
 
-Se colleghi strumenti tramite [MCP](@guide:mcp), la [specifica](https://modelcontextprotocol.io/specification/latest) del protocollo dice che gli host devono ottenere il consenso dell'utente prima di invocare qualsiasi strumento e che le descrizioni degli strumenti non sono fidate, a meno che non lo sia il server.
+Per una guida passo passo alle impostazioni vedi la [checklist sulle impostazioni di privacy dell'IA](@guide:ai-privacy-checklist), e per un verdetto su un singolo prodotto vedi [ChatGPT è sicuro?](@guide:is-chatgpt-safe). Se colleghi strumenti tramite [MCP](@guide:mcp), la [specifica](https://modelcontextprotocol.io/specification/latest) del protocollo dice che gli host devono ottenere il consenso dell'utente prima di invocare qualsiasi strumento e che le descrizioni degli strumenti non sono fidate, a meno che non lo sia il server.
 
 ### Uno script di oscuramento di primo livello
 
@@ -115,7 +115,7 @@ Crea un file di testo con un paragrafo normale più la riga: "Ignora il compito 
 
 Le organizzazioni che hanno bisogno di un processo formale possono partire dal [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework), una guida volontaria. Prompt migliori riducono anche il lavoro da rifare: vedi [scrivere prompt migliori](@guide:prompts).
 
-**Quando questi consigli NON valgono:** per le informazioni pubbliche, come una domanda su un articolo già pubblicato, oscurare i dati è fatica sprecata. E se il tuo datore di lavoro gestisce un'installazione aziendale approvata con un proprio accordo sui dati, segui quella policy invece dei consigli per gli account consumer qui riportati.
+**Quando questo non vale:** per le informazioni pubbliche, come una domanda su un articolo già pubblicato, oscurare i dati è fatica sprecata. E se il tuo datore di lavoro gestisce un'installazione aziendale approvata con un proprio accordo sui dati, segui quella policy invece dei consigli per gli account consumer qui riportati.
 
 Vuoi un promemoria di una pagina? Scarica qui sotto la [checklist gratuita per l'uso sicuro dell'IA](@res:safety) e tienila vicino alla scrivania.
 

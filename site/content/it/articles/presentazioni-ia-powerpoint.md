@@ -120,7 +120,7 @@ SCALETTA: <incolla>
 
 Le bozze dell'IA possono includere statistiche inventate, affermazioni superate o fonti fittizie, un problema che spieghiamo in [allucinazioni dell'IA](@guide:hallucination). Considera ogni numero non verificato finché non l'hai controllato sull'originale, e citalo sulla slide o nelle note. Controlla le licenze delle immagini di stock o generate ed evita immagini sintetiche realistiche di persone vere. In ambito accademico o professionale, verifica se le regole richiedono di dichiarare l'aiuto dell'IA. Non incollare materiale riservato in uno strumento se non hai letto i termini sulla privacy e se la tua organizzazione non lo consente; vedi [usare l'IA in sicurezza](@guide:safety).
 
-**Quando questo NON vale.** Se il deck è fatto soprattutto di screenshot o tabelle di dati, o è una presentazione legale o finanziaria con formulazioni rigide, costruiscilo a mano e usa l'IA solo per le domande di prova. Per un intervento informale di cinque minuti, una semplice scaletta di una pagina può battere qualsiasi deck.
+**Quando questo non vale:** Se il deck è fatto soprattutto di screenshot o tabelle di dati, o è una presentazione legale o finanziaria con formulazioni rigide, costruiscilo a mano e usa l'IA solo per le domande di prova. Per un intervento informale di cinque minuti, una semplice scaletta di una pagina può battere qualsiasi deck.
 
 Per rendere ripetibile tutta la routine, scarica la nostra [checklist gratuita del flusso IA](@res:free-workflow) e riusala a ogni intervento.
 

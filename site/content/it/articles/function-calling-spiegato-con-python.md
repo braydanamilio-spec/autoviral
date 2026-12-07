@@ -52,7 +52,7 @@ Restituisce stato e città di destinazione. Usalo quando l'utente chiede di
 un ordine specifico. Non può cercare per nome del cliente e non modifica nulla.
 ```
 
-Metti le regole di comportamento per l'intero assistente nel system prompt, e le regole su una singola funzione nella descrizione di quella funzione.
+Metti le regole di comportamento per l'intero assistente nel [prompt di sistema](@guide:system-prompts), e le regole su una singola funzione nella descrizione di quella funzione.
 
 ## Stessa idea, tre serie di nomi
 

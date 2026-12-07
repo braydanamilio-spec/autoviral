@@ -6,7 +6,7 @@ date: 2026-11-19
 order: 2
 resource: context
 related: tokens, caching, claude-code
-value: Adds a context-budget formula, a long-document prompt template, a position self-test and a failure-mode list, all tied to primary sources.
+value: Aggiunge una formula del budget di contesto, un modello di prompt per documenti lunghi, un test di posizione e un elenco dei modi di fallire, tutti legati a fonti primarie.
 verified: 2026-12-02
 format: troubleshooting
 opening: mistake
@@ -34,9 +34,9 @@ Questa pagina è organizzata per sintomo. Trova il tuo, leggi le cause probabili
 2. L'istruzione c'è ancora, ma è sepolta sotto molti messaggi successivi.
 3. Una funzione di "memoria" ha inserito altro testo che le fa concorrenza. La memoria salva fatti selezionati e li reinserisce nelle chat future, quindi occupa di nuovo la finestra.
 
-**Come verificare.** Chiedi: "Citami la mia prima istruzione parola per parola". Se non ci riesce, il testo è sparito (causa 1). Se la cita ma la ignora, sospetta la causa 2.
+**Come verificare:** Chiedi: "Citami la mia prima istruzione parola per parola". Se non ci riesce, il testo è sparito (causa 1). Se la cita ma la ignora, sospetta la causa 2.
 
-**Rimedio.** Riscrivi le regole chiave in un messaggio recente, tienile brevi e, dove il prodotto lo permette, mettile in un prompt di sistema (le nostre [abitudini per i prompt](@guide:prompts) spiegano come strutturarle). Per i progetti lunghi, apri una chat nuova con un riassunto: "Riassumi in meno di 200 parole le decisioni prese, i punti aperti e i vincoli". È compressione manuale del contesto e funziona in qualsiasi app.
+**Rimedio:** Riscrivi le regole chiave in un messaggio recente, tienile brevi e, dove il prodotto lo permette, mettile in un prompt di sistema (vedi la [guida ai prompt di sistema](@guide:system-prompts)). Per i progetti lunghi, apri una chat nuova con un riassunto: "Riassumi in meno di 200 parole le decisioni prese, i punti aperti e i vincoli". È compressione manuale del contesto e funziona in qualsiasi app.
 
 ## Sintomo 2: "Le risposte peggiorano con la chat lunga"
 
@@ -46,9 +46,9 @@ Questa pagina è organizzata per sintomo. Trova il tuo, leggi le cause probabili
 2. Contraddizioni tra istruzioni iniziali e finali.
 3. Grossi output di strumenti o ricerche incollati in chat e mai rimossi.
 
-**Come verificare.** Incolla la tua ultima domanda in una chat nuova con solo i dati che servono. Se la risposta è nettamente migliore, il problema era l'ingombro.
+**Come verificare:** Incolla la tua ultima domanda in una chat nuova con solo i dati che servono. Se la risposta è nettamente migliore, il problema era l'ingombro.
 
-**Rimedio.** Nuovo compito, nuova chat. Porta con te solo un breve riassunto. Non riempire la finestra solo perché puoi: una finestra grande ti permette di includere di più, ma a ogni turno può essere più lenta e costosa.
+**Rimedio:** Nuovo compito, nuova chat. Porta con te solo un breve riassunto. Non riempire la finestra solo perché puoi: una finestra grande ti permette di includere di più, ma a ogni turno può essere più lenta e costosa.
 
 ## Sintomo 3: "Messaggio troppo lungo" o errore 400 dell'API
 
@@ -58,9 +58,9 @@ Questa pagina è organizzata per sintomo. Trova il tuo, leggi le cause probabili
 2. L'input ci sta, ma input più risposta riservata no.
 3. Input nascosto che non hai contato: prompt di sistema, definizioni degli strumenti, documenti recuperati, immagini, token di ragionamento.
 
-**Come verificare.** Conta con lo strumento del provider invece di tirare a indovinare. Come ordine di grandezza, l'[articolo OpenAI sui token](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) indica che 100 token equivalgono a circa 75 parole inglesi, quindi 100.000 token sono nell'ordine delle 75.000 parole. Le dimensioni cambiano per modello e piano: la [documentazione Anthropic sulle finestre di contesto](https://platform.claude.com/docs/en/build-with-claude/context-windows) parla di fino a 1 milione di token su alcuni modelli e 200.000 su altri. Controlla il modello esatto che usi.
+**Come verificare:** Conta con lo strumento del provider invece di tirare a indovinare. Come ordine di grandezza, l'[articolo OpenAI sui token](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) indica che 100 token equivalgono a circa 75 parole inglesi, quindi 100.000 token sono nell'ordine delle 75.000 parole. Le dimensioni cambiano per modello e piano: la [documentazione Anthropic sulle finestre di contesto](https://platform.claude.com/docs/en/build-with-claude/context-windows) parla di fino a 1 milione di token su alcuni modelli e 200.000 su altri. Controlla il modello esatto che usi.
 
-**Rimedio.** Invia la porzione rilevante, non tutto il file: incolla il capitolo 3 se serve solo il capitolo 3, oppure una funzione con le sue dipendenze dirette invece dell'intero repository. Per grandi raccolte di documenti, il [RAG](@guide:rag) trova da solo i passaggi pertinenti. Riduci la lunghezza richiesta della risposta se è lei a far traboccare il vaso.
+**Rimedio:** Invia la porzione rilevante, non tutto il file: incolla il capitolo 3 se serve solo il capitolo 3, oppure una funzione con le sue dipendenze dirette invece dell'intero repository. Per grandi raccolte di documenti, il [RAG](@guide:rag) trova da solo i passaggi pertinenti. Riduci la lunghezza richiesta della risposta se è lei a far traboccare il vaso.
 
 ## Sintomo 4: "Ha ignorato un dato che avevo incollato"
 
@@ -70,9 +70,9 @@ Questa pagina è organizzata per sintomo. Trova il tuo, leggi le cause probabili
 2. La domanda è lontana dal materiale a cui si riferisce.
 3. Il dato era ambiguo o formulato in modo diverso dalla domanda.
 
-**Come verificare.** Esegui il test di posizione nella sezione di approfondimento qui sotto. Richiede circa 10 minuti e ti dà una prova sul tuo modello.
+**Come verificare:** Esegui il test di posizione nella sezione di approfondimento qui sotto. Richiede circa 10 minuti e ti dà una prova sul tuo modello.
 
-**Rimedio.** Metti il materiale lungo per primo e la domanda per ultima, ripeti la domanda in fondo e chiedi al modello di citare il passaggio su cui si basa. Più avanti trovi un modello pronto.
+**Rimedio:** Metti il materiale lungo per primo e la domanda per ultima, ripeti la domanda in fondo e chiedi al modello di citare il passaggio su cui si basa. Più avanti trovi un modello pronto.
 
 ## Sintomo 5: "La chat è lenta e costosa"
 
@@ -82,9 +82,9 @@ Questa pagina è organizzata per sintomo. Trova il tuo, leggi le cause probabili
 2. Grossi output di strumenti vengono reinviati a ogni giro di un ciclo di agente (vedi la [guida agli agenti](@guide:agents)).
 3. Un lungo prefisso invariato viene ricalcolato ogni volta.
 
-**Come verificare.** Guarda i numeri di utilizzo restituiti dall'API o mostrati dall'app. Se i token di input crescono a ogni turno, hai la conferma della causa 1.
+**Come verificare:** Guarda i numeri di utilizzo restituiti dall'API o mostrati dall'app. Se i token di input crescono a ogni turno, hai la conferma della causa 1.
 
-**Rimedio.** Riassumi la cronologia, accorcia i risultati degli strumenti e riusa il testo stabile con il [prompt caching](@guide:caching) dove il provider lo supporta. Il caching cambia ciò che paghi, non se il testo conta per la finestra.
+**Rimedio:** Riassumi la cronologia, accorcia i risultati degli strumenti e riusa il testo stabile con il [prompt caching](@guide:caching) dove il provider lo supporta. Il caching cambia ciò che paghi, non se il testo conta per la finestra.
 
 ## Approfondimento per esperti
 
@@ -120,17 +120,16 @@ La [guida al prompting di Anthropic](https://platform.claude.com/docs/en/build-w
 - Reinvio di grandi output di strumenti a ogni giro di un agente.
 - Funzioni di memoria che aggiungono testo nascosto.
 
-**Quando questo NON vale.** Per chat brevi e file piccoli, nulla di tutto ciò conta. E se il provider offre il riassunto lato server dei turni vecchi, capisci come funziona prima di costruire il tuo. Per le sessioni di programmazione, come file di progetto e sessioni usano la finestra è spiegato nella nostra [guida a Claude Code](@guide:claude-code).
+**Quando questo non vale:** Per chat brevi e file piccoli, nulla di tutto ciò conta. E se il provider offre il riassunto lato server dei turni vecchi, capisci come funziona prima di costruire il tuo. Per le sessioni di programmazione, come file di progetto e sessioni usano la finestra è spiegato nella nostra [guida a Claude Code](@guide:claude-code).
 
-## Punti chiave da ricordare
-
+## Punti chiave
 - La finestra di contesto è il massimo di token che un modello gestisce in una volta, input e output insieme.
 - Istruzioni, cronologia, file, risultati degli strumenti e risposta condividono lo stesso spazio.
 - Le chat lunghe possono peggiorare prima di raggiungere il limite: tienile mirate.
 - Riassunti, chat nuove, estratti mirati e caching sono i rimedi principali.
 - Le dimensioni delle finestre cambiano spesso: consulta la documentazione del tuo modello.
 
-La nostra [checklist gratuita sulla finestra di contesto](@res:context) qui sotto ti dà una breve routine da eseguire prima di incollare un documento grande o di proseguire una chat lunga.
+La nostra [checklist gratuita sulla finestra di contesto](@res:context) qui sotto ti dà una breve routine da eseguire prima di incollare un documento grande o di proseguire una chat lunga. Per la struttura dei prompt, vedi le nostre [abitudini per i prompt](@guide:prompts).
 
 **Fonti (controllate il 2026-12-02)**
 

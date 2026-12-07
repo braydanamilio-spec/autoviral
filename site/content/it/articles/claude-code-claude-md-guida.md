@@ -121,11 +121,11 @@ E la regola di permesso che sostituisce "per favore non toccare!!!". Questa bloc
 
 Mantienilo sano: quando correggi Claude due volte sulla stessa cosa, aggiungi una riga; una volta al mese cancella le regole che non valgono più; apri `/memory` per gestire le impostazioni della memoria. CLAUDE.md è anche diverso dalla memoria automatica: CLAUDE.md è ciò che scrivi tu, la memoria automatica è ciò che Claude impara. Abbina il file a buone abitudini di prompting tratte da [scrivere prompt migliori](@guide:prompts) e dalla [guida al prompt engineering](@guide:prompt-engineering-guide).
 
-## Per i curiosi: agenti, AGENTS.md e limiti
+## Approfondimento: agenti, AGENTS.md e limiti
 
 Claude Code può comportarsi da agente che legge file, esegue comandi e usa strumenti collegati. L'articolo di Anthropic sulla [costruzione di agenti efficaci](https://www.anthropic.com/research/building-effective-agents) raccomanda istruzioni chiare e limiti sensati, ed è proprio ciò che offre un file di note di progetto. Per estendere ciò che lo strumento può raggiungere, leggi del [Model Context Protocol](https://modelcontextprotocol.io) e il nostro [tutorial sul server MCP](@guide:mcp-server-tutorial); per piccoli agenti in pratica, guarda gli [esempi di agenti IA](@guide:ai-agents-examples). Se il tuo repository ha già un `AGENTS.md`, la documentazione dice che Claude può leggerlo quando non esiste un CLAUDE.md, e un CLAUDE.md può importarlo per evitare regole duplicate. I dettagli dipendono dalla tua versione, quindi controlla la documentazione.
 
-**Quando questo NON vale.** Per uno script usa e getta o una cartella temporanea, un file di note è eccessivo; descrivi semplicemente il compito. Un file di note non sostituisce mai test, revisione del codice o permessi per qualsiasi cosa rischiosa.
+**Quando questo non vale:** Per uno script usa e getta o una cartella temporanea, un file di note è eccessivo; descrivi semplicemente il compito. Un file di note non sostituisce mai test, revisione del codice o permessi per qualsiasi cosa rischiosa.
 
 Vuoi un riferimento rapido mentre riordini il file? Scarica la nostra [scheda gratuita di Claude Code](@res:claude-code) e tieni comandi e passaggi di configurazione accanto al terminale.
 

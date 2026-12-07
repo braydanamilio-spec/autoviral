@@ -23,11 +23,11 @@ code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Un prompt dice a un modello cosa fare **questa volta**. Una agent skill è una procedura salvata che l'agente può richiamare **ogni volta che si presenta un compito corrispondente**. In concreto, una skill è una cartella con un file chiamato `SKILL.md`: in cima un nome breve e una descrizione, poi istruzioni in Markdown, più script e file di riferimento facoltativi. L'agente vede prima nome e descrizione e apre il resto solo quando il compito lo richiede.
+Un prompt dice a un modello cosa fare **questa volta**. Un'agent skill è una procedura salvata che l'agente può richiamare **ogni volta che si presenta un compito corrispondente**. In concreto, una skill è una cartella con un file chiamato `SKILL.md`: in cima un nome breve e una descrizione, poi istruzioni in Markdown, più script e file di riferimento facoltativi. L'agente vede prima nome e descrizione e apre il resto solo quando il compito lo richiede.
 
 Il formato è stato sviluppato da Anthropic e pubblicato come [standard aperto](https://agentskills.io/home) supportato da diversi prodotti basati su agenti. Il supporto delle singole funzioni varia, quindi controlla la documentazione del tuo strumento.
 
-## Cosa c'è dentro una skill
+## Che cosa c'è dentro una skill
 
 La [specifica](https://agentskills.io/specification) richiede solo `SKILL.md`. Le altre cartelle sono convenzioni:
 
@@ -41,7 +41,7 @@ weekly-report/
 
 Il caricamento avviene a stadi, che la documentazione chiama "progressive disclosure" (rivelazione progressiva):
 
-| Stadio | Cosa viene caricato | Quando |
+| Stadio | Che cosa viene caricato | Quando |
 | --- | --- | --- |
 | Scoperta | `name` e `description` | All'avvio, per ogni skill |
 | Attivazione | Il corpo di `SKILL.md` | Quando il compito corrisponde |
@@ -76,7 +76,7 @@ Follow references/format.md.
 
 **`name: Weekly_Report`** rompe il formato. Un nome ha al massimo 64 caratteri, usa lettere minuscole, numeri e trattini, non inizia né finisce con un trattino, non ha trattini doppi e deve corrispondere al nome della cartella. La piattaforma di Claude [riserva anche le parole](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) "claude" e "anthropic".
 
-**`description: Helps with reports.`** è valida ma inutile. Questa riga è ciò che l'agente confronta con la tua richiesta. Deve dire cosa fa la skill **e quando usarla**, con parole che le persone digiterebbero davvero. Può arrivare a 1024 caratteri. La [guida alla scrittura](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) di Anthropic dice di scriverla in terza persona.
+**`description: Helps with reports.`** è valida ma inutile. Questa riga è ciò che l'agente confronta con la tua richiesta. Deve dire che cosa fa la skill **e quando usarla**, con parole che le persone digiterebbero davvero. Può arrivare a 1024 caratteri. La [guida alla scrittura](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) di Anthropic dice di scriverla in terza persona.
 
 **Il corpo** rimanda soltanto altrove, e nell'esempio il file richiamato non esiste. Chi legge il file non impara passaggi, limiti né forma dell'output.
 
@@ -103,7 +103,7 @@ description: Turns raw task notes into a short weekly status report. Use when th
 Three headings (Done, Blocked, Next), each a bullet list.
 ```
 
-Cosa è cambiato, e perché:
+Che cosa è cambiato, e perché:
 
 - La descrizione ora nomina il compito e le frasi che devono attivarla.
 - I passaggi sono in ordine e dicono cosa fare quando manca l'input.
@@ -205,7 +205,7 @@ Una skill è istruzioni più, eventualmente, codice. Tratta l'installazione come
 - Esamina con cura gli strumenti pre-approvati; il campo `allowed-tools` è segnato come sperimentale nella specifica. In Claude Code, una skill dentro un repository può usarlo per eseguire strumenti senza chiedertelo, quindi controlla prima di lavorare nel repository di qualcun altro.
 - Cerca righe che iniziano con `!` seguito da un comando, o blocchi di codice aperti con tre backtick e `!`. Claude Code può eseguirli prima che il modello legga la skill.
 
-Le abitudini di [revisione del codice scritto dall'IA](@guide:review-ai-code) valgono anche per gli script inclusi. Per un riferimento di una pagina sullo strumento, vedi il [foglietto di riferimento di Claude Code](@res:claude-code).
+Le abitudini di [revisione del codice scritto dall'IA](@guide:review-ai-code) valgono anche per gli script inclusi. Per un riferimento di una pagina sullo strumento, vedi il [Scheda Claude Code](@res:claude-code).
 
 ## Approfondimento
 

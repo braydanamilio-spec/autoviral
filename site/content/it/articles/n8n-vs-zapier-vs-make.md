@@ -94,7 +94,7 @@ return $input.all().map((item) => {
 
 **Modi di fallire comuni a tutti e tre:** webhook che falliscono in silenzio, accessi alle app scaduti, un passaggio di IA che restituisce testo che il passaggio successivo non sa leggere e nessun avviso quando un'esecuzione fallisce. Aggiungi sempre una notifica di errore.
 
-**Quando questo consiglio NON si applica.** I grandi team con esigenze di governance, audit o conformità dovrebbero valutare la documentazione di sicurezza e i piani enterprise di ogni fornitore, non un confronto in tre passaggi. Lo stesso vale per le pipeline ad alto volume, dove un piccolo script su misura con una coda può costare meno ed essere più facile da testare di qualsiasi strumento visuale. E se un flusso gira due volte a settimana, una routine manuale può battere tutti e tre, perché il tempo per costruirlo può superare quello risparmiato.
+**Quando questo non vale:** I grandi team con esigenze di governance, audit o conformità dovrebbero valutare la documentazione di sicurezza e i piani enterprise di ogni fornitore, non un confronto in tre passaggi. Lo stesso vale per le pipeline ad alto volume, dove un piccolo script su misura con una coda può costare meno ed essere più facile da testare di qualsiasi strumento visuale. E se un flusso gira due volte a settimana, una routine manuale può battere tutti e tre, perché il tempo per costruirlo può superare quello risparmiato.
 
 ## Scegli questo se
 

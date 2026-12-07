@@ -39,14 +39,14 @@ Il termine è più ampio dei servizi web. Un browser offre API per la fotocamera
 | Domanda | App di chat | API |
 | --- | --- | --- |
 | Chi la usa | Tu, scrivendo | Il tuo programma, o uno strumento che agisce per te |
-| Cosa invii | Un messaggio | Dati strutturati, di solito JSON |
-| Cosa torna | Testo sullo schermo | Dati che il tuo codice può leggere |
-| Cosa ti identifica | Un login | Una chiave o un token di accesso |
+| Che cosa invii | Un messaggio | Dati strutturati, di solito JSON |
+| Che cosa torna | Testo sullo schermo | Dati che il tuo codice può leggere |
+| Che cosa ti identifica | Un login | Una chiave o un token di accesso |
 | Adatta a | Ragionare, abbozzare, domande occasionali | Ripetere lo stesso lavoro, collegare sistemi |
 
 Non dare per scontato che un abbonamento alla chat copra l'uso dell'API. Per Claude, [l'articolo di assistenza di Anthropic](https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console) dice che i piani a pagamento e la Console sono prodotti separati e che l'API è fatturata a parte; dice anche che alcuni piani includono crediti API mensili. Altri fornitori stabiliscono condizioni proprie, quindi leggi la pagina dei prezzi prima di collegare qualsiasi cosa.
 
-## Cosa c'è dentro una richiesta
+## Che cosa c'è dentro una richiesta
 
 [La panoramica HTTP di MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview) elenca le parti. In parole quotidiane:
 
@@ -59,7 +59,7 @@ Un esempio reale del contratto: [la panoramica dell'API di Claude](https://platf
 
 JSON è semplicemente testo con campi nominati, come `{"text": "hello"}`. Se vuoi che la risposta stessa di un modello segua una forma fissa, è un argomento a parte: vedi [JSON affidabile da un LLM](@guide:structured-output).
 
-## Cosa torna indietro
+## Che cosa torna indietro
 
 Una risposta porta un **codice di stato**, intestazioni e di solito un corpo. Leggi prima il codice. Questi significati seguono [il riferimento MDN sui codici di stato](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status):
 
@@ -159,17 +159,17 @@ Cambia una cosa alla volta e prevedi il codice prima di eseguire. Le asserzioni 
 
 Una chiave API funziona come una password che può spendere denaro. Tienila fuori da screenshot, documenti condivisi, codice front-end e Git. La nostra guida su [come conservare le chiavi API in sicurezza](@guide:api-key-safety) spiega dove metterla e cosa fare dopo una fuga.
 
-Le API di IA sono di solito fatturate in base alla quantità di testo elaborato, contata in [token](@guide:tokens). La [scheda sui token](@res:tokens) ti aiuta a stimare. I fornitori limitano anche la velocità con cui puoi fare chiamate e, in alcuni casi, quanto puoi spendere; la panoramica di Claude citata sopra menziona entrambi i tipi di limite.
+Le API di IA sono di solito fatturate in base alla quantità di testo elaborato, contata in [token](@guide:tokens). La [Guida rapida ai token](@res:tokens) ti aiuta a stimare. I fornitori limitano anche la velocità con cui puoi fare chiamate e, in alcuni casi, quanto puoi spendere; la panoramica di Claude citata sopra menziona entrambi i tipi di limite.
 
 Tutto ciò che metti in una richiesta lascia il tuo computer. Prima di inviare dati di clienti o dati personali, leggi le condizioni sui dati del fornitore e segui la [checklist per un uso sicuro dell'IA](@res:safety).
 
 ## Dove incontri le API senza scrivere codice
 
-Gli strumenti di automazione collegano le app attraverso le loro API e nascondono la richiesta dietro un modulo. Quando uno di questi strumenti chiede una chiave, chiamerà il servizio con il tuo account. La guida per principianti all'automazione con l'IA mostra come si incastrano i passaggi.
+Gli strumenti di automazione collegano le app attraverso le loro API e nascondono la richiesta dietro un modulo. Quando uno di questi strumenti chiede una chiave, chiamerà il servizio con il tuo account. La [guida per principianti all'automazione con l'IA](@guide:automation) mostra come si incastrano i passaggi.
 
 I modelli di IA possono anche chiedere al tuo programma di eseguire una funzione, che a sua volta può chiamare un'API. Questo è il [function calling](@guide:function-calling). E [MCP](@guide:mcp) è un protocollo condiviso per collegare le applicazioni di IA a strumenti e dati, così non serve inventare ogni collegamento da zero.
 
-Esiste anche la direzione inversa. Con un'API è il tuo programma a chiedere. Con un webhook è l'altro servizio a chiamare te quando succede qualcosa.
+Esiste anche la direzione inversa. Con un'API è il tuo programma a chiedere. Con un [webhook](@guide:webhook) è l'altro servizio a chiamare te quando succede qualcosa.
 
 ## Quando non ti serve un'API
 

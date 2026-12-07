@@ -7,7 +7,7 @@ order: 10
 resource: hallucination
 related: rag, prompts, tokens
 seo_title: Allucinazioni IA: cosa sono e come riconoscerle
-value: A stakes-based decision table, a quote-verification snippet and a 10-question probe set that turn hallucination advice into a routine you can run today.
+value: Una tabella decisionale in base alla posta in gioco, uno snippet per verificare le citazioni e una serie di 10 domande di prova trasformano i consigli sulle allucinazioni in una routine da applicare già oggi.
 verified: 2026-12-02
 sources: Survey of Hallucination in Natural Language Generation (Ji et al.)|https://arxiv.org/abs/2202.03629;;Calibrated Language Models Must Hallucinate (Kalai and Vempala)|https://arxiv.org/abs/2311.14648;;Reduce hallucinations (Anthropic docs)|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 format: mistakes
@@ -72,7 +72,7 @@ Riporta la frase che hai usato.
 </document>
 ```
 
-Quando la fonte è troppo grande per essere incollata, la [generazione aumentata dal recupero](@guide:rag) preleva automaticamente i passaggi rilevanti. Per gli incolla lunghi ricorda il limite della [finestra di contesto](@guide:context) e il fatto che i testi molto lunghi possono essere usati in modo disomogeneo. Anche una richiesta vaga invita al riempitivo: restringi il compito come spieghiamo in [scrivere prompt migliori](@guide:prompts).
+Quando la fonte è troppo grande per essere incollata, la [generazione aumentata dal recupero](@guide:rag) preleva automaticamente i passaggi rilevanti. Per i testi lunghi da incollare ricorda il limite della [finestra di contesto](@guide:context) e il fatto che i testi molto lunghi possono essere usati in modo disomogeneo. Anche una richiesta vaga invita al riempitivo: restringi il compito come spieghiamo in [scrivere prompt migliori](@guide:prompts).
 
 ## Errori sulla quantità di controllo (6-7)
 
@@ -101,7 +101,7 @@ Quando la fonte è troppo grande per essere incollata, la [generazione aumentata
 
 ## Approfondimento: il minimo non è zero
 
-Un risultato teorico di [Kalai e Vempala](https://arxiv.org/abs/2311.14648) sostiene che un modello linguistico statisticamente calibrato deve avere allucinazioni sui fatti "arbitrari", che non si possono ricavare dai dati di addestramento, con una frequenza vicina a quella dei fatti che compaiono una sola volta nell'addestramento. In parole semplici: **i fatti isolati (la data di fondazione di una piccola azienda, il numero di pagina di un articolo minore) sono il punto in cui l'ipotesi a caso è incorporata nel sistema.** Prendilo come un motivo di cautela, non come la misura di un prodotto specifico.
+Un risultato teorico di [Kalai e Vempala](https://arxiv.org/abs/2311.14648) sostiene che un modello linguistico statisticamente calibrato deve avere allucinazioni sui fatti "arbitrari", che non si possono ricavare dai dati di addestramento, con una frequenza vicina a quella dei fatti che compaiono una sola volta nell'addestramento. In parole semplici: **i fatti isolati (la data di fondazione di una piccola azienda, il numero di pagina di un articolo minore) sono il punto in cui il tirare a indovinare è incorporato nel sistema.** Prendilo come un motivo di cautela, non come la misura di un prodotto specifico.
 
 Anche la [guida di Anthropic sulle allucinazioni](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) elenca le stesse mosse di fondo: consentire il "non lo so", estrarre prima citazioni testuali e far sì che ogni affermazione rimandi a una citazione. Precisa che queste misure riducono le allucinazioni ma non le eliminano. La [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) tratta la disinformazione come una categoria di rischio a sé; per le abitudini sicure oltre i fatti leggi l'[uso sicuro dell'IA](@guide:safety).
 
@@ -127,7 +127,7 @@ for q in quotes:
 
 Scrivi dieci domande di cui conosci già le risposte: quattro fatti comuni, tre poco noti, due con una premessa falsa (un rapporto che non esiste) e una che chiede una citazione. Falle all'assistente che usi, registra risposte giuste, sbagliate e "ammesso di non sapere", e ripeti la prova quando cambia il modello. È una misura tua, quindi non serve il punteggio di nessun altro.
 
-**Quando questi consigli NON valgono:** per la scrittura creativa, la narrativa o il brainstorming, il contenuto "inventato" è proprio lo scopo e verificare non ha senso. Per i compiti con un controllore deterministico (codice con test, calcoli che puoi rifare) esegui il controllore invece di una routine manuale.
+**Quando questo non vale:** per la scrittura creativa, la narrativa o il brainstorming, il contenuto "inventato" è proprio lo scopo e verificare non ha senso. Per i compiti con un controllore deterministico (codice con test, calcoli che puoi rifare) esegui il controllore invece di una routine manuale.
 
 Vuoi una versione stampabile? Scarica qui sotto la [checklist gratuita di verifica delle risposte dell'IA](@res:hallucination).
 

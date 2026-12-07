@@ -75,7 +75,7 @@ Tratta la produzione come cinque lavori, non come uno strumento: copione, voce, 
 
 Per la sicurezza dell'account intorno ai caricamenti, leggi [usare l'IA in sicurezza](@guide:safety). Se pubblichi con regolarità, [IA per YouTuber](@guide:ai-for-youtube-creators) tratta titoli e copioni.
 
-## Per approfondire: pianifica sulla quota, non sul sogno
+## Approfondimento: pianifica sulla quota, non sul sogno
 
 Pianifica il video a ritroso partendo da quanti secondi generati utilizzabili puoi ottenere.
 
@@ -98,7 +98,7 @@ scena | secondi | riga di narrazione   | fonte visiva           | licenza annota
 
 Trappole dalla pratica: la musica può far scattare rivendicazioni automatiche di copyright, quindi usa un brano di cui puoi documentare la licenza; gli strumenti vocali sbagliano la pronuncia di nomi e sigle, quindi scrivili foneticamente e ascolta l'intera ripresa; i sottotitoli impressi nel video non si possono modificare in seguito, quindi tieni un file di sottotitoli separato; conserva copione, file di progetto ed esportazioni nel caso uno strumento cambi le condizioni.
 
-**Quando NON vale.** Se ti serve un personaggio coerente a schermo, persone realistiche o una finitura da spot pubblicitario, le clip generate gratuite ti frustreranno. Gira riprese vere, oppure metti a budget un piano a pagamento dopo averne controllato le condizioni.
+**Quando questo non vale:** Se ti serve un personaggio coerente a schermo, persone realistiche o una finitura da spot pubblicitario, le clip generate gratuite ti frustreranno. Gira riprese vere, oppure metti a budget un piano a pagamento dopo averne controllato le condizioni.
 
 ## Pianifica il tuo primo video esplicativo gratuito
 

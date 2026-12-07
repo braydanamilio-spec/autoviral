@@ -25,7 +25,7 @@ Perché ogni lunedì riscrivi quasi la stessa richiesta, quando cambiano solo gl
 
 ## Come leggere il catalogo
 
-Ogni modello segue cinque caselle: situazione, compito, contesto, vincoli e formato di output. Le parentesi quadre sono i tuoi spazi da compilare. Le guide dei fornitori [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) e [Google](https://aistudio.google.com/docs/prompting-strategies) danno lo stesso consiglio di base: sii chiaro e specifico, dai contesto, di' quale formato vuoi e migliora per iterazioni. Un modello lo incorpora. Per il mestiere in senso più ampio, vedi la [guida al prompt engineering](@guide:prompt-engineering-guide) e l'[articolo sul prompting per principianti](@guide:prompts).
+Ogni modello segue cinque caselle: situazione, compito, contesto, vincoli e formato di output. Le parentesi quadre sono i tuoi spazi da compilare. Le guide dei fornitori [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) e [Google](https://aistudio.google.com/docs/prompting-strategies) danno lo stesso consiglio di base: sii chiaro e specifico, dai contesto, di' quale formato vuoi e migliora per tentativi successivi. Un modello lo incorpora. Per il mestiere in senso più ampio, vedi la [guida al prompt engineering](@guide:prompt-engineering-guide) e l'[articolo sul prompting per principianti](@guide:prompts).
 
 La struttura generica da cui sono ritagliati gli otto qui sotto:
 
@@ -159,7 +159,7 @@ Segui questi passi una volta e avrai un catalogo personale.
 
 Verifica tu stesso i fatti, perché i modelli possono affermare cose sbagliate con sicurezza (vedi la [guida alle allucinazioni](@guide:hallucination)). Non incollare materiale riservato o personale a meno che il tuo ambiente di lavoro lo approvi, e controlla le impostazioni sulla privacy del tuo account, come spiegato in [usare l'IA in sicurezza](@guide:safety). Testi incollati molto lunghi possono superare ciò che un modello gestisce bene; la [guida alla finestra di contesto](@guide:context) spiega perché. Per concatenare i modelli in un'automazione, prova n8n per principianti, e scegli strumenti gratuiti tra i migliori strumenti IA gratuiti.
 
-## Per approfondire: rendere i modelli sicuri da riutilizzare
+## Approfondimento: rendere i modelli sicuri da riutilizzare
 
 Un modello che riusi ogni settimana merita più cura di un prompt una tantum, perché anche i suoi difetti si ripetono ogni settimana. Le guide dei fornitori consigliano di separare le istruzioni dal materiale incollato, per esempio con tag o delimitatori. Questa versione rinforzata lo fa e impone un autocontrollo:
 
@@ -185,9 +185,9 @@ La regola 3 conta quando incolli un testo scritto da qualcun altro. Istruzioni n
 | Preferenze stabili (tono, lettore, termini da evitare) | Istruzioni personalizzate o un progetto, se il tuo strumento li ha | Si applicano automaticamente; i nomi delle funzioni cambiano |
 | Stesso compito per molti elementi | Uno script o un'automazione | Coerenza, e il costo di ogni esecuzione diventa visibile |
 
-Modalità di guasto da tenere d'occhio: **deriva del modello** (modifichi in chat e non salvi mai), **vincoli troppo lunghi** (venti regole si fanno concorrenza; tieni le cinque che contano), **fatti superati** (metti i fatti nel materiale, non nel modello) e **cambi di modello IA** (riesegui due esempi reali dopo ogni cambio).
+Modi in cui un modello si guasta, da tenere d'occhio: **deriva del modello** (modifichi in chat e non salvi mai), **vincoli troppo lunghi** (venti regole si fanno concorrenza; tieni le cinque che contano), **fatti superati** (metti i fatti nel materiale, non nel modello) e **cambi di modello IA** (riesegui due esempi reali dopo ogni cambio).
 
-**Quando NON vale.** Per richieste davvero uniche, un modello è un sovraccarico, quindi scrivi una frase chiara. I modelli non possono nemmeno rimediare a input mancanti: appunti scarni danno risultati scarni, per quanto bene tu strutturi la richiesta.
+**Quando questo non vale:** Per richieste davvero uniche, un modello è un sovraccarico, quindi scrivi una frase chiara. I modelli non possono nemmeno rimediare a input mancanti: appunti scarni danno risultati scarni, per quanto bene tu strutturi la richiesta.
 
 ## Prendi il pacchetto iniziale
 

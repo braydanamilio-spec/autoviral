@@ -14,7 +14,7 @@ anchors: IA per articoli scientifici|IA per leggere i paper|IA per la ricerca sc
 sources: Chat con le fonti in NotebookLM (Google)|https://support.google.com/notebooklm/answer/16179559;;API REST di Crossref|https://www.crossref.org/documentation/retrieve-metadata/rest-api/;;Contenuti generati dall'IA e Google Search|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
 related: hallucination, rag, prompts, safety
 level: Intermedio
-value: A layered paper-reading protocol with a copy-paste citation-check prompt and a runnable Crossref DOI lookup command, plus a decision list of which parts of reading AI may and may not do.
+value: Un protocollo di lettura dei paper a strati, con un prompt da copiare per controllare le citazioni e un comando eseguibile per cercare un DOI su Crossref, più un elenco decisionale di quali parti della lettura l'IA può e non può svolgere.
 verified: 2026-12-02
 format: troubleshooting
 opening: command-or-code
@@ -43,9 +43,9 @@ Perché questi errori accadono lo spiega la guida alle [allucinazioni dell'IA](@
 3. È reale ma con dettagli leggermente errati, come un refuso nel DOI o nel titolo.
 4. È reale ma senza DOI, oppure con un DOI registrato da un'agenzia diversa da Crossref.
 
-**Come confermare:** cerca il titolo esatto tra virgolette in un indice scientifico o nel catalogo della tua biblioteca. Controlla il DOI con il comando qui sopra o nella [ricerca di Crossref](https://search.crossref.org/). Poi verifica che autori, anno, rivista e pagine coincidano. Un 404 dall'API significa che Crossref non ha quel DOI: può essere un refuso, un DOI inventato o un'altra agenzia, quindi cerca poi per titolo. L'assenza del DOI è un invito a cercare ancora, non una prova di invenzione.
+**Come verificare:** cerca il titolo esatto tra virgolette in un indice scientifico o nel catalogo della tua biblioteca. Controlla il DOI con il comando qui sopra o nella [ricerca di Crossref](https://search.crossref.org/). Poi verifica che autori, anno, rivista e pagine coincidano. Un 404 dall'API significa che Crossref non ha quel DOI: può essere un refuso, un DOI inventato o un'altra agenzia, quindi cerca poi per titolo. L'assenza del DOI è un invito a cercare ancora, non una prova di invenzione.
 
-**Come si risolve:** se dopo due o tre ricerche non trovi il riferimento, consideralo inaffidabile e toglilo. Non citare mai ciò che non hai aperto; cita l'originale, non la descrizione che ne dà l'IA. Uno studio di Walters e Wilder su [Scientific Reports](https://www.nature.com/articles/s41598-023-41032-5) ha esaminato le citazioni bibliografiche generate da ChatGPT trovando invenzioni ed errori: leggi l'articolo per i tassi esatti e i modelli testati. Gli strumenti migliorano, ma l'abitudine resta. La [checklist gratuita per verificare i fatti dell'IA](@res:hallucination) trasforma il controllo in una routine stampabile.
+**Rimedio:** se dopo due o tre ricerche non trovi il riferimento, consideralo inaffidabile e toglilo. Non citare mai ciò che non hai aperto; cita l'originale, non la descrizione che ne dà l'IA. Uno studio di Walters e Wilder su [Scientific Reports](https://www.nature.com/articles/s41598-023-41032-5) ha esaminato le citazioni bibliografiche generate da ChatGPT trovando invenzioni ed errori: leggi l'articolo per i tassi esatti e i modelli testati. Gli strumenti migliorano, ma l'abitudine resta. La [checklist gratuita per verificare i fatti dell'IA](@res:hallucination) trasforma il controllo in una routine stampabile.
 
 ## Sintomo 2: un riassunto che suona giusto ma sembra povero o strano
 
@@ -56,7 +56,7 @@ Perché questi errori accadono lo spiega la guida alle [allucinazioni dell'IA](@
 2. È stato usato solo l'abstract, quindi il riassunto lo ripete.
 3. Non c'era l'istruzione di segnalare le lacune, e le informazioni mancanti sono state colmate con disinvoltura.
 
-**Come confermare:** scegli tre affermazioni del riassunto e prova a trovarle nel PDF. Se non le trovi in fretta, il riassunto non è ancorato al testo.
+**Come verificare:** scegli tre affermazioni del riassunto e prova a trovarle nel PDF. Se non le trovi in fretta, il riassunto non è ancorato al testo.
 
 **Come si risolve: leggi a tre strati, ciascuno con un controllo incorporato.**
 
@@ -64,7 +64,7 @@ Perché questi errori accadono lo spiega la guida alle [allucinazioni dell'IA](@
 
 *Strato 2, la struttura.* Carica o incolla il testo completo, o una sezione alla volta se è lungo, e usa il prompt di estrazione della sezione di approfondimento, che pretende riferimenti a pagina o sezione e la risposta "non indicato" dove il paper tace.
 
-*Strato 3, l'argomentazione.* Fai domande che ti obbligano a pensare: "Quali assunzioni dovrebbero essere vere perché questa conclusione regga?", "Che cosa chiederebbe un revisore scettico su campione e metodo?", "Quali affermazioni sono misurate direttamente e quali sono interpretazioni?" Tratta le risposte come domande da riportare al paper, non come verdetti. Le istruzioni chiare contano a ogni strato: vedi la guida ai [prompt migliori](@guide:prompts).
+*Strato 3, l'argomentazione.* Fai domande che ti obbligano a pensare: "Quali assunzioni dovrebbero essere vere perché questa conclusione regga?", "Che cosa chiederebbe un revisore scettico su campione e metodo?", "Quali affermazioni sono misurate direttamente e quali sono interpretazioni?" Tratta le risposte come domande da riportare al paper, non come verdetti. Le istruzioni chiare contano a ogni strato: vedi la guida ai [prompt migliori](@guide:prompts) e la [guida al prompt engineering](@guide:prompt-engineering-guide).
 
 ## Sintomo 3: numeri che non corrispondono al PDF
 
@@ -75,9 +75,9 @@ Perché questi errori accadono lo spiega la guida alle [allucinazioni dell'IA](@
 2. Il modello ha confuso un numero dell'abstract con uno dei risultati, o di un altro esperimento dello stesso paper.
 3. Il modello ha arrotondato o "sistemato" il valore.
 
-**Come confermare:** apri il PDF alla pagina citata e confronta a occhio. Chiedi al modello la citazione esatta tra virgolette con la sua posizione.
+**Come verificare:** apri il PDF alla pagina citata e confronta a occhio. Chiedi al modello la citazione esatta tra virgolette con la sua posizione.
 
-**Come si risolve:** verifica ogni numero che intendi usare. In genere gli strumenti che lavorano sui tuoi documenti recuperano dei passaggi prima di rispondere, quindi una domanda vaga può pescare il passaggio sbagliato. Fai domande strette ("Qual è la dimensione del campione nell'esperimento principale e a quale pagina?") e controlla direttamente figure e tabelle, perché tabelle ed equazioni sono il punto in cui il testo dei PDF si rompe più spesso.
+**Rimedio:** verifica ogni numero che intendi usare. In genere gli strumenti che lavorano sui tuoi documenti recuperano dei passaggi prima di rispondere, quindi una domanda vaga può pescare il passaggio sbagliato. Fai domande strette ("Qual è la dimensione del campione nell'esperimento principale e a quale pagina?") e controlla direttamente figure e tabelle, perché tabelle ed equazioni sono il punto in cui il testo dei PDF si rompe più spesso.
 
 ## Sintomo 4: la risposta non riguarda il tuo paper
 
@@ -88,9 +88,9 @@ Perché questi errori accadono lo spiega la guida alle [allucinazioni dell'IA](@
 2. La domanda era generale, quindi il modello ha risposto dalla memoria dell'addestramento.
 3. Gli hai chiesto di ricordare paper "a memoria" o di trovare lavori correlati.
 
-**Come confermare:** chiedi una citazione testuale con pagina o sezione. Se non sa produrla, non sta leggendo il tuo testo.
+**Come verificare:** chiedi una citazione testuale con pagina o sezione. Se non sa produrla, non sta leggendo il tuo testo.
 
-**Come si risolve:** porta le fonti all'IA, non il contrario. Trova i paper in una banca dati della biblioteca, in un motore di ricerca scientifico o in un gestore di bibliografia, scaricali tu e dalli allo strumento. È l'idea della [generazione aumentata dal recupero](@guide:rag): il modello risponde da testo recuperato, non da una memoria sfocata. Gli strumenti legati alle fonti lo rendono più facile. NotebookLM di Google, per esempio, [risponde dalle fonti che carichi e mostra le citazioni](https://support.google.com/notebooklm/answer/16179559) (la pagina di aiuto ha ora un altro titolo; i nomi dei prodotti cambiano). Il recupero non è magia: può perdere un passaggio, e un riassunto può comunque appiattire le sfumature. Se il paper è lungo, ricorda anche i limiti della [finestra di contesto](@guide:context).
+**Rimedio:** porta le fonti all'IA, non il contrario. Trova i paper in una banca dati della biblioteca, in un motore di ricerca scientifico o in un gestore di bibliografia, scaricali tu e dalli allo strumento. È l'idea della [generazione aumentata dal recupero](@guide:rag): il modello risponde da testo recuperato, non da una memoria sfocata. Gli strumenti legati alle fonti lo rendono più facile. NotebookLM di Google, per esempio, [risponde dalle fonti che carichi e mostra le citazioni](https://support.google.com/notebooklm/answer/16179559) (la sua pagina di aiuto oggi si intitola «Use chat in Gemini Notebook»; i nomi dei prodotti cambiano). Il recupero non è magia: può perdere un passaggio, e un riassunto può comunque appiattire le sfumature. La [guida a NotebookLM](@guide:notebooklm-guide) spiega il procedimento passo per passo.
 
 ## Sintomo 5: un paper reale che non dice quella cosa
 
@@ -101,9 +101,9 @@ Perché questi errori accadono lo spiega la guida alle [allucinazioni dell'IA](@
 2. È un preprint citato come se fosse stato sottoposto a revisione paritaria.
 3. È stato corretto o ritirato.
 
-**Come confermare:** apri il paper e trova la frase che sostiene la tua affermazione. Controlla nella pagina dell'editore eventuali avvisi di correzione o ritiro e lo stato di revisione paritaria.
+**Come verificare:** apri il paper e trova la frase che sostiene la tua affermazione. Controlla nella pagina dell'editore eventuali avvisi di correzione o ritiro e lo stato di revisione paritaria.
 
-**Come si risolve:** scrivi appunti con parole tue dal paper stesso e associa a ogni affermazione la citazione e la pagina. Se la prova non c'è, cambia l'affermazione, non la citazione. Per la sicurezza dei dati nelle tue sessioni di studio vedi [usare l'IA in sicurezza](@guide:safety).
+**Rimedio:** scrivi appunti con parole tue dal paper stesso e associa a ogni affermazione la citazione e la pagina. Se la prova non c'è, cambia l'affermazione, non la citazione. Le nostre guide ai [verbali di riunione con l'IA](@guide:ai-meeting-notes) e all'[IA per studenti](@guide:ai-tools-for-students) usano una routine simile di verifica dell'output.
 
 ## Approfondimento: prompt di estrazione, scelta dello strumento e integrità
 
@@ -122,17 +122,17 @@ Per ogni cella aggiungi sezione o pagina e una breve citazione testuale tra virg
 | Estrarre affermazioni da un paper che hai | Strumento legato alle fonti o testo incollato | La prova è davanti al modello |
 | Trovare paper correlati | Motore di ricerca scientifico o banca dati della biblioteca | Un chatbot può inventare titoli |
 | Controllare un riferimento | Crossref o pagina dell'editore | Indipendente dal chatbot |
-| Giudicare la qualità di uno studio | Tu, con una lista di controllo sul metodo | Serve giudizio di settore |
+| Giudicare la qualità di uno studio | Tu, con una checklist sul metodo | Serve giudizio di settore |
 
 Dare al modello un ruolo, un formato e regole come "scrivi 'non indicato' se il paper non lo dice" è una pratica standard: vedi le [buone pratiche di prompting di Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 
 **Integrità e riservatezza.** Università e riviste hanno regole sull'uso dell'IA, e differiscono. Leggi la politica della tua istituzione, dichiara l'aiuto dell'IA dove richiesto e non presentare mai testo generato come tua analisi. Se un paper è in revisione, coperto da un accordo di riservatezza o contiene dati personali, verifica se caricarlo su uno strumento di terzi è consentito. Nel dubbio, chiedi.
 
-**Quando questi consigli NON valgono.** Se leggi un paper breve e già familiare, la routine completa è eccessiva: leggilo tu. Le revisioni sistematiche e la ricerca clinica o legale hanno metodi formali e regole di rendicontazione che un riassunto dell'IA non sostituisce.
+**Quando questo non vale:** Se leggi un paper breve e già familiare, la routine completa è eccessiva: leggilo tu. Le revisioni sistematiche e la ricerca clinica o legale hanno metodi formali e regole di rendicontazione che un riassunto dell'IA non sostituisce.
 
 ## Fanne un'abitudine
 
-Non ti serve uno strumento nuovo ogni mese: ti serve una routine che prevenga i cinque sintomi. Usa una scheda di appunti con i campi domanda, metodo, risultati, limiti, citazione e pagina, e "verificato: sì o no", e compilala dagli strati 1 a 3. Leggi tu abstract e conclusioni prima di coinvolgere l'IA, verifica nel PDF le tre citazioni e i numeri più importanti e controlla ogni riferimento prima che entri nella bozza. La [checklist per verificare i fatti dell'IA](@res:hallucination) è una buona compagna da tenere accanto agli appunti. Se stai ancora scegliendo gli strumenti, parti dal [flusso di lavoro con strumenti gratuiti](@guide:free-workflow).
+Non ti serve uno strumento nuovo ogni mese: ti serve una routine che prevenga i cinque sintomi. Usa una scheda di appunti con i campi domanda, metodo, risultati, limiti, citazione e pagina, e "verificato: sì o no", e compilala dagli strati 1 a 3. Leggi tu abstract e conclusioni prima di coinvolgere l'IA, verifica nel PDF le tre citazioni e i numeri più importanti e controlla ogni riferimento prima che entri nella bozza. La [checklist per verificare i fatti dell'IA](@res:hallucination) è una buona compagna da tenere accanto agli appunti. Se stai ancora scegliendo gli strumenti, parti dai [migliori strumenti di IA gratuiti](@guide:best-free-ai-tools).
 
 ## Punti chiave
 
@@ -142,8 +142,7 @@ Non ti serve uno strumento nuovo ogni mese: ti serve una routine che prevenga i 
 - Porta le tue fonti allo strumento: quelli legati alle fonti rendono il controllo più semplice ma non eliminano gli errori.
 - Segui la politica della tua istituzione sull'IA e fai attenzione al materiale riservato o inedito.
 
-## FAQ
-
+## Domande frequenti
 ### L'IA può riassumere un paper in modo accurato?
 
 Può dare un buon quadro generale, soprattutto se fornisci il testo completo, ma può sfocare dettagli o perdere i limiti. Chiedi citazioni con riferimento a sezione o pagina e controlla quelle importanti nel PDF originale.

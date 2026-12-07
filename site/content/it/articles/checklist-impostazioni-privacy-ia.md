@@ -75,7 +75,7 @@ I nomi vengono dalle pagine di assistenza dei fornitori al momento della scrittu
 | Cancellare una chat | La rimuove dalla tua vista e cronologia | Garantire la cancellazione immediata ovunque |
 | Sicurezza forte dell'account | Protegge da chi accede fingendosi te | Controllare cosa fa il fornitore con i dati |
 
-## Per approfondire: prima classifica, poi ripulisci
+## Approfondimento: prima classifica, poi ripulisci
 
 Le impostazioni aiutano solo se sai cosa stai proteggendo. Una regola a tre colori fa decidere in pochi secondi.
 
@@ -115,7 +115,7 @@ Dettagli che sorprendono, dalle pagine dei fornitori qui sopra, controllati il 2
 
 Se usi l'IA al lavoro, segui prima la policy del tuo datore di lavoro. Per prompt che evitano del tutto i dettagli privati, vedi la [guida al prompting](@guide:prompts) e la [guida al prompt engineering](@guide:prompt-engineering-guide). L'articolo sui migliori strumenti IA gratuiti indica cosa di solito si cede nei piani gratuiti. Il [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) è un riferimento neutrale per ragionare sul rischio.
 
-**Quando NON vale.** Su un account di lavoro o scolastico gestito, la policy e il contratto del tuo amministratore prevalgono sugli interruttori personali, quindi chiedi prima a lui. E nessuna impostazione aiuta se qualcun altro entra nel tuo account: la verifica in due passaggi viene per prima.
+**Quando questo non vale:** Su un account di lavoro o scolastico gestito, la policy e il contratto del tuo amministratore prevalgono sugli interruttori personali, quindi chiedi prima all'amministratore. E nessuna impostazione aiuta se qualcun altro entra nel tuo account: la verifica in due passaggi viene per prima.
 
 ## Fai ora il tuo controllo
 

@@ -34,16 +34,16 @@ Con una normale chiamata a un'[API](@guide:what-is-api), il tuo programma chiede
 | --- | --- | --- |
 | Chi inizia | Tu | Il mittente |
 | Ti serve | Uno scheduler | Un indirizzo HTTPS pubblico |
-| Rischio principale | Chiamate sprecate, [limiti di richieste](@guide:rate-limit-429) | Consegne contraffatte, ripetute o perse |
+| Rischio principale | Chiamate sprecate, [limiti di frequenza](@guide:rate-limit-429) | Consegne contraffatte, ripetute o perse |
 | Come recuperi | Interrogazione successiva | Nuovi tentativi del mittente o uno strumento di riconsegna, se offerto |
 
-Negli strumenti no-code, un webhook è spesso l'attivatore che avvia un workflow. Se è il tuo caso, parti dal capire il flusso di automazione del tuo strumento e controlla quali verifiche della firma esegue il tuo strumento.
+Negli strumenti no-code, un webhook è spesso il trigger che avvia un workflow. Se è il tuo caso, parti dalle [basi dell'automazione con l'IA](@guide:automation) e dal [primo piano di automazione](@res:automation), poi controlla quali verifiche della firma esegue il tuo strumento.
 
 ## Come funziona la firma
 
 Tu e il mittente condividete un segreto. Il mittente passa il corpo in HMAC con SHA-256, usando quel segreto come chiave, e mette il risultato in un header. Tu ripeti il calcolo. Una corrispondenza dimostra che il mittente conosceva il segreto e che i byte firmati non sono stati modificati. Non nasconde il contenuto: di quello si occupa HTTPS.
 
-I fornitori differiscono, quindi copia la ricetta esatta dalla pagina del tuo:
+I fornitori differiscono, quindi copia la ricetta esatta dalla pagina del tuo fornitore:
 
 | Fornitore | Header | Che cosa viene firmato |
 | --- | --- | --- |

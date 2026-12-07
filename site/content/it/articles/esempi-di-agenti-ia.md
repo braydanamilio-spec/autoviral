@@ -96,11 +96,11 @@ Insidie che si ripresentano continuamente:
 - **Fidarsi della riga di riepilogo.** "Tutto fatto" è un'affermazione, non una prova. Controlla a campione le righe sugli originali.
 - **Testo non attendibile accanto a strumenti potenti.** Email, pagine web e documenti condivisi possono contenere istruzioni rivolte al modello. Non mettere mai contenuti che non controlli nello stesso agente che ha uno strumento per inviare, cancellare o pagare.
 
-**Quando questo consiglio NON vale.** Se un compito è puramente deterministico, come rinominare file secondo uno schema fisso, uno script normale è più sicuro di qualsiasi agente. E in ambiti regolamentati come buste paga o cartelle cliniche, la politica della tua organizzazione viene prima di qualsiasi suggerimento qui.
+**Quando questo non vale:** Se un compito è puramente deterministico, come rinominare file secondo uno schema fisso, uno script normale è più sicuro di qualsiasi agente. E in ambiti regolamentati come buste paga o cartelle cliniche, la politica della tua organizzazione viene prima di qualsiasi suggerimento qui.
 
 ## Dare gli strumenti a un agente
 
-Gli agenti diventano più utili quando possono raggiungere sistemi reali, e gli standard aiutano. Il [Model Context Protocol](https://modelcontextprotocol.io) è uno standard aperto per collegare le app di IA a strumenti e dati; la nostra spiegazione di [MCP](@guide:mcp) mostra come i server espongono le azioni, e il [tutorial sul server MCP](@guide:mcp-server-tutorial) ti accompagna nel costruirne uno. Se preferisci un editor visuale, n8n per principianti collega un modello alle app con poco codice. Qualunque strada scegli:
+Gli agenti diventano più utili quando possono raggiungere sistemi reali, e gli standard aiutano. Il [Model Context Protocol](https://modelcontextprotocol.io) è uno standard aperto per collegare le app di IA a strumenti e dati; la nostra spiegazione di [MCP](@guide:mcp) mostra come i server espongono le azioni, e il [tutorial sul server MCP](@guide:mcp-server-tutorial) ti accompagna nel costruirne uno. Se preferisci un editor visuale, [n8n per principianti](@guide:n8n-tutorial-beginners) collega un modello alle app con poco codice. Qualunque strada scegli:
 
 1. Concedi l'accesso minimo necessario, idealmente in sola lettura.
 2. Usa un account o un token separato con permessi ristretti.
