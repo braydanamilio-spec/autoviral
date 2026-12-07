@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T13:16:41Z",
+ "updated": "2026-12-07T13:18:13Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2279,6 +2279,33 @@
      "updated": "2026-12-07T10:02:52Z"
     }
    }
+  },
+  {
+   "id": "agents.hi",
+   "slug": "agents",
+   "lang": "hi",
+   "kind": "long",
+   "title": "AI एजेंट असल में कैसे काम करते हैं (और 10 क़दम में अक्सर क्यों बिगड़ते हैं)",
+   "stage": "draft_silent",
+   "script_sha": "913536e9cd5b0afe",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 47829060373,
+    "since": "2026-12-07T13:18:13Z",
+    "sig": "8921e1cf04fc5de4",
+    "sig_parts": {
+     "script": "913536e9cd5b0afe",
+     "render": "3894b669985ebfcc",
+     "qc": "40aa2453bc81a186",
+     "visual": "2d88cc95e8ea283a"
+    },
+    "script_sha": "913536e9cd5b0afe",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-07T13:18:13Z"
   }
  ]
 }
