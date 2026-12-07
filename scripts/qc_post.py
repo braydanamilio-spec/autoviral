@@ -280,6 +280,7 @@ def bright_count(im, box, thr=170):
 def frame_checks(path, dur, w, h, n=40):
     from PIL import Image
     sx, sy = w / 1920.0, h / 1080.0
+    portrait = h > w; k9 = w / 1080.0                              # 9:16 Shorts: render.py zones x1.5 (HUD 0-225, content 255-1500, subtitles 1545-1815)
     bad = []; margins = []; samples = []
     with tempfile.TemporaryDirectory() as td:
         for k in range(n):
@@ -287,13 +288,16 @@ def frame_checks(path, dur, w, h, n=40):
             if not p: continue
             im = Image.open(p).convert("RGB"); samples.append(t); probs = []
             # safe-area: bright (text-like) pixels in the side gutters / bottom gutter -> text outside the 90 px margin
-            for nm, box in (("left-gutter", (0, 110, int(52 * sx), int(1060 * sy))), ("right-gutter", (w - int(52 * sx), 110, w, int(1060 * sy)))):
+            gut = (int(40 * k9), int(1815 * k9)) if portrait else (110, int(1060 * sy)); gw = int(40 * k9) if portrait else int(52 * sx)
+            for nm, box in (("left-gutter", (0, gut[0] if not portrait else int(225 * k9), gw, gut[1])), ("right-gutter", (w - gw, gut[0] if not portrait else int(225 * k9), w, gut[1]))):
                 if bright_count(im, box) > 25: probs.append(nm)
             # gap between content zone (ends y880) and subtitle zone (starts y900), and below subtitles (>1040 .. progress bar 1066): must stay empty
-            for nm, box in (("content/subtitle gap", (MX, int(884 * sy), w - MX, int(897 * sy))), ("below subtitles", (MX, int(1046 * sy), w - MX, int(1062 * sy)))):
+            mx = int(60 * k9) if portrait else MX
+            gaps = (("content/subtitle gap", (mx, int(1503 * k9), w - mx, int(1542 * k9))),) if portrait else (("content/subtitle gap", (MX, int(884 * sy), w - MX, int(897 * sy))), ("below subtitles", (MX, int(1046 * sy), w - MX, int(1062 * sy))))
+            for nm, box in gaps:
                 if bright_count(im, box) > 40: probs.append(nm)
             # HUD/content collision: bright text between HUD rule (y90) and content top (y130) beyond title bands
-            if bright_count(im, (MX, int(96 * sy), w - MX, int(124 * sy))) > 80: probs.append("hud/content gap")
+            if bright_count(im, (mx, int(228 * k9), w - mx, int(252 * k9)) if portrait else (MX, int(96 * sy), w - MX, int(124 * sy))) > 80: probs.append("hud/content gap")
             if probs: bad.append((round(t, 1), probs))
     return len(samples), bad
 
@@ -306,7 +310,7 @@ def brand_checks(path, dur, w, h):
             p = grab(path, t, os.path.join(td, nm + ".png"))
             if not p: out[nm] = None; continue
             im = Image.open(p).convert("RGB"); sx = w / 1920.0
-            hud = im.crop((int(MX * sx), int(24 * sx), int(700 * sx), int(80 * sx)))
+            hud = im.crop((int(60 * w / 1080.0), int(30 * w / 1080.0), int(1020 * w / 1080.0), int(200 * w / 1080.0))) if h > w else im.crop((int(MX * sx), int(24 * sx), int(700 * sx), int(80 * sx)))
             yellow = sum(1 for px in _gd(hud) if px[0] > 190 and px[1] > 150 and px[2] < 130)   # series label colour (yellow) in the HUD
             lum = sum(_gd(im.convert("L").resize((64, 36)))) / (64 * 36)
             pb = _gd(im.crop((0, h - 6, w, h - 2))); cy = sum(1 for px in pb if px[2] > 150 and px[0] < 120) / max(1, len(pb))
@@ -525,6 +529,8 @@ def ocr_glyphs(path, dur, w, h, S, cues, n=10):
     if not shutil.which("tesseract"): return None
     from PIL import Image
     lang = (S or {}).get("lang", "en"); tl = TESS.get(lang, "eng"); sx = w / 1920.0
+    portrait = h > w
+    if portrait: sx = w / 1080.0
     titles = [norm(ch.get("title", "")) for ch in (S or {}).get("chapters", []) if not ch.get("intro")]
     out = []
     with tempfile.TemporaryDirectory() as td:
@@ -537,8 +543,8 @@ def ocr_glyphs(path, dur, w, h, S, cues, n=10):
                 r = run(["tesseract", q, "stdout", "-l", tl, "--psm", psm]); return norm(r.stdout)
             cue = next((x for x in (cues or []) if x[0] <= t <= x[1]), None)
             if cue:
-                got = read((90, 900, 1830, 1040), "6"); exp = norm(cue[2]); out.append({"t": round(t, 1), "expected": exp, "got": got, "cer": edit_distance(exp, got) / max(1, len(exp))})
-            hud = read((900, 20, 1830, 76))
+                got = read((60, 1545, 1020, 1815) if portrait else (90, 900, 1830, 1040), "6"); exp = norm(cue[2]); out.append({"t": round(t, 1), "expected": exp, "got": got, "cer": edit_distance(exp, got) / max(1, len(exp))})
+            hud = "" if portrait else read((900, 20, 1830, 76))   # the Shorts HUD carries no chapter title to compare
             if titles and hud:
                 best = min(titles, key=lambda x: edit_distance(x, _hud(hud)) / max(1, len(x)))
                 got = _hud(hud); out.append({"t": round(t, 1), "expected": best, "got": got, "cer": edit_distance(best, got) / max(1, len(best))})
@@ -631,13 +637,15 @@ def ocr_cards(path, dur, w, S, n=24):
     if not shutil.which("tesseract") or not S: return None
     from PIL import Image
     tl = TESS.get(S.get("lang", "en"), "eng"); sx = w / 1920.0
+    zone_ = (90, 90, 1830, 880)
+    if h > w: sx, zone_ = w / 1080.0, ZONE_SHORT
     ex, fm = script_vocab(S); ok, bad, stray = 0, [], []
     with tempfile.TemporaryDirectory() as td:
         for k in range(n):
             t = dur * (k + 0.5) / n; p = grab(path, t, os.path.join(td, "c%d.png" % k))
             if not p: continue
             from PIL import ImageOps
-            im = Image.open(p).convert("L").crop(tuple(int(v * sx) for v in (90, 90, 1830, 880)))
+            im = Image.open(p).convert("L").crop(tuple(int(v * sx) for v in zone_))
             im = ImageOps.invert(ImageOps.autocontrast(im.resize((im.width * 3, im.height * 3), Image.LANCZOS)))   # dark-on-light, 3x: tesseract's vie model reads tone marks best like this
             q = os.path.join(td, "z.png"); im.save(q)
             o, b_, s_ = match_ocr(run(["tesseract", q, "stdout", "-l", tl, "--psm", "11", "--oem", "1"]).stdout, ex, fm, round(t, 1)); ok += o; bad += b_; stray += s_
