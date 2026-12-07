@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T02:25:35Z",
+ "updated": "2026-12-07T02:30:43Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1245,13 +1245,13 @@
    "lang": "fr",
    "kind": "long",
    "title": "Comment fonctionne vraiment la fenêtre de contexte de l'IA (et pourquoi vos chats se dégradent)",
-   "stage": "draft_silent",
-   "script_sha": "585cb67f38f9e770",
+   "stage": "final_review",
+   "script_sha": "c19b60b30f3dddb1",
    "pipe": {
     "voiced": [
      "2026-12-07T01:48:03Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 47731340202,
     "since": "2026-12-07T01:48:03Z",
@@ -1261,18 +1261,20 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 94.1
+     "draft": 94.1,
+     "post": 93.1
     },
     "fails": 0,
-    "updated": "2026-12-06T14:27:03Z",
+    "updated": "2026-12-07T02:30:43Z",
     "sig_parts": {
      "script": "c19b60b30f3dddb1",
      "render": "3894b669985ebfcc",
      "qc": "40aa2453bc81a186",
      "visual": "2d88cc95e8ea283a"
-    }
+    },
+    "stored": true
    },
-   "updated": "2026-12-07T01:48:03Z",
+   "updated": "2026-12-07T02:30:43Z",
    "qc": {
     "draft": {
      "total": 64.8,
@@ -1280,8 +1282,32 @@
      "pacing": 8.0,
      "run_id": "47658183264",
      "updated": "2026-12-06T14:26:48Z"
+    },
+    "post": {
+     "score": 93.1,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.993,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.765,
+      "pacing": 0.964
+     }
     }
-   }
+   },
+   "voiced_sha": "c19b60b30f3dddb1",
+   "voiced_at": "2026-12-07T02:30:43Z",
+   "run_id": "47731340202",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47731340202",
+   "artifact": "long-context-windows-fr"
   },
   {
    "id": "context-windows.vi.v3",
