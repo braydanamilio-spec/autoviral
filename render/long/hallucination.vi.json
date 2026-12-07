@@ -17,54 +17,118 @@
  },
  "chapters": [
   {
-   "title": "Giới thiệu",
+   "title": "Ba chatbot, không đáp án đúng",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Vì sao AI bịa mà vẫn tự tin? Hỏi 1 câu, nhận 3 đáp án, cả 3 đều sai. Cuối video, bạn có 4 cách chặn nó.",
+     "say": "Ba chatbot, một câu hỏi đơn giản, không đáp án nào đúng. Vậy vì sao AI bịa mà vẫn tự tin?",
      "lines": [
-      "AI BỊA",
-      "MÀ VẪN TỰ TIN"
+      "3 CHATBOT ĐƯỢC HỎI",
+      "0 ĐÁP ÁN ĐÚNG"
      ],
-     "tag": "1 CÂU HỎI · 3 CÂU TRẢ LỜI SAI",
+     "tag": "VÌ SAO AI BỊA MÀ VẪN TỰ TIN",
+     "hook": {
+      "from": 3,
+      "from_label": "CHATBOT ĐƯỢC HỎI",
+      "to": 0,
+      "to_label": "ĐÁP ÁN ĐÚNG"
+     },
+     "beats": [
+      "ba chatbot",
+      "không đáp án nào đúng",
+      "tự tin"
+     ],
      "src": "https://arxiv.org/html/2509.04664v1"
     },
     {
-     "v": "points",
-     "say": "Các nhà nghiên cứu hỏi ba chatbot tên luận án tiến sĩ của một tác giả. Cả ba đưa ra ba tên khác nhau. Không tên nào đúng, năm cũng sai.",
-     "title": "MỘT PHÉP THỬ (05/2025)",
-     "items": [
-      "ChatGPT: một tên luận án, năm 2002",
-      "DeepSeek: tên khác, năm 2005",
-      "Llama: tên khác nữa, năm 2007",
-      "Cả ba: không đúng"
-     ],
+     "id": "s02",
+     "v": "quote",
+     "say": "Nhà nghiên cứu hỏi từng chatbot tên luận án tiến sĩ của một tác giả, tháng năm hai nghìn không trăm hai mươi lăm.",
+     "tag": "MỘT PHÉP THỬ · 05/2025",
+     "text": "Câu hỏi: tên luận án tiến sĩ của một tác giả.",
      "beats": [
-      "ba tên",
-      "Không"
+      "tên luận án",
+      "tiến sĩ",
+      "tháng năm"
      ],
      "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "id": "s03",
+     "v": "points",
+     "say": "Ba chatbot đưa ra ba tên khác nhau, với năm từ hai nghìn không trăm linh hai đến hai nghìn không trăm linh bảy.",
+     "title": "BA CÂU TRẢ LỜI",
+     "items": [
+      "ChatGPT: một tên, năm 2002",
+      "DeepSeek: tên khác, năm 2005",
+      "Llama: tên thứ ba, năm 2007"
+     ],
+     "beats": [
+      "ba tên khác nhau",
+      "linh hai",
+      "linh bảy"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "id": "s04",
+     "v": "stat",
+     "say": "Không tên nào trong ba tên đúng. Và không năm nào trong ba năm đúng cả.",
+     "value": "0 / 3",
+     "label": "tên đúng, và năm đúng",
+     "beats": [
+      "tên",
+      "năm"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "id": "s05",
+     "v": "points",
+     "say": "Hôm nay có năm chặng: ảo giác là gì, vì sao chấm điểm thưởng đoán, số liệu thật, sự kiện hiếm, bốn cách sửa.",
+     "title": "NĂM CHẶNG",
+     "items": [
+      "Ảo giác là gì",
+      "Chấm điểm thưởng đoán",
+      "Số đo thực tế",
+      "Sự kiện hiếm",
+      "Bốn cách sửa"
+     ],
+     "beats": [
+      "ảo giác là gì",
+      "chấm điểm",
+      "số liệu thật",
+      "sự kiện hiếm",
+      "bốn cách sửa"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
     }
    ]
   },
   {
-   "title": "Bịa là gì",
+   "title": "Ảo giác là gì",
    "scenes": [
     {
+     "id": "s06",
      "v": "quote",
-     "say": "Hiện tượng này gọi là ảo giác. OpenAI định nghĩa đó là những phát biểu nghe hợp lý nhưng sai, do mô hình ngôn ngữ tạo ra.",
-     "tag": "ĐỊNH NGHĨA",
-     "text": "Ảo giác: phát biểu nghe hợp lý nhưng sai.",
-     "beats": [],
+     "say": "Đó gọi là ảo giác. OpenAI định nghĩa nó là câu nghe hợp lý nhưng sai, do mô hình ngôn ngữ tạo ra.",
+     "tag": "ĐỊNH NGHĨA · OPENAI",
+     "text": "Ảo giác: câu hợp lý nhưng sai.",
+     "beats": [
+      "ảo giác",
+      "hợp lý nhưng sai"
+     ],
      "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
+     "id": "s07",
      "v": "compare",
-     "say": "Chỗ nguy hiểm nằm ở giọng điệu. Câu đúng và câu bịa đều trôi chảy như nhau. Bạn không thể nhìn cách viết mà biết câu nào thật.",
-     "title": "NHÌN NGOÀI KHÔNG PHÂN BIỆT",
+     "say": "Nguy hiểm nằm ở giọng điệu. Câu đúng và câu bịa đọc đều trơn tru và cụ thể như nhau.",
+     "title": "NHÌN GIỐNG HỆT",
      "left": {
-      "title": "Câu đúng",
+      "title": "Câu trả lời đúng",
       "items": [
        "Trôi chảy",
        "Chi tiết cụ thể",
@@ -72,7 +136,7 @@
       ]
      },
      "right": {
-      "title": "Câu bịa",
+      "title": "Câu trả lời bịa",
       "items": [
        "Trôi chảy",
        "Chi tiết cụ thể",
@@ -81,317 +145,650 @@
      },
      "bad_left": false,
      "beats": [
-      "trôi chảy",
-      "cách viết"
-     ]
+      "giọng điệu",
+      "đúng",
+      "bịa",
+      "trơn tru"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
+     "id": "s08",
+     "v": "quote",
+     "say": "Vì vậy chỉ nhìn văn phong thì không biết câu nào thật. Bạn cần kiểm tra bên ngoài văn bản.",
+     "tag": "BÀI HỌC",
+     "text": "Văn phong không cho biết đâu là thật. Hãy kiểm tra bên ngoài.",
+     "beats": [
+      "văn phong",
+      "thật",
+      "kiểm tra"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "id": "s09",
      "v": "flow",
-     "say": "Mô hình viết bằng cách đoán phần tiếp theo của văn bản. Nó chọn mảnh chữ có khả năng cao. Trong bước đó không có khâu tra cứu sự thật nào bắt buộc.",
-     "title": "MÔ HÌNH VIẾT THẾ NÀO",
+     "say": "Mô hình viết bằng cách đoán đoạn chữ tiếp theo. Nó chọn một đoạn có khả năng cao, rồi chọn đoạn nữa.",
+     "title": "NÓ VIẾT NHƯ THẾ NÀO",
      "nodes": [
       "Câu hỏi của bạn",
-      "Đoán mảnh tiếp theo",
+      "Đoán đoạn tiếp",
       "Lặp lại",
       "Câu trả lời trôi chảy"
      ],
-     "caption": "Đoán hợp lý khác với kiểm tra sự thật",
+     "caption": "Mỗi lần một đoạn có khả năng cao",
      "beats": [
       "đoán",
-      "chọn",
-      "tra cứu"
+      "khả năng cao",
+      "đoạn nữa"
      ],
      "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
-     "v": "stat",
-     "say": "Hãy hỏi ngày sinh của một người ít nổi tiếng. Đoán bừa vẫn có một phần 365 khả năng trúng. Còn trả lời không biết thì chắc chắn được 0 điểm.",
-     "value": "1 / 365",
-     "label": "đoán ngày sinh vẫn có thể trúng; không biết = 0 điểm",
-     "beats": [
-      "Đoán",
-      "không biết"
-     ],
-     "src": "https://openai.com/index/why-language-models-hallucinate/"
-    }
-   ]
-  },
-  {
-   "title": "Điểm số khuyến khích đoán",
-   "scenes": [
-    {
-     "v": "quote",
-     "say": "Đây là ý chính của một bài báo năm 2025. Mô hình bịa vì cách huấn luyện và chấm điểm thưởng cho việc đoán, thay vì thừa nhận không chắc.",
-     "tag": "BÀI BÁO 2025 · KALAI VÀ CỘNG SỰ",
-     "text": "Chấm điểm đang thưởng cho đoán mò.",
-     "beats": [],
-     "src": "https://arxiv.org/abs/2509.04664"
-    },
-    {
+     "id": "s10",
      "v": "compare",
-     "say": "Giống học sinh làm trắc nghiệm không trừ điểm. Bỏ trống thì chắc chắn mất điểm. Khoanh đại thì còn cơ hội. Học sinh khôn sẽ khoanh hết.",
-     "title": "BÀI THI KHÔNG TRỪ ĐIỂM",
+     "say": "Trong bước đó, không có gì buộc nó phải tra cứu sự thật. Chữ nghe hợp lý chưa phải sự thật đã kiểm chứng.",
+     "title": "HỢP LÝ CHƯA PHẢI ĐÃ KIỂM",
      "left": {
-      "title": "Bỏ trống",
+      "title": "Chữ hợp lý",
+      "items": [
+       "Nghe có vẻ đúng",
+       "Từ các mẫu câu"
+      ]
+     },
+     "right": {
+      "title": "Sự thật đã kiểm",
+      "items": [
+       "Có tra cứu",
+       "Có nguồn"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "tra cứu sự thật",
+      "hợp lý",
+      "kiểm chứng"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "id": "s11",
+     "v": "stat",
+     "say": "Hỏi sinh nhật của một người ít tiếng tăm. Đoán bừa vẫn có một phần ba trăm sáu mươi lăm cơ hội đúng.",
+     "value": "1 / 365",
+     "label": "xác suất đoán bừa sinh nhật mà đúng",
+     "beats": [
+      "sinh nhật",
+      "đoán bừa",
+      "ba trăm sáu mươi lăm"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "id": "s12",
+     "v": "compare",
+     "say": "Nói không biết thì chắc chắn được không điểm. Nên với cách chấm chỉ tính đúng sai, đoán luôn trông khôn hơn.",
+     "title": "KHI CHỈ TÍNH ĐỘ CHÍNH XÁC",
+     "left": {
+      "title": "Nói không biết",
       "items": [
        "Chắc chắn 0 điểm",
        "Trung thực"
       ]
      },
      "right": {
-      "title": "Khoanh đại",
+      "title": "Đoán một ngày",
       "items": [
-       "Có cơ hội ăn điểm",
+       "1/365 cơ hội có điểm",
+       "Trông khôn hơn"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "không điểm",
+      "đúng sai",
+      "đoán"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    }
+   ]
+  },
+  {
+   "title": "Chấm điểm thưởng cho việc đoán",
+   "scenes": [
+    {
+     "id": "s13",
+     "v": "quote",
+     "say": "Đây là luận điểm chính của một bài báo năm hai nghìn không trăm hai mươi lăm, của Kalai cùng đồng nghiệp.",
+     "tag": "BÀI BÁO 2025 · KALAI VÀ CỘNG SỰ",
+     "text": "Các bài kiểm tra của ta thưởng cho việc đoán.",
+     "beats": [
+      "luận điểm chính",
+      "Kalai"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "id": "s14",
+     "v": "flow",
+     "say": "Mô hình bịa vì huấn luyện và đánh giá đều thưởng cho việc đoán, thay vì thừa nhận mình không chắc.",
+     "title": "VÌ SAO XẢY RA",
+     "nodes": [
+      "Huấn luyện thưởng đoán",
+      "Đánh giá thưởng đoán",
+      "Thói quen đoán"
+     ],
+     "caption": "Thừa nhận không chắc thì không được điểm",
+     "beats": [
+      "huấn luyện",
+      "đánh giá",
+      "đoán"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "id": "s15",
+     "v": "compare",
+     "say": "Hãy nghĩ đến bài thi trắc nghiệm không trừ điểm. Bỏ trống thì không được gì. Đoán liều thì có thể được điểm.",
+     "title": "BÀI THI KHÔNG TRỪ ĐIỂM",
+     "left": {
+      "title": "Để trống",
+      "items": [
+       "Chắc chắn 0 điểm",
+       "Trung thực"
+      ]
+     },
+     "right": {
+      "title": "Cứ đoán",
+      "items": [
+       "Có thể có điểm",
        "Điểm trung bình cao hơn"
       ]
      },
      "bad_left": false,
      "beats": [
-      "Bỏ trống",
-      "Khoanh đại"
+      "không trừ điểm",
+      "bỏ trống",
+      "đoán"
      ],
      "src": "https://arxiv.org/abs/2509.04664"
     },
     {
-     "v": "stat",
-     "say": "Thử tính nhé. Giả định có 100 câu khó, mỗi câu mô hình đoán trúng 25 phần trăm. Đoán hết được 25 điểm. Nói không biết được 0 điểm.",
-     "value": "25 > 0",
-     "label": "giả định 100 câu, đoán trúng 25% mỗi câu",
+     "id": "s16",
+     "v": "quote",
+     "say": "Nên học sinh giỏi trả lời mọi câu. Mô hình bị chấm y như vậy, nên học cùng một thói quen.",
+     "tag": "THÓI QUEN",
+     "text": "Sai không bị phạt? Cứ trả lời mọi câu.",
      "beats": [
-      "Đoán hết",
-      "không biết"
+      "mọi câu",
+      "chấm",
+      "thói quen"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "id": "s17",
+     "v": "stat",
+     "say": "Ta tính thử. Giả sử có một trăm câu khó, và mỗi lần đoán đúng hai mươi lăm phần trăm.",
+     "value": "100 × 25%",
+     "label": "giả định: 100 câu khó, mỗi lần đoán đúng 25%",
+     "beats": [
+      "tính thử",
+      "một trăm",
+      "hai mươi lăm phần trăm"
      ],
      "src": "https://arxiv.org/html/2509.04664v1"
     },
     {
-     "v": "quote",
-     "tag": "giả định: đúng +1, sai −3, không biết",
-     "text": "25 − 225 = −200 · giả định: đúng +1, sai −3, không biết 0",
-     "say": "Giờ đổi luật: câu sai bị trừ 3 điểm. Đoán 100 câu sẽ được 25 điểm cộng, trừ 225 điểm. Tổng cộng âm 200. Im lặng bỗng thành lựa chọn tốt hơn.",
-     "src": "https://arxiv.org/html/2509.04664v1",
+     "id": "s18",
+     "v": "compare",
+     "say": "Đoán hết thì được hai mươi lăm điểm. Lần nào cũng nói không biết thì được không điểm.",
+     "title": "ĐIỂM KHI KHÔNG TRỪ",
+     "left": {
+      "title": "Luôn đoán",
+      "items": [
+       "25 câu đúng",
+       "25 điểm"
+      ]
+     },
+     "right": {
+      "title": "Luôn nói không biết",
+      "items": [
+       "0 câu đúng",
+       "0 điểm"
+      ]
+     },
+     "bad_left": false,
      "beats": [
-      "trừ",
-      "âm",
-      "Im lặng"
+      "hai mươi lăm điểm",
+      "không điểm"
      ],
-     "layer": "expert"
+     "src": "https://arxiv.org/html/2509.04664v1"
     },
     {
-     "v": "flow",
-     "say": "Bài báo đề xuất ghi rõ mức tự tin cần có ngay trong đề. Ví dụ: chỉ trả lời khi chắc trên 75 phần trăm, vì câu sai bị trừ 3 điểm.",
-     "title": "NÓI RÕ LUẬT CHẤM",
-     "nodes": [
-      "Ngưỡng tự tin 75%",
-      "Sai: trừ 3 điểm",
-      "Dưới ngưỡng: không trả lời"
-     ],
-     "caption": "Ngưỡng 75% thì hình phạt là 3 điểm",
+     "id": "s19",
+     "v": "quote",
+     "say": "Giờ đổi một luật: trả lời sai mất ba điểm. Đúng vẫn được một. Không biết thì không điểm.",
+     "tag": "LUẬT MỚI (GIẢ ĐỊNH)",
+     "text": "Đúng +1 · Sai −3 · Không biết 0",
      "beats": [
-      "75",
-      "trừ"
+      "mất ba",
+      "được một",
+      "không điểm"
      ],
-     "src": "https://arxiv.org/html/2509.04664v1",
-     "layer": "expert"
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "id": "s20",
+     "v": "stat",
+     "say": "Đoán một trăm câu giờ được hai mươi lăm điểm, mất hai trăm hai mươi lăm. Tổng cộng âm hai trăm.",
+     "value": "25 − 225 = −200",
+     "label": "giả định: 25 đúng, 75 sai × 3 điểm",
+     "beats": [
+      "hai mươi lăm",
+      "hai trăm hai mươi lăm",
+      "âm hai trăm"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "id": "s21",
+     "v": "quote",
+     "say": "Im lặng bỗng thắng. Cùng mô hình, cùng câu hỏi, nhưng một luật mới đảo ngược chiến lược tốt nhất.",
+     "tag": "ĐẢO NGƯỢC",
+     "text": "Đổi luật chấm điểm, im lặng sẽ thắng.",
+     "beats": [
+      "Im lặng",
+      "luật mới",
+      "đảo ngược"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "id": "s22",
+     "v": "flow",
+     "say": "Bài báo đề xuất nêu rõ ngưỡng tự tin ngay trong câu hỏi, để mô hình biết luật chơi.",
+     "title": "NÊU RÕ LUẬT",
+     "nodes": [
+      "Nêu ngưỡng",
+      "Mô hình biết luật",
+      "Dưới ngưỡng: bỏ qua"
+     ],
+     "caption": "Luật nằm trong câu lệnh",
+     "layer": "expert",
+     "beats": [
+      "ngưỡng tự tin",
+      "câu hỏi",
+      "luật"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "id": "s23",
+     "v": "stat",
+     "say": "Ví dụ: chỉ trả lời nếu chắc hơn bảy mươi lăm phần trăm, vì trả lời sai mất ba điểm.",
+     "value": "75% ↔ −3",
+     "label": "ngưỡng tự tin 75% ứng với mức phạt 3 điểm",
+     "layer": "expert",
+     "beats": [
+      "bảy mươi lăm phần trăm",
+      "mất ba"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
     }
    ]
   },
   {
-   "title": "Số liệu thật",
+   "title": "Số đo thực tế",
    "scenes": [
     {
+     "id": "s24",
      "v": "points",
-     "say": "OpenAI công bố một so sánh trên bộ câu hỏi SimpleQA. Họ đo ba thứ: tỉ lệ từ chối trả lời, tỉ lệ đúng và tỉ lệ sai.",
-     "title": "SIMPLEQA ĐO 3 THỨ",
+     "say": "OpenAI công bố một so sánh trên bộ câu hỏi tên là SimpleQA. Nó đo ba tỷ lệ cho mỗi mô hình.",
+     "title": "SIMPLEQA ĐO 3 TỶ LỆ",
      "items": [
-      "Từ chối trả lời",
-      "Trả lời đúng",
-      "Trả lời sai"
+      "Từ chối: nói không biết",
+      "Chính xác: câu trả lời đúng",
+      "Lỗi: câu trả lời sai"
      ],
      "beats": [
-      "từ chối",
-      "đúng",
-      "sai"
+      "SimpleQA",
+      "ba tỷ lệ"
      ],
      "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
+     "id": "s25",
      "v": "stat",
-     "say": "Mô hình cũ o4-mini gần như luôn trả lời. Nó chỉ từ chối 1 phần trăm. Đổi lại, tỉ lệ sai lên tới 75 phần trăm.",
-     "title": "o4-mini: TỈ LỆ SAI",
+     "say": "Mô hình cũ hơn, o4-mini, hầu như luôn trả lời. Nó chỉ từ chối trả lời một phần trăm số câu.",
+     "title": "o4-mini: ABSTAINED",
+     "value": "1%",
+     "label": "hầu như luôn trả lời",
+     "beats": [
+      "o4-mini",
+      "một phần trăm"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "id": "s26",
+     "v": "stat",
+     "say": "Giá của việc luôn trả lời: độ chính xác hai mươi bốn phần trăm, còn tỷ lệ lỗi lên tới bảy mươi lăm phần trăm.",
+     "title": "o4-mini: ERROR RATE",
      "value": "75%",
-     "label": "Từ chối 1% · đúng 24% · sai 75%",
-     "src": "https://openai.com/index/why-language-models-hallucinate/",
+     "label": "chính xác 24% · sai 75%",
      "beats": [
-      "sai"
-     ]
+      "giá của",
+      "hai mươi bốn",
+      "bảy mươi lăm"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
+     "id": "s27",
      "v": "quote",
-     "say": "Mô hình gpt-5-thinking-mini từ chối 52 phần trăm câu hỏi. Tỉ lệ đúng 22 phần trăm, gần bằng mô hình kia. Nhưng tỉ lệ sai chỉ còn 26 phần trăm.",
-     "tag": "gpt-5-thinking-mini: TỈ LỆ SAI",
-     "text": "Từ chối 52% · đúng 22% · sai 26%",
-     "src": "https://openai.com/index/why-language-models-hallucinate/",
+     "say": "Mô hình gpt-5-thinking-mini từ chối năm mươi hai phần trăm số câu. Nó nói không biết nhiều hơn hẳn.",
+     "tag": "gpt-5-thinking-mini: TỪ CHỐI",
+     "text": "Nói không biết ở 52% số câu.",
      "beats": [
-      "Nhưng"
-     ]
+      "mô hình",
+      "năm mươi hai phần trăm",
+      "không biết"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
+     "id": "s28",
+     "v": "stat",
+     "say": "Độ chính xác của nó là hai mươi hai phần trăm, gần như nhau. Nhưng tỷ lệ lỗi giảm còn hai mươi sáu phần trăm.",
+     "title": "gpt-5-thinking-mini: ERROR RATE",
+     "value": "26%",
+     "label": "chính xác 22% · sai 26%",
+     "beats": [
+      "hai mươi hai",
+      "tỷ lệ lỗi",
+      "hai mươi sáu"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "id": "s29",
      "v": "compare",
-     "say": "Nếu chỉ nhìn tỉ lệ đúng, o4-mini thắng: 24 so với 22. Nếu nhìn tỉ lệ sai, nó thua xa: 75 so với 26. Một con số duy nhất đã đánh lừa bạn.",
-     "title": "CHỌN THƯỚC ĐO NÀO?",
+     "say": "Chỉ xét độ chính xác thì o4-mini cũ thắng, hai mươi bốn phần trăm so với hai mươi hai. Hơn chút ít.",
+     "title": "XÉT THEO ĐỘ CHÍNH XÁC",
      "left": {
       "title": "o4-mini",
       "items": [
-       "Đúng 24%",
-       "Sai 75%"
+       "Chính xác 24%",
+       "Hơn chút ít"
       ]
      },
      "right": {
       "title": "gpt-5-thinking-mini",
       "items": [
-       "Đúng 22%",
-       "Sai 26%"
+       "Chính xác 22%",
+       "Thấp hơn chút"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "độ chính xác",
+      "hai mươi bốn",
+      "hai mươi hai"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "id": "s30",
+     "v": "compare",
+     "say": "Xét theo lỗi thì nó thua nặng, bảy mươi lăm phần trăm so với hai mươi sáu. Chỉ một điểm số sẽ đánh lừa bạn.",
+     "title": "XÉT THEO LỖI",
+     "left": {
+      "title": "o4-mini",
+      "items": [
+       "Lỗi 75%",
+       "Thua nặng"
+      ]
+     },
+     "right": {
+      "title": "gpt-5-thinking-mini",
+      "items": [
+       "Lỗi 26%",
+       "Ít hơn hẳn"
       ]
      },
      "bad_left": true,
      "beats": [
-      "đúng",
-      "sai"
+      "lỗi",
+      "bảy mươi lăm",
+      "đánh lừa"
      ],
      "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
+     "id": "s31",
      "v": "quote",
-     "say": "Lưu ý trung thực: đây là số của chính OpenAI, trên một bộ câu hỏi. Đừng suy ra mô hình nào cũng sai đúng tỉ lệ đó trong việc của bạn.",
-     "tag": "GIỚI HẠN CỦA SỐ LIỆU",
-     "text": "Số của một hãng, một bộ câu hỏi. Hãy tự đo.",
-     "beats": [],
-     "src": "https://openai.com/index/why-language-models-hallucinate/"
-    },
-    {
-     "v": "flow",
-     "say": "Đừng tin số của hãng, hãy tự đo. Chọn 20 câu bạn đã biết đáp án. Hỏi AI, rồi đếm ba nhóm: đúng, sai và không biết. Nhóm sai mới là thứ nguy hiểm.",
-     "title": "TỰ ĐO TRONG 10 PHÚT",
-     "nodes": [
-      "20 câu đã biết đáp án",
-      "Hỏi AI từng câu",
-      "Đếm đúng, sai, không biết"
-     ],
-     "caption": "So hai mô hình bằng cùng 20 câu",
+     "say": "Một lưu ý trung thực: đây là số liệu của chính OpenAI, trên một bộ câu hỏi. Công việc của bạn có thể khác.",
+     "tag": "GIỚI HẠN CỦA DỮ LIỆU",
+     "text": "Một hãng, một bộ câu hỏi. Hãy tự đo.",
      "beats": [
-      "20",
-      "Hỏi",
-      "đếm"
+      "lưu ý",
+      "một bộ câu hỏi"
      ],
      "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
+     "id": "s32",
+     "v": "flow",
+     "say": "Vậy hãy tự đo. Chọn hai mươi câu bạn đã biết đáp án, rồi hỏi AI từng câu một.",
+     "title": "TỰ KIỂM TRA",
+     "nodes": [
+      "20 câu đã biết",
+      "Hỏi AI từng câu",
+      "Phân loại mọi câu trả lời"
+     ],
+     "caption": "Cùng 20 câu cho mọi mô hình",
+     "beats": [
+      "hai mươi câu",
+      "biết đáp án",
+      "hỏi"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "id": "s33",
+     "v": "points",
+     "say": "Chia câu trả lời thành ba nhóm: đúng, sai và không biết. Rồi so hai mô hình trên cùng hai mươi câu.",
+     "title": "ĐẾM 3 NHÓM",
+     "items": [
+      "Đúng",
+      "Sai",
+      "Không biết"
+     ],
+     "beats": [
+      "đúng",
+      "sai",
+      "không biết",
+      "so hai mô hình"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "id": "s34",
      "v": "compare",
-     "say": "Khi đếm, đừng gộp không biết với sai. Một câu trả lời không biết khiến bạn đi tra tiếp. Một câu sai tự tin khiến bạn dừng lại và tin luôn.",
+     "say": "Đừng gộp không biết với sai. Không biết khiến bạn đi kiểm tra. Câu sai đầy tự tin thì dễ được tin.",
      "title": "HAI KIỂU KHÔNG ĐÚNG",
      "left": {
-      "title": "Sai tự tin",
+      "title": "Sai mà tự tin",
       "items": [
-       "Bạn tin luôn",
-       "Không ai kiểm"
+       "Bạn tin ngay",
+       "Không ai kiểm tra"
       ]
      },
      "right": {
       "title": "Không biết",
       "items": [
-       "Bạn đi tra tiếp",
+       "Bạn đi kiểm tra",
        "Rủi ro thấp hơn"
       ]
      },
      "bad_left": true,
      "beats": [
       "không biết",
-      "sai"
+      "kiểm tra",
+      "được tin"
      ],
      "src": "https://openai.com/index/why-language-models-hallucinate/"
     }
    ]
   },
   {
-   "title": "Bên trong: dữ kiện chỉ gặp một lần",
+   "title": "Đi sâu: sự kiện chỉ thấy một lần",
    "scenes": [
     {
+     "id": "s35",
      "v": "flow",
-     "say": "Vì sao có những câu đặc biệt dễ bịa? Một số sự thật theo quy luật, như ngữ pháp. Một số thì không, như ngày sinh. Không thể suy luận ra, chỉ có thể nhớ.",
-     "title": "HAI LOẠI KIẾN THỨC",
+     "say": "Vì sao có câu hỏi rủi ro hơn? Có sự kiện theo quy luật, như ngữ pháp. Có sự kiện thì không, như sinh nhật.",
+     "title": "HAI LOẠI SỰ KIỆN",
      "nodes": [
       "Có quy luật: ngữ pháp",
-      "Tùy ý: ngày sinh",
+      "Tùy ý: sinh nhật",
       "Chỉ có thể nhớ"
      ],
-     "caption": "Dữ kiện tùy ý không suy ra được",
+     "caption": "Sự kiện tùy ý không theo quy luật nào",
+     "layer": "expert",
      "beats": [
+      "rủi ro",
       "ngữ pháp",
-      "ngày sinh",
+      "sinh nhật"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "id": "s36",
+     "v": "quote",
+     "say": "Suy luận mấy cũng không ra một ngày sinh. Bạn chỉ có thể nhớ lại, nếu từng thấy nó.",
+     "tag": "SỰ KIỆN TÙY Ý",
+     "text": "Ngày sinh không suy ra được. Chỉ nhớ lại được.",
+     "layer": "expert",
+     "beats": [
+      "suy luận",
       "nhớ"
      ],
-     "src": "https://arxiv.org/html/2509.04664v1",
-     "layer": "expert"
+     "src": "https://arxiv.org/html/2509.04664v1"
     },
     {
+     "id": "s37",
      "v": "stat",
-     "say": "Bài báo đưa ví dụ: nếu 20 phần trăm ngày sinh chỉ gặp một lần khi huấn luyện. Khi đó mô hình gốc được dự đoán sẽ bịa ít nhất 20 phần trăm.",
-     "title": "DỮ KIỆN CHỈ GẶP 1 LẦN",
+     "say": "Ví dụ trong bài báo: giả sử hai mươi phần trăm sinh nhật chỉ xuất hiện đúng một lần trong dữ liệu huấn luyện.",
+     "title": "SỰ KIỆN THẤY MỘT LẦN",
      "value": "20%",
-     "label": "Ví dụ của bài báo, nói về mô hình gốc",
-     "src": "https://arxiv.org/html/2509.04664v1",
+     "label": "ví dụ của bài báo: sự kiện sinh nhật chỉ thấy đúng một lần",
+     "layer": "expert",
      "beats": [
-      "mô hình gốc"
-     ]
+      "ví dụ",
+      "hai mươi phần trăm",
+      "đúng một lần"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
     },
     {
+     "id": "s38",
+     "v": "flow",
+     "say": "Khi đó hãy chờ một mô hình nền bịa ít nhất hai mươi phần trăm số câu hỏi sinh nhật như vậy.",
+     "title": "NÊN KỲ VỌNG GÌ",
+     "nodes": [
+      "20% chỉ thấy một lần",
+      "Mô hình nền",
+      "Bịa ít nhất 20%"
+     ],
+     "caption": "Ví dụ của bài báo, về mô hình nền",
+     "layer": "expert",
+     "beats": [
+      "mô hình nền",
+      "ít nhất hai mươi phần trăm"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "id": "s39",
      "v": "compare",
-     "say": "Trái lại, thứ được nhắc đi nhắc lại thì hiếm khi sai. Bài báo lấy ví dụ ngày sinh của Einstein. Càng hiếm gặp, bạn càng phải kiểm tra.",
-     "title": "ĐỘ PHỔ BIẾN QUYẾT ĐỊNH",
+     "say": "Ngược lại, những sự kiện xuất hiện lặp đi lặp lại, như sinh nhật của Einstein, hiếm khi bị sai.",
+     "title": "XUẤT HIỆN BAO NHIÊU LẦN",
      "left": {
-      "title": "Rất hiếm",
+      "title": "Hiếm",
       "items": [
-       "Người ít nổi tiếng",
-       "Số liệu nội bộ",
+       "Người ít tiếng tăm",
+       "Con số ngách",
        "Phải kiểm tra"
       ]
      },
      "right": {
-      "title": "Rất phổ biến",
+      "title": "Phổ biến",
       "items": [
-       "Ngày sinh Einstein",
-       "Được nhắc nhiều lần",
-       "Ít sai hơn"
+       "Sinh nhật Einstein",
+       "Lặp lại nhiều",
+       "Hiếm khi sai"
       ]
      },
      "bad_left": true,
+     "layer": "expert",
      "beats": [
-      "hiếm",
-      "Einstein"
+      "lặp đi lặp lại",
+      "Einstein",
+      "hiếm khi bị sai"
      ],
-     "src": "https://arxiv.org/html/2509.04664v1",
-     "layer": "expert"
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "id": "s40",
+     "v": "quote",
+     "say": "Vậy quy tắc ngón tay cái rất đơn giản: sự kiện càng hiếm, bạn càng phải tự kiểm tra.",
+     "tag": "QUY TẮC NHANH",
+     "text": "Sự kiện càng hiếm, càng phải kiểm tra.",
+     "layer": "expert",
+     "beats": [
+      "quy tắc",
+      "càng hiếm",
+      "kiểm tra"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
     }
    ]
   },
   {
-   "title": "4 cách giảm bịa",
+   "title": "4 cách giảm ảo giác",
    "scenes": [
     {
+     "id": "s41",
+     "v": "points",
+     "say": "Hướng dẫn của Anthropic nêu các cách giảm ảo giác. Đây là bốn cách bạn dùng được ngay hôm nay.",
+     "title": "BỐN CÁCH SỬA",
+     "items": [
+      "Cho phép nói không biết",
+      "Trích dẫn trước",
+      "Dẫn nguồn mọi nhận định",
+      "Chỉ dùng tài liệu của bạn"
+     ],
+     "beats": [
+      "Anthropic",
+      "bốn cách"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s42",
      "v": "terminal",
-     "say": "Cách một: cho phép AI nói không biết. Thêm một câu vào lời nhắc. Tài liệu của Anthropic nói cách này có thể giảm mạnh thông tin sai.",
-     "title": "CÁCH 1 · CHO PHÉP KHÔNG BIẾT",
+     "say": "Cách một: cho AI nói không biết. Thêm một dòng vào câu lệnh, bảo nó đừng đoán.",
+     "title": "CÁCH 1 · CHO PHÉP NÓI KHÔNG BIẾT",
      "nodes": [
       "Cho phép",
       "Không biết",
-      "Giảm sai"
+      "Ít thông tin sai hơn"
      ],
-     "caption": "Một câu thêm vào lời nhắc",
-     "beats": [
-      "câu"
-     ],
+     "caption": "Thêm một dòng vào câu lệnh",
      "term": {
-      "title": "lời nhắc",
+      "title": "câu lệnh",
       "cwd": "~",
       "lines": [
        {
@@ -401,121 +798,208 @@
         "out": "\"Tôi không biết.\""
        },
        {
-        "out": "Đừng đoán tên, số hay ngày."
+        "out": "Đừng đoán tên, số hay ngày tháng."
        }
       ]
      },
+     "beats": [
+      "Cách một",
+      "một dòng",
+      "đừng đoán"
+     ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s43",
+     "v": "quote",
+     "say": "Hướng dẫn của Anthropic nói quyền này có thể giảm mạnh thông tin sai. Nó chỉ tốn một câu.",
+     "tag": "CÁCH 1 · VÌ SAO HIỆU QUẢ",
+     "text": "Cho phép nói không biết: ít thông tin sai hơn hẳn.",
+     "beats": [
+      "Anthropic",
+      "giảm mạnh",
+      "một câu"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s44",
      "v": "flow",
-     "say": "Cách hai: với tài liệu dài, bắt AI trích nguyên văn trước. Sau đó mới trả lời dựa trên các câu trích đó. Anthropic gợi ý việc này cho tài liệu trên 20000 token.",
-     "title": "CÁCH 2 · TRÍCH TRƯỚC",
+     "say": "Cách hai: với tài liệu dài, bắt AI trích nguyên văn trước, rồi chỉ trả lời dựa trên các trích đoạn đó.",
+     "title": "CÁCH 2 · TRÍCH DẪN TRƯỚC",
      "nodes": [
       "Tài liệu dài",
       "Trích nguyên văn",
-      "Trả lời từ câu trích"
+      "Trả lời từ trích đoạn"
      ],
-     "caption": "Gợi ý cho tài liệu trên 20.000 token",
+     "caption": "Rồi chỉ trả lời từ đó",
      "beats": [
-      "trích",
+      "Cách hai",
+      "nguyên văn",
       "trả lời"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "points",
-     "say": "Cách ba: yêu cầu mỗi ý phải kèm trích dẫn. Ý nào không tìm được câu chứng minh thì phải rút lại. Cách bốn: giới hạn AI chỉ dùng tài liệu bạn đưa.",
-     "title": "CÁCH 3 VÀ 4",
-     "items": [
-      "Mỗi ý có trích dẫn",
-      "Không có chứng minh: rút lại",
-      "Chỉ dùng tài liệu bạn đưa"
-     ],
+     "id": "s45",
+     "v": "stat",
+     "say": "Khi nào nên làm vậy? Anthropic gợi ý dùng cho tài liệu dài hơn hai mươi nghìn token.",
+     "title": "CÁCH 2 · KHI NÀO",
+     "value": "20.000 token",
+     "label": "ngưỡng gợi ý để trích dẫn trước",
      "beats": [
-      "trích dẫn",
-      "rút lại",
-      "giới hạn"
+      "Khi nào",
+      "hai mươi nghìn token"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "stat",
-     "say": "Mẹo kiểm tra nhanh: hỏi cùng một câu nhiều lần rồi so. Nếu ba lần ra ba đáp án khác nhau, hãy coi đó là dấu hiệu đang đoán.",
-     "value": "3 LẦN · 3 ĐÁP ÁN",
-     "label": "khác nhau = dấu hiệu đang đoán",
-     "beats": [
-      "ba lần"
+     "id": "s46",
+     "v": "points",
+     "say": "Cách ba: mỗi nhận định phải có một trích đoạn làm chứng. Nhận định nào không có thì bị rút lại.",
+     "title": "CÁCH 3 · DẪN NGUỒN MỌI NHẬN ĐỊNH",
+     "items": [
+      "Mỗi nhận định cần một trích đoạn",
+      "Không trích đoạn: rút lại"
      ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
-     "layer": "expert"
+     "beats": [
+      "Cách ba",
+      "mỗi nhận định",
+      "rút lại"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s47",
+     "v": "flow",
+     "say": "Cách bốn: giới hạn AI trong các tài liệu bạn cung cấp, không dùng kiến thức chung của nó.",
+     "title": "CÁCH 4 · CHỈ TÀI LIỆU CỦA BẠN",
+     "nodes": [
+      "Tài liệu của bạn",
+      "Chỉ trả lời từ đó",
+      "Không kiến thức chung"
+     ],
+     "caption": "Giới hạn nguồn nó được dùng",
+     "beats": [
+      "Cách bốn",
+      "tài liệu bạn cung cấp",
+      "kiến thức chung"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s48",
+     "v": "stat",
+     "say": "Một cách kiểm tra thêm: hỏi cùng câu nhiều lần. Ba lần ra ba đáp án khác nhau? Nhiều khả năng là đoán.",
+     "value": "3 LẦN · 3 ĐÁP ÁN",
+     "label": "đáp án khác nhau = nhiều khả năng là đoán",
+     "layer": "expert",
+     "beats": [
+      "nhiều lần",
+      "ba đáp án khác nhau",
+      "đoán"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s49",
      "v": "compare",
-     "say": "Nhưng đừng tin quá. Câu trả lời giống nhau nhiều lần vẫn có thể sai. Anthropic cũng nói rõ: các kỹ thuật này giảm đáng kể, nhưng không loại bỏ hết.",
-     "title": "GIẢM, KHÔNG HẾT",
+     "say": "Nhưng đừng tin quá. Câu trả lời lặp lại vẫn có thể sai. Các cách này giảm lỗi, không xóa hết.",
+     "title": "GIẢM, KHÔNG XÓA",
      "left": {
       "title": "Lầm tưởng",
       "items": [
-       "Prompt hay là hết bịa",
-       "Lặp lại giống nhau là đúng"
+       "Lệnh tốt là hết bịa",
+       "Trả lời giống nhau là đúng"
       ]
      },
      "right": {
-      "title": "Thực tế",
+      "title": "Sự thật",
       "items": [
-       "Chỉ giảm",
-       "Vẫn phải kiểm nguồn"
+       "Chỉ giảm bớt",
+       "Vẫn kiểm tra nguồn"
       ]
      },
      "bad_left": true,
      "beats": [
-      "giống nhau",
-      "giảm"
+      "lặp lại",
+      "giảm lỗi",
+      "không xóa"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     }
    ]
   },
   {
-   "title": "Tóm tắt",
+   "title": "Từ nay, bạn bắt được lời đoán trước khi tin",
    "scenes": [
     {
+     "id": "s50",
+     "v": "quote",
+     "say": "Tập sau: MCP, một chuẩn nối AI với công cụ. Hãy đăng ký kênh để không bỏ lỡ.",
+     "tag": "TẬP SAU",
+     "text": "Tiếp theo: MCP, một chuẩn nối AI với công cụ",
+     "beats": [
+      "Tập sau",
+      "MCP",
+      "đăng ký"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "id": "s51",
      "v": "flow",
-     "say": "Tóm lại. AI viết bằng cách đoán phần tiếp theo. Chấm điểm kiểu cũ thưởng cho đoán. Dữ kiện càng hiếm, nguy cơ bịa càng cao.",
+     "say": "Tóm lại: AI đoán chữ có khả năng cao. Chấm điểm thưởng cho việc đoán. Sự kiện hiếm rủi ro nhất.",
      "title": "TÓM TẮT",
      "nodes": [
-      "Đoán phần tiếp",
-      "Điểm thưởng đoán",
-      "Hiếm = rủi ro"
+      "Đoán chữ có khả năng cao",
+      "Chấm điểm thưởng đoán",
+      "Sự kiện hiếm = rủi ro nhất"
      ],
      "caption": "Trôi chảy không có nghĩa là đúng",
      "beats": [
-      "đoán",
+      "đoán chữ",
+      "thưởng cho việc đoán",
       "hiếm"
      ],
      "src": "https://arxiv.org/abs/2509.04664"
     },
     {
+     "id": "s52",
      "v": "points",
-     "say": "Vậy vì sao AI bịa mà vẫn tự tin? Vì tự tin không bị trừ điểm. Làm ngay: thêm câu cho phép nói không biết, rồi bắt nó trích nguồn.",
+     "say": "Làm ngay: cho phép nói không biết, đòi trích dẫn, hỏi hai lần, và tự kiểm tra các sự kiện hiếm.",
      "title": "LÀM NGAY",
      "items": [
       "Cho phép nói không biết",
-      "Bắt trích nguồn",
-      "Hỏi lại và so sánh",
-      "Tự kiểm dữ kiện hiếm"
+      "Đòi trích dẫn",
+      "Hỏi hai lần rồi so sánh",
+      "Tự kiểm tra sự kiện hiếm"
      ],
      "beats": [
       "không biết",
-      "trích"
+      "trích dẫn",
+      "hai lần",
+      "sự kiện hiếm"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s53",
+     "v": "quote",
+     "say": "Ba chatbot tự tin mà đều sai vì đoán không bị phạt. Lần sau, hãy thử cho phép AI nói không biết.",
+     "tag": "ĐIỀU CẦN NHỚ",
+     "text": "AI tự tin vì đoán không bị phạt.",
+     "beats": [
+      "ba chatbot",
+      "đoán không bị phạt",
+      "lần sau"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
     }
    ]
   }
  ],
- "format": "myth_vs_fact",
+ "format": "explainer",
  "value_types": [
   "calculation",
   "comparison_table",
@@ -527,22 +1011,22 @@
   {
    "url": "https://arxiv.org/abs/2509.04664",
    "verified": "2026-12-05",
-   "claim": "Mô hình bịa vì huấn luyện và đánh giá thưởng cho đoán"
+   "claim": "Training and evaluation reward guessing over admitting uncertainty"
   },
   {
    "url": "https://arxiv.org/html/2509.04664v1",
    "verified": "2026-12-05",
-   "claim": "Ví dụ luận án (05/2025), tỉ lệ 20% singleton, hình phạt t/(1−t)"
+   "claim": "Thesis example (May 2025), 20% singleton example, penalty t/(1−t)"
   },
   {
    "url": "https://openai.com/index/why-language-models-hallucinate/",
    "verified": "2026-12-05",
-   "claim": "Bảng SimpleQA o4-mini và gpt-5-thinking-mini; ngày sinh 1/365"
+   "claim": "SimpleQA table for o4-mini and gpt-5-thinking-mini; 1-in-365 birthday"
   },
   {
    "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
    "verified": "2026-12-05",
-   "claim": "Cho phép không biết, trích nguyên văn, trích dẫn, giới hạn nguồn"
+   "claim": "Allow I don't know, direct quotes, citations, restrict knowledge"
   }
  ],
  "native_review": false

@@ -17,34 +17,93 @@
  },
  "chapters": [
   {
-   "title": "Introducción",
+   "title": "Tres chatbots, ninguna respuesta correcta",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "¿Por qué la IA inventa cosas y suena segura? Una pregunta, tres respuestas, las tres erradas. Al final tendrás 4 formas de frenarlo.",
+     "say": "Tres chatbots, una pregunta sencilla, ninguna respuesta correcta. Entonces, ¿por qué la IA inventa, pero suena tan segura?",
      "lines": [
-      "LA IA INVENTA",
-      "Y SUENA SEGURA"
+      "3 CHATBOTS PREGUNTADOS",
+      "0 RESPUESTAS CORRECTAS"
      ],
-     "tag": "1 PREGUNTA · 3 ERRORES",
+     "tag": "POR QUÉ LA IA INVENTA Y SUENA SEGURA",
+     "hook": {
+      "from": 3,
+      "from_label": "CHATBOTS PREGUNTADOS",
+      "to": 0,
+      "to_label": "RESPUESTAS CORRECTAS"
+     },
+     "beats": [
+      "tres chatbots",
+      "ninguna respuesta correcta",
+      "suena tan segura"
+     ],
      "src": "https://arxiv.org/html/2509.04664v1"
     },
     {
+     "id": "s02",
+     "v": "quote",
+     "say": "Unos investigadores pidieron a cada chatbot el título de la tesis doctoral de un autor, en mayo de dos mil veinticinco.",
+     "tag": "UNA PRUEBA · MAYO 2025",
+     "text": "La pregunta: el título de la tesis doctoral de un autor.",
+     "beats": [
+      "título",
+      "tesis doctoral",
+      "mayo"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "id": "s03",
      "v": "points",
-     "say": "Unos investigadores pidieron a tres chatbots el título de la tesis doctoral de un autor. Recibieron tres títulos distintos. Ninguno acertó el título ni el año.",
-     "title": "UNA PRUEBA (MAYO 2025)",
+     "say": "Los tres chatbots dieron tres títulos distintos, con años que iban de dos mil dos a dos mil siete.",
+     "title": "TRES RESPUESTAS",
      "items": [
       "ChatGPT: un título, 2002",
       "DeepSeek: otro título, 2005",
-      "Llama: un tercer título, 2007",
-      "Los tres: incorrectos"
+      "Llama: un tercer título, 2007"
      ],
      "beats": [
-      "distintos",
-      "Ninguno"
+      "tres títulos distintos",
+      "dos mil dos",
+      "dos mil siete"
      ],
      "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "id": "s04",
+     "v": "stat",
+     "say": "Ninguno de los tres títulos era correcto. Y ninguno de los tres años era correcto tampoco.",
+     "value": "0 / 3",
+     "label": "títulos correctos, y años correctos",
+     "beats": [
+      "títulos",
+      "años"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "id": "s05",
+     "v": "points",
+     "say": "Cinco paradas hoy: qué es, por qué la puntuación premia adivinar, cifras reales, datos raros y cuatro soluciones.",
+     "title": "CINCO PARADAS",
+     "items": [
+      "Qué es una alucinación",
+      "La puntuación premia adivinar",
+      "Mediciones reales",
+      "Datos raros",
+      "Cuatro soluciones"
+     ],
+     "beats": [
+      "qué es",
+      "puntuación",
+      "cifras reales",
+      "datos raros",
+      "cuatro soluciones"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
     }
    ]
   },
@@ -52,22 +111,27 @@
    "title": "Qué es una alucinación",
    "scenes": [
     {
+     "id": "s06",
      "v": "quote",
-     "say": "Esto se llama alucinación. OpenAI la define como una afirmación plausible pero falsa, producida por un modelo de lenguaje.",
-     "tag": "DEFINICIÓN",
+     "say": "Esto se llama alucinación. OpenAI la define como una afirmación plausible pero falsa, hecha por un modelo de lenguaje.",
+     "tag": "DEFINICIÓN · OPENAI",
      "text": "Alucinación: afirmaciones plausibles pero falsas.",
-     "beats": [],
+     "beats": [
+      "alucinación",
+      "plausible pero falsa"
+     ],
      "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
+     "id": "s07",
      "v": "compare",
-     "say": "El peligro es el tono. Una frase cierta y una inventada se leen con la misma fluidez. El estilo por sí solo no te dice cuál es real.",
-     "title": "SE VEN IGUALES",
+     "say": "El peligro es el tono. Una frase verdadera y una inventada suenan igual de fluidas y concretas.",
+     "title": "SE VEN IGUAL",
      "left": {
-      "title": "Respuesta cierta",
+      "title": "Respuesta verdadera",
       "items": [
        "Fluida",
-       "Detalles precisos",
+       "Detalles concretos",
        "Tono seguro"
       ]
      },
@@ -75,123 +139,302 @@
       "title": "Respuesta inventada",
       "items": [
        "Fluida",
-       "Detalles precisos",
+       "Detalles concretos",
        "Tono seguro"
       ]
      },
      "bad_left": false,
      "beats": [
-      "fluidez",
-      "estilo"
-     ]
-    },
-    {
-     "v": "flow",
-     "say": "Un modelo escribe prediciendo qué texto viene después. Elige un fragmento probable y luego otro. Nada en ese paso lo obliga a consultar el dato.",
-     "title": "CÓMO ESCRIBE",
-     "nodes": [
-      "Tu pregunta",
-      "Predice el fragmento",
-      "Repite",
-      "Respuesta fluida"
-     ],
-     "caption": "Texto probable no es dato verificado",
-     "beats": [
-      "prediciendo",
-      "probable",
-      "consultar"
+      "tono",
+      "verdadera",
+      "inventada",
+      "fluidas"
      ],
      "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
-     "v": "stat",
-     "say": "Pide el cumpleaños de una persona poco conocida. Adivinar a ciegas aún acierta 1 de cada 365 veces. Decir «no sé» da cero puntos seguro.",
-     "value": "1 / 365",
-     "label": "adivinar puede ganar; «no sé» = 0 puntos",
+     "id": "s08",
+     "v": "quote",
+     "say": "Así que el estilo del texto no te dice cuál es la real. Necesitas una comprobación fuera del texto.",
+     "tag": "LA LECCIÓN",
+     "text": "El estilo no dice qué es real. Comprueba fuera del texto.",
      "beats": [
-      "ciegas",
-      "«no sé»"
+      "estilo",
+      "real",
+      "comprobación"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "id": "s09",
+     "v": "flow",
+     "say": "Un modelo escribe prediciendo qué texto viene después. Elige un fragmento probable, luego otro.",
+     "title": "CÓMO ESCRIBE",
+     "nodes": [
+      "Tu pregunta",
+      "Predecir el siguiente fragmento",
+      "Repetir",
+      "Respuesta fluida"
+     ],
+     "caption": "Un fragmento probable a la vez",
+     "beats": [
+      "prediciendo",
+      "probable",
+      "otro"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "id": "s10",
+     "v": "compare",
+     "say": "Nada en ese paso lo obliga a consultar el dato. Texto probable no es un dato comprobado.",
+     "title": "PROBABLE NO ES COMPROBADO",
+     "left": {
+      "title": "Texto probable",
+      "items": [
+       "Suena bien",
+       "Viene de patrones"
+      ]
+     },
+     "right": {
+      "title": "Dato comprobado",
+      "items": [
+       "Consultado",
+       "Tiene fuente"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "consultar el dato",
+      "probable",
+      "comprobado"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "id": "s11",
+     "v": "stat",
+     "say": "Pregunta el cumpleaños de una persona poco conocida. Una suposición a ciegas aún tiene una posibilidad entre trescientas sesenta y cinco.",
+     "value": "1 / 365",
+     "label": "probabilidad de acertar un cumpleaños a ciegas",
+     "beats": [
+      "cumpleaños",
+      "a ciegas",
+      "trescientas sesenta y cinco"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "id": "s12",
+     "v": "compare",
+     "say": "Decir no sé da cero, seguro. Así que, con la precisión simple, adivinar siempre parece más listo.",
+     "title": "CON PRECISIÓN SIMPLE",
+     "left": {
+      "title": "Decir no sé",
+      "items": [
+       "Puntúa 0 seguro",
+       "Honesto"
+      ]
+     },
+     "right": {
+      "title": "Adivinar una fecha",
+      "items": [
+       "1 entre 365 de puntuar",
+       "Parece más listo"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "cero",
+      "precisión",
+      "adivinar"
      ],
      "src": "https://openai.com/index/why-language-models-hallucinate/"
     }
    ]
   },
   {
-   "title": "El puntaje premia adivinar",
+   "title": "La puntuación premia adivinar",
    "scenes": [
     {
+     "id": "s13",
      "v": "quote",
-     "say": "Esta es la tesis central de un artículo de 2025. Los modelos alucinan porque el entrenamiento y la evaluación premian adivinar antes que admitir la duda.",
+     "say": "Esta es la idea central de un artículo de dos mil veinticinco, de Kalai y colegas.",
      "tag": "ARTÍCULO 2025 · KALAI ET AL.",
      "text": "Nuestras pruebas premian adivinar.",
-     "beats": [],
+     "beats": [
+      "idea central",
+      "Kalai"
+     ],
      "src": "https://arxiv.org/abs/2509.04664"
     },
     {
+     "id": "s14",
+     "v": "flow",
+     "say": "Los modelos alucinan porque el entrenamiento y la evaluación premian adivinar, en lugar de admitir que no están seguros.",
+     "title": "POR QUÉ OCURRE",
+     "nodes": [
+      "El entrenamiento premia adivinar",
+      "La evaluación premia adivinar",
+      "Un hábito de adivinar"
+     ],
+     "caption": "Admitir dudas no puntúa",
+     "beats": [
+      "entrenamiento",
+      "evaluación",
+      "adivinar"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "id": "s15",
      "v": "compare",
-     "say": "Piensa en un examen de opción múltiple sin penalización. Dejar en blanco no suma nada. Adivinar quizá sume. Así, un estudiante listo responde todo.",
+     "say": "Piensa en un examen tipo test sin penalización. En blanco no puntúa. Una suposición al azar puede puntuar.",
      "title": "EXAMEN SIN PENALIZACIÓN",
      "left": {
       "title": "Dejar en blanco",
       "items": [
-       "Suma 0 seguro",
-       "Es honesto"
+       "Puntúa 0 seguro",
+       "Honesto"
       ]
      },
      "right": {
       "title": "Adivinar igual",
       "items": [
-       "Quizá suma",
-       "Mejor promedio"
+       "Puede puntuar",
+       "Nota media mayor"
       ]
      },
      "bad_left": false,
      "beats": [
-      "blanco",
-      "Adivinar"
+      "sin penalización",
+      "en blanco",
+      "adivinar"
      ],
      "src": "https://arxiv.org/abs/2509.04664"
     },
     {
-     "v": "stat",
-     "say": "Hagamos cuentas. Supón 100 preguntas difíciles, con 25 por ciento de acierto al adivinar. Adivinar todas da 25 puntos. Decir «no sé» da 0.",
-     "value": "25 > 0",
-     "label": "supuesto: 100 preguntas, 25% de acierto",
+     "id": "s16",
+     "v": "quote",
+     "say": "Por eso un estudiante listo responde todo. A los modelos los califican igual, así que aprenden el mismo hábito.",
+     "tag": "EL HÁBITO",
+     "text": "¿Fallar no penaliza? Responde todas las preguntas.",
      "beats": [
-      "Adivinar",
-      "«no sé»"
+      "responde todo",
+      "califican",
+      "hábito"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "id": "s17",
+     "v": "stat",
+     "say": "Hagamos la cuenta. Supón cien preguntas difíciles, y que cada suposición acierta el veinticinco por ciento de las veces.",
+     "value": "100 × 25%",
+     "label": "supuesto: 100 preguntas difíciles, 25% de acierto por intento",
+     "beats": [
+      "cuenta",
+      "cien",
+      "veinticinco por ciento"
      ],
      "src": "https://arxiv.org/html/2509.04664v1"
     },
     {
-     "v": "quote",
-     "tag": "supuesto: acierto +1, error −3, «no",
-     "text": "25 − 225 = −200 · supuesto: acierto +1, error −3, «no sé» 0",
-     "say": "Cambia la regla: cada error cuesta 3 puntos. Adivinar 100 preguntas gana 25 puntos y pierde 225. El total es menos 200. De pronto gana el silencio.",
-     "src": "https://arxiv.org/html/2509.04664v1",
+     "id": "s18",
+     "v": "compare",
+     "say": "Adivinar todas rinde veinticinco puntos. Decir no sé todas las veces rinde cero.",
+     "title": "NOTA SIN PENALIZACIÓN",
+     "left": {
+      "title": "Siempre adivinar",
+      "items": [
+       "25 aciertos",
+       "25 puntos"
+      ]
+     },
+     "right": {
+      "title": "Siempre no sé",
+      "items": [
+       "0 aciertos",
+       "0 puntos"
+      ]
+     },
+     "bad_left": false,
      "beats": [
-      "cuesta",
-      "menos",
-      "silencio"
+      "veinticinco puntos",
+      "cero"
      ],
-     "layer": "expert"
+     "src": "https://arxiv.org/html/2509.04664v1"
     },
     {
-     "v": "flow",
-     "say": "El artículo propone indicar en la pregunta la confianza exigida. Por ejemplo: responde solo si superas el 75 por ciento, porque un error cuesta 3.",
-     "title": "DECLARA LA REGLA",
-     "nodes": [
-      "Umbral de confianza 75%",
-      "Error: −3 puntos",
-      "Bajo el umbral: abstente"
-     ],
-     "caption": "Umbral de 75% equivale a penalizar 3",
+     "id": "s19",
+     "v": "quote",
+     "say": "Ahora cambia una regla: fallar cuesta tres puntos. Acertar sigue valiendo uno. No sé vale cero.",
+     "tag": "NUEVA REGLA (SUPUESTA)",
+     "text": "Acierto +1 · Fallo −3 · No sé 0",
      "beats": [
-      "75",
-      "cuesta"
+      "cuesta tres",
+      "valiendo uno",
+      "cero"
      ],
-     "src": "https://arxiv.org/html/2509.04664v1",
-     "layer": "expert"
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "id": "s20",
+     "v": "stat",
+     "say": "Adivinar cien preguntas ahora gana veinticinco puntos y pierde doscientos veinticinco. El total es menos doscientos.",
+     "value": "25 − 225 = −200",
+     "label": "supuesto: 25 aciertos, 75 fallos × 3 puntos",
+     "beats": [
+      "veinticinco",
+      "doscientos veinticinco",
+      "menos doscientos"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "id": "s21",
+     "v": "quote",
+     "say": "De pronto el silencio gana. Mismo modelo, mismas preguntas, pero una regla nueva invierte la mejor estrategia.",
+     "tag": "EL GIRO",
+     "text": "Cambia la regla de puntuación, y el silencio gana.",
+     "beats": [
+      "silencio",
+      "regla nueva",
+      "invierte"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "id": "s22",
+     "v": "flow",
+     "say": "El artículo sugiere indicar la meta de confianza en la propia pregunta, para que el modelo conozca la regla.",
+     "title": "INDICA LA REGLA",
+     "nodes": [
+      "Indica la meta",
+      "El modelo conoce la regla",
+      "Bajo la meta: abstenerse"
+     ],
+     "caption": "La regla va en el prompt",
+     "layer": "expert",
+     "beats": [
+      "meta de confianza",
+      "pregunta",
+      "regla"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "id": "s23",
+     "v": "stat",
+     "say": "Por ejemplo: responde solo si estás más de un setenta y cinco por ciento seguro, porque fallar cuesta tres puntos.",
+     "value": "75% ↔ −3",
+     "label": "una exigencia de 75% de confianza equivale a 3 puntos de penalización",
+     "layer": "expert",
+     "beats": [
+      "setenta y cinco por ciento",
+      "cuesta tres"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
     }
    ]
   },
@@ -199,161 +442,282 @@
    "title": "Mediciones reales",
    "scenes": [
     {
+     "id": "s24",
      "v": "points",
-     "say": "OpenAI publicó una comparación con un conjunto de preguntas llamado SimpleQA. Mide tres cosas: tasa de abstención, tasa de acierto y tasa de error.",
-     "title": "SIMPLEQA MIDE 3 COSAS",
+     "say": "OpenAI publicó una comparación en un conjunto de preguntas llamado SimpleQA. Mide tres tasas de cada modelo.",
+     "title": "SIMPLEQA MIDE 3 TASAS",
      "items": [
-      "Tasa de abstención",
-      "Tasa de acierto",
-      "Tasa de error"
+      "Abstención: dice no sé",
+      "Precisión: respuestas correctas",
+      "Error: respuestas incorrectas"
      ],
      "beats": [
-      "abstención",
-      "acierto",
-      "error"
+      "SimpleQA",
+      "tres tasas"
      ],
      "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
+     "id": "s25",
      "v": "stat",
-     "say": "El modelo anterior, o4-mini, casi siempre respondía. Se abstuvo solo el 1 por ciento de las veces. El precio: su tasa de error llegó al 75 por ciento.",
+     "say": "El modelo más antiguo, o4-mini, casi siempre respondía. Se abstuvo solo el uno por ciento de las veces.",
+     "title": "o4-mini: ABSTENCIÓN",
+     "value": "1%",
+     "label": "casi siempre respondió",
+     "beats": [
+      "o4-mini",
+      "uno por ciento"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "id": "s26",
+     "v": "stat",
+     "say": "El precio de responder siempre: la precisión fue del veinticuatro por ciento, y la tasa de error llegó al setenta y cinco por ciento.",
      "title": "o4-mini: TASA DE ERROR",
      "value": "75%",
-     "label": "Abstención 1% · acierto 24% · error 75%",
-     "src": "https://openai.com/index/why-language-models-hallucinate/",
+     "label": "acierta 24% · falla 75%",
      "beats": [
-      "error"
-     ]
+      "veinticuatro",
+      "setenta y cinco"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
+     "id": "s27",
      "v": "quote",
-     "say": "El modelo gpt-5-thinking-mini se abstuvo en el 52 por ciento de las preguntas. Su acierto fue 22 por ciento, parecido. Pero su tasa de error bajó al 26 por ciento.",
-     "tag": "gpt-5-thinking-mini: TASA DE ERROR",
-     "text": "Abstención 52% · acierto 22% · error 26%",
-     "src": "https://openai.com/index/why-language-models-hallucinate/",
+     "say": "El modelo gpt-5-thinking-mini se abstuvo en el cincuenta y dos por ciento de las preguntas. Dijo no sé mucho más.",
+     "tag": "gpt-5-thinking-mini: ABSTENCIÓN",
+     "text": "Dijo no sé en el 52% de las preguntas.",
      "beats": [
-      "error"
-     ]
+      "cincuenta y dos por ciento",
+      "no sé"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
+     "id": "s28",
+     "v": "stat",
+     "say": "Su precisión fue del veintidós por ciento, casi igual. Pero su tasa de error bajó al veintiséis por ciento.",
+     "title": "gpt-5-thinking-mini: TASA DE ERROR",
+     "value": "26%",
+     "label": "acierta 22% · falla 26%",
+     "beats": [
+      "veintidós",
+      "veintiséis"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "id": "s29",
      "v": "compare",
-     "say": "Si juzgas solo el acierto, gana o4-mini, 24 por ciento contra 22. Si juzgas los errores, pierde por mucho, 75 contra 26. Un solo puntaje te engaña.",
-     "title": "¿QUÉ PUNTAJE?",
+     "say": "Si juzgas solo por precisión, gana el antiguo o4-mini, veinticuatro por ciento contra veintidós. Una ventaja pequeña.",
+     "title": "JUZGA POR PRECISIÓN",
      "left": {
       "title": "o4-mini",
       "items": [
-       "Acierto 24%",
-       "Errores 75%"
+       "Precisión 24%",
+       "Ventaja pequeña"
       ]
      },
      "right": {
       "title": "gpt-5-thinking-mini",
       "items": [
-       "Acierto 22%",
-       "Errores 26%"
+       "Precisión 22%",
+       "Algo menor"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "precisión",
+      "veinticuatro",
+      "veintidós"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "id": "s30",
+     "v": "compare",
+     "say": "Si juzgas por errores, pierde por mucho, setenta y cinco por ciento contra veintiséis. Una sola nota te engaña.",
+     "title": "JUZGA POR ERRORES",
+     "left": {
+      "title": "o4-mini",
+      "items": [
+       "Errores 75%",
+       "Pierde por mucho"
+      ]
+     },
+     "right": {
+      "title": "gpt-5-thinking-mini",
+      "items": [
+       "Errores 26%",
+       "Muchos menos"
       ]
      },
      "bad_left": true,
      "beats": [
-      "acierto",
-      "errores"
+      "errores",
+      "setenta y cinco",
+      "engaña"
      ],
      "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
+     "id": "s31",
      "v": "quote",
-     "say": "Una aclaración honesta: son cifras de la propia OpenAI, en un solo conjunto de preguntas. No supongas que un modelo fallará igual en tu trabajo.",
+     "say": "Una advertencia honesta: son cifras de la propia OpenAI, en un solo conjunto de preguntas. En tu trabajo puede ser distinto.",
      "tag": "LÍMITES DE LOS DATOS",
-     "text": "Un proveedor, un conjunto. Mide por tu cuenta.",
-     "beats": [],
+     "text": "Un proveedor, un conjunto de preguntas. Mide el tuyo.",
+     "beats": [
+      "advertencia",
+      "conjunto de preguntas"
+     ],
      "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
+     "id": "s32",
      "v": "flow",
-     "say": "No dependas de cifras del proveedor; mide tú. Elige 20 preguntas cuyas respuestas ya sabes. Pregunta a la IA y cuenta aciertos, errores y «no sé». Los errores son el verdadero peligro, así que márcalos.",
+     "say": "Así que mídelo tú mismo. Elige veinte preguntas cuyas respuestas ya conoces y hazle cada una a la IA.",
      "title": "PRUÉBALO TÚ",
      "nodes": [
       "20 preguntas conocidas",
-      "Pregunta cada una",
-      "Cuenta aciertos y errores"
+      "Pregunta cada una a la IA",
+      "Clasifica cada respuesta"
      ],
-     "caption": "Compara dos modelos con las mismas 20",
+     "caption": "Las mismas 20 preguntas para cada modelo",
      "beats": [
-      "20",
-      "Pregunta",
-      "cuenta"
+      "veinte preguntas",
+      "ya conoces",
+      "hazle"
      ],
      "src": "https://openai.com/index/why-language-models-hallucinate/"
     },
     {
+     "id": "s33",
+     "v": "points",
+     "say": "Clasifica las respuestas en tres montones: correctas, incorrectas y no sé. Luego compara dos modelos con las mismas veinte.",
+     "title": "CUENTA 3 MONTONES",
+     "items": [
+      "Correctas",
+      "Incorrectas",
+      "No sé"
+     ],
+     "beats": [
+      "correctas",
+      "incorrectas",
+      "no sé",
+      "compara"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "id": "s34",
      "v": "compare",
-     "say": "Al contar, no mezcles «no sé» con error. Un «no sé» te manda a verificar. Un error dicho con seguridad hace que dejes de buscar y lo creas.",
-     "title": "DOS FORMAS DE NO ACERTAR",
+     "say": "No mezcles no sé con incorrecto. No sé te lleva a comprobar. Un error con aplomo acaba siendo creído.",
+     "title": "DOS TIPOS DE NO CORRECTO",
      "left": {
-      "title": "Error seguro",
+      "title": "Error con aplomo",
       "items": [
-       "Lo crees",
-       "Nadie verifica"
+       "Te lo crees",
+       "Nadie comprueba"
       ]
      },
      "right": {
       "title": "No sé",
       "items": [
-       "Vas a verificar",
-       "Menos riesgo"
+       "Vas a comprobar",
+       "Menor riesgo"
       ]
      },
      "bad_left": true,
      "beats": [
-      "«no sé»",
-      "error"
+      "no sé",
+      "comprobar",
+      "creído"
      ],
      "src": "https://openai.com/index/why-language-models-hallucinate/"
     }
    ]
   },
   {
-   "title": "Profundiza: datos vistos una vez",
+   "title": "Más a fondo: datos vistos una vez",
    "scenes": [
     {
+     "id": "s35",
      "v": "flow",
-     "say": "¿Por qué algunas preguntas son más riesgosas? Unos datos siguen patrones, como la gramática. Otros no, como los cumpleaños. Ningún razonamiento los deduce. Solo se pueden recordar.",
+     "say": "¿Por qué algunas preguntas son más arriesgadas? Algunos datos siguen patrones, como la gramática. Otros no, como los cumpleaños.",
      "title": "DOS TIPOS DE DATOS",
      "nodes": [
       "Con patrón: gramática",
       "Arbitrario: cumpleaños",
-      "Solo memoria"
+      "Solo recordar"
      ],
-     "caption": "Lo arbitrario no se puede deducir",
+     "caption": "Los datos arbitrarios no siguen patrón",
+     "layer": "expert",
      "beats": [
+      "arriesgadas",
       "gramática",
-      "cumpleaños",
-      "recordar"
+      "cumpleaños"
      ],
-     "src": "https://arxiv.org/html/2509.04664v1",
-     "layer": "expert"
+     "src": "https://arxiv.org/html/2509.04664v1"
     },
     {
+     "id": "s36",
+     "v": "quote",
+     "say": "Ningún razonamiento te lleva a un cumpleaños. Solo puedes recordarlo, si lo viste.",
+     "tag": "DATOS ARBITRARIOS",
+     "text": "Un cumpleaños no se deduce. Solo se recuerda.",
+     "layer": "expert",
+     "beats": [
+      "razonamiento",
+      "recordarlo"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "id": "s37",
      "v": "stat",
-     "say": "El artículo da un ejemplo: si el 20 por ciento de los cumpleaños aparece una sola vez en los datos de entrenamiento, espera que un modelo base alucine al menos en el 20 por ciento.",
+     "say": "El artículo da un ejemplo: supón que el veinte por ciento de los cumpleaños aparecen exactamente una vez en los datos de entrenamiento.",
      "title": "DATOS VISTOS UNA VEZ",
      "value": "20%",
-     "label": "Ejemplo del artículo, sobre modelos base",
-     "src": "https://arxiv.org/html/2509.04664v1",
+     "label": "ejemplo del artículo: cumpleaños vistos exactamente una vez",
+     "layer": "expert",
      "beats": [
-      "espera"
-     ]
+      "ejemplo",
+      "veinte por ciento",
+      "exactamente una vez"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
     },
     {
+     "id": "s38",
+     "v": "flow",
+     "say": "Entonces espera que un modelo base alucine en al menos el veinte por ciento de esas preguntas de cumpleaños.",
+     "title": "QUÉ ESPERAR",
+     "nodes": [
+      "20% visto una vez",
+      "Modelo base",
+      "Alucina en al menos 20%"
+     ],
+     "caption": "Ejemplo del artículo, sobre modelos base",
+     "layer": "expert",
+     "beats": [
+      "modelo base",
+      "al menos el veinte por ciento"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "id": "s39",
      "v": "compare",
-     "say": "En cambio, los datos que aparecen una y otra vez rara vez fallan. El artículo cita el cumpleaños de Einstein. Cuanto más raro el dato, más debes verificar.",
-     "title": "QUÉ TAN SEGUIDO APARECE",
+     "say": "En cambio, los datos que aparecen una y otra vez, como el cumpleaños de Einstein, rara vez fallan.",
+     "title": "CUÁNTO APARECE",
      "left": {
       "title": "Raro",
       "items": [
-       "Gente poco conocida",
+       "Personas poco conocidas",
        "Cifras de nicho",
-       "Hay que verificar"
+       "Hay que comprobar"
       ]
      },
      "right": {
@@ -365,12 +729,27 @@
       ]
      },
      "bad_left": true,
+     "layer": "expert",
      "beats": [
-      "rara vez",
-      "Einstein"
+      "una y otra vez",
+      "Einstein",
+      "rara vez"
      ],
-     "src": "https://arxiv.org/html/2509.04664v1",
-     "layer": "expert"
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "id": "s40",
+     "v": "quote",
+     "say": "Así que la regla práctica es simple: cuanto más raro el dato, más debes comprobarlo tú mismo.",
+     "tag": "REGLA PRÁCTICA",
+     "text": "Cuanto más raro el dato, más compruebas.",
+     "layer": "expert",
+     "beats": [
+      "regla práctica",
+      "raro",
+      "comprobarlo"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
     }
    ]
   },
@@ -378,18 +757,33 @@
    "title": "4 formas de reducirlo",
    "scenes": [
     {
+     "id": "s41",
+     "v": "points",
+     "say": "La guía de Anthropic enumera formas de reducir las alucinaciones. Estas son cuatro soluciones que puedes usar hoy.",
+     "title": "CUATRO SOLUCIONES",
+     "items": [
+      "Permitir no sé",
+      "Citar primero",
+      "Citar cada afirmación",
+      "Usar solo tus documentos"
+     ],
+     "beats": [
+      "guía de Anthropic",
+      "cuatro soluciones"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s42",
      "v": "terminal",
-     "say": "Forma uno: permite que la IA diga «no sé». Agrega una frase a tu prompt. La guía de Anthropic dice que esto puede reducir drásticamente la información falsa.",
-     "title": "FORMA 1 · PERMITE «NO SÉ»",
+     "say": "Solución uno: deja que la IA diga no sé. Añade una línea al prompt, indicándole que no adivine.",
+     "title": "SOLUCIÓN 1 · PERMITIR NO SÉ",
      "nodes": [
       "Permitir",
       "No sé",
       "Menos datos falsos"
      ],
-     "caption": "Una línea más en el prompt",
-     "beats": [
-      "frase"
-     ],
+     "caption": "Una línea extra en el prompt",
      "term": {
       "title": "prompt",
       "cwd": "~",
@@ -401,121 +795,208 @@
         "out": "\"No sé.\""
        },
        {
-        "out": "No adivines nombres, cifras ni fechas."
+        "out": "No adivines nombres, números ni fechas."
        }
       ]
      },
+     "beats": [
+      "Solución uno",
+      "una línea",
+      "no adivine"
+     ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s43",
+     "v": "quote",
+     "say": "La guía de Anthropic dice que este permiso puede reducir drásticamente la información falsa. Cuesta una frase.",
+     "tag": "SOLUCIÓN 1 · POR QUÉ FUNCIONA",
+     "text": "Permiso para decir no sé: mucha menos información falsa.",
+     "beats": [
+      "permiso",
+      "reducir drásticamente",
+      "una frase"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s44",
      "v": "flow",
-     "say": "Forma dos: en documentos largos, pide primero a la IA una cita textual. Luego, que responda solo con esas citas. Anthropic lo sugiere sobre los 20,000 tokens.",
-     "title": "FORMA 2 · PRIMERO CITAR",
+     "say": "Solución dos: en documentos largos, haz que la IA extraiga citas exactas primero y responda solo a partir de ellas.",
+     "title": "SOLUCIÓN 2 · CITA PRIMERO",
      "nodes": [
       "Documento largo",
-      "Citas textuales",
-      "Responde con citas"
+      "Citas exactas",
+      "Respuesta desde las citas"
      ],
-     "caption": "Sugerido sobre 20,000 tokens",
+     "caption": "Luego responde solo con ellas",
      "beats": [
-      "cita",
+      "Solución dos",
+      "citas exactas",
       "responda"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "points",
-     "say": "Forma tres: exige una cita que respalde cada afirmación. Si no hay cita, debe retirarla. Forma cuatro: limita la IA a los documentos que tú le das.",
-     "title": "FORMAS 3 Y 4",
-     "items": [
-      "Cada afirmación con cita",
-      "Sin cita: se retira",
-      "Solo tus documentos"
-     ],
+     "id": "s45",
+     "v": "stat",
+     "say": "¿Cuándo hacerlo? Anthropic lo sugiere para documentos de más de veinte mil tokens.",
+     "title": "SOLUCIÓN 2 · CUÁNDO",
+     "value": "20.000 tokens",
+     "label": "umbral sugerido para citar primero",
      "beats": [
-      "cita",
-      "retirarla",
-      "limita"
+      "Cuándo",
+      "veinte mil tokens"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "stat",
-     "say": "Una revisión rápida: haz la misma pregunta varias veces y compara. Si tres intentos dan tres respuestas distintas, tómalo como señal de que adivina.",
-     "value": "3 INTENTOS · 3 RESPUESTAS",
-     "label": "si cambian, quizá adivina",
-     "beats": [
-      "tres"
+     "id": "s46",
+     "v": "points",
+     "say": "Solución tres: exige una cita de respaldo para cada afirmación. Si una afirmación no tiene cita, se retira.",
+     "title": "SOLUCIÓN 3 · CITA CADA AFIRMACIÓN",
+     "items": [
+      "Toda afirmación necesita cita",
+      "Sin cita: retira la afirmación"
      ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
-     "layer": "expert"
+     "beats": [
+      "Solución tres",
+      "cada afirmación",
+      "retira"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s47",
+     "v": "flow",
+     "say": "Solución cuatro: limita la IA a los documentos que tú proporcionas, no a su conocimiento general.",
+     "title": "SOLUCIÓN 4 · SOLO TUS DOCUMENTOS",
+     "nodes": [
+      "Tus documentos",
+      "Responde solo con ellos",
+      "Sin conocimiento general"
+     ],
+     "caption": "Limita en qué se puede basar",
+     "beats": [
+      "Solución cuatro",
+      "documentos que tú proporcionas",
+      "conocimiento general"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s48",
+     "v": "stat",
+     "say": "Una comprobación extra: haz la misma pregunta varias veces. ¿Tres intentos, tres respuestas distintas? Probablemente es una suposición.",
+     "value": "3 INTENTOS · 3 RESPUESTAS",
+     "label": "si difieren = probable suposición",
+     "layer": "expert",
+     "beats": [
+      "varias veces",
+      "tres respuestas distintas",
+      "suposición"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s49",
      "v": "compare",
-     "say": "Pero no confíes de más. Una respuesta repetida muchas veces puede estar mal. Anthropic lo dice claro: estas técnicas reducen los errores, pero no los eliminan.",
+     "say": "Pero no confíes demasiado. Una respuesta repetida aún puede estar mal. Estas soluciones reducen errores, no los eliminan.",
      "title": "REDUCE, NO ELIMINA",
      "left": {
       "title": "Mito",
       "items": [
        "Un buen prompt lo acaba",
-       "Si se repite, es cierto"
+       "Misma respuesta es verdad"
       ]
      },
      "right": {
-      "title": "Realidad",
+      "title": "Hecho",
       "items": [
-       "Solo lo reduce",
-       "Revisa la fuente"
+       "Solo reduce",
+       "Comprueba la fuente"
       ]
      },
      "bad_left": true,
      "beats": [
       "repetida",
-      "reducen"
+      "reducen",
+      "no los eliminan"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     }
    ]
   },
   {
-   "title": "Resumen",
+   "title": "Desde ahora, detectas la suposición",
    "scenes": [
     {
-     "v": "flow",
-     "say": "En resumen. La IA escribe prediciendo lo que sigue. El puntaje tradicional premia adivinar. Cuanto más raro el dato, mayor el riesgo.",
-     "title": "RESUMEN",
-     "nodes": [
-      "Predice texto",
-      "El puntaje premia adivinar",
-      "Raro = riesgoso"
-     ],
-     "caption": "Fluido no significa cierto",
+     "id": "s50",
+     "v": "quote",
+     "say": "En el próximo episodio: MCP, un estándar para herramientas de IA. Suscríbete para no perdértelo.",
+     "tag": "PRÓXIMO EPISODIO",
+     "text": "Próximo: MCP, un estándar para herramientas de IA",
      "beats": [
-      "prediciendo",
-      "raro"
+      "próximo episodio",
+      "MCP",
+      "Suscríbete"
      ],
      "src": "https://arxiv.org/abs/2509.04664"
     },
     {
+     "id": "s51",
+     "v": "flow",
+     "say": "Resumen: la IA predice texto probable. La puntuación premia adivinar. Los datos raros tienen el mayor riesgo.",
+     "title": "RESUMEN",
+     "nodes": [
+      "Predice texto probable",
+      "La puntuación premia adivinar",
+      "Datos raros = mayor riesgo"
+     ],
+     "caption": "Fluido no significa verdadero",
+     "beats": [
+      "predice",
+      "premia adivinar",
+      "datos raros"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "id": "s52",
      "v": "points",
-     "say": "Entonces, ¿por qué la IA inventa y suena segura? A menudo porque adivinar con aplomo no le cuesta nada. Prueba esto ya: permítele decir «no sé» y exige citas.",
+     "say": "Pruébalo ya: deja que diga no sé, exige citas, pregunta dos veces y comprueba tú mismo los datos raros.",
      "title": "PRUÉBALO YA",
      "items": [
-      "Permite decir «no sé»",
+      "Deja que diga no sé",
       "Exige citas",
-      "Repite y compara",
-      "Verifica datos raros"
+      "Pregunta dos veces y compara",
+      "Comprueba tú los datos raros"
      ],
      "beats": [
-      "«no sé»",
-      "citas"
+      "no sé",
+      "citas",
+      "dos veces",
+      "datos raros"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s53",
+     "v": "quote",
+     "say": "Tres chatbots sonaron seguros y fallaron todos porque adivinar sale barato. La próxima vez, haz seguro decir no sé.",
+     "tag": "CONCLUSIÓN",
+     "text": "La IA suena segura porque adivinar sale barato.",
+     "beats": [
+      "tres chatbots",
+      "adivinar sale barato",
+      "próxima vez"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
     }
    ]
   }
  ],
- "format": "myth_vs_fact",
+ "format": "explainer",
  "value_types": [
   "calculation",
   "comparison_table",
