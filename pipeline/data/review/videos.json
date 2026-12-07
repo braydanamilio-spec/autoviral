@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T05:36:20Z",
+ "updated": "2026-12-07T05:39:02Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1927,7 +1927,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-07T05:23:19Z"
+   "updated": "2026-12-07T05:23:19Z",
+   "qc": {
+    "draft": {
+     "total": 60.0,
+     "visual": 19.67,
+     "pacing": 8.0,
+     "run_id": "47755892059",
+     "updated": "2026-12-07T05:39:02Z"
+    }
+   }
   },
   {
    "id": "caching.ja",
