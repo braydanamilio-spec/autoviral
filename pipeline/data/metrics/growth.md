@@ -1,6 +1,6 @@
-# Growth report 2026-12-06
+# Growth report 2026-12-07
 
-- Articles: 1292 · average SEO score 99.0 · below 85: 0
+- Articles: 1308 · average SEO score 99.1 · below 85: 0
 - Traffic (28d): not connected (missing CF_ANALYTICS_TOKEN / CF_ACCOUNT_ID (see docs/METRICS.md#web))
 - Keyword signals: ok
 
@@ -15,34 +15,34 @@
 | n8n đăng bài facebook | new_article | vi/quy-trinh-viet-content-bang-ai |
 | prompt chatgpt tạo ảnh | new_article | vi/markdown-co-ban-viet-prompt-doc-cau-tra-loi |
 | token ai tính như thế nào | new_article | vi/tu-dong-hoa-ai-cho-nguoi-moi |
-| ai agent tốt nhất hiện nay | new_article | vi/cong-cu-ai-mien-phi-tot-nhat |
-| n8n claude | new_article | vi/tu-dong-hoa-email-voi-n8n-va-ai |
-| n8n github | new_article | vi/tu-dong-hoa-email-voi-n8n-va-ai |
+| ai agent tốt nhất hiện nay | new_article | vi/thay-doi-cong-cu-ai-thang-12-2026 |
 | prompt chatgpt dành cho giáo viên sinh viên | new_article | vi/markdown-co-ban-viet-prompt-doc-cau-tra-loi |
 | rag là gì trong tiếng anh | new_article | vi/token-la-gi |
-| token aia | new_article | vi/token-la-gi |
+| token aia | new_article | vi/token-moi-giay-cua-llm |
 | ai agents tutorial | new_article | - |
-| chatgpt cho giáo viên | new_article | vi/moi-truong-ao-python-chay-script-ai |
+| chatgpt cho giáo viên | new_article | vi/token-moi-giay-cua-llm |
+| mcp là gì trong kinh doanh | new_article | vi/token-la-gi |
+| token airdrop 2026 | new_article | - |
 
 ## Keyword ideas (en)
 
 | Query | Action | Closest article |
 |---|---|---|
-| llm tokens per second | new_article | - |
-| n8n node | new_article | en/self-host-n8n-docker |
 | context window full chatgpt | new_article | en/context-window-explained |
+| n8n node | new_article | en/self-host-n8n-docker |
 | llm api cost comparison | new_article | en/run-ai-model-offline-ollama |
-| mcp server github copilot | new_article | en/mcp-server-tutorial |
 | prompt engineering full course | new_article | en/prompt-engineering-guide |
 | claude code for beginners | new_article | en/what-is-an-api |
-| mcp server in vscode | new_article | en/mcp-server-tutorial |
+| mcp server github copilot | new_article | en/mcp-server-tutorial |
+| mcp server vs skills | new_article | en/mcp-server-tutorial |
 | n8n workflows | new_article | en/self-host-n8n-docker |
-| claude code for free | new_article | en/transcribe-audio-to-text-free |
+| ai agents full course | new_article | en/chatgpt-vs-claude-coding |
+| chatgpt vs google chess | new_article | en/chatgpt-vs-claude-vs-gemini |
 | llm api cost compare | new_article | en/run-ai-model-offline-ollama |
 | llm langchain | new_article | en/run-ai-model-offline-ollama |
-| llm tokens per second comparison | new_article | - |
-| n8n login | new_article | en/self-host-n8n-docker |
+| mcp server in vscode | new_article | en/mcp-server-tutorial |
 | ai agents go rogue | new_article | en/chatgpt-vs-claude-coding |
+| llm.api cost chart | new_article | en/run-ai-model-offline-ollama |
 
 ## Lowest scoring articles
 

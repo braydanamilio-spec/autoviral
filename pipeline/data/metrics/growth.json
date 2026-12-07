@@ -8,7 +8,7 @@
    "key": "de/was-ist-mcp",
    "publish_at": "",
    "score": 87,
-   "title": "Was ist MCP (Model Context Protocol)? Erklärt von innen",
+   "title": "Was ist MCP (Model Context Protocol)? Einfach erklärt",
    "url": "/de/guides/was-ist-mcp/"
   },
   {
@@ -134,26 +134,6 @@
   },
   {
    "fixes": [
-    "description: 158 chars, want 90-155"
-   ],
-   "key": "de/ki-sicher-nutzen",
-   "publish_at": "",
-   "score": 90,
-   "title": "KI sicher nutzen: Checkliste für den Alltag",
-   "url": "/de/guides/ki-sicher-nutzen/"
-  },
-  {
-   "fixes": [
-    "description: 160 chars, want 90-155"
-   ],
-   "key": "de/kostenlose-ki-tools-workflow",
-   "publish_at": "",
-   "score": 90,
-   "title": "Kostenlose KI-Tools: Workflow-Checkliste zum Abhaken",
-   "url": "/de/guides/kostenlose-ki-tools-workflow/"
-  },
-  {
-   "fixes": [
     "description: 179 chars, want 90-155"
    ],
    "key": "de/unordentliche-csv-mit-ki-und-python-bereinigen",
@@ -161,6 +141,56 @@
    "score": 90,
    "title": "Eine unordentliche CSV mit KI und Python bereinigen",
    "url": "/de/guides/unordentliche-csv-mit-ki-und-python-bereinigen/"
+  },
+  {
+   "fixes": [
+    "title: 64 chars, want 25-60 (set seo_title)"
+   ],
+   "key": "es/ajustes-de-privacidad-ia-lista",
+   "publish_at": "2027-01-18T11:00",
+   "score": 90,
+   "title": "Ajustes de privacidad en IA: lista de verificación de 10 minutos",
+   "url": "/es/guides/ajustes-de-privacidad-ia-lista/"
+  },
+  {
+   "fixes": [
+    "title: 62 chars, want 25-60 (set seo_title)"
+   ],
+   "key": "es/guardar-claves-api-seguras",
+   "publish_at": "2027-01-29T11:00",
+   "score": 90,
+   "title": "Guardar claves de API con seguridad y actuar ante filtraciones",
+   "url": "/es/guides/guardar-claves-api-seguras/"
+  },
+  {
+   "fixes": [
+    "description: 157 chars, want 90-155"
+   ],
+   "key": "es/n8n-vs-zapier-vs-make",
+   "publish_at": "2026-12-17T14:00",
+   "score": 90,
+   "title": "n8n, Zapier o Make: ¿cuál elegir?",
+   "url": "/es/guides/n8n-vs-zapier-vs-make/"
+  },
+  {
+   "fixes": [
+    "title: 62 chars, want 25-60 (set seo_title)"
+   ],
+   "key": "fr/outils-ia-gratuits-workflow",
+   "publish_at": "",
+   "score": 90,
+   "title": "Outils d'IA gratuits : la checklist de l'idée à la publication",
+   "url": "/fr/guides/outils-ia-gratuits-workflow/"
+  },
+  {
+   "fixes": [
+    "description: 160 chars, want 90-155"
+   ],
+   "key": "fr/quel-modele-ia-utiliser",
+   "publish_at": "2027-01-21T10:00",
+   "score": 90,
+   "title": "Quel modèle d'IA utiliser ? Un arbre de décision",
+   "url": "/fr/guides/quel-modele-ia-utiliser/"
   },
   {
    "fixes": [
@@ -174,13 +204,13 @@
   },
   {
    "fixes": [
-    "description: 162 chars, want 90-155"
+    "description: 157 chars, want 90-155"
    ],
-   "key": "vi/prompt-rag-hay-fine-tuning",
+   "key": "ru/rag-chto-eto",
    "publish_at": "",
    "score": 90,
-   "title": "Prompt, RAG hay fine-tuning: cây quyết định",
-   "url": "/vi/guides/prompt-rag-hay-fine-tuning/"
+   "title": "RAG простыми словами: вопросы скептика с ответами",
+   "url": "/ru/guides/rag-chto-eto/"
   },
   {
    "fixes": [
@@ -339,7 +369,7 @@
    "key": "ar/atmatat-al-barid-bil-dhakaa-wa-n8n",
    "publish_at": "2027-01-14T07:00",
    "score": 97,
-   "title": "أتمتة البريد بالذكاء الاصطناعي و n8n: إعداد آمن",
+   "title": "أتمتة البريد بالذكاء الاصطناعي وn8n: إعداد آمن",
    "url": "/ar/guides/atmatat-al-barid-bil-dhakaa-wa-n8n/"
   },
   {
@@ -599,7 +629,7 @@
    "key": "ar/khata-429-rate-limit-retry-backoff",
    "publish_at": "2027-01-28T07:00",
    "score": 97,
-   "title": "خطأ 429 في الواجهات: إعادة المحاولة مع Backoff بـ Python",
+   "title": "خطأ 429 في الواجهات: إعادة المحاولة بتراجع أسي في Python",
    "url": "/ar/guides/khata-429-rate-limit-retry-backoff/"
   },
   {
@@ -649,7 +679,7 @@
    "key": "ar/ma-hiya-altadminat-embeddings",
    "publish_at": "2027-02-04T07:00",
    "score": 97,
-   "title": "ما هي الـ Embeddings؟ بحث تشابه صغير يمكنك تشغيله",
+   "title": "ما هي التضمينات (Embeddings)؟ بحث تشابه صغير يمكنك تشغيله",
    "url": "/ar/guides/ma-hiya-altadminat-embeddings/"
   },
   {
@@ -729,7 +759,7 @@
    "key": "ar/murajaat-code-alzakaa-alistinaei",
    "publish_at": "2027-02-12T07:00",
    "score": 97,
-   "title": "كيف تراجع كود الذكاء الاصطناعي قبل الوثوق به",
+   "title": "كيف تراجع شيفرة الذكاء الاصطناعي قبل الوثوق بها",
    "url": "/ar/guides/murajaat-code-alzakaa-alistinaei/"
   },
   {
@@ -1116,16 +1146,6 @@
    "fixes": [
     "value: add a 'Go deeper' / 'Đi sâu hơn' section"
    ],
-   "key": "de/ki-praesentation-powerpoint-erstellen",
-   "publish_at": "2027-01-12T09:00",
-   "score": 97,
-   "title": "KI-Präsentation für PowerPoint: Von der Gliederung zum Deck",
-   "url": "/de/guides/ki-praesentation-powerpoint-erstellen/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
    "key": "de/kontextfenster-erklaert",
    "publish_at": "",
    "score": 97,
@@ -1216,16 +1236,6 @@
    "fixes": [
     "value: add a 'Go deeper' / 'Đi sâu hơn' section"
    ],
-   "key": "es/apps-de-ia-en-el-movil-seguridad",
-   "publish_at": "2027-03-09T11:00",
-   "score": 97,
-   "title": "Apps de IA en el móvil: revisión de seguridad antes y después",
-   "url": "/es/guides/apps-de-ia-en-el-movil-seguridad/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
    "key": "es/claude-code-configurar-claude-md",
    "publish_at": "2027-01-12T11:00",
    "score": 97,
@@ -1241,36 +1251,6 @@
    "score": 97,
    "title": "Crear currículum con IA: 7 errores que lo vuelven falso",
    "url": "/es/guides/crear-curriculum-con-ia/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "es/enfocar-foto-borrosa-con-ia",
-   "publish_at": "2027-03-05T11:00",
-   "score": 97,
-   "title": "Cómo enfocar una foto borrosa con IA y dónde falla",
-   "url": "/es/guides/enfocar-foto-borrosa-con-ia/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "es/fiabilidad-detectores-de-texto-ia",
-   "publish_at": "2027-03-04T11:00",
-   "score": 97,
-   "title": "Fiabilidad de los detectores de texto IA: qué prueba una nota",
-   "url": "/es/guides/fiabilidad-detectores-de-texto-ia/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "es/gemini-guia-para-principiantes",
-   "publish_at": "2027-01-06T11:00",
-   "score": 97,
-   "title": "Guía de Gemini para principiantes: empieza gratis",
-   "url": "/es/guides/gemini-guia-para-principiantes/"
   },
   {
    "fixes": [
@@ -1316,26 +1296,6 @@
    "fixes": [
     "value: add a 'Go deeper' / 'Đi sâu hơn' section"
    ],
-   "key": "es/resumir-pdf-con-ia",
-   "publish_at": "2027-01-07T11:00",
-   "score": 97,
-   "title": "Resumir PDF con IA: resúmenes en los que confiar",
-   "url": "/es/guides/resumir-pdf-con-ia/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "es/texto-a-voz-gratis-licencias",
-   "publish_at": "2027-03-08T11:00",
-   "score": 97,
-   "title": "Texto a voz gratis: tus opciones y qué revisar en la licencia",
-   "url": "/es/guides/texto-a-voz-gratis-licencias/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
    "key": "fr/automatiser-ses-emails-avec-ia-et-n8n",
    "publish_at": "2027-01-15T10:00",
    "score": 97,
@@ -1349,7 +1309,7 @@
    "key": "fr/claude-md-configurer-projet",
    "publish_at": "2026-12-13T10:00",
    "score": 97,
-   "title": "CLAUDE.md : configurer Claude Code pour votre projet",
+   "title": "CLAUDE.md : configurer Claude Code pour ton projet",
    "url": "/fr/guides/claude-md-configurer-projet/"
   },
   {
@@ -2336,56 +2296,6 @@
    "fixes": [
     "value: add a 'Go deeper' / 'Đi sâu hơn' section"
    ],
-   "key": "ja/ai-agent-jirei",
-   "publish_at": "2026-12-20T23:00",
-   "score": 97,
-   "title": "AIエージェントの事例3選｜小さな実例と作ってはいけない例",
-   "url": "/ja/guides/ai-agent-jirei/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ja/ai-agent-toha",
-   "publish_at": "",
-   "score": 97,
-   "title": "AIエージェントは要る？分岐図で判断する",
-   "url": "/ja/guides/ai-agent-toha/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ja/ai-anzen-tsukaikata",
-   "publish_at": "",
-   "score": 97,
-   "title": "生成AIの安全な使い方チェックリスト｜貼る前・使う前・行動前",
-   "url": "/ja/guides/ai-anzen-tsukaikata/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ja/ai-hallucination-taisaku",
-   "publish_at": "",
-   "score": 97,
-   "title": "AIのハルシネーション｜やりがちな7つの失敗と対策",
-   "url": "/ja/guides/ai-hallucination-taisaku/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ja/ai-pdf-youyaku",
-   "publish_at": "2027-01-06T23:00",
-   "score": 97,
-   "title": "AIでPDF要約｜信頼できる要約にする手順",
-   "url": "/ja/guides/ai-pdf-youyaku/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
    "key": "ja/ai-powerpoint-sakusei",
    "publish_at": "2027-01-11T23:00",
    "score": 97,
@@ -2396,91 +2306,11 @@
    "fixes": [
     "value: add a 'Go deeper' / 'Đi sâu hơn' section"
    ],
-   "key": "ja/ai-rirekisho-shokumukeirekisho",
-   "publish_at": "2026-12-10T23:00",
-   "score": 97,
-   "title": "AI履歴書・職務経歴書の作り方｜正直に書き直すコツ",
-   "url": "/ja/guides/ai-rirekisho-shokumukeirekisho/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ja/ai-token-toha",
-   "publish_at": "",
-   "score": 97,
-   "title": "AIのトークン、6つの思い込みと本当のところ",
-   "url": "/ja/guides/ai-token-toha/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ja/ai-yougo-shu",
-   "publish_at": "2026-12-30T23:00",
-   "score": 97,
-   "title": "AI用語集｜初心者向けにやさしく解説する基本の言葉",
-   "url": "/ja/guides/ai-yougo-shu/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ja/chatgpt-claude-gemini-hikaku",
-   "publish_at": "",
-   "score": 97,
-   "title": "ChatGPT・Claude・Gemini比較｜5つの基準で選ぶ",
-   "url": "/ja/guides/chatgpt-claude-gemini-hikaku/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ja/claude-code-tsukaikata",
-   "publish_at": "",
-   "score": 97,
-   "title": "Claude Code入門｜45分で1つの変更を安全に終えるミニ実習",
-   "url": "/ja/guides/claude-code-tsukaikata/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
    "key": "ja/claude-md-settei",
    "publish_at": "2027-01-08T23:00",
    "score": 97,
    "title": "Claude CodeのCLAUDE.md設定｜実践ガイド",
    "url": "/ja/guides/claude-md-settei/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ja/context-window-toha",
-   "publish_at": "",
-   "score": 97,
-   "title": "AIが忘れる？コンテキストウィンドウ症状別ガイド",
-   "url": "/ja/guides/context-window-toha/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ja/gemini-shoshinsha-gaido",
-   "publish_at": "2027-01-05T23:00",
-   "score": 97,
-   "title": "Gemini初心者ガイド｜無料アカウントで始める使い方",
-   "url": "/ja/guides/gemini-shoshinsha-gaido/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ja/llm-json-shutsuryoku",
-   "publish_at": "2027-01-07T23:00",
-   "score": 97,
-   "title": "LLMから確実にJSONを受け取る方法",
-   "url": "/ja/guides/llm-json-shutsuryoku/"
   },
   {
    "fixes": [
@@ -2506,16 +2336,6 @@
    "fixes": [
     "value: add a 'Go deeper' / 'Đi sâu hơn' section"
    ],
-   "key": "ja/muryo-ai-tool-osusume",
-   "publish_at": "2026-12-05T23:00",
-   "score": 97,
-   "title": "無料AIツールおすすめの選び方｜予算ゼロで1週間回す方法",
-   "url": "/ja/guides/muryo-ai-tool-osusume/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
    "key": "ja/muryo-ai-tool-workflow",
    "publish_at": "",
    "score": 97,
@@ -2531,66 +2351,6 @@
    "score": 97,
    "title": "AIとn8nでメールを自動化｜安全な組み方",
    "url": "/ja/guides/n8n-ai-mail-jidouka/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ja/prompt-cache-toha",
-   "publish_at": "",
-   "score": 97,
-   "title": "プロンプトキャッシュを45分で体験するミニ実践",
-   "url": "/ja/guides/prompt-cache-toha/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ja/prompt-kakikata",
-   "publish_at": "",
-   "score": 97,
-   "title": "プロンプト添削：弱い1本を1行ずつ直す",
-   "url": "/ja/guides/prompt-kakikata/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ja/rag-toha",
-   "publish_at": "",
-   "score": 97,
-   "title": "RAG、疑い深い人の質問に答える",
-   "url": "/ja/guides/rag-toha/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ja/rag-tutorial-hajimete",
-   "publish_at": "2026-12-15T23:00",
-   "score": 97,
-   "title": "RAGの作り方チュートリアル｜自社文書を答えさせる手順",
-   "url": "/ja/guides/rag-tutorial-hajimete/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ja/youtuber-ai-katsuyou",
-   "publish_at": "2026-12-25T23:00",
-   "score": 97,
-   "title": "YouTuber向けAI活用｜企画から台本・公開まで",
-   "url": "/ja/guides/youtuber-ai-katsuyou/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ko/ai-powerpoint-balpyo-jaryo",
-   "publish_at": "2027-01-12T00:00",
-   "score": 97,
-   "title": "AI로 파워포인트 만들기: 개요에서 슬라이드까지",
-   "url": "/ko/guides/ai-powerpoint-balpyo-jaryo/"
   },
   {
    "fixes": [
@@ -2636,51 +2396,11 @@
    "fixes": [
     "value: add a 'Go deeper' / 'Đi sâu hơn' section"
    ],
-   "key": "pt/agentes-de-ia-explicados",
-   "publish_at": "",
-   "score": 97,
-   "title": "Você precisa de um agente de IA? Árvore de decisão",
-   "url": "/pt/guides/agentes-de-ia-explicados/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "pt/alucinacoes-de-ia-o-que-sao",
-   "publish_at": "",
-   "score": 97,
-   "title": "Alucinação de IA: 7 erros que cometemos e como corrigir",
-   "url": "/pt/guides/alucinacoes-de-ia-o-que-sao/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "pt/apps-de-ia-no-celular-seguranca",
-   "publish_at": "2027-03-09T12:00",
-   "score": 97,
-   "title": "Apps de IA no celular: checagem de segurança antes e depois",
-   "url": "/pt/guides/apps-de-ia-no-celular-seguranca/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
    "key": "pt/automatizar-email-com-ia-e-n8n",
    "publish_at": "2026-12-28T12:00",
    "score": 97,
    "title": "Automatizar e-mail com IA e n8n, com aprovação humana",
    "url": "/pt/guides/automatizar-email-com-ia-e-n8n/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "pt/chatgpt-vs-claude-vs-gemini-qual-escolher",
-   "publish_at": "",
-   "score": 97,
-   "title": "ChatGPT vs Claude vs Gemini: critérios e veredito",
-   "url": "/pt/guides/chatgpt-vs-claude-vs-gemini-qual-escolher/"
   },
   {
    "fixes": [
@@ -2696,76 +2416,6 @@
    "fixes": [
     "value: add a 'Go deeper' / 'Đi sâu hơn' section"
    ],
-   "key": "pt/claude-code-para-iniciantes",
-   "publish_at": "",
-   "score": 97,
-   "title": "Claude Code na prática: sua primeira sessão segura",
-   "url": "/pt/guides/claude-code-para-iniciantes/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "pt/como-escrever-melhores-prompts",
-   "publish_at": "",
-   "score": 97,
-   "title": "Prompt na mesa de cirurgia: corrigindo um pedido fraco",
-   "url": "/pt/guides/como-escrever-melhores-prompts/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "pt/como-tirar-desfoque-de-foto-com-ia",
-   "publish_at": "2027-03-05T12:00",
-   "score": 97,
-   "title": "Como deixar uma foto borrada nítida com IA, e onde ela falha",
-   "url": "/pt/guides/como-tirar-desfoque-de-foto-com-ia/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "pt/como-usar-ia-com-seguranca",
-   "publish_at": "",
-   "score": 97,
-   "title": "Como usar IA com segurança: checklist do dia a dia",
-   "url": "/pt/guides/como-usar-ia-com-seguranca/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "pt/detector-de-texto-de-ia-e-confiavel",
-   "publish_at": "2027-03-04T12:00",
-   "score": 97,
-   "title": "Confiabilidade dos detectores de texto de IA: o que a nota prova",
-   "url": "/pt/guides/detector-de-texto-de-ia-e-confiavel/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "pt/ferramentas-de-ia-gratis-fluxo-de-trabalho",
-   "publish_at": "",
-   "score": 97,
-   "title": "Fluxo com IA grátis: checklist para cada projeto",
-   "url": "/pt/guides/ferramentas-de-ia-gratis-fluxo-de-trabalho/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "pt/gemini-guia-para-iniciantes",
-   "publish_at": "2027-01-05T12:00",
-   "score": 97,
-   "title": "Guia do Gemini para iniciantes: comece de graça",
-   "url": "/pt/guides/gemini-guia-para-iniciantes/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
    "key": "pt/ia-para-criadores-do-youtube",
    "publish_at": "2027-01-06T12:00",
    "score": 97,
@@ -2776,61 +2426,11 @@
    "fixes": [
     "value: add a 'Go deeper' / 'Đi sâu hơn' section"
    ],
-   "key": "pt/ia-para-excel-e-planilhas",
-   "publish_at": "2026-12-18T12:00",
-   "score": 97,
-   "title": "IA para Excel: corrija fórmulas e confira o resultado",
-   "url": "/pt/guides/ia-para-excel-e-planilhas/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
    "key": "pt/ia-para-fazer-apresentacoes-powerpoint",
    "publish_at": "2027-01-11T12:00",
    "score": 97,
    "title": "IA para fazer apresentações no PowerPoint",
    "url": "/pt/guides/ia-para-fazer-apresentacoes-powerpoint/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "pt/ia-para-ler-artigos-cientificos",
-   "publish_at": "2026-12-13T12:00",
-   "score": 97,
-   "title": "IA para ler artigos científicos sem cair em citação falsa",
-   "url": "/pt/guides/ia-para-ler-artigos-cientificos/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "pt/janela-de-contexto-explicada",
-   "publish_at": "",
-   "score": 97,
-   "title": "Janela de contexto: por que a IA esquece o que você disse",
-   "url": "/pt/guides/janela-de-contexto-explicada/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "pt/json-confiavel-com-llm",
-   "publish_at": "2027-01-07T12:00",
-   "score": 97,
-   "title": "Como obter JSON confiável de um LLM",
-   "url": "/pt/guides/json-confiavel-com-llm/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "pt/melhores-ferramentas-de-ia-gratis",
-   "publish_at": "2026-12-03T12:00",
-   "score": 97,
-   "title": "Melhores ferramentas de IA grátis: monte sua semana",
-   "url": "/pt/guides/melhores-ferramentas-de-ia-gratis/"
   },
   {
    "fixes": [
@@ -2856,66 +2456,6 @@
    "fixes": [
     "value: add a 'Go deeper' / 'Đi sâu hơn' section"
    ],
-   "key": "pt/o-que-sao-tokens-em-ia",
-   "publish_at": "",
-   "score": 97,
-   "title": "Tokens em IA: 6 mitos que custam dinheiro",
-   "url": "/pt/guides/o-que-sao-tokens-em-ia/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "pt/prompt-caching-explicado",
-   "publish_at": "",
-   "score": 97,
-   "title": "Mini-projeto de prompt caching: veja o cache em 45 min",
-   "url": "/pt/guides/prompt-caching-explicado/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "pt/rag-para-iniciantes",
-   "publish_at": "",
-   "score": 97,
-   "title": "RAG para iniciantes: as perguntas de um cético",
-   "url": "/pt/guides/rag-para-iniciantes/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "pt/resumir-pdf-com-ia",
-   "publish_at": "2026-12-23T12:00",
-   "score": 97,
-   "title": "Resumir PDF com IA: de relatório longo a resumo confiável",
-   "url": "/pt/guides/resumir-pdf-com-ia/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "pt/texto-para-voz-gratis-e-licencas",
-   "publish_at": "2027-03-08T12:00",
-   "score": 97,
-   "title": "Texto para voz grátis: suas opções e o que checar na licença",
-   "url": "/pt/guides/texto-para-voz-gratis-e-licencas/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "pt/tutorial-servidor-mcp-para-iniciantes",
-   "publish_at": "2026-12-08T12:00",
-   "score": 97,
-   "title": "Tutorial de servidor MCP para iniciantes: crie o seu",
-   "url": "/pt/guides/tutorial-servidor-mcp-para-iniciantes/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
    "key": "ru/avtomatizatsiya-pochty-ii-n8n",
    "publish_at": "2027-01-18T05:00",
    "score": 97,
@@ -2926,51 +2466,11 @@
    "fixes": [
     "value: add a 'Go deeper' / 'Đi sâu hơn' section"
    ],
-   "key": "ru/besplatnye-ii-instrumenty-dlya-video",
-   "publish_at": "2026-12-21T05:00",
+   "key": "ru/chto-takoe-llm-prostymi-slovami",
+   "publish_at": "2027-01-01T05:00",
    "score": 97,
-   "title": "Бесплатные ИИ-инструменты для видео: честный набор",
-   "url": "/ru/guides/besplatnye-ii-instrumenty-dlya-video/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ru/besplatnye-ii-instrumenty-rabochiy-protsess",
-   "publish_at": "",
-   "score": 97,
-   "title": "Бесплатные ИИ-инструменты: чек-лист рабочего процесса",
-   "url": "/ru/guides/besplatnye-ii-instrumenty-rabochiy-protsess/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ru/bezopasnoe-ispolzovanie-ii",
-   "publish_at": "",
-   "score": 97,
-   "title": "Безопасное использование ИИ: практический чек-лист",
-   "url": "/ru/guides/bezopasnoe-ispolzovanie-ii/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ru/chatgpt-ili-claude-dlya-programmirovaniya",
-   "publish_at": "2026-12-31T05:00",
-   "score": 97,
-   "title": "ChatGPT или Claude для программирования: сравнение",
-   "url": "/ru/guides/chatgpt-ili-claude-dlya-programmirovaniya/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ru/chatgpt-vs-claude-vs-gemini-chto-vybrat",
-   "publish_at": "",
-   "score": 97,
-   "title": "ChatGPT, Claude или Gemini: сравнение по критериям",
-   "url": "/ru/guides/chatgpt-vs-claude-vs-gemini-chto-vybrat/"
+   "title": "Что такое LLM? Большие языковые модели простыми словами",
+   "url": "/ru/guides/chto-takoe-llm-prostymi-slovami/"
   },
   {
    "fixes": [
@@ -2981,86 +2481,6 @@
    "score": 97,
    "title": "Что такое MCP (Model Context Protocol): устройство",
    "url": "/ru/guides/chto-takoe-mcp/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ru/claude-code-dlya-nachinayushchikh",
-   "publish_at": "",
-   "score": 97,
-   "title": "Claude Code: мини-проект на 45 минут для новичка",
-   "url": "/ru/guides/claude-code-dlya-nachinayushchikh/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ru/galliutsinatsii-ii",
-   "publish_at": "",
-   "score": 97,
-   "title": "Галлюцинации ИИ: 7 ошибок, которые мы делаем",
-   "url": "/ru/guides/galliutsinatsii-ii/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ru/gemini-dlya-nachinayushchikh",
-   "publish_at": "2026-12-11T05:00",
-   "score": 97,
-   "title": "Gemini для начинающих: руководство по бесплатному старту",
-   "url": "/ru/guides/gemini-dlya-nachinayushchikh/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ru/ii-dlya-yutuberov",
-   "publish_at": "2027-01-08T05:00",
-   "score": 97,
-   "title": "ИИ для ютуберов: от идеи к сценарию и публикации",
-   "url": "/ru/guides/ii-dlya-yutuberov/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ru/ii-prezentatsii-powerpoint",
-   "publish_at": "2026-12-16T05:00",
-   "score": 97,
-   "title": "ИИ для презентаций: как сделать PowerPoint за вечер",
-   "url": "/ru/guides/ii-prezentatsii-powerpoint/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ru/kakuyu-ii-model-vybrat",
-   "publish_at": "2026-12-26T05:00",
-   "score": 97,
-   "title": "Какую ИИ модель выбрать: путь от задачи к модели",
-   "url": "/ru/guides/kakuyu-ii-model-vybrat/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ru/n8n-dlya-nachinayushchikh",
-   "publish_at": "2026-12-06T05:00",
-   "score": 97,
-   "title": "n8n для начинающих: первый workflow шаг за шагом",
-   "url": "/ru/guides/n8n-dlya-nachinayushchikh/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "ru/nastroyka-claude-md-v-claude-code",
-   "publish_at": "2027-01-12T05:00",
-   "score": 97,
-   "title": "Настройка CLAUDE.md в Claude Code: практическое руководство",
-   "url": "/ru/guides/nastroyka-claude-md-v-claude-code/"
   },
   {
    "fixes": [
@@ -4172,11 +3592,27 @@
   },
   {
    "fixes": [],
+   "key": "de/ki-praesentation-powerpoint-erstellen",
+   "publish_at": "2027-01-12T09:00",
+   "score": 100,
+   "title": "KI-Präsentation für PowerPoint: Von der Gliederung zum Deck",
+   "url": "/de/guides/ki-praesentation-powerpoint-erstellen/"
+  },
+  {
+   "fixes": [],
    "key": "de/ki-schreib-workflow-blog",
    "publish_at": "2026-12-28T09:00",
    "score": 100,
    "title": "KI-Schreibworkflow für Blogs: Entwurf mit Verantwortung",
    "url": "/de/guides/ki-schreib-workflow-blog/"
+  },
+  {
+   "fixes": [],
+   "key": "de/ki-sicher-nutzen",
+   "publish_at": "",
+   "score": 100,
+   "title": "KI sicher nutzen: Checkliste für den Alltag",
+   "url": "/de/guides/ki-sicher-nutzen/"
   },
   {
    "fixes": [],
@@ -4217,6 +3653,14 @@
    "score": 100,
    "title": "Kostenlose KI-Bildgeneratoren: 6 Mythen im Check",
    "url": "/de/guides/kostenlose-ki-bildgeneratoren/"
+  },
+  {
+   "fixes": [],
+   "key": "de/kostenlose-ki-tools-workflow",
+   "publish_at": "",
+   "score": 100,
+   "title": "Kostenlose KI-Tools: Workflow-Checkliste zum Abhaken",
+   "url": "/de/guides/kostenlose-ki-tools-workflow/"
   },
   {
    "fixes": [],
@@ -4588,6 +4032,14 @@
   },
   {
    "fixes": [],
+   "key": "en/ai-tools-changelog-december-2026",
+   "publish_at": "2099-01-01T00:00",
+   "score": 100,
+   "title": "What Changed in AI Tools, December 2026: A Dated Changelog",
+   "url": "/guides/ai-tools-changelog-december-2026/"
+  },
+  {
+   "fixes": [],
    "key": "en/ai-tools-for-small-business",
    "publish_at": "2026-12-31T14:00",
    "score": 100,
@@ -4684,11 +4136,35 @@
   },
   {
    "fixes": [],
+   "key": "en/claude-api-errors-and-cost",
+   "publish_at": "2027-03-24T14:00",
+   "score": 100,
+   "title": "Claude API Errors and Cost: Error Codes, Prices, Usage",
+   "url": "/guides/claude-api-errors-and-cost/"
+  },
+  {
+   "fixes": [],
    "key": "en/claude-code-beginner-guide",
    "publish_at": "",
    "score": 100,
    "title": "Claude Code Mini-Project: Your First Safe Session",
    "url": "/guides/claude-code-beginner-guide/"
+  },
+  {
+   "fixes": [],
+   "key": "en/claude-code-best-practices",
+   "publish_at": "2027-03-19T14:00",
+   "score": 100,
+   "title": "Claude Code Best Practices: Old Habits vs the Current Docs",
+   "url": "/guides/claude-code-best-practices/"
+  },
+  {
+   "fixes": [],
+   "key": "en/claude-code-vs-codex-vs-copilot",
+   "publish_at": "2027-03-22T14:00",
+   "score": 100,
+   "title": "Claude Code vs Codex vs GitHub Copilot: Pick by Facts",
+   "url": "/guides/claude-code-vs-codex-vs-copilot/"
   },
   {
    "fixes": [],
@@ -4836,6 +4312,14 @@
   },
   {
    "fixes": [],
+   "key": "en/llm-tokens-per-second",
+   "publish_at": "2027-03-23T14:00",
+   "score": 100,
+   "title": "LLM Tokens Per Second: Measure TTFT and Decode Speed",
+   "url": "/guides/llm-tokens-per-second/"
+  },
+  {
+   "fixes": [],
    "key": "en/make-flashcards-with-ai",
    "publish_at": "2027-02-23T14:00",
    "score": 100,
@@ -4873,6 +4357,14 @@
    "score": 100,
    "title": "MCP Server Tutorial for Beginners: Your First Tool",
    "url": "/guides/mcp-server-tutorial/"
+  },
+  {
+   "fixes": [],
+   "key": "en/n8n-pricing-api-community-edition",
+   "publish_at": "2027-03-25T14:00",
+   "score": 100,
+   "title": "n8n Pricing, API and Community Edition: Count Before You Pay",
+   "url": "/guides/n8n-pricing-api-community-edition/"
   },
   {
    "fixes": [],
@@ -5036,6 +4528,14 @@
   },
   {
    "fixes": [],
+   "key": "en/system-prompt-vs-user-prompt-api",
+   "publish_at": "2027-03-18T14:00",
+   "score": 100,
+   "title": "System Prompt vs User Prompt: The Same Chat in Three APIs",
+   "url": "/guides/system-prompt-vs-user-prompt-api/"
+  },
+  {
+   "fixes": [],
    "key": "en/system-prompts-explained",
    "publish_at": "",
    "score": 100,
@@ -5073,6 +4573,14 @@
    "score": 100,
    "title": "Using AI Safely: A Practical Checklist for Everyday Users",
    "url": "/guides/using-ai-safely/"
+  },
+  {
+   "fixes": [],
+   "key": "en/vibe-coding-trust-check",
+   "publish_at": "2027-03-17T14:00",
+   "score": 100,
+   "title": "Vibe Coding: A Trust Check Before You Run the Code",
+   "url": "/guides/vibe-coding-trust-check/"
   },
   {
    "fixes": [],
@@ -5156,19 +4664,19 @@
   },
   {
    "fixes": [],
-   "key": "es/ajustes-de-privacidad-ia-lista",
-   "publish_at": "2027-01-18T11:00",
-   "score": 100,
-   "title": "Ajustes de privacidad en IA: lista de control de 10 minutos",
-   "url": "/es/guides/ajustes-de-privacidad-ia-lista/"
-  },
-  {
-   "fixes": [],
    "key": "es/alucinaciones-ia-que-son-y-como-evitarlas",
    "publish_at": "",
    "score": 100,
    "title": "Alucinaciones de IA: 7 errores comunes y cómo evitarlos",
    "url": "/es/guides/alucinaciones-ia-que-son-y-como-evitarlas/"
+  },
+  {
+   "fixes": [],
+   "key": "es/apps-de-ia-en-el-movil-seguridad",
+   "publish_at": "2027-03-09T11:00",
+   "score": 100,
+   "title": "Apps de IA en el móvil: revisión de seguridad antes y después",
+   "url": "/es/guides/apps-de-ia-en-el-movil-seguridad/"
   },
   {
    "fixes": [],
@@ -5263,7 +4771,7 @@
    "key": "es/costo-de-un-agente-de-ia",
    "publish_at": "2026-12-07T11:00",
    "score": 100,
-   "title": "Costo de un agente de IA: por qué crece y cómo estimarlo",
+   "title": "Coste de un agente de IA: por qué crece y cómo estimarlo",
    "url": "/es/guides/costo-de-un-agente-de-ia/"
   },
   {
@@ -5297,6 +4805,14 @@
    "score": 100,
    "title": "Ejemplos de agentes de IA: 3 reales y 1 que evitar",
    "url": "/es/guides/ejemplos-de-agentes-de-ia/"
+  },
+  {
+   "fixes": [],
+   "key": "es/enfocar-foto-borrosa-con-ia",
+   "publish_at": "2027-03-05T11:00",
+   "score": 100,
+   "title": "Cómo enfocar una foto borrosa con IA y dónde falla",
+   "url": "/es/guides/enfocar-foto-borrosa-con-ia/"
   },
   {
    "fixes": [],
@@ -5348,6 +4864,14 @@
   },
   {
    "fixes": [],
+   "key": "es/fiabilidad-detectores-de-texto-ia",
+   "publish_at": "2027-03-04T11:00",
+   "score": 100,
+   "title": "Fiabilidad de los detectores de texto IA: qué prueba una nota",
+   "url": "/es/guides/fiabilidad-detectores-de-texto-ia/"
+  },
+  {
+   "fixes": [],
    "key": "es/flujo-de-escritura-con-ia-para-blog",
    "publish_at": "2027-01-20T11:00",
    "score": 100,
@@ -5361,6 +4885,14 @@
    "score": 100,
    "title": "Function calling (uso de herramientas) explicado en Python",
    "url": "/es/guides/function-calling-llm-explicado/"
+  },
+  {
+   "fixes": [],
+   "key": "es/gemini-guia-para-principiantes",
+   "publish_at": "2027-01-06T11:00",
+   "score": 100,
+   "title": "Guía de Gemini para principiantes: empieza gratis",
+   "url": "/es/guides/gemini-guia-para-principiantes/"
   },
   {
    "fixes": [],
@@ -5396,14 +4928,6 @@
   },
   {
    "fixes": [],
-   "key": "es/guardar-claves-api-seguras",
-   "publish_at": "2027-01-29T11:00",
-   "score": 100,
-   "title": "Guardar claves de API seguras y actuar ante filtraciones",
-   "url": "/es/guides/guardar-claves-api-seguras/"
-  },
-  {
-   "fixes": [],
    "key": "es/herramientas-de-ia-gratis-flujo-de-trabajo",
    "publish_at": "",
    "score": 100,
@@ -5423,7 +4947,7 @@
    "key": "es/herramientas-ia-video-gratis",
    "publish_at": "2026-12-14T11:00",
    "score": 100,
-   "title": "Herramientas de IA para video gratis: guía honesta",
+   "title": "Herramientas de IA para vídeo gratis: guía honesta",
    "url": "/es/guides/herramientas-ia-video-gratis/"
   },
   {
@@ -5505,14 +5029,6 @@
    "score": 100,
    "title": "Mejores herramientas de IA gratis: 3 combinaciones",
    "url": "/es/guides/mejores-herramientas-de-ia-gratis/"
-  },
-  {
-   "fixes": [],
-   "key": "es/n8n-vs-zapier-vs-make",
-   "publish_at": "2026-12-29T11:00",
-   "score": 100,
-   "title": "n8n, Zapier o Make: elige con un árbol de decisión",
-   "url": "/es/guides/n8n-vs-zapier-vs-make/"
   },
   {
    "fixes": [],
@@ -5644,6 +5160,14 @@
   },
   {
    "fixes": [],
+   "key": "es/resumir-pdf-con-ia",
+   "publish_at": "2027-01-07T11:00",
+   "score": 100,
+   "title": "Resumir PDF con IA: resúmenes en los que confiar",
+   "url": "/es/guides/resumir-pdf-con-ia/"
+  },
+  {
+   "fixes": [],
    "key": "es/revisar-codigo-generado-por-ia",
    "publish_at": "2027-02-11T11:00",
    "score": 100,
@@ -5663,8 +5187,16 @@
    "key": "es/subtitulos-de-youtube-no-aparecen",
    "publish_at": "2027-03-12T11:00",
    "score": 100,
-   "title": "Los subtítulos no aparecen en YouTube: soluciones con sentido",
+   "title": "Los subtítulos no aparecen en YouTube: qué revisar y cómo arreglarlo",
    "url": "/es/guides/subtitulos-de-youtube-no-aparecen/"
+  },
+  {
+   "fixes": [],
+   "key": "es/texto-a-voz-gratis-licencias",
+   "publish_at": "2027-03-08T11:00",
+   "score": 100,
+   "title": "Texto a voz gratis: tus opciones y qué revisar en la licencia",
+   "url": "/es/guides/texto-a-voz-gratis-licencias/"
   },
   {
    "fixes": [],
@@ -5719,7 +5251,7 @@
    "key": "es/ventana-de-contexto-ia",
    "publish_at": "",
    "score": 100,
-   "title": "Ventana de contexto: por qué tu IA \"olvida\" y qué hacer",
+   "title": "Ventana de contexto: por qué tu IA «olvida» y qué hacer",
    "url": "/es/guides/ventana-de-contexto-ia/"
   },
   {
@@ -5743,7 +5275,7 @@
    "key": "fr/applications-ia-sur-telephone-securite",
    "publish_at": "2027-03-09T10:00",
    "score": 100,
-   "title": "Applis d'IA sur ton téléphone : contrôle avant et après installation",
+   "title": "Applications d'IA sur ton téléphone : contrôle avant et après installation",
    "url": "/fr/guides/applications-ia-sur-telephone-securite/"
   },
   {
@@ -5823,7 +5355,7 @@
    "key": "fr/comment-obtenir-cle-api-gemini",
    "publish_at": "2027-03-10T10:00",
    "score": 100,
-   "title": "Comment obtenir une clé API Gemini, ou Claude, en toute sécurité",
+   "title": "Comment obtenir une clé d'API Gemini, ou Claude, en toute sécurité",
    "url": "/fr/guides/comment-obtenir-cle-api-gemini/"
   },
   {
@@ -5999,7 +5531,7 @@
    "key": "fr/hallucinations-ia-explications",
    "publish_at": "",
    "score": 100,
-   "title": "Hallucination IA : 7 erreurs fréquentes et leurs remèdes",
+   "title": "Hallucination IA : 7 erreurs fréquentes et leurs solutions",
    "url": "/fr/guides/hallucinations-ia-explications/"
   },
   {
@@ -6108,14 +5640,6 @@
   },
   {
    "fixes": [],
-   "key": "fr/outils-ia-gratuits-workflow",
-   "publish_at": "",
-   "score": 100,
-   "title": "Outils IA gratuits : la checklist de l'idée à la publication",
-   "url": "/fr/guides/outils-ia-gratuits-workflow/"
-  },
-  {
-   "fixes": [],
    "key": "fr/outils-video-ia-gratuits",
    "publish_at": "2027-01-14T10:00",
    "score": 100,
@@ -6161,14 +5685,6 @@
    "score": 100,
    "title": "Les embeddings, c'est quoi ? Une petite recherche par similarité à lancer",
    "url": "/fr/guides/que-sont-les-embeddings/"
-  },
-  {
-   "fixes": [],
-   "key": "fr/quel-modele-ia-utiliser",
-   "publish_at": "2027-01-21T10:00",
-   "score": 100,
-   "title": "Quel modèle d'IA utiliser ? Un arbre de décision",
-   "url": "/fr/guides/quel-modele-ia-utiliser/"
   },
   {
    "fixes": [],
@@ -6295,7 +5811,7 @@
    "key": "fr/tutoriel-n8n-debutants",
    "publish_at": "2026-12-03T10:00",
    "score": 100,
-   "title": "Tutoriel n8n pour débutants : votre 1er workflow",
+   "title": "Tutoriel n8n pour débutants : ton premier workflow",
    "url": "/fr/guides/tutoriel-n8n-debutants/"
   },
   {
@@ -6303,7 +5819,7 @@
    "key": "fr/tutoriel-notebooklm",
    "publish_at": "2026-12-28T10:00",
    "score": 100,
-   "title": "Tutoriel NotebookLM : étudier avec vos propres PDF",
+   "title": "Tutoriel NotebookLM : étudier avec tes propres PDF",
    "url": "/fr/guides/tutoriel-notebooklm/"
   },
   {
@@ -7660,11 +7176,35 @@
   },
   {
    "fixes": [],
+   "key": "ja/ai-agent-jirei",
+   "publish_at": "2026-12-20T23:00",
+   "score": 100,
+   "title": "AIエージェントの事例3選｜小さな実例と作ってはいけない例",
+   "url": "/ja/guides/ai-agent-jirei/"
+  },
+  {
+   "fixes": [],
+   "key": "ja/ai-agent-toha",
+   "publish_at": "",
+   "score": 100,
+   "title": "AIエージェントは要る？分岐図で判断する",
+   "url": "/ja/guides/ai-agent-toha/"
+  },
+  {
+   "fixes": [],
    "key": "ja/ai-anki-card-tsukurikata",
    "publish_at": "2027-02-23T23:00",
    "score": 100,
    "title": "AIで暗記カードと学習計画を作る方法",
    "url": "/ja/guides/ai-anki-card-tsukurikata/"
+  },
+  {
+   "fixes": [],
+   "key": "ja/ai-anzen-tsukaikata",
+   "publish_at": "",
+   "score": 100,
+   "title": "生成AIの安全な使い方チェックリスト｜貼る前・使う前・行動前",
+   "url": "/ja/guides/ai-anzen-tsukaikata/"
   },
   {
    "fixes": [],
@@ -7732,6 +7272,14 @@
   },
   {
    "fixes": [],
+   "key": "ja/ai-hallucination-taisaku",
+   "publish_at": "",
+   "score": 100,
+   "title": "AIのハルシネーション｜やりがちな7つの失敗と対策",
+   "url": "/ja/guides/ai-hallucination-taisaku/"
+  },
+  {
+   "fixes": [],
    "key": "ja/ai-honyaku-yougoshuu",
    "publish_at": "2027-02-15T23:00",
    "score": 100,
@@ -7788,6 +7336,14 @@
   },
   {
    "fixes": [],
+   "key": "ja/ai-pdf-youyaku",
+   "publish_at": "2027-01-06T23:00",
+   "score": 100,
+   "title": "AIでPDF要約｜信頼できる要約にする手順",
+   "url": "/ja/guides/ai-pdf-youyaku/"
+  },
+  {
+   "fixes": [],
    "key": "ja/ai-privacy-settei-checklist",
    "publish_at": "2027-01-14T23:00",
    "score": 100,
@@ -7804,6 +7360,14 @@
   },
   {
    "fixes": [],
+   "key": "ja/ai-rirekisho-shokumukeirekisho",
+   "publish_at": "2026-12-10T23:00",
+   "score": 100,
+   "title": "AI履歴書・職務経歴書の作り方｜正直に書き直すコツ",
+   "url": "/ja/guides/ai-rirekisho-shokumukeirekisho/"
+  },
+  {
+   "fixes": [],
    "key": "ja/ai-ronbun-yomikata",
    "publish_at": "2026-12-23T23:00",
    "score": 100,
@@ -7817,6 +7381,22 @@
    "score": 100,
    "title": "AIで正規表現を書き、使う前に必ずテストする",
    "url": "/ja/guides/ai-seiki-hyogen-sakusei-test/"
+  },
+  {
+   "fixes": [],
+   "key": "ja/ai-token-toha",
+   "publish_at": "",
+   "score": 100,
+   "title": "AIのトークン、6つの思い込みと本当のところ",
+   "url": "/ja/guides/ai-token-toha/"
+  },
+  {
+   "fixes": [],
+   "key": "ja/ai-yougo-shu",
+   "publish_at": "2026-12-30T23:00",
+   "score": 100,
+   "title": "AI用語集｜初心者向けにやさしく解説する基本の言葉",
+   "url": "/ja/guides/ai-yougo-shu/"
   },
   {
    "fixes": [],
@@ -7868,11 +7448,35 @@
   },
   {
    "fixes": [],
+   "key": "ja/chatgpt-claude-gemini-hikaku",
+   "publish_at": "",
+   "score": 100,
+   "title": "ChatGPT・Claude・Gemini比較｜5つの基準で選ぶ",
+   "url": "/ja/guides/chatgpt-claude-gemini-hikaku/"
+  },
+  {
+   "fixes": [],
    "key": "ja/chiisana-kaisha-ai-tool",
    "publish_at": "2027-01-04T23:00",
    "score": 100,
    "title": "小さな会社・個人店のAIツール｜実践スタート計画",
    "url": "/ja/guides/chiisana-kaisha-ai-tool/"
+  },
+  {
+   "fixes": [],
+   "key": "ja/claude-code-tsukaikata",
+   "publish_at": "",
+   "score": 100,
+   "title": "Claude Code入門｜45分で1つの変更を安全に終えるミニ実習",
+   "url": "/ja/guides/claude-code-tsukaikata/"
+  },
+  {
+   "fixes": [],
+   "key": "ja/context-window-toha",
+   "publish_at": "",
+   "score": 100,
+   "title": "AIが忘れる？コンテキストウィンドウ症状別ガイド",
+   "url": "/ja/guides/context-window-toha/"
   },
   {
    "fixes": [],
@@ -7948,11 +7552,27 @@
   },
   {
    "fixes": [],
+   "key": "ja/gemini-shoshinsha-gaido",
+   "publish_at": "2027-01-05T23:00",
+   "score": 100,
+   "title": "Gemini初心者ガイド｜無料アカウントで始める使い方",
+   "url": "/ja/guides/gemini-shoshinsha-gaido/"
+  },
+  {
+   "fixes": [],
    "key": "ja/llm-hyouka-nyuumon",
    "publish_at": "2027-01-18T23:00",
    "score": 100,
    "title": "初心者向けLLM評価｜プロンプトを変える前にテストする",
    "url": "/ja/guides/llm-hyouka-nyuumon/"
+  },
+  {
+   "fixes": [],
+   "key": "ja/llm-json-shutsuryoku",
+   "publish_at": "2027-01-07T23:00",
+   "score": 100,
+   "title": "LLMから確実にJSONを受け取る方法",
+   "url": "/ja/guides/llm-json-shutsuryoku/"
   },
   {
    "fixes": [],
@@ -7977,6 +7597,14 @@
    "score": 100,
    "title": "無料のAI画像生成ツール：6つの思い込みを検証",
    "url": "/ja/guides/muryo-ai-gazo-seisei/"
+  },
+  {
+   "fixes": [],
+   "key": "ja/muryo-ai-tool-osusume",
+   "publish_at": "2026-12-05T23:00",
+   "score": 100,
+   "title": "無料AIツールおすすめの選び方｜予算ゼロで1週間回す方法",
+   "url": "/ja/guides/muryo-ai-tool-osusume/"
   },
   {
    "fixes": [],
@@ -8036,6 +7664,14 @@
   },
   {
    "fixes": [],
+   "key": "ja/prompt-cache-toha",
+   "publish_at": "",
+   "score": 100,
+   "title": "プロンプトキャッシュを45分で体験するミニ実践",
+   "url": "/ja/guides/prompt-cache-toha/"
+  },
+  {
+   "fixes": [],
    "key": "ja/prompt-injection-taisaku",
    "publish_at": "2026-12-09T23:00",
    "score": 100,
@@ -8044,11 +7680,35 @@
   },
   {
    "fixes": [],
+   "key": "ja/prompt-kakikata",
+   "publish_at": "",
+   "score": 100,
+   "title": "プロンプト添削：弱い1本を1行ずつ直す",
+   "url": "/ja/guides/prompt-kakikata/"
+  },
+  {
+   "fixes": [],
    "key": "ja/python-kasou-kankyou-venv",
    "publish_at": "2027-02-24T23:00",
    "score": 100,
    "title": "AIスクリプトを動かすためのPython仮想環境（venv）",
    "url": "/ja/guides/python-kasou-kankyou-venv/"
+  },
+  {
+   "fixes": [],
+   "key": "ja/rag-toha",
+   "publish_at": "",
+   "score": 100,
+   "title": "RAG、疑り深い人の質問に答える",
+   "url": "/ja/guides/rag-toha/"
+  },
+  {
+   "fixes": [],
+   "key": "ja/rag-tutorial-hajimete",
+   "publish_at": "2026-12-15T23:00",
+   "score": 100,
+   "title": "RAGの作り方チュートリアル｜自社文書を答えさせる手順",
+   "url": "/ja/guides/rag-tutorial-hajimete/"
   },
   {
    "fixes": [],
@@ -8119,8 +7779,16 @@
    "key": "ja/youtube-jimaku-denai-taisho",
    "publish_at": "2027-03-12T23:00",
    "score": 100,
-   "title": "YouTubeの字幕が表示されないときの、筋の通った直し方",
+   "title": "YouTubeの字幕が表示されない原因と、順番に試す直し方",
    "url": "/ja/guides/youtube-jimaku-denai-taisho/"
+  },
+  {
+   "fixes": [],
+   "key": "ja/youtuber-ai-katsuyou",
+   "publish_at": "2026-12-25T23:00",
+   "score": 100,
+   "title": "YouTuber向けAI活用｜企画から台本・公開まで",
+   "url": "/ja/guides/youtuber-ai-katsuyou/"
   },
   {
    "fixes": [],
@@ -8324,6 +7992,14 @@
   },
   {
    "fixes": [],
+   "key": "ko/ai-powerpoint-balpyo-jaryo",
+   "publish_at": "2027-01-12T00:00",
+   "score": 100,
+   "title": "AI로 파워포인트 만들기: 개요에서 슬라이드까지",
+   "url": "/ko/guides/ai-powerpoint-balpyo-jaryo/"
+  },
+  {
+   "fixes": [],
    "key": "ko/ai-token-iran",
    "publish_at": "",
    "score": 100,
@@ -8383,7 +8059,7 @@
    "key": "ko/chatgpt-claude-gemini-bigyo",
    "publish_at": "",
    "score": 100,
-   "title": "챗GPT 클로드 제미나이 비교: 기준별 판정표",
+   "title": "ChatGPT vs Claude vs Gemini 비교: 내게 맞는 AI 고르는 법",
    "url": "/ko/guides/chatgpt-claude-gemini-bigyo/"
   },
   {
@@ -8391,7 +8067,7 @@
    "key": "ko/claude-code-sayongbeop",
    "publish_at": "",
    "score": 100,
-   "title": "클로드 코드 사용법: 45분 첫 세션 미니 프로젝트",
+   "title": "Claude Code 사용법: 45분 첫 세션 미니 프로젝트",
    "url": "/ko/guides/claude-code-sayongbeop/"
   },
   {
@@ -8759,7 +8435,7 @@
    "key": "ko/youtube-jamak-an-nawayo",
    "publish_at": "2027-03-12T00:00",
    "score": 100,
-   "title": "유튜브 자막이 안 나올 때: 이치에 맞는 해결법",
+   "title": "유튜브 자막이 안 나올 때: 원인에 맞는 해결법",
    "url": "/ko/guides/youtube-jamak-an-nawayo/"
   },
   {
@@ -8772,11 +8448,35 @@
   },
   {
    "fixes": [],
+   "key": "pt/agentes-de-ia-explicados",
+   "publish_at": "",
+   "score": 100,
+   "title": "Você precisa de um agente de IA? Árvore de decisão",
+   "url": "/pt/guides/agentes-de-ia-explicados/"
+  },
+  {
+   "fixes": [],
+   "key": "pt/alucinacoes-de-ia-o-que-sao",
+   "publish_at": "",
+   "score": 100,
+   "title": "Alucinação de IA: 7 erros que cometemos e como corrigir",
+   "url": "/pt/guides/alucinacoes-de-ia-o-que-sao/"
+  },
+  {
+   "fixes": [],
    "key": "pt/ambiente-virtual-python-scripts-ia",
    "publish_at": "2027-02-24T12:00",
    "score": 100,
    "title": "Ambientes virtuais em Python para rodar scripts de IA",
    "url": "/pt/guides/ambiente-virtual-python-scripts-ia/"
+  },
+  {
+   "fixes": [],
+   "key": "pt/apps-de-ia-no-celular-seguranca",
+   "publish_at": "2027-03-09T12:00",
+   "score": 100,
+   "title": "Apps de IA no celular: checagem de segurança antes e depois",
+   "url": "/pt/guides/apps-de-ia-no-celular-seguranca/"
   },
   {
    "fixes": [],
@@ -8828,11 +8528,35 @@
   },
   {
    "fixes": [],
+   "key": "pt/chatgpt-vs-claude-vs-gemini-qual-escolher",
+   "publish_at": "",
+   "score": 100,
+   "title": "ChatGPT vs Claude vs Gemini: critérios e veredito",
+   "url": "/pt/guides/chatgpt-vs-claude-vs-gemini-qual-escolher/"
+  },
+  {
+   "fixes": [],
    "key": "pt/checklist-de-privacidade-em-ia",
    "publish_at": "2027-01-15T12:00",
    "score": 100,
    "title": "Privacidade em IA: checklist de configurações em 10 minutos",
    "url": "/pt/guides/checklist-de-privacidade-em-ia/"
+  },
+  {
+   "fixes": [],
+   "key": "pt/claude-code-para-iniciantes",
+   "publish_at": "",
+   "score": 100,
+   "title": "Claude Code na prática: sua primeira sessão segura",
+   "url": "/pt/guides/claude-code-para-iniciantes/"
+  },
+  {
+   "fixes": [],
+   "key": "pt/como-escrever-melhores-prompts",
+   "publish_at": "",
+   "score": 100,
+   "title": "Prompt na mesa de cirurgia: corrigindo um pedido fraco",
+   "url": "/pt/guides/como-escrever-melhores-prompts/"
   },
   {
    "fixes": [],
@@ -8876,6 +8600,22 @@
   },
   {
    "fixes": [],
+   "key": "pt/como-tirar-desfoque-de-foto-com-ia",
+   "publish_at": "2027-03-05T12:00",
+   "score": 100,
+   "title": "Como deixar uma foto borrada nítida com IA, e onde ela falha",
+   "url": "/pt/guides/como-tirar-desfoque-de-foto-com-ia/"
+  },
+  {
+   "fixes": [],
+   "key": "pt/como-usar-ia-com-seguranca",
+   "publish_at": "",
+   "score": 100,
+   "title": "Como usar IA com segurança: checklist do dia a dia",
+   "url": "/pt/guides/como-usar-ia-com-seguranca/"
+  },
+  {
+   "fixes": [],
    "key": "pt/comprimir-video-sem-perder-qualidade",
    "publish_at": "2027-02-05T12:00",
    "score": 100,
@@ -8916,6 +8656,14 @@
   },
   {
    "fixes": [],
+   "key": "pt/detector-de-texto-de-ia-e-confiavel",
+   "publish_at": "2027-03-04T12:00",
+   "score": 100,
+   "title": "Confiabilidade dos detectores de texto de IA: o que a nota prova",
+   "url": "/pt/guides/detector-de-texto-de-ia-e-confiavel/"
+  },
+  {
+   "fixes": [],
    "key": "pt/direitos-autorais-musica-com-ia",
    "publish_at": "2027-03-15T12:00",
    "score": 100,
@@ -8937,6 +8685,14 @@
    "score": 100,
    "title": "Exemplos de agentes de IA: 3 reais e 1 para evitar",
    "url": "/pt/guides/exemplos-de-agentes-de-ia/"
+  },
+  {
+   "fixes": [],
+   "key": "pt/ferramentas-de-ia-gratis-fluxo-de-trabalho",
+   "publish_at": "",
+   "score": 100,
+   "title": "Fluxo com IA grátis: checklist para cada projeto",
+   "url": "/pt/guides/ferramentas-de-ia-gratis-fluxo-de-trabalho/"
   },
   {
    "fixes": [],
@@ -8969,6 +8725,14 @@
    "score": 100,
    "title": "Function calling (uso de ferramentas) explicado em Python",
    "url": "/pt/guides/function-calling-explicado/"
+  },
+  {
+   "fixes": [],
+   "key": "pt/gemini-guia-para-iniciantes",
+   "publish_at": "2027-01-05T12:00",
+   "score": 100,
+   "title": "Guia do Gemini para iniciantes: comece de graça",
+   "url": "/pt/guides/gemini-guia-para-iniciantes/"
   },
   {
    "fixes": [],
@@ -9028,10 +8792,42 @@
   },
   {
    "fixes": [],
+   "key": "pt/ia-para-excel-e-planilhas",
+   "publish_at": "2026-12-18T12:00",
+   "score": 100,
+   "title": "IA para Excel: corrija fórmulas e confira o resultado",
+   "url": "/pt/guides/ia-para-excel-e-planilhas/"
+  },
+  {
+   "fixes": [],
+   "key": "pt/ia-para-ler-artigos-cientificos",
+   "publish_at": "2026-12-13T12:00",
+   "score": 100,
+   "title": "IA para ler artigos científicos sem cair em citação falsa",
+   "url": "/pt/guides/ia-para-ler-artigos-cientificos/"
+  },
+  {
+   "fixes": [],
+   "key": "pt/janela-de-contexto-explicada",
+   "publish_at": "",
+   "score": 100,
+   "title": "Janela de contexto: por que a IA esquece o que você disse",
+   "url": "/pt/guides/janela-de-contexto-explicada/"
+  },
+  {
+   "fixes": [],
+   "key": "pt/json-confiavel-com-llm",
+   "publish_at": "2027-01-07T12:00",
+   "score": 100,
+   "title": "Como obter JSON confiável de um LLM",
+   "url": "/pt/guides/json-confiavel-com-llm/"
+  },
+  {
+   "fixes": [],
    "key": "pt/legendas-do-youtube-nao-aparecem",
    "publish_at": "2027-03-12T12:00",
    "score": 100,
-   "title": "Legendas não aparecem no YouTube: soluções que fazem sentido",
+   "title": "Legendas não aparecem no YouTube: soluções que funcionam",
    "url": "/pt/guides/legendas-do-youtube-nao-aparecem/"
   },
   {
@@ -9049,6 +8845,14 @@
    "score": 100,
    "title": "Markdown básico para prompts e respostas de IA",
    "url": "/pt/guides/markdown-para-prompts-e-respostas-ia/"
+  },
+  {
+   "fixes": [],
+   "key": "pt/melhores-ferramentas-de-ia-gratis",
+   "publish_at": "2026-12-03T12:00",
+   "score": 100,
+   "title": "Melhores ferramentas de IA grátis: monte sua semana",
+   "url": "/pt/guides/melhores-ferramentas-de-ia-gratis/"
   },
   {
    "fixes": [],
@@ -9100,11 +8904,27 @@
   },
   {
    "fixes": [],
+   "key": "pt/o-que-sao-tokens-em-ia",
+   "publish_at": "",
+   "score": 100,
+   "title": "Tokens em IA: 6 mitos que custam dinheiro",
+   "url": "/pt/guides/o-que-sao-tokens-em-ia/"
+  },
+  {
+   "fixes": [],
    "key": "pt/ocr-gratis-imagem-para-texto",
    "publish_at": "2027-02-02T12:00",
    "score": 100,
    "title": "OCR grátis: tire o texto de uma foto ou PDF digitalizado",
    "url": "/pt/guides/ocr-gratis-imagem-para-texto/"
+  },
+  {
+   "fixes": [],
+   "key": "pt/prompt-caching-explicado",
+   "publish_at": "",
+   "score": 100,
+   "title": "Mini-projeto de prompt caching: veja o cache em 45 min",
+   "url": "/pt/guides/prompt-caching-explicado/"
   },
   {
    "fixes": [],
@@ -9132,11 +8952,27 @@
   },
   {
    "fixes": [],
+   "key": "pt/rag-para-iniciantes",
+   "publish_at": "",
+   "score": 100,
+   "title": "RAG para iniciantes: as perguntas de um cético",
+   "url": "/pt/guides/rag-para-iniciantes/"
+  },
+  {
+   "fixes": [],
    "key": "pt/remover-ruido-de-fundo-audio-gratis",
    "publish_at": "2027-02-08T12:00",
    "score": 100,
    "title": "Como remover o ruído de fundo de uma gravação de graça",
    "url": "/pt/guides/remover-ruido-de-fundo-audio-gratis/"
+  },
+  {
+   "fixes": [],
+   "key": "pt/resumir-pdf-com-ia",
+   "publish_at": "2026-12-23T12:00",
+   "score": 100,
+   "title": "Resumir PDF com IA: de relatório longo a resumo confiável",
+   "url": "/pt/guides/resumir-pdf-com-ia/"
   },
   {
    "fixes": [],
@@ -9161,6 +8997,14 @@
    "score": 100,
    "title": "Servidor MCP não conecta: corrija o JSON de config",
    "url": "/pt/guides/servidor-mcp-nao-conecta/"
+  },
+  {
+   "fixes": [],
+   "key": "pt/texto-para-voz-gratis-e-licencas",
+   "publish_at": "2027-03-08T12:00",
+   "score": 100,
+   "title": "Texto para voz grátis: suas opções e o que checar na licença",
+   "url": "/pt/guides/texto-para-voz-gratis-e-licencas/"
   },
   {
    "fixes": [],
@@ -9204,6 +9048,14 @@
   },
   {
    "fixes": [],
+   "key": "pt/tutorial-servidor-mcp-para-iniciantes",
+   "publish_at": "2026-12-14T14:00",
+   "score": 100,
+   "title": "Tutorial de servidor MCP para iniciantes: 1ª ferramenta",
+   "url": "/pt/guides/tutorial-servidor-mcp-para-iniciantes/"
+  },
+  {
+   "fixes": [],
    "key": "pt/usar-ia-em-redacoes-regras",
    "publish_at": "2027-03-01T12:00",
    "score": 100,
@@ -9233,6 +9085,22 @@
    "score": 100,
    "title": "Бесплатные ИИ-генераторы картинок: проверяем 6 мифов",
    "url": "/ru/guides/besplatnye-ii-generatory-kartinok/"
+  },
+  {
+   "fixes": [],
+   "key": "ru/besplatnye-ii-instrumenty-dlya-video",
+   "publish_at": "2026-12-21T05:00",
+   "score": 100,
+   "title": "Бесплатные ИИ-инструменты для видео: честный набор",
+   "url": "/ru/guides/besplatnye-ii-instrumenty-dlya-video/"
+  },
+  {
+   "fixes": [],
+   "key": "ru/besplatnye-ii-instrumenty-rabochiy-protsess",
+   "publish_at": "",
+   "score": 100,
+   "title": "Бесплатные ИИ-инструменты: чек-лист рабочего процесса",
+   "url": "/ru/guides/besplatnye-ii-instrumenty-rabochiy-protsess/"
   },
   {
    "fixes": [],
@@ -9268,11 +9136,35 @@
   },
   {
    "fixes": [],
+   "key": "ru/bezopasnoe-ispolzovanie-ii",
+   "publish_at": "",
+   "score": 100,
+   "title": "Безопасное использование ИИ: практический чек-лист",
+   "url": "/ru/guides/bezopasnoe-ispolzovanie-ii/"
+  },
+  {
+   "fixes": [],
    "key": "ru/blokirovka-ii-botov-robots-txt",
    "publish_at": "2026-12-14T05:00",
    "score": 100,
    "title": "Блокируем ИИ-боты в robots.txt, но не ИИ-поиск",
    "url": "/ru/guides/blokirovka-ii-botov-robots-txt/"
+  },
+  {
+   "fixes": [],
+   "key": "ru/chatgpt-ili-claude-dlya-programmirovaniya",
+   "publish_at": "2026-12-31T05:00",
+   "score": 100,
+   "title": "ChatGPT или Claude для программирования: сравнение",
+   "url": "/ru/guides/chatgpt-ili-claude-dlya-programmirovaniya/"
+  },
+  {
+   "fixes": [],
+   "key": "ru/chatgpt-vs-claude-vs-gemini-chto-vybrat",
+   "publish_at": "",
+   "score": 100,
+   "title": "ChatGPT, Claude или Gemini: сравнение по критериям",
+   "url": "/ru/guides/chatgpt-vs-claude-vs-gemini-chto-vybrat/"
   },
   {
    "fixes": [],
@@ -9308,14 +9200,6 @@
   },
   {
    "fixes": [],
-   "key": "ru/chto-takoe-llm-prostymi-slovami",
-   "publish_at": "2027-01-01T05:00",
-   "score": 100,
-   "title": "Что такое LLM? Большие языковые модели простыми словами",
-   "url": "/ru/guides/chto-takoe-llm-prostymi-slovami/"
-  },
-  {
-   "fixes": [],
    "key": "ru/chto-takoe-tokeny-v-ii",
    "publish_at": "",
    "score": 100,
@@ -9332,11 +9216,35 @@
   },
   {
    "fixes": [],
+   "key": "ru/claude-code-dlya-nachinayushchikh",
+   "publish_at": "",
+   "score": 100,
+   "title": "Claude Code: мини-проект на 45 минут для новичка",
+   "url": "/ru/guides/claude-code-dlya-nachinayushchikh/"
+  },
+  {
+   "fixes": [],
    "key": "ru/function-calling-na-python",
    "publish_at": "2027-01-26T05:00",
    "score": 100,
    "title": "Function calling (tool use) простыми словами и на Python",
    "url": "/ru/guides/function-calling-na-python/"
+  },
+  {
+   "fixes": [],
+   "key": "ru/galliutsinatsii-ii",
+   "publish_at": "",
+   "score": 100,
+   "title": "Галлюцинации ИИ: 7 ошибок, которые мы делаем",
+   "url": "/ru/guides/galliutsinatsii-ii/"
+  },
+  {
+   "fixes": [],
+   "key": "ru/gemini-dlya-nachinayushchikh",
+   "publish_at": "2026-12-11T05:00",
+   "score": 100,
+   "title": "Gemini для начинающих: руководство по бесплатному старту",
+   "url": "/ru/guides/gemini-dlya-nachinayushchikh/"
   },
   {
    "fixes": [],
@@ -9444,6 +9352,22 @@
   },
   {
    "fixes": [],
+   "key": "ru/ii-dlya-yutuberov",
+   "publish_at": "2027-01-08T05:00",
+   "score": 100,
+   "title": "ИИ для ютуберов: от идеи к сценарию и публикации",
+   "url": "/ru/guides/ii-dlya-yutuberov/"
+  },
+  {
+   "fixes": [],
+   "key": "ru/ii-prezentatsii-powerpoint",
+   "publish_at": "2026-12-16T05:00",
+   "score": 100,
+   "title": "ИИ для презентаций: как сделать PowerPoint за вечер",
+   "url": "/ru/guides/ii-prezentatsii-powerpoint/"
+  },
+  {
+   "fixes": [],
    "key": "ru/ii-prilozheniya-na-telefone-bezopasno",
    "publish_at": "2027-03-09T05:00",
    "score": 100,
@@ -9508,6 +9432,14 @@
   },
   {
    "fixes": [],
+   "key": "ru/kakuyu-ii-model-vybrat",
+   "publish_at": "2026-12-26T05:00",
+   "score": 100,
+   "title": "Какую ИИ-модель выбрать: путь от задачи к модели",
+   "url": "/ru/guides/kakuyu-ii-model-vybrat/"
+  },
+  {
+   "fixes": [],
    "key": "ru/kartochki-dlya-zapominaniya-s-ii",
    "publish_at": "2027-02-23T05:00",
    "score": 100,
@@ -9564,6 +9496,14 @@
   },
   {
    "fixes": [],
+   "key": "ru/n8n-dlya-nachinayushchikh",
+   "publish_at": "2026-12-06T05:00",
+   "score": 100,
+   "title": "n8n для начинающих: первый workflow шаг за шагом",
+   "url": "/ru/guides/n8n-dlya-nachinayushchikh/"
+  },
+  {
+   "fixes": [],
    "key": "ru/n8n-ili-zapier-ili-make",
    "publish_at": "2026-12-22T05:00",
    "score": 100,
@@ -9585,6 +9525,14 @@
    "score": 100,
    "title": "Как получить надёжный JSON от LLM",
    "url": "/ru/guides/nadezhnyi-json-ot-llm/"
+  },
+  {
+   "fixes": [],
+   "key": "ru/nastroyka-claude-md-v-claude-code",
+   "publish_at": "2027-01-12T05:00",
+   "score": 100,
+   "title": "Настройка CLAUDE.md в Claude Code: практическое руководство",
+   "url": "/ru/guides/nastroyka-claude-md-v-claude-code/"
   },
   {
    "fixes": [],
@@ -9673,14 +9621,6 @@
    "score": 100,
    "title": "Простой FAQ-чат-бот для магазина с передачей человеку",
    "url": "/ru/guides/prostoy-faq-chatbot/"
-  },
-  {
-   "fixes": [],
-   "key": "ru/rag-chto-eto",
-   "publish_at": "",
-   "score": 100,
-   "title": "RAG простыми словами: вопросы скептика с ответами",
-   "url": "/ru/guides/rag-chto-eto/"
   },
   {
    "fixes": [],
@@ -10487,7 +10427,7 @@
    "key": "vi/ai-lam-powerpoint-va-slide",
    "publish_at": "2027-01-07T01:00",
    "score": 100,
-   "title": "Mini-project: AI làm PowerPoint từ dàn ý trong 1 giờ",
+   "title": "Thực hành: AI làm PowerPoint từ dàn ý trong 1 giờ",
    "url": "/vi/guides/ai-lam-powerpoint-va-slide/"
   },
   {
@@ -10607,7 +10547,7 @@
    "key": "vi/cai-n8n-bang-docker",
    "publish_at": "2099-01-01T00:00",
    "score": 100,
-   "title": "Cài n8n bằng Docker: tự host mà không để hở cửa",
+   "title": "Cài n8n bằng Docker: tự lưu trữ mà không để hở cửa",
    "url": "/vi/guides/cai-n8n-bang-docker/"
   },
   {
@@ -10615,7 +10555,7 @@
    "key": "vi/cau-hinh-claude-code-voi-claude-md",
    "publish_at": "2027-01-05T01:00",
    "score": 100,
-   "title": "Mổ xẻ một tệp CLAUDE.md: sửa từng dòng",
+   "title": "Cấu hình CLAUDE.md trong Claude Code: hướng dẫn thực hành",
    "url": "/vi/guides/cau-hinh-claude-code-voi-claude-md/"
   },
   {
@@ -10623,7 +10563,7 @@
    "key": "vi/chan-bot-ai-bang-robots-txt",
    "publish_at": "2026-12-30T01:00",
    "score": 100,
-   "title": "Chặn bot AI bằng robots.txt mà vẫn hiện trên AI search",
+   "title": "Chặn bot AI bằng robots.txt mà vẫn hiện trên tìm kiếm AI",
    "url": "/vi/guides/chan-bot-ai-bang-robots-txt/"
   },
   {
@@ -10647,7 +10587,7 @@
    "key": "vi/chatgpt-hay-claude-de-lap-trinh",
    "publish_at": "2026-12-08T01:00",
    "score": 100,
-   "title": "ChatGPT hay Claude để lập trình? Cách chọn cho bạn",
+   "title": "ChatGPT hay Claude để lập trình? Hãy tự chạy phép thử",
    "url": "/vi/guides/chatgpt-hay-claude-de-lap-trinh/"
   },
   {
@@ -10703,7 +10643,7 @@
    "key": "vi/chuyen-ghi-am-thanh-van-ban-mien-phi",
    "publish_at": "2027-02-17T01:00",
    "score": 100,
-   "title": "Chuyển file ghi âm thành văn bản miễn phí",
+   "title": "Chuyển tệp ghi âm thành văn bản miễn phí",
    "url": "/vi/guides/chuyen-ghi-am-thanh-van-ban-mien-phi/"
   },
   {
@@ -10711,7 +10651,7 @@
    "key": "vi/chuyen-van-ban-thanh-giong-noi",
    "publish_at": "2027-03-05T01:00",
    "score": 100,
-   "title": "Chuyển văn bản thành giọng nói miễn phí: cách chọn và kiểm giấy phép",
+   "title": "Chuyển văn bản thành giọng nói miễn phí: cách chọn và kiểm tra giấy phép",
    "url": "/vi/guides/chuyen-van-ban-thanh-giong-noi/"
   },
   {
@@ -10871,7 +10811,7 @@
    "key": "vi/loc-tieng-on-ban-ghi-am-mien-phi",
    "publish_at": "2027-02-05T01:00",
    "score": 100,
-   "title": "Cách lọc tiếng ồn file ghi âm miễn phí",
+   "title": "Cách lọc tiếng ồn bản ghi âm miễn phí",
    "url": "/vi/guides/loc-tieng-on-ban-ghi-am-mien-phi/"
   },
   {
@@ -10881,6 +10821,14 @@
    "score": 100,
    "title": "Lỗi API 429 rate limit: thử lại với backoff",
    "url": "/vi/guides/loi-429-rate-limit-thu-lai-backoff/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/loi-va-chi-phi-claude-api",
+   "publish_at": "2027-03-23T01:00",
+   "score": 100,
+   "title": "Lỗi và chi phí Claude API: mã lỗi, bảng giá, xem mức dùng",
+   "url": "/vi/guides/loi-va-chi-phi-claude-api/"
   },
   {
    "fixes": [],
@@ -10929,6 +10877,14 @@
    "score": 100,
    "title": "Môi trường ảo Python để chạy script AI an toàn cho máy",
    "url": "/vi/guides/moi-truong-ao-python-chay-script-ai/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/n8n-gia-api-community-edition",
+   "publish_at": "2027-03-24T01:00",
+   "score": 100,
+   "title": "Giá n8n, API và bản Community: đếm lượt chạy trước khi trả tiền",
+   "url": "/vi/guides/n8n-gia-api-community-edition/"
   },
   {
    "fixes": [],
@@ -11004,6 +10960,14 @@
   },
   {
    "fixes": [],
+   "key": "vi/prompt-rag-hay-fine-tuning",
+   "publish_at": "",
+   "score": 100,
+   "title": "Prompt, RAG hay fine-tuning: cây quyết định",
+   "url": "/vi/guides/prompt-rag-hay-fine-tuning/"
+  },
+  {
+   "fixes": [],
    "key": "vi/quay-man-hinh-co-tieng-mien-phi",
    "publish_at": "2027-02-18T01:00",
    "score": 100,
@@ -11044,11 +11008,27 @@
   },
   {
    "fixes": [],
+   "key": "vi/so-sanh-claude-code-codex-copilot",
+   "publish_at": "2027-03-19T01:00",
+   "score": 100,
+   "title": "So sánh Claude Code, Codex và GitHub Copilot theo tài liệu gốc",
+   "url": "/vi/guides/so-sanh-claude-code-codex-copilot/"
+  },
+  {
+   "fixes": [],
    "key": "vi/system-prompt-la-gi",
    "publish_at": "",
    "score": 100,
    "title": "System prompt: mổ xẻ một bản nháp rồi viết lại",
    "url": "/vi/guides/system-prompt-la-gi/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/system-prompt-va-user-prompt-api",
+   "publish_at": "2027-03-17T01:00",
+   "score": 100,
+   "title": "System prompt và user prompt: cùng một đoạn chat trong ba API",
+   "url": "/vi/guides/system-prompt-va-user-prompt-api/"
   },
   {
    "fixes": [],
@@ -11071,8 +11051,24 @@
    "key": "vi/temperature-va-top-p-la-gi",
    "publish_at": "",
    "score": 100,
-   "title": "Temperature, top-p, max tokens: tự thử để hiểu",
+   "title": "Temperature, top-p và max tokens giải thích dễ hiểu",
    "url": "/vi/guides/temperature-va-top-p-la-gi/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/thay-doi-cong-cu-ai-thang-12-2026",
+   "publish_at": "2099-01-01T00:00",
+   "score": 100,
+   "title": "Công cụ AI thay đổi gì trong tháng 12/2026: nhật ký có ngày cụ thể",
+   "url": "/vi/guides/thay-doi-cong-cu-ai-thang-12-2026/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/thoi-quen-tot-khi-dung-claude-code",
+   "publish_at": "2027-03-18T01:00",
+   "score": 100,
+   "title": "Thói quen tốt khi dùng Claude Code: bỏ gì, giữ gì",
+   "url": "/vi/guides/thoi-quen-tot-khi-dung-claude-code/"
   },
   {
    "fixes": [],
@@ -11092,11 +11088,27 @@
   },
   {
    "fixes": [],
+   "key": "vi/token-moi-giay-cua-llm",
+   "publish_at": "2027-03-22T01:00",
+   "score": 100,
+   "title": "Tốc độ token mỗi giây của LLM: đo TTFT và tốc độ sinh chữ",
+   "url": "/vi/guides/token-moi-giay-cua-llm/"
+  },
+  {
+   "fixes": [],
    "key": "vi/tu-dong-hoa-email-voi-n8n-va-ai",
    "publish_at": "2027-01-08T01:00",
    "score": 100,
-   "title": "Email n8n và AI lỗi: tra theo triệu chứng và cách sửa",
+   "title": "Tự động hóa email với n8n và AI: thiết lập an toàn",
    "url": "/vi/guides/tu-dong-hoa-email-voi-n8n-va-ai/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/vibe-coding-la-gi-cham-diem-code-ai",
+   "publish_at": "2027-03-16T01:00",
+   "score": 100,
+   "title": "Vibe coding là gì? Chấm điểm code AI trước khi chạy",
+   "url": "/vi/guides/vibe-coding-la-gi-cham-diem-code-ai/"
   },
   {
    "fixes": [],
@@ -11123,27 +11135,9 @@
    "url": "/vi/guides/webhook-la-gi-xac-minh-chu-ky/"
   }
  ],
- "generated_at": "2026-12-06T14:44:05Z",
+ "generated_at": "2026-12-07T17:37:38Z",
  "keywords": {
   "en": [
-   {
-    "action": "new_article",
-    "closest": "en/what-are-tokens",
-    "coverage": 0.25,
-    "hits": 2,
-    "query": "llm tokens per second",
-    "seed": "llm tokens",
-    "weight": 15
-   },
-   {
-    "action": "new_article",
-    "closest": "en/self-host-n8n-docker",
-    "coverage": 0.5,
-    "hits": 2,
-    "query": "n8n node",
-    "seed": "n8n",
-    "weight": 13
-   },
    {
     "action": "new_article",
     "closest": "en/context-window-explained",
@@ -11155,21 +11149,21 @@
    },
    {
     "action": "new_article",
+    "closest": "en/self-host-n8n-docker",
+    "coverage": 0.5,
+    "hits": 2,
+    "query": "n8n node",
+    "seed": "n8n",
+    "weight": 12
+   },
+   {
+    "action": "new_article",
     "closest": "en/run-ai-model-offline-ollama",
     "coverage": 0.5,
     "hits": 1,
     "query": "llm api cost comparison",
     "seed": "llm api cost",
     "weight": 10
-   },
-   {
-    "action": "new_article",
-    "closest": "en/mcp-server-tutorial",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "mcp server github copilot",
-    "seed": "mcp server",
-    "weight": 9
    },
    {
     "action": "new_article",
@@ -11194,7 +11188,16 @@
     "closest": "en/mcp-server-tutorial",
     "coverage": 0.5,
     "hits": 1,
-    "query": "mcp server in vscode",
+    "query": "mcp server github copilot",
+    "seed": "mcp server",
+    "weight": 8
+   },
+   {
+    "action": "new_article",
+    "closest": "en/mcp-server-tutorial",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "mcp server vs skills",
     "seed": "mcp server",
     "weight": 8
    },
@@ -11209,11 +11212,20 @@
    },
    {
     "action": "new_article",
-    "closest": "en/transcribe-audio-to-text-free",
+    "closest": "en/chatgpt-vs-claude-coding",
     "coverage": 0.5,
     "hits": 1,
-    "query": "claude code for free",
-    "seed": "claude code",
+    "query": "ai agents full course",
+    "seed": "ai agent",
+    "weight": 7
+   },
+   {
+    "action": "new_article",
+    "closest": "en/chatgpt-vs-claude-vs-gemini",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "chatgpt vs google chess",
+    "seed": "chatgpt vs",
     "weight": 7
    },
    {
@@ -11236,20 +11248,11 @@
    },
    {
     "action": "new_article",
-    "closest": "en/what-are-tokens",
-    "coverage": 0.2,
-    "hits": 1,
-    "query": "llm tokens per second comparison",
-    "seed": "llm tokens",
-    "weight": 7
-   },
-   {
-    "action": "new_article",
-    "closest": "en/self-host-n8n-docker",
+    "closest": "en/mcp-server-tutorial",
     "coverage": 0.5,
     "hits": 1,
-    "query": "n8n login",
-    "seed": "n8n",
+    "query": "mcp server in vscode",
+    "seed": "mcp server",
     "weight": 7
    },
    {
@@ -11263,24 +11266,6 @@
    },
    {
     "action": "new_article",
-    "closest": "en/what-are-tokens",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "llm tokens and embeddings",
-    "seed": "llm tokens",
-    "weight": 6
-   },
-   {
-    "action": "new_article",
-    "closest": "en/what-are-tokens",
-    "coverage": 0.2,
-    "hits": 1,
-    "query": "llm tokens per second simulator",
-    "seed": "llm tokens",
-    "weight": 6
-   },
-   {
-    "action": "new_article",
     "closest": "en/run-ai-model-offline-ollama",
     "coverage": 0.5,
     "hits": 1,
@@ -11290,30 +11275,21 @@
    },
    {
     "action": "new_article",
-    "closest": "en/chatgpt-vs-claude-coding",
-    "coverage": 0.5,
+    "closest": "en/self-host-n8n-docker",
+    "coverage": 0.33,
     "hits": 1,
-    "query": "ai agents full course",
-    "seed": "ai agent",
-    "weight": 5
+    "query": "n8n full course",
+    "seed": "n8n",
+    "weight": 6
    },
    {
     "action": "new_article",
-    "closest": "en/git-basics-for-ai-coding",
-    "coverage": 0.5,
-    "hits": 2,
-    "query": "claude code vs codex",
-    "seed": "claude code",
-    "weight": 5
-   },
-   {
-    "action": "new_article",
-    "closest": "en/context-window-explained",
+    "closest": "en/self-host-n8n-docker",
     "coverage": 0.5,
     "hits": 1,
-    "query": "context window claude code",
-    "seed": "context window",
-    "weight": 5
+    "query": "n8n login",
+    "seed": "n8n",
+    "weight": 6
    },
    {
     "action": "new_article",
@@ -11326,11 +11302,11 @@
    },
    {
     "action": "new_article",
-    "closest": "en/what-are-tokens",
-    "coverage": 0.33,
+    "closest": "en/free-ai-video-tools",
+    "coverage": 0.57,
     "hits": 1,
-    "query": "free llm tokens",
-    "seed": "llm tokens",
+    "query": "free ai tools for faceless youtube channel",
+    "seed": "free ai tools",
     "weight": 5
    },
    {
@@ -11353,20 +11329,11 @@
    },
    {
     "action": "new_article",
-    "closest": "en/mcp-server-tutorial",
+    "closest": "en/claude-code-vs-codex-vs-copilot",
     "coverage": 0.5,
     "hits": 1,
-    "query": "mcp server in telugu",
-    "seed": "mcp server",
-    "weight": 5
-   },
-   {
-    "action": "new_article",
-    "closest": "en/free-ai-video-tools",
-    "coverage": 0.57,
-    "hits": 1,
-    "query": "free ai tools for faceless youtube channel",
-    "seed": "free ai tools",
+    "query": "claude code full course",
+    "seed": "claude code",
     "weight": 4
    },
    {
@@ -11380,21 +11347,66 @@
    },
    {
     "action": "new_article",
-    "closest": "en/what-are-tokens",
-    "coverage": 0.33,
+    "closest": "en/mcp-server-tutorial",
+    "coverage": 0.5,
     "hits": 1,
-    "query": "llm fundamentals tokens",
-    "seed": "llm tokens",
+    "query": "mcp server in telugu",
+    "seed": "mcp server",
     "weight": 4
    },
    {
     "action": "new_article",
-    "closest": "en/what-are-tokens",
-    "coverage": 0.33,
+    "closest": "en/self-host-n8n-docker",
+    "coverage": 0.5,
     "hits": 1,
-    "query": "llm tokens counter",
-    "seed": "llm tokens",
+    "query": "n8n careers",
+    "seed": "n8n",
     "weight": 4
+   },
+   {
+    "action": "new_article",
+    "closest": "en/llm-structured-json-output",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "context window in llm",
+    "seed": "context window",
+    "weight": 3
+   },
+   {
+    "action": "new_article",
+    "closest": "en/run-ai-model-offline-ollama",
+    "coverage": 0.4,
+    "hits": 1,
+    "query": "llm api cost per month",
+    "seed": "llm api cost",
+    "weight": 3
+   },
+   {
+    "action": "new_article",
+    "closest": "en/context-window-explained",
+    "coverage": 0.4,
+    "hits": 1,
+    "query": "context window full chatgpt meaning",
+    "seed": "context window",
+    "weight": 2
+   },
+   {
+    "action": "new_article",
+    "closest": "en/run-ai-model-offline-ollama",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "llm api cost table",
+    "seed": "llm api cost",
+    "weight": 2
+   },
+   {
+    "action": "new_article",
+    "closest": "en/claude-code-vs-codex-vs-copilot",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "claude code free unlimited",
+    "seed": "claude code",
+    "weight": 1
    }
   ],
   "vi": [
@@ -11463,29 +11475,11 @@
    },
    {
     "action": "new_article",
-    "closest": "vi/cong-cu-ai-mien-phi-tot-nhat",
+    "closest": "vi/thay-doi-cong-cu-ai-thang-12-2026",
     "coverage": 0.5,
     "hits": 1,
     "query": "ai agent tốt nhất hiện nay",
     "seed": "ai agent",
-    "weight": 7
-   },
-   {
-    "action": "new_article",
-    "closest": "vi/tu-dong-hoa-email-voi-n8n-va-ai",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "n8n claude",
-    "seed": "n8n",
-    "weight": 7
-   },
-   {
-    "action": "new_article",
-    "closest": "vi/tu-dong-hoa-email-voi-n8n-va-ai",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "n8n github",
-    "seed": "n8n",
     "weight": 7
    },
    {
@@ -11508,7 +11502,7 @@
    },
    {
     "action": "new_article",
-    "closest": "vi/token-la-gi",
+    "closest": "vi/token-moi-giay-cua-llm",
     "coverage": 0.5,
     "hits": 1,
     "query": "token aia",
@@ -11526,7 +11520,7 @@
    },
    {
     "action": "new_article",
-    "closest": "vi/moi-truong-ao-python-chay-script-ai",
+    "closest": "vi/token-moi-giay-cua-llm",
     "coverage": 0.5,
     "hits": 1,
     "query": "chatgpt cho giáo viên",
@@ -11544,7 +11538,7 @@
    },
    {
     "action": "new_article",
-    "closest": "vi/token-la-gi",
+    "closest": "vi/token-moi-giay-cua-llm",
     "coverage": 0.33,
     "hits": 1,
     "query": "token airdrop 2026",
@@ -11625,12 +11619,21 @@
    },
    {
     "action": "new_article",
-    "closest": "vi/token-la-gi",
+    "closest": "vi/token-moi-giay-cua-llm",
     "coverage": 0.5,
     "hits": 1,
     "query": "token airdrop",
     "seed": "token ai",
     "weight": 5
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/viet-regex-bang-ai",
+    "coverage": 0.33,
+    "hits": 1,
+    "query": "ai agents project",
+    "seed": "ai agent",
+    "weight": 4
    },
    {
     "action": "new_article",
@@ -11667,108 +11670,117 @@
     "query": "n8n download",
     "seed": "n8n",
     "weight": 4
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/thay-doi-cong-cu-ai-thang-12-2026",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "prompt chatgpt chỉnh ảnh",
+    "seed": "prompt chatgpt",
+    "weight": 4
    }
   ]
  },
  "kind": "growth",
- "last_ok_at": "2026-12-06T14:44:05Z",
+ "last_ok_at": "2026-12-07T17:37:38Z",
  "pass_mark": 85,
  "schema": 1,
  "status": "ok",
  "summary": {
-  "articles": 1292,
-  "avg_score": 99.0,
+  "articles": 1308,
+  "avg_score": 99.1,
   "below_pass": 0,
   "by_lang": {
    "ar": {
     "articles": 85,
     "avg_score": 97.0,
     "below_pass": 0,
-    "scheduled": 73
+    "scheduled": 72
    },
    "de": {
     "articles": 85,
-    "avg_score": 99.1,
+    "avg_score": 99.4,
     "below_pass": 0,
-    "scheduled": 72
+    "scheduled": 71
    },
    "en": {
-    "articles": 93,
+    "articles": 101,
     "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 74
+    "scheduled": 81
    },
    "es": {
     "articles": 85,
-    "avg_score": 99.6,
+    "avg_score": 99.4,
     "below_pass": 0,
-    "scheduled": 72
+    "scheduled": 71
    },
    "fr": {
     "articles": 85,
-    "avg_score": 99.8,
+    "avg_score": 99.5,
     "below_pass": 0,
-    "scheduled": 72
+    "scheduled": 71
    },
    "hi": {
     "articles": 85,
     "avg_score": 97.0,
     "below_pass": 0,
-    "scheduled": 72
+    "scheduled": 71
    },
    "id": {
     "articles": 85,
     "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 72
+    "scheduled": 71
    },
    "it": {
     "articles": 85,
     "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 72
+    "scheduled": 71
    },
    "ja": {
     "articles": 85,
-    "avg_score": 99.1,
+    "avg_score": 99.8,
     "below_pass": 0,
     "scheduled": 72
    },
    "ko": {
     "articles": 85,
-    "avg_score": 99.8,
+    "avg_score": 99.9,
     "below_pass": 0,
-    "scheduled": 72
+    "scheduled": 71
    },
    "pt": {
     "articles": 85,
-    "avg_score": 99.0,
+    "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 72
+    "scheduled": 71
    },
    "ru": {
     "articles": 85,
-    "avg_score": 99.5,
+    "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 72
+    "scheduled": 71
    },
    "th": {
     "articles": 85,
     "avg_score": 95.7,
     "below_pass": 0,
-    "scheduled": 73
+    "scheduled": 72
    },
    "tr": {
     "articles": 85,
     "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 72
+    "scheduled": 71
    },
    "vi": {
-    "articles": 94,
-    "avg_score": 99.7,
+    "articles": 102,
+    "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 74
+    "scheduled": 81
    }
   }
  },
