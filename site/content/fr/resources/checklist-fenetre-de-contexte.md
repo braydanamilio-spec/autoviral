@@ -12,7 +12,7 @@ image: /img/resources/context-window-checklist.svg
 image_alt: Tableau reliant cinq symptômes d'une longue conversation avec une IA, comme une règle ignorée ou une réponse coupée, à leur cause probable et à la solution.
 ---
 
-Ta conversation était excellente pendant dix minutes. Puis l'IA a cessé de suivre ton format, s'est répétée ou a ignoré la dernière page de ton document. L'hypothèse habituelle : « la fenêtre est pleine ». Souvent, ce n'est pas le cas. Une conversation de 20 tours représente environ 9 000 tokens (nous montrons le calcul plus bas), bien en dessous des limites de la plupart des modèles actuels. La cause est généralement l'encombrement, la position ou la dérive, et chacune demande une solution différente.
+Ta conversation était excellente pendant dix minutes. Puis l'IA a cessé de suivre ton format, s'est répétée ou a ignoré la dernière page de ton document. L'hypothèse habituelle : « la fenêtre est pleine ». Souvent, ce n'est pas le cas. Une conversation de 20 tours avec un document de 6 000 mots collé représente environ 17 000 tokens (nous montrons le calcul plus bas), bien en dessous des limites de la plupart des modèles actuels. La cause est généralement l'encombrement, la position ou la dérive, et chacune demande une solution différente.
 
 ![Symptômes d'une longue conversation, leurs causes et leurs solutions|Cinq symptômes reliés à leur cause et à leur solution](/img/resources/context-window-checklist.svg)
 

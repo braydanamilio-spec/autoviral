@@ -12,7 +12,7 @@ image: /img/resources/context-window-checklist.svg
 image_alt: Table mapping five symptoms of a long AI chat, such as ignored rule or cut-off reply, to their likely cause and the fix.
 ---
 
-Your chat was great for ten minutes. Then the AI stopped following your format, repeated itself, or ignored the last page of your document. The usual guess is "the window is full". Often it is not. A 20-turn chat is about 9,000 tokens (we show the arithmetic below), far below the limits of most current models. The cause is usually clutter, position or drift, and each has a different fix.
+Your chat was great for ten minutes. Then the AI stopped following your format, repeated itself, or ignored the last page of your document. The usual guess is "the window is full". Often it is not. A 20-turn chat with one 6,000-word document pasted in is about 17,000 tokens (we show the arithmetic below), far below the limits of most current models. The cause is usually clutter, position or drift, and each has a different fix.
 
 ![Symptoms of a long chat, their causes and fixes|Five symptoms mapped to cause and fix](/img/resources/context-window-checklist.svg)
 

@@ -12,7 +12,7 @@ image: /img/resources/context-window-checklist.svg
 image_alt: "Tabelle, die fünf Symptome eines langen KI-Chats, etwa eine ignorierte Regel oder eine abgebrochene Antwort, ihrer wahrscheinlichen Ursache und der Lösung zuordnet."
 ---
 
-Dein Chat lief zehn Minuten lang großartig. Dann hat die KI aufgehört, dein Format einzuhalten, sich wiederholt oder die letzte Seite deines Dokuments ignoriert. Die übliche Vermutung lautet: „Das Fenster ist voll.“ Oft stimmt das nicht. Ein Chat mit 20 Runden hat etwa 9.000 Tokens (die Rechnung zeigen wir unten) und liegt weit unter den Limits der meisten aktuellen Modelle. Die Ursache ist meist Unordnung, Position oder Abdriften, und jede braucht eine andere Lösung.
+Dein Chat lief zehn Minuten lang großartig. Dann hat die KI aufgehört, dein Format einzuhalten, sich wiederholt oder die letzte Seite deines Dokuments ignoriert. Die übliche Vermutung lautet: „Das Fenster ist voll.“ Oft stimmt das nicht. Ein Chat mit 20 Runden und einem eingefügten Dokument von 6.000 Wörtern hat etwa 17.000 Tokens (die Rechnung zeigen wir unten) und liegt weit unter den Limits der meisten aktuellen Modelle. Die Ursache ist meist Unordnung, Position oder Abdriften, und jede braucht eine andere Lösung.
 
 ![Symptome eines langen Chats, ihre Ursachen und Lösungen|Fünf Symptome mit Ursache und Lösung](/img/resources/context-window-checklist.svg)
 

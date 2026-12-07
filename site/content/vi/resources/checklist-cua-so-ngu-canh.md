@@ -12,7 +12,7 @@ image: /img/resources/checklist-cua-so-ngu-canh.svg
 image_alt: Bảng nối năm triệu chứng của cuộc chat AI dài, như bỏ qua quy tắc hoặc câu trả lời bị cắt, với nguyên nhân có thể và cách sửa.
 ---
 
-Mười phút đầu, cuộc chat diễn ra rất suôn sẻ. Rồi AI bắt đầu bỏ định dạng bạn yêu cầu, nói lặp, hoặc lờ đi trang cuối của tài liệu. Phản xạ thường gặp là đoán "cửa sổ đầy rồi". Nhiều khi không phải vậy. Một cuộc chat 20 lượt chỉ khoảng 9.000 token (phép tính ở bên dưới), thấp hơn nhiều so với giới hạn của phần lớn mô hình hiện nay. Nguyên nhân thường là ngữ cảnh quá rối, thông tin nằm sai vị trí hoặc cuộc chat trôi dần sang chủ đề khác, và mỗi nguyên nhân có cách sửa riêng.
+Mười phút đầu, cuộc chat diễn ra rất suôn sẻ. Rồi AI bắt đầu bỏ định dạng bạn yêu cầu, nói lặp, hoặc lờ đi trang cuối của tài liệu. Phản xạ thường gặp là đoán "cửa sổ đầy rồi". Nhiều khi không phải vậy. Một cuộc chat 20 lượt kèm một tài liệu 6.000 từ dán vào chỉ khoảng 17.000 token (phép tính ở bên dưới), thấp hơn nhiều so với giới hạn của phần lớn mô hình hiện nay. Nguyên nhân thường là ngữ cảnh quá rối, thông tin nằm sai vị trí hoặc cuộc chat trôi dần sang chủ đề khác, và mỗi nguyên nhân có cách sửa riêng.
 
 ![Triệu chứng của chat dài, nguyên nhân và cách sửa|Năm triệu chứng nối với nguyên nhân và cách sửa](/img/resources/checklist-cua-so-ngu-canh.svg)
 
