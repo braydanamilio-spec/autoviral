@@ -47,7 +47,7 @@ Nếu chỉ có mười phút, hãy chạy script ở phần sau trên repo củ
 
 ### 2026-12-04 · Claude Code v2.1.337: cài plugin từ git, chạy skill ở chế độ nền
 
-- **Đổi gì:** Lệnh `/plugin install <git address>` nhận địa chỉ `git@`, `https://` hoặc `owner/repo` ngay trong terminal. Skill đang chạy có thêm nút "Run in background" trong phiên Desktop, cloud và Remote Control. Lỗi `/loop` chạy hai lần sau khi fork phiên đã được sửa.
+- **Đổi gì:** Lệnh `/plugin install <git address>` nhận địa chỉ `git@`, HTTPS hoặc `owner/repo` ngay trong terminal. Skill đang chạy có thêm nút "Run in background" trong phiên Desktop, cloud và Remote Control. Lỗi `/loop` chạy hai lần sau khi fork phiên đã được sửa.
 - **Ai bị ảnh hưởng:** Nhóm chia sẻ plugin Claude Code qua repo riêng; ai đang dùng `/loop`.
 - **Tuần này làm gì:** Cập nhật, rồi chỉ cài plugin từ repo bạn kiểm soát. Cài từ địa chỉ git nghĩa là chạy code của repo đó, hãy coi nó như một gói phụ thuộc. Mới làm quen công cụ? Bắt đầu từ [Claude Code cho người mới](@guide:claude-code).
 - **Nguồn:** [Claude Code releases](https://github.com/anthropics/claude-code/releases)

@@ -47,7 +47,7 @@ If you only have ten minutes, run the script in the next-but-one section against
 
 ### 2026-12-04 · Claude Code v2.1.337: plugins from git, skills in the background
 
-- **What changed:** `/plugin install <git address>` accepts `git@`, `https://` or `owner/repo` addresses in the terminal. Running skills gain "Run in background" in Desktop, cloud and Remote Control sessions. A bug where `/loop` tasks ran twice after forking a session was fixed.
+- **What changed:** `/plugin install <git address>` accepts `git@`, HTTPS or `owner/repo` addresses in the terminal. Running skills gain "Run in background" in Desktop, cloud and Remote Control sessions. A bug where `/loop` tasks ran twice after forking a session was fixed.
 - **Who it affects:** Teams that share Claude Code plugins through private repos; anyone who uses `/loop`.
 - **Do this week:** Update, then pin plugin installs to repos you control. Installing from a git address runs code from that repo, so treat it like any dependency. New to the tool? Start with [Claude Code basics](@guide:claude-code).
 - **Source:** [Claude Code releases](https://github.com/anthropics/claude-code/releases)
