@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T14:47:36Z",
+ "updated": "2026-12-07T14:53:13Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2519,7 +2519,7 @@
    "stage": "draft_silent",
    "script_sha": "583c88bc20d4c29e",
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 47842864998,
     "since": "2026-12-07T14:31:20Z",
@@ -2531,13 +2531,20 @@
      "visual": "2d88cc95e8ea283a"
     },
     "script_sha": "583c88bc20d4c29e",
-    "reason": "",
+    "reason": "POST 52.0: [layout] text near/over safe-area or zone gaps at t=[0.9, 2.6, 4.3, 11.1, 12.8, 14.5, 53.8, 57.2] s (['content/subtitle gap', 'hud/content gap']); [visual] 9/40 scenes are mostly empty cards (t=[4.8, 11.6, 13.3, 15.0, 20.1, 23.6, 25.3, 27.0, 33.8] s): fill the card (bigger type, add a diagram/number/example) or merge scenes; [visual] lopsided scenes (content crammed in one half) at t=[4.8, 9.9, 16",
     "alert": false,
     "voiced": [
      "2026-12-07T14:31:20Z"
-    ]
+    ],
+    "fail_kind": "visual",
+    "tries": 0,
+    "scores": {
+     "post": 52.0
+    },
+    "fails": 1,
+    "updated": "2026-12-07T14:53:13Z"
    },
-   "updated": "2026-12-07T14:31:20Z"
+   "updated": "2026-12-07T14:53:13Z"
   }
  ]
 }
