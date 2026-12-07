@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T14:25:20Z",
+ "updated": "2026-12-07T14:25:31Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2454,6 +2454,35 @@
     ]
    },
    "updated": "2026-12-07T14:25:20Z"
+  },
+  {
+   "id": "caching.de.v3",
+   "slug": "caching",
+   "lang": "de.v3",
+   "kind": "short",
+   "title": "Weniger für KI zahlen: So wirkt Prompt Caching",
+   "stage": "draft_silent",
+   "script_sha": "6a8ee4bb76637c6d",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 47841694851,
+    "since": "2026-12-07T14:25:31Z",
+    "sig": "2003deb3a636aa18",
+    "sig_parts": {
+     "script": "6a8ee4bb76637c6d",
+     "render": "3894b669985ebfcc",
+     "qc": "40aa2453bc81a186",
+     "visual": "2d88cc95e8ea283a"
+    },
+    "script_sha": "6a8ee4bb76637c6d",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-07T14:25:31Z"
+    ]
+   },
+   "updated": "2026-12-07T14:25:31Z"
   }
  ]
 }
