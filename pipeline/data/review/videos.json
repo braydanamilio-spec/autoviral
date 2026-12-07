@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T05:22:54Z",
+ "updated": "2026-12-07T05:23:19Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1887,6 +1887,33 @@
      "updated": "2026-12-07T05:22:54Z"
     }
    }
+  },
+  {
+   "id": "caching.hi",
+   "slug": "caching",
+   "lang": "hi",
+   "kind": "long",
+   "title": "प्रॉम्प्ट कैशिंग: वही प्रॉम्प्ट, कम दाम (Anthropic, OpenAI, Gemini)",
+   "stage": "draft_silent",
+   "script_sha": "e869d10d5b4539bd",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 47755892059,
+    "since": "2026-12-07T05:23:19Z",
+    "sig": "5e9f5d58e6e1b590",
+    "sig_parts": {
+     "script": "e869d10d5b4539bd",
+     "render": "3894b669985ebfcc",
+     "qc": "40aa2453bc81a186",
+     "visual": "2d88cc95e8ea283a"
+    },
+    "script_sha": "e869d10d5b4539bd",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-07T05:23:19Z"
   }
  ]
 }
