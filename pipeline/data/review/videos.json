@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08T05:22:37Z",
+ "updated": "2026-12-08T05:22:49Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2720,6 +2720,33 @@
      "updated": "2026-12-07T21:12:45Z"
     }
    }
+  },
+  {
+   "id": "rag.fr",
+   "slug": "rag",
+   "lang": "fr",
+   "kind": "long",
+   "title": "RAG à partir de zéro : faire lire 2000 pages de vos documents à l'IA (avec calculs)",
+   "stage": "draft_silent",
+   "script_sha": "a2b07da68190fb25",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 47993782305,
+    "since": "2026-12-08T05:22:49Z",
+    "sig": "17bfe799092a5cb9",
+    "sig_parts": {
+     "script": "a2b07da68190fb25",
+     "render": "376a4a2f21ee051a",
+     "qc": "b781be335f43f4e4",
+     "visual": "2d88cc95e8ea283a"
+    },
+    "script_sha": "a2b07da68190fb25",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-08T05:22:49Z"
   }
  ]
 }
