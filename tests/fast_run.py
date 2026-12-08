@@ -63,7 +63,7 @@ def main():
     o = p.parse_args()
     checks = load()
     if o.plan:
-        print(json.dumps({"include": [{"name": c["name"]} for c in checks]})); return 0
+        print(json.dumps({"include": [{"name": c["name"], "apt": " ".join(d["apt"] for d in c.get("deps", []) if d.get("apt"))} for c in checks]})); return 0   # apt: installed by ci-fast.yml from the .deb cache before the check
     if o.only:
         todo = [c for c in checks if c["name"] == o.only]
         if not todo: print("FAIL: no check named", o.only); return 1

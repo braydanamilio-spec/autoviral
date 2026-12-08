@@ -43,6 +43,11 @@ jobs:
           path: ~/.cache/pip
           key: pip-fast-${{ matrix.name }}-${{ hashFiles('tests/fast_map.json') }}
           restore-keys: pip-fast-${{ matrix.name }}-   # a fast_map.json edit starts from the last cache instead of a cold pip download (ci-fast #121: 192 s legs)
+      # apt deps (ffmpeg, zsh) from the per-runner-image .deb cache with a capped download and mirror fallback; fast_run --ci then finds
+      # the binary and skips its own raw apt-get, which crawled on slow mirrors (ci-fast #123: qc-gates 392 s, shell 172 s)
+      - if: matrix.apt != ''
+        uses: ./.github/actions/apt
+        with: { pkgs: "${{ matrix.apt }}" }
       - name: ${{ matrix.name }}
         run: python3 tests/fast_run.py --only "${{ matrix.name }}" --ci
   ci-fast-ok:
