@@ -1,48 +1,106 @@
 {
  "stories": [
   {
-   "age_hours": 161.1,
+   "age_hours": 0.0,
    "breaking": false,
    "components": {
-    "corroboration": 1.0,
-    "fit": 0.67,
-    "freshness": 0.0,
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 1.0,
     "hn": 0.0,
-    "trust": 0.6
+    "trust": 0.8
    },
-   "first_published": "2026-12-01T17:34:13Z",
+   "first_published": "2026-12-08T22:17:31Z",
    "fit_hits": [
-    "launch",
-    "agent"
+    "agent",
+    "gemini",
+    "how to"
    ],
    "hn_points": 0,
-   "id": "s-14fb5e3e45",
+   "id": "s-244ab0f21d",
    "items": [
-    "71f2627a5a8a",
-    "c51272976c3f",
-    "18766a841c1a",
-    "9151e27f48a6"
+    "d4d67044b113"
    ],
-   "n_sources": 4,
+   "n_sources": 1,
    "orgs": [
-    "heise",
-    "producthunt",
-    "techcrunch",
-    "theverge"
+    "google"
    ],
    "priority": "normal",
-   "score": 47,
+   "score": 54,
    "sources": [
-    "heise-ki",
-    "producthunt-ai",
-    "techcrunch-ai",
-    "verge-ai"
+    "google-dev"
    ],
-   "title": "Muse Charm launches this week, and it’s going on sale today",
-   "url": "https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date"
+   "title": "Securing machine-to-machine access to Gemini Enterprise agents",
+   "url": "https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents/"
   },
   {
-   "age_hours": 112.7,
+   "age_hours": 29.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.2,
+    "fit": 0.67,
+    "freshness": 0.25,
+    "hn": 0.77,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-07T16:54:29Z",
+   "fit_hits": [
+    "agent",
+    "copilot"
+   ],
+   "hn_points": 100,
+   "id": "s-2f9ccdae5d",
+   "items": [
+    "e7be4e925d7f",
+    "4ac59c31a8ed"
+   ],
+   "n_sources": 2,
+   "orgs": [
+    "github",
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 49,
+   "sources": [
+    "github-ai-blog",
+    "hn-top"
+   ],
+   "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+   "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+  },
+  {
+   "age_hours": 7.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.67,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-08T14:48:53Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 525,
+   "id": "s-9381283c90",
+   "items": [
+    "914f6bd5b958"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 49,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
+   "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end"
+  },
+  {
+   "age_hours": 124.3,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -78,140 +136,6 @@
    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
   },
   {
-   "age_hours": 160.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.4,
-    "fit": 0.5,
-    "freshness": 0.0,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-01T17:45:00Z",
-   "fit_hits": [
-    "release"
-   ],
-   "hn_points": 1075,
-   "id": "s-2fab1b5d17",
-   "items": [
-    "33d4c261e367",
-    "6b14bf6710e8",
-    "63681d5d94a8"
-   ],
-   "n_sources": 3,
-   "orgs": [
-    "hackernews",
-    "producthunt",
-    "techcrunch"
-   ],
-   "priority": "normal",
-   "score": 44,
-   "sources": [
-    "hn-top",
-    "producthunt-ai",
-    "techcrunch-ai"
-   ],
-   "title": "Amazon releases its first open-weight model, Ergo, to protect enterprise ‘exhaust’",
-   "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/"
-  },
-  {
-   "age_hours": 9.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.75
-   },
-   "first_published": "2026-12-08T01:25:09Z",
-   "fit_hits": [
-    "release",
-    "api",
-    "update"
-   ],
-   "hn_points": 0,
-   "id": "s-fb4ca2ff35",
-   "items": [
-    "4df951c568b4"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 44,
-   "sources": [
-    "gemini-cli"
-   ],
-   "title": "Release v0.73.0-nightly.20261208.g1de1add13",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261208.g1de1add13"
-  },
-  {
-   "age_hours": 12.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.5,
-    "hn": 0.0,
-    "trust": 0.75
-   },
-   "first_published": "2026-12-07T21:46:56Z",
-   "fit_hits": [
-    "release",
-    "new model",
-    "claude"
-   ],
-   "hn_points": 0,
-   "id": "s-ebacc5aff5",
-   "items": [
-    "9811a18f3771"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "simonwillison"
-   ],
-   "priority": "normal",
-   "score": 43,
-   "sources": [
-    "simonw"
-   ],
-   "title": "A web app for running live transcription through Cohere Transcribe 2",
-   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/"
-  },
-  {
-   "age_hours": 11.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.58,
-    "hn": 0.62,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-07T23:38:36Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 40,
-   "id": "s-73ed329b3f",
-   "items": [
-    "669f6e9310de"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 41,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code",
-   "url": "https://getfrostbyte.dev/?via=hn"
-  },
-  {
    "age_hours": 0.2,
    "breaking": false,
    "components": {
@@ -219,64 +143,632 @@
     "fit": 0.33,
     "freshness": 1.0,
     "hn": 0.0,
-    "trust": 0.5
+    "trust": 0.85
    },
-   "first_published": "2026-12-08T10:29:57Z",
+   "first_published": "2026-12-08T22:05:51Z",
    "fit_hits": [
-    "open source"
+    "claude"
    ],
    "hn_points": 0,
-   "id": "s-3e22c62b32",
+   "id": "s-3b83c62d31",
    "items": [
-    "70375ce9b5de"
+    "365a146a44ea"
    ],
    "n_sources": 1,
    "orgs": [
-    "numerama"
+    "anthropic"
    ],
    "priority": "normal",
-   "score": 40,
+   "score": 47,
    "sources": [
-    "numerama"
+    "claude-code"
    ],
-   "title": "C’est quoi PANAME, ce nouvel outil français qui attaque les IA pour tester leur mémoire ?",
-   "url": "https://www.numerama.com/tech/2395357-cest-quoi-paname-ce-nouvel-outil-francais-qui-attaque-les-ia-pour-tester-leur-memoire.html"
+   "title": "v2.1.340",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340"
   },
   {
-   "age_hours": 5.7,
+   "age_hours": 0.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.92,
-    "freshness": 0.75,
+    "fit": 0.33,
+    "freshness": 1.0,
     "hn": 0.0,
-    "trust": 0.35
+    "trust": 0.8
    },
-   "first_published": "2026-12-08T05:00:00Z",
+   "first_published": "2026-12-08T22:17:31Z",
    "fit_hits": [
-    "introduc",
-    "agent",
-    "rag"
+    "gemma"
    ],
    "hn_points": 0,
-   "id": "s-9cf7978225",
+   "id": "s-04c699abf5",
    "items": [
-    "ecd17d564629"
+    "d84d7a16cd2b"
    ],
    "n_sources": 1,
    "orgs": [
-    "arxiv"
+    "google"
+   ],
+   "priority": "normal",
+   "score": 46,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Bringing Health AI to the Edge with MedGemma 2",
+   "url": "https://developers.googleblog.com/bringing-health-ai-to-the-edge-with-medgemma-2/"
+  },
+  {
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-08T22:17:31Z",
+   "fit_hits": [
+    "how to",
+    "api"
+   ],
+   "hn_points": 0,
+   "id": "s-ddbca65fee",
+   "items": [
+    "1c73420b632a"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 46,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "On-device structured decisions in Google AI Edge Gallery",
+   "url": "https://developers.googleblog.com/on-device-structured-decisions-in-google-ai-edge-gallery/"
+  },
+  {
+   "age_hours": 4.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.95
+   },
+   "first_published": "2026-12-08T18:00:00Z",
+   "fit_hits": [
+    "codex"
+   ],
+   "hn_points": 0,
+   "id": "s-32a73805d6",
+   "items": [
+    "caebcb7f62c0"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "openai"
+   ],
+   "priority": "normal",
+   "score": 45,
+   "sources": [
+    "openai-news"
+   ],
+   "title": "Scaling a coordinated response to critical vulnerabilities",
+   "url": "https://openai.com/index/vulnerability-response-with-ai"
+  },
+  {
+   "age_hours": 17.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.42,
+    "hn": 0.0,
+    "trust": 0.95
+   },
+   "first_published": "2026-12-08T05:00:00Z",
+   "fit_hits": [
+    "chatgpt",
+    "gpt",
+    "codex"
+   ],
+   "hn_points": 0,
+   "id": "s-9d8294588b",
+   "items": [
+    "905b09cf20eb"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "openai"
+   ],
+   "priority": "normal",
+   "score": 44,
+   "sources": [
+    "openai-news"
+   ],
+   "title": "Millennium expands access to OpenAI models and expertise",
+   "url": "https://openai.com/index/millennium-expands-openai-access"
+  },
+  {
+   "age_hours": 2.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2026-12-08T19:45:07Z",
+   "fit_hits": [
+    "introduc",
+    "claude"
+   ],
+   "hn_points": 0,
+   "id": "s-a05fdcb076",
+   "items": [
+    "1f6b2bd5645b"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "techcrunch"
+   ],
+   "priority": "normal",
+   "score": 44,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "Anthropic bans use of Claude to research vulnerabilities in widely used encryption",
+   "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/"
+  },
+  {
+   "age_hours": 2.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 0.92,
+    "hn": 0.63,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-08T19:57:30Z",
+   "fit_hits": [
+    "crypto"
+   ],
+   "hn_points": 50,
+   "id": "s-c4d12c020c",
+   "items": [
+    "cb927ec74b42"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 44,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
+   "url": "https://web.eecs.umich.edu/~paulgrub/essay.html"
+  },
+  {
+   "age_hours": 5.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-08T17:14:00Z",
+   "fit_hits": [
+    "new model",
+    "gemini"
+   ],
+   "hn_points": 0,
+   "id": "s-4e1f3dede3",
+   "items": [
+    "287673b9da9d"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arstechnica"
+   ],
+   "priority": "normal",
+   "score": 43,
+   "sources": [
+    "ars-ai"
+   ],
+   "title": "Google unveils Nano Banana 3 image model supporting transparency and layers",
+   "url": "https://arstechnica.com/ai/2026/12/google-unveils-nano-banana-3-image-model-supporting-transparency-and-layers/"
+  },
+  {
+   "age_hours": 2.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.25,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-08T20:06:26Z",
+   "fit_hits": [
+    "free"
+   ],
+   "hn_points": 0,
+   "id": "s-76cc919787",
+   "items": [
+    "e3e371c97907"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "github"
+   ],
+   "priority": "normal",
+   "score": 43,
+   "sources": [
+    "github-ai-blog"
+   ],
+   "title": "Secure your repository in two minutes with gh secure",
+   "url": "https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/"
+  },
+  {
+   "age_hours": 7.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 0.67,
+    "hn": 0.0,
+    "trust": 0.7
+   },
+   "first_published": "2026-12-08T14:34:28Z",
+   "fit_hits": [
+    "open-source",
+    "agent",
+    "api"
+   ],
+   "hn_points": 0,
+   "id": "s-9ea3b5120c",
+   "items": [
+    "860afe8d99ea"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "microsoft"
+   ],
+   "priority": "normal",
+   "score": 43,
+   "sources": [
+    "ms-devblogs-ai"
+   ],
+   "title": "Foundry hosted agents: run coding harnesses like OpenCode and Pi",
+   "url": "https://devblogs.microsoft.com/foundry/coding-harnesses-hosted-agents/"
+  },
+  {
+   "age_hours": 5.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.92
+   },
+   "first_published": "2026-12-08T17:00:00Z",
+   "fit_hits": [
+    "gemini"
+   ],
+   "hn_points": 0,
+   "id": "s-04cd69e363",
+   "items": [
+    "9c6c45265d3f"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "google-ai-blog"
+   ],
+   "title": "See what worked in 2026 before you plan 2027, with Ask Advisor in Google Analytics.",
+   "url": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/"
+  },
+  {
+   "age_hours": 2.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-08T19:44:47Z",
+   "fit_hits": [
+    "release"
+   ],
+   "hn_points": 0,
+   "id": "s-75868dfac9",
+   "items": [
+    "bbfc4d645a25"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arstechnica"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "ars-ai"
+   ],
+   "title": "Microsoft president says AI models converse using \"language\" humans don't understand",
+   "url": "https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand/"
+  },
+  {
+   "age_hours": 5.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.75,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-08T17:00:00Z",
+   "fit_hits": [
+    "gemini",
+    "update",
+    "image generation"
+   ],
+   "hn_points": 0,
+   "id": "s-aecfc84112",
+   "items": [
+    "9207443b6b33"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "theverge"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "verge-ai"
+   ],
+   "title": "Google’s Nano Banana 3 AI image generator can match your custom style",
+   "url": "https://www.theverge.com/tech/1051620/google-gemini-nano-banana-3-ai-image-generator"
+  },
+  {
+   "age_hours": 14.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.5,
+    "hn": 0.0,
+    "trust": 0.95
+   },
+   "first_published": "2026-12-08T08:00:00Z",
+   "fit_hits": [
+    "gpt",
+    "codex"
+   ],
+   "hn_points": 0,
+   "id": "s-cc87b25e86",
+   "items": [
+    "3d7c48c4c569"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "openai"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "openai-news"
+   ],
+   "title": "Perplexity builds and secures AI search with Codex and Daybreak",
+   "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex"
+  },
+  {
+   "age_hours": 2.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.65
+   },
+   "first_published": "2026-12-08T19:52:51Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 0,
+   "id": "s-554819691c",
+   "items": [
+    "494c951910e5"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "aws"
+   ],
+   "priority": "normal",
+   "score": 41,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "How CentralSquare builds and tests software with AI-driven development",
+   "url": "https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development/"
+  },
+  {
+   "age_hours": 1.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2026-12-08T20:32:13Z",
+   "fit_hits": [
+    "agent",
+    "how to"
+   ],
+   "hn_points": 0,
+   "id": "s-55e667c252",
+   "items": [
+    "23332a9c3f97"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "techcrunch"
+   ],
+   "priority": "normal",
+   "score": 41,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "Concept raises $18M to teach AI agents how to be good coworkers",
+   "url": "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/"
+  },
+  {
+   "age_hours": 0.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.17,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.65
+   },
+   "first_published": "2026-12-08T21:31:51Z",
+   "fit_hits": [
+    "api"
+   ],
+   "hn_points": 0,
+   "id": "s-085e8ace2e",
+   "items": [
+    "2c3773d6ab08"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "aws"
    ],
    "priority": "normal",
    "score": 40,
    "sources": [
-    "arxiv-cs-ai"
+    "aws-ml"
    ],
-   "title": "EdgeTal: On-Device Agentic RAG for Privacy-Preserving Talent Discovery",
-   "url": "https://arxiv.org/abs/2612.08013"
+   "title": "Get transcripts in seconds with the new Amazon Transcribe synchronous API",
+   "url": "https://aws.amazon.com/blogs/machine-learning/get-transcripts-in-seconds-with-the-new-amazon-transcribe-synchronous-api/"
   },
   {
-   "age_hours": 73.7,
+   "age_hours": 6.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-08T16:12:03Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-c04126a697",
+   "items": [
+    "2c520fb53000"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "nvidia"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "nvidia-blog"
+   ],
+   "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
+   "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/"
+  },
+  {
+   "age_hours": 6.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2026-12-08T16:00:00Z",
+   "fit_hits": [
+    "launch",
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-ce505b0728",
+   "items": [
+    "f61f951bdcbb"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "techcrunch"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "Nori launches an AI agent to help families manage their everyday lives",
+   "url": "https://techcrunch.com/2026/12/08/nori-launches-an-ai-agent-to-help-families-manage-their-everyday-lives/"
+  },
+  {
+   "age_hours": 9.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.58,
+    "hn": 0.49,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-08T12:47:36Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 20,
+   "id": "s-5f2a21e981",
+   "items": [
+    "8a0ac592e673"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 39,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Show HN: Minimail – A Gmail client for multiple accounts and AI agents",
+   "url": "https://github.com/riseandignite/minimail"
+  },
+  {
+   "age_hours": 85.3,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -310,40 +802,38 @@
    "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
   },
   {
-   "age_hours": 18.3,
+   "age_hours": 3.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.42,
+    "fit": 0.33,
+    "freshness": 0.83,
     "hn": 0.0,
     "trust": 0.65
    },
-   "first_published": "2026-12-07T16:25:10Z",
+   "first_published": "2026-12-08T19:17:05Z",
    "fit_hits": [
-    "release",
-    "agent",
-    "how to"
+    "agent"
    ],
    "hn_points": 0,
-   "id": "s-007e03f65a",
+   "id": "s-9bf174e044",
    "items": [
-    "231c1585de68"
+    "60be9cd5a966"
    ],
    "n_sources": 1,
    "orgs": [
     "aws"
    ],
    "priority": "skip",
-   "score": 38,
+   "score": 39,
    "sources": [
     "aws-ml"
    ],
-   "title": "Phoenix AWS Quick User Group gets hands-on with agentic AI",
-   "url": "https://aws.amazon.com/blogs/machine-learning/phoenix-aws-quick-user-group-gets-hands-on-with-agentic-ai/"
+   "title": "Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime",
+   "url": "https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/"
   },
   {
-   "age_hours": 2.8,
+   "age_hours": 4.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -352,160 +842,125 @@
     "hn": 0.0,
     "trust": 0.6
    },
-   "first_published": "2026-12-08T07:52:09Z",
+   "first_published": "2026-12-08T18:00:00Z",
    "fit_hits": [
     "agent"
    ],
    "hn_points": 0,
-   "id": "s-5d8b67a679",
+   "id": "s-04e2ef1172",
    "items": [
-    "c2c8bdc4ee1d"
+    "a52f8d68eee6"
    ],
    "n_sources": 1,
    "orgs": [
-    "hackernews"
+    "theverge"
    ],
    "priority": "skip",
    "score": 38,
    "sources": [
-    "hn-top"
+    "verge-ai"
    ],
-   "title": "Asked coding agents to record the problems while working, they recorded nothing",
-   "url": "https://deepsense.ai/blog/harness-engineering-for-coding-agents-9-patterns-for-more-reliable-ai-assisted-development/"
+   "title": "Canva’s new AI agent can design across its entire platform",
+   "url": "https://www.theverge.com/tech/1052003/canva-cora-ai-agent-launch"
   },
   {
-   "age_hours": 17.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.42,
-    "hn": 0.0,
-    "trust": 0.65
-   },
-   "first_published": "2026-12-07T17:05:26Z",
-   "fit_hits": [
-    "release",
-    "new model"
-   ],
-   "hn_points": 0,
-   "id": "s-7c1f74b902",
-   "items": [
-    "eca86e718d42"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "huggingface"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "hf-transformers"
-   ],
-   "title": "Release v5.27.0",
-   "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.0"
-  },
-  {
-   "age_hours": 14.5,
+   "age_hours": 8.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.67,
-    "freshness": 0.5,
+    "freshness": 0.67,
     "hn": 0.0,
-    "trust": 0.8
+    "trust": 0.55
    },
-   "first_published": "2026-12-07T20:09:43Z",
+   "first_published": "2026-12-08T14:00:00Z",
    "fit_hits": [
-    "agent",
-    "api",
-    "update"
+    "chatgpt",
+    "gpt"
    ],
    "hn_points": 0,
-   "id": "s-8163210f65",
+   "id": "s-6ef683c0e4",
    "items": [
-    "f8cd7814fcd8"
+    "6a40795aa542"
    ],
    "n_sources": 1,
    "orgs": [
-    "openai"
+    "techcrunch"
    ],
    "priority": "skip",
    "score": 38,
    "sources": [
-    "openai-python"
+    "techcrunch-ai"
    ],
-   "title": "v3.66.0",
-   "url": "https://github.com/openai/openai-python/releases/tag/v3.66.0"
+   "title": "Grubhub co-founder’s AI-native food ordering startup Bites raises $6 million",
+   "url": "https://techcrunch.com/2026/12/08/grubhub-co-founders-ai-native-food-ordering-startup-bites-raises-6-million/"
   },
   {
-   "age_hours": 5.7,
+   "age_hours": 3.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.75,
+    "fit": 0.33,
+    "freshness": 0.83,
     "hn": 0.0,
-    "trust": 0.35
+    "trust": 0.6
    },
-   "first_published": "2026-12-08T05:00:00Z",
+   "first_published": "2026-12-08T18:24:16Z",
+   "fit_hits": [
+    "gemma"
+   ],
+   "hn_points": 0,
+   "id": "s-893a5a6519",
+   "items": [
+    "93f3583c6bce"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "ollama"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "ollama"
+   ],
+   "title": "v0.40.22",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22-rc1"
+  },
+  {
+   "age_hours": 24.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.33,
+    "hn": 0.0,
+    "trust": 0.75
+   },
+   "first_published": "2026-12-07T21:46:56Z",
    "fit_hits": [
     "release",
+    "new model",
     "claude"
    ],
    "hn_points": 0,
-   "id": "s-8822ad2f64",
+   "id": "s-ebacc5aff5",
    "items": [
-    "d82e5b9c88fc"
+    "9811a18f3771"
    ],
    "n_sources": 1,
    "orgs": [
-    "arxiv"
+    "simonwillison"
    ],
    "priority": "skip",
    "score": 38,
    "sources": [
-    "arxiv-cs-ai"
+    "simonw"
    ],
-   "title": "The Riemann Proof Atlas: organising a distributed human audit of a Lean 4 development that targets Mathlib's Riemann hypothesis",
-   "url": "https://arxiv.org/abs/2612.08225"
+   "title": "A web app for running live transcription through Cohere Transcribe 2",
+   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/"
   },
   {
-   "age_hours": 10.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-07T23:58:59Z",
-   "fit_hits": [
-    "agent",
-    "rag",
-    "guide",
-    "valuation"
-   ],
-   "hn_points": 0,
-   "id": "s-bee7e85c6e",
-   "items": [
-    "f95cf55939bd"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Longitudinal simulations for evaluating AI health agents",
-   "url": "https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/"
-  },
-  {
-   "age_hours": 67.0,
+   "age_hours": 78.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -537,265 +992,165 @@
    "url": "https://mistral.ai/products/vibe/"
   },
   {
-   "age_hours": 17.7,
+   "age_hours": 2.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.42,
+    "fit": 0.17,
+    "freshness": 0.92,
     "hn": 0.0,
-    "trust": 0.8
+    "trust": 0.6
    },
-   "first_published": "2026-12-07T17:00:57Z",
+   "first_published": "2026-12-08T19:40:46Z",
    "fit_hits": [
-    "introduc",
-    "agent"
+    "update"
    ],
    "hn_points": 0,
-   "id": "s-00192d15d8",
+   "id": "s-820f044530",
    "items": [
-    "d9835c652487"
+    "4b83a68fe1e1"
    ],
    "n_sources": 1,
    "orgs": [
-    "meta"
+    "theverge"
    ],
    "priority": "skip",
-   "score": 36,
+   "score": 37,
    "sources": [
-    "meta-eng"
+    "verge-ai"
    ],
-   "title": "From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta",
-   "url": "https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/"
+   "title": "DOJ links Megaspeed to alleged Nvidia chip smuggling",
+   "url": "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj"
   },
   {
-   "age_hours": 17.8,
+   "age_hours": 0.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.42,
+    "fit": 0.0,
+    "freshness": 1.0,
     "hn": 0.0,
-    "trust": 0.8
+    "trust": 0.6
    },
-   "first_published": "2026-12-07T16:54:29Z",
+   "first_published": "2026-12-08T21:31:00Z",
    "fit_hits": [
-    "agent",
-    "copilot"
+    "claude",
+    "crypto"
    ],
    "hn_points": 0,
-   "id": "s-2f9ccdae5d",
+   "id": "s-fa6d7eb1bb",
    "items": [
-    "e7be4e925d7f"
+    "ef56660fbb0f"
    ],
    "n_sources": 1,
    "orgs": [
-    "github"
+    "theverge"
    ],
    "priority": "skip",
-   "score": 36,
+   "score": 37,
    "sources": [
-    "github-ai-blog"
+    "verge-ai"
    ],
-   "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
-   "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+   "title": "Anthropic blocks Claude from cybersecurity research that could crack encryption",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research"
   },
   {
-   "age_hours": 18.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.42,
-    "hn": 0.0,
-    "trust": 0.65
-   },
-   "first_published": "2026-12-07T16:24:27Z",
-   "fit_hits": [
-    "agent",
-    "copilot",
-    "how to"
-   ],
-   "hn_points": 0,
-   "id": "s-44da750797",
-   "items": [
-    "96f91eface2f"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "aws"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Migrate your Microsoft Copilot agents to AWS Quick",
-   "url": "https://aws.amazon.com/blogs/machine-learning/migrate-your-microsoft-copilot-agents-to-aws-quick/"
-  },
-  {
-   "age_hours": 35.8,
+   "age_hours": 3.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.17,
-    "hn": 0.97,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.5
+   },
+   "first_published": "2026-12-08T18:31:18Z",
+   "fit_hits": [
+    "gemini"
+   ],
+   "hn_points": 0,
+   "id": "s-24c879cb55",
+   "items": [
+    "c3c525b8edc8"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "tecnoblog"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "tecnoblog"
+   ],
+   "title": "Google lança Nano Banana 3, que permite editar cada objeto de uma imagem",
+   "url": "https://tecnoblog.net/noticias/google-lanca-nano-banana-3-que-agora-permite-editar-objetos-separadamente/"
+  },
+  {
+   "age_hours": 20.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 0.33,
+    "hn": 0.0,
+    "trust": 0.75
+   },
+   "first_published": "2026-12-08T01:25:09Z",
+   "fit_hits": [
+    "release",
+    "api",
+    "update"
+   ],
+   "hn_points": 0,
+   "id": "s-fb4ca2ff35",
+   "items": [
+    "4df951c568b4"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "gemini-cli"
+   ],
+   "title": "Release v0.73.0-nightly.20261208.g1de1add13",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261208.g1de1add13"
+  },
+  {
+   "age_hours": 22.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.33,
+    "hn": 0.62,
     "trust": 0.6
    },
-   "first_published": "2026-12-06T22:53:09Z",
+   "first_published": "2026-12-07T23:38:36Z",
    "fit_hits": [
     "claude"
    ],
-   "hn_points": 400,
-   "id": "s-597141b7e5",
+   "hn_points": 40,
+   "id": "s-73ed329b3f",
    "items": [
-    "35c4563620d0"
+    "669f6e9310de"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
    "priority": "skip",
-   "score": 36,
+   "score": 35,
    "sources": [
     "hn-top"
    ],
-   "title": "Claude now burns your own tokens preparing bug reports for Anthropic",
-   "url": "https://twitter.com/game00dev/status/2129709935953076495"
+   "title": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code",
+   "url": "https://getfrostbyte.dev/?via=hn"
   },
   {
-   "age_hours": 162.2,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.0,
-    "hn": 0.95,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-01T16:27:59Z",
-   "fit_hits": [
-    "claude",
-    "gpt"
-   ],
-   "hn_points": 325,
-   "id": "s-61444d911f",
-   "items": [
-    "e3a0593fd93d"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
-   "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache"
-  },
-  {
-   "age_hours": 13.1,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.5,
-    "hn": 0.0,
-    "trust": 0.7
-   },
-   "first_published": "2026-12-07T21:32:38Z",
-   "fit_hits": [
-    "agent",
-    "how to",
-    "api"
-   ],
-   "hn_points": 0,
-   "id": "s-6b2485075b",
-   "items": [
-    "08498d46c809"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "microsoft"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "ms-devblogs-ai"
-   ],
-   "title": "Hosted agents on your own AKS cluster, in public preview",
-   "url": "https://devblogs.microsoft.com/foundry/hosted-agents-on-your-own-aks-public-preview/"
-  },
-  {
-   "age_hours": 5.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.35
-   },
-   "first_published": "2026-12-08T05:00:00Z",
-   "fit_hits": [
-    "introduc",
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-81472a8509",
-   "items": [
-    "0c59389ec540"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "arxiv"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "FinAuditor: A Proactive Traceable Auditor for Assessing Financial Decision Credibility and Report Quality",
-   "url": "https://arxiv.org/abs/2612.08550"
-  },
-  {
-   "age_hours": 5.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.35
-   },
-   "first_published": "2026-12-08T05:00:00Z",
-   "fit_hits": [
-    "introduc",
-    "api",
-    "benchmark"
-   ],
-   "hn_points": 0,
-   "id": "s-85411f52d7",
-   "items": [
-    "9fe6a8c023d6"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "arxiv"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Benchmarking Exploration Hacking Propensity in Frontier LLMs",
-   "url": "https://arxiv.org/abs/2612.08322"
-  },
-  {
-   "age_hours": 5.4,
+   "age_hours": 4.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -804,14 +1159,14 @@
     "hn": 0.0,
     "trust": 0.55
    },
-   "first_published": "2026-12-08T05:15:00Z",
+   "first_published": "2026-12-08T17:33:00Z",
    "fit_hits": [
     "agent"
    ],
    "hn_points": 0,
-   "id": "s-7abef49744",
+   "id": "s-87575697ce",
    "items": [
-    "1b9281a883f8"
+    "8a3212d640e1"
    ],
    "n_sources": 1,
    "orgs": [
@@ -822,28 +1177,25 @@
    "sources": [
     "heise-ki"
    ],
-   "title": "Dienstag: Fusion von SpaceX und Tesla vom Tisch, Datendiebstahl bei DoorDash",
-   "url": "https://www.heise.de/news/Dienstag-Fusion-von-SpaceX-und-Tesla-vom-Tisch-Datendiebstahl-bei-DoorDash-11552352.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+   "title": "KI-Agenten sollen Kontext teilen: Neuer Vorstoß von OpenAI, Microsoft und Co.",
+   "url": "https://www.heise.de/news/KI-Agenten-OpenAI-Nvidia-und-Microsoft-fordern-Standards-fuer-Datenaustausch-11553699.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
   },
   {
-   "age_hours": 58.6,
+   "age_hours": 5.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.08,
-    "hn": 0.72,
+    "fit": 0.0,
+    "freshness": 0.75,
+    "hn": 0.87,
     "trust": 0.6
    },
-   "first_published": "2026-12-06T00:06:27Z",
-   "fit_hits": [
-    "agent",
-    "claude"
-   ],
-   "hn_points": 75,
-   "id": "s-9c5bc6e007",
+   "first_published": "2026-12-08T17:00:16Z",
+   "fit_hits": [],
+   "hn_points": 200,
+   "id": "s-bb3d53942d",
    "items": [
-    "3a2a3965dc4c"
+    "68c78b68b11f"
    ],
    "n_sources": 1,
    "orgs": [
@@ -854,11 +1206,11 @@
    "sources": [
     "hn-top"
    ],
-   "title": "Claude Coke: Would Al agents buy cocaine from the dark web?",
-   "url": "https://ghollbeck.github.io/claude-coke-blog/"
+   "title": "State of AI, 2026",
+   "url": "https://openrouter.ai/state-of-ai/2026"
   },
   {
-   "age_hours": 133.6,
+   "age_hours": 145.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
