@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08T05:58:55Z",
+ "updated": "2026-12-08T05:59:06Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2847,6 +2847,35 @@
     "alert": false
    },
    "updated": "2026-12-08T05:34:53Z"
+  },
+  {
+   "id": "context-windows.de.v3",
+   "slug": "context-windows",
+   "lang": "de.v3",
+   "kind": "short",
+   "title": "Warum dein KI-Chat mit der Zeit schlechter wird",
+   "stage": "draft_silent",
+   "script_sha": "01159e4699e5b88a",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 47998469353,
+    "since": "2026-12-08T05:59:06Z",
+    "sig": "b4ab7452b91c44f8",
+    "sig_parts": {
+     "script": "01159e4699e5b88a",
+     "render": "376a4a2f21ee051a",
+     "qc": "b781be335f43f4e4",
+     "visual": "2d88cc95e8ea283a"
+    },
+    "script_sha": "01159e4699e5b88a",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-08T05:59:06Z"
+    ]
+   },
+   "updated": "2026-12-08T05:59:06Z"
   }
  ]
 }
