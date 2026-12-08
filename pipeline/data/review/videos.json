@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08T04:08:50Z",
+ "updated": "2026-12-08T04:13:48Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -209,8 +209,8 @@
    "slug": "agents",
    "lang": "vi",
    "title": "AI agent thực sự chạy thế nào (và vì sao 10 bước dễ hỏng)",
-   "stage": "draft_silent",
-   "run_id": "47259679795",
+   "stage": "final_review",
+   "run_id": "47981268478",
    "qc": {
     "draft": {
      "total": 66.1,
@@ -223,6 +223,25 @@
      "score": 99.9,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 93.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.95,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.804,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.963,
+      "pacing": 0.802
+     }
     }
    },
    "post": {
@@ -235,10 +254,10 @@
     "example": false,
     "updated": "2026-12-03T11:54:21Z"
    },
-   "updated": "2026-12-08T03:45:25Z",
+   "updated": "2026-12-08T04:13:48Z",
    "kind": "long",
-   "script_sha": "04e08a43dffd06d8",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47259679795",
+   "script_sha": "06445fdfc35ee20a",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47981268478",
    "artifact": "long-agents-vi",
    "drafted_at": "2026-12-04T04:03:48Z",
    "auto_voice": {
@@ -253,7 +272,7 @@
     "voiced": [
      "2026-12-08T03:45:25Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 47981268478,
     "since": "2026-12-08T03:45:25Z",
@@ -269,11 +288,15 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 96.2
+     "draft": 96.2,
+     "post": 93.9
     },
     "fails": 0,
-    "updated": "2026-12-08T03:44:03Z"
-   }
+    "updated": "2026-12-08T04:13:48Z",
+    "stored": true
+   },
+   "voiced_sha": "06445fdfc35ee20a",
+   "voiced_at": "2026-12-08T04:13:48Z"
   },
   {
    "id": "caching.de",
