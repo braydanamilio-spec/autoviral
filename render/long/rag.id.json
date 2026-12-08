@@ -326,7 +326,7 @@
     {
      "v": "stat",
      "say": "Anthropic mengukurnya di beberapa bidang pengetahuan. Dengan embedding biasa dan 20 potongan teratas, pencarian tetap gagal 5,7 persen. Terdengar kecil, tetapi dari 100 pertanyaan, hampir 6 tidak mendapat bagian yang tepat.",
-     "label": "Embedding biasa: gagal menemukan bagian tepat di 20 teratas",
+     "label": "Embedding biasa: gagal temukan bagian tepat di 20 teratas",
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
       "Terdengar kecil"
