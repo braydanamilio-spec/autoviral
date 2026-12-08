@@ -160,6 +160,17 @@ def norm(t):
     return " ".join(re.findall(langs.WORD, t))
 
 
+def spoken_form(t, lang):
+    """Script and transcript in the same spoken form before CER: render/textnorm.normalize (the TTS front end) writes numbers, %, units and
+    currency as words, so "10.000 token" heard as digits and "mười nghìn token" in the script are the same speech. Applied to BOTH sides; thresholds unchanged.
+    Languages outside textnorm.LANGS are returned as-is."""
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "render")); import textnorm
+        if (lang or "").split("-")[0].split(".")[0].lower() not in textnorm.LANGS: return t
+        return textnorm.normalize(t or "", lang)
+    except Exception: return t
+
+
 def edit_distance(a, b):
     if not a: return len(b)
     if not b: return len(a)
@@ -741,7 +752,8 @@ def evaluate(mp4, script=None, srt=None, thumb=None, words_file=None, model="sma
         except Exception as e: meas["asr_error"] = repr(e)[:160]
     ref = script_text(S) if S else None
     if aw and ref:
-        hyp = norm(" ".join(x[0] for x in aw)); rf = norm(ref); cer = edit_distance(rf, hyp) / max(1, len(rf)); meas["cer"] = round(cer, 4); ok = CER_OK.get(lang, 0.08)
+        heard = " ".join(x[0] for x in aw); meas["asr_text"] = heard[:6000]; meas["asr_listener"] = asr_src   # what the listener actually wrote, so a CER can be read back
+        hyp = norm(spoken_form(heard, lang)); rf = norm(spoken_form(ref, lang)); cer = edit_distance(rf, hyp) / max(1, len(rf)); meas["cer"] = round(cer, 4); ok = CER_OK.get(lang, 0.08)
         c.add("ASR-vs-script CER <= %.0f%% (%s)" % (ok * 100, lang), 13, lin(cer, ok, ok + 0.15), "CER %.1f%%" % (cer * 100))
         wpm = len(aw) / dur * 60; meas["asr_wpm"] = round(wpm)
         tk_n, tk_miss = token_check(ref, " ".join(x[0] for x in aw)); meas["token_checked"] = tk_n; meas["token_missing"] = tk_miss[:12]

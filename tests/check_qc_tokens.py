@@ -10,6 +10,13 @@ assert Q.token_check("Dùng API với 50000 token", "dung api voi 5000 token") =
 assert Q.token_check("Dùng API và GPU", "dung api va")[1] == ["GPU"]
 assert Q.token_check("Hello world", "hello world") == (0, [])
 assert Q.token_check("Giá 1.200 đô", "gia 1200 do")[1] == []
+def cer(ref, heard, lang):   # the CER evaluate() computes: both sides in spoken form, then norm()
+    rf, hy = Q.norm(Q.spoken_form(ref, lang)), Q.norm(Q.spoken_form(heard, lang)); return Q.edit_distance(rf, hy) / max(1, len(rf))
+assert cer("mười nghìn token", "10.000 token", "vi") == 0          # script spells it out, Whisper writes digits: same speech
+assert cer("10000 token", "mười nghìn token", "vi") == 0           # and the other way round
+assert cer("31 500 unités", "trente et un mille cinq cents unités", "fr") == 0 and cer("trente et un mille cinq cents", "31.500", "fr") == 0
+assert cer("mười nghìn token", "một nghìn token", "vi") > 0          # a different number is still an error
+assert cer("abc", "abc", "ja") == 0 and Q.spoken_form("10.000", "ja") == "10.000"   # outside textnorm.LANGS: untouched
 src = open(os.path.join(R, "scripts/qc_post.py"), encoding="utf-8").read()
 assert 'titles and hud and "/" in hud or' not in src
 assert callable(Q.ctc_words)
