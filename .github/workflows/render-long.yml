@@ -66,7 +66,7 @@ jobs:
     if: ${{ inputs.draft != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 6, matrix: "${{ fromJSON(needs.plan.outputs.shardmatrix) }}" }
+    strategy: { fail-fast: false, max-parallel: 10, matrix: "${{ fromJSON(needs.plan.outputs.shardmatrix) }}" }
     env: { SLUG: "${{ matrix.slug }}", LANG_: "${{ matrix.lang }}", SHARD: "${{ matrix.shard }}", NSH: "${{ inputs.shards }}", TTS_NO_ELEVENLABS: "1", TTS_WORDS: "${{ inputs.words == 'true' && '1' || '' }}", ALIGN: "${{ inputs.align }}" }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -187,7 +187,7 @@ jobs:
     if: ${{ always() && inputs.draft != 'true' && needs.render.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    strategy: { fail-fast: false, max-parallel: 4, matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
+    strategy: { fail-fast: false, max-parallel: 8, matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
     env: { SLUG: "${{ matrix.slug }}", LANG_: "${{ matrix.lang }}", QC: "${{ inputs.qc }}" }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -216,7 +216,7 @@ jobs:
     if: ${{ !cancelled() && inputs.draft == 'true' && needs.plan.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy: { fail-fast: false, max-parallel: 4, matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
+    strategy: { fail-fast: false, max-parallel: 8, matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
     env: { SLUG: "${{ matrix.slug }}", LANG_: "${{ matrix.lang }}" }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -272,7 +272,7 @@ jobs:
     if: ${{ !cancelled() && inputs.draft != 'true' && needs.plan.result == 'success' && needs.qc-post.result != 'skipped' }}   # per video: one failed language must not drop the passed ones
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy: { fail-fast: false, max-parallel: 4, matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
+    strategy: { fail-fast: false, max-parallel: 8, matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093    # v4.3.0# this video's own POST QC report
