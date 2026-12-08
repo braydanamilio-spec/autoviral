@@ -17,28 +17,41 @@
  },
  "chapters": [
   {
-   "title": "Intro",
+   "title": "Two hundred fifty or one hundred seventy",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "AI gave you a total, but is it right? Do not trust it yet. By the end of this video, you can check any spreadsheet answer from AI in three simple steps.",
+     "say": "AI says your total is two hundred fifty. But is it right? The real answer is one hundred seventy.",
      "lines": [
-      "AI GAVE YOU",
-      "A TOTAL?"
+      "AI SAYS 250.",
+      "REAL TOTAL: 170?"
      ],
-     "tag": "AI WITH SPREADSHEETS",
+     "tag": "AI WITH SPREADSHEETS · ASSUMED DATA",
+     "hook": {
+      "from": 250,
+      "from_label": "AI'S TOTAL",
+      "to": 170,
+      "to_label": "REAL TOTAL"
+     },
+     "beats": [
+      "two hundred fifty",
+      "one hundred seventy",
+      "trust"
+     ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "Here is the usual mistake. People paste the whole sheet into a chat, accept the number that comes back, and move on. A safer habit is to describe the columns and test the answer yourself.",
+     "say": "Here is the usual mistake. People paste the whole sheet, accept the number, and never test it.",
      "title": "TWO HABITS",
      "left": {
       "title": "Risky habit",
       "items": [
        "Paste the whole sheet",
-       "Trust the number",
+       "Accept the number",
        "Never test it"
       ]
      },
@@ -52,25 +65,54 @@
      },
      "bad_left": true,
      "beats": [
-      "paste",
-      "describe"
+      "usual mistake",
+      "paste the whole sheet",
+      "never test"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s03",
+     "v": "stat",
+     "say": "The fix is small: three sample rows you can add by hand, before you trust any total.",
+     "value": "3 ROWS",
+     "label": "added by hand before you trust a total",
+     "beats": [
+      "fix is small",
+      "three sample rows",
+      "by hand"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s04",
+     "v": "quote",
+     "say": "One extra row from the South is enough to turn one hundred seventy into two hundred fifty.",
+     "tag": "ASSUMED DATA",
+     "text": "One extra South row turns 170 into 250.",
+     "beats": [
+      "extra row",
+      "South",
+      "two hundred fifty"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s05",
      "v": "points",
-     "say": "We will go through four rules. Describe columns, not data. Ask for a formula plus an explanation. Test it on three rows you can add up by hand. And keep private data out of the chat. Each rule comes with a small example you can try in two minutes.",
+     "say": "Four rules today: describe columns, ask for a formula, test on three rows, and keep private data out.",
      "title": "4 RULES",
      "items": [
       "Describe columns, not data",
-      "Formula plus explanation",
-      "Test 3 rows, add by hand",
+      "Ask for a formula",
+      "Test on 3 rows",
       "Keep private data out"
      ],
      "beats": [
-      "columns",
+      "describe columns",
       "formula",
-      "three rows"
+      "three rows",
+      "private data"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     }
@@ -80,20 +122,22 @@
    "title": "Describe, don't paste",
    "scenes": [
     {
+     "id": "s06",
      "v": "quote",
-     "say": "Rule one: describe the columns, not the data. All you need to say is that column A is region, column B is product, and column C is the amount in dollars.",
+     "say": "Rule one: describe the columns, not the data. Column A is region, B is product, C is amount.",
      "tag": "RULE 1: DESCRIBE",
      "text": "Column A is Region. Column B is Product. Column C is Amount.",
      "beats": [
+      "rule one",
       "column A",
-      "product",
-      "dollars"
+      "amount"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s07",
      "v": "terminal",
-     "say": "A good prompt names the columns, states the goal, and asks for an explanation. It contains no customer names, no real rows, and nothing private.",
+     "say": "A good prompt names the columns, states the goal, and asks the AI to explain each part.",
      "title": "A GOOD PROMPT",
      "nodes": [
       "Name columns",
@@ -101,10 +145,6 @@
       "Ask to explain"
      ],
      "caption": "No real rows inside",
-     "beats": [
-      "columns",
-      "explanation"
-     ],
      "term": {
       "title": "illustration",
       "cwd": "~",
@@ -120,22 +160,60 @@
        }
       ]
      },
+     "beats": [
+      "names the columns",
+      "goal",
+      "explain"
+     ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s08",
+     "v": "points",
+     "say": "Notice what is missing: no customer names, no real rows, and nothing private at all.",
+     "title": "WHAT IS NOT IN IT",
+     "items": [
+      "No customer names",
+      "No real rows",
+      "Nothing private"
+     ],
+     "beats": [
+      "customer names",
+      "real rows",
+      "nothing private"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s09",
      "v": "stat",
-     "say": "Why be careful? For the consumer plans of ChatGPT, OpenAI's help page says your content may be used to train its models unless you opt out. A pasted spreadsheet is content too.",
+     "say": "Why be careful? On ChatGPT's consumer plans, your content may train its models unless you opt out.",
      "value": "OPT OUT",
      "label": "consumer plans may train on content unless you opt out",
      "beats": [
+      "consumer plans",
       "train",
       "opt out"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     },
     {
+     "id": "s10",
+     "v": "quote",
+     "say": "A pasted spreadsheet counts as content too. So opt out, and still paste as little as possible.",
+     "tag": "OPENAI HELP PAGE",
+     "text": "A pasted spreadsheet is content too.",
+     "beats": [
+      "pasted spreadsheet",
+      "content",
+      "paste little"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "id": "s11",
      "v": "points",
-     "say": "So what is safe to tell the AI? The column names and what they mean. The goal in plain words. And which app and which version you use, because available functions differ between versions.",
+     "say": "So what is safe to share? Column names and meaning, the goal in plain words, and your app version.",
      "title": "WHAT TO TELL IT",
      "items": [
       "Column names and meaning",
@@ -144,23 +222,26 @@
      ],
      "beats": [
       "column names",
-      "version"
+      "goal",
+      "app version"
      ],
      "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
     },
     {
+     "id": "s12",
      "v": "flow",
-     "say": "Even after opting out, keep the real rows on your own machine. Swap people's names for labels, drop identifiers, and use a few made-up sample rows to try the formula.",
+     "say": "Keep the real rows on your own machine. Swap names for labels, drop identifiers, and try made-up rows.",
      "title": "KEEP DATA AT HOME",
      "nodes": [
       "Real sheet stays home",
-      "Describe columns only",
+      "Names become labels",
       "Try made-up rows"
      ],
      "caption": "Real rows never leave",
      "beats": [
-      "names",
-      "made-up"
+      "own machine",
+      "labels",
+      "made-up rows"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     }
@@ -170,29 +251,66 @@
    "title": "Formula plus explanation",
    "scenes": [
     {
+     "id": "s13",
      "v": "quote",
-     "say": "Rule two: ask for a formula with an explanation, not just a number. A bare number gives you nothing to check, while a formula is something you can read part by part.",
+     "say": "Rule two: ask for a formula with an explanation. A bare number gives you nothing to check.",
      "tag": "RULE 2: ASK WHY",
      "text": "Write the formula and explain each part.",
      "beats": [
-      "formula",
-      "explanation"
+      "rule two",
+      "explanation",
+      "bare number"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s14",
+     "v": "compare",
+     "say": "A formula is something you can read, audit, and reuse. A bare number, you can only accept.",
+     "title": "BARE NUMBER OR FORMULA",
+     "left": {
+      "title": "Number only",
+      "items": [
+       "Nothing to read",
+       "Only accept it"
+      ]
+     },
+     "right": {
+      "title": "Formula and reason",
+      "items": [
+       "Readable",
+       "Auditable",
+       "Reusable"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "read",
+      "audit",
+      "reuse"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s15",
      "v": "title",
-     "say": "Now a worked example, with made-up numbers. Just three rows, small enough to add up in your head. The goal is the total amount of Pens sold in the North region.",
+     "say": "Now a worked example with made-up numbers: three rows, small enough to add up in your head.",
      "lines": [
-      "WORKED",
-      "EXAMPLE"
+      "WORKED EXAMPLE:",
+      "3 ROWS"
      ],
      "tag": "ASSUMED DATA",
+     "beats": [
+      "worked example",
+      "made-up",
+      "three rows"
+     ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s16",
      "v": "points",
-     "say": "Here are the three sample rows. North, Pens, 120. South, Pens, 80. North, Pens, 50. Only two rows belong to North, and both are Pens.",
+     "say": "North, Pens, one hundred twenty. South, Pens, eighty. North, Pens, fifty. The goal: North Pens only.",
      "title": "3 SAMPLE ROWS (ASSUMED)",
      "items": [
       "North · Pens · 120",
@@ -200,15 +318,17 @@
       "North · Pens · 50"
      ],
      "beats": [
-      "120",
-      "80",
-      "50"
+      "one hundred twenty",
+      "eighty",
+      "fifty",
+      "North Pens"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s17",
      "v": "terminal",
-     "say": "The AI suggests the SUMIFS function. Microsoft's page gives the syntax: the range to add comes first, then pairs of a criteria range and a criterion.",
+     "say": "The AI suggests SUMIFS. Microsoft's page says the range to add comes first, then criteria pairs.",
      "title": "THE FORMULA FROM AI",
      "nodes": [
       "Range to add",
@@ -216,11 +336,6 @@
       "Criterion 2"
      ],
      "caption": "The range to add comes first",
-     "beats": [
-      "SUMIFS",
-      "range to add",
-      "criterion"
-     ],
      "term": {
       "title": "illustration",
       "cwd": "~",
@@ -233,11 +348,17 @@
        }
       ]
      },
+     "beats": [
+      "SUMIFS",
+      "range to add",
+      "criteria pairs"
+     ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s18",
      "v": "flow",
-     "say": "Read the explanation part by part. C2 to C4 is the range to add. The first pair asks whether the region equals North. The second pair asks whether the product equals Pens.",
+     "say": "Read it part by part. Add C two to C four, where A is North and B is Pens.",
      "title": "READ IT PART BY PART",
      "nodes": [
       "Add C2 to C4",
@@ -246,15 +367,16 @@
      ],
      "caption": "Only rows passing both tests are added",
      "beats": [
-      "add",
+      "C two to C four",
       "North",
       "Pens"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s19",
      "v": "compare",
-     "say": "Google Sheets' page describes the same order: the range to add first, then pairs of a range and a criterion. A row counts only when it meets every condition.",
+     "say": "Google's Sheets page describes the same order. A row counts only when it meets every condition.",
      "title": "TWO HELP PAGES",
      "left": {
       "title": "Excel's page",
@@ -274,36 +396,36 @@
      },
      "bad_left": false,
      "beats": [
-      "order",
-      "conditions"
+      "same order",
+      "row counts",
+      "every condition"
      ],
      "src": "https://support.google.com/docs/answer/3238496"
     },
     {
+     "id": "s20",
      "v": "stat",
-     "say": "Now check by hand. The North Pens rows are 120 and 50. One hundred twenty plus fifty is 170. The formula has to return exactly 170.",
+     "say": "Now check by hand. The North Pens rows are one hundred twenty and fifty. Together, one hundred seventy.",
      "value": "170",
      "label": "120 + 50, added by hand (assumed data)",
      "beats": [
-      "120",
-      "50"
+      "by hand",
+      "one hundred twenty and fifty",
+      "one hundred seventy"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s21",
      "v": "terminal",
-     "say": "Paste the formula into a cell and look at the result. 170 matches. If you see 250, the formula also added the South row, which means a condition is missing.",
+     "say": "Paste the formula into a cell. It returns one hundred seventy, which matches your hand sum.",
      "title": "COMPARE WITH YOUR SUM",
      "nodes": [
       "Paste it",
-      "Compare 170",
-      "Catch the 250"
+      "Read 170",
+      "Matches hand sum"
      ],
-     "caption": "One missing condition is enough",
-     "beats": [
-      "170",
-      "250"
-     ],
+     "caption": "Same number, formula passes",
      "term": {
       "title": "illustration",
       "cwd": "~",
@@ -313,7 +435,44 @@
        },
        {
         "out": "170  matches the hand sum"
-       },
+       }
+      ]
+     },
+     "beats": [
+      "paste",
+      "one hundred seventy",
+      "matches"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s22",
+     "v": "stat",
+     "say": "But if you see two hundred fifty, the South row slipped in. A condition is missing.",
+     "value": "250",
+     "label": "wrong: the South row was added (assumed)",
+     "beats": [
+      "two hundred fifty",
+      "South row",
+      "condition missing"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s23",
+     "v": "terminal",
+     "say": "Here is the broken version. It checks only the product, so every Pens row gets added.",
+     "title": "THE BROKEN FORMULA",
+     "nodes": [
+      "Region test missing",
+      "Only Pens checked",
+      "South gets added"
+     ],
+     "caption": "One missing condition is enough",
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
        {
         "cmd": "=SUMIFS(C2:C4,B2:B4,\"Pens\")"
        },
@@ -322,43 +481,40 @@
        }
       ]
      },
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
-    },
-    {
-     "v": "compare",
-     "say": "A trustworthy answer has a formula you can read, not just a number. With a formula you can audit it, reuse it, and see exactly where it went wrong.",
-     "title": "BARE NUMBER OR FORMULA",
-     "left": {
-      "title": "Number only",
-      "items": [
-       "Nothing to read",
-       "Cannot audit it",
-       "Cannot reuse it"
-      ]
-     },
-     "right": {
-      "title": "Formula and reason",
-      "items": [
-       "Readable part by part",
-       "Auditable",
-       "Reusable"
-      ]
-     },
-     "bad_left": true,
      "beats": [
-      "formula",
-      "audit"
+      "broken version",
+      "only the product",
+      "every Pens row"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s24",
      "v": "stat",
-     "say": "Here is one more test: change the 50 to 60. The North Pens total must jump to 180. If the number stays put, the formula is not reading the range you think it reads.",
+     "say": "One more test: change the fifty to sixty. The North Pens total must jump to one hundred eighty.",
      "value": "180",
      "label": "change 50 to 60, the total must follow (assumed)",
      "beats": [
-      "60",
-      "180"
+      "fifty to sixty",
+      "must jump",
+      "one hundred eighty"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s25",
+     "v": "points",
+     "say": "If the total stays put, the formula is not reading the range you think it reads.",
+     "title": "IF IT DOES NOT MOVE",
+     "items": [
+      "The total stays put",
+      "Wrong range is read",
+      "Recheck every range"
+     ],
+     "beats": [
+      "stays put",
+      "not reading",
+      "the range"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     }
@@ -368,72 +524,78 @@
    "title": "Test on three rows",
    "scenes": [
     {
+     "id": "s26",
      "v": "stat",
-     "say": "Rule three: always test on three rows you can verify by hand before running on thousands. Three rows are small enough that you spot a mistake at once.",
+     "say": "Rule three: test on three rows you can verify by hand, before you run it on thousands.",
      "value": "3",
      "label": "sample rows, small enough to check by hand",
      "beats": [
-      "three",
+      "rule three",
+      "three rows",
       "thousands"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s27",
      "v": "points",
-     "say": "The second example is a price lookup. A price list has two items: P1 is Pens at 3, and P2 is Notebooks at 5. These are assumed numbers. We want the price of P2.",
+     "say": "Example two, assumed numbers: a price lookup. P one is Pens at three. P two is Notebooks at five.",
      "title": "PRICE LIST (ASSUMED)",
      "items": [
       "P1 · Pens · 3",
       "P2 · Notebooks · 5"
      ],
      "beats": [
-      "P1",
-      "P2"
+      "price lookup",
+      "P one",
+      "P two"
      ],
      "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
     },
     {
+     "id": "s28",
      "v": "quote",
-     "say": "Both vendors document XLOOKUP. The arguments are: what to find, where to look, what to return, and an optional text to show when nothing matches.",
+     "say": "Both vendors document XLOOKUP: what to find, where to look, what to return, and a not-found text.",
      "tag": "XLOOKUP",
      "text": "=XLOOKUP(\"P2\", A2:A3, C2:C3, \"Not found\")",
      "beats": [
       "XLOOKUP",
-      "find",
-      "return"
+      "where to look",
+      "not-found"
      ],
      "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
     },
     {
+     "id": "s29",
      "v": "compare",
-     "say": "Test two cases. The key P2 exists and must return 5. The key P9 does not exist and must return the text Not found, not some odd number.",
+     "say": "Test two cases. P two exists and must return five. P nine does not, and must say Not found.",
      "title": "TWO TESTS",
      "left": {
       "title": "Test A: P2",
       "items": [
-       "The formula finds P2",
-       "Returns 5",
-       "Matches the list"
+       "The key exists",
+       "Returns 5"
       ]
      },
      "right": {
       "title": "Test B: P9",
       "items": [
        "No such key",
-       "Returns Not found",
-       "No hidden error"
+       "Returns Not found"
       ]
      },
      "bad_left": false,
      "beats": [
-      "P2",
-      "P9"
+      "two cases",
+      "P two",
+      "P nine"
      ],
      "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
     },
     {
+     "id": "s30",
      "v": "flow",
-     "say": "Both pages say the default match mode is 0, an exact match. One mistyped character gives not found, instead of grabbing a similar row. For money, that is the safer behavior.",
+     "say": "Both help pages say the default match mode is zero, an exact match. No similar row gets grabbed.",
      "title": "EXACT MATCH",
      "nodes": [
       "Type P2",
@@ -443,132 +605,108 @@
      "caption": "The default mode is 0",
      "beats": [
       "default",
-      "exact"
+      "zero",
+      "exact match"
      ],
      "src": "https://support.google.com/docs/answer/12405947"
     },
     {
+     "id": "s31",
+     "v": "quote",
+     "say": "So one mistyped character gives Not found, instead of a wrong price. For money, that is safer.",
+     "tag": "WHY EXACT IS SAFER",
+     "text": "A typo gives Not found, not a wrong price.",
+     "beats": [
+      "mistyped",
+      "Not found",
+      "safer"
+     ],
+     "src": "https://support.google.com/docs/answer/12405947"
+    },
+    {
+     "id": "s32",
      "v": "points",
-     "say": "The third test is adding rows that must be excluded. Add West, Pens, 40 and the North total must still be 170. Add North, Notebooks, 30 and it must still be 170. Rows that do not fit must stay out. A good formula survives all of these checks.",
-     "title": "ADD ROWS THAT MUST STAY OUT",
+     "say": "Third test: add rows that must stay out. Add West, Pens, forty. The total must stay one hundred seventy.",
+     "title": "ADD A ROW THAT MUST STAY OUT",
      "items": [
       "Add West · Pens · 40",
-      "Total stays 170",
-      "Add North · Notebooks · 30",
       "Total stays 170"
      ],
      "beats": [
-      "West",
-      "170"
+      "third test",
+      "West, Pens, forty",
+      "one hundred seventy"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s33",
+     "v": "stat",
+     "say": "Now add North, Notebooks, thirty. Wrong product, so the total must still read one hundred seventy.",
+     "value": "170",
+     "label": "still 170 after rows that must stay out (assumed)",
+     "beats": [
+      "North, Notebooks, thirty",
+      "wrong product",
+      "still"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s34",
+     "v": "flow",
+     "say": "Three tests in all: samples match your sum, a changed value moves the total, excluded rows do not.",
+     "title": "THE THREE TESTS",
+     "nodes": [
+      "Samples match your sum",
+      "Changed value moves it",
+      "Excluded rows do not"
+     ],
+     "caption": "Pass all three, then trust it",
+     "beats": [
+      "three tests",
+      "changed value",
+      "excluded rows"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     }
    ]
   },
   {
-   "title": "Go deeper",
+   "title": "Go deeper: traps in a total",
    "scenes": [
     {
+     "id": "s35",
      "v": "stat",
-     "say": "One limit to know. Microsoft's page notes XLOOKUP is not available in Excel 2016 and Excel 2019. If AI hands you this function on an older version, you will see an error.",
+     "say": "One limit to know. Microsoft notes XLOOKUP is not available in Excel two thousand sixteen or two thousand nineteen.",
      "value": "2016 · 2019",
      "label": "no XLOOKUP, per Microsoft's note",
      "beats": [
-      "2016",
-      "2019"
+      "limit",
+      "two thousand sixteen",
+      "two thousand nineteen"
      ],
      "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
      "layer": "expert"
     },
     {
+     "id": "s36",
      "v": "quote",
-     "say": "Google Sheets' SUMIFS page states one limit: returning a sum across multiple columns is not supported. If you need to add several columns, the formula AI gives you must work another way.",
-     "tag": "GOOGLE SHEETS PAGE",
-     "text": "Returning sum across multiple columns is not supported.",
+     "say": "On those versions, an AI formula built on XLOOKUP gives an error. So always name your version.",
+     "tag": "TELL IT YOUR VERSION",
+     "text": "Name your app and version in every prompt.",
      "beats": [
-      "limit",
-      "several columns"
+      "those versions",
+      "error",
+      "name your version"
      ],
-     "src": "https://support.google.com/docs/answer/3238496",
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
      "layer": "expert"
     },
     {
+     "id": "s37",
      "v": "compare",
-     "say": "A slip AI often makes is swapping argument order. In SUMIFS the range to add comes first. In SUMIF it comes third. Always check the order against the documentation.",
-     "title": "SUMIFS VS SUMIF",
-     "left": {
-      "title": "SUMIFS",
-      "items": [
-       "Add-range: 1st",
-       "Many conditions",
-       "Pairs come after"
-      ]
-     },
-     "right": {
-      "title": "SUMIF",
-      "items": [
-       "Add-range: 3rd",
-       "One condition",
-       "Range, then criteria"
-      ]
-     },
-     "bad_left": false,
-     "beats": [
-      "third",
-      "first"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
-     "layer": "expert"
-    },
-    {
-     "v": "points",
-     "say": "Never trust a total blindly. Four traps that the documentation backs up: ranges of different sizes, swapped argument order, wildcard characters catching extra rows, and a version without that function.",
-     "title": "4 TRAPS IN A TOTAL",
-     "items": [
-      "Ranges differ in size",
-      "Swapped argument order",
-      "Wildcards catch extra rows",
-      "Version lacks the function"
-     ],
-     "beats": [
-      "four",
-      "ranges"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
-     "layer": "expert"
-    },
-    {
-     "v": "terminal",
-     "say": "The official wildcard example: a star after the letter A catches both Apples and Artichokes. For Tom, 5 plus 15 gives 20. The star is handy, but it can easily catch too much.",
-     "title": "THE STAR CATCHES MORE",
-     "nodes": [
-      "The star",
-      "Apples",
-      "Artichokes"
-     ],
-     "caption": "Check against the official example",
-     "beats": [
-      "20",
-      "star"
-     ],
-     "term": {
-      "title": "example from Microsoft's page",
-      "cwd": "~",
-      "lines": [
-       {
-        "cmd": "=SUMIFS(A2:A9,B2:B9,\"=A*\",C2:C9,\"Tom\")"
-       },
-       {
-        "out": "20  Apples 5 + Artichokes 15"
-       }
-      ]
-     },
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
-     "layer": "expert"
-    },
-    {
-     "v": "compare",
-     "say": "Same job, different argument names. Excel calls it if_not_found, while Google Sheets calls it missing_value. Both default to #N/A. Always tell the AI which app you are using, and which version, so it picks a function that exists for you.",
+     "say": "Same job, different names. Excel says if_not_found, Google Sheets says missing_value. Both default to the N/A error.",
      "title": "SAME JOB, OTHER NAMES",
      "left": {
       "title": "XLOOKUP in Excel",
@@ -588,38 +726,167 @@
      },
      "bad_left": false,
      "beats": [
-      "#N/A",
-      "app"
+      "same job",
+      "missing_value",
+      "N/A"
      ],
      "src": "https://support.google.com/docs/answer/12405947",
      "layer": "expert"
     },
     {
+     "id": "s38",
      "v": "quote",
-     "say": "Microsoft's Copilot in Excel page describes a plan mode that lets you review and confirm the approach before starting. Build that same pause into every AI request you make.",
+     "say": "Google's Sheets page also states a limit: returning a sum across multiple columns is not supported.",
+     "tag": "GOOGLE SHEETS PAGE",
+     "text": "Returning sum across multiple columns is not supported.",
+     "beats": [
+      "limit",
+      "multiple columns",
+      "not supported"
+     ],
+     "src": "https://support.google.com/docs/answer/3238496",
+     "layer": "expert"
+    },
+    {
+     "id": "s39",
+     "v": "compare",
+     "say": "A common slip is argument order. In SUMIFS, the range to add comes first. In SUMIF, it comes third.",
+     "title": "SUMIFS VS SUMIF",
+     "left": {
+      "title": "SUMIFS",
+      "items": [
+       "Add-range: 1st",
+       "Many conditions"
+      ]
+     },
+     "right": {
+      "title": "SUMIF",
+      "items": [
+       "Add-range: 3rd",
+       "One condition"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "argument order",
+      "first",
+      "third"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s40",
+     "v": "points",
+     "say": "Four traps the docs back up: mismatched range sizes, swapped order, greedy wildcards, and missing functions.",
+     "title": "4 TRAPS IN A TOTAL",
+     "items": [
+      "Ranges differ in size",
+      "Swapped argument order",
+      "Wildcards catch extra rows",
+      "Version lacks the function"
+     ],
+     "beats": [
+      "range sizes",
+      "swapped order",
+      "wildcards",
+      "missing functions"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s41",
+     "v": "terminal",
+     "say": "Microsoft's wildcard example: A star catches Apples and Artichokes. For Tom, five plus fifteen gives twenty.",
+     "title": "THE STAR CATCHES MORE",
+     "nodes": [
+      "The star",
+      "Apples",
+      "Artichokes"
+     ],
+     "caption": "The official example",
+     "term": {
+      "title": "example from Microsoft's page",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "=SUMIFS(A2:A9,B2:B9,\"=A*\",C2:C9,\"Tom\")"
+       },
+       {
+        "out": "20  Apples 5 + Artichokes 15"
+       }
+      ]
+     },
+     "beats": [
+      "A star",
+      "Apples and Artichokes",
+      "twenty"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s42",
+     "v": "stat",
+     "say": "That twenty is right for the example. On your data, the same star can catch rows you never meant.",
+     "value": "20",
+     "label": "official example: 5 + 15, Apples + Artichokes",
+     "beats": [
+      "twenty",
+      "your data",
+      "catch rows"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s43",
+     "v": "flow",
+     "say": "So check a star by hand. List what it matches, confirm each row belongs, then trust the sum.",
+     "title": "CHECK THE STAR",
+     "nodes": [
+      "List the matches",
+      "Confirm each row",
+      "Then trust the sum"
+     ],
+     "caption": "Wildcards can catch too much",
+     "beats": [
+      "by hand",
+      "each row",
+      "trust the sum"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s44",
+     "v": "quote",
+     "say": "Microsoft's Copilot in Excel page describes a plan mode: review and confirm the approach before starting.",
      "tag": "MICROSOFT COPILOT PAGE",
      "text": "Review and confirm the approach before starting.",
      "beats": [
+      "Copilot",
       "plan mode",
-      "confirm",
-      "pause"
+      "confirm"
      ],
      "src": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
      "layer": "expert"
     },
     {
-     "v": "flow",
-     "say": "A short routine to remember. Describe the columns and ask for a formula. Test on three rows you added yourself. Only when they match, run it on the whole sheet, still keeping private data out.",
-     "title": "THE 3-STEP ROUTINE",
-     "nodes": [
-      "Describe and ask",
-      "Test on 3 rows",
-      "Run all if it matches"
+     "id": "s45",
+     "v": "points",
+     "say": "Build that same pause into every AI request: read the plan, check the formula, then run it.",
+     "title": "BUILD IN A PAUSE",
+     "items": [
+      "Read the plan",
+      "Check the formula",
+      "Then run it"
      ],
-     "caption": "Just three steps",
      "beats": [
-      "three",
-      "match"
+      "same pause",
+      "check the formula",
+      "run it"
      ],
      "src": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
      "layer": "expert"
@@ -627,60 +894,104 @@
    ]
   },
   {
-   "title": "Recap",
+   "title": "From now on, you can prove any AI total yourself",
    "scenes": [
     {
+     "id": "s46",
+     "v": "quote",
+     "say": "Next episode: how to write a prompt that gets better answers. Subscribe so you don't miss it.",
+     "tag": "NEXT EPISODE",
+     "text": "Next: how to write a prompt",
+     "beats": [
+      "next episode",
+      "write a prompt",
+      "subscribe"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s47",
+     "v": "flow",
+     "say": "To recap: describe the columns and ask for a formula. Test on three rows. Then run it on everything.",
+     "title": "RECAP: THE 3-STEP ROUTINE",
+     "nodes": [
+      "Describe and ask",
+      "Test on 3 rows",
+      "Run on everything"
+     ],
+     "caption": "Keep private data out",
+     "beats": [
+      "recap",
+      "three rows",
+      "run it"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a"
+    },
+    {
+     "id": "s48",
      "v": "points",
-     "say": "To recap. Describe columns, not data. Ask for a formula with an explanation. Test on three rows you can check. Do not trust a total until you compare it, and keep private data out.",
-     "title": "RECAP",
+     "say": "And the four rules: describe columns, explain the formula, test three rows, keep private data out.",
+     "title": "THE 4 RULES",
      "items": [
       "Describe columns, not data",
       "Formula plus explanation",
-      "Test on three rows",
+      "Test on 3 rows",
       "Keep private data out"
      ],
      "beats": [
-      "columns",
-      "three rows"
+      "four rules",
+      "test three rows",
+      "private data"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
-     "v": "flow",
-     "say": "Remember the three tests. First, the sample rows must match your hand sum. Second, change one value and the total must follow it. Third, add rows that must stay out, and the total must not move.",
-     "title": "THE THREE TESTS",
-     "nodes": [
-      "Samples match hand sum",
-      "Change a value, total follows",
-      "Excluded rows, total stays"
-     ],
-     "caption": "Pass all three, then trust it",
+     "id": "s49",
+     "v": "stat",
+     "say": "Your hand sum is the referee. One hundred twenty plus fifty must match the formula: one hundred seventy.",
+     "value": "170",
+     "label": "120 + 50: your hand sum is the referee (assumed)",
      "beats": [
-      "three",
-      "total"
+      "hand sum",
+      "one hundred twenty plus fifty",
+      "one hundred seventy"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s50",
      "v": "points",
-     "say": "So, was the total from AI right? Now you can prove it yourself. Try this today: take three rows, add them by hand, and compare with the formula AI wrote.",
+     "say": "Try this today: take three rows, add them by hand, and compare with the formula AI wrote.",
      "title": "TRY THIS NOW",
      "items": [
       "Take 3 sample rows",
       "Add them by hand",
-      "Compare with the AI formula",
-      "Mismatch: fix it"
+      "Compare with the AI formula"
      ],
      "beats": [
-      "total",
-      "three rows"
+      "try this today",
+      "by hand",
+      "compare"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s51",
+     "v": "quote",
+     "say": "AI said two hundred fifty, your hand said one hundred seventy: next time, test three rows before trusting a total.",
+     "tag": "TAKEAWAY",
+     "text": "Test three rows before you trust any total.",
+     "beats": [
+      "two hundred fifty",
+      "one hundred seventy",
+      "test three rows"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     }
    ]
   }
  ],
- "format": "mistakes",
+ "format": "troubleshooting",
  "value_types": [
   "calculation",
   "comparison_table",

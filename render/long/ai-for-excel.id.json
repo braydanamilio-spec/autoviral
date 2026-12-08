@@ -17,33 +17,46 @@
  },
  "chapters": [
   {
-   "title": "Pengantar",
+   "title": "Dua ratus lima puluh atau seratus tujuh puluh",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "AI memberi Anda sebuah total, tetapi apakah benar? Jangan dulu percaya. Di akhir video, Anda bisa mengecek jawaban spreadsheet dari AI dalam tiga langkah sederhana.",
+     "say": "AI bilang totalmu dua ratus lima puluh. Tapi benarkah? Jawaban sebenarnya seratus tujuh puluh.",
      "lines": [
-      "AI MEMBERI",
-      "SEBUAH TOTAL?"
+      "AI BILANG 250.",
+      "TOTAL ASLI: 170?"
      ],
-     "tag": "AI DAN SPREADSHEET",
+     "tag": "AI DENGAN SPREADSHEET · DATA ASUMSI",
+     "hook": {
+      "from": 250,
+      "from_label": "TOTAL DARI AI",
+      "to": 170,
+      "to_label": "TOTAL ASLI"
+     },
+     "beats": [
+      "dua ratus lima puluh",
+      "seratus tujuh puluh",
+      "percaya"
+     ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "Ini kesalahan yang lazim. Orang menempel seluruh lembar kerja ke obrolan, menerima angka yang kembali, lalu lanjut. Kebiasaan yang lebih aman adalah mendeskripsikan kolom dan menguji jawabannya sendiri.",
+     "say": "Inilah kesalahan yang umum. Orang menempel seluruh lembar, menerima angkanya, lalu tidak pernah mengujinya.",
      "title": "DUA CARA KERJA",
      "left": {
       "title": "Kebiasaan berisiko",
       "items": [
        "Tempel seluruh lembar",
-       "Percaya pada angkanya",
+       "Terima angkanya",
        "Tidak pernah menguji"
       ]
      },
      "right": {
-      "title": "Kebiasaan lebih aman",
+      "title": "Kebiasaan aman",
       "items": [
        "Deskripsikan kolom",
        "Minta rumus",
@@ -52,25 +65,54 @@
      },
      "bad_left": true,
      "beats": [
-      "menempel",
-      "mendeskripsikan"
+      "kesalahan yang umum",
+      "menempel seluruh lembar",
+      "tidak pernah mengujinya"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s03",
+     "v": "stat",
+     "say": "Solusinya kecil: tiga baris contoh yang bisa kamu jumlahkan manual, sebelum percaya pada total apa pun.",
+     "value": "3 BARIS",
+     "label": "dijumlahkan manual sebelum percaya total",
+     "beats": [
+      "Solusinya kecil",
+      "tiga baris contoh",
+      "manual"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s04",
+     "v": "quote",
+     "say": "Satu baris tambahan dari wilayah Selatan saja cukup untuk mengubah seratus tujuh puluh menjadi dua ratus lima puluh.",
+     "tag": "DATA ASUMSI",
+     "text": "Satu baris Selatan mengubah 170 jadi 250.",
+     "beats": [
+      "baris tambahan",
+      "Selatan",
+      "dua ratus lima puluh"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s05",
      "v": "points",
-     "say": "Kita bahas empat aturan. Deskripsikan kolom, bukan datanya. Minta rumus beserta penjelasan. Uji pada tiga baris yang bisa Anda jumlahkan sendiri. Dan jauhkan data pribadi dari obrolan. Tiap aturan punya contoh kecil yang bisa dicoba dalam dua menit.",
+     "say": "Empat aturan hari ini: deskripsikan kolom, minta rumus, uji pada tiga baris, dan jauhkan data pribadi.",
      "title": "4 ATURAN",
      "items": [
       "Deskripsikan kolom, bukan data",
-      "Rumus plus penjelasan",
-      "Uji 3 baris, hitung manual",
+      "Minta rumus",
+      "Uji pada 3 baris",
       "Jauhkan data pribadi"
      ],
      "beats": [
-      "kolom",
+      "deskripsikan kolom",
       "rumus",
-      "tiga baris"
+      "tiga baris",
+      "data pribadi"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     }
@@ -80,87 +122,126 @@
    "title": "Deskripsikan, jangan tempel",
    "scenes": [
     {
+     "id": "s06",
      "v": "quote",
-     "say": "Aturan satu: deskripsikan kolomnya, bukan datanya. Cukup katakan kolom A adalah kota, kolom B produk, dan kolom C jumlah penjualan.",
+     "say": "Aturan satu: deskripsikan kolomnya, bukan datanya. Kolom A adalah wilayah, B produk, C jumlah.",
      "tag": "ATURAN 1: DESKRIPSIKAN",
-     "text": "Kolom A Kota. Kolom B Produk. Kolom C Jumlah.",
+     "text": "Kolom A adalah Wilayah. Kolom B adalah Produk. Kolom C adalah Jumlah.",
      "beats": [
-      "kolom A",
-      "produk",
+      "Aturan satu",
+      "Kolom A",
       "jumlah"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s07",
      "v": "terminal",
-     "say": "Prompt yang baik menyebut nama kolom, menyatakan tujuan, dan meminta penjelasan. Isinya tanpa nama pelanggan, tanpa baris asli, dan tanpa hal pribadi.",
+     "say": "Prompt yang baik menyebut nama kolom, menyatakan tujuan, dan meminta AI menjelaskan setiap bagiannya.",
      "title": "PROMPT YANG BAIK",
      "nodes": [
       "Sebut kolom",
       "Nyatakan tujuan",
       "Minta penjelasan"
      ],
-     "caption": "Tanpa baris asli",
-     "beats": [
-      "kolom",
-      "penjelasan"
-     ],
+     "caption": "Tanpa baris asli di dalamnya",
      "term": {
       "title": "ilustrasi",
       "cwd": "~",
       "lines": [
        {
-        "out": "Kolom: A Kota, B Produk, C Jumlah"
+        "out": "Kolom: A Wilayah, B Produk, C Jumlah"
        },
        {
-        "out": "Tujuan: total Jakarta dan Pulpen"
+        "out": "Tujuan: total untuk Utara dan Pulpen"
        },
        {
         "out": "Tulis rumus, jelaskan tiap bagian"
        }
       ]
      },
+     "beats": [
+      "nama kolom",
+      "tujuan",
+      "menjelaskan"
+     ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
-     "v": "stat",
-     "say": "Kenapa perlu hati-hati? Untuk paket konsumen ChatGPT, halaman bantuan OpenAI menyebut konten Anda bisa dipakai melatih modelnya kecuali Anda menolak. Lembar kerja yang ditempel juga termasuk konten.",
-     "value": "MENOLAK",
-     "label": "paket konsumen bisa melatih dari konten kecuali Anda menolak",
+     "id": "s08",
+     "v": "points",
+     "say": "Perhatikan apa yang tidak ada: tanpa nama pelanggan, tanpa baris asli, dan sama sekali tanpa data pribadi.",
+     "title": "APA YANG TIDAK ADA",
+     "items": [
+      "Tanpa nama pelanggan",
+      "Tanpa baris asli",
+      "Tanpa data pribadi"
+     ],
      "beats": [
+      "nama pelanggan",
+      "baris asli",
+      "data pribadi"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s09",
+     "v": "stat",
+     "say": "Kenapa harus hati-hati? Di paket konsumen ChatGPT, kontenmu bisa melatih modelnya kecuali kamu menolak.",
+     "value": "MENOLAK",
+     "label": "paket konsumen bisa melatih model kecuali kamu menolak",
+     "beats": [
+      "paket konsumen",
       "melatih",
       "menolak"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     },
     {
+     "id": "s10",
+     "v": "quote",
+     "say": "Spreadsheet yang ditempel juga termasuk konten. Jadi tolak penggunaan datamu, dan tetap tempel sesedikit mungkin.",
+     "tag": "HALAMAN BANTUAN OPENAI",
+     "text": "Spreadsheet yang ditempel juga konten.",
+     "beats": [
+      "ditempel",
+      "konten",
+      "sesedikit mungkin"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "id": "s11",
      "v": "points",
-     "say": "Lalu apa yang aman disampaikan ke AI? Nama kolom dan artinya. Tujuan dalam kata-kata biasa. Dan aplikasi serta versi yang Anda pakai, karena fungsi yang tersedia berbeda antarversi.",
-     "title": "APA YANG DISAMPAIKAN",
+     "say": "Jadi apa yang aman dibagikan? Nama kolom dan artinya, tujuan dengan kata sederhana, serta versi aplikasimu.",
+     "title": "APA YANG DIKATAKAN",
      "items": [
       "Nama kolom dan artinya",
-      "Tujuan dalam kata biasa",
+      "Tujuan dengan kata sederhana",
       "Aplikasi dan versinya"
      ],
      "beats": [
-      "nama kolom",
-      "versi"
+      "Nama kolom",
+      "tujuan",
+      "versi aplikasi"
      ],
      "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
     },
     {
+     "id": "s12",
      "v": "flow",
-     "say": "Bahkan setelah menolak, simpan baris asli di komputer Anda sendiri. Ganti nama orang dengan label, buang pengenal, dan pakai beberapa baris contoh rekaan untuk mencoba rumusnya.",
+     "say": "Simpan baris asli di komputermu. Ganti nama dengan label, buang pengenal, dan coba dengan baris rekaan.",
      "title": "DATA TETAP DI RUMAH",
      "nodes": [
       "Lembar asli tetap di rumah",
-      "Deskripsikan kolom saja",
+      "Nama jadi label",
       "Coba baris rekaan"
      ],
-     "caption": "Baris asli tak pernah keluar",
+     "caption": "Baris asli tidak pernah keluar",
      "beats": [
-      "nama",
-      "rekaan"
+      "komputermu",
+      "label",
+      "baris rekaan"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     }
@@ -170,96 +251,137 @@
    "title": "Rumus plus penjelasan",
    "scenes": [
     {
+     "id": "s13",
      "v": "quote",
-     "say": "Aturan dua: minta rumus beserta penjelasan, bukan sekadar angka. Angka polos tidak memberi apa pun untuk dicek, sedangkan rumus bisa Anda baca bagian demi bagian.",
+     "say": "Aturan dua: minta rumus beserta penjelasan. Angka mentah tidak memberimu apa pun untuk diperiksa.",
      "tag": "ATURAN 2: TANYA KENAPA",
      "text": "Tulis rumusnya dan jelaskan tiap bagian.",
      "beats": [
-      "rumus",
-      "penjelasan"
+      "Aturan dua",
+      "penjelasan",
+      "Angka mentah"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s14",
+     "v": "compare",
+     "say": "Rumus bisa kamu baca, audit, dan pakai ulang. Angka mentah hanya bisa kamu terima begitu saja.",
+     "title": "ANGKA MENTAH ATAU RUMUS",
+     "left": {
+      "title": "Hanya angka",
+      "items": [
+       "Tidak ada yang dibaca",
+       "Hanya bisa diterima"
+      ]
+     },
+     "right": {
+      "title": "Rumus dan alasan",
+      "items": [
+       "Bisa dibaca",
+       "Bisa diaudit",
+       "Bisa dipakai ulang"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "baca",
+      "audit",
+      "pakai ulang"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s15",
      "v": "title",
-     "say": "Sekarang contoh kerja dengan angka rekaan. Hanya tiga baris, cukup kecil untuk dijumlahkan di kepala. Tujuannya: total Pulpen yang terjual di Jakarta.",
+     "say": "Sekarang contoh nyata dengan angka rekaan: tiga baris, cukup kecil untuk dijumlahkan di kepala.",
      "lines": [
-      "CONTOH",
-      "KERJA"
+      "CONTOH KERJA:",
+      "3 BARIS"
      ],
      "tag": "DATA ASUMSI",
+     "beats": [
+      "contoh",
+      "rekaan",
+      "tiga baris"
+     ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s16",
      "v": "points",
-     "say": "Ini tiga baris contohnya. Jakarta, Pulpen, 120. Surabaya, Pulpen, 80. Jakarta, Pulpen, 50. Hanya dua baris milik Jakarta, dan keduanya Pulpen.",
+     "say": "Utara, Pulpen, seratus dua puluh. Selatan, Pulpen, delapan puluh. Utara, Pulpen, lima puluh. Tujuannya: hanya Pulpen Utara.",
      "title": "3 BARIS CONTOH (ASUMSI)",
      "items": [
-      "Jakarta · Pulpen · 120",
-      "Surabaya · Pulpen · 80",
-      "Jakarta · Pulpen · 50"
+      "Utara · Pulpen · 120",
+      "Selatan · Pulpen · 80",
+      "Utara · Pulpen · 50"
      ],
      "beats": [
-      "120",
-      "80",
-      "50"
+      "seratus dua puluh",
+      "delapan puluh",
+      "lima puluh",
+      "Pulpen Utara"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s17",
      "v": "terminal",
-     "say": "AI menyarankan fungsi SUMIFS. Halaman Microsoft memberi sintaksnya: rentang yang dijumlahkan lebih dulu, lalu pasangan rentang kriteria dan kriterianya.",
+     "say": "AI menyarankan SUMIFS. Menurut halaman Microsoft, rentang yang dijumlahkan ada di depan, lalu pasangan kriteria.",
      "title": "RUMUS DARI AI",
      "nodes": [
       "Rentang dijumlahkan",
       "Kriteria 1",
       "Kriteria 2"
      ],
-     "caption": "Rentang yang dijumlahkan didahulukan",
-     "beats": [
-      "SUMIFS",
-      "rentang",
-      "kriteria"
-     ],
+     "caption": "Rentang yang dijumlahkan di depan",
      "term": {
       "title": "ilustrasi",
       "cwd": "~",
       "lines": [
        {
-        "cmd": "=SUMIFS(C2:C4,A2:A4,\"Jakarta\",B2:B4,\"Pulpen\")"
+        "cmd": "=SUMIFS(C2:C4,A2:A4,\"North\",B2:B4,\"Pens\")"
        },
        {
-        "out": "jumlahkan kolom C jika A = Jakarta dan B = Pulpen"
+        "out": "jumlahkan kolom C jika A North dan B Pens"
        }
       ]
      },
+     "beats": [
+      "SUMIFS",
+      "rentang yang dijumlahkan",
+      "pasangan kriteria"
+     ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s18",
      "v": "flow",
-     "say": "Baca penjelasannya bagian demi bagian. C2 sampai C4 adalah rentang yang dijumlahkan. Pasangan pertama menguji apakah kotanya Jakarta. Pasangan kedua menguji apakah produknya Pulpen.",
+     "say": "Baca bagian demi bagian. Jumlahkan C dua sampai C empat, di mana A sama dengan North dan B sama dengan Pens.",
      "title": "BACA BAGIAN DEMI BAGIAN",
      "nodes": [
       "Jumlahkan C2 sampai C4",
-      "A sama dengan Jakarta",
-      "B sama dengan Pulpen"
+      "A sama dengan North",
+      "B sama dengan Pens"
      ],
      "caption": "Hanya baris yang lolos kedua uji dijumlahkan",
      "beats": [
-      "dijumlahkan",
-      "Jakarta",
-      "Pulpen"
+      "C dua sampai C empat",
+      "North",
+      "Pens"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s19",
      "v": "compare",
-     "say": "Halaman Google Sheets menjelaskan urutan yang sama: rentang yang dijumlahkan lebih dulu, lalu pasangan rentang dan kriteria. Sebuah baris dihitung hanya jika memenuhi semua syarat.",
+     "say": "Halaman Google Sheets menjelaskan urutan yang sama. Sebuah baris dihitung hanya jika memenuhi setiap syarat.",
      "title": "DUA HALAMAN BANTUAN",
      "left": {
       "title": "Halaman Excel",
       "items": [
-       "Rentang dijumlahkan dulu",
+       "Rentang jumlah dulu",
        "Pasangan: rentang, kriteria",
        "Ukuran rentang harus sama"
       ]
@@ -267,98 +389,132 @@
      "right": {
       "title": "Halaman Sheets",
       "items": [
-       "Rentang dijumlahkan dulu",
+       "Rentang jumlah dulu",
        "Pasangan: rentang, kriteria",
-       "Semua syarat terpenuhi"
+       "Semua syarat harus terpenuhi"
       ]
      },
      "bad_left": false,
      "beats": [
-      "urutan",
-      "syarat"
+      "urutan yang sama",
+      "dihitung",
+      "setiap syarat"
      ],
      "src": "https://support.google.com/docs/answer/3238496"
     },
     {
+     "id": "s20",
      "v": "stat",
-     "say": "Sekarang cek dengan tangan. Baris Jakarta dan Pulpen bernilai 120 dan 50. Seratus dua puluh tambah lima puluh adalah 170. Rumusnya harus menghasilkan tepat 170.",
+     "say": "Sekarang cek manual. Baris Pulpen Utara adalah seratus dua puluh dan lima puluh. Totalnya seratus tujuh puluh.",
      "value": "170",
-     "label": "120 + 50, dijumlah manual (data asumsi)",
+     "label": "120 + 50, dijumlahkan manual (data asumsi)",
      "beats": [
-      "120",
-      "50"
+      "cek manual",
+      "seratus dua puluh dan lima puluh",
+      "seratus tujuh puluh"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s21",
      "v": "terminal",
-     "say": "Tempel rumusnya ke sebuah sel dan lihat hasilnya. 170 cocok. Kalau yang muncul 250, rumusnya ikut menjumlahkan baris Surabaya, artinya ada syarat yang hilang.",
-     "title": "BANDINGKAN DENGAN HITUNGAN ANDA",
+     "say": "Tempel rumus ke dalam sel. Hasilnya seratus tujuh puluh, cocok dengan jumlah manualmu.",
+     "title": "BANDINGKAN DENGAN JUMLAHMU",
      "nodes": [
-      "Tempel",
-      "Cocokkan 170",
-      "Tangkap 250"
+      "Tempel rumus",
+      "Baca 170",
+      "Cocok dengan jumlah manual"
      ],
-     "caption": "Satu syarat hilang sudah cukup",
-     "beats": [
-      "170",
-      "250"
-     ],
+     "caption": "Angka sama, rumus lolos",
      "term": {
       "title": "ilustrasi",
       "cwd": "~",
       "lines": [
        {
-        "cmd": "=SUMIFS(C2:C4,A2:A4,\"Jakarta\",B2:B4,\"Pulpen\")"
+        "cmd": "=SUMIFS(C2:C4,A2:A4,\"North\",B2:B4,\"Pens\")"
        },
        {
-        "out": "170  cocok dengan hitungan manual"
-       },
-       {
-        "cmd": "=SUMIFS(C2:C4,B2:B4,\"Pulpen\")"
-       },
-       {
-        "out": "250  salah: Surabaya ikut dijumlah"
+        "out": "170  cocok dengan jumlah manual"
        }
       ]
      },
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
-    },
-    {
-     "v": "compare",
-     "say": "Jawaban yang layak dipercaya punya rumus yang bisa dibaca, bukan hanya angka. Dengan rumus, Anda bisa mengauditnya, memakainya ulang, dan melihat persis di mana letak salahnya.",
-     "title": "ANGKA POLOS ATAU RUMUS",
-     "left": {
-      "title": "Angka saja",
-      "items": [
-       "Tak ada yang dibaca",
-       "Tak bisa diaudit",
-       "Tak bisa dipakai ulang"
-      ]
-     },
-     "right": {
-      "title": "Rumus dan alasan",
-      "items": [
-       "Terbaca bagian demi bagian",
-       "Bisa diaudit",
-       "Bisa dipakai ulang"
-      ]
-     },
-     "bad_left": true,
      "beats": [
-      "rumus",
-      "audit"
+      "tempel",
+      "seratus tujuh puluh",
+      "cocok"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s22",
      "v": "stat",
-     "say": "Ini satu uji lagi: ubah 50 jadi 60. Total Pulpen di Jakarta harus melompat ke 180. Kalau angkanya diam saja, rumus itu tidak membaca rentang yang Anda kira.",
-     "value": "180",
-     "label": "ubah 50 jadi 60, total harus mengikuti (asumsi)",
+     "say": "Tapi kalau kamu melihat dua ratus lima puluh, baris Selatan ikut masuk. Ada syarat yang hilang.",
+     "value": "250",
+     "label": "salah: baris Selatan ikut dijumlahkan (asumsi)",
      "beats": [
-      "60",
-      "180"
+      "dua ratus lima puluh",
+      "baris Selatan",
+      "syarat yang hilang"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s23",
+     "v": "terminal",
+     "say": "Inilah versi yang rusak. Ia hanya memeriksa produk, sehingga setiap baris Pulpen ikut dijumlahkan.",
+     "title": "RUMUS YANG RUSAK",
+     "nodes": [
+      "Uji wilayah hilang",
+      "Hanya Pulpen diperiksa",
+      "Selatan ikut dijumlahkan"
+     ],
+     "caption": "Satu syarat hilang sudah cukup",
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "=SUMIFS(C2:C4,B2:B4,\"Pens\")"
+       },
+       {
+        "out": "250  salah: Selatan ikut dijumlahkan"
+       }
+      ]
+     },
+     "beats": [
+      "versi yang rusak",
+      "hanya memeriksa produk",
+      "setiap baris Pulpen"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s24",
+     "v": "stat",
+     "say": "Satu uji lagi: ubah lima puluh menjadi enam puluh. Total Pulpen Utara harus naik jadi seratus delapan puluh.",
+     "value": "180",
+     "label": "ubah 50 jadi 60, total harus ikut (asumsi)",
+     "beats": [
+      "lima puluh menjadi enam puluh",
+      "harus naik",
+      "seratus delapan puluh"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s25",
+     "v": "points",
+     "say": "Kalau totalnya diam di tempat, rumus itu tidak membaca rentang yang kamu kira.",
+     "title": "JIKA TIDAK BERGERAK",
+     "items": [
+      "Total diam di tempat",
+      "Rentang salah terbaca",
+      "Periksa ulang tiap rentang"
+     ],
+     "beats": [
+      "diam di tempat",
+      "tidak membaca",
+      "rentang"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     }
@@ -368,72 +524,78 @@
    "title": "Uji pada tiga baris",
    "scenes": [
     {
+     "id": "s26",
      "v": "stat",
-     "say": "Aturan tiga: selalu uji pada tiga baris yang bisa Anda periksa manual sebelum menjalankan pada ribuan baris. Tiga baris cukup kecil sehingga kesalahan langsung terlihat.",
+     "say": "Aturan tiga: uji pada tiga baris yang bisa kamu verifikasi manual, sebelum menjalankannya pada ribuan baris.",
      "value": "3",
      "label": "baris contoh, cukup kecil untuk dicek manual",
      "beats": [
-      "tiga",
+      "Aturan tiga",
+      "tiga baris",
       "ribuan"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s27",
      "v": "points",
-     "say": "Contoh kedua adalah pencarian harga. Daftar harga punya dua barang: P1 adalah Pulpen seharga 3, dan P2 adalah Buku seharga 5. Ini angka asumsi. Kita ingin harga P2.",
+     "say": "Contoh dua, angka asumsi: pencarian harga. P satu adalah Pulpen seharga tiga. P dua adalah Buku seharga lima.",
      "title": "DAFTAR HARGA (ASUMSI)",
      "items": [
       "P1 · Pulpen · 3",
       "P2 · Buku · 5"
      ],
      "beats": [
-      "P1",
-      "P2"
+      "pencarian harga",
+      "P satu",
+      "P dua"
      ],
      "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
     },
     {
+     "id": "s28",
      "v": "quote",
-     "say": "Kedua vendor mendokumentasikan XLOOKUP. Argumennya: apa yang dicari, di mana mencari, apa yang dikembalikan, dan teks opsional untuk ditampilkan saat tidak ada yang cocok.",
+     "say": "Kedua vendor mendokumentasikan XLOOKUP: apa yang dicari, di mana mencarinya, apa yang dikembalikan, dan teks tidak ditemukan.",
      "tag": "XLOOKUP",
-     "text": "=XLOOKUP(\"P2\", A2:A3, C2:C3, \"Tidak ada\")",
+     "text": "=XLOOKUP(\"P2\", A2:A3, C2:C3, \"Not found\")",
      "beats": [
       "XLOOKUP",
-      "dicari",
-      "dikembalikan"
+      "di mana mencarinya",
+      "teks tidak ditemukan"
      ],
      "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
     },
     {
+     "id": "s29",
      "v": "compare",
-     "say": "Uji dua kasus. Kunci P2 ada, dan harus mengembalikan 5. Kunci P9 tidak ada, dan harus mengembalikan teks Tidak ada, bukan angka aneh.",
-     "title": "DUA PENGECEKAN",
+     "say": "Uji dua kasus. P dua ada dan harus mengembalikan lima. P sembilan tidak ada, dan harus menjawab Not found.",
+     "title": "DUA KASUS",
      "left": {
       "title": "Uji A: P2",
       "items": [
-       "Rumus menemukan P2",
-       "Mengembalikan 5",
-       "Cocok dengan daftar"
+       "Kuncinya ada",
+       "Mengembalikan 5"
       ]
      },
      "right": {
       "title": "Uji B: P9",
       "items": [
-       "Kunci tak ada",
-       "Mengembalikan Tidak ada",
-       "Tanpa galat tersembunyi"
+       "Kunci tidak ada",
+       "Mengembalikan Not found"
       ]
      },
      "bad_left": false,
      "beats": [
-      "P2",
-      "P9"
+      "dua kasus",
+      "P dua",
+      "P sembilan"
      ],
      "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
     },
     {
+     "id": "s30",
      "v": "flow",
-     "say": "Kedua halaman menyebut mode pencocokan bawaannya 0, yaitu cocok persis. Salah ketik satu karakter menghasilkan tidak ditemukan, bukan mengambil baris yang mirip. Untuk urusan uang, itu perilaku yang lebih aman.",
+     "say": "Kedua halaman bantuan menyebut mode pencocokan bawaan adalah nol, yaitu persis. Tidak ada baris mirip yang terambil.",
      "title": "COCOK PERSIS",
      "nodes": [
       "Ketik P2",
@@ -443,132 +605,108 @@
      "caption": "Mode bawaannya 0",
      "beats": [
       "bawaan",
+      "nol",
       "persis"
      ],
      "src": "https://support.google.com/docs/answer/12405947"
     },
     {
+     "id": "s31",
+     "v": "quote",
+     "say": "Jadi satu karakter yang salah ketik menghasilkan Not found, bukan harga yang salah. Untuk uang, itu lebih aman.",
+     "tag": "KENAPA PERSIS LEBIH AMAN",
+     "text": "Salah ketik menghasilkan Not found, bukan harga salah.",
+     "beats": [
+      "salah ketik",
+      "Not found",
+      "lebih aman"
+     ],
+     "src": "https://support.google.com/docs/answer/12405947"
+    },
+    {
+     "id": "s32",
      "v": "points",
-     "say": "Uji ketiga adalah menambah baris yang harus dikecualikan. Tambah Bandung, Pulpen, 40, dan total Jakarta tetap 170. Tambah Jakarta, Buku, 30, dan tetap 170. Baris yang tidak cocok harus tetap di luar. Rumus yang baik lolos semua pengecekan ini.",
-     "title": "TAMBAH BARIS YANG HARUS TERKECUALI",
+     "say": "Uji ketiga: tambahkan baris yang harus tetap di luar. Tambah Barat, Pulpen, empat puluh. Total harus tetap seratus tujuh puluh.",
+     "title": "TAMBAH BARIS YANG HARUS DI LUAR",
      "items": [
-      "Tambah Bandung · Pulpen · 40",
-      "Total tetap 170",
-      "Tambah Jakarta · Buku · 30",
+      "Tambah Barat · Pulpen · 40",
       "Total tetap 170"
      ],
      "beats": [
-      "Bandung",
-      "170"
+      "Uji ketiga",
+      "Barat, Pulpen, empat puluh",
+      "seratus tujuh puluh"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s33",
+     "v": "stat",
+     "say": "Sekarang tambah Utara, Buku, tiga puluh. Produknya salah, jadi total harus tetap seratus tujuh puluh.",
+     "value": "170",
+     "label": "tetap 170 setelah baris yang harus di luar (asumsi)",
+     "beats": [
+      "Utara, Buku, tiga puluh",
+      "Produknya salah",
+      "tetap"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s34",
+     "v": "flow",
+     "say": "Jadi ada tiga uji: contoh cocok dengan jumlahmu, nilai yang diubah menggeser total, baris yang dikecualikan tidak.",
+     "title": "TIGA UJI",
+     "nodes": [
+      "Contoh cocok jumlahmu",
+      "Nilai berubah geser total",
+      "Baris dikecualikan tidak"
+     ],
+     "caption": "Lolos ketiganya, baru percaya",
+     "beats": [
+      "tiga uji",
+      "nilai yang diubah",
+      "dikecualikan"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     }
    ]
   },
   {
-   "title": "Lebih dalam",
+   "title": "Lebih dalam: jebakan dalam total",
    "scenes": [
     {
+     "id": "s35",
      "v": "stat",
-     "say": "Satu batasan yang perlu diketahui. Catatan Microsoft menyebut XLOOKUP tidak tersedia di Excel 2016 dan Excel 2019. Kalau AI memberi Anda fungsi ini di versi lama, Anda akan melihat galat.",
+     "say": "Satu batasan perlu diketahui. Microsoft mencatat XLOOKUP tidak tersedia di Excel dua ribu enam belas atau dua ribu sembilan belas.",
      "value": "2016 · 2019",
      "label": "tanpa XLOOKUP, menurut catatan Microsoft",
      "beats": [
-      "2016",
-      "2019"
+      "batasan",
+      "dua ribu enam belas",
+      "dua ribu sembilan belas"
      ],
      "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
      "layer": "expert"
     },
     {
+     "id": "s36",
      "v": "quote",
-     "say": "Halaman SUMIFS di Google Sheets menyatakan satu batasan: mengembalikan jumlah lintas beberapa kolom tidak didukung. Kalau Anda perlu menjumlah beberapa kolom, rumus dari AI harus bekerja dengan cara lain.",
-     "tag": "HALAMAN GOOGLE SHEETS",
-     "text": "Menjumlah lintas beberapa kolom tidak didukung.",
+     "say": "Di versi itu, rumus AI berbasis XLOOKUP menghasilkan galat. Jadi selalu sebutkan versimu.",
+     "tag": "SEBUTKAN VERSIMU",
+     "text": "Sebutkan aplikasi dan versi di setiap prompt.",
      "beats": [
-      "batasan",
-      "beberapa kolom"
+      "versi itu",
+      "galat",
+      "sebutkan versimu"
      ],
-     "src": "https://support.google.com/docs/answer/3238496",
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
      "layer": "expert"
     },
     {
+     "id": "s37",
      "v": "compare",
-     "say": "Kesalahan yang sering dibuat AI adalah menukar urutan argumen. Di SUMIFS, rentang yang dijumlahkan ada di urutan pertama. Di SUMIF, ia di urutan ketiga. Selalu cek urutannya pada dokumentasi.",
-     "title": "SUMIFS VS SUMIF",
-     "left": {
-      "title": "SUMIFS",
-      "items": [
-       "Rentang jumlah: ke-1",
-       "Banyak syarat",
-       "Pasangan menyusul"
-      ]
-     },
-     "right": {
-      "title": "SUMIF",
-      "items": [
-       "Rentang jumlah: ke-3",
-       "Satu syarat",
-       "Rentang, lalu kriteria"
-      ]
-     },
-     "bad_left": false,
-     "beats": [
-      "ketiga",
-      "pertama"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
-     "layer": "expert"
-    },
-    {
-     "v": "points",
-     "say": "Jangan pernah percaya sebuah total secara buta. Empat jebakan yang didukung dokumentasi: rentang beda ukuran, urutan argumen tertukar, karakter wildcard yang menangkap baris tambahan, dan versi tanpa fungsi itu.",
-     "title": "4 JEBAKAN DALAM SEBUAH TOTAL",
-     "items": [
-      "Rentang beda ukuran",
-      "Urutan argumen tertukar",
-      "Wildcard menangkap baris lain",
-      "Versi tanpa fungsi itu"
-     ],
-     "beats": [
-      "empat",
-      "rentang"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
-     "layer": "expert"
-    },
-    {
-     "v": "terminal",
-     "say": "Contoh wildcard resmi: tanda bintang setelah huruf A menangkap Apples dan Artichokes. Untuk Tom, 5 tambah 15 menghasilkan 20. Bintang itu praktis, tetapi gampang menangkap terlalu banyak.",
-     "title": "BINTANG MENANGKAP LEBIH",
-     "nodes": [
-      "Bintang",
-      "Apples",
-      "Artichokes"
-     ],
-     "caption": "Cek dengan contoh resmi",
-     "beats": [
-      "20",
-      "bintang"
-     ],
-     "term": {
-      "title": "contoh dari halaman Microsoft",
-      "cwd": "~",
-      "lines": [
-       {
-        "cmd": "=SUMIFS(A2:A9,B2:B9,\"=A*\",C2:C9,\"Tom\")"
-       },
-       {
-        "out": "20  Apples 5 + Artichokes 15"
-       }
-      ]
-     },
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
-     "layer": "expert"
-    },
-    {
-     "v": "compare",
-     "say": "Tugas sama, nama argumen berbeda. Excel menyebutnya if_not_found, sedangkan Google Sheets menyebutnya missing_value. Keduanya bawaannya #N/A. Selalu beri tahu AI aplikasi dan versi yang Anda pakai, supaya ia memilih fungsi yang memang ada untuk Anda.",
+     "say": "Tugas sama, nama berbeda. Excel menyebut if_not_found, Google Sheets menyebut missing_value. Keduanya bawaannya galat N/A.",
      "title": "TUGAS SAMA, NAMA LAIN",
      "left": {
       "title": "XLOOKUP di Excel",
@@ -588,38 +726,167 @@
      },
      "bad_left": false,
      "beats": [
-      "#N/A",
-      "aplikasi"
+      "Tugas sama",
+      "missing_value",
+      "N/A"
      ],
      "src": "https://support.google.com/docs/answer/12405947",
      "layer": "expert"
     },
     {
+     "id": "s38",
      "v": "quote",
-     "say": "Halaman Copilot di Excel dari Microsoft menjelaskan mode rencana yang memungkinkan Anda meninjau dan mengonfirmasi pendekatan sebelum mulai. Bangun jeda yang sama ke setiap permintaan AI Anda.",
-     "tag": "HALAMAN MICROSOFT COPILOT",
-     "text": "Tinjau dan konfirmasi pendekatan sebelum mulai.",
+     "say": "Halaman Google Sheets juga menyatakan batasan: mengembalikan jumlah dari beberapa kolom tidak didukung.",
+     "tag": "HALAMAN GOOGLE SHEETS",
+     "text": "Mengembalikan jumlah dari beberapa kolom tidak didukung.",
      "beats": [
+      "batasan",
+      "beberapa kolom",
+      "tidak didukung"
+     ],
+     "src": "https://support.google.com/docs/answer/3238496",
+     "layer": "expert"
+    },
+    {
+     "id": "s39",
+     "v": "compare",
+     "say": "Kesalahan umum adalah urutan argumen. Di SUMIFS, rentang jumlah ada di depan. Di SUMIF, ia ada di urutan ketiga.",
+     "title": "SUMIFS ATAU SUMIF",
+     "left": {
+      "title": "SUMIFS",
+      "items": [
+       "Rentang jumlah: ke-1",
+       "Banyak syarat"
+      ]
+     },
+     "right": {
+      "title": "SUMIF",
+      "items": [
+       "Rentang jumlah: ke-3",
+       "Satu syarat"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "urutan argumen",
+      "di depan",
+      "urutan ketiga"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s40",
+     "v": "points",
+     "say": "Empat jebakan yang didukung dokumentasi: ukuran rentang berbeda, urutan tertukar, wildcard rakus, dan fungsi yang tidak ada.",
+     "title": "4 JEBAKAN DALAM TOTAL",
+     "items": [
+      "Ukuran rentang berbeda",
+      "Urutan argumen tertukar",
+      "Wildcard menangkap baris lebih",
+      "Versi tanpa fungsinya"
+     ],
+     "beats": [
+      "ukuran rentang",
+      "urutan tertukar",
+      "wildcard",
+      "fungsi yang tidak ada"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s41",
+     "v": "terminal",
+     "say": "Contoh wildcard Microsoft: bintang menangkap Apples dan Artichokes. Untuk Tom, lima ditambah lima belas menjadi dua puluh.",
+     "title": "BINTANG MENANGKAP LEBIH",
+     "nodes": [
+      "Bintang",
+      "Apples",
+      "Artichokes"
+     ],
+     "caption": "Contoh resmi",
+     "term": {
+      "title": "contoh dari halaman Microsoft",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "=SUMIFS(A2:A9,B2:B9,\"=A*\",C2:C9,\"Tom\")"
+       },
+       {
+        "out": "20  Apples 5 + Artichokes 15"
+       }
+      ]
+     },
+     "beats": [
+      "bintang",
+      "Apples dan Artichokes",
+      "dua puluh"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s42",
+     "v": "stat",
+     "say": "Dua puluh itu benar untuk contohnya. Pada datamu, bintang yang sama bisa menangkap baris yang tidak kamu maksud.",
+     "value": "20",
+     "label": "contoh resmi: 5 + 15, Apples + Artichokes",
+     "beats": [
+      "dua puluh",
+      "datamu",
+      "menangkap baris"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s43",
+     "v": "flow",
+     "say": "Jadi periksa bintang secara manual. Daftar yang cocok, pastikan tiap baris memang pantas, baru percaya pada jumlahnya.",
+     "title": "PERIKSA BINTANGNYA",
+     "nodes": [
+      "Daftar yang cocok",
+      "Pastikan tiap baris",
+      "Baru percaya jumlahnya"
+     ],
+     "caption": "Wildcard bisa menangkap terlalu banyak",
+     "beats": [
+      "manual",
+      "tiap baris",
+      "percaya pada jumlahnya"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s44",
+     "v": "quote",
+     "say": "Halaman Copilot di Excel dari Microsoft menjelaskan mode rencana: tinjau dan konfirmasi pendekatan sebelum dimulai.",
+     "tag": "HALAMAN COPILOT MICROSOFT",
+     "text": "Tinjau dan konfirmasi pendekatan sebelum dimulai.",
+     "beats": [
+      "Copilot",
       "mode rencana",
-      "mengonfirmasi",
-      "jeda"
+      "konfirmasi"
      ],
      "src": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
      "layer": "expert"
     },
     {
-     "v": "flow",
-     "say": "Rutinitas singkat untuk diingat. Deskripsikan kolom dan minta rumus. Uji pada tiga baris yang Anda jumlahkan sendiri. Baru kalau cocok, jalankan pada seluruh lembar, tetap tanpa data pribadi.",
-     "title": "RUTINITAS 3 LANGKAH",
-     "nodes": [
-      "Deskripsikan dan minta",
-      "Uji pada 3 baris",
-      "Jalankan semua jika cocok"
+     "id": "s45",
+     "v": "points",
+     "say": "Sisipkan jeda yang sama di setiap permintaan AI: baca rencananya, periksa rumusnya, lalu jalankan.",
+     "title": "SISIPKAN JEDA",
+     "items": [
+      "Baca rencananya",
+      "Periksa rumusnya",
+      "Lalu jalankan"
      ],
-     "caption": "Hanya tiga langkah",
      "beats": [
-      "tiga",
-      "cocok"
+      "jeda yang sama",
+      "periksa rumusnya",
+      "jalankan"
      ],
      "src": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
      "layer": "expert"
@@ -627,60 +894,104 @@
    ]
   },
   {
-   "title": "Ringkasan",
+   "title": "Mulai sekarang, kamu bisa membuktikan total AI sendiri",
    "scenes": [
     {
+     "id": "s46",
+     "v": "quote",
+     "say": "Episode berikutnya: cara menulis prompt yang menghasilkan jawaban lebih baik. Subscribe agar tidak ketinggalan.",
+     "tag": "EPISODE BERIKUTNYA",
+     "text": "Selanjutnya: cara menulis prompt",
+     "beats": [
+      "Episode berikutnya",
+      "menulis prompt",
+      "Subscribe"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s47",
+     "v": "flow",
+     "say": "Singkatnya: deskripsikan kolom dan minta rumus. Uji pada tiga baris. Lalu jalankan pada semuanya.",
+     "title": "RINGKASAN: RUTINITAS 3 LANGKAH",
+     "nodes": [
+      "Deskripsikan dan minta",
+      "Uji pada 3 baris",
+      "Jalankan pada semua"
+     ],
+     "caption": "Jauhkan data pribadi",
+     "beats": [
+      "Singkatnya",
+      "tiga baris",
+      "jalankan"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a"
+    },
+    {
+     "id": "s48",
      "v": "points",
-     "say": "Ringkasnya. Deskripsikan kolom, bukan data. Minta rumus beserta penjelasan. Uji pada tiga baris yang bisa Anda cek. Jangan percaya total sebelum Anda membandingkannya, dan jauhkan data pribadi.",
-     "title": "RINGKASAN",
+     "say": "Dan empat aturannya: deskripsikan kolom, jelaskan rumus, uji tiga baris, jauhkan data pribadi.",
+     "title": "4 ATURAN",
      "items": [
       "Deskripsikan kolom, bukan data",
       "Rumus plus penjelasan",
-      "Uji pada tiga baris",
+      "Uji pada 3 baris",
       "Jauhkan data pribadi"
      ],
      "beats": [
-      "kolom",
-      "tiga baris"
+      "empat aturan",
+      "uji tiga baris",
+      "data pribadi"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
-     "v": "flow",
-     "say": "Ingat tiga ujinya. Pertama, baris contoh harus cocok dengan hitungan manual Anda. Kedua, ubah satu nilai dan total harus mengikutinya. Ketiga, tambah baris yang harus terkecualikan, dan total tidak boleh bergerak.",
-     "title": "TIGA UJI",
-     "nodes": [
-      "Contoh cocok hitungan manual",
-      "Ubah nilai, total mengikuti",
-      "Baris terkecuali, total tetap"
-     ],
-     "caption": "Lolos ketiganya, baru percaya",
+     "id": "s49",
+     "v": "stat",
+     "say": "Jumlah manualmu adalah wasitnya. Seratus dua puluh ditambah lima puluh harus cocok dengan rumus: seratus tujuh puluh.",
+     "value": "170",
+     "label": "120 + 50: jumlah manualmu adalah wasitnya (asumsi)",
      "beats": [
-      "tiga",
-      "total"
+      "jumlah manual",
+      "seratus dua puluh ditambah lima puluh",
+      "seratus tujuh puluh"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s50",
      "v": "points",
-     "say": "Jadi, apakah total dari AI benar? Sekarang Anda bisa membuktikannya sendiri. Coba hari ini: ambil tiga baris, jumlahkan dengan tangan, dan bandingkan dengan rumus yang ditulis AI.",
+     "say": "Coba hari ini: ambil tiga baris, jumlahkan manual, lalu bandingkan dengan rumus yang ditulis AI.",
      "title": "COBA SEKARANG",
      "items": [
       "Ambil 3 baris contoh",
-      "Jumlahkan dengan tangan",
-      "Bandingkan dengan rumus AI",
-      "Tidak cocok: perbaiki"
+      "Jumlahkan secara manual",
+      "Bandingkan dengan rumus AI"
      ],
      "beats": [
-      "total",
-      "tiga baris"
+      "hari ini",
+      "manual",
+      "bandingkan"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s51",
+     "v": "quote",
+     "say": "AI bilang dua ratus lima puluh, hitunganmu seratus tujuh puluh: mulai sekarang, uji tiga baris sebelum percaya total.",
+     "tag": "INTI",
+     "text": "Uji tiga baris sebelum percaya total apa pun.",
+     "beats": [
+      "dua ratus lima puluh",
+      "seratus tujuh puluh",
+      "uji tiga baris"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     }
    ]
   }
  ],
- "format": "mistakes",
+ "format": "troubleshooting",
  "value_types": [
   "calculation",
   "comparison_table",
@@ -693,12 +1004,12 @@
   {
    "url": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
    "verified": "2026-12-06",
-   "claim": "Sintaks SUMIFS, rentang jumlah lebih dulu, rentang kriteria sama ukuran, wildcard, contoh hasil 20"
+   "claim": "Sintaks SUMIFS, rentang jumlah dulu, rentang kriteria sama ukuran, wildcard, contoh hasil 20"
   },
   {
    "url": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
    "verified": "2026-12-06",
-   "claim": "Sintaks XLOOKUP, mode cocok bawaan 0, #N/A atau if_not_found, tidak ada di Excel 2016/2019"
+   "claim": "Sintaks XLOOKUP, pencocokan bawaan 0, #N/A atau if_not_found, tidak ada di Excel 2016/2019"
   },
   {
    "url": "https://support.google.com/docs/answer/3238496",
@@ -713,12 +1024,12 @@
   {
    "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
    "verified": "2026-12-06",
-   "claim": "Paket konsumen bisa melatih dari konten kecuali Anda menolak"
+   "claim": "Paket konsumen dapat melatih model dengan konten kecuali pengguna menolak"
   },
   {
    "url": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
    "verified": "2026-12-06",
-   "claim": "Mode rencana memungkinkan meninjau dan mengonfirmasi sebelum mulai"
+   "claim": "Mode rencana: tinjau dan konfirmasi pendekatan sebelum dimulai"
   }
  ],
  "native_review": false

@@ -17,28 +17,41 @@
  },
  "chapters": [
   {
-   "title": "Introdução",
+   "title": "Duzentos e cinquenta ou cento e setenta",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "A IA te deu um total, mas ele está certo? Ainda não confie. No fim do vídeo, você vai saber conferir qualquer resposta de planilha da IA em três passos simples.",
+     "say": "A IA diz que o seu total é duzentos e cinquenta. Mas está certo? A resposta real é cento e setenta.",
      "lines": [
-      "A IA TE DEU",
-      "UM TOTAL?"
+      "IA DIZ 250.",
+      "TOTAL REAL: 170?"
      ],
-     "tag": "IA COM PLANILHAS",
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+     "tag": "IA COM PLANILHAS · DADOS SUPOSTOS",
+     "hook": {
+      "from": 250,
+      "from_label": "TOTAL DA IA",
+      "to": 170,
+      "to_label": "TOTAL REAL"
+     },
+     "beats": [
+      "duzentos e cinquenta",
+      "cento e setenta",
+      "certo"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "Este é o erro de sempre. A pessoa cola a planilha inteira no chat, aceita o número que volta e segue em frente. O hábito mais seguro é descrever as colunas e testar a resposta por conta própria.",
+     "say": "Eis o erro comum. A pessoa cola a planilha inteira, aceita o número e nunca chega a testar.",
      "title": "DOIS HÁBITOS",
      "left": {
-      "title": "Hábito de risco",
+      "title": "Hábito arriscado",
       "items": [
        "Colar a planilha toda",
-       "Confiar no número",
+       "Aceitar o número",
        "Nunca testar"
       ]
      },
@@ -46,32 +59,62 @@
       "title": "Hábito seguro",
       "items": [
        "Descrever as colunas",
-       "Pedir uma fórmula",
+       "Pedir a fórmula",
        "Testar em 3 linhas"
       ]
      },
      "bad_left": true,
      "beats": [
-      "descrever"
+      "erro comum",
+      "cola a planilha inteira",
+      "nunca chega a testar"
      ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s03",
+     "v": "stat",
+     "say": "A solução é pequena: três linhas de exemplo que você soma à mão, antes de confiar em qualquer total.",
+     "value": "3 LINHAS",
+     "label": "somadas à mão antes de confiar num total",
+     "beats": [
+      "solução é pequena",
+      "três linhas de exemplo",
+      "à mão"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s04",
+     "v": "quote",
+     "say": "Uma única linha extra do Sul basta para transformar cento e setenta em duzentos e cinquenta.",
+     "tag": "DADOS SUPOSTOS",
+     "text": "Uma linha extra do Sul transforma 170 em 250.",
+     "beats": [
+      "linha extra",
+      "Sul",
+      "duzentos e cinquenta"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s05",
      "v": "points",
-     "say": "Vamos passar por quatro regras. Descreva colunas, não dados. Peça uma fórmula com explicação. Teste em três linhas que você consiga somar de cabeça. E deixe os dados privados fora do chat. Cada regra vem com um exemplo pequeno para fazer em dois minutos.",
+     "say": "Quatro regras hoje: descreva as colunas, peça a fórmula, teste em três linhas e não envie dados privados.",
      "title": "4 REGRAS",
      "items": [
       "Descreva colunas, não dados",
-      "Fórmula com explicação",
-      "Teste 3 linhas, some à mão",
-      "Dados privados ficam fora"
+      "Peça a fórmula",
+      "Teste em 3 linhas",
+      "Sem dados privados"
      ],
      "beats": [
-      "colunas",
+      "descreva as colunas",
       "fórmula",
-      "três linhas"
+      "três linhas",
+      "dados privados"
      ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     }
    ]
   },
@@ -79,27 +122,29 @@
    "title": "Descreva, não cole",
    "scenes": [
     {
+     "id": "s06",
      "v": "quote",
-     "say": "Regra um: descreva as colunas, não os dados. Basta dizer que a coluna A é a região, a B é o produto e a C é o valor em reais.",
+     "say": "Regra um: descreva as colunas, não os dados. A coluna A é região, B é produto, C é valor.",
      "tag": "REGRA 1: DESCREVA",
      "text": "A coluna A é Região. A coluna B é Produto. A coluna C é Valor.",
      "beats": [
+      "regra um",
       "coluna A",
-      "produto",
-      "reais"
+      "valor"
      ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s07",
      "v": "terminal",
-     "say": "Um bom prompt nomeia as colunas, diz o objetivo e pede uma explicação. Não leva nome de cliente, nem linhas reais, nem nada privado.",
+     "say": "Um bom prompt dá nome às colunas, diz o objetivo e pede que a IA explique cada parte.",
      "title": "UM BOM PROMPT",
      "nodes": [
-      "Nomeie as colunas",
-      "Diga o objetivo",
-      "Peça a explicação"
+      "Nomear colunas",
+      "Dizer o objetivo",
+      "Pedir explicação"
      ],
-     "caption": "Nenhuma linha real dentro",
+     "caption": "Nenhuma linha real aqui",
      "term": {
       "title": "ilustração",
       "cwd": "~",
@@ -108,58 +153,95 @@
         "out": "Colunas: A Região, B Produto, C Valor"
        },
        {
-        "out": "Objetivo: total do Norte e de Canetas"
+        "out": "Objetivo: total de Norte e Canetas"
        },
        {
-        "out": "Escreva uma fórmula e explique cada parte"
+        "out": "Escreva a fórmula e explique cada parte"
        }
       ]
      },
      "beats": [
-      "colunas",
-      "explicação"
+      "dá nome às colunas",
+      "objetivo",
+      "explique"
      ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
-     "v": "stat",
-     "say": "Por que tanto cuidado? Nos planos de consumidor do ChatGPT, a página de ajuda da OpenAI diz que seu conteúdo pode ser usado para treinar os modelos, a menos que você desative. Uma planilha colada também é conteúdo.",
-     "value": "DESATIVE",
-     "label": "planos de consumidor podem treinar com o conteúdo se você não desativar",
+     "id": "s08",
+     "v": "points",
+     "say": "Repare no que falta: nenhum nome de cliente, nenhuma linha real e nada de privado.",
+     "title": "O QUE FICA DE FORA",
+     "items": [
+      "Sem nomes de clientes",
+      "Sem linhas reais",
+      "Nada privado"
+     ],
      "beats": [
+      "nome de cliente",
+      "linha real",
+      "nada de privado"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s09",
+     "v": "stat",
+     "say": "Por que ter cuidado? Nos planos para consumidores do ChatGPT, seu conteúdo pode treinar os modelos se você não desativar.",
+     "value": "DESATIVE",
+     "label": "planos de consumidor podem treinar com o conteúdo, salvo se você desativar",
+     "beats": [
+      "planos para consumidores",
       "treinar",
-      "desative"
+      "desativar"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     },
     {
-     "v": "points",
-     "say": "Então o que dá para contar à IA? Os nomes das colunas e o que significam. O objetivo em palavras simples. E qual app e qual versão você usa, porque as funções disponíveis mudam de uma versão para outra.",
-     "title": "O QUE CONTAR A ELA",
-     "items": [
-      "Nomes e significado das colunas",
-      "O objetivo em palavras simples",
-      "Qual app e qual versão"
-     ],
+     "id": "s10",
+     "v": "quote",
+     "say": "Uma planilha colada também é conteúdo. Então desative o treino e, mesmo assim, cole o mínimo possível.",
+     "tag": "PÁGINA DE AJUDA DA OPENAI",
+     "text": "Uma planilha colada também é conteúdo.",
      "beats": [
-      "nomes das colunas",
-      "versão"
+      "planilha colada",
+      "conteúdo",
+      "cole o mínimo"
      ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-procx-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     },
     {
+     "id": "s11",
+     "v": "points",
+     "say": "Então o que é seguro compartilhar? Nomes e significado das colunas, o objetivo em palavras simples e a versão do aplicativo.",
+     "title": "O QUE CONTAR À IA",
+     "items": [
+      "Nomes e sentido das colunas",
+      "O objetivo em palavras simples",
+      "Qual app e versão"
+     ],
+     "beats": [
+      "Nomes e significado das colunas",
+      "objetivo",
+      "versão do aplicativo"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
+    },
+    {
+     "id": "s12",
      "v": "flow",
-     "say": "Mesmo depois de desativar, deixe as linhas reais no seu computador. Troque os nomes das pessoas por rótulos, tire os identificadores e use algumas linhas inventadas para experimentar a fórmula.",
+     "say": "Deixe as linhas reais no seu computador. Troque nomes por rótulos, tire identificadores e teste com linhas inventadas.",
      "title": "DADOS FICAM EM CASA",
      "nodes": [
       "A planilha real fica em casa",
-      "Só descreva as colunas",
-      "Teste com linhas inventadas"
+      "Nomes viram rótulos",
+      "Testar com linhas inventadas"
      ],
-     "caption": "As linhas reais não saem",
+     "caption": "Linhas reais não saem",
      "beats": [
-      "nomes",
-      "inventadas"
+      "seu computador",
+      "rótulos",
+      "linhas inventadas"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     }
@@ -169,45 +251,84 @@
    "title": "Fórmula com explicação",
    "scenes": [
     {
+     "id": "s13",
      "v": "quote",
-     "say": "Regra dois: peça uma fórmula com explicação, não só um número. Um número solto não dá nada para conferir, enquanto uma fórmula você lê parte por parte.",
+     "say": "Regra dois: peça a fórmula com uma explicação. Um número solto não dá nada para conferir.",
      "tag": "REGRA 2: PEÇA O PORQUÊ",
      "text": "Escreva a fórmula e explique cada parte.",
      "beats": [
-      "fórmula",
-      "explicação"
+      "regra dois",
+      "explicação",
+      "número solto"
      ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s14",
+     "v": "compare",
+     "say": "Uma fórmula você lê, audita e reaproveita. Um número solto, você só pode aceitar.",
+     "title": "NÚMERO SOLTO OU FÓRMULA",
+     "left": {
+      "title": "Só o número",
+      "items": [
+       "Nada para ler",
+       "Só aceitar"
+      ]
+     },
+     "right": {
+      "title": "Fórmula e motivo",
+      "items": [
+       "Legível",
+       "Auditável",
+       "Reutilizável"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "lê",
+      "audita",
+      "reaproveita"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s15",
      "v": "title",
-     "say": "Agora um exemplo prático, com números inventados. Só três linhas, pequenas o bastante para somar de cabeça. O objetivo é o total de Canetas vendidas na região Norte.",
+     "say": "Agora um exemplo prático com números inventados: três linhas, pequenas o bastante para somar de cabeça.",
      "lines": [
-      "EXEMPLO",
-      "PRÁTICO"
+      "EXEMPLO PRÁTICO:",
+      "3 LINHAS"
      ],
      "tag": "DADOS SUPOSTOS",
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+     "beats": [
+      "exemplo prático",
+      "inventados",
+      "três linhas"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s16",
      "v": "points",
-     "say": "Aqui estão as três linhas de amostra. Norte, Canetas, 120. Sul, Canetas, 80. Norte, Canetas, 50. Só duas linhas são do Norte, e as duas são de Canetas.",
-     "title": "3 LINHAS DE AMOSTRA (SUPOSTAS)",
+     "say": "Norte, Canetas, cento e vinte. Sul, Canetas, oitenta. Norte, Canetas, cinquenta. O objetivo: só Norte e Canetas.",
+     "title": "3 LINHAS DE EXEMPLO (SUPOSTAS)",
      "items": [
       "Norte · Canetas · 120",
       "Sul · Canetas · 80",
       "Norte · Canetas · 50"
      ],
      "beats": [
-      "120",
-      "80",
-      "50"
+      "cento e vinte",
+      "oitenta",
+      "cinquenta",
+      "Norte e Canetas"
      ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s17",
      "v": "terminal",
-     "say": "A IA sugere a função SOMASES. A página da Microsoft em português traz a sintaxe, com ponto e vírgula entre os argumentos: primeiro o intervalo a somar, depois pares de intervalo de critérios e critério.",
+     "say": "A IA sugere SUMIFS. A página da Microsoft diz que o intervalo a somar vem primeiro, depois os pares de critérios.",
      "title": "A FÓRMULA DA IA",
      "nodes": [
       "Intervalo a somar",
@@ -220,7 +341,7 @@
       "cwd": "~",
       "lines": [
        {
-        "cmd": "=SOMASES(C2:C4;A2:A4;\"Norte\";B2:B4;\"Canetas\")"
+        "cmd": "=SUMIFS(C2:C4,A2:A4,\"North\",B2:B4,\"Pens\")"
        },
        {
         "out": "soma a coluna C onde A é Norte e B é Canetas"
@@ -228,32 +349,34 @@
       ]
      },
      "beats": [
-      "SOMASES",
+      "SUMIFS",
       "intervalo a somar",
-      "critério"
+      "pares de critérios"
      ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s18",
      "v": "flow",
-     "say": "Leia a explicação parte por parte. C2 a C4 é o intervalo a somar. O primeiro par pergunta se a região é igual a Norte. O segundo par pergunta se o produto é igual a Canetas.",
+     "say": "Leia parte por parte. Some de C dois a C quatro, onde A é Norte e B é Canetas.",
      "title": "LEIA PARTE POR PARTE",
      "nodes": [
-      "Soma C2 a C4",
+      "Somar C2 a C4",
       "A igual a Norte",
       "B igual a Canetas"
      ],
-     "caption": "Só as linhas que passam nos dois testes entram",
+     "caption": "Só linhas que passam nos dois testes entram",
      "beats": [
-      "soma",
+      "C dois a C quatro",
       "Norte",
       "Canetas"
      ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s19",
      "v": "compare",
-     "say": "A página do Google Planilhas descreve a mesma ordem: primeiro o intervalo a somar, depois pares de intervalo e critério. Uma linha só conta quando atende a todas as condições.",
+     "say": "A página do Google Planilhas descreve a mesma ordem. Uma linha só conta se cumprir todas as condições.",
      "title": "DUAS PÁGINAS DE AJUDA",
      "left": {
       "title": "Página do Excel",
@@ -273,93 +396,127 @@
      },
      "bad_left": false,
      "beats": [
-      "ordem",
-      "condições"
+      "mesma ordem",
+      "linha só conta",
+      "todas as condições"
      ],
      "src": "https://support.google.com/docs/answer/3238496"
     },
     {
+     "id": "s20",
      "v": "stat",
-     "say": "Agora confira à mão. As linhas de Canetas do Norte são 120 e 50. Cento e vinte mais cinquenta dá 170. A fórmula tem que devolver exatamente 170.",
+     "say": "Agora confira à mão. As linhas de Norte e Canetas são cento e vinte e cinquenta. Juntas, cento e setenta.",
      "value": "170",
-     "label": "120 + 50, somado à mão (dados supostos)",
+     "label": "120 + 50, somados à mão (dados supostos)",
      "beats": [
-      "120",
-      "50"
+      "à mão",
+      "cento e vinte e cinquenta",
+      "cento e setenta"
      ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s21",
      "v": "terminal",
-     "say": "Cole a fórmula numa célula e olhe o resultado. 170 bate. Se aparecer 250, a fórmula somou também a linha do Sul, o que significa que falta uma condição.",
+     "say": "Cole a fórmula numa célula. Ela devolve cento e setenta, que bate com a sua soma à mão.",
      "title": "COMPARE COM A SUA SOMA",
      "nodes": [
-      "Cole",
-      "Compare o 170",
-      "Pegue o 250"
+      "Cole a fórmula",
+      "Leia 170",
+      "Bate com a soma"
      ],
-     "caption": "Uma condição faltando já basta",
+     "caption": "Mesmo número, fórmula aprovada",
      "term": {
       "title": "ilustração",
       "cwd": "~",
       "lines": [
        {
-        "cmd": "=SOMASES(C2:C4;A2:A4;\"Norte\";B2:B4;\"Canetas\")"
+        "cmd": "=SUMIFS(C2:C4,A2:A4,\"North\",B2:B4,\"Pens\")"
        },
        {
         "out": "170  bate com a soma à mão"
-       },
-       {
-        "cmd": "=SOMASES(C2:C4;B2:B4;\"Canetas\")"
-       },
-       {
-        "out": "250  errado: somou o Sul"
        }
       ]
      },
      "beats": [
-      "170",
-      "250"
+      "Cole a fórmula",
+      "cento e setenta",
+      "bate"
      ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
-     "v": "compare",
-     "say": "Uma resposta confiável tem uma fórmula que você consegue ler, e não só um número. Com a fórmula, dá para auditar, reaproveitar e ver exatamente onde errou.",
-     "title": "NÚMERO SOLTO OU FÓRMULA",
-     "left": {
-      "title": "Só o número",
-      "items": [
-       "Nada para ler",
-       "Não dá para auditar",
-       "Não dá para reaproveitar"
-      ]
-     },
-     "right": {
-      "title": "Fórmula e motivo",
-      "items": [
-       "Legível parte por parte",
-       "Auditável",
-       "Reaproveitável"
-      ]
-     },
-     "bad_left": true,
-     "beats": [
-      "fórmula",
-      "auditar"
-     ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
-    },
-    {
+     "id": "s22",
      "v": "stat",
-     "say": "Mais um teste: mude o 50 para 60. O total de Canetas do Norte tem que ir para 180. Se o número não se mexer, a fórmula não está lendo o intervalo que você pensa.",
-     "value": "180",
-     "label": "mude 50 para 60 e o total tem que acompanhar (suposto)",
+     "say": "Mas se aparecer duzentos e cinquenta, a linha do Sul entrou na conta. Falta uma condição.",
+     "value": "250",
+     "label": "errado: a linha do Sul foi somada (suposto)",
      "beats": [
-      "60",
-      "180"
+      "duzentos e cinquenta",
+      "linha do Sul",
+      "Falta uma condição"
      ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s23",
+     "v": "terminal",
+     "say": "Eis a versão quebrada. Ela confere só o produto, então toda linha de Canetas é somada.",
+     "title": "A FÓRMULA QUEBRADA",
+     "nodes": [
+      "Falta o teste da região",
+      "Só Canetas é conferido",
+      "O Sul entra na soma"
+     ],
+     "caption": "Uma condição faltando basta",
+     "term": {
+      "title": "ilustração",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "=SUMIFS(C2:C4,B2:B4,\"Pens\")"
+       },
+       {
+        "out": "250  errado: o Sul foi somado"
+       }
+      ]
+     },
+     "beats": [
+      "versão quebrada",
+      "só o produto",
+      "toda linha de Canetas"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s24",
+     "v": "stat",
+     "say": "Mais um teste: troque o cinquenta por sessenta. O total de Norte e Canetas tem de subir para cento e oitenta.",
+     "value": "180",
+     "label": "troque 50 por 60, o total deve acompanhar (suposto)",
+     "beats": [
+      "cinquenta por sessenta",
+      "tem de subir",
+      "cento e oitenta"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s25",
+     "v": "points",
+     "say": "Se o total não se mexe, a fórmula não está lendo o intervalo que você pensa que ela lê.",
+     "title": "SE NÃO SE MEXER",
+     "items": [
+      "O total fica parado",
+      "Lê o intervalo errado",
+      "Reveja cada intervalo"
+     ],
+     "beats": [
+      "não se mexe",
+      "não está lendo",
+      "intervalo"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     }
    ]
   },
@@ -367,72 +524,78 @@
    "title": "Teste em três linhas",
    "scenes": [
     {
+     "id": "s26",
      "v": "stat",
-     "say": "Regra três: sempre teste em três linhas que você consiga verificar à mão antes de rodar em milhares. Três linhas são pequenas o bastante para o erro aparecer na hora.",
+     "say": "Regra três: teste em três linhas que você consegue conferir à mão, antes de rodar em milhares.",
      "value": "3",
-     "label": "linhas de amostra, pequenas para conferir à mão",
+     "label": "linhas de exemplo, pequenas para conferir à mão",
      "beats": [
-      "três",
+      "regra três",
+      "três linhas",
       "milhares"
      ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s27",
      "v": "points",
-     "say": "O segundo exemplo é uma busca de preço. Uma tabela de preços tem dois itens: P1 é Canetas por 3 e P2 é Cadernos por 5. São números supostos. Queremos o preço de P2.",
-     "title": "TABELA DE PREÇOS (SUPOSTA)",
+     "say": "Exemplo dois, números supostos: uma busca de preço. P um é Canetas a três. P dois é Cadernos a cinco.",
+     "title": "LISTA DE PREÇOS (SUPOSTA)",
      "items": [
       "P1 · Canetas · 3",
       "P2 · Cadernos · 5"
      ],
      "beats": [
-      "P1",
-      "P2"
+      "busca de preço",
+      "P um",
+      "P dois"
      ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-procx-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
     },
     {
+     "id": "s28",
      "v": "quote",
-     "say": "As duas empresas documentam a busca de nova geração, que no Excel em português se chama PROCX. Os argumentos são: o que procurar, onde procurar, o que devolver e um texto opcional para quando nada bater.",
-     "tag": "PROCX",
-     "text": "=PROCX(\"P2\"; A2:A3; C2:C3; \"Não há\")",
+     "say": "As duas empresas documentam o XLOOKUP: o que achar, onde procurar, o que devolver e um texto de não encontrado.",
+     "tag": "XLOOKUP",
+     "text": "=XLOOKUP(\"P2\", A2:A3, C2:C3, \"Not found\")",
      "beats": [
-      "PROCX",
-      "procurar",
-      "devolver"
+      "XLOOKUP",
+      "onde procurar",
+      "não encontrado"
      ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-procx-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
     },
     {
+     "id": "s29",
      "v": "compare",
-     "say": "Faça dois testes. A chave P2 existe e tem que devolver 5. A chave P9 não existe e tem que devolver o texto Não encontrado, e não um número esquisito.",
+     "say": "Teste dois casos. P dois existe e deve devolver cinco. P nove não existe e deve dizer Not found.",
      "title": "DOIS TESTES",
      "left": {
       "title": "Teste A: P2",
       "items": [
-       "A fórmula acha o P2",
-       "Devolve 5",
-       "Bate com a tabela"
+       "A chave existe",
+       "Devolve 5"
       ]
      },
      "right": {
       "title": "Teste B: P9",
       "items": [
        "Chave inexistente",
-       "Devolve Não encontrado",
-       "Sem erro escondido"
+       "Devolve Not found"
       ]
      },
      "bad_left": false,
      "beats": [
-      "P2",
-      "P9"
+      "dois casos",
+      "P dois",
+      "P nove"
      ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-procx-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
     },
     {
+     "id": "s30",
      "v": "flow",
-     "say": "As duas páginas dizem que o modo de correspondência padrão é 0, a correspondência exata. Um caractere digitado errado dá não encontrado, em vez de pegar uma linha parecida. Em se tratando de dinheiro, é o comportamento mais seguro.",
+     "say": "As duas páginas dizem que o modo de correspondência padrão é zero, a exata. Nenhuma linha parecida é pega.",
      "title": "CORRESPONDÊNCIA EXATA",
      "nodes": [
       "Digite P2",
@@ -442,132 +605,108 @@
      "caption": "O modo padrão é 0",
      "beats": [
       "padrão",
+      "zero",
       "exata"
      ],
      "src": "https://support.google.com/docs/answer/12405947"
     },
     {
+     "id": "s31",
+     "v": "quote",
+     "say": "Assim, um caractere digitado errado dá Not found, em vez de um preço errado. Com dinheiro, isso é mais seguro.",
+     "tag": "POR QUE EXATO É MAIS SEGURO",
+     "text": "Um erro de digitação dá Not found, não um preço errado.",
+     "beats": [
+      "digitado errado",
+      "Not found",
+      "mais seguro"
+     ],
+     "src": "https://support.google.com/docs/answer/12405947"
+    },
+    {
+     "id": "s32",
      "v": "points",
-     "say": "O terceiro teste é acrescentar linhas que devem ficar de fora. Some Oeste, Canetas, 40 e o total do Norte tem que continuar 170. Some Norte, Cadernos, 30 e continua 170. Linha que não se encaixa tem que ficar fora. Uma boa fórmula sobrevive a todos esses testes.",
-     "title": "ACRESCENTE LINHAS QUE DEVEM FICAR DE FORA",
+     "say": "Terceiro teste: some linhas que devem ficar de fora. Inclua Oeste, Canetas, quarenta. O total segue cento e setenta.",
+     "title": "INCLUA UMA LINHA QUE DEVE FICAR DE FORA",
      "items": [
-      "Some Oeste · Canetas · 40",
-      "Total continua 170",
-      "Some Norte · Cadernos · 30",
-      "Total continua 170"
+      "Inclua Oeste · Canetas · 40",
+      "O total segue 170"
      ],
      "beats": [
-      "Oeste",
-      "170"
+      "Terceiro teste",
+      "Oeste, Canetas, quarenta",
+      "cento e setenta"
      ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s33",
+     "v": "stat",
+     "say": "Agora inclua Norte, Cadernos, trinta. Produto errado, então o total deve continuar cento e setenta.",
+     "value": "170",
+     "label": "ainda 170 após linhas que devem ficar de fora (suposto)",
+     "beats": [
+      "Norte, Cadernos, trinta",
+      "Produto errado",
+      "continuar"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s34",
+     "v": "flow",
+     "say": "No total, três testes: os exemplos batem com a sua soma, um valor alterado move o total, linhas excluídas não.",
+     "title": "OS TRÊS TESTES",
+     "nodes": [
+      "Exemplos batem com a soma",
+      "Valor alterado move o total",
+      "Linhas excluídas não movem"
+     ],
+     "caption": "Passou nos três? Pode confiar",
+     "beats": [
+      "três testes",
+      "valor alterado",
+      "linhas excluídas"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     }
    ]
   },
   {
-   "title": "Aprofundando",
+   "title": "Mais fundo: armadilhas num total",
    "scenes": [
     {
+     "id": "s35",
      "v": "stat",
-     "say": "Um limite a conhecer. A nota da Microsoft diz que o PROCX não está disponível no Excel 2016 nem no Excel 2019. Se a IA te entregar essa função numa versão mais antiga, você verá um erro.",
+     "say": "Um limite importante. A Microsoft informa que o XLOOKUP não existe no Excel dois mil e dezesseis nem dois mil e dezenove.",
      "value": "2016 · 2019",
-     "label": "sem PROCX, segundo a nota da Microsoft",
-     "beats": [
-      "2016",
-      "2019"
-     ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-procx-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
-     "layer": "expert"
-    },
-    {
-     "v": "quote",
-     "say": "A página do SOMASES no Google Planilhas aponta um limite: devolver soma de várias colunas não é suportado. Se você precisa somar várias colunas, a fórmula que a IA der tem que funcionar de outro jeito.",
-     "tag": "PÁGINA DO GOOGLE PLANILHAS",
-     "text": "Devolver soma de várias colunas não é suportado.",
+     "label": "sem XLOOKUP, segundo a Microsoft",
      "beats": [
       "limite",
-      "várias colunas"
+      "dois mil e dezesseis",
+      "dois mil e dezenove"
      ],
-     "src": "https://support.google.com/docs/answer/3238496",
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
      "layer": "expert"
     },
     {
+     "id": "s36",
+     "v": "quote",
+     "say": "Nessas versões, uma fórmula de IA com XLOOKUP dá erro. Por isso, sempre diga a sua versão.",
+     "tag": "INFORME A SUA VERSÃO",
+     "text": "Diga o app e a versão em todo prompt.",
+     "beats": [
+      "Nessas versões",
+      "erro",
+      "diga a sua versão"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+     "layer": "expert"
+    },
+    {
+     "id": "s37",
      "v": "compare",
-     "say": "Um deslize comum da IA é trocar a ordem dos argumentos. No SOMASES o intervalo a somar vem primeiro. No SOMASE ele vem em terceiro. Sempre confira a ordem na documentação.",
-     "title": "SOMASES X SOMASE",
-     "left": {
-      "title": "SOMASES",
-      "items": [
-       "Intervalo a somar: 1º",
-       "Várias condições",
-       "Os pares vêm depois"
-      ]
-     },
-     "right": {
-      "title": "SOMASE",
-      "items": [
-       "Intervalo a somar: 3º",
-       "Uma condição",
-       "Intervalo, depois critério"
-      ]
-     },
-     "bad_left": false,
-     "beats": [
-      "terceiro",
-      "primeiro"
-     ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somase-169b8c99-c05c-4483-a712-1697a653039b",
-     "layer": "expert"
-    },
-    {
-     "v": "points",
-     "say": "Nunca confie num total às cegas. Quatro armadilhas que a documentação confirma: intervalos de tamanhos diferentes, ordem dos argumentos trocada, curingas que pegam linhas a mais e uma versão sem aquela função.",
-     "title": "4 ARMADILHAS NUM TOTAL",
-     "items": [
-      "Intervalos de tamanhos diferentes",
-      "Ordem dos argumentos trocada",
-      "Curingas pegam linhas a mais",
-      "Versão sem a função"
-     ],
-     "beats": [
-      "quatro",
-      "intervalos"
-     ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b",
-     "layer": "expert"
-    },
-    {
-     "v": "terminal",
-     "say": "O exemplo oficial do curinga: um asterisco depois da letra A pega Maçãs e Alcachofras. Para o vendedor Diogo, 5 mais 15 dá 20. O asterisco é prático, mas pode pegar coisa demais.",
-     "title": "O ASTERISCO PEGA MAIS",
-     "nodes": [
-      "O asterisco",
-      "Maçãs",
-      "Alcachofras"
-     ],
-     "caption": "Confira com o exemplo oficial",
-     "term": {
-      "title": "exemplo da página da Microsoft",
-      "cwd": "~",
-      "lines": [
-       {
-        "cmd": "=SOMASES(A2:A9;B2:B9;\"=A*\";C2:C9;\"Diogo\")"
-       },
-       {
-        "out": "20  Maçãs 5 + Alcachofras 15"
-       }
-      ]
-     },
-     "beats": [
-      "20",
-      "asterisco"
-     ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b",
-     "layer": "expert"
-    },
-    {
-     "v": "compare",
-     "say": "Mesma tarefa, nomes de argumento diferentes. Na página em inglês do Excel o argumento se chama if_not_found, e na do Google Planilhas, missing_value. Os dois devolvem #N/A por padrão. Diga sempre à IA qual app e qual versão você usa, para ela escolher uma função que exista para você.",
+     "say": "Mesma tarefa, nomes diferentes. O Excel usa if_not_found, o Google Planilhas usa missing_value. Os dois assumem o erro N/A.",
      "title": "MESMA TAREFA, OUTROS NOMES",
      "left": {
       "title": "XLOOKUP no Excel",
@@ -587,38 +726,167 @@
      },
      "bad_left": false,
      "beats": [
-      "if_not_found",
-      "missing_value"
+      "Mesma tarefa",
+      "missing_value",
+      "N/A"
      ],
      "src": "https://support.google.com/docs/answer/12405947",
      "layer": "expert"
     },
     {
+     "id": "s38",
      "v": "quote",
-     "say": "A página do Copilot no Excel descreve um modo de plano que deixa você revisar e confirmar a abordagem antes de começar. Leve essa mesma pausa para todo pedido que fizer a uma IA.",
-     "tag": "PÁGINA DO COPILOT, DA MICROSOFT",
+     "say": "A página do Google Planilhas também declara um limite: devolver uma soma de várias colunas não é possível.",
+     "tag": "PÁGINA DO GOOGLE PLANILHAS",
+     "text": "Devolver soma de várias colunas não é suportado.",
+     "beats": [
+      "limite",
+      "várias colunas",
+      "não é possível"
+     ],
+     "src": "https://support.google.com/docs/answer/3238496",
+     "layer": "expert"
+    },
+    {
+     "id": "s39",
+     "v": "compare",
+     "say": "Um deslize comum é a ordem dos argumentos. No SUMIFS, o intervalo a somar vem primeiro. No SUMIF, vem em terceiro.",
+     "title": "SUMIFS OU SUMIF",
+     "left": {
+      "title": "SUMIFS",
+      "items": [
+       "Intervalo a somar: 1º",
+       "Várias condições"
+      ]
+     },
+     "right": {
+      "title": "SUMIF",
+      "items": [
+       "Intervalo a somar: 3º",
+       "Uma condição"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "ordem dos argumentos",
+      "primeiro",
+      "terceiro"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s40",
+     "v": "points",
+     "say": "Quatro armadilhas que a documentação confirma: tamanhos diferentes, ordem trocada, curingas gulosos e função ausente.",
+     "title": "4 ARMADILHAS NUM TOTAL",
+     "items": [
+      "Intervalos de tamanhos diferentes",
+      "Ordem dos argumentos trocada",
+      "Curingas pegam linhas a mais",
+      "Versão sem a função"
+     ],
+     "beats": [
+      "tamanhos diferentes",
+      "ordem trocada",
+      "curingas",
+      "função ausente"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s41",
+     "v": "terminal",
+     "say": "Exemplo de curinga da Microsoft: um asterisco pega Apples e Artichokes. Para Tom, cinco mais quinze dá vinte.",
+     "title": "O ASTERISCO PEGA MAIS",
+     "nodes": [
+      "O asterisco",
+      "Apples",
+      "Artichokes"
+     ],
+     "caption": "O exemplo oficial",
+     "term": {
+      "title": "exemplo da página da Microsoft",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "=SUMIFS(A2:A9,B2:B9,\"=A*\",C2:C9,\"Tom\")"
+       },
+       {
+        "out": "20  Apples 5 + Artichokes 15"
+       }
+      ]
+     },
+     "beats": [
+      "asterisco",
+      "Apples e Artichokes",
+      "vinte"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s42",
+     "v": "stat",
+     "say": "Esse vinte está certo para o exemplo. Nos seus dados, o mesmo asterisco pode pegar linhas que você nunca quis.",
+     "value": "20",
+     "label": "exemplo oficial: 5 + 15, Apples + Artichokes",
+     "beats": [
+      "vinte",
+      "seus dados",
+      "pegar linhas"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s43",
+     "v": "flow",
+     "say": "Então confira o asterisco à mão. Liste o que ele pega, confirme cada linha e só então confie na soma.",
+     "title": "CONFIRA O ASTERISCO",
+     "nodes": [
+      "Liste o que casa",
+      "Confirme cada linha",
+      "Só então confie na soma"
+     ],
+     "caption": "Curingas podem pegar demais",
+     "beats": [
+      "à mão",
+      "cada linha",
+      "confie na soma"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s44",
+     "v": "quote",
+     "say": "A página do Copilot no Excel, da Microsoft, descreve um modo de plano: revise e confirme a abordagem antes de começar.",
+     "tag": "PÁGINA DO COPILOT DA MICROSOFT",
      "text": "Revise e confirme a abordagem antes de começar.",
      "beats": [
+      "Copilot",
       "modo de plano",
-      "confirmar",
-      "pausa"
+      "confirme"
      ],
      "src": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
      "layer": "expert"
     },
     {
-     "v": "flow",
-     "say": "Uma rotina curta para lembrar. Descreva as colunas e peça uma fórmula. Teste em três linhas que você mesmo somou. Só quando baterem, rode na planilha toda, ainda mantendo os dados privados fora.",
-     "title": "A ROTINA DE 3 PASSOS",
-     "nodes": [
-      "Descreva e peça",
-      "Teste em 3 linhas",
-      "Rode tudo se bater"
+     "id": "s45",
+     "v": "points",
+     "say": "Coloque essa mesma pausa em todo pedido à IA: leia o plano, confira a fórmula e só então execute.",
+     "title": "FAÇA UMA PAUSA",
+     "items": [
+      "Leia o plano",
+      "Confira a fórmula",
+      "Só então execute"
      ],
-     "caption": "São só três passos",
      "beats": [
-      "três",
-      "bater"
+      "mesma pausa",
+      "confira a fórmula",
+      "execute"
      ],
      "src": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
      "layer": "expert"
@@ -626,60 +894,104 @@
    ]
   },
   {
-   "title": "Resumo",
+   "title": "Daqui em diante, você prova qualquer total de IA",
    "scenes": [
     {
+     "id": "s46",
+     "v": "quote",
+     "say": "No próximo episódio: como escrever um prompt que dá respostas melhores. Inscreva-se para não perder.",
+     "tag": "PRÓXIMO EPISÓDIO",
+     "text": "A seguir: como escrever um prompt",
+     "beats": [
+      "próximo episódio",
+      "escrever um prompt",
+      "Inscreva-se"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s47",
+     "v": "flow",
+     "say": "Resumindo: descreva as colunas e peça a fórmula. Teste em três linhas. Depois rode em tudo.",
+     "title": "RESUMO: A ROTINA EM 3 PASSOS",
+     "nodes": [
+      "Descrever e pedir",
+      "Testar em 3 linhas",
+      "Rodar em tudo"
+     ],
+     "caption": "Sem dados privados",
+     "beats": [
+      "Resumindo",
+      "três linhas",
+      "rode em tudo"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a"
+    },
+    {
+     "id": "s48",
      "v": "points",
-     "say": "Resumindo. Descreva colunas, não dados. Peça uma fórmula com explicação. Teste em três linhas que dê para conferir. Não confie num total antes de comparar, e mantenha os dados privados fora.",
-     "title": "RESUMO",
+     "say": "E as quatro regras: descreva colunas, explique a fórmula, teste três linhas, deixe os dados privados de fora.",
+     "title": "AS 4 REGRAS",
      "items": [
       "Descreva colunas, não dados",
       "Fórmula com explicação",
-      "Teste em três linhas",
-      "Dados privados ficam fora"
+      "Teste em 3 linhas",
+      "Sem dados privados"
      ],
      "beats": [
-      "colunas",
-      "três linhas"
+      "quatro regras",
+      "teste três linhas",
+      "dados privados"
      ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
-     "v": "flow",
-     "say": "Lembre dos três testes. Primeiro, as linhas de amostra têm que bater com a sua soma à mão. Segundo, mude um valor e o total tem que acompanhar. Terceiro, acrescente linhas que devem ficar de fora, e o total não pode se mexer.",
-     "title": "OS TRÊS TESTES",
-     "nodes": [
-      "Amostras batem com a soma",
-      "Mude um valor, o total segue",
-      "Linhas excluídas, total fixo"
-     ],
-     "caption": "Passou nos três? Aí sim, confie",
+     "id": "s49",
+     "v": "stat",
+     "say": "Sua soma à mão é o árbitro. Cento e vinte mais cinquenta tem de bater com a fórmula: cento e setenta.",
+     "value": "170",
+     "label": "120 + 50: sua soma à mão é o árbitro (suposto)",
      "beats": [
-      "três",
-      "total"
+      "soma à mão",
+      "Cento e vinte mais cinquenta",
+      "cento e setenta"
      ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s50",
      "v": "points",
-     "say": "Então, o total da IA estava certo? Agora você mesmo prova. Faça isto hoje: pegue três linhas, some à mão e compare com a fórmula que a IA escreveu.",
-     "title": "FAÇA AGORA",
+     "say": "Tente hoje: pegue três linhas, some à mão e compare com a fórmula que a IA escreveu.",
+     "title": "TENTE AGORA",
      "items": [
-      "Pegue 3 linhas de amostra",
+      "Pegue 3 linhas de exemplo",
       "Some à mão",
-      "Compare com a fórmula da IA",
-      "Não bateu? Corrija"
+      "Compare com a fórmula da IA"
      ],
      "beats": [
-      "total",
-      "três linhas"
+      "Tente hoje",
+      "à mão",
+      "compare"
      ],
-     "src": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b"
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s51",
+     "v": "quote",
+     "say": "A IA disse duzentos e cinquenta, sua mão disse cento e setenta: da próxima vez, teste três linhas antes de confiar num total.",
+     "tag": "CONCLUSÃO",
+     "text": "Teste três linhas antes de confiar em qualquer total.",
+     "beats": [
+      "duzentos e cinquenta",
+      "cento e setenta",
+      "teste três linhas"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     }
    ]
   }
  ],
- "format": "mistakes",
+ "format": "troubleshooting",
  "value_types": [
   "calculation",
   "comparison_table",
@@ -687,52 +999,37 @@
   "pitfalls",
   "decision_framework"
  ],
- "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Valores marcados como supostos são ilustrações. Nenhum falante nativo revisou o texto.",
+ "disclosure": "A narração deste vídeo é uma voz gerada por IA e as imagens são criadas por código; os fatos foram conferidos nas fontes linkadas. Os números marcados como supostos são ilustrativos. Nenhum falante nativo revisou esta tradução ainda.",
  "sources": [
   {
    "url": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
    "verified": "2026-12-06",
-   "claim": "Sintaxe do SUMIFS, intervalo a somar primeiro, intervalos de critério do mesmo tamanho, curingas, exemplo que devolve 20"
-  },
-  {
-   "url": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somases-c9e748f5-7ea7-455d-9406-611cebce642b",
-   "verified": "2026-12-06",
-   "claim": "Página em português: SOMASES(intervalo_soma; intervalo_critérios1; critérios1; ...) com ponto e vírgula; exemplo Maçãs e Alcachofras com Diogo devolve 20"
+   "claim": "SUMIFS syntax, sum range first, same-size criteria ranges, wildcards, example returning 20"
   },
   {
    "url": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
    "verified": "2026-12-06",
-   "claim": "Sintaxe do XLOOKUP, correspondência padrão 0, #N/A ou if_not_found, indisponível no Excel 2016/2019"
-  },
-  {
-   "url": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-procx-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
-   "verified": "2026-12-06",
-   "claim": "Página em português: PROCX(pesquisa_valor; pesquisa_matriz; matriz_retorno; [se_não_encontrada]; ...) com ponto e vírgula; nota de que não está no Excel 2016 e 2019"
-  },
-  {
-   "url": "https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%A3o-somase-169b8c99-c05c-4483-a712-1697a653039b",
-   "verified": "2026-12-06",
-   "claim": "Página em português: SOMASE(intervalo; critérios; [intervalo_soma]) com ponto e vírgula"
+   "claim": "XLOOKUP syntax, default match 0, #N/A or if_not_found, not in Excel 2016/2019"
   },
   {
    "url": "https://support.google.com/docs/answer/3238496",
    "verified": "2026-12-06",
-   "claim": "Google Planilhas SUMIFS: ordem dos argumentos, a linha deve atender a todos os critérios"
+   "claim": "Google Sheets SUMIFS: argument order, row must meet all criteria"
   },
   {
    "url": "https://support.google.com/docs/answer/12405947",
    "verified": "2026-12-06",
-   "claim": "Google Planilhas XLOOKUP: missing_value padrão #N/A, match_mode padrão 0"
+   "claim": "Google Sheets XLOOKUP: missing_value defaults to #N/A, match_mode defaults to 0"
   },
   {
    "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
    "verified": "2026-12-06",
-   "claim": "Planos de consumidor podem treinar com o conteúdo, a menos que você desative"
+   "claim": "Consumer plans may train on content unless you opt out"
   },
   {
    "url": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
    "verified": "2026-12-06",
-   "claim": "O modo de plano permite revisar e confirmar antes de começar"
+   "claim": "Plan mode lets you review and confirm before starting"
   }
  ],
  "native_review": false

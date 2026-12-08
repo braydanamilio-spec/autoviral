@@ -15,7 +15,983 @@
   "badge": "!",
   "tag": "FÓRMULA + REVISIÓN"
  },
- "format": "mistakes",
+ "chapters": [
+  {
+   "title": "Doscientos cincuenta o ciento setenta",
+   "intro": true,
+   "scenes": [
+    {
+     "id": "s01",
+     "v": "title",
+     "say": "La IA dice que tu total es doscientos cincuenta. ¿Pero está bien? La respuesta real es ciento setenta.",
+     "lines": [
+      "LA IA DICE 250.",
+      "¿TOTAL REAL: 170?"
+     ],
+     "tag": "IA CON HOJAS DE CÁLCULO · DATOS SUPUESTOS",
+     "hook": {
+      "from": 250,
+      "from_label": "TOTAL DE LA IA",
+      "to": 170,
+      "to_label": "TOTAL REAL"
+     },
+     "beats": [
+      "doscientos cincuenta",
+      "ciento setenta",
+      "está bien"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s02",
+     "v": "compare",
+     "say": "Este es el error habitual. Se pega toda la hoja, se acepta el número y nunca se prueba.",
+     "title": "DOS HÁBITOS",
+     "left": {
+      "title": "Hábito arriesgado",
+      "items": [
+       "Pegar toda la hoja",
+       "Aceptar el número",
+       "Nunca probarlo"
+      ]
+     },
+     "right": {
+      "title": "Hábito seguro",
+      "items": [
+       "Describir las columnas",
+       "Pedir una fórmula",
+       "Probar con 3 filas"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "error habitual",
+      "pega toda la hoja",
+      "nunca se prueba"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s03",
+     "v": "stat",
+     "say": "La solución es pequeña: tres filas de muestra que puedes sumar a mano, antes de confiar en cualquier total.",
+     "value": "3 FILAS",
+     "label": "sumadas a mano antes de confiar en un total",
+     "beats": [
+      "solución es pequeña",
+      "tres filas de muestra",
+      "a mano"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s04",
+     "v": "quote",
+     "say": "Una sola fila extra del Sur basta para convertir ciento setenta en doscientos cincuenta.",
+     "tag": "DATOS SUPUESTOS",
+     "text": "Una fila extra del Sur convierte 170 en 250.",
+     "beats": [
+      "fila extra",
+      "Sur",
+      "doscientos cincuenta"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s05",
+     "v": "points",
+     "say": "Cuatro reglas hoy: describe las columnas, pide una fórmula, prueba con tres filas y no envíes datos privados.",
+     "title": "4 REGLAS",
+     "items": [
+      "Describe columnas, no datos",
+      "Pide una fórmula",
+      "Prueba con 3 filas",
+      "Sin datos privados"
+     ],
+     "beats": [
+      "describe las columnas",
+      "fórmula",
+      "tres filas",
+      "datos privados"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    }
+   ]
+  },
+  {
+   "title": "Describe, no pegues",
+   "scenes": [
+    {
+     "id": "s06",
+     "v": "quote",
+     "say": "Regla uno: describe las columnas, no los datos. La columna A es región, B es producto, C es importe.",
+     "tag": "REGLA 1: DESCRIBE",
+     "text": "La columna A es Región. La columna B es Producto. La columna C es Importe.",
+     "beats": [
+      "regla uno",
+      "columna A",
+      "importe"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s07",
+     "v": "terminal",
+     "say": "Un buen prompt nombra las columnas, indica el objetivo y pide a la IA que explique cada parte.",
+     "title": "UN BUEN PROMPT",
+     "nodes": [
+      "Nombrar columnas",
+      "Indicar el objetivo",
+      "Pedir explicación"
+     ],
+     "caption": "Sin filas reales dentro",
+     "term": {
+      "title": "ilustración",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Columnas: A Región, B Producto, C Importe"
+       },
+       {
+        "out": "Objetivo: total de Norte y Bolígrafos"
+       },
+       {
+        "out": "Escribe la fórmula y explica cada parte"
+       }
+      ]
+     },
+     "beats": [
+      "nombra las columnas",
+      "objetivo",
+      "explique"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s08",
+     "v": "points",
+     "say": "Fíjate en lo que falta: ningún nombre de cliente, ninguna fila real y nada privado.",
+     "title": "LO QUE NO LLEVA",
+     "items": [
+      "Sin nombres de clientes",
+      "Sin filas reales",
+      "Nada privado"
+     ],
+     "beats": [
+      "nombre de cliente",
+      "fila real",
+      "nada privado"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s09",
+     "v": "stat",
+     "say": "¿Por qué tener cuidado? En los planes de consumo de ChatGPT, tu contenido puede entrenar sus modelos si no lo desactivas.",
+     "value": "DESACTÍVALO",
+     "label": "los planes de consumo pueden entrenar con tu contenido salvo que lo desactives",
+     "beats": [
+      "planes de consumo",
+      "entrenar",
+      "desactivas"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "id": "s10",
+     "v": "quote",
+     "say": "Una hoja pegada también cuenta como contenido. Así que desactívalo y, aun así, pega lo mínimo posible.",
+     "tag": "PÁGINA DE AYUDA DE OPENAI",
+     "text": "Una hoja pegada también es contenido.",
+     "beats": [
+      "hoja pegada",
+      "contenido",
+      "pega lo mínimo"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "id": "s11",
+     "v": "points",
+     "say": "¿Entonces qué es seguro compartir? Nombres y significado de las columnas, el objetivo en palabras simples y tu versión de la aplicación.",
+     "title": "QUÉ DECIRLE",
+     "items": [
+      "Nombres y sentido de columnas",
+      "El objetivo en palabras simples",
+      "Qué app y versión"
+     ],
+     "beats": [
+      "Nombres y significado de las columnas",
+      "objetivo",
+      "versión de la aplicación"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
+    },
+    {
+     "id": "s12",
+     "v": "flow",
+     "say": "Deja las filas reales en tu equipo. Cambia nombres por etiquetas, quita identificadores y prueba con filas inventadas.",
+     "title": "LOS DATOS SE QUEDAN EN CASA",
+     "nodes": [
+      "La hoja real se queda",
+      "Nombres pasan a etiquetas",
+      "Probar con filas inventadas"
+     ],
+     "caption": "Las filas reales no salen",
+     "beats": [
+      "tu equipo",
+      "etiquetas",
+      "filas inventadas"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    }
+   ]
+  },
+  {
+   "title": "Fórmula con explicación",
+   "scenes": [
+    {
+     "id": "s13",
+     "v": "quote",
+     "say": "Regla dos: pide la fórmula con una explicación. Un número suelto no te da nada que revisar.",
+     "tag": "REGLA 2: PIDE EL PORQUÉ",
+     "text": "Escribe la fórmula y explica cada parte.",
+     "beats": [
+      "regla dos",
+      "explicación",
+      "número suelto"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s14",
+     "v": "compare",
+     "say": "Una fórmula se puede leer, auditar y reutilizar. Un número suelto solo se puede aceptar.",
+     "title": "NÚMERO SUELTO O FÓRMULA",
+     "left": {
+      "title": "Solo el número",
+      "items": [
+       "Nada que leer",
+       "Solo aceptarlo"
+      ]
+     },
+     "right": {
+      "title": "Fórmula y motivo",
+      "items": [
+       "Legible",
+       "Auditable",
+       "Reutilizable"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "leer",
+      "auditar",
+      "reutilizar"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s15",
+     "v": "title",
+     "say": "Ahora un ejemplo práctico con números inventados: tres filas, tan pequeñas que se suman de cabeza.",
+     "lines": [
+      "EJEMPLO PRÁCTICO:",
+      "3 FILAS"
+     ],
+     "tag": "DATOS SUPUESTOS",
+     "beats": [
+      "ejemplo práctico",
+      "inventados",
+      "tres filas"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s16",
+     "v": "points",
+     "say": "Norte, Bolígrafos, ciento veinte. Sur, Bolígrafos, ochenta. Norte, Bolígrafos, cincuenta. El objetivo: solo Norte y Bolígrafos.",
+     "title": "3 FILAS DE MUESTRA (SUPUESTAS)",
+     "items": [
+      "Norte · Bolígrafos · 120",
+      "Sur · Bolígrafos · 80",
+      "Norte · Bolígrafos · 50"
+     ],
+     "beats": [
+      "ciento veinte",
+      "ochenta",
+      "cincuenta",
+      "Norte y Bolígrafos"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s17",
+     "v": "terminal",
+     "say": "La IA sugiere SUMIFS. La página de Microsoft dice que el rango a sumar va primero y después los pares de criterios.",
+     "title": "LA FÓRMULA DE LA IA",
+     "nodes": [
+      "Rango a sumar",
+      "Criterio 1",
+      "Criterio 2"
+     ],
+     "caption": "El rango a sumar va primero",
+     "term": {
+      "title": "ilustración",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "=SUMIFS(C2:C4,A2:A4,\"North\",B2:B4,\"Pens\")"
+       },
+       {
+        "out": "suma la columna C donde A es Norte y B es Bolígrafos"
+       }
+      ]
+     },
+     "beats": [
+      "SUMIFS",
+      "rango a sumar",
+      "pares de criterios"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s18",
+     "v": "flow",
+     "say": "Léela por partes. Suma de C dos a C cuatro, donde A es Norte y B es Bolígrafos.",
+     "title": "LÉELA POR PARTES",
+     "nodes": [
+      "Sumar C2 a C4",
+      "A es igual a Norte",
+      "B es igual a Bolígrafos"
+     ],
+     "caption": "Solo se suman filas que pasan ambas pruebas",
+     "beats": [
+      "C dos a C cuatro",
+      "Norte",
+      "Bolígrafos"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s19",
+     "v": "compare",
+     "say": "La página de Hojas de cálculo de Google describe el mismo orden. Una fila cuenta solo si cumple todas las condiciones.",
+     "title": "DOS PÁGINAS DE AYUDA",
+     "left": {
+      "title": "Página de Excel",
+      "items": [
+       "Rango a sumar primero",
+       "Pares: rango, criterio",
+       "Rangos del mismo tamaño"
+      ]
+     },
+     "right": {
+      "title": "Página de Hojas",
+      "items": [
+       "Rango a sumar primero",
+       "Pares: rango, criterio",
+       "Todas las condiciones"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "mismo orden",
+      "fila cuenta",
+      "todas las condiciones"
+     ],
+     "src": "https://support.google.com/docs/answer/3238496"
+    },
+    {
+     "id": "s20",
+     "v": "stat",
+     "say": "Ahora comprueba a mano. Las filas de Norte y Bolígrafos son ciento veinte y cincuenta. Juntas, ciento setenta.",
+     "value": "170",
+     "label": "120 + 50, sumados a mano (datos supuestos)",
+     "beats": [
+      "a mano",
+      "ciento veinte y cincuenta",
+      "ciento setenta"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s21",
+     "v": "terminal",
+     "say": "Pega la fórmula en una celda. Devuelve ciento setenta, que coincide con tu suma a mano.",
+     "title": "COMPÁRALO CON TU SUMA",
+     "nodes": [
+      "Pégala",
+      "Lee 170",
+      "Coincide con la suma"
+     ],
+     "caption": "Mismo número, la fórmula pasa",
+     "term": {
+      "title": "ilustración",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "=SUMIFS(C2:C4,A2:A4,\"North\",B2:B4,\"Pens\")"
+       },
+       {
+        "out": "170  coincide con la suma a mano"
+       }
+      ]
+     },
+     "beats": [
+      "Pega la fórmula",
+      "ciento setenta",
+      "coincide"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s22",
+     "v": "stat",
+     "say": "Pero si ves doscientos cincuenta, se coló la fila del Sur. Falta una condición.",
+     "value": "250",
+     "label": "mal: se sumó la fila del Sur (supuesto)",
+     "beats": [
+      "doscientos cincuenta",
+      "fila del Sur",
+      "Falta una condición"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s23",
+     "v": "terminal",
+     "say": "Esta es la versión rota. Solo comprueba el producto, así que se suma cada fila de Bolígrafos.",
+     "title": "LA FÓRMULA ROTA",
+     "nodes": [
+      "Falta la prueba de región",
+      "Solo se mira Bolígrafos",
+      "Se suma el Sur"
+     ],
+     "caption": "Una condición ausente basta",
+     "term": {
+      "title": "ilustración",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "=SUMIFS(C2:C4,B2:B4,\"Pens\")"
+       },
+       {
+        "out": "250  mal: se sumó el Sur"
+       }
+      ]
+     },
+     "beats": [
+      "versión rota",
+      "comprueba el producto",
+      "cada fila de Bolígrafos"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s24",
+     "v": "stat",
+     "say": "Una prueba más: cambia el cincuenta por sesenta. El total de Norte y Bolígrafos debe subir a ciento ochenta.",
+     "value": "180",
+     "label": "cambia 50 por 60, el total debe seguirlo (supuesto)",
+     "beats": [
+      "cincuenta por sesenta",
+      "debe subir",
+      "ciento ochenta"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s25",
+     "v": "points",
+     "say": "Si el total no se mueve, la fórmula no está leyendo el rango que crees que lee.",
+     "title": "SI NO SE MUEVE",
+     "items": [
+      "El total se queda quieto",
+      "Lee el rango equivocado",
+      "Revisa cada rango"
+     ],
+     "beats": [
+      "no se mueve",
+      "no está leyendo",
+      "rango"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    }
+   ]
+  },
+  {
+   "title": "Prueba con tres filas",
+   "scenes": [
+    {
+     "id": "s26",
+     "v": "stat",
+     "say": "Regla tres: prueba con tres filas que puedas verificar a mano, antes de ejecutarlo con miles.",
+     "value": "3",
+     "label": "filas de muestra, pequeñas para revisar a mano",
+     "beats": [
+      "regla tres",
+      "tres filas",
+      "miles"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s27",
+     "v": "points",
+     "say": "Ejemplo dos, números supuestos: una búsqueda de precio. P uno es Bolígrafos a tres. P dos es Cuadernos a cinco.",
+     "title": "LISTA DE PRECIOS (SUPUESTA)",
+     "items": [
+      "P1 · Bolígrafos · 3",
+      "P2 · Cuadernos · 5"
+     ],
+     "beats": [
+      "búsqueda de precio",
+      "P uno",
+      "P dos"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
+    },
+    {
+     "id": "s28",
+     "v": "quote",
+     "say": "Ambas empresas documentan XLOOKUP: qué buscar, dónde mirar, qué devolver y un texto para no encontrado.",
+     "tag": "XLOOKUP",
+     "text": "=XLOOKUP(\"P2\", A2:A3, C2:C3, \"Not found\")",
+     "beats": [
+      "XLOOKUP",
+      "dónde mirar",
+      "no encontrado"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
+    },
+    {
+     "id": "s29",
+     "v": "compare",
+     "say": "Prueba dos casos. P dos existe y debe devolver cinco. P nueve no existe y debe decir Not found.",
+     "title": "DOS PRUEBAS",
+     "left": {
+      "title": "Prueba A: P2",
+      "items": [
+       "La clave existe",
+       "Devuelve 5"
+      ]
+     },
+     "right": {
+      "title": "Prueba B: P9",
+      "items": [
+       "Clave inexistente",
+       "Devuelve Not found"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "dos casos",
+      "P dos",
+      "P nueve"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
+    },
+    {
+     "id": "s30",
+     "v": "flow",
+     "say": "Las dos páginas dicen que el modo de coincidencia predeterminado es cero, la exacta. No se agarra ninguna fila parecida.",
+     "title": "COINCIDENCIA EXACTA",
+     "nodes": [
+      "Escribe P2",
+      "Coincidencia exacta",
+      "Precio 5"
+     ],
+     "caption": "El modo predeterminado es 0",
+     "beats": [
+      "predeterminado",
+      "cero",
+      "exacta"
+     ],
+     "src": "https://support.google.com/docs/answer/12405947"
+    },
+    {
+     "id": "s31",
+     "v": "quote",
+     "say": "Así, un carácter mal escrito da Not found, en lugar de un precio equivocado. Con dinero, eso es más seguro.",
+     "tag": "POR QUÉ LO EXACTO ES MÁS SEGURO",
+     "text": "Un error de tecleo da Not found, no un precio erróneo.",
+     "beats": [
+      "mal escrito",
+      "Not found",
+      "más seguro"
+     ],
+     "src": "https://support.google.com/docs/answer/12405947"
+    },
+    {
+     "id": "s32",
+     "v": "points",
+     "say": "Tercera prueba: añade filas que deben quedar fuera. Añade Oeste, Bolígrafos, cuarenta. El total sigue en ciento setenta.",
+     "title": "AÑADE UNA FILA QUE DEBE QUEDAR FUERA",
+     "items": [
+      "Añade Oeste · Bolígrafos · 40",
+      "El total sigue en 170"
+     ],
+     "beats": [
+      "Tercera prueba",
+      "Oeste, Bolígrafos, cuarenta",
+      "ciento setenta"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s33",
+     "v": "stat",
+     "say": "Ahora añade Norte, Cuadernos, treinta. Producto equivocado, así que el total debe seguir en ciento setenta.",
+     "value": "170",
+     "label": "sigue en 170 tras filas que deben quedar fuera (supuesto)",
+     "beats": [
+      "Norte, Cuadernos, treinta",
+      "Producto equivocado",
+      "seguir"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s34",
+     "v": "flow",
+     "say": "En total, tres pruebas: las muestras coinciden con tu suma, un valor cambiado mueve el total, las filas excluidas no.",
+     "title": "LAS TRES PRUEBAS",
+     "nodes": [
+      "Muestras coinciden con tu suma",
+      "Un valor cambiado lo mueve",
+      "Filas excluidas no lo mueven"
+     ],
+     "caption": "¿Pasas las tres? Ya puedes confiar",
+     "beats": [
+      "tres pruebas",
+      "valor cambiado",
+      "filas excluidas"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    }
+   ]
+  },
+  {
+   "title": "Más a fondo: trampas en un total",
+   "scenes": [
+    {
+     "id": "s35",
+     "v": "stat",
+     "say": "Un límite que conviene conocer. Microsoft indica que XLOOKUP no existe en Excel dos mil dieciséis ni dos mil diecinueve.",
+     "value": "2016 · 2019",
+     "label": "sin XLOOKUP, según Microsoft",
+     "beats": [
+      "límite",
+      "dos mil dieciséis",
+      "dos mil diecinueve"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+     "layer": "expert"
+    },
+    {
+     "id": "s36",
+     "v": "quote",
+     "say": "En esas versiones, una fórmula de IA con XLOOKUP da error. Por eso, indica siempre tu versión.",
+     "tag": "DILE TU VERSIÓN",
+     "text": "Indica la app y la versión en cada prompt.",
+     "beats": [
+      "esas versiones",
+      "error",
+      "indica siempre tu versión"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+     "layer": "expert"
+    },
+    {
+     "id": "s37",
+     "v": "compare",
+     "say": "Misma tarea, otros nombres. Excel usa if_not_found, Hojas de cálculo de Google usa missing_value. Ambos devuelven el error N/A por defecto.",
+     "title": "MISMA TAREA, OTROS NOMBRES",
+     "left": {
+      "title": "XLOOKUP en Excel",
+      "items": [
+       "lookup_value",
+       "lookup_array",
+       "if_not_found"
+      ]
+     },
+     "right": {
+      "title": "XLOOKUP en Hojas",
+      "items": [
+       "search_key",
+       "lookup_range",
+       "missing_value"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Misma tarea",
+      "missing_value",
+      "N/A"
+     ],
+     "src": "https://support.google.com/docs/answer/12405947",
+     "layer": "expert"
+    },
+    {
+     "id": "s38",
+     "v": "quote",
+     "say": "La página de Hojas de cálculo de Google también fija un límite: devolver una suma de varias columnas no se admite.",
+     "tag": "PÁGINA DE HOJAS DE GOOGLE",
+     "text": "Devolver la suma de varias columnas no se admite.",
+     "beats": [
+      "límite",
+      "varias columnas",
+      "no se admite"
+     ],
+     "src": "https://support.google.com/docs/answer/3238496",
+     "layer": "expert"
+    },
+    {
+     "id": "s39",
+     "v": "compare",
+     "say": "Un fallo común es el orden de los argumentos. En SUMIFS, el rango a sumar va primero. En SUMIF, va tercero.",
+     "title": "SUMIFS O SUMIF",
+     "left": {
+      "title": "SUMIFS",
+      "items": [
+       "Rango a sumar: 1.º",
+       "Varias condiciones"
+      ]
+     },
+     "right": {
+      "title": "SUMIF",
+      "items": [
+       "Rango a sumar: 3.º",
+       "Una condición"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "orden de los argumentos",
+      "primero",
+      "tercero"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s40",
+     "v": "points",
+     "say": "Cuatro trampas que respalda la documentación: tamaños distintos, orden cambiado, comodines voraces y función ausente.",
+     "title": "4 TRAMPAS EN UN TOTAL",
+     "items": [
+      "Rangos de distinto tamaño",
+      "Orden de argumentos cambiado",
+      "Comodines que cogen filas de más",
+      "Versión sin la función"
+     ],
+     "beats": [
+      "tamaños distintos",
+      "orden cambiado",
+      "comodines",
+      "función ausente"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s41",
+     "v": "terminal",
+     "say": "Ejemplo de comodín de Microsoft: un asterisco recoge Apples y Artichokes. Para Tom, cinco más quince da veinte.",
+     "title": "EL ASTERISCO COGE MÁS",
+     "nodes": [
+      "El asterisco",
+      "Apples",
+      "Artichokes"
+     ],
+     "caption": "El ejemplo oficial",
+     "term": {
+      "title": "ejemplo de la página de Microsoft",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "=SUMIFS(A2:A9,B2:B9,\"=A*\",C2:C9,\"Tom\")"
+       },
+       {
+        "out": "20  Apples 5 + Artichokes 15"
+       }
+      ]
+     },
+     "beats": [
+      "asterisco",
+      "Apples y Artichokes",
+      "veinte"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s42",
+     "v": "stat",
+     "say": "Ese veinte es correcto para el ejemplo. En tus datos, el mismo asterisco puede recoger filas que nunca quisiste.",
+     "value": "20",
+     "label": "ejemplo oficial: 5 + 15, Apples + Artichokes",
+     "beats": [
+      "veinte",
+      "tus datos",
+      "recoger filas"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s43",
+     "v": "flow",
+     "say": "Por eso revisa el asterisco a mano. Lista lo que coincide, confirma cada fila y solo entonces confía en la suma.",
+     "title": "REVISA EL ASTERISCO",
+     "nodes": [
+      "Lista las coincidencias",
+      "Confirma cada fila",
+      "Luego confía en la suma"
+     ],
+     "caption": "Los comodines pueden coger demasiado",
+     "beats": [
+      "a mano",
+      "cada fila",
+      "confía en la suma"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s44",
+     "v": "quote",
+     "say": "La página de Copilot en Excel, de Microsoft, describe un modo de plan: revisa y confirma el enfoque antes de empezar.",
+     "tag": "PÁGINA DE COPILOT DE MICROSOFT",
+     "text": "Revisa y confirma el enfoque antes de empezar.",
+     "beats": [
+      "Copilot",
+      "modo de plan",
+      "confirma"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
+     "layer": "expert"
+    },
+    {
+     "id": "s45",
+     "v": "points",
+     "say": "Incluye esa misma pausa en cada petición a la IA: lee el plan, revisa la fórmula y solo entonces ejecútala.",
+     "title": "HAZ UNA PAUSA",
+     "items": [
+      "Lee el plan",
+      "Revisa la fórmula",
+      "Luego ejecútala"
+     ],
+     "beats": [
+      "misma pausa",
+      "revisa la fórmula",
+      "ejecútala"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Desde ahora, puedes comprobar cualquier total de IA",
+   "scenes": [
+    {
+     "id": "s46",
+     "v": "quote",
+     "say": "En el próximo episodio: cómo escribir un prompt que dé mejores respuestas. Suscríbete para no perdértelo.",
+     "tag": "PRÓXIMO EPISODIO",
+     "text": "Próximo: cómo escribir un prompt",
+     "beats": [
+      "próximo episodio",
+      "escribir un prompt",
+      "Suscríbete"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s47",
+     "v": "flow",
+     "say": "Resumiendo: describe las columnas y pide una fórmula. Prueba con tres filas. Luego ejecútala con todo.",
+     "title": "RESUMEN: LA RUTINA EN 3 PASOS",
+     "nodes": [
+      "Describir y pedir",
+      "Probar con 3 filas",
+      "Ejecutar con todo"
+     ],
+     "caption": "Sin datos privados",
+     "beats": [
+      "Resumiendo",
+      "tres filas",
+      "ejecútala con todo"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a"
+    },
+    {
+     "id": "s48",
+     "v": "points",
+     "say": "Y las cuatro reglas: describe columnas, explica la fórmula, prueba tres filas, deja fuera los datos privados.",
+     "title": "LAS 4 REGLAS",
+     "items": [
+      "Describe columnas, no datos",
+      "Fórmula con explicación",
+      "Prueba con 3 filas",
+      "Sin datos privados"
+     ],
+     "beats": [
+      "cuatro reglas",
+      "prueba tres filas",
+      "datos privados"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s49",
+     "v": "stat",
+     "say": "Tu suma a mano es el árbitro. Ciento veinte más cincuenta debe coincidir con la fórmula: ciento setenta.",
+     "value": "170",
+     "label": "120 + 50: tu suma a mano es el árbitro (supuesto)",
+     "beats": [
+      "suma a mano",
+      "Ciento veinte más cincuenta",
+      "ciento setenta"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s50",
+     "v": "points",
+     "say": "Prueba hoy: toma tres filas, súmalas a mano y compara con la fórmula que escribió la IA.",
+     "title": "PRUÉBALO AHORA",
+     "items": [
+      "Toma 3 filas de muestra",
+      "Súmalas a mano",
+      "Compara con la fórmula de la IA"
+     ],
+     "beats": [
+      "Prueba hoy",
+      "a mano",
+      "compara"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s51",
+     "v": "quote",
+     "say": "La IA dijo doscientos cincuenta, tu mano dijo ciento setenta: la próxima vez, prueba tres filas antes de confiar en un total.",
+     "tag": "CONCLUSIÓN",
+     "text": "Prueba tres filas antes de confiar en cualquier total.",
+     "beats": [
+      "doscientos cincuenta",
+      "ciento setenta",
+      "prueba tres filas"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    }
+   ]
+  }
+ ],
+ "format": "troubleshooting",
  "value_types": [
   "calculation",
   "comparison_table",
@@ -54,692 +1030,7 @@
    "url": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
    "verified": "2026-12-06",
    "claim": "Plan mode lets you review and confirm before starting"
-  },
-  {
-   "url": "https://support.microsoft.com/es-es/office/sumar-si-conjunto-funci%C3%B3n-sumar-si-conjunto-c9e748f5-7ea7-455d-9406-611cebce642b",
-   "verified": "2026-12-06",
-   "claim": "Spanish name SUMAR.SI.CONJUNTO; syntax with semicolons"
-  },
-  {
-   "url": "https://support.microsoft.com/es-es/office/funci%C3%B3n-buscarx-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
-   "verified": "2026-12-06",
-   "claim": "Spanish name BUSCARX; arguments valor_buscado, matriz_buscada, si_no_se_encuentra"
-  },
-  {
-   "url": "https://support.microsoft.com/es-es/office/funci%C3%B3n-sumar-si-169b8c99-c05c-4483-a712-1697a653039b",
-   "verified": "2026-12-06",
-   "claim": "Spanish name SUMAR.SI; sum range is third argument"
-  },
-  {
-   "url": "https://support.google.com/docs/answer/3238496?hl=es",
-   "verified": "2026-12-06",
-   "claim": "Spanish name SUMAR.SI.CONJUNTO in Sheets; cannot return sum across multiple columns"
   }
  ],
- "native_review": false,
- "chapters": [
-  {
-   "title": "Introducción",
-   "intro": true,
-   "scenes": [
-    {
-     "v": "title",
-     "say": "La IA te dio un total, ¿pero está bien? Todavía no le creas. Al final de este video podrás revisar cualquier respuesta de hoja de cálculo en tres pasos simples.",
-     "lines": [
-      "LA IA TE DIO",
-      "¿UN TOTAL?"
-     ],
-     "tag": "IA CON HOJAS DE CÁLCULO",
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
-    },
-    {
-     "v": "compare",
-     "say": "Este es el error típico. Se pega toda la hoja en un chat, se acepta el número que vuelve y se sigue de largo. Un hábito más seguro es describir las columnas y probar tú mismo la respuesta.",
-     "title": "DOS HÁBITOS",
-     "left": {
-      "title": "Hábito riesgoso",
-      "items": [
-       "Pegar toda la hoja",
-       "Creerle al número",
-       "Nunca probarlo"
-      ]
-     },
-     "right": {
-      "title": "Hábito seguro",
-      "items": [
-       "Describir las columnas",
-       "Pedir una fórmula",
-       "Probar con 3 filas"
-      ]
-     },
-     "bad_left": true,
-     "beats": [
-      "pegar",
-      "describir"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
-    },
-    {
-     "v": "points",
-     "say": "Veremos cuatro reglas. Describe columnas, no datos. Pide una fórmula con su explicación. Pruébala con tres filas que puedas sumar a mano. Y deja los datos privados fuera del chat. Cada regla trae un ejemplo pequeño que puedes probar en dos minutos.",
-     "title": "4 REGLAS",
-     "items": [
-      "Describe columnas, no datos",
-      "Fórmula más explicación",
-      "Prueba 3 filas, suma a mano",
-      "Datos privados, fuera"
-     ],
-     "beats": [
-      "columnas",
-      "fórmula",
-      "tres filas"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
-    }
-   ]
-  },
-  {
-   "title": "Describe, no pegues",
-   "scenes": [
-    {
-     "v": "quote",
-     "say": "Regla uno: describe las columnas, no los datos. Basta con decir que la columna A es región, la B es producto y la C es el monto en dólares.",
-     "tag": "REGLA 1: DESCRIBE",
-     "text": "La columna A es Región. La B es Producto. La C es Monto.",
-     "beats": [
-      "columna A",
-      "producto",
-      "dólares"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
-    },
-    {
-     "v": "terminal",
-     "say": "Un buen prompt nombra las columnas, dice el objetivo y pide una explicación. No lleva nombres de clientes, ni filas reales, ni nada privado.",
-     "title": "UN BUEN PROMPT",
-     "nodes": [
-      "Nombra las columnas",
-      "Di el objetivo",
-      "Pide explicar"
-     ],
-     "caption": "Sin filas reales adentro",
-     "beats": [
-      "columnas",
-      "explicación"
-     ],
-     "term": {
-      "title": "ilustración",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "Columnas: A Región, B Producto, C Monto"
-       },
-       {
-        "out": "Objetivo: total de Norte y Lápices"
-       },
-       {
-        "out": "Escribe una fórmula y explica cada parte"
-       }
-      ]
-     },
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
-    },
-    {
-     "v": "stat",
-     "say": "¿Por qué tanto cuidado? En los planes de consumo de ChatGPT, la página de ayuda de OpenAI dice que tu contenido puede usarse para entrenar sus modelos si no lo desactivas. Una hoja pegada también es contenido.",
-     "value": "DESACTÍVALO",
-     "label": "los planes de consumo pueden entrenar con tu contenido si no lo desactivas",
-     "beats": [
-      "entrenar",
-      "desactivas"
-     ],
-     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
-    },
-    {
-     "v": "points",
-     "say": "¿Qué es seguro contarle a la IA? Los nombres de las columnas y lo que significan. El objetivo en palabras simples. Y qué aplicación y qué versión usas, porque las funciones disponibles cambian entre versiones.",
-     "title": "QUÉ DECIRLE",
-     "items": [
-      "Nombres de columnas y su sentido",
-      "El objetivo en palabras simples",
-      "Qué aplicación y qué versión"
-     ],
-     "beats": [
-      "nombres de las columnas",
-      "versión"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
-    },
-    {
-     "v": "flow",
-     "say": "Aun después de desactivarlo, deja las filas reales en tu propio equipo. Cambia los nombres de las personas por etiquetas, quita los identificadores y usa unas pocas filas inventadas para probar la fórmula.",
-     "title": "LOS DATOS SE QUEDAN EN CASA",
-     "nodes": [
-      "La hoja real se queda",
-      "Solo describes columnas",
-      "Pruebas con filas inventadas"
-     ],
-     "caption": "Las filas reales nunca salen",
-     "beats": [
-      "nombres",
-      "inventadas"
-     ],
-     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
-    }
-   ]
-  },
-  {
-   "title": "Fórmula más explicación",
-   "scenes": [
-    {
-     "v": "quote",
-     "say": "Regla dos: pide una fórmula con su explicación, no solo un número. Un número suelto no te da nada que revisar, mientras que una fórmula la puedes leer parte por parte.",
-     "tag": "REGLA 2: PIDE EL PORQUÉ",
-     "text": "Escribe la fórmula y explica cada parte.",
-     "beats": [
-      "fórmula",
-      "explicación"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
-    },
-    {
-     "v": "title",
-     "say": "Ahora un ejemplo resuelto, con números inventados. Solo tres filas, tan pequeñas que las sumas de cabeza. El objetivo es el monto total de Lápices vendidos en la región Norte.",
-     "lines": [
-      "EJEMPLO",
-      "RESUELTO"
-     ],
-     "tag": "DATOS SUPUESTOS",
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
-    },
-    {
-     "v": "points",
-     "say": "Estas son las tres filas de muestra. Norte, Lápices, 120. Sur, Lápices, 80. Norte, Lápices, 50. Solo dos filas son del Norte, y las dos son de Lápices.",
-     "title": "3 FILAS DE MUESTRA (SUPUESTAS)",
-     "items": [
-      "Norte · Lápices · 120",
-      "Sur · Lápices · 80",
-      "Norte · Lápices · 50"
-     ],
-     "beats": [
-      "120",
-      "80",
-      "50"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
-    },
-    {
-     "v": "terminal",
-     "say": "La IA sugiere la función SUMAR.SI.CONJUNTO. La página de Microsoft da la sintaxis: primero el rango que se suma, luego pares de rango de criterios y criterio.",
-     "title": "LA FÓRMULA DE LA IA",
-     "nodes": [
-      "Rango a sumar",
-      "Criterio 1",
-      "Criterio 2"
-     ],
-     "caption": "El rango a sumar va primero",
-     "beats": [
-      "SUMAR.SI.CONJUNTO",
-      "rango que se suma",
-      "criterio"
-     ],
-     "term": {
-      "title": "ilustración",
-      "cwd": "~",
-      "lines": [
-       {
-        "cmd": "=SUMAR.SI.CONJUNTO(C2:C4;A2:A4;\"Norte\";B2:B4;\"Lápices\")"
-       },
-       {
-        "out": "suma la columna C donde A es Norte y B es Lápices"
-       }
-      ]
-     },
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
-    },
-    {
-     "v": "flow",
-     "say": "Lee la explicación parte por parte. C2 a C4 es el rango que se suma. El primer par pregunta si la región es igual a Norte. El segundo par pregunta si el producto es igual a Lápices.",
-     "title": "LÉELA PARTE POR PARTE",
-     "nodes": [
-      "Suma C2 a C4",
-      "A es igual a Norte",
-      "B es igual a Lápices"
-     ],
-     "caption": "Solo se suman las filas que pasan ambas pruebas",
-     "beats": [
-      "suma",
-      "Norte",
-      "Lápices"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
-    },
-    {
-     "v": "compare",
-     "say": "La página de Google Sheets describe el mismo orden: primero el rango que se suma, luego pares de rango y criterio. Una fila cuenta solo cuando cumple todas las condiciones.",
-     "title": "DOS PÁGINAS DE AYUDA",
-     "left": {
-      "title": "Página de Excel",
-      "items": [
-       "Primero el rango a sumar",
-       "Pares: rango, criterios",
-       "Los rangos deben tener igual tamaño"
-      ]
-     },
-     "right": {
-      "title": "Página de Sheets",
-      "items": [
-       "Primero el rango a sumar",
-       "Pares: rango, criterio",
-       "Deben cumplirse todas las condiciones"
-      ]
-     },
-     "bad_left": false,
-     "beats": [
-      "orden",
-      "condiciones"
-     ],
-     "src": "https://support.google.com/docs/answer/3238496"
-    },
-    {
-     "v": "stat",
-     "say": "Ahora revisa a mano. Las filas de Norte y Lápices son 120 y 50. Ciento veinte más cincuenta son 170. La fórmula tiene que devolver exactamente 170.",
-     "value": "170",
-     "label": "120 + 50, sumado a mano (datos supuestos)",
-     "beats": [
-      "120",
-      "50"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
-    },
-    {
-     "v": "terminal",
-     "say": "Pega la fórmula en una celda y mira el resultado. Si da 170, coincide. Si ves 250, la fórmula también sumó la fila del Sur, así que falta una condición.",
-     "title": "COMPÁRALO CON TU SUMA",
-     "nodes": [
-      "Pégala",
-      "Compara con 170",
-      "Atrapa el 250"
-     ],
-     "caption": "Basta con que falte una condición",
-     "beats": [
-      "170",
-      "250"
-     ],
-     "term": {
-      "title": "ilustración",
-      "cwd": "~",
-      "lines": [
-       {
-        "cmd": "=SUMAR.SI.CONJUNTO(C2:C4;A2:A4;\"Norte\";B2:B4;\"Lápices\")"
-       },
-       {
-        "out": "170  coincide con la suma a mano"
-       },
-       {
-        "cmd": "=SUMAR.SI.CONJUNTO(C2:C4;B2:B4;\"Lápices\")"
-       },
-       {
-        "out": "250  mal: se sumó el Sur"
-       }
-      ]
-     },
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
-    },
-    {
-     "v": "compare",
-     "say": "Una respuesta confiable trae una fórmula que puedes leer, no solo un número. Con una fórmula puedes auditarla, reutilizarla y ver exactamente dónde falló.",
-     "title": "NÚMERO SUELTO O FÓRMULA",
-     "left": {
-      "title": "Solo el número",
-      "items": [
-       "Nada que leer",
-       "No se puede auditar",
-       "No se puede reutilizar"
-      ]
-     },
-     "right": {
-      "title": "Fórmula y razón",
-      "items": [
-       "Se lee parte por parte",
-       "Se puede auditar",
-       "Se puede reutilizar"
-      ]
-     },
-     "bad_left": true,
-     "beats": [
-      "fórmula",
-      "auditarla"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
-    },
-    {
-     "v": "stat",
-     "say": "Una prueba más: cambia el 50 por 60. El total de Norte y Lápices debe subir a 180. Si el número no se mueve, la fórmula no está leyendo el rango que crees.",
-     "value": "180",
-     "label": "cambia 50 por 60 y el total debe seguirlo (supuesto)",
-     "beats": [
-      "60",
-      "180"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
-    }
-   ]
-  },
-  {
-   "title": "Prueba con tres filas",
-   "scenes": [
-    {
-     "v": "stat",
-     "say": "Regla tres: prueba siempre con tres filas que puedas verificar a mano antes de correrla con miles. Tres filas son tan pocas que un error salta a la vista.",
-     "value": "3",
-     "label": "filas de muestra, tan pocas que se revisan a mano",
-     "beats": [
-      "tres",
-      "miles"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
-    },
-    {
-     "v": "points",
-     "say": "El segundo ejemplo es una búsqueda de precio. Una lista tiene dos artículos: P1 es Lápices a 3 y P2 es Cuadernos a 5. Son números supuestos. Queremos el precio de P2.",
-     "title": "LISTA DE PRECIOS (SUPUESTA)",
-     "items": [
-      "P1 · Lápices · 3",
-      "P2 · Cuadernos · 5"
-     ],
-     "beats": [
-      "P1",
-      "P2"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
-    },
-    {
-     "v": "quote",
-     "say": "Ambas empresas documentan la función de búsqueda. En Excel en español se llama BUSCARX. Sus argumentos son: qué buscar, dónde buscar, qué devolver y un texto opcional para cuando no hay coincidencia.",
-     "tag": "BUSCARX",
-     "text": "=BUSCARX(\"P2\"; A2:A3; C2:C3; \"No encontrado\")",
-     "beats": [
-      "BUSCARX",
-      "buscar",
-      "devolver"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
-    },
-    {
-     "v": "compare",
-     "say": "Prueba dos casos. La clave P2 existe y debe devolver 5. La clave P9 no existe y debe devolver el texto No encontrado, no un número extraño.",
-     "title": "DOS PRUEBAS",
-     "left": {
-      "title": "Prueba A: P2",
-      "items": [
-       "La fórmula encuentra P2",
-       "Devuelve 5",
-       "Coincide con la lista"
-      ]
-     },
-     "right": {
-      "title": "Prueba B: P9",
-      "items": [
-       "No existe esa clave",
-       "Devuelve No encontrado",
-       "Sin error escondido"
-      ]
-     },
-     "bad_left": false,
-     "beats": [
-      "P2",
-      "P9"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
-    },
-    {
-     "v": "flow",
-     "say": "Ambas páginas dicen que el modo de coincidencia por defecto es 0, una coincidencia exacta. Un carácter mal escrito da no encontrado, en vez de tomar una fila parecida. Con dinero, ese es el comportamiento más seguro.",
-     "title": "COINCIDENCIA EXACTA",
-     "nodes": [
-      "Escribes P2",
-      "Coincidencia exacta",
-      "Precio 5"
-     ],
-     "caption": "El modo por defecto es 0",
-     "beats": [
-      "defecto",
-      "exacta"
-     ],
-     "src": "https://support.google.com/docs/answer/12405947"
-    },
-    {
-     "v": "points",
-     "say": "La tercera prueba es sumar filas que deben quedar excluidas. Agrega Oeste, Lápices, 40 y el total de Norte debe seguir en 170. Agrega Norte, Cuadernos, 30 y debe seguir en 170. Las filas que no encajan deben quedar fuera. Una buena fórmula supera todas estas pruebas.",
-     "title": "AGREGA FILAS QUE DEBEN QUEDAR FUERA",
-     "items": [
-      "Agrega Oeste · Lápices · 40",
-      "El total sigue en 170",
-      "Agrega Norte · Cuadernos · 30",
-      "El total sigue en 170"
-     ],
-     "beats": [
-      "Oeste",
-      "170"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
-    }
-   ]
-  },
-  {
-   "title": "Profundiza",
-   "scenes": [
-    {
-     "v": "stat",
-     "say": "Un límite que conviene saber. La página de Microsoft señala que la función de búsqueda nueva no existe en Excel 2016 ni en Excel 2019. Si la IA te da esa función en una versión más vieja, verás un error.",
-     "value": "2016 · 2019",
-     "label": "sin BUSCARX, según la nota de Microsoft",
-     "beats": [
-      "2016",
-      "2019"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
-     "layer": "expert"
-    },
-    {
-     "v": "quote",
-     "say": "La página de SUMAR.SI.CONJUNTO en Google Sheets indica un límite: no se puede devolver la suma de varias columnas. Si necesitas sumar varias columnas, la fórmula de la IA tiene que funcionar de otra manera.",
-     "tag": "PÁGINA DE GOOGLE SHEETS",
-     "text": "No se puede devolver la suma de varias columnas.",
-     "beats": [
-      "límite",
-      "varias columnas"
-     ],
-     "src": "https://support.google.com/docs/answer/3238496",
-     "layer": "expert"
-    },
-    {
-     "v": "compare",
-     "say": "Un descuido frecuente de la IA es cambiar el orden de los argumentos. En SUMAR.SI.CONJUNTO el rango a sumar va primero. En SUMAR.SI va en tercer lugar. Revisa siempre el orden en la documentación.",
-     "title": "SUMAR.SI.CONJUNTO Y SUMAR.SI",
-     "left": {
-      "title": "SUMAR.SI.CONJUNTO",
-      "items": [
-       "Rango a sumar: 1.º",
-       "Varias condiciones",
-       "Los pares van después"
-      ]
-     },
-     "right": {
-      "title": "SUMAR.SI",
-      "items": [
-       "Rango a sumar: 3.º",
-       "Una condición",
-       "Rango y luego criterio"
-      ]
-     },
-     "bad_left": false,
-     "beats": [
-      "tercer",
-      "primero"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
-     "layer": "expert"
-    },
-    {
-     "v": "points",
-     "say": "Nunca confíes ciegamente en un total. Cuatro trampas que respalda la documentación: rangos de distinto tamaño, orden de argumentos cambiado, comodines que atrapan filas de más y una versión sin esa función.",
-     "title": "4 TRAMPAS EN UN TOTAL",
-     "items": [
-      "Rangos de distinto tamaño",
-      "Orden de argumentos cambiado",
-      "Comodines que atrapan filas",
-      "Versión sin la función"
-     ],
-     "beats": [
-      "cuatro",
-      "rangos"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
-     "layer": "expert"
-    },
-    {
-     "v": "terminal",
-     "say": "El ejemplo oficial del comodín: un asterisco después de la letra A atrapa tanto Apples como Artichokes. Para Tom, 5 más 15 da 20. El asterisco es útil, pero fácilmente atrapa de más.",
-     "title": "EL ASTERISCO ATRAPA MÁS",
-     "nodes": [
-      "El asterisco",
-      "Apples",
-      "Artichokes"
-     ],
-     "caption": "Compáralo con el ejemplo oficial",
-     "beats": [
-      "20",
-      "asterisco"
-     ],
-     "term": {
-      "title": "ejemplo de la página de Microsoft",
-      "cwd": "~",
-      "lines": [
-       {
-        "cmd": "=SUMAR.SI.CONJUNTO(A2:A9;B2:B9;\"=A*\";C2:C9;\"Tom\")"
-       },
-       {
-        "out": "20  Apples 5 + Artichokes 15"
-       }
-      ]
-     },
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
-     "layer": "expert"
-    },
-    {
-     "v": "compare",
-     "say": "Mismo trabajo, argumentos con otros nombres. Excel llama al texto de no encontrado si_no_se_encuentra, y Google Sheets lo llama missing_value. Ambos devuelven #N/A por defecto. Dile siempre a la IA qué aplicación y qué versión usas, para que elija una función que exista para ti.",
-     "title": "MISMO TRABAJO, OTROS NOMBRES",
-     "left": {
-      "title": "BUSCARX en Excel",
-      "items": [
-       "valor_buscado",
-       "matriz_buscada",
-       "si_no_se_encuentra"
-      ]
-     },
-     "right": {
-      "title": "XLOOKUP en Sheets",
-      "items": [
-       "search_key",
-       "lookup_range",
-       "missing_value"
-      ]
-     },
-     "bad_left": false,
-     "beats": [
-      "#N/A",
-      "aplicación"
-     ],
-     "src": "https://support.google.com/docs/answer/12405947",
-     "layer": "expert"
-    },
-    {
-     "v": "quote",
-     "say": "La página de Copilot en Excel, de Microsoft, describe un modo de plan que te deja revisar y confirmar el enfoque antes de empezar. Incorpora esa misma pausa en cada petición que le hagas a una IA.",
-     "tag": "PÁGINA DE COPILOT, MICROSOFT",
-     "text": "Revisa y confirma el enfoque antes de empezar.",
-     "beats": [
-      "modo de plan",
-      "confirmar",
-      "pausa"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
-     "layer": "expert"
-    },
-    {
-     "v": "flow",
-     "say": "Una rutina corta para recordar. Describe las columnas y pide una fórmula. Prueba con tres filas que sumaste tú. Solo cuando coincidan, córrela en toda la hoja, siempre sin datos privados.",
-     "title": "LA RUTINA DE 3 PASOS",
-     "nodes": [
-      "Describe y pide",
-      "Prueba con 3 filas",
-      "Si coincide, corre todo"
-     ],
-     "caption": "Solo tres pasos",
-     "beats": [
-      "tres",
-      "coincidan"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
-     "layer": "expert"
-    }
-   ]
-  },
-  {
-   "title": "Resumen",
-   "scenes": [
-    {
-     "v": "points",
-     "say": "En resumen. Describe columnas, no datos. Pide una fórmula con su explicación. Prueba con tres filas que puedas revisar. No confíes en un total hasta compararlo, y deja los datos privados fuera.",
-     "title": "RESUMEN",
-     "items": [
-      "Describe columnas, no datos",
-      "Fórmula más explicación",
-      "Prueba con tres filas",
-      "Datos privados, fuera"
-     ],
-     "beats": [
-      "columnas",
-      "tres filas"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
-    },
-    {
-     "v": "flow",
-     "say": "Recuerda las tres pruebas. Primera, las filas de muestra deben coincidir con tu suma a mano. Segunda, cambia un valor y el total debe seguirlo. Tercera, agrega filas que deben quedar fuera y el total no debe moverse.",
-     "title": "LAS TRES PRUEBAS",
-     "nodes": [
-      "La muestra coincide con tu suma",
-      "Cambias un valor, el total lo sigue",
-      "Filas excluidas, el total no se mueve"
-     ],
-     "caption": "Pasa las tres y entonces confía",
-     "beats": [
-      "tres",
-      "total"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
-    },
-    {
-     "v": "points",
-     "say": "Entonces, ¿estaba bien el total de la IA? Ahora puedes comprobarlo tú mismo. Pruébalo hoy: toma tres filas, súmalas a mano y compara con la fórmula que escribió la IA.",
-     "title": "PRUÉBALO AHORA",
-     "items": [
-      "Toma 3 filas de muestra",
-      "Súmalas a mano",
-      "Compara con la fórmula de la IA",
-      "Si no coincide, corrígela"
-     ],
-     "beats": [
-      "total",
-      "tres filas"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
-    }
-   ]
-  }
- ]
+ "native_review": false
 }

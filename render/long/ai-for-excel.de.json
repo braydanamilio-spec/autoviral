@@ -17,28 +17,41 @@
  },
  "chapters": [
   {
-   "title": "Einführung",
+   "title": "Zweihundertfünfzig oder einhundertsiebzig",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Die KI hat dir eine Summe geliefert, aber stimmt sie? Vertrau ihr noch nicht. Am Ende kannst du jede Tabellen-Antwort der KI in drei einfachen Schritten prüfen.",
+     "say": "Die KI nennt dir als Summe zweihundertfünfzig. Aber stimmt das? Die echte Antwort ist einhundertsiebzig.",
      "lines": [
-      "KI HAT DIR",
-      "EINE SUMME GELIEFERT?"
+      "KI SAGT 250.",
+      "ECHTE SUMME: 170?"
      ],
-     "tag": "KI MIT TABELLEN",
+     "tag": "KI MIT TABELLEN · ANGENOMMENE DATEN",
+     "hook": {
+      "from": 250,
+      "from_label": "SUMME DER KI",
+      "to": 170,
+      "to_label": "ECHTE SUMME"
+     },
+     "beats": [
+      "zweihundertfünfzig",
+      "einhundertsiebzig",
+      "Vertrauen"
+     ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "Hier der typische Fehler. Man kopiert die ganze Tabelle in einen Chat, nimmt die Zahl, die zurückkommt, und macht weiter. Sicherer ist es, die Spalten zu beschreiben und die Antwort selbst zu testen.",
+     "say": "Hier der typische Fehler. Man fügt die ganze Tabelle ein, nimmt die Zahl hin und testet sie nie.",
      "title": "ZWEI GEWOHNHEITEN",
      "left": {
       "title": "Riskante Gewohnheit",
       "items": [
        "Ganze Tabelle einfügen",
-       "Der Zahl vertrauen",
+       "Zahl einfach hinnehmen",
        "Nie testen"
       ]
      },
@@ -46,31 +59,60 @@
       "title": "Sichere Gewohnheit",
       "items": [
        "Spalten beschreiben",
-       "Nach Formel fragen",
+       "Formel erfragen",
        "An 3 Zeilen testen"
       ]
      },
      "bad_left": true,
      "beats": [
-      "kopiert",
-      "beschreiben"
+      "typische Fehler",
+      "ganze Tabelle",
+      "nie testet"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s03",
+     "v": "stat",
+     "say": "Die Lösung ist klein: drei Beispielzeilen, die du von Hand addieren kannst, bevor du einer Summe traust.",
+     "value": "3 ZEILEN",
+     "label": "von Hand addiert, bevor du einer Summe traust",
+     "beats": [
+      "Lösung ist klein",
+      "drei Beispielzeilen",
+      "von Hand"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s04",
+     "v": "quote",
+     "say": "Eine einzige zusätzliche Zeile aus dem Süden genügt, und aus einhundertsiebzig werden zweihundertfünfzig.",
+     "tag": "ANGENOMMENE DATEN",
+     "text": "Eine Süd-Zeile mehr macht aus 170 plötzlich 250.",
+     "beats": [
+      "zusätzliche Zeile",
+      "Süden",
+      "zweihundertfünfzig"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s05",
      "v": "points",
-     "say": "Wir gehen vier Regeln durch. Spalten beschreiben, nicht Daten. Eine Formel mit Erklärung verlangen. Sie an drei Zeilen testen, die du von Hand addieren kannst. Und private Daten aus dem Chat heraushalten. Zu jeder Regel gibt es ein kleines Beispiel für zwei Minuten.",
+     "say": "Vier Regeln heute: Spalten beschreiben, eine Formel erfragen, an drei Zeilen testen und Privates draußen lassen.",
      "title": "4 REGELN",
      "items": [
-      "Spalten beschreiben, nicht Daten",
-      "Formel plus Erklärung",
-      "3 Zeilen, von Hand addiert",
-      "Private Daten draußen lassen"
+      "Spalten statt Daten",
+      "Formel erfragen",
+      "An 3 Zeilen testen",
+      "Privates draußen lassen"
      ],
      "beats": [
-      "Spalten",
+      "Spalten beschreiben",
       "Formel",
-      "drei Zeilen"
+      "drei Zeilen",
+      "Privates"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     }
@@ -80,33 +122,31 @@
    "title": "Beschreiben, nicht einfügen",
    "scenes": [
     {
+     "id": "s06",
      "v": "quote",
-     "say": "Regel eins: Beschreibe die Spalten, nicht die Daten. Sag nur, dass Spalte A die Region ist, Spalte B das Produkt und Spalte C der Betrag.",
+     "say": "Regel eins: Beschreibe die Spalten, nicht die Daten. Spalte A ist Region, B ist Produkt, C ist Betrag.",
      "tag": "REGEL 1: BESCHREIBEN",
      "text": "Spalte A ist Region. Spalte B ist Produkt. Spalte C ist Betrag.",
      "beats": [
+      "Regel eins",
       "Spalte A",
-      "Produkt",
       "Betrag"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s07",
      "v": "terminal",
-     "say": "Ein guter Prompt nennt die Spalten, sagt das Ziel und bittet um eine Erklärung. Er enthält keine Kundennamen, keine echten Zeilen und nichts Privates.",
+     "say": "Ein guter Prompt nennt die Spalten, beschreibt das Ziel und bittet die KI, jeden Teil zu erklären.",
      "title": "EIN GUTER PROMPT",
      "nodes": [
       "Spalten nennen",
-      "Ziel sagen",
+      "Ziel nennen",
       "Erklärung erbitten"
      ],
      "caption": "Keine echten Zeilen darin",
-     "beats": [
-      "Spalten",
-      "Erklärung"
-     ],
      "term": {
-      "title": "Beispiel",
+      "title": "Illustration",
       "cwd": "~",
       "lines": [
        {
@@ -116,51 +156,92 @@
         "out": "Ziel: Summe für Nord und Stifte"
        },
        {
-        "out": "Schreib eine Formel, erkläre jeden Teil"
+        "out": "Schreibe eine Formel, erkläre jeden Teil"
        }
       ]
      },
+     "beats": [
+      "nennt die Spalten",
+      "Ziel",
+      "erklären"
+     ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
-     "v": "stat",
-     "say": "Warum Vorsicht? Für die Privatpakete von ChatGPT sagt die Hilfeseite von OpenAI, dass deine Inhalte zum Training der Modelle genutzt werden können, sofern du nicht widersprichst. Auch eine eingefügte Tabelle ist ein Inhalt.",
-     "value": "WIDERSPRECHEN",
-     "label": "Privatpakete können mit Inhalten trainieren, wenn du nicht widersprichst",
+     "id": "s08",
+     "v": "points",
+     "say": "Beachte, was fehlt: keine Kundennamen, keine echten Zeilen und überhaupt nichts Privates.",
+     "title": "WAS NICHT DRIN IST",
+     "items": [
+      "Keine Kundennamen",
+      "Keine echten Zeilen",
+      "Nichts Privates"
+     ],
      "beats": [
-      "Training",
+      "Kundennamen",
+      "echten Zeilen",
+      "nichts Privates"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s09",
+     "v": "stat",
+     "say": "Warum Vorsicht? Bei den Privatpaketen von ChatGPT können deine Inhalte Modelle trainieren, außer du widersprichst.",
+     "value": "WIDERSPRECHEN",
+     "label": "Privatpakete können mit Inhalten trainieren, außer du widersprichst",
+     "beats": [
+      "Privatpaketen",
+      "trainieren",
       "widersprichst"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     },
     {
+     "id": "s10",
+     "v": "quote",
+     "say": "Auch eine eingefügte Tabelle zählt als Inhalt. Also widersprich, und füge trotzdem so wenig wie möglich ein.",
+     "tag": "OPENAI-HILFESEITE",
+     "text": "Auch eine eingefügte Tabelle ist Inhalt.",
+     "beats": [
+      "eingefügte Tabelle",
+      "Inhalt",
+      "so wenig"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "id": "s11",
      "v": "points",
-     "say": "Was darfst du der KI also sagen? Die Spaltennamen und was sie bedeuten. Das Ziel in einfachen Worten. Und welche App in welcher Version du nutzt, denn verfügbare Funktionen unterscheiden sich je Version.",
-     "title": "WAS DU SAGEN DARFST",
+     "say": "Was darfst du also teilen? Spaltennamen und ihre Bedeutung, das Ziel in einfachen Worten und deine App-Version.",
+     "title": "WAS DU SAGEN SOLLST",
      "items": [
       "Spaltennamen und Bedeutung",
-      "Ziel in einfachen Worten",
-      "Welche App, welche Version"
+      "Das Ziel in einfachen Worten",
+      "App und Version"
      ],
      "beats": [
       "Spaltennamen",
-      "Version"
+      "Ziel",
+      "App-Version"
      ],
      "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
     },
     {
+     "id": "s12",
      "v": "flow",
-     "say": "Auch nach dem Widerspruch bleiben die echten Zeilen auf deinem Rechner. Ersetze Namen durch Kürzel, lass Kennungen weg und teste die Formel an ein paar ausgedachten Beispielzeilen.",
-     "title": "DATEN BLEIBEN ZU HAUSE",
+     "say": "Lass die echten Zeilen auf deinem Rechner. Ersetze Namen durch Kürzel, lösche Kennungen und teste erfundene Zeilen.",
+     "title": "DATEN BLEIBEN DAHEIM",
      "nodes": [
-      "Echte Tabelle bleibt hier",
-      "Nur Spalten beschreiben",
-      "Ausgedachte Zeilen testen"
+      "Echte Tabelle bleibt",
+      "Namen werden Kürzel",
+      "Erfundene Zeilen testen"
      ],
      "caption": "Echte Zeilen verlassen dein Gerät nie",
      "beats": [
-      "Namen",
-      "ausgedachte"
+      "deinem Rechner",
+      "Kürzel",
+      "erfundene Zeilen"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     }
@@ -170,29 +251,66 @@
    "title": "Formel plus Erklärung",
    "scenes": [
     {
+     "id": "s13",
      "v": "quote",
-     "say": "Regel zwei: Verlange eine Formel mit Erklärung, nicht nur eine Zahl. Eine nackte Zahl gibt dir nichts zum Prüfen, eine Formel kannst du Teil für Teil lesen.",
-     "tag": "REGEL 2: NACH DEM WARUM FRAGEN",
-     "text": "Schreib die Formel und erkläre jeden Teil.",
+     "say": "Regel zwei: Erfrage eine Formel mit Erklärung. Eine nackte Zahl gibt dir nichts zum Prüfen.",
+     "tag": "REGEL 2: FRAG WARUM",
+     "text": "Schreibe die Formel und erkläre jeden Teil.",
      "beats": [
-      "Formel",
-      "Erklärung"
+      "Regel zwei",
+      "Erklärung",
+      "nackte Zahl"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s14",
+     "v": "compare",
+     "say": "Eine Formel kannst du lesen, prüfen und wiederverwenden. Eine nackte Zahl kannst du nur hinnehmen.",
+     "title": "ZAHL ODER FORMEL",
+     "left": {
+      "title": "Nur die Zahl",
+      "items": [
+       "Nichts zu lesen",
+       "Nur hinnehmen"
+      ]
+     },
+     "right": {
+      "title": "Formel mit Grund",
+      "items": [
+       "Lesbar",
+       "Prüfbar",
+       "Wiederverwendbar"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "lesen",
+      "prüfen",
+      "wiederverwenden"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s15",
      "v": "title",
-     "say": "Jetzt ein durchgerechnetes Beispiel mit ausgedachten Zahlen. Nur drei Zeilen, klein genug, um sie im Kopf zu addieren. Ziel ist der Gesamtbetrag der Stifte, die im Norden verkauft wurden.",
+     "say": "Jetzt ein Beispiel mit erfundenen Zahlen: drei Zeilen, so klein, dass du sie im Kopf addierst.",
      "lines": [
-      "DURCHGERECHNETES",
-      "BEISPIEL"
+      "BEISPIEL:",
+      "3 ZEILEN"
      ],
      "tag": "ANGENOMMENE DATEN",
+     "beats": [
+      "Beispiel",
+      "erfundenen",
+      "drei Zeilen"
+     ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s16",
      "v": "points",
-     "say": "Hier die drei Beispielzeilen. Nord, Stifte, 120. Süd, Stifte, 80. Nord, Stifte, 50. Nur zwei Zeilen gehören zu Nord, und beide sind Stifte.",
+     "say": "Nord, Stifte, einhundertzwanzig. Süd, Stifte, achtzig. Nord, Stifte, fünfzig. Das Ziel: nur Nord-Stifte.",
      "title": "3 BEISPIELZEILEN (ANGENOMMEN)",
      "items": [
       "Nord · Stifte · 120",
@@ -200,165 +318,203 @@
       "Nord · Stifte · 50"
      ],
      "beats": [
-      "120",
-      "80",
-      "50"
+      "einhundertzwanzig",
+      "achtzig",
+      "fünfzig",
+      "Nord-Stifte"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s17",
      "v": "terminal",
-     "say": "Die KI schlägt die Funktion SUMMEWENNS vor. Die deutsche Microsoft-Seite nennt die Syntax: erst der Bereich zum Addieren, dann Paare aus Kriterienbereich und Kriterium, getrennt durch Semikolons.",
+     "say": "Die KI schlägt SUMIFS vor. Laut Microsoft kommt zuerst der Summenbereich, danach die Kriterienpaare.",
      "title": "DIE FORMEL DER KI",
      "nodes": [
-      "Summe_Bereich",
+      "Summenbereich",
       "Kriterium 1",
       "Kriterium 2"
      ],
-     "caption": "Der Bereich zum Addieren steht zuerst",
-     "beats": [
-      "SUMMEWENNS",
-      "Bereich",
-      "Kriterium"
-     ],
+     "caption": "Der Summenbereich kommt zuerst",
      "term": {
-      "title": "Beispiel",
+      "title": "Illustration",
       "cwd": "~",
       "lines": [
        {
-        "cmd": "=SUMMEWENNS(C2:C4;A2:A4;\"Nord\";B2:B4;\"Stifte\")"
+        "cmd": "=SUMIFS(C2:C4,A2:A4,\"North\",B2:B4,\"Pens\")"
        },
        {
-        "out": "addiere Spalte C, wo A Nord und B Stifte ist"
+        "out": "Spalte C addieren, wo A North und B Pens ist"
        }
       ]
      },
+     "beats": [
+      "SUMIFS",
+      "Summenbereich",
+      "Kriterienpaare"
+     ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s18",
      "v": "flow",
-     "say": "Lies die Erklärung Teil für Teil. C2 bis C4 ist der Bereich zum Addieren. Das erste Paar fragt, ob die Region Nord ist. Das zweite Paar fragt, ob das Produkt Stifte ist.",
+     "say": "Lies sie Teil für Teil. Addiere C zwei bis C vier, wo A gleich North und B gleich Pens ist.",
      "title": "TEIL FÜR TEIL LESEN",
      "nodes": [
       "C2 bis C4 addieren",
-      "A gleich Nord",
-      "B gleich Stifte"
+      "A gleich North",
+      "B gleich Pens"
      ],
-     "caption": "Nur Zeilen, die beide Tests bestehen, zählen",
+     "caption": "Nur Zeilen, die beide Tests bestehen",
      "beats": [
-      "addieren",
-      "Nord",
-      "Stifte"
+      "C zwei bis C vier",
+      "North",
+      "Pens"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s19",
      "v": "compare",
-     "say": "Die Seite von Google Sheets beschreibt dieselbe Reihenfolge: erst der Bereich zum Addieren, dann Paare aus Bereich und Kriterium. Eine Zeile zählt nur, wenn sie jede Bedingung erfüllt.",
+     "say": "Die Sheets-Seite von Google beschreibt dieselbe Reihenfolge. Eine Zeile zählt nur, wenn sie jede Bedingung erfüllt.",
      "title": "ZWEI HILFESEITEN",
      "left": {
-      "title": "Seite von Excel",
+      "title": "Seite für Excel",
       "items": [
        "Summenbereich zuerst",
        "Paare: Bereich, Kriterium",
-       "Bereiche gleich groß"
+       "Gleiche Bereichsgröße"
       ]
      },
      "right": {
-      "title": "Seite von Sheets",
+      "title": "Seite für Sheets",
       "items": [
        "Summenbereich zuerst",
        "Paare: Bereich, Kriterium",
-       "Alle Bedingungen müssen gelten"
+       "Alle Bedingungen gelten"
       ]
      },
      "bad_left": false,
      "beats": [
-      "Reihenfolge",
-      "Bedingung"
+      "dieselbe Reihenfolge",
+      "Zeile zählt",
+      "jede Bedingung"
      ],
      "src": "https://support.google.com/docs/answer/3238496"
     },
     {
+     "id": "s20",
      "v": "stat",
-     "say": "Jetzt prüfe von Hand. Die Nord-Stifte-Zeilen sind 120 und 50. 120 plus 50 ergibt 170. Die Formel muss genau 170 liefern.",
+     "say": "Jetzt prüfe von Hand. Die Nord-Stifte-Zeilen sind einhundertzwanzig und fünfzig. Zusammen einhundertsiebzig.",
      "value": "170",
      "label": "120 + 50, von Hand addiert (angenommene Daten)",
      "beats": [
-      "120",
-      "50"
+      "von Hand",
+      "einhundertzwanzig und fünfzig",
+      "einhundertsiebzig"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s21",
      "v": "terminal",
-     "say": "Füge die Formel in eine Zelle ein und sieh dir das Ergebnis an. 170 stimmt. Siehst du 250, wurde auch die Süd-Zeile addiert, also fehlt eine Bedingung.",
+     "say": "Füge die Formel in eine Zelle ein. Sie liefert einhundertsiebzig, genau wie deine Handsumme.",
      "title": "MIT DEINER SUMME VERGLEICHEN",
      "nodes": [
       "Einfügen",
-      "170 vergleichen",
-      "250 erkennen"
+      "170 ablesen",
+      "Passt zur Handsumme"
      ],
-     "caption": "Eine fehlende Bedingung genügt",
-     "beats": [
-      "170",
-      "250"
-     ],
+     "caption": "Gleiche Zahl, Formel besteht",
      "term": {
-      "title": "Beispiel",
+      "title": "Illustration",
       "cwd": "~",
       "lines": [
        {
-        "cmd": "=SUMMEWENNS(C2:C4;A2:A4;\"Nord\";B2:B4;\"Stifte\")"
+        "cmd": "=SUMIFS(C2:C4,A2:A4,\"North\",B2:B4,\"Pens\")"
        },
        {
         "out": "170  passt zur Handsumme"
-       },
+       }
+      ]
+     },
+     "beats": [
+      "einfügen",
+      "einhundertsiebzig",
+      "Handsumme"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s22",
+     "v": "stat",
+     "say": "Siehst du aber zweihundertfünfzig, ist die Süd-Zeile reingerutscht. Es fehlt eine Bedingung.",
+     "value": "250",
+     "label": "falsch: die Süd-Zeile wurde addiert (angenommen)",
+     "beats": [
+      "zweihundertfünfzig",
+      "Süd-Zeile",
+      "fehlt eine Bedingung"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s23",
+     "v": "terminal",
+     "say": "Hier die kaputte Version. Sie prüft nur das Produkt, also wird jede Stifte-Zeile addiert.",
+     "title": "DIE KAPUTTE FORMEL",
+     "nodes": [
+      "Regionstest fehlt",
+      "Nur Stifte geprüft",
+      "Süd wird addiert"
+     ],
+     "caption": "Eine fehlende Bedingung genügt",
+     "term": {
+      "title": "Illustration",
+      "cwd": "~",
+      "lines": [
        {
-        "cmd": "=SUMMEWENNS(C2:C4;B2:B4;\"Stifte\")"
+        "cmd": "=SUMIFS(C2:C4,B2:B4,\"Pens\")"
        },
        {
         "out": "250  falsch: Süd wurde addiert"
        }
       ]
      },
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
-    },
-    {
-     "v": "compare",
-     "say": "Eine vertrauenswürdige Antwort hat eine Formel, die du lesen kannst, nicht nur eine Zahl. Mit einer Formel kannst du prüfen, wiederverwenden und genau sehen, wo es schiefging.",
-     "title": "NACKTE ZAHL ODER FORMEL",
-     "left": {
-      "title": "Nur die Zahl",
-      "items": [
-       "Nichts zu lesen",
-       "Nicht prüfbar",
-       "Nicht wiederverwendbar"
-      ]
-     },
-     "right": {
-      "title": "Formel und Begründung",
-      "items": [
-       "Teil für Teil lesbar",
-       "Prüfbar",
-       "Wiederverwendbar"
-      ]
-     },
-     "bad_left": true,
      "beats": [
-      "Formel",
-      "prüfen"
+      "kaputte Version",
+      "nur das Produkt",
+      "jede Stifte-Zeile"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s24",
      "v": "stat",
-     "say": "Noch ein Test: Ändere die 50 in 60. Die Summe für Nord-Stifte muss auf 180 springen. Bleibt die Zahl stehen, liest die Formel nicht den Bereich, den du denkst.",
+     "say": "Noch ein Test: Ändere die fünfzig auf sechzig. Die Summe Nord-Stifte muss auf einhundertachtzig springen.",
      "value": "180",
-     "label": "50 in 60 ändern, die Summe muss folgen (angenommen)",
+     "label": "50 auf 60 ändern, die Summe muss folgen (angenommen)",
      "beats": [
-      "60",
-      "180"
+      "fünfzig auf sechzig",
+      "springen",
+      "einhundertachtzig"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s25",
+     "v": "points",
+     "say": "Bleibt die Summe stehen, liest die Formel nicht den Bereich, den du denkst.",
+     "title": "WENN SIE SICH NICHT BEWEGT",
+     "items": [
+      "Die Summe bleibt gleich",
+      "Falscher Bereich gelesen",
+      "Jeden Bereich prüfen"
+     ],
+     "beats": [
+      "bleibt die Summe stehen",
+      "nicht den Bereich",
+      "denkst"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     }
@@ -368,214 +524,196 @@
    "title": "Test an drei Zeilen",
    "scenes": [
     {
+     "id": "s26",
      "v": "stat",
-     "say": "Regel drei: Teste immer an drei Zeilen, die du von Hand prüfen kannst, bevor du die Formel auf Tausende Zeilen loslässt. Bei drei Zeilen fällt ein Fehler sofort auf.",
+     "say": "Regel drei: Teste an drei Zeilen, die du von Hand prüfen kannst, bevor du tausende verarbeitest.",
      "value": "3",
      "label": "Beispielzeilen, klein genug zum Prüfen von Hand",
      "beats": [
-      "drei",
-      "Tausende"
+      "Regel drei",
+      "drei Zeilen",
+      "tausende"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s27",
      "v": "points",
-     "say": "Das zweite Beispiel ist eine Preissuche. Eine Preisliste hat zwei Artikel: P1 sind Stifte für 3, P2 sind Hefte für 5. Die Zahlen sind angenommen. Wir wollen den Preis von P2.",
+     "say": "Beispiel zwei, angenommene Zahlen: eine Preissuche. P eins ist Stifte für drei. P zwei ist Hefte für fünf.",
      "title": "PREISLISTE (ANGENOMMEN)",
      "items": [
       "P1 · Stifte · 3",
       "P2 · Hefte · 5"
      ],
      "beats": [
-      "P1",
-      "P2"
+      "Preissuche",
+      "P eins",
+      "P zwei"
      ],
      "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
     },
     {
+     "id": "s28",
      "v": "quote",
-     "say": "Beide Anbieter dokumentieren XVERWEIS. Die Argumente sind: was gesucht wird, wo gesucht wird, was zurückkommt und ein optionaler Text, falls nichts passt.",
-     "tag": "XVERWEIS",
-     "text": "XVERWEIS(\"P2\";A:A;C:C)",
+     "say": "Beide Anbieter dokumentieren XLOOKUP: was gesucht wird, wo gesucht wird, was zurückkommt und ein Nicht-gefunden-Text.",
+     "tag": "XLOOKUP",
+     "text": "=XLOOKUP(\"P2\", A2:A3, C2:C3, \"Not found\")",
      "beats": [
-      "XVERWEIS",
-      "gesucht",
-      "zurückkommt"
+      "XLOOKUP",
+      "wo gesucht wird",
+      "Nicht-gefunden-Text"
      ],
      "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
     },
     {
+     "id": "s29",
      "v": "compare",
-     "say": "Teste zwei Fälle. Der Schlüssel P2 existiert und muss 5 liefern. Der Schlüssel P9 existiert nicht und muss den Text »Nicht gefunden« liefern, keine seltsame Zahl.",
+     "say": "Teste zwei Fälle. P zwei existiert und muss fünf liefern. P neun gibt es nicht, also Not found.",
      "title": "ZWEI TESTS",
      "left": {
       "title": "Test A: P2",
       "items": [
-       "Die Formel findet P2",
-       "Liefert 5",
-       "Passt zur Liste"
+       "Der Schlüssel existiert",
+       "Liefert 5"
       ]
      },
      "right": {
       "title": "Test B: P9",
       "items": [
        "Kein solcher Schlüssel",
-       "Liefert »Nicht gefunden«",
-       "Kein versteckter Fehler"
+       "Liefert Not found"
       ]
      },
      "bad_left": false,
      "beats": [
-      "P2",
-      "P9"
+      "zwei Fälle",
+      "P zwei",
+      "P neun"
      ],
      "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
     },
     {
+     "id": "s30",
      "v": "flow",
-     "say": "Beide Seiten sagen: Der Standardwert für den Vergleichsmodus ist 0, ein genauer Treffer. Ein vertippter Buchstabe ergibt »nicht gefunden«, statt eine ähnliche Zeile zu greifen. Bei Geld verhält sich das sicherer.",
+     "say": "Beide Hilfeseiten nennen als Standard den Vergleichsmodus null, also genau. Keine ähnliche Zeile wird gegriffen.",
      "title": "GENAUER TREFFER",
      "nodes": [
-      "P2 eintippen",
+      "P2 eingeben",
       "Genauer Treffer",
       "Preis 5"
      ],
      "caption": "Der Standardmodus ist 0",
      "beats": [
-      "Standardwert",
-      "genauer"
+      "Standard",
+      "null",
+      "genau"
      ],
      "src": "https://support.google.com/docs/answer/12405947"
     },
     {
+     "id": "s31",
+     "v": "quote",
+     "say": "Ein vertipptes Zeichen ergibt also Not found statt eines falschen Preises. Bei Geld ist das sicherer.",
+     "tag": "WARUM GENAU SICHERER IST",
+     "text": "Ein Tippfehler ergibt Not found, keinen falschen Preis.",
+     "beats": [
+      "vertipptes Zeichen",
+      "Not found",
+      "sicherer"
+     ],
+     "src": "https://support.google.com/docs/answer/12405947"
+    },
+    {
+     "id": "s32",
      "v": "points",
-     "say": "Der dritte Test fügt Zeilen hinzu, die draußen bleiben müssen. Füge West, Stifte, 40 hinzu, und die Nord-Summe muss bei 170 bleiben. Füge Nord, Hefte, 30 hinzu, und sie bleibt bei 170. Passende Zeilen gehören hinein, unpassende nicht. Eine gute Formel besteht all diese Prüfungen.",
-     "title": "ZEILEN, DIE DRAUSSEN BLEIBEN",
+     "say": "Dritter Test: Zeilen, die draußen bleiben müssen. Füge West, Stifte, vierzig hinzu. Die Summe bleibt einhundertsiebzig.",
+     "title": "ZEILE, DIE DRAUSSEN BLEIBT",
      "items": [
       "West · Stifte · 40 hinzufügen",
-      "Summe bleibt 170",
-      "Nord · Hefte · 30 hinzufügen",
       "Summe bleibt 170"
      ],
      "beats": [
-      "West",
-      "170"
+      "Dritter Test",
+      "West, Stifte, vierzig",
+      "einhundertsiebzig"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s33",
+     "v": "stat",
+     "say": "Jetzt Nord, Hefte, dreißig. Falsches Produkt, also muss die Summe weiter einhundertsiebzig zeigen.",
+     "value": "170",
+     "label": "weiter 170, trotz Zeilen, die draußen bleiben (angenommen)",
+     "beats": [
+      "Nord, Hefte, dreißig",
+      "Falsches Produkt",
+      "weiter"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s34",
+     "v": "flow",
+     "say": "Drei Tests insgesamt: Beispiele passen zu deiner Summe, ein geänderter Wert bewegt sie, ausgeschlossene Zeilen nicht.",
+     "title": "DIE DREI TESTS",
+     "nodes": [
+      "Beispiele passen",
+      "Änderung bewegt Summe",
+      "Ausgeschlossene nicht"
+     ],
+     "caption": "Alle drei bestehen, dann vertrauen",
+     "beats": [
+      "Drei Tests",
+      "geänderter Wert",
+      "ausgeschlossene Zeilen"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     }
    ]
   },
   {
-   "title": "Tiefer",
+   "title": "Tiefer: Fallen in einer Summe",
    "scenes": [
     {
+     "id": "s35",
      "v": "stat",
-     "say": "Eine Grenze solltest du kennen. Laut Microsoft ist XVERWEIS in Excel 2016 und Excel 2019 nicht verfügbar. Liefert dir die KI die Funktion in einer älteren Version, siehst du einen Fehler.",
+     "say": "Eine Grenze solltest du kennen. Laut Microsoft gibt es XLOOKUP nicht in Excel zweitausendsechzehn oder zweitausendneunzehn.",
      "value": "2016 · 2019",
-     "label": "kein XVERWEIS, laut Hinweis von Microsoft",
+     "label": "kein XLOOKUP, laut Microsoft",
      "beats": [
-      "2016",
-      "2019"
+      "Grenze",
+      "zweitausendsechzehn",
+      "zweitausendneunzehn"
      ],
      "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
      "layer": "expert"
     },
     {
+     "id": "s36",
      "v": "quote",
-     "say": "Die Seite von Google Sheets nennt bei SUMIFS eine Grenze: Eine Summe über mehrere Spalten zurückzugeben wird nicht unterstützt. Willst du mehrere Spalten addieren, muss die Formel der KI anders arbeiten.",
-     "tag": "SEITE VON GOOGLE SHEETS",
-     "text": "Summe über mehrere Spalten wird nicht unterstützt.",
+     "say": "In diesen Versionen liefert eine KI-Formel mit XLOOKUP einen Fehler. Nenne also immer deine Version.",
+     "tag": "NENNE DEINE VERSION",
+     "text": "Nenne in jedem Prompt App und Version.",
      "beats": [
-      "Grenze",
-      "mehrere Spalten"
+      "diesen Versionen",
+      "Fehler",
+      "deine Version"
      ],
-     "src": "https://support.google.com/docs/answer/3238496",
+     "src": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
      "layer": "expert"
     },
     {
+     "id": "s37",
      "v": "compare",
-     "say": "Ein häufiger KI-Patzer ist die vertauschte Argument-Reihenfolge. Bei SUMMEWENNS steht der Bereich zum Addieren an erster Stelle. Bei SUMMEWENN steht er an dritter. Prüfe die Reihenfolge immer in der Dokumentation.",
-     "title": "SUMMEWENNS ODER SUMMEWENN",
-     "left": {
-      "title": "SUMMEWENNS",
-      "items": [
-       "Summe_Bereich: 1.",
-       "Viele Bedingungen",
-       "Danach die Paare"
-      ]
-     },
-     "right": {
-      "title": "SUMMEWENN",
-      "items": [
-       "Summe_Bereich: 3.",
-       "Eine Bedingung",
-       "Erst Bereich, dann Kriterium"
-      ]
-     },
-     "bad_left": false,
-     "beats": [
-      "dritter",
-      "erster"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
-     "layer": "expert"
-    },
-    {
-     "v": "points",
-     "say": "Vertraue einer Summe nie blind. Vier Fallen, die sich in der Dokumentation belegen lassen: Bereiche unterschiedlicher Größe, vertauschte Argument-Reihenfolge, Platzhalterzeichen, die zu viele Zeilen erfassen, und eine Version ohne diese Funktion.",
-     "title": "4 FALLEN IN EINER SUMME",
-     "items": [
-      "Bereiche unterschiedlich groß",
-      "Argumente vertauscht",
-      "Platzhalter erfassen zu viel",
-      "Version ohne Funktion"
-     ],
-     "beats": [
-      "vier",
-      "Bereiche"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
-     "layer": "expert"
-    },
-    {
-     "v": "terminal",
-     "say": "Das offizielle Platzhalter-Beispiel: Ein Stern nach dem Buchstaben A erfasst sowohl Äpfel als auch Artischocken. Der Stern ist praktisch, kann aber leicht zu viel erfassen.",
-     "title": "DER STERN ERFASST MEHR",
-     "nodes": [
-      "Der Stern",
-      "Äpfel",
-      "Artischocken"
-     ],
-     "caption": "Mit dem offiziellen Beispiel abgleichen",
-     "beats": [
-      "Stern",
-      "Äpfel"
-     ],
-     "term": {
-      "title": "Beispiel von der Microsoft-Seite",
-      "cwd": "~",
-      "lines": [
-       {
-        "cmd": "=SUMMEWENNS(A2:A9;B2:B9;\"=A*\";C2:C9;\"Tom\")"
-       },
-       {
-        "out": "Der Stern erfasst Äpfel und Artischocken"
-       }
-      ]
-     },
-     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
-     "layer": "expert"
-    },
-    {
-     "v": "compare",
-     "say": "Gleiche Aufgabe, andere Argumentnamen. Die deutsche Excel-Seite nennt es wenn_nicht_gefunden, Google Sheets nennt es missing_value. Beide liefern standardmäßig #N/A. Sag der KI immer, welche App und welche Version du nutzt, damit sie eine Funktion wählt, die es bei dir gibt.",
+     "say": "Gleiche Aufgabe, andere Namen. Excel sagt if_not_found, Google Sheets sagt missing_value. Beide liefern standardmäßig den Fehler N/A.",
      "title": "GLEICHE AUFGABE, ANDERE NAMEN",
      "left": {
-      "title": "XVERWEIS in Excel",
+      "title": "XLOOKUP in Excel",
       "items": [
-       "Suchkriterium",
-       "Suchmatrix",
-       "wenn_nicht_gefunden"
+       "lookup_value",
+       "lookup_array",
+       "if_not_found"
       ]
      },
      "right": {
@@ -588,38 +726,167 @@
      },
      "bad_left": false,
      "beats": [
-      "wenn_nicht_gefunden",
-      "missing_value"
+      "Gleiche Aufgabe",
+      "missing_value",
+      "N/A"
      ],
      "src": "https://support.google.com/docs/answer/12405947",
      "layer": "expert"
     },
     {
+     "id": "s38",
      "v": "quote",
-     "say": "Die Seite zu Copilot in Excel beschreibt einen Planmodus, in dem du den Ansatz prüfst und bestätigst, bevor es losgeht. Baue dieselbe Pause in jede KI-Anfrage ein.",
-     "tag": "SEITE ZU MICROSOFT COPILOT",
+     "say": "Die Sheets-Seite von Google nennt auch eine Grenze: Eine Summe über mehrere Spalten wird nicht unterstützt.",
+     "tag": "GOOGLE-SHEETS-SEITE",
+     "text": "Summe über mehrere Spalten wird nicht unterstützt.",
+     "beats": [
+      "Grenze",
+      "mehrere Spalten",
+      "nicht unterstützt"
+     ],
+     "src": "https://support.google.com/docs/answer/3238496",
+     "layer": "expert"
+    },
+    {
+     "id": "s39",
+     "v": "compare",
+     "say": "Ein häufiger Patzer ist die Argumentreihenfolge. Bei SUMIFS kommt der Summenbereich zuerst, bei SUMIF an dritter Stelle.",
+     "title": "SUMIFS ODER SUMIF",
+     "left": {
+      "title": "SUMIFS",
+      "items": [
+       "Summenbereich: 1.",
+       "Viele Bedingungen"
+      ]
+     },
+     "right": {
+      "title": "SUMIF",
+      "items": [
+       "Summenbereich: 3.",
+       "Eine Bedingung"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Argumentreihenfolge",
+      "zuerst",
+      "dritter Stelle"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s40",
+     "v": "points",
+     "say": "Vier Fallen, welche die Doku belegt: ungleiche Bereichsgrößen, vertauschte Reihenfolge, gierige Platzhalter und fehlende Funktionen.",
+     "title": "4 FALLEN IN EINER SUMME",
+     "items": [
+      "Bereiche ungleich groß",
+      "Argumente vertauscht",
+      "Platzhalter fangen Extras",
+      "Version ohne Funktion"
+     ],
+     "beats": [
+      "Bereichsgrößen",
+      "vertauschte Reihenfolge",
+      "Platzhalter",
+      "fehlende Funktionen"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s41",
+     "v": "terminal",
+     "say": "Microsofts Platzhalter-Beispiel: Ein Stern fängt Apples und Artichokes. Für Tom ergibt fünf plus fünfzehn zwanzig.",
+     "title": "DER STERN FÄNGT MEHR",
+     "nodes": [
+      "Der Stern",
+      "Apples",
+      "Artichokes"
+     ],
+     "caption": "Das offizielle Beispiel",
+     "term": {
+      "title": "Beispiel von Microsofts Seite",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "=SUMIFS(A2:A9,B2:B9,\"=A*\",C2:C9,\"Tom\")"
+       },
+       {
+        "out": "20  Apples 5 + Artichokes 15"
+       }
+      ]
+     },
+     "beats": [
+      "Ein Stern",
+      "Apples und Artichokes",
+      "zwanzig"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s42",
+     "v": "stat",
+     "say": "Die zwanzig stimmt für das Beispiel. In deinen Daten kann derselbe Stern Zeilen fangen, die du nie meintest.",
+     "value": "20",
+     "label": "offizielles Beispiel: 5 + 15, Apples + Artichokes",
+     "beats": [
+      "zwanzig",
+      "deinen Daten",
+      "Zeilen fangen"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s43",
+     "v": "flow",
+     "say": "Prüfe einen Stern also von Hand. Liste die Treffer, bestätige jede Zeile, dann vertraue der Summe.",
+     "title": "DEN STERN PRÜFEN",
+     "nodes": [
+      "Treffer auflisten",
+      "Jede Zeile bestätigen",
+      "Dann der Summe trauen"
+     ],
+     "caption": "Platzhalter fangen zu viel",
+     "beats": [
+      "von Hand",
+      "jede Zeile",
+      "vertraue der Summe"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+     "layer": "expert"
+    },
+    {
+     "id": "s44",
+     "v": "quote",
+     "say": "Microsofts Copilot-Seite für Excel beschreibt einen Planmodus: Ansatz prüfen und bestätigen, bevor es startet.",
+     "tag": "MICROSOFT-COPILOT-SEITE",
      "text": "Ansatz prüfen und bestätigen, bevor es startet.",
      "beats": [
+      "Copilot",
       "Planmodus",
-      "bestätigst",
-      "Pause"
+      "bestätigen"
      ],
      "src": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
      "layer": "expert"
     },
     {
-     "v": "flow",
-     "say": "Eine kurze Routine zum Merken. Beschreibe die Spalten und frag nach einer Formel. Teste an drei Zeilen, die du selbst addiert hast. Erst wenn sie passen, lass sie über die ganze Tabelle laufen, weiter ohne private Daten.",
-     "title": "DIE 3-SCHRITT-ROUTINE",
-     "nodes": [
-      "Beschreiben und fragen",
-      "An 3 Zeilen testen",
-      "Bei Treffer alles laufen"
+     "id": "s45",
+     "v": "points",
+     "say": "Baue dieselbe Pause in jede KI-Anfrage ein: Plan lesen, Formel prüfen, dann ausführen.",
+     "title": "EINE PAUSE EINBAUEN",
+     "items": [
+      "Plan lesen",
+      "Formel prüfen",
+      "Dann ausführen"
      ],
-     "caption": "Nur drei Schritte",
      "beats": [
-      "drei",
-      "passen"
+      "dieselbe Pause",
+      "Formel prüfen",
+      "ausführen"
      ],
      "src": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a",
      "layer": "expert"
@@ -627,52 +894,96 @@
    ]
   },
   {
-   "title": "Fazit",
+   "title": "Ab jetzt prüfst du jede KI-Summe selbst",
    "scenes": [
     {
-     "v": "points",
-     "say": "Kurz gesagt. Spalten beschreiben, nicht Daten. Eine Formel mit Erklärung verlangen. An drei prüfbaren Zeilen testen. Einer Summe erst trauen, wenn du sie verglichen hast, und private Daten draußen lassen.",
-     "title": "FAZIT",
-     "items": [
-      "Spalten beschreiben, nicht Daten",
-      "Formel plus Erklärung",
-      "An drei Zeilen testen",
-      "Private Daten draußen"
-     ],
+     "id": "s46",
+     "v": "quote",
+     "say": "Nächste Folge: Wie du einen Prompt schreibst, der bessere Antworten bringt. Abonniere, damit du sie nicht verpasst.",
+     "tag": "NÄCHSTE FOLGE",
+     "text": "Nächste Folge: Wie schreibe ich einen Prompt?",
      "beats": [
-      "Spalten",
-      "drei"
+      "Nächste Folge",
+      "Prompt",
+      "Abonniere"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s47",
      "v": "flow",
-     "say": "Merk dir die drei Tests. Erstens: Die Beispielzeilen müssen zu deiner Handsumme passen. Zweitens: Änderst du einen Wert, muss die Summe folgen. Drittens: Fügst du Zeilen hinzu, die draußen bleiben müssen, darf die Summe sich nicht bewegen.",
-     "title": "DIE DREI TESTS",
+     "say": "Zur Wiederholung: Spalten beschreiben und Formel erfragen. An drei Zeilen testen. Dann auf alles anwenden.",
+     "title": "FAZIT: DIE 3-SCHRITTE-ROUTINE",
      "nodes": [
-      "Beispiele passen zur Handsumme",
-      "Wert ändern, Summe folgt",
-      "Fremde Zeilen, Summe bleibt"
+      "Beschreiben und fragen",
+      "An 3 Zeilen testen",
+      "Auf alles anwenden"
      ],
-     "caption": "Alle drei bestanden, dann vertrauen",
+     "caption": "Privates bleibt draußen",
      "beats": [
-      "drei",
-      "Summe"
+      "Wiederholung",
+      "drei Zeilen",
+      "alles anwenden"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/get-started-with-copilot-in-excel-d7110502-0334-4b4f-a175-a73abdfc118a"
+    },
+    {
+     "id": "s48",
+     "v": "points",
+     "say": "Und die vier Regeln: Spalten beschreiben, Formel erklären lassen, drei Zeilen testen, Privates draußen lassen.",
+     "title": "DIE 4 REGELN",
+     "items": [
+      "Spalten statt Daten",
+      "Formel plus Erklärung",
+      "An 3 Zeilen testen",
+      "Privates draußen lassen"
+     ],
+     "beats": [
+      "vier Regeln",
+      "drei Zeilen testen",
+      "Privates"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
     },
     {
+     "id": "s49",
+     "v": "stat",
+     "say": "Deine Handsumme ist der Schiedsrichter. Einhundertzwanzig plus fünfzig muss zur Formel passen: einhundertsiebzig.",
+     "value": "170",
+     "label": "120 + 50: deine Handsumme ist der Schiedsrichter (angenommen)",
+     "beats": [
+      "Handsumme",
+      "einhundertzwanzig plus fünfzig",
+      "einhundertsiebzig"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s50",
      "v": "points",
-     "say": "War die Summe der KI also richtig? Jetzt kannst du es selbst beweisen. Probier es heute: Nimm drei Zeilen, addiere sie von Hand und vergleiche mit der Formel aus dem KI-Vorschlag.",
-     "title": "JETZT TESTEN",
+     "say": "Probier es heute: Nimm drei Zeilen, addiere sie von Hand und vergleiche mit der Formel der KI.",
+     "title": "PROBIER ES JETZT",
      "items": [
       "3 Beispielzeilen nehmen",
       "Von Hand addieren",
-      "Mit KI-Formel vergleichen",
-      "Abweichung: korrigieren"
+      "Mit KI-Formel vergleichen"
      ],
      "beats": [
-      "Summe",
+      "heute",
+      "von Hand",
+      "vergleiche"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
+    },
+    {
+     "id": "s51",
+     "v": "quote",
+     "say": "Die KI sagte zweihundertfünfzig, deine Hand einhundertsiebzig: Teste künftig drei Zeilen, bevor du einer Summe traust.",
+     "tag": "FAZIT",
+     "text": "Teste drei Zeilen, bevor du einer Summe traust.",
+     "beats": [
+      "zweihundertfünfzig",
+      "einhundertsiebzig",
       "drei Zeilen"
      ],
      "src": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"
@@ -680,7 +991,7 @@
    ]
   }
  ],
- "format": "mistakes",
+ "format": "troubleshooting",
  "value_types": [
   "calculation",
   "comparison_table",
@@ -693,17 +1004,7 @@
   {
    "url": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
    "verified": "2026-12-06",
-   "claim": "SUMIFS-Syntax, Summenbereich zuerst, gleich große Kriterienbereiche, Platzhalter, Beispiel Äpfel plus Artischocken für Tom"
-  },
-  {
-   "url": "https://support.microsoft.com/de-de/office/summewenns-funktion-c9e748f5-7ea7-455d-9406-611cebce642b",
-   "verified": "2026-12-06",
-   "claim": "Deutscher Name SUMMEWENNS; Syntax mit Summe_Bereich, Kriterien_Bereich1, Kriterien1; Semikolon als Trenner"
-  },
-  {
-   "url": "https://support.microsoft.com/de-de/office/summewenn-funktion-169b8c99-c05c-4483-a712-1697a653039b",
-   "verified": "2026-12-06",
-   "claim": "Deutscher Name SUMMEWENN; Summe_Bereich ist das dritte Argument"
+   "claim": "SUMIFS-Syntax, Summenbereich zuerst, gleich große Kriterienbereiche, Platzhalter, Beispiel mit Ergebnis 20"
   },
   {
    "url": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
@@ -711,14 +1012,9 @@
    "claim": "XLOOKUP-Syntax, Standard-Vergleichsmodus 0, #N/A oder if_not_found, nicht in Excel 2016/2019"
   },
   {
-   "url": "https://support.microsoft.com/de-de/office/xverweis-funktion-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
-   "verified": "2026-12-06",
-   "claim": "Deutscher Name XVERWEIS mit Suchkriterium, Suchmatrix, Rückgabematrix, wenn_nicht_gefunden; nicht in Excel 2016 und 2019"
-  },
-  {
    "url": "https://support.google.com/docs/answer/3238496",
    "verified": "2026-12-06",
-   "claim": "Google Sheets SUMIFS: Reihenfolge der Argumente, Zeile muss alle Kriterien erfüllen, keine Summe über mehrere Spalten"
+   "claim": "Google Sheets SUMIFS: Reihenfolge der Argumente, Zeile muss alle Kriterien erfüllen"
   },
   {
    "url": "https://support.google.com/docs/answer/12405947",
