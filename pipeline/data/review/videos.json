@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08T17:45:03Z",
+ "updated": "2026-12-08T20:14:48Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3044,6 +3044,118 @@
      "pacing": 7.69,
      "run_id": "48002496048",
      "updated": "2026-12-08T07:02:38Z"
+    }
+   }
+  },
+  {
+   "id": "local-llm-intro.hi",
+   "slug": "local-llm-intro",
+   "lang": "hi",
+   "kind": "long",
+   "title": "अपने कंप्यूटर पर AI मॉडल चलाना",
+   "stage": "draft_silent",
+   "script_sha": "1e5b5f80530861b2",
+   "run_id": "48142970203",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48142970203",
+   "artifact": "long-local-llm-intro-hi",
+   "drafted_at": "2026-12-08T20:14:48Z",
+   "updated": "2026-12-08T20:14:48Z",
+   "qc": {
+    "pre": {
+     "score": 99.4,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 59.3,
+     "visual": 22.28,
+     "pacing": 4.67,
+     "run_id": "48142970203",
+     "updated": "2026-12-08T20:14:48Z"
+    }
+   }
+  },
+  {
+   "id": "ai-small-business.id",
+   "slug": "ai-small-business",
+   "lang": "id",
+   "kind": "long",
+   "title": "3 cara aman memakai AI di toko kecil",
+   "stage": "draft_silent",
+   "script_sha": "de9243e98dfaac33",
+   "run_id": "48143001648",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48143001648",
+   "artifact": "long-ai-small-business-id",
+   "drafted_at": "2026-12-08T20:14:48Z",
+   "updated": "2026-12-08T20:14:48Z",
+   "qc": {
+    "pre": {
+     "score": 98.2,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 65.0,
+     "visual": 25.77,
+     "pacing": 6.92,
+     "run_id": "48143001648",
+     "updated": "2026-12-08T20:14:48Z"
+    }
+   }
+  },
+  {
+   "id": "ai-fact-check.ja",
+   "slug": "ai-fact-check",
+   "lang": "ja",
+   "kind": "long",
+   "title": "AIの答えを5分で確かめる方法",
+   "stage": "draft_silent",
+   "script_sha": "d86322b92975910a",
+   "run_id": "48143031658",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48143031658",
+   "artifact": "long-ai-fact-check-ja",
+   "drafted_at": "2026-12-08T20:14:48Z",
+   "updated": "2026-12-08T20:14:48Z",
+   "qc": {
+    "pre": {
+     "score": 99.4,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 69.7,
+     "visual": 27.41,
+     "pacing": 8.0,
+     "run_id": "48143031658",
+     "updated": "2026-12-08T20:14:48Z"
+    }
+   }
+  },
+  {
+   "id": "ai-resume.pt-BR",
+   "slug": "ai-resume",
+   "lang": "pt-BR",
+   "kind": "long",
+   "title": "Escreva o seu currículo com IA, com honestidade",
+   "stage": "draft_silent",
+   "script_sha": "4e3b2945daccce74",
+   "run_id": "48143060902",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48143060902",
+   "artifact": "long-ai-resume-pt-BR",
+   "drafted_at": "2026-12-08T20:14:48Z",
+   "updated": "2026-12-08T20:14:48Z",
+   "qc": {
+    "pre": {
+     "score": 98.5,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 64.8,
+     "visual": 25.16,
+     "pacing": 7.33,
+     "run_id": "48143060902",
+     "updated": "2026-12-08T20:14:48Z"
     }
    }
   }
