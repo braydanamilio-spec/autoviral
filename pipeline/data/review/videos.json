@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08T05:46:08Z",
+ "updated": "2026-12-08T05:46:41Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1691,26 +1691,33 @@
    "stage": "draft_silent",
    "script_sha": "c8c5f67f156fb955",
    "pipe": {
-    "state": "qc_failed",
+    "state": "voice_running",
     "step": "voice",
-    "run": 47662689365,
-    "since": "2026-12-06T14:45:04Z",
-    "sig": "eb54c448de9861d4",
+    "run": 47996884759,
+    "since": "2026-12-08T05:46:41Z",
+    "sig": "6bf515efec6d5729",
     "script_sha": "c8c5f67f156fb955",
-    "reason": "POST 58.3: [visual] 5/40 scenes are mostly empty cards (t=[3.6, 4.6, 5.5, 6.5, 37.8] s): fill the card (bigger type, add a diagram/number/example) or merge scenes; [visual] lopsided scenes (content crammed in one half) at t=[7.4, 8.4, 9.3, 13.1, 14.0, 15.0, 15.9] s; [visual] text smaller than 20 px at t=[0.8, 1.7, 6.5, 7.4, 8.4, 9.3, 13.1, 14.0, 15.0, 15.9] s; [visual] 5 consecutive scenes share one layout n",
+    "reason": "",
     "alert": false,
     "voiced": [
      "2026-12-06T14:21:49Z",
-     "2026-12-06T14:45:04Z"
+     "2026-12-06T14:45:04Z",
+     "2026-12-08T05:46:41Z"
     ],
     "tries": 0,
     "scores": {
      "post": 58.3
     },
     "fails": 2,
-    "updated": "2026-12-06T14:51:11Z"
+    "updated": "2026-12-06T14:51:11Z",
+    "sig_parts": {
+     "script": "c8c5f67f156fb955",
+     "render": "376a4a2f21ee051a",
+     "qc": "b781be335f43f4e4",
+     "visual": "2d88cc95e8ea283a"
+    }
    },
-   "updated": "2026-12-06T14:51:11Z"
+   "updated": "2026-12-08T05:46:41Z"
   },
   {
    "id": "context-windows.en.v3",
