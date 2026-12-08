@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08T05:33:49Z",
+ "updated": "2026-12-08T05:34:53Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2770,6 +2770,33 @@
     "alert": false
    },
    "updated": "2026-12-08T05:22:49Z"
+  },
+  {
+   "id": "rag.es",
+   "slug": "rag",
+   "lang": "es",
+   "kind": "long",
+   "title": "RAG desde cero: que la IA lea tus 2000 páginas de documentos (con cuentas reales)",
+   "stage": "draft_silent",
+   "script_sha": "e151eb7699fb72a1",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 47995361252,
+    "since": "2026-12-08T05:34:53Z",
+    "sig": "9a90539b2d8f255d",
+    "sig_parts": {
+     "script": "e151eb7699fb72a1",
+     "render": "376a4a2f21ee051a",
+     "qc": "b781be335f43f4e4",
+     "visual": "2d88cc95e8ea283a"
+    },
+    "script_sha": "e151eb7699fb72a1",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-08T05:34:53Z"
   }
  ]
 }
