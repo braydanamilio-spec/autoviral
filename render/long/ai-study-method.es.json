@@ -15,7 +15,1023 @@
   "badge": "!",
   "tag": "PRIMERO INTENTA, LUEGO PREGUNTA"
  },
- "format": "decision_tree",
+ "chapters": [
+  {
+   "title": "Práctica sube, examen baja",
+   "intro": true,
+   "scenes": [
+    {
+     "id": "s01",
+     "v": "title",
+     "say": "La práctica subió cuarenta y ocho por ciento; el examen bajó diecisiete. ¿Cómo ayuda y perjudica a la vez una IA?",
+     "lines": [
+      "PRÁCTICA +48 %,",
+      "¿EXAMEN −17 %?"
+     ],
+     "tag": "ESTUDIAR CON IA",
+     "hook": {
+      "from": 48,
+      "from_label": "% DE GANANCIA EN PRÁCTICA",
+      "to": 17,
+      "to_label": "% MENOS EN EL EXAMEN"
+     },
+     "beats": [
+      "cuarenta y ocho por ciento",
+      "bajó diecisiete",
+      "ayuda y perjudica"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "id": "s02",
+     "v": "stat",
+     "say": "Eso salió de un ensayo aleatorio con casi mil estudiantes de matemáticas de secundaria en Turquía.",
+     "value": "~1000",
+     "label": "estudiantes de matemáticas de secundaria en el ensayo",
+     "beats": [
+      "casi mil",
+      "estudiantes de matemáticas",
+      "Turquía"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "id": "s03",
+     "v": "compare",
+     "say": "Con la IA a su lado, las notas de práctica subieron. Cuando se la quitaron, las notas del examen bajaron.",
+     "title": "PRÁCTICA VS EXAMEN",
+     "left": {
+      "title": "Mientras la IA ayuda",
+      "items": [
+       "Práctica +48 %",
+       "Respuestas rápidas",
+       "IA a tu lado"
+      ]
+     },
+     "right": {
+      "title": "Sin la IA",
+      "items": [
+       "Examen −17 %",
+       "Nada en qué apoyarse",
+       "Se aprendió menos"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "a su lado",
+      "se la quitaron",
+      "bajaron"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "id": "s04",
+     "v": "quote",
+     "say": "Recibir ayuda en el momento no es lo mismo que aprender. Esa brecha es lo que este video arregla.",
+     "tag": "IDEA CLAVE",
+     "text": "Ayuda en el momento no es aprender.",
+     "beats": [
+      "ayuda en el momento",
+      "aprender",
+      "brecha"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "id": "s05",
+     "v": "points",
+     "say": "Cinco hábitos cierran esa brecha: intenta primero, que te pregunten, explícalo, espacia el estudio y revisa el libro.",
+     "title": "5 HÁBITOS",
+     "items": [
+      "Intenta primero, luego pregunta",
+      "Que te pregunten",
+      "Explícalo de vuelta",
+      "Espacia el estudio",
+      "Revisa el libro"
+     ],
+     "beats": [
+      "intenta primero",
+      "que te pregunten",
+      "revisa el libro"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    }
+   ]
+  },
+  {
+   "title": "Tres grupos, un modelo",
+   "scenes": [
+    {
+     "id": "s06",
+     "v": "flow",
+     "say": "El ensayo tuvo tres grupos: solo libros y apuntes, un chatbot común y un tutor que solo daba pistas.",
+     "title": "TRES GRUPOS",
+     "nodes": [
+      "Libros y apuntes",
+      "Chatbot común",
+      "Tutor de pistas"
+     ],
+     "caption": "Cerca de 1000 estudiantes",
+     "beats": [
+      "libros y apuntes",
+      "chatbot común",
+      "tutor que solo daba pistas"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "id": "s07",
+     "v": "compare",
+     "say": "Los dos grupos de IA usaban GPT-cuatro. El tutor tenía límites diseñados por profesores. El común no tenía ninguno.",
+     "title": "MISMO MODELO, OTRAS REGLAS",
+     "left": {
+      "title": "Chatbot común",
+      "items": [
+       "GPT-4",
+       "Sin límites",
+       "Chat común"
+      ]
+     },
+     "right": {
+      "title": "Tutor de pistas",
+      "items": [
+       "GPT-4",
+       "Límites de profesores",
+       "Solo pistas"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "GPT-cuatro",
+      "límites",
+      "ninguno"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "id": "s08",
+     "v": "points",
+     "say": "El tutor recibió soluciones escritas por profesores, una lista de errores comunes y una regla: pistas, nunca la respuesta final.",
+     "title": "REGLAS DEL TUTOR",
+     "items": [
+      "Soluciones de profesores",
+      "Errores comunes",
+      "Pistas, nunca la respuesta"
+     ],
+     "beats": [
+      "soluciones",
+      "errores comunes",
+      "nunca la respuesta final"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "id": "s09",
+     "v": "stat",
+     "say": "Con el chatbot común, la nota de práctica subió cuarenta y ocho por ciento, con la IA todavía a su lado.",
+     "value": "+48 %",
+     "label": "ganancia en práctica con el chatbot común",
+     "beats": [
+      "chatbot común",
+      "cuarenta y ocho por ciento",
+      "a su lado"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "id": "s10",
+     "v": "stat",
+     "say": "Con el tutor de pistas, la nota de práctica subió ciento veintisiete por ciento, mucho más que con el chatbot común.",
+     "value": "+127 %",
+     "label": "ganancia en práctica con el tutor de pistas",
+     "beats": [
+      "tutor de pistas",
+      "ciento veintisiete",
+      "mucho más"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "id": "s11",
+     "v": "quote",
+     "say": "Luego llegó la prueba real: un examen posterior, en el que nadie podía usar IA.",
+     "tag": "EL EXAMEN",
+     "text": "Sin IA en el examen.",
+     "beats": [
+      "prueba real",
+      "examen posterior",
+      "nadie"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "id": "s12",
+     "v": "stat",
+     "say": "El grupo del chatbot común sacó diecisiete por ciento menos que el grupo que usó solo libros y apuntes.",
+     "value": "17 % MENOS",
+     "label": "nota del examen, chatbot común vs solo libros",
+     "beats": [
+      "chatbot común",
+      "diecisiete por ciento",
+      "libros y apuntes"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "id": "s13",
+     "v": "compare",
+     "say": "¿Y el grupo del tutor de pistas? Sin diferencia estadística respecto a los libros. Mismo modelo, otras reglas, otro resultado.",
+     "title": "CHAT COMÚN VS TUTOR DE PISTAS",
+     "left": {
+      "title": "Chatbot común",
+      "items": [
+       "Práctica +48 %",
+       "Examen −17 %",
+       "Sin límites"
+      ]
+     },
+     "right": {
+      "title": "Tutor de pistas",
+      "items": [
+       "Práctica +127 %",
+       "Examen: sin cambio claro",
+       "Solo pistas"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "tutor de pistas",
+      "diferencia estadística",
+      "otras reglas"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "id": "s14",
+     "v": "quote",
+     "say": "Los autores advierten: una IA sin límites puede subir el rendimiento mientras inhibe bastante el aprendizaje.",
+     "tag": "LOS AUTORES",
+     "text": "Mejores respuestas hoy no son aprendizaje.",
+     "beats": [
+      "sin límites",
+      "rendimiento",
+      "inhibe bastante el aprendizaje"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "id": "s15",
+     "v": "terminal",
+     "say": "Copia la idea: pide a cualquier chatbot que sea tu tutor, una pista a la vez, nunca la respuesta final.",
+     "title": "SOLO PISTAS",
+     "nodes": [
+      "Define el papel",
+      "Una pista a la vez",
+      "Tú haces el paso"
+     ],
+     "caption": "Nuestra redacción, no la del estudio",
+     "term": {
+      "title": "ilustración",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "Actúa como mi tutor. Nunca des la respuesta final."
+       },
+       {
+        "out": "Da una pista a la vez."
+       },
+       {
+        "out": "Tras cada pista, pídeme que intente el siguiente paso."
+       }
+      ]
+     },
+     "beats": [
+      "tu tutor",
+      "una pista",
+      "respuesta final"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    }
+   ]
+  },
+  {
+   "title": "Hábito 1: intenta primero",
+   "scenes": [
+    {
+     "id": "s16",
+     "v": "quote",
+     "say": "Hábito uno: intenta primero, luego pregunta. Dedica unos minutos al problema a solas antes de abrir el chat.",
+     "tag": "HÁBITO 1: INTENTA PRIMERO",
+     "text": "Intenta primero. Luego pregunta.",
+     "beats": [
+      "Hábito uno",
+      "intenta primero",
+      "a solas"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s17",
+     "v": "points",
+     "say": "Lee el problema, intenta resolverlo tú mismo y anota tu mejor suposición, aunque creas que está mal.",
+     "title": "ANTES DE PREGUNTAR",
+     "items": [
+      "Lee el problema",
+      "Inténtalo tú",
+      "Anota tu suposición"
+     ],
+     "beats": [
+      "Lee el problema",
+      "intenta resolverlo",
+      "mejor suposición"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s18",
+     "v": "stat",
+     "say": "¿Una suposición errónea pierde tiempo? No. Un intento fallido, seguido de la respuesta, ayudó tanto como acertar.",
+     "value": "MISMO BENEFICIO",
+     "label": "fallar y ver la respuesta ayudó tanto como acertar",
+     "beats": [
+      "suposición errónea",
+      "intento fallido",
+      "tanto como acertar"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s19",
+     "v": "quote",
+     "say": "Ese hallazgo es de Kornell, Klein y Rawson, recogido en una revisión de Weinstein y colegas.",
+     "tag": "KORNELL, KLEIN Y RAWSON",
+     "text": "El hallazgo: una suposición errónea cuenta.",
+     "beats": [
+      "Kornell",
+      "revisión",
+      "Weinstein"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s20",
+     "v": "flow",
+     "say": "Así que el orden importa: intenta a solas, anota tu suposición y solo después pide una pista a la IA.",
+     "title": "EL ORDEN CORRECTO",
+     "nodes": [
+      "Intenta a solas",
+      "Anota tu suposición",
+      "Pide una pista"
+     ],
+     "caption": "Una suposición errónea cuenta",
+     "beats": [
+      "intenta a solas",
+      "anota tu suposición",
+      "pista"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s21",
+     "v": "terminal",
+     "say": "Reutiliza este mensaje: di qué intentaste, di dónde te atascaste y pide una pista.",
+     "title": "PREGUNTA ASÍ",
+     "nodes": [
+      "Lo que intenté",
+      "Dónde me atasqué",
+      "Pista, no respuesta"
+     ],
+     "caption": "Ilustración",
+     "term": {
+      "title": "ilustración",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "Intenté: factorizar la ecuación, me atasqué en el paso 3."
+       },
+       {
+        "out": "Dame una pista, no la respuesta."
+       },
+       {
+        "out": "Luego pídeme repetir el paso 3."
+       }
+      ]
+     },
+     "beats": [
+      "qué intentaste",
+      "te atascaste",
+      "pide una pista"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s22",
+     "v": "compare",
+     "say": "Compara dos formas de empezar. Pegar el problema evita el esfuerzo. Enviar tu intento conserva tu razonamiento.",
+     "title": "DOS FORMAS DE EMPEZAR",
+     "left": {
+      "title": "Pegar el problema",
+      "items": [
+       "Todo pegado",
+       "Respuesta lista",
+       "Nada intentado"
+      ]
+     },
+     "right": {
+      "title": "Enviar tu intento",
+      "items": [
+       "Lo que intenté",
+       "Dónde me atasqué",
+       "Pista, no respuesta"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "Pegar",
+      "esfuerzo",
+      "tu intento"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    }
+   ]
+  },
+  {
+   "title": "Hábito 2: que te pregunten",
+   "scenes": [
+    {
+     "id": "s23",
+     "v": "quote",
+     "say": "Hábito dos: pide a la IA que te pregunte. Practicar la recuperación es recordar lo aprendido sin mirar los apuntes.",
+     "tag": "HÁBITO 2: PREGÚNTAME",
+     "text": "No solo releas. Que te pregunten.",
+     "beats": [
+      "Hábito dos",
+      "que te pregunte",
+      "sin mirar"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "id": "s24",
+     "v": "stat",
+     "say": "En un experimento, los estudiantes recordaron solo setenta y dos por ciento del material, pero luego retuvieron más.",
+     "value": "72 %",
+     "label": "recordado, pero retenido mejor después",
+     "beats": [
+      "setenta y dos por ciento",
+      "material",
+      "retuvieron más"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s25",
+     "v": "compare",
+     "say": "El otro grupo volvió a estudiar todo, viendo el cien por ciento, y aun así recordó menos.",
+     "title": "REESTUDIAR VS RECORDAR",
+     "left": {
+      "title": "Reestudiar",
+      "items": [
+       "Vio todo",
+       "100 % del material",
+       "Recordó menos"
+      ]
+     },
+     "right": {
+      "title": "Recordar",
+      "items": [
+       "De memoria",
+       "Solo 72 % recordado",
+       "Recordó más"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "estudiar todo",
+      "cien por ciento",
+      "recordó menos"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s26",
+     "v": "terminal",
+     "say": "Prueba este prompt: hazme preguntas sobre un tema, una a la vez, espera mi respuesta y marca mis fallos.",
+     "title": "PROMPT DE PREGUNTAS",
+     "nodes": [
+      "Elige un tema",
+      "Una pregunta",
+      "Espera, luego corrige"
+     ],
+     "caption": "Cierra los apuntes antes",
+     "term": {
+      "title": "ilustración",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "Hazme preguntas sobre fotosíntesis. Una a la vez."
+       },
+       {
+        "out": "Espera mi respuesta antes de responder."
+       },
+       {
+        "out": "Luego dime en qué fallé."
+       }
+      ]
+     },
+     "beats": [
+      "una a la vez",
+      "espera",
+      "marca mis fallos"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "id": "s27",
+     "v": "quote",
+     "say": "Releer parece fácil porque la respuesta está a la vista. Recordar cuesta, y ese esfuerzo fija la memoria.",
+     "tag": "POR QUÉ FUNCIONA",
+     "text": "Fácil no es lo mismo que recordado.",
+     "beats": [
+      "Releer",
+      "Recordar cuesta",
+      "esfuerzo"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "id": "s28",
+     "v": "points",
+     "say": "En cada ronda: cierra los apuntes, responde de memoria y revisa el libro después para detectar cada fallo.",
+     "title": "CADA RONDA",
+     "items": [
+      "Cierra los apuntes",
+      "Responde de memoria",
+      "Revisa el libro después"
+     ],
+     "beats": [
+      "cierra los apuntes",
+      "de memoria",
+      "revisa el libro"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    }
+   ]
+  },
+  {
+   "title": "Hábito 3: explícalo de vuelta",
+   "scenes": [
+    {
+     "id": "s29",
+     "v": "quote",
+     "say": "Hábito tres: explícalo de vuelta, como si fueras el profesor, en voz alta o en papel.",
+     "tag": "HÁBITO 3: EXPLICA",
+     "text": "Explícalo con tus palabras.",
+     "beats": [
+      "Hábito tres",
+      "profesor",
+      "en voz alta"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "id": "s30",
+     "v": "points",
+     "say": "El Centro de Aprendizaje de UNC dice que hablar en voz alta muestra dónde te confundes. Escribir o dibujar de memoria también sirve.",
+     "title": "TRES FORMAS DE EXPLICAR",
+     "items": [
+      "Dilo en voz alta",
+      "Escríbelo",
+      "Dibújalo de memoria"
+     ],
+     "beats": [
+      "voz alta",
+      "te confundes",
+      "dibujar"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "id": "s31",
+     "v": "flow",
+     "say": "Luego pega tu explicación como borrador. La IA marca las lagunas; tú las corriges y explicas otra vez.",
+     "title": "ENCUENTRA TUS LAGUNAS",
+     "nodes": [
+      "Explícalo",
+      "La IA marca lagunas",
+      "Corrige, explica otra vez"
+     ],
+     "caption": "No dejes que reescriba tu texto",
+     "beats": [
+      "borrador",
+      "marca las lagunas",
+      "explicas otra vez"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "id": "s32",
+     "v": "terminal",
+     "say": "Un prompt para eso: esta es mi explicación, marca lo que está mal o falta, y no la reescribas.",
+     "title": "MARCA, NO REESCRIBAS",
+     "nodes": [
+      "Pega tus palabras",
+      "Marca las lagunas",
+      "Sin reescribir"
+     ],
+     "caption": "Ilustración",
+     "term": {
+      "title": "ilustración",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "Esta es mi explicación de la fotosíntesis."
+       },
+       {
+        "out": "Marca lo que está mal o falta."
+       },
+       {
+        "out": "No la reescribas."
+       }
+      ]
+     },
+     "beats": [
+      "mi explicación",
+      "mal o falta",
+      "no la reescribas"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "id": "s33",
+     "v": "compare",
+     "say": "¿Por qué no reescribir? Un texto reescrito muestra la comprensión de la IA. Tu borrador corregido muestra la tuya.",
+     "title": "REESCRIBIR VS CORREGIR",
+     "left": {
+      "title": "La IA reescribe",
+      "items": [
+       "Texto pulido",
+       "Sus palabras",
+       "Lagunas ocultas"
+      ]
+     },
+     "right": {
+      "title": "Tú corriges",
+      "items": [
+       "Lagunas marcadas",
+       "Tus palabras",
+       "Explica otra vez"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "reescribir",
+      "comprensión de la IA",
+      "borrador corregido"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    }
+   ]
+  },
+  {
+   "title": "Hábito 4: espacia el estudio",
+   "scenes": [
+    {
+     "id": "s34",
+     "v": "stat",
+     "say": "Hábito cuatro: espacia el estudio. En mil ochocientos ochenta y cinco, Ebbinghaus repartió su práctica en tres días.",
+     "value": "3 DÍAS",
+     "label": "Ebbinghaus, 1885: práctica repartida",
+     "layer": "expert",
+     "beats": [
+      "Hábito cuatro",
+      "mil ochocientos ochenta y cinco",
+      "tres días"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s35",
+     "v": "compare",
+     "say": "Comparado con un solo día, eso casi redujo a la mitad las repeticiones para reaprender una lista de doce sílabas.",
+     "layer": "expert",
+     "title": "12 SÍLABAS A REAPRENDER",
+     "left": {
+      "title": "Todo en un día",
+      "items": [
+       "Un día",
+       "Más repeticiones",
+       "A última hora"
+      ]
+     },
+     "right": {
+      "title": "En tres días",
+      "items": [
+       "Tres días",
+       "Casi la mitad de repeticiones",
+       "Espaciado"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "un solo día",
+      "casi redujo a la mitad",
+      "doce sílabas"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s36",
+     "v": "stat",
+     "say": "Cepeda y colegas hallaron un claro beneficio del espaciado en todos los estudios con retención mayor a un mes.",
+     "value": "TODOS LOS ESTUDIOS",
+     "label": "beneficio claro del espaciado con retención de más de un mes",
+     "layer": "expert",
+     "beats": [
+      "Cepeda",
+      "todos los estudios",
+      "un mes"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s37",
+     "v": "flow",
+     "say": "Nuestro plan de ejemplo: aprende el día uno, recuerda el día tres, vuelve a recordar la semana siguiente.",
+     "title": "UN PLAN DE EJEMPLO",
+     "nodes": [
+      "Día 1: aprender",
+      "Día 3: recordar",
+      "Semana siguiente: recordar"
+     ],
+     "caption": "Nuestro ejemplo, no una regla",
+     "layer": "expert",
+     "beats": [
+      "día uno",
+      "día tres",
+      "semana siguiente"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s38",
+     "v": "quote",
+     "say": "El mejor intervalo depende de cuánto tiempo necesitas recordar, así que toma ese plan como punto de partida.",
+     "tag": "EL MEJOR INTERVALO",
+     "text": "El mejor intervalo depende de cuándo lo necesites.",
+     "layer": "expert",
+     "beats": [
+      "mejor intervalo",
+      "recordar",
+      "punto de partida"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s39",
+     "v": "compare",
+     "say": "Estudiar a última hora sirve para el examen de mañana. Espaciar cuesta más, una dificultad deseable, pero resiste un mes.",
+     "layer": "expert",
+     "title": "ÚLTIMA HORA VS ESPACIAR",
+     "left": {
+      "title": "A última hora",
+      "items": [
+       "Sirve para mañana",
+       "Da confianza",
+       "Más débil meses después"
+      ]
+     },
+     "right": {
+      "title": "Espaciando",
+      "items": [
+       "Cuesta más",
+       "Dificultad deseable",
+       "Más fuerte tras un mes"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "última hora",
+      "dificultad deseable",
+      "resiste un mes"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s40",
+     "v": "points",
+     "say": "Una salvedad: un éxito muy bajo sin retroalimentación difícilmente ayuda. Si fallas mucho, la retroalimentación ayuda.",
+     "title": "POR QUÉ IMPORTA LA RETROALIMENTACIÓN",
+     "items": [
+      "Muy difícil, sin ayuda: sirve poco",
+      "¿Fallas mucho? Pide retroalimentación",
+      "Tu libro es la retroalimentación"
+     ],
+     "layer": "expert",
+     "beats": [
+      "éxito muy bajo",
+      "sin retroalimentación",
+      "retroalimentación ayuda"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s41",
+     "v": "quote",
+     "say": "Límites honestos: una escuela, una materia, resultados a corto plazo, otoño de dos mil veintitrés. No prueba que toda IA dañe.",
+     "tag": "LÍMITES HONESTOS",
+     "text": "Una escuela, una materia, corto plazo.",
+     "layer": "expert",
+     "beats": [
+      "una escuela",
+      "corto plazo",
+      "No prueba"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    }
+   ]
+  },
+  {
+   "title": "Hábito 5: revisa el libro",
+   "scenes": [
+    {
+     "id": "s42",
+     "v": "quote",
+     "say": "Hábito cinco: revisa las respuestas con tu libro de texto. Si la IA y el libro discrepan, no elijas la que prefieras.",
+     "tag": "HÁBITO 5: REVISA",
+     "text": "Si la IA y el libro discrepan, revisa.",
+     "beats": [
+      "Hábito cinco",
+      "libro de texto",
+      "discrepan"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s43",
+     "v": "flow",
+     "say": "Hazlo rutina: toma la respuesta de la IA, busca la página del libro y compárala, o pregunta a tu profesor.",
+     "title": "REVÍSALO",
+     "nodes": [
+      "La IA da una respuesta",
+      "Busca la página",
+      "Compara o pregunta"
+     ],
+     "caption": "El libro es tu clave de respuestas",
+     "beats": [
+      "respuesta de la IA",
+      "página del libro",
+      "pregunta a tu profesor"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s44",
+     "v": "quote",
+     "say": "Una discrepancia es una buena noticia. Acabas de encontrar justo lo que vale la pena aprender después.",
+     "tag": "UNA DISCREPANCIA",
+     "text": "La discrepancia muestra qué aprender.",
+     "beats": [
+      "discrepancia",
+      "buena noticia",
+      "vale la pena"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s45",
+     "v": "stat",
+     "say": "En una encuesta de la UNESCO a más de cuatrocientas cincuenta escuelas y universidades, menos del diez por ciento tenía una guía formal sobre IA.",
+     "value": "MENOS DEL 10 %",
+     "label": "de 450+ escuelas tenía guía formal sobre IA (UNESCO)",
+     "beats": [
+      "cuatrocientas cincuenta",
+      "menos del diez por ciento",
+      "guía formal"
+     ],
+     "src": "https://www.unesco.org/en/articles/unesco-governments-must-quickly-regulate-generative-ai-schools"
+    },
+    {
+     "id": "s46",
+     "v": "points",
+     "say": "Así que pregunta a tu profesor tres cosas: si se permite la IA, cómo citarla, y si pistas o respuestas.",
+     "title": "PREGUNTA A TU PROFESOR",
+     "items": [
+      "¿Se permite la IA aquí?",
+      "¿Cómo la cito?",
+      "¿Pistas o respuestas?"
+     ],
+     "beats": [
+      "se permite",
+      "citarla",
+      "pistas o respuestas"
+     ],
+     "src": "https://www.unesco.org/en/articles/unesco-governments-must-quickly-regulate-generative-ai-schools"
+    },
+    {
+     "id": "s47",
+     "v": "compare",
+     "say": "Pegar y copiar es engañarte. Intentar, pedir pistas, que te pregunten y explicar es aprender.",
+     "title": "DOS FORMAS DE USAR IA",
+     "left": {
+      "title": "Engañándote",
+      "items": [
+       "Pegas el problema",
+       "Copias la respuesta",
+       "Evitas el esfuerzo"
+      ]
+     },
+     "right": {
+      "title": "Aprendiendo",
+      "items": [
+       "Intentas primero",
+       "Pides pistas",
+       "Te preguntan, explicas"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "engañarte",
+      "pistas",
+      "es aprender"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    }
+   ]
+  },
+  {
+   "title": "Desde ahora, lo que ganas practicando se nota en el examen",
+   "scenes": [
+    {
+     "id": "s48",
+     "v": "quote",
+     "say": "En el próximo episodio: cómo escribir un prompt para cualquier tarea. Suscríbete para no perdértelo.",
+     "tag": "PRÓXIMO EPISODIO",
+     "text": "Cómo escribir un prompt",
+     "beats": [
+      "próximo episodio",
+      "escribir un prompt",
+      "Suscríbete"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "id": "s49",
+     "v": "points",
+     "say": "En resumen: intenta primero, que te pregunten, explícalo de vuelta, espacia el estudio y revisa el libro.",
+     "title": "5 HÁBITOS",
+     "items": [
+      "Intenta primero, luego pregunta",
+      "Que te pregunten",
+      "Explícalo de vuelta",
+      "Espacia el estudio",
+      "Revisa el libro"
+     ],
+     "beats": [
+      "intenta primero",
+      "explícalo de vuelta",
+      "revisa el libro"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "id": "s50",
+     "v": "flow",
+     "say": "Haz esto esta noche: un problema a solas, anota tu suposición y pide a la IA una pista.",
+     "title": "ESTA NOCHE",
+     "nodes": [
+      "Un problema a solas",
+      "Anota tu suposición",
+      "Pide una pista"
+     ],
+     "caption": "Diez minutos bastan",
+     "beats": [
+      "esta noche",
+      "anota tu suposición",
+      "una pista"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s51",
+     "v": "title",
+     "say": "Práctica más cuarenta y ocho por ciento vale poco si el examen baja diecisiete, así que intenta primero y conserva tu aprendizaje.",
+     "lines": [
+      "INTENTA PRIMERO,",
+      "LUEGO PREGUNTA."
+     ],
+     "tag": "CONSERVA EL APRENDIZAJE",
+     "beats": [
+      "cuarenta y ocho por ciento",
+      "examen baja diecisiete",
+      "intenta primero"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    }
+   ]
+  }
+ ],
+ "format": "myth_vs_fact",
  "value_types": [
   "analysis",
   "runnable_code",
@@ -23,7 +1039,6 @@
   "pitfalls",
   "comparison_table"
  ],
- "native_review": false,
  "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Las cifras supuestas son ilustrativas. Ningún hablante nativo ha revisado todavía esta traducción.",
  "sources": [
   {
@@ -52,574 +1067,5 @@
    "claim": "Retrieval is recall without looking; write, sketch, concept maps; check against the book afterward"
   }
  ],
- "chapters": [
-  {
-   "title": "Introducción",
-   "intro": true,
-   "scenes": [
-    {
-     "v": "title",
-     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
-     "say": "Práctica arriba 48 por ciento, examen abajo 17. ¿Por qué? Te cuento el estudio detrás de esto y cinco hábitos para aprender con IA sin engañarte, desde esta noche.",
-     "lines": [
-      "PRÁCTICA +48 %,",
-      "¿EXAMEN −17 %?"
-     ],
-     "tag": "ESTUDIAR CON IA"
-    },
-    {
-     "v": "stat",
-     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
-     "say": "Fue un ensayo con casi mil estudiantes de matemáticas de secundaria en Turquía. El grupo con un chatbot GPT-4 común sacó 17 por ciento menos en un examen posterior. En ese examen nadie podía usar IA.",
-     "value": "17 % MENOS",
-     "label": "nota del examen sin IA, grupo del chatbot común",
-     "beats": [
-      "17",
-      "examen"
-     ]
-    },
-    {
-     "v": "compare",
-     "bad_left": false,
-     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
-     "say": "Mira la brecha entre los dos momentos. Con la IA al lado, las notas de práctica del grupo del chatbot común subieron 48 por ciento. Al quitársela, las del examen cayeron. Recibir ayuda no es lo mismo que aprender.",
-     "title": "PRÁCTICA VS. EXAMEN",
-     "left": {
-      "title": "Mientras la IA ayuda",
-      "items": [
-       "Práctica: +48 %",
-       "Las respuestas llegan rápido",
-       "La IA a tu lado"
-      ]
-     },
-     "right": {
-      "title": "Sin la IA",
-      "items": [
-       "Examen: −17 %",
-       "Nada en qué apoyarse",
-       "Se aprendió menos"
-      ]
-     },
-     "beats": [
-      "48",
-      "cayeron"
-     ]
-    },
-    {
-     "v": "points",
-     "src": "https://www.learningscientists.org/blog/2016/6/23-1",
-     "say": "Estos son cinco hábitos para que el aprendizaje se quede contigo. Primero intenta, luego pregunta. Pide que la IA te examine. Explícalo con tus palabras. Espacia la práctica en varios días. Y verifica con tu libro, según las reglas de tu escuela.",
-     "title": "5 HÁBITOS",
-     "items": [
-      "Intenta primero, luego pregunta",
-      "Que la IA te examine",
-      "Explícalo de vuelta",
-      "Espacia la práctica",
-      "Revisa el libro"
-     ],
-     "beats": [
-      "intenta",
-      "examine",
-      "libro"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Lo que encontró el estudio",
-   "scenes": [
-    {
-     "v": "quote",
-     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
-     "say": "Los autores lo dicen sin rodeos: la IA generativa puede mejorar el rendimiento y, a la vez, frenar mucho el aprendizaje cuando no tiene límites. Una mejor respuesta hoy no es aprender.",
-     "tag": "IDEA CLAVE",
-     "text": "Mejores respuestas hoy no son aprendizaje.",
-     "beats": [
-      "rendimiento",
-      "aprendizaje"
-     ]
-    },
-    {
-     "v": "flow",
-     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
-     "say": "El ensayo tuvo tres grupos. Uno usó solo libros y apuntes. Otro tuvo un chatbot común con GPT-4. Y el tercero, un tutor también con GPT-4, pero con límites diseñados por docentes.",
-     "title": "TRES GRUPOS",
-     "nodes": [
-      "Solo libros y apuntes",
-      "Chatbot común",
-      "Tutor de pistas"
-     ],
-     "caption": "Tres grupos, unos 1000 estudiantes",
-     "beats": [
-      "libros",
-      "chatbot",
-      "tutor"
-     ]
-    },
-    {
-     "v": "stat",
-     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
-     "say": "Ese tutor recibió soluciones escritas por docentes y los errores comunes, y debía dar pistas sin revelar la respuesta final. Las notas de práctica subieron 127 por ciento. En el examen no hubo diferencia estadística con el grupo de solo libros.",
-     "value": "127 %",
-     "label": "mejora en práctica con el tutor de pistas",
-     "beats": [
-      "127",
-      "pistas"
-     ]
-    },
-    {
-     "v": "compare",
-     "bad_left": true,
-     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
-     "say": "Ponlos lado a lado. El chatbot común subió la práctica, pero costó puntos en el examen. El tutor de pistas subió la práctica aún más y dejó el examen casi igual. Mismo modelo, otras reglas. Las reglas hacen la diferencia.",
-     "title": "CHAT COMÚN VS. TUTOR DE PISTAS",
-     "left": {
-      "title": "Chatbot común",
-      "items": [
-       "Práctica: +48 %",
-       "Examen: −17 %",
-       "Sin límites"
-      ]
-     },
-     "right": {
-      "title": "Tutor de pistas",
-      "items": [
-       "Práctica: +127 %",
-       "Examen: sin cambio claro",
-       "Pistas, sin respuesta final"
-      ]
-     },
-     "beats": [
-      "chatbot",
-      "pistas"
-     ]
-    },
-    {
-     "v": "terminal",
-     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
-     "say": "Puedes copiar la idea tú mismo. Dile a cualquier chatbot que actúe como tutor, que dé una pista a la vez, nunca la respuesta final, y que te pida intentar el siguiente paso. Es redacción nuestra, una ilustración, no el prompt del estudio.",
-     "title": "SOLO PISTAS",
-     "nodes": [
-      "Define el papel",
-      "Una pista a la vez",
-      "Tú haces el paso"
-     ],
-     "caption": "Redacción nuestra, no la del estudio",
-     "beats": [
-      "tutor",
-      "pista"
-     ],
-     "term": {
-      "title": "ilustración",
-      "cwd": "~",
-      "lines": [
-       {
-        "cmd": "Actúa como mi tutor. Nunca des la respuesta final."
-       },
-       {
-        "out": "Da una pista a la vez."
-       },
-       {
-        "out": "Después de cada pista, pídeme intentar el siguiente paso."
-       }
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "title": "Hábito 1: intenta primero",
-   "scenes": [
-    {
-     "v": "quote",
-     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-     "say": "Hábito uno: primero intenta, luego pregunta. Dedica unos minutos al problema a solas, aunque estés seguro de que fallarás. Anota tu mejor suposición antes de abrir el chat. Esos minutos son el aprendizaje.",
-     "tag": "HÁBITO 1: INTENTA PRIMERO",
-     "text": "Intenta primero. Luego pregunta.",
-     "beats": [
-      "intenta",
-      "suposición"
-     ]
-    },
-    {
-     "v": "stat",
-     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-     "say": "¿Perder el tiempo con una suposición errónea? Kornell, Klein y Rawson hallaron que no. Cuando la respuesta correcta llegaba tras un intento fallido, el beneficio igualaba al de un intento acertado, según la revisión de Weinstein y sus colegas.",
-     "value": "MISMO BENEFICIO",
-     "label": "un intento errado seguido de la respuesta ayudó tanto como uno acertado",
-     "beats": [
-      "errónea",
-      "respuesta"
-     ]
-    },
-    {
-     "v": "flow",
-     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-     "say": "Por eso importa el orden. Intenta a solas. Anota tu suposición, aunque sea errónea. Recién entonces consulta a la IA, y pide una pista, no toda la respuesta.",
-     "title": "EL ORDEN CORRECTO",
-     "nodes": [
-      "Intenta a solas",
-      "Anota tu suposición",
-      "Luego pide una pista"
-     ],
-     "caption": "Una suposición errónea también cuenta",
-     "beats": [
-      "a solas",
-      "pista"
-     ]
-    },
-    {
-     "v": "terminal",
-     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-     "say": "Este es un mensaje que puedes reutilizar. Di qué intentaste, di dónde te trabaste y pide una pista. Es corto de escribir y mantiene tu razonamiento en juego.",
-     "title": "PREGUNTA ASÍ",
-     "nodes": [
-      "Lo que intenté",
-      "Dónde me trabé",
-      "Pista, no respuesta"
-     ],
-     "caption": "Ilustración",
-     "beats": [
-      "intentaste",
-      "trabaste"
-     ],
-     "term": {
-      "title": "ilustración",
-      "cwd": "~",
-      "lines": [
-       {
-        "cmd": "Intenté: factorizar la ecuación, me trabé en el paso 3."
-       },
-       {
-        "out": "Dame una pista, no la respuesta."
-       },
-       {
-        "out": "Luego pídeme intentar de nuevo el paso 3."
-       }
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "title": "Hábitos 2 y 3: examen y explicación",
-   "scenes": [
-    {
-     "v": "quote",
-     "src": "https://www.learningscientists.org/blog/2016/6/23-1",
-     "say": "Hábito dos: pide a la IA que te examine. Los Learning Scientists definen la práctica de recuperación como recordar lo aprendido sin mirar tus apuntes ni el libro. Cuesta más que releer, y ese esfuerzo hace que el recuerdo dure.",
-     "tag": "HÁBITO 2: EXÁMINAME",
-     "text": "No releas. Que te examinen.",
-     "beats": [
-      "recordar",
-      "apuntes"
-     ]
-    },
-    {
-     "v": "stat",
-     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-     "say": "Un dato que vale la pena conocer. En un experimento, los estudiantes recuperaron solo el 72 por ciento del material. Aun así, recordaron más después que otro grupo que volvió a estudiar todo, el 100 por ciento.",
-     "value": "72 %",
-     "label": "recordado, y aun así superó a re-estudiar el 100 %",
-     "beats": [
-      "72",
-      "100"
-     ]
-    },
-    {
-     "v": "terminal",
-     "src": "https://www.learningscientists.org/blog/2016/6/23-1",
-     "say": "Usa un prompt así. Dale un tema, pide una pregunta a la vez y dile que espere tu respuesta antes de decir nada. Luego pídele que marque lo que fallaste.",
-     "title": "PROMPT DE EXAMEN",
-     "nodes": [
-      "Elige un tema",
-      "Una pregunta",
-      "Espera y corrige"
-     ],
-     "caption": "Cierra tus apuntes primero",
-     "beats": [
-      "pregunta",
-      "espere"
-     ],
-     "term": {
-      "title": "ilustración",
-      "cwd": "~",
-      "lines": [
-       {
-        "cmd": "Examíname sobre fotosíntesis. Una pregunta a la vez."
-       },
-       {
-        "out": "Espera mi respuesta antes de contestar."
-       },
-       {
-        "out": "Después dime qué fallé."
-       }
-      ]
-     }
-    },
-    {
-     "v": "compare",
-     "bad_left": true,
-     "src": "https://www.learningscientists.org/blog/2016/6/23-1",
-     "say": "Compara las dos. Releer se siente fluido porque la respuesta está a la vista. Recordar se siente difícil porque debes producirla. Según los Learning Scientists, recordar facilita acordarse después, más que releer los apuntes.",
-     "title": "RELEER VS. RECORDAR",
-     "left": {
-      "title": "Releer tus apuntes",
-      "items": [
-       "La respuesta a la vista",
-       "Se siente fluido",
-       "Menos recuerdo después"
-      ]
-     },
-     "right": {
-      "title": "Recordar",
-      "items": [
-       "Cierra los apuntes",
-       "Escribe lo que sabes",
-       "Revisa el libro después"
-      ]
-     },
-     "beats": [
-      "Releer",
-      "Recordar"
-     ]
-    },
-    {
-     "v": "quote",
-     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
-     "say": "Hábito tres: explícalo de vuelta, como si fueras el profesor. El Learning Center de UNC dice que decir la materia en voz alta muestra dónde estás confundido. También puedes escribirla, o dibujarla de memoria.",
-     "tag": "HÁBITO 3: EXPLÍCALO",
-     "text": "Dilo con tus propias palabras.",
-     "beats": [
-      "profesor",
-      "escribirla"
-     ]
-    },
-    {
-     "v": "flow",
-     "src": "https://www.learningscientists.org/blog/2016/6/23-1",
-     "say": "Luego entrégale tu explicación a la IA como borrador. Pídele que marque lo que está mal o falta, y dile que no reescriba tu texto. Tú corriges los vacíos y explicas de nuevo.",
-     "title": "ENCUENTRA TUS VACÍOS",
-     "nodes": [
-      "Explica de memoria",
-      "La IA marca los vacíos",
-      "Corrige y explica de nuevo"
-     ],
-     "caption": "No dejes que reescriba tu texto",
-     "beats": [
-      "borrador",
-      "vacíos"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Profundiza: espaciado y retroalimentación",
-   "scenes": [
-    {
-     "v": "stat",
-     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-     "layer": "expert",
-     "say": "Ahora, la capa experta. Ebbinghaus, en 1885, repartió las repeticiones en 3 días. Frente a reaprender en un solo día, casi redujo a la mitad las repeticiones necesarias para reaprender una lista de 12 sílabas.",
-     "value": "3 DÍAS",
-     "label": "repartido: casi la mitad de repeticiones para reaprender",
-     "beats": [
-      "3 días",
-      "mitad"
-     ]
-    },
-    {
-     "v": "flow",
-     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-     "layer": "expert",
-     "say": "Espaciar es repartir el estudio. La revisión de Cepeda y sus colegas halló un beneficio claro en todos los estudios con un intervalo de retención mayor a un mes. La mejor separación depende de cuándo necesitas recordar, así que este plan es solo un punto de partida.",
-     "title": "HÁBITO 4: ESPACIA",
-     "nodes": [
-      "Día 1: aprende",
-      "Día 3: recuerda",
-      "Próxima semana: otra vez"
-     ],
-     "caption": "Plan de ejemplo nuestro; la mejor separación depende de cuánto debas recordar",
-     "beats": [
-      "repartir",
-      "mes"
-     ]
-    },
-    {
-     "v": "compare",
-     "bad_left": true,
-     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-     "layer": "expert",
-     "say": "¿Por qué aún se estudia a última hora? Porque sirve para aprobar mañana. Espaciar cuesta más, lo que los autores denominan dificultad deseable, así que puedes sentirte menos seguro mientras en realidad construyes memoria.",
-     "title": "ÚLTIMA HORA VS. ESPACIAR",
-     "left": {
-      "title": "Estudiar a última hora",
-      "items": [
-       "Sirve para mañana",
-       "Da confianza",
-       "Más débil meses después"
-      ]
-     },
-     "right": {
-      "title": "Espaciar",
-      "items": [
-       "Se siente más difícil",
-       "Una dificultad deseable",
-       "Más fuerte tras un mes"
-      ]
-     },
-     "beats": [
-      "última hora",
-      "cuesta más"
-     ]
-    },
-    {
-     "v": "points",
-     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-     "layer": "expert",
-     "say": "Un detalle más. Un éxito muy bajo sin retroalimentación difícilmente ayuda. Cuando fallas mucho, la retroalimentación sí sirve. Así que tras cada examen abre tu libro o apuntes y revisa cada respuesta, no solo las que sentiste mal.",
-     "title": "POR QUÉ IMPORTA LA RETROALIMENTACIÓN",
-     "items": [
-      "Muy difícil y sin retroalimentación: ayuda poco",
-      "Con muchos fallos, ayuda",
-      "Tu libro es la retroalimentación"
-     ],
-     "beats": [
-      "retroalimentación",
-      "libro"
-     ]
-    },
-    {
-     "v": "quote",
-     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
-     "layer": "expert",
-     "say": "Seamos honestos con los límites. El estudio abarca una materia en un colegio de Turquía, en el otoño de 2023, cuando la IA generativa era muy nueva, y midió solo resultados a corto plazo. No prueba que toda herramienta de IA dañe el aprendizaje.",
-     "tag": "LÍMITES HONESTOS",
-     "text": "Un colegio, una materia, corto plazo.",
-     "beats": [
-      "una materia",
-      "corto plazo"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Hábito 5: revisa y sigue las reglas",
-   "scenes": [
-    {
-     "v": "quote",
-     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-     "say": "Hábito cinco: verifica las respuestas con tu libro. Si la IA y el libro no coinciden, no elijas la que te guste. Busca la página, pregunta a tu profesor y anota cuál tenía razón.",
-     "tag": "HÁBITO 5: REVISA",
-     "text": "Si la IA y el libro difieren, comprueba.",
-     "beats": [
-      "libro",
-      "profesor"
-     ]
-    },
-    {
-     "v": "flow",
-     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-     "say": "Hazlo rutina. Toma la respuesta, abre el libro, busca la página y compara. Si coinciden, bien. Si no, acabas de encontrar justo lo que vale la pena aprender. Llévalo a tu profesor.",
-     "title": "COMPRUÉBALO",
-     "nodes": [
-      "La IA da una respuesta",
-      "Abre el libro",
-      "Coincide, o pregunta al profesor"
-     ],
-     "caption": "El libro es tu clave de respuestas",
-     "beats": [
-      "libro",
-      "compara"
-     ]
-    },
-    {
-     "v": "stat",
-     "src": "https://www.unesco.org/en/articles/unesco-governments-must-quickly-regulate-generative-ai-schools",
-     "say": "¿Y las reglas? En una encuesta de la UNESCO a más de 450 escuelas y universidades, menos del 10 por ciento tenía políticas institucionales o guías formales sobre IA generativa. Tu escuela puede tener una regla nueva, sin escribir o cambiante.",
-     "value": "MENOS DE 10 %",
-     "label": "de 450+ escuelas tenía guía formal sobre IA (encuesta UNESCO)",
-     "beats": [
-      "450",
-      "10"
-     ]
-    },
-    {
-     "v": "points",
-     "src": "https://www.unesco.org/en/articles/unesco-governments-must-quickly-regulate-generative-ai-schools",
-     "say": "Por eso pregunta antes de usar IA en trabajos calificados. ¿Se permite en esta tarea? ¿Cómo indicar que la usaste? ¿Vale para pistas, o también para respuestas? Sigue lo que diga tu escuela.",
-     "title": "PREGUNTA A TU PROFESOR",
-     "items": [
-      "¿Se permite la IA en esta tarea?",
-      "¿Cómo aviso que la usé?",
-      "¿Pistas o respuestas: qué vale?"
-     ],
-     "beats": [
-      "permite",
-      "pistas"
-     ]
-    },
-    {
-     "v": "compare",
-     "bad_left": true,
-     "src": "https://www.learningscientists.org/blog/2016/6/23-1",
-     "say": "Este es el video entero en una imagen. De un lado, pegas el problema, copias la respuesta y te saltas el esfuerzo. Del otro, intentas primero, pides pistas, te examinas y lo explicas. La misma herramienta, el resultado opuesto.",
-     "title": "DOS FORMAS DE USAR LA IA",
-     "left": {
-      "title": "Engañarte a ti",
-      "items": [
-       "Pegar todo el problema",
-       "Copiar la respuesta",
-       "Saltarte el esfuerzo"
-      ]
-     },
-     "right": {
-      "title": "Aprender",
-      "items": [
-       "Intentar primero",
-       "Pedir pistas",
-       "Examinarte y explicar"
-      ]
-     },
-     "beats": [
-      "pegas",
-      "intentas primero"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Resumen",
-   "scenes": [
-    {
-     "v": "points",
-     "src": "https://www.learningscientists.org/blog/2016/6/23-1",
-     "say": "Resumen. Intenta primero, luego pregunta. Pide que la IA te examine. Explícalo y deja que marque los vacíos. Espacia la práctica en días. Y revisa el libro, siguiendo las reglas de tu escuela.",
-     "title": "5 HÁBITOS",
-     "items": [
-      "Intenta primero, luego pregunta",
-      "Que la IA te examine",
-      "Explícalo de vuelta",
-      "Espacia la práctica",
-      "Revisa el libro"
-     ],
-     "beats": [
-      "intenta",
-      "examine",
-      "libro"
-     ]
-    },
-    {
-     "v": "title",
-     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
-     "say": "Entonces, ¿práctica arriba 48 por ciento y examen abajo 17? No si intentas primero. Usa la IA para pistas, exámenes y vacíos, y deja el pensamiento para ti. Prueba un problema esta noche.",
-     "lines": [
-      "PRÁCTICA ARRIBA,",
-      "EXAMEN TAMBIÉN."
-     ],
-     "tag": "PRIMERO INTENTA, LUEGO PREGUNTA"
-    }
-   ]
-  }
- ]
+ "native_review": false
 }

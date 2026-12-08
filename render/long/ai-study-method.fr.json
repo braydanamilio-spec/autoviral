@@ -1,6 +1,6 @@
 {
   "outro": {
-    "takeaway": "Essayez d'abord, faites-vous interroger, expliquez, espacez, vérifiez le manuel.",
+    "takeaway": "Essayez d'abord et gardez l'apprentissage pour vous.",
     "action": "Ce soir, essayez un exercice seul avant de demander à l'IA.",
     "next": "Comment écrire une bonne consigne ?"
   },
@@ -8,7 +8,7 @@
   "tts": "auto",
   "series": "L'IA PAS À PAS",
   "ep": "LONG 13",
-  "title": "Étudier avec l'IA sans se tromper soi-même : essayer d'abord, demander ensuite",
+  "title": "Étudier avec l'IA sans se tromper soi-même : 5 habitudes",
   "thumb": {
     "line1": "ÉTUDIER AVEC L'IA :",
     "line2": "NE VOUS TROMPEZ PAS",
@@ -17,150 +17,272 @@
   },
   "chapters": [
     {
-      "title": "Introduction",
+      "title": "Entraînement en hausse, examen en baisse",
       "intro": true,
       "scenes": [
         {
+          "id": "s01",
           "v": "title",
-          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
-          "say": "Entraînement en hausse de 48 %, examen en baisse de 17 %. Pourquoi ? Voici l'étude derrière ces chiffres, et cinq habitudes pour apprendre avec l'IA sans vous tromper vous-même, dès ce soir.",
+          "say": "Entraînement plus quarante-huit pour cent, examen moins dix-sept. Comment un outil d'IA aide-t-il et nuit-il à la fois ?",
           "lines": [
             "ENTRAÎNEMENT +48 %,",
-            "EXAMEN −17 % ?"
+            "EXAMEN -17 % ?"
           ],
-          "tag": "ÉTUDIER AVEC L'IA"
-        },
-        {
-          "v": "stat",
-          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
-          "say": "C'était un essai mené auprès de près de 1 000 lycéens en mathématiques, en Turquie. Le groupe qui avait un simple chatbot GPT-4 a eu 17 % de moins à un examen ultérieur. À cet examen, personne n'avait droit à l'IA.",
-          "value": "17 % DE MOINS",
-          "label": "à l'examen sans IA, groupe du chatbot simple",
+          "tag": "ÉTUDIER AVEC L'IA",
+          "hook": {
+            "from": 48,
+            "from_label": "% DE GAIN À L'ENTRAÎNEMENT",
+            "to": 17,
+            "to_label": "% DE MOINS À L'EXAMEN"
+          },
           "beats": [
-            "17",
-            "examen"
-          ]
+            "quarante-huit pour cent",
+            "moins dix-sept",
+            "aide-t-il et nuit-il"
+          ],
+          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
         },
         {
+          "id": "s02",
+          "v": "stat",
+          "say": "Ces chiffres viennent d'un essai randomisé avec près de mille lycéens en mathématiques, en Turquie.",
+          "value": "~1 000",
+          "label": "lycéens en maths dans un essai",
+          "beats": [
+            "près de mille",
+            "lycéens",
+            "Turquie"
+          ],
+          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+        },
+        {
+          "id": "s03",
           "v": "compare",
-          "bad_left": false,
-          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
-          "say": "Regardez l'écart entre les deux moments. Quand l'IA était à côté d'eux, les scores d'entraînement du groupe au chatbot simple montaient de 48 %. Une fois l'IA retirée, les notes d'examen ont chuté. Être aidé sur le moment n'est pas apprendre.",
-          "title": "ENTRAÎNEMENT OU EXAMEN",
+          "say": "Quand l'IA était à leurs côtés, les scores d'entraînement montaient. Une fois retirée, ceux de l'examen ont baissé.",
+          "title": "ENTRAÎNEMENT ET EXAMEN",
           "left": {
             "title": "Avec l'aide de l'IA",
             "items": [
-              "Entraînement : +48 %",
-              "Réponses immédiates",
-              "L'IA à côté de vous"
+              "Entraînement +48 %",
+              "Réponses rapides",
+              "IA à côté"
             ]
           },
           "right": {
-            "title": "Sans l'IA",
+            "title": "IA retirée",
             "items": [
-              "Examen : −17 %",
-              "Plus rien sur quoi s'appuyer",
+              "Examen -17 %",
+              "Aucun appui",
               "Moins appris"
             ]
           },
+          "bad_left": false,
           "beats": [
-            "48",
-            "chuté"
-          ]
+            "à leurs côtés",
+            "retirée",
+            "baissé"
+          ],
+          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
         },
         {
+          "id": "s04",
+          "v": "quote",
+          "say": "Être aidé sur le moment n'est donc pas apprendre. Cet écart, c'est ce que cette vidéo corrige.",
+          "tag": "IDÉE CLÉ",
+          "text": "L'aide immédiate n'est pas l'apprentissage.",
+          "beats": [
+            "aidé sur le moment",
+            "apprendre",
+            "écart"
+          ],
+          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+        },
+        {
+          "id": "s05",
           "v": "points",
-          "src": "https://www.learningscientists.org/blog/2016/6/23-1",
-          "say": "Voici donc cinq habitudes pour que l'apprentissage reste chez vous. Essayez d'abord, demandez ensuite. Faites-vous interroger par l'IA. Reformulez avec vos mots. Espacez vos révisions sur plusieurs jours. Et vérifiez les réponses dans votre manuel, selon le règlement de votre école.",
+          "say": "Cinq habitudes le comblent : essayer d'abord, se faire interroger, expliquer, espacer, et vérifier le manuel.",
           "title": "5 HABITUDES",
           "items": [
             "Essayer, puis demander",
             "Se faire interroger",
-            "Reformuler",
-            "Espacer sur des jours",
+            "Expliquer",
+            "Espacer",
             "Vérifier le manuel"
           ],
           "beats": [
-            "Essayez",
+            "essayer d'abord",
             "interroger",
-            "manuel"
-          ]
+            "vérifier le manuel"
+          ],
+          "src": "https://www.learningscientists.org/blog/2016/6/23-1"
         }
       ]
     },
     {
-      "title": "Ce que l'étude a trouvé",
+      "title": "Trois groupes, un modèle",
       "scenes": [
         {
-          "v": "quote",
-          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
-          "say": "Les auteurs le disent sans détour. L'IA générative peut améliorer les performances tout en freinant nettement l'apprentissage, quand elle n'a aucun garde-fou. Une meilleure réponse sur le moment n'est pas un apprentissage.",
-          "tag": "IDÉE CLÉ",
-          "text": "Une meilleure réponse n'est pas un apprentissage.",
-          "beats": [
-            "performances",
-            "apprentissage"
-          ]
-        },
-        {
+          "id": "s06",
           "v": "flow",
-          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
-          "say": "L'essai comptait trois groupes. L'un n'utilisait que ses manuels et ses notes. L'autre avait un chatbot simple, basé sur GPT-4. Le dernier avait une version tuteur, aussi sur GPT-4, avec des garde-fous conçus par des enseignants.",
+          "say": "L'essai comptait trois groupes : manuel et notes seuls, un chatbot simple, et un tuteur qui donne seulement des indices.",
           "title": "TROIS GROUPES",
           "nodes": [
-            "Manuels et notes seuls",
+            "Manuel et notes",
             "Chatbot simple",
             "Tuteur à indices"
           ],
-          "caption": "Trois groupes, environ 1 000 élèves",
+          "caption": "Environ 1 000 élèves",
           "beats": [
-            "manuels",
-            "chatbot",
-            "tuteur"
-          ]
+            "manuel et notes",
+            "chatbot simple",
+            "tuteur qui donne seulement des indices"
+          ],
+          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
         },
         {
-          "v": "stat",
-          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
-          "say": "On avait donné à ce tuteur les corrigés écrits par les enseignants et les erreurs courantes, avec la consigne de donner des indices sans révéler la réponse finale. Les scores d'entraînement ont grimpé de 127 %. À l'examen, aucune différence statistique avec le groupe manuels seuls.",
-          "value": "127 %",
-          "label": "de progrès à l'entraînement avec le tuteur à indices",
-          "beats": [
-            "127",
-            "indices"
-          ]
-        },
-        {
+          "id": "s07",
           "v": "compare",
-          "bad_left": true,
-          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
-          "say": "Comparons. Le chatbot simple a fait monter l'entraînement mais coûté des points à l'examen. Le tuteur à indices a fait encore plus progresser l'entraînement et laissé l'examen à peu près au même niveau. Même modèle, règles différentes. Ce sont les règles qui font la différence.",
-          "title": "CHATBOT SIMPLE OU TUTEUR",
+          "say": "Les deux groupes d'IA utilisaient GPT-quatre. Le tuteur avait des garde-fous conçus par des enseignants. Le chatbot simple, aucun.",
+          "title": "MÊME MODÈLE, AUTRES RÈGLES",
           "left": {
             "title": "Chatbot simple",
             "items": [
-              "Entraînement : +48 %",
-              "Examen : −17 %",
+              "GPT-4",
+              "Aucun garde-fou",
+              "Chat simple"
+            ]
+          },
+          "right": {
+            "title": "Tuteur à indices",
+            "items": [
+              "GPT-4",
+              "Garde-fous d'enseignants",
+              "Indices seulement"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "GPT-quatre",
+            "garde-fous",
+            "aucun"
+          ],
+          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+        },
+        {
+          "id": "s08",
+          "v": "points",
+          "say": "Le tuteur avait des solutions rédigées par les enseignants, une liste d'erreurs courantes, et une règle : des indices, jamais la réponse finale.",
+          "title": "LES RÈGLES DU TUTEUR",
+          "items": [
+            "Solutions des enseignants",
+            "Erreurs courantes",
+            "Indices, jamais la réponse"
+          ],
+          "beats": [
+            "solutions",
+            "erreurs courantes",
+            "jamais la réponse finale"
+          ],
+          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+        },
+        {
+          "id": "s09",
+          "v": "stat",
+          "say": "Avec le chatbot simple, les scores d'entraînement ont gagné quarante-huit pour cent, alors que l'IA restait juste à côté.",
+          "value": "+48 %",
+          "label": "gain à l'entraînement avec le chatbot simple",
+          "beats": [
+            "chatbot simple",
+            "quarante-huit pour cent",
+            "juste à côté"
+          ],
+          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+        },
+        {
+          "id": "s10",
+          "v": "stat",
+          "say": "Avec le tuteur à indices, les scores d'entraînement ont gagné cent vingt-sept pour cent, bien plus qu'avec le chatbot simple.",
+          "value": "+127 %",
+          "label": "gain à l'entraînement avec le tuteur à indices",
+          "beats": [
+            "tuteur à indices",
+            "cent vingt-sept",
+            "bien plus"
+          ],
+          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+        },
+        {
+          "id": "s11",
+          "v": "quote",
+          "say": "Puis est venu le vrai test : un examen plus tard, où personne ne pouvait utiliser l'IA.",
+          "tag": "L'EXAMEN",
+          "text": "Pas d'IA à l'examen.",
+          "beats": [
+            "vrai test",
+            "examen plus tard",
+            "personne"
+          ],
+          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+        },
+        {
+          "id": "s12",
+          "v": "stat",
+          "say": "Le groupe du chatbot simple a obtenu dix-sept pour cent de moins que le groupe avec manuel et notes seulement.",
+          "value": "17 % DE MOINS",
+          "label": "note d'examen, chatbot simple contre manuel seul",
+          "beats": [
+            "chatbot simple",
+            "dix-sept pour cent",
+            "manuel et notes"
+          ],
+          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+        },
+        {
+          "id": "s13",
+          "v": "compare",
+          "say": "Et le tuteur à indices ? Pas de différence statistique avec le manuel seul. Même modèle, autres règles, autre résultat.",
+          "title": "CHATBOT OU TUTEUR",
+          "left": {
+            "title": "Chatbot simple",
+            "items": [
+              "Entraînement +48 %",
+              "Examen -17 %",
               "Aucun garde-fou"
             ]
           },
           "right": {
             "title": "Tuteur à indices",
             "items": [
-              "Entraînement : +127 %",
-              "Examen : sans écart net",
-              "Indices, pas de réponse"
+              "Entraînement +127 %",
+              "Examen : pas d'écart clair",
+              "Indices seulement"
             ]
           },
+          "bad_left": true,
           "beats": [
-            "chatbot",
-            "indices"
-          ]
+            "tuteur à indices",
+            "différence statistique",
+            "autres règles"
+          ],
+          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
         },
         {
+          "id": "s14",
+          "v": "quote",
+          "say": "Les auteurs préviennent : une IA sans garde-fous peut améliorer la performance tout en freinant fortement l'apprentissage.",
+          "tag": "LES AUTEURS",
+          "text": "De meilleures réponses ne sont pas un apprentissage.",
+          "beats": [
+            "garde-fous",
+            "performance",
+            "freinant fortement l'apprentissage"
+          ],
+          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+        },
+        {
+          "id": "s15",
           "v": "terminal",
-          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
-          "say": "Vous pouvez reprendre l'idée vous-même. Demandez à n'importe quel chatbot de jouer le tuteur, de donner un indice à la fois, jamais la réponse finale, et de vous faire tenter l'étape suivante. C'est notre formulation, une illustration, pas la consigne de l'étude.",
+          "say": "Reprenez l'idée : demandez à un chatbot de vous tutorer, un indice à la fois, jamais la réponse finale.",
           "title": "INDICES SEULEMENT",
           "nodes": [
             "Fixer le rôle",
@@ -168,25 +290,27 @@
             "Vous faites l'étape"
           ],
           "caption": "Notre formulation, pas celle de l'étude",
-          "beats": [
-            "tuteur",
-            "indice"
-          ],
           "term": {
             "title": "illustration",
             "cwd": "~",
             "lines": [
               {
-                "cmd": "Agis comme mon tuteur. Ne donne jamais la réponse finale."
+                "cmd": "Sois mon tuteur. Ne donne jamais la réponse finale."
               },
               {
-                "out": "Donne un indice à la fois."
+                "out": "Donne un seul indice à la fois."
               },
               {
-                "out": "Après chaque indice, demande-moi de tenter l'étape suivante."
+                "out": "Après chaque indice, demande-moi d'essayer l'étape suivante."
               }
             ]
-          }
+          },
+          "beats": [
+            "tutorer",
+            "un indice",
+            "réponse finale"
+          ],
+          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
         }
       ]
     },
@@ -194,58 +318,90 @@
       "title": "Habitude 1 : essayer d'abord",
       "scenes": [
         {
+          "id": "s16",
           "v": "quote",
-          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-          "say": "Habitude un : essayez d'abord, demandez ensuite. Passez quelques minutes seul sur le problème, même si vous êtes sûr d'échouer. Notez votre meilleure hypothèse avant d'ouvrir la discussion. Ces quelques minutes, c'est déjà de l'apprentissage.",
+          "say": "Habitude un : essayer d'abord, demander ensuite. Passez quelques minutes seul sur le problème avant d'ouvrir le chat.",
           "tag": "HABITUDE 1 : ESSAYER",
           "text": "Essayez d'abord. Demandez ensuite.",
           "beats": [
-            "essayez",
-            "hypothèse"
-          ]
+            "Habitude un",
+            "essayer d'abord",
+            "seul"
+          ],
+          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
         },
         {
-          "v": "stat",
-          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-          "say": "Une mauvaise piste fait-elle perdre du temps ? Kornell, Klein et Rawson ont montré que non. Quand la bonne réponse suivait un essai raté, le bénéfice égalait celui d'un essai réussi, d'après la synthèse de Weinstein et ses collègues.",
-          "value": "MÊME BÉNÉFICE",
-          "label": "un essai raté suivi de la réponse aidait autant qu'un essai réussi",
+          "id": "s17",
+          "v": "points",
+          "say": "Lisez l'énoncé, essayez seul, et notez votre meilleure hypothèse, même si vous la croyez fausse.",
+          "title": "AVANT DE DEMANDER",
+          "items": [
+            "Lire l'énoncé",
+            "Essayer seul",
+            "Noter votre hypothèse"
+          ],
           "beats": [
-            "raté",
-            "réponse"
-          ]
+            "Lisez l'énoncé",
+            "essayez seul",
+            "meilleure hypothèse"
+          ],
+          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
         },
         {
+          "id": "s18",
+          "v": "stat",
+          "say": "Une hypothèse fausse fait-elle perdre du temps ? Non. Un essai raté suivi de la réponse a aidé autant qu'une réussite.",
+          "value": "MÊME BÉNÉFICE",
+          "label": "un essai faux puis la réponse a aidé autant qu'un essai juste",
+          "beats": [
+            "hypothèse fausse",
+            "essai raté",
+            "autant qu'une réussite"
+          ],
+          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+        },
+        {
+          "id": "s19",
+          "v": "quote",
+          "say": "Ce résultat vient de Kornell, Klein et Rawson, rapporté dans une revue de Weinstein et collègues.",
+          "tag": "KORNELL, KLEIN ET RAWSON",
+          "text": "Le constat : une erreur compte quand même.",
+          "beats": [
+            "Kornell",
+            "revue",
+            "Weinstein"
+          ],
+          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+        },
+        {
+          "id": "s20",
           "v": "flow",
-          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-          "say": "L'ordre compte donc. Essayez seul. Notez votre hypothèse, même fausse. Ensuite seulement, interrogez l'IA, et demandez un indice, pas toute la réponse.",
+          "say": "L'ordre compte donc : essayer seul, noter votre hypothèse, et seulement ensuite demander un indice à l'IA.",
           "title": "LE BON ORDRE",
           "nodes": [
             "Essayer seul",
-            "Noter son hypothèse",
+            "Noter l'hypothèse",
             "Demander un indice"
           ],
-          "caption": "Une hypothèse fausse compte quand même",
+          "caption": "Une erreur compte quand même",
           "beats": [
-            "seul",
+            "essayer seul",
+            "noter votre hypothèse",
             "indice"
-          ]
+          ],
+          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
         },
         {
+          "id": "s21",
           "v": "terminal",
-          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-          "say": "Voici un message réutilisable. Dites ce que vous avez essayé, où vous êtes bloqué, et demandez un indice. C'est court à écrire, et votre réflexion reste dans la boucle.",
-          "title": "DEMANDEZ AINSI",
+          "say": "Réutilisez ce message : dites ce que vous avez essayé, où vous êtes bloqué, et demandez un indice.",
+          "title": "DEMANDER AINSI",
           "nodes": [
             "Ce que j'ai essayé",
             "Où je bloque",
             "Indice, pas réponse"
           ],
           "caption": "Illustration",
-          "beats": [
-            "essayé",
-            "bloqué"
-          ],
           "term": {
             "title": "illustration",
             "cwd": "~",
@@ -257,53 +413,117 @@
                 "out": "Donne-moi un indice, pas la réponse."
               },
               {
-                "out": "Puis demande-moi de retenter l'étape 3."
+                "out": "Puis demande-moi de réessayer l'étape 3."
               }
             ]
-          }
+          },
+          "beats": [
+            "ce que vous avez essayé",
+            "bloqué",
+            "demandez un indice"
+          ],
+          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+        },
+        {
+          "id": "s22",
+          "v": "compare",
+          "say": "Comparez deux débuts. Coller l'énoncé évite l'effort. Envoyer votre tentative garde votre réflexion dans l'échange.",
+          "title": "DEUX FAÇONS DE COMMENCER",
+          "left": {
+            "title": "Coller l'énoncé",
+            "items": [
+              "Texte entier",
+              "Réponse en retour",
+              "Rien essayé"
+            ]
+          },
+          "right": {
+            "title": "Envoyer votre essai",
+            "items": [
+              "Ce que j'ai essayé",
+              "Où je bloque",
+              "Indice, pas réponse"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "Coller l'énoncé",
+            "effort",
+            "votre tentative"
+          ],
+          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
         }
       ]
     },
     {
-      "title": "Habitudes 2 et 3 : interrogation et explication",
+      "title": "Habitude 2 : se faire interroger",
       "scenes": [
         {
+          "id": "s23",
           "v": "quote",
-          "src": "https://www.learningscientists.org/blog/2016/6/23-1",
-          "say": "Habitude deux : demandez à l'IA de vous interroger. Les Learning Scientists décrivent la pratique de rappel comme le fait de retrouver ce qu'on a appris sans regarder ses notes ni son livre. C'est plus dur que relire, et cet effort rend le souvenir durable.",
-          "tag": "HABITUDE 2 : INTERROGE-MOI",
+          "say": "Habitude deux : demandez à l'IA de vous interroger. Se remémorer, c'est rappeler ce qu'on a appris sans regarder ses notes.",
+          "tag": "HABITUDE 2 : INTERROGEZ-MOI",
           "text": "Ne relisez pas seulement. Faites-vous interroger.",
           "beats": [
-            "retrouver",
-            "notes"
-          ]
+            "Habitude deux",
+            "vous interroger",
+            "sans regarder"
+          ],
+          "src": "https://www.learningscientists.org/blog/2016/6/23-1"
         },
         {
+          "id": "s24",
           "v": "stat",
-          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-          "say": "Voici un chiffre à retenir. Dans une expérience, les étudiants n'ont rappelé que 72 % du contenu. Pourtant, ils s'en souvenaient mieux plus tard que ceux qui avaient tout révisé une seconde fois, soit 100 % du contenu revu.",
+          "say": "Dans une expérience, les élèves ne se rappelaient que soixante-douze pour cent du contenu, mais retenaient davantage ensuite.",
           "value": "72 %",
-          "label": "rappelés, et pourtant meilleurs qu'en relisant 100 %",
+          "label": "rappelé, mais mieux retenu ensuite",
           "beats": [
-            "72",
-            "100"
-          ]
+            "soixante-douze pour cent",
+            "contenu",
+            "retenaient davantage"
+          ],
+          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
         },
         {
+          "id": "s25",
+          "v": "compare",
+          "say": "L'autre groupe a tout réétudié, voyant cent pour cent du contenu, et retenait pourtant moins.",
+          "title": "RÉÉTUDIER OU SE RAPPELER",
+          "left": {
+            "title": "Réétudier",
+            "items": [
+              "Tout revu",
+              "100 % du contenu",
+              "Moins retenu"
+            ]
+          },
+          "right": {
+            "title": "Se rappeler",
+            "items": [
+              "De mémoire",
+              "Seulement 72 % rappelé",
+              "Mieux retenu"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "tout réétudié",
+            "cent pour cent",
+            "retenait pourtant moins"
+          ],
+          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+        },
+        {
+          "id": "s26",
           "v": "terminal",
-          "src": "https://www.learningscientists.org/blog/2016/6/23-1",
-          "say": "Utilisez une consigne comme celle-ci. Donnez un sujet, demandez une question à la fois, et dites d'attendre votre réponse avant de répondre. Demandez ensuite d'indiquer ce que vous avez manqué.",
+          "say": "Essayez cette consigne : interroge-moi sur un sujet, une question à la fois, attends ma réponse, puis corrige mes erreurs.",
           "title": "CONSIGNE D'INTERROGATION",
           "nodes": [
             "Choisir un sujet",
             "Une question",
-            "Attendre, puis corriger"
+            "Attendre, corriger"
           ],
           "caption": "Fermez d'abord vos notes",
-          "beats": [
-            "question",
-            "attendre"
-          ],
           "term": {
             "title": "illustration",
             "cwd": "~",
@@ -315,223 +535,408 @@
                 "out": "Attends ma réponse avant de répondre."
               },
               {
-                "out": "Dis-moi ensuite ce que j'ai manqué."
+                "out": "Puis dis-moi ce que j'ai raté."
               }
             ]
-          }
-        },
-        {
-          "v": "compare",
-          "bad_left": true,
-          "src": "https://www.learningscientists.org/blog/2016/6/23-1",
-          "say": "Comparons les deux méthodes. Relire paraît fluide, parce que la réponse est sous vos yeux. Se rappeler paraît difficile, car il faut la produire. Selon les Learning Scientists, se rappeler rend l'information plus facile à retenir que relire ses notes.",
-          "title": "RELIRE OU SE RAPPELER",
-          "left": {
-            "title": "Relire ses notes",
-            "items": [
-              "La réponse est visible",
-              "Paraît fluide",
-              "Souvenir plus faible"
-            ]
-          },
-          "right": {
-            "title": "Se rappeler",
-            "items": [
-              "Fermer les notes",
-              "Écrire ce qu'on sait",
-              "Vérifier dans le livre"
-            ]
           },
           "beats": [
-            "relire",
-            "rappeler"
-          ]
-        },
-        {
-          "v": "quote",
-          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
-          "say": "Habitude trois : réexpliquez comme si vous étiez le professeur. Le centre d'apprentissage de l'UNC indique que dire la matière à voix haute révèle ce qu'on comprend mal. Vous pouvez aussi l'écrire, ou la dessiner de mémoire.",
-          "tag": "HABITUDE 3 : RÉEXPLIQUER",
-          "text": "Expliquez avec vos propres mots.",
-          "beats": [
-            "professeur",
-            "écrire"
-          ]
-        },
-        {
-          "v": "flow",
-          "src": "https://www.learningscientists.org/blog/2016/6/23-1",
-          "say": "Donnez ensuite votre explication à l'IA comme un brouillon. Demandez-lui d'indiquer ce qui est faux ou manquant, sans réécrire votre texte. Vous comblez les trous, puis vous réexpliquez.",
-          "title": "TROUVER VOS LACUNES",
-          "nodes": [
-            "Expliquer de mémoire",
-            "L'IA repère les trous",
-            "Corriger, réexpliquer"
+            "une question",
+            "attends ma réponse",
+            "corrige mes erreurs"
           ],
-          "caption": "Ne la laissez pas réécrire votre texte",
+          "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+        },
+        {
+          "id": "s27",
+          "v": "quote",
+          "say": "Relire paraît fluide car la réponse est sous les yeux. Se rappeler paraît dur, et cet effort construit la mémoire.",
+          "tag": "POURQUOI ÇA MARCHE",
+          "text": "Fluide ne veut pas dire retenu.",
           "beats": [
-            "brouillon",
-            "trous"
-          ]
+            "Relire",
+            "Se rappeler paraît dur",
+            "effort"
+          ],
+          "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+        },
+        {
+          "id": "s28",
+          "v": "points",
+          "say": "À chaque tour : fermez vos notes, répondez de mémoire, puis vérifiez dans le manuel pour repérer chaque erreur.",
+          "title": "CHAQUE TOUR",
+          "items": [
+            "Fermer vos notes",
+            "Répondre de mémoire",
+            "Vérifier le manuel ensuite"
+          ],
+          "beats": [
+            "fermez vos notes",
+            "de mémoire",
+            "manuel"
+          ],
+          "src": "https://www.learningscientists.org/blog/2016/6/23-1"
         }
       ]
     },
     {
-      "title": "Aller plus loin : espacement et retour",
+      "title": "Habitude 3 : expliquer",
       "scenes": [
         {
-          "v": "stat",
-          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-          "layer": "expert",
-          "say": "Place à la couche experte. En 1885, Ebbinghaus a étalé les répétitions sur 3 jours. Comparé à un réapprentissage en une seule journée, cela a presque divisé par deux le nombre de répétitions pour réapprendre une liste de 12 syllabes.",
-          "value": "3 JOURS",
-          "label": "étalés : presque moitié moins de répétitions pour réapprendre",
+          "id": "s29",
+          "v": "quote",
+          "say": "Habitude trois : expliquez avec vos mots, comme si vous étiez l'enseignant, à voix haute ou sur papier.",
+          "tag": "HABITUDE 3 : EXPLIQUER",
+          "text": "Expliquez avec vos propres mots.",
           "beats": [
-            "3",
-            "divisé par deux"
-          ]
-        },
-        {
-          "v": "flow",
-          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-          "layer": "expert",
-          "say": "Espacer, c'est étaler l'étude. La synthèse de Cepeda et ses collègues relève un bénéfice net dans toutes les études avec un délai de rétention supérieur à un mois. Le meilleur intervalle dépend du moment où il faut se souvenir ; ce plan n'est donc qu'un point de départ.",
-          "title": "HABITUDE 4 : ESPACER",
-          "nodes": [
-            "Jour 1 : apprendre",
-            "Jour 3 : se rappeler",
-            "La semaine suivante : encore"
+            "Habitude trois",
+            "enseignant",
+            "à voix haute"
           ],
-          "caption": "Notre plan type ; le bon intervalle dépend de la durée visée",
-          "beats": [
-            "étaler",
-            "mois"
-          ]
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
         },
         {
+          "id": "s30",
+          "v": "points",
+          "say": "Le centre d'apprentissage de l'UNC explique que parler à voix haute révèle ce qu'on ne comprend pas. Dessiner de mémoire marche aussi.",
+          "title": "TROIS FAÇONS D'EXPLIQUER",
+          "items": [
+            "Le dire à voix haute",
+            "L'écrire",
+            "Le dessiner de mémoire"
+          ],
+          "beats": [
+            "voix haute",
+            "ne comprend pas",
+            "Dessiner"
+          ],
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+        },
+        {
+          "id": "s31",
+          "v": "flow",
+          "say": "Collez ensuite votre explication comme brouillon. L'IA marque les lacunes ; vous les corrigez et expliquez de nouveau.",
+          "title": "TROUVER VOS LACUNES",
+          "nodes": [
+            "Expliquer",
+            "L'IA marque",
+            "Corriger, réexpliquer"
+          ],
+          "caption": "Ne la laissez pas réécrire",
+          "beats": [
+            "brouillon",
+            "marque les lacunes",
+            "expliquez de nouveau"
+          ],
+          "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+        },
+        {
+          "id": "s32",
+          "v": "terminal",
+          "say": "Une consigne pour ça : voici mon explication, marque ce qui est faux ou manquant, et ne la réécris pas.",
+          "title": "MARQUER, PAS RÉÉCRIRE",
+          "nodes": [
+            "Coller votre texte",
+            "Marquer les lacunes",
+            "Sans réécrire"
+          ],
+          "caption": "Illustration",
+          "term": {
+            "title": "illustration",
+            "cwd": "~",
+            "lines": [
+              {
+                "cmd": "Voici mon explication de la photosynthèse."
+              },
+              {
+                "out": "Marque ce qui est faux ou manquant."
+              },
+              {
+                "out": "Ne la réécris pas."
+              }
+            ]
+          },
+          "beats": [
+            "mon explication",
+            "faux ou manquant",
+            "ne la réécris pas"
+          ],
+          "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+        },
+        {
+          "id": "s33",
           "v": "compare",
-          "bad_left": true,
-          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-          "layer": "expert",
-          "say": "Pourquoi bachoter alors ? Parce que ça marche pour réussir un test demain. L'espacement paraît plus dur, ce que les auteurs appellent une difficulté désirable : vous pouvez vous sentir moins sûr alors que vous construisez votre mémoire.",
-          "title": "BACHOTER OU ESPACER",
+          "say": "Pourquoi ne pas réécrire ? Un texte réécrit montre la compréhension de l'IA. Votre brouillon corrigé montre la vôtre.",
+          "title": "RÉÉCRIRE OU CORRIGER",
           "left": {
-            "title": "Bachoter",
+            "title": "L'IA réécrit",
             "items": [
-              "Marche pour demain",
-              "Donne confiance",
-              "Plus faible des mois après"
+              "Texte poli",
+              "Ses mots",
+              "Lacunes cachées"
             ]
           },
           "right": {
-            "title": "Espacer",
+            "title": "Vous corrigez",
             "items": [
-              "Paraît plus dur",
+              "Lacunes marquées",
+              "Vos mots",
+              "Réexpliquer"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "réécrire",
+            "compréhension de l'IA",
+            "brouillon corrigé"
+          ],
+          "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+        }
+      ]
+    },
+    {
+      "title": "Habitude 4 : espacer",
+      "scenes": [
+        {
+          "id": "s34",
+          "v": "stat",
+          "say": "Habitude quatre : espacer. En mille huit cent quatre-vingt-cinq, Ebbinghaus étalait son entraînement sur trois jours.",
+          "value": "3 JOURS",
+          "label": "Ebbinghaus, 1885 : entraînement étalé",
+          "layer": "expert",
+          "beats": [
+            "Habitude quatre",
+            "mille huit cent quatre-vingt-cinq",
+            "trois jours"
+          ],
+          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+        },
+        {
+          "id": "s35",
+          "v": "compare",
+          "say": "Comparé à une seule journée, cela a presque divisé par deux les répétitions pour réapprendre douze syllabes.",
+          "layer": "expert",
+          "title": "RÉAPPRENDRE 12 SYLLABES",
+          "left": {
+            "title": "Tout en un jour",
+            "items": [
+              "Un jour",
+              "Plus de répétitions",
+              "Bachotage"
+            ]
+          },
+          "right": {
+            "title": "Sur trois jours",
+            "items": [
+              "Trois jours",
+              "Presque moitié moins de répétitions",
+              "Espacé"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "une seule journée",
+            "divisé par deux",
+            "douze syllabes"
+          ],
+          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+        },
+        {
+          "id": "s36",
+          "v": "stat",
+          "say": "Cepeda et ses collègues ont trouvé un net bénéfice de l'espacement dans chaque étude avec une rétention de plus d'un mois.",
+          "value": "CHAQUE ÉTUDE",
+          "label": "net bénéfice de l'espacement au-delà d'un mois",
+          "layer": "expert",
+          "beats": [
+            "Cepeda",
+            "chaque étude",
+            "plus d'un mois"
+          ],
+          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+        },
+        {
+          "id": "s37",
+          "v": "flow",
+          "say": "Notre plan type : apprendre le jour un, se rappeler le jour trois, puis encore la semaine suivante.",
+          "title": "UN PLAN TYPE",
+          "nodes": [
+            "Jour 1 : apprendre",
+            "Jour 3 : rappeler",
+            "Semaine suivante"
+          ],
+          "caption": "Notre plan type, pas une règle",
+          "layer": "expert",
+          "beats": [
+            "jour un",
+            "jour trois",
+            "semaine suivante"
+          ],
+          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+        },
+        {
+          "id": "s38",
+          "v": "quote",
+          "say": "Le meilleur écart dépend de la durée voulue de mémorisation, alors voyez ce plan comme un point de départ.",
+          "tag": "LE MEILLEUR ÉCART",
+          "text": "Le meilleur écart dépend du moment voulu.",
+          "layer": "expert",
+          "beats": [
+            "meilleur écart",
+            "mémorisation",
+            "point de départ"
+          ],
+          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+        },
+        {
+          "id": "s39",
+          "v": "compare",
+          "say": "Le bachotage marche pour le test de demain. L'espacement semble plus dur, une difficulté désirable, mais tient après un mois.",
+          "layer": "expert",
+          "title": "BACHOTER OU ESPACER",
+          "left": {
+            "title": "Bachotage",
+            "items": [
+              "Marche pour demain",
+              "Donne confiance",
+              "Plus faible après des mois"
+            ]
+          },
+          "right": {
+            "title": "Espacement",
+            "items": [
+              "Semble plus dur",
               "Une difficulté désirable",
               "Plus solide après un mois"
             ]
           },
+          "bad_left": true,
           "beats": [
-            "bachoter",
-            "plus dur"
-          ]
+            "bachotage",
+            "difficulté désirable",
+            "après un mois"
+          ],
+          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
         },
         {
+          "id": "s40",
           "v": "points",
-          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-          "layer": "expert",
-          "say": "Un dernier piège. Un taux de réussite très bas sans retour a peu de chances d'aider. Quand vous ratez beaucoup, le retour aide. Après chaque interrogation, ouvrez donc votre manuel ou vos notes et vérifiez chaque réponse, pas seulement celles qui vous paraissaient fausses.",
+          "say": "Une réserve : un taux de réussite très bas sans retour n'aide sans doute pas. Quand vous ratez beaucoup, le retour aide.",
           "title": "POURQUOI LE RETOUR COMPTE",
           "items": [
             "Trop dur, sans retour : peu utile",
-            "Le retour aide quand on rate beaucoup",
-            "Votre manuel est le retour"
+            "Beaucoup d'erreurs ? Cherchez un retour",
+            "Votre manuel donne le retour"
           ],
+          "layer": "expert",
           "beats": [
-            "retour",
-            "manuel"
-          ]
+            "réussite très bas",
+            "sans retour",
+            "le retour aide"
+          ],
+          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
         },
         {
+          "id": "s41",
           "v": "quote",
-          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
-          "layer": "expert",
-          "say": "Soyons honnêtes sur les limites. L'étude porte sur une matière, dans un lycée en Turquie, à l'automne 2023, quand l'IA générative était toute nouvelle, et elle n'a mesuré que le court terme. Elle ne prouve pas que tout outil d'IA nuit à l'apprentissage.",
+          "say": "Limites honnêtes : un établissement, une matière, résultats à court terme, automne deux mille vingt-trois. Cela ne prouve pas que toute IA nuit.",
           "tag": "LIMITES HONNÊTES",
-          "text": "Un lycée, une matière, le court terme.",
+          "text": "Un établissement, une matière, court terme.",
+          "layer": "expert",
           "beats": [
-            "une matière",
-            "court terme"
-          ]
+            "un établissement",
+            "court terme",
+            "ne prouve pas"
+          ],
+          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
         }
       ]
     },
     {
-      "title": "Habitude 5 : vérifier et respecter les règles",
+      "title": "Habitude 5 : vérifier le manuel",
       "scenes": [
         {
+          "id": "s42",
           "v": "quote",
-          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-          "say": "Habitude cinq : vérifiez les réponses dans votre manuel. Si l'IA et le livre se contredisent, ne choisissez pas celui qui vous arrange. Cherchez la page, demandez à votre professeur, et notez lequel avait raison.",
+          "say": "Habitude cinq : vérifiez les réponses avec votre manuel. Si l'IA et le livre divergent, ne choisissez pas votre préférée.",
           "tag": "HABITUDE 5 : VÉRIFIER",
-          "text": "Quand l'IA et le livre divergent, vérifiez.",
+          "text": "Si l'IA et le livre divergent, vérifiez.",
           "beats": [
-            "livre",
-            "professeur"
-          ]
-        },
-        {
-          "v": "flow",
-          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-          "say": "Faites-en un réflexe. Prenez la réponse, ouvrez le manuel, trouvez la page et comparez. Si elles concordent, tant mieux. Sinon, vous venez de trouver précisément ce qui mérite d'être appris. Portez-le à votre professeur.",
-          "title": "VÉRIFIEZ",
-          "nodes": [
-            "L'IA donne une réponse",
-            "Ouvrir le manuel",
-            "Concorder, ou demander au professeur"
-          ],
-          "caption": "Le livre est votre corrigé",
-          "beats": [
+            "Habitude cinq",
             "manuel",
-            "comparez"
-          ]
+            "divergent"
+          ],
+          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
         },
         {
-          "v": "stat",
-          "src": "https://www.unesco.org/en/articles/unesco-governments-must-quickly-regulate-generative-ai-schools",
-          "say": "Et les règles ? Dans une enquête de l'UNESCO auprès de plus de 450 écoles et universités, moins de 10 % avaient une politique officielle ou des consignes formelles sur l'IA générative. La règle de votre école peut donc être récente, orale ou changeante.",
-          "value": "MOINS DE 10 %",
-          "label": "de plus de 450 établissements avaient des consignes formelles (enquête UNESCO)",
+          "id": "s43",
+          "v": "flow",
+          "say": "Faites-en une routine : prenez la réponse de l'IA, trouvez la page du manuel, puis comparez ou demandez à l'enseignant.",
+          "title": "VÉRIFIER",
+          "nodes": [
+            "L'IA répond",
+            "Trouver la page",
+            "Comparer ou demander"
+          ],
+          "caption": "Le manuel est votre corrigé",
           "beats": [
-            "450",
-            "10"
-          ]
+            "réponse de l'IA",
+            "page du manuel",
+            "demandez à l'enseignant"
+          ],
+          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
         },
         {
+          "id": "s44",
+          "v": "quote",
+          "say": "Un écart est une bonne nouvelle. Vous venez de trouver exactement ce qui mérite d'être appris ensuite.",
+          "tag": "UN ÉCART",
+          "text": "Un écart montre quoi apprendre ensuite.",
+          "beats": [
+            "écart",
+            "bonne nouvelle",
+            "mérite d'être appris"
+          ],
+          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+        },
+        {
+          "id": "s45",
+          "v": "stat",
+          "say": "Dans une enquête de l'UNESCO, sur plus de quatre cent cinquante écoles et universités, moins de dix pour cent avaient un cadre officiel sur l'IA.",
+          "value": "MOINS DE 10 %",
+          "label": "de 450+ écoles avec cadre officiel sur l'IA (UNESCO)",
+          "beats": [
+            "quatre cent cinquante",
+            "moins de dix pour cent",
+            "cadre officiel"
+          ],
+          "src": "https://www.unesco.org/en/articles/unesco-governments-must-quickly-regulate-generative-ai-schools"
+        },
+        {
+          "id": "s46",
           "v": "points",
-          "src": "https://www.unesco.org/en/articles/unesco-governments-must-quickly-regulate-generative-ai-schools",
-          "say": "Demandez donc avant d'utiliser l'IA sur un travail noté. Est-elle permise pour ce devoir ? Comment signaler que vous l'avez utilisée ? Et est-ce acceptable pour des indices, ou pour des réponses ? Suivez ce que dit votre école.",
-          "title": "DEMANDEZ AU PROFESSEUR",
+          "say": "Demandez donc à votre enseignant trois choses : l'IA est-elle permise ici, comment la citer, indices ou réponses ?",
+          "title": "DEMANDEZ À VOTRE ENSEIGNANT",
           "items": [
-            "L'IA est-elle permise ici ?",
-            "Comment signaler son usage ?",
-            "Indices ou réponses : lesquels ?"
+            "L'IA est-elle permise ?",
+            "Comment la citer ?",
+            "Indices ou réponses ?"
           ],
           "beats": [
             "permise",
-            "indices"
-          ]
+            "citer",
+            "indices ou réponses"
+          ],
+          "src": "https://www.unesco.org/en/articles/unesco-governments-must-quickly-regulate-generative-ai-schools"
         },
         {
+          "id": "s47",
           "v": "compare",
-          "bad_left": true,
-          "src": "https://www.learningscientists.org/blog/2016/6/23-1",
-          "say": "Voici toute la vidéo en une image. D'un côté, vous collez l'exercice, copiez la réponse et esquivez l'effort. De l'autre, vous essayez d'abord, demandez des indices, laissez l'IA vous interroger et réexpliquez. Même outil, résultat opposé.",
-          "title": "DEUX FAÇONS D'UTILISER L'IA",
+          "say": "Coller et copier, c'est vous tromper vous-même. Essayer, demander des indices, être interrogé, expliquer : vous apprenez.",
+          "title": "DEUX USAGES DE L'IA",
           "left": {
             "title": "Se tromper soi-même",
             "items": [
-              "Coller tout l'exercice",
+              "Coller l'énoncé",
               "Copier la réponse",
               "Éviter l'effort"
             ]
@@ -541,51 +946,92 @@
             "items": [
               "Essayer d'abord",
               "Demander des indices",
-              "Interroger, expliquer"
+              "Être interrogé, expliquer"
             ]
           },
+          "bad_left": true,
           "beats": [
-            "collez",
-            "essayez d'abord"
-          ]
+            "vous tromper vous-même",
+            "indices",
+            "vous apprenez"
+          ],
+          "src": "https://www.learningscientists.org/blog/2016/6/23-1"
         }
       ]
     },
     {
-      "title": "Récap",
+      "title": "Dès maintenant, vos progrès se verront à l'examen",
       "scenes": [
         {
+          "id": "s48",
+          "v": "quote",
+          "say": "Prochain épisode : comment écrire une consigne pour n'importe quelle tâche. Abonnez-vous pour ne pas le manquer.",
+          "tag": "PROCHAIN ÉPISODE",
+          "text": "Comment écrire une consigne",
+          "beats": [
+            "Prochain épisode",
+            "écrire une consigne",
+            "Abonnez-vous"
+          ],
+          "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+        },
+        {
+          "id": "s49",
           "v": "points",
-          "src": "https://www.learningscientists.org/blog/2016/6/23-1",
-          "say": "En résumé. Essayez d'abord, demandez ensuite. Faites-vous interroger. Réexpliquez et laissez l'IA repérer les trous. Espacez sur des jours. Et vérifiez le manuel, en suivant le règlement de votre école.",
+          "say": "En résumé : essayer d'abord, être interrogé, expliquer, espacer, et vérifier le manuel.",
           "title": "5 HABITUDES",
           "items": [
             "Essayer, puis demander",
             "Se faire interroger",
-            "Reformuler",
-            "Espacer sur des jours",
+            "Expliquer",
+            "Espacer",
             "Vérifier le manuel"
           ],
           "beats": [
-            "Essayez",
-            "interroger",
-            "manuel"
-          ]
+            "essayer d'abord",
+            "expliquer",
+            "vérifier le manuel"
+          ],
+          "src": "https://www.learningscientists.org/blog/2016/6/23-1"
         },
         {
-          "v": "title",
-          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
-          "say": "Alors, entraînement en hausse de 48 % et examen en baisse de 17 % ? Pas si vous essayez d'abord. Servez-vous de l'IA pour les indices, les interrogations et les lacunes, et gardez la réflexion pour vous. Essayez un exercice dès ce soir.",
-          "lines": [
-            "ENTRAÎNEMENT EN HAUSSE,",
-            "EXAMEN AUSSI."
+          "id": "s50",
+          "v": "flow",
+          "say": "Ce soir, essayez : un problème seul, notez votre hypothèse, puis demandez un seul indice à l'IA.",
+          "title": "CE SOIR",
+          "nodes": [
+            "Un problème seul",
+            "Noter l'hypothèse",
+            "Demander un indice"
           ],
-          "tag": "ESSAYER D'ABORD, PUIS DEMANDER"
+          "caption": "Dix minutes suffisent",
+          "beats": [
+            "Ce soir",
+            "notez votre hypothèse",
+            "un seul indice"
+          ],
+          "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+        },
+        {
+          "id": "s51",
+          "v": "title",
+          "say": "Ce soir, essayez d'abord : quarante-huit pour cent à l'entraînement ne comptent pas si l'examen baisse de dix-sept.",
+          "lines": [
+            "ESSAYEZ D'ABORD,",
+            "PUIS DEMANDEZ."
+          ],
+          "tag": "GARDER L'APPRENTISSAGE",
+          "beats": [
+            "Ce soir",
+            "quarante-huit pour cent",
+            "baisse de dix-sept"
+          ],
+          "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
         }
       ]
     }
   ],
-  "format": "decision_tree",
+  "format": "myth_vs_fact",
   "value_types": [
     "analysis",
     "runnable_code",

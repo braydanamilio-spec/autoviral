@@ -1,14 +1,14 @@
 {
  "outro": {
-  "takeaway": "Erst versuchen, abfragen lassen, selbst erklären, Lernen verteilen, im Buch prüfen.",
+  "takeaway": "Erst versuchen und das Lernen bleibt bei dir.",
   "action": "Löse heute Abend eine Aufgabe allein, bevor du die KI fragst.",
   "next": "Wie schreibe ich einen Prompt?"
  },
  "lang": "de",
  "tts": "auto",
- "series": "KI SCHRITT FÜR SCHRITT",
- "ep": "LANG 13",
- "title": "Mit KI lernen, ohne sich selbst auszutricksen: erst versuchen, dann fragen",
+ "series": "AI STEP BY STEP",
+ "ep": "LONG 13",
+ "title": "Mit KI lernen, ohne sich selbst auszutricksen: 5 Gewohnheiten",
  "thumb": {
   "line1": "LERNEN MIT KI:",
   "line2": "NICHT SELBST BETRÜGEN",
@@ -17,39 +17,53 @@
  },
  "chapters": [
   {
-   "title": "Einstieg",
+   "title": "Üben steigt, Prüfung sinkt",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Üben plus 48 Prozent, Prüfung minus 17? Warum? Hier die Studie dahinter und fünf Gewohnheiten, mit denen du mit KI lernst, ohne dich selbst auszutricksen, schon ab heute Abend.",
+     "say": "Übungsergebnisse plus achtundvierzig Prozent, Prüfungsergebnisse minus siebzehn. Wie kann ein KI-Werkzeug zugleich helfen und schaden?",
      "lines": [
       "ÜBEN +48 %,",
       "PRÜFUNG −17 %?"
      ],
      "tag": "LERNEN MIT KI",
-     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
-    },
-    {
-     "v": "stat",
-     "say": "Das war ein Versuch mit fast 1.000 Schülerinnen und Schülern einer Oberstufe in der Türkei. Die Gruppe mit einem einfachen Chatbot auf GPT-4-Basis schnitt in einer späteren Prüfung 17 Prozent schlechter ab. In dieser Prüfung durfte niemand KI benutzen.",
-     "value": "17 % WENIGER",
-     "label": "Prüfungsnote ohne KI, Gruppe mit einfachem Chatbot",
+     "hook": {
+      "from": 48,
+      "from_label": "% BESSER BEIM ÜBEN",
+      "to": 17,
+      "to_label": "% SCHLECHTER IN DER PRÜFUNG"
+     },
      "beats": [
-      "17",
-      "Türkei",
-      "Prüfung"
+      "plus achtundvierzig Prozent",
+      "minus siebzehn",
+      "helfen und schaden"
      ],
      "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
     },
     {
+     "id": "s02",
+     "v": "stat",
+     "say": "Das kam aus einem randomisierten Versuch mit fast tausend Schülerinnen und Schülern in Mathe, in der Türkei.",
+     "value": "~1.000",
+     "label": "Oberstufenschüler in Mathe in einem Versuch",
+     "beats": [
+      "fast tausend",
+      "Mathe",
+      "Türkei"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "id": "s03",
      "v": "compare",
-     "say": "Schau auf den Abstand zwischen den beiden Momenten. Solange die KI daneben saß, stiegen die Übungsergebnisse der Chatbot-Gruppe um 48 Prozent. Kaum war sie weg, sanken die Prüfungsnoten. Hilfe im Moment ist nicht dasselbe wie Lernen.",
+     "say": "Solange die KI daneben saß, stiegen die Übungsergebnisse. Als sie weg war, sanken die Prüfungsergebnisse.",
      "title": "ÜBUNG GEGEN PRÜFUNG",
      "left": {
       "title": "Mit KI-Hilfe",
       "items": [
-       "Übung: plus 48 %",
+       "Üben: plus 48 %",
        "Antworten kommen schnell",
        "KI sitzt daneben"
       ]
@@ -62,106 +76,213 @@
        "Weniger gelernt"
       ]
      },
+     "bad_left": false,
      "beats": [
-      "48",
+      "daneben saß",
+      "weg war",
       "sanken"
      ],
-     "bad_left": false,
      "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
     },
     {
+     "id": "s04",
+     "v": "quote",
+     "say": "Hilfe im Moment ist also nicht dasselbe wie Lernen. Genau diese Lücke schließt dieses Video.",
+     "tag": "KERNIDEE",
+     "text": "Hilfe im Moment ist kein Lernen.",
+     "beats": [
+      "Hilfe im Moment",
+      "Lernen",
+      "Lücke"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "id": "s05",
      "v": "points",
-     "say": "Hier also fünf Gewohnheiten, die das Lernen bei dir lassen. Erst versuchen, dann fragen. Dich von der KI abfragen lassen. In eigenen Worten erklären. Das Üben über Tage verteilen. Und Antworten im Lehrbuch prüfen, nach den Regeln deiner Schule.",
+     "say": "Fünf Gewohnheiten schließen sie: erst versuchen, abfragen lassen, selbst erklären, Lernen verteilen und im Buch prüfen.",
      "title": "5 GEWOHNHEITEN",
      "items": [
       "Erst versuchen, dann fragen",
-      "Von der KI abfragen lassen",
-      "In eigenen Worten erklären",
-      "Über Tage verteilen",
-      "Im Lehrbuch prüfen"
+      "Abfragen lassen",
+      "Selbst erklären",
+      "Lernen verteilen",
+      "Im Buch prüfen"
      ],
      "beats": [
-      "versuchen",
-      "abfragen",
-      "Lehrbuch"
+      "erst versuchen",
+      "abfragen lassen",
+      "im Buch prüfen"
      ],
      "src": "https://www.learningscientists.org/blog/2016/6/23-1"
     }
    ]
   },
   {
-   "title": "Was die Studie zeigt",
+   "title": "Drei Gruppen, ein Modell",
    "scenes": [
     {
-     "v": "quote",
-     "say": "Die Autoren sagen es klar: Generative KI kann die Leistung steigern und das Lernen erheblich hemmen, wenn es keine Leitplanken gibt. Eine bessere Antwort heute ist nicht dasselbe wie Lernen.",
-     "tag": "KERNGEDANKE",
-     "text": "Bessere Antworten heute sind kein Lernen.",
-     "beats": [
-      "Leistung",
-      "Lernen"
-     ],
-     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
-    },
-    {
+     "id": "s06",
      "v": "flow",
-     "say": "Der Versuch hatte drei Gruppen. Eine nutzte nur Lehrbücher und Notizen. Eine bekam einen einfachen Chatbot auf GPT-4-Basis. Und eine bekam eine Tutor-Version, ebenfalls auf GPT-4, mit Leitplanken, die Lehrkräfte entworfen hatten.",
+     "say": "Der Versuch hatte drei Gruppen: nur Bücher und Notizen, ein einfacher Chatbot und ein Tutor, der nur Hinweise gibt.",
      "title": "DREI GRUPPEN",
      "nodes": [
-      "Nur Bücher und Notizen",
+      "Bücher, Notizen",
       "Einfacher Chatbot",
-      "Tutor nur mit Hinweisen"
+      "Hinweis-Tutor"
      ],
-     "caption": "Drei Gruppen, rund 1.000 Lernende",
+     "caption": "Etwa 1.000 Lernende",
      "beats": [
-      "Lehrbücher",
-      "Chatbot",
-      "Tutor"
+      "Bücher und Notizen",
+      "einfacher Chatbot",
+      "nur Hinweise"
      ],
      "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
     },
     {
-     "v": "stat",
-     "say": "Dieser Tutor kannte von Lehrkräften geschriebene Lösungen und typische Fehler und sollte Hinweise geben, ohne die endgültige Antwort zu verraten. Die Übungsergebnisse stiegen um 127 Prozent. In der Prüfung unterschied er sich statistisch nicht von der Gruppe mit nur Büchern.",
-     "value": "127 %",
-     "label": "Übungsgewinn mit dem Hinweis-Tutor",
-     "beats": [
-      "127",
-      "Lösungen",
-      "Hinweise"
-     ],
-     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
-    },
-    {
+     "id": "s07",
      "v": "compare",
-     "say": "Stell beide nebeneinander. Der einfache Chatbot hob die Übungswerte, kostete aber Punkte in der Prüfung. Der Hinweis-Tutor hob die Übungswerte noch stärker und ließ die Prüfung ungefähr gleich. Dasselbe Modell, andere Regeln. Die Regeln machen den Unterschied.",
-     "title": "EINFACHER CHAT GEGEN HINWEIS-TUTOR",
+     "say": "Beide KI-Gruppen nutzten GPT-4. Der Tutor hatte Leitplanken, die Lehrkräfte entworfen hatten. Der einfache Chatbot hatte keine.",
+     "title": "GLEICHES MODELL, ANDERE REGELN",
      "left": {
       "title": "Einfacher Chatbot",
       "items": [
-       "Übung plus 48 %",
-       "Prüfung minus 17 %",
+       "GPT-4",
+       "Keine Leitplanken",
+       "Normaler Chat"
+      ]
+     },
+     "right": {
+      "title": "Hinweis-Tutor",
+      "items": [
+       "GPT-4",
+       "Leitplanken von Lehrkräften",
+       "Nur Hinweise"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "GPT-4",
+      "Leitplanken",
+      "keine"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "id": "s08",
+     "v": "points",
+     "say": "Der Tutor bekam Lösungen von Lehrkräften, eine Liste typischer Fehler und eine Regel: Hinweise, nie die endgültige Antwort.",
+     "title": "DIE REGELN DES TUTORS",
+     "items": [
+      "Lösungen von Lehrkräften",
+      "Typische Fehler",
+      "Hinweise, nie die Antwort"
+     ],
+     "beats": [
+      "Lösungen",
+      "typischer Fehler",
+      "nie die endgültige Antwort"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "id": "s09",
+     "v": "stat",
+     "say": "Mit dem einfachen Chatbot stiegen die Übungsergebnisse um achtundvierzig Prozent, solange die KI noch direkt daneben war.",
+     "value": "+48 %",
+     "label": "Übungsgewinn mit einfachem Chatbot",
+     "beats": [
+      "einfachen Chatbot",
+      "achtundvierzig Prozent",
+      "direkt daneben"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "id": "s10",
+     "v": "stat",
+     "say": "Mit dem Hinweis-Tutor stiegen die Übungsergebnisse um einhundertsiebenundzwanzig Prozent, deutlich mehr als mit dem einfachen Chatbot.",
+     "value": "+127 %",
+     "label": "Übungsgewinn mit Hinweis-Tutor",
+     "beats": [
+      "Hinweis-Tutor",
+      "einhundertsiebenundzwanzig Prozent",
+      "deutlich mehr"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "id": "s11",
+     "v": "quote",
+     "say": "Dann kam der echte Test: eine spätere Prüfung, bei der niemand KI benutzen durfte.",
+     "tag": "DIE PRÜFUNG",
+     "text": "In der Prüfung ohne KI.",
+     "beats": [
+      "echte Test",
+      "spätere Prüfung",
+      "niemand"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "id": "s12",
+     "v": "stat",
+     "say": "Die Gruppe mit dem einfachen Chatbot schnitt siebzehn Prozent schlechter ab als die Gruppe mit nur Büchern und Notizen.",
+     "value": "17 % WENIGER",
+     "label": "Prüfungsnote: einfacher Chatbot gegen nur Bücher",
+     "beats": [
+      "einfachen Chatbot",
+      "siebzehn Prozent",
+      "Büchern und Notizen"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "id": "s13",
+     "v": "compare",
+     "say": "Und die Tutor-Gruppe? Statistisch kein Unterschied zu nur Büchern. Gleiches Modell, andere Regeln, anderes Ergebnis.",
+     "title": "CHATBOT GEGEN HINWEIS-TUTOR",
+     "left": {
+      "title": "Einfacher Chatbot",
+      "items": [
+       "Üben: plus 48 %",
+       "Prüfung: minus 17 %",
        "Keine Leitplanken"
       ]
      },
      "right": {
-      "title": "Tutor nur mit Hinweisen",
+      "title": "Hinweis-Tutor",
       "items": [
-       "Übung plus 127 %",
-       "Prüfung: kein klarer Unterschied",
-       "Hinweise, keine Endlösung"
+       "Üben: plus 127 %",
+       "Prüfung: kaum Änderung",
+       "Nur Hinweise"
       ]
      },
-     "beats": [
-      "Chatbot",
-      "Hinweis-Tutor"
-     ],
      "bad_left": true,
+     "beats": [
+      "Tutor-Gruppe",
+      "Statistisch kein Unterschied",
+      "andere Regeln"
+     ],
      "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
     },
     {
+     "id": "s14",
+     "v": "quote",
+     "say": "Die Autoren warnen: KI ohne Leitplanken kann die Leistung steigern und das Lernen dabei stark hemmen.",
+     "tag": "DIE AUTOREN",
+     "text": "Bessere Antworten heute sind kein Lernen.",
+     "beats": [
+      "Leitplanken",
+      "Leistung",
+      "Lernen dabei stark hemmen"
+     ],
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
+    },
+    {
+     "id": "s15",
      "v": "terminal",
-     "say": "Die Idee kannst du selbst nachbauen. Sag einem beliebigen Chatbot, er soll als Tutor arbeiten, immer nur einen Hinweis geben, nie die endgültige Antwort, und dich den nächsten Schritt selbst versuchen lassen. Das ist unsere eigene Formulierung, nicht der Prompt der Studie.",
+     "say": "Übernimm die Idee: Sag jedem Chatbot, er soll dich anleiten, Hinweis für Hinweis, nie mit der endgültigen Antwort.",
      "title": "NUR HINWEISE",
      "nodes": [
       "Rolle festlegen",
@@ -169,10 +290,6 @@
       "Du machst den Schritt"
      ],
      "caption": "Unsere Formulierung, nicht die der Studie",
-     "beats": [
-      "Tutor",
-      "Hinweis"
-     ],
      "term": {
       "title": "Beispiel",
       "cwd": "~",
@@ -188,6 +305,11 @@
        }
       ]
      },
+     "beats": [
+      "anleiten",
+      "Hinweis für Hinweis",
+      "endgültigen Antwort"
+     ],
      "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
     }
    ]
@@ -196,48 +318,83 @@
    "title": "Gewohnheit 1: erst versuchen",
    "scenes": [
     {
+     "id": "s16",
      "v": "quote",
-     "say": "Gewohnheit eins: erst versuchen, dann fragen. Beschäftige dich ein paar Minuten allein mit der Aufgabe, auch wenn du sicher bist, dass es nicht klappt. Schreib deinen besten Tipp auf, bevor du den Chat öffnest. Diese Minuten sind das Lernen.",
+     "say": "Gewohnheit eins: erst versuchen, dann fragen. Gib dem Problem ein paar Minuten allein, bevor du den Chat öffnest.",
      "tag": "GEWOHNHEIT 1: ERST VERSUCHEN",
      "text": "Erst versuchen. Dann fragen.",
      "beats": [
-      "versuchen",
-      "Minuten",
-      "Tipp"
+      "Gewohnheit eins",
+      "erst versuchen",
+      "allein"
      ],
      "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
     },
     {
+     "id": "s17",
+     "v": "points",
+     "say": "Lies die Aufgabe, versuch sie selbst und schreib deine beste Vermutung auf, auch wenn du sie für falsch hältst.",
+     "title": "BEVOR DU FRAGST",
+     "items": [
+      "Aufgabe lesen",
+      "Selbst versuchen",
+      "Beste Vermutung notieren"
+     ],
+     "beats": [
+      "Lies die Aufgabe",
+      "versuch sie selbst",
+      "beste Vermutung"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s18",
      "v": "stat",
-     "say": "Verschwendet ein falscher Tipp Zeit? Kornell, Klein und Rawson fanden: nein. Folgte die richtige Antwort auf einen erfolglosen Versuch, war der Nutzen so groß wie bei einem erfolgreichen, wie der Überblick von Weinstein und Kollegen berichtet.",
+     "say": "Verschwendet eine falsche Vermutung Zeit? Nein. Ein gescheiterter Versuch mit anschließender Antwort half genauso wie ein Erfolg.",
      "value": "GLEICHER NUTZEN",
-     "label": "falscher Versuch plus Antwort half so viel wie ein richtiger",
+     "label": "Falscher Versuch plus Antwort half so viel wie ein richtiger",
+     "beats": [
+      "falsche Vermutung",
+      "gescheiterter Versuch",
+      "genauso wie ein Erfolg"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s19",
+     "v": "quote",
+     "say": "Dieser Befund stammt von Kornell, Klein und Rawson, wie in einer Übersicht von Weinstein und Kollegen berichtet.",
+     "tag": "KORNELL, KLEIN UND RAWSON",
+     "text": "Der Befund: Eine falsche Vermutung zählt trotzdem.",
      "beats": [
       "Kornell",
-      "falscher",
-      "Antwort"
+      "Übersicht",
+      "Weinstein"
      ],
      "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
     },
     {
+     "id": "s20",
      "v": "flow",
-     "say": "Die Reihenfolge ist also wichtig. Versuch es allein. Schreib deinen Tipp auf, auch einen falschen. Erst dann fragst du die KI, und zwar nach einem Hinweis, nicht nach der ganzen Antwort.",
+     "say": "Die Reihenfolge zählt also: allein versuchen, Vermutung aufschreiben und erst dann die KI um einen Hinweis bitten.",
      "title": "DIE RICHTIGE REIHENFOLGE",
      "nodes": [
       "Allein versuchen",
-      "Tipp aufschreiben",
-      "Dann um Hinweis bitten"
+      "Vermutung notieren",
+      "Um Hinweis bitten"
      ],
-     "caption": "Ein falscher Tipp zählt trotzdem",
+     "caption": "Eine falsche Vermutung zählt",
      "beats": [
-      "allein",
+      "allein versuchen",
+      "Vermutung aufschreiben",
       "Hinweis"
      ],
      "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
     },
     {
+     "id": "s21",
      "v": "terminal",
-     "say": "Hier eine Nachricht, die du wiederverwenden kannst. Sag, was du versucht hast, sag, wo du hängst, und bitte um einen Hinweis.",
+     "say": "Nutz diese Nachricht wieder: sag, was du versucht hast, wo du hängst, und bitte um einen Hinweis.",
      "title": "SO FRAGST DU",
      "nodes": [
       "Was ich versuchte",
@@ -245,10 +402,6 @@
       "Hinweis, keine Lösung"
      ],
      "caption": "Ein Beispiel",
-     "beats": [
-      "versucht",
-      "hängst"
-     ],
      "term": {
       "title": "Beispiel",
       "cwd": "~",
@@ -264,40 +417,106 @@
        }
       ]
      },
+     "beats": [
+      "was du versucht hast",
+      "wo du hängst",
+      "Hinweis"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s22",
+     "v": "compare",
+     "say": "Vergleich zwei Anfänge. Die Aufgabe einfügen überspringt das Ringen. Deinen Versuch senden behält dein Denken drin.",
+     "title": "ZWEI WEGE ZUM START",
+     "left": {
+      "title": "Aufgabe einfügen",
+      "items": [
+       "Ganze Aufgabe rein",
+       "Lösung raus",
+       "Nichts versucht"
+      ]
+     },
+     "right": {
+      "title": "Versuch senden",
+      "items": [
+       "Was ich versuchte",
+       "Wo ich hänge",
+       "Hinweis, keine Lösung"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "einfügen",
+      "Ringen",
+      "Versuch senden"
+     ],
      "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
     }
    ]
   },
   {
-   "title": "Gewohnheiten 2 und 3: abfragen und erklären",
+   "title": "Gewohnheit 2: abfragen lassen",
    "scenes": [
     {
+     "id": "s23",
      "v": "quote",
-     "say": "Gewohnheit zwei: Lass dich von der KI abfragen. Die Learning Scientists beschreiben Abrufübung als Erinnern an Gelerntes, ohne in Notizen oder Buch zu schauen. Das ist anstrengender als Wiederlesen, und genau diese Anstrengung macht die Erinnerung haltbar.",
+     "say": "Gewohnheit zwei: lass dich von der KI abfragen. Abrufen heißt, Gelerntes ohne Blick in die Notizen aus dem Kopf zu holen.",
      "tag": "GEWOHNHEIT 2: FRAG MICH AB",
-     "text": "Nicht nur wiederlesen. Abfragen lassen.",
+     "text": "Nicht nur wieder lesen. Abfragen lassen.",
      "beats": [
-      "Abrufübung",
-      "Erinnern",
-      "Notizen"
+      "Gewohnheit zwei",
+      "abfragen",
+      "ohne Blick"
      ],
      "src": "https://www.learningscientists.org/blog/2016/6/23-1"
     },
     {
+     "id": "s24",
      "v": "stat",
-     "say": "Eine Zahl, die man kennen sollte. In einem Experiment riefen Studierende nur 72 Prozent des Stoffs ab. Trotzdem erinnerten sie sich später an mehr als eine Gruppe, die alles noch einmal durchging und 100 Prozent sah.",
+     "say": "In einem Experiment riefen Lernende nur zweiundsiebzig Prozent des Stoffs ab, behielten aber später mehr.",
      "value": "72 %",
-     "label": "abgerufen und trotzdem besser als erneutes Lernen mit 100 %",
+     "label": "abgerufen, aber später mehr behalten",
      "beats": [
-      "Experiment",
-      "72",
-      "100"
+      "zweiundsiebzig Prozent",
+      "Stoffs",
+      "behielten aber später mehr"
      ],
      "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
     },
     {
+     "id": "s25",
+     "v": "compare",
+     "say": "Die andere Gruppe lernte alles noch einmal, sah hundert Prozent und behielt trotzdem weniger.",
+     "title": "NOCHMAL LERNEN GEGEN ABRUFEN",
+     "left": {
+      "title": "Nochmal lernen",
+      "items": [
+       "Alles gesehen",
+       "100 % des Stoffs",
+       "Weniger behalten"
+      ]
+     },
+     "right": {
+      "title": "Abrufen",
+      "items": [
+       "Aus dem Gedächtnis",
+       "Nur 72 % abgerufen",
+       "Mehr behalten"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "alles noch einmal",
+      "hundert Prozent",
+      "weniger"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s26",
      "v": "terminal",
-     "say": "Nimm einen Prompt wie diesen. Nenne ein Thema, bitte um eine Frage nach der anderen und verlange, dass die KI auf deine Antwort wartet, bevor sie etwas sagt. Danach soll sie anzeigen, was du verpasst hast.",
+     "say": "Probier diesen Prompt: Frag mich zu einem Thema ab, eine Frage nach der anderen, warte auf meine Antwort, markiere Fehler.",
      "title": "FRAGE-PROMPT",
      "nodes": [
       "Thema wählen",
@@ -305,10 +524,6 @@
       "Warten, dann bewerten"
      ],
      "caption": "Erst die Notizen schließen",
-     "beats": [
-      "Frage",
-      "wartet"
-     ],
      "term": {
       "title": "Beispiel",
       "cwd": "~",
@@ -324,276 +539,499 @@
        }
       ]
      },
-     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
-    },
-    {
-     "v": "compare",
-     "say": "Vergleiche beides. Wiederlesen fühlt sich glatt an, weil die Antwort direkt vor dir steht. Abrufen fühlt sich schwer an, weil du die Antwort selbst hervorbringen musst. Laut den Learning Scientists lassen sich Informationen später leichter erinnern, wenn man sie abruft, statt Notizen erneut zu lesen.",
-     "title": "WIEDERLESEN GEGEN ABRUFEN",
-     "left": {
-      "title": "Notizen wiederlesen",
-      "items": [
-       "Antwort in Sichtweite",
-       "Fühlt sich glatt an",
-       "Später schwächer erinnert"
-      ]
-     },
-     "right": {
-      "title": "Aus dem Kopf abrufen",
-      "items": [
-       "Notizen schließen",
-       "Aufschreiben, was du weißt",
-       "Danach im Buch prüfen"
-      ]
-     },
      "beats": [
-      "Wiederlesen",
-      "Abrufen"
+      "eine Frage",
+      "warte",
+      "markiere Fehler"
      ],
-     "bad_left": true,
      "src": "https://www.learningscientists.org/blog/2016/6/23-1"
     },
     {
+     "id": "s27",
      "v": "quote",
-     "say": "Gewohnheit drei: Erkläre es zurück, als wärst du die Lehrkraft. Das Learning Center der UNC sagt, dass lautes Sprechen zeigt, wo du noch verwirrt bist. Du kannst es auch aufschreiben oder skizzieren.",
-     "tag": "GEWOHNHEIT 3: ERKLÄR ES ZURÜCK",
-     "text": "Erkläre es in eigenen Worten.",
+     "say": "Wieder lesen fühlt sich glatt an, weil die Antwort in Sicht ist. Abrufen fühlt sich schwer an, und diese Mühe baut Gedächtnis auf.",
+     "tag": "WARUM ES WIRKT",
+     "text": "Glatt heißt nicht gemerkt.",
      "beats": [
-      "Lehrkraft",
-      "aufschreiben"
+      "Wieder lesen",
+      "Abrufen fühlt sich schwer an",
+      "Mühe"
      ],
-     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
     },
     {
-     "v": "flow",
-     "say": "Gib deine Erklärung dann der KI als Entwurf. Sie soll markieren, was falsch ist oder fehlt, und deinen Text nicht umschreiben. Du schließt die Lücken und erklärst noch einmal.",
-     "title": "FINDE DEINE LÜCKEN",
-     "nodes": [
-      "Aus dem Kopf erklären",
-      "KI markiert Lücken",
-      "Korrigieren, neu erklären"
+     "id": "s28",
+     "v": "points",
+     "say": "Jede Runde: Notizen zu, aus dem Gedächtnis antworten und danach im Buch nachsehen, um jeden Fehler zu finden.",
+     "title": "JEDE QUIZ-RUNDE",
+     "items": [
+      "Notizen schließen",
+      "Aus dem Gedächtnis antworten",
+      "Danach im Buch prüfen"
      ],
-     "caption": "Den Text nicht umschreiben lassen",
      "beats": [
-      "Entwurf",
-      "Lücken"
+      "Notizen zu",
+      "aus dem Gedächtnis",
+      "im Buch nachsehen"
      ],
      "src": "https://www.learningscientists.org/blog/2016/6/23-1"
     }
    ]
   },
   {
-   "title": "Tiefer: Verteilen und Rückmeldung",
+   "title": "Gewohnheit 3: selbst erklären",
    "scenes": [
     {
-     "v": "stat",
-     "say": "Jetzt die Expertenebene. Ebbinghaus verteilte 1885 Wiederholungen über 3 Tage. Gegenüber dem Wiederlernen an einem Tag brauchte er fast nur halb so viele Wiederholungen, um eine Liste von 12 Silben neu zu lernen.",
-     "value": "3 TAGE",
-     "label": "verteilt: fast halb so viele Wiederholungen zum Wiederlernen",
+     "id": "s29",
+     "v": "quote",
+     "say": "Gewohnheit drei: erklär es zurück, als wärst du die Lehrkraft, laut oder auf Papier.",
+     "tag": "GEWOHNHEIT 3: ERKLÄREN",
+     "text": "Erklär es in eigenen Worten.",
      "beats": [
-      "3",
-      "halb"
+      "Gewohnheit drei",
+      "Lehrkraft",
+      "laut"
      ],
-     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-     "layer": "expert"
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
     },
     {
+     "id": "s30",
+     "v": "points",
+     "say": "Laut UNC Learning Center zeigt lautes Sprechen, wo du verwirrt bist. Aus dem Gedächtnis schreiben oder skizzieren hilft auch.",
+     "title": "DREI WEGE ZU ERKLÄREN",
+     "items": [
+      "Laut sagen",
+      "Aufschreiben",
+      "Aus dem Gedächtnis skizzieren"
+     ],
+     "beats": [
+      "lautes Sprechen",
+      "verwirrt",
+      "skizzieren"
+     ],
+     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+    },
+    {
+     "id": "s31",
      "v": "flow",
-     "say": "Verteiltes Lernen heißt, das Lernen zu strecken. Die Übersichtsarbeit von Cepeda und Kollegen fand in jeder Studie mit einer Behaltensfrist von mehr als einem Monat einen klaren Nutzen. Der beste Abstand hängt davon ab, wann du dich erinnern musst, dieser Plan ist also nur ein Anfang.",
-     "title": "GEWOHNHEIT 4: VERTEILEN",
+     "say": "Dann füge deine Erklärung als Entwurf ein. Die KI markiert die Lücken; du behebst sie und erklärst noch einmal.",
+     "title": "LÜCKEN FINDEN",
+     "nodes": [
+      "Erklären",
+      "KI markiert Lücken",
+      "Beheben, neu erklären"
+     ],
+     "caption": "Lass sie den Text nicht umschreiben",
+     "beats": [
+      "Entwurf",
+      "markiert die Lücken",
+      "noch einmal"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "id": "s32",
+     "v": "terminal",
+     "say": "Ein Prompt dafür: Hier ist meine Erklärung, markiere, was falsch ist oder fehlt, und schreib sie nicht um.",
+     "title": "MARKIEREN, NICHT UMSCHREIBEN",
+     "nodes": [
+      "Deine Worte einfügen",
+      "Lücken markieren",
+      "Nicht umschreiben"
+     ],
+     "caption": "Ein Beispiel",
+     "term": {
+      "title": "Beispiel",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "Hier ist meine Erklärung zur Fotosynthese."
+       },
+       {
+        "out": "Markiere, was falsch ist oder fehlt."
+       },
+       {
+        "out": "Schreib sie nicht um."
+       }
+      ]
+     },
+     "beats": [
+      "meine Erklärung",
+      "falsch ist oder fehlt",
+      "schreib sie nicht um"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "id": "s33",
+     "v": "compare",
+     "say": "Warum nicht umschreiben? Ein umgeschriebener Text zeigt das Verständnis der KI. Dein korrigierter Entwurf zeigt deins.",
+     "title": "UMSCHREIBEN GEGEN KORRIGIEREN",
+     "left": {
+      "title": "KI schreibt um",
+      "items": [
+       "Glatter Text",
+       "Ihre Worte",
+       "Lücken bleiben versteckt"
+      ]
+     },
+     "right": {
+      "title": "Du korrigierst",
+      "items": [
+       "Lücken markiert",
+       "Deine Worte",
+       "Neu erklären"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "umgeschriebener Text",
+      "Verständnis der KI",
+      "korrigierter Entwurf"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    }
+   ]
+  },
+  {
+   "title": "Gewohnheit 4: Lernen verteilen",
+   "scenes": [
+    {
+     "id": "s34",
+     "v": "stat",
+     "say": "Gewohnheit vier: Lernen verteilen. Im Jahr achtzehnhundertfünfundachtzig verteilte Ebbinghaus seine Übung auf drei Tage.",
+     "value": "3 TAGE",
+     "label": "Ebbinghaus, 1885: Übung verteilt",
+     "layer": "expert",
+     "beats": [
+      "Gewohnheit vier",
+      "achtzehnhundertfünfundachtzig",
+      "drei Tage"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s35",
+     "v": "compare",
+     "say": "Im Vergleich zu einem Tag halbierte das fast die Wiederholungen, um eine Liste mit zwölf Silben neu zu lernen.",
+     "layer": "expert",
+     "title": "12 SILBEN NEU LERNEN",
+     "left": {
+      "title": "Alles an einem Tag",
+      "items": [
+       "Ein Tag",
+       "Mehr Wiederholungen",
+       "Gebüffelt"
+      ]
+     },
+     "right": {
+      "title": "Über drei Tage",
+      "items": [
+       "Drei Tage",
+       "Fast halb so viele Wiederholungen",
+       "Verteilt"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "einem Tag",
+      "fast",
+      "zwölf Silben"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s36",
+     "v": "stat",
+     "say": "Cepeda und Kollegen fanden in jeder Studie mit Behalten über einen Monat einen klaren Vorteil des Verteilens.",
+     "value": "JEDE STUDIE",
+     "label": "klarer Vorteil des Verteilens bei Behalten über einen Monat",
+     "layer": "expert",
+     "beats": [
+      "Cepeda",
+      "jeder Studie",
+      "einen Monat"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s37",
+     "v": "flow",
+     "say": "Unser Beispielplan: am ersten Tag lernen, am dritten Tag abrufen, nächste Woche noch einmal abrufen.",
+     "title": "EIN BEISPIELPLAN",
      "nodes": [
       "Tag 1: lernen",
       "Tag 3: abrufen",
-      "Nächste Woche: erneut abrufen"
+      "Nächste Woche: abrufen"
      ],
-     "caption": "Unser Beispielplan; der beste Abstand hängt von der Behaltensdauer ab",
+     "caption": "Unser Beispiel, keine Regel",
+     "layer": "expert",
      "beats": [
-      "Lernen",
-      "Monat"
+      "ersten Tag",
+      "dritten Tag",
+      "nächste Woche"
      ],
-     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-     "layer": "expert"
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
     },
     {
+     "id": "s38",
+     "v": "quote",
+     "say": "Der beste Abstand hängt davon ab, wie lange du dir etwas merken musst. Nimm den Plan als Ausgangspunkt.",
+     "tag": "DER BESTE ABSTAND",
+     "text": "Der beste Abstand hängt vom Bedarf ab.",
+     "layer": "expert",
+     "beats": [
+      "beste Abstand",
+      "merken",
+      "Ausgangspunkt"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s39",
      "v": "compare",
-     "say": "Warum pauken trotzdem so viele? Weil es für einen Test morgen funktioniert. Verteiltes Lernen fühlt sich schwerer an, die Autoren nennen das eine erwünschte Schwierigkeit, du fühlst dich also unsicherer, während du in Wahrheit Gedächtnis aufbaust.",
-     "title": "PAUKEN GEGEN VERTEILEN",
+     "say": "Büffeln klappt für den Test morgen. Verteilen fühlt sich härter an, eine erwünschte Schwierigkeit, hält aber nach einem Monat.",
+     "layer": "expert",
+     "title": "BÜFFELN GEGEN VERTEILEN",
      "left": {
-      "title": "Pauken",
+      "title": "Büffeln",
       "items": [
-       "Reicht für morgen",
+       "Klappt für morgen",
        "Fühlt sich sicher an",
        "Monate später schwächer"
       ]
      },
      "right": {
-      "title": "Verteilt lernen",
+      "title": "Verteilen",
       "items": [
-       "Fühlt sich schwerer an",
+       "Fühlt sich härter an",
        "Erwünschte Schwierigkeit",
        "Nach einem Monat stärker"
       ]
      },
-     "beats": [
-      "pauken",
-      "schwerer"
-     ],
      "bad_left": true,
-     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-     "layer": "expert"
+     "beats": [
+      "Büffeln",
+      "erwünschte Schwierigkeit",
+      "nach einem Monat"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
     },
     {
+     "id": "s40",
      "v": "points",
-     "say": "Noch ein Haken. Sehr geringer Erfolg ohne Rückmeldung nützt vermutlich wenig. Verfehlst du viel, hilft Rückmeldung. Schlag deshalb nach jedem Quiz Lehrbuch oder Notizen auf und prüfe jede Antwort, nicht nur die, die sich falsch anfühlten.",
+     "say": "Ein Haken: sehr geringer Erfolg ohne Rückmeldung hilft wohl kaum. Wenn du viel verfehlst, hilft Rückmeldung.",
      "title": "WARUM RÜCKMELDUNG ZÄHLT",
      "items": [
-      "Zu schwer, ohne Feedback: kaum Nutzen",
-      "Feedback hilft bei vielen Fehlern",
-      "Dein Lehrbuch ist das Feedback"
+      "Zu schwer, ohne Rückmeldung: kaum Hilfe",
+      "Viel verfehlt? Rückmeldung holen",
+      "Dein Lehrbuch ist die Rückmeldung"
      ],
+     "layer": "expert",
      "beats": [
-      "Rückmeldung",
-      "Lehrbuch"
+      "geringer Erfolg",
+      "ohne Rückmeldung",
+      "Rückmeldung"
      ],
-     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
-     "layer": "expert"
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
     },
     {
+     "id": "s41",
      "v": "quote",
-     "say": "Sei ehrlich zu den Grenzen. Die Studie betrifft ein Fach an einer Schule in der Türkei im Herbst 2023, als generative KI ganz neu war, und sie maß nur kurzfristige Ergebnisse. Sie beweist nicht, dass jedes KI-Werkzeug dem Lernen schadet.",
+     "say": "Ehrliche Grenzen: eine Schule, ein Fach, kurzfristige Ergebnisse, Herbst zweitausenddreiundzwanzig. Kein Beweis, dass jede KI dem Lernen schadet.",
      "tag": "EHRLICHE GRENZEN",
      "text": "Eine Schule, ein Fach, kurzfristig.",
+     "layer": "expert",
      "beats": [
-      "Schule",
-      "Herbst",
-      "kurzfristige"
+      "eine Schule",
+      "kurzfristige",
+      "Kein Beweis"
      ],
-     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
-     "layer": "expert"
+     "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
     }
    ]
   },
   {
-   "title": "Gewohnheit 5: prüfen und Regeln beachten",
+   "title": "Gewohnheit 5: im Buch prüfen",
    "scenes": [
     {
+     "id": "s42",
      "v": "quote",
-     "say": "Gewohnheit fünf: Prüfe Antworten mit deinem Lehrbuch. Widersprechen sich KI und Buch, wähle nicht, was dir besser gefällt. Schlag die Seite nach, frag deine Lehrkraft und notiere, wer recht hatte.",
+     "say": "Gewohnheit fünf: prüfe Antworten im Lehrbuch. Wenn KI und Buch sich widersprechen, such dir nicht einfach deinen Liebling aus.",
      "tag": "GEWOHNHEIT 5: PRÜFEN",
-     "text": "Widersprechen sich KI und Buch, prüfen.",
+     "text": "Wenn KI und Buch sich widersprechen, prüfen.",
      "beats": [
-      "Buch",
-      "Lehrkraft"
+      "Gewohnheit fünf",
+      "Lehrbuch",
+      "widersprechen"
      ],
      "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
     },
     {
+     "id": "s43",
      "v": "flow",
-     "say": "Mach eine Routine daraus. Nimm die Antwort, öffne das Lehrbuch, finde die Seite und vergleiche. Passt es, gut. Wenn nicht, hast du genau das gefunden, was sich zu lernen lohnt.",
-     "title": "PRÜFE ES",
+     "say": "Mach es zur Routine: nimm die KI-Antwort, finde die Lehrbuchseite, dann gleiche ab oder frag deine Lehrkraft.",
+     "title": "PRÜF ES",
      "nodes": [
       "KI gibt Antwort",
-      "Lehrbuch öffnen",
-      "Passt, oder Lehrkraft fragen"
+      "Seite finden",
+      "Abgleichen oder fragen"
      ],
      "caption": "Das Buch ist dein Lösungsschlüssel",
      "beats": [
-      "Lehrbuch",
-      "vergleiche"
+      "KI-Antwort",
+      "Lehrbuchseite",
+      "frag deine Lehrkraft"
      ],
      "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
     },
     {
-     "v": "stat",
-     "say": "Und die Regeln? In einer UNESCO-Umfrage unter mehr als 450 Schulen und Hochschulen hatten weniger als 10 Prozent institutionelle Richtlinien oder formale Leitlinien zu generativer KI. Die Regel deiner Schule kann also neu, ungeschrieben oder im Wandel sein.",
-     "value": "UNTER 10 %",
-     "label": "von 450+ Schulen hatten formale KI-Leitlinien (UNESCO-Umfrage)",
+     "id": "s44",
+     "v": "quote",
+     "say": "Ein Widerspruch ist eine gute Nachricht. Du hast gerade genau das gefunden, was du als Nächstes lernen solltest.",
+     "tag": "EIN WIDERSPRUCH",
+     "text": "Ein Widerspruch zeigt, was als Nächstes dran ist.",
      "beats": [
-      "UNESCO",
-      "450",
-      "10"
+      "Widerspruch",
+      "gute Nachricht",
+      "Nächstes lernen"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s45",
+     "v": "stat",
+     "say": "In einer UNESCO-Umfrage unter über vierhundertfünfzig Schulen und Hochschulen hatten weniger als zehn Prozent formale KI-Vorgaben.",
+     "value": "UNTER 10 %",
+     "label": "von 450+ Schulen hatten formale KI-Vorgaben (UNESCO-Umfrage)",
+     "beats": [
+      "vierhundertfünfzig",
+      "weniger als zehn Prozent",
+      "KI-Vorgaben"
      ],
      "src": "https://www.unesco.org/en/articles/unesco-governments-must-quickly-regulate-generative-ai-schools"
     },
     {
+     "id": "s46",
      "v": "points",
-     "say": "Frag also nach, bevor du KI bei benoteten Aufgaben einsetzt. Ist sie bei dieser Aufgabe erlaubt? Wie gibst du an, dass du sie genutzt hast? Und gilt sie für Hinweise oder auch für Antworten? Halte dich an das, was deine Schule sagt.",
+     "say": "Frag also deine Lehrkraft drei Dinge: Ist KI hier erlaubt, wie nennst du sie als Quelle, Hinweise oder Antworten?",
      "title": "FRAG DEINE LEHRKRAFT",
      "items": [
-      "KI bei dieser Aufgabe erlaubt?",
-      "Wie gebe ich die Nutzung an?",
-      "Hinweise oder Antworten: was gilt?"
+      "Ist KI hier erlaubt?",
+      "Wie gebe ich sie an?",
+      "Hinweise oder Antworten?"
      ],
      "beats": [
       "erlaubt",
-      "Hinweise"
+      "als Quelle",
+      "Hinweise oder Antworten"
      ],
      "src": "https://www.unesco.org/en/articles/unesco-governments-must-quickly-regulate-generative-ai-schools"
     },
     {
+     "id": "s47",
      "v": "compare",
-     "say": "Das ganze Video in einem Bild. Auf der einen Seite fügst du die Aufgabe ein, kopierst die Antwort und sparst dir das Ringen. Auf der anderen versuchst du es zuerst, bittest um Hinweise, lässt dich abfragen und erklärst es zurück. Dasselbe Werkzeug, gegenteiliges Ergebnis.",
+     "say": "Einfügen und abschreiben, und du betrügst dich selbst. Versuchen, Hinweise holen, abfragen lassen, erklären, und du lernst.",
      "title": "ZWEI WEGE MIT KI",
      "left": {
-      "title": "Sich selbst austricksen",
+      "title": "Sich selbst betrügen",
       "items": [
-       "Ganze Aufgabe einfügen",
+       "Aufgabe einfügen",
        "Antwort kopieren",
-       "Das Ringen überspringen"
+       "Ringen überspringen"
       ]
      },
      "right": {
       "title": "Lernen",
       "items": [
        "Erst versuchen",
-       "Um Hinweise bitten",
+       "Hinweise holen",
        "Abfragen, erklären"
       ]
      },
-     "beats": [
-      "kopierst",
-      "versuchst"
-     ],
      "bad_left": true,
+     "beats": [
+      "betrügst dich selbst",
+      "Hinweise",
+      "du lernst"
+     ],
      "src": "https://www.learningscientists.org/blog/2016/6/23-1"
     }
    ]
   },
   {
-   "title": "Fazit",
+   "title": "Ab jetzt zeigt sich dein Üben in der Prüfung",
    "scenes": [
     {
-     "v": "points",
-     "say": "Zusammengefasst. Erst versuchen, dann fragen. Dich von der KI abfragen lassen. Zurückerklären und Lücken markieren lassen. Über Tage verteilen. Und im Lehrbuch prüfen, nach den Regeln deiner Schule.",
-     "title": "5 GEWOHNHEITEN",
-     "items": [
-      "Erst versuchen, dann fragen",
-      "Von der KI abfragen lassen",
-      "In eigenen Worten erklären",
-      "Über Tage verteilen",
-      "Im Lehrbuch prüfen"
-     ],
+     "id": "s48",
+     "v": "quote",
+     "say": "Nächste Folge: wie du einen Prompt für jede Aufgabe schreibst. Abonniere, damit du sie nicht verpasst.",
+     "tag": "NÄCHSTE FOLGE",
+     "text": "Wie schreibe ich einen Prompt?",
      "beats": [
-      "versuchen",
-      "abfragen",
-      "Lehrbuch"
+      "Nächste Folge",
+      "Prompt",
+      "Abonniere"
      ],
      "src": "https://www.learningscientists.org/blog/2016/6/23-1"
     },
     {
-     "v": "title",
-     "say": "Also Üben plus 48 Prozent und Prüfung minus 17? Nicht, wenn du zuerst selbst versuchst. Nutze die KI für Hinweise, Fragen und Lücken, und lass das Denken bei dir. Probier heute Abend eine Aufgabe aus.",
-     "lines": [
-      "ÜBEN STEIGT,",
-      "PRÜFUNG AUCH."
+     "id": "s49",
+     "v": "points",
+     "say": "Zum Schluss: erst versuchen, abfragen lassen, selbst erklären, Lernen verteilen und im Buch prüfen.",
+     "title": "5 GEWOHNHEITEN",
+     "items": [
+      "Erst versuchen, dann fragen",
+      "Abfragen lassen",
+      "Selbst erklären",
+      "Lernen verteilen",
+      "Im Buch prüfen"
      ],
-     "tag": "ERST VERSUCHEN, DANN FRAGEN",
+     "beats": [
+      "erst versuchen",
+      "selbst erklären",
+      "im Buch prüfen"
+     ],
+     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+    },
+    {
+     "id": "s50",
+     "v": "flow",
+     "say": "Probier es heute Abend: eine Aufgabe allein, Vermutung aufschreiben, dann die KI um einen Hinweis bitten.",
+     "title": "HEUTE ABEND",
+     "nodes": [
+      "Eine Aufgabe allein",
+      "Vermutung notieren",
+      "Einen Hinweis erbitten"
+     ],
+     "caption": "Zehn Minuten reichen",
+     "beats": [
+      "heute Abend",
+      "Vermutung aufschreiben",
+      "Hinweis"
+     ],
+     "src": "https://link.springer.com/article/10.1186/s41235-017-0087-y"
+    },
+    {
+     "id": "s51",
+     "v": "title",
+     "say": "Plus achtundvierzig Prozent beim Üben bedeutet wenig, wenn die Prüfung um siebzehn sinkt. Also erst versuchen und das Lernen bei dir behalten.",
+     "lines": [
+      "ERST VERSUCHEN,",
+      "DANN FRAGEN."
+     ],
+     "tag": "LERNEN BEHALTEN",
+     "beats": [
+      "achtundvierzig Prozent",
+      "Prüfung um siebzehn",
+      "erst versuchen"
+     ],
      "src": "https://www.pnas.org/doi/10.1073/pnas.2422633122"
     }
    ]
   }
  ],
- "format": "decision_tree",
+ "format": "myth_vs_fact",
  "value_types": [
   "analysis",
   "runnable_code",
@@ -601,32 +1039,32 @@
   "pitfalls",
   "comparison_table"
  ],
- "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als Annahme oder erfunden markierte Beispiele und Zahlen dienen nur zur Veranschaulichung.",
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Fakten anhand der verlinkten Quellen geprüft; als Annahme markierte Zahlen dienen nur zur Veranschaulichung.",
  "sources": [
   {
    "url": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
    "verified": "2026-12-06",
-   "claim": "Randomisierter Versuch mit fast 1.000 Lernenden: einfacher Chatbot +48 % Übung, −17 % Prüfung; Hinweis-Tutor +127 %, Prüfung ohne Unterschied; genannte Grenzen"
+   "claim": "Randomized trial, nearly 1,000 students: plain chatbot +48% practice, -17% exam; hint tutor +127%, exam not different; stated limits"
   },
   {
    "url": "https://link.springer.com/article/10.1186/s41235-017-0087-y",
    "verified": "2026-12-06",
-   "claim": "Verteiltes Lernen (Ebbinghaus, Cepeda), Abrufen (72 %), ein misslungener Versuch hilft trotzdem, Rückmeldung, Pauken fühlt sich leichter an"
+   "claim": "Spacing (Ebbinghaus, Cepeda), retrieval (72%), a failed try still helps, feedback, cramming feels easier"
   },
   {
    "url": "https://www.unesco.org/en/articles/unesco-governments-must-quickly-regulate-generative-ai-schools",
    "verified": "2026-12-06",
-   "claim": "UNESCO-Umfrage: unter 10 % von 450+ Schulen hatten institutionelle Richtlinien oder formale Leitlinien zu generativer KI"
+   "claim": "UNESCO survey: under 10% of 450+ schools had institutional policies or formal guidance on generative AI"
   },
   {
    "url": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
    "verified": "2026-12-06",
-   "claim": "Lernen über Tage verteilen (sechs Tage schlugen eine Sitzung von drei Stunden), sich selbst testen, laut erklären"
+   "claim": "Space study over days (six days beat one 3-hour session), self-test, explain aloud"
   },
   {
    "url": "https://www.learningscientists.org/blog/2016/6/23-1",
    "verified": "2026-12-06",
-   "claim": "Abruf ist Erinnern ohne Nachsehen; Aufschreiben, Skizzen, Begriffskarten; danach im Buch prüfen"
+   "claim": "Retrieval is recall without looking; write, sketch, concept maps; check against the book afterward"
   }
  ],
  "native_review": false
