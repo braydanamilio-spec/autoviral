@@ -1,6 +1,6 @@
 {
  "outro": {
-  "takeaway": "Ein Modell sagt Wörter voraus, es schlägt nichts nach.",
+  "takeaway": "300 Vermutungen, 0 Nachschlagen: flüssig ist nicht wahr.",
   "action": "Prüfe einen Fakt in jeder Antwort.",
   "next": "RAG: KI liest echte Dokumente"
  },
@@ -10,8 +10,8 @@
  "ep": "LANG 11",
  "title": "Was ist ein LLM? Es sagt das nächste Wort voraus, schlägt nichts nach, und warum flüssig nicht wahr heißt",
  "thumb": {
-  "line1": "KI SCHLÄGT",
-  "line2": "NICHT NACH?",
+  "line1": "300 VERMUTUNGEN,",
+  "line2": "0 NACHSCHLAGEN?",
   "badge": "?",
   "tag": "LARGE LANGUAGE MODEL"
  },
@@ -21,23 +21,36 @@
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Schlägt die KI etwas nach, oder rät sie? Sie rät, immer nur 1 Stück. Am Ende weißt du, was ein Sprachmodell wirklich tut.",
+     "say": "Schlägt ein Chatbot Antworten nach oder macht er dreihundert Vermutungen? Bei einer angenommenen Antwort rät er, und schlägt nie nach.",
      "lines": [
-      "NACHSCHLAGEN ODER",
-      "STÜCK FÜR STÜCK RATEN?"
+      "300 VERMUTUNGEN,",
+      "0 NACHSCHLAGEN?"
      ],
-     "tag": "LLM · WAS STECKT DAHINTER",
+     "tag": "LLM · ANGENOMMENE ANTWORT, 300 TOKEN",
+     "hook": {
+      "from": 300,
+      "from_label": "VERMUTUNGEN PRO ANTWORT",
+      "to": 0,
+      "to_label": "NACHSCHLAGEN"
+     },
+     "beats": [
+      "Antworten nach",
+      "dreihundert Vermutungen",
+      "schlägt nie nach"
+     ],
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "Das ist ein Bild zum Verstehen. Eine Suchmaschine findet eine Seite, die es schon gibt. Ein Sprachmodell schreibt eine neue Antwort, Stück für Stück.",
-     "title": "ZWEI VERSCHIEDENE AUFGABEN",
+     "say": "Eine Suchmaschine findet eine Seite, die schon existiert. Ein Sprachmodell schreibt stattdessen eine ganz neue Antwort.",
+     "title": "ZWEI AUFGABEN",
      "left": {
       "title": "Suchmaschine",
       "items": [
-       "Findet eine fertige Seite",
+       "Findet vorhandene Seite",
        "Zeigt Gespeichertes"
       ]
      },
@@ -45,58 +58,80 @@
       "title": "Sprachmodell",
       "items": [
        "Schreibt neuen Text",
-       "Immer ein Stück weiter"
+       "Stück für Stück"
       ]
      },
      "bad_left": false,
      "beats": [
-      "Seite",
-      "schreibt"
+      "Suchmaschine",
+      "schon existiert",
+      "neue Antwort"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "id": "s03",
+     "v": "points",
+     "say": "Heute drei Fragen. Schlägt es etwas nach? Woher kommen seine Muster? Und warum ist flüssig nicht wahr?",
+     "title": "3 FRAGEN",
+     "items": [
+      "Schlägt es nach?",
+      "Woher die Muster?",
+      "Flüssig ist nicht wahr?"
+     ],
+     "beats": [
+      "nach",
+      "Muster",
+      "flüssig"
      ],
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
     }
    ]
   },
   {
-   "title": "Das nächste Stück raten",
+   "title": "Schlägt es nach?",
    "scenes": [
     {
+     "id": "s04",
      "v": "points",
-     "say": "Zuerst drei verbreitete Irrtümer. Erstens: Es durchsucht für jede Frage das Netz. Zweitens: Es hat jede Seite als Kopie. Drittens: Wer sicher klingt, hat recht. Alle drei stimmen nicht.",
+     "say": "Zuerst drei verbreitete Irrtümer: Es durchsucht das Web, es speichert Kopien aller Seiten, und sicherer Ton heißt richtig.",
      "title": "3 IRRTÜMER",
      "items": [
-      "Es sucht im Netz",
-      "Es speichert Seiten-Kopien",
-      "Sicherer Ton = richtig"
+      "Es durchsucht das Web",
+      "Es speichert Kopien",
+      "Sicherer Ton ist richtig"
      ],
      "beats": [
-      "Netz",
-      "Kopie",
-      "sicher"
+      "Web",
+      "Kopien",
+      "sicherer Ton"
      ],
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
     },
     {
+     "id": "s05",
      "v": "stat",
-     "say": "Der Kurs von Google zum maschinellen Lernen beschreibt es im Kern als Autovervollständigung. Das klingt simpel, und genau das ist der Kern. Alles Weitere baut darauf auf.",
-     "value": "AUTOVERVOLLSTÄNDIGUNG",
+     "say": "Googles Kurs zu maschinellem Lernen nennt ein Sprachmodell im Kern einen Autovervollständigungs-Mechanismus. Das ist wirklich die Kernidee.",
+     "value": "AUTOVERVOLLSTÄNDIGEN",
      "label": "so beschreibt Googles Kurs ein LLM",
      "beats": [
-      "Autovervollständigung",
-      "Kern"
+      "Google",
+      "Autovervollständigungs",
+      "Kernidee"
      ],
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
     },
     {
+     "id": "s06",
      "v": "flow",
-     "say": "So läuft die Schleife. Das Modell liest den bisherigen Text, bewertet jedes mögliche nächste Stück, wählt eines, hängt es an und beginnt von vorn. Ihre ganze Antwort entsteht so, ohne zweiten Durchgang.",
-     "title": "DIE SCHLEIFE, STÜCK FÜR STÜCK",
+     "say": "So läuft die Schleife: Es liest den bisherigen Text, bewertet jedes mögliche nächste Stück, wählt eines und wiederholt.",
+     "title": "DIE SCHLEIFE",
      "nodes": [
-      "Bisherigen Text lesen",
-      "Nächste Stücke bewerten",
-      "Eines wählen, weiter"
+      "Text lesen",
+      "Stücke bewerten",
+      "Eins wählen"
      ],
-     "caption": "Bis die Antwort fertig ist",
+     "caption": "Weiter, bis die Antwort fertig ist",
      "beats": [
       "liest",
       "bewertet",
@@ -105,59 +140,63 @@
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
     },
     {
+     "id": "s07",
      "v": "terminal",
-     "say": "Ein ausgedachtes Beispiel. Nach den Worten »Die Katze sitzt auf dem« vergibt das Modell Punkte: Sofa, Teppich oder Dach. Die Zahlen sind nur zur Veranschaulichung erfunden.",
-     "title": "ZUR VERANSCHAULICHUNG",
+     "say": "Ein erfundenes Beispiel: Nach die Katze saß auf der bewertet es Optionen wie Matte, Sofa oder Dach.",
+     "title": "EIN BEISPIEL",
      "nodes": [
-      "Punkte vergeben",
-      "Eines wählen",
-      "Text ergänzen"
+      "Punkte geben",
+      "Eins wählen",
+      "Anhängen"
      ],
-     "caption": "Punkte frei erfunden",
+     "caption": "Punkte sind erfunden",
      "beats": [
+      "Matte",
       "Sofa",
-      "Teppich",
       "Dach"
      ],
      "term": {
-      "title": "erfundene Punkte",
+      "title": "Beispielpunkte",
       "cwd": "~",
       "lines": [
        {
-        "cmd": "Die Katze sitzt auf dem ..."
+        "cmd": "die Katze saß auf der ..."
        },
        {
-        "out": "Sofa    : 60 Punkte"
+        "out": "Matte : 60 Punkte"
        },
        {
-        "out": "Teppich : 25 Punkte"
+        "out": "Sofa  : 25 Punkte"
        },
        {
-        "out": "Dach    : 15 Punkte"
+        "out": "Dach  : 15 Punkte"
        }
       ]
      },
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
     },
     {
+     "id": "s08",
      "v": "flow",
+     "say": "Eine Rechnung mit einer Annahme. Eine Antwort mit dreihundert Token heißt dreihundert einzelne Wahlen, jede bewertet alle Stücke.",
      "title": "ANGENOMMENE RECHNUNG",
      "nodes": [
-      "300 Tokens angenommen",
-      "300 Einzelschritte",
-      "Jeder bewertet alles"
+      "300 Token angenommen",
+      "300 Einzelwahlen",
+      "Je alle bewertet"
      ],
-     "say": "Eine Rechnung mit offener Annahme. Eine Antwort habe 300 Tokens. Das sind 300 einzelne Auswahlschritte, und jeder bewertet die ganze Liste bekannter Stücke. Nirgends schlägt das Modell in einem Buch nach.",
-     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+     "caption": "Die 300 ist angenommen",
      "beats": [
-      "300",
-      "Auswahl"
+      "dreihundert Token",
+      "einzelne Wahlen",
+      "alle Stücke"
      ],
-     "caption": "Die 300 sind angenommen"
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
     },
     {
+     "id": "s09",
      "v": "points",
-     "say": "Jedes Stück heißt Token. Laut demselben Kurs kann ein Token ein Wort sein, ein Wortteil oder sogar ein einzelnes Zeichen. Das Video über Tokens geht tiefer.",
+     "say": "Jedes Stück heißt Token. Laut Googles Kurs kann ein Token ein Wort, ein Wortteil oder ein einzelnes Zeichen sein.",
      "title": "WAS IST EIN TOKEN",
      "items": [
       "Ein ganzes Wort",
@@ -172,12 +211,14 @@
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
     },
     {
+     "id": "s10",
      "v": "stat",
-     "say": "Weil es Text nur fortsetzt, ist eine lange Antwort eine lange Kette kleiner Entscheidungen, ein Stück nach dem anderen. Einen Schritt, in dem es ein Buch aufschlägt, gibt es nicht.",
-     "value": "1 STÜCK NACH DEM ANDEREN",
-     "label": "eine Antwort ist eine Kette von Entscheidungen",
+     "say": "Eine lange Antwort ist also eine Kette kleiner Wahlen, Stück für Stück. Kein Schritt schlägt ein Buch auf.",
+     "value": "1 STÜCK PRO SCHRITT",
+     "label": "Antwort = Kette von Wahlen",
      "beats": [
       "Kette",
+      "Stück für Stück",
       "Buch"
      ],
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
@@ -185,103 +226,181 @@
    ]
   },
   {
-   "title": "Woher die Muster kommen",
+   "title": "Woher kommen die Muster?",
    "scenes": [
     {
+     "id": "s11",
      "v": "flow",
-     "say": "Warum rät es so gut? Es wurde mit einer riesigen Textmenge vortrainiert. Es rät das nächste Stück, vergleicht mit dem echten und justiert seine Zahlen im Inneren. Nach vielen Runden werden die Treffer deutlich besser.",
+     "say": "Warum rät es gut? Es wurde mit riesigen Textmengen vortrainiert: raten, vergleichen, dann anpassen.",
      "title": "VORTRAINING",
      "nodes": [
-      "Text kommt hinein",
-      "Nächstes Stück raten",
-      "Nachjustieren, weniger falsch"
+      "Text rein",
+      "Nächstes raten",
+      "Weniger falsch werden"
      ],
      "caption": "Im riesigen Maßstab wiederholt",
      "beats": [
       "Text",
-      "rät",
-      "justiert"
+      "raten",
+      "anpassen"
      ],
      "src": "https://arxiv.org/abs/2005.14165"
     },
     {
+     "id": "s12",
+     "v": "quote",
+     "say": "Das GPT-3-Paper beschreibt genau das: ein Modell, vortrainiert auf viel Text, danach mit Aufgaben in einfachen Worten.",
+     "tag": "GPT-3-PAPER",
+     "text": "Auf Text vortrainiert, Aufgaben in einfachen Worten.",
+     "beats": [
+      "GPT-3",
+      "vortrainiert",
+      "einfachen Worten"
+     ],
+     "src": "https://arxiv.org/abs/2005.14165"
+    },
+    {
+     "id": "s13",
      "v": "stat",
-     "say": "Diese Zahlen heißen Parameter. Laut Googles Kurs können Transformer-Modelle Hunderte Milliarden, ja Billionen Parameter haben.",
+     "say": "Die Zahlen, die es anpasst, heißen Parameter. Googles Kurs nennt bei großen Modellen Hunderte Milliarden, sogar Billionen.",
      "value": "HUNDERTE MILLIARDEN",
-     "label": "Parameter eines großen Modells, bis zu Billionen",
+     "label": "Parameter eines großen Modells, bis Billionen",
      "beats": [
       "Parameter",
+      "Hunderte Milliarden",
       "Billionen"
      ],
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
     },
     {
+     "id": "s14",
      "v": "compare",
-     "say": "Gelernte Muster sind keine Bibliothek. Die Forschung von Anthropic zeigt: Solche Modelle entwickeln ihre Strategien selbst aus Daten, statt Zeile für Zeile programmiert zu werden.",
+     "say": "Gelernte Zahlen sind keine Bibliothek. Eine Datenbank speichert exakte Einträge, ein Modell speichert Muster und baut jede Antwort neu.",
      "title": "DATENBANK ODER MODELL",
      "left": {
-      "title": "Eine Datenbank",
+      "title": "Datenbank",
       "items": [
        "Speichert exakte Einträge",
-       "Findet genau eine Zeile"
+       "Holt genau eine Zeile"
       ]
      },
      "right": {
-      "title": "Ein Sprachmodell",
+      "title": "Sprachmodell",
       "items": [
-       "Speichert gelernte Zahlen",
-       "Baut jede Antwort neu"
+       "Speichert Muster",
+       "Baut jede Antwort"
       ]
      },
      "bad_left": false,
      "beats": [
       "Bibliothek",
-      "programmiert"
+      "exakte Einträge",
+      "baut"
      ],
      "src": "https://www.anthropic.com/research/tracing-thoughts-language-model"
     },
     {
+     "id": "s15",
+     "v": "quote",
+     "say": "Anthropics Forschung sagt es klar: Diese Modelle lernen ihre Strategien aus Daten, statt Zeile für Zeile programmiert zu werden.",
+     "tag": "ANTHROPIC-FORSCHUNG",
+     "text": "Sie lernen ihre Strategien aus Daten.",
+     "beats": [
+      "Anthropic",
+      "Strategien",
+      "Zeile für Zeile"
+     ],
+     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model"
+    },
+    {
+     "id": "s16",
      "v": "flow",
-     "say": "Anthropics eigenes Beispiel: Wie heißt die Hauptstadt des Bundesstaats, in dem Dallas liegt? Das Modell aktiviert erst »Dallas liegt in Texas«, dann »Hauptstadt von Texas ist Austin«. Es kombiniert Wissen, statt nur aufzusagen.",
+     "say": "Ihr Beispiel: Frage nach der Hauptstadt des Bundesstaats von Dallas. Das Modell verbindet Dallas mit Texas, dann Texas mit Austin.",
      "title": "ZWEI FAKTEN KOMBINIEREN",
      "nodes": [
       "Dallas liegt in Texas",
-      "Hauptstadt von Texas: Austin",
+      "Hauptstadt: Austin",
       "Antwort: Austin"
      ],
-     "caption": "Texas gegen Kalifornien getauscht, wird es Sacramento",
+     "caption": "Zwei Fakten kombiniert",
      "beats": [
       "Dallas",
-      "Austin",
-      "Texas"
+      "Texas",
+      "Austin"
      ],
      "src": "https://www.anthropic.com/research/tracing-thoughts-language-model"
     },
     {
+     "id": "s17",
      "v": "compare",
-     "say": "Dieselbe Forschung fand: Beim Reimen wählt das Modell zuerst das Reimwort, im Beispiel ein Kaninchen, und schreibt dann darauf zu. Nur der gedruckte Text erscheint Stück für Stück.",
+     "say": "Es kombiniert Fakten, statt einen aufzusagen. Tausch Texas gegen Kalifornien, und die Antwort wird Sacramento.",
+     "title": "EINEN FAKT TAUSCHEN",
+     "left": {
+      "title": "Texas",
+      "items": [
+       "Dallas liegt in Texas",
+       "Antwort: Austin"
+      ]
+     },
+     "right": {
+      "title": "Kalifornien",
+      "items": [
+       "Neuer Staat eingesetzt",
+       "Antwort: Sacramento"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "kombiniert",
+      "Kalifornien",
+      "Sacramento"
+     ],
+     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model"
+    },
+    {
+     "id": "s18",
+     "v": "flow",
+     "say": "Dieselbe Forschung fand: Beim Reimen wählt das Modell zuerst das Endwort, zum Beispiel Rabbit.",
+     "title": "EINEN REIM PLANEN",
+     "nodes": [
+      "Reim wählen",
+      "Zeile planen",
+      "Darauf zuschreiben"
+     ],
+     "caption": "Von Forschern im Modell gesehen",
+     "beats": [
+      "Reimen",
+      "Endwort",
+      "Rabbit"
+     ],
+     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model"
+    },
+    {
+     "id": "s19",
+     "v": "compare",
+     "say": "Dann schreibt es auf dieses Wort zu. Nur der gedruckte Text kommt stückweise; der Plan entsteht früher.",
      "title": "AUSSEN UND INNEN",
      "left": {
       "title": "Was du siehst",
       "items": [
-       "Text erscheint nach und nach",
+       "Text erscheint stückweise",
        "Ein Stück nach dem anderen"
       ]
      },
      "right": {
       "title": "Was die Forschung fand",
       "items": [
-       "Reimwort zuerst gewählt",
+       "Reim zuerst gewählt",
        "Dann darauf zugeschrieben"
       ]
      },
      "bad_left": false,
      "beats": [
-      "Reimwort",
-      "Stück"
+      "zu",
+      "stückweise",
+      "Plan"
      ],
-     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model",
-     "layer": "expert"
+     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model"
     }
    ]
   },
@@ -289,52 +408,71 @@
    "title": "Tiefer: Aufmerksamkeit",
    "scenes": [
     {
+     "id": "s20",
      "v": "flow",
-     "say": "Im Inneren nutzt ein Transformer Selbstaufmerksamkeit. Für jedes Eingabe-Token fragt er: Wie stark beeinflusst jedes andere Token die Bedeutung dieses einen?",
+     "say": "Innen nutzt ein Transformer Selbstaufmerksamkeit. Für jedes Token fragt er, wie stark jedes andere Token seine Bedeutung prägt.",
      "title": "SELBSTAUFMERKSAMKEIT",
      "nodes": [
       "Jedes Token",
-      "Schaut auf die anderen",
-      "Gewichtet die Bezüge"
+      "Sieht die anderen",
+      "Gewichtet Bezüge"
      ],
-     "caption": "Elf Wörter im Satz: jedes schaut auf die anderen zehn",
+     "caption": "Jedes Token mit jedem verglichen",
      "beats": [
-      "Token",
-      "andere"
+      "Selbstaufmerksamkeit",
+      "jedes Token",
+      "bedeutung"
      ],
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
      "layer": "expert"
     },
     {
+     "id": "s21",
+     "v": "stat",
+     "say": "Nimm einen Satz mit elf Wörtern. Jedes Wort betrachtet die anderen zehn, bevor das Modell seine Bedeutung festlegt.",
+     "value": "10",
+     "label": "andere Wörter pro Wort in einem 11-Wort-Satz",
+     "beats": [
+      "elf Wörtern",
+      "anderen zehn",
+      "Bedeutung"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+     "layer": "expert"
+    },
+    {
+     "id": "s22",
      "v": "points",
-     "say": "Jede Schicht hat mehrere Köpfe, und gestapelte Schichten bauen abstraktere Bedeutung auf. Beim Schreiben schaut das Modell nur in eine Richtung: auf die Stücke, die schon da sind.",
+     "say": "Jede Schicht hat mehrere Köpfe, und gestapelte Schichten bauen abstraktes Verständnis auf. Erzeugen schaut nur zurück.",
      "title": "SCHICHTEN UND KÖPFE",
      "items": [
-      "Mehrere Köpfe je Schicht",
-      "Viele Schichten gestapelt",
-      "Schreiben schaut nach hinten"
+      "Mehrere Köpfe pro Schicht",
+      "Viele gestapelte Schichten",
+      "Erzeugen schaut nur zurück"
      ],
      "beats": [
       "Köpfe",
       "Schichten",
-      "Richtung"
+      "zurück"
      ],
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
      "layer": "expert"
     },
     {
+     "id": "s23",
      "v": "terminal",
-     "say": "Eine Rechnung mit offenen Annahmen. Bei 1000 Tokens gibt es 1 Million Paare zu vergleichen. Bei 2000 Tokens sind es 4 Millionen. Doppelte Länge, vierfache Arbeit.",
+     "say": "Eine Rechnung mit angenommenen Längen. Tausend Token ergeben eine Million Paare. Zweitausend Token ergeben vier Millionen.",
      "title": "ANGENOMMENE RECHNUNG",
      "nodes": [
-      "1000 Tokens",
-      "2000 Tokens",
+      "1000 Token",
+      "2000 Token",
       "Vierfache Arbeit"
      ],
-     "caption": "Token-Zahlen sind angenommen",
+     "caption": "Token-Zahlen angenommen",
      "beats": [
-      "1000",
-      "2000"
+      "Tausend",
+      "eine Million",
+      "vier Millionen"
      ],
      "term": {
       "title": "Annahme",
@@ -358,37 +496,42 @@
      "layer": "expert"
     },
     {
+     "id": "s24",
      "v": "stat",
-     "say": "Der Aufwand wächst mit dem Quadrat der Kontextlänge. Wird der Text doppelt so lang, wächst die Aufmerksamkeitsarbeit etwa auf das Vierfache. Mehr dazu im Video über Kontextfenster.",
+     "say": "Doppelte Länge, vierfache Arbeit. Der Aufwand der Aufmerksamkeit wächst mit dem Quadrat der Kontextlänge.",
      "value": "N²",
      "label": "Aufwand wächst mit dem Quadrat der Token-Zahl",
      "beats": [
-      "Quadrat",
-      "Vierfache"
+      "Doppelte",
+      "vierfache",
+      "Quadrat"
      ],
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
      "layer": "expert"
     },
     {
+     "id": "s25",
      "v": "quote",
-     "tag": "das Transformer-Paper: nur",
-     "text": "2017 · das Transformer-Paper: nur Aufmerksamkeit",
-     "say": "Die Idee stammt aus einem Paper von 2017 mit dem Titel »Attention Is All You Need«. Es verzichtete ganz auf Rekurrenz und setzte allein auf Aufmerksamkeit.",
-     "src": "https://arxiv.org/abs/1706.03762",
+     "say": "Die Idee stammt aus einem Paper von zweitausendsiebzehn, Attention Is All You Need. Es verzichtete auf Rekurrenz und nutzte nur Aufmerksamkeit.",
+     "tag": "DAS TRANSFORMER-PAPER",
+     "text": "2017 · nur Aufmerksamkeit, keine Rekurrenz",
      "beats": [
-      "2017",
-      "Aufmerksamkeit"
+      "zweitausendsiebzehn",
+      "Rekurrenz",
+      "nur Aufmerksamkeit"
      ],
+     "src": "https://arxiv.org/abs/1706.03762",
      "layer": "expert"
     }
    ]
   },
   {
-   "title": "Warum flüssig nicht wahr ist",
+   "title": "Warum flüssig nicht immer wahr ist",
    "scenes": [
     {
+     "id": "s26",
      "v": "compare",
-     "say": "Jetzt der Haken. Das Modell ist darauf trainiert, wahrscheinlichen Text zu liefern, nicht geprüfte Fakten. Beides deckt sich oft, deshalb wirkt es so verlässlich. Aber nicht immer, und das Modell kann dir nicht sagen, wann nicht.",
+     "say": "Hier der Haken. Das Modell ist darauf trainiert, wahrscheinlichen Text zu erzeugen, nicht geprüfte Fakten.",
      "title": "WAHRSCHEINLICH ODER WAHR",
      "left": {
       "title": "Wahrscheinlich",
@@ -401,93 +544,133 @@
       "title": "Wahr",
       "items": [
        "Passt zur Welt",
-       "Muss geprüft werden"
+       "Braucht Prüfung"
       ]
      },
      "bad_left": false,
      "beats": [
-      "wahrscheinlichen",
-      "Fakten"
+      "Haken",
+      "wahrscheinlichen Text",
+      "geprüfte Fakten"
      ],
      "src": "https://arxiv.org/abs/2509.04664"
     },
     {
+     "id": "s27",
+     "v": "stat",
+     "say": "Beides stimmt oft überein, darum wirkt es zuverlässig. Aber nicht immer, und es kann dir nicht sagen, wann.",
+     "value": "WAHRSCHEINLICH ≠ WAHR",
+     "label": "oft gleich, nicht immer",
+     "beats": [
+      "oft überein",
+      "zuverlässig",
+      "nicht immer"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "id": "s28",
      "v": "quote",
-     "say": "Ein Paper von OpenAI erklärt es: Halluzinationen beginnen als Klassifikationsfehler. Lassen sich falsche Aussagen nicht von Fakten unterscheiden, entstehen Fehler ganz natürlich.",
-     "tag": "URSPRUNG DER HALLUZINATION",
-     "text": "Falsch und richtig schwer zu trennen: Fehler entstehen.",
+     "say": "Ein Paper von OpenAI erklärt es: Halluzinationen beginnen als Klassifikationsfehler, wenn falsche Aussagen wie Fakten aussehen.",
+     "tag": "WURZEL DER HALLUZINATION",
+     "text": "Falsch und richtig schwer zu trennen, also Fehler.",
      "beats": [
       "OpenAI",
-      "Fehler"
+      "Klassifikationsfehler",
+      "wie Fakten"
      ],
      "src": "https://arxiv.org/abs/2509.04664"
     },
     {
+     "id": "s29",
      "v": "points",
-     "say": "Die Bewertung verschlimmert es. Die meisten Tests belohnen Raten, wenn man unsicher ist. So werden Modelle zu guten Prüflingen getrimmt.",
+     "say": "Die Bewertung verschlimmert es. Raten bringt vielleicht Punkte, leer lassen nichts, also lernen Modelle zu raten.",
      "title": "WARUM ES RÄT",
      "items": [
-      "Ein Tipp kann punkten",
-      "Eine Lücke bringt nichts",
-      "Also lernt es zu raten"
+      "Raten bringt Punkte",
+      "Leer bringt nichts",
+      "Also lernt es raten"
      ],
      "beats": [
       "Raten",
+      "leer",
+      "lernen Modelle zu raten"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "id": "s30",
+     "v": "flow",
+     "say": "Die meisten Tests belohnen Raten bei Unsicherheit, also werden Modelle zu guten Prüflingen optimiert.",
+     "title": "DIE PRÜFLINGS-FALLE",
+     "nodes": [
+      "Tests belohnen Raten",
+      "Modell will Punkte",
+      "Rät bei Unsicherheit"
+     ],
+     "caption": "Erklärung desselben Papers",
+     "beats": [
+      "Tests",
+      "Unsicherheit",
       "Prüflingen"
      ],
      "src": "https://arxiv.org/abs/2509.04664"
     },
     {
+     "id": "s31",
      "v": "terminal",
-     "say": "Zur Veranschaulichung: Frag nach einem Buch, das es nicht gibt. Ein flüssiges Modell schreibt vielleicht trotzdem eine selbstsichere Zusammenfassung. Den Buchtitel haben wir uns ausgedacht.",
-     "title": "ZUR VERANSCHAULICHUNG",
+     "say": "Ein Beispiel: Frag nach einem Buch, das es nicht gibt. Ein flüssiges Modell schreibt vielleicht trotzdem eine selbstsichere Zusammenfassung.",
+     "title": "EIN BEISPIEL",
      "nodes": [
-      "Nach erfundenem Buch fragen",
+      "Nach Fake-Buch fragen",
       "Klingt sehr sicher",
       "Ist aber nicht echt"
      ],
-     "caption": "Der Titel ist von uns erfunden",
+     "caption": "Titel von uns erfunden",
      "beats": [
-      "Zusammenfassung",
-      "selbstsichere"
+      "Buch",
+      "flüssiges",
+      "selbstsichere Zusammenfassung"
      ],
      "term": {
       "title": "Beispiel",
       "cwd": "~",
       "lines": [
        {
-        "cmd": "Fasse »Der Glasgarten auf dem Mars« zusammen"
+        "cmd": "Fasse 'Der Glasgarten des Mars' zusammen"
        },
        {
-        "out": "← Eine flüssige, sichere Zusammenfassung ..."
+        "out": "← Eine flüssige, sichere Zusammenfassung..."
        },
        {
-        "out": "✗ Dieses Buch gibt es nicht"
+        "out": "✗ Dieses Buch existiert nicht"
        }
       ]
      },
      "src": "https://arxiv.org/abs/2509.04664"
     },
     {
+     "id": "s32",
      "v": "compare",
-     "say": "Es gibt also keine versteckte Prüfung jedes Satzes. Die Antwort wird gebaut, nicht abgerufen, außer die App liefert Dokumente oder Suche dazu. Das Video über RAG zeigt das.",
-     "title": "GEBAUT ODER ABGERUFEN",
+     "say": "Keine versteckte Suche prüft jeden Satz. Die Antwort wird gebaut, außer die App fügt Dokumente oder Suche hinzu.",
+     "title": "GEBAUT ODER GEHOLT",
      "left": {
       "title": "Modell allein",
       "items": [
        "Aus Mustern gebaut",
-       "Kann falsch und flüssig sein"
+       "Falsch, aber flüssig"
       ]
      },
      "right": {
       "title": "Modell plus Dokumente",
       "items": [
-       "Bekommt den echten Text",
-       "Kann daraus zitieren"
+       "Echter Text vorhanden",
+       "Kann zitieren"
       ]
      },
      "bad_left": true,
      "beats": [
+      "versteckte Suche",
       "gebaut",
       "Dokumente"
      ],
@@ -499,65 +682,97 @@
    "title": "Stärken und Schwächen",
    "scenes": [
     {
+     "id": "s33",
      "v": "points",
-     "say": "Gut ist es bei Aufgaben, wo ein plausibler Entwurf hilft und du ihn prüfen kannst: umformulieren, Texte zusammenfassen, die du mitgibst, übersetzen, entwerfen, erklären und Ideen sammeln.",
+     "say": "Gut ist es, wo ein plausibler Entwurf hilft und du ihn prüfen kannst: umschreiben, übersetzen, erklären und Ideen sammeln.",
      "title": "GUT BEI",
      "items": [
-      "Umformulieren, zusammenfassen",
+      "Umschreiben, kürzen",
       "Übersetzen, entwerfen",
       "Erklären, Ideen sammeln"
      ],
      "beats": [
-      "zusammenfassen",
+      "umschreiben",
       "übersetzen",
-      "erklären"
+      "Ideen sammeln"
      ],
      "src": "https://arxiv.org/abs/2005.14165"
     },
     {
+     "id": "s34",
      "v": "flow",
-     "say": "Programmieren passt aus einem klaren Grund. Du kannst den Code ausführen und sehen, ob er läuft. Prüfen ist billig, ein schneller Entwurf, der danebenliegt, kostet kaum etwas.",
+     "say": "Code passt aus gutem Grund: Du kannst ihn ausführen, und Tests zeigen, ob er funktioniert.",
      "title": "WARUM CODE PASST",
      "nodes": [
-      "Ausführen zum Prüfen",
+      "Ausführen prüft",
       "Tests urteilen",
-      "Falscher Entwurf ist billig"
+      "Falscher Entwurf billig"
      ],
-     "caption": "Schnelle Checks halten das Risiko klein",
+     "caption": "Schnelle Checks senken das Risiko",
      "beats": [
-      "Ausführen",
-      "billig"
+      "Code",
+      "ausführen",
+      "Tests"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s35",
+     "v": "stat",
+     "say": "Prüfen ist billig, also kostet ein schneller Entwurf, der falsch ist, dich sehr wenig Zeit.",
+     "value": "BILLIG ZU PRÜFEN",
+     "label": "falscher Entwurf kostet wenig",
+     "beats": [
+      "billig",
+      "schneller Entwurf",
+      "sehr wenig"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s36",
      "v": "points",
-     "say": "Schwach ist es dort, wo es auf Genauigkeit ankommt: seltene Namen und Daten, exaktes Rechnen und alles, was es nie gelernt hat. Die Claude-Dokumentation rät, solche Dinge sorgfältig zu prüfen.",
+     "say": "Schwach ist es, wo es auf Präzision ankommt: seltene Namen und Daten, exakte Rechnungen und alles, was es nie gelernt hat.",
      "title": "SCHWACH BEI",
      "items": [
       "Seltene Namen, Daten",
-      "Exaktes Rechnen",
+      "Exakte Rechnungen",
       "Nie Gelerntes"
      ],
      "beats": [
-      "seltene",
-      "exaktes"
+      "seltene Namen",
+      "exakte Rechnungen",
+      "nie gelernt"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s37",
+     "v": "quote",
+     "say": "Die Claude-Dokumentation rät, solche Details sorgfältig zu prüfen, bevor du dich darauf verlässt.",
+     "tag": "CLAUDE-DOKUMENTATION",
+     "text": "Wichtige Details sorgfältig prüfen.",
+     "beats": [
+      "Claude-Dokumentation",
+      "prüfen",
+      "verlässt"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s38",
      "v": "compare",
-     "say": "Sogar seine eigene Erklärung kann täuschen. Bei der Wurzel aus 0,64 passten die Schritte. Beim Kosinus einer großen Zahl behauptete es eine Rechnung, doch die Forschenden fanden keinen Beleg dafür.",
-     "title": "DARF MAN DER ERKLÄRUNG TRAUEN",
+     "say": "Sogar seine eigene Erklärung kann täuschen. Bei einer Quadratwurzel passten die Schritte; beim Kosinus behauptete es Mathe, die es nie tat.",
+     "title": "DER ERKLÄRUNG TRAUEN?",
      "left": {
       "title": "Wurzel aus 0,64",
       "items": [
        "Schritte passten",
-       "Erklärung stimmig"
+       "Erklärung treu"
       ]
      },
      "right": {
-      "title": "Kosinus einer großen Zahl",
+      "title": "Kosinus großer Zahl",
       "items": [
        "Rechnung behauptet",
        "Kein Beleg gefunden"
@@ -565,51 +780,53 @@
      },
      "bad_left": false,
      "beats": [
-      "0,64",
+      "Erklärung",
+      "Quadratwurzel",
       "Kosinus"
      ],
      "src": "https://www.anthropic.com/research/tracing-thoughts-language-model",
      "layer": "expert"
     },
     {
-     "v": "points",
-     "title": "GRÖSSE ODER ABSTIMMUNG",
-     "items": [
-      "175 Milliarden Parameter",
-      "Weniger bevorzugt",
-      "1,3 Milliarden Parameter",
-      "Stärker bevorzugt"
-     ],
-     "say": "Training verändert das Verhalten, nicht nur die Größe. In einer Studie zogen Bewertende ein mit menschlichem Feedback abgestimmtes Modell mit 1,3 Milliarden Parametern einem rohen mit 175 Milliarden vor.",
-     "src": "https://arxiv.org/abs/2203.02155",
+     "id": "s39",
+     "v": "stat",
+     "say": "Training verändert Verhalten, nicht nur Größe. Prüfer bevorzugten ein getuntes Modell mit eins Komma drei Milliarden gegenüber rohem GPT-3.",
+     "value": "1,3 Mrd. > 175 Mrd.",
+     "label": "getuntes 1,3-Mrd.-Modell bevorzugt gegenüber rohem GPT-3 mit 175 Mrd.",
      "beats": [
-      "1,3",
-      "175"
+      "Training",
+      "eins Komma drei Milliarden",
+      "rohem GPT-3"
      ],
+     "src": "https://arxiv.org/abs/2203.02155",
      "layer": "expert"
     },
     {
+     "id": "s40",
+     "v": "quote",
+     "say": "Doch die Autoren geben zu: Das getunte Modell macht noch einfache Fehler. Tuning machte es hilfreich, keine Quelle der Wahrheit.",
+     "tag": "IMMER NOCH FALSCH",
+     "text": "Getunte Modelle machen noch einfache Fehler.",
+     "beats": [
+      "Autoren",
+      "einfache Fehler",
+      "Quelle der Wahrheit"
+     ],
+     "src": "https://arxiv.org/abs/2203.02155",
+     "layer": "expert"
+    },
+    {
+     "id": "s41",
      "v": "stat",
-     "say": "Und noch eine Grenze: Es sieht nur, was gerade in seinem Kontext steht. Was du ihm gibst, kann es lesen. Mehr dazu im Video über Kontextfenster.",
+     "say": "Noch eine Grenze: Es sieht nur, was gerade in seinem Kontext steht, also den Text, den du ihm gibst.",
      "value": "KONTEXT",
      "label": "was es gerade sehen kann",
      "beats": [
+      "Grenze",
       "Kontext",
-      "gibst"
+      "Text, den du"
      ],
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
-    },
-    {
-     "v": "quote",
-     "tag": "abgestimmte Modelle machen einfache",
-     "text": "NOCH IMMER FALSCH · abgestimmte Modelle machen einfache Fehler",
-     "say": "Die Autoren räumen ehrlich ein: Auch das abgestimmte Modell macht noch einfache Fehler. Die Abstimmung machte es hilfreicher, aber nicht zu einer Quelle der Wahrheit.",
-     "src": "https://arxiv.org/abs/2203.02155",
-     "beats": [
-      "einfache Fehler",
-      "Wahrheit"
-     ],
-     "layer": "expert"
     }
    ]
   },
@@ -617,65 +834,101 @@
    "title": "Was du tun kannst",
    "scenes": [
     {
+     "id": "s42",
      "v": "flow",
-     "say": "Eine einfache Regel. Kannst du die Antwort in unter einer Minute prüfen? Dann lass das Modell entwerfen. Wenn nicht, gib echte Dokumente mit oder prüfe woanders nach.",
+     "say": "Eine einfache Regel. Kannst du die Antwort schnell prüfen? Wenn ja, nutze den Entwurf. Wenn nicht, ergänze Quellen und prüfe.",
      "title": "ENTSCHEIDUNGSBAUM",
      "nodes": [
-      "Schnell prüfbar?",
+      "Leicht zu prüfen?",
       "Ja: Entwurf nutzen",
       "Nein: Quellen, prüfen"
      ],
-     "caption": "Je schwerer prüfbar, desto mehr Quellen",
+     "caption": "Je schwerer zu prüfen, desto mehr Quellen",
      "beats": [
       "prüfen",
-      "Dokumente"
+      "nutze den Entwurf",
+      "Quellen"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s43",
      "v": "compare",
-     "say": "Frag dich, was eine falsche Antwort kostet. Ein falscher Filmtipp ist billig. Eine falsche Medikamentendosis, Frist oder Rechtsbehauptung nicht. Prüfe so gründlich, wie viel auf dem Spiel steht.",
-     "title": "GERINGER ODER HOHER EINSATZ",
+     "say": "Frag, was eine falsche Antwort kostet. Ein falscher Filmtipp ist billig; eine falsche Medikamentendosis nicht.",
+     "title": "WENIG ODER VIEL RISIKO",
      "left": {
-      "title": "Geringer Einsatz",
+      "title": "Wenig Risiko",
       "items": [
-       "Filmtipps, Ideensuche",
+       "Filmtipps, Ideen",
        "Kurzer Blick genügt"
       ]
      },
      "right": {
-      "title": "Hoher Einsatz",
+      "title": "Hohes Risiko",
       "items": [
-       "Dosis, Frist, Recht",
-       "Mit der Quelle prüfen"
+       "Dosen, Fristen, Recht",
+       "Mit Quelle abgleichen"
       ]
      },
      "bad_left": false,
      "beats": [
+      "kostet",
       "Filmtipp",
-      "Dosis"
+      "Medikamentendosis"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s44",
      "v": "points",
-     "say": "Drei Gewohnheiten aus der Claude-Dokumentation: »Ich weiß es nicht« erlauben, bei langen Dokumenten wörtliche Zitate verlangen und Aussagen mit Belegen prüfen. Sie senken Fehler, beseitigen sie aber nicht.",
+     "say": "Drei Arten von Antworten brauchen immer die Quelle: Medikamentendosen, Fristen und rechtliche Aussagen. Prüfe passend zum Risiko.",
+     "title": "IMMER DIE QUELLE PRÜFEN",
+     "items": [
+      "Medikamentendosen",
+      "Fristen",
+      "Rechtliche Aussagen"
+     ],
+     "beats": [
+      "Dosen",
+      "Fristen",
+      "rechtliche Aussagen"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s45",
+     "v": "points",
+     "say": "Drei Gewohnheiten aus der Claude-Dokumentation: Ich weiß nicht zulassen, wörtliche Zitate verlangen und mit Belegen prüfen.",
      "title": "3 GEWOHNHEITEN",
      "items": [
-      "»Weiß nicht« erlauben",
+      "Nichtwissen erlauben",
       "Wörtliche Zitate verlangen",
       "Mit Belegen prüfen"
      ],
      "beats": [
-      "weiß es nicht",
+      "Ich weiß nicht",
       "Zitate",
       "Belegen"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s46",
+     "v": "stat",
+     "say": "Diese Gewohnheiten senken Fehler, aber dieselbe Dokumentation sagt klar, dass sie Fehler nicht ganz beseitigen.",
+     "value": "SENKEN, NICHT BESEITIGEN",
+     "label": "was die Gewohnheiten mit Fehlern tun",
+     "beats": [
+      "senken",
+      "Dokumentation",
+      "nicht ganz beseitigen"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s47",
      "v": "terminal",
-     "say": "Füge so etwas in deinen Prompt ein. Das ist unser eigenes Beispiel: Antworte nur aus dem Text, und steht es nicht darin, sag »Ich weiß es nicht«.",
+     "say": "Füge eine Zeile wie diese in deinen Prompt ein: Antworte nur aus dem Text, und wenn es fehlt, sag Ich weiß nicht.",
      "title": "EINE PROMPT-VORLAGE",
      "nodes": [
       "Nur den Text nutzen",
@@ -684,8 +937,9 @@
      ],
      "caption": "Von uns geschrieben, als Beispiel",
      "beats": [
-      "Text",
-      "weiß es nicht"
+      "Füge eine Zeile",
+      "nur aus dem Text",
+      "Ich weiß nicht"
      ],
      "term": {
       "title": "Beispiel",
@@ -695,7 +949,7 @@
         "cmd": "Antworte nur aus dem Text unten."
        },
        {
-        "out": "Steht es nicht drin, sag: Ich weiß es nicht."
+        "cmd": "Steht es nicht da, sag: Ich weiß nicht."
        }
       ]
      },
@@ -704,69 +958,102 @@
    ]
   },
   {
-   "title": "Fazit",
+   "title": "Ab jetzt weißt du, wann du einer KI-Antwort traust",
    "scenes": [
     {
+     "id": "s48",
+     "v": "quote",
+     "say": "Nächste Folge: RAG, wie du KI deine echten Dokumente lesen lässt. Abonniere, damit du sie nicht verpasst.",
+     "tag": "NÄCHSTE FOLGE",
+     "text": "Nächste Folge: RAG, KI liest echte Dokumente",
+     "beats": [
+      "Nächste Folge",
+      "echten Dokumente",
+      "Abonniere"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s49",
      "v": "compare",
-     "say": "Jetzt zurück zu den drei Irrtümern vom Anfang. Es schlägt nicht jede Frage nach. Es speichert nicht jede Seite als Kopie. Und ein sicherer Ton ist kein Beweis für Wahrheit.",
-     "title": "IRRTUM UND FAKT",
+     "say": "Jetzt korrigieren wir die drei Irrtümer. Es durchsucht nicht das Web, speichert keine Seitenkopien und beweist Wahrheit nicht durch sicheren Ton.",
+     "title": "IRRTUM ODER FAKT",
      "left": {
       "title": "Irrtum",
       "items": [
-       "Schlägt jede Frage nach",
-       "Speichert Seiten-Kopien"
+       "Durchsucht das Web",
+       "Speichert Seitenkopien",
+       "Sicherer Ton ist richtig"
       ]
      },
      "right": {
       "title": "Fakt",
       "items": [
-       "Baut aus Mustern",
+       "Sagt nächstes Stück voraus",
+       "Speichert Muster",
        "Sicherer Ton beweist nichts"
       ]
      },
      "bad_left": true,
      "beats": [
-      "Irrtümern",
-      "Kopie"
+      "Web",
+      "Seitenkopien",
+      "sicheren Ton"
      ],
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
     },
     {
+     "id": "s50",
      "v": "flow",
-     "say": "Kurz gesagt: Ein Sprachmodell sagt das nächste Stück aus Mustern voraus, die es an Texten gelernt hat. Es schlägt keine Fakten nach, und flüssig heißt nicht wahr.",
-     "title": "FAZIT",
+     "say": "Zum Schluss: Es liest, bewertet und wählt das nächste Stück, aus Mustern, die es an Text gelernt hat. Flüssig heißt nicht wahr.",
+     "title": "ZUSAMMENFASSUNG",
      "nodes": [
       "Lesen, bewerten, wählen",
-      "Muster aus Texten gelernt",
+      "Muster aus Text gelernt",
       "Flüssig ist nicht wahr"
      ],
-     "caption": "Ein starkes Werkzeug, keine Enzyklopädie",
+     "caption": "Starkes Werkzeug, keine Enzyklopädie",
      "beats": [
-      "sagt",
-      "Fakten"
+      "Zum Schluss",
+      "Mustern",
+      "Flüssig"
      ],
      "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
     },
     {
+     "id": "s51",
      "v": "points",
-     "say": "Also: nachschlagen oder nächstes Wort? Nächstes Wort, aus Mustern gebaut. Probier es jetzt aus: Nimm eine Chatbot-Antwort und prüfe darin einen Fakt.",
-     "title": "JETZT TESTEN",
+     "say": "Probier es heute: Nimm eine Chatbot-Antwort, prüfe einen Fakt darin und frag nächstes Mal nach Zitaten.",
+     "title": "PROBIER ES JETZT",
      "items": [
-      "Nächstes Wort, kein Nachschlagen",
-      "Flüssig ist nicht wahr",
-      "Heute einen Fakt prüfen",
-      "Nach Zitaten fragen"
+      "Eine Chatbot-Antwort nehmen",
+      "Einen Fakt darin prüfen",
+      "Nächstes Mal Zitate fragen"
      ],
      "beats": [
-      "Nächstes Wort",
-      "prüfe"
+      "Probier es heute",
+      "einen Fakt",
+      "Zitaten"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s52",
+     "v": "quote",
+     "say": "Dreihundert Vermutungen und null Nachschlagen ergeben eine flüssige Antwort, also prüfe nächstes Mal einen Fakt, bevor du vertraust.",
+     "tag": "FAZIT",
+     "text": "300 Vermutungen, 0 Nachschlagen: einen Fakt prüfen.",
+     "beats": [
+      "Dreihundert Vermutungen",
+      "null Nachschlagen",
+      "einen Fakt"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
     }
    ]
   }
  ],
- "format": "qa",
+ "format": "glossary",
  "value_types": [
   "calculation",
   "analysis",
@@ -774,42 +1061,42 @@
   "decision_framework",
   "pitfalls"
  ],
- "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als Annahme markierte Zahlen dienen nur zur Veranschaulichung.",
+ "disclosure": "Dieses Video nutzt eine KI-generierte (synthetische) Stimme und per Code gebaute Grafiken; Fakten wurden anhand der verlinkten Quellen geprüft. Als Annahme markierte Zahlen dienen nur zur Veranschaulichung.",
  "sources": [
   {
    "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
    "verified": "2026-12-06",
-   "claim": "LLM = Autovervollständigung; Token = Wort, Wortteil oder Zeichen; Selbstaufmerksamkeit; Hunderte Milliarden bis Billionen Parameter; Aufwand wächst quadratisch"
+   "claim": "LLM = autocomplete; token = word, part of word or character; self-attention; hundreds of billions to trillions of parameters; cost O(N^2...)"
   },
   {
    "url": "https://arxiv.org/abs/1706.03762",
    "verified": "2026-12-06",
-   "claim": "Transformer allein auf Aufmerksamkeit, ohne Rekurrenz"
+   "claim": "Transformer based solely on attention, dispensing with recurrence"
   },
   {
    "url": "https://arxiv.org/abs/2005.14165",
    "verified": "2026-12-06",
-   "claim": "Autoregressives Modell, auf großem Textkorpus vortrainiert; Aufgaben nur per Text"
+   "claim": "Autoregressive model pre-trained on large text corpus; tasks specified purely via text, no fine-tuning"
   },
   {
    "url": "https://arxiv.org/abs/2203.02155",
    "verified": "2026-12-06",
-   "claim": "Abgestimmtes Modell mit 1,3 Mrd. Parametern gegenüber 175 Mrd. bevorzugt; macht weiter einfache Fehler"
+   "claim": "1.3B tuned model preferred over 175B GPT-3; still makes simple mistakes"
   },
   {
    "url": "https://www.anthropic.com/research/tracing-thoughts-language-model",
    "verified": "2026-12-06",
-   "claim": "Modelle lernen Strategien aus Daten; Dallas zu Austin; Reimplanung; Kosinus-Behauptung ohne Beleg"
+   "claim": "Models learn strategies from data; Dallas to Austin; rhyme planning; cosine claim without evidence"
   },
   {
    "url": "https://arxiv.org/abs/2509.04664",
    "verified": "2026-12-06",
-   "claim": "Halluzination als Klassifikationsfehler; Tests belohnen Raten"
+   "claim": "Hallucination as classification errors; evaluations reward guessing"
   },
   {
    "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
    "verified": "2026-12-06",
-   "claim": "»Weiß nicht« erlauben; wörtliche Zitate; Belege; senkt Fehler, beseitigt sie nicht"
+   "claim": "Allow I don't know; direct quotes; citations; techniques reduce not eliminate"
   }
  ],
  "native_review": false

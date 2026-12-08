@@ -15,757 +15,7 @@
   "badge": "？",
   "tag": "LARGE LANGUAGE MODEL"
  },
- "chapters": [
-  {
-   "title": "はじめに",
-   "intro": true,
-   "scenes": [
-    {
-     "v": "title",
-     "lines": [
-      "AIは調べている？",
-      "1語ずつ当てている？"
-     ],
-     "tag": "LLMとは · 仕組み",
-     "say": "AIは調べている？それとも、1語ずつ当てている？この動画の終わりには、言語モデルの正体がわかります。",
-     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
-    },
-    {
-     "v": "compare",
-     "title": "役割はまったく別",
-     "left": {
-      "title": "検索エンジン",
-      "items": [
-       "既存のページを探す",
-       "保存済みを返す"
-      ]
-     },
-     "right": {
-      "title": "言語モデル",
-      "items": [
-       "新しい文を書く",
-       "1つずつ続ける"
-      ]
-     },
-     "bad_left": false,
-     "say": "たとえ話です。検索エンジンは、すでにあるページを探し出します。言語モデルは、新しい文章を1つずつ書いていきます。",
-     "beats": [
-      "ページを",
-      "書い"
-     ],
-     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
-    }
-   ]
-  },
-  {
-   "title": "次の断片を予測する",
-   "scenes": [
-    {
-     "v": "points",
-     "title": "よくある誤解3つ",
-     "items": [
-      "ネットを検索している",
-      "ページの写しを持つ",
-      "自信ありげなら正しい"
-     ],
-     "say": "最初に、よくある誤解が3つあります。1つ目、質問のたびにネットを検索している。2つ目、全ページの写しを持っている。3つ目、自信ありげなら正しい。どれも当たっていません。",
-     "beats": [
-      "検索",
-      "写し",
-      "自信"
-     ],
-     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
-    },
-    {
-     "v": "stat",
-     "value": "自動補完",
-     "label": "Googleの講座によるLLMの説明",
-     "say": "Googleの機械学習講座は、これを本質的には自動補完の仕組みだと説明しています。単純そうですが、まさにここが核心です。この動画の残りは、すべてここから広がります。",
-     "beats": [
-      "自動補完",
-      "核心"
-     ],
-     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
-    },
-    {
-     "v": "flow",
-     "title": "断片ごとの繰り返し",
-     "nodes": [
-      "ここまでを読む",
-      "候補に点数をつける",
-      "1つ選んで繰り返す"
-     ],
-     "caption": "返事が完成するまで続く",
-     "say": "流れはこうです。モデルはここまでの文章を読み、次に来る断片の候補すべてに点数をつけ、1つ選んで足し、また繰り返します。返事は丸ごとこの方法で作られ、後から見直す工程はありません。",
-     "beats": [
-      "読み",
-      "点数",
-      "選んで"
-     ],
-     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
-    },
-    {
-     "v": "terminal",
-     "title": "説明用のイメージ",
-     "nodes": [
-      "点数をつける",
-      "1つ選ぶ",
-      "文に足す"
-     ],
-     "caption": "点数は説明用の作り話",
-     "term": {
-      "title": "説明用の点数",
-      "cwd": "~",
-      "lines": [
-       {
-        "cmd": "明日は雨が…"
-       },
-       {
-        "out": "降る : 60点"
-       },
-       {
-        "out": "止む : 25点"
-       },
-       {
-        "out": "強い : 15点"
-       }
-      ]
-     },
-     "say": "作り話の例です。「明日は雨が」の続きに、モデルは候補ごとに点数をつけます。降る、止む、強いなど。数字は説明のためのイメージです。",
-     "beats": [
-      "降る",
-      "止む",
-      "強い"
-     ],
-     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
-    },
-    {
-     "v": "flow",
-     "title": "仮定にもとづく計算",
-     "nodes": [
-      "300トークンと仮定",
-      "選ぶ作業が300回",
-      "毎回すべてに点数"
-     ],
-     "say": "仮定つきの計算です。返事が300トークンの長さだとします。すると、選ぶ作業は300回。毎回、知っている候補すべてに点数をつけます。この流れのどこにも、辞書を引く工程はありません。",
-     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
-     "beats": [
-      "300トークン",
-      "選ぶ作業"
-     ],
-     "caption": "300は仮定の数"
-    },
-    {
-     "v": "points",
-     "title": "トークンとは",
-     "items": [
-      "単語まるごと",
-      "単語の一部",
-      "1文字だけ"
-     ],
-     "say": "この1つ1つの断片を、トークンと呼びます。同じ講座によると、トークンは単語のこともあれば、単語の一部や、1文字のこともあります。詳しくはトークンの動画で扱います。",
-     "beats": [
-      "単語",
-      "一部",
-      "1文字"
-     ],
-     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
-    },
-    {
-     "v": "stat",
-     "value": "1つずつ",
-     "label": "答えは選択の連なり",
-     "say": "続きを出しているだけなので、長い答えは、小さな選択が長く連なったものです。途中で本を開いて調べる工程は、どこにもありません。",
-     "beats": [
-      "連なった",
-      "本を開いて"
-     ],
-     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
-    }
-   ]
-  },
-  {
-   "title": "パターンはどこから来るか",
-   "scenes": [
-    {
-     "v": "flow",
-     "title": "事前学習",
-     "nodes": [
-      "文章を入れる",
-      "次の断片を予想",
-      "外れを減らす調整"
-     ],
-     "caption": "巨大な規模で繰り返す",
-     "say": "ではなぜ、当てるのが上手なのか。膨大な文章で事前学習しているからです。次の断片を予想し、本物と見比べて、内部の数値を調整する。これを何度も繰り返すうちに、予想はずっと良くなります。",
-     "beats": [
-      "文章",
-      "予想",
-      "調整"
-     ],
-     "src": "https://arxiv.org/abs/2005.14165"
-    },
-    {
-     "v": "stat",
-     "value": "数千億",
-     "label": "大型モデルのパラメータ数。最大で数兆",
-     "say": "この数値を、パラメータと呼びます。Googleの講座によると、Transformerモデルのパラメータは、数千億、さらには数兆に達することがあります。",
-     "beats": [
-      "パラメータ",
-      "数兆"
-     ],
-     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
-    },
-    {
-     "v": "compare",
-     "title": "データベースかモデルか",
-     "left": {
-      "title": "データベース",
-      "items": [
-       "正確な記録を保存",
-       "正確に1行を引く"
-      ]
-     },
-     "right": {
-      "title": "言語モデル",
-      "items": [
-       "学んだ数値を保存",
-       "返事をその都度作る"
-      ]
-     },
-     "bad_left": false,
-     "say": "学んだパターンは、図書館とは違います。Anthropicの研究によると、こうしたモデルは1行ずつ書かれたプログラムではなく、データから自分なりのやり方を身につけます。",
-     "beats": [
-      "図書館",
-      "データから"
-     ],
-     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model"
-    },
-    {
-     "v": "flow",
-     "title": "2つの事実を組み合わせる",
-     "nodes": [
-      "ダラスはテキサス州",
-      "テキサスの州都はオースティン",
-      "答えはオースティン"
-     ],
-     "caption": "テキサスをカリフォルニアに替えると、答えはサクラメント",
-     "say": "Anthropic自身の例です。ダラスがある州の州都を尋ねます。モデルの内部では、ダラスはテキサス州、テキサスの州都はオースティン、という知識が順に働きます。暗唱ではなく、事実を組み合わせています。",
-     "beats": [
-      "ダラス",
-      "オースティン",
-      "暗唱"
-     ],
-     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model"
-    },
-    {
-     "v": "compare",
-     "title": "見えるものと内部",
-     "left": {
-      "title": "見えるもの",
-      "items": [
-       "文字が少しずつ出る",
-       "1つずつ表示される"
-      ]
-     },
-     "right": {
-      "title": "研究でわかったこと",
-      "items": [
-       "先に韻を決める",
-       "そこへ向けて書く"
-      ]
-     },
-     "bad_left": false,
-     "say": "同じ研究で、韻を踏む詩を書くとき、モデルはまず行末の言葉、たとえばrabbitを選び、そこへ向けて書くことがわかりました。1つずつ出てくるのは、画面に表示される文字だけなのです。",
-     "beats": [
-      "rabbit",
-      "韻"
-     ],
-     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model",
-     "layer": "expert"
-    }
-   ]
-  },
-  {
-   "title": "深掘り：注意の仕組み",
-   "scenes": [
-    {
-     "v": "flow",
-     "title": "自己注意",
-     "nodes": [
-      "各トークン",
-      "ほかのトークンを見る",
-      "関係の重みを測る"
-     ],
-     "caption": "11語の文なら、各語がほかの10語を見る",
-     "say": "内部では、Transformerが自己注意という仕組みを使います。入力のトークンごとに、ほかのトークンがこの語の意味にどれだけ影響するかを問います。",
-     "beats": [
-      "トークン",
-      "ほか"
-     ],
-     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
-     "layer": "expert"
-    },
-    {
-     "v": "points",
-     "title": "層とヘッド",
-     "items": [
-      "層ごとに複数のヘッド",
-      "多数の層を重ねる",
-      "生成は一方向だけ"
-     ],
-     "say": "各層には複数のヘッドがあり、層を重ねるほど、より抽象的な理解が作られます。文章を生成するときの注意は一方向だけで、すでにある部分だけを見ます。",
-     "beats": [
-      "ヘッド",
-      "層を重ねる",
-      "一方向"
-     ],
-     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
-     "layer": "expert"
-    },
-    {
-     "v": "terminal",
-     "title": "仮定にもとづく計算",
-     "nodes": [
-      "1000トークン",
-      "2000トークン",
-      "作業は4倍"
-     ],
-     "caption": "トークン数は仮定",
-     "term": {
-      "title": "仮定",
-      "cwd": "~",
-      "lines": [
-       {
-        "cmd": "1000 × 1000"
-       },
-       {
-        "out": "→ 100万通り"
-       },
-       {
-        "cmd": "2000 × 2000"
-       },
-       {
-        "out": "→ 400万通り"
-       }
-      ]
-     },
-     "say": "前提つきで計算してみましょう。トークンが1000個なら、比べる組は100万通り。2000個なら400万通り。長さが2倍になると、作業は4倍です。",
-     "beats": [
-      "1000",
-      "2000"
-     ],
-     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
-     "layer": "expert"
-    },
-    {
-     "v": "stat",
-     "value": "N²",
-     "label": "注意の計算量はトークン数の2乗で増える",
-     "say": "計算量は、文脈の長さの2乗で増えます。文章を2倍にすると、注意の作業はおよそ4倍になります。文脈の長さの動画で、さらに詳しく扱います。",
-     "beats": [
-      "2乗",
-      "4倍"
-     ],
-     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
-     "layer": "expert"
-    },
-    {
-     "v": "quote",
-     "tag": "Transformerの論文：注意だけで構成",
-     "text": "2017 · Transformerの論文：注意だけで構成",
-     "say": "この発想の出発点は、2017年の論文「Attention Is All You Need」です。再帰を完全にやめて、注意だけに頼る設計でした。",
-     "src": "https://arxiv.org/abs/1706.03762",
-     "beats": [
-      "2017",
-      "注意"
-     ],
-     "layer": "expert"
-    }
-   ]
-  },
-  {
-   "title": "なぜ流暢でも正しいとは限らないか",
-   "scenes": [
-    {
-     "v": "compare",
-     "title": "それらしさと真実",
-     "left": {
-      "title": "それらしい",
-      "items": [
-       "自然に聞こえる",
-       "パターンに合う"
-      ]
-     },
-     "right": {
-      "title": "本当",
-      "items": [
-       "現実に合っている",
-       "確認が必要"
-      ]
-     },
-     "bad_left": false,
-     "say": "ここが落とし穴です。モデルは、確認済みの事実ではなく、それらしい文章を出すように訓練されています。両者はよく一致するので、頼もしく見えます。でも、いつも一致するわけではなく、外れても、モデル自身は教えてくれません。",
-     "beats": [
-      "それらしい",
-      "一致"
-     ],
-     "src": "https://arxiv.org/abs/2509.04664"
-    },
-    {
-     "v": "quote",
-     "tag": "幻覚の根っこ",
-     "text": "正誤の区別が難しいと、誤りが生まれる。",
-     "say": "OpenAIの研究者らの論文が説明しています。幻覚は、分類の誤りとして始まります。間違った文と事実を見分けにくいとき、誤りは自然に生まれてしまいます。",
-     "beats": [],
-     "src": "https://arxiv.org/abs/2509.04664"
-    },
-    {
-     "v": "points",
-     "title": "なぜ当てに行くのか",
-     "items": [
-      "当てれば点が入る",
-      "空欄は0点",
-      "だから当てに行く"
-     ],
-     "say": "採点のしかたが、事態を悪くします。多くの評価は、自信がないときの当て推量に点を与えます。そのため、モデルは試験の上手な受験者になるように最適化されます。",
-     "beats": [
-      "当て推量",
-      "最適化"
-     ],
-     "src": "https://arxiv.org/abs/2509.04664"
-    },
-    {
-     "v": "terminal",
-     "title": "説明用のイメージ",
-     "nodes": [
-      "架空の本を尋ねる",
-      "自信ありげに答える",
-      "でも実在しない"
-     ],
-     "caption": "タイトルは私たちの創作",
-     "term": {
-      "title": "説明用のイメージ",
-      "cwd": "~",
-      "lines": [
-       {
-        "cmd": "『火星の硝子の果樹園』を要約して"
-       },
-       {
-        "out": "← 流暢で自信ありげなあらすじ…"
-       },
-       {
-        "out": "✗ その本は存在しません"
-       }
-      ]
-     },
-     "say": "たとえば、存在しない本について尋ねます。流暢なモデルは、それでも自信たっぷりのあらすじを書くことがあります。この本のタイトルは、私たちが作ったものです。",
-     "beats": [
-      "存在しない",
-      "自信"
-     ],
-     "src": "https://arxiv.org/abs/2509.04664"
-    },
-    {
-     "v": "compare",
-     "title": "作るか、取り出すか",
-     "left": {
-      "title": "モデルだけ",
-      "items": [
-       "学んだパターンから作る",
-       "流暢でも誤りうる"
-      ]
-     },
-     "right": {
-      "title": "モデルと文書",
-      "items": [
-       "本物の文章を渡す",
-       "引用できる"
-      ]
-     },
-     "bad_left": true,
-     "say": "つまり、1文ずつ照合する隠れた検索はありません。返事は取り出されるのではなく、作られます。アプリが文書や検索を足した場合は別で、それはRAGの動画で扱います。",
-     "beats": [
-      "作られ",
-      "文書"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    }
-   ]
-  },
-  {
-   "title": "得意なこと、苦手なこと",
-   "scenes": [
-    {
-     "v": "points",
-     "title": "得意なこと",
-     "items": [
-      "書き直しと要約",
-      "翻訳と下書き",
-      "説明とアイデア出し"
-     ],
-     "say": "それらしい下書きが役に立ち、確認もできる仕事が得意です。書き直し、渡した文章の要約、翻訳、下書き、説明、アイデア出しなどです。",
-     "beats": [
-      "書き直し",
-      "翻訳",
-      "アイデア出し"
-     ],
-     "src": "https://arxiv.org/abs/2005.14165"
-    },
-    {
-     "v": "flow",
-     "title": "コードが向く理由",
-     "nodes": [
-      "実行して確かめる",
-      "テストが判定する",
-      "外れても安い"
-     ],
-     "caption": "素早く確かめればリスクは低い",
-     "say": "コードを書かせるのが向くのには、はっきりした理由があります。動かして、うまくいくか確かめられるからです。確認が安いので、外れた下書きでも、損はごくわずかで済みます。",
-     "beats": [
-      "動かして",
-      "安い"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "points",
-     "title": "苦手なこと",
-     "items": [
-      "まれな名前や日付",
-      "正確な計算",
-      "学んでいないこと"
-     ],
-     "say": "正確さが大事な場面は苦手です。まれな名前や日付、正確な計算、学習した範囲の外のこと。Claudeのドキュメントも、こうした点は慎重に検証するよう促しています。",
-     "beats": [
-      "名前や日付",
-      "計算",
-      "範囲の外"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "compare",
-     "title": "説明を信じてよいか",
-     "left": {
-      "title": "0.64の平方根",
-      "items": [
-       "手順が一致",
-       "説明は忠実"
-      ]
-     },
-     "right": {
-      "title": "大きな数の余弦",
-      "items": [
-       "計算したと主張",
-       "証拠は見つからず"
-      ]
-     },
-     "bad_left": false,
-     "say": "モデル自身の説明でさえ、誤解を招くことがあります。0.64の平方根では、説明の手順が実際の内部と一致しました。大きな数の余弦では、計算したと主張したものの、研究者は計算の証拠を見つけられませんでした。",
-     "beats": [
-      "平方根",
-      "余弦"
-     ],
-     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model",
-     "layer": "expert"
-    },
-    {
-     "v": "points",
-     "title": "大きさか、調整か",
-     "items": [
-      "1750億パラメータ",
-      "好まれにくい",
-      "13億パラメータ",
-      "より好まれた"
-     ],
-     "say": "訓練は、大きさだけでなく振る舞いも変えます。ある研究では、評価者は、人の評価で調整した13億パラメータのモデルを、調整前の1750億パラメータのモデルより好みました。",
-     "src": "https://arxiv.org/abs/2203.02155",
-     "beats": [
-      "13億",
-      "1750億"
-     ],
-     "layer": "expert"
-    },
-    {
-     "v": "stat",
-     "value": "文脈",
-     "label": "今、見えている範囲",
-     "say": "もう1つの限界です。モデルが見られるのは、今の文脈にあるものだけ。あなたが渡した文章が、読める範囲のすべてです。文脈の長さの動画で、詳しく説明します。",
-     "beats": [
-      "文脈",
-      "渡した"
-     ],
-     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
-    },
-    {
-     "v": "quote",
-     "tag": "調整済みでも単純な間違いは残る",
-     "text": "まだ誤る · 調整済みでも単純な間違いは残る",
-     "say": "それでも著者たちは、調整後のモデルも単純な間違いをすると、正直に書いています。調整で役に立つようにはなっても、真実の源になったわけではありません。",
-     "src": "https://arxiv.org/abs/2203.02155",
-     "beats": [
-      "単純な間違い",
-      "真実"
-     ],
-     "layer": "expert"
-    }
-   ]
-  },
-  {
-   "title": "どうすればいいか",
-   "scenes": [
-    {
-     "v": "flow",
-     "title": "判断の流れ",
-     "nodes": [
-      "確かめやすい？",
-      "はい：下書きに使う",
-      "いいえ：資料を添えて検証"
-     ],
-     "caption": "確認が難しいほど、出典が要る",
-     "say": "簡単な基準です。答えを1分以内に確認できますか。できるなら、モデルに下書きを任せます。できないなら、本物の文書を渡すか、別の場所で確かめます。",
-     "beats": [
-      "確認",
-      "文書"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "compare",
-     "title": "影響が小さい場合と大きい場合",
-     "left": {
-      "title": "影響が小さい",
-      "items": [
-       "映画のおすすめ、発想出し",
-       "ざっと見れば十分"
-      ]
-     },
-     "right": {
-      "title": "影響が大きい",
-      "items": [
-       "薬の量、期限、法的主張",
-       "出典で確認する"
-      ]
-     },
-     "bad_left": false,
-     "say": "間違えたときの代償を考えてください。映画のおすすめが外れても、損は小さい。薬の量、期限、法律上の主張が外れると、小さくありません。確認の厳しさは、かかっているものに合わせましょう。",
-     "beats": [
-      "映画",
-      "薬の量"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "points",
-     "title": "3つの習慣",
-     "items": [
-      "わからないと言わせる",
-      "正確な引用を求める",
-      "引用で裏を取る"
-     ],
-     "say": "Claudeのドキュメントから、3つの習慣です。わからないと言うことを許す。長い文書では、一字一句の引用を求める。主張は、引用で裏づける。誤りは減りますが、なくなりはしません。",
-     "beats": [
-      "わからない",
-      "引用を",
-      "裏づける"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "terminal",
-     "title": "プロンプトの型",
-     "nodes": [
-      "文章だけを根拠に",
-      "わからないを許す",
-      "文書を貼り付ける"
-     ],
-     "caption": "私たちが作った一例",
-     "term": {
-      "title": "一例",
-      "cwd": "~",
-      "lines": [
-       {
-        "cmd": "下の文章だけを根拠に答えてください。"
-       },
-       {
-        "cmd": "書かれていなければ「わかりません」と答えてください。"
-       }
-      ]
-     },
-     "say": "プロンプトに、こんな一文を入れてみてください。これは私たちが作った例です。下の文章だけを根拠に答える。書かれていなければ、わかりませんと答える。",
-     "beats": [
-      "根拠",
-      "わかりません"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    }
-   ]
-  },
-  {
-   "title": "まとめ",
-   "scenes": [
-    {
-     "v": "compare",
-     "title": "誤解と事実",
-     "left": {
-      "title": "誤解",
-      "items": [
-       "質問ごとに検索",
-       "ページの写しを保存"
-      ]
-     },
-     "right": {
-      "title": "事実",
-      "items": [
-       "パターンから作る",
-       "口調は証拠ではない"
-      ]
-     },
-     "bad_left": true,
-     "say": "最初の3つの誤解を、1つずつ直しましょう。質問のたびに検索しているわけではない。全ページの写しを持っているわけでもない。そして、自信ありげな口調は、正しさの証拠ではありません。",
-     "beats": [
-      "検索",
-      "写し",
-      "口調"
-     ],
-     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
-    },
-    {
-     "v": "flow",
-     "title": "まとめ",
-     "nodes": [
-      "読む・点数・選ぶ",
-      "文章から学んだパターン",
-      "流暢でも正しいとは限らない"
-     ],
-     "caption": "強い道具。ただし百科事典ではない",
-     "say": "まとめです。言語モデルは、文章から学んだパターンで、次の断片を予測します。事実を調べているのではなく、流暢だからといって、正しいとは限りません。",
-     "beats": [
-      "予測",
-      "流暢"
-     ],
-     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
-    },
-    {
-     "v": "points",
-     "title": "今すぐ試そう",
-     "items": [
-      "調べるのではなく予測",
-      "流暢でも正しいとは限らない",
-      "今日、事実を1つ確認",
-      "引用を求める"
-     ],
-     "say": "では、調べているのか、当てているのか？答えは、パターンから1語ずつ当てている、です。今すぐ試してください。チャットボットの答えから事実を1つ選んで、確かめてみましょう。",
-     "beats": [
-      "当てて",
-      "事実を1つ"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    }
-   ]
-  }
- ],
- "format": "explainer",
+ "format": "glossary",
  "value_types": [
   "calculation",
   "analysis",
@@ -811,5 +61,1043 @@
    "claim": "Allow I don't know; direct quotes; citations; techniques reduce not eliminate"
   }
  ],
- "native_review": false
+ "native_review": false,
+ "chapters": [
+  {
+   "title": "300回の推測、0回の検索",
+   "intro": true,
+   "scenes": [
+    {
+     "id": "s01",
+     "v": "title",
+     "say": "チャットボットは答えを調べる？それとも300回当てる？想定した返答では、調べず当て続けます。",
+     "lines": [
+      "300回当てる？",
+      "0回調べる？"
+     ],
+     "tag": "LLM · 想定300トークンの返答",
+     "hook": {
+      "from": 300,
+      "from_label": "1回の返答での推測",
+      "to": 0,
+      "to_label": "調べる回数"
+     },
+     "beats": [
+      "調べる",
+      "300回",
+      "調べず"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "id": "s02",
+     "v": "compare",
+     "say": "検索エンジンは、すでにあるページを見つけます。言語モデルは、まったく新しい返答を書きます。",
+     "title": "役割は別",
+     "left": {
+      "title": "検索エンジン",
+      "items": [
+       "既存ページを探す",
+       "保存済みを返す"
+      ]
+     },
+     "right": {
+      "title": "言語モデル",
+      "items": [
+       "新しい文を書く",
+       "1片ずつ続ける"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "検索エンジン",
+      "すでにある",
+      "新しい返答"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "id": "s03",
+     "v": "points",
+     "say": "今日は三つの問いです。調べているのか。パターンはどこから来るのか。そして、流暢でも正しいとは限らないのはなぜか。",
+     "title": "3つの問い",
+     "items": [
+      "調べている？",
+      "パターンの出どころは？",
+      "流暢でも誤る理由は？"
+     ],
+     "beats": [
+      "調べている",
+      "パターン",
+      "流暢"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    }
+   ]
+  },
+  {
+   "title": "調べているのか？",
+   "scenes": [
+    {
+     "id": "s04",
+     "v": "points",
+     "say": "まず、よくある三つの誤解です。ネットを検索している、全ページの写しがある、自信ありげなら正しい。",
+     "title": "誤解3つ",
+     "items": [
+      "ネットを検索している",
+      "ページの写しを持つ",
+      "自信ありげなら正しい"
+     ],
+     "beats": [
+      "ネット",
+      "写し",
+      "自信ありげ"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "id": "s05",
+     "v": "stat",
+     "say": "Googleの機械学習講座は、言語モデルを本質的に自動補完の仕組みと呼びます。これが中心的な考え方です。",
+     "value": "自動補完",
+     "label": "Google講座によるLLMの説明",
+     "beats": [
+      "Google",
+      "自動補完",
+      "中心的"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "id": "s06",
+     "v": "flow",
+     "say": "ループはこうです。ここまでの文を読み、次の断片すべてに点を付け、一つ選び、繰り返します。",
+     "title": "断片ごとのループ",
+     "nodes": [
+      "ここまでを読む",
+      "次の候補に点",
+      "1つ選び、繰り返す"
+     ],
+     "caption": "返答が終わるまで続く",
+     "beats": [
+      "読み",
+      "点を付け",
+      "選び"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "id": "s07",
+     "v": "terminal",
+     "say": "作り話の例です。猫がその上に座った、の次に、マット、ソファ、屋根へ点を付けます。",
+     "title": "たとえ話",
+     "nodes": [
+      "点を付ける",
+      "1つ選ぶ",
+      "文に足す"
+     ],
+     "caption": "点数は例示用の仮のもの",
+     "beats": [
+      "マット",
+      "ソファ",
+      "屋根"
+     ],
+     "term": {
+      "title": "illustrative scores",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "猫がその上に座った ..."
+       },
+       {
+        "out": "マット : 60点"
+       },
+       {
+        "out": "ソファ : 25点"
+       },
+       {
+        "out": "屋根 : 15点"
+       }
+      ]
+     },
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "id": "s08",
+     "v": "flow",
+     "say": "仮定つきの計算です。三百トークンの返答なら三百回の別々の選択で、毎回すべての候補に点を付けます。",
+     "title": "仮定の計算",
+     "nodes": [
+      "300トークンと仮定",
+      "300回の選択",
+      "毎回全候補に点"
+     ],
+     "caption": "300は仮定",
+     "beats": [
+      "三百トークン",
+      "別々の選択",
+      "すべての候補"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "id": "s09",
+     "v": "points",
+     "say": "断片はトークンと呼ばれます。Googleの講座では、トークンは単語、単語の一部、または一文字だとされています。",
+     "title": "トークンとは",
+     "items": [
+      "単語まるごと",
+      "単語の一部",
+      "1文字"
+     ],
+     "beats": [
+      "トークン",
+      "一部",
+      "一文字"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "id": "s10",
+     "v": "stat",
+     "say": "つまり長い答えは、小さな選択を一片ずつつなげたもの。どの段階でも本は開きません。",
+     "value": "1片ずつ",
+     "label": "答えは選択の連なり",
+     "beats": [
+      "つなげた",
+      "一片ずつ",
+      "本は開きません"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    }
+   ]
+  },
+  {
+   "title": "パターンはどこから来るか",
+   "scenes": [
+    {
+     "id": "s11",
+     "v": "flow",
+     "say": "なぜ当てるのが上手いのか。大量の文章で事前学習し、当てて、比べて、直すからです。",
+     "title": "事前学習",
+     "nodes": [
+      "文章を入れる",
+      "次を当てる",
+      "外れを減らす"
+     ],
+     "caption": "膨大な規模で繰り返す",
+     "beats": [
+      "事前学習",
+      "当てて",
+      "直す"
+     ],
+     "src": "https://arxiv.org/abs/2005.14165"
+    },
+    {
+     "id": "s12",
+     "v": "quote",
+     "say": "GPT三の論文がまさにそれを述べます。大量の文章で事前学習し、課題は普通の言葉で与えます。",
+     "tag": "GPT-3論文",
+     "text": "文章で事前学習、課題は普通の言葉で。",
+     "beats": [
+      "GPT三",
+      "事前学習",
+      "普通の言葉"
+     ],
+     "src": "https://arxiv.org/abs/2005.14165"
+    },
+    {
+     "id": "s13",
+     "v": "stat",
+     "say": "調整される数値はパラメータと呼ばれます。Googleの講座では、大型モデルで数千億、さらに兆に及ぶとされます。",
+     "value": "数千億",
+     "label": "大型モデルのパラメータ、兆規模も",
+     "beats": [
+      "パラメータ",
+      "数千億",
+      "兆"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "id": "s14",
+     "v": "compare",
+     "say": "学習した数値は図書館ではありません。データベースは正確な記録を保存し、モデルはパターンを保存して返答を組み立てます。",
+     "title": "DBかモデルか",
+     "left": {
+      "title": "データベース",
+      "items": [
+       "正確な記録を保存",
+       "該当行を1つ探す"
+      ]
+     },
+     "right": {
+      "title": "言語モデル",
+      "items": [
+       "学習したパターン",
+       "返答を組み立てる"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "図書館",
+      "正確な記録",
+      "組み立て"
+     ],
+     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model"
+    },
+    {
+     "id": "s15",
+     "v": "quote",
+     "say": "Anthropicの研究は明言します。これらのモデルは、一行ずつ書かれるのではなく、データから独自の戦略を学びます。",
+     "tag": "ANTHROPIC研究",
+     "text": "データから独自の戦略を学ぶ。",
+     "beats": [
+      "Anthropic",
+      "戦略",
+      "一行ずつ"
+     ],
+     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model"
+    },
+    {
+     "id": "s16",
+     "v": "flow",
+     "say": "その例です。ダラスを含む州の州都を尋ねると、ダラスをテキサスに、テキサスをオースティンに結びつけます。",
+     "title": "二つの事実を結ぶ",
+     "nodes": [
+      "ダラスはテキサス州",
+      "州都はオースティン",
+      "答え：オースティン"
+     ],
+     "caption": "暗唱ではなく組み合わせ",
+     "beats": [
+      "ダラス",
+      "テキサス",
+      "オースティン"
+     ],
+     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model"
+    },
+    {
+     "id": "s17",
+     "v": "compare",
+     "say": "一つを暗唱するのでなく、事実を組み合わせます。テキサスをカリフォルニアに替えると、答えはサクラメントです。",
+     "title": "事実を一つ替える",
+     "left": {
+      "title": "テキサス",
+      "items": [
+       "ダラスはテキサス州",
+       "答え：オースティン"
+      ]
+     },
+     "right": {
+      "title": "カリフォルニア",
+      "items": [
+       "カリフォルニアに替える",
+       "答え：サクラメント"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "組み合わせ",
+      "カリフォルニア",
+      "サクラメント"
+     ],
+     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model"
+    },
+    {
+     "id": "s18",
+     "v": "flow",
+     "say": "同じ研究では、韻を書くとき、モデルが先に末尾の語を選ぶことも分かりました。たとえばラビットです。",
+     "title": "韻の計画",
+     "nodes": [
+      "韻を決める：ラビット",
+      "行を計画",
+      "そこへ向けて書く"
+     ],
+     "caption": "研究者がモデル内部で確認",
+     "beats": [
+      "韻",
+      "末尾の語",
+      "ラビット"
+     ],
+     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model"
+    },
+    {
+     "id": "s19",
+     "v": "compare",
+     "say": "そのあと、その語へ向けて書きます。断片ずつ出るのは表示される文だけで、計画は先に作られます。",
+     "title": "外側と内側",
+     "left": {
+      "title": "見えるもの",
+      "items": [
+       "文が少しずつ出る",
+       "一片ずつ続く"
+      ]
+     },
+     "right": {
+      "title": "研究で分かったこと",
+      "items": [
+       "先に韻を決める",
+       "そこへ向けて書く"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "向けて書き",
+      "断片ずつ",
+      "計画"
+     ],
+     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model"
+    }
+   ]
+  },
+  {
+   "title": "深掘り：注意の仕組み",
+   "scenes": [
+    {
+     "id": "s20",
+     "v": "flow",
+     "say": "内部では、Transformerが自己注意を使います。各トークンは、他のすべてがどれだけ意味を左右するかを問います。",
+     "title": "自己注意",
+     "nodes": [
+      "各トークン",
+      "他を見る",
+      "関係を重み付け"
+     ],
+     "caption": "全トークンを互いに比べる",
+     "beats": [
+      "自己注意",
+      "各トークン",
+      "意味"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+     "layer": "expert"
+    },
+    {
+     "id": "s21",
+     "v": "stat",
+     "say": "十一語の文を考えます。モデルが意味を決める前に、各語は他の十語を見ます。",
+     "value": "10",
+     "label": "11語の文で各語が比べる他の語の数",
+     "beats": [
+      "十一語",
+      "他の十語",
+      "意味"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+     "layer": "expert"
+    },
+    {
+     "id": "s22",
+     "v": "points",
+     "say": "各層には複数のヘッドがあり、層を重ねると抽象的な理解が育ちます。生成は一方向、先の断片だけを見ます。",
+     "title": "層とヘッド",
+     "items": [
+      "層ごとに複数のヘッド",
+      "多数の層を重ねる",
+      "生成は一方向を見る"
+     ],
+     "beats": [
+      "ヘッド",
+      "層",
+      "一方向"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+     "layer": "expert"
+    },
+    {
+     "id": "s23",
+     "v": "terminal",
+     "say": "仮定の長さで計算します。千トークンなら百万組、二千トークンなら四百万組になります。",
+     "title": "仮定の計算",
+     "nodes": [
+      "1000トークン",
+      "2000トークン",
+      "手間は4倍"
+     ],
+     "caption": "トークン数は仮定",
+     "beats": [
+      "千トークン",
+      "百万組",
+      "四百万組"
+     ],
+     "term": {
+      "title": "assumption",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "1000 × 1000"
+       },
+       {
+        "out": "→ 100万組"
+       },
+       {
+        "cmd": "2000 × 2000"
+       },
+       {
+        "out": "→ 400万組"
+       }
+      ]
+     },
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+     "layer": "expert"
+    },
+    {
+     "id": "s24",
+     "v": "stat",
+     "say": "長さが二倍で、手間は四倍。注意の計算量は、文脈の長さの二乗で増えます。",
+     "value": "N²",
+     "label": "注意の計算量はトークン数の二乗で増える",
+     "beats": [
+      "二倍",
+      "四倍",
+      "二乗"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+     "layer": "expert"
+    },
+    {
+     "id": "s25",
+     "v": "quote",
+     "say": "この考えは二千十七年の論文、Attention Is All You Needから来ました。再帰をやめ、注意だけを使います。",
+     "tag": "Transformer論文",
+     "text": "2017年・注意だけ、再帰なし",
+     "beats": [
+      "二千十七年",
+      "再帰",
+      "注意だけ"
+     ],
+     "src": "https://arxiv.org/abs/1706.03762",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "なぜ流暢でも正しいとは限らないか",
+   "scenes": [
+    {
+     "id": "s26",
+     "v": "compare",
+     "say": "ここが落とし穴です。モデルは、確かめた事実ではなく、ありそうな文を出すよう訓練されています。",
+     "title": "ありそうか、真実か",
+     "left": {
+      "title": "ありそう",
+      "items": [
+       "自然に聞こえる",
+       "パターンに合う"
+      ]
+     },
+     "right": {
+      "title": "真実",
+      "items": [
+       "現実に合う",
+       "確認が必要"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "落とし穴",
+      "ありそうな文",
+      "確かめた事実"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "id": "s27",
+     "v": "stat",
+     "say": "二つはよく一致するので、信頼できそうに感じます。でも常にではなく、いつ外れるかは本人にも言えません。",
+     "value": "ありそう≠真実",
+     "label": "よく同じだが、常にではない",
+     "beats": [
+      "よく一致",
+      "信頼",
+      "常にではなく"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "id": "s28",
+     "v": "quote",
+     "say": "OpenAIの論文はこう説明します。幻覚は分類の誤りから始まり、間違いが事実のように見えてしまうのです。",
+     "tag": "幻覚の根っこ",
+     "text": "正誤の区別が難しく、誤りが生じる。",
+     "beats": [
+      "OpenAI",
+      "分類の誤り",
+      "事実のように"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "id": "s29",
+     "v": "points",
+     "say": "採点がさらに悪化させます。当てずっぽうは得点になり得て、空欄は零点。だからモデルは当てることを学びます。",
+     "title": "なぜ当てるのか",
+     "items": [
+      "当てれば得点の可能性",
+      "空欄は零点",
+      "だから当てるのを学ぶ"
+     ],
+     "beats": [
+      "当てずっぽう",
+      "空欄",
+      "当てることを学び"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "id": "s30",
+     "v": "flow",
+     "say": "多くの評価は、自信がないとき当てることに報いるので、モデルは試験の得意な受験者になるよう最適化されます。",
+     "title": "受験者の罠",
+     "nodes": [
+      "試験は当てに報いる",
+      "モデルは得点を狙う",
+      "迷えば当てる"
+     ],
+     "caption": "同じ論文の説明",
+     "beats": [
+      "評価",
+      "自信がない",
+      "受験者"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "id": "s31",
+     "v": "terminal",
+     "say": "例です。存在しない本について尋ねます。流暢なモデルは、それでも自信たっぷりの要約を書くことがあります。",
+     "title": "たとえ話",
+     "nodes": [
+      "偽の本を尋ねる",
+      "とても自信ありげ",
+      "でも実在しない"
+     ],
+     "caption": "この書名は私たちの創作",
+     "beats": [
+      "本",
+      "流暢",
+      "自信たっぷりの要約"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "『火星のガラス果樹園』を要約して"
+       },
+       {
+        "out": "← 流暢で自信たっぷりの要約…"
+       },
+       {
+        "out": "✗ その本は存在しない"
+       }
+      ]
+     },
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "id": "s32",
+     "v": "compare",
+     "say": "各文を確かめる隠れた検索はありません。アプリが文書や検索を加えない限り、返答は組み立てられます。",
+     "title": "生成か取得か",
+     "left": {
+      "title": "モデルのみ",
+      "items": [
+       "学習パターンから生成",
+       "誤りでも流暢"
+      ]
+     },
+     "right": {
+      "title": "モデル＋文書",
+      "items": [
+       "本物の文章を渡す",
+       "引用できる"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "隠れた検索",
+      "組み立て",
+      "文書"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "得意なこと、苦手なこと",
+   "scenes": [
+    {
+     "id": "s33",
+     "v": "points",
+     "say": "もっともらしい下書きが役立ち、確認できる場面が得意です。書き直し、翻訳、説明、アイデア出しなどです。",
+     "title": "得意なこと",
+     "items": [
+      "書き直し・要約",
+      "翻訳・下書き",
+      "説明・アイデア出し"
+     ],
+     "beats": [
+      "書き直し",
+      "翻訳",
+      "アイデア出し"
+     ],
+     "src": "https://arxiv.org/abs/2005.14165"
+    },
+    {
+     "id": "s34",
+     "v": "flow",
+     "say": "コードが向く理由は明快です。実行でき、テストが動くかどうか教えてくれるからです。",
+     "title": "コードが向く理由",
+     "nodes": [
+      "実行して確認",
+      "テストが判定",
+      "誤りも安く済む"
+     ],
+     "caption": "素早い確認でリスクを抑える",
+     "beats": [
+      "コード",
+      "実行",
+      "テスト"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s35",
+     "v": "stat",
+     "say": "確認が安いので、速い下書きが間違っていても、失う時間はごくわずかです。",
+     "value": "確認が安い",
+     "label": "誤った下書きのコストは小さい",
+     "beats": [
+      "安い",
+      "速い下書き",
+      "ごくわずか"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s36",
+     "v": "points",
+     "say": "精度が要る場面は苦手です。珍しい名前や日付、正確な計算、そして学習していないことです。",
+     "title": "苦手なこと",
+     "items": [
+      "珍しい名前・日付",
+      "正確な計算",
+      "学習していないこと"
+     ],
+     "beats": [
+      "珍しい名前",
+      "正確な計算",
+      "学習していない"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s37",
+     "v": "quote",
+     "say": "Claudeのドキュメントも、頼る前にこうした詳細を慎重に検証するよう促しています。",
+     "tag": "CLAUDEドキュメント",
+     "text": "重要な詳細は慎重に検証する。",
+     "beats": [
+      "Claudeのドキュメント",
+      "検証",
+      "頼る"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s38",
+     "v": "compare",
+     "say": "自分の説明さえ誤解を招きます。平方根では手順が一致しましたが、コサインでは、していない計算をしたと主張しました。",
+     "title": "説明は信頼できるか",
+     "left": {
+      "title": "0.64の平方根",
+      "items": [
+       "手順が一致",
+       "説明は忠実"
+      ]
+     },
+     "right": {
+      "title": "大きな数のコサイン",
+      "items": [
+       "計算したと主張",
+       "証拠は見つからず"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "説明",
+      "平方根",
+      "コサイン"
+     ],
+     "src": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+     "layer": "expert"
+    },
+    {
+     "id": "s39",
+     "v": "stat",
+     "say": "訓練は大きさだけでなく振る舞いを変えます。評価者は、調整した十三億モデルを、素のGPT三より好みました。",
+     "value": "1.3B > 175B",
+     "label": "調整済み13億モデルが素の1750億GPT-3より好まれた",
+     "beats": [
+      "訓練",
+      "十三億",
+      "素のGPT三"
+     ],
+     "src": "https://arxiv.org/abs/2203.02155",
+     "layer": "expert"
+    },
+    {
+     "id": "s40",
+     "v": "quote",
+     "say": "それでも著者は、調整後も単純な間違いが残ると認めます。調整で役立つようになっても、真実の源にはなりません。",
+     "tag": "それでも間違う",
+     "text": "調整後も単純な間違いは残る。",
+     "beats": [
+      "著者",
+      "単純な間違い",
+      "真実の源"
+     ],
+     "src": "https://arxiv.org/abs/2203.02155",
+     "layer": "expert"
+    },
+    {
+     "id": "s41",
+     "v": "stat",
+     "say": "もう一つの限界です。モデルが見られるのは今の文脈にあるものだけ、つまりあなたが渡した文章です。",
+     "value": "文脈",
+     "label": "今、見えているもの",
+     "beats": [
+      "限界",
+      "文脈",
+      "渡した文章"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    }
+   ]
+  },
+  {
+   "title": "どうすればいいか",
+   "scenes": [
+    {
+     "id": "s42",
+     "v": "flow",
+     "say": "簡単な決め方です。答えをすぐ確認できますか。できるなら下書きを使います。できないなら出典を足して検証します。",
+     "title": "判断の目安",
+     "nodes": [
+      "確認は簡単？",
+      "はい：下書きを使う",
+      "いいえ：出典を足す"
+     ],
+     "caption": "確認が難しいほど出典が要る",
+     "beats": [
+      "確認",
+      "下書き",
+      "出典を足し"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s43",
+     "v": "compare",
+     "say": "間違った答えのコストを考えます。映画の勧めが外れても安く済みますが、薬の量が違えば済みません。",
+     "title": "低リスクと高リスク",
+     "left": {
+      "title": "低リスク",
+      "items": [
+       "映画案、ブレスト",
+       "ざっと見れば十分"
+      ]
+     },
+     "right": {
+      "title": "高リスク",
+      "items": [
+       "薬の量、期限、法的主張",
+       "出典と照合"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "コスト",
+      "映画",
+      "薬の量"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s44",
+     "v": "points",
+     "say": "必ず出典を確かめる答えは三種類。薬の量、期限、そして法的な主張です。確認はリスクに合わせます。",
+     "title": "必ず出典を確認",
+     "items": [
+      "薬の量",
+      "期限",
+      "法的な主張"
+     ],
+     "beats": [
+      "薬の量",
+      "期限",
+      "法的な主張"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s45",
+     "v": "points",
+     "say": "Claudeのドキュメントの三つの習慣です。分からないと言ってよいとし、正確な引用を求め、出典で検証します。",
+     "title": "3つの習慣",
+     "items": [
+      "分からないと言わせる",
+      "正確な引用を求める",
+      "出典で検証する"
+     ],
+     "beats": [
+      "分からない",
+      "引用",
+      "出典で検証"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s46",
+     "v": "stat",
+     "say": "習慣で誤りは減りますが、同じドキュメントは、なくなるわけではないと明言しています。",
+     "value": "減らす、なくせない",
+     "label": "習慣が誤りに与える効果",
+     "beats": [
+      "減り",
+      "ドキュメント",
+      "なくなるわけではない"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s47",
+     "v": "terminal",
+     "say": "こんな一文をプロンプトに貼ります。文章だけから答え、書かれていなければ、分からないと答えて。",
+     "title": "プロンプトの型",
+     "nodes": [
+      "文章だけを使う",
+      "分からないを許す",
+      "文書を貼る"
+     ],
+     "caption": "説明用に私たちが作成",
+     "beats": [
+      "貼ります",
+      "文章だけから",
+      "分からない"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "下の文章だけから答えてください。"
+       },
+       {
+        "cmd": "書かれていなければ「分からない」と答えて。"
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "これからはAIの答えを信頼できる",
+   "scenes": [
+    {
+     "id": "s48",
+     "v": "quote",
+     "say": "次回はRAG、AIに本物の文書を読ませる方法です。見逃さないよう、チャンネル登録をどうぞ。",
+     "tag": "次回予告",
+     "text": "次回：RAG、AIに本物の文書を読ませる",
+     "beats": [
+      "次回",
+      "本物の文書",
+      "チャンネル登録"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s49",
+     "v": "compare",
+     "say": "三つの誤解を直します。ネットは検索せず、ページの写しも持たず、自信ありげでも正しさの証明にはなりません。",
+     "title": "誤解と事実",
+     "left": {
+      "title": "誤解",
+      "items": [
+       "ネットを検索する",
+       "ページの写しを持つ",
+       "自信ありげなら正しい"
+      ]
+     },
+     "right": {
+      "title": "事実",
+      "items": [
+       "次の断片を予測",
+       "学習パターンを保存",
+       "自信は証拠ではない"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "ネット",
+      "写し",
+      "自信ありげ"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "id": "s50",
+     "v": "flow",
+     "say": "まとめです。学習したパターンで、次の断片を読み、点を付け、選びます。流暢でも真実とは限りません。",
+     "title": "まとめ",
+     "nodes": [
+      "読む・点を付ける・選ぶ",
+      "文章から学んだパターン",
+      "流暢は真実ではない"
+     ],
+     "caption": "強力な道具であり、百科事典ではない",
+     "beats": [
+      "まとめ",
+      "パターン",
+      "流暢"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    },
+    {
+     "id": "s51",
+     "v": "points",
+     "say": "今日試してください。チャットボットの答えを一つ選び、その中の事実を一つ確認し、次回は引用を求めます。",
+     "title": "今すぐ試す",
+     "items": [
+      "答えを一つ選ぶ",
+      "事実を一つ確認する",
+      "次回は引用を求める"
+     ],
+     "beats": [
+      "今日試して",
+      "事実を一つ確認",
+      "引用"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s52",
+     "v": "quote",
+     "say": "300回の推測と0回の調べ直しで、流暢な返答はできます。今日試すのは、信じる前に事実を一つ確認することです。",
+     "tag": "要点",
+     "text": "300回の推測、0回の検索：事実を一つ確認。",
+     "beats": [
+      "300回の推測",
+      "0回",
+      "事実を一つ確認"
+     ],
+     "src": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+    }
+   ]
+  }
+ ]
 }
