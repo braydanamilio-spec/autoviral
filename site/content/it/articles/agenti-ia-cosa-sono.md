@@ -7,7 +7,8 @@ order: 6
 resource: agents
 related: rag, claude-code, prompts
 value: Un ciclo di agente minimo con tetto ai passi, un calcolo svolto del costo in token e i modi di guasto legati alla sicurezza, collegati a fonti primarie.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Anthropic, How we built our multi-agent research system|https://www.anthropic.com/engineering/multi-agent-research-system;;Anthropic, Building effective agents|https://www.anthropic.com/engineering/building-effective-agents;;Yao et al., ReAct|https://arxiv.org/abs/2210.03629;;Model Context Protocol specification|https://modelcontextprotocol.io/specification;;Claude docs, Tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/
 format: decision-tree
 opening: number-from-a-source
 ---
@@ -120,7 +121,7 @@ Usa la [checklist gratuita per progettare un agente](@res:agents) qui sotto prim
 - Parti in sola lettura, con tetto ai passi, registro e approvazione umana per le azioni a rischio.
 - Tratta tutto ciò che l'agente legge dall'esterno come dati, non come comandi.
 
-**Fonti (controllate il 2026-12-02)**
+**Fonti (controllate il 2026-12-06)**
 
 - [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
 - [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)

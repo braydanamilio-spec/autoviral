@@ -7,7 +7,10 @@ order: 1
 resource: tokens
 related: context, caching, prompts
 value: Uno snippet verificato per contare i token, un calcolo svolto del costo di una chat che cresce e un elenco di errori tipici con link a fonti primarie.
-verified: 2026-12-02
+verified: 2026-12-04
+code_test: run
+updated: 2026-12-04
+sources: OpenAI: What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them;;OpenAI tiktoken|https://github.com/openai/tiktoken;;Anthropic: Token counting|https://platform.claude.com/docs/en/build-with-claude/token-counting;;Anthropic: Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Google Gemini API: Tokens|https://aistudio.google.com/docs/tokens
 format: myth-fact
 quiz: Quale di queste voci conta nei token di una singola richiesta in chat?|3|Oltre al messaggio che scrivi, contano anche i messaggi precedenti, le istruzioni di sistema, i file allegati, i risultati degli strumenti e la risposta stessa.|Solo il messaggio che hai appena scritto|Solo il tuo messaggio e la risposta|Istruzioni, messaggi precedenti, file, risultati degli strumenti e risposta;;Perché una risposta di due righe può costare comunque molto?|1|Alcuni modelli spendono token di ragionamento (thinking) prima di rispondere, e questi possono contare come output.|I token di ragionamento nascosti possono contare come output|Il tokenizer fattura per riga|Le risposte brevi hanno una tariffa più alta;;Un solo conteggio di token vale per tutti i fornitori?|2|No: ogni famiglia di modelli ha il proprio tokenizer e il proprio vocabolario, quindi lo stesso testo dà conteggi diversi.|Sì, il token è un'unità standard|No, ogni famiglia usa un tokenizer diverso|Solo per il testo inglese
 opening: generic-you-situation
@@ -76,7 +79,7 @@ Installa con `pip install tiktoken` e lancia lo script sul tuo testo. Conta solo
 ```python
 import tiktoken
 
-enc = tiktoken.get_encoding("o200k_base")  # controlla il README di tiktoken per la codifica del tuo modello
+enc = tiktoken.get_encoding("o200k_base")  # oppure tiktoken.encoding_for_model("gpt-4o")
 campioni = {
     "en": "Where is the nearest train station?",
     "it": "Dov'è la stazione dei treni più vicina?",   # sostituisci con un tuo testo

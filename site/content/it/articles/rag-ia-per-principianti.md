@@ -7,7 +7,8 @@ order: 5
 resource: rag
 related: context, caching, settings, choose-approach, agents
 value: Un controllo misurabile del recupero, una tabella decisionale tra incollare, RAG e fine-tuning, e modi di fallire documentati con fonti.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Lewis et al., Retrieval-Augmented Generation (2020)|https://arxiv.org/abs/2005.11401;;Liu et al., Lost in the Middle|https://arxiv.org/abs/2307.03172;;Anthropic, Introducing Contextual Retrieval|https://www.anthropic.com/news/contextual-retrieval;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;Sentence Transformers documentation|https://www.sbert.net/
 format: qa-interview
 opening: mistake
 ---
@@ -103,7 +104,7 @@ Filtra in base ai permessi di chi chiede prima del recupero, non dopo la generaz
 ## Approfondimento: rendere misurabile il recupero
 
 **D: Come faccio a sapere se il mio recupero è buono?**
-Misuralo prima di toccare il prompt. Lo schema qui sotto presuppone `pip install sentence-transformers numpy`. Il modello indicato è una comune opzione piccola e multilingue, adatta all'italiano: controlla la [documentazione di Sentence Transformers](https://www.sbert.net/) per le scelte attuali.
+Misuralo prima di toccare il prompt. Lo schema qui sotto presuppone `pip install sentence-transformers numpy`. Il modello indicato è una comune opzione piccola e multilingue, adatta all'italiano, che questa pagina non ha verificato nella documentazione: controlla la [documentazione di Sentence Transformers](https://www.sbert.net/) per le scelte attuali.
 
 ```python
 from sentence_transformers import SentenceTransformer
@@ -154,7 +155,7 @@ Usa la [checklist di partenza gratuita](@res:rag) qui sotto quando pianifichi il
 - La qualità dipende soprattutto da suddivisione, recupero e istruzioni secche.
 - Prova con un insieme fisso di domande prima di fidarti.
 
-**Fonti (controllate il 2026-12-02)**
+**Fonti (controllate il 2026-12-06)**
 
 - [Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)](https://arxiv.org/abs/2005.11401)
 - [Liu et al., Lost in the Middle](https://arxiv.org/abs/2307.03172)

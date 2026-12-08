@@ -7,7 +7,8 @@ order: 3
 resource: caching
 related: tokens, context, claude-code
 value: Aggiunge un calcolo del punto di pareggio dai moltiplicatori di prezzo pubblicati, uno snippet cache_control corretto e un manuale per il debug del tasso di hit.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Anthropic, Prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;OpenAI, Prompt caching|https://developers.openai.com/api/docs/guides/prompt-caching;;Google Gemini API, Context caching|https://aistudio.google.com/docs/caching;;Anthropic, Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows
 format: mini-project
 opening: quote-from-docs
 ---
@@ -107,7 +108,7 @@ Altri classici modi di rompere la cache: un nome utente o un ID casuale vicino a
 
 ### Tappa 5: calcola il tuo punto di pareggio (5-10 minuti)
 
-Con i moltiplicatori pubblicati da Anthropic, verificati il 2026-12-02 (scrittura 1,25x per la durata predefinita di 5 minuti, 2x per l'opzione da 1 ora, lettura 0,1x di default), il costo in unità di dimensione del prefisso per prezzo base dell'input è:
+Con i moltiplicatori pubblicati da Anthropic, verificati il 2026-12-06 (scrittura 1,25x per la durata predefinita di 5 minuti, 2x per l'opzione da 1 ora, lettura 0,1x per la maggior parte dei modelli; la documentazione elenca moltiplicatori di lettura più bassi per alcuni modelli più recenti, 0,05x per Opus 5.5 e Sonnet 5.5, quindi usa la riga del tuo modello), il costo in unità di dimensione del prefisso per prezzo base dell'input è:
 
 | Richieste entro la durata della cache (N) | Senza caching | Con caching |
 | --- | --- | --- |
@@ -152,7 +153,7 @@ Se `letti` resta a 0 quando ti aspetti delle hit, procedi in quest'ordine:
 
 Scarica qui sotto la [checklist gratuita sul prompt caching](@res:caching) per controllare i tuoi prompt prima di metterli in produzione.
 
-**Fonti (controllate il 2026-12-02)**
+**Fonti (controllate il 2026-12-06)**
 
 - [Anthropic: Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [OpenAI: Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)

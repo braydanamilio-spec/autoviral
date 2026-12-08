@@ -8,7 +8,8 @@ resource: claude-code
 related: agents, context, prompts
 seo_title: Claude Code: mini-progetto per la prima sessione
 value: Un percorso di installazione verificato, un modello di CLAUDE.md e regole di permesso allow/deny con il loro ordine di precedenza.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Claude Code quickstart|https://code.claude.com/docs/en/quickstart;;How Claude remembers your project (CLAUDE.md)|https://code.claude.com/docs/en/memory;;Configure permissions|https://code.claude.com/docs/en/permissions;;Claude Code commands reference|https://code.claude.com/docs/en/commands
 format: mini-project
 opening: generic-you-situation
 ---
@@ -34,7 +35,7 @@ git switch -c prova-claude
 
 ### Traguardo 1: installa e avvia (10 minuti)
 
-Al 2026-12-02 la [guida rapida](https://code.claude.com/docs/en/quickstart) indica come consigliato un installer nativo per macOS, Linux e WSL (`curl -fsSL https://claude.ai/install.sh | bash`), più varianti per Homebrew, WinGet e Windows. I comandi cambiano, quindi confermali su quella pagina prima di copiarli. Attenzione: `curl | bash` esegue uno script remoto, quindi leggilo prima se la tua policy lo richiede.
+Al 2026-12-06 la [guida rapida](https://code.claude.com/docs/en/quickstart) indica come consigliato un installer nativo per macOS, Linux e WSL (`curl -fsSL https://claude.ai/install.sh | bash`), più varianti per Homebrew, WinGet e Windows. I comandi cambiano, quindi confermali su quella pagina prima di copiarli. Attenzione: `curl | bash` esegue uno script remoto, quindi leggilo prima se la tua policy lo richiede.
 
 ```
 claude --version
@@ -130,7 +131,7 @@ Scarica qui sotto la [scheda gratuita su Claude Code](@res:claude-code), così t
 - I deny vincono: evita regole allow troppo larghe solo per far tacere le richieste.
 - Sessioni focalizzate: `/clear` tra un compito e l'altro, `/compact` per quelli lunghi.
 
-**Fonti (controllate il 2026-12-02)**
+**Fonti (controllate il 2026-12-06)**
 - [Guida rapida di Claude Code](https://code.claude.com/docs/en/quickstart)
 - [Come Claude ricorda il tuo progetto (CLAUDE.md)](https://code.claude.com/docs/en/memory)
 - [Configurare i permessi](https://code.claude.com/docs/en/permissions)

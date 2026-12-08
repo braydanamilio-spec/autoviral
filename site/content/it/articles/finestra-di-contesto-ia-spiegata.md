@@ -7,7 +7,8 @@ order: 2
 resource: context
 related: tokens, caching, claude-code
 value: Aggiunge una formula del budget di contesto, un modello di prompt per documenti lunghi, un test di posizione e un elenco dei modi di fallire, tutti legati a fonti primarie.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Anthropic, Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Anthropic, Prompting best practices (long context)|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;Liu et al., Lost in the Middle|https://arxiv.org/abs/2307.03172;;OpenAI Help, What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them
 format: troubleshooting
 opening: mistake
 ---
@@ -131,7 +132,7 @@ La [guida al prompting di Anthropic](https://platform.claude.com/docs/en/build-w
 
 La nostra [checklist gratuita sulla finestra di contesto](@res:context) qui sotto ti dà una breve routine da eseguire prima di incollare un documento grande o di proseguire una chat lunga. Per la struttura dei prompt, vedi le nostre [abitudini per i prompt](@guide:prompts).
 
-**Fonti (controllate il 2026-12-02)**
+**Fonti (controllate il 2026-12-06)**
 
 - [Anthropic: Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 - [Anthropic: Prompting best practices (long context)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)

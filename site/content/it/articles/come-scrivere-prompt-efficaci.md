@@ -7,7 +7,8 @@ order: 4
 resource: prompts
 related: tokens, agents, free-workflow
 value: Aggiunge un rapido schema per decidere quale abitudine applicare, un modello con delimitatori per il testo incollato, una routine di prova in cinque casi e un elenco di errori tipici con link alle guide dei fornitori.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Anthropic, Prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI, Prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;OpenAI Help, What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them
 format: teardown
 opening: question
 ---
@@ -41,7 +42,7 @@ Numeri delle abitudini usati qui sotto: 1 obiettivo e destinatario, 2 contesto m
 
 **Riga 2: "Scrivi qualcosa sul nostro nuovo abbonamento al caffè."** "Qualcosa" lascia al caso tipo di testo, scopo e invito all'azione. Il modello deve indovinare, e le sue ipotesi spesso differiscono dalle tue. *Rimedio: dichiara a cosa serve il risultato e qual è l'unico compito (abitudini 1 e 3).*
 
-**Riga 3: "Fallo bene, non troppo lungo, creativo ma professionale."** Ogni aggettivo è impossibile da misurare. "Non troppo lungo" non ha un numero, "bene" non ha un test e "creativo ma professionale" tira in due direzioni. *Rimedio: descrivi il formato e dai limiti verificabili: una tabella, cinque punti, un'email di 150 parole, campi con nome (abitudine 3).* Ancora meglio, mostra un esempio (abitudine 4). La [guida al prompting di Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) considera gli esempi uno dei modi più affidabili per orientare formato, tono e struttura e ne suggerisce diversi e vari. La [guida al prompt engineering di OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) raccomanda poche coppie di input e output differenziate.
+**Riga 3: "Fallo bene, non troppo lungo, creativo ma professionale."** Ogni aggettivo è impossibile da misurare. "Non troppo lungo" non ha un numero, "bene" non ha un test e "creativo ma professionale" tira in due direzioni. *Rimedio: descrivi il formato e dai limiti verificabili: una tabella, cinque punti, un'email di 150 parole, campi con nome (abitudine 3).* Ancora meglio, mostra un esempio (abitudine 4). La [guida al prompting di Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) considera gli esempi uno dei modi più affidabili per orientare formato, tono e struttura e ne suggerisce da 3 a 5. La [guida al prompt engineering di OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) raccomanda poche coppie di input e output differenziate.
 
 ```
 Riscrivi i nomi dei prodotti in questo stile:
@@ -156,7 +157,7 @@ Aiuta, ma non ti mette al sicuro. Se il testo incollato viene da una pagina web 
 
 Scarica qui sotto il [modello di prompt e la scheda di diagnosi](@res:prompts) gratuiti per avere queste abitudini a portata di mano.
 
-**Fonti (controllate il 2026-12-02)**
+**Fonti (controllate il 2026-12-06)**
 
 - [Anthropic: Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 - [OpenAI: Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)
