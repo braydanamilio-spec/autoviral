@@ -290,6 +290,7 @@ def attach_timing(S, durs, aligns=None):
         wt = (S.get("_words") or {}).get(i)   # free voice: aligned on the final audio
         if st is None and wt and len(wt) == len(say.split()): st = wt
         if st is None: st = SUBS.est_times(say.split(), D)
+        sc["_st"] = [tuple(x) for x in st]   # spoken-word times (the .srt cue carries `say`, so it is timed by these, not by the sub label's mapped words)
         mapped = SUBS.map_to_sub(say, st, [w for w, _, _ in sw])
         sc["_kt"] = [dict(w=w, hl=hl, glue=g, t0=a, t1=b) for (w, hl, g), (a, b) in zip(sw, mapped)]
 
@@ -1185,7 +1186,8 @@ def caption_cues(S, durs, starts):
     """One cue per scene: from the first spoken word to just after the last one (word timing already includes atempo)."""
     cues = []
     for i, sc in enumerate(S["scenes"]):
-        kt = sc.get("_kt") or []; a = starts[i] + (max(0.0, kt[0]["t0"] - 0.05) if kt else 0.05); b = min(starts[i] + durs[i] - 0.05, starts[i] + (kt[-1]["t1"] + 0.4 if kt else durs[i] - 0.2))
+        kt = [dict(t0=x[0], t1=x[1]) for x in sc.get("_st") or []] or sc.get("_kt") or []   # first/last SPOKEN word: a `sub` label whose first word is said mid-sentence opened the cue late (QC sync)
+        a = starts[i] + (max(0.0, kt[0]["t0"] - 0.05) if kt else 0.05); b = min(starts[i] + durs[i] - 0.05, starts[i] + (kt[-1]["t1"] + 0.4 if kt else durs[i] - 0.2))
         cues.append((a, max(b, a + 0.8), SUBS.plain(sc.get("say") or sc.get("sub") or "")))   # closed captions carry the spoken words (the short on-screen `sub` label is a headline, not a transcript: QC sync and CC viewers need the speech)
     return cues
 
