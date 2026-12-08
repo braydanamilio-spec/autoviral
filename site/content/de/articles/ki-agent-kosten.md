@@ -1,7 +1,7 @@
 ---
 id: agent-cost
 title: KI-Agenten-Kosten: Warum sie wachsen, wie man schätzt
-description: Eine Formel und ein Python-Skript, die einen Agentenlauf nach Schrittzahl bepreisen: Claude-API-Preise vom 2026-12-05, mit und ohne Prompt Caching.
+description: Eine Formel und ein Python-Skript, die einen Agentenlauf nach Schrittzahl bepreisen: Claude-API-Preise vom 2026-12-06, mit und ohne Prompt Caching.
 order: 202
 category: agents-tools
 tags: KI-Agent|API-Kosten|Prompt Caching
@@ -17,12 +17,12 @@ format: experiment
 opening: number-from-a-source
 date: 2026-12-09
 publish_at: 2026-12-09T09:00
-verified: 2026-12-05
+verified: 2026-12-06
 code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Claude Sonnet 5.5 kostet 2 US-Dollar pro Million Eingabe-Tokens und 10 US-Dollar pro Million Ausgabe-Tokens ([Preisseite](https://platform.claude.com/docs/en/about-claude/pricing), geprüft am 2026-12-05). Das klingt günstig. Doch ein Agentenlauf mit 20 Schritten liest unter den Annahmen unten **595.000 Eingabe-Tokens** und kostet ohne Caching etwa **1,29 US-Dollar**, mit Caching etwa **0,29 US-Dollar**. Bei hundert Läufen am Tag beträgt der Unterschied rund 100 US-Dollar.
+Claude Sonnet 5.5 kostet 2 US-Dollar pro Million Eingabe-Tokens und 10 US-Dollar pro Million Ausgabe-Tokens ([Preisseite](https://platform.claude.com/docs/en/about-claude/pricing), geprüft am 2026-12-06). Das klingt günstig. Doch ein Agentenlauf mit 20 Schritten liest unter den Annahmen unten **595.000 Eingabe-Tokens** und kostet ohne Caching etwa **1,29 US-Dollar**, mit Caching etwa **0,29 US-Dollar**. Bei hundert Läufen am Tag beträgt der Unterschied rund 100 US-Dollar.
 
 Das ist eine Rechnung aus offengelegten Annahmen, keine echte Abrechnung. Unten steht die Formel, damit du eigene Zahlen einsetzen kannst. Als schnelles Formular gibt es den [Kostenschätzer für Agenten](/de/apps/agent-cost-estimator/).
 
@@ -51,7 +51,7 @@ Auch Werkzeugdefinitionen sind Eingabe-Tokens. Die Preisseite nennt außerdem ei
 
 ## Hier verwendete Preise
 
-USD pro Million Tokens, laut [Preisseite von Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) am 2026-12-05:
+USD pro Million Tokens, laut [Preisseite von Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) am 2026-12-06:
 
 | Modell | Eingabe | 5-Minuten-Cache-Write | Cache-Read | Ausgabe |
 | --- | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ USD pro Million Tokens, laut [Preisseite von Anthropic](https://platform.claude.
 | Claude Sonnet 5.5 | 2 | 2,50 | 0,10 | 10 |
 | Claude Opus 5.5 | 4 | 5 | 0,20 | 20 |
 
-Haiku 5.5 hat für Prompts über 100.000 Tokens eine höhere Preisstufe (0,50 USD Eingabe, 2,50 USD Ausgabe). Ein langer Agentenlauf kann sie leicht überschreiten.
+Cache-Lesezugriffe kosten bei Sonnet 5.5 und Opus 5.5 das 0,05-Fache des Eingabepreises und bei Haiku 5.5 das 0,1-Fache, wie die Preisseite angibt. Haiku 5.5 hat für Prompts über 100.000 Tokens eine höhere Preisstufe (0,50 USD Eingabe, 2,50 USD Ausgabe). Ein langer Agentenlauf kann sie leicht überschreiten.
 
 ## Rechne es durch
 

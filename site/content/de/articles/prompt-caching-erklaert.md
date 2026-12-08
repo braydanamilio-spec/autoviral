@@ -7,7 +7,8 @@ order: 3
 resource: caching
 related: tokens, context, claude-code
 value: Ergänzt eine Break-even-Rechnung aus veröffentlichten Preisfaktoren, ein korrektes cache_control-Snippet und eine Anleitung zur Fehlersuche bei der Trefferquote.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Anthropic, Prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;OpenAI, Prompt caching|https://developers.openai.com/api/docs/guides/prompt-caching;;Google Gemini API, Context caching|https://aistudio.google.com/docs/caching;;Anthropic, Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows
 format: mini-project
 opening: quote-from-docs
 ---
@@ -105,7 +106,7 @@ Weitere typische Cache-Killer: ein Name oder eine Zufalls-ID weit oben, umsortie
 
 ### Meilenstein 5: den Break-even ausrechnen (5 bis 10 Minuten)
 
-Mit den veröffentlichten Faktoren von Anthropic, Stand 2026-12-02 (Schreiben 1,25-fach bei der Standarddauer von 5 Minuten, 2-fach bei der Ein-Stunden-Option, Lesen standardmäßig 0,1-fach), ergeben sich die Kosten in Einheiten von Präfixgröße mal Basispreis der Eingabe:
+Mit den veröffentlichten Faktoren von Anthropic, Stand 2026-12-06 (Schreiben 1,25-fach bei der Standarddauer von 5 Minuten, 2-fach bei der Ein-Stunden-Option, Lesen bei den meisten Modellen 0,1-fach; die Dokumentation nennt für einige neuere Modelle niedrigere Lesefaktoren, 0,05-fach für Opus 5.5 und Sonnet 5.5, nimm also die Zeile deines Modells), ergeben sich die Kosten in Einheiten von Präfixgröße mal Basispreis der Eingabe:
 
 | Anfragen innerhalb der Cache-Dauer (N) | Ohne Caching | Mit Caching |
 | --- | --- | --- |
@@ -152,7 +153,7 @@ Mit der kostenlosen [Checkliste zu Prompt Caching](@res:caching) unten prüfst d
 
 ## Quellen
 
-Zuletzt geprüft: 2026-12-02.
+Zuletzt geprüft: 2026-12-06.
 
 - [Anthropic: Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [OpenAI: Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)

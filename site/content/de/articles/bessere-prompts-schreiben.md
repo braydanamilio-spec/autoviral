@@ -7,7 +7,8 @@ order: 4
 resource: prompts
 related: tokens, agents, free-workflow
 value: Eine kurze Entscheidungshilfe, welche Gewohnheit du zuerst anwendest, dazu eine Vorlage mit Trennzeichen für eingefügten Text, eine Testroutine mit fünf Fällen und eine Liste typischer Fehlerbilder mit Links zu den Leitfäden der Anbieter.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Anthropic, Prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI, Prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;OpenAI Help, What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them
 format: teardown
 opening: question
 ---
@@ -41,7 +42,7 @@ Die Gewohnheiten, auf die verwiesen wird: 1 Ziel und Zielgruppe, 2 fehlender Kon
 
 **Zeile 2: „Schreib etwas über unser neues Kaffee-Abo.“** „Etwas“ überlässt Textsorte, Zweck und Handlungsaufforderung dem Zufall. Das Modell muss raten, und seine Vermutungen weichen oft von deinen ab. *Korrektur: Sag, wofür das Ergebnis dient und was genau die Aufgabe ist (Gewohnheiten 1 und 3).*
 
-**Zeile 3: „Mach es gut, nicht zu lang, kreativ aber seriös.“** Jedes Adjektiv ist unmessbar. „Nicht zu lang“ hat keine Zahl, „gut“ keinen Test, und „kreativ aber seriös“ zieht in zwei Richtungen. *Korrektur: Beschreibe das Format und gib prüfbare Grenzen vor: eine Tabelle, fünf Stichpunkte, eine E-Mail mit 150 Wörtern, benannte Felder (Gewohnheit 3).* Noch besser ist ein Beispiel (Gewohnheit 4). Anthropic nennt Beispiele in seinem [Leitfaden zum Prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) einen der verlässlichsten Wege, Format, Ton und Struktur zu steuern, und empfiehlt mehrere unterschiedliche. Der [Prompt-Engineering-Leitfaden von OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) rät zu einigen abwechslungsreichen Paaren aus Eingabe und Ausgabe.
+**Zeile 3: „Mach es gut, nicht zu lang, kreativ aber seriös.“** Jedes Adjektiv ist unmessbar. „Nicht zu lang“ hat keine Zahl, „gut“ keinen Test, und „kreativ aber seriös“ zieht in zwei Richtungen. *Korrektur: Beschreibe das Format und gib prüfbare Grenzen vor: eine Tabelle, fünf Stichpunkte, eine E-Mail mit 150 Wörtern, benannte Felder (Gewohnheit 3).* Noch besser ist ein Beispiel (Gewohnheit 4). Anthropic nennt Beispiele in seinem [Leitfaden zum Prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) einen der verlässlichsten Wege, Format, Ton und Struktur zu steuern, und empfiehlt 3 bis 5 Beispiele. Der [Prompt-Engineering-Leitfaden von OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) rät zu einigen abwechslungsreichen Paaren aus Eingabe und Ausgabe.
 
 ```
 Schreibe Produktnamen in diesem Stil um:
@@ -160,7 +161,7 @@ Lade dir den kostenlosen [Spickzettel mit Prompt-Vorlage und Fehlerdiagnose](@re
 
 ## Quellen
 
-Zuletzt geprüft: 2026-12-02.
+Zuletzt geprüft: 2026-12-06.
 
 - [Anthropic: Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 - [OpenAI: Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)

@@ -7,14 +7,18 @@ order: 1
 resource: tokens
 related: context, caching, prompts
 value: Ergänzt ein geprüftes Skript zum Token-Zählen, eine durchgerechnete Kostenrechnung für wachsende Chats und eine Liste typischer Fehlerbilder mit Links zu Primärquellen.
-verified: 2026-12-02
+verified: 2026-12-04
+code_test: run
+updated: 2026-12-04
+sources: OpenAI: What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them;;OpenAI tiktoken|https://github.com/openai/tiktoken;;Anthropic: Token counting|https://platform.claude.com/docs/en/build-with-claude/token-counting;;Anthropic: Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Google Gemini API: Tokens|https://aistudio.google.com/docs/tokens
 format: myth-fact
+quiz: Was zählt bei einer Chat-Anfrage zu den Tokens?|3|Neben deiner getippten Nachricht zählen auch frühere Nachrichten, Systemanweisungen, angehängte Dateien, Werkzeugergebnisse und die Antwort selbst.|Nur die Nachricht, die du gerade getippt hast|Nur deine Nachricht und die Antwort|Anweisungen, frühere Nachrichten, Dateien, Werkzeugergebnisse und die Antwort;;Warum kann eine zweizeilige Antwort trotzdem teuer sein?|1|Manche Modelle verbrauchen vor der Antwort Tokens zum Nachdenken (Thinking), und die können auf die Ausgabe angerechnet werden.|Verdeckte Denk-Tokens können als Ausgabe zählen|Der Tokenizer berechnet pro Zeile|Kurze Antworten werden zu einem höheren Satz abgerechnet;;Kann man einer Token-Zahl bei jedem Anbieter trauen?|2|Nein: Jede Modellfamilie hat einen eigenen Tokenizer mit eigenem Vokabular, derselbe Text ergibt also unterschiedliche Zahlen.|Ja, ein Token ist eine einheitliche Einheit|Nein, jede Familie zerlegt anders|Nur bei englischem Text
 opening: generic-you-situation
 ---
 
 Du kopierst einen langen Bericht in einen Chat, bittest um eine Zusammenfassung, bekommst eine kurze Antwort und gehst davon aus, dass das wenig gekostet hat. Dann erscheint eine Nutzungswarnung, die API-Rechnung fällt höher aus als gedacht, oder eine Fehlermeldung sagt, die maximale Kontextlänge sei überschritten. Kaputt ist nichts. Du hast in Wörtern gerechnet, das Modell rechnet in **Tokens**.
 
-Ein Token ist ein kleines Textstück, das ein Modell liest und schreibt. Zerlegt wird der Text von einem Programm namens Tokenizer. Unten findest du sechs Annahmen, die uns am häufigsten begegnen. Zu jeder steht, was stimmt, und wo du es nachprüfen kannst.
+Ein Token ist ein kleines Textstück, das ein Modell liest und schreibt. Zerlegt wird der Text von einem Programm namens Tokenizer. Unten findest du sechs verbreitete Annahmen, die du prüfen solltest. Zu jeder steht, was stimmt, und wo du es nachprüfen kannst.
 
 ## Sechs Irrtümer über Tokens
 
@@ -22,16 +26,15 @@ Ein Token ist ein kleines Textstück, das ein Modell liest und schreibt. Zerlegt
 
 **Was stimmt:** Kurze, häufige Wörter sind oft ein einziges Token. Lange Wörter, seltene Namen, Zahlen und Satzzeichen brauchen dagegen mehrere. Als Faustregel für normalen englischen Text nennt OpenAI etwa vier Zeichen oder rund drei Viertel eines Wortes pro Token.
 
-**Beleg:** Die Hilfeseite [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) nennt die Regel und weist darauf hin, dass die Zahlen schwanken. Nimm sie nur für Überschlagsrechnungen:
+**Beleg:** Die Hilfeseite [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) nennt die Regel und weist darauf hin, dass die Zahlen schwanken. Die Größen unten sind unsere Rechnung nach dieser Regel, keine Messwerte. Nimm sie nur für Überschlagsrechnungen:
 
-| Text | Grobe Größe in Tokens |
+| Englischer Text | Grobe Größe in Tokens |
 | --- | --- |
-| Ein kurzer Satz | 15 bis 25 |
 | Ein Absatz mit etwa 100 Wörtern | 130 bis 140 |
 | Eine Seite mit etwa 500 Wörtern | 650 bis 700 |
 | Ein Artikel mit 5.000 Wörtern | 6.500 bis 7.000 |
 
-Die Werte gelten für Englisch. Bei deutschem Text rechne mit mehr, wie Irrtum 5 zeigt.
+Die Werte gelten für Englisch. Bei anderen Sprachen rechne mit mehr, wie Irrtum 5 zeigt.
 
 ### Irrtum 2: „Tokens sind nur das, was ich tippe“
 
@@ -51,11 +54,19 @@ Die Werte gelten für Englisch. Bei deutschem Text rechne mit mehr, wie Irrtum 5
 
 **Beleg:** Anthropic erklärt das Zählen für Claude in der [Dokumentation zum Token-Zählen](https://platform.claude.com/docs/en/build-with-claude/token-counting). OpenAIs Open-Source-Bibliothek [tiktoken](https://github.com/openai/tiktoken) deckt die OpenAI-Kodierungen ab, und Google beschreibt [Gemini-Tokens](https://aistudio.google.com/docs/tokens) separat. Laut Anthropic nutzen Claude 4.7 und neuere Modelle einen neuen Tokenizer, der für denselben Text grob 30 % mehr Tokens erzeugt. Eine alte Schätzung kann nach einem Modellwechsel also falsch sein.
 
-### Irrtum 5: „Deutsch und Code kosten genauso viel wie Englisch“
+### Irrtum 5: „Andere Sprachen und Code kosten genauso viel wie Englisch“
 
-**Was stimmt:** Tokenizer entstehen aus riesigen Textsammlungen, in denen meist Englisch überwiegt. Deutsche Wörter zerfallen deshalb häufiger in mehrere Teile, vor allem die langen Komposita. Ein Wort wie „Donaudampfschifffahrtsgesellschaft“ wird in viele Stücke zerlegt, und auch Umlaute und das „ß“ können zusätzliche Tokens kosten. Code und eingerücktes JSON verteuern sich durch Einrückung, Klammern, Anführungszeichen und lange Namen. Einen Faktor, dem du blind trauen könntest, gibt es nicht.
+**Was stimmt:** Tokenizer entstehen aus riesigen Textsammlungen, in denen meist Englisch überwiegt. Vietnamesisch und viele andere Sprachen zerfallen deshalb häufiger in mehrere Teile. Code und eingerücktes JSON verteuern sich durch Einrückung, Klammern, Anführungszeichen und lange Namen. Einen Faktor, dem du blind trauen könntest, gibt es nicht.
 
-**Beleg:** Die OpenAI-Hilfeseite oben vermerkt, dass die Zahlen je nach Sprache variieren. Eine eigene Messreihe haben wir hier nicht gefahren. Die sichere Gewohnheit lautet: den eigenen Text messen (nächster Abschnitt).
+**Beleg:** Wir haben 5 Paare englischer und vietnamesischer Sätze mit gleicher Bedeutung geschrieben und mit tiktoken 0.14.0 gezählt (2026-12-03). Summen:
+
+| Dieselben 5 Sätze | cl100k_base | o200k_base |
+| --- | --- | --- |
+| Englisch | 53 | 53 |
+| Vietnamesisch (NFC, die übliche Form) | 111 (2,09x) | 77 (1,45x) |
+| Vietnamesisch (NFD, getrennte Akzentzeichen) | 227 (4,28x) | 191 (3,60x) |
+
+Die Sätze und das Skript stehen im [Quellcode der Seite](https://github.com/braydanamilio-spec/autoviral/blob/main/scripts/measure_vi_tokens.py). Das ist eine kleine Stichprobe mit nur zwei OpenAI-Kodierungen, lies sie also als Beispiel und miss deinen eigenen Text (nächster Abschnitt). Wirkt eine Zahl auffallend hoch, normalisiere mit `unicodedata.normalize("NFC", text)` auf NFC.
 
 ### Irrtum 6: „Die Token-Zahl ist exakt“
 
@@ -70,7 +81,7 @@ Installiere die Bibliothek mit `pip install tiktoken` und lass dieses Skript üb
 ```python
 import tiktoken
 
-enc = tiktoken.get_encoding("o200k_base")  # Kodierung deines Modells im tiktoken-README prüfen
+enc = tiktoken.get_encoding("o200k_base")  # oder tiktoken.encoding_for_model("gpt-4o")
 samples = {
     "en": "Where is the nearest train station?",
     "de": "Wo ist der nächstgelegene Hauptbahnhof?",   # durch eigenen Text ersetzen
@@ -92,11 +103,11 @@ Stellst du im selben Chat eine Folgefrage, schicken viele Apps den gesamten bish
 
 **Wie das Zählen funktioniert.** Die meisten Tokenizer arbeiten mit einer Variante von Byte Pair Encoding: Häufige Zeichenfolgen werden zu einem Eintrag im Vokabular, seltene werden zerlegt. Darum kann `Wasser` ein Token sein und ein ungewöhnlicher Nachname mehrere.
 
-**Kosten eines langen Chats (Annahmen genannt).** Angenommen, ein Chat beginnt mit einem System-Prompt von 1.000 Tokens, jede Runde fügt 500 Tokens hinzu (deine Nachricht plus Antwort), und es gibt kein Caching. Runde *n* sendet dann etwa 1.000 + 500 x (n - 1) Eingabe-Tokens. Über 10 Runden werden rund 32.500 Eingabe-Tokens berechnet, obwohl der Chat am Ende nur etwa 6.000 Tokens lang ist. Die Kosten ergeben sich aus `(Eingabe x Preis_ein + Ausgabe x Preis_aus) / 1.000.000`, mit den Preisen pro Million Tokens von der Preisseite deines Anbieters.
+**Kosten eines langen Chats (Annahmen genannt).** Angenommen, ein Chat beginnt mit einem System-Prompt von 1.000 Tokens, jede Runde fügt 500 Tokens hinzu (deine Nachricht plus Antwort), und es gibt kein Caching. Runde *n* sendet dann etwa 1.000 + 500 x (n - 1) Eingabe-Tokens. (Diese Vereinfachung ignoriert deine neue Nachricht in der Runde, die gerade gesendet wird.) Über 10 Runden werden rund 32.500 Eingabe-Tokens berechnet, obwohl der Chat am Ende nur etwa 6.000 Tokens lang ist. Die Kosten ergeben sich aus `(Eingabe x Preis_ein + Ausgabe x Preis_aus) / 1.000.000`, mit den Preisen pro Million Tokens von der Preisseite deines Anbieters.
 
 **Fehlerbilder, auf die du achten solltest:**
 
-- Schätzungen aus Wortzahlen bei deutschem Text, Code oder JSON.
+- Schätzungen aus Wortzahlen bei Vietnamesisch, Deutsch, Code oder JSON.
 - Vergessene versteckte Eingaben wie Werkzeugdefinitionen, System-Prompts und abgerufene Dokumente.
 - Ein zu niedriges Ausgabelimit, das die Antwort mitten im Satz abschneidet.
 - Eine alte Schätzung, die nach einem Tokenizer-Wechsel des Anbieters weiterverwendet wird.
@@ -112,9 +123,11 @@ Stellst du im selben Chat eine Folgefrage, schicken viele Apps den gesamten bish
 
 Eine Seite zum Aufhängen gefällig? Lade dir das kostenlose [Token-Spickzettel-PDF](@res:tokens) weiter unten herunter und leg es neben die Tastatur.
 
+*Aktualisiert 2026-12-04: unsere Messung zu Vietnamesisch ergänzt, eine Schätzung ohne Quelle entfernt.*
+
 ## Quellen
 
-Zuletzt geprüft: 2026-12-02.
+Zuletzt geprüft: 2026-12-04.
 
 - [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
 - [OpenAI tiktoken auf GitHub](https://github.com/openai/tiktoken)

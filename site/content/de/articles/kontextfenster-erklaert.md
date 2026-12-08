@@ -7,7 +7,8 @@ order: 2
 resource: context
 related: tokens, caching, claude-code
 value: Ergänzt eine Formel für das Kontextbudget, eine Prompt-Vorlage für lange Dokumente, einen Selbsttest zur Position im Kontext und eine Liste typischer Fehlerbilder, alles an Primärquellen belegt.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Anthropic, Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Anthropic, Prompting best practices (long context)|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;Liu et al., Lost in the Middle|https://arxiv.org/abs/2307.03172;;OpenAI Help, What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them
 format: troubleshooting
 opening: mistake
 ---
@@ -134,7 +135,7 @@ Die kostenlose [Checkliste zum Kontextfenster](@res:context) unten gibt dir eine
 
 ## Quellen
 
-Zuletzt geprüft: 2026-12-02.
+Zuletzt geprüft: 2026-12-06.
 
 - [Anthropic: Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 - [Anthropic: Prompting best practices (long context)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)

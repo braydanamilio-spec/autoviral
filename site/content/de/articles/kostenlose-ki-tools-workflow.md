@@ -6,7 +6,8 @@ date: 2026-11-25
 order: 8
 resource: free-workflow
 value: Eine Vorlage für ein Limit-Protokoll und eine Regel, wann du zahlst oder das Tool wechselst, gestützt auf die aktuellen Limit- und Datenkontroll-Seiten der Anbieter selbst.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Gemini Notebook (NotebookLM) usage limits|https://support.google.com/notebooklm/answer/17670842;;Gemini Notebook (NotebookLM) plans|https://support.google.com/notebooklm/answer/16213268;;OpenAI, Data controls in ChatGPT|https://help.openai.com/en/articles/7730893-data-controls-faq;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 related: prompts, tokens, rag
 format: checklist
 opening: command-or-code
@@ -73,7 +74,7 @@ Diese eine Zeile ist die nützlichste Gewohnheit in diesem Artikel: ein **Limit-
 
 ## Vertiefung: was die Primärquellen sagen und wann sich Bezahlen lohnt
 
-**Stand 2026-12-02.** Googles Hilfeseiten nennen NotebookLM inzwischen „Gemini Notebook“. Die [Seite zu den Nutzungslimits](https://support.google.com/notebooklm/answer/17670842) nennt für die kostenlose „Standard“-Stufe keine feste Zahl, sagt, dass sich das Kontingent alle 5 Stunden bis zu einem Wochenlimit erneuert, und warnt, dass sich Limits ändern können. Die [Seite zu den Tarifen](https://support.google.com/notebooklm/answer/16213268) nennt ohne Tarif 100 Notizbücher pro Nutzer und 50 Quellen pro Notizbuch. Laut [Datenkontrollen-FAQ von OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) ist die Einstellung „Das Modell für alle verbessern“ bei persönlichen Konten standardmäßig an und lässt sich abschalten, ohne den Verlauf zu verlieren. Einen Vergleich der großen Assistenten findest du im [Vergleich ChatGPT, Claude und Gemini](@guide:compare).
+**Stand 2026-12-06.** Googles Hilfeseiten nennen NotebookLM inzwischen „Gemini Notebook“. Die [Seite zu den Nutzungslimits](https://support.google.com/notebooklm/answer/17670842) nennt für die kostenlose „Standard“-Stufe keine feste Zahl, sagt, dass sich das Kontingent alle 5 Stunden bis zu einem Wochenlimit erneuert, und warnt, dass sich Limits ändern können. Die [Seite zu den Tarifen](https://support.google.com/notebooklm/answer/16213268) nennt ohne Tarif 100 Notizbücher pro Nutzer und 50 Quellen pro Notizbuch. Laut [Datenkontrollen-FAQ von OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) ist die Einstellung „Das Modell für alle verbessern“ bei persönlichen Konten standardmäßig an und lässt sich abschalten, ohne den Verlauf zu verlieren, und beschreibt die Datenweitergabe in persönlichen Workspaces von ChatGPT Free, Plus und Pro als standardmäßig aktiviert. Einen Vergleich der großen Assistenten findest du im [Vergleich ChatGPT, Claude und Gemini](@guide:compare).
 
 **Faustregel: wann zahlen?** Zahle nur, wenn alle drei Punkte zutreffen: Dasselbe Limit bremst dich mindestens wöchentlich, die Aufgabe bringt oder spart dir Geld, und kein kostenloses Tool deckt diese Phase ab. Sonst wechselst du die Tools je nach Phase. Der Preis dafür: Das Wechseln kostet Kopierzeit, und deine Notizen müssen in einer einfachen Datei liegen, die dir gehört.
 
@@ -98,7 +99,7 @@ Lade dir unten die kostenlose Workflow-Checkliste herunter (@res:free-workflow) 
 
 ## Quellen
 
-Zuletzt geprüft: 2026-12-02.
+Zuletzt geprüft: 2026-12-06.
 
 - [Gemini Notebook (NotebookLM): Nutzungslimits](https://support.google.com/notebooklm/answer/17670842)
 - [Gemini Notebook (NotebookLM): Tarife](https://support.google.com/notebooklm/answer/16213268)

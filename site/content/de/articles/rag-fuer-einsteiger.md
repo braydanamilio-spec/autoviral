@@ -7,7 +7,8 @@ order: 5
 resource: rag
 related: context, caching, settings, choose-approach, agents
 value: Ergänzt eine Entscheidungstabelle, eine 15-zeilige Trefferquoten-Prüfung für das Retrieval, belegte Fehlerbilder (verwaiste Chunks, Positionsverzerrung, vergiftete Dokumente, Zugriffslecks) und einen Abschnitt zu den Grenzen.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Lewis et al., Retrieval-Augmented Generation (2020)|https://arxiv.org/abs/2005.11401;;Liu et al., Lost in the Middle|https://arxiv.org/abs/2307.03172;;Anthropic, Introducing Contextual Retrieval|https://www.anthropic.com/news/contextual-retrieval;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;Sentence Transformers documentation|https://www.sbert.net/
 format: qa-interview
 opening: mistake
 ---
@@ -103,7 +104,7 @@ Filtere nach den Berechtigungen der fragenden Person vor dem Retrieval, nicht na
 ## Für Neugierige: Retrieval messbar machen
 
 **F: Woher weiß ich, ob mein Retrieval etwas taugt?**
-Miss es, bevor du am Prompt schraubst. Die Skizze setzt `pip install sentence-transformers numpy` voraus. Der Modellname ist eine gängige kleine Option, aktuelle Alternativen findest du in der [Dokumentation von Sentence Transformers](https://www.sbert.net/).
+Miss es, bevor du am Prompt schraubst. Die Skizze setzt `pip install sentence-transformers numpy` voraus. Der Modellname ist eine gängige kleine Option, die diese Seite nicht in der Dokumentation bestätigt hat; aktuelle Alternativen findest du in der [Dokumentation von Sentence Transformers](https://www.sbert.net/).
 
 ```python
 from sentence_transformers import SentenceTransformer
@@ -156,7 +157,7 @@ Mit der kostenlosen [Starter-Checkliste für RAG](@res:rag) unten planst du dein
 
 ## Quellen
 
-Zuletzt geprüft: 2026-12-02.
+Zuletzt geprüft: 2026-12-06.
 
 - [Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)](https://arxiv.org/abs/2005.11401)
 - [Liu et al., Lost in the Middle](https://arxiv.org/abs/2307.03172)
