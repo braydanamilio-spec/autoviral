@@ -1,7 +1,7 @@
 {
  "outro": {
-  "takeaway": "Trích dẫn, từng phần, kiểm ba ý.",
-  "action": "Mở ba trang được ghi trong bản tóm tắt.",
+  "takeaway": "Mỗi nhận định đều dẫn tới một trang bạn mở được.",
+  "action": "Mở ba trang mà bản tóm tắt dẫn ra.",
   "next": "Viết lời nhắc tốt hơn"
  },
  "lang": "vi",
@@ -17,22 +17,35 @@
  },
  "chapters": [
   {
-   "title": "Mở đầu",
+   "title": "Bảy mươi sáu hay năm mươi tư?",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Bản tóm tắt AI rất mượt: sự thật còn đủ không? Đọc rất trôi, nhưng có thể một con số đã đổi. Cuối video, bạn có 3 bước để kiểm tra.",
+     "say": "Vì sao độ chính xác tụt từ 76 xuống 54 phần trăm? Chỉ vì một dữ kiện đổi vị trí.",
      "lines": [
-      "TÓM TẮT RẤT MƯỢT",
-      "SỰ THẬT CÒN ĐỦ?"
+      "76% → 54%",
+      "DỮ KIỆN Ở GIỮA?"
      ],
-     "tag": "AI + TỆP PDF DÀI",
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+     "tag": "AI + PDF DÀI",
+     "hook": {
+      "from": 76,
+      "from_label": "% ĐÚNG: DỮ KIỆN Ở ĐẦU",
+      "to": 54,
+      "to_label": "% ĐÚNG: DỮ KIỆN Ở GIỮA"
+     },
+     "beats": [
+      "76",
+      "54",
+      "vị trí"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172"
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "Đây là vấn đề. Bạn thấy câu văn mượt và giọng tự tin. Bạn không thấy ý đó lấy từ trang nào, hay con số có bị đổi lặng lẽ không. Vậy hãy bắt mô hình đưa bằng chứng.",
+     "say": "Bản tóm tắt PDF cũng ẩn rủi ro ấy. Bạn thấy câu văn mượt. Bạn không thấy trang gốc, hay con số bị đổi.",
      "title": "THẤY VÀ KHÔNG THẤY",
      "left": {
       "title": "Bạn thấy",
@@ -44,32 +57,65 @@
      "right": {
       "title": "Bạn không thấy",
       "items": [
-       "Ý đó từ trang nào",
-       "Con số có bị đổi"
+       "Ý lấy từ trang nào",
+       "Số có bị đổi không"
       ]
      },
      "bad_left": false,
      "beats": [
-      "mượt",
-      "trang"
+      "câu văn mượt",
+      "trang gốc",
+      "con số bị đổi"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s03",
+     "v": "stat",
+     "say": "Cách sửa gồm ba bước, và bước cuối là ba nhận định bạn tự kiểm với trang gốc.",
+     "value": "3 BƯỚC",
+     "label": "chốt: tự kiểm 3 nhận định",
+     "beats": [
+      "ba bước",
+      "ba nhận định",
+      "trang gốc"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s04",
      "v": "points",
-     "say": "Đây là kế hoạch. Một: xin trích dẫn kèm số trang. Hai: tóm tắt từng phần một. Ba: tự kiểm ba nhận định với bản gốc. Sau đó ta bàn giới hạn, kể cả một bài báo nổi tiếng.",
+     "say": "Một: xin trích dẫn kèm số trang. Hai: tóm tắt từng phần một. Ba: tự kiểm ba nhận định.",
      "title": "KẾ HOẠCH 3 BƯỚC",
      "items": [
       "Trích dẫn kèm số trang",
-      "Tóm tắt từng phần",
+      "Từng phần một",
       "Tự kiểm 3 nhận định"
      ],
      "beats": [
       "trích dẫn",
       "từng phần",
-      "kiểm"
+      "kiểm ba nhận định"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s05",
+     "v": "flow",
+     "say": "Trước hết, vì sao PDF dài dễ trượt. Rồi ba bước. Rồi bài báo đứng sau hai con số đầu.",
+     "title": "LỘ TRÌNH",
+     "nodes": [
+      "Vì sao trượt",
+      "3 bước",
+      "Bài báo"
+     ],
+     "caption": "Ba phần, theo thứ tự",
+     "beats": [
+      "PDF dài dễ trượt",
+      "ba bước",
+      "bài báo"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172"
     }
    ]
   },
@@ -77,29 +123,45 @@
    "title": "Vì sao PDF dài dễ trượt",
    "scenes": [
     {
+     "id": "s06",
      "v": "stat",
-     "say": "Trước hết là kích thước. Tài liệu PDF của Anthropic nói mỗi trang thường tốn 1500 đến 3000 token, chỉ tính phần chữ. Mỗi trang còn vào dưới dạng ảnh, thêm tối đa 1568 token.",
+     "say": "Trước hết là kích thước. Tài liệu PDF của Anthropic nói một trang thường tốn từ một nghìn năm trăm đến ba nghìn token chữ.",
      "value": "1500–3000",
-     "label": "token mỗi trang, chỉ tính chữ",
+     "label": "token chữ mỗi trang",
      "beats": [
-      "1500",
-      "ảnh"
+      "kích thước",
+      "một nghìn năm trăm",
+      "ba nghìn"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
     },
     {
+     "id": "s07",
+     "v": "stat",
+     "say": "Mỗi trang còn được đưa vào dưới dạng ảnh, thêm tối đa một nghìn năm trăm sáu mươi tám token nữa.",
+     "value": "≤ 1568",
+     "label": "token ảnh thêm mỗi trang",
+     "beats": [
+      "dạng ảnh",
+      "tối đa",
+      "một nghìn năm trăm sáu mươi tám"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+     "id": "s08",
      "v": "compare",
-     "say": "Ví dụ giả định: một báo cáo 300 trang. Ở mức 1500 token mỗi trang, là 450000 token. Ở mức 3000, là 900000 token. Mới chỉ tính chữ, và bạn chưa hỏi gì.",
-     "title": "VÍ DỤ GIẢ ĐỊNH: 300 TRANG",
+     "say": "Giả định báo cáo ba trăm trang: một nghìn năm trăm mỗi trang thì bốn trăm năm mươi nghìn token. Ba nghìn thì chín trăm nghìn.",
+     "title": "GIẢ ĐỊNH: BÁO CÁO 300 TRANG",
      "left": {
-      "title": "Ở 1500 mỗi trang",
+      "title": "Mỗi trang 1500",
       "items": [
        "300 × 1500",
        "= 450000 token"
       ]
      },
      "right": {
-      "title": "Ở 3000 mỗi trang",
+      "title": "Mỗi trang 3000",
       "items": [
        "300 × 3000",
        "= 900000 token"
@@ -107,52 +169,70 @@
      },
      "bad_left": false,
      "beats": [
-      "450000",
-      "900000"
+      "ba trăm trang",
+      "bốn trăm năm mươi nghìn",
+      "chín trăm nghìn"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
     },
     {
+     "id": "s09",
      "v": "points",
-     "title": "GIỚI HẠN CỦA MỘT YÊU CẦU",
+     "say": "Một yêu cầu nhận tối đa sáu trăm trang với cửa sổ một triệu token, nhưng chỉ một trăm trang với hai trăm nghìn.",
+     "title": "GIỚI HẠN MỘT YÊU CẦU",
      "items": [
-      "Tối đa 100 trang",
-      "Dễ đầy sớm",
-      "Tối đa 600 trang",
-      "PDF dày vẫn đầy"
+      "Cửa sổ 1M token: tối đa 600 trang",
+      "Cửa sổ 200K token: tối đa 100 trang",
+      "PDF dày đầy sớm hơn"
      ],
-     "say": "Theo tài liệu, một yêu cầu nhận tối đa 600 trang với mô hình cửa sổ một triệu token, và 100 trang với mô hình 200 nghìn. Trang chỉ là một giới hạn. PDF dày chữ có thể đầy cửa sổ trước.",
-     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
      "beats": [
-      "600",
-      "100"
-     ]
+      "sáu trăm trang",
+      "một triệu",
+      "một trăm trang"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
     },
     {
+     "id": "s10",
      "v": "quote",
-     "say": "Nhưng vừa khít chưa có nghĩa là hiểu. Tài liệu nói thêm ngữ cảnh chưa chắc tốt hơn: token càng nhiều, độ chính xác và khả năng nhớ càng giảm. Họ gọi là context rot.",
-     "tag": "LỜI CỦA TÀI LIỆU",
-     "text": "Nhiều ngữ cảnh hơn chưa chắc tốt hơn.",
+     "say": "Và nhét vừa chưa phải là hiểu. Tài liệu cảnh báo thêm ngữ cảnh chưa chắc đã tốt hơn.",
+     "tag": "TỪ TÀI LIỆU",
+     "text": "Thêm ngữ cảnh chưa chắc tốt hơn.",
      "beats": [
-      "token",
+      "nhét vừa",
+      "ngữ cảnh",
+      "tốt hơn"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    },
+    {
+     "id": "s11",
+     "v": "stat",
+     "say": "Khi số token tăng, độ chính xác và khả năng nhớ lại giảm dần. Tài liệu gọi hiệu ứng này là context rot.",
+     "value": "CONTEXT ROT",
+     "label": "nhiều token hơn, chính xác và nhớ lại kém đi",
+     "beats": [
+      "số token",
+      "nhớ lại giảm",
       "context rot"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
     },
     {
+     "id": "s12",
      "v": "flow",
-     "say": "Hình dung thế này, đây là minh họa, không phải số đo. Đầu vào dài, trí nhớ mờ dần, và chỗ trống được lấp bằng câu văn nghe hợp lý.",
-     "title": "MINH HỌA: CHỖ HỎNG",
+     "say": "Hình dung, như minh họa chứ không phải số đo: đầu vào dài, trí nhớ mờ hơn, và chỗ trống được lấp bằng chữ nghe hợp lý.",
+     "title": "MINH HỌA: KHOẢNG TRỐNG",
      "nodes": [
-      "Tài liệu dài vào",
-      "Nhớ mờ dần",
-      "Chỗ trống bị lấp"
+      "Đầu vào dài",
+      "Nhớ mờ hơn",
+      "Lấp chỗ trống"
      ],
      "caption": "Minh họa, không phải số đo",
      "beats": [
-      "dài",
-      "mờ",
-      "trống"
+      "đầu vào dài",
+      "mờ hơn",
+      "chỗ trống"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     }
@@ -162,115 +242,168 @@
    "title": "Bước 1: trích dẫn kèm trang",
    "scenes": [
     {
+     "id": "s13",
      "v": "quote",
-     "say": "Bước một. Với tài liệu dài, hướng dẫn của Anthropic là bảo mô hình trích các đoạn liên quan trước, rồi mới làm việc. Nhờ vậy nó bám vào văn bản thật và bỏ phần còn lại.",
+     "say": "Bước một. Hướng dẫn của Anthropic cho tài liệu dài là yêu cầu mô hình trích những đoạn liên quan trước.",
      "tag": "HƯỚNG DẪN CHÍNH THỨC",
-     "text": "Trích các đoạn liên quan trước, rồi mới trả lời.",
+     "text": "Trích đoạn liên quan trước, rồi trả lời.",
      "beats": [
-      "trích",
-      "trả lời"
+      "bước một",
+      "tài liệu dài",
+      "trích"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
+     "id": "s14",
+     "v": "flow",
+     "say": "Cách này giữ mô hình bám vào văn bản thật: tìm đoạn văn, ghi rõ từng trang, rồi mới trả lời.",
+     "title": "TRÍCH DẪN TRƯỚC",
+     "nodes": [
+      "Tìm đoạn văn",
+      "Ghi từng trang",
+      "Rồi trả lời"
+     ],
+     "caption": "Bằng chứng trước câu trả lời",
+     "beats": [
+      "tìm đoạn văn",
+      "ghi rõ từng trang",
+      "mới trả lời"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s15",
      "v": "terminal",
-     "say": "Đây là lời nhắc để chép. Trích các đoạn trả lời câu hỏi. Ghi số trang cho mỗi đoạn. Nếu không có, nói là không tìm thấy đoạn nào. Rồi chỉ dùng các đoạn đó để trả lời.",
-     "title": "LỜI NHẮC: TRÍCH TRƯỚC",
+     "say": "Đây là lời nhắc để sao chép. Trích các đoạn trả lời câu hỏi của tôi, và ghi số trang cho mỗi trích dẫn.",
+     "title": "LỜI NHẮC: TRÍCH DẪN TRƯỚC",
      "nodes": [
       "Trích trước",
-      "Ghi số trang",
-      "Trả lời từ đoạn trích"
+      "Thêm số trang"
      ],
-     "caption": "Mẫu do mình viết, dựa trên tài liệu",
-     "beats": [
-      "Trích",
-      "trang",
-      "không"
-     ],
+     "caption": "Mẫu do chúng tôi viết từ tài liệu",
      "term": {
-      "title": "mẫu do mình viết",
+      "title": "mẫu của chúng tôi",
       "cwd": "~",
       "lines": [
        {
         "out": "> Trích các đoạn trả lời câu hỏi."
        },
        {
-        "out": "> Mỗi đoạn kèm số trang."
-       },
-       {
-        "out": "> Không có thì ghi \"Không tìm thấy\"."
-       },
-       {
-        "out": "> Rồi chỉ dùng các đoạn trích để trả lời."
+        "out": "> Ghi số trang cho mỗi trích dẫn."
        }
       ]
      },
+     "beats": [
+      "lời nhắc để sao chép",
+      "các đoạn",
+      "số trang"
+     ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s16",
+     "v": "terminal",
+     "say": "Nếu không có đoạn nào, hãy nói không tìm thấy trích dẫn liên quan. Rồi chỉ trả lời dựa trên những trích dẫn đó.",
+     "title": "LỜI NHẮC: TRÍCH DẪN TRƯỚC",
+     "nodes": [
+      "Trích trước",
+      "Thêm số trang",
+      "Chỉ dựa trích dẫn"
+     ],
+     "caption": "Mẫu do chúng tôi viết từ tài liệu",
+     "term": {
+      "title": "mẫu của chúng tôi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "> Trích các đoạn trả lời câu hỏi."
+       },
+       {
+        "out": "> Ghi số trang cho mỗi trích dẫn."
+       },
+       {
+        "out": "> Không có? Nói \"Không có trích dẫn\"."
+       },
+       {
+        "out": "> Rồi chỉ trả lời từ trích dẫn."
+       }
+      ]
+     },
+     "beats": [
+      "không có đoạn nào",
+      "không tìm thấy trích dẫn",
+      "những trích dẫn đó"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s17",
      "v": "points",
-     "say": "Vì sao thêm số trang? Bạn mở đúng trang trong vài giây. Một câu bịa sẽ không tìm thấy ở đó. Và nếu mô hình không trích được, nhận định đó chưa có bằng chứng.",
+     "say": "Vì sao cần số trang? Bạn mở đúng trang trong vài giây. Câu trích bịa sẽ không có ở đó. Không có trích dẫn nghĩa là chưa có bằng chứng.",
      "title": "VÌ SAO CẦN SỐ TRANG",
      "items": [
-      "Mở đúng trang ngay",
-      "Câu bịa không khớp",
-      "Không trích được: chưa có bằng chứng"
+      "Mở đúng trang",
+      "Trích bịa sẽ không khớp",
+      "Không trích dẫn: chưa có bằng chứng"
      ],
      "beats": [
-      "mở",
-      "bịa",
-      "bằng chứng"
+      "đúng trang",
+      "trích bịa",
+      "chưa có bằng chứng"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s18",
      "v": "quote",
-     "say": "Thêm một dòng nữa: cho phép nói không biết. Hướng dẫn của Anthropic nói cho phép sự không chắc chắn có thể giảm mạnh thông tin sai. Hãy viết: nếu PDF không nói, trả lời là không có trong tài liệu.",
-     "tag": "CHO PHÉP NÓI KHÔNG BIẾT",
-     "text": "Không có trong tài liệu thì nói là không có.",
+     "say": "Hãy cho phép mô hình nói tôi không biết. Hướng dẫn nói điều này có thể giảm mạnh thông tin sai.",
+     "tag": "ĐƯỢC PHÉP NÓI KHÔNG",
+     "text": "Không có trong tài liệu thì nói rõ.",
      "beats": [
-      "không biết",
-      "không có"
+      "tôi không biết",
+      "giảm mạnh",
+      "thông tin sai"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s19",
      "v": "compare",
-     "say": "So sánh hai cách. Tóm tắt thường cho bạn văn mượt mà không có gì để kiểm. Trích dẫn trước đặt bằng chứng cạnh mỗi ý, nên kiểm tra nhanh hơn nhiều.",
-     "title": "TÓM TẮT THƯỜNG vs TRÍCH TRƯỚC",
+     "say": "Bản tóm tắt thường cho văn mượt mà không gì để kiểm. Trích dẫn trước đặt bằng chứng cạnh mỗi ý, nên kiểm rất nhanh.",
+     "title": "TÓM TẮT THƯỜNG vs TRÍCH DẪN TRƯỚC",
      "left": {
       "title": "Tóm tắt thường",
       "items": [
        "Văn mượt",
-       "Không có gì để kiểm"
+       "Không gì để kiểm"
       ]
      },
      "right": {
-      "title": "Trích trước",
+      "title": "Trích dẫn trước",
       "items": [
-       "Đoạn trích kèm trang",
-       "Kiểm tra nhanh"
+       "Trích dẫn kèm trang",
+       "Kiểm rất nhanh"
       ]
      },
      "bad_left": true,
      "beats": [
-      "mượt",
-      "bằng chứng"
+      "tóm tắt thường",
+      "bằng chứng",
+      "nhanh"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "points",
-     "say": "Một lời cảnh báo. Chính hướng dẫn của Anthropic nói các kỹ thuật này giảm bịa đáng kể nhưng không loại bỏ hết. Vậy hãy mở trang và so từng chữ.",
-     "title": "TRÍCH DẪN VẪN CÓ THỂ SAI",
-     "items": [
-      "Mở trang, đừng tin ngay",
-      "Trích có thể bị sửa nhẹ",
-      "Giảm lỗi, không về 0"
-     ],
+     "id": "s20",
+     "v": "stat",
+     "say": "Lưu ý: hướng dẫn nói các cách này làm giảm ảo giác nhưng không loại bỏ hoàn toàn. Ít lỗi hơn, không phải bằng không.",
+     "value": "ÍT HƠN ≠ KHÔNG",
+     "label": "trích dẫn giảm lỗi, không hết lỗi",
      "beats": [
-      "giảm",
-      "không"
+      "làm giảm",
+      "không loại bỏ",
+      "bằng không"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     }
@@ -280,111 +413,147 @@
    "title": "Bước 2: từng phần một",
    "scenes": [
     {
+     "id": "s21",
      "v": "flow",
-     "say": "Bước hai. Đừng đưa cả tệp PDF một lần. Chia theo chương hay đề mục. Tóm tắt mỗi phần, kèm trích dẫn và trang. Rồi gộp các ghi chú ngắn thành một bản.",
+     "say": "Bước hai. Đừng đưa cả PDF vào một lần. Chia theo chương, tóm tắt từng phần, rồi gộp lại.",
      "title": "TỪNG PHẦN MỘT",
      "nodes": [
       "Chia theo chương",
       "Tóm tắt từng phần",
-      "Gộp các ghi chú"
+      "Gộp ghi chú"
      ],
-     "caption": "Tài liệu cũng gợi ý chia PDF dày thành các phần",
+     "caption": "Tài liệu cũng gợi ý chia PDF dày",
      "beats": [
-      "Chia",
-      "Tóm tắt",
-      "Gộp"
+      "chia theo chương",
+      "tóm tắt từng phần",
+      "gộp"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
     },
     {
+     "id": "s22",
      "v": "terminal",
-     "say": "Lời nhắc cho mỗi phần rất ngắn. Chỉ phần ba, trang 41 đến 58. Năm gạch đầu dòng. Mỗi dòng một đoạn trích kèm trang. Không dùng kiến thức bên ngoài.",
+     "say": "Lời nhắc cho một phần: chỉ phần ba, trang bốn mươi mốt đến năm mươi tám, trong năm gạch đầu dòng.",
      "title": "LỜI NHẮC CHO MỘT PHẦN",
      "nodes": [
       "Một phần",
-      "5 ý",
-      "Có trang"
+      "5 ý"
      ],
-     "caption": "Ví dụ minh họa",
-     "beats": [
-      "phần ba",
-      "trang",
-      "bên ngoài"
-     ],
+     "caption": "Một minh họa",
      "term": {
-      "title": "ví dụ minh họa",
+      "title": "minh họa",
       "cwd": "~",
       "lines": [
        {
         "out": "Chỉ phần 3 (trang 41–58)."
        },
        {
-        "out": "5 gạch đầu dòng, mỗi dòng:"
-       },
-       {
-        "out": "một đoạn trích + số trang."
-       },
-       {
-        "out": "Không dùng kiến thức bên ngoài."
+        "out": "5 ý, mỗi ý có:"
        }
       ]
      },
+     "beats": [
+      "phần ba",
+      "bốn mươi mốt đến năm mươi tám",
+      "năm gạch đầu dòng"
+     ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s23",
+     "v": "terminal",
+     "say": "Mỗi ý có một trích dẫn và số trang của nó. Và tuyệt đối không dùng kiến thức bên ngoài.",
+     "title": "LỜI NHẮC CHO MỘT PHẦN",
+     "nodes": [
+      "Một phần",
+      "5 ý",
+      "Có số trang"
+     ],
+     "caption": "Một minh họa",
+     "term": {
+      "title": "minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Chỉ phần 3 (trang 41–58)."
+       },
+       {
+        "out": "5 ý, mỗi ý có:"
+       },
+       {
+        "out": "một trích dẫn + số trang."
+       },
+       {
+        "out": "Không kiến thức bên ngoài."
+       }
+      ]
+     },
+     "beats": [
+      "một trích dẫn",
+      "số trang",
+      "kiến thức bên ngoài"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s24",
      "v": "points",
-     "say": "Đến bước gộp, chỉ đưa cho mô hình các ghi chú ngắn, cùng đoạn trích và số trang. Dặn nó giữ nguyên mọi số trang. Bản tóm tắt cuối được viết từ ghi chú đã kiểm, không phải từ PDF thô, và vẫn kiểm được.",
-     "title": "BƯỚC GỘP: LÝ LẼ CỦA MÌNH",
+     "say": "Khi gộp, chỉ đưa cho mô hình các ghi chú ngắn của bạn, và bảo nó giữ nguyên mọi số trang.",
+     "title": "GỘP: LẬP LUẬN CỦA TA",
      "items": [
-      "Chỉ đưa các ghi chú đã kiểm",
-      "Giữ nguyên mọi số trang",
+      "Chỉ đưa ghi chú đã kiểm",
+      "Giữ mọi số trang",
       "Bản cuối vẫn kiểm được"
      ],
      "beats": [
-      "ghi chú",
-      "số trang"
+      "khi gộp",
+      "ghi chú ngắn",
+      "mọi số trang"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
+     "id": "s25",
      "v": "compare",
-     "say": "Vì sao cách này tốt? Đây là lý lẽ của mình, không phải số đo. Mỗi phần nhỏ hơn nhiều, nên mô hình ít thứ để lẫn, và mỗi ghi chú đủ nhỏ để bạn kiểm.",
-     "title": "LÝ LẼ CỦA MÌNH",
+     "say": "Lập luận của ta, không phải phép đo: phần nhỏ ít gây nhầm lẫn hơn, và ghi chú nhỏ dễ kiểm.",
+     "title": "LẬP LUẬN CỦA TA",
      "left": {
       "title": "Một lời nhắc lớn",
       "items": [
-       "Cả tệp một lần",
-       "PDF dày đầy cửa sổ"
+       "Cả PDF một lần",
+       "Trang dày đầy cửa sổ"
       ]
      },
      "right": {
-      "title": "Từng phần",
+      "title": "Từng phần một",
       "items": [
        "Mỗi lần một phần",
        "Ghi chú nhỏ, dễ kiểm"
       ]
      },
      "bad_left": true,
+     "layer": "expert",
      "beats": [
-      "nhỏ",
-      "kiểm"
+      "không phải phép đo",
+      "phần nhỏ",
+      "dễ kiểm"
      ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
-     "layer": "expert"
+     "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
     },
     {
+     "id": "s26",
      "v": "points",
-     "say": "Một cái bẫy: ý nằm vắt qua ranh giới hai phần. Một bảng có thể bắt đầu ở phần này và kết thúc ở phần sau. Hãy chừa vài dòng gối nhau, rồi kiểm tên và số sau khi gộp.",
-     "title": "COI CHỪNG RANH GIỚI",
+     "say": "Một cái bẫy: bảng có thể bắt đầu ở phần này và kết thúc ở phần sau. Gối vài dòng, rồi kiểm lại số.",
+     "title": "CHÚ Ý CHỖ NỐI",
      "items": [
-      "Ý vắt qua hai phần",
-      "Chừa vài dòng gối nhau",
-      "Kiểm tên và số sau khi gộp"
+      "Dữ kiện nằm giữa hai phần",
+      "Gối vài dòng",
+      "Kiểm lại tên, số"
      ],
      "beats": [
       "bảng",
-      "gối",
-      "số"
+      "gối vài dòng",
+      "kiểm lại số"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
     }
@@ -394,113 +563,197 @@
    "title": "Bước 3: kiểm ba nhận định",
    "scenes": [
     {
+     "id": "s27",
      "v": "points",
-     "say": "Bước ba. Chọn ba nhận định trong bản tóm tắt. Một con số hay ngày tháng. Một tên người hoặc một câu trích. Và một ý làm bạn bất ngờ. Ý bất ngờ đáng kiểm nhất.",
+     "say": "Bước ba. Chọn ba nhận định: một số hoặc ngày, một tên hoặc trích dẫn, và một điều làm bạn bất ngờ.",
      "title": "CHỌN 3 NHẬN ĐỊNH",
      "items": [
-      "1 con số hoặc ngày",
-      "1 tên hoặc câu trích",
-      "1 ý làm bạn bất ngờ"
+      "1 số hoặc ngày",
+      "1 tên hoặc trích dẫn",
+      "1 điều làm bạn bất ngờ"
      ],
      "beats": [
-      "con số",
-      "tên",
+      "số hoặc ngày",
+      "tên hoặc trích dẫn",
       "bất ngờ"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s28",
+     "v": "quote",
+     "say": "Hãy kiểm điều bất ngờ kỹ nhất. Nếu nhận định đó sai, cách bạn đọc cả tài liệu sẽ khác.",
+     "tag": "QUY TẮC CỦA TA",
+     "text": "Kiểm kỹ nhất điều bất ngờ.",
+     "beats": [
+      "bất ngờ",
+      "sai",
+      "cả tài liệu"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s29",
      "v": "terminal",
-     "say": "Muốn mô hình tự kiểm, dùng cách trong tài liệu. Với mỗi nhận định, tìm một đoạn trích hỗ trợ. Không có đoạn trích thì xóa nhận định, và đánh dấu bằng ngoặc vuông.",
+     "say": "Để mô hình tự kiểm: với mỗi nhận định, hãy tìm một trích dẫn trực tiếp ủng hộ nó.",
      "title": "LỜI NHẮC TỰ KIỂM",
      "nodes": [
       "Mỗi nhận định",
-      "Tìm đoạn trích",
-      "Không có thì xóa"
+      "Tìm trích dẫn"
      ],
-     "caption": "Giảm lỗi, chưa loại bỏ hết",
-     "beats": [
-      "trích",
-      "xóa"
-     ],
+     "caption": "Từ hướng dẫn chính thức",
      "term": {
-      "title": "theo hướng dẫn chính thức",
+      "title": "từ hướng dẫn chính thức",
       "cwd": "~",
       "lines": [
        {
         "out": "Với mỗi nhận định trong bản tóm tắt:"
        },
        {
-        "out": "tìm một đoạn trích nguyên văn hỗ trợ nó."
+        "out": "tìm trích dẫn trực tiếp ủng hộ nó."
+       }
+      ]
+     },
+     "beats": [
+      "tự kiểm",
+      "mỗi nhận định",
+      "trích dẫn trực tiếp"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s30",
+     "v": "terminal",
+     "say": "Không có trích dẫn? Thì xóa nhận định đó, và đánh dấu chỗ xóa bằng ngoặc vuông trống.",
+     "title": "LỜI NHẮC TỰ KIỂM",
+     "nodes": [
+      "Mỗi nhận định",
+      "Tìm trích dẫn",
+      "Không có: xóa"
+     ],
+     "caption": "Giảm lỗi, không hết lỗi",
+     "term": {
+      "title": "từ hướng dẫn chính thức",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Với mỗi nhận định trong bản tóm tắt:"
        },
        {
-        "out": "Không có đoạn trích? Xóa nhận định."
+        "out": "tìm trích dẫn trực tiếp ủng hộ nó."
+       },
+       {
+        "out": "Không có? Xóa nhận định."
        },
        {
         "out": "Đánh dấu chỗ xóa bằng []."
        }
       ]
      },
+     "beats": [
+      "không có trích dẫn",
+      "xóa",
+      "ngoặc vuông trống"
+     ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s31",
      "v": "flow",
-     "say": "Rồi đến phần của con người. Mở trang được ghi, đọc đoạn trích trong ngữ cảnh, và đối chiếu con số hay tên. Nếu một nhận định sai, coi cả phần đó đáng ngờ và chạy lại.",
+     "say": "Rồi đến phần của con người: mở trang được dẫn, đọc câu trích trong ngữ cảnh, và đối chiếu số hay tên.",
      "title": "KIỂM 3 NHẬN ĐỊNH",
      "nodes": [
-      "Chọn 3 nhận định",
-      "Mở trang được ghi",
+      "Mở trang được dẫn",
+      "Đọc trong ngữ cảnh",
       "Khớp, hoặc đánh dấu sai"
      ],
-     "caption": "Một nhận định sai: chạy lại phần đó",
+     "caption": "Sai một: chạy lại phần đó",
      "beats": [
-      "Mở",
-      "Khớp",
-      "chạy lại"
+      "mở trang được dẫn",
+      "trong ngữ cảnh",
+      "đối chiếu"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s32",
      "v": "compare",
-     "say": "Một ví dụ giả định. Bản tóm tắt nói thử nghiệm kéo dài 12 tuần, ghi trang 14. Bạn mở trang 14 và thấy 8 tuần. Đó là một lần lệch. Bạn chạy lại phần đó, và kiểm các nhận định khác của nó.",
-     "title": "VÍ DỤ GIẢ ĐỊNH: MỘT LẦN LỆCH",
+     "say": "Một ví dụ giả định: bản tóm tắt nói mười hai tuần, dẫn trang mười bốn. Trang mười bốn thật ra ghi tám tuần.",
+     "title": "GIẢ ĐỊNH: MỘT CHỖ LỆCH",
      "left": {
       "title": "Bản tóm tắt nói",
       "items": [
        "12 tuần",
-       "Ghi trang 14"
+       "Dẫn trang 14"
       ]
      },
      "right": {
       "title": "Trang 14 ghi",
       "items": [
        "8 tuần",
-       "Lệch: chạy lại"
+       "Không khớp"
       ]
      },
      "bad_left": true,
      "beats": [
-      "12",
-      "trang 14",
-      "8"
+      "mười hai tuần",
+      "trang mười bốn",
+      "tám tuần"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "points",
-     "title": "3 LẦN KIỂM LÀ MẪU, KHÔNG PHẢI BẰNG CHỨNG",
-     "items": [
-      "Bắt lỗi rõ nhanh",
-      "Trích dẫn thật hay bịa",
-      "Các ý còn lại đều đúng",
-      "Không sót ý quan trọng"
-     ],
-     "say": "Hãy thật thà về ý nghĩa của ba lần kiểm. Chúng bắt lỗi rõ ràng nhanh, và cho biết trích dẫn có thật không. Chúng không chứng minh các ý còn lại đúng. Với hợp đồng hay bài y khoa, hãy tự đọc các trang chính.",
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "id": "s33",
+     "v": "stat",
+     "say": "Đó là sai một trong ba. Hãy chạy lại cả phần đó, và kiểm cả các nhận định khác của nó.",
+     "value": "1 TRONG 3",
+     "label": "nhận định sai: chạy lại phần đó",
      "beats": [
-      "thật",
-      "chứng minh"
-     ]
+      "sai một",
+      "chạy lại",
+      "nhận định khác"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s34",
+     "v": "compare",
+     "say": "Hãy thành thật về ba lần kiểm. Chúng bắt lỗi rõ và trích dẫn giả rất nhanh. Chúng không chứng minh phần còn lại đúng.",
+     "title": "3 LẦN KIỂM: MỘT MẪU",
+     "left": {
+      "title": "Chúng cho thấy",
+      "items": [
+       "Lỗi rõ, rất nhanh",
+       "Trích dẫn có thật không"
+      ]
+     },
+     "right": {
+      "title": "Không chứng minh được",
+      "items": [
+       "Mọi nhận định khác đều đúng",
+       "Không sót gì quan trọng"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "lỗi rõ",
+      "trích dẫn giả",
+      "không chứng minh"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s35",
+     "v": "quote",
+     "say": "Với hợp đồng hay bài báo y khoa, hãy tự đọc các trang chính. Một mẫu không phải bằng chứng.",
+     "tag": "RỦI RO CAO",
+     "text": "Một mẫu không phải bằng chứng.",
+     "beats": [
+      "hợp đồng",
+      "trang chính",
+      "bằng chứng"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     }
    ]
   },
@@ -508,183 +761,316 @@
    "title": "Đi sâu: lạc ở giữa",
    "scenes": [
     {
+     "id": "s36",
      "v": "quote",
-     "say": "Giờ đi sâu hơn. Năm 2023, nhóm của Liu công bố bài báo có tên tạm dịch là lạc ở giữa, sau đó đăng trên tạp chí TACL. Họ đo cách mô hình dùng đầu vào dài.",
-     "tag": "BÀI BÁO · TACL 2024",
-     "text": "Mô hình dùng đầu vào dài chưa vững.",
+     "say": "Giờ đi sâu hơn. Năm hai nghìn không trăm hai mươi ba, Nelson Liu cùng cộng sự công bố bài báo Lost in the Middle.",
+     "tag": "BÀI BÁO · 2023",
+     "text": "Lost in the Middle",
+     "layer": "expert",
      "beats": [
-      "2023",
-      "TACL"
+      "hai nghìn không trăm hai mươi ba",
+      "Nelson Liu",
+      "Lost in the Middle"
      ],
-     "src": "https://aclanthology.org/2024.tacl-1.9/",
-     "layer": "expert"
+     "src": "https://arxiv.org/abs/2307.03172"
     },
     {
+     "id": "s37",
+     "v": "stat",
+     "say": "Sau đó bài đăng trên tạp chí TACL, tập mười hai, năm hai nghìn không trăm hai mươi bốn.",
+     "value": "TACL 2024",
+     "label": "tạp chí, tập 12",
+     "layer": "expert",
+     "beats": [
+      "TACL",
+      "tập mười hai",
+      "hai nghìn không trăm hai mươi bốn"
+     ],
+     "src": "https://aclanthology.org/2024.tacl-1.9/"
+    },
+    {
+     "id": "s38",
      "v": "flow",
-     "say": "Bài kiểm tra: đưa mô hình 10, 20 hoặc 30 tài liệu, nhưng chỉ một tài liệu chứa đáp án. Rồi di chuyển tài liệu đó: đầu, giữa, cuối. Và đo tỉ lệ trả lời đúng.",
-     "title": "CÁCH ĐO",
+     "say": "Cách thử: mười, hai mươi hoặc ba mươi tài liệu, chỉ một tài liệu có đáp án, và họ dời tài liệu đó đi khắp nơi.",
+     "title": "CÁCH HỌ THỬ",
      "nodes": [
       "10, 20 hoặc 30 tài liệu",
       "Một tài liệu có đáp án",
-      "Đổi vị trí, đo độ đúng"
+      "Dời chỗ, đo kết quả"
      ],
-     "caption": "Bài đo hỏi đáp nhiều tài liệu",
+     "caption": "Hỏi đáp, NaturalQuestions-Open",
+     "layer": "expert",
      "beats": [
-      "10",
-      "một",
-      "đo"
+      "mười, hai mươi hoặc ba mươi",
+      "chỉ một",
+      "dời"
      ],
-     "src": "https://arxiv.org/abs/2307.03172",
-     "layer": "expert"
+     "src": "https://arxiv.org/abs/2307.03172"
     },
     {
+     "id": "s39",
      "v": "stat",
-     "say": "Kết quả là đường cong hình chữ U. Đúng nhiều nhất khi đáp án ở đầu hoặc cuối, và tụt khi nó ở giữa. Mô hình làm cho ngữ cảnh dài cũng không thoát.",
+     "say": "Kết quả: một đường cong hình chữ U. Độ chính xác cao nhất ở đầu hoặc cuối, và thấp nhất ở giữa.",
      "value": "HÌNH CHỮ U",
-     "label": "cao ở đầu và cuối, tụt ở giữa",
+     "label": "cao ở đầu và cuối, thấp ở giữa",
+     "layer": "expert",
      "beats": [
-      "đầu",
-      "giữa"
+      "chữ U",
+      "đầu hoặc cuối",
+      "ở giữa"
      ],
-     "src": "https://arxiv.org/abs/2307.03172",
-     "layer": "expert"
+     "src": "https://arxiv.org/abs/2307.03172"
     },
     {
+     "id": "s40",
      "v": "compare",
-     "say": "Đây là số thật từ bài báo, cho một mô hình, GPT-3.5-Turbo, với 20 tài liệu. Đáp án ở tài liệu đầu: đúng 75,8 phần trăm. Ở tài liệu thứ mười: đúng 53,8 phần trăm.",
+     "say": "GPT ba chấm năm Turbo, hai mươi tài liệu: đáp án ở đầu, bảy mươi lăm phẩy tám phần trăm. Đáp án thứ mười, năm mươi ba phẩy tám.",
      "title": "20 TÀI LIỆU, MỘT MÔ HÌNH",
      "left": {
       "title": "Đáp án ở tài liệu 1",
       "items": [
-       "đúng 75,8%",
+       "Đúng 75,8%",
        "Vị trí tốt nhất"
       ]
      },
      "right": {
       "title": "Đáp án ở tài liệu 10",
       "items": [
-       "đúng 53,8%",
-       "Gần chính giữa"
+       "Đúng 53,8%",
+       "Gần giữa"
       ]
      },
      "bad_left": true,
+     "layer": "expert",
      "beats": [
-      "75,8",
-      "53,8"
+      "hai mươi tài liệu",
+      "bảy mươi lăm phẩy tám",
+      "năm mươi ba phẩy tám"
      ],
-     "src": "https://arxiv.org/abs/2307.03172",
-     "layer": "expert"
+     "src": "https://arxiv.org/abs/2307.03172"
     },
     {
+     "id": "s41",
      "v": "stat",
-     "say": "Và đây là điều đáng chú ý. Không đưa tài liệu nào, cùng mô hình đó đạt 56,1 phần trăm. Vậy khi đáp án nằm ở giữa, thêm tài liệu còn cho kết quả thấp hơn không thêm.",
+     "say": "Còn khi không có tài liệu nào, chính mô hình đó đạt năm mươi sáu phẩy một phần trăm.",
      "value": "56,1%",
-     "label": "độ đúng khi không có tài liệu nào",
+     "label": "chính xác khi không có tài liệu",
+     "layer": "expert",
      "beats": [
-      "56,1",
-      "không"
+      "không có tài liệu",
+      "mô hình đó",
+      "năm mươi sáu phẩy một"
      ],
-     "src": "https://arxiv.org/abs/2307.03172",
-     "layer": "expert"
+     "src": "https://arxiv.org/abs/2307.03172"
     },
     {
+     "id": "s42",
+     "v": "quote",
+     "say": "Vậy khi đáp án ở giữa, thêm tài liệu cho điểm thấp hơn so với không thêm gì cả.",
+     "tag": "ĐIỀU ĐÁNG NGẠC NHIÊN",
+     "text": "Đáp án ở giữa: tệ hơn không tài liệu.",
+     "layer": "expert",
+     "beats": [
+      "ở giữa",
+      "thấp hơn",
+      "không thêm gì"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172"
+    },
+    {
+     "id": "s43",
      "v": "compare",
-     "say": "Giữ phạm vi cho trung thực. Đó là các mô hình năm 2023, đo trên hỏi đáp và một bài tra cứu khóa giá trị. Có mô hình làm bài tra cứu hoàn hảo. Bài báo không nói mô hình hôm nay ra sao, cũng không nói PDF của bạn sẽ hỏng.",
+     "say": "Giữ phạm vi trung thực: mô hình năm hai nghìn không trăm hai mươi ba, bài hỏi đáp. Không đoán được mô hình nay.",
      "title": "PHẠM VI TRUNG THỰC",
      "left": {
       "title": "Bài báo cho thấy",
       "items": [
-       "Mô hình năm 2023",
-       "Hỏi đáp, tra cứu khóa giá trị"
+       "Mô hình đời 2023",
+       "Hỏi đáp, tra cứu khóa-giá trị"
       ]
      },
      "right": {
-      "title": "Bài báo không nói",
+      "title": "Không cho thấy",
       "items": [
-       "Mô hình hôm nay ra sao",
+       "Mô hình nay hoạt động ra sao",
        "PDF của bạn sẽ hỏng"
       ]
      },
      "bad_left": false,
+     "layer": "expert",
      "beats": [
-      "2023",
-      "hôm nay"
+      "hai nghìn không trăm hai mươi ba",
+      "hỏi đáp",
+      "mô hình nay"
      ],
-     "src": "https://arxiv.org/abs/2307.03172",
-     "layer": "expert"
+     "src": "https://arxiv.org/abs/2307.03172"
     },
     {
+     "id": "s44",
      "v": "points",
-     "say": "Vậy làm gì? Đặt phần quan trọng nhất ở đầu hoặc cuối lời nhắc. Ưu tiên các phần nhỏ. Và tự thử: giấu một sự thật đã biết vào giữa tài liệu, xem bản tóm tắt có giữ lại không.",
-     "title": "DÙNG THẾ NÀO",
+     "say": "Nên làm gì: đặt tài liệu chính ở đầu hoặc cuối, ưu tiên phần nhỏ, và thử với một dữ kiện giấu kín.",
+     "title": "LÀM GÌ VỚI ĐIỀU NÀY",
      "items": [
-      "Phần quan trọng ở đầu hoặc cuối",
-      "Ưu tiên các phần nhỏ",
-      "Tự thử: giấu 1 sự thật ở giữa"
+      "Tài liệu chính ở đầu hoặc cuối",
+      "Ưu tiên phần nhỏ",
+      "Thử: giấu 1 dữ kiện ở giữa"
      ],
+     "layer": "expert",
      "beats": [
-      "đầu",
-      "nhỏ",
-      "giấu"
+      "đầu hoặc cuối",
+      "phần nhỏ",
+      "dữ kiện giấu kín"
      ],
-     "src": "https://arxiv.org/abs/2307.03172",
-     "layer": "expert"
+     "src": "https://arxiv.org/abs/2307.03172"
     },
     {
+     "id": "s45",
      "v": "stat",
-     "say": "Anthropic còn khuyên đặt tài liệu dài ở trên, trước câu hỏi. Câu hỏi ở cuối có thể cải thiện chất lượng tới 30 phần trăm trong thử nghiệm của họ.",
-     "value": "30%",
-     "label": "tối đa, trong thử nghiệm của Anthropic, khi câu hỏi nằm cuối",
+     "say": "Anthropic cũng khuyên đặt tài liệu dài lên trên, câu hỏi ở cuối: tốt hơn đến ba mươi phần trăm trong thử nghiệm của họ.",
+     "value": "ĐẾN 30%",
+     "label": "trong thử nghiệm của Anthropic, câu hỏi ở cuối",
+     "layer": "expert",
      "beats": [
-      "30",
-      "cuối"
+      "tài liệu dài lên trên",
+      "câu hỏi ở cuối",
+      "ba mươi phần trăm"
      ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
-     "layer": "expert"
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s46",
+     "v": "terminal",
+     "say": "Hãy chạy bài thử dữ kiện giấu kín: chọn một dữ kiện bạn biết, ở trang giữa, tóm tắt, và xem nó còn sống sót không.",
+     "title": "BÀI THỬ DỮ KIỆN GIẤU KÍN",
+     "nodes": [
+      "Chọn dữ kiện",
+      "Trang giữa",
+      "Còn không?"
+     ],
+     "caption": "Bài thử của ta, không từ bài báo",
+     "term": {
+      "title": "bài thử của bạn",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "1. Chọn dữ kiện bạn biết có trong PDF"
+       },
+       {
+        "out": "2. Nó nằm ở trang giữa"
+       },
+       {
+        "out": "3. Tóm tắt cả PDF"
+       },
+       {
+        "out": "4. Dữ kiện còn đó không?"
+       }
+      ]
+     },
+     "layer": "expert",
+     "beats": [
+      "dữ kiện giấu kín",
+      "trang giữa",
+      "sống sót"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172"
     }
    ]
   },
   {
-   "title": "Tóm tắt",
+   "title": "Từ nay, mỗi ý đều dẫn tới một trang",
    "scenes": [
     {
+     "id": "s47",
+     "v": "quote",
+     "say": "Tập sau: viết lời nhắc tốt hơn cho mọi việc. Hãy đăng ký để không bỏ lỡ.",
+     "tag": "TẬP SAU",
+     "text": "Tiếp theo: viết lời nhắc tốt hơn",
+     "beats": [
+      "tập sau",
+      "lời nhắc tốt hơn",
+      "đăng ký"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s48",
      "v": "flow",
-     "say": "Tóm lại. Xin trích dẫn kèm số trang. Tóm tắt từng phần một. Kiểm ba nhận định với bản gốc. Mỗi bước làm lỗi dễ bị bắt hơn, nhưng không bước nào làm lỗi thành không thể. Và bài báo nhắc: giữa một đầu vào dài là chỗ dễ hụt nhất trong các phép đo của họ.",
+     "say": "Tóm lại: trích dẫn kèm số trang, từng phần một, rồi tự kiểm ba nhận định.",
      "title": "TÓM TẮT",
      "nodes": [
-      "Trích dẫn kèm trang",
+      "Trích dẫn + trang",
       "Từng phần một",
       "Kiểm 3 nhận định"
      ],
-     "caption": "Rồi tự mở trang gốc",
+     "caption": "Rồi tự mở trang ra xem",
      "beats": [
-      "trích dẫn",
-      "từng phần",
-      "ba"
+      "tóm lại",
+      "từng phần một",
+      "ba nhận định"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s49",
      "v": "points",
-     "say": "Vậy bản tóm tắt mượt có còn đủ sự thật không? Giờ bạn tự biết được. Làm ngay: lấy một tệp PDF bạn rành, chạy lời nhắc trích dẫn, rồi mở ba trang được ghi. Khớp thì tin thêm một chút.",
-     "title": "LÀM NGAY",
+     "say": "Thử ngay hôm nay: chọn một PDF bạn nắm rõ, chạy lời nhắc trích dẫn, và mở ba trang được dẫn.",
+     "title": "THỬ NGAY HÔM NAY",
      "items": [
-      "Chọn PDF bạn rành",
+      "Chọn PDF bạn biết rõ",
       "Chạy lời nhắc trích dẫn",
-      "Mở 3 trang được ghi",
-      "Khớp thì tin thêm chút"
+      "Mở 3 trang được dẫn"
      ],
      "beats": [
-      "PDF",
-      "ba",
-      "Khớp"
+      "PDF bạn nắm rõ",
+      "lời nhắc trích dẫn",
+      "ba trang được dẫn"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s50",
+     "v": "compare",
+     "say": "Nếu cả ba khớp, hãy tin bản tóm tắt thêm một chút. Nếu sai một, hãy chạy lại phần đó.",
+     "title": "PHÉP KIỂM CHO BẠN BIẾT GÌ",
+     "left": {
+      "title": "Cả 3 khớp",
+      "items": [
+       "Tin thêm một chút",
+       "Vẫn chưa là bằng chứng"
+      ]
+     },
+     "right": {
+      "title": "Sai 1",
+      "items": [
+       "Chạy lại phần đó",
+       "Kiểm các ý khác"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "cả ba khớp",
+      "thêm một chút",
+      "chạy lại"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s51",
+     "v": "quote",
+     "say": "Tóm lại, 76 tụt xuống 54 ở giữa, nên lần sau hãy bắt mỗi nhận định dẫn tới một trang bạn mở được.",
+     "tag": "ĐIỀU CẦN NHỚ",
+     "text": "76 → 54. Mỗi nhận định dẫn tới một trang.",
+     "beats": [
+      "76",
+      "54",
+      "mỗi nhận định"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172"
     }
    ]
   }
  ],
- "format": "mini_project",
+ "format": "explainer",
  "value_types": [
   "calculation",
   "comparison_table",
@@ -692,37 +1078,37 @@
   "decision_framework",
   "pitfalls"
  ],
- "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "disclosure": "Video này dùng giọng nói do AI tạo (tổng hợp) và hình ảnh dựng bằng mã; dữ kiện đã được đối chiếu với nguồn liên kết. Số liệu ghi là giả định chỉ để minh họa.",
  "sources": [
   {
    "url": "https://arxiv.org/abs/2307.03172",
    "verified": "2026-12-06",
-   "claim": "Lost in the Middle: hiệu năng giảm khi thông tin ở giữa; 20 tài liệu GPT-3.5-Turbo 75,8% (đầu), 53,8% (thứ 10), 56,1% không tài liệu; mô hình 2023"
+   "claim": "Lost in the Middle: accuracy drops when relevant info is in the middle; 20 docs GPT-3.5-Turbo 75.8% (first), 53.8% (tenth), 56.1% closed-book; 2023 models"
   },
   {
    "url": "https://aclanthology.org/2024.tacl-1.9/",
    "verified": "2026-12-06",
-   "claim": "Bài báo đăng ở TACL tập 12, 2024"
+   "claim": "Paper published in TACL volume 12, 2024"
   },
   {
    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
    "verified": "2026-12-06",
-   "claim": "Đặt tài liệu dài ở trên; hỏi cuối tới 30%; trích dẫn trước khi làm việc"
+   "claim": "Long documents on top; query at end up to 30%; quote first"
   },
   {
    "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
    "verified": "2026-12-06",
-   "claim": "Cho phép nói không biết; trích nguyên văn; xác minh từng nhận định bằng trích dẫn; giảm chứ không loại bỏ"
+   "claim": "Allow I don't know; direct quotes; verify each claim with a quote; reduces, doesn't eliminate"
   },
   {
    "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
    "verified": "2026-12-06",
-   "claim": "Thêm ngữ cảnh chưa chắc tốt hơn; context rot; 1M vs 200k; 600 vs 100 trang"
+   "claim": "More context isn't automatically better; context rot; 1M vs 200k; 600 vs 100 pages"
   },
   {
    "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
    "verified": "2026-12-06",
-   "claim": "Giới hạn 600/100 trang; 1500-3000 token chữ mỗi trang; tối đa 1568 token ảnh; chia PDF dày thành phần"
+   "claim": "600/100 page limits; 1500-3000 text tokens per page; at most 1568 image tokens; split dense PDFs"
   }
  ],
  "native_review": false
