@@ -17,29 +17,36 @@
  },
  "chapters": [
   {
-   "title": "Introdução",
+   "title": "Vinte e cinco conexões ou só dez",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "5 apps de IA e 5 ferramentas: 25 conexões sob medida? Não, se der para baixar para 10. No fim, você saberá quando usar MCP.",
+     "say": "Cinco apps de IA, cinco ferramentas: vinte e cinco conexões sob medida? Um padrão comum reduz o trabalho para dez.",
      "lines": [
       "25 CONEXÕES",
       "OU SÓ 10?"
      ],
      "tag": "MCP · 5 APPS × 5 FERRAMENTAS",
-     "src": "https://modelcontextprotocol.io/docs/getting-started/intro",
+     "hook": {
+      "from": 25,
+      "from_label": "CONEXÕES SOB MEDIDA",
+      "to": 10,
+      "to_label": "COM UM PADRÃO"
+     },
      "beats": [
-      "5 ferramentas",
-      "25",
-      "10",
-      "MCP"
-     ]
+      "vinte e cinco conexões",
+      "padrão comum",
+      "dez"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "Isto é uma ilustração. Ligando cada par à mão, 5 vezes 5 são 25 trabalhos. Com um padrão comum, 5 mais 5 são 10 trabalhos.",
-     "title": "EXEMPLO SUPOSTO",
+     "say": "Um exemplo suposto. Ligando cada app a cada ferramenta à mão, cinco vezes cinco dá vinte e cinco trabalhos.",
+     "title": "UM EXEMPLO SUPOSTO",
      "left": {
       "title": "Par por par",
       "items": [
@@ -56,10 +63,56 @@
      },
      "bad_left": true,
      "beats": [
-      "par",
-      "25",
-      "padrão",
-      "10"
+      "suposto",
+      "à mão",
+      "vinte e cinco trabalhos"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "id": "s03",
+     "v": "stat",
+     "say": "Com um padrão, cada app constrói seu lado uma vez, e cada ferramenta também. Cinco mais cinco dá dez.",
+     "value": "5 + 5 = 10",
+     "label": "suposto: trabalhos com um padrão comum",
+     "beats": [
+      "cada app",
+      "cada ferramenta",
+      "cinco mais cinco dá dez"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "id": "s04",
+     "v": "quote",
+     "say": "Esse padrão existe. Chama-se MCP, e a Anthropic o anunciou como padrão aberto em novembro de dois mil e vinte e quatro.",
+     "tag": "ANUNCIADO · NOV 2024",
+     "text": "MCP: padrão aberto anunciado em nov. 2024",
+     "beats": [
+      "MCP",
+      "padrão aberto",
+      "novembro"
+     ],
+     "src": "https://www.anthropic.com/news/model-context-protocol"
+    },
+    {
+     "id": "s05",
+     "v": "points",
+     "say": "Cinco paradas hoje: o que é MCP, os três papéis, uma chamada real, a segurança antes de instalar e quando usar.",
+     "title": "CINCO PARADAS",
+     "items": [
+      "O que é MCP",
+      "Três papéis",
+      "Uma chamada real",
+      "Segurança antes de instalar",
+      "Quando usar"
+     ],
+     "beats": [
+      "o que é MCP",
+      "três papéis",
+      "uma chamada real",
+      "segurança",
+      "quando usar"
      ],
      "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
     }
@@ -69,40 +122,82 @@
    "title": "O que é MCP",
    "scenes": [
     {
+     "id": "s06",
      "v": "quote",
-     "say": "MCP, sigla de Model Context Protocol, é um padrão de código aberto para conectar aplicações de IA a sistemas externos.",
+     "say": "MCP significa Model Context Protocol. É um padrão de código aberto para conectar apps de IA a sistemas externos.",
      "tag": "DEFINIÇÃO OFICIAL",
      "text": "Padrão aberto que liga apps de IA a sistemas externos.",
-     "beats": [],
+     "beats": [
+      "Model Context Protocol",
+      "código aberto",
+      "sistemas externos"
+     ],
      "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
     },
     {
-     "v": "points",
-     "say": "O site oficial compara o MCP a uma porta USB-C para a IA. Atrás da porta podem estar arquivos e bancos de dados, ferramentas como uma calculadora, ou fluxos prontos.",
+     "id": "s07",
+     "v": "flow",
+     "say": "O site oficial o compara a uma porta USB-C para a IA. Um só formato de porta, com muitos sistemas atrás.",
      "title": "UMA PORTA USB-C PARA IA",
+     "nodes": [
+      "Seu app de IA",
+      "Uma porta MCP",
+      "Muitos sistemas"
+     ],
+     "caption": "Um formato, muitas conexões",
+     "beats": [
+      "porta USB-C",
+      "uma porta",
+      "muitos sistemas"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "id": "s08",
+     "v": "points",
+     "say": "Atrás dessa porta você liga dados, como arquivos e bancos de dados, ferramentas, como uma calculadora, ou fluxos prontos.",
+     "title": "O QUE FICA ATRÁS",
      "items": [
       "Dados: arquivos, bancos",
       "Ferramentas: busca, cálculo",
       "Fluxos: prompts prontos"
      ],
      "beats": [
-      "USB-C",
-      "arquivos",
-      "bancos",
+      "arquivos e bancos de dados",
       "calculadora",
       "fluxos"
      ],
      "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
     },
     {
+     "id": "s09",
      "v": "stat",
-     "say": "Muitos apps conhecidos têm suporte. A página oficial cita, entre eles, Claude, ChatGPT, VS Code e Cursor.",
+     "say": "Muitos apps conhecidos já o aceitam. A página oficial cita o Claude e o ChatGPT entre eles.",
      "value": "Claude · ChatGPT",
-     "label": "VS Code e Cursor também suportam MCP",
+     "label": "citados na página oficial do MCP",
      "beats": [
-      "oficial",
+      "apps conhecidos",
       "Claude",
-      "VS Code"
+      "ChatGPT"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "id": "s10",
+     "v": "points",
+     "say": "O VS Code e o Cursor também são citados. Então um servidor feito uma vez serve a apps como esses quatro.",
+     "title": "QUATRO APPS CITADOS",
+     "items": [
+      "Claude",
+      "ChatGPT",
+      "VS Code",
+      "Cursor"
+     ],
+     "beats": [
+      "VS Code",
+      "Cursor",
+      "feito uma vez",
+      "quatro"
      ],
      "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
     }
@@ -112,27 +207,40 @@
    "title": "Três papéis",
    "scenes": [
     {
+     "id": "s11",
      "v": "flow",
-     "say": "São três papéis. O host é o app de IA que você usa. O host cria um cliente para cada conexão. Um servidor é o programa que oferece dados ou ferramentas.",
+     "say": "São três papéis. O host é o app de IA que você usa. O servidor é o programa que oferece dados ou ferramentas.",
      "title": "HOST → CLIENTE → SERVIDOR",
      "nodes": [
       "Host: o app de IA",
-      "Cliente: mantém o elo",
-      "Servidor: oferece funções"
+      "Cliente: mantém a ligação",
+      "Servidor: oferece ferramentas"
      ],
-     "caption": "Cada servidor tem seu próprio cliente",
+     "caption": "Cada servidor tem seu cliente",
      "beats": [
+      "três papéis",
       "host",
-      "cliente",
-      "conexão",
-      "servidor",
-      "dados"
+      "servidor"
      ],
      "src": "https://modelcontextprotocol.io/docs/learn/architecture"
     },
     {
+     "id": "s12",
+     "v": "quote",
+     "say": "No meio fica o cliente. O host cria um cliente para cada servidor ao qual se conecta.",
+     "tag": "O PAPEL DO MEIO",
+     "text": "Um cliente para cada conexão com servidor.",
+     "beats": [
+      "cliente",
+      "um cliente",
+      "cada servidor"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "id": "s13",
      "v": "compare",
-     "say": "Exemplo da documentação: o VS Code é o host. Ele se conecta a um servidor de arquivos na sua máquina e a um servidor remoto do Sentry.",
+     "say": "A documentação dá um exemplo. O VS Code é o host, ligado a um servidor local de arquivos e a um Sentry remoto.",
      "title": "UM HOST, DOIS SERVIDORES",
      "left": {
       "title": "Servidor local",
@@ -151,54 +259,98 @@
      "bad_left": false,
      "beats": [
       "VS Code",
-      "arquivos",
-      "máquina",
-      "remoto"
+      "servidor local de arquivos",
+      "Sentry remoto"
      ],
      "src": "https://modelcontextprotocol.io/docs/learn/architecture"
     },
     {
+     "id": "s14",
      "v": "points",
-     "say": "Um servidor pode oferecer três coisas. Ferramentas são funções que a IA pode chamar. Recursos são dados para leitura. Prompts são modelos reutilizáveis.",
-     "title": "3 OFERTAS DE UM SERVIDOR",
+     "say": "Um servidor pode oferecer três coisas: ferramentas que a IA chama, recursos para ler e prompts para reutilizar.",
+     "title": "3 COISAS QUE UM SERVIDOR OFERECE",
      "items": [
-      "Ferramentas: funções",
+      "Ferramentas: funções chamáveis",
       "Recursos: dados para ler",
-      "Prompts: modelos prontos"
+      "Prompts: modelos reutilizáveis"
      ],
      "beats": [
-      "Ferramentas",
-      "chamar",
-      "Recursos",
-      "Prompts"
+      "três coisas",
+      "ferramentas",
+      "recursos",
+      "prompts"
      ],
      "src": "https://modelcontextprotocol.io/docs/learn/architecture"
     },
     {
+     "id": "s15",
      "v": "flow",
-     "say": "Cada tipo começa pela descoberta. O cliente pede primeiro uma lista e depois lê ou chama. Assim, o app não precisa saber antes o que o servidor tem.",
+     "say": "Tudo começa pela descoberta. O cliente primeiro pede uma lista, depois lê ou chama o que precisa.",
      "title": "PRIMEIRO, A LISTA",
      "nodes": [
-      "Pede a lista",
-      "Escolhe o que precisa",
-      "Lê ou chama"
+      "Pedir a lista",
+      "Escolher o necessário",
+      "Ler ou chamar"
      ],
-     "caption": "Função nova no servidor: o cliente descobre",
+     "caption": "Sem adivinhar o que o servidor tem",
      "beats": [
       "descoberta",
       "lista",
-      "lê",
-      "precisa",
-      "servidor"
+      "lê ou chama"
      ],
      "src": "https://modelcontextprotocol.io/docs/learn/architecture"
     },
     {
+     "id": "s16",
      "v": "quote",
-     "say": "O caminho inverso também existe. Um servidor pode pedir mais informações a você por meio do app. A documentação chama isso de elicitation.",
-     "tag": "ELICITATION",
-     "text": "O servidor pode pedir informações ao usuário.",
-     "beats": [],
+     "say": "Assim o app não precisa saber de antemão o que o servidor tem. Adicione uma ferramenta e os clientes a descobrem.",
+     "tag": "POR QUE LISTAS IMPORTAM",
+     "text": "Adicione uma ferramenta no servidor, os clientes a descobrem.",
+     "beats": [
+      "de antemão",
+      "adicione uma ferramenta",
+      "descobrem"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "id": "s17",
+     "v": "compare",
+     "say": "Também pode ser no sentido contrário. Um servidor pode pedir mais informações a você, por meio do app.",
+     "title": "DUAS DIREÇÕES",
+     "left": {
+      "title": "Direção usual",
+      "items": [
+       "O app chama o servidor",
+       "Ele responde"
+      ]
+     },
+     "right": {
+      "title": "Direção inversa",
+      "items": [
+       "Servidor pede dados",
+       "Você responde pelo app"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "sentido contrário",
+      "pedir",
+      "por meio do app"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "id": "s18",
+     "v": "quote",
+     "say": "A documentação chama isso de elicitação. O servidor pergunta, o app mostra a pergunta e você responde.",
+     "tag": "ELICITAÇÃO",
+     "text": "Um servidor pode pedir informações ao usuário.",
+     "beats": [
+      "elicitação",
+      "servidor pergunta",
+      "você responde"
+     ],
      "src": "https://modelcontextprotocol.io/docs/learn/architecture"
     }
    ]
@@ -207,49 +359,69 @@
    "title": "Por dentro: uma chamada real",
    "scenes": [
     {
+     "id": "s19",
      "v": "flow",
-     "say": "Por baixo, o MCP usa JSON-RPC 2.0. Há dois transportes: stdio, para processos na mesma máquina, e Streamable HTTP, para servidores remotos.",
-     "title": "MENSAGENS E TRANSPORTE",
+     "say": "Por dentro, as mensagens do MCP usam JSON-RPC dois ponto zero, um formato simples para pedidos e respostas.",
+     "title": "O FORMATO DA MENSAGEM",
      "nodes": [
+      "Pedido",
       "JSON-RPC 2.0",
-      "stdio: mesma máquina",
-      "Streamable HTTP: remoto"
+      "Resposta"
      ],
-     "caption": "Mesmas mensagens, dois caminhos",
+     "caption": "Mesmas mensagens em todo lugar",
      "beats": [
-      "JSON",
-      "transportes",
-      "stdio",
-      "mesma",
-      "HTTP",
-      "remotos"
+      "por dentro",
+      "JSON-RPC",
+      "pedidos e respostas"
      ],
      "src": "https://modelcontextprotocol.io/docs/learn/architecture",
      "layer": "expert"
     },
     {
+     "id": "s20",
+     "v": "compare",
+     "say": "Há dois transportes. O stdio liga processos na mesma máquina. O Streamable HTTP alcança servidores remotos.",
+     "title": "DOIS TRANSPORTES",
+     "left": {
+      "title": "stdio",
+      "items": [
+       "Mesma máquina",
+       "Processos locais"
+      ]
+     },
+     "right": {
+      "title": "Streamable HTTP",
+      "items": [
+       "Servidores remotos",
+       "Pela rede"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "dois transportes",
+      "stdio",
+      "Streamable HTTP"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
+    },
+    {
+     "id": "s21",
      "v": "terminal",
-     "say": "Primeiro, o cliente pergunta quais ferramentas existem, com tools/list. O servidor responde com o nome, a descrição e o esquema de entrada de cada uma.",
+     "say": "Primeiro o cliente pergunta quais ferramentas existem, enviando tools barra list ao servidor.",
      "title": "tools/list",
      "nodes": [
-      "Cliente pede",
+      "Cliente pergunta",
       "Servidor lista",
       "Nome, descrição, esquema"
      ],
      "caption": "Resumido da documentação",
-     "beats": [
-      "cliente",
-      "tools/list",
-      "servidor",
-      "descrição",
-      "esquema"
-     ],
      "term": {
       "title": "JSON-RPC",
       "cwd": "~",
       "lines": [
        {
-        "out": "→ {\"id\": 2, \"method\": \"tools/list\"}"
+        "out": "→ {\"method\": \"tools/list\"}"
        },
        {
         "out": "← \"name\": \"weather_current\""
@@ -262,41 +434,102 @@
        }
       ]
      },
+     "beats": [
+      "quais ferramentas existem",
+      "tools barra list"
+     ],
      "src": "https://modelcontextprotocol.io/docs/learn/architecture",
      "layer": "expert"
     },
     {
-     "v": "flow",
-     "title": "tools/call · 68°F",
-     "nodes": [
-      "Chama a função",
-      "Envia argumentos",
-      "Recebe o resultado"
+     "id": "s22",
+     "v": "points",
+     "say": "O servidor responde com o nome de cada ferramenta, uma descrição e um esquema de entrada com os argumentos.",
+     "title": "O QUE VOLTA",
+     "items": [
+      "Nome",
+      "Descrição",
+      "Esquema de entrada"
      ],
-     "say": "Quando precisa, o cliente envia tools/call com o nome da ferramenta e os argumentos. No exemplo, o clima de San Francisco volta como 68 graus Fahrenheit.",
-     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
      "beats": [
-      "tools/call",
-      "argumentos",
-      "exemplo",
-      "68"
+      "nome",
+      "descrição",
+      "esquema de entrada"
      ],
-     "layer": "expert",
-     "caption": "Resumido: San Francisco, 68°F"
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
     },
     {
+     "id": "s23",
+     "v": "flow",
+     "say": "Quando precisa, o cliente envia tools barra call, com o nome da ferramenta e os argumentos a usar.",
+     "title": "tools/call",
+     "nodes": [
+      "Nomear a ferramenta",
+      "Enviar argumentos",
+      "Receber o resultado"
+     ],
+     "caption": "Nome mais argumentos",
+     "beats": [
+      "tools barra call",
+      "nome",
+      "argumentos"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
+    },
+    {
+     "id": "s24",
+     "v": "stat",
+     "say": "No exemplo da documentação, pedir o clima de San Francisco devolve sessenta e oito graus Fahrenheit.",
+     "value": "68°F",
+     "label": "exemplo da doc: clima em San Francisco",
+     "beats": [
+      "clima",
+      "San Francisco",
+      "sessenta e oito graus"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
+    },
+    {
+     "id": "s25",
      "v": "quote",
-     "say": "Atenção: o modelo não mexe nos seus sistemas sozinho. Ele pede a chamada de uma ferramenta. O host executa, e precisa do seu consentimento.",
+     "say": "Atenção: o modelo não toca nos seus sistemas sozinho. Ele só pede uma chamada de ferramenta.",
      "tag": "QUEM APERTA O BOTÃO?",
-     "text": "O modelo pede. O host age, com o seu consentimento.",
-     "beats": [],
+     "text": "O modelo pede. Não age sozinho.",
+     "beats": [
+      "modelo",
+      "sozinho",
+      "pede"
+     ],
      "src": "https://modelcontextprotocol.io/specification/latest",
      "layer": "expert"
     },
     {
+     "id": "s26",
+     "v": "flow",
+     "say": "O host executa a chamada, e antes precisa do seu consentimento. O modelo pede, você aprova, o host age.",
+     "title": "PEDIR → APROVAR → AGIR",
+     "nodes": [
+      "Modelo pede",
+      "Você aprova",
+      "Host age"
+     ],
+     "caption": "Seu consentimento fica no meio",
+     "beats": [
+      "consentimento",
+      "você aprova",
+      "host age"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest",
+     "layer": "expert"
+    },
+    {
+     "id": "s27",
      "v": "compare",
-     "say": "A documentação atual também diz que o MCP é um protocolo sem estado. E dois recursos antigos do cliente, roots e sampling, agora estão marcados como obsoletos.",
-     "title": "ANTES E AGORA",
+     "say": "A documentação atual também chama o MCP de sem estado, e marca dois recursos antigos, roots e sampling, como obsoletos.",
+     "title": "ANTIGO vs ATUAL",
      "left": {
       "title": "Tutoriais antigos",
       "items": [
@@ -313,10 +546,8 @@
      },
      "bad_left": true,
      "beats": [
-      "atual",
       "sem estado",
-      "antigos",
-      "sampling",
+      "roots e sampling",
       "obsoletos"
      ],
      "src": "https://modelcontextprotocol.io/docs/learn/architecture",
@@ -328,62 +559,98 @@
    "title": "Segurança antes de instalar",
    "scenes": [
     {
+     "id": "s28",
      "v": "points",
-     "say": "A especificação é explícita: o usuário deve consentir e entender todo acesso a dados e toda operação. O host precisa de consentimento explícito antes de chamar qualquer ferramenta.",
+     "say": "A especificação é explícita. Usuários devem consentir e entender todo acesso a dados e cada operação.",
      "title": "REGRAS DE CONSENTIMENTO",
      "items": [
-      "Você consente antes",
-      "Você entende a ação",
-      "Pede antes de cada função"
+      "Consentir em todo acesso a dados",
+      "Entender cada operação"
      ],
      "beats": [
+      "explícita",
       "consentir",
-      "entender",
-      "operação",
-      "host",
-      "explícito",
-      "qualquer"
+      "entender"
      ],
      "src": "https://modelcontextprotocol.io/specification/latest"
     },
     {
+     "id": "s29",
      "v": "quote",
-     "say": "E as descrições das ferramentas? A especificação manda tratar descrições de comportamento, como as anotações, como não confiáveis, a menos que o servidor seja confiável.",
-     "tag": "A ARMADILHA FÁCIL",
-     "text": "A descrição de uma ferramenta pode não ser verdade.",
-     "beats": [],
+     "say": "Os hosts também precisam de consentimento explícito antes de chamar qualquer ferramenta. Nenhuma chamada deve ser silenciosa.",
+     "tag": "ANTES DE QUALQUER CHAMADA",
+     "text": "Consentimento explícito antes de chamar qualquer ferramenta.",
+     "beats": [
+      "hosts",
+      "consentimento explícito",
+      "qualquer ferramenta"
+     ],
      "src": "https://modelcontextprotocol.io/specification/latest"
     },
     {
-     "v": "stat",
-     "say": "Instalar um servidor local é deixá-lo rodar comandos. A documentação alerta: um atacante pode executar qualquer comando com os privilégios do cliente.",
-     "value": "QUALQUER COMANDO",
-     "label": "servidor malicioso age com as permissões do app",
+     "id": "s30",
+     "v": "quote",
+     "say": "E as descrições das ferramentas? A especificação manda tratá-las como não confiáveis, salvo se o servidor for confiável.",
+     "tag": "A ARMADILHA FÁCIL",
+     "text": "A descrição de uma ferramenta pode não ser verdadeira.",
      "beats": [
-      "local",
-      "comandos",
-      "atacante",
-      "qualquer",
-      "privilégios"
+      "descrições das ferramentas",
+      "não confiáveis",
+      "confiável"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest"
+    },
+    {
+     "id": "s31",
+     "v": "stat",
+     "say": "Um servidor local roda na sua máquina. A documentação alerta que um servidor malicioso pode executar qualquer comando.",
+     "value": "QUALQUER COMANDO",
+     "label": "um servidor local malicioso pode rodá-lo",
+     "beats": [
+      "servidor local",
+      "malicioso",
+      "qualquer comando"
      ],
      "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
     },
     {
+     "id": "s32",
+     "v": "compare",
+     "say": "Ele roda com os mesmos privilégios do app cliente. O que o app pode fazer, o servidor também pode.",
+     "title": "MESMOS PRIVILÉGIOS",
+     "left": {
+      "title": "Seu app de IA",
+      "items": [
+       "Tem seus privilégios",
+       "Roda comandos"
+      ]
+     },
+     "right": {
+      "title": "Um servidor ruim",
+      "items": [
+       "Ganha os mesmos privilégios",
+       "Roda qualquer comando"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "mesmos privilégios",
+      "o app",
+      "o servidor"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "id": "s33",
      "v": "terminal",
-     "say": "Por isso, se um app instala servidor com um clique, ele deve mostrar o comando exato que vai rodar, sem cortes. Leia essa linha inteira.",
+     "say": "Por isso, instalações de um clique devem mostrar o comando exato que vão rodar, sem cortes. Leia a linha inteira.",
      "title": "LEIA O COMANDO",
      "nodes": [
       "Mostrar o comando",
       "Sem cortes",
       "Ler tudo"
      ],
-     "caption": "Escopo amplo demais? Pare",
-     "beats": [
-      "clique",
-      "comando",
-      "cortes",
-      "inteira"
-     ],
+     "caption": "Ilustração",
      "term": {
       "title": "ilustração",
       "cwd": "~",
@@ -399,48 +666,79 @@
        }
       ]
      },
+     "beats": [
+      "comando exato",
+      "sem cortes",
+      "linha inteira"
+     ],
      "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
     },
     {
+     "id": "s34",
+     "v": "flow",
+     "say": "Agora confira o escopo. Aqui, root til barra significa toda a sua pasta pessoal. Escopo tão amplo pede parar.",
+     "title": "CONFIRA O ESCOPO",
+     "nodes": [
+      "Ler a opção",
+      "Toda a pasta pessoal",
+      "Parar"
+     ],
+     "caption": "Escopo amplo, sem instalar",
+     "beats": [
+      "escopo",
+      "pasta pessoal",
+      "parar"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "id": "s35",
      "v": "points",
-     "say": "Cinco perguntas antes de instalar. Quem fez o servidor? Que comando roda? Quais pastas ele lê? Para onde pode enviar dados? Como remover?",
+     "say": "Cinco perguntas antes de instalar: quem escreveu, o que roda, quais pastas, para onde vão os dados, como remover.",
      "title": "ANTES DE INSTALAR",
      "items": [
-      "Quem fez?",
+      "Quem escreveu?",
       "Que comando roda?",
-      "Quais pastas lê?",
-      "Envia para onde? Como sai?"
+      "Quais pastas?",
+      "Para onde vão os dados?",
+      "Como remover?"
      ],
      "beats": [
-      "fez",
-      "comando",
-      "pastas",
-      "enviar",
+      "quem escreveu",
+      "o que roda",
+      "quais pastas",
+      "para onde vão os dados",
       "remover"
      ],
      "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
     },
     {
+     "id": "s36",
      "v": "quote",
-     "say": "Regra para quem cria servidores: nunca aceite um token que não foi emitido para o seu servidor. Repassar tokens direto é uma falha de segurança.",
-     "tag": "REGRA DOS TOKENS",
-     "text": "O servidor só aceita tokens emitidos para ele.",
-     "beats": [],
+     "say": "Para quem cria servidores: nunca aceite um token que não foi emitido para o seu servidor. Repassar tokens é uma brecha.",
+     "tag": "REGRA DO TOKEN",
+     "text": "Um servidor aceita só tokens emitidos para ele.",
+     "beats": [
+      "criam",
+      "token",
+      "emitido"
+     ],
      "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
     },
     {
+     "id": "s37",
      "v": "compare",
-     "say": "Lembre que o protocolo não consegue impor esses princípios sozinho. A especificação deixa isso para quem implementa. O selo MCP não prova que o app faz certo.",
-     "title": "O PROTOCOLO NÃO IMPÕE",
+     "say": "O protocolo não consegue impor essas regras. A especificação deixa isso aos implementadores, então o rótulo sozinho não prova nada.",
+     "title": "O PROTOCOLO NÃO BASTA",
      "left": {
-      "title": "O padrão define",
+      "title": "O padrão",
       "items": [
        "Como conversar",
        "Princípios a seguir"
       ]
      },
      "right": {
-      "title": "O app precisa",
+      "title": "O app deve",
       "items": [
        "Pedir consentimento",
        "Limitar o acesso"
@@ -449,10 +747,8 @@
      "bad_left": false,
      "beats": [
       "protocolo",
-      "princípios",
-      "implementa",
-      "selo",
-      "certo"
+      "implementadores",
+      "não prova nada"
      ],
      "src": "https://modelcontextprotocol.io/specification/latest"
     }
@@ -462,32 +758,33 @@
    "title": "Quando usar",
    "scenes": [
     {
+     "id": "s38",
      "v": "flow",
-     "say": "Um jeito simples de decidir. Primeiro, pergunte: essa ferramenta precisa funcionar em mais de um app de IA? Se sim, o MCP vale a pena.",
+     "say": "Um teste simples. Essa ferramenta precisa funcionar em mais de um app de IA? Se sim, vale usar MCP.",
      "title": "PERGUNTA 1",
      "nodes": [
       "Vários apps de IA?",
       "Sim",
-      "Crie um servidor MCP"
+      "Criar um servidor MCP"
      ],
      "caption": "Crie uma vez, use em vários",
      "beats": [
-      "decidir",
-      "ferramenta",
-      "mais",
-      "MCP"
+      "teste simples",
+      "mais de um",
+      "vale"
      ],
      "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
     },
     {
+     "id": "s39",
      "v": "compare",
-     "say": "Se só o seu app chama a sua própria função, o function calling comum costuma ser mais simples. Menos processos e menos coisas para proteger.",
-     "title": "QUAL CAMINHO?",
+     "say": "Se só o seu app chama a sua função, a chamada de função simples costuma ser mais fácil, com menos peças.",
+     "title": "QUAL CAMINHO",
      "left": {
-      "title": "Function calling",
+      "title": "Chamada de função simples",
       "items": [
-       "Um único app",
-       "Função própria",
+       "Um app",
+       "Sua própria função",
        "Menos peças"
       ]
      },
@@ -496,65 +793,153 @@
       "items": [
        "Vários apps",
        "Compartilhado",
-       "Pede revisão de risco"
+       "Exige revisão de segurança"
       ]
      },
      "bad_left": false,
      "beats": [
-      "só",
-      "função",
-      "simples",
-      "processos",
-      "proteger"
+      "só o seu app",
+      "chamada de função",
+      "menos peças"
      ],
      "src": "https://modelcontextprotocol.io/docs/getting-started/intro",
      "layer": "expert"
     },
     {
+     "id": "s40",
+     "v": "points",
+     "say": "Menos peças significa menos processos para rodar, menos a proteger e nenhum servidor compartilhado para revisar.",
+     "title": "POR QUE O SIMPLES VENCE",
+     "items": [
+      "Menos processos",
+      "Menos a proteger",
+      "Nada compartilhado para revisar"
+     ],
+     "beats": [
+      "menos processos",
+      "menos a proteger",
+      "revisar"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro",
+     "layer": "expert"
+    },
+    {
+     "id": "s41",
      "v": "stat",
-     "say": "E repare na versão. A documentação atual tem a data 2026 07 28. O padrão ainda muda, então tutoriais antigos podem estar desatualizados.",
+     "say": "Voltando à nossa conta suposta. Cinco apps e cinco ferramentas: vinte e cinco trabalhos par a par, dez com MCP.",
+     "value": "25 → 10",
+     "label": "suposto: 5 apps × 5 ferramentas",
+     "beats": [
+      "conta suposta",
+      "vinte e cinco trabalhos",
+      "dez com MCP"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "id": "s42",
+     "v": "stat",
+     "say": "Confira também a versão. Este vídeo segue a especificação de vinte e oito de julho de dois mil e vinte e seis.",
      "value": "2026-07-28",
-     "label": "versão da especificação usada neste vídeo",
+     "label": "versão da especificação usada no vídeo",
      "beats": [
       "versão",
-      "2026",
-      "muda",
-      "desatualizados"
+      "especificação",
+      "julho"
      ],
      "src": "https://modelcontextprotocol.io/specification/latest",
      "layer": "expert"
     },
     {
+     "id": "s43",
+     "v": "quote",
+     "say": "O padrão ainda muda, então tutoriais antigos podem ensinar recursos que hoje estão obsoletos.",
+     "tag": "DATE SUAS FONTES",
+     "text": "O padrão ainda muda. Confira a data.",
+     "beats": [
+      "ainda muda",
+      "tutoriais antigos",
+      "obsoletos"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest",
+     "layer": "expert"
+    },
+    {
+     "id": "s44",
      "v": "points",
-     "say": "Um caso suposto. Sua equipe compartilha um acervo de documentos entre 3 apps de IA. Lance primeiro um servidor só de leitura e só depois pense em liberar escrita.",
-     "title": "CASO: ACERVO DE ARQUIVOS",
+     "say": "Um caso suposto: sua equipe compartilha um repositório de documentos entre três apps de IA. Comece com um servidor só de leitura.",
+     "title": "CASO: REPOSITÓRIO DE DOCUMENTOS",
      "items": [
       "Usado por 3 apps",
-      "Comece só com leitura",
-      "Escrita só mais tarde",
-      "Registre quem chama"
+      "Começar só leitura",
+      "Escrita depois",
+      "Registrar quem chama"
      ],
      "beats": [
-      "equipe",
-      "3",
-      "leitura",
-      "depois",
-      "escrita"
+      "caso suposto",
+      "três apps de IA",
+      "só de leitura"
      ],
      "src": "https://modelcontextprotocol.io/specification/latest",
      "layer": "expert"
     },
     {
+     "id": "s45",
+     "v": "flow",
+     "say": "Só depois de provar que é seguro, considere a escrita. E registre quem chama cada ferramenta, para poder revisar.",
+     "title": "AMPLIE O ACESSO AOS POUCOS",
+     "nodes": [
+      "Só leitura",
+      "Provado seguro",
+      "Incluir escrita"
+     ],
+     "caption": "Registre cada chamada",
+     "beats": [
+      "seguro",
+      "escrita",
+      "registre"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest",
+     "layer": "expert"
+    },
+    {
+     "id": "s46",
      "v": "stat",
-     "say": "E teste antes de confiar. Aponte o servidor para uma pasta de rascunho com 2 arquivos falsos. Observe o que ele lê e chama antes de usar dados reais.",
-     "value": "2 ARQUIVOS FALSOS",
-     "label": "teste numa pasta de rascunho antes do real",
+     "say": "Teste antes de confiar. Aponte o servidor para uma pasta de teste com dois arquivos fictícios.",
+     "value": "2 ARQUIVOS FICTÍCIOS",
+     "label": "teste antes em uma pasta de teste",
      "beats": [
       "teste",
-      "pasta",
-      "2",
-      "Observe",
-      "reais"
+      "pasta de teste",
+      "dois arquivos fictícios"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+     "layer": "expert"
+    },
+    {
+     "id": "s47",
+     "v": "compare",
+     "say": "Observe o que ele lê e o que chama. Só depois disso, dê acesso aos seus dados reais.",
+     "title": "TESTAR, DEPOIS CONFIAR",
+     "left": {
+      "title": "Teste isolado",
+      "items": [
+       "2 arquivos fictícios",
+       "Observar leituras e chamadas"
+      ]
+     },
+     "right": {
+      "title": "Dados reais",
+      "items": [
+       "Só depois do teste",
+       "Pastas limitadas"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "lê",
+      "chama",
+      "dados reais"
      ],
      "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
      "layer": "expert"
@@ -562,43 +947,68 @@
    ]
   },
   {
-   "title": "Resumo",
+   "title": "A partir de hoje, você confere um servidor antes de ele tocar nos seus arquivos",
    "scenes": [
     {
+     "id": "s48",
+     "v": "quote",
+     "say": "No próximo episódio: prompt injection, e como uma IA é sequestrada. Inscreva-se para não perder.",
+     "tag": "PRÓXIMO EPISÓDIO",
+     "text": "Próximo: prompt injection, IA sequestrada",
+     "beats": [
+      "próximo episódio",
+      "prompt injection",
+      "inscreva-se"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "id": "s49",
      "v": "flow",
-     "say": "Resumindo. O host chega aos servidores por meio de clientes. Servidores oferecem ferramentas, recursos e prompts. É você quem permite cada ação.",
+     "say": "Resumindo: o host chega aos servidores por clientes. Servidores oferecem ferramentas, recursos e prompts. Você libera cada ação.",
      "title": "RESUMO",
      "nodes": [
       "Host → Cliente",
-      "Servidor: funções e dados",
-      "Você permite"
+      "Servidor: ferramentas, dados, prompts",
+      "Você libera"
      ],
-     "caption": "Um padrão, mas a responsabilidade é sua",
+     "caption": "Um padrão, a responsabilidade continua sua",
      "beats": [
-      "host",
-      "clientes",
-      "oferecem",
-      "permite"
+      "resumindo",
+      "servidores",
+      "você libera"
      ],
      "src": "https://modelcontextprotocol.io/docs/learn/architecture"
     },
     {
+     "id": "s50",
      "v": "points",
-     "say": "Então, 25 conexões ou só 10? Com um padrão comum, cada lado constrói uma vez. Faça agora: abra um servidor que pretende instalar e leia o comando.",
+     "say": "Faça agora: abra um servidor que pretende instalar, leia o comando dele e limite as pastas.",
      "title": "FAÇA AGORA",
      "items": [
-      "10 trabalhos, não 25",
-      "Leia o comando do servidor",
-      "Limite as pastas",
-      "Só fontes confiáveis"
+      "Abra um servidor que pretende instalar",
+      "Leia o comando dele",
+      "Limite as pastas"
      ],
      "beats": [
-      "10",
-      "constrói",
-      "Faça",
-      "leia"
+      "faça agora",
+      "leia o comando",
+      "limite as pastas"
      ],
      "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "id": "s51",
+     "v": "quote",
+     "say": "Vinte e cinco conexões viram dez quando apps e ferramentas compartilham o MCP. Crie uma vez e, da próxima, leia antes de instalar.",
+     "tag": "LIÇÃO FINAL",
+     "text": "MCP: crie uma vez, conecte vários apps de IA.",
+     "beats": [
+      "vinte e cinco conexões",
+      "dez",
+      "da próxima"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
     }
    ]
   }
@@ -610,7 +1020,7 @@
   "runnable_code",
   "decision_framework"
  ],
- "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Valores supostos são ilustrativos. Nenhum falante nativo revisou o texto.",
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Valores supostos são ilustrativos.",
  "sources": [
   {
    "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
@@ -620,17 +1030,17 @@
   {
    "url": "https://modelcontextprotocol.io/docs/learn/architecture",
    "verified": "2026-12-05",
-   "claim": "Host, cliente, servidor; primitivas; JSON-RPC 2.0; stdio e Streamable HTTP; exemplos tools/list e tools/call"
+   "claim": "Host, cliente, servidor; primitivos; JSON-RPC 2.0; stdio e Streamable HTTP; exemplos tools/list e tools/call"
   },
   {
    "url": "https://modelcontextprotocol.io/specification/latest",
    "verified": "2026-12-05",
-   "claim": "Consentimento do usuário exigido; descrições de ferramentas não confiáveis salvo servidor confiável"
+   "claim": "Consentimento do usuário exigido; descrições de ferramentas não são confiáveis, salvo servidor confiável"
   },
   {
    "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
    "verified": "2026-12-05",
-   "claim": "Servidores locais podem significar execução arbitrária de código; o comando exato deve ser mostrado"
+   "claim": "Servidores locais podem executar código arbitrário; o comando exato deve ser mostrado"
   },
   {
    "url": "https://www.anthropic.com/news/model-context-protocol",
