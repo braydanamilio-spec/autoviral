@@ -1,700 +1,1057 @@
 {
- "outro": {
-  "takeaway": "Klein, täglich, geprüft.",
-  "action": "Mach heute Tag eins: fragen, prüfen, notieren.",
-  "next": "KI-Glossar"
- },
- "lang": "de",
- "tts": "auto",
- "series": "KI SCHRITT FÜR SCHRITT",
- "ep": "LANG 15",
- "title": "KI lernen in 30 Tagen: ein Einsteigerplan, 15 Minuten am Tag",
- "thumb": {
-  "line1": "15 MINUTEN AM TAG",
-  "line2": "30 TAGE.",
-  "badge": "30",
-  "tag": "EIN KI-PLAN FÜR EINSTEIGER"
- },
- "chapters": [
-  {
-   "title": "Einstieg",
-   "intro": true,
-   "scenes": [
+  "outro": {
+    "takeaway": "Klein, täglich, geprüft.",
+    "action": "Mach heute Tag eins: fragen, prüfen, notieren.",
+    "next": "KI-Glossar"
+  },
+  "lang": "de",
+  "tts": "auto",
+  "series": "KI SCHRITT FÜR SCHRITT",
+  "ep": "LANG 15",
+  "title": "KI lernen in 30 Tagen: ein Einsteigerplan, 15 Minuten am Tag",
+  "thumb": {
+    "line1": "15 MINUTEN AM TAG",
+    "line2": "30 TAGE.",
+    "badge": "30",
+    "tag": "EIN KI-PLAN FÜR EINSTEIGER"
+  },
+  "chapters": [
     {
-     "v": "title",
-     "say": "Was schaffen 15 Minuten am Tag in 30 Tagen? Hier ist ein Plan, um KI bei null zu lernen, Woche für Woche. Woche eins Grundlagen, Woche zwei Prompts, Woche drei ein kleines Projekt, Woche vier Sicherheit.",
-     "lines": [
-      "15 MINUTEN AM TAG",
-      "30 TAGE"
-     ],
-     "tag": "EIN 30-TAGE-PLAN FÜR KI",
-     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+      "title": "Fünfzehn Minuten, dreißig Tage",
+      "intro": true,
+      "scenes": [
+        {
+          "id": "s01",
+          "v": "title",
+          "say": "Was schaffen fünfzehn Minuten am Tag in dreißig Tagen? Genug, um KI bei null zu lernen, Woche für Woche.",
+          "lines": [
+            "15 MINUTEN AM TAG",
+            "30 TAGE, UM KI ZU LERNEN"
+          ],
+          "tag": "4 WOCHEN · 1 TÄGLICHE GEWOHNHEIT",
+          "hook": {
+            "from": 15,
+            "from_label": "MINUTEN AM TAG",
+            "to": 30,
+            "to_label": "TAGE, EIN PLAN"
+          },
+          "beats": [
+            "fünfzehn Minuten",
+            "dreißig Tagen",
+            "Woche für Woche"
+          ],
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+        },
+        {
+          "id": "s02",
+          "v": "compare",
+          "say": "Die meisten Anfänger büffeln in ein oder zwei langen Marathons. Ein Lernzentrum einer Universität rät zum Gegenteil.",
+          "title": "BÜFFELN ODER VERTEILEN?",
+          "left": {
+            "title": "Marathons",
+            "items": [
+              "Ein, zwei lange Sitzungen",
+              "Alles auf einmal"
+            ]
+          },
+          "right": {
+            "title": "Kurz und verteilt",
+            "items": [
+              "Mehrere kurze Einheiten",
+              "Über Tage und Wochen"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "büffeln",
+            "Marathons",
+            "Gegenteil"
+          ],
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+        },
+        {
+          "id": "s03",
+          "v": "stat",
+          "say": "Es nennt das Verteilen eine der wirksamsten Strategien: mehrere kurze Einheiten über Tage und Wochen.",
+          "value": "VERTEILEN",
+          "label": "eine der wirksamsten Strategien, sagt ein Lernzentrum",
+          "beats": [
+            "Verteilen",
+            "wirksamsten",
+            "Tage und Wochen"
+          ],
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+        },
+        {
+          "id": "s04",
+          "v": "points",
+          "say": "Hier ist die Karte. Woche eins, Grundlagen. Woche zwei, Prompts. Woche drei, ein Projekt. Woche vier, Sicherheit.",
+          "title": "DIE 30-TAGE-KARTE",
+          "items": [
+            "Woche 1: Grundlagen, Gewohnheit",
+            "Woche 2: Prompts, Prüfen",
+            "Woche 3: ein kleines Projekt",
+            "Woche 4: Sicherheit, Notiz"
+          ],
+          "beats": [
+            "Woche eins",
+            "Woche zwei",
+            "Woche drei",
+            "Woche vier"
+          ],
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+        },
+        {
+          "id": "s05",
+          "v": "flow",
+          "say": "Und unter jedem Tag läuft eine Schleife von fünfzehn Minuten: eine Frage stellen, die Antwort prüfen, eine Notiz schreiben.",
+          "title": "DIE TAGESSCHLEIFE",
+          "nodes": [
+            "Fragen",
+            "Prüfen",
+            "Notieren"
+          ],
+          "caption": "15 Minuten, jeden Tag",
+          "beats": [
+            "Schleife von fünfzehn Minuten",
+            "Antwort prüfen",
+            "Notiz schreiben"
+          ],
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+        }
+      ]
     },
     {
-     "v": "compare",
-     "say": "Die Idee: Viele büffeln auf einen Schlag. Ein Lernzentrum einer Universität rät zum Gegenteil: mehrere kurze Einheiten über Tage und Wochen statt ein oder zwei Marathons. Es nennt das Verteilen eine der wirksamsten Strategien.",
-     "title": "BÜFFELN ODER VERTEILEN?",
-     "left": {
-      "title": "Marathons",
-      "items": [
-       "Ein, zwei lange Sitzungen",
-       "Alles auf einmal",
-       "Nichts bleibt hängen"
+      "title": "Woche 1: Grundlagen und Gewohnheit",
+      "scenes": [
+        {
+          "id": "s06",
+          "v": "quote",
+          "say": "Woche eins umfasst Tag eins bis sieben. Du musst noch nichts meistern.",
+          "tag": "TAG 1 BIS 7",
+          "text": "Dranbleiben. Noch nichts meistern.",
+          "beats": [
+            "Woche eins",
+            "Tag eins bis sieben",
+            "nichts meistern"
+          ],
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+        },
+        {
+          "id": "s07",
+          "v": "stat",
+          "say": "Ein Lernzentrum nennt als Beispiel fünfzehn bis zwanzig Minuten am Tag für Vorlesungsnotizen.",
+          "value": "15-20 MIN",
+          "label": "am Tag für Notizen, ein Uni-Beispiel",
+          "beats": [
+            "fünfzehn bis zwanzig Minuten",
+            "Vorlesungsnotizen",
+            "Beispiel"
+          ],
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+        },
+        {
+          "id": "s08",
+          "v": "flow",
+          "say": "Unsere Version sind fünfzehn Minuten in drei Blöcken: fünf zum Fragen, fünf zum Prüfen, fünf zum Notieren.",
+          "title": "DIE 15-MINUTEN-GEWOHNHEIT",
+          "nodes": [
+            "5 Min: fragen",
+            "5 Min: prüfen",
+            "5 Min: notieren"
+          ],
+          "caption": "Jeden Tag dieselben drei Blöcke",
+          "beats": [
+            "fünfzehn Minuten",
+            "fünf zum Fragen",
+            "fünf zum Notieren"
+          ],
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+        },
+        {
+          "id": "s09",
+          "v": "compare",
+          "say": "Warum so klein? Eine kurze Einheit, die du wirklich machst, schlägt eine lange, die du ständig auslässt.",
+          "title": "WARUM SO KLEIN?",
+          "left": {
+            "title": "Lang und ausgelassen",
+            "items": [
+              "Eine Stunde, irgendwann",
+              "Leicht aufzuschieben"
+            ]
+          },
+          "right": {
+            "title": "Kurz und erledigt",
+            "items": [
+              "15 Minuten",
+              "Heute erledigt"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "Warum so klein",
+            "wirklich machst",
+            "ständig auslässt"
+          ],
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+        },
+        {
+          "id": "s10",
+          "v": "points",
+          "say": "Tag eins und zwei: was ein Chatmodell ist. Tag drei: Tokens. Tag vier: das Kontextfenster.",
+          "title": "THEMEN WOCHE 1",
+          "items": [
+            "Tag 1-2: was ein Modell ist",
+            "Tag 3: Tokens",
+            "Tag 4: Kontextfenster"
+          ],
+          "beats": [
+            "Tag eins und zwei",
+            "Tokens",
+            "Kontextfenster"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s11",
+          "v": "points",
+          "say": "Tag fünf: Halluzination, warum KI sicher klingt und falsch liegt. Tag sechs und sieben: Notizen noch einmal durchgehen.",
+          "title": "WOCHE 1, WEITER",
+          "items": [
+            "Tag 5: Halluzination",
+            "Tag 6-7: Notizen durchgehen"
+          ],
+          "beats": [
+            "Tag fünf",
+            "sicher klingt",
+            "Tag sechs und sieben"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s12",
+          "v": "terminal",
+          "say": "Ein erfundenes Protokoll für Tag eins. Frage: Was ist ein Token? Prüfen: die offiziellen Docs. Notiz: eine Zeile.",
+          "title": "PROTOKOLL TAG 1 (BEISPIEL)",
+          "nodes": [
+            "Frage",
+            "Prüfen",
+            "Notiz"
+          ],
+          "caption": "Erfundenes Beispielprotokoll",
+          "term": {
+            "title": "Beispiel",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "F: Was ist ein Token?"
+              },
+              {
+                "out": "Prüfen: offizielle Token-Seite lesen"
+              },
+              {
+                "out": "Notiz: eine Zeile, eigene Worte"
+              }
+            ]
+          },
+          "beats": [
+            "erfundenes Protokoll",
+            "Was ist ein Token",
+            "eine Zeile"
+          ],
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+        },
+        {
+          "id": "s13",
+          "v": "quote",
+          "say": "Einen Tag verpasst? Fang nicht bei Tag eins neu an. Mach einfach den nächsten Tag auf der Karte.",
+          "tag": "BEI EINEM VERPASSTEN TAG",
+          "text": "Nicht neu starten. Nächster Tag.",
+          "beats": [
+            "Einen Tag verpasst",
+            "nicht bei Tag eins neu",
+            "nächsten Tag"
+          ],
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+        }
       ]
-     },
-     "right": {
-      "title": "Kurz und verteilt",
-      "items": [
-       "Mehrere kurze Einheiten",
-       "Über Tage und Wochen",
-       "Themen kehren wieder"
-      ]
-     },
-     "bad_left": true,
-     "beats": [
-      "Marathons",
-      "kurze Einheiten"
-     ],
-     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
     },
     {
-     "v": "points",
-     "say": "Hier die Landkarte. Woche eins: Grundlagen und eine tägliche Gewohnheit. Woche zwei: Prompts und Antworten prüfen. Woche drei: ein kleines Projekt. Woche vier: ein Sicherheits-Check und eine Portfolio-Notiz. Ein Plan, kein Versprechen.",
-     "title": "DIE 30-TAGE-LANDKARTE",
-     "items": [
-      "Woche 1: Grundlagen, Gewohnheit",
-      "Woche 2: Prompts, Prüfen",
-      "Woche 3: ein kleines Projekt",
-      "Woche 4: Sicherheit, Notiz"
-     ],
-     "beats": [
-      "Grundlagen",
-      "Prompts",
-      "Projekt",
-      "Sicherheit"
-     ],
-     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+      "title": "Woche 2: Prompts und Prüfen",
+      "scenes": [
+        {
+          "id": "s14",
+          "v": "quote",
+          "say": "Woche zwei umfasst Tag acht bis vierzehn. Du übst zwei Fähigkeiten zusammen: klar fragen und prüfen.",
+          "tag": "TAG 8 BIS 14",
+          "text": "Klar fragen. Immer prüfen.",
+          "beats": [
+            "Tag acht bis vierzehn",
+            "zwei Fähigkeiten",
+            "prüfen"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s15",
+          "v": "terminal",
+          "say": "Nimm ein einfaches Gerüst mit vier Teilen: Aufgabe, Kontext, Format und eine Grenze für den Fall, dass du unsicher bist.",
+          "title": "PROMPT-GERÜST (UNSER EIGENES)",
+          "nodes": [
+            "Aufgabe",
+            "Kontext",
+            "Format",
+            "Grenze"
+          ],
+          "caption": "Unsere eigene Vorlage, passe sie an",
+          "term": {
+            "title": "Vorlage",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Aufgabe: Tokens erklären"
+              },
+              {
+                "out": "Kontext: ich bin Anfänger"
+              },
+              {
+                "out": "Format: fünf kurze Zeilen"
+              },
+              {
+                "out": "Grenze: bei Unsicherheit sagen"
+              }
+            ]
+          },
+          "beats": [
+            "vier Teilen",
+            "Aufgabe, Kontext, Format",
+            "unsicher"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s16",
+          "v": "compare",
+          "say": "Vergleich. Vage: Erzähl mir von Tokens. Klar: Erkläre Tokens in fünf Zeilen für Anfänger, sag, wenn du unsicher bist.",
+          "title": "VAGE ODER KLAR?",
+          "left": {
+            "title": "Vage",
+            "items": [
+              "Erzähl mir von Tokens",
+              "Kein Leser genannt",
+              "Keine Form verlangt"
+            ]
+          },
+          "right": {
+            "title": "Klar",
+            "items": [
+              "Erkläre in fünf Zeilen",
+              "Ich bin Anfänger",
+              "Sag, wenn du unsicher bist"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "Vage",
+            "fünf Zeilen",
+            "sag, wenn du unsicher bist"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s17",
+          "v": "flow",
+          "say": "Jetzt prüfen. Frag zu jeder Aussage nach einem Beleg-Zitat, öffne die Quelle und streiche Aussagen ohne Beleg.",
+          "title": "DIE PRÜFSCHLEIFE",
+          "nodes": [
+            "Zitate verlangen",
+            "Quelle öffnen",
+            "Kein Zitat, streichen"
+          ],
+          "caption": "Ohne Beleg heißt ungeprüft",
+          "beats": [
+            "Beleg-Zitat",
+            "öffne die Quelle",
+            "streiche Aussagen"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s18",
+          "v": "quote",
+          "say": "Diese Regel stammt aus dem offiziellen Leitfaden gegen Halluzinationen: kein belegendes Zitat, Aussage zurückziehen.",
+          "tag": "DER OFFIZIELLE LEITFADEN",
+          "text": "Kein Zitat? Aussage zurückziehen.",
+          "beats": [
+            "offiziellen Leitfaden",
+            "Halluzinationen",
+            "zurückziehen"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s19",
+          "v": "points",
+          "say": "Vier Prüfungen passen in fünf Minuten: Ich-weiß-nicht erlauben, ein Zitat verlangen, zweimal laufen lassen, validieren.",
+          "title": "DER 5-MINUTEN-CHECK",
+          "items": [
+            "Ich-weiß-nicht erlauben",
+            "Ein Zitat verlangen",
+            "Zweimal laufen lassen, vergleichen",
+            "Wichtiges validieren"
+          ],
+          "beats": [
+            "Vier Prüfungen",
+            "fünf Minuten",
+            "zweimal laufen lassen"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s20",
+          "v": "compare",
+          "say": "Warum zweimal laufen lassen? Weichen zwei Antworten auf denselben Prompt ab, kann das auf erfundene Details hindeuten.",
+          "title": "ZWEIMAL LAUFEN LASSEN",
+          "left": {
+            "title": "Antworten stimmen",
+            "items": [
+              "Zweimal dieselben Fakten",
+              "Wichtiges trotzdem prüfen"
+            ]
+          },
+          "right": {
+            "title": "Antworten weichen ab",
+            "items": [
+              "Details ändern sich",
+              "Möglicherweise erfunden"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "zweimal laufen lassen",
+            "Weichen zwei Antworten",
+            "erfundene Details"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s21",
+          "v": "stat",
+          "say": "Selbst dann gilt laut Leitfaden: Diese Techniken verringern Halluzinationen, beseitigen sie aber nicht.",
+          "value": "NICHT NULL",
+          "label": "Halluzinationen bleiben trotz dieser Tricks",
+          "beats": [
+            "Selbst dann",
+            "verringern Halluzinationen",
+            "beseitigen sie aber nicht"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s22",
+          "v": "quote",
+          "say": "Das Risiko ist also nie null. Prüfe Wichtiges selbst. Unsere Folge zum Faktencheck zeigt, wie.",
+          "tag": "FÜR WICHTIGES",
+          "text": "Nie null. Immer prüfen.",
+          "beats": [
+            "nie null",
+            "Wichtiges",
+            "Folge zum Faktencheck"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        }
+      ]
+    },
+    {
+      "title": "Woche 3: ein kleines Projekt",
+      "scenes": [
+        {
+          "id": "s23",
+          "v": "quote",
+          "say": "Woche drei umfasst Tag fünfzehn bis einundzwanzig. Wähle ein kleines Projekt, das für dich echt ist.",
+          "tag": "TAG 15 BIS 21",
+          "text": "Ein kleines, echtes Projekt.",
+          "beats": [
+            "Woche drei",
+            "fünfzehn bis einundzwanzig",
+            "für dich echt"
+          ],
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+        },
+        {
+          "id": "s24",
+          "v": "compare",
+          "say": "Wähle die richtige Größe. Zu groß ist eine ganze App ohne klares Ende. Passend ist eine Seite.",
+          "title": "WIE GROSS?",
+          "left": {
+            "title": "Zu groß",
+            "items": [
+              "Eine ganze App",
+              "Wochen Arbeit",
+              "Kein klares Ende"
+            ]
+          },
+          "right": {
+            "title": "Passende Größe",
+            "items": [
+              "Eine Seite oder Liste",
+              "Ein paar kurze Einheiten",
+              "Du weißt, wann fertig"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "richtige Größe",
+            "ganze App",
+            "eine Seite"
+          ],
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+        },
+        {
+          "id": "s25",
+          "v": "terminal",
+          "say": "Schreib eine Projektkarte mit drei Zeilen: Ziel, Eingaben und fertig, wenn. Hier ein erfundenes Beispiel.",
+          "title": "PROJEKTKARTE (BEISPIEL)",
+          "nodes": [
+            "Ziel",
+            "Eingaben",
+            "Fertig, wenn"
+          ],
+          "caption": "Erfundenes Beispiel, nimm dein eigenes Ziel",
+          "term": {
+            "title": "Projekt",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Ziel: Packliste auf einer Seite"
+              },
+              {
+                "out": "Eingaben: nur meine Notizen"
+              },
+              {
+                "out": "Fertig, wenn: jeder Punkt geprüft"
+              }
+            ]
+          },
+          "beats": [
+            "Projektkarte",
+            "drei Zeilen",
+            "erfundenes Beispiel"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s26",
+          "v": "flow",
+          "say": "Arbeite in drei kurzen Einheiten: erst selbst eine Version versuchen, die KI verbessern lassen, dann prüfen und korrigieren.",
+          "title": "DIE PROJEKTSCHLEIFE",
+          "nodes": [
+            "Erst selbst",
+            "KI fragen",
+            "Prüfen, korrigieren"
+          ],
+          "caption": "Drei kurze Einheiten",
+          "beats": [
+            "drei kurzen Einheiten",
+            "selbst eine Version versuchen",
+            "prüfen und korrigieren"
+          ],
+          "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+        },
+        {
+          "id": "s27",
+          "v": "quote",
+          "say": "Erst selbst versuchen ist Abruf: Du holst hervor, was du schon weißt, bevor du etwas nachschlägst.",
+          "tag": "WARUM ERST SELBST",
+          "text": "Erst abrufen, dann nachschlagen.",
+          "beats": [
+            "Erst selbst versuchen",
+            "Abruf",
+            "nachschlägst"
+          ],
+          "src": "https://www.learningscientists.org/blog/2016/6/23-1"
+        },
+        {
+          "id": "s28",
+          "v": "points",
+          "say": "Vier erste Ideen: eine Lern- oder Reise-Checkliste, eine Zusammenfassung deiner Notizen, eine Antwortvorlage, ein Wochenplan.",
+          "title": "GUTE ERSTE PROJEKTE",
+          "items": [
+            "Lern- oder Reise-Checkliste",
+            "Zusammenfassung deiner Notizen",
+            "Antwortvorlage zum Anpassen",
+            "Ein einfacher Wochenplan"
+          ],
+          "beats": [
+            "Vier erste Ideen",
+            "Antwortvorlage",
+            "Wochenplan"
+          ],
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+        },
+        {
+          "id": "s29",
+          "v": "compare",
+          "say": "Halte die Rollen klar. Du setzt das Ziel und prüfst jede Zeile. Die KI entwirft und schlägt vor.",
+          "title": "WER MACHT WAS",
+          "left": {
+            "title": "Du",
+            "items": [
+              "Ziel setzen",
+              "Jede Zeile prüfen"
+            ]
+          },
+          "right": {
+            "title": "Die KI",
+            "items": [
+              "Entwirft",
+              "Schlägt vor"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "Rollen klar",
+            "jede Zeile",
+            "entwirft und schlägt vor"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s30",
+          "v": "quote",
+          "say": "Fertig schlägt perfekt. Stimmt die Fertig-Zeile auf deiner Karte, hör auf und geh zu Woche vier.",
+          "tag": "FERTIG SCHLÄGT PERFEKT",
+          "text": "Fertig, wenn die Karte fertig sagt.",
+          "beats": [
+            "Fertig schlägt perfekt",
+            "Fertig-Zeile",
+            "Woche vier"
+          ],
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+        }
+      ]
+    },
+    {
+      "title": "Woche 4: Sicherheit und Notiz",
+      "scenes": [
+        {
+          "id": "s31",
+          "v": "quote",
+          "say": "Woche vier umfasst Tag zweiundzwanzig bis dreißig. Erst eine Sicherheitsprüfung, dann eine Portfolio-Notiz.",
+          "tag": "TAG 22 BIS 30",
+          "text": "Erst prüfen, dann zeigen.",
+          "beats": [
+            "Tag zweiundzwanzig bis dreißig",
+            "Sicherheitsprüfung",
+            "Portfolio-Notiz"
+          ],
+          "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+        },
+        {
+          "id": "s32",
+          "v": "points",
+          "say": "Geh deine Chats mit vier Fragen durch. Was habe ich eingefügt? Namen, IDs, Geheimnisse? Ist Training an? Wäre temporär möglich?",
+          "title": "DATENSCHUTZ-CHECK",
+          "items": [
+            "Was habe ich eingefügt?",
+            "Namen, IDs, Geheimnisse?",
+            "Ist Training an?",
+            "Wäre temporär möglich?"
+          ],
+          "beats": [
+            "vier Fragen",
+            "Geheimnisse",
+            "temporär"
+          ],
+          "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+        },
+        {
+          "id": "s33",
+          "v": "flow",
+          "say": "Ein temporärer Chat bleibt aus dem Verlauf und wird nicht fürs Training genutzt, solange er temporär ist.",
+          "title": "TEMPORÄRER CHAT",
+          "nodes": [
+            "Temporärer Chat",
+            "Nicht im Verlauf",
+            "Nicht fürs Training"
+          ],
+          "caption": "Solange er temporär bleibt",
+          "beats": [
+            "temporärer Chat",
+            "aus dem Verlauf",
+            "nicht fürs Training"
+          ],
+          "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+        },
+        {
+          "id": "s34",
+          "v": "stat",
+          "say": "Doch eine Kopie kann bis zu dreißig Tage aus Sicherheitsgründen bleiben. Temporär heißt nicht geheim.",
+          "value": "BIS ZU 30 TAGE",
+          "label": "eine Sicherheitskopie des temporären Chats kann bleiben",
+          "beats": [
+            "Kopie",
+            "bis zu dreißig Tage",
+            "nicht geheim"
+          ],
+          "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+        },
+        {
+          "id": "s35",
+          "v": "quote",
+          "say": "Sobald du speicherst, gilt deine normale Einstellung zur Modellverbesserung. Unsere Folge zur Datenschutz-Checkliste hat die ganze Liste.",
+          "tag": "NACH DEM SPEICHERN",
+          "text": "Normale Regeln gelten wieder.",
+          "beats": [
+            "Sobald du speicherst",
+            "Modellverbesserung",
+            "Datenschutz-Checkliste"
+          ],
+          "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+        },
+        {
+          "id": "s36",
+          "v": "terminal",
+          "say": "Dann schreib eine Portfolio-Notiz in vier Zeilen: was du gemacht hast, wie du geprüft hast, was die KI falsch hatte, was du gelernt hast.",
+          "title": "PORTFOLIO-NOTIZ (BEISPIEL)",
+          "nodes": [
+            "Was ich machte",
+            "Wie ich prüfte",
+            "KI-Fehler",
+            "Was ich lernte"
+          ],
+          "caption": "Eine Seite, ehrlich, erfundenes Beispiel",
+          "term": {
+            "title": "Notiz",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Gemacht: Packliste auf einer Seite"
+              },
+              {
+                "out": "Geprüft: jeder Punkt gegen Notizen"
+              },
+              {
+                "out": "KI-Fehler: ein Mantel, den ich nicht habe"
+              },
+              {
+                "out": "Gelernt: nach der Quelle fragen"
+              }
+            ]
+          },
+          "beats": [
+            "vier Zeilen",
+            "wie du geprüft hast",
+            "was die KI falsch hatte"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s37",
+          "v": "quote",
+          "say": "In unserer erfundenen Notiz hat die KI einen Mantel ergänzt, den ich nicht besitze. Die Prüfung hat es gefunden.",
+          "tag": "EIN PATZER (ERFUNDEN)",
+          "text": "Sie ergänzte einen Mantel, den ich nicht habe.",
+          "beats": [
+            "erfundenen Notiz",
+            "einen Mantel",
+            "Prüfung hat es gefunden"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s38",
+          "v": "compare",
+          "say": "Eine gute Notiz ist ehrlich: Sie zeigt deine Prüfungen und gibt KI-Fehler zu. Eine Hype-Notiz verschweigt beides.",
+          "title": "ZWEI ARTEN VON NOTIZ",
+          "left": {
+            "title": "Ehrliche Notiz",
+            "items": [
+              "Zeigt deine Prüfungen",
+              "Gibt KI-Fehler zu",
+              "Sagt, was von dir ist"
+            ]
+          },
+          "right": {
+            "title": "Hype-Notiz",
+            "items": [
+              "Verschweigt die Prüfung",
+              "Behauptet Perfektion",
+              "Verschweigt KI-Nutzung"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "ehrlich",
+            "KI-Fehler zu",
+            "Hype-Notiz"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s39",
+          "v": "quote",
+          "say": "Bleib bei bescheidenen Aussagen. Keine Notiz und kein Dreißig-Tage-Plan kann dir einen Job oder eine Gehaltserhöhung versprechen.",
+          "tag": "BESCHEIDEN BLEIBEN",
+          "text": "Eine Notiz zeigt Arbeit. Sie verspricht nichts.",
+          "beats": [
+            "bescheidenen Aussagen",
+            "Dreißig-Tage-Plan",
+            "versprechen"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        }
+      ]
+    },
+    {
+      "title": "Tiefer eintauchen",
+      "scenes": [
+        {
+          "id": "s40",
+          "v": "title",
+          "say": "Tiefer eintauchen. Warum kurze Einheiten über Tage? Zwei Ideen aus der Lernforschung: Verteilen und Abrufen.",
+          "lines": [
+            "WARUM VERTEILEN",
+            "UND ABRUFEN"
+          ],
+          "tag": "TIEFER EINTAUCHEN",
+          "beats": [
+            "Tiefer eintauchen",
+            "Verteilen",
+            "Abrufen"
+          ],
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+          "layer": "expert"
+        },
+        {
+          "id": "s41",
+          "v": "compare",
+          "say": "Abrufen heißt, aus dem Gedächtnis zu erinnern, ohne nachzusehen. Die Learning Scientists sagen, das schlägt erneutes Lesen der Notizen.",
+          "title": "NOCHMAL LESEN ODER ABRUFEN?",
+          "left": {
+            "title": "Nochmal lesen",
+            "items": [
+              "Notizen öffnen",
+              "Noch einmal lesen",
+              "Kein Test"
+            ]
+          },
+          "right": {
+            "title": "Erst abrufen",
+            "items": [
+              "Notizen schließen",
+              "Aufschreiben, was du weißt",
+              "Dann prüfen, korrigieren"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "ohne nachzusehen",
+            "Learning Scientists",
+            "erneutes Lesen"
+          ],
+          "src": "https://www.learningscientists.org/blog/2016/6/23-1",
+          "layer": "expert"
+        },
+        {
+          "id": "s42",
+          "v": "flow",
+          "say": "Dann prüfe deine Notizen, um Fehler zu beheben und Lücken zu füllen. Diese Prüfung ist dein Feedback und schließt die Schleife.",
+          "title": "ABRUFEN, DANN PRÜFEN",
+          "nodes": [
+            "Abrufen",
+            "Notizen prüfen",
+            "Fehler, Lücken füllen"
+          ],
+          "caption": "Die Prüfung ist Feedback",
+          "beats": [
+            "prüfe deine Notizen",
+            "Lücken zu füllen",
+            "Feedback"
+          ],
+          "src": "https://www.learningscientists.org/blog/2016/6/23-1",
+          "layer": "expert"
+        },
+        {
+          "id": "s43",
+          "v": "quote",
+          "say": "Auch das Timing zählt. Laut Quelle musst du ein wenig vergessen, damit das Abrufen funktioniert.",
+          "tag": "TIMING",
+          "text": "Erst ein wenig vergessen.",
+          "beats": [
+            "Timing",
+            "ein wenig vergessen",
+            "Abrufen funktioniert"
+          ],
+          "src": "https://www.learningscientists.org/blog/2016/6/23-1",
+          "layer": "expert"
+        },
+        {
+          "id": "s44",
+          "v": "points",
+          "say": "Unser eigener, ungetesteter Plan: Tag eins, aufschreiben, was ein Token ist. Tag drei, abrufen. Tag acht, das Gerüst. Tag fünfzehn, die Prüfschleife.",
+          "title": "UNSER ABRUF-PLAN",
+          "items": [
+            "Tag 1: Token aufschreiben",
+            "Tag 3: abrufen, dann prüfen",
+            "Tag 8: das Gerüst abrufen",
+            "Tag 15: Prüfschleife abrufen"
+          ],
+          "beats": [
+            "Tag eins",
+            "Tag drei",
+            "Tag fünfzehn"
+          ],
+          "src": "https://www.learningscientists.org/blog/2016/6/23-1",
+          "layer": "expert"
+        },
+        {
+          "id": "s45",
+          "v": "stat",
+          "say": "Dasselbe Zentrum erwähnt intensive Selbsttest-Einheiten von dreißig oder fünfundvierzig Minuten. Teste, was du nicht weißt.",
+          "value": "30-45 MIN",
+          "label": "intensive Selbsttest-Einheiten, dasselbe Lernzentrum",
+          "beats": [
+            "Selbsttest-Einheiten",
+            "dreißig oder fünfundvierzig Minuten",
+            "nicht weißt"
+          ],
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+          "layer": "expert"
+        },
+        {
+          "id": "s46",
+          "v": "quote",
+          "say": "Sei ehrlich zu den Grenzen. Wir fanden keine Studie zu genau diesem Dreißig-Tage-Plan, nur allgemeine Ideen.",
+          "tag": "GRENZEN",
+          "text": "Ein Plan, kein Versprechen.",
+          "beats": [
+            "Grenzen",
+            "keine Studie",
+            "allgemeine Ideen"
+          ],
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+          "layer": "expert"
+        }
+      ]
+    },
+    {
+      "title": "Nach dreißig Tagen hast du Gewohnheit, Projekt und Notiz",
+      "scenes": [
+        {
+          "id": "s47",
+          "v": "quote",
+          "say": "Nächste Folge: ein KI-Glossar für Einsteiger, mit den Schlüsselwörtern dieses Plans. Abonniere, um sie nicht zu verpassen.",
+          "tag": "NÄCHSTE FOLGE",
+          "text": "Weiter: das KI-Glossar",
+          "beats": [
+            "Nächste Folge",
+            "KI-Glossar",
+            "Abonniere"
+          ],
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+        },
+        {
+          "id": "s48",
+          "v": "points",
+          "say": "Zur Wiederholung: Woche eins, Grundlagen. Woche zwei, Prompts und Prüfen. Woche drei, ein Projekt. Woche vier, Datenschutz und eine Notiz.",
+          "title": "FAZIT",
+          "items": [
+            "Woche 1: Grundlagen, Gewohnheit",
+            "Woche 2: Prompts, Prüfen",
+            "Woche 3: ein kleines Projekt",
+            "Woche 4: Datenschutz, Notiz"
+          ],
+          "beats": [
+            "Zur Wiederholung",
+            "Woche zwei",
+            "Woche vier"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s49",
+          "v": "flow",
+          "say": "Unter allem läuft eine Tagesschleife: fragen, prüfen, notieren. Einen Tag verpasst? Mach einfach den nächsten.",
+          "title": "DIE TAGESSCHLEIFE",
+          "nodes": [
+            "Fragen",
+            "Prüfen",
+            "Notieren"
+          ],
+          "caption": "15 Minuten, jeden Tag",
+          "beats": [
+            "Tagesschleife",
+            "fragen, prüfen, notieren",
+            "den nächsten"
+          ],
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+        },
+        {
+          "id": "s50",
+          "v": "points",
+          "say": "Probier heute Tag eins: Öffne eine Notizdatei, stell eine kleine Frage, prüfe sie und schreib eine Zeile.",
+          "title": "PROBIER ES JETZT",
+          "items": [
+            "Notizdatei öffnen",
+            "Eine kleine Frage stellen",
+            "Prüfen",
+            "Eine Zeile schreiben"
+          ],
+          "beats": [
+            "heute Tag eins",
+            "eine kleine Frage",
+            "eine Zeile"
+          ],
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+        },
+        {
+          "id": "s51",
+          "v": "quote",
+          "say": "Fünfzehn Minuten am Tag, dreißig Tage lang, klein, täglich und geprüft: Probier es aus, und du lernst KI.",
+          "tag": "FAZIT",
+          "text": "15 Min × 30 Tage: klein, täglich, geprüft.",
+          "beats": [
+            "Fünfzehn Minuten",
+            "dreißig Tage",
+            "klein, täglich und geprüft"
+          ],
+          "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "title": "Woche 1: Grundlagen und Gewohnheit",
-   "scenes": [
+  ],
+  "format": "mini_project",
+  "value_types": [
+    "decision_framework",
+    "checklist",
+    "comparison_table",
+    "pitfalls",
+    "runnable_code",
+    "calculation"
+  ],
+  "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als erfunden oder angenommen markierte Beispiele und Zahlen dienen nur zur Veranschaulichung.",
+  "sources": [
     {
-     "v": "quote",
-     "say": "In Woche eins geht es ums Dranbleiben, Tag eins bis sieben. Du willst nichts meistern. Du machst die Gewohnheit so klein, dass Ausfallenlassen albern wirkt.",
-     "tag": "TAGE 1 BIS 7",
-     "text": "Klein und täglich.",
-     "beats": [
-      "Tag eins bis sieben",
-      "Gewohnheit"
-     ],
-     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+      "url": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+      "verified": "2026-12-06",
+      "claim": "UNC Learning Center, Studying 101: spacing study is one of the most impactful strategies; several short sessions over days and weeks instead of one or two marathon sessions; example of 15 to 20 minutes per day on class notes; intensive self-test sessions of 30 or 45 minutes; shorter sessions work better than long ones; quiz yourself on what you do not know"
     },
     {
-     "v": "flow",
-     "say": "Die tägliche Gewohnheit. Fünf Minuten: eine kleine Frage stellen. Fünf Minuten: die Antwort in einer echten Quelle prüfen. Fünf Minuten: eine Zeile in eine Notizdatei schreiben. Das sind fünfzehn Minuten.",
-     "title": "DIE 15-MINUTEN-GEWOHNHEIT",
-     "nodes": [
-      "5 Min: fragen",
-      "5 Min: prüfen",
-      "5 Min: notieren"
-     ],
-     "caption": "Jeden Tag dieselben drei Schritte",
-     "beats": [
-      "kleine Frage",
-      "Antwort",
-      "Zeile"
-     ],
-     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+      "url": "https://www.learningscientists.org/blog/2016/6/23-1",
+      "verified": "2026-12-06",
+      "claim": "Learning Scientists, retrieval practice: recall from memory without looking at materials; you need to forget a little for retrieval to work; beats re-reading notes; check notes afterwards to correct errors and fill gaps; retrieve again later and it gets easier; write or draw everything you know"
     },
     {
-     "v": "points",
-     "say": "Nutze Woche eins für die Grundlagen. Tag eins und zwei: was ein Chatmodell ist. Tag drei: Tokens. Tag vier: das Kontextfenster. Tag fünf: Halluzination, also warum KI sicher klingt und falsch liegt. Tag sechs und sieben: Notizen wiederholen.",
-     "title": "THEMEN DER WOCHE 1",
-     "items": [
-      "Tag 1-2: was ein Modell ist",
-      "Tag 3: Tokens",
-      "Tag 4: Kontextfenster",
-      "Tag 5: Halluzination",
-      "Tag 6-7: Rückblick"
-     ],
-     "beats": [
-      "Tokens",
-      "Kontextfenster",
-      "Halluzination",
-      "wiederholen"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "verified": "2026-12-06",
+      "claim": "Claude reduce-hallucinations guide: allow I don't know, ground in direct quotes, cite and retract claims with no supporting quote, run the same prompt several times and compare, restrict to provided documents; techniques reduce but do not eliminate hallucinations so validate critical information"
     },
     {
-     "v": "terminal",
-     "say": "Ein Protokoll für Tag eins kann winzig sein. Frage: Was ist ein Token? Prüfen: Die Token-Seite in der offiziellen Doku lesen. Notiz: eine Zeile in eigenen Worten. Das ist ein erfundenes Beispiel.",
-     "title": "PROTOKOLL TAG 1 (BEISPIEL)",
-     "nodes": [
-      "Frage",
-      "Prüfen",
-      "Notiz"
-     ],
-     "caption": "Erfundenes Beispielprotokoll",
-     "term": {
-      "title": "Beispiel",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "F: Was ist ein Token?"
-       },
-       {
-        "out": "Prüfen: offizielle Token-Seite lesen"
-       },
-       {
-        "out": "Notiz: eine Zeile, eigene Worte"
-       }
-      ]
-     },
-     "beats": [
-      "Token",
-      "offiziellen Doku"
-     ],
-     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
-    },
-    {
-     "v": "stat",
-     "say": "Warum so klein? Eine kurze Einheit, die du wirklich machst, schlägt eine lange, die du ausfallen lässt. Ein Lernzentrum einer Universität nennt fünfzehn bis zwanzig Minuten am Tag mit den Vorlesungsnotizen als Beispiel. Fünfzehn Minuten sind unsere Version.",
-     "value": "15-20 MIN",
-     "label": "am Tag mit Vorlesungsnotizen, ein Uni-Beispiel",
-     "beats": [
-      "fünfzehn bis zwanzig Minuten",
-      "Fünfzehn Minuten"
-     ],
-     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
+      "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+      "verified": "2026-12-06",
+      "claim": "OpenAI help, temporary chat FAQ: temporary chat stays out of history and is not used to improve models while temporary; a copy may be kept up to 30 days for safety; once saved your model-improvement setting applies"
     }
-   ]
-  },
-  {
-   "title": "Woche 2: Prompts und Prüfen",
-   "scenes": [
-    {
-     "v": "quote",
-     "say": "Woche zwei, Tag acht bis vierzehn. Jetzt übst du zwei Fähigkeiten gemeinsam: klar fragen und prüfen, was zurückkommt. Fragen ohne Prüfen ist nur die halbe Fähigkeit.",
-     "tag": "TAGE 8 BIS 14",
-     "text": "Klar fragen. Immer prüfen.",
-     "beats": [
-      "Tag acht bis vierzehn",
-      "prüfen"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "terminal",
-     "say": "Nutze ein einfaches Gerüst. Aufgabe: was du willst. Kontext: wer du bist. Format: wie die Antwort aussehen soll. Grenze: Sag »nicht sicher«, wenn du etwas nicht weißt. Das ist unsere eigene Vorlage, pass sie an.",
-     "title": "EIN PROMPT-GERÜST (UNSER EIGENES)",
-     "nodes": [
-      "Aufgabe",
-      "Kontext",
-      "Format"
-     ],
-     "caption": "Unsere eigene Vorlage, pass sie an",
-     "term": {
-      "title": "Vorlage",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "Aufgabe: Tokens erklären"
-       },
-       {
-        "out": "Kontext: Ich bin Einsteiger"
-       },
-       {
-        "out": "Format: fünf kurze Zeilen"
-       },
-       {
-        "out": "Grenze: bei Unsicherheit »nicht sicher«"
-       }
-      ]
-     },
-     "beats": [
-      "Aufgabe",
-      "Kontext",
-      "Format",
-      "nicht sicher"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "compare",
-     "say": "Vergleiche. Vage: Erzähl mir was über Tokens. Klar: Erkläre Tokens in fünf Zeilen, ich bin Einsteiger, und sag, wenn du unsicher bist. Gleiches Thema, viel nützlicher.",
-     "title": "VAGE ODER KLAR?",
-     "left": {
-      "title": "Vage",
-      "items": [
-       "Erzähl mir was über Tokens",
-       "Kein Leser genannt",
-       "Keine Form verlangt"
-      ]
-     },
-     "right": {
-      "title": "Klar",
-      "items": [
-       "Erkläre in fünf Zeilen",
-       "Ich bin Einsteiger",
-       "Sag, wenn du unsicher bist"
-      ]
-     },
-     "bad_left": true,
-     "beats": [
-      "Vage",
-      "Klar",
-      "unsicher"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "flow",
-     "say": "Jetzt prüfen. Bitte die KI zu jeder Aussage um ein stützendes Zitat. Öffne die Quelle selbst. Gibt es kein Zitat, fliegt die Aussage raus. Das stammt aus dem offiziellen Leitfaden zum Verringern von Halluzinationen.",
-     "title": "DIE PRÜFSCHLEIFE",
-     "nodes": [
-      "Um Zitate bitten",
-      "Quelle selbst öffnen",
-      "Kein Zitat, streichen"
-     ],
-     "caption": "Unbelegt heißt ungeprüft",
-     "beats": [
-      "Zitat",
-      "Quelle",
-      "kein Zitat"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "points",
-     "say": "Vier Prüfungen passen in fünf Minuten. Lass die KI »Ich weiß nicht« sagen. Verlange ein Zitat. Führe denselben Prompt zweimal aus und vergleiche, denn Abweichungen können auf erfundene Details hindeuten. Und prüfe immer, was zählt.",
-     "title": "DER 5-MINUTEN-CHECK",
-     "items": [
-      "»Ich weiß nicht« erlauben",
-      "Ein Zitat verlangen",
-      "Zweimal laufen lassen",
-      "Prüfen, was zählt"
-     ],
-     "beats": [
-      "Ich weiß nicht",
-      "Zitat",
-      "zweimal",
-      "prüfe immer"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "stat",
-     "say": "Selbst dann gilt: Laut Leitfaden verringern diese Techniken Halluzinationen, beseitigen sie aber nicht. Das Risiko ist nie null. Bei Wichtigem prüfst du nach.",
-     "value": "NICHT NULL",
-     "label": "Halluzinationen bleiben trotz dieser Tricks",
-     "beats": [
-      "beseitigen sie aber nicht",
-      "nie null"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    }
-   ]
-  },
-  {
-   "title": "Woche 3: ein kleines Projekt",
-   "scenes": [
-    {
-     "v": "quote",
-     "say": "Woche drei, Tag fünfzehn bis einundzwanzig. Wähle ein kleines Projekt, das für dich echt ist. Keine App. Kein Unternehmen. Eine Seite, eine Checkliste oder eine saubere Zusammenfassung, die du wirklich benutzt.",
-     "tag": "TAGE 15 BIS 21",
-     "text": "Ein kleines, echtes Projekt.",
-     "beats": [
-      "Tag fünfzehn bis einundzwanzig",
-      "echt"
-     ],
-     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
-    },
-    {
-     "v": "compare",
-     "say": "Wähle die richtige Größe. Zu groß: eine ganze App, Wochen Arbeit, kein klares Ende. Richtig: eine Seite oder eine Checkliste, in wenigen kurzen Einheiten fertig, und du weißt, wann du fertig bist.",
-     "title": "WIE GROSS?",
-     "left": {
-      "title": "Zu groß",
-      "items": [
-       "Eine ganze App",
-       "Wochen Arbeit",
-       "Kein klares Ende"
-      ]
-     },
-     "right": {
-      "title": "Richtig groß",
-      "items": [
-       "Eine Seite oder Liste",
-       "Wenige kurze Einheiten",
-       "Du weißt, wann fertig"
-      ]
-     },
-     "bad_left": true,
-     "beats": [
-      "Zu groß",
-      "Richtig"
-     ],
-     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
-    },
-    {
-     "v": "terminal",
-     "say": "Schreib zuerst eine Projektkarte. Ziel: eine einseitige Packliste für eine Reise. Eingaben: nur deine eigenen Notizen. Fertig, wenn: du jeden Punkt geprüft hast. Das ist ein erfundenes Beispiel.",
-     "title": "PROJEKTKARTE (BEISPIEL)",
-     "nodes": [
-      "Ziel",
-      "Eingaben",
-      "Fertig, wenn"
-     ],
-     "caption": "Erfundenes Beispiel, nimm dein eigenes Ziel",
-     "term": {
-      "title": "Projekt",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "Ziel: einseitige Packliste"
-       },
-       {
-        "out": "Eingaben: nur meine Notizen"
-       },
-       {
-        "out": "Fertig, wenn: jeden Punkt geprüft"
-       }
-      ]
-     },
-     "beats": [
-      "Ziel",
-      "Eingaben",
-      "Fertig, wenn"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "flow",
-     "say": "Arbeite in kurzen Einheiten über die Woche. Versuch zuerst selbst eine erste Fassung. Dann bitte die KI, sie zu verbessern. Dann prüfen und korrigieren. Erst selbst zu versuchen ist Abrufen: sich an Bekanntes zu erinnern, bevor man nachschlägt.",
-     "title": "DIE PROJEKTSCHLEIFE",
-     "nodes": [
-      "Erst selbst versuchen",
-      "KI bitten",
-      "Prüfen und korrigieren"
-     ],
-     "caption": "Drei kurze Einheiten",
-     "beats": [
-      "erste Fassung",
-      "KI",
-      "prüfen und korrigieren"
-     ],
-     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
-    },
-    {
-     "v": "points",
-     "say": "Du brauchst Ideen? Eine Checkliste fürs Lernen oder Reisen. Eine Seite Zusammenfassung deiner eigenen Notizen. Eine Antwortvorlage, die du vor dem Senden anpasst. Oder ein einfacher Wochenplan. Klein, nützlich und fertig.",
-     "title": "GUTE ERSTE PROJEKTE",
-     "items": [
-      "Lern- oder Reise-Checkliste",
-      "Zusammenfassung deiner Notizen",
-      "Antwortvorlage zum Anpassen",
-      "Ein einfacher Wochenplan"
-     ],
-     "beats": [
-      "Checkliste",
-      "Zusammenfassung",
-      "Antwortvorlage",
-      "Wochenplan"
-     ],
-     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
-    }
-   ]
-  },
-  {
-   "title": "Woche 4: Sicherheit und Notiz",
-   "scenes": [
-    {
-     "v": "quote",
-     "say": "Woche vier, Tag zweiundzwanzig bis dreißig. Zuerst ein Sicherheits-Check, denn dein Projekt hat vielleicht eigene Daten berührt. Danach eine Portfolio-Notiz.",
-     "tag": "TAGE 22 BIS 30",
-     "text": "Erst prüfen, dann zeigen.",
-     "beats": [
-      "Tag zweiundzwanzig bis dreißig",
-      "Sicherheits-Check"
-     ],
-     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
-    },
-    {
-     "v": "points",
-     "say": "Mach einen Datenschutz-Check deiner eigenen Chats. Was hast du eingefügt? Namen, Ausweisnummern oder vertrauliche Daten? Prüfe, ob Verlauf und Trainings-Einstellung an sind. Und wisse, dass es den temporären Chat gibt.",
-     "title": "DATENSCHUTZ-CHECK",
-     "items": [
-      "Was habe ich eingefügt?",
-      "Namen, IDs, Vertrauliches?",
-      "Verlauf und Training an?",
-      "Wäre ein temporärer Chat besser?"
-     ],
-     "beats": [
-      "eingefügt",
-      "vertrauliche Daten",
-      "Trainings-Einstellung",
-      "temporären Chat"
-     ],
-     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
-    },
-    {
-     "v": "stat",
-     "say": "Eine Angabe von der Hilfeseite eines Anbieters: Ein temporärer Chat bleibt aus dem Verlauf und wird, solange er temporär ist, nicht fürs Training genutzt. Trotzdem kann eine Kopie bis zu dreißig Tage aus Sicherheitsgründen aufbewahrt werden. Temporär heißt nicht geheim.",
-     "value": "BIS ZU 30 TAGE",
-     "label": "Sicherheitskopie eines temporären Chats möglich",
-     "beats": [
-      "bis zu dreißig Tage",
-      "nicht geheim"
-     ],
-     "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
-    },
-    {
-     "v": "terminal",
-     "say": "Dann schreib eine Portfolio-Notiz. Was du gemacht hast. Wie du geprüft hast. Was die KI falsch hatte. Und eine Sache, die du gelernt hast. Das ist ein erfundenes Beispiel, und die Notiz ist zuerst für dich.",
-     "title": "PORTFOLIO-NOTIZ (BEISPIEL)",
-     "nodes": [
-      "Was ich machte",
-      "Wie ich prüfte",
-      "Was die KI falsch hatte"
-     ],
-     "caption": "Eine Seite, ehrlich, erfundenes Beispiel",
-     "term": {
-      "title": "Notiz",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "Gemacht: eine einseitige Packliste"
-       },
-       {
-        "out": "Geprüft: jeden Punkt mit meinen Notizen"
-       },
-       {
-        "out": "KI falsch: ein Mantel, den ich nicht habe"
-       },
-       {
-        "out": "Gelernt: nach der Quelle fragen"
-       }
-      ]
-     },
-     "beats": [
-      "gemacht",
-      "geprüft",
-      "falsch"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "compare",
-     "say": "Eine gute Notiz ist ehrlich. Sie zeigt deine Prüfungen, gibt KI-Fehler zu und sagt, was von dir ist. Eine Angeber-Notiz verschweigt das alles. Bleib bei bescheidenen Aussagen: Keine Notiz kann dir Arbeit oder Lohn versprechen.",
-     "title": "ZWEI ARTEN VON NOTIZEN",
-     "left": {
-      "title": "Ehrliche Notiz",
-      "items": [
-       "Zeigt deine Prüfungen",
-       "Gibt KI-Fehler zu",
-       "Sagt, was von dir ist"
-      ]
-     },
-     "right": {
-      "title": "Angeber-Notiz",
-      "items": [
-       "Verschweigt die Prüfungen",
-       "Behauptet Perfektion",
-       "Verschweigt KI-Einsatz"
-      ]
-     },
-     "bad_left": false,
-     "beats": [
-      "ehrlich",
-      "Prüfungen",
-      "Angeber"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    }
-   ]
-  },
-  {
-   "title": "Tiefer eintauchen",
-   "scenes": [
-    {
-     "v": "title",
-     "say": "Tiefer eintauchen. Warum kurze Einheiten über Tage? Zwei Ideen aus der Lernforschung. Erstens das Verteilen, das ein Lernzentrum einer Universität eine der wirksamsten Strategien nennt. Zweitens das Abrufen: erinnern, ohne nachzusehen.",
-     "lines": [
-      "WARUM VERTEILEN",
-      "UND ABRUFEN"
-     ],
-     "tag": "TIEFER EINTAUCHEN",
-     "layer": "expert",
-     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
-     "beats": [
-      "Verteilen",
-      "Abrufen"
-     ]
-    },
-    {
-     "v": "compare",
-     "say": "Abrufen heißt: aus dem Gedächtnis erinnern, ohne nachzusehen. Die Learning Scientists sagen, es schlägt das erneute Lesen von Notizen. Danach prüfst du deine Notizen, um Fehler zu beheben und Lücken zu füllen. Dieser Abgleich ist dein Feedback.",
-     "title": "NOCHMAL LESEN ODER ABRUFEN?",
-     "left": {
-      "title": "Nochmal lesen",
-      "items": [
-       "Notizen aufschlagen",
-       "Sie erneut lesen",
-       "Kein Test"
-      ]
-     },
-     "right": {
-      "title": "Erst abrufen",
-      "items": [
-       "Notizen zuklappen",
-       "Aufschreiben, was du weißt",
-       "Dann prüfen, korrigieren"
-      ]
-     },
-     "bad_left": true,
-     "layer": "expert",
-     "beats": [
-      "ohne nachzusehen",
-      "erneute Lesen",
-      "Feedback"
-     ],
-     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
-    },
-    {
-     "v": "flow",
-     "say": "Das Timing zählt. Die Quelle sagt: Man muss ein wenig vergessen, damit Abrufen wirkt, also versuche es erst, wenn die Information zu verblassen beginnt. So gelesen heißt das: Lass einen Tag vergehen, bevor du dich erneut testest.",
-     "title": "VERTEILTES ABRUFEN",
-     "nodes": [
-      "Ein wenig vergessen",
-      "Erneut abrufen",
-      "Notizen prüfen"
-     ],
-     "caption": "Warten gehört dazu",
-     "layer": "expert",
-     "beats": [
-      "ein wenig vergessen",
-      "Tag vergehen"
-     ],
-     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
-    },
-    {
-     "v": "points",
-     "say": "So wenden wir es an. Tag eins: Schreib auf, was ein Token ist. Tag drei: ruf es ab, ohne nachzusehen, dann prüfen. Tag acht: ruf das Prompt-Gerüst ab. Tag fünfzehn: ruf die Prüfschleife ab. Unser Plan, kein getesteter.",
-     "title": "UNSER ABRUF-PLAN",
-     "items": [
-      "Tag 1: aufschreiben, was ein Token ist",
-      "Tag 3: abrufen, dann prüfen",
-      "Tag 8: das Gerüst abrufen",
-      "Tag 15: die Prüfschleife abrufen"
-     ],
-     "layer": "expert",
-     "beats": [
-      "Tag eins",
-      "Tag drei",
-      "Tag acht",
-      "Tag fünfzehn"
-     ],
-     "src": "https://www.learningscientists.org/blog/2016/6/23-1"
-    },
-    {
-     "v": "quote",
-     "say": "Sei ehrlich zu den Grenzen. Wir fanden keine Studie zu genau diesem Plan über dreißig Tage. Er wendet zwei allgemeine Ideen an, Verteilen und Abrufen. Er kostet nichts und verspricht weder Arbeit noch Lohn.",
-     "tag": "GRENZEN",
-     "text": "Ein Plan, kein Versprechen.",
-     "layer": "expert",
-     "beats": [
-      "Grenzen",
-      "Verteilen"
-     ],
-     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
-    }
-   ]
-  },
-  {
-   "title": "Fazit",
-   "scenes": [
-    {
-     "v": "points",
-     "say": "Hier der Fahrplan. Woche eins, die Grundlagen: Tokens, Kontext, Halluzination. Woche zwei: Prompts schreiben und Fakten prüfen. Woche drei: ein kleines Projekt. Woche vier: Datenschutz und eine Portfolio-Notiz.",
-     "title": "DER FAHRPLAN",
-     "items": [
-      "Woche 1: Tokens, Kontext, Halluzination",
-      "Woche 2: Prompts, Fakten prüfen",
-      "Woche 3: ein kleines Projekt",
-      "Woche 4: Datenschutz, Notiz"
-     ],
-     "beats": [
-      "Tokens",
-      "Prompts schreiben",
-      "Projekt",
-      "Datenschutz"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "flow",
-     "say": "Unter allem läuft eine Schleife. Fragen. Prüfen. Notieren. Verpasst du einen Tag, fang nicht von vorn an. Mach einfach am nächsten Tag weiter.",
-     "title": "DIE TAGESSCHLEIFE",
-     "nodes": [
-      "Fragen",
-      "Prüfen",
-      "Notieren"
-     ],
-     "caption": "15 Minuten, jeden Tag",
-     "beats": [
-      "Fragen",
-      "Prüfen",
-      "Notieren"
-     ],
-     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
-    },
-    {
-     "v": "quote",
-     "say": "Also, was schaffen 15 Minuten am Tag in 30 Tagen? Probier heute Tag eins. Öffne eine Notizdatei. Stell eine kleine Frage. Prüfe sie. Schreib eine Zeile. Dann bist du auf der Landkarte.",
-     "tag": "PROBIER ES HEUTE",
-     "text": "Tag eins beginnt jetzt.",
-     "beats": [
-      "Notizdatei",
-      "Zeile"
-     ],
-     "src": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/"
-    }
-   ]
-  }
- ],
- "format": "explainer",
- "value_types": [
-  "decision_framework",
-  "checklist",
-  "comparison_table",
-  "pitfalls",
-  "runnable_code",
-  "calculation"
- ],
- "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als erfunden oder angenommen markierte Beispiele und Zahlen dienen nur zur Veranschaulichung.",
- "sources": [
-  {
-   "url": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
-   "verified": "2026-12-06",
-   "claim": "Lernzentrum der UNC, Studying 101: Verteiltes Lernen ist eine der wirksamsten Strategien; mehrere kurze Einheiten über Tage und Wochen statt ein oder zwei Marathon-Sitzungen; Beispiel von 15 bis 20 Minuten pro Tag mit den Vorlesungsnotizen; intensive Selbsttests von 30 oder 45 Minuten; kürzere Einheiten wirken besser als lange; sich selbst zu dem abfragen, was man nicht weiß"
-  },
-  {
-   "url": "https://www.learningscientists.org/blog/2016/6/23-1",
-   "verified": "2026-12-06",
-   "claim": "Learning Scientists zum Abrufen aus dem Gedächtnis: aus dem Gedächtnis erinnern, ohne ins Material zu sehen; man muss ein wenig vergessen, damit das Abrufen wirkt; schlägt erneutes Lesen der Notizen; danach Notizen prüfen, um Fehler zu korrigieren und Lücken zu füllen; später erneut abrufen, dann wird es leichter; alles aufschreiben oder zeichnen, was man weiß"
-  },
-  {
-   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
-   "verified": "2026-12-06",
-   "claim": "Anthropic-Leitfaden zum Verringern von Halluzinationen: Modelle können faktisch falschen Text erzeugen; „Ich weiß nicht“ erlauben, wörtliche Zitate nutzen, mehrfach ausführen und vergleichen, auf vorgelegte Dokumente beschränken; die Techniken verringern Halluzinationen, beseitigen sie aber nicht, also kritische Angaben immer prüfen"
-  },
-  {
-   "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
-   "verified": "2026-12-06",
-   "claim": "OpenAI-Hilfe, FAQ zum temporären Chat: bleibt aus dem Verlauf und wird, solange er temporär ist, nicht zur Verbesserung der Modelle genutzt; eine Kopie kann aus Sicherheitsgründen bis zu 30 Tage aufbewahrt werden; nach dem Speichern gilt die eigene Einstellung zur Modellverbesserung"
-  }
- ],
- "native_review": false
+  ],
+  "native_review": false
 }
