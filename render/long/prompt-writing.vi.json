@@ -17,22 +17,48 @@
  },
  "chapters": [
   {
-   "title": "Mở đầu",
+   "title": "Đổi câu hỏi xuống cuối, tốt hơn tới ba mươi phần trăm",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "1 câu lệnh mơ hồ, 3 lần sửa vẫn sai? Cuối video, bạn có khung viết lời nhắc và cách thử nó.",
+     "say": "Câu hỏi đặt cuối: tốt hơn tới ba mươi phần trăm. Vì sao thứ tự lại quan trọng?",
      "lines": [
-      "1 LỜI NHẮC MƠ HỒ",
-      "SỬA 3 LẦN VẪN SAI?"
+      "1 CÂU HỎI ĐẶT CUỐI",
+      "TỐT HƠN TỚI 30%"
      ],
-     "tag": "LỜI NHẮC CÓ KIỂM CHỨNG",
+     "tag": "LỜI NHẮC CÓ THỂ THỬ",
+     "hook": {
+      "from": 1,
+      "from_label": "CÂU HỎI ĐỔI CHỖ",
+      "to": 30,
+      "to_label": "% TỐT HƠN, TỚI"
+     },
+     "beats": [
+      "câu hỏi đặt cuối",
+      "ba mươi phần trăm",
+      "thứ tự"
+     ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
+     "id": "s02",
+     "v": "stat",
+     "say": "Con số đó đến từ thử nghiệm riêng của một hãng, không phải nghiên cứu độc lập. Dù vậy, cấu trúc rõ ràng đổi được kết quả.",
+     "value": "TỚI 30%",
+     "label": "số của hãng, không độc lập",
+     "beats": [
+      "thử nghiệm riêng của một hãng",
+      "độc lập",
+      "cấu trúc"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s03",
      "v": "compare",
-     "say": "Ví dụ minh họa. Lời nhắc mơ hồ chỉ nói viết về đợt giảm giá. Lời nhắc rõ nói người đọc, độ dài, giọng văn và việc cần làm.",
+     "say": "Ví dụ minh họa. Viết về đợt giảm giá là mơ hồ. Bản rõ nêu người đọc, độ dài, giọng văn và việc cần làm.",
      "title": "MƠ HỒ HAY RÕ",
      "left": {
       "title": "Mơ hồ",
@@ -45,14 +71,36 @@
       "title": "Rõ",
       "items": [
        "Người đọc: khách cũ",
-       "Dài 3 câu, giọng thân",
+       "3 câu, giọng thân",
        "Mời bấm xem"
       ]
      },
      "bad_left": true,
      "beats": [
       "mơ hồ",
-      "rõ"
+      "người đọc",
+      "việc cần làm"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s04",
+     "v": "points",
+     "say": "Hôm nay có năm chặng: nói rõ việc cần làm, ví dụ và thẻ, tài liệu dài, một bài thử đơn giản, và các cách sửa khác.",
+     "title": "NĂM CHẶNG",
+     "items": [
+      "Nói rõ việc cần làm",
+      "Ví dụ và thẻ",
+      "Tài liệu dài",
+      "Một bài thử đơn giản",
+      "Các cách sửa khác"
+     ],
+     "beats": [
+      "nói rõ việc cần làm",
+      "ví dụ và thẻ",
+      "tài liệu dài",
+      "bài thử",
+      "cách sửa khác"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     }
@@ -62,130 +110,177 @@
    "title": "Nói rõ việc cần làm",
    "scenes": [
     {
+     "id": "s05",
      "v": "quote",
-     "say": "Một hãng làm mô hình khuyên: hãy coi mô hình như nhân viên mới rất giỏi, nhưng chưa biết quy tắc của bạn.",
-     "tag": "HƯỚNG DẪN CHÍNH THỨC",
-     "text": "Giỏi, nhưng mới đến: chưa biết quy tắc của bạn.",
+     "say": "Hướng dẫn của một hãng mô hình nói: hãy coi mô hình như nhân viên mới xuất sắc nhưng chưa biết quy tắc của bạn.",
+     "tag": "TỪ HƯỚNG DẪN CHÍNH THỨC",
+     "text": "Giỏi nhưng mới: chưa biết quy tắc của bạn.",
      "beats": [
-      "nhân viên",
+      "xuất sắc",
+      "nhân viên mới",
       "quy tắc"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
+     "id": "s06",
      "v": "stat",
-     "say": "Phép thử của họ rất đơn giản. Đưa lời nhắc cho 1 đồng nghiệp ít biết việc. Nếu họ bối rối, mô hình cũng sẽ bối rối.",
+     "say": "Cách thử của họ: đưa lời nhắc cho một đồng nghiệp ít biết bối cảnh. Họ thấy rối thì mô hình cũng sẽ rối.",
      "value": "1 ĐỒNG NGHIỆP",
-     "label": "đọc hiểu được thì mới gửi cho mô hình",
+     "label": "họ làm theo được? thì mới gửi",
      "beats": [
-      "1",
-      "bối rối"
+      "một đồng nghiệp",
+      "thấy rối",
+      "mô hình"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
+     "id": "s07",
+     "v": "flow",
+     "say": "Cứ làm đúng nghĩa đen: viết lời nhắc, đưa cho đồng nghiệp, rồi viết lại chỗ nào họ bị vướng.",
+     "title": "PHÉP THỬ ĐỒNG NGHIỆP",
+     "nodes": [
+      "Viết lời nhắc",
+      "Đưa đồng nghiệp",
+      "Viết lại chỗ vướng"
+     ],
+     "caption": "Cách riêng của chúng tôi để làm phép thử này",
+     "beats": [
+      "viết lời nhắc",
+      "đồng nghiệp",
+      "viết lại"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s08",
      "v": "points",
-     "say": "Cụ thể là gì? Nêu định dạng đầu ra, nêu giới hạn, và đánh số các bước khi thứ tự hay sự đầy đủ quan trọng.",
+     "say": "Cụ thể nghĩa là ba điều: định dạng đầu ra, các giới hạn, và đánh số bước khi thứ tự quan trọng.",
      "title": "CỤ THỂ NGHĨA LÀ",
      "items": [
       "Định dạng đầu ra",
-      "Giới hạn cần giữ",
-      "Đánh số các bước",
-      "Khi thứ tự quan trọng"
+      "Các giới hạn",
+      "Đánh số bước khi thứ tự quan trọng"
      ],
      "beats": [
-      "định dạng",
+      "định dạng đầu ra",
       "giới hạn",
-      "đánh số"
+      "đánh số bước"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
+     "id": "s09",
      "v": "compare",
-     "say": "Muốn làm thêm thì phải nói. Hướng dẫn so sánh: xin một bảng điều khiển, và xin kèm càng nhiều tính năng, tương tác phù hợp càng tốt.",
-     "title": "MUỐN HƠN THÌ NÓI",
+     "say": "Muốn nhiều hơn thì phải nói. So sánh: tạo bảng điều khiển, với xin thật nhiều tính năng và tương tác phù hợp.",
+     "title": "XIN THÊM",
      "left": {
       "title": "Ngắn",
       "items": [
-       "Tạo bảng điều khiển"
+       "Tạo bảng điều khiển phân tích"
       ]
      },
      "right": {
-      "title": "Đầy đủ",
+      "title": "Đầy đủ hơn",
       "items": [
        "Tạo bảng điều khiển",
-       "Thêm nhiều tính năng",
-       "Làm trọn vẹn"
+       "Nhiều tính năng phù hợp",
+       "Vượt mức cơ bản"
       ]
      },
      "bad_left": true,
      "beats": [
-      "bảng",
+      "phải nói",
+      "bảng điều khiển",
       "tính năng"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
+     "id": "s10",
      "v": "points",
-     "title": "THÊM LÝ DO",
+     "say": "Hãy thêm lý do, đừng chỉ nêu luật. Đừng chỉ cấm dấu ba chấm; hãy nói rằng công cụ đọc to sẽ đọc câu trả lời.",
+     "title": "NÊU LÝ DO",
      "items": [
-      "Cấm dấu ba chấm",
-      "Máy sẽ đọc thành tiếng",
-      "Nó không đọc được dấu đó"
+      "Luật: không dùng dấu ba chấm",
+      "Lý do: câu được đọc to",
+      "Công cụ đọc không phát âm được"
      ],
-     "say": "Thêm lý do, đừng chỉ ra lệnh. Thay vì cấm dấu ba chấm, hãy nói: câu trả lời sẽ được máy đọc thành tiếng.",
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
      "beats": [
-      "ra lệnh",
-      "máy"
-     ]
+      "lý do",
+      "dấu ba chấm",
+      "công cụ đọc to"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
-     "v": "quote",
-     "say": "Và nói điều nên làm thay vì điều cấm. Thay vì cấm định dạng đánh dấu, hãy xin những đoạn văn xuôi liền mạch.",
-     "tag": "NÓI ĐIỀU NÊN LÀM",
-     "text": "Hãy viết thành đoạn văn xuôi liền mạch.",
+     "id": "s11",
+     "v": "flow",
+     "say": "Vì sao có ích? Có lý do, mô hình hiểu vì sao, và áp dụng được cho cả những trường hợp bạn chưa liệt kê.",
+     "title": "VÌ SAO LÝ DO CÓ ÍCH",
+     "nodes": [
+      "Luật + lý do",
+      "Mô hình hiểu vì sao",
+      "Áp dụng cho ca mới"
+     ],
+     "caption": "Nó suy rộng từ lời giải thích",
      "beats": [
-      "thay vì",
+      "lý do",
+      "hiểu vì sao",
+      "chưa liệt kê"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s12",
+     "v": "quote",
+     "say": "Hãy nói nên làm gì, đừng nói đừng làm gì. Thay vì cấm markdown, hãy xin văn xuôi liền mạch, mượt mà.",
+     "tag": "NÓI NÊN LÀM GÌ",
+     "text": "Viết thành các đoạn văn xuôi liền mạch.",
+     "beats": [
+      "nên làm gì",
+      "markdown",
       "văn xuôi"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
+     "id": "s13",
      "v": "terminal",
-     "say": "Ví dụ minh họa cho 1 email xin lỗi khách. Ghi ai nhận, chuyện gì xảy ra, bạn đền bù gì, và email dài tối đa 5 câu.",
-     "title": "VIẾT LẠI CHO RÕ",
+     "say": "Ví dụ minh họa: một email xin lỗi. Nêu người đọc, chuyện đã xảy ra, đề nghị của bạn, và tối đa năm câu.",
+     "title": "VIẾT LẠI",
      "nodes": [
-      "Ai nhận",
-      "Chuyện gì",
-      "Đền gì",
-      "Dài bao nhiêu"
+      "Người đọc",
+      "Sự việc",
+      "Đề nghị",
+      "Độ dài"
      ],
-     "caption": "Thông tin bịa ra để minh họa",
-     "beats": [
-      "ai nhận",
-      "xảy ra",
-      "đền bù",
-      "5"
-     ],
+     "caption": "Chi tiết tự đặt, chỉ để minh họa",
      "term": {
-      "title": "ví dụ minh họa",
+      "title": "minh họa",
       "cwd": "~",
       "lines": [
        {
-        "out": "Người nhận: khách bị giao trễ"
+        "out": "Người đọc: khách, đơn trễ"
        },
        {
         "out": "Sự việc: trễ 3 ngày"
        },
        {
-        "out": "Đền bù: miễn phí giao lần sau"
+        "out": "Đề nghị: miễn phí giao lần sau"
        },
        {
-        "out": "Tối đa 5 câu, giọng chân thành"
+        "out": "Tối đa 5 câu, chân thành"
        }
       ]
      },
+     "beats": [
+      "người đọc",
+      "chuyện đã xảy ra",
+      "đề nghị",
+      "năm câu"
+     ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     }
    ]
@@ -194,75 +289,93 @@
    "title": "Ví dụ và cấu trúc",
    "scenes": [
     {
+     "id": "s14",
      "v": "stat",
-     "say": "Ví dụ mẫu là một trong những cách lái đầu ra đáng tin nhất. Hướng dẫn đề nghị đưa 3 đến 5 ví dụ.",
+     "say": "Ví dụ là một trong những cách đáng tin nhất để lái kết quả. Hướng dẫn gợi ý từ ba đến năm ví dụ.",
      "value": "3 ĐẾN 5",
-     "label": "số ví dụ mẫu được đề nghị",
+     "label": "số ví dụ hướng dẫn gợi ý",
      "beats": [
       "Ví dụ",
-      "3"
+      "đáng tin",
+      "ba đến năm"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
+     "id": "s15",
      "v": "points",
-     "say": "Ví dụ tốt phải sát việc thật, đa dạng để phủ cả trường hợp khó, và được bọc riêng để không lẫn với chỉ dẫn.",
+     "say": "Ví dụ tốt thì liên quan, đủ đa dạng để phủ cả ca biên, và được bọc trong thẻ, tách khỏi phần hướng dẫn.",
      "title": "VÍ DỤ TỐT",
      "items": [
-      "Sát việc thật",
-      "Đa dạng, có ca khó",
-      "Bọc riêng bằng thẻ"
+      "Liên quan",
+      "Đa dạng, có ca biên",
+      "Bọc trong thẻ"
      ],
      "beats": [
-      "sát",
+      "liên quan",
       "đa dạng",
       "bọc"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
+     "id": "s16",
      "v": "compare",
-     "say": "Bẫy hay gặp: mọi ví dụ giống nhau. Mô hình có thể bắt chước cả chi tiết bạn không hề muốn, như độ dài hay câu mở đầu.",
+     "say": "Một cái bẫy hay gặp: các ví dụ giống hệt nhau. Mô hình có thể sao chép độ dài hoặc câu mở đầu.",
      "title": "BẪY VÍ DỤ",
      "left": {
-      "title": "3 ví dụ giống nhau",
+      "title": "Giống nhau",
       "items": [
        "Cùng độ dài",
        "Cùng câu mở đầu"
       ]
      },
      "right": {
-      "title": "3 ví dụ khác nhau",
+      "title": "Đa dạng",
       "items": [
-       "Ca thường",
-       "Ca khó",
-       "Ca thiếu dữ liệu"
+       "Độ dài khác nhau",
+       "Câu mở đầu khác nhau"
       ]
      },
      "bad_left": true,
      "beats": [
-      "giống",
-      "mở đầu"
+      "giống hệt",
+      "độ dài",
+      "câu mở đầu"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
+     "id": "s17",
+     "v": "points",
+     "say": "Hãy trộn các ví dụ: một ca bình thường, một ca khó, và một ca thiếu dữ liệu, để không có gì lặp lại.",
+     "title": "TRỘN CHÚNG",
+     "items": [
+      "Ca bình thường",
+      "Ca khó",
+      "Thiếu dữ liệu"
+     ],
+     "beats": [
+      "ca bình thường",
+      "ca khó",
+      "thiếu dữ liệu"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s18",
      "v": "terminal",
-     "say": "Dùng thẻ để tách phần. Chỉ dẫn một thẻ, bối cảnh một thẻ, dữ liệu một thẻ. Đặt tên thẻ rõ và dùng nhất quán.",
+     "say": "Dùng thẻ để tách các phần: hướng dẫn, bối cảnh, ví dụ và đầu vào, mỗi phần một thẻ tên rõ ràng.",
      "title": "KHUNG LỜI NHẮC",
      "nodes": [
-      "Chỉ dẫn",
+      "Hướng dẫn",
       "Bối cảnh",
-      "Dữ liệu"
+      "Ví dụ",
+      "Đầu vào"
      ],
-     "caption": "Chép khung này rồi điền",
-     "beats": [
-      "thẻ",
-      "bối cảnh",
-      "dữ liệu"
-     ],
+     "caption": "Chép khung này rồi điền vào",
      "term": {
-      "title": "ví dụ minh họa",
+      "title": "minh họa",
       "cwd": "~",
       "lines": [
        {
@@ -279,47 +392,74 @@
        }
       ]
      },
+     "beats": [
+      "hướng dẫn",
+      "bối cảnh",
+      "ví dụ",
+      "đầu vào"
+     ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
+     "id": "s19",
+     "v": "points",
+     "say": "Đặt tên thẻ rõ ràng và nhất quán, và dùng đúng một tên mỗi khi nhắc tới phần đó.",
+     "title": "QUY TẮC ĐẶT THẺ",
+     "items": [
+      "Tên rõ ràng",
+      "Tên nhất quán",
+      "Cùng một tên mọi lần"
+     ],
+     "beats": [
+      "rõ ràng",
+      "nhất quán",
+      "đúng một tên"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s20",
      "v": "quote",
-     "say": "Một câu vai trò cũng có tác dụng. Ví dụ trong tài liệu: bạn là trợ lý lập trình chuyên về Python.",
-     "tag": "GIAO VAI TRÒ",
+     "say": "Chỉ một câu về vai trò cũng có ích. Ví dụ trong hướng dẫn: trợ lý lập trình hữu ích, chuyên về Python.",
+     "tag": "GIAO MỘT VAI",
      "text": "Bạn là trợ lý lập trình chuyên về Python.",
      "beats": [
+      "một câu",
       "vai trò",
       "Python"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
+     "id": "s21",
      "v": "flow",
-     "say": "Khi kết quả sai, đừng chỉ thêm chữ. Tìm phần bị thiếu: việc cần làm, bối cảnh, hay ví dụ. Sửa đúng phần đó.",
-     "title": "CHẨN LỖI TRƯỚC",
+     "say": "Kết quả sai? Đừng chất thêm chữ. Hãy hỏi: việc chưa rõ, thiếu bối cảnh, hay thiếu một ví dụ?",
+     "title": "TÌM CHỖ THIẾU",
      "nodes": [
-      "Thiếu việc?",
+      "Việc chưa rõ?",
       "Thiếu bối cảnh?",
       "Thiếu ví dụ?"
      ],
-     "caption": "Gợi ý của chúng tôi",
+     "caption": "Danh sách kiểm của riêng chúng tôi",
      "beats": [
-      "việc",
+      "việc chưa rõ",
       "bối cảnh",
       "ví dụ"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
+     "id": "s22",
      "v": "compare",
-     "say": "Đổi 1 thứ mỗi lần. Nếu sửa cả vai trò, ví dụ và định dạng cùng lúc, bạn không biết thay đổi nào đã giúp.",
-     "title": "MỖI LẦN MỘT THỨ",
+     "say": "Mỗi lần chỉ đổi một thứ. Sửa vai trò, ví dụ và định dạng cùng lúc thì bạn không biết cái nào giúp.",
+     "title": "MỖI LẦN ĐỔI MỘT THỨ",
      "left": {
-      "title": "Đổi cả cụm",
+      "title": "Đổi cùng lúc",
       "items": [
        "Vai trò",
        "Ví dụ",
        "Định dạng",
-       "Không rõ cái nào giúp"
+       "Không rõ nguyên nhân"
       ]
      },
      "right": {
@@ -331,6 +471,7 @@
      },
      "bad_left": true,
      "beats": [
+      "một thứ",
       "cùng lúc",
       "giúp"
      ],
@@ -342,104 +483,173 @@
    "title": "Đi sâu: tài liệu dài",
    "scenes": [
     {
+     "id": "s23",
      "v": "flow",
-     "say": "Với tài liệu dài, từ khoảng 20 nghìn token, hãy đặt tài liệu lên đầu, còn câu hỏi và chỉ dẫn để phía sau.",
-     "title": "THỨ TỰ KHI TÀI LIỆU DÀI",
+     "say": "Với đầu vào dài, từ khoảng hai mươi nghìn token trở lên, hãy đặt tài liệu trước và câu hỏi sau cùng.",
+     "title": "THỨ TỰ CHO ĐẦU VÀO DÀI",
      "nodes": [
       "Tài liệu dài",
-      "Chỉ dẫn, ví dụ",
-      "Câu hỏi cuối"
+      "Hướng dẫn, ví dụ",
+      "Câu hỏi sau cùng"
      ],
-     "caption": "Khoảng 20.000 token trở lên",
+     "caption": "Từ khoảng 20.000 token trở lên",
+     "layer": "expert",
      "beats": [
-      "đầu",
-      "chỉ dẫn",
-      "sau"
+      "hai mươi nghìn",
+      "tài liệu trước",
+      "câu hỏi sau cùng"
      ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
-     "layer": "expert"
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
+     "id": "s24",
+     "v": "compare",
+     "say": "Cùng nội dung, hai thứ tự: câu hỏi trước rồi đến nhiều trang tài liệu, hoặc tài liệu trước và câu hỏi cuối.",
+     "title": "HAI THỨ TỰ",
+     "left": {
+      "title": "Câu hỏi trước",
+      "items": [
+       "Câu hỏi",
+       "Rồi tài liệu dài"
+      ]
+     },
+     "right": {
+      "title": "Câu hỏi sau cùng",
+      "items": [
+       "Tài liệu dài",
+       "Rồi câu hỏi"
+      ]
+     },
+     "bad_left": true,
+     "layer": "expert",
+     "beats": [
+      "câu hỏi trước",
+      "tài liệu trước",
+      "câu hỏi cuối"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s25",
      "v": "stat",
-     "say": "Hãng đó nói: đặt câu hỏi cuối có thể tăng chất lượng tới 30 phần trăm trong thử nghiệm của họ. Đó là số tự công bố.",
+     "say": "Nhớ ba mươi phần trăm chứ? Đặt câu hỏi ở cuối đã cải thiện chất lượng tới ba mươi phần trăm trong thử nghiệm của hãng.",
      "value": "TỚI 30%",
-     "label": "số do chính hãng công bố, không phải đo độc lập",
+     "label": "số của hãng, không độc lập",
+     "layer": "expert",
      "beats": [
-      "30",
-      "tự công bố"
+      "ba mươi phần trăm",
+      "ở cuối",
+      "thử nghiệm của hãng"
      ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
-     "layer": "expert"
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
+     "id": "s26",
      "v": "quote",
-     "say": "Một nghiên cứu độc lập năm 2023 thấy: mô hình thường làm tốt nhất khi thông tin cần dùng nằm đầu hoặc cuối ngữ cảnh.",
-     "tag": "NGHIÊN CỨU 2023",
-     "text": "Đầu và cuối được dùng tốt hơn đoạn giữa.",
+     "say": "Một nghiên cứu riêng năm hai nghìn không trăm hai mươi ba thấy mô hình thường làm tốt nhất khi thông tin quan trọng ở đầu hoặc cuối.",
+     "tag": "NGHIÊN CỨU NĂM 2023",
+     "text": "Đầu và cuối được dùng tốt hơn phần giữa.",
+     "layer": "expert",
      "beats": [
+      "năm hai nghìn không trăm hai mươi ba",
       "đầu",
       "cuối"
      ],
-     "src": "https://arxiv.org/abs/2307.03172",
-     "layer": "expert"
+     "src": "https://arxiv.org/abs/2307.03172"
     },
     {
+     "id": "s27",
+     "v": "points",
+     "say": "Trong nghiên cứu đó, thông tin nằm giữa một ngữ cảnh dài thường được dùng kém hơn.",
+     "title": "NẰM Ở ĐÂU",
+     "items": [
+      "Đầu: dùng tốt",
+      "Giữa: dùng kém hơn",
+      "Cuối: dùng tốt"
+     ],
+     "layer": "expert",
+     "beats": [
+      "nghiên cứu",
+      "giữa",
+      "dùng kém hơn"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172"
+    },
+    {
+     "id": "s28",
      "v": "compare",
-     "say": "Nghiên cứu đó đo các mô hình thời ấy. Đừng coi là luật cho mọi mô hình hôm nay, hãy thử trên việc của bạn.",
-     "title": "GIỚI HẠN CỦA SỐ LIỆU",
+     "say": "Nghiên cứu đó thử các mô hình thời đó. Đừng coi là luật ngày nay; hãy tự thử cả hai thứ tự.",
+     "title": "GIỚI HẠN CỦA DỮ LIỆU",
      "left": {
-      "title": "Đừng suy ra",
+      "title": "Đừng mặc định",
       "items": [
-       "Mọi mô hình đều vậy",
-       "Luôn đúng về sau"
+       "Mô hình nào cũng vậy",
+       "Mãi mãi vẫn đúng"
       ]
      },
      "right": {
       "title": "Nên làm",
       "items": [
        "Thử cả hai thứ tự",
-       "So kết quả trên việc thật"
+       "So trên việc thật"
       ]
      },
      "bad_left": true,
+     "layer": "expert",
      "beats": [
-      "mô hình",
-      "thử"
+      "mô hình thời đó",
+      "luật",
+      "cả hai thứ tự"
      ],
-     "src": "https://arxiv.org/abs/2307.03172",
-     "layer": "expert"
+     "src": "https://arxiv.org/abs/2307.03172"
     },
     {
+     "id": "s29",
      "v": "terminal",
-     "say": "Mẹo nữa: bảo mô hình trích các đoạn liên quan trước, rồi mới trả lời. Nó giúp tập trung và bỏ qua phần thừa.",
-     "title": "TRÍCH TRƯỚC, ĐÁP SAU",
+     "say": "Một mẹo khác: bảo mô hình trích các đoạn liên quan trước, rồi chỉ trả lời dựa trên các trích dẫn đó.",
+     "title": "TRÍCH TRƯỚC",
      "nodes": [
-      "Trích đoạn",
-      "Dựa vào đoạn đó",
+      "Trích",
+      "Dựa vào trích dẫn",
       "Trả lời"
      ],
-     "caption": "Kiểm đoạn trích với bản gốc",
-     "beats": [
-      "trích",
-      "trả lời"
-     ],
+     "caption": "Đối chiếu trích dẫn với bản gốc",
      "term": {
-      "title": "ví dụ minh họa",
+      "title": "minh họa",
       "cwd": "~",
       "lines": [
        {
-        "out": "1. Trích đoạn liên quan"
+        "out": "1. Trích các đoạn liên quan"
        },
        {
         "out": "   <quotes> … </quotes>"
        },
        {
-        "out": "2. Chỉ dựa vào đó để trả lời"
+        "out": "2. Trả lời từ các trích dẫn đó"
        }
       ]
      },
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
-     "layer": "expert"
+     "layer": "expert",
+     "beats": [
+      "trích",
+      "đoạn liên quan trước",
+      "trả lời"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s30",
+     "v": "quote",
+     "say": "Trích trước giúp mô hình tập trung và bỏ qua phần còn lại. Dù vậy, hãy đối chiếu trích dẫn với bản gốc.",
+     "tag": "RỒI KIỂM TRA",
+     "text": "Trích trước, trả lời sau, rồi kiểm tra trích dẫn.",
+     "layer": "expert",
+     "beats": [
+      "tập trung",
+      "bỏ qua phần còn lại",
+      "đối chiếu trích dẫn"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     }
    ]
   },
@@ -447,117 +657,57 @@
    "title": "Thử trước khi tin",
    "scenes": [
     {
+     "id": "s31",
      "v": "points",
-     "say": "Hãng thứ hai khuyên xây bộ kiểm thử đo hành vi của lời nhắc, và chạy kiểm tra trước khi đổi lời nhắc đang dùng thật.",
+     "say": "Một hãng thứ hai khuyên xây bài thử đo hành vi của lời nhắc, và kiểm tra trước mọi thay đổi khi chạy thật.",
      "title": "COI LỜI NHẮC NHƯ MÃ",
      "items": [
-      "Lưu bộ đầu vào mẫu",
+      "Lưu đầu vào mẫu",
       "Đo kết quả",
-      "Kiểm trước khi đổi",
-      "Giữ bản cũ để so"
+      "Kiểm tra trước khi đổi",
+      "Giữ bản cũ"
      ],
      "beats": [
-      "kiểm thử",
+      "bài thử",
       "đo",
-      "đổi"
+      "thay đổi khi chạy thật"
      ],
      "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
     },
     {
-     "v": "stat",
-     "say": "Phép tính giả định: 5 đầu vào, 2 phiên bản lời nhắc là 10 lượt chạy. Đủ ít để làm ngay, đủ nhiều để thấy khác biệt thô.",
-     "value": "5 × 2 = 10",
-     "label": "giả định: số lượt chạy cho một lần so sánh",
+     "id": "s32",
+     "v": "flow",
+     "say": "Vòng lặp rất đơn giản: lưu đầu vào, chạy cả hai bản, chấm điểm mọi kết quả, và giữ bản thắng.",
+     "title": "VÒNG THỬ",
+     "nodes": [
+      "Lưu đầu vào",
+      "Chạy cả hai bản",
+      "Chấm điểm",
+      "Giữ bản thắng"
+     ],
+     "caption": "Mỗi lần cùng đầu vào",
      "beats": [
-      "5",
-      "2",
-      "10"
+      "lưu",
+      "chạy cả hai",
+      "chấm điểm",
+      "bản thắng"
      ],
      "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
     },
     {
-     "v": "points",
-     "say": "Chấm mỗi lượt theo 4 câu, giả định: đúng việc, đúng định dạng, không bịa, và đúng độ dài bạn yêu cầu.",
-     "title": "PHIẾU CHẤM 4 CÂU",
-     "items": [
-      "Đúng việc?",
-      "Đúng định dạng?",
-      "Có bịa không?",
-      "Đúng độ dài?"
-     ],
-     "beats": [
-      "đúng việc",
-      "định dạng",
-      "bịa",
-      "độ dài"
-     ],
-     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
-     "layer": "expert"
-    },
-    {
+     "id": "s33",
      "v": "terminal",
-     "say": "Ví dụ minh họa phiếu điểm. Bản A đạt 12 trên 20, bản B đạt 17 trên 20. Chọn B, nhưng đọc cả 3 câu nó trượt.",
-     "title": "SO HAI BẢN",
+     "say": "Chọn kỹ năm đầu vào: hai ca bình thường, một ca rất dài, một ca thiếu dữ kiện, một ca lạc đề.",
+     "title": "5 ĐẦU VÀO NÊN GIỮ",
      "nodes": [
-      "5 đầu vào",
-      "4 câu chấm",
-      "20 điểm kiểm"
-     ],
-     "caption": "Số minh họa, không phải kết quả đo",
-     "beats": [
-      "12",
-      "17",
-      "3"
-     ],
-     "term": {
-      "title": "ví dụ minh họa",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "A: 12/20 đạt"
-       },
-       {
-        "out": "B: 17/20 đạt"
-       },
-       {
-        "out": "Xem lại 3 lỗi của B"
-       }
-      ]
-     },
-     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
-     "layer": "expert"
-    },
-    {
-     "v": "quote",
-     "say": "Hãng này cũng khuyên ghim đúng phiên bản mô hình trong sản phẩm. Mô hình đổi thì lời nhắc cũ cần được thử lại.",
-     "tag": "GHIM PHIÊN BẢN",
-     "text": "Mô hình đổi thì phải thử lại lời nhắc.",
-     "beats": [
-      "ghim",
-      "đổi"
-     ],
-     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
-     "layer": "expert"
-    },
-    {
-     "v": "terminal",
-     "say": "Chọn 5 đầu vào cho khéo: 2 ca thường, 1 ca rất dài, 1 ca thiếu thông tin, và 1 ca cố tình lạc đề.",
-     "title": "5 ĐẦU VÀO NÊN CÓ",
-     "nodes": [
-      "2 thường",
-      "1 dài",
-      "1 thiếu",
+      "2 bình thường",
+      "1 rất dài",
+      "1 thiếu dữ kiện",
       "1 lạc đề"
      ],
-     "caption": "Gợi ý, chỉnh theo việc của bạn",
-     "beats": [
-      "thường",
-      "dài",
-      "thiếu",
-      "lạc đề"
-     ],
+     "caption": "Chỉ là gợi ý, hãy tự chỉnh",
      "term": {
-      "title": "ví dụ minh họa",
+      "title": "minh họa",
       "cwd": "~",
       "lines": [
        {
@@ -567,163 +717,388 @@
         "out": "3: rất dài"
        },
        {
-        "out": "4: thiếu thông tin"
+        "out": "4: thiếu dữ kiện"
        },
        {
         "out": "5: lạc đề"
        }
       ]
      },
-     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
-     "layer": "expert"
+     "beats": [
+      "hai ca bình thường",
+      "rất dài",
+      "thiếu dữ kiện",
+      "lạc đề"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
     },
     {
+     "id": "s34",
+     "v": "stat",
+     "say": "Một ví dụ giả định: năm đầu vào nhân hai bản lời nhắc là mười lần chạy. Đủ nhỏ để làm ngay hôm nay.",
+     "value": "5 × 2 = 10",
+     "label": "giả định: số lần chạy cho một lần so sánh",
+     "beats": [
+      "năm đầu vào",
+      "hai bản lời nhắc",
+      "mười lần chạy"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+    },
+    {
+     "id": "s35",
+     "v": "points",
+     "say": "Chấm mỗi lần chạy bằng bốn câu hỏi: đúng việc, đúng định dạng, không bịa, và độ dài vừa phải.",
+     "title": "BẢNG CHẤM 4 CÂU",
+     "items": [
+      "Đúng việc?",
+      "Đúng định dạng?",
+      "Có bịa gì không?",
+      "Độ dài vừa?"
+     ],
+     "layer": "expert",
+     "beats": [
+      "đúng việc",
+      "đúng định dạng",
+      "không bịa",
+      "độ dài"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+    },
+    {
+     "id": "s36",
+     "v": "flow",
+     "say": "Bốn phép kiểm trên năm đầu vào cho hai mươi kết quả mỗi bản. Đó là điểm của bạn trên hai mươi.",
+     "title": "ĐIỂM CỦA BẠN",
+     "nodes": [
+      "5 đầu vào",
+      "× 4 phép kiểm",
+      "= 20 kết quả"
+     ],
+     "caption": "Cho mỗi bản lời nhắc",
+     "layer": "expert",
+     "beats": [
+      "Bốn phép kiểm",
+      "năm đầu vào",
+      "hai mươi kết quả"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+    },
+    {
+     "id": "s37",
+     "v": "terminal",
+     "say": "Một bảng điểm minh họa: bản A đạt mười hai trên hai mươi phép kiểm, bản B đạt mười bảy trên hai mươi.",
+     "title": "SO CÁC BẢN",
+     "nodes": [
+      "Bản A",
+      "Bản B"
+     ],
+     "caption": "Số tự đặt, không phải số đo",
+     "term": {
+      "title": "minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "A: đạt 12/20"
+       },
+       {
+        "out": "B: đạt 17/20"
+       }
+      ]
+     },
+     "layer": "expert",
+     "beats": [
+      "bản A",
+      "mười hai",
+      "mười bảy"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+    },
+    {
+     "id": "s38",
+     "v": "quote",
+     "say": "Vậy chọn B, nhưng hãy đọc ba phép kiểm nó trượt. Những lỗi đó cho biết bạn cần sửa gì tiếp.",
+     "tag": "ĐỌC CÁC LỖI",
+     "text": "B đạt 17 trên 20. Đọc 3 lỗi của nó.",
+     "layer": "expert",
+     "beats": [
+      "chọn B",
+      "ba phép kiểm",
+      "sửa gì tiếp"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+    },
+    {
+     "id": "s39",
      "v": "compare",
-     "say": "Hướng dẫn thứ nhất còn nói: tự kiểm tra giúp bắt lỗi toán và mã. Nhưng có mô hình mới đã tự kiểm, thêm nữa chỉ tốn thêm.",
-     "title": "TỰ KIỂM: KHI NÀO",
+     "say": "Chính hãng đó khuyên ghim một bản chụp mô hình cụ thể khi chạy thật. Có mô hình mới? Hãy thử lại lời nhắc.",
+     "title": "GHIM PHIÊN BẢN",
      "left": {
-      "title": "Nên thử",
+      "title": "Không ghim",
       "items": [
-       "Toán",
-       "Viết mã",
-       "Câu: kiểm lại theo tiêu chí"
+       "Mô hình có thể đổi",
+       "Kết quả cũ có thể sai"
       ]
      },
      "right": {
-      "title": "Coi chừng",
+      "title": "Ghim bản chụp",
       "items": [
-       "Mô hình tự kiểm sẵn",
-       "Tốn thời gian",
+       "Mỗi lần cùng mô hình",
+       "Thử lại khi nâng cấp"
+      ]
+     },
+     "bad_left": true,
+     "layer": "expert",
+     "beats": [
+      "ghim",
+      "bản chụp",
+      "thử lại lời nhắc"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+    },
+    {
+     "id": "s40",
+     "v": "compare",
+     "say": "Tự kiểm tra bắt được lỗi toán và mã. Nhưng vài mô hình mới đã tự xác minh, nên hỏi lại tốn thêm.",
+     "title": "TỰ KIỂM: KHI NÀO",
+     "left": {
+      "title": "Đáng thử",
+      "items": [
+       "Toán",
+       "Mã",
+       "Đối chiếu tiêu chí"
+      ]
+     },
+     "right": {
+      "title": "Cẩn thận",
+      "items": [
+       "Mô hình đã tự kiểm",
+       "Thêm độ trễ",
        "Đo rồi hãy giữ"
       ]
      },
      "bad_left": true,
+     "layer": "expert",
      "beats": [
-      "toán",
-      "tự kiểm"
+      "toán và mã",
+      "tự xác minh",
+      "tốn thêm"
      ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
-     "layer": "expert"
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     }
    ]
   },
   {
-   "title": "Khi nào nên sửa khác",
+   "title": "Khi nào nên sửa cách khác",
    "scenes": [
     {
+     "id": "s41",
      "v": "flow",
-     "say": "Muốn tự soát, chuỗi phổ biến là: viết nháp, bảo mô hình chấm nháp theo tiêu chí, rồi sửa theo nhận xét.",
-     "title": "NHÁP → CHẤM → SỬA",
+     "say": "Để tự sửa, có một chuỗi hay dùng: viết bản nháp, xem lại theo tiêu chí, rồi tinh chỉnh từ phần xem lại đó.",
+     "title": "NHÁP → XEM LẠI → TINH CHỈNH",
      "nodes": [
-      "Viết nháp",
-      "Chấm theo tiêu chí",
-      "Sửa lại"
+      "Viết bản nháp",
+      "Xem lại theo tiêu chí",
+      "Tinh chỉnh"
      ],
-     "caption": "Tách bước để xem được kết quả giữa",
+     "caption": "Tách bước để kiểm từng bước",
      "beats": [
-      "nháp",
-      "chấm",
-      "sửa"
+      "bản nháp",
+      "xem lại",
+      "tinh chỉnh"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
+     "id": "s42",
      "v": "compare",
-     "say": "Đừng hét bằng chữ in hoa. Tài liệu lưu ý một số mô hình mới có thể làm quá khi gặp lời lẽ gắt. Hãy viết bình thường.",
-     "title": "BỚT GẮT",
+     "say": "Đừng hét bằng chữ in hoa. Hướng dẫn lưu ý vài mô hình mới có thể phản ứng quá mức với lời lẽ gay gắt. Cứ viết bình thường.",
+     "title": "NHẸ GIỌNG LẠI",
      "left": {
       "title": "Quá gắt",
       "items": [
-       "BẮT BUỘC!!!",
-       "Dễ làm quá"
+       "QUAN TRỌNG: PHẢI",
+       "Có thể phản ứng quá"
       ]
      },
      "right": {
       "title": "Bình thường",
       "items": [
        "Dùng công cụ này khi…",
-       "Kèm điều kiện rõ"
+       "Điều kiện rõ ràng"
       ]
      },
      "bad_left": true,
      "beats": [
-      "in hoa",
+      "chữ in hoa",
+      "phản ứng quá mức",
       "bình thường"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
-     "v": "points",
-     "say": "Lời nhắc không chữa được mọi thứ. Mô hình thiếu dữ liệu thì đưa tài liệu. Cần tính chính xác thì dùng công cụ. Việc rủi ro thì người kiểm.",
-     "title": "KHI SỬA CHỮ KHÔNG ĐỦ",
-     "items": [
-      "Thiếu dữ liệu: đưa tài liệu",
-      "Tính toán: dùng công cụ",
-      "Rủi ro cao: người kiểm"
+     "id": "s43",
+     "v": "quote",
+     "say": "Nếu một dữ kiện không có trong lời nhắc hay kiến thức của mô hình, lời lẽ nào cũng không thay được. Hãy thêm tài liệu.",
+     "tag": "CHỮ KHÔNG THÊM ĐƯỢC DỮ KIỆN",
+     "text": "Thiếu dữ kiện? Thêm tài liệu, đừng thêm chữ.",
+     "layer": "expert",
+     "beats": [
+      "dữ kiện",
+      "lời lẽ nào",
+      "tài liệu"
      ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s44",
+     "v": "points",
+     "say": "Lời lẽ không sửa được mọi thứ. Thiếu dữ liệu? Đưa tài liệu. Cần toán chính xác? Dùng công cụ. Rủi ro cao? Người kiểm tra.",
+     "title": "KHI CHỮ KHÔNG ĐỦ",
+     "items": [
+      "Thiếu dữ liệu: thêm tài liệu",
+      "Toán chính xác: dùng công cụ",
+      "Rủi ro cao: người kiểm tra"
+     ],
+     "layer": "expert",
      "beats": [
       "dữ liệu",
       "công cụ",
       "người"
      ],
-     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
-     "layer": "expert"
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
+     "id": "s45",
      "v": "flow",
-     "title": "SỔ THEO DÕI",
+     "say": "Hãy giữ một nhật ký nhỏ cho mỗi lời nhắc: ngày, thay đổi, điểm số, và những gì còn sai.",
+     "title": "NHẬT KÝ LỜI NHẮC",
      "nodes": [
       "Ngày",
       "Thay đổi",
-      "Điểm số",
-      "Lỗi còn lại"
+      "Điểm",
+      "Còn sai"
      ],
-     "say": "Giữ một cuốn sổ nhỏ cho lời nhắc. Mỗi dòng ghi ngày, thay đổi, điểm số, và lỗi còn lại. Lần sau bạn không phải đoán.",
-     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+     "caption": "Lần sau, bạn không phải đoán",
      "beats": [
       "ngày",
       "thay đổi",
-      "điểm",
-      "lỗi"
-     ]
+      "điểm số",
+      "còn sai"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+    },
+    {
+     "id": "s46",
+     "v": "terminal",
+     "say": "Một nhật ký minh họa: bản A được mười hai trên hai mươi, bản B mười bảy, còn ba phép kiểm vẫn trượt.",
+     "title": "VÍ DỤ NHẬT KÝ",
+     "nodes": [
+      "Bản A",
+      "Bản B",
+      "Lỗi còn lại"
+     ],
+     "caption": "Dòng tự đặt, để minh họa",
+     "term": {
+      "title": "minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "A · gốc · 12/20"
+       },
+       {
+        "out": "B · đổi một thứ · 17/20"
+       },
+       {
+        "out": "Còn sai: 3 phép kiểm"
+       }
+      ]
+     },
+     "beats": [
+      "mười hai",
+      "mười bảy",
+      "ba phép kiểm"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
     }
    ]
   },
   {
-   "title": "Tóm tắt",
+   "title": "Từ nay, lời nhắc nào cũng được thử trước",
    "scenes": [
     {
+     "id": "s47",
+     "v": "quote",
+     "say": "Tập sau: cuộc gọi lừa đảo giả giọng người thân. Hãy đăng ký để không bỏ lỡ.",
+     "tag": "TẬP SAU",
+     "text": "Tập sau: cuộc gọi giả giọng người thân",
+     "beats": [
+      "Tập sau",
+      "lừa đảo",
+      "đăng ký"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s48",
      "v": "flow",
-     "say": "Tóm lại. Nói rõ việc và lý do. Cho ví dụ đa dạng, tách phần bằng thẻ. Rồi thử trên cùng một bộ đầu vào.",
-     "title": "TÓM TẮT",
+     "say": "Tóm lại: nêu việc và lý do, đưa ví dụ đa dạng trong thẻ, rồi thử trên cùng những đầu vào.",
+     "title": "TÓM LẠI",
      "nodes": [
       "Việc + lý do",
       "Ví dụ + thẻ",
-      "Thử và chấm"
+      "Thử và chấm điểm"
      ],
      "caption": "Rõ trước, khéo sau",
      "beats": [
-      "rõ",
+      "việc",
       "ví dụ",
       "thử"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
+     "id": "s49",
+     "v": "stat",
+     "say": "Còn ba mươi phần trăm thì sao? Có thật, nhưng là số của một hãng. Năm đầu vào của bạn cho câu trả lời của riêng bạn.",
+     "value": "5 ĐẦU VÀO CỦA BẠN",
+     "label": "hơn mọi con số quảng bá",
+     "beats": [
+      "ba mươi phần trăm",
+      "số của một hãng",
+      "năm đầu vào"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s50",
      "v": "points",
-     "say": "Vậy 1 lời nhắc mơ hồ hết sai chưa? Làm ngay: viết lại nó đủ người đọc, định dạng, lý do, rồi chạy thử 5 đầu vào.",
+     "say": "Làm ngay nhé: nêu người đọc, nêu định dạng, đưa lý do, và thử trên năm đầu vào.",
      "title": "LÀM NGAY",
      "items": [
-      "Ghi rõ người đọc",
-      "Ghi định dạng",
-      "Ghi lý do",
+      "Nêu người đọc",
+      "Nêu định dạng",
+      "Đưa lý do",
       "Thử 5 đầu vào"
      ],
      "beats": [
       "người đọc",
       "định dạng",
       "lý do",
-      "5"
+      "năm đầu vào"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s51",
+     "v": "quote",
+     "say": "Tóm lại, với tài liệu dài hãy đặt câu hỏi cuối, nêu việc và lý do, rồi thử mọi lời nhắc.",
+     "tag": "ĐIỀU CẦN NHỚ",
+     "text": "Nêu việc, lý do, định dạng. Rồi thử.",
+     "beats": [
+      "Tóm lại",
+      "câu hỏi cuối",
+      "thử mọi lời nhắc"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     }
