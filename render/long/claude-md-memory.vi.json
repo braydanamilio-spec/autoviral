@@ -1,7 +1,7 @@
 {
  "outro": {
   "takeaway": "Ghi ít, rõ, kiểm tra được. Khóa luật cứng.",
-  "action": "Dọn một tệp hướng dẫn trong mười phút.",
+  "action": "Dọn một tệp trí nhớ trong mười phút.",
   "next": "AI agent hoạt động thế nào"
  },
  "lang": "vi",
@@ -17,62 +17,90 @@
  },
  "chapters": [
   {
-   "title": "Giới thiệu",
+   "title": "Mỗi phiên bắt đầu từ số không",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Vì sao AI mỗi sáng lại quên đúng quy tắc của bạn? Mỗi phiên mới bắt đầu từ số không, nhưng một tệp ngắn sửa được chuyện đó. Cuối video, bạn sẽ biết viết tệp ấy, và điều gì không bao giờ được ghi vào.",
+     "say": "Vì sao AI mỗi phiên lại bắt đầu từ 0? Một tệp trí nhớ dưới 200 dòng sửa được, nếu bạn viết đúng cách.",
      "lines": [
-      "VÌ SAO AI QUÊN",
-      "QUY TẮC CỦA BẠN?"
+      "MỖI PHIÊN",
+      "BẮT ĐẦU TỪ 0?"
      ],
-     "tag": "TRÍ NHỚ CHO DỰ ÁN",
-     "src": "https://code.claude.com/docs/en/memory"
+     "tag": "TRÍ NHỚ DỰ ÁN · DƯỚI 200 DÒNG",
+     "beats": [
+      "từ 0",
+      "tệp trí nhớ",
+      "viết đúng cách"
+     ],
+     "src": "https://code.claude.com/docs/en/memory",
+     "hook": {
+      "from": 0,
+      "from_label": "QUY TẮC ĐƯỢC NHỚ LÚC ĐẦU",
+      "to": 200,
+      "to_label": "SỐ DÒNG TỐI ĐA TRONG TỆP"
+     }
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "Vấn đề là thế này. Không có tệp, bạn lặp lại cùng một lời sửa mỗi ngày. Có tệp, AI đọc ghi chú của bạn trước, và cả nhóm dùng chung nhờ kho mã.",
+     "say": "Không có tệp trí nhớ, bạn lặp lại cùng một lời sửa mỗi ngày. Có tệp, AI đọc ghi chú của bạn trước.",
      "title": "MỖI SÁNG",
      "left": {
-      "title": "Không có tệp",
+      "title": "Không có tệp trí nhớ",
       "items": [
        "Lặp lại lời sửa",
-       "Giải thích lại cách chạy",
-       "Hy vọng nó nhớ"
+       "Giải thích lại cách cài",
+       "Hy vọng AI nhớ"
       ]
      },
      "right": {
       "title": "Có tệp trí nhớ",
       "items": [
-       "Đọc ở đầu mỗi phiên",
+       "Đọc mỗi lần bắt đầu",
        "Cả nhóm dùng chung",
-       "Sửa như tệp thường"
+       "Sửa như tệp bình thường"
       ]
      },
      "bad_left": true,
      "beats": [
       "lời sửa",
-      "ghi chú",
-      "kho mã"
+      "mỗi ngày",
+      "ghi chú"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
+     "id": "s03",
+     "v": "stat",
+     "say": "Tài liệu đặt một mục tiêu cho kích thước tệp: dưới hai trăm dòng, vì tệp dài hơn làm AI tuân thủ kém đi.",
+     "value": "< 200",
+     "label": "dòng mỗi tệp: mục tiêu trong tài liệu",
+     "beats": [
+      "mục tiêu",
+      "hai trăm dòng",
+      "tuân thủ"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s04",
      "v": "points",
-     "say": "Kế hoạch có bốn việc. Chỉ viết điều xứng đáng một dòng. Khóa quy tắc cứng bằng công cụ. Giữ tệp ngắn. Rồi dùng chung cho nhiều công cụ. Ví dụ là một tệp nhỏ tự bịa.",
+     "say": "Hôm nay có bốn việc: mỗi dòng phải xứng đáng, khóa luật cứng, giữ tệp ngắn, dùng chung giữa các công cụ.",
      "title": "4 VIỆC",
      "items": [
       "Mỗi dòng phải xứng đáng",
-      "Quy tắc cứng: khóa lại",
-      "Giữ tệp ngắn",
-      "Dùng chung giữa các công cụ"
+      "Luật cứng: hãy khóa",
+      "Giữ tệp thật ngắn",
+      "Dùng chung giữa công cụ"
      ],
      "beats": [
+      "bốn việc",
       "xứng đáng",
-      "Khóa",
+      "khóa",
       "ngắn",
-      "dùng chung"
+      "chung"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     }
@@ -82,60 +110,119 @@
    "title": "Ngữ cảnh, không phải ổ khóa",
    "scenes": [
     {
+     "id": "s05",
      "v": "quote",
-     "say": "Trước hết, tệp này là gì. Tài liệu chính thức nói AI coi nó là ngữ cảnh, không phải cấu hình bắt buộc. Nên không có cam kết tuân thủ tuyệt đối.",
+     "say": "Trước hết, tệp này thật sự là gì. Tài liệu chính thức gọi nó là ngữ cảnh, không phải cấu hình bắt buộc.",
      "tag": "TRƯỚC HẾT: NÓ LÀ GÌ",
-     "text": "Ngữ cảnh để AI đọc. Không phải cài đặt bắt buộc.",
+     "text": "Ngữ cảnh, không phải cấu hình bắt buộc.",
      "beats": [
+      "tệp này",
       "ngữ cảnh",
-      "tin nhắn",
-      "tuyệt đối"
+      "cấu hình"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
+     "id": "s06",
+     "v": "flow",
+     "say": "Nó đến dưới dạng một tin nhắn sau lời nhắc hệ thống. AI đọc ghi chú của bạn, rồi tự quyết định.",
+     "title": "NÓ ĐẾN NHƯ THẾ NÀO",
+     "nodes": [
+      "Lời nhắc hệ thống",
+      "Tệp trí nhớ của bạn",
+      "AI tự quyết định"
+     ],
+     "caption": "Được đọc, không bị ép",
+     "beats": [
+      "tin nhắn",
+      "lời nhắc hệ thống",
+      "quyết định"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s07",
+     "v": "stat",
+     "say": "Tài liệu nói thẳng: không có gì đảm bảo tuân thủ tuyệt đối, kể cả với một tệp rõ ràng.",
+     "value": "KHÔNG ĐẢM BẢO",
+     "label": "tuân thủ tuyệt đối, theo tài liệu",
+     "beats": [
+      "nói thẳng",
+      "không có gì đảm bảo",
+      "tệp rõ ràng"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s08",
      "v": "compare",
-     "say": "Hãy nghĩ tệp là tờ ghi chú dán tủ lạnh, còn chốt chặn là ổ khóa cửa. Ghi chú định hướng quyết định của AI. Ổ khóa luôn hoạt động, bất kể AI quyết gì.",
-     "title": "GHI CHÚ VÀ Ổ KHÓA",
+     "say": "Hãy coi tệp như tờ giấy dán trên tủ lạnh, còn hook là ổ khóa trên cửa.",
+     "title": "TỜ GIẤY VÀ Ổ KHÓA",
      "left": {
       "title": "Tệp trí nhớ",
       "items": [
-       "AI đọc tệp này",
-       "Có thể bị hiểu sai",
+       "AI đọc nó",
+       "Có thể hiểu sai",
        "Định hướng hành vi"
       ]
      },
      "right": {
-      "title": "Chốt chặn hoặc quy tắc cấm",
+      "title": "Hook hoặc luật deny",
       "items": [
-       "Công cụ tự chạy",
-       "Mọi lần, không ngoại lệ",
-       "Chặn được hành động"
+       "Công cụ thực thi",
+       "Không ngoại lệ",
+       "Chặn hành động"
       ]
      },
      "bad_left": false,
      "beats": [
-      "ghi chú",
-      "ổ khóa",
-      "luôn"
+      "tờ giấy dán",
+      "hook",
+      "ổ khóa"
      ],
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
-     "v": "points",
-     "title": "MƠ HỒ VÀ KIỂM TRA ĐƯỢC",
-     "items": [
-      "Định dạng mã cho đẹp",
-      "Hãy thử các thay đổi",
-      "Giữ tệp gọn gàng",
-      "Thụt đầu dòng 2 dấu cách"
-     ],
-     "say": "Càng cụ thể và ngắn gọn, AI càng làm theo đều đặn. Cụ thể nghĩa là kiểm tra được. Hãy viết thụt hai dấu cách, đừng viết định dạng cho đẹp.",
-     "src": "https://code.claude.com/docs/en/memory",
+     "id": "s09",
+     "v": "compare",
+     "say": "Dòng càng cụ thể thì càng được làm theo đều đặn. Cụ thể nghĩa là bạn kiểm tra được.",
+     "title": "MƠ HỒ HAY KIỂM TRA ĐƯỢC",
+     "left": {
+      "title": "Mơ hồ",
+      "items": [
+       "Định dạng mã cho đẹp",
+       "Kiểm thử thay đổi",
+       "Giữ tệp gọn gàng"
+      ]
+     },
+     "right": {
+      "title": "Kiểm tra được",
+      "items": [
+       "Thụt lề 2 dấu cách",
+       "Chạy pytest -q",
+       "Một tệp test trước"
+      ]
+     },
+     "bad_left": true,
      "beats": [
       "cụ thể",
-      "kiểm tra"
-     ]
+      "đều đặn",
+      "kiểm tra được"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s10",
+     "v": "quote",
+     "say": "Vậy hãy viết thụt lề hai dấu cách, đừng viết định dạng mã cho đẹp. Dòng đầu nhìn qua là kiểm tra được.",
+     "tag": "QUY TẮC NGÓN TAY",
+     "text": "Thụt lề 2 dấu cách. Không: định dạng mã cho đẹp.",
+     "beats": [
+      "hai dấu cách",
+      "định dạng mã cho đẹp",
+      "nhìn qua"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
     }
    ]
   },
@@ -143,56 +230,93 @@
    "title": "Điều gì đáng một dòng",
    "scenes": [
     {
+     "id": "s11",
      "v": "quote",
-     "say": "Vậy điều gì xứng đáng một dòng? Có một phép thử. AI có tự tìm ra điều này khi đọc mã không? Và nó có thật sự đi tìm không? Nếu cả hai là có, hãy bỏ dòng đó.",
-     "tag": "PHÉP THỬ HAI CÂU",
-     "text": "Tự tìm được trong mã? Có thật sự đi tìm?",
+     "say": "Vậy điều gì đáng một dòng? Hỏi hai câu. Một, AI có tìm ra điều này khi đọc mã không?",
+     "tag": "BÀI KIỂM TRA HAI CÂU HỎI",
+     "text": "Tìm được trong mã? Nó có chịu tìm?",
      "beats": [
-      "đọc mã",
-      "đi tìm",
-      "bỏ"
+      "đáng một dòng",
+      "hai câu",
+      "đọc mã"
      ],
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
+     "id": "s12",
+     "v": "flow",
+     "say": "Hai, AI có thật sự đi tìm không? Nếu cả hai câu trả lời đều là có, hãy bỏ dòng đó.",
+     "title": "HAI CÂU HỎI",
+     "nodes": [
+      "Tìm được trong mã?",
+      "Nó có chịu tìm?",
+      "Cả hai có: cắt"
+     ],
+     "caption": "Hai câu hỏi cho mỗi dòng",
+     "beats": [
+      "đi tìm",
+      "cả hai",
+      "bỏ dòng"
+     ],
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "id": "s13",
      "v": "points",
-     "say": "Tài liệu nêu bốn thời điểm để thêm một dòng. AI mắc cùng lỗi lần thứ hai. Duyệt mã bắt được điều nó đáng ra phải biết. Bạn gõ lại lời sửa của hôm qua. Hoặc đồng đội mới cần đúng ngữ cảnh đó.",
-     "title": "KHI NÀO THÊM MỘT DÒNG",
+     "say": "Tài liệu nêu bốn lúc nên thêm dòng: lỗi lặp lại, lỗi bị review bắt, lời sửa lặp lại, đồng đội mới.",
+     "title": "KHI NÀO THÊM DÒNG",
      "items": [
-      "Cùng lỗi lần thứ hai",
-      "Duyệt mã bắt được điều bị sót",
-      "Gõ lại lời sửa cũ",
-      "Đồng đội mới cần ngữ cảnh"
+      "Cùng lỗi, lần thứ hai",
+      "Review bắt được lỗi sót",
+      "Lại sửa cùng một chỗ",
+      "Đồng đội mới cần biết"
      ],
      "beats": [
-      "lần thứ hai",
-      "Duyệt mã",
-      "lời sửa",
-      "đồng đội"
+      "bốn lúc",
+      "lỗi lặp lại",
+      "review",
+      "đồng đội mới"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
+     "id": "s14",
+     "v": "stat",
+     "say": "Dấu hiệu dễ nhớ nhất: cùng một lỗi, lần thứ hai. Đó là lúc một dòng xứng đáng có mặt.",
+     "value": "LẦN 2",
+     "label": "cùng lỗi xảy ra lần hai: thêm một dòng",
+     "beats": [
+      "dễ nhớ nhất",
+      "lần thứ hai",
+      "xứng đáng"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s15",
      "v": "terminal",
-     "say": "Đây là ví dụ tự bịa cho một app công thức nấu ăn. Trước tiên là lệnh: chạy mọi bài kiểm thử, một tệp, và bộ kiểm lỗi. Có lệnh chính xác, AI tự kiểm tra công việc.",
+     "say": "Đây là tệp của một ứng dụng công thức nấu ăn tự nghĩ. Trước hết là lệnh: mọi test, một tệp test, và linter.",
      "title": "TỆP MẪU: LỆNH",
      "nodes": [
-      "Chạy mọi bài kiểm thử",
-      "Chạy một tệp",
-      "Kiểm lỗi"
+      "Mọi test",
+      "Một tệp",
+      "Linter"
      ],
-     "caption": "Ví dụ tự bịa, không phải kho thật",
+     "caption": "Ví dụ tự nghĩ, không phải kho thật",
      "beats": [
-      "lệnh",
-      "tệp",
-      "kiểm tra"
+      "tự nghĩ",
+      "một tệp test",
+      "linter"
      ],
      "term": {
-      "title": "ví dụ minh họa",
+      "title": "ví dụ",
       "cwd": "~/recipe-box",
       "lines": [
        {
-        "out": "# Commands"
+        "cmd": "cat CLAUDE.md"
+       },
+       {
+        "out": "# Lệnh"
        },
        {
         "out": "- Mọi test: pytest -q"
@@ -208,89 +332,155 @@
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
-     "v": "flow",
-     "title": "TỆP MẪU: BẪY VÀ QUYẾT ĐỊNH",
-     "nodes": [
-      "Thư mục trông bỏ đi",
-      "Số xu nguyên",
-      "Cơ sở dữ liệu mẫu"
-     ],
-     "say": "Tiếp theo là chỗ mã gây hiểu nhầm, và quyết định mã không nói. Một thư mục trông bỏ đi nhưng tác vụ định kỳ vẫn gọi. Tiền lưu bằng số xu nguyên. Kiểm thử cần cơ sở dữ liệu mẫu.",
-     "src": "https://code.claude.com/docs/en/best-practices",
+     "id": "s16",
+     "v": "quote",
+     "say": "AI không đoán được lệnh chính xác của bạn. Có lệnh, nó tự kiểm tra được việc mình làm.",
+     "tag": "VÌ SAO CẦN LỆNH",
+     "text": "Có lệnh, nó tự kiểm tra việc mình làm.",
      "beats": [
-      "thư mục",
-      "xu",
-      "cơ sở dữ liệu"
+      "không đoán được",
+      "lệnh",
+      "việc mình làm"
      ],
-     "caption": "Mỗi dòng tránh một lỗi"
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "id": "s17",
+     "v": "flow",
+     "say": "Tiếp theo là bẫy: thư mục cron job vẫn gọi, tiền tính bằng xu nguyên, và test cần cơ sở dữ liệu mẫu.",
+     "title": "TỆP MẪU: BẪY",
+     "nodes": [
+      "Thư mục trông như bỏ",
+      "Xu nguyên",
+      "Dữ liệu mẫu"
+     ],
+     "caption": "Nơi mã gây hiểu nhầm",
+     "beats": [
+      "bẫy",
+      "xu nguyên",
+      "cơ sở dữ liệu mẫu"
+     ],
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "id": "s18",
+     "v": "terminal",
+     "say": "Trong tệp, mỗi cái bẫy là một dòng ngắn. Mỗi dòng ngăn một lỗi mà riêng mã sẽ dễ gây ra.",
+     "title": "BẪY, MỖI BẪY MỘT DÒNG",
+     "nodes": [
+      "Thư mục",
+      "Xu",
+      "Dữ liệu"
+     ],
+     "caption": "Ví dụ tự nghĩ",
+     "beats": [
+      "một dòng ngắn",
+      "ngăn một lỗi",
+      "riêng mã"
+     ],
+     "term": {
+      "title": "example",
+      "cwd": "~/recipe-box",
+      "lines": [
+       {
+        "out": "# Bẫy"
+       },
+       {
+        "out": "- scripts/old/ trông như bỏ: có cron job gọi nó"
+       },
+       {
+        "out": "- Tiền lưu bằng xu nguyên"
+       },
+       {
+        "out": "- Test cần cơ sở dữ liệu mẫu"
+       }
+      ]
+     },
+     "src": "https://code.claude.com/docs/en/best-practices"
     }
    ]
   },
   {
-   "title": "Thứ để ở nơi khác",
+   "title": "Điều gì nên để chỗ khác",
    "scenes": [
     {
+     "id": "s19",
      "v": "compare",
-     "say": "Thứ gì để ngoài tệp? Tài liệu nói: quy trình nhiều bước, và quy tắc chỉ cho một phần mã, chuyển sang kỹ năng hoặc quy tắc theo đường dẫn.",
-     "title": "TỆP HAY NƠI KHÁC",
+     "say": "Cái gì để ngoài? Tài liệu chuyển quy trình nhiều bước, và luật cho một khu vực, sang skill hoặc luật theo đường dẫn.",
+     "title": "TRONG TỆP HAY CHỖ KHÁC",
      "left": {
       "title": "Giữ trong tệp",
       "items": [
-       "Lệnh dựng và kiểm thử",
+       "Lệnh build và test",
        "Bẫy trong mã",
        "Quyết định ngoài kho"
       ]
      },
      "right": {
-      "title": "Để nơi khác",
+      "title": "Đặt chỗ khác",
       "items": [
-       "Quy trình nhiều bước: kỹ năng",
-       "Một thư mục: quy tắc riêng",
-       "Luật cấm tuyệt đối: chốt chặn"
+       "Quy trình: skill",
+       "Một thư mục: luật theo đường dẫn",
+       "Luật cấm: hook"
       ]
      },
      "bad_left": false,
      "beats": [
+      "để ngoài",
       "quy trình",
-      "kỹ năng",
-      "quy tắc"
+      "luật theo đường dẫn"
      ],
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
+     "id": "s20",
      "v": "flow",
-     "say": "Quy tắc theo đường dẫn là một tệp văn bản nhỏ có bộ lọc đường dẫn. Nó chỉ nạp khi AI làm việc với tệp khớp, nên các lúc còn lại không tốn ngữ cảnh.",
-     "title": "QUY TẮC THEO ĐƯỜNG DẪN",
+     "say": "Luật theo đường dẫn là một tệp markdown nhỏ trong thư mục rules, có bộ lọc paths.",
+     "title": "LUẬT THEO ĐƯỜNG DẪN",
      "nodes": [
-      "Tệp quy tắc nhỏ",
-      "Bộ lọc đường dẫn",
-      "Chỉ nạp khi tệp khớp"
+      "Tệp luật nhỏ",
+      "Bộ lọc paths",
+      "Nạp khi khớp"
      ],
-     "caption": "Nạp theo nhu cầu",
+     "caption": "Nạp khi cần",
      "beats": [
-      "tệp",
-      "đường dẫn",
-      "khớp"
+      "theo đường dẫn",
+      "thư mục rules",
+      "bộ lọc paths"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
-     "v": "terminal",
-     "say": "Đây là một quy tắc như vậy, tự bịa. Dòng đường dẫn chọn các tệp Python trong thư mục api. Bên dưới là một quy tắc: điểm cuối mới cần có kiểm thử. Nó chỉ hiện khi AI chạm vào các tệp đó.",
-     "title": "QUY TẮC MẪU",
-     "nodes": [
-      "Lọc đường dẫn",
-      "Một quy tắc",
-      "Nạp khi cần"
-     ],
-     "caption": "Ví dụ tự bịa",
+     "id": "s21",
+     "v": "stat",
+     "say": "Nó chỉ nạp khi AI làm việc với tệp khớp. Những lúc còn lại, nó không tốn ngữ cảnh.",
+     "value": "0",
+     "label": "chi phí ngữ cảnh khi không tệp nào khớp",
      "beats": [
-      "đường dẫn",
-      "điểm cuối",
-      "chạm"
+      "tệp khớp",
+      "còn lại",
+      "không tốn ngữ cảnh"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s22",
+     "v": "terminal",
+     "say": "Đây là một luật mẫu tự nghĩ. Dòng paths chọn các tệp Python dưới src gạch chéo api.",
+     "title": "MỘT LUẬT THEO ĐƯỜNG DẪN",
+     "nodes": [
+      "Paths",
+      "Một luật",
+      "Khi cần"
+     ],
+     "caption": "Ví dụ tự nghĩ",
+     "beats": [
+      "tự nghĩ",
+      "dòng paths",
+      "tệp Python"
      ],
      "term": {
-      "title": "ví dụ minh họa",
+      "title": "ví dụ",
       "cwd": "~/recipe-box/.claude/rules",
       "lines": [
        {
@@ -306,54 +496,117 @@
         "out": "---"
        },
        {
-        "out": "- Endpoint mới cần test trong tests/api/"
+        "out": "- Endpoint mới cần một test trong tests/api/"
        }
       ]
      },
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s23",
+     "v": "points",
+     "say": "Bên dưới là một luật: endpoint mới cần có test. Nó chỉ hiện khi AI đụng vào các tệp đó.",
+     "title": "NÓ HOẠT ĐỘNG RA SAO",
+     "items": [
+      "Paths: Python trong src/api",
+      "Luật: endpoint cần test",
+      "Chỉ hiện khi khớp"
+     ],
+     "beats": [
+      "một luật",
+      "endpoint mới cần có test",
+      "đụng vào các tệp đó"
+     ],
      "src": "https://code.claude.com/docs/en/memory"
     }
    ]
   },
   {
-   "title": "Quy tắc cứng cần ổ khóa",
+   "title": "Luật cứng cần ổ khóa",
    "scenes": [
     {
+     "id": "s24",
      "v": "quote",
-     "say": "Giờ đến cái bẫy. Bạn viết: không bao giờ đọc tệp bí mật. In đậm, viết hoa, thêm cả chữ quan trọng. AI làm theo gần như mọi lần. Gần như.",
+     "say": "Giờ đến cái bẫy. Bạn viết: không bao giờ đọc tệp env. In đậm, viết hoa, thêm cả chữ quan trọng.",
      "tag": "CÁI BẪY",
-     "text": "Không bao giờ đọc tệp bí mật. AI làm theo gần như mọi lần",
+     "text": "KHÔNG BAO GIỜ đọc tệp env. QUAN TRỌNG.",
      "beats": [
-      "In đậm",
-      "gần như"
+      "bẫy",
+      "không bao giờ đọc",
+      "quan trọng"
      ],
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
+     "id": "s25",
      "v": "stat",
-     "say": "Trang thực hành tốt nhất đưa ra phép thử. Chốt chặn dành cho quy tắc không có ngoại lệ. Dùng tên khi xuất mô-đun có nhiều ngoại lệ, nên ở lại tệp. Không sửa mã sinh tự động thì không có, nên đáng một chốt chặn.",
-     "value": "0",
-     "label": "ngoại lệ: đó là phép thử cho một chốt chặn",
+     "say": "AI làm theo gần như mọi lần. Gần như. Với luật không bao giờ được phá, gần như là chưa đủ.",
+     "value": "GẦN NHƯ",
+     "label": "tần suất một luật viết ra được làm theo",
      "beats": [
-      "không có ngoại lệ",
-      "ở lại",
-      "chốt chặn"
+      "gần như mọi lần",
+      "được phá",
+      "chưa đủ"
      ],
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
+     "id": "s26",
+     "v": "quote",
+     "say": "Trang best practices đưa ra một phép thử. Hook dành cho luật không có ngoại lệ nào.",
+     "tag": "PHÉP THỬ",
+     "text": "Không ngoại lệ? Cần một hook.",
+     "beats": [
+      "best practices",
+      "hook",
+      "không có ngoại lệ"
+     ],
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "id": "s27",
+     "v": "compare",
+     "say": "Ưu tiên named export có nhiều ngoại lệ, nên ở lại trong tệp. Không sửa client sinh tự động thì không có.",
+     "title": "PHÂN LOẠI HAI LUẬT",
+     "left": {
+      "title": "Có ngoại lệ",
+      "items": [
+       "Ưu tiên named export",
+       "Ở lại trong tệp",
+       "AI tự cân nhắc"
+      ]
+     },
+     "right": {
+      "title": "Không ngoại lệ",
+      "items": [
+       "Không sửa client sinh tự động",
+       "Xứng đáng có hook",
+       "Bị chặn mọi lần"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "named export",
+      "ở lại trong tệp",
+      "client sinh tự động"
+     ],
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "id": "s28",
      "v": "terminal",
-     "say": "Đây là cách một chốt chặn hoạt động, rút gọn từ hướng dẫn chính thức. Trước mỗi lần sửa, một đoạn mã lệnh kiểm tra đường dẫn tệp. Nếu khớp mẫu bị bảo vệ, nó thoát với mã 2. Lần sửa bị chặn, và AI thấy lý do.",
-     "title": "CHỐT CHẶN KHI SỬA TỆP",
+     "say": "Đây là một hook, rút gọn từ hướng dẫn chính thức. Trước mỗi lần sửa, một script nhỏ kiểm tra đường dẫn.",
+     "title": "HOOK CHẶN THẬT",
      "nodes": [
       "Trước khi sửa",
       "Kiểm tra đường dẫn",
-      "Mã 2: bị chặn"
+      "Exit 2: bị chặn"
      ],
-     "caption": "Ngăn thật sự, mọi lần",
+     "caption": "Chặn thật, lần nào cũng vậy",
      "beats": [
-      "đoạn mã lệnh",
-      "mã 2",
-      "lý do"
+      "hook",
+      "mỗi lần sửa",
+      "kiểm tra đường dẫn"
      ],
      "term": {
       "title": "protect-files.sh (rút gọn từ tài liệu)",
@@ -376,19 +629,39 @@
      "src": "https://code.claude.com/docs/en/hooks-guide"
     },
     {
+     "id": "s29",
+     "v": "flow",
+     "say": "Nếu đường dẫn khớp một mẫu được bảo vệ, nó thoát với mã hai. Việc sửa dừng lại, và AI biết lý do.",
+     "title": "ĐIỀU GÌ XẢY RA",
+     "nodes": [
+      "Đường dẫn khớp",
+      "Mã thoát 2",
+      "Sửa bị chặn",
+      "AI biết lý do"
+     ],
+     "caption": "AI tự điều chỉnh",
+     "beats": [
+      "mẫu được bảo vệ",
+      "mã hai",
+      "biết lý do"
+     ],
+     "src": "https://code.claude.com/docs/en/hooks-guide"
+    },
+    {
+     "id": "s30",
      "v": "terminal",
-     "say": "Với quy tắc không đọc tệp bí mật, tài liệu gợi ý một quy tắc cấm trong tệp cài đặt. Quy tắc cấm giữ hiệu lực ở mọi chế độ quyền, nên kết quả không còn phụ thuộc vào trí nhớ của AI.",
-     "title": "QUY TẮC CẤM",
+     "say": "Với luật env, tài liệu gợi ý dùng một luật deny trong tệp cài đặt thay thế.",
+     "title": "MỘT LUẬT DENY",
      "nodes": [
       "Tệp cài đặt",
-      "Cấm đọc tệp bí mật",
+      "deny: Read(./.env)",
       "Chặn mọi lần"
      ],
-     "caption": "Không phụ thuộc trí nhớ của AI",
+     "caption": "Không phụ thuộc trí nhớ AI",
      "beats": [
-      "quy tắc cấm",
-      "mọi chế độ",
-      "phụ thuộc"
+      "luật env",
+      "luật deny",
+      "tệp cài đặt"
      ],
      "term": {
       "title": "settings.json (rút gọn từ tài liệu)",
@@ -414,99 +687,195 @@
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
+     "id": "s31",
+     "v": "quote",
+     "say": "Luật deny có hiệu lực ở mọi chế độ quyền. Kết quả không còn phụ thuộc vào điều AI nhớ.",
+     "tag": "VÌ SAO DENY",
+     "text": "Có hiệu lực ở mọi chế độ quyền.",
+     "beats": [
+      "luật deny",
+      "mọi chế độ quyền",
+      "AI nhớ"
+     ],
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "id": "s32",
      "v": "flow",
-     "say": "Vậy hãy phân loại mọi quy tắc bằng một câu hỏi. Có ngoại lệ không? Nếu không bao giờ, khóa bằng chốt chặn hoặc quy tắc cấm. Nếu đôi khi có, giữ làm một dòng trong tệp để AI dùng phán đoán.",
-     "title": "PHÂN LOẠI MỘT QUY TẮC",
+     "say": "Vậy phân loại mỗi luật bằng một câu hỏi: có ngoại lệ không? Không có thì khóa. Có thì ghi một dòng.",
+     "title": "PHÂN LOẠI MỘT LUẬT",
      "nodes": [
-      "Một quy tắc mới",
+      "Một luật mới",
       "Có ngoại lệ không?",
-      "Không: khóa lại",
-      "Có: một dòng trong tệp"
+      "Không: khóa",
+      "Có: một dòng"
      ],
      "caption": "Một câu hỏi, hai ngăn",
      "beats": [
-      "ngoại lệ",
+      "một câu hỏi",
       "khóa",
-      "dòng"
+      "một dòng"
      ],
      "src": "https://code.claude.com/docs/en/best-practices"
     }
    ]
   },
   {
-   "title": "Ngắn và khỏe",
+   "title": "Ngắn gọn và khỏe",
    "scenes": [
     {
+     "id": "s33",
      "v": "stat",
-     "say": "Giờ đến kích thước. Tài liệu nhắm dưới 200 dòng mỗi tệp. Tệp dài tốn nhiều ngữ cảnh hơn và giảm mức tuân thủ. Mỗi dòng chiếm một chút chú ý của AI ở mọi tác vụ.",
+     "say": "Giờ đến kích thước. Tài liệu trí nhớ đặt mục tiêu dưới hai trăm dòng mỗi tệp.",
      "value": "200",
      "label": "dòng mỗi tệp: mục tiêu trong tài liệu",
      "beats": [
-      "200 dòng",
-      "ngữ cảnh",
+      "kích thước",
+      "hai trăm dòng",
+      "mỗi tệp"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s34",
+     "v": "points",
+     "say": "Tệp dài hơn dùng nhiều ngữ cảnh hơn và giảm mức tuân thủ. Mỗi dòng chiếm một chút chú ý ở mọi tác vụ.",
+     "title": "VÌ SAO NGẮN THẮNG",
+     "items": [
+      "Nhiều dòng, nhiều ngữ cảnh",
+      "Nhiều dòng, tuân thủ kém",
+      "Mỗi dòng tốn chú ý"
+     ],
+     "beats": [
+      "nhiều ngữ cảnh hơn",
+      "tuân thủ",
       "chú ý"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
-     "v": "points",
-     "say": "Bạn không cần bắt đầu từ trống. Lệnh khởi tạo cho bản nháp đầu, rồi chủ yếu là xóa dòng. Lệnh chẩn đoán gợi ý cắt những gì AI tự suy ra từ mã, và lệnh kiểm tra ngữ cảnh xác nhận tệp đã nạp.",
-     "title": "GIỮ TỆP KHỎE",
-     "items": [
-      "Lệnh khởi tạo: bản nháp đầu",
-      "Rồi chủ yếu xóa dòng",
-      "Lệnh chẩn đoán: gợi ý cắt",
-      "Lệnh kiểm tra: đã nạp chưa"
+     "id": "s35",
+     "v": "flow",
+     "say": "Bạn không cần bắt đầu từ trang trắng. Chạy init để có bản nháp đầu, rồi chủ yếu là xóa bớt dòng.",
+     "title": "BẮT ĐẦU TỪ BẢN NHÁP",
+     "nodes": [
+      "Chạy init",
+      "Có bản nháp đầu",
+      "Chủ yếu xóa bớt"
      ],
+     "caption": "Cắt hiệu quả hơn viết",
      "beats": [
-      "khởi tạo",
-      "xóa",
-      "chẩn đoán",
-      "kiểm tra ngữ cảnh"
+      "trang trắng",
+      "init",
+      "xóa bớt"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
+     "id": "s36",
+     "v": "points",
+     "say": "Có hai cách kiểm tra. Lệnh doctor gợi ý chỗ cắt, và context all xác nhận tệp đã được nạp.",
+     "title": "HAI CÁCH KIỂM TRA",
+     "items": [
+      "doctor: gợi ý chỗ cắt",
+      "context all: đã nạp chưa"
+     ],
+     "beats": [
+      "hai cách kiểm tra",
+      "doctor",
+      "context all"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s37",
      "v": "terminal",
-     "say": "Mâu thuẫn là kẻ giết người thầm lặng. Nếu hai dòng trái nhau, tài liệu cảnh báo AI có thể chọn tùy ý. Hình dung một dòng ghi bốn dấu cách, dòng khác ghi hai dấu cách. Thỉnh thoảng hãy rà lại.",
+     "say": "Mâu thuẫn là kẻ giết người thầm lặng. Nếu hai dòng trái nhau, AI có thể chọn một cách tùy ý.",
      "title": "HAI DÒNG TRÁI NHAU",
      "nodes": [
-      "Dòng A: 4 dấu cách",
+      "Dòng A: tab",
       "Dòng B: 2 dấu cách",
-      "Chọn tùy ý"
+      "Chọn một trong hai"
      ],
-     "caption": "Ví dụ tự bịa",
+     "caption": "Ví dụ tự nghĩ",
      "beats": [
       "mâu thuẫn",
-      "tùy ý",
-      "rà lại"
+      "trái nhau",
+      "tùy ý"
      ],
      "term": {
-      "title": "ví dụ minh họa",
+      "title": "example",
       "cwd": "~/recipe-box",
       "lines": [
        {
-        "out": "- Thụt đầu dòng 4 dấu cách"
+        "out": "- Thụt lề bằng tab"
        },
        {
-        "out": "- Thụt đầu dòng 2 dấu cách"
+        "out": "- Thụt lề bằng 2 dấu cách"
        },
        {
-        "out": "=> AI có thể chọn tùy ý"
+        "out": "=> AI có thể chọn một trong hai"
        }
       ]
      },
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
-     "v": "quote",
-     "say": "Vì sao phải viết quy tắc ra? Sau khi nén một cuộc trò chuyện dài, tệp ở gốc dự án được đọc lại từ đĩa. Còn điều bạn chỉ nói trong hội thoại thì có thể đã mất.",
-     "tag": "VÌ SAO PHẢI GHI RA",
-     "text": "Quy tắc chỉ nói trong chat có thể biến mất.",
+     "id": "s38",
+     "v": "points",
+     "say": "Hình dung một tệp ghi tab, tệp kia ghi hai dấu cách. Thỉnh thoảng hãy rà soát các tệp của bạn.",
+     "title": "PHÁT HIỆN XUNG ĐỘT",
+     "items": [
+      "Tệp A: thụt lề bằng tab",
+      "Tệp B: 2 dấu cách",
+      "Thỉnh thoảng rà soát"
+     ],
      "beats": [
-      "nén",
-      "đĩa",
-      "hội thoại"
+      "tab",
+      "hai dấu cách",
+      "rà soát"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s39",
+     "v": "quote",
+     "say": "Vì sao phải viết luật ra? Sau khi cuộc trò chuyện dài bị nén lại, tệp gốc được đọc lại từ đĩa.",
+     "tag": "VÌ SAO PHẢI VIẾT RA",
+     "text": "Sau khi nén, tệp được đọc lại.",
+     "beats": [
+      "viết luật ra",
+      "nén lại",
+      "từ đĩa"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s40",
+     "v": "compare",
+     "say": "Luật chỉ nói trong chat có thể biến mất. Luật trong tệp ở gốc dự án sẽ quay lại sau khi nén.",
+     "title": "TRÒ CHUYỆN HAY TỆP",
+     "left": {
+      "title": "Chỉ nói trong chat",
+      "items": [
+       "Có thể biến mất",
+       "Sau khi nén",
+       "Dễ bị quên"
+      ]
+     },
+     "right": {
+      "title": "Viết trong tệp",
+      "items": [
+       "Đọc lại từ đĩa",
+       "Còn sau khi nén",
+       "Cả nhóm dùng chung"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "trong chat",
+      "biến mất",
+      "tệp ở gốc dự án"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     }
@@ -516,38 +885,46 @@
    "title": "Đi sâu hơn",
    "scenes": [
     {
+     "id": "s41",
      "v": "title",
-     "say": "Đi sâu hơn. Bốn điểm cho nhóm: dùng chung tệp, điều gì giữ riêng tư, mép của ổ khóa, và giới hạn của lời khuyên này.",
+     "say": "Đi sâu hơn. Bốn điểm cho nhóm: dùng chung giữa công cụ, quyền riêng tư, biên của ổ khóa, và giới hạn thật.",
      "lines": [
       "ĐI SÂU HƠN:",
-      "CHIA SẺ VÀ KHÓA"
+      "NHÓM VÀ Ổ KHÓA"
      ],
-     "tag": "PHẦN CHUYÊN SÂU",
+     "tag": "4 ĐIỂM CHO NHÓM",
+     "beats": [
+      "đi sâu hơn",
+      "dùng chung",
+      "biên của ổ khóa"
+     ],
      "src": "https://code.claude.com/docs/en/memory",
      "layer": "expert"
     },
     {
+     "id": "s42",
      "v": "stat",
-     "say": "Nhiều công cụ đọc tệp hướng dẫn, nên có một định dạng chung. AGENTS.md là định dạng mở, đơn giản, chỉ là văn bản thường, không trường bắt buộc. Trang của nó nói hơn 60.000 dự án mã nguồn mở dùng.",
-     "value": "60,000+",
+     "say": "AGENTS.md là định dạng Markdown thuần, mở. Trang của nó nói hơn sáu mươi nghìn dự án mã nguồn mở dùng.",
+     "value": "60.000+",
      "label": "dự án mã nguồn mở dùng AGENTS.md, theo trang của nó",
      "beats": [
-      "định dạng chung",
-      "không trường bắt buộc",
-      "60.000"
+      "mở",
+      "Markdown thuần",
+      "sáu mươi nghìn"
      ],
      "src": "https://agents.md",
      "layer": "expert"
     },
     {
+     "id": "s43",
      "v": "compare",
-     "say": "Dùng công cụ khác? Tài liệu nói Claude Code đọc AGENTS.md khi không có CLAUDE.md. Có cả hai thì chỉ đọc CLAUDE.md. Để dùng chung một nguồn, thêm dòng nhập AGENTS.md vào CLAUDE.md.",
-     "title": "DÙNG CHUNG MỘT TỆP",
+     "say": "Tài liệu nói Claude Code đọc AGENTS.md khi không có CLAUDE.md. Có cả hai thì chỉ đọc CLAUDE.md.",
+     "title": "MỘT TỆP HAY HAI",
      "left": {
       "title": "Chỉ có AGENTS.md",
       "items": [
-       "Claude Code đọc AGENTS.md",
-       "Công cụ khác cũng đọc",
+       "Claude Code đọc nó",
+       "Công cụ khác đọc nó",
        "Không cần làm gì thêm"
       ]
      },
@@ -555,36 +932,37 @@
       "title": "Có cả hai tệp",
       "items": [
        "Chỉ đọc CLAUDE.md",
-       "Thêm dòng @AGENTS.md",
-       "Cả hai cùng được nạp"
+       "Thêm: @AGENTS.md",
+       "Rồi cả hai được nạp"
       ]
      },
      "bad_left": false,
      "beats": [
-      "khi không có",
-      "cả hai",
-      "nhập"
+      "AGENTS.md",
+      "không có CLAUDE.md",
+      "cả hai"
      ],
      "src": "https://code.claude.com/docs/en/memory",
      "layer": "expert"
     },
     {
+     "id": "s44",
      "v": "terminal",
-     "say": "Đây là dòng nhập, chi tiết tự bịa. Dòng đầu kéo AGENTS.md vào. Bên dưới là những gì chỉ công cụ này cần. Nhập tệp giúp sắp xếp nhưng không giảm chi phí ngữ cảnh, vì tệp được nhập nạp cùng.",
-     "title": "DÒNG NHẬP TỆP",
+     "say": "Để dùng chung một nguồn, hãy đặt một dòng import AGENTS.md ở đầu CLAUDE.md.",
+     "title": "DÒNG IMPORT",
      "nodes": [
-      "Dòng nhập",
-      "Phần riêng công cụ",
-      "Cùng chi phí ngữ cảnh"
+      "Nhập",
+      "Dòng riêng cho công cụ",
+      "Chi phí ngữ cảnh như cũ"
      ],
-     "caption": "Ví dụ tự bịa",
+     "caption": "Ví dụ tự nghĩ",
      "beats": [
-      "AGENTS.md",
-      "nhập",
-      "chi phí"
+      "dùng chung một nguồn",
+      "dòng import",
+      "ở đầu"
      ],
      "term": {
-      "title": "CLAUDE.md (ví dụ minh họa)",
+      "title": "CLAUDE.md (ví dụ)",
       "cwd": "~/recipe-box",
       "lines": [
        {
@@ -597,7 +975,7 @@
         "out": "## Claude Code"
        },
        {
-        "out": "Dùng chế độ lập kế hoạch cho src/payments/."
+        "out": "Dùng plan mode khi sửa trong src/payments/."
        }
       ]
      },
@@ -605,69 +983,86 @@
      "layer": "expert"
     },
     {
-     "v": "points",
-     "say": "Điều gì không bao giờ được ghi vào? Bí mật. Đây là lời khuyên của chúng tôi: tệp này được chia sẻ qua kho mã, nên mọi thứ trong đó đều bị chia sẻ. Khóa API để trong môi trường. Thói quen riêng để ở tệp cục bộ.",
-     "title": "KHÔNG BAO GIỜ GHI VÀO",
-     "items": [
-      "Mật khẩu và khóa API",
-      "Dữ liệu riêng của khách",
-      "Thói quen cá nhân: tệp cục bộ",
-      "Luật cứng: chốt chặn hoặc cấm"
-     ],
+     "id": "s45",
+     "v": "quote",
+     "say": "Một lưu ý: import giúp sắp xếp tệp nhưng không giảm chi phí, vì các tệp được import nạp cùng nó.",
+     "tag": "MỘT LƯU Ý",
+     "text": "Import sắp xếp. Không giảm ngữ cảnh.",
      "beats": [
-      "Bí mật",
-      "khóa API",
-      "cục bộ"
+      "import giúp sắp xếp",
+      "chi phí",
+      "nạp cùng nó"
      ],
      "src": "https://code.claude.com/docs/en/memory",
      "layer": "expert"
     },
     {
+     "id": "s46",
      "v": "points",
-     "say": "Biết mép của ổ khóa. Quy tắc khớp lệnh gọi công cụ, không khớp ý định. Quy tắc đọc phủ một số lệnh đọc tệp, nhưng không phủ đoạn mã mở tệp. Muốn giới hạn thật thì bật hộp cát.",
-     "title": "BIẾT MÉP CỦA Ổ KHÓA",
+     "say": "Điều gì không bao giờ được ghi vào? Bí mật. Tệp là văn bản thuần chia sẻ qua kho, nên đừng để khóa trong đó.",
+     "title": "KHÔNG BAO GIỜ GHI VÀO",
      "items": [
-      "Quy tắc đọc phủ cả lệnh đọc tệp",
-      "Không phủ đoạn mã mở tệp",
-      "Hộp cát thêm giới hạn hệ điều hành",
-      "An ninh: dùng cả hai"
+      "Mật khẩu và khóa API",
+      "Dữ liệu riêng của khách",
+      "Thói quen cá nhân: tệp cục bộ",
+      "Luật cứng: hook hoặc deny"
      ],
      "beats": [
-      "ý định",
-      "đoạn mã",
-      "hộp cát"
+      "bí mật",
+      "văn bản thuần",
+      "đừng để khóa"
+     ],
+     "src": "https://code.claude.com/docs/en/memory",
+     "layer": "expert"
+    },
+    {
+     "id": "s47",
+     "v": "flow",
+     "say": "Hãy biết giới hạn. Luật khớp lệnh gọi công cụ, không khớp ý định. Đọc qua shell được chặn, nhưng script có thể lọt.",
+     "title": "BIẾT GIỚI HẠN",
+     "nodes": [
+      "Khớp lệnh gọi công cụ",
+      "Đọc qua shell: được chặn",
+      "Đọc qua script: lọt",
+      "Thêm sandbox"
+     ],
+     "caption": "Về bảo mật, dùng cả hai",
+     "beats": [
+      "lệnh gọi công cụ",
+      "đọc qua shell",
+      "script"
      ],
      "src": "https://code.claude.com/docs/en/best-practices",
      "layer": "expert"
     },
     {
+     "id": "s48",
      "v": "stat",
-     "say": "Một cảnh báo. Giữ số ổ khóa nhỏ. Mỗi chốt chặn thỉnh thoảng sẽ kích hoạt sai lúc. Tài liệu nói đến bốn mươi cái, phần lớn có lẽ chỉ là sở thích.",
+     "say": "Hãy giữ số ổ khóa ít. Tài liệu nói đến bốn mươi thì phần lớn có lẽ chỉ là sở thích.",
      "value": "40",
-     "label": "chốt chặn và quy tắc cấm: phần lớn có lẽ là sở thích",
+     "label": "hook và luật deny: phần lớn có lẽ là sở thích",
      "beats": [
-      "nhỏ",
-      "sai lúc",
-      "bốn mươi"
+      "ổ khóa ít",
+      "bốn mươi",
+      "sở thích"
      ],
      "src": "https://code.claude.com/docs/en/best-practices",
      "layer": "expert"
     },
     {
+     "id": "s49",
      "v": "points",
-     "say": "Giới hạn trung thực. Dù viết tốt, không có cam kết tuân thủ. Vài công cụ cần cài đặt để đọc AGENTS.md. Tài liệu thay đổi, nên hãy xem ngày kiểm tra.",
-     "title": "KHI NÀO KHÔNG ĐỦ",
+     "say": "Giới hạn thật: không đảm bảo dù viết tốt, vài công cụ cần bật cài đặt, và tài liệu thay đổi.",
+     "title": "ĐIỀU NÀY DỪNG Ở ĐÂU",
      "items": [
-      "Viết tốt vẫn không đảm bảo",
+      "Không đảm bảo, dù viết tốt",
       "Vài công cụ cần cài đặt",
-      "Tài liệu đổi: xem ngày",
-      "Ví dụ của chúng tôi là bịa"
+      "Tài liệu đổi: xem ngày"
      ],
      "beats": [
-      "cam kết",
+      "không đảm bảo",
       "cài đặt",
-      "ngày",
-      "tự bịa"
+      "tài liệu thay đổi"
      ],
      "src": "https://code.claude.com/docs/en/memory",
      "layer": "expert"
@@ -675,54 +1070,67 @@
    ]
   },
   {
-   "title": "Tóm tắt",
+   "title": "Từ giờ, AI nhớ điều quan trọng",
    "scenes": [
     {
-     "v": "points",
-     "say": "Tóm lại. Chỉ viết điều AI không tự tìm ra. Thêm dòng sau lỗi lần thứ hai. Khóa quy tắc không ngoại lệ. Giữ dưới 200 dòng. Và không bao giờ ghi bí mật.",
+     "id": "s50",
+     "v": "quote",
+     "say": "Tập sau: AI agent hoạt động thế nào. Hãy đăng ký kênh để không bỏ lỡ.",
+     "tag": "TẬP SAU",
+     "text": "Tập sau: AI agent hoạt động thế nào",
+     "beats": [
+      "tập sau",
+      "AI agent",
+      "đăng ký"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s51",
+     "v": "flow",
+     "say": "Tóm lại: chỉ ghi điều AI không tự tìm được, khóa luật cứng, dưới hai trăm dòng, và không để bí mật.",
      "title": "TÓM TẮT",
-     "items": [
-      "Chỉ ghi điều AI không tự tìm ra",
-      "Thêm dòng sau lỗi lần hai",
-      "Quy tắc cứng: khóa lại",
+     "nodes": [
+      "Chỉ điều AI không tìm được",
+      "Khóa luật cứng",
       "Dưới 200 dòng",
       "Không bí mật"
      ],
+     "caption": "Ngắn, cụ thể, có khóa",
      "beats": [
-      "tự tìm",
-      "lần thứ hai",
-      "200 dòng",
+      "tóm lại",
+      "khóa luật cứng",
+      "hai trăm dòng",
       "bí mật"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
-     "v": "flow",
-     "say": "Làm ngay trong mười phút. Mở tệp trí nhớ, hoặc tạo mới. Xóa mọi dòng mà mã đã trả lời. Biến một quy tắc cứng thành quy tắc cấm hoặc chốt chặn. Rồi kiểm tra tệp có được nạp.",
-     "title": "LÀM NGAY",
-     "nodes": [
-      "Mở hoặc tạo tệp",
-      "Xóa dòng mã đã trả lời",
-      "Một quy tắc cứng thành khóa",
-      "Kiểm tra tệp được nạp"
+     "id": "s52",
+     "v": "points",
+     "say": "Hãy thử trong mười phút: mở tệp của bạn, xóa điều mã đã trả lời, và khóa một luật cứng.",
+     "title": "THỬ NGAY",
+     "items": [
+      "Mở tệp trí nhớ của bạn",
+      "Xóa điều mã đã trả lời",
+      "Khóa một luật cứng"
      ],
-     "caption": "Mười phút là đủ",
      "beats": [
-      "Mở",
-      "Xóa",
-      "khóa",
-      "Kiểm tra"
+      "mười phút",
+      "xóa",
+      "khóa một luật cứng"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
+     "id": "s53",
      "v": "quote",
-     "say": "Vậy vì sao AI quên cùng một quy tắc? Vì phiên mới bắt đầu từ số không. Giờ bạn cho nó một trí nhớ ngắn, không bí mật, và một ổ khóa cho những quy tắc không được lung lay.",
-     "tag": "QUAY LẠI ĐẦU VIDEO",
-     "text": "Trí nhớ ngắn. Ổ khóa cho luật cứng.",
+     "say": "Tóm lại, phiên sau AI bắt đầu từ một tệp trí nhớ ngắn, không từ số không, với ổ khóa cho luật cứng.",
+     "tag": "ĐIỀU CẦN NHỚ",
+     "text": "Một tệp ngắn, không phải số không. Khóa cho luật cứng.",
      "beats": [
-      "quên",
-      "số không",
+      "tóm lại",
+      "tệp trí nhớ ngắn",
       "ổ khóa"
      ],
      "src": "https://code.claude.com/docs/en/memory"
@@ -738,32 +1146,32 @@
   "checklist",
   "comparison_table"
  ],
- "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Ví dụ ghi là bịa hoặc giả định chỉ để minh họa.",
+ "disclosure": "Video dùng giọng nói do AI tạo (tổng hợp) và hình ảnh dựng bằng mã; dữ kiện đã được đối chiếu với các nguồn đính kèm. Ví dụ ghi là tự nghĩ hoặc giả định chỉ để minh họa.",
  "sources": [
   {
    "url": "https://code.claude.com/docs/en/memory",
    "verified": "2026-12-06",
-   "claim": "Tài liệu bộ nhớ: tệp hướng dẫn là ngữ cảnh chứ không phải cấu hình bắt buộc; khi nào thêm một dòng (lỗi lần hai, review bắt được, gõ lại cùng lời sửa, đồng đội mới cần); dưới 200 dòng mỗi tệp; hai dòng mâu thuẫn thì có thể chọn tùy ý; quy trình nhiều bước chuyển sang skill hoặc quy tắc theo đường dẫn; AGENTS.md; import bằng @; tệp gốc dự án sống sót sau nén hội thoại; tệp cục bộ nằm ngoài git"
+   "claim": "Memory docs: the instruction file is context, not enforced configuration; when to add a line (second mistake, review catch, repeated correction, new teammate); under 200 lines per file; contradicting lines may be picked arbitrarily; multi-step procedures go to skills or path-scoped rules; AGENTS.md; @ imports; project-root file survives compaction; local file kept out of git"
   },
   {
    "url": "https://code.claude.com/docs/en/best-practices",
    "verified": "2026-12-06",
-   "claim": "Thực hành tốt nhất: chỉ ghi điều AI không tự tìm được; bài kiểm tra hai câu hỏi; ví dụ tệp ngắn; quy tắc không có ngoại lệ thì dùng hook hoặc quy tắc deny; deny giữ hiệu lực ở mọi chế độ quyền; quy tắc khớp lệnh gọi công cụ chứ không khớp ý định; giữ tập quy tắc cứng nhỏ, bốn mươi thì phần lớn là sở thích"
+   "claim": "Best practices: write only what the AI cannot find itself; the two-question test; a short example file; zero-exception rules belong in a hook or deny rule; deny rules hold in every permission mode; rules match tool calls, not intent; keep the enforced set small, at forty most are preferences"
   },
   {
    "url": "https://code.claude.com/docs/en/hooks-guide",
    "verified": "2026-12-06",
-   "claim": "Hướng dẫn hook: một hook PreToolUse có thể chặn sửa tệp được bảo vệ bằng cách thoát với mã 2; AI nhận lý do để điều chỉnh"
+   "claim": "Hooks guide: a PreToolUse hook can block edits to protected files by exiting with code 2; the AI receives the reason and adjusts"
   },
   {
    "url": "https://agents.md",
    "verified": "2026-12-06",
-   "claim": "Trang AGENTS.md: định dạng mở, Markdown thường, không có trường bắt buộc, gọi là README cho agent, hơn 60.000 dự án mã nguồn mở dùng, tệp gần nhất được ưu tiên, nhiều công cụ hỗ trợ"
+   "claim": "AGENTS.md site: an open format, plain Markdown, no required fields, described as a README for agents, over 60,000 open-source projects use it, closest file wins, many tools supported"
   },
   {
    "url": "https://github.com/agentsmd/agents.md",
    "verified": "2026-12-06",
-   "claim": "Kho AGENTS.md trên GitHub: một định dạng mở, đơn giản để hướng dẫn agent lập trình, giấy phép MIT"
+   "claim": "AGENTS.md repository on GitHub: a simple, open format for guiding coding agents, MIT license"
   }
  ],
  "native_review": false

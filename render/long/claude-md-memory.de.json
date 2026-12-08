@@ -17,22 +17,35 @@
  },
  "chapters": [
   {
-   "title": "Einstieg",
+   "title": "Jede Sitzung beginnt bei null",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Warum vergisst deine KI jeden Morgen dieselben Regeln? Aber eine kurze Gedächtnisdatei ändert das. Am Ende weißt du, wie du eine schreibst und was nie hineingehört.",
+     "say": "Warum startet deine KI jede Sitzung bei null? Eine kurze Gedächtnisdatei hilft, aber nur, wenn du sie richtig schreibst.",
      "lines": [
-      "WARUM VERGISST KI",
-      "DIESELBEN REGELN?"
+      "JEDE SITZUNG",
+      "BEI 0?"
      ],
-     "tag": "PROJEKTGEDÄCHTNIS",
-     "src": "https://code.claude.com/docs/en/memory"
+     "tag": "PROJEKTGEDÄCHTNIS · UNTER 200 ZEILEN",
+     "beats": [
+      "null",
+      "Gedächtnisdatei",
+      "richtig schreibst"
+     ],
+     "src": "https://code.claude.com/docs/en/memory",
+     "hook": {
+      "from": 0,
+      "from_label": "REGELN BEIM START BEKANNT",
+      "to": 200,
+      "to_label": "ZEILEN IN DER DATEI, MAXIMAL"
+     }
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "Das Problem: Ohne Gedächtnisdatei wiederholst du dieselbe Korrektur täglich. Mit einer liest die KI zuerst deine Notizen, und das ganze Team teilt sie über das Repository.",
+     "say": "Ohne Gedächtnisdatei wiederholst du täglich dieselbe Korrektur. Mit ihr liest die KI zuerst deine Notizen.",
      "title": "JEDEN MORGEN",
      "left": {
       "title": "Ohne Gedächtnisdatei",
@@ -50,17 +63,31 @@
        "Wie jede Datei bearbeitbar"
       ]
      },
-     "beats": [
-      "Korrektur",
-      "Notizen",
-      "Repository"
-     ],
      "bad_left": true,
+     "beats": [
+      "dieselbe Korrektur",
+      "täglich",
+      "Notizen"
+     ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
+     "id": "s03",
+     "v": "stat",
+     "say": "Die Doku nennt ein Größenziel: unter zweihundert Zeilen, denn längere Dateien senken die Befolgung.",
+     "value": "< 200",
+     "label": "Zeilen pro Datei: das Ziel der Doku",
+     "beats": [
+      "Größenziel",
+      "zweihundert Zeilen",
+      "Befolgung"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s04",
      "v": "points",
-     "say": "Der Plan hat vier Züge. Schreib nur, was eine Zeile verdient. Sperre harte Regeln mit einem Werkzeug. Halte die Datei kurz. Und teile sie über mehrere Werkzeuge. Mein Beispiel ist erfunden.",
+     "say": "Heute vier Züge. Jede Zeile muss sich lohnen. Harte Regeln sperren. Kurz halten. Über Werkzeuge teilen.",
      "title": "4 ZÜGE",
      "items": [
       "Jede Zeile muss es verdienen",
@@ -69,10 +96,11 @@
       "Über Werkzeuge teilen"
      ],
      "beats": [
-      "verdient",
-      "Sperre",
-      "kurz",
-      "teile"
+      "vier Züge",
+      "lohnen",
+      "sperren",
+      "Kurz",
+      "teilen"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     }
@@ -82,23 +110,56 @@
    "title": "Kontext, kein Schloss",
    "scenes": [
     {
+     "id": "s05",
      "v": "quote",
-     "say": "Zuerst: Was ist das? Laut offizieller Doku behandelt die KI diese Datei als Kontext, nicht als erzwungene Konfiguration. Sie kommt als Nachricht nach dem System-Prompt an, also gibt es keine Garantie für strikte Befolgung.",
-     "tag": "ZUERST: WAS IST DAS?",
-     "text": "Kontext, den die KI liest. Keine Einstellung, die sie befolgen muss.",
+     "say": "Zuerst: Was ist die Datei wirklich? Die offizielle Doku nennt sie Kontext, keine erzwungene Konfiguration.",
+     "tag": "ZUERST: WAS ES IST",
+     "text": "Kontext, keine erzwungene Konfiguration.",
      "beats": [
+      "Was ist die Datei",
       "Kontext",
-      "Nachricht",
-      "Garantie"
+      "Konfiguration"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
+     "id": "s06",
+     "v": "flow",
+     "say": "Sie kommt als Nachricht nach dem Systemprompt an. Die KI liest deine Notizen und entscheidet dann.",
+     "title": "SO KOMMT SIE AN",
+     "nodes": [
+      "Systemprompt",
+      "Deine Gedächtnisdatei",
+      "KI entscheidet"
+     ],
+     "caption": "Gelesen, nicht erzwungen",
+     "beats": [
+      "Nachricht",
+      "Systemprompt",
+      "entscheidet"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s07",
+     "v": "stat",
+     "say": "Die Doku ist ehrlich: Es gibt keine Garantie für strikte Befolgung, auch bei einer klaren Datei.",
+     "value": "KEINE GARANTIE",
+     "label": "für strikte Befolgung, laut Doku",
+     "beats": [
+      "ehrlich",
+      "keine Garantie",
+      "klaren Datei"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s08",
      "v": "compare",
-     "say": "Stell dir die Datei als Zettel am Kühlschrank vor und einen Hook als Schloss an der Tür. Der Zettel prägt, wie die KI entscheidet. Das Schloss greift jedes Mal, egal wie die KI entscheidet.",
+     "say": "Sieh die Datei als Zettel am Kühlschrank und einen Hook als Schloss an der Tür.",
      "title": "ZETTEL UND SCHLOSS",
      "left": {
-      "title": "Gedächtnisdatei",
+      "title": "Eine Gedächtnisdatei",
       "items": [
        "Die KI liest sie",
        "Kann missverstanden werden",
@@ -106,36 +167,62 @@
       ]
      },
      "right": {
-      "title": "Hook oder Deny-Regel",
+      "title": "Ein Hook oder Deny-Regel",
       "items": [
        "Das Werkzeug setzt es durch",
-       "Jedes Mal, ohne Ausnahme",
+       "Keine Ausnahmen",
        "Es blockiert Aktionen"
       ]
      },
-     "beats": [
-      "Zettel",
-      "Schloss",
-      "jedes Mal"
-     ],
      "bad_left": false,
+     "beats": [
+      "Zettel am Kühlschrank",
+      "Hook",
+      "Schloss an der Tür"
+     ],
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
-     "v": "points",
+     "id": "s09",
+     "v": "compare",
+     "say": "Je konkreter eine Zeile, desto zuverlässiger wird sie befolgt. Konkret heißt: Du kannst es prüfen.",
      "title": "VAGE ODER PRÜFBAR",
-     "items": [
-      "Code ordentlich formatieren",
-      "Änderungen gut testen",
-      "Dateien sauber ordnen",
-      "2 Leerzeichen einrücken"
-     ],
-     "say": "Je konkreter und knapper, desto zuverlässiger folgt die KI. Konkret heißt: Du kannst es prüfen. Schreib: zwei Leerzeichen einrücken, nicht: Code ordentlich formatieren.",
-     "src": "https://code.claude.com/docs/en/memory",
+     "left": {
+      "title": "Vage",
+      "items": [
+       "Code ordentlich formatieren",
+       "Änderungen testen",
+       "Dateien ordnen"
+      ]
+     },
+     "right": {
+      "title": "Prüfbar",
+      "items": [
+       "2 Leerzeichen einrücken",
+       "pytest -q ausführen",
+       "Erst eine Testdatei"
+      ]
+     },
+     "bad_left": true,
      "beats": [
       "konkreter",
+      "zuverlässiger",
       "prüfen"
-     ]
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s10",
+     "v": "quote",
+     "say": "Schreib also: Rücke mit zwei Leerzeichen ein, nicht: Formatiere den Code ordentlich. Das erste prüfst du sofort.",
+     "tag": "DAUMENREGEL",
+     "text": "2 Leerzeichen einrücken. Nicht: Code ordentlich formatieren.",
+     "beats": [
+      "zwei Leerzeichen",
+      "Formatiere den Code",
+      "sofort"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
     }
    ]
   },
@@ -143,38 +230,72 @@
    "title": "Was eine Zeile verdient",
    "scenes": [
     {
+     "id": "s11",
      "v": "quote",
-     "say": "Was verdient also eine Zeile? Dafür gibt es einen Test. Könnte die KI das beim Lesen des Codes selbst finden? Würde sie wirklich nachsehen? Lauten beide Antworten ja, lass die Zeile weg.",
+     "say": "Was verdient also eine Zeile? Stell zwei Fragen. Erstens: Findet die KI das beim Lesen des Codes?",
      "tag": "DER ZWEI-FRAGEN-TEST",
-     "text": "Findet sie es im Code? Würde sie nachsehen?",
+     "text": "Steht es im Code? Würde sie nachsehen?",
      "beats": [
-      "Code",
+      "verdient",
+      "zwei Fragen",
+      "Lesen des Codes"
+     ],
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "id": "s12",
+     "v": "flow",
+     "say": "Zweitens: Würde sie wirklich nachsehen? Lautet beide Antworten ja, lass die Zeile weg.",
+     "title": "ZWEI FRAGEN",
+     "nodes": [
+      "Im Code findbar?",
+      "Würde sie nachsehen?",
+      "Beides ja: streichen"
+     ],
+     "caption": "Zwei Fragen pro Zeile",
+     "beats": [
       "nachsehen",
+      "beide Antworten",
       "weg"
      ],
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
+     "id": "s13",
      "v": "points",
-     "say": "Die Doku nennt vier Anlässe, eine Zeile zu ergänzen. Die KI macht denselben Fehler zum zweiten Mal. Ein Code-Review fängt etwas ab, das sie hätte wissen müssen. Du tippst die Korrektur von gestern noch einmal. Oder ein neues Teammitglied braucht denselben Kontext.",
-     "title": "WANN EINE ZEILE DAZUKOMMT",
+     "say": "Die Doku nennt vier Anlässe für eine neue Zeile: wiederholter Fehler, Review-Fund, wiederholte Korrektur, neues Teammitglied.",
+     "title": "WANN EINE ZEILE?",
      "items": [
       "Derselbe Fehler, zum 2. Mal",
-      "Review fängt etwas ab",
-      "Dieselbe Korrektur nochmal",
+      "Review findet eine Lücke",
+      "Dieselbe Korrektur erneut",
       "Neues Teammitglied braucht es"
      ],
      "beats": [
-      "zweiten Mal",
-      "Code-Review",
-      "Korrektur",
-      "Teammitglied"
+      "vier Anlässe",
+      "wiederholter Fehler",
+      "Review-Fund",
+      "neues Teammitglied"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
+     "id": "s14",
+     "v": "stat",
+     "say": "Der einfachste Auslöser: derselbe Fehler zum zweiten Mal. Dann hat eine Zeile ihren Platz verdient.",
+     "value": "2.",
+     "label": "Mal derselbe Fehler: Zeile ergänzen",
+     "beats": [
+      "einfachste Auslöser",
+      "zweiten Mal",
+      "Platz verdient"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s15",
      "v": "terminal",
-     "say": "Hier ein erfundenes Beispiel für eine Rezept-App. Zuerst die Befehle: alle Tests, eine Testdatei, der Linter. Deine Befehle kann die KI nicht raten, und mit ihnen prüft sie sich selbst.",
+     "say": "Hier eine erfundene Datei für eine Rezept-App. Zuerst die Befehle: alle Tests, eine Testdatei und der Linter.",
      "title": "BEISPIELDATEI: BEFEHLE",
      "nodes": [
       "Alle Tests",
@@ -183,14 +304,17 @@
      ],
      "caption": "Erfundenes Beispiel, kein echtes Repo",
      "beats": [
-      "Befehle",
-      "Testdatei",
-      "prüft"
+      "erfundene",
+      "eine Testdatei",
+      "Linter"
      ],
      "term": {
-      "title": "Beispiel",
-      "cwd": "~/rezept-box",
+      "title": "example",
+      "cwd": "~/recipe-box",
       "lines": [
+       {
+        "cmd": "cat CLAUDE.md"
+       },
        {
         "out": "# Befehle"
        },
@@ -208,21 +332,71 @@
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
+     "id": "s16",
+     "v": "quote",
+     "say": "Deine genauen Befehle kann die KI nicht raten. Mit ihnen kann sie ihre Arbeit selbst prüfen.",
+     "tag": "WARUM BEFEHLE",
+     "text": "Mit deinen Befehlen prüft sie ihre Arbeit selbst.",
+     "beats": [
+      "nicht raten",
+      "Befehle",
+      "Arbeit selbst prüfen"
+     ],
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "id": "s17",
      "v": "flow",
+     "say": "Dann die Fallen: ein Ordner, den ein Cronjob noch aufruft, Geld in ganzen Cent und Tests mit Beispieldatenbank.",
      "title": "BEISPIELDATEI: FALLEN",
      "nodes": [
       "Ordner wirkt ungenutzt",
       "Ganze Cent",
       "Beispieldatenbank"
      ],
-     "say": "Als Nächstes: wo der Code in die Irre führt und welche Entscheidungen nirgends stehen. Ein Ordner wirkt ungenutzt, aber ein Cronjob ruft ihn auf. Geld in ganzen Cent. Tests brauchen die Beispieldatenbank.",
-     "src": "https://code.claude.com/docs/en/best-practices",
+     "caption": "Wo der Code täuscht",
      "beats": [
-      "Ordner",
-      "Cent",
+      "Fallen",
+      "ganzen Cent",
       "Beispieldatenbank"
      ],
-     "caption": "Jede Zeile verhindert einen Fehler"
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "id": "s18",
+     "v": "terminal",
+     "say": "In der Datei ist jede Falle eine kurze Zeile. Jede Zeile verhindert einen Fehler, den der Code allein provoziert.",
+     "title": "FALLEN, JE EINE ZEILE",
+     "nodes": [
+      "Ordner",
+      "Cent",
+      "Datenbank"
+     ],
+     "caption": "Erfundenes Beispiel",
+     "beats": [
+      "kurze Zeile",
+      "verhindert einen Fehler",
+      "Code allein"
+     ],
+     "term": {
+      "title": "example",
+      "cwd": "~/recipe-box",
+      "lines": [
+       {
+        "out": "# Fallen"
+       },
+       {
+        "out": "- scripts/old/ wirkt ungenutzt: ein Cronjob ruft es auf"
+       },
+       {
+        "out": "- Geld liegt in ganzen Cent"
+       },
+       {
+        "out": "- Tests brauchen die Beispieldatenbank"
+       }
+      ]
+     },
+     "src": "https://code.claude.com/docs/en/best-practices"
     }
    ]
   },
@@ -230,53 +404,69 @@
    "title": "Was woanders hingehört",
    "scenes": [
     {
+     "id": "s19",
      "v": "compare",
-     "say": "Was bleibt draußen? Laut Doku wandern mehrstufige Abläufe und Regeln für nur einen Teil des Codes in einen Skill oder eine pfadbezogene Regel.",
-     "title": "DATEI ODER ANDERSWO",
+     "say": "Was bleibt draußen? Die Doku verlagert mehrstufige Abläufe und Regeln für einen Bereich in Skills oder Regeln mit Pfad.",
+     "title": "DATEI ODER WOANDERS",
      "left": {
-      "title": "In die Datei",
+      "title": "In der Datei lassen",
       "items": [
        "Build- und Testbefehle",
-       "Stolperfallen im Code",
+       "Fallen im Code",
        "Entscheidungen außerhalb des Repos"
       ]
      },
      "right": {
-      "title": "Anderswohin",
+      "title": "Woanders ablegen",
       "items": [
-       "Mehrstufiger Ablauf: Skill",
-       "Nur ein Ordner: Pfadregel",
+       "Ablauf: ein Skill",
+       "Ein Ordner: Pfadregel",
        "Nie-Regel: ein Hook"
       ]
      },
-     "beats": [
-      "Abläufe",
-      "Skill",
-      "Regel"
-     ],
      "bad_left": false,
+     "beats": [
+      "draußen",
+      "mehrstufige Abläufe",
+      "Regeln mit Pfad"
+     ],
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
+     "id": "s20",
      "v": "flow",
-     "say": "Eine pfadbezogene Regel ist eine kleine Markdown-Datei im Regelordner, mit einem Pfadfilter. Sie lädt nur, wenn die KI an passenden Dateien arbeitet, und kostet sonst keinen Kontext.",
-     "title": "PFADBEZOGENE REGEL",
+     "say": "Eine Pfadregel ist eine kleine Markdown-Datei im Regelordner, mit einem Pfadfilter.",
+     "title": "PFADREGEL",
      "nodes": [
       "Kleine Regeldatei",
-      "Ein Pfadfilter",
-      "Lädt nur bei Treffer"
+      "Pfadfilter",
+      "Lädt bei Treffer"
      ],
      "caption": "Bei Bedarf geladen",
      "beats": [
-      "Markdown",
-      "Pfadfilter",
-      "passenden"
+      "Pfadregel",
+      "Regelordner",
+      "Pfadfilter"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
+     "id": "s21",
+     "v": "stat",
+     "say": "Sie lädt nur, wenn die KI an passenden Dateien arbeitet. Sonst kostet sie keinen Kontext.",
+     "value": "0",
+     "label": "Kontextkosten ohne passende Datei",
+     "beats": [
+      "passenden Dateien",
+      "Sonst",
+      "keinen Kontext"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s22",
      "v": "terminal",
-     "say": "Hier eine, erfunden. Die Zeile mit den Pfaden wählt Python-Dateien unter src api. Darunter steht eine Regel: Neue Endpunkte brauchen einen Test. Sie taucht nur auf, wenn die KI diese Dateien anfasst.",
+     "say": "Hier ein erfundenes Beispiel. Die Zeile paths wählt Python-Dateien unter src slash api.",
      "title": "EINE PFADREGEL",
      "nodes": [
       "Pfade",
@@ -285,13 +475,13 @@
      ],
      "caption": "Ein erfundenes Beispiel",
      "beats": [
-      "Pfaden",
-      "Endpunkte",
-      "anfasst"
+      "erfundenes",
+      "paths",
+      "Python-Dateien"
      ],
      "term": {
-      "title": "Beispiel",
-      "cwd": "~/rezept-box/.claude/rules",
+      "title": "example",
+      "cwd": "~/recipe-box/.claude/rules",
       "lines": [
        {
         "out": "---"
@@ -311,6 +501,23 @@
       ]
      },
      "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s23",
+     "v": "points",
+     "say": "Darunter steht eine Regel: Neue Endpunkte brauchen einen Test. Sie erscheint nur, wenn die KI diese Dateien anfasst.",
+     "title": "SO VERHÄLT SIE SICH",
+     "items": [
+      "Pfade: Python in src/api",
+      "Regel: Endpunkte brauchen Test",
+      "Erscheint nur bei Treffer"
+     ],
+     "beats": [
+      "eine Regel",
+      "Endpunkte brauchen einen Test",
+      "diese Dateien anfasst"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
     }
    ]
   },
@@ -318,46 +525,92 @@
    "title": "Harte Regeln brauchen ein Schloss",
    "scenes": [
     {
+     "id": "s24",
      "v": "quote",
-     "say": "Jetzt die Falle. Du schreibst: Lies nie die env-Datei. Fett, in Großbuchstaben, mit dem Wort wichtig. Die KI hält sich fast jedes Mal daran. Fast.",
+     "say": "Jetzt die Falle. Du schreibst: Lies nie die env-Datei. Fett, Großbuchstaben, sogar das Wort wichtig.",
      "tag": "DIE FALLE",
-     "text": "Lies nie die env-Datei. Fast immer befolgt.",
+     "text": "Lies NIE die env-Datei. WICHTIG.",
      "beats": [
-      "Großbuchstaben",
-      "Fast"
+      "Falle",
+      "Lies nie",
+      "wichtig"
      ],
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
+     "id": "s25",
      "v": "stat",
-     "say": "Die Seite zu Best Practices liefert einen Test. Ein Hook ist für eine Regel ohne Ausnahme. Bevorzuge benannte Exporte hat Ausnahmen und bleibt in der Datei. Ändere nie den generierten Client hat keine und bekommt einen Hook.",
-     "value": "0",
-     "label": "Ausnahmen: das ist der Test für einen Hook",
+     "say": "Die KI befolgt es fast immer. Fast. Für eine Regel, die nie brechen darf, reicht fast nicht.",
+     "value": "FAST",
+     "label": "wie oft eine geschriebene Regel gilt",
      "beats": [
-      "ohne Ausnahme",
-      "Datei",
-      "Hook"
+      "fast immer",
+      "nie brechen",
+      "reicht fast nicht"
      ],
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
+     "id": "s26",
+     "v": "quote",
+     "say": "Die Best-Practices-Seite liefert einen Test. Ein Hook gehört zu einer Regel ohne jede Ausnahme.",
+     "tag": "DER TEST",
+     "text": "Keine Ausnahme? Dann ein Hook.",
+     "beats": [
+      "Best-Practices",
+      "Hook",
+      "ohne jede Ausnahme"
+     ],
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "id": "s27",
+     "v": "compare",
+     "say": "Benannte Exporte bevorzugen hat viele Ausnahmen, bleibt also in der Datei. Den generierten Client nie bearbeiten hat keine.",
+     "title": "ZWEI REGELN SORTIEREN",
+     "left": {
+      "title": "Mit Ausnahmen",
+      "items": [
+       "Benannte Exporte bevorzugen",
+       "Bleibt in der Datei",
+       "KI entscheidet selbst"
+      ]
+     },
+     "right": {
+      "title": "Ohne Ausnahme",
+      "items": [
+       "Generierten Client nie ändern",
+       "Verdient einen Hook",
+       "Immer blockiert"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Exporte bevorzugen",
+      "bleibt also in der Datei",
+      "generierten Client"
+     ],
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "id": "s28",
      "v": "terminal",
-     "say": "So funktioniert ein Hook, gekürzt aus dem offiziellen Leitfaden. Vor jeder Änderung prüft ein kleines Skript den Dateipfad. Passt er auf ein geschütztes Muster, gibt es einen Grund aus und endet mit Code 2. Die Änderung ist blockiert, und die KI sieht, warum.",
+     "say": "Hier ein Hook, gekürzt aus der offiziellen Anleitung. Vor jeder Änderung prüft ein kleines Skript den Pfad.",
      "title": "EIN HOOK, DER BLOCKT",
      "nodes": [
       "Vor der Änderung",
       "Pfad prüfen",
       "Exit 2: blockiert"
      ],
-     "caption": "Blockt wirklich, jedes Mal",
+     "caption": "Blockt echt, jedes Mal",
      "beats": [
-      "Skript",
-      "Code 2",
-      "warum"
+      "Hook",
+      "jeder Änderung",
+      "prüft ein kleines Skript den Pfad"
      ],
      "term": {
       "title": "protect-files.sh (gekürzt aus der Doku)",
-      "cwd": "~/rezept-box/.claude/hooks",
+      "cwd": "~/recipe-box/.claude/hooks",
       "lines": [
        {
         "out": "for pattern in \"${PROTECTED[@]}\"; do"
@@ -366,7 +619,7 @@
         "out": "  if [[ \"$FILE_PATH\" == *\"$pattern\"* ]]; then"
        },
        {
-        "out": "    echo \"Blocked: $FILE_PATH matches '$pattern'\" >&2"
+        "out": "    echo \"Blockiert: $FILE_PATH passt zu '$pattern'\" >&2"
        },
        {
         "out": "    exit 2"
@@ -376,23 +629,43 @@
      "src": "https://code.claude.com/docs/en/hooks-guide"
     },
     {
+     "id": "s29",
+     "v": "flow",
+     "say": "Passt der Pfad zu einem geschützten Muster, endet das Skript mit Code zwei. Die Änderung stoppt, die KI sieht den Grund.",
+     "title": "WAS PASSIERT",
+     "nodes": [
+      "Pfad passt",
+      "Exit-Code 2",
+      "Änderung blockiert",
+      "KI sieht Grund"
+     ],
+     "caption": "Die KI passt sich an",
+     "beats": [
+      "geschützten Muster",
+      "Code zwei",
+      "sieht den Grund"
+     ],
+     "src": "https://code.claude.com/docs/en/hooks-guide"
+    },
+    {
+     "id": "s30",
      "v": "terminal",
-     "say": "Für die env-Regel schlägt die Doku eine Deny-Regel in der Settings-Datei vor. Deny-Regeln gelten in jedem Berechtigungsmodus, das Ergebnis hängt also nicht mehr davon ab, woran sich die KI erinnert.",
+     "say": "Für die env-Regel empfiehlt die Doku stattdessen eine Deny-Regel in der Einstellungsdatei.",
      "title": "EINE DENY-REGEL",
      "nodes": [
-      "Settings-Datei",
+      "Einstellungsdatei",
       "deny: Read(./.env)",
-      "Jedes Mal blockiert"
+      "Immer blockiert"
      ],
-     "caption": "Nicht vom KI-Gedächtnis abhängig",
+     "caption": "Nicht vom Gedächtnis der KI abhängig",
      "beats": [
+      "env-Regel",
       "Deny-Regel",
-      "Berechtigungsmodus",
-      "hängt"
+      "Einstellungsdatei"
      ],
      "term": {
       "title": "settings.json (gekürzt aus der Doku)",
-      "cwd": "~/rezept-box/.claude",
+      "cwd": "~/recipe-box/.claude",
       "lines": [
        {
         "out": "{"
@@ -414,19 +687,33 @@
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
+     "id": "s31",
+     "v": "quote",
+     "say": "Deny-Regeln gelten in jedem Berechtigungsmodus. Das Ergebnis hängt nicht mehr davon ab, was die KI behält.",
+     "tag": "WARUM DENY",
+     "text": "Gilt in jedem Berechtigungsmodus.",
+     "beats": [
+      "Deny-Regeln",
+      "jedem Berechtigungsmodus",
+      "behält"
+     ],
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "id": "s32",
      "v": "flow",
-     "say": "Sortiere jede Regel mit einer Frage. Hat sie je Ausnahmen? Wenn nie, sperre sie mit einem Hook oder einer Deny-Regel. Wenn manchmal, bleibt sie eine Zeile in der Datei, und die KI darf abwägen.",
-     "title": "REGEL EINSORTIEREN",
+     "say": "Sortiere jede Regel mit einer Frage: Gibt es Ausnahmen? Keine heißt Schloss. Manche heißt Zeile.",
+     "title": "REGEL SORTIEREN",
      "nodes": [
-      "Eine neue Regel",
-      "Gibt es Ausnahmen?",
-      "Nein: Hook oder Deny",
-      "Ja: Zeile in der Datei"
+      "Neue Regel",
+      "Ausnahmen?",
+      "Keine: Schloss",
+      "Manche: Zeile"
      ],
      "caption": "Eine Frage, zwei Fächer",
      "beats": [
-      "Ausnahmen",
-      "Hook",
+      "einer Frage",
+      "Schloss",
       "Zeile"
      ],
      "src": "https://code.claude.com/docs/en/best-practices"
@@ -437,53 +724,88 @@
    "title": "Kurz und gesund",
    "scenes": [
     {
+     "id": "s33",
      "v": "stat",
-     "say": "Jetzt zur Größe. Die Gedächtnis-Doku nennt als Ziel unter 200 Zeilen pro Datei. Längere Dateien verbrauchen mehr Kontext und senken die Befolgung. Jede Zeile kostet Aufmerksamkeit.",
+     "say": "Nun die Größe. Die Memory-Doku nennt unter zweihundert Zeilen pro Datei als Ziel.",
      "value": "200",
      "label": "Zeilen pro Datei: das Ziel der Doku",
      "beats": [
-      "200 Zeilen",
-      "Kontext",
+      "Größe",
+      "zweihundert Zeilen",
+      "pro Datei"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s34",
+     "v": "points",
+     "say": "Längere Dateien brauchen mehr Kontext und senken die Befolgung. Jede Zeile kostet bei jeder Aufgabe Aufmerksamkeit.",
+     "title": "WARUM KURZ GEWINNT",
+     "items": [
+      "Mehr Zeilen, mehr Kontext",
+      "Mehr Zeilen, weniger Befolgung",
+      "Jede Zeile kostet Aufmerksamkeit"
+     ],
+     "beats": [
+      "mehr Kontext",
+      "Befolgung",
       "Aufmerksamkeit"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
+     "id": "s35",
+     "v": "flow",
+     "say": "Du startest nicht bei null. Führe init für einen ersten Entwurf aus und lösche dann vor allem Zeilen.",
+     "title": "MIT ENTWURF STARTEN",
+     "nodes": [
+      "init ausführen",
+      "Ersten Entwurf bekommen",
+      "Meist löschen"
+     ],
+     "caption": "Kürzen schlägt Schreiben",
+     "beats": [
+      "nicht bei null",
+      "init",
+      "lösche"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s36",
      "v": "points",
-     "say": "Du startest nicht bei null. Lass mit init einen Entwurf erstellen und streiche dann vor allem. Der Befehl doctor schlägt Kürzungen vor, wenn die KI etwas aus dem Code ableiten kann, und context all bestätigt, dass die Datei geladen wurde.",
-     "title": "GESUND HALTEN",
+     "say": "Zwei Prüfungen helfen. Der Befehl doctor schlägt Kürzungen vor, und context all bestätigt, dass die Datei geladen wurde.",
+     "title": "ZWEI PRÜFUNGEN",
      "items": [
-      "init: erster Entwurf",
-      "Dann vor allem streichen",
       "doctor: schlägt Kürzungen vor",
       "context all: geladen?"
      ],
      "beats": [
-      "init",
-      "streiche",
+      "Zwei Prüfungen",
       "doctor",
       "context all"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
+     "id": "s37",
      "v": "terminal",
-     "say": "Widersprüche sind der stille Killer. Widersprechen sich zwei Zeilen, warnt die Doku, kann die KI beliebig eine wählen. Sagt eine Zeile Tabs und eine zwei Leerzeichen, wählt sie womöglich eine davon. Prüfe das ab und zu.",
-     "title": "ZWEI ZEILEN WIDERSPRECHEN SICH",
+     "say": "Widersprüche sind der stille Killer. Widersprechen sich zwei Zeilen, wählt die KI womöglich willkürlich eine.",
+     "title": "ZWEI WIDERSPRÜCHE",
      "nodes": [
       "Zeile A: Tabs",
       "Zeile B: 2 Leerzeichen",
-      "Beliebig gewählt"
+      "Eine von beiden"
      ],
      "caption": "Ein erfundenes Beispiel",
      "beats": [
       "Widersprüche",
-      "beliebig",
-      "Prüfe"
+      "Widersprechen",
+      "willkürlich"
      ],
      "term": {
-      "title": "Beispiel",
-      "cwd": "~/rezept-box",
+      "title": "example",
+      "cwd": "~/recipe-box",
       "lines": [
        {
         "out": "- Mit Tabs einrücken"
@@ -492,21 +814,68 @@
         "out": "- Mit 2 Leerzeichen einrücken"
        },
        {
-        "out": "=> die KI wählt womöglich beliebig"
+        "out": "=> die KI wählt womöglich eine"
        }
       ]
      },
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
-     "v": "quote",
-     "say": "Warum überhaupt aufschreiben? Wird ein langer Chat kompaktiert, liest die KI die Datei im Projektstamm erneut von der Platte. Eine Anweisung, die du nur im Gespräch gegeben hast, kann dann weg sein.",
-     "tag": "WARUM AUFSCHREIBEN",
-     "text": "Eine Regel nur im Chat kann verschwinden.",
+     "id": "s38",
+     "v": "points",
+     "say": "Stell dir vor, eine Datei sagt Tabs, eine andere zwei Leerzeichen. Prüfe deine Dateien ab und zu.",
+     "title": "WIDERSPRUCH FINDEN",
+     "items": [
+      "Datei A: mit Tabs einrücken",
+      "Datei B: 2 Leerzeichen",
+      "Ab und zu prüfen"
+     ],
      "beats": [
-      "kompaktiert",
-      "Platte",
-      "Gespräch"
+      "Tabs",
+      "zwei Leerzeichen",
+      "Prüfe"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s39",
+     "v": "quote",
+     "say": "Warum Regeln aufschreiben? Nach dem Verdichten eines langen Chats wird die Stammdatei neu von der Platte gelesen.",
+     "tag": "WARUM AUFSCHREIBEN",
+     "text": "Nach dem Verdichten wird die Datei neu gelesen.",
+     "beats": [
+      "Regeln aufschreiben",
+      "Verdichten",
+      "von der Platte"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s40",
+     "v": "compare",
+     "say": "Eine Regel nur im Chat kann verschwinden. Eine Regel in der Datei im Projektstamm kehrt nach dem Verdichten zurück.",
+     "title": "CHAT ODER DATEI",
+     "left": {
+      "title": "Nur im Chat gesagt",
+      "items": [
+       "Kann verschwinden",
+       "Nach dem Verdichten",
+       "Leicht vergessen"
+      ]
+     },
+     "right": {
+      "title": "In der Datei geschrieben",
+      "items": [
+       "Neu von der Platte gelesen",
+       "Übersteht das Verdichten",
+       "Mit dem Team geteilt"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "nur im Chat",
+      "verschwinden",
+      "im Projektstamm"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     }
@@ -516,76 +885,85 @@
    "title": "Tiefer eintauchen",
    "scenes": [
     {
+     "id": "s41",
      "v": "title",
-     "say": "Jetzt tiefer: vier Punkte für Teams. Teilen über Werkzeuge, was privat bleibt, die Grenzen von Schlössern und dieses Rats.",
+     "say": "Tiefer eintauchen. Vier Punkte für Teams: Teilen über Werkzeuge, Privatsphäre, Grenzen von Sperren und ehrliche Grenzen.",
      "lines": [
-      "TIEFER GRABEN:",
-      "TEILEN UND SPERREN"
+      "TIEFER EINTAUCHEN:",
+      "TEAMS UND SPERREN"
      ],
-     "tag": "EXPERTEN-EBENE",
+     "tag": "4 PUNKTE FÜR TEAMS",
+     "beats": [
+      "Tiefer eintauchen",
+      "Teilen",
+      "Grenzen von Sperren"
+     ],
      "src": "https://code.claude.com/docs/en/memory",
      "layer": "expert"
     },
     {
+     "id": "s42",
      "v": "stat",
-     "say": "Viele Werkzeuge lesen Anweisungsdateien, daher gibt es ein gemeinsames Format. AGENTS.md ist offen: reines Markdown, keine Pflichtfelder. Laut seiner Seite nutzen es über 60.000 Open-Source-Projekte.",
+     "say": "AGENTS.md ist ein offenes Format in einfachem Markdown. Laut Website nutzen es über sechzigtausend Open-Source-Projekte.",
      "value": "60.000+",
-     "label": "Open-Source-Projekte nutzen AGENTS.md, laut Seite",
+     "label": "Open-Source-Projekte nutzen AGENTS.md, laut Website",
      "beats": [
-      "gemeinsames Format",
-      "Pflichtfelder",
-      "60.000"
+      "offenes",
+      "einfachem Markdown",
+      "sechzigtausend"
      ],
      "src": "https://agents.md",
      "layer": "expert"
     },
     {
+     "id": "s43",
      "v": "compare",
-     "say": "Du nutzt ein anderes Werkzeug? Laut Doku liest Claude Code die Datei AGENTS.md, wenn es keine CLAUDE.md gibt. Sind beide da, liest es nur CLAUDE.md. Für eine gemeinsame Quelle importierst du AGENTS.md per Zeile in CLAUDE.md.",
-     "title": "EINE DATEI FÜR ALLE WERKZEUGE",
+     "say": "Laut Doku liest Claude Code AGENTS.md, wenn es keine CLAUDE.md gibt. Bei beiden liest es nur CLAUDE.md.",
+     "title": "EINE DATEI ODER ZWEI",
      "left": {
       "title": "Nur AGENTS.md",
       "items": [
-       "Claude Code liest AGENTS.md",
-       "Andere Werkzeuge auch",
-       "Sonst nichts zu tun"
+       "Claude Code liest sie",
+       "Andere Tools lesen sie",
+       "Nichts weiter zu tun"
       ]
      },
      "right": {
       "title": "Beide Dateien",
       "items": [
        "Nur CLAUDE.md wird gelesen",
-       "Zeile ergänzen: @AGENTS.md",
+       "Ergänze: @AGENTS.md",
        "Dann laden beide"
       ]
      },
-     "beats": [
-      "keine",
-      "beide",
-      "importierst"
-     ],
      "bad_left": false,
+     "beats": [
+      "AGENTS.md",
+      "keine CLAUDE.md",
+      "Bei beiden"
+     ],
      "src": "https://code.claude.com/docs/en/memory",
      "layer": "expert"
     },
     {
+     "id": "s44",
      "v": "terminal",
-     "say": "Hier der Import, mit erfundenen Details. Die erste Zeile zieht AGENTS.md hinein. Darunter steht, was nur dieses Werkzeug braucht. Der Import ordnet eine Datei, senkt aber nicht die Kontextkosten, weil importierte Dateien mitgeladen werden.",
-     "title": "DIE IMPORT-ZEILE",
+     "say": "Um eine Quelle zu teilen, setze oben in CLAUDE.md eine Importzeile für AGENTS.md.",
+     "title": "DIE IMPORTZEILE",
      "nodes": [
       "Import",
-      "Werkzeugspezifische Zeilen",
+      "Werkzeugeigene Zeilen",
       "Gleiche Kontextkosten"
      ],
      "caption": "Ein erfundenes Beispiel",
      "beats": [
-      "Import",
-      "Kontextkosten",
-      "mitgeladen"
+      "eine Quelle",
+      "Importzeile",
+      "oben"
      ],
      "term": {
       "title": "CLAUDE.md (Beispiel)",
-      "cwd": "~/rezept-box",
+      "cwd": "~/recipe-box",
       "lines": [
        {
         "out": "@AGENTS.md"
@@ -605,68 +983,86 @@
      "layer": "expert"
     },
     {
-     "v": "points",
-     "say": "Was gehört nie hinein? Zugangsdaten. Das ist unser eigener Rat: Die Datei ist Klartext und liegt im geteilten Repository. API-Schlüssel gehören in deine Umgebung. Persönliche Gewohnheiten kommen in eine lokale Datei, die git ignoriert.",
-     "title": "GEHÖRT NIE HINEIN",
-     "items": [
-      "Passwörter und API-Schlüssel",
-      "Private Kundendaten",
-      "Persönliches: lokale Datei",
-      "Harte Regeln: Hook oder Deny"
-     ],
+     "id": "s45",
+     "v": "quote",
+     "say": "Ein Haken: Imports ordnen eine Datei, senken aber nicht ihre Kosten, weil importierte Dateien mitgeladen werden.",
+     "tag": "EIN HAKEN",
+     "text": "Imports ordnen. Sie senken den Kontext nicht.",
      "beats": [
-      "Zugangsdaten",
-      "API-Schlüssel",
-      "lokale"
+      "Imports ordnen",
+      "Kosten",
+      "mitgeladen"
      ],
      "src": "https://code.claude.com/docs/en/memory",
      "layer": "expert"
     },
     {
+     "id": "s46",
      "v": "points",
-     "say": "Kenne die Grenzen des Schlosses. Regeln greifen bei Werkzeugaufrufen, nicht bei Absichten. Die Leseregel deckt auch manche Shell-Befehle wie cat env ab, aber kein Skript, das die Datei öffnet. Für eine echte Grenze ergänzt du die Sandbox.",
-     "title": "GRENZEN DES SCHLOSSES",
+     "say": "Was gehört nie hinein? Zugangsdaten. Die Datei ist Klartext und liegt im Repo, also keine Schlüssel hinein.",
+     "title": "GEHÖRT NIE HINEIN",
      "items": [
-      "Leseregel deckt Shell-Lesen ab",
-      "Nicht ein Skript, das sie öffnet",
-      "Sandbox: Grenze im Betriebssystem",
-      "Sicherheit: beides nutzen"
+      "Passwörter und API-Schlüssel",
+      "Private Kundendaten",
+      "Persönliche Vorlieben: lokale Datei",
+      "Harte Regeln: Hook oder Deny"
      ],
      "beats": [
-      "Absichten",
-      "Skript",
-      "Sandbox"
+      "Zugangsdaten",
+      "Klartext",
+      "keine Schlüssel"
+     ],
+     "src": "https://code.claude.com/docs/en/memory",
+     "layer": "expert"
+    },
+    {
+     "id": "s47",
+     "v": "flow",
+     "say": "Kenne die Grenzen. Regeln greifen bei Werkzeugaufrufen, nicht bei Absichten. Shell-Lesen ist gedeckt, ein Skript kann durchschlüpfen.",
+     "title": "GRENZEN KENNEN",
+     "nodes": [
+      "Greift bei Aufrufen",
+      "Shell-Lesen: gedeckt",
+      "Skript-Lesen: rutscht durch",
+      "Sandbox ergänzen"
+     ],
+     "caption": "Für Sicherheit: beides",
+     "beats": [
+      "Werkzeugaufrufen",
+      "Shell-Lesen",
+      "Skript"
      ],
      "src": "https://code.claude.com/docs/en/best-practices",
      "layer": "expert"
     },
     {
+     "id": "s48",
      "v": "stat",
-     "say": "Halte die Zahl der Schlösser klein. Jeder Hook und jede Deny-Regel löst mal zu Unrecht aus. Laut Doku sind bei vierzig davon die meisten wohl bloße Vorlieben.",
+     "say": "Halte die Zahl der Sperren klein. Laut Doku sind bei vierzig die meisten wohl nur Vorlieben.",
      "value": "40",
-     "label": "Hooks und Deny-Regeln: meist Vorlieben",
+     "label": "Hooks und Deny-Regeln: meist nur Vorlieben",
      "beats": [
-      "klein",
-      "vierzig"
+      "Sperren klein",
+      "vierzig",
+      "Vorlieben"
      ],
      "src": "https://code.claude.com/docs/en/best-practices",
      "layer": "expert"
     },
     {
+     "id": "s49",
      "v": "points",
-     "say": "Ehrliche Grenzen. Auch eine gut geschriebene Datei garantiert nichts. Manche Werkzeuge brauchen eine Einstellung, um AGENTS.md zu lesen. Doku ändert sich, achte auf das Prüfdatum. Und unser Beispiel ist erfunden.",
+     "say": "Ehrliche Grenzen: keine Garantie, auch bei guter Schreibweise, manche Tools brauchen eine Einstellung, und Docs ändern sich.",
      "title": "WO DAS ENDET",
      "items": [
       "Keine Garantie, auch gut geschrieben",
-      "Manche Werkzeuge brauchen eine Einstellung",
-      "Doku ändert sich: Datum prüfen",
-      "Unser Beispiel ist erfunden"
+      "Manche Tools brauchen Einstellung",
+      "Doku ändert sich: Datum prüfen"
      ],
      "beats": [
-      "garantiert",
+      "keine Garantie",
       "Einstellung",
-      "Prüfdatum",
-      "erfunden"
+      "Docs ändern sich"
      ],
      "src": "https://code.claude.com/docs/en/memory",
      "layer": "expert"
@@ -674,53 +1070,68 @@
    ]
   },
   {
-   "title": "Fazit",
+   "title": "Ab jetzt merkt sich deine KI das Wichtige",
    "scenes": [
     {
-     "v": "points",
-     "say": "Schreib nur, was die KI nicht selbst findet. Ergänze nach dem zweiten Fehler eine Zeile. Sperre Regeln ohne Ausnahme. Bleib unter 200 Zeilen. Und speichere nie Zugangsdaten.",
+     "id": "s50",
+     "v": "quote",
+     "say": "Nächste Folge: So arbeiten KI-Agenten. Abonniere, damit du sie nicht verpasst.",
+     "tag": "NÄCHSTE FOLGE",
+     "text": "Weiter: So arbeiten KI-Agenten",
+     "beats": [
+      "Nächste Folge",
+      "KI-Agenten",
+      "Abonniere"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s51",
+     "v": "flow",
+     "say": "Zum Schluss: nur schreiben, was sie nicht findet, harte Regeln sperren, unter zweihundert Zeilen bleiben, Zugangsdaten draußen halten.",
      "title": "FAZIT",
-     "items": [
+     "nodes": [
       "Nur, was sie nicht findet",
-      "Zeile nach Fehler Nr. 2",
-      "Harte Regeln: sperren",
+      "Harte Regeln sperren",
       "Unter 200 Zeilen",
       "Keine Zugangsdaten"
      ],
+     "caption": "Kurz, konkret, gesperrt",
      "beats": [
-      "nicht selbst findet",
-      "zweiten Fehler",
-      "200 Zeilen"
+      "Zum Schluss",
+      "harte Regeln sperren",
+      "zweihundert Zeilen",
+      "Zugangsdaten draußen"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
-     "v": "flow",
-     "say": "Probier es in zehn Minuten. Öffne deine Gedächtnisdatei oder lege eine an. Streiche jede Zeile, die der Code schon beantwortet. Wähle eine harte Regel und mach daraus eine Deny-Regel oder einen Hook. Prüfe dann, ob die Datei geladen wird.",
+     "id": "s52",
+     "v": "points",
+     "say": "Probier es in zehn Minuten: Öffne deine Datei, lösche, was der Code beantwortet, und sperre eine harte Regel.",
      "title": "PROBIER ES JETZT",
-     "nodes": [
-      "Datei öffnen oder anlegen",
-      "Streichen, was Code beantwortet",
-      "Eine harte Regel sperren",
-      "Prüfen, ob sie lädt"
+     "items": [
+      "Gedächtnisdatei öffnen",
+      "Löschen, was Code beantwortet",
+      "Eine harte Regel sperren"
      ],
-     "caption": "Zehn Minuten reichen",
      "beats": [
-      "Öffne",
-      "Streiche",
-      "Prüfe"
+      "zehn Minuten",
+      "lösche",
+      "sperre eine harte Regel"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
+     "id": "s53",
      "v": "quote",
-     "say": "Warum vergisst deine KI also dieselben Regeln? Weil jede neue Sitzung bei null beginnt. Jetzt kannst du ihr ein kurzes Gedächtnis geben, ohne Zugangsdaten, und ein Schloss für die Regeln, die nicht nachgeben dürfen.",
-     "tag": "ZURÜCK ZUM ANFANG",
-     "text": "Kurzes Gedächtnis. Schlösser für harte Regeln.",
+     "say": "Ab der nächsten Sitzung startet deine KI mit einer kurzen Gedächtnisdatei statt bei null, mit Schlössern, wo Regeln nicht biegen dürfen.",
+     "tag": "FAZIT",
+     "text": "Kurze Datei, nicht null. Schlösser für harte Regeln.",
      "beats": [
-      "vergisst",
-      "null",
-      "Schloss"
+      "nächsten Sitzung",
+      "kurzen Gedächtnisdatei",
+      "Schlössern"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     }
@@ -735,32 +1146,32 @@
   "checklist",
   "comparison_table"
  ],
- "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als erfunden oder angenommen markierte Beispiele und Zahlen dienen nur zur Veranschaulichung.",
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Fakten anhand der verlinkten Quellen geprüft; als erfunden oder angenommen markierte Beispiele dienen nur zur Veranschaulichung.",
  "sources": [
   {
    "url": "https://code.claude.com/docs/en/memory",
    "verified": "2026-12-06",
-   "claim": "Gedächtnis-Doku: Die Anweisungsdatei ist Kontext, keine erzwungene Konfiguration; wann eine Zeile dazukommt (zweiter Fehler, Fund im Review, wiederholte Korrektur, neues Teammitglied); unter 200 Zeilen pro Datei; widersprüchliche Zeilen können beliebig gewählt werden; mehrstufige Abläufe gehören in Skills oder pfadbezogene Regeln; AGENTS.md; @-Importe; die Datei im Projektstamm übersteht die Kompaktierung; lokale Datei außerhalb von git"
+   "claim": "Memory docs: the instruction file is context, not enforced configuration; when to add a line (second mistake, review catch, repeated correction, new teammate); under 200 lines per file; contradicting lines may be picked arbitrarily; multi-step procedures go to skills or path-scoped rules; AGENTS.md; @ imports; project-root file survives compaction; local file kept out of git"
   },
   {
    "url": "https://code.claude.com/docs/en/best-practices",
    "verified": "2026-12-06",
-   "claim": "Best Practices: nur schreiben, was die KI nicht selbst findet; der Zwei-Fragen-Test; eine kurze Beispieldatei; Regeln ohne Ausnahme gehören in einen Hook oder eine Deny-Regel; Deny-Regeln gelten in jedem Berechtigungsmodus; Regeln greifen bei Werkzeugaufrufen, nicht bei Absichten; die erzwungenen Regeln klein halten, bei vierzig sind die meisten Vorlieben"
+   "claim": "Best practices: write only what the AI cannot find itself; the two-question test; a short example file; zero-exception rules belong in a hook or deny rule; deny rules hold in every permission mode; rules match tool calls, not intent; keep the enforced set small, at forty most are preferences"
   },
   {
    "url": "https://code.claude.com/docs/en/hooks-guide",
    "verified": "2026-12-06",
-   "claim": "Hooks-Leitfaden: Ein PreToolUse-Hook kann Änderungen an geschützten Dateien mit Exit-Code 2 blockieren; die KI erhält den Grund und passt sich an"
+   "claim": "Hooks guide: a PreToolUse hook can block edits to protected files by exiting with code 2; the AI receives the reason and adjusts"
   },
   {
    "url": "https://agents.md",
    "verified": "2026-12-06",
-   "claim": "Seite zu AGENTS.md: offenes Format, reines Markdown, keine Pflichtfelder, beschrieben als README für Agenten, über 60.000 Open-Source-Projekte nutzen es, die nächstgelegene Datei gewinnt, viele Werkzeuge unterstützt"
+   "claim": "AGENTS.md site: an open format, plain Markdown, no required fields, described as a README for agents, over 60,000 open-source projects use it, closest file wins, many tools supported"
   },
   {
    "url": "https://github.com/agentsmd/agents.md",
    "verified": "2026-12-06",
-   "claim": "AGENTS.md-Repository auf GitHub: ein einfaches, offenes Format zur Anleitung von Coding-Agenten, MIT-Lizenz"
+   "claim": "AGENTS.md repository on GitHub: a simple, open format for guiding coding agents, MIT license"
   }
  ],
  "native_review": false

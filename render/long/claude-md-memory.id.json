@@ -17,28 +17,41 @@
  },
  "chapters": [
   {
-   "title": "Pengantar",
+   "title": "Setiap sesi mulai dari nol",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Kenapa AI-mu lupa aturan yang sama tiap pagi? Setiap sesi baru mulai dari nol, tapi sebuah file memori singkat bisa mengatasinya. Di akhir video, kamu tahu cara menulisnya, dan apa yang tidak boleh masuk.",
+     "say": "Kenapa AI-mu mulai dari nol setiap sesi? Satu file memori singkat bisa mengatasinya, asal kamu menulisnya dengan benar.",
      "lines": [
-      "KENAPA AI LUPA",
-      "ATURAN YANG SAMA?"
+      "SETIAP SESI",
+      "MULAI DARI 0?"
      ],
-     "tag": "MEMORI PROYEK",
-     "src": "https://code.claude.com/docs/en/memory"
+     "tag": "MEMORI PROYEK · DI BAWAH 200 BARIS",
+     "beats": [
+      "nol",
+      "file memori",
+      "menulisnya dengan benar"
+     ],
+     "src": "https://code.claude.com/docs/en/memory",
+     "hook": {
+      "from": 0,
+      "from_label": "ATURAN DIINGAT SAAT MULAI",
+      "to": 200,
+      "to_label": "BARIS DALAM FILE, MAKSIMAL"
+     }
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "Masalahnya begini. Tanpa file memori, kamu mengulang koreksi yang sama tiap hari. Dengan file itu, AI membaca catatanmu dulu, dan seluruh tim berbagi lewat repo.",
-     "title": "TIAP PAGI",
+     "say": "Tanpa file memori, kamu mengulang koreksi yang sama setiap hari. Dengan file itu, AI membaca catatanmu lebih dulu.",
+     "title": "SETIAP PAGI",
      "left": {
       "title": "Tanpa file memori",
       "items": [
-       "Ulang koreksi",
-       "Jelaskan ulang setelan",
+       "Ulangi koreksi",
+       "Jelaskan ulang setup",
        "Berharap ia ingat"
       ]
      },
@@ -46,33 +59,48 @@
       "title": "Dengan file memori",
       "items": [
        "Dibaca tiap mulai",
-       "Dibagi satu tim",
+       "Dipakai bersama tim",
        "Diedit seperti file biasa"
       ]
      },
      "bad_left": true,
      "beats": [
-      "koreksi",
-      "catatanmu",
-      "repo"
+      "koreksi yang sama",
+      "setiap hari",
+      "catatanmu"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
+     "id": "s03",
+     "v": "stat",
+     "say": "Dokumentasi memberi satu target ukuran: di bawah dua ratus baris, karena file lebih panjang menurunkan kepatuhan.",
+     "value": "< 200",
+     "label": "baris per file: target di dokumentasi",
+     "beats": [
+      "target ukuran",
+      "dua ratus baris",
+      "kepatuhan"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s04",
      "v": "points",
-     "say": "Rencananya empat langkah. Tulis hanya yang pantas dapat satu baris. Kunci aturan wajib dengan alat. Jaga file tetap pendek. Lalu bagikan ke berbagai alat. Contohku adalah file kecil karangan.",
+     "say": "Hari ini ada empat langkah. Setiap baris harus layak. Kunci aturan wajib. Buat singkat. Bagikan lintas alat.",
      "title": "4 LANGKAH",
      "items": [
-      "Tiap baris harus pantas",
+      "Tiap baris harus layak",
       "Aturan wajib: kunci",
-      "Jaga file tetap pendek",
-      "Bagikan ke banyak alat"
+      "Jaga file tetap singkat",
+      "Bagikan lintas alat"
      ],
      "beats": [
-      "pantas",
+      "empat langkah",
+      "layak",
       "Kunci",
-      "pendek",
-      "bagikan"
+      "singkat",
+      "Bagikan"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     }
@@ -82,60 +110,119 @@
    "title": "Konteks, bukan kunci",
    "scenes": [
     {
+     "id": "s05",
      "v": "quote",
-     "say": "Pertama, apa itu sebenarnya. Dokumentasi resmi bilang AI memperlakukan file ini sebagai konteks, bukan konfigurasi yang dipaksakan. Ia datang sebagai pesan setelah system prompt, jadi tak ada jaminan patuh sepenuhnya.",
+     "say": "Pertama, file itu sebenarnya apa. Dokumentasi resmi menyebutnya konteks, bukan konfigurasi yang dipaksakan.",
      "tag": "PERTAMA: APA ITU",
-     "text": "Konteks yang dibaca AI. Bukan setelan yang wajib dipatuhi.",
+     "text": "Konteks, bukan konfigurasi yang dipaksakan.",
      "beats": [
+      "file itu sebenarnya apa",
       "konteks",
-      "pesan",
-      "jaminan"
+      "konfigurasi"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
+     "id": "s06",
+     "v": "flow",
+     "say": "File itu tiba sebagai pesan setelah system prompt. Jadi AI membaca catatanmu, lalu memutuskan.",
+     "title": "CARA IA TIBA",
+     "nodes": [
+      "System prompt",
+      "File memorimu",
+      "AI memutuskan"
+     ],
+     "caption": "Dibaca, tidak dipaksakan",
+     "beats": [
+      "pesan",
+      "system prompt",
+      "memutuskan"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s07",
+     "v": "stat",
+     "say": "Dokumentasinya jujur soal ini: tidak ada jaminan kepatuhan ketat, bahkan untuk file yang jelas.",
+     "value": "TANPA JAMINAN",
+     "label": "kepatuhan ketat, menurut dokumentasi",
+     "beats": [
+      "jujur",
+      "tidak ada jaminan",
+      "file yang jelas"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s08",
      "v": "compare",
-     "say": "Anggap file itu sebagai catatan di kulkas, dan hook sebagai kunci di pintu. Catatan memengaruhi keputusan AI. Kunci berlaku setiap saat, apa pun keputusan AI.",
+     "say": "Anggap file itu catatan di kulkas, dan hook sebagai kunci di pintu.",
      "title": "CATATAN DAN KUNCI",
      "left": {
       "title": "File memori",
       "items": [
-       "AI yang membacanya",
+       "AI membacanya",
        "Bisa salah paham",
-       "Memengaruhi perilaku"
+       "Membentuk perilaku"
       ]
      },
      "right": {
-      "title": "Hook atau aturan tolak",
+      "title": "Hook atau aturan deny",
       "items": [
-       "Alat yang menjalankan",
-       "Selalu, tanpa kecuali",
-       "Memblokir tindakan"
+       "Alat yang menjalankannya",
+       "Tanpa pengecualian",
+       "Memblokir aksi"
       ]
      },
      "bad_left": false,
      "beats": [
-      "Catatan",
-      "Kunci",
-      "setiap saat"
+      "catatan di kulkas",
+      "hook",
+      "kunci di pintu"
      ],
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
-     "v": "points",
-     "title": "KABUR VS BISA DIPERIKSA",
-     "items": [
-      "Rapikan kode dengan benar",
-      "Uji perubahanmu",
-      "Jaga file tetap teratur",
-      "Pakai indentasi 2 spasi"
-     ],
-     "say": "Makin spesifik dan ringkas, makin konsisten AI mengikutinya. Spesifik artinya bisa diperiksa. Tulis pakai indentasi dua spasi, bukan rapikan kode dengan benar.",
-     "src": "https://code.claude.com/docs/en/memory",
+     "id": "s09",
+     "v": "compare",
+     "say": "Makin spesifik sebuah baris, makin konsisten ia diikuti. Spesifik berarti bisa kamu periksa.",
+     "title": "SAMAR ATAU TERCEK",
+     "left": {
+      "title": "Samar",
+      "items": [
+       "Format kode dengan rapi",
+       "Uji perubahanmu",
+       "Rapikan file"
+      ]
+     },
+     "right": {
+      "title": "Bisa dicek",
+      "items": [
+       "Indentasi 2 spasi",
+       "Jalankan pytest -q",
+       "Satu file uji dulu"
+      ]
+     },
+     "bad_left": true,
      "beats": [
       "spesifik",
-      "diperiksa"
-     ]
+      "konsisten",
+      "bisa kamu periksa"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s10",
+     "v": "quote",
+     "say": "Jadi tulis gunakan indentasi dua spasi, bukan format kode dengan rapi. Yang pertama bisa dicek sekilas.",
+     "tag": "PATOKAN",
+     "text": "Indentasi 2 spasi. Bukan: format kode dengan rapi.",
+     "beats": [
+      "dua spasi",
+      "format kode dengan rapi",
+      "sekilas"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
     }
    ]
   },
@@ -143,54 +230,91 @@
    "title": "Yang pantas dapat satu baris",
    "scenes": [
     {
+     "id": "s11",
      "v": "quote",
-     "say": "Jadi apa yang pantas dapat satu baris? Ada ujiannya. Bisakah AI menemukannya dengan membaca kode? Akankah ia benar-benar mencarinya? Kalau dua-duanya ya, tak usah ditulis.",
-     "tag": "UJI DUA PERTANYAAN",
-     "text": "Bisa ketemu di kode? Akankah ia cari?",
+     "say": "Lalu apa yang pantas dapat satu baris? Ajukan dua pertanyaan. Pertama, bisakah AI menemukannya dengan membaca kode?",
+     "tag": "TES DUA PERTANYAAN",
+     "text": "Ada di kode? Apakah ia akan mencarinya?",
      "beats": [
-      "membaca kode",
-      "mencarinya",
-      "tak usah"
+      "pantas dapat satu baris",
+      "dua pertanyaan",
+      "membaca kode"
      ],
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
+     "id": "s12",
+     "v": "flow",
+     "say": "Kedua, apakah ia benar-benar akan mencarinya? Jika dua jawabannya ya, buang barisnya.",
+     "title": "DUA PERTANYAAN",
+     "nodes": [
+      "Ada di kode?",
+      "Akan mencari?",
+      "Dua ya: buang"
+     ],
+     "caption": "Dua pertanyaan per baris",
+     "beats": [
+      "mencarinya",
+      "dua jawabannya",
+      "buang barisnya"
+     ],
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "id": "s13",
      "v": "points",
-     "say": "Dokumentasi menyebut empat saat untuk menambah baris. AI mengulang kesalahan yang sama untuk kedua kalinya. Tinjauan kode menangkap sesuatu yang seharusnya ia tahu. Kamu mengetik lagi koreksi kemarin. Atau anggota tim baru butuh konteks yang sama.",
-     "title": "KAPAN MENAMBAH BARIS",
+     "say": "Dokumentasi menyebut empat saat menambah baris: kesalahan berulang, temuan review, koreksi berulang, anggota tim baru.",
+     "title": "KAPAN TAMBAH BARIS",
      "items": [
-      "Salah sama, kali kedua",
-      "Review menangkap kelalaian",
+      "Kesalahan sama, kedua kali",
+      "Review menemukan celah",
       "Koreksi sama lagi",
-      "Anggota baru butuh itu"
+      "Anggota baru butuh ini"
      ],
      "beats": [
-      "kedua kalinya",
-      "Tinjauan kode",
-      "koreksi",
-      "tim baru"
+      "empat saat",
+      "kesalahan berulang",
+      "temuan review",
+      "anggota tim baru"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
+     "id": "s14",
+     "v": "stat",
+     "say": "Pemicu paling sederhana: kesalahan yang sama untuk kedua kalinya. Saat itulah sebuah baris layak ditulis.",
+     "value": "KE-2",
+     "label": "kali kesalahan sama terjadi: tambah baris",
+     "beats": [
+      "paling sederhana",
+      "kedua kalinya",
+      "layak"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s15",
      "v": "terminal",
-     "say": "Ini contoh karangan untuk aplikasi resep. Pertama, perintahnya: semua tes, satu file tes, dan linter. AI tak bisa menebak perintah persismu, dan dengan itu ia bisa memeriksa kerjanya sendiri.",
-     "title": "CONTOH FILE: PERINTAH",
+     "say": "Ini file rekaan untuk aplikasi resep. Pertama, perintahnya: semua tes, satu file tes, dan linter.",
+     "title": "FILE CONTOH: PERINTAH",
      "nodes": [
       "Semua tes",
       "Satu file",
       "Linter"
      ],
-     "caption": "Contoh karangan, bukan repo asli",
+     "caption": "Contoh rekaan, bukan repo asli",
      "beats": [
-      "perintahnya",
+      "rekaan",
       "satu file tes",
-      "memeriksa"
+      "linter"
      ],
      "term": {
-      "title": "contoh",
+      "title": "example",
       "cwd": "~/recipe-box",
       "lines": [
+       {
+        "cmd": "cat CLAUDE.md"
+       },
        {
         "out": "# Perintah"
        },
@@ -208,21 +332,71 @@
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
+     "id": "s16",
+     "v": "quote",
+     "say": "AI tidak bisa menebak perintah persismu. Dengan perintah itu, ia bisa memeriksa kerjanya sendiri.",
+     "tag": "KENAPA PERINTAH",
+     "text": "Dengan perintahmu, ia bisa cek kerjanya sendiri.",
+     "beats": [
+      "tidak bisa menebak",
+      "perintah",
+      "kerjanya sendiri"
+     ],
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "id": "s17",
      "v": "flow",
-     "title": "CONTOH FILE: JEBAKAN",
+     "say": "Berikutnya jebakan: folder yang masih dipanggil cron job, uang dalam sen utuh, dan tes yang butuh database contoh.",
+     "title": "FILE CONTOH: JEBAKAN",
      "nodes": [
       "Folder tampak tak terpakai",
-      "Sen bulat",
+      "Sen utuh",
       "Database contoh"
      ],
-     "say": "Berikutnya, tempat kode menyesatkan, dan keputusan yang tak pernah tertulis. Folder yang tampak tak terpakai, padahal dipanggil cron job. Uang dalam bilangan bulat sen. Tes butuh database contoh.",
-     "src": "https://code.claude.com/docs/en/best-practices",
+     "caption": "Saat kode menyesatkan",
      "beats": [
-      "Folder",
-      "sen",
-      "database"
+      "jebakan",
+      "sen utuh",
+      "database contoh"
      ],
-     "caption": "Tiap baris mencegah satu kesalahan"
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "id": "s18",
+     "v": "terminal",
+     "say": "Dalam file, tiap jebakan cukup satu baris pendek. Tiap baris mencegah kesalahan yang diundang kode itu sendiri.",
+     "title": "JEBAKAN, SATU BARIS",
+     "nodes": [
+      "Folder",
+      "Sen",
+      "Database"
+     ],
+     "caption": "Contoh rekaan",
+     "beats": [
+      "satu baris pendek",
+      "mencegah kesalahan",
+      "kode itu sendiri"
+     ],
+     "term": {
+      "title": "example",
+      "cwd": "~/recipe-box",
+      "lines": [
+       {
+        "out": "# Jebakan"
+       },
+       {
+        "out": "- scripts/old/ tampak tak terpakai: cron job memanggilnya"
+       },
+       {
+        "out": "- Uang disimpan dalam sen utuh"
+       },
+       {
+        "out": "- Tes butuh database contoh"
+       }
+      ]
+     },
+     "src": "https://code.claude.com/docs/en/best-practices"
     }
    ]
   },
@@ -230,67 +404,83 @@
    "title": "Yang masuk tempat lain",
    "scenes": [
     {
+     "id": "s19",
      "v": "compare",
-     "say": "Apa yang tidak masuk file? Kata dokumentasi, prosedur banyak langkah, dan aturan untuk satu bagian kode, dipindah ke skill atau aturan berlingkup path. Skill yang panjang tak membebani perbaikan bug yang tak berkaitan.",
-     "title": "FILE ATAU TEMPAT LAIN",
+     "say": "Apa yang dikeluarkan? Dokumentasi memindahkan prosedur banyak langkah dan aturan satu area ke skill atau aturan berpath.",
+     "title": "DI FILE ATAU DI LAIN",
      "left": {
-      "title": "Simpan di file",
+      "title": "Tetap di file",
       "items": [
        "Perintah build dan tes",
        "Jebakan di kode",
-       "Keputusan yang tak ada di repo"
+       "Keputusan di luar repo"
       ]
      },
      "right": {
       "title": "Taruh di tempat lain",
       "items": [
-       "Prosedur panjang: skill",
-       "Satu folder saja: aturan lingkup",
+       "Prosedur: skill",
+       "Satu folder: aturan path",
        "Aturan larangan: hook"
       ]
      },
      "bad_left": false,
      "beats": [
-      "prosedur",
-      "skill",
-      "aturan"
+      "dikeluarkan",
+      "prosedur banyak langkah",
+      "aturan berpath"
      ],
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
+     "id": "s20",
      "v": "flow",
-     "say": "Sebuah aturan berlingkup path adalah file markdown kecil di folder rules, dengan filter paths. Ia dimuat hanya saat AI mengerjakan file yang cocok, jadi di waktu lain tidak memakan konteks.",
-     "title": "ATURAN BERLINGKUP PATH",
+     "say": "Aturan berpath adalah file markdown kecil di folder rules, dengan filter paths.",
+     "title": "ATURAN BERPATH",
      "nodes": [
       "File aturan kecil",
       "Filter paths",
-      "Dimuat bila cocok"
+      "Dimuat saat cocok"
      ],
-     "caption": "Dimuat sesuai kebutuhan",
+     "caption": "Dimuat bila perlu",
      "beats": [
-      "markdown",
-      "paths",
-      "cocok"
+      "Aturan berpath",
+      "folder rules",
+      "filter paths"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
+     "id": "s21",
+     "v": "stat",
+     "say": "Aturan itu dimuat hanya saat AI mengerjakan file yang cocok. Selebihnya, ia tidak memakan konteks.",
+     "value": "0",
+     "label": "biaya konteks bila tak ada file cocok",
+     "beats": [
+      "file yang cocok",
+      "Selebihnya",
+      "tidak memakan konteks"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s22",
      "v": "terminal",
-     "say": "Ini satu contoh karangan. Baris paths memilih file Python di bawah src api. Di bawahnya, satu aturan: endpoint baru butuh tes. Ia muncul hanya saat AI menyentuh file itu.",
-     "title": "SATU ATURAN BERLINGKUP",
+     "say": "Ini satu contoh rekaan. Baris paths memilih file Python di bawah src slash api.",
+     "title": "ATURAN BERPATH",
      "nodes": [
       "Paths",
       "Satu aturan",
-      "Sesuai kebutuhan"
+      "Bila perlu"
      ],
-     "caption": "Contoh karangan",
+     "caption": "Contoh rekaan",
      "beats": [
+      "rekaan",
       "paths",
-      "endpoint",
-      "menyentuh"
+      "file Python"
      ],
      "term": {
-      "title": "contoh",
+      "title": "example",
       "cwd": "~/recipe-box/.claude/rules",
       "lines": [
        {
@@ -311,6 +501,23 @@
       ]
      },
      "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s23",
+     "v": "points",
+     "say": "Di bawahnya ada satu aturan: endpoint baru butuh tes. Aturan itu muncul hanya saat AI menyentuh file tersebut.",
+     "title": "CARA KERJANYA",
+     "items": [
+      "Paths: Python di src/api",
+      "Aturan: endpoint butuh tes",
+      "Muncul hanya saat cocok"
+     ],
+     "beats": [
+      "satu aturan",
+      "endpoint baru butuh tes",
+      "menyentuh file tersebut"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
     }
    ]
   },
@@ -318,45 +525,91 @@
    "title": "Aturan wajib butuh kunci",
    "scenes": [
     {
+     "id": "s24",
      "v": "quote",
-     "say": "Sekarang jebakannya. Kamu menulis: jangan baca file env. Tebal, huruf kapital, bahkan kata penting. AI menurutinya hampir setiap saat. Hampir.",
+     "say": "Sekarang jebakannya. Kamu menulis: jangan pernah baca file env. Huruf tebal, kapital, bahkan kata penting.",
      "tag": "JEBAKANNYA",
-     "text": "Jangan baca file env, ia patuh hampir selalu",
+     "text": "JANGAN PERNAH baca file env. PENTING.",
      "beats": [
-      "kapital",
-      "Hampir"
+      "jebakannya",
+      "jangan pernah baca",
+      "penting"
      ],
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
+     "id": "s25",
      "v": "stat",
-     "say": "Halaman praktik terbaik memberi ujian. Hook untuk aturan tanpa pengecualian sama sekali. Utamakan named export punya banyak pengecualian, jadi tetap di file. Jangan edit klien hasil generate tak punya, jadi layak dapat hook.",
-     "value": "0",
-     "label": "pengecualian: itulah ujian untuk hook",
+     "say": "AI mengikutinya hampir setiap kali. Hampir. Untuk aturan yang tak boleh dilanggar, hampir tidak cukup.",
+     "value": "HAMPIR",
+     "label": "seberapa sering aturan tertulis diikuti",
      "beats": [
-      "tanpa pengecualian",
-      "tetap di file",
-      "hook"
+      "hampir setiap kali",
+      "tak boleh dilanggar",
+      "tidak cukup"
      ],
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
+     "id": "s26",
+     "v": "quote",
+     "say": "Halaman best practices memberi satu tes. Hook untuk aturan tanpa satu pun pengecualian.",
+     "tag": "TESNYA",
+     "text": "Nol pengecualian? Butuh hook.",
+     "beats": [
+      "best practices",
+      "Hook",
+      "tanpa satu pun pengecualian"
+     ],
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "id": "s27",
+     "v": "compare",
+     "say": "Utamakan named export punya banyak pengecualian, jadi tetap di file. Jangan edit client hasil generate tidak punya.",
+     "title": "PILAH DUA ATURAN",
+     "left": {
+      "title": "Ada pengecualian",
+      "items": [
+       "Utamakan named export",
+       "Tetap di file",
+       "AI memakai penilaian"
+      ]
+     },
+     "right": {
+      "title": "Nol pengecualian",
+      "items": [
+       "Jangan edit client generate",
+       "Layak dapat hook",
+       "Selalu diblokir"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "named export",
+      "tetap di file",
+      "client hasil generate"
+     ],
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "id": "s28",
      "v": "terminal",
-     "say": "Begini cara hook bekerja, diringkas dari panduan resmi. Sebelum setiap edit, skrip kecil memeriksa path file. Kalau cocok dengan pola terlindungi, ia mencetak alasan dan keluar dengan kode 2. Edit diblokir, dan AI melihat alasannya.",
+     "say": "Ini sebuah hook, dipersingkat dari panduan resmi. Sebelum setiap edit, skrip kecil memeriksa path-nya.",
      "title": "HOOK YANG MEMBLOKIR",
      "nodes": [
       "Sebelum edit",
       "Periksa path",
       "Exit 2: diblokir"
      ],
-     "caption": "Memblokir sungguhan, setiap saat",
+     "caption": "Memblokir sungguhan, selalu",
      "beats": [
-      "skrip",
-      "kode 2",
-      "alasannya"
+      "hook",
+      "setiap edit",
+      "memeriksa path"
      ],
      "term": {
-      "title": "protect-files.sh (diringkas dari dokumen)",
+      "title": "protect-files.sh (dipersingkat dari dokumentasi)",
       "cwd": "~/recipe-box/.claude/hooks",
       "lines": [
        {
@@ -376,22 +629,42 @@
      "src": "https://code.claude.com/docs/en/hooks-guide"
     },
     {
+     "id": "s29",
+     "v": "flow",
+     "say": "Jika path cocok dengan pola terlindungi, skrip keluar dengan kode dua. Edit berhenti, dan AI melihat alasannya.",
+     "title": "YANG TERJADI",
+     "nodes": [
+      "Path cocok",
+      "Exit code 2",
+      "Edit diblokir",
+      "AI lihat alasan"
+     ],
+     "caption": "AI menyesuaikan diri",
+     "beats": [
+      "pola terlindungi",
+      "kode dua",
+      "melihat alasannya"
+     ],
+     "src": "https://code.claude.com/docs/en/hooks-guide"
+    },
+    {
+     "id": "s30",
      "v": "terminal",
-     "say": "Untuk aturan env, dokumentasi menyarankan aturan tolak di file settings. Aturan tolak berlaku di setiap mode izin, jadi hasilnya tak lagi bergantung pada apa yang diingat AI.",
-     "title": "ATURAN TOLAK",
+     "say": "Untuk aturan env, dokumentasi menyarankan aturan deny di file settings sebagai gantinya.",
+     "title": "DENY DI SETTINGS",
      "nodes": [
       "File settings",
       "deny: Read(./.env)",
-      "Diblokir setiap saat"
+      "Selalu diblokir"
      ],
-     "caption": "Bukan tergantung ingatan AI",
+     "caption": "Tak bergantung ingatan AI",
      "beats": [
-      "tolak",
-      "setiap mode izin",
-      "bergantung"
+      "aturan env",
+      "aturan deny",
+      "file settings"
      ],
      "term": {
-      "title": "settings.json (diringkas dari dokumen)",
+      "title": "settings.json (dipersingkat dari dokumentasi)",
       "cwd": "~/recipe-box/.claude",
       "lines": [
        {
@@ -414,19 +687,33 @@
      "src": "https://code.claude.com/docs/en/best-practices"
     },
     {
-     "v": "flow",
-     "say": "Jadi pilah setiap aturan dengan satu pertanyaan. Pernahkah ia ada pengecualian? Kalau tak pernah, kunci dengan hook atau aturan tolak. Kalau kadang, simpan sebagai satu baris di file, dan biarkan AI memakai penilaiannya.",
-     "title": "PILAH SATU ATURAN",
-     "nodes": [
-      "Muncul aturan baru",
-      "Ada pengecualian?",
-      "Tidak: hook atau tolak",
-      "Ya: satu baris di file"
-     ],
-     "caption": "Satu pertanyaan, dua kotak",
+     "id": "s31",
+     "v": "quote",
+     "say": "Aturan deny berlaku di setiap mode izin. Hasilnya tak lagi bergantung pada apa yang diingat AI.",
+     "tag": "KENAPA DENY",
+     "text": "Berlaku di setiap mode izin.",
      "beats": [
-      "pengecualian",
-      "hook",
+      "Aturan deny",
+      "setiap mode izin",
+      "diingat AI"
+     ],
+     "src": "https://code.claude.com/docs/en/best-practices"
+    },
+    {
+     "id": "s32",
+     "v": "flow",
+     "say": "Jadi pilah tiap aturan dengan satu pertanyaan: ada pengecualian? Tidak ada berarti kunci. Ada berarti baris.",
+     "title": "PILAH ATURAN",
+     "nodes": [
+      "Aturan baru",
+      "Ada pengecualian?",
+      "Tidak: kunci",
+      "Ada: baris"
+     ],
+     "caption": "Satu pertanyaan, dua wadah",
+     "beats": [
+      "satu pertanyaan",
+      "kunci",
       "baris"
      ],
      "src": "https://code.claude.com/docs/en/best-practices"
@@ -437,76 +724,158 @@
    "title": "Singkat dan sehat",
    "scenes": [
     {
+     "id": "s33",
      "v": "stat",
-     "say": "Sekarang ukuran. Dokumentasi memori menargetkan kurang dari 200 baris per file. File lebih panjang memakai lebih banyak konteks dan menurunkan kepatuhan. Tiap baris menyita sedikit perhatian AI di setiap tugas.",
+     "say": "Sekarang ukuran. Dokumentasi memori menargetkan di bawah dua ratus baris per file.",
      "value": "200",
-     "label": "baris per file: target dalam dokumentasi",
+     "label": "baris per file: target di dokumentasi",
      "beats": [
-      "200 baris",
-      "konteks",
+      "ukuran",
+      "dua ratus baris",
+      "per file"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s34",
+     "v": "points",
+     "say": "File lebih panjang memakai lebih banyak konteks dan menurunkan kepatuhan. Tiap baris menyita perhatian di setiap tugas.",
+     "title": "KENAPA SINGKAT MENANG",
+     "items": [
+      "Makin banyak baris, makin banyak konteks",
+      "Makin banyak baris, makin tak patuh",
+      "Tiap baris memakan perhatian"
+     ],
+     "beats": [
+      "lebih banyak konteks",
+      "kepatuhan",
       "perhatian"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
+     "id": "s35",
+     "v": "flow",
+     "say": "Kamu tidak mulai dari kosong. Jalankan init untuk draf awal, lalu sebagian besar hapus baris.",
+     "title": "MULAI DARI DRAF",
+     "nodes": [
+      "Jalankan init",
+      "Dapat draf awal",
+      "Kebanyakan hapus"
+     ],
+     "caption": "Memangkas lebih baik dari menulis",
+     "beats": [
+      "dari kosong",
+      "init",
+      "hapus"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s36",
      "v": "points",
-     "say": "Kamu tak mulai dari kosong. Jalankan init untuk draf pertama, lalu sebagian besar hapus barisnya. Perintah doctor menyarankan pemangkasan untuk hal yang bisa disimpulkan AI dari kode, dan context all memastikan file termuat.",
-     "title": "JAGA TETAP SEHAT",
+     "say": "Dua pengecekan membantu. Perintah doctor menyarankan pemangkasan, dan context all memastikan file termuat.",
+     "title": "DUA PENGECEKAN",
      "items": [
-      "init: draf pertama",
-      "Lalu banyak hapus",
-      "doctor: saran pangkas",
+      "doctor: sarankan pangkas",
       "context all: termuat?"
      ],
      "beats": [
-      "init",
-      "hapus",
+      "Dua pengecekan",
       "doctor",
       "context all"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
+     "id": "s37",
      "v": "terminal",
-     "say": "Kontradiksi adalah pembunuh senyap. Kalau dua baris bertentangan, dokumentasi memperingatkan AI bisa memilih salah satu secara acak. Bayangkan satu file bilang tab dan yang lain dua spasi. Tinjau sesekali.",
+     "say": "Kontradiksi adalah pembunuh senyap. Jika dua baris bertentangan, AI bisa memilih salah satunya secara acak.",
      "title": "DUA BARIS BERTENTANGAN",
      "nodes": [
       "Baris A: tab",
       "Baris B: 2 spasi",
       "Pilih salah satu"
      ],
-     "caption": "Contoh karangan",
+     "caption": "Contoh rekaan",
      "beats": [
       "Kontradiksi",
-      "acak",
-      "Tinjau"
+      "bertentangan",
+      "secara acak"
      ],
      "term": {
-      "title": "contoh",
+      "title": "example",
       "cwd": "~/recipe-box",
       "lines": [
        {
-        "out": "- Indentasi pakai tab"
+        "out": "- Indentasi dengan tab"
        },
        {
-        "out": "- Indentasi pakai 2 spasi"
+        "out": "- Indentasi dengan 2 spasi"
        },
        {
-        "out": "=> AI bisa memilih salah satunya"
+        "out": "=> AI bisa memilih salah satu"
        }
       ]
      },
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
-     "v": "quote",
-     "say": "Kenapa aturan harus ditulis? Setelah obrolan panjang diringkas, file di root proyek dibaca ulang dari disk. Instruksi yang hanya kamu ucapkan di percakapan mungkin sudah hilang.",
-     "tag": "KENAPA DITULIS",
-     "text": "Aturan yang hanya diucapkan bisa lenyap.",
+     "id": "s38",
+     "v": "points",
+     "say": "Bayangkan satu file bilang tab, file lain bilang dua spasi. Tinjau file-filemu sesekali.",
+     "title": "TEMUKAN BENTROKAN",
+     "items": [
+      "File A: indentasi tab",
+      "File B: 2 spasi",
+      "Tinjau sesekali"
+     ],
      "beats": [
-      "diringkas",
-      "disk",
-      "percakapan"
+      "tab",
+      "dua spasi",
+      "Tinjau"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s39",
+     "v": "quote",
+     "say": "Kenapa aturan harus ditulis? Setelah chat panjang dipadatkan, file di root dibaca ulang dari disk.",
+     "tag": "KENAPA DITULIS",
+     "text": "Setelah dipadatkan, file dibaca ulang.",
+     "beats": [
+      "aturan harus ditulis",
+      "dipadatkan",
+      "dari disk"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s40",
+     "v": "compare",
+     "say": "Aturan yang hanya diucapkan di chat bisa hilang. Aturan di file root proyek kembali setelah pemadatan.",
+     "title": "CHAT ATAU FILE",
+     "left": {
+      "title": "Hanya dikatakan di chat",
+      "items": [
+       "Bisa hilang",
+       "Setelah pemadatan",
+       "Mudah terlupa"
+      ]
+     },
+     "right": {
+      "title": "Ditulis di file",
+      "items": [
+       "Dibaca ulang dari disk",
+       "Bertahan saat pemadatan",
+       "Dipakai bersama tim"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "di chat",
+      "hilang",
+      "file root proyek"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     }
@@ -516,72 +885,81 @@
    "title": "Lebih dalam",
    "scenes": [
     {
+     "id": "s41",
      "v": "title",
-     "say": "Lebih dalam. Empat hal untuk tim: berbagi file lintas alat, apa yang dirahasiakan, batas kunci, dan batas nasihat ini.",
+     "say": "Lebih dalam. Empat poin untuk tim: berbagi lintas alat, privasi, batas kunci, dan batas yang jujur.",
      "lines": [
       "LEBIH DALAM:",
-      "BAGI DAN KUNCI"
+      "TIM DAN KUNCI"
      ],
-     "tag": "LAPISAN AHLI",
+     "tag": "4 POIN UNTUK TIM",
+     "beats": [
+      "Lebih dalam",
+      "berbagi",
+      "batas kunci"
+     ],
      "src": "https://code.claude.com/docs/en/memory",
      "layer": "expert"
     },
     {
+     "id": "s42",
      "v": "stat",
-     "say": "Banyak alat membaca file instruksi, jadi ada format bersama. AGENTS.md adalah format terbuka yang sederhana: Markdown biasa, tanpa kolom wajib. Situsnya menyebut lebih dari 60.000 proyek sumber terbuka memakainya.",
+     "say": "AGENTS.md adalah format terbuka berupa Markdown biasa. Situsnya menyebut lebih dari enam puluh ribu proyek open-source memakainya.",
      "value": "60.000+",
-     "label": "proyek sumber terbuka memakai AGENTS.md, kata situsnya",
+     "label": "proyek open-source memakai AGENTS.md, kata situsnya",
      "beats": [
-      "format bersama",
-      "tanpa kolom wajib",
-      "60.000"
+      "terbuka",
+      "Markdown biasa",
+      "enam puluh ribu"
      ],
      "src": "https://agents.md",
      "layer": "expert"
     },
     {
+     "id": "s43",
      "v": "compare",
-     "say": "Pakai alat lain? Dokumentasi bilang Claude Code membaca AGENTS.md bila tak ada CLAUDE.md. Kalau ada keduanya, ia hanya membaca CLAUDE.md. Untuk berbagi satu sumber, tambahkan baris impor AGENTS.md di CLAUDE.md.",
-     "title": "SATU FILE UNTUK SEMUA ALAT",
+     "say": "Kata dokumentasi, Claude Code membaca AGENTS.md bila tak ada CLAUDE.md. Jika ada keduanya, hanya CLAUDE.md yang dibaca.",
+     "title": "SATU FILE ATAU DUA",
      "left": {
       "title": "Hanya AGENTS.md",
       "items": [
-       "Claude Code membaca AGENTS.md",
-       "Alat lain juga membacanya",
-       "Tak ada yang perlu dilakukan"
+       "Claude Code membacanya",
+       "Alat lain membacanya",
+       "Tak ada lagi yang dilakukan"
       ]
      },
      "right": {
       "title": "Kedua file",
       "items": [
        "Hanya CLAUDE.md dibaca",
-       "Tambah baris: @AGENTS.md",
+       "Tambah: @AGENTS.md",
        "Lalu keduanya dimuat"
       ]
      },
      "bad_left": false,
      "beats": [
+      "AGENTS.md",
       "tak ada CLAUDE.md",
-      "keduanya",
-      "impor"
+      "keduanya"
      ],
      "src": "https://code.claude.com/docs/en/memory",
      "layer": "expert"
     },
     {
+     "id": "s44",
      "v": "terminal",
-     "say": "Ini barisnya, detailnya karangan. Baris pertama menarik AGENTS.md. Di bawahnya, apa pun yang hanya dibutuhkan alat ini. Impor merapikan file tapi tidak memangkas biaya konteks, karena file yang diimpor dimuat bersamanya.",
-     "title": "BARIS IMPOR",
+     "say": "Untuk berbagi satu sumber, taruh baris impor AGENTS.md di bagian atas CLAUDE.md.",
+     "title": "SATU BARIS IMPOR",
      "nodes": [
-      "Tarik file lain",
+      "Impor",
       "Baris khusus alat",
       "Biaya konteks sama"
      ],
-     "caption": "Contoh karangan",
+     "caption": "Contoh rekaan",
      "beats": [
-      "AGENTS.md",
-      "Impor",
-      "biaya"
+      "satu sumber",
+      "baris impor",
+      "atas"
      ],
      "term": {
       "title": "CLAUDE.md (contoh)",
@@ -605,69 +983,86 @@
      "layer": "expert"
     },
     {
-     "v": "points",
-     "say": "Apa yang tak boleh masuk? Rahasia. Ini saran kami: file itu teks biasa yang dibagi lewat repo, jadi apa pun di dalamnya ikut terbagi. Simpan kunci API di environment. Kebiasaan pribadi masuk file lokal yang diabaikan git.",
-     "title": "TAK BOLEH MASUK",
-     "items": [
-      "Sandi dan kunci API",
-      "Data pelanggan pribadi",
-      "Kebiasaan pribadi: file lokal",
-      "Aturan wajib: hook atau tolak"
-     ],
+     "id": "s45",
+     "v": "quote",
+     "say": "Satu catatan: impor merapikan file tetapi tidak memangkas biayanya, karena file yang diimpor ikut dimuat.",
+     "tag": "SATU CATATAN",
+     "text": "Impor merapikan. Tidak memangkas konteks.",
      "beats": [
-      "Rahasia",
-      "kunci API",
-      "lokal"
+      "impor merapikan",
+      "biayanya",
+      "ikut dimuat"
      ],
      "src": "https://code.claude.com/docs/en/memory",
      "layer": "expert"
     },
     {
+     "id": "s46",
      "v": "points",
-     "say": "Kenali tepi kunci. Aturan mencocokkan panggilan alat, bukan niat. Aturan baca juga mencakup beberapa perintah shell seperti cat env, tapi tidak skrip yang membuka file itu. Untuk batas sungguhan, tambahkan sandbox.",
-     "title": "KENALI TEPINYA",
+     "say": "Apa yang tak boleh masuk? Rahasia. File itu teks biasa yang dibagikan lewat repo, jadi jauhkan kunci.",
+     "title": "JANGAN DITULIS",
      "items": [
-      "Aturan baca mencakup shell",
-      "Tidak skrip yang membukanya",
-      "Sandbox menambah batas OS",
-      "Keamanan: pakai keduanya"
+      "Password dan API key",
+      "Data pelanggan pribadi",
+      "Kebiasaan pribadi: file lokal",
+      "Aturan wajib: hook atau deny"
      ],
      "beats": [
-      "niat",
-      "skrip",
-      "sandbox"
+      "Rahasia",
+      "teks biasa",
+      "jauhkan kunci"
+     ],
+     "src": "https://code.claude.com/docs/en/memory",
+     "layer": "expert"
+    },
+    {
+     "id": "s47",
+     "v": "flow",
+     "say": "Kenali batasnya. Aturan mencocokkan panggilan alat, bukan niat. Baca lewat shell tercakup, tetapi skrip bisa lolos.",
+     "title": "KENALI BATASNYA",
+     "nodes": [
+      "Cocokkan panggilan alat",
+      "Baca shell: tercakup",
+      "Baca skrip: lolos",
+      "Tambah sandbox"
+     ],
+     "caption": "Untuk keamanan, pakai keduanya",
+     "beats": [
+      "panggilan alat",
+      "shell",
+      "skrip"
      ],
      "src": "https://code.claude.com/docs/en/best-practices",
      "layer": "expert"
     },
     {
+     "id": "s48",
      "v": "stat",
-     "say": "Satu peringatan. Jaga jumlah kunci tetap sedikit. Setiap hook dan aturan tolak kadang akan aktif saat tak seharusnya. Kata dokumentasi, di angka empat puluh, kebanyakan mungkin cuma preferensi yang bisa ditimbang AI sendiri.",
+     "say": "Jaga jumlah kunci tetap sedikit. Kata dokumentasi, pada empat puluh, kebanyakan mungkin hanya preferensi.",
      "value": "40",
-     "label": "hook dan aturan tolak: kebanyakan mungkin preferensi",
+     "label": "hook dan aturan deny: kebanyakan mungkin preferensi",
      "beats": [
-      "sedikit",
-      "aktif",
-      "empat puluh"
+      "kunci tetap sedikit",
+      "empat puluh",
+      "preferensi"
      ],
      "src": "https://code.claude.com/docs/en/best-practices",
      "layer": "expert"
     },
     {
+     "id": "s49",
      "v": "points",
-     "say": "Batas yang jujur. File yang ditulis baik pun tak ada jaminan. Beberapa alat butuh setelan untuk membaca AGENTS.md. Dokumentasi berubah, jadi cek tanggal verifikasinya. Dan contoh kami karangan.",
+     "say": "Batas yang jujur: tak ada jaminan walau ditulis baik, sebagian alat butuh pengaturan, dan dokumentasi berubah.",
      "title": "DI MANA INI BERHENTI",
      "items": [
-      "Tak ada jaminan",
-      "Beberapa alat butuh setelan",
-      "Dokumen berubah: cek tanggal",
-      "Contoh kami karangan"
+      "Tanpa jaminan, walau ditulis baik",
+      "Sebagian alat butuh pengaturan",
+      "Dokumentasi berubah: cek tanggal"
      ],
      "beats": [
-      "jaminan",
-      "setelan",
-      "tanggal",
-      "karangan"
+      "tak ada jaminan",
+      "pengaturan",
+      "dokumentasi berubah"
      ],
      "src": "https://code.claude.com/docs/en/memory",
      "layer": "expert"
@@ -675,54 +1070,67 @@
    ]
   },
   {
-   "title": "Ringkasan",
+   "title": "Mulai sekarang AI-mu ingat yang penting",
    "scenes": [
     {
-     "v": "points",
-     "say": "Untuk merangkum. Tulis hanya yang tak bisa ditemukan AI sendiri. Tambah baris setelah kesalahan kedua. Kunci aturan tanpa pengecualian. Tetap di bawah 200 baris. Dan jangan simpan rahasia.",
+     "id": "s50",
+     "v": "quote",
+     "say": "Episode berikutnya: cara kerja agen AI. Subscribe agar tidak ketinggalan.",
+     "tag": "EPISODE BERIKUTNYA",
+     "text": "Selanjutnya: cara kerja agen AI",
+     "beats": [
+      "Episode berikutnya",
+      "agen AI",
+      "Subscribe"
+     ],
+     "src": "https://code.claude.com/docs/en/memory"
+    },
+    {
+     "id": "s51",
+     "v": "flow",
+     "say": "Ringkasnya: tulis hanya yang tak bisa ia temukan, kunci aturan wajib, tetap di bawah dua ratus baris, dan jauhkan rahasia.",
      "title": "RINGKASAN",
-     "items": [
-      "Hanya yang tak ditemukannya",
-      "Baris baru setelah salah ke-2",
-      "Aturan wajib: kunci",
+     "nodes": [
+      "Hanya yang tak ditemukan",
+      "Kunci aturan wajib",
       "Di bawah 200 baris",
       "Tanpa rahasia"
      ],
+     "caption": "Singkat, jelas, terkunci",
      "beats": [
-      "tak bisa ditemukan",
-      "kesalahan kedua",
-      "200 baris",
-      "rahasia"
+      "Ringkasnya",
+      "kunci aturan wajib",
+      "dua ratus baris",
+      "jauhkan rahasia"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
-     "v": "flow",
-     "say": "Coba ini dalam sepuluh menit. Buka file memorimu, atau buat baru. Hapus setiap baris yang sudah dijawab kode. Pilih satu aturan wajib dan ubah jadi aturan tolak atau hook. Lalu cek file termuat.",
+     "id": "s52",
+     "v": "points",
+     "say": "Coba dalam sepuluh menit: buka filemu, hapus yang sudah dijawab kode, dan kunci satu aturan wajib.",
      "title": "COBA SEKARANG",
-     "nodes": [
-      "Buka atau buat file",
+     "items": [
+      "Buka file memorimu",
       "Hapus yang dijawab kode",
-      "Satu aturan jadi kunci",
-      "Cek apakah termuat"
+      "Kunci satu aturan wajib"
      ],
-     "caption": "Sepuluh menit cukup",
      "beats": [
-      "Buka",
-      "Hapus",
-      "aturan tolak",
-      "cek"
+      "sepuluh menit",
+      "hapus",
+      "kunci satu aturan wajib"
      ],
      "src": "https://code.claude.com/docs/en/memory"
     },
     {
+     "id": "s53",
      "v": "quote",
-     "say": "Jadi kenapa AI-mu melupakan aturan yang sama? Karena sesi baru mulai dari nol. Sekarang kamu bisa memberinya memori singkat, tanpa rahasia, dan kunci untuk aturan yang tak boleh ditawar.",
-     "tag": "KEMBALI KE AWAL",
-     "text": "Memori singkat. Kunci untuk aturan wajib.",
+     "say": "Sesi berikutnya, AI-mu mulai dari file memori singkat, bukan dari nol, dengan kunci di tempat aturan tak boleh melenceng.",
+     "tag": "INTI",
+     "text": "File singkat, bukan nol. Kunci untuk aturan wajib.",
      "beats": [
-      "melupakan",
-      "nol",
+      "Sesi berikutnya",
+      "file memori singkat",
       "kunci"
      ],
      "src": "https://code.claude.com/docs/en/memory"
@@ -743,27 +1151,27 @@
   {
    "url": "https://code.claude.com/docs/en/memory",
    "verified": "2026-12-06",
-   "claim": "Dokumen memori: file instruksi adalah konteks, bukan konfigurasi yang dipaksakan; kapan menambah baris (kesalahan kedua, temuan review, koreksi berulang, anggota tim baru); di bawah 200 baris per file; baris yang bertentangan bisa dipilih secara acak; prosedur banyak langkah masuk ke skill atau aturan berlingkup path; AGENTS.md; impor dengan @; file di root proyek bertahan setelah ringkasan; file lokal di luar git"
+   "claim": "Memory docs: the instruction file is context, not enforced configuration; when to add a line (second mistake, review catch, repeated correction, new teammate); under 200 lines per file; contradicting lines may be picked arbitrarily; multi-step procedures go to skills or path-scoped rules; AGENTS.md; @ imports; project-root file survives compaction; local file kept out of git"
   },
   {
    "url": "https://code.claude.com/docs/en/best-practices",
    "verified": "2026-12-06",
-   "claim": "Praktik terbaik: tulis hanya yang tak bisa ditemukan AI sendiri; uji dua pertanyaan; contoh file singkat; aturan tanpa pengecualian masuk hook atau aturan tolak; aturan tolak berlaku di setiap mode izin; aturan mencocokkan panggilan alat, bukan niat; jaga set yang dipaksakan tetap kecil, di angka empat puluh kebanyakan cuma preferensi"
+   "claim": "Best practices: write only what the AI cannot find itself; the two-question test; a short example file; zero-exception rules belong in a hook or deny rule; deny rules hold in every permission mode; rules match tool calls, not intent; keep the enforced set small, at forty most are preferences"
   },
   {
    "url": "https://code.claude.com/docs/en/hooks-guide",
    "verified": "2026-12-06",
-   "claim": "Panduan hook: hook PreToolUse bisa memblokir edit file terlindungi dengan keluar berkode 2; AI menerima alasannya lalu menyesuaikan"
+   "claim": "Hooks guide: a PreToolUse hook can block edits to protected files by exiting with code 2; the AI receives the reason and adjusts"
   },
   {
    "url": "https://agents.md",
    "verified": "2026-12-06",
-   "claim": "Situs AGENTS.md: format terbuka, Markdown biasa, tanpa kolom wajib, disebut README untuk agen, lebih dari 60.000 proyek sumber terbuka memakainya, file terdekat yang menang, banyak alat didukung"
+   "claim": "AGENTS.md site: an open format, plain Markdown, no required fields, described as a README for agents, over 60,000 open-source projects use it, closest file wins, many tools supported"
   },
   {
    "url": "https://github.com/agentsmd/agents.md",
    "verified": "2026-12-06",
-   "claim": "Repositori AGENTS.md di GitHub: format sederhana dan terbuka untuk memandu agen pemrograman, lisensi MIT"
+   "claim": "AGENTS.md repository on GitHub: a simple, open format for guiding coding agents, MIT license"
   }
  ],
  "native_review": false

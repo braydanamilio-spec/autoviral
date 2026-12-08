@@ -1,7 +1,7 @@
 {
   "outro": {
-    "takeaway": "Écrivez peu, soyez précis. Verrouillez les règles strictes.",
-    "action": "Allégez un fichier d'instructions en dix minutes.",
+    "takeaway": "Fichier court, lignes précises. Verrouillez les règles strictes.",
+    "action": "Allégez un fichier de mémoire en dix minutes.",
     "next": "Comment fonctionnent les agents IA"
   },
   "lang": "fr",
@@ -17,22 +17,35 @@
   },
   "chapters": [
     {
-      "title": "Introduction",
+      "title": "Chaque session repart de zéro",
       "intro": true,
       "scenes": [
         {
+          "id": "s01",
           "v": "title",
-          "say": "Pourquoi votre IA oublie-t-elle vos règles chaque matin ? Chaque session repart de zéro. Un fichier de mémoire de moins de 200 lignes règle ça, et vous saurez l'écrire.",
+          "say": "Pourquoi votre IA repart-elle de 0 à chaque session ? Un court fichier de mémoire règle ça, si vous l'écrivez bien.",
           "lines": [
-            "POURQUOI L'IA OUBLIE",
-            "LES MÊMES RÈGLES ?"
+            "CHAQUE SESSION",
+            "REPART DE 0 ?"
           ],
-          "tag": "MÉMOIRE DE PROJET",
-          "src": "https://code.claude.com/docs/en/memory"
+          "tag": "MÉMOIRE DE PROJET · MOINS DE 200 LIGNES",
+          "beats": [
+            "de 0",
+            "fichier de mémoire",
+            "l'écrivez bien"
+          ],
+          "src": "https://code.claude.com/docs/en/memory",
+          "hook": {
+            "from": 0,
+            "from_label": "RÈGLES RETENUES AU DÉPART",
+            "to": 200,
+            "to_label": "LIGNES MAXIMUM DANS LE FICHIER"
+          }
         },
         {
+          "id": "s02",
           "v": "compare",
-          "say": "Le problème : sans fichier de mémoire, vous répétez la même correction chaque jour. Avec, l'IA lit d'abord vos notes, et l'équipe les partage via le dépôt.",
+          "say": "Sans fichier de mémoire, vous répétez la même correction chaque jour. Avec, l'IA lit d'abord vos notes.",
           "title": "CHAQUE MATIN",
           "left": {
             "title": "Sans fichier de mémoire",
@@ -47,30 +60,45 @@
             "items": [
               "Lu à chaque démarrage",
               "Partagé par l'équipe",
-              "Modifié comme tout fichier"
+              "Modifié comme un fichier"
             ]
           },
           "bad_left": true,
           "beats": [
-            "correction",
-            "notes",
-            "dépôt"
+            "même correction",
+            "chaque jour",
+            "d'abord vos notes"
           ],
           "src": "https://code.claude.com/docs/en/memory"
         },
         {
+          "id": "s03",
+          "v": "stat",
+          "say": "La documentation fixe une seule cible de taille : moins de deux cents lignes, car un fichier plus long réduit le respect des règles.",
+          "value": "< 200",
+          "label": "lignes par fichier : la cible de la doc",
+          "beats": [
+            "cible de taille",
+            "deux cents lignes",
+            "respect des règles"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "id": "s04",
           "v": "points",
-          "say": "Quatre gestes. N'écrire que ce qui mérite une ligne. Verrouiller les règles strictes. Garder le fichier court. Le partager entre outils. Mon exemple est un petit fichier inventé.",
+          "say": "Quatre gestes : faire gagner sa place à chaque ligne, verrouiller les règles strictes, rester court, partager entre outils.",
           "title": "4 GESTES",
           "items": [
             "Chaque ligne se mérite",
-            "Règles strictes : un verrou",
-            "Un fichier court",
-            "Partager entre outils"
+            "Règles strictes : verrouillez",
+            "Gardez le fichier court",
+            "Partagez entre outils"
           ],
           "beats": [
-            "mérite",
-            "Verrouiller",
+            "quatre gestes",
+            "gagner sa place",
+            "verrouiller",
             "court",
             "partager"
           ],
@@ -82,60 +110,119 @@
       "title": "Du contexte, pas un verrou",
       "scenes": [
         {
+          "id": "s05",
           "v": "quote",
-          "say": "D'abord, ce que c'est. La doc officielle le dit : l'IA traite ce fichier comme du contexte, pas comme une configuration imposée. Il arrive en message après l'invite système, sans garantie de respect strict.",
+          "say": "D'abord, ce qu'est vraiment ce fichier. La documentation officielle parle de contexte, pas de configuration imposée.",
           "tag": "D'ABORD : CE QUE C'EST",
-          "text": "Du contexte que l'IA lit. Pas un réglage qu'elle doit suivre.",
+          "text": "Du contexte, pas une configuration imposée.",
           "beats": [
+            "ce qu'est vraiment",
             "contexte",
-            "message",
-            "garantie"
+            "configuration"
           ],
           "src": "https://code.claude.com/docs/en/memory"
         },
         {
+          "id": "s06",
+          "v": "flow",
+          "say": "Il arrive comme un message après le prompt système. L'IA lit donc vos notes, puis décide.",
+          "title": "COMMENT IL ARRIVE",
+          "nodes": [
+            "Prompt système",
+            "Votre fichier de mémoire",
+            "L'IA décide"
+          ],
+          "caption": "Lu, pas imposé",
+          "beats": [
+            "message",
+            "prompt système",
+            "décide"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "id": "s07",
+          "v": "stat",
+          "say": "La documentation est franche : aucune garantie de respect strict, même avec un fichier clair.",
+          "value": "AUCUNE GARANTIE",
+          "label": "de respect strict, selon la doc",
+          "beats": [
+            "franche",
+            "aucune garantie",
+            "fichier clair"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "id": "s08",
           "v": "compare",
-          "say": "Le fichier est un mot sur le frigo, le hook une serrure sur la porte. Le mot oriente l'IA. La serrure s'applique à chaque fois, quoi que l'IA décide.",
-          "title": "UN MOT ET UNE SERRURE",
+          "say": "Voyez le fichier comme un mot sur le frigo, et un hook comme un verrou sur la porte.",
+          "title": "UN MOT ET UN VERROU",
           "left": {
             "title": "Un fichier de mémoire",
             "items": [
               "L'IA le lit",
-              "Il peut être mal compris",
-              "Il oriente le comportement"
+              "Peut être mal compris",
+              "Il guide le comportement"
             ]
           },
           "right": {
             "title": "Un hook ou une règle deny",
             "items": [
-              "L'outil l'exécute",
-              "À chaque fois, sans exception",
-              "Il bloque des actions"
+              "L'outil l'applique",
+              "Aucune exception",
+              "Il bloque les actions"
             ]
           },
           "bad_left": false,
           "beats": [
-            "mot",
-            "serrure",
-            "chaque fois"
+            "mot sur le frigo",
+            "hook",
+            "verrou sur la porte"
           ],
           "src": "https://code.claude.com/docs/en/best-practices"
         },
         {
-          "v": "points",
+          "id": "s09",
+          "v": "compare",
+          "say": "Plus une ligne est précise, plus elle est suivie de façon constante. Précis veut dire vérifiable.",
           "title": "FLOU OU VÉRIFIABLE",
-          "items": [
-            "Formater correctement",
-            "Tester vos changements",
-            "Garder les fichiers rangés",
-            "Indentation de 2 espaces"
-          ],
-          "say": "Plus c'est précis et concis, mieux l'IA suit. Précis veut dire vérifiable : écrivez « indentation de deux espaces », pas « formate bien le code ».",
-          "src": "https://code.claude.com/docs/en/memory",
+          "left": {
+            "title": "Flou",
+            "items": [
+              "Formatez bien le code",
+              "Testez vos changements",
+              "Gardez les fichiers rangés"
+            ]
+          },
+          "right": {
+            "title": "Vérifiable",
+            "items": [
+              "Indentez de 2 espaces",
+              "Lancez pytest -q",
+              "Un fichier de test d'abord"
+            ]
+          },
+          "bad_left": true,
           "beats": [
-            "précis",
+            "précise",
+            "constante",
             "vérifiable"
-          ]
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "id": "s10",
+          "v": "quote",
+          "say": "Écrivez donc indentez de deux espaces, pas formatez bien le code. La première se vérifie d'un coup d'œil.",
+          "tag": "RÈGLE PRATIQUE",
+          "text": "Indentez de 2 espaces. Pas : formatez bien le code.",
+          "beats": [
+            "deux espaces",
+            "formatez bien le code",
+            "d'un coup d'œil"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
         }
       ]
     },
@@ -143,39 +230,73 @@
       "title": "Ce qui mérite une ligne",
       "scenes": [
         {
+          "id": "s11",
           "v": "quote",
-          "say": "Qu'est-ce qui mérite une ligne ? Un test : l'IA pourrait-elle le trouver en lisant le code ? Irait-elle vraiment regarder ? Si oui aux deux, supprimez la ligne.",
+          "say": "Alors, qu'est-ce qui mérite une ligne ? Posez deux questions. D'abord, l'IA peut-elle le trouver en lisant le code ?",
           "tag": "LE TEST DES DEUX QUESTIONS",
-          "text": "Le trouverait-elle dans le code ? Irait-elle voir ?",
+          "text": "Le trouve-t-elle dans le code ? Irait-elle voir ?",
           "beats": [
-            "lisant le code",
-            "regarder",
-            "supprimez"
+            "mérite une ligne",
+            "deux questions",
+            "lisant le code"
           ],
           "src": "https://code.claude.com/docs/en/best-practices"
         },
         {
+          "id": "s12",
+          "v": "flow",
+          "say": "Ensuite, irait-elle vraiment le chercher ? Si les deux réponses sont oui, supprimez la ligne.",
+          "title": "DEUX QUESTIONS",
+          "nodes": [
+            "Dans le code ?",
+            "Irait-elle voir ?",
+            "Deux oui : supprimez"
+          ],
+          "caption": "Deux questions par ligne",
+          "beats": [
+            "chercher",
+            "deux réponses",
+            "supprimez la ligne"
+          ],
+          "src": "https://code.claude.com/docs/en/best-practices"
+        },
+        {
+          "id": "s13",
           "v": "points",
-          "say": "La doc cite quatre moments. L'IA refait la même erreur. Une relecture attrape un oubli. Vous retapez la correction d'hier. Ou un nouveau coéquipier a besoin du même contexte.",
+          "say": "La doc cite quatre moments pour ajouter une ligne : erreur répétée, relecture, correction répétée, nouveau collègue.",
           "title": "QUAND AJOUTER UNE LIGNE",
           "items": [
             "Même erreur, deuxième fois",
-            "Un oubli repéré en relecture",
-            "La même correction encore",
-            "Un nouveau coéquipier"
+            "La relecture voit un oubli",
+            "Même correction encore",
+            "Un nouveau collègue en a besoin"
           ],
           "beats": [
-            "même erreur",
+            "quatre moments",
+            "erreur répétée",
             "relecture",
-            "correction",
-            "coéquipier"
+            "nouveau collègue"
           ],
           "src": "https://code.claude.com/docs/en/memory"
         },
         {
+          "id": "s14",
+          "v": "stat",
+          "say": "Le déclencheur le plus simple : la même erreur, une deuxième fois. C'est là qu'une ligne gagne sa place.",
+          "value": "2E",
+          "label": "fois que l'erreur revient : ajoutez une ligne",
+          "beats": [
+            "plus simple",
+            "deuxième fois",
+            "gagne sa place"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "id": "s15",
           "v": "terminal",
-          "say": "Un exemple inventé, pour une appli de recettes. D'abord les commandes : tous les tests, un fichier de test, le linter. L'IA ne les devine pas, et avec elles elle contrôle son travail.",
-          "title": "FICHIER D'EXEMPLE : COMMANDES",
+          "say": "Voici le fichier d'une appli de recettes inventée. D'abord les commandes : tous les tests, un fichier de test, le linter.",
+          "title": "FICHIER EXEMPLE : COMMANDES",
           "nodes": [
             "Tous les tests",
             "Un fichier",
@@ -183,14 +304,17 @@
           ],
           "caption": "Exemple inventé, pas un vrai dépôt",
           "beats": [
-            "commandes",
+            "inventée",
             "fichier de test",
-            "contrôle"
+            "linter"
           ],
           "term": {
             "title": "exemple",
             "cwd": "~/recipe-box",
             "lines": [
+              {
+                "cmd": "cat CLAUDE.md"
+              },
               {
                 "out": "# Commandes"
               },
@@ -208,21 +332,71 @@
           "src": "https://code.claude.com/docs/en/best-practices"
         },
         {
+          "id": "s16",
+          "v": "quote",
+          "say": "L'IA ne peut pas deviner vos commandes exactes. Avec elles, elle vérifie son propre travail.",
+          "tag": "POURQUOI LES COMMANDES",
+          "text": "Avec vos commandes, elle vérifie son travail.",
+          "beats": [
+            "deviner",
+            "commandes",
+            "propre travail"
+          ],
+          "src": "https://code.claude.com/docs/en/best-practices"
+        },
+        {
+          "id": "s17",
           "v": "flow",
-          "title": "FICHIER D'EXEMPLE : PIÈGES",
+          "say": "Ensuite, les pièges : un dossier qu'une tâche cron appelle encore, l'argent en centimes entiers, des tests qui exigent la base d'exemple.",
+          "title": "FICHIER EXEMPLE : PIÈGES",
           "nodes": [
-            "Dossier d'allure inutile",
+            "Dossier qui semble inutile",
             "Centimes entiers",
             "Base d'exemple"
           ],
-          "say": "Ensuite, là où le code trompe. Un dossier qui semble inutilisé, mais qu'une tâche cron appelle. L'argent en centimes entiers. Des tests qui exigent la base d'exemple.",
-          "src": "https://code.claude.com/docs/en/best-practices",
+          "caption": "Là où le code trompe",
           "beats": [
-            "dossier",
-            "centimes",
-            "base"
+            "pièges",
+            "centimes entiers",
+            "base d'exemple"
           ],
-          "caption": "Chaque ligne évite une erreur"
+          "src": "https://code.claude.com/docs/en/best-practices"
+        },
+        {
+          "id": "s18",
+          "v": "terminal",
+          "say": "Dans le fichier, chaque piège tient en une ligne courte. Chaque ligne évite une erreur que le code seul provoquerait.",
+          "title": "PIÈGES, UNE LIGNE CHACUN",
+          "nodes": [
+            "Dossier",
+            "Centimes",
+            "Base"
+          ],
+          "caption": "Exemple inventé",
+          "beats": [
+            "ligne courte",
+            "évite une erreur",
+            "code seul"
+          ],
+          "term": {
+            "title": "example",
+            "cwd": "~/recipe-box",
+            "lines": [
+              {
+                "out": "# Pièges"
+              },
+              {
+                "out": "- scripts/old/ semble inutilisé : une tâche cron l'appelle"
+              },
+              {
+                "out": "- L'argent est stocké en centimes entiers"
+              },
+              {
+                "out": "- Les tests exigent la base d'exemple"
+              }
+            ]
+          },
+          "src": "https://code.claude.com/docs/en/best-practices"
         }
       ]
     },
@@ -230,53 +404,69 @@
       "title": "Ce qui va ailleurs",
       "scenes": [
         {
+          "id": "s19",
           "v": "compare",
-          "say": "Ce qui reste hors du fichier : les procédures en plusieurs étapes et les règles d'une seule partie du code vont dans un skill ou une règle ciblée. Un long skill ne pèse pas sur un bug sans rapport.",
-          "title": "DANS LE FICHIER OU AILLEURS",
+          "say": "Qu'est-ce qui reste dehors ? La doc place les procédures en plusieurs étapes, et les règles d'une zone, dans des skills ou des règles ciblées.",
+          "title": "FICHIER OU AILLEURS",
           "left": {
-            "title": "Garder dans le fichier",
+            "title": "À garder dans le fichier",
             "items": [
-              "Commandes de build et de test",
+              "Commandes de build et test",
               "Pièges du code",
-              "Décisions absentes du dépôt"
+              "Décisions hors dépôt"
             ]
           },
           "right": {
-            "title": "Mettre ailleurs",
+            "title": "À mettre ailleurs",
             "items": [
               "Procédure : un skill",
-              "Un seul dossier : règle ciblée",
-              "Interdit absolu : un hook"
+              "Un dossier : règle ciblée",
+              "Interdit : un hook"
             ]
           },
           "bad_left": false,
           "beats": [
+            "reste dehors",
             "procédures",
-            "skill",
-            "règle"
+            "règles ciblées"
           ],
           "src": "https://code.claude.com/docs/en/best-practices"
         },
         {
+          "id": "s20",
           "v": "flow",
-          "say": "Une règle ciblée, c'est un petit fichier markdown dans le dossier des règles, avec un filtre paths. Elle ne se charge que sur des fichiers correspondants : le reste du temps, aucun coût en contexte.",
+          "say": "Une règle ciblée par chemin est un petit fichier markdown dans le dossier rules, avec un filtre paths.",
           "title": "RÈGLE CIBLÉE PAR CHEMIN",
           "nodes": [
-            "Un petit fichier de règle",
-            "Un filtre paths",
+            "Petit fichier de règle",
+            "Filtre paths",
             "Chargée si ça correspond"
           ],
           "caption": "Chargée à la demande",
           "beats": [
-            "markdown",
-            "paths",
-            "correspondants"
+            "ciblée par chemin",
+            "dossier rules",
+            "filtre paths"
           ],
           "src": "https://code.claude.com/docs/en/memory"
         },
         {
+          "id": "s21",
+          "v": "stat",
+          "say": "Elle ne se charge que si l'IA travaille sur des fichiers correspondants. Le reste du temps, elle ne coûte aucun contexte.",
+          "value": "0",
+          "label": "coût en contexte sans fichier correspondant",
+          "beats": [
+            "fichiers correspondants",
+            "reste du temps",
+            "aucun contexte"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "id": "s22",
           "v": "terminal",
-          "say": "En voici une, inventée. La ligne paths vise les fichiers Python sous src, api. Puis une règle : tout nouvel endpoint exige un test. Elle n'apparaît que si l'IA touche ces fichiers.",
+          "say": "En voici une, inventée. La ligne paths vise les fichiers Python sous src slash api.",
           "title": "UNE RÈGLE CIBLÉE",
           "nodes": [
             "Paths",
@@ -285,9 +475,9 @@
           ],
           "caption": "Un exemple inventé",
           "beats": [
-            "paths",
-            "endpoint",
-            "touche"
+            "inventée",
+            "ligne paths",
+            "fichiers Python"
           ],
           "term": {
             "title": "exemple",
@@ -311,6 +501,23 @@
             ]
           },
           "src": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "id": "s23",
+          "v": "points",
+          "say": "En dessous, une règle : tout nouvel endpoint exige un test. Elle n'apparaît que si l'IA touche ces fichiers.",
+          "title": "COMMENT ÇA SE COMPORTE",
+          "items": [
+            "Paths : Python dans src/api",
+            "Règle : un endpoint, un test",
+            "Visible seulement si ça correspond"
+          ],
+          "beats": [
+            "une règle",
+            "endpoint exige un test",
+            "touche ces fichiers"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
         }
       ]
     },
@@ -318,45 +525,91 @@
       "title": "Les règles strictes veulent un verrou",
       "scenes": [
         {
+          "id": "s24",
           "v": "quote",
-          "say": "Voici le piège. Vous écrivez : ne jamais lire le fichier env. En gras, en majuscules, avec « important ». L'IA obéit presque à chaque fois. Presque.",
+          "say": "Voici le piège. Vous écrivez : ne lisez jamais le fichier env. En gras, en majuscules, avec le mot important.",
           "tag": "LE PIÈGE",
-          "text": "Ne jamais lire le fichier env : respecté presque toujours",
+          "text": "NE LISEZ JAMAIS le fichier env. IMPORTANT.",
           "beats": [
-            "majuscules",
-            "presque"
+            "piège",
+            "jamais",
+            "important"
           ],
           "src": "https://code.claude.com/docs/en/best-practices"
         },
         {
+          "id": "s25",
           "v": "stat",
-          "say": "Le test de la page des bonnes pratiques : un hook sert aux règles sans aucune exception. Préférer les exports nommés en a plein, elle reste dans le fichier. Ne jamais modifier le client généré n'en a aucune : elle mérite un hook.",
-          "value": "0",
-          "label": "exception : c'est le test du hook",
+          "say": "L'IA obéit presque à chaque fois. Presque. Pour une règle qui ne doit jamais céder, presque ne suffit pas.",
+          "value": "PRESQUE",
+          "label": "fréquence de respect d'une règle écrite",
           "beats": [
-            "aucune exception",
-            "reste",
-            "hook"
+            "presque à chaque fois",
+            "jamais céder",
+            "ne suffit pas"
           ],
           "src": "https://code.claude.com/docs/en/best-practices"
         },
         {
+          "id": "s26",
+          "v": "quote",
+          "say": "La page des bonnes pratiques donne un test. Un hook sert pour une règle sans aucune exception.",
+          "tag": "LE TEST",
+          "text": "Zéro exception ? Il faut un hook.",
+          "beats": [
+            "bonnes pratiques",
+            "hook",
+            "aucune exception"
+          ],
+          "src": "https://code.claude.com/docs/en/best-practices"
+        },
+        {
+          "id": "s27",
+          "v": "compare",
+          "say": "Préférer les exports nommés a plein d'exceptions, donc reste dans le fichier. Ne pas éditer le client généré n'en a aucune.",
+          "title": "TRIER DEUX RÈGLES",
+          "left": {
+            "title": "Avec exceptions",
+            "items": [
+              "Préférer les exports nommés",
+              "Reste dans le fichier",
+              "L'IA juge au cas par cas"
+            ]
+          },
+          "right": {
+            "title": "Zéro exception",
+            "items": [
+              "Ne pas éditer le client généré",
+              "Mérite un hook",
+              "Bloquée à chaque fois"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "exports nommés",
+            "reste dans le fichier",
+            "client généré"
+          ],
+          "src": "https://code.claude.com/docs/en/best-practices"
+        },
+        {
+          "id": "s28",
           "v": "terminal",
-          "say": "Un hook, abrégé du guide officiel. Avant chaque modification, un script vérifie le chemin. Si le motif est protégé, il affiche une raison et sort avec le code 2. La modification est bloquée, et l'IA voit pourquoi.",
+          "say": "Voici un hook, raccourci depuis le guide officiel. Avant chaque édition, un petit script vérifie le chemin.",
           "title": "UN HOOK QUI BLOQUE",
           "nodes": [
-            "Avant la modification",
+            "Avant l'édition",
             "Vérifier le chemin",
-            "Code 2 : bloqué"
+            "Exit 2 : bloqué"
           ],
           "caption": "Bloque pour de vrai, à chaque fois",
           "beats": [
-            "script",
-            "code 2",
-            "pourquoi"
+            "hook",
+            "chaque édition",
+            "vérifie le chemin"
           ],
           "term": {
-            "title": "protect-files.sh (abrégé de la doc)",
+            "title": "protect-files.sh (raccourci depuis la doc)",
             "cwd": "~/recipe-box/.claude/hooks",
             "lines": [
               {
@@ -366,7 +619,7 @@
                 "out": "  if [[ \"$FILE_PATH\" == *\"$pattern\"* ]]; then"
               },
               {
-                "out": "    echo \"Bloqué : $FILE_PATH correspond à '$pattern'\" >&2"
+                "out": "    echo \"Blocked: $FILE_PATH matches '$pattern'\" >&2"
               },
               {
                 "out": "    exit 2"
@@ -376,22 +629,42 @@
           "src": "https://code.claude.com/docs/en/hooks-guide"
         },
         {
+          "id": "s29",
+          "v": "flow",
+          "say": "Si le chemin correspond à un motif protégé, il sort avec le code deux. L'édition s'arrête, et l'IA voit pourquoi.",
+          "title": "CE QUI SE PASSE",
+          "nodes": [
+            "Le chemin correspond",
+            "Code de sortie 2",
+            "Édition bloquée",
+            "L'IA voit pourquoi"
+          ],
+          "caption": "L'IA s'ajuste",
+          "beats": [
+            "motif protégé",
+            "code deux",
+            "voit pourquoi"
+          ],
+          "src": "https://code.claude.com/docs/en/hooks-guide"
+        },
+        {
+          "id": "s30",
           "v": "terminal",
-          "say": "Pour la règle sur env, la doc suggère une règle deny dans les réglages. Elle tient dans tous les modes de permission : le résultat ne dépend plus de la mémoire de l'IA.",
+          "say": "Pour la règle env, la doc suggère plutôt une règle deny dans le fichier de réglages.",
           "title": "UNE RÈGLE DENY",
           "nodes": [
             "Fichier de réglages",
             "deny : Read(./.env)",
             "Bloqué à chaque fois"
           ],
-          "caption": "Cela ne dépend pas de la mémoire de l'IA",
+          "caption": "Indépendant de la mémoire de l'IA",
           "beats": [
-            "deny",
-            "modes de permission",
-            "dépend"
+            "règle env",
+            "règle deny",
+            "fichier de réglages"
           ],
           "term": {
-            "title": "settings.json (abrégé de la doc)",
+            "title": "settings.json (raccourci depuis la doc)",
             "cwd": "~/recipe-box/.claude",
             "lines": [
               {
@@ -414,20 +687,34 @@
           "src": "https://code.claude.com/docs/en/best-practices"
         },
         {
+          "id": "s31",
+          "v": "quote",
+          "say": "Les règles deny tiennent dans tous les modes de permission. Le résultat ne dépend plus de ce que l'IA retient.",
+          "tag": "POURQUOI DENY",
+          "text": "Tient dans tous les modes de permission.",
+          "beats": [
+            "règles deny",
+            "modes de permission",
+            "l'IA retient"
+          ],
+          "src": "https://code.claude.com/docs/en/best-practices"
+        },
+        {
+          "id": "s32",
           "v": "flow",
-          "say": "Triez chaque règle avec une question : admet-elle des exceptions ? Jamais : verrouillez avec un hook ou une règle deny. Parfois : une ligne dans le fichier, et l'IA juge.",
+          "say": "Triez donc chaque règle avec une question : des exceptions ? Aucune, un verrou. Quelques-unes, une ligne.",
           "title": "TRIER UNE RÈGLE",
           "nodes": [
             "Une nouvelle règle",
             "Des exceptions ?",
-            "Non : hook ou deny",
-            "Oui : une ligne du fichier"
+            "Aucune : un verrou",
+            "Quelques-unes : une ligne"
           ],
-          "caption": "Une question, deux cases",
+          "caption": "Une question, deux bacs",
           "beats": [
-            "exceptions",
-            "hook",
-            "ligne"
+            "une question",
+            "verrou",
+            "une ligne"
           ],
           "src": "https://code.claude.com/docs/en/best-practices"
         }
@@ -437,39 +724,74 @@
       "title": "Court et sain",
       "scenes": [
         {
+          "id": "s33",
           "v": "stat",
-          "say": "La taille, maintenant. La doc vise moins de 200 lignes par fichier. Plus long, il consomme du contexte et réduit le respect des consignes. Chaque ligne prend un peu d'attention à l'IA.",
+          "say": "Passons à la taille. La doc sur la mémoire vise moins de deux cents lignes par fichier.",
           "value": "200",
-          "label": "lignes par fichier : l'objectif de la doc",
+          "label": "lignes par fichier : la cible de la doc",
           "beats": [
-            "200 lignes",
-            "contexte",
+            "taille",
+            "deux cents lignes",
+            "par fichier"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "id": "s34",
+          "v": "points",
+          "say": "Un fichier plus long consomme plus de contexte et réduit le respect des règles. Chaque ligne prend un peu d'attention à chaque tâche.",
+          "title": "POURQUOI COURT GAGNE",
+          "items": [
+            "Plus de lignes, plus de contexte",
+            "Plus de lignes, moins de respect",
+            "Chaque ligne coûte de l'attention"
+          ],
+          "beats": [
+            "plus de contexte",
+            "respect des règles",
             "attention"
           ],
           "src": "https://code.claude.com/docs/en/memory"
         },
         {
+          "id": "s35",
+          "v": "flow",
+          "say": "Inutile de partir d'une page blanche. Lancez init pour un premier brouillon, puis supprimez surtout des lignes.",
+          "title": "PARTIR D'UN BROUILLON",
+          "nodes": [
+            "Lancer init",
+            "Obtenir un brouillon",
+            "Surtout supprimer"
+          ],
+          "caption": "Couper vaut mieux qu'écrire",
+          "beats": [
+            "page blanche",
+            "init",
+            "supprimez"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "id": "s36",
           "v": "points",
-          "say": "Pas de page blanche. Lancez init pour un premier jet, puis supprimez surtout. La commande doctor suggère des coupes, et context all confirme que le fichier est chargé.",
-          "title": "GARDER LE FICHIER SAIN",
+          "say": "Deux contrôles aident. La commande doctor suggère des coupes, et context all confirme que le fichier est chargé.",
+          "title": "DEUX CONTRÔLES",
           "items": [
-            "init : un premier jet",
-            "Puis surtout supprimer",
             "doctor : suggère des coupes",
-            "context all : est-il chargé ?"
+            "context all : est-il chargé"
           ],
           "beats": [
-            "init",
-            "supprimez",
+            "deux contrôles",
             "doctor",
             "context all"
           ],
           "src": "https://code.claude.com/docs/en/memory"
         },
         {
+          "id": "s37",
           "v": "terminal",
-          "say": "Les contradictions sont le tueur discret. Si deux lignes se contredisent, l'IA peut en choisir une au hasard, prévient la doc. Relisez vos fichiers de temps en temps.",
-          "title": "DEUX LIGNES QUI SE CONTREDISENT",
+          "say": "Les contradictions sont le tueur discret. Si deux lignes se contredisent, l'IA peut en choisir une au hasard.",
+          "title": "DEUX LIGNES EN DÉSACCORD",
           "nodes": [
             "Ligne A : tabulations",
             "Ligne B : 2 espaces",
@@ -478,18 +800,18 @@
           "caption": "Un exemple inventé",
           "beats": [
             "contradictions",
-            "au hasard",
-            "Relisez"
+            "se contredisent",
+            "au hasard"
           ],
           "term": {
-            "title": "exemple",
+            "title": "example",
             "cwd": "~/recipe-box",
             "lines": [
               {
-                "out": "- Indenter avec des tabulations"
+                "out": "- Indentez avec des tabulations"
               },
               {
-                "out": "- Indenter avec 2 espaces"
+                "out": "- Indentez avec 2 espaces"
               },
               {
                 "out": "=> l'IA peut choisir l'une ou l'autre"
@@ -499,14 +821,61 @@
           "src": "https://code.claude.com/docs/en/memory"
         },
         {
-          "v": "quote",
-          "say": "Pourquoi écrire les règles ? Après le compactage d'une longue conversation, le fichier à la racine est relu depuis le disque. Une consigne donnée seulement dans la conversation a pu disparaître.",
-          "tag": "POURQUOI L'ÉCRIRE",
-          "text": "Une règle dite seulement dans le chat peut disparaître.",
+          "id": "s38",
+          "v": "points",
+          "say": "Imaginez un fichier qui dit tabulations, et un autre deux espaces. Relisez vos fichiers de temps en temps.",
+          "title": "REPÉRER LE CONFLIT",
+          "items": [
+            "Fichier A : tabulations",
+            "Fichier B : 2 espaces",
+            "Relire de temps en temps"
+          ],
           "beats": [
-            "compactage",
-            "disque",
-            "conversation"
+            "tabulations",
+            "deux espaces",
+            "relisez"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "id": "s39",
+          "v": "quote",
+          "say": "Pourquoi écrire les règles ? Après la compaction d'une longue discussion, le fichier racine est relu depuis le disque.",
+          "tag": "POURQUOI L'ÉCRIRE",
+          "text": "Après la compaction, le fichier est relu.",
+          "beats": [
+            "écrire les règles",
+            "compaction",
+            "depuis le disque"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "id": "s40",
+          "v": "compare",
+          "say": "Une règle dite seulement en discussion peut disparaître. Une règle du fichier racine du projet revient après la compaction.",
+          "title": "DISCUSSION OU FICHIER",
+          "left": {
+            "title": "Dit seulement en discussion",
+            "items": [
+              "Peut disparaître",
+              "Après la compaction",
+              "Facile à oublier"
+            ]
+          },
+          "right": {
+            "title": "Écrit dans le fichier",
+            "items": [
+              "Relu depuis le disque",
+              "Survit à la compaction",
+              "Partagé avec l'équipe"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "en discussion",
+            "disparaître",
+            "fichier racine"
           ],
           "src": "https://code.claude.com/docs/en/memory"
         }
@@ -516,38 +885,46 @@
       "title": "Aller plus loin",
       "scenes": [
         {
+          "id": "s41",
           "v": "title",
-          "say": "Allons plus loin, pour les équipes : partager le fichier entre outils, ce qu'il faut garder privé, les limites des verrous, et celles de ces conseils.",
+          "say": "Allons plus loin. Quatre points pour les équipes : partage entre outils, confidentialité, limites des verrous, limites honnêtes.",
           "lines": [
             "ALLER PLUS LOIN :",
-            "PARTAGER ET VERROUILLER"
+            "ÉQUIPES ET VERROUS"
           ],
-          "tag": "NIVEAU EXPERT",
+          "tag": "4 POINTS POUR LES ÉQUIPES",
+          "beats": [
+            "plus loin",
+            "partage",
+            "limites des verrous"
+          ],
           "src": "https://code.claude.com/docs/en/memory",
           "layer": "expert"
         },
         {
+          "id": "s42",
           "v": "stat",
-          "say": "Beaucoup d'outils lisent des fichiers d'instructions, d'où un format commun. AGENTS.md est ouvert et simple : du Markdown, aucun champ obligatoire. Son site cite plus de 60 000 projets open source.",
+          "say": "AGENTS.md est un format ouvert en Markdown simple. Son site dit que plus de soixante mille projets open source l'utilisent.",
           "value": "60 000+",
           "label": "projets open source utilisent AGENTS.md, selon son site",
           "beats": [
-            "format commun",
-            "aucun champ obligatoire",
-            "60 000"
+            "ouvert",
+            "Markdown simple",
+            "soixante mille"
           ],
           "src": "https://agents.md",
           "layer": "expert"
         },
         {
+          "id": "s43",
           "v": "compare",
-          "say": "Un autre outil ? La doc dit que Claude Code lit AGENTS.md s'il n'y a pas de CLAUDE.md. Avec les deux fichiers, il ne lit que CLAUDE.md. Pour tout partager, importez AGENTS.md dans CLAUDE.md.",
-          "title": "UN FICHIER POUR TOUS LES OUTILS",
+          "say": "La doc dit que Claude Code lit AGENTS.md s'il n'y a pas de CLAUDE.md. Avec les deux, il lit seulement CLAUDE.md.",
+          "title": "UN FICHIER OU DEUX",
           "left": {
-            "title": "Seulement AGENTS.md",
+            "title": "AGENTS.md seul",
             "items": [
-              "Claude Code lit AGENTS.md",
-              "Les autres outils aussi",
+              "Claude Code le lit",
+              "Les autres outils le lisent",
               "Rien d'autre à faire"
             ]
           },
@@ -555,22 +932,23 @@
             "title": "Les deux fichiers",
             "items": [
               "Seul CLAUDE.md est lu",
-              "Ajouter une ligne : @AGENTS.md",
-              "Les deux sont alors chargés"
+              "Ajoutez : @AGENTS.md",
+              "Alors les deux se chargent"
             ]
           },
           "bad_left": false,
           "beats": [
+            "AGENTS.md",
             "pas de CLAUDE.md",
-            "deux fichiers",
-            "importez"
+            "les deux"
           ],
           "src": "https://code.claude.com/docs/en/memory",
           "layer": "expert"
         },
         {
+          "id": "s44",
           "v": "terminal",
-          "say": "L'import, détails inventés. La première ligne importe AGENTS.md. Dessous, ce que seul cet outil requiert. Un import n'allège pas le coût en contexte : les fichiers importés se chargent avec.",
+          "say": "Pour partager une seule source, mettez une ligne d'import vers AGENTS.md en haut de CLAUDE.md.",
           "title": "LA LIGNE D'IMPORT",
           "nodes": [
             "Importer",
@@ -579,9 +957,9 @@
           ],
           "caption": "Un exemple inventé",
           "beats": [
-            "AGENTS.md",
-            "import",
-            "coût"
+            "une seule source",
+            "ligne d'import",
+            "en haut"
           ],
           "term": {
             "title": "CLAUDE.md (exemple)",
@@ -605,69 +983,86 @@
           "layer": "expert"
         },
         {
-          "v": "points",
-          "say": "Ce qui n'entre jamais : mots de passe et clés. Notre conseil : le fichier est du texte brut partagé via le dépôt. Les clés d'API restent dans l'environnement, les habitudes perso dans un fichier local ignoré par git.",
-          "title": "N'ENTRE JAMAIS",
-          "items": [
-            "Mots de passe, clés d'API",
-            "Données privées de clients",
-            "Habitudes perso : fichier local",
-            "Règles strictes : hook ou deny"
-          ],
+          "id": "s45",
+          "v": "quote",
+          "say": "Une réserve : les imports organisent un fichier sans réduire son coût, car les fichiers importés se chargent avec lui.",
+          "tag": "UNE RÉSERVE",
+          "text": "Importer organise. Ça ne réduit pas le contexte.",
           "beats": [
-            "mots de passe",
-            "clés d'API",
-            "local"
+            "imports organisent",
+            "coût",
+            "se chargent avec lui"
           ],
           "src": "https://code.claude.com/docs/en/memory",
           "layer": "expert"
         },
         {
+          "id": "s46",
           "v": "points",
-          "say": "Les limites du verrou. Les règles ciblent des appels d'outil, pas l'intention. La règle de lecture couvre certaines commandes shell comme cat env, pas un script qui ouvre le fichier. Pour une vraie limite, ajoutez le sandbox.",
-          "title": "CONNAÎTRE LES LIMITES",
+          "say": "Qu'est-ce qui n'entre jamais ? Les clés et mots de passe. Le fichier est du texte brut partagé par le dépôt.",
+          "title": "N'ENTRE JAMAIS",
           "items": [
-            "La règle Read couvre le shell",
-            "Pas un script qui l'ouvre",
-            "Le sandbox ajoute une limite système",
-            "Sécurité : utiliser les deux"
+            "Mots de passe et clés d'API",
+            "Données privées de clients",
+            "Habitudes perso : fichier local",
+            "Règles strictes : hook ou deny"
           ],
           "beats": [
-            "intention",
-            "script",
-            "sandbox"
+            "clés et mots de passe",
+            "texte brut",
+            "dépôt"
+          ],
+          "src": "https://code.claude.com/docs/en/memory",
+          "layer": "expert"
+        },
+        {
+          "id": "s47",
+          "v": "flow",
+          "say": "Connaissez les limites. Les règles visent les appels d'outils, pas l'intention. Les lectures shell sont couvertes, mais un script peut passer.",
+          "title": "CONNAÎTRE LES LIMITES",
+          "nodes": [
+            "Vise les appels d'outils",
+            "Lecture shell : couverte",
+            "Lecture par script : passe",
+            "Ajoutez le sandbox"
+          ],
+          "caption": "Pour la sécurité, les deux",
+          "beats": [
+            "appels d'outils",
+            "lectures shell",
+            "script"
           ],
           "src": "https://code.claude.com/docs/en/best-practices",
           "layer": "expert"
         },
         {
+          "id": "s48",
           "v": "stat",
-          "say": "Un avertissement : peu de verrous. Chaque hook ou règle deny finira par se déclencher à tort. À quarante, dit la doc, la plupart sont sans doute des préférences que l'IA pourrait peser elle-même.",
+          "say": "Gardez peu de verrous. La doc dit qu'à quarante, la plupart sont sans doute des préférences.",
           "value": "40",
           "label": "hooks et règles deny : surtout des préférences",
           "beats": [
-            "peu",
-            "à tort",
-            "quarante"
+            "peu de verrous",
+            "quarante",
+            "préférences"
           ],
           "src": "https://code.claude.com/docs/en/best-practices",
           "layer": "expert"
         },
         {
+          "id": "s49",
           "v": "points",
-          "say": "Les limites, honnêtement. Même bien écrit, un fichier n'offre aucune garantie. Certains outils demandent un réglage pour lire AGENTS.md. Les docs évoluent : voyez la date de vérification. Notre exemple est inventé.",
+          "say": "Limites honnêtes : aucune garantie même bien écrit, certains outils demandent un réglage, et la doc change.",
           "title": "OÙ ÇA S'ARRÊTE",
           "items": [
             "Aucune garantie, même bien écrit",
-            "Certains outils : un réglage",
-            "Docs mouvantes : voir la date",
-            "Notre exemple est inventé"
+            "Certains outils veulent un réglage",
+            "La doc change : vérifiez la date"
           ],
           "beats": [
-            "garantie",
+            "aucune garantie",
             "réglage",
-            "date",
-            "inventé"
+            "doc change"
           ],
           "src": "https://code.claude.com/docs/en/memory",
           "layer": "expert"
@@ -675,55 +1070,68 @@
       ]
     },
     {
-      "title": "Récap",
+      "title": "Désormais, votre IA retient l'essentiel",
       "scenes": [
         {
-          "v": "points",
-          "say": "En résumé. N'écrivez que ce que l'IA ne trouve pas seule. Une ligne après la deuxième erreur. Verrouillez les règles sans exception. Moins de 200 lignes. Aucun mot de passe.",
-          "title": "RÉCAP",
-          "items": [
-            "Seulement l'introuvable",
-            "Une ligne dès l'erreur n°2",
-            "Règles strictes : verrou",
-            "Moins de 200 lignes",
-            "Aucun mot de passe"
-          ],
-          "beats": [
-            "ne trouve pas",
-            "deuxième erreur",
-            "200 lignes",
-            "mot de passe"
-          ],
-          "src": "https://code.claude.com/docs/en/memory"
-        },
-        {
-          "v": "flow",
-          "say": "À essayer en dix minutes. Ouvrez votre fichier de mémoire, ou créez-en un. Supprimez ce que le code dit déjà. Transformez une règle stricte en deny ou en hook. Vérifiez enfin le chargement.",
-          "title": "À ESSAYER MAINTENANT",
-          "nodes": [
-            "Ouvrir ou créer le fichier",
-            "Supprimer ce que le code dit",
-            "Une règle stricte en verrou",
-            "Vérifier le chargement"
-          ],
-          "caption": "Dix minutes suffisent",
-          "beats": [
-            "Ouvrez",
-            "Supprimez",
-            "hook",
-            "Vérifiez"
-          ],
-          "src": "https://code.claude.com/docs/en/memory"
-        },
-        {
+          "id": "s50",
           "v": "quote",
-          "say": "Alors, pourquoi votre IA oublie-t-elle vos règles ? Une nouvelle session repart de zéro. Donnez-lui une mémoire courte, sans mot de passe, et un verrou pour les règles qui ne plient pas. Essayez sur un seul fichier.",
-          "tag": "RETOUR AU DÉBUT",
-          "text": "En résumé : mémoire courte, verrous pour les règles strictes.",
+          "say": "Prochain épisode : comment fonctionnent les agents IA. Abonnez-vous pour ne pas le manquer.",
+          "tag": "PROCHAIN ÉPISODE",
+          "text": "Prochain : comment fonctionnent les agents IA",
           "beats": [
-            "oublie",
-            "zéro",
-            "verrou"
+            "prochain épisode",
+            "agents IA",
+            "abonnez-vous"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "id": "s51",
+          "v": "flow",
+          "say": "En résumé : écrire seulement ce qu'elle ne trouve pas, verrouiller les règles strictes, rester sous deux cents lignes, sans clés.",
+          "title": "RÉSUMÉ",
+          "nodes": [
+            "Seulement l'introuvable",
+            "Verrouillez les règles strictes",
+            "Moins de 200 lignes",
+            "Aucune clé"
+          ],
+          "caption": "Court, précis, verrouillé",
+          "beats": [
+            "en résumé",
+            "verrouiller les règles strictes",
+            "deux cents lignes",
+            "sans clés"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "id": "s52",
+          "v": "points",
+          "say": "Essayez en dix minutes : ouvrez votre fichier, supprimez ce que le code explique, et verrouillez une règle stricte.",
+          "title": "À ESSAYER MAINTENANT",
+          "items": [
+            "Ouvrez votre fichier de mémoire",
+            "Supprimez ce que le code dit",
+            "Verrouillez une règle stricte"
+          ],
+          "beats": [
+            "dix minutes",
+            "supprimez",
+            "verrouillez une règle stricte"
+          ],
+          "src": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "id": "s53",
+          "v": "quote",
+          "say": "À la prochaine session, votre IA part d'un court fichier de mémoire, pas de zéro, avec des verrous là où les règles ne plient pas.",
+          "tag": "À RETENIR",
+          "text": "Un fichier court, pas zéro. Des verrous pour les règles strictes.",
+          "beats": [
+            "prochaine session",
+            "court fichier de mémoire",
+            "verrous"
           ],
           "src": "https://code.claude.com/docs/en/memory"
         }
@@ -738,32 +1146,32 @@
     "checklist",
     "comparison_table"
   ],
-  "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+  "disclosure": "Cette vidéo utilise une voix générée par IA (synthétique) et des visuels créés par code ; les faits ont été vérifiés auprès des sources liées. Les exemples signalés comme inventés ou supposés sont des illustrations.",
   "sources": [
     {
       "url": "https://code.claude.com/docs/en/memory",
       "verified": "2026-12-06",
-      "claim": "Doc sur la mémoire : le fichier d'instructions est du contexte, pas une configuration imposée ; quand ajouter une ligne (deuxième erreur, relecture, correction répétée, nouveau coéquipier) ; moins de 200 lignes par fichier ; des lignes contradictoires peuvent être départagées au hasard ; les procédures en plusieurs étapes vont dans des skills ou des règles ciblées par chemin ; AGENTS.md ; imports avec @ ; le fichier à la racine survit au compactage ; fichier local hors de git"
+      "claim": "Memory docs: the instruction file is context, not enforced configuration; when to add a line (second mistake, review catch, repeated correction, new teammate); under 200 lines per file; contradicting lines may be picked arbitrarily; multi-step procedures go to skills or path-scoped rules; AGENTS.md; @ imports; project-root file survives compaction; local file kept out of git"
     },
     {
       "url": "https://code.claude.com/docs/en/best-practices",
       "verified": "2026-12-06",
-      "claim": "Bonnes pratiques : n'écrire que ce que l'IA ne trouve pas seule ; le test des deux questions ; un court fichier d'exemple ; les règles sans exception vont dans un hook ou une règle deny ; les règles deny tiennent dans tous les modes de permission ; les règles ciblent des appels d'outil, pas l'intention ; garder peu de verrous, à quarante la plupart sont des préférences"
+      "claim": "Best practices: write only what the AI cannot find itself; the two-question test; a short example file; zero-exception rules belong in a hook or deny rule; deny rules hold in every permission mode; rules match tool calls, not intent; keep the enforced set small, at forty most are preferences"
     },
     {
       "url": "https://code.claude.com/docs/en/hooks-guide",
       "verified": "2026-12-06",
-      "claim": "Guide des hooks : un hook PreToolUse peut bloquer la modification de fichiers protégés en sortant avec le code 2 ; l'IA reçoit la raison et s'adapte"
+      "claim": "Hooks guide: a PreToolUse hook can block edits to protected files by exiting with code 2; the AI receives the reason and adjusts"
     },
     {
       "url": "https://agents.md",
       "verified": "2026-12-06",
-      "claim": "Site AGENTS.md : format ouvert, Markdown simple, aucun champ obligatoire, décrit comme un README pour agents, plus de 60 000 projets open source l'utilisent, le fichier le plus proche l'emporte, de nombreux outils compatibles"
+      "claim": "AGENTS.md site: an open format, plain Markdown, no required fields, described as a README for agents, over 60,000 open-source projects use it, closest file wins, many tools supported"
     },
     {
       "url": "https://github.com/agentsmd/agents.md",
       "verified": "2026-12-06",
-      "claim": "Dépôt AGENTS.md sur GitHub : un format simple et ouvert pour guider les agents de code, licence MIT"
+      "claim": "AGENTS.md repository on GitHub: a simple, open format for guiding coding agents, MIT license"
     }
   ],
   "native_review": false
