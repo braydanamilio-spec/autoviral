@@ -15,7 +15,996 @@
   "badge": "!",
   "tag": "CONFERÊNCIA DE 5 MIN"
  },
- "format": "qa",
+ "chapters": [
+  {
+   "title": "Uma conferência no chatbot, cinco mil dólares",
+   "intro": true,
+   "scenes": [
+    {
+     "id": "s01",
+     "v": "title",
+     "say": "Uma consulta ao chatbot, cinco mil dólares de multa? Em dois mil e vinte e três, dois advogados confiaram no sim de um chatbot, mas os casos eram falsos.",
+     "lines": [
+      "1 CONSULTA AO CHATBOT",
+      "US$ 5.000 DE MULTA"
+     ],
+     "tag": "A IA PARECE SEGURA. ESTÁ CERTA?",
+     "beats": [
+      "consulta ao chatbot",
+      "cinco mil dólares de multa",
+      "dois advogados"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+     "hook": {
+      "from": 1,
+      "from_label": "CONSULTA AO CHATBOT",
+      "to": 5000,
+      "to_label": "DÓLARES DE MULTA"
+     }
+    },
+    {
+     "id": "s02",
+     "v": "quote",
+     "say": "O chatbot disse que os casos eram reais. Eles não existiam, e um tribunal federal de Nova York multou os advogados.",
+     "tag": "UM CASO REAL",
+     "text": "O chatbot disse que eram reais. Os casos não existiam.",
+     "beats": [
+      "os casos eram reais",
+      "não existiam",
+      "tribunal federal"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "id": "s03",
+     "v": "compare",
+     "say": "O erro: ler uma resposta fluida, concordar e colar. O hábito certo: tratar como rascunho, conferir as afirmações-chave e só então usar.",
+     "title": "DOIS HÁBITOS",
+     "left": {
+      "title": "Copiar e colar",
+      "items": [
+       "Ler uma vez",
+       "Concordar",
+       "Colar direto"
+      ]
+     },
+     "right": {
+      "title": "Rascunho e conferência",
+      "items": [
+       "Tratar como rascunho",
+       "Conferir o essencial",
+       "Só então usar"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "concordar",
+      "rascunho",
+      "conferir as afirmações-chave"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s04",
+     "v": "points",
+     "say": "A solução tem cinco passos: escolher três afirmações, achar uma fonte primária, comparar os detalhes, abrir citações e links, e ler lateralmente.",
+     "title": "5 PASSOS",
+     "items": [
+      "Escolha 3 afirmações",
+      "Ache a fonte primária",
+      "Compare nomes, datas, números",
+      "Abra citações e links",
+      "Fonte desconhecida: leia ao lado"
+     ],
+     "beats": [
+      "três afirmações",
+      "fonte primária",
+      "comparar",
+      "citações e links",
+      "lateralmente"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s05",
+     "v": "flow",
+     "say": "Cinco minutos no total, pela nossa regra prática: um para escolher, dois para achar fontes, dois para comparar.",
+     "title": "OS 5 MINUTOS (SUGESTÃO)",
+     "nodes": [
+      "1 min: escolher",
+      "2 min: achar fontes",
+      "2 min: comparar"
+     ],
+     "caption": "Nossa regra prática, não um estudo",
+     "beats": [
+      "um para escolher",
+      "dois para achar fontes",
+      "dois para comparar"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s06",
+     "v": "quote",
+     "say": "E no final, aplicamos a rotina inteira numa resposta de IA inventada, passo a passo.",
+     "tag": "A SEGUIR",
+     "text": "Uma conferência numa resposta inventada.",
+     "beats": [
+      "no final",
+      "resposta de IA inventada",
+      "passo a passo"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
+    }
+   ]
+  },
+  {
+   "title": "Escolha três afirmações",
+   "scenes": [
+    {
+     "id": "s07",
+     "v": "quote",
+     "say": "Passo um: não confira tudo. Confira o que importa, as afirmações que mudariam sua decisão se estivessem erradas.",
+     "tag": "PASSO 1: SEJA SELETIVO",
+     "text": "Qual afirmação, se errada, muda minha decisão?",
+     "beats": [
+      "não confira tudo",
+      "o que importa",
+      "decisão"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s08",
+     "v": "stat",
+     "say": "Pela nossa regra, em geral são três afirmações, raramente mais. Três bastam para pegar os erros que machucam.",
+     "value": "3 AFIRMAÇÕES",
+     "label": "nossa regra: em geral basta, raramente mais",
+     "beats": [
+      "três afirmações",
+      "raramente mais",
+      "erros que machucam"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s09",
+     "v": "points",
+     "say": "Escolha afirmações que dá para conferir e que doem se estiverem erradas: nomes, datas, números e citações.",
+     "title": "O QUE ESCOLHER",
+     "items": [
+      "Nomes de pessoas e grupos",
+      "Datas e lugares",
+      "Números e preços",
+      "Citações e referências"
+     ],
+     "beats": [
+      "nomes",
+      "datas",
+      "números",
+      "citações"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "id": "s10",
+     "v": "compare",
+     "say": "Confira o que é conferível: um nome, uma data, um número. Uma opinião ou uma previsão não tem fonte para conferir.",
+     "title": "CONFERIR OU PULAR",
+     "left": {
+      "title": "Conferível",
+      "items": [
+       "Um nome",
+       "Uma data",
+       "Um número"
+      ]
+     },
+     "right": {
+      "title": "Nada a conferir",
+      "items": [
+       "Uma opinião",
+       "Uma previsão"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "um nome",
+      "um número",
+      "opinião",
+      "previsão"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s11",
+     "v": "flow",
+     "say": "Citações pedem cuidado extra, porque são fáceis de inventar. No caso do tribunal, a parte falsa eram as citações.",
+     "title": "POR QUE CITAÇÕES",
+     "nodes": [
+      "Citação na resposta",
+      "Fácil de inventar",
+      "Confira primeiro"
+     ],
+     "caption": "No tribunal, as citações eram falsas",
+     "beats": [
+      "citações",
+      "fáceis de inventar",
+      "caso do tribunal"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    }
+   ]
+  },
+  {
+   "title": "Ache a fonte primária",
+   "scenes": [
+    {
+     "id": "s12",
+     "v": "quote",
+     "say": "Passo dois: ache uma fonte primária, o lugar onde um fato foi escrito pela primeira vez.",
+     "tag": "PASSO 2: FONTE PRIMÁRIA",
+     "text": "Vá onde o fato foi escrito pela primeira vez.",
+     "beats": [
+      "passo dois",
+      "fonte primária",
+      "pela primeira vez"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "id": "s13",
+     "v": "points",
+     "say": "Isso significa o texto de uma lei, uma página oficial, um artigo original, uma decisão judicial ou a documentação da própria empresa.",
+     "title": "O QUE É PRIMÁRIO",
+     "items": [
+      "Texto de lei",
+      "Página oficial",
+      "Artigo original",
+      "Decisão judicial",
+      "Documentação da empresa"
+     ],
+     "beats": [
+      "texto de uma lei",
+      "página oficial",
+      "artigo original",
+      "decisão judicial",
+      "documentação"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "id": "s14",
+     "v": "compare",
+     "say": "Primário: documentação oficial, a decisão judicial, o artigo original. De segunda mão: resumo de blog, resposta de fórum, outra resposta de IA.",
+     "title": "PRIMÁRIO OU NÃO",
+     "left": {
+      "title": "Primário",
+      "items": [
+       "Documentação oficial",
+       "A decisão judicial",
+       "O artigo original"
+      ]
+     },
+     "right": {
+      "title": "De segunda mão",
+      "items": [
+       "Resumo de blog",
+       "Resposta de fórum",
+       "Outra resposta de IA"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "documentação oficial",
+      "resumo de blog",
+      "resposta de IA"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "id": "s15",
+     "v": "quote",
+     "say": "Uma fonte de segunda mão pode apontar o caminho até a fonte, mas não é a prova em si.",
+     "tag": "UM INDÍCIO, NÃO PROVA",
+     "text": "Segunda mão aponta o caminho. Não é prova.",
+     "beats": [
+      "apontar o caminho",
+      "fonte",
+      "não é a prova"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "id": "s16",
+     "v": "terminal",
+     "say": "Como buscar: pegue uma frase exata da resposta, some o nome da organização e abra a página original.",
+     "title": "BUSQUE ASSIM",
+     "nodes": [
+      "Frase exata",
+      "Organização",
+      "Página original"
+     ],
+     "caption": "Abra o original, não um resumo",
+     "beats": [
+      "frase exata",
+      "nome da organização",
+      "página original"
+     ],
+     "term": {
+      "title": "ilustração",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "\"frase exata\" + nome da organização"
+       },
+       {
+        "out": "abra a página original, não um resumo"
+       }
+      ]
+     },
+     "src": "https://cor.inquirygroup.org/"
+    },
+    {
+     "id": "s17",
+     "v": "flow",
+     "say": "Não achou nada após uns dois minutos? Marque a afirmação como não verificada, descarte ou diga claramente que não conseguiu confirmar.",
+     "title": "NÃO ACHOU NADA?",
+     "nodes": [
+      "Sem fonte primária",
+      "Marque como não verificada",
+      "Descarte ou avise"
+     ],
+     "caption": "Sem fonte, sem afirmação",
+     "beats": [
+      "não achou nada",
+      "não verificada",
+      "diga claramente"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Nomes, datas, números",
+   "scenes": [
+    {
+     "id": "s18",
+     "v": "quote",
+     "say": "O passo três parece chato, mas é o mais útil. Compare cada nome, data e número com a fonte.",
+     "tag": "PASSO 3: IGUAL AO ORIGINAL",
+     "text": "Mesmo nome. Mesma data. Mesmo número.",
+     "beats": [
+      "chato",
+      "mais útil",
+      "nome, data e número"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s19",
+     "v": "flow",
+     "say": "Faça caractere por caractere: copie o detalhe da resposta, ache-o na página e compare lado a lado.",
+     "title": "CARACTERE POR CARACTERE",
+     "nodes": [
+      "Copie da resposta",
+      "Ache na página",
+      "Compare lado a lado"
+     ],
+     "caption": "Cada caractere conta",
+     "beats": [
+      "copie",
+      "ache-o na página",
+      "lado a lado"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s20",
+     "v": "points",
+     "say": "Atenção a pequenos desvios: um nome parecido mas errado, um ano errado por um, um número que mudou, uma unidade trocada.",
+     "title": "ATENÇÃO AOS DESVIOS",
+     "items": [
+      "Nome parecido, mas errado",
+      "Ano errado por um",
+      "Número que mudou",
+      "Unidade trocada"
+     ],
+     "beats": [
+      "nome parecido",
+      "ano errado por um",
+      "número que mudou",
+      "unidade trocada"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s21",
+     "v": "quote",
+     "say": "Como minutos virando horas. Erros pequenos passam, porque a frase continua soando certa.",
+     "tag": "PEQUENO DESVIO",
+     "text": "Erros pequenos passam.",
+     "beats": [
+      "minutos",
+      "horas",
+      "passam"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s22",
+     "v": "stat",
+     "say": "O próprio guia da Anthropic avisa que suas técnicas reduzem bastante as alucinações, mas não as eliminam.",
+     "value": "REDUZ, NÃO ELIMINA",
+     "label": "guia da Anthropic sobre alucinações",
+     "beats": [
+      "guia da Anthropic",
+      "reduzem",
+      "não as eliminam"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s23",
+     "v": "quote",
+     "say": "Por isso o conselho do guia é claro: valide sempre as informações críticas, principalmente em decisões de alto risco.",
+     "tag": "O CONSELHO DO GUIA",
+     "text": "Valide sempre as informações críticas.",
+     "beats": [
+      "conselho do guia",
+      "valide",
+      "alto risco"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Citações e links",
+   "scenes": [
+    {
+     "id": "s24",
+     "v": "quote",
+     "say": "Passo quatro: faça a IA ajudar. Peça a citação exata e o link por trás de cada afirmação.",
+     "tag": "PASSO 4: CITAÇÕES, LINKS",
+     "text": "Cite a frase exata. Dê o link.",
+     "beats": [
+      "IA ajudar",
+      "citação exata",
+      "link"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s25",
+     "v": "flow",
+     "say": "O guia da Anthropic recomenda: o modelo acha uma citação de apoio para cada afirmação e retira as que não consegue sustentar.",
+     "title": "CITE OU RETIRE",
+     "nodes": [
+      "Cada afirmação",
+      "Ache uma citação de apoio",
+      "Sem citação: retire"
+     ],
+     "caption": "Do guia da Anthropic",
+     "beats": [
+      "citação de apoio",
+      "cada afirmação",
+      "retira"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s26",
+     "v": "terminal",
+     "say": "Copie este prompt. Para cada afirmação, uma citação exata e um link. Se não houver, retire. E permita dizer não tenho certeza.",
+     "title": "UM PROMPT PARA COPIAR",
+     "nodes": [
+      "Cite cada afirmação",
+      "Inclua um link",
+      "Permita a dúvida"
+     ],
+     "caption": "Copie como está",
+     "beats": [
+      "citação exata",
+      "link",
+      "retire",
+      "não tenho certeza"
+     ],
+     "term": {
+      "title": "ilustração",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Para cada afirmação: uma citação exata e um link."
+       },
+       {
+        "out": "Se não achar, diga e retire a afirmação."
+       },
+       {
+        "out": "Onde não tiver certeza, diga que não tem certeza."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s27",
+     "v": "quote",
+     "say": "Mas citação e link são só palavras até você abrir. Então clique em cada link.",
+     "tag": "ABRA",
+     "text": "Um link é pista, não prova. Abra.",
+     "beats": [
+      "só palavras",
+      "abrir",
+      "clique em cada link"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s28",
+     "v": "points",
+     "say": "Clique no link, busque a citação na página e, se a página não disser isso, a afirmação falha.",
+     "title": "COMO ABRIR",
+     "items": [
+      "Clique no link",
+      "Busque a citação na página",
+      "Não está lá: a afirmação falha"
+     ],
+     "beats": [
+      "clique no link",
+      "busque a citação",
+      "afirmação falha"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s29",
+     "v": "stat",
+     "say": "Isso não é teoria. Em junho de dois mil e vinte e três, um tribunal federal de Nova York multou dois advogados e a firma em cinco mil dólares.",
+     "value": "US$ 5.000",
+     "label": "multa do tribunal federal: dois advogados e a firma",
+     "beats": [
+      "não é teoria",
+      "tribunal federal",
+      "cinco mil dólares"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "id": "s30",
+     "v": "quote",
+     "say": "Eles tinham apresentado uma petição citando decisões judiciais que não existiam. A decisão é datada de vinte e dois de junho de dois mil e vinte e três.",
+     "tag": "MATA CONTRA AVIANCA",
+     "text": "Decisões judiciais que não existiam.",
+     "beats": [
+      "petição",
+      "não existiam",
+      "vinte e dois de junho"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "id": "s31",
+     "v": "quote",
+     "say": "O advogado até perguntou ao chatbot se Varghese era um caso real. Ele disse que sim, que dava para achar em bases jurídicas. Não era.",
+     "tag": "O QUE O ADVOGADO PERGUNTOU",
+     "text": "Varghese é um caso real?",
+     "beats": [
+      "Varghese",
+      "disse que sim",
+      "bases jurídicas"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "id": "s32",
+     "v": "flow",
+     "say": "A lição: perguntar à mesma IA se ela está certa não é conferir. Um sim da IA não é uma fonte.",
+     "title": "POR QUE PERGUNTAR DE NOVO FALHA",
+     "nodes": [
+      "Pergunte à mesma IA",
+      "Ela diz que sim",
+      "Não é fonte"
+     ],
+     "caption": "Um sim da IA não é fonte",
+     "beats": [
+      "mesma IA",
+      "não é conferir",
+      "não é uma fonte"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "id": "s33",
+     "v": "quote",
+     "say": "O juiz foi justo. Ele escreveu que não há nada de inerentemente impróprio em usar uma ferramenta confiável de inteligência artificial como apoio.",
+     "tag": "AS PALAVRAS DO TRIBUNAL",
+     "text": "Nada impróprio em usar uma IA confiável.",
+     "beats": [
+      "juiz foi justo",
+      "nada de inerentemente impróprio",
+      "confiável"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "id": "s34",
+     "v": "points",
+     "say": "Mas os advogados mantêm o papel de guardiões, garantindo que seus documentos sejam precisos. No seu próprio trabalho, o guardião é você.",
+     "title": "VOCÊ É O GUARDIÃO",
+     "items": [
+      "Ferramenta de IA: pode usar",
+      "Advogados: guardiões",
+      "Seu trabalho: você confere"
+     ],
+     "beats": [
+      "papel de guardiões",
+      "precisos",
+      "seu próprio trabalho"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    }
+   ]
+  },
+  {
+   "title": "Leia lateralmente",
+   "scenes": [
+    {
+     "id": "s35",
+     "v": "quote",
+     "say": "O passo cinco é para fontes que você não conhece. Não estude essa página com mais afinco. Saia dela.",
+     "tag": "PASSO 5: LEIA AO LADO",
+     "text": "Saia da página. Abra novas abas.",
+     "beats": [
+      "passo cinco",
+      "não conhece",
+      "saia dela"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
+    },
+    {
+     "id": "s36",
+     "v": "flow",
+     "say": "Abra novas abas e veja o que outros dizem sobre quem está por trás. Isso se chama leitura lateral.",
+     "title": "LEITURA LATERAL",
+     "nodes": [
+      "Saia da página",
+      "Abra novas abas",
+      "Quem está por trás?"
+     ],
+     "caption": "Confira a fonte, não só a página",
+     "beats": [
+      "novas abas",
+      "quem está por trás",
+      "leitura lateral"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
+    },
+    {
+     "id": "s37",
+     "v": "compare",
+     "say": "Pesquisadores de Stanford compararam checadores profissionais com historiadores e universitários. Os checadores foram muito mais difíceis de enganar.",
+     "title": "QUEM É ENGANADO",
+     "left": {
+      "title": "Historiadores, estudantes",
+      "items": [
+       "Leem uma página a fundo",
+       "Mais fáceis de enganar"
+      ]
+     },
+     "right": {
+      "title": "Checadores",
+      "items": [
+       "Leem lateralmente",
+       "Mais difíceis de enganar"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "checadores",
+      "historiadores",
+      "difíceis de enganar"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
+    },
+    {
+     "id": "s38",
+     "v": "points",
+     "say": "O currículo gratuito Civic Online Reasoning faz três perguntas. Quem está por trás? Qual é a evidência? O que os outros dizem?",
+     "title": "3 PERGUNTAS",
+     "items": [
+      "Quem está por trás?",
+      "Qual é a evidência?",
+      "O que os outros dizem?"
+     ],
+     "beats": [
+      "três perguntas",
+      "quem está por trás",
+      "evidência",
+      "outros dizem"
+     ],
+     "src": "https://cor.inquirygroup.org/"
+    },
+    {
+     "id": "s39",
+     "v": "stat",
+     "say": "Dá para aprender rápido? Num experimento aleatório com cerca de quinhentos estudantes, seis aulas de cinquenta minutos ajudaram.",
+     "value": "~500 ESTUDANTES",
+     "label": "experimento aleatório, seis aulas de 50 minutos",
+     "beats": [
+      "aprender rápido",
+      "quinhentos estudantes",
+      "seis aulas de cinquenta minutos"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
+    },
+    {
+     "id": "s40",
+     "v": "stat",
+     "say": "Depois dessas aulas, os estudantes tinham o dobro de chance de identificar sites questionáveis.",
+     "value": "2X",
+     "label": "mais chance de identificar sites questionáveis",
+     "beats": [
+      "depois dessas aulas",
+      "o dobro de chance",
+      "sites questionáveis"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
+    },
+    {
+     "id": "s41",
+     "v": "compare",
+     "say": "A boa notícia: o dobro de chance, após seis aulas, com currículo gratuito. O limite: só metade dos pontos, sobre sites, não sobre IA.",
+     "title": "BOA NOTÍCIA, LIMITE HONESTO",
+     "left": {
+      "title": "A boa notícia",
+      "items": [
+       "O dobro de chance",
+       "Só seis aulas",
+       "Currículo gratuito"
+      ]
+     },
+     "right": {
+      "title": "O limite",
+      "items": [
+       "Metade dos pontos",
+       "Sobre sites",
+       "Não sobre IA"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "o dobro de chance",
+      "currículo gratuito",
+      "metade dos pontos"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
+    },
+    {
+     "id": "s42",
+     "v": "flow",
+     "say": "Aplique à IA. A resposta cita uma fonte que você não conhece? Abra uma nova aba, veja quem a mantém e quem concorda.",
+     "title": "APLIQUE À IA",
+     "nodes": [
+      "Fonte desconhecida na resposta",
+      "Abra uma nova aba",
+      "Quem mantém? Quem concorda?"
+     ],
+     "caption": "Confira a fonte, não só a afirmação",
+     "beats": [
+      "aplique à IA",
+      "nova aba",
+      "quem a mantém"
+     ],
+     "src": "https://cor.inquirygroup.org/"
+    }
+   ]
+  },
+  {
+   "title": "Aprofunde: uma conferência na prática",
+   "scenes": [
+    {
+     "id": "s43",
+     "v": "title",
+     "say": "Agora, uma conferência na prática. Suponha que uma IA diga que um estudo de Stanford deixou estudantes dez vezes melhores após uma aula. Isso é inventado.",
+     "lines": [
+      "UMA CONFERÊNCIA",
+      "NA PRÁTICA"
+     ],
+     "tag": "UMA RESPOSTA INVENTADA",
+     "beats": [
+      "conferência na prática",
+      "dez vezes melhores",
+      "inventado"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+     "layer": "expert"
+    },
+    {
+     "id": "s44",
+     "v": "points",
+     "say": "Passo um: escolha as afirmações. Quem fez o estudo, quanto melhor ficaram e após quantas aulas.",
+     "title": "AS 3 AFIRMAÇÕES",
+     "items": [
+      "Stanford fez",
+      "Dez vezes melhores",
+      "Após uma aula"
+     ],
+     "beats": [
+      "quem fez",
+      "quanto melhor",
+      "quantas aulas"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+     "layer": "expert"
+    },
+    {
+     "id": "s45",
+     "v": "compare",
+     "say": "A página de Stanford diz cerca de quinhentos estudantes, seis aulas de cinquenta minutos e o dobro de chance. Não dez vezes, não uma aula.",
+     "title": "A IA DISSE, A FONTE DIZ",
+     "left": {
+      "title": "A IA disse (inventado)",
+      "items": [
+       "Dez vezes melhores",
+       "Uma aula",
+       "Tamanho desconhecido"
+      ]
+     },
+     "right": {
+      "title": "A fonte diz",
+      "items": [
+       "O dobro de chance",
+       "6 aulas de 50 min",
+       "Cerca de 500 estudantes"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "quinhentos estudantes",
+      "o dobro de chance",
+      "não dez vezes"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+     "layer": "expert"
+    },
+    {
+     "id": "s46",
+     "v": "stat",
+     "say": "Veredito: duas das três afirmações falham. Só Stanford como fonte se sustenta.",
+     "value": "2 DE 3",
+     "label": "afirmações falham na conferência",
+     "beats": [
+      "veredito",
+      "duas das três",
+      "Stanford"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
+     "layer": "expert"
+    },
+    {
+     "id": "s47",
+     "v": "flow",
+     "say": "Um truque extra do guia da Anthropic: rode o mesmo prompt várias vezes e compare as respostas.",
+     "title": "RODE VÁRIAS VEZES",
+     "nodes": [
+      "Rode várias vezes",
+      "Compare as respostas",
+      "Diferenças: suspeite"
+     ],
+     "caption": "Divergência é um alerta",
+     "beats": [
+      "truque extra",
+      "várias vezes",
+      "compare"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    },
+    {
+     "id": "s48",
+     "v": "quote",
+     "say": "Se as respostas divergem num nome ou num número, trate esse ponto como suspeito. Mas só a concordância não prova a verdade.",
+     "tag": "CONCORDÂNCIA NÃO É PROVA",
+     "text": "Divergência é alerta. Concordância não é prova.",
+     "beats": [
+      "divergem",
+      "suspeito",
+      "só a concordância"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    },
+    {
+     "id": "s49",
+     "v": "points",
+     "say": "Limites honestos: fatos que mudam, como preços, precisam de data na fonte. Para saúde, direito ou dinheiro, consulte também um profissional.",
+     "title": "QUANDO NÃO BASTA",
+     "items": [
+      "Preços mudam: veja a data",
+      "Saúde, direito, dinheiro: consulte um profissional"
+     ],
+     "beats": [
+      "preços",
+      "data",
+      "profissional"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "A partir de agora, confira antes de colar",
+   "scenes": [
+    {
+     "id": "s50",
+     "v": "quote",
+     "say": "No próximo episódio: golpes feitos com IA. Inscreva-se para não perder.",
+     "tag": "PRÓXIMO EPISÓDIO",
+     "text": "A seguir: golpes feitos com IA",
+     "beats": [
+      "próximo episódio",
+      "golpes feitos com IA",
+      "inscreva-se"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s51",
+     "v": "points",
+     "say": "Resumindo: escolha três afirmações, ache uma fonte primária, compare os detalhes, abra citações e links, e leia lateralmente.",
+     "title": "RESUMO",
+     "items": [
+      "Escolha 3 afirmações",
+      "Ache a fonte primária",
+      "Compare nomes, datas, números",
+      "Abra citações e links",
+      "Fonte desconhecida: leia ao lado"
+     ],
+     "beats": [
+      "resumindo",
+      "três afirmações",
+      "fonte primária",
+      "citações e links",
+      "lateralmente"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s52",
+     "v": "flow",
+     "say": "Experimente agora: abra sua última resposta de IA, escolha três afirmações e confira uma numa fonte primária.",
+     "title": "EXPERIMENTE AGORA",
+     "nodes": [
+      "Abra sua última resposta de IA",
+      "Escolha 3 afirmações",
+      "Confira 1 numa fonte"
+     ],
+     "caption": "Cinco minutos, a partir de hoje",
+     "beats": [
+      "experimente agora",
+      "três afirmações",
+      "confira uma"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s53",
+     "v": "quote",
+     "say": "Um sim do chatbot custou cinco mil dólares. Então, da próxima vez, escolha três afirmações, ache a fonte e compare cada detalhe.",
+     "tag": "RESUMO",
+     "text": "Escolha três afirmações, ache a fonte, confira cada detalhe.",
+     "beats": [
+      "cinco mil dólares",
+      "da próxima vez",
+      "cada detalhe"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    }
+   ]
+  }
+ ],
+ "format": "mistakes",
  "value_types": [
   "decision_framework",
   "checklist",
@@ -46,605 +1035,5 @@
    "claim": "Decisão de Mata v. Avianca, de 22 de junho de 2023: o advogado perguntou a um chatbot se um caso era real e ele disse que sim; multa de 5 mil dólares; nada impróprio em usar uma IA confiável, mas os advogados devem garantir a exatidão"
   }
  ],
- "native_review": false,
- "chapters": [
-  {
-   "title": "Introdução",
-   "intro": true,
-   "scenes": [
-    {
-     "v": "title",
-     "say": "A sua IA fala com muita certeza, mas ela está certa? Parecer seguro não é prova. No fim deste vídeo, você terá uma rotina de cinco minutos para conferir qualquer resposta da IA antes de usá-la.",
-     "lines": [
-      "A IA FALA COM",
-      "TANTA CERTEZA..."
-     ],
-     "tag": "A CONFERÊNCIA DE 5 MINUTOS",
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "compare",
-     "say": "O erro mais comum é este: a pessoa lê uma resposta redondinha, concorda com a cabeça e cola no e-mail ou no relatório. O hábito melhor é tratar a resposta como rascunho e conferir as poucas partes que fariam estrago se estivessem erradas.",
-     "title": "DOIS HÁBITOS",
-     "left": {
-      "title": "Copiar e colar",
-      "items": [
-       "Ler uma vez",
-       "Concordar com a cabeça",
-       "Colar no texto"
-      ]
-     },
-     "right": {
-      "title": "Rascunho e conferência",
-      "items": [
-       "Tratar como rascunho",
-       "Escolher as afirmações-chave",
-       "Conferir, depois usar"
-      ]
-     },
-     "bad_left": true,
-     "beats": [
-      "concorda",
-      "rascunho"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "points",
-     "say": "Esta é a rotina, em cinco passos. Escolha as três afirmações que importam. Ache uma fonte primária para cada uma. Confira nomes, datas e números. Peça citações e links, e abra todos. E, se a fonte for desconhecida, faça a leitura lateral. Cabe em cinco minutos, e vou mostrar um exemplo real.",
-     "title": "5 PASSOS",
-     "items": [
-      "Escolha 3 afirmações",
-      "Ache uma fonte primária",
-      "Confira nomes, datas, números",
-      "Peça citações, abra os links",
-      "Fonte desconhecida: leia na lateral"
-     ],
-     "beats": [
-      "três afirmações",
-      "fonte primária",
-      "lateral"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    }
-   ]
-  },
-  {
-   "title": "Escolha três afirmações",
-   "scenes": [
-    {
-     "v": "quote",
-     "say": "Passo um: não confira tudo, confira o que importa. Pergunte-se quais afirmações mudariam a sua decisão se estivessem erradas. Em geral são três, raramente mais.",
-     "tag": "PASSO 1: SEJA SELETIVO",
-     "text": "Qual afirmação, se errada, muda minha decisão?",
-     "beats": [
-      "importa",
-      "decisão"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "points",
-     "say": "Quais afirmações escolher? As que dá para conferir e que doem se estiverem erradas. Nomes de pessoas e grupos. Datas. Números e preços. E qualquer citação ou referência, porque essas são fáceis de inventar.",
-     "title": "O QUE ESCOLHER",
-     "items": [
-      "Nomes de pessoas e grupos",
-      "Datas e lugares",
-      "Números e preços",
-      "Citações e referências"
-     ],
-     "beats": [
-      "Nomes",
-      "Números",
-      "citação"
-     ],
-     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
-    }
-   ]
-  },
-  {
-   "title": "Ache a fonte primária",
-   "scenes": [
-    {
-     "v": "quote",
-     "say": "Passo dois: ache uma fonte primária. É o lugar onde o fato foi registrado pela primeira vez. O texto de uma lei, uma página oficial, um artigo científico, uma decisão judicial ou a documentação da própria empresa.",
-     "tag": "PASSO 2: FONTE PRIMÁRIA",
-     "text": "Vá onde o fato foi escrito pela primeira vez.",
-     "beats": [
-      "fonte primária",
-      "decisão judicial"
-     ],
-     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
-    },
-    {
-     "v": "compare",
-     "say": "Primária é a documentação oficial, a decisão do tribunal, o artigo original. De segunda mão é o resumo de um blog, a resposta de um fórum ou outra resposta de IA. A segunda mão pode apontar para a fonte, mas não é a prova.",
-     "title": "PRIMÁRIA OU NÃO",
-     "left": {
-      "title": "Primária",
-      "items": [
-       "Documentação oficial",
-       "A decisão do tribunal",
-       "O artigo original"
-      ]
-     },
-     "right": {
-      "title": "De segunda mão",
-      "items": [
-       "Resumo num blog",
-       "Resposta de fórum",
-       "Outra resposta de IA"
-      ]
-     },
-     "bad_left": false,
-     "beats": [
-      "resumo",
-      "prova"
-     ],
-     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
-    },
-    {
-     "v": "terminal",
-     "say": "Veja como buscar: pegue uma frase exata da resposta, junte o nome da organização e abra a página original. Não pare no resumo de outra pessoa.",
-     "title": "BUSQUE ASSIM",
-     "nodes": [
-      "Frase exata",
-      "Organização",
-      "Página original"
-     ],
-     "caption": "Um minuto basta para tentar",
-     "term": {
-      "title": "ilustração",
-      "cwd": "~",
-      "lines": [
-       {
-        "cmd": "\"frase exata\" + nome da organização"
-       },
-       {
-        "out": "abra a página original, não um resumo"
-       }
-      ]
-     },
-     "beats": [
-      "frase exata",
-      "página original"
-     ],
-     "src": "https://cor.inquirygroup.org/"
-    },
-    {
-     "v": "flow",
-     "say": "Se, depois de uns dois minutos, você não achar fonte primária, não se convença sozinho. Marque a afirmação como não verificada e descarte, ou diga com clareza que não conseguiu confirmar.",
-     "title": "NÃO ACHOU?",
-     "nodes": [
-      "Sem fonte primária",
-      "Marque como não verificado",
-      "Descarte ou avise"
-     ],
-     "caption": "Sem fonte, sem afirmação",
-     "beats": [
-      "não verificada",
-      "clareza"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    }
-   ]
-  },
-  {
-   "title": "Nomes, datas e números",
-   "scenes": [
-    {
-     "v": "quote",
-     "say": "O passo três parece chato, e é o mais útil. Compare o nome, a data e o número da IA com os da fonte, caractere por caractere.",
-     "tag": "PASSO 3: IGUAL AO ORIGINAL",
-     "text": "Mesmo nome. Mesma data. Mesmo número.",
-     "beats": [
-      "nome",
-      "número"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "points",
-     "say": "Cuidado com o desvio pequeno. Um nome parecido, mas errado. Um ano a mais ou a menos. Um número que mudou um pouco. Ou uma unidade trocada, como minutos virando horas. Os erros pequenos são os que passam.",
-     "title": "CUIDADO COM O DESVIO PEQUENO",
-     "items": [
-      "Um nome parecido, mas errado",
-      "Um ano a mais ou a menos",
-      "Um número que se mexeu",
-      "Uma unidade trocada"
-     ],
-     "beats": [
-      "ano",
-      "unidade"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "stat",
-     "say": "O guia da própria Anthropic sobre reduzir alucinações termina com um aviso. Essas técnicas reduzem bastante as alucinações, mas não as eliminam. Por isso, sempre valide as informações críticas, principalmente em decisões de alto risco.",
-     "value": "VALIDE",
-     "label": "as informações críticas, mesmo com todos os truques",
-     "beats": [
-      "aviso",
-      "alto risco"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    }
-   ]
-  },
-  {
-   "title": "Citações e links",
-   "scenes": [
-    {
-     "v": "quote",
-     "say": "Passo quatro: peça ajuda à própria IA. Peça a citação exata e o link por trás de cada afirmação. O guia da Anthropic recomenda que o modelo ache uma citação de apoio para cada afirmação e retire as que não conseguir sustentar.",
-     "tag": "PASSO 4: CITAÇÕES E LINKS",
-     "text": "Cite a frase exata. Me dê o link.",
-     "beats": [
-      "citação exata",
-      "link",
-      "retire"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "terminal",
-     "say": "Aqui vai um pedido que você pode copiar. Para cada afirmação, dê a citação exata e um link. Se não achar, diga e retire a afirmação. E dê licença para ela dizer que não tem certeza.",
-     "title": "UM PEDIDO PARA COPIAR",
-     "nodes": [
-      "Cite cada afirmação",
-      "Inclua um link",
-      "Permita a dúvida"
-     ],
-     "caption": "Copie do jeito que está",
-     "term": {
-      "title": "ilustração",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "Para cada afirmação: citação exata e link."
-       },
-       {
-        "out": "Se não achar, diga e retire a afirmação."
-       },
-       {
-        "out": "Onde não tiver certeza, diga que não tem certeza."
-       }
-      ]
-     },
-     "beats": [
-      "link",
-      "certeza"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "quote",
-     "say": "Mas tem uma pegadinha. Citação e link são só palavras até você abrir. Clique em cada link. Busque a citação na página. Se a página não diz aquilo, a afirmação reprovou.",
-     "tag": "CONFIRA NA PÁGINA",
-     "text": "Link é pista, não prova. Abra.",
-     "beats": [
-      "Clique",
-      "página"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "stat",
-     "say": "Isso não é teoria. Em junho de 2023, um tribunal federal em Nova York multou dois advogados e o escritório deles em 5 mil dólares, porque apresentaram uma petição citando decisões judiciais que não existiam. A decisão é de 22 de junho de 2023.",
-     "value": "US$ 5.000",
-     "label": "de multa por apresentar casos falsos criados pela IA",
-     "beats": [
-      "tribunal federal",
-      "5 mil dólares",
-      "não existiam"
-     ],
-     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
-    },
-    {
-     "v": "quote",
-     "say": "O advogado chegou a perguntar ao chatbot se Varghese era um caso real, e ele disse que sim. A decisão registra que o chatbot respondeu que os casos eram reais e podiam ser achados em bases de dados jurídicas. Não podiam.",
-     "tag": "O QUE O ADVOGADO PERGUNTOU",
-     "text": "Varghese é um caso real?",
-     "beats": [
-      "Varghese",
-      "reais",
-      "bases de dados"
-     ],
-     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
-    },
-    {
-     "v": "flow",
-     "say": "Aqui está a lição. Perguntar à mesma IA se ela está certa não é conferir. Ela disse que os casos eram reais, mas essa resposta não é uma fonte.",
-     "title": "POR QUE PERGUNTAR DE NOVO NÃO ADIANTA",
-     "nodes": [
-      "Pergunte à mesma IA",
-      "Ela diz que é real",
-      "Não é prova"
-     ],
-     "caption": "O sim da IA não é fonte",
-     "beats": [
-      "Perguntar",
-      "fonte"
-     ],
-     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
-    },
-    {
-     "v": "quote",
-     "say": "O juiz foi justo. Escreveu que não há nada de impróprio, em si, em usar uma ferramenta de inteligência artificial confiável como apoio. Mas os advogados continuam com o papel de filtro para garantir que o que apresentam está correto. No seu trabalho, o filtro é você.",
-     "tag": "AS PALAVRAS DO TRIBUNAL",
-     "text": "Nada de impróprio em usar uma IA confiável.",
-     "beats": [
-      "justo",
-      "impróprio",
-      "filtro"
-     ],
-     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
-    }
-   ]
-  },
-  {
-   "title": "Leitura lateral",
-   "scenes": [
-    {
-     "v": "quote",
-     "say": "O passo cinco serve para fontes que você não conhece. Não estude aquela página com mais afinco. Saia dela. Abra novas abas e pergunte o que os outros dizem sobre quem está por trás. Isso se chama leitura lateral.",
-     "tag": "PASSO 5: LEIA NA LATERAL",
-     "text": "Saia da página. Abra novas abas.",
-     "beats": [
-      "Saia",
-      "novas abas"
-     ],
-     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
-    },
-    {
-     "v": "stat",
-     "say": "Pesquisadores de Stanford compararam verificadores de fatos profissionais com historiadores e universitários. Os verificadores foram muito mais difíceis de enganar, porque liam lateralmente, enquanto os outros liam a própria página com mais profundidade.",
-     "value": "LATERAL",
-     "label": "verificadores leem na lateral, historiadores leem uma página a fundo",
-     "beats": [
-      "historiadores",
-      "lateralmente"
-     ],
-     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
-    },
-    {
-     "v": "points",
-     "say": "O currículo Civic Online Reasoning, de Stanford, resume tudo em três perguntas. Quem está por trás da informação? Qual é a evidência? E o que as outras fontes dizem?",
-     "title": "3 PERGUNTAS",
-     "items": [
-      "Quem está por trás?",
-      "Qual é a evidência?",
-      "O que as outras fontes dizem?"
-     ],
-     "beats": [
-      "Quem está por trás",
-      "evidência",
-      "outras fontes"
-     ],
-     "src": "https://cor.inquirygroup.org/"
-    },
-    {
-     "v": "stat",
-     "say": "Dá para aprender rápido? Num experimento aleatório com cerca de 500 estudantes, seis aulas de 50 minutos fizeram com que eles tivessem o dobro de chance de identificar sites questionáveis.",
-     "value": "2X",
-     "label": "mais chance de identificar sites duvidosos depois de seis aulas de 50 minutos",
-     "beats": [
-      "500",
-      "seis aulas"
-     ],
-     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
-    },
-    {
-     "v": "compare",
-     "say": "Uma boa notícia, com um limite honesto. O currículo é gratuito, e seis aulas ajudaram. Mas os estudantes ainda ganharam só metade dos pontos, e o estudo era sobre sites, não sobre respostas de IA.",
-     "title": "BOA NOTÍCIA, LIMITE HONESTO",
-     "left": {
-      "title": "A boa notícia",
-      "items": [
-       "O dobro de chance",
-       "Só seis aulas",
-       "Currículo gratuito"
-      ]
-     },
-     "right": {
-      "title": "O limite",
-      "items": [
-       "Metade dos pontos",
-       "Era sobre sites",
-       "Não era sobre IA"
-      ]
-     },
-     "bad_left": false,
-     "beats": [
-      "gratuito",
-      "metade dos pontos"
-     ],
-     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
-    },
-    {
-     "v": "flow",
-     "say": "Veja como aplicar à IA. A resposta cita uma fonte que você não conhece. Abra uma nova aba. Veja quem mantém aquele site e quem mais diz a mesma coisa. Confira a fonte, não só a afirmação.",
-     "title": "APLIQUE À IA",
-     "nodes": [
-      "Fonte desconhecida na resposta",
-      "Abra uma nova aba",
-      "Quem mantém? Quem concorda?"
-     ],
-     "caption": "Confira a fonte, não só a afirmação",
-     "beats": [
-      "nova aba",
-      "quem mantém"
-     ],
-     "src": "https://cor.inquirygroup.org/"
-    }
-   ]
-  },
-  {
-   "title": "Aprofundando",
-   "scenes": [
-    {
-     "v": "title",
-     "say": "Agora uma conferência na prática. Imagine que uma IA diga: um estudo de Stanford mostrou que os alunos ficaram dez vezes melhores em identificar sites falsos depois de uma única aula. Essa frase é inventada para este exemplo. Vamos aplicar a rotina nela.",
-     "lines": [
-      "UMA CONFERÊNCIA",
-      "NA PRÁTICA"
-     ],
-     "tag": "UMA RESPOSTA INVENTADA",
-     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
-     "layer": "expert",
-     "beats": [
-      "Stanford",
-      "inventada",
-      "rotina"
-     ]
-    },
-    {
-     "v": "points",
-     "say": "Passo um: escolher as afirmações. Quem fez o estudo, quanto melhor ficaram e depois de quantas aulas. As três dá para conferir.",
-     "title": "AS 3 AFIRMAÇÕES",
-     "items": [
-      "Stanford fez o estudo",
-      "Dez vezes melhores",
-      "Depois de uma aula"
-     ],
-     "beats": [
-      "Quem fez",
-      "quanto",
-      "aulas"
-     ],
-     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
-     "layer": "expert"
-    },
-    {
-     "v": "compare",
-     "say": "A página de Stanford fala em seis aulas de 50 minutos, cerca de 500 estudantes e o dobro de chance. Então a frase inventada falha no número e nas aulas. Duas das três afirmações estão erradas, e uma está certa.",
-     "title": "A IA DISSE, A FONTE DIZ",
-     "left": {
-      "title": "A IA disse (inventado)",
-      "items": [
-       "10 vezes melhor",
-       "1 aula",
-       "Tamanho desconhecido"
-      ]
-     },
-     "right": {
-      "title": "A fonte diz",
-      "items": [
-       "O dobro de chance",
-       "6 aulas de 50 min",
-       "Cerca de 500 alunos"
-      ]
-     },
-     "bad_left": true,
-     "beats": [
-      "dobro",
-      "500"
-     ],
-     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
-     "layer": "expert"
-    },
-    {
-     "v": "stat",
-     "say": "Essa página traz um limite honesto. Depois do curso, os estudantes ainda ganharam só metade dos pontos possíveis. Uma boa resposta mantém essa ressalva. Uma resposta fraca a deixa de fora.",
-     "value": "METADE",
-     "label": "dos pontos possíveis, mesmo depois do curso",
-     "beats": [
-      "metade",
-      "ressalva"
-     ],
-     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
-     "layer": "expert"
-    },
-    {
-     "v": "flow",
-     "say": "Um truque extra do guia da Anthropic: rode o mesmo pedido várias vezes e compare. Se as respostas divergirem num nome ou num número, trate esse ponto como suspeito. Mas concordância sozinha não prova que é verdade.",
-     "title": "RODE VÁRIAS VEZES",
-     "nodes": [
-      "Pergunte três vezes",
-      "Compare as respostas",
-      "Diferença: desconfie"
-     ],
-     "caption": "Divergência é um alerta",
-     "beats": [
-      "várias vezes",
-      "divergirem"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
-     "layer": "expert"
-    },
-    {
-     "v": "points",
-     "say": "Limites honestos. Opiniões e previsões não têm fonte para conferir. Fatos que mudam, como preços, precisam da data da fonte. E, em escolhas de alto risco sobre saúde, direito ou dinheiro, consulte também um profissional qualificado.",
-     "title": "QUANDO NÃO BASTA",
-     "items": [
-      "Opiniões: nada para conferir",
-      "Preços mudam: veja a data",
-      "Alto risco: ouça um profissional"
-     ],
-     "beats": [
-      "Opiniões",
-      "data",
-      "profissional"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
-     "layer": "expert"
-    }
-   ]
-  },
-  {
-   "title": "Resumo",
-   "scenes": [
-    {
-     "v": "points",
-     "say": "Resumindo. Escolha três afirmações que importam. Ache uma fonte primária. Confira se nomes, datas e números batem. Peça citações e links, e abra todos. E faça a leitura lateral quando a fonte for desconhecida.",
-     "title": "RESUMO",
-     "items": [
-      "Escolha 3 afirmações",
-      "Ache uma fonte primária",
-      "Iguale nomes, datas, números",
-      "Abra citações e links",
-      "Fonte desconhecida: leia na lateral"
-     ],
-     "beats": [
-      "três afirmações",
-      "fonte primária"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "flow",
-     "say": "Uma sugestão de tempo, que é regra prática nossa, não um estudo. Um minuto para escolher as afirmações. Dois para achar fontes. Dois para comparar e abrir os links.",
-     "title": "OS 5 MINUTOS (SUGESTÃO)",
-     "nodes": [
-      "1 min: escolher 3",
-      "2 min: achar fontes",
-      "2 min: comparar, abrir links"
-     ],
-     "caption": "Nossa regra prática, ajuste como quiser",
-     "beats": [
-      "Um minuto",
-      "Dois"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "points",
-     "say": "Então, a sua IA está certa? Agora você descobre em cinco minutos. Faça isto hoje: pegue a última resposta da IA, escolha três afirmações e confira uma delas numa fonte primária.",
-     "title": "FAÇA AGORA",
-     "items": [
-      "Abra a última resposta da IA",
-      "Escolha 3 afirmações",
-      "Ache 1 fonte primária",
-      "Não bateu? Corrija"
-     ],
-     "beats": [
-      "IA",
-      "três afirmações"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    }
-   ]
-  }
- ]
+ "native_review": false
 }

@@ -17,22 +17,48 @@
  },
  "chapters": [
   {
-   "title": "Pengantar",
+   "title": "Satu cek chatbot, lima ribu dolar",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "AI-mu terdengar yakin, tapi benarkah? Cek 5 menit bisa menjawabnya, karena terdengar yakin belum tentu bukti. Di akhir video ini, kamu punya rutinitas lima menit untuk mengecek jawaban AI apa pun sebelum dipakai.",
+     "say": "Satu cek chatbot, denda lima ribu dolar? Pada tahun dua ribu dua puluh tiga, dua pengacara percaya pada jawaban ya dari chatbot, padahal kasusnya palsu.",
      "lines": [
-      "AI TERDENGAR YAKIN.",
-      "BENARKAH?"
+      "1 CEK CHATBOT",
+      "DENDA $5.000"
      ],
-     "tag": "CEK 5 MENIT",
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+     "tag": "AI TERDENGAR YAKIN. BENARKAH?",
+     "beats": [
+      "cek chatbot",
+      "denda lima ribu dolar",
+      "dua pengacara"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+     "hook": {
+      "from": 1,
+      "from_label": "CEK CHATBOT",
+      "to": 5000,
+      "to_label": "DOLAR DENDA"
+     }
     },
     {
+     "id": "s02",
+     "v": "quote",
+     "say": "Chatbot bilang kasus-kasus itu nyata. Padahal tidak ada, dan pengadilan federal di New York mendenda para pengacara.",
+     "tag": "KASUS PENGADILAN NYATA",
+     "text": "Chatbot bilang nyata. Kasusnya tidak ada.",
+     "beats": [
+      "kasus-kasus itu nyata",
+      "tidak ada",
+      "pengadilan federal"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "id": "s03",
      "v": "compare",
-     "say": "Ini kesalahan yang paling umum. Orang membaca jawaban yang mulus, mengangguk-angguk, lalu menempelkannya ke email atau laporan. Kebiasaan yang lebih baik: anggap jawaban itu draf, dan cek beberapa bagian yang bakal bermasalah kalau keliru.",
+     "say": "Kesalahannya: baca jawaban yang mulus, manggut-manggut, tempel. Kebiasaan yang benar: anggap itu draf, cek klaim kunci, baru pakai.",
      "title": "DUA KEBIASAAN",
      "left": {
       "title": "Salin dan tempel",
@@ -46,34 +72,69 @@
       "title": "Draf lalu cek",
       "items": [
        "Anggap sebagai draf",
-       "Pilih klaim kunci",
-       "Cek, baru pakai"
+       "Cek klaim kunci",
+       "Baru pakai"
       ]
      },
      "bad_left": true,
      "beats": [
-      "mengangguk",
-      "draf"
+      "manggut-manggut",
+      "draf",
+      "cek klaim kunci"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s04",
      "v": "points",
-     "say": "Ini rutinitasnya, lima langkah. Pilih tiga klaim yang penting. Cari sumber primer untuk masing-masing. Cek nama, tanggal, dan angkanya. Minta kutipan dan tautan, lalu buka. Dan kalau sumbernya asing, baca secara lateral. Semuanya muat dalam lima menit, dan nanti aku tunjukkan contoh nyata.",
+     "say": "Solusinya lima langkah: pilih tiga klaim, temukan sumber primer, cocokkan detail, buka kutipan dan tautan, lalu baca lateral.",
      "title": "5 LANGKAH",
      "items": [
       "Pilih 3 klaim",
-      "Cari sumber primer",
-      "Cek nama, tanggal, angka",
-      "Minta kutipan, buka tautan",
+      "Temukan sumber primer",
+      "Cocokkan nama, tanggal, angka",
+      "Buka kutipan dan tautan",
       "Sumber asing: baca menyamping"
      ],
      "beats": [
       "tiga klaim",
       "sumber primer",
+      "cocokkan",
+      "kutipan dan tautan",
       "lateral"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s05",
+     "v": "flow",
+     "say": "Totalnya lima menit, menurut patokan kami sendiri: satu untuk memilih klaim, dua untuk mencari sumber, dua untuk membandingkan.",
+     "title": "5 MENIT (SARAN)",
+     "nodes": [
+      "1 mnt: pilih klaim",
+      "2 mnt: cari sumber",
+      "2 mnt: bandingkan"
+     ],
+     "caption": "Patokan kami, bukan studi",
+     "beats": [
+      "satu untuk memilih",
+      "dua untuk mencari",
+      "dua untuk membandingkan"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s06",
+     "v": "quote",
+     "say": "Dan di akhir, kita jalankan seluruh rutinitas ini pada jawaban AI karangan, langkah demi langkah.",
+     "tag": "SEBENTAR LAGI",
+     "text": "Contoh cek pada jawaban karangan.",
+     "beats": [
+      "di akhir",
+      "jawaban AI karangan",
+      "langkah demi langkah"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
     }
    ]
   },
@@ -81,89 +142,192 @@
    "title": "Pilih tiga klaim",
    "scenes": [
     {
+     "id": "s07",
      "v": "quote",
-     "say": "Langkah satu: jangan cek semuanya, cek yang penting. Tanyakan pada dirimu klaim mana yang akan mengubah keputusanmu kalau ternyata salah. Biasanya tiga, jarang lebih.",
-     "tag": "LANGKAH 1: PILIH-PILIH",
+     "say": "Langkah satu: jangan cek semuanya. Cek yang penting, yaitu klaim yang mengubah keputusanmu kalau ternyata salah.",
+     "tag": "LANGKAH 1: SELEKTIF",
      "text": "Klaim mana yang, kalau salah, mengubah keputusanku?",
      "beats": [
-      "penting",
+      "jangan cek semuanya",
+      "yang penting",
       "keputusanmu"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s08",
+     "v": "stat",
+     "say": "Menurut aturan kami, biasanya tiga klaim, jarang lebih. Tiga sudah cukup untuk menangkap kesalahan yang merugikan.",
+     "value": "3 KLAIM",
+     "label": "aturan kami: biasanya cukup, jarang lebih",
+     "beats": [
+      "tiga klaim",
+      "jarang lebih",
+      "kesalahan"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s09",
      "v": "points",
-     "say": "Klaim mana yang dipilih? Yang bisa dicek dan berakibat buruk kalau salah. Nama orang dan lembaga. Tanggal. Angka dan harga. Dan setiap kutipan atau sitasi, karena itu gampang dikarang.",
+     "say": "Pilih klaim yang bisa dicek dan yang merugikan kalau salah: nama, tanggal, angka, serta kutipan atau rujukan.",
      "title": "APA YANG DIPILIH",
      "items": [
-      "Nama orang dan lembaga",
+      "Nama orang dan kelompok",
       "Tanggal dan tempat",
       "Angka dan harga",
-      "Kutipan dan sitasi"
+      "Kutipan dan rujukan"
      ],
      "beats": [
-      "Nama",
-      "Angka",
-      "sitasi"
+      "nama",
+      "tanggal",
+      "angka",
+      "rujukan"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "id": "s10",
+     "v": "compare",
+     "say": "Cek yang bisa dicek: nama, tanggal, angka. Opini atau ramalan tidak punya sumber untuk dicek.",
+     "title": "CEK ATAU LEWATI",
+     "left": {
+      "title": "Bisa dicek",
+      "items": [
+       "Sebuah nama",
+       "Sebuah tanggal",
+       "Sebuah angka"
+      ]
+     },
+     "right": {
+      "title": "Tak ada yang dicek",
+      "items": [
+       "Sebuah opini",
+       "Sebuah ramalan"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "nama",
+      "angka",
+      "Opini",
+      "ramalan"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s11",
+     "v": "flow",
+     "say": "Rujukan butuh perhatian ekstra, karena mudah dikarang. Dalam kasus pengadilan itu, yang palsu justru rujukannya.",
+     "title": "KENAPA RUJUKAN",
+     "nodes": [
+      "Muncul dalam jawaban",
+      "Mudah dikarang",
+      "Cek lebih dulu"
+     ],
+     "caption": "Di kasus pengadilan, rujukannya palsu",
+     "beats": [
+      "Rujukan",
+      "mudah dikarang",
+      "kasus pengadilan"
      ],
      "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
     }
    ]
   },
   {
-   "title": "Cari sumber primer",
+   "title": "Temukan sumber primer",
    "scenes": [
     {
+     "id": "s12",
      "v": "quote",
-     "say": "Langkah dua: cari sumber primer. Itu tempat sebuah fakta pertama kali ditulis. Teks undang-undang, halaman resmi, makalah ilmiah, putusan pengadilan, atau dokumentasi milik perusahaan itu sendiri.",
+     "say": "Langkah dua: temukan sumber primer, tempat sebuah fakta pertama kali ditulis.",
      "tag": "LANGKAH 2: SUMBER PRIMER",
-     "text": "Pergi ke tempat fakta itu pertama ditulis.",
+     "text": "Datangi tempat fakta pertama kali ditulis.",
      "beats": [
+      "Langkah dua",
       "sumber primer",
-      "putusan pengadilan"
+      "pertama kali ditulis"
      ],
      "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
     },
     {
+     "id": "s13",
+     "v": "points",
+     "say": "Artinya teks undang-undang, laman resmi, makalah asli, putusan pengadilan, atau dokumentasi milik perusahaan itu sendiri.",
+     "title": "APA YANG DIHITUNG PRIMER",
+     "items": [
+      "Teks undang-undang",
+      "Laman resmi",
+      "Makalah asli",
+      "Putusan pengadilan",
+      "Dokumentasi perusahaan"
+     ],
+     "beats": [
+      "undang-undang",
+      "laman resmi",
+      "makalah asli",
+      "putusan pengadilan",
+      "dokumentasi"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "id": "s14",
      "v": "compare",
-     "say": "Primer artinya dokumen resmi, putusan pengadilan, makalah aslinya. Sekunder artinya ringkasan blog, jawaban forum, atau balasan AI lain. Sumber sekunder bisa menunjukkan arah ke sumbernya, tapi bukan buktinya.",
+     "say": "Primer: dokumentasi resmi, putusan pengadilan, makalah asli. Tangan kedua: ringkasan blog, jawaban forum, jawaban AI lain.",
      "title": "PRIMER ATAU BUKAN",
      "left": {
       "title": "Primer",
       "items": [
-       "Dokumen resmi",
+       "Dokumentasi resmi",
        "Putusan pengadilan",
-       "Makalah aslinya"
+       "Makalah asli"
       ]
      },
      "right": {
-      "title": "Sekunder",
+      "title": "Tangan kedua",
       "items": [
        "Ringkasan blog",
        "Jawaban forum",
-       "Balasan AI"
+       "Jawaban AI lain"
       ]
      },
      "bad_left": false,
      "beats": [
+      "dokumentasi resmi",
       "ringkasan blog",
-      "buktinya"
+      "jawaban AI lain"
      ],
      "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
     },
     {
+     "id": "s15",
+     "v": "quote",
+     "say": "Tangan kedua bisa menunjukkan arah ke sumber, tapi bukan buktinya sendiri.",
+     "tag": "PENUNJUK, BUKAN BUKTI",
+     "text": "Tangan kedua menunjuk arah. Itu bukan bukti.",
+     "beats": [
+      "arah ke sumber",
+      "bukan buktinya"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "id": "s16",
      "v": "terminal",
-     "say": "Cara mencarinya: ambil frasa persis dari jawaban, tambahkan nama organisasinya, lalu buka halaman aslinya. Jangan berhenti di ringkasan orang lain.",
+     "say": "Cara mencari: ambil frasa persis dari jawaban, tambahkan nama organisasinya, lalu buka laman aslinya.",
      "title": "CARI SEPERTI INI",
      "nodes": [
       "Frasa persis",
       "Organisasi",
-      "Halaman asli"
+      "Laman asli"
      ],
-     "caption": "Satu menit cukup untuk mencoba",
+     "caption": "Buka aslinya, bukan ringkasan",
      "beats": [
       "frasa persis",
-      "halaman aslinya"
+      "nama organisasinya",
+      "laman aslinya"
      ],
      "term": {
       "title": "ilustrasi",
@@ -173,16 +337,17 @@
         "cmd": "\"frasa persis\" + nama organisasi"
        },
        {
-        "out": "buka halaman asli, bukan ringkasan"
+        "out": "buka laman asli, bukan ringkasan"
        }
       ]
      },
      "src": "https://cor.inquirygroup.org/"
     },
     {
+     "id": "s17",
      "v": "flow",
-     "say": "Kalau dalam beberapa menit kamu tidak menemukan sumber primer, jangan memaksakan diri percaya. Tandai klaim itu belum terverifikasi, lalu buang, atau katakan terus terang bahwa kamu tidak bisa memastikannya.",
-     "title": "TAK ADA HASIL?",
+     "say": "Tidak ketemu setelah beberapa menit? Tandai klaim itu belum terverifikasi, lalu buang, atau katakan terus terang tidak bisa memastikannya.",
+     "title": "TIDAK KETEMU?",
      "nodes": [
       "Tak ada sumber primer",
       "Tandai belum terverifikasi",
@@ -190,7 +355,8 @@
      ],
      "caption": "Tanpa sumber, tanpa klaim",
      "beats": [
-      "terverifikasi",
+      "Tidak ketemu",
+      "belum terverifikasi",
       "terus terang"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
@@ -201,40 +367,91 @@
    "title": "Nama, tanggal, angka",
    "scenes": [
     {
+     "id": "s18",
      "v": "quote",
-     "say": "Langkah tiga kedengarannya membosankan, tapi paling berguna. Bandingkan nama, tanggal, dan angka dari AI dengan sumbernya, huruf demi huruf.",
+     "say": "Langkah tiga kedengaran membosankan, tapi paling berguna. Bandingkan setiap nama, tanggal, dan angka dengan sumbernya.",
      "tag": "LANGKAH 3: COCOK PERSIS",
      "text": "Nama sama. Tanggal sama. Angka sama.",
      "beats": [
-      "nama",
-      "angka"
+      "membosankan",
+      "paling berguna",
+      "nama, tanggal, dan angka"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s19",
+     "v": "flow",
+     "say": "Lakukan huruf demi huruf: salin detail dari jawaban, temukan di laman itu, lalu bandingkan berdampingan.",
+     "title": "HURUF DEMI HURUF",
+     "nodes": [
+      "Salin dari jawaban",
+      "Temukan di laman",
+      "Bandingkan berdampingan"
+     ],
+     "caption": "Setiap huruf berarti",
+     "beats": [
+      "salin detail",
+      "di laman itu",
+      "berdampingan"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s20",
      "v": "points",
-     "say": "Waspadai pergeseran kecil. Nama yang mirip tapi salah. Tahun yang meleset satu. Angka yang bergeser sedikit. Atau menit yang berubah jadi jam. Kesalahan kecillah yang lolos.",
-     "title": "WASPADAI GESER KECIL",
+     "say": "Waspadai pergeseran kecil: nama mirip tapi salah, tahun meleset satu, angka yang bergeser, satuan yang tertukar.",
+     "title": "WASPADAI PERGESERAN KECIL",
      "items": [
       "Nama mirip tapi salah",
       "Tahun meleset satu",
       "Angka yang bergeser",
-      "Satuan tertukar"
+      "Satuan yang tertukar"
      ],
      "beats": [
-      "tahun",
-      "jam"
+      "nama mirip",
+      "tahun meleset",
+      "angka yang bergeser",
+      "satuan yang tertukar"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "stat",
-     "say": "Panduan Anthropic sendiri soal mengurangi halusinasi ditutup dengan peringatan. Teknik-teknik itu mengurangi halusinasi secara signifikan tapi tidak menghapusnya, jadi selalu validasi informasi penting, terutama untuk keputusan berisiko tinggi.",
-     "value": "VALIDASI",
-     "label": "informasi penting, sehebat apa pun triknya",
+     "id": "s21",
+     "v": "quote",
+     "say": "Seperti menit yang berubah jadi jam. Kesalahan kecil lolos, karena kalimatnya tetap terdengar benar.",
+     "tag": "PERGESERAN KECIL",
+     "text": "Kesalahan kecil lolos.",
      "beats": [
-      "peringatan",
-      "berisiko tinggi"
+      "menit",
+      "jam",
+      "lolos"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s22",
+     "v": "stat",
+     "say": "Panduan resmi Anthropic sendiri memperingatkan: tekniknya mengurangi halusinasi secara signifikan, tetapi tidak menghilangkannya.",
+     "value": "MENGURANGI, BUKAN MENGHILANGKAN",
+     "label": "panduan Anthropic soal halusinasi",
+     "beats": [
+      "Panduan resmi Anthropic",
+      "mengurangi",
+      "tidak menghilangkannya"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s23",
+     "v": "quote",
+     "say": "Jadi saran panduan itu jelas: selalu validasi informasi penting, terutama untuk keputusan yang taruhannya besar.",
+     "tag": "SARAN PANDUAN",
+     "text": "Selalu validasi informasi penting.",
+     "beats": [
+      "saran panduan",
+      "validasi",
+      "taruhannya besar"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     }
@@ -244,28 +461,51 @@
    "title": "Kutipan dan tautan",
    "scenes": [
     {
+     "id": "s24",
      "v": "quote",
-     "say": "Langkah empat: minta AI membantu. Minta kutipan persis dan tautan di balik tiap klaim. Panduan Anthropic menyarankan agar model mencari kutipan pendukung untuk setiap klaim, lalu menarik klaim yang tak bisa dibuktikan.",
+     "say": "Langkah empat: suruh AI membantu. Minta kutipan persis dan tautan di balik setiap klaim.",
      "tag": "LANGKAH 4: KUTIPAN, TAUTAN",
      "text": "Kutip kalimat persisnya. Beri aku tautannya.",
      "beats": [
+      "AI membantu",
       "kutipan persis",
-      "menarik"
+      "tautan"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s25",
+     "v": "flow",
+     "say": "Panduan Anthropic menyarankannya: model mencari kutipan pendukung untuk tiap klaim, dan menarik klaim yang tidak bisa dibuktikan.",
+     "title": "KUTIP ATAU TARIK",
+     "nodes": [
+      "Tiap klaim",
+      "Cari kutipan pendukung",
+      "Tak ada kutipan: tarik"
+     ],
+     "caption": "Dari panduan Anthropic",
+     "beats": [
+      "kutipan pendukung",
+      "tiap klaim",
+      "menarik klaim"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s26",
      "v": "terminal",
-     "say": "Ini prompt yang bisa kamu salin. Untuk tiap klaim, beri kutipan persis dan tautan. Kalau tidak menemukannya, katakan dan tarik klaimnya. Dan beri dia izin untuk bilang tidak yakin.",
+     "say": "Salin prompt ini. Untuk tiap klaim, kutipan persis dan tautan. Kalau tidak ada, tarik. Dan izinkan jawaban tidak yakin.",
      "title": "PROMPT UNTUK DISALIN",
      "nodes": [
       "Kutip tiap klaim",
       "Sertakan tautan",
-      "Boleh tidak yakin"
+      "Izinkan tidak yakin"
      ],
      "caption": "Salin apa adanya",
      "beats": [
+      "kutipan persis",
       "tautan",
+      "tarik",
       "tidak yakin"
      ],
      "term": {
@@ -276,72 +516,129 @@
         "out": "Untuk tiap klaim: kutipan persis dan tautan."
        },
        {
-        "out": "Kalau tak menemukannya, katakan dan tarik klaimnya."
+        "out": "Kalau tidak ketemu, katakan dan tarik klaimnya."
        },
        {
-        "out": "Kalau tidak yakin, bilang tidak yakin."
+        "out": "Kalau kamu tidak yakin, katakan tidak yakin."
        }
       ]
      },
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s27",
      "v": "quote",
-     "say": "Tapi ada jebakannya. Kutipan dan tautan hanyalah kata-kata sampai kamu membukanya. Klik setiap tautan. Cari kutipannya di halaman itu. Kalau halamannya tidak menyebutnya, klaimnya gugur.",
+     "say": "Tapi kutipan dan tautan hanya kata-kata sampai kamu membukanya. Jadi klik setiap tautan.",
      "tag": "BUKA",
-     "text": "Tautan itu petunjuk, bukan bukti. Buka.",
+     "text": "Tautan itu petunjuk, bukan bukti. Bukalah.",
      "beats": [
-      "Klik",
-      "halaman"
+      "hanya kata-kata",
+      "membukanya",
+      "klik setiap tautan"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "stat",
-     "say": "Ini bukan teori. Pada Juni 2023, sebuah pengadilan federal di New York menjatuhkan denda 5.000 dolar kepada dua pengacara dan firmanya, setelah mereka mengajukan berkas yang mengutip putusan pengadilan yang tidak pernah ada. Putusannya bertanggal 22 Juni 2023.",
-     "value": "$5.000",
-     "label": "denda untuk berkas dengan kasus palsu buatan AI",
+     "id": "s28",
+     "v": "points",
+     "say": "Klik tautannya, cari kutipan di laman itu, dan kalau laman tidak menyebutkannya, klaim itu gugur.",
+     "title": "CARA MEMBUKANYA",
+     "items": [
+      "Klik tautannya",
+      "Cari kutipan di laman",
+      "Tidak ada: klaim gugur"
+     ],
      "beats": [
+      "Klik tautannya",
+      "cari kutipan",
+      "klaim itu gugur"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s29",
+     "v": "stat",
+     "say": "Ini bukan teori. Pada Juni dua ribu dua puluh tiga, pengadilan federal di New York mendenda dua pengacara dan firmanya lima ribu dolar.",
+     "value": "$5.000",
+     "label": "denda pengadilan federal: dua pengacara dan firmanya",
+     "beats": [
+      "bukan teori",
       "pengadilan federal",
-      "tidak pernah ada"
+      "lima ribu dolar"
      ],
      "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
     },
     {
+     "id": "s30",
      "v": "quote",
-     "say": "Pengacara itu bahkan bertanya ke chatbot apakah Varghese kasus yang nyata, dan chatbot menjawab ya. Putusan itu mencatat bahwa chatbot membalas kasus-kasus itu nyata dan bisa ditemukan di basis data hukum. Nyatanya tidak bisa.",
-     "tag": "APA YANG DITANYAKAN PENGACARA",
+     "say": "Mereka mengajukan berkas yang mengutip putusan pengadilan yang tidak pernah ada. Putusannya bertanggal dua puluh dua Juni dua ribu dua puluh tiga.",
+     "tag": "MATA LAWAN AVIANCA",
+     "text": "Putusan pengadilan yang tidak ada.",
+     "beats": [
+      "berkas",
+      "tidak pernah ada",
+      "dua puluh dua Juni"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "id": "s31",
+     "v": "quote",
+     "say": "Pengacara itu bahkan bertanya ke chatbot apakah Varghese kasus nyata. Jawabnya ya, bisa ditemukan di basis data hukum. Ternyata tidak.",
+     "tag": "YANG DITANYAKAN PENGACARA",
      "text": "Apakah Varghese kasus nyata?",
      "beats": [
       "Varghese",
+      "Jawabnya ya",
       "basis data hukum"
      ],
      "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
     },
     {
+     "id": "s32",
      "v": "flow",
-     "say": "Ini pelajarannya. Bertanya pada AI yang sama apakah dia benar bukanlah mengecek. Dia bilang kasusnya nyata, tapi jawaban itu bukan sumber.",
-     "title": "KENAPA TANYA ULANG GAGAL",
+     "say": "Pelajarannya: bertanya ke AI yang sama apakah ia benar bukan mengecek. Jawaban ya dari AI bukan sumber.",
+     "title": "KENAPA BERTANYA LAGI GAGAL",
      "nodes": [
       "Tanya AI yang sama",
-      "Dia bilang nyata",
-      "Bukan bukti"
+      "Ia bilang ya",
+      "Bukan sumber"
      ],
      "caption": "Jawaban ya dari AI bukan sumber",
      "beats": [
-      "Bertanya",
-      "sumber"
+      "AI yang sama",
+      "bukan mengecek",
+      "bukan sumber"
      ],
      "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
     },
     {
+     "id": "s33",
      "v": "quote",
-     "say": "Hakimnya bersikap adil. Dia menulis bahwa pada dasarnya tidak ada yang keliru dengan memakai alat kecerdasan buatan yang andal sebagai bantuan. Tapi pengacara tetap berperan sebagai penjaga gerbang untuk memastikan berkasnya akurat. Untuk pekerjaanmu sendiri, kamulah penjaga gerbangnya.",
-     "tag": "KATA PENGADILAN",
-     "text": "Tak ada yang keliru memakai AI yang andal.",
+     "say": "Hakimnya adil. Ia menulis tidak ada yang pada dasarnya salah dalam memakai alat kecerdasan buatan yang andal sebagai bantuan.",
+     "tag": "KATA-KATA PENGADILAN",
+     "text": "Tak ada yang salah memakai alat AI yang andal.",
      "beats": [
       "adil",
-      "penjaga gerbang"
+      "pada dasarnya salah",
+      "andal"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "id": "s34",
+     "v": "points",
+     "say": "Tapi pengacara tetap berperan sebagai penjaga gerbang, memastikan berkasnya akurat. Untuk pekerjaanmu sendiri, kamulah penjaganya.",
+     "title": "KAMU PENJAGA GERBANG",
+     "items": [
+      "Alat AI: boleh dipakai",
+      "Pengacara: penjaga gerbang",
+      "Pekerjaanmu: kamu cek"
+     ],
+     "beats": [
+      "penjaga gerbang",
+      "akurat",
+      "pekerjaanmu sendiri"
      ],
      "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
     }
@@ -351,62 +648,116 @@
    "title": "Baca lateral",
    "scenes": [
     {
+     "id": "s35",
      "v": "quote",
-     "say": "Langkah lima untuk sumber yang tidak kamu kenal. Jangan pelototi halaman itu lebih lama. Tinggalkan. Buka tab baru dan tanyakan apa kata pihak lain tentang siapa di balik halaman itu. Inilah yang disebut membaca lateral.",
+     "say": "Langkah lima untuk sumber yang tidak kamu kenal. Jangan pelajari laman itu lebih keras. Tinggalkan.",
      "tag": "LANGKAH 5: BACA MENYAMPING",
-     "text": "Tinggalkan halaman. Buka tab baru.",
+     "text": "Tinggalkan laman. Buka tab baru.",
      "beats": [
-      "Tinggalkan",
-      "tab baru"
+      "Langkah lima",
+      "tidak kamu kenal",
+      "Tinggalkan"
      ],
      "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
     },
     {
-     "v": "stat",
-     "say": "Peneliti Stanford membandingkan pemeriksa fakta profesional dengan sejarawan dan mahasiswa. Para pemeriksa fakta jauh lebih sulit dikelabui, karena mereka membaca secara lateral, sementara yang lain membaca halamannya sendiri lebih dalam.",
-     "value": "LATERAL",
-     "label": "pemeriksa fakta membaca menyamping, sejarawan membaca satu halaman dalam-dalam",
+     "id": "s36",
+     "v": "flow",
+     "say": "Buka tab baru dan tanyakan apa kata pihak lain tentang siapa di baliknya. Ini disebut membaca lateral.",
+     "title": "MEMBACA LATERAL",
+     "nodes": [
+      "Tinggalkan laman",
+      "Buka tab baru",
+      "Siapa di baliknya?"
+     ],
+     "caption": "Cek sumbernya, bukan hanya lamannya",
      "beats": [
+      "tab baru",
+      "siapa di baliknya",
+      "membaca lateral"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
+    },
+    {
+     "id": "s37",
+     "v": "compare",
+     "say": "Peneliti Stanford membandingkan pemeriksa fakta profesional dengan sejarawan dan mahasiswa. Pemeriksa fakta jauh lebih sulit dikelabui.",
+     "title": "SIAPA YANG TERKELABUI",
+     "left": {
+      "title": "Sejarawan, mahasiswa",
+      "items": [
+       "Baca satu laman mendalam",
+       "Lebih mudah dikelabui"
+      ]
+     },
+     "right": {
+      "title": "Pemeriksa fakta",
+      "items": [
+       "Membaca lateral",
+       "Lebih sulit dikelabui"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "pemeriksa fakta",
       "sejarawan",
-      "lateral"
+      "sulit dikelabui"
      ],
      "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
     },
     {
+     "id": "s38",
      "v": "points",
-     "say": "Kurikulum Civic Online Reasoning dari Stanford merangkumnya jadi tiga pertanyaan. Siapa di balik informasi ini? Apa buktinya? Dan apa kata sumber lain?",
+     "say": "Kurikulum gratis Civic Online Reasoning mengajukan tiga pertanyaan. Siapa di baliknya? Apa buktinya? Apa kata pihak lain?",
      "title": "3 PERTANYAAN",
      "items": [
       "Siapa di baliknya?",
       "Apa buktinya?",
-      "Apa kata yang lain?"
+      "Apa kata pihak lain?"
      ],
      "beats": [
-      "Siapa di balik",
+      "tiga pertanyaan",
+      "Siapa di baliknya",
       "buktinya",
-      "sumber lain"
+      "Apa kata pihak lain"
      ],
      "src": "https://cor.inquirygroup.org/"
     },
     {
+     "id": "s39",
      "v": "stat",
-     "say": "Bisakah keterampilan ini dipelajari cepat? Dalam eksperimen acak dengan sekitar 500 siswa, enam pelajaran berdurasi 50 menit membuat mereka dua kali lebih mungkin mengenali situs yang meragukan.",
-     "value": "2X",
-     "label": "lebih jago mengenali situs meragukan setelah enam pelajaran 50 menit",
+     "say": "Bisakah dipelajari cepat? Dalam eksperimen acak dengan sekitar lima ratus mahasiswa, enam pelajaran lima puluh menit sudah membantu.",
+     "value": "~500 MAHASISWA",
+     "label": "eksperimen acak, enam pelajaran @50 menit",
      "beats": [
-      "500",
+      "dipelajari cepat",
+      "lima ratus mahasiswa",
       "enam pelajaran"
      ],
      "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
     },
     {
+     "id": "s40",
+     "v": "stat",
+     "say": "Setelah pelajaran itu, mahasiswa dua kali lebih mungkin mengenali situs web yang meragukan.",
+     "value": "2X",
+     "label": "lebih mungkin mengenali situs meragukan",
+     "beats": [
+      "Setelah pelajaran itu",
+      "dua kali lebih mungkin",
+      "situs web yang meragukan"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
+    },
+    {
+     "id": "s41",
      "v": "compare",
-     "say": "Kabar baik, dengan batas yang jujur. Kurikulumnya gratis, dan enam pelajaran terbukti membantu. Tapi para siswa tetap hanya meraih separuh poin, dan studinya tentang situs web, bukan jawaban AI.",
+     "say": "Kabar baik: dua kali lebih mungkin, setelah enam pelajaran, dengan kurikulum gratis. Batasnya: hanya separuh poin, soal situs web, bukan AI.",
      "title": "KABAR BAIK, BATAS JUJUR",
      "left": {
       "title": "Kabar baiknya",
       "items": [
-       "Dua kali lebih jago",
+       "Dua kali lebih mungkin",
        "Hanya enam pelajaran",
        "Kurikulum gratis"
       ]
@@ -421,69 +772,80 @@
      },
      "bad_left": false,
      "beats": [
-      "gratis",
+      "dua kali lebih mungkin",
+      "kurikulum gratis",
       "separuh poin"
      ],
      "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
     },
     {
+     "id": "s42",
      "v": "flow",
-     "say": "Begini cara menerapkannya ke AI. Jawaban menyebut sumber yang tidak kamu kenal. Buka tab baru. Lihat siapa pengelolanya, dan siapa lagi yang menyatakan hal serupa. Periksa sumbernya, bukan hanya klaimnya.",
-     "title": "TERAPKAN KE AI",
+     "say": "Terapkan pada AI. Jawabannya mengutip sumber yang tidak kamu kenal? Buka tab baru, lihat siapa pengelolanya dan siapa yang setuju.",
+     "title": "TERAPKAN PADA AI",
      "nodes": [
       "Sumber asing di jawaban",
       "Buka tab baru",
       "Siapa pengelola? Siapa setuju?"
      ],
-     "caption": "Periksa sumber, bukan hanya klaim",
+     "caption": "Cek sumbernya, bukan hanya klaimnya",
      "beats": [
+      "pada AI",
       "tab baru",
-      "pengelolanya"
+      "siapa pengelolanya"
      ],
      "src": "https://cor.inquirygroup.org/"
     }
    ]
   },
   {
-   "title": "Lebih dalam",
+   "title": "Lebih dalam: contoh cek",
    "scenes": [
     {
+     "id": "s43",
      "v": "title",
-     "say": "Sekarang contoh pengecekan. Misalkan AI bilang: studi Stanford menemukan siswa jadi sepuluh kali lebih jago mengenali situs palsu setelah satu pelajaran. Kalimat itu karangan untuk contoh ini. Mari kita jalankan rutinitasnya.",
+     "say": "Sekarang contoh cek. Misalkan AI bilang studi Stanford membuat mahasiswa sepuluh kali lebih baik setelah satu pelajaran. Itu karangan.",
      "lines": [
       "CONTOH",
-      "PENGECEKAN"
+      "CEK"
      ],
-     "tag": "JAWABAN REKAAN",
+     "tag": "JAWABAN KARANGAN",
+     "beats": [
+      "contoh cek",
+      "sepuluh kali lebih baik",
+      "karangan"
+     ],
      "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
      "layer": "expert"
     },
     {
+     "id": "s44",
      "v": "points",
-     "say": "Langkah satu: pilih klaimnya. Siapa yang menjalankan studi, seberapa lebih jago, dan setelah berapa pelajaran. Ketiganya bisa dicek.",
-     "title": "3 KLAIMNYA",
+     "say": "Langkah satu: pilih klaimnya. Siapa yang menjalankan studi, seberapa lebih baik, dan setelah berapa pelajaran.",
+     "title": "3 KLAIM",
      "items": [
       "Stanford yang menjalankan",
-      "Sepuluh kali lebih jago",
+      "Sepuluh kali lebih baik",
       "Setelah satu pelajaran"
      ],
      "beats": [
-      "Siapa yang",
-      "seberapa",
-      "pelajaran"
+      "Siapa yang menjalankan",
+      "seberapa lebih baik",
+      "berapa pelajaran"
      ],
      "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
      "layer": "expert"
     },
     {
+     "id": "s45",
      "v": "compare",
-     "say": "Halaman Stanford menyebut enam pelajaran 50 menit, sekitar 500 siswa, dan dua kali lebih mungkin. Jadi klaim karangan tadi gagal di angkanya dan di jumlah pelajarannya. Dua dari tiga klaim salah, satu benar.",
+     "say": "Laman Stanford menyebut sekitar lima ratus mahasiswa, enam pelajaran lima puluh menit, dan dua kali lebih mungkin. Bukan sepuluh kali, bukan satu pelajaran.",
      "title": "KATA AI, KATA SUMBER",
      "left": {
-      "title": "Kata AI (rekaan)",
+      "title": "Kata AI (karangan)",
       "items": [
-       "10x lebih jago",
-       "1 pelajaran",
+       "Sepuluh kali lebih baik",
+       "Satu pelajaran",
        "Jumlah tak jelas"
       ]
      },
@@ -491,60 +853,79 @@
       "title": "Kata sumber",
       "items": [
        "Dua kali lebih mungkin",
-       "6 pelajaran, 50 menit",
-       "Sekitar 500 siswa"
+       "6 pelajaran, @50 menit",
+       "Sekitar 500 mahasiswa"
       ]
      },
      "bad_left": true,
      "beats": [
+      "lima ratus mahasiswa",
       "dua kali lebih mungkin",
-      "500"
+      "Bukan sepuluh kali"
      ],
      "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
      "layer": "expert"
     },
     {
+     "id": "s46",
      "v": "stat",
-     "say": "Halaman itu menambahkan batas yang jujur. Setelah kursus, siswa tetap hanya meraih separuh poin yang mungkin. Jawaban yang baik mempertahankan catatan itu. Jawaban yang lemah membuangnya.",
-     "value": "SEPARUH",
-     "label": "dari poin yang mungkin, bahkan setelah kursus",
+     "say": "Vonis: dua dari tiga klaim gagal. Hanya Stanford sebagai sumber yang bertahan.",
+     "value": "2 DARI 3",
+     "label": "klaim gagal dalam pengecekan",
      "beats": [
-      "separuh",
-      "catatan"
+      "Vonis",
+      "dua dari tiga",
+      "Stanford"
      ],
      "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
      "layer": "expert"
     },
     {
+     "id": "s47",
      "v": "flow",
-     "say": "Satu trik tambahan dari panduan Anthropic: jalankan prompt yang sama beberapa kali dan bandingkan. Kalau jawabannya berbeda soal nama atau angka, anggap bagian itu mencurigakan. Tapi kesamaan saja belum membuktikan itu benar.",
+     "say": "Satu trik tambahan dari panduan Anthropic: jalankan prompt yang sama beberapa kali, lalu bandingkan jawabannya.",
      "title": "JALANKAN BEBERAPA KALI",
      "nodes": [
-      "Tanya tiga kali",
+      "Jalankan beberapa kali",
       "Bandingkan jawabannya",
-      "Yang beda: curiga"
+      "Beda: curigai"
      ],
      "caption": "Perbedaan adalah peringatan",
      "beats": [
+      "trik tambahan",
       "beberapa kali",
-      "berbeda"
+      "bandingkan"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
      "layer": "expert"
     },
     {
+     "id": "s48",
+     "v": "quote",
+     "say": "Kalau jawabannya berbeda soal nama atau angka, anggap bagian itu mencurigakan. Tapi kesamaan saja belum membuktikan kebenaran.",
+     "tag": "SAMA BUKAN BUKTI",
+     "text": "Jawaban berbeda itu peringatan. Sama bukan bukti.",
+     "beats": [
+      "berbeda",
+      "mencurigakan",
+      "kesamaan saja"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    },
+    {
+     "id": "s49",
      "v": "points",
-     "say": "Batas yang jujur. Opini dan ramalan tidak punya sumber untuk dicek. Fakta yang berubah, seperti harga, butuh tanggal pada sumbernya. Dan untuk pilihan berisiko tinggi soal kesehatan, hukum, atau uang, tanyakan juga pada orang yang berkompeten.",
-     "title": "KALAU BELUM CUKUP",
+     "say": "Batas yang jujur: fakta yang berubah, seperti harga, butuh tanggal pada sumbernya. Soal kesehatan, hukum, atau uang, tanyakan juga ke ahlinya.",
+     "title": "SAAT TIDAK CUKUP",
      "items": [
-      "Opini: tak ada yang dicek",
-      "Harga berubah: lihat tanggal",
-      "Risiko tinggi: tanya ahli"
+      "Harga berubah: cek tanggal",
+      "Kesehatan, hukum, uang: tanya ahli"
      ],
      "beats": [
-      "Opini",
+      "harga",
       "tanggal",
-      "tanya"
+      "ahlinya"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
      "layer": "expert"
@@ -552,56 +933,72 @@
    ]
   },
   {
-   "title": "Ringkasan",
+   "title": "Mulai sekarang, cek dulu sebelum menempel",
    "scenes": [
     {
+     "id": "s50",
+     "v": "quote",
+     "say": "Episode berikutnya: mengenali penipuan buatan AI. Subscribe agar tidak ketinggalan.",
+     "tag": "EPISODE BERIKUTNYA",
+     "text": "Selanjutnya: mengenali penipuan buatan AI",
+     "beats": [
+      "Episode berikutnya",
+      "penipuan buatan AI",
+      "Subscribe"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s51",
      "v": "points",
-     "say": "Untuk merangkum. Pilih tiga klaim yang penting. Cari sumber primer. Cocokkan nama, tanggal, dan angka. Minta kutipan dan tautan, lalu buka. Baca lateral kalau sumbernya asing.",
+     "say": "Ringkasnya: pilih tiga klaim, temukan sumber primer, cocokkan detail, buka kutipan dan tautan, lalu baca lateral.",
      "title": "RINGKASAN",
      "items": [
       "Pilih 3 klaim",
-      "Cari sumber primer",
+      "Temukan sumber primer",
       "Cocokkan nama, tanggal, angka",
       "Buka kutipan dan tautan",
       "Sumber asing: baca menyamping"
      ],
      "beats": [
+      "Ringkasnya",
       "tiga klaim",
-      "sumber primer"
+      "sumber primer",
+      "kutipan dan tautan",
+      "lateral"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s52",
      "v": "flow",
-     "say": "Ini anggaran waktu yang kami sarankan, patokan kami sendiri, bukan hasil studi. Satu menit untuk memilih klaim. Dua untuk mencari sumber. Dua untuk membandingkan dan membuka tautan.",
-     "title": "5 MENIT (SARAN)",
-     "nodes": [
-      "1 mnt: pilih 3",
-      "2 mnt: cari sumber",
-      "2 mnt: bandingkan, buka tautan"
-     ],
-     "caption": "Patokan kami, sesuaikan",
-     "beats": [
-      "Satu menit",
-      "Dua"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "points",
-     "say": "Jadi, benarkah AI-mu? Sekarang kamu bisa memastikannya dalam lima menit. Coba hari ini: ambil jawaban AI terakhirmu, pilih tiga klaim, dan cek satu ke sumber primer.",
+     "say": "Coba sekarang: buka jawaban AI terakhirmu, pilih tiga klaim, dan cek satu ke sumber primer.",
      "title": "COBA SEKARANG",
-     "items": [
+     "nodes": [
       "Buka jawaban AI terakhir",
       "Pilih 3 klaim",
-      "Cari 1 sumber primer",
-      "Tak cocok: perbaiki"
+      "Cek 1 ke sumber"
      ],
+     "caption": "Lima menit, mulai hari ini",
      "beats": [
-      "AI",
-      "tiga klaim"
+      "Coba sekarang",
+      "tiga klaim",
+      "cek satu"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s53",
+     "v": "quote",
+     "say": "Satu jawaban ya dari chatbot berharga lima ribu dolar, jadi lain kali pilih tiga klaim, temukan sumbernya, dan cocokkan setiap detail.",
+     "tag": "INTI",
+     "text": "Pilih tiga klaim, temukan sumber, cocokkan setiap detail.",
+     "beats": [
+      "lima ribu dolar",
+      "lain kali",
+      "setiap detail"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
     }
    ]
   }

@@ -2,7 +2,7 @@
  "outro": {
   "takeaway": "Chọn ba ý, tìm nguồn gốc, khớp từng chi tiết.",
   "action": "Kiểm một ý với nguồn gốc ngay hôm nay.",
-  "next": "Phòng tránh lừa đảo bằng giọng nói giả"
+  "next": "Nhận biết lừa đảo do AI tạo"
  },
  "lang": "vi",
  "tts": "auto",
@@ -17,63 +17,124 @@
  },
  "chapters": [
   {
-   "title": "Giới thiệu",
+   "title": "Một lần hỏi chatbot, năm nghìn đô",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "AI nói rất chắc chắn, nhưng nó có đúng không? Chắc chắn chưa phải là bằng chứng. Cuối video, bạn sẽ có một quy trình năm phút để kiểm tra mọi câu trả lời của AI trước khi dùng.",
+     "say": "Một lần hỏi chatbot, phạt năm nghìn đô? Năm hai nghìn không trăm hai mươi ba, hai luật sư tin chatbot, nhưng vụ án là giả.",
      "lines": [
-      "AI NÓI CHẮC CHẮN.",
-      "NHƯNG ĐÚNG KHÔNG?"
+      "1 LẦN HỎI CHATBOT",
+      "PHẠT $5,000"
      ],
-     "tag": "KIỂM TRA 5 PHÚT",
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+     "tag": "AI NÓI CHẮC. ĐÚNG KHÔNG?",
+     "beats": [
+      "Một lần hỏi chatbot",
+      "năm nghìn đô",
+      "hai luật sư"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+     "hook": {
+      "from": 1,
+      "from_label": "LẦN HỎI CHATBOT",
+      "to": 5000,
+      "to_label": "ĐÔ TIỀN PHẠT"
+     }
     },
     {
+     "id": "s02",
+     "v": "quote",
+     "say": "Chatbot nói các vụ án là thật. Chúng không hề tồn tại, và tòa án liên bang ở New York phạt các luật sư.",
+     "tag": "MỘT VỤ KIỆN THẬT",
+     "text": "Chatbot nói là thật. Các vụ án không tồn tại.",
+     "beats": [
+      "các vụ án là thật",
+      "không hề tồn tại",
+      "tòa án liên bang"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "id": "s03",
      "v": "compare",
-     "say": "Người ta đọc một câu trả lời trơn tru, gật đầu, rồi chép vào email hoặc báo cáo. Thói quen tốt hơn là coi câu trả lời là bản nháp, và chỉ kiểm vài chỗ mà sai thì bạn sẽ đau.",
+     "say": "Sai lầm: đọc câu trả lời trơn tru, gật đầu, rồi dán. Thói quen tốt: coi là bản nháp, kiểm ý chính, rồi dùng.",
      "title": "HAI THÓI QUEN",
      "left": {
       "title": "Chép và dán",
       "items": [
        "Đọc một lần",
-       "Gật đầu theo",
-       "Dán luôn vào"
+       "Gật đầu",
+       "Dán vào"
       ]
      },
      "right": {
-      "title": "Nháp rồi kiểm",
+      "title": "Nháp và kiểm",
       "items": [
        "Coi là bản nháp",
-       "Chọn ý chính",
-       "Kiểm rồi mới dùng"
+       "Kiểm ý chính",
+       "Rồi mới dùng"
       ]
      },
      "bad_left": true,
      "beats": [
       "gật đầu",
-      "bản nháp"
+      "bản nháp",
+      "kiểm ý chính"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s04",
      "v": "points",
-     "say": "Quy trình gồm năm bước. Chọn ba ý quan trọng. Tìm nguồn gốc cho từng ý. Đối chiếu tên, ngày và con số. Xin trích dẫn và đường dẫn, rồi mở ra xem. Và nếu nguồn lạ, hãy đọc ngang. Tất cả trong năm phút, kèm một ví dụ thật.",
+     "say": "Cách sửa gồm năm bước: chọn ba ý, tìm nguồn gốc, khớp chi tiết, mở trích dẫn và đường dẫn, rồi đọc ngang.",
      "title": "5 BƯỚC",
      "items": [
-      "Chọn 3 ý quan trọng",
+      "Chọn 3 ý",
       "Tìm nguồn gốc",
-      "Đối chiếu tên, ngày, số",
-      "Xin trích dẫn, mở đường dẫn",
+      "Khớp tên, ngày, số",
+      "Mở trích dẫn, đường dẫn",
       "Nguồn lạ: đọc ngang"
      ],
      "beats": [
       "ba ý",
       "nguồn gốc",
+      "khớp",
+      "trích dẫn và đường dẫn",
       "đọc ngang"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s05",
+     "v": "flow",
+     "say": "Tổng cộng năm phút, theo quy tắc của chúng tôi: một phút chọn ý, hai phút tìm nguồn, hai phút so sánh.",
+     "title": "5 PHÚT (GỢI Ý)",
+     "nodes": [
+      "1 phút: chọn ý",
+      "2 phút: tìm nguồn",
+      "2 phút: so sánh"
+     ],
+     "caption": "Quy tắc của chúng tôi, không phải nghiên cứu",
+     "beats": [
+      "một phút chọn ý",
+      "hai phút tìm nguồn",
+      "hai phút so sánh"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s06",
+     "v": "quote",
+     "say": "Và ở cuối video, ta áp dụng cả quy trình lên một câu trả lời AI bịa ra, từng bước một.",
+     "tag": "SẮP TỚI",
+     "text": "Một ví dụ kiểm tra trên câu trả lời bịa.",
+     "beats": [
+      "ở cuối video",
+      "câu trả lời AI bịa ra",
+      "từng bước một"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
     }
    ]
   },
@@ -81,30 +142,94 @@
    "title": "Chọn ba ý",
    "scenes": [
     {
+     "id": "s07",
      "v": "quote",
-     "say": "Bước một: đừng kiểm mọi thứ, hãy kiểm thứ quan trọng. Tự hỏi: ý nào mà sai thì quyết định của tôi đổi? Thường chỉ ba ý.",
+     "say": "Bước một: đừng kiểm mọi thứ. Hãy kiểm điều quan trọng, những ý mà nếu sai sẽ đổi quyết định của bạn.",
      "tag": "BƯỚC 1: CHỌN LỌC",
-     "text": "Ý nào sai thì quyết định của tôi đổi?",
+     "text": "Ý nào sai thì đổi quyết định của tôi?",
      "beats": [
-      "quan trọng",
+      "kiểm mọi thứ",
+      "điều quan trọng",
       "quyết định"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s08",
+     "v": "stat",
+     "say": "Theo quy tắc của chúng tôi, thường là ba ý, hiếm khi nhiều hơn. Ba ý đủ để bắt các lỗi gây hại.",
+     "value": "3 Ý",
+     "label": "quy tắc của chúng tôi: thường đủ, hiếm khi hơn",
+     "beats": [
+      "ba ý",
+      "hiếm khi nhiều hơn",
+      "lỗi gây hại"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s09",
      "v": "points",
-     "say": "Nên chọn ý nào? Những ý kiểm được và gây hại nếu sai. Tên người và tổ chức. Ngày tháng. Con số và giá tiền. Và mọi trích dẫn hay nguồn được nhắc, vì chúng rất dễ bị bịa ra.",
+     "say": "Chọn những ý kiểm được và sai thì đau: tên, ngày, con số, cùng trích dẫn hoặc nguồn tham khảo.",
      "title": "NÊN CHỌN GÌ",
      "items": [
       "Tên người và tổ chức",
-      "Ngày tháng, địa điểm",
-      "Con số và giá tiền",
+      "Ngày và địa điểm",
+      "Con số và giá",
       "Trích dẫn và nguồn"
      ],
      "beats": [
       "tên",
+      "ngày",
       "con số",
-      "trích dẫn"
+      "nguồn tham khảo"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "id": "s10",
+     "v": "compare",
+     "say": "Kiểm cái kiểm được: một cái tên, một ngày, một con số. Ý kiến hay dự báo thì không có nguồn để kiểm.",
+     "title": "KIỂM HAY BỎ",
+     "left": {
+      "title": "Kiểm được",
+      "items": [
+       "Một cái tên",
+       "Một ngày",
+       "Một con số"
+      ]
+     },
+     "right": {
+      "title": "Không có gì để kiểm",
+      "items": [
+       "Một ý kiến",
+       "Một dự báo"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "cái tên",
+      "con số",
+      "Ý kiến",
+      "dự báo"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s11",
+     "v": "flow",
+     "say": "Trích dẫn cần cẩn thận hơn, vì rất dễ bịa. Trong vụ kiện, phần giả chính là các trích dẫn.",
+     "title": "VÌ SAO TRÍCH DẪN",
+     "nodes": [
+      "Trích dẫn trong câu trả lời",
+      "Rất dễ bịa",
+      "Kiểm trước tiên"
+     ],
+     "caption": "Trong vụ kiện, trích dẫn là giả",
+     "beats": [
+      "Trích dẫn",
+      "dễ bịa",
+      "vụ kiện"
      ],
      "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
     }
@@ -114,83 +239,125 @@
    "title": "Tìm nguồn gốc",
    "scenes": [
     {
+     "id": "s12",
      "v": "quote",
-     "say": "Bước hai: tìm nguồn gốc. Đó là nơi sự thật được viết ra đầu tiên. Một văn bản luật, một trang chính thức, một bài nghiên cứu, một phán quyết của tòa, hay tài liệu của chính công ty.",
+     "say": "Bước hai: tìm nguồn gốc, nơi một sự kiện được ghi lại lần đầu tiên.",
      "tag": "BƯỚC 2: NGUỒN GỐC",
-     "text": "Đến nơi sự thật được viết ra đầu tiên.",
+     "text": "Đến nơi sự thật được ghi đầu tiên.",
      "beats": [
+      "Bước hai",
       "nguồn gốc",
-      "phán quyết"
+      "lần đầu tiên"
      ],
      "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
     },
     {
+     "id": "s13",
+     "v": "points",
+     "say": "Đó là văn bản luật, trang chính thức, bài nghiên cứu gốc, lệnh của tòa, hoặc tài liệu của chính công ty.",
+     "title": "NGUỒN GỐC LÀ GÌ",
+     "items": [
+      "Văn bản luật",
+      "Trang chính thức",
+      "Bài nghiên cứu gốc",
+      "Lệnh của tòa",
+      "Tài liệu của công ty"
+     ],
+     "beats": [
+      "văn bản luật",
+      "trang chính thức",
+      "nghiên cứu gốc",
+      "lệnh của tòa",
+      "tài liệu"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "id": "s14",
      "v": "compare",
-     "say": "Nguồn gốc là tài liệu chính thức, phán quyết của tòa, bài nghiên cứu gốc. Nguồn gián tiếp là bài viết tóm tắt, câu trả lời trên diễn đàn, hay một câu trả lời AI khác. Nguồn gián tiếp chỉ đường được, nhưng không phải bằng chứng.",
-     "title": "NGUỒN GỐC HAY KHÔNG",
+     "say": "Nguồn gốc: tài liệu chính thức, lệnh của tòa, nghiên cứu gốc. Thứ cấp: tóm tắt blog, diễn đàn, hoặc một AI khác.",
+     "title": "GỐC HAY KHÔNG",
      "left": {
       "title": "Nguồn gốc",
       "items": [
        "Tài liệu chính thức",
-       "Phán quyết của tòa",
+       "Lệnh của tòa",
        "Bài nghiên cứu gốc"
       ]
      },
      "right": {
-      "title": "Gián tiếp",
+      "title": "Thứ cấp",
       "items": [
-       "Bài viết tóm tắt",
-       "Câu trả lời diễn đàn",
-       "Một câu trả lời AI"
+       "Tóm tắt blog",
+       "Trả lời diễn đàn",
+       "Một AI khác"
       ]
      },
      "bad_left": false,
      "beats": [
-      "bài viết",
-      "bằng chứng"
+      "tài liệu chính thức",
+      "tóm tắt blog",
+      "một AI khác"
      ],
      "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
     },
     {
+     "id": "s15",
+     "v": "quote",
+     "say": "Nguồn thứ cấp có thể chỉ bạn tới nguồn gốc, nhưng nó không phải là bằng chứng.",
+     "tag": "LÀ GỢI Ý, KHÔNG PHẢI BẰNG CHỨNG",
+     "text": "Thứ cấp chỉ đường. Không phải bằng chứng.",
+     "beats": [
+      "chỉ bạn",
+      "nguồn gốc",
+      "không phải là bằng chứng"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "id": "s16",
      "v": "terminal",
-     "say": "Cách tìm: lấy một cụm từ nguyên văn trong câu trả lời, thêm tên tổ chức, rồi mở trang gốc.",
-     "title": "CÁCH TÌM",
+     "say": "Cách tìm: lấy một cụm từ chính xác trong câu trả lời, thêm tên tổ chức, rồi mở trang gốc.",
+     "title": "TÌM NHƯ THẾ NÀY",
      "nodes": [
-      "Cụm từ nguyên văn",
-      "Tên tổ chức",
+      "Cụm từ chính xác",
+      "Tổ chức",
       "Trang gốc"
      ],
-     "caption": "Một phút là đủ để tìm",
+     "caption": "Mở bản gốc, không phải bản tóm tắt",
      "beats": [
-      "cụm từ",
+      "cụm từ chính xác",
+      "tên tổ chức",
       "trang gốc"
      ],
      "term": {
-      "title": "ví dụ minh họa",
+      "title": "minh họa",
       "cwd": "~",
       "lines": [
        {
-        "cmd": "\"cụm từ nguyên văn\" + tên tổ chức"
+        "cmd": "\"cụm từ chính xác\" + tên tổ chức"
        },
        {
-        "out": "mở trang gốc, không mở bản tóm tắt"
+        "out": "mở trang gốc, không phải bản tóm tắt"
        }
       ]
      },
      "src": "https://cor.inquirygroup.org/"
     },
     {
+     "id": "s17",
      "v": "flow",
-     "say": "Sau vài phút vẫn không thấy nguồn gốc thì đừng tự thuyết phục mình. Đánh dấu ý đó là chưa kiểm chứng, rồi bỏ nó, hoặc nói rõ rằng bạn không xác nhận được.",
-     "title": "KHÔNG THẤY NGUỒN?",
+     "say": "Sau vài phút vẫn không thấy? Đánh dấu là chưa xác minh, rồi bỏ nó, hoặc nói rõ bạn chưa xác nhận được.",
+     "title": "KHÔNG TÌM THẤY?",
      "nodes": [
       "Không có nguồn gốc",
-      "Đánh dấu chưa kiểm chứng",
+      "Đánh dấu chưa xác minh",
       "Bỏ hoặc nói rõ"
      ],
-     "caption": "Không nguồn, không dùng",
+     "caption": "Không nguồn, không ý",
      "beats": [
-      "chưa kiểm chứng",
+      "không thấy",
+      "chưa xác minh",
       "nói rõ"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
@@ -201,40 +368,91 @@
    "title": "Tên, ngày, con số",
    "scenes": [
     {
+     "id": "s18",
      "v": "quote",
-     "say": "Bước ba nghe chán nhưng hữu ích nhất. So tên, ngày và con số của AI với nguồn gốc, từng ký tự một.",
-     "tag": "BƯỚC 3: KHỚP TỪNG CHI TIẾT",
-     "text": "Cùng tên. Cùng ngày. Cùng con số.",
+     "say": "Bước ba nghe chán, nhưng hữu ích nhất. So từng cái tên, ngày và con số với nguồn.",
+     "tag": "BƯỚC 3: KHỚP CHÍNH XÁC",
+     "text": "Cùng tên. Cùng ngày. Cùng số.",
      "beats": [
-      "tên",
-      "con số"
+      "chán",
+      "hữu ích nhất",
+      "tên, ngày và con số"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s19",
+     "v": "flow",
+     "say": "Làm từng ký tự: chép chi tiết từ câu trả lời, tìm nó trên trang, rồi so sánh cạnh nhau.",
+     "title": "TỪNG KÝ TỰ",
+     "nodes": [
+      "Chép từ câu trả lời",
+      "Tìm trên trang",
+      "So sánh cạnh nhau"
+     ],
+     "caption": "Mỗi ký tự đều quan trọng",
+     "beats": [
+      "chép",
+      "tìm nó trên trang",
+      "cạnh nhau"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s20",
      "v": "points",
-     "say": "Hãy cảnh giác với những sai lệch nhỏ. Một cái tên gần giống nhưng sai. Một năm lệch đi một. Một con số xê dịch chút ít. Hay phút bị đổi thành giờ. Lỗi nhỏ mới là lỗi dễ lọt.",
-     "title": "CHÚ Ý SAI LỆCH NHỎ",
+     "say": "Coi chừng sai lệch nhỏ: tên gần giống nhưng sai, năm lệch một, con số đã đổi, hoặc đơn vị bị đổi chỗ.",
+     "title": "COI CHỪNG LỆCH NHỎ",
      "items": [
       "Tên gần giống nhưng sai",
-      "Năm lệch đi một",
-      "Con số xê dịch chút",
-      "Đổi nhầm đơn vị"
+      "Năm lệch một",
+      "Con số đã đổi",
+      "Đơn vị bị đổi chỗ"
      ],
      "beats": [
-      "năm",
-      "đơn vị"
+      "tên gần giống nhưng sai",
+      "năm lệch một",
+      "con số đã đổi",
+      "đơn vị bị đổi chỗ"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "stat",
-     "say": "Hướng dẫn giảm ảo giác của Anthropic kết thúc bằng một lời cảnh báo. Các kỹ thuật này giảm đáng kể ảo giác, nhưng không loại bỏ hoàn toàn. Vì vậy luôn phải kiểm tra thông tin quan trọng, nhất là khi rủi ro cao.",
-     "value": "LUÔN KIỂM",
-     "label": "thông tin quan trọng, dù đã dùng mọi mẹo",
+     "id": "s21",
+     "v": "quote",
+     "say": "Như phút biến thành giờ. Lỗi nhỏ lọt qua, vì câu văn vẫn nghe có vẻ đúng.",
+     "tag": "LỆCH NHỎ",
+     "text": "Lỗi nhỏ vẫn lọt qua.",
      "beats": [
-      "cảnh báo",
-      "rủi ro cao"
+      "phút",
+      "giờ",
+      "lọt qua"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s22",
+     "v": "stat",
+     "say": "Hướng dẫn của chính Anthropic cảnh báo rằng các kỹ thuật này giảm đáng kể ảo giác, nhưng không loại bỏ hoàn toàn.",
+     "value": "GIẢM, KHÔNG LOẠI BỎ",
+     "label": "hướng dẫn của Anthropic về ảo giác",
+     "beats": [
+      "chính Anthropic",
+      "giảm",
+      "không loại bỏ"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s23",
+     "v": "quote",
+     "say": "Vì vậy lời khuyên của hướng dẫn rất rõ: luôn xác minh thông tin quan trọng, nhất là với quyết định hệ trọng.",
+     "tag": "LỜI KHUYÊN CỦA HƯỚNG DẪN",
+     "text": "Luôn xác minh thông tin quan trọng.",
+     "beats": [
+      "lời khuyên",
+      "xác minh",
+      "hệ trọng"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     }
@@ -244,104 +462,184 @@
    "title": "Trích dẫn và đường dẫn",
    "scenes": [
     {
+     "id": "s24",
      "v": "quote",
-     "say": "Bước bốn: nhờ chính AI hỗ trợ. Xin trích dẫn nguyên văn và đường dẫn cho từng ý. Hướng dẫn của Anthropic khuyên: bắt mô hình tìm một trích dẫn chứng minh mỗi ý, và rút lại ý nào không tìm được.",
-     "tag": "BƯỚC 4: TRÍCH DẪN",
-     "text": "Trích nguyên văn. Cho tôi đường dẫn.",
+     "say": "Bước bốn: để AI giúp bạn. Hãy yêu cầu trích dẫn chính xác và đường dẫn đằng sau mỗi ý.",
+     "tag": "BƯỚC 4: TRÍCH DẪN, ĐƯỜNG DẪN",
+     "text": "Trích đúng câu đó. Cho tôi đường dẫn.",
      "beats": [
-      "trích dẫn",
+      "AI giúp",
+      "trích dẫn chính xác",
+      "đường dẫn"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s25",
+     "v": "flow",
+     "say": "Hướng dẫn của Anthropic khuyên vậy: tìm trích dẫn hỗ trợ cho mỗi ý, và rút lại ý nào không chứng minh được.",
+     "title": "TRÍCH HAY RÚT LẠI",
+     "nodes": [
+      "Mỗi ý",
+      "Tìm trích dẫn hỗ trợ",
+      "Không có: rút lại"
+     ],
+     "caption": "Từ hướng dẫn của Anthropic",
+     "beats": [
+      "trích dẫn hỗ trợ",
+      "mỗi ý",
       "rút lại"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s26",
      "v": "terminal",
-     "say": "Đây là lời nhắc để chép. Với mỗi ý, đưa trích dẫn nguyên văn và đường dẫn. Không tìm được thì nói rõ và rút lại ý đó. Và cho phép nó nói là không chắc.",
-     "title": "LỜI NHẮC ĐỂ CHÉP",
+     "say": "Chép câu lệnh này. Mỗi ý cần trích dẫn chính xác và đường dẫn. Nếu không có, hãy rút lại. Cho phép nói không chắc.",
+     "title": "CÂU LỆNH ĐỂ CHÉP",
      "nodes": [
-      "Trích nguyên văn",
-      "Kèm đường dẫn",
-      "Cho phép nói không chắc"
+      "Trích dẫn mỗi ý",
+      "Thêm đường dẫn",
+      "Cho phép không chắc"
      ],
-     "caption": "Chép nguyên văn lời nhắc",
+     "caption": "Chép nguyên văn",
      "beats": [
+      "trích dẫn chính xác",
       "đường dẫn",
+      "rút lại",
       "không chắc"
      ],
      "term": {
-      "title": "ví dụ minh họa",
+      "title": "minh họa",
       "cwd": "~",
       "lines": [
        {
-        "out": "Với mỗi ý: trích nguyên văn và đường dẫn."
+        "out": "Với mỗi ý: một trích dẫn chính xác và một đường dẫn."
        },
        {
-        "out": "Không tìm được thì nói rõ và rút lại ý đó."
+        "out": "Nếu không tìm được, hãy nói rõ và rút lại ý đó."
        },
        {
-        "out": "Chỗ nào không chắc thì nói là không chắc."
+        "out": "Chỗ nào không chắc, hãy nói là không chắc."
        }
       ]
      },
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s27",
      "v": "quote",
-     "say": "Nhưng có một cái bẫy. Trích dẫn và đường dẫn chỉ là chữ cho đến khi bạn mở chúng ra. Bấm từng đường dẫn. Tìm câu trích trong trang. Nếu trang không nói vậy, ý đó trượt.",
-     "tag": "MỞ RA XEM",
-     "text": "Đường dẫn chỉ là manh mối. Hãy mở ra.",
+     "say": "Nhưng trích dẫn và đường dẫn chỉ là chữ cho tới khi bạn mở chúng. Vậy hãy bấm từng đường dẫn.",
+     "tag": "HÃY MỞ RA",
+     "text": "Đường dẫn là gợi ý, không phải bằng chứng. Hãy mở.",
      "beats": [
-      "bấm",
-      "trang"
+      "chỉ là chữ",
+      "mở chúng",
+      "bấm từng đường dẫn"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "stat",
-     "say": "Tháng sáu năm 2023, một tòa liên bang Mỹ phạt hai luật sư và công ty của họ 5.000 đô la. Họ nộp bản biện hộ trích những phán quyết không hề tồn tại. Phán quyết ghi ngày 22 tháng 6 năm 2023.",
-     "value": "5.000 USD",
-     "label": "tiền phạt vì nộp các vụ án do AI bịa",
+     "id": "s28",
+     "v": "points",
+     "say": "Bấm vào đường dẫn, tìm trích dẫn trong trang, và nếu trang không nói vậy, ý đó không đạt.",
+     "title": "CÁCH MỞ RA",
+     "items": [
+      "Bấm vào đường dẫn",
+      "Tìm trích dẫn trong trang",
+      "Không có: ý đó không đạt"
+     ],
      "beats": [
-      "tòa liên bang",
-      "không hề tồn tại"
+      "Bấm vào đường dẫn",
+      "tìm trích dẫn",
+      "không đạt"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s29",
+     "v": "stat",
+     "say": "Đây không phải lý thuyết. Tháng sáu năm hai nghìn không trăm hai mươi ba, tòa án liên bang phạt hai luật sư và công ty năm nghìn đô.",
+     "value": "$5,000",
+     "label": "tòa án liên bang phạt: hai luật sư và công ty",
+     "beats": [
+      "không phải lý thuyết",
+      "tòa án liên bang",
+      "năm nghìn đô"
      ],
      "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
     },
     {
+     "id": "s30",
      "v": "quote",
-     "say": "Luật sư còn hỏi chính chatbot rằng vụ Varghese có thật không, và nó trả lời là có. Theo phán quyết, nó nói các vụ án đó là thật và tìm được trong cơ sở dữ liệu pháp lý. Thực tế thì không.",
-     "tag": "LUẬT SƯ ĐÃ HỎI",
+     "say": "Họ nộp bản trình bày trích dẫn các phán quyết không tồn tại. Lệnh phạt đề ngày hai mươi hai tháng sáu năm hai nghìn không trăm hai mươi ba.",
+     "tag": "MATA V. AVIANCA",
+     "text": "Các phán quyết không tồn tại.",
+     "beats": [
+      "bản trình bày",
+      "không tồn tại",
+      "hai mươi hai tháng sáu"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "id": "s31",
+     "v": "quote",
+     "say": "Luật sư còn hỏi chatbot Varghese có phải vụ án thật không. Nó nói có, tìm được trong cơ sở dữ liệu pháp lý. Không phải.",
+     "tag": "LUẬT SƯ ĐÃ HỎI GÌ",
      "text": "Varghese có phải vụ án thật không?",
      "beats": [
       "Varghese",
-      "cơ sở dữ liệu"
+      "nói có",
+      "cơ sở dữ liệu pháp lý"
      ],
      "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
     },
     {
+     "id": "s32",
      "v": "flow",
-     "say": "Bài học nằm ở đây. Hỏi lại chính AI rằng nó có đúng không thì không phải kiểm tra. Nó trả lời là thật, nhưng câu trả lời đó chưa phải là một nguồn.",
-     "title": "VÌ SAO HỎI LẠI KHÔNG ĐỦ",
+     "say": "Bài học: hỏi lại chính AI đó không phải là kiểm tra. Một lời đồng ý của AI không phải là nguồn.",
+     "title": "VÌ SAO HỎI LẠI VẪN SAI",
      "nodes": [
-      "Hỏi lại chính AI",
-      "Nó nói là thật",
-      "Chưa phải bằng chứng"
+      "Hỏi chính AI đó",
+      "Nó nói có",
+      "Không phải nguồn"
      ],
-     "caption": "AI nói có, chưa phải nguồn",
+     "caption": "Lời đồng ý của AI không phải nguồn",
      "beats": [
-      "hỏi lại",
-      "nguồn"
+      "chính AI đó",
+      "không phải là kiểm tra",
+      "không phải là nguồn"
      ],
      "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
     },
     {
+     "id": "s33",
      "v": "quote",
-     "say": "Ông thẩm phán viết rằng không có gì sai khi dùng một công cụ trí tuệ nhân tạo đáng tin để hỗ trợ. Nhưng luật sư vẫn là người gác cổng, phải đảm bảo hồ sơ chính xác. Với việc của mình, bạn cũng vậy.",
-     "tag": "LỜI CỦA THẨM PHÁN",
-     "text": "Không có gì sai khi dùng công cụ AI đáng tin.",
+     "say": "Thẩm phán khá công bằng. Ông viết rằng việc dùng một công cụ AI đáng tin để hỗ trợ không có gì sai trái.",
+     "tag": "LỜI CỦA TÒA",
+     "text": "Dùng công cụ AI đáng tin không có gì sai.",
      "beats": [
       "công bằng",
-      "người gác cổng"
+      "không có gì sai",
+      "đáng tin"
+     ],
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
+    },
+    {
+     "id": "s34",
+     "v": "points",
+     "say": "Nhưng luật sư giữ vai trò gác cổng, bảo đảm hồ sơ chính xác. Với công việc của bạn, bạn là người gác cổng.",
+     "title": "BẠN LÀ NGƯỜI GÁC CỔNG",
+     "items": [
+      "Công cụ AI: dùng được",
+      "Luật sư: người gác cổng",
+      "Việc của bạn: bạn kiểm"
+     ],
+     "beats": [
+      "vai trò gác cổng",
+      "chính xác",
+      "công việc của bạn"
      ],
      "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
     }
@@ -351,62 +649,116 @@
    "title": "Đọc ngang",
    "scenes": [
     {
+     "id": "s35",
      "v": "quote",
-     "say": "Bước năm dành cho nguồn bạn không biết. Đừng cố đọc kỹ trang đó hơn. Hãy rời đi. Mở thẻ mới và hỏi người khác nói gì về người đứng sau nó. Cách này gọi là đọc ngang.",
+     "say": "Bước năm dành cho nguồn bạn không biết. Đừng đọc kỹ trang đó hơn. Hãy rời nó.",
      "tag": "BƯỚC 5: ĐỌC NGANG",
-     "text": "Rời trang đó. Mở các thẻ mới.",
+     "text": "Rời trang. Mở tab mới.",
      "beats": [
-      "rời",
-      "thẻ mới"
+      "Bước năm",
+      "không biết",
+      "rời nó"
      ],
      "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
     },
     {
-     "v": "stat",
-     "say": "Các nhà nghiên cứu Stanford so sánh những người kiểm chứng thông tin chuyên nghiệp với sử gia và sinh viên đại học. Người kiểm chứng khó bị lừa hơn nhiều, vì họ đọc ngang, còn những người kia đọc kỹ chính trang đó.",
-     "value": "ĐỌC NGANG",
-     "label": "người kiểm chứng đọc ngang, sử gia đọc sâu một trang",
+     "id": "s36",
+     "v": "flow",
+     "say": "Mở tab mới và hỏi người khác nói gì về việc ai đứng sau nó. Cách này gọi là đọc ngang.",
+     "title": "ĐỌC NGANG",
+     "nodes": [
+      "Rời trang",
+      "Mở tab mới",
+      "Ai đứng sau?"
+     ],
+     "caption": "Kiểm nguồn, không chỉ trang",
      "beats": [
-      "sử gia",
+      "tab mới",
+      "ai đứng sau",
       "đọc ngang"
      ],
      "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
     },
     {
-     "v": "points",
-     "say": "Chương trình Civic Online Reasoning của Stanford gói lại thành ba câu hỏi. Ai đứng sau thông tin này? Bằng chứng là gì? Và các nguồn khác nói gì?",
-     "title": "3 CÂU HỎI",
-     "items": [
-      "Ai đứng sau thông tin?",
-      "Bằng chứng là gì?",
-      "Nguồn khác nói gì?"
-     ],
+     "id": "s37",
+     "v": "compare",
+     "say": "Nhà nghiên cứu Stanford so sánh người kiểm chứng chuyên nghiệp với sử gia và sinh viên. Người kiểm chứng khó bị lừa hơn nhiều.",
+     "title": "AI DỄ BỊ LỪA",
+     "left": {
+      "title": "Sử gia, sinh viên",
+      "items": [
+       "Đọc kỹ một trang",
+       "Dễ bị lừa hơn"
+      ]
+     },
+     "right": {
+      "title": "Người kiểm chứng",
+      "items": [
+       "Đọc ngang",
+       "Khó bị lừa hơn"
+      ]
+     },
+     "bad_left": true,
      "beats": [
-      "Ai đứng sau",
-      "Bằng chứng",
-      "nguồn khác"
-     ],
-     "src": "https://cor.inquirygroup.org/"
-    },
-    {
-     "v": "stat",
-     "say": "Kỹ năng này học được nhanh không? Trong một thí nghiệm ngẫu nhiên với khoảng 500 học sinh, sáu bài học 50 phút đã giúp các em giỏi gấp đôi. Các em nhận ra trang web đáng ngờ tốt hơn hẳn.",
-     "value": "GẤP ĐÔI",
-     "label": "giỏi hơn nhận ra trang web đáng ngờ sau sáu bài 50 phút",
-     "beats": [
-      "500",
-      "sáu bài"
+      "người kiểm chứng",
+      "sử gia",
+      "khó bị lừa hơn"
      ],
      "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
     },
     {
+     "id": "s38",
+     "v": "points",
+     "say": "Chương trình Civic Online Reasoning miễn phí đặt ba câu hỏi. Ai đứng sau? Bằng chứng là gì? Người khác nói gì?",
+     "title": "3 CÂU HỎI",
+     "items": [
+      "Ai đứng sau?",
+      "Bằng chứng là gì?",
+      "Người khác nói gì?"
+     ],
+     "beats": [
+      "ba câu hỏi",
+      "Ai đứng sau",
+      "Bằng chứng",
+      "Người khác nói gì"
+     ],
+     "src": "https://cor.inquirygroup.org/"
+    },
+    {
+     "id": "s39",
+     "v": "stat",
+     "say": "Học nhanh được không? Trong thí nghiệm ngẫu nhiên với khoảng năm trăm sinh viên, sáu bài năm mươi phút đã có tác dụng.",
+     "value": "~500 SINH VIÊN",
+     "label": "thí nghiệm ngẫu nhiên, sáu bài 50 phút",
+     "beats": [
+      "Học nhanh",
+      "năm trăm sinh viên",
+      "sáu bài năm mươi phút"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
+    },
+    {
+     "id": "s40",
+     "v": "stat",
+     "say": "Sau các bài học đó, sinh viên có khả năng phát hiện trang web đáng ngờ cao gấp đôi.",
+     "value": "2X",
+     "label": "khả năng phát hiện trang web đáng ngờ",
+     "beats": [
+      "Sau các bài học",
+      "gấp đôi",
+      "trang web đáng ngờ"
+     ],
+     "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
+    },
+    {
+     "id": "s41",
      "v": "compare",
-     "say": "Tin vui kèm một giới hạn trung thực. Chương trình miễn phí, và sáu bài đã giúp. Nhưng các em vẫn chỉ đạt nửa số điểm, và nghiên cứu nói về trang web, chứ không phải câu trả lời của AI.",
-     "title": "TIN VUI VÀ GIỚI HẠN",
+     "say": "Tin tốt: gấp đôi, sau sáu bài, với chương trình miễn phí. Giới hạn: chỉ một nửa số điểm, về trang web, không phải AI.",
+     "title": "TIN TỐT, GIỚI HẠN THẬT",
      "left": {
-      "title": "Tin vui",
+      "title": "Tin tốt",
       "items": [
-       "Giỏi gấp đôi",
+       "Gấp đôi",
        "Chỉ sáu bài",
        "Chương trình miễn phí"
       ]
@@ -414,30 +766,33 @@
      "right": {
       "title": "Giới hạn",
       "items": [
-       "Mới đạt nửa điểm",
-       "Nói về trang web",
-       "Không về câu AI"
+       "Một nửa số điểm",
+       "Về trang web",
+       "Không về AI"
       ]
      },
      "bad_left": false,
      "beats": [
-      "miễn phí",
-      "nửa số điểm"
+      "gấp đôi",
+      "chương trình miễn phí",
+      "một nửa số điểm"
      ],
      "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds"
     },
     {
+     "id": "s42",
      "v": "flow",
-     "say": "Áp dụng cho AI thế này. Câu trả lời nhắc một nguồn bạn không biết. Mở thẻ mới. Xem ai điều hành nó, và còn ai khác nói như vậy. Kiểm nguồn, không chỉ kiểm ý.",
+     "say": "Áp dụng cho AI. Câu trả lời dẫn một nguồn bạn không biết? Mở tab mới, xem ai điều hành, và ai đồng ý.",
      "title": "ÁP DỤNG CHO AI",
      "nodes": [
       "Nguồn lạ trong câu trả lời",
-      "Mở một thẻ mới",
-      "Ai điều hành? Ai nói giống?"
+      "Mở tab mới",
+      "Ai điều hành? Ai đồng ý?"
      ],
-     "caption": "Kiểm nguồn, không chỉ kiểm ý",
+     "caption": "Kiểm nguồn, không chỉ ý",
      "beats": [
-      "thẻ mới",
+      "Áp dụng cho AI",
+      "tab mới",
       "ai điều hành"
      ],
      "src": "https://cor.inquirygroup.org/"
@@ -445,46 +800,54 @@
    ]
   },
   {
-   "title": "Đi sâu hơn",
+   "title": "Đi sâu hơn: một ví dụ kiểm tra",
    "scenes": [
     {
+     "id": "s43",
      "v": "title",
-     "say": "Giờ là một lần kiểm thật. Giả sử một AI nói thế này. Nghiên cứu của Stanford cho thấy học sinh giỏi gấp mười lần trong việc nhận ra trang web giả, chỉ sau một bài học. Câu này do tôi bịa để làm ví dụ. Hãy chạy quy trình trên nó.",
+     "say": "Giờ là một ví dụ kiểm tra. Giả sử AI nói nghiên cứu Stanford giúp sinh viên giỏi hơn mười lần sau một bài. Đó là bịa.",
      "lines": [
-      "MỘT LẦN",
-      "KIỂM THẬT"
+      "VÍ DỤ",
+      "KIỂM TRA"
      ],
-     "tag": "CÂU TRẢ LỜI BỊA RA",
+     "tag": "CÂU TRẢ LỜI BỊA",
+     "beats": [
+      "ví dụ kiểm tra",
+      "giỏi hơn mười lần",
+      "bịa"
+     ],
      "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
      "layer": "expert"
     },
     {
+     "id": "s44",
      "v": "points",
-     "say": "Bước một: chọn các ý. Ai làm nghiên cứu, tốt hơn bao nhiêu, và sau bao nhiêu bài học. Cả ba đều kiểm được.",
-     "title": "3 Ý CẦN KIỂM",
+     "say": "Bước một: chọn các ý. Ai thực hiện nghiên cứu, tốt hơn bao nhiêu, và sau bao nhiêu bài học.",
+     "title": "3 Ý",
      "items": [
-      "Stanford làm nghiên cứu",
-      "Giỏi gấp mười lần",
+      "Stanford thực hiện",
+      "Giỏi hơn mười lần",
       "Sau một bài học"
      ],
      "beats": [
-      "ai làm",
-      "bao nhiêu",
-      "bài học"
+      "Ai thực hiện",
+      "tốt hơn bao nhiêu",
+      "bao nhiêu bài học"
      ],
      "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
      "layer": "expert"
     },
     {
+     "id": "s45",
      "v": "compare",
-     "say": "Trang của Stanford ghi sáu bài 50 phút, khoảng 500 học sinh, và giỏi gấp đôi. Vậy câu bịa kia trượt ở con số và ở số bài học. Hai trong ba ý sai, một ý đúng.",
-     "title": "AI NÓI VÀ NGUỒN NÓI",
+     "say": "Trang Stanford nói khoảng năm trăm sinh viên, sáu bài năm mươi phút, khả năng cao gấp đôi. Không phải mười lần, không phải một bài.",
+     "title": "AI NÓI, NGUỒN NÓI",
      "left": {
       "title": "AI nói (bịa)",
       "items": [
-       "Gấp 10 lần",
-       "Chỉ 1 bài",
-       "Không rõ số học sinh"
+       "Giỏi hơn mười lần",
+       "Một bài",
+       "Không rõ quy mô"
       ]
      },
      "right": {
@@ -492,59 +855,78 @@
       "items": [
        "Gấp đôi",
        "6 bài, mỗi bài 50 phút",
-       "Khoảng 500 học sinh"
+       "Khoảng 500 sinh viên"
       ]
      },
      "bad_left": true,
      "beats": [
+      "năm trăm sinh viên",
       "gấp đôi",
-      "500"
+      "Không phải mười lần"
      ],
      "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
      "layer": "expert"
     },
     {
+     "id": "s46",
      "v": "stat",
-     "say": "Trang đó còn thêm một giới hạn trung thực. Sau khóa học, học sinh vẫn chỉ đạt một nửa số điểm tối đa. Một câu trả lời tốt giữ lại lời rào đón đó. Một câu trả lời yếu bỏ nó đi.",
-     "value": "MỘT NỬA",
-     "label": "số điểm tối đa, ngay cả sau khóa học",
+     "say": "Kết luận: hai trong ba ý không đạt. Chỉ nguồn là Stanford thì đứng vững.",
+     "value": "2 TRONG 3",
+     "label": "ý không đạt kiểm tra",
      "beats": [
-      "một nửa",
-      "lời rào đón"
+      "Kết luận",
+      "hai trong ba",
+      "Stanford"
      ],
      "src": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
      "layer": "expert"
     },
     {
+     "id": "s47",
      "v": "flow",
-     "say": "Một mẹo thêm từ hướng dẫn của Anthropic: chạy cùng một lời nhắc vài lần rồi so sánh. Nếu các câu trả lời khác nhau ở một tên hay một con số, hãy nghi chỗ đó. Nhưng giống nhau cũng chưa chứng minh là đúng.",
+     "say": "Thêm một mẹo từ hướng dẫn của Anthropic: chạy cùng một câu lệnh nhiều lần, rồi so sánh các câu trả lời.",
      "title": "CHẠY NHIỀU LẦN",
      "nodes": [
-      "Hỏi ba lần",
-      "So các câu trả lời",
-      "Chỗ khác nhau: nghi ngờ"
+      "Chạy nhiều lần",
+      "So sánh câu trả lời",
+      "Khác nhau: nghi ngờ"
      ],
-     "caption": "Khác nhau là lời cảnh báo",
+     "caption": "Bất đồng là lời cảnh báo",
      "beats": [
-      "vài lần",
-      "khác nhau"
+      "mẹo",
+      "nhiều lần",
+      "so sánh"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
      "layer": "expert"
     },
     {
+     "id": "s48",
+     "v": "quote",
+     "say": "Nếu câu trả lời bất đồng về một tên hay một số, hãy nghi chỗ đó. Nhưng chỉ đồng nhất chưa chứng minh là đúng.",
+     "tag": "ĐỒNG NHẤT CHƯA PHẢI BẰNG CHỨNG",
+     "text": "Bất đồng là cảnh báo. Đồng nhất chưa là bằng chứng.",
+     "beats": [
+      "bất đồng",
+      "nghi",
+      "chỉ đồng nhất"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    },
+    {
+     "id": "s49",
      "v": "points",
-     "say": "Giới hạn trung thực. Ý kiến và dự đoán không có nguồn để kiểm. Giá cả hay đổi, nên cần ngày trên nguồn. Và với quyết định hệ trọng về sức khỏe, luật hay tiền, hãy hỏi thêm một chuyên gia.",
-     "title": "KHI NÀO KHÔNG ĐỦ",
+     "say": "Giới hạn thật: điều hay đổi, như giá, cần ngày của nguồn. Với sức khỏe, luật hay tiền, hãy hỏi cả người có chuyên môn.",
+     "title": "KHI CHƯA ĐỦ",
      "items": [
-      "Ý kiến: không có gì để kiểm",
-      "Giá cả đổi: xem ngày",
-      "Rủi ro cao: hỏi chuyên gia"
+      "Giá đổi: xem ngày",
+      "Sức khỏe, luật, tiền: hỏi chuyên gia"
      ],
      "beats": [
-      "Ý kiến",
+      "giá",
       "ngày",
-      "chuyên gia"
+      "chuyên môn"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
      "layer": "expert"
@@ -552,56 +934,72 @@
    ]
   },
   {
-   "title": "Tóm tắt",
+   "title": "Từ nay, kiểm trước khi dán",
    "scenes": [
     {
+     "id": "s50",
+     "v": "quote",
+     "say": "Tập sau: nhận biết lừa đảo do AI tạo. Hãy đăng ký để không bỏ lỡ.",
+     "tag": "TẬP SAU",
+     "text": "Tiếp theo: nhận biết lừa đảo do AI tạo",
+     "beats": [
+      "Tập sau",
+      "lừa đảo do AI tạo",
+      "đăng ký"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s51",
      "v": "points",
-     "say": "Tóm lại. Chọn ba ý quan trọng. Tìm nguồn gốc. Khớp tên, ngày và con số. Xin trích dẫn và đường dẫn rồi mở ra xem. Nguồn lạ thì đọc ngang.",
+     "say": "Tóm lại: chọn ba ý, tìm nguồn gốc, khớp chi tiết, mở trích dẫn và đường dẫn, rồi đọc ngang.",
      "title": "TÓM TẮT",
      "items": [
-      "Chọn 3 ý quan trọng",
+      "Chọn 3 ý",
       "Tìm nguồn gốc",
       "Khớp tên, ngày, số",
       "Mở trích dẫn, đường dẫn",
       "Nguồn lạ: đọc ngang"
      ],
      "beats": [
+      "Tóm lại",
       "ba ý",
-      "nguồn gốc"
+      "nguồn gốc",
+      "trích dẫn và đường dẫn",
+      "đọc ngang"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s52",
      "v": "flow",
-     "say": "Một quỹ thời gian gợi ý, đây là quy tắc ngón tay của chúng tôi, không phải nghiên cứu. Một phút để chọn ý. Hai phút để tìm nguồn. Hai phút để so sánh và mở đường dẫn.",
-     "title": "NGÂN SÁCH 5 PHÚT (GỢI Ý)",
+     "say": "Thử ngay: mở câu trả lời AI gần nhất, chọn ba ý, và kiểm một ý với nguồn gốc.",
+     "title": "THỬ NGAY",
      "nodes": [
-      "1 phút: chọn 3 ý",
-      "2 phút: tìm nguồn",
-      "2 phút: so sánh, mở nguồn"
+      "Mở câu trả lời AI gần nhất",
+      "Chọn 3 ý",
+      "Kiểm 1 ý với nguồn"
      ],
-     "caption": "Quy tắc của chúng tôi, hãy chỉnh lại",
+     "caption": "Năm phút, bắt đầu từ hôm nay",
      "beats": [
-      "Một phút",
-      "Hai phút"
+      "Thử ngay",
+      "ba ý",
+      "kiểm một ý"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "points",
-     "say": "Vậy AI của bạn có đúng không? Giờ bạn tự tìm ra trong năm phút. Làm ngay hôm nay: lấy câu trả lời AI gần nhất, chọn ba ý, và kiểm một ý với nguồn gốc.",
-     "title": "LÀM NGAY",
-     "items": [
-      "Mở câu trả lời AI gần nhất",
-      "Chọn 3 ý quan trọng",
-      "Tìm 1 nguồn gốc",
-      "Lệch thì sửa lại"
-     ],
+     "id": "s53",
+     "v": "quote",
+     "say": "Tóm lại: một lời đồng ý của chatbot tốn năm nghìn đô, nên lần sau chọn ba ý, tìm nguồn, khớp từng chi tiết.",
+     "tag": "ĐIỀU CẦN NHỚ",
+     "text": "Chọn ba ý, tìm nguồn, khớp từng chi tiết.",
      "beats": [
-      "AI",
-      "ba ý"
+      "năm nghìn đô",
+      "lần sau",
+      "khớp từng chi tiết"
      ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+     "src": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF"
     }
    ]
   }
@@ -619,22 +1017,22 @@
   {
    "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
    "verified": "2026-12-06",
-   "claim": "Hướng dẫn giảm ảo giác: cho phép nói không biết, trích dẫn nguyên văn, rút lại ý không có trích dẫn, chạy nhiều lần để so sánh, vẫn phải kiểm tra thông tin quan trọng"
+   "claim": "Reduce-hallucinations guide: allow I don't know, direct quotes, retract unsupported claims, run several times and compare, still validate critical information"
   },
   {
    "url": "https://ed.stanford.edu/news/it-doesn-t-take-long-learn-how-spot-misinformation-online-stanford-study-finds",
    "verified": "2026-12-06",
-   "claim": "Thí nghiệm ngẫu nhiên khoảng 500 học sinh, sáu bài 50 phút, giỏi gấp đôi trong việc nhận ra trang web đáng ngờ, vẫn chỉ đạt nửa số điểm; người kiểm chứng chuyên nghiệp so với sử gia và sinh viên; đọc ngang"
+   "claim": "Randomized experiment with about 500 students, six 50-minute lessons, twice as likely to spot questionable sites, still half the possible points; fact checkers vs historians and undergraduates; lateral reading"
   },
   {
    "url": "https://cor.inquirygroup.org/",
    "verified": "2026-12-06",
-   "claim": "Chương trình Civic Online Reasoning miễn phí; ba câu hỏi: ai đứng sau, bằng chứng là gì, các nguồn khác nói gì"
+   "claim": "Civic Online Reasoning is free; three questions: who is behind it, what is the evidence, what do other sources say"
   },
   {
    "url": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
    "verified": "2026-12-06",
-   "claim": "Phán quyết Mata v. Avianca ngày 22/6/2023: luật sư hỏi chatbot một vụ án có thật không, nó trả lời là thật; phạt 5.000 đô la; nhận xét không có gì sai khi dùng công cụ AI đáng tin nhưng luật sư vẫn phải đảm bảo chính xác"
+   "claim": "Mata v. Avianca opinion of June 22, 2023: lawyer asked a chatbot whether a case was real, it said yes; $5,000 penalty; nothing improper in using a reliable AI tool but lawyers must ensure accuracy"
   }
  ],
  "native_review": false
