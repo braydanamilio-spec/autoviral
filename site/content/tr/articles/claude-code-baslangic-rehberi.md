@@ -8,7 +8,7 @@ resource: claude-code
 related: agents, context, prompts
 value: Doğrulanmış bir kurulum yolu, bir CLAUDE.md şablonu ve öncelik sıralarıyla birlikte izin verme/reddetme kuralları.
 sources: Claude Code hızlı başlangıç|https://code.claude.com/docs/en/quickstart;;Claude projenizi nasıl hatırlar (CLAUDE.md)|https://code.claude.com/docs/en/memory;;İzinleri yapılandırma|https://code.claude.com/docs/en/permissions;;Claude Code komutları başvurusu|https://code.claude.com/docs/en/commands
-verified: 2026-12-02
+verified: 2026-12-06
 format: mini-project
 opening: generic-you-situation
 ---
@@ -34,7 +34,7 @@ git switch -c claude-deneme
 
 ### Kilometre taşı 1: kurulum ve başlatma (10 dk)
 
-2026-12-02 itibarıyla [hızlı başlangıç](https://code.claude.com/docs/en/quickstart) macOS, Linux ve WSL için yerel yükleyiciyi (`curl -fsSL https://claude.ai/install.sh | bash`) önerilen yol olarak listeliyor; Homebrew, WinGet ve Windows seçenekleri de var. Komutlar değişebildiği için kopyalamadan önce o sayfayı doğrulayın. `curl | bash` uzak bir betiği çalıştırır; kuruluşunuzun politikası gerektiriyorsa önce betiği okuyun.
+2026-12-06 itibarıyla [hızlı başlangıç](https://code.claude.com/docs/en/quickstart) macOS, Linux ve WSL için yerel yükleyiciyi (`curl -fsSL https://claude.ai/install.sh | bash`) önerilen yol olarak listeliyor; Homebrew, WinGet ve Windows seçenekleri de var. Komutlar değişebildiği için kopyalamadan önce o sayfayı doğrulayın. `curl | bash` uzak bir betiği çalıştırır; kuruluşunuzun politikası gerektiriyorsa önce betiği okuyun.
 
 ```
 claude --version
@@ -130,7 +130,7 @@ Temel bilgileri terminalinizin yanında tutmak için aşağıdaki ücretsiz [öz
 - Reddetme kuralları kazanır; soruları susturmak için geniş izin kalıpları yazmayın.
 - Oturumları odaklı tutun: görevler arasında `/clear`, uzun işlerde `/compact`.
 
-**Kaynaklar (kontrol: 2026-12-02)**
+**Kaynaklar (kontrol: 2026-12-06)**
 
 - [Claude Code hızlı başlangıç](https://code.claude.com/docs/en/quickstart)
 - [Claude projenizi nasıl hatırlar (CLAUDE.md)](https://code.claude.com/docs/en/memory)

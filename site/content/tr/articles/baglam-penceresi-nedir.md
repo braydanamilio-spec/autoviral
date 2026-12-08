@@ -7,7 +7,8 @@ order: 2
 resource: context
 related: tokens, caching, claude-code
 value: Birincil kaynaklara bağlı bir bağlam bütçesi formülü, uzun belgeler için istem şablonu, konum testi ve hata biçimleri listesi.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Anthropic, Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Anthropic, Prompting best practices (long context)|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;Liu et al., Lost in the Middle|https://arxiv.org/abs/2307.03172;;OpenAI Help, What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them
 format: troubleshooting
 opening: mistake
 ---
@@ -132,7 +133,7 @@ Bu, kendi modeliniz için kendi kanıtınızdır; yazımızda bir kıyaslama son
 
 Aşağıdaki ücretsiz [bağlam penceresi kontrol listesi](@res:context), büyük bir belge yapıştırmadan ya da uzun bir sohbeti sürdürmeden önce izleyeceğiniz kısa bir rutin verir. İstem yapısı için [istem alışkanlıklarımıza](@guide:prompts) bakabilirsiniz.
 
-**Kaynaklar (kontrol: 2026-12-02)**
+**Kaynaklar (kontrol: 2026-12-06)**
 
 - [Anthropic: Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 - [Anthropic: Prompting best practices (uzun bağlam)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)

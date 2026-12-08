@@ -7,7 +7,8 @@ order: 8
 resource: free-workflow
 related: prompts, tokens, rag
 value: Bir limit günlüğü şablonu ve "öde ya da döndür" kuralı; ikisi de satıcıların kendi güncel limit ve veri kontrolü sayfalarına dayanır.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Gemini Notebook (NotebookLM) usage limits|https://support.google.com/notebooklm/answer/17670842;;Gemini Notebook (NotebookLM) plans|https://support.google.com/notebooklm/answer/16213268;;OpenAI, Data controls in ChatGPT|https://help.openai.com/en/articles/7730893-data-controls-faq;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 format: checklist
 opening: command-or-code
 ---

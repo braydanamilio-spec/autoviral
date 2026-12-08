@@ -7,14 +7,18 @@ order: 1
 resource: tokens
 related: context, caching, prompts
 value: Doğrulanmış bir token sayma kodu, büyüyen sohbetler için adım adım maliyet hesabı ve birincil kaynak bağlantılarıyla bir hata biçimleri listesi ekler.
-verified: 2026-12-02
+verified: 2026-12-04
+code_test: run
+updated: 2026-12-04
+sources: OpenAI: What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them;;OpenAI tiktoken|https://github.com/openai/tiktoken;;Anthropic: Token counting|https://platform.claude.com/docs/en/build-with-claude/token-counting;;Anthropic: Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Google Gemini API: Tokens|https://aistudio.google.com/docs/tokens
 format: myth-fact
+quiz: Bir sohbet isteğinin token'ları arasında hangisi sayılır?|3|Yazdığınız mesajın yanı sıra önceki mesajlar, sistem talimatları, eklenen dosyalar, araç sonuçları ve cevabın kendisi de sayılır.|Yalnızca az önce yazdığınız mesaj|Yalnızca mesajınız ve cevap|Talimatlar, önceki mesajlar, dosyalar, araç sonuçları ve cevap;;İki satırlık bir cevap neden yine de pahalı olabilir?|1|Bazı modeller cevap vermeden önce muhakeme (thinking) token'ı harcar ve bunlar çıktıya sayılabilir.|Gizli muhakeme token'ları çıktı sayılabilir|Tokenizer satır başına ücret alır|Kısa cevaplar daha yüksek fiyattan faturalanır;;Tek bir token sayısına her sağlayıcı için güvenilebilir mi?|2|Hayır: her model ailesinin kendi tokenizer'ı ve sözlüğü vardır, bu yüzden aynı metin farklı sayı verir.|Evet, token standart bir birimdir|Hayır, her aile farklı böler|Yalnızca İngilizce metinde
 opening: generic-you-situation
 ---
 
 Uzun bir raporu sohbet penceresine yapıştırıyor, özet istiyor, kısa bir cevap alıyorsunuz ve işin ucuz geçtiğini varsayıyorsunuz. Sonra bir kullanım uyarısı, beklediğinizden yüksek bir API faturası ya da "maximum context length exceeded" hatası görüyorsunuz. Hiçbir şey bozulmadı. Siz sözcükle sayıyorsunuz, model ise **token** ile sayıyor.
 
-Token, modelin okuyup yazdığı küçük bir metin parçasıdır; metni bu parçalara **tokenizer** (belirteçleyici) adlı bir program ayırır (bunun nereye oturduğunu [sade anlatımlı LLM rehberimizde](@guide:llm-explained) görebilirsiniz). Aşağıda en sık duyduğumuz altı yanlış inanışı sıraladık. Her birinin ardından doğrusunu ve nereden kontrol edebileceğinizi yazdık.
+Token, modelin okuyup yazdığı küçük bir metin parçasıdır; metni bu parçalara **tokenizer** (belirteçleyici) adlı bir program ayırır (bunun nereye oturduğunu [sade anlatımlı LLM rehberimizde](@guide:llm-explained) görebilirsiniz). Aşağıda kontrol etmeye değer altı yaygın varsayımı sıraladık. Her birinin ardından doğrusunu ve nereden kontrol edebileceğinizi yazdık.
 
 ## Token hakkında altı yanlış inanış
 
@@ -75,7 +79,7 @@ Cümleler ve betik [sitenin kaynak kodunda](https://github.com/braydanamilio-spe
 ```python
 import tiktoken
 
-enc = tiktoken.get_encoding("o200k_base")  # modelinizin kodlamasını tiktoken README'sinden kontrol edin
+enc = tiktoken.get_encoding("o200k_base")  # ya da tiktoken.encoding_for_model("gpt-4o")
 samples = {
     "en": "Where is the nearest train station?",
     "tr": "En yakın tren istasyonu nerede?",   # kendi metninizle değiştirin

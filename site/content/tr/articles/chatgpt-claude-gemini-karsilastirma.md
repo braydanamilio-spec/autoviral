@@ -6,7 +6,7 @@ date: 2026-11-26
 order: 9
 related: context, prompts, free-workflow
 value: 3 görevlik testi hızlandıran ve yanlılığa karşı koruyan bir yönlendirme tablosu, varsayımları açık bir token maliyeti hesabı ve tuzak listesi.
-verified: 2026-12-02
+verified: 2026-12-06
 format: head-to-head
 opening: question
 sources: Claude modellerine genel bakış ve fiyatlar (Anthropic belgeleri)|https://platform.claude.com/docs/en/about-claude/models/overview;;OpenAI modelleri (API belgeleri)|https://developers.openai.com/api/docs/models;;Gemini modelleri|https://aistudio.google.com/docs/models;;Veri kontrolleri SSS (OpenAI Help)|https://help.openai.com/en/articles/7730893-data-controls-faq;;Verilerim model eğitimi için kullanılıyor mu? (Anthropic gizlilik merkezi)|https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Claude planları ve fiyatlar|https://claude.com/pricing;;Claude API fiyatları|https://platform.claude.com/docs/en/about-claude/pricing;;ChatGPT planları|https://chatgpt.com/pricing;;Google yapay zeka planları (Gemini)|https://gemini.google/us/subscriptions/?hl=en

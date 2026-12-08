@@ -7,7 +7,8 @@ order: 5
 resource: rag
 related: context, caching, settings, choose-approach, agents
 value: Ölçülebilir bir getirme testi, yapıştırma, RAG ve ince ayar için karar tablosu ve kaynaklı hata biçimleri.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Lewis et al., Retrieval-Augmented Generation (2020)|https://arxiv.org/abs/2005.11401;;Liu et al., Lost in the Middle|https://arxiv.org/abs/2307.03172;;Anthropic, Introducing Contextual Retrieval|https://www.anthropic.com/news/contextual-retrieval;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;Sentence Transformers documentation|https://www.sbert.net/
 format: qa-interview
 opening: mistake
 ---
@@ -103,7 +104,7 @@ Bir [yapay zeka ajanı](@guide:agents) getirmeyi araçlarından biri olarak kull
 ## Derine inin: getirmeyi ölçülebilir kılın
 
 **S: Getirmem iyi mi, nasıl bilirim?**
-İstemi kurcalamadan önce ölçün. Aşağıdaki taslak `pip install sentence-transformers numpy` kurulu olduğunu varsayar; model adı yaygın küçük bir seçenektir, güncel seçenekler için [Sentence Transformers belgelerine](https://www.sbert.net/) bakın.
+İstemi kurcalamadan önce ölçün. Aşağıdaki taslak `pip install sentence-transformers numpy` kurulu olduğunu varsayar; model adı bu sayfanın belgelerde doğrulamadığı yaygın küçük bir seçenektir, güncel seçenekler için [Sentence Transformers belgelerine](https://www.sbert.net/) bakın.
 
 ```python
 from sentence_transformers import SentenceTransformer
