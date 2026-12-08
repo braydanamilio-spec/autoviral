@@ -7,7 +7,8 @@ order: 2
 resource: context
 related: tokens, caching, claude-code
 value: มีสูตรงบ context แม่แบบพรอมต์สำหรับเอกสารยาว แบบทดสอบตำแหน่งข้อมูลด้วยตนเอง และรายการรูปแบบที่ทำให้พลาด ทั้งหมดอิงแหล่งข้อมูลต้นทาง
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Anthropic, Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Anthropic, Prompting best practices (long context)|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;Liu et al., Lost in the Middle|https://arxiv.org/abs/2307.03172;;OpenAI Help, What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them
 format: troubleshooting
 opening: mistake
 ---
@@ -132,7 +133,7 @@ opening: mistake
 - วิธีแก้หลักคือสรุป เปิดแชตใหม่ ส่งเฉพาะท่อนที่ต้องใช้ และ caching
 - ขนาดหน้าต่างเปลี่ยนบ่อย ให้ตรวจเอกสารของรุ่นที่ใช้จริง
 
-**แหล่งอ้างอิง (ตรวจเมื่อ 2026-12-02)**
+**แหล่งอ้างอิง (ตรวจเมื่อ 2026-12-06)**
 
 - [Anthropic: Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 - [Anthropic: Prompting best practices (long context)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)

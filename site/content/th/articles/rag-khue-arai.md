@@ -7,7 +7,8 @@ order: 5
 resource: rag
 related: context, caching, settings, choose-approach, agents
 value: วิธีวัดคุณภาพการค้นคืนได้จริง ตารางตัดสินใจระหว่างวางตรง ๆ กับ RAG และ fine-tuning และรูปแบบความล้มเหลวพร้อมแหล่งอ้างอิง
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Lewis et al., Retrieval-Augmented Generation (2020)|https://arxiv.org/abs/2005.11401;;Liu et al., Lost in the Middle|https://arxiv.org/abs/2307.03172;;Anthropic, Introducing Contextual Retrieval|https://www.anthropic.com/news/contextual-retrieval;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;Sentence Transformers documentation|https://www.sbert.net/
 format: qa-interview
 opening: mistake
 ---
@@ -103,7 +104,7 @@ opening: mistake
 ## เจาะลึก: ทำให้การค้นคืนวัดได้
 
 **ถาม: จะรู้ได้อย่างไรว่าการค้นคืนของฉันดีไหม**
-วัดก่อนแตะพรอมต์ สคริปต์ด้านล่างสมมติว่าติดตั้ง `pip install sentence-transformers numpy` แล้ว ชื่อโมเดลเป็นตัวเลือกเล็กที่พบบ่อย ให้ดู[เอกสาร Sentence Transformers](https://www.sbert.net/) สำหรับตัวเลือกปัจจุบัน และสำหรับภาษาไทย ควรเลือกโมเดลฝังความหมายแบบหลายภาษา
+วัดก่อนแตะพรอมต์ สคริปต์ด้านล่างสมมติว่าติดตั้ง `pip install sentence-transformers numpy` แล้ว ชื่อโมเดลเป็นตัวเลือกเล็กที่พบบ่อยซึ่งหน้านี้ไม่ได้ยืนยันกับเอกสาร ให้ดู[เอกสาร Sentence Transformers](https://www.sbert.net/) สำหรับตัวเลือกปัจจุบัน และสำหรับภาษาไทย ควรเลือกโมเดลฝังความหมายแบบหลายภาษา
 
 ```python
 from sentence_transformers import SentenceTransformer
@@ -154,7 +155,7 @@ print(f"hit rate@3: {hits}/{len(tests)}")
 - คุณภาพขึ้นกับการหั่น การค้นคืน และคำสั่งที่ตรงไปตรงมาเป็นหลัก
 - ทดสอบด้วยชุดคำถามคงที่ก่อนไว้ใจ
 
-**แหล่งอ้างอิง (ตรวจเมื่อ 2026-12-02)**
+**แหล่งอ้างอิง (ตรวจเมื่อ 2026-12-06)**
 
 - [Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)](https://arxiv.org/abs/2005.11401)
 - [Liu et al., Lost in the Middle](https://arxiv.org/abs/2307.03172)

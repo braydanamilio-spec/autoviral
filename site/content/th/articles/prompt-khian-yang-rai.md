@@ -7,7 +7,8 @@ order: 4
 resource: prompts
 related: tokens, agents, free-workflow
 value: เพิ่มกรอบตัดสินใจเร็วว่าควรใช้นิสัยข้อไหน แม่แบบที่ใช้ตัวคั่นสำหรับข้อความที่วางเข้ามา ขั้นตอนทดสอบห้ากรณี และรายการรูปแบบที่พังพร้อมลิงก์คู่มือของผู้ให้บริการ
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Anthropic, Prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI, Prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;OpenAI Help, What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them
 format: teardown
 opening: question
 ---
@@ -41,7 +42,7 @@ opening: question
 
 **บรรทัด 2: "เขียนอะไรสักอย่างเกี่ยวกับบริการสมาชิกกาแฟ"** คำว่า "อะไรสักอย่าง" ปล่อยให้ชนิดงาน วัตถุประสงค์ และคำชวนให้ลงมือทำเป็นเรื่องดวง โมเดลต้องเดา และที่มันเดามักต่างจากที่คุณคิด *วิธีแก้ ระบุว่าผลลัพธ์เอาไปทำอะไร และงานคืออะไรเพียงอย่างเดียว (นิสัย 1 และ 3)*
 
-**บรรทัด 3: "ให้ดี ไม่ยาวเกินไป สร้างสรรค์แต่เป็นมืออาชีพ"** คำคุณศัพท์ทุกคำวัดไม่ได้ "ไม่ยาวเกินไป" ไม่มีตัวเลข "ดี" ไม่มีเกณฑ์ และ "สร้างสรรค์แต่เป็นมืออาชีพ" ดึงสองทางสวนกัน *วิธีแก้ ระบุรูปแบบและขีดจำกัดที่ตรวจได้ เช่น ตาราง 5 ข้อ อีเมล 150 คำ หรือฟิลด์ที่ตั้งชื่อไว้ (นิสัย 3)* ที่ดียิ่งกว่าคือให้ตัวอย่าง (นิสัย 4) [คู่มือพรอมต์ของ Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) เรียกตัวอย่างว่าหนึ่งในวิธีที่เชื่อถือได้ที่สุดในการกำหนดรูปแบบ น้ำเสียง และโครงสร้าง และแนะนำให้ใช้หลายตัวอย่างที่หลากหลาย [คู่มือ prompt engineering ของ OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) แนะนำคู่อินพุตกับเอาต์พุตที่หลากหลายสองสามคู่
+**บรรทัด 3: "ให้ดี ไม่ยาวเกินไป สร้างสรรค์แต่เป็นมืออาชีพ"** คำคุณศัพท์ทุกคำวัดไม่ได้ "ไม่ยาวเกินไป" ไม่มีตัวเลข "ดี" ไม่มีเกณฑ์ และ "สร้างสรรค์แต่เป็นมืออาชีพ" ดึงสองทางสวนกัน *วิธีแก้ ระบุรูปแบบและขีดจำกัดที่ตรวจได้ เช่น ตาราง 5 ข้อ อีเมล 150 คำ หรือฟิลด์ที่ตั้งชื่อไว้ (นิสัย 3)* ที่ดียิ่งกว่าคือให้ตัวอย่าง (นิสัย 4) [คู่มือพรอมต์ของ Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) เรียกตัวอย่างว่าหนึ่งในวิธีที่เชื่อถือได้ที่สุดในการกำหนดรูปแบบ น้ำเสียง และโครงสร้าง และแนะนำให้ใช้ 3 ถึง 5 ตัวอย่าง [คู่มือ prompt engineering ของ OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) แนะนำคู่อินพุตกับเอาต์พุตที่หลากหลายสองสามคู่
 
 ```
 เขียนชื่อสินค้าใหม่ในสไตล์นี้:

@@ -7,7 +7,8 @@ order: 8
 resource: free-workflow
 related: prompts, tokens, rag
 value: แม่แบบบันทึกขีดจำกัดและกฎ "จ่ายหรือสลับเครื่องมือ" ที่อิงหน้าขีดจำกัดและหน้าควบคุมข้อมูลปัจจุบันของผู้ให้บริการเอง
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Gemini Notebook (NotebookLM) usage limits|https://support.google.com/notebooklm/answer/17670842;;Gemini Notebook (NotebookLM) plans|https://support.google.com/notebooklm/answer/16213268;;OpenAI, Data controls in ChatGPT|https://help.openai.com/en/articles/7730893-data-controls-faq;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 format: checklist
 opening: command-or-code
 ---
@@ -73,7 +74,7 @@ opening: command-or-code
 
 ## เจาะลึก: แหล่งต้นทางว่าอย่างไร และเมื่อไรควรจ่าย
 
-**ตรวจเมื่อ 2026-12-02** หน้าช่วยเหลือของ Google ตอนนี้เรียก NotebookLM ว่า "Gemini Notebook" [หน้าขีดจำกัดการใช้งาน](https://support.google.com/notebooklm/answer/17670842)ไม่ระบุตัวเลขตายตัวสำหรับระดับ "standard" ฟรี ระบุว่าโควตารีเฟรชทุก 5 ชั่วโมงจนถึงขีดจำกัดรายสัปดาห์ และเตือนว่าขีดจำกัดอาจเปลี่ยน [หน้าแพ็กเกจ](https://support.google.com/notebooklm/answer/16213268)ระบุ 100 สมุดบันทึกต่อผู้ใช้ และ 50 แหล่งต่อสมุดบันทึก สำหรับผู้ที่ไม่มีแพ็กเกจ ส่วน[หน้าการควบคุมข้อมูลของ OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) ระบุว่าตัวเลือก "Improve the model for everyone" เปิดไว้เป็นค่าเริ่มต้นสำหรับบัญชีส่วนบุคคล และปิดได้โดยยังเก็บประวัติแชต
+**ตรวจเมื่อ 2026-12-06** หน้าช่วยเหลือของ Google ตอนนี้เรียก NotebookLM ว่า "Gemini Notebook" [หน้าขีดจำกัดการใช้งาน](https://support.google.com/notebooklm/answer/17670842)ไม่ระบุตัวเลขตายตัวสำหรับระดับ "standard" ฟรี ระบุว่าโควตารีเฟรชทุก 5 ชั่วโมงจนถึงขีดจำกัดรายสัปดาห์ และเตือนว่าขีดจำกัดอาจเปลี่ยน [หน้าแพ็กเกจ](https://support.google.com/notebooklm/answer/16213268)ระบุ 100 สมุดบันทึกต่อผู้ใช้ และ 50 แหล่งต่อสมุดบันทึก สำหรับผู้ที่ไม่มีแพ็กเกจ ส่วน[หน้าการควบคุมข้อมูลของ OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) ระบุว่าตัวเลือก "Improve the model for everyone" เปิดไว้เป็นค่าเริ่มต้นสำหรับบัญชีส่วนบุคคล และปิดได้โดยยังเก็บประวัติแชต และอธิบายว่าการแชร์ข้อมูลเปิดไว้เป็นค่าเริ่มต้นในเวิร์กสเปซส่วนบุคคลของ ChatGPT Free, Plus และ Pro
 
 **กฎตัดสินใจว่าเมื่อไรควรจ่าย** จ่ายก็ต่อเมื่อครบทั้งสามข้อ ได้แก่ ขีดจำกัดเดิมขวางคุณอย่างน้อยทุกสัปดาห์ งานนั้นทำเงินหรือประหยัดเงินให้คุณ และไม่มีเครื่องมือฟรีตัวอื่นรับขั้นนั้นได้ ถ้าไม่ครบ ให้หมุนเวียนเครื่องมือตามขั้นงาน ข้อแลกเปลี่ยนคือการหมุนเวียนเสียเวลาคัดลอกวาง และบันทึกของคุณต้องอยู่ในไฟล์ธรรมดาที่คุณคุมเอง
 
@@ -96,7 +97,7 @@ opening: command-or-code
 - จ่ายเงินเพื่อคอขวดที่พิสูจน์แล้วหนึ่งจุด ไม่ใช่จ่ายทุกเครื่องมือ
 - ปกป้องความเป็นส่วนตัว และเปิดเผยการใช้ AI เมื่อเหมาะสม
 
-**แหล่งอ้างอิง (ตรวจเมื่อ 2026-12-02)**
+**แหล่งอ้างอิง (ตรวจเมื่อ 2026-12-06)**
 
 - [Gemini Notebook (NotebookLM) usage limits](https://support.google.com/notebooklm/answer/17670842)
 - [Gemini Notebook (NotebookLM) plans](https://support.google.com/notebooklm/answer/16213268)

@@ -8,7 +8,8 @@ resource: claude-code
 related: agents, context, prompts
 seo_title: Claude Code วิธีใช้ สำหรับมือใหม่ ครั้งแรก
 value: ขั้นตอนติดตั้งที่ตรวจแล้ว แม่แบบ CLAUDE.md และกฎสิทธิ์ allow/deny พร้อมลำดับความสำคัญ
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Claude Code quickstart|https://code.claude.com/docs/en/quickstart;;How Claude remembers your project (CLAUDE.md)|https://code.claude.com/docs/en/memory;;Configure permissions|https://code.claude.com/docs/en/permissions;;Claude Code commands reference|https://code.claude.com/docs/en/commands
 format: mini-project
 opening: generic-you-situation
 ---
@@ -36,7 +37,7 @@ git switch -c claude-trial
 
 ### หมุดหมาย 1: ติดตั้งและเริ่มใช้ (10 นาที)
 
-ณ วันที่ 2026-12-02 [quickstart](https://code.claude.com/docs/en/quickstart) แนะนำตัวติดตั้งแบบ native สำหรับ macOS, Linux และ WSL (`curl -fsSL https://claude.ai/install.sh | bash`) และมี Homebrew, WinGet กับตัวเลือกสำหรับ Windows ด้วย คำสั่งเปลี่ยนได้ จึงควรยืนยันจากหน้านั้นก่อนคัดลอก และโปรดทราบว่า `curl | bash` คือการรันสคริปต์จากระยะไกล ถ้านโยบายของที่ทำงานกำหนด ให้อ่านสคริปต์ก่อน
+ณ วันที่ 2026-12-06 [quickstart](https://code.claude.com/docs/en/quickstart) แนะนำตัวติดตั้งแบบ native สำหรับ macOS, Linux และ WSL (`curl -fsSL https://claude.ai/install.sh | bash`) และมี Homebrew, WinGet กับตัวเลือกสำหรับ Windows ด้วย คำสั่งเปลี่ยนได้ จึงควรยืนยันจากหน้านั้นก่อนคัดลอก และโปรดทราบว่า `curl | bash` คือการรันสคริปต์จากระยะไกล ถ้านโยบายของที่ทำงานกำหนด ให้อ่านสคริปต์ก่อน
 
 ```
 claude --version
@@ -132,12 +133,12 @@ Claude Code ทำงานในหน้าต่างบริบท ซึ�
 - กฎ deny ชนะเสมอ อย่าใช้กฎ allow กว้าง ๆ เพียงเพื่อให้หยุดถาม
 - ให้เซสชันโฟกัสเรื่องเดียว ใช้ `/clear` ระหว่างงาน และ `/compact` กับงานยาว
 
-**แหล่งอ้างอิง (ตรวจเมื่อ 2026-12-02)**
+**แหล่งอ้างอิง (ตรวจเมื่อ 2026-12-06)**
 
 - [Claude Code quickstart](https://code.claude.com/docs/en/quickstart)
 - [How Claude remembers your project (CLAUDE.md)](https://code.claude.com/docs/en/memory)
 - [Configure permissions](https://code.claude.com/docs/en/permissions)
-- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Claude Code commands reference](https://code.claude.com/docs/en/commands)
 
 ## คำถามที่พบบ่อย
 
