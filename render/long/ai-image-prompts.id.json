@@ -21,19 +21,32 @@
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Kenapa gambar AI-mu hasilnya berantakan? 6 bagian dan 1 perubahan sekali jalan bisa membereskannya. Tonton sampai habis, lalu kamu bisa mempraktikkannya sendiri.",
+     "say": "Apakah kamu mengubah enam hal sekaligus? Gambar AI yang berantakan tidak bisa memberi tahu mana yang membantu.",
      "lines": [
-      "GAMBAR BERANTAKAN?",
-      "UBAH SATU HAL"
+      "6 PERUBAHAN?",
+      "MANA YANG MEMBANTU?"
      ],
-     "tag": "PROMPT GAMBAR AI",
-     "src": "https://aistudio.google.com/docs/image-generation"
+     "tag": "6 BAGIAN · 1 PERUBAHAN",
+     "hook": {
+      "from": 6,
+      "from_label": "PERUBAHAN SEKALIGUS",
+      "to": 1,
+      "to_label": "PERUBAHAN PER PERCOBAAN"
+     },
+     "beats": [
+      "enam hal",
+      "berantakan",
+      "mana yang membantu"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "Ini penyebab yang paling umum. Prompt yang samar menyerahkan semua pilihan ke alatnya. Prompt yang spesifik menyebut subjek, tempat, dan cahaya, jadi kamu memegang kendali hasilnya.",
-     "title": "DUA CARA MENULIS",
+     "say": "Penyebab umumnya: prompt samar menyerahkan setiap pilihan ke alatnya, sehingga hasilnya sulit diperbaiki.",
+     "title": "DUA PROMPT",
      "left": {
       "title": "Prompt samar",
       "items": [
@@ -52,26 +65,57 @@
      },
      "bad_left": true,
      "beats": [
-      "samar",
-      "spesifik"
+      "prompt samar",
+      "setiap pilihan",
+      "sulit diperbaiki"
      ],
      "src": "https://aistudio.google.com/docs/image-generation"
     },
     {
+     "id": "s03",
+     "v": "stat",
+     "say": "Solusinya enam bagian bernama, lalu satu perubahan per percobaan. Itulah seluruh metode hari ini.",
+     "value": "6 + 1",
+     "label": "bagian bernama, lalu satu perubahan per percobaan",
+     "beats": [
+      "enam bagian",
+      "satu perubahan",
+      "seluruh metode"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s04",
      "v": "points",
-     "say": "Kita pakai enam bagian. Subjek, latar, gaya, cahaya, komposisi, dan apa yang dihindari. Lalu kita ubah satu bagian saja per percobaan, supaya terlihat apa yang sebenarnya dilakukan tiap bagian. Setiap bagian dapat contoh singkat.",
-     "title": "6 BAGIAN PROMPT",
+     "say": "Tiga bagian pertama: subjek, latar, dan gaya yang kamu inginkan untuk menggambarnya.",
+     "title": "BAGIAN 1 SAMPAI 3",
      "items": [
       "Subjek",
       "Latar",
-      "Gaya",
-      "Cahaya",
-      "Komposisi dan yang dihindari"
+      "Gaya"
      ],
      "beats": [
       "subjek",
       "latar",
-      "cahaya"
+      "gaya"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "id": "s05",
+     "v": "flow",
+     "say": "Tiga bagian terakhir: cahaya, komposisi dan kamera, dan terakhir apa yang dihindari.",
+     "title": "BAGIAN 4 SAMPAI 6",
+     "nodes": [
+      "Cahaya",
+      "Komposisi dan kamera",
+      "Yang dihindari"
+     ],
+     "caption": "Enam bagian, satu baris tiap bagian",
+     "beats": [
+      "cahaya",
+      "komposisi",
+      "dihindari"
      ],
      "src": "https://aistudio.google.com/docs/image-generation"
     }
@@ -81,66 +125,145 @@
    "title": "Subjek dan latar",
    "scenes": [
     {
+     "id": "s06",
      "v": "quote",
-     "say": "Bagian satu adalah subjek. Sebutkan apa itu, dengan detail yang nyata. Contoh kita adalah benda rekaan: teko merah dengan cerat yang gompal. Bukan orang, cukup sebuah teko.",
+     "say": "Bagian satu adalah subjek. Sebutkan apa itu, dengan detail nyata yang bisa kamu tunjuk.",
      "tag": "BAGIAN 1: SUBJEK",
-     "text": "Teko merah dengan cerat gompal.",
+     "text": "Sebutkan apa itu, dengan detail nyata.",
      "beats": [
+      "Bagian satu",
       "subjek",
-      "detail",
-      "teko"
+      "detail nyata"
      ],
      "src": "https://aistudio.google.com/docs/image-generation"
     },
     {
+     "id": "s07",
      "v": "terminal",
-     "say": "Berikutnya tambahkan latar. Di mana letaknya, dan apa di sekelilingnya? Halaman Google memberi templat: foto fotorealistis sebuah subjek dalam suatu latar. Teko kita ada di atas meja kayu dekat jendela.",
-     "title": "SUBJEK + LATAR",
+     "say": "Contoh kita karangan: teko merah dengan cerat yang gompal. Bukan orang, hanya sebuah teko.",
+     "title": "CONTOH KITA",
      "nodes": [
-      "Subjek",
-      "Latar",
-      "Jenis bidikan"
+      "Benda",
+      "Detail"
      ],
-     "caption": "Templat dari halaman Google",
-     "beats": [
-      "latar",
-      "templat",
-      "meja kayu"
-     ],
+     "caption": "Benda karangan",
      "term": {
-      "title": "ilustrasi",
+      "title": "illustration",
       "cwd": "~",
       "lines": [
        {
-        "out": "Foto fotorealistis close-up teko merah, cerat gompal,"
+        "out": "Subjek: sebuah teko merah"
+       },
+       {
+        "out": "Detail: cerat yang gompal"
+       }
+      ]
+     },
+     "beats": [
+      "karangan",
+      "teko merah",
+      "cerat yang gompal"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "id": "s08",
+     "v": "points",
+     "say": "Bagian dua adalah latar. Di mana letaknya, dan apa yang ada di sekitarnya? Sebut keduanya dengan kata sederhana.",
+     "title": "BAGIAN 2: LATAR",
+     "items": [
+      "Di mana letaknya?",
+      "Apa yang ada di sekitarnya?"
+     ],
+     "beats": [
+      "Bagian dua",
+      "Di mana",
+      "sekitarnya"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "id": "s09",
+     "v": "terminal",
+     "say": "Halaman Google memberi templat: foto fotorealistik sebuah subjek di sebuah latar. Ini versi yang sudah diisi.",
+     "title": "TEMPLAT GOOGLE",
+     "nodes": [
+      "Jenis foto",
+      "Subjek",
+      "Latar"
+     ],
+     "caption": "Templat dari halaman Google",
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Close-up fotorealistik sebuah teko merah, cerat gompal,"
        },
        {
         "out": "di atas meja kayu dekat jendela."
        }
       ]
      },
+     "beats": [
+      "templat",
+      "fotorealistik",
+      "diisi"
+     ],
      "src": "https://aistudio.google.com/docs/image-generation"
     },
     {
+     "id": "s10",
      "v": "flow",
-     "say": "Lalu tambahkan tujuannya. Konteks dan maksud adalah satu dari enam praktik Google: jelaskan gambar ini untuk apa. Foto produk, poster, dan diagram masing-masing butuh pilihan yang berbeda.",
+     "say": "Lalu tambahkan tujuan. Google menyebutnya konteks dan maksud: jelaskan gambar itu untuk apa.",
      "title": "SEBUT UNTUK APA",
      "nodes": [
       "Sebut subjeknya",
       "Sebut tempatnya",
       "Sebut tujuannya"
      ],
-     "caption": "Foto produk, poster, diagram",
+     "caption": "Konteks dan maksud",
      "beats": [
-      "konteks",
-      "tujuan"
+      "tujuan",
+      "konteks dan maksud",
+      "untuk apa"
      ],
-     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+     "src": "https://aistudio.google.com/docs/image-generation"
     },
     {
+     "id": "s11",
+     "v": "compare",
+     "say": "Foto produk, poster, dan diagram butuh pilihan berbeda, bahkan dengan teko yang sama.",
+     "title": "TEKO SAMA, TIGA TUGAS",
+     "left": {
+      "title": "Satu prompt untuk semua",
+      "items": [
+       "Kata sama",
+       "Tampilan sama",
+       "Tak cocok untuk satu pun"
+      ]
+     },
+     "right": {
+      "title": "Tujuan disebut",
+      "items": [
+       "Foto produk",
+       "Poster",
+       "Diagram"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "Foto produk",
+      "poster",
+      "diagram"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "id": "s12",
      "v": "points",
-     "say": "Sejauh ini ada empat hal yang disebut. Apa itu, detail pentingnya, di mana letaknya, dan untuk apa. Tulis dengan kata-kata biasa, seperti kamu memberi arahan ke fotografer sungguhan.",
-     "title": "YANG DISEBUT",
+     "say": "Sejauh ini ada empat hal untuk disebut: apa itu, detail penting, di mana, dan untuk apa.",
+     "title": "APA YANG DISEBUT",
      "items": [
       "Apa itu",
       "Detail penting",
@@ -148,9 +271,9 @@
       "Untuk apa"
      ],
      "beats": [
-      "Apa itu",
+      "empat hal",
       "di mana",
-      "fotografer"
+      "untuk apa"
      ],
      "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
     }
@@ -160,20 +283,40 @@
    "title": "Gaya, cahaya, kamera",
    "scenes": [
     {
+     "id": "s13",
      "v": "quote",
-     "say": "Bagian tiga adalah gaya. Foto, cat air, vektor datar, atau sketsa pensil? Pilih satu gaya dulu, uji campuran belakangan. Sebut dengan beberapa kata sederhana.",
+     "say": "Bagian tiga adalah gaya. Foto, cat air, vektor datar, atau sketsa pensil?",
      "tag": "BAGIAN 3: GAYA",
      "text": "Ilustrasi cat air, tepi lembut, warna pucat.",
      "beats": [
-      "foto",
+      "gaya",
       "cat air",
-      "satu gaya"
+      "sketsa pensil"
      ],
      "src": "https://aistudio.google.com/docs/image-generation"
     },
     {
+     "id": "s14",
+     "v": "flow",
+     "say": "Pilih satu gaya dulu, sebut dengan beberapa kata sederhana, dan uji campuran nanti saja.",
+     "title": "PILIH GAYA",
+     "nodes": [
+      "Pilih satu gaya",
+      "Sebut sederhana",
+      "Uji campuran nanti"
+     ],
+     "caption": "Satu gaya per percobaan",
+     "beats": [
+      "satu gaya",
+      "kata sederhana",
+      "campuran"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "id": "s15",
      "v": "compare",
-     "say": "Bandingkan kata gaya yang samar dengan yang bernama jelas. Bagus, keren, dan artistik nyaris tidak berkata apa-apa. Cat air, tepi lembut, dan warna pucat masing-masing menunjuk tampilan yang bisa kamu cek.",
+     "say": "Bagus, keren, dan artistik hampir tidak bermakna. Cat air, tepi lembut, dan warna pucat menunjuk satu tampilan.",
      "title": "KATA GAYA",
      "left": {
       "title": "Kata samar",
@@ -184,7 +327,7 @@
       ]
      },
      "right": {
-      "title": "Kata bernama",
+      "title": "Kata konkret",
       "items": [
        "cat air",
        "tepi lembut",
@@ -193,66 +336,100 @@
      },
      "bad_left": true,
      "beats": [
-      "bagus",
-      "cat air"
+      "Bagus, keren",
+      "Cat air",
+      "satu tampilan"
      ],
      "src": "https://aistudio.google.com/docs/image-generation"
     },
     {
+     "id": "s16",
      "v": "points",
-     "say": "Bagian empat adalah cahaya. Templat Google punya slot untuknya: deskripsi cahaya. Coba cahaya jendela pagi yang lembut, atau lampu hangat di malam hari. Cahaya cepat mengubah suasana.",
+     "say": "Bagian empat adalah cahaya. Templat Google punya tempat untuknya: deskripsi cahaya.",
      "title": "BAGIAN 4: CAHAYA",
      "items": [
-      "Jendela pagi yang lembut",
-      "Matahari siang yang keras",
-      "Lampu hangat di malam hari",
+      "Ada tempat di templat",
+      "Deskripsikan cahaya"
+     ],
+     "beats": [
+      "Bagian empat",
+      "cahaya",
+      "tempat"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "id": "s17",
+     "v": "points",
+     "say": "Coba cahaya jendela pagi yang lembut, matahari siang yang keras, lampu hangat malam hari, atau neon dingin saat senja.",
+     "title": "EMPAT CAHAYA UNTUK DICOBA",
+     "items": [
+      "Cahaya jendela pagi lembut",
+      "Matahari siang keras",
+      "Lampu hangat malam hari",
       "Neon dingin saat senja"
      ],
      "beats": [
-      "cahaya",
       "pagi",
-      "lampu"
+      "matahari siang",
+      "lampu hangat",
+      "neon"
      ],
      "src": "https://aistudio.google.com/docs/image-generation"
     },
     {
+     "id": "s18",
+     "v": "stat",
+     "say": "Cahaya mengubah suasana dengan cepat, jadi bagian ini yang akan kita ubah lebih dulu nanti.",
+     "value": "1",
+     "label": "bagian yang diubah lebih dulu: cahaya",
+     "beats": [
+      "suasana",
+      "lebih dulu",
+      "nanti"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s19",
      "v": "terminal",
-     "say": "Bagian lima adalah komposisi dan kamera. Google menyarankan memakai bahasa fotografi dan sinematik. Dibidik dari sudut kamera tertentu dengan jenis lensa. Bidikan sudut lebar dan bidikan makro adalah dua contohnya.",
+     "say": "Bagian lima adalah komposisi dan kamera. Google menyarankan bahasa fotografi dan sinematik.",
      "title": "BAGIAN 5: KAMERA",
      "nodes": [
       "Sudut",
       "Lensa",
       "Jarak"
      ],
-     "caption": "Istilah dari kotak alat fotografer",
-     "beats": [
-      "sudut",
-      "lensa",
-      "makro"
-     ],
+     "caption": "Kata dari perlengkapan fotografer",
      "term": {
-      "title": "istilah fotografer",
+      "title": "illustration",
       "cwd": "~",
       "lines": [
        {
-        "out": "Dibidik dari sudut rendah dengan lensa sudut lebar"
+        "out": "Diambil dari sudut rendah dengan lensa sudut lebar"
        },
        {
-        "out": "atau: bidikan makro, close up"
+        "out": "atau: foto makro, close-up"
        }
       ]
      },
+     "beats": [
+      "Bagian lima",
+      "fotografi",
+      "sinematik"
+     ],
      "src": "https://aistudio.google.com/docs/image-generation"
     },
     {
+     "id": "s20",
      "v": "stat",
-     "say": "Halaman Google mendaftar 6 praktik terbaik: sangat spesifik, beri konteks, iterasi, bertahap, deskripsikan secara positif, dan kendalikan kamera. Sebagian besar isi video ini mengikuti keenamnya.",
+     "say": "Google mencantumkan enam praktik terbaik: spesifik, konteks, iterasi, bertahap, positif, dan kontrol kamera.",
      "value": "6",
      "label": "praktik terbaik di halaman gambar Google",
      "beats": [
-      "6",
+      "enam",
       "spesifik",
-      "kamera"
+      "kontrol kamera"
      ],
      "src": "https://aistudio.google.com/docs/image-generation"
     }
@@ -262,11 +439,25 @@
    "title": "Yang dihindari, dan batasnya",
    "scenes": [
     {
+     "id": "s21",
+     "v": "quote",
+     "say": "Bagian enam adalah apa yang dihindari, dan ada jebakannya. Google menyarankan menggambarkan adegan secara positif.",
+     "tag": "BAGIAN 6: YANG DIHINDARI",
+     "text": "Gambarkan adegan secara positif.",
+     "beats": [
+      "Bagian enam",
+      "jebakan",
+      "positif"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "id": "s22",
      "v": "compare",
-     "say": "Bagian enam adalah yang dihindari, dan ada jebakannya. Google menyarankan menggambarkan adegan secara positif. Daripada bilang tanpa mobil, gambarkan jalan yang sepi dan kosong.",
-     "title": "JANGAN ATAU YA",
+     "say": "Daripada bilang tanpa mobil, gambarkan jalan yang kosong dan tenang. Daripada tanpa teks, dinding polos kosong.",
+     "title": "TIDAK ATAU YA",
      "left": {
-      "title": "Menyebut yang tak diinginkan",
+      "title": "Yang tidak kamu mau",
       "items": [
        "Tanpa mobil",
        "Tanpa orang",
@@ -274,50 +465,81 @@
       ]
      },
      "right": {
-      "title": "Menggambarkan yang diinginkan",
+      "title": "Yang kamu mau",
       "items": [
-       "Jalan sepi yang kosong",
-       "Hanya tekonya",
+       "Jalan kosong dan tenang",
+       "Hanya teko",
        "Dinding polos kosong"
       ]
      },
      "bad_left": true,
      "beats": [
-      "jebakannya",
       "tanpa mobil",
-      "kosong"
+      "kosong dan tenang",
+      "dinding polos"
      ],
      "src": "https://aistudio.google.com/docs/image-generation"
     },
     {
+     "id": "s23",
      "v": "quote",
-     "say": "Panduan prompting OpenAI menempuh jalur lain untuk beberapa hal. Isinya menyuruh menyebut pengecualian, seperti teks, logo, atau tanda air yang tidak diinginkan. Jadi keduanya bisa dipakai: adegan positif dulu, lalu satu baris pengecualian singkat untuk sisanya.",
+     "say": "Panduan prompt OpenAI menambah jalur lain: sebutkan pengecualian, seperti teks, logo, atau watermark yang tidak diinginkan.",
      "tag": "PANDUAN PROMPT OPENAI",
-     "text": "Sebut pengecualian: teks, logo, tanda air.",
+     "text": "Sebutkan pengecualian seperti teks, logo, atau watermark yang tidak diinginkan.",
      "beats": [
       "pengecualian",
       "logo",
-      "tanda air"
+      "watermark"
      ],
      "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
     },
     {
+     "id": "s24",
+     "v": "flow",
+     "say": "Jadi keduanya bekerja bersama. Gambarkan adegan secara positif dulu, lalu tambahkan satu baris pengecualian singkat.",
+     "title": "KEDUANYA BERSAMA",
+     "nodes": [
+      "Adegan positif dulu",
+      "Satu baris pengecualian singkat"
+     ],
+     "caption": "Google plus OpenAI",
+     "beats": [
+      "keduanya",
+      "positif dulu",
+      "baris pengecualian"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s25",
+     "v": "points",
+     "say": "Panduan OpenAI juga menyarankan bagian berlabel: adegan, subjek, detail, dan batasan.",
+     "title": "BAGIAN BERLABEL",
+     "items": [
+      "Adegan",
+      "Subjek",
+      "Detail",
+      "Batasan"
+     ],
+     "beats": [
+      "bagian berlabel",
+      "adegan",
+      "batasan"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s26",
      "v": "terminal",
-     "say": "Ini prompt lengkapnya, ditulis dalam bagian berlabel. Panduan dari OpenAI menyarankan adegan, subjek, detail, dan batasan dalam bagian berlabel. Satu baris per bagian berarti satu baris saja yang diubah nanti.",
-     "title": "PROMPT LENGKAP",
+     "say": "Ini seluruh prompt dalam enam baris berlabel. Satu baris per bagian berarti satu baris untuk diubah.",
+     "title": "SELURUH PROMPT",
      "nodes": [
       "Bagian berlabel",
-      "Satu baris tiap bagian",
-      "Mudah disunting"
+      "Satu baris tiap bagian"
      ],
-     "caption": "Bagian berlabel, seperti di panduan OpenAI",
-     "beats": [
-      "berlabel",
-      "satu baris",
-      "diubah"
-     ],
+     "caption": "Bagian berlabel, seperti panduan OpenAI",
      "term": {
-      "title": "ilustrasi",
+      "title": "illustration",
       "cwd": "~",
       "lines": [
        {
@@ -330,77 +552,20 @@
         "out": "Gaya: cat air, tepi lembut, warna pucat"
        },
        {
-        "out": "Cahaya: cahaya jendela pagi yang lembut"
+        "out": "Cahaya: cahaya jendela pagi lembut"
        },
        {
         "out": "Kamera: close-up, sudut agak rendah"
        },
        {
-        "out": "Hindari: teks tambahan, logo, tanda air"
+        "out": "Hindari: teks tambahan, logo, watermark"
        }
       ]
      },
-     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
-    },
-    {
-     "v": "quote",
-     "say": "Teks di dalam gambar adalah batas yang sudah dikenal. Panduan gambar OpenAI menyebut model masih bisa kesulitan dengan penempatan dan kejelasan teks yang presisi. Anggap tulisan apa pun di gambar sebagai hal yang harus kamu baca dan cek.",
-     "tag": "PANDUAN GAMBAR OPENAI: BATAS",
-     "text": "Teks presisi masih bisa sulit.",
      "beats": [
-      "teks",
-      "penempatan",
-      "cek"
-     ],
-     "src": "https://developers.openai.com/api/docs/guides/image-generation"
-    },
-    {
-     "v": "flow",
-     "say": "Halaman Google memberi satu tips. Hasilkan teksnya dulu, baru minta gambar dengan teks itu. Tulis kata-katanya, cek ejaannya sendiri, dan setelah itu baru minta gambarnya.",
-     "title": "TIPS TEKS DARI GOOGLE",
-     "nodes": [
-      "Tulis kata-katanya dulu",
-      "Cek ejaannya",
-      "Minta gambarnya"
-     ],
-     "caption": "Hasilkan teks, lalu gambar",
-     "beats": [
-      "dulu",
-      "ejaan",
-      "gambar"
-     ],
-     "src": "https://aistudio.google.com/docs/image-generation"
-    },
-    {
-     "v": "points",
-     "say": "Panduan OpenAI menambahkan tiga kebiasaan. Taruh kata yang wajib muncul dalam tanda kutip. Jelaskan posisi dan tipografinya. Dan mintalah sekali saja dengan jelas, supaya teksnya tidak berulang.",
-     "title": "3 KEBIASAAN UNTUK TEKS",
-     "items": [
-      "Kata dalam tanda kutip",
-      "Posisi di gambar",
-      "Gaya huruf, dengan kata-kata"
-     ],
-     "beats": [
-      "kutip",
-      "posisi",
-      "sekali"
-     ],
-     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
-    },
-    {
-     "v": "points",
-     "say": "Bagaimana dengan tangan? Banyak orang khawatir soal itu, tapi di halaman-halaman yang kami baca, tidak ada aturan atau perbaikan untuk tangan. Jadi kami tidak mengklaim apa pun. Periksa setiap gambar dengan teliti, dan gambarkan apa yang sedang dilakukan tangan.",
-     "title": "TANGAN: JUJUR SAJA",
-     "items": [
-      "Tak ada aturan tangan di halaman yang dibaca",
-      "Jadi kami tidak mengklaim",
-      "Periksa tiap gambar dengan teliti",
-      "Sebut apa yang dilakukan tangan"
-     ],
-     "beats": [
-      "tangan",
-      "mengklaim",
-      "teliti"
+      "enam baris berlabel",
+      "Satu baris per bagian",
+      "diubah"
      ],
      "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
     }
@@ -410,103 +575,108 @@
    "title": "Ubah satu hal sekali jalan",
    "scenes": [
     {
+     "id": "s27",
      "v": "quote",
-     "say": "Sekarang kebiasaan intinya. Iterasi dengan satu perubahan sekali jalan. Panduan OpenAI menyuruh meminta satu perubahan, dan mengulang detail yang ingin dipertahankan. Bandingkan hasilnya sebelum menambah yang lain.",
-     "tag": "PANDUAN PROMPT OPENAI",
-     "text": "Satu perubahan, ulangi detail penting.",
+     "say": "Teks di dalam gambar adalah batas yang diketahui. Model masih bisa kesulitan soal posisi dan kejelasan.",
+     "tag": "PANDUAN GAMBAR OPENAI: BATAS",
+     "text": "Masih bisa kesulitan dengan posisi teks yang tepat dan kejelasan.",
      "beats": [
-      "satu perubahan",
-      "dipertahankan",
-      "Bandingkan"
+      "Teks",
+      "posisi",
+      "kejelasan"
      ],
-     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+     "src": "https://developers.openai.com/api/docs/guides/image-generation"
     },
     {
-     "v": "terminal",
-     "say": "Ini tangga percobaan, dengan percobaan rekaan. Percobaan satu masih polos. Percobaan dua menambah close-up. Percobaan tiga menambah cahaya. Percobaan empat menambah gaya. Tiap percobaan mengubah tepat satu bagian.",
-     "title": "TANGGA PROMPT",
+     "id": "s28",
+     "v": "flow",
+     "say": "Tips Google: tulis dulu katanya, periksa ejaannya sendiri, baru minta gambarnya.",
+     "title": "TIPS TEKS DARI GOOGLE",
      "nodes": [
-      "Mulai pendek",
-      "Tambah satu bagian",
-      "Bandingkan"
+      "Tulis katanya dulu",
+      "Periksa ejaan",
+      "Minta gambarnya"
      ],
-     "caption": "Ilustrasi, bukan hasil nyata",
+     "caption": "Teks dulu, baru gambar",
      "beats": [
-      "polos",
-      "cahaya",
-      "gaya"
+      "tulis dulu katanya",
+      "ejaannya",
+      "gambarnya"
      ],
-     "term": {
-      "title": "ilustrasi",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "Coba 1: teko merah di atas meja"
-       },
-       {
-        "out": "Coba 2: + cerat gompal, close-up"
-       },
-       {
-        "out": "Coba 3: + cahaya jendela pagi lembut"
-       },
-       {
-        "out": "Coba 4: + cat air, warna pucat"
-       }
-      ]
-     },
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "id": "s29",
+     "v": "points",
+     "say": "Panduan OpenAI menambah tiga kebiasaan: kata dalam tanda kutip, posisinya, dan gaya huruf dengan kata-kata.",
+     "title": "3 KEBIASAAN UNTUK TEKS",
+     "items": [
+      "Kata dalam tanda kutip",
+      "Posisi di gambar",
+      "Gaya huruf, dengan kata"
+     ],
+     "beats": [
+      "tanda kutip",
+      "posisinya",
+      "gaya huruf"
+     ],
      "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
     },
     {
+     "id": "s30",
      "v": "stat",
-     "say": "Kenapa hanya 1 perubahan per percobaan? Kalau kamu mengubah tiga hal dan gambarnya membaik, kamu tidak tahu mana yang berjasa. Satu perubahan memberimu satu sebab yang jelas.",
-     "value": "1",
-     "label": "perubahan per percobaan, supaya sebabnya jelas",
+     "say": "Dan minta teksnya sekali saja, dengan jelas, agar katanya tidak berulang di seluruh gambar.",
+     "value": "1×",
+     "label": "minta teksnya sekali, dengan jelas",
      "beats": [
-      "1",
-      "tiga",
-      "sebab"
+      "sekali",
+      "jelas",
+      "tidak berulang"
      ],
      "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
     },
     {
+     "id": "s31",
+     "v": "points",
+     "say": "Bagaimana dengan tangan? Halaman yang kami baca tidak memberi aturan atau solusi untuk tangan, jadi kami tidak mengklaim apa pun.",
+     "title": "TANGAN: JUJUR SAJA",
+     "items": [
+      "Tak ada aturan tangan di halaman yang dibaca",
+      "Jadi kami tidak mengklaim"
+     ],
+     "beats": [
+      "tangan",
+      "aturan",
+      "tidak mengklaim apa pun"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s32",
      "v": "compare",
-     "say": "Bandingkan dua kebiasaan. Menulis ulang seluruh prompt membuang yang sudah bagus. Mengubah satu bagian mempertahankannya, dan memperlihatkan sebab-akibat. Kalau hasilnya melenceng, ulangi batasan yang harus tetap ada.",
-     "title": "PERBAIKI SATU HAL",
+     "say": "Sebagai gantinya, periksa setiap gambar dengan teliti, dan jelaskan di prompt apa yang dilakukan tangan.",
+     "title": "TANGAN: APA YANG DILAKUKAN",
      "left": {
-      "title": "Ubah sekaligus",
+      "title": "Berharap yang terbaik",
       "items": [
-       "Tulis ulang seluruh prompt",
-       "Tak tahu mana yang membantu",
-       "Yang bagus ikut hilang"
+       "Lewati pemeriksaan",
+       "Biarkan tangan samar"
       ]
      },
      "right": {
-      "title": "Ubah satu bagian",
+      "title": "Periksa dan jelaskan",
       "items": [
-       "Satu suntingan per coba",
-       "Sebab-akibat jelas",
-       "Yang bagus dipertahankan"
+       "Lihat dengan teliti",
+       "Sebut apa yang dilakukan tangan"
       ]
      },
      "bad_left": true,
      "beats": [
-      "Menulis ulang",
-      "satu bagian",
-      "melenceng"
+      "setiap gambar",
+      "teliti",
+      "dilakukan tangan"
      ],
      "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
-    },
-    {
-     "v": "quote",
-     "say": "Google juga bilang begitu: jangan berharap gambar sempurna pada percobaan pertama. Beberapa putaran itu wajar, bukan tanda kamu salah menulis. Kalau alatmu punya pengaturan draf cepat, pakai saat kamu masih menjajaki.",
-     "tag": "PANDUAN GAMBAR GOOGLE",
-     "text": "Jangan berharap gambar sempurna di percobaan pertama.",
-     "beats": [
-      "pertama",
-      "putaran",
-      "draf"
-     ],
-     "src": "https://aistudio.google.com/docs/image-generation"
     }
    ]
   },
@@ -514,52 +684,205 @@
    "title": "Lebih dalam",
    "scenes": [
     {
-     "v": "stat",
-     "say": "Lebih dalam, beserta batasnya. Panduan gambar OpenAI menyebut prompt yang kompleks bisa memakan waktu hingga 2 menit. Itu alasan lagi untuk mulai dari yang pendek dan menambah satu bagian sekali jalan.",
-     "value": "2 MENIT",
-     "label": "prompt kompleks bisa sampai 2 menit, menurut OpenAI",
+     "id": "s33",
+     "v": "quote",
+     "say": "Sekarang kebiasaan inti. Panduan OpenAI bilang: minta satu perubahan, dan ulangi detail yang harus dipertahankan.",
+     "tag": "PANDUAN PROMPT OPENAI",
+     "text": "Minta satu perubahan, dan ulangi detail yang harus dipertahankan.",
      "beats": [
-      "lebih dalam",
-      "2 menit",
-      "pendek"
+      "kebiasaan inti",
+      "satu perubahan",
+      "dipertahankan"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s34",
+     "v": "terminal",
+     "say": "Ini tangga dengan percobaan karangan. Percobaan satu polos. Percobaan dua menambahkan close-up.",
+     "title": "TANGGA PROMPT",
+     "nodes": [
+      "Mulai singkat",
+      "Tambah satu bagian"
+     ],
+     "caption": "Ilustrasi, bukan hasil nyata",
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Percobaan 1: teko merah di atas meja"
+       },
+       {
+        "out": "Percobaan 2: + cerat gompal, close-up"
+       }
+      ]
+     },
+     "beats": [
+      "tangga",
+      "Percobaan satu",
+      "close-up"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s35",
+     "v": "terminal",
+     "say": "Percobaan tiga menambahkan cahaya pagi. Percobaan empat menambahkan gaya cat air. Satu bagian per percobaan.",
+     "title": "TANGGA, LANJUTAN",
+     "nodes": [
+      "Tambah cahaya",
+      "Tambah gaya"
+     ],
+     "caption": "Ilustrasi, bukan hasil nyata",
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Percobaan 3: + cahaya jendela pagi lembut"
+       },
+       {
+        "out": "Percobaan 4: + cat air, warna pucat"
+       }
+      ]
+     },
+     "beats": [
+      "Percobaan tiga",
+      "Percobaan empat",
+      "Satu bagian"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s36",
+     "v": "stat",
+     "say": "Kenapa hanya satu perubahan per percobaan? Ubah tiga hal, dan kamu tak tahu mana yang membantu.",
+     "value": "1",
+     "label": "perubahan per percobaan, agar tahu penyebabnya",
+     "beats": [
+      "satu perubahan",
+      "tiga hal",
+      "mana yang membantu"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s37",
+     "v": "compare",
+     "say": "Menulis ulang seluruh prompt menghilangkan yang bagus. Mengubah satu bagian menjaganya dan menunjukkan penyebabnya.",
+     "title": "PERBAIKI SATU HAL",
+     "left": {
+      "title": "Ubah semuanya sekaligus",
+      "items": [
+       "Tulis ulang seluruh prompt",
+       "Tak tahu apa yang membantu",
+       "Yang bagus hilang"
+      ]
+     },
+     "right": {
+      "title": "Ubah satu bagian",
+      "items": [
+       "Satu suntingan per percobaan",
+       "Sebab-akibat jelas",
+       "Yang bagus tetap"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "Menulis ulang",
+      "satu bagian",
+      "penyebabnya"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s38",
+     "v": "flow",
+     "say": "Saat hasil menyimpang, ulangi batasan yang harus tetap, lalu lakukan satu perubahanmu lagi.",
+     "title": "SAAT MENYIMPANG",
+     "nodes": [
+      "Kenali penyimpangan",
+      "Ulangi batasan",
+      "Satu perubahan lagi"
+     ],
+     "caption": "Jaga yang harus tetap",
+     "beats": [
+      "menyimpang",
+      "ulangi",
+      "satu perubahan"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s39",
+     "v": "quote",
+     "say": "Google setuju: jangan berharap gambar sempurna di percobaan pertama. Beberapa putaran itu wajar.",
+     "tag": "PANDUAN GAMBAR GOOGLE",
+     "text": "Jangan berharap gambar sempurna di percobaan pertama.",
+     "beats": [
+      "percobaan pertama",
+      "Beberapa putaran",
+      "wajar"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    }
+   ]
+  },
+  {
+   "title": "Hak cipta dan wajah",
+   "scenes": [
+    {
+     "id": "s40",
+     "v": "stat",
+     "say": "Lebih dalam, dengan batasan. OpenAI bilang prompt kompleks bisa memakan waktu hingga dua menit.",
+     "value": "2 MENIT",
+     "label": "prompt kompleks bisa memakan hingga 2 menit, kata OpenAI",
+     "beats": [
+      "Lebih dalam",
+      "prompt kompleks",
+      "dua menit"
      ],
      "src": "https://developers.openai.com/api/docs/guides/image-generation",
      "layer": "expert"
     },
     {
+     "id": "s41",
      "v": "quote",
-     "say": "Kata-kata kamera adalah isyarat, bukan fisika. Panduan OpenAI menyuruh menganggap spesifikasi kamera sebagai isyarat tampilan, bukan jaminan simulasi fisik yang persis. Nama lensa menggiring tampilannya. Ia tidak akan patuh seperti lensa sungguhan.",
+     "say": "Kata kamera adalah isyarat, bukan fisika. Mereka memandu tampilan, tanpa jaminan simulasi yang tepat.",
      "tag": "PANDUAN PROMPT OPENAI",
-     "text": "Spesifikasi kamera: isyarat, bukan jaminan.",
+     "text": "Anggap spesifikasi kamera sebagai isyarat tampilan, bukan jaminan.",
      "beats": [
       "isyarat",
-      "lensa",
+      "tampilan",
       "jaminan"
      ],
      "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
      "layer": "expert"
     },
     {
+     "id": "s42",
      "v": "flow",
-     "say": "Untuk adegan ramai dengan banyak elemen, Google menyarankan memecah prompt jadi tahap-tahap. Bangun latar belakangnya dulu. Lalu tambahkan subjek utama. Lalu detail kecilnya, satu tahap sekali jalan.",
-     "title": "MEMBANGUN ADEGAN RUMIT",
+     "say": "Untuk adegan ramai, Google bilang bekerja bertahap: latar belakang, lalu subjek utama, lalu detail.",
+     "title": "BANGUN ADEGAN KOMPLEKS",
      "nodes": [
       "Latar belakang dulu",
-      "Tambah subjek utama",
-      "Tambah detail kecil"
+      "Subjek utama",
+      "Detail kecil"
      ],
      "caption": "Bangun bertahap",
      "beats": [
+      "adegan ramai",
       "latar belakang",
-      "subjek",
       "detail"
      ],
      "src": "https://aistudio.google.com/docs/image-generation",
      "layer": "expert"
     },
     {
+     "id": "s43",
      "v": "compare",
-     "say": "Menyunting gambar mengikuti aturan yang sama. Google menyuruh menggambarkan detail penting dengan sangat rinci bersama permintaan suntingan, dan OpenAI menyuruh memisahkan perubahan dari batasan, dengan ubah hanya X.",
+     "say": "Menyunting mengikuti aturan yang sama. Ulangi detail penting, dan pisahkan perubahannya: ubah cahayanya saja.",
      "title": "MENYUNTING GAMBAR",
      "left": {
       "title": "Suntingan samar",
@@ -572,7 +895,7 @@
      "right": {
       "title": "Suntingan tepat",
       "items": [
-       "Ubah hanya cahayanya",
+       "Ubah cahaya saja",
        "Ulangi detail kunci",
        "Gaya tetap"
       ]
@@ -580,25 +903,45 @@
      "bad_left": true,
      "beats": [
       "Menyunting",
-      "penting",
-      "hanya"
+      "detail penting",
+      "cahayanya saja"
      ],
      "src": "https://aistudio.google.com/docs/image-generation",
      "layer": "expert"
     },
     {
+     "id": "s44",
      "v": "points",
-     "say": "Dua batas lagi dari OpenAI. Model bisa kesulitan menjaga konsistensi karakter berulang atau elemen merek. Dan bisa kesulitan menempatkan elemen secara tepat pada komposisi yang peka terhadap tata letak. Rencanakan untuk mengeceknya dengan mata.",
+     "say": "OpenAI mencatat tokoh berulang dan elemen merek bisa bergeser, dan penempatan yang tepat bisa sulit.",
      "title": "KONSISTENSI DAN TATA LETAK",
      "items": [
-      "Karakter berulang bisa bergeser",
+      "Tokoh berulang bisa bergeser",
       "Elemen merek bisa bergeser",
       "Penempatan tepat bisa sulit"
      ],
      "beats": [
-      "berulang",
-      "merek",
-      "menempatkan"
+      "tokoh berulang",
+      "elemen merek",
+      "penempatan"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/image-generation",
+     "layer": "expert"
+    },
+    {
+     "id": "s45",
+     "v": "flow",
+     "say": "Jadi rencanakan memeriksanya dengan mata: tokohnya, tanda merek, dan posisi tiap elemen.",
+     "title": "PERIKSA DENGAN MATA",
+     "nodes": [
+      "Tokoh yang sama?",
+      "Tanda merek benar?",
+      "Elemen di tempatnya?"
+     ],
+     "caption": "Matamu pemeriksaan akhir",
+     "beats": [
+      "dengan mata",
+      "tanda merek",
+      "tiap elemen"
      ],
      "src": "https://developers.openai.com/api/docs/guides/image-generation",
      "layer": "expert"
@@ -606,41 +949,44 @@
    ]
   },
   {
-   "title": "Hak cipta dan wajah",
+   "title": "Ringkasan",
    "scenes": [
     {
+     "id": "s46",
      "v": "stat",
-     "say": "Catatan singkat soal hak, bukan nasihat hukum. Pada 29 Januari 2025, Kantor Hak Cipta AS menerbitkan laporannya soal hak cipta atas keluaran AI. Ini hanya apa yang tertulis di halamannya; aturan berbeda tiap negara.",
+     "say": "Catatan soal hak, bukan nasihat hukum. Pada tahun dua ribu dua puluh lima, US Copyright Office menerbitkan laporan.",
      "value": "2025",
-     "label": "tahun Kantor Hak Cipta AS menerbitkan laporan soal keluaran AI",
+     "label": "Laporan US Copyright Office tentang keluaran AI (29 Januari)",
      "beats": [
-      "catatan",
-      "2025",
-      "negara"
+      "hak",
+      "bukan nasihat hukum",
+      "Copyright Office"
      ],
      "src": "https://www.copyright.gov/newsnet/2025/1060.html"
     },
     {
+     "id": "s47",
      "v": "quote",
-     "say": "Kantor itu menyebut keluaran bisa dilindungi hak cipta hanya jika pencipta manusia menentukan unsur ekspresif yang cukup. Kantor itu juga menyebut pemberian prompt semata tidak cukup.",
-     "tag": "KANTOR HAK CIPTA AS",
-     "text": "Manusia menentukan unsur ekspresif.",
+     "say": "Laporan itu bilang keluaran hanya dilindungi bila penulis manusia menentukan cukup banyak unsur ekspresif.",
+     "tag": "US COPYRIGHT OFFICE",
+     "text": "Penulis manusia telah menentukan unsur ekspresif yang cukup.",
      "beats": [
-      "pencipta manusia",
+      "penulis manusia",
       "ekspresif",
-      "prompt"
+      "dilindungi"
      ],
      "src": "https://www.copyright.gov/newsnet/2025/1060.html"
     },
     {
+     "id": "s48",
      "v": "compare",
-     "say": "Singkatnya, memakai AI sebagai alat bantu, atau menaruh materi AI di dalam karya manusia yang lebih besar, tidak menghalangi hak cipta. Prompt saja tidak cukup, dan Kantor itu tidak melihat alasan untuk perlindungan tambahan.",
-     "title": "ALAT ATAU PENCIPTA",
+     "say": "AI sebagai alat bantu tidak menghalangi hak cipta. Prompt saja tidak cukup, kata Office.",
+     "title": "ALAT ATAU PENULIS",
      "left": {
       "title": "Tidak menghalangi hak cipta",
       "items": [
        "AI sebagai alat bantu",
-       "Di dalam karya manusia",
+       "Dalam karya manusia yang lebih besar",
        "Ekspresi ditentukan manusia"
       ]
      },
@@ -648,77 +994,92 @@
       "title": "Tidak cukup sendirian",
       "items": [
        "Prompt saja",
-       "Ekspresi pilihan mesin",
-       "Tak ada alasan perlindungan tambahan"
+       "Ekspresi dipilih mesin",
+       "Tak ada dasar perlindungan ekstra"
       ]
      },
      "bad_left": false,
      "beats": [
       "alat bantu",
-      "Prompt",
-      "perlindungan tambahan"
+      "Prompt saja",
+      "tidak cukup"
      ],
      "src": "https://www.copyright.gov/newsnet/2025/1060.html"
     },
     {
+     "id": "s49",
      "v": "points",
-     "say": "Soal wajah itu topik lain. Laporan Bagian 1 Kantor itu, dari 31 Juli 2024, membahas replika digital, dan merekomendasikan undang-undang replika digital tingkat federal. Aturan sederhana kami: jangan pernah meminta wajah orang sungguhan lewat prompt.",
+     "say": "Kemiripan wajah itu terpisah. Laporan Office tentang replika digital terbit pada tahun dua ribu dua puluh empat.",
+     "title": "WAJAH: REPLIKA DIGITAL",
+     "items": [
+      "Laporan Bagian 1: 31 Juli 2024",
+      "Menyarankan UU replika federal"
+     ],
+     "beats": [
+      "wajah",
+      "replika digital",
+      "dua ribu dua puluh empat"
+     ],
+     "src": "https://www.copyright.gov/ai/"
+    },
+    {
+     "id": "s50",
+     "v": "points",
+     "say": "Aturan sederhana kami: jangan minta orang sungguhan, ciptakan tokohnya, dan tanya pengacara untuk kasus nyata.",
      "title": "WAJAH: ATURAN KAMI",
      "items": [
-      "Jangan minta orang nyata",
-      "Ciptakan karakternya",
-      "Pakai benda dan tempat",
+      "Jangan minta orang sungguhan",
+      "Ciptakan tokohnya",
       "Kasus nyata: tanya pengacara"
      ],
      "beats": [
-      "replika digital",
-      "federal",
-      "orang sungguhan"
+      "orang sungguhan",
+      "ciptakan",
+      "pengacara"
      ],
      "src": "https://www.copyright.gov/ai/"
     }
    ]
   },
   {
-   "title": "Ringkasan",
+   "title": "From now on, every try shows you what changed",
    "scenes": [
     {
-     "v": "points",
-     "say": "Untuk merangkum. Sebut subjek dan latarnya. Tambahkan gaya, cahaya, dan kamera. Gambarkan secara positif, dengan satu baris pengecualian singkat. Dan ubah satu bagian saja per percobaan.",
-     "title": "RINGKASAN",
-     "items": [
-      "Subjek dan latar",
-      "Gaya, cahaya, kamera",
-      "Ucapkan secara positif",
-      "Satu perubahan per coba"
-     ],
+     "id": "s51",
+     "v": "quote",
+     "say": "Episode berikutnya: cara menulis prompt untuk tugas apa pun. Berlangganan agar tidak ketinggalan.",
+     "tag": "EPISODE BERIKUTNYA",
+     "text": "Berikutnya: cara menulis prompt",
      "beats": [
-      "subjek",
-      "gaya",
+      "Episode berikutnya",
+      "menulis prompt",
+      "Berlangganan"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s52",
+     "v": "flow",
+     "say": "Ringkasnya: sebut enam bagian, gambarkan adegan secara positif, periksa teks dengan mata, dan ubah satu bagian per percobaan.",
+     "title": "RINGKASAN",
+     "nodes": [
+      "Sebut enam bagian",
+      "Katakan secara positif",
+      "Periksa teks dengan mata",
+      "Satu perubahan per percobaan"
+     ],
+     "caption": "Seluruh metode",
+     "beats": [
+      "enam bagian",
+      "positif",
       "satu bagian"
      ],
      "src": "https://aistudio.google.com/docs/image-generation"
     },
     {
-     "v": "flow",
-     "say": "Sebelum memakai sebuah gambar, jalankan tiga pengecekan. Baca setiap kata di dalamnya. Perhatikan tangan dan detail kecil. Dan pikirkan hak serta kemiripan wajah yang kamu butuhkan.",
-     "title": "TIGA PENGECEKAN",
-     "nodes": [
-      "Baca semua teksnya",
-      "Lihat tangan dan detail",
-      "Cek hak yang dibutuhkan"
-     ],
-     "caption": "Selalu cek dengan mata",
-     "beats": [
-      "Baca",
-      "tangan",
-      "hak"
-     ],
-     "src": "https://developers.openai.com/api/docs/guides/image-generation"
-    },
-    {
+     "id": "s53",
      "v": "points",
-     "say": "Jadi kenapa gambarmu berantakan? Terlalu banyak pilihan dibiarkan terbuka, dan terlalu banyak yang berubah sekaligus. Coba hari ini: tulis enam baris berlabel, buat satu gambar, ubah cahayanya saja, lalu bandingkan.",
+     "say": "Coba hari ini: tulis enam baris berlabel, buat satu gambar, ubah cahayanya saja, lalu bandingkan.",
      "title": "COBA SEKARANG",
      "items": [
       "Tulis 6 baris berlabel",
@@ -727,9 +1088,22 @@
       "Bandingkan kedua gambar"
      ],
      "beats": [
-      "enam",
-      "cahaya",
+      "enam baris berlabel",
+      "cahayanya saja",
       "bandingkan"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s54",
+     "v": "quote",
+     "say": "Enam perubahan sekaligus tidak mengajarkan apa-apa, tapi satu perubahan per percobaan menunjukkan apa yang membuat gambarmu lebih baik.",
+     "tag": "INTI",
+     "text": "6 bagian disebut, 1 perubahan per percobaan.",
+     "beats": [
+      "Enam perubahan",
+      "satu perubahan",
+      "gambarmu lebih baik"
      ],
      "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
     }
@@ -748,27 +1122,27 @@
   {
    "url": "https://aistudio.google.com/docs/image-generation",
    "verified": "2026-12-06",
-   "claim": "Templat fotorealistis, enam praktik terbaik, kata positif, iterasi, tips teks, peringatan jumlah gambar"
+   "claim": "Photorealistic template, six best practices, positive wording, iterate, text tip, image-count caution"
   },
   {
    "url": "https://developers.openai.com/api/docs/guides/image-generation",
    "verified": "2026-12-06",
-   "claim": "Batas: teks, konsistensi, komposisi; prompt kompleks hingga 2 menit"
+   "claim": "Limits: text, consistency, composition; complex prompts up to 2 minutes"
   },
   {
    "url": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
    "verified": "2026-12-06",
-   "claim": "Adegan, subjek, detail, batasan; pengecualian; teks dalam kutip; satu perubahan sekali jalan"
+   "claim": "Scene, subject, details, constraints; exclusions; quoted text; one change at a time"
   },
   {
    "url": "https://www.copyright.gov/newsnet/2025/1060.html",
    "verified": "2026-12-06",
-   "claim": "Laporan 29 Jan 2025: perlu pencipta manusia, pemberian prompt semata tidak cukup"
+   "claim": "Jan 29, 2025 report: human author needed, mere provision of prompts not enough"
   },
   {
    "url": "https://www.copyright.gov/ai/",
    "verified": "2026-12-06",
-   "claim": "Bagian 1 soal replika digital terbit 31 Juli 2024; Bagian 2 soal hak cipta"
+   "claim": "Part 1 on digital replicas published July 31, 2024; Part 2 on copyrightability"
   }
  ],
  "native_review": false

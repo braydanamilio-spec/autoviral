@@ -21,18 +21,31 @@
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Warum wurde dein KI-Bild chaotisch? 6 Teile und 1 Änderung pro Versuch können das beheben. Bleib dran, dann kannst du es selbst.",
+     "say": "Hast du sechs Dinge auf einmal geändert? Dann verrät dir ein chaotisches KI-Bild nicht, was geholfen hat.",
      "lines": [
-      "CHAOTISCHES BILD?",
-      "NUR EINS ÄNDERN"
+      "6 ÄNDERUNGEN?",
+      "WAS HAT GEHOLFEN?"
      ],
-     "tag": "KI-BILD-PROMPTS",
-     "src": "https://aistudio.google.com/docs/image-generation"
+     "tag": "6 TEILE · 1 ÄNDERUNG",
+     "hook": {
+      "from": 6,
+      "from_label": "ÄNDERUNGEN AUF EINMAL",
+      "to": 1,
+      "to_label": "ÄNDERUNG PRO VERSUCH"
+     },
+     "beats": [
+      "sechs Dinge",
+      "chaotisches KI-Bild",
+      "was geholfen hat"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "Die übliche Ursache: Ein vager Prompt überlässt dem Werkzeug jede Entscheidung. Ein konkreter Prompt nennt Motiv, Ort und Licht, und du behältst die Kontrolle über das Ergebnis.",
+     "say": "Die übliche Ursache: Ein vager Prompt überlässt dem Werkzeug jede Entscheidung, darum ist das Ergebnis schwer zu korrigieren.",
      "title": "ZWEI PROMPTS",
      "left": {
       "title": "Vager Prompt",
@@ -50,28 +63,59 @@
        "Leicht anzupassen"
       ]
      },
-     "beats": [
-      "vager",
-      "konkreter"
-     ],
      "bad_left": true,
+     "beats": [
+      "vager Prompt",
+      "jede Entscheidung",
+      "schwer zu korrigieren"
+     ],
      "src": "https://aistudio.google.com/docs/image-generation"
     },
     {
+     "id": "s03",
+     "v": "stat",
+     "say": "Die Lösung sind sechs benannte Teile und dann eine Änderung pro Versuch. Das ist heute die ganze Methode.",
+     "value": "6 + 1",
+     "label": "benannte Teile, dann eine Änderung pro Versuch",
+     "beats": [
+      "sechs benannte Teile",
+      "eine Änderung",
+      "ganze Methode"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s04",
      "v": "points",
-     "say": "Wir arbeiten mit sechs Teilen. Motiv, Ort, Stil, Licht, Bildaufbau und was vermieden werden soll. Dann ändern wir pro Versuch nur einen Teil, damit du siehst, was jeder wirklich bewirkt.",
-     "title": "6 TEILE EINES PROMPTS",
+     "say": "Die ersten drei Teile: das Motiv, der Ort und der Stil, in dem es gezeichnet wird.",
+     "title": "TEIL 1 BIS 3",
      "items": [
       "Motiv",
       "Ort",
-      "Stil",
-      "Licht",
-      "Bildaufbau und Vermeiden"
+      "Stil"
      ],
      "beats": [
       "Motiv",
       "Ort",
-      "Licht"
+      "Stil"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "id": "s05",
+     "v": "flow",
+     "say": "Die letzten drei Teile: das Licht, Bildaufbau und Kamera, und zuletzt, was vermieden werden soll.",
+     "title": "TEIL 4 BIS 6",
+     "nodes": [
+      "Licht",
+      "Bildaufbau und Kamera",
+      "Vermeiden"
+     ],
+     "caption": "Sechs Teile, je eine Zeile",
+     "beats": [
+      "Licht",
+      "Bildaufbau",
+      "vermieden"
      ],
      "src": "https://aistudio.google.com/docs/image-generation"
     }
@@ -81,76 +125,155 @@
    "title": "Motiv und Ort",
    "scenes": [
     {
+     "id": "s06",
      "v": "quote",
-     "say": "Teil eins ist das Motiv. Sag, was es ist, mit echten Details. Unser durchgehendes Beispiel ist ein erfundener Gegenstand: eine rote Teekanne mit angeschlagener Tülle.",
+     "say": "Teil eins ist das Motiv. Sag, was es ist, mit echten Details, auf die du zeigen könntest.",
      "tag": "TEIL 1: MOTIV",
-     "text": "Eine rote Teekanne mit angeschlagener Tülle.",
+     "text": "Sag, was es ist, mit echten Details.",
      "beats": [
+      "Teil eins",
       "Motiv",
-      "Details",
-      "Teekanne"
+      "echten Details"
      ],
      "src": "https://aistudio.google.com/docs/image-generation"
     },
     {
+     "id": "s07",
      "v": "terminal",
-     "say": "Füge als Nächstes den Ort hinzu. Wo steht sie, und was ist drum herum? Die Seite von Google liefert eine Vorlage: eine fotorealistische Aufnahme eines Motivs an einem Ort. Unsere Teekanne steht auf einem Holztisch am Fenster.",
-     "title": "MOTIV + ORT",
+     "say": "Unser Beispiel ist erfunden: eine rote Teekanne mit angeschlagener Tülle. Keine Person, nur eine Teekanne.",
+     "title": "UNSER BEISPIEL",
      "nodes": [
-      "Motiv",
-      "Ort",
-      "Art der Aufnahme"
+      "Gegenstand",
+      "Detail"
      ],
-     "caption": "Vorlage von der Google-Seite",
-     "beats": [
-      "Ort",
-      "Vorlage",
-      "Holztisch"
-     ],
+     "caption": "Ein erfundener Gegenstand",
      "term": {
-      "title": "Beispiel",
+      "title": "illustration",
       "cwd": "~",
       "lines": [
        {
-        "out": "Eine fotorealistische Nahaufnahme einer roten Teekanne,"
+        "out": "Motiv: eine rote Teekanne"
        },
        {
-        "out": "angeschlagene Tülle, auf einem Holztisch am Fenster."
+        "out": "Detail: eine angeschlagene Tülle"
        }
       ]
      },
+     "beats": [
+      "erfunden",
+      "rote Teekanne",
+      "angeschlagener Tülle"
+     ],
      "src": "https://aistudio.google.com/docs/image-generation"
     },
     {
+     "id": "s08",
+     "v": "points",
+     "say": "Teil zwei ist der Ort. Wo steht es, und was ist drumherum? Nenne beides in einfachen Worten.",
+     "title": "TEIL 2: ORT",
+     "items": [
+      "Wo steht es?",
+      "Was ist drumherum?"
+     ],
+     "beats": [
+      "Teil zwei",
+      "Wo",
+      "drumherum"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "id": "s09",
+     "v": "terminal",
+     "say": "Googles Seite nennt eine Vorlage: eine fotorealistische Aufnahme eines Motivs an einem Ort. Hier ausgefüllt.",
+     "title": "GOOGLES VORLAGE",
+     "nodes": [
+      "Art der Aufnahme",
+      "Motiv",
+      "Ort"
+     ],
+     "caption": "Vorlage von Googles Seite",
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Eine fotorealistische Nahaufnahme einer roten Teekanne, angeschlagene Tülle,"
+       },
+       {
+        "out": "auf einem Holztisch am Fenster."
+       }
+      ]
+     },
+     "beats": [
+      "Vorlage",
+      "fotorealistische",
+      "ausgefüllt"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "id": "s10",
      "v": "flow",
-     "say": "Dann kommt der Zweck. Kontext und Absicht ist eine der sechs Praktiken von Google: Erkläre, wofür das Bild gedacht ist. Ein Produktfoto, ein Plakat und ein Diagramm brauchen jeweils andere Entscheidungen.",
-     "title": "DEN ZWECK NENNEN",
+     "say": "Dann kommt der Zweck dazu. Google nennt es Kontext und Absicht: Erkläre, wofür das Bild gedacht ist.",
+     "title": "SAG, WOFÜR ES IST",
      "nodes": [
       "Motiv nennen",
       "Ort nennen",
       "Zweck nennen"
      ],
-     "caption": "Produktfoto, Plakat, Diagramm",
+     "caption": "Kontext und Absicht",
      "beats": [
-      "Kontext",
-      "Zweck"
+      "Zweck",
+      "Kontext und Absicht",
+      "wofür das Bild gedacht ist"
      ],
-     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+     "src": "https://aistudio.google.com/docs/image-generation"
     },
     {
+     "id": "s11",
+     "v": "compare",
+     "say": "Ein Produktfoto, ein Plakat und ein Diagramm brauchen andere Entscheidungen, selbst mit derselben Teekanne.",
+     "title": "GLEICHE KANNE, DREI AUFGABEN",
+     "left": {
+      "title": "Ein Prompt für alles",
+      "items": [
+       "Gleiche Worte",
+       "Gleicher Look",
+       "Passt zu keinem gut"
+      ]
+     },
+     "right": {
+      "title": "Zweck genannt",
+      "items": [
+       "Produktfoto",
+       "Plakat",
+       "Diagramm"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "Produktfoto",
+      "Plakat",
+      "Diagramm"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "id": "s12",
      "v": "points",
-     "say": "Bisher gibt es vier Dinge zu benennen. Was es ist, die wichtigen Details, wo es ist und wofür es gedacht ist. Schreib sie in einfachen Worten, so wie du einer menschlichen Fotografin einen Auftrag gibst.",
-     "title": "WAS DU BENENNST",
+     "say": "Bisher vier Dinge zu benennen: was es ist, wichtige Details, wo es ist und wofür es ist.",
+     "title": "WAS BENENNEN",
      "items": [
       "Was es ist",
       "Wichtige Details",
       "Wo es ist",
-      "Wofür es gedacht ist"
+      "Wofür es ist"
      ],
      "beats": [
-      "Was es ist",
-      "wo",
-      "Fotografin"
+      "vier Dinge",
+      "wo es ist",
+      "wofür es ist"
      ],
      "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
     }
@@ -160,20 +283,40 @@
    "title": "Stil, Licht, Kamera",
    "scenes": [
     {
+     "id": "s13",
      "v": "quote",
-     "say": "Teil drei ist der Stil. Ein Foto, ein Aquarell, eine flache Vektorgrafik, eine Bleistiftskizze? Wähle zuerst einen Stil und teste Mischungen später.",
+     "say": "Teil drei ist der Stil. Ein Foto, ein Aquarell, ein flaches Vektorbild oder eine Bleistiftskizze?",
      "tag": "TEIL 3: STIL",
-     "text": "Aquarell-Illustration, weiche Kanten, helle Farben.",
+     "text": "Aquarell-Illustration, weiche Kanten, blasse Farben.",
      "beats": [
-      "Foto",
+      "Stil",
       "Aquarell",
-      "einen Stil"
+      "Bleistiftskizze"
      ],
      "src": "https://aistudio.google.com/docs/image-generation"
     },
     {
+     "id": "s14",
+     "v": "flow",
+     "say": "Wähle zuerst einen Stil, nenne ihn in wenigen einfachen Worten und teste Mischungen erst später.",
+     "title": "STIL WÄHLEN",
+     "nodes": [
+      "Einen Stil wählen",
+      "Schlicht benennen",
+      "Mischen später"
+     ],
+     "caption": "Ein Stil pro Versuch",
+     "beats": [
+      "einen Stil",
+      "einfachen Worten",
+      "Mischungen"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "id": "s15",
      "v": "compare",
-     "say": "Vergleiche vage Stilwörter mit benannten. Schön, cool und künstlerisch sagen fast nichts. Aquarell, weiche Kanten und helle Farben verweisen jeweils auf einen Look, den du überprüfen kannst.",
+     "say": "Schön, cool und künstlerisch sagen fast nichts. Aquarell, weiche Kanten und blasse Farben beschreiben einen Look.",
      "title": "STILWÖRTER",
      "left": {
       "title": "Vage Wörter",
@@ -184,75 +327,109 @@
       ]
      },
      "right": {
-      "title": "Benannte Wörter",
+      "title": "Konkrete Wörter",
       "items": [
        "Aquarell",
        "weiche Kanten",
-       "helle Farben"
+       "blasse Farben"
       ]
      },
-     "beats": [
-      "Schön",
-      "Aquarell"
-     ],
      "bad_left": true,
+     "beats": [
+      "Schön, cool",
+      "Aquarell",
+      "einen Look"
+     ],
      "src": "https://aistudio.google.com/docs/image-generation"
     },
     {
+     "id": "s16",
      "v": "points",
-     "say": "Teil vier ist das Licht. Die Vorlage von Google hat dafür einen Platz: eine Beschreibung des Lichts. Probiere weiches Morgenlicht am Fenster oder eine warme Lampe bei Nacht.",
+     "say": "Teil vier ist das Licht. Googles Vorlage hat dafür einen Platz: eine Beschreibung des Lichts.",
      "title": "TEIL 4: LICHT",
      "items": [
-      "Weiches Morgenlicht am Fenster",
-      "Hartes Mittagssonnenlicht",
-      "Warme Lampe bei Nacht",
-      "Kaltes Neon in der Dämmerung"
+      "Platz in der Vorlage",
+      "Licht beschreiben"
      ],
      "beats": [
+      "Teil vier",
       "Licht",
-      "Morgenlicht",
-      "Lampe"
+      "einen Platz"
      ],
      "src": "https://aistudio.google.com/docs/image-generation"
     },
     {
+     "id": "s17",
+     "v": "points",
+     "say": "Probiere weiches Morgenlicht am Fenster, hartes Mittagslicht, eine warme Lampe bei Nacht oder kaltes Neon in der Dämmerung.",
+     "title": "VIER LICHTER ZUM TESTEN",
+     "items": [
+      "Weiches Morgenlicht",
+      "Hartes Mittagslicht",
+      "Warme Lampe bei Nacht",
+      "Kaltes Neon, Dämmerung"
+     ],
+     "beats": [
+      "Morgenlicht",
+      "Mittagslicht",
+      "warme Lampe",
+      "Neon"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "id": "s18",
+     "v": "stat",
+     "say": "Licht verändert die Stimmung schnell, darum ändern wir es später als Erstes.",
+     "value": "1",
+     "label": "Teil, den wir zuerst ändern: das Licht",
+     "beats": [
+      "Stimmung",
+      "als Erstes",
+      "später"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s19",
      "v": "terminal",
-     "say": "Teil fünf ist Bildaufbau und Kamera. Google rät zu fotografischer und filmischer Sprache. Aufnahme aus einem Kamerawinkel mit einem Objektivtyp. Weitwinkel und Makro sind zwei Beispiele.",
+     "say": "Teil fünf ist Bildaufbau und Kamera. Google rät zu fotografischer und filmischer Sprache.",
      "title": "TEIL 5: KAMERA",
      "nodes": [
       "Winkel",
       "Objektiv",
       "Abstand"
      ],
-     "caption": "Wörter aus dem Werkzeugkoffer der Fotografie",
-     "beats": [
-      "Winkel",
-      "Objektiv",
-      "Makro"
-     ],
+     "caption": "Wörter aus dem Fotografen-Koffer",
      "term": {
-      "title": "Wörter der Fotografie",
+      "title": "illustration",
       "cwd": "~",
       "lines": [
        {
         "out": "Aufnahme aus niedrigem Winkel mit Weitwinkelobjektiv"
        },
        {
-        "out": "oder: Makroaufnahme, ganz nah"
+        "out": "oder: Makroaufnahme, Nahaufnahme"
        }
       ]
      },
+     "beats": [
+      "Teil fünf",
+      "fotografischer",
+      "filmischer"
+     ],
      "src": "https://aistudio.google.com/docs/image-generation"
     },
     {
+     "id": "s20",
      "v": "stat",
-     "say": "Die Seite von Google nennt 6 bewährte Praktiken: hyperkonkret sein, Kontext geben, wiederholen, Schritt für Schritt vorgehen, Dinge positiv beschreiben und die Kamera steuern.",
+     "say": "Google nennt sechs Best Practices: konkret, Kontext, iterieren, Schritt für Schritt, positiv und Kamerakontrolle.",
      "value": "6",
-     "label": "bewährte Praktiken auf Googles Bildseite",
+     "label": "Best Practices auf Googles Bildseite",
      "beats": [
-      "6",
+      "sechs",
       "konkret",
-      "Kamera"
+      "Kamerakontrolle"
      ],
      "src": "https://aistudio.google.com/docs/image-generation"
     }
@@ -262,38 +439,53 @@
    "title": "Vermeiden und Grenzen",
    "scenes": [
     {
+     "id": "s21",
+     "v": "quote",
+     "say": "Teil sechs ist, was vermieden werden soll, und darin steckt eine Falle. Google rät, die Szene positiv zu beschreiben.",
+     "tag": "TEIL 6: VERMEIDEN",
+     "text": "Beschreibe die Szene positiv.",
+     "beats": [
+      "Teil sechs",
+      "Falle",
+      "positiv"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "id": "s22",
      "v": "compare",
-     "say": "Teil sechs ist, was vermieden werden soll, und hier lauert eine Falle. Google rät, die Szene positiv zu beschreiben. Statt keine Autos beschreibe lieber eine leere, ruhige Straße.",
+     "say": "Statt keine Autos beschreibe eine leere, ruhige Straße. Statt kein Text eine schlichte, leere Wand.",
      "title": "NEIN ODER JA",
      "left": {
-      "title": "Sagen, was du nicht willst",
+      "title": "Was du nicht willst",
       "items": [
        "Keine Autos",
-       "Keine Menschen",
+       "Keine Leute",
        "Kein Text"
       ]
      },
      "right": {
-      "title": "Beschreiben, was du willst",
+      "title": "Was du willst",
       "items": [
        "Eine leere ruhige Straße",
        "Nur die Teekanne",
        "Eine schlichte leere Wand"
       ]
      },
-     "beats": [
-      "Falle",
-      "keine Autos",
-      "leere"
-     ],
      "bad_left": true,
+     "beats": [
+      "keine Autos",
+      "leere, ruhige Straße",
+      "leere Wand"
+     ],
      "src": "https://aistudio.google.com/docs/image-generation"
     },
     {
+     "id": "s23",
      "v": "quote",
-     "say": "Der Prompting-Leitfaden von OpenAI geht bei manchen Dingen einen anderen Weg. Er rät, Ausschlüsse zu nennen, etwa unerwünschten Text, Logos oder Wasserzeichen. Beides funktioniert also: zuerst positive Szenen, dann eine kurze Ausschlusszeile für den Rest.",
-     "tag": "PROMPTING-LEITFADEN VON OPENAI",
-     "text": "Ausschlüsse nennen: Text, Logos, Wasserzeichen.",
+     "say": "OpenAIs Prompt-Leitfaden zeigt einen anderen Weg: Ausschlüsse nennen, etwa unerwünschten Text, Logos oder Wasserzeichen.",
+     "tag": "OPENAI PROMPT-LEITFADEN",
+     "text": "Nenne Ausschlüsse wie unerwünschten Text, Logos oder Wasserzeichen.",
      "beats": [
       "Ausschlüsse",
       "Logos",
@@ -302,22 +494,52 @@
      "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
     },
     {
+     "id": "s24",
+     "v": "flow",
+     "say": "Beides funktioniert zusammen. Beschreibe die Szene zuerst positiv, dann füge eine kurze Ausschlusszeile hinzu.",
+     "title": "BEIDES ZUSAMMEN",
+     "nodes": [
+      "Erst die positive Szene",
+      "Eine kurze Ausschlusszeile"
+     ],
+     "caption": "Google plus OpenAI",
+     "beats": [
+      "Beides funktioniert",
+      "zuerst positiv",
+      "Ausschlusszeile"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s25",
+     "v": "points",
+     "say": "OpenAIs Leitfaden rät auch zu beschrifteten Abschnitten: Szene, Motiv, Details und Einschränkungen.",
+     "title": "BESCHRIFTETE ABSCHNITTE",
+     "items": [
+      "Szene",
+      "Motiv",
+      "Details",
+      "Einschränkungen"
+     ],
+     "beats": [
+      "beschrifteten Abschnitten",
+      "Szene",
+      "Einschränkungen"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s26",
      "v": "terminal",
-     "say": "Hier der ganze Prompt in beschrifteten Teilen. Der Leitfaden von OpenAI schlägt vor, Szene, Motiv, Details und Einschränkungen in beschrifteten Abschnitten zu schreiben. Eine Zeile pro Teil heißt: eine Zeile, die du später ändern kannst.",
+     "say": "Hier der ganze Prompt in sechs beschrifteten Zeilen. Eine Zeile pro Teil heißt: eine Zeile zum Ändern.",
      "title": "DER GANZE PROMPT",
      "nodes": [
       "Beschriftete Teile",
-      "Je eine Zeile",
-      "Leicht zu bearbeiten"
+      "Je eine Zeile"
      ],
-     "caption": "Beschriftete Abschnitte wie im Leitfaden von OpenAI",
-     "beats": [
-      "beschrifteten",
-      "Zeile",
-      "ändern"
-     ],
+     "caption": "Beschriftete Abschnitte wie bei OpenAI",
      "term": {
-      "title": "Beispiel",
+      "title": "illustration",
       "cwd": "~",
       "lines": [
        {
@@ -327,80 +549,23 @@
         "out": "Ort: Holztisch am Fenster"
        },
        {
-        "out": "Stil: Aquarell, weiche Kanten, helle Farben"
+        "out": "Stil: Aquarell, weiche Kanten, blasse Farben"
        },
        {
         "out": "Licht: weiches Morgenlicht am Fenster"
        },
        {
-        "out": "Kamera: Nahaufnahme, leicht von unten"
+        "out": "Kamera: Nahaufnahme, leicht niedriger Winkel"
        },
        {
         "out": "Vermeiden: zusätzlicher Text, Logos, Wasserzeichen"
        }
       ]
      },
-     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
-    },
-    {
-     "v": "quote",
-     "say": "Text im Bild ist eine bekannte Grenze. Laut Bildleitfaden von OpenAI kann das Modell bei genauer Textplatzierung und Lesbarkeit weiter Schwierigkeiten haben. Behandle jedes Wort im Bild als etwas, das du lesen und prüfen musst.",
-     "tag": "BILDLEITFADEN VON OPENAI: GRENZEN",
-     "text": "Textplatzierung und Klarheit bleiben schwierig.",
      "beats": [
-      "Text",
-      "Platzierung",
-      "prüfen"
-     ],
-     "src": "https://developers.openai.com/api/docs/guides/image-generation"
-    },
-    {
-     "v": "flow",
-     "say": "Die Seite von Google gibt einen Tipp. Erzeuge zuerst den Text und bitte dann um ein Bild mit diesem Text. Schreib die Worte, prüfe selbst die Rechtschreibung und fordere erst dann das Bild an.",
-     "title": "GOOGLES TEXT-TIPP",
-     "nodes": [
-      "Zuerst die Worte schreiben",
-      "Rechtschreibung prüfen",
-      "Das Bild anfordern"
-     ],
-     "caption": "Erst der Text, dann das Bild",
-     "beats": [
-      "zuerst",
-      "Rechtschreibung",
-      "Bild"
-     ],
-     "src": "https://aistudio.google.com/docs/image-generation"
-    },
-    {
-     "v": "points",
-     "say": "Der Leitfaden von OpenAI ergänzt drei Gewohnheiten. Setze den gewünschten Wortlaut in Anführungszeichen. Beschreibe Position und Typografie. Und fordere ihn einmal klar an, damit der Text nicht wiederholt wird.",
-     "title": "3 GEWOHNHEITEN FÜR TEXT",
-     "items": [
-      "Wortlaut in Anführungszeichen",
-      "Position im Bild",
-      "Schriftstil in Worten"
-     ],
-     "beats": [
-      "Anführungszeichen",
-      "Position",
-      "einmal"
-     ],
-     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
-    },
-    {
-     "v": "points",
-     "say": "Und die Hände? Viele sorgen sich darum, aber auf den Seiten, die wir gelesen haben, fanden wir weder eine Regel noch eine Lösung für Hände. Deshalb behaupten wir nichts. Sieh dir jedes Bild genau an und beschreibe, was die Hände tun.",
-     "title": "HÄNDE: EHRLICH SEIN",
-     "items": [
-      "Keine Handregel auf gelesenen Seiten",
-      "Darum keine Behauptung",
-      "Jedes Bild genau ansehen",
-      "Sagen, was Hände tun"
-     ],
-     "beats": [
-      "Hände",
-      "behaupten",
-      "genau"
+      "sechs beschrifteten Zeilen",
+      "Eine Zeile pro Teil",
+      "Ändern"
      ],
      "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
     }
@@ -410,34 +575,139 @@
    "title": "Immer nur eine Änderung",
    "scenes": [
     {
+     "id": "s27",
      "v": "quote",
-     "say": "Jetzt die Kerngewohnheit. Ändere immer nur eine Sache. Der Leitfaden von OpenAI sagt, du sollst eine Änderung anfordern und die Details wiederholen, die erhalten bleiben sollen. Vergleiche die Ergebnisse, bevor du mehr hinzufügst.",
-     "tag": "PROMPTING-LEITFADEN VON OPENAI",
-     "text": "Eine Änderung anfordern, Details zum Erhalt wiederholen.",
+     "say": "Text in Bildern ist eine bekannte Grenze. Das Modell kann bei Platzierung und Klarheit noch Probleme haben.",
+     "tag": "OPENAI BILD-LEITFADEN: GRENZEN",
+     "text": "Kann bei genauer Textplatzierung und Klarheit noch Probleme haben.",
      "beats": [
-      "Änderung",
-      "erhalten",
-      "Vergleiche"
+      "Text",
+      "Platzierung",
+      "Klarheit"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/image-generation"
+    },
+    {
+     "id": "s28",
+     "v": "flow",
+     "say": "Googles Tipp: Schreibe zuerst die Wörter, prüfe die Rechtschreibung selbst und bitte erst dann um das Bild.",
+     "title": "GOOGLES TEXT-TIPP",
+     "nodes": [
+      "Wörter zuerst schreiben",
+      "Rechtschreibung prüfen",
+      "Bild anfordern"
+     ],
+     "caption": "Erst der Text, dann das Bild",
+     "beats": [
+      "zuerst die Wörter",
+      "Rechtschreibung",
+      "das Bild"
+     ],
+     "src": "https://aistudio.google.com/docs/image-generation"
+    },
+    {
+     "id": "s29",
+     "v": "points",
+     "say": "OpenAIs Leitfaden ergänzt drei Gewohnheiten: Wortlaut in Anführungszeichen, seine Position und die Schriftart in Worten.",
+     "title": "3 GEWOHNHEITEN FÜR TEXT",
+     "items": [
+      "Wortlaut in Anführungszeichen",
+      "Position im Bild",
+      "Schriftart, in Worten"
+     ],
+     "beats": [
+      "Anführungszeichen",
+      "Position",
+      "Schriftart"
      ],
      "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
     },
     {
+     "id": "s30",
+     "v": "stat",
+     "say": "Und fordere den Text einmal und klar an, damit sich die Wörter nicht im Bild wiederholen.",
+     "value": "1×",
+     "label": "Wortlaut einmal, klar anfordern",
+     "beats": [
+      "einmal",
+      "klar",
+      "nicht im Bild wiederholen"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s31",
+     "v": "points",
+     "say": "Und Hände? Die gelesenen Seiten nennen keine Regel und keine Lösung für Hände, also behaupten wir nichts.",
+     "title": "HÄNDE: EHRLICH BLEIBEN",
+     "items": [
+      "Keine Handregel auf den Seiten",
+      "Also keine Behauptung"
+     ],
+     "beats": [
+      "Hände",
+      "keine Regel",
+      "behaupten wir nichts"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s32",
+     "v": "compare",
+     "say": "Schau stattdessen jedes Bild genau an und beschreibe im Prompt, was die Hände tun.",
+     "title": "HÄNDE: WAS TUN",
+     "left": {
+      "title": "Auf Glück hoffen",
+      "items": [
+       "Prüfung überspringen",
+       "Hände vage lassen"
+      ]
+     },
+     "right": {
+      "title": "Prüfen und beschreiben",
+      "items": [
+       "Genau hinsehen",
+       "Sagen, was Hände tun"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "genau an",
+      "jedes Bild",
+      "was die Hände tun"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    }
+   ]
+  },
+  {
+   "title": "Tiefer einsteigen",
+   "scenes": [
+    {
+     "id": "s33",
+     "v": "quote",
+     "say": "Jetzt die Kerngewohnheit. OpenAIs Leitfaden rät: eine Änderung anfordern und die zu erhaltenden Details wiederholen.",
+     "tag": "OPENAI PROMPT-LEITFADEN",
+     "text": "Fordere eine Änderung an und wiederhole die Details, die bleiben sollen.",
+     "beats": [
+      "Kerngewohnheit",
+      "eine Änderung",
+      "erhaltenden Details"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s34",
      "v": "terminal",
-     "say": "Hier eine Leiter mit erfundenen Versuchen. Versuch eins ist schlicht. Versuch zwei ergänzt die Nahaufnahme. Versuch drei das Licht. Versuch vier den Stil. Jeder Versuch ändert genau einen Teil.",
+     "say": "Hier eine Leiter mit erfundenen Versuchen. Versuch eins ist schlicht. Versuch zwei fügt die Nahaufnahme hinzu.",
      "title": "EINE PROMPT-LEITER",
      "nodes": [
-      "Kurz beginnen",
-      "Einen Teil ergänzen",
-      "Vergleichen"
+      "Kurz starten",
+      "Einen Teil ergänzen"
      ],
-     "caption": "Beispiel, kein echtes Ergebnis",
-     "beats": [
-      "schlicht",
-      "Licht",
-      "Stil"
-     ],
+     "caption": "Illustration, kein echtes Ergebnis",
      "term": {
-      "title": "Beispiel",
+      "title": "illustration",
       "cwd": "~",
       "lines": [
        {
@@ -445,38 +715,68 @@
        },
        {
         "out": "Versuch 2: + angeschlagene Tülle, Nahaufnahme"
-       },
-       {
-        "out": "Versuch 3: + weiches Morgenlicht am Fenster"
-       },
-       {
-        "out": "Versuch 4: + Aquarell, helle Farben"
        }
       ]
      },
-     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
-    },
-    {
-     "v": "stat",
-     "say": "Warum nur 1 Änderung pro Versuch? Änderst du drei Dinge und das Bild wird besser, weißt du nicht, was geholfen hat. Eine Änderung liefert dir eine klare Ursache.",
-     "value": "1",
-     "label": "Änderung pro Versuch, damit du die Ursache kennst",
      "beats": [
-      "1",
-      "drei",
-      "Ursache"
+      "Leiter",
+      "Versuch eins",
+      "Nahaufnahme"
      ],
      "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
     },
     {
+     "id": "s35",
+     "v": "terminal",
+     "say": "Versuch drei ergänzt das Morgenlicht. Versuch vier ergänzt den Aquarellstil. Pro Versuch ein Teil.",
+     "title": "DIE LEITER, WEITER",
+     "nodes": [
+      "Licht ergänzen",
+      "Stil ergänzen"
+     ],
+     "caption": "Illustration, kein echtes Ergebnis",
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Versuch 3: + weiches Morgenlicht am Fenster"
+       },
+       {
+        "out": "Versuch 4: + Aquarell, blasse Farben"
+       }
+      ]
+     },
+     "beats": [
+      "Versuch drei",
+      "Versuch vier",
+      "ein Teil"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s36",
+     "v": "stat",
+     "say": "Warum nur eine Änderung pro Versuch? Ändere drei Dinge, und du weißt nicht, was geholfen hat.",
+     "value": "1",
+     "label": "Änderung pro Versuch, damit du die Ursache kennst",
+     "beats": [
+      "eine Änderung",
+      "drei Dinge",
+      "was geholfen hat"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s37",
      "v": "compare",
-     "say": "Vergleiche die beiden Gewohnheiten. Den ganzen Prompt neu zu schreiben, verliert das Gute. Einen Teil zu ändern, behält es und zeigt Ursache und Wirkung. Driftet das Ergebnis, nenne die Bedingungen, die bleiben müssen, noch einmal.",
+     "say": "Den ganzen Prompt neu zu schreiben verliert das Gute. Ein Teil zu ändern bewahrt es und zeigt die Ursache.",
      "title": "EINS NACH DEM ANDEREN",
      "left": {
       "title": "Alles auf einmal ändern",
       "items": [
        "Ganzen Prompt neu schreiben",
-       "Unklar, was half",
+       "Ursache bleibt unklar",
        "Gutes geht verloren"
       ]
      },
@@ -488,78 +788,101 @@
        "Gutes bleibt erhalten"
       ]
      },
+     "bad_left": true,
      "beats": [
       "neu zu schreiben",
-      "einen Teil",
-      "Driftet"
+      "Ein Teil",
+      "die Ursache"
      ],
-     "bad_left": true,
      "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
     },
     {
+     "id": "s38",
+     "v": "flow",
+     "say": "Wenn die Ergebnisse abdriften, wiederhole die Vorgaben, die bleiben müssen, und mache deine eine Änderung erneut.",
+     "title": "WENN ES ABDRIFTET",
+     "nodes": [
+      "Abdriften erkennen",
+      "Vorgaben wiederholen",
+      "Wieder eine Änderung"
+     ],
+     "caption": "Behalte, was bleiben muss",
+     "beats": [
+      "abdriften",
+      "wiederhole",
+      "eine Änderung"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s39",
      "v": "quote",
-     "say": "Google sagt es auch: Erwarte beim ersten Versuch kein perfektes Bild. Ein paar Runden sind normal und kein Zeichen, dass du etwas falsch geschrieben hast. Hat dein Werkzeug eine Schnellentwurf-Einstellung, nutze sie beim Ausprobieren.",
-     "tag": "BILDLEITFADEN VON GOOGLE",
-     "text": "Erwarte kein perfektes Bild beim ersten Versuch.",
+     "say": "Google sieht es genauso: Erwarte beim ersten Versuch kein perfektes Bild. Ein paar Runden sind normal.",
+     "tag": "GOOGLES BILD-LEITFADEN",
+     "text": "Erwarte beim ersten Versuch kein perfektes Bild.",
      "beats": [
       "ersten Versuch",
-      "Runden",
-      "Schnellentwurf"
+      "paar Runden",
+      "normal"
      ],
      "src": "https://aistudio.google.com/docs/image-generation"
     }
    ]
   },
   {
-   "title": "Tiefer einsteigen",
+   "title": "Rechte und Abbild",
    "scenes": [
     {
+     "id": "s40",
      "v": "stat",
-     "say": "Tiefer, mit Grenzen. Laut Bildleitfaden von OpenAI können komplexe Prompts bis zu 2 Minuten dauern. Ein Grund mehr, kurz zu beginnen und immer nur einen Teil hinzuzufügen.",
+     "say": "Tiefer einsteigen, mit Grenzen. OpenAI sagt, komplexe Prompts können bis zu zwei Minuten dauern.",
      "value": "2 MIN",
      "label": "komplexe Prompts können laut OpenAI bis zu 2 Minuten dauern",
      "beats": [
-      "Tiefer",
-      "2 Minuten",
-      "kurz"
+      "Tiefer einsteigen",
+      "komplexe Prompts",
+      "zwei Minuten"
      ],
      "src": "https://developers.openai.com/api/docs/guides/image-generation",
      "layer": "expert"
     },
     {
+     "id": "s41",
      "v": "quote",
-     "say": "Kamerawörter sind Hinweise, keine Physik. Der Leitfaden von OpenAI sagt, Kameraangaben seien als Hinweise auf das Aussehen zu behandeln, nicht als Garantie einer exakten physikalischen Simulation. Ein Objektivname lenkt den Look. Er gehorcht nicht wie ein echtes Objektiv.",
-     "tag": "PROMPTING-LEITFADEN VON OPENAI",
-     "text": "Kameraangaben sind Hinweise, keine Garantie.",
+     "say": "Kamerawörter sind Hinweise, keine Physik. Sie lenken das Aussehen, ohne exakte Simulation zu garantieren.",
+     "tag": "OPENAI PROMPT-LEITFADEN",
+     "text": "Kameraangaben sind Hinweise fürs Aussehen, keine Garantie.",
      "beats": [
       "Hinweise",
-      "Objektiv",
-      "Garantie"
+      "Aussehen",
+      "garantieren"
      ],
      "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
      "layer": "expert"
     },
     {
+     "id": "s42",
      "v": "flow",
-     "say": "Bei einer vollen Szene mit vielen Elementen rät Google, den Prompt in Schritte zu zerlegen. Baue zuerst den Hintergrund. Dann füge das Hauptmotiv hinzu. Danach die kleinen Details, Stufe für Stufe.",
-     "title": "KOMPLEXE SZENE AUFBAUEN",
+     "say": "Bei einer vollen Szene rät Google zu Schritten: erst der Hintergrund, dann das Hauptmotiv, dann die Details.",
+     "title": "KOMPLEXE SZENE BAUEN",
      "nodes": [
-      "Zuerst der Hintergrund",
-      "Das Hauptmotiv ergänzen",
-      "Kleine Details ergänzen"
+      "Erst der Hintergrund",
+      "Hauptmotiv",
+      "Kleine Details"
      ],
      "caption": "In Stufen aufbauen",
      "beats": [
+      "vollen Szene",
       "Hintergrund",
-      "Hauptmotiv",
       "Details"
      ],
      "src": "https://aistudio.google.com/docs/image-generation",
      "layer": "expert"
     },
     {
+     "id": "s43",
      "v": "compare",
-     "say": "Bearbeiten folgt derselben Regel. Google sagt, du sollst entscheidende Details zusammen mit der Änderungsbitte sehr genau beschreiben, und OpenAI rät, Änderungen von Bedingungen zu trennen, mit ändere nur X.",
+     "say": "Bearbeiten folgt derselben Regel. Wiederhole wichtige Details und trenne die Änderung: ändere nur das Licht.",
      "title": "BILD BEARBEITEN",
      "left": {
       "title": "Vage Bearbeitung",
@@ -570,35 +893,55 @@
       ]
      },
      "right": {
-      "title": "Genaue Bearbeitung",
+      "title": "Präzise Bearbeitung",
       "items": [
-       "Ändere nur das Licht",
+       "Nur das Licht ändern",
        "Wichtige Details wiederholen",
        "Stil bleibt"
       ]
      },
+     "bad_left": true,
      "beats": [
       "Bearbeiten",
-      "entscheidende",
-      "nur X"
+      "wichtige Details",
+      "nur das Licht"
      ],
-     "bad_left": true,
      "src": "https://aistudio.google.com/docs/image-generation",
      "layer": "expert"
     },
     {
+     "id": "s44",
      "v": "points",
-     "say": "Zwei weitere Grenzen laut OpenAI. Das Modell kann Mühe haben, wiederkehrende Figuren oder Markenelemente einheitlich zu halten. Und es kann schwerfallen, Elemente bei layoutkritischen Kompositionen exakt zu platzieren. Prüfe das mit eigenen Augen.",
-     "title": "EINHEITLICHKEIT UND LAYOUT",
+     "say": "OpenAI merkt an: Wiederkehrende Figuren und Markenelemente können abdriften, und genaue Platzierung kann schwierig sein.",
+     "title": "KONSISTENZ UND LAYOUT",
      "items": [
-      "Wiederkehrende Figuren können driften",
-      "Markenelemente können driften",
-      "Exakte Platzierung kann schwerfallen"
+      "Wiederkehrende Figuren können abdriften",
+      "Markenelemente können abdriften",
+      "Genaue Platzierung ist schwierig"
      ],
      "beats": [
-      "wiederkehrende",
+      "Wiederkehrende Figuren",
       "Markenelemente",
-      "platzieren"
+      "Platzierung"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/image-generation",
+     "layer": "expert"
+    },
+    {
+     "id": "s45",
+     "v": "flow",
+     "say": "Plane also, das mit dem Auge zu prüfen: die Figur, die Markenzeichen und wo jedes Element sitzt.",
+     "title": "PER AUGE PRÜFEN",
+     "nodes": [
+      "Dieselbe Figur?",
+      "Markenzeichen richtig?",
+      "Elemente am Platz?"
+     ],
+     "caption": "Deine Augen prüfen zuletzt",
+     "beats": [
+      "mit dem Auge",
+      "Markenzeichen",
+      "jedes Element"
      ],
      "src": "https://developers.openai.com/api/docs/guides/image-generation",
      "layer": "expert"
@@ -606,120 +949,138 @@
    ]
   },
   {
-   "title": "Rechte und Abbild",
+   "title": "Fazit",
    "scenes": [
     {
+     "id": "s46",
      "v": "stat",
-     "say": "Ein kurzer Hinweis zu Rechten, keine Rechtsberatung. Am 29. Januar 2025 veröffentlichte das US Copyright Office seinen Bericht zur Urheberrechtsfähigkeit von KI-Ergebnissen. Hier steht nur, was die Seite sagt; die Regeln unterscheiden sich je nach Land.",
+     "say": "Ein Hinweis zu Rechten, keine Rechtsberatung. Im Jahr zweitausendfünfundzwanzig veröffentlichte das US Copyright Office einen Bericht.",
      "value": "2025",
-     "label": "Jahr, in dem das US Copyright Office seinen Bericht zu KI-Ergebnissen veröffentlichte",
+     "label": "Bericht des US Copyright Office zu KI-Ergebnissen (29. Januar)",
      "beats": [
-      "Hinweis",
-      "2025",
-      "Land"
+      "Rechten",
+      "keine Rechtsberatung",
+      "Copyright Office"
      ],
      "src": "https://www.copyright.gov/newsnet/2025/1060.html"
     },
     {
+     "id": "s47",
      "v": "quote",
-     "say": "Das Amt sagt, Ergebnisse können nur dann urheberrechtlich geschützt sein, wenn ein menschlicher Urheber ausreichende Ausdruckselemente bestimmt hat. Außerdem reiche das bloße Eingeben von Prompts nicht aus.",
+     "say": "Er sagt, Ergebnisse sind nur geschützt, wo ein menschlicher Urheber genug Ausdruckselemente bestimmt hat.",
      "tag": "US COPYRIGHT OFFICE",
      "text": "Ein menschlicher Urheber hat ausreichende Ausdruckselemente bestimmt.",
      "beats": [
       "menschlicher Urheber",
       "Ausdruckselemente",
-      "Prompts"
+      "geschützt"
      ],
      "src": "https://www.copyright.gov/newsnet/2025/1060.html"
     },
     {
+     "id": "s48",
      "v": "compare",
-     "say": "Einfach gesagt: KI als Hilfsmittel zu nutzen oder KI-Material in ein größeres menschliches Werk einzubauen, schließt Urheberrecht nicht aus. Prompts allein genügen nicht, und das Amt sah keinen Anlass für zusätzlichen Schutz.",
+     "say": "KI als Hilfswerkzeug schließt Urheberrecht nicht aus. Prompts allein reichen laut Office nicht.",
      "title": "WERKZEUG ODER URHEBER",
      "left": {
       "title": "Schließt Urheberrecht nicht aus",
       "items": [
-       "KI als Hilfsmittel",
+       "KI als Hilfswerkzeug",
        "In einem größeren Menschenwerk",
-       "Vom Menschen bestimmter Ausdruck"
+       "Menschlich bestimmter Ausdruck"
       ]
      },
      "right": {
       "title": "Allein nicht genug",
       "items": [
        "Prompts allein",
-       "Von der Maschine gewählter Ausdruck",
-       "Kein Anlass für Zusatzschutz"
+       "Maschinell gewählter Ausdruck",
+       "Kein Fall für Extraschutz"
       ]
      },
-     "beats": [
-      "Hilfsmittel",
-      "Prompts",
-      "zusätzlichen Schutz"
-     ],
      "bad_left": false,
+     "beats": [
+      "Hilfswerkzeug",
+      "Prompts allein",
+      "reichen laut Office"
+     ],
      "src": "https://www.copyright.gov/newsnet/2025/1060.html"
     },
     {
+     "id": "s49",
      "v": "points",
-     "say": "Das Abbild ist ein anderes Thema. Der erste Teil des Berichts vom 31. Juli 2024 behandelt digitale Nachbildungen, und das Amt empfahl ein Bundesgesetz dazu. Unsere einfache Regel: Bitte nie um das Abbild einer echten Person.",
+     "say": "Abbild ist eine eigene Frage. Der Bericht des Office zu digitalen Repliken erschien zweitausendvierundzwanzig.",
+     "title": "ABBILD: DIGITALE REPLIKEN",
+     "items": [
+      "Bericht Teil 1: 31. Juli 2024",
+      "Empfahl ein Bundesgesetz zu Repliken"
+     ],
+     "beats": [
+      "Abbild",
+      "digitalen Repliken",
+      "zweitausendvierundzwanzig"
+     ],
+     "src": "https://www.copyright.gov/ai/"
+    },
+    {
+     "id": "s50",
+     "v": "points",
+     "say": "Unsere einfachen Regeln: nie eine echte Person anfordern, die Figur erfinden und bei echten Fällen einen Anwalt fragen.",
      "title": "ABBILD: UNSERE REGELN",
      "items": [
-      "Nie eine echte Person verlangen",
-      "Figuren erfinden",
-      "Gegenstände und Orte nutzen",
+      "Nie eine echte Person anfordern",
+      "Die Figur erfinden",
       "Echte Fälle: Anwalt fragen"
      ],
      "beats": [
-      "digitale Nachbildungen",
-      "Bundesgesetz",
-      "echten Person"
+      "echte Person",
+      "erfinden",
+      "Anwalt"
      ],
      "src": "https://www.copyright.gov/ai/"
     }
    ]
   },
   {
-   "title": "Fazit",
+   "title": "From now on, every try shows you what changed",
    "scenes": [
     {
-     "v": "points",
-     "say": "Zusammengefasst. Nenne Motiv und Ort. Ergänze Stil, Licht und Kamera. Beschreibe positiv, mit einer kurzen Ausschlusszeile. Und ändere pro Versuch nur einen Teil.",
-     "title": "FAZIT",
-     "items": [
-      "Motiv und Ort",
-      "Stil, Licht, Kamera",
-      "Positiv formulieren",
-      "Pro Versuch eine Änderung"
-     ],
+     "id": "s51",
+     "v": "quote",
+     "say": "Nächste Folge: wie du einen Prompt für jede Aufgabe schreibst. Abonniere, damit du sie nicht verpasst.",
+     "tag": "NÄCHSTE FOLGE",
+     "text": "Nächste Folge: Wie schreibe ich einen Prompt",
      "beats": [
-      "Motiv",
-      "Stil",
-      "einen Teil"
+      "Nächste Folge",
+      "Prompt",
+      "Abonniere"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s52",
+     "v": "flow",
+     "say": "Zum Schluss: sechs Teile benennen, die Szene positiv beschreiben, Text per Auge prüfen und pro Versuch ein Teil ändern.",
+     "title": "ZUSAMMENFASSUNG",
+     "nodes": [
+      "Sechs Teile benennen",
+      "Positiv formulieren",
+      "Text per Auge prüfen",
+      "Eine Änderung pro Versuch"
+     ],
+     "caption": "Die ganze Methode",
+     "beats": [
+      "sechs Teile",
+      "positiv",
+      "ein Teil"
      ],
      "src": "https://aistudio.google.com/docs/image-generation"
     },
     {
-     "v": "flow",
-     "say": "Mach vor jeder Verwendung drei Prüfungen. Lies jedes Wort im Bild. Sieh dir Hände und kleine Details genau an. Und überleg, welche Rechte und welches Abbild du brauchst.",
-     "title": "DIE DREI PRÜFUNGEN",
-     "nodes": [
-      "Jeden Text im Bild lesen",
-      "Hände und Details ansehen",
-      "Nötige Rechte klären"
-     ],
-     "caption": "Immer mit eigenen Augen prüfen",
-     "beats": [
-      "Lies",
-      "Hände",
-      "Rechte"
-     ],
-     "src": "https://developers.openai.com/api/docs/guides/image-generation"
-    },
-    {
+     "id": "s53",
      "v": "points",
-     "say": "Warum war dein Bild also chaotisch? Zu viele Entscheidungen blieben offen, und zu viel änderte sich auf einmal. Probier es heute: Schreib sechs beschriftete Zeilen, erzeuge ein Bild, ändere nur das Licht und vergleiche.",
-     "title": "JETZT TESTEN",
+     "say": "Probier es heute: Schreibe sechs beschriftete Zeilen, erzeuge ein Bild, ändere nur das Licht und vergleiche.",
+     "title": "JETZT AUSPROBIEREN",
      "items": [
       "6 beschriftete Zeilen schreiben",
       "Ein Bild erzeugen",
@@ -727,9 +1088,22 @@
       "Beide Bilder vergleichen"
      ],
      "beats": [
-      "sechs",
-      "Licht",
+      "sechs beschriftete Zeilen",
+      "nur das Licht",
       "vergleiche"
+     ],
+     "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
+    },
+    {
+     "id": "s54",
+     "v": "quote",
+     "say": "Sechs Änderungen auf einmal lehren dich nichts, aber eine Änderung pro Versuch zeigt genau, was dein Bild besser machte.",
+     "tag": "FAZIT",
+     "text": "6 Teile benannt, 1 Änderung pro Versuch.",
+     "beats": [
+      "Sechs Änderungen",
+      "eine Änderung",
+      "Bild besser"
      ],
      "src": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide"
     }
@@ -748,27 +1122,27 @@
   {
    "url": "https://aistudio.google.com/docs/image-generation",
    "verified": "2026-12-06",
-   "claim": "Vorlage für fotorealistische Bilder, sechs bewährte Praktiken, positive Formulierung, wiederholen, Texttipp, Hinweis zur Bildanzahl"
+   "claim": "Photorealistic template, six best practices, positive wording, iterate, text tip, image-count caution"
   },
   {
    "url": "https://developers.openai.com/api/docs/guides/image-generation",
    "verified": "2026-12-06",
-   "claim": "Grenzen: Text, Einheitlichkeit, Komposition; komplexe Prompts bis zu 2 Minuten"
+   "claim": "Limits: text, consistency, composition; complex prompts up to 2 minutes"
   },
   {
    "url": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide",
    "verified": "2026-12-06",
-   "claim": "Szene, Motiv, Details, Einschränkungen; Ausschlüsse; Text in Anführungszeichen; eine Änderung nach der anderen"
+   "claim": "Scene, subject, details, constraints; exclusions; quoted text; one change at a time"
   },
   {
    "url": "https://www.copyright.gov/newsnet/2025/1060.html",
    "verified": "2026-12-06",
-   "claim": "Bericht vom 29. Januar 2025: menschlicher Urheber nötig, bloße Prompts reichen nicht"
+   "claim": "Jan 29, 2025 report: human author needed, mere provision of prompts not enough"
   },
   {
    "url": "https://www.copyright.gov/ai/",
    "verified": "2026-12-06",
-   "claim": "Teil 1 zu digitalen Nachbildungen am 31. Juli 2024 veröffentlicht; Teil 2 zur Urheberrechtsfähigkeit"
+   "claim": "Part 1 on digital replicas published July 31, 2024; Part 2 on copyrightability"
   }
  ],
  "native_review": false
