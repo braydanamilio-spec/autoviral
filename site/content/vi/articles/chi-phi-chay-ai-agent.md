@@ -1,7 +1,7 @@
 ---
 id: agent-cost
 title: Chi phí chạy AI agent: vì sao tăng nhanh và cách tính
-description: Công thức và đoạn Python tính tiền một lượt chạy agent theo số bước, giá Claude API ngày 2026-12-05, và mức giảm khi dùng prompt caching.
+description: Công thức và đoạn Python tính tiền một lượt chạy agent theo số bước, giá Claude API ngày 2026-12-06, và mức giảm khi dùng prompt caching.
 order: 202
 category: agents-tools
 tags: AI agent|chi phí API|prompt caching
@@ -17,12 +17,12 @@ format: experiment
 opening: number-from-a-source
 date: 2026-12-16
 publish_at: 2026-12-16T01:00
-verified: 2026-12-05
+verified: 2026-12-06
 code_test: run
-approved: 2026-12-05 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
-Claude Sonnet 5.5 có giá 2 USD cho một triệu token đầu vào và 10 USD cho một triệu token đầu ra ([bảng giá](https://platform.claude.com/docs/en/about-claude/pricing), xem ngày 2026-12-05). Nghe thì rẻ. Nhưng với giả định bên dưới, một agent chạy 20 bước phải đọc **595.000 token đầu vào** và tốn khoảng **1,29 USD một lượt** nếu không dùng cache, hoặc **0,29 USD** nếu cache. Chạy 100 lượt mỗi ngày thì hai cách chênh nhau khoảng 100 USD.
+Claude Sonnet 5.5 có giá 2 USD cho một triệu token đầu vào và 10 USD cho một triệu token đầu ra ([bảng giá](https://platform.claude.com/docs/en/about-claude/pricing), xem ngày 2026-12-06). Nghe thì rẻ. Nhưng với giả định bên dưới, một agent chạy 20 bước phải đọc **595.000 token đầu vào** và tốn khoảng **1,29 USD một lượt** nếu không dùng cache, hoặc **0,29 USD** nếu cache. Chạy 100 lượt mỗi ngày thì hai cách chênh nhau khoảng 100 USD.
 
 Đây là phép tính dựa trên giả định, không phải hóa đơn thật. Bên dưới có công thức để bạn thay bằng số của mình. Muốn tính nhanh, hãy dùng [công cụ ước tính chi phí agent](/vi/apps/agent-cost-estimator/).
 
@@ -51,7 +51,7 @@ Số hạng thứ hai tăng theo bình phương của số bước. Với `S` = 
 
 ## Giá dùng trong bài
 
-Đơn vị là USD cho một triệu token, lấy từ [trang giá của Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) ngày 2026-12-05:
+Đơn vị là USD cho một triệu token, lấy từ [trang giá của Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) ngày 2026-12-06:
 
 | Mô hình | Đầu vào | Ghi cache 5 phút | Đọc cache | Đầu ra |
 | --- | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ Số hạng thứ hai tăng theo bình phương của số bước. Với `S` = 
 | Claude Sonnet 5.5 | 2 | 2,50 | 0,10 | 10 |
 | Claude Opus 5.5 | 4 | 5 | 0,20 | 20 |
 
-Haiku 5.5 có bậc giá cao hơn khi prompt quá 100.000 token (đầu vào 0,50, đầu ra 2,50). Agent chạy nhiều bước rất dễ vượt mốc này.
+Giá đọc cache bằng 0,05 lần giá đầu vào trên Sonnet 5.5 và Opus 5.5, và 0,1 lần trên Haiku 5.5, theo bảng giá. Haiku 5.5 có bậc giá cao hơn khi prompt quá 100.000 token (đầu vào 0,50, đầu ra 2,50). Agent chạy nhiều bước rất dễ vượt mốc này.
 
 ## Chạy phép tính
 

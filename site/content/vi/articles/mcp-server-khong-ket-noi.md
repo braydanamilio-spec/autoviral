@@ -19,7 +19,7 @@ date: 2027-01-20
 publish_at: 2027-01-20T01:00
 verified: 2026-12-05
 code_test: run
-approved: 2026-12-05 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Khi MCP server không kết nối, lỗi thường nằm ở một trong bốn chỗ: **sửa nhầm tệp cấu hình, JSON hỏng hoặc sai trường, lệnh khởi chạy bị lỗi, hoặc chưa khởi động lại ứng dụng**. Hãy kiểm tra theo đúng thứ tự đó. Với Claude Code, bắt đầu bằng `claude mcp list`. Với Claude Desktop, mở tệp qua Settings, Developer, Edit Config rồi đọc log.

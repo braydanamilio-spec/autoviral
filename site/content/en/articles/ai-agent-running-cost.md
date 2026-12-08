@@ -19,7 +19,7 @@ date: 2026-12-16
 publish_at: 2026-12-16T14:00
 verified: 2026-12-06
 code_test: run
-approved: 2026-12-05 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Claude Sonnet 5.5 costs $2 per million input tokens and $10 per million output tokens ([pricing page](https://platform.claude.com/docs/en/about-claude/pricing), checked 6 December 2026). That sounds cheap. Yet a 20-step agent run under the assumptions below reads **595,000 input tokens** and costs about **$1.29** without caching, or **$0.29** with it. At a hundred runs a day the gap is about $100.
@@ -59,7 +59,7 @@ USD per million tokens, from [Anthropic's pricing page](https://platform.claude.
 | Claude Sonnet 5.5 | 2 | 2.50 | 0.10 | 10 |
 | Claude Opus 5.5 | 4 | 5 | 0.20 | 20 |
 
-Cache reads cost 0.05 times the input price on Sonnet 5.5 and Opus 5.5 and 0.1 times on Haiku 5.5, as the pricing page lists. Cache reads cost 0.05 times the input price on Sonnet 5.5 and Opus 5.5 and 0.1 times on Haiku 5.5, as the pricing page lists. Haiku 5.5 has a higher tier for prompts over 100,000 tokens ($0.50 input, $2.50 output). A long agent run can easily cross it.
+Cache reads cost 0.05 times the input price on Sonnet 5.5 and Opus 5.5 and 0.1 times on Haiku 5.5, as the pricing page lists. Haiku 5.5 has a higher tier for prompts over 100,000 tokens ($0.50 input, $2.50 output). A long agent run can easily cross it.
 
 ## Run the numbers
 

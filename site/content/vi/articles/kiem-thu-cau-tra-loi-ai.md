@@ -20,7 +20,7 @@ date: 2027-01-13
 publish_at: 2027-01-13T01:00
 verified: 2026-12-05
 code_test: run
-approved: 2026-12-05 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Muốn **đánh giá chất lượng prompt** trước khi đổi nó (hoặc đổi mô hình), hãy làm bốn việc. Gom một bộ câu hỏi nhỏ, cố định. Ghi trước thế nào là đạt. Chạy bản cũ và bản mới trên cùng bộ đó. So từng câu một, đừng chỉ nhìn tổng điểm. Nếu một ca quan trọng trước đây đạt mà giờ trượt thì chưa đổi, dù tổng điểm có tăng.

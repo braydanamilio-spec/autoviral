@@ -124,7 +124,6 @@ Want a side-by-side scorecard you can reuse? Download our free [comparison check
 - [Claude API pricing, Anthropic docs](https://platform.claude.com/docs/en/about-claude/pricing)
 - [ChatGPT plans](https://chatgpt.com/pricing)
 - [Google AI plans (Gemini)](https://gemini.google/us/subscriptions/?hl=en)
-
 - [Claude models overview and pricing, Anthropic docs](https://platform.claude.com/docs/en/about-claude/models/overview)
 - [OpenAI models, API docs](https://developers.openai.com/api/docs/models)
 - [Gemini models](https://aistudio.google.com/docs/models)

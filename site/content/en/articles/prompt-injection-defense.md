@@ -19,7 +19,7 @@ date: 2026-12-09
 publish_at: 2026-12-09T14:00
 verified: 2026-12-05
 code_test: run
-approved: 2026-12-05 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 A prompt is you giving orders to an AI. **Prompt injection** is someone else giving your AI orders through text it reads. [OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) defines it as inputs altering a model's behaviour or output in unintended ways. The strongest defence you can build yourself: **do not let the model have the last word** on dangerous actions. Put a layer of code between the model and its tools.

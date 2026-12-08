@@ -20,7 +20,7 @@ date: 2027-01-13
 publish_at: 2027-01-13T14:00
 verified: 2026-12-05
 code_test: run
-approved: 2026-12-05 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 To test a prompt or model change, do four things before you ship it. Collect a small, fixed set of questions. Write down what a passing answer looks like. Run the old and new versions on the same set. Then compare them **case by case**, not only by total score. If an important case that used to pass now fails, do not ship, even when the total went up. That small test is an **LLM eval**.

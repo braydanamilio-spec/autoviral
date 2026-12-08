@@ -19,7 +19,7 @@ date: 2027-01-06
 publish_at: 2027-01-06T14:00
 verified: 2026-12-05
 code_test: run
-approved: 2026-12-05 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 To get reliable JSON from an LLM, do three things. First, use your provider's **structured output** feature with a JSON Schema, not just the sentence "reply in JSON". Second, check why the reply stopped. Third, **validate the result in your own code** and retry a limited number of times, sending back the exact error. A schema fixes the shape of the answer. It does not prove the values are right.

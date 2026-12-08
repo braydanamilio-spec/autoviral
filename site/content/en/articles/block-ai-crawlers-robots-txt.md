@@ -19,7 +19,7 @@ date: 2026-12-30
 publish_at: 2026-12-30T14:00
 verified: 2026-12-05
 code_test: run
-approved: 2026-12-05 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 How do you keep your writing out of AI training data while still being cited when people ask ChatGPT or Claude? Short answer: in `robots.txt`, **block the training bots** (`GPTBot`, `ClaudeBot`, the `Google-Extended` token) and **leave the search bots alone** (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`). Put this file at the root of your domain:

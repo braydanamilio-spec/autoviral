@@ -19,7 +19,7 @@ date: 2027-01-20
 publish_at: 2027-01-20T14:00
 verified: 2026-12-05
 code_test: run
-approved: 2026-12-05 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 If your MCP server is not connecting, the mistake is usually in one of four places: **the wrong config file, broken JSON or a wrong field, a launch command that fails, or a client you did not restart**. Check them in that order. In Claude Code, start with `claude mcp list`. In Claude Desktop, open the config from Settings, Developer, Edit Config, then read the logs.

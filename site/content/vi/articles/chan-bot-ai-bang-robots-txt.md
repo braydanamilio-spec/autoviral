@@ -19,7 +19,7 @@ date: 2026-12-30
 publish_at: 2026-12-30T01:00
 verified: 2026-12-05
 code_test: run
-approved: 2026-12-05 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Làm sao không cho bài viết của bạn đi vào dữ liệu huấn luyện AI, mà vẫn được trích dẫn khi người ta hỏi ChatGPT hay Claude? Trả lời ngắn: trong `robots.txt`, **chặn bot huấn luyện** (`GPTBot`, `ClaudeBot`, token `Google-Extended`) và **đừng chặn bot tìm kiếm** (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`). Dán mẫu này vào tệp `robots.txt` ở gốc tên miền:

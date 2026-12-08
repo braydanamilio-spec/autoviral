@@ -20,7 +20,7 @@ date: 2026-12-23
 publish_at: 2026-12-23T01:00
 verified: 2026-12-05
 code_test: run
-approved: 2026-12-05 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Để tạo phụ đề SRT miễn phí, mở [Xưởng phụ đề](/vi/apps/subtitle-studio/), thêm video hoặc âm thanh ở mục "Tự tạo phụ đề từ âm thanh hoặc video", chọn ngôn ngữ nói, bấm **Tạo phụ đề**, sửa chữ trong ô đầu vào rồi tải tệp `.srt` về. Phần nhận dạng giọng nói (Whisper) chạy ngay trong trình duyệt: máy chỉ tải mô hình về, bản ghi âm của bạn không bị tải lên. Dù vậy, bản nháp vẫn cần người đọc lại.
