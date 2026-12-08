@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08T06:32:14Z",
+ "updated": "2026-12-08T06:32:17Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2875,7 +2875,7 @@
    "stage": "draft_silent",
    "script_sha": "01159e4699e5b88a",
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 47998469353,
     "since": "2026-12-08T05:59:06Z",
@@ -2887,13 +2887,20 @@
      "visual": "2d88cc95e8ea283a"
     },
     "script_sha": "01159e4699e5b88a",
-    "reason": "",
+    "reason": "POST 73.0: [sync] subtitle drift median 0.99 s / p90 3.41 s: retime from word timestamps (TTS_WORDS=1) instead of per-character estimate; [layout] text near/over safe-area or zone gaps at t=[37.9, 39.0, 40.1, 41.1, 42.2] s (['content/subtitle gap']); [visual] 6/40 scenes are mostly empty cards (t=[4.1, 5.1, 12.6, 16.9, 20.1, 42.5] s): fill the card (bigger type, add a diagram/number/example) or merge scenes;",
     "alert": false,
     "voiced": [
      "2026-12-08T05:59:06Z"
-    ]
+    ],
+    "fail_kind": "visual",
+    "tries": 0,
+    "scores": {
+     "post": 73.0
+    },
+    "fails": 1,
+    "updated": "2026-12-08T06:32:17Z"
    },
-   "updated": "2026-12-08T05:59:06Z"
+   "updated": "2026-12-08T06:32:17Z"
   }
  ]
 }
