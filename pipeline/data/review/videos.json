@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08T01:02:32Z",
+ "updated": "2026-12-08T01:15:57Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2220,13 +2220,13 @@
    "lang": "pt-BR",
    "kind": "long",
    "title": "Como um agente de IA funciona de verdade (e por que 10 passos quebram fácil)",
-   "stage": "draft_silent",
-   "script_sha": "faf00271b9c2616e",
+   "stage": "final_review",
+   "script_sha": "3c29f6baccbea78b",
    "pipe": {
     "voiced": [
      "2026-12-08T00:22:26Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 47953105426,
     "since": "2026-12-08T00:22:26Z",
@@ -2242,12 +2242,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 98.3
+     "draft": 98.3,
+     "post": 95.5
     },
     "fails": 0,
-    "updated": "2026-12-07T14:30:37Z"
+    "updated": "2026-12-08T01:15:57Z",
+    "stored": true
    },
-   "updated": "2026-12-08T00:22:26Z",
+   "updated": "2026-12-08T01:15:57Z",
    "qc": {
     "draft": {
      "total": 67.3,
@@ -2255,8 +2257,32 @@
      "pacing": 7.44,
      "run_id": "47835131999",
      "updated": "2026-12-07T14:24:51Z"
+    },
+    "post": {
+     "score": 95.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.955,
+      "pacing": 0.877
+     }
     }
-   }
+   },
+   "voiced_sha": "3c29f6baccbea78b",
+   "voiced_at": "2026-12-08T01:15:57Z",
+   "run_id": "47953105426",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47953105426",
+   "artifact": "long-agents-pt-BR"
   },
   {
    "id": "agents.es",
