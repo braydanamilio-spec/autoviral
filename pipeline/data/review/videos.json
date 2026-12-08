@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08T06:32:17Z",
+ "updated": "2026-12-08T07:02:38Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2901,6 +2901,118 @@
     "updated": "2026-12-08T06:32:17Z"
    },
    "updated": "2026-12-08T06:32:17Z"
+  },
+  {
+   "id": "ai-email-writer.id",
+   "slug": "ai-email-writer",
+   "lang": "id",
+   "kind": "long",
+   "title": "Email profesional dengan AI: 3 langkah, 3 pengecekan",
+   "stage": "draft_silent",
+   "script_sha": "564098b99e16e90a",
+   "run_id": "48002433230",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48002433230",
+   "artifact": "long-ai-email-writer-id",
+   "drafted_at": "2026-12-08T07:02:38Z",
+   "updated": "2026-12-08T07:02:38Z",
+   "qc": {
+    "pre": {
+     "score": 99.1,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 66.7,
+     "visual": 26.97,
+     "pacing": 7.43,
+     "run_id": "48002433230",
+     "updated": "2026-12-08T07:02:38Z"
+    }
+   }
+  },
+  {
+   "id": "ai-email-writer.vi",
+   "slug": "ai-email-writer",
+   "lang": "vi",
+   "kind": "long",
+   "title": "Viết email chuyên nghiệp với AI: 3 bước, 3 lần kiểm tra",
+   "stage": "draft_silent",
+   "script_sha": "426867231874bbcd",
+   "run_id": "48002454681",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48002454681",
+   "artifact": "long-ai-email-writer-vi",
+   "drafted_at": "2026-12-08T07:02:38Z",
+   "updated": "2026-12-08T07:02:38Z",
+   "qc": {
+    "pre": {
+     "score": 97.4,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 66.7,
+     "visual": 26.59,
+     "pacing": 7.8,
+     "run_id": "48002454681",
+     "updated": "2026-12-08T07:02:38Z"
+    }
+   }
+  },
+  {
+   "id": "ai-email-writer.de",
+   "slug": "ai-email-writer",
+   "lang": "de",
+   "kind": "long",
+   "title": "Professionelle E-Mail mit KI: 3 Schritte, 3 Kontrollen",
+   "stage": "draft_silent",
+   "script_sha": "b49cf6144633695e",
+   "run_id": "48002475389",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48002475389",
+   "artifact": "long-ai-email-writer-de",
+   "drafted_at": "2026-12-08T07:02:38Z",
+   "updated": "2026-12-08T07:02:38Z",
+   "qc": {
+    "pre": {
+     "score": 99.4,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 66.5,
+     "visual": 26.79,
+     "pacing": 7.43,
+     "run_id": "48002475389",
+     "updated": "2026-12-08T07:02:38Z"
+    }
+   }
+  },
+  {
+   "id": "ai-email-writer.fr",
+   "slug": "ai-email-writer",
+   "lang": "fr",
+   "kind": "long",
+   "title": "Rédiger un e-mail pro avec l'IA : 3 étapes, 3 contrôles",
+   "stage": "draft_silent",
+   "script_sha": "011feb1681b42fe4",
+   "run_id": "48002496048",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48002496048",
+   "artifact": "long-ai-email-writer-fr",
+   "drafted_at": "2026-12-08T07:02:38Z",
+   "updated": "2026-12-08T07:02:38Z",
+   "qc": {
+    "pre": {
+     "score": 99.4,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 65.0,
+     "visual": 25.0,
+     "pacing": 7.69,
+     "run_id": "48002496048",
+     "updated": "2026-12-08T07:02:38Z"
+    }
+   }
   }
  ]
 }
