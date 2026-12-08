@@ -33,6 +33,7 @@ jobs:
         with: { name: 'live-${{ inputs.tag }}', path: 'live-${{ inputs.tag }}', retention-days: 7 }
       - name: Capture + encode article images
         if: ${{ inputs.article != '' }}
+        shell: bash   # = bash -eo pipefail: a failing command before | tee fails the step (plain run: is bash -e only)
         run: |
           node scripts/guide_shots.mjs "$IN_ARTICLE" | tee -a "$GITHUB_STEP_SUMMARY"
           ls -la site/static/guides/*/ >> "$GITHUB_STEP_SUMMARY"

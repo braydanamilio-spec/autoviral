@@ -5,6 +5,8 @@
 - Everything else: one issue per red workflow, closed when the workflow is green again.
 - A run replaced or cancelled by a newer push is superseded, never red: only success and failure count (see verdict()).
 - One issue when main has had no full (ci) green run for 30+ minutes while a run is waiting, running or red (stale_main()).
+- One issue per hung workflow (hung()): a job running past the largest timeout-minutes of its workflow + 10 min, or a run queued for
+  30+ min. Report only: nothing is cancelled or re-run (publish / render / deploy runs are never touched). Closed when no longer hung.
 - One pinned status issue: red workflows and overdue / disabled schedules.
 The repo is public: issues hold only workflow, job and step names and run links, never log or annotation text."""
 import datetime as dt, glob, json, os, re, subprocess, sys
@@ -77,6 +79,40 @@ def stale_main(runs, now, minutes=30):
         return None
     age = (now - min(when(r["created_at"]) for r in pending)).total_seconds() / 60
     return int(age) if age > minutes else None
+
+
+DEFAULT_TIMEOUT, HUNG_GRACE, QUEUED_MAX = 360, 10, 30   # minutes; 360 = GitHub's job limit when a workflow sets none
+
+
+def max_timeout(path, seen=None):
+    """Largest timeout-minutes of a workflow file, including the local reusable workflows it calls (their jobs run inside this run).
+    No timeout anywhere = GitHub's 360. An upper bound for every job of the run."""
+    seen = seen if seen is not None else set()
+    if path in seen or not os.path.exists(path):
+        return 0
+    seen.add(path)
+    txt = open(path, encoding="utf-8").read()
+    vals = [int(x) for x in re.findall(r"^\s+timeout-minutes:\s*(\d+)", txt, re.M)]
+    vals += [max_timeout(c, seen) for c in re.findall(r"uses:\s*\./(\.github/workflows/[\w.-]+\.ya?ml)", txt)]
+    return max(vals) if any(vals) else DEFAULT_TIMEOUT
+
+
+def hung(run, jobs, limit, now):
+    """run: a queued / in_progress run; jobs: its jobs. Returns a reason string when it looks stuck, else None.
+    A job cannot legally run longer than its own timeout, and `limit` is the largest one in the workflow, so limit + grace is safe."""
+    if run["status"] in ("queued", "waiting", "pending", "requested"):
+        age = (now - when(run["created_at"])).total_seconds() / 60
+        return "queued for %d min" % age if age >= QUEUED_MAX else None
+    for j in jobs:
+        if j.get("status") == "in_progress" and j.get("started_at"):
+            age = (now - when(j["started_at"])).total_seconds() / 60
+            if age > limit + HUNG_GRACE:
+                return "job `%s` running for %d min (largest timeout in the workflow: %d)" % (j["name"], age, limit)
+        if j.get("status") == "queued" and j.get("created_at"):
+            age = (now - when(j["created_at"])).total_seconds() / 60
+            if age >= QUEUED_MAX:
+                return "job `%s` queued for %d min" % (j["name"], age)
+    return None
 
 
 def gh(*args, check=True):
@@ -152,6 +188,26 @@ def main():
         elif marker not in (issues[title]["body"] or "") or FAIL_LABEL not in [x["name"] for x in issues[title]["labels"]]:
             gh("issue", "edit", str(issues[title]["number"]), "-R", REPO, "--add-label", FAIL_LABEL)
             gh("issue", "edit", str(issues[title]["number"]), "-R", REPO, "--body", body)
+    stuck = {}
+    for status in ("in_progress", "queued"):
+        for r in api("actions/runs?status=%s&per_page=100" % status)["workflow_runs"]:
+            path = r.get("path", "").split("@")[0]
+            name = os.path.basename(path)[:-4] if path.endswith((".yml", ".yaml")) else r.get("name", "?")
+            if name == "ci-sweeper" or name in stuck:
+                continue
+            jobs = api("actions/runs/%s/jobs?per_page=100" % r["id"])["jobs"] if status == "in_progress" else []
+            why = hung(r, jobs, max_timeout(path), now)
+            if why:
+                stuck[name] = (r, why)
+    for name, (r, why) in sorted(stuck.items()):
+        late.append("%s: hung, %s" % (name, why))
+        title = "CI hung: " + name
+        if title not in issues:
+            gh("issue", "create", "-R", REPO, "--label", LABEL, "--label", FAIL_LABEL, "--title", title, "--body",
+               "run: %s\n%s.\n\nReport only: the sweeper never cancels or re-runs it. Cancel it by hand if it is really stuck.\n\nClosed automatically when it is no longer hung." % (r["html_url"], why))
+    for title, i in issues.items():
+        if title.startswith("CI hung: ") and title[len("CI hung: "):] not in stuck:
+            gh("issue", "close", str(i["number"]), "-R", REPO, "--comment", "No longer hung.")
     ci = flows.get(".github/workflows/ci.yml")
     if ci:
         pushes = api("actions/workflows/%s/runs?branch=main&event=push&per_page=20" % ci["id"])["workflow_runs"]

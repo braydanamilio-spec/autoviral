@@ -53,6 +53,7 @@ jobs:
         if: github.event_name == 'workflow_run'
         run: sleep 60
       - name: Site QA
+        timeout-minutes: 25   # a hung browser fails the step, not the 90-min job
         working-directory: site/qa
         env:
           BROWSERS: ${{ github.event_name == 'workflow_run' && 'chromium' || 'chromium,webkit' }}   # after a deploy: smoke; nightly/dispatch: full

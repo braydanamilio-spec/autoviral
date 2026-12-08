@@ -17,6 +17,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: python3 pipeline/selftest.py
       - name: Plan + hand-off
+        shell: bash   # = bash -eo pipefail: a failing command before | tee fails the step (plain run: is bash -e only)
         run: python3 pipeline/run.py publish | tee "$RUNNER_TEMP/publish.log"
       - name: Commit
         run: |

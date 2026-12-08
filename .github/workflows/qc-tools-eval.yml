@@ -31,6 +31,7 @@ jobs:
       - name: unit tests
         run: python3 -W ignore tests/check_qc_scenes.py && python3 tests/check_align_ctc.py
       - name: scenes, old splitter vs PySceneDetect
+        shell: bash   # = bash -eo pipefail: a failing command before | tee fails the step (plain run: is bash -e only)
         run: mkdir -p out/eval && python3 scripts/qc_scenes.py "out/long/$SLUG.$LANG_.mp4" --compare --json out/eval/cuts.json | tee out/eval/scenes.json
       - name: qc_post score A/B (no ASR)
         run: |
@@ -39,6 +40,7 @@ jobs:
             head -12 "out/eval/qc-sd$sd.txt"
           done
       - name: alignment, faster-whisper vs CTC
+        shell: bash   # = bash -eo pipefail: a failing command before | tee fails the step (plain run: is bash -e only)
         run: python3 scripts/eval_align.py "out/long/$SLUG.$LANG_.mp4" "out/long/$SLUG.$LANG_.words.json" --lang "$LANG_" --ctc --json out/eval/align.json | tail -40
       - name: VMAF (warning only)
         run: python3 scripts/qc_vmaf.py "out/long/$SLUG.$LANG_.mp4" --transcode --json out/eval/vmaf.json || true

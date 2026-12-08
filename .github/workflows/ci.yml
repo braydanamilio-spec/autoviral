@@ -207,6 +207,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: '20' }
       - name: Lighthouse CI (home, article, apps hub, ar, ja, 404; perf>=95 a11y>=95)
+        timeout-minutes: 10   # a hung Chrome fails here instead of holding the job to its 15 min
         env: { SHARD: "${{ matrix.shard }}" }
         run: |
           python3 -c "import json,os;c=json.load(open('tests/lighthouserc.json'));u=c['ci']['collect']['url'][int(os.environ['SHARD'])::3];assert u;c['ci']['collect']['url']=u;json.dump(c,open('lhrc-shard.json','w'))"
@@ -233,6 +234,7 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: { python-version: '3.11' }
       - name: Validate models.json and warn when older than 14 days
+        shell: bash   # = bash -eo pipefail: a failing command before | tee fails the step (plain run: is bash -e only)
         run: |
           python3 site/apps/check_data.py --max-age 14 | tee /tmp/fresh.txt
           if grep -qi 'verified .* days ago' /tmp/fresh.txt; then echo "::warning::price/limit data is stale - re-verify provider pages"; fi

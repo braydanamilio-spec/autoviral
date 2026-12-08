@@ -2,7 +2,7 @@
 """ci_sweeper.py: infrastructure detection, cron arithmetic and the never-re-run rule. Fail closed."""
 import datetime as dt, glob, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
-from ci_sweeper import RERUN_OK, is_infra, last_due, stale_main, verdict
+from ci_sweeper import RERUN_OK, hung, is_infra, last_due, max_timeout, stale_main, verdict
 
 j = lambda steps, notes=(): {"failed_steps": list(steps), "annotations": list(notes)}
 assert is_infra([j(["Run actions/checkout@v4"])])
@@ -31,4 +31,17 @@ assert stale_main([run("in_progress", None, 5), run("completed", "failure", 45),
 assert stale_main([run("queued", None, 40), run("completed", "success", 90)], now) == 40
 assert stale_main([run("completed", "cancelled", 100)], now) is None
 assert "ci-fast" in RERUN_OK
+# hung runs: report only; a job past the workflow's largest timeout + 10 min, or 30+ min queued
+ts = lambda mins: (now - dt.timedelta(minutes=mins)).strftime("%Y-%m-%dT%H:%M:%SZ")
+live = {"status": "in_progress", "created_at": ts(60)}
+assert hung(live, [{"name": "a", "status": "in_progress", "started_at": ts(24)}], 15, now) is None          # 24 < 15 + 10
+assert "running for 26" in hung(live, [{"name": "a", "status": "in_progress", "started_at": ts(26)}], 15, now)
+assert hung(live, [{"name": "a", "status": "completed", "started_at": ts(90)}], 15, now) is None
+assert "queued for 31" in hung({"status": "queued", "created_at": ts(31)}, [], 15, now)
+assert hung({"status": "queued", "created_at": ts(29)}, [], 15, now) is None
+assert "queued for 35" in hung(live, [{"name": "b", "status": "queued", "created_at": ts(35)}], 15, now)
+assert max_timeout(".github/workflows/site-deploy.yml") >= max_timeout(".github/workflows/ui-overlap.yml") > 0   # follows workflow_call
+assert max_timeout(".github/workflows/does-not-exist.yml") == 0
+src = open(os.path.join(os.path.dirname(__file__), "..", "scripts", "ci_sweeper.py"), encoding="utf-8").read()
+assert '"cancel"' not in src and "run cancel" not in src, "the sweeper reports hung runs, it never cancels"
 print("check_ci_sweeper: ok")
